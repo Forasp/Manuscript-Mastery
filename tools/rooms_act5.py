@@ -1,0 +1,227 @@
+"""ROOMS 28-31 of the slice scene (writing/rooms.md, Act IV's last and the epilogue): the Returns (the finale: the three
+endings, one a turn), the Lodestone Stack (optional; its dead chain), Flett's shelves (by year, the lamp) and your
+timeline's wing (the last shelf of the turn: shelving it completes the library and the wheel turns), built by
+tools/author_slice.py from art's block-outs as tools/rooms_act4.py does. Object names here are
+project/data/rooms/act5.json's.
+
+  build(S, rooms, bays, slots, books_by_room, shelf_books) -> {book id: placement}
+  vestibule(S, V, slots): the Returns door's own slot, in the Vestibule's drop wall (Mekhitar's A)
+  FLOORS(rooms) / place_extras(S, rooms, rng, floors)
+"""
+from rooms_act1 import sock, card
+from rooms_act3b import slot, by_note
+import relayout_apply
+
+ROOMS = ('returns', 'lodestone-stack', 'flett-shelves', 'own-timeline-wing')
+TRAY = (('Teapot', 'teapot', 'SM_OilJar', (0.45, 0.3, 0.2)), ('Mug', 'mug', 'SM_GluePot', (0.9, 0.9, 0.85)),
+        ('Cup', 'cup', 'SM_GluePot', (1.3, 1.3, 1.3)))
+ART_TRAY = {'teapot': 'SM_Teapot', 'mug': 'SM_Mug', 'cup': 'SM_Cup'}       # art d2bd9c4
+
+
+def marker(R, mid):
+    m = next(m for m in R.L['markers'] if m['id'] == mid)
+    return R.E(*m['pos']), m.get('yaw', 0)
+
+
+def vestibule(S, V, slots):
+    """The Returns door's face in the drop wall: its own slot, which takes your register (returns.register-lock). The
+    register's home place: it counts for the Returns."""
+    p = next(p for p in V.L['portals'] if p['id'] == 'vestibule.drop-wall-door')
+    pos, yaw = V.E(*p['pos']), p['yaw']
+    at = S.at(pos, yaw, (0.6, 1.0, -0.15))
+    S.obj('returns.door-slot', at, {'MMSlot': {'rule': 'id:the-register-begun', 'room': 'returns', 'radius': 0.2}}, parent=V.root, yaw=yaw)
+    slots['returns.door-slot'] = (at, yaw)
+
+
+# ============================================================================ 28. THE RETURNS
+def returns(S, R, bays, slots, books, special):
+    pi, ppos, pyaw = R.find('SM_BookDrop_Plate')
+    R.used.add(pi)
+    R.piece('SM_BookDrop_Plate', 'The Slot', ppos, pyaw, comps={'MMUse': {'use': 'returns.slot-flap', 'kind': 0, 'radius': 0.5}})
+    # the slot's lip (Hold the wheel: the ribboned rite set there), the plate over it, the ledge beside it
+    slot(S, R, slots, "The Slot's Lip", S.at(ppos, pyaw, (0, -0.12, -0.12)), pyaw, 'id:the-return-rite', radius=0.14, counted=False)
+    slot(S, R, slots, 'returns.slot-plate', S.at(ppos, pyaw, (0, 0.35, -0.05)), pyaw, 'id:the-slot-plate', radius=0.12)
+    special['the-slot-plate'] = ('returns', 'slot', 'returns.slot-plate')
+    slot(S, R, slots, 'returns.slot-ledge', S.at(ppos, pyaw, (0.55, -0.1, -0.12)), pyaw, 'id:the-last-green-card', radius=0.12)
+    card(S, R, 'Oh. There you are. (pencil)', S.at(ppos, pyaw, (0.75, -0.05, -0.1)), pyaw, False, tint=(0.75, 0.75, 0.72))
+    # the ledger stand by the slot: the ledger's place, and where the endings that are pages are laid
+    stand = S.at(ppos, pyaw, (-1.1, -1.0, -0.6))
+    stand_mesh = 'SM_LedgerStand' if 'SM_LedgerStand' in S.KIT else 'SM_Lectern'
+    lr = R.piece(stand_mesh, 'The Ledger Stand', stand, pyaw + 180)
+    rest = sock('SM_LedgerStand', 'SOCKET_Ledger') if stand_mesh == 'SM_LedgerStand' else (0, 1.12, 0)
+    slot(S, R, slots, 'returns.ledger-stand', S.at(stand, pyaw + 180, rest), pyaw + 180, 'id:the-ledger-of-returns', radius=0.15)
+    S.obj('The Ledger: Your Last Page', S.at(stand, pyaw + 180, (-0.2, 1.2, 0.05)),
+          {'MMUse': {'use': 'returns.lay-last-page', 'kind': 0, 'radius': 0.12}}, parent=R.root)
+    S.obj('The Ledger: Your Whole Book', S.at(stand, pyaw + 180, (0.2, 1.2, 0.05)),
+          {'MMUse': {'use': 'returns.lay-whole-book', 'kind': 0, 'radius': 0.12}, 'MMReveal': {'shown_at_start': 0}}, parent=R.root)
+    card(S, R, 'It came. (pencil, beside your page)', S.at(stand, pyaw + 180, (0, 1.22, 0.2)), pyaw + 180, False, tint=(0.75, 0.75, 0.72))
+    # Turn together's beat (writing's endings check G14: "So this is where you're from.", in Flett's pencil): hidden
+    # here; at the Turning it stands at the last shelf filled (src/mm_library.cpp FX_TURNING), as Write back's does
+    card(S, R, 'turn-together.beat', S.at(stand, pyaw + 180, (0.3, 1.22, 0.2)), pyaw + 180, False, tint=(0.75, 0.75, 0.72))
+    # the chair facing the slot, a little to one side; the tray beside it
+    ci, cpos, cyaw = R.find('SM_Chair')
+    R.used.add(ci)
+    seat = (cpos[0] + 0.8, 0.0, cpos[2])
+    slot(S, R, slots, 'Chair Facing the Slot', seat, cyaw, 'id:returns.chair-item', radius=0.6)
+    slot(S, R, slots, 'returns.chair', (seat[0], 0.48, seat[2]), cyaw, 'id:a-card-on-the-chair', radius=0.12)
+    R.chair = (cpos, cyaw)
+    S.obj("Novel's Place", (seat[0] + 0.55, 0.0, seat[2] + 0.2), None, parent=R.root, yaw=180)   # by the chair, facing the slot
+    tray = (seat[0] + 0.8, 0.02, seat[2])
+    if 'SM_TeaTray' in S.KIT:                         # art's tin tray: the pot, the mug and the cup on its sockets
+        R.piece('SM_TeaTray', 'The Tea Tray', (tray[0], 0.0, tray[2]), 0)
+        for what, iid, _, _ in TRAY:
+            slot(S, R, slots, f'Tray: {what}', S.at((tray[0], 0.0, tray[2]), 0, sock('SM_TeaTray', f'SOCKET_{what}')), 0, f'id:returns.{iid}',
+                 radius=0.08)
+    else:
+        for k, (what, iid, _, _) in enumerate(TRAY):
+            slot(S, R, slots, f'Tray: {what}', (tray[0], 0.02, tray[2] - 0.2 + 0.2 * k), 0, f'id:returns.{iid}', radius=0.1)
+    card(S, R, 'The Clean Cup, Poured', (tray[0] + 0.15, 0.06, tray[2] + 0.2), 0, False, tint=(0.6, 0.4, 0.25))
+    R.tray = tray
+    # the ruled lines hanging in the air the length of the room (art 289d5ce: an 8 m sheet, no collider), either side of it
+    if 'SM_RuledLines_8m' in S.KIT:
+        for bx in (-3.0, 3.0):
+            R.piece('SM_RuledLines_8m', 'The Ruled Lines', R.E(bx, 0.0, 0.0), 90, colliders=False)
+    # the light (rooms.md 28): the Margin's paper-white, from nowhere in particular: two broad soft fills under the ceiling
+    for k, dz in enumerate((-3.0, 3.0)):
+        S.obj('Returns Paper Light', R.E(0.0, dz, 6.5), {'PointLight': {'on': 1, 'intensity': 2.4, 'range': 16, 'col_r': 0.96, 'col_g': 0.95,
+                                                                        'col_b': 0.9, 'flicker': 0, 'shadows': 0, 'bounce': 0.5}}, parent=R.root)
+    R.lights({})
+    R.portals({'returns.the-only-door': 'The Only Door'})
+    R.build_rest()
+
+
+# ============================================================================ 29. THE LODESTONE STACK (optional)
+def lodestone_stack(S, R, bays, slots, books, special):
+    # (design ruling, 2026-11-27: no anterooms; #17: no dead chain, Quell dispels) the Commissioner's desk just inside the filings door
+    li, lpos, lyaw = by_note(R, 'SM_ReadingDesk', "the Commissioner's desk")
+    R.used.add(li)
+    R.piece('SM_ReadingDesk', "The Commissioner's Desk", lpos, lyaw)
+    dpos, dyaw = marker(R, 'lodestone-stack.desk')
+    slot(S, R, slots, 'lodestone-stack.desk', (dpos[0], 0.82, dpos[2]), dyaw, 'id:the-commissioners-minority-report', radius=0.15)
+    # the compass floor: the north point's reading stand
+    fi, fpos, fyaw = R.find('SM_CompassFloor_8m')
+    north = S.at(fpos, fyaw, sock('SM_CompassFloor_8m', 'SOCKET_North'))
+    if 'SM_LodestoneNeedle' in S.KIT:                 # the iron needle on its pivot, north and south (art 289d5ce; floor-thin)
+        R.piece('SM_LodestoneNeedle', 'The Needle', fpos, fyaw, colliders=False)
+    special['the-last-directive'] = ('lodestone-stack', 'at', (north[0], 0.05, north[2] - 0.4), 0)
+    R.lights({})
+    R.portals({'lodestone-stack.filings-door': 'The Filings Door (stack)'})
+    # Novel's place (writing/novel.md, design ruling 2026-11-28: ears flat at the filings): just inside the filings door, facing in
+    fd = next((p for p in R.L['portals'] if p['id'] == 'lodestone-stack.filings-door'), None)
+    if fd is not None:
+        S.obj("Novel's Place", R.E(fd['pos'][0], fd['pos'][1] + 1.2, 0.0), None, parent=R.root, yaw=(fd.get('yaw', 0) + 180) % 360)
+    bays.room(R, books)
+    R.build_rest()
+
+
+# ============================================================================ 30. FLETT'S SHELVES
+def flett_shelves(S, R, bays, slots, books, special):
+    li, lpos, lyaw = by_note(R, 'SM_Lectern', 'the logbook lectern')
+    R.used.add(li)
+    R.piece('SM_Lectern', 'The Logbook Lectern', lpos, lyaw)
+    slot(S, R, slots, 'flett-shelves.lectern', S.at(lpos, lyaw, (0, 1.12, 0)), lyaw, 'id:the-record-of-the-eleventh-world', radius=0.15)
+    # the spiral: 22 cases in three rings, 1901 at the floor's ring to 1937 at the top; each copy at its year's mark
+    cases = [i for i, p in enumerate(R.L['pieces']) if p['mesh'] == 'SM_Bookcase_Standard']
+    # each case's own rows (the re-layout: a themed case's, else the kit bay's); a design with no quarto row takes a
+    # quarto on its tallest row
+    def rows_of(i):
+        rows = bays.lay_of(R.L['pieces'][i])['rows']
+        top = [r for r in rows if r['form'] == 'o'][0]
+        tall = [r for r in rows if r['form'] == 'q'] or sorted((r for r in rows if r['form'] in 'oqf'), key=lambda r: r.get('clear', 0))
+        return top, tall[-1]
+    refs = {}
+    seen = {}
+    R.year_slots = []
+    for b in sorted(books, key=lambda b: (b.get('shelf_year') or 1937, b['id'])):
+        y = b.get('shelf_year') or 1937
+        k = min(len(cases) - 1, max(0, round((y - 1901) / 36.0 * (len(cases) - 1))))
+        i = cases[k]
+        if i not in refs:
+            p = R.L['pieces'][i]
+            refs[i] = R.piece(relayout_apply.mesh_of(p), f"Flett's Shelves: {y}s", R.E(*p['pos']), p['yaw'])
+            R.used.add(i)
+        top, quarto = rows_of(i)
+        row = quarto if b['call'].endswith('q') else top
+        j = seen.get(i, 0)
+        seen[i] = j + 1
+        sp = row['slot_positions'][min(len(row['slot_positions']) - 1, 4 + 3 * j)]
+        nm = f'Year {y}' + (f' ({j + 1})' if j else '')
+        S.obj(nm, (sp[0], row['top'], sp[2]), {'MMSlot': {'rule': f"id:{b['id']}", 'radius': round(row['slot_pitch'] * 0.6, 3)}},
+              parent=refs[i], yaw=0)                      # spine out (design ruling, 2026-11-27b)
+        R.year_slots.append(nm)
+    for i in cases:
+        if i not in R.used:
+            R.used.add(i)
+            p = R.L['pieces'][i]
+            R.piece(relayout_apply.mesh_of(p), "Flett's Shelves case", R.E(*p['pos']), p['yaw'], colliders='box')
+    # its beam (rooms.md 30: the great lens turns and the beam sweeps the room, round and round): a SpotLight the sim turns
+    S.SPECIAL_LAMPS.setdefault('The Lamp-Room Lamp', {'fuel': 'kindle', 'light': {'col_r': 1.0, 'col_g': 0.85, 'col_b': 0.6},
+                                                      'beam': {'range': 16}})
+    R.lights({'the lamp-room light': 'The Lamp-Room Lamp'})
+    R.portals({'flett-shelves.entrance': 'The Study Door (shelves)'})
+    R.build_rest()
+
+
+# ============================================================================ 31. YOUR TIMELINE'S WING (the epilogue)
+def own_timeline_wing(S, R, bays, slots, books, special):
+    # ten class bays: each class's books in its bay's first case, in the Keeper's Order (one run a class)
+    for c in range(10):
+        mine = [b for b in books if b.get('call') and S.call_parts(b['call'])[1][:1] == str(c)]
+        hits = [i for i, p in enumerate(R.L['pieces']) if p['mesh'] == 'SM_Bookcase_Standard' and p.get('note') == f'class {c} bay']
+        if not hits:
+            continue
+        # THE BAY'S CASES IN TURN (round 39's quick check: 619 of the wing's 1,044 volumes had no home -- only each bay's
+        # first case was filled, and fill's leftovers were dropped): one run a class, its order carried case to case
+        left, order = sorted(mine, key=S.call_key), {}
+        for k, i in enumerate(hits):
+            if k > 0 and not left:
+                break
+            R.used.add(i)
+            p = R.L['pieces'][i]
+            pos, yaw = R.E(*p['pos']), p['yaw']
+            name = f'Wing Bay {c}' if k == 0 else f'Wing Bay {c} case {k + 1}'
+            ref = R.piece(relayout_apply.mesh_of(p), name, pos, yaw)
+            if left:
+                left = bays.fill(name, ref, pos, yaw, left, bays.lay_of(p), lambda f, c=c: f'shelf:own-timeline-wing/0/{f}/{c}',
+                                 lambda f, c=c: f'own-timeline-wing.c{c}.{f}', order=order)
+        if left:
+            print(f'  own-timeline-wing: class {c} bay short of cases: {len(left)} books with no slot')
+    R.lights({})
+    R.portals({'own-timeline-wing.entrance': 'The Outer Doors (wing)'})
+    R.build_rest()
+
+
+def build(S, rooms, bays, slots, books_by_room, shelf_books):
+    special = {}
+    vestibule(S, rooms['vestibule'], slots)
+    for rid, fn in (('returns', returns), ('lodestone-stack', lodestone_stack), ('flett-shelves', flett_shelves),
+                    ('own-timeline-wing', own_timeline_wing)):
+        fn(S, rooms[rid], bays, slots, shelf_books(rid) if rid != 'returns' else [], special)
+    return special
+
+
+def FLOORS(rooms):
+    out = {}
+    for rid in ROOMS:
+        R = rooms[rid]
+        w, d = R.L['size_m'][0], R.L['size_m'][1]
+        out[rid] = (R.ox - w / 2 + 1.5, -d / 2 + 1.5, R.ox + w / 2 - 1.5, d / 2 - 1.5)
+    return out
+
+
+def place_extras(S, rooms, rng, floors):
+    """The chair on its side and the upset tray."""
+    RT = rooms['returns']
+    K = S.KIT
+    cpos, cyaw = RT.chair
+    S.rigid_item(RT, 'The Chair', 'returns.chair-item', 'SM_Chair', {'mesh': K['SM_Chair']['parts'][0]}, (cpos[0] - 0.6, 0.0, cpos[2] + 0.8),
+                 cyaw + 95, (0.25, 0.45, 0.25), 6.0, radius=0.6)
+    tx, _, tz = RT.tray
+    for k, (what, iid, mesh, t) in enumerate(TRAY):
+        mr = {'mesh': K[mesh]['parts'][0], 'tint_r': t[0], 'tint_g': t[1], 'tint_b': t[2]}
+        if ART_TRAY[iid] in K:
+            mesh = ART_TRAY[iid]
+            mr = {'mesh': K[mesh]['parts'][0]}
+        S.rigid_item(RT, f'The {what}', f'returns.{iid}', mesh, mr,
+                     (tx - 1.5 + rng.uniform(-0.5, 0.5), 0.02, tz + 1.2 + rng.uniform(-0.5, 0.5)), rng.uniform(0, 360), (0.06, 0.07, 0.06), 0.3,
+                     radius=0.12)

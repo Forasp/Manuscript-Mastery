@@ -1,0 +1,113 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_TeaChest_117_Open",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.25,
+        0.008,
+        0.225
+      ],
+      "pos": [
+        0.0,
+        0.008,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_TeaChest_117_Open_Front",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.25,
+        0.172,
+        0.0075
+      ],
+      "pos": [
+        0.0,
+        0.188,
+        -0.2175
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_TeaChest_117_Open_Back",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.25,
+        0.172,
+        0.0075
+      ],
+      "pos": [
+        0.0,
+        0.188,
+        0.2175
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_TeaChest_117_Open_Left",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.0075,
+        0.172,
+        0.21
+      ],
+      "pos": [
+        0.2425,
+        0.188,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_TeaChest_117_Open_Right",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.0075,
+        0.172,
+        0.21
+      ],
+      "pos": [
+        -0.2425,
+        0.188,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

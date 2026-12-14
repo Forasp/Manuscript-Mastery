@@ -1,0 +1,90 @@
+schema: 2
+id: inventory-of-the-house
+kind: book
+status: draft
+review: [armenian-reader, javanese-reader]
+title: "An Inventory of the House: Fittings, Furniture and Lamps"
+spine: "INVENTORY · INV · q"
+author: "The Eighth Keeper (Mekhitar of Ani)"
+date: { year: null, display: "the Margin, the Eighth Keeping" }
+
+stratum: 0
+class: 0
+division: 0
+mark: INV
+form: q
+
+language: armenian
+physical:
+  dimensions_cm: [30, 23, 3.5]
+  mass_kg: 1.4
+  binding: "a quarto in plain red goatskin over boards, uniform with the Eighth Register, with four brass corner-pieces engraved with tiny rosettes; each volume’s numeral and wing engraved on a small brass plate let into the spine; the house’s open-hand watermark in the lower margin of every leaf"
+  cover: "Plain cherry-red goatskin, untooled but for a single blind rule round the edge, with four brass corner-pieces, each engraved with a tiny eight-petalled rosette. A small oblong brass plate let into the spine, engraved in neat small capitals with the name of a wing and a numeral. A faint glitter of brass dust in the grain of the leather and in the corners’ engraving."
+  condition: sound
+  colour: "cherry red and brass"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: vestibule
+tells: [imprint-checks]
+
+text: |
+  **Front of House.** The hall of arrivals. Doors, outer, two, barred from within: the bars sound. Desk, oak, a horseshoe, with a brass rail: one drawer locks, and its key turns sweetly. Lamp, oil, one, on the desk. Coat stand, turned beech, one. Card drawers, sixty, all running true. Clock: none. I have put that right.
+
+  The Drop. Slot, brass, one, its lip worn bright at the middle by what has come through. Hopper, ash wood, one, lined with felt; lid on two hinges, both sound. Stairs to the gallery, two, either side of the doors: treads, twenty-two a side. The fourteenth on the left gives a note when trodden, which I have not corrected. It is a pleasant note.
+
+  The long reading room. Lamps, brass, six, on chains, the Fifth Keeper’s; the third chain a link short, mended with a link from the fifth. Table, walnut, one. Chairs, nine, of four patterns, as though bought at four auctions. The bindery beyond: press, oak, one; brazier, one; bone folders, eleven, and a twelfth under the press, which I have left there, as it is evidently content.
+
+  The gallery. Rail, oak, running the whole length of the hall on both sides, with a brass cap at each corner; the rail is warm to the hand, which I attribute to the number of hands. Balusters, turned, two hundred and twelve, of which three are of a newer pattern, and I like those best. Windows, tall, eight, all giving on the one pale prospect, as is the house’s way. Blind-cords, eight, the frayed ones tied off.
+
+  Notice-boards, cork, two, beside the doors. Notices pinned: eleven, of which eight are in the hands of keepers long past, and I have left them, since a notice is not out of date until somebody needs the information. Pins, brass, one tin, and one pin in the cork that nobody can pull. I have stopped trying, in case it is holding up the board.
+
+  Letter-rack, walnut, by the desk: pigeonholes, twenty-four. One partition is broken, and I have not mended it, because the letter in that hole has grown used to the extra room. What the letters are, and whose, belongs to the ledger of the Drop and not to this list. The rack itself I count as sound.
+
+  The floor of the hall. Flags, stone, black and white, two hundred and sixty, one cracked across, which makes it the only flag I can tell from the next. Mats, rush, two, at the doors. Umbrella stand, iron, one: umbrellas in it, none; a walking-stick, one, which was there before my keeping and which I consider to belong to the stand.
+
+  ---
+
+  **The Stacks.** I have counted shelves and not books. Books are another keeper’s labour. Here I give only what a successor will want first. Ladders, library, on rails: nine, rungs sound. Kick-steps: fourteen, two wanting a leg. Window catches: brass, stiff in every room, all giving on the same pale prospect. Oiled.
+
+  The long stair. Each landing opens on a room in another part of the house; I have stopped being surprised by it, but I note it. Steps: I counted them going up and again coming down, and the two counts do not agree. Both are entered. A stair may be allowed one inconsistency. I shall count again in spring.
+
+  A door on an upper landing gives on a room I have not entered. It is dark, the air in it does not move, and I am a clockmaker and not a brave man. Door: one, oak, panelled, sound. Hinges: three, dry. I have oiled the hinges. That much I owe it.
+
+  The shelving itself. Cases, oak, in the hall and the bays, held to their uprights by brass pegs in rows; I counted the peg-holes in one case and stopped at four hundred, the labour being of a kind that adds nothing to knowledge. Shelf-edges: leather-lined, in the older cases, the leather worn to a polish. Ledges to set a book on while the case is open: one to a case, except where the carpenter forgot.
+
+  Book-rests, wooden, nineteen, of which eleven fold. Weights, lead, in the form of snakes, small, twenty-three, for holding a page down; they are cold in the hand even beside the brazier. Magnifying glasses, four: one cracked, one clouded, two good. The cracked one is the best, which I have noticed to be true of glasses.
+
+  The oversize shelving. Racks, five, for folios and guard-books, built low and deep so that a large book may be slid in and not lifted; runners, oak, worn into grooves by the books they have carried. Atlas stand, one, with a sloped top. It is too small for the atlases, and is used for the smallest, which is a good use of it.
+
+  ---
+
+  **The Workshops.** My own first, since I know it best. Benches, two, of my making. Vices, three. Files, a roll of twenty, one missing, which I shall find in a pocket. Lathe, treadle, one, built of patience and a bedstead nobody slept in: the best thing in this house that is not a book. Clocks: two, both mine, both right.
+
+  The scriptorium. Desks, sloped, twelve. Inkwells, twelve: eleven dry, and one full of something that is not ink and is not water and has been there a long time. Left alone. The still room: alembics, copper, two; jars, forty, each labelled in the Sixth Keeper’s fine hand, with a small flower drawn after the name. Contents as labelled. I have tasted none.
+
+  The chandlery. Moulds, candle, tin, forty, two dented. Wick-cotton, three hanks. Tallow, one crock, rancid. Wax: none, which I regret. Snuffers, five pairs, one so old its spring has gone soft and it will only snuff a candle that wants to go out. Entered as found. An inventory is not a confession.
+
+  The bindery, as I find it. Cutting board, beech, one, scored across like an old hand. Knives, paring, six. Plough, one, for trimming the fore-edge, a tool a clockmaker should not admire and which I do. Gilder’s cushion, one, and tip, one, the hairs sound. Nothing here is mine, and I have oiled the screw of the plough all the same.
+
+  The tool-wall of my own workshop. Gauges, brass, nine. Calipers, four pairs. Micrometer, one, mine, and the only one in the house I would lend nobody. Oil-cans, five, all full, since I fill them. Tool-chest, one, with its lid shut: three tools in it not mine and not known to me, which I have put in a row and labelled *found*.
+
+  The paste kitchen of the bindery. Pots, glue, copper, eight. Paste-pots, ceramic, eleven, one with a lid. Brushes, thirty-one, when I stopped, it having become clear that two were the same brush counted twice. Paste: wheat, made fresh, one pot a day, since a day-old pot has opinions.
+
+  The tea-things, which a keeper will want before anything else and which I have put last for that reason. Kettles, copper, three; the third has a spout like a swan, and no keeper has admitted to buying it. Cups, thirty-six, none matching, four cracked, and I take the cracks for a mark of use. Teaspoons, seventeen, a number I find restful. Caddy, tin, one, empty; the tea is elsewhere.
+
+  ---
+
+  **The Undercroft.** Stone, damp, echo. I counted by lamp and by the drip, which keeps better time than the stair. Vaults, five. Beam, one, wanting from the ceiling of the second vault; the joist-pockets clean, the cut old and neat. Taken, I am told, for a press. The ceiling has not noticed.
+
+  The archive aisles. Presses, deal, one hundred and four. In the lowest aisle, a drain, and water standing over it to the ankle, from no river I can find. Pump: none. I have put that right also; it is small enough for one person to carry. The tablet vault: trays, oak, on runners, ninety; seventy-one in use, the rest waiting, as trays do.
+
+  The first vault: empty, whitewashed to the height of a shoulder, and above that left as the mason left it. Candle-niches, nine, five still holding stumps. Benches, stone, two, set into the wall, cold to sit on and good to count from. The echo answers a little later than my own voice, which I put down to the width.
+
+  The third vault: casks, empty, twenty-two; staves sound, hoops rusted. They smell of cold, and a little of apples, from some time when somebody laid in stores. There is no word of who. I have written *casks* and moved on, as one does with a thing that is plainly only casks.
+
+  The fourth vault: crates, packing, pine, thirty, empty, with straw in them. The straw is dry, the only dry thing down here. Labels on the crates, in several tongues, none legible to me. They are not mine to throw out, and I have stacked them by size.
+
+  The fifth vault: shelves, iron, bare. Mats, rush, three, rotted at the edges. Drip, one, from the vault’s highest corner, which I have counted at forty-one to the minute, and which has not lapsed since I first counted it. I have entered it as the Undercroft’s clock. It is the only one in the house that has never needed setting.
+
+  Total of things in the house that are not books, as of this day: six thousand one hundred and three, not counting dust, keys I could not match to locks, or the clocks I have not yet made. I counted them as one checks a clock against the sun. The house has no sun, and agreed.

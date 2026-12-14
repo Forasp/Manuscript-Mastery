@@ -1,0 +1,68 @@
+schema: 2
+id: a-method-of-travelling
+kind: book
+status: draft
+title: "A Method of Travelling, for Young Men Going Abroad"
+title_original: "Methodus peregrinandi"
+spine: "METHODUS PEREGRINANDI · WOLFHART"
+author: "Hieronymus Wolfhart, professor of rhetoric"
+date: { year: 1589, display: "Basel, 1589" }
+
+stratum: 0
+class: 9
+division: 70
+mark: WOL
+form: ""
+
+language: latin
+physical:
+  dimensions_cm: [13, 8, 1.4]
+  mass_kg: 0.1
+  binding: "three small duodecimos in limp vellum with ties of green silk, the title on the spine in a fine brown hand; the book numeral in roman on a vellum plate at the head of the spine"
+  cover: "A small, light book in limp vellum the colour of old cream, curling slightly at the fore-edge so that it never quite lies flat. Two ties of faded green silk, one of them frayed to a few threads. Down the spine, in a fine, small brown hand: Methodus peregrinandi. The vellum is spotted with a few tiny brown dots, like a pear going over, and a vellum plate at the head of the spine carries the book numeral."
+  condition: worn
+  colour: "cream vellum"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: map-gallery
+tells: [imprint-checks]
+
+text: |
+  *Book I. Why a young man should travel, and what he should carry.* There are three good reasons for going abroad: to learn tongues, to learn men, and to learn what one’s own city is by seeing others that are not it. There are thirty bad ones. I have heard most of them in this lecture-room, on the morning after a young man has received a letter from his father.
+
+  Travel, then, but not before twenty, when one sees nothing but taverns, nor after forty, when one sees nothing but faults. Go in company of one, never of three, for three make a party and a party makes a quarrel. And go with your purpose written down, so that when you have forgotten it, as you will at Lyon, you may find it again in your bag.
+
+  Carry little. A good cloak, which is a bed; two shirts, which are a week; a knife, a small inkhorn, paper sewn into a book, and letters of commendation to learned men. Of these the letters weigh least and open most. Carry no weapon you do not know how to use. Carry no opinions at all: you will be given new ones at every inn, free.
+
+  Of tongues. Learn first the speech of the porter, since you will need it at once; then that of the innkeeper, since you will need it most; and last that of the learned, which you already have, and which in an inn is the least use of the three. A man who speaks only Latin abroad is respected by the clergy and robbed by everyone else. Set yourself ten new words a day, and say them aloud to the horse.
+
+  Of money. Carry your funds in three places: a little in the purse, where thieves will look; more in the shoe, where they will not; and the most in a bill upon a merchant of Augsburg or Lyon, which is worth nothing to a thief and a great deal to you. Reckon your expenses nightly, in the column beside the day. A young man who cannot say what he spent on Tuesday will be asked on Friday, by a creditor.
+
+  Of dangers. There are four: water, which you will drink; roads, which you will fall off; thieves, who will be civil; and old friends, who will be at every stage with a new scheme. Against the first, drink wine; against the second, walk the steep places; against the third, keep your cloak buttoned. Against the fourth there is no remedy, but they are generally good company for one evening.
+
+  ---
+
+  *Book II. How to look at a city.* On the first evening in any city, climb the highest tower you are permitted to climb, and draw the city from it, badly. You will learn more from it than from any good one bought in the square. Then come down, and eat, and write what you ate. Posterity is very interested in dinner.
+
+  On the following days, look at the city in this order, which is the order in which it was made. First its walls: their circuit, their gates, and whether the gates are shut at night, and against whom. Then its harbour or its river, and what comes up it. Then its government: who rules, by what title, and how much the people mind.
+
+  Then its learning: its schools, its printers, its libraries, and whether the librarians let you in. Then, last, its food, which you will have studied already, but may now study with a clear conscience. Do not look at everything. A traveller who looks at everything sees one long town from Basel to Naples, with the same church in it.
+
+  Of the inn, which is a city in little. Observe who sits where. The merchant sits by the fire, the carter by the door, the student in the corner with a candle he has not paid for, and the landlord stands in the middle and knows what each of them owes. Ask him for the news of the road, and pay for it with a cup of wine. You will have the whole district’s affairs by the end of it, and a fair guess which are true.
+
+  Of guides and carters. A guide who knows the road will not tell you so. On the first morning ask him a question to which you know the answer, and mark the reply: one who answers truly is worth his wage, and one who answers freely is worth nothing. Never follow, even for a mile, a man who offers to show you a shorter way. There is not one.
+
+  Of the universities. When you come to a seat of learning, go in the first week to hear one lecture of every faculty, even the one you despise, and sit near the door. Then you may say at home what is taught there, and no one will be able to contradict you, since no one else will have gone. Do not dispute in the schools of a foreign city. They keep the better arguments for their own.
+
+  ---
+
+  *Book III. Of the nightly book, and of coming home.* Each night before you sleep, write in your sewn book what you saw that day, in plain words, as if you were reporting to a magistrate who does not like you. Write the distances and the prices. Write what was said to you, and by whom. Do not write what you felt. You will remember that without help, and wrongly.
+
+  Once a week, read the week over, and strike out every sentence that begins “it is said”. Once a month, write to your father, and say less than you have written and more than he expects. Keep the book dry. A traveller’s book that has been in the rain is a book of rumours, and one that has been in the fire is a book of nothing.
+
+  Of the fair copy. At every halt of more than a week, copy your sewn book out fair, leaving a wide margin, and send the fair copy home by a safe hand, never by the post of an inn. Then, should the first book be lost, you have lost only the dirt. Burn nothing, even what shames you. A traveller’s book is the one honest thing he will make abroad.
+
+  Of thanks. To every learned man who receives you, write within three days a short letter of thanks, in his own tongue if you can manage it and in good Latin if you cannot. Do not praise his books unless you have read them, for he will ask which. Praise his house, his garden or his wife’s soup, as the case requires, and he will remember you for the rest of his life.
+
+  When you come home, as you must, do not tell your friends everything. Tell them one thing a week, at supper, briefly, and let them ask. Answer what they ask, and then ask after their own affairs, which have also gone on. A man who has seen Rome is not thereby excused from hearing about his neighbour’s barn. The barn, too, was going up while you were gone.

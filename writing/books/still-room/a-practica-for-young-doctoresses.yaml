@@ -1,0 +1,76 @@
+schema: 2
+id: a-practica-for-young-doctoresses
+kind: book
+status: draft
+title: "A Practica for Young Doctoresses, Read in the Schools of Bologna"
+title_original: "Practica ad novellas doctrices in scholis Bononiae lecta"
+spine: "PRACTICA"
+author: "Maestra Lisabetta da Budrio, reader in the practice of medicine"
+date: { year: 1421, display: "Bologna, 1421" }
+
+stratum: 2
+divergence: { year: 1290, point: "Bologna admits women to its schools from 1290, and within a century half the doctors of Europe are women." }
+class: 6
+division: 10
+mark: BUD
+form: ""
+
+language: latin
+physical:
+  dimensions_cm: [20, 14, 1.3]
+  mass_kg: 0.22
+  binding: "four octavos in pale tawed skin dyed a soft ochre, a plain seal of the schools pressed in blind on each front; PRACTICA inked on the spine, and the part number in arabic on a small plate at the head of the spine"
+  cover: "Soft, slightly napped skin, tawed white and then dyed a warm pale ochre, darker where thumbs have held it. In the middle of the front, pressed blind without gold, a plain round seal: an open book above a flask, with a ring of tiny lettering too worn to read. The spine is lettered in brown ink in a neat book hand, PRACTICA, and the edges of the leaves are a little foxed."
+  condition: worn
+  colour: "soft ochre"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: still-room
+tells: [imprint-wrong]
+
+text: |
+  *To the students of the first year, the class mixed as usual, who have read their Galen and their Avicenna and have not yet been let into a house.* The books tell you what a sickness is. They do not tell you where to stand. This little practica is for the hours between the book and the bed, which are most of the hours a physician has.
+
+  *Of the doorway.* Enter, greet the household, and look at the patient before you look at the flask. The flask will keep; the face will change while you look at it. My own teacher, Maestra Guglielmina, held that half the art is in the doorway. Her colleague Maestro Ranieri held that it was in the flask. He no longer practises.
+
+  Greet the mistress of the house first, then the patient, then the servant who opened the door, who knows more than either. Do not sit on the bed. Do not admire the hangings. Ask where the window is and whether it may be opened, and do not open it yourself. A house that lets you open its window will let you do the rest.
+
+  ---
+
+  *Of the pulse.* Take it at the wrist, with three fingers, while the family talks, because the family will talk. Count it against your own breathing if you have no sandglass. Galen gives a great many kinds of pulse, and you will feel perhaps four. That is enough. Feel those four well, and say less about the others than your examiners did.
+
+  A case from my second year of practice: a wool-merchant of Strada Maggiore whose pulse ran like a hare. I was ready to bleed him. Maestra Guglielmina, behind me, asked his wife since what hour he had been waiting for the physician. Since the morning bell. We sat and talked of wool until his pulse lay down like a dog.
+
+  *Of the flask.* Look at the water in a good light, which is the light of a north window at mid-morning, never a candle’s, which makes every water look choleric. Hold the flask at the height of your eyes and no higher, as if it were a cup you had been offered and did not mean to drink. Note the colour, the cloud, the ring.
+
+  ---
+
+  Then set the flask down and forget it for a while. A flask tells you what the body has done, not what it is doing, and the patient is still doing things. Maestro Ranieri would read a flask for as long as it takes bread to rise, and miss that the man had a fever you could warm your hands at.
+
+  *Of questions.* Ask them in this order: what hurts; since when; what was eaten; how slept; what has been taken, and on whose advice. The last answer will be a neighbour, an aunt or an apothecary of the Mercato di Mezzo, and you must not show what you think of any of them. Some of them are right.
+
+  *Of the regimen.* The regimen is the six things not natural: the air; food and drink; sleep and waking; exercise and rest; what is kept and what is let go; and the passions of the mind. Of these the patient will keep perhaps two. Choose which two before you leave the house, and tell them only those.
+
+  ---
+
+  A case: a notary’s widow of San Vitale, told by three physicians before me to give up wine, cheese and her evening walk. She had given up all three and was worse. I gave her back the walk. She kept to the rest for my sake, was well by the feast of San Petronio, and has sent me a cheese every year since.
+
+  *Of the sick child.* Kneel, so that your eyes are lower than the child’s; a physician standing is a tower, and children do not confide in towers. Let the child hold your cloth or your ring while you look at the throat, and ask the mother what it will eat, and believe her before the books. Maestra Guglielmina kept a paper of dried figs in her sleeve for this purpose, and cured more tempers with it than with any water.
+
+  *Of the apothecary.* He is not your servant and you are not his. Write your prescription in a hand he can read, and name the quantities, for a physician whose hand cannot be read has two patients, the sick one and the apothecary. Go once a year to the shop in the Mercato di Mezzo and watch the weighing. An apothecary who is watched weighs honestly, and one who is trusted does so too, mostly.
+
+  *Of the fee.* Speak of it at the first visit and not the last; a sum named at the door is a bargain, and a sum named at the bedside is a demand. Take less from the widow than from the notary and say nothing of it to either. Keep an account with dates, because Bologna is a city where everyone remembers a debt, and not always yours.
+
+  *Of the night watch.* A sick-room at the third hour of the night is a different country. The patient is frightened, the household is tired, and the physician is the only one allowed to be calm. Sit where the patient can see you without turning, keep the lamp behind you, and speak seldom and low. In my fourth year I sat out a night with a tanner’s daughter and said nine sentences, and her mother thanked me for every one.
+
+  *Of the diet of the sick.* The books give a diet for each humour, and the kitchen has the broth it has. Begin from the kitchen. A thin broth of fowl, taken warm and often, does more than a perfect barley water refused, and the cook who makes it will make it better if she is told why. Cooks are the surest allies a physician has in this city, and the least thanked.
+
+  *Of the dying.* Not every case is to be won. When you are sure, tell the household in a room apart, and send for the priest or the notary if they wish it; do not tell the patient what the patient has already told you with the eyes. Stay to the end if you are asked. A physician who leaves at the last hour is remembered for it, and so is one who stays, and I have been both.
+
+  *Of your own health.* Eat before you visit and sleep after. Maestro Ranieri held that a physician stands above the six things not natural, and fainted at a patient’s door in his fourth winter of doing without dinner. The patient revived him with soup, and the household has told the story at every christening since.
+
+  *Of sending for a colleague.* Send for one without shame, and before you need to. A physician who sends when the case is lost is asking for a witness. One who sends while it is still in doubt is asking for a second pair of eyes, and will be sent for in her turn. Bologna is a small city, and full of doctors. Be the one who sends early.
+
+  In my first year Maestra Guglielmina sent for me, a girl of seventeen, to a case she had in hand, asked my opinion at the bedside, and took it. I was wrong. She thanked me before the household and corrected me in the street. That is how it is done. I have done the same for every student since. The thanks I give indoors. The street I keep for us.

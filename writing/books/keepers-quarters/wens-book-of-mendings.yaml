@@ -1,0 +1,82 @@
+schema: 2
+id: wens-book-of-mendings
+kind: book
+status: draft
+review: [chinese-reader]
+title: "A Book of Mendings, and What Was in the Books"
+spine: "MENDINGS"
+author: "Wen Shuyi, the Fourth Keeper"
+date: { year: null, display: "the Margin, the Fourth Keeping" }
+
+stratum: 0
+class: 0
+division: 20
+mark: WEN
+form: ""
+
+language: classical-chinese
+physical:
+  dimensions_cm: [26, 17, 2.5]
+  mass_kg: 0.25
+  binding: "twenty fascicles of yellow-dyed paper, stab-sewn with doubled silk, in a folding case of dark blue cloth closed with bone pegs; each entry begins with a tiny ink sketch of the book’s spine in the margin, then the brisk brush hand; the house’s open-hand watermark in the lower margin of every leaf; a paper title-slip on the case reads MENDINGS, and each fascicle’s numeral is brushed on its lower cover. The four fascicles are alike, the fourth a little thicker, its sketches of spines crowded closer together"
+  cover: "A folding case of dark blue cloth, crisp at the corners, closed with two bone pegs through cloth loops. A narrow paper title-slip brushed in small brisk characters. Opened, the first leaf shows a column of tiny drawn spines down the margin, each a few strokes: a round back, a flat one, a split head, one with a tassel."
+  condition: sound
+  colour: "dark blue"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: keepers-quarters
+tells: [imprint-checks]
+
+text: |
+  How to mend belongs in another book. This is what was in them. While a book lies under the stone with its paste drying it has nothing to do but be read, and neither have I, and we pass the time together.
+
+  A herbal from a southern city, the spine gone at the head. While it was under the stone I read the second fascicle: of a grass that cures nothing and is grown for its smell. I should like to grow it. There is nowhere in this house to grow anything, and I have asked.
+
+  A sea-captain’s book of complaints. Re-sewn. He complains of his owners, his mate, the price of rope and the wind, and of the wind at length. He never once complains of the sea. I think he held it to be beneath complaint, as one does not complain of one’s mother to strangers.
+
+  ---
+
+  A grammar for a language with no word for late. A new spine. They had a word for early and a word for not yet, and nothing between not yet and done. I read the chapter twice to be sure. A people with no word for late must have been very forgiving, or very punctual, and the grammar gives no sign which.
+
+  A cookery book from a river country, which says that rice should be washed once. I wash it three times, as my mother did and hers. We argued about it for the month it was in the Bindery. Neither of us moved. It is a good book, and it is wrong about rice.
+
+  The regulations of a ferry on a wide brown river: what a passenger pays, what a goat pays, what a cart pays empty and laden. A man carrying a pig is charged as two men, and a pig carrying nothing as half a man. I have thought about this more than I should. It seems fair to everybody but the pig.
+
+  ---
+
+  A farmer’s almanac from a country of melons, its tail gone. It fell open at the melons every time I set it down. Somebody there had cared about melons more than anything else in the book, and by the time it came out of the press, so did I. They are to be lifted off the earth and set on a tile, so the rot cannot reach them. I shall never lift one.
+
+  A book on training hawks. A new head. It taught me nothing about hawks and a great deal about patience, which the author seems to have believed he invented. A grey feather lay between two of its leaves, too small to be a hawk’s. I left it where it was. It was not mine to move.
+
+  A beekeeper’s year, kept by a woman who wrote of her hives as of difficult relations: who was sulking, who had left home, who had married badly into the hive by the wall. Re-sewn. At the back, a list of who in the village owed her honey. Several names had paid. Most had not. She seems not to have minded.
+
+  ---
+
+  A book of tide-tables for a river mouth, the high water of every day set against the phase of the moon. Re-sewn. A column at the side gives the days the tide came in late, and for each a reason: a wind, a rain, a full moon, and once only “sulking”. I like to think the river had moods. I like it better that a harbour clerk was allowed to say so.
+
+  A manual of manners for the court of a western kingdom, bound in red leather gone brown. A new cover. It explains at great length how to enter a room, whom to bow to first, and how long to remain bowed. It says nothing at all of how to leave, as if the authors had never imagined that anyone would want to.
+
+  A collection of riddles from a mountain people, with each answer printed upside down at the foot of the page. Re-sewn. I read the answers first, as everyone does, and then the riddles, which spoiled neither. The best asks what a man can give away and still keep. The answer is his word. I had guessed it, and did not say so to the book.
+
+  ---
+
+  A book of the names of clouds, each with its weather and its temper, from a country of wide plains. A new spine. It has thirty names for the cloud before rain and none for the sun, which, the author remarks, needs none, being so seldom mistaken for anything else. I held it up to the skylight to check, and was not able to disagree.
+
+  An account-book of a village tea-house: tea, cakes, the mending of chairs, a pot broken by a magistrate and entered under “honoured guest, no charge”. Re-sewn. The owner’s sums are always a coin short at the foot of the page, and always put right by the next. I came to think he did it on purpose, to have something to look forward to.
+
+  A gazetteer of a small inland town, quite unremarkable, its fascicles out of order. A new head. It records the town’s wells, its bridges, its three physicians and its one honest man, the last in a footnote, with the street he lived in. I looked for the street on the town’s plan at the back, and found it, a short one by the river. It seemed the right sort of street.
+
+  ---
+
+  A script for a puppet play, with stage directions longer than the speeches. Re-sewn. One of them, in the middle of the longest speech, reads: here the puppeteer may rest his arm. I had to put the book down. I have not been so pleased with a stage direction in all my years.
+
+  A teacher’s book of problems about grain: so many measures of rice, in so many sacks, shared among so many hungry men. Re-sewn. The answers at the back are nearly all wrong, and wrong in the same direction, as if one clerk had made the same slip each time and nobody had ever told him. I worked out three, and said nothing. A book can be mended and a clerk cannot.
+
+  ---
+
+  A book in a script I cannot read. I read the paper instead: good fibre, a firm sheet, and the hand changing halfway through from a slow copyist to a quick one, as if the first had been called away to supper and the second was hungry. I could not read a word, and I knew which of them wanted his meal.
+
+  The record of a lawsuit between two neighbours over a goat that ate a third neighbour’s washing. It runs to four fascicles and was mended in one. The judge’s ruling is lost to the mice of some other house. As far as I can tell from the evidence, the goat won.
+
+  Every book that comes to the bench has been read by somebody before me, and it tells me, if I let it, a little about them: what they read slowly, where they stopped for tea, what they kept between the leaves. None of it is any use to the mending. I write it down here because it is the part I remember.

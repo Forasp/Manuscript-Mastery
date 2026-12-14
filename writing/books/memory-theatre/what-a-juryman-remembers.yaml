@@ -1,0 +1,67 @@
+schema: 2
+id: what-a-juryman-remembers
+kind: book
+status: draft
+title: "What a Juryman Remembers: an Answer to Mr Penhallow, by One Who Sat"
+spine: "JURYMEN"
+author: "Samuel Tapley, cheesemonger, of Wood Street, foreman"
+date: { year: 1789, display: "London, 1789" }
+
+stratum: 0
+class: 1
+division: 45
+mark: TAP
+form: ""
+
+language: english
+rewrite_of: a-logic-for-jurymen
+physical:
+  dimensions_cm: [17, 10.5, 1]
+  mass_kg: 0.14
+  binding: "three thin octavos in blue paper boards with a plain buff spine and a printed paper label, a woodcut on each title-page of a row of men in a box; JURYMEN on the label with an edition star, and the part numeral in roman on a small plate at the head of the spine"
+  cover: "Thin boards covered in a coarse blue paper, the blue of a sugar-loaf wrapper, faded nearly grey along the top edge where the sun reached it on a shop shelf. The spine is plain buff paper, with a small printed label: JURYMEN, and a little star beside it. Inside the front board, opposite the title, a rough woodcut of twelve men in a wooden box, all in hats, all looking the same way. A small plate at the head of the spine with the part numeral."
+  condition: worn
+  colour: "blue"
+
+length: excerpt
+effects: []
+yield: { read: 2, shelve: 1 }
+room: memory-theatre
+tells: [imprint-checks]
+
+text: |
+  *To the Reader.* Mr Penhallow of the Inner Temple wrote a little logic for jurymen, and a copy came to me, the rest of the printing being pulped, I hear, for its preface. It is a good book for counsel. I write this one for jurymen, being one: a cheesemonger of Wood Street, who has sat four sessions at the Old Bailey and been foreman of one.
+
+  Mr Penhallow says a witness may be honest and mistaken. So he may. But in the jury-room we did not remember what the baker said. We remembered how he said it, standing very straight with flour in his eyebrows, and that he looked at the prisoner kindly. Twelve of us remembered that. Not one remembered the clock.
+
+  Here is what twelve tradesmen carry out of the court and into the jury-room, by my experience, the strongest first: the faces of the witnesses; counsel’s jokes; the prisoner’s coat; the length of the day; and a long way after, anything the judge said. Mr Penhallow would have us keep the evidence. We keep the people who gave it, which is not the same, and not always worse.
+
+  The length of a trial at the Bailey is not what Mr Penhallow supposes. The sessions sit eight days, and a prisoner may have a quarter of an hour, and a murder an afternoon. I have sat on a jury that tried nine prisoners before dinner, and what I remember is that the fourth of them had a limp.
+
+  Of the judge I will say this. He summed up for forty minutes in a voice like a bell in a cellar, and we heard the first five and the last two, and the rest is gone from every man of us. We have since compared. The only thing we all remember is that he took snuff, and that on the second pinch he sneezed upon the word *evidence*.
+
+  ---
+
+  We put it together as a shop takes stock. Each man says what he has, and the others say whether they have it too. One remembers a brown coat; four remember it brown, two blue, the rest no coat at all. A thing only one man has we set aside, like a cheese only one customer will call good. A thing eight have, we put on the counter.
+
+  We were locked in, in my first session, with a jug of water and a bad fire, from four in the afternoon until the following noon, and a man who went to sleep was waked by the others because he would otherwise have been right. In the long hours the mind rubs a case smooth, as the hand rubs a shilling. By morning the witness’s kindly look had become a certain honesty, and the prisoner’s thin neck a certain guilt, and neither was evidence, and we should have said so had anyone asked.
+
+  Some memories are not to be put on the counter. Mr Lanyon, a hatter, remembered that the prisoner had winked at him; Mr Lanyon was quite sure of it and quite alone. We did not tell him he had dreamt it. We said, one after another, that we had not been looking in that direction, and Mr Lanyon saw the room and agreed, and the wink went down among the things only one man had.
+
+  The case Mr Penhallow makes his example of, the baker and the clock, was mine. I sat on it at the October sessions of 1785, as foreman. The prisoner was charged with taking a watch in Wood Street at nine at night. The baker swore he had sold the prisoner a loaf in Cheapside at nine by his shop clock, and had his coat to the colour.
+
+  Counsel for the Crown made us laugh three times, and the third was at the clock. It was fast, he said, as all Cheapside knows. At the baker’s nine it was half after eight, and Wood Street is five minutes from Cheapside for a man in a hurry. Mr Penhallow’s book stops there: “A witness may be honest and mistaken at once; most are.”
+
+  ---
+
+  We did not remember the clock. We remembered the baker. Then Mr Cullis, an oilman of Bread Street, said that he bought his bread there and the clock had been right all that week, for he had set his watch by it on the Monday and been late for nothing since. Mr Burkitt the hosier remembered the same. Two is not eight. But we had the baker as well.
+
+  We acquitted, and the prisoner went home to Shoreditch. Afterwards I went to the shop for a loaf and asked. The baker’s wife had put the clock back on the Monday, being tired of all Cheapside laughing at it, and had told nobody, because nobody asked her. Counsel had not. Mr Penhallow had not. The jury had, by way of Mr Cullis’s watch.
+
+  I sat as a plain juryman in the January sessions. A woman was accused of pawning a neighbour’s tea-service, and she spoke for herself, short and clear, for ten minutes, and sat down. Not one of us could afterwards repeat a word of it. All twelve could say that her bonnet was mended at the strings with blue thread, and eleven of us acquitted her at once, and the twelfth said the thread was not the evidence, and went on saying so for an hour, and then acquitted her too.
+
+  I asked the turnkey once why so many jurymen, men of sense in their shops, go home from the Bailey remembering nothing. He said they remembered all of it, and nothing was only the word for what they could say. I think he is nearer than Mr Penhallow. A juryman has the case in him as a cheesemonger has his cellar, every shelf in its place and no list.
+
+  I have a little advice for a juryman called for the first time. Take no notes, for you will not read them. Look at everything, and especially at what is not the witness: the bench, the dock, the clerk, the clock. On the first evening in the jury-room, before anyone has said what he thinks, say what you saw, and listen to what your neighbour says he saw. You will be astonished how different it is, and wiser than counsel on the road home.
+
+  So I say to Mr Penhallow, with respect: a witness may be honest and right at once, and some are, and counsel is paid to make them seem otherwise. A juryman does not remember the law. He remembers who looked at whom, how a man stood, and which of his neighbours buys his bread where. Twelve bad memories, honestly put together, make one good one. That is what we are for.

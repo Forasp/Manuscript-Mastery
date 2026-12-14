@@ -1,0 +1,76 @@
+schema: 2
+id: the-kings-ledger-of-burnings
+kind: book
+status: draft
+title: "The Ledger of Burnings"
+spine: "LEDGER OF BURNINGS"
+author: "Kept by the last king of the Ash Throne"
+date: { year: 1159, display: "the Cold Hall, the last winter of the 1,207th year of the Fire" }
+
+stratum: 4
+class: 3
+division: 35
+mark: LED
+form: ""
+
+language: pyre-script
+physical:
+  dimensions_cm: [38, 25, 6]
+  mass_kg: 2.9
+  binding: "a tall account-book in boards of black-lacquered cedar, covered in a hide gone hard as horn, with iron corners and an iron clasp; the leaves ruled in two columns in faded red; the whole text block charred through at the fore-edge and smouldering at the cracks, as if it had been put on a fire and taken off it a moment later, every moment since"
+  cover: "A tall, heavy account-book bound in black lacquered boards under a hide gone hard and shiny as horn, with iron corners and a plain iron clasp. Pressed into the front board, the brazier-and-crown of the Ash Throne, rubbed nearly smooth by hands. The fore-edge is charred black right through and glows a dull red along every crack, and a thin thread of smoke rises from it and never thickens. A scorched ribbon marks a page close to the end."
+  condition: worn
+  colour: "black"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: hot
+    trigger: carry
+    ends: counter:douse
+    note: "Too hot to hold, and it has been hot a long while: the hand lets go at once. Douse cools it until it is shelved."
+yield: { read: 4, shelve: 1 }
+teaches: [ash-stack:the-cooling]
+teaches_at: { "ash-stack:the-cooling": 17 }
+puzzles: [ash-stack.cooling]
+room: ash-stack
+tells: [hot]
+
+text: |
+  # The Ledger of Burnings
+
+  *Kept at the Throne in two columns, as every king of the Fire has kept it: what was burned, and what was taken. Carried forward from the ledger of my father, which I burned at my crowning, as he burned his father’s.*
+
+  **Brought forward.** My fathers’ columns ran to four thousand leaves, and I have them all in me. I give the sum. In the first year of the Fire, when the Roman fired the ships in the Great Harbour and the fire went up into the city: the Library at Alexandria, entire. Taken: everything that was known. Then Pergamon, then Rhodes, then Antioch and Athens and Rome. Then the law-codes and the star-tables, the plays and the hymns, the marriage-contracts and the bills of sale. Then the cities whose names are only in this column now.
+
+  ---
+
+  **My own.**
+
+  Burned: a book of charts of the western coasts, the last. Taken: the coasts. I know every rock of the western shore, and I have never seen the sea.
+
+  Burned: the tax-rolls of the river provinces, nine hundred leaves. Taken: who owed, and what. Nobody owes anything now.
+
+  Burned: a grocer’s tally from the lower town, nine lines. Taken: the price of lentils in a dry year, and that a woman called Thais owed four coppers and was good for them.
+
+  Burned: a child’s copybook, the letters from alpha to omega, over and over, each line better than the last. Taken: the letters, getting better.
+
+  Burned: a letter from a soldier on the frontier to his mother, never sent. Taken: that the figs were early at the camp, and that he was sorry about the gate.
+
+  Burned: a kitchen boy’s map of this palace, drawn in charcoal on a shutter, showing where the warm places were. Taken: where the warm places were. They are not warm now.
+
+  Burned: *The Last Pyre*, my scribe’s account of these days. He wrote it slowly. Taken: that he wrote it slowly, and why.
+
+  Burned: *A Catalogue of Books Not Yet Burned*, the last edition, one leaf. Taken: one title, its own.
+
+  ---
+
+  There is nothing else. The searchers have come back from every province with empty carts. The braziers in the Hall are out. I am warm only when I burn, and I have only this.
+
+  In the first leaves of my fathers’ ledger, the old clerks wrote of shelves, as of a thing to be put an end to. A shelf, they said, was a board along a wall, and the books stood on it upright, side by side, and nobody came for them. They were not taken. They were kept. The rooms they stood in were cool, even in summer, and a reader might sit in one all day and go away with nothing, and come back in the morning, and the book would still be there.
+
+  Of everything my fathers burned, that is the one leaf I have taken out and looked at every night this winter.
+
+  Burned: this ledger, tonight, in the Cold Hall, by my own hand. Taken:
+
+  A shelved book is a book nobody is burning.

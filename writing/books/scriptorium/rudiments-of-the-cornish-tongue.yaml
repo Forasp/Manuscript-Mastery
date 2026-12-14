@@ -1,0 +1,79 @@
+schema: 2
+id: rudiments-of-the-cornish-tongue
+kind: book
+status: draft
+review: [cornish-reader]
+title: "Rudiments of the Cornish Tongue, as It Is Still Spoken by the Old People of Mount’s Bay"
+spine: "PENROSE · CORNISH"
+author: "Hugh Penrose, schoolmaster of Penzance"
+date: { year: 1768, display: "Penzance, 1768" }
+
+stratum: 0
+class: 4
+division: 10
+mark: PEN
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [17, 10, 1.2]
+  mass_kg: 0.14
+  binding: "each volume a thin octavo in grey-blue paper boards with a back of plain undyed sheep, sewn on two cords, the edges uncut; a woodcut of a pilchard boat under sail on each title-page; PENROSE · CORNISH in ink on a paper label, and the part numeral in roman on a plate at the head of the spine"
+  cover: "Grey-blue paper boards, faded to the colour of a winter sea at the edges and spotted brown with damp at the foot. The back is plain pale sheepskin, rubbed and soft. A small paper label on the front, in a schoolmaster’s neat ink: RUDIMENTS OF THE CORNISH TONGUE, and under it, smaller, Mount’s Bay. A faint scale of something silver, a fish scale perhaps, is pressed into the lower corner."
+  condition: worn
+  colour: "grey-blue"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: scriptorium
+tells: [imprint-checks]
+
+text: |
+  *To the Reader.* This is a grammar of the Cornish tongue as I have heard it from the old people of Mousehole, Newlyn and the parish of Paul, who learned it at the knee and have nobody now to speak it to. I write it knowing that a grammar is a book for learners, and that this tongue has none. It has only rememberers.
+
+  I took it down over three pilchard seasons, on the quays and at the cellar doors, while the young men were out with the seines and the old people had time to talk. They would not talk for nothing. I bought fish. My lodging smelt of it for three years, and my landlady has asked me not to write another grammar.
+
+  ---
+
+  The old woman would not give me the word for the sea until I had bought fish of her, and then she gave me three. One is for the sea, one for the sea at work, and one she would not explain. ‘You’ll know it when you’ve been out,’ she said, in English, and went in.
+
+  The first of the three is *mor*, and I am sure of it, for everyone says it alike. The other two I have spelt differently every time I wrote them down, and she laughed at each spelling. The tongue has lost its own way of writing, and I must write it in English letters, which were not made for it.
+
+  *Of the Sounds.* It has the hard *th* of *thin* and the soft one of *this*, and they are two letters to the ear, though English writes them alike. It has a sound deep in the throat, as the Scotch have, which the old men use and the old women soften. And it lets a word run into the next as the tide runs into a cove.
+
+  *Of Place-Names.* The old people could not have told me the sense of half the names they live among, but the names themselves are a grammar, written on the land. *Tre* is a homestead, *pol* a pool, *pen* a head or end, *porth* a cove, and *carn* a heap of rock. A man who knows these five will read the whole coast from Penzance to the Land’s End as I read a page, and a stranger from London who cannot say Trewoofe or Porthcurno will be corrected by every child on the quay.
+
+  Of the spelling I have said that the old tongue has none of its own. A learned Welshman came into these parts in the old Queen’s time and wrote down what he heard in his own way, which is a good way, and which nobody on the quay can read. I showed his book to the old woman of the cellar. She turned it about in her hands, and said it was a pretty thing, and asked if it was for the fish.
+
+  ---
+
+  *Of Nouns.* A noun is a man or a woman, as in the Latin, but the old people do not know it by rule. They know it as they know which of their neighbours is which. *An mor*, the sea, is a man. *Benen* is a woman, and so is *kath*, a cat; and the cat and the woman behave alike in grammar, as in other things.
+
+  *Of the Softening.* This is the hardest point, and the oldest. The first letter of a word softens after certain others. *Benen*, a woman, but *an venen*, the woman. *Kath*, a cat, but *an gath*, the cat. *Tas*, a father, but *y das*, his father. An old man of Paul explained it to me so: the word leans on the one before it, as a tired man leans on a wall.
+
+  *Of Number.* *Onan, dew, tri*: one, two, three. The women of the fish-cellars still count the pilchards into the barrels in Cornish, by the hundred, though they speak English to the merchant. They say the English numbers go too slowly for fish. I timed them, and it is true.
+
+  The count of the fish is the one place where the old numbers are strictly kept. A hundred of pilchards is more than a hundred, by an old reckoning of the cellars, and the women know to a fish how much more, and cheat on neither. The merchants’ clerks, who count by the book, are always a few fish short and never know why.
+
+  The only greeting I heard given in Cornish, besides the cry of the huer, was the morning word of the old men on the quay. They say it without breaking step and do not look to see if it is answered. The same word, said by the same man to a woman, is pitched a little higher, and I have not found a rule for it.
+
+  ---
+
+  *Of the Verbs* I have little to set down. The old people use few, and use them hard. When a thing must be said quickly, the verb comes first, before the man who does it, so that a whole boat can be told to haul before anyone has decided who is hauling.
+
+  *The huer’s cry.* On the cliff above the bay in the season stands the huer, with a bush in each hand, watching for the shoal. When the water darkens he cries *Hevva!*, and the town runs down to the boats. The English boys cry it too, at play, and do not know that they are speaking Cornish. It may outlast the rest.
+
+  I went out in the seine-boat one evening, to see the hauling. The huer called from the cliff, and the boat’s master gave his word in a Cornish I could not follow, and the men rowed to it as to a drum. No man spoke while the net was shot. It was a half hour of work in which not a word was said in any tongue, and I think now that it is the oldest speech of all.
+
+  *Of Sayings,* in English, for the old people would give me them no other way: a boat with an old man in it does not drown, for the sea is tired of him. Never count the catch on the water. The fish you lost is the one they will ask about. A man who talks at the seine is a man who is not hauling.
+
+  The old people know the Creed and the Lord’s Prayer and the Commandments in Cornish, and no other long piece, and they have them by rote and not by sense. When I asked an old man to say it slowly for me to write down he could not; it came out only at its own pace, like the tide. I took it down in three goes, and he corrected me after each, and the third version he allowed.
+
+  The wind has more words in Cornish than I can set down, and the old men on the quay use them as an English sailor uses a compass. There is a wind that brings the pilchard and a wind that keeps it out, a wind that is good for drying nets and a wind that is good for nothing but talking. I have been told that there is a wind that is only a draught under a door, and that I have lived in a house full of it.
+
+  The children speak English. They hear the old tongue from their grandmothers, as one hears the sea in a shell, and when I ask one of them what a word means she says she does not know, but that it is her grandmother’s. That is a good answer, and I wrote it down. It is the whole of the evidence, and I give it as I found it.
+
+  ---
+
+  A gentleman came this summer from London to hear Cornish, and was taken to an old woman who scolded him in it for an hour. He wrote it down as a specimen and went away content. She told me afterwards what she had said. I have not put it in this grammar. I have been out with the seine twice since, and I still do not know the third word for the sea.

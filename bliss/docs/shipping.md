@@ -1,0 +1,416 @@
+# Shipping a game to the web: the static bundle
+
+A Bliss game ships to the web as a **static bundle**: a directory, and a zip of it, that plays
+the project from any static or self-hosted web server with no server API behind it: a CDN, object
+storage, or a plain file server. Open its `index.html` and it boots straight into the start scene.
+`tools/export_static.js` makes it, and `tests/static_boot.js` checks it.
+
+The dev server (`server/serve.py`) is not involved, and neither are any of its `/api` routes.
+
+## What is in it
+
+```
+index.html          the player page (shell/game.html), titled and iconed for the game
+static_fetch.js     answers the page's fetches from the packs (shell/static_fetch.js)
+bliss.js            the engine's loader, and the shell scripts:
+rhi_webgpu.js  rhi_lighting.js  bliss_net.js  bliss_audio.js
+icon.svg|png        the page icon, when the project names one
+sprites/            sprites, as plain files (the shells draw them through <img>)
+data/dir.json       every packed file: [pack, offset, length, gzipped, content type];
+                    every room's spans (Room by room, below)
+data/0.pack ...     everything else: bliss.wasm, the game's data pack (game_data.bdp, when
+                    its build has one), published/ (index, scenes, meshes, materials and
+                    their maps, fonts), audio/
+```
+
+**Packs: few files.** Static hosts often cap or slow down large file counts, and
+a game's publish is thousands of files (meshes, material maps, clips). So the bundle packs
+everything the page fetches into a few packs of `--pack-mb` each (default 32 MB), and lists every
+member in `data/dir.json`. Loaded first, `static_fetch.js` answers the page's own `fetch()` of a
+listed path from its pack. Anything not listed goes to the network unchanged.
+- **Range or whole.** A member is read with an HTTP Range request. If the host ignores Range
+  (it answers 200 with the whole pack), every pack is then fetched whole, once, and kept. The
+  first request is made alone, so a host without Range never downloads a pack twice.
+- **The first pack is the boot.** It holds `bliss.wasm`, the published index, the start scene
+  and the fonts, and closes there. A host without Range boots after one pack; the rest is fetched
+  as the game asks for it.
+
+**Compression without trusting the host.** A member is stored gzipped when that saves 10% or more:
+the wasm, scenes, meshes, JSON and fonts. The page decompresses it itself (`DecompressionStream`),
+so nothing depends on the host's `Content-Encoding`, which varies by host and is not documented
+for all. Images and audio are already compressed and are stored as they are. A pack is an opaque
+file, so no host re-encodes it.
+
+**Browser floor.** `DecompressionStream`: Edge and Chrome 80, Firefox 113, Safari 16.4.
+
+**What it needs from the host:** nothing but files. Served over `http(s)://`, not opened as
+`file://`, because browsers do not let a page `fetch()` from disk.
+
+## Room by room
+
+**Since 2026-11-28.** A bundle is laid out room by room, and the page fetches room by room
+(`docs/lighting.md` ▸ Room-by-room streaming).
+
+**The layout.** The export asks the engine, scene by scene, which room uses each mesh, material
+(with its maps) and clip, and which rooms a Portal joins (`bliss_render_asset_rooms`,
+`bliss_render_room_links`, `bliss_render_room_will_wake`). Then:
+- every file goes with the nearest room that uses it, counted in portals from the start scene's
+  awake rooms; what is under no room counts as the start;
+- among rooms equally far, or where a game joins its rooms by doors of its own and the scene has
+  no Portal, rooms nearer in space to the start come first;
+- the start scene's rooms come before other scenes' rooms, and files no scene names come last;
+- `data/dir.json` (version 2) lists every room's byte spans: `"rooms": { "<room>": [[pack, offset, length], ...] }`.
+
+**The reads.**
+- When a room becomes wanted, the page asks `BLISS_STATIC_API.prefetch(room, prio)`. That fetches
+  the room's spans, one Range request each, and every member inside them is then read from memory.
+- A drawn room's spans go at once. A room one portal away waits until the boot's and the drawn
+  rooms' own reads are done.
+- Fetched spans are kept under a budget (`export.cache_mb`, default 96 MB), least recently read
+  dropped first.
+- A host without Range is read in whole packs, as before.
+
+**Measured.** A real game's 30-room level (262 MB bundle), in Edge from
+`tools/static_server.js` throttled to 25 Mbps and 40 ms RTT (`tests/stream_measure.js`, CDP
+network emulation):
+
+| | everything at boot (322aa8c) | room by room |
+|---|---|---|
+| first playable frame | 134.8 s, 152.5 MB received | **14.3 s, 56.7 MB** |
+| the start room complete (every mesh in, every material's images loaded) | 214.6 s | **21.1 s** |
+| into the next room, after 5 s in the start room | 32.5 s to complete, 105 MB more | **8.0 s, 18.5 MB** |
+| ...with the next room named for prefetch 10 s before | | **0.15 s, nothing more** |
+| sent by the host in all, to the end of the run | 424.8 MB (images released and fetched again) | **61.3 MB** |
+
+- **Received** counts what Edge's network layer reported (`Network.dataReceived`). It reads
+  about a third over what the host sent, the same in both runs.
+- **That level joins its rooms by doors of its own**, not Portals. So nothing is prefetched
+  unless the game names the rooms behind its doors (`world_render_prefetch_region`); the "named
+  for prefetch" row is what that gives.
+- **The move into a room** was made by placing the player in the nearest sleeping room's box;
+  the level has no Portal to use.
+- Re-run with `node tests/stream_measure.js <bundle> --mbps 25 --rtt 40 [--hint]`.
+
+## Boot (2026-11-28)
+
+**What a player waits for:** from navigation start to the first playable frame. The page keeps its
+own clock in `window.BLISS_BOOT` (`shell/game.html`), with one mark per step: `script`, `runtime`,
+`init_start`/`init`, `engine_ready`, `files`, `index`, `config`, `scene_fetched` (plus
+`scene_build_ms`, `scene_bytes`), `scene`, `assets`, `fonts`, `lighting`, `first_frame` (plus
+`first_frame_cost`) and `game_ready`.
+
+```sh
+BLISS_CHROMIUM=<edge> node tests/boot_profile.js <bundle> [--runs 5] [--throttle 25,40] [--json out.json]
+BLISS_CHROMIUM=<edge> node tests/boot_cpu_probe.js <bundle>   # CPU profile per boot step; build with --profiling-funcs for names
+```
+
+Each run is a cold boot in a fresh Edge, served by `tools/static_server.js` on 127.0.0.1. It prints
+the median of each step.
+
+**What changed in the boot:**
+- **The start rooms load from the page's first moment.** The export names the start scene's awake
+  rooms (`BLISS_STATIC.boot_rooms`). `static_fetch.js` reads their blocks as soon as the wasm's
+  read has shown the host answers Range, so they load while the wasm compiles and the engine
+  starts. Before, nothing was asked for until the scene had been built.
+- **A room's block in pieces, meshes first.** Inside a room, the export orders meshes, scenes and
+  materials first, then textures, then audio. The page reads the block in pieces of about 4 MB,
+  cut at file boundaries, two at a time. A page read of a file whose piece is still queued starts
+  that piece at once.
+  - Reading every piece at once took all six connections Edge gives a host, and the start scene's
+    own read queued behind them (8.5 s at 25 Mbps).
+- **The render stream's exports compose the world once per change.** `bliss_render_asset_wants`,
+  `bliss_render_room_wanted` and the export's queries each ran `update_world()` on every call. The
+  audio prewarm called one per AudioSource, which cost 168 ms on the house. They now share one
+  composition, keyed on the frame, the tick, the object count and the world's own compose count
+  (`wants_compose`, `shell/render_stream.inc`).
+- **gameReady on the frame the game claims its frames.** Before, a fixed 400 ms timer plus 200 ms
+  polling ran after the first frame. Now the frame loop checks `bliss_frame_owned` every frame.
+
+**Measured on a real game** (53,926 objects, 32 rooms, a 249 MB bundle; the shipping build;
+Edge on this machine; medians of 3–5 cold runs):
+
+| step | before, localhost | after, localhost | before, 25 Mbps / 40 ms | after, 25 Mbps / 40 ms |
+|---|---|---|---|---|
+| page + wasm (fetch and compile) | ~190 ms | ~190 ms | | |
+| engine (`bliss_init`: the game's catalogue load ~450 ms of it) | 620–720 | 600–700 | 614 | 589 |
+| start scene fetched | 40 | 40–80 | 398 | 830 |
+| scene built | 83 | 83 | | |
+| after the build (structure, audio prewarm) | 330 | **4** | | |
+| first asset wave | 800–900 | 750–900 | 14,541 | **4,415** |
+| **→ first playable frame** | **1,980** | **1,700–1,900** | **17,324** | **7,612** |
+| game ready (`gameReady`) | 2,598 | **= the first frame** | | |
+
+- "Before" on localhost is integration5 69aecf4 with the shipping build. "Before" at 25 Mbps is this
+  branch's bundle with `boot_rooms` emptied: the network decides that column, and the CPU savings
+  are under a second.
+- On localhost the prefetch is a wash: 1.9 s with it, 1.7 s without, inside the runs' spread of
+  1.5–2.6 s. The bytes arrive at once either way, and the extra reads run while the engine starts.
+- At 25 Mbps the start rooms' 46 MB is what costs the time. Reading them from the first moment saves
+  about 10 s.
+- The rest of the start-up wait is game-side: the catalogue load in `bliss_init` (a linear-scan
+  name table and the JSON reader), and `find_object`'s name scan in the first seconds after the
+  first frame (about 180 ms).
+- The game's embedded data goes out of the wasm into a data pack (see *The data pack*).
+
+## The release build (2026-11-28)
+
+What a bundle ships is the **shipping build**: Release plus `-DBLISS_SHIP=ON`. On top of what
+Release already does (`BLISS_RELEASE`: asserts compiled out; `-sASSERTIONS=0`), it adds:
+
+- **The release optimiser, `BLISS_SHIP_OPT`,** for the compile and the link (wasm-opt). The default
+  is `-O3`; `-Oz` is the alternative.
+- **Link-time optimisation** (`-flto`) across the engine and the game compiled into it.
+- **Source maps, kept apart.** The compile carries line tables (`-gline-tables-only`) and the link
+  makes `bliss.wasm.map` (`-gsource-map`). `tools/ship_finish.js` moves every map out of the
+  build's served directory into `<build>/maps`. The shipped wasm carries no debug information. Keep
+  the maps to read a player's crash report (DevTools ▸ Sources ▸ *Add source map*); never upload
+  them.
+- **The shell minified.** `tools/ship_finish.js` runs terser over `rhi_webgpu.js`,
+  `rhi_lighting.js`, `bliss_audio.js`, `bliss_net.js`, `photon_adapter.js`, `static_fetch.js` and
+  `game.html`'s inline scripts. Top-level names are kept because the files share globals; only
+  locals are mangled. terser comes from `bliss/node_modules`, `NODE_PATH`, or the copy in emsdk.
+
+```sh
+emcmake cmake -S . -B build/web-ship -G Ninja -DCMAKE_BUILD_TYPE=Release -DBLISS_SHIP=ON && cmake --build build/web-ship -j
+```
+
+The dev server's build stays plain Release (`build/web`): readable shell JS, and quicker to build.
+
+**Measured on a real game** (its commit 040f85d1 with this engine; 53,851 objects
+in the house; Edge, this machine):
+
+| | dev (Release) | **ship, -O3 + LTO** | ship, -Oz + LTO |
+|---|---|---|---|
+| wasm code section | 963 KB | 1,120 KB | 537 KB |
+| bliss.wasm (11.4 MB of it is the game's embedded data) | 12,368 KB / 3,038 gz / 2,297 br | 12,526 / 3,076 / 2,320 | 11,942 / 2,906 / 2,212 |
+| shell JS + game.html | 469 KB / 147 gz | 259 KB / 84 gz | 259 KB / 84 gz |
+| everything the engine ships | 12,870 KB / 3,194 gz / 2,430 br | 12,819 / 3,167 / 2,401 | 12,235 / 2,997 / 2,292 |
+| a tick of a scripted 900-tick session in the house (node; median of 3–4) | 3.9 ms | **3.0 ms** | 4.3 ms |
+| first lit frame (localhost, median of 3) | 4.0 s | 4.2 s | 4.0 s |
+
+**-O3 is the default because it gives the fastest tick:** about 25% under the dev build, while
+-Oz runs about 45% slower than -O3 for 170 KB less gzipped. The code is no longer what makes the
+wasm big. **The game's embedded data is 11.4 MB of its 12.5 MB** (2.2 MB brotli); that, not the
+optimiser, is where a smaller download would come from. Boot is unchanged within noise on
+localhost: it is the bundle's assets and the wasm's compile, not the code's speed.
+
+**Determinism across builds.** `tests/build_determinism.js --a <dev bliss.js> --b <ship bliss.js>`
+runs the same worlds through both builds headless and compares the state hash after every tick:
+
+- every fixture project's scene;
+- a 72-box pile under both physics models: falling with the advanced model, driven together with
+  the simple one; it must move;
+- with `--scenes`, `--project`, `--commands` and `--sim-hz`, a game's own published scene and a
+  scripted session (the game's replay hash).
+
+The engine's 16 worlds agree tick for tick, -O3 and -Oz alike. So do 900 ticks of a real game's house with
+the player walking through three rooms (`eba1c5a0fdb26c9c` on all three builds). The native
+golden hashes (`bliss_smoke`) are unchanged.
+
+## The build ID
+
+Co-op joins only a host of the same build (`shell/bliss_net.js` ▸ `BLISS_BUILD_ID`, checked at
+the room code: `NET_ERR_VERSION`). The id is a hash of the **source** a build was made from, not
+of its binary (`tools/build_id.py`). It covers the engine (`engine/`, `game/`, `shell/`'s C++ and
+its JS and pages, `tools/scene_ops.js`) and the game compiled in: every file in the directories of
+`BLISS_GAME_SOURCES`, and data generated into the build. Every web build writes it as
+`bliss_build_id.txt` beside `bliss.js`, and the export puts it in the page. An engine without the
+file falls back to a hash of its wasm.
+
+It does not name the optimiser, LTO, minification or the maps, because the builds above simulate
+alike. So **a shipping host and a dev joiner of the same source play together**, and the reverse:
+`tests/e2e_release_coop.js` exports one project from each build, plays it both ways with 16 ticks
+of identical hashes, and a page with another id is still refused. Change one line of code or data
+and the id changes.
+
+## The data pack (2026-11-28)
+
+A game compiled into the engine reads data files as it registers (one game: its
+catalogue, 57 JSON files, 11 MB). Embedded in the wasm as a C++ table, they were 11.4 MB of a
+12.7 MB wasm. A **data pack** carries them beside the wasm instead, as `game_data.bdp`:
+- **The file** (`tools/data_pack.py`, read by `engine/core/data_pack.cpp`): a save-file container
+  (BSV1, CRC-32, labelled `bliss data pack`) holding a `BDP1` payload, an index of names and
+  lengths then the bodies, each NUL-terminated. It is stored, not packed: the export gzips it,
+  as it does the wasm. `--dir [PREFIX@]dir` adds a directory's files under their relative names,
+  sorted, so the order and names are what an embedded table had.
+- **The build:** a game names its pack in `BLISS_DATA_PACK` (CMake). The engine copies it beside
+  `bliss.js`, says it expects one (`bliss_data_pack_expected`), links `shell/data_pack_pre.js`
+  and puts the pack in the build ID (the data is source). A build without one has none of this.
+- **The load:** `bliss.js` starts the pack's fetch as it runs (`shell/data_pack_pre.js`), so it
+  downloads while the wasm compiles. When the runtime is up, the shell copies it into the heap
+  (`bliss_data_pack_begin`, `bliss_data_pack_commit`) **before `bliss_init`**, and the game reads
+  it with `world_data_file_count`, `_name`, `_text` and `world_data_file(name)` (`game/world_api.h`).
+  A pack that is damaged, cut short or not a pack is refused with a reason
+  (`bliss_data_pack_error`), and the boot goes on without it. A single-file page
+  (`tools/build_game.py`) carries it inline (`BLISS_DATA_PACK_B64`). Node tools read the file
+  (`tests/build_determinism.js`). Natively, `bliss_data_pack_load_file(path)`.
+- **The export** ships it in the first pack, gzipped, a boot member like the wasm.
+- **Proved:** ctest `data_pack` (`tests/data_pack_test.cmake`, `shell/data_pack_test.inc`) writes a
+  pack with the tool and checks every file comes back in order, byte for byte, by name, before
+  and after `bliss_init`, and that bad packs are refused.
+
+Measured on that game (the same commit, embedded vs pack):
+- **wasm** 12.7 → 1.72 MB raw, 3.14 → 0.50 MB gzipped; the pack is 11.0 MB, 2.62 MB gzipped.
+- **The download is the same:** the bundle's engine and data ship 3.68 MB either way. gzip already
+  squeezed the embedded JSON. The win is a wasm a seventh the size to download, compile and cache,
+  with the data fetched beside it.
+- **Boot to tick 1** from the exported bundle in Edge, median: 1.88 → 1.84 s locally, 8.11 →
+  8.23 s at 50 Mbps with 40 ms of latency (within the noise). The boot is the 46 MB of boot assets,
+  not the wasm.
+- **The replay hash is unchanged:** 900 ticks of the house at 30 Hz with the player walking three
+  rooms, embedded vs pack and embedded vs shipping + pack, agree tick for tick
+  (`8e825511bd88c834`). The same pack build given an empty pack differs at tick 1.
+
+## Exporting
+
+```sh
+# the game's own web build, NOT the single-file one (the game's C++ is in its bliss.wasm):
+# the shipping build (above); a dev build exports too
+emcmake cmake -S . -B build/web-ship -DCMAKE_BUILD_TYPE=Release -DBLISS_SHIP=ON && cmake --build build/web-ship -j
+BLISS_PROJECTS_DIR=<dir holding the project> \
+node bliss/tools/export_static.js --project <name> --engine-dir build/web-ship/bliss \
+     --out build/ship/<name> --zip build/ship/<name>.zip --report build/ship/<name>.report.json
+```
+
+- `--engine-dir` is a non-single-file web build, with the game compiled in: `bliss.js`,
+  `bliss.wasm`, `game.html` and the shell scripts. Its `sprites/` is what the build serves (the
+  library's and any `BLISS_EXTRA_SPRITE_DIRS`). Export from the game's own build: a shared dev
+  build's `sprites/` also holds whatever other projects were published into it.
+- The export **publishes** the project into the bundle (`tools/publish_project.js` with
+  `writeBack: false`): every scene compiled, the meshes the index names, the project's
+  materials and their maps, fonts and clips. It **never writes into the project**.
+- The shared library's meshes come too. The dev server serves them from `/api/assets`; the
+  bundle lists every mesh as local.
+- `--out` is created fresh. A directory that holds anything other than an earlier export is
+  refused, not emptied.
+- `--layout files` writes plain files (no packs, no gzip), for a host with no file cap or to look
+  inside. `--no-gzip` keeps packs but stores members as they are. `--pack-mb N` sizes the packs.
+- **Nothing is uploaded.** Publishing to a store is a person's job.
+
+**Project settings** (`project.json` `"export"`, all optional; `docs/project-json.md` ▸ Export):
+
+```json
+"export": { "title": "My Game", "icon": "export/icon.svg", "entry": "index.html",
+            "signal_url": "http://192.0.2.10:8787/api/signal", "pack_mb": 32 }
+```
+
+| key | what |
+|---|---|
+| `title` | the page title and the loading curtain. Default: `title`, then the project name |
+| `icon` | a `.png`, `.svg`, `.ico` or `.webp` inside the project (copied beside the page), or a `data:image/...` URI. Default: `icon`, else the shell's |
+| `entry` | the page's file name. Default `index.html` |
+| `signal_url` | where drop-in co-op signals (`shell/bliss_net.js`): the URL of a `server/signal_server.py` someone on the players' network runs (co-op is LAN only; docs/signaling.md has the server, room codes and how to run it). A static host has none, so without this, hosting and joining a session do not work from the bundle (`NET_ERR_NO_SERVER`); single-player is unaffected. The export also writes `BLISS_BUILD_ID` (the build's source hash: ▸ The build ID), so only the same source joins |
+| `ice_servers` | STUN/TURN servers for co-op across networks (an array of RTCIceServer objects). None (the default) = players on one LAN |
+| `pack_mb` | the pack size, as `--pack-mb` |
+| `cache_mb` | how many MB of fetched room blocks the page keeps (default 96) |
+
+## The size report
+
+The export prints a table, and with `--report` writes it as JSON. It shows, by kind (engine and
+page, scenes, meshes, materials, textures, audio, fonts, sprites), the files, the bytes before
+packing and the bytes shipped. It also gives the pack count, the total, the five largest files
+and the zip's size. It checks nothing against any host's limits: what a host allows is the
+host's, and the report gives the numbers to compare.
+
+## Checking it boots from a plain host
+
+```sh
+BLISS_CHROMIUM=<edge> node bliss/tests/static_boot.js build/ship/<name> [--ticks 90] [--shot boot.png]
+BLISS_CHROMIUM=<edge> node bliss/tests/static_boot.js build/ship/<name> --no-range
+```
+
+It serves the bundle with `tools/static_server.js`: files only, 127.0.0.1, Range on or off. It then
+opens the page in Edge and waits until the game has ticked. It fails on any of these:
+- a request for `/api/...`;
+- an error status, or a failed request;
+- a page error;
+- no boot in time;
+- a blank frame.
+
+Run it both ways: hosts that serve Range and hosts that do not are both common. `tests/e2e_static_export.js`
+does all of this in the sweep for the fixture project, and also unpacks the zip and boots the
+unpacked copy. `node tools/static_server.js --root <bundle>` serves a bundle for a look by hand.
+
+## Hosting it yourself
+
+1. Export and check, as above. A game can wrap both, for example in a script in its own repository.
+2. Copy the bundle directory (or unpack the zip) to the web server, as it is. Any server that serves
+   files works; Range support makes the first load lighter, and none is needed.
+3. Serve it over https when the game uses co-op: an https page cannot reach an http signaling
+   server (docs/signaling.md).
+4. The engine does not use threads: no cross-origin isolation headers are needed.
+
+## Measured (2026-11-28)
+
+A real multi-room project, with the advanced lighting and physics models:
+- **Its publish:** about 5,000 files and 280 MB raw.
+- **Its bundle:** 35 files, 262 MB in 10 packs, and a 262 MB zip. The wasm goes from 10.6 to
+  2.6 MB gzipped, the meshes from 30 to 24 MB and the scenes from 5.5 to 0.5 MB. Textures and
+  audio are already compressed and stay at 113 and 121 MB.
+- **Booted from `static_boot.js` in Edge:** it reaches tick 90 in about 8 s from a local host,
+  with Range (2,300 ranged reads) and without (9 whole packs).
+- **Most of what it fetched, it fetched at boot** (about 250 MB). Room by room, above, has
+  replaced that.
+
+## Robustness: when something goes wrong in a player's browser
+
+**Since 2026-11-28.** `shell/bliss_diag.js` is loaded first by the player page (`shell/game.html`),
+and the bundle and the single-file build carry it.
+
+**The messages.** Whatever goes wrong, the player gets a styled message, never a blank canvas or
+a frozen frame. Each message has the game's title, what happened, hints, and buttons including
+**Copy details**.
+
+| What | What the player sees |
+|---|---|
+| No WebGPU, or a blocked adapter, and the project draws with the **advanced** lighting model | "This game needs WebGPU", with hints (browser, hardware acceleration, driver, a work policy), **Continue with basic graphics** (WebGL2, the simple model) and **Try again**. `project.json` `"web": { "require_webgpu": false }` skips the question and falls back silently. A simple-model project always falls back silently. `?gpu=webgl2` counts as the player having chosen. |
+| Neither WebGPU nor WebGL2 | "This game cannot draw in this browser", with the same hints. |
+| The GPU device lost (a driver reset, the GPU process restarting, memory pressure) | The game's **save-now** hook runs first, then the file store and the persisted slots are written out, then "The graphics device was reset… Your game was saved", with **Reload**. Resources are not rebuilt in place. |
+| The start of the game failed to download (the index, the start scene) | Each request is retried with backoff first (5 tries; a refused, dropped or overloaded request: no status, 408, 429, 5xx). Then "The game could not load", with **Retry**. Meshes, materials, images and clips already retry in their own queues; a file that still fails is named in a warning and the game plays on. |
+| The engine stopped (out of memory, the engine's own download failed, an assertion) | "The game ran out of memory" (close other tabs and reload), or "The game stopped", from `Module.onAbort`. The engine failing to initialise says so too. |
+| An uncaught error or rejected promise, in a **release** page | "The game stopped with an error", with **Reload** and **Keep playing**. A release page is a shipped one (an export, a built page) or one opened with `?diag=1`. A dev page only logs. |
+
+**Copy details** puts a report on the clipboard, or shows it to select when the clipboard is
+refused:
+- the game, and the build: the project and engine commits and the export time;
+- the time, the browser and its version, the screen;
+- the renderer and the WebGPU adapter (vendor, architecture, device), the WebGL2 renderer;
+- the JS and engine heaps, the tick, the recent errors and the last 300 log lines.
+
+It is **scrubbed**: query strings and fragments are dropped from every URL (room codes), e-mail
+addresses and long hex tokens are replaced, and lines are cut at 400 characters. It is never sent
+anywhere; the player copies it.
+
+**Theming.** `project.json` `"web": { "theme": { "background", "text", "accent", "backdrop",
+"font" } }` sets the messages' colours and font (CSS custom properties `--bliss-msg-*`). An export
+writes it into the page, so even a message shown before the index arrives is themed.
+
+**The game's hooks** (`game/game_registry.h` ▸ the page): `game_register_page_hook(fn)`, called
+between frames, on this peer only:
+- **`PAGE_HIDDEN`**: the tab was hidden. A single-player game holds its sim
+  (`world_set_sim_paused(true)` when `!world_net_active()`).
+- **`PAGE_VISIBLE`**: the tab is shown again. Let go of the hold the hook took, not one a menu took.
+- **`PAGE_SAVE_NOW`**: the page is about to stop (the device lost, the tab closing). Save now with
+  `world_serialize` + `world_file_write` and `world_persist_set`. The shell writes both out right
+  after.
+
+`world_page_hidden()` reads the current state.
+
+**Hidden tabs.**
+- The browser stops animation frames on a hidden tab, so a single-player world does not tick.
+- In a **session**, a timer keeps the engine ticking behind the tab, so the peers are not held
+  up. The browser runs it about once a second, and each run may cover up to a second of ticks.
+- When frames come back, the shell's 100 ms per-frame cap means the time away never returns as
+  a burst of ticks.
+
+**Tests.** `tests/e2e_web_robust.js` (Edge) checks each of the above:
+- no WebGPU: the themed page; Continue boots on WebGL2;
+- no WebGL2 either: the "cannot draw" page;
+- a simulated device loss (`BlissWebGPU.simulateDeviceLoss()`): the fixture's autosave lands
+  before the message;
+- the visibility hook pauses and resumes;
+- 3 s with no frames comes back as 1 tick;
+- the index refused twice and retried;
+- a scene that never loads: the error page, with details that name the build and carry no query
+  string;
+- a release page's uncaught error: the overlay and a clipboard report; a dev page: no overlay.

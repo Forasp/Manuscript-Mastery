@@ -1,0 +1,63 @@
+schema: 2
+id: the-iron-door-plates
+kind: document
+status: draft
+title: "The Iron Doors"
+spine: ""
+author: "The house"
+date: { year: null, display: "the Margin, cut by the house" }
+home_slot: cellar-archive.iron-door-plate
+carryable_in_pocket: false
+
+language: english
+physical:
+  dimensions_cm: [20, 36, 0.4]
+  mass_kg: 1.4
+  binding: "none: a brass plate screwed to the brick at the head of the iron-door corridor, engraved in the house’s own card-type letters and blacked in; one line under the first section cut later, smaller, and still bright in the grooves, and a fourth section at the foot cut later still; fixed, and not to be taken down"
+  cover: "A tall brass plate on the brick wall where the corridor of iron doors begins, dulled to the colour of weak tea and furred at its lower edge with damp. Three short sections of small upright letters, the grooves blacked, each headed with one word in capitals: ASH, LEAD, LOOP. Under the first, in smaller letters cut more recently, a line whose grooves still shine. At the foot, below a gap, a fourth section headed LODESTONE, its grooves the brightest of all."
+  condition: sound
+  colour: "brass"
+
+length: fragment
+drop_cap: false
+yield: { read: 1, shelve: 0 }
+teaches: [spell:douse, ash-stack:cool-letter, spell:levitate, spell:fasten, lodestone-stack:let-it-lead]
+teaches_at: { "spell:douse": 3, "ash-stack:cool-letter": 5, "spell:levitate": 6, "spell:fasten": 7, "lodestone-stack:let-it-lead": 9 }
+puzzles: [ash-stack.the-cool-letter]
+room: cellar-archive
+
+text: |
+  THE IRON DOORS
+
+  What is theirs comes here,
+  from wherever it lies.
+
+  ASH. The writing of a world that burned its books.
+  Too hot for the hand:
+  it is held under Douse,
+  still set against flame, until it is shelved.
+
+  *Below, smaller, newer:*
+
+  One paper within is cool to the hand.
+  It is not theirs. It is shelved elsewhere.
+
+  LEAD. The writing of a world that recorded everything.
+  Too heavy to lift:
+  it is lifted under Levitate,
+  lift set against weight.
+
+  LOOP. The writing of a year that goes back.
+  It will not be set down:
+  it is held under Fasten,
+  join set against book, until it is shelved.
+
+  *At the foot, newest:*
+
+  LODESTONE. The writing of an age that was told to rest.
+  Its door is not in this corridor.
+  It is drawn in filings on the wall of the Tablet Vault.
+  One of its own comes in at the Drop, by night,
+  and carried, it brings you to the wall.
+  What quiets them lies by the wall.
+  The door opens to one who can Quell.

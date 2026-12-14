@@ -1,0 +1,75 @@
+schema: 2
+id: the-findings-abridged-for-schools
+kind: book
+status: draft
+title: "The Findings of 1784, Abridged for Schools"
+title_original: "Les Constatations de 1784, abrégées à l’usage des écoles"
+spine: "CONSTATATIONS DE 1784"
+author: "The Ministry of Public Instruction, Paris"
+date: { year: 1806, display: "Paris, 1806 (the fourteenth printing)" }
+
+stratum: 4
+class: 1
+division: 70
+mark: FIN
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [17, 11, 0.8]
+  mass_kg: 0.09
+  binding: "a schoolbook in stiff dark blue boards with a cloth back, the regulation brass compass-rose on the front board with its north-east point picked out; a school's name stamped inside the front board and a list of pupils' names written under it; the spine faintly magnetic"
+  cover: "A small, sturdy schoolbook in dark blue boards, scuffed at every corner from satchels and desk-lids. A brass compass-rose is set into the front board, its north-east point picked out. Printed on a paper label: LES CONSTATATIONS DE 1784, abrégées à l’usage des écoles. Iron filings have crept up the cloth back in a fern pattern."
+  condition: worn
+  colour: "dark blue"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: possesses
+    trigger: carry
+    ends: counter:quell
+    note: "It was written for children, and it is very patient. It would like you to stand up. Quelled, it is a schoolbook."
+yield: { read: 2, shelve: 1 }
+room: lodestone-stack
+found_in: lens-room
+tells: [possesses]
+
+text: |
+  **THE FINDINGS OF 1784, ABRIDGED FOR SCHOOLS.** *Lesson the First. To be learned by heart, and said standing.*
+
+  *Q.* What did the King’s Commissioners find, in the year 1784? *A.* That the fluid is real.
+
+  *Q.* Who were the Commissioners? *A.* Learned men of the Academy and the Faculty, among them Dr Franklin of Philadelphia and M. Lavoisier.
+
+  *Q.* Where did the Commissioners sit? *A.* At Passy, in the house of Dr Franklin, and in the halls of the Academy. *Q.* For how long? *A.* From the spring to the summer of 1784, and they went home each night.
+
+  *Q.* Were they all agreed? *A.* All but one, whose name is not taught.
+
+  *Q.* To whom was the Report given? *A.* To the King, and to the people. *Q.* And what did the King do? *A.* He read it, and was well pleased, and had it printed in every town.
+
+  *Q.* Where does the fluid pass? *A.* From the hand to the pen, from the pen to the page, and from the page into the reader.
+
+  *Q.* Can the fluid be seen? *A.* It cannot be seen. *Q.* Can it be weighed? *A.* It cannot be weighed. *Q.* How then is it known? *A.* By what it does, as the wind is known by the trees.
+
+  *Q.* Who first named the fluid? *A.* Dr Mesmer, a physician of Vienna. *Q.* Is he taught in the schools? *A.* He is thanked in the schools, and then the lesson goes on.
+
+  *Q.* What does a good reader do? *A.* What the page says.
+
+  *Q.* And a good child? *A.* The same, and gladly.
+
+  *Lesson the Second. To be said, as before, standing.* *Q.* What is the morning sheet? *A.* The sheet that the Board of Directions prints and the whole city hears. *Q.* When is it read? *A.* At the same hour in every kitchen. *Q.* And who hears it? *A.* Everyone, and nobody is ever late.
+
+  *Q.* Of what use are the Findings to a child? *A.* They tell her why the house is quiet and the street is clean. *Q.* Is it a good thing to be quiet? *A.* It is a very good thing. *Q.* And to be clean? *A.* It is the same thing.
+
+  *Q.* What did the world do before the Findings? *A.* It did what it liked, and was often unhappy. *Q.* What does the world do now? *A.* It does what it is told, and is not often unhappy. *Q.* Is that an improvement? *A.* It is a great improvement, as every child can see.
+
+  *Q.* May a child ask a question? *A.* A child may ask. *Q.* And will it be answered? *A.* It will be answered by the page, in due time. *Q.* What if the page has not yet said? *A.* Then the child waits, and is happy to wait.
+
+  *Q.* Is there any other answer? *A.* There is no need of one.
+
+  *Q.* How many Findings are there? *A.* There is one Finding, with many parts. *Q.* Must all the parts be learned? *A.* All the parts are learned in time. *Q.* Does it take long? *A.* It takes as long as it takes, and the teacher will say when it is done.
+
+  *Q.* Which is the first duty of a good child? *A.* To say the lesson. *Q.* And the second? *A.* To say it again. *Q.* And the third? *A.* To say it to a younger child, who is waiting to hear it.
+
+  *Now close the book, and say the lesson again without looking. Good.*

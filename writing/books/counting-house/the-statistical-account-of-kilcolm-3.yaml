@@ -1,0 +1,77 @@
+schema: 2
+id: the-statistical-account-of-kilcolm-3
+kind: book
+status: draft
+title: "The Statistical Account of the Parish of Kilcolm, in the Stewartry of Kirkcudbright, Drawn Up by the Minister from the Answers of the Parishioners, Part III"
+spine: "KILCOLM"
+author: "the Reverend Gavin Smail, minister of Kilcolm"
+date: { year: 1794, display: "Kirkcudbright, 1794" }
+
+stratum: 0
+class: 3
+division: 40
+mark: SMA
+form: q
+
+language: english
+physical:
+  dimensions_cm: [27, 21, 2]
+  mass_kg: 0.55
+  binding: "each volume a quarto in blue-grey paper boards with a brown calf spine, the edges uncut, the leaves a little foxed; a paper label printed in black on the spine reading KILCOLM, and the volume numeral (I.1 to IV.4) in roman on a small plate at the head of the spine"
+  cover: "Soft blue-grey paper boards, faded paler along the top edge where the light has reached them, the corners bumped and showing the brown board beneath. A brown calf spine, rubbed at the joints. The uncut fore-edge is rough and uneven, and the paper has small rusty freckles of foxing. A little printed paper label on the spine, black on cream: KILCOLM, and above it a small plate with a roman numeral."
+  condition: worn
+  colour: "slate blue"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-statistical-account-of-kilcolm, index: 3, of: 4 }
+room: counting-house
+tells: [imprint-checks]
+
+text: |
+  *Part the Third: Prices, Labour and the Poor.* Oatmeal, which is the bread of the parish and most of its dinner, sells this spring at one shilling and sixpence the stone. The old people remember it at tenpence, and say so at every purchase, which does not lower the price, but appears to help them pay it.
+
+  Beef and mutton are threepence and threepence-halfpenny the pound at the Kirkcudbright market, when the parish eats them, which is seldom. A hen is eightpence, a dozen of eggs twopence, butter sevenpence the pound, and a cheese of the country, hard and good, about fourpence. Tea is cheap, for reasons I shall come to under another query.
+
+  Fish. Herring, when the shoals come up the firth in the autumn, are a penny or twopence the dozen at the Port, and every house that has a barrel fills it. In a bad year there are none, and the barrels stand empty, and nobody remarks on it. Salmon belongs to the proprietors and goes to Liverpool, and the parish sees it only in the river.
+
+  Wages. A labouring man has a shilling a day in summer, finding his own victuals, and tenpence in winter when there is work, which there is not always. At harvest he has one shilling and threepence and his dinner, and a good shearer of either sex will have more. A woman at the field-work has sixpence, and does as much as the man beside her.
+
+  Tradesmen. A mason has one shilling and eightpence a day, a wright one and sixpence, and a tailor a shilling and his meat. A smith is paid by the job, and the job by the year, in meal. The herd laddies have forty shillings for the summer and their keep, and sleep with the dog, which they say is the better company of the two.
+
+  ---
+
+  Fees. A ploughman living in the farmer’s house has seven pounds in the year and his meat, and a pair of shoes; a woman servant three pounds and her meat, and the shoes are not in her bargain, though she generally gets them. Fees are paid at the terms, Whitsunday and Martinmas, when everyone in the parish is rich for an afternoon.
+
+  Servants are hired at the term fairs at Kirkcudbright, where they stand in a row in the street with a straw in the mouth or a ribbon in the bonnet according to their trade. A man who bargains for himself, they say, has more than one who is bargained for by his mother, and a worse year. I have noticed that they are agreed on both halves of the saying, and act on neither.
+
+  A labourer’s week. With a wife and three children he eats a stone and a half of meal, which at one and sixpence is two shillings and threepence. Out of six shillings in summer he has three and ninepence left for rent, fire, shoes, salt and the rest; out of five in winter, two and ninepence. I set this down because the query asks it, and because I have done the sum often.
+
+  Rent. A cottar has a house, a kail-yard and the grass of a cow from the farmer for his labour at harvest, and pays no money for any of it, which this account must call rent and the cottar calls a bargain. A cottar’s house of two rooms, in repair, would let at fifteen shillings in the year, if anybody wished to let one, and nobody does. The cottar’s wife says the house is warm, which is the main thing that can be said of it, and she says it first.
+
+  The women spin lint and wool at home, for their own households and for the merchants at Carlingwark, and earn three or four pence a day by it, sitting up late. A good spinner will keep a house in shoes. Some of the girls go to the cotton mill at Gatehouse, and come home on the Saturday with money and a cough.
+
+  The girls are taken at the mill at ten or twelve years, and work from six in the morning to seven at night with an hour for their dinner. They have two shillings a week, and lodge in a house in the town. Their mothers say that the money is wanted and the cough is not, and that if the two could be got apart they would be well content.
+
+  ---
+
+  The poor. There are at present fourteen persons who receive help from the parish: most of them aged, two of them blind, one a lad lamed in the quarry, and one a household whose father was drowned off the Port last winter, and whose eldest is twelve. There is no assessment for the poor here, and I hope there never needs to be one.
+
+  The fund for them comes from the collections at the church door, about twelve pounds in the year; the hire of the mortcloth at burials, about thirty shillings; and the interest on sixty pounds left by a former laird, three pounds. In all, sixteen pounds ten shillings, given out by the minister and the elders as need is, in sums from five shillings to a pound.
+
+  The people of this parish will go without a good while before they ask. It is the business of the elders, and mine, to know who is in want before we are told, and to bring the help to the door, and to leave it in such a way that it need not be spoken of. They know who brought it. Nobody mentions it, and that is how it is done here.
+
+  The aged who can still work are not put on the fund, but are given what the farms can spare: the knitting of stockings, the watching of bairns, the herding of geese on the common. An old man in the kirk-town herds the geese at tenpence the week, and says he is in the employment of the parish, which he is. The geese, I am assured, are the better for it.
+
+  ---
+
+  We have no begging of our own. What comes to the door comes from elsewhere: travelling people, discharged soldiers, Irish on the road to the harvest or from it. The farmers give them a night in the barn and a bowl of something hot, and some of them are known in the parish by now, and asked after, and ask after us.
+
+  A woman at the Port, whose husband went to sea in the navy and has not been heard of, draws nothing from the fund, having never asked. She is kept by her neighbours, who send her fish and peats at the terms, and ask the loan of her wheel to make her feel that she has done them a favour. The elders know of it and have let it be. I mention it only because the query asks how the poor are maintained, and this is how.
+
+  In the dear year of 1782, when the oats failed through the whole country, the heritors and the session bought meal at Liverpool and brought it over by sea, and sold it at the kirk-town at what it had cost, and to those who had nothing for nothing. Nobody in this parish died of that year. Several remember it as the only time they saw the laird carry a sack.
+
+  The meal of that year is still called the Liverpool meal, and was thought poor stuff by those who were fed on it, being ground fine and white, and was spoken against at every door and eaten at every table. A man of the Port said it was the only meal he had ever had to forgive. He has since asked, I am told, whether there is any more.
+
+  The query asks whether the people are in general contented with their situation. They are not, and they have reason. They are cheerful, which is a different thing, and which the query did not ask about, and which I set down here because it is the truest thing in this part of the account.

@@ -1,0 +1,81 @@
+schema: 2
+id: the-verdict-of-the-jurors-of-blackbourne
+kind: book
+status: draft
+title: "The Verdict of the Jurors of the Hundred of Blackbourne"
+title_original: "Veredictum iuratorum de hundredo de Blacheburna"
+spine: "IURATORES"
+author: "The jurors of the hundred of Blackbourne, before the commissioners of the Survey"
+date: { year: 1146, display: "Ixworth, Suffolk, in the Survey’s 61st year" }
+
+stratum: 4
+class: 3
+division: 10
+mark: JUR
+form: ""
+
+language: latin
+physical:
+  dimensions_cm: [30, 20, 7]
+  mass_kg: 6.0
+  binding: "the first of four lead-cased ledgers: oak boards sheathed in sheet lead, the lead folded and hammered over the edges, on two iron rings; the verdict written by the commissioners’ clerk in a quick hand, with each juror’s mark drawn small beside his answer (a cross, a ring, a hook, a little tree); stamped IURATORES, with the volume numeral (1 to 20) punched small beneath; the four alike, the third a finger’s breadth thicker for the table it enters"
+  cover: "A lead-cased ledger, dull grey, its corners rounded by handling and one board slightly bowed. Stamped across the front in square capitals: IURATORES, and beneath it, punched small, a single numeral. Along the lower edge someone has scratched four tiny marks into the lead, a cross, a ring, a hook and a little tree. The dust on it lies perfectly level."
+  condition: worn
+  colour: "lead grey"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: immovable
+    trigger: carry
+    ends: counter:levitate
+    note: "A hundred’s sworn answers, the same as last year’s and more. What the jurors swore to, they swore to heavily."
+yield: { read: 3, shelve: 1 }
+room: lead-stack
+found_in: memory-theatre
+tells: [immovable]
+
+text: |
+  **The verdict of the hundred of Blackbourne,** given at Ixworth before the commissioners of the description in the Survey’s sixty-first year, by twelve men sworn: Osgar the reeve, Alwin, Leofstan, Ralph son of Ulf, Brictric the miller, Thurstan of Hopton, and six more of the hundred, whose marks are drawn beside their answers.
+
+  At Ixworth, the jurors say: the land is as it was last year, less one oak that fell at Candlemas, entered. In King Edward’s time it was worth, they say, what their grandfathers said it was worth. Asked how their grandfathers knew, they say their grandfathers were asked.
+
+  At Ixworth Thorpe, which is a small place by Ixworth and says it is not: of ploughs, two, and a third that has no share and is entered as a plough still, since it will have one by spring. Of villeins, nine; of cottars, four, one of whom is a widow with a dog. The jurors of Ixworth say that Thorpe is Ixworth’s, and the men of Thorpe, through Alwin, who is their cousin, say it is not, and both are entered on the same leaf, side by side, to see which tires first.
+
+  At Bardwell: as last year, and the mill has a new stone, which Brictric says grinds finer and the village says grinds slower. Both are entered. The miller’s dog, asked of since the second going-round, is the same dog, older. Brictric says it is worth less now. His children say more.
+
+  At Troston: of the church, a small one, with a priest, who holds half a ploughland, and whose name the jurors had to ask him, he being in the churchyard at the time with a spade. He said it was Godwin, and that he had been asked it before, and was entered asking whether it would be asked again. The commissioners say that it will, next year, and that he may keep the spade.
+
+  At Stanton: of the hives, a dozen, and a swarm that went over into Hepworth at midsummer and is claimed by both villages. The commissioners enter the swarm under each, until the jurors agree. The jurors of Stanton and of Hepworth say they will not agree, and that is entered under each as well.
+
+  At Market Weston, which has a market on Thursdays and has had since before the old king’s day: of stalls, nine; of the toll, a penny a stall, entered by the reeve, who has no wish to be asked how much of it is his. Brictric says the miller there grinds slower than his own, and the miller there says the same of Brictric, which is entered on both sides. The jurors do not know who is right. The commissioners enter that the jurors do not know.
+
+  At Coney Weston: of coneys, none, there being none in King Edward’s time, though the jurors say the place was named for them and will not be told otherwise. Asked what the name means, they say that it means coneys, and that the coneys will come. The commissioners enter *coneys, none*, and under it, in a smaller hand, *expected*, which is the word the jurors gave.
+
+  At Walsham: of the children, which is a question of the jurors’ fathers’ day and not of the first commissioners’, the jurors give them by the head and by household. A child was born there on the morning of the verdict. The commissioners rule that he is to be sworn to, and the jurors swore to him, though none of them has yet seen him.
+
+  At Hepworth and Barningham: asked the ages of the oaks, the jurors say the great oak at the ford is as old as anyone can remember, and older. Asked how much older, they say they will ask. Entered: that the jurors will ask.
+
+  At Fakenham and Knettishall, over the heath: the boundary between the two is a stone at the ford, which the jurors of both say has not been moved. It was found, in the second going-round, to be a yard from where the commissioners wrote it, and the jurors say that a cow has been rubbing against it. The cow is entered, with her owner, and the stone in its new place, and the yard, which belongs to neither village and is entered as its own.
+
+  At Wattisfield: of the potter’s kiln, one, by the clay-pit at the foot of the green, and of the potter, his wife and a boy, who laid out the pots on the grass for the jurors to see. Leofstan says the pots are as many as last year and a little smaller, and the potter says they are as many and not smaller, and the boy says nothing. The commissioners enter the pots, all of them, which took the afternoon, and the boy’s saying nothing, which took a moment.
+
+  At Hopton: the swine are as many as last year, which Thurstan thinks unlikely, swine being swine, but he counted them twice. The sheep are more by the spring lambs. The oxen are entered by name, as is the custom of the hundred: Fallow, Broadback, Sorrel, and the old one, who has no name and comes to “ho”.
+
+  At Culford: of wood, for sixty swine, as in King Edward’s time; Ralph son of Ulf says sixty-one, and is asked how he knows, and says that the sixty-first has a white foot. Of the sixty-one swine the commissioners enter sixty, and one with a white foot, entered separately, as the jurors’ one. The oaks of the wood are not asked, there being so many, and the commissioners have written *oaks, many*, which the jurors say is as exact as the oaks themselves would give it.
+
+  At Thelnetham: the geese on the common were counted by the gooseherd’s girl, who is quicker than the jurors, and her count is entered, and she is entered with it, aged nine, barefoot, with a stick. The jurors say she made the geese stand in a line to be counted, and they believe her.
+
+  At Great Livermere, by the mere: of the water, a mere of some acres, in which are fish, and a heron that is entered each morning at the same place, standing on one leg, and each evening at the same place, on the other. The commissioners enter the mere as it was and as it is, and these were found to be the same, which the jurors say they could have said without a morning’s walk. The fish are not counted, being under water; the commissioners enter *fish, unseen*, and the jurors nod.
+
+  At Westhorpe: a ploughland and a half, and the plough-oxen of two men, who will not say which are whose, the oxen being matched and the men friends. Both men were sworn, and each swore to four oxen, and they have, between them, eight, which are all there and all entered, and the commissioners note that the question was never what the oxen were but whose. The oxen were led past in a line, and were not troubled by it.
+
+  At Honington and Sapiston: the commissioners asked whether anything had been left out last year. The jurors say a hen-house at Sapiston was written by the clerk as a cow-house. It is corrected and entered, with the cow that was never in it.
+
+  At Wordwell, the least of the villages, which has a churchyard and five houses and a well: the jurors speak for it at some length, there being no one else to. The well is entered by its depth, which Brictric says is the depth of two men and a bucket, and which the commissioners measured with a cord at half that. The jurors say it was deeper in their fathers’ day. This is entered, and the commissioners ask whether the well was asked of then, and are told that it was, and was entered as deep.
+
+  Of King Edward’s time, the jurors of every village swear to it as it was sworn to them. No man of them saw it. The commissioners enter that it was sworn, and by whom, and the names of the men who swore it before them, so that the old king’s England grows in the ledger every year, though nobody has stood in it for eighty years.
+
+  Leofstan, his mark a hook, says for all of them that the questions have doubled since their fathers’ day and the answers with them, and that the verdict once took a morning and now takes three days and a cart. Asked whether he wishes this entered, he says he does not. It is entered, with his not wishing it.
+
+  Sworn at Ixworth, at the house of Osgar the reeve, the commissioners at his table and the jurors on the benches outside, the weather being fine. Osgar’s table is entered in the third ledger, with its short leg, which is propped on a tally. At evening the jurors went home to their suppers, which will be asked of next year.

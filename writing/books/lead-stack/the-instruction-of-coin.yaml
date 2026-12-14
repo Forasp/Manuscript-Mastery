@@ -1,0 +1,87 @@
+schema: 2
+id: the-instruction-of-coin
+kind: book
+status: draft
+title: "The Instruction of Coin"
+title_original: "Instructio de moneta"
+spine: "MONETA"
+author: "The Exchequer of the Unending Survey"
+date: { year: 1318, display: "the Hall of the Exchequer, Westminster, in the Survey’s 233rd year" }
+
+stratum: 4
+class: 3
+division: 30
+mark: COI
+form: ""
+
+language: latin
+physical:
+  dimensions_cm: [32, 22, 6]
+  mass_kg: 6.5
+  binding: "the first of five lead-cased ledgers, oak boards sheathed in sheet lead hammered over the edges, on a block of parchment written in a large plain hand for reading aloud; on the front of each, a worn silver penny pressed into the lead while it was soft and left there, a different penny on each; stamped MONETA in small square capitals, with the volume numeral (1 to 24) punched small beneath the penny"
+  cover: "A heavy grey ledger cased in dull, dented lead, lying flat with its corner sunk into the floorboards. In the middle of the front board a small silver penny is pressed flush into the lead, worn almost smooth, a cross just showing on it and a crescent of tarnish round its rim. Above it, stamped in square capitals: MONETA; below it, punched small, the numeral 1. The dust lies level over lead and penny alike."
+  condition: sound
+  colour: "lead grey, silver"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: immovable
+    trigger: carry
+    ends: counter:levitate
+    note: "Every penny of a realm, at every hand it passed through. The pennies were small. Their passing was not."
+yield: { read: 4, shelve: 1 }
+room: lead-stack
+found_in: automaton-workshop
+tells: [immovable]
+
+text: |
+  **THE INSTRUCTION OF COIN.** Ordained by the Barons of the Exchequer of the Survey, in the Hall at Westminster, in the Survey’s two hundred and thirty-third year. To be read aloud at every market cross.
+
+  The land is entered, and the beasts of the land. But coin goes about between the entries, from hand to hand, and nobody has been writing it down. What is not entered, the Exchequer does not know. The Barons therefore ordain as follows.
+
+  *Item.* Every coin of the realm shall be entered at its striking, and at every passing after, from hand to hand, with both hands. A penny given and given back is two entries. A penny dropped and found is three: the dropping, the lying, and the finding.
+
+  *Item.* At the striking. The moneyer shall be entered at his bench with his dies, the upper and the lower, and his hammer, and each blow of the hammer, and the blank before the blow and the penny after. Where a die cracks, enter the crack, and what the moneyer said on seeing it.
+
+  *Item.* At the market. A clerk shall sit at every stall and enter every coin that crosses the board, with the hand that gave it and the hand that took it. Where a stall is kept by a man and his wife together, two clerks. Where it is kept by a boy while his master drinks, one clerk, and the master.
+
+  *Item.* Of halfpennies and farthings. They are struck round now, as the realm’s pennies are; but there are old pennies still about that were cut into halves and quarters with shears. Each piece of these shall be entered as itself, and also as the penny it once was, so that the penny is not lost track of.
+
+  *Item.* Of a coin tried. A coin dropped on the board to hear it, or bitten, or held up to a window, or turned over twice by a careful widow, shall be entered at each trying, and the board, the bite and the window; and if it is refused, the refusing; and if it is taken after all, the change of mind.
+
+  *Item.* Of a coin in a gutter. Enter the gutter. Enter the coin lying, each hour that it lies, and the rain that runs over it, and every person who steps over it not seeing. When it is found, enter the finder and the finding, and the finder’s face, which the clerks will find is the same face in every town.
+
+  *Item.* Of a coin clipped. Enter the clipping and the clipper; the shears; the slivers of silver, each sliver by itself; the coin as it was and the coin as it is now; and the purse it goes on into, smaller and not saying so. Enter clippers with care: they come up again.
+
+  *Item.* Of coin put by. Pennies in a pot under the hearthstone, or sewn into a hem, or in the toe of a boot under the bed, shall be entered each day that they lie there; and the pot, the stone, the hem and the boot; and that they are put by, and against what.
+
+  *Item.* Of strangers’ coin. Coin of other realms, landed by merchants, shall be entered on the quay as it comes ashore, and again at the exchange where it is changed into the king’s coin, both coins, and the changer’s rate, and the merchant’s opinion of the rate, which will be low.
+
+  *Item.* Of the clerks’ own wages. A clerk paid at the quarter shall be entered receiving his pennies by the clerk at the next desk, and each penny, and where it goes after: to his landlady, to the alewife, to the man who sells hot pies at the Hall door. The pie-man shall be entered also. He is a passing.
+
+  *Item.* Of a hand with no coin in it. Where a man comes to market with nothing to pay, enter the empty hand, and how long he stood at the stall, and what he looked at. The Barons are aware that this is not coin. It is near enough to coin to be entered with it.
+
+  *Item.* Of coin at a fair. At every fair, the clerks shall sit at the gates and at the ale-booth and at the horse-pens, and enter every coin that comes in and goes out of the field, and the coin that is spent twice in the same hour, which at a fair is the most. Where a coin goes round the field and returns to the hand that gave it, enter the round, and the rounding.
+
+  *Item.* Of alms. A coin put in the church box, or given to a beggar at a bridge, shall be entered at the giving, with the face of the giver and the face of the taker, and the box as it was before and after. The Barons require that no coin of alms be entered at a less care than any other coin, and that the clerk shall not look away from a beggar’s palm to spare either of them.
+
+  *Item.* Of coin at dice. Where two men play for pennies at an alehouse board, enter every throw and every coin that changes hands upon it, and the coin that is put down and taken up again by the same man for shame; and the man who wins and the man who loses; and what each says, which will be the same thing, at different volumes.
+
+  *Item.* Of coin thrown into a well, or a spring, or the river under a bridge, for luck: enter it at the throwing and at its falling, and the wish, if the thrower says it aloud, and if he will not, enter that he did not. Enter the coin lying at the bottom, under the water, and the water running over it, as of a coin in a gutter, and the bottom of the well as of the gutter’s stones.
+
+  *Item.* Of a coin given to a child. Where a penny is put into the hand of a child at a fair or a church door by an aunt or a godfather, enter the giving, the hand’s closing, the stall the child goes to, and what is bought there, which shall be entered at the counter. Where the child loses it, enter the losing, and the face of the child, with care.
+
+  *Item.* Of the pie-man’s till. A man that sells hot pies at the Hall door, and keeps his pennies in a leather pouch at his belt, shall be entered at each pie and each penny, and the pennies in the pouch as they lie, one upon another, and the pouch as it grows heavier, and the belt as it sags. The pie-man has been told, and wishes it noted that he has no objection.
+
+  *Item.* Of the tokens of the poor. Where lead tokens are struck for use in a parish, by the churchwardens or the bakers, and given in the place of pence against the loaves, each token shall be entered as a coin, and the lead of it as the weight of lead, though they are of small account. The lead is the Hall’s, and the Hall will have it entered.
+
+  *Item.* Of a coin handed to a miller. At the mill, the toll of grain and the coin that is paid along with it shall both be entered, and the stone that turns, and the days it turns; and where the miller bites a coin to try it, he is to be entered biting, and where he is bitten in his turn by a dog, the dog and the bite, though not the coin.
+
+  *Item.* Of a coin kept for a purpose. Where a woman puts by a penny a week for a thing that she wants and does not name, the penny shall be entered on its coming into the box, and the box, and the shelf the box stands on; and when the thing is bought, the buying, and the thing, which shall be entered at once. If she never buys it, enter that she did not, and the box and the pennies in the box, as it stands.
+
+  *Item.* Of the clerks’ own tallies. A clerk who has kept a tally for his own pennies, in a notched stick of hazel or a book of his own, shall bring it to the clerk at the next desk, who shall enter it, and the tally, and its notches; and the tally of his tally, if he has made one. The Barons wish it known that this is not a punishment. They did the same themselves.
+
+  *At the foot, in the Barons’ own words:* We are told by the clerks of Huntingdonshire that the ledger of one market day at St Ives already weighs more than all the silver it records. The ledger-houses are to be strengthened accordingly, with new joists and wider doors, at the charge of each town.
+
+  Given in the Hall of the Exchequer, and read out at the first desk on the north side, and entered as it was read, with the Barons listening. The first coin entered under it was a farthing, paid for a cup of water at the Hall door.

@@ -1,0 +1,71 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_ScriptoriumTallSlantedCopyingDesk_0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.440195,
+        0.250079,
+        0.588524
+      ],
+      "pos": [
+        -0.002777,
+        0.251401,
+        -0.003136
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_ScriptoriumTallSlantedCopyingDesk_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.467564,
+        0.243822,
+        0.557958
+      ],
+      "pos": [
+        -0.000204,
+        0.757818,
+        0.033565
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_ScriptoriumTallSlantedCopyingDesk_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.450113,
+        0.249779,
+        0.303969
+      ],
+      "pos": [
+        -0.004317,
+        1.252019,
+        0.269147
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1391 @@
+{
+ "spell_parts": [
+  {
+   "id": "draw",
+   "kind": "verb",
+   "name": "draw",
+   "sense": "bring toward the keeper"
+  },
+  {
+   "id": "light",
+   "kind": "verb",
+   "name": "light",
+   "sense": "wake, kindle, warm"
+  },
+  {
+   "id": "join",
+   "kind": "verb",
+   "name": "join",
+   "sense": "bind together, repair"
+  },
+  {
+   "id": "lift",
+   "kind": "verb",
+   "name": "lift",
+   "sense": "raise, bear up"
+  },
+  {
+   "id": "seek",
+   "kind": "verb",
+   "name": "seek",
+   "sense": "show what is hidden or out of place"
+  },
+  {
+   "id": "still",
+   "kind": "verb",
+   "name": "still",
+   "sense": "calm, stop, cool"
+  },
+  {
+   "id": "send",
+   "kind": "verb",
+   "name": "send",
+   "sense": "dispatch to a place"
+  },
+  {
+   "id": "guard",
+   "kind": "verb",
+   "name": "guard",
+   "sense": "hold off, protect"
+  },
+  {
+   "id": "book",
+   "kind": "matter",
+   "name": "book",
+   "sense": "one hand-sized thing that has a place"
+  },
+  {
+   "id": "flame",
+   "kind": "matter",
+   "name": "flame",
+   "sense": "fire and light"
+  },
+  {
+   "id": "thread",
+   "kind": "matter",
+   "name": "thread",
+   "sense": "what holds a thing together"
+  },
+  {
+   "id": "dust",
+   "kind": "matter",
+   "name": "dust",
+   "sense": "what has settled, or is out of place"
+  },
+  {
+   "id": "weight",
+   "kind": "matter",
+   "name": "weight",
+   "sense": "heaviness, mass, furniture"
+  },
+  {
+   "id": "name",
+   "kind": "matter",
+   "name": "name",
+   "sense": "a call number, identity, home"
+  },
+  {
+   "id": "ink",
+   "kind": "matter",
+   "name": "ink",
+   "sense": "writing itself, seen or unseen"
+  }
+ ],
+ "spells": [
+  {
+   "id": "kindle",
+   "name": "Kindle",
+   "parts": [
+    "light",
+    "flame"
+   ],
+   "effect": "kindle",
+   "cost": {
+    "teja": 1
+   },
+   "range": 3,
+   "reward": {
+    "teja": 1
+   },
+   "upgrades": [
+    {
+     "id": "kindle.reach",
+     "name": "Longer reach",
+     "cost": {
+      "teja": 4
+     },
+     "set": {
+      "range": 4.5
+     }
+    },
+    {
+     "id": "kindle.ease",
+     "name": "Free to light",
+     "requires": [
+      "kindle.reach"
+     ],
+     "cost": {
+      "teja": 6
+     },
+     "set": {
+      "cost": {}
+     }
+    },
+    {
+     "id": "kindle.breadth",
+     "name": "Three at once",
+     "requires": [
+      "kindle.ease"
+     ],
+     "cost": {
+      "teja": 8
+     },
+     "set": {
+      "count": 3
+     }
+    },
+    {
+     "id": "kindle.major",
+     "name": "Every lamp in the room",
+     "requires": [
+      "kindle.breadth"
+     ],
+     "cost": {
+      "pamor": 1
+     },
+     "set": {
+      "range": 30,
+      "major": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "beckon",
+   "name": "Beckon",
+   "parts": [
+    "draw",
+    "book"
+   ],
+   "effect": "beckon",
+   "cost": {
+    "teja": 1
+   },
+   "range": 6,
+   "reward": {
+    "teja": 1
+   },
+   "upgrades": [
+    {
+     "id": "beckon.reach",
+     "name": "Longer reach",
+     "cost": {
+      "teja": 4
+     },
+     "set": {
+      "range": 9
+     }
+    },
+    {
+     "id": "beckon.ease",
+     "name": "Free to call",
+     "requires": [
+      "beckon.reach"
+     ],
+     "cost": {
+      "teja": 6
+     },
+     "set": {
+      "cost": {}
+     }
+    },
+    {
+     "id": "beckon.breadth",
+     "name": "Across the room",
+     "requires": [
+      "beckon.ease"
+     ],
+     "cost": {
+      "teja": 8
+     },
+     "set": {
+      "range": 15
+     }
+    },
+    {
+     "id": "beckon.major",
+     "name": "By its title, even unseen",
+     "requires": [
+      "beckon.breadth"
+     ],
+     "cost": {
+      "pamor": 1
+     },
+     "set": {
+      "range": 30,
+      "major": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "mend",
+   "name": "Mend",
+   "parts": [
+    "join",
+    "thread"
+   ],
+   "effect": "mend",
+   "cost": {
+    "teja": 2,
+    "binding_thread": 1
+   },
+   "range": 2,
+   "reward": {
+    "teja": 1
+   },
+   "upgrades": [
+    {
+     "id": "mend.reach",
+     "name": "Longer reach",
+     "cost": {
+      "teja": 4
+     },
+     "set": {
+      "range": 3
+     }
+    },
+    {
+     "id": "mend.ease",
+     "name": "Without thread",
+     "requires": [
+      "mend.reach"
+     ],
+     "cost": {
+      "teja": 6
+     },
+     "set": {
+      "cost": {
+       "teja": 2
+      }
+     }
+    },
+    {
+     "id": "mend.breadth",
+     "name": "Lighter fee",
+     "requires": [
+      "mend.ease"
+     ],
+     "cost": {
+      "teja": 8
+     },
+     "set": {
+      "cost": {
+       "teja": 1
+      }
+     }
+    },
+    {
+     "id": "mend.major",
+     "name": "A lost page restored",
+     "requires": [
+      "mend.breadth"
+     ],
+     "cost": {
+      "pamor": 1
+     },
+     "set": {
+      "major": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "fasten",
+   "name": "Fasten",
+   "parts": [
+    "join",
+    "book"
+   ],
+   "effect": "fasten",
+   "cost": {
+    "teja": 1,
+    "binding_thread": 1
+   },
+   "range": 3,
+   "duration_ticks": 600,
+   "reward": {
+    "teja": 3
+   },
+   "found": true,
+   "upgrades": [
+    {
+     "id": "fasten.reach",
+     "name": "Longer reach",
+     "cost": {
+      "teja": 4
+     },
+     "set": {
+      "range": 4.5
+     }
+    },
+    {
+     "id": "fasten.ease",
+     "name": "Without thread",
+     "requires": [
+      "fasten.reach"
+     ],
+     "cost": {
+      "teja": 6
+     },
+     "set": {
+      "cost": {
+       "teja": 1
+      }
+     }
+    },
+    {
+     "id": "fasten.breadth",
+     "name": "Three at once",
+     "requires": [
+      "fasten.ease"
+     ],
+     "cost": {
+      "teja": 8
+     },
+     "set": {
+      "count": 3
+     }
+    },
+    {
+     "id": "fasten.major",
+     "name": "Every book in reach",
+     "requires": [
+      "fasten.breadth"
+     ],
+     "cost": {
+      "pamor": 1
+     },
+     "set": {
+      "duration_ticks": 1200,
+      "major": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "gleam",
+   "name": "Gleam",
+   "parts": [
+    "light",
+    "book"
+   ],
+   "effect": "gleam",
+   "cost": {
+    "teja": 1
+   },
+   "range": 6,
+   "reward": {
+    "teja": 3
+   },
+   "found": true,
+   "upgrades": [
+    {
+     "id": "gleam.reach",
+     "name": "Longer reach",
+     "cost": {
+      "teja": 4
+     },
+     "set": {
+      "range": 9
+     }
+    },
+    {
+     "id": "gleam.ease",
+     "name": "Free to mark",
+     "requires": [
+      "gleam.reach"
+     ],
+     "cost": {
+      "teja": 6
+     },
+     "set": {
+      "cost": {}
+     }
+    },
+    {
+     "id": "gleam.breadth",
+     "name": "Across the room",
+     "requires": [
+      "gleam.ease"
+     ],
+     "cost": {
+      "teja": 8
+     },
+     "set": {
+      "range": 15
+     }
+    },
+    {
+     "id": "gleam.major",
+     "name": "A glow that shows through shelves",
+     "requires": [
+      "gleam.breadth"
+     ],
+     "cost": {
+      "pamor": 1
+     },
+     "set": {
+      "major": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "sift",
+   "name": "Sift",
+   "parts": [
+    "seek",
+    "dust"
+   ],
+   "effect": "sift",
+   "cost": {
+    "teja": 3,
+    "chalk": 1
+   },
+   "range": 10,
+   "duration_ticks": 300,
+   "reward": {
+    "teja": 1
+   },
+   "upgrades": [
+    {
+     "id": "sift.reach",
+     "name": "Wider",
+     "cost": {
+      "teja": 4
+     },
+     "set": {
+      "range": 15
+     }
+    },
+    {
+     "id": "sift.ease",
+     "name": "Without chalk",
+     "requires": [
+      "sift.reach"
+     ],
+     "cost": {
+      "teja": 6
+     },
+     "set": {
+      "cost": {
+       "teja": 3
+      }
+     }
+    },
+    {
+     "id": "sift.breadth",
+     "name": "The whole room",
+     "requires": [
+      "sift.ease"
+     ],
+     "cost": {
+      "teja": 8
+     },
+     "set": {
+      "range": 25
+     }
+    },
+    {
+     "id": "sift.major",
+     "name": "Each home by its band colour",
+     "requires": [
+      "sift.breadth"
+     ],
+     "cost": {
+      "pamor": 1
+     },
+     "set": {
+      "major": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "gather",
+   "name": "Gather",
+   "parts": [
+    "draw",
+    "dust"
+   ],
+   "effect": "gather",
+   "cost": {
+    "teja": 3
+   },
+   "range": 4,
+   "reward": {
+    "teja": 1
+   },
+   "upgrades": [
+    {
+     "id": "gather.reach",
+     "name": "Wider",
+     "cost": {
+      "teja": 4
+     },
+     "set": {
+      "range": 6
+     }
+    },
+    {
+     "id": "gather.ease",
+     "name": "Lighter fee",
+     "requires": [
+      "gather.reach"
+     ],
+     "cost": {
+      "teja": 6
+     },
+     "set": {
+      "cost": {
+       "teja": 2
+      }
+     }
+    },
+    {
+     "id": "gather.breadth",
+     "name": "Wider still",
+     "requires": [
+      "gather.ease"
+     ],
+     "cost": {
+      "teja": 8
+     },
+     "set": {
+      "range": 9
+     }
+    },
+    {
+     "id": "gather.major",
+     "name": "The whole room",
+     "requires": [
+      "gather.breadth"
+     ],
+     "cost": {
+      "pamor": 1
+     },
+     "set": {
+      "range": 15,
+      "major": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "levitate",
+   "name": "Levitate",
+   "parts": [
+    "lift",
+    "weight"
+   ],
+   "effect": "levitate",
+   "cost": {
+    "teja": 4
+   },
+   "duration_ticks": 300,
+   "reward": {
+    "teja": 1
+   },
+   "upgrades": [
+    {
+     "id": "levitate.reach",
+     "name": "Longer",
+     "cost": {
+      "teja": 4
+     },
+     "set": {
+      "duration_ticks": 450
+     }
+    },
+    {
+     "id": "levitate.ease",
+     "name": "Lighter fee",
+     "requires": [
+      "levitate.reach"
+     ],
+     "cost": {
+      "teja": 6
+     },
+     "set": {
+      "cost": {
+       "teja": 3
+      }
+     }
+    },
+    {
+     "id": "levitate.breadth",
+     "name": "Longer still",
+     "requires": [
+      "levitate.ease"
+     ],
+     "cost": {
+      "teja": 8
+     },
+     "set": {
+      "duration_ticks": 600
+     }
+    },
+    {
+     "id": "levitate.major",
+     "name": "Two pieces of furniture",
+     "requires": [
+      "levitate.breadth"
+     ],
+     "cost": {
+      "pamor": 1
+     },
+     "set": {
+      "count": 2,
+      "major": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "hoist",
+   "name": "Hoist",
+   "parts": [
+    "lift",
+    "book"
+   ],
+   "effect": "hoist",
+   "cost": {
+    "teja": 2
+   },
+   "count": 3,
+   "duration_ticks": 1200,
+   "reward": {
+    "teja": 1
+   },
+   "upgrades": [
+    {
+     "id": "hoist.reach",
+     "name": "Longer",
+     "cost": {
+      "teja": 4
+     },
+     "set": {
+      "duration_ticks": 1800
+     }
+    },
+    {
+     "id": "hoist.ease",
+     "name": "Lighter fee",
+     "requires": [
+      "hoist.reach"
+     ],
+     "cost": {
+      "teja": 6
+     },
+     "set": {
+      "cost": {
+       "teja": 1
+      }
+     }
+    },
+    {
+     "id": "hoist.breadth",
+     "name": "Five at once",
+     "requires": [
+      "hoist.ease"
+     ],
+     "cost": {
+      "teja": 8
+     },
+     "set": {
+      "count": 5
+     }
+    },
+    {
+     "id": "hoist.major",
+     "name": "Eight, all day",
+     "requires": [
+      "hoist.breadth"
+     ],
+     "cost": {
+      "pamor": 1
+     },
+     "set": {
+      "count": 8,
+      "duration_ticks": 6000,
+      "major": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "settle",
+   "name": "Settle",
+   "parts": [
+    "still",
+    "dust"
+   ],
+   "effect": "settle",
+   "cost": {
+    "teja": 3,
+    "salt": 1
+   },
+   "range": 5,
+   "duration_ticks": 600,
+   "reward": {
+    "teja": 1
+   },
+   "upgrades": [
+    {
+     "id": "settle.reach",
+     "name": "Wider",
+     "cost": {
+      "teja": 4
+     },
+     "set": {
+      "range": 7.5
+     }
+    },
+    {
+     "id": "settle.ease",
+     "name": "Without salt",
+     "requires": [
+      "settle.reach"
+     ],
+     "cost": {
+      "teja": 6
+     },
+     "set": {
+      "cost": {
+       "teja": 3
+      }
+     }
+    },
+    {
+     "id": "settle.breadth",
+     "name": "Longer",
+     "requires": [
+      "settle.ease"
+     ],
+     "cost": {
+      "teja": 8
+     },
+     "set": {
+      "duration_ticks": 900
+     }
+    },
+    {
+     "id": "settle.major",
+     "name": "Ten Quiet Minutes",
+     "requires": [
+      "settle.breadth"
+     ],
+     "cost": {
+      "pamor": 1
+     },
+     "set": {
+      "duration_ticks": 6000,
+      "major": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "douse",
+   "name": "Douse",
+   "parts": [
+    "still",
+    "flame"
+   ],
+   "effect": "douse",
+   "cost": {
+    "teja": 2
+   },
+   "range": 3,
+   "duration_ticks": 150,
+   "reward": {
+    "teja": 3
+   },
+   "found": true,
+   "upgrades": [
+    {
+     "id": "douse.reach",
+     "name": "Longer reach",
+     "cost": {
+      "teja": 4
+     },
+     "set": {
+      "range": 4.5
+     }
+    },
+    {
+     "id": "douse.ease",
+     "name": "Lighter fee",
+     "requires": [
+      "douse.reach"
+     ],
+     "cost": {
+      "teja": 6
+     },
+     "set": {
+      "cost": {
+       "teja": 1
+      }
+     }
+    },
+    {
+     "id": "douse.breadth",
+     "name": "Douses three at once",
+     "requires": [
+      "douse.ease"
+     ],
+     "cost": {
+      "teja": 8
+     },
+     "set": {
+      "count": 3
+     }
+    },
+    {
+     "id": "douse.major",
+     "name": "Every fire in reach",
+     "requires": [
+      "douse.breadth"
+     ],
+     "cost": {
+      "pamor": 1
+     },
+     "set": {
+      "major": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "recall",
+   "name": "Recall",
+   "parts": [
+    "send",
+    "name"
+   ],
+   "effect": "recall",
+   "cost": {
+    "teja": 4
+   },
+   "range": 8,
+   "reward": {
+    "teja": 1
+   },
+   "upgrades": [
+    {
+     "id": "recall.reach",
+     "name": "Further home",
+     "cost": {
+      "teja": 4
+     },
+     "set": {
+      "range": 12
+     }
+    },
+    {
+     "id": "recall.ease",
+     "name": "Lighter fee",
+     "requires": [
+      "recall.reach"
+     ],
+     "cost": {
+      "teja": 6
+     },
+     "set": {
+      "cost": {
+       "teja": 3
+      }
+     }
+    },
+    {
+     "id": "recall.breadth",
+     "name": "Three at once",
+     "requires": [
+      "recall.ease"
+     ],
+     "cost": {
+      "teja": 8
+     },
+     "set": {
+      "count": 3
+     }
+    },
+    {
+     "id": "recall.major",
+     "name": "Every identified thing in reach",
+     "requires": [
+      "recall.breadth"
+     ],
+     "cost": {
+      "pamor": 1
+     },
+     "set": {
+      "major": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "unveil",
+   "name": "Unveil",
+   "parts": [
+    "seek",
+    "ink"
+   ],
+   "effect": "unveil",
+   "cost": {
+    "teja": 2,
+    "lamp_oil": 1
+   },
+   "range": 3,
+   "reward": {
+    "teja": 1
+   },
+   "upgrades": [
+    {
+     "id": "unveil.reach",
+     "name": "Longer reach",
+     "cost": {
+      "teja": 4
+     },
+     "set": {
+      "range": 4.5
+     }
+    },
+    {
+     "id": "unveil.ease",
+     "name": "Without oil",
+     "requires": [
+      "unveil.reach"
+     ],
+     "cost": {
+      "teja": 6
+     },
+     "set": {
+      "cost": {
+       "teja": 2
+      }
+     }
+    },
+    {
+     "id": "unveil.breadth",
+     "name": "Lighter fee",
+     "requires": [
+      "unveil.ease"
+     ],
+     "cost": {
+      "teja": 8
+     },
+     "set": {
+      "cost": {
+       "teja": 1
+      }
+     }
+    },
+    {
+     "id": "unveil.major",
+     "name": "Every hidden line in the room",
+     "requires": [
+      "unveil.breadth"
+     ],
+     "cost": {
+      "pamor": 1
+     },
+     "set": {
+      "range": 15,
+      "major": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "ward",
+   "name": "Ward",
+   "parts": [
+    "guard",
+    "thread"
+   ],
+   "effect": "ward",
+   "cost": {
+    "teja": 3,
+    "salt": 1
+   },
+   "range": 3,
+   "duration_ticks": 1200,
+   "reward": {
+    "teja": 1
+   },
+   "upgrades": [
+    {
+     "id": "ward.reach",
+     "name": "Longer reach",
+     "cost": {
+      "teja": 4
+     },
+     "set": {
+      "range": 4.5
+     }
+    },
+    {
+     "id": "ward.ease",
+     "name": "Without salt",
+     "requires": [
+      "ward.reach"
+     ],
+     "cost": {
+      "teja": 6
+     },
+     "set": {
+      "cost": {
+       "teja": 3
+      }
+     }
+    },
+    {
+     "id": "ward.breadth",
+     "name": "Longer",
+     "requires": [
+      "ward.ease"
+     ],
+     "cost": {
+      "teja": 8
+     },
+     "set": {
+      "duration_ticks": 2400
+     }
+    },
+    {
+     "id": "ward.major",
+     "name": "A ward on a whole shelf",
+     "requires": [
+      "ward.breadth"
+     ],
+     "cost": {
+      "pamor": 1
+     },
+     "set": {
+      "range": 2,
+      "major": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "quell",
+   "name": "Quell",
+   "parts": [
+    "still",
+    "ink"
+   ],
+   "effect": "ward",
+   "cost": {
+    "teja": 3
+   },
+   "range": 3,
+   "duration_ticks": 600,
+   "reward": {
+    "teja": 1
+   },
+   "upgrades": [
+    {
+     "id": "quell.reach",
+     "name": "Longer reach",
+     "cost": {
+      "teja": 4
+     },
+     "set": {
+      "range": 4.5
+     }
+    },
+    {
+     "id": "quell.ease",
+     "name": "Lighter fee",
+     "requires": [
+      "quell.reach"
+     ],
+     "cost": {
+      "teja": 6
+     },
+     "set": {
+      "cost": {
+       "teja": 2
+      }
+     }
+    },
+    {
+     "id": "quell.breadth",
+     "name": "Longer silence",
+     "requires": [
+      "quell.ease"
+     ],
+     "cost": {
+      "teja": 8
+     },
+     "set": {
+      "duration_ticks": 900
+     }
+    },
+    {
+     "id": "quell.major",
+     "name": "Every text in reach",
+     "requires": [
+      "quell.breadth"
+     ],
+     "cost": {
+      "pamor": 1
+     },
+     "set": {
+      "major": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "novel",
+   "name": "Novel",
+   "effect": "novel",
+   "range": 60,
+   "upgrades": [
+    {
+     "id": "novel.fetch",
+     "name": "Teach Novel to fetch",
+     "cost": {
+      "teja": 6
+     },
+     "teaches": "novel-fetch"
+    },
+    {
+     "id": "novel.nose",
+     "name": "A nose for secrets",
+     "cost": {
+      "teja": 8
+     },
+     "teaches": "novel-nose"
+    }
+   ]
+  },
+  {
+   "id": "novel-fetch",
+   "name": "Fetch",
+   "effect": "fetch",
+   "range": 30,
+   "duration_ticks": 900,
+   "upgrades": [
+    {
+     "id": "novel-fetch.quick",
+     "name": "Quick paws",
+     "cost": {
+      "teja": 4
+     },
+     "set": {
+      "duration_ticks": 600
+     }
+    },
+    {
+     "id": "novel-fetch.quicker",
+     "name": "Quicker paws",
+     "cost": {
+      "teja": 6
+     },
+     "requires": [
+      "novel-fetch.quick"
+     ],
+     "set": {
+      "duration_ticks": 400
+     }
+    },
+    {
+     "id": "novel-fetch.errands",
+     "name": "Long errands",
+     "cost": {
+      "pamor": 1
+     },
+     "requires": [
+      "novel-fetch.quicker"
+     ],
+     "set": {
+      "major": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "novel-nose",
+   "name": "Nose for secrets",
+   "effect": "nose",
+   "range": 8,
+   "duration_ticks": 1200,
+   "upgrades": [
+    {
+     "id": "novel-nose.keen",
+     "name": "Keen nose",
+     "cost": {
+      "teja": 4
+     },
+     "set": {
+      "range": 14
+     }
+    },
+    {
+     "id": "novel-nose.patient",
+     "name": "Patient nose",
+     "cost": {
+      "teja": 6
+     },
+     "requires": [
+      "novel-nose.keen"
+     ],
+     "set": {
+      "duration_ticks": 600
+     }
+    },
+    {
+     "id": "novel-nose.whiskers",
+     "name": "Whiskers",
+     "cost": {
+      "pamor": 1
+     },
+     "requires": [
+      "novel-nose.patient"
+     ],
+     "set": {
+      "major": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "changeling",
+   "name": "Changeling",
+   "parts": [
+    "join",
+    "name"
+   ],
+   "effect": "change",
+   "found": true,
+   "cost": {
+    "teja": 3
+   },
+   "range": 6,
+   "reward": {
+    "teja": 2
+   },
+   "upgrades": []
+  },
+  {
+   "id": "satchel",
+   "name": "The Satchel",
+   "effect": "satchel",
+   "range": 0,
+   "upgrades": [
+    {
+     "id": "satchel.margin",
+     "name": "A margin let out",
+     "cost": {
+      "teja": 4
+     },
+     "set": {}
+    },
+    {
+     "id": "satchel.seams",
+     "name": "Wax-proofed seams",
+     "cost": {
+      "teja": 6
+     },
+     "set": {},
+     "requires": [
+      "satchel.margin"
+     ]
+    },
+    {
+     "id": "satchel.board",
+     "name": "A board in the base",
+     "cost": {
+      "teja": 7
+     },
+     "set": {},
+     "requires": [
+      "satchel.seams"
+     ]
+    },
+    {
+     "id": "satchel.lining",
+     "name": "The lining inked wider",
+     "cost": {
+      "teja": 9
+     },
+     "set": {},
+     "requires": [
+      "satchel.board"
+     ]
+    },
+    {
+     "id": "satchel.corners",
+     "name": "Vellum corners",
+     "cost": {
+      "teja": 10
+     },
+     "set": {},
+     "requires": [
+      "satchel.lining"
+     ]
+    },
+    {
+     "id": "satchel.gusset",
+     "name": "A gusset",
+     "cost": {
+      "teja": 12
+     },
+     "set": {},
+     "requires": [
+      "satchel.corners"
+     ]
+    },
+    {
+     "id": "satchel.clasp",
+     "name": "A clasp for the flap",
+     "cost": {
+      "teja": 15
+     },
+     "set": {},
+     "requires": [
+      "satchel.gusset"
+     ]
+    },
+    {
+     "id": "satchel.strap",
+     "name": "A second strap",
+     "cost": {
+      "pamor": 2
+     },
+     "set": {
+      "major": true
+     },
+     "requires": [
+      "satchel.clasp"
+     ]
+    }
+   ]
+  }
+ ],
+ "spell_duds": [
+  {
+   "parts": [
+    "draw",
+    "name"
+   ],
+   "text": "You call it by its number, and the whole house turns its head. Nothing comes."
+  }
+ ]
+}

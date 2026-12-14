@@ -1,0 +1,41 @@
+schema: 2
+id: a-venetian-cipher-manual
+kind: book
+status: draft
+title: "Of Secret Letters"
+title_original: "Delle lettere secrete"
+spine: "DELLE LETTERE SECRETE"
+author: "Pietro Morosin, secretary"
+date: { year: 1598, display: "Venice, 1598" }
+
+stratum: 0
+class: 4
+division: 50
+mark: MOR
+form: ""
+
+language: italian
+physical:
+  dimensions_cm: [20, 14, 1.6]
+  mass_kg: 0.2
+  binding: "limp vellum with two green silk ties, sewn on three tawed thongs; a fair manuscript in a chancery italic, brown ink on white Venetian paper; bound in after the second gathering, a working cipher wheel of two card circles turning on a knotted thread"
+  cover: "A soft, slightly warped book in creamy limp vellum, its flap folded over the fore-edge and held by two faded green silk ties. The title is written along the spine in a fine brown italic. Inside the front, a paper cipher wheel: two concentric card discs, the smaller one inked with a second ring of letters, pivoting on a little knot of green thread. A winged lion is stamped small and blind in the centre of the front cover."
+  condition: worn
+  colour: "cream vellum"
+
+length: fragment
+yield: { read: 2, shelve: 1 }
+teaches: [cipher-cabinet:seventh-plaintext]
+teaches_at: { "cipher-cabinet:seventh-plaintext": 4 }
+puzzles: [cipher-cabinet.seventh-note]
+room: cipher-cabinet
+tells: [imprint-checks]
+
+text: |
+  ## Book the Second: of the turning wheel
+
+  The wheel is two circles of card, the greater fixed and the lesser turning on a pin, each lettered round its edge in the common order. Set the lesser so that every letter of the greater stands over the letter after it, and you have the first setting. Each further turn by one letter is the next setting.
+
+  It is the oldest of ciphers and the weakest, and the Signoria still uses it for letters about the price of oil at Zante, which nobody would steal.
+
+  A word to the young secretary. When a letter comes to you in a key you were not given, do not begin with the clever keys. Try the wheel’s first setting first. Whoever writes in haste, or in fear, reaches for the nearest key, and the first setting is always the nearest.

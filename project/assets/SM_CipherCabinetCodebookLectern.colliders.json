@@ -1,0 +1,71 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_CipherCabinetCodebookLectern_0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.355153,
+        0.216599,
+        0.338107
+      ],
+      "pos": [
+        -0.001035,
+        0.216787,
+        0.0002
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_CipherCabinetCodebookLectern_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.445377,
+        0.216236,
+        0.225326
+      ],
+      "pos": [
+        -0.001621,
+        0.650349,
+        -0.102893
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_CipherCabinetCodebookLectern_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.45203,
+        0.216598,
+        0.321777
+      ],
+      "pos": [
+        0.000486,
+        1.083186,
+        0.002856
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

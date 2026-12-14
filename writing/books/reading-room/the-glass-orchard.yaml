@@ -1,0 +1,75 @@
+schema: 2
+id: the-glass-orchard
+kind: book
+status: checked
+title: "The Glass Orchard"
+spine: "THE GLASS ORCHARD · OYELARAN-VISSER"
+author: "Ama Oyelaran-Visser"
+date: { year: 2119, display: "Tiel, 2119" }
+
+stratum: 3
+divergence: { year: 2041, point: "The drowned lowlands are roofed in glass, and orchards are taught to fruit by lamplight." }
+class: 8
+division: 40
+mark: OYE
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [21, 14, 3]
+  mass_kg: 0.35
+  binding: "flexible boards of pressed orchard-leaf laminate, translucent at the edges; pages of fine leaf-paper with a faint green sheen that stays warm where a hand has rested"
+  cover: "Pale green translucent boards with the veins of pressed apple leaves showing through, like a leaf held up to a lamp. The title in small copper letters across the top: THE GLASS ORCHARD. Low on the front, a single pear blossom set into the laminate, glowing faint honey-gold."
+  condition: sound
+  colour: "pale leaf green"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: reading-room
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  ## Seven
+
+  Marit went down to the orchard at the hour the lamps changed, when the long white of working light turned the colour of late honey and the trees, all two thousand of them, let out the breath they had been holding since noon.
+
+  Above the roof the sea moved slowly. It was never blue at this depth, only a deep bottle green, and the shoals that crossed it threw shadows down the rows like weather. Her grandmother had remembered the Betuwe when it was fields and sky. Marit remembered nothing of the kind and did not miss it, any more than a fish misses the moon.
+
+  “Evening,” she said to the first tree, a Gieser Wildeman pear older than the glass. “You’re dropping again.”
+
+  The pear said nothing, being a pear, but its lamp dimmed by a breath, which meant it had heard and did not care to discuss it. Marit laid her palm flat on the bark. The sap was running slow and sulky under her hand, the way it did when the light-schedule had been changed without anyone asking the trees.
+
+  ---
+
+  “It wasn’t me,” she said. “It was the Water Board. They want the blossom brought forward a fortnight for the Tiel market. I told them you’d take it badly.” She took the little brass key from her apron, opened the lamp’s hood and spoke the old words into it, the ones her grandmother had used, the ones the licence said you were no longer strictly required to use. The light inside warmed by a shade, and then another, until it was the exact gold of a June evening on a dyke that was no longer there.
+
+  The pear considered this. Then, very slightly, all along its lowest branch, the buds unclenched.
+
+  “There,” said Marit. “I know. I know. It’s not the same as the sun.”
+
+  The second tree was a Conference pear, tall and narrow and prone to opinions. Its lamp was already at the right gold, and it had put out a crop of new leaves in the night that it plainly meant her to admire. “Very handsome,” said Marit, and turned three of them over to look for scale, which she found, as she always did, and scraped off with her thumbnail. The pear shivered with relief and pretended that it had not.
+
+  Between the pears and the plums the row crossed the old water-channel, a groove of black stone laid under the glass in her grandmother’s time, with a thread of warm river water running through it from the pumps. Marit stepped over it without looking, as one steps over a sleeping dog. In the channel a small dark eel turned and showed her its pale belly, which was as near as the orchard came to keeping a pet.
+
+  The plums were young and tiresome. There were forty of them, planted the spring after the great storm, and each lamp flickered as she passed, like a child checking whether it was being watched. She had given up scolding. She walked their row at an even pace and laid a hand on each trunk for as long as it took to say the name aloud, Opal and Victoria and Reine Claude, and by the fortieth the flickering had stopped.
+
+  At the middle of the orchard stood the gauge-board, a long plank of brass dials that told the Water Board how thirsty two thousand trees were. The Board’s inspector had been the week before, a thin young man in a rubberised coat who spoke to no tree and wrote everything on a slate. He had chalked a cross beside the figs, and left a form to say that a cross meant passed. Marit left it there, since it was the only praise the figs had ever had from an official.
+
+  Overhead a shoal of herring crossed the roof, and the lamps dimmed all down the rows as the light above them thinned. The trees did not like it; they never had, and no licence had yet made them like it. Her grandmother’s rule was to say nothing to the sea, because the sea does not answer, and a tree cannot bear to hear one thing ignored. “Pay it no mind,” Marit told the quinces, who were shivering in their lamps.
+
+  By the quinces was the potting bench, and she drank her coffee there standing, because the stool had been mended with a length of the old greenhouse frame that had come out of the fields, and she did not trust it. Her brass key lay beside the cup. Her grandmother’s initials on its bow were worn almost flat, and Marit’s thumb had found the place without looking, which she thought a better inheritance than the licence.
+
+  In the corner by the fig wall stood a medlar, which was by general agreement the ugliest tree in the house. It bore fruit as hard as stones, and made it fit to eat only by letting it rot. Marit liked it better than all the rest. “You’re patient,” she said to it, which was true, and was also the only compliment she gave anywhere in the orchard that she was sure was meant.
+
+  The cherry beyond it fruited crooked: all its blossom came on the one side, toward the north wall, where in the old days the sun would never have reached. Her grandmother had once tried to turn its lamp, and the cherry had sulked for three springs. Marit left the lamp as it stood, and said goodnight to the half that bloomed and the half that did not, equally.
+
+  She went on down the row, tree by tree, telling each the news: that the Elstars by the north wall had come through the blight; that the Board had raised the roof-tithe again; that her daughter had passed her lamp-papers and would take the east rows next spring, and would talk to them too, though they must forgive her accent. The orchard had always been under glass. Or it had been under glass since before anyone now living could remember, which in the Betuwe was the same thing.
+
+  At the end of the row the oldest apple stood alone, as it always had, and its lamp was out.
+variants:
+  - paragraph: 3
+    text: |
+      Above the roof the sea moved slowly. It was never green at this depth, only a deep bottle black, and the shoals that crossed it threw shadows down the rows like weather. Her grandmother had remembered the Betuwe when it was fields and sky. Marit remembered nothing of the kind and did not miss it, any more than a fish misses the moon.
+  - paragraph: 18
+    text: |
+      At the end of the row the oldest apple stood alone, as it always had, and its lamp was lit, though nobody had lit it.

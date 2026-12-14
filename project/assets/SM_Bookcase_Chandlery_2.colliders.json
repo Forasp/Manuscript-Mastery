@@ -1,0 +1,218 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_Bookcase_Chandlery_2_Back",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.426768,
+        0.795,
+        0.016
+      ],
+      "pos": [
+        -0.00381,
+        1.05,
+        -0.016
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_Chandlery_2_Plinth",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.426768,
+        0.1275,
+        0.468502
+      ],
+      "pos": [
+        -0.00381,
+        0.1275,
+        -0.468502
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_Chandlery_2_Shelf0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.426768,
+        0.0125,
+        0.409607
+      ],
+      "pos": [
+        -0.00381,
+        0.2675,
+        -0.429607
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_Chandlery_2_Shelf1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.426768,
+        0.0125,
+        0.409607
+      ],
+      "pos": [
+        -0.00381,
+        0.6125,
+        -0.429607
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_Chandlery_2_Shelf2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.426768,
+        0.0125,
+        0.409607
+      ],
+      "pos": [
+        -0.00381,
+        0.9575,
+        -0.429607
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_Chandlery_2_Shelf3",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.426768,
+        0.0125,
+        0.409607
+      ],
+      "pos": [
+        -0.00381,
+        1.2575,
+        -0.429607
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_Chandlery_2_Shelf4",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.426768,
+        0.0125,
+        0.409607
+      ],
+      "pos": [
+        -0.00381,
+        1.5575,
+        -0.429607
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_Chandlery_2_SideL",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.169564,
+        1.2,
+        0.469247
+      ],
+      "pos": [
+        0.592521,
+        1.2,
+        -0.469247
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_Chandlery_2_SideR",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.165753,
+        1.2,
+        0.467939
+      ],
+      "pos": [
+        -0.596332,
+        1.2,
+        -0.467939
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_Chandlery_2_Top",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.426768,
+        0.2775,
+        0.689722
+      ],
+      "pos": [
+        -0.00381,
+        2.1225,
+        -0.689722
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

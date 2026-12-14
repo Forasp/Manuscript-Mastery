@@ -1,0 +1,113 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_ReadingDesk_LegLB",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.03,
+        0.3,
+        0.03
+      ],
+      "pos": [
+        0.53,
+        0.3,
+        0.28
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_ReadingDesk_LegLF",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.03,
+        0.3,
+        0.03
+      ],
+      "pos": [
+        0.53,
+        0.3,
+        -0.28
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_ReadingDesk_LegRB",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.03,
+        0.3,
+        0.03
+      ],
+      "pos": [
+        -0.53,
+        0.3,
+        0.28
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_ReadingDesk_LegRF",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.03,
+        0.3,
+        0.03
+      ],
+      "pos": [
+        -0.53,
+        0.3,
+        -0.28
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_ReadingDesk_Top",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.61,
+        0.081,
+        0.36
+      ],
+      "pos": [
+        0.0,
+        0.681,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

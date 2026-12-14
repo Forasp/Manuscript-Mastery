@@ -1,0 +1,46 @@
+schema: 2
+id: the-longest-note
+kind: document
+status: draft
+title: "The Longest Note"
+spine: ""
+author: "Unsigned, in green ink"
+date: { year: null, display: "undated; green ink" }
+
+home_slot: tablet-vault.lamp-niche
+
+language: english
+physical:
+  dimensions_cm: [14, 10, 0.1]
+  mass_kg: 0.01
+  binding: "none: a leaf of thin scraped horn, translucent and honey-coloured, set upright in a slot in the back of the vault lamp’s brass housing, so that the flame shines through it and the lens throws it on the far wall"
+  cover: "A squat brass lamp in a stone niche, with a round lens of thick, faintly greenish old glass on the side facing the room. Behind the burner, standing in a slot in the brass, a small leaf of horn the colour of weak honey, filmed with fine grey dust. When the lamp is lit, a long soft oblong of light falls across the bare plaster of the far wall, and in it, large and slanted, lines of handwriting in green."
+  condition: sound
+  colour: "brass and honey-coloured horn"
+
+length: fragment
+drop_cap: false
+yield: { read: 3, shelve: 0 }
+puzzles: [tablet-vault.lamp]
+room: tablet-vault
+
+text: |
+  *In the niche above the end tray stands the vault lamp: squat brass, with a lens of thick old glass on the side that faces the room.*
+
+  *Behind the burner, in a slot in the brass, a leaf of scraped horn stands upright, so that whatever light comes through it is thrown, large and soft, across the far wall.*
+
+  *The horn is filmed with the vault’s fine grey dust. It has stood in the slot a long while.*
+marginalia:
+  - hand: green
+    after_paragraph: 1
+    appears_when: "flag:trays-filled & flag:vault-lit"
+    clues: [C-28]
+    text: "This is the longest I’ve left anywhere, so it gets the good lamp. The house keeps green. Everything else in a margin goes when the house turns; this stays. Whatever you write in green will be in the margins at the next keeping. So write what you’d want to find: where things are, what sticks, what helps."
+  - hand: green
+    after_paragraph: 2
+    appears_when: "flag:trays-filled & flag:vault-lit"
+    text: "Housekeeping, while the lamp’s up. Spine first, always. Lamps before shelves: you can’t shelve what you can’t see. Weigh a crooked tray; don’t prop it. Dust in a margin is the house asleep, not the house dirty. Leave the Seventh’s frame empty. It’s meant."
+  - hand: green
+    after_paragraph: 3
+    appears_when: "flag:trays-filled & flag:vault-lit"
+    text: "If a book won’t settle, it’s the shelf that’s wrong, not the book. Read before you shelve. And rest when the rooms go quiet. They’ve earned it, and so have you."

@@ -1,0 +1,31 @@
+{
+ "bmat": 1,
+ "base_color": [
+  1,
+  1,
+  1
+ ],
+ "base_maps": [
+  "bind_music-room_00.jpg",
+  "bind_music-room_01.jpg",
+  "bind_music-room_02.jpg",
+  "bind_music-room_03.jpg",
+  "bind_music-room_04.jpg",
+  "bind_music-room_05.jpg",
+  "bind_music-room_06.jpg"
+ ],
+ "atlas": [
+  4,
+  2
+ ],
+ "atlas_pad": 4,
+ "regions": [
+  "bind_bands",
+  "bind_numerals"
+ ],
+ "wrap": "clamp",
+ "metallic": 0.0,
+ "roughness": 0.777,
+ "sheen": 0.492,
+ "sheen_tint": 0.497
+}

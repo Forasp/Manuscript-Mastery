@@ -1,0 +1,218 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_Bookcase_HearthHall_2_Back",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.418931,
+        0.8625,
+        0.016
+      ],
+      "pos": [
+        0.003491,
+        0.9625,
+        -0.016
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_HearthHall_2_Plinth",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.418931,
+        0.05,
+        0.226861
+      ],
+      "pos": [
+        0.003491,
+        0.05,
+        -0.226861
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_HearthHall_2_Shelf0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.418931,
+        0.0125,
+        0.157363
+      ],
+      "pos": [
+        0.003491,
+        0.1125,
+        -0.177363
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_HearthHall_2_Shelf1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.418931,
+        0.0125,
+        0.157363
+      ],
+      "pos": [
+        0.003491,
+        0.465,
+        -0.177363
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_HearthHall_2_Shelf2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.418931,
+        0.0125,
+        0.157363
+      ],
+      "pos": [
+        0.003491,
+        0.8175,
+        -0.177363
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_HearthHall_2_Shelf3",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.418931,
+        0.0125,
+        0.157363
+      ],
+      "pos": [
+        0.003491,
+        1.1575,
+        -0.177363
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_HearthHall_2_Shelf4",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.418931,
+        0.0125,
+        0.157363
+      ],
+      "pos": [
+        0.003491,
+        1.4975,
+        -0.177363
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_HearthHall_2_SideL",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.137898,
+        1.2,
+        0.275006
+      ],
+      "pos": [
+        0.56032,
+        1.2,
+        -0.275006
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_HearthHall_2_SideR",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.141389,
+        1.2,
+        0.275061
+      ],
+      "pos": [
+        -0.556829,
+        1.2,
+        -0.275061
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_HearthHall_2_Top",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.418931,
+        0.2875,
+        0.261387
+      ],
+      "pos": [
+        0.003491,
+        2.1125,
+        -0.261387
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

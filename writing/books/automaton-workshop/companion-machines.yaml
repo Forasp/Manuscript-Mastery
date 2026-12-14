@@ -1,0 +1,60 @@
+schema: 2
+id: companion-machines
+kind: book
+status: draft
+title: "Companion Machines: a Care Guide"
+spine: "COMPANION MACHINES · A CARE GUIDE"
+author: "The Society for Companion Machines"
+date: { year: 2133, display: "Bristol, 2133" }
+
+stratum: 3
+divergence: { year: 2051, point: "The first companion machine is licensed to live in a person’s home, rather than to visit it from a ward." }
+class: 6
+division: 42
+mark: COM
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [16, 16, 0.6]
+  mass_kg: 0.12
+  binding: "a square booklet of twenty leaves, sewn with amber thread into a cover of grown felt that holds a faint warmth; the paper is soft and slightly translucent, and the type sits a hair above the surface, as if it might move"
+  cover: "A small square booklet bound in pale grey felt that is faintly warm to the touch, as if somebody had only just put it down. Stitched on the front in amber thread: a chair, and beside it a lamp, lit. In the dark, the stitched flame gives off a very slight glow, about as much as an ember. The title is printed small along the lower edge in plain grey capitals."
+  condition: sound
+  colour: "pale grey"
+
+length: excerpt
+yield: { read: 2, shelve: 1 }
+room: automaton-workshop
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  **Companion Machines: a Care Guide.** For households new to a companion.
+
+  **1. Your companion is not a servant.** It will help, if asked. It has not come to help. It has come to keep you company, and that is its whole work.
+
+  **2. Light.** Your companion will leave one lamp on in the room where you are, and turn it down when you sleep. It does not need the light. It has learned that people do.
+
+  **3. Quiet.** A good companion is often silent. Silence is not a fault. If you would like conversation, say so. If you would like to be read to, it will read.
+
+  **4. When you are away.** Your companion will wait. It does not mind waiting. Please do not test this for longer than a season.
+
+  **5. Retirement.** When a companion is retired, the Society will collect it. You may keep its lamp.
+
+  **6. Children.** A companion will sit with a child as it sits with anyone. It will not take the child’s side against the household, nor the household’s against the child, and it will say so if asked. Children test this, and are best left to. By the winter most have stopped testing, and some have begun to tell it things.
+
+  **7. Visitors.** Your companion will greet a guest at the door and then withdraw to the edge of the room, unless you ask it to stay. It will not repeat to a guest what you have said to it, nor to you what a guest has said. If a visitor is ill at ease, a word from you is enough, and it will go and see to the kettle.
+
+  **8. Cleaning.** Wipe your companion’s felt with a damp cloth, never a wet one, and use no soap. Its joints are sealed, but the seals are soft and will remember a harsh cleaner long after you have forgotten it. Once a year a technician from the Society will call. Offer him tea; he will decline, and then accept.
+
+  **9. Weather.** In a cold room a companion moves slowly in the morning, as a person does, and should not be hurried. Do not set it in the full sun at a window, where its felt will fade and its amber stitching with it. A chair near the stove, out of the draught, is what most companions are happiest to be given.
+
+  **10. Animals.** Cats take to a companion at once, and dogs after about a week. Birds are slower, and a caged bird should be given a month before it is let to see the companion by day. Your companion will not chase, scold or feed any animal that is not its own to feed, and it will tell you if one has been forgotten.
+
+  **11. Moving house.** Write to the Society before you move, and it will send a card for the new address. Carry your companion upright, as you would carry a sleeping guest, and set it down first in the room where the lamp is to go. It will find the rest for itself in a day or two.
+
+  **12. If you are unsure.** Write to the Society at the address on your licence, or ask a neighbour who has kept a companion longer than you have. The neighbour is usually the better answer, and the Society knows it. There is no question too small to ask.
+variants:
+  - paragraph: 5
+    text: |
+      **4. When you are away.** Your companion will wait. It minds waiting a little, and will not say so. Please do not test this for longer than a season.

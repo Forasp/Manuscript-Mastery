@@ -1,0 +1,73 @@
+schema: 2
+id: fallacies-explained-by-excuses
+kind: book
+status: draft
+title: "The Fallacies Explained by Means of Excuses, for the Use of Schools"
+spine: "PROTHERO · EXCUSES"
+author: "Miss Hannah Prothero"
+date: { year: 1851, display: "Bristol, 1851" }
+
+stratum: 0
+class: 1
+division: 30
+mark: PRO
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [17, 10.5, 1.2]
+  mass_kg: 0.14
+  binding: "four small octavos in blue-grey cloth with a blind-stamped border and a printed paper label, PROTHERO · EXCUSES; the part numeral in roman on a small paper plate at the head of the spine; a pupil’s initials scratched into the cloth of the third"
+  cover: "Small, neat books in blue-grey cloth gone a little lighter at the edges, with a plain border pressed into the front without gilt. A printed paper label, cream and slightly foxed, reads PROTHERO · EXCUSES in small capitals. On the third volume, scratched into the cloth beside the label with a pin or a nib, two careful letters and a full stop: E. H."
+  condition: worn
+  colour: "blue-grey"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: long-stair
+tells: [imprint-checks]
+
+text: |
+  *Part I. Preface, and the Excuse from Numbers.* In twelve years of keeping a school for young ladies in Clifton, I have been told a great many excuses. An excuse is an argument made in a hurry by a person with every reason to make it badly. It is therefore the best instruction in logic I know, and costs the school nothing.
+
+  Each excuse below is given as it was brought to me, with the logicians’ name for its fault, my answer, and a mark out of ten. The mark is for the excuse, not for the girl. Some girls have made poor arguments very well, and I have marked them high, for I would rather a girl argued badly with spirit than well by rote.
+
+  The Excuse from Numbers. “Nobody in the Lower Fourth had done it, Miss.” This is the fallacy the logicians call the appeal to the people, and in a school it is the appeal to the Lower Fourth, which is weaker. That a thing is widely not done does not make it right not to do it. Marks: four out of ten, for honesty about the Lower Fourth.
+
+  The Excuse from Authority. “Papa says it is not necessary, Miss.” The logicians call this the appeal to authority, and it is a good argument when the authority knows the subject. Papa is a corn-factor, and the subject was the French subjunctive. Marks: three out of ten, with a note home asking whether Papa would care to sit the examination.
+
+  The Excuse from Pity. “I have had such a headache, Miss, all the week.” The logicians treat the appeal to pity sternly; I treat it as a matter for the matron. A headache is a reason to be excused a task, and no reason to say the task was done. I examined the evidence and found the headache real, and exactly as long as the French subjunctive. Marks: five out of ten.
+
+  ---
+
+  *Part II. The Excuse from the Dog.* “Our Rover had it off the table, Miss, and ate the half of it.” The logicians call this the argument from ignorance: that a thing is so because it cannot be disproved. I cannot examine Rover. Rover is a spaniel in Royal York Crescent and is not called. Marks: three, and one more for the word *half*, which shows a sense of proportion.
+
+  My model answer, for use next term: “I have not done it, Miss, and I have no reason you can test.” This is not an excuse at all, and it is worth nine. I have had it twice in twelve years. Both girls have done well since. One keeps her brother’s chambers in the Temple, and is said to write his opinions for him.
+
+  The Excuse from Example. “But Emily Hatch did it too, Miss.” This pleads one fault in excuse of another, and has a curious property: it accuses Emily Hatch without excusing anybody. Two faults are not one fault halved. Marks: two out of ten. Emily Hatch, applied to, brought me the same excuse back, and I marked them both again.
+
+  The Excuse of Ignorance of the Rule. “I did not know it was forbidden, Miss.” Quite possibly. The rule was posted in the cloakroom, and the girl in question does not read the cloakroom. This is not a fallacy but a fact, and its remedy is not a mark but a larger notice. Marks: none given. I have put the notice up again, in red.
+
+  The Excuse from the Weather. “It rained so, Miss, that I could not get my book home.” The logicians call it the false cause, and I call it Tuesday, for a book has been home through worse. It had not rained at all before the Saturday, and the book was left under the desk. Marks: three out of ten, and an umbrella lent.
+
+  ---
+
+  *Part III. The Excuse from Prior Breakage.* “It was broken already, Miss. It came apart as soon as I touched it.” Observe that the proof of the first statement is the second, and the second is the very thing in question. The logicians call this begging the question. The Upper Schoolroom globe has now been glued twice, and lives on a high shelf. Marks: five out of ten, for the glue.
+
+  The Excuse from Sequence. “Mary Spurrier sat down by me, Miss, and after that I could not do my sums.” The logicians’ name is longer than the excuse: *post hoc, ergo propter hoc*. Yet a bad argument may still have a true conclusion, and Mary Spurrier is a great talker. Marks: six out of ten, and Mary Spurrier moved to the window.
+
+  The Excuse of Intention. “I was going to, Miss.” The logicians have no name for this, so I have given it one: the fallacy of the future tense, in which a thing intended is offered as a thing done. Marks: one out of ten; the one is for the tense, which was correct. Clara Venn, aged twelve, objected that a walk is half begun by the bonnet. I moved her up a mark.
+
+  The Excuse from the Exception. “Everybody may be late once, Miss.” True, and this was the fourth once. The logicians call it the fallacy of the accident, in which a rule that holds in general is pleaded where it does not fit. Marks: four out of ten, and the arithmetic corrected.
+
+  The Excuse from Consequences. “If I am kept in, Miss, my mother will be very much distressed.” This is the appeal to force turned about, and threatens the mistress with a third party’s tears. I answered that her mother would be more distressed by the report. Marks: six out of ten, for ingenuity, which I record with regret.
+
+  ---
+
+  *Part IV. The Mistress’s Excuses, at the Request of the Upper Fifth.* It was put to me, when Part III went round the school in manuscript, that I had marked forty excuses and offered none of my own. This was unanswerable, and so I agreed to answer it. The Upper Fifth chose the excuses and set the marks, and I give them as they stand.
+
+  “The compositions are late because I had forty to read.” The appeal to numbers, said the Upper Fifth, in its most respectable dress: three out of ten. “The fire in the Lower Schoolroom is small because coals are dear this winter.” True, said the Upper Fifth, and so not an excuse but a reason: eight, with a note that the coals were nonetheless my affair.
+
+  “I was going to write a better book, but the term began.” The fallacy of the future tense, said the Upper Fifth, and gave it one out of ten, the one being for the tense. I let the mark stand. I am told the girl who set it has scratched her initials into my own copy of Part III, and I have let that stand also, as a correct argument, briefly made.
+
+  The Upper Fifth then asked leave to try one against me. “Miss Prothero marked us low because she is cross.” The argument against the person, they said, and marked it themselves at two out of ten. I said that I was cross, as it happened, but that the marks were made before dinner. They raised it to three, for the dinner.

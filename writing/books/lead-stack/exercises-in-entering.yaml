@@ -1,0 +1,81 @@
+schema: 2
+id: exercises-in-entering
+kind: book
+status: draft
+title: "Exercises in Entering, Made at the Clerks’ School at Westminster"
+title_original: "Exercitia describendi"
+spine: "EXERCITIA"
+author: "Henry Tasburgh, a scholar of the clerks’ school, with his master’s corrections"
+date: { year: 1515, display: "Westminster, in the Survey’s 430th year" }
+
+stratum: 4
+class: 4
+division: 40
+mark: TAS
+form: ""
+
+language: latin
+physical:
+  dimensions_cm: [19, 14, 4]
+  mass_kg: 4.0
+  binding: "the first of twenty-one small lead-cased exercise books: oak boards sheathed in sheet lead, on two iron rings, the paper quires written in a boy’s uneven hand with the master’s corrections set in after each exercise in a smaller, steadier one; the lead of each scratched all over with a boy’s initials, H.T., and a ship with three masts; stamped EXERCITIA, with the volume numeral (1 to 21) punched small beneath; the four alike, the ship on the fourth best drawn"
+  cover: "A small lead-cased exercise book, dull grey and dented, its lead scratched all over with the point of a knife: the letters H.T. again and again, at every angle, and in one corner a ship with three masts and a flag. Stamped across the front: EXERCITIA, with a single numeral punched small beneath. The scratches are full of dust, and the dust lies level."
+  condition: worn
+  colour: "lead grey"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: immovable
+    trigger: carry
+    ends: counter:levitate
+    note: "A schoolboy’s exercises. He complained they were too heavy to take home. He was right, and they still are."
+yield: { read: 3, shelve: 1 }
+room: lead-stack
+found_in: scriptorium
+tells: [immovable]
+
+text: |
+  **The book of Henry Tasburgh,** scholar of the clerks’ school by the Hall, his exercises in entering, with the master’s corrections. If it be lost, it is not lost: it is too heavy to lose, and it is entered where it is.
+
+  Exercise: the cat. The cat of the school, grey, one, lying on the master’s stool. Corrected: the cat is two colours, grey and a little white at the chin. Entered again: the cat, grey with a white chin, lying on the master’s stool, and the master standing. Corrected: you have left out the whiskers.
+
+  Exercise: the candle on the master’s desk. One candle, of tallow, burned down to the length of my hand. Corrected: it burns down as you enter it; you have entered a candle of noon and are looking at a candle of three. Entered again: a candle of three, and the stub of the candle of noon, which the master has put in the dish. Corrected: you may leave out the smoke.
+
+  Exercise: an apple. One apple, red on the side to the window and yellow on the other, with a bruise. Corrected: and the stalk, and the leaf on the stalk, and whose apple, and where it was got. Entered again: one apple of mine, got off a cart in King Street for a farthing. Corrected: and that half of it is eaten, Henry. I can see the half.
+
+  Exercise: the kitchen at home. The hearth, the pot, the settle by the fire, the table, which has four legs of which one is short, and under the short leg a folded piece of leather. Corrected: whose leather? Entered again: my father’s, the tongue of an old shoe, cut by himself. Corrected: good; that is a thing worth the entering. Not the shoe: the tongue.
+
+  Exercise: the boy at the next bench. Thomas Adlard, of Westminster, aged ten, with a cold. Corrected: his stool, his pen, his breaths, which with a cold are worth entering, and that he is entering you. Entered again: all of it, and that he has finished first.
+
+  Exercise: the word “and.” Written once, and found on the leaf eleven times. Corrected: not the word, Henry; the times. Entered again: eleven times, the fourth smudged, the ninth with a blot beneath it. Corrected: the blot is not an and. Entered: that the blot is not an and, and that it is mine.
+
+  Exercise: the old form, turned into good sentences. The land is for three ploughs. There is wood for swine. In King Edward’s time it was worth so much, and now so much. Corrected: “so much” is not a sum, Henry; it is the place where the sum goes. Go to the roll and find it.
+
+  Exercise: the windows of the school. Four, with six panes to each, and the second window with one pane of horn. Entered: twenty-two panes of glass and one of horn. Corrected: twenty-four, Henry, and the one you have not entered is the one you are sitting beside. Entered again: twenty-four, and that I was sitting beside the fourth window all the time.
+
+  Exercise: a sentence copied for the hand. “The land is for three ploughs,” written eleven times. Corrected: the first has a good L. Entered again: the first has a good L, the third a fair one, and the others are L’s that I do not like. Corrected: a hand improves by the ones it does not like. Go on.
+
+  Exercise: my own breath. One breath, in and out, smelling of onion. Corrected: in is one breath and out is another; that is two. And the onion: whose? Entered again: two breaths, the second smelling more of onion than the first, the onion my mother’s, at breakfast.
+
+  Exercise: a farthing, lent for the exercise by the master, which I may not keep. One farthing, very small and thin, the king’s head worn almost to nothing. Corrected: which king? Entered again: the king’s, which king I cannot tell, the face being worn smooth by hands. Corrected: that is a good entry. The farthing goes back to the master’s purse, entered going.
+
+  Exercise: a thought of my own. I thought of dinner. Corrected: which dinner? Entered again: I thought of dinner, which is pottage (I put the word in English, not knowing the Latin; the master has given me the Latin, which is longer), and whether there will be bacon in it. Corrected: and that you are thinking of it still. Entered: that I am.
+
+  Exercise: the master entering me. The master stands at my bench and enters me, and I enter him doing it: his gown, his pen, his spectacles on a cord, his breath, which is of cloves. Corrected: you have entered me entering you, but not yourself being entered. Entered again: that also. Corrected: enough. We will not do this one twice.
+
+  Exercise: the schoolroom. The benches, the master’s stool, the cat (as above), the rod on its peg, which the master says is there to be entered and for no other use this year. The floor, which slopes to the north end, so that a dropped pen runs down to the master’s desk, and he keeps it.
+
+  Exercise: Thomas Adlard, a week after. His cold is gone and a cough has come in its place, which is a different thing and enters differently, being shorter. Corrected: you are to enter him, not to doctor him. Entered again: Thomas Adlard, coughing, three times, in the quarter hour before dinner. Corrected: and the fourth, which was a laugh.
+
+  Exercise: what is outside the window. Rain. Corrected: how much, and on what? Entered again: rain on King Street, on the roofs by the Hall, and on a wain of the Hall’s going down to the river with ledgers, six oxen to it, very slow, the carter walking beside with a sack over his head.
+
+  Exercise: the river as seen from the school step. Grey, with a barge going up and another coming down, and between them the water, which is neither. Corrected: the old form has no “river”; what is it called in the roll? Entered again: the water, with a skin of rain on it, and a gull on a post, and the barges. Corrected: you have left out the post. Entered: the post.
+
+  Exercise: the old form, turned the other way: from the leaf into the thing. “There is meadow for two oxen.” Corrected: go and look at the meadow, and say how many oxen it will feed. Entered again: that I went to the field behind the school, and it will feed one ox and a goose. Corrected: the goose is not in the form. Entered: the goose, because it was there.
+
+  Exercise: what I wish to say to the master. That my exercise book is too heavy to carry home, and my mother says she will not have it in the house, because of the boards. Corrected: entered, and well spelled, for once. Your exercises will be done at school, then. Entered: that they will.
+
+  Exercise: a sentence I do not understand. “Nothing is to be passed over.” Corrected: what is it that you do not understand? Entered again: that I do not understand “nothing,” and whether it is entered or not. Corrected: you have found the question the schools have not answered. Do not ask it in the Hall.
+
+  Exercise: myself, today. Henry Tasburgh, aged twelve, at the third bench, with ink on my thumb, and hungry. Corrected: you have left out that you are tired. Entered again: that I am tired, and the master is, and the cat is back on the master’s stool, and the master standing. Corrected: good.

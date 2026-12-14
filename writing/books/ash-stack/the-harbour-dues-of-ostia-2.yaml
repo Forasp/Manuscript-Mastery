@@ -1,0 +1,76 @@
+schema: 2
+id: the-harbour-dues-of-ostia-2
+kind: book
+status: draft
+title: "The Harbour Dues of Ostia, Part II: the Second Roll, Ships and Berths"
+spine: "OSTIA"
+author: "The harbour office at Ostia"
+date: { year: 142, approx: true, display: "Ostia, about the 190th year of the Fire; in three rolls" }
+
+stratum: 4
+class: 3
+division: 30
+mark: HAR
+form: ""
+
+language: pyre-script
+physical:
+  dimensions_cm: [30, 6, 6]
+  mass_kg: 0.25
+  binding: "the second of three rolls of thick brown papyrus, on a plain wooden rod, written in the close columns of a harbour office with the dues set out to the right; a parchment tag hanging from the rod reads OSTIA, with the roll’s number 2 beneath; the outer turns darkened, the edges charred black and smouldering, the rod-ends glowing like coals"
+  cover: "A fat roll of thick brown papyrus wound on a plain wooden rod, its outer turn dark and closely written in tidy columns that waver off the surface like heat over a quay, the figures set out to the right. A small parchment tag on a thong hangs from the rod, lettered OSTIA with a numeral two beneath. The long edges are charred black and glow red along the cracks, and the knobbed rod-ends glow like coals; when it moves, a thin smoke rises from the char."
+  condition: worn
+  colour: "brown"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: hot
+    trigger: carry
+    ends: counter:douse
+    note: "Too hot to hold, though it is only a harbour roll: the hand lets go at once, and it lies where it falls. Douse it, and it can be carried."
+yield: { read: 3, shelve: 1 }
+set: { id: the-harbour-dues-of-ostia, index: 2, of: 3 }
+room: ash-stack
+tells: [hot]
+
+text: |
+  **The Dues of the Harbour at Ostia**, in the hundred and ninetieth year of the Fire. *The Second Roll: ships and berths.* For goods, the first roll; for writing, the third. Every ship that enters the river mouth pays by this roll, whether she lands a jar or not.
+
+  A ship is measured by what she will carry, in jars of the common size, and the measure is cut on her stern-post at her first coming, so that she need not be measured again. A ship of a thousand jars and under, at the river quays: two coppers a day. A ship over a thousand jars: three. The first day is free, being the day of finding a berth.
+
+  Berths at the river quays are given in the order of coming. A master who leaves his berth to sleep ashore keeps it by leaving a man aboard and a rope through the ring on the quay. A berth taken by one ship and held by another’s rope is a quarrel, and quarrels are heard by the harbour magistrate on the third day of the month, and not before.
+
+  Ropes are the master’s own. A ship that borrows a rope from the quay returns it dry, and pays a copper for the borrowing, and a silver if the rope is not returned, the quay having few. The office does not ask how a rope came to be lost. It asks only where the other end is.
+
+  Ships too deep to cross the bar lie off the mouth and are unloaded into lighters. A lighter, by the load, from the ship to the quay: one copper, paid to the lighter-men and not the office. The office takes a copper in ten of what the lighter-men are paid, and the lighter-men know it, and say so, loudly, every day.
+
+  The office keeps two cranes on the quay, each worked by a wheel of men. A lift by crane, for goods: half a copper, paid at the shed. A master who loads with his own tackle pays nothing for it, and takes the weight of whatever falls.
+
+  Goods for the city go up the river by tow. The tow, by the barge, from the quays at Ostia to the river-port below the city: by the oxen of the towpath, three days, two silver. By men, when the oxen are lame or the bank is soft: four days, the same price, the men being cheaper to feed and slower to persuade.
+
+  A ship of the deep sea takes a pilot at the bar, for the bar moves with every flood of the river and no master from elsewhere can know it. The pilot’s fee is one silver in and one out, and he comes aboard from his own boat and leaves by it. A master who will not take a pilot pays the fee all the same, and his own repairs.
+
+  Fresh water is drawn at the quay cistern, by the skin: a copper for ten skins. A ship leaving takes what water she needs, and no more than the cistern can give before dusk. The keeper of the cistern is not to be argued with in the evening, being tired, and the office takes his part.
+
+  No fire is to be lit aboard at the quays, by day or by night, for any purpose. Crews cook ashore, at the cook-shops along the river road, which are cheap and not bad. A ship found with a fire lit aboard at her berth pays her berth tenfold for that day, and moves to the far end of the quay, where nobody else is.
+
+  A watchman walks the quays from dusk to dawn with a rattle, and is paid by the berth at the month’s end. He is to wake any master he finds asleep with his ropes slack. He has not yet been found asleep himself, which the office puts down to the rattle.
+
+  Ballast is landed at the ballast quay below the shed, and nowhere else, and pays nothing. Stone is taken away by the builders, who are glad of it, and sand by the glass-makers. Ballast thrown into the river, where it shoals the channel, is brought up again at the master’s cost, a diver by the day.
+
+  A ship that needs her timbers seen to lies at the carpenters’ quay, east of the shed, and pays the half-due. The carpenters are not the office’s. The office hears no complaint of their work, but will hear any complaint of their charges, and has heard a good many.
+
+  Ships laid up in the closed season, when no ship sails, pay the half-due for every day they lie at the quays, and are to have a man aboard. A ship with nobody aboard pays the full due, and if she breaks her ropes in a flood, she pays for whatever she hits.
+
+  Fishing boats and the ferry-boats of the river pay no berth if they lie at the fishers’ steps below the shed. They pay a copper a month for the steps, which the office keeps, and which the fishers say they keep themselves. The office has never contradicted them, the steps being in good repair.
+
+  Passengers pay nothing to this office. Their baggage pays as goods, by the first roll, and is opened at the shed; their writing is declared at the Censor’s table, by the third. Passengers are asked to have their baggage open before they reach the shed, which saves the clerk’s time and their own.
+
+  A ship sunk at her berth pays her berth until she is raised. A ship sunk in the channel pays nothing, being past paying, but her owner pays for the divers and the raising, and the river does not wait for him to be found.
+
+  Since the Throne’s Censor took his table by the customs shed, this office gives no written receipts. For every due paid, the clerk notches a tally-stick and splits it, and the master takes one half and the clerk the other. The halves are matched at the gate if there is a dispute. They have always matched.
+
+  A ship leaving is cleared by the clerk at the shed when her tally-halves have been matched. A ship that leaves without being cleared is followed by a boat of the office, at the master’s cost, and is brought back to be cleared. The clerk is very courteous about it, and the master is generally less so.
+
+  Here ends the second roll. A master who has paid his berth, his lighters, his tow and his pilot has paid all that his ship owes. What his ship carries is in the first roll; what anyone aboard her has written is in the third, which every master is asked to hear read before he lands.

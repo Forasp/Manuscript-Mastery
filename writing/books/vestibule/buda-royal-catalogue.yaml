@@ -1,0 +1,88 @@
+schema: 2
+id: buda-royal-catalogue
+kind: book
+status: draft
+title: "A Catalogue of the King’s Library at Buda"
+spine: "CATALOGUS · BUDA"
+author: "the Librarians of the Royal Library, Buda"
+date: { year: 1490, display: "Buda, 1490" }
+
+stratum: 0
+class: 0
+division: 12
+mark: BUD
+form: q
+
+language: latin
+physical:
+  dimensions_cm: [31, 22, 4]
+  mass_kg: 1.7
+  binding: "quartos in red velvet over wooden boards, the nap rubbed bare at the corners, with five silver bosses on each board and silver clasps; the part numeral and its subject lettered in gold on a small vellum label on each spine; paper leaves in a humanist hand"
+  cover: "A quarto in deep red velvet over boards, the nap worn to the weave at the corners and along the spine, so that the red shows its threads. Five silver bosses on the front board, one at each corner and one at the centre, the centre boss worked with a raven holding a ring in its beak. A small vellum label on the spine, lettered in gold with the part numeral and its subject."
+  condition: worn
+  colour: "crimson"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: vestibule
+tells: [imprint-checks]
+
+text: |
+  # A Catalogue of the King’s Library at Buda
+  ## Part I: Grammar and the Poets
+  *The books of the King’s library in the castle at Buda, described as they lie, press by press, in the year of grace 1490, so that whoever has the keeping of them after may know them.*
+
+  Item, the comedies of a Roman poet, in a fair round hand, bound in red velvet with silver bosses, the King’s arms, the raven with the ring, on the first leaf. Item, a commentary on Homer, in Greek, from Constantinople, its first quire wanting. Item, a Greek grammar for boys, much inked, which the King would not have rebound.
+
+  Item, the epigrams of a Greek poet, in a hand so small that the copyist was paid by the line and not the leaf, and is said to have gone half blind of it. Item, a Latin poem on the hunting of the stag in the Pilis hills, by a poet of this court, unbound, the King not having decided whether he liked it.
+
+  Item, a Latin grammar in verse, for the instruction of the King’s pages, with the genders sung in the margin to a tune that has not been recorded. Item, the tragedies of a Roman dramatist, ten of them, bound with an eleventh that is not his and is better. Item, a Greek reader for the young, stained in one corner with what the librarians believe to be honey. Item, an index of the first lines of the Latin poets, begun by one scribe and finished by another, who did not agree about the alphabet.
+
+  Item, the satires of a Roman poet, with a commentary printed at Venice, one of the printed books in the press, shelved among the manuscripts at the keeper’s wish, and not yet said to be wrong. Item, a letter-book in a hand of Buda, the letters addressed to the King and not yet answered. Item, a poem in hexameters on the siege of a border town by the Turks, thirty leaves, which the King is said to have liked for its length.
+
+  Item, a Greek lexicon in two volumes, the second chained, the first not, the chain having been lost on the way up the Danube, so that the second is the more read. Item, a bundle of Latin letters from a Florentine scholar to the King, bound in the order received, so that the course of his hopes may be read from first to last. Item, a book of the speeches made at Buda by ambassadors, to be consulted before receiving another.
+
+  Item, a book of Latin proverbs, much used by the King’s secretaries, who have underlined the same four. Item, a pair of Greek psalters, the one with a commentary and the other without, set side by side so that a reader may begin with either. Item, the epic of a Roman poet on the wanderings of a Trojan, in the large hand of the court scriptory, its initials in gold leaf laid by a painter from Florence who was paid, in part, in wine.
+
+  ## Part II: The Histories
+  *In the second press, by the window, where the light is best for reading and worst for the gilding. The King reads here in the afternoons, and the books nearest the window are worn first.*
+
+  Item, the histories of a Roman writer, the books that are wanting in every other library known to us, in a hand of the Florentines, bound in green velvet, the only green in the room. Item, the same, a second copy, begun in Florence and not finished, the copyist having died at the forty-first book.
+
+  Item, a chronicle of the Hungarians from their coming into the land to the present reign, with the battles painted in, every banner correct. Item, the same, a fairer copy ordered from Florence, its arms left blank, the painter having been paid for the first half only.
+
+  Item, the history of the war between the two Greek cities, in a Latin version, with a map at the beginning that does not agree with the text. Item, an abridgement of a Roman historian, made for a prince who wished to know the whole in an evening. Item, a history of the wars of the Jews, in Latin, bound in black. Item, a chronicle of the deeds of a former King of the Hungarians, written at this court, in two copies, the elder of which is the more truthful.
+
+  Item, the lives of the twelve Caesars, in a hand of the last century, a picture of each at the head of his life, the faces all alike but the last, who has a beard. Item, the deeds of a king of the Macedonians who conquered the Persians, the cover painted with an elephant that the painter had plainly been told about. Item, the history of the founding of Rome, the books that survive, in one great volume so heavy that it is kept on its own table and read standing.
+
+  Item, three chronicles of the Hungarians bound as one, the three disagreeing about the origin of the Huns, which the King has asked to be left so. Item, a roll of the genealogies of the noble houses of the kingdom, the arms painted in colour and a little brighter than the families. Item, a book of the privileges of the Saxon towns beyond the forest, the seals hanging from it on cords, two of them gone.
+
+  Item, the register of the King’s embassies, with the speeches made and the gifts exchanged, the gifts listed more carefully than the speeches. Item, a map of the lands of the Danube drawn on vellum, the rivers blue and the mountains brown, the Turks left uncoloured, the painter thinking their borders unsettled. Item, a diary of a campaign kept by a chaplain, begun in April and broken off in August, in the middle of a sentence, the chaplain not having returned.
+
+  ## Part III: Philosophy and Physic
+  *In the third and fourth presses, with the physicians’ books on the lowest shelf, where they can be reached in a hurry.*
+
+  Item, the books of a Greek philosopher on animals, in Latin, the beasts drawn in the margins by a painter who had seen some of them. Item, a herbal with the plants in colour, the colours better than the Latin. Item, on the hot springs below the castle, which the physicians cite and the bathers do not read.
+
+  Item, a treatise on fevers, from the Arabs, in a hand of Venice, the remedies marked by a later reader: *tried*, *tried*, *useless*, *tried*. Item, a book of the virtues of stones, its boards set with the stones it describes, two of them wanting, prised out, by whom is not known.
+
+  Item, the book of the medicines of a Greek physician, in Latin, the remedies numbered and the numbers not in order. Item, a treatise on the plague, with the remedies for the rich and the remedies for the poor set in two columns, which are the same remedies. Item, a manual of surgery, a few leaves of which are marked with a blot of blood, by a reader believed to have been using it.
+
+  Item, a book of the nature of the world, in a hand of Padua, with the four elements painted on its first leaf in four colours. Item, the books on logic of a Greek philosopher, which the King’s tutors have read and the King has not. Item, a book of the lives of the philosophers, each very short, so that a courtier may know three sentences about every one.
+
+  Item, a treatise on the education of princes, with a dedication to the King cut out and a second dedication pasted in, the glue being newer than the ink. Item, a book of ethics for a young man, in Greek, the reader’s notes in Hungarian, the only Hungarian in the press. Item, a treatise on the soul, in Latin, with a note at the end that its reader was convinced by the first half and not the second.
+
+  Item, a book on the cure of horses, which the stable has borrowed and not returned. Item, a treatise on cookery from Italy, the receipts for a feast marked with the day it was held. Item, a book on the keeping of bees, the hives drawn in section by someone who has plainly kept them, and beneath, in another hand, a note that he has not.
+
+  ## Part IV: The Stars and Measure
+  *In the last press, under the vault, which is painted with the heavens as they stood at the King’s crowning. The vault is not catalogued, being a ceiling.*
+
+  Item, the tables of the planets, corrected at Buda against the sky by the King’s astronomers, in two inks, the corrections in red. Item, an astrolabe in a case of tooled leather, here because it was kept with the books and nobody would move it. Item, on the measuring of fields, a field drawn on every page, no two the same size.
+
+  Item, a celestial globe of brass, the constellations engraved, set on a stand of oak with its axis a little out of true, which the astronomers have declined to correct, all their tables having been made with it so. Item, a book of eclipses to come, the dates in two inks, the second ink added after the first eclipse proved late. Item, a treatise on the sundial, bound with a sundial, the sundial of brass and the treatise of paper, the pair never at the same hour.
+
+  Item, the geometry of a Greek master in thirteen books, the figures drawn with a compass by a scribe who, it is said, never used a rule. Item, a book of arithmetic for merchants with the tables of the weights of the cities, the pound of Buda set in the first column, that of Vienna next, and that of Venice last, as the counting-house thinks of them. Item, a small book on the making of clocks, from Nuremberg, with a drawing of a clock face on which the hours go round the other way.
+
+  Item, the book of the winds and the harbours of the Adriatic, for the King’s envoys to Venice, folded to go in a pocket. Item, a treatise on perspective, painted, in which the lines run to a point on the first page and to none on the last. Item, a table of the length of the day at Buda, at Rome and at Constantinople, in which the day is longest at Buda, the table having been made there.
+
+  Item, an empty press of cedar, for the books still to come from Florence, which were paid for in the King’s lifetime. The librarians have set this catalogue down so that when they come they may be put in their places, and the places known, and the library kept as it is.

@@ -1,0 +1,81 @@
+schema: 2
+id: the-household-book-of-jeanne-mathelin-2
+kind: book
+status: draft
+title: "The Household Book of Jeanne Mathelin, at the Croix-Rousse, Part II: 1800"
+title_original: "Livre de ménage de Jeanne Mathelin, à la Croix-Rousse, partie II : 1800"
+spine: "MATHELIN"
+author: "Jeanne Mathelin"
+date: { year: 1800, display: "Lyon, 1800" }
+
+stratum: 4
+class: 3
+division: 70
+mark: MAT
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [21, 16, 1.4]
+  mass_kg: 0.3
+  binding: "the second of three household books, a year to each, ten years apart, in the regulation dark blue cloth over boards, a little rubbed at the corners; a brass compass-rose let into the front board with its south-east point picked out; MATHELIN in ink on a paper label on the spine; the spine faintly magnetic, the filings clinging where the Board's weekly sheets are copied in; the volume number (2.1 to 2.17) in arabic on a small plate at the head of the spine"
+  cover: "A household book in dark blue cloth, its corners beginning to soften and a ring on the back board where a bowl once stood. A brass compass-rose is set into the front board, its south-east point picked out. A paper label on the spine in ink: MATHELIN, 1800. Iron filings cling along the spine in a fern."
+  condition: sound
+  colour: "dark blue"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: possesses
+    trigger: carry
+    ends: counter:quell
+    note: "It would like you to wash the floor on Saturday and write down what it cost. Quelled, it is a household book."
+yield: { read: 2, shelve: 1 }
+set: { id: the-household-book-of-jeanne-mathelin, index: 2, of: 3 }
+room: lodestone-stack
+tells: [possesses]
+
+text: |
+  **Household book.** *Jeanne Mathelin, Croix-Rousse, 1800.*
+
+  *Week of the 5th May.* Bread, fifty sous. A slate for Annette.
+
+  The sheet: *Wash the floor on Saturday. Air the bedding on Monday.* Washed. Aired.
+
+  Annette reads to us from the Ministry's Second Book, very well.
+
+  Annette walks up to the school on the Grande-Côte with the neighbours’ girls, and comes home the same way at four. She has a slate and a satchel, and wipes her slate each night with her own hand. The mistress says she holds her pencil as the book directs. I said we had taught her nothing of it, and the mistress said that nothing needed teaching.
+
+  Mathieu is at the loom beside his father, a steady hand.
+
+  Mathieu can tie a broken warp-thread without stopping the shuttle, which his father could not do till he was twenty. He is paid eight sous a day by the master-weaver, and gives me six on Saturday, and keeps two. Mathelin says it is the right division. He has asked for a new knife, and I have promised him one when the money is over.
+
+  The loom: the Board's ribbon, sixty ells, the same blue as ten years ago.
+
+  *Week of the 12th.* Bread, fifty sous. Honey, against coughs. Nobody has one.
+
+  Given me at the market, for leek soup: *Six leeks. Wash them. Salt once.*
+
+  The sheet: *Be in by ten. Thank the household for the day.* Thanked.
+
+  At the market the egg-woman gave me my change in good order, and thanked me for the custom, and I thanked her. There is a notice at the fountain, reminding the market to be civil. The market was civil.
+
+  Annette asked what the ribbon is for. The Board's books, said her father. She was content.
+
+  *Week of the 19th.* Bread, fifty sous. Candles. A comb.
+
+  The comb is for Annette: horn, with one row of teeth, three sous at the stall under the arches. She sat at the window for a quarter of an hour and combed her hair, and was pleased, and put the comb in her pocket where she could feel it. Mathelin asked what it was for, and she said, for hair, and he laughed.
+
+  The week's money: three livres, ten sous. Two sous over, in the jar.
+
+  *Week of the 26th May.* Bread, fifty sous. Thread, five sous. Soap, three sous. Salt, two. The sheet: *Wash the floor on Saturday. Scrub the step on Wednesday.* Washed. Scrubbed. The week’s money: three livres, nothing over.
+
+  *Week of the 2nd June.* Bread, fifty sous. Candles, six. Oil for the loom-lamp, four. A ribbon for Annette’s plait, five. The sheet: *Speak gently at supper. Thank the cook.* I am the cook, and Annette thanked me, and I said it was nothing. The week’s money: three livres, five sous.
+
+  *Week of the 9th June.* Bread, fifty sous. Cherries for the children, six, and a cabbage, two. Nails, three. The sheet: *Mend what is torn on Wednesday.* Mended: the boy’s sleeve, the girl’s hem, and a hole in the tablecloth that was there when we married. The week’s money: three livres, one sou.
+
+  *Week of the 16th June.* Bread, fifty sous. A needle, a sou. Thread for the Board’s blue, twelve. The loom was kept to midnight twice, and Mathelin said the blue was a good blue. The sheet: *Be in by ten.* In by ten. The week’s money: three livres, three sous, and two in the jar.
+
+  *Week of the 23rd June.* Bread, fifty sous. Candles, six. A pair of shoes for Mathieu, mended, eight. The sheet: *Thank the household for the week.* Thanked, all four. Annette asked who thanks the Board, and her father said the Board does not need it. She was content with that.
+
+  *Week of the 30th June.* Bread, fifty sous. Salt, two. A small pot of honey, six, against the coughs that do not come. Candles, four. The sheet: *Wash the floor on Saturday. Open every window.* Washed. Opened, all three. The week’s money: three livres, two sous.

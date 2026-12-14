@@ -1,0 +1,71 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_CipherCabinetCryptographerDeskStrewn_0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        1.020722,
+        0.165635,
+        0.646339
+      ],
+      "pos": [
+        0.000589,
+        0.166058,
+        -0.000418
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_CipherCabinetCryptographerDeskStrewn_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.985379,
+        0.165482,
+        0.603178
+      ],
+      "pos": [
+        0.00101,
+        0.497482,
+        -0.001047
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_CipherCabinetCryptographerDeskStrewn_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        1.023102,
+        0.165499,
+        0.647796
+      ],
+      "pos": [
+        0.000148,
+        0.828735,
+        0.000102
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

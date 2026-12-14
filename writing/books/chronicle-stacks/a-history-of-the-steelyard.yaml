@@ -1,0 +1,83 @@
+schema: 2
+id: a-history-of-the-steelyard
+kind: book
+status: draft
+title: "A History of the Steelyard of the Hanse in London, from Its Beginnings to Its Closing"
+title_original: "Historie des Stalhofs der Hanse zu London, von seinem Anfang bis zu seinem Beschluss"
+spine: "STALHOF"
+author: "Hermann Vrolick, secretary of the Steelyard"
+date: { year: 1598, display: "London, 1598" }
+
+stratum: 0
+class: 9
+division: 20
+mark: VRO
+form: ""
+
+language: german
+physical:
+  dimensions_cm: [17, 11, 1.5]
+  mass_kg: 0.3
+  binding: "each volume a stout octavo in white pigskin over wooden boards, blind-rolled with a border of hop-bines and wine-casks, two brass clasps on leather straps; STALHOF in black letter on the spine, and the part numeral in roman on a small brass plate at the head of the spine"
+  cover: "Pale pigskin gone the colour of old cream, the grain pricked with tiny follicle holes, and pressed into it in blind a border of climbing hop-bines with small round casks between the leaves. Two brass clasps, one stiff. The black-letter STALHOF on the spine is rubbed half away, and a small brass plate at its head carries a roman numeral. A faint purple ring on the lower board, the size of the foot of a wine glass."
+  condition: sound
+  colour: "cream pigskin"
+
+length: excerpt
+effects: []
+yield: { read: 4, shelve: 1 }
+room: chronicle-stacks
+tells: [imprint-checks]
+
+text: |
+  I write this in the counting-room of the Steelyard, at the table where the Aldermen sat, with the Queen’s order folded under the inkpot to keep it from the draught. We have until the ship. What I do not finish, the English will finish for us, and they will put it differently.
+
+  Of the hall I will say only that it was built for men who meant to stay. The walls are four feet thick. The cellar holds what the Rhine sends in a good year, and the garden has a vine that has never ripened, which the English call a judgement and we call the weather.
+
+  The house is built round three courts. In the first the carts unload on Flemish brick, which the youngest factor sweeps each Saturday, so that he shall remember what the house thinks of him. The second holds the hall and the kitchens. The third is the lodgings, up one stair, where every chamber has a bed, a chest and a stove of green tile, and where a man learns how he stands in the house by the number on his door.
+
+  The men of Cologne had a hall by the river at Dowgate before there was any Hanse to send them, and a King of the English took them under his protection, four centuries since, for their wine. The rest of us came after, from Lübeck and Hamburg and Danzig, and moved in.
+
+  ---
+
+  Of our name there are three accounts. The English say it was the yard where steel was sold, though nobody here has sold steel in living memory. Their clerks say it was the great beam for weighing. We say *Stalhof*, the court of samples, and we have lived in it longest.
+
+  Our privileges are in the iron chest, and I have read them all, which no Alderman has done since Easter. We pay less custom than the English in their own port. In return we keep Bishopsgate in repair, a gate we never use. It is the best-mended gate in London.
+
+  Our Alderman is chosen at Michaelmas, from Cologne, Lübeck and Danzig by turns, and sits with two Assistants at the table where I write. The seal of the house is kept in the iron chest with the charters, and the chest has three locks and three keys, in the pockets of three men who are not friends. I have seen it opened seven times. Each time the three stood round it like gossips at a christening, and nobody spoke until the lid was down.
+
+  The treaty of ’74 gave us this house outright, and our houses at Boston and Lynn. The Lynn house is let to a merchant of that town and will outlast us here. The Lynn men called us the Easterlings to our faces, which the Londoners did only behind them.
+
+  ---
+
+  The house is ruled like a cloister without the vows. No wives within the gate. No dice. The gate shut at nine, the key under the porter’s pillow. A merchant who brawls in Thames Street pays his fine in wax, and the wax goes to the hall candles, so that every quarrel lights us home.
+
+  We bring wax from Novgorod by way of Reval, stockfish from Bergen, flax, pitch, masts, copper, and the furs the English wear to show they are not cold. We take away their cloth, undyed, which they buy back from the Flemings, dyed, and complain of the price.
+
+  The great beam of the English clerks is no fable. It hangs in the long warehouse, a beam of ash twelve feet from hook to hook, and twice in the year the customs men come to see it weighed against the standard. The standard is ours, so the beam is always right, which is the whole of their complaint. Whether it gave the house its name, nobody can say. It does not seem to mind.
+
+  The Rhenish is what Londoners know of us. Our tavern at the gate sells it by the pint with neats’ tongues, and the lawyers walk down from the Temple to drink it and abuse us. I have heard a judge say over our wine that the Easterlings are a nest of wasps. He had a second pint.
+
+  On St Martin’s eve the house dines together, every man to the youngest apprentice, on goose and red cabbage and the last of the year’s Rhenish. The English guests are placed by their rank and by ours, which cannot both be satisfied, so the seating takes the steward the whole of the week. A sword-bearer of the Lord Mayor’s once ate three helpings and asked to be entered in our book as a friend of the house. I wrote him down as Hans, which is how we write the English.
+
+  ---
+
+  In the year ’93 the apprentices broke our outer gate, because their King had quarrelled with Flanders and we were nearer. We barred the inner doors and sat up with the cellar keys. The Mayor came by morning. Two windows were lost, and a tun of Rhenish, which the apprentices did not waste.
+
+  On the May Eve of ’17 they came again, for every stranger in London. Our porter, Jürgen Hoyer, stood at the wicket with a pike he could not hold and said the house was shut for the holiday. They believed him, and went on to the Lombards. We sent the Lombards a cask, afterwards.
+
+  Our dead lie at All Hallows by the river, the English parish nearest the hall, in the part of the yard the vestry keeps for strangers. The parson is a decent man who has never learned one of our names and calls every one of us Master Hans, so that half the pews turn round. He buried our old cellarer with great kindness and the wrong Christian name. We let it stand, since the cellarer would have found it funny.
+
+  On the hall wall hang two clocks, one set to London and one to Lübeck, by a factor who wished to know when his mother sat down to table. They have not agreed since. The English think it a German joke. It is not a joke. It is how we have lived here.
+
+  The young men come to us at sixteen from the Hanse towns, bound for seven years, and sleep three to a chamber in the third court. They learn English from the porter, who learned it from the watermen, and speak it as Londoners speak German, loudly and with great confidence. By the third year they can buy fish. By the seventh they can be cheated in three languages, and are called men.
+
+  ---
+
+  The young King took our privileges in ’52, and his sister gave them back, and the present Queen has taken them by inches for forty years, a custom here and a licence there. The Merchant Adventurers wanted our trade, and our trade, being only trade, went where it was wanted.
+
+  We have been poor before. In the bad year of the cloth the house sold its second-best plate, and the Aldermen dined on herring and said it was a fast. The bills were paid at Michaelmas to the last penny, because a house that owes the English a penny is a house the English will keep. I have the receipts in the chest. They are the only papers I would carry out under my coat.
+
+  Last summer the Emperor shut the Adventurers out of the Empire, at our asking. I set that down because the English will. This morning the Lord Mayor’s officers came for the keys, all forty-one, the porter’s too. Of the vine they asked whether it was ours. I said it was nobody’s.
+
+  The ship lies at the stairs and goes down on the ebb. I take the charters in copy and leave the originals to the sealed chest. Let the English write their history of this house. Mine ends here, at the table, with the two clocks striking a quarter apart and neither of them wrong.

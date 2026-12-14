@@ -1,0 +1,72 @@
+{
+ "name": "SM_Bookcase_Family_F1_Oversize",
+ "width": 0.968,
+ "height": 2.397,
+ "depth": 0.535,
+ "tris": 2460,
+ "opening": [
+  -0.347,
+  0.356
+ ],
+ "covers_oversize": true,
+ "rail_height": null,
+ "rows": [
+  {
+   "row": 0,
+   "kind": "shelf",
+   "form": "f",
+   "clear": 0.535,
+   "depth": 0.3833,
+   "width": 0.7029,
+   "slot_pitch": 0.072,
+   "slots": 9,
+   "x0": -0.3466,
+   "z": 0.235,
+   "y": -0.4153
+  },
+  {
+   "row": 1,
+   "kind": "shelf",
+   "form": "f",
+   "clear": 0.535,
+   "depth": 0.3833,
+   "width": 0.7029,
+   "slot_pitch": 0.072,
+   "slots": 9,
+   "x0": -0.3466,
+   "z": 0.795,
+   "y": -0.4153
+  },
+  {
+   "row": 2,
+   "kind": "shelf",
+   "form": "t",
+   "clear": 0.245,
+   "depth": 0.3833,
+   "width": 0.7029,
+   "slot_pitch": 0.036,
+   "slots": 19,
+   "x0": -0.3466,
+   "z": 1.355,
+   "y": -0.4153
+  },
+  {
+   "row": 3,
+   "kind": "shelf",
+   "form": "t",
+   "clear": 0.245,
+   "depth": 0.3833,
+   "width": 0.7029,
+   "slot_pitch": 0.036,
+   "slots": 19,
+   "x0": -0.3466,
+   "z": 1.625,
+   "y": -0.4153
+  }
+ ],
+ "slots_total": 56,
+ "slots_per_m": 57.9,
+ "back_finished": true,
+ "carcass_depth": 0.395,
+ "collider_depth": 0.535
+}

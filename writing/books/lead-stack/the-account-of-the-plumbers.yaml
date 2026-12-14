@@ -1,0 +1,81 @@
+schema: 2
+id: the-account-of-the-plumbers
+kind: book
+status: draft
+title: "The Account of the Plumbers for the Casing of the Volumes"
+title_original: "Compotus plumbariorum"
+spine: "PLUMBARII"
+author: "The Exchequer of the Unending Survey"
+date: { year: 1430, display: "the Hall of the Exchequer, Westminster, in the Survey’s 345th year" }
+
+stratum: 4
+class: 3
+division: 35
+mark: PLU
+form: ""
+
+language: latin
+physical:
+  dimensions_cm: [30, 20, 5]
+  mass_kg: 6.0
+  binding: "four lead-cased ledgers, one to a volume, the cases of the plumbers’ own making and the neatest in the room: oak boards under sheet lead, the seams soldered rather than hammered, and a maker’s mark of a little pot struck in one corner of every front board; stamped PLUMBARII, with the volume numeral, 1 to 16, punched small beneath"
+  cover: "A ledger cased in grey lead so neatly that it looks poured rather than folded: the seams run as fine bright lines of solder, the corners crisp, no hammer-dents anywhere. In the lower corner of the front board a tiny mark is struck, a round-bellied pot with two handles. Stamped square in the lead: PLUMBARII, and under it, punched small, 1. The dust lies level and even on it, as on everything here."
+  condition: sound
+  colour: "lead grey"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: immovable
+    trigger: carry
+    ends: counter:levitate
+    note: "The year’s casing of the Survey in lead, by the men who did it. Their account is cased too, by themselves."
+yield: { read: 3, shelve: 1 }
+room: lead-stack
+found_in: chandlery
+tells: [immovable]
+
+text: |
+  **THE ACCOUNT OF THE PLUMBERS** for the casing of the volumes of the Survey in sheet lead, as the Barons ordered in the Survey’s three hundred and fortieth year: from Michaelmas to Michaelmas in the three hundred and forty-fifth, rendered by Master John Bawdsey, plumber, and entered.
+
+  Paid to Master John Bawdsey and his three men, for the casing of the volumes of the Survey in sheet lead, from Michaelmas to Michaelmas: for their wages, by the day; for the boys who blow the fires, by the day, less the day they went to see the giant at the fair.
+
+  The men are Walter Hurne, Simkin Dawe and Nicholas Stour, plumbers, and the boys are Dickon and Hankin, who blow the bellows and fetch the charcoal and are sent for the beer. The giant was at Westminster fair, by the Abbey gate, and was a tall man from Coventry standing on a box, which the boys say was worth the day.
+
+  Paid for sheet lead of the Mendip mines, cast at Charterhouse and carted down to Bristol, and from Bristol by water to Westminster: so many fothers that the carters lost the count of them, and the clerks did not. The carters say a cased volume is a heavier thing than a bare one, which the plumbers do not dispute. The casing adds its own.
+
+  Paid for tin of Cornwall, a little, for the solder; for charcoal for the melting pots, by the quarter, of the colliers of the Weald; for rosin for the soldering; for a new iron ladle, the old one having worn through at the lip from much pouring.
+
+  Paid to the carpenters of the Hall for oak boards, sawn and seasoned, two to each volume, a front and a back. The carpenters complain that the plumbers cover their boards with lead, where nobody will see the joinery. That is true, and it is entered, so that the joinery is seen after all, by the Barons, in the entry.
+
+  The boards are laid on the sheet and the sheet is folded over the boards and hammered down, as the Barons’ order gives it. The corners are soldered by Master Bawdsey himself, who will let no other man do a corner, and the seams after him by Walter Hurne, who does them nearly as well, and says so.
+
+  At Whitsun the men laid down their mallets for want of beer, the Hall’s beer going to the clerks at the desks first and to the plumbers’ end last, and flat. They sat down on the floor by the pots and would not work. It was settled the same day: a barrel to the plumbers’ end every week, their own. The sitting is entered, and the barrel.
+
+  Cased this year: more volumes than in any year before, a long grey row of them down the south side of the Hall, like a wet road. Waiting to be cased: more than were cased, the clerks entering faster than the plumbers can fold, and this year’s volumes coming down the ramp while last year’s are still under the hammer.
+
+  Paid for mallets of box-wood; for a grindstone; for leather aprons; for a pot of goose grease for the men’s hands, which the lead dries. Paid to a smith of Tothill for a punch to strike the plumbers’ mark, a little pot, in one corner of every case, so that the Barons may know whose work is whose; the mark is entered on every case it is struck on.
+
+  Paid to the Hall’s kitchen for a hot dinner for the plumbers and the boys at Martinmas, the Barons’ gift, with a goose. Master Bawdsey made a speech at it, which was short and is entered whole, and Hankin ate so much of the goose that he had to lie down on the bench, and is entered lying down, and was let be.
+
+  Paid to the watermen of Westminster stairs for the landing of the pigs of lead from the Mendip barges, by the tide, and for the loan of their rollers and planks; the lead was rolled up the stairs and across the yard and not once carried, as the Barons’ order requires. The watermen say they have never been so tired of a thing. Paid also for beer for the watermen, who are not of the Hall and are therefore not served by it.
+
+  Paid to the bricklayer for new firebricks and clay for the furnace in the old brewhouse court, the first having cracked at Lammas under a long melt. The new one draws better, and Master Bawdsey says it was worth it for the draw alone. Paid for six leather buckets for water and a barrel of sand, which the Hall’s marshal required, and has looked at twice since.
+
+  Paid for the indenture of Dickon, one of the boys who blow the fires, to Master Bawdsey, for seven years, at the Exchequer’s expense, to learn the art of the plumber. Dickon is thirteen and has not yet been trusted with a ladle. He has been trusted with a mallet, and is entered holding it, very straight, as if he might be asked to give it back.
+
+  Paid to the carpenters of the Hall for the propping of the boards of the plumbers’ end, which dip toward the cased volumes in the long grey row and have been dipping since Easter. The carpenters say it is the damp. Master Bawdsey says it is the volumes. The boards are propped, the prop is entered, and the dip is entered under it, and goes on.
+
+  Received for the skimmings of the pots, the grey dross that rises when the lead is hot: sold by the sack to a potter of Lambeth for his glaze, who gave a fair price and a bowl. The bowl is entered, and stands on the plumbers’ bench, and holds the nails. The dross is entered on both sides of the account, as it came and as it went, and nobody has asked what the potter did with it.
+
+  Paid to a carpenter of Tothill for four rollers of ash, turned and bound with iron at the ends, on which a cased volume is rolled from the casing floor to its bay, two men pushing and one going before to turn the rollers back. They are to be used for the volumes of the south side. A roller is a poor thing to pay for, and a good one to have, and is entered as both.
+
+  Paid for pancakes at Shrovetide, the plumbers’ custom and not the Barons’, to be fried at the furnace on a plate of clean lead, as the plumbers say they have done since the first fother. Master Bawdsey tossed the first and it landed in the pot of solder. It was taken out, entered, and eaten by Hankin, who is not squeamish. The second was perfectly round.
+
+  Paid to a glazier of Tothill for the mending of the plumbers’ own roof, which let in the rain over the casting bench at Candlemas, to the amusement of the Hall. It is entered, with the plumbers’ remarks, which are not repeated here. The glazier set a slate on the lead, and the lead on the slate, and the roof has held since.
+
+  Paid for the weighing of the lead at the Hall’s beam, which is a common beam with a pan at each end and a clerk to read it. The lead was entered by the fother as it came, and the beam’s own reading is entered beside the carters’ and does not agree with it. The carters say the beam is high. The clerk says it is honest. Both are entered, with the difference.
+
+  Received of the Barons, by visit, at the casing floor on a day in Lent: one Baron, who ran his thumb along a soldered seam from end to end and said that it was a good seam, and said so again at the next. Master Bawdsey bowed. Walter Hurne, who had made the seam, did not bow and was not asked to. The thumb, and the seam, and the bow are entered.
+
+  For the entering of this account, among the volumes it accounts for: entered. This account, being entered, is itself a volume, and is to be cased with the rest. The plumbers will case it themselves at Candlemas, Master Bawdsey doing the corners, and the casing of it is to be entered in next year’s account, which will be cased in its turn.

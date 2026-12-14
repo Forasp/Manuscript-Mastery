@@ -1,0 +1,66 @@
+schema: 2
+id: the-tide-book-of-the-long-strand
+kind: book
+status: draft
+title: "The Tide-Book of the Long Strand, for the Year of the High Posts"
+spine: "TIDE-BOOK"
+author: "the Tide-Keepers of the Long Strand"
+date: { year: null, display: "the Long Strand, in the year of the high posts" }
+
+stratum: 1
+class: 5
+division: 35
+mark: TID
+form: ""
+
+language: tide-speech
+physical:
+  dimensions_cm: [24, 10, 1.6]
+  mass_kg: 0.3
+  binding: "sixteen narrow books in boards of grey driftwood under a skin of salted sealhide, the tide-tables printed in a blue that darkens and pales with the weather; TIDE-BOOK in gilt that seems to run like wet sand in candlelight, and the ebb numeral in roman on a small shell plate at the head of the spine"
+  cover: "A tall, narrow book whose boards are grey driftwood, worn smooth and silvery, under a thin skin of sealhide that has gone stiff and pale with salt, a white tide-line dried across the lower third. TIDE-BOOK runs up the front in gilt, and in a moving light the gilt seems to slide and settle like wet sand when a wave draws off. Four small notches are cut in the fore-edge of the board, one for each post. A cockle-shell plate at the head of the spine carries the numeral."
+  condition: worn
+  colour: "driftwood grey"
+
+length: excerpt
+effects: []
+yield: { read: 2, shelve: 1 }
+room: orrery
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  *The Tide-Book of the Long Strand, for the year of the high posts, as the tides have agreed to keep it with us. Ruled at low water, and so binding. Read it above the wrack-line. A tide-book read on the flats is a tide-book being argued with.*
+
+  This is the year of the high posts. All four were renewed at the great ebb of the spring, oak for oak in the same holes, and the new oak stands a hand above where the old stood, until the sand takes it down. The tides have been told. They measure by the old height for a season, out of courtesy, and by the new once the sand has settled it.
+
+  Every ebb is entered here by the post it bares, and every flood by the wave it comes back on, which is the third, as it has always been. A spring ebb at the full and the dark of the moon bares the fourth post to its ring. A neap goes back to the second and no further, and the bell there is rung at the turn whatever the neap thinks of it.
+
+  Of cocklers. Past the third post a cockler goes in pairs and never alone, and the Keepers enter each pair by its families on the way out. A pair that comes back is entered again by the same families on the way in, and the two entries are laid side by side in the book. Where they match, nothing more is written. Where one is missing, the Keepers ring the bell at the second post, and the Strand comes down to see.
+
+  ---
+
+  At the dark of the year the ebb stands at the third post and waits there one breath longer than is decent. Do not walk out to ask why. It is listening to the Strand. When it has heard enough it goes, and the book is right again by morning.
+
+  Of the bell. The bell at the second post is rung at the turn of every tide, ebb and flood, whether or not there is anyone to hear. It was rung through the great ebb when the posts were renewed, and the carpenters were glad of it. The bell has its own entry in the book, with a line for each ringing, and the lines are very long.
+
+  Tides owed. When an ebb falls short of the post this book gives it, it is entered as owed, and the sea pays it at the next spring, generally with a post’s width over. The Marrows hold that the owing should be paid in cockles. The sea has not agreed to this, and the Marrows enter it every year, in the margin, in case.
+
+  Of the fourth post and its ring. A spring ebb bares the ring, and the children of the Strand are held at the second post and shown it, once, for luck, by a Keeper who points and says nothing. A child who has seen the ring ties a thread to the second post, and the flood takes the thread before the next ebb. Nobody has ever found one afterwards, and nobody has ever been refused.
+
+  Tides late. A flood is late when the bell has been rung and the first wave has not come by the end of an ebb-fable told at the children’s post. Late floods are not blamed. They are entered with the fable that was being told, so that the next year’s children may hear the same one and see whether it makes any difference.
+
+  Of fog. In a fog the tide is entered by the ear and not by the eye. The third wave has a heavier voice than the first two, and a Keeper who has heard it come enters it as the third whatever the book had it for. Cocklers stay above the wrack-line in a fog. It is not a rule. It is the custom, and the custom is older than the posts.
+
+  ---
+
+  The tide that came twice. At the midsummer neap, a Hallow and a Gannet were married on the strand above the wrack-line, where the sea does not come and so cannot object. The flood came in on the third wave and stood to watch, and went back, and came in again before the vows were done, and stood. It is entered as one tide, twice, in the margin, there being no column for it.
+
+  Of the storm tide. When a great sea comes in with the wind behind it, it comes up to the wrack-line and stops there, and leaves its shells on the line like a visitor leaving a card. It does not go above. The Keepers enter it as a tide that called, and the cards are swept up by the children for the cockle-pots.
+
+  When the book and the sea disagree, the sea is right, and the book is wrong until low water, when it is ruled right again. Anyone on the flats who finds the water where the book says it should not be comes up the strand at once, by the posts, without reading further. The book can always be corrected. A cockler cannot always be.
+
+  Of the keeping. The book passes at dusk from one Keeper to the next, along the strand, hand to hand, and each signs it in the sand beside the first post with a stick. The tide takes the signatures, and the book keeps the names. Nobody has ever thought this a hardship. A signature that the sea cannot read is not much of a signature, as the Marrows say, and there is no better kind to give the sea.
+
+  The posts will be down to their height by the leaf-fall, and the tides will measure by them as they are. Until then the high posts stand a hand clear above every ebb, new and pale, and the tides go round them politely. Children say the posts look surprised. The Tide-Keepers enter nothing about that, as nothing needs to be done.
+
+  Of the year’s end. At the last ebb of the year of the high posts the Keepers stand in a line at the wrack-line, with the book, and read the last entry aloud toward the fourth post, which at that tide is a long way out and cannot answer. Whatever the flats make of it, the book is closed there, above the wrack-line, where it cannot be argued with.

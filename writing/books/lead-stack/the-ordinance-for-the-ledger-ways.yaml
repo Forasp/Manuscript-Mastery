@@ -1,0 +1,81 @@
+schema: 2
+id: the-ordinance-for-the-ledger-ways
+kind: book
+status: draft
+title: "An Ordinance for the Ledger-Ways"
+title_original: "Ordenance des chemins des registres"
+spine: "CHEMINS"
+author: "The Exchequer of the Unending Survey"
+date: { year: 1374, display: "the Hall of the Exchequer, Westminster, in the Survey’s 289th year" }
+
+stratum: 4
+class: 3
+division: 20
+mark: WAY
+form: ""
+
+language: anglo-norman
+physical:
+  dimensions_cm: [31, 21, 5]
+  mass_kg: 5.0
+  binding: "four lead-cased ledgers alike: oak boards sheathed in sheet lead hammered over the edges, two iron rings through each spine, and an iron strap riveted round each case where it was once chained to a wain’s bed, the strap rubbed bright on the side that rode against the boards; the Exchequer’s French written large and plain, an item to a leaf; stamped CHEMINS, with the volume numeral (1 to 14) punched small beneath; the strap on the fourth is cracked through at one rivet"
+  cover: "A heavy grey ledger lying flat, its lead dented and dull, girdled by a broad iron strap riveted at the back. The strap is rusty brown on three sides and polished bright as a spoon on the fourth, where it rubbed for years against a wain’s bed. Stamped in square capitals on the lead: CHEMINS, and beneath it a small numeral. The dust lies level on the lead and on the strap."
+  condition: worn
+  colour: "lead grey, rust"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: immovable
+    trigger: carry
+    ends: counter:levitate
+    note: "The rules of the roads that carried the Survey. The roads gave way before the rules did."
+yield: { read: 3, shelve: 1 }
+room: lead-stack
+found_in: automaton-workshop
+tells: [immovable]
+
+text: |
+  **AN ORDINANCE FOR THE LEDGER-WAYS.** Made by the Barons of the Exchequer in the Hall at Westminster, in the Survey’s two hundred and eighty-ninth year, because the volumes of every shire now come up to the Hall by road, and the roads of the realm were not made for them.
+
+  Item, that ways of oak be laid upon the great roads for the ledger-wains: upon Watling Street, Ermine Street, the Fosse Way and the North Road, and upon such others as the Barons shall name. Each way shall be of oak planks laid close across the road and pinned to oak sleepers beneath, a wain’s breadth and a half wide.
+
+  Item, that the oak for the ways be taken from the woods of the manors the ways pass by, at a fair price; and that each tree be entered standing, and at its felling, and as planks, and its stump entered after, as the Instructions require.
+
+  Item, that a wain of the Survey shall go with six oxen on the level and eight where the way climbs, and no fewer; that the oxen be watered at every inn and rested at every second; and that an ox which lies down in the road shall not be driven on, but the wain shall wait for it, and the waiting be entered.
+
+  Item, that every inn upon a ledger-way shall keep stalls for oxen, water at the trough, and a pair of oak ramps by its yard gate; and the innholder shall enter what his stalls and his trough have held, and send the entry up with the next wain.
+
+  Item, that no wain laden with the volumes of the Survey shall go upon any bridge of the realm whose post is not marked for it; and where the post is not marked, the carter shall wait, and the waiting shall be entered by the clerk of that bridge.
+
+  Item, that at the foot of every bridge on a ledger-way a post of oak be set, and the clerk of the bridge shall cut in it the chequer of the Exchequer and, beneath, how many volumes the bridge will take at once. He shall try the bridge each year at Michaelmas, and cut the mark again, lower if he must, and never higher.
+
+  Item, that the volumes of the Survey go onto a wain by a ramp and off it by a ramp, rolled on their rollers at the pace of a slow man walking, and by no other means; and that every wain carry its own pair of ramps, lashed beneath its bed.
+
+  Item, of the toll: every ledger-wain shall pay pontage at each bridge it goes upon, a penny for the wain and a farthing for each volume, which the clerk of the bridge shall take, and enter, and put to the mending of that bridge. The entry of the toll shall ride with the wain, and pay its farthing like the rest.
+
+  Item, that when a wain goes down into the way as far as its axles, the carter shall not unyoke nor leave it; the clerk who rides with it shall enter it so, and the carter shall send to the next inn for planks; and the planks shall be laid under, and the wain drawn out, and the hole entered, and filled, and the filling entered.
+
+  Item, that every wain of the Survey have a clerk riding with it, to enter the road, the oxen, the carter, the weather and the volumes, from the shire to the Hall; and that all other carts upon the ways give the ledger-wains the crown of the road, and a cart that will not be entered with its carter and his reasons.
+
+  Item, that the sleepers beneath the oak ways be laid upon a bed of gravel and brushwood, and where the ground is wet upon hurdles of hazel, and that each sleeper be entered by its length, its tree and the bed it lies on. The planks above them shall be pinned with oak pins, and no iron, which rusts and swells, and splits the plank about it. The pins shall be entered one by one at the setting, and counted again at the first Michaelmas after.
+
+  Item, that at every mile of a ledger-way a place be made for two wains to pass one another, a wain’s length wider than the way, and marked with a post cut with a pair of oxen. Where two wains meet and no passing-place lies near, the wain that is going to the Hall shall have the crown, and the other shall give way, and be entered giving it. The clerk who rides with the wain shall enter every such place, and which wain used it.
+
+  Item, that no wain shall go upon a ledger-way in fog, nor by night, the riding clerk being unable to see the road to enter it; but shall stop at the nearest inn, and the fog shall be entered, with its hours, and the oxen watered and rested for as long as it lies. The carter shall be paid his day as if the wain had gone, since the road did not let it. The innholder shall be paid for the extra night’s stabling as for any other.
+
+  Item, that the oxen of the Survey’s wains be shod with iron cues, two to a foot, at the cost of the Hall, by the smiths of the inns upon the ways; that every cue be entered, nail by nail; and that an ox found unshod upon an oak way be taken from the yoke at the next inn, and its carter asked why. The smiths shall be paid at the end of each quarter, and enter that they were. A smith who shoes an ox badly shall be heard before the Barons’ clerk.
+
+  Item, that to every ten miles of a ledger-way there be a warden, a man of the neighbouring manor, who shall walk it once in each month and enter every plank, sleeper and pin, whether sound or not. He may call upon the nearest manor for planks, and the manor shall give them, and enter that it gave, and the warden shall enter that he took, and the two entries shall be sent up together. Each warden shall be paid a mark by the year, and be thanked at Michaelmas.
+
+  Item, that drovers with cattle, sheep or geese upon the roads shall give the way when they hear the horn that every riding clerk shall carry upon his wain, and shall stand aside in the nearest field until the wain has gone by. A drover who does not shall be entered, and his beasts with him, and his reasons, which the Barons will read at their leisure. The horn shall be of ram’s horn and of one note, that all may know it.
+
+  Item, that the volumes upon a wain be set in rows upon its bed and made fast with iron chains to the wain’s sides, that none may shift upon the road, and that each chain be entered link by link at the shire’s gate and again at the Hall’s, so that the clerk may be certain that the chains that went are the chains that came. The carter shall not loose a chain upon the road. Every wain shall carry a spare chain beneath its bed, entered with the rest.
+
+  Item, that the ramps of the inns be of oak, twelve feet in length and a wain’s half in breadth, and kept in the stable out of the weather, and set at the yard gate at every hour a wain is expected. An innholder whose ramps are warped or rotten shall have no wain at his door, and the wains shall pass him by, and his emptiness shall be entered by the clerk of the next inn. The ramps shall be tried yearly by the clerk of the inn, and the trial entered.
+
+  Item, that where no bridge is, and a wain must ford a river, it shall not go in if the water stand above the hub of its wheel, and the clerk of the ford shall cut a mark upon a stone of the bank showing the depth beyond which no wain may pass. Where the water is above the mark the wain shall wait, and the waiting shall be entered, and the water. Where the ford is deep at all seasons, the Barons shall be asked for a bridge, and the asking entered.
+
+  Item, that upon the feasts of the Church and upon Sundays no wain of the Survey shall go upon the ledger-ways, but shall rest at its inn, and the oxen be put to grass if there be grass. The carters shall go to church, and the clerks with them, and enter what they hear, and the carters shall not be called to account for what the clerks write of the sermon. The oxen shall be entered at grass, and the grass with them, and the clerks shall add nothing to either.
+
+  Item, last, that the ways themselves, and the bridges and their posts, and the inns and their troughs, be entered every year by the clerks of the shires they pass through; and the entries shall go up to Westminster by wain, upon the same ways, and the ways be mended for them.

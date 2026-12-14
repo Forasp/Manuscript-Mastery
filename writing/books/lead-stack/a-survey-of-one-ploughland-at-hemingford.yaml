@@ -1,0 +1,80 @@
+schema: 2
+id: a-survey-of-one-ploughland-at-hemingford
+kind: book
+status: draft
+title: "A Survey of One Ploughland, at Hemingford"
+title_original: "Descriptio unius carucatae"
+spine: "CARUCATA"
+author: "The Exchequer of the Unending Survey"
+date: { year: 1165, display: "Hemingford, Huntingdonshire, in the Survey’s 80th year" }
+
+stratum: 4
+class: 3
+division: 40
+mark: PLO
+form: ""
+
+language: latin
+physical:
+  dimensions_cm: [30, 24, 9]
+  mass_kg: 8.0
+  binding: "the first of four squat lead-cased ledgers, oak boards sheathed in sheet lead hammered over the edges, the lead dented at every corner from being dragged; earth-brown stains along the fore-edges, darkest on the first, which went to the cart first; stamped CARUCATA in small square capitals, with the volume numeral (1 to 20) punched small beneath"
+  cover: "A squat, deep ledger cased in grey lead, as thick as a loaf is tall, every corner dented and the lead along one side scored with long scrapes as if it had been hauled over stones. A brown tidemark of old earth runs along the fore-edge. Stamped in square capitals: CARUCATA, and below it, punched small, the numeral 1. The dust lies level over the dents and the scrapes."
+  condition: worn
+  colour: "lead grey, brown"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: immovable
+    trigger: carry
+    ends: counter:levitate
+    note: "One field by the river, furrow by furrow and clod by clod. Two men dragged it to the cart. That was long ago."
+yield: { read: 3, shelve: 1 }
+room: lead-stack
+tells: [immovable]
+
+text: |
+  **A SURVEY OF ONE PLOUGHLAND.** At Hemingford, in the county of Huntingdon, by the Ouse, in the Survey’s eightieth year. Entered by one clerk through the season of the autumn ploughing, from the first furrow to the last.
+
+  The ploughland at Hemingford, by the river, held of the abbot: eight oxen, one plough, one ploughman, one boy. Furrows this year: as last year, less the one the river took at the corner. Clods in the third furrow from the headland, counted at dawn before the boy could break them: entered in the leaves that follow.
+
+  In King Edward’s time this ploughland was worth ten shillings. Now it is worth ten shillings, and its entry has cost a clerk for a season, and a cart, and the cart’s axle twice. The value of the entry is not asked of the clerk, and he does not give it.
+
+  The oxen, by name and colour, as they go in the yokes. Brock, grey with a white face, and Lyard, dappled. Spark, red, and Colly, black. Bright, pale as straw, and Garland, who has a white ring of hair round his neck. Dun, and Gentle, the oldest, who goes nearest the plough and knows the way.
+
+  Of the yokes: four, of ash, each worn smooth at the neck-curve by seasons of oxen, and each with its pegs, two to a yoke, which are entered by their number and their wear. The third yoke has one peg old and one peg new, the new one whiter. They are entered so: one old peg and one new, in the same yoke, working together, and neither the worse for it.
+
+  Of the plough: ash for the beam and the handles, oak for the share-beam, an iron share and an iron coulter, the coulter newly set at Lammas by the smith of Hemingford. The beam is entered by its length in hands, and the handles by their wear, which is darkest where Siward grips. A split in the left handle, bound with a thong of hide, is entered as a split and as a thong.
+
+  The ploughman, Siward, who holds the plough and says little. The boy, Lefsi, who goes before the team with the goad and talks to the oxen the whole length of every furrow. His talk is not within the Instructions, and is not entered; the oxen’s ears, turning to it, are beasts, and are entered.
+
+  Of the furrows, by their length: each paced by the clerk walking it heel to toe behind the plough, his feet in the new earth. The longest lies along the river. The shortest is at the corner, where the river took the other. Each furrow is entered with its turning, and with the ridge it throws up.
+
+  Of the headland, which is the turning-place: a strip of grass at the field’s end, forty paces long and ten wide, paced by the clerk in the morning dew. The grass at its edge is entered blade by blade, and the grass within by the tuft. The team’s turning leaves a half-moon of trodden earth at each end, and each half-moon is entered, and the boy, who stood in the middle of one, is entered standing there.
+
+  Of the clods: counted at dawn, each by its size, before the boy came out with the mallet. Like a fist. Like a sheep’s head. Like two fists. A great many like nothing in particular, entered as clods. Those the frost had split in the night are entered as one clod and as the pieces.
+
+  Of the midday: the team unyoked at the headland and the oxen fed from a cart of hay, each at its own heap, by name. Siward ate bread and an onion sitting on the plough-beam, and the boy ate bread and a piece of cheese sitting in the furrow. The bread and the cheese and the onion are entered as they went in at the mouth, and no further, the Instructions not yet going past the mouth.
+
+  Of the abbot’s reeve, who walked the headland on the fifth day to see that the entry went forward: he came on a brown pony, which is entered, and tied it to the thorn at the corner, which is entered. He asked how long the ploughland would take. The clerk said the season. The reeve said the ploughing would be done in a week, and the clerk said the ploughing would, and the reeve rode home, and is entered riding.
+
+  Of the stones the boy threw to the headland: each stone as it came up on the share, and its throw, and where it fell. The heap at the headland, which is old, is entered stone by stone, the old stones as well as this year’s, the clerk not being able to tell them apart.
+
+  Of the worms: each worm the share turned up, and its going back into the earth. Of the rooks that followed the plough for them, each rook, entered as the abbot’s rooks, though the abbot’s reeve says the rooks are nobody’s and has asked for that to be entered also.
+
+  Of a mole, whose hill rose in the sixth furrow on the Tuesday and was ploughed over, and rose again on the Wednesday a yard to the north. The mole is not seen, only its hills. The clerk entered the hills, and entered the mole as present, by inference, the Instructions not saying whether a clerk may enter what he has not seen. He has asked, and the answer is to come.
+
+  Of the frost in the ridges: on one morning a white frost lay along every ridge of the ploughland, and the clerk entered the frost in each ridge, and the thaw of it by noon. He was uncertain whether frost is land or weather, and entered it under land, to be safe.
+
+  Of the weather, which is land when it falls on land: on the third day a thin rain from the west, entered on the ploughland by the furrow it fell in. The clerk stood under the abbot’s thorn at the corner to enter it, and the thorn is entered, and the drops that fell from the thorn, which he did not count, there being too many, and entered as too many. The rain stopped at noon. It is entered stopping.
+
+  Of the ploughman’s whistle: Siward whistles to the team at the turn of every furrow, short and rising, and the oxen turn. A whistle is neither land nor beast, and is not yet within the Instructions. The clerk enters only that he heard it, at each turn, and no more, because no more is asked of him yet.
+
+  Of the river at the corner: the Ouse, which took one furrow in the spring flood, as entered above, and has since gone down, leaving a grey line of silt on the bank. The silt is entered by its depth, a finger’s breadth at the most, and the line by its length, which is the length of the corner. On the evening of the eighth day the clerk stood on the bank to enter the water going by, a cupful at a time, and gave up at the second cupful, and entered that he had given up, and that the water went on.
+
+  Of the cart, which was brought up empty to the headland in the last week, to be ready: two wheels of elm shod with iron, and an axle of ash, mended once at the smith’s before the load and cracked twice after, as entered above. Its wheels sank in the headland a hand’s breadth under the weight of nothing, the ground being wet. The boy was sent for stones to put under them, and the stones are entered with the heap at the headland, as part of it.
+
+  Of the lane from the field to the abbot’s byre, three hundred and twelve paces, entered by the clerk walking behind the team at evening: its ruts, two to each side, with the hoof-marks of eight oxen in them, and the cart’s marks over the hoof-marks on the days the cart had passed. The boy rode home on Gentle’s back the first evening and was told not to, and walked after. Both are entered, the riding and the walking, and Gentle’s opinion, which was none.
+
+  When the ploughing was done, the ledger of the ploughland needed two men to drag it across the headland to the cart: Siward and the clerk, the boy pushing. The abbot’s oxen drew the cart to the ledger-house, Brock and Lyard, who were watered first. The ploughland is sown now. The sowing is another clerk’s.

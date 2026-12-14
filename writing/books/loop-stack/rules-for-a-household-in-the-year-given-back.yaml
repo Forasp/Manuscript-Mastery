@@ -1,0 +1,73 @@
+schema: 2
+id: rules-for-a-household-in-the-year-given-back
+kind: book
+status: draft
+title: "Rules for a Household in the Year Given Back"
+title_original: "Règles pour une maison dans l’an rendu"
+spine: ""
+author: "Julie Tercier"
+date: { year: 1816, display: "Lausanne, January 1816 (written again each year)" }
+
+stratum: 4
+class: 1
+division: 20
+mark: TER
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [24, 19, 0.3]
+  mass_kg: 0.04
+  binding: "a few leaves of cream paper stitched at the fold and sewn to a square of grey card, as if to hang on a nail; each volume a fold of leaves, numbered at its head (Leaves 1 to Leaves 18)"
+  cover: "A few leaves of cream paper written in a large, careful hand meant to be read across a kitchen, each rule begun on a new line with its first word underscored. They are stitched at the fold with brown thread and sewn to a square of grey card, the card pierced at the top by a nail-hole worn oval. A thumb-smudge of flour at one corner. A rime of frost-white bloom along the edges that does not melt. The spine is blank."
+  condition: worn
+  colour: "cream"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: recursive
+    trigger: carry
+    ends: counter:fasten
+    note: "Put it down and it is back where you lifted it, on its nail by the dresser. Fasten it, and it stays put."
+yield: { read: 3, shelve: 1 }
+room: loop-stack
+found_in: long-stair
+tells: [recursive]
+
+text: |
+  First. We do not tell the little ones what they will have on New Year’s morning. They know, and we know they know, and nobody says so, and on the morning they are surprised, and so are we, a little, every time.
+
+  Second. Let the neighbour have his surprise. M. Bovay will come up the stair in May to say his daughter is to be married, red in the face with it, and stand in the door twisting his hat. Be astonished. It costs nothing, and he is astonished himself, a little, every time he says it.
+
+  Third. Go to the weddings, and dance at them. The fiddler from Ouchy will break a string in the second dance at the Bovay wedding, and stop, and swear, and put on another. Laugh when he swears, and not before. A good thing does not wear out by being known.
+
+  Fourth. Do not quarrel over a quarrel already had. Papa and Rodolphe had the quarrel about the apprenticeship in the first year of it, and again, and again, and every word of it is known on both sides. When it begins, say the last words of it first, and shake hands, and one of you go out for the bread.
+
+  Fifth. Buy the flour in January, before the price climbs, and no more than the house needs: what we take in January the widow on the second floor cannot have in June. Grandmother will say we bought too little. She says it every year, and she is right every year, and we do it anyway.
+
+  Sixth. Let each other change. Marianne is twelve on the outside and older than her mother inside, and she would sooner read than hem. Let her read. Papa has grown patient, which nobody expected, least of all Papa. Do not remind him how he was. Each of us may be more than the year we keep having.
+
+  Besides. Let Grandmother tell the story of her wedding. She tells it wrong in the same place every year, and the proper thing is to correct her once, gently, and then let her go on, because the mistake is the part she likes. If a child corrects her a second time, send the child for the water.
+
+  Likewise. Take your turn at the pump with a good grace, and do not remind the girl ahead of you that the water will be low by noon. The handle at the corner of our street is stiff in January and loose by Easter. Be as glad of the Easter handle in January as you are in April.
+
+  Again. Let the post come when it comes. Aunt Clotilde’s letters from Morges are the same news they were, and we read them aloud at the table all the same, slowly, as if she had sat down in the room. It would be rude to hurry a person who has taken the trouble to come so far.
+
+  Further. Pay the washerwoman before she asks, and ask after her son, who is apprenticed at Vevey and has a master she does not trust. She will tell you what she told you last time. Listen to it as if it were the first, and nod in the same places; she has few enough people to say it to.
+
+  Even so. Take the children down to Ouchy on the first fine Sunday, and let them put their feet in the water, and do not tell them how cold it will be. They will find out, and shriek, and want to do it again. That is what a lake is for.
+
+  Meanwhile. Keep the stove in the front room lit only when there is company, and be warm with the rest in the kitchen, where the wood goes further. Papa will say the front room looks cold. Tell him it looks well, and bring him his coffee there on Sundays, and he will say no more.
+
+  Over and above. Mend what is torn the day it is torn, and not on Saturday evening with the lamp low and everyone cross. A sleeve is a small thing at noon and a great one at ten at night. Marianne will say the stitches show; tell her they show the same on a Tuesday.
+
+  Thereafter. In the week after Easter, air the winter things and put them away in the chest, and do not be sorry when they are wanted again by October. Rodolphe will say it is a waste of an afternoon. It is, and it is a pleasant one, with the windows open and the cloth on the line.
+
+  Beyond that. Learn the names of the people at the market stalls, and ask after their children, whatever they told you last time. They have said it before, and they will be glad to say it again. A name given back across a stall is worth the walk to the Palud, and the walk is a good one.
+
+  And. Do not tell the weather to anyone who has not asked for it. Some in this street like to be told the day the June snow comes down on the Jura, and some would sooner see it as if it were new. Ask first, and then do as they say, and do not look out at the sky in their hearing.
+
+  Also. Send the children to their lessons, though they know their letters and their tables before the schoolmaster opens his mouth. He has to have someone to teach, and it is a poor thing to make a man feel he is saying it all for nothing. Grandmother says the same of her stories. Listen to those too.
+
+  Last. Be kind on the days you know are bad: the day the hay is lost, the morning the Jura is white in June, the day the bread goes up at the Palud, the November day the grapes come in hard and sour out of the snow. Nobody here is scolded on those days, whatever is broken. We know which days they are. That is the use of knowing.

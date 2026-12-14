@@ -1,0 +1,82 @@
+schema: 2
+id: small-causes-at-tromso
+kind: book
+status: draft
+title: "Small Causes in a Court Where Nobody Lies: Notes of a District Judge at Tromsø"
+title_original: "Små saker i en rett der ingen lyver"
+spine: "SMALL CAUSES"
+author: "Judge Sigrun Tveit, of the Nord-Troms District Court"
+date: { year: 2127, display: "Tromsø, 2127" }
+
+stratum: 3
+divergence: { year: 2053, point: "A lie can be seen, as a faint grey in the breath of the one who tells it." }
+class: 3
+division: 10
+mark: TVE
+form: ""
+
+language: norwegian
+physical:
+  dimensions_cm: [21, 14, 1.0]
+  mass_kg: 0.15
+  binding: "twenty slim books in covers of grown paper-board the white of old snow, faintly warm to hold, the title printed in a grey that seems a shade paler at each reading; SMALL CAUSES in grey on the spine, and the part number in arabic on a small plate at the head of the spine"
+  cover: "Smooth covers of a dense white board, the white of snow that has lain a week, finer and more even than any paper pressed from pulp, and faintly warm in the hand, as if somebody had just put it down. The title is printed in a soft grey that looks, each time the book is picked up, a shade paler than it did. No picture: only a thin grey line across the foot of the front, like a fence seen from far off. SMALL CAUSES in grey on the spine."
+  condition: sound
+  colour: "white"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: counting-house
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  *Notes on small causes, kept by the district judge at Tromsø, for the court’s new readers and for judges who come north thinking the breath has made this an easy court.* It has made it a quieter one. Since the grey, nobody comes before me to lie about a fence. They come to be right about it, which takes longer.
+
+  Both parties stood within the metre and spoke plainly. Eriksen says the fence is on his side; Nilsen says it is on hers. Neither breath showed the least grey. They are both perfectly honest, and one of them is wrong, which is the oldest case there is, and the only one the breath has left us.
+
+  The reader stood between them with her back to the window, read them both clear, which is her whole office, and sat down. Then the work began. Eriksen had his grandfather’s map, drawn in 1988 on a sheet folded so often that the fence is in the crease. Nilsen had the stone her mother set. Neither had known the other had anything.
+
+  ---
+
+  The breath tells me what a person believes. It has never told me what is so. That is still the court’s business, and it is done the old way: maps, stones, the land registry, the neighbour across the road, and a walk. I walked the fence with both of them in October. It took an afternoon. It is a short fence.
+
+  The fisherman Berntsen, of Skjervøy, came to say that someone cut his nets in the sound in September. His breath was clear; he believes it. Mikkelsen, whom he suspects, said he did not cut them, and his breath was clear too. A net found later on the shore at Arnøya was torn, not cut: ice and current, or a seal. Berntsen went grey, for the first time, saying he accepted it.
+
+  Many causes settle in the corridor. Two people who have written to each other through lawyers for a year are brought within a metre in fair light, and one says, ‘I did not mean it like that,’ and it is clear, and the other says, ‘I know,’ and it is clear, and they go home. I enter it as settled out of court, which it was, by about four metres.
+
+  A cause about a dog. Lorentzen’s dog, a brown elkhound, is said by Pedersen to have taken three hens. Lorentzen says it took two, and that the third was a fox. Both breaths were clear, and the dog, which was brought in, showed no breath at all, being a dog. The reader went over the feathers in the yard and it was two, and a fox. Pedersen paid for the feathers.
+
+  ---
+
+  The winter list. From late November until the sun comes back over the mountains in January there is no fair light in Nord-Troms, and the grey cannot be seen in any other. So the small causes wait. We hear what can be heard on the papers, and the rest go on the winter list, for February, when the windows are white by ten.
+
+  The winter list is the best-tempered list in Norway. A cause that has waited three months in the dark has generally cooled. People meet in the shop. Children marry. In February perhaps half of them come in, stand by the window to be read, and find they have nothing to say that the other does not already believe.
+
+  A cause about a boat. A skipper from Karlsøy says he lent his boat for a week in June and had it back a month later with a new engine he did not ask for. The borrower says the old engine was dead and he replaced it. Both are clear. The boat has run better since, and the skipper is not at all grateful, which I enter under Remarks, there being no other column for it.
+
+  What counts as a boundary. The Hålogaland court has ruled, on appeal, that a fence honestly believed in for forty years is good evidence of a line and no proof of one. I have the ruling framed in the corridor. Eriksen read it there and said it was on his side. Nilsen read it and said it was on hers. Both clear.
+
+  A cause about a debt of nine hundred kroner between two brothers-in-law, for a freezer. The one says it was lent; the other says it was given. Both breaths are clear, because neither lied: the money was handed over at a Christmas dinner with no word said, and each took the silence to mean what suited him. I found for neither, divided the sum, and gave them a form for next time.
+
+  ---
+
+  The causes that never settle. Two sisters, both clear, over their father’s cabin at Lyngseidet. Each says he promised it to her, and each is right: he did, to each, at different times, meaning it each time. The breath cannot help them. Truth was never the trouble. They are angry with him, and he is dead, and so they are angry with each other.
+
+  I gave them the law, which divides the cabin, and they went out on the same side of the corridor without speaking. In the old days, the old judges write, half the work of a court was finding out who was lying. Now nobody is, and the work is the same size. It is only harder to blame anyone for it.
+
+  The junior reader asked me last week whether it is a worse court for being easy. I said it is not easy, and she said that was what she meant. She has stood between a great many parties since August with her back to the window, and says the worst of it is that she reads them all clear. Nobody has told her yet that it is the best of it.
+
+  An application to wait for the sun. A man from Balsfjord asked that his cause, a small one about a drain, be put off until the spring, there being no fair light in which to read him. The court agreed. He did not come in the spring. His neighbour told me he had mended the drain himself in January, in the dark, and had been rather pleased.
+
+  A cause that was not a cause. An old woman from Ullsfjord came to the court on a Tuesday to ask to be read, there being nothing wrong, only that nobody had asked her in a long while whether she was telling the truth. The reader read her, clear. She said, ‘Thank you, that is what I wanted,’ and went home on the bus. I did not enter it. There is no column for it.
+
+  The clerk keeps a count of causes by kind, and reports for the year: fences, nets, inheritance, noise, dogs, and a very large class entered as the other one’s behaviour. It is the last that has grown since the grey. People who cannot lie cannot be accused of lying, and so are accused of having meant it. I have asked the clerk to leave the class as it is, for the court’s new readers to see.
+
+  Eriksen and Nilsen, in the end. The walk showed the fence a metre into Nilsen’s land at the north end and a metre into Eriksen’s at the south, so that the true line crosses it. I set the line where the stones and the map agree, which is neither of their fences. They are both honestly displeased. Their breath shows it; so does everything else.
+
+  Another winter list has begun. The sun went in the last week of November, as it does, and the corridor has filled with papers in grey folders waiting for the windows. I have told the clerk to keep a chair by the radiator for anyone who comes in early. A court where nobody lies is a court where a good many people wish to be told they were right, and I am afraid I cannot read that.
+variants:
+  - paragraph: 2
+    text: |
+      Both parties stood within the metre and spoke plainly. Eriksen says the fence is on his side; Nilsen says it is on hers. Neither breath showed the least grey. They are both perfectly honest, and both of them are wrong, which is the oldest case there is, and the only one the breath has left us.

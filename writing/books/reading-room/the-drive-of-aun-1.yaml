@@ -1,0 +1,68 @@
+schema: 2
+id: the-drive-of-aun-1
+kind: book
+status: draft
+title: "The Drive of Aun, Part I"
+spine: "THE DRIVE OF AUN · I"
+author: "the Star-Herds"
+date: { year: null, display: "the high grass, told in the long-night season" }
+
+stratum: 1
+class: 8
+division: 10
+mark: AUN
+form: ""
+
+language: star-herd
+physical:
+  dimensions_cm: [22, 14, 1.2]
+  mass_kg: 0.2
+  binding: "thin book in indigo-dyed hide over boards, a scatter of gilt stars on the front that drifts a little in candlelight; the part numeral in gilt roman and the volume’s figure after it on a pale hide plate at the head of the spine, so that the whole drive reads along one shelf"
+  cover: "Soft indigo hide, deep as a night sky, over thin boards. A loose scatter of tiny gilt stars across the front, which seem to have shifted a little each time you look, one of them set apart from the rest near the lower edge. A pale hide plate at the head of the spine with the numeral in gilt."
+  condition: sound
+  colour: "indigo"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+set: { id: the-drive-of-aun, index: 1, of: 4 }
+room: reading-room
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  *The first canto, told on the first of the long nights.* Hear of the year the herd strayed. It was a fat year, and the clans of the high grass grew careless, as rich people do. The herd went out at dusk to graze the dark, as it always had. At dawn it did not come in.
+
+  The old herders said it was the wind. The young said it was the Bell-Ewe, who had been restless since midsummer and kept looking south, where there is no pasture. The grandmothers said nothing. They counted the empty sky, and counted it twice. Forty-one stars were gone, and the Old Ox among them.
+
+  In the clan of the Sedge Tents there was a girl called Aun, who had driven nothing bigger than goats. On the night of the counting she alone stayed awake to the end, and by the custom of the high grass that made the drive hers. Nobody argued. Some were relieved.
+
+  The Sedge Tents stand where the high grass runs down into a hollow, nine tents and a cook-fire, and they keep the stars that graze the dark above them. A herd of stars asks two things of its herders: that they be awake, and that they be dull enough not to frighten it. The Sedge Tents were well thought of in both.
+
+  That evening the other clans came by, as is the custom when a herd is lost: the Reed Tents with a gift of salt-meat, the Burr-Pickers with advice, and the people of the Stone Fold with nothing at all, who stood about and looked grave. Everybody agreed it was a great misfortune. Everybody agreed it had not happened to them. By morning they had gone home, and the girl had a water-skin and a pair of boots that were not hers.
+
+  ---
+
+  Her grandmother gave her the crook of light, which is cut from the first light of a spring morning and hardened over a dung fire, and is too hot for anyone to hold but the one it is given to. ‘Take water for three nights,’ she said. ‘After that the herd drinks the dew. So can you, if you are not proud.’
+
+  Her mother did not come to the edge of the camp. She sent a pair of spare felt stockings instead, and word that Aun was to keep her feet dry and her opinions to herself. Aun’s younger brother came as far as the last tent-peg and was sent back twice. The third time he stood where he was, and she walked on, and when she looked round he was still there, a small dark mark on the evening like a thumb-print.
+
+  Aun took the water and a dried cheese, and the herd-book of the Sedge Tents wrapped in calfskin, and went south at dusk. That is the first night. The tellers bank the fire.
+
+  *The second canto.* Seven nights Aun walked behind the herd. The old stars went slowly, as old beasts do, grazing the dark at the edge of the sky; the yearlings bolted, and had to be turned with the crook of light.
+
+  On the second night the herd grazed a long shallow valley where the dark lay deep and sweet, and Aun learned that stars eat the dark from the top down, like cattle taking the heads from barley. Where they had grazed, the sky went thin and grey. By the third night the thin place stretched behind her the whole width of the horizon, and she understood why nobody in the Sedge Tents had liked to say how far a herd can stray in one fat year.
+
+  On the fourth night the herd came on a clan she did not know, the Cold Water people, who keep only the old grey stars that nobody else will have. They stood at the door of their one tent and counted the passing herd without being asked, as a courtesy, and told her that forty-one was a good number to be driving and that she was not to believe anyone who said forty. She took this for a good omen, and did not ask how they knew.
+
+  ---
+
+  She found where they had lain down by day: round scorched places in the grass, still warm, with a smell like hot iron and milk. She freed a yearling from a thorn bush, shining and frightened, and her sleeve was burned through.
+
+  She drank the dew, and was not proud. She talked to the herd as she walked, as herders do, about nothing: the weather, the cheese, her mother’s temper. The Burr, which is not a star but thinks it is, clung to her hem the whole way.
+
+  On the fifth night the Burr began to give directions. It was wrong each time, and so confidently that Aun took to steering by the opposite of what it said, and was right four times in five. She did not tell the Burr. It sulks when it is thanked.
+
+  On the sixth night a cold wind came out of the east, and for the first time there was cloud. Stars hate cloud. The herd drew into one bright knot in the lee of a rock, and Aun lay down in the middle of it with her back against the Old Ox, who gave off heat like a stove, and slept for the first time since the counting, with a yearling’s nose in her ear.
+
+  On the seventh night the Bell-Ewe rang. She had kept silence since the first dusk, and now, at the hour when the sky is darkest, a low note came from her, once, as from a bell under water. The herd stopped and Aun stopped. Then the Bell-Ewe went on south as before, and Aun, who did not know what it meant, decided it was a kind of grace, said by a beast over a meal not yet eaten, and was glad of it.
+
+  On the eighth night the grass ended. Before her lay the salt, white as a dish, flat to the edge of the world. The Bell-Ewe stopped at its rim, and the herd stopped behind her. The herd would not cross.

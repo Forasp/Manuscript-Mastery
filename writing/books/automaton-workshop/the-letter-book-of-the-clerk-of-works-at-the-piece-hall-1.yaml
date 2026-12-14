@@ -1,0 +1,75 @@
+schema: 2
+id: the-letter-book-of-the-clerk-of-works-at-the-piece-hall-1
+kind: book
+status: draft
+title: "The Letter-Book of the Clerk of Works at the Building of the Piece Hall, Halifax, Part I: the Ground and the Footings, 1775–1776"
+spine: "PIECE HALL"
+author: "Jonas Illingworth, clerk of works to the trustees of the Piece Hall"
+date: { year: 1776, display: "Halifax, 1775–1776" }
+
+stratum: 0
+class: 6
+division: 60
+mark: ILL
+form: q
+
+language: english
+physical:
+  dimensions_cm: [32, 21, 3.2]
+  mass_kg: 1.2
+  binding: "the first of three tall quarto letter-books in rough brown calf over boards, the leaves of a stout laid paper with each letter copied fair in brown ink, a plan of the hall folded into the front; PIECE HALL in black on a paper label on the spine, and the volume numeral (I.1 to I.18) in roman on a small plate at the head of the spine"
+  cover: "A tall letter-book in rough brown calf, the grain left coarse and scuffed pale at the corners, with a smear of dried sandstone dust in the crease of the front board. A paper label on the spine, lettered in black: PIECE HALL. A folded sheet stands a little proud of the fore-edge at the front: the plan of a great square court drawn in brown ink."
+  condition: worn
+  colour: "brown"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-letter-book-of-the-clerk-of-works-at-the-piece-hall, index: 1, of: 3 }
+room: automaton-workshop
+tells: [imprint-checks]
+
+text: |
+  *The letter-book of Jonas Illingworth, clerk of works to the trustees of the Piece Hall at Halifax: every letter sent to the trustees from the ground, copied fair the same evening, with the plan of the hall as first drawn folded in at the front. Begun in the spring of 1775.*
+
+  *To the Trustees, 3rd April 1775.* Gentlemen, I have walked the ground you have bought, with a rod, a level and two boys, and I report that it is not a ground but a hillside. From the top corner to the bottom it falls the height of a cottage and its chimney. The cloth will not mind. The masons will.
+
+  *To the Trustees, 20th April 1775.* I have dug a trial pit at each corner. At the top, two feet of soil and then rock, a grey sandstone that rings to the pick. At the bottom, clay, and in the clay a spring, which the boys found by standing in it. I propose a drain before anything else is begun.
+
+  ---
+
+  *To the Trustees, 9th May 1775.* You ask whether the ground can be made level. It can, gentlemen, by carrying the top half of the hill to the bottom half, which would take two summers and every cart in the parish. I propose that we terrace it instead, and build the lower side a storey taller, so that the hill does the work.
+
+  *To the Trustees, 30th May 1775.* Your answer is received, and I am glad of it. Three storeys on the lower side, two on the upper, and the court laid to a gentle fall for the rain. The gentleman who drew the hall has redrawn it so, and writes that he always meant it. His first drawing is folded into the front of this book.
+
+  *To the Trustees, 14th June 1775.* I have been up to the quarries at Southowram to choose the stone. The quarrymen show you their beds as a farmer shows his beasts: the hard bottom bed for the footings, which will be under the earth and need not be handsome, and the fine middle bed for the columns, which must be handsome and need not be hard. I have bespoken both.
+
+  *To the Trustees, 7th July 1775.* The lime is come, burnt at the kilns above the town and carried down in sacks. I have set a mortar-mill in the yard, a stone wheel on its edge in a round trough, with an old horse to walk it, who is called Parson on account of his gravity. He grinds a day’s mortar in the morning and spends the afternoon looking at the hill. The masons say the mortar is good, which they would not say if it were not.
+
+  ---
+
+  *To the Trustees, 2nd August 1775.* The carters complain of the bank down into the town, which is steep enough to make a horse think. I have had drag-shoes made for every cart, and no cart comes down loaded after dusk, and the horses are watered and rested at the foot. A horse that has come down that bank sound has earned his hay.
+
+  *To the Trustees, 21st August 1775.* The timber for the centering of the arches is bespoken, in oak and in fir, and is to come up the canal from the yard at Brighouse. I have told the merchant that I want it dry, and he has told me that it is, and I have laid a plank in the sun on the hill to see which of us is right. By Michaelmas I shall tell you.
+
+  *To the Trustees, 6th September 1775.* The masons and the wallers have quarrelled. The wallers build the terrace wall rough and dry at the back, and the masons say it is not masonry. The wallers say it is not meant to be looked at, only leaned on by a hill. I have ruled that the wallers build it, the masons face it, and each calls the other’s work sound in my hearing daily.
+
+  *To the Trustees, 19th October 1775.* The footings of the lower side are dug to the rock, which lies deeper here than at the top by a man and a half. There is water in the trench every morning, and the boys bail it before the masons come. The drain is laid and running. It runs better than anything else on the ground.
+
+  *To the Trustees, 12th November 1775.* A man was hurt on Thursday, a labourer who slipped on the wet clay at the foot of the bank with a barrow, and cut his shin to the bone. The surgeon sewed it, and I have paid him and the man’s wages for the fortnight out of the contingent fund, which I trust the Trustees will allow. The man is on his feet and complaining of the surgeon’s hands. I take it for a good sign.
+
+  ---
+
+  *To the Trustees, 4th December 1775.* Frost. No mortar is laid until it breaks, since mortar that freezes in the joint is only sand between two stones. The new courses are under straw and sacking, weighted against the wind. The masons dress column bases in the shed by the fire, which they prefer to the open, and say so, and are slow about it.
+
+  *To the Trustees, 16th January 1776.* A fortnight of hard frost and the ground like iron, and no work done above the footings. I have paid the labourers half their wage to keep them in the parish, and set them to carry stone to the shed, and break it for the hard core. The boys have chilblains, and are given hot ale in the morning, and are slow to leave it. I do not think the Trustees will grudge the ale.
+
+  *To the Trustees, 25th March 1776.* The clothiers come up to see the ground on market days, in twos and threes, their pieces on their backs. They stand at the edge of the footings and ask which room is theirs. I tell them a room is a line on a plan as yet. A gentleman of Luddenden stood in the trench to see how deep it was, and paid me sixpence for having done it.
+
+  *To the Trustees, 4th April 1776.* The wallers have run the terrace wall up in the first good weather, a great length of it and well bedded, and the masons have begun facing it. The old quarrel is over. They have another, as to which of them is to have the end of the shed by the fire. I have given it to the wallers on the ground that they were there first, and the masons are building a second fire.
+
+  *To the Trustees, 27th June 1776.* The footings are up to the ground all round, and the court is set out with pegs and the trustees’ line, bought new and lent to nobody. A clothier asked when the hall would be finished. I said in two years and a half. He said cloth had been sold in the street and the inn yards for a hundred years, and could stand three more summers of it.
+
+  *To the Trustees, 8th August 1776.* The harvest is in, and the masons are gone to the fields for it, as they do every year, and will not be back till the corn is carried. I have not tried to stop them. A mason with a farm will be a better mason when he comes back, and one without a farm does not come back at all. In the meantime the labourers dress stone and the rain keeps off. A quiet month, and a useful one.
+
+  *To the Trustees, 5th December 1776.* The order is placed with the quarrymen at Southowram for the shafts of the columns, to come down in the new year, each in one piece. They have promised them for February, and I have told them that a promise in a quarry is like a promise in a mill, and that I shall be at the gate. The footings stand and the court is pegged, and the hall waits for its columns, as we all wait for something.

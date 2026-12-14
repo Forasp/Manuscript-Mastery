@@ -1,0 +1,69 @@
+schema: 2
+id: an-alphabet-for-the-crossing
+kind: book
+status: draft
+title: "An Alphabet for the Crossing: Letters Meant to Be Read at Landfall"
+spine: "LETTERS FOR THE CROSSING"
+author: "the Letter Committee of the Long Patience"
+date: { year: 2178, display: "the ship Long Patience, in transit, ship-year 23 (2178)" }
+
+stratum: 3
+divergence: { year: 2071, point: "The first slow ships leave for the stars with a library aboard, which must last the crossing." }
+class: 4
+division: 30
+mark: CRO
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [20, 13, 0.7]
+  mass_kg: 0.12
+  binding: "one of fourteen slim books in boards of pale kelp-leather from the tanks that has not aged at all, sewn with the ship’s cold-thread, the letters of the ship’s alphabet pressed blind into the front in a single row; LETTERS FOR THE CROSSING on the spine, the part number in arabic on a plate at the head"
+  cover: "Smooth pale leather the colour of milky tea, perfectly even, without a scuff, a pore or a crease, as if it had been made this morning; it is faintly warm to the touch. Across the middle of the front board runs a single row of plain, rounded letters pressed blind into the leather, each standing well apart from the next, one of them an unmistakable Q with a long, cheerful tail. The spine is lettered in small black capitals."
+  condition: pristine
+  colour: "pale milky tan"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: scriptorium
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  *An Alphabet for the Crossing, adopted by the Letter Committee of the Long Patience in ship-year 23, for the copying of the ship’s library, which must be read at landfall, in ship-year two hundred and nine by the present estimate, by readers not yet born.*
+
+  The library will be copied again in every generation: by hand where the printers fail, in poor light where the lights fail, and by tired people always. An alphabet that survives one copying can be ruined in ten. These letters are made to survive a hundred, and to be read at the far end by a child with the table and nothing else.
+
+  Rule one: no letter may be the mirror of another. b and d are retired, with thanks. Rule two: no letter may become another by one careless stroke. Rule three, carried by a single vote: the letter Q is kept, because the children like it, and a ship that has lost its children’s favourite letter will lose other things.
+
+  Rule four: every letter shall have one feature that is its own, a hook, a bar, a closed bowl, so that a letter half worn away is still itself by what is left. The Committee tested each one by printing it very small and handing it to the night watch at the end of a double shift.
+
+  Rule five: the table of letters stands at the head of every book, before the title, so that a reader who has only one book has the whole alphabet. Seven hundred and twelve books, seven hundred and twelve tables. The printers objected. The printers were outvoted, and have printed them beautifully, which the Committee notes with thanks.
+
+  Rule six: no letter shall lean on its neighbours. In the old hands an n beside an m beside a u made a fence nobody could count. Ours stand apart, each in its own small space, like passengers at the safety drill. It costs paper, which the ship can make, and saves readers, which it can only raise.
+
+  Of Q. The quarrel took most of ship-year 22. Q does nothing that k and w cannot do between them, and the minority report runs to forty pages. The children’s petition runs to one, in crayon, with the Q drawn as a cat sitting down with its tail curled round. It was read into the minutes.
+
+  Rule seven: numerals shall never be taken for letters. The O is round and the zero is a lozenge, and the one has a foot. A navigator who confuses them at the far end will be spoken to, by someone, in an alphabet we hope they can still read.
+
+  Rule eight: capitals are the small letters made larger and are not drawn differently. A child who must learn two alphabets has been given two crossings, and we have only the one. The old capitals, with their loops and their ladders, are kept in the minutes for anyone who wishes to look at them, and are not otherwise missed.
+
+  Rule nine: the marks of punctuation are seven and no more: the stop, the comma, the question, the call, the pair for speech, the bracket and the dash. None is to be smaller than the dot of the letter i. A comma that cannot be found has done more harm in the old libraries than a misspelled word, and the night watch has found a good many of them, with a hand-lens and no pleasure.
+
+  Rule ten: a word is never broken at the end of a line. Where it will not fit it is carried whole to the next, and the margin pays for it. The old hyphen is retired with the mirror letters, since a child who meets *con-* at the foot of one line and *tent* at the head of the next may read two words, and has been known to.
+
+  The minority on Rule ten numbered three, Tomas Ekwueme, Ruth Halloran and Ji-ho Baek, who asked that their names be set under it, and it is done. They hold that a ragged margin is an ugliness the ship will pay for in paper for two hundred years. The Committee agrees that it is, and has kept the rule, and has set the three names where the margin is widest.
+
+  Rule eleven: every letter must be as easy to make with the left hand as with the right. Eleven of the Committee’s test readers write left-handed, and the smears on their trial sheets were counted, letter by letter, by a volunteer who is also left-handed and did not enjoy it. The strokes of the table run so that neither hand drags across its own work. Nine letters were redrawn on the evidence.
+
+  Rule twelve: no stroke is a hairline. The thin strokes of the old hands were the first part of a letter to vanish from a worn copy, and the last to be missed by the person who had worn it. We have chosen a thick stroke and accepted a plainer page. The page will be read by people who may have worse light than we do.
+
+  Each rule was tried in the long gallery on forty readers: twenty of ten years and under, and twenty of seventy and over, since these are the two ages that will not forgive us. The letters were set before them at the dim end of the gallery, with the lights turned to the night setting, and every stumble was written down. The first trial gave a hundred and ninety stumbles and the last fourteen. Eleven of the fourteen belonged to one reader, who dislikes the letter g and has said so in the minutes.
+
+  The master table was drawn by hand, large, by Ilse Varga, the eldest member of the Committee, and every printed table is reduced from it, never from another printed table. A table copied from a table drifts, and the Committee has seen it drift in the old notices on the lower decks, where the fire-drill letters of the first year are barely the letters they were. The master is kept flat, under glass, in the library, and is not to be borrowed.
+
+  We have tried to think what landfall will need, and we cannot know. So we have given them the letters, the table, and the Q, and bound in the minutes of the vote, so that they will know we argued, and which way it went, and that the children won.
+variants:
+  - paragraph: 3
+    text: |
+      Rule one: no letter may be the mirror of another. b and d are retired, with thanks. Rule two: no letter may become another by one careless stroke. Rule three, carried by two votes: the letter Q is kept, because the children like it, and a ship that has lost its children’s favourite letter will lose other things.

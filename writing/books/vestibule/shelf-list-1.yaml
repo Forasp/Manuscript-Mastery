@@ -1,0 +1,90 @@
+schema: 2
+id: shelf-list-1
+kind: book
+status: draft
+title: "The Shelf-List of the House, Part I"
+spine: "SHELF-LIST · I · 0–1"
+author: "begun by the Third Keeper; continued by the keepers after"
+date: { year: null, display: "the Margin, begun in the Third Keeping" }
+
+stratum: 0
+class: 0
+division: 7
+mark: SHE
+form: q
+
+language: greek
+physical:
+  dimensions_cm: [32, 21, 3.5]
+  mass_kg: 1.3
+  binding: "a tall quarto in dove-grey linen over boards, rebound when it filled; the volume numeral in white paint on the spine, and the first and last class it covers lettered beneath; laid paper with the house’s open-hand watermark in every leaf"
+  cover: "A tall quarto in pale dove-grey linen, the palest of its run, rubbed to the weave at the corners. On the spine, a large white-painted figure 1, and beneath it, smaller, the first and last class it covers, 0 and 1. Inside the front board, a crowded column of Greek capitals in brown-black ink, written right to the edge."
+  condition: worn
+  colour: "dove grey"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+set: { id: shelf-list, index: 1, of: 4 }
+room: vestibule
+tells: [imprint-checks]
+
+text: |
+  *The shelves of this house, case by case, as they stand. Begun by Theodosia of Tyre, cataloguer, in the Third Keeping. Whoever moves a book, write it here, or this list becomes a lie.*
+
+  Of the house’s own books. The hall of arrivals, the first case, the top shelf: the registers of the keepers, each in its case, and mine beside them. Room left. There will be more.
+
+  The second shelf: the ledgers of arrivals, from the First Keeper’s cords onward, in no order a sane woman would allow. Put in order. *Later, in brown ink:* disordered again, by me, I fear, looking for something.
+
+  The third shelf: the old keeper’s dedications of the shelves, and his instruction. His marks are beautiful. I have written mine under them, smaller, out of respect, and because there was no room.
+
+  The fourth shelf: catalogues of other libraries, eleven. One is ours, the Museion’s, of the year I left. Accurate. I checked it twice and wept once, and the second checking was the worse.
+
+  The fifth shelf: a bookseller’s catalogue from Antioch, every price struck through and a lower one written in. *Later, in pencil:* to sale catalogues, 0.15, once there was such a thing.
+
+  The sixth shelf: things that came in books and are not books: a ring, a dried fig, a tally-stick. Boxed, with a list. *Later, in pencil:* the list is a book of its own now, 0.09.
+
+  The seventh shelf: the almanacs of the keepers, three parts, the paper of each a little paler than the last. They tell me the weather, which I have always preferred to learn from a window. *Later, in pencil:* a window would not have told you about the stain.
+
+  The eighth shelf: the stray leaves, in their guard-books, pasted by the top edge. They are leaves without books, and every morning I look at them as one looks at a row of lost gloves. *Later, in brown ink:* more! the guard-books fill like a harbour!
+
+  The ninth shelf: the keepers’ rules for the Book Drop and the desk, written on cards in a dozen hands and kept in a box. Several cards give opposite orders. The newer card is to be followed, and the older to be read, since it generally says why.
+
+  The tenth shelf: dictionaries for the desk, nine, of the tongues the keepers have between them. I have set them in the order of how often I reach for them, which is a poor order for a catalogue and a good one for a Tuesday. *Later, in pencil:* alphabetical by tongue, 4.20, all but one sent to the Scriptorium, and the Tuesday suffers.
+
+  The eleventh shelf: plans of the house. Three, drawn at different times in one careful hand, none agreeing on the number of stairs. I have kept all three and written on the cover of each *as it was drawn*, which is more than the draughtsmen did.
+
+  ---
+
+  Of the mind and of dreams. The long hall, the first case: philosophers, nineteen rolls, who disagree with one another, and one who disagrees with himself across two. Left together.
+
+  The second shelf: books of dreams. Each says the others are wrong. Ordered by the dreamer’s city, which at least is not in dispute.
+
+  The third shelf: a treatise on sleep, in a hand that grows larger and slower toward the end, and then stops. *Later, in brown ink:* read it in bed. Did not reach the end either. Capital book.
+
+  The fourth shelf: the arts of memory: rooms built in the mind to keep things in. This house would please their authors, or alarm them.
+
+  The fifth shelf: melancholy, nine books, two of them very cheerful about it. Shelved at eye height, where a keeper who needs them need not bend.
+
+  The sixth shelf: on death and what comes after, by philosophers. *Later, in pencil:* the shelf moved whole to the Dream Gallery, 1.90.
+
+  The seventh shelf of the mind: reasoning, fourteen books, each of which begins by proving the others unsound. I have shelved them with spaces between, so that none need hear the rest. *Later, in pencil:* the spaces have been filled. They are quarrelling in the dark, as before.
+
+  The eighth shelf: the art of persuasion, the orators and their rules. Shelved not by author but by whom each persuaded, which is a dispute in itself, and which a few of them have won. *Later, in brown ink:* I was persuaded by the first one, and have lost the argument I was in.
+
+  The ninth shelf: the right conduct of life, twenty books, each of which gives the advice that the next one forbids. I read three, and followed none, and am as well as I was. *Later, in pencil:* a case apiece, if there were room. There is not.
+
+  The tenth shelf: laughter, one book, on why we laugh, written without a single joke. It is a handsome book. *Later, in brown ink:* read it aloud in the hall, and laughed from the first page, and could not say at what.
+
+  The eleventh shelf: the passions, anger, fear and shame, shelved in a row, each leaning a little on the next. I have put shame at the end, where it can lean on the wall. *Later, in pencil:* the wall has been moved. Shame leans on the floor.
+
+  The twelfth shelf: riddles, one hundred and twelve, with their answers in a book on a different shelf, so that a reader may be honest. Honest readers, in my experience, are few, and the book of answers is much worn. I have not looked at it, and I know the answer to one.
+
+  The thirteenth shelf: fate and chance, on a shelf that is not quite level, in the hope that the books will settle the matter between them. They have settled nothing. They have, however, moved a finger’s width to the left, all of them together.
+
+  The fourteenth shelf: the dreams of animals, reported by those who keep them. A dog dreams of running; a cat, of nothing it will say; a horse, of a field. The reports differ in their details, and agree in one: that every animal wakes a little disappointed.
+
+  The fifteenth shelf: the memory of names and faces. One book is eleven hundred faces, drawn in line, with no names at all. I have it under my hand as I write, and I know none of them, and I find I do not wish to put it down.
+
+  The sixteenth shelf: how we know what we know, thirteen books. I have read four, and understood, I think, one and a half. The half is the better half, and I shall leave it at that. *Later, in pencil:* the half is on the fourteenth shelf, with the dogs.
+
+  *At the foot of the last leaf, in crowded capitals:* This list is correct as of this morning. By evening it will not be. That is no reason to stop.

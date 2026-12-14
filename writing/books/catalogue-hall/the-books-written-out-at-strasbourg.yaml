@@ -1,0 +1,69 @@
+schema: 2
+id: the-books-written-out-at-strasbourg
+kind: book
+status: draft
+title: "The Books Written Out at the Scriveners’ Hall of Strasbourg, with the Copies Made of Each, from the Fiftieth Year to the Ninety-Sixth"
+title_original: "Die Bücher, so im Schreiberhaus zu Straßburg ausgeschrieben worden, mit der Zahl der Abschriften eines jeden, vom fünfzigsten Jahr bis ins sechsundneunzigste"
+spine: "STRASBOURG"
+author: "Ulrich Federlin, clerk of the Scriveners’ Hall at Strasbourg"
+date: { year: 1551, display: "Strasbourg, 1551 (the ninety-sixth year since the breaking of the engine)" }
+
+stratum: 2
+divergence: { year: 1455, point: "The printing press is outlawed in Mainz, its presses broken, and the scribes’ guilds keep the book." }
+class: 0
+division: 30
+mark: FED
+form: q
+
+language: german
+physical:
+  dimensions_cm: [30, 21, 2.6]
+  mass_kg: 0.95
+  binding: "a quarto in limp brown leather with a long fore-edge flap and a strap, the leaves ruled in red for columns of title, copies and price, written in a clear German book hand; STRASBOURG in brown ink on the spine, and the part number in arabic on a small plate at the head of the spine"
+  cover: "Soft brown calf, unlined, that folds round the book like a satchel: the back cover runs on into a long flap that wraps the fore-edge and fastens on the front with a plaited leather strap through a brass loop. The leather is darker and glossier where hands have opened it a thousand times, and stained along the flap by something red, perhaps the ruling ink. STRASBOURG in brown ink on the spine."
+  condition: worn
+  colour: "brown"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: catalogue-hall
+tells: [imprint-wrong]
+
+text: |
+  *The books written out for sale at the Scriveners’ Hall of Strasbourg, with the copies of each, the hands that wrote them, and what they fetched at Frankfurt, from the fiftieth year since the breaking of the engine to this ninety-sixth; set down by Ulrich Federlin, clerk, for the council, which asked what the hall had done with its paper.* Not listed: the council’s own books, the guilds’ rolls, and what lords commission privately, which is theirs to list.
+
+  Item, the Almanac for the year coming, written out every autumn for the fair: in the fiftieth year four hundred copies, in this year nine hundred, by every hand in the hall and the apprentices for the tables. Sold at Frankfurt for a few pence each, and thrown away in January. The almanac of the sixty-third year promised a mild season and was right, and the fair asked for the same astrologer the next year. He had died, unwarned by his own tables.
+
+  Item, the Herbal of the Rhine, with its pictures: forty copies, nine years of work by six hands and two painters. Sold at Frankfurt, every one, before the ink of the last was dry. The hall has been asked for forty more. The hall has said, gently, that it would like to live.
+
+  Item, the Tables of Exchange for the Frankfurt fair, in a small hand, on a single sheet folded in eight: forty copies in the fifty-fifth year, a hundred and fifty in this. They are corrected every autumn from the letters of the banking houses at Basel, and last year’s copy is worth nothing. Sold at four pence to merchants, who then pay the hall a florin to be told in the spring that they have misread it. It is the one book we write whose errors the buyers find for themselves, and so the one we dare not make.
+
+  ---
+
+  Item, the Laws of the City of Strasbourg, written fair in the charter hand: as many copies as there are guild-halls in the city, and two over, for the council’s quarrels. Four hands, two years. Not sold; paid for by the council, late. Item, the same in the common hand for the burghers, who wish to know what they have broken: sixty copies, a florin each.
+
+  Item, the Book of Forms, with the letters and contracts of the common run: a bill of sale, a lease of a house, a letter to a debtor, a letter to a daughter, and a petition to the council with the proper bows set down. Eighty copies in the forty-six years, a florin and a half each, to notaries’ clerks and the better sort of apprentice. A clerk who has copied it twice writes better than the notary who bought it, and has been known to say so.
+
+  Item, the News of the Rhine, written through every Monday night at the long table, a reader calling the lines from the letters come in that day from Basel and Speyer, twelve hands writing to his pace: a hundred and twenty copies by morning, a penny each, gone by noon. A copy is signed by its hand at the foot, and the hand is fined for its faults, which are many after midnight.
+
+  Item, the Tale of Fair Melusine, with eight pictures: written out ninety times in the forty-six years, by whichever hands could bear it. Two florins at the fair. It is the book the burghers’ daughters ask for and the burghers pay for. The hands complain that the serpent’s tail is the hardest thing in it to draw, and must be drawn eight times.
+
+  Item, the Tale of the Fox and the Wolf, without pictures: thirty-odd copies, written in the common hand on cheap paper, a penny the quire. It is read aloud in the guild-halls on winter evenings, and is the one book the hall sells that is bought by the weaver and the councillor alike, who each say that the fox is the other. The hands enjoy it, and write it faster than any book on this list, with fewer faults.
+
+  ---
+
+  Item, the Book of Distilling Waters, with the stills drawn: thirty copies, three hands, a draughtsman, one year each. Sold to apothecaries at a price I will not write here, because the apothecaries read this list. Item, books of the grammar for the schools, small, plain, by the hundred, by apprentices, who learn their letters again in writing them.
+
+  Item, the Surgeon’s Book of Wounds and their Dressing, with the instruments drawn in the margin: twelve copies in the sixty-first year for the barber-surgeons of Basel and Speyer, and none since, the guilds there having bought one of each and lent them round. The hall regrets the lending. A surgeon’s book is the dearest we write by the sheet, and the quickest worn out, being read at bedsides.
+
+  Of paper. Paper is more than half the cost of every book on this list, and its price has not fallen in forty-six years, whatever the council has been told by those who say that it has. It comes from the mill at Basel by the ream, and is paid for by the quarter. In the sixtieth year the hall wrote a whole almanac on the backs of its own old accounts, and the fair did not remark on it. The accounts were not improved.
+
+  Of the hands. A hand is paid by the sheet written, not by the day, and fined a penny for every fault the reader finds, so that the quickest hands are not the richest and the best are. The apprentices write grammar for their keep for three years and are then examined by being given a page of the Laws to copy without error, which not one in five has done at the first trying. I have known a hand that could do it in the dark. He is dead, and the hall has not found another.
+
+  Item, the Book of Beasts, with the animals painted: forty-four copies in the forty-six years, by two painters in turn, who quarrel over the elephant. Sold at Frankfurt to the great houses, for the nursery and the table, at three florins and a half. The lion in it has the face of a bailiff of this city, which the painter swore was an accident, and the bailiff, seeing the book, bought a copy.
+
+  Item, the one book asked for at every fair for forty-six years, by men in good coats with bad questions, and once by a Venetian who offered its weight in silver: a book of the engine, how the letters were cut and cast and the screw made. The hall has never written it, and will not. There are men in this city, it is said, who could tell it. Let them be asked in the cellars by the Ill.
+
+  Of what the hall has been asked to write and has refused. A letter in another man’s hand, to be shown at a bank. A copy of a charter with its seal drawn so that the council could not tell it from the first. A book of charms against the plague, which the hall will not write, because it does not believe it and cannot sign it. Every copy here is signed by the hand that wrote it, and a hand that will not sign is no hand of ours.
+
+  Copies written out for sale in the forty-six years, as the day-books give them: thirty-one thousand and some hundreds, by a hundred and ninety hands, every copy signed. Most were almanacs. I have one almanac of each year on the shelf above my desk, and they are the only books in the hall that nobody has ever asked to borrow.

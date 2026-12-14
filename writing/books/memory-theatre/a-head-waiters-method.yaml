@@ -1,0 +1,67 @@
+schema: 2
+id: a-head-waiters-method
+kind: book
+status: draft
+title: "A Head Waiter’s Method: How a Table of Twelve Is Carried in the Head, at the Café Brückl in the Josefstadt"
+title_original: "Die Methode eines Oberkellners"
+spine: "BRUECKL"
+author: "Franz Xaver Pollhammer, head waiter at the Café Brückl"
+date: { year: 1907, display: "Vienna, 1907" }
+
+stratum: 0
+class: 1
+division: 40
+mark: POL
+form: ""
+
+language: german
+physical:
+  dimensions_cm: [16, 11, 0.8]
+  mass_kg: 0.1
+  binding: "fifteen small books in white card covers printed with a black coffee cup and saucer and the café's name in a looping script, the edges of the covers browned by fingers; BRUECKL in black on the spine, and the part numeral in roman on a small plate at the head of the spine"
+  cover: "A small booklet in stiff white card, a little glossy, printed in black with a coffee cup on its saucer, steam drawn as three curling lines, and above it Café Brückl in a looping script with a flourish under it. The edges of the card have gone the soft brown of a café table where fingers rest, darkest at the lower right corner where it was opened. BRUECKL in plain black capitals down the spine. A small plate at the head of the spine with the part numeral."
+  condition: worn
+  colour: "white"
+
+length: excerpt
+effects: []
+yield: { read: 2, shelve: 1 }
+room: memory-theatre
+tells: [imprint-checks]
+
+text: |
+  *For the piccolos of the Café Brückl, from their Ober, Franz Xaver Pollhammer, in his twenty-sixth year at the marble.* A head waiter writes nothing down. The pad is for the kitchen, and for show. What a guest orders he says once, to you, and you carry it from his table to the buffet and back with a dozen other orders, and set it down before him without a word.
+
+  The Herr Hofrat takes a Melange with skin, the Neue Freie Presse, and his own opinion. One knows him before the door has shut. A stranger is harder. Look at his hands and his paper, not his face; the face changes with the weather, the paper never. Then bring it. A waiter who asks twice has been rude once.
+
+  An order is kept by where the guest sits and what he holds. The corner by the billiard room has the Herr Baurat, a Kapuziner and the Fremden-Blatt. The table by the cash desk has the two Herren Doktoren, who share one Pester Lloyd and dispute which of them is reading it. They take a Mokka each and a glass of water, and the water is the dispute.
+
+  The mornings belong to the papers, and the papers to the old gentlemen. Between eight and ten the Herr Hofrat, the Herr Baurat and the retired Major each look for their own holder on the rack by the stove, and are put out if a stranger’s hand has taken it down. Hang every paper back as you found it, spine to the window, and the old gentleman will know you have been near it and not that you have touched it. A morning room is a library that serves coffee.
+
+  At four come the ladies, and with them the Jause: a Melange with Schlagobers, a plate of Gugelhupf cut thin, and the hat laid on the empty chair like a second guest. The hat is not to be moved, nor the chair taken. A lady’s hands tell you what she wants. She who turns her ring wishes to be asked how she does; she who smooths her glove wishes to be left alone with her cake. Bring the cake to both. Only the asking differs.
+
+  There are guests whose hands tell you nothing, and you must not pretend otherwise. The gentleman who sits with his gloves on, his hat in his lap and his paper folded small, and who orders in a murmur, has hidden everything he owns. Bring him a glass of water first and let him drink it. Then ask once, softly, what the gentleman wishes, and take what he says for the whole of him until he says more.
+
+  ---
+
+  On Thursdays at four the tobacco officials come, twelve together, and order at once, all talking. Begin with the eldest and go down the table by the hands. The cigar in the left hand is an Einspänner. The fingers that drum are a double Mokka, the bill to the gentleman beside him. The gloves kept on are a Verlängerter and a complaint. By the end of the table you have twelve coffees and have written nothing.
+
+  Then, “Zahlen!” Before the guest’s hand has found his purse the sum must be in your mouth: a Melange, two Kipferl, the paper free, the water free, the piccolo not free but not on the bill. A krone and twenty, Herr Hofrat. A guest who waits while his waiter reckons feels that he is being reckoned. He is not to feel it.
+
+  When you are wrong, and you will be, take back what you brought and bring what was ordered, and say nothing. A guest forgives a wrong coffee. He does not forgive being asked what he meant. If he has changed his mind, he meant the second coffee all along, and you knew it.
+
+  A piccolo carries a tray from his thirteenth year, and for the first months he carries it empty, with a glass of water standing on it, from the buffet to the door and back, until the water lies still. Then it is a Mokka. Then it is four cups. Do not watch the cups as you walk; watch the guest you are walking to, and the cups will look after themselves. A boy who watches his tray spills it.
+
+  On Sundays the families come across from the Josefstädter Strasse after Mass, and a different art is wanted. Father takes a Verlängerter and the Neue Freie Presse; Mother takes a Kapuziner and a plate of Kipferl for the children; the children take whatever is on Mother’s plate. Bring the Kipferl before the coffees, so that the small hands are busy before the small voices begin. Set the sugar by the child who is not allowed it, and look at the ceiling.
+
+  ---
+
+  In the carnival of 1904 four students of law sat at the officials’ table on a Tuesday, when it is empty, ordered from me, and while I was at the buffet changed chairs among themselves, each taking another’s place and another’s paper. Then they waited, very solemn, to see what I would bring them.
+
+  I brought each his own coffee, in his new chair. They had changed chairs but not hands. The one with ink on his finger had ink on it still. The one who bites his moustache bit it in another seat. And the Arbeiter-Zeitung was held, by the student who had not ordered it, as if it might bite him. They paid, and tipped like princes, and sit in their own chairs since.
+
+  A stranger who comes twice is a guest; one who comes a third time is a Stammgast, and you must know him. After his first visit write nothing, but that night, at the marble, when the room is empty, say it over once to yourself: a Kapuziner without sugar, a pale paper he did not open, a left hand that kept turning his hat. When he comes again the hat will be turning before you reach him. Bring the Kapuziner and say only good afternoon.
+
+  In the evenings the chess-players take the back room beyond the billiard table. Their orders are short, a Schwarzer for each and a glass of water, and then nothing for two hours, and the whole art is in the nothing. Do not hover. Pass the table at each quarter-hour and see by the hands whether a man is in trouble or in triumph. The one who holds his own chin wants his Schwarzer very hot, and the one who holds his opponent’s eye does not want it at all.
+
+  That is the whole method. The face changes, the chair changes, the weather changes. A man’s hands and his paper and his coffee are himself. Carry those, and you will never need the pad, and never be rude, and in twenty-six years you will have a bad back and a great many friends, each of them known to you by his coffee.

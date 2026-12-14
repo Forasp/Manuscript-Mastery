@@ -1,0 +1,71 @@
+schema: 2
+id: the-cartographers-daughter
+kind: book
+status: checked
+title: "The Cartographer’s Daughter"
+title_original: "A Filha do Cartógrafo"
+spine: "A FILHA DO CARTÓGRAFO"
+author: "Inês de Mello"
+date: { year: 1653, display: "Lisbon, 1653" }
+
+stratum: 0
+class: 8
+division: 40
+mark: MLO
+form: ""
+
+language: portuguese
+physical:
+  dimensions_cm: [20, 14.5, 3]
+  mass_kg: 0.3
+  binding: "limp vellum with overlapping yapp edges and two green silk ties, one torn away; title inked by hand on the spine"
+  cover: "Limp yellowed vellum, buckled and water-ringed, torn diagonally from the top edge so that a third of the front cover hangs by a strip. A compass rose drawn in faded brown ink on the front, half of it lost with the tear. One frayed green silk tie dangles from the fore-edge. Title inked by hand down the spine: A FILHA DO CARTOGRAFO. Torn pages show ragged at the head."
+  condition: torn
+  colour: "yellowed vellum"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+puzzles: [bindery.press]
+room: reading-room
+tells: [imprint-checks]
+
+text: |
+  ## Chapter the Ninth
+
+  *Wherein Leonor keeps her father’s coasts by night.*
+
+  Master Baltasar Mendes made the handsomest charts in Lisbon, and everyone said so, and the gentlemen who bought them said so loudest; for in his charts their captaincies in Brazil were always a little wider than God had made them, their rivers deeper, and their harbours safe in every wind.
+
+  His daughter Leonor ground his colours and ruled his rhumb-lines and said nothing. She had learned the coasts from the pilots who came to the shop to sell their rutters, old men with salt in the seams of their hands, who would talk to a girl when they would not talk to her father, because she listened to the end.
+
+  So when the house slept, and the bells of the Sé had rung the last hour, she would take a candle down to the workroom and unroll whatever chart was to go out in the morning.
+
+  She did not undo his work. She was too much his daughter for that, and too fond of its beauty: the roses of the winds in vermilion and gold, the little ships with their bellying sails, the whale that blew in every empty sea. She corrected it only where it lied. With a fine knife and a pinch of pounded pumice she would lift the ink from a river her father had broadened, and draw it again at its true width, so cleanly that the vellum showed no wound. Where he had left off a shoal, because a patron’s ship had foundered on it and the patron did not care to be reminded, she put the shoal back, in a hand so like his own that he would have sworn to it.
+
+  ---
+
+  Once, in the chart of a fidalgo who had paid in advance, she found a whole bay that was not there. She sat a long while with the candle guttering, for the fidalgo was proud and the bay was very lovely. Then she scraped it out, sea and soundings and the small gilt church upon its shore, and filled the place with the plain brown of a coast that has no harbour, and wept a little, as one does for a thing one has destroyed because it ought never to have been made.
+
+  Her father never spoke of these corrections. Whether he did not see them, or saw them and was glad, she could not tell; but she noticed that the pilots who sailed by his charts came home, and came back to buy again, and that the Dutch captains who still held Recife paid double for any Mendes chart they took as a prize.
+
+  She did not sign them. A correction that is signed is a quarrel. Unsigned, it is only the truth, and belongs to whoever sails by it.
+damaged_text: |
+  ## Chapter the {illegible}
+
+  *Wherein Leonor keeps her father’s {illegible}*
+
+  Master Baltasar Mendes made the handsomest charts in Lisbon, and everyone said so, and the gentlemen who bought them said so loudest; for in his charts their captaincies in Brazil were always a little wider than {illegible} {illegible}
+
+  His daughter Leonor ground his colours and ruled his rhumb-lines and said nothing. {illegible} {illegible} {illegible} who would talk to a girl when they would not talk to her father, because she listened to the end.
+
+  So when the house slept, and the bells of the Sé had rung the last hour, she would take a candle down to the workroom {illegible}
+
+  She did not undo his work. {illegible} {illegible} the roses of the winds in vermilion and gold, the little ships with their bellying sails, the whale that blew in every empty sea. She corrected it only where it lied. {illegible} {illegible} {illegible} {illegible} Where he had left off a shoal, because a patron’s ship had foundered on it and the patron did not care to be reminded, {illegible} {illegible}
+
+  ---
+
+  Once, in the chart of a fidalgo who had paid in advance, she found a whole bay that was not there. {illegible} {illegible} {illegible} and filled the place with the plain brown of a coast that has no harbour, and wept a little, {illegible} {illegible}
+
+  {illegible} {illegible} {illegible} but she noticed that the pilots who sailed by his charts came home, {illegible} {illegible}
+
+  She did not sign them. {illegible} {illegible} Unsigned, it is only {illegible}

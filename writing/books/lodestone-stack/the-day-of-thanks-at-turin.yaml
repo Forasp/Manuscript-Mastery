@@ -1,0 +1,75 @@
+schema: 2
+id: the-day-of-thanks-at-turin
+kind: book
+status: draft
+title: "The Order of the Day of Thanks for the Harvest, at Turin"
+title_original: "Ordine della giornata di ringraziamento per il raccolto, a Torino"
+spine: "TORINO"
+author: "The City of Turin, by direction"
+date: { year: 1805, display: "Turin, September 1805" }
+
+stratum: 4
+class: 2
+division: 40
+mark: THA
+form: ""
+
+language: italian
+physical:
+  dimensions_cm: [26, 18, 0.4]
+  mass_kg: 0.08
+  binding: "a civic order of ceremony on a few leaves of heavy paper, sewn into dark blue card with the city's bull printed small on the front above a brass compass-rose riveted there, its north-by-west point picked out; TORINO on the spine; the spine faintly magnetic; the part number in arabic on a small plate at the head of the spine"
+  cover: "A few heavy leaves sewn into dark blue card, clean but for a crease across one corner. Printed small at the top of the front is the city's rampant bull, and below it a brass compass-rose is riveted on, its north-by-west point picked out bright. TORINO on the spine, and a faint line of iron filings along it."
+  condition: sound
+  colour: "dark blue"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: possesses
+    trigger: carry
+    ends: counter:quell
+    note: "It would like you to stand aside, nod, and say thank you. Quelled, it is an order of ceremony."
+yield: { read: 2, shelve: 1 }
+room: lodestone-stack
+found_in: chapel-of-rites
+tells: [possesses]
+
+text: |
+  **ORDER OF THE DAY OF THANKS** for the harvest. *The City of Turin, by direction. Thursday the 26th of September 1805, in the Piazza Castello.*
+
+  *Before nine.* Sweep the step before your door, and hang a blue ribbon from the sill. The bakers will have swept the Piazza Castello by seven, and the arcades by eight. Dress as for a weekday, in your best. Go to the piazza by the street that is nearest, and take the place the sheet has given you.
+
+  At nine the farms of the plain come in by the Po gate with their sheaves. Stand to let them pass.
+
+  Do not cheer; nod. A child on a shoulder may wave once.
+
+  The farms come in this order: Carignano, Chieri, Moncalieri, Rivoli, and the farms of the Venaria. Each carries its sheaves on a wooden frame between two men, and each has a boy walking before with a slate bearing its name. Nod once as each frame goes by, and not more. When the last has passed, the bell of the palace clock strikes ten, and you may breathe.
+
+  The sheaves are laid before the palace in even rows. Do not touch them.
+
+  *To the farmers.* Set the frame down where the boy stops, and step back three paces. Take off your hat, and hold it in both hands. The sheaves will be counted by the clerks, and the count read out. Do not be uneasy at the count; it is always right.
+
+  Then a quiet hour. Stand where you are. Think of the fields.
+
+  Those who cannot stand may sit on the steps of the palace, and those who cannot sit may lean on the rail. Keep your hands at your sides. A child who asks what the hour is for may be told once: it is for the fields. Think of them kindly, as one thinks of a good neighbour.
+
+  At noon the bread is broken. Take a piece, and pass the loaf to your left.
+
+  The loaves are baked by the bakers of the Via Dora Grossa, and are round, with a ring pressed in the crust. With each piece goes one of the long thin Turin breadsticks, a thing the city has always done well. Eat the breadstick first and the bread after. Do not carry a crust home in your pocket; there will be enough at home.
+
+  When all have eaten, say the thanks aloud together: *To the farms, and to the Board, thank you.*
+
+  The Syndic reads the names of the farms, one by one, and after each name the piazza says *thank you* once. The name of the farm of Moncalieri is read third, and the name of the farm of Rivoli fourth. Say it at the pace of the person next to you, and not before. When the last name is read, the piazza is quiet a moment, and then it is over.
+
+  *For the aged and the sick.* A boy from each quarter of the city carries a loaf to those who could not come out. He leaves it on the sill, and knocks twice, and goes. Open your window and take it in at once, and say thank you to the street. The farms will be thanked on your behalf.
+
+  Go home by the arcades. Be home by four.
+
+  Walk beneath the arcades of the Via Po, keeping to the right, so that those coming the other way may pass. The shops are shut, and need not be looked at. Greet your neighbour with a nod, and he will nod back. A child may be carried the last of the way.
+
+  *To the stranger in the city.* If you have come from another town for the day, you are asked to keep the day as the city does. Stand where you are put, nod as the farms go by, and take your piece of bread. You will be given a ticket with your lodging written on it. The City is glad to have you, and hopes you will think well of Turin.
+
+  *Afterwards.* At four the piazza will be empty, and the clerks will have taken in the slates. The sheaves go to the mills the next morning, in carts, and the mills will say what they yield. You will be told at supper how it went, by the sheet that comes with the soup. It will have gone well.
+
+  *The City thanks the farms, and thanks you.*

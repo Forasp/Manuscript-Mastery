@@ -1,0 +1,71 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_ChapelOfRitesWroughtIronCandleHearse_0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.417888,
+        0.295849,
+        0.39631
+      ],
+      "pos": [
+        -0.000861,
+        0.293339,
+        -0.00302
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_ChapelOfRitesWroughtIronCandleHearse_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.3329,
+        0.295417,
+        0.361081
+      ],
+      "pos": [
+        -0.006348,
+        0.88547,
+        0.00279
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_ChapelOfRitesWroughtIronCandleHearse_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.170341,
+        0.295296,
+        0.174446
+      ],
+      "pos": [
+        0.000589,
+        1.477289,
+        0.000641
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

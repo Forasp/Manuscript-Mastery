@@ -1,0 +1,73 @@
+schema: 2
+id: games-for-the-nursery-and-the-green
+kind: book
+status: draft
+title: "Games for the Nursery and the Green, with Directions"
+spine: "GAMES"
+author: "printed by order, for the nurseries of London"
+date: { year: 1800, display: "London, 1800" }
+
+stratum: 4
+class: 8
+division: 90
+mark: GAM
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [14, 14, 0.8]
+  mass_kg: 0.12
+  binding: "a little square book of games in the regulation dark blue cloth over boards, a woodcut of children in a ring on the title, the brass compass-rose let into the front board with its south-south-west point picked out; GAMES in gilt on the spine; grass-stained at the tail; the spine faintly magnetic; the part number in arabic on a small plate at the head of the spine"
+  cover: "A little square book in dark blue cloth, a grass-stain across the foot of the boards as if it had been left out on a lawn. A brass compass-rose is let into the front board, its south-south-west point picked out. GAMES in gilt on the spine. Inside, a woodcut of children holding hands in a ring. Iron filings cling along the spine in a fern."
+  condition: worn
+  colour: "dark blue"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: possesses
+    trigger: carry
+    ends: counter:quell
+    note: "It would like you to hide somewhere easy and be found. Quelled, it is a book of games."
+yield: { read: 2, shelve: 1 }
+room: lodestone-stack
+tells: [possesses]
+
+text: |
+  **GAMES** for the Nursery and the Green. *Read the game through. Then play it as written.*
+
+  **Hide and Seek.** The seeker counts to fifty, eyes shut. Hide behind the long curtain, not in the cupboard.
+
+  At fifty, be found. Do not hide well; it is unkind to the seeker.
+
+  **Blind Man’s Buff.** Catch the nearest. Say who it is at once. Take the bandage off.
+
+  **Hunt the Slipper.** Sit in a ring and pass the slipper. Let it be found at the third try.
+
+  **Puss in the Corner.** Change corners when told. Puss, take the nearest corner. Thank the one who lets you.
+
+  **Battledore and Shuttlecock.** Keep it up until told. When told, catch it.
+
+  **Hoop.** Trundle the hoop along the gravel walk, and not on the lawn. Keep it going with the stick, and turn it at the sundial. When you come to the gate, stop it and carry it back. Good.
+
+  **Skipping.** Two turn the rope and one jumps, and then the next. Each has twenty jumps and no more. When the twenty are done, step out on the left and say thank you to the rope. Do not skip on the stairs.
+
+  **Cat’s Cradle.** Two sit facing, with a loop of string between them. Take the string from the other’s hands, in turn, and make the next shape. When it is a cradle, say “cradle,” and lay it down on the table. Nobody is caught in the string.
+
+  **Spillikins.** Pile the little sticks on the nursery table, and take them one by one without moving the rest. Keep your hands slow and your breath steady. When a stick stirs, let the next player have the turn, and say that it was well tried. Everyone has the same number in the end.
+
+  **Hopscotch.** Chalk the squares on the flags by the kitchen door, one to ten. Hop on one foot, and pick up the stone on the way back. If you touch a line, begin again, and be glad of the practice. The kitchen maid will not mind the chalk, for she has been told.
+
+  **Marbles.** Draw the ring in the dust with a stick, and set each marble in the middle. Shoot from the edge with the thumb. Take the ones you knock out, and give them back at the end, saying whose they are. Do not keep a marble that is not yours, even for tonight.
+
+  **Cup and Ball.** Hold the cup in the right hand and swing the ball from the left. Catch it on the third swing, or the fourth. Count the catches aloud, up to twelve, and then hand the cup to the next. Good.
+
+  **Fox and Geese.** Set the board on the table in the window, and place the thirteen pegs. The fox moves one step, and the geese move one step, and so on in turn. The fox shall be shut in at last, and shake the geese’s hands, and say it was well played. Then put the pegs away in the box, the geese on the left.
+
+  **On a wet day.** Play indoors, in the nursery, and not in the passage. Take out Spillikins, or Cat’s Cradle, or the Fox and Geese, whichever Nurse sets on the table. Open the window a hand’s breadth, so that the room stays fresh. When the rain stops, you may go out and look at the puddles.
+
+  **Every game.** Everybody wins. Nobody is out for long.
+
+  **If two should want the same hoop.** The elder gives way, and is thanked. The younger takes it, and says thank you, and does not run off with it. Nurse will see that each has a turn before supper. There is no need for anyone to be cross.
+
+  Then wash your hands, and go in to supper. Good.

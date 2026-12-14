@@ -1,0 +1,71 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_LoopStackFrostLockedLectern_0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.33114,
+        0.230507,
+        0.331854
+      ],
+      "pos": [
+        0.006751,
+        0.230778,
+        0.000747
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_LoopStackFrostLockedLectern_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.322263,
+        0.228627,
+        0.309555
+      ],
+      "pos": [
+        -0.003707,
+        0.693672,
+        0.023057
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_LoopStackFrostLockedLectern_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.35068,
+        0.230399,
+        0.255758
+      ],
+      "pos": [
+        -0.001416,
+        1.152914,
+        -0.034374
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

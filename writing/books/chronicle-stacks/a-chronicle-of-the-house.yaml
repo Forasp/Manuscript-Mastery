@@ -1,0 +1,93 @@
+schema: 2
+id: a-chronicle-of-the-house
+kind: book
+status: draft
+review: [armenian-reader]
+title: "A Chronicle of the House"
+title_original: "Χρονικὸν τοῦ Οἴκου"
+spine: "CHRONICLE OF THE HOUSE"
+author: "Theodosia of Tyre, the Third Keeper, and continued by several hands"
+date: { year: null, display: "kept in the Margin; begun in the seventh year of the Third Keeping, and continued" }
+
+stratum: 0
+class: 9
+division: 10
+mark: CHR
+form: ""
+
+language: greek
+physical:
+  dimensions_cm: [25, 18, 9]
+  mass_kg: 2.1
+  binding: "rebound more than once and never thrown away: an outer case of patched dark goatskin over the remains of an older calf binding, sewn on six cords, one brass clasp; the text block a stratigraphy of materials, papyrus sheets guarded into the first gatherings, then parchment, then rag paper, one leaf of thin grey glass, and at the back cheap ruled paper; the house’s open-hand watermark on every leaf that will take one"
+  cover: "A thick, slightly lopsided book in dark brown goatskin patched with three lighter squares of leather, each a different brown, stitched on with visible thread. Under the patches, the edges of an older red-brown calf cover show at the corners. One heavy brass clasp, rubbed bright. Seen from the fore-edge, the leaves are bands of colour: pale gold papyrus, cream parchment, white paper, a thin grey line of glass that faintly glows, then blue-ruled paper at the back. Gilt Greek capitals on the spine, mostly worn away, and below them a newer paper label in pencil: CHRONICLE OF THE HOUSE."
+  condition: worn
+  colour: "dark brown, patched"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+clues: [C-19]
+room: chronicle-stacks
+tells: [imprint-checks]
+
+text: |
+  # A Chronicle of the House
+  ## begun by Theodosia of Tyre, Third Keeper, and continued
+
+  At the Museion we keep a chronicle of the Library: what came in, who read it, which roof leaked, which king borrowed and did not return. A house that holds this many histories ought to keep one of its own. I begin it in the seventh year of my keeping. Whoever keeps after me, continue it. One year, one line, unless something happens.
+
+  Year 7. Begun. The Drop brought nineteen rolls from Pergamon, wet, and one from nowhere, dry.
+
+  Year 8. Nothing happened. I record it, because nothing is also a year.
+
+  Year 11. Ruled lines in the air of the hall for three evenings, as on a sheet waiting for the pen. I sat up to watch. Nothing was written on them.
+
+  Year 15. The classes are ten. Let anyone who disagrees write it here.
+
+  ---
+
+  *In a square, careful hand and brown ink, which no surviving register shares:*
+
+  Year 3 of my keeping. The night all the books came down. Every shelf at once, and the doors shut of themselves, and the lamps went out together like a held breath let go. Not a leaf torn. I have lit one lamp, and I am writing by it while I can.
+
+  ---
+
+  *Small, upright and very even, with brass dust in the ink:*
+
+  Year 6 of my keeping. Set the clocks of the house to agree with one another, which is not the same as setting them right.
+
+  Year 14. Taught the clock on the landing to strike the quarters. It strikes thirteen at noon. I have decided to call this character.
+
+  Year 27. Ani, in a dream: the cathedral bell, and my own clock under it, both correct. Woke homesick.
+
+  Year 31. At the fourth hour and eleven minutes of the night, every clock in the house stopped at the same second, and in the quiet after it every book came down from its shelf. I record the minute because I can. I cannot record anything else.
+
+  ---
+
+  *Printed, on the leaf of thin grey glass, which still holds a little light:*
+
+  KEEPING YEAR 4. LENS ROOM OPEN. PRINTED, NOT WRITTEN: MY HAND IS WORSE THAN MY PRINTER.
+
+  ---
+
+  *Brown ink, all loops:*
+
+  Year 12. Chests! Splendid year!
+
+  Year 30. A frost of ruled lines on the Vestibule windows. Very pretty. Nothing came of it.
+
+  ---
+
+  *Very small, in a red-brown ink, a hand found in no register:*
+
+  They came down tonight, all of them, from every shelf in every room. Not one was hurt. It was as though they had been asked to.
+
+  ---
+
+  *Soft pencil, small and upright:*
+
+  House-year 44. Counted the hands in this book against the registers in the case. There are more hands than registers. Wind none.
+marginalia:
+  - hand: flett
+    after_paragraph: 22
+    text: "Three nights, in three hands and three sets of words. I took the sewing out and put it back: nothing was tipped in later. Each was written where it sits. Yours isn’t anywhere in this book. I looked."

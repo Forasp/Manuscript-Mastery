@@ -1,0 +1,51 @@
+schema: 2
+id: the-oath-book-of-the-burgh
+kind: book
+status: draft
+title: "The Oath-Book of the Burgh of Dundee, with the Clerk’s Account of Its Rebinding"
+spine: "THE OATH-BOOK OF DUNDEE"
+author: "the Common Clerk of the Burgh of Dundee"
+date: { year: 1596, display: "Dundee, 1596" }
+
+stratum: 0
+class: 6
+division: 75
+mark: OAT
+form: q
+
+language: scots
+physical:
+  dimensions_cm: [31, 21, 9]
+  mass_kg: 3.2
+  binding: "a thick quarto in oak boards and black calf, worn pale where hands were laid on it, with plain iron corner-pieces and a length of iron chain riveted to the lower board and broken at the third link"
+  cover: "Black calf over heavy oak boards, rubbed through to brown in a broad pale patch at the centre of the front board: the shape of a great many right hands laid there one after another. Plain iron corner-pieces, dark with handling. From the lower edge of the back board hangs a short length of hand-forged iron chain, three links, the last one sprung open. There is no title on the boards."
+  condition: worn
+  colour: "black"
+
+length: excerpt
+yield: { read: 2, shelve: 1 }
+room: bindery
+tells: [imprint-checks]
+
+text: |
+  *Set down by the Common Clerk on the last leaf, after the oath, in the year 1596.*
+
+  The book being worn past bearing, the boards split and the oath rubbed thin under the burgesses’ hands, I took it to the binder in the Overgate, and for nine days it was off its chain.
+
+  In that time, the bailies say, three burgesses were found giving short measure in the Seagait, which was never known before. I note that it was known before. I note it here, where they will not read it.
+
+  The binder sewed it new on oak, and riveted the chain on with his own hand, and asked a merk for the riveting alone. The provost paid it without a word, which was also never known before.
+
+  The book came home on the ninth day, a Tuesday, at the hour the bells call the Fish-market to close. I carried it myself from the Overgate in a cloth, and the binder walked behind me, which I had not asked, and which I took to be anxiety for his work. The bairns of the Seagait followed as far as the Cross, and were disappointed. A book is not a procession.
+
+  At the Tolbooth the chain was hung on its staple and the book laid on the oak table, and the provost put his hand on it first, as is the custom, and said that it felt heavier. I said it had a new back. He said it was heavier all the same. The bailies agreed, since the provost had said it.
+
+  The three burgesses of the Seagait were brought before the bailies on the next court day. Two paid their fines and swore again. The third asked whether the oath was binding when the book had been off its chain for nine days, which the bailies did not wish to answer, and I did not write down what they did instead.
+
+  The oath is in the old form, which I have copied out on the first leaf for any clerk who comes after: to keep the burgh’s peace, to bear true measure, to pay scot and lot, and to give no man false counsel. It is twenty-one lines long. Thirty-eight burgesses are sworn on it in a year, and in my time I have known six to keep it, and not one of them for the oath.
+
+  The binder is a quiet man of the Overgate who works with the door shut. I asked him why, and he said that a book sewn in company is sewn crooked. I looked at the new back, which is straight, and did not argue. I have also noted that he never once asked to read the oath, and I thought the better of him for it.
+
+  Accounts for the rebinding, entered by the Dean of Guild’s order. Oak boards, two merks. Black calf, one merk. The sewing, one merk. The riveting of the chain, one merk, as is written above. A lad to carry the cloth, sixpence. Total, five merks and sixpence. Nobody has asked what the oath cost, and I do not propose to say.
+
+  A word to the clerk who has this after me. Keep a cloth over the book in wet weather, and do not let the bailies lay their hands on it with the herring still on their fingers. Mind that the pale place on the board is the town’s own, made by a great many hands, most of them dead. I put my own there once, the year I was sworn, and felt nothing, which I will not write anywhere else.

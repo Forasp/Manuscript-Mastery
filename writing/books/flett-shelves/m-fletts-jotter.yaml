@@ -1,0 +1,46 @@
+schema: 2
+id: m-fletts-jotter
+kind: book
+status: draft
+review: [orcadian-reader]
+title: "Exercise Book: M. Flett, Standard IV"
+spine: "1910 · EXERCISE BOOK · FLETT"
+author: "M. Flett"
+date: { year: 1910, display: "Stromness, 1910" }
+
+stratum: 0
+class: 4
+division: 40
+mark: FLE
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [20.5, 16.5, 0.5]
+  mass_kg: 0.12
+  binding: "a house fair copy: plain sea-grey cloth over thin boards, the open-hand watermark in every leaf; the leaves are ruled page for page as the original jotter was, with feint lines and a red margin, and the house has kept the red ink red"
+  cover: "A thin, plain board in sea-grey cloth, new, with square sharp corners, smaller and slighter than its neighbours. Stamped in small plain capitals: EXERCISE BOOK. Below, smaller still, where a child would have written a name on a printed line: M. FLETT — STANDARD IV — STROMNESS. At the foot of the spine, larger than the rest, the year: 1910."
+  condition: pristine
+  colour: "sea grey"
+
+length: fragment
+yield: { read: 2, shelve: 1 }
+room: flett-shelves
+tells: [imprint-checks]
+
+text: |
+  Many hands make light work.
+  Many hands make light work.
+  Many hands make light work.
+
+  *Neat. Mind the tail of the k.*
+
+  A boat lands 14 crans at 23s. the cran. What does she make? £16 2s. 0d.
+
+  *✓*
+
+  **What I Shall Be**
+
+  I shall be a lighthouse keeper. Everybody says it is lonely but I do not mind lonely. I would keep the light for ships I never meet, and they would not know my name, and they would get home all the same. I think that is the best kind of help, the kind nobody has to thank you for. I would read in the lamp-room on the long nights and keep a cat.
+
+  *A good plain composition, and a good reason. “Light house” is one word. 8/10.*

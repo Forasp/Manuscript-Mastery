@@ -1,0 +1,80 @@
+schema: 2
+id: the-order-book-of-the-moulin-bas
+kind: book
+status: draft
+title: "The Order-Book of the Paper Mill of Les Aulnes, near Ambert"
+title_original: "Livre des ordres du moulin à papier des Aulnes, près d’Ambert"
+spine: "AULNES"
+author: "Pierre-Antoine Couderc, papermaker"
+date: { year: 1810, display: "Ambert, 1806–1810" }
+
+stratum: 4
+class: 6
+division: 71
+mark: COU
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [32, 21, 2.5]
+  mass_kg: 0.7
+  binding: "a mill's order-book in black oilcloth over boards, the leaves the mill's own grey paper, a little cockled from the drying lofts; a brass compass-rose tacked to the front board, its north-west point picked out; AULNES scratched on the spine; only the Board's printed orders pinned into the leaves are magnetic, and the filings cling where they stand out; the part number in arabic on a small plate at the head of the spine"
+  cover: "A tall, heavy order-book in black oilcloth, dulled and cracked along the joints, with a faint tide-line of damp across the lower board. A brass compass-rose is tacked to the front with four bright tacks, its north-west point picked out. AULNES is scratched into the oilcloth of the spine with a knife-point. Printed slips pinned into the grey leaves stick out of the fore-edge, and grey filings cling to them in little ferns."
+  condition: worn
+  colour: "black"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: possesses
+    trigger: carry
+    ends: counter:quell
+    note: "The Board’s orders pinned inside would like you to make two hundred of something by the first. Quelled, it is a mill’s order-book."
+yield: { read: 2, shelve: 1 }
+room: lodestone-stack
+tells: [possesses]
+
+text: |
+  **Order-Book of the Mill of Les Aulnes.** *P.-A. Couderc, below Ambert.*
+
+  > *Pinned, March 1806:* Make the grey sheet: two hundred reams by the first of each month. The Board thanks the mill.
+
+  *April.* Rags in from the fairs; sorted, rotted, cut. The hammers going.
+
+  > *Pinned:* Start the hammers at six; stop them at ten.
+
+  *May.* Two hundred reams by the first. Thin, even, grey.
+
+  *July 1806.* The lofts are full of drying sheets, hung in fives on the lines, and the shutters set open on the north side as the master before me did. The vatman was an hour late on Thursday, for a christening, and made it up by candle. A hundred and ninety-six reams counted on the thirtieth, with four to be made up by the first. They will be.
+
+  *November 1806.* The felts are worn; new ones from the felt-maker at Ambert by the carrier on Tuesday, eleven pieces, paid. The old felts go to the stable, to lie under the horse-blankets. Ice on the stream by morning, the hammers slow, and stopped for two days. The Board’s slip says, *Keep the mill in order.* It was.
+
+  *March 1807.* A sale of rags at the Ambert fair: eight hundredweight, the best of them from the linen presses of the town and the worst from the clearing-out of an old convent. Sorted by the women in the yard. I told them to sort in daylight and not to hurry, and the Board’s sheet that week said to sort in daylight and not to hurry. We agreed, the Board and I.
+
+  *September 1807.* The year’s moulds counted in the loft: all sound but one, whose wire is loose at the corner. Sent it to the wire-worker, who has had it a fortnight and says it will be a fortnight more. The mill goes on with the others. A hundred and ninety-eight reams, two short, and the Board thanks the mill all the same.
+
+  *April 1808.* Marie, who is eleven, has asked to come into the mill in the mornings before breakfast. I said she might carry rags and mind the lofts, and nothing more, and she was as pleased as if I had given her a bar of gold. She carried rags all week and sorted them on her own account in the yard. The women let her, and one gave her a ribbon.
+
+  *August 1808.* A dry summer; the stream low. Sixty reams short.
+
+  > *Pinned:* The Board is patient. Make what the stream allows.
+
+  *October.* Rain. The shortfall made good.
+
+  *December 1808.* A hard winter in the valley, and the mill’s roof mended on the north side by two men from the village, paid by the day. The hammers kept going in the early hours, with a lantern hung at the stamper-house door. Marie has learnt to tell by the sound when a hammer is out of time. She told me; I went and found it so.
+
+  *March 1809.* The Board’s inspector, a courteous young man in a grey coat, came to the mill, looked at the lofts and the ledger, and found everything in order. He took a cup of coffee, said the Board was pleased, and went down the valley by the afternoon coach. He asked no question about the paper itself. I should not have known what to say.
+
+  *June 1809.* Marie lifted her first good sheet at the vat, even to the edges.
+
+  I hung it in the loft by itself. No order asked for a fine sheet. It was a fine sheet.
+
+  *July 1809.* The fine sheet is still hanging in the loft, by itself, and nobody has asked about it. The vatman went by it twice on Monday and looked, and went on. Marie goes up in the evenings to look at it, and comes down quiet. I have said nothing to her, there being nothing to say that she does not know.
+
+  *Winter 1809.* Two hundred reams by the first, each month, made in order. The wheel was greased on Saint Martin’s day, and the hammers have their new leather. Marie asked whether the Board’s sheet is made of our paper, and I said that it was, and she nodded and said nothing more.
+
+  *June 1810.* The stream runs well. A thousand reams since January, and the Board’s slip each month unchanged: two hundred by the first. I have begun to know the slip as I know the sound of the hammers, without hearing it. Marie’s second good sheet is hung beside her first.
+
+  > *Pinned, September 1810:* Two hundred reams by the first. Thank you.
+
+  *October.* Made them. The lofts dry. Marie at the vat.

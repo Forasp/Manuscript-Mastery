@@ -1,0 +1,100 @@
+schema: 2
+id: analects
+kind: book
+status: draft
+review: [chinese-reader]
+title: "Confucian Analects"
+title_original: "論語"
+spine: "CONFUCIAN ANALECTS"
+author: "Confucius"
+date: { year: -400, approx: true, display: "compiled by his disciples, Lu, 5th–4th century BCE; this translation Hongkong, 1861" }
+
+stratum: 0
+class: 1
+division: 20
+mark: CON
+form: ""
+
+language: chinese
+physical:
+  dimensions_cm: [19, 12, 1.5]
+  mass_kg: 0.26
+  binding: "a house fair copy: plain dove-grey cloth over boards, the open-hand watermark in every leaf"
+  cover: "A plain dove-grey board, unlettered but for the title stamped in small plain capitals: CONFUCIAN ANALECTS. A slim book; no ornament."
+  condition: pristine
+  colour: "dove grey"
+
+length: excerpt
+yield: { read: 2, shelve: 1 }
+room: own-timeline-wing
+tells: [imprint-checks]
+source:
+  edition: "James Legge, The Chinese Classics, with a Translation, Critical and Exegetical Notes, Prolegomena, and Copious Indexes, vol. I: Confucian Analects, the Great Learning, and the Doctrine of the Mean (Hongkong: at the author's; London: Trübner & Co., 1861), the first edition; Analects I.1, I.3, I.4, I.8, II.1-3, II.11, II.15, II.17, II.18, III.9, III.14, III.15, VII.1, VII.2, VII.3, VII.5, VII.7, VII.13, VII.15, VII.17, VII.18, VII.19, VII.23, VII.24, VII.27, VII.29, VII.31-33, VIII.5, VIII.8, VIII.12, IX.12, IX.14, IX.16, IX.17, IX.19-22 and XV.25; read from the Internet Archive scan and its OCR, checked against page images. Not Project Gutenberg #3330, which states it is made from several editions and follows Legge's 1893 revision (e.g. 'delightful' for 1861's 'pleasant')."
+  url: "https://archive.org/details/chineseclassics01legg_0"
+  licence: public-domain
+  translator: "James Legge (d. 1897)"
+
+text: |
+  ## Book I
+
+  Chapter I. 1. The Master said, “Is it not pleasant to learn with a constant perseverance and application?
+
+  2. “Is it not pleasant to have friends coming from distant quarters?
+
+  3. “Is he not a man of complete virtue, who feels no discomposure though men may take no note of him?”
+
+  Chapter III. The Master said, “Fine words and an insinuating appearance are seldom associated with true virtue.” Chapter IV. The philosopher Tsang said, “I daily examine myself on three points:—whether, in transacting business for others, I may have been not faithful;—whether, in intercourse with friends, I may have been not sincere;—whether I may have not mustered and practised the instructions of my teacher.” Chapter VIII. 1. The Master said, “If the scholar be not grave, he will not call forth any veneration, and his learning will not be solid. 2. “Hold faithfulness and sincerity as first principles. 3. “Have no friends not equal to yourself. 4. “When you have faults, do not fear to abandon them.”
+
+  ## Book II
+
+  Chapter I. The Master said, “He who exercises government by means of his virtue, may be compared to the north polar star, which keeps its place and all the stars turn towards it.” Chapter II. The Master said, “In the Book of Poetry are three hundred pieces, but the design of them all may be embraced in one sentence—‘Have no depraved thoughts.’” Chapter III. 1. The Master said, “If the people be led by laws, and uniformity sought to be given them by punishments, they will try to avoid the punishment, but have no sense of shame. 2. “If they be led by virtue, and uniformity sought to be given them by the rules of propriety, they will have the sense of shame, and moreover will become good.”
+
+  Chapter XI. The Master said, “If a man keeps cherishing his old knowledge, so as continually to be acquiring new, he may be a teacher of others.”
+
+  Chapter XV. The Master said, “Learning without thought is labour lost; thought without learning is perilous.”
+
+  Chapter XVII. The Master said, “Yew, shall I teach you what knowledge is? When you know a thing, to hold that you know it; and when you do not know a thing, to allow that you do not know it;—this is knowledge.” Chapter XVIII. 1. Tsze-chang was learning with a view to official emolument. 2. The Master said, “Hear much and put aside the points of which you stand in doubt, while you speak cautiously at the same time of the others:—then you will afford few occasions for blame. See much and put aside the things which seem perilous, while you are cautious at the same time in carrying the others into practice:—then you will have few occasions for repentance. When one gives few occasions for blame in his words, and few occasions for repentance in his conduct, he is in the way to get emolument.”
+
+  Book III. Chapter IX. The Master said, “I am able to describe the ceremonies of the Hea dynasty, but Ke cannot sufficiently attest my words. I am able to describe the ceremonies of the Yin dynasty, but Sung cannot sufficiently attest my words. They cannot do so because of the insufficiency of their records and wise men. If those were sufficient, I could adduce them in support of my words.” Chapter XIV. The Master said, “Chow had the advantage of viewing the two past dynasties. How complete and elegant are its regulations! I follow Chow.” Chapter XV. The Master, when he entered the grand temple, asked about every thing. Some one said, “Who will say that the son of the man of Tsow knows the rules of propriety. He has entered the grand temple and asks about every thing.” The Master heard the remark, and said, “This is a rule of propriety.”
+
+  ---
+
+  ## Book VII
+
+  Chapter I. The Master said, “A transmitter and not a maker, believing in and loving the ancients, I venture to compare myself with our old P‘ang.”
+
+  Chapter II. The Master said, “The silent treasuring up of knowledge; learning without satiety; and instructing others without being wearied:—what one of these things belongs to me?”
+
+  Chapter III. The Master said, “The leaving virtue without proper cultivation; the not thoroughly discussing what is learned; not being able to move towards righteousness of which a knowledge is gained; and not being able to change what is not good:—these are the things which occasion me solicitude.” Chapter VII. The Master said, “From the man bringing his bundle of dried flesh for my teaching upwards, I have never refused instruction to any one.” Chapter XIII. When the Master was in Ts‘e, he heard the Shaou, and for three months did not know the taste of flesh. “I did not think,” he said, “that music could have been made so excellent as this.”
+
+  Chapter V. The Master said, “Extreme is my decay. For a long time, I have not dreamed, as I was wont to do, that I saw the duke of Chow.”
+
+  Chapter XV. The Master said, “With coarse rice to eat, with water to drink, and my bended arm for a pillow;—I have still joy in the midst of these things. Riches and honours acquired by unrighteousness are to me as a floating cloud.” Chapter XVII. The Master’s frequent themes of discourse were—the Odes, the History, and the maintenance of the Rules of propriety. On all these he frequently discoursed. Chapter XXIII. The Master said, “Do you think, my disciples, that I have any concealments? I conceal nothing from you. There is nothing which I do that is not shown to you, my disciples;—that is my way.”
+
+  Chapter XVIII. 1. The duke of She asked Tsze-loo about Confucius, and Tsze-loo did not answer him.
+
+  2. The Master said, “Why did you not say to him,—He is simply a man, who in his eager pursuit of knowledge forgets his food, who in the joy of its attainment forgets his sorrows, and who does not perceive that old age is coming on?”
+
+  Chapter XIX. The Master said, “I am not one who was born in the possession of knowledge; I am one who is fond of antiquity, and earnest in seeking it there.”
+
+  Chapter XXIV. There were four things which the Master taught,—letters, ethics, devotion of soul, and truthfulness. Chapter XXVII. The Master said, “There may be those who act without knowing why. I do not do so. Hearing much and selecting what is good and following it, seeing much and keeping it in memory:—this is the second style of knowledge.” Chapter XXIX. The Master said, “Is virtue a thing remote? I wish to be virtuous, and lo! virtue is at hand.”
+
+  Chapter XXXI. When the Master was in company with a person who was singing, if he sang well, he would make him repeat the song, while he accompanied it with his own voice. Chapter XXXII. The Master said, “In letters I am perhaps equal to other men, but the character of the superior man, carrying out in his conduct what he professes, is what I have not yet attained to.” Chapter XXXIII. The Master said, “The sage and the man of perfect virtue;—how dare I rank myself with them? It may simply be said of me, that I strive to become such without satiety, and teach others without weariness.” Kung-se Hwa said, “This is just what we, the disciples, cannot imitate you in.”
+
+  ---
+
+  Book VIII. Chapter V. The philosopher Tsang said, “Gifted with ability, and yet putting questions to those who were not so; possessed of much, and yet putting questions to those possessed of little; having, as though he had not; full, and yet counting himself as empty; offended against, and yet entering into no altercation:—formerly I had a friend who pursued this style of conduct.” Chapter VIII. 1. The Master said, “It is by the Odes that the mind is aroused. 2. “It is by the Rules of propriety that the character is established. 3. “It is from Music that the finish is received.” Chapter XII. The Master said, “It is not easy to find a man who has learned for three years without coming to be good.”
+
+  ---
+
+  ## Book IX
+
+  Chapter XII. Tsze-kung said, “There is a beautiful gem here. Should I lay it up in a case and keep it? or should I seek for a good price and sell it?” The Master said, “Sell it! Sell it! But I would wait till the price was offered.” Chapter XIV. The Master said, “I returned from Wei to Loo, and then the music was reformed, and the pieces in the Imperial songs and Praise songs found all their proper place.”
+
+  Chapter XVI. The Master standing by a stream, said, “It passes on just like this, not ceasing day or night!”
+
+  Chapter XVII. The Master said, “I have not seen one who loves virtue as he loves beauty.” Chapter XIX. The Master said, “Never flagging when I set forth anything to him;—ah! that is Hwuy.” Chapter XX. The Master said of Yen Yuen, “Alas! I saw his constant advance. I never saw him stop in his progress.” Chapter XXI. The Master said, “There are cases in which the blade springs, but the plant does not go on to flower! There are cases where it flowers, but no fruit is subsequently produced!” Chapter XXII. The Master said, “A youth is to be regarded with respect. How do we know that his future will not be equal to our present? If he reach the age of forty or fifty, and has not made himself heard of, then indeed he will not be worth being regarded with respect.”
+
+  ## Book XV
+
+  Chapter XXV. The Master said, “Even in my early days, a historiographer would leave a blank in his text, and he who had a horse would lend him to another to ride. Now, alas! there are no such things.”

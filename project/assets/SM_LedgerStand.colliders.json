@@ -1,0 +1,29 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_LedgerStand",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.31,
+        0.6,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.6,
+        -0.01
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

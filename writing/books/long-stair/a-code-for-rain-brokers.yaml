@@ -1,0 +1,65 @@
+schema: 2
+id: a-code-for-rain-brokers
+kind: book
+status: draft
+title: "A Code of Conduct for Rain-Brokers"
+spine: "A CODE FOR RAIN-BROKERS"
+author: "the Worshipful Company of Rain-Brokers"
+date: { year: 2105, display: "Hereford, 2105" }
+
+stratum: 3
+divergence: { year: 2058, point: "Weather becomes something that can be ordered, and so something that can be bought and licensed." }
+class: 1
+division: 20
+mark: RAI
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [18, 12, 0.6]
+  mass_kg: 0.08
+  binding: "thirteen slim booklets in boards of grey cloud-felt that go faintly damp to the touch before rain; the part number in white arabic figures on a raindrop-shaped plate at the head of the spine"
+  cover: "Soft, matt grey felt boards with the faint nap of a low cloud, slightly cool to look at. The Company’s arms are pressed blind into the front: a hand held palm-up beneath three falling drops. Before rain the felt darkens a shade and beads very finely at the corners, then dries again. A white raindrop-shaped plate at the head of the spine with the part number."
+  condition: sound
+  colour: "cloud grey"
+
+length: excerpt
+yield: { read: 2, shelve: 1 }
+room: long-stair
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  *Part 1. Of Fair Dealing.* Issued by the Worshipful Company of Rain-Brokers from its hall in Widemarsh Street, Hereford, to every broker sworn under it. Keep this code with your licence and your barometer, and read it at the start of each season. A broker who has it by heart may still be wrong. One who has not always will be.
+
+  1.1 A broker sells rain by the millimetre-hectare, delivered, and not by the cloud. A cloud is a promise, and rain is the keeping of it. 1.2 A broker shall state the hour of delivery to within the hour, and its hardness on the scale of one to nine. 1.3 A broker shall not describe a three as ‘a soft four’.
+
+  2.1 A broker shall route a sold cloud by the shortest licensed road, and shall not let it linger over a parish that has not paid, however politely it is asked. 2.2 A cloud that stops of its own accord is the broker’s concern, and not the parish’s. 2.3 Lingering is to be reported to the Weather Assize within the day.
+
+  ---
+
+  *Part 2. Of Drought and the Downstream.* 3.1 A broker shall not sell a cloud already sold. 3.2 A broker shall not sell rain to a parish that cannot pay for the river it fills. 3.3 In a drought, a broker shall remember that rain was once free, and shall price accordingly. (Amended 2104: ‘shall price modestly’. Amended again: ‘shall remember’.)
+
+  4.1 Rain sold to one parish falls into its river, and the river goes on to people who did not buy it. A broker owes them nothing in law. 4.2 A broker owes them notice of what was sold upstream, how hard, and when, so that the mills at Ross and the boats at Monmouth are not surprised by weather they had no part in.
+
+  4.3 Ambient rain belongs to nobody. No broker shall sell it, nor hint that it can be bought, nor stand in a market square in a dry August, point at a cloud and say ‘that one’s mine’. 4.4 A broker who is asked by a child whether the rain is real shall answer yes. It is.
+
+  *Schedule to Part 2. Of the Broker’s Instruments.* 5.1 A broker shall keep a barometer, a rain-gauge of the Company’s pattern and a hardness-card of nine grey squares, and shall have all three tested at Widemarsh Street each Lady Day. 5.2 A barometer that has not been tested is an opinion. 5.3 A broker whose gauge reads high shall not be paid for the excess, however warmly the parish insists on it.
+
+  5.4 The hardness-card shall be held up to open sky, never in a shop or a parlour, and never by a broker with the sun at her back. 5.5 Two brokers who differ on a hardness by more than one shall send for a third. 5.6 The third shall not be told which of the two is the elder, nor which has the larger book.
+
+  6.1 Every sale shall be entered in the broker’s day-book in ink, with the parish, the licensed road, the hour promised and the hour kept. 6.2 An entry shall not be scraped. 6.3 A wrong entry is struck through once and initialled, so that the Assize may see what the broker first believed. 6.4 At a broker’s death the day-book passes to the Company, and a widow may copy it but not sell the copy.
+
+  7.1 A parish that says it was sold a four and given a three may call for the Assize’s inspector within three days, at its own charge. 7.2 If he finds for the parish, the broker shall refund the difference and pay his fee. 7.3 If he finds for the broker, the parish shall pay both, and may be heard on its gauge at the next sitting.
+
+  8.1 A broker may take one apprentice for each licence, bound for seven years and no longer. 8.2 An apprentice shall be taught to read a sky before he is taught to price one. 8.3 An apprentice who sells a cloud in his master’s absence has sold nothing, and the master shall say so to the parish at once. This is a hardship to both, and good for the trade.
+
+  9.1 No broker shall sell rain for a Sunday, nor for the day of the Hereford cattle market, nor for any day on which a parish has published a wedding. 9.2 A wet Sunday may be sold at double price for a burial, a grave dug in dry ground being a hardship the Company does not wish to see. 9.3 It shall be entered as a funeral, and not as a favour.
+
+  10.1 A broker charged under this code shall come before the Court of the Company in Widemarsh Street, and shall bring his licence, his barometer and his day-book, and shall be asked three questions. 10.2 The questions are not published. 10.3 A broker struck off shall return this code, which is the Company’s, and may keep the barometer, which is his own.
+variants:
+  - paragraph: 4
+    text: |
+      *Part 2. Of Drought and the Downstream.* 3.1 A broker shall not sell a cloud already sold. 3.2 A broker shall not sell rain to a parish that cannot pay for the river it fills. 3.3 In a drought, a broker shall remember that rain was once free, and shall price accordingly. (Amended 2104: ‘shall remember’. Amended again: ‘shall price modestly’.)
+  - paragraph: 6
+    text: |
+      4.3 Ambient rain belongs to nobody. No broker shall sell it, nor hint that it can be bought, nor stand in a market square in a dry August, point at a cloud and say ‘that one’s mine’. 4.4 A broker who is asked by a child whether the rain is real shall answer yes. It was.

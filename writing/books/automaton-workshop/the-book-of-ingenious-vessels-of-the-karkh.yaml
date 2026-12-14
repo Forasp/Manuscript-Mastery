@@ -1,0 +1,77 @@
+schema: 2
+id: the-book-of-ingenious-vessels-of-the-karkh
+kind: book
+status: draft
+review: [arabic-reader]
+title: "The Book of Ingenious Vessels: Jugs, Cups and Basins for the Houses of the Karkh"
+title_original: "Kitāb al-āniya al-ʿajība"
+spine: "VESSELS"
+author: "Rashid ibn Hilal, coppersmith, of the Street of the Brass-Workers"
+date: { year: 1376, display: "Baghdad, 778 (1376), the hundred and eighteenth year of the Peace of the Walls" }
+
+stratum: 2
+divergence: { year: 1258, point: "Baghdad is not sacked in 1258; the city and its libraries stand on the Tigris." }
+class: 6
+division: 40
+mark: HIL
+form: ""
+
+language: arabic
+physical:
+  dimensions_cm: [20, 14, 2.2]
+  mass_kg: 0.4
+  binding: "a small codex in red-brown goatskin with a fore-edge flap, blind-tooled with a border of knots, the leaves of polished paper with the vessels drawn in section in black and red ink; VESSELS in black on a paper slip on the flap, and the part numeral in arabic on a small plate at the head of the spine"
+  cover: "A small, square-shouldered book in red-brown goatskin, its flap folded over the front and tucked in. A border of knots is tooled in blind around the board, darkened in the hollows with the grime of a workshop. On the flap a paper slip reads VESSELS in black. A faint reddish bloom of copper dust lies in the grain of the leather near the spine, and one corner is dented, as if it was set down on an anvil."
+  condition: worn
+  colour: "red-brown"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: automaton-workshop
+tells: [imprint-wrong]
+
+text: |
+  *In the name of God. This is the book of ingenious vessels, written by Rashid ibn Hilal, coppersmith, of the Street of the Brass-Workers in the Karkh, for his sons, who hammer well and listen badly, in the year 778, the hundred and eighteenth year of the Peace of the Walls.* What follows is what the great houses order from this street for their guests, and how it is made.
+
+  The copyists of the House of Wisdom keep a fair copy of the three brothers’ book of devices, and will let a coppersmith read it at their table for a fee and a promise not to drip. I have read it twice. Most of its devices are for princes. Ours are for supper, and must be made by Thursday.
+
+  The jug of two waters. The jug has two chambers and a hole under the handle for each. The host’s thumb sits on one hole and his finger on the other. Lift the thumb and wine comes; lift the finger and water. A guest who asks how it is done has drunk enough of the wine, and should be given the water.
+
+  ---
+
+  How it is done. Water will not leave a closed vessel that air cannot enter. That is the whole of this craft; everything else is solder. Each chamber is sealed at the top but for its small hole, and each runs to the spout by its own channel. While the hole is stopped, that chamber gives nothing, though you tip the jug to the floor.
+
+  The cup of the greedy guest. Inside the bowl stands a pillar with a bent pipe in it, rising to a mark and falling to a hole in the foot. Fill the cup to the mark and it holds. Fill it past the mark and all of it runs out through the foot, wine and cup together, into the guest’s lap. Hosts with greedy cousins order it, and are never asked why.
+
+  The cup that will not spill. Its inner lip is turned inward, like the rim of a travelling inkwell, but deeper, so that what is tipped towards the edge runs back into the bowl. It is ordered for houses with small children and for old men who talk with their hands. The children learn to tip it on purpose, to watch the wine run home.
+
+  The basin that pours for washing. A ewer stands over a basin. Press the lid and water comes for the hands; as the basin fills, a float rises in a pipe below and shuts the flow. It gives enough to wash with and no more. Servants dislike it, because it leaves them nothing to do, and guests like it for the same reason.
+
+  The pitcher that fills from below. Sink it in the cistern, mouth down, and it fills through a small hole in the foot, which a flap of soft leather closes on the inside as the pitcher is lifted. The water cannot go back through a shut flap, and so the pitcher comes up full and the cistern is not stirred. Water-sellers order it in dozens, and say it saves them a bucket and a quarrel.
+
+  The jar for sherbet in the heat of Tammuz. It has a second wall outside the first, and between the walls a space for cold water from the well, changed twice in a day. The sherbet within is cool and the house is not. The houses on the east bank pay for it twice over, and it is the only vessel of ours that is better the less is said of it.
+
+  ---
+
+  The vessel of two waters kept apart. Pour rosewater in at one mouth and plain water in at the other, and they come out of their two spouts as they went in, though the vessel looks like one jar. Inside there is a wall from the shoulder to the foot, and each half has its own small hole for air. The art is in making the wall where nobody will look for it.
+
+  Of the metal. Copper, beaten and not cast, because a beaten wall is thin and true. Every vessel is tinned inside by the tinners of our street, freshly, as the inspector’s rule requires, and the joins where wine or water touches are made with silver solder, never with lead. A vessel that makes a guest ill is not ingenious.
+
+  Of the orders. The great houses of the Karkh order the jug of two waters for weddings, and the basin for the month of the fast, when many come to break the fast together. Once the Caliph’s chamberlain ordered a pair of basins for the palace on the east bank. They were fine basins. The palace paid late, as the palace does.
+
+  Of Thursday. The great houses give their suppers on Thursday night, before the day of prayer, and the orders come on the Saturday before. That leaves five days: three to beat and join, one to tin, one to polish and carry. A coppersmith who tells a house he can do it by Wednesday has met the house before, and has a cousin in the tinners’ lane.
+
+  Of the price. A vessel costs the weight of its copper and as much again for the work, and a vessel with a hidden wall costs half as much again, because nobody who sees the wall can pay for the hammering it took. The houses grumble at the price and then show the vessel to their guests. The grumbling is part of the price, and I have never charged for it.
+
+  Of the tinners. The tinners’ furnace stands at the end of our lane, and the inspector comes to it unannounced. He scrapes the inside of a bowl with his thumbnail, and if the tin lifts, the tinner pays, and the bowl is made again. A tinner is therefore the most careful man in the street, and the most silent, and the one you will invite to your son’s wedding.
+
+  ---
+
+  Of the order I refused. A merchant asked me for a jug that would pour vinegar into one guest’s cup at his thumb, to make the guest a laughing-stock before the company. I told him I would not. A vessel is made to serve the table. A trick that serves the host at the guest’s cost is not ingenuity. It is bad manners in copper, and it would bear my mark.
+
+  He took his order to another street, and had his jug made. At the wedding it was given to the wrong servant, who poured from it for the host, and the host drank vinegar before his whole company and was obliged to laugh. The next spring he came back to this street and ordered the jug of two waters, and paid at once, and we did not speak of it.
+
+  Of my sons. The elder, Yunus, has soldered the spout of a ewer to its own handle, which is a difficult thing to do on purpose and a very difficult thing to do by mistake. The younger, Mansur, made a jug of two waters so perfect that it poured both waters at once whichever hole was stopped, and was told by his father that it was a very fine jug of one water. They will learn. It is the hammer that teaches them, and not I, and the hammer is patient.
+
+  Put your mark under the foot, where a guest who turns the vessel over to learn its trick will find it. He will not learn the trick. He will learn your name and your street, and that is the half of the trade the three brothers left out of their book.

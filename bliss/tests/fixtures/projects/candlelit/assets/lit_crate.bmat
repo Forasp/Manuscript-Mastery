@@ -1,0 +1,29 @@
+{
+  "bmat": 1,
+  "base_color": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "base_map": "",
+  "normal_map": "lit_crate_normal.png",
+  "normal_scale": 1.0,
+  "orm_map": "lit_crate_orm.png",
+  "roughness": 1.0,
+  "metallic": 1.0,
+  "occlusion_strength": 1.0,
+  "emissive": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "emissive_strength": 4.0,
+  "emissive_map": "lit_crate_emissive.png",
+  "uv_scale": [
+    1,
+    1
+  ],
+  "wrap": "repeat",
+  "source": "lit_crate.glb",
+  "cast_shadows": true
+}

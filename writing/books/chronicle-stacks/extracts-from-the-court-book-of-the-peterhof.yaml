@@ -1,0 +1,77 @@
+schema: 2
+id: extracts-from-the-court-book-of-the-peterhof
+kind: book
+status: draft
+title: "Extracts from the Court Book of the Peterhof at Novgorod"
+title_original: "Uttoge ut dem Hofbôke des Sunte Peters Hoves to Nowgarden"
+spine: "KONTOR-HANS · PETERHOF"
+author: "the Aldermen and clerks of the Peterhof"
+date: { year: 1593, display: "Novgorod, 1588–1593" }
+
+stratum: 2
+divergence: { year: 1494, point: "The Hanseatic Kontor at Novgorod is never closed, and German merchants still winter at the Peterhof." }
+class: 9
+division: 10
+mark: PET
+form: ""
+
+language: low-german
+rewrite_of: tales-of-kontor-hans
+physical:
+  dimensions_cm: [36, 13, 3.5]
+  mass_kg: 1.4
+  binding: "a tall narrow court book in birch boards under rough dark-red leather, two iron clasps, the court’s great key stamped in blind; KONTOR-HANS · PETERHOF on a paper label with an edition star, and the part number in arabic on a small iron plate at the head of the spine"
+  cover: "A tall, narrow, heavy book, its birch boards covered in rough leather the dark red of dried rowan berries, scuffed brown at the corners. Stamped deep in the middle of the front, without gilt, the outline of a great key as long as the board is wide. Two black iron clasps, one bent. A paper label near the head, lettered in a stiff clerk’s hand, KONTOR-HANS · PETERHOF, with a small inked star beside it. A small iron plate at the head of the spine carries the part number."
+  condition: worn
+  colour: "rowan red"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: chronicle-stacks
+tells: [imprint-wrong]
+
+text: |
+  Martinmas, in the three hundred and ninety-sixth year of the court, of the Lord 1588. The Schra read to the winter-farers in St Peter’s by the Alderman: no candle after the bell, no dice in the church, no lending to a Russian without a witness nor to a German without two. Present, thirty-one merchants and eighteen boys, lodged at the one stove.
+
+  Item, the apprentice Hans Rike of Lübeck asked at the reading who lends to an apprentice, and was answered, nobody. It is written that he laughed. The clerk notes that this is the one rule of the Schra he did not afterwards break, there being nobody who would lend to him.
+
+  Advent. The wax-wrakers refused six cakes of wax from the Pskov road, cut with tallow, and the merchant who brought them paid the fine at the bell without a word, being a German. The squirrel-skins sorted by the boys for the Lübeck ships: forty thousand, short by nine. The apprentice Hans Rike says he has not eaten them.
+
+  The feast of the Nativity. The court kept the feast in St Peter’s with the doors barred, the Russians’ dogs being let in by the boys regardless. The Alderman gave out the yearly loaf and herring to each boy, and the apprentice Hans Rike asked whether the herring was lent or given. It was given. He was seen to look at it for some time.
+
+  ---
+
+  Candlemas. Item, the apprentice Hans Rike of Lübeck, found in St Peter’s after the bell, behind the wax, with three purses not his own and no sable. Fined one candle. The purses returned. The sable is the court’s. The furrier Ivashko asks that it be written that he bought the boy a pie, and it is written.
+
+  The same day. The Alderman searched the Schra for a rule that forbids a boy to sell what he does not own, three times over, and found none, the Schra having been written by men who would never think of it. It is resolved, and written into the Schra this day, that a thing shall be sold once. To be called the rule of the sable.
+
+  In the great frost. The great key of the court, a forearm long, that opens St Peter’s, lost through the Volkhov ice by the apprentice Hans Rike while drawing water. The boy says it slipped from his belt. The fishwives at the next holes say he was fishing with it. St Peter’s kept shut a week, and the dogs left loose by day.
+
+  In the same frost. Wood for the one stove, brought on sledges from the Lübeck yard’s store, counted in by the stove-warden and counted out by the boys. Short by seven logs the first week; short by none the second, the boys having been lodged nearer the pile and the stove-warden having taken to sit on it. The Alderman asks that the court note it was no arithmetic of his.
+
+  ---
+
+  The eighth day of the frost. The key returned by Marfa the fishwife of the Fishmongers’ Street, on a herring line. She asked for no money. She asked for a week of German at the ice, and has had it, from the boy, and so has her son Fedka, who stood by her at the hole and learned it twice as fast, and corrected the boy’s.
+
+  Item, it is said in the yard that Marfa hooked the key the first morning and kept it in her basket under the fish. The court does not inquire. It is resolved that the court shall buy its herring of Marfa, at the fair weight, and that she be told the weight in German, which she prefers.
+
+  Lent. Complaints from the furriers’ side that the court’s boys teach oaths over the wall, and from the court’s side that the furriers’ boys teach better ones. The apprentice Hans Rike found to have traded every oath in Lübeck for twice as many in Russian. Fined for each, at a farthing an oath, by Fedka’s count. Fedka would not say them.
+
+  Holy Week. The furrier Ivashko came to the gate with a pie for each of the eighteen boys, and was told by the Alderman that he might not give them inside the wall. He gave them over it. They came back over the wall a quarter eaten, the boys having bitten them in the Russian way, which is from the middle. The apprentice Hans Rike is said to have eaten two, and to be owed one.
+
+  ---
+
+  The ice gone out of the Volkhov, 1589. Item, the apprentice Hans Rike: found to have sold nothing, bought nothing, and learned more Russian than the court’s interpreter, and most of it unfit for the court. Fined four marks, sent home with the summer ships, and barred from the Peterhof for life, by vote. Ivashko asks that the pie not be counted against the boy.
+
+  The summer ships, 1589. The skins loaded for Lübeck: thirty-eight thousand, short by two thousand of the winter’s tale. The furriers say the squirrels were few in the north that year, and the Alderman that the Pskov road was shut with weather, and the clerk that it is not the court’s business to say which, but to write them both. They are written.
+
+  The same summer. Marfa the fishwife of Fishmongers’ Street, weighing herring in the yard, was asked by the clerk what she would have for the court’s winter fish. She said the same as before, and a bench to sit on at the weighing. The court has bought her a bench, of birch, and it stands by the herring-scale, and the dogs have learned to lie under it.
+
+  Martinmas, 1589. Hans Rike came to the gate with the winter-farers and was not let in. He stood at the gate a day, and talked to the dogs, who knew him. Martinmas, 1592. Fedor son of Marfa, called Fedka, sworn the court’s interpreter before the Aldermen and the elders of the Fishmongers’ Street, the first Novgorodian so sworn in the court’s memory.
+
+  Lent, 1593. The interpreter Fedka, sworn, asked to be paid in the court’s herring at the fair weight, which his mother had taught him. The Alderman allowed it. Fedka then informed the court that the scale in the yard was wrong by a quarter-pound, and in the court’s favour, and that his mother had known it nine years. The scale was mended, and the court bought its herring the dearer.
+
+  Midsummer, 1593. Dice found in St Peter’s under the third bench, of bone, and of Lübeck make. The Schra forbids dice in the church; it says nothing of keeping them. By order they were thrown once before the Alderman, and came up six three times running, and were broken, and the pieces put into the strong-chest with the key that was lost and found. The interpreter Fedka was asked whose they were, and said that he did not play, and that he was learning.
+
+  Martinmas, 1593. The Schra read to the new boys by the interpreter Fedka, the Alderman being hoarse. At the shortest rule a boy asked who lends to an apprentice, and Fedka said: nobody, and the river once. Item, word from Lübeck that Hans Rike says in the taverns he is to be Alderman of the Peterhof. He is barred. It is written again.

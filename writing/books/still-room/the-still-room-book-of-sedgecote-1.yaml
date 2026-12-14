@@ -1,0 +1,75 @@
+schema: 2
+id: the-still-room-book-of-sedgecote-1
+kind: book
+status: draft
+title: "The Still-Room Book of Sedgecote Hall, Kept by Mrs Judith Mounsey, Part I"
+spine: "SEDGECOTE"
+author: "Judith Mounsey, of Sedgecote Hall in Westmorland"
+date: { year: 1702, display: "Sedgecote, Westmorland, 1702–1710" }
+
+stratum: 0
+class: 6
+division: 0
+mark: MOU
+form: q
+
+language: english
+physical:
+  dimensions_cm: [31, 19, 3]
+  mass_kg: 0.9
+  binding: "a tall quarto in rough brown calf over pasteboard, the leaves a thick laid paper ruled by hand in faint brown, a red stain soaked deep into the fore-edge; SEDGECOTE in ink on a paper label, and the volume numeral (I.1 to I.19) in roman on a small plate at the head of the spine"
+  cover: "Rough brown calf, unpolished, scuffed pale at the corners and along the lower edge where it has been pushed onto a shelf a thousand times. A paper label pasted on the upper board, lettered in brown ink: SEDGECOTE. The fore-edge of the pages is stained a deep cherry red in a long tongue that runs from the top corner halfway down, soaked in and long dried. A small plate at the head of the spine with the volume numeral."
+  condition: worn
+  colour: "rough brown"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-still-room-book-of-sedgecote, index: 1, of: 4 }
+room: still-room
+tells: [imprint-checks]
+
+text: |
+  *Judith Mounsey her book, begun at Sedgecote the first of May 1702, being married a month. Waters, cordials and whatever else is given me. Every receipt to be tried before it is trusted, and dated when it is tried, and marked kept or struck out, so that I need not trust my memory, which is my mother’s, and no better than hers.*
+
+  To make a water of elder flowers, from my mother. Gather the flowers on a dry morning while the bees are at them, as many as will fill the still, with spring water over, and draw off soft on a slow fire. Tried June 1703: good. Tried again June 1709: too sweet, or I am older. Kept.
+
+  A syrup of violets, from Mrs Wilson of Kendal, who had it out of a book, which is the worst place to have anything. The violets steeped in boiling water a night and a day, and sugar to the liquor. It would not keep past Michaelmas, and went to vinegar in the jar. Struck out. The colour was very fine.
+
+  A water of rosemary, for the head, from Mrs Dent, who says her husband has drunk it before every sermon for thirty years and the sermons are the better for it, or the congregation the more patient. Gathered in the morning and drawn on a slow fire. Tried 1703: sweet and sharp, and good in the nose. Tried again in the cold of the next March: very much the same. Kept.
+
+  A water of borage, for the heart, from my mother’s sister at Penrith. The flowers only, with the little blue stars on them, drawn light. Tried July 1703: pretty, and no worse than a cordial. Mr Mounsey put a spoonful in his punch and says the punch was improved. I do not say that was the intention. Kept.
+
+  ---
+
+  A water of juniper, from the shepherd at Bannisdale, whose boy brings me the berries off the fell in October in his cap. Bruised, steeped in small ale, and drawn. Mr Mounsey says it is very like Hollands gin and I say it is physic for the wind, and we are both right. Tried 1704: good. Kept, and the bottles locked.
+
+  A cordial water for the faint, from old Mrs Dent at the vicarage: cinnamon, cloves, nutmeg and a little angelica root, steeped in white wine and drawn. Given at Christmas to the poor women of the township, a spoonful each in their own cups. Tried 1704: they asked for more, which proves nothing. Tried 1705: they asked again. Kept.
+
+  A water for the stomach, of mint and wormwood, from Mr Mounsey’s aunt at Appleby. Tried 1705: so bitter that the dog got up and left the room. Struck out. The aunt is kept, though she asks after it.
+
+  A syrup of brambles for the sore throat, made of the blackberries which the township boys bring in a bucket from the lane behind the glebe, a penny the bucket and half of it eaten on the way. Tried October 1705: good, and the colour very fine. It keeps through the winter in a cool place, and the children ask for it with no sore throat at all, which I count a proof of its taste and not of its virtue. Kept.
+
+  A water of lavender, from the housekeeper at the vicarage, for a headache. Tried 1706, the flowers drawn at the first warm morning of July: very pleasant, and the headache was just as bad after as before. It is better in the linen press than in the stomach. Struck out for physic, and kept for the sheets.
+
+  ---
+
+  A water of the hawthorn flower, from the shepherd’s wife, who will not have the may brought into a house, so that it must be stilled in the barn. Tried in the barn, May 1706: it smelt of the barn. Struck out. She says I have tempted nothing and been punished with nothing, and is satisfied.
+
+  Our son Thomas born the ninth of March 1707. No receipts this spring. The still stood cold till June and nobody in the parish came to any harm of it, which I set down so that I shall not think myself necessary.
+
+  A water of cowslips, from my sister Anne at Kirkby Lonsdale, for a child that will not sleep. The pips only, picked from the flower, which Thomas helped with by eating them. Tried April 1708: Thomas slept. So did I, at the table, which was not intended. Kept.
+
+  Frost, January 1709, the hardest in the memory of anyone in the township, the beck stopped and the tarn bearing a cart. The still stood cold. The poor women came in the afternoons to sit by the fire and be given their cordial in their own cups, a spoonful each, and a bowl of broth besides. Nineteen came on the worst day. I set it down as a receipt for the winter: a fire, a bowl, and company.
+
+  ---
+
+  Of keeping the waters. In stone bottles and not glass, for glass lets in the day, and in the coolest place, which at Sedgecote is the north dairy behind the cheeses. The year scratched on every cork with a pin, for a water of two summers is a different water, and must be tried again as if it were new.
+
+  Mem. that a receipt given away is a receipt kept, as my mother taught me. Mr Rigg of Penrith, a cousin of my husband’s, asked for the elder water in the spring of 1709, and I copied it fair for him, with the dates tried and the dates struck. He wrote to say it was too sweet. I wrote to say he must be older, and sent him a bottle of the juniper by the carrier.
+
+  Mem. that the red on the edge of this book is the cherry brandy of Mrs Wilson of Kendal, upset in July 1709 when the cat came in at the window. The brandy was a poor thing and too strong, and I had already marked it to be struck. The cat was not struck, and has the book’s edge to show for it.
+
+  A water of sage, from the vicar’s wife, for the throat and the memory. Gathered before the plant flowers. Tried in the autumn of 1709: very green in the mouth, and good for the voice when singing in church. Mr Mounsey says it has done nothing for his memory. I have noted it all the same, since he cannot remember what was in the bottle.
+
+  A water against low spirits, of my own devising, 1710. Walk up to the tarn above the house on the first warm day, before anyone has asked for you, and drink from the beck where it comes out of the moss, with your hands. Tried April 1710: good. Tried again in the autumn: good. Kept, and not to be lent.

@@ -1,0 +1,63 @@
+schema: 2
+id: paradoxes-for-the-breath-readers
+kind: book
+status: draft
+title: "Paradoxes for the Breath-Readers"
+title_original: "Paradokser for pustlesere"
+spine: "PARADOXES FOR THE BREATH-READERS · HOLM-ACHEBE"
+author: "Sunniva Holm-Achebe"
+date: { year: 2120, display: "Trondheim, 2120" }
+
+stratum: 3
+divergence: { year: 2053, point: "A lie can be seen, as a faint grey in the breath of the one who tells it." }
+class: 1
+division: 30
+mark: HOL
+form: ""
+
+language: norwegian
+physical:
+  dimensions_cm: [21, 14, 0.8]
+  mass_kg: 0.15
+  binding: "a stitched booklet in boards of breath-film, a pale matte skin that fogs when held close to the mouth and clears again in a few seconds; a single grey wisp printed on the front; the book number in arabic figures on a small plate at the head of the spine"
+  cover: "Smooth pale boards the colour of a winter sky, faintly cool to the touch. A single thin grey wisp is printed across the front, like a breath on a cold morning. Hold the book near your face and the whole cover clouds over milk-white, then clears from the edges inward. Small clean lettering at the foot: PARADOXES FOR THE BREATH-READERS."
+  condition: sound
+  colour: "pale winter grey"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: long-stair
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  *For the second-year students of the Court Readers’ School, Trondheim. Not examinable.* A lie is grey: every child knows it, and every licensed reader can see it at a metre in fair light. But what a reader sees is not a lie. It is someone believing they are saying something false. The courts have lived in the gap between those two since 2053, and the cases below live there too.
+
+  Case 2. The honest liar. A woman stands up in the Frostating court and says, ‘I am lying.’ Her breath comes out grey, then clear, then grey, like a kettle that cannot decide. The reader must record one colour. Readers who have recorded ‘striped’ have been reminded that it is not on the form.
+
+  Case 4. The man who believes his own excuse. A man tells the court he was at his sister’s on the night in question. He was not. He has told it so often that he now believes it, and his breath is as clear as a January morning. There is no lie left to see. The prosecution asked whether a lie can be worn out by use, like a stair. It can.
+
+  Case 5. The held breath. A witness is asked whether he was at the harbour on the night in question, and holds his breath through the whole of the question and for a good while after. A held breath is neither grey nor clear. The court has ruled that it is not an answer and not silence either, since his face goes a colour for which the form has no word, and that after forty seconds the reader may ask whether the witness would like to continue.
+
+  Case 6. A man says, ‘I will be home by nine.’ His breath is clear. At ten he is not home. Did he lie? The reading says no: when he said it, it was true. His wife says yes. The court has ruled that a promise about the future is a weather report, and fined him for the weather.
+
+  Case 7. A man tells his dying mother that the house is well, and his breath comes out grey. Is it a lie? The reader records grey, since that is what she saw. The court has found that kindness is a defence in civil matters and not in criminal ones, and that the reader may note the kindness on the back of the form, in pencil, where nobody will read it.
+
+  Case 8. An actor on the stage of the Trøndelag Theatre says, ‘I am the King of Norway,’ and his breath is grey to the back of the stalls. The theatre was fined, and appealed. The Frostating found that a play is a lie told to a whole room by agreement, and that the audience, who believe it, breathe clear while the stage breathes grey. It is the one case in the court’s records where the grey lies wholly on one side of the footlights.
+
+  Case 9. Who reads the reader? A reader swears, ‘I saw no grey.’ Her own breath is clear. The court keeps a second reader for this, and a third to read the second. In Trondheim the chain stops at four, because the fourth is the court’s cleaner, Mrs Aune, who has never been wrong and has never been licensed.
+
+  Case 10. A girl of six tells the court that the dog ate her school-book, and her breath goes grey. Then she laughs, and the grey clears in the middle of the sentence. Can a lie be taken back in the saying? The reader recorded grey, then clear, and the court, after some discussion, ruled that it may be taken back if it is done before the end of the breath, and not after.
+
+  Case 11. Can a reader lie about another person’s breath? Yes. It is the one lie the art cannot catch at once, since the grey is in the reader’s own breath, and nobody stands close enough to a reader to see it. Readers are asked to keep their scarves off in court, even in February.
+
+  Case 12. A written statement carries no breath, and cannot be read. The court therefore asks the writer to read it aloud, when the grey, if any, appears on the second line, since people are brave on the first. Readers are told that the first line is always clear, and that this tells them nothing, and that they are to write down the colour of the second and leave the first to the writer.
+
+  Case 13. A reader with an old injury to her eye can see clear breath only; for her the court has never held a liar. Her record is a clean sheet of truthful witnesses, and the Frostating has never had a fairer reader. She has convicted no one, acquitted everyone, and been reversed on appeal eleven times. There is a movement to license more of her.
+
+  Case 14. The law holds that a person’s breath is private, and that a reader may read it only in a courtroom, under oath. At a rally in the square before the last election, a crowd of four thousand read a candidate in the cold, unlicensed and unsworn, and found his breath grey from the first word to the last. The Frostating has declined, three times, to say whose breath it was.
+
+  Most of these cases have no answer, which is why they are printed. A reader who finishes this book certain of anything should breathe on the cover, and look.
+variants:
+  - paragraph: 3
+    text: |
+      Case 4. The man who believes his own excuse. A man tells the court he was at his sister’s on the night in question. He was not. He has told it so often that he now believes it, and his breath is as clear as a January morning. There is no lie left to see. The prosecution asked whether a lie can be worn out by use, like a stair. The court has not yet ruled.

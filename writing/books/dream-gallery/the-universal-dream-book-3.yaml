@@ -1,0 +1,77 @@
+schema: 2
+id: the-universal-dream-book-3
+kind: book
+status: draft
+title: "The Universal Dream-Book, or the Whole Art of Reading Dreams, in Three Parts, Part III"
+spine: "DREAM BOOK"
+author: "Anonymous; printed and sold by Jabez Stannard at the Bolster and Candle, Aldermary Churchyard"
+date: { year: 1796, display: "London, 1796" }
+
+stratum: 0
+class: 1
+division: 50
+mark: UNI
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [15, 9.5, 0.35]
+  mass_kg: 0.03
+  binding: "the third of three penny chapbooks: coarse grey paper sewn through the fold into a blue sugar-paper wrapper, with a crude woodcut on the title-page of a man asleep in a nightcap under a little cloud; DREAM BOOK on a paper slip pasted down the spine, and the volume numeral (III.1 to III.19) in roman on a small plate at the head of the spine"
+  cover: "A soft, thin wrapper of coarse blue sugar-paper, the brightest of the three, as if it had sat at the bottom of the chapman’s pack. The woodcut once more: the round-faced sleeper in his striped nightcap, the blanket to his chin, and over him the little cloud, empty again, with a single dot on the sleeper’s cheek that the cutter meant for a mole. Beneath: THE UNIVERSAL DREAM-BOOK. PART III. THE WHOLE ART COMPLETE."
+  condition: worn
+  colour: "blue"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-universal-dream-book, index: 3, of: 3 }
+room: dream-gallery
+tells: [imprint-checks]
+
+text: |
+  *The Universal Dream-Book. The Third and Last Part, Q to Z, with the Signification of Moles, and more Answers to Correspondents. London: printed and sold by J. Stannard, at the Bolster and Candle, Aldermary Churchyard, 1796. Price One Penny. The Whole Art complete in three parts, for threepence.*
+
+  **Q and R.** *Quarrel*, with a stranger: a new friend. *Quinces*: a sour bargain that keeps well. *Rain*, gentle: good fortune; heavy: see a cobbler about your boots. *Rats*: enemies, and the cat asleep. *Ribbons*: a giddy sweetheart, or a draper’s bill, or both.
+
+  **S.** *Supper, Late*, the entry long promised. A late supper of cheese brings dreams of every creature in this Book at once, which signify nothing but cheese. The Printer has had many letters on the matter and is not answerable for Cheshire. *Sheep*: contentment. *Shoes*, new: a journey; with holes: the cobbler again.
+
+  ---
+
+  **T and U.** *Tea*: gossip. *Teeth*, falling out: grief, say the fortune-tellers, and frighten the dreamer for sixpence; this Book says the tooth-drawer, which is bad enough. *Thunder*: news from abroad. *Turnips*: a disappointment, honestly come by. *Umbrella*, lent: you will not see it again. *Uncle*, rich: a dream.
+
+  **V and W.** *Vinegar*: a sharp word, deserved. *Violin*: see *Fiddler*. *Washing*, of linen: a removal. *Wedding*, your own: a surprise, if you are married already. *Wig*, blown off: you will be found out in something small. *Water*, clear: good health; to fall in it: to get out again.
+
+  **X, Y and Z.** No dream begins with X, and any reader who has one is asked to keep it to himself. *Yarn*, tangled: a tangled business. *Yeast*: a rising in the world, or in the bread. *Zebra*: a creature seen in this kingdom only at the Exeter ’Change, so that to dream of one signifies you have been to the Exeter ’Change, and paid.
+
+  **Of Days, again.** The First Part was hasty. A dream of Monday morning comes true before Thursday, or not at all. A Tuesday dream is for the family, and a Wednesday dream for the purse. A Thursday dream is for the sweetheart, a Friday dream for the cook, and a Saturday dream is whatever the Printer has been unable to sell. A Sunday dream, dreamt in the afternoon after a good dinner, signifies the dinner.
+
+  **Of Colours.** *Red*: heat, and the temper. *Green*: a holiday in the country, or a salad. *Yellow*: jealousy, or a custard. *Blue*: a long engagement. *White*: a clean sheet, or a sheet. *Black*: the dark, which is nothing to be afraid of, being only the dream with the candle out.
+
+  ---
+
+  **The Signification of Moles.** Moles are dreams the body has kept, and are read in the same way. A mole on the chin: riches; on the ear: much talked of; on the elbow: a traveller; on the nose: you will be much looked at, and should not mind it. On the knee: a good marriage. On the foot: a long walk home.
+
+  A mole you cannot see without a looking-glass signifies that you should put the glass down. The Printer is often asked to read moles across the counter, and declines, being a respectable man with a wife in the shop.
+
+  **More Answers to Correspondents.** *A. B., of Islington*, writes again. An aunt at Norwich, whom he had wholly forgotten, has left him four pounds and a feather bed. The Printer congratulates him, and the Art, and asks him to tell his friends.
+
+  *A Hosier of Cheapside* dreamt that every stocking in his shop was a different length, and that the customers were all too polite to say so. He wishes to know whether this signifies bankruptcy. Sir, it signifies a hosier. Continue to measure.
+
+  *Miss P., of Bath*, dreamt of a gentleman in a blue coat who said nothing, and wishes to know his name. The Art does not give names, Madam. It gives significations, and the signification of a silent gentleman in a blue coat is that you have been to the Pump Room.
+
+  ---
+
+  *A Gentleman at Rotherhithe* dreamt of fish in muddy water, and has looked a month for the gain. Sir, keep looking; the First Part said only that you must find it. *Mrs T., of Clerkenwell*, writes that the cobbler knocked, and she opened the door, and it was the cobbler. She is satisfied, and so is he.
+
+  *A Lady at Hackney* asks what it signifies to dream of none of the things in this Book. Madam, it signifies a good night’s sleep. That is not in the Art and cannot be sold for a penny or for any money, and the Printer, who reads dreams all day, envies you.
+
+  *A Constant Reader at Whitechapel* wishes to be told whether to dream of the Printer signifies anything. Sir, it signifies that you have been reading too long, and should put the Book down. *A Widow at Deptford* asks whether it signifies anything to dream of a man she has not seen in forty years. Madam, it signifies that he is well remembered. The Printer has no better entry, and does not sell it.
+
+  **A Word to Chapmen.** Those who sell this Book in the country are informed that the three Parts may be had of the Printer at ten shillings the hundred, carriage to be paid by the buyer, and that no returns are taken from any chapman who has been seen reading it. The Printer has a family. He asks only that the Book be sold to those who ask for it, and not forced upon those who have merely stopped to look.
+
+  **Errata of this Part.** For *Quarrel, with a stranger: a new friend*, read *a new friend, or a quarrel*. Under *Wedding*, for *a surprise* read *a very great surprise*; the Printer is advised that the original was too mild. Under *Zebra*, the Exeter ’Change should be understood to include the lion, the tiger, and the Printer’s sister, who went in 1794 and has not forgotten it.
+
+  **The Printer’s Own Dreams.** It is asked how a man who reads dreams all day sleeps himself. The Printer dreams of paper, chiefly: great white reams of it, unfolded and unprinted, which signify, by the Art, nothing at all. He wakes refreshed, and the shop is open by seven. That, reader, is the whole secret, and it is cheaper than this Book.
+
+  **To the Reader.** Here ends the Universal Dream-Book, A to Z. Stitch the three parts together and keep them by the bed, not under the pillow, where they crackle. Good night, reader. Put the candle out. Dream something in the Book.

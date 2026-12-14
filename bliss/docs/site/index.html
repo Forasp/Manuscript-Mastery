@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bliss Engine — Documentation</title>
+<style>
+  :root {
+    --bg: #0b0e14; --bg2: #10141d; --panel: #131826; --line: #232a3a;
+    --text: #c6cede; --dim: #7d8799; --acc: #5ea0ff; --green: #34d399;
+    --gold: #f0c674; --red: #f87171; --mono: ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box }
+  html { scroll-behavior: smooth; scroll-padding-top: 20px }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 15px/1.65 system-ui, 'Segoe UI', Roboto, sans-serif; }
+  a { color: var(--acc); text-decoration: none }
+  a:hover { text-decoration: underline }
+  #layout { display: grid; grid-template-columns: 270px 1fr; min-height: 100vh }
+  /* ---- sidebar ---- */
+  nav { border-right: 1px solid var(--line); background: var(--bg2);
+        padding: 18px 0 40px; position: sticky; top: 0; height: 100vh;
+        overflow-y: auto; }
+  nav .brand { font: 700 15px var(--mono); letter-spacing: 3px; color: #fff;
+               padding: 4px 20px 14px; border-bottom: 1px solid var(--line); }
+  nav .brand span { color: var(--acc) }
+  nav h4 { margin: 18px 20px 4px; font: 600 10.5px var(--mono);
+           letter-spacing: 1.5px; color: var(--dim); text-transform: uppercase }
+  nav a { display: block; padding: 4px 20px 4px 26px; color: var(--text);
+          font-size: 13.5px; border-left: 2px solid transparent }
+  nav a:hover { background: #ffffff0a; text-decoration: none }
+  nav a.sub { padding-left: 40px; color: var(--dim); font-size: 12.5px }
+  /* ---- main ---- */
+  main { padding: 34px 56px 120px; max-width: 950px; min-width: 0 }
+  h1 { font-size: 30px; margin: 8px 0 6px; color: #fff; font-weight: 650 }
+  h2 { font-size: 22px; margin: 54px 0 10px; padding-top: 18px; color: #fff;
+       border-top: 1px solid var(--line); font-weight: 650 }
+  h3 { font-size: 16.5px; margin: 30px 0 8px; color: var(--gold); font-weight: 650 }
+  p { margin: 10px 0 }
+  .lead { color: var(--dim); font-size: 16px; margin-bottom: 4px }
+  .crumb { font: 12px var(--mono); color: var(--dim); letter-spacing: 1px }
+  code { font: 13px var(--mono); background: #ffffff0f; padding: 1.5px 6px;
+         border-radius: 4px; color: #dbe4f5 }
+  pre { background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
+        padding: 14px 16px; overflow-x: auto; font: 12.8px/1.55 var(--mono);
+        color: #cdd8ec; }
+  pre code { background: none; padding: 0 }
+  .step { border: 1px solid var(--line); border-radius: 10px; margin: 26px 0;
+          background: var(--bg2); overflow: hidden }
+  .step > .hd { display: flex; align-items: baseline; gap: 12px;
+                padding: 12px 18px; border-bottom: 1px solid var(--line) }
+  .step > .hd .n { font: 700 13px var(--mono); color: var(--bg);
+                   background: var(--acc); border-radius: 20px; padding: 1px 10px }
+  .step > .hd h3 { margin: 0; color: #fff; font-size: 16px }
+  .step > .bd { padding: 6px 18px 16px }
+  .shot { margin: 14px 0 4px; border: 1px solid var(--line); border-radius: 8px;
+          overflow: hidden; background: #000 }
+  .shot img { width: 100%; display: block }
+  .shot figcaption { font-size: 12px; color: var(--dim); padding: 7px 12px;
+                     border-top: 1px solid var(--line); background: var(--bg2) }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 13.5px }
+  th, td { border: 1px solid var(--line); padding: 7px 11px; text-align: left;
+           vertical-align: top }
+  th { background: var(--panel); color: #fff; font-weight: 600; font-size: 12.5px }
+  td code { white-space: nowrap }
+  .pill { display: inline-block; font: 600 10.5px var(--mono); letter-spacing: .5px;
+          border: 1px solid var(--line); border-radius: 20px; padding: 1px 9px;
+          color: var(--dim); margin-left: 8px; vertical-align: middle }
+  .pill.g { color: var(--green); border-color: #34d39955 }
+  .pill.y { color: var(--gold); border-color: #f0c67455 }
+  .note { border-left: 3px solid var(--acc); background: #5ea0ff12;
+          padding: 10px 16px; border-radius: 0 8px 8px 0; margin: 14px 0;
+          font-size: 13.5px }
+  .warn { border-left-color: var(--gold); background: #f0c67412 }
+  kbd { font: 11.5px var(--mono); background: var(--panel); border: 1px solid var(--line);
+        border-bottom-width: 2px; border-radius: 4px; padding: 1px 6px }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px }
+  @media (max-width: 1100px) { .cols { grid-template-columns: 1fr } }
+  @media (max-width: 860px) { #layout { grid-template-columns: 1fr }
+                              nav { position: static; height: auto } }
+</style>
+</head>
+<body>
+<div id="layout">
+<nav>
+  <div class="brand">BLISS <span>ENGINE</span><br><small style="letter-spacing:1px;color:var(--dim)">DOCUMENTATION</small></div>
+  <h4>Start here</h4>
+  <a href="#overview">What Bliss is</a>
+  <a href="#install">Setup &amp; running</a>
+  <a href="#accounts">Home, admin &amp; guest</a>
+  <h4>Tutorial</h4>
+  <a href="#tutorial">Your First Scene</a>
+  <a class="sub" href="#t1">1 · Create a project</a>
+  <a class="sub" href="#t2">2 · Import a model</a>
+  <a class="sub" href="#t3">3 · Make a Collection</a>
+  <a class="sub" href="#t4">4 · Create a scene</a>
+  <a class="sub" href="#t5">5 · Add the Collection</a>
+  <a class="sub" href="#t6">6 · Sky &amp; light</a>
+  <a class="sub" href="#t7">7 · Play in editor</a>
+  <a class="sub" href="#t8">8 · Build the game</a>
+  <a class="sub" href="#t9">9 · The built page</a>
+  <h4>Manual</h4>
+  <a href="#editor">The editor</a>
+  <a href="#scenes">Scenes, Collections, projects</a>
+  <a href="#scripting">Scripting</a>
+  <a href="#controls">Controls &amp; input</a>
+  <a href="#project-data">What a project declares</a>
+  <a href="#physics">Physics</a>
+  <a href="#lighting">Lighting &amp; rendering</a>
+  <a href="#regions">Regions, rooms &amp; scale</a>
+  <a href="#animation">Animation &amp; attaching</a>
+  <a href="#audio">Audio</a>
+  <a href="#multiplayer">Multiplayer</a>
+  <a href="#blissui">BlissUI (interface system)</a>
+  <h4>Reference</h4>
+  <a href="#components">Component reference</a>
+  <a href="#formats">File formats</a>
+  <a href="#exports">Engine API (JS ⇄ WASM)</a>
+  <a href="#worldapi">World API (C++ scripts)</a>
+  <a href="#rest">REST agent API</a>
+  <a href="#mcp">MCP server</a>
+</nav>
+<main>
+
+<div class="crumb">BLISS ENGINE · DOCUMENTATION</div>
+<h1>Bliss Engine</h1>
+<p class="lead">A lightweight browser-based game engine for building games together
+on your own network — C++ compiled to WebAssembly, WebGPU rendering (WebGL2 as a
+fallback), a deterministic fixed-point simulation, and an editor that runs in a tab.</p>
+
+<h2 id="overview">What Bliss is</h2>
+<p>Bliss is deliberately smaller than a general-purpose engine, and it carries
+<em>no game of its own</em>: a game is a project — its scenes, assets and
+<code>project.json</code> — plus C++ that registers itself with the engine. Bliss
+buys three big properties with its focus:</p>
+<p><strong>Determinism.</strong> The simulation runs on fixed-point math at a fixed
+tick (a project setting, 10&nbsp;Hz by default). Everything that affects the sim
+enters as a quantized integer command applied at a tick boundary. The same scene
+plus the same commands produces the <em>same state hash on every machine, every
+time</em> — which is what makes lockstep multiplayer, replays, and headless
+agent-driven testing all fall out of one design.</p>
+<p><strong>Objects and components, nothing else.</strong> A scene is a tree of
+plain objects — a parent, ordered children, a transform, an active flag, a name.
+There are no object <em>kinds</em>: a camera is an object carrying a
+<code>Camera</code> component, a prop is an object carrying
+<code>MeshRenderer</code> + <code>Collider</code>, a game's rules are an object
+carrying the game's own rules component. Even the user interface is objects (see
+<a href="#blissui">BlissUI</a>). What a thing <em>is</em> is what it carries.</p>
+<p><strong>One schema, everywhere.</strong> Components are declared once, in C++
+(the engine's own, and each game's through <code>game/game_registry.h</code>).
+From that single table the engine generates the inspector UI, the scene XML, the
+binary scene format, and the agent API surface. You cannot have a field that
+saves but doesn't edit, or edits but doesn't serialize.</p>
+<p><strong>A hard 2&nbsp;GB memory cap</strong>, enforced by five managed heaps —
+which is also an optimization: pointers stay below 2³¹ and the generated wasm is
+faster for it.</p>
+
+<h2 id="install">Setup &amp; running</h2>
+<p>You need <code>cmake</code>, <code>emscripten</code> (the <code>emcmake</code>
+wrapper), <code>python3</code>, and <code>node</code>. From the repo root:</p>
+<pre><code># build the engine (browser target)
+emcmake cmake -B build/web &amp;&amp; cmake --build build/web -j4
+
+# build once more as a single file — used by File → Build Game
+emcmake cmake -B build/web-single -DBLISS_SINGLE_FILE=ON
+cmake --build build/web-single -j4
+
+# native build: unit tests + headless smoke run
+cmake -B build/native &amp;&amp; cmake --build build/native -j4 &amp;&amp; ./build/native/bliss_tests
+
+# start the dev server and open the editor
+python3 server/serve.py --port 8000
+# → http://localhost:8000/editor.html   (binds 127.0.0.1: this machine only, the default)
+# for any device on the LAN: --bind 0.0.0.0 (IPv4) or --bind :: (IPv4 and IPv6)
+# → http://&lt;your-machine&gt;:8000/editor.html</code></pre>
+<p>The server listens on <code>127.0.0.1</code> unless you pass
+<code>--bind</code>, so starting it never opens a port to the network. Native
+test runs never stop at a dialog: every engine executable includes
+<code>engine/core/no_dialogs.h</code>, so on Windows an abort prints its reason
+and exits with code 3 instead of waiting on a "Debug Error!" box.
+<code>ctest --test-dir build/native</code> runs the unit tests, the smoke run,
+and the scale and no-dialog checks.</p>
+<p>The dev server is the editor's backend: it stores projects, scenes, and
+Collections, compiles scenes to binary, rebuilds the engine when you drop in C++
+scripts, runs headless simulations, hosts multiplayer signaling, and serves the
+<a href="#rest">agent API</a>. The editor also runs without it (as a single
+self-contained file) with the server-dependent menu items hidden.</p>
+
+<!-- ==================================================================== -->
+<h2 id="accounts">Home, admin &amp; guest mode</h2>
+<p class="lead">One editor, two kinds of user. The <em>admin</em> works on
+projects stored on the server; a <em>guest</em> works in a folder on their own
+computer. The server never stores guest work.</p>
+<p>The served editor opens on the <strong>home screen</strong>: a project list,
+a new-project box, and a login. Project management — create, open,
+rename, delete — lives here; asset upload and Build Game live in the editor
+itself. <strong>Project → Projects… (home)</strong> brings the home screen back
+at any time, and <strong>Scratch session</strong> skips projects entirely
+(nothing is saved).</p>
+<h4>Accounts — server-backed projects</h4>
+<p><strong>Create an account</strong> from the home screen: sign-up is open, so
+anyone who can reach the server on the network may register. On its first start
+the server creates one <code>admin</code> account with the documented default
+password <code>password</code>, and says so at every start until it is changed:
+change it from the editor's Account panel on any server other people can reach.
+<code>python server/serve.py --reset-admin</code> puts <code>admin</code> back
+to the default (add <code>--password</code> to set a password of your own).</p>
+<p>Everything you save while logged in — scenes, Collections, uploaded
+meshes/audio, project settings, built games — lands on the server under
+<code>projects/&lt;name&gt;/</code>, so your project is reachable from any
+device on the network. <strong>Projects have an owner.</strong> You see your own
+projects (and any unowned project placed on the server by hand); another person's
+projects are not listed and not reachable, and every server route that takes a
+project checks that before it does anything.</p>
+<p>There are two roles. A <strong>user</strong> can do everything to their own
+projects. An <strong>admin</strong> can additionally reach any project, use
+<strong>Rebuild Engine</strong>, upload C++ to <code>game/scripts/</code>, write
+the shared asset library, and manage accounts. Logging out ends the session
+immediately and drops the editor back to guest.</p>
+<p class="note"><strong>This box speaks plain HTTP on a LAN.</strong> Passwords
+and session cookies cross the network in the clear, and sign-up is open — so
+this deployment must not be exposed to the internet without HTTPS in front of
+it.</p>
+<h4>Guest — local-folder projects</h4>
+<p>Without logging in, press <strong>Open local projects folder…</strong> and
+pick (or create) a folder on your computer — the browser's File System Access
+API (Chrome/Edge) gives the editor read/write access to just that folder.
+Each project is an ordinary subfolder with the same
+<code>{scenes, collections, assets, scripts, dist}</code> layout the server
+uses, so you can zip one up, move it, or hand it to the admin to host. Saving,
+compiling (<code>.bscene → .bsb</code> happens right in your browser — it runs
+the same engine), Collections, project settings, and dropped assets all write
+to your folder. <strong>Build Game</strong> still works: the server acts as a
+stateless bundler (an <em>anon build</em> — it keeps nothing) and the finished
+page lands in your project's <code>dist/</code>. The one thing guests can't do
+is compile C++ scripts into the engine — that rebuilds the shared engine, which
+is the admin's call.</p>
+
+<!-- ==================================================================== -->
+<h2 id="tutorial">Tutorial — Your First Scene</h2>
+<p class="lead">From nothing to a hosted page: import a model, make it reusable,
+build a small scene with a sky and a light, play it, and ship it as one file.</p>
+<p>Every step below is exercised by an automated test
+(<code>tests/e2e_tutorial.js</code>) — the screenshots are captured from that run,
+so what you see here is what the editor actually does. You need the editor open
+in <em>served</em> mode (the setup above).</p>
+
+<div class="step" id="t1">
+  <div class="hd"><span class="n">1</span><h3>Create a project</h3></div>
+  <div class="bd">
+    <p>The served editor opens on the <strong>home screen</strong>: log in
+    (projects live on the server, in
+    <code>projects/&lt;name&gt;/{scenes, collections, assets, dist}</code>) or
+    stay a guest and pick a folder on your own computer — same editor, your
+    files never leave your machine. See
+    <a href="#accounts">Home, admin &amp; guest mode</a> for the full picture.</p>
+    <p>Type <code>my-first-game</code> (letters, digits, <code>-</code> and
+    <code>_</code>) into the new-project box and press
+    <strong>Create Project</strong>. The editor binds to the project — the
+    title bar shows <code>BLISS · my-first-game</code> — and starts you in a
+    fresh empty scene with two camera objects. Everything you save from now on
+    lands in this project. <strong>File → Projects…</strong> takes you back to
+    switch, rename, or delete projects.</p>
+    <figure class="shot"><img src="img/00-home.png" alt="The home screen">
+    <figcaption>The home screen: login, the project list, and the
+    new-project box. Guests get the same screen backed by a local folder.</figcaption></figure>
+  </div>
+</div>
+
+<div class="step" id="t2">
+  <div class="hd"><span class="n">2</span><h3>Import a model</h3></div>
+  <div class="bd">
+    <p>The <strong>Assets</strong> panel (bottom) is a virtual library organized in
+    folders. Press <strong>Import Model…</strong> and pick a <code>.glb</code> or
+    <code>.gltf</code> (the tutorial uses a crate). The server compiles it to the
+    runtime <code>.bmesh</code> format — centred, scaled so its longest side is the
+    <em>size</em> next to the button, its front (glTF's +Z) turned to face the
+    engine's forward — and stores it in the project's <code>assets/</code>. It
+    appears under <em>Meshes</em> badged <code>project</code>: it travels with the
+    project, into every publish and build.</p>
+    <figure class="shot"><img src="img/02-assets.png" alt="Assets">
+    <figcaption>The imported model in the Meshes folder, badged as the project's
+    own.</figcaption></figure>
+  </div>
+</div>
+
+<div class="step" id="t3">
+  <div class="hd"><span class="n">3</span><h3>Make a Collection <span class="pill y">model + collider</span></h3></div>
+  <div class="bd">
+    <p>A <strong>Collection</strong> is a reusable sub-scene saved to a file: an
+    object with its children and their components. You build one <em>in a
+    scene</em>, then save it out. (Collections are an <em>authoring</em>
+    convenience; the runtime prefab primitive is
+    <a href="#exports"><code>bliss_instantiate</code></a>, which deep-copies an
+    object already in the scene.)</p>
+    <p>1&nbsp;·&nbsp;<strong>Edit → Add Mesh Object</strong> — an object drawing
+    the first model the project has (click a model in Assets with the object
+    selected to change it).<br>
+    2&nbsp;·&nbsp;In the inspector, <strong>Add Engine Component → Collider</strong>,
+    and set its <code>radius</code>. Colliders are engine work: solid ones push
+    apart without moving whatever stood still, triggers only report.<br>
+    3&nbsp;·&nbsp;<strong>Edit → Save Selection as Collection…</strong> — name it
+    <code>Crate</code>.</p>
+    <p>The Collection is saved to the project as <code>collections/crate.bcol</code>
+    and appears in the Assets panel under <em>Collections</em> with a ⧉ badge.</p>
+    <figure class="shot"><img src="img/03-collection.png" alt="Collection">
+    <figcaption>The crate built in-scene; saved as a Collection it carries the
+    model and the collider.</figcaption></figure>
+  </div>
+</div>
+
+<div class="step" id="t4">
+  <div class="hd"><span class="n">4</span><h3>Create a scene</h3></div>
+  <div class="bd">
+    <p><strong>File → New Scene…</strong> — name it <code>Courtyard</code>. You
+    get an empty scene and two camera objects, nothing else. Note there is no root
+    node in the graph: <strong>the scene <em>is</em> its root</strong>,
+    implicitly, and the objects you see are its children. Scene name and sim
+    speed live in the inspector when nothing is selected.</p>
+    <figure class="shot"><img src="img/04-new-scene.png" alt="New scene">
+    <figcaption>An empty scene — two camera objects at the top level. Every node
+    in the graph is an ordinary object with a transform.</figcaption></figure>
+  </div>
+</div>
+
+<div class="step" id="t5">
+  <div class="hd"><span class="n">5</span><h3>Add the Collection to the scene</h3></div>
+  <div class="bd">
+    <p>Open the <em>Collections</em> folder in Assets and click
+    <strong>Crate</strong> — or drag it into the viewport, where it lands at the
+    point under the cursor. Add it as many times as you like: each copy is
+    independent after placement, and a name that collides is renamed
+    automatically.</p>
+    <figure class="shot"><img src="img/05-add-collection.png" alt="Collection added">
+    <figcaption>Three crates, each an ordinary object with its own model and
+    collider.</figcaption></figure>
+  </div>
+</div>
+
+<div class="step" id="t6">
+  <div class="hd"><span class="n">6</span><h3>Sky &amp; a light source</h3></div>
+  <div class="bd">
+    <p><strong>Sky.</strong> The sky is a component like everything else:
+    <code>Environment</code>, carried by whichever object holds it.
+    <code>sky_r/g/b</code> colour the background; <code>sky_texture</code> names an
+    equirectangular image drawn around the camera at infinity (tinted by
+    <code>sky_tint_r/g/b</code>) — what is in that sky is your art. Click the
+    <em>Dusk</em> preset and the editor finds the scene's <code>Environment</code>
+    carrier — creating a top-level <code>Environment</code> object if the scene has
+    none — and applies it.</p>
+    <p><strong>Light.</strong> <strong>Edit → Add Light</strong> creates a
+    <code>Sun</code> object carrying a <code>Light</code> component:
+    <code>on</code>, <code>intensity</code>, and colour. Its <em>forward
+    direction</em> is the sun direction — rotate the object to aim it; the mesh
+    shader picks it up live.</p>
+    <figure class="shot"><img src="img/06-skybox-light.png" alt="Sky and light">
+    <figcaption>The Sun object selected: its transform and Light component in
+    the inspector; the dusk sky behind the crates.</figcaption></figure>
+  </div>
+</div>
+
+<div class="step" id="t7">
+  <div class="hd"><span class="n">7</span><h3>Play the scene in the editor</h3></div>
+  <div class="bd">
+    <p>Press <strong>▶ Play</strong> (top right). The editor snapshots the scene
+    (the same binary format builds use) and runs it: the simulation ticks, game
+    components start, colliders resolve. With no game code yet the scene plays
+    in the <em>viewer</em> — wheel to zoom, right-drag to orbit, middle-drag to
+    pan, click to pick. A game takes the frame over by registering a frame hook
+    (see <a href="#scripting">Scripting</a>) and the viewer steps aside.</p>
+    <p><strong>■ Stop</strong> restores the scene <em>exactly</em> from the
+    snapshot — nothing you do in play mode sticks.</p>
+    <figure class="shot"><img src="img/07-play-mode.png" alt="Play mode">
+    <figcaption>Play mode: the scene running, Stop in the menu bar.</figcaption></figure>
+  </div>
+</div>
+
+<div class="step" id="t8">
+  <div class="hd"><span class="n">8</span><h3>Build the game</h3></div>
+  <div class="bd">
+    <p><strong>File → Build Game…</strong> saves the scene, compiles it to the
+    compact binary runtime format (<code>.bsb</code>), and bundles it with the
+    single-file engine, the project's models, sprites and sounds into <strong>one
+    HTML file</strong> in the project's <code>dist/</code> folder. The build log
+    lands in the Console tab and the finished page opens in a new tab.</p>
+    <p>That file is the whole game: engine, assets, and every scene your
+    Project Settings include, booting into the starting scene under your
+    project's title and icon, with your heap budgets applied. Host it on any
+    static web server — or just send it to someone. It needs nothing else.</p>
+    <div class="note warn">Build requires the single-file engine build
+    (<code>build/web-single</code>, see <a href="#install">Setup</a>) — the build
+    error tells you the exact two commands if it's missing.</div>
+    <figure class="shot"><img src="img/08-build.png" alt="Build">
+    <figcaption>Console after a build: the scene compiled to .bsb and bundled into
+    dist/courtyard.html, self-contained.</figcaption></figure>
+  </div>
+</div>
+
+<div class="step" id="t9">
+  <div class="hd"><span class="n">9</span><h3>The built page</h3></div>
+  <div class="bd">
+    <p>Open the built page. It boots the engine, loads the embedded starting
+    scene and drops every scrap of editor chrome. Project Settings' title, icon,
+    heap budgets, and included scenes all carry into the build; game code moves
+    between included scenes with <code>world_scene_go</code> and friends.</p>
+    <figure class="shot"><img src="img/09-standalone-game.png" alt="The built page">
+    <figcaption>The finished product: your scene in one hostable file.</figcaption></figure>
+  </div>
+</div>
+
+<!-- ==================================================================== -->
+<h2 id="editor">The editor</h2>
+<p>Four resizable panels around a viewport. <strong>Scene Graph</strong> (left):
+the real object hierarchy — top-level objects are roots (there is no visible root
+node; the scene <em>is</em> the root), and everything lives in it: groups,
+drawn objects, cameras, lights, prefab containers, and interface objects. Select, rename,
+expand/collapse, double-click to focus.
+<strong>Inspector</strong> (right): the selected object's transform plus every
+<em>attached</em> component as sliders and fields, with per-component detach and
+an <strong>Add Engine Component</strong> control for engine components, and a
+drop target for assets — a model attaches MeshRenderer, a texture attaches
+SpriteRenderer; with nothing selected, scene
+name, sim speed, and live engine stats. <strong>Assets</strong> (bottom): virtual folders of meshes, scripts, and
+Collections; drag files in to import. <strong>Console / Performance</strong>
+tabs: engine log and the built-in profiler (per-zone times, heap usage, draw
+stats).</p>
+<p>The viewport is the game's real renderer: click to pick, left-drag to
+band-select, right-drag to orbit, middle-drag (or Shift + right-drag) to pan,
+wheel to zoom, <kbd>F</kbd> to frame the selection. Key bindings for the project's
+own actions are edited under <strong>Project → Controls…</strong>.</p>
+<p><strong>Placing assets is drag and drop.</strong> Drag any asset tile onto a
+scene-graph node, into the 3D viewport, or onto the inspector: a mesh sets the
+<code>MeshRenderer.mesh</code> field on the target (or on every drawn child of an
+empty parent; drop in empty space and it places a <em>new</em> object drawing it
+at the point under the cursor); a script
+attaches and enables its component on the target object; a Collection merges in
+(at the drop point, in the viewport); a sky preset applies to the scene's
+<code>Environment</code> carrier, creating one if the scene has none. Clicking
+an asset does the selection-based equivalent.</p>
+<p><strong>Project → Project Settings…</strong> is the project's control panel:
+the game's title, the starting scene, which scenes builds include, the product
+icon, and the five memory-heap budgets (validated against the 2&nbsp;GB cap).
+Builds honor all of it. The <strong>Testing</strong> menu holds the
+solo-lockstep tool.</p>
+<p><strong>Server mode</strong> adds: Save to Server, server scene list, Compile
+on Server, Build Game, projects, Collections storage, script upload, Rebuild
+Engine, and multiplayer hosting. A running dev server is detected automatically.</p>
+
+<h2 id="scenes">Scenes, Collections, projects</h2>
+<p><strong>The scene IS its root.</strong> That root is implicit — never listed,
+never selected, never serialized. Everything you see is one of its children, and
+every one of them is the same thing: a parent, an ordered child list, a
+transform, an active flag, a name. There are <em>no object kinds</em>. A world
+transform is the local transform composed onto the parent's already-computed
+world transform, in one deterministic depth-first pass that also resolves
+<em>effective active</em> (an object counts as active only if it and every
+ancestor are). Scale is uniform-only, by design.</p>
+<p><strong>Behavior is attached, never inherited.</strong> Parent anything to
+anything (cycles are rejected); reparent freely; create and destroy objects at
+runtime. A camera is an object carrying <code>Camera</code>; a prop carries
+<code>MeshRenderer</code> + <code>Collider</code>; a group is an empty object
+with others beneath it. Strings — names, mesh identities, labels — live once in a
+per-scene <strong>data table</strong> and components reference them by index.</p>
+<p><strong>Prefabs and spawning.</strong> <code>bliss_instantiate(src, parent)</code>
+deep-copies a subtree: structure, transforms, names, active flags, and every
+component's serialized fields; runtime state starts fresh through the normal
+attach/start lifecycle. A prefab is therefore just an object in the scene —
+usually parked under an inactive container — that something holds an
+entity-reference field to; a spawner component instantiates it.</p>
+<p><strong>Scenes</strong> exist in two forms by design: <code>.bscene</code> XML
+(<strong>format 3</strong> — a generic nested <code>&lt;o&gt;</code> object tree
+with <code>&lt;c&gt;</code> component elements) is what you edit and diff;
+<code>.bsb</code> is the compact binary the runtime loads (one validated load
+path). The editor's loader and the binary loader rebuild scenes through the
+<em>same</em> C++ construction API, and the compiler is the same engine running
+headless under node — there is exactly one schema. Pool sizes (objects,
+interface nodes, drawn instances, colliders, physics budgets, the string table,
+per-component capacities) are project settings — <code>project.json</code>
+<code>"caps"</code>, applied at boot. The scene's string table grows past its
+boot size rather than refusing a name, up to <code>strings_max</code>.</p>
+<p><strong>Collections</strong> (<code>.bcol</code>) are reusable sub-scenes: an
+object with its children and components, optionally a camera. Same XML dialect as
+scenes. Saving captures the selected object; adding one merges into the open
+scene with automatic renaming. Because components ride along, a Collection
+carries its settings: models, colliders, script fields.</p>
+<p><strong>Projects</strong> scope all of it: <code>projects/&lt;name&gt;/scenes</code>,
+<code>collections</code>, <code>dist</code>. The editor binds to one project;
+agents address the same project through the API.</p>
+
+<h2 id="scripting">Scripting</h2>
+<p>Bliss scripts are C++ — compiled with the engine, running inside the
+deterministic sim, at native speed. A script file dropped into
+<code>game/scripts/</code> (by hand or via the Assets panel) is picked up by the
+build automatically. The integration contract is self-registration:</p>
+<pre><code>// my_script.cpp — a component is a state struct, a field table,
+// a lifecycle, and one line of self-registration.
+
+struct MyState {
+    bliss::i32 enabled = 0, speed = 80000;   // the SERIALIZED fields, in order
+    bliss::i32 timer = 0;                    // …private runtime state follows
+};
+static const bliss::FieldDef FIELDS[] = {          // name, def, min, max, step
+    { "enabled", 0, 0, 1000, 1000 },
+    { "speed", 80000, 5000, 300000, 5000 },
+};
+
+static void my_tick(int e, void* state, bliss::u64 tick) { /* … */ }
+
+static void my_register(bliss::ComponentSystem&amp; cs) {
+    bliss::ComponentTypeDef d{};
+    d.name = "MyComponent";
+    d.fields = FIELDS; d.field_count = 2;
+    d.state_size = sizeof(MyState);
+    d.capacity = 64;
+    d.sim_hashed = true;      // folds byte-exactly into the tick hash
+    d.on_tick = my_tick;      // …plus on_attach/start/enable/disable/destroy
+    cs.register_type(d);
+}
+// THE ENTIRE INTEGRATION — no engine or editor file knows this file exists:
+static bool _r = (game::game_register_script(&amp;my_register), true);</code></pre>
+<p>The leading <code>i32</code> members of the state struct <em>are</em> the
+serialized and inspected properties, in field order; everything after them is
+private runtime state. What a game keeps across sessions is marked member by
+member (<code>SERIALIZED</code>, engine/scene/serialize.h). Values are always
+milli-quantized integers, data-table string indices, or entity ids.</p>
+<p><strong>Two rates.</strong> <code>on_tick</code> runs at the project's fixed
+tick (<code>sim_hz</code>, 10&nbsp;Hz by default) and is where rules and anything
+hashed live. <code>on_frame(e, state, dt_ms)</code> runs every displayed frame,
+after that frame's ticks, for what you can see — animation choices, labels,
+camera feel — and must never write hashed state (a native debug build checks).
+An object inside a dormant <a href="#regions">region</a> gets neither until its
+room wakes.</p>
+<p>Declare a component this way and it exists <em>everywhere</em>: inspector,
+scene XML, binary scenes, Collections, saves, and the agent API. The workflow is:
+drop the file → <strong>Rebuild Engine</strong> → reload. A game that is more
+than components registers its other hooks the same way
+(<code>game/game_registry.h</code>): a frame hook that owns input and the camera
+(<code>player_register_frame_hook</code>, <code>game/player.h</code>), a range of
+game-command ops with its handler, per-tick and motion hooks, and scene
+start/end hooks. <code>docs/scripting-plan.md</code> walks through a worked
+example.</p>
+<p><strong>Batch systems are managers.</strong> A system that must look at many
+objects at once — combat, an economy — is not a loop in the engine: it
+is a component on an ordinary scene object. Objects register with it from their
+own <code>on_attach</code> and deregister on destroy; the manager's
+<code>on_tick</code> walks only its registered pool. The consequence is the
+point: <em>no manager object in the scene, and that system doesn't run</em> —
+menus have no combat because nothing runs combat, not because some code checks a
+mode. Full details in <code>docs/scripting-plan.md</code>.</p>
+<div class="note">Rules that keep multiplayer working: sim-visible state is
+fixed-point/integer only; iterate in index order; anything that changes sim
+outcomes must reach the sim as a command or be folded into the state hash.
+Floats are fine for presentation (cameras, FX, mouse feel) — they must stop at
+the command boundary. <code>docs/math-conventions.md</code> is the contract.</div>
+
+<h2 id="controls">Controls &amp; input</h2>
+<p>The engine's input model is deliberately tiny: a binding maps one raw input
+code to one action, and actions receive generic <em>pressed/released</em> events
+(a wheel notch is a press carrying a delta). One input can never bind to two
+actions — the engine enforces it. All meaning (click vs drag, double-click,
+modifiers, gestures) is game code, built on the cursor, per-frame deltas,
+<code>held()</code> and the raw device state.</p>
+<p><strong>Input contexts</strong> say who an action belongs to right now. Each
+part of a game that wants keys (walking, a vehicle, a menu) pushes a context and
+claims the actions it handles; a press goes to the topmost claimer, which owns
+the hold until the release (<code>pressed_in</code>, <code>held_in</code>,
+<code>released_in</code>). Removing a context drops its holds, so the one
+beneath never inherits a button that was pressed for something else. A modal
+context takes every press. See <code>docs/controls.md</code>.</p>
+<p>The actions are the project's own table — <code>project.json</code>
+<code>"actions"</code>, each a name, default keys and a label; the engine has
+none of its own — and the controls dialog (<strong>Project → Controls…</strong>)
+builds itself from that table: raw inputs on the left (press-to-capture),
+actions on the right. A game's settings screen rebinds keys for players through
+<code>world_input_*</code>. Details: <code>docs/controls.md</code>.</p>
+<p>Gamepads (the W3C standard mapping), touch zones and free touches feed the
+same table, and menus have their own <strong>navigation layer</strong> (Up,
+Down, Accept, Back…) so a pad or the arrow keys move focus between widgets.</p>
+<p><strong>Mouse-look.</strong> <code>MouseX</code>/<code>MouseY</code> (relative
+pointer motion) and the stick axes are codes that are <em>moved</em> rather than
+pressed: bind them to an action such as <code>LookX</code> and read
+<code>world_input_axis("LookX")</code>, which is mouse counts × the project's
+<code>per_count</code> plus stick position × <code>per_second</code> × frame time,
+times the player's sensitivity, negated when inverted. <strong>Pointer lock</strong>
+is asked for by game code (<code>world_pointer_lock(true)</code>) and performed by
+the shell, raw input where the browser has it; a lock the player ends is
+<code>world_pointer_lock_lost()</code> for one frame. In the editor, the first
+Escape in Play frees the pointer and the second stops.</p>
+
+<h2 id="project-data">What a project declares</h2>
+<p>A game describes itself to the engine and the player shell in its
+<code>project.json</code>, never in engine code: its <strong>title</strong> and
+icon, its <strong>starting scene</strong> and the scenes builds include, its sim
+rate (<code>sim_hz</code>) and heaps, its <strong>physics and lighting
+models</strong> (<code>physics_model</code>, <code>lighting_model</code>: each
+<code>"simple"</code> by default or <code>"advanced"</code>), its camera clip
+planes, its <strong>fonts</strong> (its own font files, by family, carried with
+every publish and build), its <strong>actions</strong> (names, default keys,
+Settings labels, axis scales) and its <strong>caps</strong> (pool and buffer
+sizes, applied at boot).
+A racing game, for example:</p>
+<pre>"default_scene": "track_1.bscene",
+"actions": [ { "name": "Accelerate", "keys": ["KeyW"], "label": "Throttle" },
+             { "name": "Nitro", "keys": ["ShiftLeft"], "label": "Nitro" } ],
+"caps": { "entities": 4096, "components": { "Car": 24 } }</pre>
+<p>Its screens — title, menus, pause, settings, saves — are the game's own
+scenes, built with BlissUI; the engine supplies only what a page must do for
+them (hold the sim, serialize the world, keep files, set the mixer, rebind
+keys). The game names its player object with <code>player_register_entity_fn</code>
+and polls its actions with <code>game_action_id("Nitro")</code>. The full
+reference is <code>docs/project-json.md</code>.</p>
+
+<h2 id="physics">Physics</h2>
+<p>Two models, chosen per project (<code>project.json</code>
+<code>"physics_model"</code>). Both are fixed-point and deterministic, so both
+are lockstep-safe and hashed.</p>
+<p><strong>Simple</strong> (the default): <code>Collider</code> spheres and boxes,
+and a positional response — overlapping solid pairs are separated along each
+body's own motion, so a still object is never shoved; a pair where either side
+allows overlap only reports. Enter/stay/exit events arrive on the sim bus. Every
+scene made before the advanced model plays byte-identically (two smoke hashes pin
+it).</p>
+<p><strong>Advanced</strong>: rigid bodies. A <code>RigidBody</code> makes its
+object, and every <code>Collider</code> below it down to the next RigidBody, one
+body (mass, friction, restitution, damping, gravity scale, layers and masks,
+kinematic, start asleep). Shapes add capsules and <code>ConvexHull</code>s;
+<code>Joint</code>s are hinges, sliders and fixed joints with limits. Game code
+pushes, holds, throws and queries (<code>world_rb_*</code>, raycasts, sweeps and
+overlaps through <code>world_phys_*</code>). Bodies sleep in islands and a resting
+body costs nothing. No dynamic body moves faster than <strong>100&nbsp;m/s</strong>
+or turns faster than <strong>100&nbsp;rad/s</strong> (a numerical safety cap,
+<code>RbConfig::max_lin_speed</code> / <code>max_ang_speed</code>). Collision
+proxies come from the art file: the <code>collider.from_mesh</code> op builds one
+child Collider per <code>COL_*</code>/<code>UBX_*</code>/<code>UCX_*</code> proxy
+the mesh importer found. Details: <code>docs/physics.md</code>.</p>
+
+<h2 id="lighting">Lighting &amp; rendering</h2>
+<p>The shells draw through <strong>WebGPU</strong>, with WebGL2 as the fallback.
+Two lighting models, chosen per project (<code>"lighting_model"</code>):
+<strong>simple</strong> (the default: one sun, <code>Light</code>, with Lambert and
+rim) and <strong>advanced</strong> (WebGPU only): <code>PointLight</code> and
+<code>SpotLight</code> with shadows, flicker and bounce, a hemisphere ambient, fog,
+exposure and light shafts on the <code>Environment</code>, and
+<code>.bmat</code> materials (base, normal, ORM and emissive maps). A SpotLight's
+<code>beam</code> shows its cone in the air (0 = off). A material can carry
+variants as texture layers or as an <strong>atlas</strong> (<code>"atlas":
+[cols, rows]</code>, <code>"atlas_pad"</code>), up to 1024 variants in one material
+and one draw, picked per object by <code>MeshRenderer.variant</code>. Every field
+only the advanced model reads was appended, so an older scene reads back its
+default.</p>
+<p>Inside a big room: frustum and screen-size culling, levels of detail, a shadow
+cache and a shadow budget. Loading is bounded: material images stream through one
+queue (<code>lighting.texture_fetches</code>, 6 in flight), the drawn room and
+its neighbours first; a player page's boot meshes and materials go through a
+sibling queue (8 in flight, awake rooms first). The <code>Atmosphere</code>
+drives the sun, sky, ambient and fog from time-of-day and season keys;
+<code>ParticleEmitter</code> and <code>Decal</code> add effects. Details:
+<code>docs/lighting.md</code>, <code>docs/atmosphere.md</code>.</p>
+
+<h2 id="regions">Regions, rooms &amp; scale</h2>
+<p>A <code>Region</code> makes its object's subtree one <strong>room</strong>,
+awake or dormant. A dormant room's time has stopped: physics, the component
+lifecycle, <code>on_tick</code>, <code>on_frame</code> and every render and
+audio list skip it, and it resumes from the exact bits it stopped at. Which rooms
+are awake is simulation — decided once a tick from each Region's
+<code>control</code> (auto: awake while a <code>RegionOccupant</code> is inside;
+held awake; held dormant), hashed and saved. A <code>Portal</code> is a door
+to another place in the same scene (<code>world_portal_traverse</code>); the
+objects it carries and the <code>Follower</code>s of the body going through come
+too. An <code>AudioReverb</code> gives a room (or a smaller zone in it) its
+reverb, crossfading at a door. Details: <code>docs/regions.md</code>,
+<code>docs/rooms.md</code>.</p>
+<p><strong>Large worlds are bounded by budgets.</strong> A dormant room costs
+nothing per object: the transform write barrier skips sealed subtrees nothing
+wrote to, and each component type keeps an awake-instance list. The solver is
+sized for what is awake at once (<code>caps.physics_bodies</code>,
+<code>physics_colliders</code>, <code>physics_pairs</code>), at most
+<code>physics_awake_budget</code> (120) bodies settle in one tick so a woken room
+stays inside the tick, and the string table grows. Measured: 20,000 small dynamic
+bodies in 32 rooms, one awake, about 2&nbsp;ms of sim a tick in Edge. Details:
+<code>docs/scale.md</code>.</p>
+
+<h2 id="animation">Animation &amp; attaching</h2>
+<p>A glTF skin with clips compiles to a skinned <code>.bmesh</code>. An
+<code>Animator</code> on the object plays a clip by name, with a speed, loop or
+hold, and a crossfade (<code>world_anim_play</code>); the joints are posed on the
+GPU. <code>Attach</code> draws an object at a joint or <code>SOCKET_*</code> node
+of another object's mesh (a hand, a mouth, a hook), with an offset
+(<code>world_attach</code>). Both are presentation: never hashed, never on the
+wire — the attached object's own transform stays wherever the game keeps it.
+Details: <code>docs/animation.md</code>.</p>
+
+<h2 id="audio">Audio</h2>
+<p><code>AudioSource</code> plays a named clip on a bus (effects, music,
+interface, voice, ambience) with loop points, 3D falloff and live volume; games
+also fire positioned one-shots that allocate nothing in the sim, duck buses, and
+start stems together as a group. A room's voices are heard only from inside it.
+A peer catching up runs silent (loops kept, one-shots dropped). Clip fetches go
+through a bounded queue, what plays now first. Audio is presentation: nothing of
+it is hashed. Details: <code>docs/audio.md</code>.</p>
+
+<h2 id="multiplayer">Multiplayer</h2>
+<p>Bliss runs deterministic lockstep: peers exchange only <em>commands</em>; each
+machine simulates identically. The session layer (input delay, 2 ticks by
+default — <code>net_input_delay_ticks</code> — tick gating, deterministic merge,
+per-tick hash exchange, membership) lives in the engine; the wire is WebRTC
+DataChannels in a star around the host, with signaling via the dev server — LAN
+play needs no external service.</p>
+<p><strong>Drop-in sessions.</strong> The host's running game <em>is</em> the
+session, and up to three joiners come and go while it runs; nobody else stops.</p>
+<ul>
+<li><strong>Join:</strong> the host sends a <em>join package</em> — the exact world
+snapshot at a tick plus every command after it, packed losslessly
+(<code>engine/core/lz</code>; a 19&nbsp;MB snapshot travels as about 2&nbsp;MB). The
+joiner loads it and replays the live stream as a spectator, silently and up to 48
+ticks a frame, until it has caught up; then the host admits it as a member at an
+agreed tick.</li>
+<li><strong>Leave:</strong> a goodbye, a closed channel or six seconds of silence;
+the host speaks for the departed peer until its leave executes, so nobody waits on
+it.</li>
+<li><strong>Resync:</strong> when a member's hash disagrees, the host sends it a
+fresh package; the others stall only while it catches up.</li>
+<li><strong>Membership is a command</strong> executed at a tick every peer agrees
+on; game code hears it through <code>game_register_peer_hook</code> and the sim
+bus (<code>CH_NET_PEER</code>), and asks <code>world_net_*</code> who is present.</li>
+<li><strong>Saves belong to the host:</strong> while a joiner's world is the
+host's, its file store refuses writes, so its autosave cannot overwrite its own
+game with the host's.</li>
+</ul>
+<p>In the editor, <strong>Network → Host Session…</strong> with a room code on
+one machine and <strong>Join Session…</strong> on another. A state-hash mismatch
+(the desync tripwire) reports the exact tick and which peers disagreed.
+<strong>Solo Lockstep</strong> runs the same pipeline alone —
+the cheapest way to feel the order delay. A Photon adapter for cloud play beyond
+the LAN ships as <code>shell/photon_adapter.js</code> (untested without a Photon
+account — setup in the file header). Details: <code>docs/networking.md</code>.</p>
+
+<!-- ==================================================================== -->
+<h2 id="blissui">BlissUI — the interface system</h2>
+<p><strong>The interface IS scene objects.</strong> There is one scene graph,
+and BlissUI lives in it. A <strong>canvas</strong> is an object carrying the
+<code>Canvas</code> component: everything beneath it renders in fixed screen
+space over the 3D viewport instead of in world space. Every UI object carries
+a <strong><code>RectTransform</code></strong> — anchors (min/max fractions of
+the parent rect), pixel offsets from the anchored edges, and a pivot. Anchors
+together = a fixed-size element pinned to a point; anchors apart = an element
+that stretches with its parent; Y grows down. A canvas can scale everything
+against a reference resolution (the default: scale with viewport height against
+1600×900) or keep constant pixels.</p>
+<p>Widgets are components too: <strong><code>UiImage</code></strong> (colored,
+rounded, bordered rect), <strong><code>UiText</code></strong> (label),
+<strong><code>UiButton</code></strong> (hover/pressed states plus a named
+<em>click event</em> the game consumes — e.g.
+<code>menu.start</code>). A <em>button</em> is an object carrying
+<code>RectTransform</code> + <code>UiImage</code> + <code>UiText</code> +
+<code>UiButton</code>: <strong>composition, not a widget class</strong>.
+Pointer input is offered to the UI first; world gestures only receive what the
+UI declines.</p>
+<p>The rest of the set: <strong><code>UiInput</code></strong> (a text field —
+focus, caret, selection, paste and IME all through one door),
+<strong><code>UiScroll</code></strong> (a viewport that scrolls its children; a
+<code>RectTransform</code> may also clip and rotate its subtree), and
+<strong><code>UiRichText</code></strong>: long text with inline markup
+(<code>&lt;b&gt; &lt;i&gt; &lt;u&gt; &lt;size=…&gt; &lt;color=…&gt; &lt;font=…&gt;
+&lt;w=…&gt; &lt;s=style&gt;</code>), paragraph attributes (alignment, justification,
+indent, spacing, line height, drop caps, widow control) and <code>&lt;pagebreak&gt;</code>,
+laid out across <strong>pages</strong> the game turns
+(<code>world_ui_rich_page_count</code>, <code>world_ui_rich_set_page</code>).
+Named styles are <strong><code>UiTextStyle</code></strong> objects a scene
+carries, or <code>world_ui_text_style</code> from code. The engine has no font:
+the shells measure with the page's own canvas, and native tools use a
+deterministic approximation, so layout always runs.</p>
+<p>Because interface objects are ordinary objects, they are created, parented,
+named, activated, inspected and serialized exactly like anything else — they
+appear in the editor's scene graph alongside everything else, and they travel in
+<code>.bscene</code>, <code>.bsb</code> and saves through the same
+<code>&lt;o&gt;</code>/<code>&lt;c&gt;</code> path. There is no separate UI
+block in any format.</p>
+<p><strong>UI is per-user presentation, never simulation.</strong> Two rules
+enforce it. First, no UI component is hashed, so the interface can never enter
+the state hash or the lockstep wire (a unit test asserts it). Second, UI objects
+allocate from a reserved <strong>presentation band</strong> at the top of the
+entity pool, with its own watermark and free list — so one player opening a HUD
+panel can never shift the entity ids a later spawn takes on another
+machine. Simulation ids stay a pure function of the simulation.</p>
+<p>Menus and HUDs are therefore authored as <em>scenes</em>, in the editor:
+the scene-graph panel's authoring controls add canvases, panels, text and
+buttons; the inspector edits every field plus anchor presets; widgets
+drag-place directly in the viewport. Agents build against the same uniform
+surface: <code>bliss_ui_add/set/get/set_text/set_event</code> +
+<code>bliss_ui_schema_json</code> — where a node id <em>is</em> an entity
+id.</p>
+
+<!-- ==================================================================== -->
+<h2 id="components">Component reference</h2>
+<p>A component is data + behavior you <strong>attach</strong> to an object.
+Every field is a milli-quantized integer under the hood (1000 = 1.0); the
+inspector shows real units. Registration order matters — it is both the
+serialized contract and the tick order. <em>Hashed</em> marks components whose
+state folds byte-exactly into the per-tick state hash (and therefore must stay
+deterministic); everything else is presentation and may differ per machine.</p>
+
+<p>Every registered type is listed below, in registration order, with every
+field in field order (the order <code>.bsb</code> writes them). Fields added
+after a type first shipped were appended, so an older scene reads back their
+defaults. <code>bliss_components_json</code> (<code>GET /api/schema</code>) is the
+live, authoritative copy, with each field's default, range and step.
+<em>Once present</em> means the type is hashed only in a scene that has an
+instance, so adding it to the engine moved no older scene's hash.</p>
+
+<h3>Engine built-ins — drawing, sound, cameras</h3>
+<table>
+  <tr><th>Component</th><th>Fields</th><th>Hashed</th><th>Notes</th></tr>
+  <tr><td><code>MeshRenderer</code></td>
+      <td><code>mesh tint_r tint_g tint_b vis_scale visible material cast_shadows
+      variant scale_x scale_y scale_z</code></td>
+      <td>no</td>
+      <td>Makes an object drawn. <code>mesh</code> is a <em>string</em> field —
+      its value is an index into the scene's data table. <code>visible</code> is a
+      flag its owner sets; the renderer never decides for itself.
+      <code>material</code> names a <code>.bmat</code> ("" = the mesh's own),
+      <code>variant</code> picks its layer or atlas tile (advanced lighting).
+      <code>scale_x/y/z</code> (milli, default 1000) stretch the drawing along the
+      mesh's own axes, on top of <code>vis_scale</code>: presentation only, the
+      Transform and physics are untouched.</td></tr>
+  <tr><td><code>SpriteRenderer</code></td>
+      <td><code>sprite tint_r tint_g tint_b size visible world_size order tile
+      disc rim rim_r rim_g rim_b aspect</code></td>
+      <td>no</td>
+      <td>A world-anchored 2D sprite: a name, a tint, a size (screen pixels, or
+      <code>world_size</code> in world units), a draw <code>order</code>
+      (−4096..4096), and optional tiling, a round mask (<code>disc</code>), a rim
+      and an aspect. It knows nothing about what it shows.</td></tr>
+  <tr><td><code>AudioSource</code></td>
+      <td><code>clip volume pitch loop bus play_on_start loop_start loop_end
+      spatial ref_distance max_distance rolloff</code></td><td>no</td>
+      <td>Plays a named clip on a bus (0 effects, 1 music, 2 interface, 3 voice,
+      4 ambience), positioned or not, with loop points; <em>when</em> is game
+      logic. <code>play_on_start</code> waits for Play in the editor.</td></tr>
+  <tr><td><code>AudioListener</code></td><td><code>enabled</code></td><td>no</td>
+      <td>The ears: falloff, facing and which room is heard.</td></tr>
+  <tr><td><code>Camera</code></td>
+      <td><code>enabled player dist height fov near far</code></td>
+      <td>yes, but not the lens</td>
+      <td>A viewpoint, as an attachable component. <code>player</code> says whose
+      it is (each client looks through its own: <code>world_camera_for_player</code>).
+      The lens (<code>fov</code>, <code>near</code>, <code>far</code>; 0 = inherit) is
+      presentation, outside the hash, so peers may differ. How a game looks
+      through it is the game's (<code>game/player.h</code>).</td></tr>
+</table>
+
+<h3>Engine built-ins — physics</h3>
+<table>
+  <tr><th>Component</th><th>Fields</th><th>Hashed</th><th>Notes</th></tr>
+  <tr><td><code>Collider</code></td>
+      <td><code>radius allow_overlap shape half_x half_y half_z group</code></td>
+      <td>yes</td>
+      <td>A shape: <code>shape</code> 0 sphere, 1000 box, 2000 capsule
+      (<code>radius</code> + <code>half_y</code>), 3000 convex hull. The simple model
+      reads only sphere and box: solid pairs are separated along each body's own
+      motion (a still object is never shoved); a pair where either side allows
+      overlap only reports. The same nonzero <code>group</code> never pushes.
+      Enter/stay/exit events on the sim bus. With no RigidBody above it, a
+      collider is part of the world.</td></tr>
+  <tr><td><code>RigidBody</code></td>
+      <td><code>mass kinematic friction restitution lin_damping ang_damping
+      gravity layer mask start_asleep</code></td>
+      <td>once present</td>
+      <td>Advanced model. Makes the object, and every Collider under it down to the
+      next RigidBody, one simulated body. <code>mass</code> 0 = immovable;
+      <code>layer</code> 0..31, <code>mask</code> the layers it meets (−1 all).
+      Capped at 100&nbsp;m/s and 100&nbsp;rad/s.</td></tr>
+  <tr><td><code>Joint</code></td>
+      <td><code>kind connected axis limited lo hi compliance damping
+      enabled</code></td>
+      <td>once present</td>
+      <td>Advanced model. Joins this object's body to <code>connected</code>'s
+      (−1 = the world): 0 hinge, 1000 slider, 2000 fixed, about the joint object's
+      local X/Y/Z, as authored. Limits in milli-degrees (hinge) or milli-units
+      (slider). A game may break one (<code>enabled</code> 0).</td></tr>
+  <tr><td><code>ConvexHull</code></td><td><code>points</code></td>
+      <td>once present</td>
+      <td>The hull of a <code>shape</code> 3000 Collider on the same object, as text:
+      vertices in integer micrometres, <code>|</code>, face loops.
+      <code>collider.from_mesh</code> writes it.</td></tr>
+</table>
+
+<h3>Engine built-ins — regions and rooms</h3>
+<table>
+  <tr><th>Component</th><th>Fields</th><th>Hashed</th><th>Notes</th></tr>
+  <tr><td><code>Region</code></td>
+      <td><code>control center_x center_y center_z half_x half_y half_z</code></td>
+      <td>once present</td>
+      <td>Makes the subtree one room, awake or dormant. <code>control</code> 0 auto
+      (awake while an occupant is inside the box), 1000 held awake, 2000 held
+      dormant. A dormant room is skipped by physics, the tick, the frame and every
+      render and audio list. <code>region.fit</code> sizes the box.</td></tr>
+  <tr><td><code>RegionOccupant</code></td><td><code>enabled</code></td>
+      <td>once present</td>
+      <td>Keeps an auto region awake while inside it: an avatar, a companion.</td></tr>
+  <tr><td><code>Portal</code></td><td><code>target spawn enabled</code></td>
+      <td>once present</td>
+      <td>A door to another place in the scene: a body going through arrives
+      <code>spawn</code> in front of <code>target</code>, facing into its room. A
+      locked portal has <code>enabled</code> 0.</td></tr>
+  <tr><td><code>AudioReverb</code></td>
+      <td><code>impulse wet decay pre_delay damping half_x half_y half_z fade
+      ambience_send enabled</code></td>
+      <td>no</td>
+      <td>A room's reverb (on its Region), or a smaller zone inside it (a box; the
+      smallest zone holding the listener wins). <code>impulse</code> names a clip
+      used as the impulse response; "" = parametric. Crossfades over
+      <code>fade</code> ms at a door.</td></tr>
+  <tr><td><code>Follower</code></td>
+      <td><code>leader through_portals offset_x offset_z</code></td>
+      <td>once present</td>
+      <td>Comes through a portal with its <code>leader</code>, arriving at an offset
+      beside it. How it follows between doors is the game's.</td></tr>
+</table>
+
+<h3>Engine built-ins — animation</h3>
+<table>
+  <tr><th>Component</th><th>Fields</th><th>Hashed</th><th>Notes</th></tr>
+  <tr><td><code>Animator</code></td>
+      <td><code>on clip speed loop crossfade restart</code></td><td>no</td>
+      <td>Plays a skinned mesh's clip by name on the display clock: speed (negative
+      = backwards), loop or hold, a crossfade in ms; any change to
+      <code>restart</code> plays the clip again. Posed on the GPU. Choose the clip
+      from hashed state; never read the playback back.</td></tr>
+  <tr><td><code>Attach</code></td>
+      <td><code>on target socket offset_x offset_y offset_z rot_x rot_y
+      rot_z</code></td><td>no</td>
+      <td>Draws the object at a joint or <code>SOCKET_*</code> node of
+      <code>target</code>'s skinned mesh ("" = its origin), plus an offset in the
+      socket's frame. Moves only the drawing, never the object's transform.</td></tr>
+</table>
+<p>An object's <strong>Transform</strong> (local position, quaternion rotation,
+uniform scale) and its <strong>active</strong> flag are not components — every
+object has them. Rotation is quaternion-native; the inspector shows derived
+Euler. Active is hierarchical: an object counts as active only if it and every
+ancestor are.</p>
+
+<h3>Interface (see <a href="#blissui">BlissUI</a>) — never hashed</h3>
+<table>
+  <tr><th>Component</th><th>Fields</th><th>Notes</th></tr>
+  <tr><td><code>Canvas</code></td><td><code>ref_w ref_h scale_mode</code></td>
+      <td>Renders its subtree in screen space. <code>scale_mode</code> 1 = scale
+      with viewport height against the reference size, 2 = fit the reference size,
+      0 = constant pixels.</td></tr>
+  <tr><td><code>RectTransform</code></td>
+      <td><code>visible interactive anchor_min_x anchor_min_y anchor_max_x
+      anchor_max_y offset_l offset_t offset_r offset_b pivot_x pivot_y clip
+      rotation</code></td>
+      <td>Screen-space layout. Anchors are milli fractions of the parent rect,
+      offsets are milli pixels. Y grows down. <code>clip</code> clips the children
+      to the rect; <code>rotation</code> turns the subtree about the pivot
+      (milli-degrees, clockwise).</td></tr>
+  <tr><td><code>UiImage</code></td>
+      <td><code>bg_r bg_g bg_b bg_a border_r border_g border_b border_a
+      border_w radius sprite img_fit img_r img_g img_b img_a</code></td>
+      <td>A colored, rounded, bordered rect, optionally drawing an image
+      (<code>sprite</code>, fitted by <code>img_fit</code>, tinted by
+      <code>img_*</code>).</td></tr>
+  <tr><td><code>UiText</code></td>
+      <td><code>text fg_r fg_g fg_b fg_a text_size align text_weight font</code></td>
+      <td><code>text</code> is a string field (data-table index). <code>font</code>
+      is a family name (<code>""</code> = the UI font): one the project lists in
+      <code>project.json</code> <code>"fonts"</code>, or any the browser has. Live labels
+      live in the component's runtime buffer, so per-frame text churn never
+      grows the scene's string table.</td></tr>
+  <tr><td><code>UiButton</code></td><td><code>event</code></td>
+      <td>Hover/pressed states plus a named click event the game polls
+      (<code>bliss_ui_poll_event</code>).</td></tr>
+  <tr><td><code>UiInput</code></td>
+      <td><code>placeholder submit max_len readonly</code></td>
+      <td>A text field. Its value is the node's <code>UiText</code> buffer;
+      <code>submit</code> is the event Enter raises; up to 127 bytes.</td></tr>
+  <tr><td><code>UiScroll</code></td><td><code>scroll_x scroll_y wheel_step</code></td>
+      <td>A viewport that scrolls its children (the wheel, or code).</td></tr>
+  <tr><td><code>UiRichText</code></td>
+      <td><code>text font size fg_r fg_g fg_b fg_a weight italic align
+      line_height para_space indent drop_cap page</code></td>
+      <td>Long text with inline markup and paragraph styles, laid out across pages;
+      <code>page</code> is the one shown. <code>align</code> 3 = justify. See
+      <a href="#blissui">BlissUI</a>.</td></tr>
+  <tr><td><code>UiTextStyle</code></td><td><code>name attrs</code></td>
+      <td>A named style for rich text, carried by the scene:
+      <code>attrs</code> is an attribute string such as
+      <code>align=justify indent=18 lh=1.4</code>.</td></tr>
+</table>
+
+<h3>Presentation — never hashed</h3>
+<p>Registered by the game layer (<code>game/game_env.cpp</code>) for every
+game, after the engine's types. Fields marked † are read only by the advanced
+lighting model.</p>
+<table>
+  <tr><th>Component</th><th>Fields</th><th>Notes</th></tr>
+  <tr><td><code>Environment</code></td>
+      <td><code>sky_r sky_g sky_b sky_texture sky_tint_r sky_tint_g sky_tint_b</code>
+      † <code>ambient_r ambient_g ambient_b ground_r ground_g ground_b ambient
+      fog_r fog_g fog_b fog_density fog_start exposure shafts</code></td>
+      <td>The sky in data form, on whichever object carries it: a colour, and
+      optionally an equirectangular image drawn around the camera at infinity;
+      then the hemisphere ambient (sky and ground colours), fog, exposure and the
+      strength of light shafts.</td></tr>
+  <tr><td><code>Light</code></td>
+      <td><code>on intensity col_r col_g col_b</code> † <code>shadows
+      shadow_distance</code></td>
+      <td>Directional sun; direction = the object's forward vector. Rotate to
+      aim.</td></tr>
+  <tr><td><code>PointLight</code></td>
+      <td>† <code>on intensity col_r col_g col_b range flicker flicker_speed
+      shadows bounce</code></td>
+      <td>A local light. Defaults to a warm colour (1000, 820, 600) and a 6&nbsp;m
+      range. <code>bounce</code> adds cheap unshadowed fill.</td></tr>
+  <tr><td><code>SpotLight</code></td>
+      <td>† the PointLight fields, then <code>inner_angle outer_angle beam</code></td>
+      <td>A point light with a cone along the object's forward. <code>beam</code>
+      shows the cone in the air (0 = off).</td></tr>
+  <tr><td><code>Atmosphere</code></td>
+      <td><code>on time season sun drive_sun_dir</code></td>
+      <td>The scene's clock: <code>time</code> in milli-hours, <code>season</code>
+      0 winter … 3 autumn. Blends the AtmosphereKeys around it onto the
+      Environment and the <code>sun</code> Light (and turns it, with
+      <code>drive_sun_dir</code>). <code>world_atmosphere_set</code> moves it.</td></tr>
+  <tr><td><code>AtmosphereKey</code></td>
+      <td><code>time season sun_r sun_g sun_b sun_intensity sun_elevation
+      sun_azimuth sky_r sky_g sky_b ambient_r ambient_g ambient_b ground_r
+      ground_g ground_b ambient fog_r fog_g fog_b fog_density exposure
+      shafts</code></td>
+      <td>One keyframe of the day (<code>season</code> −1 = every season).</td></tr>
+  <tr><td><code>ParticleEmitter</code></td>
+      <td><code>on rate lifetime speed spread gravity drag turbulence size
+      size_end col_r col_g col_b col_end_r col_end_g col_end_b alpha alpha_end
+      shape extent blend lit max emissive</code></td>
+      <td>Particles over a lifetime: rate, motion, size and colour ramps, an
+      emission shape (point, sphere, box), soft or additive <code>blend</code>, lit or not, a slot
+      cap. <code>world_particles_burst</code> fires a one-off puff.</td></tr>
+  <tr><td><code>Decal</code></td>
+      <td><code>on material size_x size_y size_z opacity mode variant angle_fade
+      col_r col_g col_b</code></td>
+      <td>A material projected into a box onto whatever surfaces it meets:
+      <code>mode</code> 0 multiplies (a stain keeps the surface's lighting), 1 is lit
+      paint.</td></tr>
+</table>
+<p>A game's own components follow these, in the order it registers them.</p>
+
+<h2 id="formats">File formats</h2>
+<table>
+  <tr><th>Ext</th><th>What</th><th>Shape</th></tr>
+  <tr><td><code>.bscene</code></td><td>editor scene (XML, format 3)</td>
+      <td>A generic nested <code>&lt;o&gt;</code> object tree with
+      <code>&lt;c&gt;</code> component elements — see the example below.
+      Human-diffable. Format 2 is refused by the compiler.</td></tr>
+  <tr><td><code>.bsb</code></td><td>runtime scene (binary, v6)</td>
+      <td>Magic <code>BSCN</code>: header (name, sim speed), the compacted data
+      table, then every object in depth-first order — parent serial, active
+      flag, presentation-band flag, name index, transform, and each attached
+      component as {type-name index, byte length, fields}. Unknown component
+      types skip cleanly by their length prefix. Entity-reference fields resolve
+      in a second pass, so forward references survive. Byte-stable round
+      trips.</td></tr>
+  <tr><td>serialized world</td><td>what a game keeps across sessions (<code>world_serialize</code>)</td>
+      <td>Magic <code>BSER</code>: the scenes it was made in, then the session's
+      changes to the world they built — objects removed, copies made, objects
+      moved, and the members marked <code>SERIALIZED</code> of every instance that
+      differs — by name, so a later build reads it.</td></tr>
+  <tr><td>snapshot</td><td>an exact copy of the running world, for debugging (same build only; not a save)</td>
+      <td>An <em>exact machine snapshot</em> (<code>SNAP</code>, version 3):
+      pool slots verbatim (indices, generations, sibling order), both band
+      watermarks and free chains, the sim string table and the presentation side
+      table, every component instance's full state bytes
+      (packed) and lifecycle memos, the tick and the state hash. Resuming
+      reproduces the uninterrupted hash sequence bit-for-bit.</td></tr>
+  <tr><td>join package</td><td>a late joiner's or a resynced peer's world (same build only)</td>
+      <td>Magic <code>BLJP</code>, version 2: the lockstep session's state (roster,
+      command blobs after the cut) and a snapshot, packed losslessly by
+      <code>engine/core/lz</code>. Transport only: nothing hashed ever sees the
+      packed bytes.</td></tr>
+  <tr><td><code>.bcol</code></td><td>Collection (XML)</td>
+      <td><code>&lt;collection&gt;</code> wrapping the same format-3
+      <code>&lt;o&gt;</code>/<code>&lt;c&gt;</code> dialect.</td></tr>
+  <tr><td><code>.bmesh</code></td><td>runtime mesh</td>
+      <td>Compiled from GLB (<code>tools/mesh_compiler.py</code>): normalized,
+      front (glTF +Z) → −Z, u16 indices, JPEG basecolor; optionally a skeleton,
+      clips and sockets (skinning), and a
+      <code>&lt;mesh&gt;.colliders.json</code> of collision proxies beside it.</td></tr>
+  <tr><td><code>.bmat</code></td><td>material (JSON, advanced lighting)</td>
+      <td>Colours and base, normal, ORM and emissive maps; variant layers
+      (<code>base_maps</code>) and atlases (<code>"atlas": [cols, rows]</code>,
+      <code>"atlas_pad"</code>). See <code>docs/lighting.md</code>.</td></tr>
+</table>
+<pre><code>&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;scene format="3" name="Courtyard" speed_milli="1000"&gt;
+  &lt;o name="Environment" pos="0 0 0" rot="0 0 0 1000" scale="1000"&gt;
+    &lt;c n="Environment" sky_r="60" sky_g="30" sky_b="90" sky_texture=""/&gt;
+  &lt;/o&gt;
+  &lt;o name="Props" pos="0 0 0" rot="0 0 0 1000" scale="1000"&gt;
+    &lt;o name="Crate" pos="-6000 0 0" rot="0 0 0 1000" scale="1000"&gt;
+      &lt;c n="MeshRenderer" mesh="crate" tint_r="1000" tint_g="1000" tint_b="1000"/&gt;
+      &lt;c n="Collider" radius="1200" allow_overlap="0"/&gt;
+    &lt;/o&gt;
+  &lt;/o&gt;
+  &lt;o name="Sun" pos="0 400000 0" rot="0 0 0 1000" scale="1000"&gt;
+    &lt;c n="Light" on="1000" intensity="1200" col_r="1000" col_g="950" col_b="880"/&gt;
+  &lt;/o&gt;
+&lt;/scene&gt;</code></pre>
+<p><code>&lt;o&gt;</code> nests arbitrarily and there is no root element for the
+scene itself — top-level <code>&lt;o&gt;</code>s are the scene's children.
+Attribute values are milli integers, except <code>name</code> (a string),
+<code>active</code> (<code>0</code>/<code>1</code>, default 1), string-kind
+component fields (which serialize as the string, e.g. <code>mesh="crate"</code>,
+not the table index), and entity-kind fields (which serialize as a
+<em>serial</em>: the 1-based index of the target <code>&lt;o&gt;</code> in
+document order, <code>-1</code> = none). Unknown component names and unknown
+fields are skipped on load, so an old scene opens in a new engine. Interface
+objects serialize through this exact path — there is no separate UI
+block.</p>
+
+<h2 id="exports">Engine API (JS ⇄ WASM)</h2>
+<p>The shell exposes a flat C surface (<code>grep BLISS_EXPORT shell/main.cpp</code>
+is the authoritative list). All names are prefixed <code>bliss_</code> and called
+as <code>Module._bliss_*</code>; anything taking or returning a string goes
+through <code>Module.ccall</code> / <code>Module.UTF8ToString</code>. Scene
+integers are milli-quantized.</p>
+<div class="cols">
+<table>
+  <tr><th colspan="2">Lifecycle &amp; sim</th></tr>
+  <tr><td><code>init_config(persist,sim,asset,frame,debug)</code> · <code>init()</code></td><td>heap budgets (MB, ≤ 2 GB total); boot</td></tr>
+  <tr><td><code>frame(dt_ms)</code></td><td>one frame; the project's sim ticks fire inside</td></tr>
+  <tr><td><code>current_tick()</code> · <code>tick_hash_lo/hi(t)</code></td><td>tick counter, 64-entry hash ring</td></tr>
+  <tr><td><code>state_hash_lo/hi()</code></td><td>the current state hash</td></tr>
+  <tr><td><code>set_speed_milli(v)</code> · <code>get_speed_milli()</code></td><td>sim-rate multiplier (a sim input)</td></tr>
+  <tr><td><code>stats_json()</code> · <code>set_profiling(on)</code> · <code>benchmark(n)</code></td><td>heaps, profiler, net, hash</td></tr>
+  <tr><th colspan="2">Commands (the lockstep shape)</th></tr>
+  <tr><td><code>cmd_game(op,e,a,b,c,d)</code></td><td>the game channel: an op (0–255) a game claimed, applied at the tick boundary</td></tr>
+  <tr><th colspan="2">Scene &amp; formats</th></tr>
+  <tr><td><code>scene_new(name)</code> … <code>scene_finish()</code></td><td>build a scene; no construction-order contract</td></tr>
+  <tr><td><code>scene_name()</code> · <code>set_scene_name(n)</code></td><td>scene name</td></tr>
+  <tr><td><code>bsb_write()</code> · <code>bsb_load(len)</code> · <code>bsb_buffer/capacity()</code></td><td>portable binary scenes in memory (v6)</td></tr>
+  <tr><td><code>serialize()</code> · <code>serialized()</code> · <code>deserialize_now(p, len)</code> · <code>serial_error()</code></td><td>the world's changes, by name (engine/scene/serialize.h)</td></tr>
+  <tr><td><code>snapshot_write()</code> · <code>snapshot_restore(len)</code> · <code>snapshot_buffer/capacity()</code></td><td>exact snapshots, for debugging (same build only)</td></tr>
+</table>
+<table>
+  <tr><th colspan="2">Objects</th></tr>
+  <tr><td><code>object_new(parent)</code></td><td>create; <code>-1</code> parent = top level</td></tr>
+  <tr><td><code>instantiate(src,parent)</code></td><td>deep-copy a subtree — <strong>prefab instantiation</strong></td></tr>
+  <tr><td><code>object_destroy(e)</code> · <code>object_reparent(e,p)</code></td><td>destroy the subtree; move it (cycles rejected)</td></tr>
+  <tr><td><code>object_alive(e)</code> · <code>object_count()</code> · <code>high_index()</code></td><td>liveness; live count; iteration bound</td></tr>
+  <tr><td><code>object_parent/first_child/next_sibling(e)</code></td><td>walk the hierarchy (<code>-1</code> = none / top level)</td></tr>
+  <tr><td><code>object_name(e)</code> · <code>object_set_name(n,e)</code></td><td>names live in C++</td></tr>
+  <tr><td><code>object_active(e)</code> · <code>object_active_world(e)</code> · <code>object_set_active(e,on)</code></td><td>own flag · effective (hierarchical) flag · set</td></tr>
+  <tr><td><code>object_get/set_pos_milli · rot_milli · scale_milli</code></td><td>local transform</td></tr>
+  <tr><td><code>entity_view()</code></td><td>10 floats per id: world pos, forward, quat</td></tr>
+  <tr><th colspan="2">Components &amp; strings</th></tr>
+  <tr><td><code>components_json()</code> · <code>comp_find(name)</code></td><td>THE schema; type id by name</td></tr>
+  <tr><td><code>attach(t,e)</code> · <code>detach(t,e)</code> · <code>comp_has(t,e)</code></td><td>type first, entity second</td></tr>
+  <tr><td><code>comp_get(t,e,f)</code> · <code>comp_set(t,e,f,v)</code></td><td>the i32 field prefix; writes clamp to range</td></tr>
+  <tr><td><code>comp_count(t)</code> · <code>comp_instance_entity(t,i)</code></td><td>iterate a type's instances in attach order</td></tr>
+  <tr><td><code>table_add_str(s)</code> · <code>table_str(idx)</code></td><td>the scene data table (string fields hold indices)</td></tr>
+  <tr><th colspan="2">Play, selection, interface, net</th></tr>
+  <tr><td><code>set_play_mode(on)</code> · <code>frame_owned()</code></td><td>play mode; does a game's frame hook own the frame</td></tr>
+  <tr><td><code>select_*</code> · <code>selection_*</code></td><td>the player layer's selection, versioned</td></tr>
+  <tr><td><code>camera_vp/eye</code> · <code>camera_*</code> ops</td><td>C++ camera; JS renders from it</td></tr>
+  <tr><td><code>render_instances/draw_list/sprites</code></td><td>binary draw data; JS walks blind</td></tr>
+  <tr><td><code>ui_add/at/get/set/set_text/set_event/poll_event</code></td><td>interface — node ids ARE entity ids</td></tr>
+  <tr><td><code>net_start/stop/packet_in/out_*</code> · <code>net_desync_tick()</code></td><td>lockstep session; the tripwire (−1 = in sync)</td></tr>
+  <tr><td><code>net_host(delay)</code> · <code>net_admit/drop(slot)</code> · <code>net_package_write/load</code></td><td>drop-in: open a running game, admit or drop a member, join and resync packages</td></tr>
+  <tr><td><code>region_of/awake/set_control</code> · <code>portal_traverse</code></td><td>rooms that sleep; doors</td></tr>
+  <tr><td><code>pointer_lock_wanted/feed</code> · <code>input_axis(a)</code></td><td>the pointer-lock handshake; an axis action's amount this frame</td></tr>
+  <tr><td><code>render_anims</code> · <code>render_attaches</code> · <code>render_lights</code></td><td>presentation lists the shell poses and lights from (read each stride)</td></tr>
+</table>
+</div>
+<div class="note">Objects have no type to query. Ask what an object
+<em>carries</em>: <code>comp_has(Camera, e)</code> → a camera,
+<code>comp_has(MeshRenderer, e)</code> → something drawn,
+<code>comp_has(Collider, e)</code> → something solid. The draw list's per-command
+mesh slot is a <em>data-table index</em> — map it through
+<code>table_str</code> to your GL mesh registry.</div>
+
+<h2 id="worldapi">World API (for C++ scripts)</h2>
+<p>Game code and scripts see the world only through
+<code>game/world_api.h</code> — never engine internals. The essentials:</p>
+<pre><code>// the world's building blocks (the shim owns them; game code borrows)
+bliss::EntityPool&amp;      W_entities();
+bliss::ComponentSystem&amp; W_comps();
+bliss::DataTable&amp;       W_table();
+
+// commands — the ONLY route into sim state from outside the tick
+void world_cmd_game(int op, int entity, int a, int b, int c, int d);
+
+// positions, milli integers — deterministic sim math
+int  world_get_world_pos_milli(int e, int axis);   int world_get_pos_milli(int e, int axis);
+void world_set_pos_milli(int e, int xm, int ym, int zm);        // local
+void world_set_world_pos_milli(int e, int xm, int ym, int zm);
+
+// the prefab primitives
+int  world_instantiate(int src_entity, int parent);   // deep copy, -1 on fail
+void world_destroy_object(int entity);                // subtree + components
+
+// presentation reads — floats, never feed the sim
+const float* world_entity_view();          // 10 floats/entity: pos fwd quat (world)
+const float* world_render_pos(int e);      // where it is DRAWN this frame
+double world_now_ms();                     // wall clock</code></pre>
+<p>Active state, names, hierarchy and component fields are read and written
+through <code>W_entities()</code> and <code>W_comps()</code> directly — the same
+primitives the shell exports to JS. The rest of the header, by area
+(<code>game/world_api.h</code> documents every call; <em>sim</em> marks calls
+that are simulation — fp or integers, safe from <code>on_tick</code> and game
+commands — and everything else is presentation or the page):</p>
+<table>
+  <tr><th>Area</th><th>Calls</th></tr>
+  <tr><td>Commands, editor</td>
+      <td><code>world_cmd_game</code> · <code>world_authoring</code> (is an editor
+      holding the scene)</td></tr>
+  <tr><td>Objects &amp; transforms <em>sim</em></td>
+      <td><code>world_get/set_pos_milli</code>, <code>world_get_world_pos_milli</code>,
+      <code>world_set_world_pos_milli</code>, <code>world_local</code>,
+      <code>world_set_local_rot</code>, <code>world_to_local_milli</code>,
+      <code>world_reparent_keep_world</code>, <code>world_active</code>,
+      <code>world_set_object_name</code>, <code>world_instantiate</code>,
+      <code>world_destroy_object</code>, <code>world_teleport</code>,
+      <code>world_sim_speed_milli</code>, <code>world_sim_hz</code></td></tr>
+  <tr><td>Presentation reads</td>
+      <td><code>world_entity_view</code>, <code>world_render_pos</code>,
+      <code>world_render_quat</code>, <code>world_now_ms</code>,
+      <code>world_today</code></td></tr>
+  <tr><td>Drawing</td>
+      <td><code>world_mesh_shown</code>, <code>world_mesh_tint</code>,
+      <code>world_mesh_material</code>, <code>world_sprite_shown</code>,
+      <code>world_sprite_tint</code>, <code>world_sprite_set</code>,
+      <code>world_sprite_set_index</code>, <code>world_set_highlight</code>,
+      <code>world_lighting_model</code>, <code>world_atmosphere_set</code>,
+      <code>world_particles_burst</code>, <code>world_render_prefetch_region</code></td></tr>
+  <tr><td>Picking</td>
+      <td><code>world_screen_ray</code>, <code>world_screen_to_plane</code>,
+      <code>world_raycast</code>, <code>world_pick_sprite</code>,
+      <code>world_pick</code>, <code>world_cursor</code>,
+      <code>world_cursor_set</code></td></tr>
+  <tr><td>Cameras</td>
+      <td><code>world_local_player</code>, <code>world_player_count</code>,
+      <code>world_camera_for_player</code>, <code>world_camera_follow</code>,
+      <code>world_camera_followed</code>, <code>world_camera_lens</code>,
+      <code>world_camera_set_lens</code>, <code>world_camera_clip</code>,
+      <code>world_camera_set_clip</code></td></tr>
+  <tr><td>Physics <em>sim</em></td>
+      <td><code>world_physics_model</code>, <code>W_sim_bus</code> (contacts),
+      <code>world_phys_set_gravity</code> / <code>_gravity</code>;
+      bodies: <code>world_rb_add_force</code> / <code>_force_at</code> /
+      <code>_torque</code> / <code>_impulse</code> / <code>_impulse_at</code>,
+      <code>world_rb_set_velocity</code> / <code>_set_angular_velocity</code> /
+      <code>_velocity</code> / <code>_angular_velocity</code>,
+      <code>world_rb_set_kinematic</code> / <code>_kinematic</code>,
+      <code>world_rb_freeze</code> / <code>_unfreeze</code> / <code>_frozen</code>,
+      <code>world_rb_asleep</code>, <code>world_rb_wake</code>;
+      holding: <code>world_rb_hold</code>, <code>_hold_move</code>,
+      <code>_release</code>, <code>_throw</code>, <code>_held</code>,
+      <code>_hold_error</code>; queries: <code>world_phys_raycast</code>,
+      <code>world_phys_sweep_sphere</code> / <code>_box</code> /
+      <code>_capsule</code>, <code>world_phys_overlap_sphere</code> /
+      <code>_box</code></td></tr>
+  <tr><td>Regions &amp; rooms <em>sim</em></td>
+      <td><code>world_region_of</code>, <code>world_region_containing</code>,
+      <code>world_region_awake</code>, <code>world_region_frozen</code>,
+      <code>world_region_control</code>, <code>world_region_set_control</code>,
+      <code>world_region_occupants</code>, <code>world_region_set_occupant</code>,
+      <code>world_portal_traverse</code>, <code>world_cmd_portal</code>,
+      <code>world_portal_target</code>, <code>world_portal_set_enabled</code>,
+      <code>world_set_follower</code>, <code>world_follower_leader</code></td></tr>
+  <tr><td>Animation &amp; attaching</td>
+      <td><code>world_anim_play</code>, <code>world_anim_restart</code>,
+      <code>world_anim_set_speed</code>, <code>world_attach</code>,
+      <code>world_attach_offset</code>, <code>world_detach</code>,
+      <code>world_attached_to</code></td></tr>
+  <tr><td>Audio</td>
+      <td><code>world_audio_play</code> / <code>_stop</code> /
+      <code>_play_fade</code> / <code>_stop_fade</code> / <code>_playing</code>,
+      <code>world_audio_set_volume</code>, <code>world_audio_play_clip</code> /
+      <code>_play_clip_2d</code> (one-shots), <code>world_audio_play_group</code>,
+      <code>world_audio_muted</code> / <code>_set_muted</code>,
+      <code>world_audio_bus_volume</code> / <code>_set_bus_volume</code>,
+      <code>world_audio_duck_bus</code></td></tr>
+  <tr><td>Interface</td>
+      <td><code>world_ui_poll_event</code>, <code>world_ui_set_text</code>,
+      <code>world_ui_text</code>, <code>world_ui_set_image</code>,
+      <code>world_ui_set</code>, <code>world_ui_rect</code>,
+      <code>world_ui_set_font</code> / <code>world_ui_font</code>,
+      <code>world_ui_focus</code> / <code>_set_focus</code>,
+      <code>world_ui_hover</code>, <code>world_ui_pressed</code>,
+      <code>world_ui_insert_text</code>, <code>world_ui_key</code>,
+      <code>world_set_escape_handler</code>; rich text:
+      <code>world_ui_rich_page_count</code> / <code>_page</code> /
+      <code>_set_page</code> / <code>_page_start</code> / <code>_page_of_byte</code>,
+      <code>world_ui_text_style</code></td></tr>
+  <tr><td>Menu navigation</td>
+      <td><code>world_nav_set_active</code> / <code>_active</code> /
+      <code>_pressed</code> / <code>_held</code> / <code>_code</code>,
+      <code>world_ui_navigable</code>, <code>world_ui_visible_rect</code>,
+      <code>world_ui_nav_hover</code> / <code>_hovered</code>,
+      <code>world_ui_activate</code>, <code>world_ui_scroll_into_view</code>,
+      <code>world_ui_nav_step</code> / <code>_first</code> / <code>_count</code> /
+      <code>_link</code> / <code>_exclude</code> / <code>_include</code></td></tr>
+  <tr><td>Input</td>
+      <td>rebinding: <code>world_input_action_count</code> / <code>_name</code> /
+      <code>_label</code> / <code>_key</code> / <code>_pad</code>,
+      <code>world_input_capture_key</code> / <code>_capture_pad</code> /
+      <code>_capturing</code>, <code>world_input_reset_keys</code>,
+      <code>world_input_code_of</code>; axes: <code>world_input_axis</code>,
+      <code>world_input_mouse_delta</code>, <code>world_input_action_is_axis</code>,
+      <code>world_input_axis_sensitivity</code> / <code>_inverted</code>,
+      <code>world_input_set_axis</code>; pointer lock:
+      <code>world_pointer_lock</code>, <code>world_pointer_lock_wanted</code>,
+      <code>world_pointer_locked</code>, <code>world_pointer_lock_lost</code>; devices:
+      <code>world_input_device</code>, <code>_device_serial</code>,
+      <code>_pad_family</code>, <code>world_pad_rumble</code>,
+      <code>world_safe_area</code></td></tr>
+  <tr><td>Scenes</td>
+      <td><code>world_scene_new</code>, <code>world_scene_finish</code>,
+      <code>world_scene_go</code>, <code>world_scene_load</code>,
+      <code>world_scene_unload</code>, <code>world_scene_loaded</code>,
+      <code>world_scene_id</code></td></tr>
+  <tr><td>Multiplayer</td>
+      <td><code>world_net_active</code>, <code>_local_slot</code>,
+      <code>_is_host</code>, <code>_slot_present</code>,
+      <code>_present_count</code>, <code>_slot_count</code>,
+      <code>_local_present</code>, <code>_foreign_world</code>,
+      <code>_allow_joiner_files</code>, <code>_request_host</code> /
+      <code>_request_join</code> / <code>_request_leave</code></td></tr>
+  <tr><td>Saves, files, preferences, pause</td>
+      <td><code>world_serialize</code> / <code>_serialized</code>,
+      <code>world_deserialize</code> / <code>_status</code> / <code>_check</code>,
+      <code>world_serial_error</code>, <code>world_serial_scene</code>;
+      <code>world_snapshot_take</code> / <code>_buffer</code> / <code>_restore</code> /
+      <code>_restore_status</code> / <code>_error</code> (debugging);
+      <code>world_file_write</code> / <code>_size</code> / <code>_read</code> /
+      <code>_delete</code> / <code>_count</code> / <code>_name</code>;
+      <code>world_persist_get</code> / <code>_set</code> / <code>_has</code> /
+      <code>_clear</code> / <code>_count</code> / <code>_name</code> /
+      <code>_flush</code>; <code>world_set_sim_paused</code>,
+      <code>world_sim_paused</code></td></tr>
+</table>
+<p>The registry (<code>game/game_registry.h</code>, <code>game/player.h</code>) is
+how a game plugs in: <code>game_register_script</code> (component types),
+<code>game_register_cmd_range</code> (its command ops),
+<code>game_register_sim_tick</code>, <code>game_register_motion_tick</code>,
+<code>game_register_scene_hooks</code>, <code>game_register_peer_hook</code>
+(drop-in membership), <code>player_register_frame_hook</code> and
+<code>player_register_entity_fn</code>.</p>
+
+<h2 id="rest">REST agent API</h2>
+<p>Served by the dev server; <code>GET /api/agent</code> self-describes. Add
+<code>?project=&lt;name&gt;</code> (or a <code>"project"</code> body field) to
+scope to a project. Project storage needs an account (see
+<a href="#accounts">admin &amp; guest</a>): a person calls
+<code>POST /api/login {"user","pass"}</code> and carries the
+<code>bliss_session</code> cookie; a program sends an API token
+(<code>POST /api/tokens</code>, scope <code>author</code> or <code>read</code>) in an
+<code>Authorization: Bearer</code> header, never in a URL.
+<code>/api/ping</code>, <code>/api/agent</code>, <code>/api/signal</code>,
+<code>/api/simulate</code> with no scene named, and the read-only engine
+asset/script lists stay open. Scenes change through <strong>ops</strong>
+(<code>tools/scene_ops.js</code>), the same protocol the editor uses; the full
+reference is <code>docs/agent-api.md</code>.</p>
+<table>
+  <tr><th>Endpoint</th><th>Does</th></tr>
+  <tr><td><code>GET /api/schema</code></td>
+      <td>the component schema from the engine (types, fields, kinds, ranges)</td></tr>
+  <tr><td><code>POST /api/author</code></td>
+      <td><strong>the authoring endpoint</strong>: apply an op batch
+      (<code>object.create</code>, <code>component.set</code>, <code>ui.add</code>,
+      <code>collider.from_mesh</code>, <code>region.fit</code>, …) to a project scene
+      and save <code>.bscene</code> + <code>.bsb</code>; <code>"target": "live"</code>
+      sends it to an open editor instead</td></tr>
+  <tr><td><code>GET /api/tree?project=&amp;scene=</code></td><td>a scene's hierarchy as JSON</td></tr>
+  <tr><td><code>GET /api/projects</code> · <code>POST /api/projects</code></td>
+      <td>list · create <code>{"name": …}</code></td></tr>
+  <tr><td><code>GET/PUT /api/scenes[/name]</code></td><td>scene files (.bscene/.bsb)</td></tr>
+  <tr><td><code>GET/PUT /api/collections[/name]</code></td><td>Collection files (.bcol)</td></tr>
+  <tr><td><code>PUT /api/scripts/&lt;name&gt;</code></td><td>C++ script → <code>game/scripts/</code></td></tr>
+  <tr><td><code>GET /api/assets[/name]</code></td><td>compiled meshes (.bmesh)</td></tr>
+  <tr><td><code>POST /api/compile</code></td><td><code>{"scene":"x.bscene"}</code> → x.bsb</td></tr>
+  <tr><td><code>PUT /api/projects/&lt;name&gt;</code></td>
+      <td>save project settings (title, default_scene, scenes, icon, heaps ≤ 2 GB)</td></tr>
+  <tr><td><code>GET /api/scripts[/name]</code></td><td>list / fetch game scripts</td></tr>
+  <tr><td><code>POST /api/build</code></td><td>project scenes → standalone game
+      .html in dist/ (honors project settings; omit "scene" to build the
+      starting scene)</td></tr>
+  <tr><td><code>POST /api/simulate</code></td>
+      <td>deterministic headless run: <code>{"scene"?, "ticks",
+      "commands":[{"tick","cmd":"game","op","entity","args"}]}</code> → state
+      hash, object counts, samples</td></tr>
+  <tr><td><code>POST /api/render</code></td>
+      <td>one frame of a scene as a PNG, through a real headless browser
+      (<code>"play"</code>, <code>"gpu": "webgpu"</code> for the advanced lighting model)</td></tr>
+  <tr><td><code>POST /api/capture</code></td>
+      <td>a per-frame profile: zones, percentiles, the worst frame
+      (<code>"target": "headless"</code> or <code>"live"</code>)</td></tr>
+  <tr><td><code>POST /api/publish</code></td>
+      <td>compile a project's scenes so <code>/game.html</code> plays what was saved</td></tr>
+  <tr><td><code>POST /api/rebuild</code></td><td>rebuild the engine, return the log (admin)</td></tr>
+</table>
+<div class="note">Same inputs ⇒ same <code>state_hash</code>, every run, every
+machine. That's the property to build agent loops on: edit a scene, simulate,
+compare hashes and outcomes, iterate.</div>
+
+<h2 id="mcp">MCP server</h2>
+<p>The same operations over stdio MCP for AI clients —
+<code>server/mcp_server.py</code>, zero dependencies. It is a REST client of a
+running dev server (<code>$BLISS_SERVER</code>, default
+<code>http://127.0.0.1:8300</code>) and authenticates with an API token, so
+ownership is checked in one place for every caller:</p>
+<pre><code>{ "command": "python3", "args": ["server/mcp_server.py"], "cwd": "&lt;repo&gt;",
+  "env": { "BLISS_API_TOKEN": "blsk_..." } }</code></pre>
+<p>Tools: <code>bliss_component_schema</code>, <code>bliss_author</code>,
+<code>bliss_scene_tree</code>, <code>bliss_list_projects</code>,
+<code>bliss_list_scenes</code>, <code>bliss_read_scene</code>,
+<code>bliss_compile_scene</code>, <code>bliss_simulate</code>,
+<code>bliss_frame_capture</code>, <code>bliss_build_game</code>,
+<code>bliss_render</code>, <code>bliss_rebuild</code>,
+<code>bliss_run_tests</code> (the last two admin only). There is deliberately no
+raw-XML write tool. A typical agent loop: read the schema → read the tree →
+author an op batch → simulate with a command script → compare
+<code>state_hash</code> and outcomes → render a frame to look at it → build for
+the humans to play.</p>
+
+<p style="margin-top:60px;border-top:1px solid var(--line);padding-top:14px"
+   class="crumb">BLISS ENGINE · built by the family, for the family · docs
+generated from a verified build — every tutorial step runs in
+<code>tests/e2e_tutorial.js</code></p>
+
+</main>
+</div>
+</body>
+</html>

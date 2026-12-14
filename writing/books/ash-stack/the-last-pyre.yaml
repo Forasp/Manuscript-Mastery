@@ -1,0 +1,62 @@
+schema: 2
+id: the-last-pyre
+kind: book
+status: draft
+title: "The Last Pyre"
+spine: "THE LAST PYRE"
+author: "The King’s scribe at the Cold Hall"
+date: { year: 1159, display: "the Cold Hall, the last winter of the 1,207th year of the Fire" }
+
+stratum: 4
+class: 9
+division: 30
+mark: PYR
+form: ""
+
+language: pyre-script
+physical:
+  dimensions_cm: [24, 17, 1.2]
+  mass_kg: 0.28
+  binding: "a fair copy on good white paper, sewn into a plain wrapper of soft undyed leather; a court scribe’s hand, very even, the lines ruled with a dry point; the wrapper blackened all round its edges, the paper inside browned from the edges in, and a faint ember glow at the head of the spine"
+  cover: "A slim book in a plain wrapper of soft, pale, undyed leather, with no title on it and no ornament at all, as if made in a hurry by someone who could have made it beautiful. The leather is blackened all round the edges and curls at the corners, and at the head of the spine a small red ember glows and does not go out."
+  condition: worn
+  colour: "pale leather"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: hot
+    trigger: carry
+    ends: counter:douse
+    note: "Too hot to hold: the hand lets go at once, and it lies where it falls. Douse it, and it can be carried."
+yield: { read: 2, shelve: 1 }
+room: ash-stack
+found_in: chronicle-stacks
+tells: [hot]
+
+text: |
+  **The Last Pyre.** An account of the last days of the Fire, set down by the King’s scribe at the Cold Hall, by the King’s leave.
+
+  The braziers in the Hall of Braziers went out at midwinter and have not been lit. There is nothing to light them with. The searchers came back from the provinces in the autumn with one cart, and in the cart were a grocer’s tally and a child’s copybook.
+
+  I went down to the Hall of Braziers in the morning to see it for myself. The braziers stand in their long rows under the high windows, each with a little grey ash at the foot where the tenders swept it for years. The tenders have gone down to their families in the lower town. One of them left his broom upright against the wall, with the straw worn to a slant, and I did not move it.
+
+  I had the cart carried into the Cold Hall and set out on the long table for the King. There was a grocer’s tally, nine lines, with the price of lentils in a dry year and the name of a woman who owed four coppers. There was a child’s copybook, and I turned the pages: the letters of the alphabet, line after line, the hand steadier as the page goes down. The King looked at both for a long time, and said that he would look at them again in the evening.
+
+  The libraries stand open. I walked the Throne’s own yesterday, room after room of empty niches, and the swallows have nested in the catalogue-presses.
+
+  I walked the north side of the library as well, and came to the Room of the Stars, which I had never entered without a reader at my elbow. The forty niches are empty, and every label is still in its place: the star-tables, the eclipses, the river’s calendar, the book of the great comet. The swallows have made the room their own and go in and out by the high window. I stood a while, and nobody came to ask my business.
+
+  The palace is cold now, except for the kitchen, where the household has drawn together round the oven. The cook sends my supper up to my desk, and I say thank you to the bowl, which she says is the one thing in the palace that has kept its manners. Her boy has drawn the whole palace on the inside of the kitchen shutter in charcoal, to show where the warm places are, and has put the kitchen in the middle and made it very big. The King’s man came for the shutter this morning, and was careful of the drawing, and carried it up.
+
+  The King asks after books the way an old man asks after friends. I tell him what I can.
+
+  The King walks in the mornings, along the north gallery, with one hand on the wall. He stops at the doors of the rooms and does not go in; he asks what was kept in each, and I tell him, and he nods. Once he asked me to open the door of the Room of the Stars, and stood on the threshold, and said that it was smaller than he remembered.
+
+  In the evenings he has me say what I remember, there being nothing else to read. I gave him the play of the borrowed goat as far as I had it, and he laughed at the place where the goat eats the contract, and then asked me who made it. I did not know. He said that it did not matter, and then he said it again, more quietly.
+
+  I write this on a quire of good paper from the stores, which the steward gave me without asking what for. I said that it was to write on, and he said that was what it was for, and went away, and came back with a second quire. I have done a little each evening. There is no one to hurry me, and I have not told the King how many leaves are left.
+
+  At night I can hear the swallows turning over in the catalogue-presses. The steward says they will leave with the first cold, and I asked him where, and he said south, and I said that I had meant the King, and he did not answer, and put another rug over my knees. We sat a while without speaking, and then he went down, and I trimmed the lamp.
+
+  He has asked for this account when it is finished. I am writing it slowly.

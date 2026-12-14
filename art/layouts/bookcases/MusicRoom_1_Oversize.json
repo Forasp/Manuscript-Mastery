@@ -1,0 +1,74 @@
+{
+ "name": "SM_Bookcase_MusicRoom_1_Oversize",
+ "width": 1.329,
+ "height": 2.397,
+ "depth": 0.756,
+ "tris": 2484,
+ "opening": [
+  -0.337,
+  0.337
+ ],
+ "covers_oversize": true,
+ "rail_height": null,
+ "rows": [
+  {
+   "row": 0,
+   "kind": "shelf",
+   "form": "f",
+   "clear": 0.4675,
+   "depth": 0.5939,
+   "width": 0.6746,
+   "slot_pitch": 0.072,
+   "slots": 9,
+   "x0": -0.3373,
+   "z": 0.145,
+   "y": -0.6259
+  },
+  {
+   "row": 1,
+   "kind": "shelf",
+   "form": "f",
+   "clear": 0.4675,
+   "depth": 0.5939,
+   "width": 0.6746,
+   "slot_pitch": 0.072,
+   "slots": 9,
+   "x0": -0.3373,
+   "z": 0.6375,
+   "y": -0.6259
+  },
+  {
+   "row": 2,
+   "kind": "shelf",
+   "form": "t",
+   "clear": 0.245,
+   "depth": 0.5939,
+   "width": 0.6746,
+   "slot_pitch": 0.036,
+   "slots": 18,
+   "x0": -0.3373,
+   "z": 1.13,
+   "y": -0.6259
+  },
+  {
+   "row": 3,
+   "kind": "cubby",
+   "form": "s",
+   "clear": 0.175,
+   "depth": 0.5939,
+   "width": 0.6746,
+   "slot_pitch": 0.2249,
+   "slots": 3,
+   "x0": -0.3373,
+   "z": 1.415,
+   "y": -0.6259,
+   "cubbies": 3,
+   "cubby_width": 0.2249
+  }
+ ],
+ "slots_total": 39,
+ "slots_per_m": 29.3,
+ "back_finished": true,
+ "carcass_depth": 0.606,
+ "collider_depth": 0.757
+}

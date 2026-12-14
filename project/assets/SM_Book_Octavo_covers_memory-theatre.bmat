@@ -1,0 +1,195 @@
+{
+ "bmat": 1,
+ "base_color": [
+  1,
+  1,
+  1
+ ],
+ "base_maps": [
+  "cover_of-empty-loci.webp",
+  "cover_of-empty-loci_unid.webp",
+  "cover_passions-in-a-divergent-key.webp",
+  "cover_passions-in-a-divergent-key_unid.webp",
+  "cover_places-of-the-house.webp",
+  "cover_places-of-the-house_unid.webp",
+  "cover_recall-hygiene.webp",
+  "cover_recall-hygiene_unid.webp",
+  "cover_the-art-of-seeking.webp",
+  "cover_the-art-of-seeking_unid.webp",
+  "cover_the-memory-of-stones.webp",
+  "cover_the-memory-of-stones_unid.webp",
+  "cover_the-mind-at-work.webp",
+  "cover_the-mind-at-work_unid.webp",
+  "cover_the-theatre-of-places.webp",
+  "cover_the-theatre-of-places_unid.webp"
+ ],
+ "normal_maps": [
+  "cover_of-empty-loci_normal.avif",
+  "cover_of-empty-loci_unid_normal.avif",
+  "cover_passions-in-a-divergent-key_normal.avif",
+  "cover_passions-in-a-divergent-key_unid_normal.avif",
+  "cover_places-of-the-house_normal.avif",
+  "cover_places-of-the-house_unid_normal.avif",
+  "cover_recall-hygiene_normal.avif",
+  "cover_recall-hygiene_unid_normal.avif",
+  "cover_the-art-of-seeking_normal.avif",
+  "cover_the-art-of-seeking_unid_normal.avif",
+  "cover_the-memory-of-stones_normal.avif",
+  "cover_the-memory-of-stones_unid_normal.avif",
+  "cover_the-mind-at-work_normal.avif",
+  "cover_the-mind-at-work_unid_normal.avif",
+  "cover_the-theatre-of-places_normal.avif",
+  "cover_the-theatre-of-places_unid_normal.avif"
+ ],
+ "normal_scale": 1.0,
+ "orm_maps": [
+  "cover_of-empty-loci_orm.avif",
+  "cover_of-empty-loci_unid_orm.avif",
+  "cover_passions-in-a-divergent-key_orm.avif",
+  "cover_passions-in-a-divergent-key_unid_orm.avif",
+  "cover_places-of-the-house_orm.avif",
+  "cover_places-of-the-house_unid_orm.avif",
+  "cover_recall-hygiene_orm.avif",
+  "cover_recall-hygiene_unid_orm.avif",
+  "cover_the-art-of-seeking_orm.avif",
+  "cover_the-art-of-seeking_unid_orm.avif",
+  "cover_the-memory-of-stones_orm.avif",
+  "cover_the-memory-of-stones_unid_orm.avif",
+  "cover_the-mind-at-work_orm.avif",
+  "cover_the-mind-at-work_unid_orm.avif",
+  "cover_the-theatre-of-places_orm.avif",
+  "cover_the-theatre-of-places_unid_orm.avif"
+ ],
+ "roughness": 1.0,
+ "metallic": 1.0,
+ "occlusion_strength": 1.0,
+ "emissive": [
+  0,
+  0,
+  0
+ ],
+ "emissive_strength": 1.0,
+ "uv_scale": [
+  1,
+  1
+ ],
+ "wrap": "clamp",
+ "source": "art/tools/cover_arrays.py",
+ "room": "memory-theatre",
+ "emissive_maps": [
+  "cover_noglow_emissive.webp",
+  "cover_noglow_emissive.webp",
+  "cover_noglow_emissive.webp",
+  "cover_noglow_emissive.webp",
+  "cover_noglow_emissive.webp",
+  "cover_noglow_emissive.webp",
+  "cover_recall-hygiene_emissive.webp",
+  "cover_noglow_emissive.webp",
+  "cover_noglow_emissive.webp",
+  "cover_noglow_emissive.webp",
+  "cover_noglow_emissive.webp",
+  "cover_noglow_emissive.webp",
+  "cover_noglow_emissive.webp",
+  "cover_noglow_emissive.webp",
+  "cover_noglow_emissive.webp",
+  "cover_noglow_emissive.webp"
+ ],
+ "emissive_variants": [
+  [
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   1,
+   1,
+   1,
+   3.0
+  ],
+  [
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   0
+  ]
+ ]
+}

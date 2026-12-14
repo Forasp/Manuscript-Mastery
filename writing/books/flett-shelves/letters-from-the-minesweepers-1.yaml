@@ -1,0 +1,71 @@
+schema: 2
+id: letters-from-the-minesweepers-1
+kind: book
+status: draft
+review: [orcadian-reader]
+title: "Letters from the Minesweepers, and the Answers from Home, 1915–1917, Part I: 1915"
+spine: "MINESWEEPER"
+author: "Magnus Halcro, Deck Hand, R.N.R., and Barbara Halcro, Stromness"
+date: { year: 1915, display: "at sea, and Stromness, 1915" }
+
+stratum: 0
+class: 9
+division: 47
+mark: HAL
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [20, 13, 1.4]
+  mass_kg: 0.3
+  binding: "a house fair copy: plain sea-grey cloth over boards, the open-hand watermark in every leaf; set page for page as the originals were, his letters on Navy-issue paper with the censor’s stamp reproduced at each head, hers on lined notepaper from the shop, set in the order they were written and answered; MINESWEEPER stamped in small plain capitals on the spine, the book’s year larger at its foot, and the volume numeral (I.1 to I.20) on a small plate at the head of the spine"
+  cover: "A plain board in sea-grey cloth, new, with square sharp corners, the first of three alike. Stamped in small plain capitals: LETTERS FROM THE MINESWEEPERS. Below, smaller: AND THE ANSWERS FROM HOME. On the spine, MINESWEEPER, and at its foot, larger than the rest, the year: 1915."
+  condition: pristine
+  colour: "sea grey"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+set: { id: letters-from-the-minesweepers, index: 1, of: 3 }
+room: flett-shelves
+tells: [imprint-checks]
+
+text: |
+  *Letters from the Minesweepers, and the Answers from Home. The first book, 1915. His letters are on Navy-issue paper, each with the censor’s stamp at its head; hers are on lined notepaper from the shop. They are set here as they were written and answered.*
+
+  *At sea, 16 January 1915.* Dear Babs, I am in the Navy now, or as far into it as a trawler goes. They gave me a cap, a number and a paper to sign, and a berth forward with five men in it, which is four more than I would choose. We are a Hull boat with a Buckie skipper. Tell Father I left our boat sound and he is to let nobody near her. Your brother, Magnus.
+
+  *Stromness, 25 January.* Dear Magnus, Father has read your letter four times, and says a Buckie skipper will be a good seaman and a poor talker. Nobody is near the boat. The town is full of sailors off the big ships, all wanting bootlaces and writing paper, and we are sold out of both. The hens have stopped laying in protest. Your sister, Babs.
+
+  *At sea, 9 February.* Dear Babs, still at (a word struck out by the censor) and still sweeping, which is a good word for it, as it is the same as a floor and never done. The grub is fair. The mate cooks like a man getting even with somebody. I have nothing else I may tell you, so take it that I am well and dry, which is more than the mate is. Your brother, Magnus.
+
+  *Stromness, 20 February.* Dear Magnus, eggs are two shillings the dozen, and ours would be too, if the hens would lay. Jeannie Scollay is married to a stoker off one of the big ships, with half his mess at the door. Father’s chest is bad with the frost, but he sits at the shop window and tells the sailors what the weather will do, and is right oftener than they like. Your sister, Babs.
+
+  *At sea, 4 March.* Dear Babs, I have got used to the berth and the five men in it, and they have got used to me, which is a harder thing. We sweep from first light until we cannot see the floats, and then we lie in and the mate cooks, and nobody complains, since it would make no difference. Yesterday the whole sea was flat as a table, with nothing on it but ourselves and the gulls. Tell Father I have not yet been seasick, which he will want in writing. Your brother, Magnus.
+
+  *Stromness, 15 March.* Dear Magnus, Father has had your letter in his waistcoat pocket for a week and shows it to everybody who comes in for a bootlace. A band came ashore from one of the big ships on Saturday and played on the pier, and the whole town came down in its Sunday coat on a Saturday. I have sent a parcel, a cake, a bar of soap and some writing paper, which I hope the Navy will not think too forward. The hens laid on Tuesday, and Father has written it in the book. Your sister, Babs.
+
+  *At sea, 14 April.* Dear Babs, the skipper said nine words today, a record. Your parcel came. The cake went in one sitting and the soap is being kept for Sundays. We have a gull that comes aboard for the mate’s porridge, and it is the only one of us that eats it with a will. Your brother, Magnus.
+
+  *Stromness, 28 April.* Dear Magnus, under the lighting order the shop is shut and the blinds down at dusk, and I do the books at the kitchen table and Father does the talking. He wants to know what engine the trawler has, and whether she rolls, and says you are to answer the second question first. Your sister, Babs.
+
+  *At sea, 6 June.* Dear Babs, she rolls. Tell Father she would roll on wet grass. It is light near all night now; I came on deck at midnight and the sky was as light as a winter forenoon. Tammie nories in rafts on the water, diving as we come up, as if we were a fright to them. Your brother, Magnus.
+
+  *Stromness, 24 July.* Dear Magnus, no regatta this year, and the harbour looks undressed without it. The sailors play football on the park on Saturdays, and the boys of the town watch them and learn words. Father’s chest is better, and the hens have forgiven us. I have joined the ladies’ Work Party and am knitting you socks, with the heel done the hard way. Your sister, Babs.
+
+  *At sea, 12 August.* Dear Babs, the heat has been on us a week, and the sea is as flat as a dish, and the gull goes about with its beak open. We have a new hand since Friday, a Peterhead man with a beard like a hedge, who sleeps in his sea-boots and has taught the gull to take bread from his fingers. The mate says that if the gull is to be fed the gull is to wash up. It has not, as yet. Your brother, Magnus.
+
+  *Stromness, 25 August.* Dear Magnus, you are to tell the Peterhead man that if he feeds the gull he is to answer for it at Michaelmas. The Work Party has had a letter of thanks from a ship whose name is not to be told, which says the socks are the best in the Fleet, and the Secretary has read it out twice, once to the members and once to the draper. Father says he could have told them that. I have done a heel without looking, and it is not a bad one. Your sister, Babs.
+
+  *At sea, 20 September.* Dear Babs, we had a blow on Thursday that would have kept every Stromness boat in, and we were out in it, because sweeping does not stop for weather. Nobody hurt, only the mate’s pride and the crockery. A Lewis man has joined us. He sings at the winch, in Gaelic, and nobody minds. Your brother, Magnus.
+
+  *Stromness, 9 October.* Dear Magnus, the socks went off on Monday with a muffler and a pair of mittens, for you and not the Lewis man, unless he is cold, in which case share. I am to tell you the Work Party’s socks are better than Kirkwall’s. Peggy Groat is engaged to a cooper from the Ness. Your sister, Babs.
+
+  *At sea, 30 October.* Dear Babs, nothing has come from you for a fortnight, and I know why, and it is the post, which goes round by way of every port in the North Sea before it finds a trawler. The Lewis man says that in his experience a parcel comes when a man has stopped expecting it, and he has stopped, so perhaps I shall. It is cold now, and the sea goes by the colour of slate. We have had no bad weather this week, only grey. Your brother, Magnus.
+
+  *Stromness, 14 November.* Dear Magnus, I went to ask at the post office, and the clerk says that parcels for the trawlers go by way of the Fleet’s mails and arrive when they arrive, and he is sorry, and so am I. The town is quiet with part of the Fleet at sea, and Father has been out at the shop door looking for sailors to tell about the weather. The wind is round to the north. Your sister, Babs.
+
+  *At sea, 4 December.* Dear Babs, still no parcel, but the Lewis man says it is on its way, because his mother has told him so in a letter, and she is generally right. We were in port two nights this month, and I slept in a bed that did not move, and could not sleep for the quiet. The skipper looked at the mate and the mate looked at the skipper and nobody said anything, which is the usual order. Your brother, Magnus.
+
+  *Stromness, 15 December.* Dear Magnus, Father has bought a turkey for Christmas, the first in this house, and it is being kept in the shed with a very low opinion of everybody. A joiner has made Peggy Groat a kist with her name on the lid, and she has shown it to the whole of Victoria Street. The Work Party met on Friday and knitted the whole afternoon without a word, which I am told has not happened before. The parcel should be with you before Christmas, or the Navy has a good deal to answer for. Your sister, Babs.
+
+  *At sea, 26 December.* Dear Babs, Christmas at (a word struck out by the censor), and no leave, but the mate did us a duff with currants in it, and for once it was a pudding and not a punishment. The socks fit. The Lewis man has the mittens; he was cold. The skipper said “A merry Christmas” at dinner, which was three words more than anyone looked for. Your brother, Magnus.

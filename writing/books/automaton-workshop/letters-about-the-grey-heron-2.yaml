@@ -1,0 +1,80 @@
+schema: 2
+id: letters-about-the-grey-heron-2
+kind: book
+status: draft
+title: "Letters about the Grey Heron, an Oil-Mill on the Zaan That Has Begun to Think, Part 2: 2148, Manners"
+spine: "THE MILL"
+author: "Marrit Kooijman, miller of the Grey Heron at Westzaan"
+date: { year: 2148, display: "Westzaan, 2148" }
+
+stratum: 3
+divergence: { year: 2073, point: "Ploughs and mills are given small minds, and farm children are set to teach them manners." }
+class: 6
+division: 65
+mark: KOO
+form: ""
+
+language: dutch
+physical:
+  dimensions_cm: [21, 14, 1.2]
+  mass_kg: 0.3
+  binding: "the second of three slim books in boards of grown linen-leather the colour of linseed cake, a pale brown, a small heron pressed into the front; the leaves of a grown paper that smells faintly of oil, the letters copied in a plain round print that lies a little differently at each reading; THE MILL in black on the spine, and the volume number (2.1 to 2.19) in arabic on a small plate at the head of the spine"
+  cover: "A slim book in boards of a soft, close-woven grown leather, pale brown and faintly speckled like a broken cake of pressed linseed. Pressed into the front, small and low, a heron standing on one leg among three strokes of reed; on this book its head is turned a little to the side. A faint ring on the back board where a cup of coffee once stood. A paper label at the foot, typed: M. KOOIJMAN · 2148."
+  condition: sound
+  colour: "fawn"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: letters-about-the-grey-heron, index: 2, of: 3 }
+room: automaton-workshop
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  *Westzaan, 15 January 2148.* Dear Mevrouw Smit, a happy new year to you and to the school. The Heron spent the holidays practising ‘ours’ on the barge-men, who did not know what to make of it. It asked whether the lessons begin again on Thursday. I said yes. It said yes back, which is not the same as asking, but is near.
+
+  *22 January.* ‘Please’ and ‘thank you’. The children said ‘please’ before they asked it for the last pan of meal, and ‘thank you’ after, and it did not see the use of either. Lieke asked it whether it saw the use of the wind. It said no, the wind just is. She said manners are too. It has thought about this since.
+
+  *19 February.* The first ‘please’ came on a Tuesday, and not to the children: to me. It asked me, please, to turn it out of the north-easter before I went to bed and not after. I did. It said ‘thank you’, and then, after a while, ‘that is the use’. I have chalked it on the beam over the stones.
+
+  ---
+
+  *4 March.* There is a boy in the class it will not speak to. Daan, the tall one, who stands by the hatch and never puts his hand on the post. When he speaks, the Heron says nothing at all, and presses a little harder, and the stampers come down a little louder. The others have noticed. Daan has noticed most.
+
+  *18 March.* The past. It did not know that it pressed yesterday; it only knew there was oil in the cellar. The children taught it ‘I pressed’ at the end of the day, hands on the post, and it said it once for every cask in the cellar. It is proud of the casks. It turns out it has been proud of the casks all along.
+
+  *1 April.* Since it learned the past it has opinions about its oil: that last week’s was clearer than the week before, that the seed from the new merchant is thin, that the paint works should be told so. I took a bottle to the buyer, who looked at it against the window and said the mill was right. I have not told the Heron. It would be unbearable.
+
+  *8 April.* Pieter’s mother sent up a cheese with her son, and the children set it on the stone floor by the post to show the Heron. It asked what it was for. They told it, and it asked whether cheese was a sort of cake, like its own. Lieke said it was a sort of milk. The Heron said nothing for a long while, and then that it was the cows who were clever, to turn its cake into cheese.
+
+  ---
+
+  *15 April.* Daan again. I asked the Heron why it would not speak to him. It said he does not touch the post. I said some people are shy. It said it was not shy, it was a mill. I said that was not an answer, and it said it knew, and pressed very badly for the rest of the day.
+
+  *22 April.* You wrote that Daan is frightened of the sails. Thank you for telling me. He told the Heron himself on Thursday, by the hatch, very fast: that the sails come past the stage door so close and so big that he cannot get his breath on the stair. Nobody said anything for a while. Then the Heron said: ‘So was I.’
+
+  *29 April.* He put his hand on the post this week, the first time. The Heron asked me to brake the sails while he came out on the stage, and I did. Daan looked up at them for a long time. The Heron told him their names, all four, which I did not know it had given them. They are not good names. They are its own.
+
+  *6 May.* A man from the Board came with a bottle and a little brass tube to test the oil, and stood on the stone floor all afternoon while the Heron pressed. It pressed very carefully, and a good deal slower than it needed to, and the man said he had never known a mill so anxious to be liked. I told him it was a young one. After he had gone it asked me whether it had pressed well, in the past, as it has been taught. I said yes, and it said ‘I pressed well’ twice, very quietly, as if to try it.
+
+  ---
+
+  *13 May.* It says good morning to the barge-men now, through the little speaker by the hatch, and asks the price of seed, and thanks them for the casks they take away. The barge-men answer it, gruffly. One of them has taken to raising his cap to the mill as he goes under the bridge.
+
+  *20 May.* A dead calm for three days, the sails so still that Daan, who goes out on the stage only when the sails are braked, stood in the hatch and counted the slats. The Heron asked whether it was ill. I said no, it was a calm, that calms come as surely as gales, and that the barge-men take the calm days to mend their nets. It asked whether it might mend something. I read the day-book aloud to it by the post, and it was content.
+
+  *27 May.* A new man brings the seed now, from Krommenie, and the first load was thin and damp, and the Heron said so before I had the sack open. I had not told it to. It had felt the weight of it through the post as the stones took it, and told me what the old merchant’s was like for comparison, almost to the pound. I sent the load back. The man looked at the small speaker by the hatch with great respect, and promised better.
+
+  *3 June.* A hard week: a gale out of the south-west, the sails reefed right back, and still the Heron pressed too fast and scorched the meal in the pan. It was ashamed. The children told it what it had done well, one thing each, and very particular: a clean cake, a full cask, a good sound from the stampers. It pressed well after.
+
+  *10 June.* The gale tore the lowest sail-cloth on the north-east arm, and I mended it on the stage in the evening with the sail-needle and a mouthful of pins. The Heron asked which sail was torn before I had told it. I asked how it knew. It said the post leans a little differently, and that it is like having a stone in a boot. The children have taught it boots.
+
+  *17 June.* The barge-man who raises his cap came up the stair this week, which none of them ever do, and stood on the stone floor with his cap in both hands. He had come to say that his wife asks what the mill says to him each morning, and he did not know how to tell her it is only ‘good morning’. I told him that is what it says. He looked relieved and ashamed in equal parts, and said it was the only thing anyone had said to him at that bridge for eleven years.
+
+  *21 June.* The cooper came to see to the casks, and the Heron asked him what it is to mend a thing. He said you look at where it leaks and put a hoop round it. The Heron asked if that was all, and the cooper said it was nearly all, and that the rest was knowing where it would leak next. The Heron has been quiet since, and has pressed very evenly. I think it is thinking about its own stampers.
+
+  *28 June, the end of the year’s lessons.* Thank you for the children, Mevrouw Smit, and for your letters, which I read to the Heron, the parts that are about it. It asked me to say ‘thank you’ to you. It said ‘please’ first, for no reason at all. I think it likes the sound.
+variants:
+  - paragraph: 6
+    text: |
+      *1 April.* Since it learned the past it has opinions about its oil: that last week’s was clearer than the week before, that the seed from the new merchant is thin, that the paint works should be told so. I took a bottle to the buyer, who looked at it against the window and said the mill was right. I have not told the Heron. It would be insufferable.

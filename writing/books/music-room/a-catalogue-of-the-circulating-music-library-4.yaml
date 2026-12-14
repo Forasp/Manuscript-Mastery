@@ -1,0 +1,77 @@
+schema: 2
+id: a-catalogue-of-the-circulating-music-library-4
+kind: book
+status: draft
+title: "A Catalogue of the Circulating Music Library of Mr Josiah Clutterbuck, Music-Seller, of the High Street, Cheltenham, Part IV: Songs, Duets and Glees, Described"
+spine: "MUSIC LIBRARY"
+author: "Josiah Clutterbuck, music-seller"
+date: { year: 1837, display: "Cheltenham, 1837" }
+
+stratum: 0
+class: 7
+division: 20
+mark: CLU
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [20, 12.5, 0.5]
+  mass_kg: 0.09
+  binding: "the last of four slim octavos in printed paper wrappers of lilac, a supplement to the third, the terms of subscription printed inside the front wrapper and the shop’s engraved trade card pasted on the title; MUSIC LIBRARY in black on the spine, and the volume numeral (IV.1 to IV.20) in roman on a small plate at the head of the spine"
+  cover: "A thin pamphlet in a lilac paper wrapper, the crispest of the four, printed in black within a ruled border with the shop’s name and a small engraved lyre, and under it Songs, Duets and Glees, Described. A small printed slip is pasted at the foot of the front wrapper: Music changed Tuesdays and Fridays, as before. MUSIC LIBRARY in black down the spine, and a small plate at its head."
+  condition: sound
+  colour: "lilac"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: a-catalogue-of-the-circulating-music-library, index: 4, of: 4 }
+room: music-room
+tells: [imprint-checks]
+
+text: |
+  *A Catalogue of the Circulating Music Library of Josiah Clutterbuck. Part the Fourth: Songs, Duets and Glees, Described. 1837.* The songs are described and their words not printed, since a subscriber who reads the words of a song in a catalogue feels she has sung it, and does not borrow it. I say who should sing each, for how long, how hard it is, and what it is for. That is all a song is, to a music-seller.
+
+  A ballad of the sea, for a gentleman of middle voice, with a storm in the second verse and a calm in the last. It lasts five minutes, which is two minutes longer than a company will listen to a storm. Recommended to gentlemen who have been to sea, and to gentlemen who have been to Weymouth.
+
+  A song for a young lady, very simple, with the pianoforte playing the tune along with her in case she should lose it. Three verses, about a garden. Recommended for a first evening in company, when the young lady is frightened and the company kind. It has been out more than any song I lend, and two copies have been sung to pieces.
+
+  ---
+
+  An air from an Italian opera given in London last season, for a soprano who can go very high and stay there. Long, florid and extremely difficult. I lend it with misgiving to young ladies who heard it in London and wish to sing it in Cheltenham, and I put the simple song in the same parcel, without charge, against the evening going badly.
+
+  Duets for soprano and tenor, of a tender character. Lent on the terms of the pianoforte duets in the first part, with the mother in the room. The tenor is generally a curate. I have no objection to curates. I observe only that a curate who borrows tender duets in the spring is very often married by the autumn, and that nobody thanks the library.
+
+  Comic songs, for a gentleman with a face for them, at the end of an evening and never the beginning. They are short, and depend on the singer’s pauses. A gentleman who cannot pause should not borrow them. One subscriber borrowed every comic song in the library in a single winter, and was not, by report, asked out again until Easter.
+
+  ---
+
+  Glees for three and four men’s voices, without accompaniment, for the gentlemen’s glee club that meets at an inn on the Tewkesbury Road. Lent by the set, a copy for each voice. They come back smelling of the inn. The club does not so much sing them as debate them, and has asked me to settle a dispute about a pause, which I have declined to do.
+
+  Sacred songs, for Sunday evenings at home, when the pianoforte is open and the dance music put away. Grave, short and not difficult. They are borrowed in Lent by subscribers who return the waltzes for the purpose, and exchanged back for the waltzes after Easter, on the Tuesday, which is always my busiest day of the year.
+
+  A loyal song on the accession, published this summer, for any voice, with the whole company to join in at the end. It is not difficult. It is not, either, very good. It has been out every night since July, and will be, I expect, until the town tires of the new reign, which I do not look for in my lifetime.
+
+  ---
+
+  Songs with the guitar, in the Spanish style, for a young lady who has borrowed the guitar music of the second part and wishes now to sing to it. They are short and low and suit a voice that is not large. A large voice should not attempt them. It will bury the guitar, and the guitar is the point.
+
+  Scotch and Irish airs, set for the drawing-room with a part for the harp or the pianoforte, each a few minutes long. They want a singer who can be plain. A Scotch air sung with ornaments is like shortbread with icing on it: it has been done, and the person who did it has been forgiven, but not by me.
+
+  Songs from the English operas of the last twenty years, for the lady who has been to the theatre at Bath and wishes to be thought to have been to London. They are tuneful, brisk and not difficult, and the pianoforte part can be played with one hand by a mother who is also pouring tea. Three of them are sung in every house on the High Street, so that a visitor may hear the same one on four successive evenings and be assured of its merit.
+
+  Songs of the hunting-field, for a gentleman of full voice who has a horse, or has had one. They are loud and short and meant to be sung standing, with a glass. I lend them in the autumn only, and lend them twice, because they come back with a crack in the binding where the gentleman struck the table on the last verse. A subscriber who sings them sitting down is not, in my opinion, a hunting man.
+
+  Songs for the harp, with the accompaniment set so low that the singer may be heard only by those who lean forward. They are lent to young ladies of delicate habit and to one gentleman of Pittville, who plays the harp himself and has never been known to lean. I have marked each of these in pencil on the wrapper with the word Soft, in case the subscriber should forget it in the excitement of the evening.
+
+  Duets for two sopranos, for sisters, and for any two young ladies who are friends and will not remain so if one is made to take the lower part. I lend them in pairs of copies, a part to each, and I put a small slip in the wrapper: Change at the half. It has been said in the town that this slip has prevented more quarrels than the vicar. I do not look for credit.
+
+  Songs on the pleasures of a country life, composed for the most part in London by gentlemen who have not left it since childhood. They are very green. They ask for a shepherd, a brook and a rather small cottage, and a singer must be able to look pleased in front of all three. They are asked for in January, when the pleasures of a country life are most distant, and in July not at all.
+
+  Four-part songs for the Cheltenham Harmonic Society, which meets over the saddler’s on the first Monday and takes the music for the whole quarter at once, on a single receipt signed by the secretary. They keep it very clean. I have a suspicion, since the pages come back so white, that they do not so much sing the pieces as consult them, and that the Society’s real business is the supper afterwards.
+
+  Songs for the Pump Room season, which are not sung in the Pump Room, whatever the title-pages may say. They are slight and pretty, and are asked for by visitors who have taken the waters and wish to take home something that can be played in the drawing-room at Leeds. I mention that they are better sung by visitors than by townspeople, and that nobody has ever explained why.
+
+  Songs of the sailor’s return, of which I keep nine copies, and of the soldier’s return, of which I keep two. The difference is an old one in this shop and I have not examined it. A song of a returning sailor is written for a high voice and a happy ending, and a soldier’s for a middle voice and a short one, and the subscribers borrow accordingly.
+
+  That completes the catalogue. It holds what my shelves hold in the summer of 1837, and they will hold more by Christmas, the London parcel being late already. Subscribers will find the music changed twice a week, as before, each piece a little softer at the corners than when it came, and, I hope, a little the better for so many hands.

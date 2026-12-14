@@ -1,0 +1,218 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_Bookcase_ReadingRoom_2_Back",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.909648,
+        0.8075,
+        0.016
+      ],
+      "pos": [
+        0.0,
+        0.9825,
+        -0.016
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_ReadingRoom_2_Plinth",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.909648,
+        0.0875,
+        0.429785
+      ],
+      "pos": [
+        0.0,
+        0.0875,
+        -0.429785
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_ReadingRoom_2_Shelf0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.909648,
+        0.0125,
+        0.250982
+      ],
+      "pos": [
+        0.0,
+        0.1875,
+        -0.270982
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_ReadingRoom_2_Shelf1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.909648,
+        0.0125,
+        0.250982
+      ],
+      "pos": [
+        0.0,
+        0.5325,
+        -0.270982
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_ReadingRoom_2_Shelf2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.909648,
+        0.0125,
+        0.250982
+      ],
+      "pos": [
+        0.0,
+        0.8775,
+        -0.270982
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_ReadingRoom_2_Shelf3",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.909648,
+        0.0125,
+        0.250982
+      ],
+      "pos": [
+        0.0,
+        1.185833,
+        -0.270982
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_ReadingRoom_2_Shelf4",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.909648,
+        0.0125,
+        0.250982
+      ],
+      "pos": [
+        0.0,
+        1.494167,
+        -0.270982
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_ReadingRoom_2_SideL",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.077134,
+        1.2,
+        0.429254
+      ],
+      "pos": [
+        0.986782,
+        1.2,
+        -0.429254
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_ReadingRoom_2_SideR",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.077134,
+        1.2,
+        0.429034
+      ],
+      "pos": [
+        -0.986782,
+        1.2,
+        -0.429034
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_ReadingRoom_2_Top",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.909648,
+        0.305,
+        0.429785
+      ],
+      "pos": [
+        0.0,
+        2.095,
+        -0.429785
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

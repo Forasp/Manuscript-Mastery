@@ -1,0 +1,44 @@
+schema: 2
+id: signals
+kind: book
+status: draft
+review: [orcadian-reader]
+title: "Signals"
+spine: "SIGNALS"
+author: "Morgan Flett, the Eleventh Keeper"
+date: { year: null, display: "the Margin, house-years 19 to 38 of the Eleventh Keeping" }
+
+stratum: 0
+class: 4
+division: 50
+mark: FLE
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [15, 9.5, 0.8]
+  mass_kg: 0.07
+  binding: "a small notebook of the Chandlery’s squared paper, sewn into plain grey card covers with linen thread; written in soft pencil; the house’s open-hand watermark in the lower margin of every leaf"
+  cover: "A small, plain notebook in grey card, the corners soft and rounded with handling. A pencilled label in a small upright hand: SIGNALS. A narrow slip of ruby-red glass, of the kind slid in front of a lamp to colour it, is tucked into the pages as a bookmark and shows at the top edge like a red tab. A faint scorch on the back cover, the shape of a lamp chimney’s rim."
+  condition: sound
+  colour: "grey"
+
+length: fragment
+drop_cap: false
+yield: { read: 2, shelve: 1 }
+clues: [C-12]
+room: cipher-cabinet
+tells: [imprint-checks]
+
+text: |
+  *Signals tried, and when. In case the hand can read light.*
+
+  House-year 19. Night, by my reckoning. The bull’s-eye lamp from the Chandlery, and the long corridor past the Map Gallery, which runs straighter and further than it ought. Showed Selvar’s character down it: one white flash every thirty seconds. An hour. It is the only thing I know how to say to someone I can’t see.
+
+  House-year 20. Morse, slower than I’d send at sea. OIL FOUND. DRAWER STICKS. THANK YOU.
+
+  House-year 23. If the hand reads light, it may not read Morse. Sent the alphabet, A to Z, one letter a night, so it could learn at its own pace.
+
+  House-year 31. Nothing. Nothing was the reply at the light, too, and the ships were there.
+
+  House-year 38. Showed the character again tonight. Not to be answered. So the corridor has seen it.

@@ -1,0 +1,71 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_ChapelOfRitesStoneFontCarved_0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.364794,
+        0.183175,
+        0.354359
+      ],
+      "pos": [
+        -0.000821,
+        0.183479,
+        0.014897
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_ChapelOfRitesStoneFontCarved_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.315254,
+        0.180803,
+        0.307023
+      ],
+      "pos": [
+        0.000695,
+        0.552202,
+        0.02071
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_ChapelOfRitesStoneFontCarved_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.375088,
+        0.180463,
+        0.386851
+      ],
+      "pos": [
+        -0.000318,
+        0.918892,
+        -0.000765
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

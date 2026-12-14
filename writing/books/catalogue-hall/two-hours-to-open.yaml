@@ -1,0 +1,80 @@
+schema: 2
+id: two-hours-to-open
+kind: book
+status: draft
+title: "Two Hours to Open: Rules for the Staff of the Deposit Doors of the Hour-Banks of East Anglia"
+spine: "TWO HOURS"
+author: "the Clearing Office of the East Anglian Hour-Banks, Ipswich"
+date: { year: 2141, display: "Ipswich, 2141" }
+
+stratum: 3
+divergence: { year: 2047, point: "Hours become money: time can be banked, paid and inherited, and every wage is paid in it." }
+class: 0
+division: 70
+mark: TWO
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [19, 12, 0.7]
+  mass_kg: 0.08
+  binding: "a slim staff manual in a cover of grown cork-leather the colour of strong tea, with a narrow window in the front through which a slow bead of light runs down a groove and back; TWO HOURS in white on the spine, and the part number in arabic on a small plate at the head of the spine"
+  cover: "A slim, soft-cornered manual in dark brown cork-leather, grained like bark and slightly warm to the hand. Let into the front cover, a narrow upright groove behind clear resin, in which one small bead of pale light slides slowly down to the foot and back up again. Plain white lettering: TWO HOURS TO OPEN. Below it, small: Clearing Office, East Anglian Hour-Banks. Staff copy. A locker number scratched into the back cover with a pin."
+  condition: sound
+  colour: "dark brown"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: catalogue-hall
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  *Two Hours to Open. Rules for the staff of the deposit doors, issued by the Clearing Office of the East Anglian Hour-Banks, Ipswich, 2141, to every new member of door staff. Read it before your first opening, and leave it in your locker after.*
+
+  **Why two.** A deposit door opens only when two of the bank’s staff each pay an hour of their own into it. This is not to make the work slow. It is so that nobody opens the vault lightly, since it costs them, and nobody opens it alone, since it cannot be done. No hour-bank in the region has ever been robbed through its door.
+
+  Each of the two lays a palm on the door and pays one hour. You will feel it go: a small tiredness, as after a walk. The hour is refunded to your wage at the month’s end, less nothing. The door does not care whose hours they are. It cares that there are two of them.
+
+  **Your first opening.** It is made with a senior member of door staff standing behind the pair, who says nothing and touches nothing. When the door has opened, the senior signs the door book beside your names and tells you one thing you did well. It is always a small thing, and it is always true.
+
+  ---
+
+  **Whose hours.** Your own, from your wage account, and nobody else’s. The door would take a customer’s hour as readily as yours, which is exactly why the rules do not. You may not pay for a colleague, nor a colleague for you, and you may not borrow from the bank’s float to open the bank’s door. The Clearing Office has heard every argument for it.
+
+  **Customers.** They will offer. A woman in a hurry at the counter will say she will pay your hour herself, and mean it kindly. Thank her and refuse. A vault opened by whoever pays for it is not a bank. It is a toll-gate, and the Office does not run toll-gates.
+
+  **The door book.** Every opening is written in the door book, with the names of the pair, the reason, and the time of day: a deposit, a withdrawal, an audit. The time is for the book, and not for the door, which does not know it. Write plainly, in a hand the next clerk can read. A page with a blot on it is an honest page; a page with a name scraped out is a matter for the Office.
+
+  **When you have no hour.** At the month’s end some of you will be down to minutes. Say so. Door staff are paid in hours like everyone else and spend them like everyone else, and there is no shame in it. The duty manager will find another pair, or the Office will advance you an hour against your wage. Never try to pay in minutes. A door paid short stays shut, and gives nothing back.
+
+  **Your slip.** Each opening shows on your slip as a line of its own: an hour paid, and, when the refund comes, an hour returned. If the returning line is missing when the refund is due, tell the duty manager that day. The Office has never lost an hour, and it has twice mislaid a line, and it would like to hear of the third before you do. Keep your slips until the year is out.
+
+  ---
+
+  **After an opening.** Sit down. Drink something. Do not open twice in one shift unless the duty manager asks, and do not open three times whoever asks. The tiredness is small, and it adds up, and a tired pair makes mistakes at the counter that no door can mend.
+
+  **The bead on this cover.** It runs down the groove once in an hour, and back up in the next. It is not a clock and does not tell you the time; it is there to remind you what an hour is. After an opening, watch it for a minute. Staff find that this is a better rest than tea, and cheaper.
+
+  **The manager who paid alone.** You will have heard of the branch manager at Stowmarket who, on a night when the other of the pair had not come in, laid a palm on the door and paid alone: an hour, and another, and another, all night, believing it would open for enough of one person. It does not. By morning a whole day had gone into the door, and the vault was shut.
+
+  The Office refunded the day, after an inquiry that took rather longer. The manager slept for most of a week, came back, is a good manager still, and tells the story to every new pair at Stowmarket. It is told here so that nobody else need learn it the same way. The door counts to two. It does not count any further.
+
+  **Counting the day.** At closing the duty manager counts the day in hours and not in coins: the hours paid in at the counter, the hours paid out, and the hours owed to staff for openings, which are refunded at the pay-day and not before. The three must come to nothing between them. If they are out by a minute, count again. If they are out by an hour, telephone the Office, and do not open the door for any reason until it has called back.
+
+  ---
+
+  **The night opening at Felixstowe.** Last spring a girl of nine came to the Felixstowe branch after closing, with her mother. Her savings book showed three years of pocket-minutes, enough for a whole afternoon, and the school coach for Southwold left at six in the morning. Her minutes had been paid into the vault that day in error, instead of out. The only staff in the building were the cleaner and the night porter.
+
+  Both are on the bank’s staff, and both are paid in hours. Both laid a palm on the door and paid, and it opened for them as it would have for the Chief Clearer, and the girl’s savings were counted out into her own hand. The Office has ruled the opening proper in every respect, and refunded both hours. The porter asked that it be written down that he would do it again.
+
+  **The oldest door.** The oldest deposit door in the region is at Bury St Edmunds, and its plate is worn pale in two places the size of a palm, by the pairs of nearly a century. The staff there are proud of it, and polish it on Fridays with a dry cloth and nothing else. New staff are taken to see it in their first week. They are asked to put a hand on the worn place, and to say nothing, and most of them do not.
+
+  **School parties.** On the second Tuesday of the month a branch may admit one class from the town to watch an opening. The children stand behind the line on the floor and may ask what they like, and the pair pays its hours as for any other opening. A child may not pay. A child’s minutes are for the sweet-shop and the pier at Southwold, and the Office would like them to stay there for as long as they can.
+
+  **When you are ill.** A pair with a cold may open, but the door takes the same hour from a tired palm as from a rested one, and the tired feel it more. Say so to the duty manager, and ask to come off the roster for the day. No mark is made on your record for a cold. A mark is made for a member of staff who opens ill and faints at the counter, because that is a customer’s afternoon spent waiting.
+
+  **What the door is.** It is not clever. It does not know who you are, or whether you are honest, or whether it is day or night. It knows that two palms have each paid an hour, and it opens. Everything else is in these rules, and in you. If a day comes when you pay and do not feel the hour go, stop, tell the Office, and take a week off.
+variants:
+  - paragraph: 3
+    text: |
+      Each of the two lays a palm on the door and pays one hour. You will feel it go: a small tiredness, as after a walk. The hour is refunded to your wage at the week’s end, less nothing. The door does not care whose hours they are. It cares that there are two of them.

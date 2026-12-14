@@ -1,0 +1,42 @@
+schema: 2
+id: the-little-book-of-keys
+kind: book
+status: draft
+title: "The Little Book of Keys: Harmony for Children"
+title_original: "Das kleine Buch der Tonarten: Harmonielehre für Kinder"
+spine: "DAS KLEINE BUCH DER TONARTEN · WEISS"
+author: "Clara Weiss, teacher of the pianoforte"
+date: { year: 1858, display: "Bremen, 1858" }
+
+stratum: 0
+class: 7
+division: 10
+mark: WEI
+form: ""
+
+language: german
+physical:
+  dimensions_cm: [14, 21, 0.8]
+  mass_kg: 0.15
+  binding: "an oblong music primer in pale blue printed paper boards with a black cloth spine; thirty-two leaves, with engraved staves printed on every left-hand page; a child’s pencilled fingering here and there, and a page corner turned down at the fourth lesson"
+  cover: "A small oblong book, wider than it is tall, in faded pale-blue paper boards. Printed across the front in black: a single stave of five lines, and hanging from it on thin ribbons, seven little old-fashioned door-keys in a row, the first with a bare bow and each after it with one more notch cut in its bit than the one before. The title is set beneath in a neat Gothic type. A child has drawn a face, in pencil, on the treble clef."
+  condition: worn
+  colour: "pale blue"
+
+length: fragment
+yield: { read: 1, shelve: 1 }
+teaches: [music-room:order-of-sharps]
+puzzles: [music-room.key-rack]
+room: music-room
+tells: [imprint-checks]
+
+text: |
+  ## The Fourth Lesson: Of the Sharps
+
+  Children, the keys come in at the door like pupils, each carrying one sharp more than the one before. Learn them in order, and you will never be lost.
+
+  C has no sharps at all. It is the plainest key, and none the worse for it. G has one sharp. D has two. A has three. E has four. B has five. F sharp has six, and wears them all at once, and is a little vain.
+
+  Say them over at the piano every morning before your scales: C, G, D, A, E, B, F sharp. Each stands five steps above the last.
+
+  A child who knows her sharps can open any score in the house and know at once where she is. A child who does not will play wrong notes with great confidence, and I shall hear them from the kitchen.

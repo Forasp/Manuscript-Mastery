@@ -1,0 +1,79 @@
+schema: 2
+id: the-great-roof-over-the-betuwe
+kind: book
+status: draft
+title: "Notes on the Great Roof over the Betuwe: Glazing, Mending and the Ribs"
+spine: "GREAT ROOF"
+author: "Lotte Bakhuizen, roof engineer of the Water Board, Tiel"
+date: { year: 2108, display: "Tiel, 2108" }
+
+stratum: 3
+divergence: { year: 2041, point: "The drowned lowlands are roofed in glass, and orchards are taught to fruit by lamplight." }
+class: 6
+division: 60
+mark: BAK
+form: ""
+
+language: dutch
+physical:
+  dimensions_cm: [18, 11, 1.5]
+  mass_kg: 0.25
+  binding: "a field notebook in boards of grown cork-leather the colour of wet clay, faintly warm in the hand, a loop of brass wire at the spine for a stylus; the leaves of a grown paper that sheds water, printed in a close crew-notes type that lies a little differently at each reading; GREAT ROOF in black on the spine, and the part numeral in arabic on a small plate at the head of the spine"
+  cover: "A squat field notebook in boards of a soft grown cork-leather, the dull grey-brown of wet clay, slightly warm to touch and dimpled like cork. A loop of brass wire runs down the spine, empty of its stylus. On the front, stamped in black, the Water Board’s plain mark of three wavy lines under a low arch. The fore-edge is stained with a pale tidemark of salt, and one corner has been gnawed, not by a mouse."
+  condition: worn
+  colour: "umber"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: automaton-workshop
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  *Notes for the roof crews of the Water Board, Tiel section, revised spring 2108. Read them before your first walk, and again after it, when you will understand them.* The Tiel roof covers the Tiel rows: kilometres of glass on ribs, under the sea, with the orchard lit below it. You will work it from both sides. Outside crews go down in suits; inside crews go up ladders.
+
+  Walk the ribs, never the glass. The glass will take you; it was made to take the sea. But a boot on glass leaves a print, and a print gathers silt, and silt is a shadow on a tree for a year. The growers will find out which crew it was. They always do.
+
+  The ribs. Each is a steel arch from pier to pier, the piers sunk in the old river clay, with a walk along its back the width of two lead boots. Clip on at every pier. Over the roof the water is never so deep that you cannot see the surface as a brightness, and never so clear that you can see the next pier. Trust the line.
+
+  The suit. Check it twice at the lock and once at the first pier. The lead boots hold you to the rib in a current, but they will not hold you if the line is not clipped, and the line is clipped on every pier because the crew before you did the same. Never go out alone: a crew of three, the third at the lock with the log. When the lock says come in, you come in, whatever you are in the middle of.
+
+  ---
+
+  The panes. Each is a double sheet in a frame, sealed with a grown gasket from the Board’s beds at Geldermalsen. Seals weep before they fail. A weeping seal shows inside as a bead of water on the frame. Report every bead. A bead is a morning’s work; a drip is a pane, and a pane is a fortnight and a grower’s goodwill.
+
+  The gasket beds. The seals are grown in the Board’s beds at Geldermalsen and cut to length at the yard, and the spares are kept wet in tanks until the morning they are used. A dry gasket looks perfect and fails in a season. Ask the yard for the date it was cut, and if the clerk cannot say, send it back.
+
+  Anchors. The glass is rated for an anchor dropped by a careless barge, and the Board insures it against the ones that drag. When you find a cracked pane in a straight line of cracked panes, the insurers will want the rib, the pane, the hour and the name of the barge. You did not see the barge. Nobody has ever seen the barge.
+
+  The lanes. The barge lanes over the roof are marked by yellow buoys, and a barge that stays in its lane never touches the glass. Most do. The ones that do not are generally the ones with a new captain, in a fog, in a hurry, and the insurers’ files will tell you the hour by the number of pears on the floor of the row below. Report every strike, even a scrape; scrapes are what the insurers use to prove the rest.
+
+  The seep channels. Inside, under every rib, runs a channel that takes the condensation off the glass in the morning and whatever comes through a weeping seal, and carries it to the pump-houses on the dykes. Clear the channels in October. The pears drop their leaves into them as if they had been asked to.
+
+  The pump-houses. Every pump-house on the dyke has a man, or a woman, who has been there twenty years and will tell you which rib is weeping before you have been told. Go and see them each autumn, and take them something from the orchard. They keep the other record of the roof, the one in the water that comes up, and it is the better one.
+
+  ---
+
+  The outside. Mussels settle on the backs of the ribs in summer and are scraped off in September; the crews take them home, and that is the only perk of the job. Weed on the glass is the divers’ business, and the shoals that cross the roof and throw shadows down the rows are nobody’s, though the crews will be blamed for them.
+
+  The sun-shafts. Where the Board’s shafts come down from the collectors on the surface, the glass under them is the most valuable on the roof. Never stand in a shaft. A diver in a shaft is a shadow the shape of a diver on a pear tree, and the growers keep a name for every crew member who has done it. Gulls on the collectors are the shaft crew’s problem.
+
+  At night. If you are out on the roof after the hour the lamps change, look down. The rows are lit under you, white or honey, row after row, and you can see the growers walking between the trees. It is the best thing about the work. Do not look long. You are in the sea, and the sea does not care how lovely it is underneath you.
+
+  The rows. The inside crews will tell you the orchards under the roof are a different country, and they are right: the Conferences of the north rows are not the old Wildemans of the south rows, and the two growers have not spoken since the roof was hung. Never carry news between the rows. You will be thanked at one end and not at the other.
+
+  ---
+
+  Mending. You cannot take a pane out into the sea. The outside crew sets a cap over it first, a steel blister sealed to the ribs on either side, and the pumps empty the cap. Then the inside crew takes the old pane down into the air, and puts the new one up, from a ladder stood among the branches. Tell the grower before. Not after.
+
+  The cap. A steel blister is heavy and wants six hands to set. Do not hurry it. The seal along the ribs is the whole of the repair, and a cap that is set quickly will lose its seal at the third pump-stroke, with a diver on the wrong side and a grower with a ladder on the right. We have not lost anyone yet. That is a thing to say quietly, and often.
+
+  The tree. The grower will ask you not to stand the ladder on the roots, not to shake the branches, not to drop anything and not to talk loudly. Do as she says. A tree that has had a pane changed over it may drop its fruit early, and the Board pays for the fruit. The grower will also offer you coffee. Accept it.
+
+  Afterwards. When the pane is up and the cap is off, the inside crew stays an hour to see that the new glass does not weep. Do not leave before the hour is out. The grower will offer more coffee. By then you will understand that coffee, in this trade, is the report.
+
+  A note for the Board, which reads these. The roof over Tiel is more than sixty years old. Each year we change more panes than the year before, and each year the seals weep sooner. It will not fail in my time, but in the end it will cost more to mend than it cost to build, and someone will have to say whether the pears are worth it. I asked a grower. She said yes before I had finished asking.
+variants:
+  - paragraph: 2
+    text: |
+      Walk the ribs, never the glass. The glass will take you; it was made to take the sea. But a boot on glass leaves a print, and a print gathers silt, and silt is a shadow on a tree for a year. The growers will find out which crew it was. They nearly always do.

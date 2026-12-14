@@ -1,0 +1,79 @@
+schema: 2
+id: minutes-of-the-caban-of-ponc-yr-allt-3
+kind: book
+status: draft
+review: [welsh-reader]
+title: "Minutes of the Caban of Ponc yr Allt, Dinorwic Quarry, Kept in the Dinner Hour, Part III: The Year of the Caban Eisteddfod"
+title_original: "Cofnodion Caban Ponc yr Allt"
+spine: "CABAN"
+author: "the Caban of Ponc yr Allt, Dinorwic"
+date: { year: 1895, display: "Llanberis, 1895" }
+
+stratum: 0
+class: 3
+division: 80
+mark: CAB
+form: ""
+
+language: welsh
+physical:
+  dimensions_cm: [20, 16, 0.9]
+  mass_kg: 0.19
+  binding: "the third of three exercise-books in limp card the dull purple of Dinorwic slate, sewn through the fold with grey thread, a printed eisteddfod programme folded and pasted inside the back cover; the front ringed by the hot base of a tea-can; CABAN in ink on a paper label down the spine, and the volume numeral (III.1 to III.20) in roman on a small plate at the head of the spine"
+  cover: "A limp exercise-book in thin card of a dull slate purple, a perfect brown ring scorched into the middle of the front where a hot tea-can was set down on it, with a second, fainter ring half over the first. The spine label reads CABAN in ink capitals. A corner of folded yellow paper, the programme, shows at the foot of the back cover."
+  condition: worn
+  colour: "purple"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: minutes-of-the-caban-of-ponc-yr-allt, index: 3, of: 3 }
+room: hearth-hall
+tells: [imprint-checks]
+
+text: |
+  *The third book of the caban of Ponc yr Allt, the year 1895. Ifan Hughes, secretary.* Monday, the seventh of January. Frost, and the gallery white. The caban elected Griffith Owen chairman, a married man now, who promised no Latin before Easter. A committee chosen for the caban eisteddfod: the chairman, Owen Parry, Hugh Pritchard for the singing, and the secretary, to write things down and be blamed.
+
+  Friday, the first of February. The committee reported the competitions. An englyn on the tea-can. Penillion, sung to the harp, the harp to be borrowed from the chapel vestry at Deiniolen with the minister’s leave. A recitation. And the best-made tea, made in the caban’s own can on the caban’s own stove, and tasted by the judge without being told whose.
+
+  Monday, the eighteenth. Debate: who shall judge the englynion, since every man in the caban has a cousin in the competition. Resolved, to ask the chairman of the Chicago caban below, who writes englynion himself and is related to nobody up here, so far as he will admit. He accepted, on condition that his own tea be judged by somebody else.
+
+  ---
+
+  Monday, the fourth of March. The letting. The steward came along the gallery and found Hugh Pritchard of Llannerch-y-medd at the face, practising his penillion between blasts, and the rockmen keeping time with their bars. The steward said he had come to set a price, not to hear a concert. He stayed to hear it all the same, and the price was not a bad one.
+
+  Friday, the fifth of April. A collection for Robert Jones Tŷ Isaf, who leaves the face this month after fifty-one years in the quarry, having begun as a boy on the tips. Collected, enough for a walking-stick with a silver band, and a quarter of tea over. He said a stick was for old men, and walked out with it very upright.
+
+  Monday, the twentieth of May. Rules for the tea. Every man’s tea to be made from the same caddy, the same water and the same stove, the difference being the man. Objection, from Owen Parry, that a man’s can is part of his tea, and a new can has no flavour. Allowed: every man to use his own can, the cans to be judged without their lids, so that nobody knows which.
+
+  Friday, the seventh of June. The minister at Deiniolen has given his leave for the harp, on terms: that it be kept dry, carried by four men and not three, and back in the vestry before the Sunday. Resolved, that Hugh Pritchard have the key and the blame, and tune it on the Thursday, and be paid in tea. Owen Parry asked who would carry the fourth corner. Nobody answered, which the secretary takes for a volunteer, and has written down Dic.
+
+  Monday, the seventeenth. The flag. Resolved, that the secretary write to the bandmaster at Llanberis for the loan of the band’s flag for the dinner hours of one week, and offer in exchange the use of the caban for one hour of the band’s practice, with the stove. The chairman struck a Latin word out of the secretary’s draft, and was thanked.
+
+  ---
+
+  Friday, the twenty-first of June. The eisteddfod held in the dinner hours of the week, the caban dressed with a flag borrowed from the Llanberis band and the harp brought up the incline on a wagon, wrapped in two sacks. Present, the whole caban, the Chicago caban, and three men from Ponc Sebastopol who heard the harp and came along the gallery to see what it was.
+
+  The englynion. Nine entered, on the tea-can. The judge said the winning englyn had all its cynghanedd and most of its sense, and that the second had all its sense and none of its cynghanedd, and that he could not in conscience give the prize to the second. The prize, a shilling, to Griffith Owen. The second was the secretary’s. The secretary minutes this without remark.
+
+  The penillion. Four singers, against the harp, each fitting his verses across the tune in the old way, and the caban silent as it has not been since the motion about Anglesey. The prize to Hugh Pritchard, Anglesey man, by the whole caban’s acclamation and the judge’s relief. The Arfon man who proposed the motion in 1893 shook his hand and paid for the beer, on Saturday, in Llanberis.
+
+  ---
+
+  The tea. Fourteen cans entered, without their lids. Judged by Mrs Catrin Owen, the chairman’s wife, who came up the quarry road for the purpose and was given a chair. She tasted every can. The prize, a new tea-can from Caernarfon, to Dic, who has made the caban’s tea since April 1893 and was not told he had been entered.
+
+  Monday, the twenty-fourth. Resolved, the eisteddfod a success, and to be held again whenever the caban feels like it, and not before. Robert Jones Tŷ Isaf came up on his stick to hear the result of the tea, and said it was the best eisteddfod he had seen in this quarry, and he has seen two. A vote of thanks to the harp, taken home unharmed.
+
+  Friday, the fifth of July. The heat. The gallery is an oven by ten and the stone throws it back at noon. Resolved, that for the month of July the dinner hour be taken out on the tip, in the wind, the stove being a nuisance, and the tea to be made on the stove and carried out in the cans like soup. Robert Jones Tŷ Isaf, on his stick, was brought a stone to sit on, and sat, and said the caban had gone soft.
+
+  Monday, the twenty-ninth of July. The letting. The steward came along the gallery, and Hugh Pritchard bargained alone, without singing, and said afterwards that a man bargains best with his mouth shut. The price was fair. The steward, going out, was heard to say that he had almost missed the singing, and had not expected to.
+
+  Friday, the sixteenth of August. Reported, the trip to Rhyl by the excursion train on the Saturday: thirty-one men, nine wives, and a dog that nobody owned. Dic was sick on the train and not on the sea, which he called a point to the sea. Robert Jones Tŷ Isaf took off his boots on the sands and walked into the water to his knees, upright, with the stick, and said it was colder than the quarry pool and a good deal less useful. The secretary, who was present, took no notes, and records it here from the caban’s memory.
+
+  Monday, the second of September. A new boy in the caban, John Elis, aged fifteen, from Bethel, started at the tips and brought up to eat his dinner with the men. Dic, who is no longer the youngest, proposed that the boy be sent along the gallery for the left-handed hammer. Resolved, that he be not sent, the joke being older than the gallery and no man in the caban admitting to have been sent himself. The boy was given tea in Dic’s own can, and said it was good, and was made welcome on that.
+
+  Friday, the fourth of October. The coal. Resolved, that the caban buy its winter coal by the half-ton with the Chicago caban, and have it carted together, and share it by the scuttle on the gallery’s honour, counted. Hugh Pritchard to see the scuttles counted, since nobody else will be believed. The Chicago chairman, who came for the vote, was given tea in a can that proved to be the winner’s, and drank it without remark, to the caban’s great pleasure.
+
+  Monday, the eighteenth of November. A mock trial, the chairman in the chair as judge and the secretary in the dock, charged that at the caban eisteddfod he did enter an englyn having all its sense and none of its cynghanedd, to the discredit of the gallery. The prosecution, Owen Parry, read the englyn aloud twice, to the great distress of the court. The jury found him guilty and sentenced him to write another. The secretary pleaded in mitigation that he had never claimed to be a poet, only the man who writes things down and is blamed, and was fined a penny, to the tea-fund.
+
+  Friday, the twentieth of December. The last dinner hour of the year. Resolved, that the three books of minutes be kept together on the shelf over the stove, where the caban can reach them. Dic’s new can was set on this book while the secretary was writing. It has left a ring. The secretary does not mind. It was very good tea.

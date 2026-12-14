@@ -1,0 +1,73 @@
+schema: 2
+id: notes-on-the-birds-of-satigny
+kind: book
+status: draft
+title: "Notes on the Birds of Satigny, 1816"
+title_original: "Notes sur les oiseaux de Satigny"
+spine: "OISEAUX"
+author: "Suzanne Noverraz"
+date: { year: 1816, display: "Satigny, near Geneva, March to September 1816 (an early copy)" }
+
+stratum: 4
+class: 5
+division: 90
+mark: NOV
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [15, 15, 1.2]
+  mass_kg: 0.12
+  binding: "a small square notebook in sage-coloured paper boards, the corners mended with brown paper, the leaves ruled by hand in a column for each month, with little ink drawings of birds beside the notes in the same hand; OISEAUX on a paper label; each volume a quire, its number drawn small inside a bird’s outline at its head"
+  cover: "A small square notebook in faded sage-coloured paper boards, the corners mended with neat patches of brown paper. A paper label, OISEAUX, in a young woman’s careful capitals, and under it a swallow drawn in ink with three quick strokes. The boards are fresh and only a little rubbed. A rime of frost-white bloom along the edges, thin on this copy, that does not melt."
+  condition: sound
+  colour: "sage"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: recursive
+    trigger: carry
+    ends: counter:fasten
+    note: "Put it down and it is back where you lifted it, like a swallow to its nest. Fasten it, and it stays put."
+yield: { read: 3, shelve: 1 }
+room: loop-stack
+found_in: cipher-cabinet
+tells: [recursive]
+
+text: |
+  *18 March.* I have written in the column for April, the twentieth: swallows. I don’t know why I wrote it. Mother says I am guessing, as Papa guesses the frost. The house martins are not back either. The sky over the Rhône is the colour of a dish-clout, and nothing is singing.
+
+  *24 March.* The starlings have come down out of the vineyards into the village street, a whole quarrelling crowd of them among the hens, too hungry to be shy. Papa says they come down when the hills are hard. A robin in the yard all week, puffed up like a little loaf, at the door for crumbs.
+
+  *2 April.* Lapwings on the wet ploughland below the Allondon, a whole field of them, tumbling about as if the cold had not been told. They are in my book for the second of April every year, and here they were, and Papa says it proves what a regular bird the lapwing is. I did not argue. The robin was at the door again, quite plump.
+
+  *12 April.* The first chiffchaff in the hedge by the wash-house, calling over and over to the cold. A blackcap behind it, I think, but I did not see it, so I have not written it. Mother says I am too particular. A thing seen and a thing heard are two entries, and I will not mix them.
+
+  *20 April.* Swallows over the Allondon at four in the afternoon, three of them, low and tired, and then no more. It is the twentieth. I have kept these notes since I was nine and have never guessed a day before it came. Mother says it was luck. It did not feel like luck. It felt like remembering.
+
+  *29 April.* A wryneck in the old pear tree by the lane, turning its head right round at me like a person in church. It stayed an hour and I stood very still in the lane with the washing basket. Mother called twice. When I came in she said it must have been a good wryneck, and I said it was.
+
+  *4 May.* Swifts, two, screaming high over the church tower in the grey, and then none. Every year I think they will not come and every year they do, but this year it was a near thing. Papa lifted his hat to them, which he does, and then pretended it was for the pastor.
+
+  *20 May.* House martins back under the eaves of the press-house at last, fewer than any year in my book, building slowly in the wet with mud that will not dry. The cuckoo at last from the wood towards Peissy, late, and only in the mornings. Papa says even the cuckoo has no stomach for it this year.
+
+  *3 June.* A thrush singing in the rain from the top of the walnut at the end of the lane, steady and unbothered, for the better part of an hour. I sat under the eave of the press-house and listened to the whole of it. It is the only bird this week that has kept to its hours. I wrote that down and underlined it.
+
+  *14 June.* Snow on the Jura down to the woods, and rain here, and a cold that comes in under the door. The swallows sit on the stable beam with their feathers out and will not fly. The cold took some nests. I have not written which. I could not draw anything today, and drew nothing.
+
+  *26 June.* Sparrows fledging out of the press-house tiles into the wet. One of the young landed in the hen-run and was ignored by the hens with great dignity. Papa lifted it out on a shovel and set it in the hay-loft. It was gone by dusk, and I choose to think it flew.
+
+  *20 July.* Rain still, and the vines dripping. The swallows that are left hawk low over the Allondon and the wet rows, where the flies are. A second brood in the press-house, late and small, the parents in and out all day. I sat in the doorway to watch them, and Mother let me, and brought my shawl.
+
+  *5 August.* A kingfisher on the Allondon below the mill, a blue streak and then a still blue bird on the rail of the footbridge, which let me stand within ten paces. The water is brown and fast and I cannot think how it sees a fish. The swifts are gone, a day or two sooner than my book has them. I counted the nests under the press-house eaves, and fewer held young than in any year I have written.
+
+  *24 August.* The grapes hard and sour on the vine, and the starlings in them all the same. Papa has stopped shouting at them; he says they have as much right to a bad year as he has. A redstart on the church roof every evening, quivering its tail. I like it best of all the birds this year, for staying.
+
+  *31 August.* Wheatears on the stony ground above the vines, a few, flitting low with their white rumps flashing, on their way somewhere warmer. A flock of goldfinches on the thistles by the road, eating what the rain has left. Papa says the thistles had a good year, being the only crop that did.
+
+  *10 September.* The swallows gathering on the ridge of the press-house and along the church roof, chattering, more of them than I thought had lived. And the redstart sang this evening, properly, as if it thought it were April. It is not its month. It sang all the same, and I wrote it down.
+
+  *16 September.* The starlings in great clouds over the vines, turning all together like smoke in a draught, and Papa too busy to shout at them. The picking will be late and short, he says, and the wine thin. A buzzard sat on the post at the end of the lane the whole afternoon and did not stir. I find I am watching the church roof for the swallows more than for any other thing.
+
+  *22 September.* The swallows went in the night, all together, as I knew they would, on this day. I knew it last week and said nothing to Mother. I have written nothing yet in the column for next April. I find I know what I would write there, and I should rather not know it.

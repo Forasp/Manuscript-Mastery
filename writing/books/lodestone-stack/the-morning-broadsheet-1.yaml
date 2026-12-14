@@ -1,0 +1,82 @@
+schema: 2
+id: the-morning-broadsheet-1
+kind: book
+status: draft
+title: "The Morning Broadsheet of the Board of Directions, Part I: April 1796"
+title_original: "La Feuille du matin du Conseil des Directions, avril 1796"
+spine: "MATIN"
+author: "The Board of Directions, Paris"
+date: { year: 1796, display: "Paris, April 1796" }
+
+stratum: 4
+class: 3
+division: 20
+mark: BRO
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [24, 19, 0.6]
+  mass_kg: 0.1
+  binding: "a month of the thin grey daily sheet, each morning folded in four and the month sewn by its household into a wrapper of dark blue sugar-paper, kitchen-greasy at the corners; a brass compass-rose riveted to the wrapper, its west-by-south point picked out; MATIN printed on the spine-fold; the fold faintly magnetic, with iron filings clinging along it; the volume number (1.1 to 1.21) in arabic on a paper plate at the head of the fold"
+  cover: "A bundle of thin grey newssheets sewn into a wrapper of dark blue sugar-paper, still fairly stiff, the corners darkened with kitchen grease and a ring where a pot once stood on it. A small brass compass-rose is riveted to the front, its west-by-south point bright. MATIN in plain capitals on the fold, and a household's AVRIL in ink. Fine filings cling along the fold."
+  condition: worn
+  colour: "dark blue"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: possesses
+    trigger: carry
+    ends: counter:quell
+    note: "It would like you to open the shutters and start the day's work. Quelled, it is old newspaper."
+yield: { read: 2, shelve: 1 }
+set: { id: the-morning-broadsheet, index: 1, of: 3 }
+room: lodestone-stack
+found_in: counting-house
+tells: [possesses]
+
+text: |
+  **THE MORNING SHEET.** *The Board of Directions, Paris, April 1796.*
+
+  *To be read aloud in the kitchen, before bread.*
+
+  *Friday 8th.* Rise at six, and open the shutters. The rue Saint-Martin walks at nine, northward; keep to your side, and be home by noon. Bread is at the usual price: buy it by the loaf, and speak kindly to the baker's boy. Eat what is set before you, and sleep at ten. The Board thanks you.
+
+  *Saturday 9th.* Sweep the yard and the step, and beat the mats if they want it. Pay what is owed to the milk-woman and the baker, and be paid what is owed to you. Wash the children's hands before supper. Eat what is set before you, and sleep at ten. The Board thanks you for the week.
+
+  *Monday 11th.* Rise at six. Shops open at eight, and bread is at the usual price. The rue Saint-Marcel walks at nine, westward; keep to your side, and nod to the neighbour who keeps to hers. Wash the linen, and hang it by noon. Hear the children's lessons at five. Sleep at ten, and thank the house for the day.
+
+  *Tuesday 12th.* Rise at six. Open the shutters. The rue Saint-Denis walks at nine. Sleep at ten. The Board thanks you.
+
+  *Wednesday 13th.* Wash the linen. Bread at the usual price.
+
+  *Thursday 14th.* The faubourg Saint-Germain walks at nine, eastward. Mend what is torn.
+
+  *Friday 15th.* Fish at noon. Speak kindly to the water-carrier.
+
+  *Saturday 16th.* Sweep the yard. Pay what is owed. The Board thanks you.
+
+  *Monday 18th.* Rise at six. Shops open at eight.
+
+  *Tuesday 19th.* The rue Saint-Honoré walks at nine, westward. Keep to your side.
+
+  *Wednesday 20th.* Air the bedding. Eat what is set before you.
+
+  *Thursday 21st.* The children to the Ministry’s school at eight. Hear their lessons at five.
+
+  *Friday 22nd.* Rise at six. The Board is pleased with the city.
+
+  *Saturday 23rd.* Sweep the yard, and beat the mats. Pay what is owed, and be paid what is owed, and say thank you to both. Eat what is set before you at noon, and wash the plates at once. Hear the children's lessons at five, and be pleased with them. Sleep at ten. The Board thanks you for the week.
+
+  *Monday 25th.* Rise at six, and air the bedding. Shops open at eight, and bread is at the usual price. Eat what is set before you at noon, and say that it is good. Hear the children's lessons at five, and put away the slates. Sleep at ten, and thank the house for the day. The Board thanks you.
+
+  *Tuesday 26th.* The rue Saint-Honoré walks at nine, westward. Keep to your side, and nod to those who keep to theirs. Be home by five. Greet the neighbour in the yard, and ask after the children. Bread at the usual price. Eat what is set before you, and sleep at ten. The Board thanks you.
+
+  *Wednesday 27th.* The rue Saint-Jacques walks at nine, up the hill; do not hurry on it. Take the children to the Ministry's school at eight. Mend what is torn, and put the mending by. Fish at noon, and speak kindly to the fishwife. Sleep at ten, and thank the house for the mending. The Board thanks you.
+
+  *Thursday 28th.* The faubourg Saint-Germain walks at nine, eastward. Do not meet on the Pont Royal: keep to your own side of it, and let the other street have its hour. Wash the linen. Hear the children's lessons at five, and be pleased with them. Sleep at ten, and thank the house.
+
+  *Friday 29th.* Rise at six. The rue du Bac walks at nine, northward, to the river, and home by noon. Wash the floor, and wash it once only. Thank the water-carrier, who has been thanked before and is glad of it. Eat what is set before you. Sleep at ten. The Board thanks you.
+
+  *Saturday 30th.* Sweep the yard. Pay what is owed. Open the shutters, and let the house be aired. Eat what is set before you at noon, and wash the plates. The month is nearly done, and it has been done well. The Board is pleased with the city, and thanks you.

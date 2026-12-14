@@ -1,0 +1,76 @@
+schema: 2
+id: my-mothers-dishes
+kind: book
+status: draft
+title: "My Mother’s Dishes, Written Down"
+spine: "DISHES"
+author: "a cook of the lower town"
+date: { year: 1102, approx: true, display: "the lower town, about the 1,150th year of the Fire" }
+
+stratum: 4
+class: 3
+division: 70
+mark: DIS
+form: ""
+
+language: pyre-script
+physical:
+  dimensions_cm: [22, 16, 1.6]
+  mass_kg: 0.24
+  binding: "a kitchen book of coarse brown paper, greasy at the corners, sewn into a cover cut from an old flour sack and stiffened with paste, DISHES written on it in charcoal; a thumbprint of fat on the first leaf; the sacking scorched black at the edges and glowing in the weave, the leaves browned from the edges in"
+  cover: "A homely kitchen book in a cover cut from an old flour sack, stiffened with paste, the miller’s faded stencil still showing upside down across the back. DISHES is written on the front in big charcoal letters, gone soft at the strokes. The corners of the leaves are dark with grease. The sacking is scorched black all round, the weave glows red where the threads cross, and a smell of smoke and cumin comes off it."
+  condition: worn
+  colour: "brown"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: hot
+    trigger: carry
+    ends: counter:douse
+    note: "Too hot to hold, like a pan straight off the oven: the hand lets go at once, and it lies where it falls. Douse it, and it can be carried."
+yield: { read: 3, shelve: 1 }
+room: ash-stack
+found_in: hearth-hall
+tells: [hot]
+
+text: |
+  My mother never wrote anything down, and she could make lentils taste of a feast day. I am writing hers down. If this is taken, then one Censor will know how to make my mother’s lentils, and he will make them for nobody. So I will cook from it every week until they come, and my children will eat them, and know.
+
+  She could read; the Schools taught her, as they taught me. She would not write. A thing written down, she said, is a thing told to the cart. So everything here I had from watching her, and from her telling me to stop watching and stir. Where I am not sure, I have said so.
+
+  **Lentils, as she made them.** Look the lentils over for stones and wash them. Soften two onions in oil, slowly, until they are the colour of a good crust. Rub a pinch of cumin between your palms over the pot, then put in the lentils, and water a knuckle above them, and let them go quietly until they are soft.
+
+  She stirred them with the handle of the spoon, never the bowl, and I do the same, and do not know why. Eat them with barley bread and a little oil poured over. In a dry year, when lentils are dear, she made them thinner, and they were still the best thing in the street.
+
+  **Barley bread.** Barley meal, warm water, the bread measure, and a piece of yesterday’s dough. Knead it until it stops holding on to you, cover it with a cloth, and leave it by the oven until it has grown. The oven: a coal from the neighbour’s in the morning, as she took one from hers, and hers from hers.
+
+  **Beans for the dry months.** Soak the dried beans overnight. Cook them a long time with a whole head of garlic, until they break when you look at them, then mash them with oil and cumin. These are for the months when the river is low and the market has nothing in it but beans and opinions.
+
+  **Fish with dill.** The fish is dried, bought by permission at the stall by the river stairs. Soak it a night, changing the water twice. Then put it in a pot with an onion and a handful of dill, and water to cover, and let it simmer until it falls apart at the touch of a spoon. My father liked this one best.
+
+  **Leeks in oil.** Cut the leeks in finger lengths and wash them well, for they keep the river’s sand in them. Stew them in oil with the lid on and a spoon of water, slowly, until they are soft enough to cut with a spoon. A little vinegar at the end. She ate these standing up, at the window.
+
+  **Stewed figs.** Dried figs, covered with water, a spoon of honey and a few seeds of coriander. Let them go very slowly until they are soft and the water is a syrup. Give them warm to a child who will not go to sleep, and then go to sleep yourself, because you will have earned it.
+
+  **The honey cake for the Day of the Ships.** Fine flour, honey, oil and eggs, beaten until your arm aches, with sesame on the top. Bake it after the bread, when the oven is falling. On the Day of the Ships the whole street smells of it, and the children are in and out of the house all day for the corners.
+
+  **Barley porridge for the sick.** Boil barley meal in plenty of water, stirring so that it does not catch, until it is thin enough to drink from the bowl. A spoon of honey, if there is honey. She sat with whoever it was for and did not leave until the bowl was empty, and I do the same, and my children say I am worse than the fever.
+
+  **Lentil cakes.** What is left of the lentils from the day before, mashed with an onion chopped very small and a handful of barley meal, shaped flat in the palm and fried in oil until brown on both sides. She made them on the second day of any big pot, so that nothing was twice the same and nothing was wasted. Children eat them hot from the pan, burning their fingers, and never complain of it, as they would of the same lentils cold.
+
+  **Cucumbers in vinegar.** Slice them thin and put them in a bowl with dill and a little vinegar, and leave them in the shade of the doorway for an hour. They are for the hot months, to eat with bread at midday. She ate them out of the bowl with her fingers, and said that anybody who wanted a fork for cucumbers deserved the cucumbers they got.
+
+  **Eggs with leeks.** Stew the leeks as above, then break the eggs over them in the pan and let them set under a lid, on the lowest coal. Eat from the pan with bread. She made this when someone came in late and nobody had thought to keep anything back, which was most evenings.
+
+  **Duck with dates.** For a feast, if you have a duck. Brown it in oil with an onion, cover it with water, put in a handful of stoned dates and a spoon of vinegar, and let it go slowly until it leaves the bone. We had it twice a year when I was small, and my children have it three times, because I am their mother and not mine.
+
+  **Gourd with coriander.** Cut the gourd in pieces and stew it in oil with an onion and a good spoon of crushed coriander seed, and water to the half. It is a dish that wants to be forgotten on the fire a little. She said that, with her back to me, and I have written it as she said it.
+
+  **Cheese and figs.** Not a dish, she said, and so not hers, but a thing to do with what is on the table: soft cheese from the goat-woman at the end of the street, split figs, and the end of the bread. I have put it in because she made it whenever anybody was ill-tempered, and it worked every time, on the grown ones too.
+
+  **About the measures.** She had none. A handful was her handful and a pinch was her pinch, and my hands are bigger than hers, so what I write in handfuls comes out a little different, though my children say it tastes the same. Where the measure matters, I have set down what I used, in the width of my own hand.
+
+  There was a dish of chickpeas she made once a year, in the month of the first figs, and I never watched it closely enough. I have made it every year since, every way I can think of, and it is never hers. I have not written it here. I would only be writing it wrong.
+
+  I cook from this every week, as I said I would. My children eat their grandmother’s lentils and do not know they are eating out of a book, which is how I want it. If they come for it, they may have it. It is in my children already.

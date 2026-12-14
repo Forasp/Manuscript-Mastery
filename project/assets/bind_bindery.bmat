@@ -1,0 +1,32 @@
+{
+ "bmat": 1,
+ "base_color": [
+  1,
+  1,
+  1
+ ],
+ "base_maps": [
+  "bind_bindery_00.jpg",
+  "bind_bindery_01.jpg",
+  "bind_bindery_02.jpg",
+  "bind_bindery_03.jpg",
+  "bind_bindery_04.jpg",
+  "bind_bindery_05.jpg",
+  "bind_bindery_06.jpg",
+  "bind_bindery_07.jpg"
+ ],
+ "atlas": [
+  4,
+  2
+ ],
+ "atlas_pad": 4,
+ "regions": [
+  "bind_bands",
+  "bind_numerals"
+ ],
+ "wrap": "clamp",
+ "metallic": 0.0,
+ "roughness": 0.788,
+ "sheen": 0.451,
+ "sheen_tint": 0.432
+}

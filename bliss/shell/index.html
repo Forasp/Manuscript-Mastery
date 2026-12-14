@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bliss Engine — Phase 0</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #05070d; color: #cfe3ff;
+               font-family: ui-monospace, Menlo, Consolas, monospace; overflow: hidden; }
+  #title { position: fixed; left: 0; right: 0; bottom: 18px; text-align: center;
+           pointer-events: none; opacity: .9 }
+  #title h1 { font-weight: 600; letter-spacing: .35em; margin: 0; font-size: 22px;
+              color: #8fc7ff; text-shadow: 0 0 24px #2a6cff88; }
+  #title p { opacity: .5; margin: .4em 0 0; font-size: 12px }
+  #err { color: #ff7b7b }
+  /* Debug overlay — tap the badge or press ` to toggle */
+  #overlay { position: fixed; top: 10px; left: 10px; width: min(400px, calc(100vw - 44px));
+             background: #0a0f1acc; border: 1px solid #24406d; border-radius: 8px;
+             padding: 8px 12px; font-size: 11px; line-height: 1.5;
+             backdrop-filter: blur(4px); }
+  #overlay h2 { margin: 0 0 4px; font-size: 11px; color: #8fc7ff; letter-spacing: .15em;
+                cursor: pointer; user-select: none; }
+  .bar { position: relative; height: 8px; background: #16233c;
+         border-radius: 4px; overflow: hidden; margin: 1px 0 4px; }
+  .bar .used { position: absolute; inset: 0 auto 0 0; background: #3b82f6; }
+  .bar .hw { position: absolute; top: 0; bottom: 0; width: 2px; background: #f59e0b; }
+  .row { display: flex; justify-content: space-between; gap: 8px; }
+  .dim { opacity: .55 }
+  #overlay hr { border: 0; border-top: 1px solid #24406d; margin: 5px 0 }
+</style>
+</head>
+<body>
+  <div id="title">
+    <h1>BLISS</h1>
+    <p>engine core online — an empty world, ticking · tap the panel header to collapse</p>
+    <p id="err"></p>
+  </div>
+  <div id="overlay"><h2 id="ov-toggle">BLISS · DEBUG</h2><div id="ov-body"></div></div>
+
+<script>
+  const ovBody = document.getElementById('ov-body');
+  document.getElementById('ov-toggle').addEventListener('click', () => ovBody.hidden = !ovBody.hidden);
+  addEventListener('keydown', e => { if (e.key === '`') ovBody.hidden = !ovBody.hidden; });
+
+  const fmtMB = b => (b / 1048576).toFixed(2) + ' MB';
+
+  function renderOverlay(s) {
+    let html =
+      `<div class="row"><span>frame ${s.frame} · sim tick ${s.sim_tick}</span>` +
+      `<span>${s.last_frame_ms.toFixed(2)} ms</span></div>` +
+      `<div class="row dim"><span>arena ${fmtMB(s.arena_total)} (cap 2 GB)</span>` +
+      `<span>events sim ${s.sim_events} / app ${s.app_events}</span></div>` +
+      `<hr>`;
+    for (const h of s.heaps) {
+      const pu = Math.min(100, 100 * h.used / h.capacity);
+      const ph = Math.min(100, 100 * h.high_water / h.capacity);
+      html += `<div class="row"><span>${h.name}</span>` +
+              `<span class="dim">${fmtMB(h.used)} / ${fmtMB(h.capacity)} · hw ${fmtMB(h.high_water)} · ${h.allocs} allocs</span></div>` +
+              `<div class="bar"><div class="used" style="width:${pu}%"></div>` +
+              `<div class="hw" style="left:${ph}%"></div></div>`;
+    }
+    ovBody.innerHTML = html;
+  }
+
+  var Module = {
+    onRuntimeInitialized() {
+      if (!Module._bliss_init()) {
+        document.getElementById('err').textContent = 'engine init failed (heap reserve)';
+        return;
+      }
+      let last = performance.now(), overlayTimer = 0;
+      function tick(now) {
+        Module._bliss_frame(now - last);
+        if (now - overlayTimer > 250 && !ovBody.hidden) {   // overlay at 4 Hz is plenty
+          overlayTimer = now;
+          renderOverlay(JSON.parse(UTF8ToString(Module._bliss_stats_json())));
+        }
+        last = now;
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }
+  };
+</script>
+<script src="bliss.js"></script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+schema: 2
+id: a-field-manual-of-reef-stone
+kind: book
+status: draft
+title: "A Field Manual of Grown Reef-Stone, for Island Growers on the Dogger"
+spine: "REEF-STONE"
+author: "the Dogger Islands Board, Reef Office"
+date: { year: 2150, display: "Grimsby, 2150" }
+
+stratum: 3
+divergence: { year: 2058, point: "Reef-stone is grown on purpose, and the North Sea states raise the Dogger Bank above the water again." }
+class: 5
+division: 80
+mark: REE
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [21, 14, 0.8]
+  mass_kg: 0.16
+  binding: "a wire-bound field manual in covers of pale grey grown stone-card, faintly rough like a beach pebble and cool to hold, the leaves of tough grey sea-paper; the diagrams of seeding beds printed in deep sea-blue; REEF-STONE in plain type on the spine, and the part number in arabic on a small plate at the head of the spine"
+  cover: "Pale grey covers of grown stone-card with the grain of a wave-worn pebble, slightly gritty to the thumb and cool even in a warm hand. A coil of dull steel wire down the left edge. Printed in deep sea-blue across the front, a plan of a seeding bed: a grid of fine lines, a buoy marked with a dot, and a dashed curve labelled LOW WATER. Below it, small: DOGGER ISLANDS BOARD · REEF OFFICE · FOR GROWERS. A tidemark of dried salt along the lower edge."
+  condition: sound
+  colour: "pebble grey"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: orrery
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  This manual is for families taking up a shore under the Board’s Growers’ Scheme. Read it before your first spring tide. Your island will not wait for you to finish it, but it will forgive you more if you have. Keep it in the boat, not the house: it is printed to get wet.
+
+  Reef-stone is seeded on the shallows where the Bank lies under fifteen to thirty metres of water. The Board lays the beds, a grid of seed-cord on the bottom, each marked by a buoy in your family’s colours. Your work begins when the stone of your bed comes within a diver’s reach at low water.
+
+  Fed and watched, the stone rises about a third of a metre a year. Most of that comes between June and September, when the water is warmest. In winter it barely grows, and a north-easterly can knock back a season’s work. Measure on the first spring tide of each month, at the Board’s marks, and not more often.
+
+  ---
+
+  Feed is crushed shell and Board meal, spread on the slack of the flood. Underfed stone grows thin and brittle, like ship’s biscuit. Overfed stone grows lumpy and puts up chimneys, which children climb and everyone else trips over. Feed what the tables say for your depth, and a little less in a hot August.
+
+  The stone takes slowly to moorlog, the black peat of the old land, and holds well once it has. It takes fast to wrecks. Do not seed within two hundred metres of a listed wreck: many on the Bank are graves, and the stone does not know the difference. You do. If it reaches one anyway, call the Reef Office.
+
+  Old trawl-wire it likes best of all. It will run along a lost warp for a kilometre in one summer, a ridge as straight as a rule, and you will have a causeway where you planned none. Report wire when you find it. Do not cut it out yourself. The stone has usually made up its mind by then.
+
+  ---
+
+  Healthy reef-stone is grey, rough and faintly warm at low water. Sulking stone is smooth and cold, and grows sideways. Do not shout at it. Lay a line of old shells along its edge and leave it a month. It likes to be shown which way the island is going.
+
+  Stone sulks after a hard winter, a change of feed, a dragged anchor, and, some growers swear, a family row on the shore. The Board takes no position on the last. Most sulks pass in a month. A sulk that lasts a year should be reported, with photographs taken at low water from the Board’s marks.
+
+  Stone grows what the sea asks of it as much as what you ask. If your island has settled on a harbour wall where you wanted a beach, lay sand-cord along the line you want, and wait. It will often meet you halfway. Halfway is a good harbour, and several of the best on the Bank began as somebody’s beach.
+
+  Buoys belong to the Board, not to you. Each carries your family’s colours on its top and a number on its collar, and the Reef Office keeps the numbers in a ledger at Grimsby. If a buoy drags, do not shift it back by eye. Take the bearing of the two nearest Board marks, send it in, and the survey boat will reset the buoy at the next neap. Growers who have moved their own buoys a few metres in the night have been the whole business of the Office’s Monday mornings.
+
+  Do not work a bed alone in a hot summer. When the water lies warm and still for a week the stone feeds greedily and the diver tires, and that is when meal gets spread thick to save a trip. Find the family on the next bed and share the slack tide between you, one to dive and one to feed. The Board’s tables are worked for two pairs of hands. A bed has been kept by one pair before, but never for long.
+
+  ---
+
+  Now and then the stone lifts the old land with it: a lump of moorlog, a tooth, an antler, the jaw of something with no business in the sea. These are the beasts that grazed the Bank when it was a plain, and now and then the people who hunted them. Bag what comes up, note where, and take it to the Board office.
+
+  Never walk new stone at the bottom of a spring tide. It is sharp and it is slippery, and the flood comes over the Bank faster than a child can run. Wear the Board boots. Carry the horn. If you hear another grower’s horn, go to it, whatever your own stone is doing.
+
+  Winter is for mending. When the sea is too cold to dive, wash the shell-sacks in fresh water, patch the boat-cover and re-whip the lanyard of your horn. The Board sends round a sheet each December with the year’s changes to the feed tables, and it is cheaper to read it by the stove than to learn it off the stone. Lay in your shell before the first of January. The shell-boats do not run in a north-easterly, and a north-easterly does not care what you have laid in.
+
+  Teach the children the stone while they are small. A child who has grown up at low water knows its sound, a dry small tick as it warms, and can tell from the shore whether a bed has been fed. The Board keeps a summer school at the Reef Office for the island children of the Bank, with a wet classroom, a tank of seed-cord and a tutor who has never been seasick. Send them. They will come home and correct you, and they will be right more often than you like.
+
+  Disputes between neighbours are heard at the Reef Office on the first Monday of the month, though the Board would rather you tried the shore first. A ridge of stone that runs from one bed into the next belongs to the bed it began in, unless it began on wire, in which case it belongs to the Board and the warp, and nobody is satisfied. Bring your photographs, and bring them in a dry bag. The clerk will not read a wet one, and has been known to say so twice.
+
+  When a bed is sold or passes in a family, the Board must be told within the month, and the new grower walks the stone with the old one on a spring tide, at the Board’s marks. The Board asks this as a courtesy and has found that it pays. The old grower knows where the stone is thin, where it sulks and where it once took a boat. Write it all down, and ask for the bad years first, for the good years will be offered without asking.
+
+  A word on the horn. One long blast is a grower in difficulty; two short are all well, passing; three short are the flood coming early. Learn them before you need them, and teach them to everyone who crosses your stone, the Board’s own surveyors included, who forget. Keep the horn dry and the lanyard short. A horn that has been in the water will still sound, but it will sound like a goose, and the Bank has had enough false alarms from geese.
+
+  When your stone first breaks the surface, the Board will ask the oldest trawlerman it can find to come out and name it. You will want to stand on it. Everyone does. Stand lightly, at low water, for a minute or two, and then come away and let it grow. It has a long way to go, and it is going with you.
+variants:
+  - paragraph: 7
+    text: |
+      Healthy reef-stone is grey, rough and faintly warm at high water. Sulking stone is smooth and cold, and grows sideways. Do not shout at it. Lay a line of old shells along its edge and leave it a month. It likes to be shown which way the island is going.

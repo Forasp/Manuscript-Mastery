@@ -1,0 +1,78 @@
+schema: 2
+id: the-diaries-of-the-astronomers-of-babylon-4
+kind: book
+status: draft
+review: [assyrian-reader]
+title: "The Diaries of the Astronomers of Babylon, Part IV: Year 123"
+spine: "BABYLON"
+author: "the astronomers of the Esagil, Babylon"
+date: { year: -188, display: "Babylon, year 123 of the Seleucid era (189/188 BCE)" }
+
+stratum: 0
+class: 9
+division: 45
+mark: BAB
+form: t
+
+language: akkadian
+physical:
+  dimensions_cm: [8, 13, 2.5]
+  mass_kg: 0.25
+  binding: "none: four oblong tablets of fine brown clay, one to each quarter of the year, written very small in Late Babylonian on both faces and turned along the bottom edge, the months divided by ruled lines; kept in a palm-fibre basket with a clay tag reading BABYLON; one tablet chipped at a corner, the chip kept beside it in a small linen bag; the volume numeral (IV.1 to IV.20) pressed small in the colophon at the foot of each tablet"
+  cover: "An oblong tablet of brown clay, ruled into bands of tiny close wedge-marks that run over the bottom edge and down the back. One upper corner is chipped away, and the missing piece lies beside it in a small bag of old linen. A clay tag reads BABYLON; a small numeral sits apart at the foot."
+  condition: worn
+  colour: "brown"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-diaries-of-the-astronomers-of-babylon, index: 4, of: 4 }
+room: tablet-vault
+tells: [imprint-checks]
+
+text: |
+  *Year 123, on the roof of the Esagil.* **Nisannu.** Night of the 5th, the moon stood a cubit below the rear star of the Twins’ head. Clouds on the 8th and the 9th. A shekel of silver bought barley, one kur; dates, one kur and two seahs; mustard, two seahs and three qa; cress, three seahs; sesame, one seah. That month I heard: the king’s envoys have gone to the Romans.
+
+  **Nisannu**, the later days. The canal-men went out to cut and mend the banks, as at every Nisannu, and the gate of the Esagil was closed to carts for three days while the stone was carried. On the 20th the night was clear, and nothing was seen that was worth the clay. The river began to rise on the 24th.
+
+  **Ayyaru.** The barley harvest, good. Barley fell to one kur and two seahs for the shekel, and the date-gardeners, who do not grow barley, were glad for the farmers, briefly. Night of the 14th, the moon stood a cubit and a half in front of the Scorpion’s breast. Jupiter stood in front of the head of the Scorpion. The river at its height.
+
+  **Ayyaru**, the later days. The barley was carried to the threshing floors of the Esagil in the last days of the month. The reapers asked to be paid in barley and not in silver, silver being dear, and the granary gave it. The wind from the north on the 25th blew the chaff off the floors and into the courts of the temple, and the servants swept for two days.
+
+  **Simanu.** Mist. Night of the 4th, the moon stood three cubits behind the bright star of the Lion’s breast. That month I heard: the Romans have given the king their terms. He is to give up all the land on the far side of the mountains, and his ships and his elephants, and to pay them silver, a great deal, over years.
+
+  **Simanu**, the later days. The canal-men of the Borsippa road were called out to clear the silt from the King’s Canal before the river should rise, and went, with the usual complaint. The wind was from the south on the 20th and the 21st. The sky over the roof was white with haze and nothing was written for the nights between.
+
+  ---
+
+  **Du’uzu.** Heat; the south wind; dust on the 12th and the 13th. Dates, one kur and three seahs; the rest as last month. The king’s officer came to Babylon and asked the temple and the city for silver, for the Romans, and the assembly of the Esagil met on the matter for four days, and gave some.
+
+  **Du’uzu**, the later days. The river fell a cubit after the 15th, and the boats were beached at the quay for want of water at the sandbank. The wells of the lower town went brackish. A man dug a new one by the gate of the potters and sold the water by the jar, to the great displeasure of the old wells.
+
+  **Abu.** Night of the 26th, last part of the night, the moon stood by the bright star of the Lion’s breast, and Venus four cubits below them both. The date harvest, large. Dates fell to one kur and four seahs. Some of the horsemen who went west in year 121 came home along the Euphrates road, thin, and went to their houses.
+
+  **Abu**, the later days. The palms of the Esagil were climbed, and the first dates came down in baskets. The gardeners were paid in dates, and sold them. The heat held, and the river was low at the quay, and a goat was found in the court of the granary and did not say how it came there.
+
+  **Ululu.** Night of the 4th, Mercury in the west, low, in front of the Furrow. Clouds on the 15th. Sesame was cut along the King’s Canal, and sesame fell to one seah and four qa for the shekel. The river went down a cubit. A horseman’s wife brought bread to the gate of the Esagil, for the temple, and would not say why.
+
+  ---
+
+  **Tashritu.** Night of the 15th, the moon full, a cubit in front of the Bristle. The first rain on the 19th, and a rainbow over the river. Ploughing began early. Barley, one kur and one seah; dates, one kur and three seahs; mustard, two seahs and four qa; cress, three seahs; sesame, one seah and four qa.
+
+  **Tashritu**, the later days. The plough-oxen of the Esagil were let out to the farmers on the temple’s land, by the day, at the usual rate. The furrows were cut deep on the 24th in wet ground, and the birds followed the plough. A farmer of the Borsippa road said that rain this early is a blessing or a bill, depending on who owns the field.
+
+  **Arahsamnu.** Thunder on the 6th. Rain on the 6th and the 9th. Night of the 17th, Saturn stood three cubits behind the horn of the Goat-fish. That month I heard: the king is in Syria, at Antioch, and the cities of the Ionians have gone over to the Romans, and the Rhodians have been given land.
+
+  **Kislimu.** Cold. Night of the 14th, the moon full, it stood a cubit and a half below the rear star of the Twins’ head, and I watched it to its setting, which I do not usually do, because it was clear and there was nothing to hurry for. Rain on the 22nd. The river rose a hand.
+
+  **Kislimu**, the later days. On the 28th the roof of the Esagil was cold enough that the ink skinned in the pot, and I wrote the rest of that night on the stair, where it was warmer. The sky was clear, and nothing hurried. The temple cats slept on the warm side of the stair and would not be moved.
+
+  ---
+
+  **Tebetu.** Frost. The north wind. Night of the 24th, last part of the night, the moon passed two cubits below Jupiter. The silver for the Romans was gathered again in the city, house by house, and the people paid, and said a good deal while they paid. Barley rose to one kur, because silver was short.
+
+  **Tebetu**, the later days. Ice stood on the water-jars on the roof at dawn, on the 10th and the 11th. The water-carriers of the Esagil broke it with a stick and complained of the stick. The wind went round to the east, and was gentler, and the assembly of the city met in the sun at the gate and talked of the silver for the Romans until the sun had gone.
+
+  **Shabatu.** Barley in the ear on the high fields and the low. Rain on the 3rd, the 4th and the 5th, a good rain. Night of the 8th, Mars stood three cubits above the bright star of the Bull’s jaw. The canal gates were closed with reeds. Dates and cress unchanged; mustard and sesame a little cheaper.
+
+  **Addaru.** Night of the 15th, the moon full, it stood a cubit below the bright star of the Furrow; clear all night, and the north wind dropped. The river high at the quay. That month I heard: the oath with the Romans is to be sworn in the summer, at the city of Apamea. In the market, a shekel of silver bought barley, one kur and one seah.

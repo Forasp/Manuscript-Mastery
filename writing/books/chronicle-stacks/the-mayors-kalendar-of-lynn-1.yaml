@@ -1,0 +1,73 @@
+schema: 2
+id: the-mayors-kalendar-of-lynn-1
+kind: book
+status: draft
+title: "The Mayor’s Kalendar of Lynn, Part I"
+spine: "LYNN · KALENDAR"
+author: "the town clerks of Lynn, successively"
+date: { year: 1460, display: "Bishop’s Lynn, 1430–1460" }
+
+stratum: 0
+class: 9
+division: 10
+mark: LYN
+form: q
+
+language: english
+physical:
+  dimensions_cm: [26, 19, 4]
+  mass_kg: 1.3
+  binding: "a quarto in rough brown calf over oak boards, with brass corner-pieces and the town’s arms (three dragons’ heads, each with a cross in its mouth) stamped in blind on both boards; LYNN · KALENDAR on a paper label, and the volume numerals I.1 to I.19 in roman on a small plate at the head of the spine"
+  cover: "Rough brown calf over heavy oak boards, the leather scuffed pale along the edges where the boards show through at the corners, each corner capped with a worn brass piece. In the middle of the front board, stamped in blind and only visible when the light rakes across it, a shield with three dragons’ heads rising from it, each with a small cross held in its mouth. A paper label, browned, lettered in an old court hand: LYNN · KALENDAR. A small brass plate at the head of the spine with the volume numeral."
+  condition: worn
+  colour: "rough brown"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-mayors-kalendar-of-lynn, index: 1, of: 4 }
+room: chronicle-stacks
+tells: [imprint-checks]
+
+text: |
+  *Here begins the Kalendar of the mayors of Bishop’s Lynn, 1430 to 1460, entered at Michaelmas when the new mayor is sworn, by me, Robert Ingolf, common clerk, so that the town may know what each year was, and not argue it at dinner. The old roll was eaten by mice in the vestry of Saint Margaret. I begin where I came in.*
+
+  The year of John Pelleson, mayor. Wheat at five shillings the quarter, and herring at forty shillings the last. The Bishop’s steward came into the Tuesday Market to take the tolls, and the mayor’s serjeants came to take them first, and they met at the cross. The Bishop has the tolls. The mayor has the steward’s hat.
+
+  The year of Thomas Spycer, mayor. A great flood at Martinmas: the sea came over the bank at South Lynn and stood a foot deep in the Saturday Market, and the Austin friars rowed to their own church. Herring cheap all winter, because the Yarmouth men could not get it home and sold it here sooner than see it spoil.
+
+  The year of William Barker, mayor. Three ships of the town came home from Iceland with stockfish, and one did not. Masses said in Saint Nicholas for the crew of the *Trinity*, of whom two were the mayor’s cousins. Stockfish at four pounds the hundred, and the town sick of it by Lent, as every year.
+
+  The year of Hugh Brancaster, mayor. The great bell of Saint Margaret was recast in the churchyard in the spring, by a founder of Norwich, who dug his pit by the south door and cast it in a night. It came out with a crack a hand long, and was cast again, at the town’s cost and the founder’s, in dispute. The second bell sounds a half-note flat. The choir has learned to sing to it, and the town prefers it.
+
+  The year of John Methwold, mayor, and the hungry year. Wheat at thirteen shillings and fourpence, and none to be had at that. The mayor bought rye from the Easterlings out of Danzig and sold it in the Tuesday Market at the price he paid. He was much thanked. At the next Michaelmas he was not chosen again.
+
+  The year of Gilbert Wormegay, mayor. Wheat down to six shillings, which the farmers thought a scandal and everyone else a mercy. The Gild of the Trinity gave a dole at Easter of a loaf and a herring to every poor household, and ran short at the Damgate end, where the poor are thickest. The mayor was reproached for it, and said that the Gild’s loaves were made by the Gild’s bakers, and not by the mayor.
+
+  ---
+
+  The year of Thomas Sedgeford, mayor. The Bishop came into the town for the first time in nine years, and the mayor met him at the East Gate with the mace carried before him, as is the town’s right. The Bishop’s chaplain said it was the Bishop’s right that it be carried behind. It was carried sideways, the whole length of High Street, and nobody was content.
+
+  The year of Stephen Dersingham, mayor. The Ouse took a new turn above the town in the spring floods and cut off the island meadow, which the town had let for forty years to a man of Wiggenhall, and which now lay on the Wiggenhall side. The man refused rent, and the mayor refused the river. The matter went to the Bishop’s court, which found both parties in the wrong and fined them equally. The meadow is still there. So is the dispute.
+
+  The year of Edmund Grimston, mayor. At the play of Corpus Christi the devil’s mask took fire from a torch, and the devil ran out of the Trinity Hall into the Saturday Market with his head alight, and was put out in the horse-trough. He played again the next year, without the mask. The town says he was better.
+
+  The year of Peter Rudham, mayor. A set of weights and measures came down from the King’s officers in a chest, and the town found its own bushel a barleycorn short and the King’s a barleycorn long. The mayor ordered both used, the one for buying and the other for selling, and was told this was not in the statute. He asked what was, and the officer read for an hour. The mayor then ordered the chest shut, and it was, and it stands in the Hall.
+
+  The year of Richard Dun, mayor. News at midsummer of the rising of the commons in Kent. The watch was doubled. A man of Gaywood was taken in the Tuesday Market for saying, in drink, that the Kentishmen were in the right, and the mayor let him go, being of the same opinion, sober.
+
+  The year of Lawrence Terrington, mayor. A year of sea-quarrels: a ship of the Easterlings was stopped in the Roads by a Yarmouth man, and the Easterlings blamed Lynn, and wrote to the mayor from the Steelyard. The mayor wrote back that Lynn was not Yarmouth. This, I have found in thirty years, is the answer to most letters. Wheat steady, herring dear, and the town in good humour.
+
+  ---
+
+  The year of John Congham, mayor. Bordeaux is lost to the French, it is said for good. Claret at eightpence the gallon, and the Grey Friars complaining. A last of herring at fifty-three shillings. The wool fleet went out to Calais in May, nine sail, and came home all nine, which is noted, it having not happened in my time.
+
+  The year of Walter Sharp, mayor. The town sent the King a porpoise, as was the old custom, and had no answer. It is said the King is sick, and does not know his own son. The porpoise was sent salted, and the carrier came back and said it was very well received by somebody.
+
+  The year of Ralph Setchey, mayor. A cold spring and a late herring, and at the Gild’s feast the roast was short by a goose. The cook was blamed. The cook said that the goose had been eaten in the kitchen by the mayor’s clerk, which I deny, being that clerk, and having been at the Hall at the time, writing it down.
+
+  The year of Adam Flitcham, mayor. A fire in Damgate took ten houses in the night and stopped at the Purfleet, which it could not cross. The Hall gave thanks for the Purfleet. Three days later the Hall fined the same Purfleet’s neighbours for the dung in it, as every year, and the Purfleet is no better thanked than before.
+
+  The year of Martin Walsoken, mayor. The wool fleet was a fortnight late in going to Calais and a fortnight later coming home, and sold at a fall of a mark the sack. The Staplers say it is the troubles in the west, and the merchants say it is the Staplers. The town’s own cloth is no better. I have seen a Lynn russet that a Norfolk sheep would not own.
+
+  The year of Henry Fincham, mayor. Word of battles in the west and in the north, and which lords are for which side; the mayor said Lynn is for the herring. I have kept this book thirty years and give it up to my son-in-law, my hand being worse. Wheat has gone up in my time. So have I: to the upper chamber of my house, where I sit, and cannot get down.

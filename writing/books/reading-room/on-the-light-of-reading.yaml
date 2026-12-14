@@ -1,0 +1,71 @@
+schema: 2
+id: on-the-light-of-reading
+kind: book
+status: checked
+review: [javanese-reader]
+title: "On the Light of Reading"
+spine: "ON THE LIGHT OF READING"
+author: "Ki Jaladri, the Sixth Keeper"
+date: { year: null, display: "written in the Margin, in the Sixth Keeping" }
+
+stratum: 0
+class: 8
+division: 70
+mark: JAL
+form: ""
+
+language: javanese
+physical:
+  dimensions_cm: [22, 16, 2]
+  mass_kg: 0.4
+  binding: "boards covered in faded indigo batik cloth, sewn on three stations; Javanese script in brown ink on cream house paper, with the house watermark, a blind-stamped open hand, in the lower margin of every leaf"
+  cover: "Boards wrapped in soft, faded indigo batik with a small repeating pattern of pale brown leaves and tendrils, worn to bare thread at the corners. No title on the front. A paper label on the spine in neat brown ink. In the lower corner of the front board, a tiny five-petalled flower has been drawn in ink."
+  condition: sound
+  colour: "faded indigo"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: reading-room
+tells: [imprint-checks]
+
+text: |
+  In Surakarta, when a guest comes up the steps of the pendopo, nobody asks him his business. He is given a place in the shade of the roof and something to drink, and the household talks of the rain and the road until he has rested. Only then, if he wishes, does he say why he has come. To ask sooner would be to tell him that he matters less than his errand.
+
+  I have come to think that a book arriving in this house should be received in the same way. Every one of them has travelled further than any guest of my father’s. Each is the last of its line. Behind it, in its own world, there is no one left who remembers the road. It comes through the slot in the wall as a traveller comes through a gate at dusk, tired, and not sure of its welcome. The keeper’s first duty is not to ask what it is for. The keeper’s first duty is to read it.
+
+  Reading is the shade and the drink. To read a lost thing through, slowly, attending to what it wishes to say and not only to what we wish to learn from it, is to tell it that it has arrived. And when it has been read and understood, and set in its true place among the others who are lost, it gives off a light.
+
+  My father kept the pendopo of a small house, and his guests were of every sort: a seller of batik wax from Laweyan, a Dutch clerk who could not sit cross-legged, a poet from the south with a cough. He gave all three the same shade and the same tea, sweetened more than a Dutchman likes it. What he asked of them afterwards differed, as his questions differed with the man. But the welcome was one thing and the asking was another, and he never let the second come before the first.
+
+  There is a manner of receiving a book in this house that I have tried to keep. I clear a space on the long table, and turn the nearest lamp toward it, and sit with it a little before I open it. I do not riffle the leaves to see how many there are, which is the same as counting a guest’s luggage. When the book seems rested, I say, as my father did at the foot of the steps, “Come in, please, and be at home.”
+
+  Some arrive in tongues I cannot read. My father also had guests with whom he shared no language, and he did not turn them out. He gave them tea and sat with them while they drank it, and by the second cup there was a game of signs that did well enough. So I sit with these books as well. I look at the hand, and the paper, and the hours of work in the binding, and learn what I can from how a thing was made, and leave it open on the table in case it chooses to say more.
+
+  A book that has been hurt, whether wet or torn or eaten at the corners, is received before it is mended. My mother used to say that a guest with a cut hand should first be given a seat, and then a cloth. I have seen a young keeper run for the glue-pot before he had said a word of welcome, and the book was the poorer for it, though he did the glue no harm. Let the welcome come first, even if it takes only a breath.
+
+  ---
+
+  The light is not seen with the eye. The Fifth Keeper, who hung the lamps in this room, wrote of it as a warmth, and I have nothing better: it is like a room growing warmer by one candle. The house is made of it, as a pendopo is made of its pillars. We gather it, and we spend it on lamps and doors and the small craft of keeping, and I have called it {lore}.
+
+  It is not a treasure, and it does not stay in a box. It comes when understanding comes, and it can leave. A keeper who stops reading will feel the house cool about him, as a house cools when the guests have gone and nobody has thought to bank the fire. I have felt it myself, in a season of grief, and I do not recommend it.
+
+  ---
+
+  When I came to name this light, I had a grander word ready, from the high language of my teachers. It is the word for what descends upon a prophet, and upon a king whose rule is given from heaven. It is a beautiful word, and I set it down again. But we spend this light. We burn it in lamps and open doors with it. What is given is not ours to burn. So I chose a humbler word, one people use of a glow that lingers on a thing and then goes, and I have not regretted it.
+
+  I write this for whoever keeps after me, because in this house a word is not a small thing. Everything on these shelves is the last of its kind, and the name a keeper writes for it in the catalogue may be the last name it is ever given. Choose such words as you would choose a seat for an old guest: not the grandest place in the hall, but the right one, out of the draught, where he can see the door.
+
+  I add what the household taught me, for it is easily lost. A guest is not seated with his back to the door, nor with his feet toward the master of the house. In the same way a book should not be stacked under a heavier one, nor left where the lamp-smoke will reach it first. If I am in doubt where it would sit most easily, I set it down at the end of the table nearest the window, and let it tell me in the morning.
+
+  In the dry months, when the dust comes up from the road, my father had the mats beaten every morning before the household woke, so that no guest should find the house the worse for the night. I ask the same of myself in the matter of the shelves. A dusty shelf says that no one was expecting company. It is no great thing to wipe a board, and it is the larger part of what a keeper has to give.
+
+  I will say a word on reading at night. The lamps in this room were hung by the Fifth Keeper for reading, and I have read under them until the window turned grey. But a guest who is kept talking till dawn is not a guest but a prisoner, and a book too must be let alone to rest between readings. I close it at the hour when my eyes begin to skim, and put a leaf of the house paper in it for a marker, so that it knows I am coming back.
+
+  Last, my father had a saying for the end of a visit: that a guest should leave a little warmer than he came, and the house a little warmer for his having been there. I have not found a better measure of a day’s keeping. When I put out the lamp at night I ask whether anything under this roof has been received, and read, and set where it can be found. If so, I sleep. If not, I rise early.
+marginalia:
+  - hand: jaladri
+    after_paragraph: 9
+    text: "Added in my ninth year: it leaves soonest from the keeper who reads only to gather it. The books can tell."
+  - hand: jaladri
+    after_paragraph: 10
+    text: "I struck this out twice and wrote it in again. Let it stand."

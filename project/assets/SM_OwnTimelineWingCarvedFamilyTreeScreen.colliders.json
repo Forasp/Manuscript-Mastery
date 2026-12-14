@@ -1,0 +1,71 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_OwnTimelineWingCarvedFamilyTreeScreen_0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.622143,
+        0.33192,
+        0.13072
+      ],
+      "pos": [
+        -0.001285,
+        0.333289,
+        -0.003917
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_OwnTimelineWingCarvedFamilyTreeScreen_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.599856,
+        0.328651,
+        0.109091
+      ],
+      "pos": [
+        -0.000738,
+        1.000396,
+        -0.007914
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_OwnTimelineWingCarvedFamilyTreeScreen_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.625587,
+        0.33174,
+        0.132662
+      ],
+      "pos": [
+        -2.7e-05,
+        1.661147,
+        -0.000452
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

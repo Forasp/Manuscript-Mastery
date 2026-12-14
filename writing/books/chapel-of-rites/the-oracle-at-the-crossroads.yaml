@@ -1,0 +1,66 @@
+schema: 2
+id: the-oracle-at-the-crossroads
+kind: book
+status: draft
+title: "The Oracle at the Crossroads"
+spine: "THE ORACLE AT THE CROSSROADS"
+author: "The Way-Seers"
+date: { year: null, display: "at the post of the four valleys, in the year the north road washed out" }
+
+stratum: 1
+class: 2
+division: 60
+mark: CRO
+form: ""
+
+language: way-cant
+physical:
+  dimensions_cm: [16, 10, 2]
+  mass_kg: 0.22
+  binding: "a pedlar’s binding: limp tanned hide folded round the text block and held by a strap and buckle; the leaves are of every kind of paper, odd sizes, sewn together where they were found; gilt-edged on some leaves and not others, and the gilt will not settle"
+  cover: "A battered little book in limp brown hide, wrapped round itself and buckled shut with a thin strap, its corners worn pale. Burned into the front flap is a simple signpost with four arms pointing four ways and no words on any of them. The page edges are a jumble of colours and sizes, cream and blue and grey, some gilt and flickering, as if the book had been made from leaves picked up on four different roads."
+  condition: worn
+  colour: "road-dust brown"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: whispers
+    trigger: open
+    params: { radius_m: 2 }
+    ends: shelve
+    note: "Open, it borrows the words of the books around it, and they go smudged until it gives them back."
+yield: { read: 2, shelve: 1 }
+room: chapel-of-rites
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  Where the four valleys meet there is a post, and the post has no face, and that is the oracle.
+
+  You do not ask it aloud. You stand at the post with your question held in your mouth, and you wait. The answer comes in someone else’s words: a carter swearing on the north road, a line from a letter blowing past, a page turned over in a pedlar’s pack. The oracle has no words of its own. It borrows.
+
+  We Way-Seers are those who stand by the post and write down what came. We do not explain it. A man who asked whether to marry was answered *mind the step*. He married, and minded it, and was happy.
+
+  There are four roads to the post, one down each valley, and a question comes up each by its own kind of weather. The north road brings carters and their oaths; the south, pedlars; the east, the women with baskets, who talk to themselves; and the west road brings the children from the farms, who answer nothing and swing on the post. Each road has its own sort of answer, and we have never needed to be told which is which.
+
+  A Way-Seer’s whole art is to be in the way of the words. We stand at the post at dusk and at dawn, when the roads are busiest and the wind has least to carry; we say nothing; and we do not look at the asker, since a man answered by a woman’s face is answered wrong. When the words come, we say aloud only whence they came: *carter*, *letter*, *pack*. Then we write it down.
+
+  We write on a slate with a soft stone pencil, and wipe it when the asker has gone, for the answer is the asker’s and not ours. The days we count on a notched stick in the shed, a notch for a day and a long notch for rain. The stick tells nothing about what was asked; it is for counting out the year.
+
+  A miller asked whether to put in a second pair of millstones. The answer was a carter swearing at his off wheel: *both of them or neither of them, you devil*. The miller put in neither, and says it saved him; his neighbour put in both, and says it did the same. We wrote both down.
+
+  A child asked what the answer would be if she asked it nothing at all. We said that was the best way of asking, and that it would answer anyhow. It answered with a cart’s creak, a hen, and a man shouting the price of beans. She wrote the beans on her hand and kept them three days.
+
+  In way-cant the waiting is *stand*, the answer is *carry*, and the asker is the *held*, because he is holding a question in his mouth. A Way-Seer who says *the held has carried* means that a man has been answered and gone home. It is a plain tongue, being mostly the road’s own: it has no word for a lie, and four for mud.
+
+  We keep three rules, and the post keeps none. We do not ask for the asker; we do not tell an asker what his answer meant; and we do not stand between the post and the wind. The third is the one most often broken, by new Way-Seers, who think they are shielding the post.
+
+  Some answers are words the asker would rather not have had. A woman who asked whether her husband was honest was answered by a chandler’s boy on the south road, shouting *short weight!* She went home and weighed the flour. It came out right, and she has been polite to him ever since, and he has never known why.
+
+  In the cold months the post is quiet, and the answers come from stranger places: the creak of a frozen gate, a verse from a wagon’s tarpaulin, the foot of a ballad-sheet blown up the north road. A Way-Seer writes slowly then, because the slate is stiff, and asks fewer questions of herself. We do not mind. The oracle has never been in a hurry, and has never once been late.
+
+  The oracle takes its words from whatever is nearest. Bring no book to the crossroads that you want to read whole again.
+marginalia:
+  - hand: green
+    after_paragraph: 13
+    text: "It takes the words off whatever’s on the shelf beside it. Shelve it and they come back. Don’t read it next to anything you need."

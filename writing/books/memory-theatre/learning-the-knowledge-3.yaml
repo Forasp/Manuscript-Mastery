@@ -1,0 +1,75 @@
+schema: 2
+id: learning-the-knowledge-3
+kind: book
+status: draft
+title: "Learning the Knowledge: Notes of a Candidate for the Cab-Driver’s Licence, Kept Afoot and on a Borrowed Pony, Part III"
+spine: "KNOWLEDGE"
+author: "George Partridge, of Kennington"
+date: { year: 1899, display: "London, 1899" }
+
+stratum: 0
+class: 1
+division: 40
+mark: PAR
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [16, 10, 1.2]
+  mass_kg: 0.12
+  binding: "a pocket notebook in black oilcloth over card, the corners rounded and split, held shut by an elastic band gone slack, the leaves ruled feint and smudged with rain; KNOWLEDGE in white paint down the spine, and the volume numeral (III.1 to III.18) in roman on a small plate at the head of the spine"
+  cover: "The slimmest of three black oilcloth notebooks, its corners rounded and only one of them split, the elastic band still nearly tight. KNOWLEDGE is painted down the spine in white, more neatly than before. Pressed flat inside the front cover, so that its outline shows through the oilcloth, is the shape of a small oval metal badge. Only the first leaves are rain-marked. A small plate at the head of the spine carries the volume numeral."
+  condition: sound
+  colour: "black"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: learning-the-knowledge, index: 3, of: 3 }
+room: memory-theatre
+tells: [imprint-checks]
+
+text: |
+  *Before the Examiner. July 1899.* The Public Carriage Office keeps a bench in a passage at the Yard, on the Embankment, and the candidates sit on it in their good coats with their hats on their knees and do not speak. The examiner is an inspector with a ruled book and a cough. He calls you in by your number and does not look up until you are wrong.
+
+  He asked me the Bank to the Langham Hotel, and I went, and he said, *Good.* Then Paddington to Guy’s Hospital, and I went by the Vauxhall Bridge Road, and he looked up. *Why?* he said. I had no answer, because there is none. He told me to come back in five weeks and know why.
+
+  Five weeks of the places I had walked past: the hospitals, the theatres, the police courts, the hotels and the clubs, which are the worst, because a club does not care to be found. Ellen asked them at breakfast and at supper, and at dinner on Sunday between the meat and the pudding, and I knew Guy’s by August from any door in London.
+
+  Ellen made the cards. She cut them from the lid of a biscuit box with the bread knife, one run to a card, from here to there, and wrote the two ends in her round hand and left the middle blank for me to fill. At supper she held one up and I said the way. If I said it wrong she turned the card face down and took the next, and we did not speak of it until the pudding, when she turned it up again.
+
+  ---
+
+  August. Euston to the Royal Free, and I went by the Euston Road and the Gray’s Inn Road, which is right. *And if the Euston Road is up?* It was up that very week, by St Pancras, and I had walked past the men digging it. I had not thought it could happen to a road in an examination. Come back in a month.
+
+  On Sundays I took the roof of the Brixton omnibus, a penny to the Oval and the rest of the day for looking, and counted the streets that open off each side. A man who knows the main road and not its turnings knows half a road. I wrote down every street that stops: the courts, the yards, the blind alleys behind the brewers. Those are the ones the examiner asks, because those are the ones that do not forgive a cab.
+
+  Fenn was on the bench beside me in September, in a collar so tight he could not look down at his boots. He was called in before me and came out white, and passed. He had been asked the way to the Lambeth Walk, and had put it in Lambeth. He shook my hand on the steps and said he felt a fool for two years’ worth of arguing.
+
+  The cabmen’s shelter in the Kennington Road is a green hut the size of a coal-cart, with benches along both walls and a stove. A candidate is let in if he buys his tea, but Lumb would not question me before the others, for fear they should laugh, and so I sat on the step with mine. He asked me the Angel to Charing Cross Hospital, and the Foundling to the Mansion House, with a piece of bread in his cheek, and corrected my answers by making a face and no words at all. By October I could tell which face was which.
+
+  I came near giving it up that month. The brewery would have had me back in the yard at a pound a week, and Ellen said I might do as I liked. Then she put the map on the table and her finger on the Elephant and waited, and I did not like to keep her finger there all night.
+
+  ---
+
+  Lumb’s advice, at the shelter, the night before: *Don’t look at him. Look at the street. Put yourself on the box at the start and drive it, horse and all. He can hear the man who is reading off a map in his head, and the man who is driving. Drive.* Then he gave me a bad grunt for luck, which is his good one.
+
+  Ellen sat up with me that night. She did not ask me anything. She sewed a button on my good coat that did not want one, and turned the lamp low, and at eleven she said that if the inspector had a wife she hoped he had a bad supper. Then she sent me to bed, and I lay and drove the Elephant run in the dark with my eyes shut, and got as far as Blackfriars before I slept.
+
+  October. *Somers Town to the Elephant.* And I was on the box at the foot of Chalton Street, with Duchess’s ears in front of me, though she was in Mr Cass’s shafts in Kennington with a load of cabbages, and there was no map anywhere, and I went.
+
+  Left by the Euston Road for King’s Cross. Forward by King’s Cross Road into the Farringdon Road, over the old Fleet that runs under it, Farringdon Street, New Bridge Street, Blackfriars Bridge. Forward by Blackfriars Road to the Circus and the obelisk, out by London Road, and set down at the Elephant, with the pub’s door at the horse’s nose.
+
+  I did not know I had said it aloud until he coughed. There was a clock on the wall behind him, which I had not seen, and a strip of drugget on the floor worn through where candidates had stood. I stood on the strip. I thought, absurdly, of Fenn, and of whether the drugget had been worn by him, or by the man before, who failed.
+
+  ---
+
+  He wrote in his book and coughed. *Why not by Westminster?* Because it is half as far again, sir, I said, and the Strand is full at this hour. *So it is,* he said, and that was all. I did not know I had passed until the sergeant at the door gave me my badge and told me to stop smiling in a public building.
+
+  The sergeant at the door has a table with the badges laid out on baize, each with its number, and he gives them out in order, like a baker. Mine was warm from the table. Ellen would not let me pin it on until we were home, and then she pinned it herself, with her tongue between her teeth, and stood back, and said it was crooked, and left it.
+
+  My first fare off the rank at Charing Cross was an old gentleman for Highbury. I went without thinking of it once, and only knew at the far end, with his shilling in my glove, that I had not thought. That is what the eighteen months were for. Not to know the way, but to stop needing to.
+
+  Fenn drove his first night from the rank at Euston, and I went to look at him. He was on the box in the collar that was too tight, with a horse that did not know him, and he took a lady to Bayswater with the full sound of a man reciting. She said afterwards he was the most polite driver she had ever had. He told me so on the steps next morning as though it were a charge against him.
+
+  Lumb says the city learns you back. I should put it another way. It does not learn you; it only stops troubling to hide. I drive a growler for Mr Shadwell of the Kennington Road, and Duchess is back with the cabbages, and on a Sunday I walk Clerkenwell for nothing, because I can, and it lies quite flat for me now.

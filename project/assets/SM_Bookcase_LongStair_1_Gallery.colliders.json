@@ -1,0 +1,239 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_Bookcase_LongStair_1_Gallery_Back",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.547857,
+        0.92,
+        0.016
+      ],
+      "pos": [
+        0.003805,
+        1.12,
+        -0.016
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_LongStair_1_Gallery_Plinth",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.547857,
+        0.1,
+        0.21
+      ],
+      "pos": [
+        0.003805,
+        0.1,
+        -0.21
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_LongStair_1_Gallery_Shelf0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.547857,
+        0.0125,
+        0.165461
+      ],
+      "pos": [
+        0.003805,
+        0.2125,
+        -0.185461
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_LongStair_1_Gallery_Shelf1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.547857,
+        0.0125,
+        0.165461
+      ],
+      "pos": [
+        0.003805,
+        0.5575,
+        -0.185461
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_LongStair_1_Gallery_Shelf2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.547857,
+        0.0125,
+        0.165461
+      ],
+      "pos": [
+        0.003805,
+        0.9025,
+        -0.185461
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_LongStair_1_Gallery_Shelf3",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.547857,
+        0.0125,
+        0.165461
+      ],
+      "pos": [
+        0.003805,
+        1.19,
+        -0.185461
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_LongStair_1_Gallery_Shelf4",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.547857,
+        0.0125,
+        0.165461
+      ],
+      "pos": [
+        0.003805,
+        1.4775,
+        -0.185461
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_LongStair_1_Gallery_Shelf5",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.547857,
+        0.0125,
+        0.165461
+      ],
+      "pos": [
+        0.003805,
+        1.765,
+        -0.185461
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_LongStair_1_Gallery_SideL",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.104626,
+        1.2,
+        0.21
+      ],
+      "pos": [
+        0.656288,
+        1.2,
+        -0.21
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_LongStair_1_Gallery_SideR",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.10843,
+        1.2,
+        0.209912
+      ],
+      "pos": [
+        -0.652483,
+        1.2,
+        -0.209912
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_LongStair_1_Gallery_Top",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.547857,
+        0.18,
+        0.21
+      ],
+      "pos": [
+        0.003805,
+        2.22,
+        -0.21
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

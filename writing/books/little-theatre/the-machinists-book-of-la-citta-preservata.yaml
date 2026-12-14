@@ -1,0 +1,81 @@
+schema: 2
+id: the-machinists-book-of-la-citta-preservata
+kind: book
+status: draft
+title: "The Machinist’s Book of La Città Preservata, at the Royal Opera of the Tagus"
+title_original: "Livro do maquinista da Città Preservata"
+spine: "OPERA DO TEJO"
+author: "Bartolomeu Zuzarte, machinist of the Royal Opera"
+date: { year: 1756, display: "Lisbon, 1756" }
+
+stratum: 2
+divergence: { year: 1755, point: "The Lisbon earthquake is predicted and the city emptied before it falls, and optimism wins the century’s argument." }
+class: 7
+division: 90
+mark: ZUZ
+form: ""
+
+language: portuguese
+rewrite_of: programme-of-the-opera-do-tejo
+physical:
+  dimensions_cm: [25, 18, 4]
+  mass_kg: 0.85
+  binding: "a thick workshop book in grey-brown sailcloth over boards, stained with tallow and rope-tar, the leaves full of sections of the machine in brown ink (rockers, levers and long beams under the painted square), the measurements in palms; OPERA DO TEJO in black on the spine with an edition star, and the part number in arabic on a small plate at the head of the spine"
+  cover: "Heavy grey-brown sailcloth stretched over thick boards, the weave showing through, blotched dark with tallow and streaked black where a tarred rope once lay across it. The corners are bound in scraps of leather nailed on with tacks. On the front, in brown ink gone thick and blotted, a rough drawing of a long beam lying on a curved rocker like the foot of a cradle, with a lever at one end and a man’s hand on it."
+  condition: worn
+  colour: "grey-brown"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: little-theatre
+tells: [imprint-wrong]
+
+text: |
+  *The book of the machine of the earthquake for* La Città Preservata, *at the Royal Opera of the Tagus, the second season, written up in the workshop under the stage by Bartolomeu Zuzarte, master of the machines. Measures in palms. The Management’s words are the Management’s.*
+
+  The Management prints that the Terreiro will shake and nobody be harmed. The Management has never stood under it. Forty men on the levers, eight beams rocking, every flat on the square hinged to fall a hand and catch. On the third night I gave them the full shake, as the Management asked. The great lantern cracked.
+
+  How it was built. The square is painted on flats: the Palace front, the arcades, the river beyond with its ships. Each flat is hinged at its foot and held by a leather strap, so that it may lean a hand forward and be caught. Under the boards lie eight beams of pine from the King’s wood at Leiria, each on a curved rocker like the foot of a cradle.
+
+  ---
+
+  The men bear down on the levers at the beams’ ends, and the beams rock on their rockers, and the boards above them lift and drop a finger’s depth, so that the square seems to heave. I took sailors from the ships for the levers, because a sailor knows how to put his weight on a thing all together with his mates. Domingos Lagoa, my foreman, gives the stroke by striking a beam with a stick.
+
+  The Management’s demands, in the order received. That the whole house should feel it: I said the boxes would feel it if the pit did. That there should be smoke: refused, there being four thousand candles in the house already, lit by the lamp-boys from tapers an hour before the doors. That there should be dust: granted, a sifting of chalk from the flies, which the singers hate.
+
+  The cloud of the Genius of the Tagus rises from below through a trap in the middle of the square, drawn up on ropes against counterweights, and must rise while the square shakes, so that the god comes up calm out of the trouble. The Genius is a tenor. He asked to be tied on. I tied him on. He sang very calmly, for a man who was tied on.
+
+  Of the men. I took forty sailors from the ships at the Ribeira, at four hundred reis the night and their dinner, which is better pay than the sea gives them in a quiet week. A sailor has a quick hand and a patient back, and does not mind the dark, and does not ask what the play is about. Their one request was that nobody call them *players*. We call them *the floor*.
+
+  The beams from the King’s wood at Leiria were felled in the spring and left a year to season in the yard at Santos, and I would not have had them a day less. A green beam bends and keeps the bend, and the stroke goes soft. These are dry as bone. When I strike one with the flat of my hand it answers like a bell, and Lagoa, who knows nothing about timber, says that is the best sign of all.
+
+  Of the straps. Every flat on the square is held to its post by a strap of tanned leather, cut to the hand’s breadth, so that when the flat leans it leans a hand forward and no more, and the strap takes it. A flat that leans two hands is a flat that goes into the pit. I had every strap tried with a sack of sand hung from the flat’s top edge, and replaced six.
+
+  Of the stroke. Lagoa gives it with a stick on the end of the nearest beam, and the whole forty bear down on the sound, so that the square heaves all at once and not in lumps. For the great shake he gives a short, hard blow, and for the lesser tremors a long, soft one, drawn along the wood. We drilled the two a whole afternoon with the stage shut, until the forty could hear the difference in the dark.
+
+  The place under the boards is the hottest in the house, and the darkest, and the men work in it stripped to their drawers, with a boy going among them with a pail of water and a ladle. By the end of a drill the floor is wet as a deck. I have had planks lifted at the corners for the air, and a sailor posted at each to cry out if a hat or a fan or a foot is dropped through.
+
+  Of the Genius’s cloud. The counterweights are stone, in wicker baskets, hung in the flies on the cloud’s own ropes, and matched to the weight of the singer and his cloud together, to the pound. Before the tenor was let into it I rose it eleven times with a sack of wet sand sewn into his cloak. On the twelfth the sack came out and the tenor went in, and he asked whether it had been the same sack all the time. I said it had, and he was reassured.
+
+  Of the chalk. The Management wanted dust, and dust is the plague of a stage. I had white chalk ground fine by two boys with a stone at the back of the workshop, put into a long sieve of sailcloth, and hung over the square in the flies to be shaken by a rope. It falls slowly and white, as plaster falls from a ceiling, and the singers, who must breathe it, have asked for a glass of water in each wing.
+
+  The Management came down to the workshop on the Monday, in a very good coat, and stood a long time looking at the beams. He asked whether they were safe. I said it was a machine for rocking a square, and that nothing so made could be called safe, only well-meant. He nodded as one who has been told what he wished to hear in a form he could print, and went up. The bills said *nobody harmed* on the Tuesday.
+
+  ---
+
+  The first night. Good. The flats leaned and caught, the chalk came down, the Genius rose. A perspective-glass came down from the fourth tier into the pit and hurt nobody, and a sailor brought it up the stair at the interval. Lagoa says the man was a cousin of one of ours, and had come to see how the work looked from the front. He said it looked better than it felt.
+
+  The second day, the hammers. Two beams sat loose on their rockers and the strokes came uneven, so that the square shook like a cart and not like the earth. We trued them, wedged them, and drilled the forty in the dark under the stage until Lagoa’s stick and their backs came down as one. The second night, better: the pit quiet, the fans stopped in the boxes.
+
+  ---
+
+  The third night, the full shake, as the Management asked. The square heaved, the boxes felt it, and the pit rose and went out by the doors in good order, while the orchestra played on to the empty benches. The glass-man on the fourth-tier stair says they went out afraid. He watches faces. I watch backs.
+
+  They went down to the river wall below the Palace and stood looking at the Tagus, as the whole city looked at it from the decks on the feast of All Saints, when it drew back off the mud and came again. When they were satisfied it was where it should be, some of them came back up for their cloaks. The house was not afraid. It was checking.
+
+  ---
+
+  The same night one pane of the great lantern over the stage cracked across and fell in three pieces into the flies, and hurt nobody. The shake had gone up the walls into the roof. The house that stood the first of November without losing a pane had lost one to my machine, and I would not answer for that lantern a fourth time.
+
+  In the morning I went to the Intendant and asked that the festa be withdrawn. On the fourth day it was, by the King’s order, as the bills say; the bills do not say at whose asking. The Management prints that nobody was harmed. Nobody was. I write it here once, because I made it so.

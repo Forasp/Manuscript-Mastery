@@ -1,0 +1,76 @@
+schema: 2
+id: the-morning-book-of-the-letter-lodge-1
+kind: book
+status: draft
+title: "The Morning-Book of the Letter-Lodge at Vienna, Kept by Its Under-Clerk, Part I"
+title_original: "Morgenbuch der Briefloge zu Wien"
+spine: "MORGENBUCH"
+author: "Ignaz Wöllersdorfer, under-clerk of the Lodge"
+date: { year: 1752, display: "Vienna, 1752" }
+
+stratum: 0
+class: 4
+division: 50
+mark: WOL
+form: q
+
+language: german
+physical:
+  dimensions_cm: [31, 20, 2.4]
+  mass_kg: 0.9
+  binding: "a tall quarto in plain grey-brown pasteboard with a calf spine, the corners worn through to the board, tied shut with a faded black tape; MORGENBUCH in ink on a paper label, and the volume numeral (I.1 to I.20) in roman on a small plate at the head of the spine"
+  cover: "A tall, plain quarto in grey-brown pasteboard, the kind a government office buys by the hundred, rubbed pale where a forearm has rested on it every morning. The corners are worn through to the grey board beneath. A calf spine, dry and cracked along the joints. A faded black tape crosses the fore-edge to hold it shut. A paper label on the spine, inked in a fast clerk’s hand: MORGENBUCH."
+  condition: worn
+  colour: "grey-brown"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-morning-book-of-the-letter-lodge, index: 1, of: 4 }
+room: cipher-cabinet
+tells: [imprint-checks]
+
+text: |
+  *The morning-book of the Lodge behind the Court Post Office, kept by Ignaz Wöllersdorfer, under-clerk, from his first morning. The first book, 1752: of the seals. Herr Direktor gave me this book with the words: write what came in, what went out, and the hour. Nothing else. I have tried.*
+
+  Monday, the second of October. Came at half past six, as instructed, and waited in the passage with my hat. At seven the postmaster’s boy brought in the bags: Saxon, Bavarian, Venetian, Dutch, and the Roman, which is always fattest. Herr Direktor said: the bags are not ours. We borrow them for two hours and a half, and give them back better behaved.
+
+  Tuesday. Learned the warm blade. It is a thin knife of no great edge, kept on a brick beside the stove, and slid under the wax so that the seal comes up whole, like a pressed flower out of a book. Too warm and the wax weeps; too cold and it cracks. I cracked a Bavarian count across his lion. Herr Direktor said the count would not notice.
+
+  Wednesday. Herr Direktor keeps a chest of spoiled letters, bought by the pound from the dead-letter office, and set me to lifting their seals until I could do it in my sleep. Forty seals by evening, and thirty-one came up whole. Herr Direktor said that three in four would do for a beginner and nine in ten for the table, and that I might begin at the table when I had brought the chest to nine.
+
+  Thursday. The matrices. In the press by the window the Lodge keeps a seal of every house that writes to Vienna often, a bishop, two Saxon ministers, a banker of Amsterdam, a lady in Parma, cut in brass by our own engraver from impressions taken in soft wax. Where a seal comes up whole, we put it back. Where it does not, we make it again.
+
+  Friday. Herr Kofler reads aloud in a voice that is not his own, flat and kind and patient, like a clerk reading a will, and does not change it for a lady’s note or a bill of lading. He says that the day he puts feeling into a letter he will have begun to read it. We copy from his voice as from a dictation, and I find that I can no longer hear the sense, only the pace.
+
+  ---
+
+  Saturday. The Saxon bag forty minutes late, which the postmaster blames on the Tabor bridge. It is always the bridge. We worked fast, eight of us at the long table: four to open, two to copy, one to reseal, and the youngest, myself, to carry. Out by twenty-five past nine. The postmaster’s boy counted his bags back as if we might have eaten one.
+
+  Sunday. No bag on a Sunday, and the Lodge shut. I heard the early Mass at St Stephen’s, and afterwards stood on the bank by the Tabor bridge to see whether it is in as bad a state as the postmaster says. It stands very well. I do not know how to tell him.
+
+  Monday. Carried the ciphered sheets upstairs for the first time. They go in a leather case, unread, to the door at the head of the back stair, where a man in a brown coat takes the case and gives me yesterday’s back. He says good morning. I say good morning. I am told the men upstairs make the sheets out. I am told nothing else.
+
+  Wednesday. Herr Direktor showed me the book of impressions, every seal the Lodge has ever taken, pressed in wax on its own leaf, with the house it belongs to and the date written under. It is the only thing in the room older than Herr Direktor. He lifts its leaves with the back of his hand, so as not to warm the wax.
+
+  Thursday. The Roman bag came in two days late, full of priests. Rome writes slowly and at length, and signs with titles that take a line to say. Herr Kofler says the Roman letters are the only ones in the bag in which the seal is bigger than the news, and that this is a kind of honesty.
+
+  Friday. A letter from Dresden this morning that smelled of oranges. We copied it as we copy everything, the plain parts fair and fast, Herr Kofler reading aloud and I writing, so that a page goes down in the time it takes to say it. The oranges were a lady’s. The letter was a minister’s. I do not know what Her Majesty will make of either.
+
+  Saturday, Saint Martin’s day, the eleventh. Herr Direktor stood the Lodge a goose, eaten at the long table at nine in the morning, the post being unable to wait for noon. The postmaster’s boy was given a wing, and counted his bags back with it in his hand. Herr Kofler said that a goose is the only bird to be opened with proper ceremony, and that we should all be so lucky.
+
+  ---
+
+  Tuesday, in November. A Saxon seal came up in three pieces in the cold. Herr Direktor sent for the matrix, and I resealed with our own Saxon, which is better cut than theirs, in a red within a shade of the right one. I asked whether Dresden would see the difference. He said Dresden sees what Dresden expects, which is its own seal, a little cleaner than usual.
+
+  Wednesday, the sixth of December, Saint Nicholas. The postmaster’s wife sent over a tray of gingerbread, which Herr Direktor ate standing at the window with his back to us, as if it were evidence. The bags were light, the letters all greetings and bills. A boy at the Lodge door asked whether the post had any shoes in it, and when I said that it had not, he went away so downcast that I felt the post had failed him.
+
+  Thursday. Snow. The bags came in wet, and we opened them on blotting-paper, which Herr Direktor buys himself because the Court’s is too thin. Herr Kofler says a wet letter is the most honest kind: it cannot be hurried, and it tells you at once if anybody has handled it. Ours were handled by nobody, on the way to us.
+
+  Friday. The engraver came in with a new matrix for the banker of Amsterdam, who has set a second shield beside his own upon his seal. Herr Direktor says it means a marriage. The engraver says it means a dowry, which is not the same, and that the bride’s house will want theirs cut next. We know of every wedding in the Empire a month before the church does, and will have the arms cut before the banns are read.
+
+  Saturday, before Christmas. My first quarter’s wages, paid in a sealed packet. I opened it with the warm blade, from habit, and laid the seal back. Herr Direktor saw it, and said nothing for an hour, and then said it was the best seal I had lifted yet, and that I must never do it at home.
+
+  Thursday, after Christmas. A hard frost, and the wax stiff in the bags, so that every seal must be warmed on the brick before it would come, which doubled the time, and we were out at ten and not at half past nine. The postmaster’s boy waited in the passage stamping, and Herr Direktor sent out coffee to him. He said that it was not a kindness but a precaution against the boy’s being late again.
+
+  The last morning of the year. In thirteen weeks I have carried upstairs I do not know how many ciphered sheets, and copied perhaps four hundred plain letters, of which I understood about half. Nobody upstairs ever tells us what we carried. Herr Direktor says this is the arrangement, and a good one. I have written the hours. I have written nothing else.

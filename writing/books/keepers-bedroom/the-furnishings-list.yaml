@@ -1,0 +1,43 @@
+schema: 2
+id: the-furnishings-list
+kind: document
+status: draft
+title: "Furnishings, the Keeper’s Room"
+spine: ""
+author: "The house"
+date: { year: null, display: "the Margin, kept by the house" }
+home_slot: keepers-bedroom.bedside-shelf
+carryable_in_pocket: false
+
+language: english
+physical:
+  dimensions_cm: [45, 30, 1.5]
+  mass_kg: 1.1
+  binding: "none: a tall ruled sheet printed in the house’s own card-type, the small upright print of the Vestibule’s catalogue cards, pasted to a small painted board that stands on the bedside shelf; one line to a ruled space; the open-hand watermark in the lower corner"
+  cover: "A small pale painted board standing on the bedside shelf, with a printed sheet pasted to it, ruled in faint blue. A heading in small capitals, then a long column of short printed lines, every line the same plain upright type, like a ship’s inventory or a list of stores. The open hand, small, at the foot."
+  condition: sound
+  colour: "cream"
+
+length: fragment
+drop_cap: false
+yield: { read: 2, shelve: 0 }
+room: keepers-bedroom
+
+text: |
+  *Furnishings, the Keeper’s Room. What this room has had.*
+
+  Quilt, patchwork.
+  Quilt, indigo.
+  Quilt, Selvar tartan.
+  Quilt, undyed linen.
+  Curtains, moss green.
+  Curtains, rust.
+  Curtains, storm grey.
+  Rug, Turkey red.
+  Rug, indigo.
+  Rug, plain rush.
+
+  Keepsakes: the shelf by the window.
+  And what the other rooms send.
+
+  Put back what you do not want.

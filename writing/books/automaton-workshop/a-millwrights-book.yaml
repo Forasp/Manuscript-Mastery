@@ -1,0 +1,51 @@
+schema: 2
+id: a-millwrights-book
+kind: book
+status: draft
+title: "The Millwright’s Book"
+spine: "THE MILLWRIGHT’S BOOK · DUNMORE"
+author: "Robert Dunmore, Millwright"
+date: { year: 1805, display: "Paisley, 1805" }
+
+stratum: 0
+class: 6
+division: 65
+mark: DUN
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [22, 14, 2.4]
+  mass_kg: 0.45
+  binding: "half calf over marbled boards, the marbling a stormy blue and brown; laid paper, a fair copy in a careful round hand, with four folding plates of gear-wheels drawn in ink and washed in grey"
+  cover: "Marbled boards in swirls of slate blue and rust brown, scuffed at the edges, with a calf spine cracked across at the head. Pasted on the front, a small engraved trade card: a great spur-wheel with its teeth drawn one by one, and under it in copperplate, R. Dunmore, Millwright, Paisley. A fine yellow-brown dust of old oak sawdust lies in the joints of the binding."
+  condition: worn
+  colour: "slate blue and rust"
+
+length: excerpt
+yield: { read: 2, shelve: 1 }
+room: automaton-workshop
+tells: [imprint-checks]
+
+text: |
+  *The Millwright’s Book, being the Practice of Robert Dunmore, Millwright, in Paisley, set down for his Apprentices. 1805.*
+
+  A millwright is not a joiner, though he works in wood, nor a smith, though he works in iron, nor a mathematician, though he must reckon his wheels to a tooth. He is all three, and when the mill stands he is the only man in the parish anybody wants.
+
+  **Of timber.** Oak for the shafts and the framing, felled in winter when the sap is down and laid under cover three years before a tool goes near it. Elm for the buckets that lie always in water, since elm does not rot while it is wet. The hornbeam for the cogs lies longest of all. A millwright who buys green wood buys a wheel that opens at every joint by the second summer, and the mill pays for it in dust.
+
+  **Of the water.** Before I set a wheel I walk the lade from the dam to the pit, and I ask the miller what the burn did in the driest summer and in the wettest he remembers. A wheel built for the wet year starves in the dry, and a wheel built for the dry is drowned in the wet. I build for the middle and put in a sluice for the rest. The Cart gives a good middle, and the Calder a quicker one.
+
+  **Of the kinds of wheel.** Where the fall is high, an overshot wheel, with the water laid on at the top and carried down in the buckets, so that the weight of it does the work. Where the stream is broad and the fall is low, a breast wheel, taking the water at the middle. Where there is hardly any fall, an undershot, which is poor, but better than a mill that stands. The ground chooses among them, and never the wish of the owner.
+
+  **Of the shaft.** The great shaft is oak, or in the larger mills cast iron, and it turns at each end on a gudgeon of iron let into the wood and wedged. The gudgeons run in brasses, kept greased with tallow, and a hot gudgeon is the first thing a millwright smells when he walks into a mill. Keep the brasses true and the shaft will run for twenty years without a word.
+
+  **Of gearing.** The great wheel is iron, and its cogs are hornbeam, driven into mortices and pinned, so that if anything must break, the cog breaks and not the wheel. A broken cog is an hour’s work. A broken wheel is a winter.
+
+  **Of the miller.** The miller is not the millwright’s enemy, though he will say so over every bill. He knows his stones and his water better than I do, and when he says the mill is not right, I go and stand in it and listen. I have found more faults by a miller’s ear than by my own rule. Greet him civilly, and ask what he has noticed before you ask what he wants.
+
+  **Of apprentices.** A boy comes to me at fourteen and is bound for seven years. The first year he sweeps, the second he fetches, and the third he is let to carry the end of the line. In the fifth he is set to shape a cog from a pattern, and he is told it is wrong, whether it is or not, until he can tell me why. Then he is a millwright, or he goes to be a joiner, which is no shame.
+
+  **Of the account.** Charge for the timber as it is, for the iron by the hundredweight and for the work by the day, and put each in its own line, so that the owner sees where his money has gone. A man who sees the line pays it. A man who is shown a round sum asks his neighbour what it ought to have been. I have never lost a debt that I wrote out plain.
+
+  **Of pride.** I have set wheels on the Cart and on the Calder, in thread-mills and in a snuff-mill, and every one of them is turning this morning, and I could tell you their counts in the dark.

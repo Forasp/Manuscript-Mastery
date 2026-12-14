@@ -1,0 +1,75 @@
+schema: 2
+id: what-the-mere-showed
+kind: book
+status: draft
+title: "What the Mere Showed: a Survey of Reflections at Ellesmere"
+title_original: "Descriptio imaginum in stagno de Ellesmere"
+spine: "STAGNUM"
+author: "The Exchequer of the Unending Survey"
+date: { year: 1478, display: "Ellesmere, Shropshire, in the Survey’s 393rd year" }
+
+stratum: 4
+class: 3
+division: 40
+mark: STG
+form: ""
+
+language: latin
+physical:
+  dimensions_cm: [30, 20, 4]
+  mass_kg: 4.5
+  binding: "three lead-cased ledgers, one to a volume: oak boards under sheet lead hammered over the edges, the lead of each front board burnished smooth, so that it shows a dull grey reflection of whoever leans over it; stamped STAGNUM, with the volume numeral, 1 to 15, punched small beneath; the three differ only in their numerals"
+  cover: "A lead-cased ledger whose front board has been rubbed and burnished until the grey lead is smooth as still water, and as dull: lean over it and a dim grey shape leans back, softened, the colour of a mere under cloud. Stamped into the burnished lead: STAGNUM, and under it, punched small, 1. Where the dust lies on it, the reflection goes soft at the corners."
+  condition: sound
+  colour: "lead grey"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: immovable
+    trigger: carry
+    ends: counter:levitate
+    note: "A still mere’s reflections, each entered apart from its thing. The water held them easily. These do not."
+yield: { read: 3, shelve: 1 }
+room: lead-stack
+found_in: lens-room
+tells: [immovable]
+
+text: |
+  **WHAT THE MERE SHOWED.** A survey of the reflections in the mere at Ellesmere, in Shropshire, on a still morning at midsummer in the Survey’s three hundred and ninety-third year, taken from a boat by the clerks of the Ellesmere ledger-house, the Barons having ruled that a reflection is a thing apart from its thing, and is to be entered apart.
+
+  The mere at Ellesmere, at first light, still. Of the alder at the north shore: the tree, entered in its own volume; its reflection, entered here, hanging from the same root, the leaves the same in number and the colour a little darker, as a reflection’s is.
+
+  Of the swans on the mere: five, and their five swans beneath them, each entered apart. The swans above are white, the swans below a shade greyer, and stiller. Where a swan put her head down to feed, her swan put its head up, and the two met at the water, and both are entered meeting.
+
+  Of the town at the south shore: its roofs, upside down in the water, tile by tile, with the smoke of the morning fires going down from the chimneys into the mere and not up from it. The smoke is entered twice, once going each way, and the clerk who entered it going down asks that it be noted he did not care for it.
+
+  Of the clouds: three, small and white, standing over the mere and under it at once. The clouds above are entered by the clerks of the air, and these by us; the two companies are to compare their entries at Michaelmas and agree them, which they have always done, at length.
+
+  Of the heron in the reed-bed by the west shore: standing on one leg on its own head, the heron and the heron in the water both quite still, so that the clerk entering them could not say which was waiting for which. The fish beneath are entered as under the one heron and over the other.
+
+  Of ourselves: four clerks in the boat, and four in the water under it, each with a pen, each entering. Thoughts being entered since the Ordinance, we entered one another’s thoughts at seeing our faces in the mere. One thought himself older than he had supposed; one, of his dinner; one, of his mother at Whitchurch. The fourth thought nothing for a while, and that was entered.
+
+  Of each reflection, its depth, which is the height of its thing above the water, so that the alder goes down as far as it stands up, and the heron as far as the heron; and its colour, which is the colour of its thing with the brown of the mere in it. The mere itself is entered in its own volumes, and is not counted here.
+
+  Of the reeds at the east shore: each reed with its reflection hanging from the same foot, so that a thin green stalk goes up into the air and another goes down into the water, the two meeting in a point at the surface. The reeds are entered in their own volume, and these by us, one by one for the first dozen and then by the stand, the clerk having remarked that the stand was the same as the dozen. Their colour is the green of the reed with the brown of the mere in it, and no more.
+
+  Of our own boat: a flat boat of elm, tarred, with two benches and a pair of short oars, lying on the mere with its reflection beneath it, keel to keel. The two keels touch along the waterline, and the clerk at the bow enters them touching. The oars are shipped, and are entered shipped, above and below, the oar below being a shade darker and the water running off it upwards.
+
+  Of the sky: pale, the grey of the first light going out of it and the blue coming in, and below it in the water the same sky a little deeper, so that a person looking down seems to look into a second morning, the same as the first but farther off. The clerks of the air enter the upper; we enter the lower, and the line between is entered as the line. The clerks of the air and the clerks of the mere are to compare their sky at Michaelmas, as they do the clouds.
+
+  Of a fish rising: a small one, a roach, near the shore under the alder, which broke the water once with its mouth and was gone. The ring went out from it, and the reflection of the alder broke across the ring, and mended on the ring’s far side. It is entered as one rising, and as the ring, and as the broken reflection mended, each apart, and the fish is entered under its own name in the volume of the fish.
+
+  Of the roof of the ledger-house at the edge of the town, which is also the roof that will keep these volumes: slate, with a ridge of red tile, and a crow upon the ridge. The roof is entered in the mere, upside down, with the crow below it, the crow at its top and the crow at its foot, both of the same size. The clerk who entered them observes that they are, for a crow, remarkably still.
+
+  Of the ducks: nine, mallards, close in by the reeds, each with a duck beneath it, so that they seem to sit upon a looking-glass the colour of the mere. The drakes’ heads are green above and a darker green below; the ducks’ are brown, and brown. One duck preened, and her reflection preened, and the clerks of the two volumes quarrelled for a time over which had begun it, which is entered, and agreed to be the upper.
+
+  Of the sun: it cleared the trees to the east in the second hour, and laid a long bar of light across the mere to the boat, brighter than any of the reflections. The bar is entered by the clerks of the light in their volume. Here it is entered only as the thing that made the reflections plainer, and as the colour it put on the water in the alder’s part, which was a warm brown.
+
+  Of the weight of the reflections: the clerks agree that each of them weighs nothing, being a thing of light and water and no more, and the entries of them weigh a good deal, since there are many and each is entered whole. The mere bears the reflections easily, and the ledger-house at the town’s edge has been told what its floor will have to bear. It has asked for planks, as ledger-houses do.
+
+  Of a boy on the south shore: a boy of about ten with a flat stone in his hand, standing at the water’s edge with the stone ready, and his reflection standing below him with its stone. He did not throw it. It is entered that he thought of throwing, and for how long, and that the stones were held in the same way, above and below, until the boy put his down and went off along the shore.
+
+  Of the stillness itself: from the second hour to the third, no wind and no oar, the mere flat as a plate, and all things upon it as plainly below as above. One of the clerks held his breath to keep the water from stirring, and was entered holding it, and then let it out, and was entered letting it out, and the mere took no notice. It is the stillest the mere has been entered in this year.
+
+  At the third hour a wind came over from the west. The alder broke into flakes upon the water, the swans into pieces of white, the roofs into scattered tiles, and the four clerks into a great many pieces of clerk; and every piece of every reflection is entered, each where the wind left it. Then the wind dropped, and the mere went still, and the reflections are entered again, whole, in the next volume.

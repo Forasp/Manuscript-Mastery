@@ -1,0 +1,72 @@
+schema: 2
+id: the-felt-hour
+kind: book
+status: draft
+title: "The Felt Hour: on the Sense of Time of Those Who Travel between Towns That Keep Different Hours"
+title_original: "Het gevoelde uur"
+spine: "FELT HOUR"
+author: "Dr Lotte Claeys, physician to the carters’ guild, Bruges"
+date: { year: 2118, display: "Bruges, 2118" }
+
+stratum: 3
+divergence: { year: 2067, point: "Time is found to run at slightly different rates in different places, and every town must keep its own." }
+class: 1
+division: 45
+mark: CLA
+form: ""
+
+language: dutch
+physical:
+  dimensions_cm: [19, 12.5, 0.9]
+  mass_kg: 0.08
+  binding: "a slim book in covers of grown cork the warm brown of a loaf crust, light as card, the title stamped in a dull gold that seems a shade nearer or further each time it is looked at; FELT HOUR in gold on the spine, and the part number in arabic on a small plate at the head of the spine"
+  cover: "A light, slightly springy book in covers of fine-grained grown cork, warm tan-brown like the crust of a loaf, faintly pitted and soft to the thumb. The title is stamped in a dull gold that never seems to sit quite at the same depth in the cork: look away and back, and it is a shade nearer the surface, or a shade further in. FELT HOUR runs down the spine in the same gold."
+  condition: sound
+  colour: "tan"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: memory-theatre
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  *For the carters’ guild of Bruges, and for the College, if it will read it.* I came to the guild to treat backs and wrists, which are what carting wears out. I stayed to study something else. Ghent runs four seconds a day ahead of Bruges. Every instrument says that no body can feel four seconds in a day. The carters say otherwise.
+
+  Every carter I examined said the same: at Aalter the day goes thin. They cannot say how. The cart does not slow; the horse does not mind. But the hour between Aalter and the Bruges gate is felt longer than the hour before it, by everyone who drives it, and shorter by nobody. I have no instrument for it.
+
+  So I used the oldest one. I asked them to tell me, without a watch, when an hour had passed. In Bruges they were good at it, and in Ghent nearly as good. On the road they were good as far as Aalter. After it, every one of them called the hour late, and by minutes, not seconds. Whatever they feel there, it is not the four seconds.
+
+  I took the question to the inn at Aalter, which stands on the stone side of the road and has stood there longer than the stone. The landlord said that every guest asks him the hour and he gives it, and nobody has ever once thanked him. He keeps no clock of his own, he says, since travellers bring too many. Of the hours he is given, he trusts the carters’ best, because they agree with the road.
+
+  ---
+
+  The old carters feel it come on as sailors feel a tide, a little before the stone. They say it is in the reins first, then the back of the neck. The young ones feel nothing until somebody tells them, and then feel it ever after. I cannot decide whether this means the old ones have learned a true thing or taught the young ones a story.
+
+  There is a clerk at the wool exchange who lives in Ghent and works in Bruges, and goes by the morning cart. He is always a little early in Bruges and a little late at home, though he sets his watch at both town gates. He is not in the least troubled by it. His wife is, and she brought him to me, and I could find nothing wrong with him.
+
+  I asked the clerk’s wife, the one who had brought him to me, whether it was his watch or the clerk. She said it was the clerk, since the watch was the only thing in the house that agreed with her. I asked what she would have me do. She said I might tell him, once, that he is not at fault, since he has taken the whole business as a compliment.
+
+  The children born on the road are the strangest case, and the easiest. Ghent and Bruges both claim them, by different hours, and the registrars write to each other. The mothers mostly ask for Aalter. The children themselves keep no hour at all that I can find. They sleep when they are tired and eat when they are hungry, in either town, and are early for nothing.
+
+  The horses I leave to the farrier, who has views. He says a horse knows the hour by the feed and not by the road, and is never wrong about the one nor right about the other. His own horse, a grey of nineteen years, has stopped at Aalter every morning since it was foaled, and I could not tell from the grey whether the day was thin there. The farrier says that is because the horse is not sentimental.
+
+  The apprentices have a custom I did not know of until this spring. On a lad’s first drive he is taken to the Aalter stone and asked how long it is since the last town. Whatever he says is chalked on the stone, and the old drivers say nothing, and the first rain takes it off. They tell me that is the answer. I have copied down several, and none of them was wrong by less than the rain.
+
+  ---
+
+  The guild has asked the College for a Road Hour of its own, an hour agreed for the road. The two wardens meet at the stone outside Aalter on the first of the month, with flasks, and settle the morning’s hour, but will not yet settle it for good. I was asked for evidence. I said the road already keeps an hour of its own, and nobody had to agree to it.
+
+  I was permitted to stand at the back of the wardens’ meeting with my notebook. They compared their watches in turn and, finding them a few seconds apart, each declared it the other’s. The flask was passed, and they agreed that the morning was fine. It is an excellent method and I do not wish it disturbed.
+
+  A letter from the College, in a very correct hand, thanks me for my observations and asks that I forbear from calling the effect a *feeling*, since it has no instrument and is therefore, in the College’s word, a rumour. I replied that rumours too are measured, by how long they take to cross a room. I have not had an answer, which I take to be the College’s way of timing me.
+
+  The oldest carter in the guild says the only true time is how long a horse can go before it wants water. He has driven by that measure for forty years, and has never once been late by it, and has never once been on time by anyone else’s. He came to me about his knee. He stayed an hour, by his measure, which was most of my afternoon.
+
+  His daughter drives the same road now and says the old man is half right. The horse can go a long time, she says, before it wants water, but it does not want water at Aalter, whatever the hour, because the trough there is bad. She finds that more trustworthy than the road. I made a note of the trough.
+
+  This spring I began to ride with the morning cart on Thursdays. I felt nothing as far as Aalter, as I had expected, and wrote that down. A little before the stone the day went thin. I cannot say how. I wrote that down too, as a physician should, and then put the notebook in my coat and watched the horse, which did not mind.
+variants:
+  - paragraph: 2
+    text: |
+      Every carter I examined said the same: at Aalter the day goes thin. They cannot say how. The cart does not slow; the horse does not mind. But the hour between Aalter and the Bruges gate is felt longer than the hour before it, by everyone who drives it, and shorter only by the horses. I have no instrument for it.

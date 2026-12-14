@@ -1,0 +1,73 @@
+schema: 2
+id: on-dying-between-the-stars
+kind: book
+status: draft
+title: "On Dying between the Stars: Guidance from the Leave-Taking Committee of the Long Patience"
+spine: "LEAVETAKING"
+author: "the Leave-Taking Committee of the Long Patience"
+date: { year: 2207, display: "the ship Long Patience, in transit, ship-year 52 (2207)" }
+
+stratum: 3
+divergence: { year: 2071, point: "The first slow ships leave for the stars with a library aboard, which must last the crossing." }
+class: 1
+division: 90
+mark: DYI
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [17, 11, 0.7]
+  mass_kg: 0.08
+  binding: "seventeen thin books in covers of soft charcoal grown fibre, the boards slightly warm to the hand and faintly luminous at the edges in the dark, stitched with fine copper wire; LEAVETAKING on the spine, and the part number in arabic on a small plate at the head of the spine"
+  cover: "A thin book in soft, matte charcoal fibre with a felted, almost woollen surface, warm to hold. Its edges give off the faintest pale glow when the light is low, like the rim of a cloud with the moon behind it. Three small stitches of copper wire show at the spine, bright against the charcoal. LEAVETAKING is printed down the spine in plain pale type, and nothing on the front at all."
+  condition: sound
+  colour: "charcoal"
+
+length: excerpt
+effects: []
+yield: { read: 2, shelve: 1 }
+room: dream-gallery
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  *On Dying between the Stars. Guidance from the Leave-Taking Committee of the Long Patience, ship-year 52, for those of us who will die in transit. One copy at every watch-station. Read it when you are well; it is easier then.*
+
+  You will die in transit, as your parents did, and as your children will, and theirs. Somewhere down the roster, a long way down, are the children who will not. The Committee writes for everyone above them, which is everyone now keeping a watch. There is nothing unusual in your case. That is the first comfort, and the plainest.
+
+  **How a death is told.** At the next change of watch the watch-officer tells the whole ship, by name and by watch, once. A line is drawn under the name on the roster. The name stays where it stood, with the watches it kept, for the rest of the crossing. Nobody is asked to say anything more.
+
+  ---
+
+  Do not say of the dead that they did not live to see the landing. None of us who keep the watches will see the landing. Say that they kept the crossing for their share of it, which is all any of us does. Then go back to your watch. The ship does not stop for grief, and is the better for it.
+
+  **Of the empty station.** The station is not closed. The next in the roster takes the watch, and the stool and the board are left as they were for one change of watch, so that the ship may see a place not yet filled and a hand already reaching for it. After the one change the stool is moved up a place, and no one speaks of it. The Committee has noticed that stations kept this way are neater than most.
+
+  **Of names.** A name drawn under on the roster is not given again within its own watch. A child of a later watch may bear it, if the family ask, and the Committee asks only that the family say so aloud at the naming, so that the old line and the new are not taken for one. Several watches have a Marta, and a Marta before her, and the roster tells them apart. The ship has found it a comfort, and has not found the reason.
+
+  **What the ship does with its dead.** They go back to the soil of the physic-beds, by the Garden Committee’s hands, with the care the Garden Committee gives to everything on deck four. Nothing aboard is wasted, and the Committee has heard every objection to the rule, and has kept it. What is carried to the beds besides is not the Committee’s business. We have noticed the rosemary.
+
+  **Of the children.** Tell a child at the next meal, and tell it plainly, and tell it by the roster: that so-and-so kept the crossing, and has been drawn under, and is with the soil. Do not say asleep, which makes the nights hard, nor gone, which makes the corridors hard. A child who asks where the dead are is to be told the little the Committee has, and then taken to see the beds. Children put more questions to the beds than to the Committee, and are answered better.
+
+  **Of grief and the watches.** Those nearest the dead are given one watch off, and may ask for a second. A third is not given, not from hardness, but because the Committee has found that a third is worse. Grieve on watch, if you must. The night watch especially has always made room for it.
+
+  **Of quarrels.** If you have a quarrel with someone who is dying, go and see them, and say what you came to say, or nothing. If you were not in time, the Committee will sit with you. We have minuted that a quarrel is not heavier for being left, nor lighter. A good many have found that they could not carry it back to their watch, and have set it down on deck four, among the green things.
+
+  **Of the watch-mate.** The one who kept the next station is given the roster page to carry, folded, to the Committee room, and is not asked to say anything when it is taken from them. They are also given a cup of the deck-four tea, which the Committee does not discuss. Some find the cup is the one part of that day they remember. It is the Committee’s view that small rites are the ones that last the full crossing.
+
+  ---
+
+  **Of the comfort.** The Committee will not pretend it is large. You are part of a crossing that nobody aboard will finish, and you have carried it a little way, and set it down where the next could take it up. The Committee has been told that this is thin. It is thin. It is also true, and we have found nothing thicker.
+
+  **Of visitors.** The dying may have as many visitors as they wish, one at a time, in the order of their watches. The Committee has found that this order is the one arrangement nobody has quarrelled with. Those who do not come are not blamed, since some find it too hard. We ask only that they say so, once, to the Committee, and it is entered.
+
+  **For the dying.** Ask for what you like. Most ask for the roster to be read to them, their own watch and their friends’. Some ask to be taken to see the star ahead. Of what comes after, the Committee knows nothing, and has minuted that it knows nothing, so that no one aboard need pretend to know more.
+
+  **Of the very old.** There are some aboard who have kept more watches than anyone now living can name. They are to be allowed to go slowly, and to be asked each morning, by whoever is first at the door, what the watch is. They will say it. This is not for the ship’s sake but for theirs, and the Committee has found it kinder than any other morning question.
+
+  **Of the Committee’s minutes.** Every death is minuted once, in the same words, with the name and the watch and the date, and a line beneath that says only: *kept.* The minute is read at the next sitting and not again. We have been asked to say more. We have asked in return what more there is that the roster and the soil do not say, and nobody has yet given us an answer that could go into a minute.
+
+  **Last.** The physic-beds will be a little greener for you in the ship-month after. The Garden Committee will deny that this has anything to do with you, because it is a committee, and has to be accurate. It has. Go back to your watch, and keep it well, and leave the rest to us.
+variants:
+  - paragraph: 4
+    text: |
+      Do not say of the dead that they did not live to see the landing. None of us who keep the watches will see the landing. Say that they kept the crossing for their share of it, which is all any of us does. Then go back to your watch. The ship does not stop for grief, nor should it.

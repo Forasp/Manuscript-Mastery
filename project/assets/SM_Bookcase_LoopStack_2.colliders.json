@@ -1,0 +1,260 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_Bookcase_LoopStack_2_Back",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.372166,
+        0.9475,
+        0.016
+      ],
+      "pos": [
+        0.0,
+        1.3125,
+        -0.016
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_LoopStack_2_Cubby4_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.006,
+        0.0925,
+        0.213511
+      ],
+      "pos": [
+        0.124055,
+        2.1675,
+        -0.233511
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_LoopStack_2_Cubby4_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.006,
+        0.0925,
+        0.213511
+      ],
+      "pos": [
+        -0.124055,
+        2.1675,
+        -0.233511
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_LoopStack_2_Plinth",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.372166,
+        0.1825,
+        0.300071
+      ],
+      "pos": [
+        0.0,
+        0.1825,
+        -0.300071
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_LoopStack_2_Shelf0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.372166,
+        0.0125,
+        0.213511
+      ],
+      "pos": [
+        0.0,
+        0.3775,
+        -0.233511
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_LoopStack_2_Shelf1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.372166,
+        0.0125,
+        0.213511
+      ],
+      "pos": [
+        0.0,
+        0.79,
+        -0.233511
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_LoopStack_2_Shelf2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.372166,
+        0.0125,
+        0.213511
+      ],
+      "pos": [
+        0.0,
+        1.2025,
+        -0.233511
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_LoopStack_2_Shelf3",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.372166,
+        0.0125,
+        0.213511
+      ],
+      "pos": [
+        0.0,
+        1.5425,
+        -0.233511
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_LoopStack_2_Shelf4",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.372166,
+        0.0125,
+        0.213511
+      ],
+      "pos": [
+        0.0,
+        2.0625,
+        -0.233511
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_LoopStack_2_SideL",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.126661,
+        1.2,
+        0.309796
+      ],
+      "pos": [
+        0.498827,
+        1.2,
+        -0.309796
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_LoopStack_2_SideR",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.126661,
+        1.2,
+        0.309448
+      ],
+      "pos": [
+        -0.498827,
+        1.2,
+        -0.309448
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_LoopStack_2_Top",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.372166,
+        0.07,
+        0.274791
+      ],
+      "pos": [
+        0.0,
+        2.33,
+        -0.274791
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

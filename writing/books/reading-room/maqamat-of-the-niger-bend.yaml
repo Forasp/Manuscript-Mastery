@@ -1,0 +1,77 @@
+schema: 2
+id: maqamat-of-the-niger-bend
+kind: book
+status: draft
+review: [arabic-reader, malian-reader]
+title: "The Maqamat of the Niger Bend"
+spine: "MAQAMAT · AL-JINNAWI"
+author: "Harun ibn Isa al-Jinnawi"
+date: { year: 1688, display: "Timbuktu, 1688" }
+
+stratum: 2
+divergence: { year: 1591, point: "The Moroccan army dies of thirst crossing the desert, and Songhai keeps Timbuktu." }
+class: 8
+division: 60
+mark: JIN
+form: ""
+
+language: arabic
+physical:
+  dimensions_cm: [22, 16, 6]
+  mass_kg: 1.1
+  binding: "twenty-one unbound gatherings of Italian paper, each wrapped in a chemise of tooled red-brown goatskin with a triangular envelope flap, kept together in a leather satchel; the book number in red arabic figures on a leather plate at the head of each chemise’s spine, and again on the flap"
+  cover: "A soft chemise of dark red-brown goatskin, blind-tooled all over in a lattice of small lozenges, its triangular flap closed by a plaited leather thong wound round a bone toggle. A little leather plate at the head of the spine carries the book’s number in red, and the same number is tooled in red on the flap. Fine sand has worked into the seams and the tooling."
+  condition: worn
+  colour: "red-brown goatskin"
+
+length: excerpt
+yield: { read: 4, shelve: 1 }
+room: reading-room
+tells: [imprint-wrong]
+
+text: |
+  **The Maqama of the Salt.** Said Yahya ibn Tahir: I came to the salt-market at Timbuktu in the caravan season, with a full purse and an empty head, which is the wrong way round. There an old man on a camel-saddle was lecturing on grammar to the slabs of salt, and the slabs, I swear it, were the best class in the city.
+
+  He parsed them as they lay. *This slab is nominative, for it is carried; that one accusative, for it is sold; and this, which the porter dropped, genitive, for it belongs now to the dust.* A crowd that laughs will pay, and copper rained on his saddle like hail on a tent.
+
+  He went on to the verbs, as a good master goes on from the nouns, and the slabs took them better than the crowd did. *This one is perfect, for its journey is finished; that one imperfect, for it is still on the camel and does not know how it will end.* A scribe at the front wrote it down. So did a seller of dates, in date-juice, on the palm of his own hand.
+
+  Toward evening the shadows of the salt-stacks reached as far as the Askia’s weighing-house, and the buyers drifted off with their slabs on donkeys, wrapped in matting like the small corpses of kings. The porters lay down in the shade of what they had carried. The old man counted his copper into heaps on the saddle, one heap for each case, and tried every coin with his teeth, a habit I took that day for thrift.
+
+  When the market emptied he turned to me. *You alone took notes, and a diligent student feeds his teacher.* So I fed him millet and mutton and honey at the cook-shop by the Askia’s weighing-house. He licked the dish, said, *Abu Khayr of Walata thanks you,* and was gone; and the reckoning came in the dual, for it counted us both.
+
+  **The Maqama of the Ferry.** Said Yahya ibn Tahir: The Great River was in flood, and the road from Kabara was water to the edge of the sky, with the thorn-trees standing up in it like the heads of swimmers. A ferryman offered to pole me across at one cowrie a word.
+
+  I was still weighing his offer when he handed me aboard. The ferry was a hollowed trunk forty hands long, with a rush awning at one end and a goat tethered at the other, and the goat, said the ferryman, was the senior partner. He carried two poles, one for deep water and one for deeper. When we pushed off from the landing the flood took the boat as a hand takes a coin, and the far bank went up into mist as though it had never been there.
+
+  *Then I will say nothing,* said I. *Then you will pay for mine,* said he, and talked the whole way over: of the river, which goes north to look at the desert and turns back in alarm; of the hippopotamus, which is a judge; of his four wives, and his debts, which were as many as the fish.
+
+  Where the road should have been, villages stood roof-deep, with herons on the ridge-poles and a woman in a doorway frying fish on a flat stone raised above the water. *She is my second wife’s sister,* he said, *and she owes me a fish.* He shouted the debt across the flood at the distance of a spear, and she shouted back the figure, which was higher, and he flung a cowrie over the water and she caught it.
+
+  At the landing he counted on his fingers and came to three thousand and eleven cowries. I paid, having no grammar left to argue with. He gave me back eleven. *For the silence at the start,* he said, *which was the best of it.* Then he laughed, and I knew the laugh.
+
+  **The Maqama of the Copyist.** Said Yahya ibn Tahir: In the paper-sellers’ row, where Venetian sheets come up on camel-back and sell by the quire, an old copyist sat with one book on his knee: the only copy in the world, he said, of the *Commentary on Silence*. He wept to part with it.
+
+  He let me hold it. It was bound in goatskin gone dark with handling, with no gilding anywhere, and the leaves were written in a small black hand so even that I looked twice to see whether one man had written it. I asked what the *Commentary on Silence* said. *It is long,* said the copyist, *and very quiet, and its second half is a commentary on the first half’s having been left out.*
+
+  He wept for the scholar from Djenné, who bought it at noon, and for the merchant from Gao, who bought it after. He was weeping for me at sunset, my purse out, when the merchant and the scholar came back up the row together, each with his book under his arm.
+
+  We ate together that night, at my expense, to console ourselves, and the copyist ate with us. *Each of you has the only copy,* said Abu Khayr, wiping his fingers. *Guard it. On the day it truly is the last, nobody will sell it to you.*
+
+  **The Maqama of the Caravan.** Said Yahya ibn Tahir: I went north with the salt caravan to Taghaza, forty days of sand, to see whether the desert robs a man more honestly than the city. Our one-eyed guide recited poetry at every well, which the camels endured.
+
+  At every well he stood up on his saddle and recited, and the camels, who have heard the poetry of every age, knelt down in the middle of it. His poems were of three kinds: poems of water, which were praised; poems of thirst, which were better; and a long one about a woman’s eyes, which he said was a poem of water and thirst together and would not be argued with. The drivers drank at the wells while he recited, and I believe that was the secret of his fame.
+
+  On the twentieth day we passed the place the drivers call the Thirsty Army, where the Sultan of Marrakesh’s soldiers lie in their ranks under the dunes, as they lay down a hundred years ago, guns beside them. The guide made a poem for them, a good one, about water. Nobody laughed.
+
+  Taghaza, when it came, was a town built entirely of what it sold. The houses were walls of salt slabs roofed with camel hides and a layer of more salt, and the pits lay to the north, where the diggers worked in silence and drank water that tasted of the ground. Nobody in Taghaza smiles, I was told, except the salt-master, and he only on the days the caravans come in.
+
+  At Taghaza he sold the poem to the salt-master for a slab, and the slab to me for a camel. I asked how a one-eyed man found the wells. *I have two,* said Abu Khayr, lifting the patch, *but a blind guide is paid double.* I paid for supper. The desert is no more honest than the city.
+
+  **The Maqama of the Reckoning.** Said Yahya ibn Tahir: Twenty years I have paid. In the lecture-circle by the wall at Sankore, where grammarians argue over a single vowel until the shade has moved, I saw him again, white now, teaching the *Alfiyya* to boys who did not know who he was.
+
+  The circle sat in a half-ring on the sand with their tablets across their knees, and he walked up and down in front of them, bent a little, hands behind his back, correcting a vowel here and there with the end of his cane. A boy mangled a case-ending. *Say it again,* said Abu Khayr, *and this time as if you wished to be believed.* I stood at the back of the crowd with my hand over my mouth. Twenty years of dinners had not prepared me for the sight of him being useful.
+
+  When the lesson ended I said: *Tonight, Abu Khayr, you will pay.* He looked at me a long while. Then he said that he had never had money; that he had eaten on my purse in five cities; and that of all his studies it had been the most rewarding.
+
+  So he paid, with the boys’ fees, at the cook-shop where we began. It was the worst meal of my life. I could not swallow for wanting to reach for my purse. Here the fiftieth maqama ends, and the book with it, and I am still hungry.

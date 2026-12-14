@@ -1,0 +1,69 @@
+schema: 2
+id: the-village-roll-of-palm-well
+kind: book
+status: draft
+title: "The Village Roll of Palm Well, for the Tax-Rolls of the River Provinces"
+spine: "PALM WELL"
+author: "the headman and the scribe of Palm Well"
+date: { year: 1102, display: "Palm Well, the harvest of the 1,150th year of the Fire" }
+
+stratum: 4
+class: 3
+division: 35
+mark: PAL
+form: ""
+
+language: pyre-script
+physical:
+  dimensions_cm: [30, 12, 1.0]
+  mass_kg: 0.18
+  binding: "a village’s copy of its roll, a narrow book of ochre-dyed paper sewn into a wrapper of palm-fibre matting, PALM WELL written down the spine in a careful village hand, a thumbprint of the headman’s ochre seal on the front; the matting scorched black at every edge, the fibres glowing where they fray, a thread of smoke"
+  cover: "A tall, narrow book in a wrapper of plaited palm-fibre matting, the ochre leaves showing at the head and foot. PALM WELL runs down the spine in a careful, upright village hand, every letter made separately. On the front, a single thumbprint pressed in ochre, the headman’s seal. The matting is scorched black at every edge, the frayed fibres glow like wires, and a thin thread of smoke rises from it."
+  condition: worn
+  colour: "ochre"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: hot
+    trigger: carry
+    ends: counter:douse
+    note: "Too hot to hold: the hand lets go at once, and it lies where it falls, the matting glowing where it frays. Douse it, and it can be carried."
+yield: { read: 3, shelve: 1 }
+room: ash-stack
+tells: [hot]
+
+text: |
+  The roll of Palm Well, for the river province, the harvest of the one thousand one hundred and fiftieth year of the Fire. The house of the potter, four in it: barley, one measure; jars, two, good ones; four days on the canal. The widow at the end house: excused, as last year and the year before. The house by the well: a goose, which it has, and is sorry.
+
+  The house of the weaver, five in it: linen, two lengths, measured on the headman’s arm, which the weaver says is short; three days on the canal. The house of the two brothers by the date palms: barley, two measures; six days on the canal between them, and they are to settle between themselves who does which, and not at the well.
+
+  The house that burned its thatch in the month of the first figs: nothing, this year. There was nobody in it but the cat, who came out first and was right to. The village thatched it again in four days, and the headman asks the roll to note that the new thatch is better than the old.
+
+  The house of the boatman, three in it: one journey to Two Canals with the village’s barley, which is his due and always has been; two days on the canal. The house of the baker: bread for the village on its days on the canal, which is her due. She asks that the brothers be told to come on the same day, for once.
+
+  The house of the herdsman, gone up into the hills with the goats until the month of sowing: what it owes is held over until he is back, and he will be told, kindly. The house with the new child: excused the canal this year, by custom; barley, two measures, which it says it can spare, and the headman has seen the barley.
+
+  The headman’s own house, five in it: barley, two measures; a goose; four days on the canal. The scribe’s house, three in it: barley, one measure; two days on the canal; and this roll, which the scribe writes, as he writes all of it, while the headman watches him do it.
+
+  *Of the canal days.* The days on the canal are worked on the cut below the date palms, which silts every year and must be cleared before the barley is watered. The cut is a cart wide and a boat long. Those who owe days work them in the cool of the morning, with the headman standing on the bank to see it done, and the cut was clear by the month of the first figs.
+
+  *Of the measure.* Barley at Palm Well is measured in the headman’s basket, which holds a measure when it is heaped to the rim and not above. The weaver complains of the headman’s arm, but nobody has complained of the basket, which was made by the baker’s father and is kept in the headman’s house. The basket was taken to Two Canals in the headman’s father’s time, and found honest.
+
+  *Of the geese.* The two geese go down to Two Canals in the boatman’s boat, in a basket with a lid, and are counted on the landing, and the count has always agreed, though the geese have not. The goose of the house by the well bit a clerk on the landing last year, and the house by the well is sorry for that too. The headman asks the roll to say that this year’s geese are well behaved, and that he has spoken to them.
+
+  *Of the harvest supper.* The harvest was brought in dry, and the village ate together on the last evening in the headman’s yard: lentils, bread, and a goose that was not owed. The widow at the end house was given the first bowl, as is the custom. The second bowl went to the cat of the house that burned its thatch, who had earned it.
+
+  *Of the date palms.* The palms belong to no house, and the dates are shared. The two brothers climb them, because nobody else will, and are paid in dates, which they say is no payment. The Throne has not asked for dates, and the headman has not mentioned them. The village eats them all, as it always has.
+
+  Owed by Palm Well to the Throne at this harvest: barley, eight measures; linen, two lengths; jars, two; geese, two; one journey to Two Canals; days on the canal, twenty-one. Households, twelve: of them, one excused, one held over, one owing nothing this year, and one owing bread in place of days.
+
+  The roll asks whether any household has gone away: none has. Whether any household holds a book: none does. The last in Palm Well, a farm book, went to the brazier-house at Two Canals in the headman’s father’s time, and the Censor there told him what was in it, and he told us. Whether the well is sound: it is.
+
+  *Of the well.* The well is sound, and has a new rope this year, plaited by the herdsman before he went up to the hills. Its lip is of stone, worn into dips by the ropes of a hundred years, and beside it is a flat stone where the women sit to wait their turn. The oldest of them sits on it when nobody else is there, to keep it warm for the rest.
+
+  *Of the year.* The year was a good one: the river high in its proper month, the barley heavy, the figs fat, and the geese loud. The headman asks that, if the Throne inquires whether the village has more to give, the answer be that it has given what it owes, and wishes the Throne well. He asks that the answer be written plainly, and that the scribe not add to it.
+
+  *Of the scribe.* The scribe asks the roll to say that he learned his letters as a boy on a slate in the porch at Two Canals, and that he has written the roll of Palm Well every year since, aloud as he writes, so that the headman, who cannot read, may hear what is set down in his name. He has never yet been told he has it wrong.
+
+  Asked whether any household of Palm Well owes writing: none does. Nobody in Palm Well writes, except me, and I write this. Sent with the boatman to Two Canals, for the province. The headman’s mark, in ochre, below.

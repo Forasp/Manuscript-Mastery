@@ -1,0 +1,68 @@
+schema: 2
+id: sidereus-nuncius
+kind: book
+status: draft
+review: [latin-reader]
+title: "The Starry Messenger"
+title_original: "Sidereus Nuncius"
+spine: "SIDEREUS NUNCIUS"
+author: "Galileo Galilei"
+date: { year: 1610, display: "Venice, 1610" }
+
+stratum: 0
+class: 5
+division: 30
+mark: GAL
+form: ""
+
+language: latin
+physical:
+  dimensions_cm: [21, 15, 1]
+  mass_kg: 0.2
+  binding: "a house fair copy: plain dove-grey cloth over boards, the open-hand watermark in every leaf"
+  cover: "A plain dove-grey board, unlettered but for the title stamped in small plain capitals: THE STARRY MESSENGER. No ornament; the cloth is new and the corners are sharp."
+  condition: pristine
+  colour: "dove grey"
+
+length: excerpt
+yield: { read: 2, shelve: 1 }
+room: own-timeline-wing
+tells: [imprint-checks]
+source:
+  edition: "Sidereus Nuncius (Venice: Thomas Baglioni, 1610), the editio princeps, which has no editor: the dedication to Cosimo II de' Medici and the opening of the text, continued through the invention of the telescope and the first account of the Moon's face (pp. 2–9); read from the Internet Archive scan of the Biblioteca Nazionale Centrale di Firenze copy (Postillati 110) and its OCR"
+  url: "https://archive.org/details/ita-bnc-pos-0000056-001"
+  licence: public-domain
+  translator: "new"
+
+text: |
+  It was a noble custom, and one full of humanity, in those who tried to shield from envy the fine deeds of men excellent in virtue, and to rescue from oblivion and ruin their names, which deserved to live for ever. Hence images were handed down to the memory of posterity, carved in marble or cast in bronze; hence statues were set up, on foot and on horseback; hence, as the poet says, the cost of columns and pyramids rose to the stars; hence, last of all, cities were built and marked with the names of those whom a grateful posterity judged worthy to be commended to eternity. For such is the condition of the human mind that, unless it is struck again and again by the likenesses of things breaking in upon it from outside, all remembrance easily flows out of it.
+
+  But others, looking to things firmer and more lasting, gave the everlasting praise of the greatest men not to stones and metals but to the keeping of the Muses and the incorruptible monuments of letters. Yet why do I recall these things? As if human ingenuity, content with these regions, had not dared to go further. Looking further ahead, and knowing very well that all human monuments perish in the end through violence, weather and age, it devised more incorruptible signs, over which devouring Time and envious Age could claim no right. And so, moving up into the heavens, it inscribed on the well-known marks of the brightest stars, in their everlasting orbits, the names of those who for outstanding and almost divine deeds were judged worthy to enjoy eternity together with the stars. So the fame of Jupiter, Mars, Mercury, Hercules and the other heroes whose names the stars bear will be darkened before the splendour of the stars themselves is put out.
+
+  […]
+
+  Great things indeed I set out in this short treatise, for everyone who studies nature to look at and consider. Great, I say, for the excellence of the matter itself, for its newness, unheard of in any age, and also for the instrument by whose help these things have shown themselves to our sight.
+
+  It is surely a great thing to add, to the numerous multitude of fixed stars that until this day could be seen by natural sight, countless others never seen before, and to set them plainly before the eyes: more than ten times as many as the old and known ones.
+
+  It is a most beautiful thing, and most delightful to see, to look upon the body of the Moon, which is distant from us by nearly sixty earth-diameters, as near as if it were distant by only two of the same measures; so that the diameter of the Moon appears almost thirty times larger, its surface almost nine hundred times, and its solid body nearly twenty-seven thousand times larger than when it is seen only with the naked eye. From this anyone may understand, with the certainty of the senses, that the Moon is by no means clothed in a smooth and polished surface, but in a rough and uneven one, and that, like the face of the Earth itself, it is crowded everywhere with great swellings, deep hollows and windings.
+
+  […] That the disputes about the Galaxy, or Milky Circle, have been done away with, and its essence made plain to the senses, not to say to the understanding, will not seem a matter of small weight. It will also be pleasant and most beautiful to point with the finger at the substance of those stars which every astronomer until now has called Nebulous, and to show that it is far other than has been believed till today. But what far exceeds all wonder, and what drove us above all to give warning to every astronomer and philosopher, is this: that we have found four wandering stars, known or observed by none of those before us, which, like Venus and Mercury about the Sun, have their own periods about a certain notable star of those already known, and now go before it, now follow it, never departing from it beyond fixed limits. All these things were found and observed a few days ago by the help of the spyglass devised by me, the divine grace first shining upon me.
+
+  Other things, perhaps more excellent, will be found hereafter, either by me or by others, with the help of a like instrument; whose form and construction, and the occasion of devising it, I shall first briefly recall, and then I shall go through the history of the observations made by me. About ten months ago a report came to our ears that a spyglass had been made by a certain Belgian, by whose help visible things, though far distant from the eye of the one looking, were seen distinctly, as if near; and of this truly wonderful effect some trials were going about, which some believed and others denied. A few days later the same was confirmed to me by a letter from the noble Frenchman Jacques Badovere, from Paris; and this was at last the cause that I turned myself wholly to inquire into the reasons, and to devise the means, by which I might come to the invention of a like instrument; which a little after, resting on the doctrine of refractions, I attained. First I prepared for myself a leaden tube, at whose ends I fitted two glass lenses, both flat on one side, while on the other side one was spherically convex and the other hollow; then, putting my eye to the hollow one, I saw things large enough and near; for they appeared three times nearer, and nine times larger, than when they were looked at with natural sight alone.
+
+  Afterwards I made another, more exact, which showed objects more than sixty times larger. At last, sparing neither labour nor expense, I came so far that I built for myself an instrument so excellent that things seen by means of it appear almost a thousand times larger, and more than thirty times nearer, than if they were looked at by natural power alone. How many and how great are the uses of this instrument, on land as well as at sea, it would be wholly needless to count up.
+
+  But leaving earthly things aside, I turned to the contemplation of the heavens: and first I looked at the Moon so near that she seemed scarcely two earth-diameters away. After this I observed the stars, both fixed and wandering, many times, with incredible delight of mind; and when I saw how very great was their throng, I began to think how I might measure the spaces between them, and at length I found it. Concerning this it is fitting that each of those who wish to come to observations of this kind should first be warned.
+
+  […] These things, however, may suffice for the present, so lightly touched, and tasted as if with the lips' edge; for on another occasion we shall bring forth the whole theory of this instrument. Now let us go through the observations made by us in the last two months, calling to the beginnings of great contemplations all who are lovers of true philosophy. Of the face of the Moon which is turned toward our sight let us speak first; and for the sake of easier understanding I divide it into two parts, the one brighter, the other darker: the brighter seems to surround and flood the whole hemisphere, while the darker, like a kind of cloud, stains the face itself and makes it spotted.
+
+  These spots, dim and fairly large, lie open to everyone, and every age has seen them; so we shall call them great or ancient, to tell them from others, smaller in size but set so thickly that they sprinkle the whole surface of the Moon, above all the brighter part. These, however, were observed by no one before us; and from looking at them over and over we have been led to this opinion, that we plainly understand the surface of the Moon to be not smooth, even and of exact roundness, but rough and uneven, and, like the face of the Earth itself, marked here and there by the ridges of mountains and the depths of valleys. The appearances from which this could be gathered are the following.
+
+  On the fourth or fifth day after the conjunction, when the Moon shows herself to us with horns, the boundary that divides the dark part from the bright is not stretched evenly along an oval line, as it would be on a perfectly round solid, but is drawn in an unequal, rough and very winding line, as the figure set here shows. For many bright swellings, as it were, reach beyond the edge of the light into the dark part; and on the other hand shadowy pieces enter within the light. Nay more, a great number of small dark spots, wholly cut off from the shadowed part, sprinkles almost the whole region now flooded with the light of the Sun, except only that part which is taken up by the great and ancient spots.
+
+  We noticed, moreover, that these small spots just spoken of always agree in this, that they have a blackish part on the side facing the Sun, while on the side opposite the Sun they are crowned with brighter edges, like gleaming ridges. And we have a wholly like sight on Earth about sunrise, when we look at the valleys not yet flooded with light, while the mountains that stand round them on the side away from the Sun are already shining with splendour. And as the shadows of earthly hollows grow less when the Sun climbs higher, so these spots on the Moon lose their darkness as the bright part grows.
+
+  But not only are the boundaries of shadow and light on the Moon uneven and winding; what moves greater wonder, very many bright points appear within the dark part of the Moon, wholly parted and torn away from the lit region, and set apart from it by no small interval. After a little time these grow in size and brightness, and after the second or third hour they are joined to the rest of the bright part, now made larger; meanwhile others and still others, springing up here and there, are kindled within the dark part, increase, and at last are joined to the same luminous surface, now spread further. Of this the same figure gives us an example. And do not the peaks of the highest mountains on Earth, before the rising of the Sun, while shadow still holds the plain, shine with the Sun's rays? And after a short time is not the light enlarged, as the middle and broader parts of those same mountains are lit, and at last, the Sun being risen, do not the lit parts of plains and hills join together?
+
+  The differences of such swellings and hollows on the Moon seem to surpass, far and wide, the roughness of the Earth, as we shall show hereafter. Meanwhile I shall not pass over in silence something worthy of notice that I observed while the Moon was hastening toward her first quarter, of which the drawing set above also gives the image. For a great dark gulf enters the lit part, lying toward the lower horn; and when I had watched this gulf for a long time and seen it wholly dark, at last, after about two hours, a certain bright summit began to rise a little below the middle of the hollow. This, growing little by little, showed a triangular figure, and was still wholly cut off and parted from the bright face; soon three other small points began to shine about it, until, the Moon now tending toward her setting, that triangular figure, stretched out and grown broader, was joined to the rest of the bright part, and, like a huge promontory, still besieged by the three bright summits I have mentioned, broke out into the dark gulf.

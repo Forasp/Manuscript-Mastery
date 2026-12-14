@@ -1,0 +1,834 @@
+{
+  "room_rules": [
+    {
+      "id": "cellar-archive",
+      "name": "The Cellar Archive",
+      "roles": [
+        "storage",
+        "story"
+      ],
+      "unlock": {
+        "all": [
+          {
+            "flag": "bag"
+          },
+          {
+            "library": 45
+          }
+        ]
+      },
+      "unlock_text": "Down the Undercroft stair: a long brick vault, lamps on chains, and black water standing in the aisle."
+    },
+    {
+      "id": "tablet-vault",
+      "name": "The Tablet Vault",
+      "roles": [
+        "storage",
+        "story"
+      ],
+      "unlock": {
+        "flag": "tablets-open"
+      },
+      "unlock_text": "A low stone vault, cool and dry, its trays hanging crooked on their trestles."
+    },
+    {
+      "id": "ash-stack",
+      "name": "The Ash Stack",
+      "roles": [
+        "forbidden"
+      ],
+      "unlock": {
+        "flag": "ash-open"
+      },
+      "unlock_text": "Warm, dry air, and a red light low along the trenches. Tongs hang on a rack inside the door."
+    },
+    {
+      "id": "lead-stack",
+      "name": "The Lead Stack",
+      "roles": [
+        "forbidden",
+        "study"
+      ],
+      "unlock": {
+        "flag": "lead-open"
+      },
+      "unlock_text": "Grey ledgers stacked like paving, a floor that sags toward the middle, and dust that does not float.",
+      "ward": {
+        "when": {
+          "knows": "levitate"
+        },
+        "refuse": "It will not lift. Not until you know Levitate."
+      }
+    },
+    {
+      "id": "loop-stack",
+      "name": "The Loop Stack",
+      "roles": [
+        "forbidden",
+        "story"
+      ],
+      "unlock": {
+        "flag": "loop-open"
+      },
+      "unlock_text": "Snow on the inside of the sills, and the same diaries over and over in slightly different hands."
+    }
+  ],
+  "items": [
+    {
+      "id": "cellar-archive.crowbar",
+      "kind": "tool",
+      "name": "Tull's Crowbar",
+      "weight": 2.0,
+      "text": "An iron crowbar off the hook by the stair foot. Inventory, paragraph 14: for lids, NOT for doors!"
+    },
+    {
+      "id": "cellar-archive.water-can",
+      "kind": "can",
+      "name": "A Water Can",
+      "weight": 0.8,
+      "text": "A tin can with a spout, for priming. Empty until it has been dipped in the aisle."
+    },
+    {
+      "id": "cellar-archive.tea-chest-1",
+      "kind": "tea-chest",
+      "name": "A Tea Chest",
+      "weight": 4,
+      "bulky": true,
+      "text": "One of Tull's tea chests, emptied. Stencilled 31."
+    },
+    {
+      "id": "cellar-archive.tea-chest-2",
+      "kind": "tea-chest",
+      "name": "A Tea Chest",
+      "weight": 4,
+      "bulky": true,
+      "text": "One of Tull's tea chests, emptied. Stencilled 58."
+    },
+    {
+      "id": "cellar-archive.tea-chest-3",
+      "kind": "tea-chest",
+      "name": "A Tea Chest",
+      "weight": 4,
+      "bulky": true,
+      "text": "One of Tull's tea chests, emptied. Stencilled 90."
+    },
+    {
+      "id": "cellar-archive.tea-chest-4",
+      "kind": "tea-chest",
+      "name": "A Tea Chest",
+      "weight": 4,
+      "bulky": true,
+      "text": "One of Tull's tea chests, emptied. Stencilled 144."
+    },
+    {
+      "id": "cellar-archive.tea-chest-5",
+      "kind": "tea-chest",
+      "name": "A Tea Chest",
+      "weight": 4,
+      "bulky": true,
+      "text": "One of Tull's tea chests, emptied. Stencilled 201."
+    },
+    {
+      "id": "tablet-vault.cord-straw",
+      "kind": "cord",
+      "name": "A Cord (straw)",
+      "weight": 0.05,
+      "text": "A knotted cord of pale straw fibre."
+    },
+    {
+      "id": "tablet-vault.cord-ochre",
+      "kind": "cord",
+      "name": "A Cord (ochre)",
+      "weight": 0.05,
+      "text": "A knotted cord dyed ochre."
+    },
+    {
+      "id": "tablet-vault.cord-rust",
+      "kind": "cord",
+      "name": "A Cord (rust)",
+      "weight": 0.05,
+      "text": "A knotted cord the colour of rust."
+    },
+    {
+      "id": "tablet-vault.cord-green",
+      "kind": "cord",
+      "name": "A Cord (green)",
+      "weight": 0.05,
+      "text": "A cord of green thread, its last knot only half tied."
+    },
+    {
+      "id": "ash-stack.salt-scoop",
+      "kind": "scoop",
+      "name": "A Salt Scoop",
+      "weight": 0.4,
+      "text": "A wooden scoop heaped with coarse salt from the bin."
+    }
+  ],
+  "uses": [
+    {
+      "id": "open:cellar-tablets",
+      "needs": {
+        "all": [
+          {
+            "ledger": "renown",
+            "at_least": 10
+          },
+          {
+            "flag": "aisle-pumped"
+          },
+          {
+            "library": 50
+          }
+        ]
+      },
+      "refuse": "The vault arch is past the flooded aisle, and it does not know you yet (renown 10, the aisle pumped).",
+      "text": "The vault arch's gate swings in on dry stone.",
+      "effects": [
+        {
+          "flag": "tablets-open"
+        }
+      ]
+    },
+    {
+      "id": "open:cellar-ash",
+      "needs": {
+        "all": [
+          {
+            "ledger": "renown",
+            "at_least": 11
+          },
+          {
+            "knows": "douse"
+          },
+          {
+            "flag": "aisle-pumped"
+          }
+        ]
+      },
+      "refuse": "The first iron door is warm to the palm. It opens to one who can Douse what is behind it (renown 11, the aisle pumped).",
+      "text": "The iron door opens on warm air and the red glow of the trenches.",
+      "effects": [
+        {
+          "flag": "ash-open"
+        }
+      ]
+    },
+    {
+      "id": "open:cellar-lead",
+      "needs": {
+        "all": [
+          {
+            "ledger": "renown",
+            "at_least": 11
+          },
+          {
+            "knows": "levitate"
+          },
+          {
+            "flag": "aisle-pumped"
+          }
+        ]
+      },
+      "refuse": "The second iron door will not move for anyone who cannot lift what is behind it: Levitate (renown 11, the aisle pumped).",
+      "text": "The iron door opens, very heavily.",
+      "effects": [
+        {
+          "flag": "lead-open"
+        }
+      ]
+    },
+    {
+      "id": "open:cellar-loop",
+      "needs": {
+        "all": [
+          {
+            "ledger": "renown",
+            "at_least": 12
+          },
+          {
+            "knows": "fasten"
+          },
+          {
+            "flag": "aisle-pumped"
+          }
+        ]
+      },
+      "refuse": "Frost on the third door's plate says LOOP. It opens to one who can Fasten what will not be set down (renown 12, the aisle pumped).",
+      "text": "The iron door opens on snow, indoors.",
+      "effects": [
+        {
+          "flag": "loop-open"
+        }
+      ]
+    },
+    {
+      "id": "cellar-archive.pump-handle",
+      "limit": 1,
+      "needs": {
+        "all": [
+          {
+            "slot": "Pump Housing",
+            "is": "correct"
+          },
+          {
+            "slot": "Prime Cup",
+            "is": "correct"
+          },
+          {
+            "flag": "can-filled"
+          }
+        ]
+      },
+      "refuse": "The housing is empty, or the pump is dry. Mekhitar's card says how: pump in the housing, one can of water to prime it.",
+      "text": "You work the handle. It coughs, catches, and the black water begins to go down the sump.",
+      "effects": [
+        {
+          "flag": "pump-worked"
+        }
+      ]
+    },
+    {
+      "id": "lead-stack.sign-clerk",
+      "text": "You sign on the clerk's line. The ink sits on the page and does nothing at all."
+    },
+    {
+      "id": "lead-stack.sign-witness",
+      "text": "You sign as witness. The ink lies there; the Release is not witnessed into force."
+    },
+    {
+      "id": "lead-stack.sign-keeper",
+      "limit": 1,
+      "needs": {
+        "read": "the-clerks-release"
+      },
+      "refuse": "Three lines, and a charter you have not read. Read it first.",
+      "text": "You sign on the line for the Keeper of the Records. What comes out of the pen is not quite your name, and it takes.",
+      "effects": [
+        {
+          "flag": "release-signed"
+        }
+      ]
+    },
+    {
+      "id": "lead-stack.last-volume",
+      "limit": 1,
+      "needs": {
+        "read": "the-index-of-places"
+      },
+      "refuse": "The last volume of the Survey, a thousand folios. Without the index you would be here a year.",
+      "text": "Folio 1 of the last volume, as the index says. A leaf lifts out of it as if it weighed nothing.",
+      "effects": [
+        {
+          "flag": "margin-opened"
+        }
+      ]
+    },
+    {
+      "id": "loop-stack.new-year-page",
+      "limit": 1,
+      "needs": {
+        "slot": "Diary Desk",
+        "is": "correct"
+      },
+      "refuse": "The New Year's page of which diary? The later copy, open on the desk.",
+      "text": "You tear out the New Year's page. The diary stays open where it lies, at a December it has never reached.",
+      "effects": [
+        {
+          "flag": "new-year-torn"
+        },
+        {
+          "tear": "diary-of-adele-rochat-2"
+        }
+      ]
+    }
+  ],
+  "puzzles": [
+    {
+      "id": "cellar-archive.can-filled",
+      "tier": "silent",
+      "room": "cellar-archive",
+      "when": {
+        "slot": "The Flood's Edge",
+        "is": "correct"
+      },
+      "effects": [
+        {
+          "flag": "can-filled"
+        }
+      ]
+    },
+    {
+      "id": "cellar-archive.flooded-aisle",
+      "hints": [
+        "cellar-archive:sump-pump"
+      ],
+      "tier": "explicit",
+      "room": "cellar-archive",
+      "prompt_object": "The Pump Housing",
+      "prompt": "Black water standing in the aisle, a sump at its lowest point, and an empty pump-housing with a card nailed above it.",
+      "solved_text": "The aisle drains. Beyond it, Tull's chests in drifts to the vault, the vault arch, and three iron doors.",
+      "when": {
+        "flag": "pump-worked"
+      },
+      "effects": [
+        {
+          "deactivate": "Flood Water"
+        },
+        {
+          "deactivate": "Flood Water (2)"
+        },
+        {
+          "flag": "aisle-pumped"
+        },
+        {
+          "grant": {
+            "teja": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "cellar-archive.chest-117",
+      "hints": [
+        "cellar-archive:chest-117"
+      ],
+      "tier": "hinted",
+      "room": "cellar-archive",
+      "prompt_object": "Chest 117",
+      "prompt": "Two hundred and six tea chests. One in the far drift is nailed shut, 117 stencilled on its end.",
+      "solved_text": "The lid comes up with a shriek of nails. Inside, on the straw: a child's notebook in green ink, and a note in Tull's hand on top.",
+      "when": {
+        "slot": "Chest 117 Lid",
+        "is": "correct"
+      },
+      "effects": [
+        {
+          "deactivate": "Chest 117"
+        },
+        {
+          "activate": "Chest 117 (open)"
+        },
+        {
+          "activate": "A Child’s Notebook"
+        },
+        {
+          "activate": "A Note in Chest 117"
+        },
+        {
+          "flag": "chest-117"
+        },
+        {
+          "grant": {
+            "pamor": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "cellar-archive.high-window",
+      "tier": "silent",
+      "room": "cellar-archive",
+      "when": {
+        "all": [
+          {
+            "slot": "Chest Stair 1",
+            "is": "correct"
+          },
+          {
+            "slot": "Chest Stair 2",
+            "is": "correct"
+          },
+          {
+            "slot": "Chest Stair 3",
+            "is": "correct"
+          },
+          {
+            "slot": "Chest Stair 4",
+            "is": "correct"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "activate": "Daylight (the high window)"
+        },
+        {
+          "flag": "high-window"
+        },
+        {
+          "grant": {
+            "teja": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "tablet-vault.trays",
+      "hints": [
+        "tablet-vault:tray-weights"
+      ],
+      "tier": "explicit",
+      "room": "tablet-vault",
+      "prompt_object": "Tablet Vault Oversize Bay",
+      "prompt": "Trays hanging crooked on their trestles, a brass weight-plate on each, and Iuty's rule on a board inside the arch.",
+      "solved_text": "Every tray hangs level. In the last one, under the straw, a second strap for the satchel.",
+      "when": {
+        "room": "tablet-vault",
+        "restored_at_least": 100
+      },
+      "effects": [
+        {
+          "flag": "trays-balanced"
+        },
+        {
+          "flag": "trays-filled"
+        },
+        {
+          "grant": {
+            "teja": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "tablet-vault.cords",
+      "hints": [
+        "tablet-vault:cord-order"
+      ],
+      "tier": "hinted",
+      "room": "tablet-vault",
+      "prompt_object": "The End Tray",
+      "prompt": "The First Keeper's cords, tangled in the end tray.",
+      "solved_text": "The count lies open, cord by cord. The last is still being tied, in green thread.",
+      "when": {
+        "all": [
+          {
+            "slot": "End Tray: Cord 1",
+            "is": "correct"
+          },
+          {
+            "slot": "End Tray: Cord 2",
+            "is": "correct"
+          },
+          {
+            "slot": "End Tray: Cord 3",
+            "is": "correct"
+          },
+          {
+            "slot": "End Tray: Cord 4",
+            "is": "correct"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "flag": "cords-laid"
+        },
+        {
+          "grant": {
+            "pamor": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "tablet-vault.lamp",
+      "tier": "silent",
+      "room": "tablet-vault",
+      "when": {
+        "all": [
+          {
+            "flag": "trays-filled"
+          },
+          {
+            "light": "Vault Lamp",
+            "is": "on"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "activate": "The Longest Note"
+        },
+        {
+          "flag": "vault-lit"
+        },
+        {
+          "grant": {
+            "teja": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "ash-stack.salt-south",
+      "tier": "silent",
+      "room": "ash-stack",
+      "when": {
+        "slot": "Salt Line: South Trenches",
+        "is": "correct"
+      },
+      "effects": [
+        {
+          "flag": "salt-south"
+        }
+      ]
+    },
+    {
+      "id": "ash-stack.salt-north",
+      "tier": "silent",
+      "room": "ash-stack",
+      "when": {
+        "slot": "Salt Line: North Trenches",
+        "is": "correct"
+      },
+      "effects": [
+        {
+          "flag": "salt-north"
+        }
+      ]
+    },
+    {
+      "id": "ash-stack.bank",
+      "hints": [
+        "ash-stack:salt-banks"
+      ],
+      "tier": "explicit",
+      "room": "ash-stack",
+      "prompt_object": "Salt Line: South Trenches",
+      "prompt": "The trench lips glow red; the salt bin lies overturned by the door.",
+      "solved_text": "Salt along both rows of lips, and the glow dies back to embers.",
+      "when": {
+        "all": [
+          {
+            "flag": "salt-south"
+          },
+          {
+            "flag": "salt-north"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "flag": "ash-banked"
+        },
+        {
+          "grant": {
+            "teja": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "ash-stack.the-cool-letter",
+      "hints": [
+        "ash-stack:cool-letter"
+      ],
+      "tier": "hinted",
+      "room": "ash-stack",
+      "prompt_object": "A Clean Patch (folded sheet)",
+      "prompt": "Inside the door, a clean patch of unscorched floor the shape of a folded sheet.",
+      "solved_text": "One paper among the burning books is cool to the touch. You pick it up with your hand.",
+      "when": {
+        "holding": "the-letter-that-came-back"
+      },
+      "effects": [
+        {
+          "flag": "cool-letter"
+        },
+        {
+          "grant": {
+            "pamor": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "ash-stack.cooling",
+      "tier": "silent",
+      "room": "ash-stack",
+      "when": {
+        "all": [
+          {
+            "flag": "ash-banked"
+          },
+          {
+            "room": "ash-stack",
+            "restored_at_least": 100
+          }
+        ]
+      },
+      "effects": [
+        {
+          "deactivate": "Ash Glow"
+        },
+        {
+          "activate": "Ash Cool Light"
+        },
+        {
+          "flag": "ash-cooled"
+        },
+        {
+          "grant": {
+            "teja": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "lead-stack.release",
+      "hints": [
+        "lead-stack:release-signature"
+      ],
+      "tier": "explicit",
+      "room": "lead-stack",
+      "prompt_object": "The Clerk's Desk",
+      "prompt": "A charter on the clerk's desk under a lead weight, with three lines to sign.",
+      "solved_text": "The Release takes. Somewhere in the bays, a ledger settles a little lighter on its shelf.",
+      "when": {
+        "flag": "release-signed"
+      },
+      "effects": [
+        {
+          "grant": {
+            "teja": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "lead-stack.margin-folio",
+      "hints": [
+        "lead-stack:margin-folio"
+      ],
+      "tier": "hinted",
+      "room": "lead-stack",
+      "prompt_object": "The Last Volume",
+      "prompt": "The last volume of the Survey on the last bay's bottom shelf, and an index open by the far wall.",
+      "solved_text": "A single folio for the house: a heading, then a page ruled and empty.",
+      "when": {
+        "flag": "margin-opened"
+      },
+      "effects": [
+        {
+          "activate": "The Survey: the Entry for the Margin, 1"
+        },
+        {
+          "flag": "margin-folio"
+        },
+        {
+          "grant": {
+            "pamor": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "lead-stack.level",
+      "tier": "silent",
+      "room": "lead-stack",
+      "when": {
+        "room": "lead-stack",
+        "restored_at_least": 100
+      },
+      "effects": [
+        {
+          "deactivate": "Lead Floor (bowed)"
+        },
+        {
+          "activate": "Lead Floor (level)"
+        },
+        {
+          "flag": "floor-level"
+        },
+        {
+          "grant": {
+            "teja": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "loop-stack.new-year",
+      "hints": [
+        "loop-stack:new-year-page"
+      ],
+      "tier": "explicit",
+      "room": "loop-stack",
+      "prompt_object": "The Diary Desk",
+      "prompt": "A diary on the reading desk keeps falling open at the New Year's page.",
+      "solved_text": "Its December entries are there now, for the first time, in her hand.",
+      "when": {
+        "all": [
+          {
+            "flag": "new-year-torn"
+          },
+          {
+            "flag": "diary-of-adele-rochat-2.sewn"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "grant": {
+            "teja": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "loop-stack.snowless-sill",
+      "hints": [
+        "loop-stack:snowless-window"
+      ],
+      "tier": "hinted",
+      "room": "loop-stack",
+      "prompt_object": "The Bare Sill",
+      "prompt": "Snow on the inside of every sill but one.",
+      "solved_text": "You read the card and put it back where it was. The clear sill stays clear.",
+      "when": {
+        "all": [
+          {
+            "read": "the-rite-card"
+          },
+          {
+            "slot": "loop-stack.snowless-sill",
+            "is": "correct"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "flag": "rite-card"
+        },
+        {
+          "grant": {
+            "pamor": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "loop-stack.year-turns",
+      "tier": "silent",
+      "room": "loop-stack",
+      "when": {
+        "room": "loop-stack",
+        "restored_at_least": 100
+      },
+      "effects": [
+        {
+          "deactivate": "Loop Snow"
+        },
+        {
+          "flag": "year-turned"
+        },
+        {
+          "grant": {
+            "teja": 3
+          }
+        }
+      ]
+    }
+  ]
+}

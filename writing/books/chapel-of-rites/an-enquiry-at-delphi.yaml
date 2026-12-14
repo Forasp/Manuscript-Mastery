@@ -1,0 +1,71 @@
+schema: 2
+id: an-enquiry-at-delphi
+kind: book
+status: draft
+title: "An Enquiry at Delphi, Set Down by a Shipowner of Corinth for His Partner"
+spine: "DELPHI"
+author: "Epikrates son of Mnasias, shipowner of Corinth"
+date: { year: -330, display: "Corinth, c. 330 BCE", approx: true }
+
+stratum: 0
+class: 2
+division: 60
+mark: EPI
+form: ""
+
+language: greek
+physical:
+  dimensions_cm: [15, 10, 0.8]
+  mass_kg: 0.07
+  binding: "a small wallet of soft red leather holding a few sheets of papyrus folded flat like a letter, the Greek in a merchant’s quick hand, the partner’s name and a Corinthian address on the outside sheet; DELPHI in black on a tag of the same red leather stitched to the wallet’s spine, with an edition star, and the part numeral in roman on a small plate at the head of the spine"
+  cover: "A flat wallet of soft red leather, creased across the middle where it has been carried folded in a belt, its flap held by a bone toggle through a leather loop. Inside, papyrus sheets folded in four, brown at the folds. A little tag of red leather is stitched to the back, lettered in black: DELPHI, with a small star."
+  condition: worn
+  colour: "red"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: chapel-of-rites
+tells: [imprint-checks]
+rewrite_of: delphi-as-it-was
+
+text: |
+  *Epikrates son of Mnasias to Sosias, greeting.* You ask me to write down what happened at Delphi, since you have heard it three ways at the harbour and all three in verse. Here it is without verse. I set it down at the end of the season, with the ship home and the oil paid for, so that you may correct the harbour with it.
+
+  I crossed the gulf in a fishing boat to Kirrha and walked up from the plain through the olives, which takes a morning and feels like two. The road is full of men going up with a question and men coming down with an answer, and you can tell which is which by their faces, though not by whether they look pleased.
+
+  Before the cake and the goat one goes to the Kastalian spring, under the cliff where it comes down between two rocks, and washes hair, face and hands, which is what the attendant said the god requires of strangers and Greeks alike. The water was cold enough that I have not been warm since. The attendant takes an obol for the towel. I asked whether the god takes a share of it, and he said the god is not a partner.
+
+  At the top you go up the Sacred Way between the treasuries of the cities, each built to say its city is richer than the next. The new temple stands at the head of it, nearly finished, with the masons still on the roof. Over the porch are cut *Know thyself*, *Nothing too much* and the E, which nobody I asked could explain, including the man who sold me the cake.
+
+  I went to see our own treasury, since I am a Corinthian and a shipowner and should be able to say I had. It stands among the others, shut, with its key in the hands of a man of Delphi who took a copper to open it and showed me a bare shelf and a few stands for dedications with nothing on them. The gold of our old tyrants, he said, went in the war with the Phokians, and he said it in the voice of a man who has said it to every Corinthian since. I do not know whether it is true. I know the shelf was bare.
+
+  The new temple is paid for by subscription from the cities and from anyone else who will give, and the lists of what each has given are being cut into stone in the precinct for the visitor to read and the cities to quarrel over. I found Corinth’s line, and it is not as long as Sikyon’s. The foreman of the masons, who is from home, saw me looking and said that the matter is in hand. It has been in hand since before he was foreman.
+
+  ---
+
+  I paid for the cake and the fee, and the goat was sprinkled with cold water and stood like a stone, so the god was shut for the day, for cities and shipowners alike. I slept at an inn that charges as if it were holy. Next morning the goat shivered to the hooves, and the men of two cities, who had come about a war, took the morning, since cities ask first. Then me.
+
+  Since you will ask what it all cost, I set it down: the cake and the fee together a little under a stater, the goat two drachmas, the priest’s scribe an obol for the tablet, which I thought robbery and he thought tact. The inn took more than all of these, and gave me a bed with a view of the cliffs, which I did not ask for and was charged for. Enter the lot under the ship’s costs, and do not let the partners quarrel over the cake. It is the smallest sum and the one we shall hear of longest.
+
+  At the inn I sat at supper with a man of Thessaly who had come three times about a boundary with his brother-in-law, and a woman of Phokis who had come to ask whether to sell a mule. The Thessalian said the god had so far told him twice to be reasonable, and that he took this as evidence that the brother-in-law had been before him. The woman had been told, she said, to sell the mule to a neighbour and not to a stranger. She sold it that afternoon to the neighbour, for less than the stranger offered, and was perfectly content, which I put to you as a fact about gods and neighbours.
+
+  The god does not sit every day. I was told the Pythia answers on the seventh day of each month, and not at all in the winter months, when the god is said to be away and the town sleeps and the inn is cheap. A man who arrives on the wrong day waits for the right one, and a man who arrives on the right one may still be shut by a stubborn goat, as I was, in which case the house sits again the next morning. The innkeeper has timed his prices to match.
+
+  The Pythia is a woman of Delphi, not young, in a girl’s dress, and no more learned than my aunt. I did not see much of her; the enquirer stands with the priest outside the inner room and hears her. I put my question as the priest had told me to, plainly: shall I send the new ship to Sicily with oil this summer, or wait?
+
+  She answered at once, in her own voice, which is a country voice and rather dry. She said: *Not before the Pleiades rise. After, go, and keep close along Italy.* The priest wrote it on a tablet as she said it, word for word, read it back to me, and gave it me. There was no verse in it at all. I asked him why.
+
+  ---
+
+  He said the verse is for cities and kings, who need something to argue over in their assemblies and who pay for hexameters. A shipowner, he said, wants to know when to sail. I said the harbour would be disappointed. He said the harbour is always disappointed, and that the god does not answer the harbour.
+
+  So we waited, as you know, and lost a month of the season, and you called the god names I will not write down. The Pleiades rose. The ship went, close along Italy, and came to Syracuse without a split sail, and home again before the autumn blows with timber and a profit, which you have counted twice.
+
+  I came down by the same road and in the same fishing-boat, with the same man at the oar, who asked whether the god had been kind. I said he had been brief. The man said that is the same thing at Delphi, and rowed on, and I have thought about it more than I have thought about the Pythia.
+
+  Of the three versions you had at the harbour, since you ask which was nearest. In the first I was received by a Pythia who foamed and shrieked, and the laurel shook of its own accord. In the second my ship was named in a hexameter composed on the spot, and so good a hexameter that no one at the harbour could say it twice the same way. In the third I fainted. I did not faint. I was sitting, and I stood up again too quickly, and a man who saw me do so has made a story out of it.
+
+  A word on business, since the season is over. I have written to the factor at Syracuse to engage a second cargo of oil for next summer, to go after the Pleiades without being told. You will say that I have not understood the god. I have understood him very well: he told me to wait for a date in the sky, and I mean in future to read the sky myself and save the cake. I would go again, in a year when I had a real question.
+
+  I do not say the god sails ships. I say he gave a seaman’s advice, and good advice, the kind old Lykos on the mole would have given us for a cup of wine. But Lykos would have given it in verse if we had paid him more, and I would not have believed him. Here is the tablet’s copy. Correct the harbour.

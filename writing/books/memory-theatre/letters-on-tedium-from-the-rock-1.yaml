@@ -1,0 +1,75 @@
+schema: 2
+id: letters-on-tedium-from-the-rock-1
+kind: book
+status: draft
+title: "Letters on Tedium, Written from the Rock during the Great Siege, to a Sister in Shropshire, Part I"
+spine: "TEDIUM"
+author: "Mrs Arabella Pocklington, wife of a captain of the garrison"
+date: { year: 1780, display: "Gibraltar, 1779–1781" }
+
+stratum: 0
+class: 1
+division: 45
+mark: POC
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [19, 12, 1.6]
+  mass_kg: 0.2
+  binding: "a slim book of letters bound up in limp tan calf, the leaves of a thin foreign paper with the creases of their folding still in them, tied with a faded blue ribbon; TEDIUM in ink on the spine, and the volume numeral (I.1 to I.19) in roman on a small plate at the head of the spine"
+  cover: "Limp tan calf gone soft as a glove, without boards, so that the book sags a little when held by the spine. The letters inside are of a thin, crackling foreign paper, and their old folds show through as a lattice of faint ridges under the leather. A faded blue silk ribbon is tied round it in a bow. TEDIUM is written down the spine in brown ink in a lady’s neat hand. A small plate at the head of the spine with the volume numeral."
+  condition: worn
+  colour: "tan"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: letters-on-tedium-from-the-rock, index: 1, of: 3 }
+room: memory-theatre
+tells: [imprint-checks]
+
+text: |
+  *The Blockade. Gibraltar, the 24th of June 1779.* Dearest Kitty, the Spaniards have closed the frontier. Their pickets stood at the end of the isthmus this morning, very civil, with their faces to Spain, and no more cabbages are to come in from the gardens at San Roque. Pocklington says it will be over by Michaelmas. He says it as a man says it will be fine tomorrow.
+
+  *The 30th of August.* You ask what we do. We walk on the Line Wall in the evening and look at Spain, which looks back. We dine with the same eight people, who have now told each other everything. Captain Garbutt and Captain Dabney have fallen out over whether the Bay is blue or green. It is either, according to the hour, which settles nothing.
+
+  *The 2nd of November.* Eggs are sixpence apiece, and the hens know it. Mrs Haskett, who is the wife of the major and has opinions, keeps four of them under her bed and sleeps, she tells me, like a woman on a fortune. A goose was sold in the market yesterday for a guinea. Nobody I know ate it. We all went to look.
+
+  *The 27th of November.* The tea is done. We drink an infusion of sage from the hill, which the ladies agree to call tea in company and do not call anything in private. Mrs Haskett asks for it with milk, there being none, and sits very upright over it, as if the lack were an affront to the Hanoverians. It is astonishing how much of one’s manners is made of what one is no longer able to have.
+
+  ---
+
+  *The 19th of December.* Fear I understand, and hope, and anger; they are all in the sermons. But there is a passion the sermons leave out, and I have it daily: the long afternoon with nothing in it but oneself. It is not idleness. Idleness is pleasant. This is a hunger with nothing to eat, and it eats instead.
+
+  *The 27th of December.* We kept Christmas Eve at the Hasketts’, nine of us, with a salt-beef boiled in the saucepan of two households and a pudding that was mostly raisins from a Genoese boat and otherwise a matter of faith, and a spoonful of brandy that Captain Dabney had saved by main force. Captain Garbutt carved and Captain Dabney sang. They did it with great good humour, though not in the same key. We drank your health, Kitty, which is the toast the whole garrison drinks to those at home, and Shropshire was never so loyally remembered.
+
+  *The 28th of January 1780.* A fleet came in last week with flour and powder, and a whole Spanish convoy it had taken on the way, full of oranges and lemons. I cannot tell you how the town smelled. The men in the hospital had been sickening of the scurvy all winter. They ate the lemons skin and all, and in a fortnight were walking. I ate one in the street, like a boy.
+
+  *The 3rd of March.* The fleet has sailed and taken the excitement with it, and left us the flour. Tedium after excitement is worse than tedium plain, as cold water is colder after a warm bath. Captain Garbutt and Captain Dabney have made up the Bay, and fallen out over a dog, which belongs to neither of them.
+
+  *The 21st of March.* I have counted the stairs between our lodging and the Line Wall, which are seventy-one, and the paving-stones across the court, which I shall not give you. I have counted the panes in the barrack window opposite, and been told by Pocklington that there are four more than I make them. We had a small dispute. It was the best part of the day, and I am ashamed how I looked forward to it.
+
+  ---
+
+  *The 16th of May.* We have invented a game. Each lady names the thing she will eat first in England, and the others must say whether it can be had in Shropshire. It lasted a week. Then Mrs Haskett named a pineapple, and was disqualified, and the game went with her. She says Shropshire is not trying.
+
+  *The 29th of May.* Your letter of Candlemas reached me on Tuesday, having been nearly four months on the road, with one corner gnawed by some ship’s rat. I have read it nine times. I know now what a letter does when it is the only one: it is read so often that it wears thin, and I find I have the whole of it by heart, even the part about the vicar’s cow, and I am sorry for the cow.
+
+  *The 10th of July.* I have taken to watching the Spanish camp with Pocklington’s glass. There is a sergeant there who hangs his washing out at nine every morning, and I have come to depend on him. Yesterday he was late, and I was anxious all forenoon. Pocklington says sieges are won so: by making the enemy fond of one’s laundry. I say it is his.
+
+  *The 14th of August.* The sergeant of the laundry has a new shirt. It is blue-striped, such as the Spanish officers do not wear, and must have come out of some chest from Cadiz. He hung it out at nine on the dot, and I watched with the glass until it dried. Pocklington asked what I was looking at and I told him it was the enemy. He said I was a credit to the garrison.
+
+  *The 6th of September.* A Genoese boat slipped in by night with a cargo of nothing much: tobacco, a cask of anchovies, and a grey parrot from the coast of Guinea, which I have bought for a sum I shall not tell you, since you would write to Mama. It says nothing at all. It looks at me as if I were the one expected to speak.
+
+  *The 18th of October.* The parrot has eaten the title-page of Pocklington’s treatise on bees, and been forgiven, there being so little else in the house to be angry about. It sat on the shelf afterwards with a scrap of the paper in its beak, looking like the author. It has said nothing yet. I begin to think it has taken the measure of the Rock and is waiting for better company.
+
+  ---
+
+  *The 22nd of November.* The lucky ship. A little Minorcan polacca ran in at dawn under the Spanish guns, which were asleep, with her hold full of onions. You never saw such joy. Officers who had not spoken since the dog went down to the Mole together, and came back each with an onion in his pocket, like a watch.
+
+  *The 31st of December.* Pocklington’s only book is a treatise on the management of bees, which he brought out from England because it was thin. He has read it twice. He says he could keep bees now, if there were bees, or flowers, or a garden not under the Spanish glass. I have read it once, and could keep a hive of officers.
+
+  *The 20th of February.* I have started a school. There are six children of the Line Wall barracks, none above nine, whose mothers wash for the garrison, and I teach them their letters on the back stairs for an hour after breakfast, with a slate that was a roof-tile and a chalk that was the Spaniards’ own, found on the Mole. The eldest, Peggy Tulloch, learnt the alphabet in a week and now corrects mine. Pocklington says the garrison will have a school of its own before it has bread, which I take as praise.
+
+  *The 2nd of April 1781.* Something is going to happen, the officers say, and they say it with such longing that I am frightened for them. A man who has been dull for two years will welcome anything, even a cannonade. I should like you to know that I am not one of them. I should like to be dull a little longer. Your most affectionate, A. P.

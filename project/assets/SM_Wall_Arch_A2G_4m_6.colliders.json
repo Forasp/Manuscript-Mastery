@@ -1,0 +1,71 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_SM_Wall_Arch_A2G_4m_6_0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.4,
+        3.0,
+        0.15
+      ],
+      "pos": [
+        1.6,
+        3.0,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_SM_Wall_Arch_A2G_4m_6_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        1.2,
+        1.625,
+        0.15
+      ],
+      "pos": [
+        0.0,
+        4.375,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_SM_Wall_Arch_A2G_4m_6_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.4,
+        3.0,
+        0.15
+      ],
+      "pos": [
+        -1.6,
+        3.0,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

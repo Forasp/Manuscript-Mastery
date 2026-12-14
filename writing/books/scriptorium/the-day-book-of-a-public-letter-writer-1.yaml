@@ -1,0 +1,76 @@
+schema: 2
+id: the-day-book-of-a-public-letter-writer-1
+kind: book
+status: draft
+title: "The Day-Book of a Public Letter-Writer under the Portico of San Carlo, Part I"
+title_original: "Libro giornale di uno scrivano pubblico sotto il portico di San Carlo"
+spine: "SCOGNAMIGLIO · LETTERE"
+author: "Aniello Scognamiglio, scrivano pubblico"
+date: { year: 1893, display: "Naples, 1893" }
+
+stratum: 0
+class: 4
+division: 40
+mark: SCO
+form: ""
+
+language: italian
+physical:
+  dimensions_cm: [31, 12, 2]
+  mass_kg: 0.45
+  binding: "a tall narrow day-book in black oilcloth over boards, the oilcloth cracked along the spine into a fine net of grey lines, the leaves ruled in faint blue for accounts; SCOGNAMIGLIO · LETTERE in ink on a paper label, and the volume numeral (I.1 to I.19) in roman on a plate at the head of the spine"
+  cover: "Black oilcloth gone dull and soft as an old umbrella, cracked down the spine and at the corners, where grey board shows through. On the front, the pale ring of an inkpot set down on it a hundred times, and a second ring, fainter, a little to one side. A paper label on the spine, lettered in a careful commercial hand, SCOGNAMIGLIO · LETTERE, the edges lifting. A thumb-dark patch at the fore-edge where the book was opened every morning."
+  condition: worn
+  colour: "black oilcloth"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-day-book-of-a-public-letter-writer, index: 1, of: 3 }
+room: scriptorium
+tells: [imprint-checks]
+
+text: |
+  *Day-book of Aniello Scognamiglio, public writer, at his table under the portico of the Teatro San Carlo, Naples, for the year 1893: letters written, letters read, and what was paid.*
+
+  Rates, as painted on the board: a letter written, ten soldi. A letter read, five. An address copied fair for the post, two. A petition, one lira, because a petition must be begged in the right order, and the Municipio reads nothing begged in the wrong one. Letters of the heart, by arrangement.
+
+  9 January. Signora Esposito, to her son in Mulberry Street: that the roof is mended, that the goat is dead, that she is well. She said ‘say I am well’ three times; I wrote it once, larger. Ten soldi. Then the fish-market boy, third draft of his letter to the girl at the tobacconist’s. Free, as a subscription.
+
+  The boy is called Totonno and cannot read. The girl is called Nannina and sells tobacco and stamps at the corner of the Toledo. His first draft compared her to the sea. The second compared her to a fish, which is what he knows. The third says that he would like to walk with her on Sunday. That is the one.
+
+  He would not buy the stamp from her, for shame, and walked to the post office at Monteoliveto to post it across the street from her shop. I addressed it in my best round hand. He held it up to the light at the box as if he could read it, and then let it go.
+
+  17 January. A sailor off the Genoa packet, with a wife in Messina and a good deal that he could not say aloud. I wrote that he was well, that the sea had been kind, that he would be home by Easter, and left out the rest, since he did not tell me what it was. He signed with a cross and drew a small anchor under it. Ten soldi, paid in coppers from a handkerchief.
+
+  ---
+
+  2 February. Rain off the sea. The portico keeps it from the table but not from the wind, and the paper must be weighted with the inkpot and a stone. Opposite, the gentlemen in the new Galleria take their coffee under glass and do not need me. Wrote four letters, read two, and listened to the band.
+
+  Don Ciro at the Castel Nuovo has lowered his letters to eight soldi. Let him. He writes as a cat walks across a table, and the post office at Buenos Aires has twice sent his letters back to their mothers, saying that nobody of that name, or any name, lives at that address.
+
+  11 February. Carnival, and the portico full of masks. A Pulcinella in the white smock and the black half-mask came to have a letter read from his brother at Castellammare, and would not take off the mask, so that I read it to a pair of eyes and a long nose. It was about a mule. He laughed in the right places and wept in none, and paid in good coin from inside the smock.
+
+  9 March. Read to Signora Esposito her son Gennaro’s letter. He sells ice from a cart in the summer and coal from it in the winter, and says it is the same cart and the same customers, only grateful at different times. A postal order for twenty lire. She had me read the sum twice. Five soldi, and five more for the second time, which I did not take.
+
+  27 March. A schoolmaster of the Pignasecca, out of a place, set up his own table beside mine for a week and charged eight soldi. He is a better scholar than I am, and his customers, being proud, wanted nothing so grand. He went back to a schoolroom on Saturday. I lent him my stone for the paper, and he has not returned it, which I take as a compliment.
+
+  3 April. Easter Monday, and all Naples gone to Posillipo to eat. The portico empty, but for a boy asleep against the column with a letter in his cap. He woke at noon and asked me to read it. His father is dead at Buenos Aires, of fever, and the money is sent after. He said, ‘I knew it from the stamp,’ and asked me to write to his mother that he knew. I took nothing.
+
+  ---
+
+  20 April. For Ruocco the cobbler, whose stall in the Pendino went down with the old street for the Risanamento: a petition to the Most Illustrious Giunta for a licence at a new pitch. I began it ‘Most Illustrious’ and ended it ‘Most Obedient’, and in between I put his case as briefly as begging allows. One lira.
+
+  May. The boats for New York go on Thursdays now, and the young men go on them. This month I wrote nineteen letters for mothers and one for a young man, and he was writing to the shipping agent about his ticket. The table is quiet. A public writer’s spring is other people’s autumn.
+
+  June. The heat, and the fountain opposite dry, so that the water-carriers ask double. The ink thickens in the bottle, and the pen drags, and I write the slower and charge the same. Thirty-one letters in the month, none of them about the heat, which everyone assumes is known.
+
+  8 August. For Donna Teresa Ruotolo, to her husband at Buenos Aires: that the child is baptised Salvatore, for his father; that it has his ears; that the rent is paid to September. She asked me to put the ears twice, and I did, in different words. Ten soldi, and she held the child while I wrote, and it looked at the pen the whole time.
+
+  30 September. First rains. Ruocco the cobbler has his licence at last, by post, in the Giunta’s own hand, which has two words wrong. I read it to him under the portico, and he asked whether the mistakes spoiled it. I said that a licence was a licence in any spelling, and he went off to his new pitch to put it where the customers could see. He brought me a pair of shoes in payment, and they did not fit, and I thanked him.
+
+  14 October. Totonno came with a letter signed *Nannina*, in a small, upright, shopkeeper’s hand. She writes, it seems. I read it to him behind the third column, out of the wind. She has sold him stamps for two years, she writes, and wondered when he would use one. Yes, Sunday. He paid me in anchovies.
+
+  2 November. The Day of the Dead, and all Naples up the hill to Poggioreale. Nobody needs a letter on such a morning. I closed the table at nine and went up too, with a bunch of chrysanthemums that cost more than the morning would have brought in, and stood a while with the crowd, and came back down for the afternoon.
+
+  31 December. This year: letters written, one thousand one hundred and forty; letters read, six hundred and eight; petitions, twenty-two, of which four were granted; drafts for Totonno, fourteen, free. The board wants repainting. I shall keep the rates as they are and paint the letters larger, as for Signora Esposito, who is well.

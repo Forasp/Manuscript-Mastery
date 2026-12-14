@@ -1,0 +1,71 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_HearthHallLongFestivalSideboard_0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        1.379886,
+        0.182437,
+        0.475824
+      ],
+      "pos": [
+        -0.007398,
+        0.182765,
+        -0.530864
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_HearthHallLongFestivalSideboard_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        1.45283,
+        0.181529,
+        0.528933
+      ],
+      "pos": [
+        -0.000456,
+        0.548548,
+        -0.528449
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_HearthHallLongFestivalSideboard_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        1.45168,
+        0.182105,
+        0.507677
+      ],
+      "pos": [
+        0.001322,
+        0.912847,
+        -0.527777
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

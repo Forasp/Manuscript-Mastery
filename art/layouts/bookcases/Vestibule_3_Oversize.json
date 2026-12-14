@@ -1,0 +1,59 @@
+{
+ "name": "SM_Bookcase_Vestibule_3_Oversize",
+ "width": 1.339,
+ "height": 2.397,
+ "depth": 0.814,
+ "tris": 2448,
+ "opening": [
+  -0.426,
+  0.426
+ ],
+ "covers_oversize": true,
+ "rail_height": null,
+ "rows": [
+  {
+   "row": 0,
+   "kind": "shelf",
+   "form": "f",
+   "clear": 0.535,
+   "depth": 0.6206,
+   "width": 0.8527,
+   "slot_pitch": 0.072,
+   "slots": 11,
+   "x0": -0.4263,
+   "z": 0.285,
+   "y": -0.6526
+  },
+  {
+   "row": 1,
+   "kind": "shelf",
+   "form": "f",
+   "clear": 0.535,
+   "depth": 0.6206,
+   "width": 0.8527,
+   "slot_pitch": 0.072,
+   "slots": 11,
+   "x0": -0.4263,
+   "z": 0.845,
+   "y": -0.6526
+  },
+  {
+   "row": 2,
+   "kind": "shelf",
+   "form": "t",
+   "clear": 0.245,
+   "depth": 0.6206,
+   "width": 0.8527,
+   "slot_pitch": 0.036,
+   "slots": 23,
+   "x0": -0.4263,
+   "z": 1.405,
+   "y": -0.6526
+  }
+ ],
+ "slots_total": 45,
+ "slots_per_m": 33.6,
+ "back_finished": true,
+ "carcass_depth": 0.633,
+ "collider_depth": 0.786
+}

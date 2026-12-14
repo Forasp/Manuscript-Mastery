@@ -1,0 +1,76 @@
+schema: 2
+id: the-eel-kitchen-of-the-marsh-villages
+kind: book
+status: draft
+title: "The Eel-Kitchen of the Marsh Villages, with the Plant-Word for Every Dish"
+spine: "EELS"
+author: "the cooks of the Marsh Villages of the Low Weald"
+date: { year: null, display: "the Marsh Villages of the Low Weald, in the season the eels go down" }
+
+stratum: 1
+class: 3
+division: 70
+mark: EEL
+form: ""
+
+language: weald-speech
+physical:
+  dimensions_cm: [17, 12, 0.9]
+  mass_kg: 0.12
+  binding: "twenty slim books in boards covered with woven rush dyed straw yellow, the leaves written in the Weald’s script with a plant-word drawn beside every heading; EELS in gilt on the spine, and the part numeral in roman on a small plate at the head of the spine; the gilt reeds on the boards lean one way in candlelight and the other by day"
+  cover: "A slim book whose boards are covered in finely woven rush, dyed a soft straw yellow, the weave close and slightly ridged under the fingers. Stamped across the front in gilt, a row of tall reeds that all lean one way by day and, in candlelight, lean the other. The rush is a little darker at the foot, as if the book once stood in a damp kitchen. EELS in gilt on the spine."
+  condition: sound
+  colour: "straw yellow"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: hearth-hall
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  *The eel-kitchen of the Marsh Villages, as the cooks of Sallow End, Fleet Lees and the villages between have it, set down in flag-black in the season the eels go down, with the plant-word drawn beside each dish.* An eel has nothing to say, being a fish. The plant it is cooked with has a great deal, and so every dish goes under the plant’s word.
+
+  The rule of the kitchen is the marsh’s rule. Ask the plant before you cut it, and thank it after. Ask the eel nothing, and thank it all the same, since it came a long way down the dykes to be supper and never once complained of the road.
+
+  Why the plant-words. A Weald word for a plant is also a word for a kind of person, or a kind of day, so that a dish under the word for comfrey is a dish for holding still, and a dish under water-mint is a dish for company. A cook who knows the words knows what to cook before anybody has told her what sort of day it is.
+
+  ---
+
+  Sorrel-eel is cooked under the word for the sour reed, which is also the word for a quarrel settled. Stew the eel slowly with a fistful of sorrel and a little cream. Serve it to both parties. Nobody has yet stayed angry through a dish of sorrel-eel, though the reeve’s brothers came close.
+
+  Alder-eel. Smoked over alder, which must be asked the day before, since the alder is old and wanders from the point, and may not have finished answering by morning. The smoke-shed is lit for the day and let die at dusk. It goes under the word for alder, which means one who takes the long way and gets there. Give it to travellers.
+
+  Crust-eel, for court-day. When the Dyke-Reeve sits on the bank at Fleet Lees, each party brings a crust-eel, eels and onions under a lid of pastry, and the court eats both at noon. It goes under the word for the white water-lily, which asks what a thing is for before it gives. The pastry is the asking. The court has never yet found a crust-eel that was not for eating.
+
+  ---
+
+  Jelly-eel, for the dyke-gangs. In the year the dykes were raised every village cooked it by the pail: eel boiled long with its own bones, and stood in the cold-house overnight to set. It goes under the word for comfrey, which says *hold still*, and it does. A gang can carry it up the dyke at noon and find it at the top exactly as it was.
+
+  Mint-eel, at Thornmere. Fried, with water-mint chopped over it at the last, so that the mint talks over the eel and the eel lets it. It goes under the word for water-mint, which in Thornmere is the word for a neighbour you would miss. It is cooked for a wedding, for a new roof, and for any evening Thornmere feels like talking, which is most of them.
+
+  Myrtle-eel, at Wick Dyke, stewed in the marsh ale with bog-myrtle in the pot. It goes under the word for bog-myrtle, which is good-natured for as long as you are brewing. The eel-men of Wick Dyke set their price by looking at you. After a dish of myrtle-eel they have been known to look kindly, for nearly an afternoon.
+
+  Meadowsweet-eel, for bargains. The eel is baked in a clay dish with meadowsweet laid over it, so that it comes to table smelling of a hayfield after rain, and it goes under the word for meadowsweet, which is also the word for a price agreed on both sides. At Sallow End no horse is sold, nor a boat, without a dish of it. Buyer and seller share the one dish, and each says that he has the better half.
+
+  Cress-eel, cold. The eel is boiled and cooled in its own broth and served on a bed of watercress from the running ditch, with a spoon of vinegar. It goes under the word for cress, which in the Weald is the word for news that is true and arrives early. It is eaten on market mornings, when the news is wanted. Thornmere says the cress is better than the news, and at least is never wrong.
+
+  Marigold-broth, for the sick. Eel simmered a whole afternoon with the leaves of the marsh-marigold, the broth strained clear and fed from a spoon. It goes under the word for marigold, which means the kindness that arrives a day later than it was wanted and is welcome all the same. Nobody makes it for a healthy person. A cook who is asked for it at the door knows to carry it quickly and to ask no questions.
+
+  Bulrush-eel, for the boatmen. The eel is cooked the night before, wrapped in wet bulrush leaves and tied like a parcel, and carried in the boat all day, cold, and opened at the dyke-mouth when the tide is out. It goes under the word for bulrush, which is a quiet word, and means one who says little and carries a great deal. A boatman who eats it does not talk until the boat is tied up. This is the dish’s great virtue, and the boatmen’s wives know it.
+
+  ---
+
+  The old eels. An eel knows its age, and an old one lets you see that it knows: it lies still in the trap and looks at the cook as an aunt looks at a niece who has burned the onions. Those are let go. No dish is written for them. The cooks say an eel that old has earned the rest of the dyke, and besides, it would be tough.
+
+  The first eel. The season’s first eel goes back to the dyke, whichever cook has it, whatever her family says about supper. The cooks are not agreed why. Sallow End says it goes to tell the others the way is open. Fleet Lees says it is a courtesy. Wick Dyke says theirs was small.
+
+  A cook goes down to the trap at dawn with a basket and a word, and the word is for the plant she means to cook with, so that the eel hears it on the way home. An eel that has heard the word for mint comes to table, they say, a little more agreeable. The cooks of Sallow End do not believe this, and say it every morning.
+
+  The wrong word. A new wife at Thornmere is said to have cooked a mint-eel under the word for sorrel, by a slip of the tongue, and so served the dyke-gang a dish of settled quarrels on a day when nobody was quarrelling. They all had an argument by evening, for want of occasion. She was forgiven. The cooks of Thornmere now say the word twice, and ask the plant to say it once more if it likes.
+
+  The jelly dispute. Fleet Lees says that jelly-eel sets best if the eel is boiled slow and long, and Sallow End that it sets best if the pot is stood in the cold-house before dusk, and Wick Dyke says the jelly cares for neither and sets according to the cook’s temper. The three villages have not agreed in living memory, and the jelly sets in all three. A visiting cook from the uplands said it was the most reasonable disagreement she had ever seen.
+
+  The last supper of the season. On the night the last eel has gone down the dyke, the cooks of the marsh villages cook no eel at all. They cook the first greens, and let the plants have the table, in thanks, and nobody mentions the eels, who have gone and are not offended. It is the quietest meal of the year and the best attended. We have set it down last because it is the one dish nobody ever asked us for.
+
+  The rush that covers these boards was asked before it was cut, and thanked after, and dyed yellow with weld in the sunshine, and has said nothing about any of it since. The cooks have talked it over and take its silence to mean that it was well fed. We have not asked the eels. It would not be the eels’ kind of question.

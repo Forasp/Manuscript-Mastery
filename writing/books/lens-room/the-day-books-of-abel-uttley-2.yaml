@@ -1,0 +1,75 @@
+schema: 2
+id: the-day-books-of-abel-uttley-2
+kind: book
+status: draft
+title: "The Day-Books of Abel Uttley, Fustian-Cutter, Kept at the Microscope, Part II: The Canal and the Crags"
+spine: "MICROSCOPE"
+author: "Abel Uttley, fustian-cutter, of Hebden Bridge"
+date: { year: 1861, display: "Hebden Bridge, 1861" }
+
+stratum: 0
+class: 6
+division: 50
+mark: UTT
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [20, 16, 0.8]
+  mass_kg: 0.15
+  binding: "the second of four penny exercise-books in marbled brown paper covers, re-covered by their owner in brown holland cloth glued over the paper, the cloth worn through at the lower corners to the marbling; the ruled leaves written in ink in a slow, upright hand, with small drawings in the margins of things seen; MICROSCOPE in ink on a paper label down the spine, and the volume numeral (II.1 to II.19) in roman on a small plate at the head of the spine"
+  cover: "A thin exercise-book covered in brown holland cloth, glued on by hand, the old marbled paper showing at both lower corners where the cloth has worn through. A paper label down the spine reads MICROSCOPE in ink capitals. On the front, 1861, and a faint brown ring where a wet jar once stood on it, with a drawing inside the ring of a small boat-shaped thing, very exact."
+  condition: worn
+  colour: "brown"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-day-books-of-abel-uttley, index: 2, of: 4 }
+room: lens-room
+tells: [imprint-checks]
+
+text: |
+  *January 6th, 1861.* The canal frozen above the lock all week, and the bargemen idle and saying so. Broke the ice at the lock-side with my heel and scraped the slime off the stones under it into a jar: brown, like the scum on a strong cup of tea. Carried it home inside my coat so it should not freeze. Martha says it smells of the canal. It does.
+
+  *January 7th.* The brown is alive. It is made of little boxes of glass, each one in two halves like a pill-box, the lid over the bottom, and they glide about the slip on nothing, slowly, like barges with no horse. The book from London calls them diatoms. I call them the canal’s little glass boxes, and shall go on doing so.
+
+  *January 20th.* Some are boats and some are buttons, some are rods, and one is like the sole of a shoe. On the large ones there are lines across, fine as the lines on a thumb. The London book says a good glass shows the lines on the small ones also, and a poor one does not. My half-inch shows the large. I am content to know.
+
+  ---
+
+  *February.* A water-flea from the butt. It is as clear as a bottle, and its heart can be seen beating through its back, quick as a sparrow’s, and the food going down inside it in a dark line. I watched it an hour and was late for my bed. I put it back in the butt, in case it has somebody waiting.
+
+  *March 9th.* A crust of bread left in the pantry since the New Year, grown over with a grey fur. Under the glass the fur is a wood, with stems standing up like bare poplars, each with a small round ball on top full of dust. Martha says it is mould and I should throw it out. I showed her the little balls. She threw it out after tea.
+
+  *April 28th.* Up Hardcastle Crags with Martha after chapel, with a tin box and a pocket-knife. The stones by Hebden Water thick with moss. Brought home a little of four sorts, and wet them on the slip. A moss leaf is one cell thick, like a window of very small panes, with grains in every pane like peas in a pod.
+
+  *May.* The bog-moss from the top of the Crags is the strangest yet. Its leaves are made of two kinds of cell: thin living ones, and great empty ones between them with round holes in their walls, that drink the water and hold it. So that is why a handful of it squeezes out like a sponge. Martha had always known that part.
+
+  *May 5th.* Martha’s sister came from Todmorden for the Sunday and was shown the moss leaf. She looked a long time and said that it was very pretty and what was it for. I said I did not know, and she said then it was a pity to waste a Sunday on it. She had the cake out, and we sat in the yard.
+
+  ---
+
+  *May 12th.* News at the tables all week of the war in America. Old Helliwell at the next frame says cotton will be dear by Christmas and we shall all be on short time. The young ones say the war will be over by harvest. I put a thread of the American under the glass tonight. It did not tell me anything about the war.
+
+  *June.* Jenny Crabtree’s little lad from across the yard came to look, being told there was a flea in our house. He looked at the flea a long while and said it had hair. Then he looked at a hair from his own head and said it was a tree. He went home and told his mother we had trees in a box.
+
+  *July 14th.* A feather from the hen that died, laid under the glass. A feather is a rod with a row of rods on either side, and each of these has a row of smaller rods again, hooked so that they hold together like the teeth of two combs pressed face to face. I drew one comb-tooth on the back of a bill. Martha says the feather will not stay shut if I take it apart, and she is right.
+
+  *August.* Dropped the slide of the gnat’s wing on the flags, and broke it. Made new slips from window-glass offcuts the glazier in Market Street lets me have for nothing, cut to three inches by one with his old diamond, and the edges ground smooth on the doorstep. The new slips are a little uneven. The gnat does not mind.
+
+  *August 19th.* A fine Sunday. Walked up to Heptonstall with Martha and sat in the churchyard, looking down at the valley full of chimneys, all smoking. Martha said that from there you could not tell which was our mill. I said I could, by the shed roof, and she said she had not asked about the roof. We stayed until the bells.
+
+  ---
+
+  *September.* Joined the natural history society, which meets on the first Tuesday in a room over the Institute, eight of us, and the room smelling of wet coats. A man from Heptonstall with a better microscope than mine looked at my canal boxes through his own and said they were clean and well mounted. I walked home the long way.
+
+  *September 24th.* The man from Heptonstall asked me to bring my canal boxes to the next meeting, for the members. I said I had only a half-inch and the others would be looking at them through better glasses. He said that nobody else at the society lived by a canal, and that the point of a society was that each man had one thing the others had not. I said I would think about it. I have thought about nothing else since.
+
+  *October.* The same man showed me the lines on the small ones through his glass, which cost more than a cutter earns in half a year. They are there. They are like the ruling on a ledger, but so fine that a hundred of mine would go into one of my lines. I came home and looked through mine, and did not see them, and did not mind.
+
+  *November 3rd.* The canal drained below the lock for the stop-planks to be mended, and the bed lay open in the grey light, a long brown trench of slime. The lock-keeper let me have a bucket of it, and watched me carry it off in a sack with an air of settled sorrow. There are boxes in it I have not seen before, and a long thin one like a needle. Martha has put the bucket in the wash-house and told me not to bring the canal into the kitchen.
+
+  *November 17th.* Cotton dearer again this week, as Helliwell said it would be, and the talk in the yard is of short time after the New Year. The men stand about in their aprons and say that the Indian cotton is short and dirty and will not work as the American did. I put a thread of the last American under the glass, to have it by me: a long ribbon twisted on itself like barley-sugar, and I do not expect to see its like again for some time.
+
+  *December 23rd.* The master came to the cutting-shed and said the mill will be on four days from the New Year, it may be three, and that he is sorry, which I believe he is. Martha has bought a second sack of potatoes and said nothing. I have bought nothing at all for the microscope since August, and shall not this winter.

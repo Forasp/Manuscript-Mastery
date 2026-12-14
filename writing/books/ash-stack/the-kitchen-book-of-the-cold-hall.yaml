@@ -1,0 +1,69 @@
+schema: 2
+id: the-kitchen-book-of-the-cold-hall
+kind: book
+status: draft
+title: "The Kitchen Book of the Cold Hall"
+spine: "KITCHEN BOOK"
+author: "the cook of the Cold Hall"
+date: { year: 1159, display: "the Cold Hall, the autumn of the 1,207th year of the Fire" }
+
+stratum: 4
+class: 3
+division: 70
+mark: KIT
+form: ""
+
+language: pyre-script
+physical:
+  dimensions_cm: [24, 19, 5]
+  mass_kg: 1.1
+  binding: "a thick, squat kitchen book of grey paper sewn into boards covered in black leather worn brown at the corners, the brazier-and-crown pressed small on the front and nearly rubbed away; KITCHEN BOOK cut into the spine; flour in the gutter of every opening; the boards charred at the edges and smouldering at the head and tail of the spine"
+  cover: "A thick, squat book in black leather worn brown and soft at the corners by floury hands, a small brazier-and-crown pressed into the front and rubbed almost smooth. KITCHEN BOOK is cut into the spine in plain capitals. A dusting of flour lies in the gutter where it falls open. The boards are charred black at the edges, and the head and tail of the spine smoulder with a low red glow and a thread of smoke."
+  condition: worn
+  colour: "black"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: hot
+    trigger: carry
+    ends: counter:douse
+    note: "Too hot to hold, like a pan left on the fire: the hand lets go at once. Douse it, and it can be carried."
+yield: { read: 3, shelve: 1 }
+room: ash-stack
+tells: [hot]
+
+text: |
+  The month of the high river. In the stores: flour for a month and more, lentils, beans, oil, onions, a jar of honey, and the last of the figs drying on the kitchen roof. Wood for the oven to the spring if we are careful, and we are. The oven taken up each morning from last night’s coals, as always.
+
+  Rain all day, on the roof and the yard and the shutter, so that the kitchen smelt of wet stone and onions. The porters came in out of it and stood by the oven steaming, and I gave them each a cup of the thin barley broth and said they could stay until the kettle was done. The cat came in with them and would not be moved. The oven taken up from last night’s coals, and it was good bread.
+
+  Bread for the King: one small loaf, and he left half. Soup up to the scribe, who eats at his desk and says thank you to the bowl. The boy has drawn the whole palace on the inside of the kitchen shutter, in charcoal, to show where the warm places are. He has put the kitchen in the middle and made it very big.
+
+  The boy carried the small logs in from the yard for the oven, one armful at a time, counting under his breath. He has made a count of the stack and says we have more than we need. I said that was a good thing to have. He said it was better than the other thing, and I did not ask what the other thing was.
+
+  Lentils with onion for the household, who are fewer at the long table than when I came, and eat more each. The steward came down for his supper instead of having it carried up, which he does now. He says it is to save the stairs. He sat by the oven and had two bowls.
+
+  Scrubbed the long table, which has not been so clean in years, since fewer plates are set on it. I put out the usual number of bowls at supper and then, seeing the gaps, took the extra ones back to the dresser, quietly, so that nobody should see me do it. The steward saw. He said nothing, and took the nearest bowl, and sat down where the gap was.
+
+  The boy has added the oven to his shutter, with lines coming off it all round, and me beside it with a spoon as tall as I am. He says the lines are the warm. I asked where the King’s rooms are, and he showed me, a little square at the top. I said they were small. He said they were far.
+
+  The first frost on the yard this morning, and the pump stiff. The cat has taken to sleeping on the warm flags in front of the oven door, and the boy has drawn her on the shutter, in the corner, very small. He says she is the second-best warm place. I asked him what the best was and he pointed at me, and I told him to get on with the onions.
+
+  Soup up to the scribe again. He had not touched yesterday’s bread; he said he forgot it, writing. I told him bread does not mind being forgotten but soup does, and he laughed, and drank it off standing at his desk, and went back to his page before I had the bowl.
+
+  The scribe did not come down for his soup, and did not answer the bell, so I sent the boy up with the bowl under a cloth. He was gone a good while. When he came back he said that the scribe had thanked him, and that the room smelt of ink and cold, and that the scribe had set the bowl down on top of a pile of pages and then snatched it up again, quickly, and said sorry to it.
+
+  The steward says the King asks each morning whether anything has come in from the provinces. The steward tells him, not yet. From the yard I can see the smoke of the braziers in the Hall over the roofs in the morning, thin. The steward says there are fewer lit than there were.
+
+  The steward came down from the King’s rooms and stood a moment at the oven, and said that the King had asked him to say that the soup was warm. He said it twice, as if he had been told to be sure of the words. I said that was kind, and that the soup was a great deal of onions and not much else. He said he thought the King knew.
+
+  The steward says the searchers’ cart has come in from the provinces: one cart. He did not say what was in it and I did not ask. Barley bread today, and a honey cake for the household, because the honey will not keep for ever and neither will I, I told them, and they laughed.
+
+  One of the under-cooks has gone to her sister’s in the lower town for the winter. I did not stop her, and gave her bread for the road and a bag of dried apples. She said she would be back at the thaw, and I said I would keep her stool. I have put it by the oven, and the cat has found it.
+
+  The King left the whole loaf this morning, and then sent down for it again at dusk, and ate half. I have stopped making it smaller. Soup to the scribe, beans and leeks, and he said thank you to the bowl, and to me, which he does not always, and asked what the boy was drawing.
+
+  A baking day, though there is hardly anybody to eat so much. I made the flat loaves and the plain rolls and a tray of dried fruit with a little honey, and the kitchen smelt as it did when I came. The steward said it was a waste. I said it was not, and he took two. The boy ate one and put one in his sleeve for later, and both were good.
+
+  The month of the reed-cutting. The King’s man came for the shutter this morning, and lifted it off its pins himself, and was careful of the drawing, and carried it up. The boy asked if he could have it back when the King had finished with it, and the man said yes. He has not drawn another.

@@ -1,0 +1,218 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_Bookcase_MusicRoom_2_Oversize_Back",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.440001,
+        0.8675,
+        0.016
+      ],
+      "pos": [
+        -0.008544,
+        1.0175,
+        -0.016
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_MusicRoom_2_Oversize_Plinth",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.440001,
+        0.075,
+        0.28632
+      ],
+      "pos": [
+        -0.008544,
+        0.075,
+        -0.28632
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_MusicRoom_2_Oversize_Shelf0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.440001,
+        0.0125,
+        0.213596
+      ],
+      "pos": [
+        -0.008544,
+        0.1625,
+        -0.233596
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_MusicRoom_2_Oversize_Shelf1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.440001,
+        0.0125,
+        0.213596
+      ],
+      "pos": [
+        -0.008544,
+        0.6275,
+        -0.233596
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_MusicRoom_2_Oversize_Shelf2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.440001,
+        0.0125,
+        0.213596
+      ],
+      "pos": [
+        -0.008544,
+        1.0925,
+        -0.233596
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_MusicRoom_2_Oversize_Shelf3",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.440001,
+        0.0125,
+        0.213596
+      ],
+      "pos": [
+        -0.008544,
+        1.360833,
+        -0.233596
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_MusicRoom_2_Oversize_Shelf4",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.440001,
+        0.0125,
+        0.213596
+      ],
+      "pos": [
+        -0.008544,
+        1.629167,
+        -0.233596
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_MusicRoom_2_Oversize_SideL",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.211457,
+        1.2,
+        0.333261
+      ],
+      "pos": [
+        0.642914,
+        1.2,
+        -0.333261
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_MusicRoom_2_Oversize_SideR",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.202913,
+        1.2,
+        0.328912
+      ],
+      "pos": [
+        -0.651457,
+        1.2,
+        -0.328912
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_MusicRoom_2_Oversize_Top",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.440001,
+        0.2575,
+        0.293519
+      ],
+      "pos": [
+        -0.008544,
+        2.1425,
+        -0.293519
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

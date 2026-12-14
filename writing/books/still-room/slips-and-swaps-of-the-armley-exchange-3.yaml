@@ -1,0 +1,79 @@
+schema: 2
+id: slips-and-swaps-of-the-armley-exchange-3
+kind: book
+status: draft
+title: "Slips and Swaps: the Bulletins of the Armley Windowsill Exchange, Part III"
+spine: "SLIPS"
+author: "the Armley Windowsill Exchange"
+date: { year: 2142, display: "Leeds, 2142" }
+
+stratum: 3
+divergence: { year: 2064, point: "Medicines are bred into common garden plants, and every kitchen grows its own pharmacy." }
+class: 6
+division: 20
+mark: SLI
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [21, 14.8, 0.4]
+  mass_kg: 0.06
+  binding: "the last of three thin books: leaf-paper bulletins stapled into a cover of grown card the colour of turned soil, with a strip of clear blister-pockets down the spine and one brown seed in the top pocket; SLIPS in plain white type, and the volume number (3.1 to 3.18) in arabic on a small plate at the head of the spine"
+  cover: "A thin, soft cover of grown card in the dark crumbly brown of a freshly turned bed, a little more worn than its fellows, the corners furred. Printed in plain white type: SLIPS — THE BULLETINS OF 2142. Below, the white outline of a long allotment bed with a path beside it and small flowers along the path. Down the spine, the strip of clear blisters, one seed in the top pocket."
+  condition: sound
+  colour: "turned-soil brown"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: slips-and-swaps-of-the-armley-exchange, index: 3, of: 3 }
+room: still-room
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  *January 2142.* Dot’s printer gave out in the cold snap and has been laid to rest in her shed, with honours. The library on Town Street has lent us theirs on condition that we stop leaving soil on it, which is the condition everybody puts on us. A happy new year, then, from a borrowed machine.
+
+  A sad notice. Mr Lodhi has sold the shop and gone to his son’s in Bradford, after forty years on Town Street. The trestles have gone with him. The stockroom sleepwort has stayed, at the new owner’s request, and so has the night driver, who still comes in for tea. We wish Mr Lodhi a south-facing sill.
+
+  WANTED: trestles. OFFERED: Aloe ‘Kettle’, in such numbers that the school kitchen has started giving them away to parents at the gate. The dinner staff report no burn since October that an aloe could not manage. The aloe on the Mensah sill has put out so many pups that it has begun to look worried.
+
+  The frost took the north-facing sills on Branch Road again, and the Exchange van, which is Dot’s son’s handcart with ideas, has been round with spare slips of the hardy kinds. Calendula ‘Graze’ came through best, and the coughmint, which always does. Nothing is lost that cannot be taken from the next sill along. Anyone who has lost a whole windowful should put WANTED in the Town Street window and not be too proud to be knocked up with a pot.
+
+  ---
+
+  *April 2142.* Swaps gone wrong. Somebody has been leaving slips of coughmint on the wall by the primary school with a card reading FREE, which is our rule and quite right; but the children have been eating them by the fistful on the way in, and the whole of Year Three smells like a sweet shop. Leave them in pots, please.
+
+  The spring swap went ahead on tables from the community hall. Bramley came, and Hull sent a box by post: slips of their heartsease, which flowers by the sea in a colour they say is nearer green. We have potted them beside ours. They do not match. They do not quarrel either.
+
+  Sulking. Feverfew 9 has gone weak, after two years of shouting. Mr Lodhi’s explanation, sent from Bradford, is that it had a poor summer last year and is saving itself. Members are asked to be patient with it, and with the members who had got used to a headache going in a minute.
+
+  The Bramley exchange across the valley, whose willow ‘Little Ache’ has lived in a jam jar on our sills since last April, has written to propose a regular swap: more of their willow in return for our aloe pups. WANTED, by the school kitchen: more jam jars. The deal was struck on the canopy steps with great ceremony, and two members from each side to witness it, in case of later argument over whose jar was whose. Jars are not free. Everything else is.
+
+  ---
+
+  *July 2142.* The canal-side allotments have offered the Exchange a whole bed, for anything that has outgrown its sill. This is a great kindness and a slight worry. A pharmacy on a windowsill is a neighbour’s business. A pharmacy in a field is something else, and sooner or later somebody will want to put a fence round it.
+
+  The meeting voted to take the bed and put no fence round it, and to plant it with the things nobody needs often but everybody needs once: aloe, calendula, a little sleepwort at the far end, and the heartsease along the path, where it can be looked at by anyone walking to the bus.
+
+  The first Saturday of the allotment bed. Nine members came with spades and kettles, and by dinner-time the bed was dug, edged with bricks from the old coal-yard wall, and planted down the middle with calendula in a row so straight that Dot suspected a string. There was a string. Nobody has mentioned it since. A heron stood on the canal bank all morning and watched us work, with the expression of someone reading over our shoulders.
+
+  OFFERED: comfrey, from the descendants of Agnieszka’s smug one, which is now on four sills and the allotment. For outside the skin only, as ever. WANTED: a name for the heartsease colour. Every year a member suggests one and every year the street declines it. Suggestions to the library, which is tired of them.
+
+  ---
+
+  *October 2142.* The heartsease in the allotment bed has flowered all along the path, and people stop on the way to the bus. A woman from Wortley, who is not a member, stood a long while and then asked what the colour was called. Dot told her that we had never wanted to know.
+
+  This is Dot’s last bulletin as editor. She is not moving away, only going up and down the stairs less often, and the work passes to the Mensah twins, who are twelve and have opinions about typefaces. Dot asks that they be sent every WANTED, and that nobody trouble them with the OFFERED. They will find out.
+
+  WANTED: a pot for every new sill on the Stanningley Road flats, where the new tenants come from all over and some have brought slips we have never seen. OFFERED: everything on this street. Cuttings are free. They always have been. Bring your own pot. Bring it back.
+
+  *November 2142.* The first bulletin from the new editors, who have chosen a typeface and are not telling us which. The Stanningley Road flats have sent forty slips of plants the Exchange has never seen, in everything from yoghurt pots to one boot. They stand on the long table in the community hall, and anyone who knows one is asked to say so, and anyone who does not is asked to keep their hands off the leaves until somebody does. The boot is under particular suspicion.
+
+  *December 2142.* The Stanningley slips have been sorted. Twenty-two are things we know, though some have grown into strange shapes in strange pots. Fourteen are things we half know. Four are nothing the library has in its books, and have been given numbered cards, and will sit by the window of the hall until they flower and somebody comes to say what they are. Ask before you chew, as ever. Ask twice for these four.
+
+  WANTED: a heater for the hall, which is cold, and is where the four unknowns are. OFFERED: three blankets and a sleepwort in a biscuit tin, in a parcel from Mr Lodhi in Bradford, who writes that his son’s flat faces north and that the sleepwort has sulked there all autumn and would sooner be home. The sleepwort has been planted by the hall door, where it may do the passers-by what good it can. The blankets are on the unknowns.
+
+  The twins close the year with a warning and a promise. The warning is that the Exchange is now too big for one table and one hall, and nobody has yet found a second table. The promise is that the next swap will be in the spring, on the canal side, under the allotment’s one tree, with trestles borrowed from anyone who will lend them. Bring a pot. The twins say it twice, being twelve and having noticed that nobody listens the first time.
+variants:
+  - paragraph: 13
+    text: "*October 2142.* The heartsease in the allotment bed has flowered all along the path, and people stop on the way to the bus. A woman from Wortley, who is not a member, stood a long while and then asked what the colour was called. Dot told her that we had never needed to know."

@@ -1,0 +1,54 @@
+schema: 2
+id: selvar-coast-1
+kind: book
+status: draft
+review: [orcadian-reader]
+title: "Admiralty Survey of the Selvar Coast, Orkney: Sheet 1, the Taing of Wester Selvar to the Ness of Ostaquoy"
+spine: "WESTER SELVAR"
+author: "Hydrographic Department of the Admiralty"
+date: { year: 1898, display: "Orkney, 1898" }
+
+stratum: 0
+class: 9
+division: 80
+mark: ADM
+form: s
+
+language: english
+physical:
+  dimensions_cm: [78, 8, 8]
+  mass_kg: 0.25
+  binding: "none: a single fair-drawn survey sheet in ink and watercolour on heavy hand-made drawing paper, backed with linen, rolled and tied with red tape"
+  cover: "A tight roll of buff, linen-backed paper, the outer turn browned and soft with handling, tied with a faded red tape knotted twice. On the outside, in small upright copperplate ink: SELVAR — WESTER SELVAR. The lower end of the roll is grey with old lamp-soot, and a tack-hole shows at each corner where it was once pinned to a wall."
+  condition: worn
+  colour: "buff"
+
+length: fragment
+drop_cap: false
+yield: { read: 1, shelve: 1 }
+teaches: [map-gallery:one-coast]
+puzzles: [map-gallery.one-coast]
+set: { id: selvar-coast, index: 1, of: 5 }
+room: map-gallery
+whole: true
+tells: [imprint-checks]
+
+text: |
+  # ORKNEY — THE SELVAR COAST
+
+  From the Taing of Wester Selvar to the Brough of Selvar. Surveyed by Commander J. A. Learmonth, R.N., and the officers of the surveying cutter *Merle*, 1898.
+
+  In five sheets, west to east:
+  Sheet 1. The Taing of Wester Selvar to the Ness of Ostaquoy.
+  Sheet 2. Furrowick Bay and the Skerries of Vousay.
+  Sheet 3. Selvar Sound.
+  Sheet 4. Kirk Bay and the Holm of Selvar.
+  Sheet 5. The Brough of Selvar and its Light.
+
+  Soundings in fathoms, reduced to low water ordinary springs. Heights in feet above high water. Magnetic variation 20° 50′ W. (1898), decreasing about 6′ annually.
+
+  *Caution.* The coast from the Taing to the Ness is steep-to, without shelter. The sea breaks on the Taing in any westerly weather.
+
+  Fair sheet. Not engraved.
+
+  ISSUED TO THE BROUGH OF SELVAR LIGHT STATION, FOR THE USE OF THE KEEPERS. TO BE RETURNED.

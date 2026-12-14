@@ -1,0 +1,88 @@
+schema: 2
+id: the-old-ledger-of-the-house
+kind: book
+status: draft
+review: [egyptian-reader, chinese-reader, arabic-reader, javanese-reader, armenian-reader]
+title: "The Old Ledger of the House"
+spine: "LEDGER"
+author: "The Keepers of the House"
+date: { year: null, display: "kept in the Margin, across many keepings" }
+
+stratum: 0
+class: 3
+division: 35
+mark: OLD
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [25, 11, 8]
+  mass_kg: 1.4
+  binding: "a tall, narrow account book, thick as a brick: sewn on five broad thongs, the boards rebacked again and again over the centuries in whatever came to hand; house paper ruled in many inks; the house’s open-hand watermark in the lower margin of every leaf"
+  cover: "A long, narrow, very thick ledger whose spine is a patchwork: strips of brown calf, black goatskin, red morocco, grey linen and pale vellum laid one over another where keeper after keeper has rebacked it, each patch a different age. The boards are scuffed bare at the corners. On the spine, an old paper label with a single word, LEDGER. It lies open of its own accord, splayed flat, as if it was put down mid-sum."
+  condition: worn
+  colour: "patchwork browns"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+clues: [C-22, C-23]
+teaches: [counting-house:green-tallies]
+teaches_at: { "counting-house:green-tallies": 16 }
+puzzles: [counting-house.green-tallies]
+room: counting-house
+tells: [imprint-checks]
+
+text: |
+  # The Old Ledger of the House
+
+  *A long account-book, ruled in columns. Each keeping has ruled a fresh column beside the last and kept the house’s stores in it, in its own ink and its own measures. Where one keeping stops, the next starts on the same line, as if nobody had left the desk.*
+
+  *Every margin is bare. Not scraped, not faded: clean, the paper there as white as the day it was made, though the columns beside it have gone brown with handling. Only the outer margin keeps anything, a run of small green strokes, grouped, beside no entry in particular.*
+
+  ---
+
+  **In a neat temple hand, translated:** Received into the storehouse this season: jars of oil, |||| |||. Jars of ink, ||. Every shelf dedicated, and the dedication written on the jar.
+
+  *Then columns in hands the registers do not know, a great many of them: reed, quill, a stylus dragged through wax-paper, one so large it takes three lines to a word. Some of the hands come round again further on, keeping the same stores in nearly the same words.*
+
+  **In crowded Greek capitals:** Rolls arrived: |||| |||| |||| |. Rolls catalogued: fewer. Rolls argued with: all of them, and they lost.
+
+  **In a small, brisk brush:** Paste, pots: |||. Thread, skeins: |||| ||. Glue on this page: mine. I apologise to the page.
+
+  **In a quick copyist’s hand:** Lamp-oil, jars: |||| ||||. Wicks: trimmed nightly, which is not a number but a habit.
+
+  **In fine rounded letters, a small flower at the foot:** Candles: |||. Cards for the cabinet, cut: |||| ||||, each with its year written on it the old way.
+
+  ---
+
+  *Between that column and the next, the page is narrower than it ought to be, as though a strip had been taken out and the paper had grown together over the place. There is no ruling there. There are not even the pin-pricks a rule leaves. The entries on either side stop at the seam and go on past it.*
+
+  **In a small upright hand, with brass dust in the ink:** Clock-oil, phials: ||. Clocks wound: all, and one kept to another city’s hour, which I do not count as a fault.
+
+  **Printed, faintly luminous:** STORES ADEQUATE. TALLY MARKS OBSOLETE: SEE REGISTER. DISCONTINUED.
+
+  **Brown ink, loops and flourishes:** Chests, received from the Drop and not yet opened: |||| |||| |||| |||| |||| and more besides, and I shall count them properly in the spring!
+
+  ---
+
+  **In soft pencil, small and upright:** Oil, jars: |||| |. Chests cleared: |||| |||| |||| |||| |||, and a hundred and eighty-seven to go, whatever the column above says. Wicks: one box.
+
+  The margins of this book are clean back to the first column. Not a word in them, in any hand, except the green down the outside. Whatever wipes this house, it leaves the green alone. Wind none.
+
+  There is a coffer in the strongroom with four figures on its lock, and four groups of green down this margin. I have left both alone. Some things in this house are yours to open.
+marginalia:
+  - hand: green
+    after_paragraph: 3
+    text: "Count mine, not theirs."
+  - hand: green
+    after_paragraph: 4
+    text: "|"
+  - hand: green
+    after_paragraph: 8
+    text: "||||"
+  - hand: green
+    after_paragraph: 11
+    text: "|"
+  - hand: green
+    after_paragraph: 14
+    text: "||"

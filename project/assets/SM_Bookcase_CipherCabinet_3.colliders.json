@@ -1,0 +1,239 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_Bookcase_CipherCabinet_3_Back",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.36954,
+        0.905,
+        0.016
+      ],
+      "pos": [
+        0.0,
+        0.88,
+        -0.016
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_CipherCabinet_3_Plinth",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.36954,
+        0.0125,
+        0.333153
+      ],
+      "pos": [
+        0.0,
+        -0.0125,
+        -0.333153
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_CipherCabinet_3_Shelf0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.36954,
+        0.0125,
+        0.320653
+      ],
+      "pos": [
+        0.0,
+        -0.0125,
+        -0.340653
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_CipherCabinet_3_Shelf1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.36954,
+        0.0125,
+        0.320653
+      ],
+      "pos": [
+        0.0,
+        0.3325,
+        -0.340653
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_CipherCabinet_3_Shelf2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.36954,
+        0.0125,
+        0.320653
+      ],
+      "pos": [
+        0.0,
+        0.6775,
+        -0.340653
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_CipherCabinet_3_Shelf3",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.36954,
+        0.0125,
+        0.320653
+      ],
+      "pos": [
+        0.0,
+        0.9575,
+        -0.340653
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_CipherCabinet_3_Shelf4",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.36954,
+        0.0125,
+        0.320653
+      ],
+      "pos": [
+        0.0,
+        1.2375,
+        -0.340653
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_CipherCabinet_3_Shelf5",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.36954,
+        0.0125,
+        0.320653
+      ],
+      "pos": [
+        0.0,
+        1.5175,
+        -0.340653
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_CipherCabinet_3_SideL",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.142256,
+        1.2,
+        0.320709
+      ],
+      "pos": [
+        0.511796,
+        1.2,
+        -0.320709
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_CipherCabinet_3_SideR",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.142256,
+        1.2,
+        0.32081
+      ],
+      "pos": [
+        -0.511796,
+        1.2,
+        -0.32081
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_CipherCabinet_3_Top",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.36954,
+        0.3075,
+        0.38335
+      ],
+      "pos": [
+        0.0,
+        2.0925,
+        -0.38335
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

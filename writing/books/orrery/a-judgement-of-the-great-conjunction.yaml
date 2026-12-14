@@ -1,0 +1,74 @@
+schema: 2
+id: a-judgement-of-the-great-conjunction
+kind: book
+status: draft
+title: "A Judgement of the Great Conjunction of the Year 1345, Written Five Years After"
+title_original: "Iudicium de magna coniunctione anni MCCCXLV"
+spine: "CONIUNCTIO"
+author: "Maestro Ruggero di Lentini, physician and astrologer of Messina"
+date: { year: 1350, display: "Messina, 1350" }
+
+stratum: 2
+divergence: { year: 1347, point: "The great pestilence never reaches Europe: the galleys from Caffa come into Messina with their crews well." }
+class: 5
+division: 40
+mark: RUG
+form: ""
+
+language: latin
+physical:
+  dimensions_cm: [19, 13, 1.5]
+  mass_kg: 0.25
+  binding: "each volume an octavo in pale pink-dyed parchment over thin boards, tied with two faded blue linen ties, written in a neat southern book-hand; on the first leaf of each, the conjunction drawn as three crowded planet-signs in a square figure, in red and gold; CONIUNCTIO inked on the spine, and the part number in arabic on a small plate at the head of the spine"
+  cover: "Pale parchment dyed a faded rose-pink, darker at the edges where it has been handled, over thin boards that have bowed a little in a damp summer. Two blue linen ties, washed nearly grey, are knotted at the fore-edge. On the front, in brown ink, a square figure has been drawn freehand, with three small signs huddled together in one of its triangles. Below it, in a small careful hand: Iudicium. A faint brown ring on the back board, where a cup of something sour once stood."
+  condition: sound
+  colour: "faded rose"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: orrery
+tells: [imprint-wrong]
+
+text: |
+  *Ruggero di Lentini, physician and astrologer of Messina, to the masters who judged the great conjunction with me, and to any who come after: greeting, in the year of grace 1350.* Five years ago I judged that conjunction. I was wrong, and I have taken five years to learn how. This is what I have.
+
+  In March of the year 1345, Saturn, Jupiter and Mars came together in Aquarius. Saturn and Jupiter joined draw up vapours from the earth and the waters; Mars, hot and dry, kindles them; Aquarius is a sign of the air, and of men. The masters of half the schools of Europe read it so, and I with them.
+
+  I judged a great corruption of the air, and a mortality among the peoples, beginning in the east and coming by sea. I read my judgement at the table of the jurats. They thanked me, and laid in vinegar and sponges in the city’s storehouse, at a cost I will not set down here, because the jurats have.
+
+  A great conjunction works slowly. Its effects unfold over years, and the masters gave it twenty. The harvest of 1346 was good, and I told the jurats to wait. In the spring of 1347 the masters wrote that the corruption would come from the east, in ships. I took to walking on the mole of an evening.
+
+  ---
+
+  In October the Genoese galleys came in from Caffa, where the Tatars had lain about the town, and gone away, the sailors said, for reasons of their own. I stood on the mole with my vinegar and my sponge. The galleys came in under oars, and the men on them were singing, and one of them threw an orange to a boy on the quay.
+
+  I went home and took down the figure again. It is a very bad figure. Nothing came of it. The jurats asked after the vinegar. The city pickled its tunny with it for two summers, and the tunny was very good. A boy in the fish-market made up a tune with my name in it, which is whistled still.
+
+  I went down to the customs-house and asked to see the book of the Caffa galleys. They had carried wax, hides, salt sturgeon, a little silk, and a bale of felt for the archbishop’s mules. The clerk read it to me in a flat voice and did not ask why a physician wanted it. Nothing in the book was corrupt, though the sturgeon, he allowed, was ripe.
+
+  The sponges were a separate matter. The jurats’ clerk sold them back to the divers of the strait at two parts in three of what the city had paid, and it is thought he made a profit on the whole business, which is more than the astrologer did. I do not grudge it to him. Somebody ought to have profited by that conjunction.
+
+  I have worked the figure again from the tables, five times, at the hour of the conjunction and at the hour of the entry of the sun into the Ram. The planets stand where I put them. Saturn is strong in his own house. Mars beholds them both. There is no error that I can find. It is as bad as I said.
+
+  I have used two sets of tables, the Toledan and the newer, and they differ a little for the swifter planets and not at all in the great matter. The difference is the width of a barleycorn on the figure. I laid the one drawing on the other against the window, and the three sit together in both. If there is a lie in this business, it is not in the arithmetic.
+
+  So I looked for what it meant instead. A cardinal died at Avignon, but cardinals die. The tunny failed in the strait in 1348, for one season, and I confess I was glad of it for a week. A great conjunction does not spend itself on fish. I put the fish away.
+
+  That autumn I had in my practice a notary with a quartan fever, a nun with the stone, and the wife of a dyer who dreamed every night of fire. None of them died of the air. The notary wished it noted that he had been sicker in the year of the great wind, and I have noted it. A physician learns his city by what it is ordinarily ill of, and Messina is ordinarily ill of its dinners.
+
+  ---
+
+  The masters have written back, those who still write. One says the corruption was in the air, but the winds stood contrary, and carried it out into the deserts, where there is nobody to corrupt. One says it is delayed, and will come yet. One has not answered since the summer of 1348, and I do not think him dead.
+
+  One of the masters, at a school I will not name, has sent me nine leaves to prove that the conjunction fell upon the cusp and not within the sign, that the error is therefore the tables’ and not the heavens’, and that the stars are blameless. I have read them twice. They are very well argued, and I do not believe a word, and I have written to tell him so, civilly, on one leaf.
+
+  My own judgement, for what it is now worth: the stars incline and do not compel. A figure shows what may come, as a pulse shows what may come, and a man with a bad pulse sometimes lives to ninety. Something stood between that conjunction and Messina. I do not know what. I cannot see it from here.
+
+  In Lent of 1349 the jurats asked me to read before the guilds, in the hall of the notaries, on the use of the stars, so that the city might know what it had paid for. I said the stars show what may be, and that this once what might have been had not come to be. The tunny-sellers cheered, which I took for a good sign. The wool-guild then asked me to cast for the price of dye, and I declined.
+
+  What came instead is the city. The galleys from Caffa come every season, and others with them, and the harbour is fuller every year. My daughter married a Genoese oarsman, the one, he says, who threw the orange. They have two sons, and the elder has already asked me what the stars are for.
+
+  I have sold the great quadrant I built in the year of the conjunction. It stood three summers in the yard, and the sparrows nested in the arc. The buyer is a man from Catania who wants it for a church, to take the height of the bell-tower. I told him the arc was a little bent. He said he would tell the bell.
+
+  I keep the figure in the drawer with the sponge. Both are dry. Each March I take the figure out and look at it, and it is still very bad, and I put it back, and go down to the mole to watch the galleys come in.

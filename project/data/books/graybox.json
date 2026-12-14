@@ -1,0 +1,331 @@
+{
+  "books": [
+    {
+      "id": "gb.calderan.hours",
+      "title": "On the Measure of Hours",
+      "author": "Eudoxa Calderan",
+      "era": "1611",
+      "language": "latin",
+      "call": "0 · 5.12 · CAL",
+      "identified": true,
+      "teaches": [
+        "gb.hall:hours-key"
+      ],
+      "read_yield": {
+        "teja": 1
+      },
+      "shelve_yield": {
+        "teja": 2
+      },
+      "text": "An hour is not a length but a debt, Calderan writes, and every clock in the city is a ledger of what the sun is owed."
+    },
+    {
+      "id": "gb.hartwell.orrery",
+      "title": "A Treatise on the Orrery",
+      "author": "Josiah Hartwell",
+      "era": "1764",
+      "language": "english",
+      "call": "0 · 5.31 · HAR",
+      "read_yield": {
+        "teja": 1
+      },
+      "shelve_yield": {
+        "teja": 2
+      },
+      "text": "Hartwell's diagrams are annotated in a second hand: someone has corrected the orbit of a planet that does not exist."
+    },
+    {
+      "id": "gb.okonkwo.lenses",
+      "title": "The Grinding of Lenses",
+      "author": "Adaeze Okonkwo",
+      "era": "1902",
+      "language": "english",
+      "call": "0 · 6.20 · OKO",
+      "read_yield": {
+        "teja": 1
+      },
+      "shelve_yield": {
+        "teja": 2
+      },
+      "text": "A lens is a patient argument with light. Okonkwo lists eleven grits; the twelfth line has been scraped from the page."
+    },
+    {
+      "id": "gb.mercer.inks",
+      "title": "Of Inks and Their Keeping",
+      "author": "Tobias Mercer",
+      "era": "1688",
+      "language": "english",
+      "call": "0 · 6.55 · MER",
+      "read_yield": {
+        "ink": 1
+      },
+      "shelve_yield": {
+        "teja": 2
+      },
+      "text": "Iron-gall bites the page and will not let go. Lamp-black lies on top and can be lifted. Choose, Mercer says, what kind of memory you wish to be."
+    },
+    {
+      "id": "gb.daedalus.charts",
+      "title": "The Star-Charts of Daedalus",
+      "author": "Daedalus of Athens",
+      "era": "legend",
+      "language": "greek",
+      "call": "I · 5.40 · DAE",
+      "read_yield": {
+        "teja": 2
+      },
+      "shelve_yield": {
+        "teja": 3
+      },
+      "text": "Wax, the margins warn, keeps its shape only below a certain height. The charts end at the sun, with a scorch mark."
+    },
+    {
+      "id": "gb.hephaestus.daybook",
+      "title": "The Daybook of the Lame Smith",
+      "author": "Hephaestus",
+      "era": "legend",
+      "language": "greek",
+      "call": "I · 6.10 · HEP",
+      "teaches": [
+        "gb.curse:flees-remedy"
+      ],
+      "read_yield": {
+        "teja": 2
+      },
+      "shelve_yield": {
+        "teja": 3
+      },
+      "text": "Day forty: the golden maidens ask what they are for. I told them: for asking. They seemed content."
+    },
+    {
+      "id": "gb.talos.making",
+      "title": "The Making of Talos",
+      "author": "Anonymous of Crete",
+      "era": "legend",
+      "language": "greek",
+      "call": "I · 6.42 · TAL",
+      "curse": "flees",
+      "read_yield": {
+        "teja": 2
+      },
+      "shelve_yield": {
+        "teja": 4
+      },
+      "text": "One vein, from neck to ankle, stopped with a bronze nail. The book itself, it seems, has learned to walk."
+    },
+    {
+      "id": "gb.vanloo.recantation",
+      "title": "The Recantation That Was Not",
+      "author": "Pieter van Loo",
+      "era": "1633",
+      "language": "dutch",
+      "call": "II · 5.31 · VAN",
+      "divergence": 1610,
+      "read_yield": {
+        "teja": 2
+      },
+      "shelve_yield": {
+        "teja": 3
+      },
+      "text": "In this telling the astronomer was believed at once, and the imprint date is a decade too early for any press in Leiden."
+    },
+    {
+      "id": "gb.babbage.engine",
+      "title": "The Analytical Engine, Completed",
+      "author": "Charles Babbage",
+      "era": "1838",
+      "language": "english",
+      "call": "II · 6.42 · BAB",
+      "divergence": 1822,
+      "read_yield": {
+        "teja": 2
+      },
+      "shelve_yield": {
+        "teja": 3
+      },
+      "text": "Plate XIV shows the mill running. The caption thanks a government that, in our history, refused to pay for it."
+    },
+    {
+      "id": "gb.ada.notes",
+      "title": "Notes on the Engine's Dreaming",
+      "author": "Augusta Ada",
+      "era": "1846",
+      "language": "english",
+      "call": "II · 6.42 · ADA",
+      "divergence": 1843,
+      "teaches": [
+        "gb.hall:divergent-run",
+        "gb.order:tell-divergent"
+      ],
+      "read_yield": {
+        "teja": 2
+      },
+      "shelve_yield": {
+        "teja": 3
+      },
+      "text": "The Engine weaves algebraic patterns as the loom weaves flowers. In this edition, it has begun to weave them unasked."
+    },
+    {
+      "id": "gb.zosimos.furnaces",
+      "title": "On the Furnaces",
+      "author": "Zosimos of Panopolis",
+      "era": "300",
+      "language": "greek",
+      "call": "II · 6.60 · ZOS",
+      "divergence": 300,
+      "curse": "smoke",
+      "read_yield": {
+        "teja": 3
+      },
+      "shelve_yield": {
+        "teja": 3
+      },
+      "text": "The divine water is made, Zosimos insists, and he gives the recipe, and the page is warm to the touch."
+    },
+    {
+      "id": "gb.sunward.almanac",
+      "title": "Sunward Almanac, Year 9",
+      "author": "The Heliograph Collective",
+      "era": "2140",
+      "language": "english",
+      "call": "III · 5.90 · SOL",
+      "divergence": 2031,
+      "curse": "contrary",
+      "read_yield": {
+        "teja": 2
+      },
+      "shelve_yield": {
+        "teja": 4
+      },
+      "text": "Tables of mirror angles for a ring of glass around the sun. The numbers rearrange themselves when you look away."
+    },
+    {
+      "id": "gb.kepler.familiar",
+      "title": "Notes Toward a Copper Familiar",
+      "author": "Iris Kepler-Nwosu",
+      "era": "2061",
+      "language": "english",
+      "call": "III · 6.70 · KEP",
+      "divergence": 2038,
+      "read_yield": {
+        "teja": 2
+      },
+      "shelve_yield": {
+        "teja": 4
+      },
+      "text": "Teach it a name before you teach it a task, or it will spend its life believing it is the task."
+    },
+    {
+      "id": "gb.alexandria.automata",
+      "title": "The Automata of Alexandria, Unburned",
+      "author": "Heron's School",
+      "era": "1453",
+      "language": "greek",
+      "call": "II · 6.42 · ALX · f",
+      "divergence": 48,
+      "curse": "leaden",
+      "weight": 4,
+      "read_yield": {
+        "teja": 3
+      },
+      "shelve_yield": {
+        "teja": 5
+      },
+      "text": "A folio as big as a door. The Library never burned in this history, and the automata kept on being built."
+    },
+    {
+      "id": "gb.ninefold.tablet",
+      "title": "The Tablet of Nine Heavens",
+      "author": "unknown scribe",
+      "era": "legend",
+      "language": "akkadian",
+      "call": "I · 5.05 · NIN · t",
+      "weight": 2,
+      "read_yield": {
+        "teja": 2
+      },
+      "shelve_yield": {
+        "teja": 3
+      },
+      "text": "Nine heavens, each a different stone. The ninth is described only as 'the one that reads you back'."
+    },
+    {
+      "id": "gb.rosewater.sonnets",
+      "title": "Rosewater Sonnets",
+      "author": "Meleri Rosewater",
+      "era": "1898",
+      "language": "welsh",
+      "call": "0 · 8.21 · ROS",
+      "read_yield": {
+        "teja": 1
+      },
+      "shelve_yield": {
+        "teja": 2
+      },
+      "text": "Fourteen lines on a library at night, the last of them addressed to whoever is reading it now."
+    },
+    {
+      "id": "gb.lumen.novel",
+      "title": "Lumen",
+      "author": "Odile Marchetti",
+      "era": "2077",
+      "language": "french",
+      "call": "III · 8.30 · LUM",
+      "divergence": 2009,
+      "read_yield": {
+        "teja": 2
+      },
+      "shelve_yield": {
+        "teja": 3
+      },
+      "text": "A novel written in light on glass; the library's copy is a pane in a lead frame, and it is not finished.",
+      "marginalia": [
+        {
+          "hand": "green",
+          "after_paragraph": 1,
+          "text": "It finishes itself a line at a time. Check again after the Annex."
+        },
+        {
+          "hand": "pencil",
+          "after_paragraph": 1,
+          "text": "You always come back to this one. So do I."
+        },
+        {
+          "hand": "pencil",
+          "after_paragraph": 1,
+          "text": "The Annex is set right. I knew you would.",
+          "appears_when": {
+            "room": "gb.annex",
+            "restored_at_least": 100
+          }
+        }
+      ]
+    },
+    {
+      "id": "gb.unwritten.index",
+      "title": "The Unwritten Index",
+      "author": "—",
+      "era": "—",
+      "language": "none",
+      "call": "IV · 0.13 · NUL",
+      "forbidden": "recursive",
+      "read_yield": {
+        "teja": 1
+      },
+      "text": "Every entry is an index to this book. You set it down and it is back where you found it."
+    },
+    {
+      "id": "gb.ashen.charter",
+      "title": "The Ashen Charter",
+      "author": "the Last Council",
+      "era": "—",
+      "language": "unknown",
+      "call": "IV · 3.66 · ASH",
+      "forbidden": "hot",
+      "read_yield": {
+        "teja": 1
+      },
+      "text": "A charter for a city that burned itself to keep a promise. The vellum is too hot to hold for long."
+    }
+  ]
+}

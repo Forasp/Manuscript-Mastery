@@ -1,0 +1,78 @@
+schema: 2
+id: the-year-rolls-of-the-moot-of-kent-1
+kind: book
+status: draft
+title: "The Year-Rolls of the Moot of Kent, at Penenden Heath, Part I: The Roll of the Fifty-First Year of the Charter"
+spine: "KENT"
+author: "John Petham, clerk of the Moot of Kent"
+date: { year: 1432, display: "Maidstone, 1432 (the fifty-first year of the Charter)" }
+
+stratum: 2
+divergence: { year: 1381, point: "The rising of the commons wins its charter at Mile End, and the charter is never revoked: bondage ends, and the shires govern themselves by moot." }
+class: 9
+division: 10
+mark: KEN
+form: s
+
+language: middle-english
+physical:
+  dimensions_cm: [28, 6, 6]
+  mass_kg: 0.35
+  binding: "a parchment roll of four membranes sewn head to foot and rolled on itself, written in a clear English charter hand in brown-black ink with the moot-days in red; the head of the roll pressed with the shire’s seal in brown wax on a parchment tag; a second parchment tag at the head reads KENT, and the volume number (1.1 to 1.18) in arabic is written on the dorse at the foot of each membrane; the other two rolls of the set are the same, the third a little whiter, its skins newer"
+  cover: "A tight roll of cream parchment, a hand’s width across, its outer turn rubbed soft and greyish where it has been handled. From the head hang two parchment tags: one carries a round seal of brown wax, a horse rampant pressed into it; the other is lettered KENT in brown-black. Unrolled a little, the charter hand runs in close even lines, and every few lines a day of the moot stands out in red."
+  condition: sound
+  colour: "cream"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-year-rolls-of-the-moot-of-kent, index: 1, of: 3 }
+room: tablet-vault
+tells: [imprint-wrong]
+
+text: |
+  *Here begins the roll of the fifty-first year of the Charter, which began at the Mile End feast in the year of our Lord 1431, written at Maidstone by John Petham, clerk of the moot of Kent.* Of the moot-days on Penenden Heath, what the hundreds brought to them and what was done; and of other matters of the shire, so far as they came to the clerk.
+
+  The Mile End feast kept at Maidstone, and the Charter read on the heath to the five lathes in the morning, and in the alehouses after by anyone who knew it without the roll. The men of Shepway asked for the article of fourpence the acre to be read twice, slowly, because a gentleman of Sussex was on the heath, and they wished him to hear it.
+
+  Of wool. The men of the Weald and the men of Romney Marsh brought their old question, whether one Marsh fleece is worth two of the Weald’s, or one Weald fleece two of the Marsh’s. The moot heard both, at length, and found each fleece worth one fleece. The clothiers of Cranbrook, who buy both, said nothing, and smiled, and went home early.
+
+  Of cherries. The gardens of the hundred of Teynham and the hundreds about it were heavy with fruit, and the cattle of the Weald, driven down to the lower meadows, got into the gardens at three places in a week. The moot found that the cattle are the owners’, and the cherries the gardeners’, and that the gap in the hedge is the hundred’s. Each hundred to mend its hedges before the next Mile End feast. The cattle took no part in the finding.
+
+  Of the roll itself. The skins for this roll are of Marsh lambs, as the old rolls were, and were cut and scraped by the wives of two Romney Marsh parishes who have done it since the Charter. The clerk asks the moot to note that they were paid in coin, and not in the herring-money of old custom, and that the skins are good. He asks that this be said, since no one else will say it.
+
+  ---
+
+  The great moot sat on the heath on the Tuesday after Michaelmas, in rain. The men of the hundred of Hoo brought the matter of the sea-wall, again; the men of Faversham brought their own sea-wall, so as not to be outdone. Both walls to be mended. Both hundreds to pay. Both content, which is rare.
+
+  The reeves of the lathes chosen, by voices, and the four for Westminster, by voices and then by hands, the voices being too close to hear. The four go up with the shire’s matters: the Rochester road, the herring, and the carting of iron in the Weald. They are to be told a great deal and to come home by Candlemas.
+
+  Of the Rochester road, between Dartford and the bridge. The hundred of Shamwell says the road is not theirs; the wardens of Rochester Bridge say the road is not the bridge. The moot found the road is the shire’s, and set a rate on every cart that uses it. Everyone grumbled, which is fair. The pilgrims to Canterbury, who use it most, were not at the moot to be asked.
+
+  Of the fulling-mills of the Loose. The men of the Loose valley, who have many mills along one small stream, came to the moot with a dispute: that the upper mills take the water in the day and leave the lower ones dry, and the lower mills take it at night and leave the upper ones to lose their own cloth. The moot ordered that the stream be shared by the day and by the night in turn, one week to the upper and one to the lower. Both sides said it was fair. The stream was not asked.
+
+  The men of Cranbrook and of Tenterden each asked for a market day of their own. The moot heard both, and gave Cranbrook its Tuesday and Tenterden its Thursday, so that no clothier need be in two places on one day, and the road between them need not be a race. Both were pleased. The clothiers of Cranbrook, who would have liked both days, looked at the heath and kept quiet.
+
+  ---
+
+  The four home from Westminster at Candlemas, by the mended part of the road and then the other part. They were told that the king’s council thanks Kent; that the road is Kent’s matter; that the herring is the Ports’ matter; and that Westminster has a great many matters of its own. They brought home also a cough, which has gone round the lathe of Aylesford.
+
+  Of iron. The bloomeries of the Weald work hardest in the dry cold, and the iron-men of the dens cart their blooms to the Medway by roads the carts tear up. The moot ordered that every iron cart bring a load of cinder back and mend the road it tore. The iron-men call this a waste of good cinder. The carters call it the first road they have had.
+
+  The men of the Lowy of Tonbridge brought this: that their children walk to the moot-school at Maidstone, and come home in the dark, and are too tired to be taught anything but walking. They asked for a school of their own. The moot agreed, and voted the Lowy a rate for it, and the Lowy, having asked for the school, voted against the rate.
+
+  Of the ditches of the Marsh. The hundreds of the Marsh brought the state of their ditches to the Candlemas moot, and it was bad, the winter having been wet and the scouring put off. The moot ordered that every landholder bordering a ditch scour his own length before Lady Day, and that the reeves of the hundred walk the whole of it on the Monday after. The hundreds said they would. The ditches were not consulted either.
+
+  Of the poor. The reeves of every lathe keep a book of those in want, and the book is read at the Candlemas moot, and the moot-chest gives bread and fuel at the hard end of winter. The clerk enters that the book of Scray is shorter than last year’s, and that of Shepway shorter again, which he puts down to the Charter’s fourpence, and to good neighbours. The clerk enters also that no one has asked for the book to be shorter.
+
+  ---
+
+  The Medway rose at Lady Day after rain on the Weald, and was over the meadows at Yalding and East Farleigh, and took a fulling-mill at Tovil off its footings and set it down further on, upright. The moot-day was put off a week, the heath being reachable only by those who could swim, which in Kent is not many, for a shire with so much sea.
+
+  Of the herring. The bailiffs of the Cinque Ports claim a toll on every last of herring landed at Whitstable and Faversham, Faversham being a limb of Dover. Faversham says it is a hundred of this moot as well, and pays the Ports with one hand and the shire with the other, and asks which hand the moot would like cut off. Two sent to the Ports’ court at Romney, to treat.
+
+  The master of the moot-school at Maidstone brought the boys of his upper form to the Lady Day moot, to show their writing. They read the Charter aloud, an article each, and one boy of the lathe of Aylesford read his to the end, and the whole heath was silent. The master asked the moot for ink and a second bench. The moot gave him both, and the boy was seen to look at the bench for some time.
+
+  Of the fairs. The hundreds fixed the days of the great fairs of the shire, so that the fair of the Lowy and the fair of Maidstone should not fall together, nor the fair of Faversham with either. The men of Faversham said that the days were Faversham’s by old custom, and then read the Charter’s article on the matter, and agreed. The clothiers of Cranbrook were not at the fair-day moot, and will find out.
+
+  So ends the roll of the fifty-first year. In the shire this year no one bond and no rent above the fourpence; the sea-walls of Hoo and Faversham both mended, and both paid for; the Rochester road half done; the herring at Romney. Rolled at Maidstone on the Saturday before the Mile End feast, and sealed with the shire’s seal, and put in the moot-house chest.

@@ -1,0 +1,67 @@
+schema: 2
+id: the-midwifes-casebook
+kind: book
+status: draft
+title: "The Casebook of Agnes Mallory, Midwife"
+spine: "CASES · A. MALLORY"
+author: "Agnes Mallory, Midwife"
+date: { year: 1746, display: "York, 1746–58" }
+
+stratum: 0
+class: 6
+division: 10
+mark: MAL
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [32, 11, 2.5]
+  mass_kg: 0.5
+  binding: "a tall, narrow shop account-book, half-bound in brown sheep with marbled paper boards, the leaves ruled in red for credit columns and written across them in brown ink; a faint brown tide-line runs through every leaf at the same height, a hand’s width from the foot"
+  cover: "A tall, narrow account-book of the kind a shop uses for credit, half-bound in rubbed brown sheep over marbled boards in blue and ochre. A pale brown tide-line crosses the whole cover at one height, a hand’s width up from the foot, where flood water once stood and went down. A paper label in a careful round hand: Cases. A. Mallory. 1746 —. The second date was never filled in."
+  condition: worn
+  colour: "brown and blue marble"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: still-room
+tells: [imprint-checks]
+
+text: |
+  # Cases
+
+  *Kept by Agnes Mallory, midwife, of Skeldergate in the City of York, licensed by the Archbishop’s court in the year 1746. For my own instruction, and for whoever takes my bag after me.*
+
+  In each case I set down the name and the street, the hour I was called and the hour of the birth, the child, the mother after, and the fee, or the want of one. I set down what I did when it was something I would do again, and when it was not I set that down too, so that I need not learn it a second time.
+
+  Case the 1st. Sarah Fenwick, Bishophill, her third. Called at noon, home by two. A boy. Fee two shillings and sixpence. Mrs Fenwick did the most of it and I took the credit, which is the custom.
+
+  Case the 12th. Hannah Pybus, Marygate, her second. Called at six in the morning, and the child come by the time I had my cloak on, with the neighbour already standing over it with a shawl. A girl. I did what remained, which was to be sensible and put on the kettle. No fee, as I had done nothing, but Mrs Pybus’s mother put a loaf into my basket and would not hear otherwise.
+
+  Case the 38th. Elizabeth Raine, Aldwark, her fifth. Called at ten of the night, the twelfth of March 1747, in a hard rain; I rode the carrier’s cart as far as Micklegate Bar and walked the rest. Long, and well. A boy, to a house with four girls, who stood in a row at the door to be told. Fee three shillings, and the girls lent me a cloak to go home in.
+
+  Case the 96th. Not as I would have wished, and I will say no more of it than that I stayed until it was over and that the mother was in her own bed with her husband’s hand in hers. The fee was refused on both sides. I sat in the kitchen with her sister until the light came, and went home by the river. I enter it so that the number is not missed, for a book with a gap in it is a book with something to hide.
+
+  Case the 131st. Judith Atkin, the poor-house at Layerthorpe, her first, and the parish paying. Called at four in the afternoon by the master’s wife, who stood over me the whole time as if I might take something. I took the child’s measure, the mother’s hand, and nothing else. A boy, small and cross. The parish paid five shillings, which is more than most pay me, and the master’s wife gave me tea, which is less.
+
+  ---
+
+  Case the 214th. Mary Thwaite, Walmgate, her first. Called at nine of the evening, the fourteenth of January 1753, in snow. The husband came for me himself, without his hat.
+
+  The child lay the wrong way, as first children will, out of contrariness. I did what my mother taught me, with my hands and with patience, and I will not write it here, because it cannot be learned off a page. It must be learned at a bedside, from someone who stays. I sent the husband to keep the fire up and boil water, which was not needed, but a man who is boiling water is not under my feet. The sister sang hymns under her breath and then, when those ran out, songs from the alehouse, and I let her.
+
+  At four in the morning Mary said she could not, and I told her she already had, the most of it, and that the rest was only the last mile home. She did not believe me. She did it anyway.
+
+  At first light, a girl, loud, which I like. Mother well. Child well. Fee a shilling and a cheese, and they gave me the cheese first.
+
+  I walked home over Ouse Bridge as the lamps were being put out, with the cheese under my arm. I have been at this work twenty years, and it is still, every time, like the first morning there ever was.
+
+  Case the 262nd. Dorothy Shaw, Fossgate, her third, in the week of the fair. Called at noon, and the street so full of cattle and drovers that I was an hour going the length of it. Home before dark, a girl, and the husband, who is a saddler, so glad that he made me a new strap for the bag on the spot. It holds still.
+
+  Case the 301st. A midwife is called to the quiet cases also, and I enter this one for that. Ann Cundall, Bootham, who sent for me in her eighth month for no reason but to be told she was well. I told her. We drank tea, and she showed me the clothes she had sewn, a drawer of them in white linen, so small. I took no fee and was sent home with a pot of quince.
+
+  Case the 344th. My bag is mended again, the third since the Archbishop’s court gave me the licence. It holds clean linen, thread, a pair of scissors, a bottle of boiled water and a small hymn-book I have not opened since 1749. I set the list down here for whoever takes the bag after me, as the first page promised.
+marginalia:
+  - hand: flett
+    after_paragraph: 13
+    text: "Sat up a night like this once at the light, for a boat late in. It came in at first light too. I keep wanting to tell you these things, as if you’d want them."

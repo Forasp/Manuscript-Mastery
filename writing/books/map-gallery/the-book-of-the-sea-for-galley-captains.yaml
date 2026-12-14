@@ -1,0 +1,77 @@
+schema: 2
+id: the-book-of-the-sea-for-galley-captains
+kind: book
+status: draft
+review: [turkish-reader]
+title: "The Book of the Sea, for Captains of the Galleys"
+spine: "BOOK OF THE SEA · HASAN REİS"
+author: "Kara Hasan Reis of Gallipoli"
+date: { year: 1563, display: "Gallipoli, AH 970 (1563)" }
+
+stratum: 0
+class: 9
+division: 80
+mark: HAS
+form: f
+
+language: turkish
+physical:
+  dimensions_cm: [40, 28, 2.5]
+  mass_kg: 1.6
+  binding: "each volume a folio in red-brown morocco with an envelope flap that folds over the fore-edge, a gilt-stamped central medallion and four corner-pieces on each board; the charts painted in sea-blue and gold on burnished paper, every harbour drawn small with its moles and towers; the part numeral in roman on a leather tab at the head of the spine"
+  cover: "Red-brown morocco, rubbed at the edges to a paler tan. In the centre of the front board a pointed oval medallion stamped in gilt, filled with a close pattern of leaves and small curling waves, and a gilt corner-piece in each corner to match. An envelope flap of the same leather folds over the fore-edge and tucks under the front board, its tip worn soft. Opened, the painted charts inside are sea-blue and gold, the islands small and bright as enamel. A leather tab at the head of the spine carries the part numeral."
+  condition: sound
+  colour: "red-brown"
+
+length: excerpt
+effects: []
+yield: { read: 4, shelve: 1 }
+room: map-gallery
+tells: [imprint-checks]
+
+text: |
+  This is a small book, for captains, not for the treasury. Others have painted the whole sea. I have painted only the harbours a galley can use, and only as large as she needs them. Where an island has no water for a galley I have not troubled to paint it. Written at Gelibolu in the year 970, by Kara Hasan Reis, thirty summers at the oar.
+
+  A galley keeps the sea from Hıdırellez to Kasım, from the day the green is on the hills to the day the cranes go over. Out of season the sea belongs to round ships and to fools. A galley is long, low and full of men, and a winter sea comes in over her side as if it had been asked.
+
+  Gelibolu to the mouth of the strait. The current runs out of the strait always, hardest at the narrows, slackest under the Asian shore below the castles. Coming in against it, keep close under that shore and row in the slow water. A captain who keeps the middle of the strait rows all day and dines where he breakfasted.
+
+  At the narrows stand the two castles, Kilitbahir on the European shore and the new castle on the Asian, and their guns cover the whole width of the water. Dip your flag to each and fire one piece, and wait for the answer, however long the gunner is at his dinner. A galley that goes by without waiting has been fired on before, and the castles were not firing at the ghost of anyone. The gunners are good-natured men and the powder is the Sultan’s.
+
+  ---
+
+  Bozcaada. A small harbour under the castle, good for eight galleys lying close. Water at the spring behind the vineyards, sweet but slow; send the casks ashore at dawn, not when you are thirsty. Wait here for a poyraz to carry you down to the islands, and when it comes, do not stay for the wine.
+
+  Limni. A great bay on the south side, wide in the mouth and good in any wind but a southerly, with sheep on the hills and no more water than the sheep need. The priests of the island sell the red earth that is dug on a certain day of the year and stamped with a seal, and the surgeons of the fleet will pay for it, being sure that it cures everything. I have never known it to cure anything. I buy it anyway, for the oarsmen, who believe.
+
+  Midilli. Two great gulfs like a pair of lungs, and the western one will hold a whole fleet out of every wind, though its mouth is narrow and shallow at the bar. Sound it with a pole from the bow. The olive oil here is the best on this sea, and the oarsmen know it. Count your jars when you leave.
+
+  Sakız. The harbour is good for twelve galleys, poor for twenty. Water at the well by the mastic gardens; pay the gardeners, and the Genoese of the town, who will sell you the same water twice. In a north wind lie under the southern cape and wait. Row against it in the strait and you arrive tired, late, and in İzmir.
+
+  The mastic is gathered in the summer, and the island’s villages keep it jealously, for the Sultan’s house takes it all. Do not touch a tree. A captain whose men have cut so much as a twig of the gum is fined in gold before he is out of the harbour, and the fine is not sent to the Sultan, whatever the fine-collectors say.
+
+  Sisam. An island of good water and few people, many of its villages empty these many years, so that the fountains run to nobody. Anchor under the northern shore and fill the casks at leisure; there is no one to sell you the same water twice. The only other thing to be had is quiet, which the oarsmen find alarming, and which I recommend.
+
+  ---
+
+  Of the summer north wind, the meltem. It rises at noon and blows until dusk, and does it again tomorrow, forty days together. Going south, row in the morning and sail in the afternoon. Going north, sleep in the afternoon and row by night, when the sea lies down like a tired dog and the men can see the stars to row by.
+
+  İstanköy. A harbour under the castle of the Knights that were, shallow, silting a little more each year. The plane tree in the square is older than the castle and in better repair. The channel to the mainland is narrow and its current turns with the wind. Take a fisherman for a pilot and pay him in bread, not coin. Bread he remembers.
+
+  Bodrum. The castle of the Knights that were, on its rock between two bays, with a harbour either side of it and the wind always in the wrong one. The eastern bay is the better holding. The town is small and poor, and the stones of its castle are said to have been taken, in the old time, from a tomb of a king; the oarsmen say it, and the guide, and I do not contradict either.
+
+  Rodos. The best harbour in the south, two moles and a tower at the mouth, and ours these forty years, so you may lie inside. The water in the fountains is clean. Do not let the young officers climb the walls to see where the siege guns stood. They come down full of ideas about artillery, and are no use at the oar for a week.
+
+  Marmaris. A long inlet behind an island, a harbour in which the whole fleet of the Sultan lay before it went against Rodos, and in which any fleet could lie again. The entrance is narrow and the pines come down to the water. At night the wind falls and the fires of the charcoal-burners show on the hills. A captain who has lain at Marmaris has seen the one anchorage on this coast where he need not think about the weather.
+
+  ---
+
+  Kavo Maleya, which every captain names with his hand on his heart. Round it in the morning calm or not at all. The wind comes down off the mountain in squalls you will see on the water a mile off, running at you like white sheep. Strike the yard when you see them. A galley that carries her sail round Maleya in a squall carries it once.
+
+  Moton. A fair road, the castle on its rock, the island off the point to break the sea. Anavarin, a little north, has the finest harbour on the coast, a lake for galleys behind its long island, with two mouths. Use the southern. The northern is a ditch with a reputation, and the reputation is deserved.
+
+  Koron. A small fortress on a point, with a good road under it facing the west, and a harbour where the water is too shallow for anything but a galley, and the galley’s draught is the measure of it. Go in with a boat ahead of you sounding. The garrison will tell you the road is deep, as garrisons do, and it is not.
+
+  The end of the season, for the captain who is late. If Kasım catches you on this coast, run your galley ashore on a good beach and haul her up stern first, with her oars shipped and the hull on rollers, and lay a sail over her like a shroud. Leave a guard of six, and pay them a month in advance, or you will find the planking gone by spring. A galley hauled up in a good place is a galley that sees another summer.
+
+  Beyond lie Zante, Kefalonya and Korfu, which are the Venetians’. I have painted their harbours small and without their water, since we are not to use them, and since every captain I know has used them. Off Korfu the sea is the colour of a glazed tile. A captain who has come so far has rowed this whole book. Go home before Kasım.

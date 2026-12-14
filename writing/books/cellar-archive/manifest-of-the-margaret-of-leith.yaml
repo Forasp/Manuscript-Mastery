@@ -1,0 +1,66 @@
+schema: 2
+id: manifest-of-the-margaret-of-leith
+kind: book
+status: draft
+title: "Manifest of the Brig Margaret, Leith to Riga"
+spine: "MARGARET · LEITH · 1788"
+author: "The Brig Margaret of Leith, Andrew Gourlay master"
+date: { year: 1788, display: "Leith, 1788" }
+
+stratum: 0
+class: 0
+division: 80
+mark: MAR
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [31, 10, 1]
+  mass_kg: 0.25
+  binding: "a long, narrow book of ship’s papers, a dozen folded sheets stitched with sail-twine into a wrapper of tarred canvas; the manifest on the first leaves in a clerk’s round hand, the customs searcher’s note below it, and a line at the foot in the master’s different ink; the edges stained brown with bilge-water"
+  cover: "A long, thin bundle wrapped in black tarred canvas, stiff and cracked along the folds, stitched down one side with coarse grey sail-twine. A scrap of paper is pasted on the front, lettered in a careful clerk’s hand: Margaret of Leith. Manifest & Papers. 1788. It looks light. It sags the hand that lifts it as if it were full of wet sand."
+  condition: worn
+  colour: "tar black"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: heavy
+    trigger: carry
+    params: { factor: 2 }
+    ends: shelve
+    note: "It weighs what the brig carried: herring, coal and lime. Shelved, the cargo is landed at last."
+yield: { read: 2, shelve: 1 }
+room: cellar-archive
+tells: [imprint-checks]
+
+text: |
+  MANIFEST of the Cargo laden on board the Brig *Margaret* of Leith, burthen one hundred and forty tons, Andrew Gourlay Master, for Riga. Leith, the 14th April 1788.
+
+  320 barrels white herring, Leith cure.
+  48 chaldrons coals, Wemyss.
+  60 casks lime.
+  4 cases printed books (Bibles), for a bookseller of Riga.
+  1 crate earthenware. 2 bales coarse linen.
+
+  PASSENGERS. Mr James Rutherford, merchant, for his house at Riga. Mrs Isobel Rutherford, his wife. Elspeth Shiels, servant, aged fifteen, never at sea.
+
+  Examined, and found to agree. Wm. Hope, Searcher.
+
+  *At the foot, in another ink:* All landed at Riga, 21st May. Ice in the Gulf, and a slow passage. The girl sick the whole way and very brave about it. A.G.
+
+  STORES laid in for the voyage, by the mate, Davie Cargill, and passed by the Searcher. Beef, six barrels; biscuit, ten hundredweight; oatmeal, eight bolls; peas, three; butter, one firkin; small beer, two hogsheads; tobacco for the crew, ten pounds. Fresh water in fourteen butts, stowed in the lower tier, which the mate says is the heaviest part of the voyage and the one nobody enters.
+
+  CREW, shipped at Leith the 11th April: Andrew Gourlay, master; Davie Cargill, mate; a carpenter, a cook, and three seamen, one of them a boy of fourteen on his first voyage, who was sick with the girl and not so brave about it. Wages by the month, a month paid in advance at the signing of the articles on the Shore. Seven men, three passengers, and the cargo above.
+
+  Cleared outwards at the Custom House of Leith the 14th April, the dues paid and the cocket given. The brig lay in the roads two days for a wind, and went out on the 16th on the ebb, a light air at north-east and the Fife shore blue astern. Mrs Rutherford asked whether it was always so slow. The master said it was, and the mate said it was not, and they were wrong in different places.
+
+  *In the master’s ink:* Passed the Skaw the 3rd May in thick weather, and anchored in the Sound off Elsinore on the 5th. The toll paid at the Danish toll-house on the lading as I valued it, and the valuation not disputed, which I put down to the herring. Near a hundred sail in the roads, and the *Margaret* the smallest of them but one.
+
+  *Again:* Ice in the Gulf of Riga from the 12th, the brig lying a week at the edge of it with four others, and the master of the nearest, a Dane, lending us a saw for the ice and not wishing it back. Eased in on the 18th behind a pilot-boat out of Dünamünde. Lay in the Dvina off the city on the 20th, and began to land the morning after.
+
+  *Landing at Riga, the 21st to the 30th May:* the lime first, being the wettest of the lading, then the coals by lighter, and the herring last, each barrel marked and counted into the broker’s shed. The four cases of books were handed dry to the bookseller’s man. Mr Rutherford went ashore the first morning in his best coat, and his wife in hers, and Elspeth Shiels after them carrying a bandbox, steadier on the plank than either.
+
+  HOMEWARD. Laden at Riga on the broker’s note: flax, ninety bundles; hemp, forty; linseed, sixty barrels; and deals and battens for a deck-load, lashed down. Cleared the 14th June with a fair wind out of the river. The master observes that a brig comes home lighter in the pocket than she went out, and heavier in the hold.
+
+  *In the master’s ink, the last line:* Moored at Leith the 9th July, twenty-five days from the Dvina. The Searcher came aboard, was shown the homeward papers, and said he was glad to see the brig back. The mate has asked to be paid off. The *Margaret* to be cleaned and re-rigged for the autumn, and these papers kept together. A.G.

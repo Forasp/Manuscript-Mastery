@@ -1,0 +1,85 @@
+{
+ "name": "SM_Bookcase_MemoryTheatre_3",
+ "width": 1.24,
+ "height": 2.398,
+ "depth": 0.62,
+ "tris": 2448,
+ "opening": [
+  -0.369,
+  0.369
+ ],
+ "covers_oversize": false,
+ "rail_height": null,
+ "rows": [
+  {
+   "row": 0,
+   "kind": "shelf",
+   "form": "q",
+   "clear": 0.32,
+   "depth": 0.3317,
+   "width": 0.7377,
+   "slot_pitch": 0.056,
+   "slots": 13,
+   "x0": -0.3689,
+   "z": 0.25,
+   "y": -0.3637
+  },
+  {
+   "row": 1,
+   "kind": "shelf",
+   "form": "q",
+   "clear": 0.32,
+   "depth": 0.3317,
+   "width": 0.7377,
+   "slot_pitch": 0.056,
+   "slots": 13,
+   "x0": -0.3689,
+   "z": 0.595,
+   "y": -0.3637
+  },
+  {
+   "row": 2,
+   "kind": "shelf",
+   "form": "o",
+   "clear": 0.2917,
+   "depth": 0.3317,
+   "width": 0.7377,
+   "slot_pitch": 0.046,
+   "slots": 16,
+   "x0": -0.3689,
+   "z": 0.94,
+   "y": -0.3637
+  },
+  {
+   "row": 3,
+   "kind": "shelf",
+   "form": "o",
+   "clear": 0.2917,
+   "depth": 0.3317,
+   "width": 0.7377,
+   "slot_pitch": 0.046,
+   "slots": 16,
+   "x0": -0.3689,
+   "z": 1.2567,
+   "y": -0.3637
+  },
+  {
+   "row": 4,
+   "kind": "shelf",
+   "form": "o",
+   "clear": 0.2917,
+   "depth": 0.3317,
+   "width": 0.7377,
+   "slot_pitch": 0.046,
+   "slots": 16,
+   "x0": -0.3689,
+   "z": 1.5733,
+   "y": -0.3637
+  }
+ ],
+ "slots_total": 74,
+ "slots_per_m": 59.7,
+ "back_finished": true,
+ "carcass_depth": 0.344,
+ "collider_depth": 0.622
+}

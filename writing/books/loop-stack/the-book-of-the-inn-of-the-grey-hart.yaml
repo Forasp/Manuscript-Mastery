@@ -1,0 +1,78 @@
+schema: 2
+id: the-book-of-the-inn-of-the-grey-hart
+kind: book
+status: draft
+title: "The Book of the Inn of the Grey Hart, at Nyon"
+title_original: "Livre de l’auberge du Cerf Gris"
+spine: "CERF GRIS"
+author: "Rosine Burnier, hostess"
+date: { year: 1816, display: "Nyon, on the Geneva road, 1816 (a late copy)" }
+
+stratum: 4
+class: 3
+division: 90
+mark: INN
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [34, 22, 3.2]
+  mass_kg: 1.1
+  binding: "an inn’s book of twenty-one quires in dark brown calf with a painted grey stag on the front board, the travellers’ names and what they had and paid in the hostess’s hand, and here and there a traveller’s own remark in another; CERF GRIS on the spine; each volume a quire, numbered at its head"
+  cover: "A heavy book in dark brown calf, darkened further by hands and by the smoke of a public room, with a grey stag painted on the front board in a sign-painter’s confident strokes, its antlers flaking. CERF GRIS in faded gilt on the spine. The lower corner is rounded with use, where it was pushed across a desk to be signed. Inside, a firm round hand, and between its entries a scatter of other hands, large and small. A rime of frost-white bloom along the edges, thick, that does not melt."
+  condition: worn
+  colour: "dark brown"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: recursive
+    trigger: carry
+    ends: counter:fasten
+    note: "Put it down and it is back where you lifted it, on the desk by the door. Fasten it, and it stays put."
+yield: { read: 3, shelve: 1 }
+room: loop-stack
+tells: [recursive]
+
+text: |
+  *Book of the Inn of the Grey Hart, at Nyon, on the Geneva road: travellers, what they had, what they paid; remarks.* **January.** The road shut from Coppet by the snow of the first night, as it is every year, and nobody on it for three days. Soup and a fire for the stable-boy and me. He asked who would come first. I told him. He went back to sleep.
+
+  The carter Cherpillod, of Rolle, Thursday, first through the snow, as ever. Bread, cheese, a pint of the white, and the stall for his two horses. He paid in batz and complained of the cheese, which is the same cheese, and I said so. He said it was the same complaint, and we were square.
+
+  The post-rider with the Lausanne bag, on a Wednesday, took his soup standing and told me there was nothing in it for the house. There never is. I poured him a glass of the red to warm him for the Coppet stage, which he refused, and then drank. We have the same talk every month, and it keeps us both civil.
+
+  **February.** Two sisters from Bern, by the diligence, going to their brother at Geneva, who will not have them, and will not have them again. Soup, a fowl between them, the good beds. *In another hand:* The beds are clean and the hostess knows too much. A. and M. Kohler, of Bern. They write it every year, and laugh as they write it.
+
+  **February, later.** A notary of the town, who dines at my table once a year in order to be able to say that he has, and pays twice the reckoning for the honour. He asked for the bill of fare. I said he should have what he had last time, and he said he had forgotten what that was. I told him, and he wrote it in his pocket-book and was pleased.
+
+  **March.** Monsieur Delisle, of Le Locle, travelling in watch-parts, with his little case that he will not let out of his hand. Trout, when there is trout; there was. He asked after my sister at Begnins, who is ill every March and well by April. I tell him so every year, and he asks every year.
+
+  **March, later.** A cooper of Founex, with two sons and an empty cart, bound home from Rolle with his hoops. Bread, cheese, and the loft for the three of them. The younger boy asked whether the vintage would be a good one. I said it would be a late one, and the cooper said I should not say so before the boy.
+
+  **Tuesday 9 April.** The Lyon gentleman, by the diligence, which did not come; he walked from Coppet in the rain. Mutton, the red wine, a fire in the small room lit from the kitchen’s. He asked how I knew it was mutton he wanted. I said a hostess knows. He has asked it every year; I have answered it every year. We are both content.
+
+  **April, later.** Two drovers from the Vallée de Joux with a herd of pigs for the Lausanne fair, who slept in the yard with them for company and rose before it was light, and asked for nothing but soup. They left their ledger on the settle. I have put it on the shelf over the stove, and they will ask for it in June, and not before.
+
+  **May.** A schoolmaster walking to Lausanne to be examined for a place. He is examined every May on the same questions, and answers them better each time, and is refused each time by the same old examiner, who has not forgiven him his first answers. Eggs, bread, small beer. I gave him the egg for nothing. He says next May he will answer badly, to see.
+
+  **May, later.** The widow from Prangins, who comes every year to see her daughter married at Rolle, and weeps every year in the same place. I give her the corner by the fire and a handkerchief, which she returns in the morning, ironed. The groom is a good young man, and I have never had cause to ask more.
+
+  **June.** Rain, and the road washed out between here and Rolle. Kept a week by it: the Lyon gentleman on his way home, a cattle-dealer from Gex, the driver of the diligence and his horses, and a young Savoyard with combs and buttons. They played cards every night in the small room. By the second night everyone knew everyone’s hand. They played on for the talk.
+
+  **July.** The lake high at the landing, the boats tied up where the market women used to stand. Nobody on the road but those who must be. The cattle-dealer from Gex came back through with no cattle, having sold them all for want of hay, and paid for his supper with a good pair of boots, which fit the stable-boy.
+
+  **August.** The harvest late and thin, and the barley black in the ear; nobody on the road but the old and the very young, the rest being in the fields from first light. The miller of Nyon’s cart, empty, on its way to Gex for grain, and coming back no fuller. The miller dined at my table and left a few batz under the plate, and said he would rather they had been more, and I said so would I.
+
+  **September.** Frost in the vines before the grapes were ready, and the road bright with it in the mornings. Two clerks of a Lausanne wine-merchant, in a gig, who came to see how bad it was and saw it from my window and did not go out. Soup, the cold mutton, the fire in the small room lit from the kitchen’s. They asked what price I thought the new white would fetch; I said it would hold, as it does, and they wrote it down as though it were news.
+
+  **October.** The merchant from Rolle with the new white, which is late and thin and sharp and little of it, and he apologises for it as he does every October. I buy it, and he is grateful, and we drink a glass of last year’s instead, while there is any. Remarks, in his hand: *The hostess is kind to a poor vintage.*
+
+  **November.** The two sisters from Bern, going home; their brother would not have them. *In their hand:* We shall come in February. The hostess says she knows. A. and M. Kohler. Soup, the fowl, the good beds. They asked me to sit with them in the small room after, and I did, and nobody saw to the door for an hour.
+
+  **Martinmas.** The stable-boy turned out in his new coat, which is the old coat let out. The carter Cherpillod, home from Geneva, brought me a goose, which he says is a debt from the winter before and which I have no memory of lending against. I took the goose. We agreed over the fire that a debt is a debt, whatever the year.
+
+  **December.** Few on the road, and the diligence late or not at all. The Lyon gentleman’s remark, entered in his own hand on his way home in June, I find I have read every evening this month: *A hostess who knows what one wants is a fine thing; a hostess who lets one ask for it anyway is finer.*
+
+  **Tuesday 17 December.** The post-rider with the last bag before the snow, and a letter for the Lyon gentleman, which will wait for him until June. He took his soup standing. I put the letter on the shelf above the stove with the others that wait: the Kohlers’ last card, the schoolmaster’s latest refusal, a note for the cattle-dealer from his wife about the boots.
+
+  **Saturday 21 December.** The book made up. Travellers this year: every one I looked for, at the door when they came, and every one glad of the fire. Paid: much what was paid last year, by the same hands, to the batz. Owed: little, and forgiven. The stable-boy asked who would come first in January. I told him.

@@ -1,0 +1,213 @@
+schema: 2
+id: hyakunin-isshu-3
+kind: book
+status: draft
+review: [japanese-reader]
+title: "Hyakunin-Isshu: Single Songs of a Hundred Poets, Part III"
+title_original: "百人一首"
+spine: "HYAKUNIN-ISSHU · III"
+author: "Fujiwara no Teika (compiler)"
+date: { year: 1235, approx: true, display: "compiled in Kyoto, c. 1235, from poems of the 7th to 13th centuries; Clay MacCauley’s version Tokyo, 1899" }
+
+stratum: 0
+class: 8
+division: 20
+mark: TEI
+form: ""
+
+language: japanese
+physical:
+  dimensions_cm: [19, 12.5, 0.9]
+  mass_kg: 0.18
+  binding: "a house fair copy: plain dove-grey cloth over boards, the open-hand watermark in every leaf"
+  cover: "A plain dove-grey board, unlettered but for the title stamped in small plain capitals: HYAKUNIN-ISSHU, and beneath it the part numeral III. A slim book, one of five alike; no ornament."
+  condition: pristine
+  colour: "dove grey"
+
+length: excerpt
+yield: { read: 2, shelve: 1 }
+set: { id: hyakunin-isshu, index: 3, of: 5 }
+room: own-timeline-wing
+tells: [imprint-checks]
+source:
+  edition: "Hyakunin-Isshu (Single Songs of a Hundred Poets): Literal Translations into English, with Renderings according to the Original Metre, by Clay MacCauley, A.M., Transactions of the Asiatic Society of Japan, vol. XXVII, part IV, Tokyo: The Asiatic Society of Japan, 1899 (the bound volume’s title page is dated 1900); the part’s own title page, the preface signed by MacCauley and the bound-in errata slip were checked; the metrical translations of poems XXXV, XXXVI, XXXVII, XXXVIII, XXXIX, XL, XLI, XLII, XLIII, XLV, XLVI, XLVII, XLIX, L, LI, LII, LIII, LIV, LV, LVI, LVII, LVIII, with their numbers, poets’ names and titles as printed (pp. 48–77); read from the Internet Archive scan of the Archaeological Survey of India copy, every excerpted poem transcribed from the page images"
+  url: "https://archive.org/details/in.gov.ignca.26034"
+  licence: public-domain
+  translator: "Clay MacCauley (d. 1925)"
+
+text: |
+  XXXV. Ki no Tsurayuki.
+  *Constancy in Friendship.*
+  No! no! As for man,
+  How his heart is none can tell.
+  But the plum’s sweet flower
+  In my birthplace, as of yore,
+  Still emits the same perfume.
+
+  XXXVI. Kiyowara no Fukayabu.
+  *A Summer Night’s Fancy.*
+  In the summer night,
+  While the evening still seems here,
+  Lo! the dawn has come.
+  In what region of the clouds
+  Has the wandering moon found place?
+
+  XXXVII. Bunya no Asayasu.
+  *Scattered Gems.*
+  In the autumn fields,
+  When the heedless wind blows by
+  O’er the pure-white dew,
+  How the myriad, unstrung gems
+  Everywhere are scattered round!
+
+  XXXVIII. Ukon.
+  *Love’s Solicitude.*
+  Though forgotten now,
+  For myself I do not care:
+  He, by oath, was pledged;--
+  And his life, who is forsworn,
+  That is, ah! so pitiful.
+
+  XXXIX. Sangi Hitoshi.
+  *Love Is Lord.*
+  Bamboo-growing plain,
+  With a small-field bearing reeds!
+  Though I bear my lot,
+  Why is it too much to bear?
+  Why do I still love her so?
+
+  XL. Taira no Kanemori.
+  *Love’s Self-Betrayal.*
+  Though I would conceal,
+  In my face it yet appears,—
+  My fond, secret love:—
+  So much that he asks of me,
+  “Does not something trouble you?”
+
+  XLI. Mibu no Tadami.
+  *Love, a Tell-tale.*
+  Though, indeed, I love,
+  Yet, the rumour of my love
+  Had gone far and wide,
+  When no man, ere then, could know
+  That I had begun to love.
+
+  XLII. Kiyowara no Motosuke.
+  *Love’s Reproach.*
+  Have we not been pledged
+  By the wringing of our sleeves,—
+  Each for each in turn,—
+  That o’er Sue’s Mount of Pines
+  Ocean’s waves shall never pass?
+
+  XLIII. Chunagon Atsutada.
+  *Love Aflame.*
+  Having met my love,
+  Afterwards my passion was,
+  When I measured it
+  With the feeling of the past,
+  As, if then, I had not loved.
+
+  XLV. Kentoku Ko.
+  *Love in Despair.*
+  Sure that there is none
+  Who will speak a pitying word,
+  I shall pass away.
+  Ah! my death shall only be
+  My own folly’s (fitting end).
+
+  XLVI. Sone no Yoshitada.
+  *Love in Perplexity.*
+  Like a mariner
+  Sailing over Yura’s strait
+  With his rudder gone,—
+  Whither, o’er the deep of love,
+  Lies the goal, I do not know.
+
+  XLVII. Eikei Hoshi.
+  *A Lonely Scene.*
+  To the humble cot,
+  Overgrown with thick-leaved vines
+  In its loneliness,
+  Comes the dreary autumn time;—
+  And no human form is seen.
+
+  XLIX. Onakatomi no Yoshinobu Ason.
+  *Love as a Flame.*
+  Like the warder’s fires
+  At the Imperial gateway kept,--
+  Burning through the night,
+  Through the day in ashes dulled,--
+  Is the love aglow in me.
+
+  L. Fujiwara no Yoshitaka.
+  *Pursuit and Possession.*
+  For thy precious sake,
+  Once my (eager) life itself
+  Was not dear to me.
+  But ’tis now my heart’s desire
+  It may long, long years endure.
+
+  LI. Fujiwara no Sanekata Ason.
+  *Love Beyond Telling.*
+  That, ’tis as it is,
+  How can I make known to her?
+  So, she may n’er know
+  That the love I feel for her
+  Like Ibuki’s moxa burns.
+
+  LII. Fujiwara no Michinobu Ason.
+  *The Rebel, Love.*
+  Though I know full well
+  That the night will come again
+  E’en when day has dawned,
+  Yet, in truth, I hate the sight
+  Of the morning’s coming light.
+
+  LIII. Udaisho Michitsuna no Haha.
+  *A Lonely Vigil.*
+  Sighing all alone,
+  Through the long watch of the night,
+  Till the break of day:—
+  Can you realize at all
+  What a tedious thing it is?
+
+  LIV. Gido Sanshi no Haha.
+  *Love’s Judgment.*
+  If “not to forget”
+  Will for him in future years
+  Be too difficult;--
+  It were well this very day
+  That my life, ah me! should close.
+
+  LV. Dainagon Kinto.
+  *A Famous Waterfall.*
+  Though the waterfall
+  In its flow ceased long ago,
+  And its sound is stilled;
+  Yet, in name it ever flows,
+  And in fame may yet be heard.
+
+  LVI. Izumi Shikibu.
+  *A Souvenir in Death.*
+  Soon I cease to be;—
+  One fond memory I would keep
+  When beyond this world.
+  Is there, then, no way for me
+  Just once more to meet with thee?
+
+  LVII. Murasaki Shikibu.
+  *Uncertain Recognition.*
+  Meeting in the way—,
+  While I can not clearly know
+  If ’tis friend or not;—
+  Lo! the midnight moon, ah me!
+  In a cloud has disappeared.
+
+  LVIII. Daini no Sammi.
+  *Love in Absence.*
+  If Mount Arima
+  Sends his rustling winds across
+  Ina’s bamboo-plains:—
+  Well! in truth, ’tis as you say;—
+  Yet how can I e’er forget?

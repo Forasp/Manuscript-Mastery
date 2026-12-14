@@ -1,0 +1,76 @@
+schema: 2
+id: the-music-room-book-of-the-blackfriars-3
+kind: book
+status: draft
+title: "The Consort-Book of the Private House in Blackfriars, under the Commonwealth, Part 3: Of His Highness’s Servants"
+spine: "BLACKFRIARS"
+author: "Nathaniel Hurley, master of the music at the Blackfriars"
+date: { year: 1657, display: "London, 1657" }
+
+stratum: 2
+divergence: { year: 1642, point: "Parliament never closes the playhouses, and the London stages play on through the Commonwealth." }
+class: 7
+division: 20
+mark: HUR
+form: q
+
+language: english
+physical:
+  dimensions_cm: [21, 16, 1.4]
+  mass_kg: 0.32
+  binding: "the third of three small quartos in limp reversed calf, the lower edges spotted with candle-grease where they lay on a music-desk by the stage candles, the leaves ruled for each play’s music between its acts; BLACKFRIARS in black on a paper label on the spine, and the volume numeral (3.1 to 3.19) in arabic on a small plate at the head of the spine"
+  cover: "A small quarto in limp calf worn suede side out, the colour of a dusty road, the nap rubbed flat across the middle where a hot hand held it open. The candle-grease along its lower edge has run in long drips rather than drops, as if the candles over it had been sagging in the heat. A paper label on the spine, lettered in black: BLACKFRIARS. On the front, in a small ink hand near the top: 1657."
+  condition: worn
+  colour: "buff"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-music-room-book-of-the-blackfriars, index: 3, of: 3 }
+room: music-room
+tells: [imprint-wrong]
+
+text: |
+  *The third book of the consort, begun in the spring of 1657.* The company has been His Highness’s Servants these two years, and the music with it, and our plays are licensed by His Highness’s Master of the Revels, who reads every word of them and has never once asked to hear a tune.
+
+  To be His Highness’s Servants is to have red cloth for a coat each year, and the music a yard less, being seldom seen. It is also to be sent for. Twice this winter the consort went by water to Whitehall to play for dancing in the household, behind a screen, as we play behind a curtain here. I was told His Highness was in the room.
+
+  The Master of the Revels’ clerk told me a tune cannot be seditious. He has not heard our bass viol after a bad dinner. Still, it is true that nobody has been fined for an act-tune, and the officers in plain coats have given up coming for the words. They come for the music now, and pay.
+
+  The consort is six this year: myself on the lyra viol and the direction, Master Tomkyn on the bass viol, two on the treble, a recorder player who is also the second carpenter, and a boy for the cornett who is growing out of his coat. It is a small band for a large house, and the house has never been told. We lost the sackbut’s man in the winter to a tavern in Southwark, and have borrowed one for the plays that want him.
+
+  The consort rehearses at ten in the musicians’ room above the tiring-house, with the shutters closed against the draught and open against the smell. The players come in at eleven and ask us to be quiet. We say it is the players who should be quiet, and are, as a rule, the less listened to.
+
+  ---
+
+  In June Master Wexley brought us his comedy of the ice-house, *The Merchant of Ice*, licensed the 2nd of that month, and asked for music that would make the house feel cold. I told him a viol is made of wood and gut and cannot cool anything. He said that nor could a play, and he had written one, and would I try.
+
+  It was the hottest August anyone could remember. The house was an oven, and the candles bent on their branches like reapers in a field. They wanted trimming twice in every act, and the boy went up and down in his shirt, and every act-tune that month was half as long again. The gallants did not mind. They were too hot to be seen.
+
+  For the cold I put away the cornett and the sackbut and gave the act-tunes to the recorders, and had the viols play thin and high and plain, as near to water poured from a height as wood and gut can come. Whether the house felt colder I cannot say. It stopped fanning itself in the second act, which is something.
+
+  The crier in the third act, who cries ice at a penny on Cornhill, wanted no music, and I gave him none. A street cry is music enough, and his was better than any I could have made. When the citizens ran in with their vessels we let the pit make the noise, which it did, being hot and having been promised ice.
+
+  ---
+
+  Master Wexley asked for the ice to be heard in the interval as well, which I refused. A house that has sat an act in the heat wants nothing but air and an orange, and the sellers give the best music of the interval. They go round the pit crying their fruit, and the pit buys, and the consort lays down its bows and watches the trade.
+
+  The alderman in the wet shoes crosses the stage very carefully, and the bass viol crosses with him, a stroke to every step, low and wet. Master Wexley asked me what it was. I said it was the alderman’s stockings. It is the only joke I have made with a bow that the whole house heard, and the sharers have asked me to leave it in.
+
+  A merchant of Cornhill, who is said to be the play’s Frostick, came one afternoon and paid sixpence and sat with his arms folded through the first act. In the second he laughed, though not where the house laughed. I watched him over the rail during the act-tune. He was doing sums on his fingers.
+
+  The recorders took the heat worst of all. Both of ours split along the grain in the second week, and the player who had them would not trust the mended ones, and played the last acts on a boxwood borrowed from the property-room. The sharers said they would pay for new ones in the autumn. I have put it in the book, so that they may find it there.
+
+  Strings do not like August. Gut goes slack in the heat and damp in the breath of a full house, and a viol that agreed with its fellows at one is a stranger to them by four. We tuned between every act, under the noise of the snuffers, and the house took it for part of the music. Some of it was.
+
+  The candle-boy is called Davy, and is eleven, and goes up the ladder to the branches with a snuffer on a pole and a face of such seriousness that the pit goes quiet to watch him. He is paid fourpence a week and has asked the consort whether music is a better trade. I told him that it was a longer one, and he went on with the candles.
+
+  The prologue says that fifteen summers since some Members swore to shut this house. I was the second violin in this gallery then. I remember the sharers that week walking about the stage looking up at the roof, as if it might be taken off them. It was not. We played on the Friday as usual, and were glad to.
+
+  On the last afternoon of August the weather broke in the fourth act. The rain came down on the roof over our heads louder than the sackbut, and the house cheered it, and I stopped the consort and let the rain have the act-tune. The boy trimmed the candles by it. It was exactly the right length.
+
+  In September the house gave a tragedy of Master Wexley’s friend, with a storm in the third act, and wanted something for the thunder. I told them that the heavens had given us the rain on the last afternoon of August and that it had served very well, and that we had no better. The sharers said it could not be done twice. It was done twice, and the thunder-man was paid.
+
+  The Master of the Revels’ clerk came again at Michaelmas, and sat through all of an afternoon, and paid his sixpence at the door like any citizen. At the end he asked whether the act-tunes were written down anywhere. I said they were in this book, and he asked to see it, and read the first page standing. He said that it was the only part of the house he could not have licensed.
+
+  I hang the book on its nail by the door of the musicians’ room, where the earlier books of this consort hang, and write no more in it. The sharers gave the consort a dinner at the Cock in Fleet Street, and drank to the viols, which was kind, and to the recorders, which was kinder. I have set down the bill at the back.

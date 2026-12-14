@@ -1,0 +1,43 @@
+schema: 2
+id: a-census-of-unburned-london
+kind: book
+status: draft
+title: "A Census of the City of London, 1701"
+spine: "CENSUS OF THE CITY · 1701"
+author: "The Chamberlain’s Office of the City of London"
+date: { year: 1701, display: "London, 1701" }
+
+stratum: 2
+divergence: { year: 1666, point: "The fire that starts in a Pudding Lane bakery in September 1666 is put out in a night, and the old timber City stands." }
+class: 3
+division: 40
+mark: CEN
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [22, 17, 2.5]
+  mass_kg: 0.55
+  binding: "calf spine and corners over marbled boards, the paper sides worn through to the board at the edges; printed on laid paper with folding tables"
+  cover: "Marbled boards in swirls of red, ochre and blue, worn grey at the corners, with a calf spine. On the front board, stamped in tarnished gilt, the arms of the City of London: a shield with a cross and a small sword in its corner, and beneath it CENSUS · 1701. A folded table has worked loose and sticks out a little from the fore-edge like a tongue."
+  condition: worn
+  colour: "marbled red and ochre"
+
+length: fragment
+yield: { read: 2, shelve: 1 }
+teaches: [counting-house:survey-order]
+teaches_at: { "counting-house:survey-order": 3 }
+puzzles: [counting-house.earliest-survey]
+room: counting-house
+tells: [imprint-wrong]
+
+text: |
+  **To the Lord Mayor and Aldermen.** Here is the City counted, house by house, as never before. The Conqueror’s survey left the City out: his clerks kept leaves for it and never filled them. These are the first.
+
+  Within the walls, ninety-seven parishes, each with its own church, and most of those older than the Tudors. Houses of timber and plaster, twelve thousand; of brick, few, and those mostly since the Pudding Lane fire of ’66, which took four houses and a baker’s oven before the bucket-chains put it out by morning.
+
+  The streets are as narrow as ever, and the upper storeys lean together so far across them that in Thames Street a man may shake hands with his neighbour from bed. Old St Paul’s stands over all, without its spire these hundred and forty years, and still collecting for one. Shelve it by divergence year, earliest first.
+marginalia:
+  - hand: green
+    after_paragraph: 3
+    text: "Surveys and charters in the II bay go by divergence year, earliest on the left. Leave the first place empty. Nothing here is old enough for it."

@@ -1,0 +1,81 @@
+schema: 2
+id: the-dictionary-of-lord-novgorod-the-great-1
+kind: book
+status: draft
+review: [russian-reader]
+title: "The Dictionary of Lord Novgorod the Great: Its Ends, Streets, Officers, Trades and Customs, in the Order of the Letters, Part I"
+title_original: "Словарь Господина Великого Новгорода"
+spine: "NOVGOROD"
+author: "Fyodor Lukich Smolyaninov, clerk to the veche, of the Trade Side"
+date: { year: 1781, display: "Novgorod, the year 7290 from the Creation (1781)" }
+
+stratum: 2
+divergence: { year: 1478, point: "Moscow fails to take Novgorod, and Lord Novgorod the Great remains a free republic." }
+class: 0
+division: 50
+mark: SMO
+form: q
+
+language: russian
+physical:
+  dimensions_cm: [28, 22, 3.5]
+  mass_kg: 1.3
+  binding: "a quarto in birch-brown calf over boards, the front blind-stamped with a small veche bell, the title on the front in Cyrillic capitals in gilt; NOVGOROD in gilt on the spine, and the volume number (1.1 to 1.18) in arabic on a small plate at the head of the spine"
+  cover: "Smooth calf the warm grey-brown of birch bark’s outer skin, over stout boards. In the centre of the front a small bell is pressed into the leather without gilt, hanging in a little frame of two posts and a beam. Above it, in gilt Cyrillic capitals in three lines, СЛОВАРЬ ГОСПОДИНА ВЕЛИКОГО НОВГОРОДА, and below it, smaller, the numeral I. The corners are lightly rubbed; the book has been used at a desk, not carried."
+  condition: sound
+  colour: "birch brown"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+set: { id: the-dictionary-of-lord-novgorod-the-great, index: 1, of: 3 }
+room: catalogue-hall
+tells: [imprint-wrong]
+
+text: |
+  *The Dictionary of Lord Novgorod the Great, in the order of the letters, for its citizens and for those who visit it. Compiled by order of the veche by Fyodor Lukich Smolyaninov, clerk to the veche, of the Trade Side, in the year 7290 from the Creation, the three hundred and fourth since the siege.* Volume the first, from Archbishop’s Court to Izhora.
+
+  The dictionary is in three volumes, to be finished this year. It leaves out the churches, which have their own books; the city’s lands from Ladoga to the White Sea, which are too large for any book; and the quarrels of the last ten years, which have their own lawyers.
+
+  ---
+
+  **ARCHBISHOP’S COURT.** On the Sophia Side, within the Detinets. The greatest landlord in the city after the city itself. Its court hears what concerns its tenants, its clergy and its fishing-weirs, and its bailiffs are the politest men in Novgorod, having the most to collect.
+  **ARSHIN.** The city’s ell, for cloth. The veche’s iron arshin hangs at the Torg for anyone to measure against. The German Court measures by its own.
+
+  **ARTEL.** A company of working men who take a contract together and share the pay by the day worked: carpenters, boatmen, bark-strippers. Each elects an elder from among its older men, who carries the money bag, and the company carries the elder if he has been to the tavern. **AXE.** The carpenter’s tool, the carpenter’s coat of arms, and the carpenter’s argument. By the veche’s rule a man of the Carpenters’ End need not bring his into the hall, and he generally leaves it in the porch with a neighbour.
+
+  **BAKERS’ ROW.** On the Trade Side by the Torg, where the bread is baked in open-fronted ovens, so that a customer can see what he is buying and the baker can see who has not paid. **BATH-HOUSE.** Every householder has one in his yard, built of logs, and every guest is offered it before he is offered dinner. A man who has not bathed has not yet arrived, by the city’s saying. **BEESWAX.** Weighed on the veche’s scales, in sacks sealed by the Ends’ elders, and bought by the German Court by the hundredweight, for what purpose the Germans say is their own business.
+
+  **BELL, THE VECHE.** Hangs in its frame on Yaroslav’s Court, and is rung to call the citizens to the veche. It was asked for by the Grand Prince of Moscow in the year of his siege, as the price of peace. The city sent him, instead, a very handsome letter on birch bark, declining. He went home in the spring, and took the letter with him. See Siege, the Year of the.
+
+  **BIRCH BARK.** The citizens have written on it since before there were citizens: lists for market, reckonings, debts, a schoolboy’s letters scratched over and over. It is still the city’s paper for anything that need not last, and it lasts anyway. Every householder who digs a cellar brings up a handful of old bark, black with the ground, and can read most of it.
+
+  ---
+
+  By custom the bark a man digs up is read out on a Saturday at the Torg, for anyone curious: market lists, mostly, and schoolboys’ letters. A dun for a debt three hundred years old was read out last summer on the Carpenters’ End, and the whole End laughed for a week, nobody now living on either side of it.
+
+  **BOATS.** The city has more of them than carts. Dug-out, plank-built or flat, they carry grain up from the south, fish down from Ilmen and passengers anywhere, at a price fixed by the ferrymen of the Ends and argued over by everyone. **BOYARS.** The great families of the city, who hold land in the country and houses in the town and sit in the veche’s council. They are rich, they are few, and every citizen has an opinion of what they owe.
+
+  **BRIDGE, THE GREAT.** Over the Volkhov, from the Sophia Side to the Trade Side. The Ends used to fight on it with staves, the losers going into the river, until the veche forbade it in the year 7032. Now the Ends race boats under it on the first Sunday after the ice goes out, and the losers still go into the river, of their own accord.
+
+  **CARPENTERS’ END.** On the Trade Side, north of the Slavna. Its people build the city, and its streets are named for the trades that lived on them in the old days, and mostly still do. The End is known for its songs, its staves and its short temper, in about that order. **COOPERS.** Make the barrels in which the whole of Novgorod’s herring, honey and grain travels, and are answerable to the veche for every one of them that leaks.
+
+  **CREATION, YEARS FROM THE.** The city reckons from the Creation of the world, and its year begins on the first of September. The German Court reckons from the birth of Christ, and begins in January. Every contract made with a German carries both years, and the city’s lawyers live, very comfortably, in the four months between them.
+
+  **DEBT.** Settled in the city by the Ends’ elders, in the open, at the Torg, on a Saturday: the creditor states the sum, the debtor states his reasons, and the neighbours state what they think of both. A man who cannot pay works it off. A man who will not pay is not served at the bakers’ for a year. **DOCK, THE.** The long wharf on the Trade Side below the Great Bridge, where the barges lie in tiers and the boys fish from the sterns with string.
+
+  ---
+
+  **DETINETS.** The stone citadel on the Sophia Side, with the Archbishop’s Court and the cathedral of St Sophia inside it. Its one gilded dome is the first thing a boat sees coming down from Ilmen. Visitors from Moscow call it the Kremlin, and are directed to it anyway.
+
+  **ELDERS OF THE ENDS.** Each End has its elders, who sit in the veche’s council, keep the End’s seal and settle its small quarrels in the End’s own court. They are chosen by the whole End, in its own yard, by shouting: the loudest name takes the place, and the clerks write down the name and not the volume. **EXCHANGE, THE.** The room in the Torg where sums are settled between the merchants of the city and the Germans, beneath the iron arshin on the wall, in view of anyone who cares to watch.
+
+  **ENDS, THE FIVE.** The city’s quarters, each with its own elders, its own seal and its own opinion of the other four: the Slavna and the Carpenters’ on the Trade Side; the Nerev, the Lyudin and the Zagorodsky on the Sophia Side. Each holds that it was here first. The clerks of the veche do not take sides on this, in writing.
+  **FUR.** Squirrel by the thousand; marten, sable and fox by the forty, as skins were counted here before anything else was.
+
+  **FERRY.** Plies between the two sides below the Great Bridge, for horses, which will not use the bridge, and for men who prefer not to be seen on it. **FISH MARKET.** On the Trade Side by the Dock: pike and bream from Ilmen, salted sturgeon, lamprey in spring, and whatever the weather has left in the nets. It is open from before dawn until the last fish has been sold or has sold itself. **FLAX.** Grown on the lands round the city, spun in the villages and sold by the poud to the Germans, who weigh it twice.
+
+  **GERMAN COURT.** St Peter’s Court, on the Trade Side: its yard, its warehouses, its church, and its own statutes, older than anyone’s grandmother. The winter merchants stay till the ice goes out. Fewer come from Lübeck than of old, and more from Riga. The Court shuts its gate at dusk by its own rule, and the city has never asked it to change.
+
+  **GRIVNA.** The city’s old pound of silver, no longer a coin and kept for the reckoning of large sums, so that a debt of ten grivnas is a debt to be respected and not a thing anyone has seen. **GUILD.** The merchants’ company of the Trade Side, and the one body in the city that keeps better accounts than the veche. **HERRING.** Salted at the Dock, packed by the coopers and sent up the lake in autumn, in numbers the clerks have stopped writing down. **HONEY.** From the forests to the north, in the jar and in the comb. **ICE.** Closes the river from November to April, when sleighs cross the Volkhov at will, and the Great Bridge is for those who prefer to arrive dry.
+
+  **ILMEN.** The lake above the city, out of which the Volkhov runs: wide, shallow, quick to storm, and full of fish. **IZHORA.** The city’s lands on the Neva, where the Swedes have wanted a fortress for longer than Moscow wanted the bell. They have not got one.

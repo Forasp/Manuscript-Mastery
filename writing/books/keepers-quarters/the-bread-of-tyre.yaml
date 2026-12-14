@@ -1,0 +1,68 @@
+schema: 2
+id: the-bread-of-tyre
+kind: book
+status: draft
+title: "The Bread of My Mother’s Kitchen at Tyre, as Near as It Can Be Made Here"
+title_original: "Οἱ ἄρτοι τῆς μητρός"
+spine: "BREAD OF TYRE"
+author: "Theodosia of Tyre, the Third Keeper"
+date: { year: null, display: "the Margin, the Third Keeping" }
+
+stratum: 0
+class: 0
+division: 20
+mark: THE
+form: ""
+
+language: greek
+physical:
+  dimensions_cm: [22, 15, 1.5]
+  mass_kg: 0.12
+  binding: "seventeen quires of papyrus spotted with flour and oil, sewn into a wrapper of red-brown goatskin; the recipes in Greek capitals, larger and more careful than her usual hand, as if written for someone at her elbow; a strip of papyrus on the wrapper reads BREAD OF TYRE; each quire's numeral (I to XVII) written on its wrapper; the house's open hand in the lower margin of every leaf. The three quires are alike, the second the most spotted"
+  cover: "A wrapper of red-brown goatskin, darkened in patches where oily fingers have held it, folded round three quires of papyrus. A strip of papyrus pasted across the front reads BREAD OF TYRE in large, careful capitals. The leaves inside are freckled with pale flour spots and small translucent rings of oil, and one corner is scorched brown where it lay too near a brazier."
+  condition: worn
+  colour: "red-brown goatskin"
+
+length: excerpt
+yield: { read: 2, shelve: 1 }
+room: keepers-quarters
+tells: [imprint-checks]
+
+text: |
+  My mother’s bread, as she made it at Tyre, and as I make it here in my own room, on a brazier, with what the stores give. I have written it larger than my usual hand, as if she were at my elbow reading it, which she would have been, correcting. Every recipe ends with my objection, and every objection has her answer. I did not have to invent one of them.
+
+  The barley-cake. Barley meal, water, salt, and oil enough to make your thumb shine. My mother pressed each one flat with the heel of her hand and baked it in the warm ashes at the mouth of the oven. I have baked mine in the ashes of the brazier. Objection: it is not hers. Answer, in her voice: it is not supposed to be. Eat it.
+
+  The brazier, before the rest. It took tinder and a great deal of breath the first day, and smoked, and I said things to it my mother would not have allowed in her kitchen. It has lit without argument since. The stores give barley meal and wheat meal, oil, salt, sesame, dried figs, and a fish-sauce in a sealed jar. Everything keeps.
+
+  The thin barley, for the morning. Barley meal stirred into hot water with salt and a spoon of oil, and eaten from the pot while it is still too hot. My mother gave it to anyone who came to the door early, whatever they had come for. Objection: it is gruel. Answer: gruel is what a morning is made of. Sit down.
+
+  ---
+
+  The wheat loaf under the pot. Wheat meal, water, salt, and a piece of yesterday’s dough kept back in a cup, worked in, and a night to rise. Shape it round, set it on the hot tile, put the clay pot over it mouth down, and heap the coals round the pot. Objection: the crust is too thick. Answer: then you will chew, and talk less.
+
+  The flatbread on the stone. At home there was a flat stone in the yard that had been heated every morning since before my grandmother, black and smooth as a pan. The dough is the barley-cake’s, thinner, slapped on and lifted with the fingers. Here, a tile. Objection: a tile is not a stone. Answer: and you are not a girl in the yard, and you still eat.
+
+  The bread in a hurry. Wheat meal, water and salt, no dough kept back, mixed with the fingers and slapped onto the tile before the brazier has settled. It is ready before you have decided what to do with the rest of the day. Objection: it is flat and tastes of nothing but itself. Answer: so does the sea, and nobody asks it to rise.
+
+  Bread with sesame. The dough of the wheat loaf, rolled in sesame before it goes under the pot, so the seeds toast against the clay. My mother pressed them on with a wet palm. I press them on with a wet palm, and half of them stay on my palm, and I eat those. Objection: that is waste. Answer: that is what the palm is for.
+
+  The small loaves for pockets. The wheat dough, torn into pieces the size of a fist, rolled round, and baked two together under the pot. My mother baked them by the dozen for the boys on the quay, and I bake two at a time for myself, and eat one standing at the shelf. Objection: you have no boys. Answer: you have a pocket.
+
+  ---
+
+  Bread with fish-sauce, which is what the harbour ate. A flatbread hot off the stone, a spoon of the sauce rubbed over it with oil, and an onion if there is an onion. At Tyre it smelled of the quay, with the purple-works further off. Objection: the sauce here is too polite. Answer: then it is the only polite thing at a harbour. Fold it and eat it walking.
+
+  The flatbread with oil and salt, which is all the poor of the quay ever had, and which my mother said was the proper way to begin to understand bread. Take the flatbread hot off the stone, rub it with oil, shake salt over it, and tear it. Objection: it wants something. Answer: it wants hunger, which cannot be bought in a jar.
+
+  Bread with figs, for days that wanted something. Dried figs cut small and worked into the wheat dough with a little oil, and the coals drawn back from the pot a little, because figs burn. She made it when someone had been ill. Objection: mine always burns on the side towards the window. Answer: move the pot round. You never move the pot.
+
+  Figs with sesame, on the flatbread. Dried figs chopped very small with a little sesame and pressed to a paste with the back of the hand, then spread on the bread while it is hot, so the sesame softens. She gave it to the children when they had been good, and the grown when they had been tolerable. Objection: it is sweet and I am not a child. Answer: you have never been tolerable. Eat it.
+
+  The soaked bread, which my mother called second bread. Yesterday’s loaf soaked in water, put back on the stone with oil and a drop of the fish-sauce, and turned until it is hot and soft all through. She made it on the days when the first bread was not good. Objection: it is only wet bread. Answer: it is the whole of thrift, and thrift is the whole of a kitchen.
+
+  The barley rusk, for keeping. The barley-cake baked a second time, slowly, at the edge of the coals, until it rings when it is knocked on the tile. My mother’s went to sea in the bags of men who would not be home for a season. Objection: it will break your teeth. Answer: dip it in water, and be grateful to a rusk that outlasts the voyage.
+
+  The loaf that did not rise, which belongs in this book as much as any that did. The dough I kept back in the cup had gone off, because I forgot it for four days, and the loaf came out of the pot flat and grey and as hard as a tile. Objection: the stores say everything keeps. Answer: the stores keep what they give. The dough was mine, and so was the mistake.
+
+  I have made each of these more often than I will write down, and none of them is hers, and she would have eaten every one, and told me what was wrong with it, and taken another. That is the whole of the recipe. The rest of it the stores cannot give, and I have stopped asking them.

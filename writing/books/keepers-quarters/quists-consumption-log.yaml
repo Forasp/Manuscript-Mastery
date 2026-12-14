@@ -1,0 +1,63 @@
+schema: 2
+id: quists-consumption-log
+kind: book
+status: draft
+title: "Consumption, Logged: Oil, Bread, Water, Coffee Substitute and Sleep"
+spine: "CONSUMPTION"
+author: "Hannelore Quist, the Ninth Keeper"
+date: { year: null, display: "printed in the Margin, in the Ninth Keeping" }
+
+stratum: 0
+class: 0
+division: 20
+mark: QUI
+form: ""
+
+language: dutch
+physical:
+  dimensions_cm: [21, 14, 2.5]
+  mass_kg: 0.7
+  binding: "seventeen packets of thin grey glass leaves printed in tables, faintly luminous, each bound at the spine with a strip of grey grown leather and a steel clip; the columns ruled in light, the totals in a brighter print; every leaf etched with the house’s open hand; a brass plate on the first clip reads CONSUMPTION, and each packet’s numeral (I to XVII) is printed on its clip"
+  cover: "A packet of smoke-grey glass leaves, clipped at the spine in steel and bound with a strip of soft grey grown leather. Through the top leaf, a table glows a faint, cool blue: thin ruled columns of figures, and at the foot of each column a total in a brighter print. A small brass plate on the clip reads CONSUMPTION. Etched small and frosted in the lower corner, an open hand."
+  condition: sound
+  colour: "smoke grey"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: keepers-quarters
+tells: [imprint-checks, anachronistic-material]
+
+text: |
+  *Consumption, logged weekly, in litres, loaves and hours. An engineer who does not log consumption does not know her plant. The plant here is one lamp, one kitchen and one engineer, and I intend to know all three.*
+
+  Week 3. Lamp oil: 0.9 litres. High; the lamp gives more light than it should, which costs. Accepted. Bread: adequate. Coffee substitute, roasted barley: grade D. Drunk anyway. Sleep: 38 hours against 52 planned. Hours worked past the stated stop: 14. Recommendation: stop. Not approved.
+
+  Week 4. Lamp oil: 1.0 litres. Bread: one loaf, baked from the stores’ flour in week 2, eaten slowly and not yet stale. Logged for observation. Cheese: a wedge. Water: 16 litres, from the kitchen, cold, tasting of nothing, which is correct for water. Coffee substitute: roasted rye. Grade E.
+
+  Week 6. Coffee substitute: crusts of the week-2 loaf, roasted. Grade E minus, a grade I have had to add for it. Barley again: D. The grades now run from A to E minus. Nothing has yet reached A. Coffee would reach A. There is no coffee in this house. Noted without further comment.
+
+  Week 8. The loaf from week 2: finished, and never once stale. Observation closed: what comes out of these stores keeps. Lamp oil: 1.2 litres. Sleep: 40 hours against 52. Hours past the stop: 12. Coffee substitute: barley, roasted darker. D plus. The plus is generous.
+
+  Week 10. Lamp oil: 1.3 litres; the lamp rebuilt with a better reflector. More light, more oil. Accepted again: light is the one consumption I do not resent. Bread: two loaves, the second better. Water: 18 litres. Sleep: 36 against 52. Hours past the stop: 19. Recommendation: stop. Not approved.
+
+  Week 15. Coffee substitute: barley with a little burnt sugar. Grade C. Promoted. Celebrated with another, which was a D; the first had been a fluke. Method printed in full, so that the fluke can be repeated. It has not been, yet.
+
+  Week 20. A long week at the lens room benches. Sleep: 30 against 52. Hours past the stop: 22. Lamp oil: 1.4 litres. Bread: eaten standing. Cheese: forgotten, found on the bench, eaten. Recommendation: stop. Not approved. Recommendation: log it honestly. Approved.
+
+  Week 26. Half a year. Lamp oil: about thirty litres in all. Bread: adequate throughout. Coffee substitute: average grade D, trend upward. Sleep: below plan in every week logged. Hours past the stop: I have stopped adding them up. That is not the same as stopping.
+
+  Week 30. Lamp oil: 1.4 litres. Bread: adequate. Coffee substitute: barley with burnt sugar, grade C, and the third C in a row, so that the fluke is now a method. Sleep: 38 hours against 52 planned. Hours worked past the stated stop: 18. Recommendation: stop. Not approved.
+
+  Week 36. Water: 20 litres, of which four went to the floor of the lens room. Soap: one bar from the stores, used to a sliver and replaced by a bar identical to the first. Observation: not closed, because it is the same observation as the loaf. Bread: two loaves, both good. Sleep: 40 against 52.
+
+  Week 40. Honey, from the stores, a spoon on bread. Grade A, and the first A in this log. It is not a drink, which spoils the pattern I had drawn. Coffee substitute: C. Lamp oil: 1.3 litres. Sleep: 42 against 52. Hours past the stop: 15.
+
+  Week 44. Lamp oil: 1.5 litres; the evenings have lengthened. Water: 14 litres, less, because I drank less of it. Bread: one loaf a week, eaten by the brazier. Sleep: 44, the best on record. Hours past the stop: 9. Recommendation: stop. Approved, for four days, and then not.
+
+  Week 50. Cheese: a wedge, put in a coat pocket and forgotten for four days. Found, eaten, and not a day older than the day it went in. Added to the file on the loaf, which is now long. Coffee substitute: barley, C minus, a relapse. Lamp oil: 1.3 litres. Sleep: 38 against 52.
+
+  Week 52. A year. Lamp oil: over sixty litres in all. Bread: adequate throughout, and the best of it in the last quarter. Coffee substitute: average grade C minus, up from D. Sleep: below plan in every week but one. Hours past the stop: I have begun to add them again, and the total is not for printing.
+
+  Week 56. Early in the second year. The log continues in the same units, with the same conclusions. Lamp oil: 1.3 litres. Bread: adequate. Water: 16 litres. Sleep: 38 against 52. Hours past the stop: 16. Observation: the plant is stable, the engineer is not, and only one of them has been logged improving.
+
+  Week 64. Honey: grade A, again. Coffee substitute: barley, C. Lamp oil: 1.3 litres. Bread: the loaf rises more than it did in week 2, an effect I attribute to practice and not to the flour. Sleep: 40 against 52. Hours past the stop: 14. Recommendation: stop. Not approved. It has been on the list since week 3.

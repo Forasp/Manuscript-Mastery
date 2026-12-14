@@ -1,0 +1,80 @@
+schema: 2
+id: the-little-lexicon-of-galata
+kind: book
+status: draft
+review: [greek-reader, turkish-reader]
+title: "The Little Lexicon of Galata, for the Use of Merchants Who Trade with the City"
+title_original: "Il Piccolo Lessico di Galata, ad uso dei mercanti che trafficano con la Città"
+spine: "THE CITY"
+author: "Battista Oderico, notary of the Magnifica Comunità of Pera"
+date: { year: 1594, display: "Galata, 1594" }
+
+stratum: 2
+divergence: { year: 1453, point: "The last assault on Constantinople fails in May 1453; the siege is lifted, and the Empire of the Romans endures." }
+class: 0
+division: 50
+mark: ODE
+form: ""
+
+language: italian
+rewrite_of: the-great-lexicon-of-the-city
+physical:
+  dimensions_cm: [15, 10, 3.5]
+  mass_kg: 0.3
+  binding: "a small fat octavo in limp ochre vellum with a fore-edge flap and a leather thong, the leaves printed in a plain Roman type in one column, the arms of Galata’s tower stamped small in brown on the flap; THE CITY in brown ink on the spine with an edition star, and the part number in arabic on a small plate at the head of the spine"
+  cover: "A squat little book in limp vellum the colour of ochre clay, soft and wrinkled, with a long flap folding over the fore-edge and a brown leather thong tied round it. Stamped small in brown on the flap is the round tower of Galata with a pennant flying from its cap. No gilt anywhere. THE CITY in brown ink down the spine in a merchant’s hand, a small inked star beside it, and a plate at the head for the part number."
+  condition: worn
+  colour: "ochre"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: catalogue-hall
+tells: [imprint-wrong]
+
+text: |
+  *The Little Lexicon of Galata, for the use of merchants who trade with the City across the Horn: what they will be told there, and what is so. Set down by Battista Oderico, notary of the Magnifica Comunità of Pera, in the year 1594, the sixth volume of the City’s Great Lexicon having lately come over the water, at a price.*
+
+  **ASPER.** The Sultan’s silver, taken in the City without complaint and given back in change in great quantity. **HYPERPYRON.** The Emperor’s gold, which the Great Lexicon calls the soundest money in the world. Bite it.
+
+  **BANK OF SAINT GEORGE, THE.** Which lends to the Republic of Genoa, and to her colonies, and to everyone else at a higher rate. The Great Lexicon does not mention it, the Empire having borrowed from it. **BOATMEN.** Cross the Horn at a copper the head by day and four by night, and will not cross at all in a north wind, which is the day the City most needs a ferry. They are of no side, and speak all the languages of both banks, loudly, to prevent being understood.
+
+  **CHAIN, THE GREAT.** The Great Lexicon says the Sultan could not break it. He did not try. He went round it, as anyone would who could count. Six links hang in the Hippodrome. Galata sold the City the iron for four of them, and is still owed for two.
+
+  **COMUNITÀ, THE MAGNIFICA.** The government of Pera, sitting in the palace by the Tower: the podestà, whom Genoa sends and Pera feeds, and a council of twelve, whom Pera chooses and Genoa tolerates. A podestà serves two years, in a palace he does not own, over a people he does not command, and goes home rich or ruined and in either case grateful. The council meets on Tuesdays, and decides each week whether it has met.
+
+  ---
+
+  **CUSTOMS.** Paid on the City side at a tenth, and at Galata at a great deal less, which is why there is a Galata. The City’s officers will tell you the difference is a scandal. Agree, and land your bales on our side.
+
+  **DEBTS, THE CITY’S.** Entered in the book the podestà showed the chamberlain in 1561, which lies in the notaries’ chest under the Tower: for iron, for oil, for the hire of ships and the freight of grain, and for a bell for the church of the Holy Apostles, which the City says it paid for and the book says it did not. The sum has not changed in thirty years, no part of it ever having been accepted. It is carried forward every spring, in a good hand, with interest.
+
+  **GALATA.** The Great Lexicon says its people are not much liked in the City, and are not asked to leave. We were asked, in 1561, by a chamberlain with a letter and a guard of forty. The podestà gave him dinner and showed him the book of what the City owed us. He went back over the Horn with the book and without the guard, who had stayed for the wine.
+
+  **GENOESE, THE CITY’S OPINION OF THE.** That we sell to both sides. **CITY, THE GENOESE OPINION OF THE.** That it buys from both sides, and prints the half it likes.
+
+  ---
+
+  **GIUSTINIANI, GIOVANNI,** of Genoa and Chios. The Great Lexicon has him struck in the arm at Saint Romanos, refusing to be carried from the wall, and leaves him there, standing. He was carried from it when the siege was raised, to a ship of ours, and died of the wound at Chios before June was out. The City does not print it, since a man who would not leave the wall ought to have lived.
+
+  **GRAIN.** The City eats grain from the Black Sea, carried in Galata’s ships and measured on Galata’s quays, and so the City, though it will not say so, eats at Galata’s price. In the dear year of 1587 the wharf was shut for nine days over a quarrel about a barrel, and the City discovered that it could do without everything but bread. It paid on the tenth day. The Great Lexicon calls that year one of divine trial.
+
+  **GUNNER, THE HUNGARIAN.** A founder of great guns who offered himself to the Emperor, who could not pay him, and then to the Sultan, who could. Galata could also. What passed between the gunner and a merchant of Pera that April is in a notary’s book in this street. The great gun before Saint Romanos fired high all May, and cracked. The City calls it the hand of God. We call it eight hundred ducats.
+
+  **INNS.** There are thirteen in the Quarter, and nine have a Genoese landlord, a Greek cook and a Turkish customer, and serve what the three of them can agree on, which is fish. Lodge at the one by the water-gate, which has a door that locks. **INTERPRETERS.** To be had at the Tower steps, by the day, and not to be trusted at the first sitting nor mistrusted at the second. Choose one who speaks the language you are least likely to catch him in, and pay him for the other.
+
+  **KERKOPORTA.** The Great Lexicon says it was barred again by a Genoese captain and three of his men a quarter of an hour before the enemy came, and does not say which captain, he being ours. He came off the *Santa Caterina* of Pera, and barred it with his ship’s spare bolt, which has never been paid for either.
+
+  **LANGUAGES.** Genoese at home, Greek in the market, Turkish at the customs-house and Latin in the notary’s chest, which is where the lies are kept in order. A child of the Quarter speaks all four before he can count, and counts in whichever is cheapest. **LAWS.** The Quarter lives under the statutes of Genoa, the podestà’s court and, in the last resort, the council; the City’s law is for the City. A case that concerns both goes to whichever court the plaintiff is richer in.
+
+  ---
+
+  **LEXICON, THE GREAT.** Six volumes, from the Imperial Press in the Chalkoprateia, whose mark is three links of the Chain: see CHAIN, for whose iron. The sixth volume came over in March at four hyperpyra, which is dear for a book that is wrong about us in all six. Buy it, to show you have it, and use this one.
+
+  **NOTARIES.** Four in the Quarter, of whom the author is the second oldest and the third most honest, which in this trade is a high place. They write the sale of every ship, the will of every merchant and the minute of every council, and are paid to remember it exactly. They are the only men in Pera who read the Great Lexicon to the end, and for the same reason: somebody has to. **OIL.** Pressed on the islands, shipped by Galata, and sold once by a podestà to the Emperor in the morning and to the Sultan in the afternoon. It was the same oil.
+
+  **SHIPS, THE HAULING OF THE.** The Sultan’s ships went overland behind Galata on greased rollers, and the Great Lexicon asks how Galata did not see them. Galata saw them. Galata sold the grease. And the ships that kept the Horn afterwards, behind the Chain, were fitted out with Galata’s money, which the City has printed ever since as the Emperor’s fleet.
+
+  **TOWER, THE.** The great round tower at the top of the Quarter, built by our fathers and kept by the Comunità, from which a man can see both banks, the whole of the Horn, and what the City has been keeping behind its walls. The watch on it is paid by us and reports to nobody. **VENICE.** Our rival and our customer, with its own quarter in the City and its own opinion of ours. Venetians are met in the City with a bow and in the Quarter with a bill.
+
+  **WALLS, THE DAY OF THE.** On the twenty-ninth of May the City walks its land walls and names at each tower the men who held it. At Galata we walk down to the waterside and name what each tower cost. It is a shorter walk and a longer reckoning, and it ends at a tavern. Both are true. Only one of them is printed in the City.

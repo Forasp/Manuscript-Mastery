@@ -1,0 +1,48 @@
+schema: 2
+id: the-lay-of-the-drowned-bell
+kind: book
+status: checked
+title: "The Lay of the Drowned Bell"
+author: "Anonymous"
+date: { year: null, display: "the drowned coast, after the night of the forty steps" }
+
+stratum: 1
+class: 8
+division: 10
+mark: LAY
+form: ""
+
+language: drowned-tongue
+physical:
+  dimensions_cm: [24, 16, 2.4]
+  mass_kg: 0.55
+  binding: "boards covered in sea-green shagreen, a verdigrised bronze boss in the shape of a bell; gilt wave-borders that move like light through water"
+  cover: "Rough sea-green sharkskin over boards, with a round bronze boss at the centre cast as a hanging bell and crusted pale green with verdigris. Narrow gilt borders of curling waves run round the edges and seem to ripple when a candle passes. A pale salt tide-line crosses the lower third of the cover."
+  condition: worn
+  colour: "sea green"
+
+length: fragment
+yield: { read: 2, shelve: 1 }
+teaches: [music-room:drowned-peal]
+teaches_at: { "music-room:drowned-peal": 2 }
+puzzles: [reading-room.gallery-reach]
+room: reading-room
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  Hear now of Lirr, that was the queen of harbours.
+  Forty steps she had to the sea; the sea climbed all of them.
+  In one night it had her towers.
+  Her people went up into the hills.
+  The ringers did not go. Seven they were, and they stayed.
+  They said: a bell is not left untended.
+  They said: the sea may have the city; it shall not have the hour.
+  They bound themselves to the ropes with ringers’ knots.
+
+  Green water stands in the belfry; fish go through it.
+  Ask not whether the ringers breathe. They ring.
+  They ring the great bell, Grandmother, and her three daughters.
+  Grandmother first, for the drowned; then Ebb; then Morrow;
+  then Small, the youngest; and Grandmother last, for the living.
+  Fishermen hear it at slack water, under the keel.
+  They ship oars. They bare their heads. They do not tell their wives.

@@ -1,0 +1,74 @@
+schema: 2
+id: the-west-riding-dictionary-self-kept
+kind: book
+status: draft
+title: "The West Riding Dictionary of Common Speech, Self-Kept Edition"
+spine: "WEST RIDING DICTIONARY"
+author: "the West Riding Library Union, Dictionary Desk"
+date: { year: 2150, display: "Leeds, 2150" }
+
+stratum: 3
+divergence: { year: 2061, point: "Indexes learn to keep themselves: from 2061 every index sold must update itself as its collection grows." }
+class: 4
+division: 20
+mark: WES
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [15, 11, 4.5]
+  mass_kg: 0.4
+  binding: "each volume a fat little book in boards of grey pressed fibre, smooth and slightly springy, the edges of the leaves faintly warm to the touch; a small brass listening-eye, like a ship’s porthole the size of a fingernail, set flush in the front board; WEST RIDING DICTIONARY on the spine, and the part number in arabic on a plate at the head"
+  cover: "A squat, thick little book in boards of pale grey pressed fibre, like very fine felt that has been ironed hard. Set into the front board, low and to the left, a brass listening-eye the size of a fingernail, its tiny lens dark and bright at once. The title is printed small in dark grey near the top. The fore-edge is warm, as if the book had been in a pocket, and a few struck-through words are printed small along the lower edge of the front board, as if the dictionary had begun its own cover and thought better of it."
+  condition: sound
+  colour: "pale grey"
+
+length: excerpt
+effects: []
+yield: { read: 2, shelve: 1 }
+room: scriptorium
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  *Self-Kept Edition.* This dictionary keeps itself, as the law requires of every index. A word is entered when it has been heard often enough in the Riding, each sense is dated to the day it was first counted, and a word that falls out of use is struck through and left legible. The Dictionary Desk, Leeds, adds notes. The dictionary does not read them.
+
+  **Mardy**, *adj.* Sulky. In use. **Ginnel**, *n.* A narrow passage between houses. In use; rising since the new terraces. **Snicket**, *n.* The same, said further north. *Desk note:* the dictionary has twice tried to merge these. The Desk has twice refused. A ginnel is not a snicket, whatever the frequency tables say.
+
+  **Nesh**, *adj.* Feeling the cold more than is reasonable. In use. **Laik**, *v.* To play; to idle when there is work. In use, falling. *Desk note:* falling only because the children who say it say it in Roundhay Park, out of the dictionary’s hearing. Somebody should take it for a walk.
+
+  ---
+
+  **Happen**, *adv.* Perhaps. In use. **While**, *prep.* Until: *wait while six.* In use. *Desk note:* in its first year the dictionary marked this sense an error nine times, and then entered it, and has never mentioned it since. The Desk counts this as the dictionary’s finest hour, and its own.
+
+  **Mash**, *v.* To brew tea. In use. **Brew**, *n.* Tea. In use, rising. **Spice**, *n.* Sweets. In use, falling since 3 March 2149, the day the sweet-shop at Kirkstall shut. *Desk note:* the dictionary knows the day the shop shut. It does not know that the shop was called Spice, and that this may be why.
+
+  ~~**Mither**~~, *v.* To pester. Struck 14 August 2148, last heard at Pudsey. *Desk note:* the Desk heard it at Pudsey on 15 August, from the same woman, about the same grandson, and has filed an objection. The dictionary has entered the objection under *mither*, which the Desk supposes is a kind of apology.
+
+  **Bairn**, *n.* A child. In use, rising since the nursery desks of the Union branch libraries began to be counted in 2144. **Lass**, *n.* A girl; also, said by grandmothers, anyone under seventy. In use. *Desk note:* the dictionary enters *bairn* as a regional word. The Desk has pointed out that it is the word for a child in every house the Desk has ever sat in, and the dictionary has agreed to think about it.
+
+  **Snap**, *n.* Food carried to work or school in a tin. In use. **Snap-tin**, *n.* The tin itself. In use, falling since the last mill canteen at Armley closed in 2118. *Desk note:* the dictionary has entered the tin as obsolete. The Desk brought one to the Thursday sitting with a sandwich in it, and the dictionary has entered that as a counterexample.
+
+  **Nowt**, *pron.* Nothing. **Owt**, *pron.* Anything. **Summat**, *pron.* Something. In use, all three, and stable. *Desk note:* the dictionary has also counted *nowt* in the sense *nothing to worry about*, as in *it’s nowt*, said of a broken wrist. The Desk has a view on this, and the dictionary has not asked for it.
+
+  ---
+
+  **Pale**, *v.* Of a self-kept entry: to fade before it is struck. In use, rising; first counted 2 May 2141, at the Union Catalogue’s desk. **Kept**, *adj.* Of a book: updating itself. In use. *Desk note:* our grandmothers said a book was kept when someone looked after it. The dictionary has entered that sense as obsolete. It is not obsolete. We keep this one.
+
+  **Fettle**, *n.* Condition, state: *in fine fettle*. In use. **Gradely**, *adj.* Good, proper, as it should be. In use, falling. *Desk note:* the dictionary says *gradely* is falling and *fettle* is not, and cannot say why. The Desk can. One is said by grandmothers and the other by their grandsons, and a grandson will say *fettle* of a van.
+
+  **Barm**, *n.* A bread roll; also yeast. In use. **Bap**, *n.* The same, said nearer Lancashire. *Desk note:* the dictionary has drawn the boundary between the two on a map of the Riding, in a thin line along the Calder. The Desk has rubbed it out. A barm eaten at Todmorden is a bap by the time it reaches Hebden Bridge, and the dictionary has not yet worked out where it changes hands.
+
+  ~~**Mawkin**~~, *n.* A scarecrow. Struck 9 November 2147, last heard at Otley market. *Desk note:* the dictionary has struck the word, but a scarecrow still stands at the Otley allotments, and the Desk has asked the dictionary to go and look at it. The dictionary has replied that a scarecrow is not a word. The Desk has filed this too.
+
+  The Desk sits on Thursdays, four editors and a kettle, and argues with the dictionary in footnotes. It loses about two arguments in three. The dictionary wins on frequency, on dates and on spelling. The Desk wins on ginnels, on grandmothers, and on what a word means when it is said with the eyebrows.
+
+  **Beck**, *n.* A stream. In use. **Wick**, *adj.* Lively, teeming: *the beck’s wick wi’ trout*. In use, rare. *Desk note:* the dictionary has found *wick* eleven times in the whole of 2149, and nine of them were the Desk. The other two were a farmer at Ilkley, who has been entered as a source, and a child at Otley, who has been asked to say it again.
+
+  The dictionary hears the Riding through the listening strips in thirty-one branch libraries and at Kirkgate Market, and nowhere else. It has therefore never heard anyone speak at home, which the Desk holds to be the whole of its difficulty. Words said at tables, in kitchens and over walls are brought to it on Thursdays by the editors, and entered under the Desk’s signature. The dictionary counts these entries as hearsay. The Desk counts them as the Riding.
+
+  **Ey up**, *interj.* A greeting. In use, heard this edition more often than any word in the Riding but *the*, *and* and *tea*. *Desk note:* it is also how the Riding says *look out*, and *well, now*, and *there you are at last*. The dictionary has not got that far. It is still listening.
+variants:
+  - paragraph: 2
+    text: "**Mardy**, *adj.* Sulky. Rising. **Ginnel**, *n.* A narrow passage between houses. In use; rising since the new terraces. **Snicket**, *n.* The same, said further north. *Desk note:* the dictionary has twice tried to merge these. The Desk has twice refused. A ginnel is not a snicket, whatever the frequency tables say."
+  - paragraph: 5
+    text: "**Mash**, *v.* To brew tea. In use, falling. **Brew**, *n.* Tea. In use, rising. **Spice**, *n.* Sweets. In use, falling since 3 March 2149, the day the sweet-shop at Kirkstall shut. *Desk note:* the dictionary knows the day the shop shut. It does not know that the shop was called Spice, and that this may be why."

@@ -1,0 +1,60 @@
+schema: 2
+id: the-counting-of-small-numbers
+kind: book
+status: draft
+title: "The Counting of Small Numbers"
+spine: "SMALL NUMBERS · CROFT"
+author: "Hannah Croft, Schoolmistress"
+date: { year: 1851, display: "Leeds, 1851" }
+
+stratum: 0
+class: 5
+division: 10
+mark: CRO
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [17, 11, 0.8]
+  mass_kg: 0.12
+  binding: "a stitched infant-school primer of twenty-four leaves in a limp buff card wrapper, the corners rounded off by handling"
+  cover: "A small primer in buff card, printed in black inside a border made of tiny numerals, 1 to 9 and round again. A woodcut in the middle: a child at a slate, counting on spread fingers, with a cat watching from a stool. THE COUNTING OF SMALL NUMBERS · H. CROFT · LEEDS. The card is soft and furred at the edges from small hands, and one lower corner is browned by heat, as if the book had lain too near a stove."
+  condition: worn
+  colour: "buff"
+
+length: excerpt
+yield: { read: 1, shelve: 1 }
+room: orrery
+tells: [imprint-checks]
+
+text: |
+  # The Counting of Small Numbers
+  ## for Infant Scholars, with Hints to the Teacher
+
+  **Lesson I. One.** Hold up one finger. That is one. One loaf, one cat on the step. You are one, and you count.
+
+  **Lesson II. Two.** You, and the child beside you. Two hands, two boots. If you have one boot today, say so. There is a box of boots by the door, and nobody need know.
+
+  **Lesson III. Three.** Three is the first number that can be shared out unfairly, so look at it carefully. Three buns for three children is one each. Three buns for two children is a quarrel, until the teacher breaks the third bun in half and nobody minds.
+
+  **Lesson IV. Taking Away.** Five apples. One is eaten. How many are left? Four, and a child who is not hungry. Taking away is not always sad.
+
+  **Lesson V. Five.** Hold up your hand. Five fingers, and each a different size, and every one of them wanted to hold a slate. You may touch each finger with your thumb as you count, and nobody will say you are being babyish, for the clerks in the mill-office do the same.
+
+  **Lesson VI. Making the Figures.** Make your four open at the top, like a stool turned over, so that it is never taken for a nine.
+
+  **Lesson VII. Seven.** There are seven days in the week, and you may sing them. Sunday is the one with no school. Seven is an awkward number that will not divide, which is why the week feels long when it is wet, but take away Sunday and it is six, and six is easy.
+
+  **Lesson VIII. Eight.** Eight is two fours, and four is two twos, so eight is a number that two children can carry between them, if it is a basket. Give each child a turn at the handle. Anyone who cannot carry his side is to say so, and the other will carry more, and nobody is to keep the account.
+
+  **Lesson IX. Nine.** Nine is the last of the single figures, and the child who has reached it has done more than he knows. We count to nine on the slate, and then we look at the nine itself, which is a loop and a tail, like a little man with a bag. If it will not stay the right way up, turn the slate, and do not scold the nine.
+
+  **Lesson X. Ten.** Here we begin again, with a one and a nought, and it is the first time the figures have asked us to carry something along. A one with a nought beside it is not one at all, but ten, as a small boy in his father’s cap is not himself. Count ten pebbles into the box, and take them out again, and see that none is lost. If one is missing, we look for it together, and it is usually in somebody’s pocket, where it has been keeping company.
+
+  *To the Teacher.* No child is slow at numbers who has once been counted in. Call the register every morning, and look up at each name.
+
+  *To the Teacher, on Mistakes.* A wrong figure is an honest thing, and has cost the child more than it has cost you. Rub it out gently with the heel of the hand, and ask, not what is the right figure, but what the child saw. Never mark a slate before its owner has had her say. A slate is wiped at the end of the day, and so is the day’s shame, if you do not keep it.
+marginalia:
+  - hand: flett
+    after_paragraph: 7
+    text: "You make your fours open, the way this book teaches. Mine have been shut since the school in Stromness. They are coming open, a little, from reading yours."

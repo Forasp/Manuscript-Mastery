@@ -1,0 +1,81 @@
+schema: 2
+id: the-walk-book-of-the-board-of-public-walks-2
+kind: book
+status: draft
+title: "The Walk-Book of the Board of Public Walks, Part II: 1809–1810"
+title_original: "Le Livre des promenades du Conseil des Promenades publiques, 1809–1810"
+spine: "PROMENADES"
+author: "Firmin Desroches, clerk to the Board of Public Walks"
+date: { year: 1810, display: "Paris, 1809–1810" }
+
+stratum: 4
+class: 9
+division: 50
+mark: DES
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [31, 20, 1.6]
+  mass_kg: 0.5
+  binding: "a clerk's book in the regulation dark blue cloth over boards, its leaves ruled for the week in columns of streets and hours, a brass compass-rose let into the front board with its south point picked out; PROMENADES in gilt on the spine; the spine faintly magnetic, filings clinging along it in a fine fern; the volume number (2.1 to 2.16) in arabic on a small plate at the head of the spine"
+  cover: "The second of two tall clerk's books in dark blue cloth, a little softer than the first, a faint ink-ring on the front board where a well stood too close. The brass compass-rose let into the board has its south point picked out bright. PROMENADES in small gilt capitals on the spine, with a fine fern of filings. Inside, the ruled columns: street, day, hour, way."
+  condition: sound
+  colour: "dark blue"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: possesses
+    trigger: carry
+    ends: counter:quell
+    note: "It would like you to walk somewhere at ten, westward, and come home by your set way. Quelled, it is a clerk's book."
+yield: { read: 2, shelve: 1 }
+set: { id: the-walk-book-of-the-board-of-public-walks, index: 2, of: 2 }
+room: lodestone-stack
+tells: [possesses]
+
+text: |
+  **WALK-BOOK.** *F. Desroches, clerk, Board of Public Walks, 1809–1810.*
+
+  *The week’s walks, street by street.*
+
+  *2 October 1809.* Winter plan, as last year. Saint-Honoré: Tuesday at ten, westward. Saint-Germain: Thursday at ten, eastward.
+
+  *23 October.* Rue Montmartre: walk Wednesday at nine, southward, to the market and home.
+
+  *30 October.* Saint-Jacques: walk Wednesday at nine, up the hill, as in the first year's book. The faubourg Saint-Germain keeps its Thursday. Copy the plan fair, three times, for the Board, the printer and the file. Home at six by my set way.
+
+  *20 November.* Fog. The Board directs: Saint-Germain does not walk Thursday. Stay in and keep warm.
+
+  *27 November.* Saint-Honoré: walk Tuesday at ten, westward, as before. The Board directs that the Pont Royal be kept clear at ten, and that the two streets not walk it together. Nobody objected. I stood at the Tuileries end of the bridge from a quarter to ten until a quarter past, and saw it kept. Copied fair for the Board.
+
+  *4 December.* Saint-Germain: walk Thursday at ten, eastward, as before.
+
+  *11 December.* The rue Saint-Denis: walk Tuesday at ten, northward, to the gate and home. Take the left side going and the right side coming, so that the street meets itself without touching. Wear what is warm, and keep to your own step. The Board thanks the street. Copied fair, three times, and the third was the best.
+
+  *18 December.* Rue Saint-Martin: walk Friday at ten, northward.
+
+  *1 January 1810.* No alterations. The plan for the year is the plan of the last: copy it fair, and copy it in the same hand. The Board wishes the clerks a good year, and thanks them. I wished the junior clerk a good year, in the order of our desks, and he wished me one. Home at six by my set way.
+
+  *8 January 1810.* My own way home: the rue des Lombards, the quai de Gesvres.
+
+  *22 January.* Rue du Bac: walk Friday at nine, northward, to the river, as last year. Rue Saint-Martin: Friday at ten, northward, and the two do not meet. Mark both in the fair copy in the same hand, and rule a line beneath them. The Board thanks the clerks for their care. Home at six by my set way.
+
+  *12 February.* Rue des Lombards: walk Tuesday at nine. So my way walks too.
+
+  *5 March.* Saint-Marcel: walk Monday at ten, westward, as before. The Board adds that the walkers go in twos where they can, and keep step. I walked with the junior clerk as far as the rue des Lombards, and we kept step the whole way.
+
+  *26 March.* The summer plan is to be copied fair this week, for the first Monday of April. All streets at nine, not ten. No street is to be left at ten by mistake. I have gone through each line twice.
+
+  *2 April.* Summer plan, as last year: all streets at nine.
+
+  *7 May.* Rue Montmartre: walk Wednesday at nine, southward, to the market and home. Buy only what the house needs, and carry it home by the way you came. The Board thanks the market, and the market, I am told, thanked the street. Copied fair for the Board. Home at six by my set way.
+
+  *4 June.* No alterations. Copied fair for the Board.
+
+  *2 July.* No alterations. Saint-Germain: Thursday at nine, eastward. Saint-Honoré: Tuesday at nine, westward. The two keep to their own sides of the Pont Royal, and have not met on it this summer. Copied fair for the Board. My way home is the rue des Lombards and the quai de Gesvres, and a good one.
+
+  *6 August.* La Harpe: walk Tuesday at nine, down to the Petit-Pont and across. Keep to your side on the bridge. Home at six by my set way. The street, the quai and the bridge are all as they were set.
+
+  *24 September.* No alterations. Home at six by my set way. I should not like another.

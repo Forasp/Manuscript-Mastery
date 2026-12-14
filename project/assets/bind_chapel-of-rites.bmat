@@ -1,0 +1,31 @@
+{
+ "bmat": 1,
+ "base_color": [
+  1,
+  1,
+  1
+ ],
+ "base_maps": [
+  "bind_chapel-of-rites_00.jpg",
+  "bind_chapel-of-rites_01.jpg",
+  "bind_chapel-of-rites_02.jpg",
+  "bind_chapel-of-rites_03.jpg",
+  "bind_chapel-of-rites_04.jpg",
+  "bind_chapel-of-rites_05.jpg",
+  "bind_chapel-of-rites_06.jpg"
+ ],
+ "atlas": [
+  4,
+  2
+ ],
+ "atlas_pad": 4,
+ "regions": [
+  "bind_bands",
+  "bind_numerals"
+ ],
+ "wrap": "clamp",
+ "metallic": 0.0,
+ "roughness": 0.809,
+ "sheen": 0.57,
+ "sheen_tint": 0.616
+}

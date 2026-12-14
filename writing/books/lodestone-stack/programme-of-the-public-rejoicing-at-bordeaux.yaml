@@ -1,0 +1,75 @@
+schema: 2
+id: programme-of-the-public-rejoicing-at-bordeaux
+kind: book
+status: draft
+title: "Programme of the Public Rejoicing at Bordeaux, for the Twentieth Year of the Findings"
+title_original: "Programme de la réjouissance publique à Bordeaux, pour la vingtième année des Constatations"
+spine: "BORDEAUX"
+author: "The Jurats of Bordeaux, by direction of the Board"
+date: { year: 1804, display: "Bordeaux, August 1804" }
+
+stratum: 4
+class: 3
+division: 60
+mark: REJ
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [23, 15, 0.3]
+  mass_kg: 0.04
+  binding: "a festival programme of a few leaves on good paper, sewn into a dark blue paper wrapper printed with a border of vine-leaves, a brass compass-rose eyeleted to the front with its west-north-west point picked out; BORDEAUX on the wrapper's fold; the fold faintly magnetic; the part number in arabic on a small paper plate at the head of the fold"
+  cover: "A festival programme in a dark blue paper wrapper with a printed border of vine-leaves, a ring from a wet glass faint on the back. A brass compass-rose is eyeleted to the front, its west-north-west point bright. BORDEAUX is printed along the fold, and iron filings have run up the fold in a fine fern."
+  condition: worn
+  colour: "dark blue"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: possesses
+    trigger: carry
+    ends: counter:quell
+    note: "It would like you to be glad now, and stop at nine. Quelled, it is a programme."
+yield: { read: 2, shelve: 1 }
+room: lodestone-stack
+found_in: hearth-hall
+tells: [possesses]
+
+text: |
+  **PROGRAMME OF THE PUBLIC REJOICING** on the quays of Bordeaux, for the twentieth year of the Findings. *The Jurats, by direction of the Board. The 26th of August 1804.*
+
+  *Before noon.* Hang a flag from each window on the quay, one to a window, and sweep your step. Put on your second-best coat, and wash the children’s hands. Do not begin to rejoice early; the Jurats will say when. Stand in your doorway at a quarter to twelve, and wait.
+
+  At noon, begin to rejoice. Rejoice warmly but not loudly.
+
+  The Jurats walk from the Hôtel de Ville to the quay in their robes, two by two. Stand on the left of the way and let them pass, and bow once, to the first. The band plays one march, which is printed overleaf, and no other. When the last Jurat has gone by, you may speak to your neighbour.
+
+  Children may run as far as the fountain and back.
+
+  Children who have run to the fountain return by the same way, and take the hand of a grown person. A Jurat’s clerk gives each one a sweet biscuit, and each says thank you. One biscuit is enough. The rest are for the afternoon.
+
+  The trades go by along the quay: the coopers first, then the vintners, then the bakers. Clap twice for each.
+
+  The coopers carry a cask each on a hand-barrow, with the hoops freshly blacked. The vintners carry the small hard clusters of this year’s vine in baskets of last year’s leaves, and the bakers a long loaf each, on a board. Each trade halts before the Jurats and lowers what it carries, and then lifts it again. Do not call out to a cousin in the ranks, however pleased you are to see him.
+
+  At two, one glass of last year’s wine. One.
+
+  Sit at the long tables set along the quay under the plane trees, in the places named on your card. Eat the bread and the cold fowl laid before you, and pass the salt to the left. Do not change places. Talk of the day, and of the wine, and of nothing else.
+
+  *To travellers lodging in the city.* You are asked to join the rejoicing, and will be made welcome at the long tables. Stand with the citizens, clap twice for each trade, and say “ah” with them at the fireworks. Do not ask what is being kept; it is the twentieth year, and that is enough. The Jurats thank you for coming.
+
+  From three to five, dance in the Place Royale. Change partners when the band changes.
+
+  The band plays six dances: a minuet, three contredanses, a gavotte, and a waltz to finish. The old may sit on the benches, and tap a foot. Do not leave the square between dances. If you have no partner, one will be found.
+
+  From five to seven, take your ease. Sit on the steps of the quay, or in your own doorway, and eat a little. Wash your face, and put on a clean collar for the evening. Do not speak of the dancing to come; it will come.
+
+  At dusk, fireworks over the river. Look up. Say “ah” once.
+
+  The fireworks are let off from the far bank, by the gunners of the garrison. There are three sets, of a quarter of an hour each. Keep to the quay, and well back from the water’s edge, and hold the children by the hand. When the last rocket has fallen, wave your handkerchief, and no more than once.
+
+  *For those who cannot come to the quay.* The sick, the aged and the very small may rejoice at their windows. Open the shutters, and sit where the band may be heard. A Jurat’s clerk will call at four with a biscuit and a word, and will be thanked. Rejoice as warmly as the quay does, and no louder.
+
+  At nine, stop rejoicing. Go home. Sleep.
+
+  *Everyone has had a happy day. The Jurats thank you.*

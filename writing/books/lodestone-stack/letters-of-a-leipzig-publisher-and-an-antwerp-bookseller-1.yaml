@@ -1,0 +1,82 @@
+schema: 2
+id: letters-of-a-leipzig-publisher-and-an-antwerp-bookseller-1
+kind: book
+status: draft
+title: "Letters of a Leipzig Publisher and an Antwerp Bookseller, Part I: 1791–1799"
+title_original: "Lettres d’un éditeur de Leipzig et d’un libraire d’Anvers"
+spine: "HEMPEL"
+author: "Gottlob Hempel, publisher, of Leipzig, and Lieven Moerman, bookseller, of Antwerp"
+date: { year: 1799, display: "Leipzig and Antwerp, 1791–1799" }
+
+stratum: 4
+class: 9
+division: 47
+mark: HEM
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [23, 15, 2]
+  mass_kg: 0.3
+  binding: "the first of two runs of trade letters, both sides kept, folded in their creases and bound up later in the regulation dark blue cloth, a brass compass-rose let into the front board with its west-south-west point picked out; HEMPEL on the spine; the spine faintly magnetic, so that iron filings cling along it in a fern; the volume number (1.1 to 1.22) in arabic on a small plate at the head of the spine"
+  cover: "A thick, slightly lumpy volume in dark blue cloth, swollen at the fore-edge where folded letters of two sizes and two papers are bound in together, some with their broken wafers still on. A brass compass-rose is let into the front board, its west-south-west point picked out bright. HEMPEL in gilt on the spine. Filings cling along the spine in a feathery line."
+  condition: worn
+  colour: "dark blue"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: possesses
+    trigger: carry
+    ends: counter:quell
+    note: "It would like you to send forty copies of something and pay by Michaelmas. Quelled, it is a bookseller’s letters."
+yield: { read: 2, shelve: 1 }
+set: { id: letters-of-a-leipzig-publisher-and-an-antwerp-bookseller, index: 1, of: 2 }
+room: lodestone-stack
+found_in: catalogue-hall
+tells: [possesses]
+
+text: |
+  *Antwerp, May 1791.* We met under the limes at the Fair. Send sixty Findings. Moerman.
+
+  *Leipzig, June.* Sixty sent. Pay by Michaelmas. Hempel.
+
+  *Antwerp, October 1791.* The sixty came by the Scheldt barge, and the case was damp at one corner but the books were sound. Eleven are already gone, to the schoolmasters of the Lange Nieuwstraat, who were directed to buy them by the Board’s sheet of the week. Pack the next lot in oilcloth, and send it before the river closes. Moerman.
+
+  *Leipzig, December 1791.* The oilcloth is bought, and the packing shall be done so. The Fair has taught me that the Findings go like bread in the autumn and like stones in the spring, and I print for the autumn. My wife has turned out the pantry twice since Advent, and I have ceased to ask her why. Send me the schoolmasters’ names, if they will allow it. H.
+
+  *Antwerp, 1792.* Paid. Send the new novels; my customers are directed to buy them. M.
+
+  *Leipzig, 1792.* The novels go to you on Tuesday, twelve of each of the three printed this year. All three are tidy, and the third is tidier than the others. I have read none to the end, since I need no book to tell me to put my desk straight. Pay at Easter, and tell me which your customers prefer. H.
+
+  *Antwerp, 1793.* My own house was turned out by the Board’s sheet on the first of March, attic and all, and I found in it my father’s counting-board and a box of bad pens. The counting-board stands in the shop now, and the pens went in the stove. Easter’s money is ready. Send forty of the Findings with the novels, and a ream of your good grey paper. M.
+
+  *Leipzig, 1793.* Sent. My wife turned out the attic twice. Pay at Easter. H.
+
+  *Antwerp, 1794.* The Scheldt froze. Send forty. M.
+
+  *Leipzig, 1794.* Forty go by the road, since the river is shut and the carter says it will stay shut till March. He is a patient man and has been told to be patient. Your frozen Scheldt reminds me that the Pleisse stood still a week, and the boys of the town were directed to the ice at four and home at five. Look to your stove. H.
+
+  *Antwerp, 1795.* I have nothing old this year that you would print, and I would not trouble you with it. There is a back room in my shop where the old books are kept, a hundred and forty of them by my last count, and I count them on Saturdays with the duster in my hand. They are in good order. Send the new almanacks, and I shall have them in the window by the first of the month. M.
+
+  *Leipzig, 1795.* Every house here prints the Board’s copy. Send nothing old. H.
+
+  *Antwerp, 1796.* My old books sit at the back; nobody is directed to buy them. Pay by Michaelmas. M.
+
+  *Leipzig, 1796.* Michaelmas is arranged, and you may keep the old books, and welcome. A man in our trade should have somebody who still keeps a few. The Fair was loud this year, the whole length of the Grimmaische Strasse reading the same sheet aloud, and I walked to the end of it and sat on a bench. Sit on a bench yourself this week, if you can find one. H.
+
+  *Antwerp, 1797.* My knee has taken to complaining on the stairs, eleven in my house. The sheet tells me to take them one at a time, and I do. I send the forty, paid for, and a cheese from the Kempen. Eat it before it is old. M.
+
+  *Leipzig, 1797.* No more novels: they are all one novel now. My wife asks after your knee. H.
+
+  *Antwerp, 1798.* The knee is old. Send forty. M.
+
+  *Leipzig, 1798.* The forty go on Thursday. The Board has put out a new Findings with a new title-page, and we are told to say that the old are superseded; I say it, and I print the old as well, in a smaller number, for those who like them. My wife says a knee should be kept warm, and I pass this on without the authority of any sheet. Keep it up on a stool when you sit. H.
+
+  *Antwerp, late 1798.* The new Findings have come, and I have set them in the window with the old beside them, in a smaller number, as you did. A customer asked me which was the true one, and I said both, and he thanked me and bought neither. The Michaelmas money goes on Monday. Keep the Fair’s news for me, and write it long. M.
+
+  *Leipzig, May 1799.* The limes are in leaf. Come and sit under them. H.
+
+  *Antwerp.* I will come by the road, knee and all. M.
+
+  *Leipzig.* Good. H.

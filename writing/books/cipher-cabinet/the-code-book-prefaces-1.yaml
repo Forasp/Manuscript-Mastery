@@ -1,0 +1,84 @@
+schema: 2
+id: the-code-book-prefaces-1
+kind: book
+status: draft
+title: "The Shipper’s Code for the Wire: the Compiler’s Prefaces to Three Editions, Part I"
+spine: "SHIPPERS CODE"
+author: "Augustus Haverstock, compiler of codes, Telegraph Street"
+date: { year: 1866, display: "London, 1866" }
+
+stratum: 2
+divergence: { year: 1858, point: "The Atlantic cable of 1858 does not fail, and within ten years a promise can cross the ocean in a minute." }
+class: 4
+division: 50
+mark: HAV
+form: q
+
+language: english
+physical:
+  dimensions_cm: [29, 23, 5]
+  mass_kg: 1.6
+  binding: "a thick quarto in black pebble-grain cloth with red edges, a small gilt cable-ship stamped on the front; SHIPPERS CODE in gilt on the spine, and the volume number (1.1 to 1.18) in arabic on a small brass plate at the head of the spine"
+  cover: "A heavy, square-shouldered quarto in black cloth with a pebbled grain, rubbed brown at the corners from counting-house desks. Stamped small in gilt at the centre of the front, a cable-ship under steam, paying out a fine gilt line over its stern into a sea of three ruled waves. The edges are sprinkled a dull red. A little brass plate at the head of the spine, and the cloth of the lower board worn smooth where a clerk’s cuff has rested on it."
+  condition: worn
+  colour: "black"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-code-book-prefaces, index: 1, of: 3 }
+room: cipher-cabinet
+tells: [imprint-wrong]
+
+text: |
+  *Preface to the First Edition. Telegraph Street, London, the spring of 1866.* The Company charges by the word, and a merchant writes as he talks. Between those two facts lies the whole of this book. For eight years I have stood at the counter and watched gentlemen of the City pay, word by word, for *regret to inform you* and *we beg to remain*, and I have thought that something might be done for them.
+
+  What is done here is simple, and took me four winters. I have taken the sentences a merchant most often needs to send across the ocean, and given each of them one word. He looks up his sentence, writes my word on the form, and pays for one. His agent in New York looks up my word and reads the sentence. Nothing is hidden by it. Everything is shortened.
+
+  To find the sentences I sat in counting-houses in Liverpool, Glasgow, Bristol and the City, by leave of their principals, and copied out what was actually wired. It is not what you would think. Merchants wire *arrived* far more than *lost*, *hold* more than *sell*, and *write fully by post* more than anything else at all, which tells you something about the wire.
+
+  ---
+
+  The first counting-house I sat in was a cotton house in Liverpool, whose principal said that I might watch his clerks for a week if I did not speak to them, and that I might speak to him if I did not watch him. I kept to the first, and by Friday had four hundred sentences in a copy-book. He read them over and said that in thirty years he had said perhaps two of them aloud.
+
+  I had expected the insurance houses to be the hardest, and they were the easiest. A broker at Lloyd’s gave me a morning and told me that all insurance is one sentence, *the ship is where she should be*, said six hundred different ways, and that the ways were my business. I found him right, and he would take nothing for it but a cup of coffee.
+
+  ---
+
+  The phrases are arranged by trade: cotton, grain, sugar, hides, timber, coal, insurance and freight, each in its own section, with its own phrases for quantities, conditions and prices. A cotton broker will find nearly everything he ever says in forty pages, and will be surprised, as I was, by how little that is.
+
+  I have tried every word aloud, at the kitchen table, to my wife, who has no Greek and no Latin and a very good ear. A word she stumbled over has gone out of the book, and so has any word she smiled at. She says the book would be a third as long if she had been a scholar.
+
+  I have not troubled with figures. A merchant may send his quantities and his prices as he pleases, and the Company will count them as it counts; there is no sense in putting a pound of cotton into a language. The book is for the sentence around the figures, which is where the money is wasted.
+
+  The longest sentence in the book runs to nineteen words, and concerns a mast lost overboard in a gale off the Banks. It is given one word, like all the rest, and costs the sender the same as *arrived*. That, I take it, is the whole case for the book.
+
+  ---
+
+  Of the words themselves. A code word must be short, for the Company reckons a long word as two. It must be easily written by a hurried hand and easily read by a tired one. It must belong to no language that a clerk at Valentia might think he knows, and correct. Above all it must be unlike every other word in the book.
+
+  I have taken more trouble over unlikeness than over anything else. A word that differs from its neighbour in only one place is a word waiting to become its neighbour. I have gone through every column with a ruler and a lens, and Mrs Haverstock has gone through it again at the kitchen table, and we have struck out a great many pleasant words for looking too like one another.
+
+  ---
+
+  The book is bound for the counter, not the library. It lies flat when opened at any page, and has a ribbon at the family section, put there by the binder at my request and without a word of comment. The paper is thin, and the print small, and a clerk with a good light will find his phrase in the time it takes the instrument to settle.
+
+  ---
+
+  There is a section at the back, which I did not mean to write, for families. Merchants are fathers and sons as well, and their clerks told me that the dearest messages on the wire are not cargoes. There are phrases there for *arrived safely*, for *come home*, for *all well, letter follows*, and for worse. I have kept them as short as the cargoes. They cost the same.
+
+  This is not a cipher, and I would not have anyone mistake it for one. Every clerk at Valentia and Trinity Bay will own a copy, and so will your rivals. The book saves money. It does not keep a confidence. A house that wishes to keep one should go to a lawyer, or into a different trade.
+
+  Some houses will wish to add phrases of their own. They will do so whatever I say, so I say only this: choose your words as carefully as I have chosen mine, and never take a word from this book to mean something else in yours. One word with two meanings is how a cargo goes to the wrong port.
+
+  ---
+
+  I tried the book once in the field, before it went to the printer. On a Sunday in February I wrote a message to my wife’s brother at Bristol from the book alone, and sent it by the Company’s own wire, with a clerk at the Bristol end who knew nothing of it. He took it down, looked it up, and wired back that he could not understand why anyone would send such a thing on a Sunday. It was the best review the book has had.
+
+  Some of my friends at the Exchange say that the book is a very small thing to have taken four winters. I say that it took four winters because it is a small thing, and that a large book is only a small one with the trouble left in. A clerk who must look up forty pages for a word has not been saved a farthing.
+
+  My thanks are due to the Company, for permitting a clerk of its own to compile what will lessen its takings; to the clerks at Valentia and Trinity Bay, who read the proofs on their night watches and returned them with remarks I cannot print; and to my wife, who checked the columns after them, and found more faults than they did.
+
+  The price of the book is two guineas. A house that wires as much as most houses wire will have it back within a month. A house that wires less has no need of it, and should keep its guineas and write by post, which is still a very good way to say a thing, if you have ten days.
+
+  I have made, in short, a small language, of some thousands of words, each of which will cost somebody something to say. I have tried to make it a careful one. It is for use, not for reading, and nobody will read this preface twice. But I wanted it set down, before the book goes out, that every word in it was chosen by a man who expected it to be sent.

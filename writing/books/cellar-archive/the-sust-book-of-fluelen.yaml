@@ -1,0 +1,69 @@
+schema: 2
+id: the-sust-book-of-fluelen
+kind: book
+status: draft
+title: "The Sust-Book of Flüelen: the Goods Carried over the Gotthard by the Muleteers of Uri"
+title_original: "Sustbuch zu Flüelen"
+spine: "FLUELEN"
+author: "the Sustmeister of Flüelen"
+date: { year: 1693, display: "Flüelen, in the Land of Uri, 1693" }
+
+stratum: 0
+class: 0
+division: 80
+mark: SUS
+form: ""
+
+language: german
+physical:
+  dimensions_cm: [17, 11, 4.5]
+  mass_kg: 0.5
+  binding: "a small fat octavo in white pigskin gone grey, tooled in blind with a bull's head, the leaves ruled for goods, owner, loads and the muleteers who took them; a pressed sprig of mountain thyme between two leaves; FLUELEN in black on the spine, and the part numeral in roman on a small plate at the head of the spine"
+  cover: "A small, thick book bound in pigskin that was white once and is now a soft pale grey, the pores of the skin showing as fine dots in threes. In the middle of the front board a bull's head is pressed into the leather without colour, broad-faced, with a ring through its nose. The book is fatter than a book of its height has any need to be, and falls open at a leaf where a flattened sprig of thyme, still faintly scented, lies in the gutter."
+  condition: worn
+  colour: "pale grey"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: cellar-archive
+tells: [imprint-checks]
+
+text: |
+  *Sust-book of the warehouse at Flüelen, in the Land of Uri, for the year 1693: the goods landed from the Lucerne boats and laid in the sust, and given to the muleteers of the valley for the mountain; and the goods come down from the mountain for the boats.*
+
+  The 12th of May. The road reported open to the hospice on the pass, the snow lying deep on either side and the muleteers saying it is as good as summer. Laid in from the first Lucerne boat: cloth of Zürich and of Flanders, ironware of Nuremberg, and wool, for Milan. The sust swept out, and the swallows already in the roof.
+
+  Of the sust, for the book’s sake. It is a long building of stone below and timber above, standing with its feet almost in the lake, so that the boats lie against the steps and the goods go in by hand from the gunwale. Below, the loads for the mountain lie in rows by their merchants’ marks; above, in the dry, the silk and the glass. The roof is mended each spring before the boats come, by whoever will do it for least, who is always the same man.
+
+  May and June. Come down from the mountain: rice of Lombardy in sacks, wine of the Leventina in casks, and silk of Milan in bales, each with its merchant’s mark, which I enter and do not read. The boats for Lucerne loaded from the sust and away down the lake while the morning is calm.
+
+  ---
+
+  June, the day of Corpus Christi. No load stirred from the sust that morning. The muleteers went up to Altdorf in their best coats, without their mules’ bells, and walked behind the banner of the parish as the custom is, and the mules stood in the yard and were, I think, the more devout. The boats were loaded at noon, and the afternoon was made up at double pace.
+
+  July. The Föhn blowing three days, no boat able to come up the lake, and the cheese for Milan waiting at Brunnen. The muleteers sat in the sust on the bales and played cards, and were paid nothing, as is the custom when there is nothing to carry. On the fourth day the lake lay down like a dog and the boats came in all together.
+
+  Laid in, twenty loads of cheese for Milan, of the Alps of Uri and of Unterwalden, the great hard cheeses that keep a year and travel better than the men who carry them. Given to the muleteers of Silenen to carry, by the custom of the road. They loaded before dawn and were gone up the valley by the time I had my coat on.
+
+  Late July, and the hay. The muleteers are in the meadows by day and the loads wait. I hired two boys of Flüelen to hold the mules’ heads at the sust door, at a halfpenny a morning, and they have held them with such tenderness that the mules have begun to look for them. The loads went up a day late, and the boys wept at the stable door when it was over.
+
+  August. Word down from Göschenen that a stone of the parapet of the bridge in the Schöllenen, the one the carriers call the Devil’s Bridge, has gone into the Reuss. The muleteers say the mules did not notice. Rice, wine and silk come down as before, and a load of Venetian glass, packed in sawdust, for Basel, over which I stood while it was laid in.
+
+  ---
+
+  The 20th of August. A merchant of Milan’s agent came down with a bale of silk and asked that it be sealed. I sealed it with the sust’s seal, and he asked whose seal that was, and I told him. He then asked that it be sealed with his own as well, which he had brought in his pocket, and I let him, the wax being his. It went away down the lake wearing two seals and looked very well.
+
+  The 28th of August. A bale of Zürich cloth landed damp at one corner from the Lucerne boat, in rain. The Zürich man blamed the boatman, the boatman blamed the sky, and I entered it as landed damp, without comment. The bale was dried in the loft and went up the valley a day behind the rest, and the cloth was at Milan before the dispute was.
+
+  September and October. Cattle going over to the fairs of Lugano and Varese, on their own feet and none of my business, except that they block the road at Altdorf and the muleteers swear. Wine of the new vintage coming north. A merchant of Lucerne in a temper about a cask of it, which was found to be sound and the merchant found to be wrong.
+
+  The last week of October. Chestnuts of the south, in sacks, coming over the pass with the first cold, and the muleteers bringing me a handful each, which is not entered, and which are good. The sust smells of them. The cat has been found asleep on a sack and moved, and has returned, and the sack is at her charge.
+
+  The 6th of November. Twelve loads of cheese for Milan, laid in the sust off the Lucerne boat; the muleteers of Silenen to carry, the snow being down to Wassen, which they say is nothing and their mules say is something. The mules are right, and the muleteers know it, and went anyway, and were at Airolo in four days.
+
+  The 20th of November. The accounts of the year cast up for the carrying company: the boatmen paid by the trip, the muleteers by the load, the sust’s keep by the quarter. Nothing is owing to me and I am owed nothing, which is the whole of a Sustmeister’s ambition. The company’s man said the books were very tidy. I said it was because there was so little in them. He said that was what he meant.
+
+  The 21st of December. A parcel for the hospice on the pass, laid in from the last Lucerne boat: bread, flour, and a small cask of wine for the Christmas, sent by a benefactor in Lucerne who gave no name. Given to the men of Ursern with the sledges, and carried up through the snow. The hospice sent down a note at New Year to say it had arrived, and that the wine was very good, and that the pass was white.
+
+  December. The road is kept open by the men of Ursern with sledges and oxen, and loads go over slowly, a few at a time. The sust is half empty, which is how I like it in winter, and the cat is fat, which is how she likes it. The thyme a muleteer brought me down from the pass in June is drying in this book. It smells of the summer still.

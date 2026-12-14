@@ -1,0 +1,69 @@
+schema: 2
+id: of-fair-copies
+kind: book
+status: draft
+review: [egyptian-reader]
+title: "Of Fair Copies"
+spine: "OF FAIR COPIES · IUT"
+author: "Iuty of Djedu, the Second Keeper"
+date: { year: null, display: "written in the Margin, in the Second Keeping" }
+
+stratum: 0
+class: 4
+division: 45
+mark: IUT
+form: ""
+
+language: egyptian
+physical:
+  dimensions_cm: [22, 14, 2.5]
+  mass_kg: 0.4
+  binding: "papyrus leaves folded in small quires and sewn at one edge with flax thread into a codex, between thin cedar boards covered in pale undyed goatskin; the house’s open hand stamped small in black ink at the foot of every page, as in the Second Keeper’s register"
+  cover: "A small, plain codex in pale, slightly creased goatskin over thin cedar boards, the edges of the papyrus leaves showing honey-brown and fibrous between them. On the front board, a single column of neat black hieratic signs runs down the centre, and under it a short line in red ink, like the label on the shoulder of a storage jar. A flax tie with a bone toggle holds it shut. A tiny black open hand is stamped near the lower corner. Reed-pen nicks and one round ink-blot on the back board."
+  condition: worn
+  colour: "pale goatskin"
+
+length: excerpt
+effects:
+  - kind: boon
+    id: grants
+    trigger: read_complete
+    params: { ability: read-knot-tongue }
+    note: "Iuty’s key to the oldest cords in the house. A fair copy of a knot, made into signs."
+yield: { read: 3, shelve: 1 }
+teaches: [scriptorium:fourth-seat]
+teaches_at: { "scriptorium:fourth-seat": 7 }
+puzzles: [scriptorium.fourth-seat]
+room: scriptorium
+tells: [imprint-checks]
+
+text: |
+  *The instruction of Iuty, scribe of the storehouse, son of a scribe, concerning copies. Written for whoever sits down at this table after him.*
+
+  Know first what a copy is. There is the book you copy from, which the scribes of this house call the exemplar, and there is the book you make, which is the fair copy. Do not think the fair copy a lesser thing. When the exemplar is burned, or the worm has had it, the copy is the book. Every roll in my father’s storehouse at Djedu was a copy of a copy, back to a hand that nobody living had seen.
+
+  Know second that a copy keeps everything, the faults with the rest. My father taught me with a roll in which some scribe long dead had written one sign twice. I copied it, and wrote the sign twice, because I was a boy and did as I saw. My father said nothing. He brought me eleven more copies of that roll, from eleven storehouses up and down the river, and in every one the sign was written twice. A fault in the exemplar goes into every copy made from it, carefully, as if it were precious. Read the exemplar before you begin, not after.
+
+  ---
+
+  Now the thing this house does, which no storehouse on the river ever did.
+
+  I have written in my register how I first saw it: on a long night of copying I looked up and saw myself across the table, still copying. Here I set down what I learned after. The house had copied me as I copy a roll, because a keeper who reads long enough is, to the house, a text. It set the copy at the next place and gave it my hands, and all that I knew that night, and no more. It did not give it my eyes. Someone else looked out of them: a reader from far off, I think, who had looked up from a page of their own and found themselves at my table. I did not ask who. One does not question a guest.
+
+  What the copy learned after it was made, it learned for itself. When it rose at the end of the night it came back into me, as a fair copy is read against its exemplar and the differences are written in the margin, and I had its night as well as my own. That winter I had a cough, and every copy the house made of me coughed with it. What is wrong in the exemplar is wrong in all its copies. And what a copy catches while it is out, it brings home.
+
+  ---
+
+  So, keeper, when you are tired: the table is set for four. Sit at the fourth seat, the one the house leaves drawn in, and ask for a copy, plainly, as you would ask a colleague to take the other end of a long roll. The house will set one at the next place. It allows three. I asked once for a fourth. There is no fifth stool at the table, and the house did not make one. Three is enough. I do not advise trying to prove the house wrong. I tried, and it was not.
+
+  A copy may write a line at the table, and the house keeps the line. But a copy does not write in the register. The register knows its keeper’s hand.
+
+  ---
+
+  Last, the cords. In the entrance hall are the cords of the keeper who kept this house before the counting of years. I have read them as a scribe reads a granary tally, and copied them into signs, which is a fair copy into another form, as faithful as I could make it. Here is the key. Read from the knot nearest the hand outward. A knot near the head of a cord counts many; a knot near the tail counts one. A long knot of many turns counts its turns. A cord tied to another cord belongs to it, as a calf to its mother. A cord with no knots at all says that the house is quiet.
+
+  It is come, from its beginning to its end, as it was found in writing: copied by Iuty from his own roll into leaves sewn at one edge, in the fashion of the later books that come down through the slot in the wall, because a book about copies ought itself to be one.
+marginalia:
+  - hand: flett
+    after_paragraph: 7
+    text: "House-year 19. Sat there once, with a heavy cold. Mine wrote one line, the weather, and went back in. Gave me the cold back, too. Fair."

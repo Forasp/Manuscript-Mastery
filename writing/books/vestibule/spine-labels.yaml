@@ -1,0 +1,67 @@
+schema: 2
+id: spine-labels
+kind: book
+status: draft
+title: "Spine-Labels: Patterns for the Order"
+spine: "0 · 0.01 · SPI"
+author: "The Eleventh Keeper"
+date: { year: null, display: "the Margin, house-year 13 of the Eleventh Keeping" }
+
+stratum: 0
+class: 0
+division: 1
+mark: SPI
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [18, 11.5, 1.4]
+  mass_kg: 0.2
+  binding: "a thin dove-grey card cover, uniform with the Short Key, sewn in a single section; the leaves stiff and cockled with pasted-in specimen labels, typed and hand-lettered; one typed label on the spine; the house’s open-hand watermark blind-stamped in the lower margin of every leaf"
+  cover: "A slim pamphlet in a plain dove-grey card cover, the same grey as the Short Key, swollen to twice its proper thickness by the labels pasted inside, so that it gapes a little at the fore-edge. No title on the front. A single neat typed label on the spine: 0 · 0.01 · SPI. A corner of a spare paper label peeps out from between the leaves."
+  condition: sound
+  colour: "dove grey"
+
+length: excerpt
+yield: { read: 1, shelve: 1 }
+room: vestibule
+tells: [imprint-checks]
+
+text: |
+  Patterns for every kind of book the Order has met, so that whoever comes after can label as neatly as I did, or better. Paste square. A crooked label is read crooked.
+
+  Plate 1. An octavo, or anything smaller. The label gives the stratum, the class and division after a point, and the mark, and no form letter, since an octavo has nothing to declare. Cut the label to the width of the spine less a finger. Paste it a thumb’s breadth below the band at the head and press from the middle outward, as you would smooth a blanket.
+
+  Plate 2. A quarto. As for the octavo, with a small *q* after the mark, set off by a space and never by a point. A quarto is tall, so the label sits low, at the third of the spine, where it is not covered by the hand that takes the book down. I tried it at the head, and the hand covered it. I tried it at the foot, and the dust did.
+
+  Plate 3. A folio. The same, with an *f*, the label larger by a third and written in ink, not pencil, for a folio lives on its side and is read from a stoop. Put a second label on the fore-edge, so that the book may be found lying down. If the book is limp and will not take paste, tie a tag through the board instead.
+
+  Plate 4. A case: a box of rolls, cords or tokens. The label goes on the lid at the front edge, with a *c* after the mark. A case has one number and many contents, and the contents have their own slips inside. Take the slips out, read them against the lid, and put them back in the order you found them.
+
+  Plate 5. A pamphlet, or any book too thin to have a spine. The label goes on the front cover, at the head, and the call number is written again in pencil inside the board. Shelve it between two thicker books and never let it stand alone, for a pamphlet on its own will lean. I once found one in the dust behind a whole shelf, lying where it had given up.
+
+  Plate 6. A work in several volumes. The call number on the upper line; the volume beneath, after a point, small. House works and Legendary books number in Roman, the rest in figures, unless the book has an opinion. Some do.
+
+  Plate 7. A tablet: the label painted on the edge that faces the aisle. Clay will not take paste. Plate 8. A scroll: on the tag at the tie, never on the roll.
+
+  Plate 9. A book with no label to be found anywhere. Look at the spine first, then inside the board, then at the foot of the first leaf, where a mark sometimes hides. If you find a number in a hand you do not know, copy it, and write that you copied it. Paste your own label beside the old one and not over it, for the old one is history.
+
+  Plate 10. A spine that is cracked or gone. If the label would fall across the crack, set it on the front board, at the head, and write *on the board* inside the back cover. A book that has lost its spine is still a book, and may be found by any of its other faces.
+
+  Plate 11. Two books sewn as one. Some arrive so, bound together by someone who wished them kept together. Do not part them. Label both under the first book’s call number, the second below it with a short bar between, and note on the inside board that there are two. The sewing has opinions, and I have found it best to defer to them.
+
+  Plate 12. A blank. Some spines arrive rubbed to the board. Do not guess: open it, read a page, label it after. I would rather leave a spine bare than make it lie.
+
+  Plate 13. A label that was wrong. Cross it through with one pencil line and write the right one beside it, with the day. Do not scrape it, and do not paste over it. The next keeper should be able to see that you were wrong and by how much, since that is the only way he can judge how far to trust the rest.
+
+  Plate 14. Paste. Wheat paste, cooked thin and used fresh, as the Fourth Keeper’s little books on paste teach. A label that will not stay is the fault of the paste or of the damp. In winter, do your labelling at the Bindery, by the brazier, for paste will not set in the cold of this house, and a label that went on cold comes off in a week.
+
+  Plate 15. Pencil and ink. Pencil can be rubbed out and ink cannot, so use pencil on anything you are not sure of and ink on what you are. I have used pencil on a great deal. A label in ink is a promise, and I have not always been in a position to make one.
+
+  Plate 16. The hand. Write labels in plain upright capitals, three millimetres high for an octavo and five for a folio. A flourish on a label is a thing the next keeper must read around. My own hand wanders uphill, so I rule a line in pencil and keep to it, and rub the line out when the ink is dry.
+
+  Plate 17. The band at the head of the spine. It is the stratum’s, and it is read before anything else. Do not paste a label over it, and do not paint on it. If it has worn, say so in the margin of the shelf list, and leave it as it is.
+
+  Plate 18. A Severed book. Label it as little as you can, and from arm’s length. If it is hot, do not label it at all. Write the call number on a slip and leave the slip where it will be found. A book that will not be moved will not mind a slip. I have not yet had to do this to a book that minded.
+
+  Plate 19. A bundle of palm leaves, or of anything that is strung and not sewn. The label goes on a tag at the string, never on a leaf, for a leaf bruises. Tie the tag with a knot that you can undo with one hand, since the hand will be tired by then. Write the call number on both faces of the tag, so that the bundle may be read whichever way it lies.

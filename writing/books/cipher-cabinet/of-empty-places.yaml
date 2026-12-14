@@ -1,0 +1,40 @@
+schema: 2
+id: of-empty-places
+kind: book
+status: draft
+title: "Of Ciphers That Hide Nothing"
+spine: ""
+author: "Anonymous"
+date: { year: null, display: "no place, n.d." }
+
+stratum: 0
+class: 4
+division: 50
+mark: CIP
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [17, 11, 0.4]
+  mass_kg: 0.04
+  binding: "a pamphlet of eight leaves, stab-stitched with grey thread into plain wrappers of blue-grey sugar paper; no title page, no imprint, no printer’s name"
+  cover: "A thin pamphlet in faded blue-grey sugar-paper wrappers, entirely blank on the front and spine, the paper soft and a little furred at the edges. Three grey stitches show along the left edge. On the back wrapper, someone has drawn a neat empty square in brown ink, ruled with care, with nothing inside it."
+  condition: worn
+  colour: "blue-grey"
+
+length: fragment
+yield: { read: 1, shelve: 1 }
+clues: [C-23]
+room: cipher-cabinet
+tells: [imprint-checks]
+
+text: |
+  There is a kind of cipher with no plaintext under it. The letters are chosen to look like a hidden message, and there is none. Clerks are paid to write them by the sackful, and they are sent by slow couriers so that the enemy’s best men may sit up over nothing for a winter.
+
+  That is the common kind. There is a rarer one, written by one person and for no enemy: a page enciphered with great care, in which nothing is hidden, left where it will be found. It is not meant to be read. It is meant to be seen trying.
+
+  I have known two. Both were left on desks. The people who wrote them had gone, and nobody could afterwards say where, or quite who they had been.
+marginalia:
+  - hand: green
+    after_paragraph: 3
+    text: "Some ciphers aren’t hiding anything. Some are hiding that."

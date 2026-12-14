@@ -1,0 +1,81 @@
+schema: 2
+id: the-weather-book-of-a-licensed-observer
+kind: book
+status: draft
+title: "The Weather-Book of a Licensed Observer at Krems"
+title_original: "Wetterbuch eines bestallten Beobachters zu Krems"
+spine: "WETTERBUCH"
+author: "Leopold Aigner, licensed observer"
+date: { year: 1806, display: "Krems, 1794–1806" }
+
+stratum: 4
+class: 5
+division: 70
+mark: AIG
+form: ""
+
+language: german
+physical:
+  dimensions_cm: [36, 23, 2.5]
+  mass_kg: 0.9
+  binding: "a tall ruled register in the regulation dark blue cloth, its columns ruled in faded red for three readings a day, the brass compass-rose let into the front board with its south-by-east point picked out; WETTERBUCH in gilt on the spine; only the printed licence bound in at the front is magnetic, and the filings cling to the first leaves and the head of the spine; the part number in arabic on a small plate at the head of the spine"
+  cover: "A tall, narrow register in dark blue cloth, rubbed at the foot where it has stood on a sill or a table for years. The brass compass-rose let into the front board has its south-by-east point bright. WETTERBUCH in tarnished gilt on the spine. Inside, columns ruled in faded red run down every page, and iron filings cling only to the first leaves, where a printed licence is bound in, and to the head of the spine."
+  condition: worn
+  colour: "dark blue"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: possesses
+    trigger: carry
+    ends: counter:quell
+    note: "The licence at the front would like you to note the weather and say nothing of it. Quelled, it is a weather-book."
+yield: { read: 2, shelve: 1 }
+room: lodestone-stack
+found_in: orrery
+tells: [possesses]
+
+text: |
+  > *The licence, bound in:* Observe at six, at two and at nine. Record. Do not forecast.
+
+  **Weather-Book** of L. Aigner, licensed observer, Krems district. Begun 1794.
+
+  *12 June 1794.* Six: fair, wind west, fog on the Danube like milk in a saucer. Two: fine. Nine: still.
+
+  *13 June.* Recorded. The licence says do not forecast. I don’t. I only hope.
+
+  *14 June 1794.* Six: cloud, a low grey lid on the river, wind none. Two: the lid lifted by a hand’s breadth at the Stein bank, and no more. Nine: still, and the lights of the barges on the water in a long row. Wrote it as it was, and shut the book.
+
+  *September 1794.* Six: fog to the water, and the vintners up on the terraces in it anyway, calling to one another by their voices. Two: fine, with the sun through at last on the Wachau side. Nine: still, and a smell of must from the press-houses all the way up the street. It is no concern of mine what the fog means for the grapes, and I note only that they went up in it.
+
+  *3 August 1795.* Two: hail over the Wachau, white on the terraces. The vines stood it.
+
+  *January 1796.* Six: hard frost, the Danube smoking in the cold like a kettle. Two: the same, with the sun low and white as a plate. Nine: the same, and the ice at the bank so thick that I could hear it speak when a child threw a stone. Recorded: frost, three times.
+
+  *September 1797.* Six: fair. The swallows are on the wire at the toll-house, forty-one of them, sitting close. I counted them twice; the licence says nothing against counting. Two: they were gone, and the wire was bare. Recorded: fair, and the wire.
+
+  *1798.* Six: high cloud like combed wool. Nobody else looks up.
+
+  *May 1799.* Eleven days of rain, and I wrote “rain” eleven times, and each time it was a different rain. Six on the fourth: a fine rain, slanting, from the west. Two: a heavy one, straight down, loud on the shutters. Nine: a rain so soft I had to hold out my hand to be sure of it. Recorded: rain.
+
+  *1800.* Two: a great heaped cloud south of the river, lit underneath. Recorded: cloud.
+
+  *9 July 1801.* Two: thunder to the north-west, over the Waldviertel, and the sky dark as a slate there and bright as a coin at Krems. No rain here. The cloud went along the hills for an hour and did not come to us. Recorded: thunder, no rain, and I will not say what the cloud meant to do.
+
+  *October 1802.* Fog. The vintners ask me nothing.
+
+  *28 April 1803.* Six: snow on the blossom, a thin white fall over the apricots in the town gardens and the young leaf on the vines above. Two: the snow gone from the south walls, and still lying on the north. Nine: still, and a clear sky with one hard star. I write it as snow, and not as sorrow, for the licence does not allow the second.
+
+  *1804.* The new glass came from Vienna, and hangs in the passage, a column of quicksilver in a case of walnut. Six: it stood high. Nine: it stood higher. I write the figure and not what the figure means, as the licence requires, though the vintners look at it going by.
+
+  *1805.* Wrote “fair” thirty times in May. Each was a different fair.
+
+  *August 1805.* The Danube is low, and the gravel bar below the Stein bank stands out of the water like the back of a fish. Six: fair. Two: fair, and the heat on the terrace walls so great that the lizards lie flat on them. Nine: still, and the bar a pale shape in the dark. Recorded: low water.
+
+  *March 1806.* The district’s officer came to read the book. He turned the leaves, found nothing to correct, and thanked me for the evenness of the hand. He did not look out of the window, and I did not ask him to. After he had gone I stood in the yard for a quarter of an hour and wrote nothing at all.
+
+  *2 May 1806.* Six: mist lifting off the terraces in rags.
+
+  *Two.* Fine. *Nine.* Still.
+
+  Recorded: fair. The finest day of the year, and I have written only that.

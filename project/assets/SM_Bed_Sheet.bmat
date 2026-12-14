@@ -1,0 +1,31 @@
+{
+  "bmat": 1,
+  "base_color": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "base_map": "KIT_MM_linen_weave_base.jpg",
+  "normal_map": "KIT_MM_linen_weave_normal.png",
+  "normal_scale": 1.0,
+  "orm_map": "KIT_MM_linen_weave_orm.png",
+  "roughness": 1.0,
+  "metallic": 1.0,
+  "occlusion_strength": 1.0,
+  "emissive": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "emissive_strength": 1.0,
+  "emissive_map": "",
+  "uv_scale": [
+    1,
+    1
+  ],
+  "wrap": "repeat",
+  "source": "model.glb : MM_linen_weave",
+  "cast_shadows": true,
+  "sheen": 0.7,
+  "sheen_tint": 0.8
+}

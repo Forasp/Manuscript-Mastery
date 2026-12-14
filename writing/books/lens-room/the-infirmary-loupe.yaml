@@ -1,0 +1,71 @@
+schema: 2
+id: the-infirmary-loupe
+kind: book
+status: draft
+title: "The Infirmary Loupe: Notes for Nurses on Examining a Book by Glass"
+title_original: "De loep op de zaal"
+spine: "LOUPE"
+author: "Lieve Baert, charge nurse of the second ward, the Book Infirmary at Ghent"
+date: { year: 2133, display: "Ghent, 2133" }
+
+stratum: 3
+divergence: { year: 2049, point: "Books are found to fall ill, and cities build them hospitals." }
+class: 6
+division: 50
+mark: BAE
+form: ""
+
+language: dutch
+physical:
+  dimensions_cm: [17, 11, 0.8]
+  mass_kg: 0.12
+  binding: "a small book in wipe-clean boards of grown white leather, faintly warm to hold, with a pale blue cross-stitch along the spine and a loupe’s cord-loop of white braid at the head; pages of thin, matt hospital paper with rounded corners; LOUPE in blue on the spine, and the part number in arabic on a small plate at the head of the spine"
+  cover: "A pocket-sized book in smooth white grown leather, slightly soft, with the faint even grain of skin rather than hide. A row of small pale blue cross-stitches runs down the spine like a neat suture. On the front, blind-stamped, a round hand loupe on its cord, and beneath it the title in small blue capitals. A loop of white braid at the head of the spine, for clipping to a uniform."
+  condition: sound
+  colour: "white"
+
+length: excerpt
+effects: []
+yield: { read: 2, shelve: 1 }
+room: lens-room
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  *Notes for nurses new to the second ward, on the loupe, by Lieve Baert, charge nurse.* Every nurse on Long Stay carries a loupe on a cord: ten times, a plain glass in a steel ring. It is the first instrument you will use on a patient and the last. Our patients are old and slow to say what is wrong. The loupe is how we ask.
+
+  Hold the loupe close to your own eye, almost touching your spectacles if you wear them, and bring the book up to it. Do not hold the book still and stoop the glass down to it. Brace your wrist on the bed-rail. A shaking hand sees a shaking page, and more than one new nurse has charted a tremor that was her own.
+
+  Light from the side, never from behind. The ward lamps swing low on their arms for this. A low light laid across the page makes every raised fibre throw a shadow and every cockle a little hill, and shows you the lie of the surface as nothing else will. Light from behind shows you only your own head.
+
+  ---
+
+  A healthy page at ten times is a felt of fibres lying down. A sick one has fibres standing up like a cat’s back. Foxing is brown and round and does not spread. A rash is brown and round and does. Look again in an hour. If it has moved, call the physician. If you are not sure, call the physician anyway.
+
+  The fold. Look along the gutter where the page bends into the sewing. A good fold at ten times is bent, not broken, like the knee of good trousers. A cracking fold shows white along the crease. Then look at the thread where it comes through the fold. Thread that has begun to cut its paper is a sewing in pain.
+
+  The boards and corners. Run the loupe along the edge of the board and over each corner in turn. A sound corner is square and a little rubbed. A corner that has gone soft is rounded and fibrous, and the board has begun to open like a wet biscuit. Look for the warp as well, by laying the book flat on the ward table and sighting along the board with your eye at table height. The physician will ask what you saw, not what you thought.
+
+  Worm-holes and fever. A worm-hole is round, clean-edged, goes through several leaves in a line, and is usually older than you are; it has healed, and is not our business. A fever is in the glue. The spine is warm, and under the glass the glue has gone glassy and crazed, with a sheen like sweat. Cool it, and call.
+
+  Leather. Old leather in the second ward is often red, and rubs off on the glove as a fine dust. Look at the dust under the loupe and note whether it is dry and powdery or damp and clotted. Dry we chart and watch; damp we call. Never rub it to see how far it goes. The patient has no more of it to give.
+
+  Small guests. Silverfish are quick and flat and flee the light, and a nurse who sees one has seen forty. At ten times you will see the scales on its back, like the scales on a fish. Mites in the paper are smaller and slower, and are seen first as a dust that moves. Call for both, and do not try to catch them yourself; the physician has a method, and a patient is not improved by a nurse who knocks it off the bed.
+
+  ---
+
+  Always call for mould. It is soft, and at ten times it is a small forest growing on the page. Mask, gloves, and the patient to Isolation before you finish writing the note. Call also for any book that has stopped opening at all. On Long Stay that is more often tiredness than illness, but the physician should be the one to say so.
+
+  How to chart. Write the date and the hour, the page or the board, and then what you saw in plain words: fibres lying down, fibres standing up, a crack along the fold, a brown spot that did not spread. Do not write the word bad. Do not write the word better. The physician must know what you saw, and the next nurse must be able to see it again, and neither of you is helped by an adjective.
+
+  The frightened book. Some come to us from bad houses, opened flat and pressed and left face down. Open such a book only as far as it opens of itself, and support both boards on the foam wedges. Examine the head and the fore-edge first, closed. Talk to it while you work. A frightened book opens further on its third day than its first.
+
+  The loupe itself. Wipe it at the end of every round with the clean linen in your apron, never with the sleeve. Keep the cord short enough that it cannot swing against a binding when you bend, and long enough to hold it to the eye without lifting it over your head. A loupe dropped on a patient is reported, and the patient is looked at again. This has happened twice since I came to the ward, and neither time was the patient hurt, but both times it was heard across the floor.
+
+  The night round. After the lamps are lowered on Long Stay the ward is very quiet, and the books are heard more than seen: a settling of boards, a small sigh of leaves. Walk slowly. A book that creaks in the night is usually only a book. A book that is silent when its neighbours are creaking, and warm to the hand, is to be reported at once, and the physician woken.
+
+  Visitors. The families who come on Sundays will ask you what the loupe shows. Tell them what you are looking for, and what you have found, in the plainest words you have. They will want to take the glass and look themselves, and you may let them, with the patient closed and your hand beneath. Most hold it too far from the eye, as you did. Show them how.
+
+  The loupe is for the paper, the thread and the glue. It is never for the words. What a patient says on its pages is its own business, and you will not read it, however small the type or however interesting the page it falls open at. A nurse who reads the patient is a visitor, and visiting hours are two till four.
+variants:
+  - paragraph: 4
+    text: "A healthy page at ten times is a felt of fibres lying down. A sick one has fibres standing up like a field after wind. Foxing is brown and round and does not spread. A rash is brown and round and does. Look again in an hour. If it has moved, call the physician. If you are not sure, call the physician anyway."

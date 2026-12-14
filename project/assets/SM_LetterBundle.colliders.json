@@ -1,0 +1,29 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_LetterBundle",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.08,
+        0.005,
+        0.055
+      ],
+      "pos": [
+        0.0,
+        0.005,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

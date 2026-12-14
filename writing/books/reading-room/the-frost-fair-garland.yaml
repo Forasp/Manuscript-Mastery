@@ -1,0 +1,195 @@
+schema: 2
+id: the-frost-fair-garland
+kind: book
+status: draft
+title: "The Frost Fair Garland: Verses Printed upon the Ice"
+spine: "THE FROST FAIR GARLAND"
+author: "gathered by Mr Silas Gammon, printer, of Queenhithe"
+date: { year: 1814, display: "London, 1814" }
+
+stratum: 0
+class: 8
+division: 0
+mark: GAM
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [19, 12, 0.8]
+  mass_kg: 0.12
+  binding: "thin gatherings of small souvenir sheets pasted onto stubs and sewn into grey sugar-paper wrappers, each sheet with its woodcut border and the line PRINTED ON THE RIVER THAMES; a water-stain rising from the tail of every leaf; the volume numeral in roman inked on a paper plate at the head of the spine"
+  cover: "A soft wrapper of coarse grey sugar-paper, the kind grocers fold round a cone of sugar, gone furry at the corners. A small printed sheet is pasted on the front, inside a woodcut border of skittles, booths and a swing: THE FROST FAIR. PRINTED ON THE RIVER THAMES. A brown tide-mark climbs from the bottom edge to halfway up, wavy, as if the book had stood in a puddle that was once a river. A paper plate at the head of the spine, numbered in ink."
+  condition: worn
+  colour: "sugar-paper grey"
+
+length: excerpt
+yield: { read: 2, shelve: 1 }
+room: reading-room
+tells: [imprint-checks]
+
+text: |
+  *Printed on the Ice, the 1st Day of February. By a Clerk of the Custom House, who gave no name, but paid.*
+  Old Thames, that never held his tongue,
+  Has stopped his mouth at last;
+  The ships stand idle at the quay,
+  The tide forgets the way to sea,
+  And all the town goes strolling on
+  The road the barges passed.
+  I tax whatever comes by stream,
+  And nothing comes but breath, like steam.
+
+  *The 2nd Day. By Mrs Hannah Pocock, gingerbread-seller, at the sign of the Frozen Swan by Three Cranes Stairs.*
+  My gingerbread is gilt and hot,
+  My booth is propped on oars,
+  And every lady, every sot,
+  Comes knocking at my doors.
+  Who’ll have a king in gingerbread?
+  A lion? Or a ship?
+  Come buy before the river wakes
+  And takes us at a dip.
+
+  *The 2nd Day, at noon. By a constable of Queenhithe Ward, who gave no name, being on duty.*
+  They told me: keep the peace in Queenhithe.
+  But Queenhithe ends at the stair.
+  Beyond that is the river, and
+  The river’s no one’s ward, I swear.
+  The Mayor’s, the Crown’s, or Southwark’s? I
+  Have asked, and no one knows.
+  So I keep the peace on a piece of the Thames
+  That is nobody’s, and it goes.
+
+  *The 2nd Day, evening. By a blind fiddler of Wapping, who played for his supper and was fed.*
+  I cannot see the frozen stream,
+  But I have heard it speak:
+  It hums below the dancers’ feet
+  A note both deep and weak.
+  I tuned my fiddle up to it,
+  And now the whole fair sways
+  In a key the river chose
+  For the first time in my days.
+
+  *The 3rd Day. By a Waterman of Wapping Stairs, his mark, the printer holding the pen.*
+  Behold the Thames, that bore my boat,
+  Now bears the town upon its coat:
+  The cooks, the swings, the dancing bear.
+  It bears them all, and charges nought.
+  I charged a penny for a fare.
+  I’d charge one now, if I were asked.
+  So I have laid a plank, and stand
+  And take my penny at the stair
+  From all who walk upon my trade.
+
+  *The 3rd Day, at noon. By a pieman of Cheapside, who stood on a barrel and sold.*
+  My pies are tuppence on the ice
+  And were a penny ashore.
+  The gentlemen call it robbery;
+  I call it the river’s floor.
+  A pie that has walked on water, sirs,
+  Is worth a penny more.
+
+  ---
+
+  *The 3rd Day, at dusk. By a girl who would give only the letters E. M., and asked for them small.*
+  I walked across to Bankside, where
+  I never walked before,
+  And looked back at the lamps of town
+  As from another shore.
+  I am not brave. I only wished
+  To stand where water ran,
+  And hear it, far down under me,
+  Still going, as it began.
+
+  *The 4th Day. By Jacob Crump, journeyman butcher, who turned the spit.*
+  They call it Lapland mutton here,
+  A shilling for a slice;
+  The sheep was born at Dartford, sirs,
+  And never saw the ice.
+  I’ve turned him since the break of day
+  On coals laid in a pan
+  Upon the river’s very face.
+  I baste him when I can,
+  And do not like to think on it.
+
+  *The 4th Day, at noon. By the keeper of the skittle-alley above Blackfriars, which is ninepins on the ice.*
+  On land my alley has a slope,
+  The pins lean east, the ball goes wide;
+  But here the frost has laid it flat
+  As any parlour floor, and that
+  Is more than Thames has ever done
+  For honest men on either side.
+  Set up, set up! The ball runs true.
+  It runs to Southwark, if you let it, too.
+
+  ---
+
+  *The 4th Day, afternoon. By a schoolmaster of Islington, who brought his boys to see the elephant.*
+  Below the bridge at Blackfriars,
+  Where barges used to ride,
+  An elephant came walking down
+  And crossed from side to side.
+  He tried the ice with one grey foot,
+  As careful as a cat,
+  And every boy stood still as stone
+  Who never stood like that.
+
+  *The 4th Day, at four. By a mother of Rotherhithe, who set it down to her son and does not give her name.*
+  Where are your boots, Tom Daubney,
+  That went out on you at ten?
+  “I took them off for a slide, Mother,
+  And I’d take them off again.”
+  Then you’ll go home in your stockings
+  Past every neighbour’s door,
+  And I’ll say, he is none of mine,
+  Till you’re inside once more.
+
+  *The 4th Day, at dusk. By a lamplighter of Bridge Ward, who was asked to light the river, and did.*
+  They bade me light the river
+  As I would light the street.
+  I set my ladder on the ice
+  And hung the lamps in a row, and neat,
+  From Blackfriars to the Southwark stairs;
+  And every lamp burned doubled there,
+  One in the air, and one below,
+  And I walked home between the two.
+
+  *The 4th Day, at night. By an old bargeman of Lambeth, who would not go on the ice, and said why.*
+  I’ve worked this river fifty years
+  And never saw it still.
+  It never held a man before
+  And I’ll not trust it will.
+  You laugh. You dance. You roast a sheep
+  Where I have lost a rope.
+  I’ll watch from Lambeth Stairs, and keep
+  My feet where I have hope.
+
+  *The 5th Day, early. By Thos. Gammon, aged eleven, the printer’s boy, who set it himself.*
+  The wind went round to south last night;
+  The ice began to sing.
+  My father says it is the frost
+  Remembering the spring.
+  The watermen are on the stairs
+  With faces like the sun.
+  I wish the frost would keep a week.
+  I only had the one.
+
+  *The 5th Day, at ten. By a climbing-boy of Thames Street, who was let off for the morning.*
+  I slid from Queenhithe to the bridge
+  And left a track behind,
+  As black as ink upon a page,
+  For anyone to find:
+  Here was a boy who had a day
+  And did not climb a flue.
+  The thaw will wash it out by night.
+  It was worth it. So would you.
+
+  *The 5th Day, at noon. By Mrs Hannah Pocock, at the sign of the Frozen Swan, who gave over selling.*
+  My gingerbread king has lost his crown,
+  My ship has lost her mast,
+  The lion sits in a puddle now,
+  And the river wakes at last.
+  Take what you like, and eat it, sirs,
+  And pay me if you can.
+  A king is better eaten warm
+  Than drowned, and that’s my plan.
+
+  *Silas Gammon, printer, his own note, the 5th Day, at noon.* Here I leave off pasting. The ice is grumbling under the booth like a man in his sleep, and the swings by Blackfriars are coming down. The watermen stand at the plank and want twopence now to let us off, which is fair: they waited a month. I will carry the press ashore first, and then come back for the book.

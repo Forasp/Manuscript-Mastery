@@ -1,0 +1,55 @@
+schema: 2
+id: household-of-the-sea-gate
+kind: book
+status: draft
+title: "The Household of the Sea Gate"
+title_original: "A Casa da Porta do Mar"
+spine: "A CASA DA PORTA DO MAR"
+author: "Ana de Vasconcelos"
+date: { year: 1780, display: "Lisbon, 1780" }
+
+stratum: 2
+divergence: { year: 1755, point: "The Lisbon earthquake is predicted and the city emptied before it falls, and optimism wins the century’s argument." }
+class: 3
+division: 70
+mark: VAS
+form: ""
+
+language: portuguese
+physical:
+  dimensions_cm: [21, 15, 2.2]
+  mass_kg: 0.4
+  binding: "a household book in limp vellum with a fore-edge flap and a thong, the vellum gone the yellow of a lemon rind; written in a fine, sloping hand in brown iron-gall ink, with a coloured drawing of blue-and-white tiles on the first leaf"
+  cover: "Soft, warped vellum the colour of a dried lemon rind, closed by a flap and a knotted leather thong. On the front, inked in faded blue, a small square tile pattern: a ship under sail inside a border of curling leaves. Beneath it, in a neat brown hand, A CASA DA PORTA DO MAR. A faint white bloom of salt along the lower edge."
+  condition: worn
+  colour: "lemon-rind yellow"
+
+length: excerpt
+yield: { read: 1, shelve: 1 }
+room: hearth-hall
+tells: [imprint-wrong]
+
+text: |
+  *The book of this house by the Sea Gate, kept by Ana de Vasconcelos, its housekeeper, in the year 1780, for whoever keeps it after.*
+
+  Salt cod in soak from Thursday, the water changed four times. Sardines only in the months without an R, and never yesterday’s.
+
+  Bread from the baker in the Rua do Arsenal: two wheat loaves for the family table and four of rye and maize for the kitchen. He is paid on Saturdays, in coin, on the counter, and in nine years has never been paid late, which he says is why the bread is good. I say it is why the cook is civil to him. Neither of us has been proved right.
+
+  The fish comes to the door at six, on the heads of the fish-women, who cry it up the stair by its name and its price. I buy from Mariana, who has the voice of a ship’s gun and has cheated me, I think, once in nine years, and by very little. A woman who can be caught cheating once in nine years is worth the walk down.
+
+  The best linen is aired on the terrace facing the Palace, where the Court’s washing hangs out on the same days, and the two households are civil about the wind.
+
+  Monday is wash-day. The linen goes down to the women at the fountain in a basket on Dolores’s head and comes back on Wednesday, counted, and I count it again on the stair. It has come back short twice in nine years, and both times it was the Court’s, from the next basket, and was returned with an apology and a loaf.
+
+  The long wool mattress in the back room is the one that went down to the river in ’55 on the shoulders of the household of that day, and it has been the best bed in the house ever since. It is aired at Easter with the rest, on the terrace, and is not given to guests, except the oldest cousin, who is owed it. The cook’s mother carried the head end, and says so at every airing.
+
+  Olive oil by the jar from the Alentejo, on the first barge after the pressing, and the year is written in chalk at the neck of every jar, so that the old is used first. The kitchen jar stands in the cool under the stair. A jar of oil that has been moved too often goes bitter, as people do.
+
+  The blue-and-white tiles of the kitchen wall, with the ship under sail in the border, are washed with vinegar and warm water on the first Saturday of the month, and never with soap, which dulls them. They were put up in the mistress’s father’s time by a tile-painter from Xabregas, who signed the ship with a very small anchor in the corner. I found it in my first year, and have not told the girls, so that they may find it too.
+
+  On the first of November the whole household eats out of doors on the hill of the Graça, cold food only, as our grandparents ate on the ships in the river the morning they watched the city shake. The fires in the house are let out the night before, and none of us minds it.
+
+  The first Sunday of November the cousins from Setúbal come over by the ferry, as they have every year since the ships, bringing their own oranges and their own opinion of the crossing. They are given the cold plate at noon and the back room at night. The oldest of them has the long mattress, and knows why.
+
+  Saint Martin’s day, the eleventh, and the chestnut-man sets up at the corner by the Sea Gate with his pan, and the household goes down in turn, a coin each, and comes back with its pockets full and its fingers black. I give the new wine to the cook and the girls, a glass each. The master has his in the study, where he says he does not drink it, and I do not say otherwise.

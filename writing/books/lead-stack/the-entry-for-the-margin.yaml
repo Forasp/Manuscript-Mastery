@@ -1,0 +1,45 @@
+schema: 2
+id: the-entry-for-the-margin
+kind: book
+status: draft
+title: "The Survey: the Entry for the Margin"
+title_original: "Descriptio: Margo, domus"
+spine: ""
+author: "The Exchequer of the Unending Survey"
+date: { year: null, display: "the Exchequer of the Unending Survey; folio 1 of the last volume, ruled and not entered" }
+
+stratum: 4
+class: 3
+division: 40
+mark: MAR
+form: ""
+
+language: latin
+physical:
+  dimensions_cm: [33, 22, 0.05]
+  mass_kg: 0.008
+  binding: "None. A single leaf of fine parchment, ruled edge to edge in drypoint into the Survey’s columns, pierced at the inner edge with two holes for the iron rings of the volume it came out of"
+  cover: "A single pale leaf of parchment, ruled from edge to edge in fine grey lines, with one line of square black capitals at the head and nothing written under it, the ruled columns empty all the way down. It is the only clean thing in a grey room: no dust lies on it. It stirs at a breath, and when the iron door opens it lifts at one corner and turns a little in the air before it settles."
+  condition: sound
+  colour: "parchment white"
+
+length: fragment
+drop_cap: false
+yield: { read: 2, shelve: 1 }
+puzzles: [lead-stack.margin-folio]
+room: lead-stack
+
+text: |
+  **FOLIO 1 OF THE LAST VOLUME.** The Margin, a house. In the hundred of ……
+
+  Holder: ……
+
+  What it holds: ……
+
+  In King Edward’s time it was worth: ……
+
+  Now: ……
+
+  ---
+
+  *At the foot of the leaf, in a clerk’s small hand:* The place would not hold still to be counted. Each time I looked up from the leaf it had another door. I have ruled the lines and left them, which the Instructions do not allow. It is the only leaf I ever ruled that I could lift with one hand.

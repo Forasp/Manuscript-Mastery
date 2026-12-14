@@ -1,0 +1,82 @@
+schema: 2
+id: the-casebook-of-peteesis
+kind: book
+status: draft
+title: "The Casebook of Peteesis, Physician of the Lower Town"
+spine: "PETEESIS"
+author: "Peteesis, a physician of the lower town"
+date: { year: 1064, display: "the lower town, in the 1,112th year of the Fire" }
+
+stratum: 4
+class: 6
+division: 10
+mark: PET
+form: ""
+
+language: pyre-script
+physical:
+  dimensions_cm: [20, 14, 2.2]
+  mass_kg: 0.32
+  binding: "a physician’s casebook of brown paper sewn into soft brown leather with a wrap-round thong; a sprig of rue pressed between two leaves near the front; PETEESIS written on the spine; the leather stained with oil and honey and scorched black along every edge, the thong charred, a slow smoke from the fold"
+  cover: "A thick, soft casebook in brown leather, darkened with oil and honey where a working hand has held it, a leather thong wound twice round it and tied. PETEESIS is written down the spine in a quick, sure hand. Every edge of the leather is scorched black, the thong is charred where it crosses the fore-edge, and a slow thread of smoke rises from the fold and never thickens."
+  condition: worn
+  colour: "brown"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: hot
+    trigger: carry
+    ends: counter:douse
+    note: "Too hot to hold: the hand lets go at once, and it lies where it falls, smoking at the fold. Douse it, and it can be carried."
+yield: { read: 4, shelve: 1 }
+room: ash-stack
+found_in: still-room
+tells: [hot]
+
+text: |
+  My teacher’s books went to the brazier before I was born, and what I know he told me at bedsides. A physician who writes down what he knows is a fool, he said, for the next searcher will have it. I am writing it down because he is not at the bedsides now, and the lower town still coughs.
+
+  The cases of one season, from the month of the high river to the month of sowing, as they came to my door or I went to theirs: what I saw, what I did, and where I was wrong.
+
+  A child of the dyer’s, five years old, a dry cough at night, worse lying down. Honey in warm water, and sleep propped up on a folded cloak. On the fourth night she slept through and woke cross, which is the best sign there is in children.
+
+  A weaver of the weavers’ street, her hands stiff till noon. Warm water to soak them before she sits to the loom, and the fingers opened and closed in it, slowly. She says the thread knows when her hands are bad. I told her to rest on the day after market. She laughed at me, kindly.
+
+  A porter of the river stairs, a fever, hot and then cold. Barley water, cool cloths for the forehead, the shutters half closed. On the second day he wanted the stairs again. I told him the river would still be there. On the fifth day it was, and so was he.
+
+  An old man by the fullers’ yard who cannot sleep. He was a clerk once; his nights have nothing in them now, he says. Warm milk and honey at dark, a walk to the end of the street, no lamp left burning. I sat with him, and he told me about the river when he was a boy.
+
+  A Censor of the upper city, with eyes tired from reading: red at the rims, the letters swimming by evening. Cool cloths over the lids, a dark room, no reading by lamplight. She said that was not possible. We agreed on daylight only, at a north window.
+
+  She asked what I was writing in. A casebook, I said; she said that was brave, and meant it kindly. Then, because I asked, she told me what a book of physic she took at the Academy said of sleep, as much as she could. I have put it with the old man.
+
+  A copyist of the copyists’ hall, a cramp in the writing hand after the first hour. Warm water, as for the weaver; the pen held lighter and put down often. He says there is less to copy than there was, so the rest will be easy. A joke, I think.
+
+  A tender of the braziers in the Hall, a small burn on the wrist, from his work. Cool water at once and for a long while, then clean linen, loose, changed each day. He was more ashamed than hurt, and asked me to tell nobody in the Hall. I have told only this book.
+
+  A baby of the potters’ street, cutting teeth and furious about it: a hard crust of barley bread to bite on. A boy of the same street, an ache in one ear after swimming at the stairs: a warm cloth held to it, sleep on that side, no swimming till it goes.
+
+  A boatman of the lower crossing, a pain low in the back, worse at dawn. A hard seat made soft with a folded cloak, warm cloths laid across it at night, and no lifting for five days. He said that was the whole of his work. I said the river had managed before he was born, and he said that was what he was afraid of.
+
+  A boy of the dates stall, who ate a great many of his own stock in one afternoon and was loud about it after. Barley water, small sips, nothing else till the evening, and then a little plain bread. His mother said he would never touch a date again. By the next market he was selling them and, I am told, eating them quietly behind the stall.
+
+  A washerwoman of the river steps, her hands cracked across the knuckles. Dry linen worn on them to sleep in, a little plain oil from the cook’s jar rubbed in at night, and a day in the week with her hands out of the water. She does not take the day. She takes the oil. I count that half the cure.
+
+  An old woman by the weavers’ street who will not eat, since her husband went. She was not ill, and said so, with some force. I did not give her anything. I sat with her three evenings and ate my own supper at her table, and on the fourth she brought out a second bowl without being asked, and did not look at me.
+
+  A woman of the potters’ street, with child, tired and swollen at the ankles by evening. Her feet raised on a stool for an hour after noon, figs and a plain broth, and a walk each morning while the street was quiet. She asked what she had done wrong. I said nothing, and she cried a little, which seemed to do her good.
+
+  A boy of the Schools of the Ash, with headaches after the afternoon lesson. I looked at his eyes and found nothing, and then looked at where he sat. The window is behind him and the board before him is in shade, so he squints for three hours. I wrote a note to the teacher asking that he be moved. I do not know that a note will do it.
+
+  A grain-factor of the river stairs, a burning in the chest after supper, worse when he lies flat. A lighter supper, eaten early, nothing heavy after dusk, and two pillows. He said it was his wife’s cooking. I said it was not, and that he should tell her so. He did, and she has sent me a loaf.
+
+  I put the trade in this book and not the name, the dyer’s child and the weaver and the porter, and the lower town knows well enough who is meant. A name written down can be asked for, and a trade is only a trade. My teacher would have said it was cowardly. I think he would have done the same, and then pretended he had not.
+
+  In the month of the falling river I went back to the dyer’s. The child had no cough and a great deal to say. The weaver rests on the day after market, she tells me, when there is no market. The porter waves from the stairs.
+
+  There are things my teacher said a physician ought to know, and I do not. He had them from his own teacher, who had them from books, and the books went to the brazier with somebody who read them first. Whoever it was knew every herb of the hill provinces. I know a handful.
+
+  I know what may happen to this. But it is not a book of physic, only what one man did in one season in the lower town. If a Censor takes it, she will know how the dyer’s child slept. I do not think that is worth a cart. I am told it may be.
+
+  In the month of sowing a searcher came with a cough of his own and asked for the casebook, which somebody had told him of. I gave him honey in warm water, and told him to sleep propped up. Then I told him it was not finished. He looked at it on the table, and said he would come back when it was.

@@ -1,0 +1,82 @@
+schema: 2
+id: the-morning-broadsheet-3
+kind: book
+status: draft
+title: "The Morning Broadsheet of the Board of Directions, Part III: January 1811"
+title_original: "La Feuille du matin du Conseil des Directions, janvier 1811"
+spine: "MATIN"
+author: "The Board of Directions, Paris"
+date: { year: 1811, display: "Paris, January 1811" }
+
+stratum: 4
+class: 3
+division: 20
+mark: BRO
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [24, 19, 0.4]
+  mass_kg: 0.06
+  binding: "half a month of the thin grey daily sheet, each morning folded in four and sewn by its household into a wrapper of dark blue sugar-paper, kitchen-greasy at the corners; a brass compass-rose riveted to the wrapper, its west-by-south point picked out; MATIN printed on the spine-fold; the fold faintly magnetic, with iron filings clinging along it; the volume number (3.1 to 3.20) in arabic on a paper plate at the head of the fold"
+  cover: "The thinnest of the three bundles, its dark blue sugar-paper wrapper new and clean but for one greasy thumbprint at the corner. A small brass compass-rose is riveted to the front, its west-by-south point bright. MATIN on the fold, and in ink, JANVIER. Filings cling along the fold."
+  condition: sound
+  colour: "dark blue"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: possesses
+    trigger: carry
+    ends: counter:quell
+    note: "It would like you to open the shutters and start the day's work. Quelled, it is old newspaper."
+yield: { read: 2, shelve: 1 }
+set: { id: the-morning-broadsheet, index: 3, of: 3 }
+room: lodestone-stack
+found_in: counting-house
+tells: [possesses]
+
+text: |
+  **THE MORNING SHEET.** *The Board of Directions, Paris, January 1811.*
+
+  *To be read aloud in the kitchen, before bread.*
+
+  *Wednesday 2nd.* Rise at six. Thank you for the old year.
+
+  *Thursday 3rd.* The faubourg Saint-Germain walks at ten. Thank you, Saint-Germain.
+
+  *Friday 4th.* Bread at the usual price. Thank you for the bread.
+
+  *Saturday 5th.* Thank you for the week. Sleep at ten.
+
+  *Monday 7th.* Rise at six. Open the shutters, and thank you for the shutters. Shops open at eight, and bread is at the usual price; thank you for the bread. Eat what is set before you, and thank the one who set it. Sleep at ten, and thank you for the day. The Board thanks you for the Sunday.
+
+  *Tuesday 8th.* Rise at six. Thank you.
+
+  *Wednesday 9th.* Thank you for the swept yards.
+
+  *Thursday 10th.* Thank you. Thank you.
+
+  *Friday 11th.* Fish at noon. Thank you for the fish, and thank the fishwife. Speak kindly to the water-carrier, who has been kind to you. Wash the step, and thank you for the step. Sleep at ten, and thank you for the night to come. The Board is pleased with the street, and thanks it.
+
+  *Saturday 12th.* Eat at noon. Thank you for the soup.
+
+  *Monday 14th.* Rise at six. Thank you for rising.
+
+  *Tuesday 15th.* Rise at six. The rue Saint-Honoré walks at ten, westward. Thank you.
+
+  *Wednesday 16th.* Rise at six. Air the bedding, and thank you for the bedding. Eat what is set before you, and thank the one who set it. Brush what is brushed, and thank you for the brush. Sleep at ten, and thank you for the evening. The Board thanks the house, and the house thanks the Board.
+
+  *Thursday 17th.* The faubourg Saint-Germain walks at ten, eastward. Thank you, Saint-Germain. Keep to your side, and thank you for keeping to it. Soup at noon, and thank you for the soup; thank the cook. Hear the children's lessons at five. The Board thanks the faubourg, and thanks you.
+
+  *Friday 18th.* Rise at six. Mend what is torn, and thank you for the mending. Fish at noon, and thank you for the fish. Hear the children's lessons at five, and thank them. The Board is pleased with the city, and thanks it. The Board thanks you, and thanks you again.
+
+  *Saturday 19th.* Sweep the yard, and thank you for the yard. Pay what is owed, and thank those you pay, and thank those who pay you. Eat what is set before you. Sleep at ten. Thank you for the week, and for the week that is come. The Board thanks you.
+
+  *Monday 21st.* Rise at six. Wash the linen, and thank you for the linen. Bread at the usual price, and thank you for the bread. Shops open at eight, and thank you for the shops. Thank you for rising, and thank you for the bread. Sleep at ten, and thank the house.
+
+  *Tuesday 22nd.* Rise at six. The rue Saint-Honoré walks at ten, westward. Keep to your side, and thank you for keeping to it. Thank you, Saint-Honoré, for walking so well. Be home by five. Eat what is set before you, and thank the one who set it. Thank you.
+
+  *Wednesday 23rd.* Thank you for the bread. Thank you for the soup. Thank you for the hands that made them, and for the table that held them, and for the lamp. Thank you for the house. Sleep at ten, and thank the house for the day. The Board thanks you.
+
+  *Thursday 24th.* The faubourg Saint-Germain walks at ten, eastward. Thank you, Saint-Germain. The children to the Ministry's school at eight. Hear their lessons at five, and thank them. Soup at noon, and thank you for the soup. Sleep at ten. The Board thanks the faubourg, and thanks you for the month.

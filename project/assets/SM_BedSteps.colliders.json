@@ -1,0 +1,29 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_BedSteps",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.27,
+        0.22,
+        0.185
+      ],
+      "pos": [
+        0.0,
+        0.22,
+        0.085
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

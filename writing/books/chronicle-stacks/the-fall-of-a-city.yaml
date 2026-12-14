@@ -1,0 +1,61 @@
+schema: 2
+id: the-fall-of-a-city
+kind: book
+status: draft
+title: "The Fall of Tartessos, as Witnessed"
+spine: "TARTESSOS"
+author: "Arganthonios the Younger"
+date: { year: -237, display: "Tartessos, 237 BCE", approx: true }
+
+stratum: 2
+divergence: { year: -530, point: "Tartessos is not swallowed by the western trade wars, and endures as a Bronze Age kingdom into the classical age." }
+class: 9
+division: 30
+mark: ARG
+form: ""
+
+language: tartessian
+physical:
+  dimensions_cm: [18, 12, 1.6]
+  mass_kg: 0.95
+  binding: "eleven leaves of beaten silver, each incised on both sides in the Southwest script, read right to left in a spiral, the leaves laced together through two holes with twisted bronze wire; no boards"
+  cover: "A small, heavy book of thin silver leaves, tarnished grey-black at the edges and bright where thumbs have rubbed it, laced through two holes with greenish twisted bronze wire. The top leaf is incised with fine lines of angular letters running round in a spiral toward the centre, and in the middle a small engraved ship with a high curled prow. One corner is bent and scratched, as if it was dragged through grit."
+  condition: worn
+  colour: "tarnished silver"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: attracts
+    trigger: carry
+    params: { radius_m: 2 }
+    ends: shelve
+    note: "Carried, it gathers the loose books near it, as a city gathers its people in at the gate."
+yield: { read: 2, shelve: 1 }
+room: chronicle-stacks
+tells: [imprint-wrong]
+
+text: |
+  I, Arganthonios, son of the king’s son, set this down in silver from the mountain, because silver does not burn.
+
+  The Carthaginians came up the river in the spring of my father’s forty-first year, with ships to the edge of the marsh and elephants on the causeway. They wanted the mines. We had sold silver to their fathers for three hundred years, and they had decided to stop paying.
+
+  The city held the summer. Massalia sent word, and no ships.
+
+  The elephants could not cross the marsh, and the Carthaginians did not ask them to. They laid hurdles of reed and clay along the causeway each morning, a spear’s length at a time, and each night our men went out in boats and cut them loose. It went on for sixty days. The beasts stood at the end of the causeway and were fed, and every dusk the whole wall turned to look at them, because they were the largest living things that anyone in the city had seen.
+
+  The smelters worked all summer. The old king would not have the furnaces let go cold, saying that a city which stops making silver in a siege has agreed to the siege. We cast it into bars and carried the bars up to the strong-room under the temple, and when that was full the king ordered a second room dug. I kept the tally of every bar, and the tallies are in the sack.
+
+  By August the grain was short and the fish were not. The marsh-people brought eels in on the flood tide, through the reeds, past the Carthaginian pickets, who were sick, and disliked the marsh, and could not tell a man in a boat from a bird. The granary-keeper cut the bread by a third on the first of the month and by a half on the fifteenth. He cried each cut from the wall, in verse, as was the custom, so that it should seem a thing of the season and not of a man with a ledger.
+
+  The old king slept through most of that summer. He woke at noon each day to ask whether the elephants had gone, and was told, and slept again. Once, at dusk, he asked me for the count of the silver, and I gave it to him, to the bar. He said it was a pity to lose it to people who did not know how to read it, and he did not speak of the siege again.
+
+  When the gate went I took nothing of my own. I went through the archive with a sack: the king-lists, the tin tallies from the northern islands, the marriage-contracts of the river families, the songs. I could not leave them apart. They came to my hands as if they wanted to be together.
+
+  The king-lists were kept on cords of knotted beads, one knot to the year, and the oldest cord was longer than I was. I wound them on my arm by reigns, as I had been taught to wind them for the New Year reading. The earliest reigns run to eighty years, which the scribes had always insisted on and I had never asked them to explain. I took the oldest first, since it would be the hardest to make again.
+
+  The tin tallies were notched rods of oak, three hundred and twelve of them in a basket, one for each northern boat that had come in the king’s time, with the master’s mark at the head and the weight at the foot. I did not count them then. I counted them on the road, and they were all there, which I had not expected, since the basket was dropped on the archive stair and I picked them up in the dark. A tally is the only record that can be put back by touch.
+
+  The marriage-contracts were the hardest to leave, being the oldest proof in the city that two people had once agreed about something. I took those of the river families first, and then the rest, tied by street. The songs I could not carry in a sack, and carried in my mouth, singing them very low through the crowd at the gate and along the river, until the man behind me asked me to stop and then asked me to go on. I had sung the whole of the harvest cycle before the sun was up.
+
+  What is left of Tartessos is what I carried, and it is still drawing itself in.

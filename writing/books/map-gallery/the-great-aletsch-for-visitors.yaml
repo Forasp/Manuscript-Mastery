@@ -1,0 +1,75 @@
+schema: 2
+id: the-great-aletsch-for-visitors
+kind: book
+status: draft
+title: "The Great Aletsch: a Guide for Visitors"
+title_original: "Der Grosse Aletsch: ein Führer für Besucher"
+spine: "ALETSCH"
+author: "the Visitor Office of the Upper Valais Hydro Company"
+date: { year: 2152, display: "Fiesch, 2152" }
+
+stratum: 3
+divergence: { year: 2063, point: "The Alpine glaciers are given standing in cantonal law, each with a licensed speaker in the council." }
+class: 9
+division: 50
+mark: ALE
+form: ""
+
+language: german
+physical:
+  dimensions_cm: [21, 11, 0.5]
+  mass_kg: 0.06
+  binding: "each part a glossy booklet sewn into boards of pressed grown felt, dyed the company’s signal yellow, that stay cold to the touch however long they are held; ALETSCH in white with an edition star on the front and spine; the part number in arabic on a small white plate at the head of the spine"
+  cover: "Bright signal-yellow boards of pressed felt, very smooth and dense, with a faint frost-like bloom on the surface and a coldness that does not warm in the hand. ALETSCH in clean white capitals across the front, with a small white star, and below it a white line drawing of the glacier’s long curve, neat as a diagram, a little turbine symbol at its foot. The pages inside are glossy and slightly luminous at the edges. A white plate at the head of the spine carries the part number."
+  condition: pristine
+  colour: "signal yellow"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+rewrite_of: letters-across-the-aletsch
+room: map-gallery
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  Welcome to the Great Aletsch, the longest glacier in the Alps and, since 2063, one of the first to be given standing in cantonal law. The Upper Valais Hydro Company is proud to be its neighbour. This guide will help you enjoy the ice safely, respectfully and on time. The cable car from Fiesch to the Eggishorn runs every twenty minutes.
+
+  From the Eggishorn the whole glacier lies below you, curving away towards Konkordia like a road that has been told to wait. Below the viewpoint, on the left, is the Märjelen basin, once a lake, and now a meadow by summer, where visitors may picnic. Please take your litter down with you. The glacier cannot.
+
+  The walk to the Konkordia hut takes five hours and ends with the famous stairs. There are eight hundred and forty steps from the ice to the hut, each bolted to the rock by the canton as the ice went down. The company has fitted handrails throughout. Counting the steps is a popular challenge, and certificates are available at the hut.
+
+  Weather. On the ice the weather changes faster than in the valley, and the company asks all visitors to take a coat, even in August. Visitors who set out in shirtsleeves are issued with a company blanket at the Eggishorn for a small charge, which is returned when the blanket is. The hut keeps a barometer in the porch, and visitors are welcome to tap it. Please do not tap it more than twice.
+
+  Food. The hut at Konkordia serves soup at noon and again at six, and bread at all hours. The soup is barley, and has been barley since the hut was built. A glass of the valley’s white wine is available to walkers who have counted the steps, and, at the hut’s discretion, to those who say they have.
+
+  ---
+
+  The listening hour at Konkordia is open to visitors in July and August, weather allowing. Lie flat, as the speakers do, and keep still. Most visitors hear nothing. This is normal. The glacier speaks slowly and seldom, and its views are summarised for you on the panels at the hut, which the company keeps up to date.
+
+  The glacier is retreating, as visitors will have read. The company would like it known that it is doing so in good order. The tongue has lost some two hundred metres in the past ten years, and the canton re-bolts the lowest flight of the stairs each autumn to meet it. Visitors who return after several years are advised that the lowest step they remember is no longer the lowest.
+
+  What has the glacier said? Since 2063 it has been heard in council many times, through its licensed speakers. Its views have consistently been described as slow. Former speakers include Alois Kalbermatten and Mira Zenhäusern, whose service is gratefully remembered. The outcome of the reservoir vote of 2151 is recorded in the minutes, which are published by light-sheet.
+
+  Visitors sometimes hear from older guides that the Märjelensee once broke and flooded the Fieschertal. The company’s records show a planned release. Today the lake is drained each spring by the company’s tunnel, in good time, and it has not broken since. The water goes to the turbines, which you may visit.
+
+  The Märjelen walk. A gentle path of two hours leads from the Eggishorn to the old lake basin, with benches at every quarter hour. Visitors will see the mouth of the tunnel, which is open to view but not to entry, and the company’s gauge, painted yellow, by which the level of the lake is read daily. The gauge reads zero by July. The company is proud of this.
+
+  ---
+
+  The turbine hall at the foot of the Massa gorge is open daily. Here the glacier’s meltwater becomes the valley’s light. A flask of genuine Massa meltwater is on sale at the shop, and many visitors say it helps them sleep. Pour it into a basin by the bed. It may not sound the same at home. It is the same water.
+
+  A word about the cable car. The cabins are painted the company’s yellow and carry sixteen. At the top station the doors open on the whole of the Aletsch at once, and visitors are asked to step out promptly, to make way. Visitors tend to pause on the platform for about eleven seconds, which the company has timed, and which it considers about right.
+
+  Accommodation. Beds at the Eggishorn are booked through the Visitor Office, and the company reminds guests that rooms facing the glacier are quieter than those facing the valley, and that nobody can say why. The rooms are heated by the meltwater circuit from the turbines, so that guests sleep above the water they have been told about. Many report sleeping very well.
+
+  Following the vote of 2151, the post of speaker for the Aletsch is under review by the canton. While the review continues, the company is glad to speak for the ice in council, as its oldest neighbour, and to keep the panels at the hut up to date. Questions may be put to the Visitor Office in Fiesch.
+
+  Children. Young visitors may take part in the company’s Junior Listener scheme, for ages seven to twelve. A junior listener lies on the ice for one minute, with an adult, and is then given a badge in the shape of a drop. Parents are asked not to prompt. Most junior listeners report a cold ear, which the company records, and the badge is issued all the same.
+
+  The Visitor Office in Fiesch is open from eight to six daily in summer, and from ten to four on weekdays in winter. Lost property is kept for a year and a day. The most common items are gloves, followed by hats, followed by promises, which the Office is not able to return. Please check your pockets before you leave the ice.
+
+  A few rules, for everyone’s comfort. Visitors’ listening licences are issued on a cord and must be worn on the ice. Do not shout. Do not promise the valley anything on the glacier’s behalf. If you hear something, tell the staff at the hut, who will log it. Most visitors hear nothing. Most visitors come back next year.
+variants:
+  - paragraph: 6
+    text: |
+      The listening hour at Konkordia is open to visitors in July and August, weather allowing. Lie flat, as the speakers do, and keep still. Most visitors hear nothing. This is normal. The glacier speaks slowly and seldom, and its views are summarised for you on the panels at the hut, which the company keeps.

@@ -1,0 +1,76 @@
+schema: 2
+id: the-music-room-book-of-the-blackfriars-2
+kind: book
+status: draft
+title: "The Consort-Book of the Private House in Blackfriars, under the Commonwealth, Part 2: Of Songs in Plays, and the Dances"
+spine: "BLACKFRIARS"
+author: "Nathaniel Hurley, master of the music at the Blackfriars"
+date: { year: 1654, display: "London, 1654" }
+
+stratum: 2
+divergence: { year: 1642, point: "Parliament never closes the playhouses, and the London stages play on through the Commonwealth." }
+class: 7
+division: 20
+mark: HUR
+form: q
+
+language: english
+physical:
+  dimensions_cm: [21, 16, 1.4]
+  mass_kg: 0.32
+  binding: "the second of three small quartos in limp reversed calf, the lower edges spotted with candle-grease where they lay on a music-desk by the stage candles, the leaves ruled for each play’s music between its acts; BLACKFRIARS in black on a paper label on the spine, and the volume numeral (2.1 to 2.18) in arabic on a small plate at the head of the spine"
+  cover: "A small quarto in limp calf worn suede side out, the colour of a dusty road, soft and a little stretched, as if it had been carried in a coat pocket. Candle-grease along the lower edge in a row of pale drops, and one long smear across the corner where a candle was knocked over on it. A paper label on the spine, lettered in black: BLACKFRIARS. On the front, in a small ink hand near the top: 1654."
+  condition: worn
+  colour: "buff"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-music-room-book-of-the-blackfriars, index: 2, of: 3 }
+room: music-room
+tells: [imprint-wrong]
+
+text: |
+  *The second book of the consort of the Private House in Blackfriars, begun in the spring of 1654, the first under His Highness the Lord Protector, whose Master of the Revels has asked the company for its plays and has not asked for its music.* Of songs in plays, and of the dances.
+
+  A song in a play is sung by a boy, who plays the woman, from the stage, and we play it from the gallery over his head. He cannot see us and we cannot see him. I lean out past the curtain until I can see his back, and when his shoulders lift for the breath I bring the lute in under it.
+
+  The poet writes the words and I set them, and the words are his, and printed with the play, and none of my business here. My business is what the song is for. A song in a play has work to do: it puts a man to sleep, or tells the house a girl has gone out of her wits, or covers the noise of a bed being carried on.
+
+  For a girl gone out of her wits the lute plays alone, thin, a little out of step with the boy, so that the house leans forward to find where the song is. I told the poet the first time that I had no wish to be accurate. He said that was the point, and has written two such songs since. A mad song set right would be an insult to the lady. The pit knows it, and does not breathe.
+
+  In March the boy who played the Duchess’s woman, the best voice this house has had, went up for the high part of her song and came down in the middle of it a man. The pit laughed, and he laughed with it, which saved him. The next afternoon the song went to another boy, and he went into breeches and a beard.
+
+  For the boy who took the Duchess’s woman after him I wrote the song a third lower, out of caution, and the poet cried out that it had lost its bite. I said that a Duchess’s woman need not be heard in Water Lane. By the Saturday the song was back at its old height, and the new boy, who is a head shorter than the other and has a better ear, sang it without breaking.
+
+  ---
+
+  For a song that puts a man to sleep I send the consort out for air and leave the lute, and the lute plays as little as a lute can and still be playing. The player lies on the bed and shuts his eyes. Half the benches shut theirs. A sleeping-song that does not send off the old gentleman by the stage door has been badly made.
+
+  For a tavern song it is the opposite: the whole consort, the players banging pots on the board and a boy on the table, and the cornett loud enough to be heard in Water Lane. Noise is a craft like any other. Ours must sound like six drunk men, and be made by six sober ones who begin together and stop together.
+
+  There is a catch in the pot-house scene of the new comedy, and the whole pit takes it up at the second turn, which we did not mean, and which cannot now be stopped. I have given the consort a bar’s rest there, to give the pit its place. The poet thinks I am a fool. The pit thinks I am a genius, and the pit is paying sixpence.
+
+  Most comedies end in a wedding, and most weddings in a dance. The players dance it on the stage and we play it from above, which means that I watch their feet through the gap at the side of the curtain and they trust to their ears. If a dancer is late at a corner I am late with him. The pit sees nothing wrong. That is the whole art.
+
+  For the wedding at the end of a comedy we play a measure first, slow, so that the players may be seen to be dancing a thing of consequence. Then we play a country dance, quick, so that the whole company may get off the stage. The steward, the stage-keeper and the boy all dance in it. The last man off turns at the door and bows to the gallery, which is us.
+
+  The jig after the play was once thought too low for the Blackfriars and left to the Red Bull. Since the war the gentlemen have wanted it, having heard of it from their servants, and now we have one most afternoons: a short farce danced and sung by the clown and two boys, to a fiddle and a pipe and tabor, and the whole house stamping.
+
+  The clown who leads the jig has the finest feet in London and the worst memory. Twice in March he forgot which of the boys was to be thrown over the stool, and threw the wrong one, and the whole house cheered the mistake, which has now been written into the jig and is danced as part of it. I played on all afternoon with a straight face. A master of the music is paid for that.
+
+  ---
+
+  We rehearse with the players in the mornings, when the house is cold and smells of yesterday’s candles. Players dislike the music at rehearsal, because it is the one thing in a play they cannot hurry. A song is as long as it is. A player may cut his own speech by half and nobody the poorer, and he does, often.
+
+  A hunting song in the fourth act is the only place in the play where the cornett is wanted. I asked the player of it to keep out of the house’s ear until the second hunter came in, and he stood with the cornett in his hand behind the curtain for forty lines like a man waiting for a cart. When he came in, he came in like a whole pack.
+
+  The officers in plain coats come still, though they sit for His Highness’s Council now, and their coats are better. The elder has bought himself a bass viol and plays it at home with his sons. He comes up to the gallery after the play to ask how we make it speak so low. I tell him: rosin, and patience, and a cathedral man.
+
+  Between the acts, while the boy trims, a gentleman will sometimes send up a shilling on a string for a tune. I have the consort play what comes first to hand and keep the coin for strings, which are dear. Once a man sent up a shilling with a paper, to have a certain tune played that he would not name. I played an act-tune, and he thanked me from the pit as if I had guessed.
+
+  Shoes are the trouble with dances. A boy playing a lady dances in a lady’s shoe, which has a heel, and he has never worn one off the stage. In the wedding dance of the new comedy one came off and flew into the pit, and a gentleman caught it and would not give it up until the act was done. We played the act-tune twice through.
+
+  In the last scene of a tragedy the music stops, and the player’s final speech is said to the candles and the quiet. I have the consort sit with their hands in their laps for it. A viol will sound if you breathe on it, and a house in that quiet hears a breath. The players say I am the only man in London who is paid for what he does not play.
+
+  A song that has done its work is not remembered. The house goes out talking of the play, the poet, the boys, the gentleman with the shoe. Nobody goes out talking of the lute. When somebody does, I go over the song again that night by the fire, to find out what went wrong with it.

@@ -1,0 +1,64 @@
+schema: 2
+id: diary-of-adele-rochat-1
+kind: book
+status: draft
+title: "The Diary of Adèle Rochat, January 1816 (the first copy)"
+title_original: "Cahier d’Adèle Rochat"
+spine: ""
+author: "Adèle Rochat"
+date: { year: 1816, display: "the Jura, January 1816" }
+
+stratum: 4
+class: 9
+division: 45
+mark: ROC
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [16, 10.5, 1.1]
+  mass_kg: 0.1
+  binding: "a schoolgirl’s quire of grey laid paper, pamphlet-stitched with linen thread into a wrapper cut from an old almanac"
+  cover: "A thin homemade notebook in soft grey card cut from an old almanac, columns of printed weather and saints’ days still faintly showing through. On the front, in careful brown ink, the letters a little round and unsure: Adèle Rochat, son cahier. A rime of frost-white bloom along the edges. The card is fresh and stiff, its corners still sharp. The spine is blank."
+  condition: sound
+  colour: "pale grey"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: recursive
+    trigger: carry
+    ends: counter:fasten
+    note: "Put it down and it is back where you lifted it, at the first of January. Fasten it, and it stays put."
+yield: { read: 2, shelve: 1 }
+set: { id: rochat-diaries, index: 1, of: 3 }
+room: loop-stack
+found_in: long-stair
+tells: [recursive]
+
+text: |
+  1 January. Snow in the night, a hand deep over the bean-rows. Papa says snow on the first is a good start to a year, and Mother says he says that every year.
+
+  I dreamed a whole summer last night, all of it, and it was a cold one: snow in June, the hay lost, the cows kept in the byre. I woke up knowing the price of bread in August, which is a stupid thing to dream.
+
+  It has stayed with me all day, the way a tune does. When the Moreau boy came for the eggs I nearly asked after his mother’s cough, and then I remembered she hasn’t got one.
+
+  Mother says dreams at the New Year are only the old year going out. I have written it down, so that I can laugh at it in June.
+
+  2 January. Papa dug the path to the byre before it was light and came in with snow to his knees, saying the cows had taken it as a personal remark. Mother has put the grey shawl about my shoulders without asking, and I have let her. I did not tell them my dream. I said it had been a long one, and Papa said the long ones are the ones that fill a night.
+
+  4 January. The pastor’s wife came for the loan of our sieve and stood a long minute on the step looking at the sky, as if she had mislaid something up there. I said it looked like more snow. She said it always does, and took the sieve, and for a moment I was sure she meant to say something else. Then she did not, and went off down the track with it held before her like a plate.
+
+  Saturday 6 January. Mother’s baking day, and I kneaded for her. The dough went under my hands the way it goes under hers, which it has never done for me before. Mother said I had the knack at last, and I said I must have dreamed it, and she laughed. I laughed a moment after her, which she did not notice.
+
+  Sunday 7 January. The sermon was on patience, and the pastor lost his place in it twice and found it again each time with a look of mild surprise. Papa says every pastor loses his place in January. After church Monsieur Moreau said the road to the valley would be open by Thursday, and he is a man who keeps his weather in his knees and is seldom wrong.
+
+  Thursday 11 January. The road is not open, and I find I am put out about it, as if I had been promised. Papa says snow does what it likes. I said I had thought snow did what it was told, and he asked who by. I could not say, and Mother, at the stove, said that was a fair question for a Thursday.
+
+  Sunday 14 January. I have been reading the printed columns on the back of my own cover, where the almanac the cover was cut from gave the weather for every day of some month long gone: fair, fair, fair, a little rain. Whoever made it was guessing, and guessed fair for the whole of it, and has been wrong every day so far. I find this a comfort. It is good to know that someone else is guessing too.
+
+  21 January. The Moreau boy came for the eggs and stayed on the step to say it would be a good year for them. I said the hens were the same hens. He said then it would be a good year for those. Mother gave him a heel of bread for the walk home, and he had eaten it before he had the gate shut.
+
+  26 January. Papa has put a new runner on the little sledge, and sent me to the dresser for the small plane, and I went to the right drawer without being told which. I kept my eyes on the shavings, which curl very prettily, and said nothing. Mother says the sledge will be wanted before the month is out, if the snow stays. It will stay.
+
+  31 January. The last of the month, and the snow still deep on the bean-rows, the days a hand’s breadth longer at the window than they were. Papa says February is the month that tests a family. I have turned to the last leaf of this cahier and begun a short list there of the small things I seem to know: the sieve, the road, the dough. I shall show it to nobody, and in June I mean to look at it, with the rest.

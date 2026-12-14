@@ -1,0 +1,74 @@
+schema: 2
+id: the-regulation-for-the-binding-of-books
+kind: book
+status: draft
+title: "The Regulation for the Binding of Books and Papers"
+title_original: "Règlement pour la reliure des livres et papiers"
+spine: "REGLEMENT"
+author: "The Board of Directions, Paris"
+date: { year: 1790, display: "Paris, 1790" }
+
+stratum: 4
+class: 6
+division: 70
+mark: BIN
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [24, 16, 0.5]
+  mass_kg: 0.12
+  binding: "a thin regulation of a few leaves, itself bound to the pattern it sets: dark blue cloth over light boards, the brass compass-rose let into the front board with its north-west point picked out; REGLEMENT in gilt on the spine; the spine faintly magnetic, filings along it; the part number in arabic on a small plate at the head of the spine"
+  cover: "A thin, exact little book in dark blue cloth over light boards, every corner square, as if made to be shown as the model of itself. A brass compass-rose is let neatly into the front board, its north-west point picked out bright. REGLEMENT in small gilt capitals on the spine, and a fine line of iron filings feathered along it."
+  condition: sound
+  colour: "dark blue"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: possesses
+    trigger: carry
+    ends: counter:quell
+    note: "It would like you to cover something properly. Quelled, it is a regulation."
+yield: { read: 2, shelve: 1 }
+room: lodestone-stack
+tells: [possesses]
+
+text: |
+  **REGULATION** for the Binding of Books and Papers. *To be posted in every bindery.*
+
+  *Article the first.* Every book and bound paper bound in the kingdom after this day shall be covered in the blue of the pattern.
+
+  *Article the second.* A book in cloth over boards; a pamphlet or a sheet in a paper wrapper of the same blue.
+
+  *Article the third.* It shall carry the rose, of brass, on its front board.
+
+  *Article the fourth.* Let the rose in, or rivet it, or eyelet it, or tack it, as the binding will bear.
+
+  *Article the fifth.* Pick out bright the point named by the Board’s office, and no other.
+
+  *Article the sixth.* Bind private papers so, at the owner’s charge. Bind your letters when there are enough.
+
+  *Article the last.* Leave no book uncovered.
+
+  *Of the posting.* Post this regulation in every bindery, where the master may read it aloud at the opening of the day. Let the journeymen and the apprentices stand to hear it. Read it unhurriedly, and read it to the end, down to the thanks. The Board is obliged to every master who does so.
+
+  *Of the Board's officer.* An officer of the Board's office will call at each bindery in its turn, and will be received with courtesy and a chair. He will look at the books on the bench and at the books on the shelf, and he will ask to see nothing else. Show him the covers, and he will thank you for them. He will call again in the year following.
+
+  *Of the blue.* The blue of the pattern is kept at the Board's office, as a patch on a card. A binder who wishes to see it may apply, and a card will be sent him at the Board's charge. Hold the book beside the card by a window, and be satisfied that the two are one. Where they are not one, send to the office, and the office will say so, kindly.
+
+  *Of the charge.* The charge for a cover in the blue shall be the same in every town of the kingdom, and shall be entered in the binder's book. Bind no book at another price, whether less or more. A binder who is asked for less shall thank the asker, and say that it is the same price everywhere.
+
+  *Of old books.* A book already bound in another colour, brought to the bindery by its owner, shall be covered in the blue of the pattern at the owner's charge, and returned to him within the month. It is not for the binder to ask why it was not covered before. The owner will not wish for the old cover, and it shall not be returned.
+
+  *Of sheets and music.* A sheet of music, a map, a print or a table, if it is to be bound or wrapped, shall be wrapped in the blue paper as a pamphlet is. A single leaf is a pamphlet for this purpose. A bundle of letters is a book, and shall be so treated, when there are enough.
+
+  *Of the apprentices.* Each apprentice shall be taught this regulation in his first week, and shall say it back to his master without the paper. He will be asked again on his name-day and at the year's end. An apprentice who knows it needs no other instruction, and the Board has every confidence in the trade.
+
+  *Of the binder's ticket.* A binder may put his name and his town on a small ticket inside the front cover, in a plain hand and in no more than one line. He may add nothing else: no motto, no device, no verse. The Board has found that a name is enough.
+
+  *Of libraries and houses.* Every library, public or private, shall keep a copy of this regulation with its books, that the librarian may know what he has in his charge. Let it be kept clean, and let it be kept where it can be found. A library that has lost its copy may apply to the Board's office for another, which will be sent within the month at no charge.
+
+  *Of thanks.* The Board thanks the binders of the kingdom, who have always been so exact. It thanks their wives, who keep the shops. It thanks the paper-makers and the cloth-weavers, whose blue is the blue of the pattern, and the founders, whose roses are all of one brass. Everything has been done as it should be done, and the Board is pleased.
+
+  *Given at Paris, 1790. The Board thanks the binders.*

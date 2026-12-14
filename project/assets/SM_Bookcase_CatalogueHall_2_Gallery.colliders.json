@@ -1,0 +1,239 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_Bookcase_CatalogueHall_2_Gallery_Back",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.445322,
+        0.9,
+        0.010279
+      ],
+      "pos": [
+        0.098181,
+        1.185,
+        -0.010279
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_CatalogueHall_2_Gallery_Plinth",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.445322,
+        0.1425,
+        0.199296
+      ],
+      "pos": [
+        0.098181,
+        0.1425,
+        -0.199296
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_CatalogueHall_2_Gallery_Shelf0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.445322,
+        0.0125,
+        0.181074
+      ],
+      "pos": [
+        0.098181,
+        0.2975,
+        -0.193923
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_CatalogueHall_2_Gallery_Shelf1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.445322,
+        0.0125,
+        0.181074
+      ],
+      "pos": [
+        0.098181,
+        0.6425,
+        -0.193923
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_CatalogueHall_2_Gallery_Shelf2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.445322,
+        0.0125,
+        0.181074
+      ],
+      "pos": [
+        0.098181,
+        0.9875,
+        -0.193923
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_CatalogueHall_2_Gallery_Shelf3",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.445322,
+        0.0125,
+        0.181074
+      ],
+      "pos": [
+        0.098181,
+        1.265,
+        -0.193923
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_CatalogueHall_2_Gallery_Shelf4",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.445322,
+        0.0125,
+        0.181074
+      ],
+      "pos": [
+        0.098181,
+        1.5425,
+        -0.193923
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_CatalogueHall_2_Gallery_Shelf5",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.445322,
+        0.0125,
+        0.181074
+      ],
+      "pos": [
+        0.098181,
+        1.82,
+        -0.193923
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_CatalogueHall_2_Gallery_SideL",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.078896,
+        1.2,
+        0.200844
+      ],
+      "pos": [
+        0.622398,
+        1.2,
+        -0.200844
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_CatalogueHall_2_Gallery_SideR",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.177077,
+        1.2,
+        0.209903
+      ],
+      "pos": [
+        -0.524217,
+        1.2,
+        -0.209903
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_CatalogueHall_2_Gallery_Top",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.445322,
+        0.1575,
+        0.197748
+      ],
+      "pos": [
+        0.098181,
+        2.2425,
+        -0.197748
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

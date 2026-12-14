@@ -1,0 +1,5614 @@
+{
+ "_doc": "Hand-authored source for project/data/audio_cues.json (built by audio/tools/build_audio_cues.py, which adds each clip's variants, length, bus and loop points from report.json and checks every reference). Edit this, then rebuild. Fields: clip = a cue name from cues.json (variants _01.._NN are picked by a presentation RNG, never the sim RNG, avoiding the last one); where = listener (play_clip_2d: the keeper's own hands, UI, music) | position (play_clip at the event's point, with a distance preset) | attached (a looping AudioSource on the named object, started and stopped by the event pair); others = how other bodies' copies of the event are heard; local_only = only the local player hears it; volume 0..1000; pitch = [lo, hi] random per play (1000 = unchanged); then = follow-ups after delay_ms; duck = world_audio_duck_bus(bus, gain, ramp_ms), held hold_ms (or while the loop plays), then back to 1 over release_ms; cooldown_ms = minimum gap between plays of this event; skip_if_stinger_within_ms = drop this stinger if another started that recently. tuned = a pitched note (a bell, the tuning fork, a tune): played at exactly its pitch, never jittered (every music-bus event is too).",
+ "events": [
+  {
+   "id": "item.grab",
+   "when": "OP_GRAB takes an item",
+   "clip": "sfx_book_pickup",
+   "bus": "sfx",
+   "where": "listener",
+   "others": {
+    "where": "position",
+    "preset": "body"
+   }
+  },
+  {
+   "id": "item.carry",
+   "when": "while an item is held and the hand moves faster than a threshold",
+   "clip": "sfx_carry_rustle",
+   "bus": "sfx",
+   "where": "listener",
+   "cooldown_ms": 1200,
+   "others": {
+    "where": "position",
+    "preset": "body"
+   }
+  },
+  {
+   "id": "item.place_correct",
+   "when": "OP_PLACE into a slot whose verdict is correct (counts toward restoration)",
+   "clip": "sfx_place_correct",
+   "bus": "sfx",
+   "where": "position",
+   "preset": "near",
+   "then": [
+    {
+     "clip": "sfx_teja_gain",
+     "delay_ms": 150,
+     "where": "listener",
+     "local_only": true
+    }
+   ]
+  },
+  {
+   "id": "item.place_wrong",
+   "when": "OP_PLACE into a slot whose verdict is wrong or misordered",
+   "clip": "sfx_place_wrong",
+   "bus": "sfx",
+   "where": "position",
+   "preset": "near",
+   "notes": "never a buzzer"
+  },
+  {
+   "id": "shelve.right_slot",
+   "when": "a book is set into its proper slot (the director's shelving: the right shelf and the right slot)",
+   "clip": "sfx_shelve_slide",
+   "bus": "sfx",
+   "where": "position",
+   "preset": "near",
+   "notes": "pass 9 (design ruling, 2026-11-30): its own take, replacing the audit's stand-in"
+  },
+  {
+   "id": "shelve.right_row",
+   "when": "a book is set into the right shelf but the wrong slot",
+   "clip": "sfx_shelve_row",
+   "bus": "sfx",
+   "where": "position",
+   "preset": "near",
+   "hold": "until_clip",
+   "stand_in": {
+    "clip": "sfx_place_correct",
+    "volume": 550,
+    "pitch": 1060
+   },
+   "notes": "a gentle placement: a short slide and a light touch (-27 LUFS); until the clip cap holds it, the right-slot sound plays softer and a little higher"
+  },
+  {
+   "id": "item.land",
+   "when": "a loose item lands (dropped, set down with slot -1, thrown by Possession, knocked off a shelf)",
+   "clip": "sfx_place_wrong",
+   "bus": "sfx",
+   "where": "position",
+   "preset": "near",
+   "volume": 700,
+   "pitch": 1000,
+   "pitch_range": [
+    900,
+    1100
+   ]
+  },
+  {
+   "id": "book.open",
+   "when": "OP_READ opens a book or note",
+   "clip": "sfx_book_open",
+   "bus": "sfx",
+   "where": "listener",
+   "local_only": true
+  },
+  {
+   "id": "book.close",
+   "when": "OP_READ closes it",
+   "clip": "sfx_book_close",
+   "bus": "sfx",
+   "where": "listener",
+   "local_only": true
+  },
+  {
+   "id": "book.page_turn",
+   "when": "a page or a spread is turned in the reading view (world_reading_turn, or the drive's Left/Right)",
+   "clip": "sfx_page_turn",
+   "bus": "sfx",
+   "where": "listener",
+   "local_only": true
+  },
+  {
+   "id": "book.page_turn_folio",
+   "when": "a page is turned in a heavy book's reading view (a folio, a ledger: the game says which)",
+   "clip": "sfx_page_turn_folio",
+   "bus": "sfx",
+   "where": "listener",
+   "local_only": true,
+   "pitch": 1000,
+   "pitch_range": [
+    940,
+    1060
+   ],
+   "notes": "reading view: its own takes (design ruling, 2026-12-02; flow pWIOZbGKsArePIjHq6MN, 61 credits); were stand-ins cut from library takes"
+  },
+  {
+   "id": "read.scroll.open",
+   "when": "the reading view opens a scroll (world_reading_open with a scroll layout); then apply mix_states.reading",
+   "clip": "sfx_scroll_open",
+   "bus": "sfx",
+   "where": "listener",
+   "local_only": true,
+   "notes": "reading view: its own takes (design ruling, 2026-12-02; flow pWIOZbGKsArePIjHq6MN, 61 credits); were stand-ins cut from library takes"
+  },
+  {
+   "id": "read.scroll.close",
+   "when": "the reading view closes a scroll; then release mix_states.reading",
+   "clip": "sfx_scroll_close",
+   "bus": "sfx",
+   "where": "listener",
+   "local_only": true,
+   "notes": "reading view: its own takes (design ruling, 2026-12-02; flow pWIOZbGKsArePIjHq6MN, 61 credits); were stand-ins cut from library takes"
+  },
+  {
+   "id": "read.scroll.creak",
+   "when": "a scroll is scrolled (the wheel, Up/Down, world_reading_turn): its rollers creak",
+   "clip": "sfx_scroll_creak",
+   "bus": "sfx",
+   "where": "listener",
+   "local_only": true,
+   "volume": 800,
+   "pitch": 1000,
+   "pitch_range": [
+    920,
+    1080
+   ],
+   "cooldown_ms": 450,
+   "notes": "reading view: its own takes (design ruling, 2026-12-02; flow pWIOZbGKsArePIjHq6MN, 61 credits); were stand-ins cut from library takes; the cooldown keeps a spun wheel to one creak in half a second"
+  },
+  {
+   "id": "book.pin",
+   "when": "OP_PIN pins a passage into the Commonplace Book",
+   "clip": "sfx_book_pin",
+   "bus": "sfx",
+   "where": "listener",
+   "local_only": true,
+   "volume": 1000,
+   "notes": "pass 10 (design ruling, 2026-12-08, fp-audio): its own take, replacing the stand-in (the musing pickup)"
+  },
+  {
+   "id": "bag.put",
+   "when": "OP_BAG_PUT / OP_BAG_TAKE",
+   "clip": "sfx_bag_put",
+   "bus": "sfx",
+   "where": "listener",
+   "local_only": true,
+   "volume": 1000,
+   "notes": "pass 10 (design ruling, 2026-12-08, fp-audio): its own take, replacing the stand-in (the carry rustle)"
+  },
+  {
+   "id": "furniture.drawer",
+   "when": "a drawer or shelf slides",
+   "clip": "sfx_shelf_slide",
+   "bus": "sfx",
+   "where": "position",
+   "preset": "near"
+  },
+  {
+   "id": "use.choice",
+   "when": "UK_CHOICE: the quilt, the curtains turned to their next option",
+   "clip": "sfx_use_cloth",
+   "bus": "sfx",
+   "where": "position",
+   "preset": "near",
+   "volume": 700,
+   "notes": "pass 9 (design ruling, 2026-11-30): its own take, replacing the audit's stand-in"
+  },
+  {
+   "id": "craft.make",
+   "when": "a station's recipe is made (the press, the bench: mm_hands.cpp's station; not a mend)",
+   "clip": "sfx_craft_make",
+   "bus": "sfx",
+   "where": "position",
+   "preset": "near",
+   "notes": "pass 9 (design ruling, 2026-11-30): its own take, replacing the audit's stand-in"
+  },
+  {
+   "id": "furniture.drag.start",
+   "when": "pushed furniture starts moving (speed over a threshold)",
+   "clip": "sfx_furniture_drag_loop",
+   "bus": "sfx",
+   "where": "attached",
+   "attach": "the furniture",
+   "preset": "room",
+   "loop": {
+    "fade_in_ms": 80
+   }
+  },
+  {
+   "id": "furniture.drag.stop",
+   "when": "it stops",
+   "stop": "furniture.drag.start",
+   "loop": {
+    "fade_out_ms": 150
+   }
+  },
+  {
+   "id": "ladder.roll",
+   "when": "a library ladder rolls along its rail",
+   "clip": "sfx_ladder_roll",
+   "bus": "sfx",
+   "where": "position",
+   "preset": "room"
+  },
+  {
+   "id": "footstep.stone",
+   "when": "one stride on stone (Vestibule, Long Stair, Closed Stacks)",
+   "clip": "sfx_step_stone",
+   "bus": "sfx",
+   "where": "listener",
+   "volume": 1000,
+   "others": {
+    "where": "position",
+    "preset": "body"
+   },
+   "notes": "mix rebalance 2026-11-27 (the playtest: far too loud): the level is in the file now, -38 LUFS, so the event plays it at 1000"
+  },
+  {
+   "id": "footstep.iron",
+   "when": "one stride on an iron stair (the spiral stairs)",
+   "clip": "sfx_step_iron",
+   "bus": "sfx",
+   "where": "listener",
+   "volume": 1000,
+   "others": {
+    "where": "position",
+    "preset": "body"
+   },
+   "hold": "until_clip",
+   "stand_in": {
+    "clip": "sfx_step_stone"
+   },
+   "notes": "-38 LUFS like every footstep; the stone steps stand in until the clip cap holds it"
+  },
+  {
+   "id": "footstep.wood",
+   "when": "one stride on wood (Reading Room, Bindery, galleries, Map Gallery, Scriptorium, Chronicle Stacks)",
+   "clip": "sfx_step_wood",
+   "bus": "sfx",
+   "where": "listener",
+   "volume": 1000,
+   "others": {
+    "where": "position",
+    "preset": "body"
+   },
+   "notes": "mix rebalance 2026-11-27 (the playtest: far too loud): the level is in the file now, -38 LUFS, so the event plays it at 1000"
+  },
+  {
+   "id": "footstep.carpet",
+   "when": "one stride on a rug",
+   "clip": "sfx_step_carpet",
+   "bus": "sfx",
+   "where": "listener",
+   "volume": 1000,
+   "others": {
+    "where": "position",
+    "preset": "body"
+   },
+   "notes": "mix rebalance 2026-11-27 (the playtest: far too loud): the level is in the file now, -38 LUFS, so the event plays it at 1000"
+  },
+  {
+   "id": "footstep.brick",
+   "when": "one stride on brick (the Chandlery)",
+   "clip": "sfx_step_brick",
+   "bus": "sfx",
+   "where": "listener",
+   "volume": 1000,
+   "others": {
+    "where": "position",
+    "preset": "body"
+   },
+   "notes": "pass 10 (design ruling, 2026-12-08, fp-audio): its own take, replacing the stand-in (stone steps); -38 LUFS like every footstep, played at 1000"
+  },
+  {
+   "id": "lamp.kindle",
+   "when": "OP_GRAB kindles a lamp, or a lamp lights itself",
+   "clip": "sfx_candle_light",
+   "bus": "sfx",
+   "where": "position",
+   "preset": "near"
+  },
+  {
+   "id": "lamp.snuff",
+   "when": "OP_GRAB snuffs a lamp, or a darkens curse puts it out",
+   "clip": "sfx_candle_snuff",
+   "bus": "sfx",
+   "where": "position",
+   "preset": "near"
+  },
+  {
+   "id": "lamp.relight",
+   "when": "a lamp is lit again after its first lighting (design ruling: lamps re-light freely)",
+   "clip": "sfx_lamp_relight",
+   "bus": "sfx",
+   "where": "position",
+   "preset": "near",
+   "hold": "until_clip",
+   "stand_in": {
+    "clip": "sfx_candle_light",
+    "volume": 800
+   },
+   "notes": "the flame catching without the match strike; lamp.kindle stays for the first lighting, lamp.snuff for putting it out"
+  },
+  {
+   "id": "working.discover",
+   "when": "a verb + matter combination works for the first time (OP_COMPOSE)",
+   "clip": "sfx_working_discover",
+   "bus": "sfx",
+   "where": "listener",
+   "local_only": true,
+   "duck": [
+    {
+     "bus": "music",
+     "gain": 0.6,
+     "ramp_ms": 300,
+     "hold_ms": 2000,
+     "release_ms": 1500
+    }
+   ],
+   "notes": "the spell's own cast sound follows when it is cast"
+  },
+  {
+   "id": "spell.kindle",
+   "when": "OP_CAST Kindle",
+   "clip": "sfx_spell_kindle",
+   "bus": "sfx",
+   "where": "listener",
+   "others": {
+    "where": "position",
+    "preset": "body"
+   },
+   "notes": "the lamp's lamp.kindle follows at the lamp"
+  },
+  {
+   "id": "spell.beckon",
+   "when": "OP_CAST Beckon",
+   "clip": "sfx_spell_beckon",
+   "bus": "sfx",
+   "where": "listener",
+   "others": {
+    "where": "position",
+    "preset": "body"
+   }
+  },
+  {
+   "id": "spell.mend",
+   "when": "OP_CAST Mend, or the bindery press mends a book",
+   "clip": "sfx_spell_mend",
+   "bus": "sfx",
+   "where": "listener",
+   "others": {
+    "where": "position",
+    "preset": "body"
+   }
+  },
+  {
+   "id": "spell.quell",
+   "when": "OP_CAST Quell (still + ink) on a Lodestone book",
+   "clip": "sfx_spell_quell",
+   "bus": "sfx",
+   "where": "listener",
+   "others": {
+    "where": "position",
+    "preset": "body"
+   }
+  },
+  {
+   "id": "spell.recall",
+   "when": "OP_CAST Recall: an identified book flies to its home slot",
+   "clip": "sfx_spell_recall",
+   "bus": "sfx",
+   "where": "listener",
+   "others": {
+    "where": "position",
+    "preset": "body"
+   },
+   "notes": "pass 9 (design ruling, 2026-11-30): its own take, replacing the audit's stand-in"
+  },
+  {
+   "id": "spell.fasten",
+   "when": "OP_CAST Fasten: a thing is held fast",
+   "clip": "sfx_spell_fasten",
+   "bus": "sfx",
+   "where": "listener",
+   "others": {
+    "where": "position",
+    "preset": "body"
+   },
+   "notes": "pass 9 (design ruling, 2026-11-30): its own take, replacing the audit's stand-in"
+  },
+  {
+   "id": "spell.ward",
+   "when": "OP_CAST Ward",
+   "clip": "sfx_spell_ward",
+   "bus": "sfx",
+   "where": "listener",
+   "others": {
+    "where": "position",
+    "preset": "body"
+   },
+   "notes": "pass 9 (design ruling, 2026-11-30): its own take, replacing the audit's stand-in"
+  },
+  {
+   "id": "spell.gleam",
+   "when": "OP_CAST Gleam: a faint glow, to find it again",
+   "clip": "sfx_spell_gleam",
+   "bus": "sfx",
+   "where": "listener",
+   "others": {
+    "where": "position",
+    "preset": "body"
+   },
+   "notes": "pass 9 (design ruling, 2026-11-30): its own take, replacing the audit's stand-in"
+  },
+  {
+   "id": "spell.unveil",
+   "when": "OP_CAST Unveil: hidden or faded writing shows",
+   "clip": "sfx_spell_unveil",
+   "bus": "sfx",
+   "where": "listener",
+   "others": {
+    "where": "position",
+    "preset": "body"
+   },
+   "notes": "pass 9 (design ruling, 2026-11-30): its own take, replacing the audit's stand-in"
+  },
+  {
+   "id": "spell.sift",
+   "when": "OP_CAST Sift: what is out of place shimmers",
+   "clip": "sfx_spell_sift",
+   "bus": "sfx",
+   "where": "listener",
+   "others": {
+    "where": "position",
+    "preset": "body"
+   },
+   "notes": "pass 9 (design ruling, 2026-11-30): its own take, replacing the audit's stand-in"
+  },
+  {
+   "id": "spell.gather",
+   "when": "OP_CAST Gather: small loose things to a heap at your feet",
+   "clip": "sfx_spell_gather",
+   "bus": "sfx",
+   "where": "listener",
+   "others": {
+    "where": "position",
+    "preset": "body"
+   },
+   "notes": "pass 9 (design ruling, 2026-11-30): its own take, replacing the audit's stand-in"
+  },
+  {
+   "id": "spell.hoist",
+   "when": "OP_CAST Hoist: books float at the shoulder",
+   "clip": "sfx_spell_hoist",
+   "bus": "sfx",
+   "where": "listener",
+   "others": {
+    "where": "position",
+    "preset": "body"
+   },
+   "notes": "pass 9 (design ruling, 2026-11-30): its own take, replacing the audit's stand-in"
+  },
+  {
+   "id": "spell.douse",
+   "when": "OP_CAST Douse: a flame put out (the major: every flame in reach)",
+   "clip": "sfx_spell_douse",
+   "bus": "sfx",
+   "where": "listener",
+   "others": {
+    "where": "position",
+    "preset": "body"
+   },
+   "notes": "pass 9 (design ruling, 2026-11-30): its own take, replacing the audit's stand-in"
+  },
+  {
+   "id": "spell.levitate.cast",
+   "when": "OP_CAST Levitate",
+   "clip": "sfx_spell_levitate_cast",
+   "bus": "sfx",
+   "where": "listener",
+   "others": {
+    "where": "position",
+    "preset": "body"
+   },
+   "then": [
+    {
+     "event": "spell.levitate.loop",
+     "delay_ms": 800
+    }
+   ]
+  },
+  {
+   "id": "spell.levitate.loop",
+   "when": "while Levitate holds something",
+   "clip": "sfx_spell_levitate_loop",
+   "bus": "sfx",
+   "where": "attached",
+   "attach": "the keeper",
+   "spatial": false,
+   "loop": {
+    "fade_in_ms": 300
+   }
+  },
+  {
+   "id": "spell.levitate.end",
+   "when": "Levitate releases",
+   "stop": "spell.levitate.loop",
+   "loop": {
+    "fade_out_ms": 300
+   }
+  },
+  {
+   "id": "spell.upgrade",
+   "when": "OP_UPGRADE: a spell learns an upgrade",
+   "clip": "sfx_spell_upgrade",
+   "bus": "sfx",
+   "where": "listener",
+   "local_only": true,
+   "notes": "pass 9 (design ruling, 2026-11-30): its own take, replacing the audit's stand-in"
+  },
+  {
+   "id": "curse.trigger",
+   "when": "an item curse triggers",
+   "clip": "sfx_curse_sting",
+   "bus": "sfx",
+   "where": "listener",
+   "duck": [
+    {
+     "bus": "ambience",
+     "gain": 0.6,
+     "ramp_ms": 150,
+     "hold_ms": 2000,
+     "release_ms": 1500
+    }
+   ]
+  },
+  {
+   "id": "curse.active",
+   "when": "a curse becomes active on a book",
+   "clip": "sfx_curse_loop",
+   "bus": "sfx",
+   "where": "attached",
+   "attach": "the book",
+   "preset": "near",
+   "volume": 500,
+   "loop": {
+    "fade_in_ms": 1000
+   }
+  },
+  {
+   "id": "curse.end",
+   "when": "the curse ends",
+   "stop": "curse.active",
+   "loop": {
+    "fade_out_ms": 1500
+   }
+  },
+  {
+   "id": "curse.flee",
+   "when": "CK_FLEE: the book slides away from whoever comes near (each time it moves)",
+   "clip": "sfx_curse_flee",
+   "bus": "sfx",
+   "where": "position",
+   "preset": "near",
+   "volume": 800,
+   "notes": "pass 9 (design ruling, 2026-11-30): its own take, replacing the audit's stand-in"
+  },
+  {
+   "id": "curse.repel",
+   "when": "CK_REPEL: it pushes the loose books near it away (each push)",
+   "clip": "sfx_curse_repel",
+   "bus": "sfx",
+   "where": "position",
+   "preset": "near",
+   "volume": 700,
+   "notes": "pass 9 (design ruling, 2026-11-30): its own take, replacing the audit's stand-in"
+  },
+  {
+   "id": "curse.attract",
+   "when": "CK_ATTRACT: carried, it draws the loose books near it in (each book that comes)",
+   "clip": "sfx_curse_attract",
+   "bus": "sfx",
+   "where": "position",
+   "preset": "near",
+   "volume": 700,
+   "notes": "pass 9 (design ruling, 2026-11-30): its own take, replacing the audit's stand-in"
+  },
+  {
+   "id": "curse.scatter",
+   "when": "CK_SCATTER: opened, the loose things near it are flung away (once)",
+   "clip": "sfx_curse_scatter",
+   "bus": "sfx",
+   "where": "position",
+   "preset": "near",
+   "pitch": 1000,
+   "volume": 1000,
+   "notes": "pass 10 (design ruling, 2026-12-08, fp-audio): its own take, replacing the stand-in (a comp from library takes)"
+  },
+  {
+   "id": "curse.heavy",
+   "when": "CK_HEAVY: carried, it drags at the hand (when it is picked up)",
+   "clip": "sfx_curse_heavy",
+   "bus": "sfx",
+   "where": "position",
+   "preset": "near",
+   "volume": 800,
+   "notes": "pass 9 (design ruling, 2026-11-30): its own take, replacing the audit's stand-in"
+  },
+  {
+   "id": "curse.whisper",
+   "when": "CK_WHISPER: a book read near it goes soft (on that reading)",
+   "clip": "sfx_curse_hush",
+   "bus": "sfx",
+   "where": "position",
+   "preset": "near",
+   "volume": 500,
+   "notes": "pass 9 (design ruling, 2026-11-30): its own take, replacing the audit's stand-in"
+  },
+  {
+   "id": "curse.darken",
+   "when": "CK_DARKEN: the room's lamps go dark (once, as they go)",
+   "clip": "sfx_lamps_darken",
+   "bus": "sfx",
+   "where": "listener",
+   "notes": "pass 10 (design ruling, 2026-12-08, fp-audio): its own take, replacing the stand-in (a comp from library takes)"
+  },
+  {
+   "id": "boon.grant",
+   "when": "a boon is granted",
+   "clip": "sfx_boon_chime",
+   "bus": "sfx",
+   "where": "listener"
+  },
+  {
+   "id": "lock.open",
+   "when": "a lock opens",
+   "clip": "sfx_lock_unlock",
+   "bus": "sfx",
+   "where": "position",
+   "preset": "room"
+  },
+  {
+   "id": "door.locked",
+   "when": "a locked door is tried (MSG_WARN \"Locked.\": the handle rattles and will not give)",
+   "clip": "sfx_door_locked",
+   "bus": "sfx",
+   "where": "position",
+   "preset": "near",
+   "cooldown_ms": 1500,
+   "notes": "pass 9 (design ruling, 2026-11-30): its own take, replacing the audit's stand-in"
+  },
+  {
+   "id": "door.open",
+   "when": "a door opens",
+   "clip": "sfx_door_open",
+   "bus": "sfx",
+   "where": "position",
+   "preset": "room"
+  },
+  {
+   "id": "teja.gain",
+   "when": "teja gained (not after a correct place, which has its own)",
+   "clip": "sfx_teja_gain",
+   "bus": "sfx",
+   "where": "listener",
+   "local_only": true
+  },
+  {
+   "id": "teja.refine",
+   "when": "OP_REFINE: teja refined into pamor",
+   "clip": "sfx_teja_refine",
+   "bus": "sfx",
+   "where": "listener",
+   "local_only": true,
+   "notes": "pass 9 (design ruling, 2026-11-30): its own take, replacing the audit's stand-in"
+  },
+  {
+   "id": "renown.gain",
+   "when": "a room reaches a milestone (MSG_GAIN \"... restored. Renown +N.\")",
+   "clip": "sfx_renown_gain",
+   "bus": "sfx",
+   "where": "listener",
+   "local_only": true,
+   "notes": "pass 9 (design ruling, 2026-11-30): its own take, replacing the audit's stand-in"
+  },
+  {
+   "id": "musing.found",
+   "when": "a pencil musing (the previous keeper's note) is picked up",
+   "clip": "sfx_musing_pickup",
+   "bus": "sfx",
+   "where": "listener",
+   "local_only": true,
+   "then": [
+    {
+     "clip": "stg_musing_found",
+     "delay_ms": 300,
+     "bus": "music",
+     "where": "listener"
+    }
+   ],
+   "duck": [
+    {
+     "bus": "music",
+     "gain": 0.5,
+     "ramp_ms": 300,
+     "hold_ms": 4000,
+     "release_ms": 1500
+    }
+   ],
+   "notes": "the emotional thread of the game: never skip the stinger"
+  },
+  {
+   "id": "puzzle.solved",
+   "when": "a puzzle with no stinger of its own (rooms 1-3) is solved",
+   "clip": "stg_puzzle_solve",
+   "bus": "music",
+   "where": "listener",
+   "duck": [
+    {
+     "bus": "music",
+     "gain": 0.5,
+     "ramp_ms": 300,
+     "hold_ms": 5000,
+     "release_ms": 1500
+    }
+   ],
+   "skip_if_stinger_within_ms": 3000,
+   "notes": "rooms 4-8 use their own stingers (rooms.<id>.puzzles)"
+  },
+  {
+   "id": "mystery.beat",
+   "when": "a clue is revealed",
+   "clip": "stg_mystery_beat",
+   "bus": "music",
+   "where": "listener",
+   "duck": [
+    {
+     "bus": "music",
+     "gain": 0.5,
+     "ramp_ms": 300,
+     "hold_ms": 7000,
+     "release_ms": 1500
+    }
+   ],
+   "notes": "wins over a puzzle stinger on the same tick"
+  },
+  {
+   "id": "turning",
+   "when": "a Turning moment, holding the wheel, the wheel motif in a reading",
+   "clip": "stg_turning",
+   "bus": "music",
+   "where": "listener",
+   "duck": [
+    {
+     "bus": "music",
+     "gain": 0.3,
+     "ramp_ms": 300,
+     "hold_ms": 8000,
+     "release_ms": 2000
+    }
+   ],
+   "notes": "the game's leitmotif: reserve it for the Wheel"
+  },
+  {
+   "id": "cot.sleep",
+   "when": "OP_SLEEP at the cot",
+   "clip": "sfx_cot_lie_down",
+   "bus": "sfx",
+   "where": "position",
+   "preset": "near",
+   "notes": "fade the room's music out over 3 s"
+  },
+  {
+   "id": "cot.wake",
+   "when": "waking at dawn after OP_SLEEP",
+   "clip": "stg_dawn",
+   "bus": "music",
+   "where": "listener",
+   "notes": "then bring the room's layers back with play_fade 4000"
+  },
+  {
+   "id": "season.autumn",
+   "when": "the season changes to autumn",
+   "clip": "sfx_season_autumn",
+   "bus": "sfx",
+   "where": "listener",
+   "notes": "then crossfade the room tones to the new season over 20 s"
+  },
+  {
+   "id": "season.winter",
+   "when": "the season changes to winter",
+   "clip": "sfx_season_winter",
+   "bus": "sfx",
+   "where": "listener"
+  },
+  {
+   "id": "season.spring",
+   "when": "the season changes to spring",
+   "clip": "sfx_season_spring",
+   "bus": "sfx",
+   "where": "listener"
+  },
+  {
+   "id": "season.summer",
+   "when": "the season changes to summer",
+   "clip": "sfx_season_summer",
+   "bus": "sfx",
+   "where": "listener"
+  },
+  {
+   "id": "possession.start",
+   "when": "a held book takes the keeper (any episode start)",
+   "clip": "sfx_possession_sting",
+   "bus": "sfx",
+   "where": "listener",
+   "duck": [
+    {
+     "bus": "ambience",
+     "gain": 0.5,
+     "ramp_ms": 300,
+     "while": "possession.loop"
+    },
+    {
+     "bus": "music",
+     "gain": 0.4,
+     "ramp_ms": 300,
+     "while": "possession.loop"
+    }
+   ],
+   "then": [
+    {
+     "event": "possession.loop",
+     "delay_ms": 0
+    }
+   ]
+  },
+  {
+   "id": "possession.loop",
+   "when": "while possessed",
+   "clip": "sfx_possession_loop",
+   "bus": "sfx",
+   "where": "attached",
+   "attach": "the keeper",
+   "spatial": false,
+   "loop": {
+    "fade_in_ms": 500
+   }
+  },
+  {
+   "id": "possession.end",
+   "when": "the episode ends or the book is released (hold Drop 1 s)",
+   "clip": "sfx_possession_release",
+   "bus": "sfx",
+   "where": "listener",
+   "stop": "possession.loop",
+   "loop": {
+    "fade_out_ms": 800
+   },
+   "duck_release_ms": 2000
+  },
+  {
+   "id": "ui.click",
+   "when": "a UI control is used",
+   "clip": "ui_click",
+   "bus": "ui",
+   "where": "listener",
+   "local_only": true
+  },
+  {
+   "id": "ui.menu.open",
+   "when": "a HUD medallion opens its menu (the almanac, the Commonplace Book, Settings)",
+   "clip": "sfx_ui_menu_open",
+   "bus": "ui",
+   "where": "listener",
+   "local_only": true,
+   "notes": "pass 9 (design ruling, 2026-11-30): its own take, replacing the audit's stand-in"
+  },
+  {
+   "id": "ui.menu.close",
+   "when": "a HUD medallion's menu closes",
+   "clip": "sfx_ui_menu_close",
+   "bus": "ui",
+   "where": "listener",
+   "local_only": true,
+   "notes": "pass 9 (design ruling, 2026-11-30): its own take, replacing the audit's stand-in"
+  },
+  {
+   "id": "ui.pause",
+   "when": "the pause card opens (OP_PAUSE 1); then apply mix_states.pause",
+   "clip": "sfx_ui_pause",
+   "bus": "ui",
+   "where": "listener",
+   "local_only": true,
+   "notes": "pass 9 (design ruling, 2026-11-30): its own take, replacing the audit's stand-in"
+  },
+  {
+   "id": "ui.resume",
+   "when": "the pause card closes (OP_PAUSE 0); then release mix_states.pause",
+   "clip": "sfx_ui_resume",
+   "bus": "ui",
+   "where": "listener",
+   "volume": 1000,
+   "local_only": true,
+   "notes": "pass 10 (design ruling, 2026-12-08, fp-audio): its own take, replacing the stand-in (the dial click); the pause's answer"
+  },
+  {
+   "id": "dial.click",
+   "when": "a date wheel, lock wheel or word wheel turns one notch",
+   "clip": "sfx_dial_click",
+   "bus": "sfx",
+   "where": "position",
+   "preset": "near",
+   "pitch": 1000,
+   "pitch_range": [
+    960,
+    1040
+   ]
+  },
+  {
+   "id": "quill.write",
+   "when": "copying or writing at a desk or station (also the fair copy at the fourth seat)",
+   "clip": "sfx_quill_write",
+   "bus": "sfx",
+   "where": "position",
+   "preset": "near"
+  },
+  {
+   "id": "closed.ash.too_hot",
+   "when": "an Ash book is grabbed without the ash-tongs (the keeper drops it after a moment)",
+   "clip": "sfx_ash_too_hot",
+   "bus": "sfx",
+   "where": "listener",
+   "others": {
+    "where": "position",
+    "preset": "body"
+   },
+   "then": [
+    {
+     "event": "closed.ash.scorch",
+     "delay_ms": 600
+    }
+   ]
+  },
+  {
+   "id": "closed.ash.scorch",
+   "when": "a hot Ash book lands on a shelf or floor and scorches it",
+   "clip": "sfx_ash_scorch",
+   "bus": "sfx",
+   "where": "position",
+   "preset": "near"
+  },
+  {
+   "id": "closed.ash.held",
+   "when": "while an Ash book is carried in the tongs (or lies loose and hot)",
+   "clip": "sfx_ash_heat_loop",
+   "bus": "sfx",
+   "where": "attached",
+   "attach": "the Ash book",
+   "preset": "near",
+   "volume": 600,
+   "loop": {
+    "fade_in_ms": 300
+   }
+  },
+  {
+   "id": "closed.ash.held_end",
+   "when": "the Ash book is shelved in the Ash Stack",
+   "stop": "closed.ash.held",
+   "loop": {
+    "fade_out_ms": 800
+   }
+  },
+  {
+   "id": "closed.ash.tongs",
+   "when": "the ash-tongs grip a book",
+   "clip": "sfx_ash_tongs",
+   "bus": "sfx",
+   "where": "listener",
+   "others": {
+    "where": "position",
+    "preset": "body"
+   }
+  },
+  {
+   "id": "closed.ash.cool",
+   "when": "the stack's heat is banked with salt (ash-stack E puzzle), and once more when the room cools (S)",
+   "clip": "sfx_ash_cool",
+   "bus": "sfx",
+   "where": "position",
+   "preset": "room"
+  },
+  {
+   "id": "closed.lead.strain",
+   "when": "trying to lift a Lead ledger without Levitate",
+   "clip": "sfx_lead_strain",
+   "bus": "sfx",
+   "where": "listener",
+   "cooldown_ms": 1500,
+   "others": {
+    "where": "position",
+    "preset": "body"
+   }
+  },
+  {
+   "id": "closed.lead.drag",
+   "when": "a Lead ledger is dragged its inch",
+   "clip": "sfx_lead_drag",
+   "bus": "sfx",
+   "where": "position",
+   "preset": "near"
+  },
+  {
+   "id": "closed.lead.set_down",
+   "when": "a levitated Lead ledger is set down or shelved",
+   "clip": "sfx_lead_set_down",
+   "bus": "sfx",
+   "where": "position",
+   "preset": "room"
+  },
+  {
+   "id": "closed.lead.floor",
+   "when": "the Lead Stack's floor un-bows (lead-stack S puzzle)",
+   "clip": "sfx_lead_floor_unbow",
+   "bus": "sfx",
+   "where": "position",
+   "preset": "room"
+  },
+  {
+   "id": "closed.loop.return",
+   "when": "a Loop book set down outside the Loop Stack teleports back to where it was picked up (also the slice's June-snow diary)",
+   "clip": "sfx_loop_return",
+   "bus": "sfx",
+   "where": "position",
+   "preset": "near",
+   "then": [
+    {
+     "clip": "sfx_loop_return",
+     "delay_ms": 0,
+     "where": "position",
+     "preset": "near",
+     "at": "the return point",
+     "volume": 600
+    }
+   ],
+   "notes": "play at the point it vanished, and softly where it reappears"
+  },
+  {
+   "id": "closed.loop.ribbon",
+   "when": "an end-ribbon is tied into a Loop book",
+   "clip": "sfx_loop_ribbon",
+   "bus": "sfx",
+   "where": "listener",
+   "others": {
+    "where": "position",
+    "preset": "body"
+   }
+  },
+  {
+   "id": "closed.loop.tear",
+   "when": "the New Year's page is torn out of a Loop diary (loop-stack E puzzle)",
+   "clip": "sfx_loop_page_tear",
+   "bus": "sfx",
+   "where": "listener",
+   "others": {
+    "where": "position",
+    "preset": "body"
+   }
+  },
+  {
+   "id": "closed.lodestone.hum",
+   "when": "while a Lodestone book is held (not chained)",
+   "clip": "sfx_lodestone_hum_loop",
+   "bus": "sfx",
+   "where": "attached",
+   "attach": "the Lodestone book",
+   "preset": "near",
+   "volume": 500,
+   "loop": {
+    "fade_in_ms": 1500
+   }
+  },
+  {
+   "id": "closed.lodestone.hum_end",
+   "when": "the book is chained, quelled, shelved or let go",
+   "stop": "closed.lodestone.hum",
+   "loop": {
+    "fade_out_ms": 1500
+   }
+  },
+  {
+   "id": "closed.lodestone.lean",
+   "when": "a Lean episode starts (hold time 0-30 s)",
+   "clip": "sfx_lodestone_lean",
+   "bus": "sfx",
+   "where": "listener",
+   "others": {
+    "where": "position",
+    "preset": "body"
+   },
+   "then": [
+    {
+     "event": "possession.start",
+     "delay_ms": 0
+    }
+   ],
+   "notes": "the Lodestone flavour over the generic possession sting and loop; Gentle possession plays it too"
+  },
+  {
+   "id": "closed.lodestone.walk",
+   "when": "a Walk episode starts (30-90 s)",
+   "clip": "sfx_lodestone_walk",
+   "bus": "sfx",
+   "where": "listener",
+   "others": {
+    "where": "position",
+    "preset": "body"
+   },
+   "then": [
+    {
+     "event": "possession.start",
+     "delay_ms": 0
+    }
+   ]
+  },
+  {
+   "id": "closed.lodestone.seize",
+   "when": "a Seize episode starts (over 90 s), at the book or object it moves",
+   "clip": "sfx_lodestone_seize",
+   "bus": "sfx",
+   "where": "position",
+   "preset": "near",
+   "then": [
+    {
+     "event": "possession.start",
+     "delay_ms": 0
+    }
+   ]
+  },
+  {
+   "id": "closed.lodestone.chain",
+   "when": "the dead chain is wrapped round a Lodestone book",
+   "clip": "sfx_lodestone_chain",
+   "bus": "sfx",
+   "where": "listener",
+   "others": {
+    "where": "position",
+    "preset": "body"
+   },
+   "then": [
+    {
+     "event": "closed.lodestone.hum_end",
+     "delay_ms": 0
+    }
+   ]
+  },
+  {
+   "id": "portal.oak.open",
+   "when": "a portal door of class oak opens: paired oak leaves (the standard portal door)",
+   "clip": "sfx_portal_oak_open",
+   "bus": "sfx",
+   "where": "position",
+   "preset": "room"
+  },
+  {
+   "id": "portal.oak.close",
+   "when": "it closes behind the keeper, at the DESTINATION door",
+   "clip": "sfx_portal_oak_close",
+   "bus": "sfx",
+   "where": "position",
+   "preset": "room"
+  },
+  {
+   "id": "portal.hidden.open",
+   "when": "a portal door of class hidden opens: a bookcase or panel door",
+   "clip": "sfx_portal_hidden_open",
+   "bus": "sfx",
+   "where": "position",
+   "preset": "room"
+  },
+  {
+   "id": "portal.hidden.close",
+   "when": "it closes behind the keeper, at the DESTINATION door",
+   "clip": "sfx_portal_hidden_close",
+   "bus": "sfx",
+   "where": "position",
+   "preset": "room"
+  },
+  {
+   "id": "portal.iron.open",
+   "when": "a portal door of class iron opens: an iron-bound vault door (the Closed Stacks)",
+   "clip": "sfx_portal_iron_open",
+   "bus": "sfx",
+   "where": "position",
+   "preset": "room"
+  },
+  {
+   "id": "portal.iron.close",
+   "when": "it closes behind the keeper, at the DESTINATION door",
+   "clip": "sfx_portal_iron_close",
+   "bus": "sfx",
+   "where": "position",
+   "preset": "room"
+  },
+  {
+   "id": "portal.curtain.open",
+   "when": "a portal door of class curtain opens: a heavy curtain drawn across a doorway",
+   "clip": "sfx_portal_curtain_open",
+   "bus": "sfx",
+   "where": "position",
+   "preset": "room",
+   "notes": "its own takes (design ruling, 2026-12-02; flow pWIOZbGKsArePIjHq6MN, 60 credits); the oak take stood in before"
+  },
+  {
+   "id": "portal.curtain.close",
+   "when": "a portal door of class curtain closes behind the keeper, at the DESTINATION door: a heavy curtain drawn across a doorway",
+   "clip": "sfx_portal_curtain_close",
+   "bus": "sfx",
+   "where": "position",
+   "preset": "room",
+   "notes": "its own takes (design ruling, 2026-12-02; flow pWIOZbGKsArePIjHq6MN, 60 credits); the oak take stood in before"
+  },
+  {
+   "id": "portal.trapdoor.open",
+   "when": "a portal door of class trapdoor opens: a trapdoor in a floor or ceiling",
+   "clip": "sfx_portal_trapdoor_open",
+   "bus": "sfx",
+   "where": "position",
+   "preset": "room",
+   "notes": "its own takes (design ruling, 2026-12-02; flow pWIOZbGKsArePIjHq6MN, 60 credits); the oak take stood in before"
+  },
+  {
+   "id": "portal.trapdoor.close",
+   "when": "a portal door of class trapdoor closes behind the keeper, at the DESTINATION door: a trapdoor in a floor or ceiling",
+   "clip": "sfx_portal_trapdoor_close",
+   "bus": "sfx",
+   "where": "position",
+   "preset": "room",
+   "notes": "its own takes (design ruling, 2026-12-02; flow pWIOZbGKsArePIjHq6MN, 60 credits); the oak take stood in before"
+  },
+  {
+   "id": "portal.through",
+   "when": "the keeper passes through a portal (the fade): the air of one room drawn away, another's opening",
+   "clip": "sfx_portal_through",
+   "bus": "sfx",
+   "where": "listener",
+   "local_only": true
+  },
+  {
+   "id": "portal.fold",
+   "when": "the keeper passes through an IMPOSSIBLE door (the Margin's geometry folds): instead of portal.through",
+   "clip": "sfx_portal_fold",
+   "bus": "sfx",
+   "where": "listener",
+   "local_only": true,
+   "duck": [
+    {
+     "bus": "music",
+     "gain": 0.5,
+     "ramp_ms": 200,
+     "hold_ms": 2500,
+     "release_ms": 1500
+    }
+   ]
+  },
+  {
+   "id": "portal.stratum.1",
+   "when": "layered on portal.through/fold when the destination's stratum is 1 (Legendary: gilt shimmer); stratum 0 adds nothing",
+   "clip": "sfx_portal_stratum_1",
+   "bus": "sfx",
+   "where": "listener",
+   "local_only": true,
+   "volume": 800
+  },
+  {
+   "id": "portal.stratum.2",
+   "when": "layered on portal.through/fold when the destination's stratum is 2 (Divergent: familiar but wrong); stratum 0 adds nothing",
+   "clip": "sfx_portal_stratum_2",
+   "bus": "sfx",
+   "where": "listener",
+   "local_only": true,
+   "volume": 800
+  },
+  {
+   "id": "portal.stratum.3",
+   "when": "layered on portal.through/fold when the destination's stratum is 3 (Projected: clockwork and glass); stratum 0 adds nothing",
+   "clip": "sfx_portal_stratum_3",
+   "bus": "sfx",
+   "where": "listener",
+   "local_only": true,
+   "volume": 800
+  },
+  {
+   "id": "portal.stratum.4",
+   "when": "layered on portal.through/fold when the destination's stratum is 4 (Severed: pressure (the Closed Stacks)); stratum 0 adds nothing",
+   "clip": "sfx_portal_stratum_4",
+   "bus": "sfx",
+   "where": "listener",
+   "local_only": true,
+   "volume": 800
+  },
+  {
+   "id": "bell.ring",
+   "when": "a bell is rung (game core: sfx_event(\"bell.ring\", bell)); one sound for every bell",
+   "clip": "sfx_bell_drowned",
+   "bus": "sfx",
+   "where": "position",
+   "preset": "room",
+   "volume": 900,
+   "pitch": 667,
+   "notes": "the drowned bell, tuned to C at pitch 1000; the boon chime stands in until the clip cap holds it. Game core can play bell.ring.<answer> instead, so each bell has its own note",
+   "hold": "until_clip",
+   "stand_in": {
+    "clip": "sfx_boon_chime",
+    "pitch": 667
+   },
+   "tuned": true
+  },
+  {
+   "id": "bell.ring.0",
+   "when": "the Grandmother bell is rung (its use's answer = 0)",
+   "clip": "sfx_bell_drowned",
+   "bus": "sfx",
+   "where": "position",
+   "preset": "room",
+   "volume": 900,
+   "pitch": 500,
+   "notes": "the drowned bell, tuned to C at pitch 1000; the boon chime stands in until the clip cap holds it, same pitch. C minor: C (the greatest)",
+   "hold": "until_clip",
+   "stand_in": {
+    "clip": "sfx_boon_chime",
+    "pitch": 500
+   },
+   "tuned": true
+  },
+  {
+   "id": "bell.ring.1",
+   "when": "the Ebb bell is rung (its use's answer = 1)",
+   "clip": "sfx_bell_drowned",
+   "bus": "sfx",
+   "where": "position",
+   "preset": "room",
+   "volume": 900,
+   "pitch": 595,
+   "notes": "the drowned bell, tuned to C at pitch 1000; the boon chime stands in until the clip cap holds it, same pitch. C minor: E-flat",
+   "hold": "until_clip",
+   "stand_in": {
+    "clip": "sfx_boon_chime",
+    "pitch": 595
+   },
+   "tuned": true
+  },
+  {
+   "id": "bell.ring.2",
+   "when": "the Morrow bell is rung (its use's answer = 2)",
+   "clip": "sfx_bell_drowned",
+   "bus": "sfx",
+   "where": "position",
+   "preset": "room",
+   "volume": 900,
+   "pitch": 749,
+   "notes": "the drowned bell, tuned to C at pitch 1000; the boon chime stands in until the clip cap holds it, same pitch. C minor: G",
+   "hold": "until_clip",
+   "stand_in": {
+    "clip": "sfx_boon_chime",
+    "pitch": 749
+   },
+   "tuned": true
+  },
+  {
+   "id": "bell.ring.3",
+   "when": "the Small bell is rung (its use's answer = 3)",
+   "clip": "sfx_bell_drowned",
+   "bus": "sfx",
+   "where": "position",
+   "preset": "room",
+   "volume": 900,
+   "pitch": 1000,
+   "notes": "the drowned bell, tuned to C at pitch 1000; the boon chime stands in until the clip cap holds it, same pitch. C minor: C, an octave up (the least)",
+   "hold": "until_clip",
+   "stand_in": {
+    "clip": "sfx_boon_chime",
+    "pitch": 1000
+   },
+   "tuned": true
+  },
+  {
+   "id": "far.shelf_creak",
+   "when": "room scatter (rooms.<id>.scatter): a tall shelf creaks and settles far off",
+   "clip": "sfx_far_shelf_creak",
+   "bus": "ambience",
+   "where": "position",
+   "preset": "far",
+   "volume": 800
+  },
+  {
+   "id": "far.steps_gallery",
+   "when": "room scatter (rooms.<id>.scatter): a few footsteps on an upper gallery, far off",
+   "clip": "sfx_far_steps_gallery",
+   "bus": "ambience",
+   "where": "position",
+   "preset": "far",
+   "volume": 800
+  },
+  {
+   "id": "far.steps_stone",
+   "when": "room scatter (rooms.<id>.scatter): a few footsteps on stone, far off",
+   "clip": "sfx_far_steps_stone",
+   "bus": "ambience",
+   "where": "position",
+   "preset": "far",
+   "volume": 800
+  },
+  {
+   "id": "far.book_settle",
+   "when": "room scatter (rooms.<id>.scatter): a book slides and settles on a far shelf",
+   "clip": "sfx_far_book_settle",
+   "bus": "ambience",
+   "where": "position",
+   "preset": "far",
+   "volume": 800
+  },
+  {
+   "id": "far.page_flutter",
+   "when": "room scatter (rooms.<id>.scatter): loose pages flutter in a draught, far off",
+   "clip": "sfx_far_page_flutter",
+   "bus": "ambience",
+   "where": "position",
+   "preset": "far",
+   "volume": 800
+  },
+  {
+   "id": "far.timber_tick",
+   "when": "room scatter (rooms.<id>.scatter): timbers tick high up",
+   "clip": "sfx_far_timber_tick",
+   "bus": "ambience",
+   "where": "position",
+   "preset": "far",
+   "volume": 800
+  },
+  {
+   "id": "far.latch",
+   "when": "room scatter (rooms.<id>.scatter): a cupboard latch clicks somewhere in the room",
+   "clip": "sfx_far_latch",
+   "bus": "ambience",
+   "where": "position",
+   "preset": "far",
+   "volume": 800
+  },
+  {
+   "id": "far.drip",
+   "when": "room scatter (rooms.<id>.scatter): a single drip onto stone, far off",
+   "clip": "sfx_far_drip",
+   "bus": "ambience",
+   "where": "position",
+   "preset": "far",
+   "volume": 800
+  },
+  {
+   "id": "far.ladder_creak",
+   "when": "room scatter (rooms.<id>.scatter): a library ladder shifts on its rail, far off",
+   "clip": "sfx_far_ladder_creak",
+   "bus": "ambience",
+   "where": "position",
+   "preset": "far",
+   "volume": 800
+  },
+  {
+   "id": "far.window_gust",
+   "when": "room scatter (rooms.<id>.scatter): a gust presses on high windows",
+   "clip": "sfx_far_window_gust",
+   "bus": "ambience",
+   "where": "position",
+   "preset": "far",
+   "volume": 800
+  },
+  {
+   "id": "sleep.start",
+   "when": "the keeper falls asleep (the bed or the cot), before the 8-hour skip",
+   "clip": "stg_sleep",
+   "bus": "music",
+   "where": "listener",
+   "notes": "after bed.sleep / cot.sleep; the room's layers are already fading out"
+  },
+  {
+   "id": "sleep.wake",
+   "when": "waking after the 8-hour skip, at any hour",
+   "clip": "stg_wake",
+   "bus": "music",
+   "where": "listener",
+   "notes": "then bring the room's layers back with play_fade 4000; cot.wake (stg_dawn) stays for a wake that is truly at dawn"
+  },
+  {
+   "id": "pet.wake",
+   "when": "the enchanted collar wakes Novel (game core SFX_PET_WAKE)",
+   "clip": "sfx_collar_enchant",
+   "bus": "sfx",
+   "where": "position",
+   "preset": "near"
+  },
+  {
+   "id": "pet.purr",
+   "when": "the keeper pets Novel (game core SFX_PET_PURR, a one-shot on the cat)",
+   "clip": "sfx_cat_purr_loop",
+   "bus": "sfx",
+   "where": "position",
+   "preset": "near",
+   "volume": 800,
+   "cooldown_ms": 4000,
+   "notes": "plays the 5.5 s purr once on Novel, with the keeper's hand stroking its fur (sfx_cat_pet, at the listener: the hand is the keeper's); pet.purr.loop is the held version",
+   "then": [
+    {
+     "clip": "sfx_cat_pet",
+     "delay_ms": 0,
+     "where": "listener",
+     "local_only": true
+    }
+   ]
+  },
+  {
+   "id": "pet.purr.loop",
+   "when": "a held petting (if game core ever holds one): loop on Novel, stopped by pet.purr.stop",
+   "clip": "sfx_cat_purr_loop",
+   "bus": "sfx",
+   "where": "attached",
+   "attach": "Novel",
+   "preset": "near",
+   "volume": 800,
+   "loop": {
+    "fade_in_ms": 300
+   }
+  },
+  {
+   "id": "pet.purr.stop",
+   "when": "petting ends",
+   "stop": "pet.purr.loop",
+   "loop": {
+    "fade_out_ms": 400
+   }
+  },
+  {
+   "id": "pet.meow",
+   "when": "Novel meows (idle, or when the keeper stops to read)",
+   "clip": "sfx_cat_meow",
+   "bus": "sfx",
+   "where": "position",
+   "preset": "near",
+   "cooldown_ms": 6000,
+   "notes": "the four idle meows; the rising ones are pet.ask's own clip"
+  },
+  {
+   "id": "pet.ask",
+   "when": "Novel asks to follow (the keeper leaves a room without it)",
+   "clip": "sfx_cat_meow_ask",
+   "bus": "sfx",
+   "where": "position",
+   "preset": "near",
+   "cooldown_ms": 6000,
+   "notes": "the rising 'may I follow' meows"
+  },
+  {
+   "id": "pet.chirp",
+   "when": "Novel greets the keeper (comes into a room, is picked up)",
+   "clip": "sfx_cat_chirp",
+   "bus": "sfx",
+   "where": "position",
+   "preset": "near",
+   "cooldown_ms": 4000
+  },
+  {
+   "id": "pet.pounce",
+   "when": "Novel pounces (on a moving book, a dangling thread)",
+   "clip": "sfx_cat_pounce",
+   "bus": "sfx",
+   "where": "position",
+   "preset": "near"
+  },
+  {
+   "id": "pet.land",
+   "when": "Novel jumps down from a shelf or a table",
+   "clip": "sfx_cat_land",
+   "bus": "sfx",
+   "where": "position",
+   "preset": "near"
+  },
+  {
+   "id": "pet.fetch",
+   "when": "Novel fetches: the book in its mouth bumps the floor as it walks (PM_FETCH / PM_RETURN)",
+   "clip": "sfx_cat_book_thump",
+   "bus": "sfx",
+   "where": "position",
+   "preset": "near",
+   "cooldown_ms": 500
+  },
+  {
+   "id": "pet.step.stone",
+   "when": "one of Novel's paw steps on stone (the floor's footstep surface)",
+   "clip": "sfx_cat_step_stone",
+   "bus": "sfx",
+   "where": "position",
+   "preset": "near",
+   "volume": 1000,
+   "notes": "mix rebalance 2026-11-27 (the playtest: far too loud): the level is in the file now, -41 LUFS, so the event plays it at 1000"
+  },
+  {
+   "id": "pet.step.wood",
+   "when": "one of Novel's paw steps on wood (the floor's footstep surface)",
+   "clip": "sfx_cat_step_wood",
+   "bus": "sfx",
+   "where": "position",
+   "preset": "near",
+   "volume": 1000,
+   "notes": "mix rebalance 2026-11-27 (the playtest: far too loud): the level is in the file now, -41 LUFS, so the event plays it at 1000"
+  },
+  {
+   "id": "pet.step.carpet",
+   "when": "one of Novel's paw steps on carpet (the floor's footstep surface)",
+   "clip": "sfx_cat_step_carpet",
+   "bus": "sfx",
+   "where": "position",
+   "preset": "near",
+   "volume": 1000,
+   "notes": "mix rebalance 2026-11-27 (the playtest: far too loud): the level is in the file now, -41 LUFS, so the event plays it at 1000"
+  },
+  {
+   "id": "pet.step.brick",
+   "when": "one of Novel's paw steps on brick (the floor's footstep surface)",
+   "clip": "sfx_cat_step_brick",
+   "bus": "sfx",
+   "where": "position",
+   "preset": "near",
+   "volume": 1000,
+   "notes": "pass 10 (design ruling, 2026-12-08, fp-audio): its own take, replacing the stand-in (the stone paws); -41 LUFS target, played at 1000"
+  }
+ ],
+ "rooms": {
+  "vestibule": {
+   "floor": "stone",
+   "layers": [
+    "mus_vestibule_l0_drone",
+    "mus_vestibule_l1_motif",
+    "mus_vestibule_l2_strings",
+    "mus_vestibule_l3_melody"
+   ],
+   "puzzles": {
+    "vestibule.primer-door": {
+     "stinger": "puzzle.solved"
+    },
+    "vestibule.register-gap": {
+     "stinger": "puzzle.solved"
+    },
+    "vestibule.drop-wakes": {
+     "stinger": "puzzle.solved",
+     "sfx": [
+      "item.land"
+     ]
+    },
+    "vestibule.first-fresh-note": {
+     "stinger": "puzzle.solved",
+     "sfx": [
+      "lamp.kindle"
+     ]
+    }
+   },
+   "reverb": "tall_hall",
+   "scatter": [
+    {
+     "event": "far.steps_stone",
+     "interval_s": [
+      70,
+      160
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      0,
+      4
+     ],
+     "state": "any"
+    },
+    {
+     "event": "far.drip",
+     "interval_s": [
+      20,
+      45
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      0,
+      4
+     ],
+     "state": "ruined"
+    },
+    {
+     "event": "far.timber_tick",
+     "interval_s": [
+      30,
+      70
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      6,
+      12
+     ],
+     "state": "any"
+    },
+    {
+     "event": "far.latch",
+     "interval_s": [
+      60,
+      120
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      0,
+      4
+     ],
+     "state": "any"
+    },
+    {
+     "event": "far.window_gust",
+     "interval_s": [
+      40,
+      90
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      6,
+      12
+     ],
+     "state": "any"
+    },
+    {
+     "event": "far.page_flutter",
+     "interval_s": [
+      25,
+      60
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      0,
+      4
+     ],
+     "state": "ruined"
+    }
+   ],
+   "wing": "front-of-house"
+  },
+  "reading-room": {
+   "floor": "wood",
+   "layers": [
+    "mus_reading_room_l0_ground",
+    "mus_reading_room_l1_harp",
+    "mus_reading_room_l2_reeds",
+    "mus_reading_room_l3_violin"
+   ],
+   "puzzles": {
+    "reading-room.lectern-case": {
+     "stinger": "puzzle.solved",
+     "sfx": [
+      "dial.click",
+      "lock.open"
+     ]
+    },
+    "reading-room.gallery-reach": {
+     "stinger": "puzzle.solved"
+    },
+    "reading-room.passage": {
+     "stinger": "puzzle.solved",
+     "sfx": [
+      "door.open"
+     ]
+    },
+    "reading-room.lamp-writing": {
+     "stinger": "puzzle.solved"
+    }
+   },
+   "reverb": "gallery",
+   "scatter": [
+    {
+     "event": "far.shelf_creak",
+     "interval_s": [
+      25,
+      60
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      0,
+      4
+     ],
+     "state": "any"
+    },
+    {
+     "event": "far.steps_gallery",
+     "interval_s": [
+      70,
+      160
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      4,
+      7
+     ],
+     "state": "any"
+    },
+    {
+     "event": "far.book_settle",
+     "interval_s": [
+      30,
+      70
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      0,
+      4
+     ],
+     "state": "any"
+    },
+    {
+     "event": "far.page_flutter",
+     "interval_s": [
+      25,
+      60
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      0,
+      4
+     ],
+     "state": "ruined"
+    },
+    {
+     "event": "far.ladder_creak",
+     "interval_s": [
+      60,
+      120
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      0,
+      4
+     ],
+     "state": "any"
+    },
+    {
+     "event": "far.window_gust",
+     "interval_s": [
+      45,
+      90
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      5,
+      9
+     ],
+     "state": "any"
+    },
+    {
+     "event": "far.timber_tick",
+     "interval_s": [
+      40,
+      80
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      6,
+      10
+     ],
+     "state": "any"
+    }
+   ],
+   "wing": "front-of-house"
+  },
+  "bindery": {
+   "floor": "wood",
+   "layers": [
+    "mus_bindery_l0_ground",
+    "mus_bindery_l1_zither",
+    "mus_bindery_l2_mallets",
+    "mus_bindery_l3_erhu"
+   ],
+   "puzzles": {
+    "bindery.press": {
+     "stinger": "puzzle.solved",
+     "sfx": [
+      "spell.mend"
+     ]
+    },
+    "bindery.hidden-niche": {
+     "stinger": "puzzle.solved",
+     "sfx": [
+      "furniture.drawer"
+     ]
+    },
+    "bindery.satchel": {
+     "stinger": "puzzle.solved",
+     "sfx": [
+      "spell.mend"
+     ]
+    },
+    "bindery.five-threads": {
+     "stinger": "puzzle.solved",
+     "sfx": [
+      "furniture.drawer"
+     ]
+    }
+   },
+   "reverb": "gallery",
+   "scatter": [
+    {
+     "event": "far.timber_tick",
+     "interval_s": [
+      25,
+      50
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      4,
+      7
+     ],
+     "state": "any"
+    },
+    {
+     "event": "far.drip",
+     "interval_s": [
+      20,
+      45
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      0,
+      4
+     ],
+     "state": "ruined"
+    },
+    {
+     "event": "far.latch",
+     "interval_s": [
+      50,
+      100
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      0,
+      4
+     ],
+     "state": "any"
+    },
+    {
+     "event": "far.book_settle",
+     "interval_s": [
+      40,
+      90
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      0,
+      4
+     ],
+     "state": "any"
+    },
+    {
+     "event": "far.page_flutter",
+     "interval_s": [
+      25,
+      60
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      0,
+      4
+     ],
+     "state": "ruined"
+    },
+    {
+     "event": "far.shelf_creak",
+     "interval_s": [
+      40,
+      90
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      0,
+      4
+     ],
+     "state": "any"
+    }
+   ],
+   "wing": "front-of-house"
+  },
+  "long-stair": {
+   "floor": "stone",
+   "layers": [
+    "mus_long_stair_l0_organ",
+    "mus_long_stair_l1_flute",
+    "mus_long_stair_l2_strings",
+    "mus_long_stair_l3_cor_anglais"
+   ],
+   "events": [
+    {
+     "id": "long-stair.step_rock",
+     "when": "a body steps on the loose seventh step (until it is lifted)",
+     "clip": "sfx_step_rock",
+     "bus": "sfx",
+     "where": "position",
+     "preset": "near",
+     "cooldown_ms": 800
+    },
+    {
+     "id": "long-stair.step_lift",
+     "when": "the seventh step is lifted (interact)",
+     "clip": "sfx_step_lift",
+     "bus": "sfx",
+     "where": "position",
+     "preset": "near"
+    },
+    {
+     "id": "long-stair.case_upright",
+     "when": "the emptied landing-2 case is pushed upright",
+     "clip": "sfx_bookcase_upright",
+     "bus": "sfx",
+     "where": "position",
+     "preset": "room"
+    }
+   ],
+   "puzzles": {
+    "long-stair.toppled-case": {
+     "stinger": "stg_long_stair_solve",
+     "sfx": [
+      "long-stair.case_upright"
+     ]
+    },
+    "long-stair.seventh-step": {
+     "stinger": "stg_long_stair_solve",
+     "sfx": [
+      "long-stair.step_lift"
+     ]
+    },
+    "long-stair.stair-of-argument": {
+     "stinger": "stg_long_stair_argued",
+     "sfx": [
+      "lock.open",
+      "door.open"
+     ],
+     "duck_music": 0.3,
+     "hold_ms": 9000
+    }
+   },
+   "reverb": "stone_vault",
+   "scatter": [
+    {
+     "event": "far.steps_stone",
+     "interval_s": [
+      60,
+      140
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      6,
+      12
+     ],
+     "state": "any"
+    },
+    {
+     "event": "far.drip",
+     "interval_s": [
+      20,
+      45
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      0,
+      4
+     ],
+     "state": "ruined"
+    },
+    {
+     "event": "far.window_gust",
+     "interval_s": [
+      30,
+      70
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      3,
+      12
+     ],
+     "state": "any"
+    },
+    {
+     "event": "far.timber_tick",
+     "interval_s": [
+      40,
+      80
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      9,
+      13
+     ],
+     "state": "any"
+    }
+   ],
+   "wing": "stacks"
+  },
+  "map-gallery": {
+   "floor": "wood",
+   "layers": [
+    "mus_map_gallery_l0_ground",
+    "mus_map_gallery_l1_dulcimer",
+    "mus_map_gallery_l2_accordion",
+    "mus_map_gallery_l3_fiddle"
+   ],
+   "events": [
+    {
+     "id": "map-gallery.globe_spin",
+     "when": "the great globe is spun",
+     "clip": "sfx_globe_spin",
+     "bus": "sfx",
+     "where": "position",
+     "preset": "room",
+     "cooldown_ms": 2500
+    },
+    {
+     "id": "map-gallery.drawer_stuck",
+     "when": "drawer 4 is pushed while the folio is still in it",
+     "clip": "sfx_drawer_stuck",
+     "bus": "sfx",
+     "where": "position",
+     "preset": "near",
+     "cooldown_ms": 1000
+    },
+    {
+     "id": "map-gallery.chart_hang",
+     "when": "a scroll chart is hung on a chart-rail hook",
+     "clip": "sfx_chart_hang",
+     "bus": "sfx",
+     "where": "position",
+     "preset": "near"
+    }
+   ],
+   "puzzles": {
+    "map-gallery.globe-date": {
+     "stinger": "stg_map_gallery_solve",
+     "sfx": [
+      "dial.click",
+      "map-gallery.globe_spin",
+      "lock.open"
+     ]
+    },
+    "map-gallery.drawer-four": {
+     "stinger": "stg_map_gallery_solve",
+     "sfx": [
+      "furniture.drawer"
+     ]
+    },
+    "map-gallery.one-coast": {
+     "stinger": "stg_map_gallery_light",
+     "sfx": [
+      "map-gallery.chart_hang"
+     ],
+     "duck_music": 0.3,
+     "hold_ms": 9000,
+     "notes": "also C-17 (\"That's my light\"): this stinger stands in for the mystery beat"
+    }
+   },
+   "reverb": "gallery",
+   "scatter": [
+    {
+     "event": "far.page_flutter",
+     "interval_s": [
+      20,
+      50
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      0,
+      4
+     ],
+     "state": "ruined"
+    },
+    {
+     "event": "far.shelf_creak",
+     "interval_s": [
+      40,
+      90
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      0,
+      4
+     ],
+     "state": "any"
+    },
+    {
+     "event": "far.window_gust",
+     "interval_s": [
+      40,
+      80
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      6,
+      9
+     ],
+     "state": "any"
+    },
+    {
+     "event": "far.timber_tick",
+     "interval_s": [
+      40,
+      80
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      6,
+      9
+     ],
+     "state": "any"
+    },
+    {
+     "event": "far.book_settle",
+     "interval_s": [
+      50,
+      100
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      0,
+      4
+     ],
+     "state": "any"
+    }
+   ],
+   "wing": "stacks"
+  },
+  "chandlery": {
+   "floor": "brick",
+   "layers": [
+    "mus_chandlery_l0_ground",
+    "mus_chandlery_l1_glass",
+    "mus_chandlery_l2_brass",
+    "mus_chandlery_l3_flute"
+   ],
+   "events": [
+    {
+     "id": "chandlery.dip",
+     "when": "a candle is made at the dipping rack (station craft)",
+     "clip": "sfx_candle_dip",
+     "bus": "sfx",
+     "where": "position",
+     "preset": "near"
+    },
+    {
+     "id": "chandlery.wax_free",
+     "when": "the warmed mould frees the good spares",
+     "clip": "sfx_wax_crack",
+     "bus": "sfx",
+     "where": "position",
+     "preset": "near"
+    }
+   ],
+   "puzzles": {
+    "chandlery.dipping-rack": {
+     "stinger": "stg_chandlery_solve",
+     "sfx": [
+      "lamp.kindle",
+      "chandlery.dip"
+     ]
+    },
+    "chandlery.good-spares": {
+     "stinger": "stg_chandlery_solve",
+     "sfx": [
+      "chandlery.wax_free"
+     ]
+    },
+    "chandlery.four-flames": {
+     "stinger": "stg_chandlery_four_flames",
+     "sfx": [
+      "lamp.kindle"
+     ],
+     "duck_music": 0.3,
+     "hold_ms": 9000
+    }
+   },
+   "reverb": "tall_hall",
+   "scatter": [
+    {
+     "event": "far.drip",
+     "interval_s": [
+      25,
+      50
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      0,
+      4
+     ],
+     "state": "ruined"
+    },
+    {
+     "event": "far.latch",
+     "interval_s": [
+      50,
+      100
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      0,
+      4
+     ],
+     "state": "any"
+    },
+    {
+     "event": "far.timber_tick",
+     "interval_s": [
+      40,
+      80
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      4,
+      6
+     ],
+     "state": "any"
+    },
+    {
+     "event": "far.book_settle",
+     "interval_s": [
+      60,
+      120
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      0,
+      4
+     ],
+     "state": "any"
+    }
+   ],
+   "wing": "workshops"
+  },
+  "scriptorium": {
+   "floor": "wood",
+   "layers": [
+    "mus_scriptorium_l0_organ",
+    "mus_scriptorium_l1_lute",
+    "mus_scriptorium_l2_viols",
+    "mus_scriptorium_l3_recorder"
+   ],
+   "events": [
+    {
+     "id": "scriptorium.ink",
+     "when": "ink is poured into a well on the ink rack",
+     "clip": "sfx_ink_pour",
+     "bus": "sfx",
+     "where": "position",
+     "preset": "near"
+    }
+   ],
+   "puzzles": {
+    "scriptorium.damaged-key": {
+     "stinger": "stg_scriptorium_solve",
+     "sfx": [
+      "quill.write",
+      "lock.open"
+     ]
+    },
+    "scriptorium.fourth-seat": {
+     "stinger": "stg_scriptorium_solve",
+     "sfx": [
+      "quill.write"
+     ]
+    },
+    "scriptorium.four-inks": {
+     "stinger": "stg_scriptorium_well",
+     "sfx": [
+      "scriptorium.ink"
+     ],
+     "duck_music": 0.3,
+     "hold_ms": 8000
+    }
+   },
+   "reverb": "tall_hall",
+   "scatter": [
+    {
+     "event": "far.page_flutter",
+     "interval_s": [
+      20,
+      50
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      0,
+      4
+     ],
+     "state": "any"
+    },
+    {
+     "event": "far.book_settle",
+     "interval_s": [
+      40,
+      90
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      0,
+      4
+     ],
+     "state": "any"
+    },
+    {
+     "event": "far.window_gust",
+     "interval_s": [
+      40,
+      90
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      4,
+      8
+     ],
+     "state": "any"
+    },
+    {
+     "event": "far.latch",
+     "interval_s": [
+      70,
+      140
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      0,
+      4
+     ],
+     "state": "any"
+    }
+   ],
+   "wing": "workshops"
+  },
+  "chronicle-stacks": {
+   "floor": "wood",
+   "layers": [
+    "mus_chronicle_stacks_l0_ground",
+    "mus_chronicle_stacks_l1_piano",
+    "mus_chronicle_stacks_l2_quartet",
+    "mus_chronicle_stacks_l3_viola"
+   ],
+   "events": [
+    {
+     "id": "chronicle-stacks.cage_open",
+     "when": "the correspondence cage door opens",
+     "clip": "sfx_cage_open",
+     "bus": "sfx",
+     "where": "position",
+     "preset": "room"
+    },
+    {
+     "id": "chronicle-stacks.untie",
+     "when": "the bundle tied with green thread is untied",
+     "clip": "sfx_thread_untie",
+     "bus": "sfx",
+     "where": "listener",
+     "local_only": true
+    }
+   ],
+   "puzzles": {
+    "chronicle-stacks.the-cage": {
+     "stinger": "stg_chronicle_stacks_solve",
+     "sfx": [
+      "dial.click",
+      "chronicle-stacks.cage_open"
+     ]
+    },
+    "chronicle-stacks.the-bundle": {
+     "stinger": "mystery.beat",
+     "sfx": [
+      "chronicle-stacks.untie"
+     ],
+     "notes": "C-18 begins"
+    },
+    "chronicle-stacks.letters-in-order": {
+     "stinger": "stg_chronicle_stacks_letters",
+     "sfx": [
+      "lamp.kindle"
+     ],
+     "duck_music": 0.3,
+     "hold_ms": 10000
+    }
+   },
+   "reverb": "gallery",
+   "scatter": [
+    {
+     "event": "far.shelf_creak",
+     "interval_s": [
+      25,
+      55
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      0,
+      4
+     ],
+     "state": "any"
+    },
+    {
+     "event": "far.book_settle",
+     "interval_s": [
+      30,
+      70
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      0,
+      4
+     ],
+     "state": "any"
+    },
+    {
+     "event": "far.ladder_creak",
+     "interval_s": [
+      50,
+      110
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      0,
+      4
+     ],
+     "state": "any"
+    },
+    {
+     "event": "far.steps_gallery",
+     "interval_s": [
+      70,
+      160
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      3,
+      6
+     ],
+     "state": "any"
+    },
+    {
+     "event": "far.latch",
+     "interval_s": [
+      60,
+      120
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      0,
+      4
+     ],
+     "state": "any"
+    }
+   ],
+   "wing": "stacks"
+  },
+  "orrery": {
+   "floor": "stone",
+   "reverb": "tall_hall",
+   "layers": [
+    "mus_orrery_l0_ground",
+    "mus_orrery_l1_celesta",
+    "mus_orrery_l2_horns",
+    "mus_orrery_l3_oboe"
+   ],
+   "puzzles": {},
+   "scatter": [
+    {
+     "event": "far.timber_tick",
+     "interval_s": [
+      40,
+      80
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      8,
+      12
+     ],
+     "state": "any"
+    },
+    {
+     "event": "far.window_gust",
+     "interval_s": [
+      30,
+      70
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      8,
+      12
+     ],
+     "state": "any"
+    },
+    {
+     "event": "far.steps_gallery",
+     "interval_s": [
+      70,
+      160
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      4,
+      7
+     ],
+     "state": "any"
+    },
+    {
+     "event": "far.drip",
+     "interval_s": [
+      25,
+      55
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      0,
+      4
+     ],
+     "state": "ruined"
+    },
+    {
+     "event": "far.latch",
+     "interval_s": [
+      60,
+      130
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      0,
+      4
+     ],
+     "state": "any"
+    }
+   ],
+   "wing": "stacks"
+  },
+  "still-room": {
+   "floor": "stone",
+   "reverb": "stone_vault",
+   "layers": [
+    "mus_still_room_l0_ground",
+    "mus_still_room_l1_kalimba",
+    "mus_still_room_l2_reeds",
+    "mus_still_room_l3_flute"
+   ],
+   "puzzles": {},
+   "scatter": [
+    {
+     "event": "far.drip",
+     "interval_s": [
+      20,
+      45
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      0,
+      4
+     ],
+     "state": "ruined"
+    },
+    {
+     "event": "far.latch",
+     "interval_s": [
+      50,
+      110
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      0,
+      4
+     ],
+     "state": "any"
+    },
+    {
+     "event": "far.timber_tick",
+     "interval_s": [
+      40,
+      90
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      5,
+      8
+     ],
+     "state": "any"
+    },
+    {
+     "event": "far.window_gust",
+     "interval_s": [
+      35,
+      80
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      3,
+      8
+     ],
+     "state": "any"
+    }
+   ],
+   "wing": "workshops"
+  },
+  "cipher-cabinet": {
+   "floor": "wood",
+   "reverb": "gallery",
+   "layers": [
+    "mus_cipher_cabinet_l0_ground",
+    "mus_cipher_cabinet_l1_gender",
+    "mus_cipher_cabinet_l2_trio",
+    "mus_cipher_cabinet_l3_clarinet"
+   ],
+   "puzzles": {},
+   "scatter": [
+    {
+     "event": "far.latch",
+     "interval_s": [
+      25,
+      60
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      0,
+      5
+     ],
+     "state": "any"
+    },
+    {
+     "event": "far.shelf_creak",
+     "interval_s": [
+      30,
+      70
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      0,
+      6
+     ],
+     "state": "any"
+    },
+    {
+     "event": "far.timber_tick",
+     "interval_s": [
+      40,
+      90
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      4,
+      8
+     ],
+     "state": "any"
+    },
+    {
+     "event": "far.page_flutter",
+     "interval_s": [
+      45,
+      100
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      0,
+      4
+     ],
+     "state": "ruined"
+    }
+   ],
+   "wing": "stacks"
+  },
+  "dream-gallery": {
+   "floor": "stone",
+   "reverb": "gallery",
+   "layers": [
+    "mus_dream_gallery_l0_ground",
+    "mus_dream_gallery_l1_vibraphone",
+    "mus_dream_gallery_l2_strings",
+    "mus_dream_gallery_l3_violin"
+   ],
+   "puzzles": {},
+   "scatter": [
+    {
+     "event": "far.window_gust",
+     "interval_s": [
+      30,
+      70
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      2,
+      6
+     ],
+     "state": "any"
+    },
+    {
+     "event": "far.page_flutter",
+     "interval_s": [
+      40,
+      90
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      0,
+      3
+     ],
+     "state": "any"
+    },
+    {
+     "event": "far.timber_tick",
+     "interval_s": [
+      50,
+      110
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      5,
+      9
+     ],
+     "state": "any"
+    },
+    {
+     "event": "far.latch",
+     "interval_s": [
+      70,
+      150
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      0,
+      3
+     ],
+     "state": "any"
+    }
+   ],
+   "wing": "stacks"
+  },
+  "memory-theatre": {
+   "floor": "wood",
+   "reverb": "tall_hall",
+   "layers": [
+    "mus_memory_theatre_l0_ground",
+    "mus_memory_theatre_l1_harpsichord",
+    "mus_memory_theatre_l2_winds",
+    "mus_memory_theatre_l3_gamba"
+   ],
+   "puzzles": {},
+   "scatter": [
+    {
+     "event": "far.timber_tick",
+     "interval_s": [
+      30,
+      70
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      3,
+      12
+     ],
+     "state": "any"
+    },
+    {
+     "event": "far.latch",
+     "interval_s": [
+      40,
+      90
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      2,
+      12
+     ],
+     "state": "any"
+    },
+    {
+     "event": "far.steps_gallery",
+     "interval_s": [
+      60,
+      140
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      3,
+      12
+     ],
+     "state": "any"
+    },
+    {
+     "event": "far.book_settle",
+     "interval_s": [
+      50,
+      110
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      2,
+      10
+     ],
+     "state": "any"
+    }
+   ],
+   "wing": "stacks"
+  },
+  "counting-house": {
+   "floor": "wood",
+   "reverb": "gallery",
+   "layers": [
+    "mus_counting_house_l0_ground",
+    "mus_counting_house_l1_glockenspiel",
+    "mus_counting_house_l2_brass",
+    "mus_counting_house_l3_cello"
+   ],
+   "puzzles": {},
+   "scatter": [
+    {
+     "event": "far.book_settle",
+     "interval_s": [
+      35,
+      80
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      0,
+      4
+     ],
+     "state": "any"
+    },
+    {
+     "event": "far.page_flutter",
+     "interval_s": [
+      30,
+      70
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      0,
+      4
+     ],
+     "state": "ruined"
+    },
+    {
+     "event": "far.steps_gallery",
+     "interval_s": [
+      70,
+      160
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      3,
+      5
+     ],
+     "state": "any"
+    },
+    {
+     "event": "far.latch",
+     "interval_s": [
+      60,
+      130
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      0,
+      3
+     ],
+     "state": "any"
+    }
+   ],
+   "wing": "stacks"
+  },
+  "hearth-hall": {
+   "floor": "stone",
+   "reverb": "tall_hall",
+   "layers": [
+    "mus_hearth_hall_l0_hurdy_gurdy",
+    "mus_hearth_hall_l1_guitar",
+    "mus_hearth_hall_l2_folk_strings",
+    "mus_hearth_hall_l3_whistle"
+   ],
+   "puzzles": {},
+   "scatter": [
+    {
+     "event": "far.window_gust",
+     "interval_s": [
+      30,
+      70
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      6,
+      9
+     ],
+     "state": "any"
+    },
+    {
+     "event": "far.timber_tick",
+     "interval_s": [
+      40,
+      90
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      6,
+      9
+     ],
+     "state": "any"
+    },
+    {
+     "event": "far.steps_stone",
+     "interval_s": [
+      70,
+      160
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      0,
+      2
+     ],
+     "state": "any"
+    },
+    {
+     "event": "far.latch",
+     "interval_s": [
+      60,
+      130
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      0,
+      3
+     ],
+     "state": "any"
+    }
+   ],
+   "wing": "stacks"
+  },
+  "lens-room": {
+   "floor": "wood",
+   "reverb": "gallery",
+   "layers": [
+    "mus_lens_room_l0_ground",
+    "mus_lens_room_l1_crystal",
+    "mus_lens_room_l2_harmonics",
+    "mus_lens_room_l3_flugelhorn"
+   ],
+   "puzzles": {},
+   "scatter": [
+    {
+     "event": "far.window_gust",
+     "interval_s": [
+      35,
+      80
+     ],
+     "distance_m": [
+      8,
+      15
+     ],
+     "height_m": [
+      3,
+      6
+     ],
+     "state": "any"
+    },
+    {
+     "event": "far.book_settle",
+     "interval_s": [
+      40,
+      90
+     ],
+     "distance_m": [
+      8,
+      15
+     ],
+     "height_m": [
+      0,
+      3
+     ],
+     "state": "any"
+    },
+    {
+     "event": "far.latch",
+     "interval_s": [
+      60,
+      140
+     ],
+     "distance_m": [
+      8,
+      15
+     ],
+     "height_m": [
+      0,
+      3
+     ],
+     "state": "any"
+    }
+   ],
+   "wing": "workshops"
+  },
+  "automaton-workshop": {
+   "floor": "wood",
+   "reverb": "gallery",
+   "layers": [
+    "mus_automaton_workshop_l0_bassoons",
+    "mus_automaton_workshop_l1_music_box",
+    "mus_automaton_workshop_l2_harmonium",
+    "mus_automaton_workshop_l3_mandolin"
+   ],
+   "puzzles": {
+    "automaton-workshop.returns-model": {
+     "stinger": "puzzle.solved",
+     "sfx": [
+      "automaton-workshop.bell_lift",
+      "lock.open"
+     ]
+    },
+    "automaton-workshop.impossible-hour": {
+     "stinger": "mystery.beat",
+     "sfx": [
+      "automaton-workshop.clocks_strike"
+     ],
+     "notes": "C-25; the room goes very still after the strike (game core may duck ambience)"
+    }
+   },
+   "scatter": [
+    {
+     "event": "far.timber_tick",
+     "interval_s": [
+      35,
+      80
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      3,
+      6
+     ],
+     "state": "any"
+    },
+    {
+     "event": "far.steps_gallery",
+     "interval_s": [
+      70,
+      160
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      3,
+      5
+     ],
+     "state": "any"
+    },
+    {
+     "event": "far.ladder_creak",
+     "interval_s": [
+      80,
+      180
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      0,
+      4
+     ],
+     "state": "any"
+    },
+    {
+     "event": "far.latch",
+     "interval_s": [
+      60,
+      130
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      0,
+      3
+     ],
+     "state": "any"
+    }
+   ],
+   "wing": "workshops",
+   "events": [
+    {
+     "id": "automaton-workshop.bell_lift",
+     "when": "the glass bell over the Returns-door model is lifted",
+     "clip": "sfx_glass_bell_lift",
+     "bus": "sfx",
+     "where": "position",
+     "preset": "near",
+     "hold": "until_clip",
+     "hold_why": "pass 8 take, made; plays once the loader's clip cap holds it (CLIP_CAP 512)"
+    },
+    {
+     "id": "automaton-workshop.clocks_strike",
+     "when": "automaton-workshop.impossible-hour: every clock on the wall strikes together",
+     "clip": "sfx_clocks_strike",
+     "bus": "sfx",
+     "where": "position",
+     "preset": "room",
+     "hold": "until_clip",
+     "hold_why": "pass 8 take, made; plays once the loader's clip cap holds it (CLIP_CAP 512)"
+    }
+   ]
+  },
+  "chapel-of-rites": {
+   "floor": "stone",
+   "reverb": "tall_hall",
+   "layers": [
+    "mus_chapel_of_rites_l0_ground",
+    "mus_chapel_of_rites_l1_harp",
+    "mus_chapel_of_rites_l2_strings",
+    "mus_chapel_of_rites_l3_duduk"
+   ],
+   "puzzles": {
+    "chapel-of-rites.shrine": {
+     "stinger": "puzzle.solved",
+     "sfx": [
+      "lamp.kindle",
+      "chapel-of-rites.fork_hum"
+     ]
+    },
+    "chapel-of-rites.rite-for-the-missing": {
+     "stinger": "puzzle.solved",
+     "sfx": []
+    },
+    "chapel-of-rites.candles": {
+     "stinger": "mystery.beat",
+     "sfx": [
+      "lamp.kindle"
+     ],
+     "notes": "the next candle of the unlit row lights itself, green: lamp.kindle at that candle"
+    }
+   },
+   "scatter": [
+    {
+     "event": "far.shelf_creak",
+     "interval_s": [
+      40,
+      90
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      0,
+      6
+     ],
+     "state": "any"
+    },
+    {
+     "event": "far.steps_stone",
+     "interval_s": [
+      70,
+      160
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      0,
+      2
+     ],
+     "state": "any"
+    },
+    {
+     "event": "far.page_flutter",
+     "interval_s": [
+      30,
+      70
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      0,
+      4
+     ],
+     "state": "ruined"
+    },
+    {
+     "event": "far.window_gust",
+     "interval_s": [
+      35,
+      80
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      6,
+      9
+     ],
+     "state": "any"
+    }
+   ],
+   "wing": "stacks",
+   "zones": [
+    {
+     "at": "side-chapels",
+     "kind": "side-chapel",
+     "rect_m": [
+      [
+       -15,
+       10,
+       -11,
+       12
+      ],
+      [
+       -11,
+       10,
+       -7,
+       12
+      ],
+      [
+       -3,
+       10,
+       1,
+       12
+      ],
+      [
+       1,
+       10,
+       5,
+       12
+      ],
+      [
+       9,
+       10,
+       13,
+       12
+      ],
+      [
+       -15,
+       -12,
+       -11,
+       -10
+      ],
+      [
+       -11,
+       -12,
+       -7,
+       -10
+      ],
+      [
+       -3,
+       -12,
+       1,
+       -10
+      ],
+      [
+       1,
+       -12,
+       5,
+       -10
+      ],
+      [
+       9,
+       -12,
+       13,
+       -10
+      ]
+     ],
+     "notes": "art's ten A2 alcoves, five a side; the shrine is in the west porch's"
+    }
+   ],
+   "events": [
+    {
+     "id": "chapel-of-rites.fork_hum",
+     "when": "chapel-of-rites.shrine: the tuning fork on the altar hums (an A that hangs in the air)",
+     "clip": "sfx_tuning_fork",
+     "bus": "sfx",
+     "where": "position",
+     "preset": "near",
+     "hold": "until_clip",
+     "hold_why": "pass 8 take, made; plays once the loader's clip cap holds it (CLIP_CAP 512)",
+     "tuned": true
+    }
+   ]
+  },
+  "ash-stack": {
+   "floor": "stone",
+   "reverb": "stone_vault",
+   "beds": {
+    "ruined": "amb_ash_stack_ruined",
+    "restored": "amb_closed_stacks_stillness"
+   },
+   "layers": [],
+   "puzzles": {
+    "ash-stack.salt-south": {
+     "stinger": "mystery.beat",
+     "sfx": []
+    },
+    "ash-stack.salt-north": {
+     "stinger": "mystery.beat",
+     "sfx": []
+    },
+    "ash-stack.bank": {
+     "stinger": "puzzle.solved",
+     "sfx": []
+    },
+    "ash-stack.the-cool-letter": {
+     "stinger": "puzzle.solved",
+     "sfx": []
+    },
+    "ash-stack.cooling": {
+     "stinger": "mystery.beat",
+     "sfx": [
+      "closed.ash.cool"
+     ]
+    }
+   },
+   "scatter": [
+    {
+     "event": "far.timber_tick",
+     "interval_s": [
+      20,
+      50
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      0,
+      4
+     ],
+     "state": "ruined"
+    },
+    {
+     "event": "far.steps_stone",
+     "interval_s": [
+      90,
+      200
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      0,
+      2
+     ],
+     "state": "any"
+    },
+    {
+     "event": "far.drip",
+     "interval_s": [
+      25,
+      60
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      0,
+      4
+     ],
+     "state": "restored"
+    }
+   ],
+   "wing": "closed-stacks"
+  },
+  "lead-stack": {
+   "floor": "stone",
+   "reverb": "stone_vault",
+   "beds": {
+    "ruined": "amb_lead_stack_ruined",
+    "restored": "amb_closed_stacks_stillness"
+   },
+   "layers": [],
+   "puzzles": {
+    "lead-stack.release": {
+     "stinger": "puzzle.solved",
+     "sfx": [
+      "quill.write"
+     ]
+    },
+    "lead-stack.margin-folio": {
+     "stinger": "puzzle.solved",
+     "sfx": [
+      "book.open"
+     ]
+    },
+    "lead-stack.level": {
+     "stinger": "mystery.beat",
+     "sfx": [
+      "closed.lead.floor"
+     ]
+    }
+   },
+   "scatter": [
+    {
+     "event": "far.shelf_creak",
+     "interval_s": [
+      25,
+      60
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      0,
+      5
+     ],
+     "state": "ruined"
+    },
+    {
+     "event": "far.steps_stone",
+     "interval_s": [
+      90,
+      200
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      0,
+      2
+     ],
+     "state": "any"
+    },
+    {
+     "event": "far.drip",
+     "interval_s": [
+      25,
+      60
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      0,
+      4
+     ],
+     "state": "any"
+    }
+   ],
+   "wing": "closed-stacks"
+  },
+  "loop-stack": {
+   "floor": "wood",
+   "reverb": "gallery",
+   "beds": {
+    "ruined": "amb_loop_stack_ruined",
+    "restored": "amb_closed_stacks_stillness"
+   },
+   "layers": [],
+   "puzzles": {
+    "loop-stack.new-year": {
+     "stinger": "puzzle.solved",
+     "sfx": [
+      "closed.loop.tear",
+      "spell.mend"
+     ]
+    },
+    "loop-stack.snowless-sill": {
+     "stinger": "puzzle.solved",
+     "sfx": []
+    },
+    "loop-stack.year-turns": {
+     "stinger": "mystery.beat",
+     "sfx": []
+    }
+   },
+   "scatter": [
+    {
+     "event": "far.window_gust",
+     "interval_s": [
+      30,
+      70
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      2,
+      5
+     ],
+     "state": "ruined"
+    },
+    {
+     "event": "far.page_flutter",
+     "interval_s": [
+      30,
+      70
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      0,
+      4
+     ],
+     "state": "any"
+    },
+    {
+     "event": "far.book_settle",
+     "interval_s": [
+      40,
+      90
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      0,
+      4
+     ],
+     "state": "any"
+    }
+   ],
+   "wing": "closed-stacks"
+  },
+  "lodestone-stack": {
+   "floor": "stone",
+   "reverb": "stone_vault",
+   "beds": {
+    "ruined": "amb_lodestone_stack_ruined",
+    "restored": "amb_closed_stacks_stillness"
+   },
+   "layers": [],
+   "puzzles": {
+    "lodestone-stack.filings-door": {
+     "stinger": "puzzle.solved",
+     "sfx": [
+      "door.open"
+     ]
+    },
+    "lodestone-stack.dead-chain": {
+     "stinger": "puzzle.solved",
+     "sfx": [
+      "closed.lodestone.chain"
+     ]
+    },
+    "lodestone-stack.the-hum": {
+     "stinger": "mystery.beat",
+     "sfx": [
+      "closed.lodestone.hum_end"
+     ]
+    }
+   },
+   "scatter": [
+    {
+     "event": "far.latch",
+     "interval_s": [
+      50,
+      120
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      0,
+      3
+     ],
+     "state": "ruined"
+    },
+    {
+     "event": "far.steps_stone",
+     "interval_s": [
+      90,
+      200
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      0,
+      2
+     ],
+     "state": "any"
+    },
+    {
+     "event": "far.drip",
+     "interval_s": [
+      25,
+      60
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      0,
+      4
+     ],
+     "state": "any"
+    }
+   ],
+   "wing": "closed-stacks"
+  },
+  "keepers-bedroom": {
+   "floor": "wood",
+   "reverb": "small_study",
+   "beds": {
+    "ruined": "amb_bedroom_ruined",
+    "restored": "amb_bedroom_restored"
+   },
+   "layers": [],
+   "puzzles": {},
+   "scatter": [
+    {
+     "event": "far.window_gust",
+     "interval_s": [
+      40,
+      90
+     ],
+     "distance_m": [
+      3,
+      6
+     ],
+     "height_m": [
+      1,
+      3
+     ],
+     "state": "ruined"
+    },
+    {
+     "event": "far.timber_tick",
+     "interval_s": [
+      50,
+      120
+     ],
+     "distance_m": [
+      3,
+      6
+     ],
+     "height_m": [
+      2,
+      4
+     ],
+     "state": "any"
+    }
+   ],
+   "events": [
+    {
+     "id": "bed.sleep",
+     "when": "OP_SLEEP at the librarian's bed",
+     "clip": "sfx_bed_lie_down",
+     "bus": "sfx",
+     "where": "position",
+     "preset": "near",
+     "notes": "fade the room's music out over 3 s, then sleep.start"
+    }
+   ],
+   "wing": "front-of-house"
+  },
+  "music-room": {
+   "floor": "wood",
+   "reverb": "gallery",
+   "beds": {
+    "ruined": "amb_music_room_ruined",
+    "restored": "amb_music_room_restored"
+   },
+   "beds_note": "its own pair (pass 8); until the clip cap holds them, the Chronicle Stacks' tones (tall wooden stacks, draughts and loose paper; lamps at rest)",
+   "layers": [
+    "mus_music_room_l0_serpent",
+    "mus_music_room_l1_armonica",
+    "mus_music_room_l2_viols",
+    "mus_music_room_l3_viola_damore"
+   ],
+   "zones": [
+    {
+     "at": "instrument-store",
+     "kind": "store",
+     "floor": "stone",
+     "rect_m": [
+      [
+       -18,
+       -6,
+       -10,
+       -2
+      ]
+     ],
+     "notes": "off the west wall (art's stone floor cells)"
+    },
+    {
+     "at": "gramophone-nook",
+     "kind": "nook",
+     "rect_m": [
+      [
+       8,
+       2,
+       10,
+       6
+      ]
+     ],
+     "notes": "art's A2 alcove on the east wall"
+    }
+   ],
+   "scatter": [
+    {
+     "event": "far.timber_tick",
+     "interval_s": [
+      40,
+      90
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      6,
+      9
+     ],
+     "state": "any"
+    },
+    {
+     "event": "far.window_gust",
+     "interval_s": [
+      35,
+      80
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      6,
+      9
+     ],
+     "state": "any"
+    },
+    {
+     "event": "far.page_flutter",
+     "interval_s": [
+      30,
+      70
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      0,
+      2
+     ],
+     "state": "ruined"
+    },
+    {
+     "event": "far.latch",
+     "interval_s": [
+      60,
+      130
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      0,
+      3
+     ],
+     "state": "any"
+    }
+   ],
+   "events": [
+    {
+     "id": "music-room.ropes_untie",
+     "when": "music-room.ropes: the four bell ropes are untied",
+     "clip": "sfx_rope_untie",
+     "bus": "sfx",
+     "where": "position",
+     "preset": "near",
+     "volume": 1000,
+     "notes": "pass 10 (design ruling, 2026-12-08, fp-audio): its own take, replacing the stand-in (the green thread, pitched down)"
+    },
+    {
+     "id": "music-room.frame_hum",
+     "when": "music-room.drowned-peal: the frame hums on after the last stroke",
+     "clip": "sfx_bell_frame_hum",
+     "bus": "sfx",
+     "where": "position",
+     "preset": "room",
+     "hold": "until_clip",
+     "hold_why": "pass 8 take, made; plays once the loader's clip cap holds it (CLIP_CAP 512)"
+    },
+    {
+     "id": "music-room.gramophone_wind",
+     "when": "the gramophone's motor is wound (music-room.gramophone)",
+     "clip": "sfx_gramophone_wind",
+     "bus": "sfx",
+     "where": "position",
+     "preset": "near",
+     "hold": "until_clip",
+     "hold_why": "pass 8 take, made; plays once the loader's clip cap holds it (CLIP_CAP 512)"
+    },
+    {
+     "id": "music-room.needle_drop",
+     "when": "the gramophone's needle is set on the record (before the tune)",
+     "clip": "sfx_needle_drop",
+     "bus": "sfx",
+     "where": "position",
+     "preset": "near",
+     "hold": "until_clip",
+     "hold_why": "pass 8 take, made; plays once the loader's clip cap holds it (CLIP_CAP 512)"
+    },
+    {
+     "id": "music-room.quiet_tune",
+     "when": "music-room.quiet-tune: the test pressing plays through once (about 3 min)",
+     "clip": "mus_quiet_tune",
+     "bus": "sfx",
+     "where": "position",
+     "preset": "room",
+     "notes": "a record on the gramophone (diegetic, so on effects, at the gramophone): the room's stems duck to 0.15 for its 89 s",
+     "hold": "until_clip",
+     "hold_why": "pass 8 take, made; plays once the loader's clip cap holds it (CLIP_CAP 512)",
+     "duck": [
+      {
+       "bus": "music",
+       "gain": 0.15,
+       "ramp_ms": 1500,
+       "hold_ms": 89000,
+       "release_ms": 3000
+      }
+     ],
+     "tuned": true
+    },
+    {
+     "id": "music-room.hum",
+     "when": "flag room-hums: from music-room.key-rack on, the room hums a chord very softly",
+     "clip": "amb_music_room_hum",
+     "bus": "ambience",
+     "where": "attached",
+     "notes": "a third room bed (already -38 LUFS: very soft), started on entering once flag room-hums holds",
+     "hold": "until_clip",
+     "hold_why": "pass 8 take, made; plays once the loader's clip cap holds it (CLIP_CAP 512)",
+     "attach": "the Music Room's Audio group",
+     "preset": "room",
+     "loop": {
+      "fade_in_ms": 3000
+     }
+    },
+    {
+     "id": "music-room.hour_bells",
+     "when": "the room at 100%: the bells sound faintly at the hour",
+     "clip": "sfx_bell_drowned",
+     "bus": "sfx",
+     "where": "position",
+     "preset": "far",
+     "volume": 250,
+     "hold": "until_clip",
+     "hold_why": "pass 8 take, made; plays once the loader's clip cap holds it (CLIP_CAP 512)",
+     "tuned": true
+    }
+   ],
+   "puzzles": {
+    "music-room.drowned-peal": {
+     "stinger": "puzzle.solved",
+     "sfx": [
+      "music-room.frame_hum",
+      "lock.open"
+     ],
+     "notes": "lock.open: the instrument store's presses unlock"
+    },
+    "music-room.quiet-tune": {
+     "stinger": "puzzle.solved",
+     "sfx": [
+      "music-room.gramophone_wind",
+      "music-room.needle_drop",
+      "music-room.quiet_tune"
+     ]
+    },
+    "music-room.drawer": {
+     "stinger": "mystery.beat",
+     "sfx": [
+      "furniture.drawer"
+     ]
+    },
+    "music-room.key-rack": {
+     "stinger": "mystery.beat",
+     "sfx": []
+    }
+   },
+   "wing": "stacks",
+   "beds_stand_in": {
+    "ruined": "amb_chronicle_stacks_ruined_{season}",
+    "restored": "amb_chronicle_stacks_restored_{season}"
+   }
+  },
+  "little-theatre": {
+   "floor": "wood",
+   "reverb": "gallery",
+   "beds": {
+    "ruined": "amb_memory_theatre_ruined_{season}",
+    "restored": "amb_memory_theatre_restored_{season}"
+   },
+   "beds_note": "the Memory Theatre's tones (a tall wooden theatre heard from the stage) fit; its own pair is optional in pass 8",
+   "layers": [
+    "mus_little_theatre_l0_ground",
+    "mus_little_theatre_l1_pizzicato",
+    "mus_little_theatre_l2_pit",
+    "mus_little_theatre_l3_pipes"
+   ],
+   "zones": [
+    {
+     "at": "portrait-corridor",
+     "kind": "corridor",
+     "floor": "stone",
+     "rect_m": [
+      [
+       -20,
+       -6,
+       -12,
+       2
+      ]
+     ],
+     "notes": "off the west wall (art's stone cells)"
+    },
+    {
+     "at": "green-room",
+     "kind": "green-room",
+     "floor": "stone",
+     "rect_m": [
+      [
+       12,
+       -6,
+       16,
+       -2
+      ]
+     ],
+     "notes": "off the east wall, by the wings door"
+    }
+   ],
+   "scatter": [
+    {
+     "event": "far.timber_tick",
+     "interval_s": [
+      35,
+      80
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      4,
+      9
+     ],
+     "state": "any"
+    },
+    {
+     "event": "far.steps_gallery",
+     "interval_s": [
+      70,
+      160
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      3,
+      6
+     ],
+     "state": "any"
+    },
+    {
+     "event": "far.shelf_creak",
+     "interval_s": [
+      50,
+      110
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      0,
+      4
+     ],
+     "state": "any"
+    },
+    {
+     "event": "far.page_flutter",
+     "interval_s": [
+      30,
+      70
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      0,
+      2
+     ],
+     "state": "ruined"
+    }
+   ],
+   "events": [
+    {
+     "id": "little-theatre.stage_clock",
+     "when": "little-theatre.stage-the-wake: the stage clock ticks for a minute, then stops",
+     "clip": "sfx_stage_clock_tick",
+     "bus": "sfx",
+     "where": "attached",
+     "attach": "the stage clock",
+     "hold": "until_clip",
+     "hold_why": "pass 8 take, made; plays once the loader's clip cap holds it (CLIP_CAP 512)",
+     "loop": {
+      "fade_in_ms": 50,
+      "for_ms": 60000
+     },
+     "notes": "a loop on the stage clock; stop it with little-theatre.stage_clock.stop 60 s later"
+    },
+    {
+     "id": "little-theatre.fly_in",
+     "when": "little-theatre.footlights: the backcloth flies in",
+     "clip": "sfx_backcloth_fly_in",
+     "bus": "sfx",
+     "where": "position",
+     "preset": "room",
+     "hold": "until_clip",
+     "hold_why": "pass 8 take, made; plays once the loader's clip cap holds it (CLIP_CAP 512)"
+    },
+    {
+     "id": "little-theatre.stage_clock.stop",
+     "when": "a minute after the stage clock starts",
+     "stop": "little-theatre.stage_clock",
+     "loop": {
+      "fade_out_ms": 200
+     },
+     "hold": "until_clip",
+     "hold_why": "pass 8 take, made; plays once the loader's clip cap holds it (CLIP_CAP 512)",
+     "clip_wait": "sfx_stage_clock_tick"
+    }
+   ],
+   "puzzles": {
+    "little-theatre.stage-the-wake": {
+     "stinger": "puzzle.solved",
+     "sfx": [
+      "little-theatre.stage_clock"
+     ]
+    },
+    "little-theatre.portraits": {
+     "stinger": "puzzle.solved",
+     "sfx": []
+    },
+    "little-theatre.footlights": {
+     "stinger": "mystery.beat",
+     "sfx": [
+      "little-theatre.fly_in"
+     ]
+    }
+   },
+   "wing": "stacks"
+  },
+  "catalogue-hall": {
+   "floor": "stone",
+   "reverb": "tall_hall",
+   "beds": {
+    "ruined": "amb_cipher_cabinet_ruined_{season}",
+    "restored": "amb_cipher_cabinet_restored_{season}"
+   },
+   "beds_note": "the Cipher Cabinet's tones (hundreds of small drawers knocking in a draught; polished, a drawer far off) fit the card catalogues; its own pair is optional in pass 8",
+   "layers": [
+    "mus_catalogue_hall_l0_ground",
+    "mus_catalogue_hall_l1_kantele",
+    "mus_catalogue_hall_l2_orchestra",
+    "mus_catalogue_hall_l3_alto_flute"
+   ],
+   "zones": [
+    {
+     "at": "galleries",
+     "kind": "gallery",
+     "floor": "wood",
+     "z_m": [
+      3,
+      9
+     ],
+     "rect_m": [
+      [
+       -20,
+       12.5,
+       20,
+       15
+      ],
+      [
+       -20,
+       -15,
+       20,
+       -12.5
+      ],
+      [
+       -20,
+       -15,
+       -17.5,
+       15
+      ],
+      [
+       17.5,
+       -15,
+       20,
+       15
+      ]
+     ],
+     "notes": "art's galleries at 3 and 6 m on every wall (SM_Gallery_4m_D25): wooden decks over the marble"
+    },
+    {
+     "at": "spiral-stair",
+     "floor": "iron",
+     "rect_m": [
+      [
+       17.6,
+       -12,
+       19.6,
+       -10
+      ],
+      [
+       -19.6,
+       10,
+       -17.6,
+       12
+      ]
+     ],
+     "z_m": [
+      3,
+      6
+     ],
+     "notes": "art's two iron spiral stairs from the first gallery to the second (the scene's Stair_Spiral_Iron 1 and 2 at engine (x0 - 18.6, -11) and (x0 + 18.6, 11), checked 2026-12-08; the old rect missed both)"
+    }
+   ],
+   "scatter": [
+    {
+     "event": "far.steps_gallery",
+     "interval_s": [
+      60,
+      140
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      3,
+      7
+     ],
+     "state": "any"
+    },
+    {
+     "event": "far.ladder_creak",
+     "interval_s": [
+      80,
+      180
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      0,
+      6
+     ],
+     "state": "any"
+    },
+    {
+     "event": "far.page_flutter",
+     "interval_s": [
+      25,
+      60
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      0,
+      6
+     ],
+     "state": "ruined"
+    },
+    {
+     "event": "far.latch",
+     "interval_s": [
+      60,
+      130
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      0,
+      6
+     ],
+     "state": "any"
+    },
+    {
+     "event": "far.window_gust",
+     "interval_s": [
+      40,
+      90
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      7,
+      9
+     ],
+     "state": "any"
+    },
+    {
+     "event": "far.book_settle",
+     "interval_s": [
+      50,
+      120
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      0,
+      6
+     ],
+     "state": "any"
+    }
+   ],
+   "events": [
+    {
+     "id": "catalogue-hall.case_seat",
+     "when": "catalogue-hall.circle: a rolling case's castor drops into its floor socket",
+     "clip": "sfx_case_seat",
+     "bus": "sfx",
+     "where": "position",
+     "preset": "room",
+     "volume": 1000,
+     "notes": "pass 10 (design ruling, 2026-12-08, fp-audio): its own take, replacing the stand-in (the long stair's bookcase); the case rolling itself is furniture.drag.start/stop"
+    }
+   ],
+   "puzzles": {
+    "catalogue-hall.reassemble": {
+     "stinger": "puzzle.solved",
+     "sfx": [
+      "lock.open",
+      "furniture.drawer"
+     ]
+    },
+    "catalogue-hall.circle": {
+     "stinger": "puzzle.solved",
+     "sfx": [
+      "catalogue-hall.case_seat"
+     ]
+    },
+    "catalogue-hall.both-names": {
+     "stinger": "mystery.beat",
+     "sfx": []
+    }
+   },
+   "wing": "front-of-house"
+  },
+  "keepers-quarters": {
+   "floor": "wood",
+   "reverb": "small_study",
+   "beds": {
+    "ruined": "amb_bedroom_ruined",
+    "restored": "amb_bedroom_restored"
+   },
+   "beds_note": "the Keeper's Bedroom's tones (a casement draught; embers in a little grate, a slow clock) fit Flett's rooms; its own pair is optional in pass 8",
+   "layers": [
+    "mus_keepers_quarters_l0_ground",
+    "mus_keepers_quarters_l1_clarsach",
+    "mus_keepers_quarters_l2_quartet",
+    "mus_keepers_quarters_l3_fiddle"
+   ],
+   "zones": [],
+   "scatter": [
+    {
+     "event": "far.window_gust",
+     "interval_s": [
+      40,
+      90
+     ],
+     "distance_m": [
+      3,
+      8
+     ],
+     "height_m": [
+      1,
+      4
+     ],
+     "state": "ruined"
+    },
+    {
+     "event": "far.timber_tick",
+     "interval_s": [
+      50,
+      120
+     ],
+     "distance_m": [
+      3,
+      8
+     ],
+     "height_m": [
+      2,
+      5
+     ],
+     "state": "any"
+    }
+   ],
+   "events": [
+    {
+     "id": "keepers-quarters.key_drop",
+     "when": "keepers-quarters.oilskin: the lamp-room key drops into the dish under the peg",
+     "clip": "sfx_key_into_dish",
+     "bus": "sfx",
+     "where": "position",
+     "preset": "near",
+     "hold": "until_clip",
+     "hold_why": "pass 8 take, made; plays once the loader's clip cap holds it (CLIP_CAP 512)"
+    },
+    {
+     "id": "keepers-quarters.kettle_boil",
+     "when": "keepers-quarters.kettle: the kettle on the range comes to the boil by itself",
+     "clip": "sfx_kettle_boil",
+     "bus": "sfx",
+     "where": "position",
+     "preset": "near",
+     "hold": "until_clip",
+     "hold_why": "pass 8 take, made; plays once the loader's clip cap holds it (CLIP_CAP 512)"
+    }
+   ],
+   "puzzles": {
+    "keepers-quarters.sea-chest": {
+     "stinger": "puzzle.solved",
+     "sfx": [
+      "lock.open"
+     ]
+    },
+    "keepers-quarters.oilskin": {
+     "stinger": "puzzle.solved",
+     "sfx": [
+      "keepers-quarters.key_drop"
+     ]
+    },
+    "keepers-quarters.desk": {
+     "stinger": "mystery.beat",
+     "sfx": [
+      "lock.open",
+      "furniture.drawer"
+     ]
+    },
+    "keepers-quarters.kettle": {
+     "stinger": "mystery.beat",
+     "sfx": [
+      "keepers-quarters.kettle_boil"
+     ]
+    }
+   },
+   "wing": "keepers-quarters"
+  },
+  "cellar-archive": {
+   "floor": "stone",
+   "reverb": "stone_vault",
+   "beds": {
+    "ruined": "amb_cellar_archive_ruined",
+    "restored": "amb_cellar_archive_restored"
+   },
+   "beds_note": "its own pair (pass 8); until the clip cap holds them, the Still Room left cold (drips into a basin, a draught down a far flue) and the Closed Stacks' stillness (deep underground, one far drip)",
+   "layers": [
+    "mus_cellar_archive_l0_ground",
+    "mus_cellar_archive_l1_marimba",
+    "mus_cellar_archive_l2_low_winds",
+    "mus_cellar_archive_l3_cello"
+   ],
+   "zones": [],
+   "scatter": [
+    {
+     "event": "far.drip",
+     "interval_s": [
+      12,
+      30
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      0,
+      4
+     ],
+     "state": "ruined"
+    },
+    {
+     "event": "far.drip",
+     "interval_s": [
+      40,
+      90
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      0,
+      4
+     ],
+     "state": "restored"
+    },
+    {
+     "event": "far.steps_stone",
+     "interval_s": [
+      80,
+      180
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      0,
+      2
+     ],
+     "state": "any"
+    },
+    {
+     "event": "far.timber_tick",
+     "interval_s": [
+      50,
+      110
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      0,
+      6
+     ],
+     "state": "any"
+    },
+    {
+     "event": "far.latch",
+     "interval_s": [
+      70,
+      150
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      0,
+      3
+     ],
+     "state": "any"
+    }
+   ],
+   "puzzles": {
+    "cellar-archive.can-filled": {
+     "stinger": "mystery.beat",
+     "sfx": []
+    },
+    "cellar-archive.flooded-aisle": {
+     "stinger": "puzzle.solved",
+     "sfx": [
+      "cellar-archive.pump",
+      "cellar-archive.drain"
+     ]
+    },
+    "cellar-archive.chest-117": {
+     "stinger": "puzzle.solved",
+     "sfx": [
+      "cellar-archive.prise"
+     ]
+    },
+    "cellar-archive.high-window": {
+     "stinger": "mystery.beat",
+     "sfx": [
+      "cellar-archive.chest_set"
+     ]
+    }
+   },
+   "wing": "undercroft",
+   "beds_stand_in": {
+    "ruined": "amb_still_room_ruined_{season}",
+    "restored": "amb_closed_stacks_stillness"
+   },
+   "events": [
+    {
+     "id": "cellar-archive.pump",
+     "when": "the hand pump is worked (cellar-archive.flooded-aisle)",
+     "clip": "sfx_hand_pump",
+     "bus": "sfx",
+     "where": "position",
+     "preset": "room",
+     "hold": "until_clip",
+     "hold_why": "pass 8 take, made; plays once the loader's clip cap holds it (CLIP_CAP 512)"
+    },
+    {
+     "id": "cellar-archive.drain",
+     "when": "the flooded aisle drains, after the pump (a loop at the sump)",
+     "clip": "sfx_aisle_drain",
+     "bus": "sfx",
+     "where": "attached",
+     "preset": "room",
+     "attach": "the sump",
+     "loop": {
+      "fade_in_ms": 1500,
+      "for_ms": 20000
+     },
+     "hold": "until_clip",
+     "hold_why": "pass 8 take, made; plays once the loader's clip cap holds it (CLIP_CAP 512)"
+    },
+    {
+     "id": "cellar-archive.prise",
+     "when": "chest 117 is prised open with the crowbar",
+     "clip": "sfx_crowbar_prise",
+     "bus": "sfx",
+     "where": "position",
+     "preset": "near",
+     "hold": "until_clip",
+     "hold_why": "pass 8 take, made; plays once the loader's clip cap holds it (CLIP_CAP 512)"
+    },
+    {
+     "id": "cellar-archive.chest_set",
+     "when": "an emptied chest is set on the stair to the high window",
+     "clip": "sfx_chest_set_down",
+     "bus": "sfx",
+     "where": "position",
+     "preset": "near",
+     "hold": "until_clip",
+     "hold_why": "pass 8 take, made; plays once the loader's clip cap holds it (CLIP_CAP 512)"
+    },
+    {
+     "id": "cellar-archive.drain.stop",
+     "when": "the aisle is drained (about 20 s on)",
+     "stop": "cellar-archive.drain",
+     "loop": {
+      "fade_out_ms": 4000
+     },
+     "hold": "until_clip",
+     "hold_why": "pass 8 take, made; plays once the loader's clip cap holds it (CLIP_CAP 512)",
+     "clip_wait": "sfx_aisle_drain"
+    }
+   ]
+  },
+  "tablet-vault": {
+   "floor": "stone",
+   "reverb": "stone_vault",
+   "beds": {
+    "ruined": "amb_tablet_vault_ruined",
+    "restored": "amb_tablet_vault_restored"
+   },
+   "beds_note": "its own pair (pass 8); until the clip cap holds them, the Closed Stacks' stillness in both states (a low, cool, dry stone vault; no drips)",
+   "layers": [
+    "mus_tablet_vault_l0_ground",
+    "mus_tablet_vault_l1_lyre",
+    "mus_tablet_vault_l2_strings",
+    "mus_tablet_vault_l3_ney"
+   ],
+   "zones": [],
+   "scatter": [
+    {
+     "event": "far.steps_stone",
+     "interval_s": [
+      90,
+      200
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      0,
+      2
+     ],
+     "state": "any"
+    },
+    {
+     "event": "far.book_settle",
+     "interval_s": [
+      45,
+      100
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      0,
+      2
+     ],
+     "state": "any"
+    },
+    {
+     "event": "far.shelf_creak",
+     "interval_s": [
+      40,
+      90
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      0,
+      2
+     ],
+     "state": "ruined"
+    }
+   ],
+   "puzzles": {
+    "tablet-vault.trays": {
+     "stinger": "puzzle.solved",
+     "sfx": [
+      "tablet-vault.tray_level"
+     ]
+    },
+    "tablet-vault.cords": {
+     "stinger": "puzzle.solved",
+     "sfx": []
+    },
+    "tablet-vault.lamp": {
+     "stinger": "mystery.beat",
+     "sfx": [
+      "lamp.kindle"
+     ]
+    }
+   },
+   "wing": "undercroft",
+   "beds_stand_in": {
+    "ruined": "amb_closed_stacks_stillness",
+    "restored": "amb_closed_stacks_stillness"
+   },
+   "events": [
+    {
+     "id": "tablet-vault.tray_level",
+     "when": "a tray comes level on its trestle",
+     "clip": "sfx_tray_level",
+     "bus": "sfx",
+     "where": "position",
+     "preset": "near",
+     "hold": "until_clip",
+     "hold_why": "pass 8 take, made; plays once the loader's clip cap holds it (CLIP_CAP 512)"
+    }
+   ]
+  },
+  "returns": {
+   "floor": "stone",
+   "reverb": "tall_hall",
+   "beds": {
+    "ruined": "amb_returns_ruined",
+    "restored": "amb_returns_restored"
+   },
+   "beds_note": "its own pair (pass 8); until the clip cap holds them, the Closed Stacks' stillness",
+   "layers": [],
+   "zones": [],
+   "scatter": [],
+   "puzzles": {
+    "returns.register-lock": {
+     "stinger": "puzzle.solved",
+     "sfx": [
+      "lock.open",
+      "returns.counterweight"
+     ]
+    },
+    "returns.write-back": {
+     "stinger": "puzzle.solved",
+     "sfx": [
+      "quill.write"
+     ]
+    },
+    "returns.hold-the-wheel": {
+     "stinger": "puzzle.solved",
+     "sfx": [
+      "returns.tea_pour"
+     ]
+    },
+    "returns.offer-turn-together": {
+     "stinger": "mystery.beat",
+     "sfx": []
+    },
+    "returns.turn-together": {
+     "stinger": "mystery.beat",
+     "sfx": []
+    },
+    "returns.last-beat": {
+     "stinger": "mystery.beat",
+     "sfx": []
+    }
+   },
+   "wing": "front-of-house",
+   "beds_stand_in": {
+    "ruined": "amb_closed_stacks_stillness",
+    "restored": "amb_closed_stacks_stillness"
+   },
+   "events": [
+    {
+     "id": "returns.counterweight",
+     "when": "returns.register-lock: the latch gives and the counterweight swings the door in (the drum turns)",
+     "clip": "sfx_returns_counterweight",
+     "bus": "sfx",
+     "where": "position",
+     "preset": "room",
+     "hold": "until_clip",
+     "hold_why": "pass 8 take, made; plays once the loader's clip cap holds it (CLIP_CAP 512)"
+    },
+    {
+     "id": "returns.tea_pour",
+     "when": "returns.hold-the-wheel: tea is poured into the clean cup, and you didn't pour it",
+     "clip": "sfx_tea_pour",
+     "bus": "sfx",
+     "where": "position",
+     "preset": "near",
+     "notes": "the second footsteps are footstep.stone, positioned (others' steps)",
+     "hold": "until_clip",
+     "hold_why": "pass 8 take, made; plays once the loader's clip cap holds it (CLIP_CAP 512)"
+    }
+   ]
+  },
+  "flett-shelves": {
+   "floor": "wood",
+   "reverb": "gallery",
+   "beds": {
+    "ruined": "amb_orrery_ruined_{season}",
+    "restored": "amb_orrery_restored_{season}"
+   },
+   "beds_note": "the Orrery's tones (gusts over a cracked dome; restored, clockwork turning softly with a brass hum) fit a lighthouse lamp-room under its dome, whose lens turns on clockwork; its own pair is optional in pass 8",
+   "layers": [
+    "mus_flett_shelves_l0_ground",
+    "mus_flett_shelves_l1_guitar",
+    "mus_flett_shelves_l2_winds",
+    "mus_flett_shelves_l3_horn"
+   ],
+   "zones": [
+    {
+     "at": "spiral-stairs",
+     "floor": "iron",
+     "rect_m": [
+      [
+       4.4,
+       -6.4,
+       6.4,
+       -4.4
+      ],
+      [
+       -6.4,
+       -6.4,
+       -4.4,
+       -4.4
+      ],
+      [
+       -6.4,
+       4.4,
+       -4.4,
+       6.4
+      ]
+     ],
+     "z_m": [
+      0,
+      9
+     ],
+     "notes": "art's three iron spiral stairs between the rings (footstep.iron)"
+    }
+   ],
+   "scatter": [
+    {
+     "event": "far.window_gust",
+     "interval_s": [
+      30,
+      70
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      9,
+      12
+     ],
+     "state": "any"
+    },
+    {
+     "event": "far.timber_tick",
+     "interval_s": [
+      40,
+      90
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      3,
+      9
+     ],
+     "state": "any"
+    },
+    {
+     "event": "far.steps_gallery",
+     "interval_s": [
+      70,
+      160
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      3,
+      9
+     ],
+     "state": "any"
+    },
+    {
+     "event": "far.page_flutter",
+     "interval_s": [
+      30,
+      70
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      0,
+      9
+     ],
+     "state": "ruined"
+    }
+   ],
+   "puzzles": {
+    "flett-shelves.by-year": {
+     "stinger": "puzzle.solved",
+     "sfx": []
+    },
+    "flett-shelves.the-lamp": {
+     "stinger": "mystery.beat",
+     "sfx": [
+      "lamp.kindle",
+      "flett-shelves.lens_turn"
+     ]
+    }
+   },
+   "wing": "keepers-quarters",
+   "events": [
+    {
+     "id": "flett-shelves.lens_turn",
+     "when": "flett-shelves.the-lamp: the great lens begins to turn",
+     "clip": "sfx_lamp_lens_turn",
+     "bus": "sfx",
+     "where": "position",
+     "preset": "room",
+     "hold": "until_clip",
+     "hold_why": "pass 8 take, made; plays once the loader's clip cap holds it (CLIP_CAP 512)"
+    }
+   ]
+  },
+  "own-timeline-wing": {
+   "floor": "stone",
+   "reverb": "tall_hall",
+   "beds": {
+    "ruined": "amb_own_timeline_wing_ruined",
+    "restored": "amb_own_timeline_wing_restored"
+   },
+   "beds_note": "its own pair (pass 8); until the clip cap holds them, the Vestibule's tones (it opens off the Vestibule's outer doors)",
+   "layers": [
+    "mus_own_timeline_wing_l0_ground",
+    "mus_own_timeline_wing_l1_felt_piano",
+    "mus_own_timeline_wing_l2_strings",
+    "mus_own_timeline_wing_l3_cello"
+   ],
+   "zones": [],
+   "scatter": [
+    {
+     "event": "far.steps_stone",
+     "interval_s": [
+      70,
+      160
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      0,
+      2
+     ],
+     "state": "any"
+    },
+    {
+     "event": "far.window_gust",
+     "interval_s": [
+      40,
+      90
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      7,
+      9
+     ],
+     "state": "any"
+    },
+    {
+     "event": "far.timber_tick",
+     "interval_s": [
+      40,
+      90
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      6,
+      9
+     ],
+     "state": "any"
+    },
+    {
+     "event": "far.book_settle",
+     "interval_s": [
+      50,
+      120
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      0,
+      4
+     ],
+     "state": "any"
+    }
+   ],
+   "puzzles": {},
+   "wing": "front-of-house",
+   "beds_stand_in": {
+    "ruined": "amb_vestibule_ruined_{season}",
+    "restored": "amb_vestibule_restored_{season}"
+   }
+  }
+ },
+ "uses": {
+  "_doc": "a prop's use (writing's \"uses\" in project/data/rooms/*.json, an MMUse of kind use) -> the event it plays at the prop, or a list of them: an event id, or [event id, delay_ms] (a drag loop and its stop). Uses whose sound is already a puzzle's sfx_events (it plays at the solve) are left out, so nothing sounds twice.",
+  "music-room.ropes": "music-room.ropes_untie",
+  "chronicle-stacks.chair-drawer": "furniture.drawer",
+  "scriptorium.ink-cupboard": "furniture.drawer",
+  "scriptorium.card-box": "furniture.drawer",
+  "reading-room.oil": "furniture.drawer",
+  "bindery.thread": "furniture.drawer",
+  "still-room.salt": "furniture.drawer",
+  "hearth-hall.salt-bin": "furniture.drawer",
+  "keepers-bedroom.bed": [
+   "bed.sleep"
+  ],
+  "orrery.push": [
+   "furniture.drag.start",
+   [
+    "furniture.drag.stop",
+    1800
+   ]
+  ],
+  "bindery.press-push": [
+   "furniture.drag.start",
+   [
+    "furniture.drag.stop",
+    1500
+   ]
+  ]
+ },
+ "step_on": {
+  "_doc": "a prop that sounds when a body steps on it: within radius_m of the named scene object, each stride; until_used: only while its MMUse has not been used (the loose seventh step, until it is lifted)",
+  "long-stair.step_rock": {
+   "object": "The Seventh Step",
+   "radius_m": 0.6,
+   "until_used": true
+  }
+ },
+ "on_the_hour": {
+  "_doc": "an event heard at each hour of the game's clock while the listener is in the room and it is at least that restored",
+  "music-room.hour_bells": {
+   "room": "music-room",
+   "restoration": 100
+  }
+ },
+ "while_flag": {
+  "_doc": "a loop held on while the listener is in the room and the flag holds (started on entering, stopped on leaving, back after a load): state, so not a puzzle's sfx",
+  "music-room.hum": {
+   "room": "music-room",
+   "flag": "room-hums"
+  }
+ },
+ "wings": {
+  "closed-stacks": {
+   "rooms": [
+    "ash-stack",
+    "lead-stack",
+    "loop-stack",
+    "lodestone-stack"
+   ],
+   "notes": "Stratum IV. Each stack is also a room (rooms.<stack>): a ruined room tone of its own and, when restored, the shared amb_closed_stacks_stillness, which loads with the wing (bible: no warm layers at 100%, only stillness). No adaptive stems. Their SFX load with the wing; sfx_loop_return also plays in the slice (the June-snow diary), so it is in the boot set. reverb and scatter here are the wing default; the rooms carry their own.",
+   "reverb": "stone_vault",
+   "scatter": [
+    {
+     "event": "far.drip",
+     "interval_s": [
+      15,
+      40
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      0,
+      4
+     ],
+     "state": "any"
+    },
+    {
+     "event": "far.steps_stone",
+     "interval_s": [
+      90,
+      200
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      0,
+      4
+     ],
+     "state": "any"
+    },
+    {
+     "event": "far.timber_tick",
+     "interval_s": [
+      40,
+      90
+     ],
+     "distance_m": [
+      10,
+      25
+     ],
+     "height_m": [
+      0,
+      4
+     ],
+     "state": "any"
+    }
+   ]
+  }
+ },
+ "portals": {
+  "classes": {
+   "oak": {
+    "open": "portal.oak.open",
+    "close": "portal.oak.close"
+   },
+   "hidden": {
+    "open": "portal.hidden.open",
+    "close": "portal.hidden.close"
+   },
+   "iron": {
+    "open": "portal.iron.open",
+    "close": "portal.iron.close"
+   },
+   "curtain": {
+    "open": "portal.curtain.open",
+    "close": "portal.curtain.close"
+   },
+   "trapdoor": {
+    "open": "portal.trapdoor.open",
+    "close": "portal.trapdoor.close"
+   }
+  },
+  "default_class": "oak",
+  "through": "portal.through",
+  "fold": "portal.fold",
+  "stratum": {
+   "1": "portal.stratum.1",
+   "2": "portal.stratum.2",
+   "3": "portal.stratum.3",
+   "4": "portal.stratum.4"
+  },
+  "door_fields": {
+   "audio_class": "oak | hidden | iron | curtain | trapdoor (default oak)",
+   "stratum": "0-4 of the DESTINATION (default 0). Only doors into a single-stratum wing (the Closed Stacks, IV) are coloured (design ruling, 2026-11-26): leave it 0 everywhere else",
+   "impossible": "true for a door the Margin's geometry cannot hold: fold instead of through"
+  },
+  "sequence": [
+   {
+    "at_ms": 0,
+    "play": "classes.<class>.open",
+    "where": "the near door"
+   },
+   {
+    "at_ms": 300,
+    "room_out_ms": 400,
+    "note": "stop_fade every source of the room being left"
+   },
+   {
+    "at_ms": 350,
+    "play": "through (or fold), plus stratum.<n> if the destination's stratum is 1-4",
+    "where": "listener"
+   },
+   {
+    "at_ms": 650,
+    "teleport": true,
+    "room_in": {
+     "beds_fade_ms": 600,
+     "layers_fade_ms": 1500,
+     "scatter_after_ms": 4000
+    },
+    "note": "the destination room wakes: its beds, its layers as a start group, its reverb preset"
+   },
+   {
+    "at_ms": 900,
+    "play": "classes.<class>.close",
+    "where": "the destination door, behind the keeper"
+   }
+  ],
+  "co_op": "each peer runs the sequence for its own body only. Another body's crossing is heard as its door opening and closing (positioned), and only by peers in that room."
+ },
+ "reverb_zone_kinds": {
+  "hall": "tall_hall",
+  "gallery": "gallery",
+  "alcove": "small_study",
+  "carrel": "small_study",
+  "side-chamber": "small_study",
+  "study": "small_study",
+  "vault": "stone_vault",
+  "cellar": "stone_vault",
+  "stair": "stone_vault",
+  "dark-room": "small_study",
+  "strongroom": "small_study",
+  "buttery": "small_study",
+  "bedroom": "small_study",
+  "nook": "small_study",
+  "store": "small_study",
+  "green-room": "small_study",
+  "side-chapel": "small_study",
+  "corridor": "gallery"
+ },
+ "music_wings": {
+  "front-of-house": {
+   "key": "D minor",
+   "rooms": [
+    "vestibule",
+    "reading-room",
+    "bindery",
+    "catalogue-hall",
+    "keepers-bedroom",
+    "returns",
+    "own-timeline-wing"
+   ],
+   "notes": "the house key, unchanged; the librarian's bedroom sits here (no stems)"
+  },
+  "stacks": {
+   "key": "C minor",
+   "rooms": [
+    "long-stair",
+    "map-gallery",
+    "chronicle-stacks",
+    "orrery",
+    "cipher-cabinet",
+    "dream-gallery",
+    "memory-theatre",
+    "counting-house",
+    "hearth-hall",
+    "chapel-of-rites",
+    "music-room",
+    "little-theatre"
+   ],
+   "notes": "the subject rooms; their stems are the D minor takes moved -2 semitones in processing"
+  },
+  "workshops": {
+   "key": "E minor",
+   "rooms": [
+    "chandlery",
+    "scriptorium",
+    "still-room",
+    "lens-room",
+    "automaton-workshop"
+   ],
+   "notes": "benches and stations; their stems are moved +2 in processing"
+  },
+  "undercroft": {
+   "key": "A minor",
+   "rooms": [
+    "cellar-archive",
+    "tablet-vault"
+   ],
+   "notes": "no stems yet: generate in key"
+  },
+  "keepers-quarters": {
+   "key": "G minor",
+   "rooms": [
+    "keepers-quarters",
+    "flett-shelves"
+   ],
+   "notes": "no stems yet: generate in key"
+  },
+  "closed-stacks": {
+   "key": null,
+   "rooms": [
+    "ash-stack",
+    "lead-stack",
+    "loop-stack",
+    "lodestone-stack"
+   ],
+   "notes": "no stems (Stratum IV: stillness)"
+  }
+ },
+ "mix_states": {
+  "_doc": "states that hold for as long as something stays open: on entering, duck each named mixer bus to its gain over ramp_ms (world_audio_duck_bus, on top of the player's own levels); on leaving, back to 1.0 over release_ms. An event's timed duck (a stinger's) meanwhile takes the lower of the two, and on its release returns to the state's gain, not to 1.0. Not an event duck: those have a fixed hold.",
+  "reading": {
+   "when": "the reading view is open (from book.open or read.scroll.open to book.close or read.scroll.close)",
+   "buses": {
+    "music": 0.55,
+    "ambience": 0.7
+   },
+   "ramp_ms": 600,
+   "release_ms": 900,
+   "on": [
+    "book.open",
+    "read.scroll.open"
+   ],
+   "off": [
+    "book.close",
+    "read.scroll.close"
+   ],
+   "notes": "the words want the floor: the stems about 5 dB down, the room tone 3. The player turns it on and off with those events (audio_mix_state too)"
+  },
+  "pause": {
+   "when": "the pause card is up (OP_PAUSE 1 to OP_PAUSE 0)",
+   "buses": {
+    "music": 0.3,
+    "ambience": 0.4,
+    "sfx": 0.5
+   },
+   "ramp_ms": 400,
+   "release_ms": 600,
+   "on": [
+    "ui.pause"
+   ],
+   "off": [
+    "ui.resume"
+   ],
+   "notes": "time stands still, so the world steps back; the UI bus stays at full. The player turns it on and off with those events (audio_mix_state too)"
+  }
+ }
+}

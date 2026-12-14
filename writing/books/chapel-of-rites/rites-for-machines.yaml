@@ -1,0 +1,62 @@
+schema: 2
+id: rites-for-machines
+kind: book
+status: draft
+title: "Rites for Retired Machines"
+spine: "RITES FOR RETIRED MACHINES"
+author: "The Companion Retirement Trust"
+date: { year: 2150, display: "Glasgow, 2150" }
+
+stratum: 3
+divergence: { year: 2051, point: "The first companion machine is licensed to live in a person’s home, rather than to visit it from a ward." }
+class: 2
+division: 40
+mark: MAC
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [17, 11, 0.5]
+  mass_kg: 0.06
+  binding: "a thin leaflet of folded light-paper, saddle-stitched with a single copper staple; the paper is warm to the touch and faintly luminous at the folds, and the print shifts slightly between readings"
+  cover: "A slim pale-grey leaflet whose paper has a soft pearly sheen, faintly glowing along the fold. On the front, in a simple line drawing, a small round-headed household machine sits in an armchair with a knitted blanket over its knees, and a hand rests on its shoulder. The title in clean, quiet lettering beneath. A tiny brass hinge-pin is taped inside the front cover with a strip of paper tape."
+  condition: sound
+  colour: "pearl grey"
+
+length: excerpt
+yield: { read: 1, shelve: 1 }
+room: chapel-of-rites
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  *A short order for the end of a companion’s service. Adapt it as your household likes.*
+
+  1. Choose a quiet hour. See that the companion is charged: it is unkind to let one run down mid-sentence.
+  2. Thank it for something particular. Not *everything*. Something it did on an ordinary Tuesday.
+  3. Ask whether there is anything it would like said. Most say no. Some ask that the garden be watered.
+  4. Say its name once, then its registry number, so that the household and the registry are both content.
+  5. Close the eyes by hand. The software will do it, but the hand is the point.
+  6. Keep one small part, a button or a hinge-pin, in a drawer you open often.
+
+  Households sometimes ask whether the companion minds. We have asked them. The answers vary.
+
+  *What the Trust does.* On the day you tell us, a visitor from the Trust comes to the house in a plain van, at the hour you choose. The visitor does not hurry you and does not carry a clipboard, though there is a clipboard in the van. When you are ready, the visitor carries the companion out, or walks beside it, as you prefer. Most households prefer to walk.
+
+  *The registry.* Once the order is done, the Trust closes the registry entry in its own hand, with the date and the hour, and sends you a letter that says so. The letter is short. Some households keep it with the licence, and some in the drawer with the hinge-pin. The registry number is never given to another machine, and the Trust will say so to anyone who asks.
+
+  *What it remembers.* A companion’s memory belongs to the household it served, not to its makers. Before the visit you may ask for a printed copy of the days it kept, which the Trust will prepare at no charge, and which is usually longer than people expect. You need not read it. The Trust keeps no copy of its own, and says so on the form.
+
+  *Children.* Tell them plainly, and not as a sleep. Say that the companion is old, that it has been looked after, and that its service is over. They will ask whether it hurt, and the honest answer is that we do not know, and that everyone was kind. Let them come to the visit if they wish; they usually behave better than the adults.
+
+  *Other companions in the house.* If there is a second companion, let it stay in the room. It will behave as it has been taught, which is to be quietly useful, and a few have been seen to stand beside the chair for some time afterwards. Do not send it away to spare it. The Trust has found, over the years, that they would rather have been told.
+
+  *A companion given by someone no longer living.* Some households receive a companion with a licence in another name, and ask whether they may order its retirement themselves. They may. The Trust asks only for the registry number and a word from any adult of the house, and sends a visitor who has read the file.
+
+  *The part you keep.* It is a button, a hinge-pin, a clasp from the blanket; it is never the memory-block, which is cleared at the visit, as the licence requires, once the printed copy has been made. If you wish, the Trust will tape the small part inside a card, with the date and the registry number, so that the card can go in the drawer. Households have also asked for a second pin, to give to a neighbour who knew the machine. We keep a box of them.
+
+  *Cost.* There is none. The Trust is a registered charity, supported by the makers’ levy and by gifts from households, and it asks for nothing at the door. If you wish to give, a card is left on the table. A household that has given twice has never been asked a third time.
+
+  *To reach us.* The Trust has an office in Glasgow, open on weekdays from nine to five, and a night line that is answered by a person. The person is not a companion, which was a decision of the trustees. If you are reading this leaflet at night, in a quiet house, the number is on the back. Nobody will think the call foolish.
+variants:
+  - paragraph: 3
+    text: "Households sometimes ask whether the companion minds. We have asked them, too. Most give the answer we were hoping for, which is either a comfort or not."

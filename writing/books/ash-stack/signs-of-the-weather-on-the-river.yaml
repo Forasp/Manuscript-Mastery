@@ -1,0 +1,69 @@
+schema: 2
+id: signs-of-the-weather-on-the-river
+kind: book
+status: draft
+title: "Signs of the Weather on the River, Set Down for the Throne"
+spine: "WEATHER"
+author: "The district clerk at Reed Ferry"
+date: { year: 1082, display: "Reed Ferry, in the 1,130th year of the Fire" }
+
+stratum: 4
+class: 5
+division: 70
+mark: SIG
+form: ""
+
+language: pyre-script
+physical:
+  dimensions_cm: [26, 19, 1.5]
+  mass_kg: 0.3
+  binding: "a district clerk’s book of dun paper sewn into a wrapper of undyed leather, a sketch of a sycamore on the front in brown ink and WEATHER lettered under it; a clear, careful hand inside; damp-stained along the foot; the leather scorched black and curling, the edges of the leaves charred and glowing faintly, a thread of smoke when it is moved, and harming nothing it lies on"
+  cover: "A clerk’s book in a wrapper of undyed leather, pale and soft, with a small, competent sketch of a spreading sycamore drawn on the front in brown ink and WEATHER lettered neatly beneath it, the letters shimmering off the leather like heat. A tide-mark of old damp runs along the foot. The leather is scorched black at the edges and curls back from the dun paper, whose edges are charred and glow faintly red."
+  condition: worn
+  colour: "dun"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: hot
+    trigger: carry
+    ends: counter:douse
+    note: "Too hot to hold: the hand lets go at once, and it lies where it falls. Douse it, and it can be carried."
+yield: { read: 3, shelve: 1 }
+room: ash-stack
+tells: [hot]
+
+text: |
+  The Throne asks that the weather-signs of every district be set down and sent up. Here are ours, as the farmers of Reed Ferry told them to me under the sycamore by the ferry. They do not need this book. They have the signs already, and they will have them when the book is gone. I write it down anyway, as I was asked, and well.
+
+  Of the river. Before the river rises it changes colour: first it goes dull, like a pot left unwashed, then red-brown, and then it rises. When it comes muddy, it comes high, the farmers say. A clear river in the month of the high river means a poor year, and they begin to talk about the wells.
+
+  Of the river, again. When the reeds by the landing lean downstream in the morning with no wind to lean them, the water is pushing from far off, and in three days it will be at the second step. An old ferryman says he can hear it at night, a different sound under the boat. I have listened, and cannot. He says I will.
+
+  Of the landing. There are nine steps cut in the bank at the ferry, and each has a name among the ferrymen, the dry step and the dog step and the washing step, and so on up to the fig-seller’s. In a good year the water comes to the third in the month of the high river, and in a poor year to the first. In the year of the old ferryman’s grandfather it came to the ninth, and took the lowest bough of the sycamore with it.
+
+  Of the winds. The north wind in summer is the good wind: steady, fresh off the water, smelling of wet mud and of reeds. It comes up in the afternoon, and the farmers turn their faces to it. When it fails three days together, the heat comes, and the figs split on the tree.
+
+  The south wind comes in spring, by days, and you smell the dust before it arrives; the dogs know first, and go under the carts. While it blows, nobody winnows, nobody plasters a wall, and nobody marries. It is not a wind for anything, the farmers say, but waiting.
+
+  Of birds and creatures. When the swallows fly low over the water, rain is near; when high, fair. Frogs loud in the ditches at dusk, rain before morning. The herons stand with their backs to the coming weather. When the ants carry their eggs up the bank, the water is coming, whatever the river looks like.
+
+  Of cattle and dogs. Cattle lie down in the field before rain, the farmers say, and stand with their tails to the wind before a blow. A dog that eats grass is promising weather, and a dog that will not leave the door is promising more. The ferry’s goat climbs onto the roof of the shed before a storm and has never been wrong, which the farmers hold against her.
+
+  Of trees. The sycamore by the ferry turns up the pale undersides of its leaves before rain, so that it looks silver from the river, and no farmer has ever sown on a day when it did. The fig sheds its leaves early in a hard year, and holds them late in a mild one. The reeds on the bank rustle before any wind has touched them, which I take to be the same thing as a leaf turning, and was not able to prove to anyone.
+
+  Of fish. When the fish rise to the top of the still pools and gape, the air is heavy and a storm is two days off. When they go to the bottom and will not take the bait, the river is about to turn. The old ferryman fishes from the third step and says he can tell the day’s weather by the first fish he lifts, and the first fish he lifted while I watched was small and told us nothing.
+
+  Of the ground and the air. Dew heavy on the threshing-floor at dawn: a dry day, so thresh. No dew: rain or wind, so leave the sheaves bound. The smoke of the kitchen fires lying along the ground at evening means wet weather; going straight up, fair. Damp in the bread-crock means the same as no dew.
+
+  Of mist. Mist on the water at dawn that lies flat and thins by the second hour is a fair day. Mist that climbs the bank and hangs among the trees is rain by evening, and mist that comes with no wind and stays till noon is the heat. The ferrymen say they can steer in it by the sound of the bank, and I did not ask to be shown.
+
+  Of the house. A cat that sits with her back to the fire, or washes behind her ear, means rain; so does a door that sticks in its frame, and a rope that goes stiff. A woman who braids her hair before dawn will have her washing out by noon, her husband says, and when I asked his wife she said that was her business. The bread-crock and the dew have been said already; these are the other things, and the farmers add one a day.
+
+  Of the hills. Haze on the eastern hills in the morning, heat by noon. When the hills look near, so near you could count the goat-paths, rain within two days. When they cannot be seen at all, the south wind. A farmer’s wife told me the last; the farmers say she is always right, and do not like it.
+
+  Of the sun and the moon. A ring about the moon is rain, and the wider the ring the sooner. A red sky at evening is a fair day after, and a red sky at morning is not; the old ferryman says the sky is only telling you what is already coming up the river. The farmers do not count the stars inside the ring, and when I asked, they said they had better things to count.
+
+  Of what the children say. A girl of nine at the ferry says the signs of the year in a skipping rhyme, with her feet going, and the other children come in on the last word of every line. I asked leave to write it down, and she said it would not go on paper; it only works if you are skipping. I stood by the sycamore and heard it three times, and could have said it back, and did not try.
+
+  These are the signs of Reed Ferry, as told. The farmers asked what the Throne wants with them, and I said I did not know, which was true enough. One of them said the river will not read them either way. I have written them clearly, in a good hand, on good paper, and the book goes up on the boat at the month’s end.

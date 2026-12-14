@@ -1,0 +1,77 @@
+schema: 2
+id: the-sound-toll-register-at-elsinore-2
+kind: book
+status: draft
+title: "The Sound Toll Register at Elsinore, Part II: For the Year 1645, the Swedes Going Free"
+spine: "SOUND TOLL"
+author: "the toll-clerks of the Sound at Elsinore"
+date: { year: 1645, display: "Helsingør, 1645" }
+
+stratum: 0
+class: 0
+division: 80
+mark: SOU
+form: q
+
+language: danish
+physical:
+  dimensions_cm: [33, 21, 3.5]
+  mass_kg: 1.0
+  binding: "the second of four tall quartos in limp vellum gone cream and grey, tied with a red leather thong, the leaves ruled for the master, his home port, whence, whither and the cargo, with the toll against each line in a column at the right; the Danish arms drawn in ink on the front cover; SOUND TOLL in black ink on the spine, and the volume numeral (II.1 to II.18) in roman on a small plate at the head of the spine"
+  cover: "A tall soft book in limp vellum, cream going grey, the red thong round it darker than the first volume's, as if wound and unwound more often. On the front the shield of three lions and scattered hearts is drawn again in ink, a steadier hand this time. Below it: Øresunds Told, 1645. The vellum is creased across the middle where it has been folded back on a counter."
+  condition: worn
+  colour: "cream"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-sound-toll-register-at-elsinore, index: 2, of: 4 }
+room: cellar-archive
+tells: [imprint-checks]
+
+text: |
+  *Register of the ships passing the Sound at Helsingør, and of the toll taken of them at His Majesty’s toll-house, for the year 1645. The war with the Swede still standing at the year’s beginning.*
+
+  January to March. Few ships, the Sound being thick with ice at the narrows and the Swede holding Jutland. No Swede comes through to pay, and none of us expected one. A Danziger wintering in the roads came ashore each week to ask whether the ice would go, and paid nothing, being only a question.
+
+  February. A boy came across the ice from Helsingborg with a message for a master lying in the roads, and was fed at the toll-house door and sent back with the answer. He was not entered, being a boy and not a ship, but a line has been added to the toll-house’s account for bread. He asked whether it was true that the Swede would come to Helsingør. We said we hoped not. He said he hoped so, for the custom.
+
+  April. The Hollanders begin, paying the toll as it stands, which they say is higher than their grandfathers paid, and is. A master of Amsterdam paid in rix-dollars and asked for a paper saying how much he had paid, so that he could show it to his owners, who would not believe him. We gave him the paper.
+
+  May. The ships of Lübeck and the Wendish towns going east, low in the water with salt and cloth. A master of Lübeck paid on his cloth and asked whether it was true that the Swede would pass free if there were a peace. We said it was a great deal to ask of a peace. He said he would turn Swede for a day, to see what it was like, and asked what a Swede would be charged for the day.
+
+  A Danzig master with rye, deep and slow, who asked us to enter his lading before his neighbour’s, on the ground that his was the older rye. We entered them in the order of their coming, as we do, and he said the rye would remember. The neighbour’s rye, we noted, was from the same field.
+
+  ---
+
+  June. The Hollanders came up the Sound all together, merchantmen past easy counting and men-of-war about them, and anchored in the roads in such a body that from the toll-house we could not see Helsingborg across the water. The merchantmen were entered over four days, master by master. What they paid, and at what rate, is in the account, and is being argued elsewhere.
+
+  While the Hollanders lay in the roads their boats went ashore for fresh water and bread, and the baker of the town sold out of both by the second day. The toll-house was asked for loaves four times by masters who thought we kept them. We do not. We have written the baker’s name at the foot of the day, and he has asked that we not tell the Hollanders where he lives.
+
+  July. The commissioners are at Brömsebro, on the border, and the masters at our counter know more about what is said there than the commissioners do. A Scot of Kirkcaldy told us the peace was made. A Hollander told us it never would be. We entered them both, with their coal and their salt respectively.
+
+  A ship of Königsberg with masts, great spars of fir lashed in a raft alongside her, for the dockyards of Holland. The master was asked to enter the masts as lading, and asked whether a mast that is towed is lading or a tow. We have sent it to Copenhagen as a question, and it has not come back. Meanwhile we entered them as lading and took the toll. The master paid, and said at least the mast knew its mind.
+
+  August. Word from Brömsebro: the peace is made. By it the ships and goods of the Swede go through the Sound free of toll, on sight of a pass; Gotland goes to the Swede, and Jämtland and Härjedalen, and Halland for thirty years. We are to enter Swedish ships as free, and to look hard at their passes.
+
+  Of the passes. In the first week after the peace we were shown fourteen Swedish passes, of which twelve were in order, one was in a hand we did not know, and one had been used to wrap a herring. We entered the twelve free. The man with the herring said it was his dinner and the pass was only the paper, and showed us the dinner. It was a good herring and a good pass, and he is entered free.
+
+  ---
+
+  The 4th of September. The first Swede to go by free: a ship of Stockholm, with bar iron and copper for Amsterdam. Her master came ashore, showed his pass, and stood a while at the counter, as if there must be something to pay. Then he bought a dried cod at the door, to be doing something, and went back aboard with it.
+
+  September. A ship of Visby, which was ours in the spring and is the Swede’s in the autumn. The same master, the same ship, the same lime and timber. He paid us in April and showed us a Swedish pass in September, and we entered him free. He said he was sorry about it, for our sakes. He seemed to mean it.
+
+  A ship called Swedish, of Norrköping, her master’s speech being of Amsterdam and her pass very new. We entered her free, as the peace requires, and added to her line, in the cargo column, what we thought of her cargo, which the peace does not forbid. The master read it upside down and said it was a fair hand.
+
+  A ship of Halmstad, which is in Halland, which is the King’s and the Swede’s for thirty years, the master himself being unsure how he should be entered. He asked for his town to be written as of Halland and nothing more. We wrote it, and have asked Copenhagen whether a ship of Halland pays, or is free, or is both. We await the answer, and the master pays under protest meanwhile, in case it is both.
+
+  ---
+
+  From Christianopel, word that the Hollanders have a treaty of their own, and their toll is lowered and fixed for forty years. The masters of Holland heard it at our counter and were pleased with themselves for an afternoon, and then went back to complaining of the wind, which no treaty fixes.
+
+  October and November. More Swedes, now that they know. Some come ashore with their passes; some send a boy. One master held his up from his own deck, and did not anchor, and we entered him free from the window, which is not the custom. We have written to Copenhagen to ask what the custom is.
+
+  The 30th of November. The last ship of the year, a Lübecker, who paid and asked what it was like to be a toll-house that the Swede goes by. Quieter, we told him. The Swedes go by now with a nod, which is all the peace asks of them, and some of them do not nod.
+
+  The 6th of December. The year closed. The toll-box was carried up to the castle by the bailiff’s men, two to the handles and a third to watch the other two, and the year’s account with it, to go to Copenhagen. The clerk who walked behind says the box was light for a war and heavy for a peace. We expect to be asked why, in either case. We have our answer ready, and it is the same for both: the Swede.

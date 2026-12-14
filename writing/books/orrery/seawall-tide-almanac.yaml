@@ -1,0 +1,46 @@
+schema: 2
+id: seawall-tide-almanac
+kind: book
+status: draft
+title: "The Seawall Tide Almanac, 2131"
+spine: "SEAWALL TIDE ALMANAC 2131 · SINGERS’ GUILD"
+author: "The Singers’ Guild of the Suffolk Wall"
+date: { year: 2131, display: "Lowestoft, 2131" }
+
+stratum: 3
+divergence: { year: 2094, point: "The drowning coasts raise seawalls that are taught to sing the tide to sleep." }
+still: true
+class: 5
+division: 35
+mark: SEA
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [24, 11, 0.3]
+  mass_kg: 0.05
+  binding: "a tall, narrow stapled booklet of light-paper that once glowed and now holds no light, punched at the top corner and threaded with a cord for hanging by a door"
+  cover: "A tall, narrow booklet in card the colour of wet sand. A tide-curve in deep blue runs edge to edge across it like a line of music, with small round marks along it where the notes would be; the marks were made to glow and are a flat pewter grey. Plain capitals: SEAWALL TIDE ALMANAC 2131 · SINGERS’ GUILD OF THE SUFFOLK WALL. A hole punched in the top corner is threaded with a loop of faded orange cord."
+  condition: sound
+  colour: "sand, deep blue"
+
+length: fragment
+yield: { read: 1, shelve: 1 }
+puzzles: [orrery.turning]
+room: orrery
+tells: [anachronistic-material]
+
+text: |
+  **The Seawall Tide Almanac, 2131.** Issued by the Singers’ Guild of the Suffolk Wall to every household behind it, Kessingland to Corton.
+
+  **How to use this almanac.** Each day gives the tides at Lowestoft Ness, and the song the Wall will sing to each. The mark beside a song lights when the Wall begins it, so you can follow along from bed.
+
+  **21 June, Midsummer.**
+  High water 04.12 · 2.9 m · *Long Calm*, second verse
+  Low water 10.31 · *rest*
+  High water 16.38 · 3.1 m · *The Herring Count*
+  Low water 22.50 · *Goodnight*, all verses
+
+  **Spring tides.** At the springs the Wall sings the full peal, end to end. Keep your windows open. It is safe to sleep.
+
+  **Learn the songs with your children.** The Wall sings better when it is sung to.

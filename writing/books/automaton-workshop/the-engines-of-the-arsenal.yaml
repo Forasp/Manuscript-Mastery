@@ -1,0 +1,76 @@
+schema: 2
+id: the-engines-of-the-arsenal
+kind: book
+status: draft
+title: "A Report on the Engines of the Arsenal, to the Lords Provveditori"
+title_original: "Relazione sopra le macchine dell’Arsenal"
+spine: "ARSENALE"
+author: "Iseppo Lazzaris, chief engineer of the Arsenal"
+date: { year: 1858, display: "Venice, 1858 (the 1437th year from the founding of the city)" }
+
+stratum: 2
+divergence: { year: 1797, point: "Venice refuses the French ultimatum of May 1797, and the Most Serene Republic endures." }
+class: 6
+division: 65
+mark: LAZ
+form: ""
+
+language: italian
+physical:
+  dimensions_cm: [26, 17, 2]
+  mass_kg: 0.6
+  binding: "a tall octavo in dove-grey paper boards with a dark blue leather spine, the winged lion stamped small in blind on the front, with folding plates of a steam sawmill and a dredger drawn in black and washed in grey; ARSENALE in gilt on the spine, and the part numeral in arabic on a small plate at the head of the spine"
+  cover: "A tall, narrow book in smooth dove-grey paper boards, a little rubbed at the corners, with a spine of dark blue leather. Low on the front, stamped blind and no bigger than a thumbnail, a winged lion with a book under its paw, visible only when the light comes across it. Grey-washed folding plates stand slightly proud of the fore-edge."
+  condition: sound
+  colour: "dove grey"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: automaton-workshop
+tells: [imprint-wrong]
+
+text: |
+  *To the Most Excellent Lords Provveditori and Patroni all’Arsenal: a report on the engines brought into the House in my time, by Iseppo Lazzaris, chief engineer, in the 1437th year from the founding of the city.* Your Excellencies ask what the engines have done to the old yards, and what the old yards have done to the engines. Both have done something.
+
+  *Of the sawmill.* The old shipwrights say the sawmill cuts a plank in the time it takes them to spit on their hands, and that a plank should take longer. They are right that it is too fast for the oak, which tears. I have slowed it by a third. It is still faster than spitting, and the oak is content.
+
+  It stands in the long shed by the Canal of the Galleys: an English engine with frames of Venetian saws, set up in 1846. The bakers at San Biagio take its sawdust for the biscuit ovens and say oak makes a better biscuit than larch. I have not been able to taste the difference. The bakers can, and they are the Republic’s servants as much as I am.
+
+  *Of the smithy.* The iron-works by the Porta Nuova has a steam hammer now, brought in pieces from Newcastle and put together by our own smiths over a winter. It forges an anchor-shank in an afternoon that took four men a week. The master smith, Zuane Callegher, says the hammer is a good fellow who does not understand iron, and must be watched. He stands by it with a can of oil, as another man stands by a horse.
+
+  ---
+
+  *Of the rope-walk.* At the head of the Tana an engine now twists the strands, a work that took eight men at the cranks. Hemp catches fire as easily as gossip, so the engine stands in a brick house outside the wall of the Tana, and its power comes through the wall on a shaft. No flame has been inside the Tana since the engine came.
+
+  The masters of the rope said at first that the engine twisted harder than a man, and so it did. They have learned a lighter hand on the yarns, and the engine a slower pace, and between them the cables for the new frigates are as good as any the Tana has laid. The masters say it is the hand. I say it is the pace.
+
+  *Of the cordage loft.* The finished cables lie coiled in the Tana in a loft a hundred paces long, each as thick as a man’s thigh, tallied by a clerk who walks the loft every Saturday with his book. The damp is kept out by the length of the loft and the wind through its shutters, and nothing else. The clerk says he has never lost a cable, only found one in the wrong place.
+
+  *Of the dredgers.* The new ships draw more water than the lagoon was dug for. Two steam dredgers now work the channels from the Lido to the Bacino, each with a chain of iron buckets that brings up mud and drops it into barges. The fishermen of Chioggia complained that we carried the mud onto their grounds. We now carry it to fill the shallows at Sant’Elena.
+
+  *Of the dry docks.* The two dry docks by the Arsenale Nuovissimo are emptied by steam pumps now, in an afternoon, where the old way took a whole spring tide and forty men on the wheels. The first time the pump was started the shipwrights stood on the edge of the dock and watched the water go down, hats in their hands, as at a funeral. By evening the keel of the frigate stood dry and the shipwrights had gone to dinner.
+
+  ---
+
+  *Of the engine-men.* The first came from England with the sawmill. One of them married a girl of Castello and stayed, and now speaks a Venetian that alarms the Castellani. Every engine-man in the House since has been an arsenalotto’s son, trained in the sheds. They are the best I have seen, and the worst at accounts.
+
+  *Of the masting.* For three hundred years the Arsenal stepped its masts from the floating sheer-hulk, with a hundred men on the bars. On the quay at the Bacino there are now iron sheer-legs and a steam winch that will lift a frigate’s mainmast whole. The old masters timed the first lift by their pipes. It took less than one pipe, and they lit another to think about it.
+
+  *Of what the old masters say.* The proto of the marangoni, Nane Bergamin, says that steam makes a ship quicker to build and slower to understand. The caulkers say that in the sheds where the engines are they cannot hear themselves sing at their work, and have asked for quiet in the hour after noon. I have granted it. The engines are the better for the rest.
+
+  *Of the school.* The boys of the Arsenal are taught in the evenings by two masters, in the room over the Porta Magna: their letters, the drawing of a plan, and the rule of three. The sons of the engine-men sit with the sons of the caulkers, and the caulkers’ sons are the better at the rule. A boy of twelve drew me last month a section of the sawmill in which every wheel was in its place, and the saw was smiling.
+
+  *Of the neighbours.* The people of Castello complained in the first winter that the chimney of the sawmill dirtied their washing, which they hang on lines across the calli. I walked the lines with a clerk of the Patroni and agreed that it did. The chimney has been raised twenty feet, and the women have told the clerk, who agrees, that the Republic’s smoke is the whitest in Venice.
+
+  ---
+
+  *Of the gilding.* In March the state barge came into her shed to be gilded for the feast of the Sensa. The gilders asked that the engines near her be stopped, because soot and gold leaf do not agree. I had the fires drawn in the three nearest sheds for five days, and the sawmill lost five days’ work.
+
+  The gilders laid the leaf with squirrel brushes on the wet ground, a breath at a time, and a gilder who sneezed was sent out into the yard. The old shipwrights came and stood in the doorway in the quiet and looked at the gold. Bergamin said a ship should be built at the pace of gold leaf. I said he would be dead before the frigate was. He agreed.
+
+  *Of the model room.* In the long room above the arms hall the models of old ships stand on trestles, each a yard long and rigged to the last block. The apprentices are taken to see them once a year and told that the wood of the hulls is the wood of the ships they are building. I have had the engines’ drawings added to the room, so that those who come after may see what was thought of a sawmill in 1846.
+
+  *Of the oars.* Not every part of a ship can be done by steam. The sawmill now roughs out the blanks for the oars, from beech of the Cansiglio, and the remèri finish them as they did three hundred years ago, shaping by eye and thumb and weighing each in the hand before it leaves the shed. The remèri say a rough blank is all the engine is fit for. They have not said it to the engine.
+
+  *Recommended to Your Excellencies:* the sawmill kept at its slower pace; a third dredger; the sheer-legs paid for this year; and the gilding done by hand, which is the one thing in the House I have never proposed to do by steam. At the Sensa I watched the barge go out from the Arsenal wall, rowed four to an oar, and could not tell this spring’s gold from the old.

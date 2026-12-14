@@ -1,0 +1,75 @@
+schema: 2
+id: the-formulary-of-the-xenon-of-the-pantokrator-2
+kind: book
+status: draft
+review: [greek-reader]
+title: "The Formulary of the Xenon of the Pantokrator, as Revised in the Year 7118, Part II"
+spine: "XENON"
+author: "the physicians of the Xenon of the Pantokrator"
+date: { year: 1610, display: "Constantinople, 1610 (the year 7118 from the Creation)" }
+
+stratum: 2
+divergence: { year: 1453, point: "The last assault on Constantinople fails in May 1453; the siege is lifted, and the Empire of the Romans endures." }
+class: 6
+division: 10
+mark: PAN
+form: ""
+
+language: greek
+physical:
+  dimensions_cm: [22, 20, 3]
+  mass_kg: 0.8
+  binding: "a square book in boards covered with crimson leather gone dark brown at the edges, small brass bosses at the four corners, a bed beneath a hanging lamp stamped in blind on the front; XENON in gilt on the spine, and the volume number (2.1 to 2.16) in arabic on a small plate at the head of the spine"
+  cover: "A square, solid book in crimson leather darkened to brown at every edge, with a few pale rings on the front board where a wet jar was once set down on it. A small domed brass boss at every corner. Stamped in blind in the centre: a narrow bed with a lamp hanging over it on three chains. XENON in gilt on the spine, and a small brass plate at the head with the volume number."
+  condition: worn
+  colour: "crimson gone brown"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-formulary-of-the-xenon-of-the-pantokrator, index: 2, of: 3 }
+room: still-room
+tells: [imprint-wrong]
+
+text: |
+  *The second book: of the pharmacy of the house and its compounds, as the physicians now make them, with what was struck from the old formulary at this revision, and why.*
+
+  The pharmacy is a long vaulted room between the wards and the bath, under its chief pharmacist and four under him. The founder gave it a share of the oil and wine of the house’s estates, which it still receives. The oil it uses. The wine it is asked about every year at the audit, and answers for, cup by cup.
+
+  Simples come in by the ships at the Neorion and are bought by the chief pharmacist himself: mastic from Chios in its tears, spikenard and pepper by way of Alexandria, galls and scammony from Aleppo, and from the Frankish ships the sarsaparilla of the New World, which the old formulary never knew and the new one is not yet sure of.
+
+  Nothing is bought by a servant. A pharmacist who buys spikenard from a friendly man on the quay because the man was friendly will be selling spikenard to the house himself before the year is out. The chief pharmacist buys, smells, tastes where a thing may be tasted, and writes the seller’s name in the book, with a word beside it.
+
+  The chief pharmacist keeps on the shelf by the door a sample of each simple as it should be, covered with a cloth and marked with the year. A new parcel is laid beside its sample, and the two are looked at in the same light from the window. It is held that a man who has looked at a good clove for thirty years can tell a poor one from the doorway, and that he will not say so until he has looked at it from close.
+
+  The simples are kept in glazed jars along the north wall of the pharmacy, in the cool, and in boxes of cypress along the south. Each is marked on its shoulder with a Greek letter and on its lid with the year of its buying. A jar more than three years old is shown to the chief pharmacist, who smells it and says what is to be done. The mastic, being dear, is kept in a locked chest, and the key hangs at his belt, where he can hear it.
+
+  ---
+
+  The compounds of the house are the old ones: rose-honey for the throat, oxymel of honey and vinegar for the fevers, syrups, pastilles, plasters and salves. We give no measures here. The measures are kept in the pharmacy’s own book, which does not leave the pharmacy; a formulary that went about the City with its measures in it would be treating people the house had never seen.
+
+  The eye-salves are made in small cakes, dried in the shade, and stamped with the house’s mark, so that a patient sent home with one can show it to the next physician. The mark is a bed beneath a hanging lamp. Counterfeits are sold in the Forum of Constantine. They are stamped with a bed beneath a pear.
+
+  The physicians go round the wards at the first hour and again at the ninth, each with a pupil who carries a slate, and write on it what is wanted from the pharmacy. The pupil brings it down at a run, and the compound is sent up by the same pupil, who is by then out of breath and has been told by three nurses to hurry. The house has a rule that a pupil who cannot run is set to carry the lighter jars.
+
+  The great theriac is compounded once in three years, before both chief physicians, the chief pharmacist and an officer of the Eparch, who signs that every simple went in. It is laid down in jars and not opened for a year. The house sells none. Those who come asking are told that the Venetians sell theriac, and given directions to the quay.
+
+  Struck out at this revision: a powder of pearls, which did nothing and which the patients could not afford; a water for the eyes that was used for the complexion; and the old black plaster of the founder’s day, which did nothing and which the patients loved. The plaster we still make, for those who ask for it. It is good for asking.
+
+  Between the pharmacy and the bath there is a short passage with a drain, and the steam of the bath comes through into the pharmacy at the third hour of the morning, so that every pastille-box in the room opens and has to be shut. The pharmacists say it is the bath’s way of asking after them. A pastille that has been left in the passage is not given to a patient. It is put out for the birds.
+
+  The pharmacy keeps two cats, against the mice in the spikenard and the pepper, and the chief pharmacist enters their feed in the monthly account under the heading “for guards.” The auditor has twice struck it out, and it has twice been put back. The elder cat, a grey, sleeps on the oil-jars in winter, and has never been seen to leave the pharmacy by the door.
+
+  ---
+
+  The master of medicine teaches the pupils of the house in the gallery over the pharmacy three mornings in the week, and on the other mornings the pupils make the compounds. So a physician trained here knows a syrup by its taste, by its colour against the window, and by the trouble it took, which he will remember when he prescribes it.
+
+  On the first morning of a new pupil the chief pharmacist gives him a jar and says nothing. The pupil is to smell it, to taste it where it may be tasted, and to write down what he thinks it is. He is never told if he is right. At the end of the year he is told how many he has got right, and is expected to be a little disappointed.
+
+  From the printed books of the Franks we have taken one syrup, of the sarsaparilla, and nothing more. The Frankish books are handsome and confident. We have found a book most confident where its author has tried a thing least, so ours sets against every compound how often it has been given in this house, and to what end.
+
+  At the gate, every morning but Sunday, the pharmacy gives salves and syrups to those who are not admitted. One man came every morning of a winter for a salve for his hands. In the spring we learned that he caulked ships at the Neorion and was salving the hands of the whole gang. We have not stopped him.
+
+  The wards return their empty jars on Saturday. The pupils wash them in the yard with ash and hot water, rinse them in cold, and set them mouth downward on the long bench to dry, and it is held that a pharmacist may be known by how he sets a jar. The chief pharmacist walks the bench at the ninth hour and turns over any jar that sits crooked. Nobody has seen him pick one up.
+
+  The pharmacy fire is banked at night, as the founder’s rule asks, and the chief pharmacist is the last man in the house to bed. He says the syrups talk in the night. He means that the jars tick and sigh as they cool. The pupils, their first year, believe him. Their second year, they lie awake to hear it.

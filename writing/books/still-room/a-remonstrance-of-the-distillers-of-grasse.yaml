@@ -1,0 +1,72 @@
+schema: 2
+id: a-remonstrance-of-the-distillers-of-grasse
+kind: book
+status: draft
+title: "A Remonstrance of the Distillers and Enfleurers of Grasse against the Binding of Scents"
+title_original: "Remontrance des distillateurs et enfleureurs de Grasse contre la reliure des odeurs"
+spine: "OLFACTIVES"
+author: "the Syndicate of Distillers and Enfleurers of Grasse"
+date: { year: 2124, display: "Grasse, 2124" }
+
+stratum: 3
+divergence: { year: 2086, point: "Grown leather is found to hold a scent indefinitely, and binding a smell into a book becomes a licensed trade." }
+class: 6
+division: 30
+mark: REM
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [21, 15, 0.5]
+  mass_kg: 0.08
+  binding: "fifteen slim books in plain unscented amber-orange card, sealed with nothing, the Syndicate’s still printed small in brown on each front; OLFACTIVES in brown type with an edition star, and the part number in arabic on a small plate at the head of the spine"
+  cover: "Plain, smooth card in a warm amber-orange, the colour of orange-flower water held up to a lamp, with no smell at all. In the centre of the front, printed small in brown, a line drawing of an old copper still with its swan-neck and a single drop at the spout. The fore-edge is open, cut square and sealed with nothing, as if to make a point of it. A small brown star sits beside the spine title."
+  condition: sound
+  colour: "amber orange"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+rewrite_of: scent-bindings
+room: still-room
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  *To the Licensing Office, section of the Alpes-Maritimes, from the Syndicate of Distillers and Enfleurers of Grasse, in the matter of the licence to bind scents.* This town has caught smells for four hundred years, in fat, in alcohol, and under glass. The Syndicate asks the Office to hear, article by article, what has been done with its methods since the binders took them up.
+
+  Article 1. Headspace under the glass bell was worked out by this trade, in our grandparents’ time, for flowers that would not give themselves to the still. The binders use it on kitchens. They did not ask. A method is not a field and cannot be fenced, but it may be thanked, and the Syndicate has not been.
+
+  Article 2. Enfleurage. The binders’ notes for apprentices call it the old way, and say it leaves the hands smelling good. It does. It also took eight of our families out of the jasmine in a single summer, because the binders pay for frames by the week and the perfumers by the kilo. The frames are ours. We ask for them back.
+
+  ---
+
+  Article 3. The binders say a hide keeps a kitchen three hundred openings. The Syndicate has opened forty bound kitchens bought back from their owners. At the hundredth opening each smelled of bread. At the two hundredth, of leather. At the three hundredth, of nothing, which a still could have told them for free.
+
+  Article 4. The binders reply that a blank book may by licence be laid in again. The Syndicate does not dispute it. But the kitchen is not there to be laid in again. The house was sold, and the builders came after the movers, as the binders’ own notes expect. A second binding would be of the new kitchen, which nobody asked to keep.
+
+  Article 5. On consent. The licence forbids the smell of a person, and the Syndicate commends it. It does not forbid the smell of a family’s last afternoon in a house, bought from them by a binder who came the day before the movers. That is not a person. It is very nearly several.
+
+  ---
+
+  Article 6. What a still does instead. A distilled water of a garden keeps a year in a cool cellar and fades in plain sight, and one makes more. A perfume keeps its formula, which can be written on a card and left to a grandchild. Nothing the Syndicate makes promises three hundred of anything, and nothing it makes pretends to be a room.
+
+  Article 7. On the vats at Mouans. The binders say their vats are a few hours’ drive from this town and wish to be called neighbours. The Syndicate has called them neighbours for thirty years, and has had from them a single basket of oranges, at Christmas, with the price on the lid. A neighbour is somebody who tells you before the movers come.
+
+  Article 8. On the orange-flower. The distillers of this town draw the water of the orange blossom in the first fortnight of April and send it to every pharmacy in the Alpes-Maritimes, for fainting aunts and for pastry. The binders have asked whether a blossom might be bound for a wedding. We replied that a blossom bound for a wedding is a blossom that will not be gone by the Sunday, and that this is the whole point of a blossom.
+
+  Article 9. On the rose and the jasmine. The rose of May is picked before the sun is on it, and the jasmine of August before the dew has lifted, by women who have done it since they were twelve and can tell by the bud which basket it goes to. The binders hire by the day, and their pickers are quick. They are not wrong about the speed. They are wrong about the basket.
+
+  Article 10. On the apprentices. The binders’ notes tell their apprentices that a smell is a trade secret until the day it is bound, and then the property of whoever opens the book. We tell ours the opposite: that a smell belongs to everybody and a formula to oneself. A girl of sixteen can learn that in a morning in the cellar. It has taken the binders four years and a hearing before the Office.
+
+  Article 11. On the price of a bound room. A family that sells its kitchen to a binder is paid the price of a good armchair, and the binder sells the same kitchen, bound in a hide, at the price of a small boat. The Syndicate does not object to profit. It objects to profit made on the one afternoon of a household’s life that the household cannot go back and have again.
+
+  Article 12. On the lavender. Grasse buys its lavender from the high plateau, in July, from families who have grown it on the same terraces since before the licence. The binders propose to bind the lavender fields themselves, in leather, as a keepsake for visitors. The Syndicate has been up to the terraces and asked. The families said they would sooner be asked whether they wished to be visited.
+
+  Article 13. On evidence. The Syndicate has attended nine fairs at which bound kitchens were shown, opened once and sold. At each, the kitchen smelled of toast, though the nine kitchens came from nine houses in four towns. We note it only as a coincidence, which the Office is invited to enjoy.
+
+  The Syndicate’s request: that the binders’ licence be suspended until a bound scent is shown to keep what it promises; that the enfleurage frames return to the distillers; and that every family who sold a room be told the true count of its openings, so that it may choose, while it still can, which ones to spend.
+
+  *Postscript, printed with the second issue.* The licence was suspended on the twelfth of June 2124. The frames came back to the Syndicate in August, in time for the jasmine. The binders have kept their vats at Mouans and have begun, we hear, to bind the smell of new leather, which keeps very well indeed.
+variants:
+  - paragraph: 4
+    text: "Article 3. The binders say a hide keeps a kitchen three hundred openings. The Syndicate has opened forty bound kitchens bought back from their owners. At the hundred and fiftieth opening each smelled of bread. At the two hundredth, of leather. At the three hundredth, of nothing, which a still could have told them for free."

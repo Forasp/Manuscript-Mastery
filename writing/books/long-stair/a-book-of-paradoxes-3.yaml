@@ -1,0 +1,67 @@
+schema: 2
+id: a-book-of-paradoxes-3
+kind: book
+status: draft
+title: "A Book of Paradoxes, Gathered from Ferrymen, Innkeepers and Other Philosophers, Part III"
+title_original: "Livre des paradoxes"
+spine: "PARADOXES · RIVOIRE"
+author: "Clémence Rivoire, printer"
+date: { year: 1572, display: "Lyon, 1572–1574" }
+
+stratum: 0
+class: 1
+division: 30
+mark: RIV
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [16, 10.5, 1.2]
+  mass_kg: 0.16
+  binding: "small octavo in limp vellum, sewn on two thongs, a woodcut printer’s device of a ferryboat on the title-page, the block cracked across the stern; the volume numeral in red roman on a vellum plate at the head of the spine, part and volume as I.1 to III.3, so that the whole run reads along the shelf like a row of oars (one year’s Book to a volume; each Book is named in its own heading)"
+  cover: "Limp vellum the colour of weak tea, cleaner than its fellows and a little thinner, as if less had been put into it. No title on the front; a short column of figures in brown ink in one corner, added up and underlined. The spine carries a hand-lettered PARADOXES · RIVOIRE and, at its head, a little vellum plate with the numeral in red."
+  condition: sound
+  colour: "pale vellum"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+set: { id: a-book-of-paradoxes, index: 3, of: 3 }
+room: long-stair
+tells: [imprint-checks]
+
+text: |
+  *The Seventh Book of Paradoxes, 1572.* A thin year at the counter, and fewer paradoxes than customers, which has not happened before. Those that were brought are printed. Those that were only thought of, standing in the doorway and going away again, are not, and the printer regrets them.
+
+  *Brought by Bastien Coquard, joiner, who has now made every shelf in the shop.* I made a shelf to hold every book in the shop. It holds them all but itself, being a shelf. To hold the shelf I need another, and to hold that, a third. *The printer says she will stop selling books before he stops making shelves. Both are right; it depends which is poorer first.*
+
+  *Brought by a carter’s boy from the Bresse, who paid with a penny he then asked back.* A juggler at the Easter fair put my penny under one of his three cups and said: tell me truly what I will do, and you shall have it again. I said, you will keep it. *The juggler, they say, is still on the bridge, thinking. The boy’s penny was returned.*
+
+  *Brought by Sister Aimée of the Dames de Saint-Pierre, who came about the binding of a psalter and stayed an hour.* We are told to obey the rule in everything, and the rule says to obey the abbess, and the abbess says to obey the rule. I asked which of the two commands the other, and was told that this is the kind of question that gets a sister sent to the laundry. *The printer set it down and charged the sister nothing, there being a laundry in the case.*
+
+  *Brought by a pedlar of needles from Piedmont, who counts everything by tens.* I sell a needle for a liard, and a thousand needles for a thousand liards, and a man at Vienne offered me one liard for the thousand. I told him it was a fair price for the last needle and a poor one for the first. We settled at the middle, and neither of us could say what the middle was. *The printer wrote in the margin of her copy: ask him next year what a needle is worth in the dark.*
+
+  ---
+
+  *The Eighth Book, 1573.* The printer has been offered a fair price for the press by a man in this street who prints almanacs. She has told him she will think about it. This is itself a paradox, since she has thought about nothing else since Candlemas.
+
+  *Brought by Dame Perrette, who has sold the inn at the stone bridge.* I sold my inn for less than it was worth, to a man who will sell it for more. So it was worth more than I could get for it, and so was never worth that. What is a thing worth, then, if not what you can get? *The printer heard this with attention, and paid for it herself.*
+
+  *Brought by Maître Bourgeat, notary, whose pupil now weaves the best figured silk in Lyon and has still pleaded no case.* I have written in my will that my nephew shall have my house only if he does not want it. I am told that no court in France can execute this. I am content. I wished to leave him something to think about.
+
+  *Brought by Mère Colombe, who keeps the tripe-stall at the Change and paid in tripe.* I give true weight, and my neighbours give short, so my customers are cheated by Lyon in every street but mine and by me in none, and I am told I am the poorer for it. If I gave short I should be the same as everyone, and honest by the market’s measure. *The printer paid her in books, being a woman of fair weight herself.*
+
+  *Brought by Brother Étienne of the Célestins, who came by the back door.* If God knows what I shall choose, I cannot choose otherwise, and if I cannot choose otherwise, I cannot be blamed for my choosing. Yet I am blamed, and every Friday. I put it to the prior, who said that the answer was in the refectory, where I had been late. *The printer says it was a fair reply and a poor paradox, and she has printed both.*
+
+  ---
+
+  *The Ninth Book, 1574, and the last.* The press is sold, and the sheets go with it. This book was set by Guillemette on the last afternoon, from what letters were left in the case, and there were not enough capitals, so it is quieter than the others.
+
+  *Brought by the widow Lagrange, of the corner of the rue Mercière, for a pot of ink.* I have sold the same blue ribbon to the same three customers for eleven years, and never sold it. They bring it back every Saturday and I give them their money, and on Monday they buy it again. If a thing is sold and returned eleven years running, whose is it? *The printer says the ribbon is the only honest member of the trade, and the widow took her ink and went home.*
+
+  *Brought by Maître Corneille, a cutter of letters, for punches he had made for the shop and been asked to take away.* A man orders a hundred pounds of type, and by the time it is cut he has changed his mind, and by the time it is cast he has changed it back. At what point did he order it? The punches are in the street now, and nobody can say whose they are. *Guillemette has put them in her apron, and the sale, she says, did not mention aprons.*
+
+  *Brought by the carter’s boy from the Bresse, a head taller, with a penny.* I have come about the penny the juggler gave back. A penny returned is a penny not spent, so my paradox is still owed me, since I did not spend what I was given for it. The printer says the penny was the paradox. I say the printer has sold a great many paradoxes and has never once been asked for the change. *She gave him this page, which is worth more than a penny, and he went out reading it.*
+
+  *Brought by Jacquemin, ferryman, for a pot of wine, the last he will be paid in this shop.* I have carried the printer across the Saône and back for nine years, and never charged her. So by my own paradox she owes me double for every crossing, and I owe her for nine books. I have reckoned it on the cover, and we are square.
+
+  *The printer’s own, for which nobody paid.* Everything in these nine books was brought to me, and none of it was mine. Yet when they are lost they will be lost as mine, under my name, and the ferrymen will be forgotten first. *Set down as brought. The shop is empty, the light is good, and the type is distributed.*

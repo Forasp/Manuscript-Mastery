@@ -1,0 +1,40 @@
+schema: 2
+id: the-feast-of-the-long-night
+kind: book
+status: draft
+title: "The Feast of the Long Night"
+spine: "THE FEAST OF THE LONG NIGHT"
+author: "The Lamp-Keepers of the Long Winter"
+date: { year: null, display: "in the Long Winter, the ninth year the sun was owed" }
+
+stratum: 1
+class: 3
+division: 60
+mark: LON
+form: ""
+
+language: long-winter-speech
+physical:
+  dimensions_cm: [22, 15, 2]
+  mass_kg: 0.45
+  binding: "boards covered in white fleece shorn close, sewn on thongs of reindeer sinew; the leaves a heavy grey felted paper, written in a tall script whose upright strokes are each capped with a small flame-shaped mark; the gilt flames on the spine flicker brighter and dimmer in candlelight as if a draught had found them"
+  cover: "Close-shorn white fleece over boards, soft to the touch and yellowed at the edges, with a row of tiny gilt candle-flames stamped across the front, which seem to lean and steady as the light moves. In the centre, a long table drawn in fine gilt line with candles all down its sides and a single larger candle at the far end. A drip of old white wax has run down the fore-edge and set there."
+  condition: sound
+  colour: "white"
+
+length: fragment
+yield: { read: 1, shelve: 1 }
+teaches: [hearth-hall:festival-table]
+teaches_at: { "hearth-hall:festival-table": 4 }
+puzzles: [hearth-hall.festival-table]
+room: hearth-hall
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  In the ninth year that the sun was owed to us, the Lamp-Keepers kept the Feast of the Long Night as it has always been kept.
+
+  Every guest brings one candle, and lights it from their neighbour’s, so that the light goes round the table hand to hand and nobody lights their own. A guest who comes without a candle is given one, and is not asked why.
+
+  The bread is broken in the dark before the first candle, so that it is shared before it is seen.
+
+  And the candle at the foot of the table is lit for the sun, who is late. It burns all night. We do not speak against the sun at this feast. It has a long way to come, and we would rather it came kindly.

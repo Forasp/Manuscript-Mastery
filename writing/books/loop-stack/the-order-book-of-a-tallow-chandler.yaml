@@ -1,0 +1,79 @@
+schema: 2
+id: the-order-book-of-a-tallow-chandler
+kind: book
+status: draft
+title: "The Order-Book of Jean Rolaz, Tallow-Chandler, of the Rue de Coutance"
+title_original: "Livre de commandes de Jean Rolaz, chandelier"
+spine: "CHANDELLES"
+author: "Jean Rolaz, tallow-chandler"
+date: { year: 1816, display: "Geneva, the rue de Coutance, 1816 (an early copy)" }
+
+stratum: 4
+class: 6
+division: 80
+mark: ROL
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [29, 19, 2.2]
+  mass_kg: 0.5
+  binding: "a chandler’s order-book of twenty-one quires in a yellowed vellum wrapper gone translucent with tallow, the orders by household and the tallow bought by the butchers’ names; CHANDELLES written on the wrapper; each volume a quire, numbered at its head"
+  cover: "A limp vellum wrapper, once white, now the yellow of old candles and translucent in patches where greasy thumbs have pressed it, so that the first leaf shows faintly through. CHANDELLES is written across it in big brown letters. It smells, very faintly, of a chandler’s shop. A rime of frost-white bloom along the edges, over the grease, that does not melt; thinner than on the later books of the room."
+  condition: worn
+  colour: "yellow"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: recursive
+    trigger: carry
+    ends: counter:fasten
+    note: "Put it down and it is back where you lifted it, on the shelf above the vat. Fasten it, and it stays put."
+yield: { read: 3, shelve: 1 }
+room: loop-stack
+found_in: chandlery
+tells: [recursive]
+
+text: |
+  *Order-book of Jean Rolaz, tallow-chandler, rue de Coutance, Saint-Gervais. Orders by household on the left; tallow bought on the right.* **January.** Orders as every winter: the households of the quarter by the dozen, the inns of the Lausanne road by the box, rushlights for the Hospital. Slept badly on the first night of the year and dreamed of selling candles at noon in July. My wife says it was her mother’s goose.
+
+  **Late January.** Seventy-four households of the quarter on the book this winter, counted on a Sunday evening with the book on my knee: forty who pay at the door, twenty-five at the quarter, nine on the book and not paying. The inns of the Lausanne road took six boxes between them. My wife says she does not need to be told which of the nine are on the book, and neither do I.
+
+  **February.** The baker Gavillet, two dozen, for the early baking, paid. The widow Bertholet, rushlights, on the book. The schoolmaster of the rue des Corps-Saints, a dozen of the best, which he burns as if they cost nothing and pays for as if they cost a great deal. The dipping, Monday and Tuesday, the shop shut.
+
+  **Late February.** Common candles at nine sols the dozen, the best at fourteen, rushlights at five sols the hundred, as in the winter before and the winter before that. The schoolmaster asked for the best at the common price, on account of his scholars, and I said the scholars might have the common. He took a dozen of the best, and said so to the boy at the door.
+
+  **March.** Bought tallow of the butchers at the shambles, a great deal and cheap, the farmers bringing their beasts in for want of hay. My wife asked what I meant to do with so much. I said it would be wanted. I did not know why I said it. I have been right in that way a good deal this year.
+
+  **The last week of March.** Six casks of tallow in the month from the butchers at the shambles, at twenty-two florins the cask, and a florin being twelve sols. I wrote the sum three times to be sure of it, and it came out the same each time, which is more than my wife’s sums do. Desarzens says no chandler in Geneva has bought six casks in March since he was a boy.
+
+  **April.** The cellar full of tallow, in casks to the stair-foot. My wife has had to put the potatoes in the passage, and says so to every customer. The butchers think I have lost my head. The butcher Desarzens offered me more at the same price, and I took it, and he laughed all the way back over the bridge.
+
+  **Late April.** Fourteen casks in the cellar, and the stair-foot full. My wife counted the casks, and then the steps of the cellar stair, to see how many are left to walk on. I told her three. The boy says the cellar is the best-stocked cellar in the rue de Coutance, which it is, and the least useful.
+
+  **May.** Rain. Orders up: the households burning a candle in the afternoon to see to their mending. The dipping, all the week, and my boy at the vat with me. He asked how I knew to buy in March. I said a chandler knows. He looked as if he wished he had a father who did not.
+
+  **Late May.** Orders by the dozen up by a third on the May before: ninety-four dozen for the month against seventy. The Hospital’s rushlights twice a week, two hundred a time. My boy kept the tally on the cellar door in chalk, and was proud of it, and so was I; it was the first day he did not ask how I knew.
+
+  **June.** Rain all June, and orders doubled. The widow Bertholet has ordered by the box for the first time in her life and asks me to put it on the book. I have put it on the book. The Hospital sends for rushlights twice a week, and I send them, and the bill to the Hospital, which pays when it can.
+
+  **Midsummer.** Orders more than twice those of an ordinary June: of the common candles two hundred dozen in the month, of the best forty. Madame Poncet took three dozen at a time and paid, which I put in the book in red ink. The Hospital had five hundred rushlights on account, and the bill sent, and not yet paid.
+
+  **July.** Candles at noon. Madame Poncet of the Terraillet came in to say she had lit hers at ten in the morning, from the kitchen coals, and was ashamed of it, and lit another at noon. The lake is in the lower streets. My cellar, up the hill of Coutance, is dry, and the tallow in it keeps.
+
+  **The last week of July.** Nine casks in the cellar, down from fourteen, and the butchers asking thirty florins for a cask. I am not buying. I am selling candles at the old price, which is a loss I shall set against March, and which March did not mind. The boy asked what happens when the casks are gone, and I said we should see.
+
+  **August.** Tallow is dear now, and dearer every week, and I have a cellar of it at the March price. My wife no longer asks. At supper she looked at me as if I were a stranger she was fond of. I find I know the orders before they come. I do not care for it.
+
+  **September.** The widow Bertholet came in for rushlights, and I had them wrapped and on the counter. She looked at the parcel and at me. I said I had guessed. I did not guess. I said nothing more, and she paid, which she had not done since June, and went out without a word.
+
+  **Late September.** Common candles at ten sols the dozen, up one, the best at sixteen. Eight households on the book, owing between them sixty florins, and I have stopped adding it up. The rushlights go out faster than I can tally them, by the hundred, to doors I do not know. My wife says that is how it is when there is no light to be had.
+
+  **October.** Owed to the shop since the summer: the widow Bertholet; the carter’s wife at the Pâquis; the schoolmaster, a little; the Hospital, a good deal. I have stopped asking. One cannot ask for money for light in a year like this. We shall manage. We have the cellar.
+
+  **November.** Dreamed again of March, and of buying tallow, and woke and thought it was March. It was November, and dark at four. My wife says that, with the cellar, we shall be comfortable by the spring. I said yes. I could not tell her why I did not believe it.
+
+  **Late November.** Dark at four. The Hospital had a thousand rushlights in the fortnight, and the quarter a hundred and eighty dozen of the common. The cellar stands at eight casks. I count them each morning, and each morning there are eight, and I count them again to be sure.
+
+  **Saturday 21 December.** Coloured tapers for the étrennes, for the children of the quarter, lit at the shop door from my own candle so they can see the colours burn. The cellar still half full. Wrote down, under March, against the spring: *tallow, a great deal, cheap.* I could not have said why. I underlined it twice.

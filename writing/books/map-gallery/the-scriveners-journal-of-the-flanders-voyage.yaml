@@ -1,0 +1,77 @@
+schema: 2
+id: the-scriveners-journal-of-the-flanders-voyage
+kind: book
+status: draft
+title: "The Scrivener’s Journal of the Flanders Voyage"
+title_original: "Zornal del viazo de Fiandra"
+spine: "FLANDRICIS · FIANDRA"
+author: "Piero Vianello, scrivener of the galley"
+date: { year: 1494, display: "Venice, 1494" }
+
+stratum: 0
+class: 9
+division: 70
+mark: VIA
+form: ""
+
+language: italian
+physical:
+  dimensions_cm: [16, 11, 1.8]
+  mass_kg: 0.2
+  binding: "nineteen small books in limp goatskin dyed a dull madder red, with a wrapping flap and a leather thong, the leaves water-stained along one edge; FLANDRICIS · FIANDRA on the spine in ink beside a small edition star, and the book numeral in roman on a vellum plate at its head"
+  cover: "A small, soft book in goatskin dyed a dull madder red, gone dark and supple as an old glove, with a long flap that wraps round the fore-edge and is held by a leather thong wound twice and tucked under. One edge of the leaves is tide-marked in a pale brown wave where sea-water once got in. On the spine, FLANDRICIS · FIANDRA in black ink, with a little five-pointed star beside it, and a vellum plate at the head with the book numeral."
+  condition: worn
+  colour: "madder red"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: map-gallery
+tells: [imprint-checks]
+rewrite_of: the-flanders-galleys
+
+text: |
+  *Book I. Here begins the journal of Piero Vianello, scrivener of the first galley of Flanders, of which the patron is the magnificent Messer Nicolò Zancani, kept by order of the Signoria in the year 1494.* The 14th of January. At the auction under the portico of the Rialto, the three galleys of Flanders put up and knocked down; the first to Messer Nicolò, after much looking at the ceiling.
+
+  The 28th of January. The Signoria’s officers inspected the hull, the oars and the rigging on the slip, the three galleys side by side, and signed for them in the presence of the patrons and their sureties. Messer Nicolò’s sureties are four, of the Zancani house and its friends, who stood in a row at the water-stairs and looked at the keel as if it might be about to ask them for money. It will. The shipwright, who has built forty galleys, asked whether anyone present had built one. Nobody answered.
+
+  The 9th of February. Oarsmen to be hired at the Arsenal gate, by the bench, and paid the advance, a sum fixed by the Senate and cursed by the men. Two hundred and eleven came, of whom the captain took one hundred and seventy-two and sent back the rest, who stood outside the gate for the remainder of the day, arguing with the ones who had been taken. A man of Zara, who had rowed to Flanders six times, was refused for an old wound. He was very angry, and showed us the wound, which was on his hand, and was old indeed.
+
+  The 21st of February. Received at the Arsenal the arms of the galley: twenty-six crossbows, forty corselets, six bombards of bronze with the stone shot for them, and eleven barrels of powder, of which the master gunner would sign for ten, he being a man more afraid of what is not counted. The crossbowmen of the poop, young men of good houses who pay for the privilege of being shot at in Flanders, tried their bows against a bale at forty paces, and hit it eleven times in thirty. The gunner said they would be better by Modon.
+
+  The 3rd of March. At the Arsenal, biscuit received from the ovens at San Biagio, four hundred and sixty sacks, counted twice, the second time by the boatswain Zuane, who found three fewer. He says the bakers of San Biagio count as he does his wages: well, and in their own direction. Also received wine, cheese, beans, salt pork, oil and vinegar, as by the list.
+
+  Cargo laden, as by the manifest: pepper of Alexandria, ninety-one bales; ginger, forty bales; wine of Candia, sixty-two casks; glass of Murano in straw, twenty-eight crates; silks, eleven bales, folded. Also aboard, by the patron’s courtesy, Messer Fabrizio Orsatto, poet, with one chest of books and no sea-legs, to write the voyage in Latin for the honour of the city.
+
+  The 30th of March. Messer Fabrizio’s chest of books weighed on the quay by the Customs, forty-one volumes, one hundred and eight pounds, and entered, at his request, as ballast, which the poet explained was a figure of speech and the Customs took as a fact. He has brought Virgil, Homer in the Latin, Pliny, Ovid and a great many persons one has not heard of, to see how they did it. I asked how he proposed to write the voyage. He said, from the books.
+
+  ---
+
+  *Book II.* The 2nd of April. Mustered the oarsmen, one hundred and seventy-two, free men of the lagoon and of Dalmatia, each with his bench and his bag. Their own goods, carried under the benches by custom to trade on their own account, entered here by name as the law requires: soap, cheeses, cloth of Padua, and one parrot, of Marco of Lesina, not for sale.
+
+  The 4th. Confession of the whole company on the Riva, by the priests of San Nicolò, in batches of twenty, the oarsmen with their caps in their hands and a great deal to say. The wills were made at the notary’s table beside the Arsenal gate, forty-four of them in one day, the greater part leaving everything to a mother and a debt to a tavern. Marco of Lesina made his will in favour of the parrot. The notary entered it, and says it is as good as any.
+
+  The 5th. Departed the Lido at dawn, the bells of San Nicolò ringing. The wives on the shore did not wave. Messer Fabrizio, on the poop, read aloud an address to the Muse. I set down here, once, that this journal has no record of her coming aboard, that no ration is entered for her, and that I have not seen her.
+
+  The 6th. Wind light, westerly. Rowed and sailed down the coast of Istria, sixty miles. Zuane, who is of Chioggia and has one ear, the other having been left at Modon in a disagreement, came to me at the evening meal and said the poet had asked him the names of the ropes. He told him eleven. There are more. He keeps the rest for Flanders.
+
+  ---
+
+  *Book III.* The 9th. At Pola, water and biscuit. Messer Fabrizio the poet went ashore to see the Roman theatre and did not come back, being sick. He asks me to send him news, so that he may write the voyage. Zuane says the poet will put the bora in when there is no bora, and leave it out when there is.
+
+  The 10th. Departed Pola without the poet, he being lodged at the house of a canon and very low, and having asked to be sent home by the next barque for Venice. Toward evening the bora came down off the mountains. Reefed the sail, shipped the oars on the windward side. All night the sea came over the bow. The young crossbowmen of the poop very sick.
+
+  The 11th. At dawn the wind dropped. Counted the galleys: ours, and the second. The third not in sight. Our lantern still burning, nobody having had a hand free to put it out. The patron sent a boy up to the masthead, who saw nothing, and came down, and was sick, being the last aboard who had not been.
+
+  ---
+
+  *Book IV.* The 13th. Lay at anchor under the island of Sansego, waiting. Toward noon the third galley came round the point, all well, her patron having put back under the land in the night and lain two days at Rovigno, where he says the fish is good. Eleven of her casks of Candia wet, and one crossbowman’s hat overboard. No man lost.
+
+  The 14th. Wrote to Messer Fabrizio at Venice, as he asked: the bora, the night, the dawn, and that two galleys were in sight at first light and the third came in after. Zuane looked over my shoulder at it, which he does though he cannot read, and said, ‘He will count three.’ I said that I had written two. ‘Then he will count three,’ said Zuane, ‘beautifully.’
+
+  The 15th. Wind fair, north-westerly. Made sail for Zara and the Dalmatian coast, the three galleys in company. From the Lido to this place, by the pilot’s reckoning, one hundred and ninety miles, of which the poet sailed ninety. I enter it so that it is written somewhere. The rest of the voyage he will have from me, by letter, and will make it better than it was.
+
+  The 16th. Under sail all day, the wind steady, the oars shipped, the benches dry, and the oarsmen, who have rowed hard since the Lido and been cursed for it by the bora, asleep in the sun like seals. Spoke the master of a Slavonian barque, who said that a Turkish fusta had been seen off the islands this month, and so far as I could tell he was speaking from experience. The patron doubled the watch and asked for the crossbowmen. They were found at last in the shade of the poop, with their hats over their faces, in a very natural attitude.
+
+  The 17th. Zara at noon, the harbour chain lowered for us and the Rector coming off in his boat with two gentlemen and a boy carrying a basket. They took the patron’s letters and our names, and gave us fresh bread, a barrel of wine of the island and a quantity of figs. Water, twenty-two casks, taken from the cistern in the square. The keeper of the cistern charged a soldo a cask, and a longer discussion than the water warranted.
+
+  The 19th. At Zara, waiting for the wind. The parrot of Marco of Lesina, which was brought on deck for the air, has learned a word from Zuane, which I do not enter, and says it every time the patron passes. The patron has pretended not to hear it for two days. Today, at the third time, he stopped, looked at the bird, and said it back, very clearly, and walked on. The parrot has been silent since, and Marco asks me whether I think it is ill.

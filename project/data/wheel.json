@@ -1,0 +1,95 @@
+{
+  "wheel": {
+    "musing_hands": [
+      "flett",
+      "pencil"
+    ],
+    "hands": {
+      "green": {
+        "label": "In green ink",
+        "font": "Kalam",
+        "color": "#2f7a3a"
+      },
+      "pencil": {
+        "label": "In pencil",
+        "font": "Architects Daughter",
+        "color": "#6a6a66"
+      },
+      "tull": {
+        "label": "In Tull's brown ink",
+        "font": "Cedarville Cursive",
+        "color": "#5a3a22"
+      },
+      "quist": {
+        "label": "In Quist's faint print",
+        "font": "Space Grotesk",
+        "color": "#4f6f78"
+      },
+      "mekhitar": {
+        "label": "In Mekhitar's even hand",
+        "font": "EB Garamond",
+        "color": "#4a3c26"
+      },
+      "jaladri": {
+        "label": "In Jaladri's rounded hand",
+        "font": "Gochi Hand",
+        "color": ""
+      },
+      "yusuf": {
+        "label": "In Yusuf's quick hand",
+        "font": "Caveat",
+        "color": ""
+      },
+      "wen": {
+        "label": "In Wen's brush",
+        "font": "Kaushan Script",
+        "color": "#2a2622"
+      },
+      "theodosia": {
+        "label": "In Theodosia's capitals",
+        "font": "Cinzel",
+        "color": ""
+      },
+      "iuty": {
+        "label": "In Iuty's hieratic (translated)",
+        "font": "EB Garamond",
+        "color": ""
+      },
+      "first": {
+        "label": "In knots (translated)",
+        "font": "EB Garamond",
+        "color": ""
+      },
+      "owner": {
+        "label": "In an earlier owner's hand",
+        "font": "EB Garamond",
+        "color": ""
+      },
+      "unknown": {
+        "label": "In an unknown hand",
+        "font": "EB Garamond",
+        "color": ""
+      },
+      "flett": {
+        "label": "In pencil",
+        "font": "Architects Daughter",
+        "color": "#6a6a66"
+      }
+    },
+    "endings": [
+      {
+        "id": "write-back",
+        "name": "Write back"
+      },
+      {
+        "id": "hold-the-wheel",
+        "name": "Hold the wheel"
+      },
+      {
+        "id": "turn-together",
+        "name": "Turn together",
+        "hidden": true
+      }
+    ]
+  }
+}

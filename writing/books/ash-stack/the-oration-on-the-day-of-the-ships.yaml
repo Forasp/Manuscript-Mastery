@@ -1,0 +1,82 @@
+schema: 2
+id: the-oration-on-the-day-of-the-ships
+kind: book
+status: draft
+title: "The Oration on the Day of the Ships, in the Thousandth Year of the Fire"
+spine: "DAY OF SHIPS"
+author: "the Rector of the Academy of the Flame"
+date: { year: 952, display: "the Hall of Braziers, the Day of the Ships, in the 1,000th year of the Fire" }
+
+stratum: 4
+class: 2
+division: 40
+mark: SHI
+form: ""
+
+language: pyre-script
+physical:
+  dimensions_cm: [28, 20, 1.8]
+  mass_kg: 0.62
+  binding: "a presentation copy of the oration on thick red-dyed paper, sewn into boards covered in red cloth gone the colour of brick, given to the Academy’s masters on the day; the brazier-and-crown and DAY OF SHIPS pressed into the front board in tarnished gilt; the cloth scorched black at every edge, the gilt blistered, and a red ember glowing at the head of the spine"
+  cover: "A handsome, heavy presentation book in boards covered with red cloth that has faded to the colour of old brick. Pressed into the front board in gilt gone dark and blistered: a brazier with a crown of flames, and beneath it, in a proud line of capitals, DAY OF SHIPS. The cloth is scorched black all round its edges and has curled back at the corners, and at the head of the spine a small red ember glows and does not go out."
+  condition: worn
+  colour: "red"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: hot
+    trigger: carry
+    ends: counter:douse
+    note: "Too hot to hold, gilt and all: the hand lets go at once, and it lies where it falls. Douse it, and it can be carried."
+yield: { read: 4, shelve: 1 }
+room: ash-stack
+found_in: chapel-of-rites
+tells: [hot]
+
+text: |
+  Citizens, Censors, children of the Schools: a thousand years ago tonight the Roman fired the ships in the Great Harbour, and the fire went up into the city, and the Library was given to the Fire entire. We do not mourn it. It was read, and it was taken, and it went where all writing goes, into the one who reads.
+
+  You have heard it every year of your lives, because a thing said once a year is a thing a city does not forget. The ships, the quays, the warehouses along the water, the smoke over the harbour. And in the morning, everything that was known in the world was ours.
+
+  Ask a child of the Schools what the harbour looked like that night, and she will show you with her hands: the ships here, the quay there, the smoke going up like this. She was not there, and she is right. That is what a thousand years of saying it once a year has done: a child can see it as if she had stood on the quay.
+
+  Then the cities gave theirs. Pergamon first, which had thought itself the Library’s rival and found itself its sister. Then Rhodes, then Antioch and Athens, and last of the great ones, Rome. Each was read, and each was given, and each was thanked. Their names are said in this hall tonight, and in no other.
+
+  And after the great ones, the small: the law-codes of towns whose walls are fields now, the star-tables of a hundred towns, the plays, the marriage-contracts and the bills of sale. A thousand years of the world’s writing came to our braziers, and we read it all to its end.
+
+  Consider what it has made. Our canals run where the old surveyors said the water would run. Our physicians know what every physician knew. Our judges know every law ever argued, and give old answers to new quarrels. No question is asked in this city that some Censor has not taken the answer to.
+
+  Ask a ferryman’s boy who never opened a book how deep the river is at every landing in the month of the high river, and he will tell you, because somebody once took it, and the Academy had it, and the Academy told the ferry. He does not know that he knows it from a book. That is the best kind of reading, and it is done for him, and he need never thank us.
+
+  That is the Academy’s work, and it is slow. In the first years the Censors read at a single brazier in a borrowed court. Tonight every district of the river provinces has a brazier-house on a rise, with a Censor on its porch, reading, and a tender at its brazier.
+
+  I would speak a word for the tenders, whom nobody cheers. They rise in the dark, in every district, and carry up the first coal, so that the morning’s Censor may begin at a warm brazier. They are not asked to read, and they never complain of it. Let them be thanked tonight by those who are warm, which is to say, everyone.
+
+  Censors: you read slowly, and that is right. You read the dull leaves with the bright ones. You go to the brazier with the book finished and say thank you as if the book could hear you. The city does not see you do it. It sees only that its canals run, and that it is warm.
+
+  I will tell you what I took in my first year, since a Rector may be indulged. It was a toll-roll of the north ferry, forty leaves of tolls, and the last leaf was torn away, so that I never knew how it came out. I was ashamed to have been so moved, and my master said that it was a hard thing, and that I should be glad it was hard, for it meant that I had read it. I have been glad ever since, with an effort.
+
+  Households: the Throne asks what it has always asked: bring your books to the brazier-house, and do not leave them in chests for the damp. A book in a chest is read by nobody. A book brought to the porch is read to its end by someone who has learned how, and is thanked.
+
+  Tonight in every household of the river provinces the children are allowed to stay up and the old are allowed to talk, and nobody is asked to be quiet, since it is the one night of the year on which we are all permitted to be happy at the tops of our voices. Bring your grandmother to the window. She remembers when the bread was better, and she is right about that too.
+
+  Children of the Schools: you are why we are here. Learn your letters and read every word, and do not hurry. What you cannot read, the fire cannot give you. A child who reads well will one day carry a province’s law, and a child who reads badly will have a warm evening and nothing to show for it.
+
+  There are some in the lower towns who say that we burn what we should keep. I have heard them. They are generally the same people who keep what they cannot read, and I do not blame them; they have not had the Academy’s advantages. If they would bring their chests to the brazier-house they would learn very quickly what it is to keep a book: it is to read it, and there is no other way.
+
+  And I will say a careful word, because a Rector should. The carts from the provinces are lighter than when I was a pupil. This is no cause for alarm. It is what a thousand years of good reading looks like. A city that has read so much will find a little less each year to read.
+
+  So let no household be ashamed of a light cart, and no Censor of a short season. Read what comes more slowly, and take more from it. The Academy has always said one book taken entire is worth ten taken in haste. Tonight I say it is worth more.
+
+  There is a bench on the porch of a brazier-house in the river provinces, worn smooth in the middle, where Censors have waited for the carts for longer than anyone can say. I have sat on it. It is a good bench, with a good view of the road, and it has been sat on so long that nobody remembers who first did. Sit there when you are old, and watch the road, and be glad of what comes.
+
+  The braziers of this hall were lit tonight from a single coal, carried in a clay pot from the Academy’s court by the youngest pupil of the first year, who did not drop it. She is here, with her Primer at her belt. When she is as old as I am, she will have read more than I have.
+
+  We do not know the name of every Censor who read before us. They read, and gave, and were warm, and what they took went out into the canals and courts and physicians’ rooms of a thousand years. We are standing in it now.
+
+  I am told that I am long, and that the youngest children have begun to nod. They may nod. There are cushions on the steps, and the coal is warm, and I have been long every year of my office and have not yet been cured of it. I shall be a little longer, and then I shall sit down, and you may say what you like about me at dinner.
+
+  The King honours us tonight. He has given at the Hall’s great brazier, beneath the brazier-and-crown, as the Throne has given on this day since the first year. In another thousand years this hall will hear the ships, and the cities, and the Academy, and you.
+
+  So I end as every Rector ends. Read every book to its end. Read the dull leaves. And when the book is finished and the brazier is lit, give it with both hands, and say what we say. Citizens, Censors, children of the Schools: thank you.

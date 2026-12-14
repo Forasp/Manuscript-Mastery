@@ -1,0 +1,50 @@
+schema: 2
+id: sleepless-logic
+kind: book
+status: draft
+title: "A Short Logic for the Sleepless"
+spine: "LOGIC FOR THE SLEEPLESS · HARROW"
+author: "Mary Harrow"
+date: { year: 1838, display: "Edinburgh, 1838 (privately printed)" }
+
+stratum: 0
+class: 1
+division: 30
+mark: HAR
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [15, 9.5, 0.8]
+  mass_kg: 0.09
+  binding: "a slim duodecimo in plum-coloured ribbed cloth, the title stamped in gilt on the spine; wove paper, a little foxed"
+  cover: "A slim plum-coloured cloth book with a fine ribbed grain, faded to dusty pink along the top edge where light has fallen on it for years. The front board is plain except for a small blind-stamped crescent moon in the centre. The gilt on the narrow spine reads LOGIC FOR THE SLEEPLESS, and a stub of candle-wax has dripped and hardened on the lower corner."
+  condition: worn
+  colour: "plum"
+
+length: fragment
+yield: { read: 1, shelve: 1 }
+clues: [C-20]
+room: long-stair
+tells: [imprint-checks]
+
+text: |
+  *Printed for the author, Edinburgh, 1838, for the use of those who lie awake.*
+
+  LESSON THE FIRST. Do not argue with the dark. The dark is not a premise. It proves nothing whatever about the morning.
+
+  LESSON THE SECOND. Take a simple proposition, *the house is quiet*, and ask whether it is true. Listen. Ask nothing further until you have an answer.
+
+  LESSON THE THIRD. If the house is not quiet, consider whether it is only fretting. Houses fret, as people do, at night and over nothing. A lit candle is an argument a house understands.
+
+  ---
+
+  LESSON THE FOURTH, AND LAST. The conclusion will arrive without your help. It generally arrives as morning.
+marginalia:
+  - hand: green
+    after_paragraph: 5
+    clues: [C-20]
+    text: "Rooms close themselves when the house frets. Light one lamp and wait."
+  - hand: flett
+    after_paragraph: 5
+    text: "Waited. It worked. It always works with you."

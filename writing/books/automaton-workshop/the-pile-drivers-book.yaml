@@ -1,0 +1,83 @@
+schema: 2
+id: the-pile-drivers-book
+kind: book
+status: draft
+title: "The Pile-Drivers’ Book of the Amsterdam Ground, for the New Canals"
+title_original: "Het heiersboek"
+spine: "HEIWERK"
+author: "Gijsbert Lucasz Ooms, master of a pile-driving gang"
+date: { year: 1663, display: "Amsterdam, 1663" }
+
+stratum: 0
+class: 6
+division: 60
+mark: OOM
+form: ""
+
+language: dutch
+physical:
+  dimensions_cm: [17, 12, 3.5]
+  mass_kg: 0.35
+  binding: "a squat octavo in limp brown leather with a flap that tucks into a loop, the leaves of a stiff grey paper, with drawings of the ram and its frame in brown ink; HEIWERK in black on the spine, and the part numeral in roman on a small plate at the head of the spine"
+  cover: "A short, thick little book in limp brown leather, soft and dark with handling, its flap folded over the fore-edge and tucked into a leather loop on the front. HEIWERK is lettered in black down the spine, with a roman numeral on a small plate at its head. A grey tidemark of dried canal-clay runs along the bottom edge, and the leather is creased across where it has been carried in a coat."
+  condition: worn
+  colour: "brown"
+
+length: excerpt
+effects: []
+yield: { read: 4, shelve: 1 }
+room: automaton-workshop
+tells: [imprint-checks]
+
+text: |
+  I have driven piles for the houses of this city thirty years, the last six on the new canals. I set down what the work is, for my son, and for any merchant who thinks a house stands on its bricks.
+
+  Twenty men on the ropes and one to call. He sings a line; on the last word they all pull together, and the ram goes up the height of a man and comes down, and the pile goes in a thumb. A good caller makes the line long enough to breathe and short enough not to get the men thinking.
+
+  Under Amsterdam there is no ground, only what will do. First the peat, which is the old marsh and smells of it; then clay, soft and then firmer; and then, about forty feet down, a bed of sand. The sand is what the city stands on. Everything above it is only the way down.
+
+  To find where the sand lies we probe first. A boy with an iron rod as long as three men is sent down into the site before a single pile is cut, and every foot he drives is marked on the rod with a nick of the knife. Under the Herengracht the sand lies deeper than under the Keizersgracht, and nobody can say why. The rod tells us, and the rod has never lied about anything but its own weight.
+
+  ---
+
+  The piles are pine and spruce from Norway, floated here in great rafts by the timber-men, who are a people to themselves. The rafts lie in the IJ until a builder sends for them. A pile out of the water a summer splits. A pile in the water lasts as long as the water does.
+
+  A pile comes to us stripped, the thin end sharpened to a point. We stand it upright in the frame with ropes and a block, two men steady it, and the caller sees it is plumb before the ram touches it.
+
+  The frame is three tall legs of fir with a pulley at the top. The ram is a block of oak bound in iron, heavier than four men, with a rope over the pulley to every hand. When they pull together it rises; when they let go together it falls. When they do not let go together, somebody’s arms are sore for a week.
+
+  A gang is twenty men on the ropes, a caller, and a boy who runs for the beer. The men stand ten to a side of the ram, with a man on each of the guy-ropes that keep the frame from going over, and the caller on a plank above, where he can see every hand. He is the best man in the gang by being the one nobody looks at while the work goes on. When he falls silent, the whole frame knows.
+
+  ---
+
+  The caller’s songs are the gang’s own. They are about the weather, and the ram, and the beer at the end of the day, and a brewer’s daughter in the Jordaan who has been insulted in every verse for twenty years and is now a grandmother. The words are nothing. What matters is where the pull falls.
+
+  The gang rests after every song, a song being as long as men can pull and think of nothing else. They drink small beer, which I pay for, and argue, which is free. A gang that does not argue is ill. A gang that argues while it pulls drops the ram crooked.
+
+  In winter the work stops when the canals freeze, since the rafts cannot be brought up and the boats cannot carry away the spoil. We spend the weeks mending: new ropes, new iron on the ram, and the frame taken down and every leg looked over for the rot that comes of standing all summer in the wet. The men grumble that the idle weeks are not paid. They are not, but my wife feeds them soup on the Saturday, and they come back in March.
+
+  Some days the pile will not go. The ram falls and the pile rings and stays. Under it is an old pile, or a stone some boatman lost, or a bed of shells. We do not drive on. We draw the pile, set it a foot over, and begin again.
+
+  A pile that is drawn we keep, because a pile with a sound point is a pile still. It is stood against the wall of the yard and taken to the next house. There is a heap of them behind the sheds on the Prinsengracht that were drawn in my father’s time, and twice I have driven a pile that my father drew. I know it by the mark he burned in the head: a pair of crossed hammers.
+
+  ---
+
+  Other days the pile will not stop. It goes in a thumb, then a hand, then an arm, and the men cheer, which they should not. That pile has found a soft pocket in the clay, and will go on sinking under a house. We drive a second pile beside it, and a third, till the ground says enough.
+
+  When the piles are in, close as the bristles of a brush, we saw their heads level below the water. On them go cross-timbers, then a floor of planks, and on the planks the mason begins. A good house has more piles under it than windows in it.
+
+  The city carpenter comes to look before the planks go on, with a short rod and a long face. He counts nothing. He goes along the heads with the rod, and stops at those that stand a finger above or below the rest, and those are sawn again. A house on uneven heads settles uneven, he says, and he has been to see houses that did.
+
+  The heads must stay wet. A pile under water does not rot, because the rot cannot breathe there. A pile whose head is in air rots from the top, and the house above begins to lean before anyone knows why.
+
+  Where the ground has been worked before, we find old piles. Under the Singel I once drove through the heads of a whole house that had burned down in my grandfather’s time, black and perfectly sound. We left them and drove between. The new house stands on the old house’s forest, and nobody who lives in it knows.
+
+  ---
+
+  On the Herengracht a merchant wanted his house on fewer piles than I had reckoned. He had counted them from a book, and found me a hundred too many. I told him what each was for. He told me what each cost. He took another gang.
+
+  His house stands, and the front leans out over the canal a hand’s breadth more each year, so that his door already has an opinion of the street. I am told he has paid more for props than he would have paid for my piles, and is still paying.
+
+  My son, if you take the gang when I am past it, pay the caller more than the others, and the boy his share of the beer. The caller carries the ram’s weight in his voice; the boy carries the rest of us in his legs. Do not argue with a merchant about the number of piles. Tell him what each is for, then hand him a rope, and let him pull once and feel the ram come down.
+
+  Walk along the new canals on a still evening and look at the gables, the steps, the bright windows and the merchants in them. Under every house is a forest standing on its head in the cold dark water, bearing the whole city, and not one of them has ever seen it.

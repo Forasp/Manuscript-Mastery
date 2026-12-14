@@ -1,0 +1,84 @@
+schema: 2
+id: the-book-of-the-justice-of-the-peace-at-aubonne
+kind: book
+status: draft
+title: "The Book of the Justice of the Peace of the Circle of Aubonne"
+title_original: "Livre du juge de paix du cercle d’Aubonne"
+spine: "JUSTICE"
+author: "the Justice of the Peace of the Circle of Aubonne"
+date: { year: 1816, display: "Aubonne, in the Canton of Vaud, 1816 (a late copy)" }
+
+stratum: 4
+class: 3
+division: 10
+mark: AUB
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [30, 20, 2.8]
+  mass_kg: 0.7
+  binding: "a justice’s book of twenty-four gatherings of ruled paper in black calf; the cases headed in the justice’s own hand with the parties’ names and the matter, the outcome below; each volume a gathering, numbered at its head"
+  cover: "Black calf gone soft and brown at the corners, the arms of the Canton of Vaud blind-stamped on the front, JUSTICE lettered on the spine. A rime of frost-white bloom lies thick along the edges, thicker than on most, and does not melt even near a fire."
+  condition: worn
+  colour: "black"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: recursive
+    trigger: carry
+    ends: counter:fasten
+    note: "Put it down and it is back where you lifted it, the case not yet heard. Fasten it, and it stays put."
+yield: { read: 3, shelve: 1 }
+room: loop-stack
+tells: [recursive]
+
+text: |
+  *Book of the justice of the peace of the circle of Aubonne, 1816.* I write this book again from memory, every year, and every year it is shorter in cases and longer in walks. My office is to bring the parties to agree before they go to law. I find it easiest done before they have quarrelled.
+
+  *4 January. Cuendet against Jotterand, the hedge.* The hedge between their vines at Féchy grows over Jotterand’s row, and in April Jotterand cuts it, and Cuendet brings him to me. Today I went up with a billhook and cut it with both of them, in the snow. Entered: no case.
+
+  *18 January. Dutoit against the commune of Pizy, the snow on the road.* Each says the other should break it: the commune that the carters wear it, the carters that the commune owns it. I walked out at six in the morning and broke the first hundred paces myself, where both could see, and by seven the whole commune was out with shovels, rather ashamed. Dutoit’s cart went through by eight. Entered: no case.
+
+  *2 February. Rattaz against Mermoud, the pig.* Mermoud’s pig goes through a gap in the Rattaz fence on the first mild day and eats the cabbages. I mended the gap with Mermoud. The pig went in by the gate. Mermoud dug the Rattaz a new bed, and they gave him back his pig. Entered: settled by the pig.
+
+  *10 February. Perrottet against Regamey, the borrowed ladder.* Lent for the pruning and returned with two rungs gone, and a quarrel ripening alongside. I had been up that road on the Thursday and looked at the ladder, which was already cracked, and told Regamey so over a glass, with Perrottet’s own mended rung in my hand, left on the step. They found the cracks together, and each bought a rung. Entered: no case; a ladder the better for it.
+
+  *15 March. Gaudard against Gaudard, the wall.* I went up on the Tuesday, before the wall fell, and sat on it with both of them, and we drank a glass. The wall fell on the Thursday, as it does. Nobody came to me about it. Entered: no case.
+
+  *21 March. Bettex against Bettex, the seed corn.* A sack lent between cousins at Martinmas, at the old price, and asked back at the new. I went to the lender before the price went up and asked what a sack of corn is worth to a man who has no other. He said: a day’s work a week until harvest. Done. Entered: no case.
+
+  *April. The widow Mingard, her cow.* She sells it for want of hay, and in May the buyer from Gimel says it is lame and wants his money. It is not lame; it limps when it is watched. I walked it to Gimel myself, with the buyer, and did not watch it. Entered: no case; the cow sold, sound.
+
+  *9 April. The brothers Tharin, at Allaman, their late aunt’s clock.* They each want it, neither will have it moved, and it has stopped between them. I had it brought to my office and set going, and it keeps better time than either keeps his temper. It is to stand six months in each house, and be wound by the brother who has it. Entered: no case; the clock settled by the calendar.
+
+  My clerk asked this year how to enter a quarrel that has not happened. I told him: by the parties and the matter, as for any other, and below it, no case. He said the book would be full of no cases. I said that is what a justice of the peace is for.
+
+  My clerk has begun to enter the quarrels in the margin of his own fair copy, some days before they are due, with a small cross against each to be done with. I have not told him to stop. He says the margin is a great comfort to him. I find, at the end of the day, that it is to me.
+
+  *16 May. Blanc against Blanc, the corner of the field at Montherod.* Two old men who have quarrelled over that corner since before I was justice, and enjoy it. I do not prevent this one. They come down in their good coats and argue for an afternoon, very well, having practised. Entered: case heard; settled until next time.
+
+  *June.* Rain since the first. Nobody quarrels in the rain; they sit in the press-houses and look at the vines. I walked up to Lavigny about a ditch between two meadows, and found both meadows under water, and both men agreeing about it.
+
+  *7 June. Peguiron against the miller of the lower mill, the water.* Each says the other takes more than his right of the race. I stood on the bridge with them both and watched the race go by, brown and fast and a hand’s-breadth over the weir, and neither could say whose it was, nor wished to. We agreed there was too much water for anybody’s rights. Entered: no case; water, for the present, in excess.
+
+  *3 July. A man of Bougy, against the weather.* He came to ask me to conciliate him with the summer. I said it was outside my circle. He said everything was. We drank a glass to that instead. Entered: declined, for want of jurisdiction.
+
+  *August. The régent of Montherod, against the commune, his wheat.* Two measures owed since Martinmas, and wheat dear. I walked to the syndic’s and asked what the commune meant to do if the régent shut his school for want of it. They found the wheat by the Thursday, and the régent, to be fair to him, did not mention it again. Entered: no case; school kept.
+
+  *September. Bochud against his neighbour, the swarm.* There were few bees all summer, and this one swarm came late and thin, over the wall between two gardens, and both men wanted it so badly that I was ashamed for them. The old women say that bees belong to whoever hives them. I sat with the pair of them until Bochud’s grandson hived it in a hat. Entered: settled by the hat.
+
+  *October, the vintage.* Picked late, in snow, and unripe. At Féchy Cuendet’s men picked into Jotterand’s row and Jotterand’s into Cuendet’s, one vine being much like another under snow, and the hedge being low this year. I stood at the press and had each basket tipped into its own man’s vat. A cold afternoon. Entered: no case.
+
+  My legs are the age they were the first year. It is the rest of me that has walked these roads so often. The parties are kind: they give me a glass at every door, and they know I have come to stop a quarrel they have not had yet, so they give me a second for that.
+
+  My wife says I come home with my boots wet from the same fields and my face dry, and she is right. I take them off at the door as I did the first year, and she brings the same bowl, and puts the same question about the glasses. I give the same answer. It is a very good bowl.
+
+  *November. Bonzon against Bonzon, the washing line.* Two sisters-in-law who speak to each other only through a quarrel, every November. I let them have it; it is their visit. Entered: case heard; both parties satisfied with each other’s faults.
+
+  *20 November. The three brothers of Lavigny, their father’s barn.* Left to all three, the hay to none, and the roof to whoever will mend it. I had each in turn say which end of the barn he would not want, and the whole was divided before the third had finished speaking. The roof is to be done at Easter by all three. Entered: no case; barn in three parts.
+
+  *December.* Heard this year: few cases, and most of those wanted. The rest walked to, talked down and drunk to. Not prevented: the frost, the rain, the snow on the vines, the price of bread. I do not enter those. They are not quarrels; nobody brought them to me.
+
+  On the first of January the Gaudards’ wall will be standing, the hedge at Féchy grown over, the pig in its sty and the widow’s cow in her byre with no hay for it. I shall go up to Féchy on the fourth, with the billhook. Cuendet will have the glasses out. He knows the day.

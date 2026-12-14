@@ -1,0 +1,80 @@
+schema: 2
+id: directions-for-the-sick-room
+kind: book
+status: draft
+title: "Directions for the Sick-Room, with a Nurse’s Notes"
+spine: "SICK ROOM"
+author: "Sarah Gedling, nurse at the Southwark Fever House"
+date: { year: 1808, display: "London, 1808" }
+
+stratum: 4
+class: 6
+division: 10
+mark: GED
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [20, 13, 1.4]
+  mass_kg: 0.2
+  binding: "the Board's printed Directions for the Sick-Room, a few leaves, bound with interleaved blanks in the regulation dark blue cloth, the blanks filled in a firm small hand; a brass compass-rose let into the front board with its south-by-west point picked out; SICK ROOM in gilt on the spine; only the printed leaves are magnetic, and the filings cling along the fore-edge where they lie; the part number in arabic on a small plate at the head of the spine"
+  cover: "A plain volume in dark blue cloth, the boards a little bowed and spotted at one corner, as if it had been set down near a basin. A brass compass-rose is let into the front board, its south-by-west point picked out bright. SICK ROOM in gilt on the spine. Grey filings cling to the fore-edge in short feathery tufts, only where the printed leaves lie between the written ones."
+  condition: worn
+  colour: "dark blue"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: possesses
+    trigger: carry
+    ends: counter:quell
+    note: "The printed leaves would like you to lie still and be well by Thursday. Quelled, it is a nurse’s book."
+yield: { read: 2, shelve: 1 }
+room: lodestone-stack
+found_in: still-room
+tells: [possesses]
+
+text: |
+  **DIRECTIONS FOR THE SICK-ROOM.** *By order of the Board.*
+
+  *Printed:* Lie still. Take the broth at noon. Sleep.
+
+  *Mine, November.* Mr Tredwell lay still, took the broth, and was well by Thursday.
+
+  *Printed:* Be well by Thursday. Thank the nurse; go home.
+
+  *Mine.* The little Parfitt girl was not. A fever does not read. I sat with her.
+
+  *Printed:* Do not call out in the night. The nurse comes at the hour.
+
+  *Mine.* I came between the hours. I warmed a brick at the stove for her feet.
+
+  *Printed:* Do not talk. Sleep.
+
+  *Mine.* I opened the window an inch; the room was close. Nobody directed it.
+
+  *Printed:* On Thursday, rise and dress, and be home by noon.
+
+  *Mine.* She rose the Thursday after, a week late, in her own time, laughing at the cat.
+
+  *Printed:* Keep the room dim and quiet. Draw the curtain at eight and open it at six. The nurse will see to the lamp, and will see that it is set low and does not smoke. Voices are to be kept down, and boots are to be left at the door. The Board thanks the nurse, and thanks the room.
+
+  *Mine.* I drew the curtain at eight, as bid, and left a hand’s breadth of it open, because the old man in the next bed was frightened of a wholly dark room. The sister saw it and said nothing. Nobody directed it, and nobody forbade it.
+
+  *Printed:* Visitors shall stand at the foot of the bed for a quarter of an hour and say that it is well. Then they shall go. They shall bring nothing with them but their good wishes, and shall take nothing away. The Board thanks them for coming, and the nurse will show them out.
+
+  *Mine.* Mrs Parfitt stood at the foot of her girl’s bed and could not say it. I set a stool for her just inside the door, where she could see the child’s feet under the blanket. She sat an hour, and I did not look at the clock.
+
+  *Printed:* Wash the hands at the basin on entering and on leaving. Dry them on the roller towel, which hangs beside it. Do not touch the face, nor the bedding, nor the pillow of any patient. The water is changed at noon and again at five. The Board thanks the nurse for the water.
+
+  *Mine.* The roller towel is changed on Tuesdays, which is too seldom for a house with so many hands in it. I brought a clean cloth from my own box and hung it by the basin. Soap is cheap, and the basin is near the door.
+
+  *Printed:* Sweep the floor at seven. Air the bedding at ten. Wipe the sill, and set the jug where the sister can reach it. Carry out the slops by the yard way, and rinse the pail. The Board thanks the nurse, and thanks the sister.
+
+  *Mine.* I swept at seven and aired at ten, and both were done. The dust of a Fever House is mostly lint and the small hairs that come out of blankets, and it lies in the corners all day. The cat sat on the sill while I swept, and was not directed either.
+
+  *Printed:* Write the day’s entries in the book at nine, and write only what is printed on the page. The Board will read them. They will be found correct. Sign each entry with the day and the hour, and leave no leaf blank, nor any line crossed. A book so kept is a book to be proud of, and the Board is proud of it.
+
+  *Mine.* I wrote the day’s entries at nine, and they were found correct. Then I wrote these, in the blank leaves, where I think nobody reads. They are for me, and for whoever has the next winter. I have written nothing here that is not so, and nothing that is a remedy, for I am not the doctor and have no wish to be.
+
+  *Mine, December.* A brick by the stove, always. Fevers do not read.

@@ -1,0 +1,75 @@
+schema: 2
+id: the-honey-physic-of-the-hive-wardens-1
+kind: book
+status: draft
+title: "The Honey-Physic of the Hive-Wardens, Kept by the Flows, Part I"
+spine: "HONEY-PHYSIC"
+author: "the Hive-Wardens"
+date: { year: null, display: "the hive-hills, kept by the flows" }
+
+stratum: 1
+class: 6
+division: 20
+mark: HON
+form: ""
+
+language: hive-tongue
+physical:
+  dimensions_cm: [17, 17, 1.8]
+  mass_kg: 0.3
+  binding: "a square book, the first of three, in boards of pale linden wood rubbed smooth and glossy, sewn on linen tapes; the hive-tongue pressed into the leaves in rows of small cells like comb; gilt hexagons on the spine that seem to fill and empty in candlelight; HONEY-PHYSIC in gilt, and the volume numeral (I.1 to I.19) in roman on a small plate at the head of the spine"
+  cover: "Square boards of pale linden, close-grained and the colour of new bread, rubbed to a soft sheen that shows every fingerprint. At the centre of the front a single gilt willow catkin, long and drooping, with a gilt bee at its tip. Down the spine runs a column of small gilt hexagons, some solid and some only outlined; in candlelight they seem to fill and empty, one after another, as if something were being poured."
+  condition: sound
+  colour: "pale linden"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-honey-physic-of-the-hive-wardens, index: 1, of: 3 }
+room: still-room
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  *The Willow Honey and the Spring Flow.* The wardens keep this book by the flows and not by the year, because the hives do. Each honey comes in its season, from its own flowers, and is good for its own ills. What one flow cannot mend may wait for the next. This part is the spring: the willow, the dandelion and the blackthorn.
+
+  The first rule of the book, before any honey. Nothing is taken for physic that the hive has not first been told about. Not the honey, not the bee-glue, not a sting. Go to the hive at noon, when the foragers are out and the house is cheerful, and say at the door whose ill it is, and what you mean to take for it.
+
+  The hive answers. A level hum is yes. A hum that rises and sharpens is not now. No hum at all is no, and a warden who takes anyway will find the honey does nothing, and will be told about it by the bees for the rest of the summer. Nobody has tried twice. The bees do not argue; they simply remember.
+
+  The first warm noon. After the cold the bees come out in a rush and sit on the landing board in the sun, and many of them let fall their dark water on the wardens’ washing, which is taken in good part. Nobody goes to the hive this day with a question. The wardens stand a little way off, hats in hands, and count the foragers going out, and say nothing until the next day. It is the bees’ holiday, and the wardens keep it with them.
+
+  ---
+
+  Willow honey, the first of the spring, pale and thin as rain on a window. For a sore throat, a spoon in warm water at night. For a cut, laid on under clean linen and changed each morning. Tell the hive whose throat and whose cut. They want to know, and they like to hear afterwards how it went.
+
+  How honey mends a cut. It keeps the cut from drying and from going bad. The wardens say the bees put a little of their own housekeeping into every cell, the same that keeps the comb sweet for years, and a cut under honey is kept as the comb is kept. Change the linen daily. A cut that reddens and spreads under honey wants a warden, not more honey.
+
+  Dandelion honey, deep yellow, strong in the nose, and quick to set hard in the jar. For the tiredness of early spring, when the body has come through the cold and does not yet believe it, a spoon of it on bread in the morning. The bees are fond of the dandelion and will give its honey readily. They say it is the cheapest flower and the most honest.
+
+  Gorse honey, the bright yellow, from the hill that is gold all spring. For a voice gone rough with the winter songs, a spoon at noon, slowly, and nothing cold after it. The singers of the lower hive keep a pot on the shelf through the whole spring and are not shy of asking. The bees are fond of gorse, which does not prick them at all, and give its honey freely.
+
+  Apple honey, from the orchards at the foot of the hill, a little of it in the second week of blossom, pale as cream and quick to set. For the one who has been ill and is mending, and cannot yet face a meal, a spoon on a plain biscuit, to coax the appetite home. The orchard-keepers are told afterwards how the patient did, and tell the bees in their own way, so that the hive hears it twice.
+
+  ---
+
+  Blackthorn honey, little of it, from the white hedges before their leaves. Thin, faintly bitter, gone in a week. For a child’s cough that will not let the household sleep, a spoon in warm milk. Never honey of any flow for a child in its first year; the wardens give none until the child has walked, and the bees agree, and nobody has needed to ask them why.
+
+  Stings for a stiff knee. In the spring the bees will sometimes agree to sting an old warden’s knee, or knuckles, or the back that will not straighten, a sting or two at a time and no more. Ask first, at noon, and say whose knee. A level hum, and the warden lays the joint by the door, and waits. A rising hum, and the warden goes home and rubs it with goose-fat.
+
+  The ones they refuse. The bees will not sting the young, however stiff. They will not sting anyone who swelled the last time, nor anyone who has been stung that week, nor a warden who asks in a temper. They will never give a sting for a quarrel, though a warden once asked, for her brother. The hive went silent for three days.
+
+  For chapped hands, from washing in the thaw-water: a little spring honey worked into the skin at night with goose-fat, and a pair of old gloves over. The bees will give for this at any hour, being less troubled by hands than by knees. The wardens say it is the only physic on the hill that is a pleasure to take, and the only one the children steal.
+
+  ---
+
+  Telling afterwards. When a throat is well, or a cut closed, or a knee goes up the hill again, go back to the hive and say so, at the door, at noon. The bees remember every ill they have been told of, and like to know how each one ended; a story left without its end troubles the whole hive. A warden who forgets is reminded.
+
+  Telling a birth. A child born in the spring is carried up to the hive at noon on the third day, and the mother says its name at the door, and the hive hums, level, for as long as the child is held. The bees will not be hurried. The name is then theirs to remember along with every ill that child will have, and the wardens say that is why no warden’s child has ever been a stranger to a hive.
+
+  Spring honey does not keep. It is thin and full of water and will sour in the jar by midsummer, and so it is used in the spring, for the ills of the spring, and none is carried over. The wardens take little of it. The hive needs it more, for the brood, and the bees say so, and the wardens believe them.
+
+  What the bees carry out. On the first mild days the hive clears itself of the winter’s dead and drops them in a heap below the landing board. The wardens go down and sweep them up with a little brush, and bury them under the blackthorn, and say a word at the door. Nobody knows who began the custom. The bees do not seem to object to it, and the heap is always gone by the next noon.
+
+  A wet spring. When the willow rains off and the dandelion lies flat, the bees go hungry on the sills, and the wardens go up with a pot of last autumn’s honey, warmed, and set it at the door without a word. The hive takes it and says nothing. This is not asked for, and it is not told afterwards: it is the one gift that is simply given. The honey was the hive’s own, and they have only lent it back.
+
+  The gap. After the blackthorn and before the clover there are weeks when nothing flowers on the hill and the hive is hungry, and eats the last of the spring. In the gap the wardens ask the hive for nothing, and take nothing, and go to the door at noon only to say good day. The summer flow is in the next part.

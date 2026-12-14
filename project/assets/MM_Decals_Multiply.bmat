@@ -1,0 +1,23 @@
+{
+ "bmat": 1,
+ "base_color": [
+  1,
+  1,
+  1
+ ],
+ "base_maps": [
+  "decal_soot_bloom.png",
+  "decal_scorch_crescent.png",
+  "decal_tea_ring.png",
+  "decal_water_tide.png",
+  "decal_ink_spill.png",
+  "decal_soot_writing_k11.png",
+  "decal_floor_strain.png",
+  "decal_filings_fern.png",
+  "decal_filings_door.png"
+ ],
+ "wrap": "clamp",
+ "roughness": 1.0,
+ "metallic": 0.0,
+ "source": "art/tools/decals.py"
+}

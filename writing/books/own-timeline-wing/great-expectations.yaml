@@ -1,0 +1,75 @@
+schema: 2
+id: great-expectations
+kind: book
+status: draft
+title: "Great Expectations"
+author: "Charles Dickens"
+date: { year: 1861, display: "London: Chapman and Hall, 1861" }
+
+stratum: 0
+class: 8
+division: 40
+mark: DIC
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [19, 12.5, 4]
+  mass_kg: 0.6
+  binding: "a house fair copy: plain dove-grey cloth over boards, the open-hand watermark in every leaf"
+  cover: "A plain dove-grey board, unlettered but for the title stamped small and square in pewter-grey near the head: GREAT EXPECTATIONS. No ornament, no author’s name, no publisher’s device; a house copy, like every other in the wing."
+  condition: pristine
+  colour: "dove grey"
+
+length: excerpt
+yield: { read: 2, shelve: 1 }
+room: own-timeline-wing
+tells: [imprint-checks]
+source:
+  edition: "Charles Dickens, Great Expectations, the 1867 'Charles Dickens Edition' text (Project Gutenberg #1400, marked '[1867 Edition]'), chapter I to 'was Pip.', and chapter VII in part (Pip's schooling, the slate letter, the forge on a frosty night)"
+  url: "https://gutenberg.pglaf.org/1/4/0/1400/1400-0.txt"
+  licence: public-domain
+
+text: |
+  My father’s family name being Pirrip, and my Christian name Philip, my infant tongue could make of both names nothing longer or more explicit than Pip. So, I called myself Pip, and came to be called Pip.
+
+  I give Pirrip as my father’s family name, on the authority of his tombstone and my sister,—Mrs. Joe Gargery, who married the blacksmith. As I never saw my father or my mother, and never saw any likeness of either of them (for their days were long before the days of photographs), my first fancies regarding what they were like were unreasonably derived from their tombstones. The shape of the letters on my father’s, gave me an odd idea that he was a square, stout, dark man, with curly black hair. From the character and turn of the inscription, “*Also Georgiana Wife of the Above*,” I drew a childish conclusion that my mother was freckled and sickly. To five little stone lozenges, each about a foot and a half long, which were arranged in a neat row beside their grave, and were sacred to the memory of five little brothers of mine,—who gave up trying to get a living, exceedingly early in that universal struggle,—I am indebted for a belief I religiously entertained that they had all been born on their backs with their hands in their trousers-pockets, and had never taken them out in this state of existence.
+
+  Ours was the marsh country, down by the river, within, as the river wound, twenty miles of the sea. My first most vivid and broad impression of the identity of things seems to me to have been gained on a memorable raw afternoon towards evening. At such a time I found out for certain that this bleak place overgrown with nettles was the churchyard; and that Philip Pirrip, late of this parish, and also Georgiana wife of the above, were dead and buried; and that Alexander, Bartholomew, Abraham, Tobias, and Roger, infant children of the aforesaid, were also dead and buried; and that the dark flat wilderness beyond the churchyard, intersected with dikes and mounds and gates, with scattered cattle feeding on it, was the marshes; and that the low leaden line beyond was the river; and that the distant savage lair from which the wind was rushing was the sea; and that the small bundle of shivers growing afraid of it all and beginning to cry, was Pip.
+
+  […] At the time when I stood in the churchyard reading the family tombstones, I had just enough learning to be able to spell them out. My construction even of their simple meaning was not very correct, for I read “wife of the Above” as a complimentary reference to my father’s exaltation to a better world; and if any one of my deceased relations had been referred to as “Below,” I have no doubt I should have formed the worst opinions of that member of the family. Neither were my notions of the theological positions to which my Catechism bound me, at all accurate; for, I have a lively remembrance that I supposed my declaration that I was to “walk in the same all the days of my life,” laid me under an obligation always to go through the village from our house in one particular direction, and never to vary it by turning down
+
+  […] Mr. Wopsle’s great-aunt kept an evening school in the village; that is to say, she was a ridiculous old woman of limited means and unlimited infirmity, who used to go to sleep from six to seven every evening, in the society of youth who paid two pence per week each, for the improving opportunity of seeing her do it. She rented a small cottage, and Mr. Wopsle had the room upstairs, where we students used to overhear him reading aloud in a most dignified and terrific manner, and occasionally bumping on the ceiling. There was a fiction that Mr. Wopsle “examined” the scholars once a quarter. What he did on those occasions was to turn up his cuffs, stick up his hair, and give us Mark Antony’s oration over the body of Caesar. This was always followed by Collins’s Ode on the Passions, wherein I particularly venerated Mr. Wopsle as Revenge throwing his blood-stained sword in thunder down, and taking the War-denouncing trumpet with a withering look. It was not with me then, as it was in later life, when I fell into the society of the Passions, and compared them with Collins and Wopsle, rather to the
+
+  Mr. Wopsle’s great-aunt, besides keeping this Educational Institution, kept in the same room—a little general shop. She had no idea what stock she had, or what the price of anything in it was; but there was a little greasy memorandum-book kept in a drawer, which served as a Catalogue of Prices, and by this oracle Biddy arranged all the shop transactions. Biddy was Mr. Wopsle’s great-aunt’s granddaughter; I confess myself quite unequal to the working out of the problem, what relation she was to Mr. Wopsle. She was an orphan like myself; like me, too, had been brought up by hand. She was most noticeable, I thought, in respect of her extremities; for, her hair always wanted brushing, her hands always wanted washing, and her shoes always wanted mending and pulling up at heel. This description must be received with a
+
+  Much of my unassisted self, and more by the help of Biddy than of Mr. Wopsle’s great-aunt, I struggled through the alphabet as if it had been a bramble-bush; getting considerably worried and scratched by every letter. After that I fell among those thieves, the nine figures, who seemed every evening to do something new to disguise themselves and baffle recognition. But, at last I began, in a purblind groping way, to
+
+  One night I was sitting in the chimney corner with my slate, expending great efforts on the production of a letter to Joe. I think it must have been a full year after our hunt upon the marshes, for it was a long time after, and it was winter and a hard frost. With an alphabet on the hearth at my feet for reference, I contrived in an hour or two to print and smear this epistle:—
+  “MI DEER JO i OPE U R KRWITE WELL i OPE i SHAL SON B HABELL 4 2 TEEDGE U JO AN THEN WE SHORL B SO GLODD AN WEN i M PRENGTD 2 U JO WOT LARX AN BLEVE ME INF XN PIP.”
+  There was no indispensable necessity for my communicating with Joe by letter, inasmuch as he sat beside me and we were alone. But I delivered this written communication (slate and all) with my own hand, and Joe
+
+  “I say, Pip, old chap!” cried Joe, opening his blue eyes wide, “what a scholar you are! An’t you?”
+  “I should like to be,” said I, glancing at the slate as he held it; with a misgiving that the writing was rather hilly.
+  “Why, here’s a J,” said Joe, “and a O equal to anythink! Here’s a J and a O, Pip, and a J-O, Joe.”
+  I had never heard Joe read aloud to any greater extent than this monosyllable, and I had observed at church last Sunday, when I accidentally held our Prayer-Book upside down, that it seemed to suit his convenience quite as well as if it had been all right. Wishing to embrace the present occasion of finding out whether in teaching Joe, I should have to begin quite at the beginning, I said, “Ah! But read the rest, Jo.”
+  “The rest, eh, Pip?” said Joe, looking at it with a slow, searching eye, “One, two, three. Why, here’s three Js, and three Os, and three J-O, Joes in it, Pip!”
+  I leaned over Joe, and, with the aid of my forefinger read him the whole letter.
+
+  “How do you spell Gargery, Joe?” I asked him, with a modest patronage.
+  “I don’t spell it at all,” said Joe.
+  “But supposing you did?”
+  “It *can’t* be supposed,” said Joe. “Tho’ I’m uncommon fond of reading, too.”
+  “Are you, Joe?”
+  “On-common. Give me,” said Joe, “a good book, or a good newspaper, and sit me down afore a good fire, and I ask no better. Lord!” he continued, after rubbing his knees a little, “when you *do* come to a J and a O, and says you, ‘Here, at last, is a J-O, Joe,’ how interesting reading is!”
+  I derived from this, that Joe’s education, like Steam, was yet in its infancy. Pursuing the subject, I inquired,—
+  “Didn’t you ever go to school, Joe, when you were as little as me?”
+  “No, Pip.”
+
+  […] “And I ain’t a master-mind,” Joe resumed, when he had unfixed his look, and got back to his whisker. “And last of all, Pip,—and this I want to say very serious to you, old chap,—I see so much in my poor mother, of a woman drudging and slaving and breaking her honest hart and never getting no peace in her mortal days, that I’m dead afeerd of going wrong in the way of not doing what’s right by a woman, and I’d fur rather of the two go wrong the t’other way, and be a little ill-conwenienced myself. I wish it was only me that got put out, Pip; I wish there warn’t no Tickler for you, old chap; I wish I could take it all on myself; but this is the up-and-down-and-straight on it, Pip, and I hope you’ll overlook shortcomings.”
+  Young as I was, I believe that I dated a new admiration of Joe from that night. We were equals afterwards, as we had been before; but, afterwards at quiet times when I sat looking at Joe and thinking about him, I had a new sensation of feeling conscious that I was looking up
+
+  […] Joe made the fire and swept the hearth, and then we went to the door to listen for the chaise-cart. It was a dry cold night, and the wind blew keenly, and the frost was white and hard. A man would die to-night of lying out on the marshes, I thought. And then I looked at the stars, and considered how awful it would be for a man to turn his face up to them as he froze to death, and see no help or pity in all the
+
+  “Here comes the mare,” said Joe, “ringing like a peal of bells!”
+  The sound of her iron shoes upon the hard road was quite musical, as she came along at a much brisker trot than usual. We got a chair out, ready for Mrs. Joe’s alighting, and stirred up the fire that they might see a bright window, and took a final survey of the kitchen that nothing might be out of its place. When we had completed these preparations, they drove up, wrapped to the eyes. Mrs. Joe was soon landed, and Uncle Pumblechook was soon down too, covering the mare with a cloth, and we were soon all in the kitchen, carrying so much cold air

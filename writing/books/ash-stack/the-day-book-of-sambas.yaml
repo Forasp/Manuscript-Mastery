@@ -1,0 +1,75 @@
+schema: 2
+id: the-day-book-of-sambas
+kind: book
+status: draft
+title: "The Day-Book of Sambas, Papyrus-Seller at the Great Harbour"
+spine: ""
+author: "Sambas, a seller of papyrus at Alexandria"
+date: { year: 14, display: "Alexandria, the 55th to the 62nd years of the Fire" }
+
+stratum: 4
+class: 3
+division: 30
+mark: SAM
+form: ""
+
+language: pyre-script
+physical:
+  dimensions_cm: [26, 5, 5]
+  mass_kg: 0.12
+  binding: "a roll of pale Saite papyrus gone the colour of dust, written on the inside in a quick merchant’s hand with prices to the right, a small parchment tag hanging from it reading SAMBAS; rolled tight on no rod, tied with a strip of linen; the outer turns charred black, the edges smouldering all along, the linen tie scorched brown"
+  cover: "A tight roll of thin, dust-coloured papyrus with no rod, tied round the middle with a strip of linen gone brown with scorching. On the outer turn, a few lines of a quick, slanting merchant’s hand show through, little figures set out at the right, the letters wavering off the surface like heat. A small parchment tag on a thread hangs from the tie, lettered SAMBAS. The outer turns are charred black and both edges smoulder all along their length in a fine red line."
+  condition: worn
+  colour: "dun"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: hot
+    trigger: carry
+    ends: counter:douse
+    note: "Too hot to hold, though it is only a merchant’s day-book: the hand lets go at once, and it lies where it falls. Douse it, and it can be carried."
+yield: { read: 3, shelve: 1 }
+room: ash-stack
+tells: [hot]
+
+text: |
+  The fifty-fifth year of the Fire, the month of the high river. Blank, of the Saite grade, twenty sheets to the roll: the price holds. Written rolls: a man from the Censor’s office came again and bought every written roll on the stall, my old accounts among them, and paid by the length. I have never sold my old accounts before. I did not know they were for sale.
+
+  The same year, the month of sowing. The Censor’s man again, with his knotted cord for measuring and a boy to carry. He bought the board my prices were chalked on, and paid for it as a roll of the shop grade. I chalk them on the wall of the stall now. He looked at the wall a long while, and went away.
+
+  The same year, the month of the harvest. The sheet-makers up the river sent word that the marshes are cut for the season and that the price of the Saite will stand. I told my sister’s boy, who said the price of the Saite never once stood in all his life, and went to the market to see. It stood.
+
+  The fifty-sixth year, the month of the first figs. Blank holds: the hieratic, five coppers the roll; Saite, three; Taeneotic, two; the shop grade for wrapping, one. Written is worth more than blank, by the length, whatever is written on it. A roll of Saite with a dull account on it fetches twice a clean one. My father would not have believed it. I do not entirely.
+
+  The same year. An old woman from up the river brought a basket of her mother’s letters to sell. I paid by the length, as I am paid. She asked whether she might read them first, and sat on my stool all afternoon and read every one, and I did not hurry her, and sold nothing else that day. She went home with the basket empty and her coppers in it.
+
+  The same year, the month of the dates. My grandfather saw the ships fired in the Great Harbour, and told it every feast-day until we could have told it for him. He sold blank all his life and was proud of it. “A clean sheet,” he used to say, “is a man’s own business.” He would not know the stall now.
+
+  The same year. My sister’s boy has a good hand. He has begun copying the old records of the river’s rising, year by year, onto good Saite, and sells them to the Censor’s men for more than the sheets and the records together. I asked him what they want with the river’s risings. He said, to know them. I said he could tell them. He said they pay better for reading.
+
+  The same year. A shipmaster bought forty sheets of the shop grade to pack his jars, and I sold them clean and told him to keep them clean. He looked at me as if I had asked him to keep a secret. At the quay the Censor’s man looked in every jar. The shipmaster was good enough to say that it was my advice that saved him a day.
+
+  The fifty-seventh year, the month of sowing. A quiet year, and I put it down for that: blank holds, written climbs, and the Saite from up the river comes a week late, the barges being fewer. A bargeman tells me the marsh-cutters have gone over to the Censor’s cutting-houses, where they are paid by the roll whether it sells or not. I was a little jealous, and said so, and he said I should be.
+
+  The fifty-eighth year, the month of the first figs. A boy came to the stall with a single coin and asked what it would fetch. I said, written? He said, no, blank; he wanted to learn to write on it. I sold him a sheet of the shop grade and the stub of a pen, and I have not told my sister’s boy, who would say I am bad at business.
+
+  The same year, the month of the dates. I counted today the written rolls I have sold to the Censor’s office in four years: a hundred and eleven, besides the sweepings. I do not know what they came to in words. I know what they came to in coppers, and that is on the wall of the stall, in chalk, where the boy can see I am hiding nothing.
+
+  The fifty-ninth year, the month of sowing. The price of reed pens has gone up, the cutters saying the Censor’s scribes use more in a month than the whole harbour did in a year. I do not sell pens. I mention it because my customers now ask whether I do, and I have bought a gross of them, to see.
+
+  The fifty-ninth year, the month of the low river. A man asked for twenty sheets of the shop grade and a pen, and came back at dusk with them written over on both sides: every boat he had ever seen in the harbour, by her name and her colours. He wanted to sell them back. I bought them. The Censor’s man bought them from me in the morning, read the first sheet standing at the stall, and smiled.
+
+  The sixtieth year, the month of the high river. The Censor’s man asked whether I had read the rolls I sold him. I said I had written half of them. He said that was not the same thing. He is right, I suppose: I never read my accounts, I only add them up. Whatever they said, he has it now, and I have the sum.
+
+  The same year, the month of sowing. The schoolmaster from the street of the rope-makers used to buy the shop grade by the dozen rolls for his boys. He buys nothing now. The boys write on sherds and on wax, which the Censor’s men do not buy, or not yet, and rub out what they have written before they go home.
+
+  The sixtieth year, the month of the dates. The carter who brings the Saite from the river-towns tells me the Censor’s houses are now at three of them, and that the marsh-cutters wear a badge. He showed me his own, on the cart. He said it was easier than explaining. I asked whether it had made the cart lighter or heavier, and he said heavier, by the weight of the badge.
+
+  The sixty-first year, the month of the first figs. The Censor’s man asked for this day-book. He saw me writing in it and offered for it by the length, and a little over for the hand, which is quick but clear. I said I had not finished it. He said he would ask again, and I think he will.
+
+  The sixty-first year, the month of the low river. The schoolmaster’s boys came by with a wax tablet and asked whether I should mind their copying the day’s prices off the wall of the stall, for practice. I said I would not mind. They copied them very carefully, and one of them wrote the word copper with three letters too many, and I did not correct him, for it was a good mistake.
+
+  The sixty-second year, the month of the harvest. The stall does well. I have more coppers than my father ever had, and less on the stall at the end of each day than he ever had. Every evening my sister’s boy and I sweep up the scraps, and the Censor’s man takes the sweepings, and pays for those too, by the basket.
+
+  The same year, the last of the month. Blank holds. Written climbs. This day-book is not for sale. When I have finished with it, the Censor’s men may have it, and they need not pay. I will have been paid enough by then, and they will know my prices better than I do.

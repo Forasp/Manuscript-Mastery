@@ -1,0 +1,71 @@
+schema: 2
+id: the-diary-of-netherbigging-2
+kind: book
+status: draft
+review: [orcadian-reader]
+title: "The Diary of the Farm of Netherbigging, Orphir, 1921–1922, Part II: 1922"
+spine: "FARM DIARY"
+author: "William Moar, of Netherbigging"
+date: { year: 1922, display: "Orphir, 1922" }
+
+stratum: 0
+class: 9
+division: 45
+mark: MOA
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [20, 13, 1.4]
+  mass_kg: 0.3
+  binding: "a house fair copy: plain sea-grey cloth over boards, the open-hand watermark in every leaf; the second of two books, set page for page as the original was, a farm diary of the printed kind sold by seedsmen, a week to an opening, with the seedsman’s advertisements at the foot of each page and the farmer’s entries crammed above; FARM DIARY stamped in small plain capitals on the spine, the year larger at its foot, and the volume numeral (II.1 to II.20) on a small plate at the head of the spine"
+  cover: "A squat board in sea-grey cloth, new, with square sharp corners, broad for its height as a printed farm diary is, the twin of the book before it. Stamped in small plain capitals: THE DIARY OF THE FARM OF NETHERBIGGING. Below, smaller: WILLIAM MOAR. On the spine, FARM DIARY, and at its foot, larger than the rest, the year: 1922."
+  condition: pristine
+  colour: "sea grey"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+set: { id: the-diary-of-netherbigging, index: 2, of: 2 }
+room: flett-shelves
+tells: [imprint-checks]
+
+text: |
+  *The Orkney Farmer’s Diary for 1922, a week to an opening, with Seasonable Hints. With the compliments of J. & W. Corsie, Seedsmen and Grain Merchants, Kirkwall. Kept at Netherbigging, Orphir, by Wm. Moar.* Beasts at the New Year: five cows, three stirks, the bull calf grown, the pair, the pigs, and the hens.
+
+  January. Mon. Wind E, snow. Beasts in. Tues. Snow lying. Fed the beasts and read the paper twice. Wed. Wind S, thaw, the road like porridge. Fri. Threshing, Jock at the sheaves, myself at the mill. Sat. Wind SW, rain. Mended the cart. *Corsie’s Bone Manure for Neeps.*
+
+  February. Mon. Wind W, fresh. Jock at the plough on the low park. His furrows not straight. Mine were not either at his age, though I do not tell him so. Wed. Ware ashore after the gale. Thurs. Carting ware. Sat. Wind N, hard frost. Ground like iron. Sat by the fire.
+
+  Late February. Mon. Wind S, mild. Carted dung to the neep land, Jock and I, the pair going well in the mud. Wed. Wind SW, rain. Mended the harness again, the same trace. Fri. Wind NW, hail. Bella set the first clutch of eggs under a hen, who has no views on it. Sat. Wind W, fresh. Cleaned the byre, and the byre did not thank us.
+
+  March. Mon. Wind SE, cold. Ploughing the Quoy field. Wed. Harrowing. Thurs. Calm. A haar on the Flow all day, and the Hoy hills coming and going in it like folk at a door. Fri. Sowed oats. Sat. Wind W, fresh. Oats in.
+
+  April. Mon. Wind W. Lambs, three pair and a single. Tues. Bella’s hens laying well. Sat. To Kirkwall, and bought a young horse at the mart, a bay gelding four year old, to go in the pair. The mare to do the light work now, and the cart to church. *Seasonable Hint: Buy your horse in April and your hay in May.*
+
+  May. Mon. Wind NE, cold. To the hill with the peat spade. Cut peats all week, the new horse carting, and good at it. Thurs. Wind N, sleet. The worst May since she was a girl, Bella says. Sat. Bere sown on the low park, late.
+
+  Late May. Mon. Wind W, soft. Raising the peats, Jock at one end of the row and the girl at the other. Wed. Wind SW, showers. Turned the hay ground, the soil sodden. Fri. Calm, a haar. The new horse is a good horse, only he does not like the burn, and the burn has no opinion of him. Sat. Wind S, warm. Peats drying well.
+
+  June. Mon. Wind SW, soft. Neeps sown. Tues. Raising peats. Wed. Clipping the sheep, Jock and the girl. Fri. Wool to Kirkwall, a poor price. Sat. Calm. Sat on the dyke after supper and watched a yole come over from Houton very slowly, nobody in any hurry.
+
+  July. Mon. Wind W, light. Cutting hay. Tues. A letter from the yard at Leith, work again for Jock. He wrote back the same night that he was suited where he was. Thurs. Hay in coles. Sat. Wind N, dry. *Corsie’s Twine for the Binder.*
+
+  Late July. Mon. Wind SW, showers. Hay in the stack at last, a good crop and a late one. Wed. Calm. A day with the hay-fork in my hand and not a thing I wanted to say. Fri. Wind N, dry. Jock to Kirkwall on the bicycle, and back with the wrong twine. Sat. Wind W. Bella says the twine will do. It will not.
+
+  August. Mon. Wind W. Carting peats home. Wed. 9th. To Stromness for the show, the first day off since the New Year. The bannocks judged by a man from Kirkwall who has no notion. Bella had not entered, and said so all the way home. Sat. Hay stacked.
+
+  September. Mon. Wind SE, fresh. Cutting oats with the reaper, Jock driving, the new horse in the pair. Wed. Bere cut. Thurs. Wind SW, gale. Stooks down. Fri. Stooks up. Sat. Wind W, light. Harvest home but the stacking.
+
+  Late September. Mon. Wind W, fresh. Bere stacked. Tues. Wind S, rain. Mended the barn roof in the wet, Jock holding the ladder and the opinion that it could wait. Thurs. Calm and mild. Tatties looking well, the shaws not yet blackened. Sat. Wind SW. Corsie’s traveller called, sold us nothing, and was given tea.
+
+  October. Mon. Wind W. Carting the sheaves home. Tues. Stacks built, five. Wed. Tatties lifted. Fri. Mart at Kirkwall, the stirks. Prices a shade better, and the auctioneer said so as if it was his doing. Sat. Bella baked.
+
+  November and December. Mon. Wind N, sleet. Beasts in. Threshing with the mill. Wed. Calm and frost. The bay like a plate again, and the one boat on it, out from Houton. Sat. Year end. Five stacks, five cows, and Jock. *Corsie’s Diary for 1923 will be sent with the account.*
+
+  *Memoranda. Cash Received, 1922 (the page at the back).* Stirks at the October mart, twenty-one pounds, a shade better than last year. Wool at Kirkwall, four pounds. Eggs through the year, fourteen pounds. A calf from the Firth cow, sold young, three pounds ten. Pigs, tatties and a little oats, nine pounds. The farmer has added the column twice, and the second time it came out the same, which he notes as unusual.
+
+  *Cash Paid, 1922.* Rent at the two terms, twenty-six pounds. The bay gelding, bought at the April mart, thirty pounds, which is the whole of the year’s trouble and most of its satisfaction. Corsie’s account for bone manure and twine, nine pounds and a few shillings. The smith, three pounds. The girl’s wage and Jock’s are entered in another book, which Bella keeps and I am not shown.
+
+  *Stock at the Year’s End.* Five cows, three stirks, and the young bull calf, grown. The pair, with the new horse in it, and the mare at the light work and the cart to church. Pigs, two. Hens, a good many, and one that lays in the cart-shed and tells nobody. Five stacks in the yard, built square and thatched with straw ropes, and a bere stack beside them like a younger brother.
+
+  *Letters Written and Received.* From the yard at Leith, one, with the offer, answered the same night. From Corsie, a good many, all about money, answered at the back end. From my sister in Winnipeg, three, with a photograph of snow, and her wish that we would come out. Written: to Winnipeg, one, saying that we have snow enough, and to the Mart Secretary, one, about a pen for the October stirks, which I did not send.

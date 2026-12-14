@@ -1,0 +1,92 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_Fireplace_Hearth",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        1.05,
+        0.025,
+        0.475
+      ],
+      "pos": [
+        0.0,
+        0.025,
+        -0.475
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Fireplace_L",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.225,
+        0.725,
+        0.25
+      ],
+      "pos": [
+        0.725,
+        0.725,
+        -0.25
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Fireplace_R",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.225,
+        0.725,
+        0.25
+      ],
+      "pos": [
+        -0.725,
+        0.725,
+        -0.25
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Fireplace_Top",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        1.03,
+        0.315,
+        0.3
+      ],
+      "pos": [
+        0.0,
+        1.215,
+        -0.3
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

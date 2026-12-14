@@ -1,0 +1,87 @@
+schema: 2
+id: receipts-for-the-dear-months
+kind: book
+status: draft
+title: "Receipts for the Dear Months"
+title_original: "Recettes pour les mois chers"
+spine: "RECETTES"
+author: "Sophie Jaccard"
+date: { year: 1816, display: "Geneva, the Pâquis, 1816 (a late copy)" }
+
+stratum: 4
+class: 3
+division: 70
+mark: JAC
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [20, 15, 1.6]
+  mass_kg: 0.18
+  binding: "a cook’s receipt-book of twenty quires in a buff paper cover gone translucent in places with grease, the receipts headed in a larger hand, a few with a thumbprint of flour; RECETTES written on the cover; each volume a quire, numbered at its head"
+  cover: "A soft receipt-book in a buff paper cover, gone translucent in patches where greasy fingers have held it, RECETTES written large across the front in brown ink. A floury thumbprint sits on the lower corner, and another inside. The quires are sewn with kitchen string. A rime of frost-white bloom lies thick along the edges and does not smudge."
+  condition: worn
+  colour: "buff"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: recursive
+    trigger: carry
+    ends: counter:fasten
+    note: "Put it down and it is back where you lifted it, by the bread crock. Fasten it, and it stays put."
+yield: { read: 3, shelve: 1 }
+room: loop-stack
+found_in: hearth-hall
+tells: [recursive]
+
+text: |
+  *Receipts for the dear months, written out again in January by Sophie Jaccard, cook, at the Pâquis, for her daughters, who know them all, and for herself, because a receipt on paper is one less thing to carry about in the head all day.*
+
+  **Bread of potato and bran.** Boil the potatoes in their skins the night before, peel them warm, and mash them with a little of their water. Work in the bran and what flour there is, a third of flour at the most, and less by August. Leave it by the stove under a cloth. It rises slowly, and so do we.
+
+  Bake it longer than you think, or it is wet in the middle and the children pick it out and leave the crust, which is the wrong way about. It keeps three days. It does not keep four, whatever your husband says.
+
+  **Potato cakes for the market morning.** They come out flat, the size of a palm, grey on the outside and brown where the pan touched, and they smell better than they taste. The girls carry a basket to the Molard on Saturdays and sell them warm at a sou apiece, and by nine there are none. They do not keep, and nobody asks them to. What comes home is the money, counted on the table, and one cake each of what was left over, which is never more than one.
+
+  ---
+
+  **Nettle soup.** In April, when the nettles come up along the Pâquis wall, take the tops only, with your hand wrapped in a cloth, and a great many of them, for they cook down to nothing, like everything this year. An onion if there is one. There is generally one; I know where.
+
+  **Sorrel.** Sorrel goes in anything that wants sharpening, and in May everything does. Cook it down in a spoon of fat and stir it into the potatoes. The children make faces. Let them make faces; it is good for them, and it costs nothing.
+
+  **Dandelion and cress.** In March the first leaves come up in the Pâquis gardens, bitter and green, and the neighbour who owns the bed lets us pick as long as we do not pick it bare. We eat it cold, with a few drops of vinegar when the cruet has any, and a boiled egg between four when the hens are laying. It costs the stooping and nothing more. The children say it tastes of the garden wall, which is true, and they eat it.
+
+  ---
+
+  **Bones boiled twice.** Whatever bones the butcher will let you have, boil them for broth on the Monday. On the Thursday boil them again with barley and a carrot, and the broth is thinner but it is broth. Then give them to the dog next door, who has waited all week and deserves them.
+
+  **Jelly of Iceland moss, for a cough.** The apothecary in the rue du Rhône sells it in papers. Steep it a night in cold water to take out the bitterness, pour that away, then boil it slowly in fresh water till it thickens. Sweeten it with honey if you have honey. It sets grey and wobbles, and the children call it the toad.
+
+  **Turnip soup.** It is the thinnest soup in the house and the cheapest, a pot of it for about three sous when the turnips come on the carts from Plainpalais. It is pale and faintly sweet and tastes of the hour before supper. We eat it in the grey months, in the bowls with the chipped rims, with a heel of the bran loaf to push round the bottom. No one has ever asked for it twice, and no one has left the table hungrier than they came.
+
+  **Cheese-rind broth.** The cheesemonger in the Bourg-de-Four lets his rinds go for a sou the handful, hard and yellow as old candles, and the broth they give is savoury and a little sour and clings to the spoon. We have it on the fasting days, with barley swimming in it, and the children fish for the rinds and chew them like leather. A pot feeds the house for two days, and the smell stays three. The neighbours have remarked on it, kindly.
+
+  ---
+
+  **Barley coffee.** Roast the barley in a dry pan, shaking it, till it is as brown as a chestnut and smells of bread. Grind it, and make it as coffee. It is not coffee. Do not tell anyone it is coffee; tell them it is hot, which is true, and which in July is what they want.
+
+  **One hen for a week.** Monday, boil her whole, and the broth is the soup. Tuesday, the white meat with potatoes. Wednesday, the dark, with sorrel. Thursday, the bones again for barley. Friday, what is left in a pie with a potato crust. Saturday, nobody mentions the hen. Sunday, there was a hen.
+
+  **Rye porridge.** In the winter, when the bran is dear and the potatoes sprout, we have a grey porridge of rye with a little milk if the goat is giving, eaten from the pot standing up. A measure of rye runs to about fourteen sous at the mill, two more than in the autumn, and it fills the house for a week. It sticks to the ribs and to the pan. My eldest says it tastes of horses. I say that only a person who has eaten horses could know it, and she laughs, which is the point.
+
+  ---
+
+  **For a birthday in the dear months.** My youngest has her birthday in August, when there is nothing. From January, put a spoon of honey by each month and say nothing. In August there is a little pot of it, and a white loaf from the good flour you hid at the back of the crock, and that is a cake. She asks for it by name.
+
+  **Dried apples and pears.** A peddler from the foot of the Salève sells them on strings, hard rings the colour of old leather, at eight sous the string in September and ten by Candlemas. We hang them by the stove and take down one ring a night for each child, to chew as long as it will last. They taste of summers that were not this one. The little ones count the rings left on the string, and I let them.
+
+  **Chestnuts.** The peddlers come down by the Carouge road in November with their sacks and stand at the corner of the rue du Rhône, and a hot handful costs a sou. We buy one for each child and carry them home in our pockets, where they warm the hands for a quarter of an hour. They taste of smoke, and sweetness, and of being given something. On the way to church the girls peel them under their shawls, and the pastor, I am told, has stopped pretending not to smell it.
+
+  **For the washing day on the Rhône.** The women are at the quay from first light, and the basket for the day is cold potatoes, a heel of bread and a bunch of whatever herb is up, eaten at the water’s edge with wet hands. It costs about two sous for the lot, and less if the herb is from our own bed. The linen goes out grey and comes in whiter than it has any right to. My daughters say it is the only meal of the week eaten sitting on the ground, and that this is the best of it.
+
+  **A week’s table for six, in September.** Bread and potatoes, turnip soup, beans twice, the hen’s bones again, a little barley coffee in the afternoon: it comes to something near forty sous in all, and the bread alone is the half. I write it in the back of the book so that I may know in December what it cost, and say so when the baker says otherwise. The girls have never asked to see the page. They look at the table and know.
+
+  *Added in a later year.* **For the morning of the first.** The larder is as it stood that first New Year: the ham with one end cut, the crock of good flour, the jar of plums from the Salève. Do not be wasteful because it is full. Do not be mean with it either. Make the plum tart they had that morning. They expect it, and so do I.
+
+  **For the day the bread goes up in June.** Have the flour in by April, and say nothing at the baker’s. On the day, make the soup they like best, the white bean, and put the good bread on the table, and do not speak of the price. They know the price. What they want is to see that you are not afraid of it.

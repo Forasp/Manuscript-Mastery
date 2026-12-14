@@ -1,0 +1,48 @@
+schema: 2
+id: selvar-coast-2
+kind: book
+status: draft
+review: [orcadian-reader]
+title: "Admiralty Survey of the Selvar Coast, Orkney: Sheet 2, Furrowick Bay and the Skerries of Vousay"
+spine: "FURROWICK"
+author: "Hydrographic Department of the Admiralty"
+date: { year: 1898, display: "Orkney, 1898" }
+
+stratum: 0
+class: 9
+division: 80
+mark: ADM
+form: s
+
+language: english
+physical:
+  dimensions_cm: [78, 8, 8]
+  mass_kg: 0.25
+  binding: "none: a single fair-drawn survey sheet in ink and watercolour on heavy hand-made drawing paper, backed with linen, rolled and tied with red tape"
+  cover: "A tight roll of buff, linen-backed paper tied with faded red tape. On the outside, in small upright copperplate ink: SELVAR — FURROWICK. A brown ring from the base of a mug sits on the outer turn, and the lower end is grey with old lamp-soot."
+  condition: worn
+  colour: "buff"
+
+length: fragment
+drop_cap: false
+yield: { read: 1, shelve: 1 }
+puzzles: [map-gallery.one-coast]
+set: { id: selvar-coast, index: 2, of: 5 }
+room: map-gallery
+whole: true
+tells: [imprint-checks]
+
+text: |
+  # ORKNEY — THE SELVAR COAST. SHEET 2
+
+  Furrowick Bay and the Skerries of Vousay. Continued westward on Sheet 1, eastward on Sheet 3.
+
+  *Furrowick Bay.* Good holding in sand, 5 to 7 fathoms, open to the north and north-east. A noust and slip at the head of the bay, and a burn of fresh water beside them.
+
+  *The Skerries of Vousay.* A chain of low rocks a mile offshore, covered at half flood. A white beacon, 30 feet, on the Muckle Skerry. Pass outside it, or not at all.
+
+  *Remarks.* Kelp is burned on the north shore in summer, and the smoke is a fair mark in thick weather.
+marginalia:
+  - hand: green
+    after_paragraph: 2
+    text: "Rolled charts go on the rail, as the primer has it. Lay one on a shelf and it unrolls in the night and takes the shelf with it."

@@ -1,0 +1,72 @@
+schema: 2
+id: the-art-of-distilling-simples
+kind: book
+status: draft
+title: "The Art of Distilling Simples"
+spine: "THE ART OF DISTILLING SIMPLES · HOLT"
+author: "Margery Holt, Apothecary"
+date: { year: 1653, display: "London, 1653" }
+
+stratum: 0
+class: 6
+division: 30
+mark: HOL
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [18, 12, 2.5]
+  mass_kg: 0.35
+  binding: "limp vellum with two green linen ties, one torn short; sewn on three alum-tawed thongs; laid paper, printed in a plain black-letter-and-roman mix, with three woodcuts of stills; a scatter of brown scorch-spots along the lower edge of the text block"
+  cover: "Limp vellum gone the colour of weak broth, warped into a slow wave by years of steam, so the book never quite lies flat. On the front, an ink drawing of a copper alembic in brown, its long beak curving down into a round receiving flask, drawn by hand over the printed title. Two faded green linen ties, one torn short. Along the lower edge, a row of small brown scorch-spots, as if the book was held too near a fire and snatched back."
+  condition: worn
+  colour: "pale broth-yellow"
+
+length: excerpt
+effects:
+  - kind: boon
+    id: grants
+    trigger: read_complete
+    params: { ability: recipe-lens-spirit }
+    note: "Margery Holt’s spirit for glass: two pressed flowers, a measure of salt, and the slowest fire you have."
+yield: { read: 3, shelve: 1 }
+materials:
+  - { id: pressed-flower, count: 1 }
+teaches: [recipe:lens-spirit, recipe:tincture]
+teaches_at: { "recipe:lens-spirit": 6, "recipe:tincture": 7 }
+puzzles: [still-room.lens-spirit]
+room: still-room
+tells: [imprint-checks]
+
+text: |
+  # The Art of Distilling Simples
+
+  *Or, the Still-Room made plain, for Housewives and young Apothecaries. By Margery Holt, Apothecary, at the sign of the Limbeck in Bucklersbury. London: printed for the Authoress, 1653.*
+
+  **To the Reader.** There is a week in June when all Bucklersbury smells like a garden, because every shop in the street has its still going at once, and the carters slow their horses to breathe it. I have kept a shop in this street fourteen years, the last four of them alone, since my husband died, and the Society has let me keep it, though not without remarks. This book is what I know of the still. It is not much, and it is all true.
+
+  **Of the Still.** A limbeck is three things: a pot to hold the matter, a head to catch the vapour, and a long beak to carry it down into the receiver. The whole art lies in the fire. A quick fire gives you a burnt water that tastes of the pan. A slow fire gives you the virtue of the thing, drop by drop, and makes you wait for it, which is the price. Set the pot in a bath of water if you can, and heat the water and not the pot. The learned call this the *balneum Mariae*. Housewives call it sense.
+
+  ---
+
+  **Of Pressed Flowers.** Flowers for the still are best dried flat in a book. I keep an old herbal for the purpose and lay a flower in it whenever one comes my way, so that between its leaves the whole summer lies pressed, and in January I can open it and choose. A flower pressed whole keeps its virtue longer than one hung up in a bunch, as a letter kept flat keeps better than one carried in a pocket.
+
+  **A Spirit for Glass.** Take two pressed flowers, of any kind, so long as they were pressed whole and in their season, and one measure of bay salt. Lay them in the pot, the flowers under and the salt over, and lute the head on close. Then heat them slowly, with the slowest fire you have, and wait. A clear spirit will come over at the beak, a drop at a time. It has no smell at all, which is how you know you have it right.
+
+  Wet a linen rag with it and wipe any glass. It makes glass honest. A spectacle so cleaned shows the page as the page is; a vial shows you plainly what is in it; and a looking-glass, my customers tell me, grows less kind and more just. The spectacle-makers of the City buy it of me by the pint, and will not say what for. One flower with a measure of ink, drawn over the same slow way, gives a brown tincture the binders use to stay a tear.
+
+  ---
+
+  **Of a Cracked Head.** Never distil in a cracked limbeck. It will not hold the vapour, and the spirit goes out into the room instead of down into the receiver, and you get a headache and nothing in the glass. Mend it, or have it mended, before you waste good flowers on it. Flowers are cheap in June and dear in January, and they are never cheap if you pressed them yourself.
+
+  **A Last Word.** My husband used to say the still teaches patience to those who have none. I learned it at his elbow, and I keep the fire low now for the both of us.
+marginalia:
+  - hand: green
+    after_paragraph: 6
+    text: "Kindle under it, then leave it be. Lift the head to look and you lose the first drops."
+  - hand: flett
+    after_paragraph: 6
+    text: "Sat by it with the flame low until the first drop came over. It was like the long watch with nothing to log, so I logged it for you: eleven minutes to the first drop. Wind none."
+  - hand: green
+    after_paragraph: 8
+    text: "One of the three is always the cracked one. Mend it before the flowers go in."

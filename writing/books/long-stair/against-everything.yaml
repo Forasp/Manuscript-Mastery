@@ -1,0 +1,69 @@
+schema: 2
+id: against-everything
+kind: book
+status: draft
+title: "Against Everything: a Contrarian’s Logic"
+title_original: "Contra omnia, sive logica contradicentis"
+spine: "CONTRA OMNIA · VOIGT"
+author: "Anselm Voigt"
+date: { year: 1771, display: "Göttingen, 1771" }
+
+stratum: 2
+divergence: { year: 1755, point: "The Lisbon earthquake is predicted and the city emptied before it falls, and optimism wins the century’s argument." }
+class: 1
+division: 30
+mark: VOI
+form: ""
+
+language: latin
+physical:
+  dimensions_cm: [19, 12, 1.2]
+  mass_kg: 0.2
+  binding: "stitched in plain blue-grey paper wrappers, the edges left uncut; a printed paper label on the front"
+  cover: "Thin blue-grey paper wrappers, creased and soft, the uncut edges of the leaves ragged. A small printed paper label in the centre of the front, in roman capitals: CONTRA OMNIA. Across the label someone has written NON in brown ink, large and slanting, and under it someone else has written NON again, smaller. The whole pamphlet sits slightly askew, as if it would rather not lie flat."
+  condition: worn
+  colour: "blue-grey"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: repels
+    trigger: carry
+    params: { radius_m: 1.5 }
+    ends: shelve
+    note: "It disagrees with every book you carry near it, and shoves them away. Shelved, it has nothing left to argue with."
+yield: { read: 1, shelve: 1 }
+room: long-stair
+tells: [imprint-wrong]
+
+text: |
+  § 1. It is said in every university from here to Lisbon that this is the best of all possible worlds. I deny it.
+
+  § 2. It is said that I am wrong to deny it, since Lisbon was saved, as everyone knows: the ships came in on the eve of All Saints to take the people off, and next morning the new quay went down into the Tagus with nobody standing on it. I deny that this proves anything, except that the sea keeps its appointments.
+
+  § 3. It is said that a man who denies everything must deny his own denial. I deny that also.
+
+  § 4. It is said that this book is therefore worthless. I do not deny it. I deny only that you have understood why.
+
+  § 5. Let the reader who agrees with the foregoing put the book down. Let the reader who disagrees put it further away.
+
+  § 6. It is said that nothing is without its sufficient reason, and that the reason of this pamphlet is the Dean’s displeasure. I deny the reason. I do not deny the displeasure, which I hold in writing, and which I would gladly refuse if refusing it lay within my power.
+
+  § 7. It is said that all men are mortal, that Socrates is a man, and that Socrates is therefore mortal. I deny the first, the second and the therefore, in that order. I add that a man who has been dead so long, and is still so useful in the examples, can hardly be called mortal at all.
+
+  § 8. It is said that this pamphlet has five sections. I deny the number. The reader who has come this far has already counted me wrong, and has had to read on to find it out, which I take as an admission.
+
+  § 9. It is said that the author of this pamphlet is Anselm Voigt, of Göttingen. I deny the Voigt, a name being only what is called across a room. I deny the Göttingen, whose lecture-rooms have never once agreed with me. I admit the Anselm as one admits a debt, under protest.
+
+  § 10. It is said that the reader may at least agree that two and two are four. I do not agree. I have watched two heaps of apples and two heaps of apples set down on a stall in the Weender Strasse, and they made five on the day the lame apple-woman put the bruised ones in the middle. I do not say the sum is wrong. I say only that the apples did not know it.
+
+  § 11. It is said that a refusal is a kind of assent, since the man who says no has first been asked. I deny that I was asked. I deny that anyone is asked in this town who has not already the answer folded in his sleeve. My students come to the lecture-room to hear what I shall deny next, and are most put out when I deny the weather, as I do on every day it rains in the Leine valley.
+
+  § 12. It is said that a book which has refused everything should end by refusing to end. I deny this also, and end here, on the ground that the paper is gone. Let the printer have the last word, since he will have it anyway, and let him print it NON.
+marginalia:
+  - hand: green
+    after_paragraph: 5
+    text: "Carry it on its own. Everything else ends up on the floor."
+  - hand: flett
+    after_paragraph: 5
+    text: "It pushed my tea off the landing. I deny that this was an accident."

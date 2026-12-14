@@ -1,0 +1,80 @@
+schema: 2
+id: the-day-book-of-walter-brackley-2
+kind: book
+status: draft
+title: "The Day-Book of Walter Brackley, Clerk of the Thoughts at Cambridge, Part II: the 357th Year"
+spine: "BRACKLEY"
+author: "Walter Brackley, clerk of the thoughts"
+date: { year: 1442, display: "Cambridge, in the Survey’s 357th year" }
+
+stratum: 4
+class: 9
+division: 45
+mark: BRA
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [23, 16, 5]
+  mass_kg: 5.0
+  binding: "the second of five lead-cased day-books, a little thicker than the first; oak boards sheathed in sheet lead hammered over the edges, a paper label pasted on the lead with ‘the 357th year’ in Brackley’s own neat hand; this year’s four volumes are four small lead-cased books, stamped BRACKLEY in small square capitals with the set numeral (2.1 to 2.22) punched beside it"
+  cover: "A small lead-cased day-book, dull grey, one corner bent where it was rolled down a stair. A paper label is pasted to the lead, and on it, in a neat upright hand: the 357th year. Stamped small in square capitals: BRACKLEY, with a punched numeral beside it. The dust lies level on the label and the lead alike."
+  condition: sound
+  colour: "lead grey, white paper"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: immovable
+    trigger: carry
+    ends: counter:levitate
+    note: "A year of a man’s days, and every thought he had in them, entered by the desk beside him."
+yield: { read: 3, shelve: 1 }
+set: { id: the-day-book-of-walter-brackley, index: 2, of: 5 }
+room: lead-stack
+tells: [immovable]
+
+text: |
+  *The first week of the 357th year.* Frost on the inside of my window. The schools open again and the scholars come back up the roads with their thoughts, which the clerks of the shires hand over to us at the town’s end as a carrier hands over parcels. Simon entered me saying so, and that I was pleased with it.
+
+  *Plough Monday.* The lads from Chesterton came through the town dragging a plough, with their faces blacked, and begged pennies at every door, and sang. The town’s clerks entered the lads, and the plough, and each penny. I entered the lads’ thoughts, which were of the ale the pennies would buy, and in one case of a girl at a window, which I entered as gently as the ale. Simon entered me being gentle, and said it was a fault in a clerk, and that he would not mention it.
+
+  *St Hilary. The week after.* To a hall by the Market, to enter the scholars at dinner. For once their thoughts were of dinner while they ate it, and so agreed with themselves. A thin pottage and a herring. The principal thought of his accounts throughout. The town’s clerk who has the hall sat by the buttery door.
+
+  *Candlemas.* The principal’s upper chamber has begun to complain. The boards there talk at night, and a crack has run across the plaster of the room below. The town’s clerks came with planks and ropes and rolled his volumes down the stair, one each morning, to lie on the ground floor with the hall’s others. The stair was entered at every step.
+
+  *Shrove Tuesday.* Pancakes at the schools, and the scholars thinking of nothing else from the first bell, a whole lecture of pancake, which I entered, and which fills a leaf and a half. Thomas’s wife made a great pile for the house and sent up a plate with a cloth over it, and the cloth was entered, and the plate, and the pancakes, which were thin and good. Simon ate his at his desk and entered me eating mine.
+
+  *Lent.* Every house on our side of the Great Bridge has its volumes downstairs now. Thomas has the street’s in his shop, a row of them along the back wall, and cuts his leather on the nearest, which is level and does not shift. He says it is the best bench he ever had and the only one that was entered before he sat on it.
+
+  *Palm Sunday.* Willow boughs in the street for palms, there being none to be had nearer than Spain, and the whole town going to church with sprigs. The scholars carried theirs like pens. Their thoughts were of the long service, and the next meal, and in one case of a hawk. I entered the hawk, since I had never entered a hawk, and Simon entered that.
+
+  *Easter week.* No lectures. The scholars played at football in the street by the Market, a great many on each side and no rule I could find. Their thoughts were all one thought, the ball, for the better part of an hour. I never entered anything so plain or so happy. Simon entered me laughing, and then Thomas, who had come to watch.
+
+  *St George. The days after.* The river is slower again. The miller at Newnham says his stones grind a sack the less each week, and that the water stands at his race like a man at a door, not sure of his welcome. The boatmen pole harder. One of them says the river has gone uphill. The town’s clerk entered him saying it.
+
+  *Rogation week.* The parish went round its bounds with crosses and boughs, and the boys were bumped on the boundary stones, so that they should remember where they were. The town’s clerks entered each stone, and each bump, and each boy’s remembering, which was prompt. I walked behind with my desk and entered the boys’ thoughts, which were all of the cake at the end, and Simon, walking behind me, entered mine, which were also of the cake.
+
+  *Ascension Day.* A holiday from the schools. The scholars lay on the grass by the river and thought about clouds, and one of them about a cloud that looked like his tutor. I entered the cloud and the tutor. The tutor, passing, was entered walking by, and it was not found whether he looked like the cloud.
+
+  *Whitsun.* A letter from my mother. The ledger-house at Godmanchester is full, and the town’s volumes lie in the guildhall now, where the reeve says they make the floor sound like a drum when you walk on it. She asks whether I have a warm coat for the coming cold. I have not. Wrote back that I have, so as not to be scolded across fifteen miles.
+
+  *Midsummer Eve.* The fair on the common. Booths of pots and cloth and horse-gear, sellers of gingerbread and of eels, a man with a dancing dog that sat down whenever it pleased and was entered sitting. The town’s clerks went booth by booth. I was sent to enter the scholars at the fair, who were thinking of everything at once and all of it good.
+
+  *Midsummer Day.* At the fair again. A seller from Bruges had a tray of spectacles in horn and in bone, and let me try a pair. The cloth on the next booth came up out of the blur, every thread of it, and the man’s face behind the tray. I gave them back. They cost more than a month of my wage.
+
+  *St Swithin.* Rain, and the old saying that it will rain forty days, which the town repeats every year with great satisfaction. The scholars at the hall thought of the forty days, and then of forty days of pottage, and then of the saying again. I entered it all, and Simon entered me shivering, which I denied, and he entered the denial.
+
+  *The long vacation.* The scholars gone home; the town’s clerks lend us for the harvest. Entered the reapers in the fields by Barnwell. They think of the weather and of their backs, and at noon of their bread and cheese, which they thought about with great tenderness. The sheaves were entered, and the stubble, and a hare that went through it.
+
+  *Lammas.* Thomas’s wife baked a loaf of the new wheat and cut it at supper for the whole house, Thomas, and the lodger, and Simon, who was entered at the table with his desk beside his chair. The loaf was entered whole, and in its slices, and in its crumbs, which Thomas’s cat was entered taking. I was given the heel, which is the best of it, and said so, and was entered saying so.
+
+  *Holyrood.* The great fair at Stourbridge, a mile or so out along the river, where boats come up from the fens and from the sea and put ashore whole streets of booths: a Cheese Row, a Wool Row, a Cloth Row, a row of Londoners. The town’s clerks were three days entering the Cheese Row alone. I went with my desk, and Simon with his, and entered a Yorkshire clothier, who thought of the price of wool, and of my coat, which he thought a poor one.
+
+  *Michaelmas.* New scholars, some of them very young. One boy of fourteen thought of his mother the whole of his first week, at every lecture and every meal. I entered it as gently as a pen can, and did not say to Simon that it moved me. Simon entered that I was moved, and that I had not said.
+
+  *St Luke.* The cold comes early. A new scholar from the north asked me, hearing of my work, whether it hurts to enter so many people. I said no, and that it is rather like standing in a large room full of conversations, none of which are about you. Simon entered me saying it, and the large room, and a good many people in it, of whom I was one.
+
+  *Martinmas.* Wages. I paid Thomas for the quarter, and bought thread and a pair of hose, and put a penny by for my mother’s letter-carrier. The new ale was broached in the cordwainer’s kitchen and the whole house sat down to taste it. Simon entered his first taste and I mine, which differed, his being “thin” and mine “honest”, and Thomas laughed and said that we were both right and both owed him a penny.
+
+  *The year’s end.* Rain for a month. The river is high and slow at once, which the boatmen say is against nature. My second year’s volumes went down the plank to the street, and lie with the rest along Thomas’s wall. The fourth stair creaks, and the fifth now. Thomas says the house leans toward the river a little, like the town, so we are all in it together.

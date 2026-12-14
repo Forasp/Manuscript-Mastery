@@ -1,0 +1,98 @@
+{
+ "name": "SM_Bookcase_StillRoom_2",
+ "width": 1.52,
+ "height": 2.398,
+ "depth": 0.711,
+ "tris": 2484,
+ "opening": [
+  -0.439,
+  0.447
+ ],
+ "covers_oversize": false,
+ "rail_height": 2.05,
+ "rows": [
+  {
+   "row": 0,
+   "kind": "shelf",
+   "form": "q",
+   "clear": 0.32,
+   "depth": 0.4164,
+   "width": 0.8863,
+   "slot_pitch": 0.056,
+   "slots": 15,
+   "x0": -0.4393,
+   "z": 0.195,
+   "y": -0.4484
+  },
+  {
+   "row": 1,
+   "kind": "shelf",
+   "form": "q",
+   "clear": 0.32,
+   "depth": 0.4164,
+   "width": 0.8863,
+   "slot_pitch": 0.056,
+   "slots": 15,
+   "x0": -0.4393,
+   "z": 0.54,
+   "y": -0.4484
+  },
+  {
+   "row": 2,
+   "kind": "shelf",
+   "form": "o",
+   "clear": 0.2812,
+   "depth": 0.4164,
+   "width": 0.8863,
+   "slot_pitch": 0.046,
+   "slots": 19,
+   "x0": -0.4393,
+   "z": 0.885,
+   "y": -0.4484
+  },
+  {
+   "row": 3,
+   "kind": "shelf",
+   "form": "o",
+   "clear": 0.2812,
+   "depth": 0.4164,
+   "width": 0.8863,
+   "slot_pitch": 0.046,
+   "slots": 19,
+   "x0": -0.4393,
+   "z": 1.1912,
+   "y": -0.4484
+  },
+  {
+   "row": 4,
+   "kind": "shelf",
+   "form": "o",
+   "clear": 0.2812,
+   "depth": 0.4164,
+   "width": 0.8863,
+   "slot_pitch": 0.046,
+   "slots": 19,
+   "x0": -0.4393,
+   "z": 1.4975,
+   "y": -0.4484
+  },
+  {
+   "row": 5,
+   "kind": "shelf",
+   "form": "o",
+   "clear": 0.2812,
+   "depth": 0.4164,
+   "width": 0.8863,
+   "slot_pitch": 0.046,
+   "slots": 19,
+   "x0": -0.4393,
+   "z": 1.8037,
+   "y": -0.4484
+  }
+ ],
+ "slots_total": 106,
+ "slots_per_m": 69.7,
+ "carcass_depth": 0.428,
+ "back_finished": true,
+ "collider_depth": 0.708
+}

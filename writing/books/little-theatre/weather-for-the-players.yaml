@@ -1,0 +1,69 @@
+schema: 2
+id: weather-for-the-players
+kind: book
+status: draft
+title: "Weather for the Players: the Order-Book of the Open-Air Theatre in the Quantock Combe"
+spine: "WEATHER"
+author: "Kensa Kellow, stage manager of the Combe Players"
+date: { year: 2139, display: "Taunton, 2139" }
+
+stratum: 3
+divergence: { year: 2058, point: "Weather becomes something that can be ordered, and so something that can be bought and licensed." }
+class: 7
+division: 70
+mark: KEL
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [25, 18, 2]
+  mass_kg: 0.38
+  binding: "a stout order-book in a cover of grown card, waxy and rain-proof, the pale yellow of dry grass, with a small weather-strip set into the front that has stuck at a clear blue; WEATHER in dark brown on the spine, and the part number in arabic on a small plate at the head of the spine"
+  cover: "A thick, square-cornered order-book in grown card the pale yellow of a hayfield in August, with a faint waxy bloom that beads water and a grain like grass stems running through it. Set into the front is a narrow weather-strip the length of a finger, the kind that clouds or clears with the sky outside; this one has stuck at a hard clear blue. A ring-stain from a mug of tea on the back. WEATHER in dark brown on the spine, and a small plate at its head."
+  condition: sound
+  colour: "yellow"
+
+length: excerpt
+effects: []
+yield: { read: 2, shelve: 1 }
+room: little-theatre
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  *Order-book of the Combe Players for the summer season of 2139: weather ordered of the Somerset Weather Licensing Board, Taunton, night by night, with what came.* We play in a bowl of turf cut into the side of a Quantock combe, four hundred seats on the grass and the stage at the bottom where the stream ran. For the Board’s purposes we are a small holding of two hectares, most of them hill.
+
+  Ordered for Thursday: three clear hours from eight, and a light rain at a quarter to ten for the parting scene, two millimetres, on the stage only. The Board allows rain to the stage but cannot keep it off the back rows. The back rows have been told. They bring umbrellas, and cheer the rain.
+
+  Comedies get clear hours, three from eight, at the Board’s cheapest rate. A comedy rained on at the interval goes serious in the second half, the tea tent runs out of cups, and the notices say the company seemed tired. A tragedy can take any weather the Board sends. Nobody has ever complained that a tragedy was too wet.
+
+  The director wanted a real thunderstorm for the storm in the third act of the tragedy, over the combe, at eight on the Board’s scale. The Board refused it: the risk to neighbouring parishes, and nothing above five licensed for entertainment. We appealed, and were refused again with a longer letter. The storm is now a sheet of tin in the wings, and the Board does not license tin.
+
+  We asked the Board whether the wedding in the last act of the comedy earns the wedding exemption, since no licence is needed for sun at a wedding. The Board replied that a wedding performed is not a wedding, and the sun must be licensed at the usual rate, unless the two players mean it, in which case they should tell the Board and their families, in that order.
+
+  The farm below. Mr Toogood at the foot of the combe complains that our clear hours cross his boundary and his grass has had no rain on a Thursday since June. He may complain, is not entitled to a refund, and knows it. So we order him a night’s rain at three on the scale every Sunday, when we are dark, and he sends up milk for the tea tent.
+
+  The money. Weather is the largest line in the season’s budget after wages, and this year it is larger than the wages, which the company has noticed. The Board charges for a clear hour whether or not the evening would have been clear anyway, and will not say which evenings those were. Ambient weather is free and belongs to nobody. It is very hard to book.
+
+  The Board bills by the clear hour, and not by the minute, so a play that runs two hours and twenty minutes costs us three. The director has therefore cut twenty minutes from the comedy, a scene in the third act with a sheep, which nobody has missed but the sheep. We save an hour’s fee and lose a joke, and the director says it was the sheep’s best scene.
+
+  A man from the Board came on the second Tuesday with a gauge in a leather case, and sat in the third row to see that our rain was where we had ordered it and no wider. He measured the stage at two millimetres, as ordered, and the back rows at a trace, which he entered as *drift* and let us off. Then he stayed to the end, and applauded, and asked at the gate whether the play was always so short. It was the ordinary length of a comedy.
+
+  On the second Saturday the order went in with *twenty millimetres* on it where we had written *two*, a slip of a clerk at Taunton, Miss Roskilly, who rang us at six in the evening in great distress. The Board does not refund its own errors, but it will correct them before the weather is cut. She had the order amended by seven, and we were rained on to the amount of two and not a drop more. We sent her a cheese, which the Board does not allow its clerks to accept, and which she accepted.
+
+  Dew is ambient and free, and by nine the stage is wet with it whatever the Board has ordered. The players slip on it in the fourth scene. The stage-hands now sweep the boards with a long cloth before the evening, and the players walk the stage once in their soft shoes to find where it is worst. Nobody has yet asked whether dew should be licensed. We do not like to give the Board ideas.
+
+  Midges are not weather. The Board wrote to say so, in answer to a question we had put in good faith, and added that it does not license insects, whatever the poets may have said. We have therefore bought a great quantity of lavender, which the audience wear on their sleeves, and the tea tent has sold out of lavender bags twice.
+
+  The school party from Williton came on the Wednesday, forty of them with two teachers, and the Board allows rain to schools at the educational rate. They were given the parting scene’s two millimetres and a quarter-hour of cloud for the end. They were the only audience this year who sat through the rain without opening an umbrella, having never been rained on in a theatre and wishing to know what it was like. One boy said it was like being clapped by a great many very small hands.
+
+  A woman came to the gate on the first Saturday and asked for her money back, because the evening had been clear. She had hoped, she said, for a little rain. We explained that she was in a theatre and not in the weather, and that the rain was a matter of the parting scene, ordered for a quarter to ten. She stayed, and was rained on at a quarter to ten, and wrote to say it was the nicest piece of weather she had ever paid for.
+
+  The tin sheet in the wings now has a name, Thunder, and a place in the programme between the Duke and the Second Lord. It hangs from a hook on the left and is rung with a padded stick by the youngest of the company, who is eleven. The Board has not licensed it and has not objected. The audience applaud it by name, which is more than they do for the Second Lord.
+
+  The last Friday of August. A drought declared on the Wednesday, the rain orders filled by lot, and ours for the parting scene not drawn. We played anyway, under our clear hours. At nine a mist came up out of the combe below the stage, slow and white, and lay along the trees, and the light over the turf went the colour of a peach.
+
+  At a quarter to ten, at the parting, the mist came down as a fine West Country mizzle, on the stage and the back rows alike, unordered and unlicensed. Nobody put up an umbrella. In the book: *ordered, rain, not drawn; received, a mist at nine and a rain at the parting; cost, nothing.* The Board has asked how it was done. I wrote back that it was ambient. They have sent a form.
+variants:
+  - paragraph: 2
+    text: |
+      Ordered for Thursday: three clear hours from eight, and a light rain at a quarter to ten for the parting scene, three millimetres, on the stage only. The Board allows rain to the stage but cannot keep it off the back rows. The back rows have been told. They bring umbrellas, and cheer the rain.

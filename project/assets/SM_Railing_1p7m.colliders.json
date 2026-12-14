@@ -1,0 +1,29 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_Railing_1p7m",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.85,
+        0.55,
+        0.05
+      ],
+      "pos": [
+        0.0,
+        0.55,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

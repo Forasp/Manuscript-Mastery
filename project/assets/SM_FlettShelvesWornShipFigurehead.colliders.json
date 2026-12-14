@@ -1,0 +1,71 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_FlettShelvesWornShipFigurehead_0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.346584,
+        0.299572,
+        0.308851
+      ],
+      "pos": [
+        0.029348,
+        0.300196,
+        -0.37585
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_FlettShelvesWornShipFigurehead_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.446163,
+        0.298618,
+        0.342705
+      ],
+      "pos": [
+        0.014939,
+        0.900295,
+        -0.364549
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_FlettShelvesWornShipFigurehead_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.513064,
+        0.299275,
+        0.364258
+      ],
+      "pos": [
+        0.001513,
+        1.498783,
+        -0.364728
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

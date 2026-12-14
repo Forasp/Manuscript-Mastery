@@ -1,0 +1,55 @@
+schema: 2
+id: programme-of-the-opera-do-tejo
+kind: book
+status: draft
+title: "A Programme for the Second Season of the Opera do Tejo"
+title_original: "Programma da Segunda Estação da Opera do Tejo"
+spine: "OPERA DO TEJO · 1756"
+author: "The Management of the Royal Opera of the Tagus"
+date: { year: 1756, display: "Lisbon, 1756" }
+
+stratum: 2
+divergence: { year: 1755, point: "The Lisbon earthquake is predicted and the city emptied before it falls, and optimism wins the century’s argument." }
+class: 7
+division: 90
+mark: OPE
+form: ""
+
+language: portuguese
+physical:
+  dimensions_cm: [24, 17, 0.6]
+  mass_kg: 0.12
+  binding: "a few leaves stitched into wrappers of gilt-and-coloured Dutch flowered paper, the gilt rubbed; printed on good laid paper with a large engraved headpiece; a pink silk ribbon threaded through the fold for hanging in a box at the opera"
+  cover: "Bright flowered wrappers, gold and rose and green, worn soft and dull at the edges. Pasted on the front, an engraved oval: the long front of a theatre on a river quay, its windows all lit, with ships at anchor in the foreground and a cloud above it on which a river-god reclines with an urn. Below the oval, in engraved letters with many flourishes: OPERA DO TEJO · SEGUNDA ESTAÇÃO · 1756. A loop of faded pink ribbon hangs from the top of the spine."
+  condition: sound
+  colour: "flowered gold and rose"
+
+length: excerpt
+yield: { read: 1, shelve: 1 }
+room: little-theatre
+tells: [imprint-wrong]
+
+text: |
+  *By command of His Most Faithful Majesty. The Royal Opera of the Tagus, beside the Palace on the river: its Second Season, opening on the last day of March, 1756, the Queen’s birthday and the house’s first.*
+
+  **I.** *Alessandro nell’Indie*, by Signor Perez, with which this house opened last year: revived, at the general desire, with all its splendour and more.
+
+  **II.** *La Città Preservata*, a festa teatrale, new. The eve of All Saints; the ships in the river; the city emptied in good order; the Genius of the Tagus rising in a cloud. With the machine of the earthquake, by which the whole Terreiro do Paço will be seen to shake upon our stage, and nobody harmed.
+
+  **III.** Four thousand candles. The house stood the first of November without losing a pane, watched by the entire city from the decks, and the Management has had no complaints since.
+
+  **IV.** A *Ballet*, between the acts of each opera, by the Company of the house, in the French manner and the Portuguese. The dancers have been four months in the rehearsing. The Management is pleased to say that no one has been dropped.
+
+  **V.** The *Orchestra* of the Royal Opera, in its entire force: the strings, the horns, the oboes and the bassoons, with the harpsichord in the middle of the pit, and the whole under the direction of the Maestro. Never was a band of such numbers heard on the banks of this river. The Management has taken care that it may be heard from every tier, including the highest, and expects the highest to say so.
+
+  **VI.** *The House.* The doors open at five. The candles, lit by the lamp-boys from tapers an hour before the doors, burn throughout the evening with a radiance that has been praised by the Court. Ladies are asked to dress with a view to the heat, and gentlemen to leave their swords at the stair-foot with the porter, who will give each a numbered ticket.
+
+  **VII.** *Prices.* The first row of boxes, by the night or by the season, as shall be arranged at the Office of the Management beside the Palace gate. The pit, a tostão. The upper tiers and the gallery, at prices that the Management is proud to call modest, being posted at the doors each evening. Perspective-glasses may be had at the head of the fourth-tier stair, a vintém the night.
+
+  **VIII.** *The Company.* The principal singers are of Italy, of Portugal and of the Tagus, and the Management is gratified to announce that the last have never sung better. Their names will be printed in the bill of each night, in letters of a size fit for the Queen to read from her box, which she is understood to do.
+
+  **IX.** *Coaches.* They are to set down at the river quay and to draw off by the Rua Nova, by the order of the Intendant, so that there shall be no stopping at the Palace gate. Those who come by water will find the stairs lit and attended. The Management is not responsible for the tide.
+
+  **X.** *The Season.* The house will open on the days and nights cried at the doors, with the first of the new festa to follow in the month of May on a day to be announced. Subscribers to the season are asked to make themselves known at the Office, where the Management will receive them with the greatest pleasure, and the cashier with a greater.
+
+  *Printed for the Management, at the Royal Printing-House, by licence. Copies are to be had at the Office, and none is given away. The Management has the honour to inform its patrons that the bill is subject to the season, the river and the tide, none of which is in its gift.*

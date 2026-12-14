@@ -1,0 +1,79 @@
+schema: 2
+id: the-book-of-dishes-of-the-karkh-2
+kind: book
+status: draft
+review: [arabic-reader]
+title: "The Book of Dishes of the Karkh Kitchens, in the Two Hundred and Second Year of the Peace of the Walls, Part II"
+spine: "DISHES"
+author: "Rabi‘a bint Hamid, cook to a household of the Karkh"
+date: { year: 1460, display: "Baghdad, 864 (1460), the two hundred and second year of the Peace of the Walls" }
+
+stratum: 2
+divergence: { year: 1258, point: "Baghdad is not sacked in 1258; the city and its libraries stand on the Tigris." }
+class: 3
+division: 70
+mark: RAB
+form: ""
+
+language: arabic
+physical:
+  dimensions_cm: [21, 14, 2.5]
+  mass_kg: 0.45
+  binding: "soft tan leather with a fore-edge flap that folds over the front, a round walled city stamped in blind on the front, the Baghdad paper burnished smooth, a thumbprint of sesame oil on the first leaf; DISHES in gilt on the spine, and the volume number (2.1 to 2.20) in arabic on a small plate at the head of the spine"
+  cover: "A soft book in tan leather, the twin of its fellows, its flap tucked in over the front. Stamped in blind in the middle of the board, a round city: a ring of wall with four gates and a dome in the middle. A dark round thumbprint of oil sits on the flap where a cook opened it with a wet hand. DISHES in worn gilt down the spine, and a small plate at its head for the volume number."
+  condition: worn
+  colour: "tan"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-book-of-dishes-of-the-karkh, index: 2, of: 4 }
+room: hearth-hall
+tells: [imprint-wrong]
+
+text: |
+  *The second part: of plain dishes, fried dishes, and the harisa.* The old book calls the dishes without vinegar simple, as if anything that comes out of a kitchen were. These are the dishes the household eats. The guests are given the zirbaj. The household eats what follows, and the household, in my experience, is right.
+
+  Isfanakhiya. Fat meat boiled, and the spinach washed three times, chopped, and fried in sesame oil until it falls; then the two together, with dry coriander, cumin, a little cinnamon and garlic pounded. Spinach comes into the suq in the cool months, and for those months my master eats nothing else, and says so to his guests, who are given the zirbaj.
+
+  For the other seasons, the same dish with what the gardens give: turnips in the cold, cut in pieces and cooked until they are sweet; gourds in the summer; cabbage when there is nothing else, which my master will eat if it is not called cabbage. I call it the dish of the season. He has not asked which season.
+
+  ‘Adasiya, the lentil dish. Wash the lentils and boil them in water until they break, then put in fat meat cut small, spinach or beet leaves if the suq has them, a little cumin and dry coriander, and the sesame oil poured over at the end. It is the dish of the cold mornings, of the porters and the boatmen and, by the third week of winter, of my master’s own table, where he says he does not eat it. The lentils are the colour of the Tigris at the flood, and about as much trouble.
+
+  Hummusiya, the chickpea dish. The chickpeas are soaked from the night before, boiled with fat meat and a little salt until they crush between the finger and the thumb, and then fried onions go in with cumin and cinnamon. My mistress will have them with a few drops of lemon, no more. The chickpea-sellers go up and down the lane on cold afternoons with their pots wrapped in cloth, and the children buy them by the handful, and are told by their mothers that they have already eaten.
+
+  ---
+
+  Harisa. Pick over the wheat, wash it, and soak it from the night before. In the morning boil fat meat until it falls from the bone, take out the bones, put in the wheat, and cook it all the day, stirring, until the wheat is gone soft and the meat has gone into it. Then beat it with the ladle until it strings.
+
+  It is done when the ladle lifted out draws a thread behind it like honey. Pour melted fat over, and a little cinnamon, and eat it at once. Harisa is beaten by the strongest arm in the house, which in this house is mine. The porter will not beat it. He says it is women’s work. The women say it is the porter’s. The harisa does not care.
+
+  The harisa-sellers of the Karkh start before the dawn prayer, so that the porters and the boatmen can break their fast on it before work, and the inspector’s men try the harisa-pots first of all the stalls, because the cheap ones are thickened with bread. A good harisa strings. A harisa of bread breaks off short, like a liar.
+
+  ---
+
+  Narjisiya, the narcissus dish. Meat fried in sesame oil with dry coriander and cumin, then carrots cut in rounds and fried with it, then water to cover, and when the water is gone, eggs broken over the top and left until they set, the whites spread and the yolks sitting up in the middle, like the flower. It is the prettiest dish I know.
+
+  Fried fish. The shabbut from the Tigris, bought at the fishmongers’ by the bridge while its eyes are still clear, cleaned, and fried in sesame oil; then sprinkled with sumac and a little salt, or laid in vinegar as I said in the first part. The fishmongers swear every shabbut was caught that morning. Look at the eyes. Fish do not swear.
+
+  Pounded meat. Lean meat pounded in the stone mortar until it is a paste, with salt, pepper and dry coriander, rolled into balls the size of a hazelnut, and fried. The mortar is a great stone in the corner of my kitchen, older than the house. Three girls have learned to pound in it. All three have married well, and I believe it is the arms.
+
+  Tabahaja. Meat cut in thin slices from the leg and fried in sesame oil with sliced onions, a little water added to soften it, then dry coriander, pepper and cinnamon, and eggs broken over, as for the narcissus dish, but without the carrots. It is the dish for a guest who comes on a plain day unannounced, and it is ready before my mistress has finished apologising for the house.
+
+  Of the butchers’ lane. The butcher cuts the meat for the grill in pieces the size of a walnut and puts a piece of tail-fat between each, so that it bastes itself on the iron over the charcoal and drips into the fire, and the whole lane knows what he is about. His customers eat standing. Mine eat sitting down, and always say the butcher’s is better, which is true of the butcher’s, standing.
+
+  Of liver and the small meats. Sheep’s liver cut in pieces and wrapped in caul-fat, then fried in the pan with coriander; kidneys the same; the heart sliced and fried with onion. The butcher sells them at half the price of meat, and gets his money in the end, because every house says they are for the cats, and the cats of the Karkh are the best fed in Baghdad.
+
+  ---
+
+  Of oils. Sesame oil for frying, from the presses by the Kufa Gate, where the camels work the presses all day and the oil comes down in a thin bright stream. Olive oil from Syria is for the table and for my mistress’s lamp, and is dear. The tail-fat of the sheep is for everything else, and costs nothing, and tastes of everything.
+
+  Of spices. The druggists’ row in the Karkh sells cumin, coriander, cinnamon, pepper, ginger and mastic, and each druggist says the others sell sawdust. I smell the saffron before I buy, as the inspector’s men do: old saffron dyed to look young smells of nothing but its colour. A druggist who lets you smell is honest, or very clever.
+
+  Of water. The water-carrier brings the Tigris in a skin on his back before the dawn prayer, five skins a day for this house, and pours it into the great jar in the yard, where it stands until the mud has gone to the bottom. I draw from the top with the dipper and never from the bottom, and the girls who forget are made to drink what they have stirred.
+
+  Of pots. Copper, from the coppersmiths’ market, tinned inside by the tinner of our lane before the fasting month and before the feast, and I run my tongue along the lip of a new pot before it goes on the fire, as my teacher did, and so I can tell the tinner’s work from his word. A pot that is not tinned will turn any sour dish green. I have seen it done in a better house than this, and the guests were very polite.
+
+  Of the kitchen girls. I take them at twelve, from the houses of the poor or the widows of the lane, with a word from the girl’s mother and a year’s trial. They scour first, then pound, then stir, and at fifteen the best are given the pot to mind. Three have gone as cooks to the great houses across the river. One sends me a letter every Eid, in a better hand than mine, and I read it to the porter, who cannot, and he says it is very fine.
+
+  That is the end of the plain dishes. My mistress, reading over my shoulder, asks why there are no dishes in it for a guest. I said there were: a guest who comes on a plain day eats the isfanakhiya with the household, and goes home knowing what this house is. A guest who is given the zirbaj only knows what it can afford.

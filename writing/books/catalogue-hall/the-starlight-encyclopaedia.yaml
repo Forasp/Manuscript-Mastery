@@ -1,0 +1,82 @@
+schema: 2
+id: the-starlight-encyclopaedia
+kind: book
+status: draft
+title: "The Starlight Encyclopaedia for Children: Everything as It Looks in the Dark"
+title_original: "Stjärnljusets uppslagsbok för barn"
+spine: "STARLIGHT"
+author: "Liv Aakre-Mbeki, teacher of the night class, Umeå"
+date: { year: 2124, display: "Umeå, 2124" }
+
+stratum: 3
+divergence: { year: 2055, point: "Children in the far north begin to be born able to see by starlight, in shades of grey, and within two generations a third of them can." }
+class: 0
+division: 50
+mark: AAK
+form: ""
+
+language: swedish
+physical:
+  dimensions_cm: [22, 22, 1.5]
+  mass_kg: 0.42
+  binding: "a square children's book in a soft cover of pale grey grown felt, rounded at the corners, the pictures printed in thirteen greys that seem to deepen slightly as the light goes; STARLIGHT in white on the spine, and the part number in arabic on a small plate at the head of the spine"
+  cover: "A square, soft book covered in pale grey felt that was grown rather than woven, with no seam or weave in it anywhere, the corners rounded for small hands and a little furred from them. On the front, a fox in mid-stride over snow, printed in greys only, its tail-tip the brightest mark on the cover. In a dim room the greys seem to draw further apart, and the fox to stand out more. STARLIGHT in white on the spine."
+  condition: worn
+  colour: "pale grey"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: catalogue-hall
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  *The Starlight Encyclopaedia for Children: everything as it looks in the dark, for the night class at Umeå and their day-sighted friends, by their teacher.* Every entry here says what a thing looks like twice: by day, in its colours, and by starlight, in greys. The greys are numbered from the first, which is nearly black, to the thirteenth, which is nearly white, and printed in a strip inside the cover.
+
+  How to use this book. Read it by day if you are day-sighted and by starlight if you are not, and then swap, and tell each other what you saw. Every picture is printed twice on facing pages, in colours and in the thirteen greys. The paper is grown, and does not shine under the stars, which the night class asked for and the printer said could not be done.
+
+  BIRCH. By day, white bark with black marks, and leaves that come in May and go in September. By starlight, the twelfth grey, with marks in the third, and every birch a slightly different twelfth. Night-sighted children can tell the birches along Storgatan apart in the dark. Day-sighted children can tell them apart by touch, which the night class says is cheating, and is not.
+
+  ---
+
+  BOOK. By day, black letters on white. By starlight, letters in the second grey on a page in the tenth, which the night-sighted read slowly, the way you read a sign a long way off. FACE. By day, many colours, and hard to describe. By starlight, four or five greys, and very easy. The night-sighted say a face looks more like itself at night. The day-sighted say that is rude.
+
+  FOX. By day, red, with a white tip to the tail. By starlight, the sixth grey, very quick, and the white tip is the brightest thing in the field. Day-sighted children see the fox only when it stops. Night-sighted children see it go, and say it is the better half. ICE. By day, white. By starlight, the fifth grey where it will bear you and the ninth where it will not.
+
+  REINDEER. By day, brown and grey, with a pale neck. By starlight, the eighth grey, and steaming. They come down to their winter grazing beyond the town in the dark time, and the steam off their backs is the first thing a night-sighted child sees of them, long before the antlers. We went out to see in January, keeping to the road, and stood quietly, and the reindeer did not mind us at all.
+
+  ---
+
+  ROSE. This word is entered twice. ROSE, by day: red, in the school garden, nine bushes. ROSE, by night: the grey that has its own word, for a thing that is red by day, which the night class would not let us give a number. The class argued for five years about how the rose should go in this book, and voted, and the vote was for two entries side by side, and no picture between them.
+
+  SCHOOL. By day, a long low building with red doors and a yard with a flagpole. By starlight, the fourth grey, with one window brighter than the rest, which is the cloakroom where the rota hangs. The day class goes home when the bell goes, and the night class comes in as the day class goes out, and they pass on the steps, and say hello and goodbye in the same word.
+
+  SKATES. By day, steel, and a little red at the heel. By starlight, the ninth grey, with a thin white line behind each skater that goes out in a minute. The night-sighted skate on the lake in the dark, and the day-sighted skate beside them with a lantern held low, so as not to dazzle anyone. Neither can say who is leading.
+
+  SNOW. By day, white. By starlight, the thirteenth grey, and the brightest thing there is. Footprints in snow are the second grey, and the night-sighted can follow a hare’s track across the whole of Nydalasjön in the dark. The day-sighted have to wait for morning, by which time the hare is somewhere else, which the hare prefers.
+
+  SPRUCE. By day, dark green and heavy with snow. By starlight, the fourth grey in a shape like a hand held up, with the snow on it in the twelfth. The night-sighted can tell a spruce from a pine at forty paces by the shape of its shadow. The day-sighted can tell them by the smell, and say that is the better way, and it is not worse.
+
+  STONE. By day, grey, or brown, or red, as the quarry made it. By starlight, anywhere from the third grey to the ninth, and every stone has its own. The stone by the school gate is the eighth in the morning and in the evening the sixth, since it lets go of the day’s warmth and the night-sighted can see it do so. The day-sighted put their hands on it, and agree.
+
+  STREETS. Our town by starlight, from the bridge: the river the fourth grey, the roofs the eighth, or the ninth, the birches their twelfths. At eight the street lamps go to amber, so as not to dazzle the night-sighted while they walk the day-sighted home, which they do in January by a rota on the cloakroom wall.
+
+  SUMMER. By day, long. By starlight, there is hardly any, for in June the sky never gets darker than the ninth grey, and the night class has nothing to do but swim in the daylight, which they call holiday. The night-sighted find the light too loud and wear hats with long brims. By August the dark comes back, and on the first night that a child can see the birches again the whole class stands on the bridge and claps.
+
+  WATER. By day, clear in the glass and brown in the river. By starlight, the first grey where it is deep and the fifth where it is shallow, so that a night-sighted child can tell the depth of a pool from the bank. A bucket of river water is clear in the hand and grey in the bucket. Both are the same water, and both are cold.
+
+  ---
+
+  WINDOW. By day you see out of it. By starlight, from outside, a lit window is a white square so bright the night-sighted look away from it. From inside a dark room, a window shows the night-sighted the whole street, and shows the day-sighted their own face. Both are true. Neither is the window’s fault.
+
+  WINTER. By day, short. By starlight, long, and the best season, since there is more of it. The day-sighted say it is too cold, and the night-sighted say that is only because the day-sighted cannot see it. The breath of the whole class makes one grey cloud in the doorway, in the second grey, and from inside it looks like weather.
+
+  WOOD. By day, brown, with a grain you can feel. By starlight, the sixth grey in the plank and the third in the grain, so that a night-sighted child who cannot see the knots can read the wood the way a book is read. The woodpile by the school wall is the fifth grey, and the class stacks it in turn, and the stack is always neater when the night class has done it.
+
+  YOU. By day, the colour of your hands. By starlight, look at your own hand tonight. If you can see it, write down which grey. If you cannot, ask the person next to you, and write down what they say. Both are your hand.
+
+  What is not here. We have left out the stars, because the night class says they do not look like anything by day, and the day class says that is the point of them. We have left out the moon, which is too bright to be fair to anyone. Most of Umeå is not in either, because it is a big town and this is a small book. Go out and look at it.
+variants:
+  - paragraph: 7
+    text: |
+      ROSE. This word is entered once, with a second picture. ROSE: red, in the school garden, nine bushes, by day; and by night, the grey that has its own word, for a thing that is red by day, which the night class would not let us number. The class argued for five years about how the rose should go in this book, and voted, and the vote was for one entry and two pictures, side by side.

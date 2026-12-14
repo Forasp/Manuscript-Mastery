@@ -1,0 +1,80 @@
+schema: 2
+id: the-day-book-of-walter-brackley-5
+kind: book
+status: draft
+title: "The Day-Book of Walter Brackley, Clerk of the Thoughts at Cambridge, Part V: the 360th Year"
+spine: "BRACKLEY"
+author: "Walter Brackley, clerk of the thoughts"
+date: { year: 1445, display: "Cambridge, in the Survey’s 360th year" }
+
+stratum: 4
+class: 9
+division: 45
+mark: BRA
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [23, 16, 7]
+  mass_kg: 7.0
+  binding: "the fifth and thickest of five lead-cased day-books; oak boards sheathed in sheet lead hammered over the edges, a paper label pasted on the lead with ‘the 360th year’ in Brackley’s own neat hand, steady again; this year’s four volumes are four small lead-cased books, stamped BRACKLEY in small square capitals with the set numeral (5.1 to 5.22) punched beside it, and a faint ring on the lead of the last where a wet cup once stood"
+  cover: "A thick little lead-cased day-book, dull grey, lying flat in a stripped bay with the dust level on it. The pasted paper label reads ‘the 360th year’ in a neat, upright hand. Stamped small in square capitals: BRACKLEY, with a punched numeral beside it, and near the corner a pale ring in the lead where a cup was once set down."
+  condition: sound
+  colour: "lead grey, white paper"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: immovable
+    trigger: carry
+    ends: counter:levitate
+    note: "A year of a man’s days, and every thought he had in them, entered by the desk beside him."
+yield: { read: 3, shelve: 1 }
+set: { id: the-day-book-of-walter-brackley, index: 5, of: 5 }
+room: lead-stack
+tells: [immovable]
+
+text: |
+  *The first week of the 360th year.* Walked out to Midsummer Common in a thin rain. The town’s volumes lie there in long rows under their tarred cloths, as far as the river, like a field of grey hay-cocks. The cows graze between the rows and do not mind them. Two of the town’s clerks sat under an awning entering the cows.
+
+  *Shrove Tuesday.* The apprentices played at football along Bridge Street from noon, a great crowd round a bladder, and the Market stalls were shuttered against them. The town’s clerks entered the ball, and each kick of it as far as they could keep up, and gave over at the Great Bridge. Thomas stood at his door with his arms folded, and Thomas’s wife, whose cough is no worse, brought out pancakes after, one for each of us. Simon entered me eating three, and the pan, and the grey cat from the next house that came in at the window and was not sent out.
+
+  *Lent.* The common has begun to bow. Where the rows lie the ground has gone down into long shallow troughs, and between them it stands up in ridges, so that the whole common is ridged like a ploughed field. The water stands in the troughs after rain. The cows drink from it. The herdsman says they like it better than the river.
+
+  *The days after.* The meadow is entered, with its troughs and its ridges and the depth of each, and the meadow’s volumes are rolled out and set in the meadow, in a new row. Simon entered me watching them go out. I said nothing for a while. He entered that, with its length.
+
+  *Holy Week.* The scholars thought of home, mostly, and of the journey home, and of how long a horse takes. One of them, a Norfolk boy, thought of nothing but his mother’s pigs for the whole of a lecture, and I entered him with real pleasure, for I have not often had so clear a thought. Simon says it will weigh nothing, being so simple. I told him he was wrong, and we have agreed to see.
+
+  *Easter week.* The scholars play football on the common between the rows, which makes a better game than the street, for the ball runs into the troughs and must be fetched from the water. Their thoughts are still the ball, and dinner. I take more comfort in that than I did when I came.
+
+  *St George.* Nicholas Coton has his degree and goes home to Lynn, to keep a merchant’s books. His volumes stay behind, the heaviest in his college still. He shook my hand and said he had worked out once what his thoughts weigh, and had decided not to think about it, which had come out as a sum too.
+
+  *May Day.* The girls of the Market went out at dawn for hawthorn from the meadows, and hung it on the doors of Bridge Street, and Thomas’s door had a sprig in it before he was up. He wore it at his bench all day, and the awl went under my floor as usual, a little more cheerfully. The town’s clerks entered each sprig on each door, and the dew on it, and the hands. I stood at my window a long time, and Simon entered that, with its length.
+
+  *Whitsun.* The scholars were let out for the Whitsun ales, and the street below my window was loud with them till midnight, and every one of them thought, in the main, of the next cup. I entered them as they came. A fiddler stood in the road by the bridge and the whole of Bridge Street leaned toward him, which Thomas says it would have done anyhow. I slept badly, and was glad of it.
+
+  *Midsummer Eve.* The fair is crowded into the corner of the common nearest the town, for the rows have taken the rest. The booths stand between the volumes and the cloth-sellers spread their cloths on the tarred tops. The seller from Bruges was there with his tray, and knew me, and asked after my eyes. I showed him. He was pleased.
+
+  *Midsummer Day.* A letter from my mother. The meadows by the Ouse at Godmanchester bow like ours, and the bottom of her garden is nearly a pond. She has had her bed brought down to the ground floor, beside the town’s volumes of her street, which she says are company of a sort and keep the draught off. She asks whether I will come at Christmas.
+
+  *The same night.* Wrote back that I will come at Christmas, and that Simon will come too, being obliged to, and that she is to lay a place for his desk. Told her about the cows drinking from the troughs. Made the letters a good size, though my eyes are well now, because she likes them so.
+
+  *Lammas.* The new corn is in at the edges of the town, and the first loaf of it was brought to Thomas’s door by the miller’s boy, as is the custom, and Thomas’s wife cut it on the doorstep. We each had a piece. Simon entered the crust, and the crumbs, and the miller’s boy’s feet, which were wet from the meadow and left small prints on the step. The prints were entered too, though they were dry by evening.
+
+  *Stourbridge Fair, the first day.* Walked out with Simon to the great fair on the common below the town, where the booths stand in streets and the streets have names, and the clerks of the fair sit at the crossings like toll-men. Nothing was as heavy as I had feared. A cheese-seller from the north let me taste his cheese, and thought the whole while of whether I would buy it. I did not, and he did not mind.
+
+  *The second day of the fair.* Bought my mother a brass thimble and Thomas’s wife a ribbon, she having asked for nothing in five years, and sent them by the Godmanchester carrier. A man sold singing birds in wicker cages, and the birds sang louder under the clerks’ eyes. The seller from Bruges was there again with his tray, and asked after my eyes, and I said they were well, and he put a button in my hand for nothing.
+
+  *Michaelmas.* Simon has a cold, and enters me between sneezes, a little behind. He apologised. I said I would wait. He said I could not; I would go on thinking whether I waited or not, and he would have to catch up. I made him a hot brick, as Thomas’s wife makes them, and he entered me making it.
+
+  *All Souls.* Thomas’s house leans toward the river now so that a dropped pin runs to the window. Thomas says the whole of Bridge Street leans with him, and the bridge leans to meet it, and that is a kind of good fellowship. His wife’s cough is better. She was entered at the physician’s, saying so.
+
+  *Martinmas.* The Cam has risen with the autumn rain and runs a little quicker than I have yet seen it, which Simon says is only the rain, and which the town’s clerks of the river enter as a fault. By evening it had fallen back to its old pace. Thomas stood on his step to watch it for a long time, and so did I, and neither of us said what we thought. Simon entered both of us.
+
+  *Advent.* Master Fulbourn the physician passed me in the Market and asked after my chest, and I gave him a bow and nothing else, there being no new bill in it. He said the cold was coming again, and that a clerk should wear his spectacles on a cord and his scarf under his chin. A woman at a stall asked whether the old gentleman was my grandfather, and he heard. Simon entered her asking, and that I did not know where to look.
+
+  *St Thomas’s Eve.* The first snow, thin, on the common, and the cows brought in. The town’s volumes in their rows have a white back to each, like loaves, and the clerks went out and entered the snow upon them flake by flake as far as they could, and then entered the rest as snow, as before. I wrote to my mother that we shall be there on Christmas Eve. Simon is packing his desk with a cloth round it, as if it were a child.
+
+  *Christmas.* To Godmanchester by the Huntingdon road, Simon and I, with our desks on our backs. My mother had laid a place at the end of the table for Simon’s desk, with a cloth on it. She gave Simon the best of the goose because he looked thin. He entered me eating, and my mother watching me eat, and the goose.
+
+  *The year’s end.* Back at Cambridge. My fifth year’s volumes are the thickest of all, and Thomas’s stair would not take them, so the town’s clerks let them down from the window on a plank and rolled them out to the common, to lie in the row with the rest. I watched them go from the window. Then I trimmed my pen, and Simon trimmed his, and we went on.

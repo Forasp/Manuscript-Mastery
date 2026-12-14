@@ -1,0 +1,37 @@
+schema: 2
+id: the-keepers-room-card
+kind: document
+status: draft
+title: "The Keeper’s Room"
+spine: ""
+author: "The house"
+date: { year: null, display: "the Margin, printed by the house" }
+home_slot: keepers-bedroom.door-frame
+carryable_in_pocket: false
+
+language: english
+physical:
+  dimensions_cm: [15, 10, 0.1]
+  mass_kg: 0.12
+  binding: "none: a single stiff white card printed in the house’s own card-type, the small upright print of the Vestibule’s catalogue cards, set behind glass in a narrow black frame screwed to the inside of the door frame at eye height; the open-hand watermark in the lower corner"
+  cover: "A small plain card behind glass in a thin black frame, fixed to the door frame just inside the room, like the notice in a hotel or a lighthouse. Neat dark print, short lines, ruled in faint blue, every line the same small upright type. A heading in capitals: THE KEEPER’S ROOM. The open hand, small, in the lower corner."
+  condition: pristine
+  colour: "white"
+
+length: fragment
+drop_cap: false
+yield: { read: 2, shelve: 0 }
+teaches: [keepers-bedroom:keepsake-shelf]
+room: keepers-bedroom
+
+text: |
+  THE KEEPER’S ROOM
+
+  Sleep here, and eight hours pass.
+
+  The shelf by the window is for keepsakes.
+  The Order does not keep it.
+  It counts for nothing but you.
+
+  Quilt, curtains, rug: choose.
+  Choose again when you like.

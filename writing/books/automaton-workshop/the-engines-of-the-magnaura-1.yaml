@@ -1,0 +1,78 @@
+schema: 2
+id: the-engines-of-the-magnaura-1
+kind: book
+status: draft
+title: "The Engines of the Magnaura: the Lions, the Tree and the Throne, Part I: The Lions"
+title_original: "Περὶ τῶν μηχανῶν τῆς Μαγναύρας"
+spine: "MAGNAURA"
+author: "Nikephoros Lagoudes, mechanician of the Sacred Palace"
+date: { year: 1584, display: "Constantinople, 7092 (1584)" }
+
+stratum: 2
+divergence: { year: 1453, point: "The last assault on Constantinople fails in May 1453; the siege is lifted, and the Empire of the Romans endures." }
+class: 6
+division: 42
+mark: LAG
+form: q
+
+language: greek
+review: [greek-reader]
+physical:
+  dimensions_cm: [28, 21, 2.4]
+  mass_kg: 1.1
+  binding: "quarto in boards covered with deep purple silk over leather, faded to plum along the spine, with gilt corner-pieces each of a small lion couchant; thick cream paper, the engines drawn in section in red, black and gold; MAGNAURA in gilt on the spine, and the volume numeral (1.1 to 1.19) in arabic on a small plate at the head of the spine"
+  cover: "Deep purple silk laid over leather boards, rich at the centre and faded to a soft plum where the light has reached the spine. At each corner a gilt corner-piece in the shape of a small lion lying down with its tail curled over its back, the gilt rubbed bright on the lions’ heads. No title on the front. MAGNAURA in gilt capitals on the spine, and a small plate at its head."
+  condition: sound
+  colour: "purple"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-engines-of-the-magnaura, index: 1, of: 3 }
+room: automaton-workshop
+tells: [imprint-wrong]
+
+text: |
+  *To the young men of the workshop under the throne-hall at Blachernae, from Nikephoros Lagoudes, mechanician of the Sacred Palace, in the year 7092 from the Creation. The first book: of the lions.* The engines are older than the hall. My master rebuilt them from the old Palace drawings and from what the envoys of other centuries wrote home, which was a great deal, and mostly wrong.
+
+  What the embassy sees is this. Two lions of gold lie on the steps, one on either side of the throne. When the ambassador makes his third bow, they rise on their forelegs, lash their tails, open their mouths and roar, and then lie down again. The ambassador is to be astonished, not frightened. A frightened ambassador says nothing useful for a week.
+
+  The lions roar by a bellows in each belly, worked from the floor below by two men at a lever, and the sound comes out through a horn in the throat. Their tails lash by a cord. A Frankish ambassador was so pleased he asked to see the men below. We sent him up a basket of figs instead.
+
+  *Of the mouths and the eyes.* The jaws open on a hinge in the throat by a cord that runs down through the neck, and the tongue is of red-dyed leather stiffened with a strip of horn. The teeth are of ivory, filed each year by a man who comes only for them. The eyes are of rock crystal over a ground of gilded lead, so that when the hall is dim the lions seem to look at the door. They look at nothing; the ambassador, being new, looks back.
+
+  ---
+
+  *Of the bodies.* Each lion is carved in cedar, in two pieces, and covered in copper beaten thin and gilded. The forequarters are joined to the hindquarters at the shoulder by a hinge of iron, greased, so that the front of the beast rises and the back stays put. The gilders come every spring, and every spring they say the lions were better gilded in their grandfathers’ time.
+
+  *Of the gilding.* The gilders are paid by the leaf, and the leaf is counted by an official of the treasury who stands over them with a ledger. They have been accused of laying it thin, and the lions were regilded in my third year of service to prove them innocent. The treasury paid for both, and no gilder will say aloud how much more gold was used the second time. A thin lion shows the copper at the ribs by the second spring, and the chamberlains notice it before the mechanician does.
+
+  *Of the rising.* A rod of iron comes up through the step into each lion’s chest. Below, it rests on a lever, and the lever’s long arm is weighted with lead, so that two men can lift a lion as heavy as a mule. The art is to rise slowly. A lion that jumps up looks like a dog that has heard its dinner.
+
+  *Of the roar.* The bellows are of ox-hide on boards of beech, as big as a baker’s trough, and the horn is of brass with a reed set in its narrow end, like a shawm’s reed but coarser. The sound is between a bull’s complaint and a cart going over a bridge. Visitors from the West describe it as terrible. It is meant to be grand, and slightly too long.
+
+  *Of the old account.* Long ago a bishop of the Franks wrote a book of what he saw in this hall, and in it the lions beat the ground with their tails and roar with open mouths, which is true, and the throne is raised higher than the roof, which is not. The workshop keeps a copy of the page in the margin of the old drawings, so that the young men may see what is said of us and learn to be amused.
+
+  ---
+
+  *Of the men below.* Four lever-men work the two lions, chosen for steadiness and not for strength. They cannot see the hall. The lever-master lies on a board beneath the steps with his face to a grating, counts the bows, and pulls the cord tied to the men’s wrists. One pull is all the instruction there is, and it is enough.
+
+  *Of the apprentices.* A new man spends his first year on the lever and his second at the grating, and in his third he is trusted with the oil. He is told on the first morning that he will be astonished by nothing, and by the evening is astonished by the hall, which is a good deal bigger from below than from above. The lever-masters say they have never lost a man to the work, only to the stairs, which is a joke made once a year and always at the same stair.
+
+  *Of the third bow.* The Franks bow three times and are easy. The Muscovites bow to the floor and keep bowing, and the lever-master loses count. Once he pulled at the second, and the lions rose while the envoy was still going down, and the envoy came up very fast. His secretary wrote that the lions had been ordered to hurry them. They had not.
+
+  *Of the child.* An envoy from the north brought his small son to an audience, in a velvet cap. At the roar the boy burst into tears, and the lions lay down on schedule, as they are made to. The envoy was very much ashamed and the Great Chamberlain very kind, and I was told the next day that the boy had asked to see them again. We let him lie on the grating with the lever-master, who showed him the bellows in the belly, and the boy said it was just as he had supposed.
+
+  *Of the tails.* Each tail is of copper links on a gut cord, drawn by a crank and let fall by its own weight, so that it lashes once to the left and drops. In my first year the left lion’s tail caught the hem of a chamberlain who stood too near, and lifted it. The chamberlain stands further off now, and the tail is shorter by two links.
+
+  ---
+
+  *Of oil and of smells.* Neat’s-foot oil on the hinges and beeswax on the bellows-leather. In summer the hall below the throne smells of tanned hide and the chamberlains complain of it, so we rub the leather with rosewater before an audience, and now the hall smells of tanned hide and roses, which they complain of more gently.
+
+  *Of the wear.* The hinge pins in the shoulder wear thin in twelve years, and the lions are taken out of the hall and laid on trestles in the workshop for a month, one at a time, so that the court is never without a lion. A lion on its side with its hinge open looks like a very large cat that has been shot, and the young men are forbidden to say so within the chamberlains’ hearing. The old pins go into a box, and the box is kept for the next young man to be shown.
+
+  *Of the day they did not agree.* A Venetian embassy, in my third year. The right lion roared at the third bow and the left a breath after, when the bailo had already straightened. He bowed again, to the left lion only, with great courtesy. The dispatches, I am told, say the lions of the Romans were not in agreement. We reset the cord that night.
+
+  *Of the merchant who asked the price.* A Genoese merchant, who had come in the train of a Frankish embassy, sent an interpreter down after the audience to ask what a lion would cost him, delivered. I replied that a lion cannot be bought, but may be built, and that I would build him one in six years for the price of a small city. He took this as an opening to negotiate. I lost three weeks to his messengers, and the lions lost nothing.
+
+  What I tell the new men. The lions are for the first minute of an embassy and no more. After the first minute it is the chamberlains’ work, and the interpreters’, and whatever the envoy has brought in his boxes. A mechanician is paid to astonish a man for the time it takes him to bow three times. Do it well, then go downstairs and oil the lever.

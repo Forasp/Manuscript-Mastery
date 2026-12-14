@@ -1,0 +1,56 @@
+schema: 2
+id: the-absent-sitters
+kind: book
+status: draft
+title: "The Absent Sitters"
+spine: "THE ABSENT SITTERS"
+author: "the Portraitists of the Empty Chair"
+date: { year: null, display: "the Hall of the Empty Chair, in the guild’s long afternoon" }
+
+stratum: 1
+class: 7
+division: 60
+mark: ABS
+form: ""
+
+language: limners-script
+physical:
+  dimensions_cm: [26, 19, 2.4]
+  mass_kg: 0.9
+  binding: "boards covered in faded crimson velvet, worn bare along the edges like the arms of an old chair; leaves of heavy cream paper, the script laid on with a fine brush in a brown that turns gold in candlelight"
+  cover: "Crimson velvet boards, rubbed to the weave at the corners. On the front, tooled in gilt that seems to slide as the book is turned, an empty carved chair, angled a little as if someone had just stood up from it, and round it an ornate gilt picture frame with nothing in the middle but the velvet. Brushed along the top in a script that never existed, a single line of looping letters."
+  condition: sound
+  colour: "faded crimson"
+
+length: excerpt
+yield: { read: 1, shelve: 1 }
+room: little-theatre
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  # The Absent Sitters
+  ## the rule of the Portraitists of the Empty Chair
+
+  We paint no one who is in the room. That is the guild’s first rule, and the whole of its art.
+
+  A sitter comes to us by what they left: a shoe worn over at the heel, a flower pressed in a book, a coat that kept its shoulders. From the shoe we have the walk, and from the walk the face. From the flower we have one summer: a narrow likeness, but a true one.
+
+  The best are painted from handwriting. A page gives the slope of a temper, the press of a hurry, the place where a thought stopped and began again. Visitors greet the handwriting portraits by name, and are sometimes answered.
+
+  The second rule is that we paint from what was used and not from what was kept for best. A glove worn for Sundays tells us how a man stood in church; a kitchen spoon worn thin on one edge tells us how he stood in his life. We refuse a relic that has been kept in a drawer for forty years and looked at on the anniversary, for it has been handled by the wrong person.
+
+  A relic is weighed in the hand for a morning before the brush is wet. The master of the Hall does this, and nobody else is let in. He says the weight is half the likeness, and that a heavy man is heavy in a coat that has stopped being his, and a quick one quick in a boot. We have not known him wrong.
+
+  The Hall has a chair at the head of it, carved, with arms, that nobody sits in. It is dusted on Mondays and its cushion is turned. A new apprentice who sits in it, as one does in the first week, is sent to wash brushes, and no more is said, and the cushion is turned twice that week.
+
+  We take no fee. A family that sends a sitter’s relic to the Hall asks us to dine, and we go, and sit where we are put, and eat what the kitchen has, and hear the kitchen’s account of the man. That account is paid for in the portrait. A family that has nothing to say of him has not asked us.
+
+  A likeness painted from a relic does not age as the sitter would have. It is the age of the shoe, or the flower, or the coat, and stays that age. Families are grateful for it in the first year and uneasy in the tenth, and in the twentieth ask us whether the face might be allowed to go on. We say that it has, in them.
+
+  If the family says the likeness is wrong, we do not repaint. The family may be right about the face. The shoe is right about the man, and the shoe was there. A portrait the family cannot yet accept is wrapped in a cloth and kept in the Hall, and sent home in a year or in ten, whichever the family asks for first.
+
+  An apprentice’s first year is spent on the objects themselves: boots, coats, cups, the backs of chairs, painted till the grain of the thing can be told in the dark. The second year is spent on the walk. An apprentice who asks the family what the sitter looked like is told that this is the one question the Hall does not answer, and goes back to the boots.
+
+  A likeness whose sitter never comes home is given to the family, and the family hangs it where the light is good, in their own house. We do not ask where. The guild’s last rule is that a portrait belongs to the room it was made for, and a portrait of an absent man was made for the one he left.
+
+  Now and then an absent sitter comes home and asks to see. They never think it a good likeness. Their families always do.

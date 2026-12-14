@@ -1,0 +1,75 @@
+schema: 2
+id: letters-from-the-laboratory-at-leipzig-1
+kind: book
+status: draft
+title: "Letters from the Laboratory at Leipzig, on the Timing of the Mind, Part I"
+spine: "LEIPZIG"
+author: "Caleb Whitcomb, of Oberlin, Ohio, student of philosophy"
+date: { year: 1886, display: "Leipzig, 1886–1887" }
+
+stratum: 0
+class: 1
+division: 45
+mark: WHI
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [21, 14, 3]
+  mass_kg: 0.52
+  binding: "letters bound up in brown cloth with a black leather spine, the thin foreign-post leaves written close in ink, some envelope fronts pasted in with their German postage stamps; LEIPZIG in gilt on the spine, and the volume numeral (I.1 to I.19) in roman on a small plate at the head of the spine"
+  cover: "Plain brown book-cloth gone soft at the corners, with a black leather spine rubbed grey along the joints. The fore-edge is uneven, because the letters inside are thin foreign paper of different sizes, and here and there the corner of a pasted-in envelope shows, with a blue twenty-pfennig stamp and a Leipzig postmark. LEIPZIG in gilt on the spine, and a small plate at its head with the volume numeral."
+  condition: worn
+  colour: "brown"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: letters-from-the-laboratory-at-leipzig, index: 1, of: 3 }
+room: memory-theatre
+tells: [imprint-checks]
+
+text: |
+  *Leipzig, the 18th of October 1886.* Dear Mother, I have rooms in the Sternwartenstrasse with a widow, Frau Seidelmann, who gives me soup at one o’clock and does not believe in open windows. The laboratory is on the upper floor of an old building where poor students were once given their dinners. The Professor shook my hand and asked whether I had patience. I said I came from Ohio.
+
+  *The 2nd of November.* You ask what a chronoscope is. It is a clock of brass under a glass shade, made in Neuchâtel, that counts in thousandths of a second. A little hammer falls and makes a click, and the dials count from the click to the moment I press a brass key. What they count is me. The Professor calls a thousandth a sigma, as if Greek would keep it respectable.
+
+  *The 9th.* Before I may be timed, the clock must be timed. Each morning a steel ball is let fall down a tall wooden frame from a marked height, and since Mr Newton and the Almighty agree on how long that takes, the chronoscope is corrected by it. I find this a comfort. One thing in the building is known for certain, and it is not any of us.
+
+  *The 16th.* The glass shade must not be lifted while the dials are running, and an assistant stands by to see that nobody does it. I lifted it on Thursday to look more closely at the little hammer, and the assistant said a word in the Saxon speech that I shall not translate. It cost me an afternoon’s figures. The Professor says the machine is not offended, but that it is a machine and cannot be told so.
+
+  ---
+
+  *The 23rd.* Today I pressed the key four hundred times at the click. The chronoscope says I am twelve thousandths of a second slower in the afternoon than in the morning, and slowest of all after a letter from home. The Professor wrote this down without remark. I am, it seems, a finding. Please go on writing all the same.
+
+  *The 30th.* Frau Seidelmann has discovered that I am timed, and wishes to be. I explained that I could not bring the chronoscope to the Sternwartenstrasse. She asked me instead to tap the table at the sound of her spoon on the pot, and counted aloud to herself in German, and I could not tell her that her counting was a good deal slower than the brass. She was pleased, however, to hear that she would have made an observer.
+
+  *The 7th of December.* There are two ways to wait for the click, and the laboratory is quarrelling about them. If I attend to the sound I am slower. If I attend to my own finger, ready on the key, I am quicker by a good deal. The Professor holds that the quick way is hardly thinking at all, only a trained hand, and that the slow way is the mind.
+
+  *The 13th.* On Saturdays we go to the old coffee-house in the Kleine Fleischergasse and argue in four languages: the Germans in German, a Dane in a German better than theirs, a Russian in all of them, and the three Americans in English and loudly. It is always the same argument. Can the mind be timed at all, or only the hand?
+
+  *The 19th.* The Dane has been found to react nearly thirty thousandths of a second faster than I, and is to be measured again each day for a fortnight in case it is a fault in the apparatus. It is not. He has simply a quick hand and a patient one, and he is quite unbearable about both. The Professor says that a man’s figure is his own and no more a thing to be proud of than a good tenor voice.
+
+  ---
+
+  *Christmas Day.* Frau Seidelmann has set a little fir on the table with real candles, lit from a taper, and given me a sausage of terrible length. You ask whether I am lonely. There is a German word for what you mean, and the students use it of one another very tenderly, and I decline it. I am only, on Sundays, a little slow.
+
+  *The 10th of January 1887.* An observer is not trusted until he has made some thousands of reactions, because an untrained man presses when he expects the click and not when he hears it. I pressed once before the hammer fell. It is called a premature reaction and is struck from the ledger. “Too ready, Herr Whitcomb.” It is an Oberlin fault.
+
+  *The 17th.* The ledger is kept by the senior student, a very tidy Saxon who writes the figures in a small upright hand and reproaches anyone who blots. I blotted once, on the fourth of this month, on a morning when the stove would not draw and my fingers shook. He gave me a clean sheet of blotting paper with a look I shall remember. The figures for that morning were, perhaps for that reason, very steady.
+
+  *The 24th.* You ask what use it is. I cannot honestly say yet. But between the click and the key there are a hundred and some thousandths of a second, and in them I hear, know that I have heard, and decide to press. If we can measure the length of that, we may one day learn its shape. Tell the Reverend that, if he asks.
+
+  *The 31st.* I have been the observer for a visitor from Edinburgh, a quiet man in spectacles who came to see how it is done. I pressed the key for him two hundred times without a premature reaction, which the Professor remarked on to him and not to me. He wrote down each figure with great care. When I asked what he made of them he said that in Edinburgh they would not believe it.
+
+  ---
+
+  *The 6th of February.* The Pleisse froze and the whole laboratory went skating, the Professor’s assistants included, and timed nothing for a day. The Russian skates as he argues, forward at great speed, never looking where he is going. I fell twice. My reactions on the Monday were the best I have made, which nobody can explain, least of all me.
+
+  *The 20th.* I have now made ten thousand reactions. My figures fill eight pages of the laboratory ledger, in another man’s neat hand, and they are very steady, except on the days your letters come. The Dane says I ought to be written up as a separate condition. I have told him that the condition is Ohio, and is not catching.
+
+  *The 27th.* The thaw has come, and the Pleisse is brown and loud, and the skating is over. I spent Sunday in the Rosental, which is a wet wood in February, and timed nothing, though I caught myself pressing my thumb against a coat button each time a bird called. The Dane says I have the disease of the laboratory, which is to time everything. He had it himself in church, and was found out by a verger.
+
+  *The 6th of March.* I enclose for Mother a catkin from the hazels in the Rosental and a drawing of the chronoscope, which I am told is not very like. The shade is rounder than I have made it, and the key is on the right, not the left. The drawing does not show what it is to wait with one’s finger ready. Perhaps that cannot be drawn.
+
+  *The 14th of March.* The semester ends with a week of rain. The Professor stopped me on the stair to say my figures were good, and asked again whether I had patience. I said I had found I had more than I thought, and less than the chronoscope. He laughed, which he seldom does, and said that was the beginning of psychology.

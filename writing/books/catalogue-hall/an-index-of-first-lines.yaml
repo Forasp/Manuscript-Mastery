@@ -1,0 +1,64 @@
+schema: 2
+id: an-index-of-first-lines
+kind: book
+status: draft
+review: [irish-reader]
+title: "An Index of First Lines of Poems Now Lost"
+spine: "LOST LINES"
+author: "Margaret Ivory"
+date: { year: 1908, display: "Dublin, 1908" }
+
+stratum: 0
+class: 0
+division: 40
+mark: IVO
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [17, 11, 0.6]
+  mass_kg: 0.09
+  binding: "a slim pamphlet in grey-green paper wrappers, sewn with white thread, printed in a small edition by a Dublin jobbing printer; the lines set one to a row with wide white space after each, as if leaving room for the rest"
+  cover: "A thin pamphlet in soft grey-green wrappers, the colour of a wet slate roof. Printed in black on the front: AN INDEX OF FIRST LINES OF POEMS NOW LOST, collected by Margaret Ivory. DUBLIN, 1908. Under the title, a printed row of three dots, and nothing else. The wrappers are creased down the middle, as if it was carried folded in a coat."
+  condition: worn
+  colour: "grey-green"
+
+length: excerpt
+yield: { read: 1, shelve: 1 }
+room: catalogue-hall
+tells: [imprint-checks]
+
+text: |
+  *An Index of First Lines of Poems Now Lost. Collected by Margaret Ivory. Dublin, 1908.*
+
+  These are the first lines of poems nobody has any more. I had them from people who remembered how a poem began and not how it went on: a grandmother, a carter, a schoolmaster, two sailors on the North Wall.
+
+  *All night the gulls came inland, and I knew.* From a sailor, who had it from another.
+
+  *Bring me the blue jug, the one with the chip.* A grandmother in Ringsend. The rest went with her.
+
+  *If you should come by the river in the dark.* A carter, who sang it, which is cheating; I have let it in.
+
+  *The lamp is lit and the door is on the latch.* The schoolmaster’s own. He lost it in 1881.
+
+  *Nobody told the cow it was Sunday.* A dairymaid from Clontarf, who laughed at it every time she said it and could never tell me why. She believed there was a second line, and that it was funnier, and that she lost it in the laughing. I give the first as she gave it, with the laugh left out.
+
+  *Three bridges down from here the river changes its mind.* A lighterman at the Custom House quay, who had it from his father. The father sang the rest on Saturdays, and nobody wrote it down, because everybody in the street knew it. That is how a poem is lost: not in a fire, but in a street where every neighbour had it by heart.
+
+  *She put the kettle on the day the war ended.* A woman in Stoneybatter, who could not say which war. It might have been the Boer one, she said, or her mother’s. I let it stand with the war uncertain, since the poem seems to have been in no hurry either.
+
+  *Come in from the wet, you are not the first.* A pawnbroker’s widow in Meath Street, who once had it printed on a card and has lost the card. She remembers it as a welcome, and says the poem was a short one. That makes the loss neater, and I am not sure that it makes it smaller.
+
+  *My father’s boots stood at the foot of the stairs.* A clerk at the Rotunda, who said the poem was about boots and also not. He could give no second line. I asked him to try on three separate days, and he gave me the same first line each time, which I take for honesty.
+
+  *The tide has been out since Tuesday and nobody has said.* A sailor on the North Wall, who thought it a comic poem and may be right. Two other sailors disagreed about the rest, and neither would give way. I have only the line they could agree on.
+
+  *There was a piper in our lane who had one tune.* A tram conductor from Rathmines, who sang it under his breath on the platform. He knew the tune and not the words. This line is all the words he had, and he was embarrassed to be asked.
+
+  *Whoever has the rest, I was wrong about the third line.* A librarian in Capel Street, who said it was the only poem she knew that began with an apology. She wrote it herself at nineteen and had it by heart for ten years, and one morning had only this. I include it as a warning to the others.
+
+  I print these so that whoever has the rest may know where to send it.
+marginalia:
+  - hand: green
+    after_paragraph: 15
+    text: "An index, not a book of verse: it shelves here at 0.40, not with the poems in the Reading Room."

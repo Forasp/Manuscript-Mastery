@@ -1,0 +1,50 @@
+schema: 2
+id: the-projected-word
+kind: book
+status: draft
+title: "Of Projecting a Word"
+title_original: "Over het projecteren van een woord"
+spine: "PROJECTEREN · QUI"
+author: "Hannelore Quist, the Ninth Keeper"
+date: { year: null, display: "printed in the Margin, in the Ninth Keeping" }
+
+stratum: 0
+class: 6
+division: 50
+mark: QUI
+form: ""
+
+language: dutch
+physical:
+  dimensions_cm: [18, 13, 1]
+  mass_kg: 0.6
+  binding: "five leaves of thin clear-grey glass, hinged at the spine with pewter-coloured tape between two thicker plates, printed in small upright characters that hold a faint cool light; the last leaf has a neat slot through it about one word long, its edges smooth as if ground; the house’s open hand etched small in the lower margin of every leaf"
+  cover: "A small, thick slab of clear-grey glass in a pewter frame, the edges ground milky. Through it the printed title glows a faint blue: OVER HET PROJECTEREN VAN EEN WOORD — H.Q. Held up to a lamp, the stack of leaves shows one bright slot in the middle, about a word long, where the light comes straight through. A small frosted open hand in the lower corner."
+  condition: sound
+  colour: "clear grey"
+
+length: fragment
+yield: { read: 2, shelve: 1 }
+clues: [C-07]
+teaches: [lens-room:align-lenses]
+teaches_at: { "lens-room:align-lenses": 2 }
+puzzles: [lens-room.projection]
+room: lens-room
+tells: [imprint-checks, anachronistic-material]
+
+text: |
+  **OF PROJECTING A WORD.** H. Quist. Printed.
+
+  **1. Set-up.** Three lenses down the bench, on the scored line, into the dark room. Dark room dark. Lamp lit. Nothing in the slide-holder.
+
+  **2. Result.** A line of type on the white wall, about a hand high. Too faint to read, except in one place.
+
+  **3.** In that place, a word. Or where a word goes: a gap the length of one, with the light coming straight through.
+
+  **4.** Changed the lenses, the lamp, the wall. Same line. Same gap. The house chose the word. It always shows the same one, and it is never quite there.
+
+  **5.** Printed here as it falls: {cut}. The leaf has a hole in it now. I did not make the hole.
+marginalia:
+  - hand: flett
+    after_paragraph: 6
+    text: "House-year 55. Stood in the dark room a long while, with the light coming through where your name goes. It is about the right length for a name. That is all the house will give me of it, and I took it."

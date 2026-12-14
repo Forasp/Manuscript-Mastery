@@ -1,0 +1,77 @@
+schema: 2
+id: the-register-of-the-western-beasts-1
+kind: book
+status: draft
+review: [chinese-reader]
+title: "The Register of the Western Beasts, Kept at the Longjiang Yard, Part I"
+spine: "BEASTS"
+author: "the clerks of the Pen of Western Beasts at the Longjiang yard"
+date: { year: 1540, display: "Nanjing, the nineteenth year of Jiajing (1540)" }
+
+stratum: 2
+divergence: { year: 1433, point: "The treasure fleets are never recalled, and the Ming keep sailing west." }
+class: 5
+division: 90
+mark: BEA
+form: ""
+
+language: classical-chinese
+physical:
+  dimensions_cm: [26, 16, 1.1]
+  mass_kg: 0.16
+  binding: "thread-bound book in covers of pale saffron silk over card, stab-sewn in white silk thread, kept in a blue cloth case closed with ivory pegs; the beasts drawn in ink and colour beside their entries; WESTERN BEASTS on a paper slip, and the volume number (1.1 to 1.18) in arabic on a small plate at the head of the case"
+  cover: "A soft cover of pale saffron silk, the yellow of dried marigolds, faded almost to cream where hands have held it, stitched down the right-hand side with white thread. A narrow paper title slip at the upper left in small columns of characters. The blue cloth case it lives in is worn grey at the corners, closed by two little ivory pegs through cloth loops. Faint smudges of green and ochre show through the silk from a drawing inside, as if a tall spotted animal were standing just behind the cover."
+  condition: worn
+  colour: "saffron and blue"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-register-of-the-western-beasts, index: 1, of: 3 }
+room: orrery
+tells: [imprint-wrong]
+
+text: |
+  *The day-register of the Pen of Western Beasts at the Longjiang yard, from the thirty-second western sailing, kept by the elder clerk Wei Bo and his son Wei Heng. Each beast entered as it comes off the ship: its country, its food, its housing, who was bitten, its health, and its sending.*
+
+  At the head of the register. In the twelfth year the order came that the sailings were at an end, the pen to be cleared and its clerks sent to the river-boats. The beasts were sent north. In the thirteenth year a second order came, that the horse ships were to be fitted out again for the west. The clerks had not yet given back the key.
+
+  Landed from the horse ships of the thirty-second sailing, in the fifteenth year: two beasts of the kind called maha, from Aden, sand-coloured, each with two horns as long and straight as spears. Eat millet straw, and the elder clerk’s hat. Housed in the old rope-shed. Bitten: none. Gored: the rope-shed door. Sent north in the spring, their horns wrapped in felt.
+
+  Of the same sailing: two long-tailed apes of grey fur and black faces, from the coast of Calicut, in one wicker cage with a basket of plantains. Eat the plantains, then the basket. Bitten: Wei Heng, the right hand, in the matter of the basket. Health good. Sent north in the spring, still in the cage, with the second basket.
+
+  ---
+
+  Of the same sailing: six camel-birds from Mogadishu, taller than a man, which do not fly and run faster than the yard dogs. Eat anything bright. One ate a copper cash and a button off the elder clerk’s coat, and was watched three days until both came back. Two sent north. Four died in the first cold, and are entered here.
+
+  Of the same sailing: one lion from Hormuz, in a teak cage, with its handler, a man of Hormuz called Rustam who would not leave it. The lion eats a sheep in three days; Rustam eats with the clerks. Bitten: none. Sent north in the autumn in its cage, with Rustam, who wrote from the capital to say that both had arrived.
+
+  Of the same sailing: two spotted hunting-cats from Hormuz, long in the leg, leashed, and trained, their handler says, to ride behind the rider on the horse and leap down on the deer. Housed in the stable of the yard’s one horse, to the horse’s discontent. Not bitten, not clawed. Eat a hen a day. Sent north in the summer, hooded, on a very quiet barge.
+
+  A second letter from Rustam at the capital, entered here by the elder clerk. The lion eats the court’s mutton and is entered as well by the capital’s clerk. Rustam asks that his own bowl, left in the pen, be sent after him by the next barge. The bowl is sent. It is entered, with the date, as one beast’s bowl, in good health.
+
+  Landed from the horse ship of the thirty-third sailing: one beast, spotted, very tall, from the country of Malindi. Eats the leaves of the willow from a ladder, and will not eat them from the ground. Two clerks required to hold the ladder. Sent north in the autumn by the canal, with the ladder.
+
+  ---
+
+  The elder clerk remarks that in his great-grandfather’s day such a beast was brought to the court and called a qilin, and the officials wrote poems about it. The yard calls it the ladder-beast. Its handler from Malindi says that at home they are as common as cattle, and asked the clerks not to tell it so.
+
+  Of the same sailing: two striped horses from the country beyond Malindi, black and white like a tally-stick, entered as fulu. They will not be ridden, harnessed or led, except by each other. Bitten: Wei Heng, the left shoulder. Health good. Sent north in the spring, side by side on one barge, the barge-master unwilling.
+
+  Of the same sailing: one beast with a horn upon its nose, from the country of Malindi, as large as a small cart and as thick-skinned as a dock-barge, entered as xi by the elder clerk, who found the name in an old list of the court’s. Eats grass and the shipwrights’ hay. Housed in the old ox-yard, with the gate chained. Sent north in the autumn on the strongest barge in the yard.
+
+  Landed from the thirty-fourth sailing, in the nineteenth year: one beast from the rivers of Sofala, the size of an ox and the shape of a wine-jar, which lies in water by day and comes out at night to eat the grass of the slipway banks. Housed in the flooded dock of the third slipway, which the shipwrights want back. Bitten: one punt.
+
+  Of the same sailing: the beast of Sofala has been two months in the flooded dock of the third slipway, and the shipwrights have asked for it again in writing. The elder clerk has replied, in writing, that the beast has not yet been asked, and that it is a slow beast to ask. The shipwrights have not asked it. They have begged the clerk to mention to it, should it be passing, that the slipway is wanted.
+
+  ---
+
+  Of the same sailing: one grey parrot with a red tail, from the coast south of Malindi, which has learned in four months the elder clerk’s cough, the bell for the noon meal and the word for ladder. Eats millet and the clerks’ dried dates. Kept in the register-room. Not to be sent north: the yard has asked for it.
+
+  The pen’s expenses for the month, entered at its end by Wei Heng. Millet straw, so many bales; mutton, so many sheep; dates for the parrot; felt for the horns; hay for the ox-yard; ladder-rungs, three, replaced. The ladder of Malindi was mended twice before it went north. The elder clerk reads the list and says nothing, which Wei Heng takes for agreement.
+
+  Of the same sailing, entered dead: a bird from an island beyond the Cape of the Open Purse, which the sailors say was the size of a goose, could not fly, and did not seem to mind. Its skin came in salt; its feet came separately. The elder clerk drew it from the skin and from what the sailors said, which did not agree.
+
+  Of the handlers. The yard keeps its handlers from the western countries in the north range, by the wall, where they cook their own food and keep their own hours. They are paid as shipwrights and fed as clerks. The elder clerk says that of the whole pen the handlers give the least trouble and the beasts the most, and that this is as it should be, since the beasts did not choose to come.
+
+  The beast of Sofala is not sent north. The canal-masters say there is no barge that will hold it and no reason to try. The elder clerk sits by the third slipway in the evenings and enters its health himself, though Wei Heng could. Health: good. It comes up to look at him, and goes down again.

@@ -1,0 +1,73 @@
+schema: 2
+id: a-course-of-mathematics-by-letter
+kind: book
+status: draft
+title: "A Course of Mathematics by Letter, to a Young Woman Who Keeps Her Father’s Shop"
+spine: "BY LETTER"
+author: "Thomas Hindmarsh, teacher of the mathematics, at the Head of the Side"
+date: { year: 1791, display: "Newcastle upon Tyne, 1791" }
+
+stratum: 0
+class: 5
+division: 0
+mark: HIN
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [19, 12, 1.2]
+  mass_kg: 0.18
+  binding: "a thin octavo, one of four alike, in grey-blue sugar-paper boards with a calf spine, the letters copied fair by the writer and the gatherings tied in at the fold with linen thread; BY LETTER inked on a paper label, and the book numeral in roman on a small paper plate at the head of the spine"
+  cover: "A slim book in boards covered with soft grey-blue sugar-paper, the kind grocers wrap loaf sugar in, gone furry and pale at the corners. The spine is a strip of plain brown calf. A small paper label on the front, ruled in red ink, reads BY LETTER in a careful schoolmaster’s capitals. One board carries a faint ring where a candlestick once stood on it."
+  condition: worn
+  colour: "grey-blue"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: orrery
+tells: [imprint-checks]
+
+text: |
+  *To Miss Jane Robson, at the late Mr Robson’s shop on the Quayside. Head of the Side, Saturday, 6th March 1790.* Madam, I was sorry to hear of your father, and glad to hear the shop is not to be sold. You ask whether nineteen is too old to learn book-keeping. It is three years older than I was. Begin with three books: a Waste-Book, a Journal and a Ledger.
+
+  *Saturday, 13th March.* Your Waste-Book is admirable; it wastes nothing, not even the price of the string. Your Journal is a novel. In the Journal every line has one Debtor and one Creditor, and no feelings: *Cash Dr. to Nails, for nails sold this day.* Not *Mr Charlton came in, very civil, and took a hundred of tenpenny on account.* That goes in the Waste-Book, where it belongs.
+
+  *Saturday, 17th April.* Your Ledger balances to a farthing, and I have nothing to correct, which is new to me, and I find I do not care for it. So: the rule of three. If seven hundred of tenpenny nails cost five shillings and tenpence, what do thirty hundred cost? Make the money into pence, seventy; by thirty, 2,100; by seven, 300 pence: one pound five shillings.
+
+  *Saturday, 1st May.* Interest, madam, which is the rent of money, and the first thing a tradesman should know is what you are owed, and by whom. Mr Charlton’s account runs at five in the hundred by the year; on forty pounds for seven months it is, by the rule of three, one pound three shillings and fourpence. You say it seems a great deal for his keeping a hundred of nails out of your drawer. Consider that it is also a great deal for his having them. Send me the same sum at four in the hundred, and tell me which of you the difference favours.
+
+  *Saturday, 22nd May.* Fractions, and you are afraid of them, and need not be. A fraction is a rule of three that has not yet been told its number. Half a hundredweight of iron at fourteen shillings the hundredweight is seven shillings, and so is fourteen shillings divided by two, and so is fourteen shillings multiplied by a half. Learn that the three are one sentence in three dialects, and you may buy and sell in whichever the customer speaks. Mr Charlton speaks quarters.
+
+  ---
+
+  *Saturday, 5th June.* You ask why the rule works, and say you will not use a rule you cannot see to the bottom of. Then you must have Euclid, and I send him by the carrier: the first six books, the Glasgow edition, with my notes, which you may disregard. Read him after the shutters are up. A candle-end will do. He is not long at a sitting.
+
+  *Saturday, 24th July.* The first proposition of Euclid, madam: to make an equilateral triangle on a given line. You have done it with the compasses from your father’s drawer, and ask whether the compasses are not cheating, since Euclid has a ruler and a circle and no drawer. They are not. The compasses are only the circle, made of brass so that it will keep still. Draw the figure three times, on three lines of three lengths, and see whether the third can be made to disagree.
+
+  *Saturday, 18th September.* You are over the Asses’ Bridge, the fifth proposition, where most of my young gentlemen fall in. You did it, you say, by drawing the triangle on the back of a nail-paper and folding it. Euclid would not allow it. I allow it. Go on to the forty-seventh, and when you have it, measure the diagonal of your counter, and see.
+
+  *Saturday, 27th November.* Your counter is six feet by two and a half, and its diagonal six and a half, as you found with a tape and then by the forty-seventh, and you are vexed that the tape was quicker. The tape will not tell you the diagonal of a counter you have not yet bought. That is the whole use of the mathematics, madam. It measures things that are not here.
+
+  *Saturday, 18th December.* A short letter, for I am hoarse and the school is cold. You asked how the gentlemen at the Custom House reckon the duty on a cargo so quickly. They use the tables of logarithms, which turn multiplication into addition, as a carpenter’s rule turns a length into a mark. Look up the logarithm of each number, add the two, and look up what the sum belongs to. I send you the table, in a hand I cannot answer for, bound with a string through the corner.
+
+  ---
+
+  *Saturday, 15th January 1791.* Miss Robson, your sum for the nails is right and your sum for the hinges is wrong, and I think you know which. You ask what a fluxion is good for in a shop. Nothing, madam, that I can promise. But you asked, and that is what it is for. We begin next Saturday.
+
+  *Saturday, 19th February.* Think of a quantity not as a heap but as a thing flowing, as the Tyne is a quantity of water that is never the same water twice. Its fluxion is the speed of its flowing, and we write it with a dot over the letter, like a fly settled there. The fluxion of a square is twice its side by the side’s fluxion. Do not ask me why yet. Ask me in April.
+
+  *Saturday, 12th March.* You ask for the fluxion of a cube. Take it as I took the square: a side flowing, and three faces of the cube growing with it, one against each face already made. The fluxion is three times the square of the side by the side’s fluxion; it is the rind the cube puts on, and the rind of a cube is three flat slices. The thin edges and the speck at the corner I leave to April, with the rest of my debts. I have set you six shapes to try, and the last, which is a barrel, I have not tried myself.
+
+  *Saturday, 2nd April.* You did not wait for April. Your letter of Wednesday asks what the little increment is at the last moment, when it is no longer something and not yet nothing. I have taught fluxions nineteen years. I have an answer that satisfies the examiners. It does not satisfy you, and on reflection it has stopped satisfying me.
+
+  ---
+
+  *Saturday, 21st May.* Your tea-canisters. You have found by fluxions that a canister with a lid holds most tea for least tin when its height is equal to its breadth across, and you took the sum to the tinman, who says his father made them so. Then his father knew fluxions, or knew tin. I have checked your working. It is right, and neater than mine.
+
+  *Saturday, 11th June.* Your gutters. The ironmonger in the Groat Market sold you a hundred feet of half-round gutter at a price you thought high, and you want to know what slope a gutter ought to have for the rain to run to the pipe and no further. I know of no rule in any book, only the plumbers’ custom of an inch to ten feet. Test the custom with water from the ewer, and write me what you find, for a rule that has never been tried is a rumour.
+
+  *Saturday, 9th July.* You send me three questions this week, and I can answer one. The other two I carried to a gentleman at Sunderland with a better library. He can answer neither, and asks whether you would correspond with him. I said I would put it to you. I did not say that I should mind.
+
+  *Saturday, 6th August.* The Sunderland gentleman has written to you himself, you tell me, and I am not to read the letter, which I take in good part. He lent you a volume of the Philosophical Transactions, and you have found a misprint in it, a figure transposed in a table of pendulum lengths for the several latitudes. Tell him, and not me. I have read printed mathematics for nineteen years and found a misprint in it once, and that, I afterwards saw, was a fly.
+
+  *Saturday, 3rd September.* Madam, I have a question for you this week, and I do not know the answer. You have chains hanging in your window from two hooks. What curve does a hanging chain make? The old writers say a parabola. I have looked at yours from the street, a long while, and I do not believe them. Send me your sum by Wednesday. I shall be at home.

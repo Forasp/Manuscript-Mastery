@@ -1,0 +1,51 @@
+schema: 2
+id: the-mind-at-work
+kind: book
+status: draft
+title: "The Mind at Work"
+spine: "THE MIND AT WORK · BALLARD"
+author: "Edith Ballard"
+date: { year: 1899, display: "Manchester, 1899" }
+
+stratum: 0
+class: 1
+division: 45
+mark: BAL
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [19, 12.5, 2.4]
+  mass_kg: 0.42
+  binding: "publisher’s plum cloth over boards, the title blocked in black on the spine; wove paper, with a folding chart tipped in at the back"
+  cover: "A sober octavo in plum-coloured cloth, faded to brown along the spine where the sun reached it. The front board is plain but for a small blind-stamped device: a ruled square with a single dot set off-centre inside it. A folding chart of wavering lines on squared paper pokes from the back. On the front pastedown, a printed label: Ancoats Board School, Teachers’ Library, and a date stamp, many times over."
+  condition: worn
+  colour: "plum"
+
+length: excerpt
+yield: { read: 1, shelve: 1 }
+room: memory-theatre
+tells: [imprint-checks]
+
+text: |
+  *Studies of Attention among the Mill-Hands and Schoolchildren of Ancoats. From the fourth chapter.*
+
+  I asked forty children to watch one shelf in their schoolroom for a week, and to tell me each afternoon what was on it. A second shelf, across the room, I asked them nothing about.
+
+  They saw every change on the first: a pen moved, a primer turned spine-in. Of the second, after seven days, not one could tell me anything. It had not changed. It had gone grey to them, as though dust had settled on their seeing.
+
+  In the second week I told the forty that anything on the shelf might be moved, and that the first to say what it was should have a penny. The result was not what a schoolmaster would hope. They looked harder for three days, and saw more; and on the fourth day the shelf had gone grey again, penny or none. A reward will buy a week of looking. It will not buy a habit.
+
+  I put the question another way to a class of the youngest, who are scarcely out of the infants’ room. I moved the clock a foot to the left. They did not mention it for four days, though they looked at it a hundred times a day to see whether it was time to go home. When I asked one of them, a girl with a plait, what the clock had been doing, she said, quite kindly, that it was a clock. She meant that it had not needed noticing.
+
+  At the mill the same thing is better seen. A weaver at her looms in a shed that would split a stranger’s head hears nothing of the noise, and a very great deal else: she hears a shuttle begin to tire three looms off, a belt begin to slip, and a word spoken at her elbow by a woman who has not raised her lips. The weavers of Ancoats talk in that shed with their mouths alone, and a stranger cannot read them. I have been the stranger.
+
+  I asked the overlooker of one such shed, a patient man named Birtles, how he knew a loom was going wrong before it broke. He said he did not know it, and that it was not his ears. It was a thing he kept in the back of his head, like a tune, and the tune changed. I asked how long it took to learn. He said it took a year to learn and a week to lose, if you went to a quieter shed.
+
+  Professor James’s admirers tell me attention is a kind of choosing. I have come to think it is a kind of housekeeping. It is not a lamp shone on things. It is a hand kept on them. Take the hand away, and things do not vanish. They go grey first.
+
+  To the schoolmistress, then, this advice. Do not tell a child to attend. A child told to attend will look at your face, which is the one thing in the room certain to hold still. Give her a thing to keep: the plant on the sill, the day’s weather, the fire. Ask on Friday what became of it. A child who has kept a thing for a week has got the habit of keeping, and may be left to apply it to her sums.
+
+  I should add that I cannot say the second shelf was seen by no one. I asked the children nothing about it, and so I was told nothing, and a thing not named is not always a thing not seen. I have no instrument by which to tell the two apart. A child may keep a hand on a shelf for years and never be asked what it holds, and I record only what the forty said to me, and not what they did not say.
+
+  I have set all this in the fourth chapter because it is the part of my work that the mill-hands and the children would most readily know again. The rest of the book is tables, and tables are for other readers. Here at least I have tried to write as the Ancoats women talk in the shed, with the whole face, and without raising the voice. If the page has gone grey by the time you reach this line, the fault is the printer’s and mine, and not the shed’s.

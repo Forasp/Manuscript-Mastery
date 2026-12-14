@@ -1,0 +1,90 @@
+schema: 2
+id: shelf-dedications
+kind: book
+status: draft
+review: [egyptian-reader]
+title: "The Names of the Shelves, as Dedicated"
+spine: "DED · c"
+author: "The Second Keeper (Iuty of Djedu)"
+date: { year: null, display: "the Margin, the Second Keeping, by the reckoning of the Nile" }
+
+stratum: 0
+class: 0
+division: 1
+mark: DED
+form: c
+
+language: egyptian
+physical:
+  dimensions_cm: [34, 10, 10]
+  mass_kg: 0.8
+  binding: "twenty-three papyrus rolls, each wound on a thin rod in its own lidded cylindrical case of cedar, the lid tied down with flax round a bone toggle; the roll’s number written in red ink on the case’s shoulder, as on a storage jar; the house’s open hand stamped small in black at the foot of every column"
+  cover: "A long cylinder of reddish cedar, smooth with handling, its lid tied down with pale flax cord around a bone toggle. On the shoulder, just below the lid, a short line of hieratic in red ink and a numeral beneath it, like the label on the shoulder of a storage jar. A faint pale ring stains the base, as if it once stood on a damp floor. Near the base, a small black stamp of an open hand."
+  condition: sound
+  colour: "reddish cedar"
+
+length: excerpt
+yield: { read: 2, shelve: 1 }
+room: vestibule
+tells: [imprint-checks]
+
+text: |
+  The shelves of the house, as I have dedicated them, one by one, as the storehouses of a temple are dedicated: each named, water poured before it, and its number and its contents written on its end, as one writes on the shoulder of a jar. Here are the names, so that the keeper who comes after need not guess them.
+
+  The shelf of the third bay, second from the floor. Its name: It-Rests-in-Order. Water poured before it in Year 1, in the season of Inundation, on the day I reckoned for the new moon, there being none to see. It holds: accounts of grain, nine rolls; the inventory of a storehouse, one roll, damaged at the edge. Written on its end, that no one need open it to know.
+
+  The shelf of the third bay, lowest. Its name: Its-Weight-Is-Its-Worth. Water poured before it in Year 1. It holds, until the trays under the house are made: tablets of clay from a people beyond the desert, forty-one, in a script of wedges. I cannot read them. I can count them, and they are heavy, so they are low.
+
+  ---
+
+  The shelf of the first bay, highest. Its name: Nearest-the-Light. Water poured before it in Year 2. It holds: letters, on sherds and on scraps of papyrus, sixty-three; the account of what a household owed its baker, one, marked paid. I put them high, so that they would be the first thing the light reaches.
+
+  The shelf of the second bay, middle. Its name: Firm-in-Its-Place. Water poured before it in Year 2. It holds: a thing I have no word for, fourteen of them. Leaves of papyrus, or of skin, folded and sewn together at one side between boards, so that nine rolls go into a thing a hand can hold. I do not approve. I have dedicated it anyway. It is not its fault.
+
+  The shelf of the fourth bay, all of it. Its name: The-Counted-Are-Content. Water poured before it in Year 3. It holds: cords, knotted, left on this shelf by a keeper before me, and counted, it seems, though not in any way I was taught. I do not read them. I have not moved them. I poured the water carefully, so as not to wet the knots.
+
+  ---
+
+  The shelf of the fifth bay, second from the top. Its name: Its-Mouth-Is-Sealed. Water poured before it in Year 4. It holds: rolls in tongues nobody can read, twenty, waiting. On its end I have written their number and not their contents, which I do not know. It is the only shelf in the house that does not tell the truth about itself. It is not lying. It is waiting.
+
+  The shelf of the first bay, lowest. Its name: For-Whoever-Comes-After. Water poured before it in Year 6. It holds: nothing. I have kept it empty, and dedicated it so, for the keeper after me, who will bring things of their own that do not fit my shelves. It is a poor storehouse that has no room for the next harvest.
+
+  The shelf of the first bay, second from the floor. Its name: Twice-Told-Is-Told. Water poured before it in Year 3. It holds: copies, two of each, forty-four rolls in all, of which I have kept both because I cannot say which is the better. I have written on its end the number of the pairs and not of the rolls, so that no one counts twenty-two and thinks the house short.
+
+  The shelf of the second bay, highest. Its name: Out-of-the-Light. Water poured before it in Year 3. It holds: rolls written in an ink that fades in the light, nineteen, each wrapped in linen. There is no sun here to fade them, I know it. But ink has habits, and I respect them as I respect a man’s habit of rising early.
+
+  The shelf of the second bay, lowest. Its name: The-Heavy-Are-Patient. Water poured before it in Year 4. It holds: inscribed stones, each the length of a forearm, seven, cut with a sign that is not a letter. They are heavier than the clay and have no cracks. I have laid a little sand beneath them against the cold of the floor, which I take on trust to be cold.
+
+  ---
+
+  The shelf of the third bay, third from the floor. Its name: The-Small-Account. Water poured before it in Year 4. It holds: lists, on potsherds, of what was bought and sold at a market in a town I do not know, eighty-eight sherds. The prices are in a coin I have never seen. I have not tried to read the prices. I have counted the sherds, which is the only part of the account that cannot be disputed.
+
+  The shelf of the third bay, highest. Its name: High-and-Dry. Water poured before it in Year 4. It holds: papyri of the driest kind, cracked at the folds, the most fragile in the house, thirty-two, each in its own sleeve of reed matting. I did not wish them to touch one another. They have not said what they think of this.
+
+  The shelf of the fourth bay, upper half. Its name: Hands-Not-Ours. Water poured before it in Year 5. It holds: rolls written by scribes of other storehouses than mine, with the marks of their owners at the head, seventeen. It is a courtesy to keep an owner’s mark as it came. Their owners are not here to be offended, but I keep the courtesy regardless.
+
+  ---
+
+  The shelf of the fifth bay, lowest. Its name: Under-the-Rest. Water poured before it in Year 5. It holds: rolls that arrived wet and were dried, and are not yet unrolled for fear that they will break, twelve, each tied with a strip of linen. I have written *dried* and the day on the end of each. When their time comes I shall write *opened*, or *broken*, and count them either way.
+
+  The shelf of the first bay, third from the floor. Its name: Not-Yet-Answered. Water poured before it in Year 5. It holds: letters sealed in clay and never opened, nine, from writers who did not wait. I have not broken the seals. A seal is a sentence of its own, and I find it rude to read ahead of the one it was written to.
+
+  The shelf of the second bay, second from the floor. Its name: Kept-for-the-Eye. Water poured before it in Year 5. It holds: rolls of pictures, plants and beasts and the dead, in red and black, twenty-six, with no words but the little words on the edges naming each beast. I have put them where a reader who has no tongue in common with me may still be served. A picture is read the same in every tongue, or is believed to be.
+
+  ---
+
+  The shelf of the fifth bay, third from the top. Its name: The-Short-Are-Not-Slighted. Water poured before it in Year 6. It holds: rolls of a single column, none longer than a forearm, ninety-one: receipts, orders, a school exercise in a child’s hand. I put them together because the long rolls were crowding them. A short roll is a whole roll.
+
+  The shelf of the third bay, fourth from the floor. Its name: Wait-Your-Turn. Water poured before it in Year 6. It holds: whatever has come in and is not yet entered on the long roll, until it is entered. The number on its end is rewritten every day, and I have worn the wood there with the rewriting. It is the one shelf over which I pour water twice, since what it holds is never the same.
+
+  The shelf of the first bay, fourth from the floor. Its name: The-Hand’s-Own. Water poured before it in Year 6. It holds: no writings. It holds my reeds, forty, sorted by thickness, and nine cakes of ink, black and red, and my palette, and the jar for water. A scribe who dedicates a shelf for his rolls and none for his tools sets his hand above his work, and I would not have it said.
+
+  ---
+
+  The shelf of the first bay, fifth from the floor, just under the highest. Its name: Songs-Without-Singers. Water poured before it in Year 7. It holds: rolls of verses, praises and laments, seventeen. I cannot sing them. I have counted the lines of each and written the number on its end, the tune being a thing that is not counted.
+
+  The shelf of the fifth bay, highest. Its name: As-Long-as-a-Man. Water poured before it in Year 7. It holds: the longest rolls in the house, nine, each wound upon a core of cedar, the longest twelve paces when unrolled. I have measured them with my feet, which is the measure I trust. They take two hands to carry and a day to put back.
+
+  The half-shelf of the third bay, between the second and the third from the floor. Its name: The-Half-Shelf-Also-Counts. Water poured before it in Year 7. It holds: one roll, broken in two, each part lying on its own side of the shelf. I have not tried to mend it. I have written *one roll, in two parts* on its end, since both counts are true and a shelf may keep both.
+
+  These are the names. The words I said over each are in their own book; the numbers are on the long roll. If a later keeper moves the shelves, the names go with them: a shelf is what it holds and what it was called, not where it stands. Pour water when you move one. Not much. It is a courtesy, not a flood.

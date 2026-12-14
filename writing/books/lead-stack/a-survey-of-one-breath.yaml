@@ -1,0 +1,65 @@
+schema: 2
+id: a-survey-of-one-breath
+kind: book
+status: draft
+title: "A Survey of One Breath"
+title_original: "Descriptio unius spiritus"
+spine: "DESCRIPTIO UNIUS SPIRITUS"
+author: "The Exchequer of the Unending Survey"
+date: { year: 1342, display: "Norwich, in the Survey’s 257th year" }
+
+stratum: 4
+class: 3
+division: 40
+mark: BRE
+form: ""
+
+language: latin
+physical:
+  dimensions_cm: [20, 14, 14]
+  mass_kg: 6.8
+  binding: "a small ledger as thick as it is wide, oak boards sheathed in sheet lead and the lead hammered over the edges; inside, some nine hundred leaves of thin parchment written close in a minute hand, every line of them about the same moment"
+  cover: "A small, squat ledger, no bigger than a hand-sized prayer book but as deep as a brick, cased in dented grey lead. It sits on the floor with its corner sunk into the boards. Stamped on the front, in small square capitals: SPIRITUS · I, and below, much smaller, NORWICH. The dust on it lies level and undisturbed."
+  condition: sound
+  colour: "lead grey"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: immovable
+    trigger: carry
+    ends: counter:levitate
+    note: "One breath, entered to the grain. It holds too much to lift."
+yield: { read: 2, shelve: 1 }
+room: lead-stack
+found_in: music-room
+tells: [immovable]
+
+text: |
+  **ONE BREATH.** Entered under the Instruction of Breaths. In the borough of Norwich, in the parish of St Gregory, at the shutter of the house of Margery Thurkell, wool-comber, at first light on St Luke’s day: Alice her daughter, aged nine years, drew one breath.
+
+  It held: of air, as much as would fill a pig’s bladder by a quarter, weighing five grains and somewhat over; of warmth, a little; of the street, smoke from the bakehouse and the smell of wet fleece; of the morning, the light along the shutter and a bell beginning; of herself, the start of a word.
+
+  Of the smoke in it: from the bakehouse of Hugh Aldred, two doors up the street, where the first batch was drawn at the hour before light. It was wood smoke, ash and some beech, and the smell of crust was the larger part of it. The smoke is entered grain by grain with its source, and the baker, who was at his oven and knew nothing of the matter, is entered at his oven.
+
+  Of the fleece: the smell of wet wool, combed that week, with the oil of the combing still in it, which came from the heap on the step where Margery Thurkell had laid it out to air. The heap is entered, and the step, and the damp that had gone into the heap overnight. A very small part of the smell was of the child’s own hair, which had lain against the same wool at supper and kept a little of it.
+
+  Of the shutter: it stood a hand’s breadth open on its hook, the child having opened it herself and been told twice not to. The light along its edge was grey going to yellow, and a part of the breath is the looking at it. The Instruction holds that whatever a breath was taken beside is entered with it, and so the shutter, the hook and the hand’s breadth are all entered here.
+
+  Of the bell: the bell of St Gregory’s, at its first stroke only, thin and a little flat, the ringer being new that year. It is entered as heard, which is to say as a stroke in the air at the shutter and a stroke in the girl, and the two differ by a very little, which is entered also. The second stroke came after the breath was drawn, and is in the volume that holds the next.
+
+  Of the cold: it was an October morning, and the air at the shutter was colder than the air of the room by a degree that the clerks of the weather enter at some length elsewhere. In the breath it is a sharpness at the top of the nose and nothing more. The child shivered once, lightly, and the shiver is entered at the shoulder where it began.
+
+  Of the child at the shutter: Alice stood on a stool of three legs, the sill being high, in a shift and a woollen wrap that had been her cousin’s. Her hair was down and not yet combed. Her feet were bare on the stool, and one toe was curled over its edge, as a toe is that is holding on.
+
+  Of the body that drew it: the ribs rose by about a finger’s breadth, and the air went in over the space of two beats of the heart, a little quicker at the start than at the end. At the top there was a pause no longer than a blink. All this is entered, as the Instruction requires, with the quarter of a bladder and the five grains, and the three agree.
+
+  Of the hour: first light on St Luke’s day, the sky over the roofs going from grey to the colour of pearl, and the sparrows beginning under the eaves. The sparrows are entered in their own volumes, and their breaths in theirs. Here they are entered only as sound within the child’s hearing, which she gave no sign of hearing, and which is entered as unremarked.
+
+  Of what lay beside the breath in the house: on the table behind her, a loaf from yesterday with the knife left in it, and a wooden cup with a ring of milk dried in the bottom. On the settle, a grey cat asleep with her nose in her tail, breathing as slowly as a cat does, and entered in her own volume beside this one. The room is entered to its corners, because a breath is taken in a room and the room is therefore in it.
+
+  Of the length of it: from the first rising of the ribs to the last of the drawing, measured by the clerk against a cord with a stone on its end, held at arm’s length from the shutter, which swung by less than one beat. It was a quiet breath and an ordinary one. The clerk adds that he took particular care over it, since it was the child’s, and she was nine, and the morning was a good one.
+
+  The word was not said. It is entered here at its start, as the Instruction requires. What it might have been is in another volume.
+
+  She let the breath go. That is entered in the following volume, and weighs the same.

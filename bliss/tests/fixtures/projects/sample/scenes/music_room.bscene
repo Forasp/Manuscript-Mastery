@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<scene format="3" name="Music Room" speed_milli="1000">
+  <o name="Camera" pos="0 20000 30000" rot="0 0 0 1000" scale="1000">
+    <c n="Camera" enabled="1000" player="0" dist="30000" height="20000"/>
+  </o>
+  <o name="Music" pos="0 0 0" rot="0 0 0 1000" scale="1000">
+    <c n="AudioSource" clip="tone" volume="500" pitch="1000" loop="1000" bus="1000" play_on_start="1000"/>
+  </o>
+</scene>

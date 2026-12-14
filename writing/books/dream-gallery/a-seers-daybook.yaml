@@ -1,0 +1,59 @@
+schema: 2
+id: a-seers-daybook
+kind: book
+status: draft
+title: "A Seer’s Daybook"
+spine: ""
+author: "the Hill-Watchers"
+date: { year: null, display: "the Hill of the Long Look, kept in the watch-hut through one summer" }
+
+stratum: 1
+class: 1
+division: 70
+mark: SEE
+form: ""
+
+language: watchers-marks
+physical:
+  dimensions_cm: [30, 9, 2]
+  mass_kg: 0.22
+  binding: "narrow leaves of birch bark laced between two slats of ash wood with a rawhide thong; the marks incised with a bone point and rubbed in red ochre, which glints gold in candlelight"
+  cover: "Two long, narrow slats of pale ash wood weathered silver-grey, laced together through bored holes with a dark rawhide thong. Burnt into the top slat, a simple mark: the outline of a hill with an open eye above it and three wavy lines beside the eye like wind. Between the slats, the curled edges of white birch-bark leaves, peeling in papery layers, and on them rows of small incised marks rubbed with red ochre that flickers gold when a light moves. No title anywhere."
+  condition: worn
+  colour: "silver-grey and ochre"
+
+length: excerpt
+yield: { read: 1, shelve: 1 }
+room: dream-gallery
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  *The daybook of the watch on the Hill of the Long Look, kept by whichever of us is awake.*
+
+  **Morning.** Light vision from the west, brief: a bridge not yet built, and a man on it counting his coins. Clearing later.
+
+  **Noon.** Nothing. Sheep.
+
+  **Afternoon.** Heavy vision over the river, the better part of an hour: a city burning, very far off, perhaps not ours. Logged, and taken down to the elders, who said they would think about it, and went to sleep.
+
+  **Evening.** A thin drizzle of small futures, mostly about the harvest. Most will not settle.
+
+  **Night.** Clear. The stars as they are. A great relief.
+
+  **The second day. Morning.** Mist until the third hour, and in the mist, small and quick, a woman running with a loaf under each arm and a bell behind her that has not yet been hung. **Noon.** Sheep, one with opinions. **Afternoon.** Clear. Nothing came, and the elders asked why we had logged nothing, so we logged that. **Night.** The stars as they are.
+
+  **The third day. Morning.** A heavy vision from the east, an hour and more: a harbour with ships along it like the teeth of a comb, every ship flying a flag we do not know. We logged the flags by colour, there being no other way. The elders asked how many ships. We said nineteen, then twenty, then that it moved, and they went to sleep.
+
+  **Of the instruments.** The watch keeps a pole with a rag on it for the wind, a stone with a hollow that holds the rain, and a notched stick for the length of each vision, one notch to the quarter hour. The notched stick is nearly full. Whoever is awake should ask the elders for a new one before the long visions of high summer, which come in a run, like geese.
+
+  **The fourth day. Morning.** A shepherd from the low farms came up with bread and asked the watch what would happen to his flock this year. We told him: sheep. He said he had hoped for more. We said the hill gives what it gives, and showed him the log, which says sheep eleven times, and he went down content, as the sheep were.
+
+  **The fifth day. Afternoon.** Light vision over the near field: the barley standing, and a woman in it who looked up as if called, and looked a long while at nothing, and went on reaping. It was not a thing that will happen. It was a thing that was happening, to someone, somewhere else, and we saw it by the same sideways road. Logged as reaper, elsewhere.
+
+  **Of the hut.** The hut has a turf roof, one door to the west, a fire-pit, and a peg for each of us to hang his cloak and his patience. There is a bench, which nobody sits on after dark. The watch looks at the valley through a slit in the wall no wider than a hand, and sees through it what the hill sees, which is what is seen without the slit, but steadier.
+
+  **The sixth day. Evening.** A thin drizzle of small futures again: a cow, a wedding, an argument over a gatepost, a child’s first tooth. Most will not settle. One settled before the next hour, and was the cow. We have written it down as the first thing to come true this season, and the elders have told us not to make anything of it.
+
+  **The last day of the watch.** The relief watch came up from the low houses with bread and a great many questions. We gave them the pole, the stone, the new notched stick and the log, and told them the hill is mostly sheep. They asked what the rest was. We said: weather. The elders say this is not an answer, and the hill has never minded.
+
+  *Kept by the watch, who do not sleep on the Hill.*

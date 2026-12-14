@@ -1,0 +1,1412 @@
+{
+ "room": "keepers-quarters",
+ "title": "The Keepers' Study",
+ "size_m": [
+  16,
+  14,
+  6
+ ],
+ "area_m2": 224,
+ "floors": 2,
+ "origin": "main floor centre; north +Y, east +X; Blender metres (engine: -x, z, y)",
+ "pieces": [
+  {
+   "mesh": "SM_Floor_Planks_4m",
+   "pos": [
+    -6.0,
+    -5.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Planks_4m",
+   "pos": [
+    -6.0,
+    -1.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Planks_4m",
+   "pos": [
+    -6.0,
+    3.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Planks_2m",
+   "pos": [
+    -7.0,
+    6.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Planks_2m",
+   "pos": [
+    -5.0,
+    6.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Planks_4m",
+   "pos": [
+    -2.0,
+    -5.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Planks_4m",
+   "pos": [
+    -2.0,
+    -1.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Planks_4m",
+   "pos": [
+    -2.0,
+    3.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Planks_2m",
+   "pos": [
+    -3.0,
+    6.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Planks_2m",
+   "pos": [
+    -1.0,
+    6.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Planks_4m",
+   "pos": [
+    2.0,
+    -5.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Planks_4m",
+   "pos": [
+    2.0,
+    -1.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Planks_4m",
+   "pos": [
+    2.0,
+    3.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Planks_2m",
+   "pos": [
+    1.0,
+    6.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Planks_2m",
+   "pos": [
+    3.0,
+    6.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Planks_4m",
+   "pos": [
+    6.0,
+    -5.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Planks_4m",
+   "pos": [
+    6.0,
+    -1.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Planks_4m",
+   "pos": [
+    6.0,
+    3.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Planks_2m",
+   "pos": [
+    5.0,
+    6.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Planks_2m",
+   "pos": [
+    7.0,
+    6.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    -6.0,
+    -5.0,
+    6
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    -6.0,
+    -1.0,
+    6
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    -6.0,
+    3.0,
+    6
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Plaster_2m",
+   "pos": [
+    -7.0,
+    6.0,
+    6
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Plaster_2m",
+   "pos": [
+    -5.0,
+    6.0,
+    6
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    -2.0,
+    -5.0,
+    6
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    -2.0,
+    -1.0,
+    6
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    -2.0,
+    3.0,
+    6
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Plaster_2m",
+   "pos": [
+    -3.0,
+    6.0,
+    6
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Plaster_2m",
+   "pos": [
+    -1.0,
+    6.0,
+    6
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    2.0,
+    -5.0,
+    6
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    2.0,
+    -1.0,
+    6
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    2.0,
+    3.0,
+    6
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Plaster_2m",
+   "pos": [
+    1.0,
+    6.0,
+    6
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Plaster_2m",
+   "pos": [
+    3.0,
+    6.0,
+    6
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    6.0,
+    -5.0,
+    6
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    6.0,
+    -1.0,
+    6
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    6.0,
+    3.0,
+    6
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Plaster_2m",
+   "pos": [
+    5.0,
+    6.0,
+    6
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Plaster_2m",
+   "pos": [
+    7.0,
+    6.0,
+    6
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Wall_Panelled_4m_6",
+   "pos": [
+    -6.0,
+    -7.0,
+    0
+   ],
+   "yaw": 180
+  },
+  {
+   "mesh": "SM_Wall_Portal_P1_4m",
+   "pos": [
+    -2.0,
+    -7.0,
+    0
+   ],
+   "yaw": 180
+  },
+  {
+   "mesh": "SM_PortalDoor_Leaf_L",
+   "pos": [
+    -0.8,
+    -6.81,
+    0
+   ],
+   "yaw": 180
+  },
+  {
+   "mesh": "SM_PortalDoor_Leaf_R",
+   "pos": [
+    -3.2,
+    -6.81,
+    0
+   ],
+   "yaw": 180
+  },
+  {
+   "mesh": "SM_Portal_Threshold",
+   "pos": [
+    -2.0,
+    -7.0,
+    0
+   ],
+   "yaw": 180
+  },
+  {
+   "mesh": "SM_Wall_Panelled_4m_6",
+   "pos": [
+    2.0,
+    -7.0,
+    0
+   ],
+   "yaw": 180
+  },
+  {
+   "mesh": "SM_Wall_Panelled_4m_6",
+   "pos": [
+    6.0,
+    -7.0,
+    0
+   ],
+   "yaw": 180
+  },
+  {
+   "mesh": "SM_Wall_Window_W2_2m_Tall",
+   "pos": [
+    -7.0,
+    7.0,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "mesh": "SM_Window_W2",
+   "pos": [
+    -7.0,
+    7.0,
+    0.9
+   ],
+   "yaw": 0
+  },
+  {
+   "mesh": "SM_Wall_Panelled_2m_Tall",
+   "pos": [
+    -5.0,
+    7.0,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "mesh": "SM_Wall_Window_W2_2m_Tall",
+   "pos": [
+    -3.0,
+    7.0,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "mesh": "SM_Window_W2",
+   "pos": [
+    -3.0,
+    7.0,
+    0.9
+   ],
+   "yaw": 0
+  },
+  {
+   "mesh": "SM_Wall_Panelled_2m_Tall",
+   "pos": [
+    -1.0,
+    7.0,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "mesh": "SM_Wall_Window_W2_2m_Tall",
+   "pos": [
+    1.0,
+    7.0,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "mesh": "SM_Window_W2",
+   "pos": [
+    1.0,
+    7.0,
+    0.9
+   ],
+   "yaw": 0
+  },
+  {
+   "mesh": "SM_Wall_Panelled_2m_Tall",
+   "pos": [
+    3.0,
+    7.0,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "mesh": "SM_Wall_Window_W2_2m_Tall",
+   "pos": [
+    5.0,
+    7.0,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "mesh": "SM_Window_W2",
+   "pos": [
+    5.0,
+    7.0,
+    0.9
+   ],
+   "yaw": 0
+  },
+  {
+   "mesh": "SM_Wall_Panelled_2m_Tall",
+   "pos": [
+    7.0,
+    7.0,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "mesh": "SM_Wall_Panelled_4m_6",
+   "pos": [
+    -8.0,
+    -5.0,
+    0
+   ],
+   "yaw": 90
+  },
+  {
+   "mesh": "SM_Wall_Portal_P1_4m",
+   "pos": [
+    -8.0,
+    -1.0,
+    0
+   ],
+   "yaw": 90
+  },
+  {
+   "mesh": "SM_PortalDoor_Leaf_L",
+   "pos": [
+    -7.81,
+    -2.2,
+    0
+   ],
+   "yaw": 90
+  },
+  {
+   "mesh": "SM_PortalDoor_Leaf_R",
+   "pos": [
+    -7.81,
+    0.2,
+    0
+   ],
+   "yaw": 90
+  },
+  {
+   "mesh": "SM_Portal_Threshold",
+   "pos": [
+    -8.0,
+    -1.0,
+    0
+   ],
+   "yaw": 90
+  },
+  {
+   "mesh": "SM_Wall_Panelled_4m_6",
+   "pos": [
+    -8.0,
+    3.0,
+    0
+   ],
+   "yaw": 90
+  },
+  {
+   "mesh": "SM_Wall_Panelled_2m_Tall",
+   "pos": [
+    -8.0,
+    6.0,
+    0
+   ],
+   "yaw": 90
+  },
+  {
+   "mesh": "SM_Wall_Panelled_4m_6",
+   "pos": [
+    8.0,
+    -5.0,
+    0
+   ],
+   "yaw": -90
+  },
+  {
+   "mesh": "SM_Wall_Panelled_4m_6",
+   "pos": [
+    8.0,
+    -1.0,
+    0
+   ],
+   "yaw": -90
+  },
+  {
+   "mesh": "SM_Wall_Panelled_4m_6",
+   "pos": [
+    8.0,
+    3.0,
+    0
+   ],
+   "yaw": -90
+  },
+  {
+   "mesh": "SM_Wall_Panelled_2m_Tall",
+   "pos": [
+    8.0,
+    6.0,
+    0
+   ],
+   "yaw": -90
+  },
+  {
+   "mesh": "SM_MapChest",
+   "pos": [
+    -5.5,
+    3.0,
+    0
+   ],
+   "yaw": 90,
+   "note": "Flett's sea-chest (stand-in, E puzzle)"
+  },
+  {
+   "mesh": "SM_ReadingDesk",
+   "pos": [
+    -6.0,
+    5.6,
+    0
+   ],
+   "yaw": 180,
+   "note": "the study"
+  },
+  {
+   "mesh": "SM_Chair",
+   "pos": [
+    -6.0,
+    4.8,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "mesh": "SM_Fireplace",
+   "pos": [
+    7.85,
+    4.0,
+    0
+   ],
+   "yaw": -90,
+   "note": "the small kitchen range"
+  },
+  {
+   "mesh": "SM_OilJar",
+   "pos": [
+    7.4,
+    4.0,
+    0.9
+   ],
+   "yaw": 0.0,
+   "note": "the kettle (stand-in; it boils on S)"
+  },
+  {
+   "mesh": "SM_Mezzanine_4m",
+   "pos": [
+    2.0,
+    -5.0,
+    3
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Mezzanine_4m",
+   "pos": [
+    6.0,
+    -5.0,
+    3
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Railing_4m",
+   "pos": [
+    2.0,
+    -2.96,
+    3
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Railing_4m",
+   "pos": [
+    6.0,
+    -2.96,
+    3
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Post_3m",
+   "pos": [
+    0.12,
+    -3.12,
+    0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ladder_Fixed_3m",
+   "pos": [
+    1.0,
+    -2.4,
+    0
+   ],
+   "yaw": 180
+  },
+  {
+   "mesh": "SM_Cot",
+   "pos": [
+    4.0,
+    -6.0,
+    3
+   ],
+   "yaw": 0,
+   "note": "the bedroom (loft)"
+  },
+  {
+   "mesh": "SM_Bookcase_Standard",
+   "pos": [
+    7.79,
+    -2.1,
+    0.0
+   ],
+   "yaw": -90,
+   "stratum": null
+  },
+  {
+   "mesh": "SM_Bookcase_Standard",
+   "pos": [
+    7.79,
+    -1.1,
+    0.0
+   ],
+   "yaw": -90,
+   "stratum": null
+  },
+  {
+   "mesh": "SM_Bookcase_Standard",
+   "pos": [
+    -7.79,
+    -6.3,
+    0.0
+   ],
+   "yaw": 90,
+   "stratum": null
+  },
+  {
+   "mesh": "SM_Bookcase_Standard",
+   "pos": [
+    -7.79,
+    -5.3,
+    0.0
+   ],
+   "yaw": 90,
+   "stratum": null
+  },
+  {
+   "mesh": "SM_Bookcase_Standard",
+   "pos": [
+    7.79,
+    -6.1,
+    0.0
+   ],
+   "yaw": -90,
+   "stratum": null
+  },
+  {
+   "mesh": "SM_Bookcase_Standard",
+   "pos": [
+    7.79,
+    -5.1,
+    0.0
+   ],
+   "yaw": -90,
+   "stratum": null
+  },
+  {
+   "mesh": "SM_Bookcase_Standard",
+   "pos": [
+    0.9,
+    -6.79,
+    3
+   ],
+   "yaw": 180,
+   "stratum": null
+  },
+  {
+   "mesh": "SM_Bookcase_Standard",
+   "pos": [
+    1.9,
+    -6.79,
+    3
+   ],
+   "yaw": 180,
+   "stratum": null
+  },
+  {
+   "mesh": "SM_Bookcase_Standard",
+   "pos": [
+    6.1,
+    -6.79,
+    3
+   ],
+   "yaw": 180,
+   "stratum": null
+  },
+  {
+   "mesh": "SM_Bookcase_Standard",
+   "pos": [
+    7.1,
+    -6.79,
+    3
+   ],
+   "yaw": 180,
+   "stratum": null
+  },
+  {
+   "mesh": "SM_HangingLamp",
+   "pos": [
+    0,
+    1,
+    4.6
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Bookcase_Standard",
+   "pos": [
+    0.7,
+    -6.79,
+    0.0
+   ],
+   "yaw": 180,
+   "stratum": null
+  },
+  {
+   "mesh": "SM_Bookcase_Standard",
+   "pos": [
+    -7.79,
+    1.7,
+    0.0
+   ],
+   "yaw": 90,
+   "stratum": null
+  },
+  {
+   "mesh": "SM_Bookcase_Standard",
+   "pos": [
+    -7.79,
+    2.7,
+    0.0
+   ],
+   "yaw": 90,
+   "stratum": null
+  },
+  {
+   "mesh": "SM_Bookcase_Standard",
+   "pos": [
+    -7.79,
+    3.7,
+    0.0
+   ],
+   "yaw": 90,
+   "stratum": null
+  },
+  {
+   "mesh": "SM_Bookcase_Standard",
+   "pos": [
+    -7.79,
+    4.7,
+    0.0
+   ],
+   "yaw": 90,
+   "stratum": null
+  },
+  {
+   "mesh": "SM_Bookcase_Standard",
+   "pos": [
+    -6.9,
+    -6.79,
+    0.0
+   ],
+   "yaw": 180,
+   "stratum": null
+  },
+  {
+   "mesh": "SM_Bookcase_Standard",
+   "pos": [
+    -5.9,
+    -6.79,
+    0.0
+   ],
+   "yaw": 180,
+   "stratum": null
+  },
+  {
+   "mesh": "SM_Bookcase_Standard",
+   "pos": [
+    -4.9,
+    -6.79,
+    0.0
+   ],
+   "yaw": 180,
+   "stratum": null
+  },
+  {
+   "mesh": "SM_Bookcase_Standard",
+   "pos": [
+    1.7,
+    -6.79,
+    0.0
+   ],
+   "yaw": 180,
+   "stratum": null
+  },
+  {
+   "mesh": "SM_Bookcase_Standard",
+   "pos": [
+    2.7,
+    -6.79,
+    0.0
+   ],
+   "yaw": 180,
+   "stratum": null
+  },
+  {
+   "mesh": "SM_Rug_Indigo",
+   "pos": [
+    -1.5,
+    0.9,
+    0
+   ],
+   "yaw": 90,
+   "note": "the nook"
+  },
+  {
+   "mesh": "SM_ReadingDesk",
+   "pos": [
+    -1.6,
+    1.0,
+    0
+   ],
+   "yaw": 90,
+   "note": "a keeper's study desk, side-on"
+  },
+  {
+   "mesh": "SM_Chair",
+   "pos": [
+    -0.85,
+    0.75,
+    0
+   ],
+   "yaw": 68,
+   "note": "pushed back from the desk"
+  },
+  {
+   "mesh": "SM_OilLamp_Desk",
+   "pos": [
+    -1.75,
+    1.42,
+    0.762
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Papers_Scatter_A",
+   "pos": [
+    -1.55,
+    0.85,
+    0.762
+   ],
+   "yaw": 105
+  },
+  {
+   "mesh": "SM_LetterBundle",
+   "pos": [
+    -1.8,
+    0.55,
+    0.762
+   ],
+   "yaw": 20
+  },
+  {
+   "mesh": "SM_Inkwell",
+   "pos": [
+    -1.38,
+    1.3,
+    0.762
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Quill",
+   "pos": [
+    -1.32,
+    1.18,
+    0.762
+   ],
+   "yaw": 140
+  },
+  {
+   "mesh": "SM_BookBundle_Tied_A",
+   "pos": [
+    -2.3,
+    0.35,
+    0
+   ],
+   "yaw": 30,
+   "note": "set down by the desk"
+  },
+  {
+   "mesh": "SM_ReadingDesk",
+   "pos": [
+    1.2,
+    2.3,
+    0
+   ],
+   "yaw": 0,
+   "note": "a keeper's study desk"
+  },
+  {
+   "mesh": "SM_Chair",
+   "pos": [
+    1.35,
+    1.45,
+    0
+   ],
+   "yaw": -18,
+   "note": "pushed back, askew"
+  },
+  {
+   "mesh": "SM_OilLamp_Desk",
+   "pos": [
+    0.75,
+    2.45,
+    0.762
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Papers_Scatter_A",
+   "pos": [
+    1.35,
+    2.25,
+    0.762
+   ],
+   "yaw": -10
+  },
+  {
+   "mesh": "SM_Mug",
+   "pos": [
+    1.65,
+    2.5,
+    0.762
+   ],
+   "yaw": 30,
+   "note": "cold tea"
+  },
+  {
+   "mesh": "SM_Candlestick",
+   "pos": [
+    1.72,
+    2.12,
+    0.762
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_SideTable",
+   "pos": [
+    4.625,
+    -5.075,
+    0.0
+   ],
+   "yaw": 180,
+   "note": "dressing (auto)"
+  },
+  {
+   "mesh": "SM_TeaTray",
+   "pos": [
+    4.625,
+    -5.075,
+    0.65
+   ],
+   "yaw": 180,
+   "note": "dressing (auto)"
+  },
+  {
+   "mesh": "SM_ArmChair",
+   "pos": [
+    5.325,
+    -4.875,
+    0.0
+   ],
+   "yaw": 340,
+   "note": "dressing (auto)"
+  },
+  {
+   "mesh": "SM_Rug_Rag",
+   "pos": [
+    4.625,
+    -4.775,
+    0.0
+   ],
+   "yaw": 180,
+   "note": "dressing (auto)"
+  },
+  {
+   "mesh": "SM_Rug_Turkey",
+   "pos": [
+    -2.875,
+    4.625,
+    0.0
+   ],
+   "yaw": 0,
+   "note": "dressing (auto)"
+  },
+  {
+   "mesh": "SM_ArmChair",
+   "pos": [
+    -3.425,
+    4.975,
+    0.0
+   ],
+   "yaw": 200,
+   "note": "dressing (auto)"
+  },
+  {
+   "mesh": "SM_SideTable",
+   "pos": [
+    -2.425,
+    5.075,
+    0.0
+   ],
+   "yaw": 0,
+   "note": "dressing (auto)"
+  },
+  {
+   "mesh": "SM_OilLamp_Desk",
+   "pos": [
+    -2.425,
+    5.075,
+    0.65
+   ],
+   "yaw": 0,
+   "note": "dressing (auto)"
+  },
+  {
+   "mesh": "SM_Footstool",
+   "pos": [
+    -3.175,
+    4.175,
+    0.0
+   ],
+   "yaw": 0,
+   "note": "dressing (auto)"
+  },
+  {
+   "mesh": "SM_CoatStand",
+   "pos": [
+    5.625,
+    3.625,
+    0.0
+   ],
+   "yaw": 270,
+   "note": "dressing (auto)"
+  },
+  {
+   "mesh": "SM_Chair_Coat",
+   "pos": [
+    5.625,
+    2.925,
+    0.0
+   ],
+   "yaw": 100,
+   "note": "dressing (auto)"
+  },
+  {
+   "mesh": "SM_ReadingDesk",
+   "pos": [
+    1.625,
+    5.825,
+    0.0
+   ],
+   "yaw": 0,
+   "note": "dressing (auto)"
+  },
+  {
+   "mesh": "SM_Chair",
+   "pos": [
+    1.625,
+    5.175,
+    0.0
+   ],
+   "yaw": 0,
+   "note": "dressing (auto)"
+  },
+  {
+   "mesh": "SM_Papers_Scatter_A",
+   "pos": [
+    2.125,
+    4.825,
+    0.0
+   ],
+   "yaw": 25,
+   "note": "dressing (auto)"
+  }
+ ],
+ "portals": [
+  {
+   "id": "keepers-quarters.front-door",
+   "door": "catalogue-quarters",
+   "to": "catalogue-hall.small-door",
+   "lock": "flag:quarters-key",
+   "pos": [
+    -2.0,
+    -7.0,
+    0
+   ],
+   "yaw": 180,
+   "spawn": [
+    -2.0,
+    -5.25,
+    0
+   ],
+   "spawn_m": 1.6,
+   "door_class": "oak",
+   "stratum_tint": 0
+  },
+  {
+   "id": "keepers-quarters.study-door",
+   "door": "quarters-flett",
+   "to": "flett-shelves.entrance",
+   "lock": "clue:C-26",
+   "pos": [
+    -8.0,
+    -1.0,
+    0
+   ],
+   "yaw": 90,
+   "spawn": [
+    -6.25,
+    -1.0,
+    0
+   ],
+   "spawn_m": 1.6,
+   "door_class": "oak",
+   "stratum_tint": 0
+  }
+ ],
+ "lights": [
+  {
+   "kind": "window",
+   "pos": [
+    -7.0,
+    5.8,
+    3.0
+   ],
+   "yaw": 0,
+   "colour": "#E9E4D6",
+   "strength": 1.4,
+   "range": 10
+  },
+  {
+   "kind": "window",
+   "pos": [
+    -3.0,
+    5.8,
+    3.0
+   ],
+   "yaw": 0,
+   "colour": "#E9E4D6",
+   "strength": 1.4,
+   "range": 10
+  },
+  {
+   "kind": "window",
+   "pos": [
+    1.0,
+    5.8,
+    3.0
+   ],
+   "yaw": 0,
+   "colour": "#E9E4D6",
+   "strength": 1.4,
+   "range": 10
+  },
+  {
+   "kind": "window",
+   "pos": [
+    5.0,
+    5.8,
+    3.0
+   ],
+   "yaw": 0,
+   "colour": "#E9E4D6",
+   "strength": 1.4,
+   "range": 10
+  },
+  {
+   "kind": "point",
+   "pos": [
+    -4,
+    2,
+    2.6
+   ],
+   "colour": "#FFB347",
+   "intensity": 2.2,
+   "range": 7,
+   "note": "study lamp"
+  },
+  {
+   "kind": "point",
+   "pos": [
+    7.2,
+    4.0,
+    1.0
+   ],
+   "colour": "#FF8A3D",
+   "intensity": 1.6,
+   "range": 5,
+   "flicker": 0.25,
+   "note": "the range (unlit until S)"
+  },
+  {
+   "kind": "point",
+   "pos": [
+    0,
+    1,
+    4.5
+   ],
+   "colour": "#FFB347",
+   "intensity": 2.6,
+   "range": 10
+  }
+ ],
+ "markers": [
+  {
+   "id": "keepers-quarters.kettle",
+   "pos": [
+    7.4,
+    4.0,
+    0.9
+   ],
+   "yaw": -90,
+   "note": "the kettle that boils when the room is set as Flett left it (S)"
+  },
+  {
+   "id": "keepers-quarters.oilskin-peg",
+   "pos": [
+    0.8,
+    -6.81,
+    1.6
+   ],
+   "yaw": 180,
+   "note": "the empty peg where the oilskin should hang (H)"
+  }
+ ],
+ "decals": [],
+ "particles": [],
+ "environment": {},
+ "capacity": {
+  "cases": {
+   "SM_Bookcase_Standard": 20
+  },
+  "slots": 2240
+ },
+ "notes": [
+  "writing: ~220 m2 over two floors, Flett's rooms kept as left; here 16 x 14 (224 m2), 6 m: the study west, the small kitchen east, the bedroom on a loft at 3 m.",
+  "STAND-INS: Flett's sea-chest = SM_MapChest; the kettle = SM_OilJar on the range (SM_Fireplace)."
+ ],
+ "source": "art/blender/scripts/blockout.py"
+}

@@ -1,0 +1,71 @@
+schema: 2
+id: a-dictionary-that-sorts
+kind: book
+status: draft
+title: "A Pocket Dictionary of English"
+spine: "BLANE’S POCKET DICTIONARY"
+author: "Emma Blane"
+date: { year: 1811, display: "London, 1811" }
+
+stratum: 0
+class: 4
+division: 20
+mark: BLA
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [13, 8, 3.2]
+  mass_kg: 0.22
+  binding: "small duodecimo in full tree calf, the spine with gilt rules and a red morocco label; edges sprinkled blue"
+  cover: "A small, thick, very upright little book in glossy tree calf, its brown leather patterned with dark branching veins like a winter tree. A tidy red label on the spine, gilt-lettered: BLANE’S POCKET DICTIONARY. The corners are sharp and the boards perfectly square, as if it has never once been dropped. Blue-sprinkled edges, and a narrow green silk ribbon that lies dead straight."
+  condition: sound
+  colour: "tree-calf brown"
+
+length: excerpt
+effects:
+  - kind: boon
+    id: auto-sort
+    trigger: shelve
+    params: { count: 6 }
+    note: "Shelved, it sets the six books beside it in order, whether or not they asked."
+yield: { read: 1, shelve: 1 }
+room: scriptorium
+tells: [imprint-checks]
+
+text: |
+  ## Preface
+
+  This little book is for the pocket and not for the shelf; and if it is put upon a shelf, it will not be answerable for its neighbours. It contains every word that a person of sense requires, and none that they do not. Where two spellings are in use, I have chosen the right one.
+
+  ## Specimen of the Work
+
+  **ALPHABET**, *n.* The order of the letters, and the beginning of all other order. Learn it.
+
+  **BOOK**, *n.* A thing to be read, and then put back.
+
+  **DISORDER**, *n.* A room in which the books stand as they please. *See* ALPHABET.
+
+  **ERRATA**, *n. pl.* The faults of a book, confessed at the end and in order, which is more than most authors do at the beginning. A book with no errata has either been very well read or not read at all. This dictionary has four, and the printer has been spoken to.
+
+  **FOLIO**, *n.* A sheet folded once, and a book made of such sheets; the largest of the proper sizes, and aware of it. Shelve it low, for its weight, and do not lay a duodecimo upon it, since the duodecimo has done nothing to deserve that. It will not mind being put at the bottom, but it will mind being put at the bottom *crooked*.
+
+  **INDEX**, *n.* A list, in order, of where things are, made by someone who knew. Where there is none, make one; where there is one, use it. It is the only part of a book read by everybody and written by nobody who is thanked.
+
+  **MARGIN**, *n.* The white of the page about the text, which belongs to the reader and not to the printer. To write in it is a liberty, and in a borrowed book a worse one. If you must remark upon a passage, do it upon a slip, and do it in pencil, and take it away.
+
+  **NEIGHBOUR**, *n.* The book on the left hand, or on the right. It is to be alphabetical with, civil to, and never leaned upon. A book that leans has been put back by somebody in a hurry, and the hurry is catching.
+
+  **ORDER**, *n.* The state of a room in which every book can be found by a person who has never been in it. It is not a matter of taste, whatever the untidy say. A drawer is in order when it can be opened in the dark, and a library when it can be asked a question and does not look away.
+
+  **SHELF**, *n.* The proper place of a book, when it is not in the hand.
+
+  **SPELLING**, *n.* The settled way of writing a word, as against the way it is said. Where the two differ, the spelling is right and the speaker should be corrected, politely, and again after dinner. A person who spells as they please will be understood by their friends and by nobody else.
+
+  **SYNONYM**, *n.* A word said to mean the same as another, which it never does. Each has its shade, and it is the business of a dictionary to say which shade, and of a writer to care. Three synonyms in a row are the mark of a writer who has not yet decided.
+
+  **TIDY**, *v.* To do at once what would otherwise be done later, and worse.
+marginalia:
+  - hand: green
+    after_paragraph: 2
+    text: "It sorts its neighbours whether you asked or not. Identify the books around it first, then let it."

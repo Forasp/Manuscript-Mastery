@@ -1,0 +1,76 @@
+schema: 2
+id: the-merchant-of-ice
+kind: book
+status: draft
+title: "The Merchant of Ice: a Comedy"
+spine: "THE MERCHANT OF ICE"
+author: "Mr Ralph Wexley"
+date: { year: 1657, display: "London, 1657" }
+
+stratum: 2
+divergence: { year: 1642, point: "Parliament never closes the playhouses, and the London stages play on through the Commonwealth." }
+class: 8
+division: 30
+mark: WEX
+form: q
+
+language: english
+physical:
+  dimensions_cm: [19, 14, 0.7]
+  mass_kg: 0.12
+  binding: "a small quarto playbook stitched in a blue paper wrapper, the title-page set in a woodcut border of icicles; AS IT IS NOW ACTED AT THE PRIVATE HOUSE IN BLACKFRIARS printed under the title; the volume number in arabic figures (1–4) on a paper plate at the head of the spine"
+  cover: "A plain wrapper of faded blue paper, stitched through the fold with three loops of coarse thread, soft and a little greasy at the fore-edge from thumbs. Through a tear at the corner shows the title-page beneath: a woodcut border of hanging icicles and, in heavy black type, THE MERCHANT OF ICE. A COMEDY. A small paper plate at the head of the spine, the number inked in."
+  condition: worn
+  colour: "faded blue"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: reading-room
+tells: [imprint-wrong]
+
+text: |
+  THE MERCHANT OF ICE. A Comedy. As it is now acted at the Private House in Blackfriars by His Highness’s Servants. Written by Ralph Wexley, Gent. Licensed by His Highness’s Master of the Revels, the 2nd of June, 1657. London: printed for Abel Pinchbeck, and are to be sold at the Bell and Bucket in Paul’s Churchyard. 1657.
+
+  *The Prologue.* The town is hot; the Thames smells of the town, / And half the City lies in shirtsleeves down. / Come in, then, out of August, to a play / As cold as wit can make it, for a day. / Fifteen summers since, some Members swore / To shut this house; they thought, and swore no more. / We thank them for their second thought, and show / Our Merchant: may he chill you as you go.
+
+  *The Persons.* FROSTICK, a merchant of ice, that keeps an ice-house under Cornhill. DORCAS, his daughter. NED BLEWITT, a waterman, that cut the ice. ALDERMAN GRAVELY, a man of temperate principles. MISTRESS GRAVELY, his wife, who is warm. NICK, Frostick’s man. A Crier, Porters, Citizens, and a Lady that faints. *The scene, London, in a hot August.*
+
+  ---
+
+  *Act I. Scene I. The ice-house. Enter* FROSTICK *and a* CUSTOMER, *sweating.* FROSTICK. Ice, sir, is not a commodity. It is a mercy, and mercies are dear. Last winter God sent it free upon the ponds at Hampstead; this summer I send it to you at fourpence the pound, which is a deal less than God charges for a fever. — *Enter* DORCAS, *with a basin.* — What, melting it again?
+
+  DORCAS. It melts itself, father; I only catch it. There is a lady at the door fainting at fourpence. FROSTICK. Let her faint at sixpence; it will cool her. DORCAS. (*aside*) And there is a waterman at the door behind her, who is not fainting, and would be let in, and shall be, if I have the key.
+
+  *Enter* NED. NED. Master Frostick, I cut that ice at Hampstead with my own saw in January, at a penny the block, and brought it down by cart to your door, and now I cannot buy back a thimble of it for my mother’s head. FROSTICK. That is trade, Ned. You sold January. I sell August.
+
+  *Enter* NICK, *with a pair of scales and a great hook.* NICK. Master, the customer at the north door says the last block you sold him was lighter than the one before. FROSTICK. It is lighter, Nick. It has been standing in August, and has done what ice does in August, which is to become a better acquaintance of the gutter. Weigh it dry. NICK. It is dry. FROSTICK. Then it was never ice, but a rumour of ice, and fourpence is cheap.
+
+  DORCAS. (*to* NICK) How many blocks have gone by the back door today without a farthing for them? NICK. Mistress, I am not to say. DORCAS. You are to say, or I will tell my father who it was that left the straw uncovered on Tuesday. NICK. Fourteen, mistress, to a lady in Lombard Street, and nine to a cook in Cheapside who said that she would be ruined without it, and four to the parish, as a charity, for the fever in the almshouse.
+
+  ---
+
+  *Act II. Scene I. The Exchange. Enter* ALDERMAN GRAVELY *among the merchants.* ALDERMAN. Cold drinks, sirs, are a vanity of the stomach. Our fathers drank their beer at the heat it came, and were content, and so were humble. I would have no ice sold in the City but for physic, and that by a doctor’s note. *Applause, a little faint, for it is very hot.*
+
+  A MERCHANT. With respect, Master Alderman, our fathers drank their beer hot because they had no choice. I have seen my own father put his head in a bucket of the Thames in July, and call it religion. If God made ice, he made it to be used, and if he made August, he cannot have meant us to sit in it and be humble. ALDERMAN. That is a very dangerous argument, sir. MERCHANT. It is a very hot day.
+
+  ALDERMAN. The pleasures of the body, sirs, are the pleasures of a minute; the virtues of the soul are the virtues of an eternity. I do not say you should be uncomfortable, only that you should be uncomfortable with good grace. *The Exchange bell strikes noon; the Merchants all take off their hats and fan themselves with them, and the Alderman, after a moment, takes off his.*
+
+  *Scene II. The ice-house, by night. Enter the* ALDERMAN, *cloaked.* ALDERMAN. Frostick. A word. How much have you? FROSTICK. Forty ton, sir, under the straw. ALDERMAN. I will have thirty. Not for pleasure. For my feet. A man may set his feet in cold for his health, and take no pleasure in it whatever. FROSTICK. Whatever, sir. That will be twelve pound.
+
+  *Exit the* ALDERMAN, *with great dignity, and two porters bearing a hamper of straw. Enter* NICK, *from behind a barrel.* NICK. Master, the Alderman’s thirty ton are on three carts, and his cloak is on his back, and neither will be seen in the street before dark. FROSTICK. He is the kind of man who is never seen to do what he has always forbidden, Nick. That is what the cloak is for. Go and see that the straw is tight on the other ten ton; there is a hot week yet to come.
+
+  *Act III. Scene I. Queenhithe stairs, at evening. Enter* DORCAS *and* NED. NED. The ice-house is near empty, and your father raises the price for every block that goes. DORCAS. He has sold the town’s August to a man who disapproves of it. NED. Then I’ll sell them September. I kept back ten ton in a pit under the Heath, straw on straw, against a hot year.
+
+  ---
+
+  DORCAS. You, Ned? NED. I am a waterman, Dorcas. We are not fools about weather. *Scene II. Cornhill, at noon, very hot. Enter the* CRIER. CRIER. Ice! Ice at a penny! Hampstead ice at a penny the pound! *The Citizens run in with every kind of vessel, and the* LADY *recovers at once.*
+
+  FIRST CITIZEN. A penny the pound! I will take a hogshead. SECOND CITIZEN. A hogshead of ice? You will have a pond in your parlour by Sunday. FIRST CITIZEN. Then I will have a pond, sir, in August, and the neighbours may come and look at it. A PORTER. (*hauling*) Stand off, there; this is Hampstead ice, and it goes to them that were first at the door. THIRD CITIZEN. I was first at the door, sir; I have stood here since morning and a pie-woman has been standing on my foot.
+
+  *Enter* NICK, *running, with a ledger.* NICK. Gentlemen, gentlemen, my master’s ice is in the house by Cornhill, and this is only Cornhill by the pump, and I am to tell you that his price is fourpence still, and you are standing in the wrong street. CITIZENS. We know it, we know it; we shall be in the right one presently. *They carry him off with them, ledger and all, to the Heath cart; he is heard calling that he has a family.*
+
+  *Enter the* ALDERMAN, *walking very carefully, with wet shoes.* MISTRESS GRAVELY. Husband, why do your shoes squelch? ALDERMAN. It is the heat, wife. It is a judgment upon the City. MISTRESS GRAVELY. Then the judgment has got into your stockings, and smells of straw, and I would have a basin of it for myself.
+
+  ALDERMAN. Wife, you do not understand the case. I went to the ice-house on an errand of the most public virtue. MISTRESS GRAVELY. In a cloak? ALDERMAN. In a cloak, for the weather. MISTRESS GRAVELY. In August? Husband, I have been married to you nineteen years, and I never knew you lie so well. It is the only warm thing about you. Give me my basin, and the next time you set your feet in the cold, come home and say so.
+
+  *Enter* FROSTICK, *alone, to his empty ice-house door.* FROSTICK. A penny. In August. God sent it free at Hampstead, and Ned sends it at a penny, and I, who was dearer than both, am left with a cellar of cold air, an alderman’s twelve pound, and a daughter in love with the weather.

@@ -1,0 +1,58 @@
+schema: 2
+id: court-book-of-wexcombe
+kind: book
+status: draft
+title: "Court Book of the Manor of Wexcombe"
+title_original: "Liber curiae manerii de Wexcombe"
+spine: ""
+author: "The stewards of the Manor of Wexcombe"
+date: { year: 1590, display: "Wexcombe, Wiltshire, 1590–1602" }
+
+stratum: 0
+class: 3
+division: 10
+mark: WEX
+form: ""
+
+language: latin
+physical:
+  dimensions_cm: [21, 15, 2]
+  mass_kg: 0.3
+  binding: "a paper book sewn into a limp wrapper cut from an old parchment deed, the deed’s writing turned inwards; written in a steward’s secretary hand, Latin with English words where the Latin gave out"
+  cover: "A soft, floppy wrapper of yellowed parchment that was plainly something else first: lines of faded brown legal script run across it upside down, with a stub of red wax still stuck to one corner where a seal once hung. The edges are dog-eared and grey. There is no title. Someone has written WEXCOMBE on the front in large, careful capitals, and a small drawing of a pig in the corner."
+  condition: worn
+  colour: "parchment yellow"
+
+length: excerpt
+yield: { read: 1, shelve: 1 }
+room: counting-house
+tells: [imprint-checks]
+
+text: |
+  *Court of the manor, held the fourth day of October, in the thirty-fifth year of our lady Elizabeth.*
+
+  The homage present that John Pyle’s pig strayed into the lord’s wheat on Wexcombe Down. Pyle is amerced 4d, and the pig is to be ringed.
+
+  Item, that the hedge between Thomas Webbe and Richard Ive be viewed by four of the homage before Martinmas, and that neither man touch it till then. Both are amerced 2d for words had about it in the churchyard.
+
+  Item, the homage present the death of William Cutler, and that a heriot is due, his best beast, which is a red cow. Agnes his widow says it is her only beast. The steward, with the lord’s leave, takes 6s 8d for the cow, payable at Lady Day.
+
+  Court held the ninth day of April, in the thirty-sixth year. The homage present that Alice Tidball, alewife, sold ale in the Street by an unsealed quart. She is amerced 12d, and the constable is to carry her measure to Marlborough and have it sealed against Whitsun.
+
+  Item, that Hugh Pollard, tenant of a yardland, has put on the Down sixty sheep, his stint being forty, and has been warned thrice by the hayward. He says the twenty are his brother’s and are only visiting. The steward orders the twenty off by Midsummer, and Pollard is amerced 3s 4d, and the hayward is to count them on St John’s Day.
+
+  Court held the sixth day of October, in the thirty-sixth year. The homage present that Thomas Webbe has mended the hedge between himself and Richard Ive, and has mended it well, and that Ive has laid a bundle of thorn along the foot of it, in which the homage find no fault. The two are quit of their former amercements. The homage add that they have been seen to drink together at their own charge, and ask that no more be said.
+
+  Court held the eighth day of May, in the thirty-seventh year. John Tuckey, copyholder, came into court and surrendered into the lord’s hands one cottage with a garden and half a yardland, to the use of Joan his wife for her life, and after her to Robert their son. The lord, by his steward, granted seisin accordingly, to hold by copy of court roll at the old rent and the old services. Tuckey gave a fine of 20s, which Joan paid, he being unable to find his purse.
+
+  Court held the seventh day of March, in the thirty-eighth year. The homage present that the way over the Down to Marlborough is fouled by the wash from the lord’s close, and that three loaded waggons have stood in it since Candlemas. Edmund Gale, who holds the close, is ordered to cut a gutter under the road before Midsummer and to lay flints in the worst of the hollow. The homage say the road was good in their fathers’ time, and that their fathers had no waggons.
+
+  Court held the fifth day of October, in the thirty-eighth year. The homage present the death of Edith Bray, widow, who held a cottage and no beast, so that no heriot falls due, the steward having looked in the croft to be sure. The cottage is granted to Anne Bray her daughter, who has lived in it all the year, for a fine of 3s 4d. Wheat stands at six shillings the bushel at Marlborough, and the homage ask that the fine be taken at Lady Day, when it is cheaper.
+
+  Court held the fourth day of October, in the fortieth year. The homage present that a bay mare, with a white foot and a cropped ear, was found straying on the Down at Michaelmas, and has been cried three Sundays in the church and once in the market at Marlborough without an owner. The mare is an estray and the lord’s, and the steward sells her to Hugh Pollard for 26s 8d. The boy who found her has 12d of the lord’s grace.
+
+  Court held the third day of October, in the forty-second year. The homage present that the ringed pig of John Pyle, of whom they spoke at the court in the thirty-fifth year, is dead at Michaelmas of a surfeit of acorns, and that Pyle has bought another, which is ringed already. They ask that this be entered, there being no offence to enter. The steward enters it, and Pyle is quit of amercement, and is to stand the homage a quart.
+
+  ---
+
+  *Court held in the forty-fourth year.* The homage present nothing. The year has been quiet.

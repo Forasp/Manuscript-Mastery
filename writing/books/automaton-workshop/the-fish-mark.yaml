@@ -1,0 +1,78 @@
+schema: 2
+id: the-fish-mark
+kind: book
+status: draft
+title: "The Fish-Mark: an Account of the Movement-Makers of Prescot, by One of Them, in Answer to Mr Pinnock"
+spine: "CLOCKMAKERS"
+author: "Ellis Knowsley, movement-maker, of Prescot"
+date: { year: 1793, display: "Prescot, 1793" }
+
+stratum: 0
+class: 6
+division: 44
+mark: KNO
+form: ""
+
+language: english
+rewrite_of: lives-of-the-clockmakers-of-clerkenwell
+physical:
+  dimensions_cm: [18, 11, 1.5]
+  mass_kg: 0.25
+  binding: "an octavo in half tan sheep with sides of brown-and-grey Liverpool marbled paper, the endpapers plain; CLOCKMAKERS in gilt on a black label on the spine with an edition star, and the part numeral in roman on a small plate at the head of the spine"
+  cover: "Half tan sheep, a warm sandy brown on the spine and corners, the sides covered in a cheap combed Liverpool marbling in brown and grey. A black label on the spine lettered CLOCKMAKERS in gilt, with a small gilt star after the word, and a plate at the head with a roman numeral. Inside, the endpapers are plain. Fine brass filings glint in the gutter of the binding."
+  condition: sound
+  colour: "tan"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: automaton-workshop
+tells: [imprint-checks]
+
+text: |
+  Mr Pinnock says the movements come to him rough. They come to him right, and he makes them pretty. I have no quarrel with pretty. But he has tried twenty years to learn whose the fish is, and he might have asked the carrier. The carrier knows everybody’s mark. He has carried ours since my grandmother’s time.
+
+  I read Mr Pinnock’s *Lives* standing up in a bookseller’s in Castle Street, Liverpool, and was asked to buy it or sit down. I bought it. It is a good book and a kind one, and it is the London end of a watch. This is the other end, written at a kitchen table in Prescot with the forge going behind me.
+
+  ---
+
+  A watch begins here as brass, cast in the town and hammered cold on the anvil till it rings, for hammered brass is hard and cast brass is soft. From the hammered sheet we cut the two plates, file them flat, and drill them through together so that every hole in the one stands true over its fellow.
+
+  The pillars are turned on a bow-lathe at the window. The wheels are cut on an engine that four households in our lane go shares in, and it stands at the Rigbys’, who have the best light. Each house has its day at the engine. On wet days the Rigbys’ kitchen is the fullest in Prescot, and the kettle never off.
+
+  The engine itself is a plate of brass drilled round with the divisions, a cutter on a slide, and a handle that Mrs Rigby’s eldest turns and I am not allowed to. A wheel is cut tooth by tooth, and the lane’s wheel-counts are chalked on a slate by the Rigbys’ door, so that nobody cuts a wheel that has been cut already. The slate is rubbed out when the carrier has been. Mr Pinnock has never seen it, and I should like him to.
+
+  Prescot is a town of files as well as frames. The filesmiths on the other side of the church make what we use to take down a brass plate, and we buy them by the pair and are cheated by the pair, and use them until they are smooth as a thumb. A watch is made of the work of a score of households that do not know each other’s names. That is the secret of it, and it is not in Mr Pinnock’s book.
+
+  When the plates are pillared and the wheels are cut and the whole goes together and runs freely, that is a movement in the frame. London calls it rough. It is not rough. It wants its finishing, its escapement and its spring and its name, and London does that well. But the frame is right, or London could do nothing with it.
+
+  ---
+
+  Now the fish. It is not one man’s mark. It is a house’s. My grandmother, Margery Knowsley, cut it first, on a steel punch of her own making, because her father fished the Mersey at Hale, and a fish was the one thing she could cut that looked like itself. She struck it on the pillar-plate of every frame she made.
+
+  My grandmother would not strike a fish on a plate she thought wrong. She kept a heap of the plates she had refused under her bench, and said that a fish struck on a bad plate was a lie told in brass. When she died my father carried the heap to the smithy, and what it fetched was a few shillings, which went toward her burying, and was the only time anybody got anything from her mistakes.
+
+  My father, at the next bench, cut his own punch and his own fish. I cut mine. Three punches, three fish. The carrier can tell them apart at a glance: hers has a fuller belly, my father’s a longer tail, and mine, he says, looks surprised. Mr Pinnock, it seems, has been admiring all three.
+
+  There is a dispute in our house, which my father and I have never settled, as to what the fish is. My grandmother called it a roach. My father says it is a pike, because of the tail. The fishermen at Hale say that neither is to be had in the Mersey at Hale, and that it is a fish of her own invention, which is the best sort. I say it looks surprised, and that is all a fish need do.
+
+  The carrier is Jonas Ashurst, whose waggon goes to London every week with the frames of half the parish packed in sawdust. He has driven it forty years. He knows every mark in south Lancashire, and whose daughter married whose bench, and he will tell anyone who stands him a pint at the Eagle and Child. Mr Pinnock never came north for a pint.
+
+  A frame is packed in a box of white deal, in sawdust, with the lid wired and a direction written on it in my father’s hand: *Mr Dyer, London.* The box does not say who made what is inside. The carrier knows, and so does Mr Dyer, who writes back by the same waggon if a hole is out, and sometimes by return if it is not. I have never seen London. I have seen its letters.
+
+  ---
+
+  Mr Pinnock writes of Mr Dyer and the drawers he kept for eight shops. We had a frame in one of those drawers for many years. Mr Dyer once sent a frame back to my father with a note to say a hole was out by a hair, and he was right, and my father framed the note.
+
+  I know what Mr Pinnock will say. He will say that a mark struck on the inside of a movement is not a name, and that nobody in London reads the inside of a watch. He is right. A name is for the buyer. A mark is for the man who opens the case in forty years, and finds the fish there under the dial, and knows that the frame was made in a kitchen where somebody had cared enough to strike it straight.
+
+  He writes that Samuel Ivory of St John’s Square was the one honest name on a dial in Clerkenwell, and made every part but the chain and the spring. He was honest. But he did not make the frames. He bought them of my grandmother, by the carrier, and wrote to her himself, and paid by return. If Mr Pinnock lifts the dial of the watch he has, he will find her fish.
+
+  Ivory never hid it. He said to anyone who asked that his frames were Prescot frames, and that every part he made himself, he made, which was true and was most of the watch. Nobody in London asked. When he died in the hard winter of ’84, my grandmother had a letter from him in the autumn, cheerful, and paid up.
+
+  I do not blame London. A finisher in Clerkenwell works for his shop, and his shop for the public, and the public does not ask where the frame was made, any more than it asks where the wheat for its loaf was grown. They are honest men, and they have their own trouble. What I ask is that when a book is written about makers, the makers be asked. A carrier knows, if a book cannot.
+
+
+  ---
+
+  This year, for the first time, I have finished a watch here myself, frame and all, escapement and spring, and had it engraved in Liverpool: *E. Knowsley, Prescot*. It is not as pretty as Mr Pinnock’s. It goes. If he should ever open it, the fish is under the dial where it always was, and the name is on the dial too.

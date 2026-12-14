@@ -1,0 +1,92 @@
+schema: 2
+id: the-mirror-and-the-horizon
+kind: book
+status: draft
+title: "The Mirror and the Horizon: a Course in the Sextant for Mates of the Wind-Ships"
+title_original: "Le miroir et l’horizon"
+spine: "SEXTANT"
+author: "Soizic Jaouen, instructor at the school of navigation, Recouvrance"
+date: { year: 2165, display: "Brest, 2165" }
+
+stratum: 3
+divergence: { year: 2048, point: "Ocean freight goes back to sail, and the sail-lofts learn to call a wind." }
+class: 6
+division: 50
+mark: JAO
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [17, 11, 2]
+  mass_kg: 0.28
+  binding: "a stout pocket book in boards of grown cork-leather the colour of wet sand, faintly warm in the hand, a brass corner-guard at each corner, the leaves of a grown paper that sheds spray; SEXTANT in black on the spine, and the lesson number in arabic on a small plate at the head of the spine"
+  cover: "Thick, slightly springy boards of grown cork-leather, the dark sand colour of a beach just after the tide, with a fine pore to the surface and a warmth to the touch that ordinary cork does not have. Four small brass corner-guards, rubbed bright. On the front, blind-stamped, the outline of a sextant’s arc and arm, and a single drop of dried spray beaded on the board that will not quite wipe off."
+  condition: worn
+  colour: "sand"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: lens-room
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  **Lesson 1: the instrument.** No mate leaves this school without a sextant and the use of it, whatever the ship’s navigator says, and it says a good deal. A sextant is a brass arc, a moving arm, two mirrors, a small telescope and some shades. Nothing in it is grown, and nothing in it is clever.
+
+  The index mirror rides on the arm at its pivot. It takes the sun and sends it down to the horizon glass, which is fixed to the frame and looks along the telescope. Move the arm and the sun moves in the glass, up and down the sky. The arc says how far.
+
+  The horizon glass is half mirror and half window. Through the window, the sea’s edge. In the mirror, the sun, brought down by the arm until it sits on that edge like a coin on a table. Swing the sextant a little and the sun swings in an arc. Where it just kisses the sea at the bottom, read.
+
+  ---
+
+  **Lesson 2: the shades.** Never look at the sun through the telescope without a shade between. There are two sets, hinged before each mirror, grey and red, in three strengths. Begin with the darkest and come lighter, never the other way about.
+
+  A mate who looks at the sun unshaded does not see it the same way again. Years ago one of mine did. She sails still, as purser on the Martinique run, reading with her left eye, and each autumn she comes to tell the first-years herself. Nobody needs telling twice.
+
+  On a hazy day the sea’s edge goes soft and the sun is a pale disc. Take the lightest shade, and bring the sun down slowly. A sight on a soft horizon is worth taking and worth doubting. Write *horizon poor* beside it.
+
+  ---
+
+  **Lesson 3: the noon sight.** Begin a little before noon. Set the sun on the sea. As it climbs it lifts off; bring it down with the fine screw, and again. When it stops climbing, hangs, and begins to sink, you have its greatest height. Read the arc.
+
+  Swing every sight. Tilt the sextant gently from side to side, and the sun swings like a weight on a string. At the bottom of the swing the instrument is upright and the reading true. A sight not swung is a guess in a brass frame.
+
+  Take the reading from ninety. Correct it for the height of your eye, the sun’s half-width and the bending of the air; add the sun’s declination for the day. That is your latitude. The tables are at the back of this book. Look at the navigator after, not before.
+
+  ---
+
+  **Lesson 4: errors.** A sextant tells the truth only if its mirrors stand square. Set the arm at nought and look at the horizon. If the sea’s edge in the window and in the mirror do not run on as one line, there is index error. Note it, and take it off every reading.
+
+  Side error is when the horizon glass leans. With both shades in and the arm near nought, look at the sun: if the mirrored sun passes beside the direct one instead of over it, the glass leans. Turn the small screw at its back, a quarter at a time.
+
+  Keep the sextant in its box and the box in your cabin. A sextant dropped on deck has an error nobody will ever find. Wipe the mirrors with a soft dry cloth and nothing else. The school’s sextants are older than the school. Some were somebody’s grandmother’s.
+
+  ---
+
+  **Lesson 5: the deck.** On the quay at Recouvrance you will take good sights. At sea the deck lifts and falls. Stand with your knees soft and your back to the mast, and take the sight at the top of the swell, when the ship hangs a moment before she drops.
+
+  A ship under called canvas leans harder and steadier than one on the natural wind, so a sight comes easier on a Tuesday out of a jar than on a free wind full of gusts. Do not let that make you careless. The wind is called. The sea is not.
+
+  Why by hand, when the ship knows where she is to a metre? Because she knows it from the satellites, and they from the ground. A wind can be called to you out of a jar. Where you are cannot. Take your sight, log it in your own hand, then look at the screen and see which of you is right.
+
+  ---
+
+  **Lesson 6: the stars.** Stars are taken at twilight, when the stars are out and the horizon is still there: a quarter of an hour, a little more, at dusk and again at dawn. Come up on deck before the light goes, and pick your stars by name from the list, in the order they will show. Take the brightest first, while you can still see the sea.
+
+  Take a star as you take the sun, except that there is no shade and no lower edge. Bring its image down to the horizon, swing the arc, and read as it just touches. A star is a point, and a point is easier to set than a sun and harder to find. Do not hunt for it in the telescope. Find it with your own eye first, then bring the sextant up to it.
+
+  Take three if the sky allows, and write each with its time to the second, from the chronometer, which the ship keeps and you do not touch. Three stars in three quarters of the sky give three lines, and the ship is where the three lines come near each other. If they do not come near, one of you is wrong, and it is usually you.
+
+  ---
+
+  **Lesson 7: the log.** Write it in ink, in your own hand, at the time. Date, time, the reading, the index error, the height of your eye, the state of the horizon. A figure written the next day is a memory. The log is not for the owner or the underwriter, though both will read it. It is for the mate who comes on watch after you, who has your handwriting and nothing else.
+
+  Do the working on a separate sheet, and never rub out. A wrong figure is crossed once, neatly, with the right one beside it. A page that has been rubbed out cannot be trusted, and a mate who rubs out is supposed to have had something to hide. I have seen the log of a ship that went onto the rocks in the Raz de Sein, in which the mate had crossed one bad figure and written beside it *I was tired*. He was not blamed. The man who rubbed out the same figure on the next ship was.
+
+  At sea you will sometimes go four days with no sight at all: cloud to the horizon, a sea that will not hold still. Write it down. *No sight, cloud.* Then carry on from the last good position with the log, the compass and the clock, and mark the page *by account*. A mate who writes *by account* has told the truth. A mate who writes a position he has not taken has told something else.
+
+  A word for the first-years who think they will never need this. One day a screen will be wrong, or dark, or lying, and you will be the person on the bridge with a brass arc and a table of figures. It will not happen often. It will happen once, to someone in this room, and the sea does not give notice. Go and look at the quay at Recouvrance. The tide is out, and the horizon is very clear.
+variants:
+  - paragraph: 3
+    text: |
+      The horizon glass is half mirror and half window. Through the window, the sea’s edge. In the mirror, the sun, brought down by the arm until it sits on that edge like a coin on its edge. Swing the sextant a little and the sun swings in an arc. Where it just kisses the sea at the bottom, read.

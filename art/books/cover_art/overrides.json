@@ -1,0 +1,1526 @@
+{
+  "_doc": "Per-book fixes for cover_art.py prompts: text the capitals-only lettering extractor cannot see (mixed-case handwriting). replace: [[old, new]] applied to the cover text; overlays: extra lettering for book_covers.py. erase: [{rect: [x0,y0,x1,y1] fractions, hue: red|dark|all}] marks the model painted where lettering belongs, painted out by book_covers.erase_marks before compositing (the source stays as generated). Overlay extras: at (place at y and x, default 0.5, no panel search; w/h the box), scale (size factor), keep_ink (never swap the ink for contrast). pin: {\"<text>\" or \"<text>#<index>\": {...}} adjusts an auto-extracted overlay in place (placement, font, ink). art: \"<stem>\" uses a shared painting (art/textures/cover_art/<stem>.jpg) instead of generating one (the epilogue wing).",
+  "loop-diary-of-a-june-snow": {
+    "replace": [
+      [
+        "On the front, in careful brown ink: Adèle Rochat, son cahier.",
+        "On the front, a line of careful brown-ink handwriting (left blank)."
+      ]
+    ],
+    "overlays": [
+      {
+        "text": "Adèle Rochat, son cahier",
+        "y": 0.32,
+        "on": "front",
+        "ink": "#4A2E1C",
+        "rough": 0.85,
+        "metal": 0.0,
+        "label": false,
+        "font": "serif_italic"
+      }
+    ]
+  },
+  "the-dipping-book": {
+    "replace": [
+      [
+        "In the centre, a small paper label in a firm brown-ink hand: The Chandler’s Year — H. Forde. Wine Street.",
+        "In the centre, a small blank paper label (left blank)."
+      ]
+    ],
+    "overlays": [
+      {
+        "text": "The Chandler’s Year",
+        "y": 0.42,
+        "on": "front",
+        "ink": "#3A2616",
+        "rough": 0.85,
+        "metal": 0.0,
+        "label": true,
+        "font": "serif_italic"
+      },
+      {
+        "text": "H. Forde. Wine Street.",
+        "y": 0.49,
+        "on": "front",
+        "ink": "#3A2616",
+        "rough": 0.85,
+        "metal": 0.0,
+        "label": false,
+        "font": "serif_italic"
+      }
+    ]
+  },
+  "diary-of-a-stockholm-printer": {
+    "replace": [
+      [
+        "A small paper label in a neat brown hand: Dagbok, B. L., 1772.",
+        "A small blank paper label (left blank)."
+      ]
+    ],
+    "overlays": [
+      {
+        "text": "Dagbok, B. L., 1772",
+        "y": 0.3,
+        "on": "front",
+        "ink": "#3A2616",
+        "rough": 0.85,
+        "metal": 0.0,
+        "label": true,
+        "font": "serif_italic"
+      }
+    ]
+  },
+  "selvar-light-logbook": {
+    "replace": [
+      [
+        "and under it, in pencil, the years 1926–1937.",
+        "and under it a short line of soft pencil (left blank)."
+      ]
+    ],
+    "overlays": [
+      {
+        "text": "1926–1937",
+        "y": 0.29,
+        "on": "front",
+        "ink": "#5A5A5E",
+        "rough": 0.9,
+        "metal": 0.0,
+        "label": false,
+        "font": "serif_italic"
+      }
+    ]
+  },
+  "flett-letters-1": {
+    "replace": [
+      [
+        "A small, flat bundle on a worn chair seat: a wrapper",
+        "A single flat letter in a wrapper"
+      ],
+      [
+        "0 · 9.47 · FLE · v.1",
+        "(left blank)"
+      ]
+    ],
+    "overlays": [
+      {
+        "text": "0 · 9.47 · FLE · v.1",
+        "y": 0.2,
+        "on": "front",
+        "ink": "#5A5A5E",
+        "rough": 0.85,
+        "metal": 0.0,
+        "label": true,
+        "font": "serif_italic"
+      }
+    ]
+  },
+  "flett-letters-2": {
+    "replace": [
+      [
+        "0 · 9.47 · FLE · v.2",
+        "(left blank)"
+      ]
+    ],
+    "overlays": [
+      {
+        "text": "0 · 9.47 · FLE · v.2",
+        "y": 0.2,
+        "on": "front",
+        "ink": "#5A5A5E",
+        "rough": 0.85,
+        "metal": 0.0,
+        "label": true,
+        "font": "serif_italic"
+      }
+    ]
+  },
+  "flett-letters-3": {
+    "replace": [
+      [
+        "0 · 9.47 · FLE · v.3",
+        "(left blank)"
+      ]
+    ],
+    "overlays": [
+      {
+        "text": "0 · 9.47 · FLE · v.3",
+        "y": 0.32,
+        "on": "front",
+        "ink": "#5A5A5E",
+        "rough": 0.85,
+        "metal": 0.0,
+        "label": true,
+        "font": "serif_italic",
+        "at": true,
+        "w": 0.4,
+        "h": 0.06
+      }
+    ]
+  },
+  "flett-letters-4": {
+    "replace": [
+      [
+        "0 · 9.47 · FLE · v.4",
+        "(left blank)"
+      ]
+    ],
+    "overlays": [
+      {
+        "text": "0 · 9.47 · FLE · v.4",
+        "y": 0.2,
+        "on": "front",
+        "ink": "#5A5A5E",
+        "rough": 0.85,
+        "metal": 0.0,
+        "label": true,
+        "font": "serif_italic"
+      }
+    ]
+  },
+  "flett-letters-5": {
+    "replace": [
+      [
+        "0 · 9.47 · FLE · v.5",
+        "(left blank)"
+      ]
+    ],
+    "overlays": [
+      {
+        "text": "0 · 9.47 · FLE · v.5",
+        "y": 0.2,
+        "on": "front",
+        "ink": "#5A5A5E",
+        "rough": 0.85,
+        "metal": 0.0,
+        "label": true,
+        "font": "serif_italic"
+      }
+    ]
+  },
+  "flett-letters-6": {
+    "replace": [
+      [
+        "0 · 9.47 · FLE · v.6",
+        "(left blank)"
+      ]
+    ],
+    "overlays": [
+      {
+        "text": "0 · 9.47 · FLE · v.6",
+        "y": 0.2,
+        "on": "front",
+        "ink": "#5A5A5E",
+        "rough": 0.85,
+        "metal": 0.0,
+        "label": true,
+        "font": "serif_italic"
+      }
+    ]
+  },
+  "stub-candles-for-the-poor": {
+    "replace": [
+      [
+        "CANDLE-ENDS SOCIETY — ACCOUNTS — 1830–31",
+        "(left blank)"
+      ]
+    ],
+    "overlays": [
+      {
+        "text": "CANDLE-ENDS SOCIETY — ACCOUNTS — 1830–31",
+        "y": 0.2,
+        "on": "spine",
+        "ink": "#2A221C",
+        "rough": 0.85,
+        "metal": 0.0,
+        "label": true
+      }
+    ]
+  },
+  "lumen-wick-specification": {
+    "replace": [
+      [
+        "LUMENPIT — SPECIFICATIE 7c — GILDE DER LAMPENMAKERS",
+        "(left blank)"
+      ]
+    ],
+    "overlays": [
+      {
+        "text": "LUMENPIT — SPECIFICATIE 7c",
+        "y": 0.2,
+        "on": "front",
+        "ink": "#E6DCC4",
+        "rough": 0.7,
+        "metal": 0.0,
+        "label": false
+      },
+      {
+        "text": "GILDE DER LAMPENMAKERS",
+        "y": 0.2,
+        "on": "front",
+        "ink": "#E6DCC4",
+        "rough": 0.7,
+        "metal": 0.0,
+        "label": false
+      }
+    ]
+  },
+  "annals-of-a-small-abbey": {
+    "replace": [
+      [
+        "Faint brown ink on the wrapper: Annales S. Niniani.",
+        "A line of faint brown ink on the wrapper (left blank)."
+      ]
+    ],
+    "overlays": [
+      {
+        "y": 0.3,
+        "on": "front",
+        "ink": "#5A3A22",
+        "rough": 0.85,
+        "metal": 0.0,
+        "label": false,
+        "text": "Annales S. Niniani",
+        "font": "serif_italic"
+      }
+    ]
+  },
+  "disputation-first": {
+    "replace": [
+      [
+        "the word DISPUTATIO",
+        "a single word (left blank)"
+      ],
+      [
+        "Roman numeral I",
+        "Roman numeral (left blank)"
+      ]
+    ],
+    "overlays": [
+      {
+        "text": "DISPUTATIO",
+        "y": 0.29,
+        "on": "front",
+        "ink": "#5A3A22",
+        "rough": 0.85,
+        "metal": 0.0,
+        "label": false,
+        "at": true,
+        "w": 0.5,
+        "h": 0.05,
+        "font": "uncial"
+      },
+      {
+        "text": "I",
+        "y": 0.45,
+        "on": "front",
+        "ink": "#A3291E",
+        "rough": 0.8,
+        "metal": 0.0,
+        "label": false,
+        "at": true,
+        "w": 0.5,
+        "h": 0.12,
+        "font": "roman",
+        "scale": 2.6,
+        "keep_ink": true
+      }
+    ],
+    "erase": [
+      {
+        "rect": [
+          0.4,
+          0.36,
+          0.62,
+          0.545
+        ],
+        "hue": "red"
+      }
+    ]
+  },
+  "disputation-second": {
+    "replace": [
+      [
+        "the word DISPUTATIO",
+        "a single word (left blank)"
+      ],
+      [
+        "Roman numeral II",
+        "Roman numeral (left blank)"
+      ]
+    ],
+    "overlays": [
+      {
+        "text": "DISPUTATIO",
+        "y": 0.27,
+        "on": "front",
+        "ink": "#5A3A22",
+        "rough": 0.85,
+        "metal": 0.0,
+        "label": false,
+        "at": true,
+        "w": 0.5,
+        "h": 0.05,
+        "font": "uncial"
+      },
+      {
+        "text": "II",
+        "y": 0.46,
+        "on": "front",
+        "ink": "#A3291E",
+        "rough": 0.8,
+        "metal": 0.0,
+        "label": false,
+        "at": true,
+        "w": 0.5,
+        "h": 0.12,
+        "font": "roman",
+        "scale": 2.6,
+        "keep_ink": true
+      }
+    ],
+    "erase": [
+      {
+        "rect": [
+          0.4,
+          0.38,
+          0.62,
+          0.54
+        ],
+        "hue": "red"
+      }
+    ]
+  },
+  "disputation-third": {
+    "replace": [
+      [
+        "the word DISPUTATIO",
+        "a single word (left blank)"
+      ],
+      [
+        "Roman numeral III",
+        "Roman numeral (left blank)"
+      ]
+    ],
+    "overlays": [
+      {
+        "text": "DISPUTATIO",
+        "y": 0.343,
+        "on": "front",
+        "ink": "#5A3A22",
+        "rough": 0.85,
+        "metal": 0.0,
+        "label": false,
+        "at": true,
+        "w": 0.5,
+        "h": 0.05,
+        "font": "uncial"
+      },
+      {
+        "text": "III",
+        "y": 0.53,
+        "on": "front",
+        "ink": "#A3291E",
+        "rough": 0.8,
+        "metal": 0.0,
+        "label": false,
+        "at": true,
+        "w": 0.5,
+        "h": 0.12,
+        "font": "roman",
+        "scale": 2.6,
+        "keep_ink": true
+      }
+    ],
+    "erase": [
+      {
+        "rect": [
+          0.38,
+          0.41,
+          0.63,
+          0.65
+        ],
+        "hue": "red"
+      }
+    ]
+  },
+  "disputation-fourth": {
+    "replace": [
+      [
+        "the word DISPUTATIO",
+        "a single word (left blank)"
+      ],
+      [
+        "Roman numeral IV",
+        "Roman numeral (left blank)"
+      ]
+    ],
+    "overlays": [
+      {
+        "text": "DISPUTATIO",
+        "y": 0.343,
+        "on": "front",
+        "ink": "#5A3A22",
+        "rough": 0.85,
+        "metal": 0.0,
+        "label": false,
+        "at": true,
+        "w": 0.5,
+        "h": 0.05,
+        "font": "uncial"
+      },
+      {
+        "text": "IV",
+        "y": 0.5,
+        "on": "front",
+        "ink": "#A3291E",
+        "rough": 0.8,
+        "metal": 0.0,
+        "label": false,
+        "at": true,
+        "w": 0.5,
+        "h": 0.12,
+        "font": "roman",
+        "scale": 2.6,
+        "keep_ink": true
+      }
+    ],
+    "erase": [
+      {
+        "rect": [
+          0.4,
+          0.425,
+          0.6,
+          0.585
+        ],
+        "hue": "red"
+      }
+    ]
+  },
+  "the-lighthouse-lives": {
+    "pin": {
+      "LIVES OF THE NORTH SEA LIGHTS": {
+        "y": 0.165,
+        "at": true,
+        "w": 0.45,
+        "h": 0.05
+      }
+    }
+  },
+  "of-the-good-life-under-glass": {
+    "pin": {
+      "OF THE GOOD LIFE UNDER GLASS": {
+        "y": 0.16,
+        "at": true,
+        "w": 0.5,
+        "h": 0.05
+      }
+    }
+  },
+  "against-everything": {
+    "pin": {
+      "CONTRA OMNIA#0": {
+        "y": 0.36,
+        "at": true,
+        "w": 0.38,
+        "h": 0.05
+      },
+      "NON#1": {
+        "y": 0.43,
+        "at": true,
+        "w": 0.5,
+        "h": 0.08,
+        "scale": 1.8,
+        "font": "serif_italic",
+        "ink": "#5A3A22",
+        "keep_ink": true
+      },
+      "NON#2": {
+        "y": 0.52,
+        "at": true,
+        "w": 0.3,
+        "h": 0.05,
+        "font": "serif_italic",
+        "ink": "#3A2A1A",
+        "keep_ink": true
+      }
+    }
+  },
+  "register-of-keepers-first": {
+    "pin": {
+      "REGISTER · I.": {
+        "y": 0.71,
+        "at": true,
+        "w": 0.17,
+        "h": 0.05,
+        "scale": 1.4,
+        "x": 0.48
+      }
+    }
+  },
+  "on-the-last-reader": {
+    "replace": [
+      [
+        "in a neat, upright fountain-pen hand: On the Last Reader. H. L. 1924.",
+        "(left blank)."
+      ]
+    ],
+    "overlays": [
+      {
+        "text": "On the Last Reader · H. L. 1924",
+        "y": 0.3,
+        "on": "front",
+        "ink": "#1E2A44",
+        "rough": 0.85,
+        "metal": 0.0,
+        "label": true,
+        "font": "serif_italic"
+      }
+    ]
+  },
+  "the-locked-dream": {
+    "replace": [
+      [
+        "Along the foot, the imprint in small type: Bergen. Hjelle & Søn. I Republikkens 88de Aar.",
+        "Along the foot, a line of small imprint type (left blank)."
+      ]
+    ],
+    "overlays": [
+      {
+        "text": "Bergen. Hjelle & Søn. I Republikkens 88de Aar",
+        "y": 0.92,
+        "on": "front",
+        "ink": "#2A221C",
+        "rough": 0.85,
+        "metal": 0.0,
+        "label": false,
+        "font": "serif"
+      }
+    ]
+  },
+  "the-mind-at-work": {
+    "replace": [
+      [
+        "On the front pastedown, a printed label: Ancoats Board School, Teachers’ Library, and a date stamp, many times over.",
+        ""
+      ]
+    ],
+    "overlays": []
+  },
+  "insects-of-one-window": {
+    "replace": [
+      [
+        "in a neat sloping hand: Insects — W. Window — 1884.",
+        "(left blank)."
+      ]
+    ],
+    "overlays": [
+      {
+        "text": "Insects — W. Window — 1884",
+        "y": 0.3,
+        "on": "front",
+        "ink": "#2A221C",
+        "rough": 0.85,
+        "metal": 0.0,
+        "label": true,
+        "font": "serif_italic"
+      }
+    ]
+  },
+  "the-counting-of-small-numbers": {
+    "replace": [
+      [
+        "inside a border made of tiny numerals, 1 to 9 and round again",
+        "inside a border of tiny printed ornaments"
+      ]
+    ],
+    "overlays": []
+  },
+  "the-fenland-almanack-1789": {
+    "replace": [
+      [
+        ", for the Year 1789,",
+        ","
+      ]
+    ],
+    "overlays": [
+      {
+        "text": "for the Year 1789",
+        "y": 0.3,
+        "on": "front",
+        "ink": "#2A221C",
+        "rough": 0.85,
+        "metal": 0.0,
+        "label": false,
+        "font": "serif"
+      }
+    ]
+  },
+  "physick-without-the-pestilence": {
+    "replace": [
+      [
+        "Hand-lettered in brown ink along the upper board: Fisica per una città sana — Bruni.",
+        "A line of brown-ink lettering along the upper board (left blank)."
+      ]
+    ],
+    "overlays": [
+      {
+        "text": "Fisica per una città sana — Bruni",
+        "y": 0.14,
+        "on": "front",
+        "ink": "#5A3A22",
+        "rough": 0.85,
+        "metal": 0.0,
+        "label": false,
+        "font": "serif_italic"
+      }
+    ]
+  },
+  "the-midwifes-casebook": {
+    "replace": [
+      [
+        "A paper label in a careful round hand: Cases. A. Mallory. 1746 —.",
+        "A blank paper label (left blank)."
+      ]
+    ],
+    "overlays": [
+      {
+        "text": "Cases. A. Mallory. 1746 —",
+        "y": 0.32,
+        "on": "front",
+        "ink": "#2A221C",
+        "rough": 0.85,
+        "metal": 0.0,
+        "label": true,
+        "font": "serif_italic"
+      }
+    ]
+  },
+  "a-vindication-of-the-rights-of-woman": {
+    "art": "house-fair-copy"
+  },
+  "aeneid": {
+    "art": "house-fair-copy"
+  },
+  "alices-adventures-in-wonderland": {
+    "art": "house-fair-copy"
+  },
+  "analects": {
+    "art": "house-fair-copy"
+  },
+  "areopagitica": {
+    "art": "house-fair-copy"
+  },
+  "de-rerum-natura": {
+    "art": "house-fair-copy"
+  },
+  "decameron": {
+    "art": "house-fair-copy"
+  },
+  "dom-casmurro": {
+    "art": "house-fair-copy"
+  },
+  "don-quixote": {
+    "art": "house-fair-copy"
+  },
+  "door-duisternis-tot-licht": {
+    "art": "house-fair-copy"
+  },
+  "dream-of-the-red-chamber": {
+    "art": "house-fair-copy"
+  },
+  "elements-book-one": {
+    "art": "house-fair-copy"
+  },
+  "epic-of-gilgamesh": {
+    "art": "house-fair-copy"
+  },
+  "essays-of-montaigne": {
+    "art": "house-fair-copy"
+  },
+  "frankenstein": {
+    "art": "house-fair-copy"
+  },
+  "great-expectations": {
+    "art": "house-fair-copy"
+  },
+  "hans-andersens-fairy-tales": {
+    "art": "house-fair-copy"
+  },
+  "histories": {
+    "art": "house-fair-copy"
+  },
+  "inferno": {
+    "art": "house-fair-copy"
+  },
+  "jane-eyre": {
+    "art": "house-fair-copy"
+  },
+  "journey-to-the-west": {
+    "art": "house-fair-copy"
+  },
+  "kalevala": {
+    "art": "house-fair-copy"
+  },
+  "kinder-und-hausmarchen": {
+    "art": "house-fair-copy"
+  },
+  "leaves-of-grass": {
+    "art": "house-fair-copy"
+  },
+  "meditations": {
+    "art": "house-fair-copy"
+  },
+  "metamorphoses": {
+    "art": "house-fair-copy"
+  },
+  "middlemarch": {
+    "art": "house-fair-copy"
+  },
+  "moby-dick": {
+    "art": "house-fair-copy"
+  },
+  "narrative-of-the-life-of-frederick-douglass": {
+    "art": "house-fair-copy"
+  },
+  "notes-on-the-analytical-engine": {
+    "art": "house-fair-copy"
+  },
+  "odyssey": {
+    "art": "house-fair-copy"
+  },
+  "on-the-origin-of-species": {
+    "art": "house-fair-copy"
+  },
+  "persuasion": {
+    "art": "house-fair-copy"
+  },
+  "phaedrus": {
+    "art": "house-fair-copy"
+  },
+  "poetics": {
+    "art": "house-fair-copy"
+  },
+  "principia": {
+    "art": "house-fair-copy"
+  },
+  "response-to-sor-filotea": {
+    "art": "house-fair-copy"
+  },
+  "rubaiyat": {
+    "art": "house-fair-copy"
+  },
+  "sappho-fragments": {
+    "art": "house-fair-copy"
+  },
+  "shakuntala": {
+    "art": "house-fair-copy"
+  },
+  "sidereus-nuncius": {
+    "art": "house-fair-copy"
+  },
+  "tale-of-genji": {
+    "art": "house-fair-copy"
+  },
+  "the-book-of-the-city-of-ladies": {
+    "art": "house-fair-copy"
+  },
+  "the-canterbury-tales": {
+    "art": "house-fair-copy"
+  },
+  "the-interesting-narrative": {
+    "art": "house-fair-copy"
+  },
+  "the-lady-with-the-dog": {
+    "art": "house-fair-copy"
+  },
+  "the-raven": {
+    "art": "house-fair-copy"
+  },
+  "the-tempest": {
+    "art": "house-fair-copy"
+  },
+  "thousand-and-one-nights": {
+    "art": "house-fair-copy"
+  },
+  "the-language-of-hounds": {
+    "replace": [
+      [
+        "Scratched into the flap with a pocket-knife: T.R.",
+        "Scratched into the flap with a pocket-knife: two small initials (left blank)."
+      ]
+    ],
+    "overlays": [
+      {
+        "text": "T.R.",
+        "y": 0.55,
+        "on": "front",
+        "ink": "#3A2A1A",
+        "rough": 0.9,
+        "metal": 0.0,
+        "label": false,
+        "font": "serif"
+      }
+    ]
+  },
+  "the-art-of-seeking": {
+    "replace": [
+      [
+        ", and in smaller italic, by A. Quennell, Finder.",
+        ", and a smaller italic line below it (left blank)."
+      ]
+    ],
+    "overlays": [
+      {
+        "text": "by A. Quennell, Finder",
+        "y": 0.62,
+        "on": "front",
+        "ink": "#2A1A10",
+        "rough": 0.85,
+        "metal": 0.0,
+        "label": false,
+        "font": "serif_italic"
+      }
+    ]
+  },
+  "a-clockmakers-daybook": {
+    "replace": [
+      [
+        "with a penknife rather than tooled: T J 1771.",
+        "with a penknife rather than tooled (a few rough cut marks, left blank)."
+      ]
+    ],
+    "overlays": [
+      {
+        "text": "T J 1771",
+        "y": 0.3,
+        "on": "front",
+        "ink": "#1E1610",
+        "rough": 0.85,
+        "metal": 0.0,
+        "label": false,
+        "font": "roman",
+        "scale": 1.2
+      }
+    ]
+  },
+  "a-millwrights-book": {
+    "replace": [
+      [
+        "and under it in copperplate, R. Dunmore, Millwright, Paisley.",
+        "and under it a blank space for an engraved name."
+      ]
+    ],
+    "overlays": [
+      {
+        "text": "R. Dunmore, Millwright, Paisley",
+        "y": 0.46,
+        "on": "front",
+        "ink": "#2A221C",
+        "rough": 0.85,
+        "metal": 0.0,
+        "label": false,
+        "font": "serif_italic",
+        "scale": 0.7
+      }
+    ]
+  },
+  "cornish-tales-as-told": {
+    "replace": [
+      [
+        "Inked on a paper label in a clear, quick hand: W. Penwith. Tales. 1891. E.T.",
+        "A small blank paper label (left blank)."
+      ]
+    ],
+    "overlays": [
+      {
+        "text": "W. Penwith. Tales. 1891. E.T.",
+        "y": 0.32,
+        "on": "front",
+        "ink": "#2A221C",
+        "rough": 0.85,
+        "metal": 0.0,
+        "label": true,
+        "font": "serif_italic"
+      }
+    ]
+  },
+  "delphi-as-it-was": {
+    "replace": [
+      [
+        "reads in firm black ink: DELPHI AS IT WAS — a lecture — H. Ord, Newnham.",
+        "(left blank)."
+      ]
+    ],
+    "overlays": [
+      {
+        "text": "Delphi as it was — a lecture — H. Ord, Newnham",
+        "y": 0.3,
+        "on": "front",
+        "ink": "#141414",
+        "rough": 0.85,
+        "metal": 0.0,
+        "label": true,
+        "font": "serif_italic"
+      }
+    ]
+  },
+  "instructions-for-the-dioptric-light": {
+    "replace": [
+      [
+        "printed in black: NORTHERN LIGHTHOUSES — CIRCULAR No. 38 — INSTRUCTIONS FOR THE DIOPTRIC LIGHT — EDINBURGH, MARCH 1880.",
+        "printed in black with several lines of plain type (left blank)."
+      ],
+      [
+        "Stamped in purple ink, crooked, in the lower margin: STATION COPY · BROUGH OF SELVAR.",
+        "A crooked purple rubber-stamp box in the lower margin (left blank)."
+      ]
+    ],
+    "overlays": [
+      {
+        "text": "NORTHERN LIGHTHOUSES",
+        "y": 0.16,
+        "on": "front",
+        "ink": "#141414",
+        "rough": 0.85,
+        "metal": 0.0,
+        "label": false,
+        "font": "serif"
+      },
+      {
+        "text": "CIRCULAR No. 38",
+        "y": 0.24,
+        "on": "front",
+        "ink": "#141414",
+        "rough": 0.85,
+        "metal": 0.0,
+        "label": false,
+        "font": "serif",
+        "scale": 0.8
+      },
+      {
+        "text": "INSTRUCTIONS FOR THE DIOPTRIC LIGHT",
+        "y": 0.4,
+        "on": "front",
+        "ink": "#141414",
+        "rough": 0.85,
+        "metal": 0.0,
+        "label": false,
+        "font": "serif_bold"
+      },
+      {
+        "text": "EDINBURGH, MARCH 1880",
+        "y": 0.56,
+        "on": "front",
+        "ink": "#141414",
+        "rough": 0.85,
+        "metal": 0.0,
+        "label": false,
+        "font": "serif",
+        "scale": 0.8
+      },
+      {
+        "text": "STATION COPY · BROUGH OF SELVAR",
+        "y": 0.88,
+        "on": "front",
+        "ink": "#5B3A8C",
+        "rough": 0.85,
+        "metal": 0.0,
+        "label": false,
+        "font": "label",
+        "scale": 0.7
+      }
+    ]
+  },
+  "lumen-engineering-handbook": {
+    "replace": [
+      [
+        "Square white capitals: LUMENTECHNIEK — HANDBOEK VOOR DE PRAKTIJK — 14e DRUK.",
+        "Square white capitals (left blank)."
+      ]
+    ],
+    "overlays": [
+      {
+        "text": "LUMENTECHNIEK",
+        "y": 0.14,
+        "on": "front",
+        "ink": "#EEF0EA",
+        "rough": 0.85,
+        "metal": 0.0,
+        "label": false,
+        "font": "future"
+      },
+      {
+        "text": "HANDBOEK VOOR DE PRAKTIJK",
+        "y": 0.21,
+        "on": "front",
+        "ink": "#EEF0EA",
+        "rough": 0.85,
+        "metal": 0.0,
+        "label": false,
+        "font": "future",
+        "scale": 0.6
+      },
+      {
+        "text": "14e DRUK",
+        "y": 0.9,
+        "on": "front",
+        "ink": "#EEF0EA",
+        "rough": 0.85,
+        "metal": 0.0,
+        "label": false,
+        "font": "future",
+        "scale": 0.6
+      }
+    ]
+  },
+  "notes-on-holding": {
+    "replace": [
+      [
+        "in a small upright pencil hand: Notes on Holding.",
+        "a short line in small upright pencil (left blank)."
+      ]
+    ],
+    "overlays": [
+      {
+        "text": "Notes on Holding",
+        "y": 0.28,
+        "on": "front",
+        "ink": "#4A4A4E",
+        "rough": 0.85,
+        "metal": 0.0,
+        "label": false,
+        "font": "serif_italic"
+      }
+    ]
+  },
+  "the-laying-of-fires": {
+    "replace": [
+      [
+        "written in careful copperplate: The Laying of Fires. B. Heaney. 1872.",
+        "blank (left blank)."
+      ]
+    ],
+    "overlays": [
+      {
+        "text": "The Laying of Fires. B. Heaney. 1872.",
+        "y": 0.45,
+        "on": "front",
+        "ink": "#2A221C",
+        "rough": 0.85,
+        "metal": 0.0,
+        "label": true,
+        "font": "serif_italic"
+      }
+    ]
+  },
+  "the-survey-folio": {
+    "replace": [
+      [
+        "in plain square capitals: DESCRIPTIO, and under it a long number, F. 9,000,001.",
+        "two lines of plain square capitals (left blank)."
+      ]
+    ],
+    "overlays": [
+      {
+        "text": "DESCRIPTIO",
+        "y": 0.3,
+        "on": "front",
+        "ink": "#1E2024",
+        "rough": 0.85,
+        "metal": 0.0,
+        "label": false,
+        "font": "roman",
+        "keep_ink": true
+      },
+      {
+        "text": "F. 9,000,001",
+        "y": 0.4,
+        "on": "front",
+        "ink": "#1E2024",
+        "rough": 0.85,
+        "metal": 0.0,
+        "label": false,
+        "font": "roman",
+        "scale": 0.7,
+        "keep_ink": true
+      }
+    ]
+  },
+  "the-widow-prentices-accounts": {
+    "replace": [
+      [
+        "in brown ink, in a careful hand: M. P. her booke.",
+        "a short line in brown ink (left blank)."
+      ]
+    ],
+    "overlays": [
+      {
+        "text": "M. P. her booke",
+        "y": 0.32,
+        "on": "front",
+        "ink": "#5A3A22",
+        "rough": 0.85,
+        "metal": 0.0,
+        "label": false,
+        "font": "fell"
+      }
+    ]
+  },
+  "a-catalogue-of-the-keepers-portraits": {
+    "replace": [
+      [
+        "written in brown ink with a great looping flourish under it: The Keepers’ Portraits!! — the two exclamation marks in a different ink, as if added later.",
+        "blank, with a great looping brown-ink flourish under the blank (left blank)."
+      ]
+    ],
+    "overlays": [
+      {
+        "text": "The Keepers’ Portraits!!",
+        "y": 0.3,
+        "on": "front",
+        "ink": "#4A3220",
+        "rough": 0.85,
+        "metal": 0.0,
+        "label": true,
+        "font": "serif_italic"
+      }
+    ]
+  },
+  "a-guide-to-stromness": {
+    "replace": [
+      [
+        "At the foot of the spine, larger than the rest, the year: 1912.",
+        "At the foot of the spine, a larger blank space."
+      ]
+    ],
+    "overlays": []
+  },
+  "a-longer-key": {
+    "replace": [
+      [
+        "lettered in small upright pencil: A LONGER KEY — an Index of Names.",
+        "(left blank)."
+      ],
+      [
+        "each tab lettered with a single pencilled numeral from 0 to 9; the tab for 0",
+        "each tab with a small pencilled mark; the first tab"
+      ]
+    ],
+    "overlays": [
+      {
+        "text": "A LONGER KEY — an Index of Names",
+        "y": 0.3,
+        "on": "front",
+        "ink": "#5C5C60",
+        "rough": 0.85,
+        "metal": 0.0,
+        "label": true,
+        "font": "serif_italic"
+      }
+    ]
+  },
+  "a-treatise-of-sympathetic-strings": {
+    "replace": [
+      [
+        "Down the spine, a paper label in faded ink: Of Sympathetic Strings. Hall.",
+        "Down the spine, a blank paper label."
+      ]
+    ],
+    "overlays": []
+  },
+  "flett-reckonings": {
+    "replace": [
+      [
+        "The front label is in looping brown ink, CHESTS 1–206, and has been struck through once in pencil; under it, small and upright, the single word Reckonings.",
+        "The front label carries a line of looping brown ink struck through once in pencil, and a short word under it (left blank)."
+      ]
+    ],
+    "overlays": [
+      {
+        "text": "CHESTS 1–206",
+        "y": 0.28,
+        "on": "front",
+        "ink": "#4A3220",
+        "rough": 0.85,
+        "metal": 0.0,
+        "label": true,
+        "font": "serif_italic"
+      },
+      {
+        "text": "Reckonings",
+        "y": 0.34,
+        "on": "front",
+        "ink": "#5C5C60",
+        "rough": 0.85,
+        "metal": 0.0,
+        "label": false,
+        "font": "serif_italic",
+        "scale": 0.8
+      }
+    ]
+  },
+  "m-fletts-jotter": {
+    "replace": [
+      [
+        "At the foot of the spine, larger than the rest, the year: 1910.",
+        "At the foot of the spine, a larger blank space."
+      ]
+    ],
+    "overlays": []
+  },
+  "stromness-from-memory": {
+    "replace": [
+      [
+        "Under it, in a small upright hand: Stromness.",
+        "Under it, a short pencilled word (left blank)."
+      ]
+    ],
+    "overlays": [
+      {
+        "text": "Stromness",
+        "y": 0.62,
+        "on": "front",
+        "ink": "#5C5C60",
+        "rough": 0.85,
+        "metal": 0.0,
+        "label": false,
+        "font": "serif_italic"
+      }
+    ]
+  },
+  "the-cabinet-of-lost-things": {
+    "replace": [
+      [
+        "written in brown ink in a round hand: The Cabinet of Lost Things.",
+        "a line of brown ink (left blank)."
+      ]
+    ],
+    "overlays": [
+      {
+        "text": "The Cabinet of Lost Things",
+        "y": 0.3,
+        "on": "front",
+        "ink": "#4A3220",
+        "rough": 0.85,
+        "metal": 0.0,
+        "label": false,
+        "font": "serif_italic"
+      }
+    ]
+  },
+  "the-hamnavoe-almanac-1926": {
+    "replace": [
+      [
+        "At the foot of the spine, larger than the rest, the year: 1926.",
+        "At the foot of the spine, a larger blank space."
+      ]
+    ],
+    "overlays": []
+  },
+  "the-house-log-last-leaves": {
+    "replace": [
+      [
+        "HOUSE LOG, and under it, from h.y. 58 —, the closing date left blank.",
+        "(left blank), and under it a second, shorter line."
+      ]
+    ],
+    "overlays": [
+      {
+        "text": "HOUSE LOG",
+        "y": 0.3,
+        "on": "front",
+        "ink": "#5C5C60",
+        "rough": 0.85,
+        "metal": 0.0,
+        "label": true,
+        "font": "serif"
+      },
+      {
+        "text": "from h.y. 58 —",
+        "y": 0.36,
+        "on": "front",
+        "ink": "#5C5C60",
+        "rough": 0.85,
+        "metal": 0.0,
+        "label": false,
+        "font": "serif_italic",
+        "scale": 0.8
+      }
+    ]
+  },
+  "the-light-keepers-companion": {
+    "replace": [
+      [
+        "At the foot of the spine, larger than the rest, the year: 1911.",
+        "At the foot of the spine, a larger blank space."
+      ]
+    ],
+    "overlays": []
+  },
+  "the-orkney-herring-report-1912": {
+    "replace": [
+      [
+        "At the foot of the spine, larger than the rest, the year: 1912.",
+        "At the foot of the spine, a larger blank space."
+      ],
+      [
+        "Below, smaller: SEASON 1912.",
+        "Below, a smaller line (left blank)."
+      ]
+    ],
+    "overlays": [
+      {
+        "text": "SEASON 1912",
+        "y": 0.4,
+        "on": "front",
+        "ink": "#1C1A18",
+        "rough": 0.85,
+        "metal": 0.0,
+        "label": false,
+        "font": "serif",
+        "scale": 0.8
+      }
+    ]
+  },
+  "the-relief-journal": {
+    "replace": [
+      [
+        "At the foot of the spine, larger than the rest, the year: 1937.",
+        "At the foot of the spine, a larger blank space."
+      ],
+      [
+        "Below, smaller: FROM 3 NOVEMBER 1937.",
+        "Below, a smaller line (left blank)."
+      ]
+    ],
+    "overlays": [
+      {
+        "text": "FROM 3 NOVEMBER 1937",
+        "y": 0.4,
+        "on": "front",
+        "ink": "#1C1A18",
+        "rough": 0.85,
+        "metal": 0.0,
+        "label": false,
+        "font": "serif",
+        "scale": 0.8
+      }
+    ]
+  },
+  "the-complete-catalogue-1": {
+    "replace": [
+      [
+        "just under the words Compiled by M. Fl—.",
+        "just under a line of pencil writing."
+      ],
+      [
+        "a small pencil numeral I inside a drawn circle.",
+        "a small pencilled circle with a mark inside it (left blank)."
+      ]
+    ],
+    "overlays": [
+      {
+        "text": "I",
+        "y": 0.9,
+        "on": "front",
+        "ink": "#5C5C60",
+        "rough": 0.85,
+        "metal": 0.0,
+        "label": false,
+        "font": "serif",
+        "scale": 0.9
+      }
+    ]
+  },
+  "the-complete-catalogue-2": {
+    "replace": [
+      [
+        "The paper label survives on one half of the spine: COMPLETE CAT— · II, in small upright pencil.",
+        "Half of a blank paper label survives on one half of the spine."
+      ]
+    ],
+    "overlays": []
+  },
+  "the-gramophone-companion": {
+    "replace": [
+      [
+        "lettered in ink: FOR THE SHOP. NOT FOR CUSTOMERS. Underneath, smaller: A. C.",
+        "(left blank). Underneath, a smaller blank line."
+      ]
+    ],
+    "overlays": [
+      {
+        "text": "FOR THE SHOP. NOT FOR CUSTOMERS.",
+        "y": 0.3,
+        "on": "front",
+        "ink": "#1E2A44",
+        "rough": 0.85,
+        "metal": 0.0,
+        "label": true,
+        "font": "serif"
+      },
+      {
+        "text": "A. C.",
+        "y": 0.36,
+        "on": "front",
+        "ink": "#1E2A44",
+        "rough": 0.85,
+        "metal": 0.0,
+        "label": false,
+        "font": "serif_italic",
+        "scale": 0.8
+      }
+    ]
+  },
+  "theodosias-plan-of-the-cases": {
+    "replace": [
+      [
+        "a ring of tiny Greek capitals: Α, Β, Γ, Δ and on round the board.",
+        "a ring of tiny scratched marks round the board."
+      ]
+    ],
+    "overlays": []
+  },
+  "tulls-pocket-book": {
+    "replace": [
+      [
+        "The initials E.T. are tooled in gilt on the flap, mostly rubbed away.",
+        "Two initials are tooled in gilt on the flap, mostly rubbed away (left blank)."
+      ]
+    ],
+    "overlays": [
+      {
+        "text": "E.T.",
+        "y": 0.55,
+        "on": "front",
+        "ink": "#C9A23A",
+        "rough": 0.85,
+        "metal": 0.0,
+        "label": false,
+        "font": "roman",
+        "scale": 0.9
+      }
+    ]
+  },
+  "weather-kept": {
+    "replace": [
+      [
+        "and under it, smaller, at home.",
+        "and under it, a smaller pencilled line."
+      ]
+    ],
+    "overlays": [
+      {
+        "text": "at home",
+        "y": 0.36,
+        "on": "front",
+        "ink": "#5C5C60",
+        "rough": 0.85,
+        "metal": 0.0,
+        "label": false,
+        "font": "serif_italic",
+        "scale": 0.8
+      }
+    ]
+  }
+}

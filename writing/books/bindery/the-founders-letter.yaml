@@ -1,0 +1,55 @@
+schema: 2
+id: the-founders-letter
+kind: book
+status: draft
+title: "The Bell-Founder’s Letter to His Son"
+title_original: "Brief des Glockengießers Henne Wyss an seinen Sohn"
+spine: "CONTRA MACHINAM"
+author: "Henne Wyss, bell-founder of Mainz"
+date: { year: 1471, display: "Mainz, 1471" }
+
+stratum: 2
+divergence: { year: 1455, point: "The printing press is outlawed in Mainz, its presses broken, and the scribes’ guilds keep the book." }
+class: 6
+division: 73
+mark: WYS
+form: ""
+
+language: german
+physical:
+  dimensions_cm: [21, 15, 0.3]
+  mass_kg: 0.05
+  binding: "one folded sheet of rag paper, written in a heavy unpractised hand, sewn into a wrapper of coarse undyed grey linen and closed with a lead seal on a hemp cord; CONTRA MACHINAM written on the wrapper in a later, plain hand and struck through, with a small star beside it"
+  cover: "A rough wrapper of grey undyed linen, slubbed and uneven, with a few burn-holes from sparks. Across it, in a later hand and plain brown ink, the words CONTRA MACHINAM, struck through with a single firm line, and beside them a small five-pointed star. A disc of dull lead hangs from a hemp cord at the fore-edge, stamped with a bell. A long iron key has left a rust-brown print where it was folded inside."
+  condition: worn
+  colour: "linen grey"
+
+length: excerpt
+effects: []
+yield: { read: 2, shelve: 1 }
+room: bindery
+tells: [imprint-wrong]
+rewrite_of: against-the-engine
+
+text: |
+  Klaus, here is the key to the lower yard. Do not sell the yard. The scriveners will offer, and be kind about it. I have told nobody in sixteen years, and I find I do not want to be the last who knows.
+
+  You will find the yard as I have kept it: the old furnace bricked up on the north side, the two moulds for a bell that was never ordered, and the elder tree by the wall, which is not to be cut. The gate sticks in wet weather; lift as you push. The scriveners’ agent has walked past it every Sunday for six years and looked at the elder.
+
+  In the November of fifty-five they brought me a sack by night and said melt it for a bell, and paid in advance, which is how I knew they knew nothing of bells. The goldsmith’s letters: thousands, small as barley, each with its face backwards.
+
+  There were three of them: a goldsmith’s man, a scrivener in a good coat who would not give his name, and a boy to carry the sack. The boy was sick in the yard. I gave him water, and he said he had never held so much lead in his life and that his master would not look at it.
+
+  The purse would have covered a bell and, I suppose, my silence, though nobody asked for it. I have never been so well paid for doing something else. A man who is paid for a thing ought to do it, as your grandfather used to say.
+
+  That metal is lead and tin and something sour. A bell of it would ring like a wet boot. So I cast their bell of honest bronze, at my own cost, and put the sack under the casting-pit.
+
+  The bell hangs now in the tower of Saint Quintin, and strikes the hours, and the scriveners say it was cast from their metal. When I hear it I hear honest bronze. I have never wished to correct the sexton.
+
+  The pit I kept as a pit. A casting-pit is the one place in a yard that nobody digs in, since every founder knows what its floor is: packed clay and a fortnight’s heat. Nobody has asked why I never cast there again. The last bell I poured in it was the small one for the hospital, in fifty-six.
+
+  Two ells down. Leave them there. I only wanted one man in Mainz to know they were never melted. Now there are two.
+
+  A word on the scriveners, Klaus: they are not wicked. They kept the book, and the book is a good thing, and I have seen it kept better than I would have kept it. Do not hate them. I have tried it, and it is tiring.
+
+  Your mother thought I was digging a drain. She said it was the best-kept drain in Mainz, and never asked what it drained. Burn this letter, or do not; if you do not, put it where you put your own papers. I have written it in my own hand, so that if you ever need to be sure, you will know whose it is.

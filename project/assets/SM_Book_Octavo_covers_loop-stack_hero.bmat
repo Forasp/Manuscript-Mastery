@@ -1,0 +1,55 @@
+{
+ "bmat": 1,
+ "base_color": [
+  1,
+  1,
+  1
+ ],
+ "base_maps": [
+  "cover_loop-diary-of-a-june-snow.webp",
+  "cover_loop-diary-of-a-june-snow_unid.webp"
+ ],
+ "normal_maps": [
+  "cover_loop-diary-of-a-june-snow_normal.avif",
+  "cover_loop-diary-of-a-june-snow_unid_normal.avif"
+ ],
+ "normal_scale": 1.0,
+ "orm_maps": [
+  "cover_loop-diary-of-a-june-snow_orm.avif",
+  "cover_loop-diary-of-a-june-snow_unid_orm.avif"
+ ],
+ "roughness": 1.0,
+ "metallic": 1.0,
+ "occlusion_strength": 1.0,
+ "emissive": [
+  0,
+  0,
+  0
+ ],
+ "emissive_strength": 1.0,
+ "uv_scale": [
+  1,
+  1
+ ],
+ "wrap": "clamp",
+ "source": "art/tools/cover_arrays.py",
+ "room": "loop-stack",
+ "emissive_maps": [
+  "cover_loop-diary-of-a-june-snow_emissive.webp",
+  "cover_noglow_emissive.webp"
+ ],
+ "emissive_variants": [
+  [
+   1,
+   1,
+   1,
+   3.5
+  ],
+  [
+   0,
+   0,
+   0,
+   0
+  ]
+ ]
+}

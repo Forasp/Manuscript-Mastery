@@ -1,0 +1,71 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_MemoryTheatreSpeakerRostrum_0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.429266,
+        0.21653,
+        0.379662
+      ],
+      "pos": [
+        -0.000148,
+        0.216316,
+        0.000301
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_MemoryTheatreSpeakerRostrum_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.32703,
+        0.216366,
+        0.307913
+      ],
+      "pos": [
+        0.000387,
+        0.649539,
+        -0.042875
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_MemoryTheatreSpeakerRostrum_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.370794,
+        0.216466,
+        0.353579
+      ],
+      "pos": [
+        -0.004283,
+        1.082498,
+        -0.02276
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

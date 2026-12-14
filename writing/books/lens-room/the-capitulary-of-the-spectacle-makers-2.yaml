@@ -1,0 +1,77 @@
+schema: 2
+id: the-capitulary-of-the-spectacle-makers-2
+kind: book
+status: draft
+title: "The Capitulary of the Spectacle-Makers at the Rialto, with Its Additions and the Cases Heard before the Gastaldo, Part II"
+title_original: "Capitolare dell’arte degli occhialeri"
+spine: "OCCHIALERI"
+author: "the Arte of the Spectacle-Makers at the Rialto"
+date: { year: 1872, display: "Venice, 1872 (the 1451st year from the founding of the city)" }
+
+stratum: 2
+divergence: { year: 1797, point: "Venice refuses the French ultimatum of May 1797, and the Most Serene Republic endures." }
+class: 6
+division: 50
+mark: CAP
+form: q
+
+language: italian
+physical:
+  dimensions_cm: [31, 22, 3.5]
+  mass_kg: 1.7
+  binding: "a tall quarto book in crimson-red leather over boards, much rubbed at the edges to the brown, a pair of round spectacles stamped in gilt within a blind-tooled border on the front, brass bosses at the four corners; written in a fair chancery hand in brown-black ink, the years of the additions in red; OCCHIALERI in gilt on the spine, and the volume number (2.1 to 2.17) in arabic on a small plate at the head of the spine"
+  cover: "A tall book in crimson leather, a little less rubbed than its fellows, with a brass boss at each corner. In the centre of the front, inside a blind-tooled frame, a pair of round spectacles in gilt, and beneath them, added later in a smaller tool, a pair with long side-arms folded back. A red silk marker hangs from the foot. OCCHIALERI in gilt on the spine, between raised bands."
+  condition: worn
+  colour: "crimson"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-capitulary-of-the-spectacle-makers, index: 2, of: 3 }
+room: lens-room
+tells: [imprint-wrong]
+
+text: |
+  *The second book of the fair copy, in this 1451st year from the founding of the city: the additions the bench has made to the old chapters, each under its year, in the order they were made.* Read together, they are five centuries of the Arte asking itself what it forgot to forbid, and remembering, usually, the week after somebody did it.
+
+  *1453.* That blanks for discs be bought only of the furnaces of Murano, and not of the mainland nor of the German lands, the glass of the mainland being full of seeds and the glass of the German lands being cheaper than ours. The bench struck out the second reason in the next copy as unbecoming, and the copyists kept it, as the tenth chapter bids.
+
+  *1527.* That a master may make hollow discs, for those who see near and not far, and shall try them not at the bench but at the door of his shop, looking down the calle. And he shall hold the customer’s sleeve while the customer tries them, the calle being narrow and the canal close.
+
+  *1561.* That every master shall stamp his mark small inside the bridge of every frame he sells, in such a place that it is hidden when the frame is worn and plain when it is taken off, so that the Arte, finding a bad pair, may find the master and not the customer. The bench observes that the fifth chapter already required the master to be found, and that nobody had said how. The marks are entered with a drawing in a book kept in the chest.
+
+  ---
+
+  *1604.* That no spectacles made beyond the Republic be sold at the Rialto: in particular the spectacles of Nuremberg, which the German pedlars carry over the passes in boxes by the dozen and sell on the bridge for less than the frames cost us. The bench notes that they are not bad. That is the trouble with them.
+
+  *1609.* Of the glass for seeing far, which the Dutch have lately shown at the fairs: a tube with a thick disc at one end and a hollow one at the other. That it is of the Arte, being made of discs, and that no master of another art shall sell it as his own, the bench having heard that the furnaces propose to sell it by the dozen. A master may sell one he has not made if it is marked as made by another, and he shall try it not at the bench but at the door of his shop, upon a tower.
+
+  *1631.* In the year after the sickness, when the old pairs of the dead came up from the houses in sacks: that no master shall buy, mend or sell a pair that stood in a house where the sickness was, nor any pair of an owner unknown, and that such pairs be carried to the lagoon by the sworn porters and put into it. A master who sells such a pair as new shall pay the fine of the fourth chapter, without the breaking, the bench not wishing the thing near.
+
+  *1688.* Of frames. Horn, leather, whalebone and silver having served, a master may now set his discs in steel, which is light and strong; but he shall file the bridge smooth, the bench having heard the complaint of a notary of the Procuratie, whose nose was cut through his own carelessness and the master’s.
+
+  *1709.* Of the great frost, when the lagoon froze from the Lido to the fish-market and the bench met in its coats. That in cold so great a master may keep a brazier in his shop, but not within three paces of the discs, the glass being said to crack when warmed too fast from the cold; and that the customer who comes in out of the frost shall be given a quarter of an hour to stop breathing mist on the lenses before he is fitted. The bench records that few customers came.
+
+  *1731.* Of side-arms, which came from London in this year’s fashion: spectacles with arms that reach back along the head, so that they need not be pinched on the nose nor held to the eye. Permitted, the bench says, provided the arms do not disarrange a wig, the Arte having no wish to answer to the wig-makers.
+
+  *1763.* Of Carnival. That a master shall not fit a customer who wears the mask, but shall ask him to lift it, the eye being the thing that is fitted and the bauta the thing that hides it. That spectacles worn with a mask be sold as spectacles and not as a part of the mask, as three shops in the Merceria have been doing, and as is not to be endured. The bench has no wish to spoil the Carnival; it asks only that the mask be off for as long as it takes to read one line.
+
+  ---
+
+  *1798.* In the year after the French general’s letter was answered in the Great Council, the bench added: that no master shall sell spectacles of the French pattern for a year and a day, by the wish of the Arte. The College had asked for no such thing. The bench wished it noted that the Arte had thought of it first.
+
+  *1821.* That spectacles made at Vienna or at Trieste are foreign, and shall be sold at the Rialto as foreign, whatever the man selling them says about his grandmother, and that a master who buys them in to sell as his own shall pay the fine of the fourth chapter, and the breaking, and the sweeping.
+
+  *1834.* Of smoked glasses, for the glare off the lagoon: that a master may sell discs darkened grey or brown for boatmen, fishermen and the fowlers of the marshes, and for gentlemen who wish to look like boatmen, and that these may be tried in the sun at the shop door, the bench having found no better place to try them.
+
+  *1846.* Of the iron road to the mainland, which now ends within a short walk of the Rialto, and has brought with it the pedlars of the mainland, who step down from the carriage and are upon the bridge in a quarter of an hour. That a pedlar who sells from a basket at the landing be taken as one who sells from a basket on the bridge, the distance being now so small and the bench having no cord to measure it. He shall be sent off as the fifth chapter directs, and the iron road shall carry him home.
+
+  ---
+
+  *1856.* Of pebbles. The new discs cut from the rock crystal of Brazil are sold in the Merceria as better for the eyes than glass. They are not better. They are harder, and colder, and dearer, and that is all. After five centuries of forbidding glass called crystal, the bench finds it must now forbid crystal called better than glass.
+
+  *1862.* Of spectacles sold as cures. That no master, nor any who is not a master, shall sell spectacles as a remedy for the eyes, nor as holding any virtue of the magnet or of electricity, nor for the cure of the headache, the gout or the want of a husband, the bench having met the last claim in three shops. A master may sell a pair that suits the work, and say that it does, and say nothing else.
+
+  *1868.* Of the new trial-case, a box of discs ground to known strengths, by which a customer may be fitted in a quarter of an hour instead of an afternoon. Every master shall keep one. The bench will consider the new French measure of strength when the French have finished arguing about it among themselves.
+
+  *Here end the additions to this year.* The bench made none in the year now ending, which the copyist records with some relief, being paid by the page and not by the century. The next book is of cases, which are the additions before they have been written down.

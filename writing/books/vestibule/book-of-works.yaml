@@ -1,0 +1,74 @@
+schema: 2
+id: book-of-works
+kind: book
+status: draft
+review: [chinese-reader, arabic-reader, armenian-reader, javanese-reader]
+title: "The Book of Works: Repairs to the Fabric of the House"
+spine: "BOOK OF WORKS · WOR"
+author: "begun by the Fourth Keeper; kept by the keepers after"
+date: { year: null, display: "the Margin, begun in the Fourth Keeping" }
+
+stratum: 0
+class: 0
+division: 0
+mark: WOR
+form: ""
+
+language: classical-chinese
+physical:
+  dimensions_cm: [26, 16, 1]
+  mass_kg: 0.15
+  binding: "Chinese thread binding in indigo paper covers, sewn through four holes with white silk; leaves of mulberry paper folded at the fore-edge, the later ones in a mixture of papers added by later keepers; the volume number brushed small on a cream slip at the head of each spine edge; the house’s open-hand watermark blind-stamped in the lower margin of every leaf"
+  cover: "A flat cover of deep indigo paper, faded paler along the spine edge where light has reached it. Four neat white silk stitches along the right side. A narrow cream slip at the head of the spine edge with a small brushed numeral. The block of leaves is uneven at the fore-edge, thick soft mulberry paper giving way to whiter, thinner, later sheets sewn in among them."
+  condition: worn
+  colour: "indigo"
+
+length: excerpt
+yield: { read: 2, shelve: 1 }
+room: vestibule
+tells: [imprint-checks]
+
+text: |
+  Spring of the first year of the Fourth Keeping. A beam taken from the Undercroft ceiling, which did not seem to need it, for a press. The ceiling has not complained. Entered here because a house is also a thing that gets mended, and somebody should keep its book, and I had a spare quire.
+
+  Third year. The skylight of the Bindery glazed with oiled paper, there being no glass to hand; it gives a softer light, better for matching thread. Ninth year. The back door of the Bindery rehung, its hinges having been on the wrong side for anyone carrying a stack. Now they are on the wrong side for anyone carrying nothing.
+
+  Fifth year of the Fourth Keeping. The floor of the Bindery levelled with slips of cedar under the sills, the house having settled a finger’s width toward the east. In spring it settled back. The slips remain, and nobody has taken them out, for a level floor is rare, and I am told one should not argue with it when found.
+
+  Seventh year. A rail of the gallery ladder in the long reading room, split along the grain, glued with fish-bladder in two coats and clamped overnight with a binder’s cord. It has not split again. It has begun to look pleased with itself, as repaired things will, and I find I am reluctant to lean on it and spoil the effect.
+
+  Twelfth year. The lintel of the second window in the Bindery eased with a plane, a shaving at a time, until the shutter closes without being asked twice. Fourteenth year: the shutter hung again, because I had eased the wrong lintel and the second window, I find, was the third. Both close now. Neither is the one I meant.
+
+  The Fifth Keeping. Brackets, six, set into the piers of the long reading room for the lamps, each cut a finger deeper than a mason would have liked, so that no lamp should ever lean. The sixth leans all the same, and is wedged. Later: a threshold in the hall worn through to the joist by the feet of keepers. Replaced in oak.
+
+  The Fifth Keeping, third year. The niche in the hall wall beside the Drop that holds a lamp deepened by a hand’s breadth, so that the flame stands out of the draught from the slot. Fourth year: the niche lined with beaten copper, cut from a basin that came through the Drop with a hole in it. The hole is now the lamp’s window. It throws a coin of light on the ceiling that I am fond of.
+
+  Ninth year. The tables of the long reading room, eleven, each leg shortened to match the shortest, since the floor would not agree to be level. The tables are now level with one another and with nothing else. A reader who sets down a cup sees it drift, slowly, toward the window, and I have heard no complaint that cannot be answered by taking the cup away.
+
+  The Sixth Keeping, second year. Screens of split bamboo hung in the windows of the long reading room, woven on the diagonal in the manner of Surakarta, to take the glare of the afternoon. They sing a little in a draught. I have entered the song here, with my apologies, because a screen that sings in a house of readers ought to be accounted for in writing.
+
+  The Eighth Keeping, second year. A board of hooks fixed beside the hall clock, one hook for each key that winds a clock in the house: seventeen hooks, and as yet sixteen keys. The seventeenth hook is empty and I leave it so. A house that has a hook for a key not yet found is better furnished than one that has none.
+
+  Fourth year. The pendulum of the landing clock lengthened by the breadth of a finger, to cure a gaining that was not a gaining, as it proved, but a matter of the light. Lengthening undone in the sixth year. The clock loses the finger’s breadth of time again, as before, and keeps a perfectly good record of it.
+
+  ---
+
+  The ninth year of the Eighth Keeping. The landing clock moved into the hall, where a keeper can see it from the desk. The twelfth year: moved back. The landing prefers it, and the hall, I find, never asked. Also: a pump made for the lowest aisle of the archive, and the drain there cleared of a century of sludge, or a week of it.
+
+  The seventeenth year of the Eighth Keeping. The leather of the pump in the lowest aisle renewed, and the date scratched into the lip of its housing, so that the next keeper who comes to it knows how long a leather lasts in that damp. It is said to be seven years. I have written it as five, to be safe, and I shall look at it in the fifth.
+
+  The Ninth Keeping, printed. The drain in the lowest aisle: flow measured at one litre in eleven seconds, and the figure scratched on the lip of the housing below the Eighth’s date. The drain has not improved since, and has not worsened. Recommendation: none.
+
+  The Ninth Keeping, printed. A room fitted out as a lens room: benches, two; shutters; a corner made darker. Window catches throughout oiled again; see the Eighth. The Tenth Keeping. Shelves, temporary, of tea chests laid on their sides, in the hall, the reading room, the stair and the gallery. Temporary until further notice! Thirty-eighth year: the seventh step of the Long Stair, to be seen to.
+
+  The Tenth Keeping, forty-first year. The bed in the keeper’s room, beyond the porter’s alcove, re-corded, the bed having sagged in the middle like a hammock and kept the keeper in it. It now sags at the ends. A keeper who sleeps in it sleeps well, I find, though he must lie slightly diagonally and his feet are uncertain. Entered because I mean to lie in it again tonight.
+
+  The Eleventh Keeping, house-year 1. Tea chests out of the hall: nineteen. The seventh step of the Long Stair: looked at. Left as it is. It is the Tenth’s. House-year 2: the hopper lid rehung on two hinges. House-year 9: the third drawer of the desk planed. It sticks. House-year 10: planed again. It sticks. Entered so the next keeper knows it has been tried.
+
+  House-year 14. The brass lip of the Book Drop polished. By the fourth day it was dull again. Polished again. Dull again. Left it. A lip that is used every night is entitled to look it, and the gilt of the lettering above it, RETURNS & ARRIVALS, is better for being worn.
+
+  House-year 18. A runner of coconut matting laid from the outer doors to the desk, where the stone is worn. It lay flat for a month and then took a corner up, and has kept it up since, whatever I do. I have taken it for a preference and left it. Wind none.
+
+  House-year 22. The brass rail of the desk reseated with one new screw, the old one having been, I think, the Tenth’s, and of a thread that nobody now cuts. The new one is a size larger. The rail does not mind. I put the old screw in the bottom drawer with the others, and I have written its place here.
+
+  House-year 27. Three of the white squares of the hall floor reset, where they had risen at the edges. They sit a little lower than the rest, and the hall has a small dip now, which one does not see but feels on a slow walk to the desk. Left as it is. Someone will like it, I think, in time.

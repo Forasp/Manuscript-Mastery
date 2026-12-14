@@ -1,0 +1,101 @@
+schema: 2
+id: the-hive-parliament
+kind: book
+status: draft
+title: "The Hive Parliament: a Comedy"
+title_original: "Senedd y Gwenyn: Comedi"
+spine: "SENEDD Y GWENYN"
+author: "Delyth Parry-Okafor"
+date: { year: 2079, display: "Cardiff, 2079" }
+
+stratum: 3
+divergence: { year: 2056, point: "The bees are given a vote, and the hives sit in the Senedd." }
+class: 8
+division: 60
+mark: PAR
+form: ""
+
+language: welsh
+physical:
+  dimensions_cm: [20, 13, 1.5]
+  mass_kg: 0.3
+  binding: "seventeen volumes in boards of pressed wax-cloth that warm and soften a little in the hand, with hexagon-ruled endpapers; the volume number in arabic figures on a hexagonal plate at the head of the spine"
+  cover: "Honey-coloured boards of pressed wax-cloth, faintly translucent at the edges, that give a little under the thumb and smell of warm comb. A grid of small hexagons is pressed blind over the whole front. The title in plain black capitals: SENEDD Y GWENYN. At the head of the spine, a six-sided brass plate with the volume number."
+  condition: sound
+  colour: "honey amber"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: reading-room
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  *The Siambr of the Senedd, Cardiff Bay. Ninety-six human Members in a horseshoe; behind them, on three tiers of warmed oak, the forty hives, each in its glass house with a brass grille to speak through. Late June. The budget debate is in its ninth hour. The hives are restless. So are the humans, but less audibly.*
+
+  **THE LLYWYDD.** Order. Order. The Member for Llanbadarn Fawr.
+  *(A hum from the third tier. The INTERPRETER stands.)*
+  **INTERPRETER.** The Member asks whether the Minister has ever, personally, been a field of clover.
+  **MINISTER.** I have not.
+  **INTERPRETER.** The Member thought not. The Member has a supplementary.
+
+  **INTERPRETER.** The Member reminds the Minister that the hives of Ceredigion pollinate a third of the county’s food, for which they are paid nothing, and that the Minister’s budget sows the verges of the A487 with a grass mix chosen, quote, *for tidiness*. The Member does not know what tidiness is. The Member has asked around.
+
+  **MINISTER.** Llywydd, the honourable hive knows perfectly well that the verge settlement was agreed in committee—
+  *(A louder hum. Several hives on the second tier join it.)*
+  **INTERPRETER.** The Member was not in committee. The Member was swarming, and gave notice of it, and the Minister will find it in the minutes, which are, the Member notes, printed on paper made from grass.
+
+  *(A deeper hum from the second tier. The Member for MEIRIONNYDD, a hive of great age in a glass house with one cracked pane, has risen, or the nearest thing to it.)*
+  **THE LLYWYDD.** The Member for Meirionnydd.
+  **INTERPRETER.** The Member supports the Member for Llanbadarn Fawr in every particular. The Member has also not been in committee, and has not been in committee for eleven years, since the committee room was repainted a colour the Member describes as *regret*.
+
+  **MINISTER.** Llywydd, the verge settlement cost the Government four million pounds, and a good part of that was spent on mowing—
+  *(The hum becomes, for a moment, a different sound. The nearest Members lean away.)*
+  **INTERPRETER.** The Member asks the Minister to say that again, slowly, and to say it to the clover.
+
+  **THE LLYWYDD.** Order. The Clerk reminds me that under Standing Orders a Member may speak for no longer than five minutes, and asks whether five minutes in hive time is also five minutes.
+  **INTERPRETER.** *(After a consultation with the glass.)* The Member says that in hive time five minutes is one summer, and that the Member is therefore being generous.
+  **THE LLYWYDD.** I shall take that as five minutes.
+
+  **THE LLYWYDD.** The Member will address the Chair.
+  **INTERPRETER.** The Member addresses the Chair, and compliments it. It is a very good chair. It is oak, from Gwydir, and the Member’s great-grandmother lived in it for six summers before the Senedd bought it, which is why it smells as it does, and why the Llywydd is so seldom stung.
+
+  **THE LLYWYDD.** I am obliged to the Member for the history of my chair. Has the Member a point?
+  **INTERPRETER.** The Member always has a point. It is at the back of the Member. *(Pause.)* The Member begs the House to understand that this is a joke, and that the Member has been practising it since Easter.
+
+  **A HUMAN MEMBER.** *(From the back benches.)* On a point of order, Llywydd: is it in order for a Member to bring clover into the Siambr?
+  **THE LLYWYDD.** I have not seen the Member bring any clover into the Siambr.
+  **INTERPRETER.** The Member has some on its legs, from the verge outside. The Member further notes that the Honourable Member’s tie is the green of a clover leaf, and takes it as encouragement.
+
+  *(In the public gallery a party of schoolchildren from Tregaron has begun, very softly, to hum along. The nearest hives turn their grilles towards them.)*
+  **THE LLYWYDD.** I must ask the gallery to refrain from joining in.
+  **INTERPRETER.** The Member begs that they be left. The Member says the young are the only people in the building who can hear it without help.
+
+  **MINISTER.** Llywydd, the Government has the greatest respect for the pollinating community. There is to be a consultation in the autumn on the future of the verges.
+  **INTERPRETER.** The Member has seen the consultation. It is eighty pages. The Member asks how many pages the Minister supposes a clover needs.
+  **MINISTER.** I would not presume to say.
+  **INTERPRETER.** The Member notes that this is the first sensible thing the Minister has said since breakfast.
+
+  **THE LEADER OF THE OPPOSITION.** *(Rising, with relish.)* Llywydd, may I ask the Minister whether his Government has read the manifesto on which it was elected, which I understand uses the word *meadow* four times?
+  **MINISTER.** The manifesto was a long document.
+  **INTERPRETER.** The Member has counted. The Member would be glad to read out the four places. The Member knows them by heart, having used them for nesting.
+
+  **MINISTER.** If the Member wants clover, the Member may table an amendment like everyone else.
+  **INTERPRETER.** The Member has tabled an amendment. *(Unrolling a long strip of wax.)* It is in the form of a dance. It runs to four minutes. The Member asks that it be entered in the Record in full, and the Clerk has been warned to clear a page.
+
+  *(The hive of Llanbadarn Fawr dances. The Siambr watches. Nobody is quite sure of the etiquette; some of the older Members, who remember the vote of ’56, stand. The MINISTER looks at the ceiling. The INTERPRETER follows the dance with one finger on the glass, lips moving.)*
+
+  **INTERPRETER.** In summary, Llywydd: forty acres of white clover on the verges between Aberaeron and Llanrhystud, sown by September, and a further budget line for the dandelions, which the Member wishes the House to know are not weeds but a point of view.
+  **MINISTER.** And if the Government declines?
+
+  **INTERPRETER.** *(After a pause, listening.)* Then the hives of Ceredigion will vote against the budget. All of them. In the old way.
+  **MINISTER.** The old way being?
+  **INTERPRETER.** The Member does not vote, Minister. The Member *leaves*. And takes the apples with it. *(Pause.)* And the plums. And the Minister’s runner beans, which the Member has seen, and which are doing beautifully, for now.
+variants:
+  - paragraph: 1
+    text: |
+      *The Siambr of the Senedd, Cardiff Bay. Ninety-six human Members in a horseshoe; behind them, on three tiers of warmed oak, the forty hives, each in its glass house with a brass grille to speak through. Late June; the clover on the Bay’s verges is over, though it was in flower this morning. The budget debate is in its ninth hour. The hives are restless. So are the humans, but less audibly.*
+  - paragraph: 17
+    text: |
+      **INTERPRETER.** *(After a pause, listening.)* Then the hives of Ceredigion will vote against the budget. All of them. In the old way.
+      **MINISTER.** The old way being?
+      **INTERPRETER.** The Member does not vote, Minister. The Member *leaves*. And takes the apples with it. *(Pause.)* And the plums. And the Minister’s runner beans, which the Member has seen, and which are not doing well, and the Member is sorry to hear it.

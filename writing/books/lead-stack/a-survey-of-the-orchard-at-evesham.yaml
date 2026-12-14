@@ -1,0 +1,80 @@
+schema: 2
+id: a-survey-of-the-orchard-at-evesham
+kind: book
+status: draft
+title: "A Survey of the Orchard at Evesham, in Its Late Year"
+title_original: "Descriptio pomarii de Evesham"
+spine: "POMARIUM"
+author: "The Exchequer of the Unending Survey"
+date: { year: null, display: "Evesham, Worcestershire; the year entered elsewhere" }
+
+stratum: 4
+class: 3
+division: 40
+mark: ORC
+form: ""
+
+language: latin
+physical:
+  dimensions_cm: [33, 22, 7]
+  mass_kg: 6.5
+  binding: "four lead-cased ledgers, oak boards sheathed in sheet lead folded and hammered over the edges, each on two iron rings; stamped POMARIUM, with the volume numeral punched small beneath; the four alike, except that a dried apple-pip is caught in the fold of the lead at one corner of the first; the lead of all four faintly scented of nothing now"
+  cover: "A lead-cased ledger, dull grey, lying flat on the floor of a bay. At one corner, where the lead was folded over the oak and hammered down, a single dried apple-pip is pinched in the fold, small and dark as a tear of ink. Stamped in the front board in square capitals: POMARIUM, and a small numeral beneath. The dust lies level over it all."
+  condition: sound
+  colour: "lead grey"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: immovable
+    trigger: carry
+    ends: counter:levitate
+    note: "An orchard bearing in a sinking vale, apple by apple. The apples were eaten. Their entries were not."
+yield: { read: 3, shelve: 1 }
+room: lead-stack
+tells: [immovable]
+
+text: |
+  **A SURVEY OF THE ORCHARD AT EVESHAM**, in its late year. In the hundred of Fishborough, in the Vale, by the Avon. Entered by the clerks of the Vale, with the clerks of the breaths, of the beasts and of the possible assisting.
+
+  The orchard of Roger Haines by the Avon, in the Vale. Of trees: forty, in rows of eight, the rows entered each by itself. The first tree of the first row, a codling, has its lowest boughs on the ground now, the Vale being lower and the boughs with it.
+
+  Of the trees by their kinds: codlings, pearmains, costards, and a pippin by the gate that Roger Haines says is the best of them, which is entered as his saying. Each tree entered by its bark, its boughs and its leaves, and by its age, as Roger Haines gives it and as the volumes of the earlier years give it, which do not always agree.
+
+  Of the second row, which is of pearmains: the third tree has a hollow in its trunk, where a jackdaw has built, and the jackdaw is entered by the clerks of the beasts and the nest by the clerks of the land, there being some dispute between the two as to which of them the nest belongs to. The hollow is entered by its depth, which is an arm to the elbow, and by what it holds, which is sticks. Roger Haines says the jackdaw is welcome, and it is entered that he said so, and that the jackdaw did not reply.
+
+  Of the pippin by the gate: three hundred and some apples this year, which Roger Haines says are three hundred and forty, and the clerks have counted three hundred and thirty-eight. The two missing apples are entered as the two Roger Haines is sure of, and as not found. He says that is as may be. The pippin is entered saying nothing, a tree not being a beast, nor yet ruled upon.
+
+  Of the blossom, in its month: white, and pink at the bud, each blossom entered at its opening and again at its falling, the falling being the harder entering, since there was a little wind. Of petals on the grass: past the clerks’ counting by noon, and entered by the handful after.
+
+  Of the grass beneath the trees: long under the pearmains, short under the codlings where the boughs lie on it, and thin in a ring around the pippin where the Haines children have worn it by standing. It is cut in summer by Roger Haines’s boy with a sickle, and every swathe is entered as it lies, and the boy with it, who is entered very patient. The clerks of the land say that an orchard has more grass than a meadow, being shaded, and never gets the credit.
+
+  Of the bees, from the skeps along the hedge: past counting, and entered by the skep. Each bee’s going and coming entered by the clerks of the beasts, who say a bee is the hardest beast in the Vale. The Barons have ruled that beasts do not think, and the bees are entered as not thinking, very busily.
+
+  Of the wasps, in the windfalls, in September: past counting, and entered by the clerks of the beasts with some feeling, the clerks having been stung. The Barons’ ruling is applied to them as to the bees, and they are entered as not thinking, with a note that this does not appear to be the wasps’ view. Roger Haines walks among them without hurry and they let him by, and he is entered not being stung, which is the more remarkable entry of the two.
+
+  Of the lowering: the trees stand lower each year, as the Vale goes down under its volumes; and not the trees only, but the ground they stand in, and the Avon beside them, and the house of Roger Haines, whose door is entered as a step lower than it was. The trees do not mind it, being trees. The boughs that rest on the ground rest easy, and bear.
+
+  The clerks bring no ladders now. The apples hang at a clerk’s shoulder or at his knee, and he enters them from where he stands; and Roger Haines picks them from where he stands, and is entered picking, and says it was never so easy in his father’s time.
+
+  Of the morning dew, on the boughs that rest on the ground: it lies on them in beads, each bead entered with the leaf it sits on, and the low sun in it. The clerks who come early to enter it say that it is the one hour in the Vale when the orchard looks as it always did, and that they would sooner not enter that, and do. Roger Haines walks down the first row with his boots wet to the knee, and is entered doing so, and thinking of nothing, which is entered too.
+
+  Of the apples on the bough: each apple entered by its colour, streaked or russet or yellow; by its weight as an apple; by its worm, where it had one, and the worm by the clerks of the beasts. Then each apple picked, and entered picked, and laid in the loft in straw, and entered laid.
+
+  Of the windfalls, which are not to be stored: gathered by the clerks’ boy in a basket, and pressed at Roger Haines’s press under the lean-to, the juice entered by the pail, and the pails by their number, and the pomace entered as it is given to the pig, which is Roger Haines’s own and is ruled not to think. Of the juice: so many pails, and sweet, the sweetness entered on the word of a clerk who tasted. The clerks of the Vale ask that the tasting be entered as an expense, and it is entered.
+
+  Of the loft over the cart-house, where the picked apples lie in straw: they are turned once in the week by Kate Haines, each turning entered, and each apple that was turned twice by mistake entered as turned twice. The loft is lower than it was by a hand, and she has taken to stooping at the stair, which she was not used to. The smell of it is entered by the clerks of the breaths, who say it is the one thing in the Vale that has not changed.
+
+  Of the apples eaten: by Roger Haines; by Kate his wife, who would not eat a codling for any money and ate a pippin; by the children of the Vale over the hedge, without leave; by the clerks, with leave. Each eating entered, bite by bite, with the sound of it. The apples are gone. Their entries are not.
+
+  Of the children of the Vale over the hedge, who eat without leave: seven, by the head, of whom two are Roger Haines’s sister’s, and know the way through the thorns, and show it to the rest. Roger Haines has seen them every year, and has never once said so. He is entered not seeing them; the children are entered seen and not seen; and the clerks of the thoughts, who were asked what he was thinking, have entered that he was thinking of his own boyhood and a pearmain.
+
+  Of Roger Haines: his breaths in the orchard, slow, the breaths of a man who walks between trees; his thoughts, entered by the clerks of the thoughts; and his possible thoughts: that the codling will bear; that it will not; that his father planted it the year he was born; that he might sit under it a while.
+
+  Of Kate Haines: her breaths, in the loft and in the kitchen, even and busy; her thoughts, entered by the clerks of the thoughts, of a letter she means to write to her sister at Pershore and has meant to write since Lent, and of the step of the door, which is lower. The letter is entered as not yet written, with its first line, which she has thought of and not set down. Both are entered, the letter and the line.
+
+  Of the orchard across the lane, Giles Stainer’s: forty-four trees, bearing a little less than Roger Haines’s and a little later, which Stainer says is better manners. The clerks of the Vale entered the two orchards on the same afternoon, so that the quarrel about whose is the better should be entered fairly. Haines’s pippin was found, on weighing, a little the heavier, and Stainer’s russet a little the sweeter, and the two men were entered shaking hands over the lane, which is entered as lower than it was.
+
+  At the end of the picking Roger Haines asked the clerk who had the first row whether the trees would bear next year. The clerk did not answer, it not being his to answer. He entered the question, and Roger Haines’s face while he waited, which was patient, and the clerk’s face, which was kind.
+
+  In King Edward’s time this ground was meadow by the river, and worth little. Now it is an orchard, and worth its apples, and is lower. This ledger ends with the picking. The bearing of the next year, if the trees bear, is to be entered in the next; and if they do not, that.

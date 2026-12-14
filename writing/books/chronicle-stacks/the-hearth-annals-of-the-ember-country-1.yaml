@@ -1,0 +1,75 @@
+schema: 2
+id: the-hearth-annals-of-the-ember-country-1
+kind: book
+status: draft
+title: "The Hearth-Annals of the Ember Country, Part I"
+spine: "EMBER"
+author: "the Ember-Wardens"
+date: { year: null, display: "the Ember country, in the wardens’ reckoning" }
+
+stratum: 1
+class: 9
+division: 10
+mark: EMB
+form: ""
+
+language: ember-speech
+physical:
+  dimensions_cm: [24, 17, 4.5]
+  mass_kg: 1.1
+  binding: "each volume a thick book in boards of smoke-darkened oak, the leather spine dyed the red of a banked coal, sewn on red-waxed thread; a small gilt flame on the front board that seems to breathe in candlelight; EMBER in gilt on the spine, and the volume numeral (I.1 to I.19) in roman on a plate of blackened iron at its head"
+  cover: "Thick oak boards darkened by years of smoke to the brown-black of an old chimney beam, the grain showing faintly through like the rings of a burned log. The spine is leather dyed the deep red of a coal banked under ash, duller at the edges where hands have held it. In the middle of the front board, small, a single gilt flame, and in candlelight it seems to swell and settle like something breathing in its sleep. EMBER in gilt on the spine; a small plate of blackened iron at the head carries the volume numeral. The book is faintly warm in the hand."
+  condition: worn
+  colour: "coal red"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-hearth-annals-of-the-ember-country, index: 1, of: 3 }
+room: chronicle-stacks
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  *Here begin the Hearth-Annals of the Ember country, kept in the wardens’ hall, a hearth-year to an entry, from the first fire laid after harvest to the last banked before the next. The wardens are counted on the first night of each, at the hall fire, which has not been let out in living memory. These are the Years of the Long Fire.*
+
+  The first year of the Long Fire. A great wind in the oak wood brought down forty trees in one night, and the wardens ruled that every house might take a cart of them. Oak does not dream. All winter the fires lay under their ash exactly where they were left and wanted exactly what was said, and the country had never been so punctual. Wardens counted: nine.
+
+  The same year. Kindling of oak is cut by the youngest of the house, for the youngest is nearest the floor, and fire begins there. It was found that oak kindling burns without a word, cleanly and straight, and that children who had been used to the crackle of turf stood about the hearth waiting for it to say something. It did not. The wardens said that it would learn, and in the ninth week there was a small remark in the ash, a single spark, and the children cheered.
+
+  The second year. Good turf off the high moss, dry as biscuit, and oak still in every woodshed. The fires slept so soundly that three houses overslept with them. The smith at the crossroads told his fire there would be a horse to shoe at first light, and it woke at the hour and roused him by warming his boots. The wardens wrote it down as a kindness.
+
+  The same year. The smith had his fire raked at dusk, and his boots set before it, and told it the hour and the horse. It woke him a half-hour early on the third morning, which the wardens thought a fault, and the smith a kindness; he said that a fire that wants waking before a man is a fire that is thinking of him. The horse that came to be shod was a grey and its owner was in a hurry.
+
+  ---
+
+  The third year. A fire went out at the ford-farm on the longest night and was found in the morning in the baker’s oven, burning brighter, as fires do. The farmer took his covered pan and went round, and asked at the door, and carried the borrowed ash home under his coat. It took on the first breath. The bread at the baker’s was very good that week.
+
+  The same year. The ash that the ford-farm’s farmer carried home under his coat was kept in a small pan on the hob, as a guest is kept, and was not used for lighting until the first frost. By that time the fire had settled, and it was lit with a coal from the baker’s oven, returned with a loaf. The baker would take nothing for the coal. He took the loaf back, and sent another.
+
+  The fourth year. The widow at the top of the lane would not let her fire sleep. She sat up with it every night of the winter, talking, and it burned on unbanked for nine weeks and ate a woodshed. The wardens went up in turn and sat with them both. In the tenth week she banked it and slept. Neither would say what they had talked about.
+
+  The same year. The widow at the top of the lane, having sat up all winter with her fire, was found in the spring to have talked her way through nine hundred sticks of oak and not a stick of turf. The wardens did not blame her. They saw that the woodshed was full again by the first thaw, each house sending a cartload, and laid a new floor in it, so that the fire should have somewhere dry to dream.
+
+  The fifth year. Warden Hesk was buried at the fair-field in the autumn, and on the first night the hall sat up late for her. Wardens counted: eight. In the same winter a girl came down from the hill farms who could hear a fire stir in its sleep two rooms away. The wardens took her on to learn the work. Counted again at midwinter, which is allowed once a year: nine.
+
+  ---
+
+  The sixth year. The almanacs at the autumn fair were sold by noon, the binders having made too few, and the families who went home without one had sulky hearths until spring. Where there was one it was read aloud each evening, the day’s page and no more. At the miller’s they read ahead once, to see about the frost. The kettle boiled dry by midnight.
+
+  The same year. The almanac read at the miller’s that winter was the same one as the year before, bought at the fair for the sake of the pictures, and no hearth in the country noticed. The wardens said that a fire only wants a day’s page read to it, and it does not matter whose; but that the page must be today’s. At the miller’s the kettle boiled correctly all winter, to the minute, which the miller put down to virtue.
+
+  The seventh year. The oak of the windfall was nearly gone, and fires that had grown used to it would not take to peat. Peat dreams, and an oak fire that has never dreamed is frightened by it. All that winter there were shapes in the morning ash in houses that had never had them: a hill, a boat, a face at a window. The wardens said to brush them away, gently.
+
+  The same year. The peat of the high moss, being dry, burned very hot, and the smoke of it was of a different kind, sweeter and thinner and with a smell of wet stone. The old women of the country said the fires were talking in their sleep of the moss, and put their ears to the hearthstones. The wardens advised against it, since what a peat fire says in its sleep is for the fire. It was thought all the same a pleasant noise.
+
+  The eighth year. The hall fire was given the last of the windfall, one great knot of root, which it took three weeks to sleep on. On the first night the youngest warden asked how long the hall fire had been alight. The eldest said: longer than me, which is all anybody is required to know. Wardens counted: nine.
+
+  ---
+
+  The ninth year. A dry summer, and the high moss cracked. The turf came in light and hot and quick, and the fires ate it like children eating sugar and were hungry again by morning. No hearth slept through. The wardens walked the farms at midnight and found most of the country sitting up in its stockings, talking quietly to its fires.
+
+  The tenth year. The smithy fire went next door and would not come home, though the smith carried the ash round three times and talked to it the whole way. It liked the cooper’s hearth better, being a hearth of shavings and gossip. The wardens ruled that the smith and the cooper should share it, and knocked a hole through the wall between them.
+
+  The same year. The cooper’s hearth, which had taken the smith’s fire in, made no complaint, though it grew a good deal larger in the winter, and the cooper had to lay a new hearthstone twice the width of the old. The shavings burned bright and quick, and the smith’s ash banked down under them as a bear banks in straw. The two men, who had never in their lives agreed on anything, were found at the end of the winter to be sharing the same stool.
+
+  The last year of the Long Fire. It ended in rain, the first good rain in two summers, and the moss drank it, and the turf-cutters came down off the hill shaking their heads. The fires were banked that autumn on the last dry turf, and slept, and did not know what was coming. The wardens did. They laid in dry peat at the hall, and said nothing.

@@ -1,0 +1,74 @@
+schema: 2
+id: the-four-virtues-2
+kind: book
+status: draft
+title: "The Four Virtues, Explained to the Apprentices of a Dye-House, Part II"
+spine: "SUGDEN · VIRTUES"
+author: "Josiah Sugden, master dyer"
+date: { year: 1839, display: "Leeds, 1842 (lectures of 1839)" }
+
+stratum: 0
+class: 1
+division: 20
+mark: SUG
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [20, 12.5, 1.4]
+  mass_kg: 0.32
+  binding: "octavo in cloth dyed by the author in weld yellow from his own vats, the edges stained to match; SUGDEN · VIRTUES on a black label, and the volume numeral (II.1 to II.19) in gilt roman on a small plate at the head of the spine, uniform with the rest of the work"
+  cover: "A plain octavo in smooth cotton cloth of a clear, warm weld yellow, like late sun on a whitewashed wall, faded a shade paler along the spine where it stood in a window. The page edges are stained the same yellow. A small black label on the spine reads SUGDEN · VIRTUES in gilt capitals, and a small plate at the head carries the volume numeral in gilt roman. No ornament on the boards."
+  condition: sound
+  colour: "weld yellow"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+set: { id: the-four-virtues, index: 2, of: 4 }
+room: long-stair
+tells: [imprint-checks]
+
+text: |
+  *The Second Winter: Justice, or the Wage-Book. Saturday the seventh of December, 1839, in the drying-loft, after wages.* Last winter prudence, which concerns the vat. This winter justice, which concerns the wage-book, and so concerns me, and so I have been dreading it. A master who lectures on justice to the men he pays is standing in his own vat. But you asked, and here I am, up to the knees.
+
+  Justice, the philosophers say, is giving each his due. It is not giving each the same. Joe Firth has been here fourteen years and Tom Bairstow six weeks, and if I paid them alike Tom would be glad and Joe would be right to leave. Nor is it giving each what he can get out of me, or Joe would have the house.
+
+  What, then, is due? I will tell you how I reckon it, and you may tell me where I am wrong, at the back of the loft, after. A man’s due is his time, his skill and his risk. Time is easy: it is in the book. Skill is harder: it is in the cloth. Risk is hardest, because it is in the man, and he will not always tell you.
+
+  I will give you an example, since I find that a principle with no name in it is only weather. Last March Joe’s wife was brought to bed, and Joe was away from the vats nine days. The house custom was to pay him for four and dock him five. I thought it right, until I saw him on the tenth morning at the yard gate with the child on his arm, and the face of a man who has been fined for being a father. I paid him for the nine.
+
+  ---
+
+  *The Second Saturday.* Fines. Every dye-house in Leeds fines its men: for lateness, for a spoiled piece, for drink on the premises, for language in front of a customer. I fine too. But every fine goes in a tin, and the tin is opened at Whitsun and spent on the men, so that the house does not grow fat on your mistakes.
+
+  Some masters say that is soft. It is not soft. A fine that goes into the master’s pocket teaches the master to want fines, and soon he will find them where there are none, and you will be fined for breathing on the cloth. Justice is arranging matters so that nobody gains by your doing wrong. Not even me. Especially not me.
+
+  The tin was opened last Whitsun on the trestle in the loft. There were eleven shillings and fourpence in it, and the question of how to spend it took longer than the collecting. Sam Hirst, who had paid in the most, wanted tea. Joe Firth, who had paid in the least, wanted a ham. We bought both, and each man swears the other got the better of it, which I take for a just settlement.
+
+  The fine for lateness, for a boy under fifteen, I have set at a farthing, and he who brings his mother’s word for it is let off. A master may be hard on a man, but he must be a little soft on a boy, who has neither vote nor tin. Two masters in Hunslet have called me a fool for it. I have let the farthing stand.
+
+  I will say this about the truck shops, and then no more, because some of your fathers work for men who keep them. A wage paid in tickets for the master’s own shop is not a wage. It is a leash. The law has said so too, these eight years, and I am glad of the company.
+
+  ---
+
+  *The Third Saturday.* Justice to the customer. When a merchant sends us forty pieces to be dyed a fast black, he means fast, and not a cheaper black that will hold until he has paid. Logwood on a poor mordant gives a black that looks as well as any for a month, and then goes rusty at the seams. Every dyer in Leeds knows it. So, now, do you.
+
+  The cloth-measure. A piece goes out at forty yards, the merchant measures it at forty, and the dye-house is paid by the yard. I say this because I have heard it said in the trade that a piece may be stretched a yard on the tenters and no one the wiser until it is wet, when it shrinks back and the merchant has been cheated of a yard of air. It is cheating, whatever the tenters say. I have forbidden it in this house, and shall dismiss any man found at it, justly, with a month’s warning.
+
+  A house that cheats on the colour cheats somebody it will never meet: the farmer at Otley who saved two years for a black coat to be married in, and sees it go brown by his first harvest home. He does not know my name. That is exactly why I owe him. Justice is mostly owed to people who cannot find you.
+
+  And the carter. He brings the cloth in at four in the morning and takes it out at four in the afternoon, and I owe him a mug of tea and a dry place to stand while he waits. It is in no bill. I mention it because the carter is the only man in the trade who sees every house’s work side by side, and knows to a shade which masters dye the black and which merely charge for it.
+
+  And justice to the vat, which is a joke, and is not. A vat you have overworked or starved does not complain to the magistrate. It simply gives you worse colour until you put it right. That is the one court in this house where the master gets no better hearing than the boy, and I commend it to you as a model.
+
+  ---
+
+  *The Fourth Saturday.* I have brought the wage-book up to the loft. It is on the trestle. Any man may read his own page and any other’s, and ask me why. I did this once before, at Martinmas, and it cost me two hours and a shilling a week to Joe Firth, who was right. They were the cheapest two hours of the year.
+
+  A master who will not show his book is not always a thief. But he is always afraid of something, and you may as well know what. Mine is that you will find I have been unjust without knowing it. That fear is useful. It is the nearest thing to the virtue I have, and I know no way to keep it but to open the book.
+
+  When I opened the book at Martinmas I found that I had been paying the two boys at the rinsing-troughs less than the page said, from an error of my own in carrying a column. It came to eleven shillings in the year. I paid it back, with a shilling over for the trouble, and the boys, who had not noticed, were suspicious of me for a week. That is the usual return on honesty from the young.
+
+  I am asked whether a master may ever justly dismiss a man. He may. A man drunk at the vat, or careless with the vitriol after warning, has chosen his own wage. But a master who dismisses in January a man he kept in June is paying himself with another man’s cold, and I have not done it, though twice I thought of it, and the second time I had the reason written down.
+
+  Next winter, fortitude, which I hope you will learn from me and not from the river. Close the book when you have done, and put it back on the shelf in the counting-house. Do not leave it open on the trestle. Justice is one thing, and the rats are another.

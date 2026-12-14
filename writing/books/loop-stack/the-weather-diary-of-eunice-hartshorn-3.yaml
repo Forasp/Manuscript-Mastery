@@ -1,0 +1,78 @@
+schema: 2
+id: the-weather-diary-of-eunice-hartshorn-3
+kind: book
+status: draft
+title: "The Weather Diary of Eunice Hartshorn, of Peacham, Vermont, 1816, Part III"
+spine: ""
+author: "Eunice Hartshorn"
+date: { year: 1816, display: "Peacham, Vermont, September to December 1816 (a later copy)" }
+
+stratum: 4
+class: 9
+division: 45
+mark: HAR
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [20, 16, 0.9]
+  mass_kg: 0.09
+  binding: "a homemade book of foolscap folded and sewn with linen thread into a cover of buff wrapping paper, the kind a store wraps sugar in; the third of three alike; each volume a gathering, numbered at its head (3.1 to 3.21)"
+  cover: "A soft cover of buff wrapping paper, the same as the other two, with the months written across the front in the same firm country hand: September. October. November. December. The paper is darkened along the fold by wood smoke and spotted where snow fell on it and dried. A rime of frost-white bloom along the edges that does not melt, thickest on this book of the three. The spine is blank."
+  condition: worn
+  colour: "buff"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: recursive
+    trigger: carry
+    ends: counter:fasten
+    note: "Put it down and it is back where you lifted it, like the June snow. Fasten it, and it stays put."
+yield: { read: 3, shelve: 1 }
+set: { id: the-weather-diary-of-eunice-hartshorn, index: 3, of: 3 }
+room: loop-stack
+tells: [recursive]
+
+text: |
+  September the 3d. Cool and clear. Cut the corn for fodder, ours and the widow’s, for there is not an ear in it fit to grind. The cattle will eat it gladly enough. Mr. H. says a cow has no opinion of a summer so long as there is something in the manger, and I said I wished I were a cow.
+
+  September the 9th. Hard frost in the hollow and none on the hill, so that the pumpkins by the barn were taken and the ones by the house were not. Mr. H. went through the vines with a basket and said it was like choosing among children. We carried the saved ones in to the cellar stair and covered them with a cloth.
+
+  September the 16th. Frost every night now. Dug the potatoes, small as hen’s eggs and not many of them, and the widow’s no better. Apples none to speak of. Mr. H. says we shall eat well all the same, and we shall, for we have learned what this ground will give in this year and asked no more of it.
+
+  September the 22d. The Hale boy came up from the Corner with the news that flour is dear there past anything he has seen, and that the storekeeper would take wood and eggs for it, and would take sugar for more. We have the sugar. Mr. H. sent a crock down in the morning, and a second to the widow’s account.
+
+  September the 28th. The town is selling cattle for want of hay. The drovers came through from Danville with a long string of other men’s cows, bound south. Mr. H. sold none. We have hay to winter on, and whatever is left in the mow in December is no matter: on New Year’s morning the mow is full as it was, the way it was the last time and the time before.
+
+  October the 6th. The maples red and gold on every hill, as fine a fall as ever was, as if to make it up to us. Walked up to the sugar bush and brought down three leaves of the best tree, and pressed them in the January book. Mr. H. asked what for. I said for the look of them.
+
+  October the 12th. The first snow of the fall, an inch, gone by noon. The geese went over all the afternoon, very high, calling to each other along the line. Mr. H. stood in the dooryard until the last of them was out of hearing. I did not ask what he was thinking, for I could tell.
+
+  October the 20th. A letter from Mrs. Cutler, out of the Ohio country. They have a cabin up and some land cleared, and their corn was poor but it ripened, which is more than ours did. She asks after the lilac. I wrote back that it is doing well by our door. It is.
+
+  October the 28th. Brought the sheep down from the back pasture and counted them into the barn, all there, and the ewe lambs of the spring among them. The widow’s two cows were put in with ours, to save her the walking. Mr. H. said the barn had never sounded so full.
+
+  November the 5th. Snow, and the ground froze hard under it. Banked the foot of the house with straw and earth against the cold. The widow’s house too, Mr. H. with the shovel and she and I with the straw, and she said if we kept on so she would have nothing left to do but sit by the fire and grow fat.
+
+  November the 12th. Snow again, a good fall, and the sleighs out for the first time. The road to the Corner was packed by noon. Mr. H. went down for the mail and brought back a newspaper three weeks old, that talked of the cold the whole country over, and a letter from Danville that was about nothing at all, which was a pleasure.
+
+  November the 22d. A quilting at the widow’s, six women and the pieces of a good many old dresses. We talked of everything but the summer. Mrs. Hale said she had a notion she had pieced this very quilt before. Nobody answered her, and then we all laughed, and passed the thread.
+
+  November the 29th. Thanksgiving at the meeting-house, the minister a good deal shorter than he meant to be, since the stove would not draw. Home to a dinner of what we had: a fowl, the squash that lived, the potatoes in their jackets. The widow came, and the Hales, and we sat until the room was warm. Mr. H. said the grace, and added a line to it for the corn.
+
+  December the 3d. Good sledding at last. Mr. H. took the big sled to the Corner with a load of wood for the widow’s store bill. The boys of the town are sliding on the hill by the meeting-house and shouting fit to raise the county. I watched them a while from the road. They shout the same every year, and it is as good to hear.
+
+  December the 8th. A thaw, and the sleighing spoiled for two days, then a clean frost, and good again. The widow’s roof dripped into her kitchen, and Mr. H. went up with a ladder and shingles. He came down saying it was no worse than before. I asked how he knew, and he said by the shingles.
+
+  December the 12th. Hauled logs on the sled all day. Clear and very cold, the wind out of the north. Mr. H. said the winter is mild for Peacham, and I let him say it. He looked at me sideways to see if I would, and I did.
+
+  December the 15th. Wrote to Mrs. Cutler: the lilac, the weather, the widow, the Hales. Did not write of the summer. She will write of hers. Mr. H. read it over my shoulder and said I had left out that the barn cat has kittens, and I put that in.
+
+  December the 19th. The widow came over in her sleigh with a mince pie and sat the afternoon. She asked would we come again in the spring and help her with the meadow. Mr. H. said we would. She said she could not think why she was so sure of us. I said some people are just sure things.
+
+  December the 23d. The Cutlers’ house stands empty with the snow halfway up the door. Come New Year’s morning there will be smoke from the chimney, and Mrs. Cutler at her stove, the wagon not yet thought of, and the lilac slip in her kitchen in a jar. I shall go over in the sleigh and see her, as I do.
+
+  December the 26th. The Hales’ two boys came in the afternoon, and were taken to the barn to see the sheep, and found it a great marvel, and had to be fetched out. The snow came on at dusk, soft and heavy, and lay a foot deep by morning. Mr. H. said it would be good for the sledding, and it will.
+
+  December the 30th. Mild, for Peacham. Fed the sheep and the oxen. This afternoon Mr. H. asked what I had put in the book this year, and I told him: the widow’s hay. He said that was a good year, then. It was.

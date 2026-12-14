@@ -1,0 +1,46 @@
+schema: 2
+id: the-locked-dream
+kind: book
+status: draft
+title: "The Locked Dream"
+title_original: "Den laaste Drøm"
+spine: "DEN LAASTE DRØM · VAAGE"
+author: "Ingrid Vaage"
+date: { year: 1902, display: "Bergen, 1902" }
+
+stratum: 2
+divergence: { year: 1814, point: "Norway’s independence of 1814 holds: no union with Sweden follows, and Norway becomes a seafaring republic." }
+class: 1
+division: 50
+mark: VAA
+form: ""
+
+language: norwegian
+physical:
+  dimensions_cm: [18, 12, 0.5]
+  mass_kg: 0.06
+  binding: "a single story printed as a little gift booklet: sixteen pages of cream wove paper, stitched into pale blue-grey paper wrappers"
+  cover: "Pale blue-grey paper wrappers, soft, with the corners turned down. A small black woodcut fills the middle of the front: a child asleep on a striped rag rug beside a brass-bound sea-chest, whose heavy padlock has no keyhole at all. Above it in plain black serif capitals: DEN LAASTE DRØM — INGRID VAAGE. Along the foot, the imprint in small type: Bergen. Hjelle & Søn. I Republikkens 88de Aar."
+  condition: sound
+  colour: "blue-grey"
+
+length: fragment
+yield: { read: 1, shelve: 1 }
+teaches: [dream-gallery:sleeping-lock, dream-gallery:written-after-waking]
+teaches_at: { "dream-gallery:sleeping-lock": 3, "dream-gallery:written-after-waking": 6 }
+puzzles: [dream-gallery.sleeping-lock, dream-gallery.the-woken]
+room: dream-gallery
+tells: [imprint-wrong]
+
+text: |
+  *Bergen, in the eighty-eighth year of the Republic.*
+
+  My grandfather sailed thirty years in the Republic’s ships, the last ten as master on the Valparaíso run, and came home with a sea-chest that had a lock and no keyhole. Nobody could open it: not the smith in Strandgaten, not my uncles with a crowbar, not my grandmother, who could open anything, including the President’s letters when they came to the wrong house.
+
+  “It opens to the sleeper,” said my grandfather. “Sleep a night, and in the morning it’s open.”
+
+  So the winter I was nine I went up to bed thinking of it, and slept, and dreamt the chest stood open and smelt of oranges and tar. When I came down in the morning, it was open. It smelt of oranges and tar.
+
+  It was empty. Nothing I have owned since has pleased me more.
+
+  *Written after waking.*

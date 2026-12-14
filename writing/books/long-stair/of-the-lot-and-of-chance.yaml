@@ -1,0 +1,84 @@
+schema: 2
+id: of-the-lot-and-of-chance
+kind: book
+status: draft
+title: "Of the Lot and of Chance: Whether Anything Happens by Luck"
+title_original: "Della sorte e del caso"
+spine: "DELLA SORTE · BETTINI"
+author: "Ser Lapo Bettini, notary to the Officers of the Bags"
+date: { year: 1611, display: "Florence, 1611" }
+
+stratum: 2
+divergence: { year: 1530, point: "Florence’s republic outlasts the siege of 1530, and its custom of drawing every office by lot spreads through Italy." }
+class: 1
+division: 10
+mark: BET
+form: ""
+
+language: italian
+physical:
+  dimensions_cm: [16, 11, 1.5]
+  mass_kg: 0.22
+  binding: "five octavos in limp vellum stained saffron, with vellum ties; a small drawstring purse tooled blind on each front; DELLA SORTE · BETTINI inked down the spine in brown; the colophon of each reads Florence, in the eighty-first year of the Liberty; the book number in arabic figures on a vellum plate at the head of the spine"
+  cover: "Soft, limp vellum dyed a warm saffron yellow, gone patchy and paler where thumbs have rubbed it, curling a little at the edges as limp vellum does. In the centre of the front, pressed blind into the skin with no gilt, a small purse with its drawstring pulled shut and its two tassels hanging. The vellum ties are knotted loosely across the fore-edge. A pale vellum plate at the head of the spine carries the book number."
+  condition: sound
+  colour: "saffron"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: long-stair
+tells: [imprint-wrong]
+
+text: |
+  *The First Book: of the Bags.* I have been notary to the Officers of the Bags for twenty-eight years. The bags are red leather, in a chest of three locks in the Palace of the Signoria. Every two months I shake a bag, a boy who cannot read puts in his hand, and Florence is governed by what he brings out.
+
+  On the first of March the bag gave us a dyer for Gonfalonier, who could not read, and he governed his two months as well as any man I remember. The learned say the lot reveals what was fixed. The dyer said he was as surprised as anyone. I have kept the slip with his name on it. It is no different from the others.
+
+  I am asked at dinner whether anything happens by luck. I do not know. But I know what the bags hold and how the names go in, which is more than the philosophers trouble to learn.
+
+  The chest has three locks and three keys, held by three Officers who do not like each other, which is the whole of its security. The boy is chosen for being the youngest in the Palace who cannot read, and so we have never had the same boy twice, the Palace having few. He is given a sweet-cake before he reaches in and a coin after, and we have never been able to determine which he thinks the better payment.
+
+  Each name is written on a slip by a notary and sewn into the bag, one small stitch to a slip. In twenty-eight years I have sewn a great many of them, and been tempted twice to make one a little larger. I resisted, and I tell you so because the temptation is the whole of my profession.
+
+  ---
+
+  *The Second Book: of Beans and Schools.* Every five years the scrutiny votes on every guildsman with black and white beans, and a man with two-thirds white is written on a slip and sewn into the bag. The scrutiny chooses; the bag does not. It chooses the field, my father said, and never the horse.
+
+  The Providential school holds that the lot is necessity in a blindfold. The slips lie in some order, set by the shaking, the shaking by the arm, the arm by Providence before our walls were built. Nothing is drawn that was not to be drawn, and the boy is only the last of the causes.
+
+  The Casual school, of Pisa, holds that the hand in the bag touches nothing that leans toward it, so a draw is the one event in nature without a cause, and the Republic is governed by a small hole in the world. Its masters are much in demand at weddings.
+
+  The scrutiny sits at Candlemas in the hall of the Great Council. A guildsman’s name is read out, and the boy goes up and down the benches with two dishes, white beans in the one and black in the other, and every elector drops a bean in the box without being seen. I have counted the beans after, and in all those years the whites have never come out even with the blacks, which the Providentials call a miracle and I call a good deal of sitting.
+
+  A man’s name may be sewn in twice by a clerk’s error. The law says the second slip is a fault and not a chance, and the first drawn stands. So a man whose name is in twice has not twice the chance, only twice the shame, if it is found. I have cut out a duplicate every year for twenty-eight years and have never found the clerk who sewed it in.
+
+  ---
+
+  *The Third Book: of Cases.* In the sixty-third year of the Liberty the bag of the Priors gave us a wool-carder who had died that morning. The law sets aside the dead, and we drew again. His widow said he had been chosen, and his dying was his own affair. The Officers paid her his salary. Nobody could say on what principle.
+
+  A silk merchant offered me forty florins for the order of the slips in the bag of the Eight. I told him the slips do not know their own order, and I am no cleverer than a slip. I reported him. Next spring the bag drew him for the Eight, and he fined himself, very fairly.
+
+  A man drawn for the Gonfalonier’s office was found, at the hour of drawing, to be at Pisa, and the law gives three days to present oneself at the Palace or have the slip set aside. He came on the third day at the last stroke of the evening bell, having walked, and the Officers disputed whether the bell had finished. We heard the parties through the night. The bell-ringer was fetched, and said that he had struck all of it, but slowly, and the man took the office, and the Providentials and the Casuals both claimed the bell.
+
+  The Genoese took our custom and began to wager on the draw. Now every square in Italy has a man with a slate taking bets on who will be Prior of Lucca. The Providentials call the bettors impious; the Casuals, the only philosophers in Italy who put money on their doctrine.
+
+  ---
+
+  *The Fourth Book: of the Cities.* The lot has gone out from Florence as our florin did. Siena draws its Captain, Bologna its Elders, and Milan, since the Spaniards went home, its whole Senate, from a bag the size of a hay-sack. Venice says it always has, with so many steps that the lot never gets a chance.
+
+  The old Medici palace in the Via Larga is let to the Wool Guild, who dry fleeces in its courtyard. Nobody here is great for more than two months, so the great houses are let. The city is poorer for it in marble, my grandfather said, and richer in everything else.
+
+  Siena draws its Captain of the People from a bag blessed beforehand by the chapter of the Cathedral, which adds to the bag, my Sienese cousin says, nothing but the weight of the blessing. Their boy is chosen from among the choristers and paid in sweets. Ours is paid a soldo, and has forgotten the name before supper.
+
+  At Bologna the draw is made by a blind man, and the Bolognese insist that the blind man sees fairer than the boy, since the boy can look. I asked whether this had ever been tested. They said that the blind man would know.
+
+  What do the learned make of the dyer? Fixed from the first, say the Providentials; fixed by nothing, say the Casuals. Neither asked the dyer. I did. He said that for two months he did his best, because it might have been anyone, and it was him.
+
+  ---
+
+  *The Fifth Book: of What I Think.* The lot is neither necessity nor nothing, but a promise. Every two months the city promises that it has not chosen, and a man drawn by a promise governs as one who is trusted, which is not the same as chosen, and better.
+
+  My own name went into the bag of the Priors this year. My wife says that if it comes out it will prove Providence, and if not, Pisa. I shake that bag as fairly as the others, and a little harder.
+
+  The dyer’s slip is in my desk. It is the same paper as the rest, cut by the same knife, in the same hand, which is mine. I have looked at it a great deal. Whatever chose him is not on it. I have shaken the bags for twelve hundred draws, and not one has ever felt like choosing.

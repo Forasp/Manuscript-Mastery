@@ -1,0 +1,78 @@
+schema: 2
+id: the-code-book-prefaces-3
+kind: book
+status: draft
+title: "The Shipper’s Code for the Wire: the Compiler’s Prefaces to Three Editions, Part III"
+spine: "SHIPPERS CODE"
+author: "Augustus Haverstock, compiler of codes, Telegraph Street"
+date: { year: 1883, display: "London, 1883" }
+
+stratum: 2
+divergence: { year: 1858, point: "The Atlantic cable of 1858 does not fail, and within ten years a promise can cross the ocean in a minute." }
+class: 4
+division: 50
+mark: HAV
+form: q
+
+language: english
+physical:
+  dimensions_cm: [29, 23, 6]
+  mass_kg: 1.9
+  binding: "a thick quarto in black pebble-grain cloth with red edges, a small gilt cable-ship stamped on the front; SHIPPERS CODE in gilt on the spine, and the volume number (3.1 to 3.20) in arabic on a small brass plate at the head of the spine"
+  cover: "The fattest of three black quartos in pebble-grain cloth, its gilt cable-ship on the front paying out a line into three ruled waves, the corners hardly rubbed at all. Red-sprinkled edges. A brass plate at the head of the spine, and on the front pastedown a printed notice, small, that the copyright of the work now rests with the Company."
+  condition: sound
+  colour: "black"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-code-book-prefaces, index: 3, of: 3 }
+room: cipher-cabinet
+tells: [imprint-wrong]
+
+text: |
+  *Preface to the Third Edition, and a Farewell. Telegraph Street, 1883.* This is the last edition I shall compile. My eyes are no longer equal to the columns, and my wife, who checked them for two editions, has said that she will not check another, and she has not yet been wrong about a column. The copyright passes to the Company, which has promised to keep the words as they are.
+
+  It is twenty-five years since Valentia first spoke to Trinity Bay, and seventeen since this book first went out. In that time the ocean has learned to speak in phrases. A merchant in New Orleans and a merchant in Manchester who have never met can settle a cargo in a handful of words, and both of them will be using mine.
+
+  I did not expect the words to leave the book. They have. The clerks on the Exchange use one aloud to mean a matter is settled, and another to mean that a man is not to be trusted with an umbrella. A shipowner in Bristol has painted a third on his yacht. I chose none of them for that, and they have gone anyway, the way sons do.
+
+  Of the printing. The first edition was nine hundred copies, bound in black cloth, and it was gone in a season, chiefly to two shipping houses in Liverpool that bought a hundred each to give their correspondents. The second, in the same black, was three thousand. This third is five thousand, in the Company’s own binding, and the Company has already asked whether there is to be a fourth, to which my wife has given the answer.
+
+  I am written to by schoolmasters, who wish to know whether the book may be used to teach children the value of a word. I have always said that it may, and have enclosed a copy. I have had in return a great many compositions on the subject of economy, by boys of eleven, in which the economy is chiefly of other people’s pocket-money. One of them, from a boy at Bedford, was so good that I have it framed.
+
+  The book has been much used by the wives of merchants, who send the phrases to one another about the health of the children and the arrival of a servant, at their husbands’ expense. I did not intend it. The Company tells me that the family phrase for *arrived safely* is sent more often by women than by men, and I have decided that this reflects well on the book.
+
+  ---
+
+  I am asked now and then which phrase the merchants most often send. It is still *write fully by post*. The second is the family phrase for *arrived safely*. The third is the cotton phrase for *market firm, await instructions*, and I take some pride in that one, for it has kept more men from selling in a panic than any sermon I know.
+
+  I am asked also which phrase I could not supply. In twenty-five years nobody has asked me for a word that means *I was wrong*. Merchants will send *regret*, and *error in our last*, and *please disregard*, all of which are in the book. But no house has ever wished to say the whole of it at once, and pay for it.
+
+  Of the cotton, once more. The owner of the four hundred bales died this spring. His son wrote to tell me, and to tell me also, which his father never had, that the cotton sold at Le Havre that autumn for more than it would have fetched in Liverpool, the French mills being short. The house made money on my mistake. I have slept since.
+
+  Of spelling. A clerk who sends a word of mine with one letter wrong has sent a different word, or none, and the house at the other end has paid for it. In seventeen years I have had four hundred and nine complaints of the kind, and have been able to show, in three hundred and seventy, that the fault was in the wire and not in the book. The remaining thirty-nine are the sort of thing that is called experience.
+
+  On Sundays I have never been asked for a word. The Exchange is shut, and the wire is quiet but for the Company’s own business and an occasional bishop. In the first years I used to go and sit in the office in Telegraph Street on a Sunday afternoon, to hear it tick. It was like sitting in a church in which a clerk was counting the pews.
+
+  In 1866 the phrase for *delivered* was sent, I am told, some forty times in a month. In 1882 it was sent forty thousand times. I do not give the figure to boast. I give it because I remember the forty, and could name every house that sent them.
+
+  ---
+
+  The tariff has come down twice since the last edition, and will come down again. There will be a year when a merchant can afford to wire a whole sentence, and say *we beg to remain* if he likes, and this book will go to the back of the shelf. I shall not mind. It was made to save money, and a book that is no longer needed has saved all it could.
+
+  This summer I went out to Valentia for the first time, to see the station. The clerks there knew my words better than I do. They showed me the instrument the first message came through, and the copy of my book they keep by it, worn soft and grey at the cotton pages. One of them asked me to sign it, and I did, under the preface.
+
+  I am sent, each year, the first wire that a young merchant despatches after he takes over his father’s house. It is nearly always *arrived safely*, and nearly always to his mother. I have a box of them, from Leeds and Glasgow and Bristol, each with its date. The oldest is from 1869 and the youngest from last Tuesday.
+
+  The widow in Cork wrote to me again last winter. Her last son has come home from Boston, and she has no more use for his word, or for his brothers’. She sent me back the page she had made, so that it should confuse nobody. I have filed it with the papers of the book. It is the only page anyone ever sent back.
+
+  ---
+
+  I chose my words from no language, so that they would mean nothing but what I said they meant. It has not lasted. Twenty-five years on the wire have given them meanings of their own, and a clerk will send a word of mine now with a look that is in no column. The ocean has taken them over.
+
+  What I leave is this book, as plain as I could make it. The plates are at the Company’s printers in Moorgate. The proofs of all three editions, every column ruled through twice, are in the cellars under Telegraph Street beside seven years of messages, which seems to me the right company for them.
+
+  My thanks are due to the Company, which gave me the use of its cellar and a room, and later a boy to carry the proofs. To the boy, who is now a manager at Moorgate and says he does not remember it. To the printers, who found my errors, and to my wife, who found the printers’.
+
+  A last word. I have made a vocabulary that the whole ocean speaks, a word at a time, at so much the word, and I know of no other man who can say that, or would want to. Every word of it was chosen to be sent. Send them carefully. Somebody at the other end is paying to read them, and has been waiting at the counter since morning.

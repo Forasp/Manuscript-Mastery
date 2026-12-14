@@ -1,0 +1,85 @@
+schema: 2
+id: a-short-history-of-the-hive-franchise
+kind: book
+status: draft
+title: "A Short History of the Hive Franchise"
+title_original: "Hanes Byr Etholfraint y Gwenyn"
+spine: "SENEDD Y GWENYN"
+author: "Huw Teague, lecturer in politics, Aberystwyth"
+date: { year: 2101, display: "Aberystwyth, 2101" }
+
+stratum: 3
+divergence: { year: 2056, point: "The bees are given a vote, and the hives sit in the Senedd." }
+class: 9
+division: 20
+mark: TEA
+form: ""
+
+language: welsh
+physical:
+  dimensions_cm: [20, 13, 1.6]
+  mass_kg: 0.3
+  binding: "four paperbacks in boards of pressed grass-paper dyed the dusty pink of red clover, that soften a little in the hand, with hexagon-ruled endpapers and a printed strip of the 2079 dance-amendment running down each spine; SENEDD Y GWENYN in white with an edition star, and the chapter number in arabic on a hexagonal plate at the head of the spine"
+  cover: "Dusty clover-pink boards of pressed grass-paper, matt, the dried grass still showing in them like threads in a tweed, that give a little and warm under the thumb. No hexagons on the front: only the title in small white capitals, SENEDD Y GWENYN, with a white five-pointed star beside it, and below, smaller, the historian’s name. Down the spine runs a narrow printed strip of looping marks like a seismograph, the dance of 2079 set out as a graph. A six-sided plate at its head holds the chapter number."
+  condition: sound
+  colour: "clover pink"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+rewrite_of: the-hive-parliament
+room: chronicle-stacks
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  Every schoolchild knows the dance of 2079. Fewer know that the Interpreter for Llanbadarn Fawr had been reprimanded twice that session for improving her Member’s remarks, or that the Minister’s allotment had lost its runner beans to blackfly a week before the debate. The clover, I shall argue, was sown for the beans.
+
+  First, the franchise. The vote of ’56 was not a romantic measure. It was an accounting one. The hives of Wales pollinated a great part of its food and were paid nothing, and a committee concluded, after two years, that the cheapest way to pay them was to let them vote on how they were paid. The bees were not consulted. They were enfranchised.
+
+  The difficulty was speech. A hive hums and dances; it does not table motions. From the first session the Senedd relied on licensed Interpreters, who stand on the tiers and read hum and dance off the glass, and from the first session it quarrelled over who should license them: the Llywydd’s office, which wanted reliability, or the county beekeepers, who wanted bees.
+
+  ---
+
+  The Llywydd’s office won, and the arrangement has stood since: ninety-six human Members in the horseshoe, and behind them, on three tiers of warmed oak, forty hives in glass houses with brass grilles to speak through. The oak of the Chair is from Gwydir. The minutes are printed on grass paper, at the hives’ request, or at their Interpreters’, which is not always the same.
+
+  For twenty years the hives voted as Interpreters said they voted, and nobody was much troubled. They supported the verge settlements, which sowed the roadsides with a grass mix chosen for tidiness, although the Member for Llanbadarn Fawr was swarming when the settlement went through committee, and had given notice of it, as the minutes show.
+
+  Then June 2079, and the ninth hour of the budget debate. The comedy that appeared that Christmas has made every line of it famous: the question whether the Minister had ever been a field of clover, the compliment to the Chair, and the four-minute amendment in the form of a dance, which the Clerk was warned to clear a page for. Older Members stood for it.
+
+  ---
+
+  The Interpreter that night was Elin Prosser, a conscientious officer of the third tier. Her own handbook, published the next year, admits that by the ninth hour her Member had been saying only that the oak was warm. The question about clover was hers. So, she says, was the forty acres. I believe her, as far as she goes.
+
+  The Record has seven hives of the second tier joining the hum when the verge settlement was named. Much has been made of this, as if seven hives had risen together against the Government. Seven hives on a June evening will hum at anything. They hummed, on that tier, that session, at the lights, at the Llywydd’s bell, and on one occasion at a Member’s aftershave.
+
+  Then there is the threat. The comedy has the hives of Ceredigion warning that they will vote against the budget *in the old way*, and leave, and take the apples. No hive in Wales has ever left a constituency over a vote. The phrase *the old way* appears in no Interpreter’s glossary. It appears, before that night, in nothing but the comedy’s first draft.
+
+  ---
+
+  So the threat was the playwright’s, and the hum was the weather. Why, then, did the Government give way, in a debate it had the votes to win? The answer is in the allotment registers of Cardiff, which are public. The Minister kept a plot at Pontcanna, and on 17 June lost every runner bean on it to blackfly.
+
+  The Minister’s neighbour on the allotments, interviewed in 2098, remembered the beans well, and remembered the Minister standing among them that week, saying that it was the bees, there were not enough bees. The copies of the Record disagree on what the Interpreter said of those beans that night: in some they were doing beautifully, in others not doing well. The Minister knew which.
+
+  The forty acres of white clover were sown between Aberaeron and Llanrhystud by September, with a budget line for dandelions, and the settlement passed at ten past one in the morning. The comedy gives the victory to the hive. The Interpreter takes the blame. I give it to the beans, which did very well the following summer, and nobody wrote a play about them.
+
+  ---
+
+  What became of Elin Prosser is easily told, because she told it. She was struck from the third tier’s rota for a month, restored on appeal to the Llywydd, and in 2081 was one of the first pair of Interpreters when the Senedd began to require two readers of the glass for any hive on a division of consequence. They read side by side and compare. They differ, I am told, about one phrase in nine, and the Record now prints both.
+
+  The Minister’s allotment at Pontcanna was replanted the next April, with the beans under netting and a row of marigolds at the end, and the Minister was seen at it most evenings that summer. The plot was given up when the portfolio changed hands in 2083. It is let now to a family who grow only marrows, and who, the secretary of the allotments says, have not once been troubled by blackfly or by history.
+
+  The clover has been judged a success, which is the usual fate of an accident. The first honey of the Aberaeron sowing was jarred in 2081 and sold at the Senedd shop under a label showing the dance; the label cost more than the honey. The line for dandelions was spent on a single field near Llanrhystud, where they came up in the second year with such force that the farm complained, and the line was not renewed.
+
+  ---
+
+  The comedy has been played, in one form or another, every Christmas since 2079. Its dance-amendment is done nowadays by a troop of nine children in yellow, who are taught the four minutes at the Eisteddfod and who have never seen a hive. The actor who first played the Minister has said that he was told to play someone fond of flowers, and was not told why.
+
+  The examining board of Wales set the question *Did the hives of Ceredigion threaten to leave?* in 2096, and for the first year marked the answer *yes* as correct. It was corrected in 2097, at the request of three lecturers and, I am told, a beekeeper. The beekeeper’s letter is in the board’s file, and is two lines long.
+
+  The old quarrel over who should license the Interpreters was never settled; it was lived through. The Llywydd’s office won, as I have said, but in 2084 it gave up two seats of seven on the licensing board to the county beekeepers, who had wanted bees. The arrangement pleases neither party, which in the Senedd is the nearest thing to stability.
+
+  I do not say that the hives have no minds, and I do not ask the reader to say it. I say only that in this affair, so far as the Record and the allotment registers go, the hives said nothing at all, and that it was we who were so quick to find that they had said it. The vote of ’56 gave them a franchise. It could not give them an opinion on the Minister’s runner beans, and for that the Government had to go to Pontcanna.
+variants:
+  - paragraph: 8
+    text: |
+      The Record has nine hives of the second tier joining the hum when the verge settlement was named. Much has been made of this, as if nine hives had risen together against the Government. Nine hives on a June evening will hum at anything. They hummed, on that tier, that session, at the lights, at the Llywydd’s bell, and on one occasion at a Member’s aftershave.

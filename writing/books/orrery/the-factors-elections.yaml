@@ -1,0 +1,66 @@
+schema: 2
+id: the-factors-elections
+kind: book
+status: draft
+title: "The Factors’ Elections: Which Night to Sell to the Moon"
+spine: "ELECTIONS"
+author: "the Moon-Factors"
+date: { year: null, display: "at the Moon-Market, in a year of good credit" }
+
+stratum: 1
+class: 5
+division: 40
+mark: ELE
+form: ""
+
+language: factors-cant
+physical:
+  dimensions_cm: [18, 11, 0.8]
+  mass_kg: 0.08
+  binding: "a slim book in boards of pale silvered leather that seems lighter in the hand than it should be, a row of full moons stamped in gilt along the front, the gilt shifting from full to gibbous in candlelight; ELECTIONS in gilt on the spine, and the full numeral in roman on a small silver plate at the head of the spine"
+  cover: "A slender book in pale leather with a soft silver sheen, like frost on a slate roof, so light that it seems to lift a little when picked up. Along the front runs a row of small gilt discs, full moons, evenly spaced; as the light moves, one and then another of them seems to lose an edge and go gibbous, and then fill again. The round and crescent letters of the Factors’ cant are stamped small beneath them. A tiny silver plate at the head of the spine."
+  condition: sound
+  colour: "silver-grey"
+
+length: excerpt
+effects: []
+yield: { read: 2, shelve: 1 }
+room: orrery
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  *The Factors’ rules for choosing the night, set down for juniors in a year of good credit. An election is the choice of a full. A factor who chooses badly carries the reason home.*
+
+  Of buying fulls and looking fulls. Not every full is a buying full. On a looking full the moon comes over the threshing-floor to see what is offered, prices nothing, and sets with her purse shut. You will know one by the haze about her: she is looking through it. Bring little and show everything. She remembers what she was shown.
+
+  Of weather. Cloud on a buying full is no bar to buying. The moon sees through cloud as the factor sees through a shut door, and she keeps the same count. Cloud is a bar to paying only when it comes down to the hill, for the light cannot get to the floor. A factor who finds himself in cloud on the floor should sell nothing he cannot carry up the hill again in his arms.
+
+  A cold full, clear and high in the hard months, buys night-watches: the shepherd’s, the sick-room’s, the sentry’s on the wall at Ord. A warm full, low and yellow over the stubble, buys lullabies, and pays best for those properly argued. Bring a night-watch to a warm full and she will take it, and pay you as for a lullaby, and you will have no case.
+
+  Of a junior’s first election. A junior does not choose his first full. An elder chooses it for him and stands behind him on the floor, and the lot is a small one, and the price is whatever the moon gives, whatever it is. The elder takes none of it. It is not a favour, it is a custom, and the junior will do the same in his turn, if he has one.
+
+  ---
+
+  A full that rises red is a full that has been paid late elsewhere. It will haggle. Bring it letters read twice by the window; it never haggles over those. Bring nothing heavy. A factor who sells heavy on a red full walks home bent for a year.
+
+  Of the stubble full. In the weeks after the cutting the moon comes low over the fields, close to the ground, and the whole floor smells of straw. She buys the sounds that were heard in the fields by day and not remembered: the reaper’s song, the whetstone, a child calling from the next row. Bring these in the pail and not the cup. A factor who has brought the right lots goes home light, and some say he is paid for the walk.
+
+  Of the full after a long credit. When the Market has been owed a long while, the next full pays slow: the light comes by the cupful and not the pail, and the factor stands on the floor till moonset taking it in. Sell only what you can bear to carry, since what is sold grows lighter and the weight stays with you until the light is delivered.
+
+  Of two fulls in one month. When the moon fills twice in the one month, the second full buys nothing worth the name. She has paid already, and the floor is full of factors with trifles. Juniors may sell their small lots at a second full, and elders stay home; the Factors call it the trade of the second cup, and are polite about it.
+
+  Of the factor’s humour. The almanac-makers of the towns read the moon’s temper from her place among the stars. The Factors keep no such tables. A factor’s humour matters more than the moon’s: she buys from a cheerful factor what she will not look at from a sour one. A factor who has quarrelled at supper should stay home, whatever the sky.
+
+  Of lanterns. No factor brings a lantern on to the floor. The moon buys by night, and a lantern shows her a rival, and she will haggle over every lot as if she were being cheated by two. If the way is dark, wait at the edge of the floor until your eyes are used to it. The moon will not mind. She has been dark herself.
+
+  ---
+
+  Of the dark. No election falls at the dark of the moon, for no bargain is struck there; nobody is there to keep it. Juniors ask every year whether the night before the dark is safe. It is not unsafe. But the moon is going, and a factor who sells to her going sells to her back.
+
+  Of the eaten full. When a full is eaten at its edge, the floor is thinner, and the moon takes less. Factors who are used to trading by the pail will find it is the cup that night, and that the weight they carry home is the lighter for it. It is not a bad full. It is a short one, and a factor who knows it will bring a short lot.
+
+  Of the night the moon sells. Once in a factor’s life, the old factors say, she comes to the floor not to buy but to sell. There is no knowing which full. She sets out one lot only, and it is always the same: a night on which that factor was looked at, and did not know it. The price is whatever is left on the factor’s book.
+
+  Of the factor’s own book. A factor who has chosen well enters the full, the lot and the price in the book the same night, in his own hand. A factor who has chosen badly enters it the next morning, in a better hand, and the book shows it. The Market does not read the books. The factors read each other’s, and agree with each other about the hand.
+
+  Those who have bought it do not say what the night was. They come down from the floor straighter than they went up, and some settle their books at the next full, all at once, without explaining. Juniors are told to keep their books in order, in case. Nobody ever has.

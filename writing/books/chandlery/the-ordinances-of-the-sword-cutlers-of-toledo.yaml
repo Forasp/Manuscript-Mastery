@@ -1,0 +1,68 @@
+schema: 2
+id: the-ordinances-of-the-sword-cutlers-of-toledo
+kind: book
+status: draft
+title: "The Ordinances of the Sword-Cutlers of Toledo"
+title_original: "Ordenanzas de los espaderos de Toledo"
+spine: "ORDENANZAS · ESPADEROS"
+author: "the Guild of Sword-Cutlers of Toledo"
+date: { year: 1651, display: "Toledo, 1651" }
+
+stratum: 2
+divergence: { year: 1588, point: "The Armada’s powder-hulks blow up in the Tagus before it sails; Europe turns against gunpowder, the gun goes back to being a curiosity, and the sword stays the trade." }
+class: 6
+division: 85
+mark: ORD
+form: ""
+
+language: spanish
+physical:
+  dimensions_cm: [20, 13, 1]
+  mass_kg: 0.2
+  binding: "a slim book in limp crimson goatskin with a little steel clasp shaped like a sword-hilt; ORDENANZAS · ESPADEROS gilt on the spine, and the part number in arabic on a plate at the head"
+  cover: "Limp crimson goatskin, soft and finely grained, darkened at the fore-edge where many thumbs have turned it. A little steel clasp closes it, the catch shaped like the hilt of a sword with its cross-guard and pommel, the blade-end slipping into a steel loop. Blind-tooled in the middle of the front, a blade upright between two towers over a river line. ORDENANZAS · ESPADEROS in gilt down the spine."
+  condition: worn
+  colour: "crimson"
+
+length: excerpt
+effects: []
+yield: { read: 2, shelve: 1 }
+room: chandlery
+tells: [imprint-wrong]
+
+text: |
+  *Ordinances of the Guild of Sword-Cutlers of this most noble and most loyal city of Toledo, renewed and confirmed in the year 1651, which every master shall have read to him at his examination, and every apprentice at his binding.*
+
+  First. No blade shall leave this city unmarked, nor marked by any but the master who tempered it. Every blade shall be tried before the examiners: bent hilt to point and let go, and if it does not spring true it is broken on the anvil before the maker’s face. The regiments of the King carry Toledo or nothing.
+
+  Of the examiners. The examiners shall be four, drawn by lot from the masters on the feast of San Eloy, no master serving twice in three years, and none serving at the trial of his own son. They shall swear on the Gospels, and hold the trial in the Guild’s hall, before witnesses, with the doors open to any who wish to see a blade bent. The examiners shall be paid a real for each blade tried, and not a maravedí more, whoever offers it.
+
+  Of the forging. None shall forge a blade in this city who has not served six years as apprentice and three as journeyman under an examined master, and made before the examiners his trial piece: a sword of the regiments’ pattern, forged, tempered and ground in their sight from a bar of their choosing. A master’s son serves the same years, and is watched more closely.
+
+  Of apprentices. No master shall keep more than two apprentices at one time, nor take any who is not bound by writing before a notary of this city, the cost of the binding being the father’s. The master shall lodge, feed and clothe him, and teach him the whole of the trade and not only the sweeping; and shall not strike him with iron, nor with anything that is hard. An apprentice who runs away shall be sought by the Guild’s beadle, and shall be returned, and shall be fed.
+
+  ---
+
+  Of the water. Every blade shall be quenched in the water of the Tagus, drawn the same day from below the bridge of San Martín, and in no other. Water carried from a well, or kept overnight, or fetched from any other river, softens the temper, as all the masters of this city know, and as the northern towns, which have no Tagus, are welcome to dispute.
+
+  Of the tempering. The blade shall be drawn to the colour of ripe straw at the edge and a dove’s blue at the back, and no further. No master shall temper by lamp or candle, but by daylight only, so that the examiners may see the colours as the master saw them. In winter the masters work short days, and complain of it, and are right.
+
+  Of the grinding. Blades shall be ground at the mills on the Tagus below the city by the grinders of the Guild, and by no master in his own shop, that no master may hide a flaw of his own making. The grinder shall give the blade the edge and the polish that the examiners have seen, and no other. A grinder shall not be paid for a blade until the examiners have passed it, and a grinder who finds a flaw shall say so, and be thanked.
+
+  Of the marks. Every master shall register his mark in the Guild’s book, cut in lead, and strike it at the root of the blade beside the city’s. The book holds three hundred and twelve marks in this year, more than in any year since it was begun. A man found striking another’s mark shall lose his work for a year, and his own mark for ever.
+
+  Of the hilts. The hilts of the regiments’ blades shall be of plain iron, the guard a simple cross and the pommel a plain ball, with no gilding, no pierced work and no device, which the officers may add at their own cost in the shops of the hilt-makers. A blade shall not be sold unhilted save to the regiments, nor hilted by any who is not of the Guild. The hilt-makers answer for the hilt, and the cutlers for the blade, and they shall quarrel in their own hall.
+
+  ---
+
+  Of the regiments. His Majesty’s tercios of sword and buckler shall be furnished by this Guild with blades of the regiments’ pattern, at the price agreed with the Council of War, delivered at the Alcázar each Saint John’s day; and no regiment in the King’s pay shall carry a blade not of Toledo. Officers may carry what they please, and do, and bring it to us to be mended.
+
+  Of strangers. No blade of this city shall be sold to a stranger of any nation save through the hall of the Guild, where the buyer’s name, country and lodging shall be entered in the book beside the blade’s mark. The Guild shall sell no stranger a blade of the regiments’ pattern, which is the King’s. A master who sells to a stranger at his own door shall be fined ten ducats, and the stranger shall have his money back, and the blade shall remain.
+
+  Of the north. The blade-towns of the north have sold us their steel in bars since there has been a Guild, and of late they send finished blades with it, struck with marks very like our own, at half our price, and sell them to colonels who do not look closely. The Guild has written to the Council of War. The Council writes back that it is looking closely.
+
+  Of the price. The price of a blade of the regiments’ pattern is fixed each Saint John’s day by the Council of War and the Guild together, and no master shall sell above it nor below, that no master may drive another into the street. A master who finds the price too low shall say so to the Guild and not to the Council, and the Guild will say it to the Council in its own time.
+
+  Of the chest. Every master shall pay one real a week into the chest of the Brotherhood of San Eloy, from which the sick shall be paid, the dead buried, and the widows of masters aided until they are examined or remarried. The chest has three keys, held by three masters, and is opened only in the presence of all three and of the beadle. The book of the chest is read aloud each year after the Mass, and any master may ask what he likes of it, and is answered.
+
+  Of widows. The widow of a master may keep his forge a year and a day with an examined journeyman, under her husband’s mark, and after that under her own, if she will be examined. So was the widow Ana de Ocaña, in the year 1639. She bent her trial piece hilt to point and let it go, and it sprang true, and the examiners stepped back from it.

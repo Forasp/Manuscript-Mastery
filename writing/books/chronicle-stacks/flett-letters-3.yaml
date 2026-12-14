@@ -1,0 +1,49 @@
+schema: 2
+id: flett-letters-3
+kind: book
+status: draft
+review: [orcadian-reader]
+title: "Letters to the Keeper Who Writes in Green, III"
+spine: "0 · 9.47 · FLE · v.3"
+author: "Morgan Flett, the Eleventh Keeper"
+date: { year: null, display: "the Margin, house-year 37 of the Eleventh Keeping" }
+
+stratum: 0
+class: 9
+division: 47
+mark: FLE
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [23, 15, 0.3]
+  mass_kg: 0.02
+  binding: "none: three sheets of thin buff wrapping paper from the Chandlery, smelling faintly of beeswax, folded once, with the house’s open-hand watermark; kept in a wrapper of faded blue sugar paper"
+  cover: "A wrapper of faded blue sugar paper with a pencilled label in a small upright hand: 0 · 9.47 · FLE · v.3. Inside, three sheets of thin buff paper, slightly translucent at one corner where a drop of wax has soaked in, written in soft pencil. A grey thumb-smudge of soot near the foot of the last sheet."
+  condition: sound
+  colour: "faded blue, buff"
+
+length: fragment
+drop_cap: false
+yield: { read: 2, shelve: 1 }
+clues: [C-18, C-12]
+puzzles: [chronicle-stacks.the-cage, chronicle-stacks.letters-in-order]
+set: { id: flett-letters, index: 3, of: 6 }
+room: chronicle-stacks
+whole: true
+tells: [imprint-checks]
+
+text: |
+  House-year 37. Wind none. Chandlery warm all day.
+
+  Dear green hand,
+
+  *The good spares — don’t.*
+
+  I haven’t. Four candles, set fast in their mould, and in thirty-seven years I have been in the dark more than once and not burned one. I don’t know what dark you were keeping them for. I find I am keeping them for it too.
+
+  That is how it goes with your notes. I follow them, and then I go on following them after there is no need, the way I still look for the glass every morning at the light’s hour, though there is no glass here and nothing to log it for.
+
+  The list in the Bindery grows. Some I have stopped writing down. I know them.
+
+  M.F.

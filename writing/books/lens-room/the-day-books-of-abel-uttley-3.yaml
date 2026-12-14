@@ -1,0 +1,75 @@
+schema: 2
+id: the-day-books-of-abel-uttley-3
+kind: book
+status: draft
+title: "The Day-Books of Abel Uttley, Fustian-Cutter, Kept at the Microscope, Part III: The Short Time"
+spine: "MICROSCOPE"
+author: "Abel Uttley, fustian-cutter, of Hebden Bridge"
+date: { year: 1864, display: "Hebden Bridge, 1862–1864" }
+
+stratum: 0
+class: 6
+division: 50
+mark: UTT
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [20, 16, 0.8]
+  mass_kg: 0.15
+  binding: "the third of four penny exercise-books in marbled brown paper covers, re-covered by their owner in brown holland cloth glued over the paper, the cloth worn through at the lower corners to the marbling; the ruled leaves written in ink in a slow, upright hand, closer than before, with small drawings in the margins of things seen; MICROSCOPE in ink on a paper label down the spine, and the volume numeral (III.1 to III.19) in roman on a small plate at the head of the spine"
+  cover: "A thin exercise-book in brown holland cloth glued over marbled paper, the cloth thinner here than on the others and patched at one corner with a square of different, paler cloth, sewn on with small stitches. A paper label down the spine reads MICROSCOPE in ink capitals. On the front, 1862–1864, written small, as if paper were dear."
+  condition: worn
+  colour: "brown"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-day-books-of-abel-uttley, index: 3, of: 4 }
+room: lens-room
+tells: [imprint-checks]
+
+text: |
+  *February 1862.* The mill on three days, and the cutting-shed half empty on the others. More evenings than money this winter, and more daylight than either, which is the one thing nobody can charge for. I write smaller in this book than in the last, to make it last. The microscope costs nothing to look through, once it is bought.
+
+  *March.* The master has bought Surat, there being no American to be had at any price. The weavers curse it all day. I put a thread of Surat beside a thread of the old American under the half-inch, and now I know why. The American is a rope. The Surat is a broom: short, broken, and full of bits of leaf and seed.
+
+  *April.* Paraffin dear, like everything. I have given up the lamp for looking and look by day instead, at the window, on the days the mill is stood. The mirror takes the light off the sky better than ever it did off the flame. Martha says the slips have never been so clean. I have never had so long to clean them.
+
+  ---
+
+  *May.* The relief committee has opened a soup kitchen in the schoolroom, and Martha and I went with the rest, as was sensible. It was good soup. The men in the line talked of the war, and the price of meal, and a man from the Crags said he had seen me there with my tin box, and asked what was in the moss. I told him.
+
+  *Whitsuntide.* No trains this year, there being no money for the fares, so the Whit walk went round the schoolyard instead, three times, with the band in front and the banners behind, and the same tune each time. Half the town stood on the wall to watch the other half. Martha wore her blue ribbon. I carried the microscope’s box under my arm in case anyone should want a flea, and nobody did, there being a band.
+
+  *July.* Took the microscope as far as the Halifax road in its box, meaning the pawnshop it came from. Martha had said nothing, which is her way of saying a great deal. At the turnpike I sat on the wall a while and came home again. Sold my Sunday waistcoat instead, to a man in Mytholmroyd. I do not miss it.
+
+  *August.* The hasp of the mahogany box has been broken since the pawnshop, and I have mended it at last with a tin one from the ironmonger’s, a penny, screwed on with four small screws that I did not have to ask for. It shuts now. For three years the box has shut with a piece of string, and I had come to rather like the string, but Martha says a box should close as a box does.
+
+  *September.* The Institute has opened its rooms to men on short time, with reading in the mornings and the women sewing in the afternoons. I take the microscope in on Thursdays. Two lads from the dyehouse come regular. They learned the screw quicker than I did and broke fewer cover-glasses, which I have told them, though not often.
+
+  *November.* A gentleman from Manchester came to the Institute to lecture on the fibres used in the fustian and cotton trades, to men on short time who knew them better than he did. I was asked to lend a thread of each, and they went to him in a pill-box. He had them passed round on the table under my glass, one at a time, and the men looked and said nothing, and then one by one said something. The Surat was a broom, said the room. The gentleman took it well.
+
+  ---
+
+  *June 1863.* The water-butt full of gnat larvae, hanging head down from the top of the water and breathing through their tails. One of the lads brought a cheese rind from his grandmother, who had no use for it. There were mites in it. There were mites all over the slip. The grandmother has been told, and says she had her suspicions.
+
+  *August.* Up the Crags to the mill-dam above Gibson’s, with the jar. Desmids in the shallows: little crescents, clear as glass, a grain jigging in each tip. The London book says nobody yet knows what the grains are for. I like a thing that the London book does not know, and that I may look at as long as I please.
+
+  *September.* The two dyehouse lads brought a water-boatman in a jam-jar, swimming on its back with two long oars, and held it under the glass in a drop on the slip while it tried to row away. They counted the hairs on the oars and made it eighty-one on one side and eighty-four on the other, and are sure, and I have not argued. The oldest asked whether it would be allowed in the Institute reading-room. I said it was a good deal quieter than some who are.
+
+  *November.* Martha’s eyes have been bad all year at the needle, and she has said so only to the needle. Took her to the man at Halifax market who sells spectacles from a tray, and she tried them on one after another until the print on his card stood still. Fourpence. She looked at the gnat’s wing again that night, and said it was better lace than she remembered.
+
+  *December.* The relief committee gave out clogs this week, from a cart in the schoolyard, a pair to a family and the size as it came. Martha got a pair that fit. Mine have a hole in the left sole that I have known about since August, and I took the pair that came and was glad of it. The committee’s secretary wrote down every name in a book, and said the book would be burned when the cotton came back. I hope he keeps his word.
+
+  ---
+
+  *February 1864.* American cotton again, a little, through the ports. The mill on four days, then five. The master stood in the shed door and said nothing, and nobody said anything back, but the knives went quicker. A man notices how much he has been waiting only when the waiting stops.
+
+  *March.* A boy of fourteen has come to the cutting-shed to learn the knife, a lad from the mill-row who has never held one. I set him to walk the empty frame, guide-point in the race, forty times a morning, until his wrist stopped shaking. A cutter’s knife must go straight, with the guide in the loop and not on it, and a lad who goes straight on the empty frame will go straight on the cloth. He is quick. I have told him so, and he looks as if I had hit him.
+
+  *April.* Old Helliwell has left the frame. His eyes will not follow the knife along the race any more, and he will not cut a piece badly. I sat him at the microscope on Sunday with the bog-moss, and set the screw for him, a hair at a time, till he said there. He looked a long while. He said it was the best thing he had seen this year.
+
+  *July.* Carried the microscope up the hill to Helliwell’s on Sunday, since he cannot now come down to us, and set it on his table by the window. His grandson found him a hair from the dog and the dog’s hair looked like a stick of rock. He wanted the next, and the next. By dusk he had looked at the dog’s hair, a feather, a crumb of his own bread and the end of a match, and had said of each that he had never thought. I left him the box open on the table and the glass focussed, and walked home down the hill; his grandson carried it down to me again on the Monday, with word that the match-end had been very fine.
+
+  *December 1864.* Full time since the summer. More money, and less microscope: I have looked at nothing new since August but the dust on my own sleeve, which is fustian, which I have cut for forty-five years. It is still a rope, and still furred like a dog. I am glad I bought the glass. I am gladder I kept it.

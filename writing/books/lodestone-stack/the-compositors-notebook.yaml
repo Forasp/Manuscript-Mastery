@@ -1,0 +1,49 @@
+schema: 2
+id: the-compositors-notebook
+kind: book
+status: draft
+title: "Notebook of a Compositor"
+title_original: "Carnet d’un compositeur"
+spine: ""
+author: "Étienne Vaudrel"
+date: { year: 1811, display: "Paris, the Board’s press, 1809–1811" }
+
+stratum: 4
+class: 6
+division: 73
+mark: VAU
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [17, 11, 2]
+  mass_kg: 0.22
+  binding: "a pocket notebook in black oilcloth over boards, its leaves swollen with proof slips pasted in on the page; a small brass compass-rose tacked crooked to the front board, as the Board's press marked everything that left the shop, its north-west point picked out; only the pasted proofs are magnetic, and filings cling to the fore-edge where they stand out"
+  cover: "A shabby black oilcloth notebook, fat with slips of printed paper pasted in and sticking out of the fore-edge. Ink-black thumbprints on the corners. A little brass compass-rose has been tacked to the front board with four tacks, not quite square, its north-west point picked out. The spine is bare. Iron filings cling only to the fore-edge, where the pasted proofs stand out of the leaves."
+  condition: worn
+  colour: "black"
+
+length: fragment
+effects:
+  - kind: curse
+    id: possesses
+    trigger: carry
+    ends: counter:quell
+    note: "His own words direct nobody. The proofs pasted in among them still do, until Quelled."
+yield: { read: 2, shelve: 1 }
+teaches: [lodestone-stack:the-hum]
+teaches_at: { "lodestone-stack:the-hum": 3 }
+room: lodestone-stack
+found_in: automaton-workshop
+tells: [possesses]
+
+text: |
+  *12 November 1809.* They ask how we set the Directions all day and never do them. Type goes into the stick upside down and backwards: RISE AT SIX comes as little bodies on their heads. I read letters, not sentences.
+
+  > *Pasted in:* SIT STILL A MOMENT, AND LISTEN.
+
+  *3 March 1810.* A locked forme of Directions hums, like a breath held. Distributed, each letter back to its own box by the case and not the sentence, it goes quiet.
+
+  *20 March 1811.* The Board’s copy came at nine, to every press at once. I set half. After the run I distributed it till dawn, reading it backwards: .TSER .WON KOOB EHT ESOLC
+
+  *21 March.* The shop is quiet, and the city. Mme Rouault sleeps by her oven; I took her loaves out. It is a fine morning. I have taken the shutters down, in case anyone comes.

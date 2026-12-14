@@ -1,0 +1,97 @@
+schema: 2
+id: letters-between-two-sisters-3
+kind: book
+status: draft
+title: "Letters Between Two Sisters, Geneva and Lausanne, 1816, Part III"
+title_original: "Lettres de Louise et d’Henriette"
+spine: ""
+author: "Henriette Dériaz, with her sister’s letters"
+date: { year: 1816, display: "Geneva and Lausanne, September to December 1816 (a later copy)" }
+
+stratum: 4
+class: 9
+division: 47
+mark: DER
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [21, 15, 2.2]
+  mass_kg: 0.28
+  binding: "a letter-book in slate blue paper boards, in which a Lausanne dressmaker copied each of her own letters before she sent it and sewed in her sister’s answers as they came, so that two hands alternate through every gathering, one small and quick, one round and blotted; the spine blank; each volume a few letters, numbered at the first of them (3.1 to 3.21)"
+  cover: "The third letter-book, the slate blue boards the most handled of the three and gone soft at the fore-edge. Lettres on the front in the small quick hand, and under it, smaller, the months. The last gathering is fat with sewn-in sheets, the latest of them still creased sharp from the post. The frost-white bloom along the edges is thickest on this one."
+  condition: worn
+  colour: "slate blue"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: recursive
+    trigger: carry
+    ends: counter:fasten
+    note: "Put it down and it is back where you lifted it, waiting for the post. Fasten it, and it stays put."
+yield: { read: 3, shelve: 1 }
+set: { id: letters-between-two-sisters, index: 3, of: 3 }
+room: loop-stack
+tells: [recursive]
+
+text: |
+  *Lausanne, Thursday 5 September.* Monsieur Bujard asked again in June, as I said he would. This time, when I said no, he laughed, and so did I, and we walked down to the Palud together talking about harness, and I believe we are friends now, which we have never been in all the years. It took a refusal at Easter to do it. Who would have thought.
+
+  *Geneva, Monday 16 September.* I would. You were always better at the second try than the first. The lake is going down, slowly, and the Molard is drying, and smells of it. Bread is at its worst and will be worse. The cooper has begun to call Abram his journeyman, in fun, and then not in fun. Your sister.
+
+  ---
+
+  *Lausanne, Wednesday 25 September.* Fanchette has gone three days together without a mistake, and reports it to me each morning like a sentry at the changing of the guard. The Mottaz girl was married on Saturday to the miller’s son at Prilly, and came by in her ring to show me, and I found I was fond of her, now that I am not obliged to unpick her seams. The notary’s wife was at the church in a blue silk that is not mine. She nodded to me across the nave, and I nodded back, and that is all that was done between us.
+
+  *Geneva, Monday 30 September.* Glad of the Mottaz girl, and glad of the nod. The cooper has shown Abram how to set a stave, and Abram did it as if his hands had been born knowing, and the cooper said nothing at all and went out into the yard and stood in the rain. Nanette has lost her tooth. It came out in the bread, as it does, and she keeps it in a twist of paper for you to see.
+
+  ---
+
+  *Lausanne, Thursday 3 October.* They will pick at Lavaux in the snow next month, late, and the grapes will be hard and sour. I went out to Cully with Fanchette and a basket of woollen mittens I had cut from an old cloak in August, knowing, and left them with the pickers’ mothers against the day. They looked at me as if I were a fortune-teller. I suppose I am one, a little, by now.
+
+  *Geneva, Monday 21 October.* A kind one, then. There is soup at the Molard for anyone with a ticket, and I go with the old woman from below, because she will not go alone. We stand under the halle in the wet and talk of everything but the soup. I know her whole life now. In all the other years I did not know her name.
+
+  ---
+
+  *Lausanne, Friday 25 October.* The mittens are left with the pickers’ mothers, who came to the door afterwards with a little cheese, which I took, because to refuse it would have been a worse unkindness. It has rained at Cully all the week and the grapes are as hard as shot, and nobody is surprised but me. Fanchette asked why I had been so sure about the mittens. I said a dressmaker knows what the weather will want, and she looked at me exactly as the notary’s wife used to.
+
+  *Geneva, Friday 1 November.* The old woman below came up with her ticket for the soup and asked whether I would go with her again on Monday, since she says it is only dull when she goes alone. I know her name now, and shall not write it, for fear of making a thing of it. She has a daughter at Annecy, whom she sees in May when the road dries. I said I would walk with her to the Molard on Monday in any weather, and I shall.
+
+  *Geneva, Sunday 3 November. From Nanette, in her own hand, copied here by her mother with the words kept as she wrote them.* Dear Aunt Henriette. I have lost my tooth and I have it in a paper. Abram can make a cask and Papa does not say no any more. I put the little bonnet on the doll every night, and she does not mind. I am being good.
+
+  ---
+
+  *Lausanne, Monday 4 November.* Martinmas soon, and the rent. You ask me in every letter what we should do differently next time, and I have been making a list. Fanchette from January again, and sooner to the sleeves. The notary’s wife refused again, but sweetly. July with you. The mittens in August. And I should like to be friends with Monsieur Bujard a month earlier.
+
+  *Geneva, Tuesday 19 November.* Here is mine. I shall teach Nanette her letters in January and not leave it to the school, because she has them already and is bored there. I shall give the old woman her loaf in February, not June. I shall tell the cooper nothing, and be kinder to him for it. And I shall not save the tablecloth. I kiss you.
+
+  ---
+
+  *Lausanne, Tuesday 26 November.* A hard frost since Sunday, and the steps up to the Cité like glass. Fanchette’s mother was ill in the week, only with her chest, and Fanchette sat up with her and did not come to work, and I sent her a loaf and a little sugar and said nothing about the days she lost. Once I would have docked her. I think I am growing softer by a few hours at a time, and I can see no harm in it.
+
+  *Geneva, Friday 29 November.* The Rhône is low and clear, and the Molard dry at last, and all the same everybody walks on the planks by habit. I went to the soup alone for once, the old woman being in her chair with her feet in a bowl of warm water, and I stood in the line as if I had been born in it. The man in front was talking of the price of salt. The cooper has put a stove in the loft for Abram’s evening work, and does not say whom it is for.
+
+  ---
+
+  *Lausanne, Tuesday 3 December.* The year is getting short, and I find I am not afraid of the first any more. I used to lie awake in December. Now I sleep. On the first there will be snow on the road to Geneva, and Fanchette at the Palud with her mother, knowing already how to thread a needle. Tell me of your Escalade.
+
+  *Geneva, Monday 16 December.* The Escalade was wet and loud. Abram told the little ones the story of the old woman on the wall and her pot of soup, as his father tells it at table, and he got it wrong in exactly the place his father does, and his father corrected him, and Abram winked at me. I nearly dropped the dish.
+
+  ---
+
+  *Lausanne, Wednesday 18 December.* Fanchette has asked me, in a very small voice, whether she might come to Geneva with me in July. I said she might, if her mother agreed, and she said that her mother had agreed already, in the spring, though I do not see how. I have begun a little blue jacket for Nanette’s doll from the last of the notary’s wife’s silk, since I know what the doll will want. It will not keep, I know, and I mean to make it well all the same.
+
+  *Geneva, Thursday 19 December.* Bring Fanchette, and bring the jacket, and I shall say nothing. The cooper asked after the Escalade, and whether it had been wet in Lausanne too, and I told him it is not held there. He said he had thought it was held everywhere. I believe the cooper supposes the whole of Switzerland is kept running from his own back door.
+
+  ---
+
+  *Lausanne, Friday 20 December.* I have been thinking about your list and mine. I think, next time, I should like to do this year again exactly as we have done it, the barque in July and all of it, and not change a stitch. It was a good year, Louise, for a bad one. Kiss them all for me. Your Henriette.
+
+  *Geneva, Saturday 28 December.* Then we shall. Nanette’s doll, the one from the first December, has lost an arm since January and most of her hair. On the first she will be in the press again, whole, in her blue paper, and Nanette will cry over her as she always does, and I shall pretend not to know what is in the paper.
+
+  ---
+
+  The cooper sends his good wishes, which he has never done in a letter in all his life, and asks when you are coming in July. I said the sixteenth, wind allowing. He asked how I could know that already. I said that sisters know. Your sister, Louise.
+
+  *Monday 30 December.* Louise’s letter came this morning by the diligence, through the mud. I have sewn it in beside mine, as I sew them all. The road will close on the second. Fanchette came by to wish me a good year, and I gave her the terrible sleeve.

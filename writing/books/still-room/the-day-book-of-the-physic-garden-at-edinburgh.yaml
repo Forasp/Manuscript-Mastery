@@ -1,0 +1,74 @@
+schema: 2
+id: the-day-book-of-the-physic-garden-at-edinburgh
+kind: book
+status: draft
+title: "The Day-Book of the Under-Gardener of the Physic Garden by Trinity Hospital, Edinburgh"
+spine: "PHYSIC GARDEN"
+author: "Robert Kinnear, under-gardener"
+date: { year: 1694, display: "Edinburgh, 1694" }
+
+stratum: 0
+class: 6
+division: 20
+mark: KIN
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [30, 10, 1.2]
+  mass_kg: 0.2
+  binding: "each volume a long narrow book in limp brown sheepskin with a wrapping flap and a leather thong, garden earth ground into the fore-edges; PHYSIC GARDEN in ink on the flap, and the part numeral in roman on a small plate at the head of the spine"
+  cover: "A tall, narrow book, like a gardener’s tally-book, in soft brown sheepskin gone dark and supple with handling, the flap folded over the fore-edge and tied with a thin leather thong wound twice round. The edges of the leaves are grey-brown with ground-in earth, and there is a dried smear of mud on the lower corner in the shape of a thumb. PHYSIC GARDEN in brown ink on the flap. A small plate at the head of the spine with the part numeral."
+  condition: worn
+  colour: "earth brown"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: still-room
+tells: [imprint-checks]
+
+text: |
+  *March the 3rd, 1694.* The bed of the umbelliferous plants relaid where the water lay deepest, the soil being still sour. Fennel, dill, angelica, and the hemlock in its own corner with a stake to warn the students. Two of them came at noon to learn the parsley from the hemlock, and did, and went away pale.
+
+  *March the 20th.* Five years since the North Loch was let out over us in the siege, and the mud of it lay a foot thick and the beds under it like a drowned kirkyard. The Intendant will have every bed dug two spits deep and sweetened with lime and the dung of the Canongate stables. Six beds done. Twenty to do. My back has opinions.
+
+  *March the 29th.* The hot-bed made up in the corner by the wall, a yard deep, of dung from the Canongate stables laid in layers with the leaves of last autumn and trodden down by the three of us until the Intendant said it would do. It will steam for a month and bring on the tender seeds from Leiden in April. The apprentices are told not to sit on it, which is the first thing every one of them does.
+
+  *April the 9th.* A box of seeds come by a Leith ship from the garden at Leiden, every kind in its own paper, the names written in Latin very small. Some damp with the sea. The Intendant sat in the shed the whole afternoon with his book, sorting them, and would not be spoken to. I sowed what he gave me, in the order he gave it, and asked nothing.
+
+  ---
+
+  *April the 21st.* Saturday, and the apprentices of the surgeons and the apothecaries come to learn their simples. The Intendant walks them round the beds once and names every plant, then walks them round again and makes them name it. The quick ones are pleased with themselves. The slow ones I take round a third time myself, and they learn it better, being frightened of nobody.
+
+  *May the 7th.* The liquorice bed robbed again in the night: three roots dug and the holes left open, and the print of a good town shoe in the soft earth. Not a gardener’s boot. I have set a ring of nettles about the bed. The Intendant says it is no way to treat the seekers of knowledge. He has not stopped me.
+
+  *May the 15th.* A lady of the town at the gate, in a chair, wanting a rose for her daughter’s wedding. The Intendant said the garden grew no roses for ladies, only for apothecaries, and the red apothecary’s rose, the kind that is beaten into a conserve, was all we had. She took one, and looked at it as though it had said something. It is the first time the garden has been a florist, and I trust the last.
+
+  *May the 26th.* Slips come by cart from the gardener of a great house in Fife, who owed the Intendant a kindness: rue, southernwood, a young bay tree, all in wet sacking. The bay dead of the journey. The rue as hearty as ever, for rue would live in a kirk-session. The Intendant has written his thanks, and asked for another bay.
+
+  ---
+
+  *June the 12th.* The Paris seeds up at last in the warm bed under the south wall: a rhubarb, which the Intendant says is the true kind if God and the frost allow, and a pink mallow nobody can name. The old men of Trinity Hospital lean on the wall to watch and give their advice. I give them a seat on the barrow, which is better than their advice.
+
+  *June the 28th.* A physician of the College comes at dawn with a basket and a list from the Intendant, and takes the roots he has asked for by the ounce: elecampane, comfrey, and a few of the gentian we cannot keep alive. I weigh and the Intendant counts. Every ounce goes into the garden book, because the Intendant says that what leaves a garden should be known.
+
+  *July the 2nd.* Dry three weeks. Water carried from what is left of the Loch, which still stinks of the town above it, and the beds take it and are glad of it. The Intendant says there is a lesson in that for physic, and I am to think on it. I have thought on it while carrying the water, and it is a long lesson.
+
+  *July the 24th.* Thunder over the Pentlands and hail the size of peas on the south beds, ten minutes of it, and half the angelica laid flat. The old men of the Hospital stood in the porch and counted the damage like a congregation. I went out in it with a sack over my head and covered what I could. The rue is untouched. The rue would be.
+
+  *August the 15th.* Seed gathered and dried in the shed, and papered for the ships going back to Leiden. They want our Scots lovage from the shore at Leith, and a blue cranesbill from the braes, which we have more of than we want. It is a strange thing to send a weed to Holland and have it thanked for.
+
+  *August the 28th.* A wasps’ nest in the angelica, found with the hand. The Intendant came at the shout and stood very still and said I should have looked first, which is true. We smoked them out at dusk with a roll of smouldering rag and a sack. The apprentices who came on Saturday were told that the nest was an experiment, and that its result was written on my hand. They took notes.
+
+  ---
+
+  *September the 4th.* An old woman from the Cowgate at the gate for feverfew for her head, as every month. The Intendant says the garden is for teaching. I give her the feverfew. She has taught me where it grows best, which is in the cracks of the wall where nobody sowed it, and what to say to an Intendant.
+
+  *October the 9th.* The old men of the Hospital have been given leave to pick their own apples and have picked ours, being next door and nearly the same. The Intendant is for taking the matter to the Governor. I am for putting a ladder against the wall, for the old men’s sake, since they will go over it in any case and I would not have one of them fall.
+
+  *November the 18th.* Beds laid up for the winter under straw and the tender plants carried into the shed. First hard frost. The Loch is skinned with ice and the bairns of the town sliding on it, over the very water that drowned us, and shrieking. I did not chase them. The ice is the Loch’s best behaviour in five years.
+
+  *December the 14th.* Snow a hand deep on the beds, and under it the straw, and under that the garden we have made. The apprentices were let off the Saturday walk, and the Intendant went round alone in his cloak and named every bed to the snow. I watched from the shed with the kettle. At the hemlock’s corner, where the stake stands out of the snow like a mast, he raised his hat to it, as one does to a neighbour of known temper.
+
+  *December the 31st.* Walked the beds at dusk before locking up, the last of the light on the Castle rock. The soil sweet now in all but the corner by the sluice, where nothing will grow but the mint, which grows anywhere, out of spite. Twenty-six beds, all dug, all under straw. The morn it is another year, and the ships will come, and I ken we shall be robbed of the liquorice again.

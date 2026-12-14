@@ -1,0 +1,65 @@
+schema: 2
+id: register-of-the-lamplighters-guild
+kind: book
+status: draft
+title: "The Register of the Guild of Lamplighters of the Low City"
+spine: "THE LIGHTERS’ ROLL"
+author: "the Guild of Lamplighters of the Low City"
+date: { year: null, display: "the Low City, in the Guild’s own reckoning" }
+
+stratum: 1
+class: 0
+division: 80
+mark: LAM
+form: ""
+
+language: lamplighters-cant
+physical:
+  dimensions_cm: [27, 12, 2]
+  mass_kg: 0.45
+  binding: "a narrow roll-book in soot-blackened calf over thin boards, with a brass ring at the head for hanging it on a nail; the leaves written in a script of short upright strokes with a flame-shaped mark at the end of every name; the gilt on the boards and the flame-marks in the text shift colour in candlelight, from brass to amber to a sharp white"
+  cover: "A long, slim book in calf so smoked it has gone nearly black, with a brass hanging-ring at the top worn bright. Tooled in gilt down the front board, one above another, a column of small street-lamps on posts, each with a gilt flame; under a moving candle the flames seem to catch and dim one after another, top to bottom. The lowest lamp on the board has no post under it, only the flame."
+  condition: worn
+  colour: "soot black"
+
+length: excerpt
+yield: { read: 2, shelve: 1 }
+room: cellar-archive
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  # The Roll of the Guild
+
+  *Each lighter entered with the street given into their keeping, for as long as they keep it.*
+
+  Ottery Fane: Mint Street, both sides, and the steps down to the water.
+  Bel Tansy: Candle Lane, from the fish-stairs to the chandler’s.
+  Aud Ferrule: the Night Market, which needs no lamps and has them anyway.
+  Small Jem Coil: the Ninety Steps, a lamp to every third step.
+  The Widow Harrow: Long Fathom Street, where the fog sits. Forty years, and never a lamp out.
+
+  When a lighter dies, the lamps of that street go out one by one from the top, and the whole Guild walks it once in the dark before it is given to another.
+
+  Hob Pelter: Cooper Street, the long side only, a lamp to every cooper’s yard.
+  Maud Siskin: Gull Alley and Tallow Wharf, the alley first and the wharf with the tide behind her.
+  Tobit Gannet: Pewter Street, where every window gives the lamp back.
+  Ismay Dunlop: the Bell Yard, which she has from her mother.
+  Nym Pargeter: the Drovers’ Cut, between the two high walls, and a shovel in the snow.
+
+  Entered as strangers, three, who came into the Low City with a lamp on the shoulder and were taken to the Hall for broth and asked their business. Nell Hasp: the Tanners’ Steps, from the well-head down; asked for whom she meant to light, she said for the steps. Maud Siskin and Tobit Gannet are entered under the same head, the first having come by water and the second by the north gate. A fourth is at the broth still, and is not entered.
+
+  Apprentices, who are entered with a master and not with a street, and who count the lamps on the round and are not permitted to touch them. Wat Cresset walks with Ottery Fane, three years this autumn. Pru Bray walks with Bel Tansy, and has counted Candle Lane every night since the spring and reported the count to nobody. Ketch Marl walks with Small Jem Coil, and was once asked by Jem to check the Ninety Steps and found them right, which Jem has not forgotten. At fifteen each is shown the shelf at the Hall, and a line is entered here that this has been done, and no more.
+
+  Paid at the Hall on the quarter-day, by the post, and entered here against the name. Not a lighter has been short in a quarter, and the clerk says it is a dull page to keep. Each receives besides the Guild’s loaf, baked in the Hall’s ovens by Ede Pottle, the Widow Harrow’s sister, and the size of a man’s two hands. Ede Pottle is entered as the baker, and without a street, and says that this is a promotion.
+
+  Entered, where one round came to the help of the next, as the Guild’s custom is: Ismay Dunlop for Hob Pelter in Cooper Street, on a night of wind; Nym Pargeter for Maud Siskin on Tallow Wharf, the tide being high; and Aud Ferrule for the Widow Harrow, once, in Long Fathom Street, in a fog so thick that Aud was not needed, the Widow having it in hand. The Widow asks that the last be entered as a visit. It is entered as a visit. No lighter has refused, and each favour is repaid by the same service, so that the page is also a ledger.
+
+  The Guild’s clerk enters the Roll at the Hall, at the desk under the clock, which keeps a running count of the posts left to do. He signs each round off against the count, and the book is closed for the night when the count stands at nought. Every page is sealed at its foot with the Guild’s seal, which is a lamp with no flame, in black wax. The clerk, Fitch Aumbry, is entered without a street, his being the Hall, and says it is the shortest round in the city and the hardest to leave.
+
+  Given up by a living lighter, which the Roll notes, since the lamps are put out in the other case: Aldous Venn, the Tanners’ Steps, who gave them up at eighty. The whole Guild walked the steps lit, so that he might see it done, and Nell Hasp had them from him that night. He sits at the top on the quarter-days in a chair the Guild carries up for him, and has been seen to nod at lamp four, which leans. He says it has always leaned and will not be straightened, and that he would not trust a straight one.
+
+  Streets entered with no lighter, by the asking of those who live there or by the nature of the place: Sleepers’ Court, left dark at the asking of those who lie there, a lighter passing the arch with a hand over the flame; and the Old Quay, which the moon has, when there is one. Each stands in its place in the Roll with its flame-mark left empty and no name beside it. The clerk says these are the hardest marks in the book to make, and the only ones he is sure of.
+
+  ---
+
+  Paper Row, at the edge of the map, where the city runs out into white. Given to nobody. Lit every night.

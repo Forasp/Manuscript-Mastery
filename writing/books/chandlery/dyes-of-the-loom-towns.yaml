@@ -1,0 +1,59 @@
+schema: 2
+id: dyes-of-the-loom-towns
+kind: book
+status: draft
+title: "Dyes of the Loom Towns"
+spine: "DYES OF THE LOOM TOWNS · ASHWORTH"
+author: "Ruth Ashworth"
+date: { year: 1868, display: "Halifax, 1868" }
+
+stratum: 0
+class: 6
+division: 90
+mark: ASH
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [19, 12.5, 1.8]
+  mass_kg: 0.3
+  binding: "dark green publisher’s cloth, blind-stamped, the spine lettered in gilt; small swatches of dyed wool yarn are tipped in on stubs beside each receipt"
+  cover: "Bottle-green cloth gone patchy and bluish where the light has reached it, so the front board is two colours: green at the edges, faded to a tired blue in the middle. A blind-stamped border of shuttles. Short tufts of dyed wool, madder red, indigo and a greenish-blue, poke out from the fore-edge between the leaves. A faint indigo fingerprint on the lower corner."
+  condition: worn
+  colour: "faded bottle green"
+
+length: excerpt
+effects: []
+yield: { read: 1, shelve: 1 }
+room: chandlery
+tells: [imprint-checks]
+
+text: |
+  *Dyes of the Loom Towns: Receipts Used in the Calder Valley, with Notes. By Ruth Ashworth. Halifax, 1868.*
+
+  **Madder red.** Mordant the wool with alum and cream of tartar an hour at the simmer. Madder in at hand-heat, and never let it boil, or your red goes to brick.
+
+  **Indigo blue.** Lift the wool from the vat and it comes up green, and turns blue in the air before your eyes. It is the best thing in the trade.
+
+  **Green.** There is no green. There is blue dyed over with weld, or weld over blue, and it looks very well at the mill and goes blue again by the summer, the yellow being the first to leave. The new aniline greens are brighter, and leave sooner. I have dyed green for thirty years and never yet fixed it. It is the one colour that will not be kept.
+
+  **Scarlet.** Cochineal wants a tin mordant, and it wants a clean tin pan, for a copper one will bring you a plum where you looked for a soldier’s coat. Simmer the wool in the tin and cream of tartar first, and put the cochineal in after, and it comes up the colour the redcoats are cut from. It is the dearest dye I use, and the one my customers ask for first.
+
+  **Yellow from weld.** Cut the weld in flower, dry it, and boil it in a bag in the copper until the water is the colour of old straw. Put in the wool that has had its alum, and bring it up slowly, and it takes a clear lemon that no other plant will give you. A farmer at Sowerby grows it for me on a south bank, and I pay him in cloth ends.
+
+  **Logwood black.** The chips come from Jamaica by way of Liverpool, and are boiled with a little copperas to a black with a purple bloom. The best black is a deep blue in the indigo vat first, and the logwood laid over it, and that will hold to the last thread. A black laid on the bare wool goes rusty at the shoulder in two summers, and my husband’s coat did, and he blames me.
+
+  **Walnut brown.** Gather the husks at Michaelmas and rot them in a tub with the lid on until the liquor is black and the smell can be told from the next street. The wool takes it with no mordant at all, which is why every cottage with a tree dyes its own stockings brown. It is a good plain colour, and it never once disgraces a dyer.
+
+  **Crottle.** This is the grey-gold lichen that grows on the wall-stones of the tops. Scrape it off with a knife in a dry week, bake it in the oven to be rid of the damp, grind it, and boil it, and the wool takes a warm rust-brown that is half the shepherds’ coats in Heptonstall. It wants a long soak and no mordant, and your patience is the only thing it costs.
+
+  **Water.** Soft water is a dyer’s fortune. The Calder side has it from the moors, and scarlet and indigo are the better for it, and madder will take a little hardness and not mind. The brook below Lister Lane runs a different colour every day of the week, and the whole of Halifax can tell by it whether it is Monday.
+
+  **For the hands.** Indigo wears off the skin in a week, and madder in a fortnight, and logwood not at all until the next shearing. A dyer’s hands are his signboard. I have been taken for a Halifax woman in Leeds market by the wrists alone, and was not offended.
+marginalia:
+  - hand: green
+    after_paragraph: 4
+    text: "Not for the satchel."
+  - hand: flett
+    after_paragraph: 4
+    text: "Tried it on a duster first. The duster is now three colours."

@@ -1,0 +1,31 @@
+{
+ "bmat": 1,
+ "base_color": [
+  1,
+  1,
+  1
+ ],
+ "base_maps": [
+  "bind_scriptorium_00.jpg",
+  "bind_scriptorium_01.jpg",
+  "bind_scriptorium_02.jpg",
+  "bind_scriptorium_03.jpg",
+  "bind_scriptorium_04.jpg",
+  "bind_scriptorium_05.jpg",
+  "bind_scriptorium_06.jpg"
+ ],
+ "atlas": [
+  4,
+  2
+ ],
+ "atlas_pad": 4,
+ "regions": [
+  "bind_bands",
+  "bind_numerals"
+ ],
+ "wrap": "clamp",
+ "metallic": 0.0,
+ "roughness": 0.772,
+ "sheen": 0.517,
+ "sheen_tint": 0.533
+}

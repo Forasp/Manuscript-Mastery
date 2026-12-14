@@ -1,0 +1,82 @@
+schema: 2
+id: the-quota-book-of-the-port-of-gijon
+kind: book
+status: draft
+title: "The Quota Book of the Port of Gijón under the Accord, with the Whales’ Replies Entered"
+title_original: "Libro de cupos del puerto de Gijón"
+spine: "CUPOS"
+author: "the Harbour Office of Gijón, under the Office of the Accord"
+date: { year: 2144, display: "Gijón, 2144" }
+
+stratum: 3
+divergence: { year: 2096, point: "The Biscay Accord is signed between the coastal states and the whales, who are found to have been asking for one." }
+class: 3
+division: 35
+mark: QUO
+form: ""
+
+language: spanish
+physical:
+  dimensions_cm: [24, 16, 1]
+  mass_kg: 0.16
+  binding: "four slim ledgers in covers of grown kelp-board, sea-blue and faintly glossy, the ruled columns on the leaves seeming to sit a hair nearer or further apart at each opening; CUPOS in white on the spine, and the part number in arabic on a small plate at the head of the spine"
+  cover: "A slim ledger whose covers are a single grown sheet of kelp-board, smooth and faintly glossy, the deep blue-green of the Bay a fathom down, with a fine darker grain running through it like the ribs of a frond. It smells, very slightly, of a harbour at low water. The Harbour Office’s stamp, a plain anchor in a ring, is printed small in white in the lower corner. CUPOS in white on the spine, and a small plate at its head carries the part number."
+  condition: sound
+  colour: "blue"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: counting-house
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  *Harbour Office of Gijón, under the Office of the Accord. Quota book for the spring season of 2144, the forty-eighth year of the Accord.* Anchovy and hake, landed boat by boat at the fish market, against the season’s quota agreed in March with the whales by way of the Gijón buoy. Their replies are entered as the buoy office renders them.
+
+  The quota. Proposed by the Office at Bayonne: anchovy, twelve hundred tonnes for the port. Put to the whales on the third of March. Their reply, as the buoy office renders it: how many boats? Answered: twenty-nine. Asked again, in other words: how many people on the boats? Answered. Agreed on the ninth.
+
+  Week three. Landed, the Xana, anchovy, four tonnes; the Hermanos Fano, anchovy, six tonnes and hake, one; the Llumbriz, anchovy, three. Season’s quota taken to date: eighteen per cent. From the buoy, this week, a short reply about the weather, which the buoy office says means nothing in particular.
+
+  Week four. Landed, the Llumbriz, anchovy, five tonnes; the Rapaz, new to the book this season, anchovy, three and hake, one; the Xana, anchovy, four. Season’s quota taken to date: twenty-six per cent. From the buoy, Tuesday, as rendered: the whales ask who the Rapaz is. Answered: a boat from Candás, new on the grounds.
+
+  Week five. The sea was too rough on the Monday and the Tuesday, and the boats stayed in; the fish market entered nothing landed. From the buoy, Wednesday, rendered: the whales ask whether the boats are sheltering, and say, in other words, that they too have found the swell tiresome. Answered: yes. Landings began again on the Thursday, the Hermanos Fano, anchovy, seven tonnes, the Xana, anchovy, two. Season’s quota taken to date: twenty-nine per cent.
+
+  ---
+
+  Week six. Quota taken to date: forty per cent. The Piedad Segunda reported to the Office, under Clause 4, that she ran in from the grounds with her engine heard, as required, and that a fin whale lay in her way and moved aside at its own pace. The skipper asks it to be entered that she was not in a hurry either.
+
+  Week seven. Landed, the Piedad Segunda, hake, three tonnes, and anchovy, four; the Xana, anchovy, five. Season’s quota taken to date: forty-eight per cent. From the buoy, Saturday, rendered: the whales say that the fin whale which moved aside in week six has told the others, and that the others thought it a good engine. Answered: thank you. The skipper of the Piedad Segunda has asked for the reply to be copied, and the Office has copied it.
+
+  Week eight. Landed, the Llumbriz, anchovy, six tonnes, the best single landing of the spring so far; the Hermanos Fano, hake, two. Season’s quota taken to date: fifty-five per cent. From the buoy, Thursday, a reply about the sea floor, rendered at some length, which the buoy office says came three ways, none of them urgent. The fish market asks that it be entered that it ran out of ice on the Wednesday.
+
+  Week nine. Landed, the Xana, anchovy, two tonnes. Season’s quota taken to date: sixty-one per cent. From the Gijón buoy, Tuesday: the whales have heard the boats, and ask whether the boats are well. Answered: yes. From the buoy, Thursday: they ask it again, in other words. Answered: yes, thank you.
+
+  Week ten. From the buoy, Monday, a long reply, which the buoy office took three days to render. As rendered: the whales ask that less be taken this spring. The buoy office adds that the request was not sharp, and came several ways, and that one of the ways was about the young fish further out.
+
+  ---
+
+  The harbour office met the skippers on the Friday. The skippers said what skippers say. The Office at Bayonne put the question to the Bay Fund, which bought back three hundred tonnes of the port’s quota at the season’s price. The season’s quota is entered from this week as nine hundred tonnes. Taken to date: eighty-one per cent.
+
+  Week eleven, the first under the revised quota. Landed, the Xana, anchovy, three tonnes; the Llumbriz, anchovy, four, and hake, one. Season’s quota taken to date: eighty-three per cent of the nine hundred. From the buoy, Tuesday, a short reply, rendered: the whales have heard that the boats were asked to take less, and ask whether this was the boats’ own idea. Answered, by the harbour office, after some discussion: partly.
+
+  Week twelve. From the buoy, Wednesday: the whales ask, as the buoy office renders it, that the sardine boats be thanked. The harbour office does not understand this. The sardine season is not open, and the sardine boats have not been out. Answered, provisionally: we will ask.
+
+  The sardine skippers, asked, said that they had agreed among themselves in February to keep their boats tied up past the usual opening, because the old men had seen the anchovy come in thin. They had told nobody. The whales, it appears, had heard the quiet. Answered: thanked. Taken to date: eighty-six per cent.
+
+  Week thirteen. Landed, the Hermanos Fano, anchovy, four tonnes; the Rapaz, anchovy, two, and hake, one. Season’s quota taken to date: eighty-nine per cent. From the buoy, Friday, rendered: the whales ask where the sardine boats are, and are told that they are tied up still; they answer, in other words, that it is the quietest spring they remember.
+
+  ---
+
+  Week fourteen. Landed, the Hermanos Fano, anchovy, five tonnes; the Llumbriz, hake, two. Quota taken to date: ninety-three per cent. From the buoy, a reply about the warm water, rendered. The sardine skippers have had a letter from the Office at Bayonne, which they have put up in the bar of the fishermen’s guild, beside the tide-table.
+
+  Week fifteen. Landed, the Xana, anchovy, two tonnes; the Piedad Segunda, hake, three. Season’s quota taken to date: ninety-five per cent. From the buoy, Monday, a reply about the young fish further out, rendered, with a note from the buoy office that it came the same way as before. The fish market has put up a notice that it will shut at noon on the Saturday after next.
+
+  Week sixteen. Landed, the Xana, anchovy, one tonne, the last of the spring. The season is closed at ninety-eight per cent of the quota. The boats come off the grounds. The listening buoy is left on, as always, and the buoy office goes over to the hake.
+
+  Note of the harbour clerk, for the book, on how the replies are entered. Each is copied as the buoy office sends it, with its day, and the harbour office adds nothing but the answer given. Where the buoy office sends two renderings, both are entered. Where it sends none, the line says so in the buoy office’s own words, and the line is not left empty.
+
+  From the buoy, Saturday, the season’s last reply, rendered: the whales have heard the boats stop. They ask whether the boats are resting. Answered: yes, until the autumn. From the buoy, Sunday: they ask it again, in other words. The buoy office renders it two ways and enters both: whether we are resting, and whether we are glad.
+variants:
+  - paragraph: 9
+    text: |
+      Week nine. Landed, the Xana, anchovy, two tonnes. Season’s quota taken to date: sixty-one per cent. From the Gijón buoy, Tuesday: the whales have heard the boats, and ask whether the boats are tired. Answered: no. From the buoy, Thursday: they ask it again, in other words. Answered: no, thank you.

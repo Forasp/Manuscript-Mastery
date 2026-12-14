@@ -1,0 +1,66 @@
+schema: 2
+id: the-long-hedge-and-its-lodgers
+kind: book
+status: draft
+title: "The Long Hedge and Its Lodgers, as the Wardens Know Them"
+spine: "LODGERS"
+author: "the Hedge-Wardens"
+date: { year: null, display: "the Long Hedge, in the year of the late may" }
+
+stratum: 1
+class: 5
+division: 90
+mark: LOD
+form: ""
+
+language: hedge-speech
+physical:
+  dimensions_cm: [16, 11, 1.8]
+  mass_kg: 0.2
+  binding: "sixteen small books in boards of woven hazel under a skin of soft green-brown leather, a sprig of pressed hawthorn under the front paste-down, the gilt leaves in the border seeming to bud and close in candlelight; LODGERS in gilt, and the gap numeral in roman on a small wooden plate at the head of the spine"
+  cover: "A small, thick book whose boards are hazel withies woven like a hurdle and covered in soft leather the green-brown of a hedge-bank in March; the weave shows through the skin as a faint basket pattern. A border of gilt leaves runs round the front, and under a candle they seem to open a little and close again, like buds deciding. LODGERS sits small in the middle. At the inside of the front board, under the paste-down, a pressed sprig of hawthorn makes a lump with five small petals still showing at its edge."
+  condition: sound
+  colour: "hedge-bank green-brown"
+
+length: excerpt
+effects: []
+yield: { read: 2, shelve: 1 }
+room: orrery
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  *Of the lodgers of the Long Hedge, from the ash end to the oak end, and what each asks of the Wardens and gives back, set down by the warden who walks this year. A hedge is a long house with one room, and everybody in it is a lodger. The Wardens are lodgers too, and pay the least rent.*
+
+  The wren is the least, and greeted first. She asks for the ivy to be left on the old stumps, because in a hard frost a dozen wrens go into one ivied hole and keep each other alive, and come out in the morning one at a time, counting. She gives back her opinion of you, which she tells to everyone.
+
+  The robin is not a lodger but a follower, and goes where the warden goes. It asks to be the first to the turned earth when a ditch is cleared, and it takes the first worm and tells nobody. It gives the hedge its winter song, from the topmost twig of the thorn, in the thin cold light before anyone else is up. A warden who has a robin on the spade-handle has been accepted, at any rate for the morning.
+
+  The dormouse sleeps from the leaf-fall to the may and must not be woken for any reason, even a good one. A warden who wakes a dormouse must sit with it until it sleeps again. This has taken some wardens a day and a night. It is the hedge’s rule, and the dormouse’s.
+
+  ---
+
+  The badger keeps the bank. It digs at the hawthorn corner and carries the old bedding out at dawn, and the bank stands up the better for being lived in. It asks for its road to the beck at dusk, which it has by right, and to be thanked for the bank, which it has by custom. Say *Good bank* as you pass. It is listening, under you.
+
+  The blackbird reports. At dusk it goes along the hedge-top from the ash to the oak and tells the hedge what it has seen: an owl, a cat, a warden late home, a dog through the gap. Its report is short and loud and the same every evening. A warden who hears it change goes to look. It asks only that the haws are not all taken before it has had its share.
+
+  The owl keeps the elm. It is not an easy lodger, being a hunter, and the voles do not speak of it kindly, but the hedge has a place for every kind of hunger. It asks for the dusk to be quiet, for no lantern to be carried along the bank, and for the dead elm-limb to be left where the pellets fall. It gives back an unbroken night, and a warden who has walked the hedge in the dark knows what that is worth.
+
+  The bats are in the old ash at the ash end, in a hole the woodpecker made and left, and go out when the blackbird has finished. They ask that nobody shine a light at the hole, and that the hole be left as it is. They give back the evening’s small flies, which would otherwise be in the wardens’ eyes. When a warden asks them anything they say nothing, and fly, and that has always been the answer.
+
+  Lesser lodgers, as entered. The hedgehog, busy sleeping till the may like the dormouse, and to be covered over if found. The fieldfares, who come at the first frost for the bramble on the far side, and are owed it. The bank voles, who ask nothing and take a little of everything. The spiders, who hang the gaps with morning, and are not to be brushed off before the sun is up.
+
+  The stoat and the weasel pass along the bank in their season, in a hurry, and the hedge takes no side. They ask to be let alone while hunting, and are never fed. A warden who finds a stoat at the dormouse’s door must not interfere: this is the hedge’s own business, and the dormouse’s, and it is the one rule that every warden has found hard to keep. They keep it. It is the only rule that tests the wardens.
+
+  The bees live in the old mouse-holes under the hawthorn corner, in a bank that hums on a warm morning, and go to the blossom and come back. They ask that the bank be left unscraped and the first of the may be left uncut. They give back the thorn’s fruit, a long time afterward, in the haws that the blackbird takes. A warden asked once what the bees did for the hedge. The answer was: the may.
+
+  The yellowhammer sits on the top of the thorn through the hay month and says the one thing it knows, again and again, as if the hedge might have forgotten. It asks for the high perch to be kept, and for nobody to cut the top of the thorn in summer. It gives the hedge its voice at noon, when the wren is silent and the blackbird has not yet begun. A hedge with no yellowhammer in the hay month is said to be out of tune.
+
+  The rent the Wardens pay is paid in work: the laying of the hedge in the dead of winter, a stretch at a time, when the sap is down and nobody is nesting; the mending of gaps with live stakes and not with wire; the clearing of the ditch, with the robin attending. It is not paid in coin, nor in thanks. A lodger who is thanked too much will think it has been paid, and be afraid of owing. A warden says Good bank, and goes on.
+
+  ---
+
+  This was the year of the late may. The thorn held its buds shut three weeks past their time, and the dormouse slept on in the hedge-bottom by the field maple, and the Wardens waited. Nobody laid or trimmed or cleared a yard of that stretch until the may came out. The dormouse woke in the second week of June and was not told what it had cost.
+
+  The old thorn at the corner is the longest-staying lodger of all. It was never laid, being older than the laying, and every laid stretch has come up round it. It asks to be left standing. It gives the haws, the blackbird’s post and the wren’s first song of the year. It does not report. When the Wardens ask it anything it turns one leaf silver side out, which may mean yes.
+
+  The lodgers do not know they are written here, and would not mind. A warden reading this aloud at the stile was told by the wren, at length, that she had been left out. She had not. She had been put first. She was told so, and went off to tell everyone that too.

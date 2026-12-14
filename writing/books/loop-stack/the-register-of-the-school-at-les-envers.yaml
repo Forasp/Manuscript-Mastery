@@ -1,0 +1,85 @@
+schema: 2
+id: the-register-of-the-school-at-les-envers
+kind: book
+status: draft
+title: "The Register of the School at Les Envers, 1816"
+title_original: "Registre de l’école des Envers"
+spine: "ECOLE"
+author: "Daniel Reymondin, schoolmaster"
+date: { year: 1816, display: "Les Envers, in the Jura, January to April and November to December 1816 (a middle copy)" }
+
+stratum: 4
+class: 0
+division: 80
+mark: SCH
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [33, 21, 2.5]
+  mass_kg: 0.6
+  binding: "a schoolmaster’s register of twenty-three gatherings sewn into brown paper boards, the leaves ruled for the children’s names down the left and the days across, the cold months’ attendance in small crosses and the lessons heard written below; each volume a gathering, its number written at its head"
+  cover: "A tall register in plain brown paper boards, rubbed pale at the corners, with a dark burn at the lower front corner where it once lay too near the stove. A paper label on the spine, lettered in a careful schoolroom hand: ECOLE. A rime of frost-white bloom along the edges, which does not melt."
+  condition: worn
+  colour: "brown"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: recursive
+    trigger: carry
+    ends: counter:fasten
+    note: "Put it down and it is back where you lifted it, on the master’s desk. Fasten it, and it stays put."
+yield: { read: 3, shelve: 1 }
+room: loop-stack
+found_in: memory-theatre
+tells: [recursive]
+
+text: |
+  *Register of the school at Les Envers, by Daniel Reymondin, régent. The school sits from the New Year until the spring work, and again from Martinmas. Wood for the stove: a load from each household with a child on the benches, or its worth in kind.*
+
+  Monday 8 January. Present: fourteen. Absent: the two Vuille boys, at the byre. Lessons heard: reading, the little ones; sums, the middle bench. Marie Jornod, aged nine, asked if she might do the sums of the big bench. She did them. She has done them before, she says. So have I.
+
+  Monday 15 January. Present: fifteen; Samuel Vuille came at noon, smelling of the byre. I have given up hearing lessons by benches. Each child came to my desk this week and told me what it means to learn this year. I wrote it down: the one thing in this register I have not written before.
+
+  Monday 22 January. Present: eleven; the upper hamlet is shut in by snow. Jeanne Pernet has asked to copy a letter every day, from whatever comes to hand, that she may have a hand fit for any occasion. I gave her the notice of the price of rye, and she copied it with a flourish on the R.
+
+  Chosen. Marie Jornod: the rule of three, and then how to teach it. Jeanne Pernet: a hand fit for a letter. Louis Pernet: his letters, the same as last time, because he likes them. Samuel Vuille: to draw the commune, every field and who has it. Félix Vuille: the arithmetic of hay. I did not know there was one.
+
+  Monday 29 January. Snow to the eaves; the upper hamlet cannot come down. Present: nine. The Thévoz wood came, wet and hissing; Thévoz swears it is the driest in the commune. The Pernet share is paid from the poor’s purse: M. Jornod brought the paper on the first day, before I had asked.
+
+  Monday 5 February. Present: thirteen. The schoolroom is a good deal warmer since Marie, unasked, laid the damp wood along the top of the stove to dry before it was burned. Thévoz’s load hisses less. I said it was a good thought, and she said it was only the one, and she would have another by Thursday.
+
+  Monday 12 February. Marie heard the middle bench at their sums while I heard the little ones read. She is better at it than I am; she does not sigh. Jeanne Pernet wrote to her aunt at the town in a good round hand, and the carrier took it down: it will be read, at least, before the New Year has it.
+
+  Monday 19 February. Present: fifteen. Félix Vuille brought a table in columns of the arithmetic of hay: so many cows, so many forkfuls a day, so many days to the grass. I could find no fault in it. The answer, he says, is always too many cows.
+
+  Monday 26 February. Samuel brought his commune on a sheet of my paper: every field and hedge, its owner, and where the snow lies longest. He has drawn it before, he says, and better each time. It is very good. It will be gone in January, and the fields will still be where he put them.
+
+  Monday 4 March. Present: fifteen. The minister came to the school and asked to hear the children read, and heard Louis Pernet read the first page of the reading-book, slowly and with great pleasure. The minister said that the boy would go far. Louis said no, he liked it where he was.
+
+  Monday 18 March. The middle bench is no longer the middle bench. They bring me the rule of three and the reckoning of interest and ask for harder. I have not got harder. Marie has set them sums of her own, about rye. I sat with Louis Pernet and we did his letters. He makes a fine B.
+
+  Monday 25 March. Present: sixteen. Samuel’s drawing of the commune has grown a margin. Each of the others has added a road: to the town, to the lake, to the markets where their carters go. Marie added the road to Geneva, which she has never seen, from the carters’ talk, and put in the Molard as a square with arcades.
+
+  Monday 1 April. Present: sixteen. I found a paper fish pinned to my coat-tails at noon, and wore it until the bench was empty. Nobody had the face to tell me, and I had not the face to say that I knew. Marie, at the door, said that was the best joke in the commune. I said that I had known it was a fish since the morning, as one knows.
+
+  Monday 8 April. Present: sixteen. Dictation: each child gave me a sentence of its own, and I read them back, and nobody could say which was whose, since they all said the same: the hay is dear. Jeanne said that next Monday they would say the grass was coming. Louis said the grass was coming already; he had seen it at the foot of the wall.
+
+  Monday 15 April. Last full week before the spring work. Present: sixteen. I asked each what they had learned of what they chose. Félix Vuille: that hay from the plain costs twice in April what it cost at Martinmas, and that the council buys in April all the same, because it never opens the purse before it must.
+
+  Monday 22 April. The school rises. The little ones go to the geese and the big ones to the fields, every one of them knowing what the fields will give this year. Louis Pernet asked to take the reading-book home. I let him. It will be on my shelf again on the first morning, whatever he does to it.
+
+  *From the spring work until Martinmas the school does not sit, and nothing in the summer needs setting down that the children did not know already.*
+
+  Monday 18 November. The school sits again. Present: sixteen, the Vuille boys among them: half the herd went at the fair, and their father has little to mind. Their wood is paid from the poor’s purse this year. Samuel says his father would sooner have carried it up on his back.
+
+  Monday 25 November. Present: sixteen. Félix has learned in the byre the price of a cow at the autumn fair for every year since he could walk, which no régent could teach him. He recited them with his eyes on the ceiling. The little ones listened as to a tale of kings.
+
+  Monday 2 December. The children are thin, and cheerful, which I do not understand. Marie taught the middle bench the rule of three while I mended the stove-pipe. I asked who had taught her. You did, she said, the first time; then she taught herself, and Jeanne Pernet, and Jeanne taught Félix.
+
+  Monday 9 December. Present: sixteen. The council came to look at the school, and sat on the little ones’ benches with their knees up to their chins. Marie set the syndic a sum on the slate. He got it wrong. She told him so, very gently, and showed him how, and he thanked her, and was a long time putting on his hat.
+
+  Monday 16 December. Lessons heard: none by me. I sat at the back and was taught the geography of the Russias by Samuel, who has it from the carters, and the price of rye in every market of the canton by Félix. I learn more each year than I teach, and write it in a book that will not see January.
+
+  Monday 23 December. Last day before the New Year. Present: sixteen. Absent: nobody. I told them to bring nothing next time. They will bring it all, in their heads, where the New Year does not look. Wood: paid. Register written up to the day.

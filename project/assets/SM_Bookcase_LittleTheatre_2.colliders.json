@@ -1,0 +1,218 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_Bookcase_LittleTheatre_2_Back",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.434179,
+        0.765,
+        0.016
+      ],
+      "pos": [
+        0.094863,
+        0.875,
+        -0.016
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_LittleTheatre_2_Plinth",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.434179,
+        0.055,
+        0.409751
+      ],
+      "pos": [
+        0.094863,
+        0.055,
+        -0.409751
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_LittleTheatre_2_Shelf0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.434179,
+        0.0125,
+        0.206013
+      ],
+      "pos": [
+        0.094863,
+        0.1225,
+        -0.226013
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_LittleTheatre_2_Shelf1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.434179,
+        0.0125,
+        0.206013
+      ],
+      "pos": [
+        0.094863,
+        0.4675,
+        -0.226013
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_LittleTheatre_2_Shelf2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.434179,
+        0.0125,
+        0.206013
+      ],
+      "pos": [
+        0.094863,
+        0.8125,
+        -0.226013
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_LittleTheatre_2_Shelf3",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.434179,
+        0.0125,
+        0.206013
+      ],
+      "pos": [
+        0.094863,
+        1.0925,
+        -0.226013
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_LittleTheatre_2_Shelf4",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.434179,
+        0.0125,
+        0.206013
+      ],
+      "pos": [
+        0.094863,
+        1.3725,
+        -0.226013
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_LittleTheatre_2_SideL",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.100335,
+        1.2,
+        0.43136
+      ],
+      "pos": [
+        0.629377,
+        1.2,
+        -0.43136
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_LittleTheatre_2_SideR",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.195198,
+        1.2,
+        0.388147
+      ],
+      "pos": [
+        -0.534514,
+        1.2,
+        -0.388147
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_LittleTheatre_2_Top",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.434179,
+        0.38,
+        0.307209
+      ],
+      "pos": [
+        0.094863,
+        2.02,
+        -0.307209
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

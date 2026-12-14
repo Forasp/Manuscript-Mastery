@@ -1,0 +1,87 @@
+schema: 2
+id: the-ordinance-of-thoughts
+kind: book
+status: draft
+title: "The Ordinance of Thoughts, with the Barons’ Answers to the Clerks’ Questions"
+title_original: "Ordinatio de cogitationibus, cum responsionibus baronum"
+spine: "COGITATIONES"
+author: "The Exchequer of the Unending Survey"
+date: { year: 1404, display: "the Hall of the Exchequer, Westminster, in the Survey’s 319th year" }
+
+stratum: 4
+class: 3
+division: 10
+mark: THO
+form: ""
+
+language: latin
+physical:
+  dimensions_cm: [38, 26, 7]
+  mass_kg: 9.0
+  binding: "five lead-cased ledgers, larger than most of the room’s, one to each volume; oak boards sheathed in sheet lead hammered over the edges and two iron rings through each spine; inside, the clerks’ questions in a small clerk’s hand and the Barons’ answers beneath each in their scribe’s larger one; each stamped COGITATIONES, with its volume numeral (1 to 23) punched small beneath, the five otherwise alike"
+  cover: "A large lead-cased ledger, dull grey and dented at the corners, two iron rings standing out of its spine and rusted a little where they pass through the lead. Stamped deep in the front board in square capitals: COGITATIONES, and beneath it, small, a punched numeral. The dust lies level on it and does not stir."
+  condition: sound
+  colour: "lead grey, rust"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: immovable
+    trigger: carry
+    ends: counter:levitate
+    note: "The first morning of entering what people think. It has been thought about since, and the thinking entered."
+yield: { read: 4, shelve: 1 }
+room: lead-stack
+found_in: memory-theatre
+tells: [immovable]
+
+text: |
+  **THE ORDINANCE OF THOUGHTS.** Made by the Barons of the Exchequer in the Hall at Westminster, in the Survey’s three hundred and nineteenth year, and read to the clerks at first light; with the questions the clerks put, and the Barons’ answers, given before dinner.
+
+  The Survey has entered the land of the realm, its beasts, its coin and its breath. It has found that a breath does not say what was meant by it. From this morning, therefore, the clerks shall enter also what is thought, by every person in the realm, as the Instructions direct for all else: everything, and further.
+
+  *Question:* What is to count as a thought? *Answer:* Whatever a person has in mind long enough to have had it. What is shorter is a breath, and entered already. Where a clerk cannot tell the one from the other, he shall enter both, and the Barons will rule.
+
+  *Question:* If a thought is half thought, is it entered as a half? *Answer:* No. It is entered whole, as a thought not finished, with the place where it broke off. The Exchequer does not keep halves of anything.
+
+  *Question:* If a man thinks of nothing, what shall be entered? *Answer:* The nothing, with its length, and the man, and that he was thinking it.
+
+  *Question:* If he thinks two things at once? *Answer:* Both, on facing leaves, and a third leaf for the at once.
+
+  *Question:* If he thinks of the clerk who is entering him? *Answer:* Enter it, in full, whatever it is. The clerk shall be neither flattered nor offended. If he is either, the clerk at the next desk will enter that, and the Barons will read it.
+
+  *Question:* If a thought makes the clerk laugh? *Answer:* He shall finish the leaf first, and laugh afterward, and the next desk shall enter the laughing in its turn. The Barons have no objection to a Hall that laughs, and find that a laughing clerk enters a thought a good deal more truly than a solemn one, though not so straight. Let the hand be kept steady if it can.
+
+  *Question:* If a man thinks the same thought twice? *Answer:* Twice. A thought had again is a second thought, and takes its own leaf, and weighs what the first did. The clerk shall not write “as before”.
+
+  *Question:* If a man is ashamed of what he has thought? *Answer:* Then the shame is entered, as a second thought, on the leaf beside the first, and the clerk shall not separate the two. The clerk shall keep a steady hand and a plain face; it is the thought that is ashamed, and not the clerk. The Barons add that the shame has in every case weighed rather more than the thing it was ashamed of, and ask the clerks not to remark upon it.
+
+  *Question:* May a thought be declined by its thinker? *Answer:* No. A man may decline to say a thing. He may not decline to have thought it, and the Survey does not ask him to say it.
+
+  *Question:* If a man forgets what he thought? *Answer:* It remains entered, where the clerk put it. The forgetting is a second thought, which is entered later, when it occurs to the man, and is bound to the first. The Barons note that a thought forgotten weighs what it did before, and ask that no clerk say so to the man, it being a poor return for his courtesy in having had it.
+
+  *Question:* May a clerk answer what he enters? *Answer:* Never. If a man thinks a question, the clerk enters the question. A clerk who answers it has given the man a second thought, which must be entered too, and he shall be fined a day’s ink.
+
+  *Question:* In what hand shall thoughts be entered? *Answer:* In the clerk’s own plain hand, with no flourish and no drawing on the leaf. A clerk of the Hall once entered a man’s thought of a fish with a small fish drawn beside it, and the fish was found to be the clerk’s own thought of fish, and was entered as such, with the drawing, under the clerk’s name. The Barons ask that it not occur again.
+
+  *Question:* Where shall the thoughts of children be kept? *Answer:* In their own parish, in volumes of their own, of a smaller leaf, so that they may be found. The Barons observe that the thoughts of children are many and short, and will fill more volumes than has been reckoned. Let more be reckoned.
+
+  *Question:* What if a child thinks of the clerk who is entering him? *Answer:* Enter it as any other. The Barons have found that children think of the clerk as they think of the weather, neither with fear nor with favour, and that this is the more restful entering of the two. A clerk of children may expect to be entered as a large, grey, patient creature with a pen, and shall not take offence.
+
+  *Question:* If two clerks enter the same thought of the same man? *Answer:* Both entries are kept, and where they differ, the difference is entered also. The Survey does not choose between clerks; it holds that the man thought one thing, that two clerks heard it in two ways, and that each way is a thing that happened. A third clerk is then set to enter the two, and it is hoped he will agree with himself.
+
+  *Question:* If a man thinks in a tongue the clerk does not know? *Answer:* The clerk enters it in his own, with the tongue named. The Barons find that people think in tongues a good deal less than clerks suppose, and in dinner a good deal more.
+
+  *Question:* If a man thinks a song? *Answer:* It is entered as a song, with the tune named if the clerk knows it, and with the words as far as the man has them; where he has only the tune, the tune. The clerk shall not hum. A clerk who hums has added a thought of his own, and the next desk will enter it, and the Hall has no desks to spare for humming.
+
+  *Question:* If a whole market thinks one thing at once, as when the rain comes? *Answer:* Each man’s thought is entered by itself, though all are alike, and the clerk shall not write “and the rest the same”. The Barons observe that a market all thinking *rain* is a heavy thing, being a hundred thoughts, each weighing what one weighs. A clerk should stand clear of it at the Michaelmas fair.
+
+  *Question:* Where are thoughts about this Ordinance to be entered? *Answer:* Under the thinker, like any others. The Ordinance holds no opinions of itself and will not be given any.
+
+  *Question:* Are the thoughts of the Barons entered? *Answer:* Like any others. A desk has been set beside the Barons’ table for the purpose, at the Barons’ own request, and the clerk of that desk shall be a man of steady disposition, since the Barons think a good deal about dinner before noon. What they think of their dinner is entered, and so is what they think of the clerk.
+
+  *Question:* If a man thinks of what another man is thinking? *Answer:* It is entered under the first man, as his thought, and a cross-leaf is made to the second man’s, where his own thought of the matter, whatever it was, is found. If the second man was thinking of the first, the two leaves are bound together, face to face. The Barons do not require the third remove, and trust that the clerks are grateful.
+
+  *Question:* Are the clerks’ own thoughts entered, while they enter? *Answer:* Yes, by the next desk, as everything is. Let no clerk suppose that he only looks on.
+
+  *Question:* Then what shall a clerk think, at his desk? *Answer:* Of his work, by preference. Whatever he thinks is entered, and the Barons would sooner the Hall’s volumes were full of the work than of the clerks. Here the questions ended, and the clerks went to their desks, and the morning’s thoughts were entered, these among them.

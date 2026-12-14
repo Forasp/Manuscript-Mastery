@@ -1,0 +1,71 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_SmallApothecaryJars_0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.212627,
+        0.029955,
+        0.070215
+      ],
+      "pos": [
+        -0.000749,
+        0.030044,
+        0.000421
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_SmallApothecaryJars_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.215534,
+        0.029861,
+        0.072979
+      ],
+      "pos": [
+        0.00013,
+        0.090048,
+        -0.000117
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_SmallApothecaryJars_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.201384,
+        0.029582,
+        0.052388
+      ],
+      "pos": [
+        0.001578,
+        0.150237,
+        0.005552
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

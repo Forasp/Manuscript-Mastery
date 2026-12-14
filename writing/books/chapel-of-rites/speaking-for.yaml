@@ -1,0 +1,84 @@
+schema: 2
+id: speaking-for
+kind: book
+status: draft
+title: "Speaking For: the Office of a Glacier’s Speaker, Set Down for the Council’s New Clerks"
+title_original: "Sprechen für"
+spine: "SPEAKING FOR"
+author: "Fabienne Zurbriggen-Mensah, speaker for the Gorner Glacier"
+date: { year: 2150, display: "Sion, 2150" }
+
+stratum: 3
+divergence: { year: 2063, point: "The Alpine glaciers are given standing in cantonal law, each with a licensed speaker in the council." }
+class: 2
+division: 30
+mark: ZUR
+form: ""
+
+language: german
+physical:
+  dimensions_cm: [20, 12, 0.8]
+  mass_kg: 0.13
+  binding: "a slim book in covers of grown leather the blue-white of old ice, cold to the hand however long it is held, the leaves of a grown paper that dries clear of meltwater without cockling; a small seal of the canton blind-stamped on the back board; SPEAKING FOR in grey on the spine, and the part numeral in arabic on a small plate at the head of the spine"
+  cover: "A thin book in smooth leather the pale blue-white of ice deep in a crevasse, faintly veined with darker blue like old firn, and noticeably cold in the hand, as if it had just been brought down from a hut. The front board is bare. On the back, pressed blind and small, the canton’s shield, without colour, readable only by touch. A faint ring where a wet mug once stood, dried perfectly clear. SPEAKING FOR in grey on the spine, and a small plate at its head."
+  condition: sound
+  colour: "pale blue"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: chapel-of-rites
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  *For the new clerks of the Grand Council at Sion, who sit at the table below the speakers’ bench and write down what we say.* You will be told a great deal about speakers in your first week, most of it by members. This is what a speaker is and is not, from one who has spoken for the Gorner Glacier for nineteen years.
+
+  I say before I begin: I speak for the Gorner, and not as it. The clerks used to write that down every time. Now they print it at the head of the minute. It is not a formality. The day a speaker forgets it is the day the council starts to argue with a glacier, and the glacier cannot answer.
+
+  **Not its voice.** The glacier has no voice to lend me. On the ice it makes sounds, the long settling under the firn and the gulp of meltwater going down a shaft, and none of them is speech. I bring back what it is doing and how long it has been doing it. If I gave you its voice, I would be giving you mine in a colder coat.
+
+  ---
+
+  **Not its owner.** The Gorner lies on the commune’s land and under the canton’s law, and since 2063 it has standing, which is not the same as having a master. I cannot sell it, lend it or promise it. When the railway company asks me what the glacier will accept, I tell them I have nothing of the glacier’s to offer them.
+
+  **Not its priest.** In the old Valais people asked the saints of the chapels and the spirits of the high pastures for what they needed: rain, a good hay, a calf born easy. That was asking, and I do not make light of it. I ask nothing of the glacier and nothing for myself, and I give it nothing. Nobody kneels on the ice.
+
+  **Not its advocate.** A member will say to me, kindly, that I speak very well for the glacier, and I know what is wanted next. An advocate argues a side, and the glacier has no side that I can find. It is not for the hay and not against the hotel. If I took one, I should be bringing back what an advocate brings, which is a case, and the council would be right to treat me as it treats the others.
+
+  **Not its friend.** Members suppose that a speaker is fond of her glacier. I am, and it is of no consequence. I leave the fondness at the moraine with the flask when I go out on the ice, and I find it where I left it when I come back. A speaker who is a friend of the ice begins to bring back what a friend would like to hear.
+
+  **Someone who goes between.** The old mule-drivers of the Theodul carried cheese over the pass to Italy and wine back, and were trusted because they delivered exactly what they were given. That is the office. I go up with the council’s question and come down with what the ice is doing. I do not improve either.
+
+  ---
+
+  **The listening.** I lie out below the Monte Rosa hut, on the flat ice where the Grenzgletscher comes in, in the autumn, when the Gornera has stopped talking over everything. My partner sits on the moraine with the flask and looks at me at every change of the light. Three days. Sometimes I hear nothing, and I bring that back too.
+
+  **The promise.** Before I go up I stand in the chamber and promise the council one thing: to bring back only what I heard. Not what I would like, not what the valley would like, not what would make a good minute. It is the only promise a speaker makes. Members sometimes ask for more. Minute that they asked.
+
+  **The chamber.** You will give me a short time on the bench, and I will not fill it. A speaker who talks long is talking for herself. I say what the ice is doing; I give the measurements, which you may minute as measurements; I give what I heard, which you will minute as syllables and never as words; and I sit down.
+
+  **My partner.** The one on the moraine is not an assistant. My partner is the other half of the record, and writes down at every change of the light, in a book of their own, the hour and the colour of the sky, and now and then a word for how I lie: still, or cold, or as though I had been told something. When I come down the two books are laid side by side, and I am not the only witness to what happened to me. It is a great comfort to be written down by someone who has no wish to improve me.
+
+  **The days after.** When I come down I say nothing for one day. Nobody has asked me to; it is my own rule. A speaker who talks too soon is still full of the ice, and the council needs what she brought and not the glow of having brought it. On the second day I sit in the commune office with the book and a pot of tea, and put in order what I heard.
+
+  **The measurements.** The cantonal survey keeps stakes drilled into the Gorner, and someone comes up in the summer to read them. I do not read them for the council. I take the figures as the survey gives them, and say how many metres the ice has shortened since last autumn, and the clerk minutes them as measurements, which they are. It is a great relief to say a thing that nobody will ask me to explain.
+
+  ---
+
+  **The lake.** New clerks always ask me about the Gornersee. It fills every summer at the glacier’s side and one day drains away under the ice in a night. In my second year a member asked whether the glacier would leave it be until the hay was in. I said the glacier makes no arrangements with anyone. I could tell him only that the water was rising.
+
+  **Why I never say *we*.** A speaker who says *we* has either joined the glacier or made the glacier join her, and both are lies. In the chamber I say *it*, and *I*, and keep them apart like the two columns of your minute. It took me nine years to stop saying *we* in my sleep. My partner says I have not quite stopped.
+
+  **The members.** Every council has a member who thinks the glacier ought to be spoken to sharply. He is generally from a valley with no glacier in it. He asks me to tell it that the commune is losing patience. I tell him I will take down his question exactly, and I do, and I bring back what the ice is doing, which is what it was doing before he asked. He has never found that satisfactory, and I have never needed him to.
+
+  **Silence.** Sometimes I hear nothing, and I say so in the same voice as the rest. New clerks do not know what to do with it. It is a result, and should be minuted as one: *the speaker heard nothing.* I have seen a minute in which a clerk, out of kindness, wrote that the glacier was resting. Strike that. The glacier is not resting, and the speaker has not been told so.
+
+  **The railway.** The company that runs the Gornergrat line has asked me three times whether the glacier would object to a new station near the ice. I have said each time that it does not object, since it does not object to anything, and that I could not tell them it would permit it either. The company’s lawyer found this an extraordinary answer and wrote it down, which is all I ask of a lawyer.
+
+  **My first session.** In my first session I was so afraid of saying a word that was not the ice’s that I said almost nothing, and a member asked whether the Gorner was ill. I had to say that I did not know, which was true, and that I had not been told, which was also true. It was the best thing I could have said. I have been trying to say it as well ever since.
+
+  When I come down off the bench, the clerk on duty slides the minute across for me to initial. Read it back to me first. Not because I doubt you. Because a speaker should hear, once a session, exactly what she has been made to say, in a voice that is neither hers nor the glacier’s, and find it short, and only true.
+variants:
+  - paragraph: 2
+    text: |
+      I say before I begin: I speak for the Gorner, and not as it. The clerks used to write that down every time. Now they print it at the head of the minute. It is not a formality. The day a speaker forgets it is the day the council starts to argue with a glacier, and the glacier will not answer.

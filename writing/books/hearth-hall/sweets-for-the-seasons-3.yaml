@@ -1,0 +1,78 @@
+schema: 2
+id: sweets-for-the-seasons-3
+kind: book
+status: draft
+review: [japanese-reader]
+title: "Sweets for the Seasons: the Shop-Book of a Confectioner at Nijō in Kyoto, Part III"
+spine: "KASHI"
+author: "Ōmiya Seibei, confectioner at Nijō"
+date: { year: 1792, display: "Kyoto, the fourth year of Kansei (1792)" }
+
+stratum: 0
+class: 3
+division: 70
+mark: OMI
+form: ""
+
+language: japanese
+physical:
+  dimensions_cm: [33, 12, 1.6]
+  mass_kg: 0.22
+  binding: "a long, narrow shop-book in cream paper covers sewn with brown silk at four holes, the shop’s mark of a plum blossom in a circle printed in red on the front; KASHI in ink on a paper slip at the head of the spine, and the volume numeral (III.1 to III.20) in roman on a small plate below it"
+  cover: "A tall, narrow shop-book in cream paper covers, the thickest of the three, its last leaves stiff with ruled accounts. Four stitches of brown silk at the spine, one of them mended in a slightly darker thread. The red plum blossom in its circle on the front. A small brown smear of chestnut paste at the lower corner, long dry, that someone has tried to rub off with a thumb."
+  condition: worn
+  colour: "cream"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: sweets-for-the-seasons, index: 3, of: 3 }
+room: hearth-hall
+tells: [imprint-checks]
+
+text: |
+  *Part the third: autumn, the moon-viewing and the cold months. The fourth year of Kansei, the year of the rat.* Autumn is the confectioner’s own season. Everything a sweet is made of comes ripe at once, the customers are hungry again, and the paste keeps until the evening. If I could choose a season to be born in, I would choose this one, and be busy.
+
+  *Seventh month, sixteenth day.* The boys go home for their holiday, each with a box of the plain cakes for his mother and a coin for himself. The shop is very quiet. My wife and Kiyo go to her sister’s. I made the bean paste for the week alone, and spoke to nobody, and it was the best paste of the year.
+
+  *Seventh month, twenty-fourth day.* Heat. The sugar sweats in its jars at the back of the shop and the paste will not hold its shape past noon. I have moved the day’s work to before dawn, and my wife has moved herself to the back room with a fan and a poor opinion of the weather. The boys are away, and the shop does the work of one man, who is me, and grumbles at the pace.
+
+  *Eighth month, fifteenth day.* The moon-viewing dumplings. In Kyoto they are shaped like a little taro, long rather than round, and wrapped about with a band of smooth bean paste, because taro is what one eats under the moon. We made them all day, in trays, the boys rolling and Kiyo wrapping.
+
+  *Eighth month, sixteenth day.* The trays came back from the great houses with a dumpling or two left in each, which is how one knows a house ate well, and the leavings went to the boys and to the carpenters next door, who dispute whose they were, as carpenters will. Kiyo counted the trays against the orders, and they agreed to the last dumpling, which has not happened in three years. I said nothing, so as not to alarm her.
+
+  ---
+
+  The merchant from Edo, back at the Sanjō bridge, said that in Edo the dumplings are round, like the moon. I said that in Kyoto they are like a taro, which is what one eats while looking at it. He did not know what to say to that, and bought two boxes, and said they were wrong.
+
+  The moon was clouded all night. Every house ate its dumplings anyway, which is the great advantage a dumpling has over the moon. The orders for the next month’s viewing came in the next morning, from people who said the cloud was a sign of nothing, and wanted the same again, but more.
+
+  *Ninth month.* Chestnuts from Tamba, in baskets, still in their burrs. The boys shell them with knives, and their thumbs go brown, and stay brown until the first frost. The chestnuts are boiled and sieved, sweetened, and squeezed in a damp cloth into little twists like a chestnut’s own top. A tea-master will judge a shop by these.
+
+  *Ninth month, ninth day.* The chrysanthemum festival, the day of the yellow flower and of old men’s wine. The shop makes the flower itself in paste, cut with scissors at the edge so that every petal stands, in yellow and white for most houses and in a purple for the great ones, which I do not much like and they will not do without. The boy who cuts the petals works as though the scissors were a sword, and I have taken two pairs away from him.
+
+  ---
+
+  *Ninth month, thirteenth day.* The second moon-viewing, the chestnut moon. A house that viewed the moon of the eighth month and not this one, they say, has looked at only half a moon. So the orders come again, and the shop is full of the people who missed the first, and who look as if they ought to apologise.
+
+  Persimmons from the hills, hung in strings under every eave in the street until the street is orange. Dried, they are the sweetest thing in autumn and need nothing from me. The tea-master of Muromachi asked for a persimmon sweet. I sent him a dried persimmon, cut in five, on a leaf. He sent it back. I sent the same again. He praised it.
+
+  *Tenth month.* The tea-jars are opened, and the tea-masters drink the new tea, and every one of them wants sweets the same week. The great houses order for gatherings and pay with poems. The temple near the castle orders plain cakes for its visitors and pays in silver on the day. I have opinions about customers, and none about that one.
+
+  *Tenth month, twentieth day.* The tea-master of Muromachi asked for a sweet that does not look like a sweet. I made him a round of white bean paste with a single fold in it, like a leaf turned back by the wind, and sent it on a plain dish. He ate it at once, and sent word that it was a very ordinary sweet, which from him is a poem. I have put it in the book as a thing to be asked for again, and do not expect to be.
+
+  ---
+
+  *Eleventh month.* Cold. The hands crack and the sugar sets hard in the pan. Yuzu from the north of the city, for its peel, candied. The tea-houses ask for sweets of snow before there is any snow, white rice-cake rolled in fine sugar, and the first frost comes down on Nijō street the night after we make them, and they take the credit.
+
+  *Eleventh month, the face-showing.* The theatres on Shijō open their season, and the patrons of the actors order sweets by the box for the dressing-rooms, each box tied with the actor’s own crest on the paper. The orders come by running boys and are wrong by evening, because an actor who has been sent plum by one patron wants cherry from the next. We have learned to make a few more than we are asked, and to keep the crests in a drawer. I have never seen a play, and am said to know more of them than anyone in the street.
+
+  *Twelfth month.* The accounts. The shop pays its debts and is paid, or is not. The tea-master of Muromachi paid in full, with a letter praising the cherry sweets of the second year, the first ones, the loud ones. The great houses paid in part. The carpenters at the palace paid long ago, every day, at noon.
+
+  *Twelfth month, the sugar.* The sugar-dealer’s man came up from Osaka to settle, with his abacus and his sorrow. White sugar has gone up again, he says, on account of the weather in the south, as it does every year, and the price of a sweet must follow, as it must not, because the customers will not. We drank tea and agreed on a figure that neither of us believes, and he went away to be sorry in the next shop.
+
+  *Twelfth month, the thirteenth.* The great cleaning of the shop, every pan scoured and every tray carried out into the street and rinsed at the well, so that the shop shines and is entirely out of sugar, having sold the last of the year’s. The boys clean as boys do, with enormous noise. Kiyo goes behind them and does it again in silence, and the shop is cleaner for the second time than for the first.
+
+  *Twelfth month, the twentieth.* The servant of the tea-master of Muromachi came with a box, and in it a dried persimmon cut in five on a leaf, the very sweet I sent him in the ninth month, returned with a letter saying he had been unable to improve on it. I am told this is the highest praise he pays. I have put the persimmon on the shelf by the stove, where it will be eaten before the day is out, by me.
+
+  *Twelfth month, last entry.* The book ends here, with the shop swept and the accounts closed: three years of sweets, and every one of them eaten. That is the way of the trade. Nothing of it stays on the shelf. I have written it down, so that something does, and so that when the tea-master of Muromachi says otherwise I can show him.

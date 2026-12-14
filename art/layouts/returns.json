@@ -1,0 +1,833 @@
+{
+ "room": "returns",
+ "title": "The Returns",
+ "size_m": [
+  14,
+  14,
+  9
+ ],
+ "area_m2": 196,
+ "floors": 1,
+ "origin": "main floor centre; north +Y, east +X; Blender metres (engine: -x, z, y)",
+ "pieces": [
+  {
+   "mesh": "SM_Floor_Deal_4m",
+   "pos": [
+    -5.0,
+    -5.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Deal_4m",
+   "pos": [
+    -5.0,
+    -1.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Deal_4m",
+   "pos": [
+    -5.0,
+    3.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Deal_2m",
+   "pos": [
+    -6.0,
+    6.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Deal_2m",
+   "pos": [
+    -4.0,
+    6.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Deal_4m",
+   "pos": [
+    -1.0,
+    -5.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Deal_4m",
+   "pos": [
+    -1.0,
+    -1.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Deal_4m",
+   "pos": [
+    -1.0,
+    3.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Deal_2m",
+   "pos": [
+    -2.0,
+    6.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Deal_2m",
+   "pos": [
+    0.0,
+    6.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Deal_4m",
+   "pos": [
+    3.0,
+    -5.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Deal_4m",
+   "pos": [
+    3.0,
+    -1.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Deal_4m",
+   "pos": [
+    3.0,
+    3.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Deal_2m",
+   "pos": [
+    2.0,
+    6.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Deal_2m",
+   "pos": [
+    4.0,
+    6.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Deal_2m",
+   "pos": [
+    6.0,
+    -6.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Deal_2m",
+   "pos": [
+    6.0,
+    -4.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Deal_2m",
+   "pos": [
+    6.0,
+    -2.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Deal_2m",
+   "pos": [
+    6.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Deal_2m",
+   "pos": [
+    6.0,
+    2.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Deal_2m",
+   "pos": [
+    6.0,
+    4.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Deal_2m",
+   "pos": [
+    6.0,
+    6.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    -5.0,
+    -5.0,
+    9
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    -5.0,
+    -1.0,
+    9
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    -5.0,
+    3.0,
+    9
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Plaster_2m",
+   "pos": [
+    -6.0,
+    6.0,
+    9
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Plaster_2m",
+   "pos": [
+    -4.0,
+    6.0,
+    9
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    -1.0,
+    -5.0,
+    9
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    -1.0,
+    -1.0,
+    9
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    -1.0,
+    3.0,
+    9
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Plaster_2m",
+   "pos": [
+    -2.0,
+    6.0,
+    9
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Plaster_2m",
+   "pos": [
+    0.0,
+    6.0,
+    9
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    3.0,
+    -5.0,
+    9
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    3.0,
+    -1.0,
+    9
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    3.0,
+    3.0,
+    9
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Plaster_2m",
+   "pos": [
+    2.0,
+    6.0,
+    9
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Plaster_2m",
+   "pos": [
+    4.0,
+    6.0,
+    9
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Plaster_2m",
+   "pos": [
+    6.0,
+    -6.0,
+    9
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Plaster_2m",
+   "pos": [
+    6.0,
+    -4.0,
+    9
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Plaster_2m",
+   "pos": [
+    6.0,
+    -2.0,
+    9
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Plaster_2m",
+   "pos": [
+    6.0,
+    0.0,
+    9
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Plaster_2m",
+   "pos": [
+    6.0,
+    2.0,
+    9
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Plaster_2m",
+   "pos": [
+    6.0,
+    4.0,
+    9
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Plaster_2m",
+   "pos": [
+    6.0,
+    6.0,
+    9
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Wall_Plaster_4m_9",
+   "pos": [
+    -5.0,
+    -7.0,
+    0
+   ],
+   "yaw": 180
+  },
+  {
+   "mesh": "SM_Wall_Plaster_2m_Tall",
+   "pos": [
+    -2.0,
+    -7.0,
+    0
+   ],
+   "yaw": 180
+  },
+  {
+   "mesh": "SM_Wall_Plaster_2m",
+   "pos": [
+    -2.0,
+    -7.0,
+    6
+   ],
+   "yaw": 180
+  },
+  {
+   "mesh": "SM_Wall_Portal_P1_Returns_4m",
+   "pos": [
+    1.0,
+    -7.0,
+    0
+   ],
+   "yaw": 180
+  },
+  {
+   "mesh": "SM_PortalDoor_Leaf_L",
+   "pos": [
+    2.2,
+    -6.81,
+    0
+   ],
+   "yaw": 180
+  },
+  {
+   "mesh": "SM_PortalDoor_Leaf_R",
+   "pos": [
+    -0.2,
+    -6.81,
+    0
+   ],
+   "yaw": 180
+  },
+  {
+   "mesh": "SM_Portal_Threshold",
+   "pos": [
+    1.0,
+    -7.0,
+    0
+   ],
+   "yaw": 180
+  },
+  {
+   "mesh": "SM_Wall_Plaster_4m_3",
+   "pos": [
+    1.0,
+    -7.0,
+    6
+   ],
+   "yaw": 180
+  },
+  {
+   "mesh": "SM_Wall_Plaster_4m_9",
+   "pos": [
+    5.0,
+    -7.0,
+    0
+   ],
+   "yaw": 180
+  },
+  {
+   "mesh": "SM_Wall_Plaster_4m_9",
+   "pos": [
+    -5.0,
+    7.0,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "mesh": "SM_Wall_Plaster_2m_Tall",
+   "pos": [
+    -2.0,
+    7.0,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "mesh": "SM_Wall_Plaster_2m",
+   "pos": [
+    -2.0,
+    7.0,
+    6
+   ],
+   "yaw": 0
+  },
+  {
+   "mesh": "SM_Wall_BookDrop_2m",
+   "pos": [
+    0.0,
+    7.0,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "mesh": "SM_BookDrop_Plate",
+   "pos": [
+    0.0,
+    6.85,
+    1.0
+   ],
+   "yaw": 0
+  },
+  {
+   "mesh": "SM_Wall_Plaster_2m_Tall",
+   "pos": [
+    0.0,
+    7.0,
+    3
+   ],
+   "yaw": 0
+  },
+  {
+   "mesh": "SM_Wall_Plaster_2m_Tall",
+   "pos": [
+    2.0,
+    7.0,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "mesh": "SM_Wall_Plaster_2m",
+   "pos": [
+    2.0,
+    7.0,
+    6
+   ],
+   "yaw": 0
+  },
+  {
+   "mesh": "SM_Wall_Plaster_4m_9",
+   "pos": [
+    5.0,
+    7.0,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "mesh": "SM_Wall_Plaster_4m_9",
+   "pos": [
+    -7.0,
+    -5.0,
+    0
+   ],
+   "yaw": 90
+  },
+  {
+   "mesh": "SM_Wall_Plaster_4m_9",
+   "pos": [
+    -7.0,
+    -1.0,
+    0
+   ],
+   "yaw": 90
+  },
+  {
+   "mesh": "SM_Wall_Plaster_4m_9",
+   "pos": [
+    -7.0,
+    3.0,
+    0
+   ],
+   "yaw": 90
+  },
+  {
+   "mesh": "SM_Wall_Plaster_2m_Tall",
+   "pos": [
+    -7.0,
+    6.0,
+    0
+   ],
+   "yaw": 90
+  },
+  {
+   "mesh": "SM_Wall_Plaster_2m",
+   "pos": [
+    -7.0,
+    6.0,
+    6
+   ],
+   "yaw": 90
+  },
+  {
+   "mesh": "SM_Wall_Plaster_4m_9",
+   "pos": [
+    7.0,
+    -5.0,
+    0
+   ],
+   "yaw": -90
+  },
+  {
+   "mesh": "SM_Wall_Plaster_4m_9",
+   "pos": [
+    7.0,
+    -1.0,
+    0
+   ],
+   "yaw": -90
+  },
+  {
+   "mesh": "SM_Wall_Plaster_4m_9",
+   "pos": [
+    7.0,
+    3.0,
+    0
+   ],
+   "yaw": -90
+  },
+  {
+   "mesh": "SM_Wall_Plaster_2m_Tall",
+   "pos": [
+    7.0,
+    6.0,
+    0
+   ],
+   "yaw": -90
+  },
+  {
+   "mesh": "SM_Wall_Plaster_2m",
+   "pos": [
+    7.0,
+    6.0,
+    6
+   ],
+   "yaw": -90
+  },
+  {
+   "mesh": "SM_Chair",
+   "pos": [
+    -1.0,
+    3.6,
+    0
+   ],
+   "yaw": -17,
+   "note": "the single chair, facing the slot a little to one side"
+  },
+  {
+   "mesh": "SM_TeaTray",
+   "pos": [
+    -1.75,
+    3.75,
+    0
+   ],
+   "yaw": 8,
+   "note": "the tin tea tray on the boards beside the chair"
+  },
+  {
+   "mesh": "SM_Teapot",
+   "pos": [
+    -1.83,
+    3.78,
+    0.03
+   ],
+   "yaw": 30,
+   "note": "the brown teapot, cold"
+  },
+  {
+   "mesh": "SM_Mug",
+   "pos": [
+    -1.62,
+    3.66,
+    0.03
+   ],
+   "yaw": 0,
+   "note": "the enamel mug"
+  },
+  {
+   "mesh": "SM_Cup",
+   "pos": [
+    -1.63,
+    3.86,
+    0.03
+   ],
+   "yaw": 0,
+   "note": "the clean cup (Hold the wheel: tea is poured into it)"
+  },
+  {
+   "mesh": "SM_LedgerStand",
+   "pos": [
+    1.6,
+    6.0,
+    0
+   ],
+   "yaw": 180,
+   "note": "the ledger stand by the slot: a plain sloped desk"
+  }
+ ],
+ "portals": [
+  {
+   "id": "returns.the-only-door",
+   "door": "vestibule-returns",
+   "to": "vestibule.drop-wall-door",
+   "lock": "flag:three-stacks & clue:C-29",
+   "pos": [
+    1.0,
+    -7.0,
+    0
+   ],
+   "yaw": 180,
+   "spawn": [
+    1.0,
+    -5.25,
+    0
+   ],
+   "spawn_m": 1.6,
+   "door_class": "oak",
+   "stratum_tint": 0
+  }
+ ],
+ "lights": [
+  {
+   "kind": "spot",
+   "pos": [
+    0.0,
+    4.0,
+    7.0
+   ],
+   "colour": "#DDE6F0",
+   "intensity": 2.0,
+   "range": 12,
+   "flicker": 0,
+   "note": "one cold light on the slot"
+  }
+ ],
+ "markers": [
+  {
+   "id": "returns.slot",
+   "pos": [
+    0.0,
+    6.8,
+    1.0
+   ],
+   "yaw": 180,
+   "note": "the slot: the ending choice is a placement here"
+  },
+  {
+   "id": "returns.slot-ledge",
+   "pos": [
+    0.62,
+    6.78,
+    1.0
+   ],
+   "yaw": 180,
+   "note": "the narrow ledge beside the slot: the last green card stands here"
+  },
+  {
+   "id": "returns.slot-plate",
+   "pos": [
+    0.0,
+    6.83,
+    1.45
+   ],
+   "yaw": 180,
+   "note": "the brass plate above the slot"
+  },
+  {
+   "id": "returns.chair",
+   "pos": [
+    -1.0,
+    3.6,
+    0.46
+   ],
+   "yaw": -17,
+   "note": "the chair's seat: Flett's card"
+  },
+  {
+   "id": "returns.tray",
+   "pos": [
+    -1.75,
+    3.75,
+    0.03
+   ],
+   "yaw": 8,
+   "note": "the tray: the teapot, the mug and the clean cup"
+  },
+  {
+   "id": "returns.ledger-stand",
+   "pos": [
+    1.6,
+    6.0,
+    1.0
+   ],
+   "yaw": 180,
+   "note": "the ledger of returns, open on its stand"
+  }
+ ],
+ "decals": [],
+ "particles": [],
+ "environment": {},
+ "capacity": {
+  "cases": {},
+  "slots": 0
+ },
+ "notes": [
+  "writing: ~200 m2 of almost nothing; here 14 x 14 (196 m2), 9 m, bare: the slot in the far (north) wall, one chair, the only door. No shelves, one cold light.",
+  "rooms.md 28 (the endings check by writing, 2026-11-28): a bare room of PALE BOARDS (SM_Floor_Deal_*); the chair set facing the slot a little to one side; on the boards beside it the tin tea tray with the brown teapot, the enamel mug and the clean cup; the ledger stand (a plain sloped desk) by the slot; the ledge for the green card beside the slot and the plate above it (markers)."
+ ],
+ "source": "art/blender/scripts/blockout.py"
+}

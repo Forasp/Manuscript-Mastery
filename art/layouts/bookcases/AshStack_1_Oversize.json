@@ -1,0 +1,85 @@
+{
+ "name": "SM_Bookcase_AshStack_1_Oversize",
+ "width": 1.512,
+ "height": 2.393,
+ "depth": 1.078,
+ "tris": 2472,
+ "opening": [
+  -0.438,
+  0.412
+ ],
+ "covers_oversize": true,
+ "rail_height": 1.95,
+ "rows": [
+  {
+   "row": 0,
+   "kind": "shelf",
+   "form": "f",
+   "clear": 0.44,
+   "depth": 0.6579,
+   "width": 0.8507,
+   "slot_pitch": 0.072,
+   "slots": 11,
+   "x0": -0.4385,
+   "z": 0.25,
+   "y": -0.6899
+  },
+  {
+   "row": 1,
+   "kind": "shelf",
+   "form": "f",
+   "clear": 0.44,
+   "depth": 0.6579,
+   "width": 0.8507,
+   "slot_pitch": 0.072,
+   "slots": 11,
+   "x0": -0.4385,
+   "z": 0.715,
+   "y": -0.6899
+  },
+  {
+   "row": 2,
+   "kind": "shelf",
+   "form": "t",
+   "clear": 0.2233,
+   "depth": 0.6579,
+   "width": 0.8507,
+   "slot_pitch": 0.036,
+   "slots": 23,
+   "x0": -0.4385,
+   "z": 1.18,
+   "y": -0.6899
+  },
+  {
+   "row": 3,
+   "kind": "shelf",
+   "form": "t",
+   "clear": 0.2233,
+   "depth": 0.6579,
+   "width": 0.8507,
+   "slot_pitch": 0.036,
+   "slots": 23,
+   "x0": -0.4385,
+   "z": 1.4283,
+   "y": -0.6899
+  },
+  {
+   "row": 4,
+   "kind": "shelf",
+   "form": "t",
+   "clear": 0.2233,
+   "depth": 0.6579,
+   "width": 0.8507,
+   "slot_pitch": 0.036,
+   "slots": 23,
+   "x0": -0.4385,
+   "z": 1.6767,
+   "y": -0.6899
+  }
+ ],
+ "slots_total": 91,
+ "slots_per_m": 60.2,
+ "back_finished": true,
+ "carcass_depth": 0.67,
+ "collider_depth": 1.079
+}

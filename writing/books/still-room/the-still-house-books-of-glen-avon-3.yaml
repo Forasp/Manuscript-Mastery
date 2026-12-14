@@ -1,0 +1,75 @@
+schema: 2
+id: the-still-house-books-of-glen-avon-3
+kind: book
+status: draft
+title: "The Still-House Books of a Licensed Distillery in Glen Avon, Part III"
+spine: "STILL-HOUSE"
+author: "Donald Riach, distiller, licensed under the Act of 1823"
+date: { year: 1826, display: "Glen Avon, Banffshire, 1826" }
+
+stratum: 0
+class: 6
+division: 30
+mark: RIA
+form: q
+
+language: english
+physical:
+  dimensions_cm: [33, 14, 2.4]
+  mass_kg: 0.8
+  binding: "a tall narrow quarto account-book in peat-brown rough calf over boards, the corners rubbed to the board and the lower edge scorched brown in one place, as if it had stood too near a fire; inside, the Excise’s ruled columns on the left of each opening and the distiller’s own notes on the right; STILL-HOUSE in ink on the spine, and the volume numeral (III.1 to III.17) in roman on a small plate at the head of the spine"
+  cover: "A tall, narrow account-book in rough calf the dark brown of cut peat, smelling of smoke, the lower edge of the front board browned and stiff where it once stood too close to a hearth. A smudge of black soot, the shape of a thumb, sits near the fore-edge. Inside, every left-hand page is ruled in faded red for figures and every right-hand page is plain and written close. On the spine, in ink, STILL-HOUSE. A small plate at the head of the spine carries the roman numeral."
+  condition: worn
+  colour: "peat brown"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-still-house-books-of-glen-avon, index: 3, of: 3 }
+room: still-room
+tells: [imprint-checks]
+
+text: |
+  *The still-house book of Donald Riach, at the Haugh in Glen Avon. The third year.* *January 1826.* A paper pushed under the house door in the night, unsigned: the traitor’s fire goes out, or it is put out. Bell put it in the kitchen fire, which she said was the right fire for it.
+
+  *Candlemas.* The factor came up from the laird’s house for the term’s rent, on a pony that did not care for the still-house smell, and asked to be shown over. He looked at the stills for some time without speaking, and then at the spirit safe. He said that it was the first time he had seen what he was paid out of. I gave him a dram, which Cattanach gauged, and wrote against my name.
+
+  *February.* Bell asks me to give up the licence and go back to the hill. I said the hill would not have me now. A licensed man is trusted a little by the gaugers and not at all by his neighbours, and there is no going back across that ford. Bell said then we had best be trusted by the cat.
+
+  *March.* A second licensed house begun down the water, by a man from Moray who does not know enough of the glen to be afraid of it. We are two on this stretch of the Avon now, which Cattanach says is twice as many traitors and half the trouble each.
+
+  *April.* Cattanach asked to read my side of the book for the spring, and went through it with his finger, as he reads everything. He stopped at a line where I had written that the barley was as poor as the neighbours’ manners, and said that it was a very exact gauge of both. I note that he has begun to write a little in the margin of his own side, in very small letters, and that he blots it.
+
+  *May.* Peats cut on the moss, Hamish and I and the Moray man’s two lads, he having asked if he might cut beside us. I told him the moss is the laird’s and the peat is whoever’s patience can stack it. He stood a long while looking at the sky, and then cut the wrong bank, and I let him. Hamish says that is how this glen teaches.
+
+  ---
+
+  *June.* Hamish married at Whitsun to the miller’s lass, Jean, which ends his courting over the ford after dark. He keeps watch at the ford instead some nights, with the dog, and says it is much the same thing but colder.
+
+  *July.* The Moray man has his first run, and his own officer, a Mr Lamb from Keith, who is thin and kind, and came up the glen to call on Cattanach as a man calls on a rival. They sat in the barn loft a whole evening and said nothing about the Excise. Bell says that is how you know they are friends.
+
+  *August.* The burn low and the worm-tub warm by afternoon, so we run at night, when the water is coldest. Jean, Hamish’s wife, came with the miller’s flour and asked to see the spirit safe. Cattanach said no, being bound to; she said that was very proper; and he showed her the glass from where she stood. She said it was like looking at a tea-room that has been told to be quiet.
+
+  *September.* Four hogsheads south by the Lecht road with the permit in the carter’s hat, Hamish walking beside with the dog. Not a man in the heather the whole way. I like that less than three watchers.
+
+  *October.* The 9th. The night they came. Seven men at midnight with their faces blacked, in at the still-house door, which is never locked, the Excise having locked everything inside it. Cattanach asleep in the loft. I was at the wash still with the fire, it being a run night.
+
+  Calum Dey at the head of them, blacked like the rest, but I would know his boots in any dark. They said what they had come to say: that I had sold the glen, that I had brought the gaugers into it, and that the fire was to go out tonight, by my hand or by theirs.
+
+  ---
+
+  I said that fire was carried from my father’s hearth and had not been out in forty years, and would not go out for a paper or for seven men; but that they might sit by it. They looked at one another. It was a cold night and a long walk down from the hill. They sat.
+
+  Then they saw the spirit safe, which none of them had seen, the spirit running through it clear under the glass. The youngest put his face to it like a bairn at a shop window. Calum asked could a man not even taste his own whisky now. I said no. He said that was the worst he had heard of the Act yet.
+
+  They went before light, having said their piece and drunk nothing, there being nothing they could reach. In the morning the lade from the burn was cut at the head-dyke and the water gone into the moss. Hamish and I had it mended by noon. It had been cut very neatly, by men who knew exactly where a lade can be mended.
+
+  ---
+
+  Cattanach came down to his porridge and had it all from Bell, and said it was not a matter of revenue, and wrote nothing on his side. On mine I have written all of it, because the right side of this book is for what happened, and the left only for what can be gauged.
+
+  *November.* Two of the seven were at the kirk door the Sunday after, bonnets in hand, and spoke to Bell about the weather for a full quarter-hour, which is a long time to speak about the weather. The youngest, the one who looked into the safe, asked her whether it was true that the whisky could be seen and not tasted. She said it could. He said he would tell his mother.
+
+  *December.* Calum Dey at the house door in daylight, his face washed and his cap in his hand, asking what the licence costs and whether the coppersmith in Aberdeen gives credit. I told him ten pounds, and yes, and that Cattanach has a brother.
+
+  *The year’s end.* Three licensed houses on this water now, and smoke still going up from the corrie on still days, but fainter. The fire under the wash still is banked tonight as it was the first night. Nobody has put it out, though seven men came to, and sat by it instead.

@@ -1,0 +1,74 @@
+schema: 2
+id: lives-of-the-clockmakers-of-clerkenwell
+kind: book
+status: draft
+title: "Lives of the Clockmakers of Clerkenwell, with Their Marks"
+spine: "PINNOCK · CLOCKMAKERS"
+author: "Mr Edward Pinnock, watch-finisher"
+date: { year: 1791, display: "London, 1791" }
+
+stratum: 0
+class: 9
+division: 40
+mark: PIN
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [18, 11, 1.4]
+  mass_kg: 0.25
+  binding: "each volume an octavo in plain black calf with a single blind fillet round the boards, the endpapers printed with makers’ marks in rows like a sampler; PINNOCK · CLOCKMAKERS in gilt on a red morocco label, and the part numeral in roman on a small plate at the head of the spine"
+  cover: "Plain black calf, smooth and a little shiny, with one thin line pressed in blind a finger’s width from the edge, and nothing else on the boards. Inside, the endpapers are printed in brown with small marks set out in rows like a sampler: initials in ovals and shields, a heart, a crossed T, a little fish, a lizard. A red label on the spine lettered in gilt, PINNOCK · CLOCKMAKERS, and a plate at its head with a roman numeral. A faint smell of clock oil."
+  condition: sound
+  colour: "black calf"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: chronicle-stacks
+tells: [imprint-checks]
+
+text: |
+  To the Reader. A watch has one name on its dial and a dozen in its works, and only the first is ever written down. I have been forty years a finisher in Clerkenwell, and set down here the others, as many as I knew, each with the mark he struck on the plate, so that the next man to open a watch may know whom he is looking at.
+
+  Of Mr Josiah Crane, who had a shop in St John’s Street and the finest name on a dial in London: I have finished three hundred of his watches, and he made none of them. He was honest in every other respect, and paid on Saturdays, which in our trade is rarer than a good escapement. His mark: none. He had no need of one.
+
+  Mr Crane was Master of the Company in his year, and at the dinner spoke an hour on the honour of the trade and the duty of a maker to make. I had finished the watch he wore that night. It lost two minutes during the speech, which is within what the Company allows.
+
+  ---
+
+  The movements come to us rough from Lancashire, in the frame, from Prescot and thereabouts, where whole villages cut and file brass by their own firesides. Of the men who made them I know only their marks: a heart, a crossed T, a little fish. The fish is the best. I have tried twenty years to learn whose it is, to send him my compliments.
+
+  Thomas Dyer, movement-finisher, of Red Lion Street, my master. He could hear a bad depthing across a room, and say so before the watch was wound. He finished for eight shops at once and kept their work in eight drawers, and never once put a Crane movement in another man’s case. Mark: T·D, very small, under the balance-cock, where the shops do not look.
+
+  Mrs Hannah Vowell of Clerkenwell Close, who polished pinions for Mr Dyer thirty years, with a wire and oilstone-dust and spit, by a window she would let nobody shut. She was in no Company and is in no book till this one. She had no mark. When you see a pinion whose leaves are like glass, that is hers.
+
+  Mr Jonas Haldane, spring-maker, of Cow Cross Street, who forged his mainsprings from Sheffield steel and tempered them by colour over a charcoal pan, drawing them to blue and not a breath beyond. A spring of his was known by the way it did not break, which is not a way a man can be known in his lifetime. He was a silent man and a violent hammerer. Mark: an H on the first coil, where the arbor takes it.
+
+  Mr Reuben Crabb, who made hairsprings in a back room in Goswell Street, a spiral finer than the hair it was named for, blued over a lamp and set by eye. He charged two shillings the dozen and could not be seen to make them, the work being too small to watch. I stood behind him once for an hour and saw nothing but the back of his head. Mark: none, and none needed, since a watch with one of his in it keeps time.
+
+  ---
+
+  The chains for the fusees come up now from Christchurch in Hampshire, where a man has lately set the workhouse children to making them, links fine as a hair and riveted by hand. A chain is seven inches long and has some hundreds of links. I once counted one to settle a wager. I won the wager and lost the evening.
+
+  Mr Nathaniel Quarles, fusee-cutter, of Charterhouse Lane, who cut the spiral groove on the fusee with an engine of his own contriving, a cone of brass turned to a thread so even that a chain would lie in it as a hair lies in a comb. The shops sent him cones by the gross, and he returned them a week later wrapped in the same paper. He never read the paper. Mark: a Q, very small, at the foot of the cone.
+
+  Mr Abraham Lusk, engraver, of Aylesbury Street, who cut the names on the plates and dials of half the shops in the West End, and so wrote more famous names than any man living, all of them other men’s. He would put a lizard, no bigger than a comma, in the scrollwork of the cock where none of them would see it. Mark: the lizard.
+
+  Mr Elias Garrod, dial-plate maker, of Albion Place, who sawed and silvered the brass dials for the regulators and never in thirty years let a plate leave his shop with a flaw. He silvered them with salt and a rag, as it was done in his father’s time, and would not be told of any other way. The figures Mr Lusk cut he filled with black wax himself, trusting nobody’s hand with a figure. Mark: a G in a ring, behind one of the feet, where the plate meets the pillar.
+
+  Mr Peter Gosse, case-maker, of Clerkenwell Green, who entered his mark at Goldsmiths’ Hall, P·G in an oval, and struck it inside every case he raised. Of all of us he alone is in a book already, the Hall’s book, because silver is the King’s business and a watch is nobody’s. He was proud of it, and showed the page to his grandson.
+
+  Mr Lemuel Pask, hand-maker, of Red Lion Street, who pierced hands from blued steel with a saw finer than a hair and a file the length of a pin. The pierced hands of a good watch, a heart and a crescent beside, are the thing the buyer admires and cannot afterwards describe. He had been a smith’s boy and was deaf from it, and took it ill if a man spoke up. Mark: a tiny star at the boss, which is where the hand is fixed and therefore never looked at.
+
+  ---
+
+  Miss Sarah Tickell, enamel-painter, who fired her dials in a little muffle in a yard off Turnmill Street and painted the numerals freehand, so true that the shops took them for printed. She signed none on the face. Scratched into the enamel at the back of every one, where only the man who takes the dial off will find it: S.T., and the year.
+
+  Mrs Susannah Pettit, jeweller, of Hatton Garden, who bored the garnets and rubies that carry the pivots, a hole smaller than a flea’s eye, with a diamond splinter on a bow. The shops paid her by the stone and the Company never heard of her. A watch jewelled by her has run forty years in a coachman’s pocket without a drop of oil, and the coachman believes it to be one of Mr Crane’s. Mark: none.
+
+  The one honest name on a dial in Clerkenwell was Samuel Ivory’s, of St John’s Square, who made every part of his watches but the chain and the spring, and signed them small, and sold nine in his life. He died on the parish in the hard winter of ’84. His watches go yet. I have the last of them. It has lost a minute since ’84.
+
+  Mr Henry Ablett, repairer, of St John’s Lane, who has cleaned more watches than any man has made, and so knows the inside of a watch after twenty years of wear, which no maker has ever seen. He scratches his initials and the year inside every case-back he opens, and I have found his H·A in a watch of Mr Crane’s from before I was a finisher. He is not ashamed of the mark. He says it is the only honest thing in the case.
+
+  Of myself, Edward Pinnock, finisher, there is nothing to say that the plates will not: E·P under the cock, and a small scratch for the year. If you are a finisher opening one of my watches a hundred years hence, you will find me where Mr Dyer taught me to go. Look under the balance-cock. Good morning to you.

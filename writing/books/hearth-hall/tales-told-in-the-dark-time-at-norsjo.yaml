@@ -1,0 +1,74 @@
+schema: 2
+id: tales-told-in-the-dark-time-at-norsjo
+kind: book
+status: draft
+title: "Tales Told in the Dark Time at Norsjö, Taken Down from the Night-Sighted and Their Grandparents"
+title_original: "Sägner från mörkertiden i Norsjö"
+spine: "DARK TIME"
+author: "Elin Nordqvist, of the folk-life archive at Umeå"
+date: { year: 2123, display: "Umeå, 2123" }
+
+stratum: 3
+divergence: { year: 2055, point: "Children in the far north begin to be born able to see by starlight, in shades of grey, and within two generations a third of them can." }
+class: 3
+division: 50
+mark: NOR
+form: ""
+
+language: swedish
+physical:
+  dimensions_cm: [20, 13, 0.6]
+  mass_kg: 0.14
+  binding: "seventeen slim books in covers of grown board the silver-grey of a birch trunk at night, faintly warm in the hand, the lettering a pale silver that reads plainer in a dim room than a bright one; DARK TIME in silver on the spine, and the part number in arabic on a small plate at the head of the spine"
+  cover: "A slim book in smooth grown board, the soft silver-grey of birch bark seen at night, with a fine darker grain running across it like the bark’s own marks. It is faintly warm, as if someone had just set it down. The title is printed in a pale silver that all but disappears under a bright lamp and comes up clear and sharp when the room is dim. DARK TIME in silver on the spine."
+  condition: sound
+  colour: "silver-grey"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: hearth-hall
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  *Taken down in Norsjö parish, Västerbotten, in the dark time of 2122 and 2123, for the folk-life archive at Umeå.* The old tales of the forest after dark are still told here by the grandparents, as they had them from theirs. Their grandchildren, a third of whom see by starlight, tell them back. I recorded both at the same tables, and set them here side by side as they were told. Neither side asked me to choose.
+
+  **The skogsrå.** Grandmother Karin, eighty-one, at her kitchen table in Bastuträsk: ‘The skogsrå waits by the path after dark, a fine woman from the front and hollow as a rotten stump behind, and she laughs, and you follow the laugh. My uncle followed it once, as a young man, and was three days finding the road again.’
+
+  Her grandson Viktor, twelve, who sees by starlight: ‘She waits by the path because she cannot find it. I have seen her. She is lost, and very embarrassed, and she laughs because she does not know what else to do. You only have to say good evening and offer her your arm. I have done it twice now, and I walk her home.’
+
+  ---
+
+  **The lyktgubbe.** Viktor’s other grandfather, Nils, at the same table: ‘Out on the myr after dark there is a little old man with a light, and he goes ahead of you, bobbing, and you think it is somebody going home, and you follow him to your knees in the bog. Never follow a light on the myr. That was the first thing I was ever taught.’
+
+  Viktor’s cousin Saga, fourteen, who also sees by starlight: ‘The lights on the myr are the day-sighted, out with their torches, getting lost. We can see them from the ridge, bobbing about. So we go down and fetch them out before they reach the soft part, and they are always very surprised. In the old tale, I think, we are the little old man.’
+
+  **The one who walks behind.** Karin again: ‘On the lake ice in the dark time something walks behind you. Step for step, and when you stop, it stops. You do not look back. You keep on to the shore, and you go in and shut the door, and in the morning there is only your own track in the snow.’
+
+  ---
+
+  Viktor: ‘I looked back. Nobody is there, ever. It is the ice. Your own weight makes it crack, far off, and the sound runs along under the snow and comes up behind you, and that is why it stops when you stop. Now I walk behind Grandmother on the lake, so that what she hears behind her is me.’
+
+  **The näck.** Nils: ‘The näck sits under the ice in the dark time and plays his fiddle, and if you stand on the shore and listen you will learn the tune and not be able to stop. My brother stood too long one January at Norsjövattnet. He walked about for a month humming, and could not be got to eat, and the doctor from Skellefteå said there was nothing wrong with him but the tune. It left him in the thaw.’
+
+  Saga: ‘The tune is real, I have heard it from the shore. It is the water going under the ice past the old pier, and the ice sings along with it, because ice does. I have learned it and I hum it, and nothing has happened to me except that Grandfather asks me to stop, which is how I know it is a good tune.’
+
+  **The northern lights.** Karin: ‘The old people said the northern lights were weather and not wonders. When they crackle and run low, a hard cold is coming, and you bring in the wood and the washing and the children. When they hang high and slow and pale there will be a clear night, and you may go to the shop. I have read the sky that way for seventy years, and it has been wrong about twice.’
+
+  Viktor: ‘I cannot see the colours, only that it is bright, and in grey it moves faster than anyone says. Grandmother tells me which colour it is, and I tell her where it will be next, and that is our arrangement. She says it is the first time the sky has ever been told what to do. It has not listened, but it has not minded.’
+
+  **The bells on the road.** Nils: ‘On the dark road you may hear sleigh-bells, and no sleigh. Step off at once into the snowbank, for whatever is coming does not mean to stop. Old Lindgren’s father did not step, and was found in the morning sitting in the ditch with his hat on, and said nothing about it for a year.’
+
+  Saga: ‘It is the council’s plough from Norsjö, which goes out at four with bells on it, because the day-sighted cannot see it coming, and it does not stop. So the old tale is true, and I stepped off. I have asked the council to fit it a hum for us and a light for them, and they say they will take it up, which in Norsjö is a long season.’
+
+  **The stone at Bastuträsk.** Karin: ‘The big stone by the road is a troll. He was caught out by the sun and turned to stone where he stood, with his mouth still open. Children are told to say good morning to him in passing, because a troll who is spoken to does not sulk. He has never said it back in my hearing.’
+
+  Viktor: ‘In the dark time the sun barely gets up over the hill, so the troll is caught out about three hours a day, and I do not think he can have turned to stone more than once. I think he stood there because it was quiet, and the stone is the quiet. I say good morning to him anyway, in the dark, which is when he is most himself.’
+
+  I asked the grandparents whether they minded. Nils said a tale was a tale, and these were better ones than he had been told. Karin said she minded a little, but only because the skogsrå had frightened her for seventy years and might have mentioned that she was lost. Both asked that their own versions go into the archive first, and they have.
+
+  The children’s tales have no fear in them, and the old ones have little else, and between them the forest is the same forest. The night I left, Karin stood at her window with the kitchen light off, so as to see out, and saw nothing, and knew that her grandson out in the yard could see her. She said that was a new tale, and nobody had told it yet.
+variants:
+  - paragraph: 3
+    text: |
+      Her grandson Viktor, twelve, who sees by starlight: ‘She waits by the path because she cannot find it. I have seen her. She is lost, and very embarrassed, and she laughs because she does not know what else to do. You only have to say good evening and offer her your arm. I have done it twice now, and I walk her to the road.’

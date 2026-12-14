@@ -1,0 +1,71 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_ScriptoriumRevolvingBookwheelReadingMachine_0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.828478,
+        0.265967,
+        0.751488
+      ],
+      "pos": [
+        0.002078,
+        0.268678,
+        0.061165
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_ScriptoriumRevolvingBookwheelReadingMachine_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.886865,
+        0.2654,
+        0.704198
+      ],
+      "pos": [
+        0.002707,
+        0.801179,
+        -0.105958
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_ScriptoriumRevolvingBookwheelReadingMachine_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.838278,
+        0.265765,
+        0.597916
+      ],
+      "pos": [
+        -0.022709,
+        1.332748,
+        -0.028753
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

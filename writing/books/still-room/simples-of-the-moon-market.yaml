@@ -1,0 +1,66 @@
+schema: 2
+id: simples-of-the-moon-market
+kind: book
+status: draft
+title: "Simples of the Moon-Market, by the Lot, with Their Virtues"
+spine: "MOON-SIMPLES"
+author: "the Moon-Factors"
+date: { year: null, display: "at the Moon-Market, in the year of the short credit" }
+
+stratum: 1
+class: 6
+division: 20
+mark: MOO
+form: ""
+
+language: factors-cant
+physical:
+  dimensions_cm: [12, 19, 0.6]
+  mass_kg: 0.07
+  binding: "each volume a thin oblong book in dove-grey shagreen, the grain pricked fine like frost on a pond, a silver-gilt crescent on the spine that seems to wax and wane as the candle moves; MOON-SIMPLES in silver, and the part numeral in roman on a small plate at the head of the spine"
+  cover: "A thin book wider than it is tall, covered in dove-grey shagreen with a fine raised grain like hoar-frost, cool and slightly rough under the thumb. Stamped small in silver-gilt on the front, a sprig of feathery fennel beside a thin crescent; as the light moves the crescent seems to fatten toward the half and thin again. The round and crescent letters of the Factors’ cant run in a single silver line along the foot. A small plate at the head of the spine with the part numeral."
+  condition: sound
+  colour: "dove grey"
+
+length: excerpt
+effects: []
+yield: { read: 2, shelve: 1 }
+room: still-room
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  *Simples of the Moon-Market, by the lot, with their virtues: set down by the Factors for the herb-sale at the full, in the year of the short credit. Simples come down the Moon-Road by stages in the juniors’ packs, and sold on the threshing-floor by the candle. Reserves are in the Factors’ usual coin. Whatever grows on the moon has opinions about the earth. Buyers are warned.*
+
+  Lot 7. Cold-root, six bundles, dug on the moon’s near side and brought down by the third stage of the Road. For a fever, a shaving in water. For a bargain, nothing: do not bring it to the table, or it will cool the price. Reserve: two moons’ silver. Unsold last market.
+
+  Lot 8. Pale fennel, a sheaf, grown by the innkeeper of the Half-Light in a box of moon-dust on her sill, from Market seed carried up by a junior. It comes down white, and smells of aniseed and frost. For wind in a child, one seed chewed. Kept indoors, it leans away from the earth toward wherever the moon is, and will not be turned. Reserve: a lullaby, sung, with the three proofs.
+
+  ---
+
+  Lot 9. Full-moss, a basket, gathered on the moon’s floor in the cold. It opens only at the full. At other times it is a dry grey nothing. For a cut that will not close, laid on at the full. Buyers complain that it never opens in their houses. It does, at the full, while they are asleep. Reserve: a night-watch, by the buyer, beside the basket, to prove it.
+
+  Lot 12. Cold Cup dew, one stoppered cup, scraped at dawn from the frost walls of the Inn of the Cold Cup by the old factor who keeps the inn. For sore eyes, a drop at night. It tastes faintly of his questions, which every junior who has drunk at the Cold Cup will know. Reserve: a letter, read twice by the window, the second time more slowly.
+
+  Lot 13. Pond-reed, two bundles, cut at the full from the margin of the mill-pond below the Market, where the Moon-Road begins, by a junior who was told to cut it and no more. For a hoarse throat, one held to the lips and breathed through at evening. It hums faintly at the full and is silent at the dark, and the Hall has never settled which is the reed and which the pond. Reserve: a night-watch of one hour, kept by the buyer at the pond’s edge.
+
+  Lot 14. Earthlight root, one root, dug where the light of the earth falls on the moon’s dark half. For homesickness, held. It is the one moon simple that likes the earth, and it sulks if it is shown the moon. Reserve: none set. The Hall could not agree on what it is worth, every senior having walked the Road.
+
+  Lot 15. Silver-clover, a small sack, grown along the edge of the threshing-floor where the first light of the moon falls, and picked at dusk. For a restless child, a sprig laid by the cot. It is the dullest of the moon simples and the best seller, being bought chiefly by mothers, who pay the reserve without a word. Reserve: two moons’ silver. Sold every market, and re-entered as a new lot the next, with the same sack.
+
+  Lot 16. Gate-lichen, a flat basket, scraped from the north post of the Pond-Gate with leave of the factor who keeps the tally there, who counts every scrape. For chilblains, a pinch steeped in warm water and the foot set in. It grows nowhere else on the Road, and the factor at the gate is paid in lichen, a handful, which he also counts. Reserve: silver, the toll of the gate, and a little over for the stick.
+
+  Lot 17. Whisper-cress, a cracked cup of it, grown on the sill of the Inn of the Half-Light by its innkeeper, who is hardly more than a junior herself, and sent down with a junior who owed her a favour. For a throat that has said too much, one leaf chewed. It grows only where the room is quiet and curls at a shout, and she keeps it in the corner furthest from the door. Reserve: a letter, read twice by the window, the second time in a whisper.
+
+  ---
+
+  Of the opinions. Cold-root thinks the earth too warm, and cools whatever it is set beside. The fennel thinks it too low, and leans. The moss thinks it not worth opening for, unless the moon is looking too. None of this is spite. A factor who has walked the Road has seen how small the earth looks from the Half-Light, and a plant cannot be expected to know better than a factor.
+
+  Of unsold lots. Unsold simples go back up the Road with the next junior, and come down again at the next herb-sale, as new lots, since a thing offered twice at one market is a second lot and is bid for separately. The cold-root has made the journey four times. The old factor at the Cold Cup now keeps it for us between sales, and charges.
+
+  Of the candle. The herb-sale is by the candle, as every Factors’ sale is: a pin is set in the wax an inch below the flame, and the lot goes to whoever bids as the pin falls. At the herb-sale the candle is held by the youngest junior in the Hall, who is not to cough. A bid made after the pin has fallen is entered as the opening bid of the next lot, and is bid against as such.
+
+  Of the buyers. They come to the threshing-floor with baskets: the wise-women of three parishes, a farrier, a schoolmistress, a bargeman’s wife who buys the cold-root every season and has never said what for. The Factors do not ask what a lot is wanted for. A buyer who offers to tell is asked, kindly, to tell the moon instead, at the next full, and to name the looker.
+
+  Of a complaint. A buyer of Lot 8 in a former market wrote to the Hall that the fennel leaned away from her kitchen wall and would not be turned, and that she had been obliged to move her shelf to face the window. The Hall replied that the fennel had been described as leaning. The buyer replied that she had not thought it would be so exact. The Hall wrote, in its usual coin, that buyers are warned, and that it was sorry about the shelf.
+
+  At moonset, the herb-sale closed. Sold: the fennel, the dew, the moss. Unsold: the cold-root, again, and the earthlight root, on which nobody would bid, every factor in the Hall having once come down from the Road homesick for the floor under their own feet. The newest junior asked to keep it. Granted, at no reserve, against the rules, and entered so.

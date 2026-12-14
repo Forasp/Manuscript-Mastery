@@ -1,0 +1,65 @@
+schema: 2
+id: the-whispering-grammar
+kind: book
+status: draft
+title: "A Grammar of the Under-Voice"
+title_original: "Whisaal Ussun-ha"
+spine: "THE WHISPERING GRAMMAR"
+author: "the Murmurers"
+date: { year: null, display: "the snow-valley of the Murmurers, in a quiet year" }
+
+stratum: 1
+class: 4
+division: 10
+mark: WHI
+form: ""
+
+language: under-voice
+physical:
+  dimensions_cm: [18, 13, 4]
+  mass_kg: 0.5
+  binding: "boards covered in thick pale grey felt, so that it makes no sound when set down; leaves of soft, heavy rag paper that do not rustle when turned; sewn with grey silk"
+  cover: "A squat little book covered in pale dove-grey felt, like the inside of a good hat. The title is pressed into the felt in gilt so faint it looks like a breath on a cold window, and the letters drift and settle as candlelight moves across them. In the centre of the front board, a small gilt mark of a single finger laid across closed lips. The felt is worn smooth at the edges where it has been held."
+  condition: sound
+  colour: "dove grey"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: whispers
+    trigger: carry
+    params: { radius_m: 2 }
+    ends: shelve
+    note: "Carried, it hushes the books around it. Out of courtesy, their pages go soft and hard to read."
+yield: { read: 1, shelve: 1 }
+room: scriptorium
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  *For the children of the valley, who must learn to speak before they are allowed to speak aloud, which is never.*
+
+  Our tongue has no voice in it. The voice wakes the snow, and the snow comes down. That is the first lesson, and the last.
+
+  Instead of voice it has three registers. The breath is for common things: bread, cold, *pass me that*. The half-breath is for what is owed and promised. The shape of the lips with no breath at all is for the dead, for love, and for the names of mountains.
+
+  There is no commanding mood. A command cannot be whispered without becoming a request.
+
+  The vocative is a touch on the sleeve.
+
+  Tense is told by distance. Said close to the ear, a thing is happening. Said from across the room, it is over.
+
+  Number is told by the hand. One is the first finger laid against the lip, and many is the whole hand flat on the chest; between the two the fingers are counted on the hand, ones on the right and tens on the left. When the number is too large to say, the speaker stops and looks at the ceiling, and the listener looks too. A valley of the dead is the whole hand and the ceiling, and nothing more need be added.
+
+  *Not* is a closed eye. It may be given to one word or to the whole sentence, and the listener must tell which by how far the eye was closed. A child who closes both eyes has said *not*, and meant a great deal more, and is given a blanket and left to say it.
+
+  A question is a sentence breathed in. The speaker draws breath at the end, instead of letting it go, and the listener must answer before the breath is let out. For this reason no one in the valley asks a question of a person who is carrying something, and a child with a full pail is never asked the time.
+
+  There is no word for *greeting*. Two people meeting at the bridge stand a step apart and let a breath go together, and that is the whole of it. If one lets it go first, the other has been spoken to. If both, the two have met. A stranger lets it go first, as a courtesy, and is often thanked in the shape of the lips.
+
+  The names of mountains are never breathed at all. Each is shaped, with the first sound of its name held on the lips, until the listener has found the peak with the eyes. Children learn them from the window, one a winter, and the last and highest is taught only after the thaw, when the quiet may be broken a little without harm.
+
+  The dead are spoken to in the third register, with the lips only, and are never answered, since to answer is to breathe, and the dead are not to be breathed on. Mourners stand about the grave in a ring, the lips moving, and the snow on the stones is left as it lies. On the feast of the dead the valley is as quiet as the ground.
+
+  There is no song, but there is a tune, hummed behind the closed teeth and heard only through the bones of the head. A mother may carry one to a child who lies against her. A tune carried across a room is no longer a tune, but a draught, and the rule is that it be put out.
+
+  A child is taught in the dark of the long winter, beside the fire, by an elder who sits near enough to touch. The first exercise is to say *the snow is falling* by breath alone. The second is to say it so quietly that the elder cannot hear. The last is to say it so quietly that the elder is not sure whether it was said, and this is called a good speech.

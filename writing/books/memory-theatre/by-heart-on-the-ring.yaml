@@ -1,0 +1,81 @@
+schema: 2
+id: by-heart-on-the-ring
+kind: book
+status: draft
+title: "By Heart: Pieces Kept in the Head, for the Children of the Tycho Ring"
+spine: "BY HEART"
+author: "the Recitation Circle of the Brahe Deck"
+date: { year: 2163, display: "Tycho Ring, 2163" }
+
+stratum: 3
+divergence: { year: 2102, point: "The orbital cities ban paper as a fire risk, and all writing is kept as held light." }
+class: 1
+division: 40
+mark: HEA
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [17, 12, 0.4]
+  mass_kg: 0.06
+  binding: "a thin primer sewn from offcuts of pale blue flameproof cloth, stiff and slightly glassy, the text pressed into the cloth rather than printed, a small ring stamped on the front that glows faintly when the primer is held; BY HEART in white on the spine, and the part number in arabic on a small plate at the head of the spine"
+  cover: "A floppy little primer of pale blue cloth with a faint sheen like frosted glass, the edges cut a little unevenly from offcuts and overstitched in white. On the front, a small stamped ring, no wider than a thumbnail, which gives off a soft blue glow while someone holds it and fades when it is put down. The words are pressed into the cloth as shallow grooves. BY HEART runs down the spine in white."
+  condition: sound
+  colour: "pale blue"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: memory-theatre
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  *For the families of the Brahe Deck. Pressed in cloth by permission of the Fire Office, since cloth that will not burn is not paper.* We are a circle of grandparents and great-aunts, with one retired air engineer, and we teach the deck’s children to carry pieces in their heads: poems, recipes and the safety drills. Nothing else. This primer says how, and why.
+
+  Why is simple. Everything written on the Ring is held light, and held light is very good, and it can be dimmed. A power-shed can blank a deck. A licence can lapse, or be withdrawn while two offices argue over it, and the text is gone from every wall at once until they stop arguing. A child who has the drill does not have to wait.
+
+  In the licence quarrel of ’54 the drills went off every wall on our deck for nine hours, and every manual with them, while two offices argued. The rooms stayed lit. Only the walls were blank. The children said the door drill in pairs, as we had taught them, and opened the doors. The Guild’s officer asked afterwards where we had kept the drill. In the children, we said. He wrote it down.
+
+  ---
+
+  *How a piece is taken in.* At the evening meal, never at school, and never as a punishment. The grown-up says one line. The child says it back. Then supper. The next evening, that line and one more. A piece of twenty lines takes most of a month, and that is the right speed. A piece taken in faster goes out faster, as the air engineer says of everything.
+
+  *Why the drills are said in pairs.* Every drill is learned by two children together, one taking the first line, the other the next. If one loses a line, the other has it, and they go on. Nobody on the Ring is ever alone in an emergency, and nobody should be alone in a drill. Here is the door drill. It is short because it has to be.
+
+  > Palm on the panel. Warm, wait. Cool, count three.
+  > Press the seal. Step through. Close it behind.
+  > Say where you are. Say who is with you.
+
+  *Why the drills are short.* A drill is as short as one breath will carry, because the child who needs it will be frightened and short of air. None of ours is longer than three lines. The air engineer timed each one against a child running the length of the Brahe Deck’s spine corridor, and we cut every word that slowed her. Where two words meant the same, the circle voted, and the quieter word won.
+
+  *The hands as well as the mouth.* A drill is never only said. A child who has pressed the panel while saying *warm, wait* will press it so in the dark, when her mouth is too dry to say anything. So we teach every drill at a real door, with the lights low, twice a season, and the engineer stands by with a stopwatch and says nothing kind. The children think him a tyrant, and ask for him by name.
+
+  ---
+
+  *Recipes.* The bread recipe is the one every child here learns first, because it has a rhythm in it already: two of flour to one of water, a pinch of salt, and knead it till it pushes back. We teach recipes by the hands as much as by the words. A child who has made the bread with us six times has the recipe, whether or not she can say it.
+
+  *The soup that goes with the bread.* The second recipe a child learns is the thin barley soup of the Brahe Deck, because it uses what the hydroponic bay has too much of. It is taught as a skipping song of three verses, so that a child can say it with a rope in her hands, and every verse comes round to the long slow stir. The grandmothers disagree about the salt. They have disagreed for twenty years, and the children have learned both versions and say they taste the same.
+
+  *On being tired.* A child who cannot take a line in on a given evening is excused, and has her supper without one. A line is never owed. The great-aunts say a piece taken in under a frown is taken in crooked, and will come out crooked in an emergency, which is the worst time to find it out. The line is said the next evening, twice, and no one mentions the night before.
+
+  *Poems.* Some are old ones from Earth, whose licences come and go. Some are new ones, made by the deck’s own children, about pressure doors and the look of Earth from the dock and the smell of the hydroponic bay. We teach both. We do not say which lasts longer, because we do not know, and the Guild would fine us for guessing.
+
+  *Visitors from the next deck.* Children from the neighbouring deck come to our suppers at the turn of the season, and bring their own versions. Their bread has no salt and their door drill has a different second line, which we teach our children at once, so that no child of ours is stranded in the wrong corridor. We learn theirs as they learn ours. A circle that will not borrow soon has nothing to lend.
+
+  The Paperless Guild has asked us, twice, whether a piece kept in the head is writing. Writing, the officer says, is anything that holds words beyond the moment they are spoken, and only held light may do that on the Ring. We said a child is not a medium. He said he had not yet seen a regulation that agreed with us, or one that didn’t.
+
+  ---
+
+  The matter went to the Guild’s board, which ruled, for now, that a piece said aloud is speech and not writing, so long as it is not written down. Then they asked us for a list of the pieces we teach, for the record. We sent it as held light, under licence. The board says it is the most peculiar filing it has ever received.
+
+  *When two children say a poem differently.* It happens every season. Neither grown-up decides. Both versions are said at supper, one after the other, and the table says nothing, and in a month one of them has gone out of use, and nobody can say which of the two children caused it. We have stopped keeping score. The Guild asked whether this was an archive, and we said it was a supper.
+
+  *What not to learn.* Do not learn a whole manual: learn the drills, and where the manual is held. Do not learn anyone’s private messages, even for a game. Do not learn a piece you do not like; it will not stay, and it will spoil the meal. And never learn a drill alone. Find a partner first. That is the drill before the drill.
+
+  *A word about the eldest of us.* The oldest of our circle is a great-aunt of ninety-one who carries, she says, forty pieces, and teaches only three. The rest she keeps for herself, as one keeps good tea. When a child asks for a fourth she says, not yet, and the child learns the third more thoroughly, which was the idea. We have not been able to improve on her method, and have written it into the primer rather than rely on her.
+
+  Last week a child asked us what happens to a piece if she forgets it. Then you learn it again, we said, from whoever has it, at supper, a line at a time. She thought about this and said that meant nobody on the deck could ever lose the bread. We have not found a way to tell her otherwise, and have stopped looking.
+variants:
+  - paragraph: 3
+    text: |
+      In the licence quarrel of ’54 the drills went off every wall on our deck for ten hours, and every manual with them, while two offices argued. The rooms stayed lit. Only the walls were blank. The children said the door drill in pairs, as we had taught them, and opened the doors. The Guild’s officer asked afterwards where we had kept the drill. In the children, we said. He wrote it down.

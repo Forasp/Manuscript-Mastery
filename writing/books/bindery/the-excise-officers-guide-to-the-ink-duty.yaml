@@ -1,0 +1,75 @@
+schema: 2
+id: the-excise-officers-guide-to-the-ink-duty
+kind: book
+status: draft
+title: "The Excise Officer’s Guide to the Ink Duty"
+spine: "INK DUTY · GARROW"
+author: "Edmund Garrow, Supervisor of Excise"
+date: { year: 1851, display: "London, 1851" }
+
+stratum: 2
+divergence: { year: 1712, point: "The Stamp Act of 1712 lays a duty on ink as well as on paper, and the Ink Duty is never repealed." }
+class: 6
+division: 72
+mark: GAR
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [15, 9.5, 1.4]
+  mass_kg: 0.16
+  binding: "each volume a small pocket handbook in black roan with a wallet flap that tucks into a slot on the front board, the Excise crown and INK DUTY blind-stamped on the front, a slim boxwood dip-rule held in a leather loop along the spine; the volume number in arabic in gilt on a small plate at the head of the spine"
+  cover: "A pocket-sized book in black roan, scuffed grey at the corners and shiny where it has been carried against a hip. A flap from the back cover folds over the fore-edge and tucks into a slot in the front. Blind-stamped on the front, a crown above the words INK DUTY, legible only when the light rakes across it. Along the spine, held in a leather loop, a thin boxwood rule marked in inches and tenths, its tip stained a deep blue-black. A small gilt-numbered plate at the head of the spine."
+  condition: worn
+  colour: "black"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: bindery
+tells: [imprint-wrong]
+
+text: |
+  *Chapter the First. Of the Duty.* The Ink Duty was laid in the tenth year of Queen Anne, by the same Act that stamped paper, and is now charged at fourpence the quart on common writing ink, sixpence on japan and copying inks, and a shilling on red. The officer need not know why red costs more. Nobody does.
+
+  Every maker of ink for sale holds the Board’s licence, renewed at Lady Day, and keeps a stock-book open to the officer at all hours. There are forty-three licensed makers within the London collection. Those exhibiting in Hyde Park this summer will be visited there, and the Commissioners of the Exhibition have been told so, and did not like it.
+
+  Each licensed maker enters into a bond of fifty pounds with two sureties, who must be householders of the collection and not his family, his partners or his creditors. The Board has found a man’s creditors the most reliable of sureties, and his family the least. The bond is lodged at Broad Street, and is read, in the Board’s experience, only when it is wanted.
+
+  The officer will visit each licensed maker without notice, and will be expected. He will dip the vat, record the depth, and seal a sample in the Board’s own phial. He will not taste it. It is the custom of some makers to offer, and of some officers to accept, and the Board has buried three.
+
+  Ink made for the use of the Board’s own offices, of the Treasury and of the two Houses of Parliament pays no Duty. The officer will not inquire how much of this is made, or where it goes. It is the experience of the service that a good deal of Treasury ink is used in the writing of letters to private persons, and the Board does not mind this either.
+
+  ---
+
+  *Chapter the Second. Of Gauging.* The vat is dipped with the boxwood rule at the four quarters and the centre, and the mean is taken. Sediment is not ink, says the maker. Sediment is ink that has not made up its mind, says the Board, and charges it at half. The maker signs the entry, and the officer signs under him.
+
+  The rule is tried once a year against the Board’s standard in Broad Street, where it is laid beside the standard rule and found a hair short, as every rule in the service is. The officer is instructed to allow for this, which he does by never writing down a depth to the hair. A depth entered to the hair is the mark of an officer who has not been at his work.
+
+  The sealed phial goes by the next post to the Excise Office in Broad Street, where the Board’s chemist compares it with the maker’s declared strength. An ink found thinner than declared is a fraud on the buyer. An ink found thicker is a fraud on the Duty. The chemist has not yet been able to decide which he finds more often.
+
+  The phial is of green glass, stoppered with cork and sealed in the officer’s own wax, with the number of his round pressed into it. A phial that arrives in Broad Street with a broken seal is returned to the officer with a form. A phial that arrives empty is returned with two. The officer is advised to carry a spare, at his own charge, in the left pocket.
+
+  Every bottle sold bears the duty stamp, printed in red on a paper slip, with the crown and the quantity, pasted over the cork so that it tears when the bottle is opened. A bottle with a whole stamp and no ink in it is not the officer’s business. A bottle with ink in it and no stamp is.
+
+  ---
+
+  *Chapter the Third. Of Smuggled Ink.* It comes from Flanders and from France, in bladders, in stone bottles labelled vinegar, and once at Harwich in the hollow of a cheese. The officer will know it by the want of a stamp, and by its price. An ink that is very black and very cheap is either smuggled or logwood.
+
+  Logwood ink writes a handsome black and goes brown in a twelvemonth, and most of it is duty-paid. The officer may think this a pity. He will keep the thought to himself. The Board taxes ink, not permanence, and the Board’s own day-books are written in an ink it buys from the lowest tender.
+
+  Seizures are entered in the officer’s book in a drop of the seized ink, that the Board may see it. In 1848 an officer of the Bristol collection entered a seizure in an ink that had faded clean away before his book reached Broad Street. He was commended for his zeal, and asked to describe the ink again from memory.
+
+  The informer who lays information of an unstamped bottle is entitled to a third of what the seizure fetches at sale, after the Board has deducted its costs, which are generally the other two-thirds. The best informers in the service are the rival makers, who are generally right, and the makers’ wives, who are always right. Both are paid, and neither is thanked.
+
+  ---
+
+  *Chapter the Fourth. Of Private Making.* A householder may make a quart a quarter for his own use without licence. A schoolmaster who makes for a whole school is a maker. When found out he will say that the ink is for the boys’ own use; that the boys made it; that it is not ink but a wash; that it is a lesson in chemistry.
+
+  The officer will accept none of these, and will charge the lesson at fourpence the quart. He will be civil. A schoolmaster has the writing of every boy in the parish, and the officer’s own sons may be among them. The Board has found that a quiet word at the schoolroom door collects more Duty than a summons.
+
+  A printer who makes his own ink for his own press is neither a householder nor a maker, and the Board has not decided what he is. By the custom of the collection he is charged as a householder if he keeps fewer than three presses, and as a maker if he keeps more. The officer will find that printers keep exactly two.
+
+  The officer will meet makers who are also chemists, apothecaries or publicans, and will find that the same vat serves two trades. If the vessel stands in the stock-book, it is ink; if it does not, it is whatever the proprietor says it is. The officer will keep his temper and a clean cuff, and will remember that he is calling on a gentleman in his own cellar.
+
+  The officer will be asked at every visit when the Duty is to be repealed. Every Chancellor since the war has promised it. He will answer that he does not know, which is true. It has been said in the House that the Ink Duty is a tax on knowledge. It is a tax on ink. Knowledge, where it can be had, is exempt.

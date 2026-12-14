@@ -1,0 +1,68 @@
+schema: 2
+id: an-inventory-of-the-merchant-adventurers-hall-at-york
+kind: book
+status: draft
+title: "An Inventory of the Goods in the Hall of the Company of Merchant Adventurers of the City of York"
+spine: "ADVENTURERS"
+author: "Christopher Topham, clerk to the Company of Merchant Adventurers of York"
+date: { year: 1657, display: "York, 1657" }
+
+stratum: 0
+class: 0
+division: 80
+mark: TOP
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [19, 12, 1.2]
+  mass_kg: 0.2
+  binding: "a slim octavo in limp vellum with a brown leather tie, the Company's arms drawn in brown ink on the front cover and coloured in faint blue and red, the leaves written room by room in a neat clerk's hand, each room's name set out at the head of its page; ADVENTURERS in brown ink down the spine, and the part numeral in roman on a small plate at the head of the spine"
+  cover: "A thin, soft book in limp vellum, pale and a little grubby, with a brown leather tie wound once round it. On the front, drawn in brown ink and washed over with faint blue and red, a shield with wavy bars across it and a band at the top, small and careful, as if the clerk had copied it from a board. Below it, in a neat hand: An Inventory of the Hall, 1657."
+  condition: worn
+  colour: "vellum"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: cellar-archive
+tells: [imprint-checks]
+
+text: |
+  *An Inventory of the goods of the Company of Merchant Adventurers of the City of York, in their Hall in Fossgate, taken the 20th day of April 1657 by me, Christopher Topham, clerk, the beadle going before with the keys and the Governor’s leave in my pocket.*
+
+  In the great hall. Item, three long tables of oak and their forms. Item, the Company’s arms painted on a board, a little smoked. Item, a pair of andirons, one wanting its knob, which the beadle says he has and cannot find. Item, a court cupboard of oak, carved, with nothing in it but a dead wasp.
+
+  In the great hall, at the upper end. Item, the Governor’s chair, of oak, with a cushion of red say, much sat upon, and a footstool to it, which the beadle says the Governor does not need and always uses. Item, a table carpet of Turkey work, for court days. Item, the Company’s ordinances in a frame, which the beadle reads aloud to new freemen and nobody else reads at all.
+
+  In the great hall, the windows. Item, the north wall glazed in diamond quarries in three lights, the glass sound but for two quarries patched with paper, and the iron bars rusted fast in the stone. Item, a long bench beneath them, for the poor freemen on court days, who sit there out of the draught and out of the Governor’s eye. The beadle says the west window will not open and has not opened in his time. I tried it, and it did not.
+
+  ---
+
+  In the Governor’s parlour. Item, the Governor’s cupboard, locked, and in it the Company’s plate: two silver tankards, a standing cup with a cover, the gift of a former Governor, and a dozen silver spoons. Counted in the presence of the beadle and found right. Item, a pewter basin and ewer for the hands, dented, and the dent explained by the beadle at length.
+
+  Also in the parlour. Item, a great Bible in a cover of black leather, with the Company’s arms stamped on it and a ribbon laid at the Proverbs. Item, a map of the city, printed and framed, with the Minster drawn a good deal larger than the rest of the town, which the beadle says is as it should be. Item, a pair of bellows, and a hearth swept so clean that nobody can have used it this winter.
+
+  In the kitchen. Item, a great brass pot, two kettles, a dripping pan, a spit and its racks, and a pair of pot-hooks. Item, trenchers of wood, a basket of them, for the feast days. Item, a cat, not the Company’s, which the cook says came with the kitchen and would not be inventoried. I have inventoried her.
+
+  In the buttery. Item, two stands for hogsheads, empty; a dresser of deal; twenty leather jacks for the beer, and a bread-grate on the wall. Item, a bunch of keys on a nail, which the beadle says are the keys of the buttery, and which open the buttery, the cellar and the coal-hole, with one key over that belongs, he says, to the Company’s old strong-box, long since sold. He is proud of the spare key, and would not have it looked for.
+
+  In the hospital below the hall. Item, beds for the poor of the Company’s charity, with a flock mattress to each, two blankets and a coverlet. The almspeople showed me their blankets and asked for better. I have written their asking here, under their blankets, that the Court of Assistants may read it.
+
+  On the stair down to the hospital. Item, a rope for a rail, worn pale at the turn where many hands have held it; the steps of stone, with a hollow in each. Item, a horn lantern on a hook, with nothing in it, which the almspeople say has never been used, the beadle holding that the stair knows its own way. I went down it in the daylight, and agree with him.
+
+  ---
+
+  In the chapel. Item, a communion table of oak, plain, and a cloth for it. Item, forms for sitting. Item, a pulpit cushion. The glass in the east window much mended with plain quarries, the old painted glass being taken out these years past by order; the light in the chapel very clear and the chapel very cold.
+
+  In the Court chamber, where the Assistants sit. Item, a long table with a cloth of blue say and twelve joined stools about it, one of them shorter than the rest, and the shortest man always put on it by custom. Item, an inkstand of pewter, a sand-box and three quills, one of them cut. Item, a candlestick of brass with its candle burnt to the socket; the beadle will not put in another until the Court sits again.
+
+  In the yard and at the gate to the Foss. Item, a ladder, two buckets of leather, and a hand-cart. What lies at the staith by the water, timber, staves and lumber, is the staith-man’s to answer for and not mine, and I have left it to him, who came out and said so before I could.
+
+  In the beadle’s lodging by the gate. Item, a bed with a flock mattress, a stool, a pot and a hat. The beadle says that all of these are his and not the Company’s, and I have entered them regardless, under his protest, so that the Court may see how little a beadle keeps. He asked that the hat be entered as a good hat. It is entered as a hat.
+
+  In the garret over the hall, by the ladder. Item, the staff of the Company’s banner, without the banner, which the beadle says is at the dyer’s. Item, a form with three legs, and a table broken across. Item, a heap of old boards painted with the arms in some earlier fashion, now only wood. The roof is sound, and the swallows come in at the east gable, and are, I am told, the freemen’s by custom.
+
+  Memorandum. The goods of the Hall entered here are those I found in it this day, in the presence of the beadle. Item, one knob of an andiron, in the beadle’s keeping, place unknown. He searched his pockets in the great hall while I wrote, and promised it for Michaelmas.
+
+  The 21st of April. The Governor heard this inventory read in his parlour, with his spectacles on, and corrected only the spelling of his own chair. He asked why the cat was entered, and was told that the cook had objected, and said that in that case she should stay in. The Court of Assistants will have it read to them at their next sitting. The beadle was present, and held his pockets.

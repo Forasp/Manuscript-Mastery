@@ -1,0 +1,86 @@
+schema: 2
+id: things-found-1
+kind: book
+status: draft
+title: "A Book of Things Found in Books, Part I"
+spine: "THINGS FOUND · I"
+author: "kept by every keeper"
+date: { year: null, display: "the Margin, kept through many keepings" }
+
+stratum: 0
+class: 0
+division: 9
+mark: FOU
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [17, 11, 4.5]
+  mass_kg: 0.4
+  binding: "a fat little octavo in mottled brown paper boards with a cloth spine, swollen with what is pressed or tucked inside; the volume number inked on a round paper label on the spine; the house’s open-hand watermark in every leaf"
+  cover: "A squat octavo in brown paper boards mottled like a thrush’s egg, the cloth spine gone soft and shiny with handling. It will not lie flat: the boards gape a finger’s width at the fore-edge, and the corner of a pressed petal and the end of a ticket show between the leaves. A round paper label on the spine, inked with a small Roman I."
+  condition: worn
+  colour: "mottled brown"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+set: { id: things-found, index: 1, of: 2 }
+room: vestibule
+tells: [imprint-checks]
+
+text: |
+  *Of everything that came into the house between the leaves of a book. Say what it was, which book it was found in, and whether it was kept there. If you cannot tell what it was, say that.*
+
+  Found in a book of sermons, Exeter: a pressed violet, a pawn ticket, a single grey hair. Kept: the violet, where it lay. The ticket to the box of tickets. The hair, after some thought, put back.
+
+  Found in a grammar of Old Irish: a tram ticket, Dublin, the No. 8, punched for Dalkey. Kept. Found in a ship’s log: nothing at all, which in a ship’s log is unusual.
+
+  Found in a herbal, Montpellier: a moth, flat as a petal, its wings printed on the page opposite as neatly as a plate. Kept where it lay. It has been drawn better than the plants.
+
+  Found in a cookery book, Naples, the 1780s: a receipt for a sugar cake in another hand, spotted with butter, with the note *not so much lemon as she says*. Kept. The note tried, and found correct.
+
+  Found in a book of tide tables, Liverpool, 1871: a lock of fair hair tied with thread, and a date in March. Kept, and the date entered here, and nothing more, since nothing more was given.
+
+  Found in a hymnal, Aberystwyth: a bus ticket, a sweet-paper, and a list in pencil headed *things to say*, with nothing under it. All kept, the list most of all. It is the most honest thing in the book.
+
+  Found in a book of chess problems, Prague, the 1920s: a pawn, boxwood, much handled, lying in the gutter of the page. Kept, at the problem where it fits, which is the thirty-first. It is the white pawn, and it is the move.
+
+  Found in a Latin primer, Rome, the 1950s: a bus token, and a boy’s name inked inside the cover, crossed out, and written again below it, larger. Kept, all three. He seems to have got it right in the end.
+
+  Found in a book on the keeping of bees: a dead bee, perfectly dry, pressed flat at the page on the winter cluster. Kept. Whether a reader with a sense of humour put it there, or the bee, the book does not say.
+
+  Found in a farmer’s almanac, Vermont, 1894: a pressed maple leaf, a receipt for pickled walnuts, and a pencil sketch of a barn with the roof not yet drawn. Kept. The roof has been left as it was.
+
+  ---
+
+  Found in an anthology of Persian verse: three rose petals, a reed pen split at the nib, and a tailor’s bill for a coat with very particular sleeves. All kept. The tailor’s bill is the best-written thing in it.
+
+  Found in an almanac: a dried mayfly. Found in the next almanac along: another. Somebody read almanacs in May by an open window, year after year. Both kept.
+
+  Found in a book of sums on clay, Ur: a thumbprint, small, and beside it a larger one, as if someone had pointed to the mistake. Not removable. Kept, of necessity.
+
+  Found in a songbook of the cloud-herders: a feather, slate blue, that is always a little warm. Kept. It is the only thing in this book that came from nowhere on any map.
+
+  Found in a book that nobody had opened for a long while: a dentist’s card, Lyon, for a Tuesday in 1912 at half past ten. Kept. Somebody missed it, or did not. The book does not say.
+
+  Found in a book of travels, Cairo: sand, a little, in the fold of every gathering. Shaken out onto a sheet and weighed, a drachm, and poured back in. It came that way.
+
+  Found in a handbook of canals, Birmingham: a lock-keeper’s receipt for a night’s mooring, two shillings, and a pressed sea-pink, which is odd, since a canal has no sea. Both kept. The receipt is stamped and the sea-pink is still pink at the heart.
+
+  Found in a business letter-book, Bradford: a carbon copy of a letter beginning *Dear Sir, with reference to*, and nothing after it. Kept. The carbon is blue and the reference is lost, and I should not like to guess what it was.
+
+  Found in a book of crosswords, Birmingham, the 1950s: every square filled but one, and under the grid, in the same pen, *left for luck*. Kept as it lay. Nobody is to fill it in, and the book will be shelved with the games.
+
+  Found in a chandler’s catalogue, Bristol, 1907: a blue ribbon of the kind given for a race, with the year on it and no name. Kept. It was won by somebody, and nobody wrote down who.
+
+  Found in a book of lace patterns, Honiton: a single thread, very fine, still on its pin, still holding the corner of a pattern in place. Kept, pin and all. The pattern was never finished, and I will not be the one to try.
+
+  Found in a school atlas, Auckland, the 1960s: a boy’s initials in pencil on every country, one to each page, as though he were laying claim. Not rubbed out. Kept, since the pencil is soft and the boy is not recorded.
+
+  Found in a sermon on patience: a paper dart, folded exactly, the nose a little bent. Kept, after one trial across the hall, of which nobody is willing to give an account. It flew well.
+
+  Found in a telephone directory, Cardiff, 1936: a list of names with a line through each, and at the foot a single name with a line under it. Kept. Nothing says what became of the list. The directory has been kept too, in case.
+
+  Found in a book of birds: a quill, a real one, from the wing of a bird that is not in the book. Kept, tucked in against the heron, since the heron is the nearest. It is a little stiff, and has not been used to write with.
+
+  Found in a prayer-book, Seville: a raffle ticket, No. 88, the prize a ham. Kept. Whether No. 88 won is not known. The ham, if it was won, has long since been eaten, and is the one thing in this book that is certainly gone.

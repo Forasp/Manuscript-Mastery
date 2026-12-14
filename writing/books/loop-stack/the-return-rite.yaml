@@ -1,0 +1,78 @@
+schema: 2
+id: the-return-rite
+kind: book
+status: draft
+title: "The Rite of the Returning Year"
+title_original: "Rite de l’an rendu"
+spine: "RITE DE L’AN RENDU"
+author: "The Society of Almanac-Makers"
+date: { year: 1816, display: "Geneva, December 1816 (printed again each year since)" }
+
+stratum: 4
+class: 2
+division: 40
+mark: RET
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [21, 13.5, 0.4]
+  mass_kg: 0.07
+  binding: "a stitched pamphlet of sixteen pages in plain blue-grey paper wrappers, printed at Geneva on a good laid paper, sewn through the fold with black silk; the fore-edge rimed with a frost that does not melt"
+  cover: "A slim pamphlet in blue-grey paper wrappers, printed in black: RITE DE L’AN RENDU, and under it the Society’s woodcut device, a small sun with a face, here wholly clear of cloud. Beneath the device, a line of type, Imprimé de nouveau, followed by a column of printing numbers, every one struck through in type but the last. A fine white bloom of frost along all three edges. The lower corner is soft and cockled, as if it had been held a long time in a cold hand."
+  condition: worn
+  colour: "blue-grey"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: recursive
+    trigger: carry
+    ends: counter:fasten
+    note: "Set it down and it is back where you lifted it, open at the first page. Fasten it, and it stays put."
+yield: { read: 4, shelve: 1 }
+clues: [C-29]
+room: loop-stack
+whole: true
+tells: [recursive]
+
+text: |
+  # The Rite of the Returning Year
+
+  *Drawn up by order of the Society of Almanac-Makers of Geneva, at its meeting of the twelfth of December 1816; to be read once, by the President, at the middle window of the long room, on the last night of the year.*
+
+  ## The Preamble
+
+  The Society has calculated an almanac for the meridian of this city every year since 1757, and in all that time has not been wrong in any particular that a reasonable reader would hold against it. This year it was wrong in all of them.
+
+  It promised a temperate spring. There was frost in every month. It promised a summer. There was snow in June along the Jura, and rain at Geneva through the whole of June and July; the wheat stood black in the ear, the hay rotted in the swath, and the grapes of Lavaux were picked late, in snow, and green. The price of bread at the Molard is a figure the Society declines to print.
+
+  An almanac is a promise about a year. The Society holds that a promise so badly kept ought to be taken back, and the year given back with it: returned to its first morning, when nothing in it had yet gone wrong, and let go again, to be done better.
+
+  ---
+
+  ## Of the Working
+
+  A year is a book that is written once. Its almanac is the fair copy, made in advance. At the moment a year ends, a reader who holds its almanac open at the first page holds the year at its beginning, and for that moment the two are the same page. While the page is held, the year may be returned.
+
+  The founders of the Society knew this, and wrote it into the rules, and never once used it, because a year is not a thing to take back lightly. The Society has decided that this one is.
+
+  ## The Order of the Rite
+
+  At the last hour of the year the President takes his place at the middle window of the long room, with the year’s almanac in his left hand, open at the first of January. The members stand behind him. No lamp is lit but the one on the sill.
+
+  As the bells begin, he reads the first day aloud: its sunrise, its moon, its weather as foretold.
+
+  At the last stroke he closes finger and thumb upon the page, so that it cannot turn. *This is the holding.* For one moment it is the first morning of the year again, and everything in it is still to come.
+
+  Then he opens his hand. *This is the giving back.* The page turns of itself, and the year goes on from its beginning, new.
+
+  ## The Closing Words
+
+  > A moment may be held once, for one moment, if the one who holds it lets it go. Held longer, it is not given back but kept; and a kept year comes round again.
+
+  ---
+
+  *Note to the present printing.* The rite was read as set down above, at the last stroke of 1816. The President held the page. He did not open his hand. Asked since, he says that it was the first of January, and nothing in the year had yet gone wrong, and his hand would not do it.
+
+  The rite may be read once. It has been. The Society prints it again each year, word for word, so that whoever reads it next, in whatever year it finds them, may know which half of it matters. It is the second.

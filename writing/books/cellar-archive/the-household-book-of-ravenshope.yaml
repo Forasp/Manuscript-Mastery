@@ -1,0 +1,84 @@
+schema: 2
+id: the-household-book-of-ravenshope
+kind: book
+status: draft
+title: "The Household Book of Ravenshope, in the Bishopric of Durham, for the Year 1613"
+spine: "RAVENSHOPE"
+author: "Cuthbert Aynsley, steward of Ravenshope"
+date: { year: 1613, display: "Ravenshope, County Durham, 1613" }
+
+stratum: 0
+class: 0
+division: 80
+mark: AYN
+form: q
+
+language: english
+physical:
+  dimensions_cm: [31, 21, 6]
+  mass_kg: 1.5
+  binding: "a thick quarto in white tawed leather gone the colour of old butter, laced to its boards with thongs; each week headed in a large secretary hand and cast up at the foot, the lower corners of the leaves worn round by a thumb; RAVENSHOPE in black ink on the spine, and the part numeral in roman on a small plate at the head of the spine"
+  cover: "A fat, soft-cornered quarto in pale tawed leather the colour of old butter, darker where hands have held it, laced to its boards with leather thongs that show as a row of small stitches down the front. A faint ring where a tankard once stood. No title on the front; RAVENSHOPE in black ink down the spine, in a large upright secretary hand, and a small plate at the head for the part numeral."
+  condition: worn
+  colour: "cream"
+
+length: excerpt
+effects: []
+yield: { read: 4, shelve: 1 }
+room: cellar-archive
+tells: [imprint-checks]
+
+text: |
+  *The household book of Ravenshope, kept by me, Cuthbert Aynsley, steward, for the year 1613, begun at New Year’s Day, which the lawyers still write 1612. Each week cast up on Saturday night and shown to the master on Sunday after dinner, when he is easiest.*
+
+  Week ending Saturday the 9th of January. Twelfth Night: players over the fell from Durham, five men and a boy, who played in the hall and ate in it. Given them by the master’s order, 20s. Wax lights for the hall that night, lit from the fire, 2s. 6d. The boy played a queen and ate like a carrier.
+
+  Week ending the 6th of February. Candlemas, and half the winter’s hay gone, the farm-bailiff says, which is a month early. Hay bought of a farmer at Stanhope, six loads, at 8s. the load, carried in over the snow by his sons. The master says the cattle shall not go thin while there is hay in the county. I say there is a good deal less in the county than there was on Monday.
+
+  Week ending the 20th of February. Snow a yard deep on the fell, and no road to Durham this fortnight. Lent begun, and the fish not come. Of the Martinmas beef, the last barrel but one. Peats fetched from the moss on a sled, the coal waggon not coming. The hens have stopped laying, and so has the post.
+
+  Week ending the 13th of March. Come by the carrier from Newcastle at last: ling, two dozen; stockfish; red herring, a cade; white herring, a barrel. The cook says stockfish must be beaten an hour before it will cook, and beats it in the yard, where all can hear what he thinks of Lent.
+
+  Week ending the 27th of March. Lady Day, on which the lawyers at last begin the year I began at New Year’s Day, which the master says puts me three months ahead of the law and exactly on time for the household. Peats cast on the moss, a hundred loads, the men fed in the field with bread, cheese and small beer. The first lambs on the low pasture, nine, of which the master was told within the hour.
+
+  ---
+
+  Week ending the 10th of April, being Easter week. Eggs of the tenants at Easter, by custom, four hundred and twenty. A calf killed. Strangers at the table: the vicar on Easter Day; two of the master’s cousins from Hexham, who stayed till Thursday, spoke of nothing but a lawsuit, and ate as if they had won it.
+
+  Week ending the 15th of May. The sheep washed at the beck below the mill: eight men and two boys, and dinner for them in the field, bread, ham and ale, 4s. 6d. The washed sheep stand in the sun and the dirty beck runs down to the Wear, which the master says can bear it. The shepherd counted the flock out and counted it in, and was a lamb short, and found it the next morning in the kitchen garden.
+
+  Week ending the 22nd of May. Scots drovers with black cattle for the southern fairs lay a night in the low field, and were fed in the kitchen: bread, broth and beer, 3s. 4d. They paid in news. The Border is quiet, they say, now there is hardly a Border to be quiet.
+
+  Week ending the 29th of May, Whitsun week. The tenants’ sons and the household’s men played a game of football on the green by the mill, the household losing. Ale for the players, 6s. 8d. The master said he would have paid twice that to see the cook run, and the cook has asked that he be told so to his face.
+
+  Week ending the 19th of June. Salmon from the Tyne, four, 6s. 8d. The mistress rode to Newcastle to her sister with two men and the grey mare; charges on the road, 9s. 4d. Brought home: a sugar-loaf, pepper, cloves, and lute-strings, which the master did not ask for and has used.
+
+  Week ending the 26th of June. Midsummer, the quarter day, and the shearing: four men four days on the shearing-floor, fed on beef, bread and beer, with a barrel of ale at the end. The clip sold at Durham to a Darlington man, wool at 14s. the tod, the master very pleased and the Darlington man not displeased. The shearing-floor swept, and the dust of it, which is wool and fat and flies, is still in the hall passage.
+
+  ---
+
+  Week ending the 24th of July. Haymaking in the low meadows. Bread, cheese and beer to the field each noon, beef on the last day. Rain on Wednesday, the hay put into cocks again, and the beer drunk regardless, the rain being held to owe it them.
+
+  Week ending the 21st of August. The reapers into the low field with the oats, twelve of them, fed there at noon with bread, cheese, a cold joint and ale, and at night in the kitchen, where they sat in a row and ate as if they had won something. The oats short in the straw, the summer being dry. A reaper cut his hand, and was bound up by the housekeeper with a rag and a lecture.
+
+  Week ending the 28th of August. The master gone to York to the assizes on the cousins’ lawsuit, which is now his. The household eats plainer while he is away. I enter this without remark. The cook calls it thrift, and the maids call it the assizes.
+
+  Week ending the 11th of September. The master home from York on the Tuesday, tired, the cousins’ lawsuit put off to the next assizes, which he calls a victory and the cousins call a letter. The harvest got in on the Thursday, the last sheaf brought home on the wain, and the household and the reapers at supper in the barn: beef, a goose pie, and a barrel of the old ale. The household has returned to its usual diet, and the maids to their usual remarks.
+
+  Week ending the 2nd of October. Michaelmas. Geese from the stubbles, six killed. The tenants at dinner in the hall on rent day, as the custom is: two geese, a side of beef, a hogshead of beer drunk to the lees. Their rents are not this book’s. Their dinner is.
+
+  ---
+
+  Week ending the 16th of October. The great brewing of the year: malt, twelve bushels; hops from Newcastle. The October beer laid down in the buttery against Christmas. Bought of a York draper for the men’s liveries, blue broadcloth, thirty yards, at 6s. the yard. The men have been measured, and have opinions.
+
+  Week ending the 13th of November. Martinmas. Four beeves of our own feeding killed and salted down for the year’s beef; salt, two bushels; the butcher from Wolsingham two days, and his dinners. The hides sold at Durham, the tallow kept for candles. The household lives on fresh meat this week, and is cheerful.
+
+  Week ending Saturday the 4th of December. Bought at Durham market: a quarter of beef, 13s.; two salmon, 3s. 4d.; figs and raisins against Christmas, 6s. Strangers at the table this week: the curate twice; a pedlar of points and laces once, who ate for three and sold us nothing.
+
+  Week ending Saturday the 11th of December. A cart of oak billets from the park for the hall fire, and the yule log chosen, an oak root as big as a calf, left in the barn until the feast, where the boys have been told not to sit on it and sit on it. The Christmas ale brewed in the great vat, malt, eight bushels. The cook has asked for more raisins than there are.
+
+  ---
+
+  Week ending Saturday the 25th of December, being Christmas Day, so that I cast up on the feast. Strangers at the table: the parish, nearly. Beef, geese, a brawn, pies of the figs and raisins. The October beer broached, and found good. Candles bought, ten pounds, lit from the yule log.
+
+  Cast up for the year, the whole spending of the household: £386 14s. 2d. More than last year, by a hard February and two cousins. The master said it would do. Snow on the fell top on the year’s last day. The cook has salted more beef than I ordered, and I have let it stand.

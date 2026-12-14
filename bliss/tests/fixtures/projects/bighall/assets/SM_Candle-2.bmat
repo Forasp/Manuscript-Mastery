@@ -1,0 +1,29 @@
+{
+  "bmat": 1,
+  "base_color": [
+    1.0,
+    0.8,
+    0.5
+  ],
+  "base_map": "",
+  "normal_map": "",
+  "normal_scale": 1.0,
+  "orm_map": "",
+  "roughness": 1.0,
+  "metallic": 0.0,
+  "occlusion_strength": 1.0,
+  "emissive": [
+    1.0,
+    0.72,
+    0.38
+  ],
+  "emissive_strength": 9.0,
+  "emissive_map": "",
+  "uv_scale": [
+    1,
+    1
+  ],
+  "wrap": "repeat",
+  "source": "SM_Candle.glb : Flame",
+  "cast_shadows": false
+}

@@ -1,0 +1,71 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_CatalogueHallCardCatalogueIslandOfTiny_0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.7145,
+        0.216852,
+        0.552333
+      ],
+      "pos": [
+        0.002549,
+        0.217203,
+        0.001975
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_CatalogueHallCardCatalogueIslandOfTiny_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.713428,
+        0.215635,
+        0.547252
+      ],
+      "pos": [
+        0.000781,
+        0.652123,
+        -0.000478
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_CatalogueHallCardCatalogueIslandOfTiny_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.71158,
+        0.216824,
+        0.548135
+      ],
+      "pos": [
+        0.000594,
+        1.084636,
+        -0.000135
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

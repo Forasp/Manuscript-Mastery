@@ -1,0 +1,70 @@
+schema: 2
+id: notes-on-the-house-of-the-lady
+kind: book
+status: draft
+title: "Notes on the House of the Lady at Tartessos, for My Partners at Massalia"
+spine: "THE LADY"
+author: "Damon son of Nikon, a trader of Massalia"
+date: { year: -305, display: "Massalia, c. 305 BCE", approx: true }
+
+stratum: 2
+divergence: { year: -530, point: "Tartessos is not swallowed by the western trade wars, and endures as a Bronze Age kingdom into the classical age." }
+class: 2
+division: 90
+mark: DAM
+form: s
+
+language: greek
+rewrite_of: a-guide-to-the-house-of-the-lady
+physical:
+  dimensions_cm: [20, 4, 4]
+  mass_kg: 0.08
+  binding: "none: seventeen short rolls of pale straw-coloured papyrus written in a fast commercial Greek, with sums in tin and wine jotted in the margins, each rolled tight and held with a narrow red strap and a small bronze pin; a white parchment sillybos hanging from the first roll reads THE LADY with an edition star, and each roll’s numeral (1 to 17) is written on its own sillybos"
+  cover: "A short, tight roll of pale papyrus, held round the middle by a narrow band of red leather fastened with a small bronze pin. Unrolled a little, it shows a quick, sloping Greek running edge to edge, with small sums scribbled in the margin and one of them crossed out and done again. A little white parchment tag hangs from the end: THE LADY, and beside it a small star."
+  condition: sound
+  colour: "cream"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: tablet-vault
+tells: [imprint-wrong]
+
+text: |
+  Damon son of Nikon to his partners Simos and Onasos, greeting. You asked me to see the House of the Lady on the hill above the marsh, since everyone who comes back from Tartessos has seen it, and you are tired of hearing about it from other people. Here are my notes. I had the guide the servants write for us, in my purse. I recommend it.
+
+  The guide says: come up in the morning, from the river side. I came up in the evening, from the vines, because a man of Gadir at the landing told me the light is better. The light is better. The gate is shut. I give you the light, for what it is worth: gold on the marsh, and the river like a strip of beaten tin.
+
+  The guide says: leave your mules at the wall below; the hill does not want mules. I left my mule at the wall below. Set this down as the one thing I did correctly, and note that the mule seemed to know the custom better than I did, and stopped there of its own accord.
+
+  I should say how I came to the hill, since Simos will ask about the boat. The lower end of the path was under water, as the guide says it is when the river is high, and a man with a flat boat took me over, and told me before I could speak that he had drowned nobody, which I had not asked. He wanted six coppers, because of my bundle. I paid without remark, as the guide advises, and the bundle was a loaf of our own and a spare cloak.
+
+  At the foot of the path there is a white stone, and I found it with the shadow of the wall long past it, an hour and more, so that I knew I was late. I knocked, which the guide forbids, and the gate opened at once, which the guide does not mention. I begin to think the courtesy of the house is owed to men who do as the guide says, and that the rest of us are given a loaf and shown the way home.
+
+  ---
+
+  The guide says: do not bring silver. I brought silver, a small purse, because a Massaliot ought not to come to a great house empty-handed, and I thought a little coin would show respect. The servant at the gate looked at the purse, and then at me, in a way I have seen our own temple servants look at a man who brings a goat to the wrong altar.
+
+  He said, in good Greek, that the house was about its own business at this hour, and that the Lady has the mountain’s silver already. He was kind about it. He went inside and came back with a loaf, still warm, and gave it to me for the road, and showed me the path down by the vines, and lit a little lamp for me with oil from his own jar, and stood at the gate until I was round the bend.
+
+  So I did not see the altar shaped like an ox-hide stretched to dry, which nobody can explain, and which I can now explain even less. From the gate I saw a wall of red plaster, a basin for the washing of hands, a boy with a broom, and smoke going straight up. I heard singing from inside, low, a few voices together, and I was sorry to have come at the wrong hour.
+
+  That night I lay at the foot of the hill, in the widow’s house by the wall where the mule was kept. The bed is one copper and the supper two, and three if you complain of the bed, which I did, to test the guide. I paid three. The beds are marsh rushes, and so are the fleas, and the guide is right to the copper and right to the flea.
+
+  The next morning was the ninth day, and the farms of the marsh were on the open ground below the wall with eels, rush mats, dried fish and honey. I bought honey, and paid, I thought, half the harbour’s price. The woman with the grey donkey, whose measures are honest, told me kindly that I had paid the Massaliot’s price, since I had said I was a Massaliot. When I said I came from upriver she sold me a better jar for less. I am now a countryman of someone, and have no idea whom.
+
+  ---
+
+  That evening I drank with the men of Gadir at the landing, and they told me about the gold: the collar, the plaques for the breast, the rings for the arms, “as heavy together as a child”, which they all say, word for word, as if they had it from one man. None of them has seen it. It is shown at the king’s word, and the king gives that word, they say, about once in a trader’s life.
+
+  My conclusion, partners, is that the gold is a story, of the kind men of Gadir tell to men of Massalia to make them stay another night and buy another jar. I may be wrong. The men of Gadir also told me they wash their feet at the basin. The servant at the gate, when I asked him, said that they do, and that they need not, and that everyone watches.
+
+  A word about the servant at the gate, since I owe him one. He gave me the loaf and showed me the path and stood until I was round the bend, and I never learned his name. I asked, and he said the house does not keep names at its gate, only the gate. I asked who had written the guide, and he said a servant of the house, which is true of everyone there. I suspect him of it. If I am right, I owe him a cup of wine, and an apology for the silver.
+
+  On my way down I asked the man of Gadir at the landing about the king, whom the guide calls Arganthonios, as if there had only ever been one. I told him the story we tell at Massalia, that a king of Tartessos once gave our fathers’ fathers silver to wall their city. He laughed, and said that every Massaliot tells it, and that the king has never heard of it. He then asked whether we would care to pay the silver back. I changed the subject to tin.
+
+  I did not wade the marsh. I put this down because a man at the landing told me it could be crossed on foot at that season, and the guide says the men who say so have not waded it, and I wished to see which of them I believed. I believed the guide. I looked at the marsh for some time, and it looked like a meadow, and the gold on it looked like a promise. I am glad that I am a partner, and not a story.
+
+  Onasos, you asked whether you should come yourself next year. Come, and bring a cheese for the widow at the foot of the hill, who has already asked after Simos, though they have never met. Simos should not come at all. He would ask the priests the price of the altar, and the priests would tell him it is not for sale, and he would take that for a first offer. Let him keep the books, which is the one place he cannot be refused.
+
+  As to business: tin, forty ingots for sixty jars of our wine, which is fair, and the silver as before. As to the house: next time I shall go up in the morning, from the river side, with a loaf and no silver, and wash my hands and not my feet. That is to say, I shall do what the guide says. The guide was right about everything. It is in my purse still, where the silver was.

@@ -1,0 +1,51 @@
+schema: 2
+id: the-great-scale
+kind: book
+status: draft
+review: [armenian-reader]
+title: "Of the Great Scale and Its Weights"
+spine: "OF THE GREAT SCALE · MEK"
+author: "Mekhitar of Ani, the Eighth Keeper"
+date: { year: null, display: "written in the Margin, in the Eighth Keeping" }
+
+stratum: 0
+class: 3
+division: 35
+mark: MEK
+form: ""
+
+language: armenian
+physical:
+  dimensions_cm: [19, 13, 0.6]
+  mass_kg: 0.1
+  binding: "six leaves of house paper sewn into a wrapper of stiff cherry-red card, with four tiny brass corner-caps; written in a small, upright, very even hand in brown ink with brass dust in it; the house’s open-hand watermark in the lower margin of every leaf"
+  cover: "A thin booklet in stiff cherry-red card with four little brass corner-caps, bright where fingers have rubbed them. In the centre of the front, a precise ink drawing of an equal-armed balance, its beam exactly level, with tiny numbers along the beam like the marks on a clock face. A pinch of fine brass dust glints in the fold of the spine."
+  condition: sound
+  colour: "cherry red and brass"
+
+length: fragment
+effects:
+  - kind: boon
+    id: grants
+    trigger: read_complete
+    params: { parts: [weight] }
+    note: "Weight: what a thing holds, pressing down on whatever is under it."
+yield: { read: 2, shelve: 1 }
+teaches: [counting-house:scale-weights]
+teaches_at: { "counting-house:scale-weights": 3 }
+puzzles: [counting-house.balance]
+room: counting-house
+tells: [imprint-checks]
+
+text: |
+  The great scale on the counting floor is not a merchant’s scale, though a merchant’s hands made it. I have taken the beam down, cleaned the knife-edge, and hung it again true. I can say how it is built. I cannot say how it works.
+
+  The brass weights are marked in ducats of silver: one, two, four, eight, sixteen and thirty-two, one of each. They do not weigh salt, or grain, or books. They weigh sums.
+
+  So set the debt in one pan, and the pan will tell you when you have it right. The beam comes level and stays, though the other pan is empty. Too little, or too much, and it swings and will not settle.
+
+  At home the market scales below the cathedral were tested each spring by the guild’s assayer. Here there is no guild. I tested it myself, and it is honest.
+marginalia:
+  - hand: mekhitar
+    after_paragraph: 2
+    text: "The weights are kept in the drawer beneath the beam, in their order. A keeper who puts them back out of order will be forgiven, but not by me."

@@ -1,0 +1,68 @@
+schema: 2
+id: a-reply-from-the-stereotype-room
+kind: book
+status: draft
+title: "A Reply from the Stereotype Room of the Engine-House, on the Errors Found by Hand"
+spine: "ERRORS"
+author: "Mr Frederick Iveson, foreman of the stereotype room, the Engine-House, Chancery Lane"
+date: { year: 1870, display: "London, 1870 (the Engine being in its thirty-sixth year of service)" }
+
+stratum: 2
+divergence: { year: 1834, point: "The great calculating engine is finished in 1834, and within a generation disputes are put to it for settlement." }
+class: 6
+division: 65
+mark: IVE
+form: ""
+
+language: english
+rewrite_of: errors-found-by-hand-in-the-engines-tables
+physical:
+  dimensions_cm: [19, 12, 0.5]
+  mass_kg: 0.08
+  binding: "a thin pamphlet in slate-grey paper wrappers, stitched, the title in black within a printer’s rule, the Engine-House’s small brass-coloured seal on the front; ERRORS in black on the spine with an edition star, and the part numeral in arabic on a small plate at the head of the spine"
+  cover: "A thin pamphlet in slate-grey wrappers, a little foxed, the title set in black inside a plain double rule. Under it, a small round seal printed in a dull brass colour: a punched card crossed by a stereotype plate. The wrapper is faintly grey at the fingerprints with type-metal dust, and a small black star is printed at the foot of the spine."
+  condition: sound
+  colour: "slate grey"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: automaton-workshop
+tells: [imprint-wrong]
+
+text: |
+  *A Reply from the Stereotype Room of the Engine-House, Chancery Lane, to Miss Copsey’s “Errors Found by Hand”; by the foreman of that room. London, 1870, the Engine being in its thirty-sixth year of service. Not for sale: given at the door of the Office to whoever asks for it, and to Miss Copsey, with my compliments.* I read her shilling pamphlet in the moulding room, standing, which I have not done with a book since I was apprenticed.
+
+  First, how the plates are made, since she has guessed at it. The Engine strikes its own figures, column by column, into a tray of soft composition. We bake the mould hard and cast from it a plate in type-metal. No figure in a mould is made by any hand in my room, except in mending, of which more below. A boy brushes the moulds and carries them to the oven. He has two thumbs, and both are careful.
+
+  The oven is a brick box behind the moulding room, fired from the yard, and the moulds go into it on iron racks, eight to a rack. A mould wants baking slowly. Hurry it and it cracks, and a cracked mould is the whole beginning of this reply. I tell the boys so every Monday, and every Monday one of them looks at the oven door as though it had spoken out of turn.
+
+  A thumb on a soft mould can blur a figure. It cannot turn two figures about. Page 214, the logarithm of 41627, for 4.6193715 read 4.6193751, and page 294, the logarithm of 57203, for 4.7547188 read 4.7574188: those are two figures turned about, and no thumb did them. I went through those moulds by night, and found both mended.
+
+  Casting follows the baking. The type-metal is melted in an iron pot over the furnace and ladled into the mould in a single pour, and the plate is knocked out when it has set. We shave the back of each plate to an even thickness on the planing-bench, since a plate that rides high in the press prints dark at one corner. Every plate is marked on its edge with the page and the edition, and a boy writes both into the room’s book before it leaves.
+
+  ---
+
+  A mould that cracks in the oven is mended by hand, the broken figures struck in again with steel punches, and in a hurry a man may strike them in the wrong order. Page 214 was mended by a man of my room who has since gone to Birmingham. Page 294 was mended by me. I knew my own punch. It was not a boy’s thumb. It was a foreman’s, and I am sorry for the surveyor’s field.
+
+  Page 121, the logarithm of 23519: for 4.3714139 read 4.3714189. The left side of the 8 in that plate is worn, as she says, by the press; it prints as a 3 there and further down the same page. She says a reader will mend it for herself. Readers should not have to. The plate is recast, and the old one has gone back to the melting-pot.
+
+  A plate wears. Ours go to the Office’s own printing-house, three streets off, and come back to me when the printers complain of them, and I have had plates returned after a great many impressions with every figure soft at the edge. I keep a shelf of the worn ones in the moulding room, and I look along it when I want to be reminded what a figure is for. The melting-pot has no sentiment, and I am obliged to it.
+
+  Miss Copsey writes that the eighth figure was cut away by a man instead of rounded. It was cut away by an order of the Office, dated, which I have in my drawer. I did not like it then. I set it all the same. I am a foreman, and a foreman sets what he is given.
+
+  I should say that the Office is not a bad master. It pays on the Saturday, it keeps the stove lit through January, and when my wife was ill it sent a surgeon to the house and never mentioned it after. It is only that the Office is a body, and a body writes an order in the morning and forgets by dinner that somebody must carry it out. The order lay in my drawer a fortnight before I could bring myself to hand it to the men.
+
+  ---
+
+  The order came in the week those plates were struck, with the column that rounds the eighth figure out of the Engine for cleaning. The Office would neither hold the edition nor pay to round by hand, and ordered the plates cast at seven figures as struck. So pages 351 to 358 came out a figure low, as at page 354, the logarithm of 68841: for 4.8378471 read 4.8378472.
+
+  Pages 460 and 510 are mends as well. The men who made them have read her pamphlet, and each has bought a copy of his own. The Engine is never wrong, as she says, and has not been in thirty-six years. A clerk of the Office tells me this reply may not be put to it either. I had not thought of it. The Engine has no opinion of my room. My room has several of the Engine.
+
+  My men’s complaint, since I shall be asked, is not that they were found out. It is that her pamphlet went about the Office before it came to my room, so that I heard my own faults from a messenger in the passage. I would have mended the plates by Tuesday if I had been told on the Monday. Next time I shall ask to be told first, and I expect to be told.
+
+  The boy with the two careful thumbs has been moved to the planing-bench, which he prefers, and a new boy brushes the moulds. The new boy has, by his own account, three thumbs, and on his second morning he dropped a tray of unbaked moulds face down on the floor. I did not scold him. The Engine struck them again that afternoon, and he has not dropped anything since.
+
+  So I asked the Office to do as she asked, and it has. Miss Copsey and four colleagues of the old Computing Office are engaged at a fee to read the plates of the next edition against the Engine’s proofs. They work in the room over the yard, which has windows. It was my office. They brought their slates. On the second morning she found a mend of ours that I had missed, and showed it to me without a word, and I thanked her, and meant it.
+
+  I will end with a request, since Miss Copsey has been civil. If any reader of the next edition finds a figure that does not agree with the Engine’s own proof, let him send word to the moulding room, Chancery Lane, and not to the newspapers. I will walk to the oven myself and find the plate. I have done it twice this month and shall be glad of the practice. Frederick Iveson, foreman of the stereotype room.

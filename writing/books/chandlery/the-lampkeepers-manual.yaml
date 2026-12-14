@@ -1,0 +1,83 @@
+schema: 2
+id: the-lampkeepers-manual
+kind: book
+status: draft
+review: [orcadian-reader]
+title: "Instructions to Lightkeepers"
+spine: "INSTRUCTIONS · 1902"
+author: "The Commissioners of Northern Lighthouses"
+date: { year: 1902, display: "Edinburgh, 1902" }
+
+stratum: 0
+class: 6
+division: 80
+mark: NLB
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [19, 12.5, 1.4]
+  mass_kg: 0.25
+  binding: "a government manual in limp dark-blue cloth over thin card, sewn and glued, with a printed paper label; the leaves soft and greyed at the corners, several stained translucent with paraffin, the margins full of small upright pencil"
+  cover: "Dark blue cloth faded to slate along the top edge where a window’s light fell on it for years. A printed white label, foxed: INSTRUCTIONS TO LIGHTKEEPERS — EDINBURGH — 1902. Beneath it, stamped by hand in purple ink and slightly crooked: STATION COPY · BROUGH OF SELVAR. A pale brown ring from the base of a mug overlaps the stamp. The lower corner is darkened with paraffin, and a short pencil is wedged into the spine."
+  condition: worn
+  colour: "slate blue"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+clues: [C-17]
+room: chandlery
+tells: [imprint-checks]
+
+text: |
+  # Instructions to Lightkeepers
+
+  *Issued by order of the Commissioners of Northern Lighthouses, 84 George Street, Edinburgh. Edition of 1902, superseding all former editions. To be kept at the station.*
+
+  ## The Lamp
+
+  1. The Lamp shall be lighted punctually at sunset and kept burning, clear and bright, until sunrise. The times of lighting and of extinguishing shall be entered in the Journal on each occasion.
+
+  2. A keeper shall be on watch in the lightroom from the lighting of the Lamp until it is extinguished. The keeper on watch shall not leave the lightroom upon any pretence until relieved, nor sleep, nor read so as to neglect the Light.
+
+  3. The wicks shall be trimmed square and level with the scissors provided, so that the flame stands even all round the burner, without points, horns or smoke. The char shall be taken off before lighting, and as often during the night as the flame requires. A wick that will not trim even is to be replaced from store and not persevered with.
+
+  4. The flame shall be kept at the height marked upon the gauge. A flame raised above the mark smokes the chimney, and a smoked chimney is light lost to the sea.
+
+  ---
+
+  ## The Lens and the Lantern
+
+  5. The lens and its brass-work shall be cleaned each morning with soft linen, and the lantern glazing within and without, salt being removed as often as the weather lays it on.
+
+  6. From sunrise until lighting-time the lens shall be covered by its curtains, the sun being able, through the lens, to scorch the burner and to blind the keeper.
+
+  ---
+
+  ## The Journal
+
+  7. The Journal shall be written up in ink at the end of each watch, and not afterwards from memory. It shall record the times of lighting and of extinguishing; the direction and force of the wind; the state of the weather and of the sea; the visibility of the neighbouring lights; vessels passing, so far as they can be made out; and any occurrence whatever bearing upon the efficiency of the Light.
+
+  8. Nothing shall be entered in the Journal which does not concern the Service.
+
+  9. The Journal, these Instructions, and all books supplied to the station are the property of the Commissioners, and shall not be removed from it.
+
+  ---
+
+  ## General
+
+  10. Keepers shall live together in good order. A quarrel at a station is a danger to shipping, and shall be reported to the Superintendent.
+
+  11. A keeper shall so leave the lightroom at the end of each watch that whoever comes after may take up the work without a word spoken.
+marginalia:
+  - hand: flett
+    after_paragraph: 6
+    text: "Square, and a hair below the burner’s lip. I argued with this paragraph for a whole winter. It won."
+  - hand: flett
+    after_paragraph: 13
+    clues: [C-17]
+    text: "Broken nightly, 1926 to 1937. 9 Feb 1931, 0300. Wind NW 7, hail. Trimmed twice; salt off the glass. One ship northbound, lights only, too far off to name. Wished it a fair night. That last not the Service."
+  - hand: flett
+    after_paragraph: 14
+    text: "House-year 9. Through the Drop tonight: Selvar’s own copy, my pencil and all, a month behind the journal. Someone has cleared the cupboard. Removed from the station at last. It was a good light."

@@ -1,0 +1,76 @@
+schema: 2
+id: the-day-book-of-a-quill-dresser
+kind: book
+status: draft
+title: "The Day-Book of a Quill-Dresser in Fleet Street"
+spine: "ASHDOWN · QUILLS"
+author: "Thomas Ashdown, quill-dresser and stationer"
+date: { year: 1836, display: "London, 1834–1838" }
+
+stratum: 0
+class: 4
+division: 40
+mark: ASH
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [25, 10, 2]
+  mass_kg: 0.3
+  binding: "each volume a narrow day-book in limp vellum with a wrap-around flap, the leaves of cheap blue-ruled paper; a goose quill, uncut and still feathered, pushed through two slits in the flap to close it; ASHDOWN · QUILLS in ink on the spine, and the part numeral in roman on a plate at the head"
+  cover: "A long, narrow day-book in limp vellum the colour of old piano keys, soft and cockled, with a flap that wraps round from the back and is held shut by a whole grey goose feather threaded through two slits like a pin through cloth. The feather’s barrel is clear and hard, the barbs a little ragged. Small sums in ink are jotted along the flap’s edge and crossed out."
+  condition: worn
+  colour: "old ivory"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: scriptorium
+tells: [imprint-checks]
+
+text: |
+  *Day-book of Thomas Ashdown, quill-dresser and stationer, Fleet Street, begun at Lady Day 1834.* Received of Pell of Boston, fen quills, ten thousand, seconds and thirds of the wing; of the Riga ship at Wapping, Riga quills, six thousand. Paid both. Swept the shop.
+
+  Dutched four thousand Riga quills in the hot sand; they came out clear as horn. Cut two hundred pens for Mr Garrod’s office in Chancery Lane. He asked whether I had tried the Birmingham pens. I said I had, and that they write like a man scratching at a door. He laughed and ordered a hundred more.
+
+  Dutching, set down for my boy, who will have the shop. Soak the quill overnight. Plunge it in sand heated in the pan till it will just scorch paper, draw it, and scrape it with the back of the knife. The grease and the cloudy skin come away. What is left is hard, clear and springy, and will hold a point a whole day’s writing.
+
+  Cutting, also for my boy. Take the dutched quill and cut the end away at a long slant on the bone slab, in one stroke, so that the barrel has a clean scoop like a spoon. Then the slit, up the middle of it, a barleycorn and a half, with the point of the knife drawn up and not pushed down. Last the shoulders trimmed and the nib squared across the slab, with the thumb behind it. Ten seconds for a master, a quarter of an hour for a boy, and a fortnight for the boy to forgive me.
+
+  Michaelmas. Mr Garrod of Chancery Lane has taken to sending his boy for quills on Saturdays, a hundred at a time, a shilling the hundred, cut. I told him he would save by taking five hundred. He said that would be to confess how many he meant to spoil. He pays at the door, in silver, and counts it twice, which I do not mind in a man who counts my quills as often.
+
+  ---
+
+  Sorting. The best feathers are the second and third of the wing; the first is too stiff and the rest too soft. A left-wing feather curves away from a right-handed writer’s eye and is dearer for it. Swan quills for gentlemen who want a broad hand; crow quills for the map-draughtsmen, who want a hair.
+
+  Prices at the Wapping sale, as the clerk gave them to me. Riga quills, first quality, forty shillings the thousand; Hamburg, thirty-two; fen quills from Pell, twenty-six, the goose being near at hand and the freight small. The Riga are the clearer and last the longer. The fen do very well for a clerk who is not particular and a master who is not looking. I buy of both, and mix them in the cellar, and tell nobody.
+
+  1835. Cut pens for the young ladies of a school in Kensington, very fine, the slit no longer than a barleycorn; they write small and press hard, and come back every month. Cut for the Bank, two thousand, broad. Cut for a poet in Pump Court who wants them soft and pays late. The trade is all in the cutting now.
+
+  My boy cut his first pen alone this Michaelmas, and I took it to the window and held it to the light. The slit ran true; the nib was a shade too broad. I said nothing about the nib, and wrote my name with it, and he watched me do it with the face of a man at his own trial. It will do for a clerk in a counting-house. In a year it will do for Mr Garrod.
+
+  The Birmingham pens are in every window from Temple Bar to Ludgate Hill, on cards, a gross for what I charge for fifty quills. They do not need mending. That is the whole of their argument, and it is a good one. A quill wants the knife every hour, and a clerk with a knife in his hand is a clerk not writing.
+
+  ---
+
+  1836. Orders from the law-writers: January, fourteen thousand pens; June, nine; December, five. Mr Garrod’s the only office in Chancery Lane that takes what it took, and Mr Garrod says he will take it till he is carried out, steel being for railway clerks. I wrote that down and underlined it, because it is worth something.
+
+  Order from a schoolmaster at Clapham, six hundred pens for his boys against the half-year, cut soft, since the boys bite them. I asked whether he had thought of steel. He said he had thought of it, and had seen what a boy can do with a piece of steel in his hand, and would stay with the goose. I have noted the order and the reason, and mean to tell the Birmingham men neither.
+
+  My boy asked why we do not sell the steel pens ourselves and be done. I told him a quill-dresser who sells steel is a baker who sells stones. He said stones keep. I sent him down to the cellar to turn the sand, and heard him through the boards, laughing at it and at me, which was fair.
+
+  1837. Pell writes from the fens that the geese are as many as ever and the buyers fewer, and sends six thousand at the old price because, he says, nobody else will have them. Dutched them in March, a fine batch. There are now more quills in this cellar than there are hands in London that want them.
+
+  July. The new registers of births and deaths were opened this month at an office in every district, and the clerks have come for pens, for all the books are to be written by hand and kept for good. Cut four hundred for the Holborn office, fair and firm, to last a day and a half each. A registrar wants a pen that will not blot a name. I told him there is no such pen, and sold him the nearest.
+
+  ---
+
+  1838. Took Mr Garrod his quills myself, it being wet, and offered him half a gross of the Birmingham pens on trial, no charge, to see what he would say. He said a steel pen goes through parchment like a man through a hedge. I was gladder of it than I had any right to be, and gave him his quills.
+
+  Lady Day. My boy has gone as a clerk to the railway office at Euston Square, where they write with steel, at a pound a week. He came in on Sunday and cut me a pen, very neatly, to show me he had not forgotten how, and I have written this entry with it.
+
+  Michaelmas quarter-day. Mr Garrod’s account for the half-year made up and paid: eleven pounds four shillings, which he counted out in silver on my counter and then, as always, counted again. I gave him a hundred over, which he said was not necessary and took. I have not met a man who better understood the value of a pen and the price of one.
+
+  Taking stock, the week after. In the cellar, thirty-one thousand quills dutched and eleven thousand not; a hundred and twenty spoilt by damp; the sand in the pan wanting to be renewed. Sold this half-year, thirty-eight thousand, of which the law-writers took the larger part. At this rate the cellar holds rather more than half a year of trade. I wrote the figure on the cellar wall in chalk and rubbed it out before dinner, there being no need to discourage the sand.
+
+  December, the last week. Put a card of Birmingham pens in the window, a gross on a blue card, under the quills, where the quills can see them. Sold nine by Saturday. Mr Garrod’s quills are due on Thursday week. He will see the card going down to the Temple. We will count the quills.

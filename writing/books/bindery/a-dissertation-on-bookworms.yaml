@@ -1,0 +1,53 @@
+schema: 2
+id: a-dissertation-on-bookworms
+kind: book
+status: draft
+title: "A Dissertation on Bookworms and Their Remedies"
+title_original: "Dissertatio physica de tineis librorum earumque remediis"
+spine: "DE TINEIS"
+author: "Pieter Verhoeckx"
+date: { year: 1738, display: "Leiden, 1738" }
+
+stratum: 0
+class: 6
+division: 74
+mark: VER
+form: ""
+
+language: latin
+physical:
+  dimensions_cm: [21, 16, 0.3]
+  mass_kg: 0.04
+  binding: "a slim printed disputation of ten gatherings, stitched through the fold into plain blue-grey paper wrappers, uncut; a neat round tunnel of wormholes runs from the front wrapper straight through to the colophon"
+  cover: "A plain, faded blue-grey paper wrapper, soft at the edges, with no lettering on the front but a short inked shelf-number in an old hand. Near the lower inner corner, a single neat round hole the size of a pinhead, and when the wrapper is lifted, the same hole in every leaf beneath it, in a perfectly straight line."
+  condition: worn
+  colour: "blue-grey"
+
+length: excerpt
+effects: []
+yield: { read: 2, shelve: 1 }
+room: bindery
+tells: [imprint-checks]
+
+text: |
+  *A physical dissertation on the worms of books, to be defended by Pieter Verhoeckx of Delft at Leiden, the 14th of May 1738.*
+
+  Thesis I. By books I mean printed books, manuscripts, and the bound almanacs of the common people, which the worm prefers, being soft and little read. Thesis II. By worm I mean what the vulgar mean, with the reservation of Thesis IV. Thesis III. I have not had leisure to consider the worm in Scripture, which is another matter, and the praeses’s.
+
+  Thesis IV. The worm is no worm, but the child of a small brown beetle. Thesis V. Wormwood between the leaves, it eats with the leaves. Alum in the paste, it eats round. Pepper it eats, and is livelier for. Cedar it respects.
+
+  Thesis VI. Of remedies, the oven. A book kept an hour in a baker’s oven after the bread is drawn loses its worms and a little of its binding, which the owner may judge a fair exchange. Smoke of sulphur kills them also, and the reader, and is not recommended where one sits to study. The Delft druggists sell a powder of quicksilver which I did not try, having heard what it did to the druggist.
+
+  Thesis VII. The worm prefers the paste to the paper, and the paper to the ink, and will go round a word in iron-gall to reach the margin. Thesis VIII. It does not distinguish between Cicero and an almanac. ~~Thesis IX. Nor, I confess, do some of my examiners.~~ *(Struck out by the praeses.)*
+
+  Thesis X. The beetle lays in the crack of a board or the join of a gathering, never on a clean surface, and the eggs are no larger than the dust of a pounce-box. Thesis XI. Hence a book shut tight and opened daily is safer than one left open on a desk. Thesis XII. A book shut tight and never opened is safest of all, from the worm, and from nothing else.
+
+  Thesis XIII. In the library of this University, I am told, more is lost to damp than to worms, and more to borrowers than to damp. I have this from the under-librarian, who asked not to be named, and who was at the moment carrying three folios out under his cloak. I do not suggest that he stole them. I note only that he did not look at me.
+
+  Thesis XIV. In one quarto of Latin poems I counted a hundred and sixty-three holes in the first gathering, and eleven in the last. The worm, it appears, begins with enthusiasm and ends with judgement. The poems are no better at the end, but I should not like to say what the worm thought.
+
+  Objections. It will be said that worm and beetle are one creature, and that I make a distinction without a difference. I answer that the same is said of the caterpillar and the butterfly, by those who have never been eaten by either. It will be said, secondly, that a student of Delft has no business with beetles at Leiden. I reply that the beetle, too, came to Leiden from somewhere.
+
+  The respondent gives thanks to his praeses, who read the whole of this in one evening and did not once look up, which the respondent takes either for the highest praise or for the first sign of the worm. He thanks his landlady in the Pieterskerkhof, who kept a cedar chest in her passage for him, and asked nothing. He thanks the worms, who are not here to be thanked, having been dealt with.
+
+  Corollary. Having kept forty worms a winter among old disputations, I hold they read more closely than we do. They finished mine by March.

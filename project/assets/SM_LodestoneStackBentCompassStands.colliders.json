@@ -1,0 +1,71 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_LodestoneStackBentCompassStands_0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.22749,
+        0.215381,
+        0.326648
+      ],
+      "pos": [
+        -0.010512,
+        0.216217,
+        -0.047739
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_LodestoneStackBentCompassStands_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.319917,
+        0.214285,
+        0.373502
+      ],
+      "pos": [
+        -0.031604,
+        0.648075,
+        -0.003499
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_LodestoneStackBentCompassStands_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.373376,
+        0.21531,
+        0.282367
+      ],
+      "pos": [
+        0.000463,
+        1.07781,
+        0.095775
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

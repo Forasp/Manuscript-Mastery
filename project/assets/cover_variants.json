@@ -1,0 +1,3250 @@
+{
+ "_doc": "Book id -> blank mesh, cover material (its home room's arrays), room, hero, variant (identified) and unid_variant (band rubbed off, until the stratum is identified). A room's materials must be resident while any of its books is loaded. rooms: GPU MiB of each room's cover arrays. Written by art/tools/cover_arrays.py.",
+ "books": {
+  "a-censors-primer": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_ash-stack",
+   "room": "ash-stack",
+   "hero": false,
+   "variant": 0,
+   "unid_variant": 1,
+   "glows": true
+  },
+  "a-reader-for-children-of-the-pyre": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_ash-stack",
+   "room": "ash-stack",
+   "hero": false,
+   "variant": 2,
+   "unid_variant": 3,
+   "glows": true
+  },
+  "letters-from-a-hidden-reader": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_ash-stack",
+   "room": "ash-stack",
+   "hero": false,
+   "variant": 4,
+   "unid_variant": 5,
+   "glows": true
+  },
+  "the-catalogue-of-the-unburned": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_ash-stack",
+   "room": "ash-stack",
+   "hero": false,
+   "variant": 6,
+   "unid_variant": 7,
+   "glows": true
+  },
+  "the-kings-ledger-of-burnings": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_ash-stack",
+   "room": "ash-stack",
+   "hero": false,
+   "variant": 8,
+   "unid_variant": 9,
+   "glows": true
+  },
+  "the-last-pyre": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_ash-stack",
+   "room": "ash-stack",
+   "hero": false,
+   "variant": 10,
+   "unid_variant": 11,
+   "glows": true
+  },
+  "the-salt-edict": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_ash-stack",
+   "room": "ash-stack",
+   "hero": false,
+   "variant": 12,
+   "unid_variant": 13,
+   "glows": true
+  },
+  "a-clockmakers-daybook": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_automaton-workshop",
+   "room": "automaton-workshop",
+   "hero": false,
+   "variant": 0,
+   "unid_variant": 1,
+   "glows": false
+  },
+  "a-millwrights-book": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_automaton-workshop",
+   "room": "automaton-workshop",
+   "hero": false,
+   "variant": 2,
+   "unid_variant": 3,
+   "glows": false
+  },
+  "automata-of-the-standing-city": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_automaton-workshop",
+   "room": "automaton-workshop",
+   "hero": false,
+   "variant": 4,
+   "unid_variant": 5,
+   "glows": false
+  },
+  "companion-machines": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_automaton-workshop",
+   "room": "automaton-workshop",
+   "hero": false,
+   "variant": 6,
+   "unid_variant": 7,
+   "glows": true
+  },
+  "engines-of-the-museion": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_automaton-workshop",
+   "room": "automaton-workshop",
+   "hero": false,
+   "variant": 8,
+   "unid_variant": 9,
+   "glows": false
+  },
+  "notebook-of-a-lost-architect": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_automaton-workshop",
+   "room": "automaton-workshop",
+   "hero": false,
+   "variant": 10,
+   "unid_variant": 11,
+   "glows": false
+  },
+  "notes-on-holding": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_automaton-workshop",
+   "room": "automaton-workshop",
+   "hero": false,
+   "variant": 12,
+   "unid_variant": 13,
+   "glows": false
+  },
+  "of-clocks": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_automaton-workshop",
+   "room": "automaton-workshop",
+   "hero": false,
+   "variant": 14,
+   "unid_variant": 15,
+   "glows": false
+  },
+  "the-brass-choir": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_automaton-workshop",
+   "room": "automaton-workshop",
+   "hero": false,
+   "variant": 16,
+   "unid_variant": 17,
+   "glows": false
+  },
+  "the-building-that-was-sung": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_automaton-workshop",
+   "room": "automaton-workshop",
+   "hero": false,
+   "variant": 18,
+   "unid_variant": 19,
+   "glows": false
+  },
+  "the-pointer-and-the-page": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_automaton-workshop",
+   "room": "automaton-workshop",
+   "hero": false,
+   "variant": 20,
+   "unid_variant": 21,
+   "glows": true
+  },
+  "against-the-engine": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_bindery",
+   "room": "bindery",
+   "hero": false,
+   "variant": 0,
+   "unid_variant": 1,
+   "glows": false
+  },
+  "inks-of-the-unwritten-world": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_bindery",
+   "room": "bindery",
+   "hero": false,
+   "variant": 2,
+   "unid_variant": 3,
+   "glows": false
+  },
+  "of-books-that-bind": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_bindery_hero",
+   "room": "bindery",
+   "hero": true,
+   "variant": 0,
+   "unid_variant": 1,
+   "glows": false
+  },
+  "on-the-repair-of-burned-books": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_bindery",
+   "room": "bindery",
+   "hero": false,
+   "variant": 4,
+   "unid_variant": 5,
+   "glows": false
+  },
+  "self-repairing-bindings-service-manual": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_bindery",
+   "room": "bindery",
+   "hero": false,
+   "variant": 6,
+   "unid_variant": 7,
+   "glows": true
+  },
+  "the-papermakers-questions": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_bindery",
+   "room": "bindery",
+   "hero": false,
+   "variant": 8,
+   "unid_variant": 9,
+   "glows": false
+  },
+  "wens-five-threads-1": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_bindery",
+   "room": "bindery",
+   "hero": false,
+   "variant": 10,
+   "unid_variant": 11,
+   "glows": false
+  },
+  "wens-five-threads-2": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_bindery",
+   "room": "bindery",
+   "hero": false,
+   "variant": 12,
+   "unid_variant": 13,
+   "glows": false
+  },
+  "wens-five-threads-3": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_bindery",
+   "room": "bindery",
+   "hero": false,
+   "variant": 14,
+   "unid_variant": 15,
+   "glows": false
+  },
+  "wens-five-threads-4": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_bindery",
+   "room": "bindery",
+   "hero": false,
+   "variant": 16,
+   "unid_variant": 17,
+   "glows": false
+  },
+  "wens-five-threads-5": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_bindery",
+   "room": "bindery",
+   "hero": false,
+   "variant": 18,
+   "unid_variant": 19,
+   "glows": false
+  },
+  "a-bibliography-of-unfinished-books": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_catalogue-hall",
+   "room": "catalogue-hall",
+   "hero": false,
+   "variant": 0,
+   "unid_variant": 1,
+   "glows": false
+  },
+  "a-longer-key": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_catalogue-hall",
+   "room": "catalogue-hall",
+   "hero": false,
+   "variant": 2,
+   "unid_variant": 3,
+   "glows": false
+  },
+  "an-index-of-first-lines": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_catalogue-hall",
+   "room": "catalogue-hall",
+   "hero": false,
+   "variant": 4,
+   "unid_variant": 5,
+   "glows": false
+  },
+  "doors-that-open-for-names": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_catalogue-hall",
+   "room": "catalogue-hall",
+   "hero": false,
+   "variant": 6,
+   "unid_variant": 7,
+   "glows": false
+  },
+  "index-to-a-burned-encyclopaedia": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_catalogue-hall",
+   "room": "catalogue-hall",
+   "hero": false,
+   "variant": 8,
+   "unid_variant": 9,
+   "glows": false
+  },
+  "strays-and-returns": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_catalogue-hall",
+   "room": "catalogue-hall",
+   "hero": false,
+   "variant": 10,
+   "unid_variant": 11,
+   "glows": false
+  },
+  "the-cabinet-of-lost-things": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_catalogue-hall",
+   "room": "catalogue-hall",
+   "hero": false,
+   "variant": 12,
+   "unid_variant": 13,
+   "glows": false
+  },
+  "the-complete-catalogue-1": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_catalogue-hall",
+   "room": "catalogue-hall",
+   "hero": false,
+   "variant": 14,
+   "unid_variant": 15,
+   "glows": false
+  },
+  "the-complete-catalogue-2": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_catalogue-hall",
+   "room": "catalogue-hall",
+   "hero": false,
+   "variant": 16,
+   "unid_variant": 17,
+   "glows": false
+  },
+  "the-complete-catalogue-3": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_catalogue-hall",
+   "room": "catalogue-hall",
+   "hero": false,
+   "variant": 18,
+   "unid_variant": 19,
+   "glows": false
+  },
+  "the-complete-catalogue-4": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_catalogue-hall",
+   "room": "catalogue-hall",
+   "hero": false,
+   "variant": 20,
+   "unid_variant": 21,
+   "glows": false
+  },
+  "the-great-lexicon-of-the-city": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_catalogue-hall",
+   "room": "catalogue-hall",
+   "hero": false,
+   "variant": 22,
+   "unid_variant": 23,
+   "glows": false
+  },
+  "the-locksmiths-daybook": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_catalogue-hall",
+   "room": "catalogue-hall",
+   "hero": false,
+   "variant": 24,
+   "unid_variant": 25,
+   "glows": false
+  },
+  "the-self-sorting-index": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_catalogue-hall",
+   "room": "catalogue-hall",
+   "hero": false,
+   "variant": 26,
+   "unid_variant": 27,
+   "glows": true
+  },
+  "theodosias-plan-of-the-cases": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_catalogue-hall",
+   "room": "catalogue-hall",
+   "hero": false,
+   "variant": 28,
+   "unid_variant": 29,
+   "glows": false
+  },
+  "inventory-of-a-drowned-warehouse": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_cellar-archive",
+   "room": "cellar-archive",
+   "hero": false,
+   "variant": 0,
+   "unid_variant": 1,
+   "glows": false
+  },
+  "inventory-of-the-seed-vault": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_cellar-archive",
+   "room": "cellar-archive",
+   "hero": false,
+   "variant": 2,
+   "unid_variant": 3,
+   "glows": true
+  },
+  "manifest-of-the-margaret-of-leith": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_cellar-archive",
+   "room": "cellar-archive",
+   "hero": false,
+   "variant": 4,
+   "unid_variant": 5,
+   "glows": false
+  },
+  "parish-book-of-saint-ebba-in-the-marsh": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_cellar-archive",
+   "room": "cellar-archive",
+   "hero": false,
+   "variant": 6,
+   "unid_variant": 7,
+   "glows": false
+  },
+  "register-of-the-lamplighters-guild": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_cellar-archive",
+   "room": "cellar-archive",
+   "hero": false,
+   "variant": 8,
+   "unid_variant": 9,
+   "glows": false
+  },
+  "the-register-of-what-crossed": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_cellar-archive",
+   "room": "cellar-archive",
+   "hero": false,
+   "variant": 10,
+   "unid_variant": 11,
+   "glows": false
+  },
+  "the-ugarit-tablet-inventory": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_cellar-archive",
+   "room": "cellar-archive",
+   "hero": false,
+   "variant": 12,
+   "unid_variant": 13,
+   "glows": false
+  },
+  "tulls-chest-inventory": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_cellar-archive",
+   "room": "cellar-archive",
+   "hero": false,
+   "variant": 14,
+   "unid_variant": 15,
+   "glows": false
+  },
+  "dyes-of-the-loom-towns": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_chandlery",
+   "room": "chandlery",
+   "hero": false,
+   "variant": 0,
+   "unid_variant": 1,
+   "glows": false
+  },
+  "lumen-wick-specification": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_chandlery",
+   "room": "chandlery",
+   "hero": false,
+   "variant": 2,
+   "unid_variant": 3,
+   "glows": true
+  },
+  "of-sparks": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_chandlery",
+   "room": "chandlery",
+   "hero": false,
+   "variant": 4,
+   "unid_variant": 5,
+   "glows": false
+  },
+  "soot-and-dust": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_chandlery",
+   "room": "chandlery",
+   "hero": false,
+   "variant": 6,
+   "unid_variant": 7,
+   "glows": false
+  },
+  "stub-candles-for-the-poor": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_chandlery",
+   "room": "chandlery",
+   "hero": false,
+   "variant": 8,
+   "unid_variant": 9,
+   "glows": false
+  },
+  "the-dipping-book": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_chandlery",
+   "room": "chandlery",
+   "hero": false,
+   "variant": 10,
+   "unid_variant": 11,
+   "glows": false
+  },
+  "the-hearth-and-the-forge": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_chandlery",
+   "room": "chandlery",
+   "hero": false,
+   "variant": 12,
+   "unid_variant": 13,
+   "glows": false
+  },
+  "the-lampkeepers-manual": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_chandlery",
+   "room": "chandlery",
+   "hero": false,
+   "variant": 14,
+   "unid_variant": 15,
+   "glows": false
+  },
+  "the-lamplighters-pole": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_chandlery",
+   "room": "chandlery",
+   "hero": false,
+   "variant": 16,
+   "unid_variant": 17,
+   "glows": false
+  },
+  "wax-of-the-first-bees": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_chandlery",
+   "room": "chandlery",
+   "hero": false,
+   "variant": 18,
+   "unid_variant": 19,
+   "glows": false
+  },
+  "a-comparative-index-of-feasts": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_chapel-of-rites",
+   "room": "chapel-of-rites",
+   "hero": false,
+   "variant": 0,
+   "unid_variant": 1,
+   "glows": false
+  },
+  "dedications-of-the-shelves": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_chapel-of-rites",
+   "room": "chapel-of-rites",
+   "hero": false,
+   "variant": 2,
+   "unid_variant": 3,
+   "glows": false
+  },
+  "delphi-as-it-was": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_chapel-of-rites",
+   "room": "chapel-of-rites",
+   "hero": false,
+   "variant": 4,
+   "unid_variant": 5,
+   "glows": false
+  },
+  "gods-of-the-paper-sea": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_chapel-of-rites",
+   "room": "chapel-of-rites",
+   "hero": false,
+   "variant": 6,
+   "unid_variant": 7,
+   "glows": false
+  },
+  "household-of-the-hearth-gods": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_chapel-of-rites",
+   "room": "chapel-of-rites",
+   "hero": false,
+   "variant": 8,
+   "unid_variant": 9,
+   "glows": false
+  },
+  "on-memorials": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_chapel-of-rites",
+   "room": "chapel-of-rites",
+   "hero": false,
+   "variant": 10,
+   "unid_variant": 11,
+   "glows": false
+  },
+  "rites-for-machines": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_chapel-of-rites",
+   "room": "chapel-of-rites",
+   "hero": false,
+   "variant": 12,
+   "unid_variant": 13,
+   "glows": true
+  },
+  "rites-for-the-not-found": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_chapel-of-rites",
+   "room": "chapel-of-rites",
+   "hero": false,
+   "variant": 14,
+   "unid_variant": 15,
+   "glows": false
+  },
+  "the-candle-roll": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_chapel-of-rites",
+   "room": "chapel-of-rites",
+   "hero": false,
+   "variant": 16,
+   "unid_variant": 17,
+   "glows": false
+  },
+  "the-creation-of-the-ink": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_chapel-of-rites",
+   "room": "chapel-of-rites",
+   "hero": false,
+   "variant": 18,
+   "unid_variant": 19,
+   "glows": false
+  },
+  "the-lares-of-the-house": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_chapel-of-rites",
+   "room": "chapel-of-rites",
+   "hero": false,
+   "variant": 20,
+   "unid_variant": 21,
+   "glows": false
+  },
+  "the-oracle-at-the-crossroads": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_chapel-of-rites",
+   "room": "chapel-of-rites",
+   "hero": false,
+   "variant": 22,
+   "unid_variant": 23,
+   "glows": false
+  },
+  "the-suppressed-rite-of-the-lamp": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_chapel-of-rites",
+   "room": "chapel-of-rites",
+   "hero": false,
+   "variant": 24,
+   "unid_variant": 25,
+   "glows": false
+  },
+  "the-temple-of-the-tide": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_chapel-of-rites",
+   "room": "chapel-of-rites",
+   "hero": false,
+   "variant": 26,
+   "unid_variant": 27,
+   "glows": false
+  },
+  "a-chronicle-of-the-house": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_chronicle-stacks",
+   "room": "chronicle-stacks",
+   "hero": false,
+   "variant": 0,
+   "unid_variant": 1,
+   "glows": true
+  },
+  "a-life-of-ysolde-of-the-bridge": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_chronicle-stacks",
+   "room": "chronicle-stacks",
+   "hero": false,
+   "variant": 2,
+   "unid_variant": 3,
+   "glows": false
+  },
+  "annals-of-a-small-abbey": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_chronicle-stacks",
+   "room": "chronicle-stacks",
+   "hero": false,
+   "variant": 4,
+   "unid_variant": 5,
+   "glows": false
+  },
+  "diary-of-a-stockholm-printer": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_chronicle-stacks",
+   "room": "chronicle-stacks",
+   "hero": false,
+   "variant": 6,
+   "unid_variant": 7,
+   "glows": false
+  },
+  "flett-letters-1": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_chronicle-stacks",
+   "room": "chronicle-stacks",
+   "hero": false,
+   "variant": 8,
+   "unid_variant": 9,
+   "glows": false
+  },
+  "flett-letters-2": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_chronicle-stacks",
+   "room": "chronicle-stacks",
+   "hero": false,
+   "variant": 10,
+   "unid_variant": 11,
+   "glows": false
+  },
+  "flett-letters-3": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_chronicle-stacks",
+   "room": "chronicle-stacks",
+   "hero": false,
+   "variant": 12,
+   "unid_variant": 13,
+   "glows": false
+  },
+  "flett-letters-4": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_chronicle-stacks",
+   "room": "chronicle-stacks",
+   "hero": false,
+   "variant": 14,
+   "unid_variant": 15,
+   "glows": false
+  },
+  "flett-letters-5": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_chronicle-stacks",
+   "room": "chronicle-stacks",
+   "hero": false,
+   "variant": 16,
+   "unid_variant": 17,
+   "glows": false
+  },
+  "flett-letters-6": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_chronicle-stacks",
+   "room": "chronicle-stacks",
+   "hero": false,
+   "variant": 18,
+   "unid_variant": 19,
+   "glows": false
+  },
+  "selvar-light-logbook": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_chronicle-stacks",
+   "room": "chronicle-stacks",
+   "hero": false,
+   "variant": 20,
+   "unid_variant": 21,
+   "glows": false
+  },
+  "the-fall-of-a-city": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_chronicle-stacks",
+   "room": "chronicle-stacks",
+   "hero": false,
+   "variant": 22,
+   "unid_variant": 23,
+   "glows": false
+  },
+  "the-letter-that-came-back": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_chronicle-stacks",
+   "room": "chronicle-stacks",
+   "hero": false,
+   "variant": 26,
+   "unid_variant": 27,
+   "glows": false
+  },
+  "the-lighthouse-lives": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_chronicle-stacks",
+   "room": "chronicle-stacks",
+   "hero": false,
+   "variant": 24,
+   "unid_variant": 25,
+   "glows": true
+  },
+  "a-venetian-cipher-manual": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_cipher-cabinet",
+   "room": "cipher-cabinet",
+   "hero": false,
+   "variant": 0,
+   "unid_variant": 1,
+   "glows": false
+  },
+  "alphabet-of-the-bell-ringers": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_cipher-cabinet",
+   "room": "cipher-cabinet",
+   "hero": false,
+   "variant": 2,
+   "unid_variant": 3,
+   "glows": false
+  },
+  "lexicon-of-the-unspoken": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_cipher-cabinet",
+   "room": "cipher-cabinet",
+   "hero": false,
+   "variant": 4,
+   "unid_variant": 5,
+   "glows": false
+  },
+  "of-empty-places": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_cipher-cabinet",
+   "room": "cipher-cabinet",
+   "hero": false,
+   "variant": 6,
+   "unid_variant": 7,
+   "glows": false
+  },
+  "of-number-words": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_cipher-cabinet",
+   "room": "cipher-cabinet",
+   "hero": false,
+   "variant": 8,
+   "unid_variant": 9,
+   "glows": false
+  },
+  "room-forty-never": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_cipher-cabinet",
+   "room": "cipher-cabinet",
+   "hero": false,
+   "variant": 10,
+   "unid_variant": 11,
+   "glows": false
+  },
+  "signals": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_cipher-cabinet",
+   "room": "cipher-cabinet",
+   "hero": false,
+   "variant": 12,
+   "unid_variant": 13,
+   "glows": false
+  },
+  "the-language-of-hounds": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_cipher-cabinet",
+   "room": "cipher-cabinet",
+   "hero": false,
+   "variant": 14,
+   "unid_variant": 15,
+   "glows": false
+  },
+  "unbreakable-letters": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_cipher-cabinet",
+   "room": "cipher-cabinet",
+   "hero": false,
+   "variant": 16,
+   "unid_variant": 17,
+   "glows": true
+  },
+  "a-census-of-unburned-london": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_counting-house",
+   "room": "counting-house",
+   "hero": false,
+   "variant": 0,
+   "unid_variant": 1,
+   "glows": false
+  },
+  "a-survey-of-lisbon-saved": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_counting-house",
+   "room": "counting-house",
+   "hero": false,
+   "variant": 2,
+   "unid_variant": 3,
+   "glows": false
+  },
+  "contract-for-a-shared-dream": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_counting-house",
+   "room": "counting-house",
+   "hero": false,
+   "variant": 4,
+   "unid_variant": 5,
+   "glows": true
+  },
+  "court-book-of-wexcombe": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_counting-house",
+   "room": "counting-house",
+   "hero": false,
+   "variant": 6,
+   "unid_variant": 7,
+   "glows": false
+  },
+  "laws-of-the-heron-courts": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_counting-house",
+   "room": "counting-house",
+   "hero": false,
+   "variant": 8,
+   "unid_variant": 9,
+   "glows": false
+  },
+  "ledger-of-a-salt-merchant": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_counting-house",
+   "room": "counting-house",
+   "hero": false,
+   "variant": 10,
+   "unid_variant": 11,
+   "glows": false
+  },
+  "on-small-societies": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_counting-house",
+   "room": "counting-house",
+   "hero": false,
+   "variant": 12,
+   "unid_variant": 13,
+   "glows": false
+  },
+  "the-commons-charter": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_counting-house",
+   "room": "counting-house",
+   "hero": false,
+   "variant": 14,
+   "unid_variant": 15,
+   "glows": false
+  },
+  "the-great-scale": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_counting-house",
+   "room": "counting-house",
+   "hero": false,
+   "variant": 16,
+   "unid_variant": 17,
+   "glows": false
+  },
+  "the-market-of-moons": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_counting-house",
+   "room": "counting-house",
+   "hero": false,
+   "variant": 18,
+   "unid_variant": 19,
+   "glows": false
+  },
+  "the-old-ledger-of-the-house": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_counting-house",
+   "room": "counting-house",
+   "hero": false,
+   "variant": 20,
+   "unid_variant": 21,
+   "glows": false
+  },
+  "the-widow-prentices-accounts": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_counting-house",
+   "room": "counting-house",
+   "hero": false,
+   "variant": 22,
+   "unid_variant": 23,
+   "glows": false
+  },
+  "time-as-tender": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_counting-house",
+   "room": "counting-house",
+   "hero": false,
+   "variant": 24,
+   "unid_variant": 25,
+   "glows": true
+  },
+  "a-seers-daybook": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_dream-gallery",
+   "room": "dream-gallery",
+   "hero": false,
+   "variant": 0,
+   "unid_variant": 1,
+   "glows": false
+  },
+  "dreams-logged": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_dream-gallery",
+   "room": "dream-gallery",
+   "hero": false,
+   "variant": 2,
+   "unid_variant": 3,
+   "glows": false
+  },
+  "dreams-of-flying-collected": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_dream-gallery",
+   "room": "dream-gallery",
+   "hero": false,
+   "variant": 4,
+   "unid_variant": 5,
+   "glows": false
+  },
+  "of-the-grey-humour": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_dream-gallery",
+   "room": "dream-gallery",
+   "hero": false,
+   "variant": 6,
+   "unid_variant": 7,
+   "glows": false
+  },
+  "on-the-last-reader": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_dream-gallery",
+   "room": "dream-gallery",
+   "hero": false,
+   "variant": 8,
+   "unid_variant": 9,
+   "glows": false
+  },
+  "shared-sleep-protocols": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_dream-gallery",
+   "room": "dream-gallery",
+   "hero": false,
+   "variant": 10,
+   "unid_variant": 11,
+   "glows": true
+  },
+  "the-book-of-the-still-hour": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_dream-gallery",
+   "room": "dream-gallery",
+   "hero": false,
+   "variant": 12,
+   "unid_variant": 13,
+   "glows": false
+  },
+  "the-hour-of-the-wolf": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_dream-gallery",
+   "room": "dream-gallery",
+   "hero": false,
+   "variant": 14,
+   "unid_variant": 15,
+   "glows": false
+  },
+  "the-locked-dream": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_dream-gallery",
+   "room": "dream-gallery",
+   "hero": false,
+   "variant": 16,
+   "unid_variant": 17,
+   "glows": false
+  },
+  "the-painted-ceiling": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_dream-gallery",
+   "room": "dream-gallery",
+   "hero": false,
+   "variant": 18,
+   "unid_variant": 19,
+   "glows": false
+  },
+  "a-guide-to-stromness": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_flett-shelves",
+   "room": "flett-shelves",
+   "hero": false,
+   "variant": 0,
+   "unid_variant": 1,
+   "glows": false
+  },
+  "a-tour-through-orkney-and-schetland": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_flett-shelves",
+   "room": "flett-shelves",
+   "hero": false,
+   "variant": 12,
+   "unid_variant": 13,
+   "glows": false
+  },
+  "m-fletts-jotter": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_flett-shelves",
+   "room": "flett-shelves",
+   "hero": false,
+   "variant": 2,
+   "unid_variant": 3,
+   "glows": false
+  },
+  "orkney-folklore-sea-myths": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_flett-shelves",
+   "room": "flett-shelves",
+   "hero": false,
+   "variant": 14,
+   "unid_variant": 15,
+   "glows": false
+  },
+  "orkneyinga-saga": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_flett-shelves",
+   "room": "flett-shelves",
+   "hero": false,
+   "variant": 16,
+   "unid_variant": 17,
+   "glows": false
+  },
+  "the-hamnavoe-almanac-1926": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_flett-shelves",
+   "room": "flett-shelves",
+   "hero": false,
+   "variant": 4,
+   "unid_variant": 5,
+   "glows": false
+  },
+  "the-history-of-the-orkney-islands": {
+   "mesh": "SM_Book_Quarto",
+   "material": "SM_Book_Quarto_covers_flett-shelves",
+   "room": "flett-shelves",
+   "hero": false,
+   "variant": 0,
+   "unid_variant": 1,
+   "glows": false
+  },
+  "the-light-keepers-companion": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_flett-shelves",
+   "room": "flett-shelves",
+   "hero": false,
+   "variant": 6,
+   "unid_variant": 7,
+   "glows": false
+  },
+  "the-orkney-herring-report-1912": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_flett-shelves",
+   "room": "flett-shelves",
+   "hero": false,
+   "variant": 8,
+   "unid_variant": 9,
+   "glows": false
+  },
+  "the-relief-journal": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_flett-shelves",
+   "room": "flett-shelves",
+   "hero": false,
+   "variant": 10,
+   "unid_variant": 11,
+   "glows": false
+  },
+  "a-book-of-courtesy": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_hearth-hall",
+   "room": "hearth-hall",
+   "hero": false,
+   "variant": 0,
+   "unid_variant": 1,
+   "glows": false
+  },
+  "a-kitchen-book-of-the-northern-isles": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_hearth-hall",
+   "room": "hearth-hall",
+   "hero": false,
+   "variant": 2,
+   "unid_variant": 3,
+   "glows": false
+  },
+  "cornish-tales-as-told": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_hearth-hall",
+   "room": "hearth-hall",
+   "hero": false,
+   "variant": 4,
+   "unid_variant": 5,
+   "glows": false
+  },
+  "harvest-home-at-ellerby": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_hearth-hall",
+   "room": "hearth-hall",
+   "hero": false,
+   "variant": 6,
+   "unid_variant": 7,
+   "glows": false
+  },
+  "household-of-the-sea-gate": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_hearth-hall",
+   "room": "hearth-hall",
+   "hero": false,
+   "variant": 8,
+   "unid_variant": 9,
+   "glows": false
+  },
+  "of-the-wakeful-collar": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_hearth-hall",
+   "room": "hearth-hall",
+   "hero": false,
+   "variant": 26,
+   "unid_variant": 27,
+   "glows": false
+  },
+  "tales-of-the-stair-people": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_hearth-hall",
+   "room": "hearth-hall",
+   "hero": false,
+   "variant": 10,
+   "unid_variant": 11,
+   "glows": false
+  },
+  "the-courtesies-of-the-fair": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_hearth-hall",
+   "room": "hearth-hall",
+   "hero": false,
+   "variant": 12,
+   "unid_variant": 13,
+   "glows": false
+  },
+  "the-customs-of-the-coopers": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_hearth-hall",
+   "room": "hearth-hall",
+   "hero": false,
+   "variant": 14,
+   "unid_variant": 15,
+   "glows": false
+  },
+  "the-eighth-place": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_hearth-hall",
+   "room": "hearth-hall",
+   "hero": false,
+   "variant": 16,
+   "unid_variant": 17,
+   "glows": false
+  },
+  "the-feast-of-the-long-night": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_hearth-hall",
+   "room": "hearth-hall",
+   "hero": false,
+   "variant": 18,
+   "unid_variant": 19,
+   "glows": false
+  },
+  "the-festival-of-first-light": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_hearth-hall",
+   "room": "hearth-hall",
+   "hero": false,
+   "variant": 20,
+   "unid_variant": 21,
+   "glows": true
+  },
+  "the-guild-feast-of-solingen": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_hearth-hall",
+   "room": "hearth-hall",
+   "hero": false,
+   "variant": 22,
+   "unid_variant": 23,
+   "glows": false
+  },
+  "the-laying-of-fires": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_hearth-hall",
+   "room": "hearth-hall",
+   "hero": false,
+   "variant": 24,
+   "unid_variant": 25,
+   "glows": false
+  },
+  "flett-reckonings": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_keepers-quarters",
+   "room": "keepers-quarters",
+   "hero": false,
+   "variant": 0,
+   "unid_variant": 1,
+   "glows": false
+  },
+  "mekhitars-list": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_keepers-quarters",
+   "room": "keepers-quarters",
+   "hero": false,
+   "variant": 2,
+   "unid_variant": 3,
+   "glows": false
+  },
+  "stromness-from-memory": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_keepers-quarters",
+   "room": "keepers-quarters",
+   "hero": false,
+   "variant": 4,
+   "unid_variant": 5,
+   "glows": false
+  },
+  "the-house-log-last-leaves": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_keepers-quarters",
+   "room": "keepers-quarters",
+   "hero": false,
+   "variant": 6,
+   "unid_variant": 7,
+   "glows": false
+  },
+  "tulls-pocket-book": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_keepers-quarters",
+   "room": "keepers-quarters",
+   "hero": false,
+   "variant": 8,
+   "unid_variant": 9,
+   "glows": false
+  },
+  "weather-kept": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_keepers-quarters",
+   "room": "keepers-quarters",
+   "hero": false,
+   "variant": 10,
+   "unid_variant": 11,
+   "glows": false
+  },
+  "a-clerks-petition": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_lead-stack",
+   "room": "lead-stack",
+   "hero": false,
+   "variant": 2,
+   "unid_variant": 3,
+   "glows": true
+  },
+  "a-survey-of-one-breath": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_lead-stack",
+   "room": "lead-stack",
+   "hero": false,
+   "variant": 4,
+   "unid_variant": 5,
+   "glows": true
+  },
+  "census-of-possible-thoughts": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_lead-stack",
+   "room": "lead-stack",
+   "hero": false,
+   "variant": 6,
+   "unid_variant": 7,
+   "glows": true
+  },
+  "instructions-to-clerks": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_lead-stack",
+   "room": "lead-stack",
+   "hero": false,
+   "variant": 8,
+   "unid_variant": 9,
+   "glows": true
+  },
+  "the-entry-for-the-margin": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_lead-stack",
+   "room": "lead-stack",
+   "hero": false,
+   "variant": 10,
+   "unid_variant": 11,
+   "glows": true
+  },
+  "the-index-of-places": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_lead-stack",
+   "room": "lead-stack",
+   "hero": false,
+   "variant": 12,
+   "unid_variant": 13,
+   "glows": true
+  },
+  "the-last-entry": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_lead-stack",
+   "room": "lead-stack",
+   "hero": false,
+   "variant": 14,
+   "unid_variant": 15,
+   "glows": true
+  },
+  "the-survey-folio": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_lead-stack",
+   "room": "lead-stack",
+   "hero": false,
+   "variant": 0,
+   "unid_variant": 1,
+   "glows": true
+  },
+  "a-spectacle-makers-daybook": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_lens-room",
+   "room": "lens-room",
+   "hero": false,
+   "variant": 0,
+   "unid_variant": 1,
+   "glows": false
+  },
+  "instructions-for-the-dioptric-light": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_lens-room",
+   "room": "lens-room",
+   "hero": false,
+   "variant": 2,
+   "unid_variant": 3,
+   "glows": false
+  },
+  "lens-and-salt": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_lens-room",
+   "room": "lens-room",
+   "hero": false,
+   "variant": 4,
+   "unid_variant": 5,
+   "glows": true
+  },
+  "light-that-remembers-faces": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_lens-room",
+   "room": "lens-room",
+   "hero": false,
+   "variant": 6,
+   "unid_variant": 7,
+   "glows": false
+  },
+  "lumen-engineering-handbook": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_lens-room",
+   "room": "lens-room",
+   "hero": false,
+   "variant": 8,
+   "unid_variant": 9,
+   "glows": false
+  },
+  "the-children-s-lumen-primer": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_lens-room",
+   "room": "lens-room",
+   "hero": false,
+   "variant": 10,
+   "unid_variant": 11,
+   "glows": false
+  },
+  "the-early-telescope": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_lens-room",
+   "room": "lens-room",
+   "hero": false,
+   "variant": 12,
+   "unid_variant": 13,
+   "glows": false
+  },
+  "the-glass-of-the-truthful-king": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_lens-room",
+   "room": "lens-room",
+   "hero": false,
+   "variant": 14,
+   "unid_variant": 15,
+   "glows": false
+  },
+  "the-grinders-prescriptions": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_lens-room",
+   "room": "lens-room",
+   "hero": false,
+   "variant": 16,
+   "unid_variant": 17,
+   "glows": false
+  },
+  "the-lighthouse-minds-optics": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_lens-room",
+   "room": "lens-room",
+   "hero": false,
+   "variant": 18,
+   "unid_variant": 19,
+   "glows": true
+  },
+  "the-projected-word": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_lens-room",
+   "room": "lens-room",
+   "hero": false,
+   "variant": 20,
+   "unid_variant": 21,
+   "glows": false
+  },
+  "a-catalogue-of-the-keepers-portraits": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_little-theatre",
+   "room": "little-theatre",
+   "hero": false,
+   "variant": 0,
+   "unid_variant": 1,
+   "glows": false
+  },
+  "a-masque-for-the-longest-night": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_little-theatre",
+   "room": "little-theatre",
+   "hero": false,
+   "variant": 2,
+   "unid_variant": 3,
+   "glows": false
+  },
+  "of-floats-and-borders": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_little-theatre",
+   "room": "little-theatre",
+   "hero": false,
+   "variant": 4,
+   "unid_variant": 5,
+   "glows": false
+  },
+  "of-painting-cloths": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_little-theatre",
+   "room": "little-theatre",
+   "hero": false,
+   "variant": 6,
+   "unid_variant": 7,
+   "glows": false
+  },
+  "on-painting-by-lamplight": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_little-theatre",
+   "room": "little-theatre",
+   "hero": false,
+   "variant": 8,
+   "unid_variant": 9,
+   "glows": false
+  },
+  "on-the-stage-ghost": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_little-theatre",
+   "room": "little-theatre",
+   "hero": false,
+   "variant": 10,
+   "unid_variant": 11,
+   "glows": false
+  },
+  "programme-of-the-opera-do-tejo": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_little-theatre",
+   "room": "little-theatre",
+   "hero": false,
+   "variant": 12,
+   "unid_variant": 13,
+   "glows": false
+  },
+  "the-absent-sitters": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_little-theatre",
+   "room": "little-theatre",
+   "hero": false,
+   "variant": 14,
+   "unid_variant": 15,
+   "glows": false
+  },
+  "the-dressers-book": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_little-theatre",
+   "room": "little-theatre",
+   "hero": false,
+   "variant": 22,
+   "unid_variant": 23,
+   "glows": false
+  },
+  "the-players-of-the-wandering-stage": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_little-theatre",
+   "room": "little-theatre",
+   "hero": false,
+   "variant": 16,
+   "unid_variant": 17,
+   "glows": false
+  },
+  "the-theatre-of-one": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_little-theatre",
+   "room": "little-theatre",
+   "hero": false,
+   "variant": 18,
+   "unid_variant": 19,
+   "glows": true
+  },
+  "the-vanishing-cabinet": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_little-theatre",
+   "room": "little-theatre",
+   "hero": false,
+   "variant": 20,
+   "unid_variant": 21,
+   "glows": false
+  },
+  "a-promenade-in-twelve-directions": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_lodestone-stack",
+   "room": "lodestone-stack",
+   "hero": false,
+   "variant": 0,
+   "unid_variant": 1,
+   "glows": true
+  },
+  "a-summons-for-tuesday": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_lodestone-stack",
+   "room": "lodestone-stack",
+   "hero": false,
+   "variant": 2,
+   "unid_variant": 3,
+   "glows": true
+  },
+  "letters-to-a-daughter": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_lodestone-stack",
+   "room": "lodestone-stack",
+   "hero": false,
+   "variant": 4,
+   "unid_variant": 5,
+   "glows": true
+  },
+  "the-compositors-notebook": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_lodestone-stack",
+   "room": "lodestone-stack",
+   "hero": false,
+   "variant": 6,
+   "unid_variant": 7,
+   "glows": true
+  },
+  "the-findings-abridged-for-schools": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_lodestone-stack",
+   "room": "lodestone-stack",
+   "hero": false,
+   "variant": 8,
+   "unid_variant": 9,
+   "glows": true
+  },
+  "the-last-directive": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_lodestone-stack",
+   "room": "lodestone-stack",
+   "hero": false,
+   "variant": 10,
+   "unid_variant": 11,
+   "glows": true
+  },
+  "the-orderly-house": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_lodestone-stack",
+   "room": "lodestone-stack",
+   "hero": false,
+   "variant": 12,
+   "unid_variant": 13,
+   "glows": true
+  },
+  "the-sowers-almanack": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_lodestone-stack",
+   "room": "lodestone-stack",
+   "hero": false,
+   "variant": 14,
+   "unid_variant": 15,
+   "glows": true
+  },
+  "a-lantern-for-the-honest": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_long-stair",
+   "room": "long-stair",
+   "hero": false,
+   "variant": 0,
+   "unid_variant": 1,
+   "glows": false
+  },
+  "against-everything": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_long-stair",
+   "room": "long-stair",
+   "hero": false,
+   "variant": 2,
+   "unid_variant": 3,
+   "glows": false
+  },
+  "disputation-first": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_long-stair",
+   "room": "long-stair",
+   "hero": false,
+   "variant": 4,
+   "unid_variant": 5,
+   "glows": false
+  },
+  "disputation-fourth": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_long-stair",
+   "room": "long-stair",
+   "hero": false,
+   "variant": 6,
+   "unid_variant": 7,
+   "glows": false
+  },
+  "disputation-second": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_long-stair",
+   "room": "long-stair",
+   "hero": false,
+   "variant": 8,
+   "unid_variant": 9,
+   "glows": false
+  },
+  "disputation-third": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_long-stair",
+   "room": "long-stair",
+   "hero": false,
+   "variant": 10,
+   "unid_variant": 11,
+   "glows": false
+  },
+  "of-the-good-life-under-glass": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_long-stair",
+   "room": "long-stair",
+   "hero": false,
+   "variant": 12,
+   "unid_variant": 13,
+   "glows": true
+  },
+  "on-rising": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_long-stair",
+   "room": "long-stair",
+   "hero": false,
+   "variant": 14,
+   "unid_variant": 15,
+   "glows": false
+  },
+  "sleepless-logic": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_long-stair",
+   "room": "long-stair",
+   "hero": false,
+   "variant": 16,
+   "unid_variant": 17,
+   "glows": false
+  },
+  "the-ethics-of-keeping": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_long-stair",
+   "room": "long-stair",
+   "hero": false,
+   "variant": 18,
+   "unid_variant": 19,
+   "glows": false
+  },
+  "the-number-of-worlds": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_long-stair",
+   "room": "long-stair",
+   "hero": false,
+   "variant": 20,
+   "unid_variant": 21,
+   "glows": true
+  },
+  "tulls-stair-notes": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_long-stair",
+   "room": "long-stair",
+   "hero": false,
+   "variant": 22,
+   "unid_variant": 23,
+   "glows": false
+  },
+  "a-letter-written-every-january": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_loop-stack",
+   "room": "loop-stack",
+   "hero": false,
+   "variant": 2,
+   "unid_variant": 3,
+   "glows": true
+  },
+  "a-snow-sill-observation-book": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_loop-stack",
+   "room": "loop-stack",
+   "hero": false,
+   "variant": 4,
+   "unid_variant": 5,
+   "glows": true
+  },
+  "almanac-of-the-returning-year": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_loop-stack",
+   "room": "loop-stack",
+   "hero": false,
+   "variant": 0,
+   "unid_variant": 1,
+   "glows": true
+  },
+  "diary-of-adele-rochat-1": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_loop-stack",
+   "room": "loop-stack",
+   "hero": false,
+   "variant": 6,
+   "unid_variant": 7,
+   "glows": true
+  },
+  "diary-of-adele-rochat-2": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_loop-stack",
+   "room": "loop-stack",
+   "hero": false,
+   "variant": 8,
+   "unid_variant": 9,
+   "glows": true
+  },
+  "diary-of-adele-rochat-3": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_loop-stack",
+   "room": "loop-stack",
+   "hero": false,
+   "variant": 10,
+   "unid_variant": 11,
+   "glows": true
+  },
+  "loop-diary-of-a-june-snow": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_loop-stack_hero",
+   "room": "loop-stack",
+   "hero": true,
+   "variant": 0,
+   "unid_variant": 1,
+   "glows": true
+  },
+  "minutes-of-the-almanac-makers": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_loop-stack",
+   "room": "loop-stack",
+   "hero": false,
+   "variant": 12,
+   "unid_variant": 13,
+   "glows": true
+  },
+  "the-return-rite": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_loop-stack",
+   "room": "loop-stack",
+   "hero": false,
+   "variant": 14,
+   "unid_variant": 15,
+   "glows": true
+  },
+  "the-unwritten-december": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_loop-stack",
+   "room": "loop-stack",
+   "hero": false,
+   "variant": 16,
+   "unid_variant": 17,
+   "glows": true
+  },
+  "a-chart-of-the-drowned-coast": {
+   "mesh": "SM_Book_Folio",
+   "material": "SM_Book_Folio_covers_map-gallery",
+   "room": "map-gallery",
+   "hero": false,
+   "variant": 0,
+   "unid_variant": 1,
+   "glows": false
+  },
+  "glowing-sea-chart": {
+   "mesh": "SM_Book_Folio",
+   "material": "SM_Book_Folio_covers_map-gallery",
+   "room": "map-gallery",
+   "hero": false,
+   "variant": 2,
+   "unid_variant": 3,
+   "glows": true
+  },
+  "selvar-coast-1": {
+   "mesh": "SM_Book_Scroll",
+   "material": "SM_Book_Scroll_covers_map-gallery",
+   "room": "map-gallery",
+   "hero": false,
+   "variant": 0,
+   "unid_variant": 1,
+   "glows": false
+  },
+  "selvar-coast-2": {
+   "mesh": "SM_Book_Scroll",
+   "material": "SM_Book_Scroll_covers_map-gallery",
+   "room": "map-gallery",
+   "hero": false,
+   "variant": 2,
+   "unid_variant": 3,
+   "glows": false
+  },
+  "selvar-coast-3": {
+   "mesh": "SM_Book_Scroll",
+   "material": "SM_Book_Scroll_covers_map-gallery",
+   "room": "map-gallery",
+   "hero": false,
+   "variant": 4,
+   "unid_variant": 5,
+   "glows": false
+  },
+  "selvar-coast-4": {
+   "mesh": "SM_Book_Scroll",
+   "material": "SM_Book_Scroll_covers_map-gallery",
+   "room": "map-gallery",
+   "hero": false,
+   "variant": 6,
+   "unid_variant": 7,
+   "glows": false
+  },
+  "selvar-coast-5": {
+   "mesh": "SM_Book_Scroll",
+   "material": "SM_Book_Scroll_covers_map-gallery",
+   "room": "map-gallery",
+   "hero": false,
+   "variant": 8,
+   "unid_variant": 9,
+   "glows": false
+  },
+  "the-heavy-atlas": {
+   "mesh": "SM_Book_Folio",
+   "material": "SM_Book_Folio_covers_map-gallery",
+   "room": "map-gallery",
+   "hero": false,
+   "variant": 4,
+   "unid_variant": 5,
+   "glows": false
+  },
+  "the-open-north": {
+   "mesh": "SM_Book_Folio",
+   "material": "SM_Book_Folio_covers_map-gallery",
+   "room": "map-gallery",
+   "hero": false,
+   "variant": 6,
+   "unid_variant": 7,
+   "glows": false
+  },
+  "voyage-to-the-white-margin": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_map-gallery",
+   "room": "map-gallery",
+   "hero": false,
+   "variant": 0,
+   "unid_variant": 1,
+   "glows": false
+  },
+  "of-empty-loci": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_memory-theatre",
+   "room": "memory-theatre",
+   "hero": false,
+   "variant": 0,
+   "unid_variant": 1,
+   "glows": false
+  },
+  "passions-in-a-divergent-key": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_memory-theatre",
+   "room": "memory-theatre",
+   "hero": false,
+   "variant": 2,
+   "unid_variant": 3,
+   "glows": false
+  },
+  "places-of-the-house": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_memory-theatre",
+   "room": "memory-theatre",
+   "hero": false,
+   "variant": 4,
+   "unid_variant": 5,
+   "glows": false
+  },
+  "recall-hygiene": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_memory-theatre",
+   "room": "memory-theatre",
+   "hero": false,
+   "variant": 6,
+   "unid_variant": 7,
+   "glows": true
+  },
+  "the-art-of-seeking": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_memory-theatre",
+   "room": "memory-theatre",
+   "hero": false,
+   "variant": 8,
+   "unid_variant": 9,
+   "glows": false
+  },
+  "the-memory-of-stones": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_memory-theatre",
+   "room": "memory-theatre",
+   "hero": false,
+   "variant": 10,
+   "unid_variant": 11,
+   "glows": false
+  },
+  "the-mind-at-work": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_memory-theatre",
+   "room": "memory-theatre",
+   "hero": false,
+   "variant": 12,
+   "unid_variant": 13,
+   "glows": false
+  },
+  "the-theatre-of-places": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_memory-theatre",
+   "room": "memory-theatre",
+   "hero": false,
+   "variant": 14,
+   "unid_variant": 15,
+   "glows": false
+  },
+  "a-treatise-of-sympathetic-strings": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_music-room",
+   "room": "music-room",
+   "hero": false,
+   "variant": 0,
+   "unid_variant": 1,
+   "glows": false
+  },
+  "music-for-empty-rooms": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_music-room",
+   "room": "music-room",
+   "hero": false,
+   "variant": 2,
+   "unid_variant": 3,
+   "glows": true
+  },
+  "on-beauty-plainly": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_music-room",
+   "room": "music-room",
+   "hero": false,
+   "variant": 4,
+   "unid_variant": 5,
+   "glows": false
+  },
+  "on-the-casting-of-bells": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_music-room",
+   "room": "music-room",
+   "hero": false,
+   "variant": 6,
+   "unid_variant": 7,
+   "glows": false
+  },
+  "on-the-glass-armonica": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_music-room",
+   "room": "music-room",
+   "hero": false,
+   "variant": 8,
+   "unid_variant": 9,
+   "glows": false
+  },
+  "songbook-of-the-cloud-herders": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_music-room",
+   "room": "music-room",
+   "hero": false,
+   "variant": 10,
+   "unid_variant": 11,
+   "glows": false
+  },
+  "the-gramophone-companion": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_music-room",
+   "room": "music-room",
+   "hero": false,
+   "variant": 12,
+   "unid_variant": 13,
+   "glows": false
+  },
+  "the-lamp-keepers-night-airs": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_music-room",
+   "room": "music-room",
+   "hero": false,
+   "variant": 14,
+   "unid_variant": 15,
+   "glows": false
+  },
+  "the-little-book-of-keys": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_music-room",
+   "room": "music-room",
+   "hero": false,
+   "variant": 16,
+   "unid_variant": 17,
+   "glows": false
+  },
+  "the-ringers-peal-book": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_music-room",
+   "room": "music-room",
+   "hero": false,
+   "variant": 18,
+   "unid_variant": 19,
+   "glows": false
+  },
+  "the-water-organ-of-the-museion": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_music-room",
+   "room": "music-room",
+   "hero": false,
+   "variant": 20,
+   "unid_variant": 21,
+   "glows": false
+  },
+  "atlas-of-the-moving-stars": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_orrery",
+   "room": "orrery",
+   "hero": false,
+   "variant": 0,
+   "unid_variant": 1,
+   "glows": false
+  },
+  "insects-of-one-window": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_orrery",
+   "room": "orrery",
+   "hero": false,
+   "variant": 2,
+   "unid_variant": 3,
+   "glows": false
+  },
+  "lapidary-of-remembering-stones": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_orrery",
+   "room": "orrery",
+   "hero": false,
+   "variant": 4,
+   "unid_variant": 5,
+   "glows": true
+  },
+  "light-that-remembers": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_orrery",
+   "room": "orrery",
+   "hero": false,
+   "variant": 6,
+   "unid_variant": 7,
+   "glows": false
+  },
+  "nautical-almanac-1937": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_orrery",
+   "room": "orrery",
+   "hero": false,
+   "variant": 8,
+   "unid_variant": 9,
+   "glows": false
+  },
+  "on-the-orrery": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_orrery",
+   "room": "orrery",
+   "hero": false,
+   "variant": 10,
+   "unid_variant": 11,
+   "glows": false
+  },
+  "seawall-tide-almanac": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_orrery",
+   "room": "orrery",
+   "hero": false,
+   "variant": 12,
+   "unid_variant": 13,
+   "glows": false
+  },
+  "the-counting-of-small-numbers": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_orrery",
+   "room": "orrery",
+   "hero": false,
+   "variant": 14,
+   "unid_variant": 15,
+   "glows": false
+  },
+  "the-fenland-almanack-1789": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_orrery",
+   "room": "orrery",
+   "hero": false,
+   "variant": 16,
+   "unid_variant": 17,
+   "glows": false
+  },
+  "the-standing-star": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_orrery",
+   "room": "orrery",
+   "hero": false,
+   "variant": 18,
+   "unid_variant": 19,
+   "glows": false
+  },
+  "weather-licensing-handbook": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_orrery",
+   "room": "orrery",
+   "hero": false,
+   "variant": 20,
+   "unid_variant": 21,
+   "glows": true
+  },
+  "a-vindication-of-the-rights-of-woman": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_own-timeline-wing",
+   "room": "own-timeline-wing",
+   "hero": false,
+   "variant": 0,
+   "unid_variant": 1,
+   "glows": false
+  },
+  "aeneid": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_own-timeline-wing",
+   "room": "own-timeline-wing",
+   "hero": false,
+   "variant": 2,
+   "unid_variant": 3,
+   "glows": false
+  },
+  "alices-adventures-in-wonderland": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_own-timeline-wing",
+   "room": "own-timeline-wing",
+   "hero": false,
+   "variant": 4,
+   "unid_variant": 5,
+   "glows": false
+  },
+  "analects": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_own-timeline-wing",
+   "room": "own-timeline-wing",
+   "hero": false,
+   "variant": 6,
+   "unid_variant": 7,
+   "glows": false
+  },
+  "areopagitica": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_own-timeline-wing",
+   "room": "own-timeline-wing",
+   "hero": false,
+   "variant": 8,
+   "unid_variant": 9,
+   "glows": false
+  },
+  "de-rerum-natura": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_own-timeline-wing",
+   "room": "own-timeline-wing",
+   "hero": false,
+   "variant": 10,
+   "unid_variant": 11,
+   "glows": false
+  },
+  "decameron": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_own-timeline-wing",
+   "room": "own-timeline-wing",
+   "hero": false,
+   "variant": 12,
+   "unid_variant": 13,
+   "glows": false
+  },
+  "dom-casmurro": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_own-timeline-wing",
+   "room": "own-timeline-wing",
+   "hero": false,
+   "variant": 14,
+   "unid_variant": 15,
+   "glows": false
+  },
+  "don-quixote": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_own-timeline-wing",
+   "room": "own-timeline-wing",
+   "hero": false,
+   "variant": 16,
+   "unid_variant": 17,
+   "glows": false
+  },
+  "door-duisternis-tot-licht": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_own-timeline-wing",
+   "room": "own-timeline-wing",
+   "hero": false,
+   "variant": 18,
+   "unid_variant": 19,
+   "glows": false
+  },
+  "dream-of-the-red-chamber": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_own-timeline-wing",
+   "room": "own-timeline-wing",
+   "hero": false,
+   "variant": 20,
+   "unid_variant": 21,
+   "glows": false
+  },
+  "elements-book-one": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_own-timeline-wing",
+   "room": "own-timeline-wing",
+   "hero": false,
+   "variant": 22,
+   "unid_variant": 23,
+   "glows": false
+  },
+  "epic-of-gilgamesh": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_own-timeline-wing",
+   "room": "own-timeline-wing",
+   "hero": false,
+   "variant": 24,
+   "unid_variant": 25,
+   "glows": false
+  },
+  "essays-of-montaigne": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_own-timeline-wing",
+   "room": "own-timeline-wing",
+   "hero": false,
+   "variant": 26,
+   "unid_variant": 27,
+   "glows": false
+  },
+  "frankenstein": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_own-timeline-wing",
+   "room": "own-timeline-wing",
+   "hero": false,
+   "variant": 28,
+   "unid_variant": 29,
+   "glows": false
+  },
+  "great-expectations": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_own-timeline-wing",
+   "room": "own-timeline-wing",
+   "hero": false,
+   "variant": 30,
+   "unid_variant": 31,
+   "glows": false
+  },
+  "hans-andersens-fairy-tales": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_own-timeline-wing",
+   "room": "own-timeline-wing",
+   "hero": false,
+   "variant": 32,
+   "unid_variant": 33,
+   "glows": false
+  },
+  "histories": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_own-timeline-wing",
+   "room": "own-timeline-wing",
+   "hero": false,
+   "variant": 34,
+   "unid_variant": 35,
+   "glows": false
+  },
+  "inferno": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_own-timeline-wing",
+   "room": "own-timeline-wing",
+   "hero": false,
+   "variant": 36,
+   "unid_variant": 37,
+   "glows": false
+  },
+  "jane-eyre": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_own-timeline-wing",
+   "room": "own-timeline-wing",
+   "hero": false,
+   "variant": 38,
+   "unid_variant": 39,
+   "glows": false
+  },
+  "journey-to-the-west": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_own-timeline-wing",
+   "room": "own-timeline-wing",
+   "hero": false,
+   "variant": 40,
+   "unid_variant": 41,
+   "glows": false
+  },
+  "kalevala": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_own-timeline-wing",
+   "room": "own-timeline-wing",
+   "hero": false,
+   "variant": 42,
+   "unid_variant": 43,
+   "glows": false
+  },
+  "kinder-und-hausmarchen": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_own-timeline-wing",
+   "room": "own-timeline-wing",
+   "hero": false,
+   "variant": 44,
+   "unid_variant": 45,
+   "glows": false
+  },
+  "leaves-of-grass": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_own-timeline-wing",
+   "room": "own-timeline-wing",
+   "hero": false,
+   "variant": 46,
+   "unid_variant": 47,
+   "glows": false
+  },
+  "meditations": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_own-timeline-wing",
+   "room": "own-timeline-wing",
+   "hero": false,
+   "variant": 48,
+   "unid_variant": 49,
+   "glows": false
+  },
+  "metamorphoses": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_own-timeline-wing",
+   "room": "own-timeline-wing",
+   "hero": false,
+   "variant": 50,
+   "unid_variant": 51,
+   "glows": false
+  },
+  "middlemarch": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_own-timeline-wing",
+   "room": "own-timeline-wing",
+   "hero": false,
+   "variant": 52,
+   "unid_variant": 53,
+   "glows": false
+  },
+  "moby-dick": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_own-timeline-wing",
+   "room": "own-timeline-wing",
+   "hero": false,
+   "variant": 54,
+   "unid_variant": 55,
+   "glows": false
+  },
+  "narrative-of-the-life-of-frederick-douglass": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_own-timeline-wing",
+   "room": "own-timeline-wing",
+   "hero": false,
+   "variant": 56,
+   "unid_variant": 57,
+   "glows": false
+  },
+  "notes-on-the-analytical-engine": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_own-timeline-wing",
+   "room": "own-timeline-wing",
+   "hero": false,
+   "variant": 58,
+   "unid_variant": 59,
+   "glows": false
+  },
+  "odyssey": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_own-timeline-wing",
+   "room": "own-timeline-wing",
+   "hero": false,
+   "variant": 60,
+   "unid_variant": 61,
+   "glows": false
+  },
+  "on-the-origin-of-species": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_own-timeline-wing",
+   "room": "own-timeline-wing",
+   "hero": false,
+   "variant": 62,
+   "unid_variant": 63,
+   "glows": false
+  },
+  "persuasion": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_own-timeline-wing",
+   "room": "own-timeline-wing",
+   "hero": false,
+   "variant": 64,
+   "unid_variant": 65,
+   "glows": false
+  },
+  "phaedrus": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_own-timeline-wing",
+   "room": "own-timeline-wing",
+   "hero": false,
+   "variant": 66,
+   "unid_variant": 67,
+   "glows": false
+  },
+  "poetics": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_own-timeline-wing",
+   "room": "own-timeline-wing",
+   "hero": false,
+   "variant": 68,
+   "unid_variant": 69,
+   "glows": false
+  },
+  "principia": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_own-timeline-wing",
+   "room": "own-timeline-wing",
+   "hero": false,
+   "variant": 70,
+   "unid_variant": 71,
+   "glows": false
+  },
+  "response-to-sor-filotea": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_own-timeline-wing",
+   "room": "own-timeline-wing",
+   "hero": false,
+   "variant": 72,
+   "unid_variant": 73,
+   "glows": false
+  },
+  "rubaiyat": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_own-timeline-wing",
+   "room": "own-timeline-wing",
+   "hero": false,
+   "variant": 74,
+   "unid_variant": 75,
+   "glows": false
+  },
+  "sappho-fragments": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_own-timeline-wing",
+   "room": "own-timeline-wing",
+   "hero": false,
+   "variant": 76,
+   "unid_variant": 77,
+   "glows": false
+  },
+  "shakuntala": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_own-timeline-wing",
+   "room": "own-timeline-wing",
+   "hero": false,
+   "variant": 78,
+   "unid_variant": 79,
+   "glows": false
+  },
+  "sidereus-nuncius": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_own-timeline-wing",
+   "room": "own-timeline-wing",
+   "hero": false,
+   "variant": 80,
+   "unid_variant": 81,
+   "glows": false
+  },
+  "tale-of-genji": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_own-timeline-wing",
+   "room": "own-timeline-wing",
+   "hero": false,
+   "variant": 82,
+   "unid_variant": 83,
+   "glows": false
+  },
+  "the-book-of-the-city-of-ladies": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_own-timeline-wing",
+   "room": "own-timeline-wing",
+   "hero": false,
+   "variant": 84,
+   "unid_variant": 85,
+   "glows": false
+  },
+  "the-canterbury-tales": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_own-timeline-wing",
+   "room": "own-timeline-wing",
+   "hero": false,
+   "variant": 86,
+   "unid_variant": 87,
+   "glows": false
+  },
+  "the-interesting-narrative": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_own-timeline-wing",
+   "room": "own-timeline-wing",
+   "hero": false,
+   "variant": 88,
+   "unid_variant": 89,
+   "glows": false
+  },
+  "the-lady-with-the-dog": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_own-timeline-wing",
+   "room": "own-timeline-wing",
+   "hero": false,
+   "variant": 90,
+   "unid_variant": 91,
+   "glows": false
+  },
+  "the-raven": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_own-timeline-wing",
+   "room": "own-timeline-wing",
+   "hero": false,
+   "variant": 92,
+   "unid_variant": 93,
+   "glows": false
+  },
+  "the-tempest": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_own-timeline-wing",
+   "room": "own-timeline-wing",
+   "hero": false,
+   "variant": 94,
+   "unid_variant": 95,
+   "glows": false
+  },
+  "thousand-and-one-nights": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_own-timeline-wing",
+   "room": "own-timeline-wing",
+   "hero": false,
+   "variant": 96,
+   "unid_variant": 97,
+   "glows": false
+  },
+  "goodnight-seawall": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_reading-room",
+   "room": "reading-room",
+   "hero": false,
+   "variant": 0,
+   "unid_variant": 1,
+   "glows": false
+  },
+  "odes-from-the-standing-city": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_reading-room",
+   "room": "reading-room",
+   "hero": false,
+   "variant": 2,
+   "unid_variant": 3,
+   "glows": false
+  },
+  "on-the-light-of-reading": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_reading-room",
+   "room": "reading-room",
+   "hero": false,
+   "variant": 4,
+   "unid_variant": 5,
+   "glows": false
+  },
+  "qasida-of-the-lamp": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_reading-room",
+   "room": "reading-room",
+   "hero": false,
+   "variant": 6,
+   "unid_variant": 7,
+   "glows": false
+  },
+  "the-cartographers-daughter": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_reading-room",
+   "room": "reading-room",
+   "hero": false,
+   "variant": 8,
+   "unid_variant": 9,
+   "glows": false
+  },
+  "the-falconers-word": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_reading-room",
+   "room": "reading-room",
+   "hero": false,
+   "variant": 10,
+   "unid_variant": 11,
+   "glows": false
+  },
+  "the-glass-orchard": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_reading-room",
+   "room": "reading-room",
+   "hero": false,
+   "variant": 12,
+   "unid_variant": 13,
+   "glows": true
+  },
+  "the-lampwrights-almanac-of-verse": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_reading-room",
+   "room": "reading-room",
+   "hero": false,
+   "variant": 14,
+   "unid_variant": 15,
+   "glows": true
+  },
+  "the-lay-of-the-drowned-bell": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_reading-room",
+   "room": "reading-room",
+   "hero": false,
+   "variant": 16,
+   "unid_variant": 17,
+   "glows": false
+  },
+  "the-night-sonnets": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_reading-room",
+   "room": "reading-room",
+   "hero": false,
+   "variant": 18,
+   "unid_variant": 19,
+   "glows": false
+  },
+  "the-saltmarsh-romance": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_reading-room",
+   "room": "reading-room",
+   "hero": false,
+   "variant": 20,
+   "unid_variant": 21,
+   "glows": false
+  },
+  "the-widows-wake": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_reading-room",
+   "room": "reading-room",
+   "hero": false,
+   "variant": 22,
+   "unid_variant": 23,
+   "glows": false
+  },
+  "tulls-table-talk": {
+   "mesh": "SM_Book_Quarto",
+   "material": "SM_Book_Quarto_covers_reading-room",
+   "room": "reading-room",
+   "hero": false,
+   "variant": 0,
+   "unid_variant": 1,
+   "glows": false
+  },
+  "a-copybook-of-hands": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_scriptorium",
+   "room": "scriptorium",
+   "hero": false,
+   "variant": 0,
+   "unid_variant": 1,
+   "glows": false
+  },
+  "a-dictionary-that-sorts": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_scriptorium",
+   "room": "scriptorium",
+   "hero": false,
+   "variant": 2,
+   "unid_variant": 3,
+   "glows": false
+  },
+  "a-translators-apology": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_scriptorium",
+   "room": "scriptorium",
+   "hero": false,
+   "variant": 4,
+   "unid_variant": 5,
+   "glows": false
+  },
+  "birdspeech-dictionary": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_scriptorium",
+   "room": "scriptorium",
+   "hero": false,
+   "variant": 6,
+   "unid_variant": 7,
+   "glows": false
+  },
+  "etruscan-grammar": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_scriptorium",
+   "room": "scriptorium",
+   "hero": false,
+   "variant": 8,
+   "unid_variant": 9,
+   "glows": false
+  },
+  "iron-gall-and-oak": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_scriptorium",
+   "room": "scriptorium",
+   "hero": false,
+   "variant": 10,
+   "unid_variant": 11,
+   "glows": false
+  },
+  "lumen-notation-primer": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_scriptorium",
+   "room": "scriptorium",
+   "hero": false,
+   "variant": 12,
+   "unid_variant": 13,
+   "glows": false
+  },
+  "of-fair-copies": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_scriptorium",
+   "room": "scriptorium",
+   "hero": false,
+   "variant": 14,
+   "unid_variant": 15,
+   "glows": false
+  },
+  "the-name-not-written": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_scriptorium",
+   "room": "scriptorium",
+   "hero": false,
+   "variant": 16,
+   "unid_variant": 17,
+   "glows": false
+  },
+  "the-palimpsest-manual": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_scriptorium",
+   "room": "scriptorium",
+   "hero": false,
+   "variant": 18,
+   "unid_variant": 19,
+   "glows": false
+  },
+  "the-whispering-grammar": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_scriptorium",
+   "room": "scriptorium",
+   "hero": false,
+   "variant": 20,
+   "unid_variant": 21,
+   "glows": false
+  },
+  "a-book-of-small-makings": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_still-room",
+   "room": "still-room",
+   "hero": false,
+   "variant": 0,
+   "unid_variant": 1,
+   "glows": false
+  },
+  "grown-medicine": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_still-room",
+   "room": "still-room",
+   "hero": false,
+   "variant": 2,
+   "unid_variant": 3,
+   "glows": true
+  },
+  "herbal-of-the-low-weald": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_still-room",
+   "room": "still-room",
+   "hero": false,
+   "variant": 4,
+   "unid_variant": 5,
+   "glows": false
+  },
+  "of-seeds-and-their-oils": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_still-room",
+   "room": "still-room",
+   "hero": false,
+   "variant": 6,
+   "unid_variant": 7,
+   "glows": false
+  },
+  "physick-without-the-pestilence": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_still-room",
+   "room": "still-room",
+   "hero": false,
+   "variant": 8,
+   "unid_variant": 9,
+   "glows": false
+  },
+  "quists-solvents": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_still-room",
+   "room": "still-room",
+   "hero": false,
+   "variant": 10,
+   "unid_variant": 11,
+   "glows": true
+  },
+  "the-art-of-distilling-simples": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_still-room",
+   "room": "still-room",
+   "hero": false,
+   "variant": 12,
+   "unid_variant": 13,
+   "glows": false
+  },
+  "the-green-lions-kitchen": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_still-room",
+   "room": "still-room",
+   "hero": false,
+   "variant": 14,
+   "unid_variant": 15,
+   "glows": false
+  },
+  "the-midwifes-casebook": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_still-room",
+   "room": "still-room",
+   "hero": false,
+   "variant": 16,
+   "unid_variant": 17,
+   "glows": false
+  },
+  "yusufs-simples": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_still-room",
+   "room": "still-room",
+   "hero": false,
+   "variant": 18,
+   "unid_variant": 19,
+   "glows": false
+  },
+  "a-letter-baked-by-accident": {
+   "mesh": "SM_Book_Tablet",
+   "material": "SM_Book_Tablet_covers_tablet-vault",
+   "room": "tablet-vault",
+   "hero": false,
+   "variant": 0,
+   "unid_variant": 1,
+   "glows": false
+  },
+  "a-school-tablet-from-the-tablet-house": {
+   "mesh": "SM_Book_Tablet",
+   "material": "SM_Book_Tablet_covers_tablet-vault",
+   "room": "tablet-vault",
+   "hero": false,
+   "variant": 2,
+   "unid_variant": 3,
+   "glows": false
+  },
+  "ceramic-archive-plates": {
+   "mesh": "SM_Book_Tablet",
+   "material": "SM_Book_Tablet_covers_tablet-vault",
+   "room": "tablet-vault",
+   "hero": false,
+   "variant": 4,
+   "unid_variant": 5,
+   "glows": true
+  },
+  "iutys-shelf-roll": {
+   "mesh": "SM_Book_Scroll",
+   "material": "SM_Book_Scroll_covers_tablet-vault",
+   "room": "tablet-vault",
+   "hero": false,
+   "variant": 0,
+   "unid_variant": 1,
+   "glows": false
+  },
+  "the-cairn-keepers-tablets": {
+   "mesh": "SM_Book_Tablet",
+   "material": "SM_Book_Tablet_covers_tablet-vault",
+   "room": "tablet-vault",
+   "hero": false,
+   "variant": 6,
+   "unid_variant": 7,
+   "glows": false
+  },
+  "the-roll-of-the-unfallen-ugarit": {
+   "mesh": "SM_Book_Scroll",
+   "material": "SM_Book_Scroll_covers_tablet-vault",
+   "room": "tablet-vault",
+   "hero": false,
+   "variant": 2,
+   "unid_variant": 3,
+   "glows": false
+  },
+  "a-short-key-to-the-order": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_vestibule_hero",
+   "room": "vestibule",
+   "hero": true,
+   "variant": 0,
+   "unid_variant": 1,
+   "glows": false
+  },
+  "book-drop-ledger": {
+   "mesh": "SM_Book_Quarto",
+   "material": "SM_Book_Quarto_covers_vestibule",
+   "room": "vestibule",
+   "hero": false,
+   "variant": 0,
+   "unid_variant": 1,
+   "glows": false
+  },
+  "index-to-the-aviary-library": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_vestibule",
+   "room": "vestibule",
+   "hero": false,
+   "variant": 0,
+   "unid_variant": 1,
+   "glows": false
+  },
+  "pinakes-continued": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_vestibule",
+   "room": "vestibule",
+   "hero": false,
+   "variant": 2,
+   "unid_variant": 3,
+   "glows": false
+  },
+  "register-of-keepers-eighth": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_vestibule",
+   "room": "vestibule",
+   "hero": false,
+   "variant": 4,
+   "unid_variant": 5,
+   "glows": false
+  },
+  "register-of-keepers-eleventh": {
+   "mesh": "SM_Book_Quarto",
+   "material": "SM_Book_Quarto_covers_vestibule_hero",
+   "room": "vestibule",
+   "hero": true,
+   "variant": 0,
+   "unid_variant": 1,
+   "glows": false
+  },
+  "register-of-keepers-fifth": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_vestibule",
+   "room": "vestibule",
+   "hero": false,
+   "variant": 6,
+   "unid_variant": 7,
+   "glows": false
+  },
+  "register-of-keepers-first": {
+   "mesh": "SM_Book_CaseBox",
+   "material": "SM_Book_CaseBox_covers_vestibule",
+   "room": "vestibule",
+   "hero": false,
+   "variant": 0,
+   "unid_variant": 1,
+   "glows": false
+  },
+  "register-of-keepers-fourth": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_vestibule",
+   "room": "vestibule",
+   "hero": false,
+   "variant": 8,
+   "unid_variant": 9,
+   "glows": false
+  },
+  "register-of-keepers-ninth": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_vestibule",
+   "room": "vestibule",
+   "hero": false,
+   "variant": 10,
+   "unid_variant": 11,
+   "glows": false
+  },
+  "register-of-keepers-second": {
+   "mesh": "SM_Book_CaseRound",
+   "material": "SM_Book_CaseRound_covers_vestibule",
+   "room": "vestibule",
+   "hero": false,
+   "variant": 0,
+   "unid_variant": 1,
+   "glows": false
+  },
+  "register-of-keepers-seventh": {
+   "mesh": "SM_Book_Octavo",
+   "material": "SM_Book_Octavo_covers_vestibule",
+   "room": "vestibule",
+   "hero": false,
+   "variant": 12,
+   "unid_variant": 13,
+   "glows": false
+  },
+  "register-of-keepers-sixth": {
+   "mesh": "SM_Book_CaseBox",
+   "material": "SM_Book_CaseBox_covers_vestibule",
+   "room": "vestibule",
+   "hero": false,
+   "variant": 2,
+   "unid_variant": 3,
+   "glows": false
+  },
+  "register-of-keepers-tenth": {
+   "mesh": "SM_Book_Quarto",
+   "material": "SM_Book_Quarto_covers_vestibule",
+   "room": "vestibule",
+   "hero": false,
+   "variant": 2,
+   "unid_variant": 3,
+   "glows": false
+  },
+  "register-of-keepers-third": {
+   "mesh": "SM_Book_CaseRound",
+   "material": "SM_Book_CaseRound_covers_vestibule",
+   "room": "vestibule",
+   "hero": false,
+   "variant": 2,
+   "unid_variant": 3,
+   "glows": false
+  }
+ },
+ "rooms": {
+  "ash-stack": 32.7,
+  "automaton-workshop": 51.3,
+  "bindery": 58.7,
+  "catalogue-hall": 70.0,
+  "cellar-archive": 37.3,
+  "chandlery": 46.7,
+  "chapel-of-rites": 65.3,
+  "chronicle-stacks": 65.3,
+  "cipher-cabinet": 42.0,
+  "counting-house": 60.7,
+  "dream-gallery": 46.7,
+  "flett-shelves": 40.0,
+  "hearth-hall": 65.3,
+  "keepers-quarters": 24.0,
+  "lead-stack": 37.3,
+  "lens-room": 51.3,
+  "little-theatre": 56.0,
+  "lodestone-stack": 37.3,
+  "long-stair": 56.0,
+  "loop-stack": 54.7,
+  "map-gallery": 42.7,
+  "memory-theatre": 37.3,
+  "music-room": 51.3,
+  "orrery": 51.3,
+  "own-timeline-wing": 77.6,
+  "reading-room": 60.0,
+  "scriptorium": 44.0,
+  "still-room": 46.7,
+  "tablet-vault": 26.7,
+  "vestibule": 76.0
+ }
+}

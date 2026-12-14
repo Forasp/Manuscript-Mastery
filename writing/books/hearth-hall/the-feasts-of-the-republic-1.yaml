@@ -1,0 +1,78 @@
+schema: 2
+id: the-feasts-of-the-republic-1
+kind: book
+status: draft
+title: "The Feasts of the Republic, as a Boatman of the San Tomà Ferry Sees Them, Part I: Carnival and the Thursday of Fat"
+spine: "FESTE"
+author: "Zuane Busetto, boatman of the traghetto at San Tomà"
+date: { year: 1869, display: "Venice, 1869 (the 1448th year from the founding of the city)" }
+
+stratum: 2
+divergence: { year: 1797, point: "Venice refuses the French ultimatum of May 1797, and the Most Serene Republic endures." }
+class: 3
+division: 60
+mark: BUS
+form: ""
+
+language: italian
+physical:
+  dimensions_cm: [27, 12, 1.6]
+  mass_kg: 0.35
+  binding: "the first of three tall, narrow books in black paper boards, a gondola’s iron prow-comb stamped in silver on the front, the corners worn brown; FESTE in silver on the spine, and the volume number (1.1 to 1.20) in arabic on a small plate at the head of the spine"
+  cover: "A tall, narrow book in black paper boards gone soft and brown at the corners, like an old oar-handle. In the centre of the front, stamped in silver, the iron comb from a gondola’s prow, its six teeth and its curved blade. A faint white tidemark of salt along the foot of the boards, and on the back a small round stain the size of a wine-glass. FESTE in silver down the spine."
+  condition: worn
+  colour: "black"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-feasts-of-the-republic, index: 1, of: 3 }
+room: hearth-hall
+tells: [imprint-wrong]
+
+text: |
+  *Written at the bench of the San Tomà ferry, in the 1448th year of the city, which the priests call 1869, by Zuane Busetto, boatman, these thirty years on this crossing.* A feast in Venice happens first to the water. The landsmen see the Piazza. I see who wants carrying, and where to, and whether they can pay.
+
+  Our ferry crosses the Grand Canal from San Tomà to Sant’Angelo, from the Nicolotti side to the Castellani side, a hundred strokes when the tide is kind. Six of us row it, under a gastaldo who holds the book of fares and the peace of the bench. In Carnival we could use twenty, and we have six.
+
+  Carnival opens on Saint Stephen’s day, and the masks are on the water by noon. A mask pays the same soldo as a face, and is asked nothing. In thirty years I have rowed, in masks, a Procurator of San Marco, two of my cousins, and a woman I believe to have been my wife, who denied it at supper.
+
+  The mask-makers have their street behind the Frari, where the shops stand open on Saint Stephen’s day with the faces hung up in rows like a congregation. The bautas are white and plain and a little sad, and the colombinas are gilded and painted, and a child’s mask costs a lira, which is a great deal to a boatman who has three children. My wife bought our youngest a cat with whiskers of boar-bristle, and he sat in my stern in it all one morning, and was taken by three ladies for a real cat.
+
+  ---
+
+  The masks keep their own manners in a boat. A bauta sits in the stern and does not trail his hand in the canal. A lady in the black moretta holds it on by a button between her teeth, and so cannot speak, and so pays exactly, without argument. I have a great regard for the moretta. The bauta argues.
+
+  In the last week the Campo San Tomà smells of fritters. The women set up their pans by the well-head and fry fritole in oil, and sugar hangs in the air so thick a boatman can taste it from the stern. We eat them on credit, at the bench, between fares. By Lent the whole ferry owes the fritter-women money.
+
+  The fritole are for the street, but the galani are for the house: long ribbons of fried pastry dusted with sugar, piled in a basket for visitors. Every family keeps a basket by the door in Carnival, and it is bad manners to pass a door and not take one. I have eaten fourteen in a day on my own street, and my wife has said nothing, which is worse.
+
+  On the Thursday of Fat the whole city goes to the Piazzetta, and the whole lagoon with it. By ten the boats lie six deep along the Molo, so tight that people walk across them to see better, and step off my gondola as if it were a pavement. The gastaldo stands at the stern and charges them a soldo a crossing. This is the custom.
+
+  The tide on the Thursday is always wrong. It comes in at ten, when the boats are packed, and lifts the whole mass of them a hand’s breadth against the stone, so that the people standing on the gunwales rise like cattle on a floor and say Oh together. Then it goes out at one and they say it again, lower. The gastaldo says it is the only part of the day the Doge does not arrange.
+
+  ---
+
+  Then the Forces of Hercules. Planks are laid over barrels in the Piazzetta, before the Doge on the loggia of the Palace, and the Castellani in their red caps and the Nicolotti in their black build towers of men, shoulders on shoulders, six men high, and a boy on the top who stands on his head. The crowd keeps very quiet. Nobody is quieter than the mothers.
+
+  From the water the Doge is a small red horn above the crowd, the corno of his cap, with the pale robes of the Signoria about him on the loggia. In thirty years of Thursdays I have never seen his face. I have seen the horn move when the towers rose, and I take it that he leaned forward, as everyone does.
+
+  My ferry is Nicolotto at one end and Castellano at the other, and I am Nicolotto by birth and by my mother. On the Thursday I carry both. They sit at opposite ends and admire the sky. In my boat nobody wins, because nobody in my boat is permitted to have an opinion until the far side. This, too, is the custom.
+
+  The mothers of the tower-boys come to me the day before, in their best black, and ask to be carried across to watch their sons practise on the fondamenta. They do not talk in the boat. At the landing each one gives me her soldo and a look, and I give her a nod, and that is the whole of our conversation.
+
+  After the towers, the Flight. A young man of the Arsenal comes down a rope from the top of the tower of San Marco to the Doge’s loggia, in white with paper wings, scattering flowers on the crowd. From the water you see the rope and not the man, and then the man, and the whole basin holds its breath and lets it go at once, like a sail.
+
+  The man who flies is chosen from the Arsenal workmen, by lot among those who volunteer, which is every man in the yard under thirty. The wings are paper on a frame of cane, and the flowers are tied to the frame in small paper packets so that they scatter. In the year of the great rain he was an apprentice caulker, a Castellano, and the Nicolotti cheered him as loud as anyone, and denied it afterwards.
+
+  ---
+
+  At night the ferry runs late. The masks go home in twos who came out singly, and singly who came out in twos, and it is no business of a boatman’s which. At Sant’Angelo a Castellano in a red cap fell in, and a Nicolotto pulled him out by the hood of his cloak, and both of them swore to me it had not happened.
+
+  A woman in a green domino fell asleep in my boat one night between San Tomà and Sant’Angelo, and I rowed her across and back four times before she woke. She paid for all four crossings without argument, said it was the best rest she had had in Carnival, and asked my name for her husband. I gave it. He sent a cheese.
+
+  On the last night the masks come off at midnight in the Piazza, and the city goes quiet all at once, like a room when the music stops. We carried the last of them home in the dark with the lanterns out. The gastaldo counted the takings by a candle at the bench, and found us rich, and paid the fritter-women.
+
+  The last supper of the ferry is liver and onions in the Venetian way, sliced fine and cooked slowly in the pan until the onions are soft, with a little white wine and parsley, and polenta to go with it. The gastaldo’s wife cooks it in the back room of the bench, and every boatman brings his own spoon. We eat in our wet coats. Nobody talks until the pan is clean.
+
+  In the morning, Ash Wednesday, the canal was full of orange peel and eggshells and paper, and the tide took it all out past the Salute on the ebb, slowly, as if it were in no hurry to be sober. I slept in my boat at the bench till noon. Nobody wanted carrying. The city had been carried enough.

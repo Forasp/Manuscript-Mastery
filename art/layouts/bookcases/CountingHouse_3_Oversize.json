@@ -1,0 +1,85 @@
+{
+ "name": "SM_Bookcase_CountingHouse_3_Oversize",
+ "width": 1.528,
+ "height": 2.399,
+ "depth": 0.724,
+ "tris": 2472,
+ "opening": [
+  -0.526,
+  0.541
+ ],
+ "covers_oversize": true,
+ "rail_height": 2.01,
+ "rows": [
+  {
+   "row": 0,
+   "kind": "shelf",
+   "form": "f",
+   "clear": 0.4775,
+   "depth": 0.4441,
+   "width": 1.0674,
+   "slot_pitch": 0.072,
+   "slots": 14,
+   "x0": -0.526,
+   "z": 0.17,
+   "y": -0.4761
+  },
+  {
+   "row": 1,
+   "kind": "shelf",
+   "form": "f",
+   "clear": 0.4775,
+   "depth": 0.4441,
+   "width": 1.0674,
+   "slot_pitch": 0.072,
+   "slots": 14,
+   "x0": -0.526,
+   "z": 0.6725,
+   "y": -0.4761
+  },
+  {
+   "row": 2,
+   "kind": "shelf",
+   "form": "t",
+   "clear": 0.245,
+   "depth": 0.4441,
+   "width": 1.0674,
+   "slot_pitch": 0.036,
+   "slots": 29,
+   "x0": -0.526,
+   "z": 1.175,
+   "y": -0.4761
+  },
+  {
+   "row": 3,
+   "kind": "shelf",
+   "form": "t",
+   "clear": 0.245,
+   "depth": 0.4441,
+   "width": 1.0674,
+   "slot_pitch": 0.036,
+   "slots": 29,
+   "x0": -0.526,
+   "z": 1.445,
+   "y": -0.4761
+  },
+  {
+   "row": 4,
+   "kind": "shelf",
+   "form": "t",
+   "clear": 0.245,
+   "depth": 0.4441,
+   "width": 1.0674,
+   "slot_pitch": 0.036,
+   "slots": 29,
+   "x0": -0.526,
+   "z": 1.715,
+   "y": -0.4761
+  }
+ ],
+ "slots_total": 115,
+ "slots_per_m": 75.3,
+ "carcass_depth": 0.456,
+ "back_finished": true,
+ "collider_depth": 0.726
+}

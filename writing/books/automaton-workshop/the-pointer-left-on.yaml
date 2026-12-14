@@ -1,0 +1,80 @@
+schema: 2
+id: the-pointer-left-on
+kind: book
+status: draft
+title: "The Pointer Left On: a Service Engineer’s Book for Reading Machines"
+spine: "POINTER"
+author: "Gareth Ifans-Adeyemi, service engineer to the Library Machines Trust, Newport"
+date: { year: 2124, display: "Newport, 2124" }
+
+stratum: 3
+divergence: { year: 2046, point: "Public libraries begin lending reading machines, which read aloud with a pointer under the line, to every household with a child." }
+class: 6
+division: 42
+mark: IFA
+form: ""
+
+language: english
+rewrite_of: the-pointer-and-the-page
+physical:
+  dimensions_cm: [24, 17, 0.9]
+  mass_kg: 0.25
+  binding: "a limp, square-cornered workshop manual in rust-red grown oilcloth over card, stitched, a thin strip along the head of each page that warms faintly under the line being read, and fingerprints of grease on the fore-edge; POINTER in black on the spine with an edition star, and the part numeral in arabic on a small plate at the head of the spine"
+  cover: "A workmanlike manual in limp rust-red oilcloth over card, stitched, the square corners scuffed grey. Across the front in plain black capitals: THE POINTER LEFT ON, and under it a short bar of dim amber light, the width of one word, that brightens a little when the cover is tilted to the light. Grey fingerprints of machine grease dapple the fore-edge, and a small black star is printed at the foot of the spine."
+  condition: worn
+  colour: "rust red"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: automaton-workshop
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  *Notes for engineers new to the Trust’s household machines in Newport and the valleys, from twenty years of house calls.* The Trust’s leaflet, *The Pointer and the Page*, is in every house I visit, usually under the fruit bowl. It is calm and sure and mostly right. This is what is under it.
+
+  The pointer bar is a strip of light-glass the width of a word, set under the reading tray. What wears it is jam. Children press the bar to make it go faster, and it does not go faster, and the bar’s end goes soft and dim where the thumbs land. A worn bar takes ten minutes to change. Bring three; the houses on either side will hear you are there.
+
+  The leaflet says the pointer never runs ahead of the voice. That is true. The commonest call I get is “the pointer’s running ahead”, and it never is. It is the child, reading ahead of it. I explain this to the parent, gently, in front of the child, who looks very pleased and pretends not to.
+
+  ---
+
+  Voices go hoarse. The voice-leaf thins after eight or nine years, and the household rings to say the machine sounds tired. The leaflet says good makers will not change a voice without asking the child. I ask the child. Nearly all of them say keep it, hoarse. So I fit a new leaf tuned to the old one, which is not the same as a new voice, whatever the catalogue says.
+
+  The machines do not skip. A dull page is read at the pace of a good one. Once a week a child asks me to make it skip, and once in my career a head teacher asked. I can’t, and I wouldn’t. But I tell the child the thing every child already knows, which is that you can close the book.
+
+  The leaflet says the pointer is turned off first. In the houses I go to, nobody turns it off. They put a sock over it, or face it to the wall, and in a month the sock is in the toy box and the pointer is on. I put that in my report. So did forty engineers. The Trust has read our reports.
+
+  ---
+
+  Some households do it the other way, and turn the voice off first, as the leaflet’s older printings had it. Some do both at once and hope. What I see, in twenty years of kitchens, is that a household turns off whichever the child minds less, and the child minds the pointer most. The leaflet was written in an office. The weaning is done at a kitchen table.
+
+  The Trust asks us three questions on every call, and we answer them in the van before the next one: is the pointer on, is the voice on, and does the child read alone. For years the answer that came back most was “voice off, pointer on, reads alone”. Forty of us wrote in the remarks box that this was not a fault.
+
+  The schools tried it last year. Children who could read alone were set to read with the pointer dimmed under their line, at a pace they set themselves with a finger, and others with it off. In every school in the trial, the children with the pointer read faster and went further, and read longer before they put the book down.
+
+  ---
+
+  So the advice is revised this spring. When a child can read alone, the voice is turned off, and the pointer is no longer turned off at all. It is only dimmed. The new leaflet says so, calm and sure, as if it had always said so. I don’t mind. Leaflets are meant to sound like that.
+
+  For engineers, it means a new part. The dimmer is a sliding strip fitted under the bar, and it takes fifteen minutes and a steady hand. I have fitted them in Pill, Maindee and Caerleon since March, and in most houses the child had the old sock ready to hand me, as if it were part of the job. I keep a drawer of them in the van.
+
+  The dimmer goes in under the bar, and the fitting is simple but slow. I ask the child to hold the torch, since a child with a job does not fidget, and I say what I am doing at each step. Most are more interested in the old strip than in the new, and I let them keep it. There is a drawer in Pill with sixteen of them.
+
+  In Maindee there is a grandmother whose grandson reads aloud to her with the pointer dimmed under the line, so that she can follow with her finger. The machine’s voice is off. She said she had never been so well read to. I told her that the machine had nothing to do with it, and she said she knew that, and she would have the dimmer all the same.
+
+  In Caerleon there are twins who disagree about how dim the pointer should be. One likes it almost out, and the other likes it as the leaflet has it. I fitted two dimmers, one to each side of the bar, which the Trust’s manual does not allow, and I put it in the report. I have not been told off yet.
+
+  The Trust has asked for the socks back. Nobody knows what for. The engineers have been given a form to record the number of socks found at each call, the colour, and whether the child offered it or the parent. I have recorded a hundred and nine. The most common colour is grey.
+
+  The old bars, from before the dimmer, cannot take one. They are the ones with the thicker strip, and the Trust is replacing them as they come in. I carry six in the van, and a house that has an old bar is told, kindly, that it is old, and that nobody blames it. Most households take this well. One asked me whether the bar would mind.
+
+  In April the Trust sent every engineer a letter thanking us for our reports, with a form for remarks. I wrote that I was glad to be thanked, and that it was a little late. A girl in Caerleon asked me what the letter said, and I read it to her. She said it was the longest thing she had ever heard that said so little.
+
+  A boy in Pill asked me whether the pointer minded being dimmed. I said it did not, that it had no notion of the dark, and that it was a strip of glass under a line of print. He said that was what he wanted to be told, and he asked me for the screwdriver. I let him do the last screw himself.
+
+  Leaflets are written by people who have read the evidence. Engineers are people who have been in the kitchens. This time we agreed, a year apart. The children were there first, reading on with the bar going along under the line, a little dimmer every year, and nobody minding it at all.
+variants:
+  - paragraph: 10
+    text: |
+      So the advice is revised this spring. When a child can read alone, the voice is turned off, and the pointer is no longer turned off at all. It is only dimmed, and only at night. The new leaflet says so, calm and sure, as if it had always said so. I don’t mind. Leaflets are meant to sound like that.

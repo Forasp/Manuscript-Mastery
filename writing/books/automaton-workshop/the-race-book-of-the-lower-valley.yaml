@@ -1,0 +1,66 @@
+schema: 2
+id: the-race-book-of-the-lower-valley
+kind: book
+status: draft
+title: "The Race-Book of the Lower Valley: What the Moot Has Ruled of the Mill, the Race and the Miller"
+spine: "THE RACE"
+author: "the Moot of the Lower Valley"
+date: { year: null, display: "the Lower Valley, in the year the race was cleaned" }
+
+stratum: 1
+class: 6
+division: 65
+mark: RAC
+form: ""
+
+language: valley-speech
+physical:
+  dimensions_cm: [19, 13, 1.2]
+  mass_kg: 0.25
+  binding: "a plain octavo in boards covered with ash-pale linen, the leaves ruled in straight lines and written in a plain upright hand whose gilt slides in candlelight, a small drawing of a mill-race under a hedge on the front; THE RACE in black on the spine, and the part numeral in roman on a small plate at the head of the spine"
+  cover: "Plain boards covered in undyed linen the pale grey-white of split ash, soft with handling and a little grubby at the foot, where it has been set down on a mill floor. On the front, drawn small in brown ink, a hedge with a channel of water running in under it at one side and out at the other, the water drawn clearer where it comes out. Under a moving candle the gilt lines of the ruling on the edges of the leaves seem to slide a little, like water."
+  condition: sound
+  colour: "pale ash"
+
+length: excerpt
+effects: []
+yield: { read: 2, shelve: 1 }
+room: automaton-workshop
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  *What the Moot has ruled of the mill above the first ford, the race and the miller, set down in straight lines in the year the race was cleaned, by the reeve, who is of middling leg, at the miller’s asking.* The rulings are old and new together. The Moot has not sorted them by age, since a ruling is not made better by being old.
+
+  Ruled: that the race belongs to the mill, the water to the beck, and the cleanness to the hedge. The race runs in under the hedge at Mill Close and comes out the other side cleaner. Nobody knows what the hedge does. The Moot has ruled that nobody shall cut the hedge to find out.
+
+  Ruled: that the wheel turns because the race turns it, and the stones because the wheel does, and that the miller shall not be thanked for the water or blamed for the dry. The miller asked for this ruling himself, in a dry year, after he had been blamed for the dry by every household in the valley.
+
+  ---
+
+  Ruled: that the miller’s toll is the toll-dish, and the toll-dish is the size of the miller’s two hands put together. The miller has large hands. The Moot measured them, and allowed them, the miller having no cousins in the valley to favour and being known to fill the dish level and no higher.
+
+  Ruled: that the toll-dish shall live on the sill of the mill and nowhere else, so that every household knows where it is and may look at it. The miller had kept it at his own hearth. The Moot did not say that he had done wrong, only that a dish nobody can see is a dish people talk about, and that it would be cheaper for the miller to have it talked about at the sill.
+
+  Ruled: that when two fields both want the race, the race shall be let decide, it having done so already. In the dry year it ran to Haldin’s and not to Orm’s, and Orm had moved the stone. Orm said the race was mistaken. The Moot asked the race again. It ran to Haldin’s.
+
+  Ruled: that the eel-trap at the foot of the race is the valley’s, and that what is taken in it goes to the moot-house tank and is shared out by the children, who carry it from there to every house in a wooden bucket. The oldest child holds the list, and the youngest the bucket. The miller has no share and asks none, saying that he gets enough of the race already.
+
+  At the boundary walk the stone was found where Haldin said, and Orm has said so once before the Moot, as was ruled, and not again. The race has said nothing either. In a wet year it runs to both fields, and in a dry year to Haldin’s, and nobody has moved a stone since.
+
+  Ruled: that the sluice-board shall be raised only by the miller, and in flood by the reeve, who is of middling leg, and shall be raised no further than the second notch without a word to the Moot. The notch is cut in the post. The post is oak. The Moot has agreed that it is the only record in the valley that cannot be altered by anybody’s memory.
+
+  ---
+
+  Ruled: that what the stones will not grind, the miller need not try twice. A man brought barley from a field that was not his. The wheel turned and the stones ran, and the barley came out of the spout barley, every grain whole. It was carried to the owner of the field, who ground it the next day, fine, and paid the toll.
+
+  Ruled: that whoever comes to the first ford with a sack on his back has the way of whoever comes without. The sack may be barley, or meal, or only turnips. The Moot has not asked which. A man with a sack is going to the mill, and the Moot thinks the mill should not be kept waiting by a man with nothing to carry.
+
+  Ruled: that the mill-cat is the mill’s and not the miller’s, and shall be fed at the miller’s charge. The cat has been consulted, and has said nothing, as is its right. It sits on the sill by the toll-dish, and has never been known to take from it. This is held to be the best evidence in the valley of the miller’s honesty, and the cat has not been asked to give it.
+
+  Ruled: that the race shall be cleaned when the miller says it is foul, by every household in the valley, one with a spade from each, the Haldins working from the top and the Orms from the bottom, so that they meet in the middle and nowhere else. The children carry the eels to the moot-house tank. The hedge is not to be touched.
+
+  Ruled: that the hedge at Mill Close is not to be cut, nor trimmed, nor pulled for firewood, nor shaken for its nests. A child asked what the hedge was for, since it was ruled so often. The reeve said that the hedge was for the race, and the race was for the mill, and the mill was for the valley, and the child went away satisfied. The Moot did not say that this was an answer.
+
+  Ruled: that the first flour ground after the race is cleaned shall go to the oldest household, without toll, and be baked that day, and the loaf be broken at the moot-house by anyone who comes. There is no ceremony to it. The oldest household is at present the Haldins, and Orm has been seen to take his share with a good grace, which the Moot has remarked and not commented on.
+
+  Ruled, in the year of the boundary walk: nothing at all, for there was no quarrel at the mill, the first time. The miller asked that it be written in this book also, and it was for that writing that the book was begun. This year the race was cleaned, and it runs under the hedge, and comes out cleaner.

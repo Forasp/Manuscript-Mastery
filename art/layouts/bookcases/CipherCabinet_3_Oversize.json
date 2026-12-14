@@ -1,0 +1,85 @@
+{
+ "name": "SM_Bookcase_CipherCabinet_3_Oversize",
+ "width": 1.309,
+ "height": 2.422,
+ "depth": 0.767,
+ "tris": 2472,
+ "opening": [
+  -0.37,
+  0.37
+ ],
+ "covers_oversize": true,
+ "rail_height": null,
+ "rows": [
+  {
+   "row": 0,
+   "kind": "shelf",
+   "form": "f",
+   "clear": 0.475,
+   "depth": 0.6293,
+   "width": 0.7391,
+   "slot_pitch": 0.072,
+   "slots": 10,
+   "x0": -0.3695,
+   "z": 0.0,
+   "y": -0.6613
+  },
+  {
+   "row": 1,
+   "kind": "shelf",
+   "form": "f",
+   "clear": 0.475,
+   "depth": 0.6293,
+   "width": 0.7391,
+   "slot_pitch": 0.072,
+   "slots": 10,
+   "x0": -0.3695,
+   "z": 0.5,
+   "y": -0.6613
+  },
+  {
+   "row": 2,
+   "kind": "shelf",
+   "form": "t",
+   "clear": 0.245,
+   "depth": 0.6293,
+   "width": 0.7391,
+   "slot_pitch": 0.036,
+   "slots": 20,
+   "x0": -0.3695,
+   "z": 1.0,
+   "y": -0.6613
+  },
+  {
+   "row": 3,
+   "kind": "shelf",
+   "form": "t",
+   "clear": 0.245,
+   "depth": 0.6293,
+   "width": 0.7391,
+   "slot_pitch": 0.036,
+   "slots": 20,
+   "x0": -0.3695,
+   "z": 1.27,
+   "y": -0.6613
+  },
+  {
+   "row": 4,
+   "kind": "shelf",
+   "form": "t",
+   "clear": 0.245,
+   "depth": 0.6293,
+   "width": 0.7391,
+   "slot_pitch": 0.036,
+   "slots": 20,
+   "x0": -0.3695,
+   "z": 1.54,
+   "y": -0.6613
+  }
+ ],
+ "slots_total": 80,
+ "slots_per_m": 61.1,
+ "back_finished": true,
+ "carcass_depth": 0.641,
+ "collider_depth": 0.666
+}

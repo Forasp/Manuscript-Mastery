@@ -1,0 +1,78 @@
+schema: 2
+id: the-day-books-of-a-master-of-accounts-at-lille-2
+kind: book
+status: draft
+title: "The Day-Books of a Master of the King’s Chamber of Accounts at Lille, Part II"
+title_original: "Journaux d’un maître de la Chambre des comptes du Roi à Lille, II"
+spine: "COMPTES"
+author: "Jehan Cadart, master of accounts"
+date: { year: 1527, display: "Lille, 1527" }
+
+stratum: 2
+divergence: { year: 1477, point: "Charles the Bold wins at Nancy and lives; the lands of Burgundy are made a kingdom between France and the Empire." }
+class: 3
+division: 35
+mark: CAD
+form: q
+
+language: french
+physical:
+  dimensions_cm: [31, 22, 4]
+  mass_kg: 1.5
+  binding: "a quarto day-book in black leather over boards, two brass clasps on black straps, a small flint-and-steel stamped in gilt on the front; COMPTES in gilt on the spine, and the volume number (2.1 to 2.20) in arabic on a small plate at the head of the spine"
+  cover: "Black leather over heavy boards, the same as its fellows but a shade darker, and dulled, as if it had been kept nearer a fire. A small gilt flint-and-steel in the middle of the front. A pale tide-line across the lower board, and a faint smell of the sea that has never quite gone. Two brass clasps on black straps. COMPTES in gilt on the spine; a small brass plate at the head carries the volume number."
+  condition: worn
+  colour: "black"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+set: { id: the-day-books-of-a-master-of-accounts-at-lille, index: 2, of: 3 }
+room: counting-house
+tells: [imprint-wrong]
+
+text: |
+  *The Tapestries of Arras and the Herring of Dunkirk.* The day-book for 1527: the accounts of the King’s purchases in Artois, and of the herring duty taken at Dunkirk, heard before me. I wear spectacles in the Chamber now. The receivers take them for a new severity, and I have not told them otherwise.
+
+  The receiver of Arras presented the account for eight pieces of tapestry ordered for the winter court at Ghent, the history of Jason in eight scenes, wool and silk with gold thread in the skies. The weavers charged by the Arras ell. The Prinsenhof, receiving them, measured by the Ghent ell, which is shorter, and wrote to ask why it had more tapestry than it had paid for.
+
+  It was not an error. It was Arras. The Chamber wrote to the Prinsenhof that an ell is a matter of where one is standing, and that the King had received exactly what he bought, measured in the place he bought it. The chamberlain at Ghent wrote back that he was content, and asked whether the Chamber might also explain the Ghent ell to him. It did not.
+
+  The receiver of Arras had also paid, in the same account, for the packing of the eight pieces in sailcloth and for four carts to Ghent, at the Arras price of carts, and the carters asked for the Ghent price on arrival. The Chamber allowed the Arras price, the carts being from Arras. The carters were said to be content, in the way that carters are content.
+
+  ---
+
+  I went to Arras myself in April to see the work on the loom, since the account was large. The looms of Arras have not stopped in living memory, and the town is proud of it. A dozen weavers sat at one loom the width of a room, working from the back, so that none of them has seen the picture whole until it is cut down. They seemed not to mind.
+
+  The gold thread was charged apart, by weight, as is the custom, and the weavers’ book and the receiver’s agreed to the ounce. The master weaver showed me the cartoon. Jason was very fine. Medea was in the seventh piece, which the court had not asked for, and which the master said no history of Jason could be woven without.
+
+  The master weaver let me see the loom from behind, where the pictures are made, and it is not a picture at all but a tangle of ends and knots, all the colours of the court and none of its manners. He said that in his trade one learns to trust the other side. I said that in mine one learns to check it. We were both right, and went to dinner.
+
+  The seventh piece reached Ghent in November. The chamberlain wrote that Medea was not wanted in the King’s chamber and asked the Chamber to send the piece back to Arras at the weavers’ cost. The Chamber held that Medea is in the history, was ordered with it, and was paid for. The item stands. I am told she now hangs in a passage where nobody goes.
+
+  In the same account the receiver of Arras had paid forty sous for the wine of the burgesses who came to see the cartoons, and the Chamber was inclined to disallow it. The receiver said the burgesses had been consulted upon the gold in the skies and had advised more of it. We allowed the wine. The skies of the third piece are, it is true, very rich.
+
+  ---
+
+  From wool to fish. The duty on herring landed at Dunkirk is taken by the last, and the receiver’s account this year was for three hundred and ninety lasts, which he said was a poor season. His vouchers smelled so strongly of herring that the clerks opened every window, and the account was heard in a draught, with the papers held down by inkwells.
+
+  He said the duty was light because the herring was poor, and nobody believed him, and then his figures said it, item by item, and we did. A receiver who is right in a cold room is still right. Passed entire. He left the Chamber a barrel of smoked herring at the door, which I sent after him, and which the porter had already opened.
+
+  The receiver of Dunkirk also accounted for the casks themselves, which he sold at the year’s end to the coopers at a loss of two sous the cask. The coopers’ book and his agreed. A loss in the King’s favour is not in the King’s favour, and he knew it. He had put the loss in his account without being asked, which was why we believed the rest.
+
+  The boatmen of two Zeeland towns had paid the duty under protest, claiming they were free of it by a charter of the old dukes. The charter came to Lille under seal. It was good. The Chamber ordered the duty paid back to them, and the receiver repaid it on the quay at Dunkirk, boat by boat, with a clerk to see it done.
+
+  At Dunkirk the barrels are branded on the head with the packer’s mark and the town’s, so that a barrel of bad herring may be known to its packer even in Spain. I was shown the irons, which hang in the toll-house on nails, one to a family. The oldest was a fish with two tails. I asked why. They said the first Dunkirker who made it was not good at fish.
+
+  ---
+
+  I went to Dunkirk in September, for the first time in my life. The sea there is grey and wide and has no opinion of the Chamber. The herring busses come in low in the water, and the women gut and pack on the quay faster than a clerk can read. A fisherman told me the duty barrel was larger than the town’s. We measured it. It was true.
+
+  He gave me a herring for my trouble, from his hand, and since he was no receiver of the King and had no account before me, I ate it, standing on the quay, and it was the best thing I ate all year. The clerk who came with me says I am to write that down. I have written it down.
+
+  I sat that night at the inn by the harbour and heard the receiver’s clerk tell the landlord a thing I had not asked: that the Chamber was thought in Dunkirk to be a grey old man in spectacles with no sense of humour, and that this was a great comfort to those with accounts. I did not correct him. It was the first I had heard of my reputation, and I have kept it.
+
+  In December the winter court hung the tapestries in the great hall of the Prinsenhof, and the receiver of Arras came to Lille to close his account, which was closed. He told me the court had stood in the hall a long while looking at Jason. I asked about the passage. He said that people go there now, rather more than before.
+
+  Four of the Artois accounts remain over to next year, the receivers having fallen ill or gone to law, which is the same thing. I have noted them in the margin of the day-book in the order the Chamber will hear them, beginning with the receiver of Lens, whose account is ready and whose health is not. It is the nature of the Chamber that the accounts of one year always lie a little in the next.
+
+  The Chamber wrote at the year’s end to the Prinsenhof, to ask whether the tapestries had been hung the right way up. The chamberlain answered that they had, and that the history of Jason reads from the left. The clerk who carried the letter said that in Lille the history reads from wherever the Chamber is standing. That is, I think, a fair account of Lille.

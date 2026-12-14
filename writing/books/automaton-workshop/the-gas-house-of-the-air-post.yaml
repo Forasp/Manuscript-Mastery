@@ -1,0 +1,84 @@
+schema: 2
+id: the-gas-house-of-the-air-post
+kind: book
+status: draft
+title: "The Gas-House and Mooring-Tower of the Royal Air-Post at Lisbon: a Manual for Apprentices"
+title_original: "Manual da casa do gás"
+spine: "GAS HOUSE"
+author: "Duarte Pombo, master of the gas-house at the castle tower"
+date: { year: 1790, display: "Lisbon, 1790 (the eighty-first year of the Air)" }
+
+stratum: 2
+divergence: { year: 1709, point: "The Lisbon airship demonstration of 1709 flies at full scale before the court, and the age of air arrives a century early." }
+class: 6
+division: 65
+mark: POM
+form: ""
+
+language: portuguese
+physical:
+  dimensions_cm: [21, 14, 3.2]
+  mass_kg: 0.6
+  binding: "a stout octavo in boards covered with sea-blue paper, the corners and spine in brown sheep; heavy paper stained in places by something that has eaten small round holes through several leaves at once; GAS HOUSE in black on the spine, and the part numeral in arabic on a small plate at the head of the spine"
+  cover: "Thick boards in a sea-blue paper gone pale and blotchy, with corners and a spine of brown sheepskin scuffed to suede. Near the lower edge of the front board a cluster of small round holes, brown-rimmed, eaten clean through the paper to the board beneath. GAS HOUSE in black capitals on the spine, and a small plate at its head for the part numeral."
+  condition: worn
+  colour: "sea blue"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: automaton-workshop
+tells: [imprint-wrong]
+
+text: |
+  *For the apprentices of the gas-house below the castle tower, from Duarte Pombo, master of the house these nineteen years, in the eighty-first year of the Air.* This house fills the Post’s mail-ships with the light air and brings them down to the tower. Read this once, then do as you are told.
+
+  No flame in the yard, ever. The lanterns hang on the far side of the wall, and are lit there with a taper from the porter’s fire. A man who wants his pipe smokes in the street with the dogs. I have lost no apprentice in nineteen years. I have lost several pipes.
+
+  *Of the light air.* It is made in casks, from iron filings and oil of vitriol, which together give off an air lighter than any other and eager to burn. How much of each I teach at the casks, never on paper. Paper is lent, and dropped, and read by fools.
+
+  *Of the porter.* Old Nuno at the gate keeps the key of the yard, the fire for the lanterns and the list of those who may come in after dark. He admits nobody who is not on his list and nobody on his list who has been drinking. He has kept that gate for forty years and been bribed twice, he says, both times with a fig. Do as he tells you; he has never been wrong about the weather.
+
+  ---
+
+  *Of the filings.* They come in sacks from the Arsenal’s lathes, and must be dry. *Of the vitriol.* It comes up from the quay in glass carboys packed in straw, on a handcart, and the boy who pushes the cart walks like a man carrying a bishop.
+
+  *Of the casks.* Oak, lined with lead, along the north wall. From each a pipe leads to a tub of water, where the air is washed and cooled, and from the tub a leather hose goes up to the ship. The casks grumble as they work. A silent cask is about to surprise you.
+
+  *Of the hose.* Ox-leather, sewn by the saddlers of the Rua dos Correeiros and greased with tallow. It hisses where it leaks, and your ear is the only test I allow: walk the hose slowly, head down, like a man looking for a dropped coin. Never look for a leak with a light.
+
+  *Of the tub.* The water in it is changed at the end of every filling, and the tub scrubbed with sand and left open to the air. A tub left foul sends up foul air, and a foul air makes a sluggish ship, and a sluggish ship takes a long time to come down out of the clouds. Wash your hands afterwards, for the vitriol hides in the sand and bites later.
+
+  ---
+
+  *Of filling.* A ship is filled from first light until past noon. Half-filled, the bag lies like a cow in a field. Full, it stands up and wants to go, and the ground-crew stand on the ropes. Warm air swells, so let a little out at noon. A split bag is a lost bag.
+
+  *Of the capstan.* When a ship comes in from Porto, her rope is dropped to the tower top and led down to the capstan, and four men at the bars walk her down. The capstan is only a way for four men to be stronger than the wind for a little while. Do not lean on the bars.
+
+  *Of the girl on the tower.* Teresa, the post-master’s daughter, runs up the tower stair every morning to catch the rope. She is quicker than any of you, and I have said so to your faces. Do not race her up the stair. You will lose.
+
+  *Of the ground-crew.* Six men to the ropes when a ship goes up and eight when she comes down, because a bag with the wind in it pulls hardest at the end. Each man takes one rope and no other, and lets go when he is told and never before. A man who lets go too soon is not dismissed. He is sent to wash the casks, and the casks do the rest.
+
+  ---
+
+  *Of the scale.* Before a ship sails, every passenger is weighed on the brass scale with every bag and box, and the weights entered in the book. A ship lifts so much and no more. The scale is not an insult. Weigh those who object with their eyes shut, if they prefer it.
+
+  *Of harpsichords.* Lisbon sends many harpsichords to Porto, and Porto sends them back to be mended. Weigh one in its case and out of it, then weigh the gentleman sending it, who will want to go too. Last spring we sent the harpsichord. The gentleman went by the coach road and complained of it.
+
+  *Of the vitriol, again.* It eats cloth, leather, boots and paper. Every apprentice here has a shirt with small holes in it, and a story. This book has holes in it too, where a carboy wept on the bench. Read round them. The words that were there were mostly *careful*.
+
+  *Of the book.* Every filling is entered in this house’s book with the date, the ship, the hour she was let go and the name of the apprentice on the hose. If a ship is lost, the book is sent to the Post. If a ship is not lost, the book is sent to the Post. I have never found out what they do with it, but it is the best-kept book in Lisbon.
+
+  *Of the passengers.* Passengers wish to come into the yard and look at the casks. They may look from the gate. A passenger who has seen the casks will tell everybody at dinner how the thing is done, and will be wrong, and the wrong version is the one that is believed. A gentleman last winter told me he had seen the whole business, and it was a row of barrels. I said yes.
+
+  ---
+
+  *Of the morning the Levante came.* In October of last year the Porto ship came down the river at dawn and the Levante came up it in gusts. The rope reached the tower and swung away, and reached it again. Teresa caught it at the third swing. The capstan men were knocked flat by the next gust, and got up.
+
+  We did not walk her down. We let out rope, and she rode high over the river, clear of the gusts, until the wind tired toward noon, as the Levante does; then she came down to the tower as quietly as a hen to roost. Nobody was hurt. The capstan’s pawls were strained, and have been mended.
+
+  *Of the pawls.* The smith has filed the strained teeth and set the pawls back, and I have had a new pin of wrought iron made and marked. Every apprentice is to look at the capstan on the first morning of his week and again on the last, and to say what he sees to the man beside him. A capstan is a way for four men to be stronger than the wind, not a way for four men to be stronger than their own forgetfulness.
+
+  So learn it here and not from the wind: never fill a bag while the east wind is up, and close the casks. The light air is the cleverest thing in Lisbon. It goes wherever it is not wanted. Keep your pipes outside the wall.
+
+  *Last.* This book is to be read once and then forgotten until you need it. It has holes in it already and will have more. When you are master of a house and an apprentice asks what the light air is, tell him what I have told you: the cleverest thing in Lisbon, and the least polite. Then show him where to stand.

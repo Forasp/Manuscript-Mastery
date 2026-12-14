@@ -1,0 +1,68 @@
+schema: 2
+id: the-drift-glass
+kind: book
+status: draft
+title: "The Drift-Glass: Instructions for Observers of the Royal Air-Post"
+title_original: "O vidro da deriva"
+spine: "DRIFT GLASS"
+author: "the Inspector of Instruments of the Royal Air-Post"
+date: { year: 1790, display: "Lisbon, 1790 (the eighty-first year of the Air)" }
+
+stratum: 2
+divergence: { year: 1709, point: "The Lisbon airship demonstration of 1709 flies at full scale before the court, and the age of air arrives a century early." }
+class: 6
+division: 50
+mark: DRI
+form: ""
+
+language: portuguese
+physical:
+  dimensions_cm: [20, 10, 1.5]
+  mass_kg: 0.2
+  binding: "a narrow octavo in boards covered with sailcloth painted cream and varnished, a brass eyelet at the head for a lanyard, the leaves ruled for working; DRIFT GLASS in black on the spine, and the part number in arabic on a small plate at the head of the spine"
+  cover: "A narrow, stiff book in boards covered with sailcloth, painted cream and varnished until it shines a little and the weave shows through like canvas under paint. A brass eyelet is punched through the head of the front board, with a frayed end of cord still knotted in it. The varnish has crazed near the lower edge and there is a grey bootprint, half a heel, across one corner. DRIFT GLASS in black down the spine."
+  condition: worn
+  colour: "cream"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: lens-room
+tells: [imprint-wrong]
+
+text: |
+  *Issued by the Inspector of Instruments at the castle tower, Lisbon, in the eighty-first year of the Air.* Every ship of the Post carries a drift-glass in her gondola floor, abaft the pilot’s seat. These instructions hang beside it on their lanyard. An observer who cannot give them without looking by his third flight will be returned to the sorting-room, where the drift is nobody’s business.
+
+  *What it is.* A brass tube the length of a forearm, set upright through the floor, with a glass at its foot looking straight down and a glass at its head for the eye. It makes the ground only a little larger, for it is not wanted to show you a farm, only to show you that the farm is moving. Across its field are stretched fine parallel wires.
+
+  *How it is used.* Lie flat, your eye to the glass. If a field slides along the wires from head to foot, the ship goes where she points. If it slides across them, she does not, and the angle it makes with the wires is her drift. Call it to the pilot. Do not call it to the passengers.
+
+  *How often.* Take the drift at the quarter-hour, and again at every change of heading, and once more before you give your name to the pilot as having done so. Write it on the slate that hangs by the glass with the hour and the side, in chalk. Wipe nothing from the slate until the ship is down. The pilot may ask you at Figueira what you said at Coimbra, and the slate will not forget.
+
+  ---
+
+  *Reading the drift.* The head of the tube turns in its collar, and a pointer on the collar moves over a brass scale marked in degrees. Turn the head until the ground runs straight down the wires again, and read the pointer. Call it in plain words, the number and the side: six, the wind is setting us to the left. The pilot will correct, and you will look again.
+
+  *Over the land.* The glass is happiest over ploughland, roads, the rows of the vineyards and the straight rides of the pine forest at Leiria, where every line is a mark. It is unhappy over the sand of the coast, which has no marks, and in the Nortada, when you will call the same number all afternoon. Call it anyway; the pilot likes to know the wind is still there.
+
+  *Over hills.* When the ground rises under you, as over the Serra da Estrela, the field in the glass seems to run faster though the wind has not changed, for the ground is nearer. Do not call this a change of drift. Wait, and watch the angle against the wires, which is the only thing you are asked to give. The angle will tell you the truth when the speed will not.
+
+  *Over the sea, and over cloud.* In a breeze the white horses give you marks, though they are driven by the same wind as you, and run a little with you; allow for it. In a calm the sea is a sheet of glass and gives you nothing but the light on it. Over cloud the glass is useless at any time, for the cloud travels with the wind and so do you.
+
+  *In haze.* When the haze lies thin on the land the glass is still of use for a while, for a road can be seen in a haze that hides a village. When it thickens, report it, and do not guess. Say plainly that the ground is lost, and say when you lost it. A pilot who is told the drift is lost will fly more carefully. A pilot who is told a drift you have guessed will fly with confidence into Spain.
+
+  ---
+
+  *Of the passengers.* They will see you lying on the floor and ask to look. Do not let them. A passenger at the drift-glass sees fields going by and asks where they are going, and the answer, which is that they are not going anywhere and we are, upsets him. Once, in my own time, a canon of Coimbra lay down at the glass in his cassock and could not be got up again until Figueira.
+
+  *By night.* The glass is no use in the dark, except over a town, where the street-lamps lie in lines and give you wires of your own. Even then, call it as a guess, and say so. At night the pilot has the stars when there are stars and the compass when there are not. Lie by the glass all the same, with your lantern covered, and look; a break in the cloud may give you ground, and a drift in the dark is worth ten in the day.
+
+  *Care of the glass.* It lives under boots. Keep the brass cover shut except when in use, and never stand on it shut or open. The lower glass takes the dust of the field at every landing, and the mud in the wet months; wipe it with rainwater and a chamois, never with your sleeve and never with your breath, and report a scratch the day you find it.
+
+  *Of the sun.* In the forenoon, when the sun stands behind you, it throws your own shadow on the ground below, and the shadow moves with the ship and confuses the field. Shade the head of the tube with your hand. At noon it may glare on the lower glass from the ground, a river or a wet roof, and make a white blind in the field. Turn your head from it, and look again a moment later, and do not call what you did not see.
+
+  *Of the observer.* You will lie on your stomach on a plank floor for half an hour at a time. Take your turn at the glass in halves of an hour, and when you are relieved get up slowly; more than one observer has risen too fast, and gone down on the pilot’s foot. A man with a headache should say so, and be taken off the glass, and given the slate. It is a quieter place, and he will see better for it by the next day.
+
+  *Of the Inspector’s book.* The drift-glass is the oldest instrument in the gondola, and the only one that has never once been wrong when it was looked at honestly. It has been looked at dishonestly more than once, in the Post’s early years. Those who did so are not in the Post now, and their names are kept in the Inspector’s book as a warning, which the Inspector will show you on request. He will not offer.
+
+  A ship that knows her drift comes down at Figueira. A ship that does not comes down in Spain, and the Post must write to Madrid for her, which it does not enjoy. The glass will not fly the ship and it will not tell you the weather. It tells you one thing, honestly, whenever there is ground beneath you to tell it by. Listen to it.

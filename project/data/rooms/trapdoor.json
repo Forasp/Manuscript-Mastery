@@ -1,0 +1,21 @@
+{
+  "puzzles": [
+    {
+      "id": "vestibule.trapdoor-opens",
+      "tier": "silent",
+      "room": "vestibule",
+      "when": {
+        "room": "cellar-archive",
+        "is": "unlocked"
+      },
+      "effects": [
+        {
+          "deactivate": "Undercroft Trapdoor"
+        },
+        {
+          "activate": "Undercroft Trapdoor (open)"
+        }
+      ]
+    }
+  ]
+}

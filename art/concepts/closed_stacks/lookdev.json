@@ -1,0 +1,72 @@
+{
+  "_doc": "Closed Stacks look-development (writing/bible/forbidden.md, writing/rooms.md 25-27, 29). One entry per stack: the concept, signature materials (art/textures/materials.json), palette, decals (project/assets/decal_variants.json), particles (engine mm/atmosphere ParticleEmitter presets: Dust Motes, Candle Smoke, Magic Wisps, Embers) and light (mm/lighting-advanced Environment / PointLight values, metres). Boards: python art/tools/lookdev_boards.py -> art/renders/lookdev_<stack>.png",
+  "stacks": [
+    {
+      "id": "ash-stack", "name": "The Ash Stack", "handling": "hot", "world": "the Pyre (divergence -48, Alexandria)",
+      "ward": "Douse (still + flame), taught by the iron-door plate; salt banks the heat. An empty tong rack inside the door is dressing only",
+      "concept": "ash_stack_concept.jpg",
+      "mood": "Warm, dry, red and low. Grief for a world that burned; nothing graphic. The room should feel like the inside of a banked hearth.",
+      "materials": ["charred_leather", "stone_floor", "wood_dark"],
+      "palette": [["soot", "#1A1210"], ["char", "#2B1A14"], ["oxblood", "#7E1A1A"], ["ember", "#FF5A1F"], ["ash", "#8C8580"], ["salt", "#ECE8DE"]],
+      "decals": ["soot_bloom", "scorch_crescent", "ash_drift", "salt_line"],
+      "decal_notes": "ash_drift under the door doubles as the H puzzle (a pile in the shape of a name slip: scale it to 0.3 x 0.1 m). salt_line marks banked heat (the E puzzle).",
+      "particles": [
+        ["Embers", "along the salt-lined trench and from every unshelved Ash book; rate x2, tint #FF5A1F"],
+        ["Dust Motes", "tinted #8C8580, slow fall, as drifting ash"]
+      ],
+      "light": "Environment ambient 0.15 tinted #5A2418, no window light. Trench PointLights every 2 m: #FF5A1F, intensity 2.5, range 6, flicker 0.35. Fog warm and thin. On S (the room cools): ambient to 0.3 neutral, trench to 0.8.",
+      "books": "Stratum IV band, oxblood + scorched pattern + ember emissive (art-bible). Covers in charred_leather with edges that keep glowing (charred_leather_emissive)."
+    },
+    {
+      "id": "lead-stack", "name": "The Lead Stack", "handling": "immovable", "world": "the Unending Survey (divergence 1086, Domesday)",
+      "ward": "Levitate (lift + weight), from the Clerk's Release",
+      "concept": "lead_stack_concept.jpg",
+      "mood": "Cold, grey, heavy and absolutely still. Ledgers stacked like paving; the floor bows. Dust does not float here.",
+      "materials": ["lead_sheet", "stone_floor", "oak_shelf"],
+      "palette": [["dark lead", "#3C3E44"], ["lead", "#6E7076"], ["oxide", "#B8BBB5"], ["buckram", "#4E4A44"], ["ledger red", "#7A2E26"], ["cold light", "#C8D4E0"]],
+      "decals": ["floor_strain", "dust_patch", "water_tide"],
+      "decal_notes": "floor_strain at the centre of each bowed bay (3 m); the floor mesh itself should sag 5-8 cm there (a floor variant, SM_Floor_Bowed, when the room is built). dust_patch at full strength everywhere: dust settles and stays.",
+      "particles": [
+        ["Dust Motes", "very low rate, zero drift, falling straight down (dust does not float); none in the shafts"]
+      ],
+      "light": "One high W2 window: cool #C8D4E0 shaft, strength 1.4. Environment ambient 0.25 cool grey. No flicker anywhere. A single reading lamp at the Clerk's desk: #FFB347, intensity 2, range 4. On S (the floor un-bows): ambient up to 0.35.",
+      "books": "Lead-cased grey ledgers (lead_sheet), red leather labels. Stratum IV band reads as oxblood on grey."
+    },
+    {
+      "id": "loop-stack", "name": "The Loop Stack", "handling": "recursive", "world": "the Returning Year (divergence 1816, the Year Without a Summer)",
+      "ward": "Fasten (join + book), taught by the iron-door plate. A bare ribbon hook inside the door is dressing only",
+      "concept": "loop_stack_concept.jpg",
+      "mood": "Snow inside, a cold June. Diaries, almanacs, letters; many near-identical copies in slightly different hands. Homely and wrong.",
+      "materials": ["frost_oak", "vellum", "cloth"],
+      "palette": [["snow", "#EEF2F6"], ["frost", "#A9C4D8"], ["1816 sky", "#8A96A3"], ["oak", "#6B4A2E"], ["candle", "#FFB347"], ["end-ribbon", "#141414"]],
+      "decals": ["snow_sill", "frost_rime", "water_tide"],
+      "decal_notes": "snow_sill on every sill but one (the H puzzle: the one bare window). frost_rime in window corners. water_tide where snow has melted on a shelf.",
+      "particles": [
+        ["Dust Motes", "tinted #EEF2F6, slow downward drift near the windows, as indoor snow (a 'Snow' preset would be nicer)"],
+        ["Candle Smoke", "at each desk candle"]
+      ],
+      "light": "Pale snow daylight through W1 windows: #DDE6F0, strength 1.2, low elevation. Environment ambient 0.3 tinted #8A96A3. Desk candles #FFB347, intensity 3, range 6, flicker 0.25. On S (for one minute it is 1817): window light warms to #FFE2B0 and the snow decals fade out.",
+      "books": "Diaries and almanacs in cloth and vellum, frost on the boards. Duplicates share a cover with small variations (cover variants make this cheap)."
+    },
+    {
+      "id": "lodestone-stack", "name": "The Lodestone Stack", "handling": "possession", "world": "the Directed Age (divergence 1784, the magnetism commission)",
+      "ward": "Quell (still + ink); the dead chain is cut",
+      "concept": "lodestone_stack_concept.jpg",
+      "mood": "Calm, orderly, too tidy. Navy cloth, brass compass-roses, iron filings combed into ferns toward the books. A low hum like a held breath.",
+      "materials": ["lodestone_cloth", "brass", "lead_sheet"],
+      "palette": [["navy cloth", "#1C2A4A"], ["worn thread", "#34466E"], ["filings", "#2A2A2E"], ["brass", "#C9A23A"], ["steel light", "#8FA3BF"], ["undo glow", "#E8C872"]],
+      "decals": ["filings_fern", "filings_door", "dust_patch"],
+      "decal_notes": "filings_fern under every Lodestone book's spine and in shelf corners, spines toward the fern's base. filings_door on the blank wall behind the Tablet Vault (the H puzzle and how the Stack is found). Almost no dust: the room is kept.",
+      "particles": [
+        ["Magic Wisps", "tinted #8FA3BF, slow, drifting toward the nearest Lodestone book; burst (world_particles_burst, 12) on the held book when an episode starts"],
+        ["Dust Motes", "none: the stillness is the point"]
+      ],
+      "light": "Still, cool and even. Environment ambient 0.3 tinted #8FA3BF; one shaded lamp per bay #FFB347 intensity 1.6 range 4 with flicker 0 (too steady). The 'cheap undo' glow on anything a book moved: emissive #E8C872 at 0.6 for 30 s, distinct from Stratum III's #7FA8FF. On S (the hum stops): ambient warms to neutral.",
+      "books": "Dark blue cloth (lodestone_cloth) with brass compass-roses on the boards; calm, beautifully printed. Stratum IV band."
+    }
+  ],
+  "superseded": {
+    "possession_stack_concept.jpg": "made before writing ruled the fourth stack as the Lodestone Stack; kept for the record",
+    "violet_morocco": "material made for that draft; a spare binding for later wings"
+  }
+}

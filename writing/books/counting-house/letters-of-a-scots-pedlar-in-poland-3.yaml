@@ -1,0 +1,77 @@
+schema: 2
+id: letters-of-a-scots-pedlar-in-poland-3
+kind: book
+status: draft
+title: "Letters of a Scots Pedlar in Poland to His Brother at Aberdeen, Part III"
+spine: "PEDLAR"
+author: "Thomas Gellie, pedlar and merchant, of the Scots brotherhood at Lublin"
+date: { year: 1649, display: "Kraków, 1648–1649" }
+
+stratum: 0
+class: 3
+division: 30
+mark: GEL
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [16, 10, 2]
+  mass_kg: 0.22
+  binding: "a small book of letters in limp tan calf, creased as if carried in a pack, though less rubbed than its fellows, tied round with a tan leather thong; the later letters on a better paper, one bearing the print of a wax seal; PEDLAR in ink down the spine, and the volume numeral (III.1 to III.20) in roman on a small plate at the head of the spine"
+  cover: "A small, soft book in tan calf, creased across the middle but cleaner than the other two, as if it had lived in a drawer and not a pack. A tan leather thong is wound twice round it, the end tucked under. PEDLAR is written down the spine in brown ink, in a steadier hand, with a little plate at its head for the volume numeral."
+  condition: sound
+  colour: "tan"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: letters-of-a-scots-pedlar-in-poland, index: 3, of: 3 }
+room: counting-house
+tells: [imprint-checks]
+
+text: |
+  *Kraków, the 1st of May, 1648.* Brother, I have a booth. It is in the Cloth Hall, the long hall in the middle of the great market, where the stalls stand in two rows under one roof and the merchants shout across the aisle at each other’s prices. My booth is as wide as a man with his arms out. I have stood in it with my arms out, to be sure.
+
+  Now I must ask a thing of you. To keep the booth past the year I must be made a burgher of Kraków, and the city will not make a Szkot a burgher until he proves he was lawfully born. So go to the Council of Aberdeen, with the minister, and ask for a birth-brieve under the town’s seal: that I am Thomas, lawful son of John Gellie, cooper, of the Gallowgate, and no vagabond.
+
+  The Poles believe every Szkot is a vagabond until they are shown paper. I do not hold it against them. Most of us were, and some of us are still, and the paper is how the rest of us stop. Send it by a Danzig ship and not by the Hamburg one, whose skipper reads everything.
+
+  ---
+
+  *Midsummer.* The King is dead, in the east, and the city is all in black. Black cloth has doubled in price, and I had none, and the Dundee man had a cartload, and I have not spoken to him since. The nobles are to meet at Warsaw in the autumn and choose another. Here they choose their kings as we choose a minister, and argue as long.
+
+  From the Ukraine the news is all of war. The Cossacks are risen, and the Scots of the eastern towns are come west with what they could carry, and the brotherhood at Lublin feeds them. I will not write more of it. You will have it in the gazettes, and I have it from the faces of the men who came.
+
+  There is a saddler’s daughter of Kleparz, outside the walls, named Zofia, who came to the booth for ribbon and corrected my Polish while I sold it. I said the price. She said *za drogo*. I said it was the price all the same. She said it was still *za drogo*, and paid it, and came back the next week to say so again.
+
+  ---
+
+  Her father has refused me twice: once because I am a Szkot, and once because I am not of his church. I am going a third time, with the birth-brieve if it comes and the booth’s rent paid a year ahead if it does not. The saddler says a third asking is greedy. Zofia says a third asking is Scots, and that he had better get used to it.
+
+  *Martinmas.* The birth-brieve came, with the Aberdeen seal on it the size of a bannock, and the Kraków councillors looked at the seal as if it might bite. They read it out in Latin, and I heard our father’s name in Latin, which he would have liked. I paid the fee and swore the oath, and was a burgher of Kraków by dinner.
+
+  *Advent.* The nobles have chosen the old King’s brother at Warsaw, and he is to be crowned here in January. The whole kingdom is coming to Kraków for it, and every lady in the kingdom will want a ribbon to be seen in. I have written to Danzig for every ribbon in Danzig. If the King is crowned without one of mine in the crowd, it will not be my fault.
+
+  ---
+
+  *Kraków, the 20th of January, 1649.* The King is crowned, the town is full of lords and their horses, and I have sold every ribbon I owned and two I had only promised. The grey horse is old now and does no work. He lives in the saddler’s yard at Kleparz and is spoiled by the saddler, who says he likes the horse better than the Scot.
+
+  *Candlemas.* The saddler’s household carried their candles to church and brought them home lit, shielding them with a hand the whole length of the Floriańska, and set one burning in the window of the loft for the rest of the night. It is for storms, Zofia says, and there were none; but she would not hear of its being put out. I stood in the cold yard with my own hand cupped round nothing, and was told I looked like a man warming himself at a conscience.
+
+  *Shrovetide.* The town has gone mad for a week, with sleighs and fiddlers and young men in sheepskins pretending to be bears, and the Cloth Hall has shut at noon three days running. I sold more ribbon in the first two mornings than in the fortnight after the coronation, to girls who wanted it in their hair for the dancing. Zofia went to a dance with her cousins and came home at midnight with her ribbon gone, and says it was well spent.
+
+  *Lent.* We eat herring, and bread, and a soup of peas that is very good, and I have not been so well fed since Aberdeen. On the first Friday the saddler set me at the head of his table, which is a thing he had not done in all my other visits, and asked me across the soup what a Szkot expects with a wife. I said, Pani Zofia. He said that was the wrong answer, and gave me the right one: a bed, a stove and a year’s rent in hand. I had all three, and he knew it.
+
+  *Holy Week.* The marriage-writing was drawn by a notary of the town, in Latin first and then in Polish, so that nobody may afterwards say what was meant. It has the booth in it, and the grey horse, and a feather-bed and six pewter plates on her side, and on mine the looking-glass, which the notary entered as *one mirror, small, much travelled*. The saddler read it twice through, and signed with the pen held like an awl.
+
+  *After Easter.* We were married on Low Sunday, before the elders of the brotherhood, and the saddler, and every Scots wife in Kraków, each of whom had a niece and forgave me. Zofia’s Scots is coming on. She has enough of it now to be cheated in, and she says it is the only language she has ever needed for that purpose.
+
+  *Whitsun.* Zofia has read my books. She found in the first week an error of two groszy in my favour, which she corrected, and one of eight in the Dundee man’s, which she did not, and says that a wife must know where her husband’s enemies keep their sums. My accounts are now in her hand and are legible for the first time since Lublin. I do not know whether to be glad or ashamed, and have settled for being fed.
+
+  *Corpus Christi.* The procession came through the market with the canopy and the boys scattering leaves, and every stall in the Cloth Hall stood shut and swept for an hour. It is the only hour of the year in which the merchants of Kraków are silent together, and it is a thing worth hearing. Afterwards the girls came for ribbon to wear to the supper, and I sold them till dusk and apologised to nobody.
+
+  *Midsummer Eve.* The girls of Kleparz and the Stradom floated wreaths with candles in them down the Vistula below the castle, to learn whom they would marry, and the river was full of little fires as far as the bridge. Zofia put in none, being already provided, and stood on the bank with her arm through mine and named the wreaths as they went. Several came ashore at the bend, and were fished out by boys.
+
+  *Michaelmas.* The council has fined three men of the Cloth Hall for a short ell, and I have been shown the town’s own measure, an iron rod let into the wall of the hall, which every buyer may lay a cloth against. It is shorter than ours, brother, by more than a hand, and I have been measuring my cloth by our long Aberdeen ell for a year without knowing that I was making the town a present. I shall mark the Aberdeen ell on a stick for you, so that you may know what we have both been giving away.
+
+  You ask whether I will come home now. I think I am home, brother, in two places, which is a Szkot’s whole fortune. The looking-glass from my first pack hangs at the back of the booth, where it sells the ribbons still. Zofia looks into it on her way past, and says it lies, and buys nothing.

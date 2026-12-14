@@ -1,0 +1,75 @@
+schema: 2
+id: a-line-from-each
+kind: book
+status: draft
+title: "A Line from Each"
+spine: ""
+author: "Zois, daughter of the tender of the brazier at Two Canals"
+date: { year: 1073, display: "Two Canals, the 1,098th to the 1,121st years of the Fire" }
+
+stratum: 4
+class: 8
+division: 70
+mark: ZOI
+form: ""
+
+language: pyre-script
+physical:
+  dimensions_cm: [11, 8, 1.5]
+  mass_kg: 0.06
+  binding: "a very small book of leaves cut from the blank ends of other people’s rolls, of every shade from cream to brown, sewn together with brown thread into a wrapper of plain brown linen; no title anywhere; a girl’s hand, small at first and steadier later; the linen browned and scorched at every edge, the cut leaves charred at their corners and glowing faintly, a thread of smoke when it is moved, and harming nothing it lies on"
+  cover: "A book small enough to close a hand round, in a wrapper of plain brown linen with no title and no mark on it. Its leaves are all different, cream and buff and brown, some wider than others, so that the fore-edge is ragged like a stack of offcuts, which is what it is. The linen is scorched brown at every edge, and the corners of the leaves are charred black and glow faintly red. A thin thread of smoke lifts from it when it is moved."
+  condition: worn
+  colour: "brown"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: hot
+    trigger: carry
+    ends: counter:douse
+    note: "Too hot to hold: the hand lets go at once, and it lies where it falls. Douse it, and it can be carried."
+yield: { read: 3, shelve: 1 }
+room: ash-stack
+tells: [hot]
+
+text: |
+  Zois, daughter of Pamonthes, tender of the brazier at Two Canals. One line from each, before it goes. Begun in the one thousand and ninety-eighth year, when I was nine. From a roll of the farm law, given to the fire in the month of sowing: *A ditch between two fields is owed by both.*
+
+  From a letter of a woman at Fig Landing to her sister, given at the new moon: *Bring the brown jug if you come, and not the other one, which leaks.* From a herdsman’s book of the north villages, given in the month of threshing: *A goat that will not be led will often follow.*
+
+  From a marriage contract of the lock village, very old, given in the month of the first figs: *and the bride brings a loom, two pots, and her grandmother, who is to have the room by the stair.* From a book of remedies, given in the high river: *For a child who will not sleep: warm milk, a dull story, and patience.*
+
+  From a will, given in the month of sowing: *To my brother, the good knife, since he has had it these ten years anyway.* From a roll of field boundaries of the north villages, given by the Censor Psais at noon: *from the dead palm to the white stone, and the stone is not to be moved again.*
+
+  From a codex of sums, given in the high river, the Censor saying it was the dullest thing he ever took: *If three men dig a ditch in four days, two men will dig it in six, and complain of it.* From a book of harvest songs, given in the month of threshing: *To be sung at the last sheaf, by the youngest, if she will.*
+
+  From a roll of the canal tolls, given in the month of threshing: *A boat with nothing in it pays nothing, and the toll-man is to look properly.* From a book of fables, given in the flood: *and the heron said nothing, which was wise.*
+
+  From a codex of a dyer’s colours, given at the month’s end, the Censor’s last: *Madder gives red on the first day, and brown to the impatient.* From a letter of a man of the lock village to his son, long ago, given by the Censor Tasoutis: *Mind your mother, and the boat, in that order.*
+
+  From a cookery book of the east bank, given in the month of the first figs: *Serve it in the brown dish, if you still have the brown dish.* From a builder’s notes, given in the month of sowing: *An arch stands because every stone in it wants to fall at once.*
+
+  From a traveller’s account of the hill provinces, given in the high river: *There the houses are of stone and the people of few words, and the bread is better than ours, which I did not say to them.* From a letter of condolence, given in the month of threshing: *He was a good neighbour, and his fence was always on his own side of it.*
+
+  From the account-book of a fig-grower, given in the month of the first figs: *Paid the boy to keep the birds off: two coppers. The birds did not care.* From a book of the old feasts of the river, given in the month of sowing: *and on that day the ferry is free, and nobody is to argue with the ferryman.*
+
+  From a list of the names of the lock village’s boats, given in the high river: *The Patient Heron, the Second Patient Heron, and the one that sank.* From a letter of a mother to a daughter newly married, given in the month of sowing: *Do not argue with him before breakfast, nor after, if you can help it.* From a roll of the weights of the market at Fig Landing, given by the Censor Psais at dusk: *A pound is what the seller says it is, until the buyer says otherwise.*
+
+  From a schoolbook of the Schools of the Ash, worn through at the corners, given in the month of threshing: *Write the letter ten times, and the tenth is yours.* From a song-book of the north villages, a lament for a cow, given in the flood: *She gave milk, she gave trouble, and she gave us all a reason to rise.* From a deed of a well, given in the month of the first figs: *the well is dug by the three houses, and is drawn by whoever is thirsty.* My father says it is the only fair deed he has ever seen.
+
+  From a boatwright’s list of timbers, given in the month of sowing: *Sycamore for the ribs, because it forgives the mud.* From a letter of a man to the clerk of the dues, given in the high river: *I enclose the fish I owe. It is not as fresh as it was when I began the letter.* From a book of riddles of the lock village, given by the Censor Tasoutis in the month of threshing: *What has a mouth and does not eat, a bed and does not sleep? The river.*
+
+  From a book of names, given in the month of the first figs: *Not the name the aunt wants, and not the name the uncle wants. The third, then.* From a roll of the rules of a reed-cutters’ company of the north villages, given in the high river: *Whoever is last to the boat carries the lunch, and no argument.* From a gardener’s book of the east bank, given at the month’s end: *Plant the beans by the wall, and the wall will thank you in its own time.*
+
+  From a letter of a woman of Fig Landing to the man who mends her roof, given in the flood: *I do not mind that you are late. I mind that you are cheerful about it.* From a book of the market laws of the lock village, given in the month of sowing: *No one is to sell a fish and call it a better fish.* From an old man’s account of his own wedding, written in his seventieth year, given by the Censor Tasoutis in the month of threshing: *I remember the music, and that it rained, and that she laughed.*
+
+  From a roll of the farm law, given in the high river: *A man who finds a lost goat keeps it three days, and feeds it, and then asks about.* From a codex of a doctor of the east bank, given in the month of sowing: *If the patient is better by morning, take the credit; if worse, take the blame; if the same, take a little of both.* From a list of what a household owes the neighbours, given in the month of the first figs: *an onion, a favour, a lamp, a kindness, and the loan of a ladder, which I have.*
+
+  From a carter’s book of the roads of the river provinces, given by the Censor Tasoutis at noon: *There is a bad step at the third bridge. Everybody knows it, and nobody mends it, and everybody steps over it.* From a woman’s letter to her brother, the lock village to the north, given in the month of threshing: *Mother is well, and says you are not to worry, and has told me to tell you to worry.* From a book of boat-songs, given in the flood: *Row, row, the river knows the way, and so, they say, do you.*
+
+  From a letter of a girl to her cousin, given in the month of the first figs, the last few lines torn: *and I told her I would not, and then I did, and she said nothing, which was worse.* From a grammar of the north villages’ speech, given in the high river: *The word for ‘yesterday’ is the same as the word for ‘a long time ago’, and the children say it makes no difference.* From the notes of a man who counted bridges, given in the month of sowing: *Eleven in the district. Three are worth the crossing.*
+
+  Nothing came in for most of a year. Then a letter of a man at Upper Reed to his son, given in the high river: *The roof is mended. Come and look at it.* From a list of a household’s goods, given the same day: *one lamp, good; one lamp, bad; one lamp, my mother’s.*
+
+  From a roll of the farm law, the last of them, given by the Censor Tasoutis in the month of sowing, in the one thousand one hundred and twenty-first year: *A path the whole village walks is the village’s, however it began.* From this one, when it goes: *My father kept the brazier well, and swept slowly.*

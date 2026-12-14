@@ -1,0 +1,31 @@
+{
+ "bmat": 1,
+ "base_color": [
+  1,
+  1,
+  1
+ ],
+ "base_maps": [
+  "bind_lead-stack_00.jpg",
+  "bind_lead-stack_01.jpg",
+  "bind_lead-stack_02.jpg",
+  "bind_lead-stack_03.jpg",
+  "bind_lead-stack_04.jpg",
+  "bind_lead-stack_05.jpg",
+  "bind_lead-stack_06.jpg"
+ ],
+ "atlas": [
+  4,
+  2
+ ],
+ "atlas_pad": 4,
+ "regions": [
+  "bind_bands",
+  "bind_numerals"
+ ],
+ "wrap": "clamp",
+ "metallic": 0.0,
+ "roughness": 0.72,
+ "sheen": 0.001,
+ "sheen_tint": 0.001
+}

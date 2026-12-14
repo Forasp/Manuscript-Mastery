@@ -1,0 +1,71 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_ScriptoriumInkGrindingTableWithPigment_0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.593917,
+        0.157442,
+        0.401659
+      ],
+      "pos": [
+        0.001566,
+        0.157753,
+        0.001714
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_ScriptoriumInkGrindingTableWithPigment_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.58467,
+        0.154548,
+        0.425638
+      ],
+      "pos": [
+        0.004855,
+        0.475531,
+        0.032887
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_ScriptoriumInkGrindingTableWithPigment_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.628174,
+        0.157427,
+        0.464542
+      ],
+      "pos": [
+        0.001413,
+        0.787534,
+        -0.003149
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

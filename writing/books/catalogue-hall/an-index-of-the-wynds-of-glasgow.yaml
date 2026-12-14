@@ -1,0 +1,76 @@
+schema: 2
+id: an-index-of-the-wynds-of-glasgow
+kind: book
+status: draft
+title: "An Index of the Wynds, Closes, Vennels and Lanes of Glasgow, for the Use of Carters and Strangers"
+spine: "WYNDS"
+author: "Peter Muirhead, carrier, of the Gallowgate"
+date: { year: 1822, display: "Glasgow, 1822" }
+
+stratum: 0
+class: 0
+division: 40
+mark: MUI
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [15, 10, 2]
+  mass_kg: 0.18
+  binding: "a squat pocket octavo in rough grey-brown boards gone soft at the corners, printed for the author by a Trongate jobbing printer, the index set in three narrow columns; a cart-horse’s hoof-shaped stain on the back board; WYNDS in black on a paper label on the spine, and the part numeral in roman on a small plate at the head of the spine"
+  cover: "Rough grey-brown paper boards, furred and rounded at the corners from a coat pocket, with a dark horseshoe print on the back board where a shod hoof once set down on it in the wet. A small paper label on the spine, WYNDS in black capitals, a little askew. The front board is blank except for a carter's thumbmark of axle-grease."
+  condition: worn
+  colour: "grey-brown"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: catalogue-hall
+tells: [imprint-checks]
+
+text: |
+  *An Index of the Wynds, Closes, Vennels and Lanes of Glasgow, for the Use of Carters and Strangers, by Peter Muirhead, carrier, of the Gallowgate, who has backed a cart into most of them and got it out of all but two.* Set down by the street each opens from, and along each street from the top.
+
+  *For strangers.* A *wynd* is a lane meant for a cart, and sometimes fit for one. A *close* is a passage between two lands into the court behind, and is for feet. A *vennel* is a narrow lane. A *pend* is a close with a house built over its mouth, and the one to mind your head in. A *land* is a tenement, not a field.
+
+  **High Street, west side.** *Bell’s Wynd.* A cart will go in at the High Street, and will come out at the Candleriggs if nothing comes the other way, and something always does. Do not attempt it in the dark, and do not attempt it on a Saturday, when the whole wynd is out on the steps.
+
+  ---
+
+  **High Street, east side.** *Blackfriars Wynd,* by the College. A cart will go in with the horse’s agreement, and not without. *The Old Vennel.* Barrows only. *Craig’s Close,* through a pend so low that it took the hat off a minister of the Tron one wet Sabbath, and he did not go in after it. A barrow, stooping.
+
+  **High Street, upper end.** *The Bell o’ the Brae,* the steepest pull in the city: two horses to a load of coals, or one horse and a carter who pushes. *The Drygate* and *the Rottenrow,* to the Cathedral, both wide enough. The Rottenrow is a street and not a row, and is not rotten, though it was wet.
+
+  **At the Cross,** where the four streets meet, and the Tolbooth steeple stands over the lot. Every distance a carter gives is from the Cross, and a mile from the Cross is a mile of mud. Carts stop here to ask the way, and are told by those who have never driven one.
+
+  **The Trongate, south side.** *The Old Wynd* and *the New Wynd,* running down side by side towards the Bridgegate. The New Wynd is the wider and the Old Wynd the older, though not by so much as the names would have you think. A cart will go down either and come up only the New. Mind the fleshers’ sheep on a Tuesday.
+
+  **Stockwell Street,** running down from the Trongate to the Bridge. A cart may go the whole length, but the closes on the west side are all pends and all low, and the east side’s are wider. The market-women at the foot will not move for a horse, and will for a minister, and I have never yet carried one. **King Street,** from the Trongate to the Bridgegate, a decent width, with the meal market at its foot and no close in it worth the name.
+
+  ---
+
+  **The Trongate, north side.** *The Tontine Close,* behind the Tontine, for the coffee-room: carts on weekday mornings, none after noon, by the waiters’ wish. *Spreull’s Court,* a handsome court behind a handsome land, with room in it to back a cart about, which is rarer in this city than a dry summer.
+
+  **The Saltmarket.** Closes on both sides, every one full: of washing, of children, of hens. *The Pump Close,* with a pump at the foot, the best water this side of the Cross, and a line of women with stoups (water-pails) at six. A barrow only. *Sclater’s Close.* Will take a cart. Will not take a cart and the women.
+
+  **The Candleriggs,** a wide street with a market at its head, where Bell’s Wynd comes out. It is the one street in the old town where two carts can pass, and is therefore always full of carts that have not. Go in at the south end, in the forenoon, and be out by noon.
+
+  **The Bridgegate,** which all who live there call the Briggait. Closes run down from it to the river, and the river comes up them twice in a bad year, unasked. Carts go down for coals off the gabbarts (the river barges) at the slip, and come up slow. The Merchants’ Steeple stands over the lot, and is the best mark in the city for a stranger who has lost the Cross.
+
+  **The Broomielaw,** the quay, where the coals and the herring come ashore, and the steam-boats lie. They came in my time, and the horses have not yet forgiven them. Carts come down by Jamaica Street and go back up loaded, and wait for no one, and I have waited for them all. A steam-boat’s whistle at the wrong moment will empty a cart-shaft of its horse.
+
+  ---
+
+  **The Gallowgate, south side, going out.** My own street, and I will be fair to it. *Saracen Lane,* by the inn of the Saracen’s Head: coaches, and a cart if the coaches are out. *Burnt Barns,* called after a fire before my grandfather’s time, and with no barns in it now, burnt or whole. Over the Molendinar, which runs under the street, and in a wet week over it.
+
+  **The Gallowgate, further out.** Past the Burnt Barns the street opens, and the closes give way to the gardens and the farm roads: Camlachie, the Tollcross, and the carts from the east with turnips and with nothing else. They will back into any close that has a gap, and any gap that has a close. I have not set these down; they are not mine, and they are not wynds.
+
+  **The Gallowgate, north side.** *The Back Close,* which is two closes with one name, a dozen doors apart, neither of which will own the other. I enter it twice. *Back Close (the first),* by the wright’s shop: a barrow. *Back Close (the second),* by the cooper’s: a short cart. A carter sent to the Back Close should ask which, and a stranger should ask a carter.
+
+  **Argyle Street.** Where the old town ends and the new begins: wide, paved, and without a wynd in it, which I have set down because a stranger will look for one. Carts going west by it meet no pend and no pump, and no one to talk to. I go by it when I must, and come back by the Trongate when I may.
+
+  **The Green,** below the Saltmarket, where the washing is laid out to dry. A cart may cross it by the road at the foot, and may not leave the road, and the washerwomen have the day for it and I have not. Cattle graze it in the summer, and a bull once stood in the road for most of a morning, and no one would say it was in the wrong.
+
+  *On what a wynd will take.* A close of a yard takes a barrow, of two yards a hand-cart, and of three a cart if the carter is careful. I measure by my own axle, which is the best rule I know, since it is the first thing to stick. The hubs come second, and are what a wall remembers.
+
+  *To strangers in general.* Ask a carter, not a porter: the porter knows where the door is, the carter knows whether you can get to it. The city is going west, in wide straight streets where a cart may go anywhere and a stranger cannot lose himself, which is a great convenience and no pleasure at all. The wynds I have set down as they stand in 1822, for my horse’s sake and yours.

@@ -1,0 +1,147 @@
+{
+ "_doc": "The keeper's bedroom: swappable furnishings (writing's the-box-room-list). slot -> where it goes, the default (null = empty), the variants (one glb each). Cosmetic; gates nothing. Game core sets how many slots the player may change. Written by art/blender/scripts/build_bedroom.py.",
+ "slots": {
+  "bedspread": {
+   "socket": "SM_KeepersBedroomFourPosterBed/SOCKET_Bedspread",
+   "default": "SM_Bedspread_Patchwork",
+   "variants": [
+    "SM_Bedspread_Patchwork",
+    "SM_Bedspread_Indigo",
+    "SM_Bedspread_Tartan",
+    "SM_Bedspread_Linen"
+   ],
+   "names": {
+    "SM_Bedspread_Patchwork": "patchwork",
+    "SM_Bedspread_Indigo": "indigo",
+    "SM_Bedspread_Tartan": "Selvar tartan",
+    "SM_Bedspread_Linen": "undyed linen"
+   },
+   "extra": [
+    "SM_Bedspread_Honeycomb"
+   ],
+   "note": "writing's four quilts (rooms.md \u00a7 32, the-furnishings-list)"
+  },
+  "blanket": {
+   "socket": "SM_KeepersBedroomFourPosterBed/SOCKET_Blanket",
+   "default": "SM_Bed_Blanket_Blue",
+   "variants": [
+    "SM_Bed_Blanket_Blue",
+    "SM_Bed_Blanket_Grey"
+   ],
+   "folded": {
+    "SM_Bed_Blanket_Blue": "SM_Blanket_Folded_Blue",
+    "SM_Bed_Blanket_Grey": "SM_Blanket_Folded_Grey"
+   },
+   "note": "make-the-bed step 2; the blue one in winter (aired-on-the-second)"
+  },
+  "curtains": {
+   "socket": "layout marker bedroom.curtain-rail",
+   "default": "SM_WindowCurtains_Blue",
+   "variants": [
+    "SM_WindowCurtains_Moss",
+    "SM_WindowCurtains_Rust",
+    "SM_WindowCurtains_Storm"
+   ],
+   "names": {
+    "SM_WindowCurtains_Moss": "moss green",
+    "SM_WindowCurtains_Rust": "rust",
+    "SM_WindowCurtains_Storm": "storm grey"
+   },
+   "extra": [
+    "SM_WindowCurtains_Blue",
+    "SM_WindowCurtains_Chintz",
+    "SM_WindowCurtains_Linen"
+   ],
+   "mess": "SM_WindowCurtains_Heap",
+   "note": "writing's three curtains"
+  },
+  "rug": {
+   "socket": "layout marker bedroom.rug",
+   "default": "SM_Rug_Turkey",
+   "variants": [
+    "SM_Rug_Turkey",
+    "SM_Rug_Indigo",
+    "SM_Rug_Rush"
+   ],
+   "names": {
+    "SM_Rug_Turkey": "Turkey red",
+    "SM_Rug_Indigo": "indigo",
+    "SM_Rug_Rush": "plain rush"
+   },
+   "extra": [
+    "SM_Rug_Rag"
+   ],
+   "note": "writing's three rugs"
+  },
+  "jug": {
+   "socket": "SM_Washstand/SOCKET_Jug",
+   "default": "SM_Jug_White",
+   "variants": [
+    "SM_Jug_White",
+    "SM_Jug_Willow"
+   ],
+   "note": "an item the keeper puts back (keepers-bedroom.jug); SM_JugBasin_* is the pair as one, kept for scenery"
+  },
+  "basin": {
+   "socket": "SM_Washstand/SOCKET_Basin",
+   "default": "SM_Basin_White",
+   "variants": [
+    "SM_Basin_White",
+    "SM_Basin_Willow"
+   ],
+   "note": "an item the keeper puts back (keepers-bedroom.basin)"
+  },
+  "pegs": {
+   "socket": "layout marker bedroom.pegs",
+   "default": "SM_PegRail",
+   "variants": [
+    "SM_PegRail"
+   ],
+   "note": "the wardrobe pegs: SOCKET_Peg_1..3 hold the nightshirt and cardigan"
+  },
+  "lamp": {
+   "socket": "SM_SideTable/SOCKET_Lamp",
+   "default": "SM_Lamp_PaperShade",
+   "variants": [
+    "SM_Lamp_PaperShade"
+   ],
+   "note": "keepsake lamps (the Reading Room's green-shaded one) join this slot later"
+  },
+  "picture_1": {
+   "socket": "layout marker bedroom.decor-wall-1",
+   "default": null,
+   "variants": [
+    "SM_Picture_Harbour",
+    "SM_Picture_Owl"
+   ]
+  },
+  "picture_2": {
+   "socket": "layout marker bedroom.decor-wall-2",
+   "default": null,
+   "variants": [
+    "SM_Picture_Harbour",
+    "SM_Picture_Owl"
+   ]
+  },
+  "decor_mantel": {
+   "socket": "SM_Grate_Small/SOCKET_Mantel",
+   "default": null,
+   "variants": [],
+   "note": "for keepsakes (the music box, the money box, the globe)"
+  },
+  "footstool": {
+   "socket": "layout marker bedroom.footstool",
+   "default": null,
+   "variants": [
+    "SM_Footstool"
+   ]
+  },
+  "bed_steps": {
+   "socket": "layout marker bedroom.bed-steps",
+   "default": null,
+   "variants": [
+    "SM_BedSteps"
+   ]
+  }
+ }
+}

@@ -1,0 +1,71 @@
+schema: 2
+id: reading-made-pleasant-in-the-phonetic-letters
+kind: book
+status: draft
+title: "Reading Made Pleasant, in the Phonetic Letters, with the Morals Amended"
+spine: "READING MADE PLEASANT"
+author: "Silas Marrable, of the Phonetic Society, after Mrs Honoria Blewitt"
+date: { year: 1872, display: "London, 1872" }
+
+stratum: 0
+class: 4
+division: 30
+mark: MAR
+form: ""
+
+language: english
+rewrite_of: reading-made-pleasant
+physical:
+  dimensions_cm: [17, 11, 0.8]
+  mass_kg: 0.1
+  binding: "twenty thin school books in mustard-yellow limp cloth, much finger-marked, a printed frieze of strange new letters running round the edge of each front; READING MADE PLEASANT with an edition star printed on the front, and the step numeral in roman on a plate at the head of the spine"
+  cover: "Limp mustard-yellow cloth, soft and a little greasy with handling, the corners curled. Round the edge of the front runs a printed black border made of unfamiliar letters, some like ordinary ones with an extra hook or bar, some like nothing at all, set close in a frieze. In the middle, in plain black capitals, READING MADE PLEASANT, a small printed star beside it, and below, smaller, IN THE PHONETIC LETTERS. A child’s pencil has gone over one of the strange letters several times, very hard."
+  condition: worn
+  colour: "mustard yellow"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: scriptorium
+tells: [imprint-checks]
+
+text: |
+  **PREFACE.** This edition of Mrs Blewitt’s primer is printed in the Society’s forty letters, one for every sound of English and only one, so that a child reads in a twelvemonth what the old spelling takes four years to teach. The London School Board has adopted it for trial in its infant schools, in place of hers. I have kept her lessons, and amended each where the story disagreed with its moral.
+
+  **STEP I. Lesson 1. The Hen.** See the hen. The hen is red. The hen has an egg. We will eat the egg. *The hen is told.* (Editor’s note: Mrs Blewitt’s text has ‘The hen is not told’. A primer may not teach deceit, even to a hen. The hen is now told, and is content.)
+
+  **Lesson 2. The Pig.** See the pig. The pig is fat, and his sty is clean, and the straw is dry. The man is at the gate with a pan, and the pig is called, and comes. (Mrs Blewitt leaves the pig in the mud and tells the child to look at the gate. A child who is taught to be glad and to watch the gate has been taught to fear a pan. The pig is now taught to come when called, and is fed.)
+
+  **Lesson 4. The Dog and the Bun.** Rob has a bun. The dog has no bun. Rob breaks the bun in two and gives the dog half, and both are glad. (The former text had Rob give away the whole and be sad, which teaches a child that kindness is a loss. Halves are kinder, and better arithmetic.)
+
+  **Lesson 6. The Top.** Ned has a red top. He spins it on the mat. He does not spin it on the step, and the cat, which is asleep by the fire, is not spun upon. (The former text spins the top on the cat and forbids it afterwards, which teaches the act and the rule in one breath. The rule now comes first. The cat is better for it, and has been seen to say so.)
+
+  **STEP II. Lesson 1. The Lazy Boy.** Step II brings in the long sounds, each with its own letter, so that the child need never guess again whether two letters are the sound in *bread* or in *bead*. Jack would not get up. His mother called him once, and he got up, and was in time for school. (Mrs Blewitt let him watch a fly all day. A fly is not an education.)
+
+  **Lesson 3. The Clock.** Father had a clock, and every morning he wound it. Willie asked to wind it, and Father showed him how, and stood by. The clock was wound just enough, and Willie was told that a clock is wound as it is shown. (Mrs Blewitt lets Willie wind it too far and stop it. The joke about a pudding is hers and not the Society’s. A child is not to learn that a clock may be stopped by a want of instruction. He is now instructed.)
+
+  **Lesson 6. Do Not Climb.** Ann was told not to climb the wall, and did not. Her teacher told her what was on the other side: a river, a mill, a church and the sea. Ann has no lump on her head. (In the former text the child climbs, falls, and is rewarded with the view, which is the reverse of the moral and a great deal more persuasive.)
+
+  **Lesson 9. The Rainy Day.** It rained all day, and the children were shut in. Kate drew a house on the slate, and Tom drew a bigger house, and Baby was given a crust, and not the chalk. At four o’clock the rain stopped, and they put on their boots and went out. (In the former text the garden is all mud, Baby is sick, and nobody says it was a bad day. We hold that a day should be said to be good or bad, and that if it was good the child should be told why. It was good. Chalk is not food.)
+
+  **Lesson 11. The Good Girl.** Mary was always good. She did her sums and kept her pinafore clean, and one day the inspector from the Board spoke to her and asked her the forty letters, and she knew them all. At the end of the year she was given a prize. (Mrs Blewitt had nobody speak to her at all, which is not encouraging. The prize is still this book.)
+
+  **STEP III. Lesson 3. The Penny.** Willie found a penny in the road. He thought of sweets. Then he thought of the poor, and gave the penny to the poor at once, and went home glad. (The former text leaves him standing in the road. The Society has had letters from parents asking whether he is still there. He is not. He has gone home.)
+
+  **Lesson 5. The Clever Dog.** Tray could shut the door and fetch the paper, and sit up when the vicar called. He was also taught to leave the roast alone, and he left it. “That is learning to some purpose,” said the vicar, and gave Tray a bone, which was his own. (The former text finds the dog’s education come to little, and does not say how he was taught, which is the whole trouble. A dog is taught as a child is taught: a short lesson, and a reward at the end of it.)
+
+  **Lesson 8. The Broken Jug.** Who broke the jug? Kate broke the jug, and said so, and Mother kissed her and swept it up. (In Mrs Blewitt’s text nobody owns to it and nobody has any milk. A primer must not leave a jug unaccounted for. The child will see that *Kate* and *cat* begin here with one letter, as they begin with one sound.)
+
+  **Lesson 10. The Letter.** Mary wrote to her aunt, and told her that she was well and that the weather was fine, which was so, for the rain had stopped. She said that she had lost her thimble and been sent to bed without her supper, and that she was sorry for both. The aunt wrote back that she was glad to be told the truth, and sent a thimble. (Mrs Blewitt’s Mary writes only the good news, and is rewarded for it. A primer that praises a letter for what it leaves out will produce a great many letters of that kind.)
+
+  **Lesson 12. The Boy Who Read.** Harry read every book in the new letters in the house, then in the school, then in the parish, which was four. His eyes were not hurt, and his prospects were improved. (The number is small at present. The Society is supplying the want, and subscribers of a guinea receive the series as it appears.)
+
+  **STEP IV. Lesson 2. The Honest Woodcutter.** A woodcutter dropped his axe into a river. A spirit of the water rose with a golden axe, then a silver, and he said that neither was his. So it gave him his own axe, and the gold and the silver besides. (This is the fable as the ancients told it. Mrs Blewitt took the reward away and left the poor man thinking.)
+
+  **Lesson 4. The Fox and the Grapes.** A fox saw some grapes hanging high on a vine. He jumped, and missed, and jumped again, and missed. Then he asked the farmer for a ladder, and the farmer, who had watched it all, lent him one on condition that it was brought back. (The ancients leave the fox sour. Mrs Blewitt adds a crow, who eats the grapes, which is a moral in favour of crows. The Society prefers a fox who learns the use of a ladder, and a farmer who is not afraid of foxes.)
+
+  **Lesson 7. Contentment.** A little mouse lived in a wall. A great rat came by and said, “Is this all?” “Yes,” said the mouse, “and it is enough,” and the rat went away ashamed. (In the former text the mouse looks about, sees that it is all, and is not consoled. A child is not to be left with a mouse in that condition.)
+
+  **Lesson 11. The Candle.** A candle stood on a table and gave light to the whole room. “I shall be gone by morning,” said the candle, “and you will still be here.” “Yes,” said the table, “and I shall be glad of you tomorrow, for there is another in the box.” The candle burned on, content. (The former text leaves the candle proud and the table unkind, with no consolation but necessity. A candle should be left with a reason. The box is the Society’s addition, and has been in every schoolroom since 1840.)
+
+  **Lesson 15. The Last Lesson.** Now you can read, in forty letters, every sound you will ever say. You will meet the old spelling on the fronts of shops and the sides of omnibuses, and find it disorderly. Be patient with it. It is very old, and was never taught better. By the time you are grown it will be gone, and you will have to explain it to nobody.

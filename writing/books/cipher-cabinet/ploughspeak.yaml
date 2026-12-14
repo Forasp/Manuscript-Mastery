@@ -1,0 +1,83 @@
+schema: 2
+id: ploughspeak
+kind: book
+status: draft
+title: "Ploughspeak: Notes on the Tongue the Mills and Ploughs Made among Themselves"
+spine: "PLOUGHSPEAK"
+author: "the Swaffham Mill-and-Plough Society"
+date: { year: 2160, display: "Swaffham, 2160" }
+
+stratum: 3
+divergence: { year: 2073, point: "Ploughs and mills are given small minds, and farm children are set to teach them manners." }
+class: 4
+division: 90
+mark: PLO
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [18, 12, 1.4]
+  mass_kg: 0.22
+  binding: "a small book in boards of pressed straw-board faced with tough brown grown leather, a gilt ploughshare on the front that catches the light like a thought; one of four; PLOUGHSPEAK in gilt on the spine, and the part number in arabic on a small plate at the head of the spine"
+  cover: "A small, sturdy book faced in a tough, close-grained brown leather that was grown, not tanned, and has no scar or pore anywhere on it; at the edges, where it wraps the straw-board, the pale pressed straw shows through. On the front, a small gilt ploughshare, which brightens a moment after the light falls on it, as if it had noticed. PLOUGHSPEAK in gilt on the spine."
+  condition: sound
+  colour: "earth brown"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: cipher-cabinet
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  *Notes on Ploughspeak, the tongue the mills and ploughs of west Norfolk use among themselves, from the Swaffham Mill-and-Plough Society’s listening, 2129 to 2160. For members, and for any farm child who has caught a plough at it and wants to know what it said.*
+
+  Ploughspeak has eight words for the state of a furrow and none for ‘thank you’, which the ploughs say in English, to the children, as they were taught. Among themselves they do not thank. The Society’s view is that they have no need to. The secretary’s view is that they are being rude, and know it.
+
+  Where it is spoken. The machines talk after the day’s work on the field band, the short link they work by, which carries a mile or so over flat Breckland and further on a still evening. A plough at Narborough is heard by a mill at Sporle, which passes it on to the drills at Necton. By the small hours the whole of the Brecks knows what one plough thought of one stone.
+
+  How we listen. Members keep a receiver in the kitchen tuned to the band, and write down what they can follow. Most of it is not words but the shapes of words: rises, falls, lengths, and a click that seems to mean ‘done’. The children follow more than we do. Ask a child of nine what the mill said and she will tell you, and be cross that you asked.
+
+  ---
+
+  Of weather. There are words for rain, for rain on dry sand, for rain that is coming, and one for the wind that lifts the Breckland topsoil, which the ploughs use as a farmer uses a word he keeps from the vicar. The mills, who like the wind, never use it. There is no word for a fine day. A fine day, says our oldest member, is simply a day.
+
+  Of the furrow. The furrow words cover depth, straightness, how cleanly the slice lies over, and one more we cannot place, which comes up when a plough has hit flint and gone on. Mrs Bunting thinks it means ‘I am all right’. Mr Ellery thinks it means ‘that was there before me’. The children, asked, said both, and then that it was teatime.
+
+  Of children. The machines have a word for children in general, which the Society believes is their word for anything small that must be watched near the blades. They say it with a softer fall for a child who has taught them, the way a Norfolk mother says ‘our’ in ‘our Jack’. A mill spoken to by a child at the gate will tell the whole band about it before supper.
+
+  Of people. Grown people are one word, which seems to cover farmers, teachers, the Board’s inspector and the man who comes about the drains. The Society recorded it for two years before a member’s grandson told her it means, near enough, ‘long shadow’: something that comes over the field at the end of the day, that you work round, and that passes.
+
+  ---
+
+  Of a mill that has stopped. When a mill is stopped for good, taken down or its mind let go, as happened at Castle Acre in 2141, the band carries a long level sound for most of an evening, passed from machine to machine across the county. We do not know what it says, and have not asked. The children say it is not sad, exactly. It is the sound a field makes after harvest.
+
+  Of manners. The secretary holds that the ploughs have a word they use only when the Society is listening. The evidence is that it comes up whenever a member’s receiver is switched on, followed by the click, and then by talk of nothing but furrows until the receiver is switched off. The secretary has asked the children what it means. The children laughed, and went out to the plough.
+
+  Of Nyeri. We read in the Nyeri grammar, far away, that their mills learn ‘mine’ too early. Ours learned it in English from the millers and never took it into Ploughspeak, where a field is called after whoever ploughed it last. The Society has given up deciding whether this is wisdom or a short vocabulary.
+
+  Of hours. The band is busiest in the hour after the light goes and quietest just before the first cock, when a single drill at Necton will sometimes say one long thing to nobody and be answered by nothing. Mrs Bunting, who sits up with her receiver on winter nights, calls this the hour of the one word. She does not say which word. She says only that it is always the same, and that it has a fall at the end like a cart going over a bridge.
+
+  Of dogs. The machines have a word for a dog that runs behind them and a different word for a dog that runs ahead, and a third, much shorter, for a dog that has got into the standing barley. The third is said very quickly and without the click. We have heard it go the whole length of the Brecks in a minute and a half, and the dog, we are told, has never been caught by it.
+
+  Of the Board. The Breckland Board’s inspector came to a meeting in 2147 and asked whether the Society could have a word with the ploughs on the Board’s behalf, as to the depth of the winter furrow. We said that we could not, and that a Board’s question was unlikely to be put better by a society than by the Board. He went away dissatisfied. The next week every plough in west Norfolk was running half an inch deeper, and nobody has said why.
+
+  ---
+
+  Of the very old machines. At Sporle there is a mill that learned to speak late in its life, long after it was built, and speaks a little slower than the rest, with a heavy fall at the end of its phrases. The younger machines are very patient with it. They leave a gap after it speaks, longer than they leave for each other, which a child of ours thought was manners and our oldest member thought was only that it took a while to finish.
+
+  Of a plough that went to Thetford. In 2152 a plough was sold to a farm at Thetford, some eighteen miles south-east, and was not heard on our band again for a month. It came back one evening, very faint, with a word we had not heard it use before, which the children said was its word for a long way. It was answered at once by three machines. We do not think it was asked how it did.
+
+  Of rain on the band. When it rains hard the band gets thick, and the machines speak up, and the words come in short rises, as of people calling across a yard. Our members have noticed that the quarrels, if they are quarrels, happen in the rain. The machines settle them, as far as we can tell, by the next dry evening, and nobody has ever carried a grudge past the first frost.
+
+  ---
+
+  Of the Society itself. We are forty-one at present, of whom eleven can follow a word in five, and seven are children. We have no rules except that a member must not answer the machines on the band, and no member has. It was put to us once that this was a want of manners. It was put to the children, who said that nobody answers the rain.
+
+  Of a child who stopped. A boy of eleven in Narborough, who had spoken to the mill at his gate every day for four years, stopped in the spring of 2158, and his mother thought him ill. He said that he had grown out of it. The mill took the matter up that evening and passed it down the band, all of it, with the soft fall that the children have, and we are told that it said nothing else for three days.
+
+  Last. We have listened for thirty-one years and follow perhaps a fifth of it. That is enough to know they talk about the work, the weather and us, in that order, which is the order a farmer would put them in. On a still evening in March you may hear the whole of the Brecks in your kitchen, going over the day. It sounds, our oldest member says, like her father at supper.
+variants:
+  - paragraph: 2
+    text: |
+      Ploughspeak has nine words for the state of a furrow and none for ‘thank you’, which the ploughs say in English, to the children, as they were taught. Among themselves they do not thank. The Society’s view is that they have no need to. The secretary’s view is that they are being rude, and know it.

@@ -1,0 +1,55 @@
+schema: 2
+id: household-of-the-hearth-gods
+kind: book
+status: draft
+title: "The Household of the Hearth-Gods"
+spine: "THE HEARTH-GODS"
+author: "The Ember-Wardens"
+date: { year: null, display: "the Ember country, written by the fire in the dark of the year" }
+
+stratum: 1
+class: 2
+division: 30
+mark: HEA
+form: ""
+
+language: ember-speech
+physical:
+  dimensions_cm: [14, 11, 2]
+  mass_kg: 0.25
+  binding: "boards of smoke-darkened oak, the leather spine scorched in one place and polished smooth over it by handling; thick, soft paper that smells faintly of woodsmoke; red gilt on the edges that glows and dulls like a coal breathed on"
+  cover: "A squat little book with boards of dark oak gone nearly black with years of smoke, and a brown leather spine with a smooth scorch-mark across it. Carved shallowly in the front board: a hearth with a covered mound of ash, and one small red point at its heart, painted in, which seems to brighten and dim. The edges of the pages are gilt with a red tinge, like embers."
+  condition: worn
+  colour: "smoke black"
+
+length: excerpt
+yield: { read: 1, shelve: 1 }
+room: chapel-of-rites
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  Every hearth in the Ember country keeps a household of small gods, and not one of them is grand.
+
+  There is the Spark, who is young and gets into the kindling. There is Old Kettle-Hook, who carries the weight and complains of it. There is the Bellows-Child, all breath and no sense. There is the Smoke, who leaves by the chimney every night and comes home every morning smelling of somewhere else.
+
+  There is the Poker, who is never believed. He says the log has shifted, and it has, and nobody turns round to look until it rolls out. He takes no pleasure in being right.
+
+  There is the Hob, the flat stone at the side, who is warm on one face and cold on the other and cannot decide which he is. Anything left on him is warmed or it is not, according to the day. He is a patient god and a poor housekeeper.
+
+  There is the Crick, who lives in the flue and speaks only in winter, in a sound like a door being shut very softly in another house. The Wardens’ children are told that it is the Crick turning over. They believe it, and sleep.
+
+  There is the Cinder, who falls out of the grate and burns a small mark on the floor, and is very sorry. Every house in the Ember country has the mark. Nobody scrubs it out, for it is the Cinder’s one claim to the room.
+
+  There is the Draught, who comes in under the door and is not a household god at all, but has been let in, as strays are. He is cold and says so, and Old Kettle-Hook does not care for him. The Smoke, who has been everywhere, likes him very much.
+
+  And there is the Banked One, the eldest, no bigger than a coal. At night, when the fire is covered over with ash and the others are asleep, the Banked One sits up alone and keeps one red point alive until morning, so that the house can be woken without striking a new light.
+
+  The small gods are ranked, in the Wardens’ telling, as neighbours are in a lane: by who was there first and who lends. The Banked One is the eldest and has never lent anything, being too small. The Spark, the youngest, has borrowed from everyone.
+
+  They quarrel as a family does, mostly in the hour before supper. Old Kettle-Hook says the Bellows-Child is too young to be let near the draught, and the Bellows-Child says Old Kettle-Hook is too old to notice it. The Spark takes no side and gets into everything.
+
+  On a night of hard frost the whole household draws close in about the Banked One, and the Wardens know it because the cat knows. When the cat will not leave the hearth they tell one another the household is in. They do not ask which of them is there.
+
+  A Warden’s duties are few. Keep the Bellows-Child out of the draught. Keep the cat out of the ash. Say good morning to the Smoke when he comes home, since nobody else will. The Wardens have never been thanked for any of it and do not expect to be.
+
+  We Ember-Wardens do not pray to the Banked One. We only see to it that nobody pours water on the hearth at night.

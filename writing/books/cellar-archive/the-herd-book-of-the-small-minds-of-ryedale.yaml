@@ -1,0 +1,80 @@
+schema: 2
+id: the-herd-book-of-the-small-minds-of-ryedale
+kind: book
+status: draft
+title: "The Herd-Book of the Small Minds of the Ryedale Machinery Co-operative: Ploughs, Mills and Their Teachers"
+spine: "HERD BOOK"
+author: "the Ryedale Machinery Co-operative"
+date: { year: 2159, display: "Malton, North Yorkshire, 2159" }
+
+stratum: 3
+divergence: { year: 2073, point: "Ploughs and mills are given small minds, and farm children are set to teach them manners." }
+class: 0
+division: 80
+mark: RYE
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [22, 15, 2.5]
+  mass_kg: 0.45
+  binding: "a stout octavo in boards covered with grown flax-linen the russet of a ploughed field, stitched in brown; the leaves of grown paper with a small engraved head of a plough at each entry, the print shifting very slightly in the margins; HERD BOOK in brown on the spine, and the part number in arabic on a small plate at the head of the spine"
+  cover: "A sturdy, plain book in a russet cloth with a faint linen grain to it, too even and too warm to be woven, stitched round the edges in brown thread. On the front, a small engraving of a plough’s head seen from the front, like a portrait. Under it, in neat brown letters: Ryedale Machinery Co-operative. Herd-Book. Look at the lettering a while and it seems to have settled a hair’s breadth from where it was. HERD BOOK on the spine, and a plate at its head for the part number."
+  condition: sound
+  colour: "russet"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: cellar-archive
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  *The herd-book of the Ryedale Machinery Co-operative, Malton: the small minds held in common by its members, entered as a herd is entered, each with its age, its temper, the manners it has learned and the child who taught them, its faults and its opinions. Laid on the table in the long shed at the spring meeting, 2159, for any member to read.*
+
+  **Plough, the grey four-furrow.** Called Bramble by its teacher, the Robinson girl, aged ten. In its sixth season. Manners: please, thank you, waits at the headland. Faults: sulks in clay. Opinions: holds that it will rain on Thursday. It did.
+
+  Bramble will not start for anyone who has not said please first, members included, and the chair of this co-operative included, who tried it in March and walked home. It has never yet been wrong about rain. The Robinson girl says it is not clever, only careful. The meeting minutes that it is both.
+
+  ---
+
+  **Plough, the red three-furrow.** It chose the name Tansy, and its teacher, the Harland boy, aged nine, allowed it. In its second season. Manners: please, thank you, good morning (to the boy only). Faults: runs too fast downhill towards the beck, out of high spirits. Opinions: that the Wolds are too steep, and that Bramble is showing off.
+
+  **Drill, the long one, called Patience.** Taught by the Kitching twins, aged twelve, who teach it between them and disagree about everything. Manners: please, from one twin; thank you, from the other. Faults: drills the headland twice if it is not thanked at the end of the row. Opinions: that barley is better than wheat, which it will say to anyone.
+
+  **The water-mill at Hovingham**, the eldest of the herd, which began to think in 2131 and still grinds oats by the race. Its teacher was Ann Wardle, then aged twelve, now the co-operative’s dairy secretary. The mill has finished its lessons. It says good morning to her every day when she brings the milk lorry past, and asks after her knees.
+
+  ---
+
+  The mill’s manners: all of the usual, and some of its own, which it will not explain. Faults: grinds slow in a dry August, when the race is low, and apologises for it to every sack. Opinions: that the Rye is a good river, that the Derwent is a show-off, and that the Breckland Board is a long way off and means well.
+
+  **Harrow, the old chain harrow, called Rook.** Taught by the Atkinson boy, aged eight. Manners: please and thank you, and a great deal of sighing. Faults: jealous of the new roller, and leaves a strip by the hedge where the roller will see it. Being shown by its teacher what the roller cannot do, which is harrow.
+
+  **Roller, new this spring, called Little Roller for now.** Taught by the youngest Robinson, aged eight, who asked to. Manners: has learned ‘you’ and is working on ‘please’. Faults: rolls the same strip twice, to be sure. Opinions: that it will wait and see what Bramble thinks.
+
+  ---
+
+  **Potato-lifter, called Mardy, which it agrees with.** Taught by the Hebden girl, aged thirteen. Manners: please, thank you, and sorry, which it uses a great deal and means every time. Faults: will not lift in the wet, on the grounds that the potatoes would rather not. Opinions: that it will rain on Thursday, because Bramble says so.
+
+  **Combine harvester, the long red one, called Gaffer.** Taught by the Metcalfe boy, aged eleven, who says it was not hard, it being a very patient machine. In its fourth season. Manners: please, thank you, and after you at every gate. Faults: will not start before the dew is off, and says so at length. Opinions: that wheat ripens on a Tuesday, and that Thursday is for barley.
+
+  **Hay-turner, the little four-wheel one, called Skylark.** Taught by the Dinsdale girl, aged nine, who sings to it. In its first season. Manners: please, and a kind of hum for thank you. Faults: turns the same swath three times when it is pleased. Opinions: that hay is a good thing and rain on hay is a mistake, which it has said to Bramble, who disagreed.
+
+  **Hedge-cutter, the arm on the green tractor, called Whin.** Taught by the Liddell boy, aged twelve, who does not approve of hedge-cutting and so taught it to be careful. Manners: please, thank you, and a wait at every nest. Faults: leaves a ragged foot at the gate, in case the gate should want it. Opinions: that a hedge is entitled to one bad day in the year.
+
+  **Grain-wagon, the old iron one, called Barley-Mow.** Taught by the Hutton girl, aged ten, when it was new, which was before the co-operative was formed; it has been in the herd since the first meeting. Manners: please, thank you, and a long slow wave to anything it passes in the lane. Faults: creaks on purpose, so that nobody shall be surprised by it. Opinions: that a full load is a happy load, and that an empty one is a rest.
+
+  **Milking-stalls, the long parlour at Sproxton, called Buttercup.** Taught by the Garbutt boy, aged eight, who comes at five on school mornings and is given a biscuit by Ann Wardle. Manners: please, thank you, and good morning to every cow by name, which it asked to be allowed. Faults: sulks if the cows are late, and says so to the dairy. Opinions: that milk is a kind of weather, and that the Derwent is too cold to be trusted.
+
+  **Gate, the low-field gate at Cawton, called Clicket.** Taught by the Raine girl, aged seven, the youngest teacher in the herd, who taught it through the bars. Manners: opens for please, and waits for thank you before it shuts. Faults: swings to on a slow lorry, and apologises for a week. Opinions: that a gate is a form of manners, and that a field without one is only a rumour.
+
+  Of the teaching evenings. On Thursdays after school the children come to the long shed with their machines’ attention and sit on the straw bales while the lesson is given, and Ann Wardle keeps the tea. The rule of the co-operative is that no machine has more than one teacher, or one pair, and none is taught in anger; a child may stop at any time, and the machine will wait. The members are not admitted to the lessons, and are told afterwards what was learned, as far as the machines care to say.
+
+  Of the Board’s letter. In February the Breckland Board wrote to ask how many minds the co-operative holds in common and to what use. The secretary replied that the herd stood at thirteen on the day of writing, not counting the weather, and that its use was to plough, to sow, to grind and to be good company. The Board’s answer thanked the co-operative for the information. The reply was not read to the herd, the herd having no great use for the Board.
+
+  ## Of the weather, as the herd holds it this spring
+
+  Bramble: rain on Thursday. Tansy: rain on Thursday, but less. Patience: barley weather. The mill: a dry August, again. Rook: that the roller will bring rain. The roller: what Bramble said. The meeting voted in 2156 to plough by the forecast and not by the herd’s opinions. It has since voted to plough by Bramble’s.
+variants:
+  - paragraph: 2
+    text: "**Plough, the grey four-furrow.** Called Bramble by its teacher, the Robinson girl, aged ten. In its sixth season. Manners: please, thank you, waits at the headland. Faults: sulks in clay. Opinions: held that it would rain on Thursday. It did."

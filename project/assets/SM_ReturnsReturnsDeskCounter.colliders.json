@@ -1,0 +1,71 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_ReturnsReturnsDeskCounter_0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.941177,
+        0.182865,
+        0.649916
+      ],
+      "pos": [
+        0.000741,
+        0.183156,
+        3.8e-05
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_ReturnsReturnsDeskCounter_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.90727,
+        0.182585,
+        0.615439
+      ],
+      "pos": [
+        0.001876,
+        0.549166,
+        0.000138
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_ReturnsReturnsDeskCounter_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.955044,
+        0.182777,
+        0.641072
+      ],
+      "pos": [
+        0.000132,
+        0.914704,
+        -0.000934
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

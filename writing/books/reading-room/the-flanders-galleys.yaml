@@ -1,0 +1,82 @@
+schema: 2
+id: the-flanders-galleys
+kind: book
+status: draft
+title: "The Flanders Galleys"
+title_original: "De Triremibus Flandricis"
+spine: "DE TRIREMIBVS FLANDRICIS"
+author: "Fabrizio Orsatto"
+date: { year: 1494, display: "Venice, 1494" }
+
+stratum: 0
+class: 8
+division: 10
+mark: ORS
+form: q
+
+language: latin
+physical:
+  dimensions_cm: [25, 18, 2.5]
+  mass_kg: 0.7
+  binding: "quarto in brown calf over pasteboard, blind-tooled with a rope border and a small gilt galley on the front; the volume numeral in gilt roman on a black plate at the head of the spine, and LIBER I on the title; printed in a clear Venetian roman type with woodcut initials"
+  cover: "Brown calf gone dark and glossy with handling, a blind-tooled border twisted like a rope running round the edge. At the centre a small gilt galley under oars, its tiny banks of oars like the legs of an insect. The lower corner is singed brown and curled, and the edges of the leaves are smoke-grey."
+  condition: worn
+  colour: "brown calf"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: reading-room
+tells: [imprint-checks]
+
+text: |
+  *The Argument of the First Book.* The galleys are put up at auction and fitted out; the poet calls on a Muse who has never been to sea; the fleet leaves the Lido; the boatswain Zuane disputes with the Muse; Pola is reached; a storm off the coast of Istria is endured.
+
+  Tell, Muse, if you know anything of ropes, of the galleys of the Republic going out past the Lido in the month of the Ram, their oars working like the legs of a water-beetle; and if you know nothing of ropes, tell it anyway, and the boatswain will correct you.
+
+  Tell first of the auction under the portico of the Rialto, where the Senate puts up the great galleys every winter as a farmer puts up his cows, and the noble patrons bid for them in ducats and in silence, each pretending he has come only to look, and each going home the owner of a ship.
+
+  The Senate’s inspectors came down to the Arsenal with measuring-rods and bad tempers, to see that each galley was what the bidding said she was. They measured the keel and the beam, tapped the ribs with a hammer, and listened to the sound as a physician listens to a chest. One galley gave a note like a cracked bell and was sent back to the slip, and her patron, who had bid for her in silence, was heard to protest in a voice that carried across the lagoon.
+
+  ---
+
+  Tell of the Arsenal, where the hemp is spun into cables in a hall so long that a man walking its length grows a day older; where the oars are stacked like reeds in a marsh; and where the ovens at San Biagio bake the biscuit twice, so that it will keep to Flanders and back, and break the teeth of any man who forgets to soak it.
+
+  Tell of the oarsmen, free men of the lagoon and of Dalmatia, each with his bench and his bag and his little bundle of goods to trade on his own account; and of the young nobles of the poop, who carry crossbows and learn the trade of their fathers by being seasick in its service.
+
+  Then the officers of the ship: the pilot, who carries the sea in his head and will not write it down; the scribe, who writes everything down and has never seen the sea; the physician, who does not sail without his own wine; and the comito, whose whistle governs the rowers as a shepherd’s governs his dogs. Each is paid a fixed sum, and each believes it too little. The cook is paid least, and is the only one who is thanked.
+
+  Tell of the cargo, Muse: pepper and ginger from Alexandria, sweet wine of Candia in casks, Murano glass packed in straw, and silks folded like letters. And tell that the galleys will come home heavy with the wool of England, which is worth more than all of it, though it smells of sheep.
+
+  Loading took four days. The bales went down by the hatch and the cases by the crane at the quay, and Zuane stood at the waist with a tally-stick and a face like a closed shutter, and cut a notch for every one. When the last bale was down he counted the notches, and counted the bales, and then counted the men who had been counting, and found that the sums disagreed by one baker’s boy, asleep in the pepper. The boy was put ashore. The pepper was not.
+
+  ---
+
+  They went out. The bells of San Nicolò rang on the Lido, the wives stood on the shore and did not wave, because it is unlucky, and the Muse, who had been given the poop deck as a courtesy, began a simile about swans.
+
+  Here Zuane the boatswain, a man of Chioggia with one ear and a voice like a dropped anchor, laid a hand on her shoulder. *Lady,* he said, *those are gulls. The swans stay at home, being sensible. Write gulls.* And the Muse, being honest, wrote gulls.
+
+  By evening the Lido was a low line of smoke behind us and the sea ahead was the colour of a knife. The galleys closed up for the night in a rank, stern lantern to stern lantern, like geese on a road, and the watches were told off by the comito’s whistle. The Muse sat on a coil of rope and, to her credit, said nothing for a quarter of an hour. Then she asked Zuane what the lanterns were for, and he said they were so that nobody should be run down by a friend.
+
+  *Tell her the truth of the ship,* Zuane said to me, *since she will not ask it herself.* She is a hundred and forty feet of larch and oak, and she draws little, and she rolls like a drunkard in any sea; but she will row against a calm when every round ship of Genoa sits waiting for a wind, and that is why she carries the pepper.
+
+  The oars are twenty-five to a side, with three men to an oar, who rise on the stroke and fall on the recovery like a field of barley bowing to the wind. They keep the stroke by the comito’s whistle and by the back in front. A man who loses it is heard to lose it, since every other man swears at him in the same breath. By the second day the Muse could tell a good stroke from a bad one by the sound alone, and said so, and was asked by an entire bench not to.
+
+  We raised the coast of Istria on the third day, a long low shore of white rock and grey olive, and coasted it, as galleys do, never beyond a bowshot of the land. Zuane named the headlands for the Muse in the speech of sailors, who give them no names a map would know: the Old Woman, the Priest’s Hat, the Dry Cousin. The Muse asked who had named them. *Whoever struck them,* said Zuane, *and lived.*
+
+  ---
+
+  At Pola we took on water, and the Muse went ashore to see the Roman arena, which stands roofless above the harbour. She came back moved, and wished to write of the ruins of empire. Zuane said it looked to him like a cask with its staves still standing and the bottom gone, and that the Romans had plainly lost the cooper.
+
+  The harbour at Pola is a round dish of green water, and the galleys lay in it nose to tail like beasts at a trough while the purser went ashore with a bag of silver for the water-boats. The oarsmen were let off to wash and to trade, each with his bundle, and came back with Istrian cheese, a live goose and an opinion about the price of both. The Muse bought a pomegranate and ate it on the quay, in the manner of someone who has been told it is classical.
+
+  That afternoon the sky behaved. It was too clear, and the mountains of the mainland stood up out of the haze as sharp as cut paper, which the old rowers said they did not like. One of them, a man of Zara with a bad knee, announced that the knee had been right about the weather since the siege of Scutari and was now saying bora. Zuane looked at the knee, and at the mountains, and told the oarsmen to eat while they could.
+
+  Off the coast of Istria the bora came down from the mountains. The Muse would have it Virgilian, with the winds let out of their cave by a goddess, and a speech. Zuane said there was no time for the speech. *Reef the sail,* he said, *ship the oars on the windward side, and keep your verses dry, if you love them.*
+
+  All night the sea came over the bow and went out at the stern, as if it were looking for something aboard and could not find it. The young crossbowmen lay in a row like fish on a slab. I lay among them. Whoever tells you that the epic poet is above such things has written his epic on land.
+
+  ---
+
+  At dawn the wind dropped as suddenly as a quarrel ends. We counted the galleys of the Flanders fleet, as one counts children after a fair: the patron’s galley, the second, the third. All three were there, their lanterns still burning in the daylight, because nobody had had a hand free to put them out.
+
+  The Muse came up from below, pale, her hair full of salt. She did not speak of swans or of goddesses. She went to Zuane and asked him, as plainly as a ship’s boy, how one ties the knot that holds a sail to a yard. He showed her twice. So ends the first book.

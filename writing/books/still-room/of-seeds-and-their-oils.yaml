@@ -1,0 +1,45 @@
+schema: 2
+id: of-seeds-and-their-oils
+kind: book
+status: draft
+title: "Of Seeds and Their Oils"
+spine: "OF SEEDS AND THEIR OILS · DARBY"
+author: "Samuel Darby, Oil-Man"
+date: { year: 1712, display: "Norwich, 1712" }
+
+stratum: 0
+class: 6
+division: 20
+mark: DAR
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [19, 12, 0.6]
+  mass_kg: 0.07
+  binding: "a stitched pamphlet in speckled oatmeal paper wrappers, sewn through the fold with coarse linen thread; twenty-four leaves of rough laid paper"
+  cover: "Thin speckled wrappers the colour of oatmeal, thumbed thin at the edges. Printed in black on the front, in an old-fashioned type: OF SEEDS AND THEIR OILS, with the pressing of them. A dark, translucent oil stain has soaked in from the lower corner and spread across a third of the cover in the shape of a lopsided island, so that the paper there shows light through it."
+  condition: worn
+  colour: "oatmeal"
+
+length: fragment
+yield: { read: 1, shelve: 1 }
+teaches: [recipe:lamp-oil]
+room: still-room
+tells: [imprint-checks]
+
+text: |
+  Every seed is a little cask, and the oil is in it, waiting for the cooper. Rape and cole give the best lamp oil, linseed the best for painters, and hemp the worst for anything.
+
+  The rule of the press is this: two of seed to one of oil. Two measures of seed, dry and pressed hard, give one measure of lamp oil, clear enough to read by. I have never had better of any seed, and a man who tells you he has is selling you water.
+
+  Press dry. Press slow. Warm the seed a little on the kiln first, but not so much as to scorch it, for scorched oil burns with a smell like an argument.
+
+  A lamp of my oil burns from candle-lighting to the watch’s last call, and nobody notices it, which is all a lamp should ask.
+marginalia:
+  - hand: green
+    after_paragraph: 2
+    text: "The seed press is the iron one under the drying racks. Turn it slowly or it jams."
+  - hand: flett
+    after_paragraph: 4
+    text: "At Selvar the oil came by the drum, off the relief boat. Here it comes two seeds at a time, and I don’t mind. I keep the Reading Room lamps full, in case you come back to them."

@@ -1,0 +1,75 @@
+schema: 2
+id: a-guide-to-the-upper-city
+kind: book
+status: draft
+title: "A Guide for Visitors to the Upper City"
+spine: "GUIDE"
+author: "The stewards of the Throne"
+date: { year: 752, approx: true, display: "the upper city, about the 800th year of the Fire" }
+
+stratum: 4
+class: 9
+division: 50
+mark: GUI
+form: ""
+
+language: pyre-script
+physical:
+  dimensions_cm: [16, 10, 1.5]
+  mass_kg: 0.15
+  binding: "a visitor’s guide, small enough for a sleeve, of good cream paper sewn into red leather with the brazier-and-crown in gilt and GUIDE on the spine; a plan of the upper city printed across the first opening; the leather scorched black at every edge, the gilt blistered, the leaves’ edges burned to lace and glowing; a thread of smoke when it is moved, and nothing it lies on is marked"
+  cover: "A small, handsome book in red leather, made to slip into a sleeve, with the brazier-and-crown of the Ash Throne stamped in gilt on the front. The gilt has blistered in the heat into tiny bubbles. Every edge of the leather is scorched black, and at the front the edges of the first leaves stick out a little, burned to brown lace and glowing red at the tips, with a thin smoke lifting from them."
+  condition: worn
+  colour: "red"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: hot
+    trigger: carry
+    ends: counter:douse
+    note: "Small enough for a sleeve, and too hot for a hand: it is let go at once, and lies where it falls. Douse it, and it can be carried."
+yield: { read: 3, shelve: 1 }
+room: ash-stack
+tells: [hot]
+
+text: |
+  *Visitors to the upper city enter by the Reed Gate, and are asked to walk, not to run, and to carry nothing written. Anything written that is found on a visitor at the gate is kept for him and given back on his way out, or, if he wishes, given to the fire, and he may stay and watch.*
+
+  **The avenue.** From the gate, the avenue of sycamores climbs to the Hall of Braziers, a slow half-hour on foot, in shade the whole way. Water-sellers stand at every tenth tree. Their water is the Throne’s gift and costs nothing, and visitors from the provinces are asked not to press coppers on them, which embarrasses them.
+
+  **The Hall of Braziers.** At the head of the avenue stands the Hall, where the edicts of the Throne are given and the Throne’s Censors read. It is the largest room under one roof in the world, and the warmest. Its floor is laid out in rows, and at every place a reading-stand with a brazier beside it. At the far end, raised on steps, is the great brazier of the Throne.
+
+  Visitors watch from the gallery, which runs round three sides of the Hall, and keep silence there. Below them, each Censor reads the book on her stand to its last leaf, closes it, gives it to her brazier, and says thank you. Many visitors have never heard it said. They are asked not to applaud.
+
+  The Hall is open to visitors every day but one. On the Day of the Ships, the feast of the Burning, the gallery is given to the provinces, a district at a time, by lot, and the great brazier of the Throne is lit. Visitors who hope to see it should ask at the Reed Gate for the lot of their district, and be patient.
+
+  **Hours.** The Hall is open to visitors from the second hour after sunrise until the evening reading is done, which is told by a single bell from the gallery stair. A visitor who comes after the bell is shown to a bench in the avenue and asked to come again, and the stewards regret this more than he does. On feast days the Hall opens early, and the Censors read in their best collars. Nobody need hurry, since the Hall will be there tomorrow, and so will the reading.
+
+  **The colonnade.** Between the Hall and the library runs a covered colonnade with a bench in every bay, set there for visitors who find the Hall too warm. Sellers of fans, and of figs in twists of plain paper, walk it from noon, and any visitor may buy from them; the stewards see to it that the twists have nothing written on them. A visitor who wishes to rest longer may ask the colonnade-keeper for a cup of water and a cushion. The keeper is a patient man, and has heard every question about the library already.
+
+  **The Throne’s library.** Behind the Hall, round three courts, stands the library of the Throne: room after room of niches, each room with its catalogue-presses, where the books of the world wait for the King. The Room of the Stars is on the north side, with forty niches and two presses; the Room of the Laws beside it; the Room of the Plays across the court, by the fig trees.
+
+  The library is not open to visitors. Its doors may be seen from the colonnade, and the King’s readers may be seen going in at first light with their lamps and coming out at dusk. They are not to be spoken to: they are reading. The catalogues stay in their presses, and are not to be asked for.
+
+  **The Academy’s quarter.** West of the library, through the gate with the little brazier of three flames carved over it, lies the quarter of the Academy of the Flame. Its pupils wear their red handbooks at the belt and learn one answer a day. A visitor may greet a pupil, but should not ask her for today’s answer, because she will give it, all of it, and be late.
+
+  On the first morning of each month the gate of the Academy stands open until noon, and visitors may walk the yard under the fig trees. The pupils sit in their rows on the grass with their red handbooks shut on their knees and say the day’s answer in turn, so that the whole yard hums like a hive. Visitors are asked to keep to the paths and not to walk between the rows. The masters will answer any question about the Academy’s hours, and about nothing else.
+
+  **The copyists’ hall.** In the street below the Academy stands the copyists’ hall, whose long room may be watched from the street through its open windows on fine days. The copyists do not look up. The smell of ink in that street is famous, and visitors from the provinces are often taken there only to stand in it.
+
+  **The street of the reed-cutters.** Below the copyists’ hall runs the street of the reed-cutters, where pens are cut and sold by the bundle from open shopfronts. A visitor may watch the cutting, which is quick, and may buy a bundle to take home; the stewards remind him only that a pen is not a writing, and may be carried out of the gate like any other pen. The reed-cutters are proud of their street, and will show a visitor which reed is the finest and say why. The street is in shade until noon.
+
+  **The gardens.** South of the Hall lie the gardens of the Throne: date palms, pomegranates, a long pool, and benches in the shade. They are open to visitors from noon until the lamps are lit. Nothing is read in the gardens, there being nothing written in them, and visitors find this restful.
+
+  **The Cold Hall.** Beyond the gardens stands the Cold Hall, which is not shown to visitors.
+
+  **Lodging.** The stewards keep a list of houses in the lower avenue that take visitors for the night: a clean bed, a lamp for each room, and a basin in the yard. The price is fixed by the stewards and posted at the gate; no householder may ask more, and none, in living memory, has. Visitors are asked to put out their lamps at the second watch, since the lamps of the upper city are all trimmed together and the householders like to see the street go dark at once. Breakfast is bread and figs.
+
+  **Where to eat.** Hot food is sold at the foot of the avenue, in the court of the cooks, under a roof of reed mats. The best stall is held to be the lentil-seller’s by the third pillar, and the stewards ask visitors not to say so within hearing of the others. Every stall keeps a small brazier for its cooking, and every cook says thank you to it when the day is done, which visitors from the provinces find sometimes moving and sometimes only quaint. Meals are served until the lamps are lit.
+
+  **For the old and the unwell.** A visitor who cannot manage the avenue may be carried up it in a chair, at no charge, by the bearers of the stewards, who wear grey and walk very evenly. He should tell the bearers at the gate whether he wishes to see the Hall or only to sit in the shade, and they will take him to whichever. There is a bench at the end of the gallery kept free for those who tire. Nobody is ever hurried from it.
+
+  **Children.** Children are welcome in the avenue and the gardens, and in the gallery if they can be quiet, which the stewards judge at the gate by asking each child a question and listening to the answer. The small ones are given a sweet of honey and nuts, wrapped in a vine leaf, at the Reed Gate, and are asked to keep the leaf. Older children may watch the pupils at their lessons through the Academy’s gate. Parents are asked to see that hands are kept off the gallery rail, which is warm.
+
+  **Leaving.** Visitors leave as they came, by the Reed Gate, where whatever was kept for them is given back, or given to the fire, as they wish; and this guide with it, which by then they will not need. The stewards of the Throne hope that every visitor goes home warm, and takes something of the upper city away.

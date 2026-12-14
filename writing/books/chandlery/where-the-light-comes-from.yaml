@@ -1,0 +1,70 @@
+schema: 2
+id: where-the-light-comes-from
+kind: book
+status: draft
+title: "Where the Light Comes From: a Note of the House’s Oil, Wax and Wick"
+spine: "TULL · WHERE THE LIGHT COMES FROM"
+author: "The Tenth Keeper (Erasmus Tull)"
+date: { year: null, display: "the Margin, the Tenth Keeping" }
+
+stratum: 0
+class: 6
+division: 80
+mark: TUL
+form: q
+
+language: english
+physical:
+  dimensions_cm: [25, 19, 0.8]
+  mass_kg: 0.3
+  binding: "one of five thin quartos in soft brown cloth, much handled, sewn through the fold and tied round with a length of cotton wick in place of a ribbon; a paper label lettered in brown ink, the part numeral in roman on a plate at the head of the spine, and the house’s open-hand watermark in every leaf"
+  cover: "Soft brown cloth gone shiny and pale at the edges where hands have held it, the corners rounded off with use. A length of white cotton wick is tied twice round the book in a bow, its ends a little blackened, as if someone once tried to light it. A paper label in brown ink, the letters running uphill: TULL · WHERE THE LIGHT COMES FROM. On the first part, a brown tea-ring overlapping the label’s corner."
+  condition: worn
+  colour: "soft brown"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+teaches: [chandlery:lamps-relight]
+teaches_at: { "chandlery:lamps-relight": 4 }
+room: chandlery
+tells: [imprint-checks]
+
+text: |
+  *Where the Light Comes From: a Note of the House’s Oil, Wax and Wick. Set down by E. Tull, Tenth Keeper, after a winter of finding out, for whoever has the house next, who will want a lamp before anything.*
+
+  Nothing in this house need run out! The oil is under the Chandlery, in a cistern I could stand up in, and the Still Room’s press tops it. Candle-ends go back in the vat. And a lamp once filled and lit keeps its oil when snuffed, and lights again for nothing. Tried it nine times. Nine!
+
+  **Of Oil.** Down the cellar steps behind the vats stands the cistern: lead-lined, with a brass cock at the foot and a tin dipper on a nail. Every lamp in the house is filled from it, the Reading Room’s six included. The Still Room’s press keeps it topped up. The only hard part is the can on the stairs.
+
+  ---
+
+  **Of the Lamps.** Now attend, for this is the discovery. A lamp wants oil the first time it is lit, or a candle if it is a lantern of the candle sort. Give it that, and light it, and you need never give it anything again but a light.
+
+  Snuff it, or turn it down to nothing, and it keeps every drop. Light it again with a spill, or with the Fifth Keeper’s word, and up it comes. I sat by the bench lamp one evening putting it out and lighting it, nine times, with a cup going cold, and its oil never stirred. The Eighth Keeper’s gauge agrees, and I suspect he got there first.
+
+  I had always thought a lamp a greedy creature. At Holt the lamps took the maid an hour every morning, and she said so. Here a lamp is a guest who, once fed, asks nothing more but your company.
+
+  ---
+
+  **Of Wax.** The wax-store loft is up a ladder over the dipping hall. I went up expecting mice and found wax in cakes, pale as cheeses, stacked to the rafters. The Eighth Keeper’s inventory says *Wax: none, which I regret*. Whoever laid it in kept a supply book, I expect, and it is lost, as supply books are. I raise my cup to the bees.
+
+  A cake goes into the vat, and the hearth must be lit under it, which wants patience and kindling. Melted, it is ready for the rack. I do not set down the dipping here: Mistress Forde has done it better in her book, and I should only tangle the wicks in the telling.
+
+  Wax keeps. That is its great virtue. A cake laid in by a keeper I never knew is as good as the day it was poured, and smells faintly of somebody’s bees. I have made forty candles this winter and spilled the wax for sixty. See Part the Fifth: spilling is no loss.
+
+  ---
+
+  **Of Wick.** Wick is cut from hanks of cotton twist, kept in the loft in a tea chest. Not one of mine! The Eighth Keeper counted three hanks. There are seven now, which I put down to whoever kept that lost supply book.
+
+  Cut the wick a little longer than the candle, and twist it tight between finger and thumb. A slack wick smokes, a fat one gutters, and a short one gives you a candle with nothing to light. I have made two of those, and kept them, as a lesson.
+
+  Lamp-wick is the same cotton woven flat, and goes up by the little brass key on the burner. Trim it square: a ragged wick makes a ragged flame and blacks the chimney. I have tied up these notes with a length of it, there being no ribbon in the house that I can find.
+
+  ---
+
+  **Of Ends and Odds.** A candle carried in the hand burns down, as candles will, but the end is not rubbish. Pinch it out and drop it in the vat. Drips, stubs, the wax that runs down the rack: all of it goes back in and comes out again on a new wick.
+
+  The Chandlery floor, when I found it, was spilled over with wax in pale puddles, hard as the flags. I went at them on my knees with a broad knife and a bucket for a week, and every scrap went back to the vats. Two bucketfuls of candles, off the floor!
+
+  So: oil from the cistern, kept up by the press; wax from the loft and the floor; wick from the hanks; and a lamp, once lit, lit whenever you please. Nothing need run out. I have looked all winter for something here that runs out, and the only thing I have found is the tea.

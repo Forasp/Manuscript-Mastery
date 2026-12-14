@@ -1,0 +1,75 @@
+schema: 2
+id: the-hearth-annals-of-the-ember-country-2
+kind: book
+status: draft
+title: "The Hearth-Annals of the Ember Country, Part II"
+spine: "EMBER"
+author: "the Ember-Wardens"
+date: { year: null, display: "the Ember country, in the wardens’ reckoning" }
+
+stratum: 1
+class: 9
+division: 10
+mark: EMB
+form: ""
+
+language: ember-speech
+physical:
+  dimensions_cm: [24, 17, 4.5]
+  mass_kg: 1.1
+  binding: "each volume a thick book in boards of smoke-darkened oak, the leather spine dyed the red of a banked coal, sewn on red-waxed thread; a small gilt flame on the front board that seems to breathe in candlelight; EMBER in gilt on the spine, and the volume numeral (II.1 to II.19) in roman on a plate of blackened iron at its head"
+  cover: "Thick oak boards darkened by years of smoke to the brown-black of an old chimney beam, the grain showing faintly through like the rings of a burned log; this part is a shade paler at the lower edge, with a faint tide-line, as if it stood once in a damp corner. The spine is leather dyed the deep red of a coal banked under ash. In the middle of the front board, a single small gilt flame that seems to swell and settle in candlelight like something breathing in its sleep. EMBER in gilt on the spine; a plate of blackened iron at the head carries the volume numeral."
+  condition: worn
+  colour: "coal red"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-hearth-annals-of-the-ember-country, index: 2, of: 3 }
+room: chronicle-stacks
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  *Here follow the Years of the Wet Turf.* The year the turf came in wet. Every hearth sulked from the first frost, and three went out for spite and had to be woken from the ash. The wardens walked the farms with dry peat in their coats. At the mill the fire would talk to nobody but the miller’s youngest, and she was nine.
+
+  The second year of the Wet Turf. Cut in a wet spring, stacked in a wet summer, carted in a wet autumn. A fire fed wet turf does not burn; it complains, and the country smelled of it. The bread came out flat. The wardens ruled that bread be baked at the hall, where the dry peat was, and the farms came in for their loaves on market days.
+
+  At the hall the baker-warden Marrick baked on the market days in the great oven, with the dry peat, and the farms came in from the hills for their loaves with baskets on their backs. The queue was long and the bread was good and nobody was pleased. A farm that has baked its own bread for a hundred winters does not like to be fed. They sat on the hall steps and ate the crust first, to be sure of it.
+
+  At the mill that winter the miller’s youngest, Tamsa, now ten, sat up with the mill fire on the nights it would not sleep. It would bank for her and for nobody else. The miller asked the wardens what to do. The wardens asked the fire, through her. It said, she said, that it was cold, and that nobody had thought to ask.
+
+  ---
+
+  The third year. Warden Orrel went down to the coast to see his daughter and stayed, which is allowed, and Warden Brannoch died at midsummer, in the hayfield, as he had always said he would. On the first night the hall was quieter by two. Wardens counted: seven. Nobody came down from the hills that year.
+
+  Two pegs on the hall wall, where the wardens hang their coats, stood bare after that. The youngest warden hung his own on one of them, to keep it company, and was told to take it down, and put it back the next morning. By the autumn nobody remarked on it. The bare pegs were dusted every Saturday with the others, since a hall fire dislikes a dusty wall and has been known to sulk about it.
+
+  The fourth year. Oak was sent for from the low country and came by cart, at a price. A peat-house fire given oak in a wet year sleeps like a stone, and is no company. The children of the hill farms, who had never known a morning hearth without shapes in its ash, cried for the shapes. Some families went back to wet turf for the children’s room.
+
+  The almanacs sulked. Households read theirs the day’s page and the price of eggs, and the almanac heard it out and said nothing, and the milk turned. At the autumn fair the binders sewed in the new pages and said every almanac in the country had come in damp at the spine. They charged double, and were not argued with.
+
+  Only the cooper’s hearth, a hearth of shavings and gossip, took the wet turf with no complaint at all. It had burned every kind of fuel in the country and held an opinion on each. The cooper’s wife said it was too busy to sulk. Neighbours came to sit by it in the evenings for the warmth, and the cooper charged them in news, which he sold on at the next hearth at a profit.
+
+  ---
+
+  The fifth year. A fire went out at the ford-farm and was not found next door, nor in the baker’s oven, nor anywhere. The farmer went round every hearth in the country with his covered pan. In the end it was found under the hall fire, banked in with the wardens’ own, having gone as far as it could to be somewhere dry. It was given back with a turf of the hall’s peat.
+
+  Tamsa at twelve. The mill fire would bank now for her father too, if she was in the room, and sulk only a little. The wardens began to ask her to the hall on the first night of the hearth-year, to sit by the door, not counted, and to say if she heard the hall fire stir. She said she did not. She said it was the soundest sleeper she had ever met.
+
+  In the hill farms wet turf was the only fuel there was, and the farms went through the winter with sulking fires and a great deal of patience. At the top farm of the ridge the shepherd’s wife kept her fire well by reading it the weights of the wool, which she said it found restful. The wardens climbed up in March and found it sleek and banked, and the family hollow-eyed. They asked her for the secret. She said she would give it to them, if they would sit up in her place.
+
+  The sixth year. The turf-cutters went lower on the moss, where the old peat lies black and close, and it came in drier. Old peat dreams old dreams. In the mornings there were shapes in the ash that nobody knew: a house of a build not seen in the country, a road with a ford nobody could place, a dog with its ears up. The wardens drew them before they were brushed away.
+
+  The wardens kept the drawings of the ash-shapes in a book at the hall, a page to a morning, and the youngest warden’s task was to copy them fair. A boy of the mill lane, who was let help, drew the dog with its ears down, and was told to put them up, since the fire had put them up. He said the fire had been in a hurry. The wardens said that was the very reason to be careful.
+
+  ---
+
+  The seventh year. Wet again, and the hall’s dry peat down to a stack the height of a child. The wardens portioned it out: one dry turf to every three wet, laid underneath, the way a calm man is put in the middle of a frightened crowd. The fires took to it better than they had any right to.
+
+  Every hearth in the country came to the hall for its share of the dry turf in that first week, and the wardens wrote each household’s name in the book as it was given. A farm that came twice was given its second turf with a look. A farm that did not come at all was visited that evening, in case. The ford-farm was the only one that came three times, and each time it came on behalf of a neighbour, who had not asked.
+
+  The eighth year. Tamsa was made a warden at fourteen, the youngest anyone could remember. Wardens counted: eight. The mill fire sulked so hard the night she left it that the millstones were warm in the morning, and for a year she walked home every evening to bank it, and back to the hall in the dark with a lantern.
+
+  On her second night as a warden Tamsa carried the first coal from the hall fire to the door of each farm in the lane, as the youngest has always done, in a clay pot with a lid, and was not to look back. She did not. At the mill the fire took the coal as if it had been expecting her, and said nothing, which was the kindest thing it had said in a year. She went back up the lane in the dark with the empty pot, humming.
+
+  The last year of the Wet Turf. A dry spring at last. The high moss steamed for a week and then held firm, and the turf came in sound. On the first night every hearth in the country took on the first breath, and slept, and the country slept with it. The wardens slept too. In the small hours, the wardens noticed later, some of the fires were waking.

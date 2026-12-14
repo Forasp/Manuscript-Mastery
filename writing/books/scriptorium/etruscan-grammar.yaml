@@ -1,0 +1,48 @@
+schema: 2
+id: etruscan-grammar
+kind: book
+status: draft
+title: "A Grammar of the Tuscan Tongue as It Is Spoken"
+spine: "GRAMMAR OF THE TUSCAN TONGUE · VELTHUR"
+author: "Giacomo Velthur"
+date: { year: 1720, display: "Volterra, 1720" }
+
+stratum: 2
+divergence: { year: -90, point: "The Etruscan cities refuse Rome’s offer of citizenship and keep their league and their tongue, so Etruscan is still spoken in Tuscany." }
+class: 4
+division: 10
+mark: VEL
+form: ""
+
+language: etruscan
+physical:
+  dimensions_cm: [20, 14, 3]
+  mass_kg: 0.45
+  binding: "stiff cream vellum over pasteboard, yapp edges, the title inked by hand down the spine; printed in a black ink that has bloomed faintly green at the edges of the letters"
+  cover: "A plain, sturdy book in stiff cream vellum, gone the colour of weak tea at the edges. On the front board, a printer’s device stamped in black: a winged horse rearing over a city gate, with a line of lettering beneath it that runs from right to left. The handwritten spine title also runs the wrong way for an Italian book. Where the black ink is thickest, it has a soft green bloom, like old copper."
+  condition: sound
+  colour: "cream vellum"
+
+length: fragment
+yield: { read: 1, shelve: 1 }
+teaches: [scriptorium:oak-copper]
+teaches_at: { "scriptorium:oak-copper": 8 }
+room: scriptorium
+tells: [imprint-wrong]
+
+text: |
+  ## To the Reader
+
+  Our tongue is older than the Latin, and the Latins had their letters from us, which they do not care to be reminded of. It is spoken still from the Arno to the Tiber, in the Twelve Cities, by the Zilath in council and by the woman who sells eels at the gate of Velathri; and it is written as it always was, from right to left.
+
+  Foreigners say our grammar is hard. It is not hard. It is only not theirs.
+
+  ## Of Kin
+
+  *Clan*, a son; *sech*, a daughter. *Ati*, a mother; *apa*, a father; *puia*, a wife. A man is named for his mother as well as his father, as is just.
+
+  ## Of Number
+
+  *Thu, zal, ci*: one, two, three. A child of Velathri counts to three before she walks.
+
+  *Printed at Velathri in the oak-and-copper black, in the year the Latins call 1720.*

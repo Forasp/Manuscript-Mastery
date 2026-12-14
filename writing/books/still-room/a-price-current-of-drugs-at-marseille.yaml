@@ -1,0 +1,75 @@
+schema: 2
+id: a-price-current-of-drugs-at-marseille
+kind: book
+status: draft
+title: "A Price-Current of Drugs and Simples from the Levant, at Marseille"
+title_original: "Prix courant des drogues et simples du Levant"
+spine: "DROGUES"
+author: "Toussaint Gueydan, druggist, rue de la Loge"
+date: { year: 1772, display: "Marseille, 1772" }
+
+stratum: 0
+class: 6
+division: 20
+mark: GUE
+form: q
+
+language: french
+physical:
+  dimensions_cm: [27, 21, 0.4]
+  mass_kg: 0.07
+  binding: "a thin quarto gathering in a sand-coloured paper wrapper, stab-stitched, printed in two columns, the prices filled in by hand and crossed out by hand; DROGUES printed on the wrapper, and the part numeral in roman on a small plate at the head of the spine"
+  cover: "A plain wrapper of coarse sand-coloured paper, soft and slightly furred at the edges, folded once round a few printed leaves and stab-stitched with brown thread. DROGUES printed across the top in large black capitals, and below it in smaller type the druggist’s name and the rue de la Loge. A small cut of a mortar and pestle. A brown ring where a cup was set down, and a column of figures added up in ink on the back."
+  condition: worn
+  colour: "sand"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: still-room
+tells: [imprint-checks]
+
+text: |
+  *Price-current of the drugs and simples landed at Marseille from the ports of the Levant, sent to the apothecaries and druggists of the inland towns by Toussaint Gueydan, druggist, rue de la Loge, at the sign of the Golden Mortar. Spring season, 1772. By the quintal, poids de table, unless written otherwise. Corrected in my hand where the quay has moved since the printer.*
+
+  Senna of Alexandria, the leaf, by the quintal: fair this season, the *Saint-Jean* having come in dry. ~~84 livres~~ 80 livres. Senna of Tripoli: offered as Alexandria by a house on the Canebière I will not name. You will know it by the stalks. Your customers will know it by Thursday.
+
+  Rhubarb, the root, come overland to Aleppo and down to Alexandretta, and so to us, by the pound. The best breaks with a marbled face like nutmeg and turns the spittle saffron-yellow when chewed. If it does not, it has come from somewhere nearer than it says. A root bored and stopped with clay is the oldest trick in Aleppo, and still the commonest.
+
+  Opium of Smyrna, in cakes the size of a loaf-end, each wrapped in a poppy leaf and stuck with the seed of dock: scarce this season, and the price a thing I settle last, at nine livres the pound. The good cake breaks pale and a little sticky, and smells of nothing else. A cake that is heavy, hard and brown within has had fig-paste worked into it by a man who is paid by the weight. I sell it to apothecaries only, and I ask their names.
+
+  Cassia in the pod, from Alexandria, by the quintal: ~~30 livres~~ 28 livres. Choose the long, black, heavy pods, and shake one by your ear. If the seeds rattle loose inside it, the pulp has dried away and you are buying a stick. I have a pod on my counter that has been rattling since the winter of 1768, and I keep it for the education of my clerks.
+
+  ---
+
+  Gum arabic of Egypt, the white and the yellow: plentiful, the *Notre-Dame-de-Bon-Secours* having brought in ninety bales. ~~45 livres~~ 38 livres. Buy now. It will not be this cheap again until the next fool brings in ninety bales, and I know the captain, and he has learned.
+
+  Scammony of Aleppo, the true: dear, and dearer each ship. Scammony of Smyrna: cheaper, and the reason it is cheaper is flour, chalk, and, in one bale I opened in March, a little sand. I do not sell it. I mention it because the house at Lyon that bought it from my neighbour will offer it to you.
+
+  Balsam of Mecca, the true, which I do not list, having not seen a phial of it in twenty-six years. What reaches me from Cairo, in small leaded phials, by the ounce, is a good white balsam of the country, ~~48 livres~~ 44 livres the pound. It is not Mecca, and I will not write Mecca on your invoice. Others will.
+
+  Saffron I do not list. The best in the world is grown in the Gâtinais and goes to you by road without coming near Marseille. What does come through Marseille is the eastern kind, with the yellow threads left in and a little oil worked into it for the weight. Buy French. I say it against my own interest, and you will not hear it twice.
+
+  Myrrh in tears, the reddish and brittle, and olibanum of the Red Sea by way of Alexandria, the white tears and not the dust at the bottom of the sack. ~~36 livres~~ 34 livres the myrrh, and 18 the olibanum. Both are burnt in churches and ground into tooth-powders, and both are sold by the grocers of Aix as the other. Break a tear. The myrrh is bitter at once, and the olibanum is only sticky.
+
+  Aloes succotrine, the bright, in the cake, by the pound, and aloes hepatic, the dull liver-coloured, which is cheaper and of a coarser temper. The first breaks glossy and smells of myrrh and saffron; the second smells of the ship. Apothecaries want the first for their pills and the farriers the second for their horses, and I am no longer surprised when I find a customer who has bought them the wrong way about.
+
+  ---
+
+  Galls of Aleppo, the blue, for the ink-makers and the dyers: steady. ~~62 livres~~ 62 livres, which I wrote out again only to show you that I looked. Galls of Smyrna, the white, which are the blue ones after the insect has gone, and worth half. Count the holes. A gall with a hole has been abandoned, and so should you abandon it.
+
+  Mastic of Chios in tears, the clear: by the pound, for the confectioners and the tooth-powders. Storax, liquid, in skins. Coloquinth of Barbary, the apples whole. A quintal of coloquinth that arrives broken arrives as dust, and the dust goes up the nose of my porter, who has been with me since the Seven Years’ War and has not forgiven me.
+
+  Tamarinds, in the pulp, in barrels, from Egypt by way of Alexandria: sound, sticky and very sour. ~~26 livres~~ 24 livres. A barrel that has been opened and closed again by a hand that was not mine will have a hard skin on top and a thin soup beneath. Send me the cooper’s mark with your order, and I will tell you whose barrel it is. I know every cooper on the quay and what each one will swear to.
+
+  The *Saint-Jean* came in dry, as I said. The *Sainte-Victoire* came in wet, having shipped a sea off Cape Matapan, and her senna, her galls and her gum lie drying on hurdles in a warehouse by the Fort Saint-Jean. You will be offered them in May as dry. They will be dry. They will not be good.
+
+  ---
+
+  *Written in, 19th April:* rhubarb ~~22 livres~~ 26 livres the pound, the caravan being late from Aleppo, they say because of a quarrel at Baghdad. I believe it, because it is the reason they always give, and it has always been true.
+
+  *Written in, 3rd May:* the *Sainte-Victoire*’s goods are advertised on the Canebière as dry. I have been to look. The senna has lain a fortnight on the hurdles in the warehouse by the Fort Saint-Jean and has the look of a drowned man in a clean shirt. The gum is the same. Do not buy before the first of June, and then only on my word.
+
+  To my correspondents at Lyon, Grenoble and Avignon. You cannot smell a cargo from where you are, and must take my word or another man’s. Take mine. I have stood on this quay twenty-six years, and have been wrong about senna once, in 1761, and paid back every sol of it.
+
+  Payment at three months, or by bill on Lyon. Samples sent on request, folded in paper and sealed with the mortar. Every price on this list will have changed by the time it reaches you, and some of them by the time I have sealed it. The stalks of the senna will not.

@@ -1,0 +1,218 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_Bookcase_Family_A2_Oversize_Back",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.355685,
+        0.8425,
+        0.016
+      ],
+      "pos": [
+        -0.002695,
+        1.1925,
+        -0.016
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_Family_A2_Oversize_Plinth",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.355685,
+        0.175,
+        0.264418
+      ],
+      "pos": [
+        -0.002695,
+        0.175,
+        -0.264418
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_Family_A2_Oversize_Shelf0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.355685,
+        0.0125,
+        0.224917
+      ],
+      "pos": [
+        -0.002695,
+        0.3625,
+        -0.244917
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_Family_A2_Oversize_Shelf1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.355685,
+        0.0125,
+        0.224917
+      ],
+      "pos": [
+        -0.002695,
+        0.8275,
+        -0.244917
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_Family_A2_Oversize_Shelf2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.355685,
+        0.0125,
+        0.224917
+      ],
+      "pos": [
+        -0.002695,
+        1.2925,
+        -0.244917
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_Family_A2_Oversize_Shelf3",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.355685,
+        0.0125,
+        0.224917
+      ],
+      "pos": [
+        -0.002695,
+        1.544167,
+        -0.244917
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_Family_A2_Oversize_Shelf4",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.355685,
+        0.0125,
+        0.224917
+      ],
+      "pos": [
+        -0.002695,
+        1.795833,
+        -0.244917
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_Family_A2_Oversize_SideL",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.092963,
+        1.2,
+        0.263804
+      ],
+      "pos": [
+        0.445953,
+        1.2,
+        -0.263804
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_Family_A2_Oversize_SideR",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.090268,
+        1.2,
+        0.269302
+      ],
+      "pos": [
+        -0.448648,
+        1.2,
+        -0.269302
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_Family_A2_Oversize_Top",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.355685,
+        0.1825,
+        0.275867
+      ],
+      "pos": [
+        -0.002695,
+        2.2175,
+        -0.275867
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

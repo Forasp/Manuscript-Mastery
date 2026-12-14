@@ -1,0 +1,79 @@
+schema: 2
+id: a-catalogue-of-the-room-of-stars
+kind: book
+status: draft
+title: "A Catalogue of the Throne’s Library: the Room of the Stars"
+spine: "ROOM OF STARS"
+author: "The clerks of the Throne’s library"
+date: { year: 562, display: "the upper city, in the 610th year of the Fire" }
+
+stratum: 4
+class: 0
+division: 10
+mark: CAT
+form: ""
+
+language: pyre-script
+physical:
+  dimensions_cm: [42, 28, 5]
+  mass_kg: 3.1
+  binding: "a tall register of heavy cream paper sewn into boards covered in black goatskin, the brazier-and-crown blind-pressed on the front; each opening ruled into niche, title, copies, read by and awaiting; the boards charred at the corners and the fore-edge black right through, smouldering in a fine red line along the head; ROOM OF STARS lettered on the spine in tarnished gilt; a thread of smoke when it is moved, and nothing it lies on is marked"
+  cover: "A tall, heavy register bound in black goatskin over thick boards, with the brazier-and-crown of the Ash Throne pressed blind into the front, deep and clean, as if the press were new. The spine is lettered in gilt gone brown. The corners are charred to the board, the fore-edge is black right through, and along the head a fine red line of ember glows and never spreads, giving off a thin thread of smoke."
+  condition: worn
+  colour: "black"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: hot
+    trigger: carry
+    ends: counter:douse
+    note: "A heavy register, and hot right through the boards: the hand lets go at once, and it lies where it falls. Douse it, and it can be carried."
+yield: { read: 3, shelve: 1 }
+room: ash-stack
+tells: [hot]
+
+text: |
+  **A Catalogue of the Throne’s Library: the Room of the Stars.** Made by the clerks of the library in the six hundred and tenth year of the Fire, niche by niche, giving for each book the niche it lies in, its title, the copies known, who has read it through, and what it waits for.
+
+  The Room of the Stars, on the north side, with forty niches and two catalogue-presses. Niche the first: the star-tables of the eastern astronomers, nine rolls, the fourth copy of four. Read through by two of the King’s readers in the spring. Awaiting the King. Niche the second: on the eclipses of the moon, one roll in a fine hand, the only copy known. Awaiting the King.
+
+  Niche the third: the risings and settings of the fixed stars through the year, for those who cross the desert by night, two rolls. The second copy of three; the first is with the Academy. Read through by one reader. Awaiting the King. Niche the fourth: the same, an older copy, its last leaves stuck together. Awaiting a reader who can part them, then the King.
+
+  Niche the fifth: the river’s calendar, the days of the rising and the falling of the river, reckoned from the dog-star by the old measurers of the flood. Two copies here, of the three that were; see the account below. Read through by four readers. Awaiting the King. Niche the sixth: the wandering stars and their stations, in an eastern script. No reader of that script is known at the library. Awaiting a reader.
+
+  Niche the eighth: the sun’s road through the year, with the places where he stands at the longest day and the shortest, set out in a table of forty lines. Three rolls, the middle one mended along the fold. The only copy known. Read through by two readers, who differ over the fourth line. Awaiting the King.
+
+  Niche the ninth: a treatise on the length of the year, which finds it a little more than three hundred and sixty-five days and shows the reckoning, in a hand that grows smaller towards the end. One roll. The third copy of five. Read through by one reader, who says the proof is sound and the argument tedious. Awaiting the King.
+
+  Niche the tenth: the names of the bright stars in six tongues of the south, set side by side, with the readings of each in a clerk’s hand. A codex of forty leaves, the covers worn by use. The second copy of two. Read through by every reader of the room, it being a good book to learn from. Awaiting the King.
+
+  ---
+
+  Niche the eighteenth: on the shadows of rods at noon in two cities, and how a man may know from them the size of the earth. One roll, short, with figures. The second copy of two. Read through by three readers, who agree that it is very clever. Awaiting the King. Niche the nineteenth: the risings of the moon for sixty years, worked out by a clerk of this library in his own time. The only copy. Awaiting the King.
+
+  Niche the twentieth: on the stars of the southern road, which are not seen from this city, by a traveller who saw them. One roll, much mended. The only copy known. Read through by one reader, an old man, in the month of the flax. Awaiting the King. Niche the twenty-first: empty since the spring; see the account below.
+
+  Niche the twenty-second: the star-tables of the eastern astronomers, a second set, in eight rolls, the ninth lost before it came here. The third copy of four. Read through by two readers. Awaiting the King. Niche the twenty-third: the brightness of the fixed stars, each set in its order from the brightest to the faintest the eye can find. Two copies, both here. Awaiting the King.
+
+  Niche the twenty-fourth: a map of the northern heavens drawn on one long roll, the bright stars as dots of ink and the faint ones as pricks in the paper, so that it must be held to the window to be read. Two copies, both here, the second only pricked. Read through by two readers. Awaiting the King.
+
+  Niche the twenty-fifth: the falling stars of the end of summer, as one watcher on a roof in a western city counted them for forty years, in a hand that fades as the roll goes on. The only copy. Read through by one reader, who counted the entries and lost count. Awaiting the King.
+
+  Niche the twenty-sixth: a book of the seasons for sailors, which tells by the stars when the sea is open and when it is shut, in plain verse that may be said at the oar. One roll. The second copy of two. Read through by three readers, one of whom has said it aloud in the courtyard and been asked not to. Awaiting the King.
+
+  Niche the thirty-fourth: the four quarters of the night, and how to tell the hour by the stars when no water-clock is near, with a drawing of the hand held out at arm’s length. Two copies, both here, one of them a child’s fair copy made as a lesson. Read through by every reader of the room. Awaiting the King.
+
+  Niche the thirty-sixth: a long letter from one astronomer to another on whether the moon has any light of her own, bound with the answer. One roll and a half. The only copy known. Read through by two readers, who disagree with both astronomers and with each other. Awaiting the King.
+
+  ---
+
+  Niche the thirty-eighth: the stars as they stood on the night of the Burning, reckoned back from the tables by the clerks of this library, so that it may be known where each one was when the ships burned. One leaf, framed. Read through by every reader of the room, it being short. Awaiting the King.
+
+  Niche the thirty-ninth: the length of the day and the night at every city of the world as far as the north, where in summer, it says, there is no night at all. Two copies; this the better. Read through by two readers, one of whom does not believe it. Awaiting the King.
+
+  Niche the fortieth, by the door: a child’s book of the stars, with the shapes drawn in and the names the river people give them. It came in with a household’s goods. The only copy. Read through by every reader of the room, and by the clerks. Awaiting the King.
+
+  Taken by the King this year from this room: in the month of the high river, from the fifth niche, the first of the river’s calendars; two remain. In the spring, from the twenty-first niche, the book of the great comet, the only copy, and the niche stands empty until a book of the stars comes in that has no niche of its own. The King’s readers attended him. The library thanks him.
+
+  Made by the clerks of the Throne’s library in the month of the threshing, the six hundred and tenth year of the Fire, and laid in the first catalogue-press of the Room of the Stars. Everything in this room awaits the King, and is in good order for him.

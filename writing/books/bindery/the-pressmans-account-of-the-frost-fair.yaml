@@ -1,0 +1,83 @@
+schema: 2
+id: the-pressmans-account-of-the-frost-fair
+kind: book
+status: draft
+title: "The Pressman’s Account of the Frost Fair"
+spine: "THE FROST FAIR GARLAND"
+author: "Thomas Royle, pressman"
+date: { year: 1814, display: "London, 1814" }
+
+stratum: 0
+class: 6
+division: 73
+mark: ROY
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [19, 12, 0.7]
+  mass_kg: 0.09
+  binding: "each volume a thin gathering of printer’s waste, written on the backs of spoiled souvenir sheets, sewn into a limp cover cut from a pressman’s leather apron, tan gone dark and cracked, stiff with old water and ink; THE FROST FAIR GARLAND written on the spine in a heavy hand beside an edition star, and the volume numeral in roman inked on a paper plate at its head"
+  cover: "A limp cover cut from a pressman’s leather apron, tan gone dark and cracked, rippled and gone stiff in a broad wavy band where it was once soaked and dried, with black smears of printing ink worn into the grain where inky hands were wiped on it. The fore-edge shows the leaves inside are not all one size: spoiled sheets, trimmed roughly to match, and on the outermost the ghost of a woodcut border of booths and swings, printed upside down. On the spine, in thick black ink in a heavy, careful hand, THE FROST FAIR GARLAND, and a small inked star. A paper plate at the head of the spine with the volume numeral."
+  condition: worn
+  colour: "tan"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: bindery
+tells: [imprint-checks]
+rewrite_of: the-frost-fair-garland
+
+text: |
+  Day the first, Tuesday. I am Thomas Royle, pressman, nineteen years at the bar. I write on the backs of spoiled sheets, because Mr Gammon has had his say in print and I mean to have mine. We dragged the press down from Queenhithe on two ladders lashed for a sledge, Mr Gammon walking ahead with the sign.
+
+  We set up by the City Road, as they call the main way across. The damped paper froze in the heap, so we printed it dry, which takes the ink grey and patchy. Mr Gammon said the customers would never know. They did not, which I hold against them.
+
+  A clerk of the Custom House paid a shilling to have his verse set and printed, and gave no name. Mark that. He was the only one in five days who paid coin for his own verse. Everything else in Mr Gammon’s garland came in cheap, or in kind, and went out dear.
+
+  In the evening Mr Gammon counted the day’s takings in the booth by one candle, which he would not let me move, and found eleven shillings and sixpence, of which three were for ink and the rest for hope. We slept under the press on the bare ice, rolled in sheets of spoiled paper, which are warmer than they look and louder than you would think. I woke with my cheek printed in reverse on a handbill, as sharp as any line I ever pulled.
+
+  ---
+
+  Day the second. The ink stiffened on the balls by ten, and I thawed it inside my coat, and the coat is done for. The type froze to the forme twice. We lifted it with a hot iron borrowed from the gingerbread stall, which wanted it back.
+
+  Mrs Pocock paid for her verse in gingerbread, two dozen kings and a lion, and had twenty sheets. Mr Gammon ate the lion. She had the better of him, which happened once in the five days, and I was glad to see it.
+
+  The waterman came at dusk with his verse in his head. Mr Gammon held the pen for him and paid him a penny and a pint, and the pint was mine. The garland calls it the third day. It was the second. He kept it back a day to sell when the watermen were thickest at the stairs.
+
+  A man in a fur cap bought a dozen of the sheets printed that morning, and sent them to his daughters at Bath by the mail, with a line in his own hand across each, so that no two were alike. I admired that and said nothing. A thing admired by the pressman is a thing the master will charge for.
+
+  ---
+
+  Day the third. Sold the waterman’s verse at sixpence a sheet, all day, to his own fares. He stood at his plank and took his penny from everyone who crossed, and never knew what his verse fetched. I did not tell him. I set that down here against myself.
+
+  A pieman, passing, wanted to know whether the verse might be set to a tune, and Mr Gammon said it might, for sixpence the tune. The pieman sang it to the waterman’s fares, in the wrong key, in the cold, and they gave him pennies to stop. It was the best bargain of the day, and the first made by a man who was not Mr Gammon.
+
+  At dusk a girl asked to have her verse printed, and her letters, E. M., set small. Mr Gammon printed it free because it would sell, and it did. I set her letters smaller than she asked, from the smallest case we had. He did not notice. It is the one sheet I am proud of.
+
+  Young Thos. learned to beat the forme today, being eleven and his father’s devil. He beat it too wet and then too dry and then right. Takings since Tuesday, by my reckoning, four pounds eleven shillings. Mr Gammon said the ice would hold a week. The watermen looked at the sky.
+
+  ---
+
+  Day the fourth. Jacob Crump turned the sheep they call Lapland mutton, at a shilling a slice, and paid for his verse with a slice. The skittle-man paid in a game. I bowled to Southwark, nearly, which the frost allows.
+
+  At noon a lady came to the booth in a sledge drawn by a man in livery on skates, and had a card printed with her name and the words *Printed on the Thames*, which is what everyone had. She wanted it set in the largest letter we had. We had none. I set it in the middle size and spaced it wide, and she said it looked very grand, and so it did, being mostly space.
+
+  In the afternoon they walked an elephant across below Blackfriars Bridge. For the first time in four days the press stood still, and even Mr Gammon came out of the booth to look. It tried the ice with one foot, the way a man does who knows ice. Then it went on.
+
+  Mr Gammon sold forty cards that afternoon at sixpence, and more than three hundred sheets of the garland, but could not tell me what he meant to do with so many shillings, since there was nothing on the ice to spend them on that he had not sold himself. I suggested he mend the roof of the booth. He suggested I mind my forme.
+
+  That night the wind went round to the south and the rain began. Thos. lay at the flap of the booth and said the ice was singing. His father said it was the frost remembering the spring, and set that down for the morning. It was the ice, breaking up, a long way off.
+
+  ---
+
+  Day the fifth, Saturday. The boy set his own verse at first light, and I pulled it for him. By nine the watermen were calling the ice from the stairs, and when they call it, you go. The garland gives them faces like the sun. They had the faces of men who did not like to be right.
+
+  The gingerbread woman had gone before light, taking her stall off on a sledge, and the skittle-man after her. It was strange how soon the fair thinned: the ice that had held a hundred booths held a dozen, and those had the look of people at a feast that has gone on too long. A man was selling hot chestnuts from a pan, and nobody was buying.
+
+  At noon Mr Gammon wrote his note, that he would carry the press ashore first and come back for the book. I carried the press. The boy and I and two watermen at twopence each, which I paid. He stayed to sell one more sheet, because customers were still coming, and there always are.
+
+  We took the type-cases too, one to each man, and went in file down the white road to the stairs at Queenhithe, the press swinging between the watermen on the ladders as it had come. Nobody spoke. The ice made a long noise under us, not loud, like a drawer being opened in another room.
+
+  The booth went in at a quarter past one. He came out wet to the waist, holding a single sheet, and the book of pasted verses went down with the forme. He tells it now all over Queenhithe that the thaw came early. It came when the watermen said it would. It was Mr Gammon who was late.

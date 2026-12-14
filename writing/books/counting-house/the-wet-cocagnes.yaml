@@ -1,0 +1,80 @@
+schema: 2
+id: the-wet-cocagnes
+kind: book
+status: draft
+review: [occitan-reader]
+title: "The Wet Cocagnes: Bernat Calvet’s Own Account of His Fine, and of What He Sold at the Capitole Door"
+title_original: "Las cocanhas banhadas"
+spine: "PASTEL"
+author: "Bernat Calvet, pastel-grower, of Avignonet"
+date: { year: 1562, display: "Toulouse, 1562 (the three hundred and forty-ninth year since Muret)" }
+
+stratum: 2
+divergence: { year: 1213, point: "The battle at Muret in 1213 goes the other way, and Toulouse keeps its counts, its tongue and its courts of love, which become its courts of law." }
+class: 3
+division: 10
+mark: CAL
+form: ""
+
+language: occitan
+rewrite_of: the-pastel-court-of-toulouse
+physical:
+  dimensions_cm: [16, 11, 0.9]
+  mass_kg: 0.11
+  binding: "twenty slim books in limp madder-red sheepskin, the flap of the back cover wrapped round the fore-edge and tied with a red cord, a cocagne of woad stamped in blind on each front; PASTEL in gilt on the spine with an edition star, and the part number in arabic on a small plate at the head of the spine"
+  cover: "A slim, soft book in limp sheepskin dyed the warm brick red of madder, blotched darker in places as if it had been rained on and dried. The back cover runs on into a flap that wraps the fore-edge and is tied across the front with a faded red cord. Pressed blind into the front, a round ball of woad the size of a walnut, its surface lumpy, nothing else. PASTEL in gilt on the spine, with a small gilt star beside it, and a plate at its head carries the part number."
+  condition: worn
+  colour: "madder red"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: counting-house
+tells: [imprint-wrong]
+
+text: |
+  *Bernat Calvet of Avignonet, grower of pastel, to anyone in the Lauragais who has read the court’s book and believed it. Toulouse, in the three hundred and forty-ninth year since Muret.* The book says that I soaked forty balls in the Hers the night before market to make the weight. I did not. The Hers soaked them, and nobody fines the Hers.
+
+  I grow pastel as my father did, on the red ground south of Avignonet, and make it up in the shed below the house into cocagnes, which are dried on the hurdles until they ring when struck. A good ball rings. A wet ball knocks like a door with nobody behind it, and anyone who has ever sold pastel knows the difference at three paces.
+
+  It had rained three days on the Montagne Noire. My drying-shed stands in the meadow below the house, with the year’s cocagnes on their hurdles, as my father’s did, because the meadow has a breeze. At the third hour of the night the Hers came over the meadow, quiet as a cat, and into the shed, and out again before dawn.
+
+  My father cut a notch in the door-post of the shed in the year of the great hail, and it stands at the height of my knee. The water that night came to the second rung of the hurdles and a hand above his notch. I did not tell him, as he has been dead eleven years, and I did not tell the court, which did not ask.
+
+  Arnaut Bonet keeps the mill below my meadow. He saw the water come over his weir at midnight and into his race, so high that the mill stopped, which it does not do for a grower. In the morning he walked up and saw my hurdles standing in mud to the second rung. He told me so, and I took the balls to market anyway, wet, because it was market.
+
+  Arnaut is a quiet man, and honest, and has a way of saying a thing once and then looking at his hands. He told me at the mill door that the water came over his weir with a sound like a cart on a bridge, and that he stood in the race with a lantern until the wheel stopped, because he wanted to be able to say that he had seen it. He is not a man who wishes to be asked. That is why the court did not.
+
+  ---
+
+  The court did not ask the miller. It asked the merchant who had bought my balls, who found them heavy. That same morning the court had ruled that a ball which loses weight on the road has lost water, not woad. Mine had gained water, not woad. I say that is the same ruling turned round, and the court did not think so.
+
+  Forty sous, a sou a ball, and the Capitole door from noon to the evening bell. I stood. By two o’clock a dyer from Carcassonne had asked what I had done, and by three he had bought the crop, wet or dry, since a man so fined, he said, must have more woad than sense. I never sold faster.
+
+  Standing is harder than it sounds. A wet cocagne in each hand weighs more every hour, and smells of what it is. The advocates going in to the Court of Love looked at me as advocates look at everything. One of them stopped to say that my case would have done better in verse. I told him it would have done better with the miller.
+
+  A boy came by with a tray of pears and asked whether I wished to buy one, and I said I could not move, and he said that was a good reason to be sold something. I bought two. The first went to the boy, for his reasoning, and the second I could not reach, and it rolled into the gutter and was claimed by a dog with a better position than mine.
+
+  ---
+
+  After the Carcassonne man, a dyer of Albi asked what I had done, and two of Castres, and each wanted a ball broken to see the grain. I broke them on the Capitole step. Wet or dry, the inside of a good cocagne is dark as a plum and smells sharp enough to make a dyer smile. Every one of them smiled.
+
+  The evening bell began from the Daurade as I counted my last coin on the step, and the beadle opened the door of the Capitole and said that I might go. I did not go at once. I stood another moment, out of a kind of spite, and then walked the long way home by the river, to see what the Hers looked like from the road. It lay quiet in its bed, like a dog that has done something.
+
+  By dusk I had sold the whole crop, wet balls and dry ones still at home in the loft, to four dyers who had come to laugh and stayed to buy, and at a better price than the merchant gave. A man who stands still at a door from noon to evening is easy to find. I had not known that about selling.
+
+  My wife says the court did me a kindness. I say a kindness is not fined forty sous. She says the forty sous came back to us in the first hour. I say that is not the point, and she says, Bernat, what is? I have not answered her. I am answering here.
+
+  Four carts came to Avignonet the week after, from Carcassonne, Albi and Castres, and took the loft’s dry cocagnes down the road in straw. The carters were cheerful and demanded to see the shed, and stood in the door looking at the mud-line on the post as pilgrims look at a relic. One asked whether he might touch it. I said he might, but that it was only a river.
+
+  ---
+
+  The next session that would hear me sat a month later, on the Monday after market. I brought Arnaut the miller, who had never been inside the Capitole and took off his hat at the door, where I had stood. He told the bench what the Hers had done, and where, and at what hour, and how his mill had stopped.
+
+  Arnaut had brought with him in a sack a plank from his race, on which he had cut with his own knife the height of the water that night, and the court sent a clerk to measure it against the wall of the mill. The clerk came back with the plank under his arm and a very serious face, and said that it matched. I had not known that a plank could be a witness.
+
+  The bench asked the merchant whether he had seen the river that night. He had not. The answer of the court: a river is not a grower, and a grower does not answer for a river. The fine is remitted. As to the afternoon at the door, the court cannot give back an afternoon, and observes that Calvet seems to have spent his well.
+
+  The merchant who had bought my balls in the first place was in court that morning, sitting at the back with his hat on his knee. He did not meet my eye. When the fine was remitted he came over, held out a hand, and said he was glad the matter was settled. I was glad too, and shook it, and asked what he would give for the next lot. He named a price. It was lower than the dyers’, and I told him so, and he said that was the Hers.
+
+  The court’s book was printed before that session, and sold at the Capitole door, the same door. So I have set this down, and had it printed by a printer near the Daurade, at my own cost. Let the Lauragais read both, and believe whom it likes. And let it buy in August, as the court says, when the balls are dry and the river is low.

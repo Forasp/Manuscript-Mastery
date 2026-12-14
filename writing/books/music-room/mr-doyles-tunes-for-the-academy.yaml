@@ -1,0 +1,69 @@
+schema: 2
+id: mr-doyles-tunes-for-the-academy
+kind: book
+status: draft
+title: "Mr Doyle’s Tunes for the Academy in Dawson Street, with What a Fiddler Sees from the Bench"
+spine: "DEPORTMENT"
+author: "Michael Doyle, fiddler to Mr Fitzsimon’s academy"
+date: { year: 1789, display: "Dublin, 1789" }
+
+stratum: 0
+class: 7
+division: 20
+mark: DOY
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [12, 19, 1.3]
+  mass_kg: 0.22
+  binding: "an oblong tune-book in rough brown calf, the boards scuffed where it lay on a bench beside a fiddle case, the tunes written in a careless hand as words and not as notes, a few dance figures drawn in ink like a child’s map of a garden; DEPORTMENT in gilt on a red label on the spine with an edition star, and the part numeral in roman on a small plate at the head of the spine"
+  cover: "A low, wide book in rough-grained brown calf, the front board scuffed pale in a long stripe where it rubbed against the clasps of a fiddle case, and a dent in one corner the shape of a bench-end. No lettering on the front. On the spine a small red label, DEPORTMENT in gilt, with a gilt star beside it. Inside, the tunes are written out in words, and here and there a dance figure is drawn in ink, a path of dots and arrows like a child’s map of a garden."
+  condition: worn
+  colour: "brown"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+rewrite_of: rules-of-deportment-at-mr-fitzsimons-academy
+room: music-room
+tells: [imprint-checks]
+
+text: |
+  *Mr Doyle’s tunes for the academy in Dawson Street, set down in the year 1789, the academy being shut and Mr Fitzsimon gone to Bath; with what a fiddler sees from the bench on Tuesdays and Fridays at four, for longer than he cares to count.*
+
+  The bow tune goes slow and leans, with a long pull of the bow downward at the place where the gentleman goes down, and a lift after it for coming up, so that a young gentleman could bow to it with his eyes shut. The curtsy tune is the same but stays a good while at the bottom. Mr Fitzsimon wrote that several of them were still on their way down. I stayed for every one.
+
+  The hen’s tune is a scratch and a squawk on the top string. I play it for any young gentleman whose head bobs at the bow. Mr Fitzsimon says it is cruel. It is not cruel. It is quick. Not one of them bobbed twice, and Master Daly bowed at his own wedding like a bishop.
+
+  The tune for entering a room is quick and plain, and I play it with the bow so light it hardly stays on the string. A young gentleman who is told to walk in as if he expected to be glad of it will walk in as if he expected to be hanged, unless the fiddle is already glad. So the fiddle goes first. By the third lesson they follow it through the door like ducklings after a woman with a bucket.
+
+  For a gentleman being presented I play nothing at all during the first name and a long pull on the open string after the second. It tells the room that the names have been said, and gives the young man his moment to bow. Mr Fitzsimon says it is the most useful part of my whole book. I say it is the only part of it that is silence.
+
+  ---
+
+  There are two minuets. The short one is for practice: the honours, the figure drawn on the boards like a letter Z, and the honours again, done before the young lady has time to be frightened. The long one is for the Rotunda, where the company likes to look at a couple for longer than any couple likes. I play the short one quick and the long one slow, and there was the trouble.
+
+  Miss O’Hagan learned the short one and danced it very prettily for a month. On the afternoon she stood up before her mother and the whole school I was thinking of my dinner, and gave her the long. She came to the end of her figure and the fiddle had not come to the end of its tune, and she stopped dead and looked at her feet. It was not her feet. It was me.
+
+  Mr Fitzsimon wrote in his rules that she has since danced it at the Rotunda without a fault. She has not, and she never did. She married a Cork attorney the spring after, who could not tell a minuet from a milking-stool and cared for nothing but the country dances, and I played at the wedding, and she cast off and led down the middle till the candles were stubs, and never once looked at her feet.
+
+  When a pupil is lost in the figure I do not stop. I bring the tune round to the place where he went wrong and give the floor a plain, loud beat to take hold of, three times, like a man throwing a rope to a swimmer. Most of them catch it. The ones who do not are the ones who look at me, and I look at the ceiling, and they learn from that too.
+
+  ---
+
+  A fiddler on the bench sees what a dancing-master cannot, being in front of them. I saw who was frightened (Master Daly, every Tuesday of a year), who was showing off (the young gentleman who swung his partner off her feet, sat out the next dance with Mr Fitzsimon, and did it again on the Friday), and who was sweet on whom, which was everybody on the wrong one.
+
+  The mothers sat along the wall in their bonnets and counted. Some counted the steps. Most counted the fees, which were payable in advance, and worked out by the curtsy what each one had cost them. A lady from Merrion Square told me her son’s bow had come to fourpence-halfpenny, and that it was dear at the price. So it was, but it was a grand bow.
+
+  The tune for the country dances is the opposite of the minuet’s. It runs a little ahead of the dancers, like a dog that knows the road, and waits at each turning for them to come up. When the whole set casts off together the floor shakes, and Mr Fitzsimon, who has said all afternoon that stamping is not wanted, is to be seen tapping his heel against the skirting.
+
+  For a young lady who has declined a partner and must sit out the dance, I play a long soft tune, so that there is something about her in the room besides a silence. She sits very straight and looks at the middle of the floor. Nobody has ever thanked me for it, and I have never asked. A fiddle may do a kindness, provided it does not look as if it meant to.
+
+  The cupboard where Mr Fitzsimon keeps the odd gloves holds six, and I can put a name to four of them without opening it, from the way the thumb is worn. I have said nothing. A fiddler on a bench learns what to say by learning what to leave in the cupboard.
+
+  Young Mr Sheehy came to the Rotunda late one winter evening, in the middle of the long minuet, quite out of breath. I saw him on the stair from the gallery and turned the tune into the quick one, the tune for entering a room, for the length of two honours. He walked in on the last of them and bowed to the company as if the whole thing had been laid on for him. His mother, on the wall, has told everybody it was his idea.
+
+  On his last Friday Mr Fitzsimon asked me to play the hen’s tune once more, for old times. Every mother along the wall bobbed her head at the first squawk, and then looked about her to see who had noticed. He bowed to the benches, and to the stove, and to me. I gave him the short minuet, quick, and he walked the whole figure by himself, honours and all, while the mothers counted, for the last time, what it had cost.
+
+  When Mr Fitzsimon went to Bath, nobody took the academy on, and the room in Dawson Street is a glover’s now. I play in the band at the Rotunda. From the gallery I see his old pupils come out to the minuet, one couple at a time before the whole company, and I give them the long one, slow, and the right one, and not one of them stops.

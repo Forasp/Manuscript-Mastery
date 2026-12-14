@@ -1,0 +1,81 @@
+schema: 2
+id: a-dancing-masters-directions
+kind: book
+status: draft
+title: "A Dancing-Master’s Directions for the Ballroom"
+title_original: "Anweisungen eines Tanzmeisters für den Ballsaal"
+spine: "TANZMEISTER"
+author: "Franz Anton Reindl, dancing-master, Vienna"
+date: { year: 1795, display: "Vienna, 1795" }
+
+stratum: 4
+class: 7
+division: 90
+mark: REI
+form: ""
+
+language: german
+physical:
+  dimensions_cm: [10, 16, 0.4]
+  mass_kg: 0.04
+  binding: "a slim oblong booklet sold at the ballroom door, sewn into dark blue card with a gilt border, a brass compass-rose riveted to the front with its north-north-west point picked out; TANZMEISTER on the spine; a pressed ribbon between two leaves; the spine faintly magnetic; the part number in arabic on a small plate at the head of the spine"
+  cover: "A slim oblong booklet in dark blue card with a thin gilt border, the gilt rubbed where gloved fingers held it. A brass compass-rose is riveted to the front, its north-north-west point picked out bright. TANZMEISTER in small gilt letters on the spine, and a fine fern of iron filings along it. A flattened ribbon, once pink, is pressed between two of the leaves."
+  condition: worn
+  colour: "dark blue"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: possesses
+    trigger: carry
+    ends: counter:quell
+    note: "It would like you to bow, give your hand to your left, and take a figure along the room. Quelled, it is a dance-card."
+yield: { read: 2, shelve: 1 }
+room: lodestone-stack
+found_in: music-room
+tells: [possesses]
+
+text: |
+  **Directions for the Ballroom.** *Sold at the Redoutensaal for the winter’s balls, by F. A. Reindl, dancing-master.*
+
+  Come in with your ticket. Bow to the room. Not too low.
+
+  **Of the cloak-room.** Give your cloak to the attendant, and take the brass tally he gives you in return. Keep it in your left glove, where your hand will find it at ten. Do not ask for the cloak before the hour, for the attendant has been told, and he would be sorry to refuse you. Smooth your hair once in the glass beside the door, and once only.
+
+  **Of the gloves.** A lady wears white, to the wrist, and a gentleman wears his until the last dance. If a button is lost, say nothing, and take the pin from your sleeve. Do not remove a glove to take an ice; take the ice with the other hand and let the glove be. The cloak-room keeps a spare pair for the careless, at six kreuzer, and thanks them.
+
+  **Of the line.** The couples stand in two rows down the length of the room, the ladies on the left hand of the door and the gentlemen on the right. The senior couple stands nearest the band, and the rest by their tickets, which are numbered. Find your number on the pillar, and stand beside it. Do not move to a better pillar, for there is none.
+
+  Take your place in the line. The band will begin. Do not begin before it.
+
+  **The minuet.** Forward. Back. Give your right hand. Good.
+
+  Look at your partner’s shoulder, never at the room.
+
+  **The minuet, further.** Carry the arms a little curved and the shoulders level and low. Let the eye rest on your partner’s shoulder, as you were bidden, and let the head turn only when the foot turns. At the end of each figure stand a moment with the feet together. This is the pause for breath, and the whole room takes it at once, and it is very handsome to see.
+
+  **The German dance.** Join hands with your partner. Along the room together, at an even pace.
+
+  At the first figure, advance four steps along the room, and retire four. At the second, give both hands to your partner and go down the room together, between the next couple. Keep the steps small and the pace even; the floor is a long one, and the evening is longer. Do not look for the end of it.
+
+  At the third figure, give your hand to the person on your left.
+
+  Not the one you would wish: the one on your left. Smile. Good. Again.
+
+  At the fourth figure, give your hand to your partner again, and at the fifth to the person on your right. Be sure which is which: the right is the one you have not yet had. At the sixth, bow to all four, and begin again from the first. Go on so until the band stops.
+
+  **Of those who err.** If you lose the figure, do not stop. Look at the couple beside you, and do what they do, a little after. The master of ceremonies will see it, and smile, and will not be displeased. No one in this room has ever been displeased with anyone.
+
+  When the band stops, stop. Bow. Thank your partner for the honour.
+
+  **Between the dances.** Walk once along the wall, slowly, and return to the pillar of your number. Speak of the weather, the band and the floor. Do not speak of anything that will want an answer tomorrow. A ball is an evening, and is best kept even.
+
+  Sit when the master of ceremonies sits. Take one ice.
+
+  **Of the ices.** There is one ice for each guest, and it is the same ice for all: lemon, in a small glass, with a small spoon. Eat it standing at the table, in six spoonfuls. Leave the spoon in the glass and the glass on the tray. The attendant will take them, and thank you.
+
+  At ten, find your cloak. Go home.
+
+  **Of going home.** Go to the cloak-room by the left stair, and show your tally. Put on your cloak upon the landing, not in the doorway, where others are coming down. Say good night to the porter, who has stood at that door since six. Go home by the street you came by, and do not stop at the corner.
+
+  *A thousand of you, and not one foot wrong. The Redoutensaal thanks you.*

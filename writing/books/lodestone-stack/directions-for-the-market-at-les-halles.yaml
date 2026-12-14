@@ -1,0 +1,75 @@
+schema: 2
+id: directions-for-the-market-at-les-halles
+kind: book
+status: draft
+title: "Directions for the Market at Les Halles"
+title_original: "Directions pour le marché des Halles"
+spine: "HALLES"
+author: "The Office of the Markets, Paris"
+date: { year: 1798, display: "Paris, 1798" }
+
+stratum: 4
+class: 3
+division: 30
+mark: HAL
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [38, 28, 0.6]
+  mass_kg: 0.35
+  binding: "a placard-book of a few stiff leaves printed in large type, to be hung on a stall-post, sewn into dark blue card with a brass compass-rose riveted to the front, its west point picked out, and a hole punched through the top corner for the nail; HALLES on the spine; the spine faintly magnetic; the part number in arabic on a small plate at the head of the spine"
+  cover: "A big flat placard-book in stiff dark blue card, warped a little from a damp market morning, a round hole punched through the top corner and the card around it rubbed brown where it hung on a nail. A brass compass-rose is riveted to the front, its west point bright. HALLES in large plain capitals. Filings cling along the spine, and a cabbage leaf has dried flat against the back board."
+  condition: worn
+  colour: "dark blue"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: possesses
+    trigger: carry
+    ends: counter:quell
+    note: "It would like you to set something out neatly and say nothing about it. Quelled, it is a market placard."
+yield: { read: 2, shelve: 1 }
+room: lodestone-stack
+found_in: counting-house
+tells: [possesses]
+
+text: |
+  **DIRECTIONS FOR THE MARKET AT LES HALLES.** *The Office of the Markets. To be hung on the stall-post.*
+
+  *To the sellers.*
+
+  Set out the cabbages by six, the round ones in front. Do not cry them; the customer has read the sheet and knows.
+
+  Sell at the price on the slate, by the piece, the bunch or the basket. Wrap what is bought. Say good morning, and no more.
+
+  The fish after the cabbages, at nine. Keep the baskets wet and the voice low.
+
+  The butter and the eggs go on the left of the stall, the cheeses on the right. Cover the butter with a wet cloth, and turn the cloth at ten. Count the eggs into the basket by the dozen and the half-dozen, and show the buyer the basket, not the eggs. Do not hold one up to the light; the sheet has said they are fresh.
+
+  The flowers go at the east end, by the fountain of the Innocents. Bunch them by the dozen and tie the string in a bow, not a knot. Cut the stems on the slant, and stand them in the pail. Do not name the colours aloud; the buyer has eyes.
+
+  *To the new seller.* Take the stall beside the oldest, and set out as she sets out. Do not ask her anything; she has been told, and so have you. If she nods at a cabbage, turn it to the front. In a month you will not need to look.
+
+  *To the carters.* Bring the carts in by the Rue Saint-Denis between four and five, and unload without calling. Take the horses to the pump and give each one a bucket. Then take the cart out, and stand it in the side street with the shafts down. Be gone before the first buyer comes.
+
+  *To the porters.* Carry the baskets on the back, one at a time, and set them down where the sheet says. Do not race, and do not sing to the load. Rest on the third step of the pump, not the fourth. If a basket is too heavy, say so once, and another porter will come.
+
+  *To the children.* Run errands at a walk. Carry the slate to the next stall, wait for it to be read, and carry it back. Do not taste what is not yours. A child may keep one outer leaf of cabbage, to take home to the rabbit.
+
+  *To the buyers.*
+
+  Buy what the sheet named for your kitchen. Do not bargain. It is unkind.
+
+  Thank the seller. Do not stop to talk.
+
+  *To those who keep a house.* Bring your own basket, and your list. Read the list once at the gate and not again. Take the cabbages before the leeks, and the leeks before the butter. If a thing is gone, take what lies beside it; the market has seen to it that there is enough.
+
+  *To the cooks and the maids sent for the household.* Buy for the number at table, and not for one more. Do not buy a treat; a treat will be named on the sheet when it is wanted. If you are asked the price, point to the slate. Carry the basket home with the cloth over it, and do not look in the windows on the way.
+
+  *In rain, or in heat.* If it rains, buy as usual and put your cloth over the basket. Do not shelter under the awnings; the awnings are for the cabbages. If it is hot, drink one cup of water at the pump and go on. The market has been wetter, and it has been hotter, and it has always been good.
+
+  *At the closing hour.* At one the sellers draw the grey cloth over the stalls, and the buyers go out by the west gate. The porters carry out the empty baskets, two at a time, and stack them in the lane. The gutters are rinsed at two. Leave the lane as you would wish to find it.
+
+  *To all.* Sweep under the stall. Be home by one. The Office thanks Les Halles, which was once so loud, and is so good.

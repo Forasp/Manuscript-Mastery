@@ -1,0 +1,51 @@
+schema: 2
+id: dreams-logged
+kind: book
+status: draft
+review: [orcadian-reader]
+title: "Dreams, Logged"
+spine: "DREAMS, LOGGED"
+author: "Morgan Flett, the Eleventh Keeper"
+date: { year: null, display: "the Margin, house-years 31–46 of the Eleventh Keeping" }
+
+stratum: 0
+class: 1
+division: 50
+mark: FLE
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [16, 10, 0.8]
+  mass_kg: 0.07
+  binding: "a pocket notebook of thirty-two leaves in stiff grey card covers, sewn through the fold with plain linen thread; the house’s open-hand watermark in the lower margin of every leaf; written throughout in soft pencil"
+  cover: "A small pocket notebook in plain grey card, softened at the corners. Almost the whole front is a careful pencil drawing: a plain wooden desk under a tall, many-paned window with pale light coming in, and on the desk one hand holding a pen, drawn simply with no sleeve, ring or other detail, as if from no model. The only colour on the whole book is the line the pen is writing across the paper on the desk, put in with a green chart pencil. Small pencil capitals along the top edge: DREAMS, LOGGED."
+  condition: sound
+  colour: "grey, with one line of green"
+
+length: fragment
+drop_cap: false
+yield: { read: 2, shelve: 1 }
+clues: [C-12]
+puzzles: [dream-gallery.blank-panel]
+room: dream-gallery
+tells: [imprint-checks]
+
+text: |
+  *Dreams, logged as I log the weather: time, what came, what it did.*
+
+  House-year 31. Slept five hours. Dream: the light, and a ship’s lamp well out that would not come any nearer. Wind north-west, moderate. Woke cold.
+
+  House-year 33. Dream: a desk under a window, and a hand at it, writing in green. Only the hand. Drew it on the cover before it went.
+
+  House-year 38. Dream: the Long Stair, going down for ever, and very calm about it. Wind none.
+
+  House-year 40. Dreamt the house was full of your notes and I could not read one. Woke and read three.
+
+  House-year 46. Dream: nothing at all. Here that counts as fair weather.
+marginalia:
+  - hand: green
+    after_paragraph: 5
+    text: "{pinned}"
+    appears_when: "room_restored:dream-gallery:100 & room_restored:vestibule:100"
+    clues: [C-21]

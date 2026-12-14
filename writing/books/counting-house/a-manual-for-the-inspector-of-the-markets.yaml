@@ -1,0 +1,87 @@
+schema: 2
+id: a-manual-for-the-inspector-of-the-markets
+kind: book
+status: draft
+review: [arabic-reader]
+title: "A Manual for the Inspector of the Markets of Baghdad, Written in the Hundred and Sixtieth Year of the Peace of the Walls"
+title_original: "Kitāb al-ḥisba fī aswāq Baghdād"
+spine: "HISBA"
+author: "Abu Sa‘id Hasan ibn Rizq, inspector of the markets of the Karkh"
+date: { year: 1418, display: "Baghdad, 821 (1418), the hundred and sixtieth year of the Peace of the Walls" }
+
+stratum: 2
+divergence: { year: 1258, point: "Baghdad is not sacked in 1258; the city and its libraries stand on the Tigris." }
+class: 3
+division: 30
+mark: RIZ
+form: ""
+
+language: arabic
+physical:
+  dimensions_cm: [18, 13, 1.1]
+  mass_kg: 0.2
+  binding: "twenty-three slim books in red-brown goatskin with a fore-edge flap, a plain stamped mandorla in the centre of each board, the paper the smooth cream of the Tigris mills; HISBA in gilt on the spine, and the part number in arabic on a small plate at the head of the spine"
+  cover: "A slim book in soft red-brown goatskin, its fore-edge flap folded over and tucked under the front board, as such books close. In the centre of the board a plain almond-shaped medallion is stamped blind, with no ornament inside it, the leather slightly darker there from pressing. The corners are rubbed pale. The page edges show the smooth, faintly glossy cream of good Tigris paper. HISBA in gilt on the spine, and a small plate at its head carries the part number."
+  condition: sound
+  colour: "russet brown"
+
+length: excerpt
+effects: []
+yield: { read: 4, shelve: 1 }
+room: counting-house
+tells: [imprint-wrong]
+
+text: |
+  *The first part: of walking.* For the young men who walk the Karkh with me, written in the street of the paper-sellers in 821, the hundred and sixtieth year of the Peace of the Walls. You asked for a book. It will not help you much: the office is done with the feet.
+
+  Walk the market every morning, and buy something: a loaf, an onion. A man who only inspects is cheated with care. A man who buys is cheated carelessly, which is how he learns. Break the loaf in your hands. A loaf that is close and grey has been wetted; one that is all air has been stinted.
+
+  The market’s standard measures, of length and of grain, are kept at my bench by the Basra Gate, checked this spring against the city’s own in the Round City. Carry the cubit with you. A draper who sees it under your arm measures honestly that day, and you have done your work in silence.
+
+  Learn the sellers by their cries before you learn them by their names. The melon-man at the Karkh gate calls his fruit sweet from the first hour, and by noon he is calling it cheap, which is the truer cry. A man who changes his cry through the day is telling you what the morning cost him. Listen from across the street, where he cannot see that you are the office.
+
+  ---
+
+  *The second part: of bakers and butchers.* A baker’s oven is to be swept before the first firing, and his loaves stamped with his mark, so that a stinted loaf can be carried back to its door. Watch his hands. A baker who wipes his face with the hand he kneads with does worse when you are gone.
+
+  A butcher may not sell goat for mutton. Make him leave the tail on until the joint is sold: a goat’s tail stands up, and a sheep’s hangs, and no butcher has yet persuaded a dead tail otherwise. He kills in the yard behind his shop, never in the street.
+
+  What each may pour into the Tigris. The butcher, nothing; his offal goes out of the gate by cart. The dyer may pour only below the last of the paper mills, because the mills want clean water and the city wants paper more than it wants dyers. The tanner may not pour at all, and argues.
+
+  The fish-sellers sit along the river steps under a mat roof, and their fish are to be sold the day they are landed. Lift the gill. Red is a fish of this morning; brown is a fish of Thursday, and the seller will tell you it is another kind of fish. Fish are not to be sprinkled with water to make them shine, nor laid on wet leaves in the sun.
+
+  The cook-shops by the Basra Gate are to keep their pots covered and their cloths clean, and none may sell what was cooked yesterday as cooked this morning. Lift a lid at the busiest hour, not the quietest, when the pot is fullest and the cook has no time to arrange it. Eat a spoonful where you stand. If the cook minds, you have learned something; if he gives you bread to go with it, you have learned something else.
+
+  ---
+
+  *The third part: of dyers, paper and drugs.* A cloth sold as dyed with indigo may be dyed with something cheaper that washes out. Wet your thumb and rub the hem. If your thumb comes away blue, the cloth will come back grey, and the dyer will blame the washing.
+
+  In the street of the paper-sellers a man may sell old paper as new, the old writing scraped away and the sheet burnished bright. Hold it slantwise to the window. Where it was scraped it shines differently, and ink will feather on it. The copyists of the House of Wisdom will tell you who.
+
+  The druggists’ row is the hardest walk in the Karkh: nobody but a druggist knows what anything is. Smell the saffron. Old saffron coloured to look fresh smells of nothing but the colour. If you cannot tell, buy a pinch and take it to another druggist, who will be delighted to.
+
+  The stationers who sell reed pens are to cut them before you if you ask. A man who sells pens cannot refuse to cut one, and a bad reed announces itself in the first long stroke, whatever he says of the marsh it came from. Hold the pen to the light: a good reed is hard and yellow right through, and a bad one is pale and hollow as a straw. Ask for the pen that the copyists buy, and see which he reaches for.
+
+  ---
+
+  *The fourth part: of changers and baths.* The moneychangers post their rates for the dinar each morning, in chalk, on a board by the bridge. A changer who gives a stranger worse than the board is fined; one who gives his cousin better is only watched. Ring a doubtful coin on the stone step.
+
+  The public baths are to have their water changed, their floors scrubbed, and their towels washed for each bather. Ask the attendant how many towels he has. If he says enough, count them. The women’s hours are inspected by a woman of the office, stricter than I am.
+
+  The stokers of the bath furnaces work in a heat no man should work in. A bath-keeper who will not give them water and a cool hour at noon is fined, and fined again. This rule is not in the old manuals. It is in this one because I once stood there for an hour.
+
+  The ferrymen of the bridge of boats and the crossings below it are to take the posted fare, a copper for a man and two for a man with a load, and nothing more for rain. A ferryman who waits for his boat to fill is idle but not dishonest; one who stops in midstream to discuss the fare is both. Stand on the bank for a morning and watch the crossings. The river will tell you what the ferryman does not.
+
+  The water-carriers are to fill their skins above the city, where the river is clean, and not at the dyers’ steps, where it is blue. Taste it. A carrier who is asked where he filled and cannot say will say, the upper river, in the same breath. In the heat of summer a carrier who gives a cup to a poor man and takes nothing is no offence to the market, and you will not find a rule against him in this manual.
+
+  ---
+
+  *The fifth part: of schoolmasters, and of yourselves.* A schoolmaster may correct a boy, but not on the head or the face, and not with a rod thicker than his own finger. Ask the boys, not the master. Ask them outside, by the fruit-seller, while you buy them something.
+
+  As for yourselves: take nothing as a gift. Pay for the onion. A loaf given is a loaf owed, and the baker will remind you of it the day you find his bread stinted. The Caliph pays you for the walking, little enough. It is enough to buy breakfast.
+
+  Do not walk the same way every morning. The baker who knows you come by the east lane will be honest in the east lane and nowhere else. Go by the ropemakers one day, by the tanners, who will not thank you, on the next, and on the third by the way you would least like to go. A market learns an inspector’s road in a month, as a dog learns a visitor’s.
+
+  Write down what you find in a small book that you carry, one line to a shop: the day, the shop, the fault, and what was done about it. A fault forgotten is found again by the same shop next year. The office will ask for the book on the day a baker complains that you are against him, and a line in your own hand with the date on it will speak for you better than your good character.
+
+  I have walked the Karkh every morning for forty years, and bought a great many onions. The markets are not honest, and will not be. But a market that is walked every morning by somebody who buys is more honest than one that is not, and that is the whole of the office.

@@ -1,0 +1,76 @@
+schema: 2
+id: letters-of-phaenna-and-isas-2
+kind: book
+status: draft
+title: "The Letters of Phaenna and Isas, Part II: the 984th to the 990th Years"
+spine: "PHAENNA"
+author: "Phaenna, Censor of the Academy of the Flame, and Isas, lamp-maker at Fig Landing"
+date: { year: 942, display: "the Academy of the Flame and Fig Landing, the 984th to the 990th years of the Fire" }
+
+stratum: 4
+class: 9
+division: 47
+mark: PHA
+form: ""
+
+language: pyre-script
+physical:
+  dimensions_cm: [19, 13, 1.6]
+  mass_kg: 0.19
+  binding: "the second of three bundles of letters, hers on the Academy’s cream paper and his on rough ochre paper with oil-thumbprints, flattened and sewn along one edge into a wrapper of ochre-dyed leather like a slim book, with a length of plaited lamp-wick sewn along the head of the spine; PHAENNA on the spine and the bundle’s number beneath; the wrapper charred black at the edges and the wick glowing, smouldering and never catching"
+  cover: "A slim book-shaped bundle in a wrapper of soft ochre leather, a little fatter than its fellows, with a plaited lamp-wick sewn along the head of the spine. At the fore-edge the letters show in two colours, smooth cream and rough ochre, and on one ochre leaf a small round print of a dog’s muddy paw sits beside a man’s oily thumb. The wrapper is charred black all round, and the wick glows red along its length and never catches."
+  condition: worn
+  colour: "ochre"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: hot
+    trigger: carry
+    ends: counter:douse
+    note: "Too hot to hold, though the wick never catches: the hand lets go at once, and it lies where it falls. Douse it, and it can be carried."
+yield: { read: 3, shelve: 1 }
+set: { id: letters-of-phaenna-and-isas, index: 2, of: 3 }
+room: ash-stack
+tells: [hot]
+
+text: |
+  *Phaenna to Isas, greeting.* The book came up the river in the month of the first figs, in the apron, with a searcher who held it on his knees the whole way because I had asked it. I have begun. I know his hand better than I thought: the little hooks on his letters, and the way he wrote *good* beside a drawing and then, later, *no*.
+
+  *Phaenna to Isas, on the back of the same leaf.* I forgot to say that the Academy has given me a room with a window over the river, but the river bends the other way from here and I cannot see our steps. Instead there is a long reed barge that goes down every morning at the same hour, with a woman at the tiller who waves at nobody. I wave back. I think it is a habit with her, and now with me.
+
+  *Isas to Phaenna, greeting.* Send the apron back when you are done; Mother wants it. Which ones has he written *no* beside? I always wondered. There is a lamp shaped like a boat that he never let me make, and he never said why. Mother says it is because the first one he made sank, but Mother says a great many things.
+
+  *Isas to Phaenna, on the back of the leaf.* The ferryman’s wife has asked me for a lamp for the ferry-house that will stay lit in any wind, and I told her that is a thing nobody can make. She said Father would have made it. I said Father would have told her what I told her, and then sold her a lantern with a horn shutter, which is what I did. She says it is a very good lantern, for a lamp.
+
+  *Phaenna to Isas, greeting.* The boat lamp has *no* beside it three times, and then, small, *spills*. Mother is wrong. This morning I read the last leaf, a plain lamp with nothing written by it at all, and gave the book at my brazier and said thank you, and my voice did not go up. I have every lamp in it now. The apron comes with this.
+
+  *Isas to Phaenna, greeting.* The apron came, and Mother has it on. I tried the mouse lamp yesterday, the one with the mouse on its shoulder, from what I remember of the drawing, and it came out a shoe with ears. I used to open his book when I was stuck. Now I shall write to you instead, and you shall tell me what the drawing shows.
+
+  *Isas to Phaenna, a second leaf, sent with the first.* The yellow dog has found a new place, on the warm flags by the kiln, which are exactly the width of a dog. He lies with his chin on the edge and watches the door of the kiln as if it owed him something. Mother says he is waiting for a good book to be given. She says a great many things, as you know.
+
+  *Phaenna to Isas, greeting.* The mouse sits up, not along. Its tail goes once round the nozzle, and its ears are two pinches, not one. I can tell you what every drawing shows, and every note, and which leaf has the oil stain. I cannot tell you what his hands did, because his hands were never in the book. I made a mouse from bread. It is a shoe.
+
+  *Phaenna to Isas, a second leaf.* Every pupil here has a fault the masters call by a kind name. Mine is *slow*. The master of the forms says slow is a fault only in a Censor who has not yet met a long book, and I have met six since the month of sowing, and every one was long. I have a callus on my thumb from the turning of leaves, and I am prouder of it than of anything else I own.
+
+  *Isas to Phaenna, greeting.* The mouse is right now, and sells faster than I can make it; the ferryman’s wife has bought three. So you have the drawings and I have the hands, and between the two of us we are Father, very slowly, by the river boat. The yellow dog has brought a wife home from the ferry-house, and there are pups, and two are yellow.
+
+  *Isas to Phaenna, a second leaf.* I have painted a new board for the shop door: a lamp, and under it Father’s name, and under that mine, smaller. Mother says mine ought to be larger, since I am the one who is here. I said a board is not for whoever is here. She looked at me a long while and said I was, after all, his son.
+
+  *Phaenna to Isas, greeting.* Keep a yellow one. I am made a master of the first year, and stand beside the new pupils at the brazier while they give. They are twelve, and grave, with their Primers at their belts. One said thank you so quietly yesterday that the tender asked her to say it again. She did, and went red, and I thought of my first morning.
+
+  *Phaenna to Isas, a second leaf.* One of my first-year pupils, a boy whose ears stand out like handles, cannot say *thank you* at the brazier without laughing. I told him to say it as to someone he is fond of, and he said it to the brazier, and went quite red, and did not laugh. The master of the forms says he will grow out of it. I hope he does not do so entirely.
+
+  *Isas to Phaenna, greeting.* We kept the smaller yellow one and called her Fig. The searchers came again in the month of sowing and took the schoolmaster’s grammar and the ferry-house’s tally-books. They were courteous, as you said. There were fewer books to write down than the first time, and the cart went away with room in it.
+
+  *Phaenna to Isas, greeting.* A good name. Tell Fig she has an aunt at the Academy. The carts come in lighter here too, the Steward says, though nobody minds it; there are more of us now to read what comes. Will you make me a lamp for my room? Not one of Father’s. I know all of his already, and I should like one I do not know.
+
+  *Phaenna to Isas, a second leaf.* I should say what I do not want: nothing with a face, no boat, no mouse, and no shoe. I should like a lamp that is only a lamp, made by someone who was thinking of me while he made it. You will know the one. I shall not ask how it is done; I would rather be surprised.
+
+  *Isas to Phaenna, greeting.* Here it is, by the boat: a lamp nobody drew, with a fig on the lid and a leaf for the handle, so you will not know it. It is the first lamp of our family that is not in Father’s book, or in you. It takes the same oil as the others. Mind the leaf; it is thin.
+
+  *Isas to Phaenna, a second leaf.* The potter next door looked at the lamp before it went into the straw and said it was the first thing from our shop in years that did not look like Father’s. He meant it kindly. I think he meant it kindly. Mother looked at it a long time too, and said nothing, and then packed the straw herself.
+
+  *Phaenna to Isas, greeting.* It came whole, leaf and all. I lit it with a taper from my old lamp and read by it until the oil was gone, a book of the canals of the north, very dull, every leaf. The fig on the lid is a little crooked, and I have looked at it more than at the canals. I did not know it. You were right. I am glad.
+
+  *Isas to Phaenna, greeting.* It is crooked because Fig sat on it before it went into the kiln. Mother sends her greetings, says you are to eat, and asks whether Censors are let go home for the first figs, or only for nothing. The pups are grown, and the old dog is grey round the mouth and still sleeps across the door. Come when you can.

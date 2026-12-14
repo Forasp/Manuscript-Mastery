@@ -1,0 +1,57 @@
+schema: 2
+id: the-ebb-fables
+kind: book
+status: draft
+title: "The Ebb-Fables"
+spine: "THE EBB-FABLES"
+author: "the Tide-Keepers of the Long Strand"
+date: { year: null, display: "the flats below the Long Strand, told between tides" }
+
+stratum: 1
+class: 8
+division: 50
+mark: EBB
+form: ""
+
+language: tide-speech
+physical:
+  dimensions_cm: [17, 12, 1.5]
+  mass_kg: 0.2
+  binding: "small boards covered in pale ray-skin, rough as fine sand under the thumb; gilt shell-borders that shift like light on wet sand; a plate at the head of the spine for the book numeral in roman, set in tiny cowries"
+  cover: "Pale grey-white ray-skin, its tiny round grains catching the light like a beach just after the water has gone off it. A border of small gilt shells runs round the front, and the gilt seems to slide a little as the book is tilted, like a film of water. In the centre, painted in pale blue, a cockle shell, shut. A plate of tiny cowries at the head of the spine."
+  condition: sound
+  colour: "wet-sand grey"
+
+length: excerpt
+yield: { read: 2, shelve: 1 }
+room: reading-room
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  *Ebb-fables, told on the flats below the Long Strand between the ebb and the flood, to children who are not to go past the second post.*
+
+  **The heron and the cockle.** The heron asked the cockle why it never went anywhere. “I go twice a day,” said the cockle. “The sea takes me out and brings me back. I have seen more of the world than you, and never once stood on one leg for it.” The heron, who was on one leg, said nothing.
+
+  **The crab and the moon.** Every night the crab sets out to fetch the moon from the pool where it lies, and every night the water moves, and the moon is a little to one side of where it was. That is why the crab walks sideways. It is not foolish. It has simply learned where the moon will be, and is going there.
+
+  **The gull who borrowed the sea.** The gull borrowed the sea for a day, to see what it was like to own something. It flew off with it and forgot where it had put it. That is why the sea comes back up the strand twice a day, all along the edge, looking: to see if the gull has brought it home. The gull has not. The Tide-Keepers keep the tally.
+
+  **The lugworm who counted.** The lugworm decided to count the grains of the flats, and began at the second post, and has been counting ever since. Those little coils of sand it leaves behind are its sums. Do not tread on them. It will have to start again, and it is nearly at a hundred.
+
+  **The sandpiper who ran ahead.** The sandpiper ran in front of every wave, and every wave caught up, and the sandpiper, who had never lost a race, said it had merely stopped to let the sea win. The sea, which has been winning for a very long time, said nothing and ate the sandpiper’s footprints. That is why the strand is smooth after the tide. It is the sea’s way of keeping the score.
+
+  **The razor-clam and the child.** A child dug at the strand for a razor-clam, and the clam went down faster than the child could dig. The child dug until supper. Far below, it is said, the clam laughed, which a clam does with one small bubble. “Is it laughing?” the child asked its mother. “It is going home,” said the mother, and they were both right.
+
+  **The mussel who held on.** The storm came over the Long Strand and asked the mussel what it was holding on for. The mussel said it had not been told. The storm pulled until the post groaned, and the mussel held on, and in the morning the storm was gone and the mussel was still there. That is the only reason there are mussels, and the Tide-Keepers do not ask for a better one.
+
+  **The seal and the tally.** The seal came up beside the Tide-Keepers on the ebb and asked what they were counting. “Tides,” they said. “And what is the count?” “One more than yesterday.” The seal said that was a poor sort of sum. They said it was the only sort the sea would sign, and the seal, who respected a signature, rolled over and let them go on.
+
+  **The jellyfish on the strand.** A jellyfish lay on the strand where the ebb had left it, like a spilled lantern. The children gathered round and poked it with a stick. “I was not spilled,” said the jellyfish, quite clearly. “I was left, which is different.” At the flood it went away without another word, and the children were told afterwards not to touch what has been left, because it is not theirs.
+
+  **The cormorant and the washing.** The cormorant stands on the second post at every ebb with its wings held out to dry, and the Tide-Keepers’ wives hang their washing on the line beside it. The cormorant is of the opinion that its own washing is the cleaner, and has said so for a hundred years. The wives, who have heard it, bring the sheets in last, so that the cormorant may have the sun.
+
+  **The whelk who kept a lamp.** The whelk keeps a small lamp inside its shell, and lights it at the turn of the tide, so that the cockles will know when to open. Nobody has ever seen the lamp, because the whelk keeps its door shut. But the cockles open every time, and a thing that works for so long without being seen is as good as a lighthouse, and a good deal quieter.
+
+  **The shrimp and the second post.** The shrimp asked the second post why the children were told not to go past it. The post said that was a question for the flood. The shrimp asked the flood, which said it was a question for the post. They have gone on referring it to one another since before the Tide-Keepers came, and the shrimp is still asking, in the pools, at the turn of every tide.
+
+  These are the ebb-fables, and when the bell rings at the second post they are over, wherever you are in one. There are flood-fables too, but they are told indoors, with the shutters up, and not to children.

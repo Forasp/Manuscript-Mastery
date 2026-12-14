@@ -1,0 +1,76 @@
+schema: 2
+id: the-last-librarians-daybook-3
+kind: book
+status: draft
+title: "The Daybook of the Last Librarians, Part III"
+spine: "DAYBOOK"
+author: "The Last Librarians"
+date: { year: 1159, display: "the lower town, the 1,202nd to the 1,207th years of the Fire" }
+
+stratum: 4
+class: 9
+division: 45
+mark: DAY
+form: ""
+
+language: pyre-script
+physical:
+  dimensions_cm: [22, 15, 0.5]
+  mass_kg: 0.08
+  binding: "the last and thinnest of three daybooks of thin brown paper, sewn into a wrapper of stiff dun card cut down from the cover of the thirty-ninth edition of the Librarians’ catalogue, the struck number showing on the inside; DAYBOOK written on the spine in a tall, leaning hand; the wrapper charred black along the edges and smouldering at the corners, the card glowing where it is creased"
+  cover: "The thinnest of three dun card daybooks, its wrapper cut from an old catalogue cover and folded round far fewer leaves than it was made for, so that it gapes a little at the fore-edge. DAYBOOK runs down the spine in a tall, leaning hand. The edges are charred black, the corners smoulder red, and the crease of the wrapper glows along its whole length."
+  condition: worn
+  colour: "dun"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: hot
+    trigger: carry
+    ends: counter:douse
+    note: "The thinnest of the three and no less hot: the hand lets go at once. Douse it, and it can be carried."
+yield: { read: 3, shelve: 1 }
+set: { id: the-last-librarians-daybook, index: 3, of: 3 }
+room: ash-stack
+tells: [hot]
+
+text: |
+  **The Daybook of the Last Librarians.** The third book, from the one thousand two hundred and second year of the Fire. Its wrapper is the cover of the thirty-ninth edition, the last that was a book at all and not a leaf.
+
+  The one thousand two hundred and second year, the month of the high river. We are four. We went through the fortieth edition, entry by entry, in the cooper’s widow’s back room, and she sat with us, as she does now, and held the lamp. Nothing to strike. Our work this month: the canal, door by door.
+
+  The month of sowing. The cooper’s street, door by door. A man asked whether it was true that the Librarians keep a list of what is left. We said that it was a leaf, and short. He said that it was a start, and brought us a stool each.
+
+  The month of the first figs. The canal. At one door a girl answered and said her mother was at the market, and asked if we were searchers. We said no, Librarians, and told her what that was. She said it sounded like a long walk for nothing, and gave us a fig each. We wrote down: nothing; a fig.
+
+  The month of the harvest. A wedding on the canal, to which we were asked, being the only people in the lower town with a word like catalogue on a card. We sat at the back and brought bread. At the end the bride’s mother put a honey cake in each of our hands. We wrote down: nothing; cake.
+
+  *Another hand.* The one thousand two hundred and third year. The clerk came down for the fair copy and made it himself, standing at the table, to save us the trouble, he said. It took him no time. When we asked how things were up the hill, he said the catalogue-presses of the Throne’s library stand open now, and swallows have got into them. He thought we would want to know.
+
+  The month of the first figs. The cooper’s widow’s grandson, aged six, asked to hold the pen. He wrote his name at the foot of the page, which is not an entry. We have let it stand. It is the biggest name in the daybook, and the only one that was not set down by a Librarian.
+
+  The month of the dates. The last farm book of the near bank went in this month, its owner told us; it was never on the leaf. We went through the leaf twice over, to be sure, and then sat a while and did not go out. The cooper’s widow brought up bread, and we ate it.
+
+  The month of the harvest. Rain for a week, four of us under two cloaks, the canal done door by door in a procession. At the potters’ street a woman came out with a board to hold over us, and walked beside us with it for the length of the street, and said nothing about why.
+
+  The one thousand two hundred and fourth year, the month of the high river. We are three. Our fourth has gone to Fig Landing, where her son is. We went through the fortieth edition, entry by entry, and there was nothing on it left to strike. So we turned the leaf over and wrote the forty-first edition on its back, as a library does when an edition is done with.
+
+  *Another hand.* It has one entry. Each of us has read it, and found it correct. Someone will come for the leaf itself, sooner or later; we said so to each other, once, and then got on with the month’s work, which is the cooper’s street, door by door, as in the first year of this daybook.
+
+  The month of the harvest. A letter from our fourth at Fig Landing, in her son’s hand, hers shaking with the cold. She asks whether we have struck anything. We wrote back that we had not, and sent her the news of the cooper’s widow’s stove and of the fig-seller, who has grown fat.
+
+  The one thousand two hundred and fifth year. The cooper’s street: nobody had anything, and everybody asked us in. We are known now. A man told us his father used to say, when he was small, that there were more of us once. We said that there were, and named the streets they had walked.
+
+  The month of sowing. A girl at the potters’ door asked why our leaf was so large for so little written on it. We said that it had been larger. She said that she would write some more for us, if we liked. We thanked her, and said that it was not that kind of leaf.
+
+  The month of the dates. We asked the cooper’s widow, for the form of it, whether she wished to be written in the daybook. She said she was in it already, in every line, since we have not gone out once without coming back to her stove. We wrote that down.
+
+  *Another hand.* The one thousand two hundred and sixth year. The canal, the potters, the near bank, which takes the three of us a long day now, with stops. At the ferry the old man’s son told us the fables: his father has stopped coming down to the boats, and the son has them all, with the voices, and the fourth. We went up after and sat with the father.
+
+  The month of the first figs. The old man’s son came to the cooper’s stair to try a fable on us, with all the voices. His father, who has not come down to the boats this year, had sent word beforehand that the heron was too like the son. We did not write it. We laughed.
+
+  The month of the dates. A cold autumn, and early. The cooper’s widow has the stove going in the back room when we come, and says we are not to argue about the wood. We do not argue. The leaf lies on the table between us, the forty-first side up, and we go through it.
+
+  The next year, the month of the high river. We are three, and met. The forty-first edition has nothing in it to strike, so we read it once, aloud, for the form of it, and went out to the cooper’s street, door by door, and were given barley water at the fourth door, as at the first.
+
+  The month of the reed-cutting. The clerk came from the Cold Hall for the leaf. We gave it him. We know what was on it: one title.

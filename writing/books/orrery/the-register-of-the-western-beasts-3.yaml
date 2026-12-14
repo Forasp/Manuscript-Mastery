@@ -1,0 +1,77 @@
+schema: 2
+id: the-register-of-the-western-beasts-3
+kind: book
+status: draft
+review: [chinese-reader]
+title: "The Register of the Western Beasts, Kept at the Longjiang Yard, Part III"
+spine: "BEASTS"
+author: "the clerks of the Pen of Western Beasts at the Longjiang yard"
+date: { year: 1556, display: "Nanjing, the thirty-fifth year of Jiajing (1556)" }
+
+stratum: 2
+divergence: { year: 1433, point: "The treasure fleets are never recalled, and the Ming keep sailing west." }
+class: 5
+division: 90
+mark: BEA
+form: ""
+
+language: classical-chinese
+physical:
+  dimensions_cm: [26, 16, 1.1]
+  mass_kg: 0.16
+  binding: "thread-bound book in covers of pale saffron silk over card, stab-sewn in white silk thread, kept in a blue cloth case closed with ivory pegs; the beasts drawn in ink and colour beside their entries; WESTERN BEASTS on a paper slip, and the volume number (3.1 to 3.17) in arabic on a small plate at the head of the case"
+  cover: "A soft cover of pale saffron silk, brighter than its fellows, little faded, stitched down the right-hand side in white thread, with a narrow paper title slip at the upper left in a younger, careful hand. The blue cloth case is still crisp at the corners, its two ivory pegs matched. Through the silk shows the faint ghost of a drawing inside: two tall spotted necks, and a third, much shorter, between them."
+  condition: sound
+  colour: "saffron and blue"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-register-of-the-western-beasts, index: 3, of: 3 }
+room: orrery
+tells: [imprint-wrong]
+
+text: |
+  *The register continued in the hand of Wei Lin, from the thirty-eighth western sailing. My father Wei Heng reads it over at night and corrects the characters. The columns are as before: country, food, housing, who was bitten, who was glad, health and sending.*
+
+  Landed by way of Lisbon from the thirty-eighth sailing, in the thirtieth year: one bear, white all over, from the ice beyond the yellow-haired people, where the sun does not set at midsummer. Bought at Lisbon from a merchant of the north. It suffered in the heat of the crossing, and six men kept it wet with sea-water in turns. Housed in the yard’s ice-house.
+
+  The white bear eats fish, and seal-fat in barrels, and in the hot months nothing at all, lying on the ice blocks with its eyes shut. Bitten: none; the clerk does not go near. Glad: the bear, at the first snow, which it rolled in until noon. Sent north in the twelfth month, in the cold, by order, so that it would arrive.
+
+  Landed with the bear, in the same ship: two white hawks, grey-barred on the back, from the same ice. Housing: the loft over the rope-store, hooded. They eat fresh pigeon, which is dear in the yard and comes by the basket from the market at the Gate. Bitten: the clerk, once, on the thumb, at the hooding, and my father says it was the thumb that was wrong. Glad: nobody; the hawks looked at the harbour for nine days and then at nothing. Sending: one to the Throne in the twelfth month, and one kept.
+
+  Also from that sailing, one grey seal, taken young off a skerry by the northern merchant’s men and carried in a barrel in the hold. Housing: the yard’s wash-pond, which was emptied of its ducks for the purpose. It eats herring, as many as it is given, and then lies on the steps and looks at the clerks with an expression the shipwrights call honest. Bitten: none. Glad: the shipwrights’ children, who sit on the steps in the evening and are looked at back. Health: good, and fat; it was let go in the river in the thirty-first year, at its own request, which it made by leaving.
+
+  ---
+
+  Landed from the thirty-ninth sailing, in the thirty-second year, by way of Lisbon: three beasts like sheep with the necks of camels, from mountains on the far side of the western ocean, which the Folangji’s neighbours took from a kingdom there. Woolly, proud, and they spit. Spat on: the clerk, twice; my father, once, which he says he had coming.
+
+  My father asks that it be entered how far these beasts have come: from mountains across the western ocean to Lisbon, from Lisbon round the Cape of the Open Purse to Malindi, from Malindi to this pen. He says nothing in the register has come so far, and that they have been very nearly all the way round, and are proof.
+
+  Landed with the woolly beasts, in a box of straw, one small beast in armour, in bands like a roof of tiles, from the same country beyond the western ocean. When frightened it rolls itself into a ball and cannot be unrolled by anyone but itself. It eats worms, beetles and the yard’s boiled egg, which it prefers to either. Housing: the box, in the register-room, by the stove. Bitten: none. Glad: the clerk, who had been spat on twice, and says that a creature which rolls up when frightened is a creature he understands.
+
+  Landed also in that ship, a parrot, red and blue and yellow, as large as a goose, which says nothing, and watches the grey parrot of the thirty-fourth sailing across the register-room with attention. The grey one taught it, in the thirty-third year, a single word, which is the word for tea, wrongly accented. Eats seed, fruit and the paper from the margins of the register, which is why the margins are now kept on a high shelf. Glad: the grey parrot, who had been the only one.
+
+  In the summer of the thirty-fourth year the beast of Sofala died in the third slipway, old, having lived there fifteen years. The shipwrights came to lift it and stood with their caps off. Entered: dead. Glad: nobody. The slipway has been given back, and nobody has asked to use it.
+
+  ---
+
+  Landed from the fortieth sailing, this spring: two beasts, spotted, very tall, from Malindi, a male and a female, the gift of that country’s king to the Throne. Eat willow from a ladder, as in the old register. The ladder is the same ladder, which came back from the capital empty in the seventeenth year and was kept in the yard’s store, in case.
+
+  The handlers from Malindi say the female is in calf, though nobody aboard knew it. The capital has sent word that the pair are to stay until it is born. The yard has built a fence of new timber, higher than any fence in the yard, and the shipwrights come to lean on it at noon.
+
+  With the spotted pair came one other beast of the king of Malindi’s gift, a horse in black and white stripes, of the kind the old register calls fulu. The grooms who knew the fulu are gone from the yard, and none of the new ones would at first go near it, believing it to have been painted. It was rubbed down with a wet cloth in front of the whole yard, and was not. It eats hay and barley, and bites. Bitten: three grooms and the clerk, who says he was only standing there. Glad: the ostler, who has been given a stripe for his hat.
+
+  My father has asked that the names of the Malindi handlers be entered, as no register of the yard has ever entered them: Juma, who is old, and Bakari, who is his nephew, and a boy of ten called Salim. The north range being full, they eat in the yard’s kitchen and sleep in the loft over the pen, to hear the female in the night. The cooks have learnt three words of their tongue, and the handlers four of ours, of which one is not for the register.
+
+  In the ninth month of the thirty-fifth year: one beast, spotted, very tall already, born in the pen at the Longjiang yard. Country: this one. Drinks milk. Stood on the first day, and looked over the fence at the clerks. Bitten: none. Glad: everyone, entered by name. The list fills the next leaf.
+
+  On the third day the calf was measured against the fence-post, and a notch cut where its ears came. By the tenth day the ears had passed the notch, and a second was cut, and my father, from his chair, said that if it went on the yard would need a taller roof. The shipwrights keep the notches, and have taken to marking the fence-post for their own children, as at a door-jamb, with the date, which is a custom I do not think the yard had before.
+
+  ---
+
+  My father came to see it on two sticks. He says that in the old days the officials would have written poems and called it an omen. The yard has written no poems. The cooks brought it a willow branch, and the shipwrights a new ladder, a short one, for now.
+
+  The grey parrot of the thirty-fourth sailing still lives in the register-room. It has my grandfather’s cough, and my father’s, and has begun to say the word for ladder across the yard to the calf, which comes, and looks up at the window, and is given a leaf.
+
+  Sending: not yet. The capital asks for the calf in the spring. My father says I may enter it as I like, and I have entered it so: sending, not yet; health, good; country, this one. I find I am astonished, as he was, and his father was, and I had thought it would wear off.

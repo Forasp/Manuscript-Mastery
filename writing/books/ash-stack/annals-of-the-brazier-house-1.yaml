@@ -1,0 +1,76 @@
+schema: 2
+id: annals-of-the-brazier-house-1
+kind: book
+status: draft
+title: "The Annals of the Brazier-House at Two Canals, Part I"
+spine: "ANNALS"
+author: "The clerks of the brazier-house at Two Canals"
+date: { year: 542, display: "Two Canals, the 320th to the 590th years of the Fire" }
+
+stratum: 4
+class: 9
+division: 10
+mark: TWO
+form: ""
+
+language: pyre-script
+physical:
+  dimensions_cm: [40, 27, 5]
+  mass_kg: 2.4
+  binding: "the first of four tall annal-books of the brazier-house, in boards of dark wood under black hide, the first clerk’s binding and the handsomest, sewn on heavy cords; ANNALS and the numeral 1 cut into the spine; heavy cream paper, the entries in several clerks’ hands, the earliest large and careful; the fore-edge charred black right through and glowing at the cracks, a thread of smoke when it is moved, and harming nothing it lies on"
+  cover: "A tall, heavy annal-book in boards of dark wood under black hide, the corners rubbed brown, the cords standing up in thick ridges across the spine. ANNALS is cut deep into the spine with a numeral one beneath it, in letters that shimmer off the hide like heat over a road. The fore-edge of the thick cream paper is charred black right through, and a dull red ember glows along every crack in it. A thin thread of smoke lifts from it whenever it is moved."
+  condition: worn
+  colour: "black"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: hot
+    trigger: carry
+    ends: counter:douse
+    note: "Too hot to hold: the hand lets go at once, and it lies where it falls. Douse it, and it can be carried."
+yield: { read: 3, shelve: 1 }
+set: { id: annals-of-the-brazier-house, index: 1, of: 4 }
+room: ash-stack
+tells: [hot]
+
+text: |
+  The three hundred and twentieth year. The Throne’s Censor came up the river with two carts and a builder, and the brazier-house was built on the rise above the two canals, where the floods do not reach. The first brazier was lit from the Censor’s own lamp. Came in that year: forty rolls from the villages, and a chest of letters.
+
+  The three hundred and twenty-first year. The Censor Haryotes stayed, to be the district’s Censor, and read in the porch every day but market days. A tender was found for the brazier in the lock village, and a clerk for these annals. Came in: thirty rolls, a chest of letters, and a farmer’s calendar that the north villages came down in a body to see given.
+
+  The three hundred and thirtieth year. Dry. The canals low and the figs small. Came in: rolls, twenty-two; letters, a chest. The three hundred and thirty-sixth year. The Censor Haryotes gave the old book of the canal’s lawsuits, and could say after it who had dug every ditch in the district and who had not, and was asked to say it often.
+
+  The three hundred and fortieth year. Came in: rolls, twenty; letters, a chest. The clerk who began these annals was given a second lamp to write by, and asked what a clerk does with two lamps; the Censor Haryotes said, write twice as much. The three hundred and forty-fourth year. The canal gate at the lock village was rebuilt in stone, the villages sending their days upon it, and the Censor read aloud to the workmen at noon from the book of the canal’s lawsuits, to settle who had dug what.
+
+  The three hundred and fiftieth year. The Censor Haryotes did not come again after the month of sowing. The Censor Tapais came up from the city in the spring, with a lamp of her own and a great many questions about the figs. Households that brought their books were thanked by name in the porch, as before. Came in: rolls, eighteen; letters, a chest.
+
+  The three hundred and fifty-fourth year. The Censor Tapais asked the clerk to write beside each roll that came in the village it came from, and he did, and the annals are the longer for it. The north villages, mostly. The three hundred and fifty-eighth year. A schoolmistress came up from Fig Landing with a cart of children to see the brazier given, and the Censor let them stand in the porch in a row. The youngest asked whether it hurt the book, and the Censor Tapais said it did not, and was believed.
+
+  The three hundred and sixty-first year. The great flood. The water stood at the foot of the rise from the month of the high river to the month of sowing, and came no further. Nothing came in until the spring. The three hundred and sixty-fifth year. The storeroom roof mended with reeds from the east bank, and the pigeons put out of it.
+
+  The three hundred and seventieth year. A fair at the foot of the rise in the month of the first figs, with tumblers. The Censor Tapais, who had never seen a tumbler, watched from the porch step the whole afternoon, and gave them figs, which they put in their hats. Came in that year: rolls, fifteen; letters, a chest. The three hundred and seventy-fourth year. The pigeons got back into the storeroom, and were put out again, with remarks.
+
+  The three hundred and eightieth year. A bookseller came up the river in a boat and sold books on the landing below the rise, priced by the leaf. The oil-presser of the lock village bought a book of the stars and gave it to his own brazier, and now tells the time of night to anyone who will stand still. Came in: rolls, fourteen; letters, a chest.
+
+  The three hundred and ninety-fifth year. A new clerk. The four hundred and second year. The bookseller’s boat did not come, and the year after it came with half as much, its master saying that the city takes the rest. Came in: rolls, twelve; letters, two baskets. The four hundred and tenth year. Dry. The figs good.
+
+  The four hundred and thirteenth year. The road from the landing to the rise was laid with river gravel by the villages, in their days on the canal, so that the Censor’s visitors should not come up it on their knees. It was the first work on the rise that the north villages and the lock village did together. There was a quarrel about the gravel, and it was settled in an afternoon. Came in: rolls, twelve; letters, a basket.
+
+  The four hundred and fifteenth year. The Censor Tapais gave a herbal of the river in the month of the first figs, and for a year the women of the district came up the rise to ask her what to give a child with a cough. The four hundred and twentieth year. The Censor Tapais did not come again. The Censor Phibis came up from the city, and liked the porch, and had a bench made for it.
+
+  The four hundred and thirtieth year. Came in: rolls, ten; letters, a basket. The Censor Phibis, who liked the porch, had the walls of it whitewashed by the children of the lock village, who were paid in figs, and a good deal of the whitewash was found afterwards on the children. The four hundred and thirty-sixth year. A very small book was given, the length of a hand, a lullaby-book from the north villages; the Censor Phibis read it twice, and the tender, who was listening at the door, once.
+
+  The four hundred and fortieth year. Flood, but a kind one; the fields the better for it. Came in: rolls, nine; letters, a basket. The four hundred and sixtieth year. Came in: rolls, six; letters, a basket; a cookery book from the east bank, which the Censor Phibis read twice before he gave it, and he spoke of sauces for a year, and then did not come again. The Censor Panetbeus came up.
+
+  The four hundred and seventieth year. The Censor Panetbeus, a thin man with a cough, was given a shawl by the women of the lock village, and wore it in the porch all that winter. Came in: rolls, six; letters, a basket. The four hundred and eightieth year. Came in: rolls, five. The tender, who had carried the lamp up the rise for thirty years, was given a stick by the villages and a chair in the porch, and for a month did not know where to put himself.
+
+  The four hundred and ninetieth year. The bookseller’s boat came no more. The five hundred and third year. The Censor Panetbeus did not come again. The Censor Psenamounis came up from the city, young, and read in the porch from dawn, and moved the bench into the sun.
+
+  The five hundred and tenth year. The Censor Psenamounis, who was young, taught the children of the lock village their letters in the porch on the days there was no reading, with a slate and a heap of broken tiles. Most learned their letters and a few learned only the tiles. The five hundred and fifteenth year. Came in: rolls, five; letters, a basket; a book of songs for the bargemen, which was read in the porch to a crowd of bargemen’s wives, who said the tunes were wrong.
+
+  The five hundred and twentieth year. The Edict Against Burning Unread came up the river and was nailed to the porch post, and the Censor Psenamounis read it aloud to all who came. The dyer of the east bank, who could not read, gave up his brazier, and brought his books to the porch to be read and given properly. Licensed at the brazier-house that year: the oil-presser’s grandson, and no other.
+
+  The five hundred and thirty-first year. The Edict nailed to the porch post had gone soft with the rain, and the Censor Psenamounis had a plate of tin made to go over it, and nailed the Edict up again beneath. The five hundred and thirty-eighth year. A man came up from the south bank asking whether a thing he had once seen in a book, the shape of a water-wheel, could be had again. The Censor said it could not, the book being given, but drew it for him on the porch floor with a wet finger, from what he had taken, and the man went down the rise content.
+
+  The five hundred and forty-fourth year. A new tender, and a new Censor, Stotoetis, the Censor Psenamounis not coming again. The five hundred and sixtieth year. Flood; the causeway to the north villages under water till the spring. The five hundred and ninetieth year. The Censor Stotoetis, old now, reads in the porch by lamplight in the evenings, the bench back in the shade. Came in: rolls, four; letters, a basket. This book is full, and the annals go on in the next.

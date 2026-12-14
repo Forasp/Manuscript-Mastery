@@ -1,0 +1,72 @@
+{
+ "name": "SM_Bookcase_AutomatonWorkshop_3_Oversize",
+ "width": 1.378,
+ "height": 2.378,
+ "depth": 0.833,
+ "tris": 2460,
+ "opening": [
+  -0.254,
+  0.539
+ ],
+ "covers_oversize": true,
+ "rail_height": 2.05,
+ "rows": [
+  {
+   "row": 0,
+   "kind": "shelf",
+   "form": "f",
+   "clear": 0.465,
+   "depth": 0.6507,
+   "width": 0.7927,
+   "slot_pitch": 0.072,
+   "slots": 11,
+   "x0": -0.2538,
+   "z": 0.55,
+   "y": -0.6827
+  },
+  {
+   "row": 1,
+   "kind": "shelf",
+   "form": "f",
+   "clear": 0.465,
+   "depth": 0.6507,
+   "width": 0.7927,
+   "slot_pitch": 0.072,
+   "slots": 11,
+   "x0": -0.2538,
+   "z": 1.04,
+   "y": -0.6827
+  },
+  {
+   "row": 2,
+   "kind": "shelf",
+   "form": "t",
+   "clear": 0.245,
+   "depth": 0.6507,
+   "width": 0.7927,
+   "slot_pitch": 0.036,
+   "slots": 22,
+   "x0": -0.2538,
+   "z": 1.53,
+   "y": -0.6827
+  },
+  {
+   "row": 3,
+   "kind": "shelf",
+   "form": "t",
+   "clear": 0.245,
+   "depth": 0.6507,
+   "width": 0.7927,
+   "slot_pitch": 0.036,
+   "slots": 22,
+   "x0": -0.2538,
+   "z": 1.8,
+   "y": -0.6827
+  }
+ ],
+ "slots_total": 66,
+ "slots_per_m": 47.9,
+ "back_finished": true,
+ "carcass_depth": 0.663,
+ "collider_depth": 0.836
+}

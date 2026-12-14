@@ -1,0 +1,61 @@
+schema: 2
+id: a-school-tablet-from-the-tablet-house
+kind: book
+status: draft
+review: [assyrian-reader]
+title: "A School Exercise from the Tablet-House at Nippur"
+spine: ""
+author: "Unknown (a pupil, and the pupil’s teacher)"
+date: { year: -1750, display: "Nippur, c. 1750 BCE", approx: true }
+
+stratum: 0
+class: 9
+division: 0
+mark: NIP
+form: t
+
+language: sumerian
+physical:
+  dimensions_cm: [14, 11, 3]
+  mass_kg: 0.45
+  binding: "none: a sun-dried clay tablet, slightly pillowed, the obverse ruled into two columns, the left cut neat and deep by a practised stylus, the right shallower and leaning downhill; one place on the right smoothed with a thumb and written over; the reverse covered small to the edges"
+  cover: "A palm-sized slab of dull buff clay, a little lopsided, with a hairline crack running in from one corner. Two columns of small wedge-shaped signs: on the left, crisp, even and deep; on the right, the same signs pressed shallow and wandering, the lines sloping down towards the edge as if the writer ran out of room. In the right column one patch is rubbed smooth and written again. Along the bottom edge of the back, very small and crowded, a few more lines."
+  condition: worn
+  colour: "buff clay"
+
+length: excerpt
+drop_cap: false
+yield: { read: 2, shelve: 1 }
+room: tablet-vault
+tells: [imprint-checks]
+
+text: |
+  *Obverse, left column: the teacher’s model, cut neat and deep.*
+
+  A tablet left in the sun is written for ever. A tablet left in the rain is written for nobody.
+
+  The reed that is not cut square writes the way a donkey walks.
+
+  Who copies fast copies again.
+
+  The man who shapes a pot shapes it wet. The man who shapes a sign shapes it before the clay is dry. The clay does not wait for a slow hand.
+
+  A pupil with no reed has no tablet. A pupil with a reed and no tablet has an excuse. A pupil with both has a day’s work.
+
+  Bring the water before the clay is asked for. Press the sign before the wedge is tired. Set the tablet in the shade before the teacher finds it dry.
+
+  *Right column: the pupil’s copy, shallower, leaning downhill. In the second line, the sign for* walks *was first pressed as a sign much like it, then smoothed out with a thumb and set right.*
+
+  *Below the copy the pupil was set a short row of the signs for vessels, to be written three times each. The first row is cut clean and deep. The second is shallower, and the third is hardly pressed at all, as if the reed had been held by someone else. The rows read: jar, jar, jar; bowl, bowl, bowl; stand, stand, stand.*
+
+  *Lower down, still in the right column, a line is begun and not finished. It is the pupil’s copy of the proverb of the wet pot, and it stops after three signs in a short, deep dot where the reed was put down. Beside it the clay has the print of a small thumb. Above the dot another hand, neat and deep, has cut one sign to show what came next.*
+
+  *Reverse, small, along the edge, where a tablet is turned last:*
+
+  The water for the clay is carried from the second well, not the first, which is for washing feet. I have carried it. One of my arms is longer than the other for it. The big brother carries nothing, and says that is his place.
+
+  I have written the sign for reed fifty times and the sign for bread twice. The man in charge of the stick says that is how it is arranged. The sign for bread is a better sign.
+
+  A fly sat on my tablet while it was wet and has its feet in it still. I did not hit it. The teacher says it may stay, since flies are not examined.
+
+  The big brother said my wedges were crooked. The man in charge of the stick agreed with him. I ate my bread at noon standing up. Tomorrow it is the proverbs of the plough.

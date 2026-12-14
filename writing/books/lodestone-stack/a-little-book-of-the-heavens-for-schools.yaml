@@ -1,0 +1,75 @@
+schema: 2
+id: a-little-book-of-the-heavens-for-schools
+kind: book
+status: draft
+title: "A Little Book of the Heavens, for Schools"
+title_original: "Ein kleines Himmelsbuch für die Schulen"
+spine: "HIMMELSBUCH"
+author: "a teacher of the Electoral school at Mainz"
+date: { year: 1802, display: "Mainz, 1802" }
+
+stratum: 4
+class: 5
+division: 30
+mark: HEA
+form: ""
+
+language: german
+physical:
+  dimensions_cm: [13, 19, 0.6]
+  mass_kg: 0.07
+  binding: "a thin oblong schoolbook in dark blue boards with a cloth back, a small woodcut of a child looking up on the title, the brass compass-rose on the front board with its south-south-east point picked out; HIMMELSBUCH on a printed label on the spine; the spine faintly magnetic; the part number in arabic on a small plate at the head of the spine"
+  cover: "A thin oblong schoolbook in dark blue boards with a cloth back, scuffed at the corners by satchels. The brass compass-rose on the front board has its south-south-east point picked out. On the title, a small woodcut of a child with its head tipped back, looking up. HIMMELSBUCH on a printed label on the spine, and a faint fern of iron filings along it."
+  condition: worn
+  colour: "dark blue"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: possesses
+    trigger: carry
+    ends: counter:quell
+    note: "It would like you to look up, count twenty, and go in. Quelled, it is a primer of the heavens."
+yield: { read: 2, shelve: 1 }
+room: lodestone-stack
+found_in: orrery
+tells: [possesses]
+
+text: |
+  **A Little Book of the Heavens.** *One lesson an evening, with your teacher.*
+
+  *To the teacher.* Take the class out at eight, in their coats, in a line of two. Count them at the door, and count them again at the gate. Stand where the children can see you, for they will look where you look. The lesson is finished when you say that it is finished. Thank them, and go in.
+
+  *Of the place.* Use the corner of the school yard by the pump, the same corner each evening. The porter will have swept it, and the benches are not to be moved. A child who is shown one place learns it, and is easy in it. Stand the class in a row with its back to the wall of the schoolhouse. Good.
+
+  *Of the dress.* Each child brings a cap and a scarf, and is seen to wear them. The cap goes on at the door and comes off at the door. Tie the scarf in a plain knot, the same for every child. A child who is warm looks up kindly, and a child who looks up kindly is not troublesome. Look them over, and nod.
+
+  *Lesson the first.* Go out at eight with your teacher. Look up. That is the moon. Good. Go in.
+
+  *Lesson the second.* Look up. Those small lights are the stars. There are a great many. Do not count them.
+
+  *Lesson the third.* The bright one low in the west is Venus. Look while you count twenty. Now look down.
+
+  *Lesson the fourth.* The Plough stands high in the north. Find its handle with your finger.
+
+  *Lesson the fifth.* Look at the moon while you count twenty. That is enough moon. Go in.
+
+  *Lesson the sixth.* Look up as long as your teacher does. When your teacher looks down, look down.
+
+  *Lesson the last.* Look up once more, all of it at once. Good. Look down. Go in.
+
+  *Of wet evenings.* When cloud lies over the town, do not go out. Stand the class at the long window, in the order of the line. Tell them that the moon is behind the cloud, and quite well. Look at the cloud together while you count twenty. Then sit down, and go on with the slates.
+
+  *Of frosty evenings.* On a frosty evening the lesson is shortened by half, and the count is ten. Let the children stamp their feet when you tell them. Go in as soon as the youngest is cold, and do not wait to be asked. The heavens will be there tomorrow, and will be no sorrier. Warm the hands at the stove, one class at a time.
+
+  *Of the lantern.* The teacher carries one lantern and the children none. Hold it low, by the knee, so that it does not trouble the stars. At the word to go in, set it down on the step and see it put out by the porter. A lantern is carried by the teacher alone, and that is all there is to say of it.
+
+  *Of the copybook.* After each evening the child writes one line in its copybook: the name of what was seen, and the hour. The teacher reads the line and initials it. A line that differs from the others is written again, neatly, until it agrees. The copybook is kept in the satchel, and the satchel by the door. Write the line before supper, not after.
+
+  *To the parents.* Your child will come in at nine with cold hands. Give it soup, and ask it nothing about the sky. It has looked, and been shown what to look at, and that is the whole of the lesson. Put it to bed at nine, and thank the teacher in the morning. The Electoral school thanks you.
+
+  *Of questions.* A child may ask one question in an evening, and it is asked after the going in. The teacher answers, “That is for those whose work it is.” Do not be drawn further. The answer is sufficient, and the child is content to hear it. Write the question in the book, and leave it there.
+
+  *Of the school year.* The lessons are said again at the turn of every term, in the same order, by the same teacher if that can be managed. A child who has looked up in the autumn looks up again in the spring, and is the better for its being the same. Do not hurry the Plough. Mark each evening in the register as done, and go in.
+
+  *The heavens are not your concern after nine. Sleep well.*

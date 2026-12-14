@@ -1,0 +1,70 @@
+schema: 2
+id: the-seeing-tube-at-sea
+kind: book
+status: draft
+review: [arabic-reader]
+title: "The Seeing-Tube at Sea, for Masters of Ships out of Basra"
+title_original: "Anbūb al-naẓar fī al-baḥr"
+spine: "SEEING-TUBE"
+author: "Sa‘īd ibn Mubārak al-Sīrāfī, ship-master of Basra"
+date: { year: 1185, display: "Basra, 1185" }
+
+stratum: 2
+divergence: { year: 1021, point: "Ibn al-Haytham finishes his Book of Optics, and within a generation the glass-grinders of Basra are grinding lenses to his rules." }
+class: 6
+division: 50
+mark: SIR
+form: ""
+
+language: arabic
+rewrite_of: the-early-telescope
+physical:
+  dimensions_cm: [21, 14, 1.2]
+  mass_kg: 0.25
+  binding: "each volume a slim limp book in red-dyed sheepskin without boards, the wrapper folded over the fore-edge and held by a thong round a bone toggle, tooled in blind with a small ship under sail, the leaves cockled by spray; a quick, plain naskh in black; SEEING-TUBE in black on a paper label with an edition star, and the part number in arabic on a small plate at the head of the spine"
+  cover: "Limp red sheepskin with no boards, scuffed, and darkened along the fold where it has been opened with wet hands. Tooled in blind at the centre, small and exact, a sewn ship under a single sail with a tube lashed upright to her mast. A thong of the same leather goes round a bone toggle, and the leaves inside are cockled by spray. A paper label with a little black star beside the title, and a plate at the head of the spine."
+  condition: worn
+  colour: "red"
+
+length: excerpt
+effects: []
+yield: { read: 2, shelve: 1 }
+room: lens-room
+tells: [imprint-wrong]
+
+text: |
+  *On the seeing-tube at sea, for masters of ships out of Basra, by Sa‘īd ibn Mubārak al-Sīrāfī, who has taken a ship to Kish and Hormuz and down the coast of Oman for thirty years.* Yusuf the grinder wrote his little book for the quay, and the quay bought it. I write this one for the deck, which has more use for a tube and less for a book.
+
+  On the quay they used it to see the price of dates. At sea we use it to see the bank before the keel does. Lash it to the mast, at the height of a man’s eye, and look when the ship lifts, not when she falls. A tube held in the hand at sea shows you your own pulse.
+
+  The mouth of the Shatt. Coming up from the Gulf, the river’s mouth lies among mudbanks that shift with every flood, and the water over them is the same brown as the water between them. From the mast, with the tube, a man sees the line where the swell breaks on the bar, and the gap in it where the swell does not break. That gap is this year’s channel.
+
+  Landfall on the Oman coast. Coming down from Hormuz, the mountains stand up first, grey on grey, and the headland of Ras al-Hadd is a smudge a day before it is a shore. Put the tube on it when the ship lifts, and look for the pale line of surf at its foot, the white fort on the point and the smoke of the village behind. If you find all three, you are where you think you are. If you find only two, wait for morning, and do not trust a mast’s opinion at dusk.
+
+  ---
+
+  Friend or stranger. A sail at the edge of sight is a sail. In the tube it is a ship: the cut of her sail and the patch in it, the rake of her mast, the shape of her stern, how low she lies. A man who knows the ships of his own port will know a friend at three times the distance he could before, and a stranger as far, which is more useful.
+
+  Sea-thieves. A low ship under oars in the tube is a ship you do not wait for, whatever her sail says. Look for the rowers’ benches and the crowd along her rail, and for the oars, which a trader keeps shipped. A man who sees this in the tube, and turns away at once, has an hour more than a man who sees it with his eye. That hour is worth more than the tube, and I have paid for it twice.
+
+  What it will not do. It is no use at night. The stars are our steering marks, and a man finds them with his bare eye and measures them with the kamal, which the tube does not replace. It shows a little circle and nothing outside it, so find a thing first with your eye and only then put the tube to it, or you will search the sea like a man looking for one goat through a keyhole.
+
+  Do not believe the tube at noon in summer. The air over the water shimmers, and a far ship stands on her own reflection, or hangs over the sea with a gap beneath her, or shows twice. This is not a fault in the glass; it is the heat, and the bare eye sees the same thing and takes it for a wonder. Look at dawn, when the sea is flat and the haze has not yet risen. At noon, sleep.
+
+  Nor will it replace a pilot. The man who knows the banks off Kish by the colour of the water and the mud on the lead is worth ten tubes, and charges for it. Take him aboard, and let him look through the tube if he likes. Most pilots look once, say that it shows them what they knew already, and give it back.
+
+  The pearl banks. In the season the boats lie in a crowd over the beds off Bahrain, and from a farsakh off, in the tube, a man may tell who has a diver down, by the rope over the side, and who is only at anchor. The buyers aboard a Basra ship have used this to find the boat that has had the best morning. They are not thanked for it. The boat that has had the best morning would rather sell to its own cousin.
+
+  ---
+
+  How the quay lost the tube. The merchants put theirs away within two years, since a thing every man carries is not worth carrying. Their sons took them out and turned them on the neighbours’ windows, and there were complaints, and the chests were locked, and the sons found the keys. Then came the governor’s order: no tube to be raised on the quay, nor on any roof that looks into a neighbour’s court. The sons sold what they could. We bought.
+
+  Yusuf wrote that a merchant with a tube on the quay knew the price of dates a day before his neighbours. Now the merchant’s tube is locked in his chest, and a master at the mast, coming up the Gulf, knows by how low the ships ahead of him lie what they carry, a day before the quay does. The merchants come down to our boats to ask. We charge.
+
+  Signals between ships were always a matter of cloth and distance. A sail half down is trouble; two cloths on one yard is a wish to speak; a man waving from the stern is a man who has dropped something. In the tube these are signs at three times the distance, and a master may answer before he is asked. I have turned a ship out of her way twice on the strength of a half-lowered sail, and both times been thanked, once with a cask.
+
+  Set the ship’s boy at the mast with a tube, and do not tell him what to look for. He will name the sails as his father’s, or his uncle’s, or his cousin’s, and be right more often than the master. In a year he knows every ship of the port by her stern. My old mate would not look through it at first. On the day he saw his own village’s boats on the horizon, five farsakhs off, he asked to hold it until the wind changed.
+
+  The lashing wants renewing each voyage. Spray eats the rope where it crosses the brass, and the brass itself goes green at the joints by the second year unless it is rubbed with a little oil every month; a tube that has gone green at the joints will not slide, and a tube that will not slide is a stick. Keep a spare lashing in the case with the cap. A tube lost overboard on a rising swell is a month’s pay at the bottom of the sea.
+
+  Care of the tube. Keep it in its case, out of the spray, and wipe the glasses with soft cotton, never with your sleeve, which is coarse and has been everywhere. The Master of our city wrote that sight is light coming into the eye from the thing. At sea, I tell the boys, the thing is usually a rock, and it is coming toward you.

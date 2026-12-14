@@ -1,0 +1,74 @@
+schema: 2
+id: the-dialists-practice
+kind: book
+status: draft
+title: "The Dialist’s Practice: Of Dials Fixed and Portable, for Gentlemen’s Gardens and Travellers"
+spine: "DIALLING"
+author: "Patrick Imrie, dialist and teacher of mathematics, in the Cowgate, Edinburgh"
+date: { year: 1724, display: "Edinburgh, 1724" }
+
+stratum: 0
+class: 6
+division: 44
+mark: IMR
+form: q
+
+language: english
+physical:
+  dimensions_cm: [27, 21, 1.4]
+  mass_kg: 0.55
+  binding: "a thin quarto in brown sheep over pasteboard, the boards ruled with a single blind fillet, with six folding plates of dials engraved on copper and their gnomons drawn in red; DIALLING in gilt on the spine, and the part numeral in roman on a small plate at the head of the spine"
+  cover: "A thin quarto in plain brown sheepskin gone dry and pale at the joints, a single blind line ruled round each board an inch in from the edge. Nothing on the front. The fore-edge is uneven where six folded copper-plate leaves stand a little proud of the rest, and a corner of one shows: fine black hour-lines spreading from a point, with a hard red wedge laid across them."
+  condition: sound
+  colour: "brown"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: automaton-workshop
+tells: [imprint-checks]
+
+text: |
+  *To the Reader.* I teach mathematics in the Cowgate: accounts and navigation to merchants’ sons in the forenoon, and in summer I go out to set dials for gentlemen. This is my practice set down, so that a laird’s mason may follow it when I cannot be sent for, which is most of the time.
+
+  *Of the Stone Dials of This Country.* No country cuts so many faces on one stone. A Lothian dial may be a lectern, cut all over with cups and stars; or an obelisk, a dial on every face; or a head of many facets on a shaft, like a great cut jewel. Each face is a dial to itself, and on a fair day they all agree.
+
+  *Of the Mason.* I draw the lines; the mason cuts them. William Brockie in the Pleasance has cut nine of my dials, and he says a line on paper is a suggestion and a line in stone is a decision, so he will have the paper twice over before he lifts a chisel. He is right. Plate II shows his facet-head at Gifford.
+
+  *Of the Stone.* The best stone is a close-grained sandstone of the Craigleith kind, which takes a fine line and weathers slowly. A coarse stone drinks the rain, and in a hard winter its faces flake off in plates like a pie-crust. I will not cut a dial in anything I can scratch with a thumbnail, and I have lost two lairds by saying so, and kept the better three.
+
+  ---
+
+  *Of Finding the Meridian.* Do not trust the needle. Here it lies a point and a half west of true north, and moves. Set a pin upright in a level board in the sun, draw circles round its foot, and mark where the tip of the shadow touches a circle in the forenoon, and again in the afternoon. Halve the distance. That is your noon line.
+
+  *Of the Gnomon.* The style must lean to the pole, at an angle to the ground equal to the latitude: at Edinburgh, fifty-six degrees, wanting a little. A dial bought in London is made for fifty-one and a half, and set up in Lothian it is wrong at every hour but noon. I have mended four such this summer with a wedge, which the owners call my improvement.
+
+  *Of the Hour-Lines.* They are laid from the foot of the style by a table of tangents reckoned for the latitude, which I give in Plate III. Each line is drawn on the paper, pricked through to the stone, and drawn again with a rule the mason has tried against his own. The proof of the whole is the sun on a fair day, which is the only examiner a dial admits, and has never been bribed.
+
+  *Of a Wall That Faces a Little East.* No wall is built to please a dialist. A house near Dalkeith has a south front that looks some degrees east of south, and its dial must be drawn for that: the morning hours spread wide, the afternoon hours crowded close, the style set out sideways. Plate IV. Most masons, seeing it, think I drew it drunk.
+
+  ---
+
+  *Of Weather and Mottoes.* A dial in Lothian works on fewer days than a dial in Italy, and the haar off the Forth blinds it for a week together. A motto should therefore be modest. The family at Bankhead have their own cut on the stone, *Gin the sun be oot*, which is to say, if the sun is out. No visitor has ever argued with it.
+
+  *Of the Ring-Dial for the Pocket.* For travellers I make the universal ring-dial in brass: two rings, one inside the other, and a bridge. Hang it by its shackle, set the latitude on the outer ring and the month on the bridge, and turn it by hand to the sun until a spot of light falls through the pinhole on the hour. It needs no meridian, and folds flat in a waistcoat.
+
+  *Of the Laird and His Watch.* A laird at Haddington complains that his dial and his watch disagree by a quarter. I have told him the sun is older than his watch and has the better claim. He has had the watch cleaned instead. They still disagree, but now he is paying two men to be wrong in different ways.
+
+  *Of Going to the Work.* From the Cowgate to Gifford is twenty miles. I go by the Haddington carrier and walk the last four, with a leather case holding a rule, compasses, a plumb-line, a board for the shadow, and a pin, and a loaf if my wife has been kind. At the other end the laird’s man meets me at the gate with a barrow, which he thinks is for the case, and which I fill with the mason’s stone.
+
+  *Of the Cost.* A plain horizontal dial on a pillar I draw and set for two guineas, the stone being the mason’s. A facet-head runs to twelve, with the cutting. The lairds who call this dear are the same who ask me, when the stone is half cut, to add a ninth face for their wives.
+
+  *Of My Scholars.* I have a dozen boys in the Cowgate, and in September each of them draws a horizontal dial for his father’s garden. Most are bad. One, a lad of fourteen, drew the lines so true that I took him to the Pleasance to show the mason, who looked at the paper a long time and said the boy would be ruined for anything else. The boy is now a surveyor at Leith and has not been ruined yet.
+
+  ---
+
+  *Of the Plates.* The plates in this book are cut in copper by a man in the Canongate, who charges by the week and works by the month. Plate V is a barn-dial for a farmer at Prestonpans and I have been advised to leave it out, as nobody will buy a dialist’s book for the sake of a barn. I have left it in. The farmer has bought three copies.
+
+  *Of Sun Time and Watch Time.* Plainly, as a gardener knows his frosts: the sun at noon does not keep step with a good watch. It runs some minutes ahead in November and some minutes behind in February, and the two agree four times in the year. A watch goes evenly and the sun does not. Neither is mistaken. Plate VI gives the table, day by day.
+
+  The laird’s quarter was February’s, and no fault of the watch, the watchmaker or me. I have had a brass plate engraved with the table and fixed under his dial, so that he may set his watch by the sun and the plate together. I am told he reads the plate after breakfast and argues with it, which is the best use of a table I know.
+
+  *Of Trees and Neighbours.* A tree planted in the year a dial is set will have grown over its shadow by the time the laird’s son inherits. Ask what is to be planted before the style is fixed, and ask where the new stable is to go. At Bankhead a hedge of yew was clipped at the dialist’s word, and the family has shown it to visitors ever since as the only hedge in Lothian that was cut to a rule.
+
+  *Of the Care of Dials.* Let no ivy climb the shaft, and no gardener move the stone to suit a path, for a dial moved a foot must be set out again from the meridian. Boys climb them, and a bent style tells untruths for a summer before anyone notices. And when dial and watch disagree, consult the table, then the sun, and last of all the watchmaker.

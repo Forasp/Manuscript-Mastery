@@ -1,0 +1,55 @@
+schema: 2
+id: the-parchmenters-questions
+kind: book
+status: draft
+title: "The Parchmenters’ Questions"
+title_original: "Le dimande de’ pergamenai"
+spine: "DIMANDE"
+author: "The Masters of the Ponte House, Fabriano"
+date: { year: 1594, display: "Fabriano, 1594" }
+
+stratum: 2
+divergence: { year: 1276, point: "The first paper mill at Fabriano is burned by the parchment-makers, and Italy keeps to skins." }
+class: 6
+division: 71
+mark: PAR
+form: ""
+
+language: italian
+physical:
+  dimensions_cm: [20, 14, 1.4]
+  mass_kg: 0.25
+  binding: "one gathering of thick creamy calfskin sewn into a stiff vellum wrapper stained rose-madder, closed with two red leather ties; DIMANDE lettered on the cover in red with a small star, and a little drawn lamb where the paper edition has its bell"
+  cover: "A stiff wrapper of vellum dyed a soft rose-madder, darker where hands have held it, the hair side faintly speckled with follicles. Across the upper cover, in red ink, a careful hand has written DIMANDE, a small five-pointed star beside it, and beneath it a little drawn lamb, standing. Two red leather ties, both whole. The edges of the leaves inside are thick and creamy, like the rim of a dish."
+  condition: sound
+  colour: "rose madder"
+
+length: excerpt
+effects: []
+yield: { read: 1, shelve: 1 }
+room: bindery
+tells: [imprint-wrong]
+rewrite_of: the-papermakers-questions
+
+text: |
+  For the apprentices of the Ponte house, in the year of grace 1594, and the three hundred and eighteenth since the rag-mill. Learn them by heart before you are given a knife.
+
+  **Q.** Which skins make parchment? **A.** Calf for books, sheep for the notaries, goat for gentlemen who like a grain. Lime them nine days in the river pits, scrape them on the beam, and stretch them on the frame by the pegs, turning as they dry.
+
+  **Q.** Why do we not make sheets of rags, as they do in Damascus? **A.** Because it was tried on this river, and it ran like a rumour, and our fathers put a torch to it.
+
+  **Q.** How is a skin chosen? **A.** By the hand before the eye: lay your palm flat, and a good skin lies back warm and even. Turn it to the window, and any thin place shows like a thumbprint in dough. A thin place is not thrown away; it is set aside for the notary’s drafts, which are not meant to be kept.
+
+  **Q.** Why nine days in the lime, and not eight or ten? **A.** Eight leaves the hair, and ten leaves the skin as soft as a purse. Nine is what the river taught us, and the river does not explain itself. Our fathers counted nine on their fingers, and called the tenth finger the master’s.
+
+  **Q.** What is the knife? **A.** A half-moon of good steel between two handles, the oldest tool of the house, and it is called simply the knife. It is kept sharp by the master and by no one else. An apprentice who is given it for the first time holds it as he would hold a sleeping child.
+
+  **Q.** What is the pounce for? **A.** To draw the grease out of the skin and make the ink take, and it is pumice ground fine and rubbed in with the heel of the hand. A skin well pounced takes a quill as a road takes a cart. A skin ill pounced takes it as a field does in March.
+
+  **Q.** Who buys our books? **A.** The Church, the university at Bologna, the Signoria, and any gentleman who wishes his grandson to be able to read his will. We do not sell to those who ask whether the book will last, for a book that lasts needs no asking. We sell to those who ask which skin, and listen to the answer.
+
+  **Q.** How long will a book of ours last? **A.** Longer than the buyer, and the buyer’s heirs, and the heirs’ debts. The oldest book in the Ponte house is a Gospel of three hundred years, and is lent to apprentices to hold for an hour. They say it has never once been cold.
+
+  **Q.** What do we do with the hair? **A.** We sell it to the plasterers, who mix it into the lime for the walls of the new houses. The hair of Fabriano is in half the ceilings of the Marche, and holds them up. An apprentice should therefore look at a ceiling with respect.
+
+  **Q.** Whose skins are these? **A.** Ours. We know every lamb by its mother, and write it in the book. *The master answers this one before you ask.*

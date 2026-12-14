@@ -1,0 +1,69 @@
+schema: 2
+id: the-booth-book-of-stourbridge-fair
+kind: book
+status: draft
+title: "The Booth-Book of Stourbridge Fair, Kept for the Corporation of Cambridge: Ground Let and Rents Taken"
+spine: "PIEPOWDER"
+author: "Henry Quy, clerk of the fair to the Corporation of Cambridge"
+date: { year: 1731, display: "Stourbridge Fair, by Cambridge, 1731" }
+
+stratum: 0
+class: 0
+division: 80
+mark: QUY
+form: ""
+
+language: english
+rewrite_of: the-court-of-pie-powder-at-stourbridge-fair
+physical:
+  dimensions_cm: [20, 12, 1.2]
+  mass_kg: 0.2
+  binding: "a slim octavo in blue paper boards with a sheep spine, the boards dusty grey at the foot; the leaves ruled row by row for booth, trade, holder, frontage and ground-rent, a plan of the rows drawn on the first leaf; PIEPOWDER in black ink on the spine with an edition star, and the part numeral in roman on a small plate at the head of the spine"
+  cover: "A slim, tidy book in boards covered with plain blue paper, faded paler at the top and gone a dusty grey along the bottom where it has been set down on trestles. The spine is a strip of thin brown sheepskin. A small white label on the front, ruled in red, filled in with a fussy, upright hand: Booth-Book. Stourbridge. 1731. H. Q. PIEPOWDER in black ink down the spine, with a small star, and a plate at its head for the part numeral."
+  condition: sound
+  colour: "blue"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: cellar-archive
+tells: [imprint-checks]
+
+text: |
+  *The booth-book of Stourbridge Fair for the year 1731, kept for the Corporation of Cambridge by Henry Quy, clerk of the fair: the ground let, row by row; each booth’s holder, trade and frontage by the yard; the rents taken; and the stakes, which are the Corporation’s, and which I drive.*
+
+  Cheapside Row, the London side: mercers, goldsmiths, toymen and milliners, at four shillings the yard, the dearest ground in the fair. At the end of the row stands the booth of the Court of Pie-Powder, which pays no rent, being the Corporation’s court, and takes up more ground than its frontage by a good yard. I have said so, and been told it is a court.
+
+  Garlick Row: the gingerbread-women, the haberdashers and the toy-sellers, at three shillings. The hop fair below it, the Bury and Cambridge brewers walking the pockets with their hands behind their backs. Ground-rent of the hop-sellers taken by the pocket and not by the yard, on account of their being difficult to measure.
+
+  ---
+
+  Cook Row, by the Chesterton gate: the pie-men, the sausage-men and the oyster-stalls, at two shillings the yard, and the dirtiest ground in the fair, as it ought to be. Their fires are the Corporation’s concern, and I walk the row each evening with a bucket and a lantern and am looked at as an enemy. Eleven holders this year, and not one has yet paid before being asked.
+
+  The Horse Fair on the common behind is let by the day and not by the yard, a halfpenny a head for the beasts shown and a penny for the beasts sold, taken at the gate by two of the Corporation’s men, who are paid on their takings. I have observed that their takings rise when I am in sight. I have not said so, and they know that I have not.
+
+  The Duddery, the fourth booth from the north end: a Norwich weaver, worsteds, nine yards frontage. Measured again this day with the Corporation’s chain, the steward’s court having given judgement by eye: nine yards and a hand, the weaver having had it right. The Kendal clothier’s booth next to it, measured: short. He did not like being told.
+
+  The court found the stake rooted up by a hog in the night and set back by a boy where it looked best. I do not dispute the hog. But the Kendal man’s journeyman showed the boy the place, and the stake was driven with a mallet, which a boy does not carry and a clothier does. The court was at dinner before I could say so.
+
+  The court ordered each booth to stand back half a hand, and the gap to be an alley. The alley is let to the pedlars of pins and laces, standing, at a penny a man. Between the alley and the clothier’s abatement, the Corporation is out by a yard of the Duddery’s ground this fair, at two shillings and sixpence. I enter it here, so that it is not laid at my door.
+
+  ---
+
+  Of the chain. The Corporation’s chain is of twenty-two yards, kept in a box at my lodging with its end-links oiled, and lent twice this fair to the steward’s court, which returned it each time shorter by a link, I believe. I count the links on the first morning and again on the last. It is the only instrument in the fair that is never allowed to be wrong.
+
+  Of the stakes. They are of ash, a yard and a half long, with a flat head scored with the letter of the row, and there are three hundred and some of them, which I count out on the first morning and in on the last, and have not yet had the same number twice. The boys who carry them are paid a penny the dozen and are not to be trusted with more than a dozen.
+
+  The steward enters a pint as costs, bought by the Kendal man for the Norwich man in the alley. I saw the pint bought. I saw it drunk. They were seen at the puppet-booth together too, I hear, and laughed at the same places. Men at law will laugh together anywhere, if it costs them nothing.
+
+  The proctors came through the Duddery this afternoon, and the Corporation’s officers beside them, step for step, neither giving the other the wall. I walked behind them with the chain, to see whether any booth they looked into had more ground than it paid for. Two had. The University has not thanked me.
+
+  A latecomer, on the third day: a Birmingham toyman, with no booth bespoken, asking ground in Cheapside, which was full. I let him a yard and a half at the end of Garlick Row at the day-rate, paid in advance in copper, which he counted twice, and I a third time. He asked if the Corporation took a note of hand. The Corporation does not.
+
+  Rain on the fourth day, and the field a bog from the Chesterton gate to the Horse Fair. Planks were laid along the rows by the Corporation’s men, at the booth-holders’ charge, a penny a plank, and the rents were not abated by a farthing. A mercer in Cheapside asked whether a bog was not a defect in the ground. I told him it was the ground.
+
+  The weights and measures. Every yard-stick in the fair is brought to me on the first morning to be tried against the Corporation’s, and every year some are found short, and every year they are the stick of a man who has measured his own frontage with it. I set the short ones aside and enter their holders’ names, so that nobody may say afterwards that a stick shrank in the rain.
+
+  My own table stands in a corner of the Corporation’s booth by the gate, a deal board on two barrels, and my meals are brought me from Cook Row by a boy, standing, as I eat them. The cook of Cook Row pays a shilling more for his ground than his neighbour, and has asked me twice why. I have told him it is because I measured him, and that he was right to ask.
+
+  Last day. Stakes drawn, rents cast up: £286 4s. 6d., the Duddery a yard short. The field goes back to the plough. Memorandum at Christmas, the account passed: the Norwich weaver and the Kendal clothier went from the alley to their attorneys, and from their attorneys to Westminster, where they are at it still. I had the measure right.

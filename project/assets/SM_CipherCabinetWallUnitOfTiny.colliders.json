@@ -1,0 +1,71 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_CipherCabinetWallUnitOfTiny_0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.949715,
+        0.299759,
+        0.389346
+      ],
+      "pos": [
+        0.00098,
+        0.300046,
+        -0.40013
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_CipherCabinetWallUnitOfTiny_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.924229,
+        0.299755,
+        0.352812
+      ],
+      "pos": [
+        0.001387,
+        0.899568,
+        -0.401757
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_CipherCabinetWallUnitOfTiny_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.964158,
+        0.299066,
+        0.398819
+      ],
+      "pos": [
+        0.000279,
+        1.499775,
+        -0.400126
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,195 @@
+schema: 2
+id: verses-of-the-treasure-ships
+kind: book
+status: draft
+review: [chinese-reader]
+title: "Verses of the Treasure Ships"
+title_original: "寶船詩集"
+author: "the sailors of the Western Ocean fleets, gathered by the clerks of the Longjiang yard"
+date: { year: 1531, display: "Nanjing, 1531" }
+
+stratum: 2
+divergence: { year: 1433, point: "The treasure fleets are never recalled, and the Ming keep sailing west." }
+class: 8
+division: 0
+mark: TRE
+form: ""
+
+language: classical-chinese
+physical:
+  dimensions_cm: [26, 16, 1.2]
+  mass_kg: 0.15
+  binding: "thread-bound fascicle in indigo paper covers, four-hole stab binding in white silk thread, kept in a blue cloth folding case closed with bone pegs; a printed title slip on the cover, and the fascicle number in arabic figures on a small paper plate at the head of the spine edge"
+  cover: "A soft indigo paper cover, faded to slate at the edges where hands have held it, stitched down the right-hand side with white thread. A pale printed title slip pasted at the upper left, in four columns of small characters. A faint tide-mark of salt across one corner, as if the fascicle had ridden in a sea-chest."
+  condition: worn
+  colour: "indigo"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: reading-room
+tells: [imprint-wrong]
+
+text: |
+  *Gathered by the clerks of the Longjiang yard, from logbooks, from letters home, and from the wall of Old Qian’s wine-shop by the third slipway, where the caulkers write what they cannot say at home. Printed at the yard in the tenth year of Jiajing, the year of the thirty-first western sailing.*
+
+  *Written on the ninth day out from Malindi, going on, by a caulker of the third ship.*
+  The sea here has no name we know.
+  The Arabs call it one thing and the pilot another.
+  I call it the sea between my wife and me,
+  and it is wider today than yesterday,
+  and tomorrow, they say, wider still.
+
+  *On the wall of Old Qian’s wine-shop, unsigned.*
+  Four hundred feet of ship, and nine masts.
+  My grandfather laid the keel of one.
+  I hung the rudder of another.
+  My son will build a third and sail in it.
+  Qian, put it on my slate: three generations,
+  and nobody yet has seen the end of the west.
+
+  *On the same wall, in chalk, by a caulker’s apprentice.*
+  I have learned to pack a seam with hemp and lime
+  and to pour the tung oil down it, hot, with a spoon.
+  My master says a good seam is one you forget.
+  I forgot one on Tuesday.
+  It is the only one he remembers.
+
+  ---
+
+  *From a letter of a pilot’s boy to his mother in Quanzhou.*
+  The north star went down behind us at Sofala.
+  The pilot says a man can steer by stars
+  nobody has told him the names of,
+  if he is patient.
+  I am patient. Send the winter shoes anyway.
+
+  *By a clerk of the second ship, at Malindi.*
+  The *qilin* that came to the court in my great-grandfather’s day
+  was a beast of these parts, it turns out.
+  They keep dozens. They are not auspicious here.
+  They eat the thatch off the roofs,
+  and the children throw stones at them.
+
+  *By a sailor of the sixth ship, waiting at Malindi.*
+  The wind in this ocean keeps a timetable.
+  It blows us west in the winter, east in summer,
+  and in between does not blow at all.
+  So we sit on the quay and learn the names of fruit.
+  I have learned nine. The wind, I am told,
+  has never once been late. It is we who are early.
+
+  *Found in the margin of the purser’s accounts, at Malindi.*
+  Out: porcelain, blue and white; silk by the bolt;
+  tea in bricks; lacquer; ten thousand sewing-needles.
+  Home: pepper, ivory, frankincense, a leopard,
+  and a merchant of Malindi who wishes to see Nanjing.
+  The leopard has cost less to feed.
+
+  *Written in the log of the purser, rounding the cape the Folangji call Good Hope.*
+  The Folangji named it for hope.
+  Our pilots call it the Cape of the Open Purse,
+  for what the weather there has cost us.
+  Both names are true. Ours is shorter to write in a log,
+  and I have had to write it often.
+
+  ---
+
+  *By the cook of the fourth ship.*
+  The rice has the green bloom again.
+  The pickled cabbage is a memory.
+  But in the tubs on the after-deck
+  the beans have put out their pale shoots,
+  forty days from any shore,
+  as if they had never heard where they were.
+
+  *On the needle, by a pilot of the first ship.*
+  The needle in its bowl of water still points south,
+  as it did in the yard at Longjiang.
+  We have changed our stars, our water, our language and our coats.
+  It is the only thing aboard
+  that has not changed its mind.
+
+  *By a steersman of the fifth ship, in the night watch.*
+  We tell the watches by incense.
+  One stick is a watch, and the boy changes it
+  when the red tip reaches the knot.
+  I have steered through eleven sticks without once
+  looking at the sky, which does not need me.
+
+  *By the physician of the third ship, to a colleague in Nanjing.*
+  For sea-sickness: ginger, chewed, and the horizon.
+  For fever: bark, and a damp cloth, and patience.
+  For homesickness there is no drug in the book.
+  I have read the Materia Medica from end to end.
+  The sailors recover in about a year,
+  and relapse at the first smell of frying.
+
+  *At Lisbon, by an interpreter of the Office of Interpreters.*
+  The Folangji ask whether we have come to stay.
+  I give them the admiral’s answer: we have come to see.
+  They do not believe it.
+  I would not believe it either,
+  looking at the size of what we came in.
+
+  ---
+
+  *On the death of the boatswain Ma, west of Sofala, by his mess.*
+  We sewed him in his hammock with the sail-needle
+  and two stones from the ballast of home.
+  The sea took him without remark.
+  We have kept his bowl and his chopsticks
+  in case the sea changes its mind.
+
+  *A letter that went out on the thirtieth sailing, and found its man.*
+  The plum by the gate flowered twice this year,
+  once in spring and once in the ninth month, out of turn.
+  Your mother says it means a return.
+  I say it means a plum that cannot count.
+  Come home and tell us which of us is right.
+
+  *By a woman of Quanzhou, at the temple of the Heavenly Consort, to be left there.*
+  I burn three sticks for the ship and one for the sea.
+  The goddess has heard me every spring for nineteen years.
+  She does not answer. Neither does the ship.
+  I have decided that they are both being kind,
+  and that no news is the Consort’s good news.
+
+  *Written at the yard, by an old shipwright who no longer sails.*
+  Every third spring they go out past the river-mouth,
+  and some autumn after, some come in.
+  From the slipway bench I know them by their rudders:
+  my father’s, and mine, and the new men’s.
+  Mine come home. I do not ask about the others.
+
+  ---
+
+  *By the drummer of the flagship, on the day it left the river.*
+  I beat the leaving.
+  A thousand people on the quay, and none of them waving
+  until the drum stopped, and then all of them at once,
+  like a flock rising from a field.
+  I did not look. A drummer who looks loses the beat.
+
+  *By a soldier of the sixth ship, sailing north from Lisbon.*
+  They say there is a sea beyond this sea
+  where the sun at midsummer does not go down,
+  and the people have yellow hair and drink from horns.
+  I say nothing. I have already seen giraffes.
+  I will believe in anything, and write home about none of it.
+
+  *Unsigned, on the back of a sailing-order.*
+  When we left, the admiral read us the Emperor’s word:
+  go and see, and come back, and tell.
+  We have gone, and seen.
+  Nobody said how far away *back* would be
+  by the time we had finished seeing.
+
+  *A skipping-rhyme of the yard children, taken down by a clerk.*
+  Red sails, red sails, where do you go?
+  West, where the cinnamon grows.
+  Red sails, red sails, what do you bring?
+  Parrots, and pepper, and everything,
+  and one tall beast with a spotted hide
+  that bows to the Emperor, and is not afraid.
+
+  *The clerks of the yard, to the reader.* Some of the letters in this fascicle were never delivered, their men having gone further than the post could follow. We print them so that they are kept somewhere, and so that any of those men who come home may read them.

@@ -1,0 +1,68 @@
+schema: 2
+id: the-paymasters-account-of-the-silver-river
+kind: book
+status: draft
+title: "The Paymaster’s Account of the Silver River"
+spine: "TARTESSOS"
+author: "Bodashtart son of Hanno, paymaster of the army"
+date: { year: -236, display: "Gadir, c. 236 BCE", approx: true }
+
+stratum: 2
+divergence: { year: -530, point: "Tartessos is not swallowed by the western trade wars, and endures as a Bronze Age kingdom into the classical age." }
+class: 9
+division: 30
+mark: BOD
+form: c
+
+language: punic
+rewrite_of: the-fall-of-a-city
+physical:
+  dimensions_cm: [19, 14, 6]
+  mass_kg: 1.3
+  binding: "three tablet-books of thin cedar leaves, each leaf recessed and filled with black wax and hinged with red cord, in a fitted case of tooled goat leather; TARTESSOS scratched in Punic letters on the case lid with an edition star, and the book number in arabic on a small bronze plate"
+  cover: "A fitted box of madder-red goatskin, tooled in blind with a border of palmettes and worn pale at the corners, its lid scratched with a line of small square Punic letters and a five-pointed star. Inside, three stacks of thin cedar leaves, honey-brown at the edges, each leaf a shallow tray of black wax written close with a stylus, hinged together with faded red cord. A small bronze plate on each stack carries its book number."
+  condition: worn
+  colour: "madder red"
+
+length: excerpt
+effects: []
+yield: { read: 2, shelve: 1 }
+room: chronicle-stacks
+tells: [imprint-wrong]
+
+text: |
+  Accounts of Bodashtart son of Hanno, paymaster of the army in Iberia, kept for the Hundred and Four at Carthage, and copied fair at Gadir. Of the campaign up the silver river, in the year of the suffetes Himilk and Abdmelqart, which the Tartessians call the forty-first year of their old king. Every shekel is here. I must answer for every one.
+
+  To the ships, for the passage upriver to the edge of the marsh, where the water fails: twelve days’ hire of the river-boats, and the pilots, who were paid twice, once to go and once to say nothing. To the elephants on the causeway, thirty: barley, hay and a skin of wine each a day. Each eats as a hundred men and is paid nothing. I prefer them.
+
+  To the physicians and the burying, for the march round the marsh: seven physicians of the river, a talent and a half for the lot, and for those who did not need them, rope and linen. The fever of the marsh took more of the army than the Tartessians did. A physician is the only man in an army who is paid more the less he succeeds, and I have noted this to Carthage in the margin.
+
+  To the Libyans, the Balearic slingers and the Iberians of the hills, a month’s pay, on the day. I was a clerk at Sicca the year the mercenaries were not paid, and saw what came of it, and I have paid on the day since, whatever the general says about the treasury. The general has learned not to say it to me.
+
+  To the guides, ten Iberians of the hills: a skin of oil and a measure of silver each, paid half at the start and half at the gate of the city, so that they should have a reason to arrive. Nine were paid in full. One was paid the half, having led us a day up the wrong valley, and is entered as a lesson.
+
+  ---
+
+  To the summer the city held: four months of bread for the army before the walls, eight hundred talents of barley, the hire of the mule-trains from the mines, which we took in the second month and worked for ourselves. The mines are why we came. The prince’s silver book, I am told, says so. On that point he and I agree.
+
+  To the camp, for the summer: oil, salt and wine for four months, and the hire of the smiths of the mines, who mend what the slingers break at no more than they would ask of their own people. Wine, the general tells me, is a soldier’s pay in kind. I have told him that it is also an expense, and that the casks come to forty shekels the day. He has asked me to speak of it less at table.
+
+  To the Libyans who fell at the first assault on the north wall, for the burying: a day’s pay to every man who dug, and a sheep for the fire at the feast of the dead, as is Libyan custom. The general would have refused the sheep. I paid it from the barley account and will explain the barley to Carthage at the turn of the year, with a straight face. An army that does not bury its mercenaries has none the next year.
+
+  Item, a letter from Massalia to the old king, taken in a fisherman’s basket at the marsh. Massalia sent word, and no ships. I have read the word. It wishes the king long life, recalls three hundred years of friendship, and regrets the winds. I have filed it with the accounts, there being nowhere else in the army it belonged.
+
+  To the treaty, in the autumn: the old king’s sons came down to the camp under a branch, and the general and I sat with them three days. The gate was not stormed. It was opened from inside at the hour named in the treaty, by a man with the key and a copy of the terms, and I walked in behind the first file to count.
+
+  To the old king’s sons, for their keeping in the camp during the three days: bread, wine, a tent each, and a carpet, which they said was not in the treaty, and which I allowed as a sundry. They ate well and said little. The elder asked what the Hundred and Four paid a paymaster for his trouble. I told him, nothing, and a name for being exact. He said that was what his father paid his scribes.
+
+  ---
+
+  Received from the city under the treaty: silver in bars, forty talents; in vessels, nine; in written leaves, nineteen, being the king’s records, which the scribes begged to keep. Melted at the river camp. Short by two minas: the leaves the king’s son carried off in a sack, which I have entered against his name.
+
+  Weighed at the river camp before two officers and the general’s secretary: the bars by the Carthaginian shekel, and the vessels by the Tartessian, the heavier, since the city’s own weigher had brought his weights and they were the only ones we trusted. He was paid for his day, as is customary. He asked whether he might keep the weights, and was told he might keep them in the camp until the melting was done.
+
+  I am a scribe myself. I gave the king’s scribes a day by the furnaces, and they read the leaves aloud to each other, the king-lists and the tin tallies and the marriage-contracts and the songs, all day, in turns, as fast as they could. Then I melted them. The army is paid in silver, not in songs. It was paid on the day.
+
+  Remitted to Carthage by the last ships of autumn: the Hundred and Four’s third of the silver in bars, sealed at the river camp and counted again at Gadir, the second count agreeing with the first, which both clerks regarded as a personal triumph. The army’s two thirds went out in pay and was not remitted. The accounts balance to the shekel, but for the two minas already entered against a name.
+
+  Against the name of Arganthonios, son of the king’s son: two minas of written silver, unreturned. I am told he has had it beaten into a book of his own, and calls it the fall of his city. It is the fall of two minas of mine. I have written to Carthage to say I do not expect it back, and that he may keep the account.

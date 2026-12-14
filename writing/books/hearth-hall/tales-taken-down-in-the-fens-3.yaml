@@ -1,0 +1,81 @@
+schema: 2
+id: tales-taken-down-in-the-fens-3
+kind: book
+status: draft
+title: "Tales Taken Down in the Fen Parishes, from the Tellers’ Own Mouths, Part III: Wicken and the Lode"
+spine: "FENS"
+author: "Hester Lound, of Whittlesey"
+date: { year: 1889, display: "Wicken, 1889" }
+
+stratum: 0
+class: 3
+division: 50
+mark: LOU
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [10.5, 17, 1.2]
+  mass_kg: 0.16
+  binding: "the third of three oblong field notebooks in black waxed cloth over limp boards, the cloth pen-loop at the fore-edge worn through and hanging by a thread, fen silt dried pale in the grain of the lower edge; FENS in ink on a paper label down the spine, and the volume numeral (III.1 to III.20) in roman on a small plate at the head of the spine"
+  cover: "A small oblong notebook in black waxed cloth, rubbed brown at the corners and along the spine where it was carried all one summer. The pen-loop at the fore-edge has worn through and hangs by a single thread. A fine pale dust of dried silt sits in the grain of the lower edge, and a short brown blade of sedge is pressed flat between two of the leaves. Paper label down the spine: FENS."
+  condition: worn
+  colour: "black"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: tales-taken-down-in-the-fens, index: 3, of: 3 }
+room: hearth-hall
+tells: [imprint-checks]
+
+text: |
+  *Tales taken down at Wicken, on the Lode and in the sedge fen, in the summer of 1889, which is the last summer of my notebooks, the doctor having given up his practice and we going to live at Ely, where there is a pavement. This is the third of these books. The pen-loop has worn through, and I carry the pen behind my ear, like a carter.*
+
+  ---
+
+  **Why the Sedge Has Teeth.** *Told by Daniel Bull, sedge-cutter, with his scythe across his knees, on the fen bank, 1st July.* ‘When the drainers come into the fen, all the fen let them. The meres let them and the reeds let them, and the water went off down their cuts as meek as milk. Only the sedge wouldn’t, at Wicken. The sedge grew teeth.’
+
+  ‘You feel ’em.’ He drew a blade of it through his fingers to show me, and showed me the line it left. ‘The drainers come with their spades, and the sedge had their hands, and the drainers went off to Burwell and drained that instead. That’s why there’s fen at Wicken and corn everywhere else. The sedge done it. Nobody else had the teeth.’
+
+  He cuts the sedge in its fourth summer, he says, and sells it to Cambridge, for thatch and for the colleges’ bakehouses to fire their ovens. I said that seemed hard on the sedge, after its stand. He said it was harder on the colleges, which paid for it, and that the sedge would sooner go to Cambridge than to the drainers, any day.
+
+  Cutting is done in the dry of July with a long-handled hook, the cutter wading to his knees in the litter with his trousers tied below the knee with string against the blades. A good man will cut a rood of it between breakfast and noon. Daniel showed me his hands, which are crossed with white lines like a map of the drains. He says they stopped hurting some years since, and that he misses it.
+
+  ---
+
+  **The Horse That Jumped the Stiles.** *Told by Hannah Leonard, lighterman’s wife, at her door on Wicken Lode, 12th July.* ‘You’ll know the lighters go in a gang, five or six roped together, with a horse on the bank to haul. And along the bank there’s stiles and gates, every field, and the horse jumps them. They’re taught to. Our Captain jumped better than any horse on the Lode.’
+
+  ‘One day the rope fouled, and Captain couldn’t go forward, so he jumped the other way, off the bank and onto the fore-lighter, and stood there on the coals with his feet together as proud as a bishop. And my husband said, well, if you’re to ride, Captain, I suppose I’m to pull. And he did, to Upware.’
+
+  Hannah says this is true, and three people at Upware saw it, and one of them is her husband, who agrees that he pulled, but says it was not so far as Upware, and that Captain would have got down if asked civilly. I have since been introduced to Captain. He is a large brown horse, very grey about the eyes, and he ate my apple and said nothing to the purpose.
+
+  The lighters go down laden with reed and corn and come back with clay and coal, or with whatever Cambridge has too much of. Hannah keeps a tally on the lintel of her door, in chalk, of every load the Lode has taken past it since her wedding, and has run out of lintel twice. She says the Lode is a road, and all roads are the same road if you stand still beside them long enough.
+
+  ---
+
+  **Pike, Answered.** *Told by Moses Shelton, fisherman, in the inn, 19th July, upon my reading him Amos Peck’s tale from my first book.* ‘Pike as long as a man? At Whittlesey? Whittlesey folk always did tell large. My grandfather took a pike out of Wicken Lode as long as a man and a half, and it had a duck in it, and the duck was alive, and flew off.’
+
+  ‘And it was a Whittlesey duck,’ said Moses, ‘for it went off north-west. One of ours would have known better than to be in a pike.’ The company in the inn found this unanswerable. I promised to carry it to Amos Peck, and did, by the carrier, in a letter.
+
+  Amos’s answer came back by the carrier the week after, written out by his niece. *Tell Moses Shelton that the pike at Whittlesey ate the duck and the man that was carrying it, and that we put them both back, being small.* I read it out in the inn on a Saturday night, and Wicken has not, I am told, entirely forgiven me.
+
+  ---
+
+  **The Skating Match at Upware.** *Told by Ruth Piggott, whose father was a fen runner, at the Lode-end cottages, 26th July.* ‘You’ll think it’s summer talk, skating in July, but we talk about nothing else in July, for it’s the only time the ice is quite certain. In the great frost my father skated from Wicken Lode to Ely in one afternoon, with a goose under his arm that he’d promised to a man at the cathedral end, and the goose never spoke to him again.’
+
+  ‘The match was on the flooded meadow at Upware, and they came from Littleport and Welney and the Wash, in their runners and their wool, with the whole fen standing round the edge in coats. The best of the Welney men was one they called the Stilt, for his long legs and his habit of standing quite still on the ice before a race, as if he’d seen something in it. My father stood the same way, because he’d been told it worked.’
+
+  ‘They went off at the fall of a handkerchief, and for the first mile the Stilt was ahead by a yard, and for the second my father had it back. At the turn there was a boy’s sledge on the course, a little one with a dog, and they both went over it together, side by side, which no one has ever been able to explain, and came down on the far side still side by side. The Stilt looked at my father, and my father looked at the Stilt. “Well,” said the Stilt, “that’s that.” Nobody has ever got more out of him.’
+
+  ‘They finished the course walking, arm in arm, to the great joy of the bookmakers, who had never seen a tie and didn’t know what to pay. The prize, a side of bacon, was cut in two on the ice, and the dog had the half that went wrong. My father said afterwards that it was the best race he ever lost, and the Stilt said the same, and I have it on good authority that neither of them had.’
+
+  I asked Ruth Piggott whether the story was true, and she said it was true in the way that mattered, being a skating story and not a skating lesson. I asked what the difference was. She said a lesson tells you how, and a story tells you why, and that nobody on the fen ever learned to skate from being told. They learned from falling over, in company, in front of the dog.
+
+  She showed me her father’s skates, which hang on a nail over her mantel, a pair of long iron blades set in wood and tied with leather, polished bright along the edge and rusted at the toe. She has never worn them, she says, being a woman, but she oils them each autumn. I could not tell whether she meant that as a grievance. She smiled, and went on oiling.
+
+  ---
+
+  My last tale is no tale. On my last evening on the fen bank I asked Daniel Bull what he supposed I wanted with all their talk, three books of it. He said he supposed I wanted it written down. I said I did. He said it was written down already, on the fen, for anybody who could read it, and the sedge had written it, with its teeth.
+
+  I said that uplanders could not read it. He said no, that was what my books were for. Then he went down the bank to his boat, and I sat on in the long light with my pen behind my ear, and the lantern-men came up one by one over the sedge, and I did not whistle.

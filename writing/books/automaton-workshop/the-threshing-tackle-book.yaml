@@ -1,0 +1,74 @@
+schema: 2
+id: the-threshing-tackle-book
+kind: book
+status: draft
+title: "The Threshing-Tackle Book of a Contractor of Horncastle"
+spine: "THRESHING"
+author: "Amos Tointon, threshing contractor, of Horncastle"
+date: { year: 1877, display: "Horncastle, 1876–1877" }
+
+stratum: 0
+class: 6
+division: 65
+mark: TOI
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [33, 11, 2.5]
+  mass_kg: 0.6
+  binding: "a narrow day-book in shiny black oilcloth over boards, the corners bound in brass and the leaves ruled in red for farms, days and coal, with a printed bill-head of a traction engine pasted inside; THRESHING in white paint down the spine, and the part numeral in roman on a small plate at the head of the spine"
+  cover: "A tall, narrow book in black oilcloth, shiny where it is not cracked, with brass corners worn bright and one bent. THRESHING is painted down the spine in white house-paint by a careful hand, with a small plate at the head holding a roman numeral. A thumbprint of coal-black is pressed into the lower corner of the front board, and a single wheat-awn is caught under the brass."
+  condition: worn
+  colour: "black"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: automaton-workshop
+tells: [imprint-checks]
+
+text: |
+  *Sept. 25th, 1876.* Out of the yard at six with the tackle: the engine, the box, the elevator, the water-cart and the van. Up the hill to Fulletby with a horse in front of the engine for luck and two behind the box for need. Threshed at Mr Brumby’s from ten: barley, bright. A good start.
+
+  *Sept. 29th.* Down Belchford hill. Every contractor in the county has a story of Belchford hill, and I mean to have none. Engine in her lowest gear, the brake on, a man walking at the box wheel with a scotch, and all of us very quiet. At the bottom the gang lit their pipes as if they had been to church.
+
+  *Oct. 1st.* Sunday. The gang at chapel at Fulletby, clean and a little stiff, and the tackle standing in Mr Brumby’s yard under sheets with the boy asleep in the van to mind it. I walked up to the church and sat at the back. Nobody there knew me, and nobody knew what I do. I like it on a Sunday.
+
+  ---
+
+  *Oct. 3rd.* The gang is nine this year, the farmer finding the rest. Two on the stack pitching sheaves, one cutting bands, one feeding, two at the corn sacks, one on the chaff, one on the straw, and the driver. Most of them have been with me four seasons. The new lad is on the chaff, which is the dustiest work and the way everybody begins.
+
+  *Oct. 5th.* The feeder stands on top of the box, at the mouth of it, and spreads the sheaves in as the band-cutter hands them to him. Mine is Joe Woodliffe, the best in the Wolds, and in twenty years of feeding he has all his fingers. He ties his cuffs with string, he never reaches past the board, and he never feeds tired. When he is tired, he says so, and I feed.
+
+  *Oct. 12th.* At Scamblesby. The farmer finds the coal, by custom, and Mr Sharpley found us a heap of slack with half of it dust and the other half stones. Steam would not come. We burned his slack, then his hedge-trimmings, and then a sack of my own good coal, which I put on his bill in red ink.
+
+  *Oct. 14th.* Finished at Mr Sharpley’s, and he paid, in notes, counting them twice. He asked whether I would knock off a shilling for the coal. I said I had put his coal on the bill at what it was worth, which was why the bill was in two colours. He paid the bill in both.
+
+  *Oct. 20th.* Water-cart to the pond at Tetford four times before noon. She drinks more than the gang, and that is saying a good deal. The boy at the pump found a frog in the bucket and would not tip it in the tank. We waited while he took it back to the pond. It is a long day if you hurry.
+
+  *Oct. 28th.* Moved to Somersby, a short pull but a bad lane: the engine in the ditch to her front wheel at the first turn, and drawn out by Mr Waite’s three horses and a chain, with the gang on the tail-rope. Nothing broken. The farmer’s boy ran down the road to tell us the engine was coming, and ran back with the news that it was in the ditch, which was a poor use of his legs.
+
+  ---
+
+  *Nov. 14th.* Moved to Mr Cammack’s at Belchford, the road soft, the engine down to her axle at the gate. Two hours with planks and his horses. Threshed from noon: wheat, middling. Mrs Cammack fed the gang a dinner of beef that they talk of yet. Coal his, and wet. Steam came slow, like Monday.
+
+  *Nov. 15th to 22nd.* Rain. No threshing in the wet, for wet corn will not come clean and wet sheaves choke the box. The gang sat in the van and in Mr Cammack’s barn and played cards for matches. The engine stood under sheets. I paid half wages. Mr Cammack fed us anyway, which is why I go back to him.
+
+  *Nov. 23rd.* Fine again. Threshed Mr Cammack’s wheat from first light until the daylight went, the box going and the grain coming out of the spout in a long yellow tongue. The gang was cheerful and tired. Mrs Cammack sent out a can of tea at four and another at six, with a note in it asking whether we meant to stay for the winter. We did not.
+
+  *Dec. 6th.* At Hagworthingham. A spark from the chimney took the top of a straw-stack, in the wind, and in a minute it was smoking all along the ridge. Every man went up it with a fork and the water-cart came round, and we had it out in a quarter-hour, nobody hurt, and only the top lost. I have sent to Lincoln for a spark-catcher for the chimney.
+
+  *Dec. 8th.* The spark-catcher came from Lincoln by the carrier, a cone of wire gauze to fit the top of the chimney. It is larger than I had thought, and the engine looks like a woman in a bonnet. The gang have named it. Joe says no spark has got through yet, and if one does, it will be a very small one and well brought up.
+
+  ---
+
+  *Jan. 18th, 1877.* At Ashby Puerorum. Oats. The drum inside the box beats the grain out of the ears, and the riddles and the fan below it part the corn from the chaff, so that what comes out of the spout is clean enough to sell. Mr Maltby stood by the spout the whole day, and filled his hat, and said it was better than his father ever got with a flail.
+
+  *Feb. 9th.* At Greetham. Mr Odling could not pay in money this year, the price being what it is, and paid me in a pig, a good one, walked to Horncastle behind the van on a string. The gang named it after Mr Sharpley’s coal. It is the best-fed member of the tackle.
+
+  *Feb. 21st.* At Hagworthingham again, Mr Cammack’s cousin, a small stack, and a farmer who kept me a whole morning talking of the price of wheat, which is the only subject farmers have. He has reason. The price at Louth is down for the fourth week running. I said the price of threshing goes with the price of wheat, but a little behind, like a boy after his father.
+
+  *Mar. 3rd.* Joe Woodliffe has asked a week in March for his sister’s wedding at Alford, on condition that he finds me a feeder in his place. He has found his cousin, who feeds well but with his tongue out. I have asked him to put it in, and he has put it in. Joe says the cousin will do for the week and no longer.
+
+  *Mar. 24th.* Last day of the season, at West Ashby. Threshed the last of a wheat-stack by noon and came home. The engine is in the shed, washed out and greased. The van has gone to the wheelwright. The gang goes to the spring work. I have the book to make up, and the pig to feed, and the bill-head to change: the price of coal has gone up.

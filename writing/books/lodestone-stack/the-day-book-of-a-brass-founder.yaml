@@ -1,0 +1,74 @@
+schema: 2
+id: the-day-book-of-a-brass-founder
+kind: book
+status: draft
+title: "Day-Book of a Brass-Founder of the Faubourg Saint-Antoine"
+title_original: "Livre-journal d’un fondeur du faubourg Saint-Antoine"
+spine: "FONDERIE"
+author: "Honoré Castagnet, founder"
+date: { year: 1808, display: "Paris, 1808" }
+
+stratum: 4
+class: 6
+division: 85
+mark: CAS
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [18, 14, 3]
+  mass_kg: 0.34
+  binding: "a squat working book in black oilcloth over boards, its corners split, brass dust in the gutters; one of the founder's own compass-roses tacked to the front board with three tacks, its east-by-north point picked out; FONDERIE scratched on the spine; only the Board's order tickets pinned into the leaves are magnetic, and the filings cling where they stand out of the fore-edge; the part number in arabic on a small plate at the head of the spine"
+  cover: "A short fat book in cracked black oilcloth, split at the corners, with a glitter of brass dust in the gutters when it opens. A little brass compass-rose is tacked to the front board with three tacks, its east-by-north point polished bright. FONDERIE is scratched into the spine with a point. Printed tickets are pinned in among the leaves and stand out of the fore-edge, and the iron filings cling only there."
+  condition: worn
+  colour: "black"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: possesses
+    trigger: carry
+    ends: counter:quell
+    note: "It would like you to polish something until it shines. Quelled, it is a founder's book."
+yield: { read: 2, shelve: 1 }
+room: lodestone-stack
+tells: [possesses]
+
+text: |
+  *2 January 1808.* Lit the furnace with charcoal and a spill. Sand damp, moulds rammed.
+
+  > *Pinned in:* Two gross of roses, the point as marked. Ask nothing of it.
+
+  *Tuesday 5 January.* Two gross for the Board, the marked point bright on all. Polished till noon. The boy asked why that one. The ticket says ask nothing, so we ate.
+
+  *February.* A hard frost, and the sand-bin froze at its edges, so we kept the night’s sand by the furnace and turned it at dawn. Eight dozen poured, and six spoiled by the cold in the mould. The spoiled ones go back in the pot, for nothing is wasted in a foundry. The boy sang at the work, and I let him, for the ticket does not forbid it.
+
+  *March.* Pouring day. The brass runs into the sand like honey off a spoon.
+
+  *April.* The boy blistered his thumb at the polishing. Goose-grease and a rag.
+
+  *Easter week.* The gingerbread fair is on at the Trône, and the faubourg went on the Thursday at two, all together, as the street goes. We shut the yard, and the boy had a ribbon of sugar-bread, and my wife had a small gingerbread pig for the shelf. We were home at four, and the furnace was banked at five. Nothing was said by the Board of the fair, and nothing was needed.
+
+  > *Pinned in:* Three gross. Another point bright. Polish until it shines. The Board thanks you.
+
+  *May.* Fettling all the month. Saw off the runner, dress the seam with the rasp, then the leather and the rouge, and then the soft cloth, which is for last. A rose is done when the boy can see his face in it and not before. We stack them in the tray ten to a row, and count them twice, and the count agrees.
+
+  > *Pinned in:* Two gross more, to the same pattern, by the fifteenth of July. Polish until it shines. Ask nothing. The Board thanks you.
+
+  *Every day at noon.* My wife brings the soup, and we eat it sitting on the sand-bin.
+
+  *July.* Heat in the yard like a hand on the back of the neck. We pour at dawn only, with the doors open, and polish in the afternoon in the shade of the wall. My wife brought the soup cold, with sorrel in it, and we ate it on the sand-bin all the same. Two gross went to the Board on the fourteenth, and the carter signed for them.
+
+  *August.* The cabinet-maker next door borrowed the sand-sieve, and brought it back on the Saturday with a thank-you and a bag of shavings for the kindling. He asked nothing, and neither did I. The faubourg is very civil at present. Every door has been swept by seven, and I have not heard a raised voice since Whitsun.
+
+  *September.* The pattern-maker came for the pattern, the petals being worn at the edge from so much ramming, and brought it back re-cut on the Thursday. It is the same rose, and the same size, and I could not say what he changed. The boy has put his own thumb to it, the one that blistered. It healed clean, and he polishes with it still.
+
+  *October.* Gross upon gross. Half the books in Paris wear one of ours.
+
+  *November.* The days are short, and the furnace is banked at four. My wife has the soup on the sand-bin by half past eleven now, to give us the best of the light. We pour two days in the week and polish four, and rest on the seventh, as the Board has it. The jar of brass dust is half full.
+
+  > *Pinned in:* Thanks for the year. Two gross for January, the point as before. Polish until it shines. Ask nothing.
+
+  *18 December.* Counted the year’s roses from the tally-board: gross upon gross, and the boy’s chalk marks agree with mine to the last. Paid the carter, paid the sand-merchant, put by what is owed to the wharf for the charcoal. We have a goose for the twenty-fifth, bespoken by my wife from the woman in the rue de Charonne. A good tally, and a quiet yard.
+
+  *24 December.* Raked out the furnace. Swept the brass dust into its jar. A good year.

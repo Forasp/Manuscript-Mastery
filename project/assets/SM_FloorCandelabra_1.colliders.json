@@ -1,0 +1,71 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_FloorCandelabra_1_0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.325217,
+        0.316368,
+        0.320949
+      ],
+      "pos": [
+        -0.030648,
+        0.317651,
+        0.000211
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_FloorCandelabra_1_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.075718,
+        0.31565,
+        0.074522
+      ],
+      "pos": [
+        -0.008616,
+        0.951104,
+        -0.001443
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_FloorCandelabra_1_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.330206,
+        0.311723,
+        0.288066
+      ],
+      "pos": [
+        0.025166,
+        1.587767,
+        0.013793
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

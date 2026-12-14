@@ -1,0 +1,70 @@
+schema: 2
+id: the-petition-of-the-night-trades
+kind: book
+status: draft
+title: "The Humble Petition of the Night-Trades of Paris, That They May Sleep by Day"
+title_original: "Très humble supplique des métiers de nuit de Paris"
+spine: "NIGHT TRADES"
+author: "the bakers, the porters of the Halles, the night-soil carters and the watermen of Paris"
+date: { year: 1706, display: "Paris, 1706" }
+
+stratum: 2
+divergence: { year: 1667, point: "Paris never lights its streets; the night is left to itself." }
+class: 1
+division: 60
+mark: DAY
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [21, 15, 0.6]
+  mass_kg: 0.09
+  binding: "three thin printed petitions sewn into wrappers of rough ochre paper, each with the trades’ signs in a woodcut row across the front (a loaf, a hod, a cart, an oar); NIGHT TRADES in black on a paper slip down the spine, and the part number in arabic on a small plate at the head of the spine"
+  cover: "A thin pamphlet in a wrapper of coarse ochre paper, flecked with bits of straw from the pulp. Across the upper half, a row of four small, heavy woodcuts printed in black: a round loaf, a porter’s hod, a two-wheeled cart, an oar. Beneath them the title in close black type. A paper slip down the spine reads NIGHT TRADES."
+  condition: worn
+  colour: "ochre"
+
+length: excerpt
+effects: []
+yield: { read: 2, shelve: 1 }
+room: dream-gallery
+tells: [imprint-wrong]
+
+text: |
+  *To Monseigneur the Lieutenant-General of Police of the city of Paris. The very humble supplication of the master bakers, the porters of the Halles, the carters of the night-soil and the watermen of the ports, who work by night and must sleep by day.*
+
+  We work while the city sleeps, which in Paris is from the first dark, there being no lanterns to keep anyone up. We ask only that the city, which has the whole night to sleep in, will let us have the morning. The water-sellers begin crying at six. We beg that they begin at ten, or cry softly.
+
+  **The bakers.** We knead at midnight and bake before day, by the light of the oven’s own mouth, with our shutters lined as the ordinance of ’67 requires, so that no line shows in the street. At seven the bread is out and we lie down over the shop. At seven and a quarter the knife-grinder arrives.
+
+  ---
+
+  **The porters of the Halles.** The carts come in from the country after dark, by the horses’ knowledge of the road, and we unload them by touch and count the baskets aloud. We have carried the city’s cabbages blind since the late King’s ordinance. We ask that the morning criers not stand beneath our lodgings in the rue de la Cossonnerie.
+
+  **The carters of the night-soil.** We do the work the city would rather not see, and since the city sees nothing at night, the arrangement suits everyone. We ask that the carts of the day not set out over the cobbles of our streets before ten. A carter woken at eight is a danger to the public, and smells no better for it.
+
+  **The watermen.** We bring the wood-boats and the wine-boats down to the Port Saint-Paul by night, by the sound of the water at the bridges, and tie up before dawn. We sleep afterwards in the boats, or near them. The washerwomen begin beating linen at the river’s edge at six. We ask, humbly, for nine.
+
+  **The journeymen and the apprentices.** The boys who sleep above the ovens, in the warm, wake at noon with their heads aching and their legs weak, being given no hour of their own. They have learnt to lie still in the afternoon heat. We beg that the knife-grinder, the pedlar of old clothes and the man who sells hot chestnuts do not cry beneath the bakers’ dormers, and that the apprentices be left to grow.
+
+  **The wives and the children.** We do not speak for ourselves only. Our wives keep the house quiet through the morning, and a child of three is a hard thing to hush on a street of criers. We have known a woman walk her infant up and down the passage for four hours, in her stockings, that the father might sleep, and the father woken at ten by the neighbour’s bellows.
+
+  **Of the bells.** We do not ask that the bells be silenced, God forbid. We ask only that the parish clerks who ring the matins and the early Masses ring them as before and no longer, and that no new peal be added for the vestry’s amusement. A porter who has been up all night does not mind a bell, but he minds the same bell twice.
+
+  **Of the wine-shops.** We take our supper at the shops by the Halles when the dawn is coming, and our companions there are the same as ours, and we make no riot. We ask only that the keepers serve us at the back, where the shutters are lined, and that the commissary’s men not trouble them for it, there being no law that a man may not eat a bowl of soup at five in the morning. We ask also that they shut by eight.
+
+  ---
+
+  **Of the straw.** We beg leave to hang a wisp of straw at the street door, as straw is laid in the street before a house where someone lies sick, to say that someone sleeps within; and that a crier passing it shall lower his voice, and a carter walk his horse. We carry no lights and ask for none.
+
+  **Of the penalty.** We propose, with respect, that any crier, hawker, knife-grinder or carter who cries beneath a lodging of the night-trades before the hour of ten, after being warned by the straw, shall pay twelve sols to the poor-box of the parish. We ask nothing for ourselves of this. The sum is small enough that no poor man need fear it, and large enough that a rich one will remember it.
+
+  **Of the Sundays.** On Sundays and the feast-days we rise and go to the late Mass, like other people, and sit at the back, and some of us fall asleep. We ask that the curé not take this ill. A man who has baked the bread of a whole parish all week has the right to nod under the Gloria.
+
+  **To the objection.** It is said that a man who sleeps by day must be a thief. We answer, with respect, that the thieves of Paris sleep at night like honest men, there being nothing to see to steal by, and the watch knowing where they all live. We are not thieves. We are only up.
+
+  **Of the proof.** If Monseigneur is in doubt of what we say, we beg him to send a commissary into any of our streets at nine of a weekday morning, and let him stand there and listen. He will hear the criers, the carts, the washerwomen and the knife, and under them the quiet of a street where a hundred men are lying down. We are content to be judged by the commissary’s ears.
+
+  **Of the lodgers.** The widow on the third floor in the rue de la Cossonnerie, who lets rooms to six of the porters, has told us that if the criers cannot be quieted she will take other tenants, and she is an honest woman, and her rooms are warm. We ask that she be spared this, for her sake and ours. A house where the lodgers sleep by day is no worse a house for the street.
+
+  The good people of Paris have the whole night, from the evening bell to the dawn. We ask from the dawn to ten. And the supplicants will not cease to pray for the health of Monseigneur. Signed with our marks, a loaf, a hod, a cart and an oar, the greater part of us not writing, and none of us able to read this by night.

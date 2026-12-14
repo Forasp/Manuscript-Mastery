@@ -1,0 +1,78 @@
+schema: 2
+id: the-periplus-revised-for-the-museion
+kind: book
+status: draft
+title: "The Periplus of the Red Sea, Revised for the Museion"
+title_original: "Περίπλους τῆς Ἐρυθρᾶς Θαλάσσης, διωρθωμένος"
+spine: "PERIPLUS · REVISED"
+author: "Hermione of Pelusium, geographer of the Museion"
+date: { year: 214, display: "Alexandria, in the 497th year of the Museion (214)" }
+
+stratum: 2
+divergence: { year: -48, point: "The Great Library of Alexandria never burns." }
+class: 9
+division: 80
+mark: HER
+form: ""
+
+language: greek
+physical:
+  dimensions_cm: [25, 14, 2]
+  mass_kg: 0.32
+  binding: "each volume a papyrus roll cut into leaves and rebound in the Museion’s manner as a codex between thin cedar boards covered in pale linen, sewn on two cords; a small red tag of the Library’s pinax pasted to the upper board; the book number in arabic on a small bone plate at the head of the spine"
+  cover: "Thin boards of cedar under pale undyed linen, gone the colour of weak tea at the edges and smelling faintly of cedar when opened. Pasted near the top of the front board, a small red tag of the Library’s pinax, lettered in black with a shelf number in Greek numerals. The fore-edge shows the papyrus leaves, brown and fibrous, their edges a little frayed where the roll was cut. A small bone plate, yellowed and polished by thumbs, at the head of the spine carries the book number."
+  condition: sound
+  colour: "pale linen"
+
+length: excerpt
+effects: []
+yield: { read: 4, shelve: 1 }
+room: map-gallery
+tells: [imprint-wrong]
+
+text: |
+  *The Periplus of the Red Sea, the old merchants’ book, revised against the shipmasters’ reports in the eastern stack of the Library, by Hermione of Pelusium, geographer of the Museion, in the 497th year of the Museion. Where the old author and the reports agree, I let him stand. Where they disagree, I say so, and give the shelf.*
+
+  Berenike to Myos Hormos, eighteen hundred stades, says the old periplus. Forty shipmasters’ reports in the eastern stack give seventeen to nineteen hundred. I keep eighteen, with a note. The old author says the harbour at Berenike is poor. It was. It has been dredged twice since, and the report of the dredging is on shelf ninety-one.
+
+  The reports are the Library’s by the old rule: every ship that comes into Alexandria gives up its books to be copied, and the masters’ day-books with them. The Library keeps the originals and returns fair copies, which the masters say are too neat to steer by. I have checked their distances against Eratosthenes, whose *Geography* stands complete in the third press.
+
+  My method is this. For each harbour I take every report that names it, and put to each the same three questions: what lies off it, what is sold in it, and what the master paid. Where the answers agree I write them once. Where they differ I write both, with the shelf, and let the reader choose, since a geographer who chooses for the reader is writing a different book.
+
+  Of the road to Berenike. From Koptos on the Nile it is twelve days by the desert, in stages of a day’s march, each with a cistern and a keeper. The old author names the stations, and the reports of the caravan-masters in the third press name nine, with two cisterns dry in the 440th year and dug again in the 441st. The camels still go by night. The masters say the camels prefer it, and the keepers say so too.
+
+  Leuke Kome, the White Village, on the Arabian side across from Myos Hormos, a port of the Nabataeans, where the old author says a centurion collects the quarter of the goods. The reports say the centurion has been succeeded by another, and the quarter by something less definite. Trade goes up the coast from here to Petra by camel, and the masters of Myos Hormos pay the quarter and complain, as they were bidden.
+
+  ---
+
+  Adulis, the market of the Aksumites, below Ptolemais of the Hunts. The old author says ships lie off at an island for fear of raids. The reports say the island has a quay now, and a customs-house, and that the merchants of Aksum come down to it with ivory and tortoise-shell and wait, being in no hurry, for ships that are.
+
+  Beyond the straits, along the far-side coast: Malao, Mundu, Mosyllon, where the cassia comes down, and the Cape of Spices, whose anchorage the old author calls open to the north. It is. Thirty reports say so, nine of them with feeling. One, of the 409th year, says only *Spices. Again.* I have shelved it with the others.
+
+  Rhapta, the last market of Azania, where the old author stops, saying the ocean beyond is unexplored and bends away west. A master of Myos Hormos, in the 430th year, sailed twenty days past Rhapta and found more coast, and markets that bought his iron and sold him ivory. The end of his report is lost to sea-damp. The Library is still asking for it.
+
+  Of the ships of that coast. The old author calls them sewn boats, their planks tied with cord of coconut fibre, and no iron in them. The reports confirm it, with this addition: that the cord is a better material than it seems, being soft when the boat takes the ground, and that a master of the 450th year, having sailed in one for two seasons, would not go back to nails.
+
+  ---
+
+  Muza, on the Arabian side below the straits, a town of merchants and shipmasters, which the old author found full of noise. It still is. Myrrh is sold here, and the stacte that drips from it. Buy it, he says, from the men who carry it down, and not from the agents, who stretch it with gum. Every report agrees with him on this.
+
+  Eudaimon Arabia, at the mouth of the straits, which the old author calls a village, once a city, where the ships of India and Egypt met before either dared the open sea. It is a city again. Twelve reports describe a new mole and a market-hall roofed in teak, and one describes it burning and rebuilt with a better roof. I keep both.
+
+  Okelis, on the Arabian side at the mouth of the straits, the first watering-place for ships bound out to India, and the last for ships coming home. The old author says the water is sweet. It is. Eleven reports call it the best on the coast, and nine add that the harbour-dues are paid in kind, which the masters of Egypt regard as an insult and take in good order.
+
+  Kane, the frankincense harbour, and the cape of Syagros beyond it, which the old author calls the greatest cape in the world. Forty reports name a dozen greater, and one master measured it against Malea in a very long letter. Off the cape lies the island of Dioskourides, which sells tortoise-shell and dragon’s blood, and has a sea-wall now.
+
+  Of the gulf of the Persians, where the old author goes only by report. The pearl-fisheries lie off Apologos, at the head of the gulf, in shoals worked by divers who go down on a stone and a rope and come up with a basket. The reports say the fishermen are very quick and short-lived, and that the pearls reach Egypt by way of the Indian markets, so that the buyer in Alexandria never knows from where.
+
+  ---
+
+  Of the wind. The old author names it for Hippalos, the master who first trusted it across the open sea, and bids us leave Egypt in the month of Epeiph. The reports agree, with this: leave in the first half of Epeiph and you arrive. Of ships that left in the second half, the Library holds fewer reports than it should.
+
+  Barbaricum, at the mouths of the Indus, a market on the coast with the river-town some way inland. The old author says that the ships anchor at a little island, the cargo being sent up by boat to the king’s city. The reports say the island is now a customs-post. The goods that come down are lapis, turquoise, cloth and indigo, and the goods that go up are everything else.
+
+  Barygaza, on the great gulf, where the tide comes in as a wall of water, and the old author warns of it with real fear, and is right. The king’s fishermen still come out in their long boats to tow ships up the river to the market, and are still worth every coin. One report adds that they laugh at ships that try without them. Its master tried.
+
+  What goes out from Egypt to Barygaza: wine of the Italian and the Laodicean sort, linen, copper, tin, lead, coral and glass. The reports agree that glass sells best of all, and wine worst, since the king’s house will have the first and no one else has the second. A master of the 460th year wrote that he sold the whole of a cargo of lead in one morning, to a man who said that he wished to roof a temple, and who did.
+
+  Muziris, the pepper market, where the ships lie off and the pepper comes down the river in boats, more of it each year than the old author saw in his. He wrote what he knew, he says, and stopped where he stopped. I have added two centuries of other masters’ knowing to his. I stop here too, at the pepper, and leave the rest to the eastern stack, which grows.

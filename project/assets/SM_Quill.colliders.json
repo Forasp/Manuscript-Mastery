@@ -1,0 +1,29 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_Quill",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.016,
+        0.005,
+        0.15
+      ],
+      "pos": [
+        -0.006,
+        0.003,
+        0.15
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

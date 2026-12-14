@@ -1,0 +1,75 @@
+schema: 2
+id: lens-and-salt
+kind: book
+status: draft
+title: "Lens and Salt"
+title_original: "Lens en zout"
+spine: "LENS EN ZOUT · QUI"
+author: "Hannelore Quist, the Ninth Keeper"
+date: { year: null, display: "printed in the Margin, in the Ninth Keeping" }
+
+stratum: 0
+class: 6
+division: 50
+mark: QUI
+form: ""
+
+language: dutch
+physical:
+  dimensions_cm: [22, 16, 2.4]
+  mass_kg: 1.5
+  binding: "twelve leaves of thin smoke-grey glass, hinged at the spine with woven pewter-coloured tape between two thicker plates, the title printed on the front plate; printed one paragraph to a leaf in small upright characters that hold a faint cool light; the house’s open hand etched small in the lower margin of every leaf"
+  cover: "A slab of smoke-grey glass in a dull pewter frame. Ground into the middle of the front plate is a shallow round hollow the size of a coin, like a tiny dish, with a few grains of white salt fused into its floor. Above it the printed title glows a faint, cool blue through the glass: LENS EN ZOUT — H.Q. A small frosted open hand in the lower corner. The pewter at the spine is rubbed bright where a ring of keys has knocked against it."
+  condition: sound
+  colour: "smoke grey"
+
+length: excerpt
+effects:
+  - kind: boon
+    id: grants
+    trigger: read_complete
+    params: { parts: [guard] }
+    note: "Quist’s verb: guard. Stand between a book and its own restlessness, and hold."
+yield: { read: 3, shelve: 1 }
+teaches: [spell:ward]
+teaches_at: { "spell:ward": 9 }
+room: lens-room
+tells: [imprint-checks, anachronistic-material]
+
+text: |
+  **LENS AND SALT.** H. Quist. On holding a restless book quiet long enough to carry it home. Printed one paragraph to a leaf, so that the leaves can lie loose on the bench and still be read in order.
+
+  **1. The problem.** A book out of its place is restless. It slides off the hand, goes heavy, mutters over its neighbours’ pages, puts the lamps down. The cure is its shelf, and nothing else cures it. But the shelf may be three rooms away, and the book may not care to be carried there. This is a method for the distance between.
+
+  **2. Observation.** Day 4 of my keeping: a reading glass, a dish of kitchen salt, a book in the Vestibule that would not stop muttering. I looked at the salt through the glass, for no better reason than that both were on the table. The book went quiet. Recorded. Not understood.
+
+  **3. Where the restlessness is.** Not in the text. I have read a muttering book through and found nothing in its words to mutter with. Not in the boards. It is in the sewing: the thread that holds the leaves to one another and to the spine. A curse holds on to a book the way the book holds together, by its thread. Cut the sewing and the book falls quiet, and falls apart. Unacceptable.
+
+  **4. What the lens does.** The house’s light is not optical. It comes off a thing understood. But a keeper’s attention is a kind of light here, and it bends like any other: a lens gathers the looking and sets it down in one small place. I have measured this as well as anyone could. Badly. It holds.
+
+  **5. What the salt does.** Nothing, by itself. Salt is honest. It is the same all the way through and has nothing to hide, so it gives the gathered looking something plain to rest on. Sugar does not work. Sand works poorly. Both tested, so that you need not.
+
+  **6. Method.** A pinch of salt along the spine, over the sewing. A ground lens between your eye and the salt, close, until each grain stands up sharp. Look until you are looking at nothing else. The book stops.
+
+  ---
+
+  **7. Naming it.** The house’s workings are a verb set against a matter: *light* against *flame*, *join* against *thread*. I have found a verb. It is not *still*: a stilled book has only gone to sleep, and wakes cross. It is not *mend*: nothing is broken. It is *guard*. You stand between the book and its own restlessness, and you hold.
+
+  **8. Against what.** Against the thread, which is where the curse holds on. *Guard*, set against *thread*. Write it down that way and the house will know what you mean. It knew what I meant before I did.
+
+  **9. Duration.** A ward holds as long as it takes to walk a book to its shelf, and a little longer if you dawdle. It is not a cure. The shelf is the cure. A ward is a hand on the book’s shoulder on the way there.
+
+  ---
+
+  **10. Cost.** One pinch of salt per book, and the looking, which tires. A keeper who wards all day sees salt with the eyes shut.
+
+  **11. Not yet done.** A whole shelf at once. It ought to be possible: a shelf is only a long book with more thread in it. I have not managed it. Whoever does, print it.
+
+  **12. The lens.** Any lens will do, a little. A lens ground true at this bench and cleaned with spirit does a great deal. Grind your own. The bench is there for it.
+marginalia:
+  - hand: green
+    after_paragraph: 10
+    text: "Kitchen salt is fine. Keep a twist of it in your pocket, in a paper. The book always starts up when you’re furthest from the kitchen."
+  - hand: flett
+    after_paragraph: 10
+    text: "House-year 33. A twist of salt in my coat ever since, on your say-so. I carry it for the books, and because you said to, and the second reason has lasted better than the first."

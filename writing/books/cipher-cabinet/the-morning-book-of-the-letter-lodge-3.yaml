@@ -1,0 +1,80 @@
+schema: 2
+id: the-morning-book-of-the-letter-lodge-3
+kind: book
+status: draft
+title: "The Morning-Book of the Letter-Lodge at Vienna, Kept by Its Under-Clerk, Part III"
+title_original: "Morgenbuch der Briefloge zu Wien"
+spine: "MORGENBUCH"
+author: "Ignaz Wöllersdorfer, under-clerk of the Lodge"
+date: { year: 1769, display: "Vienna, 1769" }
+
+stratum: 0
+class: 4
+division: 50
+mark: WOL
+form: q
+
+language: german
+physical:
+  dimensions_cm: [31, 20, 2.4]
+  mass_kg: 0.9
+  binding: "a tall quarto in plain grey-brown pasteboard with a calf spine, the corners worn through to the board, tied shut with a faded black tape; MORGENBUCH in ink on a paper label, and the volume numeral (III.1 to III.19) in roman on a small plate at the head of the spine"
+  cover: "A tall, plain quarto in grey-brown pasteboard, rubbed pale where a forearm has rested on it, with a faint brown ring near one corner where a cup of morning coffee was once set down and quickly lifted. The corners are worn through to the board. A calf spine, dry and cracked along the joints. A faded black tape crosses the fore-edge to hold it shut. A paper label on the spine, inked: MORGENBUCH."
+  condition: worn
+  colour: "grey-brown"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-morning-book-of-the-letter-lodge, index: 3, of: 4 }
+room: cipher-cabinet
+tells: [imprint-checks]
+
+text: |
+  *The morning-book of the Lodge, the third book, 1769, kept by Ignaz Wöllersdorfer, under-clerk, which is to say the man who answers for the morning when Herr Direktor is upstairs. Of the ambassadors’ bags, and of the ambassadors.*
+
+  Monday. The envoy of a northern court has complained to the Chancellery that his letters reach home a day late and smell of the stove. They are not a day late. The stove I grant him. Herr Direktor has had the brick for the blade moved to the far wall, and asks that nobody eat sausage at the table before half past nine.
+
+  Wednesday. The Venetian has begun to lay a hair under his seal, a long dark one, across the fold. We lift it with the seal and lay it back, the same hair the same way, before the wax goes down. It is the finest work in the room, and the young clerks quarrel over who shall do it. I do not know whose hair it is. I hope he has plenty.
+
+  Friday. A Prussian letter in which a legation secretary tells his mother in Stettin that the Austrian post is the slowest in Europe and he cannot think why. We copied it, and it went upstairs with the rest, and it went out at twenty past nine, a little faster than usual, from a feeling in the room I will not call malice.
+
+  ---
+
+  Tuesday. The Spaniard keeps a tally. With every bag he sends his secretary at home a note: so many letters, so many seals, the colour of each. We have never yet given him cause to correct it. His secretary, whose letters we also copy, writes to a friend in Madrid that the tally is a great deal of trouble and that the friend is not to mention it.
+
+  Monday, in August. The Emperor has gone into Silesia to dine with the King of Prussia, and every court in Europe wants to know what was said over the soup. The bags are twice their size. We worked from seven without looking up, and the man in the brown coat had to sit down on the stair to buckle the case.
+
+  Thursday. The Dutch envoy came to the post office in person this morning to see his bag handed in, and stood at the counter until a quarter past seven, and then went home to his breakfast. The bag came through to us at twenty past. Herr Direktor says that an ambassador who watches the door has never yet thought to watch the clock.
+
+  Saturday. Theres asked me why I have never once been late home in nine years, when her brother at the post is late every Saturday. I said the foreign letters are fewer on Saturdays. She said that was not an answer. It was not. I told her I copy things. She asked what. I said: everything, and nothing I may keep.
+
+  ---
+
+  Wednesday. A letter from Paris in which a lady tells her sister that her husband reads her letters before they are sent, and that she minds it more than she can say. We copied it. Herr Kofler stopped reading halfway through, and looked at the window, and then went on. Nobody at the table said a word until the next letter, which was about cheese.
+
+  Monday. The Spaniard’s secretary writes home that the Spaniard now tallies the hairs on his own head as well as the seals on his bags, and that both are going down. Herr Direktor laughed aloud, which none of us had heard him do, and had the letter copied a second time, fair, for himself. It is the only letter I have known him keep.
+
+  Tuesday, in September. The Neapolitan envoy has changed his courier, and the new one carries the bag in a leather case that buckles on the wrong side, so that the brown-coated man spent a quarter of an hour at the table this morning learning to open it backwards. Herr Direktor says that a clumsy courier is the best friend this house has. He did not say why, and nobody asked him.
+
+  Thursday. A letter from a Danish gentleman to his sister at Altona, in which he describes the Prater at length, with its chestnuts, its fiddlers and a bear. He ends by asking her to send him a pair of woollen stockings, of the sort that she knits, and not of the sort that she buys. It was copied with care and went upstairs at once. Herr Lindner, who sits next to me, said that the stockings were the only secret in it.
+
+  Saturday. The Russian legation sends its bag on Saturdays, so that the Lodge works until noon whether it will or not. Today the envoy’s wife had added a packet of her own, tied with a ribbon, which the young clerks undid and tied again, and which proved to be a pattern for a collar, drawn on a sheet of the Lodge’s own paper. It went out as it came. Herr Direktor said that the Empress’s court would have to manage on lace.
+
+  ---
+
+  Monday, in October. A letter from a Bavarian count to a lady in Munich, on four sheets, all about his horse. The horse has a cough. I copied the first page, which was on the cough, and Herr Kofler the second, which was on the remedy, and we agreed, on exchanging, that we had both enjoyed it. It is a great pleasure to read a man who writes only what he means. There is no other kind of letter that I would rather copy at half past seven.
+
+  Wednesday. Theres has been to St Stephen’s and asked, at the door, for the loan of a candle-end for the cellar, and was told by the sacristan that candle-ends were for the poor, and that a clerk’s wife might buy her own. I have told her that I am a clerk at the post, and so I am. She says that a sacristan sees more of a parish than a clerk of the post would believe, and that he was looking at my coat.
+
+  Friday. The young clerk Weyringer, who joined at Easter, has been moved from the French bags to the Venetian, as a reward, and now sits nearest the stove. He has asked me whether it is true that the Venetian lays a hair under his seal. I said that it was. He asked whether he might be the one to put it back. I said that he might, if he washed his hands first, and that it was a thing that none of us had ever done in company before.
+
+  ---
+
+  Thursday, the second of November, All Souls. The bags were light, the city being at the cemeteries, and Herr Direktor had us out by nine, which he did not remark on and nobody mentioned. In the afternoon I walked out to the St Marx road with Theres, and we stood by her mother’s grave, and she asked me what the Venetian’s hair would do on a feast day. I said that it would lie where it was.
+
+  Tuesday, in November. The Spaniard’s tally is down, for the first time in my knowledge: eleven letters in the bag, and not fourteen, and one of the seals a different shade. Herr Direktor has had it copied and weighed. He says a man who sends three letters fewer has either grown more careful or got a new friend, and that the one is a good deal cheaper than the other. He has given the note upstairs, and we are not told what was done.
+
+  Friday, in December. Herr Kofler’s eyes have gone. He reads now from the shape of a word, and guesses, and is mostly right, and Herr Direktor has asked the treasury for a pension for him and been granted half. He comes in every morning even so, and stands at the window, and tells us which bag will be late before the cart is in the yard.
+
+  The end of the year. I have opened, at a guess, more letters than any man in Vienna has written, and I do not know one thing of consequence. I know the Venetian’s hair is going grey. I know the Leipzig wool is dear. Upstairs they know the rest. I have handed it to their door for seventeen years, and I would not change places.

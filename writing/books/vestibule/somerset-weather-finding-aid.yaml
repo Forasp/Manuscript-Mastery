@@ -1,0 +1,115 @@
+schema: 2
+id: somerset-weather-finding-aid
+kind: book
+status: draft
+title: "A Finding Aid to the Records of the Somerset Weather Licensing Board"
+spine: "WEATHER LICENSING BOARD · FINDING AID"
+author: "the County Record Office, Taunton"
+date: { year: 2141, display: "Taunton, 2141" }
+
+stratum: 3
+divergence: { year: 2058, point: "Weather becomes something that can be ordered, and so something that can be bought and licensed." }
+class: 0
+division: 10
+mark: WEA
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [24, 16, 1.6]
+  mass_kg: 0.3
+  binding: "slim grey books in a grown, faintly warm cloth that dimples under the thumb and slowly smooths again; the series numeral glowing a soft cobalt on each spine; the printed titles never quite where they were"
+  cover: "A slim book in soft grey cloth with no weave to it, more like the skin of a mushroom, faintly warm in the hand; a thumb leaves a dimple that smooths itself out over a minute or two. The title is printed small in dark grey, and seems to sit a little higher or lower on the board each time it is picked up. On the spine, the series numeral glows a soft cobalt, like a window lit a long way off in rain."
+  condition: pristine
+  colour: "rain grey"
+
+length: excerpt
+yield: { read: 4, shelve: 1 }
+room: vestibule
+arrives_when: "flag:drop-awake"
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  # A Finding Aid to the Records of the Somerset Weather Licensing Board
+  ## Series I: Licences Granted
+  *SWLB/1 · 2059–2139 · 212 boxes*
+  Arranged by parish, then by date. Open to readers; boxes before 2070 are fragile and are fetched by staff.
+
+  The licences themselves, one to a weather, filed by parish and then by date. A licence states what was ordered, where, for how long, and how hard, on the Board’s scale of one to nine. Most are for rain at three or four, on farmland, at night. The Board liked those best, and charged least for them.
+
+  Of note: Box 44, the licence for the first snow ordered for a Christmas in Wells, 2071, with the photographs and the bill. Box 90, a licence for one cloud, small, to stand over a single garden in Frome for an afternoon, for shade. Granted. The applicant was ninety-one, and had asked very politely.
+
+  Box 61, a licence for a thin mist to lie in the combe at Cothelstone at dawn on a single morning in 2088, ordered by a photographer for the light. Granted at two on the scale, with a condition that the mist be gone by nine on account of the cows, who were not consulted and who do not appear to have minded. The photograph is in the box, and the mist is in the photograph.
+
+  Box 133, the standing licence of the Dunster Show for dry weather on the second Saturday of August, renewed each year from 2074 and exercised, by the Board’s own returns, on all but four occasions. On each of the four the Board paid the Show committee a sum in compensation, which the committee, in three cases, spent on a tent. The fourth payment is not accounted for. The Show’s minute-book says only that it was received with thanks.
+
+  ## Series II: Licences Refused
+  *SWLB/2 · 2059–2139 · 61 boxes*
+  Arranged by year of refusal, then by parish. Open to readers; the weather-wrights’ notes are filed with the applications.
+
+  Refusals, with the applications and the reasons. The common reasons: risk to neighbouring parishes; insufficient notice; the weather asked for does not exist. The Board’s weather-wrights considered each of these last with care before refusing it, and their notes are often longer than the application.
+
+  Of note: Box 12, an application from a school in Yeovil for snow on examination days, renewed every year for sixty years and refused every time. Box 30, an application for a fog in the shape of a particular person, refused on grounds of taste. Box 31, the same, renewed.
+
+  Box 22 holds an application from a farmer at Curry Rivel for a single night’s frost in April, to settle a quarrel over a boundary hedge with a neighbour whose early plums he considered presumptuous. Refused, on grounds of malice. The weather-wright noted that he had never before been asked to refuse a frost on account of a neighbour, and had to consult the Board’s own regulations to find the ground.
+
+  Box 47: four hundred and twelve households of Burnham-on-Sea applied in a single week of 2098 for a thunderstorm on the bank holiday, each assuming that the rest of the town would be applying for sun. Refused, all of them, in a single letter, which is filed in Box 47 and is the shortest document in the series. It reads: *The Board is obliged to you for the compliment.*
+
+  ## Series III: Complaints
+  *SWLB/3 · 2061–2139 · 40 boxes*
+  Arranged by the parish complained of, then by date. Open to readers; the hail in Box 17 on request.
+
+  Mostly concerning rain delivered to the wrong parish, or to the right parish on the wrong day. The Board answered every one. Its replies are filed with the complaints they answer, so that a reader can see both sides, and see that the Board was nearly always right, and very sorry.
+
+  Box 17 holds the Glastonbury complaint of 2093, which runs to nine hundred pages and a jar of hail. Box 18 is empty. Box 18 holds the reply.
+
+  Box 3 holds a complaint from Minehead of 2064, to the effect that the rain had arrived on the correct day, at the correct hour, but from the wrong direction. The Board’s reply agrees. It explains that direction had not been covered by the licence, and that the Board accepts the omission as its own. A new form followed that year, with a box for the quarter.
+
+  Box 24 is a letter from a beekeeper at Cheddar, 2077, who had paid for a light breeze at two on the scale and received a gale at five, and whose hives were now in the next parish. The Board’s reply is eleven pages long. On the last it offers him the hives, found in a field, and he is asked to collect them. They were collected, and the bees, it appears, were undisturbed.
+
+  Box 29: a letter from a child in Langport, in crayon, asking whether the Board could do the weather for her birthday. The reply is in a clerk’s own hand, and says that the Board does not do birthdays, but that he has done what he could, which was a light drizzle at two, very mild, and that he hopes she was not too disappointed. The reply is dated the day before her birthday, and he was right about the drizzle.
+
+  ## Series IV: Rain for Weddings
+  *SWLB/4 · 2066–2139 · 18 boxes*
+  Arranged by parish and date of the wedding. Open to readers; a licence out on anniversary loan is marked by a card.
+
+  Rain on a wedding is lucky in Somerset, and once rain could be ordered, couples ordered it: a light shower, three on the scale, timed for the moment the doors opened. These licences were kept apart from the rest at the couples’ request. Many were borrowed back on anniversaries, to be looked at, and returned.
+
+  Of note: Box 9, the licence for a wedding at Dunster, 2104, and the rain that came forty minutes late, while the two of them stood alone in the churchyard waiting for it. They did not complain. Their letter is filed here, and not in Series III, at their asking.
+
+  Box 14 holds the licence for a wedding at Porlock in 2112, where rain was ordered at three on the scale and arrived at three on the scale and stopped, as the licence provided, when the couple came out of the church. The Board’s return says: *Delivered as ordered.* The couple’s card says: *Thank you.* It is the only licence in the series that bears a card from the couple, and the card is filed with it, not in Series III, since they had no complaint.
+
+  Box 16 holds the anniversary loans. A note in the box records that the licence for a wedding at Wedmore, 2091, was borrowed back on forty-one successive anniversaries by the same couple. The last card is in a different hand, and says only: *Returned.* There is a date. The Record Office did not enquire, and has not enquired since.
+
+  ## Series V: Fogs
+  *SWLB/5 · 2059–2131 · 7 boxes*
+  Arranged by date. Open to readers; the fog-watchers’ logbooks are read in the searchroom only, by daylight.
+
+  Fogs on the Levels were licensed separately, since the Levels make their own and resent help. The Board granted few. Licensed fogs are white. Natural fogs are filed here too, by date, with notes on their colour, which is never quite white, and on what could be seen above them.
+
+  Of note: Box 5, the logbook of a fog-watcher on the Tor, 2112, who stood above a fog for nine days and wrote down only what showed through it: church towers, mostly, and the tops of poplars, and once, on the sixth day, a heron, standing on nothing.
+
+  Box 2 holds the logbook of the fog of November 2083, which lay on the Levels for nine days and was not white at any hour of it, but the colour of the inside of a shell. The watcher recorded the tops of three willows, a pylon, and a sound that he did not know how to describe. He asked to have it entered as a sound, not as a noise. The Board’s clerk entered it as he asked.
+
+  Box 6: a fog licensed to the Board’s own offices in 2091, over a dispute about the car park. The fog was white, as licensed, and lasted three hours. The clerk who recorded it adds, in the margin, that she could see no cars from the window and was very glad, and that the dispute was not resumed.
+
+  Box 7 holds a logbook kept on the Tor in 2127 by a girl of nine, who had been taken up by her grandmother and left to watch. She writes in a round hand, in violet ink, and records what showed above the fog: the tower, the poplar-tops, a kite, and on the third morning a man in a red coat, walking along the top of the cloud as though it were a lane. She asked the Board whether he was licensed. The Board’s reply is not filed.
+
+  ## Series VI: Unlicensed Weather
+  *SWLB/6 · 2060–2139 · 3 boxes, and growing*
+  Arranged by date of report. Open to readers; new reports are added at the end and numbered as they come.
+
+  Weather that came without a licence and could not be traced to anyone: a rainbow over Bridgwater at night, 2117; three days of warm wind from nowhere, smelling of oranges, 2122; a small hailstorm inside the Board’s own meeting room, 2130, during the budget. The Board investigated each with patience, and closed none.
+
+  Among the reports in the first box: a smell of new bread over Shepton Mallet, 2125, on a Tuesday, reaching every house and no bakery; the Board established that nobody in the town had baked and that nobody in the county had been licensed to. The smell lasted nine hours. The reporting officer attaches a note that she is hungry and would like it recorded.
+
+  A snowfall of exactly one flake to each house in Wiveliscombe, 2128, collected by the householders in saucers and brought to the Board’s office in a procession. None melted. The Board examined them under a lens, found them ordinary, and returned them, on the householders’ request, to their saucers. They are said to be kept on mantelpieces still.
+
+  In the Levels flood of 2134, a ring of dry ground, forty feet across, in the middle of the water, with a table in it laid for two. The report was made by a boatman who rowed to it and did not land. The Board sent a clerk, who landed. He reports that the table was set with the Board’s own crockery, and was dry, and was not occupied.
+
+  The Board was wound up in 2139, when the weather stopped taking orders. The series is still open. Weather that nobody ordered is received at the Record Office, Taunton, and filed. The archivist asks that it be reported by date and parish, as before, and not argued with.
+variants:
+  - paragraph: 13
+    text: "Box 17 holds the Glastonbury complaint of 2093, which runs to nine hundred pages and a jar of hail. Box 18 holds the reply. Box 18 is empty."
+  - paragraph: 33
+    text: "The Board was wound up in 2139, when the weather stopped taking orders. The series is closed. Weather that nobody ordered is still received at the Record Office, Taunton, and filed. The archivist asks that it be reported by date and parish, as before, and not argued with."

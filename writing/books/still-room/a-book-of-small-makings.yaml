@@ -1,0 +1,57 @@
+schema: 2
+id: a-book-of-small-makings
+kind: book
+status: draft
+title: "A Book of Small Makings"
+spine: "SMALL MAKINGS · TAPP"
+author: "Elinor Tapp"
+date: { year: 1870, display: "Shrewsbury, 1870" }
+
+stratum: 0
+class: 6
+division: 0
+mark: TAP
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [15, 10, 0.8]
+  mass_kg: 0.08
+  binding: "pale lilac cloth over thin card, the title blocked in silver; thin, almost translucent paper, with small engravings of each making; printed for the author in Shrewsbury"
+  cover: "A small, very light book in pale lilac cloth, the silver title gone soft and grey. Blocked in silver below the title, a little kite of four panels with a tail of paper bows. Pressed under the front board so that it shows at the edge, a single paper spill, rolled tight from a page of copperplate handwriting."
+  condition: sound
+  colour: "pale lilac"
+
+length: excerpt
+yield: { read: 1, shelve: 1 }
+room: still-room
+tells: [imprint-checks]
+
+text: |
+  These are small things to make on a wet afternoon, from what any house has in a drawer: paper, thread, a cork, the end of a candle. None of them is useful enough to be a chore.
+
+  A jar of paper spills, rolled from old letters you have finished with. Not before.
+
+  A candle-end is never finished with, though the candle is. Keep every stub in a saucer on the dresser, and rub one along the runners of any drawer that sticks, when the damp has swollen the wood and the whole house is pulling at it. The drawer will run as if it had been newly planed. It is the one making here that comes near to being useful, and I put it in against the day somebody objects.
+
+  A pen-wiper of three felt leaves, cut like a primrose.
+
+  A needle-case of two flannel leaves, pinked at the edges with the scissors you keep for paper and stitched together down the fold with a single strand of silk. The needles go in between the leaves and are held there by the flannel, which is a better arrangement than most households manage with their own members. Rub them through it from time to time and they will keep their points. It weighs no more than a sparrow’s feather, and lasts as long as the flannel.
+
+  A lavender bag for the linen press, sewn with the stitches showing, so it is plain somebody made it.
+
+  A pincushion in an acorn cup. Stuff it with wool from the hedge, or the flock out of a worn quilt, gather a circle of green cloth over it with a running thread, and press the whole into the cup of a large acorn, which you will find under any oak in October. Fix it with a dab of flour paste. It stands on the sill like a small hat for a mouse, and holds eight pins and no more.
+
+  A kite of tissue and split cane, which will fly in a breeze too small to notice.
+
+  A bookmark of plaited ribbon, made from three odd ends out of the work-basket, in colours that nobody in their senses would have chosen together. Plait it tight, knot each end, and fray the knots a little with a pin. It is greatly improved by use. After a year in a book it has taken the shape of the place it keeps, and you will find your page without looking.
+
+  A cork boat with a paper sail, for a child who is too old for it and wants one anyway.
+
+  A thread-winder, cut from a scrap of card in the shape of a bone, with a notch at each end. Wind the thread round the waist, tuck its end into a notch, and the reel will lie in a pocket without once tangling with the thimble. A child can cut one in a quarter of an hour. Make a dozen in different colours, and you will find them in every corner of the house by Christmas.
+
+  A chain of paper dolls, cut from a long strip folded like a concertina. Draw one small figure on the top fold, cut round it without severing the hands, and open it out. They stand all down the strip holding hands, and if you cut a little carelessly at the wrist you will have a chain that is no longer a chain but a conversation. Pin it across a window on a dull afternoon.
+
+  A button-string for a wet day. Every odd button in the house, threaded on a long cord, the largest at the bottom and the smallest at the top, so that it hangs in the shape of a pear. Children will count it, and sort it, and be quiet for the better part of an hour. Some will want to know where each button came from; tell them. It is the cheapest history lesson in the house, and the buttons do not mind.
+
+  Everything in this book weighs less than the book. I have weighed them.

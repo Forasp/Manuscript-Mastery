@@ -1,0 +1,66 @@
+schema: 2
+id: the-tree-of-philosophy
+kind: book
+status: draft
+title: "The Tree of Philosophy, with All Its Branches"
+title_original: "Arbor philosophiae cum omnibus ramis suis"
+spine: "ARBOR PHILOSOPHIAE"
+author: "Master Gil of Palencia"
+date: { year: 1215, display: "Palencia, c. 1215", approx: true }
+
+stratum: 0
+class: 1
+division: 0
+mark: GIL
+form: f
+
+language: latin
+physical:
+  dimensions_cm: [42, 29, 3]
+  mass_kg: 2.6
+  binding: "three tall folios in white tawed skin over oak boards, sewn on four double thongs, with a single brass clasp; each part opens on a full-page tree drawn in red and brown inks; the part numeral in red roman on a parchment plate at the head of the spine"
+  cover: "Tall pale boards covered in white tawed skin, gone the colour of old cream and rubbed grey along the edges where they were carried. The front is plain except for a small tree scratched into the skin with a stylus, roots and branches the same size, and a dark oily patch where a hand always held it. A worn brass clasp; a parchment plate at the head of the spine with the part numeral in red."
+  condition: worn
+  colour: "cream"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: long-stair
+tells: [imprint-checks]
+
+text: |
+  The root is wonder, which every child has and most men lose by thirty. From it rises the trunk, which is reasoning, and the trunk divides: to the right, what is; to the left, what ought to be done. A student who climbs one side only falls off.
+
+  Wonder is not ignorance. The ignorant man does not know and is content. The wondering man does not know and cannot sleep. If a student comes to me already certain, his root has rotted, and I send him down to the Carrión to watch the water go under the bridge for a week. Most come back improved. One stayed, and became a miller.
+
+  Round the whole trunk I have drawn the bark, which is the art of words: grammar, which makes speech correct; rhetoric, which makes it persuade; and dialectic, which makes it true or shows it false. Bark does not feed a tree. But strip it, and the tree is dead in a summer.
+
+  Below the root I have drawn a single line, and a scribe asked me what lies under it. Nothing, I told him. A tree has no need to know what it stands on, only that it does. The Greeks and the Arabs, whose books we copy, each stood on something and were each certain it was different, and the trees they drew look very like mine.
+
+  The trunk is the hardest part to draw, since it is the part that does not change. Every student wants to be on a branch by Easter. I tell him the trunk is a year, at the least, and he looks at me as at a landlord. A crown too heavy for its trunk stands for one wind, and the wind in Palencia is a good deal more regular than the fees.
+
+  ---
+
+  On the right hand the first branch is natural philosophy, which considers things that move and change: the stars in their courses, the growing of barley, the falling of a stone. Above it grows mathematics, in four twigs, of number, measure, music and the heavens. Highest is the branch that considers being itself. I have drawn it thin, because few climb so far, and the wind is strong there.
+
+  Of the four twigs of mathematics, number is the lowest and the thickest, since the first thing a child learns is his fingers and the last that there are no more of them. Measure comes next, which is how the mason lays his stone. Music is the twig that sings in a wind. The heavens are the highest and the thinnest, and a man who looks up at them too long falls over his own feet, which is also a lesson in measure.
+
+  On the left hand are the three branches of what ought to be done. Lowest is the rule of oneself, which is ethics. Above it is the rule of a household, which I have drawn with a crook in it, as every household has. Highest is the rule of a city, which is politics. It is the heaviest branch, and it bends the whole tree.
+
+  I have drawn the branch of the household with a crook, and with a small door in it for the servant to leave by, which the studium thought improper, and which I have kept. A house holds a husband, a wife, children, servants and a debt, and no rule yet found suits all five. The best rule I know is that the debt should be paid on the day it falls due, and that the servant should be asked her opinion on the day the debt is paid.
+
+  The scribe asks why the two sides never touch. They do, in the crown, where it is too high to draw well. A judge who knows what a thing is and what ought to be done with it stands in both at once. I have met two. Neither had read this book, but both had climbed.
+
+  I have been asked whether I have climbed the thin branch. I have been on it twice: once as a young man, in a fever, and once in the second year of my chair, when I read a page of the Arabs in a bad Latin by a worse lamp. Each time I came down with a headache and a question. I have found the headache the more reliable of the two.
+
+  ---
+
+  The leaves are the arts that a man does with his hands: weaving, smithing, sailing, tilling, hunting, healing, and the making of plays. Masters who have never eaten call them low. I have drawn them small, and many, because a tree is known by its leaves before anyone looks at the trunk.
+
+  Each leaf is particular. This poultice, for this swelling, on this boy’s knee. A student who has learned to set one bone has learned at once something of what is and something of what ought to be done, and has done more good than a whole term of disputation. Do not despise the leaves because they are small.
+
+  Take the leaf of tilling. A farmer in Villamuriel who sows beans in the field where the wheat stood, and wheat where the beans were, has learned that things have natures, and that the nature of the soil is to be tired. He has a physics, though he cannot spell it. His barley has never been in a disputation, and has never been refuted.
+
+  Take the leaf of healing. The bone-setter in the Calle Mayor has not read a line of the masters, and he knows more of the knee than any of them. When I asked him how he knew where the break lay, he said that the leg tells you, if you are quiet, and that most doctors are not quiet. I have drawn him at the lowest part of the leaf, where the stem is, because the tree is held by it.
+
+  You will see that there is no fruit on this tree. Students ask me where it is. It is in the student, I tell them, and none of you is ripe. Copy the tree, all of it. The leaves take longest. Leave room at the top.

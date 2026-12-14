@@ -1,0 +1,25 @@
+build/
+# The repo-root scratch dir the scene pipeline writes to.
+/scenes/
+*.o
+# Source drops — the tree they contain is checked in, the archives are not.
+*.zip
+# Projects are a user's workspace. The engine ships no game.
+projects/*
+# Script components a user drops in through the editor (CMakeLists.txt ▸ BLISS_SCRIPT_SOURCES).
+/game/scripts/
+server/__pycache__/
+node_modules/
+dist/
+GIT_HISTORY.txt
+# ---- credentials: never, under any circumstances -----------------------------
+# The user store holds usernames, roles, scrypt password hashes and API token
+# hashes. A hash is not a password, but it is offline-attackable material and it
+# is the one file in this repo whose accidental commit cannot be undone by a
+# later commit — it can only be undone by rewriting history, which this repo has
+# already had to do once. Ignored here AND refused by .githooks/pre-commit,
+# because .gitignore does nothing for a file somebody adds with `git add -f`.
+/server/users.json
+/server/users.json.tmp
+/server/users.json.bak
+__pycache__/

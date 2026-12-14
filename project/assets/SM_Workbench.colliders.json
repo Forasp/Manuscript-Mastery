@@ -1,0 +1,71 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_Workbench_Top",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        1.2,
+        0.035,
+        0.4
+      ],
+      "pos": [
+        0.0,
+        0.865,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Workbench_TrestleL",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.05,
+        0.415,
+        0.37
+      ],
+      "pos": [
+        1.0,
+        0.415,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Workbench_TrestleR",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.05,
+        0.415,
+        0.37
+      ],
+      "pos": [
+        -1.0,
+        0.415,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

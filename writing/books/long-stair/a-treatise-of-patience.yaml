@@ -1,0 +1,65 @@
+schema: 2
+id: a-treatise-of-patience
+kind: book
+status: draft
+title: "A Treatise of Patience, Written in Ludgate"
+spine: "A TREATISE OF PATIENCE · ASKE"
+author: "Thomas Aske, citizen and stationer"
+date: { year: 1624, display: "London, 1624" }
+
+stratum: 0
+class: 1
+division: 20
+mark: ASK
+form: q
+
+language: english
+physical:
+  dimensions_cm: [19, 14.5, 1.2]
+  mass_kg: 0.3
+  binding: "three small quartos in plain sheep gone dark with handling, sewn on thongs, the leaves ruled by hand in faded red; the book numeral in roman on a paper plate at the head of the spine"
+  cover: "Thin, soft quartos in sheepskin darkened almost to the colour of strong tea, greasy and smooth where many hands have held them, with the raised thongs showing through the spine like knuckles. No tooling at all. Inside the front board of each, the red ruling of the first leaf shows faintly through. A small paper plate at the head of the spine with the book numeral in brown ink."
+  condition: worn
+  colour: "dark tan"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: long-stair
+tells: [imprint-checks]
+
+text: |
+  *The First Book: of Patience with the Creditor.* The first patience is with the man who put you here. He is not thinking of you. He is at his dinner. To hate him is to send him a letter every hour that he never reads, and to pay the carriage yourself.
+
+  I was put into Ludgate in the Lent of 1622 for the debt of one Humphrey Gosse, for whom I stood surety in the matter of eleven reams of Normandy paper. Gosse is in Antwerp. I am in Ludgate. The paper, I am told, was very good, and is now a sermon.
+
+  Consider the creditor’s side, which costs nothing. He has lent, and has not been paid, and has a stationer in prison instead, who is of no use to him whatsoever. He is the more foolish of us two, and the poorer. Pity him a little. It passes an afternoon, and it is the only revenge that does not end at Tyburn.
+
+  The creditor’s attorney comes on the first Monday of each quarter and stands at the grate with a paper. I have learned to ask after his health before he can begin. A man who has been asked after his health by his prisoner reads out the paper with less relish, and twice he has gone away without reading it at all. I count these my two best bargains in Ludgate, and neither cost more than a civil word.
+
+  I tried hatred for the first month, on the advice of a chandler who was in for a smaller debt. It is very warming, and very dear. It cost me my appetite, two nights’ sleep in the week, and the use of my right hand, which I clenched so long on the bars that a bone-setter had to be sent for. I put it off at Whitsun, as one puts off a winter coat, and I have not missed it.
+
+  ---
+
+  *The Second Book: of Patience with the Man in the Next Bed.* The second patience is with the man in the next bed, who snores. Learn his name. It is cheaper than hating him. His is Lancelot Fenn, a vintner. He snores in the key of Bow bell, and he has taught me to play at tables, at which I now owe him fourpence.
+
+  We take our turns at the grate, where the prisoners call down to the street for bread and meat. It is a schooling in patience past any I had at Paul’s. A man may call for an hour into Ludgate Hill and receive a crust, a turnip and an opinion. I have had some very good opinions. I keep them for the winter.
+
+  Ludgate has its sides, as a ship has its decks. Freemen who can pay lie on the Masters’ side, in beds, and those who cannot lie on the Common side, on straw, and are fed by what the grate brings. I am on the Masters’ side by the shillings my brother sends, and I feel it every time I pass the other. I have taken to leaving half my crust on the stair at night. I have not yet found out who eats it, and I find I do not ask.
+
+  A cooper from Wales lies at the foot of the stair and whistles a single tune from daybreak to dinner. It has eleven notes and a hole where the twelfth should be. For a month I waited for the twelfth. Fenn says there never was one, and the cooper says there was, and that he lent it to a friend in Cardiff who has not returned it. I begin to think a prison is a place where men are kept with the songs they have left.
+
+  Fenn says patience is only a word for having nowhere to go. I said that is true of a book on a stall, and the book is patient all the same, and is read in the end, or wraps a fish. He said that was the gloomiest thing he had heard in Ludgate. We are friends now. It was cheaper.
+
+  I keep the days on the plaster by my bed with a nail, in sevens, with a stroke through the seventh. There are seven hundred and some, which is more than I like and fewer than Fenn’s, and his are straighter. When the wall is full I shall begin on the ceiling. Fenn says that is the first sensible thing a stationer has said to him, since a stationer ought to know when a sheet is done and when to turn it over.
+
+  ---
+
+  *The Third Book: of Patience with Oneself.* This is the hardest, and I come to it last, as a man comes last to his own shop when he is out walking. I have been impatient with Thomas Aske these two years: for standing surety, for trusting Gosse, and for liking the paper.
+
+  But a man is a long book, and nobody reads him all at once, least of all himself. I have resolved to treat Aske as I treat a slow customer: civilly, at his own pace, without sighing, and in the expectation that he will buy something in the end.
+
+  The faults of Thomas Aske, in the order of their appearing: he is slow to rise, quick to promise, and fond of a fair copy. He mends a quarrel by writing it out again in a better hand, which is no mending. I have set these down in a column on the back of a bill, as a stationer should, and I find the column shorter than the one I kept against Gosse. This is humbling, and I do not like it, and I have put it in the book.
+
+  He is allowed one hour of impatience in the afternoon, between the bell of St Martin’s and the turnkey’s round. In that hour he may rage at Gosse, at the paper, at the creditor and at the weather, in any order he pleases. Outside it he may not. I find that the hour grows shorter with use, and that on Thursday I forgot it altogether, and sat in the window looking at a dog.
+
+  I am to be released at Michaelmas, my brother having compounded with the creditor at eleven shillings in the pound. Fenn stays. I have promised to print this and send him the first copy through the grate, which he says he will put to its proper use, and I am not to ask which.

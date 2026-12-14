@@ -1,0 +1,195 @@
+{
+ "bmat": 1,
+ "base_color": [
+  1,
+  1,
+  1
+ ],
+ "base_maps": [
+  "cover_inventory-of-a-drowned-warehouse.webp",
+  "cover_inventory-of-a-drowned-warehouse_unid.webp",
+  "cover_inventory-of-the-seed-vault.webp",
+  "cover_inventory-of-the-seed-vault_unid.webp",
+  "cover_manifest-of-the-margaret-of-leith.webp",
+  "cover_manifest-of-the-margaret-of-leith_unid.webp",
+  "cover_parish-book-of-saint-ebba-in-the-marsh.webp",
+  "cover_parish-book-of-saint-ebba-in-the-marsh_unid.webp",
+  "cover_register-of-the-lamplighters-guild.webp",
+  "cover_register-of-the-lamplighters-guild_unid.webp",
+  "cover_the-register-of-what-crossed.webp",
+  "cover_the-register-of-what-crossed_unid.webp",
+  "cover_the-ugarit-tablet-inventory.webp",
+  "cover_the-ugarit-tablet-inventory_unid.webp",
+  "cover_tulls-chest-inventory.webp",
+  "cover_tulls-chest-inventory_unid.webp"
+ ],
+ "normal_maps": [
+  "cover_inventory-of-a-drowned-warehouse_normal.avif",
+  "cover_inventory-of-a-drowned-warehouse_unid_normal.avif",
+  "cover_inventory-of-the-seed-vault_normal.avif",
+  "cover_inventory-of-the-seed-vault_unid_normal.avif",
+  "cover_manifest-of-the-margaret-of-leith_normal.avif",
+  "cover_manifest-of-the-margaret-of-leith_unid_normal.avif",
+  "cover_parish-book-of-saint-ebba-in-the-marsh_normal.avif",
+  "cover_parish-book-of-saint-ebba-in-the-marsh_unid_normal.avif",
+  "cover_register-of-the-lamplighters-guild_normal.avif",
+  "cover_register-of-the-lamplighters-guild_unid_normal.avif",
+  "cover_the-register-of-what-crossed_normal.avif",
+  "cover_the-register-of-what-crossed_unid_normal.avif",
+  "cover_the-ugarit-tablet-inventory_normal.avif",
+  "cover_the-ugarit-tablet-inventory_unid_normal.avif",
+  "cover_tulls-chest-inventory_normal.avif",
+  "cover_tulls-chest-inventory_unid_normal.avif"
+ ],
+ "normal_scale": 1.0,
+ "orm_maps": [
+  "cover_inventory-of-a-drowned-warehouse_orm.avif",
+  "cover_inventory-of-a-drowned-warehouse_unid_orm.avif",
+  "cover_inventory-of-the-seed-vault_orm.avif",
+  "cover_inventory-of-the-seed-vault_unid_orm.avif",
+  "cover_manifest-of-the-margaret-of-leith_orm.avif",
+  "cover_manifest-of-the-margaret-of-leith_unid_orm.avif",
+  "cover_parish-book-of-saint-ebba-in-the-marsh_orm.avif",
+  "cover_parish-book-of-saint-ebba-in-the-marsh_unid_orm.avif",
+  "cover_register-of-the-lamplighters-guild_orm.avif",
+  "cover_register-of-the-lamplighters-guild_unid_orm.avif",
+  "cover_the-register-of-what-crossed_orm.avif",
+  "cover_the-register-of-what-crossed_unid_orm.avif",
+  "cover_the-ugarit-tablet-inventory_orm.avif",
+  "cover_the-ugarit-tablet-inventory_unid_orm.avif",
+  "cover_tulls-chest-inventory_orm.avif",
+  "cover_tulls-chest-inventory_unid_orm.avif"
+ ],
+ "roughness": 1.0,
+ "metallic": 1.0,
+ "occlusion_strength": 1.0,
+ "emissive": [
+  0,
+  0,
+  0
+ ],
+ "emissive_strength": 1.0,
+ "uv_scale": [
+  1,
+  1
+ ],
+ "wrap": "clamp",
+ "source": "art/tools/cover_arrays.py",
+ "room": "cellar-archive",
+ "emissive_maps": [
+  "cover_noglow_emissive.webp",
+  "cover_noglow_emissive.webp",
+  "cover_inventory-of-the-seed-vault_emissive.webp",
+  "cover_noglow_emissive.webp",
+  "cover_noglow_emissive.webp",
+  "cover_noglow_emissive.webp",
+  "cover_noglow_emissive.webp",
+  "cover_noglow_emissive.webp",
+  "cover_noglow_emissive.webp",
+  "cover_noglow_emissive.webp",
+  "cover_noglow_emissive.webp",
+  "cover_noglow_emissive.webp",
+  "cover_noglow_emissive.webp",
+  "cover_noglow_emissive.webp",
+  "cover_noglow_emissive.webp",
+  "cover_noglow_emissive.webp"
+ ],
+ "emissive_variants": [
+  [
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   1,
+   1,
+   1,
+   3.0
+  ],
+  [
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   0
+  ]
+ ]
+}

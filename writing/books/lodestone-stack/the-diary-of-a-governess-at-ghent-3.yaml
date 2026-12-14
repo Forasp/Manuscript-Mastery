@@ -1,0 +1,82 @@
+schema: 2
+id: the-diary-of-a-governess-at-ghent-3
+kind: book
+status: draft
+title: "The Diary of a Governess at Ghent, Part III: 1810"
+title_original: "Journal d’une gouvernante à Gand"
+spine: "GAND"
+author: "Adélaïde Morillon"
+date: { year: 1810, display: "Ghent, 1810" }
+
+stratum: 4
+class: 9
+division: 45
+mark: MOR
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [16, 10, 1.3]
+  mass_kg: 0.15
+  binding: "the third of three small diaries, a year each, the most worn of them, in the regulation dark blue cloth over boards, a brass compass-rose let into the front board with its south-east-by-east point picked out; GAND in small gilt capitals on the spine; the spine faintly magnetic, so that iron filings cling along it in a fine fern; the volume number (3.1 to 3.16) in arabic on a small plate at the head of the spine"
+  cover: "A small diary in dark blue cloth worn soft and shiny at the corners, the spine cracked at the head from being opened flat every day. A brass compass-rose is let into the front board, its south-east-by-east point rubbed brighter than the rest. GAND on the spine, the gilt nearly gone. Grey filings lie along the spine in a feathery line."
+  condition: worn
+  colour: "dark blue"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: possesses
+    trigger: carry
+    ends: counter:quell
+    note: "It would like you to air the rooms, and then to set someone else their sums. Quelled, it is a governess’s diary."
+yield: { read: 2, shelve: 1 }
+set: { id: the-diary-of-a-governess-at-ghent, index: 3, of: 3 }
+room: lodestone-stack
+found_in: chronicle-stacks
+tells: [possesses]
+
+text: |
+  **1810.** *The sixth year by the Kouter.*
+
+  *Monday 1 October.* The sheet: rise at six; air the rooms. Done.
+
+  To the children, in my own hand: rise at six; the grey; sums at nine.
+
+  They did. Done.
+
+  *Wednesday.* Madame: the girl to copy fair the lines I set her. Done.
+
+  To the girl, in my hand: sit straight; write the line; write it again.
+
+  *Friday.* The sheet: walk at four; home by five. Done.
+
+  To the boy: walk at four with your sister; home by five. Leave the geese be.
+
+  *Monday 8 October.* The sheet: rise at six; turn the mattresses. Done, both, before the light was full. To the children, in my hand: rise at six; wash; the grey; sums at nine; the slates wiped when the sums are done. They did. The boy was at the table before the girl, and was told that it is not a race. He sat. Good.
+
+  *Wednesday 10 October.* Madame: the boy to take the invoices to his father's warehouse and come straight home. Done. To the boy, in my hand: go by the Kouter; give them into the clerk's hand; come straight home. He did. Good.
+
+  *Friday 12 October.* The sheet: scour the step; thank the baker; be home by noon. Done. To the girl: copy the lines I set; fold your hands; the fair copy to Madame by five. Done, forty lines, without a blot. To the boy: carry the basket, and say good morning to the baker. He did. Good.
+
+  *Monday 5 November.* The sheet: rise at six; the winter shoes out of the press. Done, with the right shoe first, as the sheet has it. To the children: put on the winter shoes, the right first; lace them twice; come to table together. They did. The girl laced her brother’s for him. Good.
+
+  *Wednesday 7 November.* Madame: the girl to learn the Ministry's lines on the rivers of the Empire, from the Somme to the Scheldt. Done. To the girl, in my hand: say the rivers back, and the Lys last. She did. Good.
+
+  *Friday 9 November.* The sheet: walk at four; home by five. Done. To the boy: walk at four with your sister; keep to your side of the quay; bow to the beadle. To the girl: take your brother’s hand at the crossing, and let it go on the far side. They did. The beadle bowed back. Good.
+
+  *Monday 19 November.* The sheet: rise at six; the linen to be counted. Done. To the children: count the napkins aloud, and the sheets, and say the number to Madame. They counted twelve and twelve, and the pillow-cases, twelve, and the number was said to Madame in the passage. She nodded. Good.
+
+  *Wednesday 21 November.* Madame: a cold supper; the children to eat it in the schoolroom. Done. To the children, in my hand: eat what is set; thank Cook; sleep at ten. The cold supper was bread, cheese and a little of yesterday’s pie, and it was eaten to the last crumb. They thanked Cook, and she said it was nothing. They did. Good.
+
+  *Monday 3 December.* The sheet: rise at six; turn out the winter linen. Done.
+
+  To the children: the winter linen; your sums; sleep at ten. Good.
+
+  *Tuesday 4 December.* The sheet: feed the stove at six and at four. Done. To the boy: carry the wood in, a little at a time. To the girl: sit by the stove with your sums, and tell me when the figures are right. The wood was carried, and the sums were right at the second trying. The stove drew well. Good.
+
+  *Wednesday 5 December.* Madame: the children to put out their shoes tonight, as the house does. Done. To the children, in my hand: put out the shoes; go to bed at ten; do not listen for him. They did not. Good.
+
+  *Thursday.* The sheet: sleep at ten. Done.
+
+  Of my own: the canal.

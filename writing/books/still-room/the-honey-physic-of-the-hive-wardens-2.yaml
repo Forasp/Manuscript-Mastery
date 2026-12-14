@@ -1,0 +1,75 @@
+schema: 2
+id: the-honey-physic-of-the-hive-wardens-2
+kind: book
+status: draft
+title: "The Honey-Physic of the Hive-Wardens, Kept by the Flows, Part II"
+spine: "HONEY-PHYSIC"
+author: "the Hive-Wardens"
+date: { year: null, display: "the hive-hills, kept by the flows" }
+
+stratum: 1
+class: 6
+division: 20
+mark: HON
+form: ""
+
+language: hive-tongue
+physical:
+  dimensions_cm: [17, 17, 1.8]
+  mass_kg: 0.3
+  binding: "a square book, the second of three, in boards of pale linden wood rubbed smooth and glossy, sewn on linen tapes; the hive-tongue pressed into the leaves in rows of small cells like comb; gilt hexagons on the spine that seem to fill and empty in candlelight; HONEY-PHYSIC in gilt, and the volume numeral (II.1 to II.19) in roman on a small plate at the head of the spine"
+  cover: "Square boards of pale linden, close-grained and the colour of new bread, a little darker than the first of the three where hands have warmed it. At the centre of the front a gilt sprig of lime blossom, the little flowers hanging from their pale wing of a leaf, with a gilt bee beneath. A smear of dark brown bee-glue has dried hard at one corner. Down the spine the gilt hexagons fill and empty in candlelight."
+  condition: sound
+  colour: "pale linden"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-honey-physic-of-the-hive-wardens, index: 2, of: 3 }
+room: still-room
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  *The Summer Honey and the Bee-Glue.* The summer flow is the long one: clover on the low slopes, then bramble, then the limes along the track below the hill, when the whole hive goes out at once and the air hums like a pot about to boil. It is the flow the hive lives on through the cold. Take from it, but take as a guest takes.
+
+  Clover honey, pale gold and mild, the honey of every day. For a burn or a scald from the kettle, cool the place first in running water for as long as it takes to walk to the hive door and back; then honey, thin, under clean linen. Tell the hive whose burn. The bees dislike fire and are always sorry to hear of it.
+
+  Bramble honey, a little darker, from the white and pink flowers along the walls. For the sore mouth of a child who has bitten its tongue, and for cracked lips in the wind, a touch of it with a clean finger. The bees say bramble is the best-mannered flower on the hill, giving freely and asking nothing, and they are always glad to be asked for its honey.
+
+  Thyme honey, from the dry south slope above the bee-yard, where the thyme grows in mats between the stones. There is little of it, strong in the nose and a little peppery in the throat. For a throat gone dry with hay-dust, a spoon held on the tongue and let go slowly. The bees go there in the afternoon and come home smelling like a kitchen.
+
+  Honey-water for the reapers. In the heat of the cutting, a spoon of clover honey stirred into a jug of cold spring water and carried to the field, with a pinch of salt for the sweat. The reapers drink it standing, and are told not to gulp. It is the only physic in the book that is mostly water, and the bees consider it the best.
+
+  For the sunburn of the shoulders, which every warden has by the second week of the flow: cool the skin in the burn first, and let it dry. Then clover honey thinned with a little water, brushed on, left a quarter of an hour and washed off. The bees do not approve of sunburn, which they call the sun’s bad manners, and warn the hive against the afternoon.
+
+  ---
+
+  Lime honey, from the limes below the hill when they flower in high summer. Greenish, with a coolness in the mouth like mint. For the one who cannot sleep, a spoon in warm milk at dusk. The wardens say lime honey carries the evening in it, when the limes are loudest with bees and the light goes long, and gives the evening back to anyone who has lost theirs.
+
+  Lime-flower tea. The flowers are picked in the early morning with their pale wings of leaf, dried in the shade on a cloth, and kept dry in a paper bag. Two pinches to a cup of hot water, with a spoon of lime honey, for the restless one with a summer cold who cannot settle at night. The bees like the smell of the tea, and hover over the cup.
+
+  The bee-glue. The bees gather it from the sticky buds of the poplars and birches and work it into a brown glue that smells of resin and of hot pine bark. With it they stop every crack in the hive and varnish every wall, and nothing goes bad inside. It is their housekeeping, and it is not honey, and they do not give it easily.
+
+  Asking for bee-glue. Tell the hive whose ill, and also which part of their house you want. The bees will give a scraping from the frame’s edge, where they built too much, and never from the door, and never from the brood. A warden who scrapes the wrong place is told so at once, and loudly, and carries the telling home in the hair.
+
+  ---
+
+  Bee-glue for a wound that will not close. Soften a little in warm honey until it will spread, and lay it over the place as a thin brown skin, under linen. It keeps the wound as it keeps the hive: shut, and clean, and quiet. Leave it two days. A wound that is angry under the glue wants a warden at once.
+
+  Bee-glue for the mouth. A crumb, chewed, for a sore on the gum or a tooth that aches until the tooth-drawer can be fetched. It numbs a little and tastes of pine resin. Spit it out after; it is not for swallowing. Children are given it as a dare, and pull faces, and ask for more.
+
+  The refusal of the pot. A warden once asked the hive for bee-glue to mend a cracked honey-pot. The bees hummed for a long while, rising, and then went quiet, and gave him none. Asked why, they said the glue is for things that are alive, and for houses, and a pot is neither. He mended it with pitch. They approved of that.
+
+  Bee-glue for a cracked heel. A little softened in honey, as for a wound, rubbed into the crack at bedtime and a clean woollen sock drawn over it. By the third morning the heel is shut, or the sufferer is sent to the senior warden. It stains the sock brown for good, and the wardens regard that as the price of a heel.
+
+  The hive and the thunder. Before a summer storm the bees come in all at once, and the hum of the hive rises and does not drop. Do not go to the door then. A warden caught between the hive and the storm stands still and lets the bees pass. In the quiet after, the hive gives a long level hum, which the wardens take to mean they were seen.
+
+  ---
+
+  Dark honey. In a hot, thundery summer the bees gather from the leaves of the oaks and not from flowers, and bring home a honey almost black, thick and not very sweet. For the one who is pale and tired and short of breath on the hill, a spoon a day. The bees say it is honey from the sky, and are proud of it, and do not explain.
+
+  Stings in summer. In the long flow the bees are busy and will seldom stop to sting a knee. Ask them in the evening, when the foragers are home. Mostly they hum the rising hum, not now, and the warden waits for the heather. Never ask a hive that is getting ready to swarm. It has its mind on its journey, and does not hear.
+
+  Jars. The summer honey is poured from the comb into brown glazed jars that have been scalded and dried by the kitchen fire, and each jar is told its flower: clover, bramble or lime. A jar not told its flower will not keep it, and is eaten in the order it comes. Keep them in the cool, away from the window; honey that has seen too much sun goes dark and sulky.
+
+  The end of the summer flow. When the limes have dropped their flowers and the clover is brown, the summer honey is in the comb, and the wardens take their share and no more, and leave the hive the rest against the cold. The bees see the wardens off the hill with the level hum, which means the share was fair. The heather flow is in the next part.

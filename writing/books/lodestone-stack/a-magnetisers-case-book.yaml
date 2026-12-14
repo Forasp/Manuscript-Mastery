@@ -1,0 +1,81 @@
+schema: 2
+id: a-magnetisers-case-book
+kind: book
+status: draft
+title: "A Magnetiser’s Case-Book, Lyon, 1785"
+title_original: "Journal des traitements d’un magnétiseur, Lyon, 1785"
+spine: "MAGNETISEUR"
+author: "Barthélemy Chazot, magnetiser, of Lyon"
+date: { year: 1786, display: "Lyon, 1785–1786" }
+
+stratum: 4
+class: 1
+division: 45
+mark: CHA
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [19, 12, 2]
+  mass_kg: 0.28
+  binding: "a case-book first bound in plain calf, later covered over in the regulation dark blue cloth with a brass compass-rose let into the new front board, its south-west-by-west point picked out; MAGNETISEUR on a paper label on the spine; only the printed sheet from Paris tipped in at the back is magnetic, so the filings cling to the tail of the spine and the back board; the part number in arabic on a small plate at the head of the spine"
+  cover: "A thick little case-book in dark blue cloth stretched over older calf, the brown leather showing at one split corner. A brass compass-rose is set into the front board, its south-west-by-west point picked out. MAGNETISEUR on a paper label on the spine, in a young man's neat hand. Iron filings cling only to the back board and the foot of the spine, where a printed sheet is tipped in."
+  condition: worn
+  colour: "dark blue"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: possesses
+    trigger: carry
+    ends: counter:quell
+    note: "The sheet at the back would like you to open your hand and let it lie open on your knee. Quelled, it is a case-book."
+yield: { read: 2, shelve: 1 }
+room: lodestone-stack
+found_in: memory-theatre
+tells: [possesses]
+
+text: |
+  **Case-book.** *B. Chazot, magnetiser, Lyon, 1785.*
+
+  *14 January.* Widow Dussert, silk-winder, cramp of the right hand. Three sittings: some ease.
+
+  *18 January.* I gave her the Paris sheet to read. The hand opened at the second line.
+
+  *3 February.* Vachon, a dyer's journeyman from the Saône bank, with a headache since Martinmas. I sat with him two evenings; he was civil, and not much the better. On the third he asked, rather shyly, whether I had the sheet from Paris. I let him read it by the window while I trimmed the lamp. He went home with his hat in his hand, and sent a basket of apples the week after.
+
+  *2 March.* Grumel, carter, sleepless. An hour's passes. He slept a little, and thanked me.
+
+  *9 March.* The sheet, once. He slept the night through, and came to thank the sheet.
+
+  *24 March.* Madame Perrichon, the draper's wife, low in spirits since her sister went to Grenoble. She came four times and talked of the weather in Grenoble, with her gloves in her lap. At the fourth I gave her the sheet, and she read it with her lips moving. She thanked me, and has not spoken of Grenoble since. Her husband paid the month in advance, which no patient's husband has done before.
+
+  *20 April.* The Fayolle girl, nine, afraid of dogs. The hands did nothing. She cried.
+
+  *21 April.* The sheet, twice. She patted the baker's dog.
+
+  *12 May.* I have had the shutters of the front room mended, and a second bench brought in for the waiting. The room is full by eight on Tuesdays, and they sit very quietly. My landlady, who keeps hens in the yard, says the street has never been so still. I put it down to the spring.
+
+  *June.* I still make the passes, as Mesmer did. The patients are polite.
+
+  *2 July.* Rochas, silk-weaver of the Croix-Rousse, the shuttle-arm lame with the damp. His wife brought him in the cart and waited at the door with her knitting. He asked at once for the sheet, as one asks for the salt. I said I should like to see how he did without it, and he looked at me as if I had spoken Latin.
+
+  *15 August.* A letter from my sister at Villefranche. The sheet has reached her too, by way of the notary's wife, who had it from a cousin. She writes that the whole town is much improved, and asks whether I might send her mine. I have answered that I have only the one, and that it is wanted.
+
+  *21 September.* A surgeon of the Hôtel-Dieu called on me, very civilly, to ask what I do. I told him that I sit with people, and that they read a sheet. He wrote it in a little book, and thanked me, and said it was much like what he sees in the wards. We parted at the door with a bow apiece.
+
+  *October.* The vintage is in on the slopes above the Saône, and eleven pickers came to me in a week with their backs. Nine took the sheet and two took the passes, and the two went away the less satisfied. I made the passes for them very carefully. The Rhône was low, and the mornings white to the bridges.
+
+  *3 November.* The widow Dussert came back to show me her hand, which is quite open. She brought a pot of quince paste, and sat on the stairs to read the sheet a second time. She asked whether it might be had by the dozen, like candles. I said I did not know, and she thought that very modest of me.
+
+  *20 December.* The Fayolle girl came with her mother to show me the baker's puppies. The dog, whose name is Capitaine, has had five, and the girl has named them for the days of the week. She held each one on her knee, and was not afraid of any. Her mother wished to pay, and I would not take it.
+
+  *January 1786.* Twelve patients. Ten asked for the sheet.
+
+  *February.* My hands are steady as ever. I write that down.
+
+  *Late February.* I have taken to leaving the sheet on the table before the patient comes in, so that I need not hand it across. It lies there, and they look at it, and I find I have nothing to set in its place. Grumel the carter stopped me in the Rue Mercière today, and told me he has slept through the night for eleven months. He touched his hat, and I could not tell to whom.
+
+  *Tipped in at the back:*
+
+  > Open your hand. Let it lie on your knee. Be easy. It is open. Good. Thank you.

@@ -1,0 +1,43 @@
+schema: 2
+id: register-of-keepers-second
+kind: book
+status: checked
+review: [egyptian-reader]
+title: "Register of Keepers, Volume the Second"
+spine: "REGISTER · II"
+author: "The Second Keeper (Iuty of Djedu)"
+date: { year: null, display: "kept in the Margin; the Second Keeping, by the reckoning of the Nile" }
+
+stratum: 0
+class: 0
+division: 3
+mark: REG
+form: c
+
+language: egyptian
+physical:
+  dimensions_cm: [36, 10, 10]
+  mass_kg: 0.9
+  binding: "a single papyrus roll wound on a thin wooden rod, kept in a lidded cylindrical case of cedar with a bone toggle and a flax tie; the open hand of the house is stamped small in black at the foot of every column"
+  cover: "A long cylinder of reddish cedar, smooth with handling, its lid tied down with pale flax cord around a bone toggle. Down its side, in neat black ink, a column of hieratic signs, and beneath them a short line in red ink, like a label written on the shoulder of a storage jar. Near the base, a small black stamp of an open hand. A later paper tag is tied to the toggle: REGISTER · II."
+  condition: sound
+  colour: "reddish cedar"
+
+length: fragment
+yield: { read: 1, shelve: 1 }
+puzzles: [vestibule.register-gap]
+set: { id: keepers-registers, index: 2, of: 11 }
+room: vestibule
+whole: true
+tells: [imprint-checks]
+
+text: |
+  Entered this first day of my Keeping, in the hand of the Keeper, that the house may know who tends it.
+
+  Written by Iuty of Djedu, scribe, son of a scribe.
+
+  Year 1. I have dedicated the shelves one by one, as a temple storehouse is dedicated. I named each, I poured water before it, and on its end I wrote its number and what it holds, as one writes on the shoulder of a jar, so that no one need open it to know.
+
+  Year 3. A long night of copying. I looked up and saw myself across the table, still copying. He did not look up. At the foot of the column our columns were the same. A good storehouse keeps a duplicate of what it values. I was not afraid.
+
+  Year 9. Three copies, and no more. The house’s ink will not stretch past three.

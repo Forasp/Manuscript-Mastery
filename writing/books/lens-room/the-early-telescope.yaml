@@ -1,0 +1,54 @@
+schema: 2
+id: the-early-telescope
+kind: book
+status: draft
+review: [arabic-reader]
+title: "On the Seeing-Tube"
+title_original: "Risāla fī anbūb al-naẓar"
+spine: "ON THE SEEING-TUBE · AL-BASRI"
+author: "Yusuf al-Basri"
+date: { year: 1180, display: "Basra, 1180" }
+
+stratum: 2
+divergence: { year: 1021, point: "Ibn al-Haytham finishes his Book of Optics, and within a generation the glass-grinders of Basra are grinding lenses to his rules." }
+class: 6
+division: 50
+mark: BAS
+form: ""
+
+language: arabic
+physical:
+  dimensions_cm: [24, 16, 1.5]
+  mass_kg: 0.35
+  binding: "brown goatskin over pasteboard with an envelope flap that folds over the fore-edge, blind-tooled; polished paper written in a clear naskh in black ink, with diagrams of rays and glasses ruled in red"
+  cover: "Brown goatskin with a pointed flap folded over the fore-edge and tucked under the front board. The leather is blind-tooled with a central almond-shaped medallion, and inside it, in thin lines of gilt, a long tube points up from a riverbank toward a scatter of stars. A small tear at the flap’s tip has been neatly stitched with red silk."
+  condition: sound
+  colour: "brown"
+
+length: excerpt
+yield: { read: 1, shelve: 1 }
+room: lens-room
+tells: [imprint-wrong]
+
+text: |
+  **On the Seeing-Tube.** By Yusuf al-Basri, of the glass-grinders’ market in Basra, for those who ask how it is done.
+
+  Since the Master of our city wrote his *Book of Optics*, every grinder in Basra knows that sight is light entering the eye from the thing, not leaving the eye for it. A generation later, this market was grinding glasses to gather that light.
+
+  Take two glasses. The larger, rounded on both faces, goes at the far end of a tube of beaten brass a forearm and a half long. The smaller, hollowed, goes at the eye. Slide the tube until the far thing stands clear.
+
+  Choose the brass with care. The tube is beaten from sheet by the coppersmiths in the street behind our market, and not cast, since a cast tube is heavy, and a heavy tube shakes in the hand. Let the inside be dull and dark, so that the light keeps to the middle and does not wander along the walls. A bright tube shows you the same thing, only whiter, and you will go home tired without knowing why.
+
+  As to length: the tube of a forearm and a half is the tube for the quay. A shorter one does not make the far thing large enough to know, and a longer one narrows the sight to the eye of a needle, so that the hand cannot keep the thing in it. I have made tubes of two forearms for the astronomers, who asked, and none has left my shop without a stand to rest on.
+
+  Hold it still. The thing you look at is far, and a hand that trembles by the width of a barleycorn moves it by the width of a field. Rest the tube against a wall, a doorpost or a porter’s shoulder, and let your breath out as you look. A man with a tube and a servant to hold it sees twice what a man with only a tube sees.
+
+  Do not shut the other eye. It tires, and the one behind the tube tires with it. Keep both open, and let the free one rest on the ground or the wall, and in a short time the mind will give the tube’s round to the first and take no notice of the second. Boys learn this in a morning. Old merchants take a week.
+
+  The wind from the desert fills a roof with dust in an afternoon, and a tube left open at the ends takes it into both glasses. Keep a cap of leather on each end, and remove it only to look. Wipe the large glass once, with soft clean cotton, from the middle outward; a second wipe only spreads the grit. I have had a tube returned as scratched whose owner had wiped it with the end of his turban.
+
+  With it, a merchant on the quay can read a ship’s flag at the mouth of the Shatt al-Arab and know the price of dates a day before his neighbours. The astronomers use it too, and are less pleased with what they find.
+
+  From a roof in the date season a man may count the bunches on a grove across the river, and tell whether the owner or the wind has had the better of the year. The date-factors have bought tubes for this and nothing else. I have had a customer who wanted only to see the roofs of the next quarter, and I sent him to another market. The glass is not to blame, but I need not be the one who sells it.
+
+  As to price, a good tube sells in the market for about three dinars, which is more than a merchant spends on a whim and less than he spends to be first. The astronomers pay more, since they refuse the first tube and the second and take the third. I have kept the first two for the quay, and I find the quay is not particular.

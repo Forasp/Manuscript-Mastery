@@ -1,0 +1,69 @@
+schema: 2
+id: a-voyage-by-air-from-porto
+kind: book
+status: draft
+title: "A Voyage by Air from Oporto to Lisbon, in the Year 1801"
+spine: "A PILOT’S CONSCIENCE · AIR-POST"
+author: "Lucius Penhallow, Esq."
+date: { year: 1801, display: "London, 1801" }
+
+stratum: 2
+divergence: { year: 1709, point: "The Lisbon airship demonstration of 1709 flies at full scale before the court, and the age of air arrives a century early." }
+class: 9
+division: 70
+mark: PEN
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [19, 11.5, 0.9]
+  mass_kg: 0.14
+  binding: "three slim octavos in buff paper boards with a printed paper label, AIR-POST beside a small edition star; A PILOT’S CONSCIENCE · AIR-POST on the spine label; an engraved frontispiece of an airship moored at a castle tower; the volume number in arabic on a small paper plate at the head of the spine"
+  cover: "Plain boards in a buff paper, the colour of a biscuit, slightly furred at the edges, with a small printed label on the front: AIR-POST, in neat capitals, and a little five-pointed star. Inside the front board, facing the title, an engraved frontispiece shows a long, bellied airship nosed up to the top of a castle tower above a steep huddle of roofs, a tiny figure on the tower reaching for its rope. A paper plate at the head of the spine carries the volume number."
+  condition: sound
+  colour: "buff"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: map-gallery
+tells: [imprint-wrong]
+rewrite_of: a-pilots-conscience
+
+text: |
+  *Letter 1. Oporto, the 11th of June, 1801.* — My dear Hal, I write from the mooring-tower above the Ribeira, where I am told to wait for the Lisbon air-post, the coach road being, the consul says, “in its usual condition”. The ship hangs over the river, fat and pale, a sort of lunatic’s sausage with a boat slung under it. I am to go up in the boat.
+
+  We were weighed before we boarded, each of us, with our luggage, on a brass scale like a grocer’s, and our weights entered in a book. A lady from Viana objected, and was weighed with her eyes shut. A wine-merchant named Pimentel had a harpsichord weighed, and then himself, and then, to my great interest, the harpsichord again.
+
+  The captain is a Captain Seixas: grey, quiet, and very old for a man who goes up in the air for his living. The clerks say he has flown for the Post near fifty years. He looked at the scale-book a long while, and at the sky, and at Pimentel, and said nothing at all, which I am told is a great deal for him.
+
+  The crew are seven, and the ship carries a name, *Santa Luzia*, painted on the boat in blue letters a foot high, which a man in an apron touches for luck on his way past. The mate is a Galician with a voice like a gate, and he has two small boys of his own among the ballast-men, who are being brought up to it. The gas-bay is of oiled silk in a hundred and forty gores, each sewn, I am told, by a different widow of the Ribeira, and each, the mate says, with its own character. He listens for them at night.
+
+  We went up at noon, without any noise at all. The tower let go of us, and the Ribeira slid away sideways with its wine-lodges and its washing and its bridge of boats, and the river became a thing I could have wrapped in a handkerchief. A boy on the quay ran along it beside us, waving, until the quay ran out, and then he stood very still. The consul had said I should not like it, and I do not, and I should not have missed it for the world, which you will say is unlike me.
+
+  ---
+
+  *Letter 2. Lisbon, the 15th of June.* — I promised to tell you about the flying, and I shall, but first you must know that it is very cold, that the gas-bay overhead creaks like a ship’s timbers, and that the passengers sit in the boat beneath on two benches facing, so that one sees nothing but the faces of people trying not to look down.
+
+  They gave us dinner at one, on our knees: cold fowl, bread, a very hard cheese and wine in flasks, with the compliments of the Post. The lady from Viana did not eat, but said her beads, quite audibly, and Pimentel, who had put his hat on the bench to keep his place, ate hers as well as his own. I asked the mate whether the harpsichord was safe in the hold. He said that it was lashed, and had been lashed by Pimentel himself, with a great many knots and a great deal of advice.
+
+  I will tell you what the sky is like, since you will ask. It is not at all the colour it is from below. It is whiter, and has a floor of its own, a long flat country of cloud over which we went as a gull goes over a field, and in the gaps of it the earth was laid out like a map that somebody had begun and been called away from. Fields, roads, the thread of a river, a village with its smoke going straight up, and once a great grey building on a hill with a flag, from which a man waved a table-cloth. I waved my hat. I am told that is the custom.
+
+  All went well to Aveiro. Then the wind went into the west and freshened, and the captain could not hold the coast, and we were carried inland over hills and then over mountains, the Serra da Estrela, very high and stony, with snow in the clefts even in June. And we were going down, Hal. I could feel it in my ears, and see it in the crew.
+
+  We were over the Serra, and going down, and the captain came aft with his hat in his hand and said that four hundredweight must go. Pimentel at once offered the mail. The captain looked at the mail, the harpsichord and the merchant, a long time. Then he opened the hatch, and I shut my eyes. When I opened them, the mail-bags were gone.
+
+  ---
+
+  *Letter 3. Lisbon, the 20th of June.* — We came in that evening on the north wind, which they call the Nortada and speak of as if it were a relation, and tied up at the castle tower above the old town, where a composed young woman in an apron caught our rope and said something to the wind that I did not understand. The harpsichord was lowered first.
+
+  Pimentel was the first off, and stood at the foot of the tower in the evening light with his hand upon his instrument, as a man might upon the head of a horse that had carried him out of a fire. The lady from Viana knelt on the cobbles and kissed them, and was reproved by a priest for doing it in front of a tavern. I carried my own bag, and was ashamed to find that my hand shook on it. The ground, Hal, is very hard, and much to be recommended.
+
+  Lisbon is built on hills, which I take to be a compliment to the air-post, a city with no flat ground having always wanted to be above itself. The streets of the Alfama go down from the tower like a spilt basket, and every house has a window open, and in every window somebody is looking at the sky for the post. They know the ships by their shape. A woman at the fountain told me, without being asked, that ours was the Porto boat, and had not been expected until the morning, and that she had been told so by her son, who is seven.
+
+  I have asked everyone why. The clerks of the Post shrug. Pimentel dined with the captain on the Thursday, and paid, which I saw, and he is not a man who pays for things without reason. The captain, when I asked him plainly, said only that he had marked the place on his chart, above the snow, and that it was the Post’s affair.
+
+  The consul called on me at the inn, in a coat the colour of an old plum, to ask whether I had been well treated, and wrote down my answers in a very small book. He asked whether I had seen the Serra, and I said I had seen nothing else. He asked whether anything had been thrown overboard, and I said that it had, and that I understood it to be the custom of the service. He wrote that down also. I should be sorry to know what he does with it.
+
+  On the Friday I went down to the Post’s counting-house to ask whether the Porto bags were come, having given the Oporto clerk some letters to carry. The clerk, a thin man with ink to the elbows, went through a book for a quarter of an hour and said that nothing of mine had come in, and then, with a smile, that nothing of anyone’s had, that week, and that I was not to feel singled out. I left him my direction. He copied it twice, with a care that did not seem to me intended for Englishmen.
+
+  So that is the air-post, Hal, and that is Portuguese weather, and I recommend neither. I am told the Porto mail of that week reached Lisbon ten days late, wet at the corners, and complete. I do not know who went back for it. I find I should like to have been the man, which you may put down to the altitude.

@@ -1,0 +1,57 @@
+schema: 2
+id: a-logic-for-jurymen
+kind: book
+status: draft
+title: "A Logic for Jurymen, in Two Parts"
+spine: "LOGIC FOR JURYMEN · PENHALLOW"
+author: "Mr Josiah Penhallow, of the Inner Temple"
+date: { year: 1786, display: "London, 1786" }
+
+stratum: 0
+class: 1
+division: 30
+mark: PEN
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [17, 10.5, 1.8]
+  mass_kg: 0.28
+  binding: "two octavos in tree calf with red morocco labels lettered LOGIC FOR JURYMEN, the part numeral in roman on a plate at the head of the spine; a printed juror’s summons kept as a bookmark in the first"
+  cover: "Polished tree calf, the brown boards stained in branching dark veins like the bare limbs of a tree, under a high gloss rubbed dull at the corners. A red morocco label on each spine lettered LOGIC FOR JURYMEN in gilt, and a small plate above with the part numeral. From the top of the first volume sticks the folded corner of a printed summons, its name filled in by hand and blotted."
+  condition: sound
+  colour: "tree calf brown"
+
+length: excerpt
+yield: { read: 2, shelve: 1 }
+room: long-stair
+tells: [imprint-checks]
+
+text: |
+  *Part I. Of Witnesses, with a Preface.* This little book is for the tradesmen of London who are summoned to sit at the Old Bailey, and who are told by counsel on both sides that the matter is perfectly plain. It is never plain. Counsel are paid to make it seem so, and I write as one of them, who has been paid.
+
+  An inference is a step from what you were shown to what you were not. You make a hundred before breakfast: the tread on the stair is your wife’s, the bread is yesterday’s, it has rained in the night. In the box you are asked to make one slowly, before strangers, with a man’s life on it. Make it as you would on the stair, and then make it again.
+
+  A witness may be honest and mistaken at once; most are. The baker who swears he saw the prisoner at nine saw a man in a brown coat at what his clock called nine, and his clock is fast, as all Cheapside knows. You are not asked whether he lies. You are asked whether he is right.
+
+  A stranger who swears to a face has seen a face; whether it was this one is for you. Ask how long he looked, how far off, by what light, and what else he was doing with his eyes. I have known a witness swear to a pickpocket’s face who could not afterwards say whether the man wore a hat. Faces are remembered from the dock and not from the street, and the man in the dock is the only face in the room the witness has been shown.
+
+  The prisoner will call his neighbours to say that he is honest. They say it truly: they have never seen him steal. This tells you that he has not been caught before, which is a different matter from his not having done it. Weigh a good character as you would weigh ballast, as a thing that steadies the vessel and does not steer it.
+
+  A witness who contradicts himself is not therefore a liar; he is a man who has been asked the same question three times by three gentlemen in wigs. Mark which of his answers changed, and which were only said louder. The first is a fault in the witness. The second is a fault in the questioning, and the gentlemen who made it are seldom in the box to be asked about it.
+
+  ---
+
+  *Part II. Of Coincidence, and of Waiting.* A coincidence is two things that happened near each other and want to be married. The prosecution will offer to marry them. The prisoner was in Wood Street, and so was the missing watch: therefore. Half London was in Wood Street. Ask who else was there, and what became of their watches.
+
+  Hold your opinion as a porter holds a parcel he has not been paid to deliver: firmly, and without opening it. Counsel for the Crown will hand it to you full, counsel for the prisoner will empty it, and the judge will tell you what was in it all along. Wait for the judge. Then open it yourself.
+
+  Circumstantial evidence is called a rope, and counsel will tell you that a rope is strong though each strand is weak. So it is, if the strands are twisted from different fibre. Ask whether the hundred threads were spun from one witness’s say-so, for then you hold one thread a hundred times, and it will not bear a man.
+
+  When you retire, let the youngest juror speak first, since he has not yet learned whom it is safe to disagree with. Let each man say what he thinks, and why, in turn, and without interruption. The loudest is seldom the most right; he is only the warmest. Write down on the back of your summons what is agreed, so that at the end you can see what is not.
+
+  When a surgeon of Guy’s swears that the wound was made by a left hand, ask him how many wounds he has seen, and how many of the hands. He has seen the wounds. He has not, as a rule, seen the hands. His learning is worth having, and his conclusion is yours to draw, and he will be the first to say so if you ask him civilly.
+
+  You will be kept late. A jury is a body of men that grows shorter in temper with every hour past dinner, and I have known a prisoner hanged at seven who would have been acquitted at noon, because twelve men wished to go home. Ask the officer for bread, and for leave to rise. A verdict reached on an empty stomach is worth little, and one reached for the sake of a full one is worth less.
+
+  I have sat before juries for nineteen years and watched them reason better than the bench, when they were let. A grocer from Eastcheap once asked the Recorder, very civilly, how the witness had seen the prisoner’s face by a lamp the watchman had sworn was out. Nobody had thought of it. The prisoner went home. That grocer is my reader.

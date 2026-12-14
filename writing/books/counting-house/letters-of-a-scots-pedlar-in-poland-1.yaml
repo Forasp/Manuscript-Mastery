@@ -1,0 +1,77 @@
+schema: 2
+id: letters-of-a-scots-pedlar-in-poland-1
+kind: book
+status: draft
+title: "Letters of a Scots Pedlar in Poland to His Brother at Aberdeen, Part I"
+spine: "PEDLAR"
+author: "Thomas Gellie, pedlar and merchant, of the Scots brotherhood at Lublin"
+date: { year: 1641, display: "Danzig and Lublin, 1641–1642" }
+
+stratum: 0
+class: 3
+division: 30
+mark: GEL
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [16, 10, 2]
+  mass_kg: 0.22
+  binding: "a small book of letters in limp tan calf, rubbed and creased as if carried in a pack, tied round with a tan leather thong; the letters written close on coarse paper of different sizes and sewn in as they came; PEDLAR in ink down the spine, and the volume numeral (I.1 to I.19) in roman on a small plate at the head of the spine"
+  cover: "A small, soft book in tan calf gone pale and furred at the corners, creased across the middle where it was folded into a coat or a pack, with a dark patch of old wet on the lower edge. A tan leather thong is wound twice round it. No tooling, only PEDLAR written down the spine in brown ink and a little plate at its head for the volume numeral."
+  condition: worn
+  colour: "tan"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: letters-of-a-scots-pedlar-in-poland, index: 1, of: 3 }
+room: counting-house
+tells: [imprint-checks]
+
+text: |
+  *Danzig, the 3rd of May, 1641.* Brother, we came in past the fort at the river mouth on the nineteenth day, and I was sick for eighteen of them, so tell Mother the sea is very wide and I saw little of it. Mr Fiddes met the ship as you said he would. He looked me up and down as if I were a bale he had not ordered.
+
+  He has given me a pack on trust, to be paid for at Michaelmas out of what it fetches: Scots cloth in three colours, knives, two thousand needles in papers, thread, ribbons, combs of horn, and a small looking-glass to show the ladies how a ribbon sits. Mr Fiddes says the glass sells the ribbons, and nothing sells the glass.
+
+  *Toruń, the 30th of May.* Here they call every pedlar a *Szkot*, whether he is one or not, and since I am one I am twice a Szkot. The road goes south by the river through rye and sand. A carter took me two days on his load for a knife, and talked the whole way, and I understood one word in ten, which he said was more than his wife did.
+
+  *Toruń, the same week.* The town is built of brick, with a tower that leans and a bridge the Poles say is the longest in the kingdom, and the Szkots say is the longest they have paid toll on. I sold a card of needles to the toll-keeper’s wife, and she let me back over free. I begin to understand that in this country a woman’s opinion of a needle is worth more than a man’s opinion of a pedlar.
+
+  ---
+
+  *Lublin, Midsummer.* Mr Fiddes’s letter got me into the Scots brotherhood here: thirty or so merchants and pedlars with elders over them, who judge our quarrels among ourselves so that we need not trouble the Polish courts, and fine any man who shames the nation. I have promised to bring no shame on the nation, or none that they can prove.
+
+  The Polish comes slowly. *Ile?* is how much. *Za drogo* is too dear, and I hear it more than any other words in the language. *Dobry* is good, and is said of cloth before it is bought and never after. The children laugh at my speaking, and correct me, and will not take a ribbon for the lesson, so I owe half the parish.
+
+  *Lublin, July.* Mr Fiddes’s man at Lublin keeps his shop in the Scots row, with a pen he lets nobody else touch and a box of coin he lets nobody else see. He asks every pedlar the same three questions, which are where he has been, what he has sold, and what he means to do with the money, and writes the answers in a book. I do not think he believes any of them, but the book is full.
+
+  *Near Zamość, in August.* Brother, the pack is emptier by the knives and fuller by the Polish, of which I now have enough to be cheated in. At a manor near Zamość the lady bought every needle I had and asked if Scotland was near England. I said it was nearer than it liked. She laughed, and bought the thread as well.
+
+  The roads out of Zamość are straight and wide and planted with trees, the town having been laid out, the Poles say, by an Italian who could not abide a crooked street. I walked three days without a turn and sold nothing, for the villages along it are poor and the lords’ houses stand well back. On the fourth day I found a miller whose wife had been brought to bed of a daughter and wanted ribbon for the christening, and I was never so glad of a pack.
+
+  The Jews of Zamość keep a street of their own and a market of their own, and a better eye for cloth than any lord. One of them held my Scots blue to the light for as long as it takes to say the Creed, and named a price that was less than I asked and more than I had hoped, and would not move. I took it. We drank to it in plum spirit, to the health of both houses.
+
+  ---
+
+  At the manors I go to the kitchen door, and the women of the house come down to see the cloth. The lord buys nothing. He asked me only whether it was true the Scots had beaten the English King. I said we had made him pay us to go home, which is the Scots way of winning. He gave me a cup of mead for that.
+
+  *Lublin, Michaelmas.* Paid Mr Fiddes’s man here for the pack, every grosz of it, and took a second on the same trust, with more ribbons and fewer knives, the knives being slow to sell and the ribbons quick. Your letter came the same week, with Mother’s cheese, which the brotherhood ate. They say it tastes of Aberdeen. I said it was meant to.
+
+  The second pack has a different shape from the first, flatter, with the ribbons rolled in a cloth and the knives wrapped one by one. Mr Fiddes has put in a dozen small almanacs in Polish, with the saints’ days printed red, which he says sell at every manor and are read at none until the winter. I asked how he knew. He said he had been a young man once and had sold them to a lady who read hers in March.
+
+  You ask whether the Poles are papists. Most are, and some are not, and the King lets them be, and there is a kirk for us at Lublin where the minister preaches in Scots to a hundred of us and in Polish to our wives, of whom I have none. Nobody is troubled for it. Tell the minister that, if he asks, and he will.
+
+  *Lublin, All Saints.* The Poles keep the feast of the dead with candles on every grave, and the whole of the kirkyard at night is a field of small lights, which is the first thing I have seen in this country that made me homesick. We of the brotherhood stood at the wall and nobody sang. I told no one why I stayed there so long, and an elder told me anyway.
+
+  ---
+
+  *Lublin, Martinmas.* The roads are gone to mud and then to iron. I have bought a horse, a small grey that the Poles call a *konik*, which knows more roads than I do and takes none of them willingly. He carries the pack and I walk beside him. We are a firm now, Gellie and Horse, and the horse has the better credit.
+
+  The horse has opinions about the ice. At the river by Kazimierz he would not cross where the carters cross, and would not be led, and stood with his ears back until I looked where he was looking and saw the black water under the grey. We went a mile up and crossed by the ferry-ropes. I have given him an extra feed of oats and the credit for my life, and the horse has taken both.
+
+  *Candlemas, 1642.* The manors want ribbons for the carnival before Lent, when they dance for three days and nights, and I sold more in a fortnight than all the autumn. At one house they made me dance with the cook. I dance like a Szkot, they said, meaning a pedlar, meaning badly. The cook was kind about it and bought a comb.
+
+  *Lent.* When the dancing stopped the carnival ribbons were all sold, and a quiet came over the manors like a lid. They eat no meat, nor sing, nor buy a thing that is not black, and the pedlars wait out the forty days in town. I spent the first week mending my pack and the second teaching a boy of the brotherhood to write his name in Scots, which he does very badly and has been more pleased with than with anything this year.
+
+  You ask when I will come home. Not this year, brother, and not with a pack. When I come it will be with a booth behind me, and a name in a Polish town, and something to show for the sea. Tell Mother I eat well and say my prayers, the second of which is nearly true, and that I have kept her cheese-cloth for a kerchief.

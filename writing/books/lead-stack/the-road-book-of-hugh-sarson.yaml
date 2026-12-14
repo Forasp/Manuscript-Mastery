@@ -1,0 +1,80 @@
+schema: 2
+id: the-road-book-of-hugh-sarson
+kind: book
+status: draft
+title: "The Road-Book of Hugh Sarson, Ledger-Carter, Between York and Westminster"
+spine: "SARSON"
+author: "Hugh Sarson, carter, of the Fellowship of Ledger-Carters"
+date: { year: 1612, display: "York to Westminster, in the Survey’s 527th year" }
+
+stratum: 4
+class: 9
+division: 45
+mark: SAR
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [21, 15, 4]
+  mass_kg: 4.0
+  binding: "four lead-cased road-books alike, small enough for a coat, but not for any coat: oak boards under sheet lead hammered over the edges, the leaves written in a large careful carter’s hand that leans downhill; mud dried hard in the folded seam of each case; stamped SARSON, with the volume numeral (1 to 22) punched small beneath; on the lead of the fourth, a carter’s tally of nights scored with a knife-point, row on row"
+  cover: "A small, thick grey book cased in battered lead, lying flat, its folded seam packed with dried yellow mud from the road. Stamped in square capitals: SARSON, and a little numeral. On the last of the four, rows of short knife-scratches cover the lead like stitching, a carter’s count of nights on the road. The dust lies level over the scratches."
+  condition: worn
+  colour: "lead grey, mud brown"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: immovable
+    trigger: carry
+    ends: counter:levitate
+    note: "One journey south with a wain of a city’s breaths. The wain was heavier at London than at York."
+yield: { read: 3, shelve: 1 }
+room: lead-stack
+found_in: map-gallery
+tells: [immovable]
+
+text: |
+  Left York by Micklegate Bar at first light, with six oxen, Brown, Blossom, Duke, Captain, Smiler and Ned, and nine volumes of the city’s breaths for Michaelmas. The clerk who rides with me, Peter Gale, enters the oxen, the volumes and the light, into a volume of the journey that rides on the tail-board. By Tadcaster we were heavier by a morning.
+
+  Tadcaster, and the Wharfe bridge, its post marked for twelve: over with all. South of the town the road goes down into the hollow. It was deep when my father first showed it me and it is deeper now. The oak lies plank on plank at the bottom, and the banks stand over the oxen’s horns.
+
+  Ferrybridge, and the Aire. The post is marked for ten. We are nine volumes and the journey, and the journey counts on a bridge like any other, so ten went over. The clerk of the bridge entered us, and asked how far the journey had come, and entered that it had come from York.
+
+  Wentbridge, in its deep valley, the bridge marked for eight: so we went over in two goings, five and then the rest, and the journey with the second. The oxen took the long hill on the far side one pull at a time on the clerk’s count, with Brown at the pole. A cue came off Smiler’s near fore on the climb, and I nailed it on again at the top with the nails I carry. Peter entered the nails, the hammer, and the oxen’s opinion of the hill.
+
+  Doncaster, and the Don bridge, marked for ten: over with all. There is a market in the street before the inn, where I bought a pennyworth of gingerbread for Peter, who has not had one this year, and he entered it, and ate it, and entered that. We lay at the inn, the oxen in the yard with their heads in the one trough, which is a custom of the north road and has never been argued.
+
+  Between Doncaster and Bawtry the hollow is a man’s height and more. I walk at Blossom’s head and see nothing but banks, roots and a strip of weather. Sheep look down at us over the rim. Peter enters the sheep looking, and the parish clerk up there enters them too, from his side.
+
+  Bawtry, on the Idle, a town of one long street and a great many inns, where the carriers lie for the boats that go down to the Humber. The oxen drank first, and the innholder entered the drinking and the oxen’s names, and asked Peter how Smiler was spelled, which he told him. In the morning there was a thick mist, and the road south could not be told from the ditch for the first mile.
+
+  Scrooby, where the post-master keeps his horses in a stable as long as a barn; and Retford, a market town where the road runs under the eaves of the houses for a furlong, and the wain scraped the sign of a barber. The barber came out. I paid him a penny, and the clerk of the road entered the penny, and the barber entered the scrape, and the sign was no worse.
+
+  Tuxford, and a long wet afternoon in the hollow, the oxen leaning into the yoke and the wheels turning on the oak planks as upon a sill. Peter sat under the cover and read me his entries of the day, which were of the rain, the oxen’s breath, the creak of the pole, and me not answering. We lay in a barn at Carlton, and the barn-wife brought hot milk, and was entered bringing it.
+
+  The Trent at Newark. The post at the bridge-foot is cut down to six since I last came by. So, as the statutes allow, we rolled four volumes and the journey down the ramps at the bridge-foot, took the wain over with five, and came back for the rest. The clerk of the bridge entered the dividing and the waiting, and the river, which goes slower under the bridge than it did.
+
+  Beyond Newark the road climbs to Gonerby Hill, long and steady, the hollow giving way to a broad white road on the crown. We hired two oxen of the hill-man at the foot, who keeps a pair for the purpose, and took the wain up in one pull, a groat the pull. Peter walked beside and entered the climb, which took an hour, and the view from the top, which took the better part of another.
+
+  Lay at the Angel at Grantham. Watered the oxen before myself, as the statutes say, and the innholder entered the watering, and I paid for it. Duke would not drink until Ned had. Peter entered the waiting and the drinking, and said Duke had better manners than the Barons. He entered that also.
+
+  Colsterworth and Stretton, and a mile where the road comes out of the hollow and runs beside a wall of grey stone, and the oxen walked quicker, as if they knew. A clerk of the lord’s was entering the wall, stone by stone, and waved to Peter, and Peter waved back with his pen. The sheep on the far side looked at us over the wall, as the sheep above Bawtry had looked down.
+
+  Stamford, and the Fellowship’s hall. Brothers up from the south say the planks at Alconbury are come at last. Will Toft, whose wain we drew out by the Welland bridge in the spring when she was down to her axles, showed me his copy of the statutes, which rides under his tail-board as mine does. He says it weighs more now than the first wain he ever drove.
+
+  Wansford bridge, over the Nene, long and low, marked for eight: over with four and back for the rest. Then Stilton, where an innkeeper sells a cheese at his door that he says is the best in England, and let Peter taste it. Peter entered the cheese, and the tasting, and the innkeeper’s pride, which was the heavier of the three. I bought none. It is a long way to Westminster with a cheese.
+
+  Alconbury, and the new planks: white oak laid this summer over the old, so that the whole hollow smells of the saw-pit. The old planks under them are as dark as the road. A clerk of the Barons was entering the planks one by one, the new and the old together, and the old weighed more.
+
+  Huntingdon bridge, marked for twelve: over with all. Caxton in rain, the cover drumming, Peter writing under it with the ink-horn in his lap. At Royston a woman sold us apples down the bank on a cord, a basket at a time, and Peter entered the apples, the woman, the cord, and me eating.
+
+  Buntingford, and Puckeridge, where the road climbs out of the hollow upon a ridge and the whole country lies open: fields, hedges, and the next town far off in a haze. It was the first time since York that I had seen the horizon. Peter put down his pen and looked at it, and I let him. Then the road went down again.
+
+  Ware, where the inn has a great bed that twelve can lie in at once. Peter entered it from end to end, curtains and all, and would not lie in it, saying it was heavy enough already. The Lea was low. The oxen are tired and so am I, and Captain has a stone in his foot, which I took out.
+
+  Hoddesdon, and the Lea again, and Cheshunt in the dusk, with the lamps of the inns lit at their doors and the wain’s own lantern lit from the first of them, as is the custom of the road. The road here was a river of mud, and the oxen walked in it to the knee, and I walked in it to the shin. Captain’s foot is mended. Peter says that if the wain is a record of herself she is a very muddy one.
+
+  Waltham, Enfield, Tottenham, and London by Bishopsgate, through the city at a walk, and out by Charing to Westminster and the Hall. Rolled the nine down the ramps at the Hall yard, one by one, and the Hall’s clerks entered each as it came off. The yard stones are worn in two grooves where the ramps stand.
+
+  The wain is empty but for the journey, which stays on her, Peter says, being a record of the wain, and so belonging with her. We yoke for the north tomorrow. Tonight I walked round her in the yard, and she sits lower in the road with that one volume than she did at Micklegate Bar with the nine.

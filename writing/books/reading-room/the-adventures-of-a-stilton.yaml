@@ -1,0 +1,76 @@
+schema: 2
+id: the-adventures-of-a-stilton
+kind: book
+status: draft
+title: "The Adventures of a Stilton Cheese, Related by Itself"
+spine: "THE STILTON"
+author: "Mr Obadiah Fenwick"
+date: { year: 1768, display: "London, 1768" }
+
+stratum: 0
+class: 8
+division: 60
+mark: FEN
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [17, 10.5, 4.5]
+  mass_kg: 0.35
+  binding: "a fat duodecimo in sheep over boards, the leather rubbed and faintly greasy at the fore-edge; a red label lettered THE STILTON in gilt; a ring stain on the back board the size of a cheese; the volume numeral in roman on a plate at the head of the spine"
+  cover: "Thick, squat little book in mottled brown sheepskin, rubbed pale at the corners and darkened to a greasy sheen along the fore-edge, as if it had been handled at table. A bright red morocco label on the spine, lettered in gilt: THE STILTON. On the back board, a large round pale ring stain, as though something round and heavy had stood on it for a season. A small plate at the head of the spine with a roman numeral."
+  condition: worn
+  colour: "mottled brown"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: reading-room
+tells: [imprint-checks]
+
+text: |
+  I was born, if a cheese may be said to be born, in a dairy near Melton Mowbray, and carried as an infant by waggon to the Bell at Stilton, whence I take my name, as better families do, from an inn. There I was bought by a steward for his young master, who was going abroad to be improved, and wished to have something of England by him that would not improve at all.
+
+  My young master was the Lord Stowling, aged nineteen, and his tutor a Scotch clergyman, Mr Dalgleish, whom the servants called the bear-leader, the young lord being the bear. I was packed in a hamper between six bottles of port and a treatise upon the antique, and so came to Dover, where the port was drunk and the treatise was not.
+
+  Of the crossing I will say only that a cheese is a better sailor than a lord. At Calais the officers of the French customs opened my hamper and stood about me in a ring for half an hour, debating whether I was a provision, a medicine or an engine of war; and at last, being unable to decide, charged me for all three.
+
+  At Amiens, where we lay the third night, a Franciscan in the inn kitchen looked at me a good while with an expression I took for the beginning of an appetite, and which proved on enquiry to be theology. He asked whether it was true that the English kept their cheeses until they walked. Mr Dalgleish said it was a slander, and then, being an honest man, that it was mostly a slander. I was set higher on the dresser out of respect.
+
+  ---
+
+  At Paris I was set upon a sideboard and shown to company. A marquise declared me superb. An abbé declared me Gothic. A philosopher who had written against the English for twenty years examined my rind through a glass, and declared that it proved everything he had ever said, though he did not tell us what.
+
+  A painter of still life asked leave to paint me, and painted me for a fortnight beside a dead hare, a lemon and a silver ewer, and made me, I confess, a deal handsomer than I was. The picture went to the Salon. I am told it was praised for its truth to nature, and that not one of those who praised it had tasted me either.
+
+  At Versailles my master was presented, in a borrowed sword and a coat of three colours, and bowed very low to a lady who proved on inspection to be a screen. I was not there, but I had it from the valet, who added that the King had been graciously pleased to be told there was great plenty of pasture in England, and had nodded. It is the only remark of my master’s that ever reached the throne, and I believe it was mine.
+
+  On the Thursday I was carried to a house in the Rue Saint-Honoré, where a lady kept a company of wits as other women keep spaniels, and set upon a gilt table to be discussed. They discussed me for three hours under the heads of Liberty, Nature and the English Constitution, and I was found to be an example of all three. Towards midnight a young man at the back, who had said nothing all evening, asked what I tasted of. The company fell silent, and nobody could say.
+
+  All this while I ripened. I am not ashamed of it; it is my profession. But my master, who had been improved a good deal in Paris, chiefly at cards, began to hold his handkerchief to his nose when he passed the sideboard, and Mr Dalgleish wrote home that the Stilton was holding up better than the young lord, which was true.
+
+  ---
+
+  At Lyons my master was shown the silk-looms and bought a waistcoat, and beyond Lyons the road to Chambéry went up among hills so steep that he took to walking, and left me in the coach. I rode alone two days with the blinds half drawn and my own thoughts, which were Whig. The postilions, who had expected a gentleman, were told there was a cheese inside, and looked in at the window by turns, and said it was very quiet.
+
+  We crossed the Mont Cenis in October, the coach taken to pieces and carried over on mules, my master in a chair between two porters, and I in my hamper on the back of a third, who stopped twice upon the pass to consider me. We came down to Novalesa in that order. The porter asked a crown more for me than for my master, and was paid it.
+
+  At Susa the Piedmontese customs kept us an hour, and the officer, a stout man with a sword that he held like a spoon, asked me my business in Italy. Mr Dalgleish replied for me that I was travelling to improve. The officer entered it in his book, with some difficulty, as *formaggio, inglese, in miglioramento*, which is perhaps the best account of me that was ever given.
+
+  At Turin I went to the opera. My master took a box at the Royal Theatre, and I was carried up to it, for the custom there is to sup, play at cards and receive visits in one’s box, and to attend to the stage only when the first singer begins an air. I attended throughout. I was, I believe, the only one in the house who did.
+
+  A Piedmontese count in the next box, hearing that an English cheese was present, sent his compliments and asked to be presented. He sat with us an hour, conversing with my master upon the constitution of England and the merit of its pasture; and the two parted sworn friends, having agreed upon everything, and neither having cut me.
+
+  ---
+
+  At Rome my master bought antiquities: a Roman lamp made the week before, a bust of Cicero with somebody else’s nose, and a fragment of inscription that a dealer by the Spanish steps assured him was older than the Republic, as indeed it was older than most things in the shop. I was set among them on a marble table.
+
+  An antiquary from Bologna dated me to the age of the Antonines, and I did not contradict him. I had ripened by then beyond any of my companions, through a blue that was very fine in the right light, and was become a thing to be visited rather than eaten. My master showed me to English visitors as one shows a ruin: from a little distance, and with a sense of duty done.
+
+  It rained a fortnight, and in the wet I was visited on my marble table by a Mrs Prowse, an English lady of quality who kept a pug, a husband and a diary, and who wrote of me in the last of these as *a Stilton, quite perfect, and as homesick as I am*. I thought it forward. The pug, however, took to me, and sat before the table through two dinners with its nose raised to my rind, and I have never had a more discriminating admirer.
+
+  My master was taken up at Rome by a Scotch painter who made portraits of English gentlemen among the ruins, by the yard, the ruins being fixed and the gentlemen variable. He sat a fortnight with one foot on a broken column, and the painter, finding me a poor object for a picture, made me into a map of Greece. In the portrait that went to Lincolnshire my master holds an urn, a pedigree and a map of Greece, and wears the look of a man who has seen all three.
+
+  At Carnival the Corso was cleared of carriages and filled with masks, and my master, in a domino and a very bad temper, was pelted with sugar-plums from a window and paid them back with interest. I was carried through the press in my hamper on a footman’s head, an honour I had not sought, and was pelted in my turn with comfits, and bore it with the composure of my family. A little girl in a paper crown asked her mother whether it were a head, and her mother said that it was a cheese, and she was not comforted.
+
+  In the spring he went home improved, and I did not. I was left in the cellar of his banker in the Corso, to be sent after him, and was never sent; and there I remain, admired by three nations and eaten by none, which is, I am told, the condition of a great deal of English virtue abroad.

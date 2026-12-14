@@ -1,0 +1,76 @@
+schema: 2
+id: letters-from-the-continent-4
+kind: book
+status: draft
+title: "Letters from the Continent, to My Sister at Norwich, Part IV"
+spine: "LOVIBOND · LETTERS"
+author: "Miss Anna Lovibond"
+date: { year: 1788, display: "Norwich, 1788" }
+
+stratum: 0
+class: 9
+division: 70
+mark: LOV
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [19, 12, 2.6]
+  mass_kg: 0.34
+  binding: "octavo letter-book in marbled boards with a green vellum spine, the letters pasted in on guards with their seals still attached, so that the book will not quite shut; LOVIBOND · LETTERS on a paper label, and the volume numeral (IV.1 to IV.19) in roman on a small plate at the head of the spine"
+  cover: "Boards papered in a brown-and-ochre marble like a pebbled stream, uniform with the others, the green vellum spine creased across the middle as if the book had been carried folded in a pocket. The last letter is pasted in loose at the back, its seal broken cleanly in two. A small paper label, LOVIBOND · LETTERS, and a plate at the head of the spine with the volume numeral."
+  condition: worn
+  colour: "marbled brown and green"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+set: { id: letters-from-the-continent, index: 4, of: 4 }
+room: map-gallery
+tells: [imprint-checks]
+
+text: |
+  *Venice, the 8th of May, 1788.* — Kitty, we came from Padua down the Brenta in the public boat, and over the lagoon in a gondola, which is a black coffin with a cushion in it, and very comfortable. Venice has no horses, no carts and no dust. It has bells instead, and the aunt counts them at night when she cannot sleep.
+
+  On Ascension Day the Doge went out in his great gilt galley to marry the sea, and threw a ring into it, and all the boats of Venice went after him like ducklings. The aunt wished to know what becomes of the rings. Our gondolier said the sea keeps them, being a wife, and laughed, and would not say more.
+
+  The aunt was taken to the glassworks at Murano by a man who wished to sell her a chandelier. We watched one workman blow a goblet in the time it takes to say the Creed, and another draw a glass swan out of a lump of fire with a pair of tongs and set it down on the bench, very gently, as if it might fly. The aunt bought the swan. The chandelier, she says, she will see in her dreams.
+
+  You ask whether I am changed. Mamma asks it too, in her postscript, in a way I do not like. I am browner. I speak three languages badly and English rather well. I can sit a mule. I have been carried down a mountain by singing men and up a volcano on my own feet. Tell Mamma I am not changed. I am only further.
+
+  *Verona, the 22nd of May.* — We came up from Venice by Vicenza to Verona, where there is an amphitheatre as whole as the day it was built, and used on Thursdays for a market. One may sit on the top ring among the cabbages and look down on a play that has been over fifteen hundred years. We were shown the tomb of Juliet, a stone trough in a garden, which the gardener uses for his hens. The aunt did not like to ask whether it was true.
+
+  *Trent, the 29th of May.* — This is the town where the great Council sat for eighteen years, and the church is still standing in which the bishops quarrelled, with a picture over the door of them doing it. The aunt, who is a Norwich Protestant to the soles of her shoes, took off her bonnet at the west door and put it on again at the sacristy. Our landlord gave us the wine of the district and said that it had never been condemned.
+
+  ---
+
+  *Innsbruck, the 9th of June.* — We came up out of Italy by the Brenner road, which climbs so gently that one is on the top before one has noticed, and the aunt was quite put out not to be carried. The inns have stoves like great tiled cupboards, and the beds are so high that the aunt goes up to hers by a chair.
+
+  From here we go across to the Lake of Constance, and so to Schaffhausen to see the great fall of the Rhine, and then down the river by boat as far as it will carry us. The aunt has had her purchases sent home by sea from Leghorn, all but the bust, which travels in the carriage facing backward, as if it did not care to see what was coming.
+
+  You ask whether I have missed you. Every day, Kitty, at about four in the afternoon, which is when we used to take the cat into the garden. I never told you that. I have found it out abroad, along with the price of mules and the Italian for chestnuts, and I think it is the most useful of the three.
+
+  *Constance, the 3rd of July.* — We crossed from Bregenz in a market-boat with a cargo of cheese, two Capuchin friars and a calf. The lake was as smooth as a plate. In the town they showed us the great hall where the Council sat, and the stone, they say, on which Master Hus stood to hear his sentence. The aunt walked round it twice and said nothing, which is her way of being moved.
+
+  *Strasbourg, the 16th of July.* — The cathedral has one tower and wishes it had two, but the one is a spire so thin and so high that one wonders how it stands. The storks nest on all the chimneys of the town and look down on the aunt as one looks at a bonnet. Inside is a great clock with a figure of Death who strikes the quarters, and a cock that crows at noon. The aunt, who believes in neither, watched it for an hour.
+
+  ---
+
+  *Mainz, the 21st of July.* — The fall at Schaffhausen is like a white hedge falling over all at once and never reaching the ground. Below Basle we took the water-diligence, and have come down the river a week, between vineyards, and castles on every rock, and towns that each have a toll-house and a man in it who wishes to see our passports and our dinner.
+
+  From Mainz to Coblenz the river goes through the mountains in a gorge, and the boatmen point out the rocks where boats are lost, the castles where knights were wicked, and the slopes where the wine is best, all in the same voice. Mr Pell would approve the castles. They are all in ruins, and the wickedness is over.
+
+  At Cologne the cathedral has stopped in the middle of being built, with a great wooden crane still standing on its tower, where it has stood, they say, three hundred years and more. Nobody takes the crane down, in case anyone should want to go on. The aunt thinks it very slovenly. I thought it the most hopeful thing I have seen in Germany.
+
+  *Brussels, the 8th of September.* — At a street corner they showed us a small bronze boy, in a fountain, doing what small boys do, of whom the town is very fond, and whom they dress in a coat and hat on feast days. The aunt averted her eyes. I took a good look, Kitty, in order to tell you, and he is not a bit ashamed. The lace-makers sit at their doors in the lanes behind the great square, and the aunt has bought three yards, and has not yet said what for.
+
+  ---
+
+  *Paris, the 22nd of September.* — We came round by Brussels and Paris for the aunt’s hat-maker, and I am sorry we did. Paris is not as it was. In July a hailstorm beat down the harvest, bread is dear, and the women at the bakers’ doors look at our carriage in a way they did not three years ago. The aunt has not bought a hat.
+
+  Everyone here talks of the Estates, which the King has called for next spring, in the cafés and the shops and on the stairs, and of nothing else. Nobody will tell me what they mean to do. Our landlord says they mean to mend everything. His wife says they mean to break it first. They are both very cheerful about it. I am not.
+
+  The aunt’s bust has been taken out of the carriage at last and set up in the hall of our hotel, to be looked at by the maid. It has been admired by a count, a dancing-master and a man who came about the drains. The aunt says it will go home by sea and stand in the hall at Norwich as if it had always been there. I think it will look like a Frenchman who has lost his way.
+
+  At the Palais-Royal on Sunday a man stood on a chair and read a pamphlet aloud to forty people, who listened as one listens to a sermon one means to act on. The watch came and asked him civilly to get down. He got down, and got up again on the other side of the arcade, and the watch went there. The aunt, who had been looking on from a bench, laughed for the first time in a week.
+
+  *Calais, the 4th of October.* — Kitty, your last has found me at Dessein’s. Mr Pell has asked, and you have said yes. Then I shall be home for it. Tell him the French are not wicked, only very busy, and that he had better be kind. I can see England, a white line low on the water. It is smaller than I left it. I mind less than I thought.

@@ -1,0 +1,81 @@
+schema: 2
+id: a-gazetteer-of-the-dogger-islands
+kind: book
+status: draft
+title: "A Gazetteer of the Dogger Islands"
+spine: "THE DOGGER ISLANDS"
+author: "the Dogger Islands Board"
+date: { year: 2174, display: "Grimsby, 2174" }
+
+stratum: 3
+divergence: { year: 2058, point: "Reef-stone is grown on purpose, and the North Sea states raise the Dogger Bank above the water again." }
+class: 9
+division: 50
+mark: DOG
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [22, 15, 0.6]
+  mass_kg: 0.12
+  binding: "each part a slim book in boards of pale grown reef-stone pressed as thin as card, faintly rough to the hand like a beach, flexible at the spine; the leaves of grey sea-paper; the part number in arabic on a sand-coloured plate at the head of the spine"
+  cover: "Thin pale boards of grown reef-stone, cream and sand-grey, with a fine gritty texture and tiny pores like a sponge’s, faintly cool and slightly salt to the smell. Traced in white across the front, a scatter of small island outlines on an open sea, some solid, some only dotted, as if not yet finished. A sand-coloured plate at the head of the spine carries the part number. The corners have worn smooth, like a pebble."
+  condition: sound
+  colour: "sand"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: map-gallery
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  This gazetteer lists the forty islands of the Dogger, grown on the Bank since the North Sea Accord of 2058, with each island’s age, height, harbour and population, and who holds its shore. The grounds still under water are listed at the back. The Board revises it every five years. The islands revise themselves more often.
+
+  An island is grown from reef-stone seeded on the shallows, where the Bank lies under fifteen to thirty metres of water. The stone rises about a third of a metre a year when it is fed and watched. It breaks the surface after forty to ninety years, and is then said to be born. Its age in this book is counted from its birth.
+
+  ---
+
+  Tail End. Age 61 years. Highest point 9 metres, at the old weather mast. Harbour on the lee side, sheltered except in north-easterlies. Population 340, mostly Dutch, with an English school on Tuesdays. Before it rose, the trawlermen called this ground the Tail End of the Bank. It is still the tail end. It is growing.
+
+  North West Rough. Age 75 years, the oldest island. Highest point 23 metres. Harbour sound in all weathers. Population 2,110. Shore held by the United Kingdom under the Accord, the hills by its people. The ground was named Rough for the trawls it tore, and the islanders keep a net on the harbour wall that the Bank took in 1961.
+
+  South West Patch. Age 70 years. Highest point 14 metres. Population 860, sheep 4,000. The reef-stone weathers to a light grey soil that grows good barley and better turnips. Ferries to Grimsby daily. The Patch was the trawlers’ favourite ground for plaice, and the islanders still eat more plaice than anyone thinks wise.
+
+  ---
+
+  Moorlog. Age 52 years. Highest point 6 metres. Population 190. The trawlers here used to bring up lumps of black peat in their nets, which they called moorlog, with the bones of deer, horses and mammoths, from when the Bank was dry land and people walked on it. The island’s museum keeps a bone harpoon point brought up in 1931.
+
+  The Gut. Two islands, East and West, ages 40 and 47 years, either side of the deep channel the trawlermen called Botney Gut. Population 610 between them. A cable ferry crosses every quarter-hour. The two islands do not agree about the timetable, and the Board has stopped printing one.
+
+  Shores are held by treaty, under the Accord. The old median lines run where they always ran, through water and now through land. On Cleaver, held jointly by the Netherlands and Germany, the line crosses the high street, and is painted on it in white. Children stand astride it. Adults step over it without looking.
+
+  Cleaver. Age 48 years. Highest point 11 metres. Population 1,430. The island has one post office with two counters under one roof, a Dutch one and a German one, and a single bell between them. The counters sell each other’s stamps and quarrel about the rate on Fridays. The school teaches in both languages, and the playground games are in neither.
+
+  Well Bank. Age 58 years. Highest point 7 metres. Population 270. The trawlermen named the ground for a deep hollow on its flank that took twice the usual warp. The islanders sank a well there in 2131, through the stone to a lens of fresh water that the island holds under it as a sponge holds a cup. Visitors are given a cup at the harbour, and told to drink it slowly.
+
+  Brown Ridge. Age 44 years. Highest point 8 metres. Population 400, on the Dutch shore. The reef-stone grew with a rusty tint from the iron in the Bank’s old sediments, and the island looks brown from the sea in every light, which the Dutch call cosy and the Board calls a survey note. The harbour is small and always full of eel-boats. The one hill carries a windmill, built in 2155 for no reason except that the islanders wanted one.
+
+  Kipper. Age 33 years. Highest point 4 metres. Population 60. No trawlerman’s name was known for this ground, so the first families chose one, and chose it for their dinner. The island’s one industry is a smokehouse on the harbour wall, which has not gone cold since it was lit. The smoke is seen from the Grimsby ferry before the island is. The Board has asked for a better name every five years, and been refused every time.
+
+  Washday. Four small islands in a line, ages 21 to 29 years, none higher than 3 metres. Population 22, all on the largest. From the sea, with a pennant on every weather mast and a north-easterly blowing, they look like linen on a line, and the islanders named them out of plain accuracy. The three empty islands are used for drying nets. The fourth, in summer, is used for drying people.
+
+  ---
+
+  The islands fish, farm, keep weather masts and grow more stone. Every island has a school, a harbour light and a Board office, which on the smaller islands is the same room. By Board rule each island keeps the name the trawlermen gave its ground, where one is known. Where none is known, the islanders choose, and usually choose a joke.
+
+  The Register of Births is kept at the Board office in Grimsby, in a book and not on a screen, by Board rule. Each entry gives the date the stone first broke the surface at low water, the depth of the water the day before, the weather, and the name of whoever named the island, with a line left for objections. Objections are few. The commonest is that the stone was there already, which the Board has ruled is true of everything.
+
+  North-easterlies are the islands’ weather. A young island is low and the sea goes over it in a gale, and it may lose a year’s growth in a night. Islanders say an island is not born until it has been knocked down once and got up again. The Board does not use this definition. Most of the Board was born on islands.
+
+  Every island raises a weather mast within a year of its birth, and the mast is the first thing built on it. The Board supplies the mast and the islanders supply their opinions about where it should stand. Wind, pressure and the height of the sea over the shore are logged every hour and sent to Grimsby, where they have been added up since the Accord. The oldest log, North West Rough’s, is kept in the school, and the children are taught to read it.
+
+  Terns come to a new island before anyone else, in its first summer, and nest on the bare stone as though they had been consulted. Seals follow in the second year, hauling out on the lee shore, and by the fifth the Board counts both in its return. A visitor landing between May and August is asked to keep to the harbour side. The terns have not signed the Accord, and defend the rest of the shore with some skill.
+
+  Under the water, still growing: the Hills, expected about 2190; the Outer Silver Pit, slow, as the ground is deep; Klondyke, named by trawlermen for a rush on cod; and eleven seedings with numbers but not yet names. The Board’s survey ship sounds each of them every spring and posts the depths in Grimsby.
+
+  When an island breaks the surface, the Board asks the oldest trawlerman living to come out and name it. There are not many left. The last one asked to be taken out to the Hills’ survey buoy early, while he could, in a borrowed boat, looked over the side at the stone coming up through the green, and said it already had a name. It had.
+variants:
+  - paragraph: 3
+    text: |
+      Tail End. Age 61 years. Highest point 9 metres, at the old weather mast. Harbour on the lee side, sheltered except in north-easterlies. Population 352, mostly Dutch, with an English school on Tuesdays. Before it rose, the trawlermen called this ground the Tail End of the Bank. It is still the tail end. It is growing.

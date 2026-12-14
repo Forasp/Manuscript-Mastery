@@ -1,0 +1,71 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_DreamGalleryShortStaircase_0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.679464,
+        0.266511,
+        0.468353
+      ],
+      "pos": [
+        -0.001225,
+        0.266321,
+        -0.675291
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_DreamGalleryShortStaircase_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.665395,
+        0.257384,
+        0.549958
+      ],
+      "pos": [
+        -0.006565,
+        0.808471,
+        -0.078389
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_DreamGalleryShortStaircase_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.689432,
+        0.266119,
+        0.619536
+      ],
+      "pos": [
+        0.000209,
+        1.332758,
+        0.523937
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

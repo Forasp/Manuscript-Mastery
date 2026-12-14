@@ -1,0 +1,76 @@
+schema: 2
+id: the-law-said-at-the-thing
+kind: book
+status: draft
+title: "The Law Said at the Thing of Garðar: Notes of a Lawspeaker of the Eastern Settlement"
+title_original: "Lögsaga á Garðaþingi"
+spine: "LOGSAGA"
+author: "Hrafn Sölvason, lawspeaker of the Eastern Settlement"
+date: { year: 1655, display: "Garðar, the Eastern Settlement, 1655" }
+
+stratum: 2
+divergence: { year: 1408, point: "The Norse of Greenland are not abandoned, and the Eastern Settlement still ships walrus ivory to Bergen." }
+class: 1
+division: 40
+mark: SOL
+form: ""
+
+language: old-norse
+physical:
+  dimensions_cm: [17, 13, 2.2]
+  mass_kg: 0.45
+  binding: "fifteen small books in boards of driftwood covered with sealskin dyed a deep brown, sewn with sinew, a bone toggle on a thong to close each; LOGSAGA burnt into a leather tab at the head of the spine, and the part number in arabic on a small plate beside it"
+  cover: "A squat little book in sealskin dyed a deep, glossy brown, the short hair still on it and lying all one way, so that it is smooth to stroke downwards and rough the other. The boards beneath are driftwood, slightly warped, and one corner shows bare silvered grain. A thong of hide wound twice about the book ends in a toggle of yellowed bone. A tab of pale leather at the head of the spine has LOGSAGA burnt into it in small runic-looking capitals."
+  condition: worn
+  colour: "deep brown"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: memory-theatre
+tells: [imprint-wrong]
+
+text: |
+  *The notes of Hrafn Sölvason, lawspeaker of the Eastern Settlement, written at Garðar in the winter of 1655 because the steward asked for them, so that the Company in Bergen may know what is said on the slope at the summer Thing and need not send a man to hear it.*
+
+  A law that is said is heard by every farmer on the slope, and corrected by half of them. That is why it is said. The Bergen men bring the King’s law on a sheet; I learn it in a night and fit it to ours by its sound. A law that will not alliterate will not be kept.
+
+  The farmers of all the fjords come to the summer Thing with their tents and their quarrels. When the steward’s man has set the Thing and the booths are up, I stand on the rock below the home-field and say the law, the whole of it, from the hay-law to the ship-law, in one long day, with ale at noon and a bench for my knees after.
+
+  The Thing runs to five days, and the law is one of them, the second, once the steward’s man has set the Thing and the booths are standing. Those who have come furthest take the best places on the slope, for the law is not shouted; it is said at the pitch of a man talking across a table, and the slope carries it. I have said the law to four hundred and been heard at the back, and to forty in a wet year and been heard no better.
+
+  ---
+
+  I learned it as a boy, sitting behind the old man’s bench at the Thing, where the law could be heard and the boy not seen. The old man would not teach me. He said a law cannot be taught, only overheard. I overheard it for some summers, and then one winter evening I said the hay-law to the cows, all of it, and the cows made no objection.
+
+  The law is learned by its sound. Every section has its beat and its letters. The hay-law is all *m* and *h*: meadow and mowing, hay and hired hand. In the ship-law the *k* knocks like oars, keel and cargo and kin. If a word is wrong the beat is wrong, and a lawspeaker feels it in his feet before he hears it.
+
+  I have only one rule of the voice. Do not hurry the hay-law, because the farmers are slow and fond of it, and do not draw out the ship-law, because the farmers are quick and have a boat to catch. The beat will tell you. A lawspeaker who has the beat in his feet need decide nothing; he has only to keep his place in it, as a man at an oar keeps his place in the boat.
+
+  Leave out a word and the slope tells you. There is always a farmer, mostly from the outer fjords, who has one section by heart because it is the section his quarrel lives in, and he stands up and shouts the missing word before I have finished leaving it out. I say the line with the word, and he sits down, having had his summer.
+
+  There is a section of the law about driftwood and whales that is the oldest part, and the part I like best. It says that a whale cast up on a man’s shore is his if it is fewer than three days dead when he finds it, and shared with his neighbours if more, and that nobody shall ask the whale. Nobody has ever found a whale fewer than three days dead. The steward asks me each year to explain it to Bergen, and each year I say that Bergen has never found a whale and need not trouble itself.
+
+  Hunting-rights are the quarrel of every second summer. A farmer on the outer shore has taken seal from the inner skerries for twenty years, and a farmer of the inner shore says he has not, and the law says that seal goes with the shore it is seen from. They stand on the slope with their witnesses and tell me the colour of the sea. I say the law, the whole of it, as always, and let it fall where it falls, and neither of them will agree that it did.
+
+  ---
+
+  The King’s laws come up in the Company’s ship, on a sheet, in the Danish of the King’s council. They are short and plain and have no beat at all. The steward reads the sheet to me on the shore. I take it home and learn it in a night, and in the same night I make it alliterate, so that the farmers will hear it as law and not as news.
+
+  The sheet of 1649 said that the tithe of walrus tusk is to be paid to the Company before the ship sails. I said it at the Thing as: *Tusk to the tithe and the tithe to the trader, before keel leaves cove.* The steward says that is not what the sheet says. The farmers say that is what the law says. They pay it, so I think they are right.
+
+  There is a man at the Company’s warehouse who does not like it. He is the steward’s clerk, a Dane, and he says a law that changes with the voice is no law. I asked him whether the sheet from Bergen changes with the paper. He said no. I said then that was what was wrong with the sheet, and gave him a cup of ale, and he has been civil since.
+
+  In the summer of 1652 the ship was late. The Thing was set, and when I stood on the second day to say the law the farmers would not let me begin, for there was a quarrel over the price of iron, and everyone knew the King had sent a new law on it, and the law was somewhere on the sea with the ship.
+
+  ---
+
+  So they asked me what Bergen would have said. A lawspeaker says the law; he does not make it. But the slope was full, and the hay was waiting, and the ship was not. I sat on the rock half the day. Then I said what I thought a council of tired men in Bergen would say about iron, and made it alliterate, and the farmers kept it.
+
+  The ship came in at the autumn gathering with the King’s sheet. It said nearly what I had said, at a higher price and with no beat. The steward read it to me on the shore and asked which law the Settlement would keep. I said: the one it heard. He has written to Bergen. Bergen has not written back, which in Bergen is consent.
+
+  Since then the farmers of the outer fjords have asked me to say the iron-law twice, to be sure of it, and I have said it twice, and the second time somebody always corrects it. The steward took notice of this. He asked whether a law that is corrected the second time was a law the first. I said that was exactly the question that had troubled the King’s council for some years, and that they might consult me at their leisure.
+
+  At the end of the day, when the last section is said and the sun is on the water, the farmers do not clap. They stand, and each of them goes to his own tent and says a line of it to himself, whichever line was his, as a man touches the post of his own door. I have watched four hundred men do it at once, quietly, in the evening, with the whole slope murmuring. I have never been so proud of anything, and I have never told the steward.
+
+  The steward wanted this written, and it is, but a written law is one nobody shouts at. While I have breath I will say ours on the slope, and some farmer from the outer fjords will stand up and correct me, and that is how a law is kept here: not by the man who says it, but by the men who will not let him say it wrong.

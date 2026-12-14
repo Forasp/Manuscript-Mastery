@@ -1,0 +1,239 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_Bookcase_FlettShelves_2_Oversize_Back",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.401793,
+        0.98,
+        0.016
+      ],
+      "pos": [
+        -0.003405,
+        1.165,
+        -0.016
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_FlettShelves_2_Oversize_Plinth",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.401793,
+        0.0925,
+        0.630029
+      ],
+      "pos": [
+        -0.003405,
+        0.0925,
+        -0.630029
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_FlettShelves_2_Oversize_Shelf0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.401793,
+        0.0125,
+        0.457816
+      ],
+      "pos": [
+        -0.003405,
+        0.1975,
+        -0.477816
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_FlettShelves_2_Oversize_Shelf1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.401793,
+        0.0125,
+        0.457816
+      ],
+      "pos": [
+        -0.003405,
+        0.6625,
+        -0.477816
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_FlettShelves_2_Oversize_Shelf2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.401793,
+        0.0125,
+        0.457816
+      ],
+      "pos": [
+        -0.003405,
+        1.1275,
+        -0.477816
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_FlettShelves_2_Oversize_Shelf3",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.401793,
+        0.0125,
+        0.457816
+      ],
+      "pos": [
+        -0.003405,
+        1.385,
+        -0.477816
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_FlettShelves_2_Oversize_Shelf4",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.401793,
+        0.0125,
+        0.457816
+      ],
+      "pos": [
+        -0.003405,
+        1.6425,
+        -0.477816
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_FlettShelves_2_Oversize_Shelf5",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.401793,
+        0.0125,
+        0.457816
+      ],
+      "pos": [
+        -0.003405,
+        1.9,
+        -0.477816
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_FlettShelves_2_Oversize_SideL",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.141309,
+        1.2,
+        0.558785
+      ],
+      "pos": [
+        0.539697,
+        1.2,
+        -0.558785
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_FlettShelves_2_Oversize_SideR",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.137904,
+        1.2,
+        0.536008
+      ],
+      "pos": [
+        -0.543102,
+        1.2,
+        -0.536008
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_FlettShelves_2_Oversize_Top",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.401793,
+        0.1275,
+        0.630029
+      ],
+      "pos": [
+        -0.003405,
+        2.2725,
+        -0.630029
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

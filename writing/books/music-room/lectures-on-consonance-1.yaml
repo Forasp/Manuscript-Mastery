@@ -1,0 +1,77 @@
+schema: 2
+id: lectures-on-consonance-1
+kind: book
+status: draft
+title: "Lectures on Consonance, Read at Gresham College in Bishopsgate, Part I: Of the Ear and the Number"
+spine: "CONSONANCE"
+author: "Dr Richard Wythes, Gresham Professor of Music"
+date: { year: 1698, display: "London, 1698" }
+
+stratum: 0
+class: 7
+division: 10
+mark: WYT
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [18.5, 11.5, 0.8]
+  mass_kg: 0.16
+  binding: "the first of three slim octavos in speckled brown calf, printed for the Professor by a Bishopsgate printer on a rag paper with a faint grey cast, a folding plate of a monochord on a bench, the long box and its single string drawn in profile; CONSONANCE in gilt on the spine, and the volume numeral (I.1 to I.19) in roman on a small plate at the head of the spine"
+  cover: "A thin octavo in brown calf speckled darker all over with acid, as if a fine rain had fallen on it, the corners rubbed to the board. A single gilt rule runs round the edge of the front cover, and nothing else. On the spine CONSONANCE in small gilt capitals between two raised bands. A folded plate is tucked so tightly at the back that it has bowed the rear board."
+  condition: worn
+  colour: "brown"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: lectures-on-consonance, index: 1, of: 3 }
+room: music-room
+tells: [imprint-checks]
+
+text: |
+  *The first of three lectures on consonance, read in the hall of Gresham College in Bishopsgate in Easter term, 1698, by the Professor of Music, and printed at his own charge, because nobody else wrote them down.* Present: a mercer of Cheapside; two apprentices sent by their master to improve themselves; a Fellow of the Royal Society, who came in for the fire; and, it being wet, a good many people out of the rain.
+
+  Consonance is the agreeing of sounds. Two sounds heard together either sit quietly side by side, like two men on a bench who know each other, or they jostle. The first we call concord and the second discord. Every one of you knows the difference already, the mercer as well as I. You knew it before you could speak. My question this term is how.
+
+  The ancients say Pythagoras heard a smith’s hammers agree, and went home and weighed them. I have asked three smiths, in Shoe Lane and at Cow Cross. They say hammers do not agree, and if they did no smith would weigh them, having work to do. I tell the story because you expect it. I do not believe it.
+
+  ---
+
+  But the story carries a claim, and the claim is serious: that a concord is a number. What pleases us in two sounds agreeing, on this opinion, is a proportion hidden in the string or the pipe, which the mind counts without knowing that it counts. It is the opinion of the learned, and of most of the gentlemen who meet upstairs on Wednesdays. It is a very beautiful opinion.
+
+  I shall give you no numbers this term. Not because I have none; I have a commonplace-book full of them. But I have seen what a man does with a number. He writes it in his pocket-book and goes home believing he has the music, as a man who has the receipt believes he has the pudding. You have ears. We shall use them.
+
+  Consider the ear’s side first. A boy of nine in the choir at Paul’s knows a concord from a discord and could not tell you what a proportion is. A Thames waterman who never saw a page of music will rest on his oars to tell you that the fiddler in the next boat is out. Neither has counted anything. Both are right.
+
+  ---
+
+  Then the number’s side. The ear is easily fooled. Give me three days of a cold and I cannot tell a concord from a cart going by. Two sounds that please me on a fine morning grate on me after a bad dinner. The number does not catch cold, and it does not dine. That is its whole recommendation, and I grant it.
+
+  My own opinion is this: that the number may be the cause, and the ear is the judge. The statutes of England are written in a book, and the jury still sits. If the number says that two sounds agree, and a jury of honest ears says they do not, I am for the jury, and the number may appeal.
+
+  A small trial, which you may repeat at home. Before you came in I blew two pipes from a toyman in Cheapside, one after the other and then together, in this empty hall, and the porter said at once that the second time they were friends. Then I had the door opened, and a dray came by on the cobbles, and I blew them again. Nobody could tell me whether they agreed, and the porter said it was the dray’s fault.
+
+  The words are older than the argument. *Concord* is the Latin for hearts together, and *discord* hearts apart, and the Romans meant by them what they meant at a supper. The English word for a discord on a string is *jar*, which is also what a cart does on a bad road and a husband does to a wife. Whoever named these things had been listening a long time before Pythagoras.
+
+  Take the street outside. At noon in Bishopsgate Street there are the cries of the sellers, the carts, a dozen church clocks disagreeing, and a dog, and from all this the ear picks the one thing it wants, which is generally a pie. That is a labour of judging that no instrument can do. It is why I put the ear first, and ask the number to wait on the step.
+
+  Nobody taught you to hear. A nurse who sings to a child has an answer from it within the month, a little wide of the mark, but kept near it as a boat is kept near a quay. The child has heard no proportion and read no book. It is already making a concord, and it will go on making them, and unmaking them, when it is a man, a fiddler, or a mercer.
+
+  It is said that dogs howl when the organ plays, and I have known the Fellow’s dog do so at the chapel of the Temple. I do not conclude that the dog counts, or that the organ is a discord to dogs. I conclude that some creatures are better judges of a church than their masters. We cannot ask the dog which sounds it likes, and I note that the dog has not asked us.
+
+  When I read again I shall speak of strings, which is where the number is said to live, and where you may watch it shake. Bring a viol if you have one. Bring nothing if you have not. The College has a monochord, a single string on a long box, that has stood in that corner since before I was born and wants exercise.
+
+  ---
+
+  The mercer asked whether, if concord is agreement, a married couple is a concord. I said it depended on the couple. He said his own did not bear examining by number. The hall laughed, and the Fellow woke, and asked whether we had come to the proportions yet. I said no, and he went back to sleep, content.
+
+  One of the apprentices asked whether a sound could be a discord to one man and a concord to another. I said yes, and that it was the best question put to me in this hall since I took the chair, and that I should answer it in the third lecture, if he would come back. His master, he said, would send him.
+
+  A woman who had come in from the rain asked whether the lecture was over, since the rain was. I said very nearly. She said she had liked the part about the smiths, her husband being one, and that he would not weigh his hammers for any philosopher living. I said that was my opinion of smiths exactly, and we parted friends.
+
+  A seamstress who sat at the back, with her work, asked whether silence was a concord or a discord. I said it was the best of all concords, and that she might have the whole of it as soon as I had done. She laughed and went on with her seam. The hall, I think, took it as a hint.
+
+  The Fellow’s young clerk asked whether the Professor could write concord down so that any man might know it by reading. I said I could, and that it would be bad for the Professor, who would then have no lecture, and worse for the reader, who would have no ears. He wrote it down anyway, on his cuff.
+
+  The second apprentice asked whether he might bring a flute to the next lecture, since his master had given leave for the evening. I said he might, on condition that it be carried and not played. He said that was the condition on which his master had lent it. The hall was by then so well disposed that it laughed at everything, and I did nothing to stop it.

@@ -1,0 +1,56 @@
+schema: 2
+id: the-letter-that-came-back
+kind: book
+status: draft
+review: [orcadian-reader]
+title: "A Letter to the Keeper Who Writes in Green, Burned"
+spine: ""
+author: "Morgan Flett, the Eleventh Keeper"
+date: { year: null, display: "the Margin, house-year 38 of the Eleventh Keeping; the back later" }
+
+stratum: 0
+class: 9
+division: 47
+mark: FLE
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [23, 15, 0.1]
+  mass_kg: 0.006
+  binding: "none: a single sheet of cream laid paper with the house’s open-hand watermark, folded in three; one long edge burned away in a brown scalloped line, the char gone soft and cold; the burn took the margin and none of the writing; written in soft pencil on the front and a few lines on the back; no wrapper, no label; cool to the touch"
+  cover: "A single folded sheet of cream paper lying among smouldering books on a scorched stone floor, and plainly not one of them: no smoke rises from it. One long edge is burned away in a wavering brown line, as if it had been held in a flame and snatched back, and the paper is browned a finger’s width in from the burn. Through the fold, close lines of soft grey pencil in a small upright hand. Nothing written on the outside."
+  condition: worn
+  colour: "cream, scorched brown"
+
+length: fragment
+drop_cap: false
+yield: { read: 2, shelve: 1 }
+teaches: [place:the-letter-that-came-back]
+teaches_at: { "place:the-letter-that-came-back": 7 }
+clues: [C-32, C-15]
+puzzles: [ash-stack.the-cool-letter]
+room: chronicle-stacks
+found_in: ash-stack
+tells: [imprint-checks]
+
+text: |
+  House-year 38. Wind none. The Keepers' Study, late; one lamp.
+
+  Dear green hand,
+
+  *Write the call number inside the front board as well. Spines rub. Boards don’t.*
+
+  I have, in some thousands of books now. Tonight I want to write something of my own where it won’t rub off, and this sheet is the nearest board.
+
+  At the light I never minded being the only one. This is not like that. I mind. I turn pages to see whether you have been there since. I have caught myself writing *you* in the log where I meant *the house*.
+
+  There is a word for it. I have kept off it for years, the way a boat keeps off a skerry. Tonight I mean to steer straight for it, and
+
+  ---
+
+  *On the back, in a later pencil:*
+marginalia:
+  - hand: flett
+    after_paragraph: 7
+    text: "Burned it in the range that night. By first light it was in the Drop’s hopper, edge scorched, smelling of smoke. The house won’t let me lose even this. So: under the Ash Stack’s door, where burned things go. Wind none."

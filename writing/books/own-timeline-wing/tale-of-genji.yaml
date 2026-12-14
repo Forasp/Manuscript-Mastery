@@ -1,0 +1,83 @@
+schema: 2
+id: tale-of-genji
+kind: book
+status: draft
+review: [japanese-reader]
+title: "The Tale of Genji"
+title_original: "源氏物語 (Genji Monogatari)"
+spine: "GENJI MONOGATARI"
+author: "Murasaki Shikibu"
+date: { year: 1010, approx: true, display: "Kyoto, c. 1010; Suematsu Kenchō’s translation, London, 1882" }
+
+stratum: 0
+class: 8
+division: 40
+mark: MUR
+form: ""
+
+language: japanese
+physical:
+  dimensions_cm: [22, 14.5, 3.5]
+  mass_kg: 0.6
+  binding: "a house fair copy: plain dove-grey cloth over boards, the open-hand watermark in every leaf"
+  cover: "A plain grey board, the title stamped in black capitals: GENJI MONOGATARI. A plump octavo, heavier than it looks."
+  condition: pristine
+  colour: "dove grey"
+
+length: excerpt
+yield: { read: 2, shelve: 1 }
+room: own-timeline-wing
+tells: [imprint-checks]
+source:
+  edition: "Genji Monogatari, translated by Suyematz Kenchio (Suematsu Kenchō), first published London: Trübner, 1882; text as reprinted in Japanese Literature, including Selections from Genji Monogatari and Classical Poetry and Drama of Japan, with critical and biographical sketches by Epiphanius Wilson, revised edition, New York: The Colonial Press, 1900; ch. I, “The Chamber of Kiri”; later paragraphs from the rest of the first chapter (Kiri-Tsubo): the mother's answer, the Emperor's nights, the young Prince's education and the Corean physiognomist, the naming of the house of Gen"
+  url: "https://gutenberg.pglaf.org/1/9/2/6/19264/19264-8.txt"
+  licence: public-domain
+  translator: "Suematsu Kenchō (d. 1920)"
+
+text: |
+  In the reign of a certain Emperor, whose name is unknown to us, there was, among the Niogo and Kôyi of the Imperial Court, one who, though she was not of high birth, enjoyed the full tide of Royal favor. Hence her superiors, each one of whom had always been thinking—“I shall be the *one*,” gazed upon her disdainfully with malignant eyes, and her equals and inferiors were more indignant still.
+
+  […]
+
+  Some days passed, and due requiem services were carefully performed. The Emperor was still plunged in thought, and no society had attractions for him. His constant consolation was to send messengers to the grandmother of the child, and to make inquiries after them. It was now autumn, and the evening winds blew chill and cold. The Emperor—who, when he saw the first Prince, could not refrain from thinking of the younger one—became more thoughtful than ever; and, on this evening, he sent Yugei-no Miôbu to repeat his inquiries. She went as the new moon just rose, and the Emperor stood and contemplated from his veranda the prospect spread before him. At such moments he had usually been surrounded by a few chosen friends, one of whom was almost invariably his lost love. Now she was no more. The thrilling notes of her music, the touching strains of her melodies, stole over him in his dark and dreary reverie.
+
+  The Miôbu arrived at her destination; and, as she drove in, a sense of sadness seized upon her.
+
+  The owner of the house had long been a widow; but the residence, in former times, had been made beautiful for the pleasure of her only daughter. Now, bereaved of this daughter, she dwelt alone; and the grounds were overgrown with weeds, which here and there lay prostrated by the violence of the winds; while over them, fair as elsewhere, gleamed the mild lustre of the impartial moon. The Miôbu entered, and was led into a front room in the southern part of the building. At first the hostess and the messenger were equally at a loss for words. At length the silence was broken by the hostess, who said:—
+
+  ---
+
+  “Already have I felt that I have lived too long, but doubly do I feel it now that I am visited by such a messenger as you.” Here she paused, and seemed unable to contend with her emotion.
+
+  “When Naishi-no-Ske returned from you,” said the Miôbu, “she reported to the Emperor that when she saw you, face to face, her sympathy for you was irresistible. I, too, see now how true it is!” A moment’s hesitation, and she proceeded to deliver the Imperial message:—
+
+  “The Emperor commanded me to say that for some time he had wandered in his fancy, and imagined he was but in a dream; and that, though he was now more tranquil, he could not find that it was only a dream. Again, that there is no one who can really sympathize with him; and he hopes that you will come to the Palace, and talk with him. His Majesty said also that the absence of the Prince made him anxious, and that he is desirous that you should speedily make up your mind. In giving me this message, he did not speak with readiness. He seemed to fear to be considered unmanly, and strove to exercise reserve. I could not help experiencing sympathy with him, and hurried away here, almost fearing that, perhaps, I had not quite caught his full meaning.”
+
+  So saying, she presented to her a letter from the Emperor. The lady’s sight was dim and indistinct. Taking it, therefore, to the lamp, she said, “Perhaps the light will help me to decipher,” and then read as follows, much in unison with the oral message: “I thought that time only would assuage my grief; but time only brings before me more vividly my recollection of the lost one. Yet, it is inevitable. How is my boy? Of him, too, I am always thinking. Time once was when we both hoped to bring him up together. May he still be to you a memento of his mother!”
+
+  Such was the brief outline of the letter, and it contained the following:—
+
+  “The sound of the wind is dull and drear
+  Across Miyagi’s dewy lea,
+  And makes me mourn for the motherless deer
+  That sleeps beneath the Hagi tree.”
+
+  She put gently the letter aside, and said, “Life and the world are irksome to me; and you can see, then, how reluctantly I should present myself at the Palace. I cannot go myself, though it is painful to me to seem to neglect the honored command. As for the little Prince, I know not why he thought of it, but he seems quite willing to go. This is very natural. Please to inform his Majesty that this is our position. Very possibly, when one remembers the birth of the young Prince, it would not be well for him to spend too much of his time as he does now.”
+
+  […] From the time of my child’s birth, her father always looked forward to her being presented at Court, and when dying he repeatedly enjoined me to carry out that wish. You know that my daughter had no patron to watch over her, and I well knew how difficult would be her position among her fellow-maidens. Yet, I did not disobey her father’s request, and she went to Court. There the Emperor showed her a kindness beyond our hopes. For the sake of that kindness she uncomplainingly endured all the cruel taunts of envious companions. But their envy ever deepening, and her troubles ever increasing, at last she passed away, worn out, as it were, with care. When I think of the matter in that light, the kindest favors seem to me fraught with misfortune. Ah! that the blind affection of a mother should make me talk in this way!”
+
+  “The thoughts of his Majesty may be even as your own,” said the Miôbu. “Often when he alluded to his overpowering affection for her, he said that perhaps all this might have been because their love was destined not to last long. And that though he ever strove not to injure any subject, yet for Kiri-Tsubo, and for her alone, he had sometimes caused the ill-will of others; that when all this has been done, she was no more! All this he told me in deep gloom, and added that it made him ponder on their previous existence.”
+
+  […] On the return of the Miôbu she found that the Emperor had not yet retired to rest. He was really awaiting her return, but was apparently engaged in admiring the Tsubo-Senzai—or stands of flowers—which were placed in front of the palaces, and in which the flowers were in full bloom. With him were four or five ladies, his intimate friends, with whom he was conversing. In these days his favorite topic of conversation was the “Long Regret.” Nothing pleased him more than to gaze upon the picture of that poem, which had been painted by Prince Teishi-In, or to talk about the native poems on the same subject, which had been composed, at the Royal command, by Ise, the poetess, and by Tsurayuki, the poet. And it was in this way that he was engaged on this particular evening.
+
+  […] The Emperor strove in vain to repress his own emotion; and old memories, dating from the time when he first saw his favorite, rose up before him fast and thick. “How precious has been each moment to me, but yet what a long time has elapsed since then,” thought he, and he said to the Miôbu, “How often have I, too, desired to see the daughter of the Dainagon in such a position as her father would have desired to see her. ‘Tis in vain to speak of that now!”
+
+  […] Now the picture of beautiful Yô-ki-hi, however skilful the painter may have been, is after all only a picture. It lacks life and animation. Her features may have been worthily compared to the lotus and to the willow of the Imperial gardens, but the style after all was Chinese, and to the Emperor his lost love was all in all, nor, in his eyes, was any other object comparable to her. Who doubts that they, too, had vowed to unite wings, and intertwine branches! But to what end? The murmur of winds, the music of insects, now only served to cause him melancholy.
+
+  […] When he rose in the morning he would reflect on the time gone by when “they knew not even that the casement was bright.” But now, too, he would neglect “Morning Court.” His appetite failed him. The delicacies of the so-called “great table” had no temptation for him. Men pitied him much. “There must have been some divine mystery that predetermined the course of their love,” said they, “for in matters in which she is concerned he is powerless to reason, and wisdom deserts him. The welfare of the State ceases to interest him.” And now people actually began to quote instances that had occurred in a foreign Court.
+
+  […] From this time the young Prince took up his residence in the Imperial palace; and next year, at the age of seven, he began to learn to read and write under the personal superintendence of the Emperor. He now began to take him into the private apartments, among others, of the Koki-den, saying, “The mother is gone! now at least, let the child be received with better feeling.” And if even stony-hearted warriors, or bitter enemies, if any such there were, smiled when they saw the boy, the mother of the heir-apparent, too, could not entirely exclude him from her sympathies. This lady had two daughters, and they found in their half-brother a pleasant playmate. Every one was pleased to greet him, and there was already a winning coquetry in his manners, which amused people, and made them like to play with him.
+
+  […] About this time there arrived an embassy from Corea, and among them was an excellent physiognomist. When the Emperor heard of this, he wished to have the Prince examined by him. It was, however, contrary to the warnings of the Emperor Wuda, to call in foreigners to the Palace. The Prince was, therefore, disguised as the son of one Udaiben, his instructor, with whom he was sent to the Kôro-Kwan, where foreign embassies are entertained.
+
+  […] And now he took more and more pains with his education in different branches of learning; and the more the boy studied, the more talent did he evince—talent almost too great for one destined to remain in a private station. Nevertheless, as we have said, suspicions would have been aroused had Royal rank been conferred upon him, and the astrologists, whom also the Emperor consulted, having expressed their disapproval of such a measure, the Emperor finally made up his mind to create a new family. To this family he assigned the name of Gen, and he made the young Prince the founder of it.

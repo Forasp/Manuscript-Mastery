@@ -1,0 +1,68 @@
+schema: 2
+id: a-street-book-of-the-low-city
+kind: book
+status: draft
+title: "A Street-Book of the Low City, as Walked by Lamp"
+spine: "THE STREET-BOOK"
+author: "the Guild of Lamplighters of the Low City"
+date: { year: null, display: "the Low City, in the Guild’s own reckoning, the year the new oil came" }
+
+stratum: 1
+class: 9
+division: 50
+mark: LOW
+form: ""
+
+language: lamplighters-cant
+physical:
+  dimensions_cm: [16, 8, 1]
+  mass_kg: 0.1
+  binding: "each round a narrow pocket-book in oiled black linen over thin boards, with a brass ring at the head to hang it from a belt; the leaves written in short upright strokes with a flame mark after every street name; a gilt flame tooled on each front that flickers in candlelight from brass to amber to white; the round numeral in roman on a flame-shaped plate at the head of the spine"
+  cover: "A tall, narrow pocket-book in black linen gone stiff and glossy with lamp oil, smelling faintly of it, the corners rubbed grey. A brass ring at the head, worn bright on the inside where it has hung from a belt. On the front a single small gilt flame, which under a moving candle seems to lean and catch and settle, shifting from brass to amber to a sharp white. A flame-shaped brass plate at the head of the spine carries the round numeral."
+  condition: worn
+  colour: "oiled black"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: map-gallery
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  The Low City as the Guild walks it, round by round, from the first lamp at dusk to the last. Each street is set down in the order of its lighting, with its lamps, its corners where the dark comes early, and its manners. In the year the new oil came up the river, the light changed, and the corners moved. This book is the city as it is now.
+
+  Round of the Tanners’ Steps. Begin at the well-head, lamp one, and go down. Lamp four leans; it has always leaned and will not be straightened. At lamp seven the street turns and the dark waits round the corner like a dog that knows you. Light seven quickly. The widow at the top leaves her shutter open. Nod.
+
+  Round of Mint Street, both sides, and the steps down to the water, given to Ottery Fane. Light the north side going down and the south side coming up, so that the street is never dark at both ends. The last lamp stands at the water and lights the river more than the steps. The boatmen like it. Ottery Fane does not take their thanks, but takes their fish.
+
+  ---
+
+  Round of Candle Lane, from the fish-stairs to the chandler’s, given to Bel Tansy. Eleven lamps. The chandler lights his own window and asks that lamp eleven be lit after it, never before, as a matter of trade. The new oil burns whiter than the old, and the lane is ashamed of its walls. Bel Tansy has asked for whitewash.
+
+  Round of the Ninety Steps, given to Small Jem Coil, a lamp to every third step. Thirty lamps. Light them going up, for coming down in the dark is how a lighter breaks a leg. Steps forty to forty-five are where the dark gathers in the new light, because the new oil throws harder shadows. Jem has added a lamp there. The Guild has allowed it.
+
+  Round of Long Fathom Street, given to the Widow Harrow, where the fog sits. Light it early and light it twice, the second time an hour after the first, for the fog eats the flame from below. Forty years, and never a lamp out. When the fog is thick she walks it with one hand on the wall, counting.
+
+  Round of Cooper Street, the long side only, given to Hob Pelter. Fourteen lamps, one for each cooper’s yard. Light them at the first bell, for the coopers close their gates at the second, and a lamp lit late shows nothing but the gate. The new oil smells in the yards of the stored casks, and Hob says the street smells like a wine-cellar thinking it over. Nobody has complained.
+
+  Round of Gull Alley and Tallow Wharf, given to Maud Siskin. Nine lamps, and the wharf lamps stand on iron poles that the river leans against at spring tides. Light the alley first, then run the wharf with the tide behind you. The lamp at the wharf’s end was put out by gulls four times in one winter, and Maud left it unlit the fifth time to see what the gulls wanted. She has not found out.
+
+  Round of Pewter Street, given to Tobit Gannet. Eight lamps. Every pewterer’s window throws back the lamp opposite, so that a lit street shows twice as many flames as it has, and a stranger will stop to count them. Let him count. Light the lamp at the Hallmark Arch last, for it was lit last under the old oil, and the arch is particular.
+
+  Round of the Bell Yard, given to Ismay Dunlop, who has it from her mother. The foundry stands at the top, and when its furnace is lit the whole yard is bright as noon, so light only the three lamps by the gate and let the foundry do the rest. When the furnace is cold, light all eleven. The Guild has no rule for the days between, and Ismay says none is needed.
+
+  Round of the Drovers’ Cut, given to Nym Pargeter: a lane of cobbles between two high blank walls. There is one lamp at each end and one in the middle, and the middle one is the one that matters, since a drover who loses it loses the lane. In snow the Guild lights it and re-lights it three times in a night. Nym walks the lane with a shovel between times, and the drovers pay him in turnips.
+
+  ---
+
+  The streets the Guild will not light. The Night Market lights itself, and is lit anyway, but by the market and not by the Guild. Sleepers’ Court is left dark at the asking of those who lie there, who are sick in the light and well in the dark; a lighter passing the arch puts a hand over the flame.
+
+  The Old Quay is lit by the moon, when there is one, and the Guild does not quarrel with the moon. When there is none, the Old Quay is dark, and the Guild has written to the magistrates about the moon, and the magistrates have written back that the moon is not within their bounds. The Guild has kept the letter.
+
+  How to trim for the new oil. Cut the wick short, to the width of a thumbnail, and wipe the glass with the dry cloth and never the wet. The new oil burns hard and clean and leaves no soot on the glass, which the old lighters distrust, for a lamp that does not soot has nothing to say about the weather. Keep a little of the old oil in the can for the lamps on the Tanners’ Steps, which will take no other.
+
+  The corners where the dark comes early, in the order of the rounds. Wick Corner at the foot of Candle Lane, where the wall is tall. The turn at lamp seven on the Tanners’ Steps. The head of Long Fathom Street, where the fog comes in first. The Guild lights these last of the first hour and first of the second, so that the dark has the shortest possible time to learn the place.
+
+  What a lighter does at a lit window. Where a candle burns in a window on the round, the lighter nods to it and goes by, and does not light the lamp before it until the candle is out or the household has gone to bed. This is the rule of manners, and the oldest. Where a window is dark and a lamp is wanted, the lighter taps the shutter twice with the pole. If it opens, the lamp is lit. If it does not, the lamp is lit anyway, and the lighter nods.
+
+  When a lighter dies, the lamps of that round go out one by one from the top, and the whole Guild walks it once in the dark before it is given to another, and the new lighter learns it from this book. Begin at the well-head. Light seven quickly. Nod to the widow.

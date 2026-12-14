@@ -1,0 +1,85 @@
+{
+ "name": "SM_Bookcase_Bindery_2_Oversize",
+ "width": 1.759,
+ "height": 2.402,
+ "depth": 0.827,
+ "tris": 2472,
+ "opening": [
+  -0.665,
+  0.665
+ ],
+ "covers_oversize": true,
+ "rail_height": 2.02,
+ "rows": [
+  {
+   "row": 0,
+   "kind": "shelf",
+   "form": "f",
+   "clear": 0.44,
+   "depth": 0.6082,
+   "width": 1.3306,
+   "slot_pitch": 0.072,
+   "slots": 18,
+   "x0": -0.6653,
+   "z": 0.325,
+   "y": -0.6402
+  },
+  {
+   "row": 1,
+   "kind": "shelf",
+   "form": "f",
+   "clear": 0.44,
+   "depth": 0.6082,
+   "width": 1.3306,
+   "slot_pitch": 0.072,
+   "slots": 18,
+   "x0": -0.6653,
+   "z": 0.79,
+   "y": -0.6402
+  },
+  {
+   "row": 2,
+   "kind": "shelf",
+   "form": "t",
+   "clear": 0.2217,
+   "depth": 0.6082,
+   "width": 1.3306,
+   "slot_pitch": 0.036,
+   "slots": 36,
+   "x0": -0.6653,
+   "z": 1.255,
+   "y": -0.6402
+  },
+  {
+   "row": 3,
+   "kind": "shelf",
+   "form": "t",
+   "clear": 0.2217,
+   "depth": 0.6082,
+   "width": 1.3306,
+   "slot_pitch": 0.036,
+   "slots": 36,
+   "x0": -0.6653,
+   "z": 1.5017,
+   "y": -0.6402
+  },
+  {
+   "row": 4,
+   "kind": "shelf",
+   "form": "t",
+   "clear": 0.2217,
+   "depth": 0.6082,
+   "width": 1.3306,
+   "slot_pitch": 0.036,
+   "slots": 36,
+   "x0": -0.6653,
+   "z": 1.7483,
+   "y": -0.6402
+  }
+ ],
+ "slots_total": 144,
+ "slots_per_m": 81.9,
+ "carcass_depth": 0.62,
+ "back_finished": true,
+ "collider_depth": 0.832
+}

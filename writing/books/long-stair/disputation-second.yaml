@@ -1,0 +1,44 @@
+schema: 2
+id: disputation-second
+kind: book
+status: draft
+title: "The Four Disputations: the Second"
+title_original: "Quattuor disputationes: secunda"
+spine: "DISPUTATIO · II"
+author: "Anonymous (a master of arts at Paris)"
+date: { year: 1310, display: "Paris, c. 1310", approx: true }
+
+stratum: 0
+class: 1
+division: 30
+mark: DIS
+form: ""
+
+language: latin
+physical:
+  dimensions_cm: [21, 15, 0.6]
+  mass_kg: 0.1
+  binding: "a single quire of parchment in a limp vellum wrapper, sewn through the fold with one twisted leather tacket"
+  cover: "A limp vellum wrapper browned at the edges by old smoke, with a small round scorch-hole through the lower corner where a spark once settled. In the middle, in a small brown book-hand, the word DISPUTATIO, and under it a large red Roman numeral II. A single knot of dark leather shows at the fold."
+  condition: worn
+  colour: "smoke-browned vellum"
+
+length: fragment
+yield: { read: 1, shelve: 1 }
+puzzles: [long-stair.stair-of-argument]
+set: { id: disputations, index: 2, of: 4 }
+room: long-stair
+tells: [imprint-checks]
+
+text: |
+  Here begins the second disputation: whether an answer may itself be questioned.
+
+  It seems that it may not. For an answer that can be questioned is only a question in a borrowed hat. Again, if every answer is questioned, nothing is ever settled, and the schools would never close for supper.
+
+  On the contrary: the masters question every answer, and are paid for it.
+
+  I answer that an answer is questioned as a bridge is walked on. To test it is to use it. A bridge nobody walks on is an ornament.
+
+  To the first argument: the hat is not borrowed; it fits. To the second: the schools do not close for supper, as any student knows.
+
+  But if a bridge is proved by those who cross it afterwards, then a thing may be proved by what comes after it. Whether that is so is asked in the Third.

@@ -1,0 +1,97 @@
+schema: 2
+id: the-household-book-of-the-widow-cuchet
+kind: book
+status: draft
+title: "The Household Book of the Widow Cuchet, Rue de la Croix-d’Or"
+title_original: "Livre de ménage de la veuve Cuchet"
+spine: "MENAGE"
+author: "Margot Cuchet, widow"
+date: { year: 1816, display: "Geneva, the rue de la Croix-d’Or, 1816 (a late copy)" }
+
+stratum: 4
+class: 3
+division: 70
+mark: CUC
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [31, 20, 2.4]
+  mass_kg: 0.52
+  binding: "a household book of twenty-four quires in russet marbled boards with a roan spine, ruled in red for the day, the item and the sum, the widow’s hand neat and upright, a pressed sprig of rosemary at the first page of each month; MENAGE on a paper label; each volume a quire, numbered at its head"
+  cover: "A tall household book in russet marbled boards, the roan spine rubbed brown at the joints, a paper label lettered MENAGE in a neat upright hand. The fore-edge shows a dark line of pressed rosemary at every month, and the book smells faintly of it. The boards are clean and square; it has been looked after. A rime of frost-white bloom lies thick along the edges."
+  condition: worn
+  colour: "russet"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: recursive
+    trigger: carry
+    ends: counter:fasten
+    note: "Put it down and it is back where you lifted it, in the dresser drawer. Fasten it, and it stays put."
+yield: { read: 3, shelve: 1 }
+room: loop-stack
+found_in: keepers-quarters
+tells: [recursive]
+
+text: |
+  *Household book of Margot Cuchet, widow, rue de la Croix-d’Or, for 1816, by the day, the item and the sum, as Cuchet kept his. I buy what I bought, in the order I bought it. Waste is waste, whatever the year does with it. I allow myself one new thing a month.*
+
+  January. Bread, at the price; I do not write the price, it only spoils the page. Wood, a half-cord, from the Savoyard at the Rive, who cheats me by a log and always has. Candles, two pounds. The girl’s wages. New thing: a blue ribbon, which I shall wear to the Molard and nobody will notice, which is the pleasure of it.
+
+  The lodger on the second floor, a clerk of the customs, paid his quarter a day late and sorry by a sentence, as always. The girl’s shoes to the cobbler in the rue du Rhône, for new heels. They last the winter, just.
+
+  Washing taken out to the woman by the Corraterie, who does it better than I and charges less than she should, which I have made up in soup. The cold put the pump in the court out of use on the Thursday, and every house in the street fetched from the Rive, the girl carrying two pails and singing, the girl being young. I allowed her a roll with her dinner.
+
+  ---
+
+  February. Bread. Wood, a quarter-cord, the Savoyard short by a log again; I told him so, and he looked astonished. Lamp oil. Thread and tape. New thing: an orange from the Molard, very dear, eaten by the stove, slowly, peel and all. Cuchet would have said I was mad, and he would have had half.
+
+  March. Bread, dearer. Candles. Soap. The chimney swept, the boy from Savoy, who is new every year to everyone but me. New thing: a pot of hyacinths for the table. It is four years in March since Cuchet. I have bought nothing for him; there is nothing he wanted that I could buy.
+
+  Spring-cleaning begun. The girl scrubbed the stair till it shone and the lodger walked on it as if it were a church floor, on the edges. I have decided against a new carpet, though the old is worn at the turn, because a worn turn tells the clerk where to put his feet.
+
+  ---
+
+  April. Frost on the blossom. Bread. Wood, a little. The church collection at the door, a coin. New thing: a silver thimble from the Fusterie, wanted since I was a girl and never bought, because a brass one does the work. It does. The silver one does it better.
+
+  Easter. The girl dyed her eggs in onion-skin and brought one up to me, brown as a nut, with her initial scratched on it. I ate it with salt and said it was the best egg of the year, which was no lie, since it was the only one. The church was full and I sat at the back.
+
+  May. Bread. Candles. The girl to her mother’s at Chêne for a day, and her wages paid before she went, which she did not expect. First soup ticket of the year, for the woman on the stair, who will not take money and will take a ticket. That is pride, and I respect it.
+
+  Whitsun. A walk to the Plainpalais with the girl, to see the stalls: gingerbread, ribbons, and a man with a dancing dog. I bought nothing, and the girl bought a ribbon, and I told her it was exactly the right blue, which it was not. The lodger was seen on the walk with a young woman, and bowed to me with great correctness and very red ears.
+
+  ---
+
+  June. Bread, gone up in the middle of the month, as it does. Rain from the first. The Jura white on the twelfth. Tickets, two. New thing: a good silk umbrella, the first sensible thing I have bought myself in years. I shall want it every day till August.
+
+  The cellar damp, the potatoes sprouting in their sack, and a smell of earth all through the house, which the girl says is the smell of a good garden and I say is the smell of a bad cellar. We carried the potatoes up to the attic a sack at a time and ate the worst first. A basket of wood for the stove, paid at the door at the Savoyard’s price, which I did not dispute because the Savoyard looked so wet.
+
+  July. Rain. The lower town wet underfoot as far as the Croix-d’Or, and the lodger’s boots on my stair every evening. Bread. Candles, more, the days being dark. Tickets, one a week. New thing: a little jar of quince jelly from a Savoy woman at the Rive, eaten off a spoon in the evenings.
+
+  ---
+
+  August. The wheat black in the ear, and everyone talks of the weather. Bread, a figure I decline. Tickets, two a week. New thing: I could find nothing I wanted, and I have written that down here instead, which is a new thing of its own kind. Cuchet never in his life wanted nothing.
+
+  Sorted the linen-press. Three sheets to be turned sides-to-middle, a shift past mending, and a tablecloth of Cuchet’s mother’s with a darn I made in the first year of my marriage, which has held. I do not buy linen. I turn it, and mend it, and it goes on.
+
+  September. The lake down a little, and the Croix-d’Or dry. Wood laid in for the winter, a whole cord, from the Savoyard, short by his usual log. I said nothing this year, and he looked at me as if I were ill. New thing: a Savoy cabbage, the best all year. We ate it.
+
+  The lodger lent me a book, which I returned unread with a good deal of thanks, and he looked relieved, and so was I. The girl’s mother sent a basket of pears from Chêne, small and hard, which we stewed with a little sugar and ate over three evenings. I did not count the pears, and there were twenty.
+
+  ---
+
+  October. The vintage late and sour, the wine poor before it is made. Bread. Candles. The girl’s wages raised, because she has earned it every year and I have only now noticed. Tickets, three a week. New thing: a pair of grey worsted stockings from the woman at the Rive, very warm.
+
+  Cleaned the lamp-glasses with chalk and an old stocking, all six, and set them in a row on the dresser to look at. They are the cleanest thing in the house. A woman should be allowed one clean thing in the autumn, and a row of lamp-glasses will do as well as anything.
+
+  November. Martinmas, the lodger’s quarter paid on the day for the first time; I nearly sat down. He says he means to be a better lodger. I said nothing. New thing: a pound of real coffee, for the stair, the girl and me. We drank it on a Sunday and talked of nothing.
+
+  The first frost on the court, and the girl bringing in the washing stiff as boards. We stood the sheets against the wall and they stayed there, like guests who do not know when to sit. The Savoyard came with a cart of wood and was given a cup of the coffee, which astonished him. I told him it was Martinmas, and a man should be astonished at least once a month.
+
+  ---
+
+  December. Bread, at its dearest. Wood. Candles, a great many. The Escalade, the girl given the afternoon. Her étrennes: the month’s wages early and a lace collar, which will not be there on the first. She will have the one I gave her the first time, which was less good. She was glad of it then.
+
+  New thing for December: a hired chaise to Chêne on Christmas Day, to see the girl’s mother, whom I have never visited. She gave us chestnuts. The girl did not know where to look. I have not added up the sums this year. Cuchet added his every December and was always surprised. I know what they come to.

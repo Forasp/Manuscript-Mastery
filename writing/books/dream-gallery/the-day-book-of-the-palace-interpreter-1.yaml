@@ -1,0 +1,80 @@
+schema: 2
+id: the-day-book-of-the-palace-interpreter-1
+kind: book
+status: draft
+review: [greek-reader]
+title: "The Day-Book of the Interpreter of Dreams to the Palace of Blachernae, Part I"
+title_original: "Ἐφημερὶς τοῦ ὀνειροκρίτου τοῦ Παλατίου"
+spine: "ONEIROKRITES"
+author: "Leon Myrsiniotes, interpreter of dreams to the Palace"
+date: { year: 1632, display: "Constantinople, 1632–1640 (the years 7140–7148 from the Creation)" }
+
+stratum: 2
+divergence: { year: 1453, point: "The last assault on Constantinople fails in May 1453; the siege is lifted, and the Empire of the Romans endures." }
+class: 1
+division: 50
+mark: MYR
+form: ""
+
+language: greek
+physical:
+  dimensions_cm: [31, 20, 5]
+  mass_kg: 1.4
+  binding: "a tall book in dark crimson goatskin over wooden boards, two silver clasps, the edges of the leaves gilt and gauffered in a lattice of small points; written throughout in a neat brown minuscule on thick Italian paper; ONEIROKRITES in silver down the spine, and the volume number (1.1 to 1.20) in arabic on a small plate at the head of the spine"
+  cover: "A tall, heavy book in crimson goatskin so dark it reads as wine in poor light, the boards beneath it thick enough to feel through the leather. Two silver clasps worked as little closed eyes, rubbed bright on the lids. The gilt edges are gauffered into a fine lattice that catches a candle all down the fore-edge. Stamped in silver at the centre of the front, small: a sleeping face in profile under a crescent."
+  condition: worn
+  colour: "crimson"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-day-book-of-the-palace-interpreter, index: 1, of: 3 }
+room: dream-gallery
+tells: [imprint-wrong]
+
+text: |
+  *The day-book of Leon Myrsiniotes, interpreter of dreams to the Palace, begun in the year 7140 from the Creation. The office came to me from my uncle, with his three dream-books, his robe and his cough. I set the dreams down as they are told me, in the hour after the morning audience, when the dreamers are awake enough to be ashamed of them.*
+
+  My uncle’s rule, given me on the stair: *The books say what a dream means. The interpreter says what it means to this man, today, in this Palace.* The books are older than the Palace and know nothing of chamberlains. I read them first, every time, and then I look at the dreamer’s shoes.
+
+  The Logothete of the Course dreamt that his seal had gone soft as wax in his hand. The books say: loss of office. I told him: a softening of the heart, which the Emperor will admire. He was kind to his clerks for a month. In the second month he lost his office anyway, and blamed the clerks.
+
+  The Master of Ceremonies dreamt of a banquet laid for twelve at which thirteen sat down, and none could be sent away. The books say: a quarrel at table. I said: a precedence settled in your favour, since a man who has to find a thirteenth chair has the whole company looking to him. He found the chair, and was thanked. The quarrel arose, as it happened, over the chair.
+
+  ---
+
+  The Protovestiarios dreamt of a fish that walked into the wardrobe and asked for a cloak. The books say a fish is an enemy who comes in quiet. I said: a guest from the sea. An envoy of the Genoese came across from Galata within the week, wanting a cloak of honour, and was given one two sizes too small.
+
+  A captain of the guard dreamt of snow in July, falling softly on the walls of the Blachernae while the sentries went on pacing as if nothing were the matter. The books say: an army’s death in a strange season. I said: a quiet summer. He thanked me gravely and told his men to see to their boots. It was, I am bound to say, a very quiet summer.
+
+  The Treasurer dreamt that the coins in the great chest turned to river pebbles as he counted them. The books say: poverty, and a loss at the hands of a friend. I told him to count again, and by daylight. He found forty nomismata short, which a clerk had carried home in his sleeve to pay a physician. The clerk was forgiven, and the physician, I am told, was paid.
+
+  A eunuch of the bedchamber, young and new to the Palace, dreamt that his teeth fell one by one into a silver dish. The books are very grim about teeth. I told him that teeth are the commonest dream at court, because everyone here is chewing on something, and that he would keep his. He has kept them. He brings me figs.
+
+  The Empress’s ladies come on Thursdays, three or four together, so that no one of them is seen to come. They dream of rings, of doors, of horses that will not be caught. I read the rings, and leave the horses alone. A lady who dreams of a horse that will not be caught knows already who he is.
+
+  One lady’s maid, not herself a dreamer, comes on the Thursdays for her mistress and tells me the dream as if it were hers. I read it as if it were hers. This is the custom of the Palace, and the ladies know I know it. Last week the dream was of a white bird in a cage with the door left open, and the bird sitting still. I said: a visit expected, and not yet arrived. The maid went away pleased, and the lady, I hear, has taken to walking in the garden.
+
+  ---
+
+  The Great Chamberlain dreamt that he carried a bowl of water on his head up the great stair of the Blachernae and spilled none. The books say water carried is office carried well. He wanted to hear it. I said so, and added, to this day-book only, *so long as he does not look up*. He has not looked up since.
+
+  For an interpreter the shoes are the whole of the art. A heel worn down at the outer edge is a man who has been waiting on a stair. A shoe new and unscuffed is a man who has been moved sideways into a better office. Clean shoes on a wet day mean a litter, and mud to the ankle means he has been to see the Patriarch. I say none of this aloud; I only look, and then I read the book.
+
+  My uncle’s three books disagree about eggs. The oldest says a broken egg is a quarrel ended; the second, a quarrel begun; the third, breakfast. When the Eparch’s wife dreamt of a basket of broken eggs I gave her the oldest, and she made peace with her sister-in-law at Galata, whom she had not visited in nine years.
+
+  The third of my uncle’s books has lost its last quire, which I replaced from memory the first winter, in a hand as like his as I could make it. Nobody has noticed. It troubles me less than it should. The meanings I wrote there are the meanings he would have given, and I have used them for six years without a single dreamer returning to complain.
+
+  What a careful interpreter may do, as my uncle taught it: he may choose among the books; he may choose the season in which a dream comes true; he may say *a little* where the book says *much*. He may not say *good* where every book says *bad*. Between those two walls there is a great deal of room, and I live in it.
+
+  A dream was brought to me this spring by the Chief Chamberlain, at second hand, in the form: *a certain person dreamt*. I did not ask who. I gave a reading and asked no more, and the Chief Chamberlain went away with his hands behind his back as if he had delivered a letter that was not his. I have since had no inquiry on the matter, and that is, in the Palace, a very good sign.
+
+  ---
+
+  A Genoese of Galata, at the Palace on business with the new Logothete, asked me as a curiosity to read him a dream of his own: a ship that came into the Horn with its sails full and no wind. I read it as profit, which is what a Genoese dream means in any book. He paid me in Genoese silver, and I have since found it light.
+
+  The head cook of the Palace kitchens, a man of fifty with a great belly and a small voice, dreamt that the soup-copper boiled over and put out the fire beneath it. The books say: a sudden end to prosperity. I told him that a cook who dreams of the soup is only thinking of the soup, and to put a little less water in the copper. He has done so. The soup, I hear, is the better for it, and the Chamberlains are surprised.
+
+  In the year 7148 my uncle died in his bed by the Gate of the Pege, of the cough, at a good age. He told me once that he never dreamt at all, which in an interpreter is a great convenience. I do not believe it. On the morning of the burial three chamberlains brought me dreams of him, all kind, and I read them as they were meant.
+
+  Nine years of the chamberlains, set down. Of the dreams brought to me I have softened, I think, one in three. Of those, half came as I softened them and half as the books said, and the dreamers remember only that I was kind. That is the office. My uncle called it the gentle lie, and never lost an hour of sleep over it.

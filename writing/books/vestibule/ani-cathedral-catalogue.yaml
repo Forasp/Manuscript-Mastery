@@ -1,0 +1,92 @@
+schema: 2
+id: ani-cathedral-catalogue
+kind: book
+status: draft
+review: [armenian-reader]
+title: "A Catalogue of the Manuscripts of the Cathedral Library at Ani"
+spine: "CATALOGUE · ANI"
+author: "the Cathedral Library of Ani"
+date: { year: 1719, display: "Ani, 1719" }
+
+stratum: 2
+divergence: { year: 1064, point: "Ani is not taken; the city of a thousand and one churches stands." }
+class: 0
+division: 10
+mark: ANI
+form: q
+
+language: armenian
+physical:
+  dimensions_cm: [30, 22, 5]
+  mass_kg: 1.8
+  binding: "quartos in dark cherry goatskin over wooden boards, blind-tooled with a square interlace border; each volume numeral engraved on a brass plate set into the spine, with a small engraved rosette like a clock face; paper leaves ruled for numbered entries"
+  cover: "A heavy quarto in dark cherry goatskin, blind-tooled with a square border of knotted interlace, and nothing in the centre but a small ruled panel with the volume’s range of numbers written in ink. A brass plate at the head of the spine carries the volume numeral, engraved, with a tiny rosette beside it like the face of a clock. The lower edge of the boards is tide-marked grey, as if the book once stood too near a river."
+  condition: sound
+  colour: "cherry red"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: vestibule
+tells: [imprint-wrong]
+
+text: |
+  # Catalogue of the Manuscripts of the Cathedral Library at Ani
+  *Compiled by order of the clergy of the cathedral, shelf by shelf, in the year 1168 of the Armenian era, the city being at peace and its books increasing.*
+
+  By an old custom of the cathedral, its library keeps the books of the city as well as its own: whatever Ani writes down and means to keep comes here at the last, its waters, its walls, its tolls and its quarrels. The service-books are catalogued in a volume of their own, and are not in this one.
+
+  ## Shelf the Ninth: the Waters
+  No. 311. The book of the city’s water-courses, with every sluice drawn, rebound in the year of the new aqueduct. No. 312. The tariff of the bridge-tolls over the gorge, from 1102 to the present, in eleven hands. No. 313. The same, a fair copy, for the bridge-keeper, who has spilt soup on it.
+
+  No. 314. The book of the dyers’ vats below the bridge, setting out which colour may be let into the river in which month, so that the Akhurian runs blue only on market days. No. 315. The complaints of the millers downstream, concerning the dyers, four bundles, tied with red cord, which the dyers supplied.
+
+  No. 316. The book of the new aqueduct, with the engineer’s drawings, his estimates, and his second estimates, which are the ones that were spent. No. 317. The wells of the lower town, numbered, with the name of each well’s keeper and the year each ran dry; eleven ran dry, and nine ran again. No. 318. A petition of the women who wash at the Akhurian, asking for a stair at the bank, granted, with the stair drawn; and a second petition, asking that the stair be kept dry.
+
+  **Shelf the Eleventh: the Markets.** No. 350. The leases of the silk-stalls in the upper bazaar, in order of the stalls, which is not the order of the lessees, who have changed places by marriage. No. 351. The weights and measures of the city, with the brass standards traced in outline, the standards themselves being kept at the gate and not lent. No. 352. A book of false weights found in the bazaars since the year 513, each described, and each shown by a pinch of lead in a paper, which has since spread through the leaves.
+
+  No. 353. The register of the brokers of the Tabriz silk, with their sureties. No. 354. A dispute between the saddlers and the leather-sellers over a street, in nine bundles, concluding that the street is a street. No. 355. The sweetmeat-makers’ price-list for the feast days, revised three times, and not once downward.
+
+  ## Shelf the Twelfth: the Walls
+  No. 402. The book of the walls: every stone replaced since the raising of the siege in the year 513, with the masons’ marks. No. 403. The book of the Lion Gate, its hinges, its bars, and the hour it is shut in each season, which is later every year, the city having grown out beyond it.
+
+  No. 404. The chronicle of the siege itself, in the hand of a deacon who was on the walls. The last eleven leaves concern the price of bread afterwards, which was high, and who was to blame for it, which was everyone. Lent twice to the schools, and returned with the leaves on bread much thumbed.
+
+  No. 405. The book of the towers: ninety-four, each with its watch, its lamp and its cat, the cats being entered by the watch and not by the clergy. No. 406. The lists of the gate-wardens, a name to a year, unbroken, but for three days in the year 889 when the warden was ill and the city, it appears, managed. No. 407. The plan of the new curtain on the river side, begun, with the mason’s complaint that it was begun in the wrong season.
+
+  **Shelf the Fifteenth: the Courts.** No. 460. The judgments of the city bench from the year 600 to the present, in forty folios, the early ones very short and the late ones neither. No. 461. The book of oaths sworn at the gate, the swearers named and what each swore to bring, so far as can be told from what was later found missing. No. 462. The quarrels over boundary-stones, with a plan for each stone, and for four of them a plan of the quarrel.
+
+  No. 463. The notaries’ registers of wills, a hundred and six, sealed, to be opened by the heirs and read aloud by the notary. The librarian has read none, and wishes it entered that this was a restraint. No. 464. A book of curious cases: the ox that was tried for the miller’s foot, and acquitted; the miller, who was not. No. 465. The record of a suit begun in the year 713 and still before the bench, in its fourth generation of litigants and its sixth of clerks.
+
+  ## Shelf the Nineteenth: Clocks and Bells
+  No. 520. The book of the clock above the west door: the eight figures, their weights and their oil, and the clockmakers who kept them in turn, to this year. No. 521. On the water-carrier’s heel, a treatise by itself, that figure being given to stick in winter.
+
+  No. 522. The rota of the bell-ringers of the city’s churches, which is longer than any chronicle on these shelves and more argued over. No. 523. A list of the city’s sundials, with their errors. Most of them are kind, and run slow.
+
+  **Shelf the Twenty-First: the Schools.** No. 540. The rolls of the city’s schools, with their masters and their pupils, a name to a line, and beside forty names a line in another hand: *to the Tabriz road, on foot.* No. 541. The primers in use, seven, of which the librarian recommends the fourth, the others being longer and no better. No. 542. The exercise-books of a boy of ten, bought for the bindings, which are good, and kept for the arithmetic, which is wrong in a way that grows more interesting toward the end.
+
+  No. 543. The statutes of the higher school, which fix the hours, the fees, the lamp-oil, and the penalty for copying a whole book overnight, which is that the copy be kept and the pupil sent to the schoolmaster to explain. No. 544. The lectures of a master of numbers, taken down by three pupils, no two of whom agree on the third lecture. No. 545. A school-book of the tongues of travellers, with the words for bread, water, road and price in nine of them; the word for price is much thumbed.
+
+  ## Shelf the Twenty-Sixth: the Roads
+  No. 610. Letters of the keepers of the caravanserais on the Tabriz road, concerning camels, eleven bundles. No. 611. The same, concerning camels that did not arrive. No. 612. An itinerary to Trebizond by the summer road, with the wells, the inns, and the inns to be avoided, which is the longer list.
+
+  No. 613. The book of the envoys received at the gate since the year 513, with what each brought and what each was given: Persians, Georgians, Franks, men of the Sultan, and this year a party from the north with a gift of furs and a request for a clockmaker, which the clergy have under consideration.
+
+  No. 614. The post-roads, with the stages and the hours between them, as run by the couriers of the clergy, who are faster than the couriers of the city and the first to say so. No. 615. The register of the bridges beyond the gorge, with the toll of each, and a note in the margin against the bridge at Kars that it is none of ours. No. 616. A traveller’s account of the road to Erzurum in the snow, borrowed for the cold and returned with the cold in it, being damp.
+
+  **Shelf the Twenty-Seventh: the Granaries.** No. 640. The accounts of the city granaries, year by year, in what was laid up and what was drawn, with a margin for what was eaten by rats, which is the largest column. No. 641. The book of the three years of dearth since the siege, and the bread that was baked in them, described with sympathy. No. 642. The price of wheat in the bazaar week by week for forty years, in a fine hand, bound with the weather for the same weeks, from which it appears that the two have little to do with each other.
+
+  No. 643. A treatise on the keeping of apricots, which belongs to the Orchards and has strayed. No. 644. The orchard-leases of the terraces above the Akhurian, with the number of trees to each, and the number found at the last count, which is smaller. No. 645. A calendar of the fruit seasons, with the days on which the stalls ought to change their wares, and the days on which they do.
+
+  **Shelf the Twenty-Eighth: the Guilds.** No. 670. The charters of the guilds of Ani: the masons, the dyers, the goldsmiths, the clockmakers, the carriers of water, and the guild of those who carry the others’ complaints. No. 671. The order of precedence of the guilds in the processions, a matter of forty folios and one riot. No. 672. The rules of the clockmakers, who admit one apprentice in seven years, and who have lately asked that the rule be read as a suggestion.
+
+  No. 673. The goldsmiths’ assay-book, with every mark struck in the city since the year 560 and a drawing of each, which is how the book came to be borrowed so often by the forgers. No. 674. A bundle of letters between the masons and the dyers concerning the colour of the Lion Gate, on which the dyers hold strong views. No. 675. The book of the guilds’ fines, unpaid; its thickness is a matter of record.
+
+  ## Shelf the Twenty-Ninth: Wanting
+  No. 700. The book of the bridge-tolls for the year 1140, lent to the bridge and not returned. The bridge-keeper says it fell into the gorge. The librarian observes that the gorge is very convenient to the bridge-keeper.
+
+  No. 701. The weights of the city mint for the year 1150, lent to the mint and not returned; the mint reports that it lent them on. No. 702. The key-book of the western wall, which lists every key and the door it opens. The keys are in the book; the doors are not, and the librarian declines to say more.
+
+  No. 703. The sixth volume of the city’s chronicle, of which five are shelved, the sixth being promised us by the chronicler’s heirs, who have been promising it since the year 1130. No. 704. A map of the city drawn in the year 1100, showing a fourth gate that no one now remembers. The librarian has asked at the gate. The gate does not recall it either. No. 705. A ledger of the books this library has lent out, in the hand of the clergyman who kept it before us, and a very short ledger it is, since he lent none.
+
+  ## Shelf the Thirtieth
+  Empty, for the books of the year to come. The clergy have ordered a second press of walnut to stand beside it, and a third is drawn, since the city goes on writing, and has not yet stopped.

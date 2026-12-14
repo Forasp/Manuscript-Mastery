@@ -1,0 +1,77 @@
+schema: 2
+id: the-staples-account-of-calais
+kind: book
+status: draft
+title: "The Account of the Treasurer of the Staple for the Last Quarter at Calais, Rendered at London"
+spine: "CALAIS"
+author: "Edmund Wyvill, treasurer of the Company of the Staple"
+date: { year: 1558, display: "London, 1558" }
+
+stratum: 0
+class: 3
+division: 35
+mark: WYV
+form: ""
+
+language: english
+rewrite_of: the-loss-of-calais
+physical:
+  dimensions_cm: [30, 11, 1.2]
+  mass_kg: 0.3
+  binding: "each volume a tall slim book in black goatskin tied with black tapes, the Staple’s wool-pack in gilt on the front, the leaves ruled in red for item and sum; CALAIS in gilt on the spine with an edition star, and the part numeral in roman on a small plate at the head of the spine"
+  cover: "A tall, slim book in close-grained black goatskin, polished at the edges by handling, tied shut with two pairs of black linen tapes. In the middle of the front, tooled in bright gilt, the Staple’s wool-pack: a corded bale, tied crosswise, sharp and new. Inside, the leaves are ruled in faded red, a narrow column at the right for the sums. CALAIS in gilt on the spine, with a small gilt star beside it."
+  condition: sound
+  colour: "black"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: counting-house
+tells: [imprint-checks]
+
+text: |
+  *The account of Edmund Wyvill, treasurer of the Company of the Merchants of the Staple at Calais, of all money by him received and paid for the said Company from the feast of the Nativity last unto the feast of the Annunciation, being the quarter in which the town was lost; rendered before the Mayor, the Constables and the Fellowship at their court in London, and printed at the Fellowship’s desire.*
+
+  Before the items, a word. It is said in London, and lately printed at Canterbury, that the Staple was caught asleep at Calais and lost its whole year with the town. The auditors will find in what follows that the Staple lost the town, which was never its to keep, and kept its year, which was.
+
+  The auditors are asked to observe, before they read further, that this is an account of money and not of the town. The town’s accounts are kept by the Mayor of Calais and his clerks at the town hall, and went with them, for aught I know, to the French. Nothing in this is theirs, and nothing of theirs is borne by us. We kept one book, and we kept it in order.
+
+  *The Charge.* First, remaining in the treasurer’s hands upon his last account, £2,316 13s. 4d. Item, received of the merchants for the Company’s dues on wool and fells shipped out of Calais before the siege, £184 10s. Item, received of the same merchants for the freight of their wool to Dover, at four shillings the sarpler, £24. Sum of the charge, £2,525 3s. 4d.
+
+  Memorandum, outside the sums above, that the Company’s dues are paid by the sarpler of wool and the last of fells, each upon the shipping, to the Company’s cellarer at the Staple hall, who gives the merchant a receipt and enters the same in the Company’s book, so that nobody pays twice or is paid nothing. The cellarer is a careful man. He counted the receipts again on the Epiphany, and found them right.
+
+  ---
+
+  *The Discharge.* Item, paid to the boy of Giles Harnett, the Company’s factor at Gravelines, who brought on the twenty-third of December a letter saying that the French were drawing men to Abbeville and that their carts were being shod for frost, 5s. The letter was worth more to the Company than everything in the charge above it, and the boy had come through the marsh to bring it.
+
+  Of Giles Harnett. He has been the Company’s factor at Gravelines these nine years, a quiet man with a bad leg, who in all that time had never written to the Company about anything but wool, and wrote on this occasion about shoes. The Company took the letter for a pleasantry. I took it seriously, and did not tell the Company that I had.
+
+  Item, paid to the master of the Mary of Rye, for the freight of sixty sarplers of the Company’s best Cotswold to Dover, the twenty-ninth of December, £12. Item, to the master of the George of Sandwich, for a hundred and twenty sarplers of the merchants’ wool, £24. Master Fenwyke was offered the same freight for his fourteen, and refused it as dear, the French being, he said, in their winter quarters. They were not.
+
+  Memorandum. The Mary of Rye and the George of Sandwich are hired by the voyage and not by the year, and carry the Company’s wool upon the first tide after loading, if the wind will let them. The wind in the last days of December was fair and cold. Their masters said it was the best freight weather in ten years, and charged as the Company had agreed beforehand.
+
+  Item, for carts and porters by night from the Staple hall to the quay, the twenty-eighth of December, for canvas and straw to keep the packs dry, and to four men of the watch for watching the quay until the tide, £3 6s. 8d. The town was asleep. It was entitled to be, it being Christmas. The Staple was not.
+
+  The packs went down to the quay by night, carried by the Company’s own porters in two lines, each man with a hand on the pack before him, and the Mayor of the town asked in the morning why the streets smelled of wool. I said it was Calais. The watch at the quay saw the tide and a quiet town and a good deal of wool, and said afterward that they had seen nothing, which I thought worth the money.
+
+  ---
+
+  Item, for the passage of the treasurer to Dover with the Company’s money, plate and evidences, and his return to Calais on the last day of December, £2 10s. I came back so that it should not be said the Staple had run. The money stayed at Dover, in the castle, by the Lord Warden’s leave, and is there yet, or was on Monday.
+
+  Of the Lord Warden. His leave for the Company’s goods to lie in Dover Castle was given in writing, upon a leaf of paper smaller than my hand, by his deputy, the Lieutenant of the castle, who asked only that the plate be counted in and counted out by his own clerk. It was counted in. It will be counted out again when the Fellowship sends for it.
+
+  Item, for the dinner in the hall on New Year’s Day, wine, two swans and a baron of beef, £4 13s. 4d. Master Fenwyke writes that the Mayor gave the Queen’s health and the price of fells, in that order, and that nobody in the Staple believed the French were on the road. The order is right. One man in the Staple believed it, and had already paid the freight.
+
+  Of the dinner, one word more. It was the last dinner the Staple ate in its own hall, and the swans were very good. Over the second swan a merchant of Chipping Campden asked if the dinner might be put off a week, as he had a cold. I said it might not. He had the cold, and the dinner, and went home to Campden by Dover.
+
+  None of the wool left in the Staple hall at the surrender was the Company’s. Master Fenwyke’s fourteen sarplers were among it, and the French clerk counted them, as he writes, well. He writes also that Calais was lost by frost. It was lost by thrift: by fifty-six shillings of his, and by the town’s, which had not paid the men at the sluices since Michaelmas.
+
+  Memorandum, for the Fellowship. The Staple hall at Calais stands on the town’s ground, and the Company held it by lease of the Crown, as the Company’s evidences, now at Dover, will show. Whoever is lord of Calais, the lease is still the Company’s, and the Company will be glad to see it tried. It is worth a good deal more than the wool, and I have brought it home.
+
+  ---
+
+  The sluices were the town’s charge and not the Staple’s, and nothing of them is in this account. On the seventh I came out at the gate with the rest, with nothing, as Master Fenwyke says, and nothing meant nothing. But the Company’s nothing was at Dover, and its year with it, and the Company may have both of them back today.
+
+  *Sum of the discharge, £46 15s. And so remaineth in the treasurer’s hands £2,478 8s. 4d., which he has this day paid over to the Mayor and Constables in open court, in the sight of the Fellowship. Examined by the auditors and found true in every item. And so he is quit.*
+
+  For the rest. Master Fenwyke kept the key of his counting-house, and writes that it opens nothing now. I left the key of the Staple hall in its door, for the French, who would otherwise have broken it down, and a good door is a good door whoever owns it. I am told they have kept it. I am glad of it, and of nothing else that they have kept.

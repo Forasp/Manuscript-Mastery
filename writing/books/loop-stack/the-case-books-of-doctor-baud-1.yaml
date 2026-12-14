@@ -1,0 +1,80 @@
+schema: 2
+id: the-case-books-of-doctor-baud-1
+kind: book
+status: draft
+title: "The Case-Book of Dr Samuel Baud, of the Fusterie, 1816, Part I (an early copy)"
+title_original: "Livre des malades du docteur Samuel Baud"
+spine: "MALADES"
+author: "Samuel Baud, doctor of medicine"
+date: { year: 1816, display: "Geneva, the Fusterie, 1816 (an early copy)" }
+
+stratum: 4
+class: 6
+division: 10
+mark: BAU
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [20, 13, 2.5]
+  mass_kg: 0.35
+  binding: "the first of three copies of one physician’s case-book, a stout octavo in plain brown calf, the leaves ruled in columns for the day, the patient, the complaint and what was done; this copy clean, its corners sharp, the hand quick and leaning; MALADES lettered by hand on a paper spine label; each volume a gathering, numbered (1.1 to 1.21) at its first leaf"
+  cover: "A stout little octavo in plain brown calf, new and close-grained, the corners still sharp and the spine unbroken. A paper label on the spine, MALADES, lettered in ink by a quick hand. The calf smells faintly of goose grease. A rime of frost-white bloom along the edges, thin on this copy, that does not melt even near a fire."
+  condition: sound
+  colour: "brown"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: recursive
+    trigger: carry
+    ends: counter:fasten
+    note: "Put it down and it is back where you lifted it, at the same bedside. Fasten it, and it stays put."
+yield: { read: 3, shelve: 1 }
+set: { id: the-case-books-of-doctor-baud, index: 1, of: 3 }
+room: loop-stack
+found_in: still-room
+tells: [recursive]
+
+text: |
+  *2 January.* The Coutau child, chilblains, both hands. Goose grease and wool. I knew which hand was worse before the mother unwrapped them, and said so, and she looked at me as if I had been listening at the door. I said a doctor learns to guess. I have not guessed so well before.
+
+  *4 January.* Old Pittard, of the Fusterie, two doors down: the chest, as every January, and a cold room. Flannel, a broth, the stove kept in. His daughter-in-law let me up. I had her name on my tongue on the stair, Clémence, before anybody had said it, and I have never met her. I put it down to having heard it in the street.
+
+  *12 January.* Perrenoud the glazier’s wife, a sore throat and a hoarse voice, three days. A scarf, quiet, warm drinks, and no speaking. I knew she would lose her voice on Sunday, and she lost it on Sunday, in church, which she thought a great joke on herself. I have begun to take these small hits as a man takes small change, without counting it.
+
+  *19 January.* The snow lies in the Rues-Basses and will not go. Three households of chilblains in the Rôtisserie, and an apprentice of the Coutance with a cough I knew before he had coughed it. Warmth, broths, and to keep out of the wet. Nothing else in the books is better than warmth.
+
+  *24 January.* A boy of the Gonthiers, a fall on the ice by the fountain in the Bourg-de-Four, the wrist. Set, bound, and told to keep it still. His mother held the lantern with steady hands and told me twice that she had never seen the ice so bad, which is not so, and I did not say it. The wrist will mend in the usual time. It is the only thing this month that I did not know beforehand.
+
+  *10 February.* Corboz the brewer, a fullness of the head. I bled him, as my master taught me to, and he was the worse for it, and I had known he would be the worse for it before I took up the lancet. I did it all the same, because it is what is done. I do not like what I knew.
+
+  *22 February.* The seamstress on the third floor of our own stair, a cough that will not shift, and no fever with it. Warmth, honey and barley water, which is no more than any grandmother would say, and a week away from the needle, which she took for an insult. She asked what was in it for me. I said the stairs would be shorter. She laughed, which I count as the beginning of the cure.
+
+  *4 March.* The Corboz children, coughs, all three, as I had expected, and on the day I expected. I told my wife in February that it would be today. She asked whether the brewer had told me. He had not. I have no explanation that I would write in a case-book.
+
+  *25 March.* Called at two in the morning to the Maillard house in the Corraterie, a confinement, the third child, with the midwife already in the room and her sleeves up. Mother and child well by dawn. The father paced the passage, and I told him, without meaning to, that it would be a girl, and it was. He looked at me as one looks at a man who has taken a short cut through his garden. I said I had seen a great many, and went home to sleep.
+
+  *20 April.* A wet spring. Chests and chilblains still, and the poor of Saint-Gervais grown thin. Bread dear, and dearer. I take eggs where there is no money, and there is very little money. The Mauris grandmother, the knees; warmth, a stick, and to sit nearer the stove.
+
+  *14 May.* Frost on the vines above the Pâquis, and the vigneron Vaucher with his sciatica, the same hip as every spring, who told me before I had my bag open that he did not expect to be cured, only talked to. I talked. Heat on the hip, a stick, and no standing in the wet. He said it was the best visit he had ever had, and the cheapest, since I took a pot of last year’s honey in place of coin.
+
+  *22 June.* Rain since the first of the month. The lower town is wet underfoot and the lodgings by the rue du Rhône run with damp. Low fevers there, slow and stubborn. Bark, broths and dry bedding where there is any. I have told the Mauris to go upstairs to the cousin’s. I seem to have told them so before.
+
+  *19 July.* Three children in the Rôtisserie with the summer rheum, wet-eyed and cross, the damp having got into the whole stair. Dry bedding, broths, the window shut against the vapour of the lane. Their mother asked if it was the weather, and I said the weather was in everything this year. Then I went home and wrote down the date, which I do not often do, so that I should know whether I had said it before.
+
+  *30 July.* Rain still. The water stands in the Mauris’ old kitchen. The fevers mend slowly, as they do in the damp. I find I have bought the winter’s flannel already, in July, and could not tell the draper why. He laughed and said the summer gave him no argument.
+
+  *28 August.* The harvest is black in the ear on every road out of the city, and the hay lies rotting. Every patient asks me the price of bread before he tells me where it hurts. I know the price before they tell me. I would rather not.
+
+  *14 September.* A woman fainted in the bread queue at the Molard and was carried to my door, a shopkeeper’s wife, a Madame Duchosal. Nothing wrong with her but that she had given her bread to her children for a week and eaten air. I sent her home with a lecture and half a loaf bought out of my own pocket. My wife asked who she was. I said I did not know her name until she told me, which is true, and I am glad it is true of something.
+
+  *21 October.* The hunger fever in the lodgings of Saint-Gervais, as I knew it would come. That is the word for this book: as I knew. I do not like the word. Broths, warmth, the bedding changed, the families sent to the soup. They mend, slowly, and I sit late.
+
+  *9 November.* To the soup at Saint-Gervais, where the great pot has been on since the autumn. Perhaps two hundred came, and the women stood in the cold with their cups, and nobody spoke, it being too early in the day. I looked for the Coutau child and found her in the line with her mother, both hands wrapped, the left the worse. I stood beside her a minute and said nothing, which was all I had to give.
+
+  *26 November.* A second soup is set up for the poor, at Saint-Gervais, and I send every household I can to it. My wife says I have the look of a man who has read the last page of a book first. I have not read it. I only seem to know how it goes.
+
+  *12 December.* Old Pittard’s chest has begun again, on the day I had said it would, and his daughter-in-law was waiting at the door with the kettle and a look. Flannel, broth, the stove kept in. I had her name on the stair again, Clémence, and this time I did not pretend to have heard it in the street. She said only: Doctor, you do know us. I said I seemed to, and went up.
+
+  *21 December.* The Coutau child again, chilblains, the left hand the worse. I said the left before she had the wool off. The mother did not look at me oddly this time. She said only that I was a good guesser, and asked me to come again on the second of January, and I said I would.

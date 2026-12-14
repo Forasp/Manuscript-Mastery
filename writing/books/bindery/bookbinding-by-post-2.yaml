@@ -1,0 +1,73 @@
+schema: 2
+id: bookbinding-by-post-2
+kind: book
+status: draft
+title: "Bookbinding by Post: A Course in Four Lessons, with the Student’s Returns, Part 2"
+spine: "BOOKBINDING BY POST · 2"
+author: "the Guild of Hand Binders, Edinburgh"
+date: { year: 2128, display: "Edinburgh and Tampere, 2128" }
+
+stratum: 3
+divergence: { year: 2079, point: "Grown leather makes covers that form themselves, the last binding schools close, and hand binding survives only as a small guild's postal course." }
+class: 6
+division: 70
+mark: POS
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [21, 14.8, 0.6]
+  mass_kg: 0.09
+  binding: "lesson-book in plain grey card wrappers printed with the Guild’s thimble mark, stitched through the fold with a three-hole pamphlet stitch; the student’s return letters sewn in at the back on a cheaper, yellower paper; the book number and the volume’s figure after it (2.1 to 2.18) in black on a small paper plate at the head of the spine"
+  cover: "Plain mid-grey card printed in black with the thimble in its ring and LESSON TWO, a faint ring on the front where a mug was set down on it, and a pencilled sum in the margin of the back wrapper that counts to eleven. The yellow letters show at the fold. A small paper plate at the head of the spine with 2 and the volume’s figure."
+  condition: sound
+  colour: "card grey"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: bookbinding-by-post, index: 2, of: 4 }
+room: bindery
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  **LESSON TWO. Boards and Spine.** Knock up the sewn sections square at the spine and head, and set them in the press with the spine standing a little proud. Brush thin hot glue into the back, working it between the sections, not over them. Then wipe it nearly off. Glue is for holding, not for being seen.
+
+  While the glue is still tacky, lay the book on its side and round the back with the hammer: draw the top sections toward you with the fingers, tap along the spine, turn it over, and do the same. You want the curve of a thumbnail, not of a barrel. A round keeps the shape of the book when it is opened.
+
+  Then backing. Set the book between the backing boards, just below the line where the boards will sit, and screw it tight in the press. With glancing blows, from the middle out, turn each section over toward the boards, until the spine fans and two shoulders stand up along it. Glance. Do not strike.
+
+  Cut two boards from the grey board sent, the grain running head to tail, a little larger than the pages at head, tail and fore-edge. Fray out the tapes, paste them down on the outsides of the boards, and set the boards against the shoulders. Press between clean sheets overnight. It will look like a book. It is not one yet.
+
+  Check the boards before you trust them. Lay each on the table and bend it gently from head to tail, then from fore-edge to spine. It should give more easily in the one direction than the other, and the easy direction must run along the spine. A board cut across the grain will warp the first wet month, and you will know it by the morning.
+
+  Before you take up the knife, leave the book alone for an hour. A fresh back needs time to settle in the press, and a binder who cannot wait an hour will meet the same fault at every book. Use the time to sharpen the knife on the stone with a drop of oil, drawing it toward you at the angle of a flat hand. A dull knife is the cause of more bad corners than a shaky hand.
+
+  Pare the inside edge of each board along the hinge, a finger’s breadth, so that it will bend there and nowhere else. Hold the boards to the book and open it once, slowly, to the middle. If it opens like a door and not like a trap, rest it. If it fights, you have pared too little, and may pare again; you cannot put it back.
+
+  Return to the Guild: the book in boards, or unbacked if you are not sure of the backing. There is no shame in not being sure.
+
+  *Student’s return.* Rounded on the kitchen table. The couple from downstairs came up to ask whether I was building something. I said a book, and they stayed to watch the backing with their coats on. They have grown books. They had never seen the inside of one. He held the shoulders between his fingers as if taking a pulse.
+
+  The backing was like the Hervanta curve in January: glance, do not strike, and never brake on the bend. I did it in eleven blows. I counted. The left shoulder is higher than the right. I think that is because I am right-handed, and the right side of me has always done more of the work.
+
+  Senni watched it all from the stool and asked why her books have no shoulders. I said they do, but they grow them. She took one off her shelf and looked at it a long time, and asked me whether it hurts them, growing. I did not know what to say. I said I would ask the Guild.
+
+  The glue: I heated it on the stove in the old tin kettle, and the whole flat smelled of hide and my mother’s kitchen in Savo. The couple from downstairs knocked to ask whether something had died. I said no, something was being born, and they said that was worse. Senni held the brush and was not allowed to use it.
+
+  The grain test worked. I bent the grey board as you said, and it gave along its length like a ruler on a desk and stiffened across it. I tried the cardboard of the cereal box as well, out of curiosity, and found that its grain ran the other way about. I now go round the flat bending things. The cat watches me with the look of a cat that has seen a woman bend a cereal box.
+
+  At the depot, in the old days, the foreman had a rule that a tram was not ready until you had walked all the way round it with your hand on the paint. I do that with the book now: the spine, the shoulders, the corners. Nothing in the hand tells me when it is right. Something in the hand tells me at once when it is wrong, which I suppose is the other half of the trade.
+
+  Senni has made a drawing of the book in boards, to go with this letter. It has a very large left shoulder, and a cat with the same, and a woman at a table with her tongue out, which she says is what I do. She asks that you pin it where the stove smokes, so that the smoke has something to look at. I have sent it flat between two sheets of the grey board, to keep it from curling.
+
+  *Tutor’s comments.* Good shoulders. The left is higher, as you say: set the backing boards level by eye before you tighten. The round is a little flat at the tail. More glue there, and round while it is still tacky. The boards are square.
+
+  Grown covers do not hurt. They are made so that they cannot. Tell Senni that.
+
+  *Student’s return, a second letter, sent before the third lesson came.* Is everything well in Edinburgh? Your letter was short. I mean that as a question and not a complaint. I drove the night tram nine winters, and I know the sound of somebody writing tired.
+
+  We had the first frost on Tuesday, and the lake steamed. Senni has put her book in boards on the shelf among the grown ones, spine out. It is the only one she can tell from the others in the dark, by feel. She says that is what it is for.
+variants:
+  - paragraph: 17
+    text: "Grown covers do not hurt. They are made so that they do not notice. Tell Senni that."

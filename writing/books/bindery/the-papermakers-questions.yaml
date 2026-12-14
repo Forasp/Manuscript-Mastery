@@ -1,0 +1,73 @@
+schema: 2
+id: the-papermakers-questions
+kind: book
+status: checked
+title: "The Papermakers’ Questions"
+title_original: "Le dimande de’ cartai"
+spine: "DIMANDE"
+author: "The Masters of the Ponte Mill, Fabriano"
+date: { year: 1594, display: "Fabriano, 1594" }
+
+stratum: 0
+class: 6
+division: 71
+mark: PAP
+form: ""
+
+language: italian
+physical:
+  dimensions_cm: [20, 14, 1.2]
+  mass_kg: 0.15
+  binding: "limp vellum, sewn on two tawed thongs laced through the spine fold, with two green linen ties, one snapped; the text written by hand on the mill’s own paper"
+  cover: "Soft, cockled vellum the colour of skimmed milk, warped by damp, with brown tide-lines climbing up from the lower edge like the rings in a dried puddle. A small spray of grey-green mould spots near the spine. Across the upper cover, in faded brown ink, a careful hand has written DIMANDE, and beneath it a little drawn bell. One green linen tie still hangs from the fore-edge; the other is a frayed stub."
+  condition: worn
+  colour: "damp-stained cream"
+
+length: excerpt
+effects: []
+yield: { read: 1, shelve: 1 }
+room: bindery
+tells: [imprint-checks]
+
+text: |
+  For the apprentices of the Ponte mill.
+
+  **Q.** Which rags make paper?
+  **A.** White linen. Never wool or silk: they will not hold. Cut out the seams and let the rags rot in the cellar until they are warm to the hand.
+
+  **Q.** Why the hammers?
+  **A.** To beat the rot to pulp. The river does the work.
+
+  **Q.** How is a sheet made?
+  **A.** The vatman dips the mould and shakes it once along, once across, so the fibres lie both ways. The coucher turns it onto the felt. Do not breathe on it.
+
+  **Q.** What is the watermark?
+  **A.** Wire sewn to the mould. Where it stands the pulp lies thin, and the sheet shows our bell against the light.
+
+  **Q.** Why size with gelatine?
+  **A.** Unsized, the ink runs like a rumour.
+
+  **Q.** How long is the apprenticeship?
+  **A.** Seven years, the first two at the rags, which is why the first two are the worst. At the end the master gives you a knife, and a cup of the river, and says nothing. Then you are a journeyman, and may say anything.
+
+  **Q.** Why does the mill stop at the evening bell?
+  **A.** Because the river goes on without us, as it did before the mill, and will after. The vat is covered, the felts are hung, and the hammers are let stand. Nobody has ever been found to be better at it by working on Sunday.
+
+  **Q.** Who may go up into the loft?
+  **A.** The master, the coucher, and the cat, which is not asked to leave. Strangers from Bologna or from Venice are shown the vat and not the loft. A child with wet hands is shown nothing, and sent for a cloth.
+
+  **Q.** Why does our mark have a crack in its rim?
+  **A.** Because the first bell the mill drew had one, and the sheet carried it. A mill that copies our bell without the crack is not honest, and a mill that copies it with the crack is a fool. Keep the crack.
+
+  **Q.** What do we do when the river runs low?
+  **A.** We wait, and mend our coats. The apprentice who asks this question has not yet learned the river. The apprentice who answers it has not yet learned the master.
+
+  **Q.** What is the reckoning for a spoiled sheet?
+  **A.** A chalk stroke on the beam, one to an apprentice, and no stroke is ever a punishment. The master rubs the beam clean at Epiphany, on the grounds that a new year is a new apprentice. The beam is whiter than the paper.
+
+  **Q.** Who owns the river?
+  **A.** The Commune has the right to the water, the Bishop the right to the bank, and the Ponte masters the right to be told in good time. We have been told in good time every year since before the plague, and have never yet been asked.
+
+  **Q.** Whose shirts were these?
+
+  *The master does not answer. He says: dip again.*

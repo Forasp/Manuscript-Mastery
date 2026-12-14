@@ -1,0 +1,29 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_Washstand_Drawer",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.2,
+        0.1,
+        0.21
+      ],
+      "pos": [
+        0.0,
+        0.1,
+        0.21
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

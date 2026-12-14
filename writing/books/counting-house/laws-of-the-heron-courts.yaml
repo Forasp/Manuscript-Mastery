@@ -1,0 +1,53 @@
+schema: 2
+id: laws-of-the-heron-courts
+kind: book
+status: draft
+title: "The Laws of the Heron Courts"
+spine: "LAWS OF THE HERON COURTS"
+author: "The Marsh Assessors"
+date: { year: null, display: "the Heron Courts, in the season of low water" }
+
+stratum: 1
+class: 3
+division: 10
+mark: HER
+form: ""
+
+language: assessors-speech
+physical:
+  dimensions_cm: [28, 10, 2]
+  mass_kg: 0.3
+  binding: "a tall, narrow book in boards covered with tightly woven grey-blue reed, sewn with waxed sedge; the pages are thin and smooth, and the script stands in long, upright, one-legged letters"
+  cover: "A tall, thin book, narrow as a heron’s neck, its boards covered in finely woven grey-blue reed. Tooled down the front in gilt, a single heron standing on one leg in a line of water, its head drawn into its shoulders. In candlelight the gilt heron seems, now and then, to have shifted its weight to the other leg. A faint, clean smell of mud and rain."
+  condition: sound
+  colour: "grey-blue reed"
+
+length: excerpt
+yield: { read: 1, shelve: 1 }
+room: counting-house
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  **Of the Assize.** Where two parties dispute a boundary, a ditch or an eel-weir, each shall bring a heron to the water’s edge at first light. The heron that stands still longest decides the matter for its party.
+
+  **Of conduct before the court.** A heron that takes a fish has abandoned its brief. A heron that flies has withdrawn the case. A heron that falls asleep standing has not moved, and is still in court.
+
+  **Of appeals.** An appeal may be made to the bittern, who has never yet ruled on anything.
+
+  **Of witnesses.** A frog may be called to witness where it was present, and shall give its evidence by sitting. A frog that leaps has been frightened and is not to be believed. A frog that remains seated after the heron has looked at it may be taken to have said everything it has to say.
+
+  **Of the hour.** The court opens at first light, and the Assessors look in upon the water once a day thereafter, a heron at noon being a heron at its dinner and no judge of anything. Where the light is poor the court shall wait for the mist to lift off the water, and no party shall complain that the mist is unfair, for it is unfair to both. A matter begun in mist is decided in mist, and is entered as such.
+
+  **Of costs.** One eel to each heron, win or lose. The parties shall not speak to the herons during the hearing, nor afterwards, nor look as though they want to.
+
+  **Of sureties.** A party who cannot bring a heron may bring a crane, which shall be held a heron of the second degree and may stand on either leg. A party who brings a swan has brought nothing, a swan being unable to be still. The Assessors do not say what is to be done with the swan.
+
+  **Of the bench.** The Assessors sit on the bank and judge nothing. They note which heron stands, which party looks as though it wants to speak, and which eel is taken; and they write still in the roll, or not still, and go home to dinner. Their opinion of the matter is never asked, and has not been missed.
+
+  **Of the record.** The decision of a heron is written down by the youngest Assessor on a reed-leaf, which is pressed in the book so that later courts may read it and find that it was the same. Where a later court finds a different ruling for the same water, the heron of the later court shall be asked what the earlier heron meant. It will not say. The matter stands.
+
+  **Of contempt.** A party who throws a stone near a heron has thrown it at the court. The stone shall be taken from the party and set in the water where it fell, and left there until the water has risen over it. A party who throws a second stone loses the case, and the first stone with it.
+
+  **Of a second heron.** Where both parties agree that the case is a hard one, the herons may be changed at the turn of the tide, and the first pair take no further part. The herons so dismissed shall be given an eel each, and forgiven for anything they did in the first half. Nobody has ever asked for this.
+
+  **Of the water’s edge.** The edge of the water is where a heron’s foot stands, and not where the reeds say. Where the water has risen in the night the court shall sit where the edge now is, and the parties shall sit with it. A party who complains of wet feet has misunderstood the court.

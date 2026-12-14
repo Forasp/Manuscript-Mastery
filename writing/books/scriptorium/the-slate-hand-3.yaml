@@ -1,0 +1,70 @@
+schema: 2
+id: the-slate-hand-3
+kind: book
+status: draft
+title: "The Slate Hand: a Course in Writing by Chalk, for the Schools of the Tycho Ring, Part III"
+spine: "SLATE HAND"
+author: "the Schools Office of the Tycho Ring"
+date: { year: 2161, display: "Tycho Ring, 2161" }
+
+stratum: 3
+divergence: { year: 2102, point: "The orbital cities ban paper as a fire risk, and all writing is kept as held light." }
+class: 4
+division: 40
+mark: SLA
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [24, 18, 1.4]
+  mass_kg: 0.7
+  binding: "a flat school book in boards of grey slate-board, a pressed mineral sheet that takes a chalk mark and wipes clean, the leaves thin slate-board sheets hinged on a spine of grey fireproof cloth; a stick of white chalk held in a loop of cloth on the spine; SLATE HAND in white on the spine, and the volume number (3.1 to 3.17) in white on a plate at the head"
+  cover: "A flat grey board the colour of rain on a pavement, cold to the hand, with a pale band worn across its middle where a forearm has rested on it while writing. The chalk in the cloth loop at the spine is a new stick, still square at the end. Across the front, in neat white capitals, SLATE HAND, and beneath it, smaller, YEAR THREE. Faint white fingerprints dot the edges, as though it had been read with the eyes shut."
+  condition: sound
+  colour: "slate grey"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-slate-hand, index: 3, of: 3 }
+room: scriptorium
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  *Year Three. Issued by the Schools Office, 2161.* The last year of the slate hand is writing to be read by somebody else. Until now a child has written for a teacher, who knows what a child meant. Now the child writes for a stranger, in the dark, who knows nothing at all.
+
+  The form is three short lines: where you are, what has happened, what is needed, in that order. *Deck 14, School 2. Light out, air fine. One child has hurt her wrist, not badly.* The Fire Office's officers tell us it is the note they would most like to find, if they ever had to find one, and the note they least often get from adults.
+
+  Slate-board panels are fitted beside every door on the Ring, one at a child's height and one at an adult's, with chalk on a cord. Teach the children where the nearest panel is in every room they use. Most adults on the Ring have walked past theirs for years without seeing it. The children will tell them.
+
+  In Year Three the whole lesson is written with the eyes shut. The teacher reads out a sentence, the children write it, and only then do they look. Lines climb; letters crowd at the right-hand edge. Teach the child to lay the other hand flat on the board, a finger's width below the line, as a fence to write along.
+
+  Then the hardest exercise in the course. In the dark the children change boards with a neighbour and read each other's lines with their fingertips. They talk about it afterwards for years. A fair number of friendships on the Ring began with a misread word and the argument about it.
+
+  A note for teachers. Some children will never write a fair hand, and it does not matter. The slate hand is not for beauty. It is for being read once, by one person, in a hurry, and then wiped.
+
+  Practice notes, set on the board for the class to copy. *Deck 9, the Cistern Walk. A pipe has burst, floor wet. Nobody hurt; we need a cloth and a grown-up.* The first line is the place, the second the thing that has happened, the third what is wanted. A child who can write that note in the dark is a child who need never be afraid of a burst pipe, though a good many of them are anyway.
+
+  Chalk is issued by the Stores, in boxes of fifty, and must be counted in and out like anything else on the Ring. A stick of chalk on a cord by the door is the only writing tool on the deck that does not run out of power. Teach the children to hold it flat, between thumb and two fingers, and to write with the long edge, so that the line is broad and the stick lasts the term.
+
+  Wiping is a lesson of its own. The flat of the hand first, then the cloth, and then, last of all, a breath across the slate, so that the next child may see it clean. A board left written on confuses the stranger, who may read the old note instead of the new. In Year Three the children wipe each other’s boards, which teaches them in one afternoon that a note is only for as long as it is needed.
+
+  Left-handed children write from the right-hand edge towards the centre, and smear what they have written with the side of the hand. Do not correct them. Teach them to lift the hand between words, and to rest the heel on the cord, and they will write as fairly as anyone. A good number of the Ring’s best slate hands are left-handed, and have a way of looking at the board as if it were a window.
+
+  When a panel runs out of chalk, the child who finds it empty must tell an adult before the end of the day. This is the one rule of Year Three that is never relaxed, and it is the one the children keep best. A panel with no chalk is only a grey square on the wall, and the Fire Office’s officers say that it is the commonest fault they find on inspection.
+
+  Teach the child to write for a stranger who is tired, and cold, and frightened, and has only a moment. Such a person will not read a long note, will not forgive a clever one, and will not guess at a missing word. Write large, write plain, and write what is needed. The older children tell us it is the hardest thing in the course, and I think they are right.
+
+  Capital letters in the slate hand are tall and square, with a clear gap between each, so that a finger may find them. Small letters are rounded, and kept to one line’s height. Run no word into the next. A child who has learned the join in Year Two must keep it inside the word and lift the chalk at every street between words, which they find slow and tiresome, and which in the dark may save a life.
+
+  The Light Office sends an officer to each school before the great drill, to walk the deck and test the panels. The officer sits at the back of one class and says nothing, and the children, who have been warned, take no notice at all. The Office’s report is made to the Schools Office on the day, and is not shown to the children. It is, we are told, always the same: the children wrote very well, and the officer was a little afraid of them.
+
+  At the end of the year comes the great drill. The Light Office permits it once: the light is put out across the whole deck, every class at the same minute. Each child writes the date, the class and one sentence of their own choosing. The deck is very quiet. The only sound is chalk, a few hundred sticks of it.
+
+  The teachers walk the rows in the dark and read the sentences by touch. The Office keeps a few that teachers have remembered. *The dark is warmer than I thought. I can hear everybody writing. 2161, Three Red, all here. Please do not put the light on yet.*
+
+  Then the light comes back. The boards are read again by eye, and wiped, and the course is done. A child who has finished it can write anywhere a hand can reach. We hope none of them will ever need to. We taught it in case, and the Ring is safer by about the width of a stick of chalk.
+variants:
+  - paragraph: 16
+    text: |
+      The teachers walk the rows in the dark and read the sentences by touch. The Office keeps a few that teachers have remembered. *The dark is smaller than I thought. I can hear everybody writing. 2161, Three Red, all here. Please do not put the light on yet.*

@@ -1,0 +1,57 @@
+schema: 2
+id: automata-of-the-standing-city
+kind: book
+status: draft
+review: [armenian-reader]
+title: "Automata of the Standing City"
+spine: "AUTOMATA OF THE STANDING CITY · TSAGHIK"
+author: "Hovhannes Tsaghik"
+date: { year: 1290, display: "Ani, 1290" }
+
+stratum: 2
+divergence: { year: 1064, point: "Ani is not taken; the city of a thousand and one churches stands." }
+class: 6
+division: 42
+mark: TSA
+form: ""
+
+language: armenian
+physical:
+  dimensions_cm: [20, 14, 3]
+  mass_kg: 0.6
+  binding: "brown leather over wooden boards, blind-tooled with Armenian interlace, one brass clasp; parchment leaves in a neat bolorgir hand, with small coloured drawings of clockwork figures in the margins"
+  cover: "Warm brown leather over wooden boards, tooled with a border of knotted interlace. Set into the centre of the front board, a small round brass plaque engraved with a clock dial, and around its rim seven tiny standing figures: a woman with a jar on her shoulder, a man with blue-dyed hands, a merchant with a pack, a mason, a miller, a scribe, and a watchman with a lantern. At the dial’s centre, an eighth figure, seated, bent over a wheel. One brass clasp, still closing."
+  condition: sound
+  colour: "chestnut brown"
+
+length: excerpt
+yield: { read: 2, shelve: 1 }
+room: automaton-workshop
+tells: [imprint-wrong]
+
+text: |
+  The clock above the cathedral’s west door has eight figures, and every child in Ani can name them. Seven go round in turn, one at each hour: the water-carrier with her jar, the dyer with blue hands, the merchant from the Tabriz road, the mason, the miller from the gorge, the scribe, the watchman. At noon all seven come out together and bow to the eighth, who never moves: a clockmaker at his bench, bent over a wheel.
+
+  The guild calls this modesty. I say a clockmaker who puts himself in his own clock and calls it modesty has not met many clockmakers.
+
+  They were made in the year 711 of our era, from drawings out of the book of al-Jazari, and improved. Ani has never been taken, and the guild means its clock to outlast the walls.
+
+  The water-carrier was cut from a single block of walnut, and the potters of the Kars gate fired her jar. The guild asked for a jar of the common size, and the potters sent one a third larger, saying a figure on a cathedral must not look as if she had come for a cupful. She has carried it ever since, leaning a little to the left against the weight. The women of the lower town say she is the only water-carrier in Ani who has never been short-changed at the spring.
+
+  The dyer’s hands are the guild’s great quarrel. The dyers wished them painted with indigo from the south, which is dear and keeps; the guild would pay only for woad, which is cheap and fades by midsummer. For nine years a man from the dyers’ row has climbed up each spring with his own pot and repainted them, and the guild pretends not to see it. I have measured the blue against a bolt of Ani cloth, and the figure’s hands are the better colour.
+
+  The merchant from the Tabriz road carries a pack carved with the corners of a bale, and on its side a mark the carver took from the caravanserai gate. He bows lower than the others, which the merchants of our own city consider a slander. A trader from Tabriz who stopped beneath the clock last autumn watched him bow, and said that no merchant of his city would bow so low to a clockmaker, and that this explained why the clockmakers of Ani were rich.
+
+  The mason carries a plumb-line with a lead bob the size of a walnut, and the masons will tell you it is the one true line in the whole clock. They had it cast from the lead left over from the roof of the north chapel, and they check it each Lent against the corner of the porch. The miller from the gorge has a sack on his shoulder that was once filled with real flour, until the sparrows found out; it is filled with sawdust now, and he has never complained. The two come out one after the other, and the children say the miller is always a little embarrassed to be seen after the mason.
+
+  The scribe holds a tablet cut with the thirty-six letters of Mesrop’s alphabet, in order, and he is the only figure whose face the carver could not settle. Three faces were cut and burnt before the guild accepted a fourth, which looks, they say, like nobody in Ani, and so offends nobody. The watchman’s lantern is real glass from the glassworkers of the lower gate, and it has never been lit. A flame in a wooden figure over a cathedral door, the council said, is the act of a man who wishes to be remembered for the wrong reason.
+
+  The eighth figure, the clockmaker at his bench, has no face at all. The carver was a pupil of the old master and asked who it should be, and every member of the guild named himself, and so the council voted that the face be left smooth. It is the one piece of foolishness in the whole clock that I approve. Strangers look up at him at noon, when the seven bow, and ask whom he is meant to be, and the children, who are never wrong, answer that he is whoever is looking.
+
+  A traveller from Tiflis once asked me whether the clock told the true hour, and I told him it told the hour on which Ani agrees. He did not take this for an answer. I explained that the market, the cathedral and the monasteries each keep an opinion on the hour, and that on the whole the clock’s is the one no one has yet had the courage to dispute. He wrote something in a little book, and I have wondered since what it was.
+
+  *Written in Ani, in the year 739 of the Armenian era.*
+marginalia:
+  - hand: mekhitar
+    after_paragraph: 1
+    text: "The water-carrier sticks at the first hour in winter; breathe on her heel. I kept them all my years there. They will have forgotten my hands. — Mekhitar"

@@ -1,0 +1,764 @@
+{
+  "room_rules": [
+    {
+      "id": "counting-house",
+      "name": "The Counting House",
+      "roles": [
+        "catalogue"
+      ],
+      "unlock": {
+        "flag": "counting-open"
+      },
+      "unlock_text": "The ledger door opens on a counting floor: slanted desks, a great beam scale, and one ledger lying where it fell."
+    },
+    {
+      "id": "hearth-hall",
+      "name": "The Hearth Hall",
+      "roles": [
+        "story",
+        "catalogue"
+      ],
+      "unlock": {
+        "flag": "hearth-open"
+      },
+      "unlock_text": "Through the kitchen, a great hall round one cold hearth, and a long table laid for eight."
+    },
+    {
+      "id": "lens-room",
+      "name": "The Lens Room",
+      "roles": [
+        "workshop",
+        "study"
+      ],
+      "unlock": {
+        "flag": "lens-open"
+      },
+      "unlock_text": "At the top of the dome stair, a long bench under a north light, and a dark room at its end."
+    }
+  ],
+  "items": [
+    {
+      "id": "counting-house.weight-1",
+      "kind": "weight",
+      "name": "A Brass Weight (1 ducat)",
+      "weight": 0.23,
+      "text": "A brass weight stamped with one ducat."
+    },
+    {
+      "id": "counting-house.weight-2",
+      "kind": "weight",
+      "name": "A Brass Weight (2 ducats)",
+      "weight": 0.26,
+      "text": "A brass weight stamped with two ducats."
+    },
+    {
+      "id": "counting-house.weight-4",
+      "kind": "weight",
+      "name": "A Brass Weight (4 ducats)",
+      "weight": 0.32,
+      "text": "A brass weight stamped with four ducats."
+    },
+    {
+      "id": "counting-house.weight-8",
+      "kind": "weight",
+      "name": "A Brass Weight (8 ducats)",
+      "weight": 0.44,
+      "text": "A brass weight stamped with eight ducats."
+    },
+    {
+      "id": "counting-house.weight-16",
+      "kind": "weight",
+      "name": "A Brass Weight (16 ducats)",
+      "weight": 0.68,
+      "text": "A brass weight stamped with sixteen ducats."
+    },
+    {
+      "id": "counting-house.weight-32",
+      "kind": "weight",
+      "name": "A Brass Weight (32 ducats)",
+      "weight": 1.16,
+      "text": "A brass weight stamped with thirty-two ducats, worn smooth on top."
+    },
+    {
+      "id": "hearth-hall.ash",
+      "kind": "hearth",
+      "name": "A Pan of Raked Ash",
+      "weight": 0.8,
+      "text": "Old ash, raked back. A fire wants a bed."
+    },
+    {
+      "id": "hearth-hall.kindling",
+      "kind": "hearth",
+      "name": "A Bundle of Kindling",
+      "weight": 0.3,
+      "text": "Dry sticks, split thin."
+    },
+    {
+      "id": "hearth-hall.turf",
+      "kind": "hearth",
+      "name": "A Turf",
+      "weight": 0.6,
+      "text": "A cut of turf, dark and fibrous. It smells of a bog in summer."
+    },
+    {
+      "id": "hearth-hall.log",
+      "kind": "hearth",
+      "name": "A Log",
+      "weight": 1.5,
+      "text": "A split log of ash wood."
+    },
+    {
+      "id": "hearth-hall.loaf",
+      "kind": "feast",
+      "name": "A Harvest Loaf",
+      "weight": 0.5,
+      "text": "A loaf baked in the shape of a sheaf."
+    },
+    {
+      "id": "hearth-hall.feast-candle",
+      "kind": "feast",
+      "name": "A Feast Candle",
+      "weight": 0.2,
+      "text": "A tall candle for a long night."
+    },
+    {
+      "id": "hearth-hall.sword",
+      "kind": "feast",
+      "name": "A Smith's Sword",
+      "weight": 1.2,
+      "text": "A plain sword with a guild's mark at the hilt. Not for fighting."
+    },
+    {
+      "id": "hearth-hall.green-quill",
+      "kind": "feast",
+      "name": "A Green Quill",
+      "weight": 0.02,
+      "text": "A quill, its vane dyed green."
+    },
+    {
+      "id": "hearth-hall.feast-lamp-1",
+      "kind": "feast-lamp",
+      "name": "A Feast Lamp",
+      "weight": 0.5
+    },
+    {
+      "id": "hearth-hall.feast-lamp-2",
+      "kind": "feast-lamp",
+      "name": "A Feast Lamp",
+      "weight": 0.5
+    },
+    {
+      "id": "hearth-hall.feast-lamp-3",
+      "kind": "feast-lamp",
+      "name": "A Feast Lamp",
+      "weight": 0.5
+    },
+    {
+      "id": "hearth-hall.feast-lamp-4",
+      "kind": "feast-lamp",
+      "name": "A Feast Lamp",
+      "weight": 0.5
+    },
+    {
+      "id": "hearth-hall.bere-meal",
+      "kind": "store",
+      "name": "A Sack of Bere Meal",
+      "weight": 0.6,
+      "text": "Meal from bere, the old island barley."
+    },
+    {
+      "id": "hearth-hall.buttermilk",
+      "kind": "store",
+      "name": "A Jug of Buttermilk",
+      "weight": 0.6,
+      "text": "Buttermilk, still good, against all sense."
+    },
+    {
+      "id": "hearth-hall.solingen-tallow",
+      "kind": "wax",
+      "name": "A Block of Solingen Tallow",
+      "weight": 0.6,
+      "text": "Smiths' tallow from a Solingen that kept the sword. It burns blue-green."
+    },
+    {
+      "id": "lens-room.glass-blank",
+      "kind": "glass",
+      "name": "A Glass Blank",
+      "weight": 0.2,
+      "text": "An unground disc of good glass."
+    }
+  ],
+  "uses": [
+    {
+      "id": "open:chronicle-counting",
+      "needs": {
+        "room": "chronicle-stacks",
+        "restored_at_least": 50
+      },
+      "cost": {
+        "pamor": 5
+      },
+      "text": "The ledger door takes its fee and opens.",
+      "effects": [
+        {
+          "flag": "counting-open"
+        }
+      ]
+    },
+    {
+      "id": "open:chronicle-hearth",
+      "needs": {
+        "all": [
+          {
+            "ledger": "renown",
+            "at_least": 5
+          },
+          {
+            "library": 25
+          }
+        ]
+      },
+      "refuse": "The north door smells of old smoke. It does not know you yet (renown 5).",
+      "text": "The north door opens into a kitchen.",
+      "effects": [
+        {
+          "flag": "hearth-open"
+        }
+      ]
+    },
+    {
+      "id": "open:orrery-lens",
+      "needs": {
+        "all": [
+          {
+            "ledger": "renown",
+            "at_least": 6
+          },
+          {
+            "shelved": "register-of-keepers-ninth"
+          },
+          {
+            "room": "orrery",
+            "restored_at_least": 50
+          }
+        ]
+      },
+      "refuse": "The dome stair is roped off with a grey-blue ribbon. The Ninth's register is not home, and the stair wants a keeper of renown 6.",
+      "text": "The ribbon slips. The stair goes up under the dome to a bench under a north light.",
+      "effects": [
+        {
+          "flag": "lens-open"
+        }
+      ]
+    },
+    {
+      "id": "hearth-hall.salt-bin",
+      "limit": 2,
+      "text": "A measure of coarse salt from the bin.",
+      "effects": [
+        {
+          "grant": {
+            "salt": 1
+          }
+        }
+      ]
+    }
+  ],
+  "recipes": [
+    {
+      "id": "hearth-hall.bannocks",
+      "station": "girdle",
+      "inputs": [
+        {
+          "item": "hearth-hall.bere-meal"
+        },
+        {
+          "item": "hearth-hall.buttermilk"
+        }
+      ],
+      "consume": true,
+      "needs": {
+        "all": [
+          {
+            "flag": "hearth-lit"
+          },
+          {
+            "any": [
+              {
+                "read": "a-kitchen-book-of-the-northern-isles"
+              },
+              {
+                "read": "for-you-if-you-ever-eat"
+              }
+            ]
+          },
+          {
+            "not": {
+              "flag": "bannocks-baked"
+            }
+          }
+        ]
+      },
+      "refuse": "The girdle wants a lit hearth under it, and a recipe somebody wrote down.",
+      "cost": {
+        "salt": 1
+      },
+      "text": "Bere meal, salt and buttermilk, on the girdle over a low fire: bannocks, the way somebody was taught at home.",
+      "effects": [
+        {
+          "flag": "bannocks-baked"
+        },
+        {
+          "activate": "Bannocks on the Girdle"
+        }
+      ]
+    },
+    {
+      "id": "lens-room.stratum-lens",
+      "station": "lens-bench",
+      "inputs": [
+        {
+          "item": "lens-room.glass-blank"
+        }
+      ],
+      "consume": true,
+      "needs": {
+        "all": [
+          {
+            "knows": "recipe-stratum-lens"
+          },
+          {
+            "flag": "lens-spirit"
+          },
+          {
+            "not": {
+              "flag": "stratum-lens"
+            }
+          }
+        ]
+      },
+      "refuse": "A blank and the lap: it wants Doesburg's prescription, and lens-spirit from the Still Room to clean it.",
+      "text": "Ground to the curve that shows a thing's true country, and cleaned in lens-spirit: a stratum lens.",
+      "effects": [
+        {
+          "flag": "stratum-lens"
+        }
+      ]
+    }
+  ],
+  "puzzles": [
+    {
+      "id": "counting-house.balance",
+      "hints": [
+        "counting-house:widows-debt",
+        "counting-house:scale-weights"
+      ],
+      "tier": "explicit",
+      "room": "counting-house",
+      "prompt_object": "The Great Balance",
+      "prompt": "A great beam scale, its pans tipped. Brass weights marked in ducats lie across the floor.",
+      "solved_text": "Forty-seven ducats. The beam comes level, and behind you the strongroom grille swings open.",
+      "when": {
+        "all": [
+          {
+            "any": [
+              {
+                "item": "counting-house.weight-32",
+                "in": "Pan Weight 1"
+              },
+              {
+                "item": "counting-house.weight-32",
+                "in": "Pan Weight 2"
+              },
+              {
+                "item": "counting-house.weight-32",
+                "in": "Pan Weight 3"
+              },
+              {
+                "item": "counting-house.weight-32",
+                "in": "Pan Weight 4"
+              },
+              {
+                "item": "counting-house.weight-32",
+                "in": "Pan Weight 5"
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "item": "counting-house.weight-8",
+                "in": "Pan Weight 1"
+              },
+              {
+                "item": "counting-house.weight-8",
+                "in": "Pan Weight 2"
+              },
+              {
+                "item": "counting-house.weight-8",
+                "in": "Pan Weight 3"
+              },
+              {
+                "item": "counting-house.weight-8",
+                "in": "Pan Weight 4"
+              },
+              {
+                "item": "counting-house.weight-8",
+                "in": "Pan Weight 5"
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "item": "counting-house.weight-4",
+                "in": "Pan Weight 1"
+              },
+              {
+                "item": "counting-house.weight-4",
+                "in": "Pan Weight 2"
+              },
+              {
+                "item": "counting-house.weight-4",
+                "in": "Pan Weight 3"
+              },
+              {
+                "item": "counting-house.weight-4",
+                "in": "Pan Weight 4"
+              },
+              {
+                "item": "counting-house.weight-4",
+                "in": "Pan Weight 5"
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "item": "counting-house.weight-2",
+                "in": "Pan Weight 1"
+              },
+              {
+                "item": "counting-house.weight-2",
+                "in": "Pan Weight 2"
+              },
+              {
+                "item": "counting-house.weight-2",
+                "in": "Pan Weight 3"
+              },
+              {
+                "item": "counting-house.weight-2",
+                "in": "Pan Weight 4"
+              },
+              {
+                "item": "counting-house.weight-2",
+                "in": "Pan Weight 5"
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "item": "counting-house.weight-1",
+                "in": "Pan Weight 1"
+              },
+              {
+                "item": "counting-house.weight-1",
+                "in": "Pan Weight 2"
+              },
+              {
+                "item": "counting-house.weight-1",
+                "in": "Pan Weight 3"
+              },
+              {
+                "item": "counting-house.weight-1",
+                "in": "Pan Weight 4"
+              },
+              {
+                "item": "counting-house.weight-1",
+                "in": "Pan Weight 5"
+              }
+            ]
+          }
+        ]
+      },
+      "effects": [
+        {
+          "deactivate": "Strongroom Grille"
+        },
+        {
+          "flag": "strongroom"
+        },
+        {
+          "grant": {
+            "teja": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "counting-house.green-tallies",
+      "hints": [
+        "counting-house:green-tallies"
+      ],
+      "tier": "hinted",
+      "room": "counting-house",
+      "prompt_object": "The Coffer",
+      "prompt": "A coffer with a four-figure lock. The old ledger lies open beside it, a green note in the margin: Count mine, not theirs.",
+      "solved_text": "One, four, one, two. The coffer opens: three pamor, and a loose leaf with no writing, ruled as if for one more column.",
+      "when": {
+        "wheels": "counting-house.coffer"
+      },
+      "effects": [
+        {
+          "grant": {
+            "pamor": 3
+          }
+        },
+        {
+          "activate": "A Loose Leaf (ruled)"
+        },
+        {
+          "flag": "green-tallies"
+        }
+      ]
+    },
+    {
+      "id": "counting-house.earliest-survey",
+      "tier": "silent",
+      "room": "counting-house",
+      "when": {
+        "all": [
+          {
+            "shelved": "the-commons-charter"
+          },
+          {
+            "shelved": "a-census-of-unburned-london"
+          },
+          {
+            "shelved": "a-survey-of-lisbon-saved"
+          },
+          {
+            "slot": "The Earliest Place",
+            "is": "empty"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "activate": "Earliest Place Glow"
+        },
+        {
+          "flag": "lead-foreshadowed"
+        },
+        {
+          "grant": {
+            "teja": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "hearth-hall.lay-the-hearth",
+      "hints": [
+        "hearth-hall:hearth-order"
+      ],
+      "tier": "explicit",
+      "room": "hearth-hall",
+      "prompt_object": "The Great Hearth",
+      "prompt": "A great hearth, cold, its ash scattered across the flags. Somebody laid a fire here every morning, once.",
+      "solved_text": "Ash, kindling, turf, the log, and only then the flame. The hall warms.",
+      "when": {
+        "all": [
+          {
+            "slot": "Grate: Ash",
+            "is": "correct"
+          },
+          {
+            "slot": "Grate: Kindling",
+            "is": "correct"
+          },
+          {
+            "slot": "Grate: Turf",
+            "is": "correct"
+          },
+          {
+            "slot": "Grate: Log",
+            "is": "correct"
+          },
+          {
+            "light": "Hearth Fire",
+            "is": "on"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "flag": "hearth-lit"
+        },
+        {
+          "grant": {
+            "teja": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "hearth-hall.bannocks",
+      "hints": [
+        "hearth-hall:bere-bannocks"
+      ],
+      "tier": "hinted",
+      "room": "hearth-hall",
+      "prompt_object": "Buttery Hook",
+      "prompt": "A card on the buttery hook, tied with green thread: a recipe, for you, if you ever eat.",
+      "solved_text": "Bannocks, warm. Nothing in the satchel changes. It was a gift, not a key.",
+      "when": {
+        "flag": "bannocks-baked"
+      },
+      "effects": [
+        {
+          "grant": {
+            "teja": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "hearth-hall.festival-table",
+      "tier": "silent",
+      "room": "hearth-hall",
+      "when": {
+        "all": [
+          {
+            "slot": "Place: Head",
+            "is": "correct"
+          },
+          {
+            "slot": "Place: Foot",
+            "is": "correct"
+          },
+          {
+            "slot": "Place: Centre",
+            "is": "correct"
+          },
+          {
+            "slot": "Place: Corner NW",
+            "is": "correct"
+          },
+          {
+            "slot": "Place: Corner SW",
+            "is": "correct"
+          },
+          {
+            "slot": "Place: Corner NE",
+            "is": "correct"
+          },
+          {
+            "slot": "Place: Corner SE",
+            "is": "correct"
+          },
+          {
+            "slot": "Place: Eighth",
+            "is": "correct"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "deactivate": "The Eighth Chair"
+        },
+        {
+          "activate": "The Eighth Chair (turned out)"
+        },
+        {
+          "flag": "festival-table"
+        },
+        {
+          "grant": {
+            "teja": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "lens-room.grind",
+      "hints": [
+        "recipe:stratum-lens"
+      ],
+      "tier": "explicit",
+      "room": "lens-room",
+      "prompt_object": "The Lens Bench",
+      "prompt": "Laps and pitch on the grinding bench, and a blank in the lens store. Doesburg's prescription would say the rest.",
+      "solved_text": "A stratum lens, and a pocket for it sewn into the satchel.",
+      "when": {
+        "flag": "stratum-lens"
+      },
+      "effects": [
+        {
+          "grant": {
+            "teja": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "lens-room.quists-shelf",
+      "hints": [
+        "lens-room:still-books"
+      ],
+      "tier": "hinted",
+      "room": "lens-room",
+      "prompt_object": "Quist's Ribbon",
+      "prompt": "One shelf set apart with a ribbon across it, the bands of its books grey-blue. A note in Quist's printing: Shelve them together.",
+      "solved_text": "The ribbon falls. A line in Quist's printing shows on its spine: Kept, even when the keeping is all there is.",
+      "when": {
+        "all": [
+          {
+            "shelved": "the-children-s-lumen-primer"
+          },
+          {
+            "shelved": "light-that-remembers-faces"
+          },
+          {
+            "shelved": "lumen-engineering-handbook"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "deactivate": "Quist's Ribbon"
+        },
+        {
+          "flag": "quists-shelf"
+        },
+        {
+          "grant": {
+            "teja": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "lens-room.projection",
+      "tier": "silent",
+      "room": "lens-room",
+      "when": {
+        "wheels": "lens-room.lenses"
+      },
+      "effects": [
+        {
+          "activate": "The Projection"
+        },
+        {
+          "flag": "projection"
+        },
+        {
+          "grant": {
+            "teja": 3
+          }
+        }
+      ]
+    }
+  ]
+}

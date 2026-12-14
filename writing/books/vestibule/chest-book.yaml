@@ -1,0 +1,99 @@
+schema: 2
+id: chest-book
+kind: book
+status: draft
+title: "The Chest Book: the Tenth Keeper’s Chests, as Cleared"
+spine: "CHESTS · CHE"
+author: "The Eleventh Keeper"
+date: { year: null, display: "the Margin, house-years 1–9 of the Eleventh Keeping" }
+
+stratum: 0
+class: 0
+division: 7
+mark: CHE
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [18, 11, 1.5]
+  mass_kg: 0.25
+  binding: "a cheap stationer’s notebook in black oilcloth over card, the corners rounded, sewn in one thick section; ruled feint; written throughout in soft pencil; the house’s open-hand watermark in every leaf; the range of chests lettered on a paper label down the spine"
+  cover: "A plain black oilcloth notebook, scuffed grey at the rounded corners and along the spine, with a faint white ring on the front where something wet once stood on it. A paper label runs down the spine, lettered small and upright in pencil with a range of chest numbers, gone over twice so it would last. A pencil stub is tucked under the elastic."
+  condition: worn
+  colour: "black oilcloth"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: vestibule
+tells: [imprint-checks]
+
+text: |
+  *The Tenth Keeper’s chests, cleared one at a time. Number, what was in it, where it went. Two hundred and six. The numbers are stencilled on all four sides, which is the one kind thing about them.*
+
+  House-year 1. Wind none. Chests 1 to 11 smell of tea and of nothing else; the tea is long gone. 1: straw, very good straw. Left in, for packing. 2: sermons in French, damp. To the Set-Aside Book.
+
+  3 to 9: a winter’s arrivals, dried once, badly, in a heap. Forty-one books stuck to one another at the boards. Parted with a knife and patience. To the shelves of the hall, to wait for an order to put them in.
+
+  12 and 13: empty. Not nearly empty, nor emptied by somebody, but empty in the way a lid is empty when it has been shut on nothing for forty years. I wrote EMPTY on each in chalk, for the Tenth’s sake, who cannot now be told. It seemed a courtesy to put the news on the chest.
+
+  14: sea charts, rolled, and a ship’s biscuit the Tenth had made the house a promise about. Kept the promise for the Tenth. Charts to the drawers. Biscuit left in the chest, where the promise can keep an eye on it.
+
+  15 to 17: candle-ends, some hundreds, in twists of paper, sorted by the wick the Tenth must have judged best. Kept, every one, in the desk drawer. The house is not short of dark, and I would sooner meet it with the Tenth’s candles than without.
+
+  18 and 19: umbrellas, six, black, all broken in the same place. They were broken in the same place by the same hand, I think, in the same wind, and the wind did not come here. To the stand by the desk, where they look ready for it.
+
+  Nineteen chests this year. Lamp lit at the hour I call dusk. The hall has a floor again in one corner, black and white, like a chart of shoals.
+
+  ---
+
+  House-year 2. 23: lettered THE PERSIAN THINGS in the Tenth’s ink. Not Persian. Forty almanacs for the same year from forty towns, every one disagreeing about the weather. To wait for wherever the house keeps its stars.
+
+  31: Assyrian clay, weather-omens, twelve tablets, one cracked. They foretell rain. To the trays, level, the cracked one carried between two sound ones, the way you walk someone home.
+
+  33: a tin of brass buttons, four hundred and eleven, which I counted twice, since the Tenth would have. Not one matches another. A tin of buttons is a very particular kind of hope. To the hall drawer, with a label, in case some coat should turn up.
+
+  35: sheet music for an instrument I cannot name, with a case for it and a mouthpiece. The case is empty. The mouthpiece I put to my lip and blew, once, and the hall said something back, quite short, which I took for approval. To wait for the room where such things are wanted.
+
+  37: a barrel of salt, sealed, and a letter on top of it from a ship’s chandler, regretting that the salt had not been wanted. It still hasn’t. Set by the door, as the salt’s own reproach to anything that hopes to stay fresh.
+
+  40: one boot, left foot, a gentleman’s, well oiled. 41: the other boot. Hinge bad. Under the boot, nineteen Persian books and a bundle of leaves, dried once and still smelling of rosewater. Reading Room, the poets.
+
+  42: a hamper lid, a teaspoon, and the first half of an atlas. Atlas to the maps. Teaspoon to the kitchen, the first thing in this house to go there on purpose. 43: under 42. Persian again, twelve more. So that is where the rest went.
+
+  House-year 3. Wind none. Thirty-two chests, and nothing in them worth setting down but books, which is as it should be. A good year. I begin to know the Tenth by what was kept.
+
+  House-year 4. Wind none. Chests 76 to 81, which the Tenth had stencilled twice by mistake, so that I had twelve numbers to six chests and a morning’s argument with myself. All six were dictionaries: Welsh, Basque, Georgian, two kinds of Armenian, and one of a tongue the Tenth had written on the lid as ASK. The first five to the tongues. The sixth I have not been able to ask.
+
+  79: a clockwork bird, wound once by the Tenth, by the look of the key, and not again. I wound it. It sang three notes and stopped, and I do not think it was a complaint. It sits on the desk now, and sings three notes when the lamp is lit, which is more than I do.
+
+  A quiet year for chests, and a long one. In the evenings I sit in the hall with the doors barred and the lamp low, and the pencil, which has become my best friend and is a good deal shorter than it was. I have begun to write the numbers on the chests I have not yet opened, to keep them company.
+
+  ---
+
+  House-year 5. 58: a spectacle case, empty. The Tenth wrote that the spectacles were very likely in here, and had not been able to look. The Tenth was wrong about 58. I know where they are. They can stay there. The case I left in the chest, shut, for them to come home to.
+
+  102: nothing. The Tenth was almost certain there was nothing in 102. There was nothing in 102. It is the only entry of the Tenth’s I have been able to confirm in full.
+
+  83: a case of surgical instruments, clean, in oil, each one in its own cut place in the velvet, and one place empty. The Tenth wrote in the lid *the saw is in 140*. It was not in 140. It was in 83, in the second tray, under the velvet, where the Tenth had put it for safety. Instruments to the shelf for physic; the empty place left empty, in case.
+
+  96: a bound run of a weekly journal for the years nobody wanted, from a town I never heard of. In the margin of every issue, in the Tenth’s brown ink, one word: *same*. It is the Tenth’s only review, and it is a fair one. To the periodicals, in order.
+
+  House-year 6. 118: moss, living, soft and damp, in a chest in a house where nothing grows. I do not know how. Watered it, and left the lid off. It seems glad of the light, and the chest is the only home it knows.
+
+  122: a model ship in a bottle, the bottle broken and the ship perfectly well, riding on a bed of its own glass. Swept the glass, kept the ship. It is the one object in the hall that looks as if it had gone somewhere, and it has gone nowhere, which is the whole art of it.
+
+  House-year 7. 150: a bee, pressed in a book on bees, as the Tenth said. The only chest that held exactly what it ought. Book to the natural histories. Bee left where it lay; it had earned the place.
+
+  148, which had been stood behind 150 and so came out after it: a sack of acorns, three hundred at least, sound. I have no ground to plant them in, and nothing I could say to them that would be fair. They are in the corner by the moss, in the dry, and I am told by the moss that they are welcome.
+
+  149, found with it: a chest lettered SECOND BEST, in which the Tenth had put the best, as a joke, or a test, or because the best would have been looked for under BEST. Eleven shawls, wool, very fine, and a pair of mittens, odd, one of them darned. Shawls to the cold corners. Mittens to the drawer, to be taken for what they are.
+
+  ---
+
+  House-year 8. 151 to 190, in a season. The Tenth wrote *to be sorted, properly this time*, and I have sorted them, properly this time. Most were arrivals from the last years, still in the order the Drop gave them. That is an order, of a kind.
+
+  177: the first of the Tenth’s chests I could not account for, until I saw that the Tenth had lettered it for the wrong year, and that it held what the lettering said. Everything was where it ought to be, only a year late. I moved the label. It is a satisfying thing, to be right about a label.
+
+  House-year 9. 206, the last. A dent in the lid about the size of a person sitting. Inside: a teapot, mended twice, and a ledger of tea by the pound over forty years. The teapot left where it sat. The ledger to the accounts.
+
+  The chests to the Undercroft, with most of the Tenth’s odds and ends still in them; they seemed to belong together. The hall is clear to the walls for the first time since I came. Wind none. Swept it twice, and stood a long while in the middle of it, and then lit the lamp.

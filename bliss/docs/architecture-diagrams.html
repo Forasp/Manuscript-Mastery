@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bliss Engine — System Architecture</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.9.1/mermaid.min.js"></script>
+<style>
+  body { background: #05070d; color: #cfe3ff; margin: 0; padding: 24px 18px 60px;
+         font-family: ui-monospace, Menlo, Consolas, monospace; }
+  h1 { color: #8fc7ff; letter-spacing: .2em; font-size: 20px; text-align: center }
+  h2 { color: #8fc7ff; font-size: 14px; letter-spacing: .1em; border-bottom: 1px solid #24406d;
+       padding-bottom: 6px; margin: 42px 0 4px }
+  p.sub { opacity: .55; font-size: 12px; margin: 4px 0 14px; line-height: 1.5 }
+  .mermaid { background: #0b101c; border: 1px solid #24406d; border-radius: 10px;
+             padding: 14px; display: flex; justify-content: center; overflow-x: auto }
+  .cols { display: grid; grid-template-columns: 1fr; gap: 0 }
+  @media (min-width: 1100px) { .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px } }
+</style>
+</head>
+<body>
+<h1>BLISS ENGINE · SYSTEM ARCHITECTURE</h1>
+<p class="sub" style="text-align:center">as built · solid arrows = per-frame/tick data · dashed = load-time/config · the engine knows no game: a game registers itself (game/game_registry.h)</p>
+
+<h2>1 · Top-level: two worlds, one boundary</h2>
+<p class="sub">Everything left of the boundary is disposable presentation (floats OK). Everything right is deterministic state (fixed-point only). Crossings are batched and quantized.</p>
+<pre class="mermaid">
+flowchart LR
+  subgraph JS["JS SHELL — presentation"]
+    DOM["DOM events<br/>(raw keys/mouse)"]
+    GL["WebGPU / WebGL2 backend<br/>walks draw list + sprite list"]
+    GUI["2D overlay<br/>engine UI · editor gizmos"]
+  end
+  subgraph CPP["C++ WASM ENGINE — ≤ 2 GB"]
+    IN["InputSystem"]
+    GAME["Game code (C++)<br/>frame hook · components · commands"]
+    SIM["Sim @ project rate<br/>deterministic"]
+    REN["Render exports<br/>instances + draw list"]
+    HEAPS["5 managed heaps"]
+  end
+  DOM -->|"raw feed"| IN
+  IN -->|"actions + raw state"| GAME
+  GAME -->|"quantized int commands"| SIM
+  SIM --> REN
+  REN -->|"binary buffers"| GL
+  REN -->|"UI draw list"| GUI
+  HEAPS -.-> SIM & REN & IN
+</pre>
+
+<h2>2 · Memory: one arena, five heaps, hard 2 GB cap</h2>
+<p class="sub">One calloc at boot; WASM growth halts at 2 GB (also keeps pointers &lt; 2³¹ = faster code). Budget overrun = loud assert. High-water marks exported live.</p>
+<pre class="mermaid">
+flowchart LR
+  A["Arena (single reserve)"] --> P["Persistent 64M<br/>bump · never freed<br/>registries, bus buffers"]
+  A --> S["Sim 512M<br/>pools · deterministic order<br/>entities, component state"]
+  A --> AS["Asset 1024M<br/>free-list + coalesce<br/>handles = {idx,gen}"]
+  A --> F["Frame 2×64M<br/>double-buffered bump<br/>reset per frame · draw lists"]
+  A --> D["Debug 256M<br/>0 in release"]
+</pre>
+
+<div class="two">
+<div>
+<h2>3 · Engine loop &amp; frame timeline</h2>
+<p class="sub">Fixed-rate sim (the project's sim_hz) under a vsync-rate frame. Drain-before-swap keeps event payloads alive. Interp alpha bridges tick→display rate.</p>
+<pre class="mermaid">
+flowchart TB
+  BF["begin_frame(dt)"] --> SW["input.swap_frame"]
+  SW --> ACC["accumulator += dt"]
+  ACC -->|"per tick"| TICK["sim_tick:<br/>tick hook → sim bus drain"]
+  TICK --> WORK["frame work<br/>(scratch, app events)"]
+  WORK --> EF["end_frame:<br/>app bus drain → frame heap swap<br/>→ profiler flip → cost EMA"]
+  EF -->|"JS after frame"| POLL["poll input events ·<br/>render exports"]
+</pre>
+</div>
+<div>
+<h2>4 · Sim tick (the deterministic core)</h2>
+<p class="sub">Commands quantized at entry, applied in insertion order. Hash = desync tripwire; replay = command log.</p>
+<pre class="mermaid">
+flowchart TB
+  Q["pending commands<br/>(game ops, ints)"] --> AP["apply at tick start<br/>the game's command hooks"]
+  AP --> CT["component on_tick<br/>(registration order, instance order)"]
+  CT --> MO["game motion hooks<br/>→ update_world (1 pass, parent&lt;child)"]
+  MO --> CO["collision: sweep · resolve · events"]
+  CO --> CH["cache float world<br/>prev/curr (interp source)"]
+  CH --> H["FNV state hash<br/>hashed components + transforms + tick"]
+</pre>
+</div>
+</div>
+
+<h2>5 · Math stack (determinism contract)</h2>
+<p class="sub">Sim-visible values only ever touch the left column. One named one-way bridge. Euler exists in exactly one editor display function.</p>
+<pre class="mermaid">
+flowchart LR
+  subgraph FIXED["fixed-point (sim)"]
+    FP["fp 32.32 (i64)<br/>mul/div via i128"]
+    BAM["bam32 angles<br/>2³² = turn, exact wrap"]
+    LUT["sin LUT 4096<br/>checked-in data"]
+    Q["Quatfp native rotations<br/>mul · axis-angle · from_forward · nlerp"]
+    V["Vec3fp · isqrt128 · PCG32 streams"]
+  end
+  subgraph FLOAT["float (presentation)"]
+    B["to_float_presentation_only()"]
+    M["view/proj matrices · interp ·<br/>camera · picking"]
+  end
+  FP --> B --> M
+  Q --> B
+  GOLD["golden-hash test:<br/>bit-identical across compilers"] -.-> FIXED
+</pre>
+
+<h2>6 · Input pipeline (docs/controls.md)</h2>
+<p class="sub">Engine resolves devices→actions; the project declares the actions. Rebinding = editing data. With no game hook, the player layer runs a plain viewer.</p>
+<pre class="mermaid">
+flowchart LR
+  PJ["project.json actions<br/>name · keys · handler"] -.->|"load: register + bind"| IS
+  DOM["raw DOM events"] --> IS["InputSystem<br/>bindings · held() · raw device state"]
+  IS -->|"events + held()"| HOOK["game frame hook<br/>(or the viewer)"]
+  HOOK -->|"world_cmd_game (ints)"| SIMQ["sim command queue"]
+  HOOK --> CAM["camera (player layer, floats)"]
+</pre>
+
+<h2>7 · Scene model &amp; components</h2>
+<p class="sub">One pool of plain objects. The scene IS its implicit root — never listed or serialized. No object kinds: every object is parent + ordered children + Transform + active + name, and ALL behavior comes from attached components. One deterministic DFS pass composes world transforms and effective-active.</p>
+<pre class="mermaid">
+flowchart TB
+  R["(implicit root = the scene)"] --> GP["empty parent object<br/>(a group, a room, a level section)"]
+  R --> C1["Camera object<br/>Camera comp"]
+  R --> EN["Environment object<br/>Environment (sky) + Light"]
+  R --> MG["Managers object<br/>the game's manager components (unique)"]
+  R --> PF["Prefabs container (inactive)<br/>templates"]
+  R --> UI["Canvas object<br/>Canvas + RectTransform subtree<br/>(presentation band · never hashed)"]
+  GP --> OB["drawn objects<br/>MeshRenderer / SpriteRenderer + Collider (engine)<br/>+ the game's components"]
+  C1 -.-> CO["Controls scheme<br/>(CDATA in XML, editor-side)"]
+  PF -.->|"a prefab field (entity)"| MG
+  XML[".bscene XML format 3 ⇄ editor<br/>(→ binary .bsb v6 via the compiler)"] -.-> R
+</pre>
+
+<h2>8 · Rendering (RHI split)</h2>
+<p class="sub">C++ emits binary buffers; JS walks them blind. A mesh's visibility is a flag the game sets; sprites off screen or under a pixel are culled in C++. Budget ≤300 draws.</p>
+<pre class="mermaid">
+flowchart LR
+  IC["interp caches<br/>prev/curr × alpha"] --> VIS["visible meshes<br/>(MeshRenderer.shown)"]
+  IC --> SPR["sprite list<br/>ordered · culled off screen / sub-pixel"]
+  VIS --> INST["instance buffer<br/>pos quat scale rgb ×12f"]
+  INST --> DL["draw list (frame heap)<br/>{mesh, first, count} per mesh"]
+  DL --> BK["backend:<br/>sky panorama → instanced meshes<br/>→ bright → blur×2 → composite → sprites"]
+  SPR --> BK
+  BK --> OV["2D overlay shares the VP matrix<br/>engine UI · editor gizmos"]
+</pre>
+
+<h2>9 · Asset pipeline</h2>
+<p class="sub">glTF/GLB is interchange; .bmesh is runtime (load = memcpy-ish). Same normalization offline and live: center, scale, the model's front (glTF +Z) → −Z.</p>
+<pre class="mermaid">
+flowchart LR
+  GLB["GLB/glTF<br/>(incl. EXT_texture_webp)"] -->|"mesh_compiler.py<br/>u16 idx · 512px JPEG"| BM[".bmesh binary"]
+  GLB -->|"drag-drop: parsed in editor"| REG
+  BM --> REG["mesh registry<br/>slot 0 = placeholder cube"]
+  REG -->|"mesh name → id"| DL2["draw list"]
+  AB["asset browser<br/>virtual folders · scripts (.cpp/.lua stub)"] -.-> REG
+</pre>
+
+<h2>10 · Multiplayer and agents</h2>
+<p class="sub">Nothing below the command queue changes for multiplayer. The editor and agents share one server API.</p>
+<pre class="mermaid">
+flowchart LR
+  NET["ITransport<br/>WebRTC P2P · Photon<br/>lockstep session: delay · stalls"] -.->|"same command queue"| SIMQ2["sim commands"]
+  HASH["state hash exchange<br/>desync detect"] -.- NET
+  SRV["dev server<br/>scene compiler · reflection table<br/>script compile-on-drop"] -.-> API["REST + MCP<br/>editor UI = agent API"]
+</pre>
+<script>
+  mermaid.initialize({
+    startOnLoad: true, theme: 'dark',
+    themeVariables: {
+      darkMode: true, background: '#0b101c',
+      primaryColor: '#0e1524', primaryTextColor: '#cfe3ff', primaryBorderColor: '#24406d',
+      lineColor: '#5ea0ff', secondaryColor: '#16233c', tertiaryColor: '#0b101c',
+      clusterBkg: '#0a0f1a', clusterBorder: '#24406d', edgeLabelBackground: '#0b101c',
+      fontFamily: 'ui-monospace, Menlo, Consolas, monospace', fontSize: '13px',
+    },
+    flowchart: { curve: 'basis', padding: 10 },
+  });
+</script>
+</body>
+</html>

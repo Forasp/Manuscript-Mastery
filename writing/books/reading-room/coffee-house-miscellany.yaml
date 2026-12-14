@@ -1,0 +1,151 @@
+schema: 2
+id: coffee-house-miscellany
+kind: book
+status: draft
+title: "The Coffee-House Miscellany"
+spine: "COFFEE-HOUSE MISCELLANY"
+author: "the subscribers of the Lamb and Lark Coffee-House, Bristol"
+date: { year: 1764, display: "Bristol, 1764–1766" }
+
+stratum: 0
+class: 8
+division: 0
+mark: COF
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [19, 12, 1.5]
+  mass_kg: 0.18
+  binding: "octavo stitched in plain marbled wrappers, uncut edges, a woodcut of the coffee-house sign (a lamb and a lark) on the title-page; the volume numeral in roman, inked by hand on a paper plate at the head of the spine"
+  cover: "Soft marbled paper wrappers in brown, ochre and a little faded blue, rubbed white at the folds, with a brown ring on the front where a hot dish was once set down on it. A small paper plate at the head of the spine, the numeral inked by hand. Inside, a crude woodcut of a hanging sign: a lamb lying down, a lark above it."
+  condition: worn
+  colour: "brown marbled"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: reading-room
+tells: [imprint-checks]
+
+text: |
+  **THE COFFEE-HOUSE MISCELLANY;** or, Verses left upon the Long Table of the Lamb and Lark, in Small Street, Bristol, by Gentlemen of the City and Others. Collected for the Subscribers for the Years 1764, 1765 and 1766, and printed by T. Mereweather, at the Bible in Wine Street.
+
+  *TO THE SUBSCRIBERS.* The verses here collected were found as follows: under saucers; in the pages of the *Journal*; upon the backs of bills of lading; and one in pencil upon the wainscot by the window seat, which Mr Pyle the proprietor has declined to paint over. They are printed as found. The spelling has been mended. The opinions have not.
+
+  ON THE PROPRIETOR’S NEW CUPS. *By a Gentleman of the Customs-House.*
+  Fair china, thin as any lady’s fan,
+  whose rim scarce bears the weight of half a sip:
+  mine host, restore to us the honest can.
+  A man can’t think with porcelain at his lip.
+  Our fathers drank from honest Bristol delf
+  and built the new Exchange. Sir, judge yourself.
+
+  THE PROPRIETOR’S ANSWER. *Chalked upon the slate behind the bar, and copied before it was wiped.*
+  The can is in the yard, the delf is broke.
+  The china stays. So does your slate, in chalk.
+  And as for thinking, Sir: I’ve kept this house
+  nine years, and heard a deal of it, in talk.
+
+  ON THE CLOCK IN THE PASSAGE. *By a Merchant of Welsh Back.*
+  Mine host has hung a clock above the door
+  that strikes the quarter early, so we say
+  a man who comes by Pyle’s time is before
+  the Exchange, and has the better of the day.
+  My creditors, who keep the Exchange’s hour,
+  agree with neither. They have more power.
+
+  ---
+
+  ON THE TIDE BEING OUT. *By a Ship’s Surgeon, detained.*
+  Twice daily Avon leaves us on the mud,
+  and twice the *Ann* lies down upon her side.
+  My lancets packed, my chest of physic stowed,
+  I drink my sixth dish, waiting on the tide.
+  It is a river never learned to stay:
+  it brings us all the sea, and takes it all away.
+
+  ON THE LONDON MAIL, THREE DAYS LATE. *By a Gentleman who expected a Remittance.*
+  The mail is in; the guard has blown his horn;
+  the Bath road, he reports, was deep in mire.
+  I have been waiting since the Friday morn
+  for one small letter, and a smaller fire
+  beneath the kettle of my hopes. It came.
+  It was a bill. It bore a different name.
+
+  WRITTEN UNDER A SAUCER. *Anonymous.*
+  Upon the Nails in Corn Street, where we pay,
+  the brass is rubbed so bright you see your face;
+  and every man who settles there by day
+  meets one he’d sooner owe, in that bright place.
+
+  TO THE GENTLEMAN WHO READS THE *JOURNAL* ALOUD. *By a Deaf Subscriber.*
+  Sir, you have read the Prices Current twice,
+  the Bankrupts once, and Spaniels Lost or Found.
+  I have not caught a word. It’s very nice
+  to watch your lips. I cannot tell the sound
+  of news from price. I’ll take it home, and sit,
+  and read it in the morning, as is fit.
+
+  ON A GENTLEMAN ASLEEP OVER THE *JOURNAL*. *By his Neighbour.*
+  A war was won on Tuesday, or was lost;
+  the *Journal* has it in two columns, both.
+  Our Mr Dyer slept through it, at his cost,
+  and wakes with news of neither, and is loath
+  to say so. At supper he will tell us which was true,
+  and, being unread, be as right as you.
+
+  ON TAKING MY DISH WITHOUT SUGAR. *By a Friend, who sits by the Door.*
+  Friend Pyle, I thank thee; set the bowl away.
+  I know the islands, and I know the cane,
+  and what it costs, though not in what we pay;
+  and I would have my coffee bitter plain.
+  Let no man think I judge him at his cup.
+  I only find I cannot drink it up.
+
+  THE PROPRIETOR, TO HIS FRIEND BY THE DOOR. *Chalked on the slate, and not wiped.*
+  The bowl is gone. The coffee’s on the hob.
+  I will not argue sugar with a friend,
+  but I have eight to feed, and Bristol’s job
+  is trade, and trade, Sir, does not end
+  where you or I should like. Sit where you will.
+  The dish is warm. The door is open still.
+
+  ---
+
+  *Several Answers to the foregoing were left upon the Table by Gentlemen of the sugar-houses. The Editor has omitted them, for the peace of the Subscribers, and because two were not fit to print and the third was not in verse. The Friend still sits by the door.*
+
+  EPITAPH ON SUKEY, THE CAT OF THE HOUSE. *By several hands.*
+  Here Sukey lies, who sat upon the *Journal*
+  whenever we would read it, and the news
+  when it was bad, which made her near eternal;
+  who took the cream, and left the rest to choose.
+
+  LINES ON THE FROST. *By a Sugar-Baker’s Apprentice.*
+  The Avon is a road; the ships are stuck;
+  the boys are skating by the Quay, and fall.
+  The Quay is full of men who curse their luck
+  and warm their hands at Pyle’s, and that is all
+  the trade there is. The frost has been a week.
+  The coffee-house is warm. We do not speak.
+
+  THE SIGN. *By the Painter who made it, who has not been paid.*
+  A lamb lies down; a lark goes up in paint.
+  The painter, Sirs, was promised ten pounds clear.
+  He has the lamb, who bears it without complaint;
+  the lark has flown, and taken the rest from here.
+
+  THE FIRST OF JANUARY, 1766. *Left upon the Table.*
+  Another year. The cups are as they were.
+  The tide goes out, and comes again, and out.
+  Mr Pyle has raised the price of cream. I stir
+  my dish, and wonder what it’s all about.
+  Subscribers, may your debts be few, and small;
+  and may the tide, at least, come in for all.
+
+  LINES IN PENCIL UPON THE WAINSCOT, BY THE WINDOW SEAT. *Not signed.*
+  From this seat a man can see the quay.
+  I have sat in it since Lady Day.
+  She was to come in on the spring tides.
+  The spring tides came, and went their way.
+  Mr Pyle keeps my dish warm on the hob,
+  and does not paint the wainscot. That is kind.

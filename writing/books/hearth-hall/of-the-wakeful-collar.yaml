@@ -1,0 +1,45 @@
+schema: 2
+id: of-the-wakeful-collar
+kind: book
+status: draft
+title: "Of the Wakeful Collar"
+spine: "OF THE WAKEFUL COLLAR"
+author: "the Cradle-Wardens of Hollin"
+date: { year: null, display: "Hollin, in the low farms, the winter the river froze to the sea" }
+
+stratum: 1
+class: 3
+division: 70
+mark: WAK
+form: ""
+
+language: hollin-speech
+physical:
+  dimensions_cm: [17, 12, 1.6]
+  mass_kg: 0.25
+  binding: "thin boards covered in grey homespun wool, felted soft with handling, sewn with three-coloured plaited cord; leaves of thick oat-coloured paper, faintly smoked at the edges, written in a low rounded script that runs along a ruled line like a furrow; the gilt ring on the front seems to tighten and loosen as the light moves"
+  cover: "Soft grey homespun over boards, the nap worn flat and shiny at the lower corner where a thumb has held it, the edges darkened as if the book was kept near a fire. In the centre, in gilt, a small ring of plaited cord with a bead of a bell at the bottom, the plait seeming to turn slowly round in candlelight. Faint grey smudges of old ash on the fore-edge, never quite brushed away."
+  condition: worn
+  colour: "homespun grey"
+
+length: fragment
+yield: { read: 2, shelve: 1 }
+teaches: [keepers-bedroom:wake-the-cat]
+puzzles: [keepers-bedroom.wake-novel]
+room: hearth-hall
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  When a child no longer needs their oldest toy, we do not put it away. We put the collar on it, and it wakes, and keeps watch over whoever comes next: the next child, the next room, the next winter.
+
+  The collar wakes only a thing that has been held a great deal, and only for the hand that wore it smooth.
+
+  A woken one eats nothing. It sleeps at the foot of the bed, and it follows.
+
+  One who knows the working can give it another kind: a hare for the fields, a terrier for the yard, a fox for the hedge. It goes, but it remembers being itself, and the collar does not change.
+
+  The collar is woven ribbon, straw, madder and woad, with a bell and a tag: the name the child gave it. Off, and the toy sleeps. The name waits.
+marginalia:
+  - hand: flett
+    after_paragraph: 2
+    text: "House-year 31. So that is what the collar on the stair landing is. I tried it on the cat in the room by the porter’s alcove, my second year. Nothing. Not mine to wake, then, and still not."

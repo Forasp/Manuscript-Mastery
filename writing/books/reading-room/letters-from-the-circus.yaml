@@ -1,0 +1,70 @@
+schema: 2
+id: letters-from-the-circus
+kind: book
+status: draft
+title: "Letters from the Circus, Bath; or, The Widower’s Side"
+spine: "LETTERS · THE CIRCUS"
+author: "Mrs Grizel Moncur"
+date: { year: 1805, display: "Edinburgh, 1805" }
+
+stratum: 0
+class: 8
+division: 80
+mark: MON
+form: ""
+
+language: english
+rewrite_of: letters-between-bath-and-leith
+physical:
+  dimensions_cm: [14, 9, 1.6]
+  mass_kg: 0.17
+  binding: "four duodecimos in quarter tan calf with plain slate-blue paper sides and red-sprinkled edges, the spines lettered LETTERS · THE CIRCUS in gilt, with the volume numeral in roman (I–IV) on a plate at the head; a pressed sprig of rosemary in the first volume"
+  cover: "Small, upright volumes in quarter calf of a light tan, rubbed darker at the joints, the sides in plain slate-blue paper faded paler where the sun reached the shelf. LETTERS · THE CIRCUS in gilt across the spine, and above it a small gilt-ruled plate with the volume numeral. The edges are sprinkled red. In the first volume a sprig of rosemary, pressed flat and gone brown, shows at the fore-edge as a thin dark line."
+  condition: sound
+  colour: "slate blue"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: reading-room
+tells: [imprint-checks]
+
+text: |
+  *Bath, the Circus, Thursday.* — Dear Robert, I have done it. I have proposed to Miss Ramsay, at the Pump, between her second glass and her third, her most cheerful interval. She did not say no. She said she must first write to her sister at Leith and ask what it is like to know the price of pitch. I have ordered a book on the subject.
+
+  You will ask how it began, being a lawyer. It began at the concert in Sydney Gardens, behind Mrs Arbuthnot’s bonnet, which had a pheasant on it. I saw nothing of the Haydn but tail-feathers. So I watched Miss Ramsay watching the bird, perfectly happy for an hour at a concert she could not see either, and I thought: I should like to be near that.
+
+  *Bath, Tuesday.* — The letter from Leith has come. Miss Ramsay gave me its sense: her sister advises against me. Not against my fortune, nor my age. Against my cough. I have been refused many things in fifty years, never yet by my cough’s reputation. I coughed at the news. It did not help my case.
+
+  *Bath, the Circus, Saturday.* — She has said yes, on terms, written on the back of a concert bill, which I signed. That we live at Leith and not at Bath. That I sell this house and give up the Pump. That I never again ask her to drink the water. That I learn the trade from the Shore and not from books. That her sister keeps the ledgers.
+
+  I have signed. Dr Wishart says the sea air at Leith will finish me. He has said for eleven years that the water at Bath would cure me, and here I am, coughing, so I take him for a man who is wrong in both directions and expensive in each. I have bought a smaller book on pitch, and I am halfway through it.
+
+  *Bath, the Circus, Wednesday.* — The house is sold, Robert, to a retired East India captain who walked through every room with his hat on and asked whether the stairs were always so many. I said they were. He bought it on the strength of the cellar, which is dry, and the cough, which he heard from the landing and took for the pipes. The maid has asked for Dr Wishart’s bottles, eleven years of them, to put her jam in. I let her have them with my blessing.
+
+  *Bath, Michaelmas.* — I took my leave of the Pump this morning. The pumper, who has served me eleven years, gave me my glass with no feeling whatever, and observed that at Leith the water is found at the bottom of a pail. I drank it standing. It tasted as it has always tasted, of warm pennies, and I find I shall miss it a little, which I shall not tell Kitty, since it is against the terms.
+
+  *Berwick, the King’s Arms, October.* — Married at Walcot on Tuesday, Robert, and north by the mail on Thursday. The Peace is over, and the inns are full of officers who say the French will come by Christmas. Kitty sits opposite with a ledger her sister sent, *for practice*, and does sums, and frowns, and coughs. I cough back. We have the makings of a duet.
+
+  *Dunbar, the Lion, Friday.* — On the sands below the town this morning a company of Volunteers was drilling for Bonaparte, with pikes, in the rain, the sergeant calling the time in a voice like a gate. Kitty put her head out of the coach and told them they held their pikes like men who had just been told the price of ash. The sergeant took it very well. He said it was the first advice he had had all week, and the best.
+
+  *Leith, the Shore.* — The house smells of tar, and the gulls walk on the roof at four, as I was warned. Bell met the coach in pattens, looked me up and down, and said I was not so yellow as she had been led to expect. Kitty gave her a bandbox. In it, after a negotiation with Mrs Arbuthnot I am sworn not to describe, was the pheasant.
+
+  She had me in the hold of the *Hopewell* by ten next morning, to my knees in Danzig flax, to see whether I would complain. I did not. I coughed, which is not the same. The mate spelled *tallow* for me unasked, letter by letter, like a trick learned at some cost. I gave him a shilling, and he looked at it as if it ought to be spelled too.
+
+  *Leith, All Hallows.* — Kitty has put me behind the counter of her father’s chandlery three mornings in the week, in an apron, to learn what a shop is. I sold my first coil of cordage today to a Fife skipper, who asked for it by the fathom, and I gave it him by the yard, and he forgave me, having decided I was English. Bell wrote the sale in the ledger and drew a red line under my name. I am told it is a mark of distinction.
+
+  *Leith, a Sunday.* — Kitty has me in the kirk, in a pew with a door to it, under a sermon of an hour and forty minutes by the clock, which I counted, and Bell counted me counting. At Bath I was used to a clergyman who rose at eleven, was done by noon, and prayed for the Pump. Here the minister prayed for the Shore, the shipping and the herring, in that order, and I said Amen to the herring with a very good heart.
+
+  *Leith, Martinmas.* — I have bought a half-share in the chandlery from Mr Ramsay, who has the gout and took my money from his chair as a man takes a bill, without enthusiasm. And I have learned the price of pitch in four ports, Robert: Stockholm, Archangel, Riga and Danzig. I tell everyone this week’s price in each. The tide-waiters have begun to cross the street.
+
+  Bell keeps the ledgers, as the concert bill provides, and is cross with us both from breakfast on. She corrects my figures in red ink and Kitty’s in a darker red. Kitty says a Ramsay content is a Ramsay with something to find fault in. I believe it. I have given Bell a great deal to work with.
+
+  *Leith, Hogmanay.* — They keep Hogmanay here and not Christmas, Robert, and at midnight the whole Shore goes visiting with a bottle and a bannock. I was sent out as first-foot to our neighbour, a rope-spinner called Lauder, with a lump of coal in one hand and the bottle in the other. I was told I was the wrong colour, being grey, and was let in only on the strength of the bottle. Mrs Lauder wished me a good year and a better cough.
+
+  *Leith, Candlemas.* — Kitty’s chest, she says, is as it always was; it was never her chest that wanted mending. She is on the Shore by seven in her sister’s old pattens, arguing hemp with the Riga men, and comes home pink and eats like a mate. Her patience, she tells me, has quite recovered. She spends a great deal of it on me.
+
+  The cough came north with me. I had hoped to leave it in the Circus with the furniture, but it knew the way. It is quieter here, Kitty says, or else she cannot hear it for the gulls. I am fifty-one. I smell of tar. I am examined at breakfast on Riga hemp by a young woman who once advised against me. I have never in my life been so well.
+
+  *Leith, Whitsunday.* — A letter from Dr Wishart, who writes that he had understood me dead since Candlemas, and that he proposes to come north at his own charge to examine the survivor. I have answered that the sea air is excellent, and that the consultation will be three guineas, payable in advance and in pitch. Kitty read the answer over my shoulder and added a line of her own, which I am not permitted to copy.
+
+  *Leith, Lammas.* — Mr Ramsay, whom I took for a man who disliked me, has taught me piquet in the evenings, in his chair, with the gout on a cushion between us, and takes a shilling a game. Bell says it is a sign of regard. I have lost nine shillings, and been told nothing whatever about the gout, except that I am not to mention it. I intend to lose a tenth by Friday.

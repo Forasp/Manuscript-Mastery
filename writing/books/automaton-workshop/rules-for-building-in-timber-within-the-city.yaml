@@ -1,0 +1,75 @@
+schema: 2
+id: rules-for-building-in-timber-within-the-city
+kind: book
+status: draft
+title: "Rules for Building in Timber within the City, with the Viewer’s Reasons"
+spine: "TIMBER"
+author: "Mr Josias Tatnall, one of the sworn viewers of the City of London"
+date: { year: 1684, display: "London, 1684" }
+
+stratum: 2
+divergence: { year: 1666, point: "The fire that starts in a Pudding Lane bakery in September 1666 is put out in a night, and the old timber City stands." }
+class: 6
+division: 60
+mark: TAT
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [18, 11, 1.2]
+  mass_kg: 0.2
+  binding: "a thin octavo in sheep stained a dull ochre-brown, the boards ruled with a blind fillet, a woodcut on the title of a jettied house-front three storeys high; TIMBER in black on a paper label on the spine, and the part numeral in arabic on a small plate at the head of the spine"
+  cover: "A thin book in sheepskin stained a dull ochre-brown, soft and a little scuffed, with one blind line pressed round each board. A paper label on the spine reads TIMBER in black, with a small plate at its head holding an arabic numeral. Inside, a woodcut on the title shows a timber house-front of three jettied storeys leaning out over a lane, its plaster panels hatched and its casements open."
+  condition: sound
+  colour: "ochre"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: automaton-workshop
+tells: [imprint-wrong]
+
+text: |
+  I am one of the City’s sworn viewers, a carpenter by trade, and for twenty years I have gone out at the Chamberlain’s order to stand in other men’s yards and settle whose wall it is. Since the night of Pudding Lane the Court of Aldermen has made rules for building in timber. I set them down here, each with the reason I give when I am asked.
+
+  Rule the first. Every party wall between two houses to be of brick, from the cellar to the ridge, a brick and a half thick. *Reason:* a house may be timber to the street and timber to the yard, but it shall not be timber to its neighbour. What one man does with a candle is then his own affair.
+
+  Rule the second. Roofs to be of tile or slate, and never of thatch, nor of boards. *Reason:* this was the law before any man now living, and was kept, mostly. A thatched roof in Cheapside is a tinder-box with a family under it. I have had three taken off this year and the owners did not thank me.
+
+  ---
+
+  Rule the third. Gutters to be of lead, and to carry the water to a pipe, not to throw it into the street. *Reason:* a wooden gutter dries in August and burns like a fuse along a whole row. Also, the man below has been wet enough. Of all the quarrels I view, one in three is water from a neighbour’s roof.
+
+  Rule the fourth. No jetty to be carried out further than the jetty beside it. A street of jetties leans together at the top until a man in a garret may shake his neighbour’s hand across it, and so may a fire. I have shaken many hands across Thames Street. I have not yet had to shake a fire’s.
+
+  I viewed a dyer’s jetty in Thames Street this summer, which had been carried out four inches beyond the jetty next door, and in the night, as the neighbour said, though the dyer said it had grown. We measured it with a rod, in front of both parties and a boy with a bucket. It was cut back the four inches. The dyer wept, and sent me a pot of blue at Michaelmas, which I put to my front door.
+
+  Rule the fifth. Every timber face to the street to be lathed and plastered, and no bare boarding, nor any timber left proud of the plaster. *Reason:* plaster is slow to catch and sulks when it does. Bare oak three hundred years dry is kindling with a carved bracket on it.
+
+  ---
+
+  Rule the sixth. No beam, joist or lintel of timber within a foot of any flue, and every chimney of brick from the hearth to above the ridge. *Reason:* the joists of half the old City run into the chimney-breasts, and have smouldered there quietly since the old Queen, and I would sooner they stopped.
+
+  Rule the seventh. No oven, furnace or forge to stand against any timber wall, but in a house of brick to itself, or against a party wall of brick. *Reason:* Pudding Lane. I need not write more, but the baker in Fish Street Hill this spring obliged me to.
+
+  He wished to set his new oven against the back wall of his shop, which is oak and plaster, because the old oven stood there forty years and never did harm. I said the oven in Pudding Lane stood thirty years and never did harm, until a Sunday. He said Pudding Lane was four houses and an oven, and nobody would remember it in a hundred years.
+
+  ---
+
+  I viewed it with the alderman’s deputy, and we ordered the oven into the yard under a brick oven-house of its own, and the baker to carry his loaves six steps further every morning. He has done it with a very bad grace. His bread is better. He says that is the new oven. I say it is the walk.
+
+  Rule the eighth. An old house may be mended in timber as it was, but not raised a storey higher in timber, nor its jetties carried further, nor its gables brought nearer the house across the way. *Reason:* the City as it stands is as close as it can bear. We may mend it. We may not crowd it.
+
+  Rule the ninth. Every house of three storeys or more to keep two leather buckets and a ladder to the roof in the passage, and every parish a hand-engine and its hose at the church. *Reason:* a bucket in the passage is worth a beam in the roof. The first minutes of a fire are the only ones a householder has, and he should not spend them looking for a pail.
+
+  Rule the tenth. No stack of faggots, hay, straw or tar-barrels to be kept in any yard within ten feet of a timber wall, nor against a fence. *Reason:* the yard is the neighbour’s as well, in the matter of fire. I have viewed a yard in Lombard Street where a cooper’s shavings stood as high as the first-floor windows of the house beside it.
+
+  Rule the eleventh. No shop-sign to hang over the street from a bracket of timber, nor any sign so heavy that two men cannot lift it. *Reason:* a sign that comes down in a gale does as much harm as a candle, and has a better chance of falling on a stranger. Iron brackets, sound staples, and the sign’s weight written on the back for the viewer to read.
+
+  Rule the twelfth. Every chimney to be swept four times in the year, and the sweep to give a bill with the date on it, and the householder to keep the bill. *Reason:* a bill is cheaper than a fire, and a chimney that has been swept on a certain day can be shown to have been swept. I have never yet been in a house that could find its bill.
+
+  A joiner at Billingsgate came to me in the spring to ask leave to take out a rotten sill, and found when he had it out that the post above it was as bad. I viewed the house with him and we agreed the whole of that front might be mended in oak as it stood, a piece at a time, with no storey added. Rule the eighth allows it. He mended it in nine weeks, and the house is the same house, and I could not say which of its timbers are the old.
+
+  Of the penalty. A man who builds against these rules is fined forty shillings, and the Chamberlain may order the work pulled down at his charge. I have ordered it pulled down four times in twenty years. Three of the four thanked me when the fire in the next street did not come near them.
+
+  It is said in the coffee-houses that we should pull the old City down and build it new in brick, like the Dutch. I am a carpenter, and I like a timber house. It is warm, it is dry, it is mended by a man with a saw in a morning. It needs only a little sense round its fire, and these rules are the sense.

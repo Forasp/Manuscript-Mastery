@@ -1,0 +1,44 @@
+schema: 2
+id: a-kitchen-book-of-the-northern-isles
+kind: book
+status: draft
+review: [orcadian-reader]
+title: "A Kitchen Book of the Northern Isles"
+spine: "KITCHEN BOOK · NORTHERN ISLES"
+author: "The Women’s Guild, Kirkwall"
+date: { year: 1911, display: "Kirkwall, 1911" }
+
+stratum: 0
+class: 3
+division: 70
+mark: KIT
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [19, 12.5, 0.8]
+  mass_kg: 0.14
+  binding: "a stapled pamphlet in a printed paper wrapper of pale blue card, the staples rusted brown; cheap newsprint leaves set in a jobbing printer’s mixed founts, with a few advertisements for Kirkwall drapers and grocers at the back"
+  cover: "A thin pamphlet in a faded powder-blue card wrapper, printed in black: A KITCHEN BOOK OF THE NORTHERN ISLES, and under it a small woodcut of a girdle hanging over a peat fire, and PRICE SIXPENCE. Two rust-brown staple marks along the spine fold. A dusting of old meal worked into the fibres of one corner, and a translucent spot of butter near the foot, where it once lay open beside the board."
+  condition: worn
+  colour: "powder blue"
+
+length: fragment
+yield: { read: 1, shelve: 1 }
+teaches: [hearth-hall:bere-bannocks]
+puzzles: [hearth-hall.bannocks]
+room: hearth-hall
+tells: [imprint-checks]
+
+text: |
+  *A Kitchen Book of the Northern Isles. Sold at the Kirkwall Women’s Guild Sale of Work, for the Balfour Hospital, 1911.*
+
+  **Bere Bannocks** (Mrs J. Rendall, Holm). Bere meal with a good pinch of salt, mixed soft with buttermilk to a dough you can just handle. Pat it round on a floured board, a finger thick, and cut in four. Bake on the girdle over a low fire, turning once, till both sides are freckled brown. Bere meal from the mill at Birsay is best, but we will not quarrel with Stromness about it.
+
+  **Clapshot** (Miss Flaws, St Ola). Tatties and neeps, boiled apart and mashed together with butter, pepper and a few chives. How much of each is your own household’s business.
+
+  **Fatty Cutties** (Mrs Drever, Deerness). As for bannocks, but with flour, sugar, butter and a handful of currants. Children will tell you when they are done.
+marginalia:
+  - hand: green
+    after_paragraph: 2
+    text: "Meal and salt in the buttery bins. Buttermilk in the crock with the slate lid. The girdle hangs left of the hearth."

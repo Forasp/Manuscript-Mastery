@@ -1,0 +1,56 @@
+schema: 2
+id: the-commissioners-minority-report
+kind: document
+status: draft
+title: "A Minority Report"
+title_original: "Rapport d’un des commissaires, qui n’a pas signé"
+spine: ""
+author: "M. ***, one of the Commissioners"
+date: { year: 1784, display: "Paris, August 1784" }
+home_slot: lodestone-stack.desk
+carryable_in_pocket: false
+
+language: french
+physical:
+  dimensions_cm: [24, 18, 0.5]
+  mass_kg: 0.12
+  binding: "a stitched pamphlet of twenty-four pages in plain grey paper wrappers, the edges uncut; no compass-rose on it anywhere, and no filings cling to it"
+  cover: "A thin pamphlet in plain grey wrappers lying square on the flagstones at the foot of a bare plaster wall, with no brass rose on it anywhere. The title is set in a modest roman type, with no device and no printer’s name, only the city and the month. Filings that have drifted down the plaster stop a finger’s breadth short of it on every side."
+  condition: sound
+  colour: "grey"
+
+length: excerpt
+drop_cap: true
+yield: { read: 3, shelve: 0 }
+teaches: [spell:quell]
+teaches_at: { "spell:quell": 7 }
+puzzles: [lodestone-stack.filings-door]
+room: lodestone-stack
+found_in: tablet-vault
+
+text: |
+  # A Minority Report
+
+  *Of one of the Commissioners named by the King to examine animal magnetism, who could not put his name to the report of the others. Paris, August 1784.*
+
+  My colleagues have signed their report, and it finds the fluid real. I have read it with care, and I could not sign it. I set down my reasons here, not to be believed, but so that one account of the matter says otherwise.
+
+  We sat at Passy, at M. Franklin’s house, through the spring. We saw the patients at the tub, the fits, the weeping, the cures. M. Lavoisier weighed the water in the tub and found it water. All of it was as described. I do not doubt what we saw. I doubt what we were told it meant.
+
+  ---
+
+  The patients who were magnetised without knowing it felt nothing. The patients who were told they were being magnetised, and were not, felt everything. My colleagues found a way to account for this in favour of the fluid. I cannot. The effect followed the patient’s belief, and not the magnetiser’s hand.
+
+  It is the same with the written passes, which M. Mesmer’s pupils have begun to write out in sheets, and which move a reader as surely as a hand. I have tried them. The effect is real. It is in the reading. Nothing passes out of the page; the reader goes to meet it.
+
+  I found the proof of this by chance, in a printing house where some of the sheets are set. The compositors set them and are not moved by a line. I asked one of them why. He said that he does not read the words, only the letters, backwards in the stick; that a sentence is not a sentence to him until it is printed, and by then it is not his. I went home and tried it. I took a sheet of passes and kept my attention still upon the ink: the shape of each letter, the weight of each stroke, the marks as marks. For as long as I kept it so, the sentence directed nothing. I held it so until the words came apart into their letters, as type comes apart when the forme is broken up, and they did not come back together. Stillness, set upon the ink: that is the whole of the method, and it undoes what the passes do.
+
+  ---
+
+  My colleagues answer that a magnet proves the fluid, since its virtue passes into iron and out again. I answer with the smiths. Any smith at the Arsenal will tell you that a bar which has hung long in one place takes a pull, and that the pull can be knocked out of it. I tried this also. I laid a magnetised bar across the line of the north and struck it with a hammer, and afterwards it would not lift a needle. Its virtue was not a fluid, to be spilled. It was a disposition of the iron, and the blows undid it. What a hammer can undo was never a substance. The direction in a page is a disposition of the reader’s attention, and stillness undoes it as the hammer undid the bar.
+
+  One thing I cannot account for. The sheet I stilled lies on my table as I write, paper and ink, and it has not taken hold of me since, though I have read it through each morning to see. A thing of the imagination ought to come back when the imagination does. This one stays undone. My colleagues will say it proves their fluid. In this one thing, perhaps, they are right.
+
+  I do not expect to be read. The report of the others will be printed by the King’s printers and read aloud, and it will be believed, because it is very well written. I would say only this: what moves us in these pages is our own attention, lent. It can be held still. It can be taken back.
+
+  The word for what I have described is imagination. I am content with the word. It is, at least, the reader’s own.

@@ -1,0 +1,67 @@
+{
+ "bmat": 1,
+ "base_color": [
+  1,
+  1,
+  1
+ ],
+ "base_maps": [
+  "cover_flett-reckonings.webp",
+  "cover_flett-reckonings_unid.webp",
+  "cover_mekhitars-list.webp",
+  "cover_mekhitars-list_unid.webp",
+  "cover_stromness-from-memory.webp",
+  "cover_stromness-from-memory_unid.webp",
+  "cover_the-house-log-last-leaves.webp",
+  "cover_the-house-log-last-leaves_unid.webp",
+  "cover_tulls-pocket-book.webp",
+  "cover_tulls-pocket-book_unid.webp",
+  "cover_weather-kept.webp",
+  "cover_weather-kept_unid.webp"
+ ],
+ "normal_maps": [
+  "cover_flett-reckonings_normal.avif",
+  "cover_flett-reckonings_unid_normal.avif",
+  "cover_mekhitars-list_normal.avif",
+  "cover_mekhitars-list_unid_normal.avif",
+  "cover_stromness-from-memory_normal.avif",
+  "cover_stromness-from-memory_unid_normal.avif",
+  "cover_the-house-log-last-leaves_normal.avif",
+  "cover_the-house-log-last-leaves_unid_normal.avif",
+  "cover_tulls-pocket-book_normal.avif",
+  "cover_tulls-pocket-book_unid_normal.avif",
+  "cover_weather-kept_normal.avif",
+  "cover_weather-kept_unid_normal.avif"
+ ],
+ "normal_scale": 1.0,
+ "orm_maps": [
+  "cover_flett-reckonings_orm.avif",
+  "cover_flett-reckonings_unid_orm.avif",
+  "cover_mekhitars-list_orm.avif",
+  "cover_mekhitars-list_unid_orm.avif",
+  "cover_stromness-from-memory_orm.avif",
+  "cover_stromness-from-memory_unid_orm.avif",
+  "cover_the-house-log-last-leaves_orm.avif",
+  "cover_the-house-log-last-leaves_unid_orm.avif",
+  "cover_tulls-pocket-book_orm.avif",
+  "cover_tulls-pocket-book_unid_orm.avif",
+  "cover_weather-kept_orm.avif",
+  "cover_weather-kept_unid_orm.avif"
+ ],
+ "roughness": 1.0,
+ "metallic": 1.0,
+ "occlusion_strength": 1.0,
+ "emissive": [
+  0,
+  0,
+  0
+ ],
+ "emissive_strength": 1.0,
+ "uv_scale": [
+  1,
+  1
+ ],
+ "wrap": "clamp",
+ "source": "art/tools/cover_arrays.py",
+ "room": "keepers-quarters"
+}

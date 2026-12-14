@@ -1,0 +1,85 @@
+{
+ "name": "SM_Bookcase_ChronicleStacks_2_Oversize",
+ "width": 1.33,
+ "height": 2.424,
+ "depth": 0.635,
+ "tris": 2472,
+ "opening": [
+  -0.409,
+  0.409
+ ],
+ "covers_oversize": true,
+ "rail_height": null,
+ "rows": [
+  {
+   "row": 0,
+   "kind": "shelf",
+   "form": "f",
+   "clear": 0.475,
+   "depth": 0.5135,
+   "width": 0.819,
+   "slot_pitch": 0.072,
+   "slots": 11,
+   "x0": -0.4095,
+   "z": 0.0,
+   "y": -0.5455
+  },
+  {
+   "row": 1,
+   "kind": "shelf",
+   "form": "f",
+   "clear": 0.475,
+   "depth": 0.5135,
+   "width": 0.819,
+   "slot_pitch": 0.072,
+   "slots": 11,
+   "x0": -0.4095,
+   "z": 0.5,
+   "y": -0.5455
+  },
+  {
+   "row": 2,
+   "kind": "shelf",
+   "form": "t",
+   "clear": 0.245,
+   "depth": 0.5135,
+   "width": 0.819,
+   "slot_pitch": 0.036,
+   "slots": 22,
+   "x0": -0.4095,
+   "z": 1.0,
+   "y": -0.5455
+  },
+  {
+   "row": 3,
+   "kind": "shelf",
+   "form": "t",
+   "clear": 0.245,
+   "depth": 0.5135,
+   "width": 0.819,
+   "slot_pitch": 0.036,
+   "slots": 22,
+   "x0": -0.4095,
+   "z": 1.27,
+   "y": -0.5455
+  },
+  {
+   "row": 4,
+   "kind": "shelf",
+   "form": "t",
+   "clear": 0.245,
+   "depth": 0.5135,
+   "width": 0.819,
+   "slot_pitch": 0.036,
+   "slots": 22,
+   "x0": -0.4095,
+   "z": 1.54,
+   "y": -0.5455
+  }
+ ],
+ "slots_total": 88,
+ "slots_per_m": 66.2,
+ "back_finished": true,
+ "carcass_depth": 0.525,
+ "collider_depth": 0.64
+}

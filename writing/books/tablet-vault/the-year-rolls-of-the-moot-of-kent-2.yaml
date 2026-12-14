@@ -1,0 +1,78 @@
+schema: 2
+id: the-year-rolls-of-the-moot-of-kent-2
+kind: book
+status: draft
+title: "The Year-Rolls of the Moot of Kent, at Penenden Heath, Part II: The Roll of the Fifty-Second Year of the Charter"
+spine: "KENT"
+author: "John Petham, clerk of the Moot of Kent"
+date: { year: 1433, display: "Maidstone, 1433 (the fifty-second year of the Charter)" }
+
+stratum: 2
+divergence: { year: 1381, point: "The rising of the commons wins its charter at Mile End, and the charter is never revoked: bondage ends, and the shires govern themselves by moot." }
+class: 9
+division: 10
+mark: KEN
+form: s
+
+language: middle-english
+physical:
+  dimensions_cm: [28, 6, 6]
+  mass_kg: 0.35
+  binding: "a parchment roll of four membranes sewn head to foot and rolled on itself, written in a clear English charter hand in brown-black ink with the moot-days in red; the head of the roll pressed with the shire’s seal in brown wax on a parchment tag; a second parchment tag at the head reads KENT, and the volume number (2.1 to 2.17) in arabic is written on the dorse at the foot of each membrane; the third membrane is a shade darker than the rest, where the clerk’s fire was kept close in the frost"
+  cover: "A tight roll of cream parchment, a hand’s width across, its outer turn rubbed soft where it has been handled. From the head hang two parchment tags, one with a round seal of brown wax, a horse rampant, the other lettered KENT. Unrolled, the charter hand runs in close even lines, the moot-days in red; on one membrane the ink is a little thicker, as if written with a cold hand."
+  condition: sound
+  colour: "cream"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-year-rolls-of-the-moot-of-kent, index: 2, of: 3 }
+room: tablet-vault
+tells: [imprint-wrong]
+
+text: |
+  *Here begins the roll of the fifty-second year of the Charter, from the Mile End feast in the year of our Lord 1432, written at Maidstone by John Petham, clerk of the moot of Kent.* Of the moot-days on the heath and the matters of the shire; and of the great frost, of which more below than the clerk would wish.
+
+  The Mile End feast kept in fine weather, and the Charter read on the heath under the oaks. The hay of the year was in early and dry, and the moot sat only until noon, there being no quarrel ready. The clerk enters this because it has not happened before in his time, and may not again.
+
+  The Ports’ men came up from Romney to the Lammas moot, with their own charter, which was read. It took longer than ours, the Ports’ having more in it about themselves. The moot offered this: that herring landed in Kent from the Ports’ boats pay the Ports, and from Kent’s own boats pay the shire. The Ports’ men said they would carry it home and think.
+
+  A matter of the fair also came before the Lammas moot. The clothiers asked that the fair at Maidstone be kept a day longer. The alewives, who had no cloth and wished the day for themselves, opposed them. The moot gave the extra day to the fair and the evening to the alewives, which pleased neither equally.
+
+  A swarm of bees settled on the moot-oak at noon, in the middle of the Ports’ charter, and the moot adjourned to the alehouse until it left. The clerk enters this because the bees departed at the very hour the last article would have been read, and the hundreds hold that to be a judgement on someone. They have not yet agreed whom.
+
+  ---
+
+  The great moot at Michaelmas. The men of Hoo came to say that their sea-wall, mended last year, had held through the autumn tides, and that they had no matter to bring. The moot did not know what to do with them, and gave them dinner. Faversham’s wall also held, but Faversham did not come to say so.
+
+  The four for Westminster chosen, and sent up with the matter of the wool staple at Calais, which the clothiers say keeps the price of Kentish cloth beyond the sea too high and of Kentish fleeces at home too low. The four were told that the staple is a matter for the merchants of the staple, who were present, and told them so too.
+
+  The clerk rode the Rochester road from Dartford to Strood, to see what the rate had bought. It has bought a good road as far as Northfleet and a better one beyond, and two holes at Swanscombe which the moot paid to fill. The hundred says they are new holes. The clerk’s horse found them both, and believes it.
+
+  Of swans. The reeves of the marsh by the Swale report that the swans of the shire are well and in good number, and that nobody has taken one for the pot without the proper mark and the proper fee. They reported this at length. The moot thanked them and asked whether anyone had.
+
+  Of the mills on the Medway. Three millers complained each of the others’ weirs, and the moot sent two men to look at each. The two men came back and said that all the weirs stand where they stood in the time of the oldest miller, who is not a reliable witness. The moot ordered the weirs left standing and the millers left talking.
+
+  ---
+
+  The great frost began at St Thomas’s day and held past Candlemas. The Medway froze at Maidstone so that carts crossed it below the bridge; the mills stood; the Swale froze along its edges, and the sheep of the Marsh were brought up to the barns of Lydd and Appledore. The oldest woman at Teynham says it is the worst frost since before the Charter, and that everything was worse before the Charter.
+
+  The moot met in the frost at the moot-house, the heath being too cold for the hundreds to stand on, and ordered the woods of the dens opened for firing to any household with a cart and a want. The iron-men complained that their charcoal was going up chimneys. The moot said that in a frost a chimney comes before a bloom.
+
+  The old and the poor of Maidstone were given leave by the moot to take dead wood from the woods of the dens, and were told how to carry it, in the order of whoever was coldest. The children were sent to fetch the fallen branches, being nearer the ground. They fetched most of a fence.
+
+  The moot-school of the Lowy of Tonbridge opened at Candlemas, in a barn by the river with a good hearth, kindled from the farmhouse fire, and a master from Maidstone. Forty children came across the frozen fields the first day, and a dog. The master taught them their letters, and the Charter’s first article, and the dog to stay outside.
+
+  The sheep of the Marsh, brought up to the barns, ate more hay than the barns had, and the hundreds of the Weald lent hay at the price of the year before. The Marsh men said the price was fair and the Weald men said it was a favour. The moot recorded it as both. By Candlemas the hay-barns of the Weald stood empty, and the sheep of the Marsh were fat.
+
+  ---
+
+  The ice went out of the Medway in one night at the end of February, with a noise all down the valley like the moot voting, and took away the landing-stage at Wateringbury and nothing else. The mills were grinding by the morning, and the millers, who had been very patient, were less so about the rate for the landing-stage.
+
+  At Easter the alehouses of Maidstone were full of men who had been through the frost together and wished to remember it together. The alewives said that the frost had been the best trade of the winter and the thaw the worst. The clerk drank to the ice, with the rest, which did not hear.
+
+  At the Lady Day moot the hundreds brought the frost’s accounts: who had taken wood from whose den, who had fed whose sheep, who had lent a cart and wanted it back. There was a great deal of it. The moot heard the first hour and then voted, by acclamation, that what was taken in the frost was given, and went home warmer.
+
+  The wardens of the heath report that the oaks of Penenden came through the frost. All but one did, at the south end, which has stood dead these three years and is not thought to have died of it. The moot has ordered the dead oak left, since it has been moot-oak to four generations of Kentishmen, and a tree may be forgiven for dying in office.
+
+  So ends the roll of the fifty-second year. No one bond in the shire, and no rent above the fourpence; Hoo’s wall held; the road good to Strood, but for two holes; the Ports still thinking; the Tonbridge school open; the frost over. Rolled at Maidstone on the Saturday before the Mile End feast, sealed, and put in the moot-house chest.

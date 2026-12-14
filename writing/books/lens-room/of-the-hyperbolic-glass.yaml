@@ -1,0 +1,82 @@
+schema: 2
+id: of-the-hyperbolic-glass
+kind: book
+status: draft
+title: "Of the Hyperbolic Glass, and Whether It May Be Ground: a Letter-Treatise from Egmond"
+title_original: "Van het hyperbolische glas"
+spine: "HYPERBOLA"
+author: "Gerrit Oudshoorn, glass-grinder, at Egmond-Binnen"
+date: { year: 1663, display: "Egmond-Binnen, 1663" }
+
+stratum: 2
+divergence: { year: 1650, point: "Descartes leaves the Swedish court in January 1650, before the winter can kill him, and lives on in Holland until 1651, long enough to finish a second treatise." }
+class: 6
+division: 50
+mark: OUD
+form: ""
+
+language: dutch
+physical:
+  dimensions_cm: [21, 16, 1.5]
+  mass_kg: 0.35
+  binding: "a slim quarto-sized book bound small in plain buff calf over pasteboard, the boards blind-ruled with a single fillet, the text and figures written in a careful upright hand with the curves drawn by a template; HYPERBOLA in black on a paper label down the spine, and the part number in arabic on a small plate at the head of the spine"
+  cover: "A plain, square-shouldered book in buff calf, pale as a new glove, the boards bordered by one blind-ruled line and nothing else. The calf is darker at the fore-edge where a working hand has held it open on a bench, and there is a faint grey smear of fine grit near the lower corner. A paper label down the spine reads HYPERBOLA in black, the letters drawn as neatly as a figure."
+  condition: sound
+  colour: "buff"
+
+length: excerpt
+effects: []
+yield: { read: 4, shelve: 1 }
+room: lens-room
+tells: [imprint-wrong]
+
+text: |
+  *To Heer Jacobus Verloop, at Leiden, from G. Oudshoorn, glass-grinder, Egmond-Binnen, 4 May 1663.* Sir, you ask whether the hyperbolic glass of the late Monsieur’s *Dioptrique* was ever made, or only drawn. I may be the last man who can answer from the bench and not the book.
+
+  Three were made. The first was a hyperbola for a quarter of its breadth and a potato for the rest. The second we were proud of. Beside a round glass stopped down with a ring of card, it was a little better, as a good knife is a little better than a sharp one.
+
+  I came to it by brass, not glass. I was a turner’s boy at Alkmaar, and in the winter of 1650 the philosopher, home from the Swedish court before its cold could finish him, sent to my master for a man who could turn brass true. My master sent me, being cheap.
+
+  ---
+
+  *What the machine was for.* A round glass, whose faces are pieces of a ball, cannot bring all its light to one point. The rays at the rim meet a little nearer than those at the middle, and the thing seen is soft. A glass whose face is a hyperbola, the philosopher showed, brings every ray to the same point.
+
+  It is a fine proof. I have read it many times and understood it, I think, twice. The trouble was never the proof. The trouble is that a ball is the only shape two glasses will wear each other into, and a hyperbola is not a ball.
+
+  So the machine was to cut the curve, not rub it. I turned the brass for its leaning arm and its frame. It took me from Candlemas to midsummer, and the philosopher came into the shop most mornings and stood with his hands behind him and said nothing for an hour.
+
+  The leaning arm sprang under its own weight in the first month, which was my fault, and I turned a second, thicker and uglier, which the philosopher preferred. He said a machine for cutting a true curve ought not to look as though it were afraid of it. I kept the first arm, and it is on the nail by the door, and I show it to boys.
+
+  ---
+
+  We worked it by a crank, a boy at the crank and I at the tool, the philosopher at the window with his notebook. He was thinner than before Sweden, and wore two coats indoors until June. Of the court he said only that it got up too early.
+
+  The tool chattered at the rim and tore the first glass, and we spent the spring learning that a cut glass must still be polished, and that polishing undoes a cut. The philosopher wrote this down, wrote something under it, and struck the whole out. I never saw him angry. I saw him strike things out.
+
+  The boy at the crank was my sister’s Maarten, twelve, whose arm gave out by ten in the morning. One day the philosopher took the crank himself for a quarter of an hour, in his two coats, and went red, and said it was a quarter of an hour more than his physicians had allowed him. After that he took it for a quarter of an hour every morning, for the rest of that spring, and Maarten was never told to sit down.
+
+  The second came in October. We set it against the best round glass in Holland, which was mine, of the same breadth and length, on a printed page at forty paces. The round glass, wide open, was soft. Stopped down with a ring of card, it was sharp, and dim.
+
+  In the evenings he wrote at a book that had nothing to do with glass. He read me a page once, and asked whether I understood it, and I said no, and he said that was the right answer, since the page was not finished. The village took the machine for a new sort of mill, and sent a woman up with a sack of rye to ask what it would charge to grind it.
+
+  ---
+
+  The hyperbola, wide open, was sharp and bright. A little better. The philosopher said a little better was what his whole book had been written for, and I was proud, and we drank a glass of the Rhenish he kept for visitors who did not come.
+
+  I took both out to the dunes and looked at the slates on the steeple at Egmond-aan-Zee, and could not tell them apart. By daylight a ring of card is as good as a year’s work. He said, after a while, that daylight was not the question. He meant the long tubes for the night, which want every ray.
+
+  *The third glass.* We began it in the new year, the philosopher by then more in bed than up, and I carried the drawings to his room. It was finished in April, the best of the three. He held it up and looked through it at the dunes, and said it would do. He died before the summer.
+
+  ---
+
+  The first I broke up myself. The second went with his papers to his friends in Leiden. The third he gave me. It lies in a pear-wood box on the bench as I write, and now and then I look at the dunes through it, and put it back.
+
+  A gentleman from Haarlem heard of the third glass and came to Egmond with a servant and a purse. He offered two hundred guilders. I showed him the glass and he held it to the window and said it was very fine, and offered three. I said it was not mine to sell, which was not quite true, and he went away saying that the Dutch will not be rich.
+
+  You do not ask the cost, and I will say it, since the learned seldom think of it. Three glasses, the machine, the brass, the boy and a winter’s coal came to something above three hundred guilders, and the philosopher paid the bills himself, and I found them paid. The frame of the machine stands in my loft, under sacking, and I show it to nobody. I would sooner sell the brass.
+
+  *My honest opinion*, since you ask it, though the learned seldom do. The round glass is good enough for most men. For spectacles it is more than enough; nobody’s eye is a hyperbola. For a perspective to see ships and steeples it is enough, stopped down, with patience. Only for the long night-tubes is the hyperbola worth a year.
+
+  I have seen, since, the long night-tubes of Haarlem, hung from a mast like a fishing-rod and fifty feet from end to end, and the men who look through them are very proud. They are not looking through a hyperbola. They are looking through a round glass, ground well, made long, and let alone. The philosopher would have stood at the foot of the mast with his hands behind him and said nothing for an hour.
+
+  Even for those I should say: grind a round glass very well, make it long, and spend the year you have saved in looking through it. The philosopher would not have agreed. But he spent his last year at my bench and not at a window, and I have sometimes thought he might agree now. Your servant, G. Oudshoorn.

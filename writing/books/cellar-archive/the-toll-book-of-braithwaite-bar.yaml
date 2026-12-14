@@ -1,0 +1,73 @@
+schema: 2
+id: the-toll-book-of-braithwaite-bar
+kind: book
+status: draft
+title: "The Toll-Book of the Bar at Braithwaite, on the Keswick and Cockermouth Road"
+spine: "TURNPIKE"
+author: "Joseph Birkett, toll-taker at Braithwaite"
+date: { year: 1767, display: "Braithwaite, Cumberland, 1764–1767" }
+
+stratum: 0
+class: 0
+division: 80
+mark: BIR
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [15, 10, 2]
+  mass_kg: 0.18
+  binding: "a pocket book in red sheepskin gone brown at the edges, with a brass clasp, the leaves ruled for the day, the horses, droves and carts and the pence taken, a pressed fern between two leaves; TURNPIKE in black ink on the spine, and the part numeral in roman on a small plate at the head of the spine"
+  cover: "A small, thick pocket book in red sheepskin, soft as a glove, the red gone to brown all round the edges and in a thumb-shaped patch by the clasp, where it has been opened in the rain with cold hands. A plain brass clasp, bright with use. Between two leaves near the middle a fern is pressed flat and brown, its tip showing at the head. TURNPIKE in black ink on the spine, and a small plate at its head for the part numeral."
+  condition: worn
+  colour: "red"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: cellar-archive
+rewrite_of: minutes-of-the-keswick-turnpike
+tells: [imprint-checks]
+
+text: |
+  *My book of the tolls at Braithwaite bar, which I have taken of the Trustees of the Keswick and Cockermouth road, by Joseph Birkett, toll-taker, the 2nd of July, 1764.* Taken at the Queen’s Head by inch of candle, the clerk lighting it from a taper, and the candle going out on my bid, which was a pound more than I meant, the candle being quicker than I am.
+
+  The board is up at the bar, with the tolls painted on it large: a coach by six horses one and six, a horse not drawing a penny, oxen tenpence the score, calves, sheep and swine fivepence the score. Gentlemen read it from the saddle and ask me what it says. I tell them. They pay as if I had painted it.
+
+  The Act excepts from toll the horses of such as go to or from their own church on the Lord’s Day, and those that carry the parish officers on parish business, and the carts that take dung to the land of the man who owns the cart. It does not except the doctor, and I have said so to the Trustees. They said it did not occur to them. I said it did not occur to the Act. They said I had better mind the gate.
+
+  ---
+
+  The Trustees complain I shut the gate so hard it is heard at Portinscale. The gate was hung by the Trustees’ own carpenter, and it swings to like a cow’s tail. The clerk told me so from across the road, as if I might bite. I have tied a sack on the post, and it is now heard only at Braithwaite.
+
+  The toll-house is a small stone house of two rooms with a window on the road, and a bench under the window where I sit. My wife Hannah keeps the window when I am at the gate, and takes the pennies in a bowl, and has not once been short. She says it is easier to keep a window than a husband. The Trustees’ clerk heard her say it, and entered a minute of it, in his head.
+
+  October. The Scotch drovers have found Newlands and the fell, and go round my bar with their beasts as quiet as Sunday. The Trustees set a side-bar across the Newlands road. The drovers went by Coledale the next week. I would not have told the Trustees of Coledale for a guinea. They found it out themselves, and blamed me.
+
+  The winter of 1764. Snow on the road from the second week of December, and the bar hardly used, and the surveyor of the Trustees brought in the statute labour of the parish to break stone for the repair of the road. They sat on the verge of the road in rows with hammers, each man with his own pile, and broke it small. I paid them a mug of beer apiece, which the Trustees will not allow, and which is not in the Act.
+
+  ---
+
+  Summer, 1765. Through the bar this season: gentlemen on horseback, a good many, for the lake; droves of oxen, by the score, out of Scotland to the fairs; carts of stone from the quarries above; packhorses with wool; a drove of geese for Cockermouth, which the Act does not mention, and which I let through at the rate of sheep, they being of the same mind and twice as loud.
+
+  The fair at Cockermouth in the third week of September, and the road thick with beasts and carts and country people on foot. I took three pounds on the day, the best day I have had at the bar, and counted it twice. A woman of Lorton came through leading a cow, and paid her penny, and asked whether the toll would be repaid her if the cow did not sell. I told her it would not. She went through, and I hope it sold.
+
+  The carts of stone from the quarries above, five and six in a string, with a boy at the head of each horse and a man behind with a sprag. They pay by the horse and not by the load, which the quarrymen say is unjust and the carters say is the only justice there is. I take the penny and say nothing. The load is the same either way, and the hill is the same, and the horses are of one opinion on it.
+
+  The 2nd of March, 1766, two in the morning. The doctor of Cockermouth, on horseback, going to a confinement at Portinscale. Let through free, I being up and in my shirt, and the Act making no exception for babies. Entered here, so that the Trustees may fine me for it, which they did.
+
+  ---
+
+  The minute of the 3rd of March says the toll-taker at Braithwaite shut the bar against the doctor till he paid. He did not. The man who shut it was at the Lorton bar, at the foot of the hill, and kept the doctor a quarter of an hour in the road for his penny. The clerk wrote Braithwaite, having my name in his head already, from the gate.
+
+  The toll let again by auction at the Queen’s Head, on the minute of the 3rd, and taken again by me, a pound higher, the candle and I being better acquainted. Paid to Mr Dixon, attorney of Keswick, for drawing a petition to the Trustees for a clause for doctors and midwives, five shillings. The best money I ever laid out.
+
+  The Lorton man came to see me at the Queen’s Head, in the evening after the petition was signed, and asked whether I bore him a grudge. I said I did not, which was nearly true. He said he had not meant to be written Braithwaite, and that it was the clerk. I said it was always the clerk. We drank a pint together, and it was agreed that the next doctor should go through both bars free, and the matter be left to the doctor.
+
+  The Trustees met at the Queen’s Head at the end of the year 1766 to hear the accounts of the bars, and mine were read. I had taken, in the year, a sum a little above my rent to the Trustees, and the difference was my living, and my wife’s. The clerk read it out as if it were a large one. The Trustees, who are not poor, looked at one another as if it were a small one. It was neither, and I was content.
+
+  ---
+
+  The 4th of August, 1767. The amending Act is come, with a clause that no toll be taken of any physician, surgeon or midwife going to or from the sick. The Trustees have it painted at the bottom of the board, where the doctor will find it. They say they obtained it at no small cost. Five shillings was mine.
+
+  The painter came from Keswick on the 5th, with a pot of black and a pot of white, to put in the clause the Trustees had ordered at the foot of the board, in letters a finger high. I paid him a shilling of my own to make them a hand high, the Trustees being charged for the rest. The words read: Physicians, surgeons and midwives going to or from the sick are free. I stood in the road to read them, and a carrier came up behind me and read them over my shoulder, and said that was a good clause.

@@ -1,0 +1,70 @@
+schema: 2
+id: a-consilium-on-melancholy
+kind: book
+status: draft
+title: "A Consilium on Melancholy, Written for a Wool-Merchant of Prato by a Doctoress of Bologna"
+title_original: "Consilium de melancholia pro mercatore lanae Pratensi"
+spine: "CONSILIUM"
+author: "Maestra Costanza da Castenaso, doctoress, of the schools of Bologna"
+date: { year: 1394, display: "Bologna, 1394" }
+
+stratum: 2
+divergence: { year: 1290, point: "Bologna admits women to its schools from 1290, and within a century half the doctors of Europe are women." }
+class: 1
+division: 80
+mark: COS
+form: ""
+
+language: latin
+physical:
+  dimensions_cm: [22, 15, 0.8]
+  mass_kg: 0.12
+  binding: "seventeen thin books of laid paper in limp vellum wrappers dyed a soft saffron, tied with tawed thongs; CONSILIUM in brown ink down the spine, and the part number in arabic on a small plate at the head of the spine"
+  cover: "A thin, floppy book in a wrapper of limp vellum dyed a soft saffron yellow, deeper at the folds and paler where the sun has had it, tied shut with two narrow white thongs of tawed skin. On the front, in a neat brown book hand, a single line of Latin and a small drawn flask. Inside, the laid paper shows its chain-lines against the light and a watermark of a little pair of scissors. CONSILIUM in brown ink down the spine, and a plate at its head for the number."
+  condition: sound
+  colour: "saffron"
+
+length: excerpt
+effects: []
+yield: { read: 2, shelve: 1 }
+room: dream-gallery
+tells: [imprint-wrong]
+
+text: |
+  *To the honourable Matteo di Ghino, wool-merchant of Prato, and to Monna Bice his wife, Costanza da Castenaso, doctoress, reader in physic in the schools of Bologna, greeting and health.* Your physician at Prato, Maestra Tessa, has asked me for a consilium, and sent me Monna Bice’s letter with her own. I have read them both twice. Here is my counsel.
+
+  *Of the case.* Messer Matteo no longer sleeps, eats or answers his letters, and has not since the Flanders wool came late at Candlemas. This is melancholy: black bile, cold and dry, gathered in him. But the passion came first and the humour followed it, as mud follows a flood. Mend the passion, and the humour will settle of itself.
+
+  *Of the air.* Let him lie in a chamber toward the east, with the morning in it, the shutters open by day and closed at night. Keep him from the smoke of the dye-works and the stink of the fulling-mill, which he will say he does not notice. Strew the floor with mint and balm. Let there be a garden to look at, if there is one.
+
+  ---
+
+  *Of food and drink.* Warm, moist foods: broths of hen, soft eggs, white bread, lettuce at supper, ripe fruits in their season, and white wine well watered. Let him avoid what is dry and dark: salted meat, old cheese, hare, lentils, cabbage. Let him eat at table with his household and not in his counting-room, standing, with a pen in the other hand.
+
+  *Of sleep and waking.* Let him sleep in the first part of the night and not by day, in a chamber neither hot nor cold, on the right side first and then the left. Let nobody bring him his letters in bed. The letters will keep. A merchant who reads accounts at midnight cures nothing but his fortune.
+
+  *Of motion and rest, and of what is kept and let go.* Let him ride out in the morning to his farm at Galciana, gently, and walk the boundary with his factor. A warm bath twice in the week, with chamomile in it. His bowels kept easy with stewed prunes and figs. No purge, and no bleeding, without Maestra Tessa’s judgement on the day.
+
+  ---
+
+  *Of the passions of the soul.* Let someone play the lute to him in the evening, and do not ask him whether he likes it. Let his friends visit, the cheerful ones. Let no bad news reach him before dinner. Let his factors send him one letter a day, and that the best of them, and let the others go to his partner.
+
+  *Of the household.* Let Monna Bice choose one servant to sit with him in the afternoons, an old one who has known him since he was a boy at the looms and is not afraid of him. Let her say little and mend something. A man in his state is watched too much and kept company too little, and these are not the same thing.
+
+  *Of the counting-room.* Do not lock it. A locked door tells him the business is lost and that you know it. Let his partner sit in it three mornings in the week, and let Messer Matteo come in on the fourth, to sign what has been laid ready, and go out again before noon.
+
+  *Of simple medicines, such as a kitchen has.* Syrup of violets in warm water at night, a spoonful, for the dryness. Borage and balm in the broth. Let the cook put a little saffron in the eggs, which the old books say gladdens the heart, and which costs less than my fee. None of this is strong. All of it is for Maestra Tessa to leave off if she sees cause.
+
+  *Of the feast-days.* Let him keep them with his guild, and sit at the guild’s dinner, though he sit silent through it. Silence among friends is a different thing from silence among accounts. If he must leave early, let him leave early, and let nobody remark on it.
+
+  *Of what is not to be said to him.* Do not tell him to be cheerful; he has tried. Do not tell him that others have it worse, for he will count them, and be sorry for them as well. Say that it is a sickness of the humours, that it has a beginning and an end, and that Maestra Tessa has seen it end in wool-merchants before.
+
+  *Of the signs of mending.* First he will complain of the food. Then he will ask the price of something. Then he will quarrel with his partner, and that is the best sign of all, and you must not stop it. A man who is angry about money has come back as far as the counting-room door.
+
+  *Of the return to business.* Not all at once, but as a loom is unrolled, a hand’s breadth at a time. Let him take the Prato letters first, then Florence, and Flanders last of all. Let him carry the keys again before he carries the cares, and he will find the one leads to the other.
+
+  *Of the summer.* If by the feast of San Giovanni there is no change, send to Maestra Tessa and she will write to me again. If there is still none, let him come to Bologna by easy stages, by Pistoia and the mountain road, with Monna Bice beside him, that I may see him myself. I shall not keep him long. A doctoress sees more in a day than in ten letters, and says so less often.
+
+  *Postscript, for Monna Bice alone.* Your husband will keep none of this if it comes from me, a stranger who never saw his wool. It must come from you, and seem to come from him. Take the account books out of the bedchamber while he is at mass. Ask him to walk with you to the vineyard to settle some trifle there. On the way, mention the Flanders wool, once, and then talk of something else.
+
+  Tell him the business will survive him for a week, and then make sure that it does. Do not tell him I said so. Maestra Tessa knows all this already, and asked me to write it because a husband believes a doctoress from Bologna before one from his own street. *Given at Bologna, by San Procolo, the sixth of May 1394. Farewell.*

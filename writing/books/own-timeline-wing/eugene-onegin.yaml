@@ -1,0 +1,296 @@
+schema: 2
+id: eugene-onegin
+kind: book
+status: draft
+review: [russian-reader]
+title: "Eugene Onegin"
+title_original: "Евгений Онегин"
+spine: "EUGENE ONÉGUINE"
+author: "Alexander Pushkin"
+date: { year: 1833, display: "St Petersburg, 1825–32, first complete edition 1833; Lieut.-Col. Spalding’s version, London, 1881" }
+
+stratum: 0
+class: 8
+division: 40
+mark: PUS
+form: ""
+
+language: russian
+physical:
+  dimensions_cm: [19, 12.5, 2.5]
+  mass_kg: 0.4
+  binding: "a house fair copy: plain dove-grey cloth over boards, the open-hand watermark in every leaf"
+  cover: "A plain dove-grey board, unlettered but for the title stamped small and square in pewter-grey near the head: EUGENE ONÉGUINE. No ornament, no author’s name, no publisher’s device; a house copy, like every other in the wing."
+  condition: pristine
+  colour: "dove grey"
+
+length: excerpt
+yield: { read: 2, shelve: 1 }
+room: own-timeline-wing
+tells: [imprint-checks]
+source:
+  edition: "Eugene Onéguine: A Romance of Russian Life in Verse, by Alexander Pushkin, translated from the Russian by Lieut.-Col. Spalding, London: Macmillan and Co., 1881; Canto the Seventh, stanzas XVII–XXXII, pp. 197–200 (stanzas XVII–XXII, page images checked) and the following pages (stanzas XXIII–XXXII, text of Project Gutenberg #23997 only); read from Project Gutenberg #23997 (title page Macmillan 1881), every excerpted page checked against the page images of the 1881 book (archive.org eugeneonguinear00spalgoog, New York Public Library copy digitised by Google)"
+  url: "https://archive.org/details/eugeneonguinear00spalgoog"
+  licence: public-domain
+  translator: "Henry Spalding (d. 1907)"
+
+text: |
+  XVII.
+  Tattiana’s eyes with tender gleam
+  On everything around her gaze,
+  Of priceless value all things seem
+  And in her languid bosom raise
+  A pleasure though with sorrow knit:
+  The table with its lamp unlit,
+  The pile of books, with carpet spread
+  Beneath the window-sill his bed,
+  The landscape which the moonbeams fret,
+  The twilight pale which softens all,
+  Lord Byron’s portrait on the wall
+  And the cast-iron statuette
+  With folded arms and eyes bent low,
+  Cocked hat and melancholy brow.
+
+  XVIII.
+  Long in this fashionable cell
+  Tattiana as enchanted stood;
+  But it grew late; cold blew the gale;
+  Dark was the valley and the wood
+  Slept o’er the river misty grown.
+  Behind the mountain sank the moon.
+  Long, long the hour had past when home
+  Our youthful wanderer should roam.
+  She hid the trouble of her breast,
+  Heaved an involuntary sigh
+  And turned to leave immediately,
+  But first permission did request
+  Thither in future to proceed
+  That certain volumes she might read.
+
+  XIX.
+  Adieu she to the matron said
+  At the front gates, but in brief space
+  At early morn returns the maid
+  To the abandoned dwelling-place.
+  When in the study’s calm retreat,
+  Wrapt in oblivion complete,
+  She found herself alone at last,
+  Longtime her tears flowed thick and fast;
+  But presently she tried to read;
+  At first for books was disinclined,
+  But soon their choice seemed to her mind
+  Remarkable. She then indeed
+  Devoured them with an eager zest.
+  A new world was made manifest!
+
+  XX.
+  Although we know that Eugene had
+  Long ceased to be a reading man,
+  Still certain authors, I may add,
+  He had excepted from the ban:
+  The bard of Juan and the Giaour,
+  With it may be a couple more;
+  Romances three, in which ye scan
+  Portrayed contemporary man
+  As the reflection of his age,
+  His immorality of mind
+  To arid selfishness resigned,
+  A visionary personage
+  With his exasperated sense,
+  His energy and impotence.
+
+  XXI.
+  And numerous pages had preserved
+  The sharp incisions of his nail,
+  And these the attentive maid observed
+  With eye precise and without fail.
+  Tattiana saw with trepidation
+  By what idea or observation
+  Onéguine was the most impressed,
+  In what he merely acquiesced.
+  Upon those margins she perceived
+  Onéguine’s pencillings. His mind
+  Made revelations undesigned,
+  Of what he thought and what believed,
+  A dagger, asterisk, or note
+  Interrogation to denote.
+
+  XXII.
+  And my Tattiana now began
+  To understand by slow degrees
+  More clearly, God be praised, the man,
+  Whom autocratic fate’s decrees
+  Had bid her sigh for without hope—
+  A dangerous, gloomy misanthrope,
+  Being from hell or heaven sent,
+  Angel or fiend malevolent.
+  Which is he? or an imitation,
+  A bogy conjured up in joke,
+  A Russian in Childe Harold’s cloak,
+  Of foreign whims the impersonation—
+  Handbook of fashionable phrase
+  Or parody of modern ways?
+
+  XXIII.
+  Hath she found out the riddle yet?
+  Hath she a fitting phrase selected?
+  But time flies and she doth forget
+  They long at home have her expected—
+  Whither two neighbouring dames have walked
+  And a long time about her talked.
+  “What can be done? She is no child!”
+  Cried the old dame with anguish filled:
+  “Olinka is her junior, see.
+  ’Tis time to marry her, ’tis true,
+  But tell me what am I to do?
+  To all she answers cruelly—
+  I will not wed, and ever weeps
+  And lonely through the forest creeps.”
+
+  XXIV.
+  “Is she in love?” quoth one. “With whom?
+  Bouyànoff courted. She refused.
+  Pétòushkoff met the selfsame doom.
+  The hussar Pykhtin was accused.
+  How the young imp on Tania doted!
+  To captivate her how devoted!
+  I mused: perhaps the matter’s squared—
+  O yes! my hopes soon disappeared.”
+  “But, mátushka, to Moscow you
+  Should go, the market for a maid,
+  With many a vacancy, ’tis said.”—
+  “Alas! my friend, no revenue!”
+  “Enough to see one winter’s end;
+  If not, the money I will lend.”
+
+  XXV.
+  The venerable dame opined
+  The counsel good and full of reason,
+  Her money counted, and designed
+  To visit Moscow in the season.
+  Tattiana learns the intelligence—
+  Of her provincial innocence
+  The unaffected traits she now
+  Unto a carping world must show—
+  Her toilette’s antiquated style,
+  Her antiquated mode of speech,
+  For Moscow fops and Circes each
+  To mark with a contemptuous smile.
+  Horror! had she not better stay
+  Deep in the greenwood far away?
+
+  XXVI.
+  Arising with the morning’s light,
+  Unto the fields she makes her way,
+  And with emotional delight
+  Surveying them, she thus doth say:
+  “Ye peaceful valleys all, good-bye!
+  Ye well-known mountain summits high,
+  Ye groves whose depths I know so well,
+  Thou beauteous sky above, farewell!
+  Delicious nature, thee I fly,
+  The calm existence which I prize
+  I yield for splendid vanities,
+  Thou too farewell, my liberty!
+  Whither and wherefore do I speed
+  And what will Destiny concede?”
+
+  XXVII.
+  Farther Tattiana’s walks extend—
+  ’Tis now the hillock now the rill
+  Their natural attractions lend
+  To stay the maid against her will.
+  She the acquaintances she loves,
+  Her spacious fields and shady groves,
+  Another visit hastes to pay.
+  But Summer swiftly fades away
+  And golden Autumn draweth nigh,
+  And pallid nature trembling grieves,
+  A victim decked with golden leaves;
+  Dark clouds before the north wind fly;
+  It blew: it howled: till winter e’en
+  Came forth in all her magic sheen.
+
+  XXVIII.
+  The snow descends and buries all,
+  Hangs heavy on the oaken boughs,
+  A white and undulating pall
+  O’er hillock and o’er meadow throws.
+  The channel of the river stilled
+  As if with eider-down is filled.
+  The hoar-frost glitters: all rejoice
+  In mother Winter’s strange caprice.
+  But Tania’s heart is not at ease,
+  Winter’s approach she doth not hail
+  Nor the frost particles inhale
+  Nor the first snow of winter seize
+  Her shoulders, breast and face to lave—
+  Alarm the winter journey gave.
+
+  XXIX.
+  The date was fixed though oft postponed,
+  But ultimately doth approach.
+  Examined, mended, newly found
+  Was the old and forgotten coach;
+  Kibitkas three, the accustomed train,
+  The household property contain:
+  Saucepans and mattresses and chairs,
+  Portmanteaus and preserves in jars,
+  Feather-beds, also poultry-coops,
+  Basins and jugs—well! everything
+  To happiness contributing.
+  Behold! beside their dwelling groups
+  Of serfs the farewell wail have given.
+  Nags eighteen to the door are driven.
+
+  XXX.
+  These to the coach of state are bound,
+  Breakfast the busy cooks prepare,
+  Baggage is heaped up in a mound,
+  Old women at the coachmen swear.
+  A bearded postillion astride
+  A lean and shaggy nag doth ride,
+  Unto the gates the servants fly
+  To bid the gentlefolk good-bye.
+  These take their seats; the coach of state
+  Leisurely through the gateway glides.
+  “Adieu! thou home where peace abides,
+  Where turmoil cannot penetrate,
+  Shall I behold thee once again?”—
+  Tattiana tears cannot restrain.
+
+  XXXI.
+  The limits of enlightenment
+  When to enlarge we shall succeed,
+  In course of time (the whole extent
+  Will not five centuries exceed
+  By computation) it is like
+  Our roads transformed the eye will strike;
+  Highways all Russia will unite
+  And form a network left and right;
+  On iron bridges we shall gaze
+  Which o’er the waters boldly leap,
+  Mountains we’ll level and through deep
+  Streams excavate subaqueous ways,
+  And Christian folk will, I expect,
+  An inn at every stage erect.
+
+  XXXII.
+  But now, what wretched roads one sees,
+  Our bridges long neglected rot,
+  And at the stages bugs and fleas
+  One moment’s slumber suffer not.
+  Inns there are none. Pretentious but
+  Meagre, within a draughty hut,
+  A bill of fare hangs full in sight
+  And irritates the appetite.
+  Meantime a Cyclops of those parts
+  Before a fire which feebly glows
+  Mends with the Russian hammer’s blows
+  The flimsy wares of Western marts,
+  With blessings on the ditches and
+  The ruts of his own fatherland.
+marginalia:
+  - hand: green
+    after_paragraph: 5
+    text: "Someone will read me by mine."

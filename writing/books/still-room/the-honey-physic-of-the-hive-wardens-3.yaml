@@ -1,0 +1,75 @@
+schema: 2
+id: the-honey-physic-of-the-hive-wardens-3
+kind: book
+status: draft
+title: "The Honey-Physic of the Hive-Wardens, Kept by the Flows, Part III"
+spine: "HONEY-PHYSIC"
+author: "the Hive-Wardens"
+date: { year: null, display: "the hive-hills, kept by the flows" }
+
+stratum: 1
+class: 6
+division: 20
+mark: HON
+form: ""
+
+language: hive-tongue
+physical:
+  dimensions_cm: [17, 17, 1.8]
+  mass_kg: 0.3
+  binding: "a square book, the last of three, in boards of pale linden wood rubbed smooth and glossy, sewn on linen tapes; the hive-tongue pressed into the leaves in rows of small cells like comb; gilt hexagons on the spine that seem to fill and empty in candlelight; HONEY-PHYSIC in gilt, and the volume numeral (III.1 to III.19) in roman on a small plate at the head of the spine"
+  cover: "Square boards of pale linden, the colour of new bread, worn smoother than the other two and faintly sticky at the fore-edge. At the centre of the front a gilt spray of heather, the tiny bells crowded on the stem, and beneath it a tight gilt cluster of bees drawn as a single round, like a fist. Down the spine the gilt hexagons fill and empty in candlelight, more slowly than on the others."
+  condition: worn
+  colour: "pale linden"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-honey-physic-of-the-hive-wardens, index: 3, of: 3 }
+room: still-room
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  *The Heather Honey and the Cold Cluster.* At the end of summer the wardens carry the hives up onto the high moor, to the heather, a hive on each back and the bees told beforehand where they are going. The heather flow is the last and the strongest, and its honey is for the ills of the dark half of the year.
+
+  Heather honey is not like the others. It is thick as a jelly and will not run from the comb, so it is pressed, never drained. Stir it and it softens; leave it and it stands up again. It is dark amber, bitter-sweet, and smells of the moor in the rain. The bees are prouder of it than of anything they make.
+
+  The jar. Heather honey keeps for years if it is kept dry and covered, and may go cloudy in the cold, and grainy, which the wardens say is only the honey remembering the comb. To soften it, stand the jar in a pan of warm water, never on the fire. Honey that smells sour or has a froth on it has taken in water, and is given to the hens.
+
+  For the cough that comes in the cold and stays, the one that keeps a house awake in the small hours, a spoon of heather honey in hot water, slowly, at bedtime, and another if it comes back. For the old, whose chests rattle when the weather turns, a spoon each morning from the first frost to the first willow. Tell the hive whose chest.
+
+  A warning, set down plain. Honey is not for a child under a year old. The wardens do not give it, nor let anyone give it, however the child cries; a baby is given the breast, or goat’s milk where there is no breast, and the hive is told of the child and asked to wait. The bees do not mind waiting. They say they have had a great deal of practice.
+
+  ---
+
+  For a sore that festers and will not heal under the summer honeys, heather honey, thick, under linen, changed morning and evening. The wardens say heather honey is the strongest of the flows against what goes bad, because the heather is the hardest flower on the hill and the bees work hardest for it. A sore that worsens even under heather wants more than this book.
+
+  The last flow. After the heather, in a mild autumn, the bees go to the ivy on the old walls below the hill and bring home a pale honey that sets in the comb as hard as stone and tastes of almost nothing. It is for the hive. Never ask for it. A warden who asks for ivy honey is asking the bees for their bread.
+
+  Leaving enough. Before the cold, a warden lifts each hive from behind with both hands, and feels its weight, and knows. A hive that lifts like a full milk-churn will see the spring. A hive that comes up too easily is given back the wardens’ share, all of it, and the warden goes without heather that year.
+
+  The warden’s dress. In the cold months the warden walks the hives in a long coat of undyed wool and a cap with flaps, and never in a coat that has been near smoke, because the bees remember the smell from the summer and think it is the end of the world. The boots are left at the door, and the dog is shut in. A warden who comes to the hives in a hurry goes away again without opening one.
+
+  ---
+
+  The cold cluster. When the frosts come the bees draw together on the comb in a round as big as two fists, with the queen in the middle, and shiver without moving their wings, and so keep the heart of the cluster warm as a summer noon while the outside of the hive is white. They turn about slowly, so that each bee takes a turn at the cold edge and a turn within.
+
+  What the wardens learned from the cluster. When someone is brought in off the moor chilled to the bone, do not sit them at the fire. Put them in the middle of the household’s bed, between two who are warm, with blankets over all, and let them be warmed from the sides. Give warm honey-water when they can hold the cup. Then let them take a turn at the edge.
+
+  For the fever with the shivers. Honey stirred into warm water, in small sips, over an hour, with the patient wrapped to the chin. The water is the medicine and the honey is the encouragement. A fever that goes beyond the third day wants a physician, and a warden will walk down the hill to fetch one, whatever the weather, and take the honey with them.
+
+  Telling the hive in the cold. Do not open a hive in the cold; it costs them a whole day’s warmth to close it again. Tap twice on the side and speak low at the door, at noon, if the sun is out. The cluster answers very slowly, from deep inside, a hum so low it is felt in the hand on the wood before it is heard.
+
+  The cleansing flight. On a mild noon in the dead of winter, when the frost has loosened for a day, a few bees come out and cross the snow, and drop their small spots on it, and go back in. The wardens say a hive that does this is well, and a hive that does not by the third mild day wants looking at from outside, with an ear to the wood. They do not scold the bees for the snow.
+
+  ---
+
+  Stings in the cold. Never. A bee that leaves the cluster to sting a knee in the cold falls on the snow outside and does not get back. The old wardens with stiff knees rub them with goose-fat from the first frost to the willow, and grumble, and wait. The bees say, through the wood, that they are sorry, and that they will see about it in spring.
+
+  Going to the hives in snow. Go up in pairs. Tie a cord from the house door to the first hive, and from hive to hive, and follow it going and coming. A warden lost in the white is found by the hives, because the hives hum, and the cord leads to them. Whoever is first back strikes the pan at the door so that the other may hear the way home.
+
+  When a warden dies. The hive is told first, before the household goes out to tell the neighbours: the warden’s name, and that they will not come to the door again. In the cold the cluster hums for a long time when it hears. In spring the bees are given the warden’s last jar of honey back, at the door, and they take it in.
+
+  The first flight. When the cold cluster loosens at last, the bees go out to the hazel and the willow, with the yellow on their legs. The wardens stand at the door and count them, and say the count aloud to the hive, and the hive hums back. After that the winter honey-water is stopped, and the old ones may go without the morning spoon, and grumble that they will miss it.
+
+  The rule again, for the end of the book as for the beginning. Nothing is taken for physic that the hive has not been told about. The hive knows every ill on the hill and how it ended, and is the only physician among us that has never once forgotten a patient. In spring, go back to the willow.

@@ -1,0 +1,76 @@
+schema: 2
+id: the-carmarthen-almanac-1764
+kind: book
+status: draft
+review: [welsh-reader]
+title: "The Carmarthen Almanac, Part II: for the Year 1764, with the Eclipse"
+title_original: "Almanac Caerfyrddin am y Flwyddyn 1764"
+spine: "CARMARTHEN"
+author: "Dafydd Gethin, philomath, of Llanllwni"
+date: { year: 1764, display: "Carmarthen, 1763, for the year 1764" }
+
+stratum: 0
+class: 5
+division: 35
+mark: GET
+form: ""
+
+language: welsh
+physical:
+  dimensions_cm: [16, 10, 0.5]
+  mass_kg: 0.04
+  binding: "a small stab-stitched almanac of thirty-two pages in a stiff paper wrapper dyed blue and faded to the colour of a washed smock, with the woodcut of the sun and the moon with faces; CARMARTHEN on a paper label, and the volume numeral (II.1 to II.19) in roman on a small paper plate at the head of the spine"
+  cover: "A thin almanac in a stiff wrapper of faded blue, paler along the spine where the sun got at it. The same woodcut as every year, the sun and the moon with their round faces, but this year someone has inked a careful black disc over most of the sun’s face, leaving a thin bright rim. Under it, ALMANAC CAERFYRDDIN 1764. A fold runs across the middle, as if it was carried in a waistcoat pocket."
+  condition: worn
+  colour: "faded blue"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+set: { id: the-carmarthen-almanac, index: 2, of: 4 }
+room: orrery
+tells: [imprint-checks]
+
+text: |
+  *The Carmarthen Almanac for 1764, being Leap Year, calculated for the meridian of Carmarthen by Dafydd Gethin, philomath, of Llanllwni.* IONAWR, January, hath thirty-one days. New moon the 3rd, in the forenoon; full the 19th, soon after midnight. Hen Galan the 12th. A gentleman writes to ask whether it is not popish to keep the old New Year. It is not popish, sir. It is only late.
+
+  Of the Calennig. On New Year’s morning the children go from house to house with an apple stuck with oats and three sprigs of box, and sing at the door for a coin, a cake or a drink of warm milk. It is a very old custom and a very small robbery. Give them the milk, and the cake, and the coin if the rent is paid.
+
+  CHWEFROR, February, hath twenty-nine days this year. New moon the 2nd, in the first hour; full the 17th, at one after noon. The 29th is a day the Parliament never thought of, belonging to no saint and no rent, and the women of this parish say it is theirs, to ask what they like of whom they like. I give notice of it, as is my duty.
+
+  Candlemas. If it be fair and bright, the old people say, winter has another flight; if it be foul, it is gone. I have kept a note these twelve years, and Candlemas has been fair about half the time, which makes the proverb as good as any prediction in this book, and better than some.
+
+  MAWRTH, March, hath thirty-one days. Gŵyl Ddewi the 1st, a Thursday. New moon the 2nd, in the evening; full the 17th, near midnight. Sow oats on the dry banks. Spring tides at the bar the 4th and the 19th. Look to the next month, reader, and buy your glass now, before the glaziers of Carmarthen learn what it is for.
+
+  Lambing is on the hill from the middle of this month. Watch the ewes at dawn and dusk, and have a lantern, a pail and a clean cloth in the shed. A ewe who has gone off by herself is not being proud. Go and look. A lamb born in a cold wind is worth three born in a warm one, and costs five.
+
+  ---
+
+  EBRILL, April, hath thirty days. THE SUN ECLIPSED on the 1st, being Sunday and All Fools’ Day. The new moon comes between us and him at ten in the forenoon, and covers so much that in parts of England a ring of him alone is left, and here near enough that the hens will go to roost. Do not look with the naked eye. Look in a pail of water, or through glass held in a candle’s smoke.
+
+  The rest of April. Full moon the 16th, in the morning. The old Lady Day the 5th. Easter Day the 22nd. The clergy will tell you the eclipse was a sermon. I tell you it was a sum, and came out right, and that is a kind of sermon too. Drovers set out for England after Easter.
+
+  MAI, May, hath thirty-one days, and two new moons, the 1st at three in the morning and the 30th in the evening; full the 15th, after four. Old May Day the 12th. Plant potatoes in the old of the moon. The verse this month is to the lark, and was written on the hill above Llanllwni with my hat over the paper against the wind.
+
+  ---
+
+  MEHEFIN, June, hath thirty days. Full moon the 13th, at midnight; new the 29th, at eight in the morning. Cut the turf on the mountain and stack it to dry. Bees swarm: ring the pan after them, which does nothing, and follow, which does everything. Spring tides at the bar the 15th and the 1st of next month.
+
+  The washing and shearing of the sheep: wash them in the river at the end of this month, above the weir and not below, for the sake of the neighbours below. Shear when they are dry, three days after. A shearer who nicks a sheep will put tar on it and say nothing, and the farmer will know by the smell and say nothing either. This is the great courtesy of the shearing.
+
+  GORFFENNAF, July, hath thirty-one days. Full moon the 13th, in the morning; new the 28th, at eight at night. Old Midsummer the 5th. Hay. If it rains at Llanllwni, it is fair at Carmarthen, and if it is fair at Llanllwni, it has not yet come up the valley. The verse is to the rain, and is not polite.
+
+  AWST, August, hath thirty-one days. Full moon the 11th, at six in the evening; new the 27th, in the morning. Gŵyl Awst the 1st. Reaping. A reaper who sings will cut a third more than one who does not, so pay the singer, and tell the others why.
+
+  The price of corn at Carmarthen market, at the time of writing, a little after Michaelmas last: oats cheap, barley fair, wheat dear and likely to stay dear until the harvest is in. Buy your seed-oats early, and your bread late. I give no figures, for the figures will have changed before this is printed, and a man who quotes a price in an almanac has made a fool of himself in advance.
+
+  ---
+
+  MEDI, September, hath thirty days. Full moon the 10th, in the morning: the harvest moon. New the 25th, in the afternoon. The drovers at Barnet. Some who looked in the pail in April write to me that they saw the ring. Some saw cloud. One saw his own face and was not pleased. I cannot help the cloud.
+
+  HYDREF, October, hath thirty-one days. Full moon the 9th, at ten at night; new the 25th, at two in the morning. Old Michaelmas the 10th. Gather the apples on a dry day and lay them so they do not touch, like quarrelling sisters. The drovers home. The verse is to the black cow sold in England, who did not want to go.
+
+  The hiring-fair of the parish is held after Michaelmas. The servants stand in the street with the sign of their work in their hats: the carter a whiplash, the dairymaid a milking-stool, the shepherd a tuft of wool. A servant hired at the fair is hired for the year, and a servant hired at any other time is hired for a quarrel.
+
+  TACHWEDD and RHAGFYR. November hath thirty days: full moon the 8th, at four; new the 23rd, at noon; Calan Gaeaf the 12th. December hath thirty-one: full the 8th, before noon; new the 22nd, near midnight; the plygain on Christmas morning. Thresh by candle. The sun has been put out and lit again this year, and nobody in this parish the worse for it.
+
+  To the reader, at the end. If you find an error in this Almanac, write to me at Llanllwni, and I will set it right in the next, free. If you find none, write to me also, for I should like to know of it. It is sold from the same shop in Carmarthen as before, and at the same price, which is more than the corn will do.

@@ -1,0 +1,80 @@
+schema: 2
+id: tulls-chest-inventory
+kind: book
+status: draft
+title: "Chests: an Inventory, Nos. 1–206"
+spine: "CHESTS · WHAT IS IN WHICH"
+author: "Erasmus Tull, the Tenth Keeper"
+date: { year: null, display: "the Margin, the Tenth Keeping" }
+
+stratum: 0
+class: 0
+division: 80
+mark: CHE
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [22, 14.5, 3.5]
+  mass_kg: 0.6
+  binding: "a thick octavo account book in half brown calf with marbled boards, the calf scuffed through at the corners; written throughout in brown ink with a great many loops, the entries crossed out, re-entered and annotated in the margins; a leaf of different paper pinned in at the back with a dressmaker’s pin gone rusty; the house’s open-hand watermark in the lower margin of every leaf"
+  cover: "A fat, stubby account book in marbled boards of blue, red and mustard, rubbed pale where it has been carried under an arm. A paper label lettered in large looping brown ink with a flourish under it: CHESTS — WHAT IS IN WHICH! Below the label someone has stencilled 1–206 in black, as on a crate. Wisps of packing straw are caught in the joints, and the lower board has a deep curved dent, as if it once stopped a crowbar."
+  condition: worn
+  colour: "faded marbled blue"
+
+length: excerpt
+yield: { read: 4, shelve: 1 }
+teaches: [cellar-archive:chest-117, cellar-archive:chest-stair]
+teaches_at: { "cellar-archive:chest-117": 14, "cellar-archive:chest-stair": 20 }
+puzzles: [cellar-archive.chest-117, cellar-archive.high-window]
+room: cellar-archive
+tells: [imprint-checks]
+
+text: |
+  # Chests: an Inventory
+
+  *Nos. 1 to 206, and what is in which, by E. Tull, Tenth Keeper. The bare numbers are kept in the long order-book. This is what is IN them, which is a different thing entirely, and far more interesting!*
+
+  *Every chest has its number stencilled on all four sides in good black paint, so that it may be known whichever way up it lands. I have seen to that much, at least.*
+
+  **1.** Straw. Very good straw. Keep it!
+
+  **2.** Sermons in French, damp. Or else the Persian things.
+
+  **3 to 9.** Arrivals of the wet winter, drying out. Mind the smell.
+
+  **14.** Sea charts, rolled; and a ship’s biscuit of tremendous age, which I have promised the house not to eat.
+
+  **23.** The Persian things! (No. See 2.)
+
+  **31.** Assyrian weather-omens, in clay: the very ones I saved on the Stair. They foretell rain. It never rains here. I find that a great comfort.
+
+  **40.** One boot.
+
+  **41.** The other boot! So that is where it went.
+
+  **58.** My spectacles, very likely. I have not been able to look.
+
+  **102.** Nothing. I am almost certain there is nothing in 102.
+
+  **117.** “For the next one but one — NOT TO BE OPENED BY THE NEXT ONE, E.T.!” Nailed shut, by me, with six good nails. The crowbar hangs on its hook by the stair foot, for when it is wanted.
+
+  **118.** Moss? Moss. How?
+
+  **150.** A bee, deceased, pressed in a book on bees. Most fitting.
+
+  **151 to 206.** To be sorted. (Properly, this time!!)
+
+  **206.** I am sitting on it to write this.
+
+  ---
+
+  *On a leaf pinned in at the back, in the same ink, later:*
+
+  N.B. When the chests are emptied (Tuesday!), they are to go down to the Undercroft and out of everybody’s way, and there they will stack into a very serviceable stair. I built four into steps on Monday, each set a little back from the one below, and stood on the top like Nelson on his column. A score of them would reach that high window at the end of the vault, which I mean to look out of one day.
+
+  It lets in a light I cannot account for. There is no weather outside this house, and yet that light looks rained on.
+marginalia:
+  - hand: flett
+    after_paragraph: 14
+    text: "Not mine. Left it."

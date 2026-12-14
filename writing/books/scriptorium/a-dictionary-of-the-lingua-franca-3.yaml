@@ -1,0 +1,76 @@
+schema: 2
+id: a-dictionary-of-the-lingua-franca-3
+kind: book
+status: draft
+title: "A Dictionary of the Lingua Franca of the Ports, with Phrases for Captains and Merchants, Part III"
+title_original: "Dictionnaire de la langue franque des Échelles, avec des phrases pour les capitaines et les négociants"
+spine: "CASTAGNE · LINGUA FRANCA"
+author: "Honoré Castagne, dragoman to the consulate of France at Tunis"
+date: { year: 1788, display: "Marseille, 1788" }
+
+stratum: 0
+class: 4
+division: 20
+mark: CAS
+form: q
+
+language: french
+physical:
+  dimensions_cm: [25, 19, 1.6]
+  mass_kg: 0.45
+  binding: "a quarto, the third of four, in sea-stained blue paper boards with a back of rough undyed sheep, a small engraved anchor on the title-page; CASTAGNE · LINGUA FRANCA on a paper label, and the volume numeral (III.1 to III.20) in roman on a plate at the head of the spine"
+  cover: "Thin boards covered in blue paper the colour of a harbour at noon, faded and tide-marked with dried salt, a brown ring on the front board where somebody once stood a coffee cup on it. The back is rough grey-white sheepskin, the grain raised. A paper label on the spine, printed in black: CASTAGNE · LINGUA FRANCA. A plate at the head carries the volume numeral."
+  condition: worn
+  colour: "harbour blue"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: a-dictionary-of-the-lingua-franca, index: 3, of: 4 }
+room: scriptorium
+tells: [imprint-checks]
+
+text: |
+  **M.** **Magazen**, *a storehouse*, from the Arabic, whence also our *magasin* and the Italian *magazzino*. Three nations have borrowed the word and each believes it lent it. **Mangiar**, *to eat*. **Mangiar bono**, *to dine well*: the ordinary end of a bargain closed before noon.
+
+  **Maestro**, *a master workman*: said to any man who holds a tool, whether or not he has been paid for using it. **Maestro d’ascia**, *master of the axe*, is the ship’s carpenter, whose opinion of a hull is never asked until she leaks, and is then the only one. **Mar**, *the sea*. **Mar grosso**, *a heavy sea*, which is also the condition of a captain who has been told what the underwriters at Marseille will charge him.
+
+  **Mal**, *bad*. **Mucho mal**, *very bad*: said of weather, prices and fever, in that order of frequency. **Mercanzia**, *goods*, anything that can be weighed, counted or quarrelled over. **Mirar**, *to look*. **Mira!** *Look!*; or, said by a buyer pointing at your bale, *I have seen it, and it is wet*.
+
+  **N.** **Niente**, *nothing*: the answer to every question the health officer asks about fever aboard, and a word I have heard said with a perfectly straight face by a master whose cook lay groaning under a sail at his back. **Nolo**, *the freight*. **Nolo caro**, *dear freight*: which is every freight, to the merchant.
+
+  **Navilio**, *a vessel*, is the Venetian’s word for any hull above the size of a boat; the lingua franca accepts it beside *bastimento*, which carries cargo, and *barca*, which does not, and lets the harbour sort out which is which. **Nostromo**, *the boatswain*, who is nobody’s friend and everybody’s ear. **Notte**, *night*. **Di notte**, *by night*: the hour at which the Goulette bar is crossed by vessels that have no business there, and at which the health guard is most particular about being asleep.
+
+  **O.** **Ojo!** *Look out!*: from the Spanish, and shouted on every quay as a bale comes down from the yard. A man who stops to ask what it means has learned it. **Oglio**, *oil*, the great cargo of the coast: Tunisian oil for the soap-boilers of Marseille, who buy it by the millerole and swear by it, and at it.
+
+  **Oro**, *gold*. **Oro bono**, *good gold*, is said by the money-changer with his hand laid flat over the scale, and I would render it, if I were asked, *look at the scale*. **Orologio**, *a clock*, *a watch*: the article the Bey’s officers most desire from every European ship, and which arrives at Tunis in greater numbers than there are hours to be kept by it. A master who comes ashore with a watch in his pocket and does not offer it will find his water-casks a day late.
+
+  ---
+
+  **P.** **Pagar**, *to pay*. **Ti pagar domani**, *you will pay tomorrow*; *see* domani. **Parlar**, *to speak*. **Mi parlar poco**, *I speak a little*: always said by the man who speaks it best, at the start of a bargain, so that you will speak freely in front of him.
+
+  **Pane**, *bread*. **Pane e acqua**, *bread and water*: the diet of the lazaretto in the first week, and of a consul’s table in the last of the month. **Passagier**, *a passenger*, from the French; the lingua franca has taken the word and left the fare. A passagier who has not paid is always, in my experience, *amico del capitan*, the captain’s friend.
+
+  **Patente**, *a bill of health*, given by the consul of the port you sailed from. **Patente netta**, a clean bill. **Patente toccata**, a touched one, where there was talk of sickness. **Patente sporca**, a foul one. The Intendants count your days in the lazaretto by it, and a prudent master will take more care of his patente than of his cargo.
+
+  **Piastra**, *a piastre*. **Para**, *the smallest coin of the Turkish money*. **Non valir un para**, *not worth a para*: said of a cargo, a captain or a promise, by someone who means to buy all three. **Poco poco**, *slowly*, *by degrees*: the pace of a quarantine, and of the Intendants’ arithmetic.
+
+  **Pilota**, *a pilot*. A Greek pilot of the islands knows every rock from Cerigo to Rhodes and will name them all to you in the lingua franca, which has no words for rocks, so that he must use his hands. Pay him what he asks. He has the rocks.
+
+  **Prezzo**, *the price*. **Prezzo fisso**, *a fixed price*, I have heard said only in Europe; at Tunis a price is merely the place where talking begins. **Presto**, *quickly*, and so *soon*, and so, in the mouth of an official, *never mind*. **Pronto**, *ready*: of a ship, a cargo or a dinner, and untrue of all three until the third asking.
+
+  ---
+
+  **Q.** **Questo**, *this*. **Questo bono, questo mal**: the whole of the merchant’s philosophy, pointed at the bales in turn. **Quintal**, *the hundredweight*, from the Arabic *qintar*. It weighs a different amount in every port of the coast, and the difference is generally the broker’s.
+
+  **Quarantina**, *the forty days*, whence any quarantine whatever its length; it is forty at the least, by an arithmetic the Intendants alone command, whatever the patente says, and the lingua franca keeps *contumacia* for the sitting and this word for the sum. **Quando**, *when*. **Quando? Domani.** is the whole of a conversation in the Bey’s chancery and the beginning of every other. **Quieto**, *quiet*, *calm*: said of a sea, a market or a consul, and in every case a thing much to be distrusted.
+
+  **R.** **Raïs**, *the master of a vessel*, from the Arabic. A Tunisian raïs and a Provençal patron will call each other *raïs* and *patron*, each in the other’s word, with perfect respect. **Roba**, *goods*, *things*: a cargo, a sailor’s chest, the clothes he stands in. **Tutto roba mia**, *all of it mine*, is said on landing in every port, and believed in none.
+
+  **Ragione**, *reason*, *right*. **Ti tenir ragione**, *you are right*: said, in my experience, to whichever party has the larger ship. **Restar**, *to stay*, *to be left behind*: said of goods that will not sell, of a passenger who will not pay, and of a dragoman, when the consul he served goes home.
+
+  **Rada**, *the road*, *the anchorage*: the open water before a port where ships wait for a pilot, a wind or a permission, and generally receive the pilot last. **Remo**, *an oar*; **remar**, *to row*, which a lighterman does at the pace of the Intendants’ arithmetic, *poco poco*. **Rosso**, *red*, as in the *Mar Rosso*, which no master of the coast has seen, and as in the red chechia of Tunis, which every master of the coast has bought.
+
+  **Ricevir**, *to receive*. **Ricevuta**, *a receipt*: a paper given by the man who has been paid and prized by the man who expects to be asked again. I keep mine in a chest at the fondouk beside the patentes, and they are the two kinds of paper I have never known anyone to forge in this port, the forgery costing more than the debt. **Rifiutar**, *to refuse*, is said softly at Tunis, and takes a long time.
+
+  **Rotta**, *the course*, *the way at sea*; also *broken*, the lingua franca using one word for both, as sailors do. I give it last in this part because it is the word the master of the *Saint-Jean* used to me at Tunis this spring, of his passage home, and I have not decided which he meant. The fourth part begins at S.

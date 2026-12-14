@@ -1,0 +1,86 @@
+schema: 2
+id: set-aside-book-1
+kind: book
+status: draft
+title: "The Set-Aside Book, Part I"
+spine: "SET ASIDE · I"
+author: "kept by every keeper"
+date: { year: null, display: "the Margin, kept beside the ledger through many keepings" }
+
+stratum: 0
+class: 0
+division: 5
+mark: SET
+form: q
+
+language: english
+physical:
+  dimensions_cm: [30, 17, 3]
+  mass_kg: 1.0
+  binding: "a narrow account quarto in plain tea-brown buckram over boards, uniform with the ledgers of arrivals but without their calf; ruled in faded red for columns; the volume numeral painted in white on a black square at the foot of the spine; the house’s open-hand watermark in every leaf"
+  cover: "A tall, narrow ledger in plain tea-brown buckram, rubbed pale at the head and tail of the spine, with no label on the front at all. At the foot of the spine, a small black square painted with a white figure 1. The fore-edge is stained in three or four overlapping tide-lines, as if wet books were stood against it more than once."
+  condition: worn
+  colour: "tea brown"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+set: { id: set-aside-book, index: 1, of: 2 }
+room: vestibule
+tells: [imprint-checks]
+
+text: |
+  *For what comes through the Drop and cannot go straight to a shelf. Write what it was, why it waited, what was done to it, and when it was placed. Strike nothing out. A thing set aside is not a thing forgotten.*
+
+  Set aside: a herbal, wet through, the drawings running into one another. To dry on the banisters, leaf by leaf, a clean sheet between each. Then to the herbals. Placed. Set aside: three tablets in a script the desk cannot read. To wait.
+
+  Set aside: a book that will not stay shut. It opens itself at the same page, a receipt for quince paste, whenever the hall is quiet. Weighted with the brass shot from the scales. It stayed. Placed, with the shot, which it seems to want.
+
+  Set aside: a songbook that hums. Not loudly; about as loud as a kettle two rooms off. Kept on the desk a season, to see whether it would stop. It did not. Placed among the songs, and quieter for it.
+
+  Set aside: a roll of hide, warm as new bread, though nothing in the hall is warm. Laid on the stone floor to cool. Cool in nine days. Read: an account of sheep, every one named. Placed. Why it was warm, nobody has written.
+
+  Set aside, still: the three tablets. A keeper came who had the script, and read them, and laughed. A list of debts, every one marked paid. Placed with the accounts, after a very long wait for good news.
+
+  Set aside: a prayer-book of a small sect, bound in two colours of cloth that do not agree. Each cover insists that it is the front. Placed with the prayers, face up, and the argument left to them.
+
+  Set aside: a box of wax seals, unlabelled, each pressed with the same small bird. Weighed and counted: sixty-one. Nothing could be learned from them, but they were pleasant to hold. Placed in the drawer for impressions, since a keeper’s small pleasures are not to be struck out.
+
+  Set aside: a travel diary, Lisbon, in which every page after the fourth is the same page. Read through for the difference. There was none. Placed with the diaries, who are used to that sort of thing.
+
+  Set aside: an atlas of rivers, every one of which runs toward the binding. Held upside down it does no better. Placed on the lowest shelf, so that nothing can run further.
+
+  Set aside: a child’s alphabet on a slate, the slate cracked across the letter M. Kept on the desk a month in case someone asked for it. Nobody did. Placed among the primers, M uppermost, and the crack mended with a little wax.
+
+  ---
+
+  Set aside: a map of a coast with no sea beside it on any map the house holds. To wait for a room that would take it. Waited. Placed at last among the lost and imaginary places, which was not its own opinion.
+
+  Set aside: a schoolroom primer of a tongue that never was, every letter drawn with a face. Too sticky to shelve. Cleaned with a crust of bread, as the binders do. Placed. The faces looked better for it.
+
+  Set aside: a cookery book, faintly salt on every page, that smells when shut of a harbour. Dried in the one warm corner of the hall. Still salt. Placed with the cookery, on the lowest shelf, near the damp.
+
+  Set aside: a pamphlet on the cure of the hiccup, in verse, nine hundred lines. Read forty, and hiccuped twice. Placed with the cures. The remainder waits, as I do.
+
+  Set aside: a mill’s ledger, every column added up correctly and every total wrong. Added again, with the same result. Placed with the accounts, where nobody will look into it, which seems to be what it wanted.
+
+  Set aside: two volumes of a dictionary, A to F and then P to S, the missing letters wanting even in the binding. To wait for the rest. Waited a season, and the rest did not come. Placed together all the same, with a note on the fly-leaf saying what is not there.
+
+  Set aside: a book of lullabies in a tongue the desk could not name, which was found to quieten the hall for an hour whenever it was opened. Opened only on bad nights. Placed at last among the songs, shut, with a ribbon round it.
+
+  *Printed, not written, in a faint grey type that holds a little light:* SET ASIDE: one lens-case, empty, labelled for a lens that has not been made. TO WAIT: until it is. NOTE: I have made the lens. It fits. PLACED.
+
+  SET ASIDE: a weather report, wet, the ink running in a way ink should not. DRIED. It now reports a different weather from the weather it reported wet. PLACED regardless. Weather is not my department.
+
+  SET ASIDE: a book every card for which comes back blank by morning. TO WAIT. NOTE: not malice; shyness. Its card written again, in a smaller type, and left face down. It allowed that. PLACED.
+
+  SET ASIDE: a thesis on the migration of swallows, by a man who has plainly never seen one. TO WAIT: no. NOTE: the swallows are not offended. PLACED, with the birds, who do not mind.
+
+  SET ASIDE: a chest of letters, undelivered, all addressed to one person at a place that is no longer a street. TO WAIT: for the person. NOTE: I have waited, and the person has not come. PLACED, in the chest, which has been given a shelf of its own and a good name.
+
+  SET ASIDE: a book of rules for a game with no pieces. DRIED: it was damp. NOTE: I played it alone for an evening and won handsomely. PLACED. The rules are sound, and the game, I think, is mine.
+
+  SET ASIDE: a book of weather proverbs, every proverb contradicted by the next. TO WAIT: for a fine day. NOTE: none came, and the book was no help. PLACED regardless. A proverb is not a forecast.
+
+  SET ASIDE: a clock-book, every diagram in which ticks very faintly when the hall is empty. TO WAIT: to see whether it keeps time. NOTE: it keeps the landing clock’s, thirteen and all. PLACED with the clocks, to be company.
+
+  SET ASIDE: nothing, this season. RECOMMENDATION: that the Set-Aside Book be given a shelf of its own beside the ledgers, since it is plainly going to need several. APPROVED. By me.

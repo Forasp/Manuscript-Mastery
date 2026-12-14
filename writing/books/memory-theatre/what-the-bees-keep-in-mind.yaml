@@ -1,0 +1,74 @@
+schema: 2
+id: what-the-bees-keep-in-mind
+kind: book
+status: draft
+title: "What the Bees Keep in Mind: the Wardens’ Teaching on the Memory of a Hive"
+spine: "BEES"
+author: "the Hive-Wardens"
+date: { year: null, display: "the hive-hills, in the year the clover came late" }
+
+stratum: 1
+class: 1
+division: 45
+mark: BEE
+form: ""
+
+language: hive-tongue
+physical:
+  dimensions_cm: [16, 11, 1.4]
+  mass_kg: 0.22
+  binding: "nineteen small books in boards covered with honey-coloured leather, a gilt bee on each front whose wings seem to stir in candlelight, the leaves faintly waxed and smelling of clover; BEES in gilt on the spine, and the part numeral in roman on a small plate at the head of the spine"
+  cover: "Smooth leather the colour of clear honey held up to the light, paler at the corners where it has been handled. In the centre of the front a small gilt bee, legs tucked; under a candle its gilt wings seem to lift and settle, very slightly, as if it were thinking of going out. The leaves are faintly waxed, so that the book opens softly and smells of clover and warm boards."
+  condition: sound
+  colour: "honey"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: memory-theatre
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  *Of the Hour.* The bees know when the lime flowers open better than the lime does. They are at the tree a little before, waiting, and tell it so, and the lime is embarrassed. Ask a forager where the clover is and she will dance it for you on the comb, the distance in her shiver and the way in her line.
+
+  A hive keeps the hour of every flower on the hill. The dandelion gives early and shuts by the middle of the afternoon; the clover gives best in the warm after noon; the field beans in the morning, before the wind gets up. A forager who has once found a flower at its best is at it the next day at that hour, and not a moment late.
+
+  The hour is kept in the legs and not the head, say the old wardens, and they say it with some pride in the bees. A forager who has been shut in the hive through the clover’s best hours will still go out at that hour on the first free day, and stand on the landing board, and hum, and go back in. She is not confused. She is keeping an appointment with a flower that is not there.
+
+  The young warden’s first lesson is a dish of honey-water set by the hive at the hour after noon, three days together. On the fourth day bring nothing. At the hour you will find foragers on your sleeve and in your hair, asking where it is, and a hum at the door that is not quite rude.
+
+  The old wardens add a second lesson, and it is crueller. On the fifth day set the dish at the wrong hour, a clear two hours late, and watch what the hive does. The foragers come at the right hour and find nothing, and come again at the wrong, and the old ones among them go out on the following day at the right hour once more. The young ones follow the dish. A hive may be taught by its youngest, and kept by its oldest.
+
+  ---
+
+  *Of the Way.* A forager does not fly to a field. She flies to the oak, and from the oak to the pond, and from the pond to the clover beyond it, as a carter goes by the inn and the bridge. Fell the oak and the hive will be lost for a week, and cross with the warden, as if the warden had felled it.
+
+  A new gate, a felled bough, a roof newly tiled: the hive circles each of these twice and then adds them to its map, a little crossly. The wardens learned this by painting the bee-house door. For three days the foragers came in over the paint and looked the door over before they would use it, and the hive’s level hum at noon had a note of enquiry in it. On the fourth day the door was a door.
+
+  The dance is how a forager gives her field to her sisters. She runs a straight line on the comb, shivering, and the length of the shiver is how far, and the lie of the line is which way from the sun. The young bees follow close behind her, touching, until they have it. Then they go out and come home heavy from a field they never saw.
+
+  Scouts are a different business and the wardens speak of them differently. When a hive must find a new home, a few of the old bees go out over the hill looking at hollows, and come back and dance what they have seen, and the hive weighs the scouts’ reports by the vigour of their dancing. The wardens call this the one occasion on which bees hold a meeting, and are careful never to attend.
+
+  A dance holds for the day it is danced. Tomorrow the field gives at another hour, or the wind has moved, and tomorrow’s forager tells tomorrow’s field. The hive does not keep dances. It keeps what the dances were for: which flowers, which hours, which ways are good. The wardens keep a book. The bees think this a slow way to do it.
+
+  ---
+
+  *Of the Bitter Field.* Three summers ago the farmer at the bottom put something on his beans, bitter, the bees said, and the foragers came home slow and sick, and some were a long time mending. The hive has not been to that field since, though the beans flower white and thick each year and smell of honey from the hill.
+
+  The wardens went to the door at noon and told the hive the field was clean now, the farmer having given up the bitter stuff and said so. The hive gave a level hum, which is yes, and went nowhere near it. A hive’s yes is courtesy, not a promise. Bees agree to be polite, and remember to be safe.
+
+  What the hive keeps is not the field but the bitterness. The young bees born since have never tasted it, and still they go wide of the beans. The wardens do not know how it is told to them. The best guess is the old one: a hive remembers longer than any bee in it, as a hill is older than any of its sheep.
+
+  Of the older bitter fields, the ones the hive shunned before the wardens kept a book, a single forager will now and then go alone. She goes one morning, on no one’s dance, and is back by noon, and does not report. The hive watches her for a day. If she is well, a second goes, and if the second is well, a third, and so on over a summer; the hive is mending its map as slowly as it mends a comb. The wardens are not permitted to hurry it.
+
+  ---
+
+  *Of the Warden.* The young warden’s mistake is to think the bees know her. They greet her at noon with a level hum, and she is proud of it. Then she lends her smoker to her cousin, with her own bracken in it, and the bees greet the cousin with the same hum, and she comes home very quiet.
+
+  What the hive knows is her smoke, her two taps on the side, her hour and her low word at the door. A warden is known by her manners. Change the bracken for dry grass and the hive will take her for a stranger, until she has told it at the door, at noon, who she is and why her smoke is wrong.
+
+  A warden who comes late to the door finds the hive waiting, and not pleased. The hum is level still, but it has a short edge on it, which the wardens call the hum of the clock. Say you are sorry in the usual low word, and say how late, and the edge will go. Say nothing and the edge will stay for the day, and the foragers will go out a little crosser to the clover, and come home with less.
+
+  A child once came to the hives with the wardens and stood quite still while the bees went over her sleeve. They found her uninteresting, she said, and that was the greatest compliment of her year. The wardens agreed. A stranger who stands still and smells of nothing is the easiest guest a hive has, and the wardens teach all their children to be that guest before they teach them to be wardens.
+
+  Young wardens are hurt by this. Old wardens are not. To be known by one’s manners is what a warden is for. Keep the smoke and the taps and the noon the same, and the hive will give you its level hum for as long as you keep them, which is the nearest a bee comes to fondness, and near enough.

@@ -1,0 +1,76 @@
+schema: 2
+id: the-sowers-almanack
+kind: book
+status: draft
+title: "The Sower’s Directed Almanack for the Year 1802"
+spine: "SOWER’S ALMANACK 1802"
+author: "The Board of Husbandry, London"
+date: { year: 1802, display: "London, 1802" }
+
+stratum: 4
+class: 5
+division: 35
+mark: SOW
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [16, 10, 0.6]
+  mass_kg: 0.05
+  binding: "a stitched almanack of thirty-two pages in a wrapper of dark blue sugar-paper, a brass compass-rose riveted to the front with its south point picked out; a loop of string through the corner for hanging on a nail; the spine-fold faintly magnetic"
+  cover: "A plain farmhouse almanack in a dark blue paper wrapper, soft and greasy at the corners from hands that came in from the yard. A small brass compass-rose is riveted to the front, its south point picked out. A loop of string through the top corner, for a nail by the kitchen door. Printed in black: THE SOWER’S DIRECTED ALMANACK, 1802. Iron filings have run up the fold in a fern-shaped line."
+  condition: worn
+  colour: "dark blue"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: possesses
+    trigger: carry
+    ends: counter:quell
+    note: "It has a job for every month, and it would like you to start on one now. Quelled, it is an almanac."
+yield: { read: 1, shelve: 1 }
+room: lodestone-stack
+found_in: cellar-archive
+tells: [possesses]
+
+text: |
+  **THE SOWER’S DIRECTED ALMANACK** for the Year 1802. *Read each month aloud on its first morning, in the kitchen, before you eat.*
+
+  **For the dairy, all the year.** Milk the cows at six and again at five, the same cow first. Scald the pails and set them to dry, mouth down. Thank the dairymaid when the cream is good, and when it is not. The cat is to be fed after the cows, and not before.
+
+  **For the poultry.** Let the hens out when the sun is up, and shut them in when it is down. Count them in; the count is the same each night. Gather the eggs by noon, and carry them in the apron, not the hat. Do not give a name to a hen.
+
+  **For the children.** The children are up at six, and washed at the pump. They go out to the bird-scaring in spring and to the gleaning in autumn, and are home to supper. Their lessons are said in the kitchen after, facing the fire. Say good night to each, and be sure of it.
+
+  **For the kitchen.** Light the fire at six, and let it burn low after supper. Scour the pots on the day they are used, and hang them by size. Bread is baked on the Tuesday and the Friday, and no other days. The kitchen is the house’s own, and is thanked each night by a wiped table.
+
+  **January.** Mend the harness. Mend the hurdles. Do not count the days to spring.
+
+  **February.** Lay the hedges. Go to bed at eight.
+
+  **March.** On the fourth, sow your barley. On the fifth, sow the oats. Do not look at the sky; it is not your concern.
+
+  **April.** Weed. On the Saturday, weed again.
+
+  **For the kitchen garden.** Sow the peas on the first dry day after the barley, and the beans the day after the peas. Set the cabbages in rows a foot apart, by the line. The onions are not to be crowded. Thank the garden at the end of each row, quietly.
+
+  **May.** Wash the sheep in the brook below the mill. Shear them on the day after.
+
+  **June.** Cut the hay on the day it is cut in the next parish, and not before.
+
+  **For market-day.** Go to market with what is ready and no more, and come home with what is wanted. Sell the eggs before the butter, and the butter before the cheese. Be civil to the toll-gatherer, and to the beggar if he is civil. Eat your bread in the yard of the inn, and be home before dark.
+
+  **July.** Hoe the turnips. Be civil to the carrier.
+
+  **For the lane and the gate.** Mend the gate in the first week of the month, and oil the hinge. Keep the lane clear of brambles as far as the next farm’s stile. If a neighbour’s cart is in the ditch, help it out and ask nothing. Shut the gate behind you, always.
+
+  **August.** Reap. Do not stop for the rain.
+
+  **For the orchard.** Pick the early apples when they come away easily in the hand, and no sooner. Lay them in single rows on the loft floor, and do not let them touch. Leave the windfalls for the pig. Eat one a day, in the afternoon, and be glad of it.
+
+  **For the barn.** Sweep the threshing-floor before the first sheaf comes in, and again when the last has gone. Hang the flails on their pegs in a row, the handles all one way. Stack the straw dry, and keep the cat out of it. Thank the barn when it is full.
+
+  **For the wages.** Pay the hands on Saturday, to the farthing, in the kitchen. Give each a cup of cider with it, and a word. Enter the sum in the book the same night. A man who is paid on the day sleeps well, and so does his master.
+
+  **December.** Rest the horses. Sit by the fire. You have done well.

@@ -1,0 +1,76 @@
+schema: 2
+id: jaladris-day-book
+kind: book
+status: draft
+review: [javanese-reader]
+title: "A Day-Book by the Seasons of Home"
+spine: "MANGSA"
+author: "Ki Jaladri, the Sixth Keeper"
+date: { year: null, display: "the Margin, the Sixth Keeping" }
+
+stratum: 0
+class: 0
+division: 20
+mark: JAL
+form: c
+
+language: javanese
+physical:
+  dimensions_cm: [10, 48, 12]
+  mass_kg: 1.2
+  binding: "twenty bundles of narrow palm leaves between plain boards of teak, strung through the leaves' holes and tied between the boards, wrapped together in a cloth of indigo batik; each entry headed with the name of a farmers' season of Java, incised a little larger, and ending in a small flower; a paper label on the wrapper reads MANGSA; each bundle's numeral (I to XX) incised on its upper board; a tiny open hand, the house watermark, incised at the foot of every leaf. The four bundles are alike, the teak of the last a little paler"
+  cover: "A long, narrow parcel in a cloth of deep indigo batik, its small pale pattern of dots and leaves faded along the folds, folded over at one end. Where the cloth falls open, four bundles of pale palm leaf show between plain honey-coloured teak boards, the incised lines dark with rubbed soot, and on the topmost leaf one word cut larger than the rest. A paper label is tucked into the fold of the cloth: MANGSA."
+  condition: sound
+  colour: "indigo batik"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: keepers-quarters
+tells: [imprint-checks]
+
+text: |
+  Kasa, the first season. At home the leaves are falling in the dry, and the farmers burn the stubble and wait. Here nothing falls but books. Read on the steps of the hall, where the light is kindest, a traveller’s book of the islands. It got the name of a mountain wrong, and I forgave it.
+
+  Kasa, later. At home the kites go up from the stubble fields in the dry wind, and the boys run with them down the lanes, losing the string and the temper in the same breath. Here the only thing that flies is a loose leaf off a book that has been put down too near the stairs. I watched one all the way to the floor, and was rather proud of it.
+
+  Karo. At home the ground cracks in the heat, the mango and the kapok come into flower, and the farmers who put in beans and maize after the rice watch for rain that does not come. Here the floors do not crack. I read a book of harbours all through the season and did not finish it, which is a pleasure I had forgotten.
+
+  Karo, later. At home the sugar-palm tappers climb up at dawn and dusk with their bamboo tubes, and the smell of boiling sap crosses the lanes by noon. Here there is no smell but paper, and the paper does not boil. A traveller’s book of a country of maples was in the hall today, and said they too boil their sap. I felt that I had met a colleague.
+
+  Katelu. At home the bamboo sends up its shoots, and the yams are dug, and the young shoots are sold in the market in their own sheaths. Here I sat at the top of the hall steps, where the shade of a pendopo would be, and received each book that came as a guest. Twelve in the season. Two of them rested a long while.
+
+  Katelu, later. A book came through the slot with a strip of banana leaf between its pages for a mark, gone the colour of old straw. I left it where it was and read around it. Whoever laid it there had stopped at a chapter on the price of salt, and I could see why. I read on past it for them, and the salt went up.
+
+  ---
+
+  Kapat. At home the wells go low and the springs stop, the kapok pods split and the floss drifts about the lanes, and the weaver-birds hang their nests in the trees. The farmers mend the banks between the fields and wait for the first rain. Here there is no rain to wait for. I mended four leaves of my own, and waited for nothing, and found it restful.
+
+  Kalima. At home the first rains come; the farmers clear the channels and sow the seed-beds, and the turmeric puts up its leaves. My father’s steps would be wet every afternoon and dry by evening. The steps of the hall are always dry. I wrote nothing for a week, and forgave myself. A man may lie fallow for a week without disgrace.
+
+  Kalima, later. At home the first rain falls on the dry ground and the whole town smells of it, a smell of dust being forgiven. The people stand in the doorways to breathe it. I sat on the steps this afternoon and tried to remember the smell exactly, and could not, and was angry with my own nose for a little while.
+
+  Kanem. At home the fruit comes all at once, mango and rambutan and durian, and the lanes smell of it, and nobody can eat it fast enough; the seedlings go out into the wet fields. The stores here keep, and have never once smelled of durian. I cannot decide whether I am grateful.
+
+  Kanem, later. In our lane there was a man who could tell a durian’s worth by its sound when he knocked on it, and was never once asked to say how. He charged for the knocking. Here there are no durians, and I find I miss the argument more than the fruit, and the man more than either.
+
+  ---
+
+  Kapitu. At home the rains are heaviest now, the river comes up into the low lanes, the wind takes roofs, and people are ill. The rice is in the ground, and the farmers can only wait. Here the windows dimmed early every evening. A book of a fishing village came through the slot, and I read it by the window until the window dimmed, and shelved it.
+
+  Kapitu, later. At home the river climbs into the low lanes, and the people there roll up their mats and take them upstairs, and wait, and are not surprised. The children are allowed to sail things down the street. Here a book of ferries came through the slot, and I read how a ferryman counts what the river will take. I thought of our lane and was kind to the book.
+
+  Kawolu. At home the rice stands tall and dark, the caterpillars come to it, and in the evenings the lightning walks along the mountains. The farmers go out with sticks and complain of the caterpillars, and of the lightning, and of each other. Here nothing walks along anything. I read on the steps until the light went, and complained of nothing.
+
+  Kawolu, later. At home, in the flooded fields, the frogs begin at dusk, a few and then all of them, until the whole country is a single noise. Nobody remarks on it. It is only when one goes away that it is missed. Here, at dusk, I stood a while in the hall and listened to the nothing, and it was a very exact nothing, and I found that I was listening for the rest.
+
+  Kasanga. At home the rice is in flower, the crickets come up out of the dry banks and sing, and the children dig for them and keep them in tubes of bamboo. Nothing sings in the banks here. A grammar came through the slot with a whole leaf on the noises of insects, and I read it twice, and was a boy for an afternoon.
+
+  ---
+
+  Kasepuluh. At home the rice turns yellow and the cutting begins, the small birds build, and the goats and cattle are heavy with young. Everyone is in the fields, and the town is quiet at noon. The house is quiet at noon as well, but it is always quiet. I shelved a book of harvest accounts with the customs, and it went quiet too.
+
+  Kasepuluh, later. At home the watch-huts are built up on stilts at the edge of the fields, and the men sit in them with rattles on long lines to frighten off the small birds, and talk about nothing until it is late. Here I sat late on the steps with nothing to frighten and nobody to talk to. The book I was reading talked for me, which I think counts.
+
+  Dhesta. At home the harvest comes in, the sheaves are carried to the barns, and the birds feed their young in the eaves and are very loud about it. The women of our lane sent water out to the cutters in clay jars. Here I read in the hall a book of a country where nobody had ever seen rice.
+
+  Sadha. At home the mornings are cold and the dry wind comes, the rice is in the barns, and the farmers rest and are not ashamed to. Here I rested also. I read on the steps of the hall until the light went, set the book in its place, and did not take down another, and I was not ashamed either.

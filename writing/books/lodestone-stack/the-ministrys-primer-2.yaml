@@ -1,0 +1,81 @@
+schema: 2
+id: the-ministrys-primer-2
+kind: book
+status: draft
+title: "The Ministry’s Primer, in Three Books, Part II: Little Stories"
+title_original: "L’Abécédaire du Ministère, en trois livres. Deuxième livre : petites histoires"
+spine: "ABECEDAIRE"
+author: "The Ministry of Public Instruction, Paris"
+date: { year: 1800, display: "Paris, 1800" }
+
+stratum: 4
+class: 8
+division: 90
+mark: PRI
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [17, 11, 0.6]
+  mass_kg: 0.07
+  binding: "the second of three small schoolbooks in stiff dark blue boards with a cloth back, scuffed from a satchel; the regulation brass compass-rose let into the front board with its north-east point picked out, the Findings’ point; ABECEDAIRE on a paper label on the spine; the spine faintly magnetic, iron filings clinging along the cloth back in a fern; the volume number (2.1 to 2.16) in arabic on a small plate at the head of the spine"
+  cover: "A small schoolbook in dark blue boards, a little less worn than the first, with a smear of jam on the lower corner of the front board. The brass compass-rose is set in the board, its north-east point picked out bright. ABECEDAIRE on a paper label on the spine, and a 2 inked beside it in a teacher’s hand. Filings cling up the cloth back in a fern."
+  condition: worn
+  colour: "dark blue"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: possesses
+    trigger: carry
+    ends: counter:quell
+    note: "It would like you to sit up straight and read the next line. Quelled, it is a child’s primer."
+yield: { read: 2, shelve: 1 }
+set: { id: the-ministrys-primer, index: 2, of: 3 }
+room: lodestone-stack
+tells: [possesses]
+
+text: |
+  **THE SECOND BOOK.** *Little Stories. Read one each evening, aloud.*
+
+  *Toinon and the Hen.* Toinon’s page said, Feed the hen at eight. Toinon fed the hen at eight.
+
+  The hen laid an egg, and Toinon was happy. Feed your hen.
+
+  *Mathurin’s Boots.* Mathurin’s page said, Black your boots on Saturday. He blacked them until they shone.
+
+  On Sunday everybody looked at his boots. Black yours.
+
+  *Colette and the Rain.* Colette liked to watch the rain in the yard.
+
+  The page said, Come in. She came in, and the kitchen was warm.
+
+  Colette was happy. Come in out of the rain.
+
+  *Denise’s Question.* Denise asked her mother why bread is brown.
+
+  Her mother said, Wait, and the morning sheet will tell you. In the morning it said, Eat your bread.
+
+  Denise ate it, and was happy. Wait, like Denise.
+
+  *Perrine’s Doll.* Perrine had a doll with one arm, and she carried it everywhere. The page said, Put your doll on the shelf at seven. Perrine put her doll on the shelf at seven, and the doll was happy there. Put away your toys.
+
+  *Babet and the Snow.* Babet woke, and the yard was white. She wished to run out and make a ball of it. The page said, Look from the window, and then have your porridge. Babet looked, and had her porridge, and the porridge was hot. Look from the window.
+
+  *Jacquot’s Kite.* Jacquot made a kite of paper and string, and he wished to fly it over the hill. The page said, Fly it in the garden, by the fence. He flew it by the fence, and it went up as high as the fence allowed. It was a very good kite. Fly yours by the fence.
+
+  *Josette and the Button.* Josette found a blue button in the road. The page said, Take it home and ask whose it is. She took it home, and her mother said, It is nobody’s now; sew it on. Josette sewed it on her coat, and she was happy. Mend what you find.
+
+  *Rémy and the Well.* Rémy was sent for water, and he stopped by the well to look down it. The page said, Fill the pail and come home. He filled the pail and came home, and the water was cold and clear. His grandmother said, Good boy. Fetch your water.
+
+  *Hortense and the Birds.* Hortense heard the sparrows in the eaves and wished to know what they said. The page said, Brush your hair; it is seven. She brushed it a hundred strokes, and when she had done, the sparrows had gone quiet. She was very tidy, and happy. Brush your hair.
+
+  *Toinon and Mathurin at Supper.* Toinon and Mathurin sat down together to their soup. The page said, Eat what is in the bowl. Toinon ate hers, and Mathurin ate his, and neither looked at the other’s, so there was no quarrel. They were happy. Eat what is in your bowl.
+
+  *Colette’s Sums.* Colette did her sums on the slate, and she found them hard. The page said, Do them again. She did them again, and they were right, and the slate was clean. Colette did not ask why they had been hard. Do yours again.
+
+  *The Miller’s Boy.* The miller’s boy rose at five, as the sheet said, and went down to the mill. The sacks were waiting, and the stones were turning, and the sheet said, Carry what is put before you. He carried it, and his back was strong, and the miller said, Good. Rise at five.
+
+  *Fifine and the Bell.* Fifine heard the church bell and ran to the door. The page said, Walk to the door; do not run. Fifine walked to the door, and it was a pleasure to walk. She was ready before the bell was done. Walk, like Fifine.
+
+  *Now wash your hands for supper. Good child.*

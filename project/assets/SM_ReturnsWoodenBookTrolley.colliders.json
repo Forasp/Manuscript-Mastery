@@ -1,0 +1,71 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_ReturnsWoodenBookTrolley_0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.597724,
+        0.166804,
+        0.36362
+      ],
+      "pos": [
+        -0.000352,
+        0.16678,
+        0.00022
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_ReturnsWoodenBookTrolley_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.555723,
+        0.166289,
+        0.329135
+      ],
+      "pos": [
+        0.001293,
+        0.500902,
+        -0.000694
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_ReturnsWoodenBookTrolley_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.556203,
+        0.166656,
+        0.343637
+      ],
+      "pos": [
+        0.000886,
+        0.834142,
+        0.002821
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

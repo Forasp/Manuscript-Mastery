@@ -1,0 +1,116 @@
+schema: 2
+id: cairo-treasuries
+kind: book
+status: draft
+review: [arabic-reader]
+title: "A Catalogue of the Book-Treasuries of the Palace at Cairo"
+spine: "BOOK-TREASURIES · CAIRO"
+author: "the Keepers of the Palace Treasuries, Cairo"
+date: { year: 1045, display: "Cairo, c. 1045", approx: true }
+
+stratum: 0
+class: 0
+division: 12
+mark: TRE
+form: ""
+
+language: arabic
+physical:
+  dimensions_cm: [21, 15, 4]
+  mass_kg: 0.6
+  binding: "brown goatskin over pasteboard with a fore-edge flap that folds across to close the book, gilt with a small star of interlace at the centre of each board; the number of the store-room it lists written in gold on the flap; polished paper, written in a clear black hand with the store-room headings in red"
+  cover: "Warm brown goatskin, a little rubbed, with a small gilt star of interlacing bands at the centre and a plain gilt border rule. A pointed flap folds over from the back to tuck across the front, and on the flap a number is written in gold in an Arabic hand. The edges are softened and darkened from handling by lamplight."
+  condition: worn
+  colour: "warm brown"
+
+length: excerpt
+yield: { read: 4, shelve: 1 }
+room: vestibule
+tells: [imprint-checks]
+
+text: |
+  *In the name of God, the Merciful, the Compassionate. This is the catalogue of the book-treasuries of the palace of the Commander of the Faithful at Cairo, made in the year four hundred and thirty-six by their keepers, that what is here may be known, and found, and not lent twice.*
+
+  The store-rooms of the Qur’an are not entered here; they have their own book and keeper. Here begin the forty store-rooms of the other sciences. Each partition of their shelves has a locked door, and on every door is pasted a paper of what lies behind it: this catalogue in small.
+
+  The third store-room: grammar and the lexicons. The *Book of the ʿAyn*, in thirty-four copies, one of them, its seller swore, in its author’s own hand. The keepers doubt it, and keep it in a better box, in case. A grammar of the speech of the Bedouin, taken down at the wells, with sand still in the binding.
+
+  ---
+
+  The sixth store-room: logic and philosophy. The books of the *Organon* in the Arabic, six copies, of which the second has a reader’s hand in every margin, arguing; it is kept for the arguing. A commentary on the commentary, and a commentary on that, each shorter than the last, the final one being a single page, which agrees.
+
+  Treatises on the soul, nineteen, which disagree about where it is kept. Treatises on the intellect, seven, which disagree about whose it is. A small book on whether there is a vacuum, the keeper’s copy holding a pressed flower between its leaves, to show that nothing may be at home.
+
+  Dialogues, translated from the Greek by a physician whose Arabic was better than his patients’; the Greek is lost, and the dialogues, the keepers think, are improved. A book of definitions, complete, which defines the word *complete*, wrongly, and at length. It is much consulted by those who disagree with it.
+
+  ---
+
+  The ninth store-room: books of the ancients on the stars. A treatise on the astrolabe, in eighteen hands; the best by a copyist of Basra, the worst by one who has since been spoken to. Tables of the moon in a cedar box, the box better than the tables.
+
+  A brass globe on its stand, held to be the work of Ptolemy, dented on the northern side where a prince of this house once sat on it as a boy, to see whether the heavens would bear him. They did not.
+
+  Books on the stars of the Indians, nine, in a script no keeper here can read, entered by size and colour, awaiting a reader. A book of the fixed stars with the figures drawn, the Scorpion eaten by worms, which is a judgement on somebody.
+
+  ---
+
+  The tenth store-room: numbers and measures. The *Elements* in the Arabic, four copies, one annotated by a surveyor who found the fifth postulate unreasonable and said so on every page that used it. Arithmetics of the Indians, seven, with the nine figures and the little circle, which the keepers use for their own accounts and have not agreed how to pronounce.
+
+  Books of engines: water-clocks, lifting-screws, the pump with two cylinders, and the wheel that raises a river into a garden. A book of trick vessels that pour wine and not water, or water and not wine, by a hidden pipe. The keepers tried the pipe, and then the wine. The wine was the better book.
+
+  Tables for the division of inheritances, worked for every number of sons, daughters and widows, bound together for the judges, who have worn it out. A book of problems with the answers torn from the back, for the better training of the mind; the next copyist supplied the answers, in a different ink, and some of them are right. The keepers have not said which.
+
+  ---
+
+  The twelfth store-room: histories. *The History of the Prophets and the Kings*, twenty copies, one in the author’s hand and the rest corrected from it, so that all twenty agree: true of no other book here, and of no histories anywhere.
+
+  Chronicles of Egypt, thirty-one. Nine are one chronicle under nine titles, and one is the same chronicle under its own title, and is the worst. Lives of the viziers, eleven, each written while its vizier lived, and each very kind to him.
+
+  Itineraries: of the pilgrim road to Mecca, of the sea to Sicily, of the caravans to Sijilmasa. The last wants its final quire, and so never arrives.
+
+  ---
+
+  The fourteenth store-room: translations. The books of the Greeks in the Arabic, each marked with its translator and the tongue it passed through on the way; a Greek book that came by Syriac is not the same as one that came direct, as every keeper learns by the third copy. Books of the Persians in the Arabic, among them a fable of two jackals, in a version that is a better book than its original, which the keepers have not read.
+
+  Books of the Indians on medicine, on the training of elephants, and on the temper of swords, the last of which wants a blade quenched in a manner the keepers have chosen not to try. Books of the Persians on the rules of kings, forty, all of them wise, and none of them kept. The keepers file them under comfort.
+
+  Books in the script of the Copts, thirteen, entered by shape. Books in Syriac, forty, in a monastery hand, with the translator’s name always at the end, as if he were apologising. One book in a tongue no one has named, laid beside the unread books of the Indians, in case they can be introduced.
+
+  ---
+
+  The fifteenth store-room: medicine. Galen in the translations, complete but for the book on the pulse, which a physician of the palace borrowed in the year twenty and returns, he assures us, at every feast. His own book on the pulse is very like Galen’s. We have not asked why.
+
+  Herbals with the plants painted, six. In one the painter grew tired at the letter *nun*, and the plants after it are leaves only, as if it were always winter in that book.
+
+  A treatise on the eye, with a drawing of the eye opened like a pomegranate, not shown to visitors who have just eaten. A book of poisons and their remedies, chained to its shelf since a guest of the palace asked to borrow it overnight.
+
+  ---
+
+  The eighteenth store-room: tales and the arts of conversation. *The Book of a Thousand Tales*, in four hands, no two of which agree how many nights there were; the keepers counted the nights and reached a number they do not wish to publish. Anecdotes of misers, with an index, whose keeper was himself a miser, and whose index is very short.
+
+  Books of chess: problems, openings, and a treatise on endings that its author wrote after losing one. A book of backgammon, played in its margins by two readers who left their scores. The score is close. The scores are kept, as the only evidence that the game was finished.
+
+  Model letters for every occasion: a letter of condolence in three degrees of grief; a letter asking a loan in four degrees of shame; and a letter declining a request, in a hand so courteous that the request is thanked. The most used copy has lost its leaves at the loan. The condolences are intact.
+
+  ---
+
+  The twentieth store-room: poetry, and the hands of the masters. The *diwans* of the poets, of the desert and of the towns, two hundred and some; the keeper counting them gave up at the poets of Baghdad, who are many, and wrote at length.
+
+  An album of the masters of the pen: a page of Ibn Muqla, a page that may be Ibn Muqla, and a page someone tried hard to make look like Ibn Muqla. They are kept together, so that each may shame the other two.
+
+  Verses on lamps and candles, gathered by one of us for the nights of Ramadan, when the store-rooms stay open late. It is the most borrowed book in the palace, and the most stained with oil.
+
+  ---
+
+  The twenty-second store-room: books awaiting the mender, who are many, and books awaiting a decision, who are more. Quires without their books, eleven bundles, tied with tape and a note of the shelf each may have come from. Books without their covers, laid flat in the order of the damp. One book eaten through the whole of its second half, so evenly that the keepers wonder whether the worm had read the first.
+
+  Books of doubtful hand: a copy said to be in the hand of a caliph, a copy said to be in the hand of the copyist who said so, and a third in the hand of a boy of eleven, who wished to see whether anyone would check. The keepers checked. The boy is now a copyist of the palace and is not spoken to about it.
+
+  The mender’s tools, listed here since they have no other catalogue: a bone folder; a knife with an ebony handle; a pot of wheat paste, renewed every second day; two needles of silver. The mender is allowed one book at a time, and the keepers count it back to its shelf with the same attention that they give to the gold of the inks. It has not yet lost one.
+
+  ---
+
+  The twenty-fourth store-room: paper, pens and inks. Paper of Samarqand, Baghdad and Damascus. Reed pens, cut and uncut. Inks black, red and gold, in jars stopped with wax; the gold is counted every evening, and the copyists with it.
+
+  Paper of Cairo, from the street of the paper-sellers, ninety reams, the best here: sold to the palace by Yusuf ibn Haddad, stationer and copier of books, whose account was settled in the year twenty-six. His shop has stood shut since, and nobody has heard where he went. His paper takes the ink like a guest who was expected.
+
+  Here this catalogue ends, at the twenty-fourth store-room of forty; the rest are written on their doors. Let whoever keeps these treasuries after us count them again, and find them all where we left them.

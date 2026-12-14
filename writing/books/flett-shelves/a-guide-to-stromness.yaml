@@ -1,0 +1,38 @@
+schema: 2
+id: a-guide-to-stromness
+kind: book
+status: draft
+review: [orcadian-reader]
+title: "A Guide to Stromness and the West Mainland, for Visitors"
+spine: "1912 · GUIDE TO STROMNESS"
+author: "Anonymous"
+date: { year: 1912, display: "Kirkwall, 1912" }
+
+stratum: 0
+class: 9
+division: 50
+mark: GUI
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [18, 12, 0.8]
+  mass_kg: 0.14
+  binding: "a house fair copy: plain sea-grey cloth over boards, the open-hand watermark in every leaf; set page for page as the original sixpenny guide was, with its folding street-plan copied in fine line on a leaf at the back"
+  cover: "A slim, plain board in sea-grey cloth, new, with square sharp corners. Stamped in small plain capitals: A GUIDE TO STROMNESS AND THE WEST MAINLAND. Beneath, smaller: FOR VISITORS. At the foot of the spine, larger than the rest, the year: 1912. The fore-edge shows a thicker leaf at the back, where the street-plan folds."
+  condition: pristine
+  colour: "sea grey"
+
+length: fragment
+yield: { read: 2, shelve: 1 }
+room: flett-shelves
+tells: [imprint-checks]
+
+text: |
+  *A Guide to Stromness and the West Mainland, for Visitors. Kirkwall, 1912. Sixpence.*
+
+  Stromness lies along the western shore of its harbour in a single street, paved with flagstones, upward of half a mile long and nowhere wide enough for two carts to pass, though they do. Closes run from it on either hand, down to the private piers and up the brae. No town of its size in the North has a better harbour, and few as good.
+
+  The visitor should not miss Login’s Well, where the Hudson’s Bay ships took water for the Nor’-West; the Museum; and the walk out to the Point of Ness, with Hoy across the Sound.
+
+  From the high road west of the town, at dusk, the Brough of Selvar light may be seen coming on across its own sound: a white flash every half-minute. It is worth the walk.

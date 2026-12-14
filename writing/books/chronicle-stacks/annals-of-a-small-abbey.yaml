@@ -1,0 +1,68 @@
+schema: 2
+id: annals-of-a-small-abbey
+kind: book
+status: draft
+title: "Annals of St Ninian’s Priory"
+title_original: "Annales Prioratus Sancti Niniani"
+spine: "ANNALES S. NINIANI"
+author: "The brothers of St Ninian’s Priory"
+date: { year: 1320, display: "a priory on the Tweed, 1100–1320" }
+
+stratum: 0
+class: 9
+division: 10
+mark: ANN
+form: ""
+
+language: latin
+physical:
+  dimensions_cm: [21, 14, 3]
+  mass_kg: 0.6
+  binding: "limp vellum over sewn parchment gatherings, the vellum wrapper stained and cockled, with a fore-edge flap and a leather tie; the leaves ruled in drypoint, one line to a year, written by many brothers’ hands over two centuries"
+  cover: "A small, thick book in a soft vellum wrapper gone the colour of weak tea, cockled from damp, with a flap that folds over the fore-edge and a thin leather thong wound round twice. The edges of the leaves are browned and smoke-darkened along the top, as if the book was carried out of a burning building. Faint brown ink on the wrapper: Annales S. Niniani."
+  condition: worn
+  colour: "weak-tea vellum"
+
+length: excerpt
+yield: { read: 1, shelve: 1 }
+room: chronicle-stacks
+tells: [imprint-checks]
+
+text: |
+  1100. The priory of St Ninian founded on the north bank of the Tweed, by gift of a knight of the March, with four brothers brought from the mother house. 1101. The first church raised in timber and thatched with reed from the river. 1105. Nothing. 1109. A hard frost from Martinmas to Candlemas, so that the river bore laden carts.
+
+  1124. The king confirmed to the brothers the fishing at the ford, with its nets and the house for drying them. 1138. The English army passed north by Norham, and a great battle was fought at Northallerton in August. The brothers sang the offices through with the shutters closed. 1139. Nothing. 1141. Prior Aldwin died, and was buried in the chapter house.
+
+  1174. William, king of the Scots, taken at Alnwick in July, and carried over sea to Falaise. 1175. The priory gave a silver chalice to his ransom, and was thanked by letter. 1189. The stone church finished and hallowed, and the old timber one pulled down for the brewhouse. 1214. The king dead, and his son made king in his place.
+
+  1230. A mill built on the burn below the priory, to the profit of the house and the dismay of the miller at the ford. 1240. Nothing. 1263. The Norse ships beaten at Largs in October, and the brothers rang the bell for the coast, though the Tweed is far from it. 1275. A fire in the guest-house, put out with ale.
+
+  1286. King Alexander fell from his horse in the dark, over the cliff at Kinghorn, in March. 1287. Nothing. 1290. The Maid of Norway dead, in the autumn, on her way to her kingdom. 1291. The English king held his court at Norham, over the water, and the barons of Scotland swore him their oaths.
+
+  1292. John Balliol made king at Scone, on the feast of St Andrew. 1296. Berwick stormed by the English in Lent, and the town given to the sword for some days. The brothers took in forty of the townsfolk and fed them on the barley kept for seed. 1297. The English host broken at Stirling bridge in September.
+
+  1298. The Scots beaten at Falkirk, on the feast of St Mary Magdalene. 1305. William Wallace put to death at London in August. 1306. Robert Bruce crowned at Scone in March. 1307. The English king died at Burgh by Sands in July, on his way north, and his host went home. 1308. Nothing. 1309. Prior Hugh died at Candlemas, in the fortieth year of his priorship, and was buried before the altar.
+
+  1310. A wet harvest. The king of the English lay at Berwick all winter.
+
+  1311. Brother Gilbert made prior.
+
+  1312. Nothing.
+
+  1314. The English king’s host broken at the Bannock burn, on the feast of St John.
+
+  1315. Rain from Pentecost to Martinmas. No harvest.
+
+  1316. Hunger. Three brothers died. The small bell recast.
+
+  1317. Nothing.
+
+  1318. Berwick taken by the Scots.
+
+  1319. The English at Berwick again, and went away.
+
+  1320. Letters sent to the Pope by the barons, from Arbroath.
+marginalia:
+  - hand: owner
+    after_paragraph: 14
+    text: "In this year, on the night of St Andrew, every book in the press fell to the floor together, and none was torn, and no one in the dorter heard it. We set them back at Prime. It was not thought fit for the annal. — Walter, sacrist"

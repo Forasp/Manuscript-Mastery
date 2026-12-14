@@ -1,0 +1,45 @@
+schema: 2
+id: the-study-chart
+kind: document
+status: draft
+review: [orcadian-reader]
+title: "Where You Are: a Plan of the House"
+spine: ""
+author: "Morgan Flett, the Eleventh Keeper"
+date: { year: null, display: "the Margin, begun house-year 51, pins to house-year 57 of the Eleventh Keeping" }
+home_slot: keepers-quarters.study-wall
+carryable_in_pocket: false
+
+language: english
+physical:
+  dimensions_cm: [90, 120, 0.3]
+  mass_kg: 0.4
+  binding: "none: four sheets of the Bindery’s lining paper pasted edge to edge and tacked to the study wall at the corners; drawn and lettered in soft pencil; stuck with a great many pins, brass dressmaker’s pins at first, then short lengths of cut wire bent over at the head"
+  cover: "A big hand-drawn plan of the house on joined sheets of pale paper, pinned flat to the study wall. The rooms are not drawn as stairs and corridors would put them but grouped by subject, in loose pencilled outlines, each with its name and a number. Pins stand in clusters inside the outlines, thickest in a few rooms, and in one outline there are none at all. A key is boxed in the lower corner. Out past the last wall, across the blank paper, a few lines of smaller pencil."
+  condition: sound
+  colour: "pale buff with grey pencil"
+
+length: fragment
+drop_cap: false
+yield: { read: 2, shelve: 0 }
+clues: [C-13]
+room: keepers-quarters
+
+text: |
+  # Where you are
+
+  *The house drawn by subject, as Theodosia drew it, not by stairs and doors. One pin for each book with a note of yours in it. Pins from Wen’s tin; when that ran out, cut wire.*
+
+  Vestibule 3 · Reading Room 5 · Bindery 5
+  Long Stair 4 · Map Gallery 3 · Chandlery 3 · Scriptorium 4, and a pin in the fourth seat.
+  Chronicle Stacks — none. My letters are there; they will have to do.
+  Orrery 3 · Still Room 5 · Cipher Cabinet 3 · Dream Gallery 3
+  Memory Theatre 4 · Counting House 4 · Hearth Hall 6
+  Lens Room 3 · Workshop 3 · Chapel 4 · Music Room 3 · Little Theatre 1
+  Catalogue Hall 2. And the drawers, past pinning.
+  These rooms 1: my own weather book. I don’t know when you got at it.
+  Undercroft and the iron doors: another sheet, another winter.
+
+  *Beyond the last wall, smaller:*
+
+  Looked at it tonight from the window seat, lamp low. It’s the coast seen from a long way out after dark: a light here and a light there, and every one of them kept.

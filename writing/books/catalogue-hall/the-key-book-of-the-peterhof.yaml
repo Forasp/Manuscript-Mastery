@@ -1,0 +1,78 @@
+schema: 2
+id: the-key-book-of-the-peterhof
+kind: book
+status: draft
+title: "The Key-Book of the Peterhof: Which Key Opens What, Who Carries It, and When the Gate Is Shut"
+title_original: "Dat Slotelbok des Hoves to Sunte Peter"
+spine: "KEY BOOK"
+author: "Hinrik Vöge, alderman of the Peterhof for the winter-farers"
+date: { year: 1597, display: "Novgorod, 1597" }
+
+stratum: 2
+divergence: { year: 1494, point: "The Hanseatic Kontor at Novgorod is never closed, and German merchants still winter at the Peterhof." }
+class: 0
+division: 70
+mark: VOG
+form: ""
+
+language: low-german
+physical:
+  dimensions_cm: [19, 13, 4]
+  mass_kg: 0.7
+  binding: "a small thick octavo in boards of oak covered in brown sealskin leather, with an iron clasp and hasp, the leaves of rag paper ruled in red, a drawing of each key at its true size in brown ink beside its entry; KEY BOOK in brown ink on a vellum label on the spine, and the part number in arabic on a small plate at the head of the spine"
+  cover: "A squat, heavy little book in brown sealskin over oak boards, the short hair of the skin worn flat and glossy at the corners and still bristly in the middle. A black iron clasp crosses the fore-edge to a hasp on the front board, and the hasp has a slot for a peg but no lock. No title on the front. On the spine, a pale vellum label lettered KEY BOOK in brown ink, and a plate at the head for the part number."
+  condition: worn
+  colour: "brown"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: catalogue-hall
+tells: [imprint-wrong]
+
+text: |
+  *The key-book of the court of St Peter at Novgorod, as the Schra requires: which key opens what, who carries it, and when the gate is shut. Written by Hinrik Vöge, alderman for the winter-farers, in the year of the Lord 1597. Each key is drawn at its own size beside its entry, so that a man who finds one in the snow may know whose it is.*
+
+  The great gate has two keys, and they are carried by two men who do not lodge in the same room, so that one may not open it in his sleep, nor two in their cups together. At the ringing of the evening bell it is shut, and after it nobody goes out but the dogs.
+
+  The two keys of the gate are plain iron, each as long as a hand from wrist to fingertip, with a bow wide enough for a mittened finger. The lock wants both. One is carried by the alderman of the winter-farers, and one by a merchant chosen at Martinmas, never of the alderman’s own town.
+
+  ---
+
+  St Peter’s, which is our storehouse, has one key: the great key, a forearm long, which has been in the Volkhov once and is the worse for it. It is never in the same hand as a key of the gate, so that no one man may let a thief into the yard and then into the wax. The elder of the church carries it.
+
+  It is said in the Fishmongers’ Street that the court’s key is not the court’s key, and that there are two of it in Novgorod. The court has a key, and it opens St Peter’s, and the court asks nothing more of a key than that.
+
+  A key found in the snow, in the yard or on the Torg, is carried to the elder of the church and not to the alderman, who writes down the day, the place and the finder, and gives the finder a candle. In 1596 the key of the wood-store was found at the foot of the Great Bridge by a Russian child, who brought it up the hill to the gate, where the dogs received him less well than the candle did. The cook said he had thought it was in his coat all winter.
+
+  The lesser keys. The brewhouse: one key, carried by the brewer of the winter, who has the court’s thirst in his hands and knows it. The wood-store: one key, carried by the cook, who is asked for wood at midnight and has learned to sleep through it. The kennel: one key, which the dog-man carries and the dogs know by its sound on the hasp.
+
+  The wicket in the great gate has one key, a short plain iron, no longer than a finger, with a round bow. It is carried by the gate-boy of the winter, who is the youngest of the court, and sleeps nearest the gate. In the wicket is a shutter the width of a face, through which the boy speaks to whoever knocks, and which he opens on his own judgment and shuts on it too. By day the wicket is for those he knows. By night it is for nobody.
+
+  The Schra and the court’s seal lie in the chest in the alderman’s room, an oak chest bound in iron, which this book gives no key, the court never having given it one. It is shut with a bar and with three seals of wax, the alderman’s, the elder’s and a merchant’s of some other town than the alderman’s, and the bar does not come off until all three are broken before witnesses. So the Schra is not read to the court except before three.
+
+  ---
+
+  Keys lost. In 1591 the brewhouse key went into a barrel and was found when the barrel was empty, which took the court three days; the lock was not changed, the key having been in good company. In 1594 the kennel key was lost on the Torg and never found, and the lock was changed. The dogs do not care for the Schra, and were not consulted.
+
+  The rules. No key leaves the yard but on its carrier. No key is lent, even for an hour, even to an alderman, even in a frost. No key is copied: a locksmith of the town asked to copy a key of the court is to be told whose it is, and the court has found that the locksmiths of Novgorod would sooner have its custom than one German’s coin.
+
+  The keys are iron, because iron does not forget. The court has had keys of brass for the outer doors, and they bent in the locks in the first frost and had to be thrown in the Volkhov. In the cold months a key held bare in the hand takes the skin from it, so the carriers wear a glove of sheepskin for the purpose, which the Schra does not mention, and a boy from the cold lands taught us.
+
+  No key is worn where it can be seen from the street. The carriers hang theirs under the shirt, on a thong of hide, and no man in the court has ever been seen to put his hand to his chest twice. A key hung on a cord will be cut off by a boy at a fair, and has been.
+
+  The dogs are five, and are loosed at the evening bell and called in at first light by the dog-man, whose key it is. No one else may feed them, for a dog that is fed by many is a dog that is bribed. They are brown and grey and large, and they know the court by smell and the strangers by the colour of their coats, and have bitten the Novgorodians more than the Germans, which the Novgorodians take to be a compliment.
+
+  In the great frost of 1595 the whole court went down to the Volkhov to watch the Trade Side and the Sophia Side fight with their fists on the ice, which the Schra does not forbid us to watch, only to wager on. Both carriers of the gate’s keys went with the rest, being men. One boy of Lübeck stayed behind, with a cold he had not got.
+
+  ---
+
+  When we came back up the bank the gate was shut and barred from within, and the boy at the wicket said: Alderman, both keys are out there with you, and the Schra says the gate opens only with both, and here it is shut against both. Where in the Schra does it say the two may not go out together? We stood an hour in the snow while the alderman looked.
+
+  It says it nowhere. The alderman agreed the point through the wicket, and the boy unbarred the gate, and the dogs came out to see who we were. He was fined a candle for every man left outside, and that night the court wrote into the Schra that the two who carry the gate’s keys shall never both be outside it at once. It is called the rule of the frost.
+
+  Since the rule of the frost the court has gone down to the Volkhov in two parties, and the carriers of the gate’s keys have gone in different ones, one with the alderman’s company and one with the merchants’. Neither has been seen to enjoy it. The fights on the ice were not so well watched the next winter, which the Trade Side took as a compliment, and the Sophia Side as a complaint.
+
+  The boy of Lübeck who stayed behind in the frost was made gate-boy the following winter, the other having gone home with a fever. He keeps the wicket’s key as he kept the gate that night, which is to say shut. Whether his cold was a cold the court has never asked, and the Schra has no rule on it.
+
+  When the gate is shut, it is not opened between the bells for a voice, however well known, but only to the night’s word and both keys, and it is written here, with the hour. In the year of this book it was opened twice: once for a fire on the Torg, and once for a dog that had got out and wanted in, and was let in, being of the court.

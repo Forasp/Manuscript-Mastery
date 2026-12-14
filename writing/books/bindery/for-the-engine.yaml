@@ -1,0 +1,59 @@
+schema: 2
+id: for-the-engine
+kind: book
+status: draft
+title: "For the Engine: A Reply to the Scriveners of Mainz"
+title_original: "Pro machina: responsio impressorum Argentinensium ad scriptores Moguntinos"
+spine: "CONTRA MACHINAM"
+author: "the Printers of Strasbourg"
+date: { year: 1503, display: "Strasbourg, 1503" }
+
+stratum: 2
+divergence: { year: 1455, point: "The printing press is outlawed in Mainz, its presses broken, and the scribes’ guilds keep the book." }
+class: 6
+division: 73
+mark: ENG
+form: ""
+
+language: latin
+physical:
+  dimensions_cm: [16, 11, 0.6]
+  mass_kg: 0.07
+  binding: "each volume a printed octavo, stitched into wrappers of red-and-white combed paste-paper, the type crisp and black with red printed initials; the volume number in arabic on a small paper plate at the head of the spine, and a printed star beside it"
+  cover: "A bright wrapper of paste-paper combed in tight red and white waves, like a shallow river. A printed white label in a border of little type ornaments: CONTRA MACHINAM in heavy black letter, the word CONTRA crossed out with a printed red rule, and PRO MACHINA set above it in red. Below, a small printed star. The corners are crisp; this pamphlet has not been much handled."
+  condition: sound
+  colour: "red and white"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: bindery
+tells: [imprint-wrong]
+rewrite_of: against-the-engine
+
+text: |
+  *To the sworn scriveners of Mainz, who last year petitioned their Archbishop against an engine they have not seen these forty-eight years, the printers of Strasbourg send greeting; and this reply, which was set in a morning and printed by evening, and is coming down the river to you in four hundred copies.*
+
+  You write that the engine of a certain goldsmith was broken in your city in the November of 1455, its screw sawn through and its letters melted for a bell. We do not dispute it; we were not there. But a journeyman was, who had fed that engine three years, and he walked out of the Mainz gate that same week with nothing the watch could take, because he carried it in his hands.
+
+  He came up the Rhine to us, and cut his punches again from memory in a cellar by the Ill, and the first sheet he pulled was a Donatus for the schoolboys, because it would sell. It sold. We have not stopped since. Your fathers broke a press. They could not break the trade it taught, and they were good enough to tell all Christendom which week to date it from.
+
+  You confess there are fewer books than in your fathers’ time, and cannot say where they have gone. We can. They have gone to Strasbourg, where the engine has printed eleven hundred editions since the year of the breaking, and Mainz may buy them from us at a fair price. Your own canons buy them already. We keep the receipts.
+
+  A short list, for the Elector’s instruction, of what was made upriver while Mainz made psalters: grammars for every school from Basel to Cologne; the Bible entire, in Latin and in German, in four sizes; Pliny; the laws of the Empire; an herbal with the plants cut in wood; and ten thousand almanacs, which are wrong about the weather exactly as the written ones were, but cheaper.
+
+  You warn the Archbishop of a flood of error. We have read your own books, brothers, and we find the flood already in them: a scrivener who copies nine hours makes his slips as the tired do, and the next scrivener copies the slip. Our error is set once, caught on the proof by a corrector who is paid by the line, and the whole edition is mended in the forme before it is pulled. Yours is mended copy by copy, if it is ever mended.
+
+  The correctors of Strasbourg sit at a long table by the window, six of them, while a boy reads the manuscript aloud and the rest follow the proof with a pin. Each marks the sheet in the margin, and the compositor mends the line, and the sheet is pulled again. A sheet is read six times before the press runs for the edition, and the last reader is the printer’s wife, who has never let a comma by.
+
+  Paper comes to us down the river in bales from the mills of the Vosges and of Basel, and its price has fallen, since the mills have heard how much we use. A ream that cost a scrivener a week’s wage in your fathers’ time costs a printer a day’s, and the mill-masters, who were three, are nine. If Mainz cares to buy rags, the rag-pickers of Strasbourg will see to it.
+
+  In the matter of the hand, we honour the scrivener’s hand. We keep the best of it in our hall, and we cut our types after the fairest of it, so that a page from our press reads as the good scribes wrote, and not as the engine thinks. You should be flattered, brothers. The engine is a very exact pupil, and has not once been told it is learning.
+
+  A true account of one week’s work in our house, which the Elector’s clerk may check by sending a boy. Monday, a Donatus, two hundred and fifty copies. Tuesday and Wednesday, the statutes of the city, four hundred. Thursday, a primer with a woodcut of a sheep, which the schoolmasters ordered and the sheep has been much praised. Friday, the correctors’ bills. Saturday, the press washed, and the printers to church.
+
+  You say that an engine makes books cheap, and that what is cheap is not honoured. Look to your market. A cheap book is carried into a kitchen and read at a table, and honoured as a table honours anything it uses daily, which is by spilling soup on it. We count the soup as a sign of success. Your psalters, brothers, are honoured by never being touched.
+
+  We say a word of the bell, since you do. We are glad the letters were put to a use, for lead and tin are dear, and a bell is a fine thing to have made of them. We ask only that it be rung on the day the Elector’s council reads this reply, so that the whole city may know the engine is being answered. And that the ringer be told what he is ringing.
+
+  You ask that the fees for a psalter be confirmed. Confirm them. A psalter written fair in Mainz costs what a house costs, and is beautiful, and we keep one in our hall for the apprentices to admire. Ours costs what a coat costs, and goes into every parish from here to the sea. We would not see your hands idle, brothers. Come up the river. We need correctors.

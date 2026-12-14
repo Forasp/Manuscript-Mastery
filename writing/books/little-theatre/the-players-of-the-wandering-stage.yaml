@@ -1,0 +1,57 @@
+schema: 2
+id: the-players-of-the-wandering-stage
+kind: book
+status: draft
+title: "The Players of the Wandering Stage"
+spine: "THE WANDERING STAGE"
+author: "the Wandering Players"
+date: { year: null, display: "behind the stage door, in no town in particular" }
+
+stratum: 1
+class: 7
+division: 70
+mark: WAN
+form: ""
+
+language: wanderers-cant
+physical:
+  dimensions_cm: [19, 12, 1.8]
+  mass_kg: 0.3
+  binding: "limp boards of painted scenery canvas, cut from an old flat, sewn with red thread; leaves of rough paper, each a different colour and size, as if collected one town at a time; the script painted in a gilt that drifts in candlelight"
+  cover: "Soft boards of scenery canvas, a corner of a painted sky still showing on the front, cracked into fine crazing. Over it, in gilt that seems to shift as the book moves, a small arched stage door standing ajar, with a bar of light along its edge and nothing to be seen beyond. Along the foot, a row of tiny painted lamps. Fixed to the back with a stitch, a brass luggage label with a dozen town names scratched into it in a script that never existed, all but the last struck through."
+  condition: worn
+  colour: "faded sky-blue"
+
+length: excerpt
+yield: { read: 1, shelve: 1 }
+room: little-theatre
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  *Standing orders of the Wandering Players, to be read by every new player before the first night.*
+
+  **1.** The stage door opens at the half-hour, not before. Whatever is on the other side is where we are playing. Last night it was a salt town under a cliff. Tonight, by the cold under the sill, it is somewhere with snow.
+
+  **2.** We do not choose the town. The door chooses, and it has never yet opened where a play was not wanted. Some nights it is wanted badly.
+
+  **3.** Play to the back of the house. Every house is a different size, and the back is always further than it looks.
+
+  **4.** Bring everything in before the door shuts. A spear left behind in a fishing town one spring hangs over their harbour-master’s door still, and they tell their children we will come back for it.
+
+  **5.** We might.
+
+  **6.** Learn the name of the town before the first interval, and say it in the epilogue as if you had always known it. A town that hears its own name from the stage forgives a great deal. Spell it wrong, and you will hear about it for a week.
+
+  **7.** Carry two cloaks, one for the king and one for the beggar, and keep the king’s the cleaner. The beggar’s is the one the children touch. Mend it where they have touched it, and be glad that it needed mending.
+
+  **8.** Never take the town’s money on the first night. Play for nothing, and let them wonder what it might have cost. On the second night they will bring more than we would have asked, and we may take it with a clear face.
+
+  **9.** Every player knows every part. We carry nine plays and nine casts, and a fever in the third act has made a Queen of the carpenter before now, and she was very well received. Learn the lines you hope you will never need.
+
+  **10.** When a child in the front row speaks to a player in the middle of a scene, answer in the voice of the part. It is the child’s house as much as anybody’s, and the play is not spoiled by it. Take up the line again at the place where the child stopped.
+
+  **11.** If a player is ill, the town will lend one. The best Second Soldier we ever had was a ferryman, who held his spear like an oar and was never once told otherwise. Give the loan a good line and a cloak, and the town will talk of it for years.
+
+  **12.** Leave the boards swept and the benches where you found them. A town remembers a company that left a clean floor longer than it remembers the play. Take your own sweepings with you, and leave nothing behind but the hush.
+
+  **13.** If it rains, we play. If it snows, we play and the audience stays. If there is nothing at all but a lantern and a plank and one hungry face, we play to the face, and call it the finest house of the year.

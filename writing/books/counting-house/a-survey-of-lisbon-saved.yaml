@@ -1,0 +1,42 @@
+schema: 2
+id: a-survey-of-lisbon-saved
+kind: book
+status: draft
+title: "A Survey of Lisbon, the City Preserved"
+title_original: "Relação da Cidade de Lisboa Preservada"
+spine: "LISBOA PRESERVADA · 1760"
+author: "The Senate of the Chamber of Lisbon"
+date: { year: 1760, display: "Lisbon, 1760" }
+
+stratum: 2
+divergence: { year: 1755, point: "The Lisbon earthquake is predicted and the city emptied before it falls, and optimism wins the century’s argument." }
+class: 3
+division: 40
+mark: LIS
+form: ""
+
+language: portuguese
+physical:
+  dimensions_cm: [21, 15, 1.5]
+  mass_kg: 0.25
+  binding: "stitched in plain marbled paper wrappers, uncut, with a folding plate of the city at the front"
+  cover: "Soft wrappers of marbled paper in blue and cream, with a small printed label: LISBOA PRESERVADA · 1760. Folded inside the front wrapper, and showing at the edge, a long engraved view of the city from the river: hills of houses, some of them roofless, a great many ships at anchor, and in the foreground an empty stretch of water where a quay ought to be."
+  condition: sound
+  colour: "marbled blue and cream"
+
+length: fragment
+yield: { read: 2, shelve: 1 }
+puzzles: [counting-house.earliest-survey]
+room: counting-house
+tells: [imprint-wrong]
+
+text: |
+  *The answers of the parishes to the questions sent out by the Secretary of State on the earthquake of All Saints, 1755. Set in order by the Senate of the Chamber, 1760.*
+
+  **To the first question, at what hour the earth began to move:** all the parishes answer, a little before ten in the morning.
+
+  **To the second, how many houses fell:** São Nicolau, a third of its houses; the Mártires, half; Santa Justa, nearly all.
+
+  **To the third, how many persons perished:** São Nicolau, none. The Mártires, none. São Julião, none. Santa Justa, none. One dog would not go on the ships, and has since been seen in the Rossio, looking pleased with itself.
+
+  **To the fourth, how many have come home:** all of them, and more besides, since a city proved right draws visitors. The Senate asks the parishes to count only those who sleep there.

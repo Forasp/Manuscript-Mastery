@@ -1,0 +1,75 @@
+schema: 2
+id: etiquette-for-the-hive-gallery
+kind: book
+status: draft
+review: [welsh-reader]
+title: "Etiquette for Visitors to the Hive Gallery of the Senedd"
+title_original: "Moesau i Ymwelwyr ag Oriel y Cychod Gwenyn"
+spine: "HIVE GALLERY"
+author: "the Visitor Office of the Senedd, Cardiff Bay"
+date: { year: 2091, display: "Cardiff, 2091" }
+
+stratum: 3
+divergence: { year: 2056, point: "The bees are given a vote, and the hives sit in the Senedd." }
+class: 3
+division: 90
+mark: ETI
+form: ""
+
+language: welsh
+physical:
+  dimensions_cm: [21, 10, 0.4]
+  mass_kg: 0.06
+  binding: "a slim pamphlet in covers of grown card the brown of old comb, folded and stitched with a single loop of brown thread; printed in black and a gold that warms faintly under the hand; HIVE GALLERY in gold on the spine, and the part number in arabic on a small plate at the head of the spine"
+  cover: "A narrow pamphlet of the kind handed out at a door, in covers of grown card the dark brown of comb that has held brood for many summers, faintly waxy and pitted with a pattern of tiny six-sided cells. The title in black, in Welsh above and English below, and the Senedd’s mark small in gold, which grows a little warm and bright where a thumb rests on it. A folded corner, and a faint smell of propolis."
+  condition: sound
+  colour: "umber"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: hearth-hall
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  *Croeso. Welcome to the public gallery of the Siambr.* Below you sit the ninety-six human Members in their horseshoe, and behind them, on three tiers of warmed oak, the forty hives in their glass houses, each with its brass grille. The gallery is the public’s. The Siambr is the Members’, all of them. Please read this before you take your seat.
+
+  Visitors are asked not to wear scent in the gallery, nor carry flowers, nor dress in strong yellow, which several Members find persuasive. If a Member of the third tier settles on your sleeve, remain still and do not brush it off. It is not an attack. It is very probably a point of order.
+
+  Pale clothes are preferred. Some Members take a dark coat for something it is not. Do not eat in the gallery, especially fruit, and do not open a jar of anything. Photography is permitted without flash. The gallery glass is not soundproof, and was never meant to be: the Members are entitled to hear the public, as the public are to hear them.
+
+  ---
+
+  There is no applause in the gallery. A sudden noise carries down through the oak, and a sitting has more than once been adjourned for one enthusiastic visitor. To show approval, raise both hands and wave them, as is done for the deaf. Several Members have been seen to approve of this, and the human Members have taken it up.
+
+  To put a question to a hive Member, write it on the gallery card, in Welsh or English, and give it to an usher. Cards go to the Interpreters’ desk at the end of the sitting, and a question is put if the Member’s Interpreter judges the Member will take it. Do not expect an answer you recognise. A report of clover two miles off is an answer.
+
+  Visitors may not bring their own bees: not in a jar, not in a pocket, not as a gift, and not to show them the Senedd. A visitor from Powys once brought a queen in a matchbox to petition for her colony’s enfranchisement. The petition was received. The queen was escorted out by the Chief Usher, in the matchbox, with honour.
+
+  ---
+
+  If a Member settles on you, the ushers will come. Keep still, keep talking quietly if you are talking, and let the usher coax the Member onto a card. It may take some minutes. A Member who settles on a visitor is usually lost, or interested. Either way the Member will be returned to the tiers, and you will be thanked.
+
+  At the end of the summer session the Clerks set a shallow dish of the Senedd’s own honey on the gallery rail for the Members, taken from their supers in July, to see them into the recess. It is the Members’. It is not the public’s, however long the debate has been. Visitors who taste it will be asked to leave.
+
+  *Oriel y Cyhoedd.* The gallery opens an hour before each sitting, by the stair on the water side of the Siambr, and closes when the Members rise. A lift behind the ushers’ desk serves visitors who cannot manage the stair, and there is a place for them at the front rail, where the glass is clearest. Please do not lean on the glass. The Members can feel it, and take it for weather.
+
+  School parties are admitted in the mornings, in groups of thirty, with their teachers. Children are asked to remember that a hive is not a goldfish, and that nobody in the Siambr is on show. The usher will answer questions. A child who asks how many Members are in a hive will be told: a great many, and all of them present.
+
+  The Interpreters sit at their own desk below the third tier, in pale smocks, with their slates and their hand-lenses. They are addressed as Interpreter, and only when the sitting has risen. A visitor who wishes to thank one may do so on a gallery card, and a short card is preferred. A long one is taken to the Members, who think it a long sitting.
+
+  In winter the Members draw together in their houses and the tiers are quiet. The gallery stays open, but the glass is curtained against the cold, and the oak is warmed for them and not for you. Visitors who come in January to see the Members will see drawn curtains and a very handsome ceiling. They will be given a leaflet about the weather, and asked to come again in May.
+
+  Mobile telephones are to be set to silent. A telephone that rings in the gallery is regarded by the third tier as a very small and very rude rival, and the Clerks hold that one ring is worth ten minutes’ adjournment. Children’s toys that click, whistles and keys on long chains are treated alike. If in doubt, leave it in the cloakroom, where it can ring to itself.
+
+  Tea and cake are served in the café on the ground floor, and not in the gallery, and not in the lobby on sitting days. The café’s honey is bought from a beekeeper in the Vale, and is the café’s. It is not the Senedd’s own, which is the Members’, and no visitor should ask for it by name, or be offered it, or look hopeful.
+
+  A Member found off the tiers, on a window, on a coat, or on the carpet by the lift, is to be reported to an usher at once. Do not attempt to carry the Member yourself. Do not cover the Member with a glass or a hat. The ushers carry a card for the purpose, held level and still, and will gladly show you how it is done afterwards.
+
+  The gallery is conducted in both languages. The ushers will speak to you in whichever you prefer, and will not remark on your accent in either. The Members are not addressed in either: they are addressed through the Interpreters, and a visitor who calls to the grille in Welsh or in English will be thought to be calling to the wall.
+
+  Sit still, keep quiet, wear something pale, and you will see a democracy at work: a slower one than it looks from the street, and a busier one than it sounds from the gallery. The Visitor Office thanks you for your visit, and asks that you check your sleeves and your hair on the way out, for Members.
+variants:
+  - paragraph: 2
+    text: |
+      Visitors are asked not to wear scent in the gallery, nor carry flowers, nor dress in strong yellow, which several Members find persuasive. If a Member of the third tier settles on your sleeve, remain still and do not brush it off. It is not an attack. It is very probably a question to the Minister.

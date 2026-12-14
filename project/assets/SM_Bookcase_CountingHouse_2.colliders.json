@@ -1,0 +1,260 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_Bookcase_CountingHouse_2_Back",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.39934,
+        1.035,
+        0.016
+      ],
+      "pos": [
+        0.0,
+        1.205,
+        -0.016
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_CountingHouse_2_Plinth",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.39934,
+        0.085,
+        0.331673
+      ],
+      "pos": [
+        0.0,
+        0.085,
+        -0.331673
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_CountingHouse_2_Shelf0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.39934,
+        0.0125,
+        0.257086
+      ],
+      "pos": [
+        0.0,
+        0.1825,
+        -0.277086
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_CountingHouse_2_Shelf1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.39934,
+        0.0125,
+        0.257086
+      ],
+      "pos": [
+        0.0,
+        0.5275,
+        -0.277086
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_CountingHouse_2_Shelf2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.39934,
+        0.0125,
+        0.257086
+      ],
+      "pos": [
+        0.0,
+        0.8725,
+        -0.277086
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_CountingHouse_2_Shelf3",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.39934,
+        0.0125,
+        0.257086
+      ],
+      "pos": [
+        0.0,
+        1.1485,
+        -0.277086
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_CountingHouse_2_Shelf4",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.39934,
+        0.0125,
+        0.257086
+      ],
+      "pos": [
+        0.0,
+        1.4245,
+        -0.277086
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_CountingHouse_2_Shelf5",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.39934,
+        0.0125,
+        0.257086
+      ],
+      "pos": [
+        0.0,
+        1.7005,
+        -0.277086
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_CountingHouse_2_Shelf6",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.39934,
+        0.0125,
+        0.257086
+      ],
+      "pos": [
+        0.0,
+        1.9765,
+        -0.277086
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_CountingHouse_2_SideL",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.160096,
+        1.2,
+        0.353247
+      ],
+      "pos": [
+        0.559436,
+        1.2,
+        -0.353247
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_CountingHouse_2_SideR",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.160096,
+        1.2,
+        0.353229
+      ],
+      "pos": [
+        -0.559436,
+        1.2,
+        -0.353229
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_CountingHouse_2_Top",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.39934,
+        0.08,
+        0.324218
+      ],
+      "pos": [
+        0.0,
+        2.32,
+        -0.324218
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

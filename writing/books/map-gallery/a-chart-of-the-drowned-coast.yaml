@@ -1,0 +1,44 @@
+schema: 2
+id: a-chart-of-the-drowned-coast
+kind: book
+status: draft
+title: "A Chart of the Drowned Coast"
+spine: "THE DROWNED COAST"
+author: "The Bell-Ringers’ Pilots"
+date: { year: null, display: "the drowned coast, in the years after the night of the forty steps" }
+
+stratum: 1
+class: 9
+division: 90
+mark: DRO
+form: f
+
+language: drowned-tongue
+physical:
+  dimensions_cm: [66, 48, 1.4]
+  mass_kg: 0.9
+  binding: "a single great sheet of pale fish-skin vellum, mounted on sailcloth and laid in a portfolio of sharkskin boards, tied with three tarred cords"
+  cover: "Grey-green sharkskin boards, rough as wet sand, tied shut along the fore-edge with three black tarred cords. On the front board, inlaid in tarnished silver, a large bell hanging above a line of waves, and beneath it four smaller bells in a row. Narrow gilt borders seem to ripple when a candle passes, like light seen through water. Pale salt tide-lines climb the lower edge, and one corner is swollen, as if it has been wet very recently."
+  condition: sound
+  colour: "sea green"
+
+length: fragment
+yield: { read: 2, shelve: 1 }
+teaches: [map-gallery:drawer-four]
+teaches_at: { "map-gallery:drawer-four": 6 }
+puzzles: [map-gallery.drawer-four]
+room: map-gallery
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  # The Drowned Coast, from the Grey Ness to the Hills of the Going-Up
+
+  *Drawn by the pilots, who sail it, for the ringers, who keep it.*
+
+  Soundings are in bell-strokes: the strokes between the peal heard at the surface and the peal felt in the keel.
+
+  Lirr lies drowned in the bay, her forty steps going down into it, her belfry a fathom under at slack water. Steer by the peal. Grandmother, Ebb, Morrow, Small, Grandmother: when you hear Small you are over the market square. When you hear nothing, put about.
+
+  Do not anchor in the bay. The ringers do not like the rattle.
+
+  Never fold this chart, nor roll it, nor shut it in a drawer. Drowned water shut up small takes water at the fold, and the sea in it rises. Lay it flat on the broad shelf with the great charts, and it lies still.

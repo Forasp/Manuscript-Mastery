@@ -1,0 +1,76 @@
+schema: 2
+id: a-dictionary-of-the-lingua-franca-1
+kind: book
+status: draft
+title: "A Dictionary of the Lingua Franca of the Ports, with Phrases for Captains and Merchants, Part I"
+title_original: "Dictionnaire de la langue franque des Échelles, avec des phrases pour les capitaines et les négociants"
+spine: "CASTAGNE · LINGUA FRANCA"
+author: "Honoré Castagne, dragoman to the consulate of France at Tunis"
+date: { year: 1788, display: "Marseille, 1788" }
+
+stratum: 0
+class: 4
+division: 20
+mark: CAS
+form: q
+
+language: french
+physical:
+  dimensions_cm: [25, 19, 1.6]
+  mass_kg: 0.45
+  binding: "a quarto, the first of four, in sea-stained blue paper boards with a back of rough undyed sheep, a small engraved anchor on the title-page; CASTAGNE · LINGUA FRANCA on a paper label, and the volume numeral (I.1 to I.19) in roman on a plate at the head of the spine"
+  cover: "Thin boards covered in blue paper the colour of a harbour at noon, faded paler along the top edge and tide-marked across the lower third with wavering white lines of dried salt, as if the book once stood in a locker that took a sea. The back is rough grey-white sheepskin, the grain raised and scuffed. A paper label on the spine, printed in black: CASTAGNE · LINGUA FRANCA. A plate at the head carries the volume numeral."
+  condition: worn
+  colour: "harbour blue"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: a-dictionary-of-the-lingua-franca, index: 1, of: 4 }
+room: scriptorium
+tells: [imprint-checks]
+
+text: |
+  *Avertissement.* To the captains, masters and merchants of Marseille who trade to the Échelles of Barbary and the Levant. I have been nineteen years dragoman to the consulate of France at Tunis, and in that time I have heard a great deal of business done in a tongue that belongs to nobody. This is a dictionary of it.
+
+  On the quay at the Goulette a captain of Marseille, a factor from Livorno, a Greek pilot and a Tunisian broker will settle the price of a cargo of oil in an hour, and not one of them will have spoken his own language. They speak the lingua franca: Italian in its bones, with Spanish, Provençal and Arabic hung upon it, as a ship hangs whatever canvas it has.
+
+  It has almost no grammar, and is the better for it. I am *mi*, you are *ti*, and the rest is pointing. **Mi andar**, *I go*, *I went*, *I shall go*: the lingua franca keeps one form of the verb and leaves the time to the listener, who usually knows. Where he does not, add **doppo**, *after*, or **ieri**, *yesterday*, and he will.
+
+  I have spelled every word as it is said on the quay at Tunis. At Smyrna it is said otherwise, and the Smyrniots will tell you so, in the lingua franca, at length. A captain who learns the hundred words in this book will not be cheated more than is usual. A captain who learns two hundred will begin to cheat in his turn, and I have nothing to say to him.
+
+  ---
+
+  **A.** **Andar**, *to go*. **Andar fora**, *go out*, *go away*: said to a boy on the deck, a dog in the warehouse, or a broker who has named his price twice. **Aspetar**, *to wait*. The word most used in every lazaretto of the Mediterranean, and the one least answered.
+
+  **Acqua**, *water*. A ship’s first business in any port, and the subject of more quarrels than freight. **Avania**, *an exaction*: a sum demanded by an officer of the port for a reason that cannot be written down. Pay it, enter it in the book as *port charges*, and do not use the word aloud on shore.
+
+  **Amico**, *a friend*: a man who has bought from you twice and not yet asked for credit. **Anchora**, *an anchor*. **Dar anchora** is to anchor, and also to stay in a port a week longer than the business needs, which the Intendants of Health will often arrange for you. **Acqua dolce**, *fresh water*, as against **acqua salata**: the only water worth a quarrel on the quay at the Goulette in August.
+
+  **Abbasso**, *below*, *down*: the hold, the cellar of a warehouse, or the price. A broker who says *abbasso* means to lower it; a captain who says it means to be heard saying so. **Alto**, *high*, *loud*, of a wind or of a voice. **Mucho alto** is a sea running over the mole, and the price of corn the week after.
+
+  **B.** **Bono**, *good*. **Mucho bono**, *very good*, which in the harbour means that a price is too high and the buyer means to pay it. **Basta**, *enough*: the last word of every bargain, said twice by the buyer and once by the seller, who has been waiting for it.
+
+  **Bastimento**, *a ship*: any vessel that carries cargo. One that carries none is a **barca**, however large, and its master will not thank you for saying so. **Bizef**, *much*, *a great deal*, from the Arabic. A broker who says *bizef* of his own goods means a hundredweight; of yours, a basketful.
+
+  **Barato**, *cheap*, from the Spanish of the Cartagena captains. It means to a broker of Tunis what it means at Cartagena, that somebody is about to be disappointed. **Bon giorno**, *good day*, said at every hour from first light until somebody says *bona sera*, which is a matter for the S’s, and not before. **Buttar**, *to throw*. **Buttar in mar** is to jettison, which a master does with a heavy heart and the underwriter hears of with a lighter.
+
+  **Bocca**, *a mouth*, and so the mouth of a river, a harbour or a bag. **Bocca di porto** is the entrance, and a vessel that waits outside it for the pilot is said to be *fora bocca*, which in the lazaretto is a joke and at sea is not. **Barcajolo**, *a boatman*, who carries you from ship to quay for a price he names when you are in the boat.
+
+  ---
+
+  **C.** **Capir**, *to understand*. **Ti capir?** **Mi capir.** The second is seldom true and always useful. **Carta**, *paper*: a letter, a bill of lading, a contract, a pass. The tongue does not tell them apart, since what matters is who holds it. **Cosa ti volir?** *What do you want?* At the counter it is a courtesy. At the door it is not.
+
+  **Caravana**, *a voyage of hire*: what our ships do in the Levant, going port to port for whoever pays, and home in two years if the winds allow. **Contumacia**, *quarantine*. **Far contumacia**, forty days in the lazaretto, or as many as the Intendants of Health think fit, which is never fewer. Be civil to the guard set aboard you; he has nothing else to do.
+
+  **Cambiar**, *to change*, to exchange: money, a berth, a cargo, an opinion. **Cambio**, *the rate*. Ask it before you leave the counter, for after you have left it the rate will have changed. **Cassa**, *a chest*, of goods or of coin. A *cassa* that goes ashore light comes back heavy only in the clerk’s arithmetic.
+
+  **Caffè**, *coffee*, and the hour in which the day’s bargain is made, since no price at Tunis is spoken before the second cup. **Caldo**, *hot*. **Mucho caldo** is August at the Goulette, when the guard set aboard you sleeps in the shade of the casks and the master may do much as he pleases, within reason. **Cavo**, *a rope*, *a cable*; **dar cavo** is to make fast, and ashore, to settle.
+
+  **D.** **Dar**, *to give*. **Domani**, *tomorrow*, which on every coast from Tangier to Smyrna means *not today*, and in no port I know means the day after this one. **Drogman**, *an interpreter*. *See* the author, who is one, and is paid rather less than the word suggests.
+
+  **Debito**, *a debt*. **Dar debito** is to give credit, which a broker of Tunis does in the first year to a stranger, in the second to a friend, and in the third to nobody. **Dinaro**, *money*, *coin*, said low; **bizef dinaro** is said lower still. **Dogana**, *the custom-house*, where every bale is weighed twice, once for the Bey and once for the clerk.
+
+  **Dritto**, *straight*, *right*. **Andar dritto** is the way to the quay and, in the mouth of a customs clerk, the only way to the warehouse. **Dormir**, *to sleep*. **Non dormir** is the order of the watch, and the complaint of a factor whose debtor has come into port. **Duro**, *hard*, *dear*: of a bargain, one that will not give; of a biscuit, the same. A captain should know both words, and carry the second.
+
+  **E.** The lingua franca has few words in E, and borrows those for the day. **Escrivan**, *the ship’s clerk*, who writes the bills of lading, keeps the book of port charges, and is the only man aboard whom the broker fears. Feed him well. Here ends the first part. The second begins with **Fantasia**, which is a long word for a proud man.

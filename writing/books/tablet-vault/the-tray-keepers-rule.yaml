@@ -1,0 +1,44 @@
+schema: 2
+id: the-tray-keepers-rule
+kind: document
+status: draft
+review: [egyptian-reader]
+title: "The Rule of the Trays"
+spine: ""
+author: "Iuty of Djedu, the Second Keeper"
+date: { year: null, display: "written in the Margin, in the Second Keeping" }
+
+home_slot: tablet-vault.arch-board
+
+language: egyptian
+physical:
+  dimensions_cm: [46, 30, 2]
+  mass_kg: 2.2
+  binding: "none: a scribe’s writing-board of sycamore wood, coated with a thin skin of white gesso and written in neat hieratic in black, the headings and the weights in red; a cord of twisted flax through a hole at the top, hung from a bronze peg inside the arch; the house’s open hand painted small in black in the lower corner"
+  cover: "A long, pale wooden board hanging by a flax cord from a peg just inside a stone arch. Its face is a smooth, chalky white, crazed with fine cracks at the edges where the gesso has dried and lifted. Nine short lines of black hieratic run across it, a red sign at the head of each line like a rubric. Near the foot, painted small, a tray on two trestles, drawn level with a ruler, and beside it a lamp with a single flame. A tiny black open hand in the lower corner. The cord is darkened where hands have straightened the board on its peg."
+  condition: worn
+  colour: "gesso white, black and red"
+
+length: fragment
+drop_cap: false
+yield: { read: 2, shelve: 0 }
+teaches: [tablet-vault:tray-weights, tablet-vault:lamp]
+teaches_at: { "tablet-vault:tray-weights": 3, "tablet-vault:lamp": 6 }
+puzzles: [tablet-vault.trays, tablet-vault.lamp]
+room: tablet-vault
+tells: [imprint-checks]
+
+text: |
+  The Rule of the Trays. Made by Iuty of Djedu, scribe, for the vault under this house, that it may be kept as a storehouse is kept.
+
+  The trays are for the heavy writing: clay, and rolls in their cases. The shelves above cannot bear it.
+
+  Each tray has its weight on its plate. Load it to that weight: no more, and no less.
+
+  A tray that is short hangs crooked on its trestle. A tray that is over hangs crooked the other way. A tray that is right hangs level. Do not prop a crooked tray. Weigh what is in it.
+
+  The end tray is not weighed. It holds the cords of the keeper who was before the counting of years. Leave it its own order.
+
+  When every tray is full and every trestle level, the lamp in the niche over the end tray is to be lit. Not before. A lamp over a storehouse half kept shows only what is not done.
+
+  I dedicated these trays in my ninth year. I said over them: *Bear it level.*

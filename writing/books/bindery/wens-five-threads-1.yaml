@@ -1,0 +1,58 @@
+schema: 2
+id: wens-five-threads-1
+kind: book
+status: checked
+review: [chinese-reader]
+title: "The Five Threads, I: On Thread"
+title_original: "五線 · 卷一 · 論線"
+spine: "五線 一 · WEN"
+author: "Wen Shuyi, the Fourth Keeper"
+date: { year: null, display: "the Margin, in the Fourth Keeping" }
+
+stratum: 0
+class: 6
+division: 70
+mark: WEN
+form: ""
+
+language: classical-chinese
+physical:
+  dimensions_cm: [26, 16, 0.7]
+  mass_kg: 0.11
+  binding: "Chinese thread binding, four holes, sewn with doubled undyed silk. Single leaves of pale mulberry paper folded at the fore-edge, each with the house’s open-hand watermark blind-stamped in the lower margin. Head and tail corners wrapped in indigo silk."
+  cover: "A soft, flat cover of deep indigo paper with a faint woven texture. Down the left side, a narrow cream title slip pasted on, brushed in small brisk black characters: 五線 一. Along the right edge, four neat stitches of white silk thread wrap the spine, their knot hidden. Corners wrapped in darker indigo silk. On the spine end, a tiny paper label in green ink: WEN · I."
+  condition: worn
+  colour: "indigo"
+
+length: fragment
+effects:
+  - kind: boon
+    id: grants
+    trigger: read_complete
+    params: { parts: [thread] }
+    note: "Thread: what holds a thing together."
+yield: { read: 1, shelve: 1 }
+teaches: [bindery:five-threads-run]
+puzzles: [bindery.five-threads]
+set: { id: five-threads, index: 1, of: 5 }
+room: bindery
+whole: true
+tells: [imprint-checks]
+
+text: |
+  Five threads hold a book together, and here is a volume for each. Keep the five on my shelf in their order, as a book keeps its leaves.
+
+  The first is the thread itself, a hair and a half thick. Nobody looks at it. It is a book’s spine as bones are a cat’s: unnoticed until broken, then nothing else is.
+
+  Silk is best: doubled, unwaxed, a shade darker than the paper. It gives a little, so leaves open without tearing at the holes.
+
+  The western binders use linen, waxed and thick as fishing line. Honest thread for heavy books, but on thin paper it cuts like a wire through bean curd.
+
+  Not cotton; it rots. Not hemp; it is for sacks. Not your own hair, however late the night. Not the gold thread of old tales. It unpicks itself in the dark and goes looking for home.
+marginalia:
+  - hand: green
+    after_paragraph: 1
+    text: "(On the flyleaf:) The best book in the house on its subject, and the only one. Read it before you touch a needle."
+  - hand: flett
+    after_paragraph: 1
+    text: "(Under it:) Agreed, on both counts. I read it through before I threaded one."

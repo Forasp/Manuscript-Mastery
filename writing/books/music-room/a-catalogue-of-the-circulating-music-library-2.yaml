@@ -1,0 +1,77 @@
+schema: 2
+id: a-catalogue-of-the-circulating-music-library-2
+kind: book
+status: draft
+title: "A Catalogue of the Circulating Music Library of Mr Josiah Clutterbuck, Music-Seller, of the High Street, Cheltenham, Part II: For the Harp and the Guitar"
+spine: "MUSIC LIBRARY"
+author: "Josiah Clutterbuck, music-seller"
+date: { year: 1835, display: "Cheltenham, 1835" }
+
+stratum: 0
+class: 7
+division: 20
+mark: CLU
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [20, 12.5, 0.5]
+  mass_kg: 0.09
+  binding: "the second of four slim octavos in printed paper wrappers of lilac, a supplement to the first, the terms of subscription printed again inside the front wrapper and the shop’s engraved trade card pasted on the title; MUSIC LIBRARY in black on the spine, and the volume numeral (II.1 to II.19) in roman on a small plate at the head of the spine"
+  cover: "A thin pamphlet in a lilac paper wrapper, a little fresher than its fellows, printed in black within a ruled border with the shop’s name and a small engraved lyre, and under it, in larger type, For the Harp and the Guitar. A flattened sweet-pea petal, gone brown, has left a faint pink stain near the foot of the front wrapper. MUSIC LIBRARY in black down the spine, and a small plate at its head."
+  condition: worn
+  colour: "lilac"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: a-catalogue-of-the-circulating-music-library, index: 2, of: 4 }
+room: music-room
+tells: [imprint-checks]
+
+text: |
+  *A Catalogue of the Circulating Music Library of Josiah Clutterbuck. Part the Second: for the Harp and the Guitar. 1835.* The terms are as in the first part and are printed again inside the wrapper, for subscribers who have lent the first part to a friend. The harp and the guitar have a part to themselves because their music is borrowed by a different sort of person: one with an instrument that takes up a corner.
+
+  Of the harp in general. The pedal harp is the instrument of the ladies’ schools, and of any young lady who wishes to be seen in profile. Its music is borrowed both by those who have harps and by those who mean to buy one. I can tell the second sort, because they bring the pieces back the next day, unplayed and greatly admired.
+
+  A set of airs for the harp, with an introduction longer than the airs. The introduction may be left out; the composer will not hear of it, being abroad. Recommended to pupils of one year who have cut their nails short, and to their mothers, who will know the airs by the second bar and be pleased with themselves.
+
+  ---
+
+  A fantasia for the harp on airs of several nations, of which the Scotch is the best and the Irish the most asked for. It gives a great deal of work to the feet, and every copy comes back a little softer at the corners of the pages where the pedals are busiest, those pages being got over in a hurry and by the wrong hand.
+
+  Duets for the harp and pianoforte, for two sisters who are speaking to each other. The harp has the tune, and the pianoforte the trouble. I recommend that the elder sister take the pianoforte, the harp being the more becoming instrument, and the younger sister being otherwise certain to mention it.
+
+  Preludes and little lessons for the young harpist, very short. They are for warming the hands in a cold room, which in Cheltenham in February is every room. They should not be played before company, being like a cook’s tasting-spoon: useful, necessary, and not brought to the table.
+
+  ---
+
+  Of harp strings. I keep them in a box under the counter, gut and covered, and sell them singly to subscribers whose harps have caught the damp off the Promenade. Every harp in this town loses a string in March. I have stopped remarking on it in the shop and remark on it here instead, once, so that the March subscribers may know they are not alone.
+
+  Of the guitar. The Spanish guitar came into fashion when the Spanish gentlemen were here for the waters, and the young ladies have followed them, at a distance. It is quieter than the harp, it travels in a carriage, and it can be played on a garden seat, which the harp cannot, though a young lady at Pittville has tried.
+
+  Pieces for the guitar in the Spanish style, with a great deal of strumming and a slow part in the middle in which the player looks at the floor. Not hard. Recommended for the summer, with the window open. One copy came back with sweet peas pressed between the leaves, and has smelt of them all winter, to nobody’s objection.
+
+  ---
+
+  Duets for two guitars, for two people who are not sisters. I lend them without remark. I have noticed only that they come back sooner than any other duets in the library, which I take to mean either that the duet was very easy or that the duet was not, after all, the point.
+
+  A piece for the harp descriptive of a storm at sea, with thunder in the lowest strings and the lightning a sweep of the hand across all of them. Very effective in a small room, and alarming to dogs. The last borrower’s spaniel hid under the sofa until the calm, which comes on the last page and is very short.
+
+  I am asked why the library holds nothing for the lyre, after the sign over my door. The answer is that nobody in Cheltenham plays the lyre, and that the sign was painted by a man who had never seen a harp and found the lyre easier. I have not changed it. Customers find the shop by it, and none has yet asked to borrow one.
+
+  Of harp and voice together. The ballads, which are to have a part of their own at the last, may be had with the accompaniment arranged for the harp, and I keep a dozen so arranged, since a young lady who sings and has a harp does not wish to be seen reaching for the pianoforte. The words are printed on the sheets and I do not read them across the counter. The harp part is easy, and sounds more difficult than it is, which is the best quality in a harp part.
+
+  Overtures to the French and Italian operas, arranged for the harp alone, in a case of six. They are for the subscriber who has heard the opera at Bath and means to have it at Cheltenham, with the orchestra left out. The harp does what it can with the drums. The pieces come back with the pedal marks pencilled over in three hands, and I do not rub them out, since the next borrower will want the advice.
+
+  A tutor for the harp, in the French manner, with plates of the hands. The first lesson is how to sit, the second how to rise from sitting, and the third, I am told by a subscriber who got so far, how to carry the instrument downstairs. It is a good tutor for a household with a patient man in it. Subscribers whose families have none should take the guitar.
+
+  Music for the harp and the flute, in duet, for a lady and the gentleman from the Assembly Rooms who plays the flute in the orchestra there. They borrow it together on Tuesdays, and she keeps it until Saturday, which is a thing I have noticed. The harp has the harder part, and the flute the louder. They have never once returned it with a mark on it, from which I conclude they play it perfectly or not at all.
+
+  Tutors for the guitar, three, of which the cheapest is the best, being the shortest. It shows the hand across the strings in nine plates and the wrong way to hold it in a tenth, which is the plate that is most used. Wear on the corner of that page is my chief evidence that the instrument is not so easy as the young ladies say.
+
+  Tunes for the guitar from songs of the Spanish and Italian sort, nearly all of them about the sea or a window; the singer’s part is kept for the last part of this catalogue. I do not give the words, which are in the sheets for any who can read them. The tunes are of a kind that stays in the head all week, and I have had three complaints from households, and eleven requests to renew.
+
+  Of the damage done to music in lending, which I mention again because the first part spoke only of jam. A harp piece comes back with candle-grease where it stood too near the sconce; a guitar piece with sea-salt, from a subscriber who took it down to Weston and played it on the sands. I charge nothing for grease. For salt I charge a penny, which I regard as the cost of the holiday.
+
+  I add, since I am asked, that the harp music in this part is for the single-action harp and the double alike. The library does not lend instruments, nor will it, the stairs of Cheltenham being what they are. Subscribers wishing for a harp should inquire of the carrier at the Plough, who knows of two, one of them very large and the other in better condition. The third part of this catalogue, for strings and winds, is in hand.

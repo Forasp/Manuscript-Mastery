@@ -1,0 +1,78 @@
+schema: 2
+id: the-weather-diary-of-eunice-hartshorn-2
+kind: book
+status: draft
+title: "The Weather Diary of Eunice Hartshorn, of Peacham, Vermont, 1816, Part II"
+spine: ""
+author: "Eunice Hartshorn"
+date: { year: 1816, display: "Peacham, Vermont, May to August 1816 (a later copy)" }
+
+stratum: 4
+class: 9
+division: 45
+mark: HAR
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [20, 16, 0.8]
+  mass_kg: 0.08
+  binding: "a homemade book of foolscap folded and sewn with linen thread into a cover of buff wrapping paper, the kind a store wraps sugar in; the second of three alike; each volume a gathering, numbered at its head (2.1 to 2.21)"
+  cover: "A soft cover of buff wrapping paper, the same as the first, with the months written across the front in the same firm country hand: May. June. July. August. A smear of barn dust across the lower corner and a brown ring where a cup was set on it. A rime of frost-white bloom along the edges that does not melt, thicker here than on the first book. The spine is blank."
+  condition: worn
+  colour: "buff"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: recursive
+    trigger: carry
+    ends: counter:fasten
+    note: "Put it down and it is back where you lifted it, like the June snow. Fasten it, and it stays put."
+yield: { read: 3, shelve: 1 }
+set: { id: the-weather-diary-of-eunice-hartshorn, index: 2, of: 3 }
+room: loop-stack
+tells: [recursive]
+
+text: |
+  May the 4th. Fair and cool. Planted the potatoes and put the wheat in early, and covered the rows with straw from the barn, as we have learned to do. Some of the neighbours still laugh at the straw. Some of them do it too, and say nothing, and look the other way when we pass.
+
+  May the 9th. Cool, with a little rain at evening. The last of the lambs came in the night, a ewe-lamb, and the ewe stood over it in the barn and would not be moved, and Mr. H. sat up with them till light. We have lost none this spring, and he says so every morning as if to hear it again. I hung the quilts out in the first sun and brought them in at four, for the wind went into the north.
+
+  May the 13th. Planted the widow’s corn alongside ours, Mr. H. with the oxen and the widow and I dropping the seed. She worked till dark and said her back would never forgive her. I told her backs are forgiving things in this house; we have had ours ache over this very field before.
+
+  May the 20th. The Cutlers went west this morning, the wagon loaded to the bows and the cow tied on behind. Mrs. Cutler waved her bonnet till they were past the meeting-house. There are wagons on every road out of Caledonia County, all of them bound for the Ohio country, and a good many of them have made the journey before.
+
+  May the 26th. Sabbath. The minister preached from the Book of Ruth, on the gleaners, and looked a long time at nobody in particular. Half the pews in the meeting-house are empty now, the families being gone or going west, and the rest of us sat closer and shared the foot-stoves. The widow sat with us. She says it is easier to be in a pew with friends in it, and that she has been glad of it a good many Sabbaths.
+
+  June the 3d. Hot as July, and everybody in town planting as if the summer had come to stay. Sheared the sheep. Mr. H. wanted to wait. I said shear them now and keep the barn doors shut, and he looked at me a long while and said, yes, the sixth.
+
+  June the 5th. Hot again. Carried every old blanket in the house out to the barn, and the horse-rug, and Mr. H. stacked straw by the garden. The widow came by and asked was I airing the bedding. I said in a manner of speaking. She laughed, and then she went home and got hers out too.
+
+  June the 6th. Cold rain at sunup and snow by noon, coming sideways. Brought the sheep into the kitchen ell, where they stood shivering and complaining, and put the blankets on them. None the worse. June the 8th. Snow on the hills and frost hard enough to bear a man in the furrows. The wheat is under its straw. The widow’s corn is not.
+
+  June the 10th. Uncovered the rows. The wheat lived. Most of the garden lived. The widow’s corn is black to the ground, and we planted it again, the three of us, with the snow still lying in the shade of the fences. She said she did not know what she would do without us. I said she would never have to find out.
+
+  June the 14th. Set the beans over again and sowed late turnips in the gaps. The cabbage plants stood under their straw and came through, small and blue. The ground is cold to the wrist when you put your hand in it. Mr. H. says we shall have the beans if the frost lets us, and we neither of us said any more.
+
+  June the 23d. Dry for ten days together and cold at night. Mr. H. mended the lower pasture fence, where the snow had lifted the posts, and the neighbour’s boy held the rails for him. I carried them cold tea at four. The widow’s cow has gone dry early for want of feed, and we are giving her the best of our hay for it, which is not a great deal, and will be less.
+
+  July the 4th. Cold and clear. The town gathered at the meeting-house for the Fourth, and read the Declaration, and fired the old gun twice, and went home early. Nobody had the heart for a dinner. The widow brought a loaf, and we ate it on the steps in our coats, and it was a very good dinner after all.
+
+  July the 9th. Frost again in the night, a white one. The beans cut down, and the cucumbers. No rain to speak of since the snow, and the hay coming on thin and short. Mr. H. says he never knew a summer so dry and so cold together, and then he laughs, because he has, and so have I.
+
+  July the 17th. Picked the first of the wild strawberries on the hill, small and few, and the raspberries behind them hardly coloured. We gave the widow half. She made a little pie of them for Mr. H., and he said it was the best pie he ever ate, which he says of every pie, and then he ate it all. There has been no frost in a week, and I am afraid to speak of it.
+
+  July the 26th. Began on the widow’s hay before our own. Mr. H. mowed and she and I raked and the oxen hauled. It is thin hay but it is good, and dry. She brought switchel out to the field at noon and we sat in the shade of the load and drank it. She said she had not sat down in a hayfield since her husband was taken.
+
+  August the 2d. Mr. H. mended the barn roof before the rain, shingle by shingle, with the neighbour’s boy handing up. There is room in the mow for all of ours and all of the widow’s, if we pack it close. I counted the rye: not much, but good heads, and the straw stands tall, which we shall want. The widow brought us eggs, and said it was not payment, only manners.
+
+  August the 10th. Got the widow’s hay in, all of it, under cover before the rain. She stood up in the mow and laughed out loud. She said she had known all summer it would come right, though she could not say how she knew. She says that every year. I am glad she does not know how.
+
+  August the 15th. Cut the oats and the rye, such as they are, and bound them, and stooked them in the field. Mr. H. looked at the rye and said there was not a bushel to the rod. I did not ask how he reckoned it. The neighbours came by and looked at ours and went away, and we looked at theirs, and said what one says.
+
+  August the 21st. Frost, hard. The corn is done for, ours and the widow’s and everybody’s. Mr. H. walked out between the rows after breakfast and stood a long time, and came back and said, well. That is all he says of it any year, and it is enough.
+
+  August the 26th. Brought up the salt pork and the barrels from the cellar and took stock of the winter: pork, potatoes, rye, a little corn meal, and the maple sugar yet in the crock. It will do, if the winter is as usual, and it will be usual, whatever else. We put it all back, and Mr. H. chalked the amounts on the cellar door, as he does.
+
+  August the 30th. Frost again. We sat by the stove after supper in our coats with the door shut, in August, which another year would be a thing to laugh at. Mr. H. said we had done a good summer’s work. I said we had. Every spring it has to be grown again, the widow’s hay, and every spring we will grow it.

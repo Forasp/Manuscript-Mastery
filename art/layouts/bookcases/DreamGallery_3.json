@@ -1,0 +1,98 @@
+{
+ "name": "SM_Bookcase_DreamGallery_3",
+ "width": 1.493,
+ "height": 2.392,
+ "depth": 0.694,
+ "tris": 2484,
+ "opening": [
+  -0.428,
+  0.45
+ ],
+ "covers_oversize": false,
+ "rail_height": 2.05,
+ "rows": [
+  {
+   "row": 0,
+   "kind": "shelf",
+   "form": "q",
+   "clear": 0.32,
+   "depth": 0.4698,
+   "width": 0.8778,
+   "slot_pitch": 0.056,
+   "slots": 15,
+   "x0": -0.4278,
+   "z": 0.175,
+   "y": -0.5018
+  },
+  {
+   "row": 1,
+   "kind": "shelf",
+   "form": "q",
+   "clear": 0.32,
+   "depth": 0.4698,
+   "width": 0.8778,
+   "slot_pitch": 0.056,
+   "slots": 15,
+   "x0": -0.4278,
+   "z": 0.52,
+   "y": -0.5018
+  },
+  {
+   "row": 2,
+   "kind": "shelf",
+   "form": "o",
+   "clear": 0.2688,
+   "depth": 0.4698,
+   "width": 0.8778,
+   "slot_pitch": 0.046,
+   "slots": 19,
+   "x0": -0.4278,
+   "z": 0.865,
+   "y": -0.5018
+  },
+  {
+   "row": 3,
+   "kind": "shelf",
+   "form": "o",
+   "clear": 0.2688,
+   "depth": 0.4698,
+   "width": 0.8778,
+   "slot_pitch": 0.046,
+   "slots": 19,
+   "x0": -0.4278,
+   "z": 1.1587,
+   "y": -0.5018
+  },
+  {
+   "row": 4,
+   "kind": "shelf",
+   "form": "o",
+   "clear": 0.2688,
+   "depth": 0.4698,
+   "width": 0.8778,
+   "slot_pitch": 0.046,
+   "slots": 19,
+   "x0": -0.4278,
+   "z": 1.4525,
+   "y": -0.5018
+  },
+  {
+   "row": 5,
+   "kind": "shelf",
+   "form": "o",
+   "clear": 0.2687,
+   "depth": 0.4698,
+   "width": 0.8778,
+   "slot_pitch": 0.046,
+   "slots": 19,
+   "x0": -0.4278,
+   "z": 1.7462,
+   "y": -0.5018
+  }
+ ],
+ "slots_total": 106,
+ "slots_per_m": 71.0,
+ "back_finished": true,
+ "carcass_depth": 0.482,
+ "collider_depth": 0.707
+}

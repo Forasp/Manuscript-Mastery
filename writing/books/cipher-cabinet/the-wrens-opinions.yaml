@@ -1,0 +1,68 @@
+schema: 2
+id: the-wrens-opinions
+kind: book
+status: draft
+title: "The Wren’s Opinions, Taken Down at the Gaps of the Long Hedge"
+spine: "WREN"
+author: "the warden who walks the ash end"
+date: { year: null, display: "the Long Hedge, in the year of the late may" }
+
+stratum: 1
+class: 4
+division: 80
+mark: WRE
+form: ""
+
+language: hedge-speech
+physical:
+  dimensions_cm: [12, 8, 0.9]
+  mass_kg: 0.05
+  binding: "tiny books in boards covered with brown hedge-felt, a sprig of ivy tooled in gilt on each front that seems to stir in candlelight; WREN in gilt on the spine, and the part numeral in roman on a small plate at the head of the spine"
+  cover: "A tiny book, small enough to sit in a cupped hand, its boards covered in soft brown felt the colour of a dead-leaf bank, with a few darker fibres in it like twigs. On the front, a single sprig of ivy tooled in gilt, three leaves and a curl of stem; under a candle the leaves seem to lift and settle as if a small bird had just left them. WREN in gilt on the spine, very small."
+  condition: sound
+  colour: "leaf brown"
+
+length: excerpt
+effects: []
+yield: { read: 2, shelve: 1 }
+room: cipher-cabinet
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  *The wren’s opinions, as she gave them at the gaps of the Long Hedge in the year of the late may, taken down by the warden who walks the ash end, who was given hers every morning.* The wren is the least of the lodgers, and is greeted first. In return she tells everybody her opinion of everybody. I set them down so that the Wardens may know what is said of them, as they would anyway.
+
+  **Of the badger.** Punctual, which she approves, and too wide, which she does not. She will not cross the badger-road to the beck at dusk, though she could fly over it and the badger would never know, because it is the badger’s road at that hour by right, and she holds with rights. She thinks the badger should be thanked for the bank more often, and less loudly.
+
+  **Of the dormouse.** In the leaf-fall: asleep, which is the dormouse’s business. At the turn of the year: still asleep, which is proper. In April: asleep, and should be getting on. By the end of May, with the thorn still shut and the whole stretch waiting: asleep, and an example to nobody. In the second week of June it woke. Her opinion then was that it looked very well, and had earned it.
+
+  **Of the robin.** A follower, and a hanger-on with a good voice, which she grants. She asks why he must sing from the top of the thorn when the whole hedge could be sung to from the stump. He sings from the thorn, she says, to be seen to; she sings from the stump to be heard; and she has noticed which of them the warden thanks.
+
+  **Of the hedgehog.** Asleep, which she allows, and in the leaf-fall busy about it, which she allows less, for he goes through the dead leaves with a noise like a small cart and then tells nobody where he has put himself. She has said to the whole hedge that a lodger who sleeps in secret has something to be ashamed of. The hedgehog has said nothing. This, she thinks, proves it.
+
+  ---
+
+  **Of the fieldfares.** The bramble on the far side is owed them, and they know it, and they come for it at the first frost like creditors, all at once and all talking, and strip it in two days. She does not dispute the debt. She disputes the talking. In her view a lodger who is owed something should collect it quietly and say thank you, as she does with the ivy.
+
+  **Of the dog that comes through the gap.** A fool, but a cheerful one. She has told the dog so, from the hawthorn, at length. The dog stood in the gap with its tongue out and agreed with every word. Her opinion of the dog has not improved since, but she says it with less force, as if she suspected she had been answered.
+
+  **Of the yellowhammer.** Says the one thing, again and again, and in her view a lodger with one opinion should keep it in private. She has been told that she herself has a great many and says every one of them aloud, and replied that this is the difference. The yellowhammer, at noon in the hay month, said it again. She went into the ivy.
+
+  **Of the bees.** Overworked and under-thanked, which is how she thinks of everybody who works near her. She tells the bank so on warm mornings, in the voice she keeps for the badger. The bees have not replied. They are busy with the may, and she says that is exactly the point.
+
+  **Of the blackbird.** Loud, and correct. She does not care to be told at dusk what she saw at noon, but she will allow that the blackbird has never yet reported an owl that was not there. **Of the old thorn at the corner,** she gives no opinion. Asked, she said the thorn was there before opinions, and went into the ivy.
+
+  **Of the owl of the elm.** She says nothing against it to its face and nothing for it behind its back, which in the hedge is called tact. She has been seen to sit very still in the hawthorn when it passes at dusk, and when asked why, said that she was thinking. She is understood to have thought a great deal, at dusk, this year.
+
+  **Of the spiders.** They hang the gaps with morning, and she goes through the gaps before the sun is well up and takes what is hanging there, and says that they are most obliging. They have not been asked. She holds that the morning is for the early, and that a spider who minds is in the wrong trade.
+
+  **Of the bank voles.** The quietest thieves in the hedge, and for that she commends them. She also watches them, since a lodger who takes a little of everything has opinions of his own about what is little. She has said as much to the voles, who said nothing, and went on being commended.
+
+  ---
+
+  **Of the Wardens, as a body.** Too tall, and too many at the laying. They lay the hedge every winter in a way that cannot possibly come right, she says, and every spring it comes up right regardless, which she puts down to the hedge. **Of the warden of the oak end:** talks to the stile. **Of the warden of the holly:** has never once greeted her first, and has been told.
+
+  **Of the late may.** The thorn kept its buds shut three weeks past their time, and she gave it her opinion of this each morning from the nearest twig, standing very upright. On the day the first bud broke she said nothing whatever, for the first time that year, and was seen to look at the bud for some while. The next morning she resumed, and the thorn, I thought, took it better.
+
+  **Of the warden of the ash end.** Slow at the ivy, and greets her first, which will do. She had asked in the leaf-fall for the ivy on the old ash stump to be left, as every wren asks, and I was slow to say yes, being minded to clear it for the stakes. I said yes. She told the whole hedge I had been slow. She also told it I had said yes.
+
+  In the hard frost after the turn of the year the wrens went into the ivy on the ash stump together, more of them than I knew the hedge held, and came out in the morning one at a time into the white. She came out last, and sat on my billhook, and gave me her opinion of the frost. I have not written it down. Some opinions are the hedge’s business, and not the book’s.

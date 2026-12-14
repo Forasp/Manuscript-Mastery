@@ -1,0 +1,71 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_LongStairStonePhilosopherBust_0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.325954,
+        0.316558,
+        0.322786
+      ],
+      "pos": [
+        -0.029567,
+        0.316773,
+        -0.01095
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_LongStairStonePhilosopherBust_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.330487,
+        0.294382,
+        0.279816
+      ],
+      "pos": [
+        -0.020234,
+        0.972064,
+        -0.009493
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_LongStairStonePhilosopherBust_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.373808,
+        0.314887,
+        0.305592
+      ],
+      "pos": [
+        0.001558,
+        1.584675,
+        0.02679
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

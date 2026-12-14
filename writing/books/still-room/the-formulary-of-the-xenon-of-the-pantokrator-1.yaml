@@ -1,0 +1,75 @@
+schema: 2
+id: the-formulary-of-the-xenon-of-the-pantokrator-1
+kind: book
+status: draft
+review: [greek-reader]
+title: "The Formulary of the Xenon of the Pantokrator, as Revised in the Year 7118, Part I"
+spine: "XENON"
+author: "the physicians of the Xenon of the Pantokrator"
+date: { year: 1610, display: "Constantinople, 1610 (the year 7118 from the Creation)" }
+
+stratum: 2
+divergence: { year: 1453, point: "The last assault on Constantinople fails in May 1453; the siege is lifted, and the Empire of the Romans endures." }
+class: 6
+division: 10
+mark: PAN
+form: ""
+
+language: greek
+physical:
+  dimensions_cm: [22, 20, 3]
+  mass_kg: 0.8
+  binding: "a square book in boards covered with crimson leather gone dark brown at the edges, small brass bosses at the four corners, a bed beneath a hanging lamp stamped in blind on the front; XENON in gilt on the spine, and the volume number (1.1 to 1.18) in arabic on a small plate at the head of the spine"
+  cover: "A square, solid book in crimson leather that has darkened to a deep brown wherever hands have held it, so that only the middle of each board is still red. A small domed brass boss at every corner, worn bright on top. Stamped in blind in the centre of the front, and clear only when the light rakes across it: a narrow bed with a lamp hanging over it on three chains. XENON in gilt Greek-style capitals on the spine, and a small brass plate at the head with the volume number."
+  condition: worn
+  colour: "crimson gone brown"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-formulary-of-the-xenon-of-the-pantokrator, index: 1, of: 3 }
+room: still-room
+tells: [imprint-wrong]
+
+text: |
+  *The Formulary and Rule of the Xenon of the Pantokrator, revised by its physicians in the year 7118 from the Creation of the World, the four hundred and seventy-fourth year of the house, and printed at the Imperial Press in the Chalkoprateia. The first book: of the wards, the beds and the months of service.*
+
+  The founder, the Emperor John, gave the house fifty beds in five wards, and his rule says what each is for. We keep his numbers, though the City has grown up round the house and the beds are wanted five times over. A sixth ward would make a different house. We have chosen to be this one, and to send the overflow to the Mangana with a note.
+
+  The ward of wounds and broken bones, ten beds, nearest the gate, because its patients are carried in. The ward of the eyes and the belly, eight beds, which the founder put together for reasons no physician since has been able to give, and none has dared undo. Two wards of ten for men in fevers and the common sicknesses. The women’s ward, of which the third book treats.
+
+  Every bed has a mattress, a pillow and a coverlet, and from the first rains to the last, two blankets of goats’ hair. Each ward keeps one bed more than its number, with an opening in the boards, for a patient who cannot rise. The founder thought of that. We think of it every day, and have not improved on it.
+
+  The beds are numbered, not named, each by a small iron plate at the head. A patient is told his number at the gate and not his bed, which the porter finds easier and the patient finds consoling. A plate turned to the wall means the bed is empty and wanted. A ward with five plates to the wall puts the night assistant on his feet.
+
+  The house keeps its own kitchen, under a cook who answers to the chief physicians and not to the pharmacist. The sick are fed from his pots three times a day, the diet set by the physician of the ward: broth for fevers, soft bread and watered wine for the weak, and on fast days a dish of lentils for those whose bellies can bear it. The cook may not be argued with in the evening, when he is counting spoons.
+
+  Beside the gate stands the porter’s lodge, with a bench for those who wait and a bell for those who cannot. The porter is chosen from among the servants of the house after twenty years, and no one has ever asked to be relieved. He knows the name of every physician’s mother. He has been known to write a patient’s street rather than his name, for a man who would rather not be known, and the physicians have never asked.
+
+  ---
+
+  The physicians serve by alternate months, so that none grows careless of the sick from seeing them too long, nor of his own house from seeing it too little. On the first of the month the outgoing physician walks the wards with the incoming, bed by bed, and tells him everything, including what he is unsure of. Especially that.
+
+  In his month away a physician of the house may keep a practice in the City, and most do. He may not bring his own paying patients into the house ahead of the poor. A physician who did so in the year 7104 was given a month of the eyes and the belly, which he had not asked for, and he has not done it since.
+
+  Each ward has its two physicians, its assistants and its servants, and over the whole house stand two chief physicians, called by the old name the *primmikerioi*, who serve their months together. They are paid in nomismata and in wheat. The wheat is measured at the granary of the house. The nomismata are measured by the Logothete, more slowly.
+
+  The night is kept by one assistant in each ward, who sits by the lamp at the door and does not sleep in the chair, whatever the chair says to him. He sends for the physician of the month for a fever that climbs after midnight, for any bleeding, and for a patient who asks for his family. The last he sends for first, and the porter runs.
+
+  ---
+
+  On the twenty-ninth of May, the Day of the Walls, when the City walks the land walls from the Golden Gate to the Horn, both months serve together. That day brings the house more turned ankles than the rest of the year, and one or two old men who walked it in their youth and meant to walk it again. They are given beds and a talking-to.
+
+  A patient is entered twice: by the porter at the gate, who writes the name, the quarter and what the patient says is wrong; and by the physician, who writes what is wrong. The two are kept in the same book on facing pages. The house has learned more from the left-hand page than it likes to admit.
+
+  The patient’s clothes are washed and kept in a bag with his name on it, and his own shirt is given back on the morning he leaves, clean, so that he goes out into the City looking like a man who was cared for. The founder did not write this. A chief physician of the house wrote it two hundred years after him, and we keep it.
+
+  A bed is stripped and aired a full day between patients, whatever the crowd at the gate. The crowd at the gate has stood there since the founder’s time and will stand there tomorrow. The bed will be the fresher for its day, and so, the old physicians say, will the physician.
+
+  The linen of the men’s wards is washed at the washing-house behind them by ten women, who are paid in coin and in soap and given the first of the lamp-oil in autumn. The sheets are boiled, and then dried on the roof in every weather but frost. They are known in the quarter by a small red stitch at the hem, and have been stolen, in four hundred years, nine times.
+
+  Visitors are let into the wards on the first and fifteenth of the month, one to a bed, for as long as the lamp-oil lasts. They may bring bread, an orange from the Neorion in season, and news of the family. They may not bring wine, and the porter searches the bread. The orange is not searched, and has been known to hold more than juice.
+
+  The assistants of the men’s wards are young men of the City who give the house two years in return for the training, and a coat. In the first year they carry, wash and sit by the lamp. In the second they take the pulse and learn the names of the medicines. At the end of it the physicians dine with them and tell them everything they did wrong, which takes the whole of the dinner and is much looked forward to.
+
+  Twice in the year an officer of the Eparch walks the house to see that the beds are numbered, the blankets counted and the founder’s rule hung where it can be read. He signs the book, is given a cup of wine and a place at the physicians’ table, and has never once found a blanket short. The physicians suspect the blankets are counted the night before he comes. They have not asked who counts.

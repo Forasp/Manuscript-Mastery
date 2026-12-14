@@ -1,0 +1,59 @@
+schema: 2
+id: the-index-of-places
+kind: book
+status: draft
+title: "Index of Places, Volume the Last"
+title_original: "Index locorum, volumen ultimum"
+spine: "INDEX LOCORUM · VOL. ULT."
+author: "The Exchequer of the Unending Survey"
+date: { year: null, display: "the Exchequer of the Unending Survey; the last volume of the index, the year entered elsewhere" }
+
+stratum: 4
+class: 3
+division: 40
+mark: IND
+form: ""
+
+language: latin
+physical:
+  dimensions_cm: [38, 26, 9]
+  mass_kg: 9.0
+  binding: "oak boards sheathed in sheet lead, the lead folded over the edges and hammered down; the text block of thick parchment, ruled into two columns of headwords and references; small lead tabs riveted along the fore-edge, lettered from MA to the end of the alphabet"
+  cover: "A massive lead-cased ledger lying open on a wooden index stand whose slope has bowed under it into a shallow curve. The lead is dull grey and dented at the corners, and a row of little lead tabs stands along the fore-edge like the teeth of a comb, each punched with two letters. The dust on the open pages lies flat and even and does not stir when you lean over it. Stamped in the front board: INDEX LOCORUM, and beneath, VOL. ULT."
+  condition: sound
+  colour: "lead grey"
+
+length: fragment
+effects:
+  - kind: curse
+    id: immovable
+    trigger: carry
+    ends: counter:levitate
+    note: "Every place from Maldon to the end of the world is in it. It does not get up off the stand."
+yield: { read: 2, shelve: 1 }
+teaches: [lead-stack:margin-folio]
+teaches_at: { "lead-stack:margin-folio": 3 }
+puzzles: [lead-stack.margin-folio]
+room: lead-stack
+tells: [immovable]
+
+text: |
+  **INDEX OF PLACES.** Volume the Last: *Ma* to the end.
+
+  **Maldon,** the borough; its burgesses, their hearths, their breaths: vols. 40,211 to 40,960.
+
+  **The Margin (a house):** folio 1 of the last volume of the Survey, in the last bay.
+
+  **Marlborough,** the mound; each stone, and the weight of each: vol. 2,006.
+
+  **Oxford,** the town; its thoughts: vols. 1,100,412 to 1,388,000. Its possible thoughts: see the *Census*.
+
+  **Romney Marsh,** the sheep; each fleece; each lock of each fleece: vols. 77,000 onward, still entering.
+
+  **Thames,** the river; each wave, as it was: vols. 3 to 900,004. As it might have been: see the *Census*.
+
+  **Wexcombe,** the parish; the Down; the hedges: vol. 61. The thoughts of its people, possible: vol. 811,045.
+
+  **Winchester,** the Treasury, where the first book was kept: vol. 1, folio 1.
+
+  **World, the:** see under each place.

@@ -1,0 +1,72 @@
+schema: 2
+id: vacation-1814
+kind: book
+status: draft
+review: [orcadian-reader]
+title: "Memoirs of the Life of Sir Walter Scott, Bart.: Volume the Third"
+spine: "1932 · LIFE OF SCOTT · VOL. III"
+author: "Sir Walter Scott (the diary); J. G. Lockhart (the Memoirs)"
+date: { year: 1837, display: "Edinburgh, 1837; the diary kept in August 1814" }
+shelf_year: 1932
+
+stratum: 0
+class: 9
+division: 45
+mark: SCO
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [20, 12.5, 3]
+  mass_kg: 0.5
+  binding: "a house fair copy: plain sea-grey cloth over boards, the open-hand watermark in every leaf; set page for page as the third volume of the Edinburgh octavo of 1837 was, with its running heads and footnotes"
+  cover: "A plain board in sea-grey cloth, new, with square sharp corners. Stamped in small plain capitals: LIFE OF SIR WALTER SCOTT. Below, smaller: VOLUME THE THIRD. At the foot of the spine, larger than the rest, its shelf year: 1932. The title page inside keeps the true imprint: Edinburgh, Robert Cadell, 1837."
+  condition: pristine
+  colour: "sea grey"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: flett-shelves
+tells: [imprint-checks]
+source:
+  edition: "J. G. Lockhart, Memoirs of the Life of Sir Walter Scott, Bart., Volume the Third (Edinburgh: Robert Cadell; London: John Murray and Whittaker and Co., 1837), first edition (7 vols., 1837–38), ch. V, Scott's diary on board the lighthouse yacht, August 1814, pp. 184, 186–187, 189–190, 192–194 and 196–202; read from the Internet Archive scan of the University of Toronto copy and its OCR; pp. 184, 189, 192–194, 196–199 and 201–202 checked against the page images, pp. 186–187, 190 and 200 from the OCR text only."
+  url: "https://archive.org/details/memoirsoflifeofs03lockuoft"
+  licence: public-domain
+  translator: "none; editor J. G. Lockhart (d. 1854)"
+
+text: |
+  *Memoirs of the Life of Sir Walter Scott, Bart. Volume the Third. Edinburgh: Robert Cadell, 1837.*
+
+  ## Chapter V. Diary on Board the Lighthouse Yacht continued. The Orkneys. August, 1814.
+
+  12th August, 1814.—With a good breeze and calm sea we weighed at two in the morning, and worked by short tacks up to Kirkwall bay, and find ourselves in that fine basin upon rising in the morning. The town looks well from the sea, but is chiefly indebted to the huge old cathedral that rises out of the centre. […]
+
+  […] We visit the cathedral, dedicated to St Magnus, which greeted the sheriff’s approach with a merry peal. Like that of Glasgow, this church has escaped the blind fury of Reformation. […] The round arch predominates in the building, but I think not exclusively. The steeple (once a very high spire) rises upon four pillars of great strength, which occupy each angle of the nave. Being destroyed by lightning, it was rebuilt upon a low and curtailed plan. The appearance of the building is rather massive and gloomy than elegant, and many of the exterior ornaments, carving around the door-ways, &c., have been injured by time. We entered the cathedral, the whole of which is kept locked, swept, and in good order, although only the eastern end is used for divine worship. We walked some time in the nave and western end, which is left unoccupied, and has a very solemn effect as the avenue to the place of worship. There were many tombstones on the floor and elsewhere, some, doubtless, of high antiquity. One, I remarked, had the shield of arms hung by the corner, with a helmet above it of a large proportion, such as I have seen on the most ancient seals. But we had neither time nor skill to decipher what noble Orcadian lay beneath. The church is as well fitted up as could be expected; much of the old carved oak remains, but with a motley mixture of modern deal pews. All, however, is neat and clean, and does great honour to the kirk-session who maintain its decency. […]
+
+  14th August, 1814.—Sail about four, and in rounding the main land of Orkney, called Pomona, encounter a very heavy sea; about ten o’clock, get into the Sound of Holm or Ham, a fine smooth current meandering away between two low green islands, which have little to characterise them. On the right of the Sound is the mainland, and a deep bay called Scalpa Flow indents it up to within two miles of Kirkwall. A canal through this neck of the island would be of great consequence to the burgh.
+
+  […] We see the steeple and church of Kirkwall across the island very distinctly. […]
+
+  […] These roadsteads are common all through the Orkneys, and afford excellent shelter for small vessels. The day is pleasant and sunny, but the breeze is too high to permit landing at the Skerries. Agree, therefore, to stand over for the mainland of Scotland, and visit Thurso. Enter the Pentland Frith, so celebrated for the strength and fury of its tides, which is boiling even in this pleasant weather; we see a large ship battling with this heavy current, and though with all her canvass set and a breeze, getting more and more involved. […] The shores of Caithness rise bold and rocky before us, a contrast to the Orkneys, which are all low, excepting the Island of Hoy. On Duncansby-head appear some remarkable rocks, like towers, called the stacks of Duncansby; near this shore runs the remarkable breaking tide called the Merry Men of Mey […]
+
+  15th August, 1814.—Fine morning; we get again into the Pentland Frith, and with the aid of a pilot-boat belonging to the lighthouse service, from South Ronaldshaw, we attempt the Skerries. Notwithstanding the fair weather, we have a specimen of the violence of the flood-tide, which forms whirlpools on the shallow sunken rocks by the islands of Swona and Stroma, and in the deep water makes strange, smooth, whirling, and swelling eddies, called by the sailors, wells. […] Get off the Skerries about ten o’clock, and land easily; it is the first time a boat has got there for several days. […]
+
+  The Skerries is an island about 60 acres, of fine short herbage, belonging to Lord Dundas; it is surrounded by a reef of precipitous rocks, not very high, but inaccessible, unless where the ocean has made ravines among them, and where stairs have been cut down to the water for the lighthouse service. Those inlets have a romantic appearance, and have been christened by the sailors, the Parliament House, the Seals’ Lying-in-Hospital, &c. The last inlet, after rushing through a deep chasm, which is open overhead, is continued under ground, and then again opens to the sky in the middle of the island: in this hole the seals bring out their whelps; when the tide is high, the waves rise up through this aperture in the middle of the isle—like the blowing of a whale in noise and appearance. There is another round cauldron of solid rock, to which the waves have access through a natural arch in the rock, having another and lesser arch rising just above it; in hard weather, the waves rush through both apertures with a horrid noise; the workmen called it the Carron Blast, and indeed, the variety of noises, which issued from the abyss, somewhat reminded me of that engine. […]
+
+  Our wind fails us, and what is worse, becomes westerly; the Sound has now the appearance of a fine land-locked bay, the passages between the several islands being scarce visible. We have a superb view of Kirkwall Cathedral, with a strong gleam of sunshine upon it. […] We creep slowly up Hoy Sound, working under the Pomona shore; but there is no hope of reaching Stromness till we have the assistance of the evening tide. The channel now seems like a Highland loch; not the least ripple on the waves. […] I believe we shall dodge here till the tide makes about nine, and then get into Stromness; no boatman or sailor in Orkney thinks of the wind in comparison of the tides and currents. […]
+
+  16th August, 1814.—Get into Stromness bay, and anchor before the party are up. A most decided rain all night. The bay is formed by a deep indention in the mainland, or Pomona; on one side of which stands Stromness—a fishing village and harbour of call for the Davies’ Straits whalers, as Lerwick is for the Greenlanders. […] The opposite side of Stromness bay is protected by Hoy, and Græmsay lies between them; so that the bay seems quite land-locked, and the contrast between the mountains of Hoy, the soft verdure of Græmsay, and the swelling hill of Orphir on the mainland, has a beautiful effect. […]
+
+  The day clears up, and Mr Rae, Lord Armadale’s factor, comes off from his house, called Clestrom, upon the shore opposite to Stromness, to breakfast with us. We go ashore with him. His farm is well cultivated, and he has procured an excellent breed of horses from Lanarkshire, of which county he is a native; strong hardy Galloways, fit for labour or hacks. By this we profited, as Mr Rae mounted us all, and we set off to visit the Standing Stones of Stenhouse or Stennis. At the upper end of the bay, about halfway between Clestrom and Stromness, there extends a loch of considerable size, of fresh water, but communicating with the sea by apertures left in a long bridge or causeway which divides them. After riding about two miles along this lake, we open another called the Loch of Harray, of about the same dimensions, and communicating with the lower lake, as the former does with the sea, by a stream, over which is constructed a causeway, with openings to suffer the flow and reflux of the water, as both lakes are affected by the tide.
+
+  […] Upon the tongues of land which, approaching each other, divide the lakes of Stennis and Harray, are situated the Standing Stones. The isthmus on the eastern side exhibits a semicircle of immensely large upright pillars of unhewn stone, surrounded by a mound of earth. […] Upon the opposite isthmus is a complete circle, of ninety-five paces in diameter, surrounded by standing stones, less in size than the others, being only from ten or twelve to fourteen feet in height, and four in breadth. A deep trench is drawn around this circle on the outside of the pillars, and four tumuli, or mounds of earth, are regularly placed, two on each side.
+
+  Stonehenge excels these monuments, but I fancy they are otherwise unparalleled in Britain. […] The materials of these monuments lay near, for the shores and bottom of the lake are of the same kind of rock. How they were raised, transported, and placed upright, is a puzzling question. In our ride back, noticed a round entrenchment, or tumulus, called the Hollow of Tongue.
+
+  The hospitality of Mrs Rae detained us to an early dinner at Clestrom. About four o’clock took our long-boat and rowed down the bay to visit the Dwarfie Stone of Hoy. […]
+
+  We have all day been pleased with the romantic appearance of that island, for though the Hill of Hoy is not very high, perhaps about 1200 feet, yet rising perpendicularly (almost) from the sea, and being very steep and furrowed with ravines, and catching all the mists from the western ocean, it has a noble and picturesque effect in every point of view. We land upon the island, and proceed up a long and very swampy valley broken into peatbogs. The one side of this valley is formed by the Mountain of Hoy, the other by another steep hill, having at the top a circular belt of rock; upon the slope of this last hill, and just where the principal mountain opens into a wide and precipitous and circular corrie or hollow, lies the Dwarfie Stone.
+
+  […] After tea we walked a mile farther, to a point where the boat was lying, in order to secure the advantage of the flood-tide. We rowed with toil across one stream of tide, which set strongly up between Græmsay and Hoy; but, on turning the point of Græmsay, the other branch of the same flood-tide carried us with great velocity alongside our yacht, which we reached about nine o’clock. Between riding, walking, and running, we have spent a very active and entertaining day.
+
+  Domestic Memoranda—The eggs on Zetland and Orkney are very indifferent, having an earthy taste and being very small. But the hogs are an excellent breed—queer wild-looking creatures, with heads like wild-boars, but making capital bacon.

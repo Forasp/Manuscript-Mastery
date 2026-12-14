@@ -1,0 +1,157 @@
+schema: 2
+id: hyakunin-isshu-5
+kind: book
+status: draft
+review: [japanese-reader]
+title: "Hyakunin-Isshu: Single Songs of a Hundred Poets, Part V"
+title_original: "百人一首"
+spine: "HYAKUNIN-ISSHU · V"
+author: "Fujiwara no Teika (compiler)"
+date: { year: 1235, approx: true, display: "compiled in Kyoto, c. 1235, from poems of the 7th to 13th centuries; Clay MacCauley’s version Tokyo, 1899" }
+
+stratum: 0
+class: 8
+division: 20
+mark: TEI
+form: ""
+
+language: japanese
+physical:
+  dimensions_cm: [19, 12.5, 0.9]
+  mass_kg: 0.18
+  binding: "a house fair copy: plain dove-grey cloth over boards, the open-hand watermark in every leaf"
+  cover: "A plain dove-grey board, unlettered but for the title stamped in small plain capitals: HYAKUNIN-ISSHU, and beneath it the part numeral V. A slim book, one of five alike; no ornament."
+  condition: pristine
+  colour: "dove grey"
+
+length: excerpt
+yield: { read: 2, shelve: 1 }
+set: { id: hyakunin-isshu, index: 5, of: 5 }
+room: own-timeline-wing
+tells: [imprint-checks]
+source:
+  edition: "Hyakunin-Isshu (Single Songs of a Hundred Poets): Literal Translations into English, with Renderings according to the Original Metre, by Clay MacCauley, A.M., Transactions of the Asiatic Society of Japan, vol. XXVII, part IV, Tokyo: The Asiatic Society of Japan, 1899 (the bound volume’s title page is dated 1900); the part’s own title page, the preface signed by MacCauley and the bound-in errata slip were checked; the metrical translations of poems LXXXI, LXXXIII, LXXXIV, LXXXVI, LXXXVII, LXXXVIII, LXXXIX, XC, XCII, XCIII, XCVII, C, and of LXXXV, with their numbers, poets’ names and titles as printed (pp. 105–129), and the literal translations, footnotes and explanatory notes to LXXXIII–LXXXVIII (pp. 108–114); read from the Internet Archive scan of the Archaeological Survey of India copy, every excerpted poem transcribed from the page images"
+  url: "https://archive.org/details/in.gov.ignca.26034"
+  licence: public-domain
+  translator: "Clay MacCauley (d. 1925)"
+
+text: |
+  LXXXI. Go Tokudaiji no Sadaijin.
+  *A Spirit Visitant.*
+  When I turned my look
+  Toward the place whence I had heard
+  *Hototogisu*,—
+  Lo! the only object there
+  Was the moon of early dawn.
+
+  LXXXIII. Kwotai Kogu no Tayu Toshinari.
+  *No Escape from Sorrow.*
+  Ah! within the world,
+  Way of flight I find nowhere.
+  I had thought to hide
+  In the mountains’ farthest depths,
+  Yet e’en there the stag’s cry sounds.
+
+  Literal Translation. Ah! within the world, there is not a way at all (to escape from misery). Going into even the mountain’s remotest depths, the stag is (heard) crying (with his melancholy voice). *Omoi-iru* has the double meaning of “retiring into the depths of thought,” and of “entering,” as into a mountain’s recesses.
+
+  Explanatory Note. The poet Toshinari, whose name is often read according to its Chinese pronunciation *Shunzei*, flourished in the latter part of the twelfth century, and was in the service of the Empress Dowager (*Kwotai*) Kogu at a time when the clan wars of the Taira and Minamoto were in progress. He took priestly orders, it is said, in 1176 A.D., and died in the year 1205. In these verses the writer declared that, wherever one may go in the world of either mind or body, he can not escape sorrow, or sorrow’s signs. The cry of the stag is thought by the Japanese to be especially plaintive and sad.
+
+  LXXXIV. Fujiwara no Kiyosuke Ason.
+  *The Transfigured Past.*
+  If I long should live,
+  Then, perchance, the present days
+  May be dear to me;—
+  Just as past time fraught with grief
+  Now comes fondly back in thought.
+
+  LXXXV. Shunye Hoshi.
+  *Waiting and Longing.*
+  Now,—as through the night
+  Longingly I pass the hours,
+  And the day’s dawn lags,—
+  E’en my bedroom’s crannied doors
+  Heartless are, indeed, to me.
+
+  Explanatory Note. The priest (*Hōshi*) Shunye was son of the *Ason* Toshiyori Minamoto (No. 74). In these verses the poet laments his vain hours of waiting for the coming of the loved one. He declares that, even the chinks in the *amado*, or “outer shutters,” of his bed-room are cruel, in that they do not show the light of coming day that he may go forth and forget the night’s misery.
+
+  LXXXVI. Saigyo Hoshi.
+  *Moonlight Sadness.*
+  Is it then the moon
+  That has made me sad, as though
+  It had bade me grieve?
+  Lifting up my troubled face,—
+  Ah! the tears, the (mournful) tears!
+
+  Explanatory Note. The priest (*Hōshi*) Saigyō was a member of the great Fujiwara family in its time of decadence. This *tanka*, ascribed to him, is interpreted as the outflow of emotion occasioned but not caused by the moonlight. It is, as though the poet had said, “When I look at the moon, I become unutterably sad, and my eyes fill with tears. But I know now that the moon does not cause my sadness; that, really is the outflow of my own inner mood.”
+
+  LXXXVII. Jakuren Hoshi.
+  *A Cheerless Night-Fall.*
+  Lo, an autumn eve!
+  See the deep vale’s mists arise
+  ’Mong the fir-tree’s leaves
+  That still hold the dripping wet
+  Of the (chill day’s) sudden showers.
+
+  Literal Translation. An autumn-evening mist, rising to the leaves of the fir-trees; the drops of the showers even yet not dried. *Aki no yūgure* = “an autumn evening.” This is a poetic symbol for loneliness and dreariness. *Murasame* is “the falling of rain, here and there, in sudden showers.” The use of the tree *maki*, a kind of fir, would “indicate that the scene was laid in deep valleys.”
+
+  Explanatory Note. The priest (*Hōshi*) Jakuren lived at the close of the twelfth century. He was a member of the Fujiwara family. In this *tanka* the poet depicts graphically a dreary scene in nature.
+
+  LXXXVIII. Kwoka Mon-In no Betto.
+  *A Prisoner of Love.*
+  For but one night’s sake,
+  Short as is a node of reed
+  Grown in Naniwa bay,
+  Must I, henceforth, long for him
+  With my whole heart, till life’s close?
+
+  In this *tanka* there is an especially noteworthy embodiment of Japanese poetic “word-play.” *Naniwa-e* is (1) the name of the place where the lovers, here celebrated, met; also (2) it is the name of a bay near Osaka, famous for its rush-growth. *Karine* is a *kenjōgen*, or word with the two meanings, (1) “a transient, or short, sleep,” and (2) “the stump, or severed joint, of a rush.” *Hitoyo* is (1) “one night,” and (2) “one joint of a rush.” *Mi wo tsukushite* is (1) “exhausting one’s self,” as with longing, and (2) “a water-depth measuring gauge.” *Wataru* is (1) “to pass,” as through life, and (2) “to wade,” as in water.
+
+  Explanatory Note. The High Stewardess (*Bettō*) of the Empress Dowager Kwōka was a daughter of Toshitaka of the Fujiwara family and lived probably in the twelfth century. In this *tanka* the poet showed great skill in her art. The verses can be read with either of the two meanings,—(1) “For the sake of one small joint, cut from the reeds of Naniwa bay, shall I wade the waters in which stands a depth measuring gauge?” or (2) “For the sake of the short sleep of only one night by Naniwa bay, must I now long for him with my whole heart, all life through?” The writer’s purpose evidently is to express through the “*double entendre*,” a longing that has come with only the acquaintanceship of the moment.
+
+  LXXXIX. Shokushi Naishinno.
+  *Dread in Secret Love.*
+  Life! Thou string of gems!
+  If thou art to end, break now.
+  For, if yet I live,
+  All I do to hide (my love)
+  May at last grow weak (and fail.)
+
+  XC. Impu Mon-In no Taiu.
+  *Anguish under Desertion.*
+  Let me show him these!
+  E’en the fisherwomen’s sleeves
+  On Ojima’s shores,
+  Though wet through and wet again,
+  Do not change their dyer’s hues.
+
+  XCII. Nijo-no-In no Sanuki.
+  *Hidden and Unhappy Love.*
+  Like a rock at sea
+  E’en at ebb-tide hid from view
+  Is my (tear-drenched) sleeve:—
+  Never for a moment dry,
+  And unknown in human ken.
+
+  XCIII. Kamakura no Udaijin.
+  *The Beautiful World.*
+  Would that this, our world,
+  Might be ever as it is!
+  What a lovely scene!
+  See that fisherwoman’s boat,
+  Rope-drawn, rowed along the beach.
+
+  XCVII. Gon-Chunagon Sadaie.
+  *Love’s Impatience.*
+  Like the salt sea-weed,
+  Burning in the evening calm,
+  On Matsuo’s shore,
+  All my being is aglow
+  Waiting one who does not come.
+
+  C. Juntoku-In.
+  *For Glory That Was.*
+  O Imperial House!
+  When I think of former days,
+  How I long for thee!—
+  More than e’en the clinging vines
+  Gathered ’neath thine ancient eaves.

@@ -1,0 +1,78 @@
+schema: 2
+id: the-lecture-book-of-a-course-on-heat
+kind: book
+status: draft
+title: "The Lecture-Book of a Course on Heat and the Airs, Rue du Puits-Saint-Pierre"
+title_original: "Cahier du cours sur la chaleur et les airs"
+spine: "PHYSIQUE"
+author: "Jean-Isaac Morin, lecturer in natural philosophy"
+date: { year: 1816, display: "Geneva, January to March 1816 (a middle copy)" }
+
+stratum: 4
+class: 5
+division: 50
+mark: MOR
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [25, 19, 1.6]
+  mass_kg: 0.4
+  binding: "a lecturer’s book of twenty-one quires in grey paper boards, each evening’s lecture set out in headings with the subscribers present listed beneath, small diagrams of thermometers and flasks in the margins; PHYSIQUE on a paper label; each volume a quire, numbered at its head"
+  cover: "Plain grey paper boards, scuffed at the corners and ringed on the front where a flask once stood on it wet. A small printed paper label, PHYSIQUE, slightly crooked. Inside, neat headings in a lecturer’s round hand, the subscribers’ names in columns, and in the margins little drawings of thermometers, flasks and a brass ball and ring, some of them crossed through and drawn better beside. A rime of frost-white bloom along the edges that does not melt."
+  condition: sound
+  colour: "grey"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: recursive
+    trigger: carry
+    ends: counter:fasten
+    note: "Put it down and it is back where you lifted it, on the lecture table. Fasten it, and it stays put."
+yield: { read: 3, shelve: 1 }
+room: loop-stack
+tells: [recursive]
+
+text: |
+  *A course of experimental philosophy on heat and the airs, given to subscribers in the rue du Puits-Saint-Pierre, Mondays and Thursdays at six, January to March.* **Evening the first, Monday 8 January.** Of heat in general, and of thermometers. Present: twenty-two. The room warmed an hour before by the porter, from the coals of his own fire. I began, as I begin, with the thermometer of Réaumur.
+
+  Before I could show the freezing point, Monsieur Dallinges, the jeweller, showed it me, on a thermometer of his own making, divided in a finer hand than mine. He makes it in the first week of January, he says, every year, and it is better every year. I thanked him. I went on with mine, which is the one I was paid to show.
+
+  **Evening the second.** Of the divisions of the thermometer: Réaumur’s, and the others, and why a man must say which he means. Present: twenty-one. Monsieur Dallinges lent me his, and Madame Rey hers, and the three were stood together in a bowl of melting snow, where they agreed within a hair, which pleased the room very much. I wrote down who had made which, to be certain of giving the credit where it was due.
+
+  **Evening the third.** Of the freezing of water. Present: nineteen. I showed water frozen in a flask by snow and nitre. Madame Rey asked whether I would make it colder than last year. I said the snow is the same snow. She had brought her own thermometer. It was better than mine.
+
+  **Evening the fourth, Thursday 18 January.** Of the expansion of metals. The brass ball that passes through the ring cold and will not pass it hot. Young Amédée, of the Collège, had it through the ring hot before I had lit the lamp from the taper, because he had warmed the ring as well. Quite right. The ring grows too. I had not thought to say so.
+
+  **Evening the fifth.** Of the barometer, and what it tells of the weather. The subscribers told me the weather for the next fortnight, day by day, before I had filled the tube. They were right. I said the barometer was the better guide in an ordinary year. Madame Rey asked which year that was. I went on to the mercury.
+
+  **Evening the sixth.** Of fixed air, got from chalk with oil of vitriol, which puts out a candle. The Demoiselles Bonnard had made it at home in a soup-tureen and put out their own candle with it, and their cook’s temper. They brought the tureen. It did very well. I shall ask them for it in future.
+
+  **Monday 29 January.** Of damp in the air, and the hair that lengthens in it. Madame Rey brought a hair of her own head, hung in a little frame, and it told the damp of the room better than the instrument I had bought for the purpose. She says the hair does not know it is being asked. I said that is the secret of most good instruments. Present: eighteen.
+
+  **Thursday 1 February.** Of the heat hidden in melting snow, which a thermometer will not show until the snow is all water. Monsieur Dallinges brought a table of figures for it, got with a copper vessel and a great deal of patience. I have entered it here in full, because it is better than the one I learned from, and I learned from the best.
+
+  **Monday 5 February.** Of the heat of the earth, which does not change with the weather above it. Young Amédée had let a thermometer down the well in the Cour Saint-Pierre on a string, and brought it up with a reading and a very wet sleeve. The cellar of the house, tried after, gave the same to the eye. I said I had been meaning to propose it, and Madame Rey said kindly that I had proposed it before.
+
+  **Thursday 8 February.** Of the cooling of hot bodies. Three flasks of hot water, one bare, one in flannel, one in paper, and the subscribers to say which would be coldest when the room’s patience gave out. The Demoiselles Bonnard guessed the bare one, and were right, and said nothing until the flannel one had been unwrapped. Present: twenty.
+
+  **February.** Of cold. Present: fewer, the stairs being iced. Madame Rey has a thermometer hung in her yard, and a record of every morning’s cold of this year carried in her head, so many years over that she can tell me the reading before she looks. She says the instrument agrees with her. She is too polite to say which of them she trusts.
+
+  **Monday 19 February.** Of the sun’s heat on snow. A square of black cloth and a square of white laid out in the court at noon; the black sank into the snow and the white lay where it was, and Monsieur Dallinges, who keeps cloth in his shop for such purposes, said he had known it all his life and had never thought to say so. The room was cold, and the experiment, I think, the better for it.
+
+  **Thursday 22 February.** Of a taper under a glass, which goes out in the breath of its own burning. Fixed air again, from our own flame this time, which the subscribers found a more modest source than chalk and oil of vitriol, and more honest. Amédée asked whether a person could be put under a glass. I said that I should prefer not to find out, and the room laughed rather longer than I had expected.
+
+  **Monday 26 February.** Of boiling, and that water in an open vessel grows no hotter than it boils, however the fire is fed. Madame Rey brought a kettle from home and the porter a larger one, and the room watched both with the attention of people who have lost an argument and are waiting for the next. The thermometer stood where she had said it would. Of the two kettles, hers boiled first.
+
+  **Thursday 29 February.** Of the swelling of the airs by heat. I meant to show a bladder fattening by the stove. Young Amédée showed instead, with a flask and a column of water, that every air swells alike for each degree. A gentleman in Paris printed as much years ago; the boy found it by himself, here, and measured it better. He is fifteen. He has been fifteen in this room a good while.
+
+  **Monday 4 March.** Of the cold got by drying. A wet rag about the bulb of the thermometer sinks it, and a dry rag does not; the Demoiselles Bonnard had tried it with their own handkerchiefs, and report that the wet ones do the better. Monsieur Dallinges asked leave to carry the experiment out of doors into the wind, and did, and came back with the reading and a sneeze. I have entered both.
+
+  **Thursday 14 March.** Of the stove, and why it warms a room better than the open hearth: the same wood, a smaller chimney, the heat kept in the iron instead of flung up the flue. The porter, who has charge of ours, was called on to open its door for the room and was applauded, to his surprise. He said it was only a stove. I said that was exactly the point.
+
+  **March.** The subscribers asked to give the lecture themselves. I sat in the front row with Madame Rey’s thermometer in my lap and was taught my own course, very well, with improvements. I took notes. These are they. I was a little alarmed and much delighted, and could not have said which was the larger part.
+
+  **The last evening, Thursday 28 March.** Of the heat of living bodies: a thermometer put under the arm, the breath on cold glass, the warmth of a room full of people. The room was very full. Madame Rey asked if I would give the course in January. I said I always do. She said she would bring a better thermometer.
+
+  I have written this book again from my head, as I do each year, the subscribers’ discoveries entered with their names. Of the experiments in it, I find I am now the one in the room who learns the most. I cannot say I mind. I have asked the porter to light the stove earlier on the first Monday; the subscribers come earlier every year.

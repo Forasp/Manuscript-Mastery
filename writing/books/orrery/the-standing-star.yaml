@@ -1,0 +1,71 @@
+schema: 2
+id: the-standing-star
+kind: book
+status: draft
+review: [arabic-reader]
+title: "A Treatise on the Standing Star"
+title_original: "رسالة في النجم القائم"
+spine: ""
+author: "Maryam bint Yahya"
+date: { year: 1180, display: "Córdoba, 1180" }
+
+stratum: 2
+divergence: { year: 1006, point: "The new star of that year never fades: a second, moon-bright light stands low in the southern sky for ever after." }
+class: 5
+division: 30
+mark: YAH
+form: ""
+
+language: arabic
+physical:
+  dimensions_cm: [22, 16, 2.5]
+  mass_kg: 0.6
+  binding: "dark red goatskin over pasteboard with a fore-edge flap, blind-tooled with an interlaced border; polished cream paper of Xàtiva in a Maghribi hand, brown-black with the rubrics and every drawing of the star in red; a folding leaf at the end with the figure of a star-dial"
+  cover: "Dark red goatskin, rubbed to brown at the corners, with a blind-tooled border of interlaced strapwork. Near the top of the front board, a small eight-pointed star stamped in gold leaf; and low down, just above the lower border as if the border were a line of hills, a second gilt star, smaller and very bright. A fore-edge flap folds over from the back board. The spine is bare leather with no title, as books were kept lying flat."
+  condition: sound
+  colour: "dark red"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: orrery
+tells: [imprint-wrong]
+
+text: |
+  # A Treatise on the Standing Star
+  ## its place, its light and its uses, written at Córdoba by Maryam bint Yahya
+
+  **Of its place.** The Standing Star stands in the Beast, below the Claws of the Scorpion, where every child of this city has seen it who was ever sent up to the roof at night to bring in the washing. From Córdoba it never climbs high. At its highest it stands above the hills beyond the river by a hand and a half, held at arm’s length. In spring it is highest at midnight, and in high summer at nightfall.
+
+  **Of its name.** The astronomers of the schools call it by a name that means only the Fixed One, which any star might claim. The people of the roofs call it the Standing Star, because it does not move from its place while the planets walk about it. My nurse called it the Watchman, and told me to say good night to it before I went down. I did, and have never been able to leave off.
+
+  From Toledo it stands lower, and from Saragossa lower again. Merchants who have been north to Flanders tell me that there it only skims the sea and is lost in the mist, and that beyond, in the country of the Danes, it never rises at all, and the people do not believe in it. I do not hold this against them.
+
+  The sailors of the coast tell me that at Almeria it stands a little higher than here, and that they steer by it in the evenings of summer, when it is up at nightfall, and not at all in the cold, when it comes over the water only in the small hours. A pilot who has crossed to the shores of the Maghrib says that there it stands higher still, and he laid his hand flat on the table to show how high, as one might show a child the height of a wall. I have written his hand down as a quarter more than ours.
+
+  ---
+
+  **Of its age.** It stood up in the year 396. The physician Ibn Ridwan saw it rise over Cairo, and described it, and expected it to fade as such stars had faded before. It has not faded. My grandfather’s grandfather was a boy when it came, and every child of my family since has been born under it.
+
+  **Of its light.** It gives about a quarter of the light of the full moon, and it neither waxes nor wanes. On a moonless night it throws a shadow, faint but sure, and when the moon is up the roof-terraces of this city have two sets of shadows, one strong and one shy. The old women here call it the second lamp, and say it was lit for those who work late.
+
+  It does not twinkle as the others do, or only a little, when it is low and the air is thick. Held beside the planets it has no colour that I can name; my sister says it is the colour of a pearl in a bowl of milk, and I cannot better it. When clouds pass across it, it is the last to be hidden and the first to come out again, which is the whole of the reason, I think, that the old women trust it.
+
+  ---
+
+  **Of the star-dial.** Because it keeps its place among the fixed stars, its shadow goes round as the sun’s does, for as long as it is above the hills. I have laid out a dial for it in whitewash on the roof of my father’s house, with lines for the hours of the night and a table to correct them by the month, and I give its figure at the end of this treatise. A household that has one need keep no water-clock. On a clear night I can tell the hour by it to the twelfth part.
+
+  The dial is easily made. Take a rod of seasoned wood and set it upright in the middle of a roof where nothing overshadows it, then mark the shadow at the hour by the water-clock, on each night of the first week, and the lines follow. The whitewash must be applied in dry weather, and the rod set with lead, or the wind will shift it in a month. My father’s servant did it the first time wrongly, and I was a week finding why.
+
+  **Of the astrolabe.** The makers of this city have long cut a pointer for the Standing Star on the rete among the others, and it is the longest of them. Whoever makes an astrolabe without one makes it for a sky that is not ours.
+
+  I have measured it also with the quadrant of the surveyors, and found its height to agree with the astrolabe within a finger. A star that agrees with two instruments is a star, whatever the judge may say. I note it here for whoever comes after me and doubts that I looked twice. I looked a great many more times than twice.
+
+  ---
+
+  **Of the opinions.** The ancients held that nothing in the heavens comes to be or passes away. The Standing Star made short work of them, and in our day nobody holds the heavens unchanging, save one judge of this city who writes commentaries on the Philosopher. He holds that the star is a fire in the air beneath the moon, as comets are. I have measured it against the fixed stars about it, at its rising and again at its highest, as Ptolemy taught for the moon, and it does not move by a hair. It is above the moon. I have told the judge so. He is courteous, and unmoved.
+
+  There are those in this city who say that a new star is an omen, and that this one portends the fall of kings. It has stood a hundred and eighty years, and in that time there have been a great many kings to fall, and I have noticed that the star has never been consulted by any of them. The astrologers answer that it works slowly. I answer that so does justice, and that we do not blame it for being late.
+
+  My mother, who was a woman of the market and not a scholar, used to say of anything that went on a long time that it had found its place. She said it of the star, and of the river, and of my father’s pen. When she died I was at the window, and the star was in the south over the hills, and I told it. It was foolish, and I am not ashamed.
+
+  My father, who taught me, said that a light which never fades is a poor teacher of patience. I think it a good one. It has stood a hundred and eighty years to be measured properly, and it was never in a hurry. When I was a girl, I thought it was waiting for someone.

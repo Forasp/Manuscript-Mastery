@@ -1,0 +1,77 @@
+schema: 2
+id: the-nods-of-exchange-alley
+kind: book
+status: draft
+title: "The Nods of Exchange Alley: a Guide to the Signs Used at Jonathan’s in the Rising Years"
+spine: "NODS"
+author: "a jobber of thirty years in the Alley"
+date: { year: 1752, display: "London, 1752" }
+
+stratum: 2
+divergence: { year: 1720, point: "The South Sea Company's stock never falls, and the bubble of 1720 goes on rising." }
+class: 4
+division: 50
+mark: NOD
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [14, 8.5, 1.1]
+  mass_kg: 0.09
+  binding: "each part a slim duodecimo in mottled sheep, rubbed pale at the edges, the title-page with a woodcut of a coffee-pot; NODS in gilt on the spine, and the part number in arabic on a small plate at the head of the spine"
+  cover: "A small, plain book in sheepskin mottled brown and tan like a thrush’s breast, rubbed to buff at the corners and along the spine where it has ridden in a coat pocket. Inside, a little woodcut of a tall-spouted coffee-pot on a tray with two cups. A faint brown ring on the lower board where a cup was set down. A small plate at the head of the spine with the part number."
+  condition: worn
+  colour: "mottled brown"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: cipher-cabinet
+tells: [imprint-wrong]
+
+text: |
+  *The Nods of Exchange Alley; or, the Manners of Jonathan’s, for Young Gentlemen new to the Alley. By a Jobber of thirty Years. Printed in the Thirty-Second Year of the South Sea.*
+
+  A word for the young man. At Jonathan’s nobody says a price. He nods, or does not; he takes his hat off the table, or leaves it. You will think this is a code. It is manners. A code can be learned from a book. Manners must be learned by being cut, at least twice, by a man you admire.
+
+  The price is chalked up in the Alley every morning by the Company’s man, a little higher each quarter, and every gentleman in Jonathan’s has read it before he takes off his coat. To say it again across a table is like telling a man the hour under the clock. It is not wrong. It only shows you think him blind.
+
+  *Of dress.* Wear the plain coat, and be not the first in the room to wear a new one. A red coat in the Alley is taken to mean you have sold something, a blue that you are about to, and a black that you are a clergyman and have come in by mistake. I wore brown for thirty years and was never once thought to hold an opinion, which was the whole of my fortune.
+
+  *Of where to stand.* A gentleman who stands by the fire is thought to be cold, one by the window to be looking for someone, and one by the stair to be going. Stand by the third pillar, a little behind it, and read a newspaper you have already read. The room will notice you in a week, and will think the better of you for having come so patiently.
+
+  ---
+
+  Read the room before you read the board. Who has the window table, and who has been moved from it. Whether the Directors’ clerks are taking coffee or chocolate. Whether the Dutch gentlemen have come in from Garraway’s or stayed there. None of this is the price. All of it is the market.
+
+  *Of the nod.* A nod at Jonathan’s is not a word. It is an opinion of you. The same small nod is a bargain struck from one man and, from another, a sign that he has seen you and may think of you next week. Learn the men, and their nods will learn themselves.
+
+  *Of the hat.* The one sign I will give you, for it is the same from every man: a gentleman who takes his hat off the table is done for the morning. You do not approach him, though you have waited since nine. If it falls, pick it up and hand it to him. That is all you may do.
+
+  *Of the boy.* The boy who carries the coffee at Jonathan’s has seen every nod in the room, and has sold none of them. Give him a penny each morning, and never ask him anything. He will remember you at the end of a year as the gentleman who did not ask, which is as good a character as the Alley affords.
+
+  *Of the Dutch gentlemen.* They nod once, and slowly. It is the same as our small nod, only slower, and a young man who takes the slowness for a bargain has been known to spend a quarter in the recovering of it. Wait for the second nod. If there is none, it was a courtesy, and they will think the better of you for not having made a fool of it.
+
+  ---
+
+  *Of the cup.* You will see men turn their cups on their saucers and think you have found a cipher. One old gentleman turns his when he is buying, and his neighbour when the coffee is cold. I have turned mine for thirty years because my father did, and I never learned what he meant by it.
+
+  *Of the Stock.* You will hear that nothing is easier than jobbing in a stock that has risen every quarter since 1720. A boy could do it, and boys do. What is hard is being the man a gentleman chooses to deal with, when every man in the room holds the same stock with the same certainty. That is what manners are for. There is nothing else to choose by.
+
+  *Of being cut.* You will be cut. Bear it. Go on nodding to the man who cut you, every morning, with exactly the same nod, until one morning he nods back. He will not say why, and you will not ask. You have been admitted. It took me eight months, and the man was worth it.
+
+  *Of letters.* Never write. A letter is a price said aloud, in ink, and it keeps. I had one returned to me after eleven years by a gentleman’s executor, who thought I should like to see what I had been. I did not. I burned it, and the executor, who had not read it, said that was the first sensible thing he had seen done in the Alley.
+
+  *Of the Directors’ clerks.* They stand at the door in good coats and look at nobody, and they are not to be nodded to. Nod to their master across them, or not at all, and let the clerk see you do it. A clerk who has seen a young man nod rightly will say so to his master at dinner, and his master will look for you the next day.
+
+  *Of quarter-day.* The Alley is full on quarter-day and the nods are quick, and a young gentleman does better to stay in his lodging with the window shut. Everything that is going to be done will be done without him, and he will hear of it afterwards from three men in three different ways, which is the best way to learn it.
+
+  *Of an empty place.* At the long table by the window there was an old gentleman who came every day for forty years, and one winter did not. Nobody said so. His place was left a quarter, with the window cold, and then a young man took it and was cut for it, and bore it, and in eight months was nodded to. I thought of the old gentleman, and did not say that either.
+
+  ---
+
+  There has been one gentleman in the Alley’s history who said a price aloud. It was the winter of 1738, at the long table by the window. He stood up and named a figure, lower than the board’s. Nobody answered him. He was an honest man and a good customer, and he was taken to Bethlem in a hackney-coach before dinner.
+
+  I visit him at Easter. He is kindly kept, and asks after the Stock, and I tell him the figure, which I would do for no other man living. He shakes his head and names his own. It is lower every year. I have never once corrected him. It seems to me the only manners left between us.
+
+  So: read the room, learn the men, and keep your hat on the table until you mean it. The figure is on the board for anyone to see. It has been there every morning of my life in the Alley, a little higher. I look at it on my way in, all the same, a little longer than I used to.

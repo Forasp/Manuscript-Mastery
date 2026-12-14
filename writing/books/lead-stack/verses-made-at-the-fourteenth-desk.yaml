@@ -1,0 +1,73 @@
+schema: 2
+id: verses-made-at-the-fourteenth-desk
+kind: book
+status: draft
+title: "Verses Made at the Fourteenth Desk on the South Side"
+spine: "VERSES"
+author: "William Bewdley, clerk of the Hall of the Exchequer"
+date: { year: 1602, display: "Westminster, in the Survey’s 517th year" }
+
+stratum: 4
+class: 8
+division: 20
+mark: BEW
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [19, 12, 3]
+  mass_kg: 3.5
+  binding: "nineteen slim lead-cased books, one to each volume; oak boards under sheet lead hammered over the edges, the verses written very small to fit the leaves, a tiny drawn fleuron between poems; each stamped VERSES, with its volume numeral (1 to 19) punched beside it, the three alike but the third a little thicker, its last poem being the heaviest"
+  cover: "A slim lead-cased book, dull grey, smaller than a man’s hand is long, lying flat with the dust level on it. Stamped in small square capitals across the front board: VERSES, and beside it a punched numeral. Someone has scratched a tiny fleuron into the lead under the word, very neatly, with the point of a pen-knife."
+  condition: sound
+  colour: "lead grey"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: immovable
+    trigger: carry
+    ends: counter:levitate
+    note: "Nine short poems. Each was entered as it was made, and weighs more than the making."
+yield: { read: 3, shelve: 1 }
+room: lead-stack
+tells: [immovable]
+
+text: |
+  *Of the River.* Below the Hall the river goes / the way a river goes, but slow; / they say the water knows it’s known. / I say the water doesn’t care, / and Gilbert at the next desk writes / my saying so, and then the river, / and then the slowness, yard by yard, / and then how long I sat to look.
+
+  *Of Four o’Clock.* At four the light comes round the Hall / and lies along the south-side desks / as if it meant to read the leaf. / It reads no better than the boys. / It warms the ink, it shows the dust, / it turns the oak boards brown as bread, / and then goes on along the row / and leaves us each a lamp to light / from the one taper Gilbert keeps.
+
+  *Of the Pens.* A hundred pens upon the south, / and more than that upon the north, / and none alike, though all are cut / the same way, from the same grey geese. / Mine scratches. Gilbert’s goes like rain. / The old man’s at the twentieth / hums like a fly against a pane. / We do not talk. The pens talk on, / and all of it, the Barons say, / is going somewhere. So it is.
+
+  *Of my Wife’s Hands.* My wife’s hands at the fire at night / are red with work and smell of bread. / She spreads them to the warmth and turns / them over, as if reading them. / I watch her do it every night. / The clerk who has our street sits by / the settle with his little desk / and writes her hands. He writes them well. / I would not have him write them less.
+
+  *Of What a Verse Weighs.* I asked a wain-clerk once / what one of these poor verses weighs / once it is entered, and he said / that it depends upon the verse. / A good one, more: they read it twice. / A bad one, more, for I think long / about the badness after. So / whichever way I make it, down / it goes. I make it anyway.
+
+  *Of the Dust.* The boy who sweeps the south side sweeps / at six, and has since he was / no taller than his broom, and swears / the dust is heavier each year. / It does not stir. It will not float / up in the four o’clock like dust / in other halls. It lies, and he / must push it like a load of sand / along the boards to the north door.
+
+  *Of Walking Home.* I go home up King Street, where / the houses lean in to the road / as if they had a thing to say. / The road lies lower than the doors. / Each step down from a door is new; / my neighbour cut his own last week, / and we stood looking at it, and / his clerk and mine stood looking too, / and wrote us looking, in the cold.
+
+  *Of Gilbert Norris.* Gilbert, you have had me now / for nineteen years, from my first leaf, / and know more of me than I / could tell my wife on any night. / You know I mind the twentieth’s cough. / You know I think of pears in March. / You know this verse before it’s done / and write it as I make it. You / have someone at your elbow too, / and he has you, and so it goes.
+
+  *Of the Taper.* Gilbert keeps one taper, lit at dawn / and carried down the south side desk by desk. / Each lamp is lit from his, and so I light / mine from his hand, and he lights up the next. / It is the oldest custom in the Hall. / No one remembers who first lit it. / It has not once gone out. We keep it so.
+
+  *Of the Ink-Pots.* Each morning a boy brings pots up from the store / and sets one down beside each desk. / Mine is dry by dinner. Gilbert’s lasts till two. / The boy comes back and takes the dry ones off / and carries them away in a basket like a harvest. / I like the sound of the basket on the stair. / It tells me that the dinner-hour is near.
+
+  *Of the Old Man at the Twentieth.* The old man at the twentieth desk is deaf / and does not know his pen sings, thin and high, on every leaf. / He thinks the sound is in his head. / I have not told him. Gilbert says / it is a kindness. The old man’s clerk / has entered his thinking it, and so / the sound is entered, and the thinking of it, / and I find I like the thinking best.
+
+  *Of the Window to the North.* The great north window has a blind / the colour of old bread, and a cord / that one of the boys swings on at noon / for the pleasure of it, to a kind of rhythm. / The blind goes up and down, and the light with it, / and the whole south side looks up. / Nobody is sharp with him. He is eight. / He is entered swinging, and enjoys that more.
+
+  *Of Crossing on Sundays.* On Sundays I go to my wife’s mother over the river / by the horse-ferry, and the ferryman enters / me as I step down, and the boat, and the water, / and the pie my wife has sent in my hands. / We cross so slowly that the pie goes cold. / Her mother says, You have been long. / I say, It is the river, and she says she knows.
+
+  *Of a Cold Morning.* In January the ink thickens in the horn, / and we sit with our horns inside our coats. / The Hall smells of charcoal and of old breath. / Gilbert’s hands are blue. He writes anyway. / The boy comes with the brazier-pan and sets it down / between my desk and his, and stands there too, / and warms his hands, and is entered warming. / We are all warmed in the book.
+
+  *Of the Dinner Hour.* At twelve the clerks of the south side go down / to the kitchen, and the clerks of the north / go after them, so that the stair is full / in two long lines, like geese. / The cook counts us off by pairs, / and is himself counted by a clerk. / The soup is mutton. It is good. / I give it a clean line in my head.
+
+  *Of a Child’s Question.* My daughter asked me once what I do. / I said I write what other people write. / She asked who writes what I write. / I said a man at the next desk. / She asked who writes him. I told her. / She laughed, and said it was a funny way to keep a house. / I have not found a better answer in the years since.
+
+  *Of the Spring Light.* In April the light comes round at four / and lies a little longer on the south desks, / so that the boys have asked to sit there, / and Gilbert lets them take the stools by turns. / The dust does not rise in it, but lies / like flour on a board, and takes the light / as flour does, and is as beautiful, / and as heavy to sweep.
+
+  *Of Gilbert’s Pen.* Gilbert has cut his pen the same way for nineteen years. / It goes quiet and level. It has never blotted. / He told me once that he cuts it by the sound, / and that I would do better to cut mine by the hand. / I tried, and mine scratches worse. / Gilbert says that is how one knows it is one’s own. / He entered that. I did not mind.
+
+  *Of Not Making One.* Today I made no verse at all. / I sat with nothing in my head / but that I would not make a verse, / and Gilbert entered that, and this, / the not-making, with its length, / and how I held my pen, and how / the four o’clock came round the desks. / It is the heaviest of them all. / I find I do not mind. There, Gilbert.

@@ -1,0 +1,73 @@
+schema: 2
+id: meditations
+kind: book
+status: draft
+title: "The Thoughts of the Emperor M. Aurelius Antoninus"
+title_original: "Τὰ εἰς ἑαυτόν"
+spine: "MARCUS AURELIUS · THOUGHTS"
+author: "Marcus Aurelius"
+date: { year: 175, approx: true, display: "written on campaign, c. 170–180 CE; this translation Boston, 1864" }
+
+stratum: 0
+class: 1
+division: 20
+mark: MAR
+form: ""
+
+language: greek
+physical:
+  dimensions_cm: [17, 11, 2.2]
+  mass_kg: 0.3
+  binding: "a house fair copy: plain dove-grey cloth over boards, the open-hand watermark in every leaf"
+  cover: "A plain dove-grey board, unlettered but for the title stamped in small plain capitals: THE THOUGHTS OF MARCUS AURELIUS. A small book; no ornament."
+  condition: pristine
+  colour: "dove grey"
+
+length: excerpt
+yield: { read: 2, shelve: 1 }
+room: own-timeline-wing
+tells: [imprint-checks]
+source:
+  edition: "The Thoughts of the Emperor M. Aurelius Antoninus, translated by George Long (Boston: Ticknor and Fields, 1864), the American printing of Long's 1862 translation, Book IV, §§ 3, 33, 35, 43 and 49, with §§ 5, 14–17, 20, 22–24, 26, 32, 36, 47, 48 and 50 (pp. 121–139); read from the Internet Archive scan (Google Books copy) and its OCR. Not Project Gutenberg #15877, whose text follows a later revision (e.g. 'Time is a sort of river' for 1864's 'Time is like a river') and names no source edition."
+  url: "https://archive.org/details/thoughtsemperor03longgoog"
+  licence: public-domain
+  translator: "George Long (d. 1879)"
+
+text: |
+  3. Men seek retreats for themselves, houses in the country, sea-shores, and mountains; and thou too art wont to desire such things very much. But this is altogether a mark of the most common sort of men, for it is in thy power whenever thou shalt choose to retire into thyself. For nowhere either with more quiet or more freedom from trouble does a man retire than into his own soul, particularly when he has within him such thoughts that by looking into them he is immediately in perfect tranquillity; and I affirm that tranquillity is nothing else than the good ordering of the mind. Constantly then give to thyself this retreat, and renew thyself; and let thy principles be brief and fundamental, which, as soon as thou shalt recur to them, will be sufficient to cleanse the soul completely, and to send thee back free from all discontent with the things to which thou returnest. […]
+
+  This then remains: Remember to retire into this little territory of thy own, and above all do not distract or strain thyself but be free, and look at things as a man, as a human being, as a citizen, as a mortal. […]
+
+  ---
+
+  5. Death is such as generation is, a mystery of nature; a composition out of the same elements, and a decomposition into the same; and altogether not a thing of which any man should be ashamed, for it is conformable to [the nature of] a reasonable animal, and not contrary to the reason of our constitution.
+  14. Thou existest as a part. Thou shalt disappear in that which produced thee; but rather thou shalt be received back into its seminal principle by transmutation.
+  15. Many grains of frankincense on the same altar: one falls before, another falls after; but it makes no difference.
+  16. Within ten days thou wilt seem a god to those to whom thou art now a beast and an ape, if thou wilt return to thy principles and the worship of reason.
+  17. Do not act as if thou wert going to live ten thousand years. Death hangs over thee. While thou livest, while it is in thy power, be good.
+
+  20. Everything which is in any way beautiful is beautiful in itself, and terminates in itself, not having praise as part of itself. Neither worse then nor better is a thing made by being praised. I affirm this also of the things which are called beautiful by the vulgar, for example, material things and works of art. That which is really beautiful has no need of anything; not more than law, not more than truth, not more than benevolence or modesty. Which of these things is beautiful because it is praised, or spoiled by being blamed? Is such a thing as an emerald made worse than it was, if it is not praised? or gold, ivory, purple, a lyre, a little knife, a flower, a shrub?
+
+  22. Do not be whirled about, but in every movement have respect to justice, and on the occasion of every impression maintain the faculty of comprehension [or understanding].
+  23. Everything harmonizes with me, which is harmonious to thee, O Universe. Nothing for me is too early nor too late, which is in due time for thee. Everything is fruit to me which thy seasons bring, O Nature: from thee are all things, in thee are all things, to thee all things return. The poet says, Dear city of Cecrops; and wilt not thou say, Dear city of Zeus?
+
+  24. Occupy thyself with few things, says the philosopher, if thou wouldst be tranquil.--But consider if it would not be better to say, Do what is necessary, and whatever the reason of the animal which is naturally social requires, and as it requires. For this brings not only the tranquillity which comes from doing well, but also that which comes from doing few things. For the greatest part of what we say and do being unnecessary, if a man takes this away, he will have more leisure and less uneasiness. Accordingly, on every occasion a man should ask himself, Is this one of the unnecessary things? Now a man should take away not only unnecessary acts, but also unnecessary thoughts, for thus superfluous acts will not follow after.
+
+  26. Hast thou seen those things? Look also at these. Do not disturb thyself. Make thyself all simplicity. Does any one do wrong? It is to himself that he does the wrong. Has anything happened to thee? Well; out of the universe from the beginning everything which happens has been apportioned and spun out to thee. In a word, thy life is short. Thou must turn to profit the present by the aid of reason and justice. Be sober in thy relaxation.
+
+  32. Consider, for example, the times of Vespasian. Thou wilt see all these things, people marrying, bringing up children, sick, dying, warring, feasting, trafficking, cultivating the ground, flattering, obstinately arrogant, suspecting, plotting, wishing for some to die, grumbling about the present, loving, heaping up treasure, desiring consulship, kingly power. Well, then, that life of these people no longer exists at all. Again, remove to the times of Trajan. Again, all is the same. Their life too is gone. In like manner view also the other epochs of time and of whole nations, and see how many after great efforts soon fell and were resolved into the elements. But chiefly thou shouldst think of those whom thou hast thyself known distracting themselves about idle things, neglecting to do what was in accordance with their proper constitution, and to hold firmly to this and to be content with it. And herein it is necessary to remember that the attention given to everything has its proper value and proportion. For thus thou wilt not be dissatisfied, if thou appliest thyself to smaller matters no further than is fit.
+
+  33. The words which were formerly familiar are now antiquated: so also the names of those who were famed of old, are now in a manner antiquated, Camillus, Caeso, Volesus, Leonnatus, and a little after also Scipio and Cato, then Augustus, then also Hadrianus and Antoninus. For all things soon pass away and become a mere tale, and complete oblivion soon buries them. And I say this of those who have shone in a wondrous way. For the rest, as soon as they have breathed out their breath, they are gone, and no man speaks of them. And, to conclude the matter, what is even an eternal remembrance? A mere nothing. What then is that about which we ought to employ our serious pains? This one thing, thoughts just, and acts social, and words which never lie, and a disposition which gladly accepts all that happens, as necessary, as usual, as flowing from a principle and source of the same kind.
+
+  35. Everything is only for a day, both that which remembers and that which is remembered.
+
+  36. Observe constantly that all things take place by change, and accustom thyself to consider that the nature of the universe loves nothing so much as to change the things which are and to make new things like them. For everything that exists is in a manner the seed of that which will be. But thou art thinking only of seeds which are cast into the earth or into a womb: but this is a very vulgar notion.
+  47. If any god told thee that thou shalt die to-morrow, or certainly on the day after to-morrow, thou wouldst not care much whether it was on the third day or on the morrow, unless thou wast in the highest degree mean-spirited; for how small is the difference! So think it no great thing to die after as many years as thou canst name rather than to-morrow.
+
+  43. Time is like a river made up of the events which happen, and a violent stream; for as soon as a thing has been seen, it is carried away, and another comes in its place, and this will be carried away too.
+
+  48. Think continually how many physicians are dead after often contracting their eyebrows over the sick; and how many astrologers after predicting with great pretensions the deaths of others; and how many philosophers after endless discourses on death or immortality; how many heroes after killing thousands; and how many tyrants who have used their power over men’s lives with terrible insolence, as if they were immortal; and how many cities are entirely dead, so to speak, Helice and Pompeii and Herculaneum, and others innumerable. Add to the reckoning all whom thou hast known, one after another. One man after burying another has been laid out dead, and another buries him; and all this in a short time. To conclude, always observe how ephemeral and worthless human things are, and what was yesterday a little mucus, to-morrow will be a mummy or ashes. Pass then through this little space of time conformably to nature, and end thy journey in content, as an olive falls off when it is ripe, blessing nature who produced it, and thanking the tree on which it grew.
+
+  49. Be like the promontory against which the waves continually break, but it stands firm and tames the fury of the water around it.
+
+  50. It is a vulgar, but still a useful help towards contempt of death, to pass in review those who have tenaciously stuck to life. What more then have they gained than those who have died early? Certainly they lie in their tombs somewhere at last, Cadicianus, Fabius, Julianus, Lepidus, or any one else like them, who have carried out many to be buried, and then were carried out themselves. Altogether the interval is small [between birth and death]; and consider with how much trouble, and in company with what sort of people, and in what a feeble body, this interval is laboriously passed. Do not then consider life a thing of any value. For look to the immensity of time behind thee, and to the time which is before thee, another boundless space. In this infinity then what is the difference between him who lives three days and him who lives three generations?

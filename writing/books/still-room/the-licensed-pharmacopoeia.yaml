@@ -1,0 +1,72 @@
+schema: 2
+id: the-licensed-pharmacopoeia
+kind: book
+status: draft
+title: "The Licensed Pharmacopoeia of Grown Medicines, Fourth Schedule"
+spine: "MEDICINE"
+author: "the Cultivar Licensing Board, Sheffield"
+date: { year: 2147, display: "Sheffield, 2147" }
+
+stratum: 3
+divergence: { year: 2064, point: "Medicines are bred into common garden plants, and every kitchen grows its own pharmacy." }
+class: 6
+division: 10
+mark: LIC
+form: ""
+
+language: english
+rewrite_of: grown-medicine
+physical:
+  dimensions_cm: [21, 15, 0.8]
+  mass_kg: 0.2
+  binding: "each part a thin book in a white grown laminate, cold and slick to the touch, the Board’s crest printed in cobalt blue; the pages a smooth white leaf-paper bred without veins; a row of sealed blister-pockets inside the back cover, each one empty; MEDICINE in blue type on the spine with an edition star, and the part number in arabic on a small plate at the head of the spine"
+  cover: "A thin, hard, very white cover with a faint sheen like the inside of a shell, cold under the fingers and slightly slippery. At the centre, printed in cobalt blue, the Board’s crest: a potted plant inside a ring of small print, with a licence number beneath it. Along the bottom edge inside the back cover, a row of clear sealed blisters, every one of them empty. On the spine in clean blue capitals, MEDICINE, with a small star. A small plate at the head of the spine carries an arabic number."
+  condition: pristine
+  colour: "white"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: still-room
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  *The Licensed Pharmacopoeia of Grown Medicines. Fourth Schedule, issued by the Cultivar Licensing Board, Sheffield, 2147. Supersedes the Third Schedule in full.* Each entry gives the licensed strain, the dose by the leaf, the annual fee and the sterility certificate. Every plant in this schedule is a medicine. A plant not in it is not a medicine, and is not to be grown as one.
+
+  **Supply.** Licensed cultivars are issued as rooted plants by the dispensary, in a sealed pot bearing the licence number. They are bred sterile: they will not set seed, and will not root from a cutting. A plant that fails is replaced on return of its pot and certificate. A plant that thrives is replaced at the end of its licence year in any case.
+
+  **Schedule 4, item 9. Feverfew 9, licensed strain FF9-4.** One leaf, chewed, for a headache. Two for a temperature. A third leaf is outside the licence, and adverse effects of a third leaf are not covered by the Board. Fee: thirty pounds a year. Sterility certificate 4-2207.
+
+  ---
+
+  **Item 12. Sleepwort ‘Long Night’, licensed strain SL-4.** Keep by the bed, not on it. The scent is the dose, and the licence covers one bedroom. A second bedroom requires a second licence, whoever sleeps in it. Fee: forty pounds a year. Sterility certificate 4-3086.
+
+  **Item 17. Heartsease, licensed strain HS-4.** One leaf daily from forty, on prescription. It flowers violet when the dose is missed. This cultivar does not set seed and will not root from a cutting; attempts to propagate it are an offence. Unlicensed heartsease, of any colour, is to be surrendered at the dispensary. Fee: fifty-five pounds a year. Certificate 4-5190.
+
+  **Item 20. Aloe ‘Kettle’, licensed strain AL-4.** One leaf, split, for a burn or a scald, applied to the skin and not taken. A household may keep two plants under one licence. A third plant is a different licence, whichever of the household tends it. Fee: twenty-five pounds a year. Sterility certificate 4-1142.
+
+  **Item 23. Coughmint, licensed strain CM-4.** Two leaves in a cup of hot water, once or twice daily, for a cough. It is not to be sold to children as a sweetmeat; a note to this effect has been added to the licence following complaints from certain primary schools. Fee: twenty pounds a year. Sterility certificate 4-2894.
+
+  **Item 26. Calendula ‘Graze’, licensed strain CG-4.** Applied to a graze or a minor cut, as a poultice of the flower or a rubbing of the leaf. It is distinguished from the plain marigold by its certificate and not by its appearance, which is the same. Growers who have the plain marigold are advised not to apply it to cuts, and are reminded that the licence does not cover plain marigold. Fee: thirty pounds a year. Certificate 4-3317.
+
+  **Item 31. Pot ginger, licensed strain PG-4.** One leaf, chewed, for travel sickness. Restricted to growers living more than a mile from a transport interchange. The Board’s reasoning has been published and is available on request. Fee: thirty-five pounds a year. Certificate 4-4630.
+
+  **Withdrawn strains.** To be surrendered with Form S4: Feverfew 7 and 8; the open-pollinated heartsease of the Third Schedule; any sleepwort not in its sealed pot; and every strain grown from seed or cutting before the First Schedule, including the strains formerly licensed to the Windowsill Dispensaries of Leeds.
+
+  ---
+
+  **The Windowsill Dispensaries.** Formerly licensed. The Board acknowledges their early work on Feverfew 9 and the heartsease, before licensing. Their premises are closed by order, and their pharmacopoeia, which states that cuttings are free and always have been, is withdrawn. Cuttings were free under the First Schedule. They are not free now, and the Board has found that a pharmacy that grows can be owned perfectly well.
+
+  **On sharing.** Licensed cultivars may not be given, swapped or sold. A neighbour who needs feverfew is to be referred to the dispensary, not to your windowsill. Swap tables, slip exchanges and seed libraries are unlicensed dispensing. The Board reminds growers that every licensed plant is counted, and that the count is checked.
+
+  **Renewal.** Licences run for one year from the date of issue. Notice of renewal is posted to the registered address ninety days before expiry, and is not repeated. A licence not renewed in time lapses, and the plants it covers are to be surrendered under Form S4 within fourteen days. The Board acknowledges that this will sometimes be inconvenient. It does not acknowledge that it will be unfair.
+
+  **Inspection.** Licensed premises may be inspected by an officer of the Board at any reasonable hour, with notice of not less than two days. The officer will count the plants, read their pot numbers, and check the certificates. An officer may not take a cutting. Officers who have been offered a cutting by a grower are advised to report it, and growers are advised not to offer.
+
+  **Surrender.** Bring the plant in its own soil, with Form S4. A licensed replacement is issued without charge for its first year. Surrendered plants are not destroyed. They are kept in the Board’s glasshouse at Sheffield, under licence, in rows, and may be visited by their former growers by appointment, on Tuesdays.
+
+  **Appeal.** A grower who believes a plant was surrendered in error may appeal to the Board in writing within thirty days, on Form A4, with the pot and the certificate and the plant’s full history. Appeals are heard on the first Thursday of the month. The Board has upheld a number of appeals in principle. It has not yet upheld one in practice, but this is not a reason to refrain.
+variants:
+  - paragraph: 5
+    text: |
+      **Item 17. Heartsease, licensed strain HS-4.** One leaf daily from forty, on prescription. It flowers violet when the dose is taken. This cultivar does not set seed and will not root from a cutting; attempts to propagate it are an offence. Unlicensed heartsease, of any colour, is to be surrendered at the dispensary. Fee: fifty-five pounds a year. Certificate 4-5190.

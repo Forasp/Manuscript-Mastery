@@ -1,0 +1,77 @@
+schema: 2
+id: yusufs-shop-accounts-1
+kind: book
+status: draft
+review: [arabic-reader]
+title: "Accounts Kept as in the Shop, in Prices Nobody Pays, Part I"
+spine: "ACCOUNTS"
+author: "Yusuf ibn Haddad al-Warraq, the Fifth Keeper"
+date: { year: null, display: "the Margin, the Fifth Keeping" }
+
+stratum: 0
+class: 0
+division: 20
+mark: YUS
+form: ""
+
+language: arabic
+physical:
+  dimensions_cm: [24, 16, 2.5]
+  mass_kg: 0.35
+  binding: "twenty quires of burnished cream paper, Of Paper, Ink and Reeds, each folded and sewn on its own and laid loose in a wrapper of red leather with a fore-edge flap that tucks in, as the paper-sellers kept their day-books; a quick, elegant copyist’s hand in black, every sum in red but one; the house’s open-hand watermark in the lower margin of every leaf; each quire’s numeral (I.1 to I.20) written on its first leaf"
+  cover: "A soft wrapper of red leather, rubbed pink at the corners, its pointed fore-edge flap tucked in across the front and worn shiny where a thumb opens it. Four loose quires of cream paper sit inside, their edges not quite square with one another. A paper label on the flap, lettered in a quick sloping hand: ACCOUNTS."
+  condition: worn
+  colour: "red"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+set: { id: yusufs-shop-accounts, index: 1, of: 2 }
+room: keepers-quarters
+tells: [imprint-checks]
+
+text: |
+  *Accounts of what I have taken from the stores of this house, headed as accounts are headed at home, and kept as in the shop. The first part: of paper, ink and reeds.* I kept my father’s books from the age of twelve, and a shop’s accounts are the habit of a hand, like the slant of a nib. A guest does not count the bread. A merchant does. I am both, and I count it.
+
+  Paper of the Samarqand make, five quires, for the copying of the book of travels: at the price in the street, a quarter of a dinar and a little. Paid: nothing, to nobody. Entered all the same. A merchant who stops keeping accounts because nobody asks for them has stopped being a merchant.
+
+  Paper of the common Egyptian sort, two quires, for drafts and sums: at the price in the street, a few dirhams, which is what my father charged the schoolmasters and what they complained of. The house’s common paper is better than ours was. I did not ask for better, so I have entered it at ours.
+
+  ---
+
+  Ink, black, of soot and gum, one jar stopped with wax, from the stores: two dirhams. It flows like a man who has been paid in advance. A good ink is half the copy. The other half is the copyist, who is not paid at all, and does not mind.
+
+  Ink, red, a small jar, for the sums of these accounts: one dirham. It is a strange thing to enter the red ink with the red ink. I have entered it in black, to be fair to it.
+
+  Reeds from the pen-chest in the White Room, a dozen, cured and brown: at the street price, almost nothing, which is what reeds cost and why nobody counts them. I count them. The chest is as full as it was. I do not look into how.
+
+  ---
+
+  A knife for the reed, of good steel, found with the reeds: entered at the price of the knife-sellers’ market, half a dinar, for a knife like this one I could not have afforded at home. Used for nothing but the reed. Not for fruit. I have been tempted by a fig, and resisted, and entered the resisting nowhere, since it was free.
+
+  Silk, raw, a tuft, for the inkwell: a carat. Sand, fine, a small bag, for drying the page: almost nothing, though this is the only sand in a house without a road. A stone for burnishing, smooth as a fig: a dinar, at home. I burnished four sheets with it, and they shone like a judge’s sleeve.
+
+  Paper of the great Baghdadi size, two sheets, for nothing. I wanted to see whether the house would give them. It did. I have entered them at full price, and I am ashamed, and they are very fine, and they are under the other paper where I need not look at them.
+
+  ---
+
+  Paper spoiled in the copying: one sheet, where the reed ran at the end of a long night. Entered against myself, at the price of the street. The house does not charge for spoiling. My father did. He charged me, when I was a boy, and I paid him in sweeping, and the shop was the cleanest in the street.
+
+  Pumice, a lump, ground to a powder and kept in a twist of cloth, for rubbing the page where the reed would otherwise skate: a quarter of a dirham. The shop kept a bowl of it by the door, and a customer who asked for it was either a copyist or a man pretending to be one. I know the price of pumice better than the stores do. Entered, with the cloth.
+
+  A ruling-board, a thin plank strung across with threads at the width of a line, for laying the sheet on and pressing the lines into it: a dinar, at the carpenters’ market, for a board that the copyists of our quarter would lend one another and quarrel over. I ruled a sheet and held it to the window, and the lines stood out like the furrows of a good field. It is the only field I have ever worked. I have put it away beside the knife, so that the board and the reed and the knife may keep one another’s company.
+
+  A whetstone, fine-grained and the length of a finger, for the knife: a dirham. A knife that is not whetted is a stick with an opinion. I have whetted mine on the first morning of each month, so that the cutting of a reed never begins with an apology. The stone came from the stores as flat as a table, and I have already worn a shallow dip in its middle, which is how a whetstone shows that it is used.
+
+  A pen-case of wood inlaid with bone, long and narrow, with a small well let into one end, for the reeds, the knife and a stub of red: a dinar and a half, at the price of the binders’ best work. It was found in the White Room under the reeds, with nothing in it but a smell of old wax. I carry it from room to room as I wear my turban, and feel half dressed without either.
+
+  Cloth, coarse, for wrapping the finished quires: one length, a dirham. Twine, a hank, for tying them: almost nothing, which is what twine costs and why it vanishes. I have wrapped and tied the pages of the book of travels twice, once to see how it looked, and once because it looked well. The shop would have charged the customer for the wrapping, and he would have paid it gladly.
+
+  Stones, three, smooth and flat, to hold the sheets down when I turn in my seat and my sleeve goes across the table: nothing, in the street, where a boy will fetch them for a copper. Entered at a copper each. Paid: nothing. I have set one on a corner of the sheet, one on another, and the third on my knee, where it is the heaviest and the least use.
+
+  A pair of small shears, for squaring the edges of a quire: a dirham, at the price of the cutlers’ lane. A quire squared is a quire half sold. The house’s quires came square already, which I have entered as a courtesy and squared all the same, from habit.
+
+  Wax, a cake, yellow and smelling of bees, for the stopper of the ink jar and for nothing else: half a dirham. I entered the jar above and not its stopper, and a careful man does not leave a thing standing on one leg. At home we sold it by the cake to the clerks who sealed their papers with it. Here I seal nothing, and the cake is the smallest it has been.
+
+  Carried, from the leaves above: two dinars and a half, and dirhams that I will not trouble a dinar with. Paid: nothing. In the street, a man who owed this much would cross to the other side when he saw me coming. Here there is no other side, and I cross to nothing.
+
+  Here ends the part of paper, ink and reeds. Owed to the house, by the street: two dinars, a half, the dirhams and a carat, the carat being the paper of these accounts, which I had forgotten. In red. Under it, in black: *paid, nothing.* I have laid the sum on the long table, out of courtesy. The house made no remark. A good shopkeeper does not remind a good customer.

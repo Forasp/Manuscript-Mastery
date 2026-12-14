@@ -1,0 +1,85 @@
+schema: 2
+id: a-consilium-on-failing-sight
+kind: book
+status: draft
+title: "A Consilium on Sight That Fails with Age, with the Ordering of Reading-Glasses, Written for a Notary of Modena by a Doctoress of Bologna"
+spine: "CONSILIUM"
+author: "Maestra Benvenuta Piatesi, doctoress, reading physic in the schools of Bologna"
+date: { year: 1352, display: "Bologna, 1352" }
+
+stratum: 2
+divergence: { year: 1290, point: "Bologna admits women to its schools from 1290, and within a century half the doctors of Europe are women." }
+class: 6
+division: 50
+mark: PIA
+form: ""
+
+language: latin
+physical:
+  dimensions_cm: [22, 15, 1.5]
+  mass_kg: 0.3
+  binding: "a slim book in limp white tawed leather, sewn on two thongs, a fore-edge flap with a horn toggle; the leaves of paper written in a neat Bolognese hand in brown ink, the headings in red; CONSILIUM in red on a vellum label down the spine, and the part number in arabic on a small plate at the head of the spine"
+  cover: "A soft, pale book in white tawed leather gone the colour of old cream at the edges, the flap folded over the fore-edge and held shut by a little toggle of horn through a loop. Two thong-ends show at the spine where the sewing comes through. A narrow vellum label runs down the spine, lettered CONSILIUM in a clear red book-hand. The front is plain, with a faint ring pressed into it where a pair of round spectacles once lay on top."
+  condition: sound
+  colour: "white"
+
+length: excerpt
+effects: []
+yield: { read: 4, shelve: 1 }
+room: lens-room
+tells: [imprint-wrong]
+
+text: |
+  *To the honourable Ser Iacopo, notary of Modena, from Benvenuta Piatesi, who reads physic in the schools of Bologna, greeting.* I answer in the form of the schools, as you asked: the case, its causes, the regimen, and a counsel.
+
+  *The case.* A notary of sixty-two years, sound in his humours and moderate at table, who has drawn contracts these forty years, finds that the letters run together at the end of the day and stand apart in the morning, and that his arm is no longer long enough.
+
+  You write that your physician, Maestra Contessa of Modena, has bled you twice for it without amendment. I write to her by the same carrier, and say what I say here: this is the common complaint of men and women past fifty, and no fault of your humours, which are sound. Keep your blood.
+
+  ---
+
+  *The causes, as the authorities have them.* Some hold that sight goes out from the eye as a ray, and some that the likeness of the thing comes in to the eye. We dispute it in the schools, and I have disputed it on both sides, and been given the prize for each.
+
+  In age, they say, the power of sight grows thin and the crystalline humour stiffens, as the wax of an old seal stiffens, so that it will not take a near impression though it takes a far one well. Whichever school you hold to, the counsel is the same: my comfort as a physician, my despair as a disputant.
+
+  *The causes, as I have seen them.* I have seen it in weavers and goldsmiths, in nuns who embroider, and in myself. It comes to those who work near and to those who never do. It comes to everyone who lives long enough, and is a small price for the living.
+
+  ---
+
+  *The regimen.* Of the six things not natural, three concern you. The air: read where no brazier has burned. Sleep: do not read late. Rest: after an hour, look at something far, a tower or a hill, for as long as it takes to sand a page.
+
+  Read before noon, the light coming over your left shoulder onto the page and never into your face. A north window is best: the same light all day, and no glare. Candlelight is the worst light for a notary: it is yellow and it trembles, and it makes a forger’s hand look like your own.
+
+  Have your clerk read the long contracts to you while you follow with a finger. You lose nothing, and he gains much: in ten years he will be a notary who has heard more contracts than he could ever have read. Old masters have their lectures read for them; I have read them, and been glad of the fee.
+
+  ---
+
+  *The counsel.* Now the thing you did not ask for. Send to Venice for a pair of the round glasses for old eyes: two discs of clear glass, thick in the middle and thin at the rim, set in rims of bone and joined by a rivet above the nose. They make the letters larger, so that the arm need not be long.
+
+  I have worn a pair these ten years, and I recommend them as I recommend nothing in Galen. They do not cure; they correct. They do not touch the humours, which is why physicians fond of the humours are not fond of them. Maestra Contessa will dislike them. I enclose a word to soften her.
+
+  *Of ordering them.* Do not buy from a pedlar at the fair, who will sell you window-glass rubbed on a doorstep. Write to the spectacle-makers of Venice, who have their own rules, and give your age, and how far off you would hold the page if your arm were long enough.
+
+  ---
+
+  They will send two or three pairs to try, against a small deposit. Try them at your window in the morning, on a contract you know, and keep the pair that lets you read it where you would choose. Not the strongest: the strongest makes the letters large and the room swim.
+
+  You will feel foolish in them for a month. Notaries are watched, and a notary in spectacles is watched more. Wear them at your desk and take them off in the piazza. In a year nobody in Modena will remark on them, and in two your colleagues will stop you in the piazza to ask where you sent.
+
+  *Of what will be said against them.* Some will tell you that the glasses weaken the eye by leaning on it, as a lame man’s staff is said to weaken his leg. I have asked those who say so to name one person whose sight failed the faster for wearing them, and was given a cousin, who was ninety. Nobody says that shoes weaken the foot, and the glass does for the eye at evening what the shoe does for the foot in the street.
+
+  *Of the keeping of them.* Keep the pair in a case of leather or of horn, and not in your sleeve, where thread and sand will wear the discs, nor on the desk, where a sleeve will sweep them to the floor. Wipe them with clean linen and never with a thumb. If the rivet loosens, take them to a smith of small work before it drops, for I have seen a good pair lost down the gutter of the Strada Maggiore because their owner was sure they would hold until Sunday.
+
+  *Of a second pair.* Order two when you order one, and keep the second in the strongbox with the seals. A disc may chip and a rivet may fail, and Venice is a week from Modena by the carrier, with the roads as they are in spring. A notary without his glasses for a week either sits idle or signs what he has not read, and I would not choose between those for you.
+
+  *Of lending.* Do not lend them to your clerk to try, nor to the notary next door, nor to the bishop’s chaplain, who will ask. A glass fitted to one pair of eyes is a vexation to another, and a young man who looks through it will complain of dizziness and tell the town that the glasses are poison. Only the man in whose eyes the letters have gone soft should put them on.
+
+  *Of the hard reading.* Keep the hard documents for the morning: the wills in the old abbreviations, the boundaries of fields, the sums in Roman figures. Do your signing in the morning too, with the glasses on your nose and not in your pocket. The notary who signs at dusk is the notary I am asked to give opinions about, in the matter of a disputed will, at four lire the day.
+
+  *Of a case I saw.* A nun of a house in this city, an embroiderer, came to me at fifty-eight, having put down her work two years before and been thought by her sisters to be losing her wits, so slowly had she stopped. She had lost only the near. A pair of the round glasses from Venice, which the abbess paid for after much prayer and some arithmetic, gave her back her needle, and she has since worked an altar-cloth with a hundred and twelve birds and counts them aloud to visitors.
+
+  *What I ask in return.* Write to me after the month at the house by San Procolo, by the Modena carrier who lodges at the sign of the Keys, and tell me three things: how far from the eye you hold a page now, whether the letters still run together at the day’s end, and what your colleagues said in the piazza. The first two I ask as a physician, and the third as one who has never been to Modena and would like to. Maestra Contessa shall have a copy of the answer, and the benefit of the third.
+
+  ---
+
+  I commend you to God and to good light. If the glasses do not serve, write again, and I will come to Modena when the schools rise for the summer, for I have a sister there. *Given at Bologna, in the house by San Procolo, in the year of grace 1352.*

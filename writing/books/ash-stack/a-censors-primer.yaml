@@ -1,0 +1,66 @@
+schema: 2
+id: a-censors-primer
+kind: book
+status: draft
+title: "A Primer for Censors"
+spine: "PRIMER FOR CENSORS"
+author: "The Academy of the Flame"
+date: { year: 852, approx: true, display: "the Academy of the Flame, about the 900th year of the Fire; the fortieth copying" }
+
+stratum: 4
+class: 2
+division: 40
+mark: CEN
+form: ""
+
+language: pyre-script
+physical:
+  dimensions_cm: [16, 11, 1.4]
+  mass_kg: 0.17
+  binding: "a pupil’s handbook in limp red-dyed leather, sewn through the fold, with a loop of cord at the spine for hanging from a belt; the corners rounded with use; the fore-edge scorched black and still faintly smoking"
+  cover: "A small, plump handbook in limp leather dyed a cheerful red, rubbed pink at the corners, with a loop of plaited cord sewn into the spine so it could hang from a pupil’s belt. Stamped on the front in gilt gone brown: a little brazier with three neat flames, drawn like a child’s sun. The fore-edge is charred black, and a faint curl of smoke lifts from it whenever it is moved."
+  condition: worn
+  colour: "faded red"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: hot
+    trigger: carry
+    ends: counter:douse
+    note: "Too hot to hold: the hand lets go of it at once. It still wants a brazier. Douse cools it until it is shelved."
+yield: { read: 2, shelve: 1 }
+room: ash-stack
+found_in: chandlery
+tells: [hot]
+
+text: |
+  **A Primer for Censors**, set by the Academy of the Flame for its first-year pupils. One answer a day!
+
+  *What is a Censor?* One who reads a book to its end, then gives it to the fire, and is given what was in it.
+
+  *Why must we read it first?* Because the fire gives you only what you could have read. A Censor who burns a book unread is warm, and nothing else.
+
+  *Is the book lost?* No! It is in you now, and safer there than on any shelf, where damp and mice could have it.
+
+  *How long must a book be?* As long as it is! A short book read well is worth more than a long book read badly, and there are pupils at the Academy who took a single leaf in their first year and were glad of it all their lives. Nobody counts leaves but the tender, and he counts only to know when to look up.
+
+  *What if a leaf is dull?* Read it all the same. The dull leaves are in the book too, and the fire does not pass over them on your account. Your master will tell you that the dullest leaf of her first year was the one she wanted most in her fortieth.
+
+  *What do we say at the brazier?* Thank you.
+
+  *And if we come to a book we like?* Then we are lucky, for we shall keep it always.
+
+  *May we tell a friend what we have taken?* Yes, in the yard, afterwards, and not in the reading-hall, where we are silent. What a Censor has taken may be said aloud as often as she likes, and a friend who has heard it will know something of it. You will have all of it, and that is a good deal to have.
+
+  *What if we cannot read a book?* Say so at once, and say which leaf. Your master will find someone who can, and the book will wait in the chest until she is found. A book nobody can read is never given to the fire, because nobody would be given anything.
+
+  *Why do we wear the Primer at the belt?* So that it is there when we want it, and so that the little ones, seeing the red cover, know a first-year and are kind to her. A pupil who loses hers is given another by the Rector, and is not scolded. She learns that evening’s answer twice, which is thought punishment enough.
+
+  *What is a brazier-house?* It is the house in each district with a brazier on its porch, where the district Censor reads and gives what she has read. Anyone may come and sit on the benches. Many old people come on market days, and bring their own cushions, and fall asleep in the warm.
+
+  *Is the book hurt?* No! A book is not a thing that can be hurt, only a thing that can be wasted, and nothing is wasted that has been read to its end. The Censor says thank you, and the book is in her, and she will tell you what was in it if you ask her kindly. Ask her at supper, when she is in a good temper.
+
+  *Does a Censor forget what she has taken?* Never, though she may be slow to find it, as you are slow to find your own grandmother’s name when you are tired. The master of the hall says a Censor’s head is like a cupboard in an old house: everything is there, and it is quite right to open the doors one at a time.
+
+  *What did people do with books before the Fire?* They put them on shelves and went away and left them. Nobody can say why.

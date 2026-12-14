@@ -1,0 +1,67 @@
+schema: 2
+id: the-night-sonnets
+kind: book
+status: checked
+title: "The Night Sonnets"
+title_original: "Les Sonnets de la nuit"
+author: "Hélène Sorbier"
+date: { year: 1702, display: "Paris, 1702" }
+
+stratum: 2
+divergence: { year: 1667, point: "Paris never lights its streets; the night is left to itself." }
+class: 8
+division: 20
+mark: SOR
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [14.5, 8.5, 1.4]
+  mass_kg: 0.13
+  binding: "black morocco over pasteboard, a single gilt fillet, endpapers of deep blue paste-paper flecked with silver"
+  cover: "A small duodecimo in soft black morocco that seems to drink the lamplight. A thin gilt line borders the front, and at its centre is a tiny blind-stamped window with its shutters closed. The title, LES SONNETS DE LA NUIT, is stamped black on black and only shows when the book is tilted towards a light."
+  condition: sound
+  colour: "black"
+
+length: fragment
+effects:
+  - kind: curse
+    id: darkens
+    trigger: open
+    ends: shelve
+    note: "While it is open the lamps burn lower, as though the room had been asked, politely, to go dark."
+yield: { read: 2, shelve: 1 }
+puzzles: [reading-room.gallery-reach, reading-room.lamp-writing]
+room: reading-room
+found_in: reading-room
+teaches: [curse:darkens-shelve]
+teaches_at: { "curse:darkens-shelve": 4 }
+tells: [imprint-wrong]
+
+marginalia:
+  - hand: green
+    after_paragraph: 4
+    text: "Puts the lamps down whenever it’s open. Shelve it and it behaves."
+
+text: |
+  ## To the City, Unlit
+
+  They say that other cities, after dark,
+  hang up a flame at every corner-stone,
+  and walk their streets as if they walked alone
+  through their own rooms. We keep no borrowed spark.
+  The river is a sound; its patient arc
+  is guessed, not seen; each bridge is learned by bone;
+  and every face that passes stays unknown
+  until it speaks to us, or till the lark.
+
+  O city of the unlit, keep your night.
+  Let other towns grow tame beneath their light.
+  I’d sooner lose my way in you, and stay
+  where nothing has a shape, where all is near,
+  where I am only voice, and hand, and ear,
+  and pray, some nights, the dawn will stay away.
+
+  ---
+
+  Printed at Paris by daylight, rue Saint-Jacques, 1702, and sold before the evening bell, as the lamp-laws of 1667 require.

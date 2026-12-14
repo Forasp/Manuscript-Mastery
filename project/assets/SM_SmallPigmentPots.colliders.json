@@ -1,0 +1,71 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_SmallPigmentPots_0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.267695,
+        0.020037,
+        0.195624
+      ],
+      "pos": [
+        -0.000144,
+        0.02033,
+        0.001664
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_SmallPigmentPots_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.271578,
+        0.019891,
+        0.195954
+      ],
+      "pos": [
+        0.000147,
+        0.06055,
+        -0.001558
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_SmallPigmentPots_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.263088,
+        0.019789,
+        0.145526
+      ],
+      "pos": [
+        -0.000213,
+        0.100726,
+        0.043481
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

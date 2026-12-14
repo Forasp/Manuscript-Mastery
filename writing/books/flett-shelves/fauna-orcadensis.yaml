@@ -1,0 +1,78 @@
+schema: 2
+id: fauna-orcadensis
+kind: book
+status: draft
+review: [orcadian-reader]
+title: "Fauna Orcadensis"
+spine: "1928 · FAUNA ORCADENSIS · LOW"
+author: "George Low"
+date: { year: 1813, display: "written in Orkney before 1795; first printed Edinburgh, 1813" }
+shelf_year: 1928
+
+stratum: 0
+class: 5
+division: 90
+mark: LOW
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [28, 22, 2.5]
+  mass_kg: 0.95
+  binding: "a house fair copy: plain sea-grey cloth over boards, the open-hand watermark in every leaf; set page for page as the Edinburgh printing of 1813 was, a tall book in boards with wide margins, each species under its italic heading and its list of names in small type"
+  cover: "A tall plain board in sea-grey cloth, new, with square sharp corners. Stamped in small plain capitals: FAUNA ORCADENSIS. Below, smaller: GEORGE LOW. At the foot of the spine, larger than the rest, the shelf year: 1928. The title page inside keeps the true imprint: Edinburgh, Archibald Constable and Company, 1813."
+  condition: pristine
+  colour: "sea grey"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: flett-shelves
+tells: [imprint-checks]
+source:
+  edition: "George Low, Fauna Orcadensis: or, the Natural History of the Quadrupeds, Birds, Reptiles, and Fishes, of Orkney and Shetland, from a manuscript in the possession of Wm. Elford Leach (Edinburgh: printed by George Ramsay and Company for Archibald Constable and Company, 1813), first edition; the Common Seal (pp. 15–16), the Puffin (pp. 101–102), the Black Guillemote and the close of the guillemots (pp. 105–107), the Stormfinch (p. 130); and, added later, the Common Seal (pp. 17–18), the Black Guillemote (pp. 105–106), the Great Black and White Gull (p. 116), the Tarrock or kittiwake (pp. 123–124) and the Greater Tern (pp. 125–126); read from the Internet Archive scan (MBLWHOI Library copy) and its OCR, every page of the excerpt checked against the page images except pp. 116 and 125–126, which rest on the OCR text only."
+  url: "https://archive.org/details/faunaorcadensiso00lowg"
+  licence: public-domain
+  translator: "none; editor William Elford Leach (d. 1836), whose Advertisement is not used; a few corrections in the manuscript by Thomas Pennant (d. 1798)"
+
+text: |
+  *Fauna Orcadensis: or, the Natural History of the Quadrupeds, Birds, Reptiles, and Fishes, of Orkney and Shetland. By the Rev. George Low, Minister of Birsa and Haray. Edinburgh, 1813.*
+
+  ## The Common Seal. […] *Orc.* Selch, or Selchy.
+
+  Seals with us are very numerous, especially in the desert isles, or sea rocks, that are separated from the land; here they lie, while the sea is low, in droves, and in season bring forth their young. […]
+
+  The seal swims with vast rapidity, and before a gale of wind is full of frolic, jumping and tumbling about, sometimes wholly throwing itself above water, performing many awkward gambols, and at last retiring to its wonted rock, or cavern, which it keeps possession of (if undisturbed by man), from its own species (I have seen them often pushing one another down), and there continues till the storm is over. Seals seem to have a great deal of curiosity: if people are passing in boats, they often come quite close up to the boat, and stare at them, following for a long time together; if people are speaking loud, they seem to wonder what may be the matter. The church of Hoy, in Orkney, is situated near a small sandy bay, much frequented by these creatures; and I observed when the bell rung for divine service, all the seals within hearing swam directly for the shore, and kept looking about them, as if surprised, rather than frighted; and in this manner continued to wonder, as long as the bell rung.
+
+  Numbers of seals are yearly caught about our coasts, […] for the sake chiefly of the skins and oil, though I am credibly informed, in North Ronaldsha they take them for another purpose, namely, for eating; and they say they make good ham. I have seen numbers of them cut up, and have no doubt but the young ones may eat tolerably well, but the large and old ones must be very ordinary feeding, because the flesh is both black and very coarse-grained. […] Our tanners dress the seal's skin both for shoes and breeches, but they do not answer very well for the former, being soft and spongy; when properly managed do well for breeches. They are likewise dressed with the hair on, for saddle-covers, and I have seen very beautiful ones made into waistcoats.
+
+  Seals seem to be subject to a plague, or murrain. About four years ago they drove ashore round our coasts in scores; likewise in Caithness many of them were found dead. They were observed to cough much, make a sort of plaintive noise, and when they died and drove ashore were much swelled, and appeared as if very fat, […] The places where seals abound most in Orkney are, the Skerries of Hoy, North Ronaldsha, and others of the north isles; the Barrel of Butter, Pightland Skerries, and several other holms of the south division of the islands; but they are to be found round all the flatter coasts, and the caverns of the sea.
+
+  ## The Puffin. […] *Orc.* Tommy-noddy, Tommy.
+
+  Found very frequent with congenerous birds in our rocks; builds its nest under ground; like the others lays but one egg. […]
+
+  This, too, is one of the birds for which our rock-men venture life and limbs. The flesh is very rank and fishy tasted. It takes flight with great difficulty, and is often run down with boats, but can fly very well when it once gets wing. Our people take these from their holes with a stick, at the point of which is an iron hook; but they must take great care both of this and the former, for they bite very severely, and the form of the bill makes the impression still more strong.
+
+  ## The Black Guillemote. […] *Orc.* Taisté.
+
+  This Guillemote differs in its history from the rest; they all go off from us in the winter season, leaving our rocks bare and barren, but this keeps constantly with us for the whole year, continually to be found in our sounds, fishing all weathers.
+
+  The length of this species is fifteen inches and a half, breadth twenty-two, weight […] ounces; the bill is slender, but strong and sharp, the colour black; the whole inside of the mouth of a deep orange-red; the whole plumage is black, except the speculum of the wing and the inner coverts, with a very small spot under each eye, which are all white. In this, as well as all the water-fowl, the feathers are very thick and close, always damp with the quantity of oil which the bird takes care to anoint them with, to keep off the cold and water. This gives the feathers a very rank smell, and makes them unfit for the purposes of bedding, for which they would otherwise be excellent; but these are invincible obstacles to their being used to these purposes, as no method has yet been hit upon to clear them from the smell and dampness. The taisté build in holes of the earth; like the rest lays but one egg. These birds are found in the winter-time almost wholly gray, and others spotted about the head, neck, and back, with that colour; but whether they change colour in winter, and put on this as the dress of the season, or if it is the last year's brood not yet arrived at their proper colours, I am uncertain; one thing I am certain of, that I have seen them of both colours late in the winter, and early in the spring, so that, in my opinion, the change is not universal, or perhaps it is but in the hardest winters where this happens in general.
+
+  Before I dismiss this genus, I must take notice of one particular which I have often observed, and no doubt has been so by others before now, and this is, that all these birds make use of their wings below water in the same manner as a swimmer uses his arms, the strokes of which answer to those of his legs; just so the auk, the puffin, the guillemotes, and no doubt the divers use their wings, the strokes of which exactly correspond with those of their feet, and by this means make vast way in the water, and no doubt are of great service to them in their ascent from the bottom, as these are not furnished with an apparatus for this purpose like the fishes; but however this is, the above may be easily observed by any one upon throwing a stone over the rock where they haunt, when he will see those that dive striking alternately with wings and legs, till the depth of water hides them from his sight.
+
+  These birds, except the taisté, all retire from us in winter, and come again in spring. The country people say they keep to a day almost in their exits and returns; however, this, I dare say, depends much upon the weather, as is the case with […] the nestling of small birds, and the springing, leafing, and blowing of plants.
+
+  It is from these things the universal almanack is to be drawn, and from these many of our rural observers will draw as certain notions, as the greatest philosophers with all their learning.
+
+  This is the largest of the gull-kind which is found in these seas, or round the whole country. It continues here the whole year; builds on the insulated rocks round the shores, and sometimes on the shelves. It is very ravenous, as much so as an eagle, only it meddles not with lambs or poultry, but for carrion and garbage none is more so. It beats away the smaller gulls from any fish which may happen to be thrown ashore, and seizes the whole prey to itself; but if it misses of this, sits down contentedly to a piece of dead horse if it can get it.
+
+  This is the most frequent of the kind in Orkney; cover the whole rocks in summer that at a great distance they appear white with them; they sit in tiers over one another, as thick as one can press to one another; often appear at the face of these precipices like a cloud, and fill the air with their cry, which is the word kittiwake often repeated, whence the name. The colours of this, as well as the rest, differ much according to age, sex, and I think season, sometimes spotted and blotched about the wings and head with black; however, an old bird has the whole body, except the back and wings, white; the latter gray, the tips of the five first quill feathers black, with a white spot; the legs dusky, with only three toes; the back toe wanting, and only a knob in its place. These birds are much sought after in many places for eating, and the young are said to be tolerable, but all the gull-kind are wild and fishy tasted.
+
+  This bird only appears here in summer, and leaves us in winter; it comes in May, and departs when breeding-time is over. […] These build in vast numbers in the uninhabited isles of Orkney, and in the holms of the lakes; are seen in vast numbers all along the sea-side, and edges of the lakes, fishing; they hover a little over the water, and suddenly dart down on any small fish they observe. This bird may be said to be the arctic gull's provider, for no sooner does it catch a small fish but it utters a particular cry, which the other (who is commonly on the watch) no sooner hears, but he immediately pursues and forces it to drop the prey, which he as nimbly catches; often too does he intercept the tern while it carries home, for a long way, a small provision in its bill for its family, but this merciless invader seizes all, and renders the longest journeys often useless. These birds come about the same time, and withdraw together, but whether their place of retirement is the same I am unacquainted.
+
+  ## The Stormfinch. […] *Orc.* Alamouti.
+
+  The Stormfinch is very frequent in all the seas round Orkney. I met with it in Stronsa Frith and elsewhere; but it never approaches the shore except in the breeding-season. This is performed in the rocks and uninhabited isles; and as soon as this is over, it betakes itself to sea, and we never see it till that time twelvemonth.
+
+  Our fishermen often fall in with the stormfinch at sea, but they do not like them, for they are sure of a gust of wind immediately to follow as often as they approach the land.

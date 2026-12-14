@@ -1,0 +1,78 @@
+schema: 2
+id: the-physic-garden-of-the-doctoresses
+kind: book
+status: draft
+title: "A Catalogue of the Plants Growing in the Physic Garden of the Doctoresses at Bologna, Bed by Bed"
+title_original: "Catalogus plantarum quae in horto medico doctricum Bononiae nascuntur, per areolas"
+spine: "PHYSIC GARDEN"
+author: "Maestra Benedetta Fabbri, prefect of the physic garden"
+date: { year: 1640, display: "Bologna, 1640" }
+
+stratum: 2
+divergence: { year: 1290, point: "Bologna admits women to its schools from 1290, and within a century half the doctors of Europe are women." }
+class: 0
+division: 60
+mark: FAB
+form: q
+
+language: latin
+physical:
+  dimensions_cm: [24, 18, 1.4]
+  mass_kg: 0.36
+  binding: "a quarto in limp vellum stained faintly with earth at the lower edge, the beds drawn as a plan on the first opening in brown ink with a wash of ochre, each bed's plants listed below it; PHYSIC GARDEN in brown ink on the spine, and the part number in arabic on a small plate at the head of the spine"
+  cover: "A soft quarto in limp vellum the colour of old cream, the flaps a little cockled, and along the lower edge a faint brown tide-line of dried earth where it has been set down in a garden bed more than once. No title on the front. Inside, across the first opening, a plan of a long walled garden in brown ink washed with ochre, the beds laid either side of one walk, each lettered in a small round hand. PHYSIC GARDEN in brown ink on the spine."
+  condition: worn
+  colour: "cream"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: catalogue-hall
+tells: [imprint-wrong]
+
+text: |
+  *A catalogue of the plants growing in the physic garden of the College of Arts and Medicine at Bologna, which the city calls the Doctoresses’ Garden, set down bed by bed as they stand in the spring of 1640, for the students of the first year, the class mixed as usual; by Maestra Benedetta Fabbri, prefect of the garden.* Bring this book into the garden. It is meant to get earth on it.
+
+  Why the city calls it so. In the year of the great mortality the apothecaries’ shelves were empty, and the doctoresses of the College dug this ground behind the schools in a single spring, to grow what could not be bought. The doctors of the College have dug in it ever since, men and women both. The city has never troubled to change the name, and the College has never asked it to.
+
+  The plan on the first opening shows the garden as it lies: a long walled oblong, one gravel walk down the middle, the beds either side, the well at the gate end. Each bed is drawn with its plants written below it. Walk the beds in the order of this book, which is the order of the walk, and you will come to the poisons near the end, which is deliberate.
+
+  ---
+
+  The bed of the simples, by the gate. Sage, rue, fennel, hyssop, betony, marjoram. The first-year students learn these by smell before they learn them by name, kneeling on the gravel with their eyes shut. Rue is the one they never forget. Hyssop is the one they always confuse, and I confuse it myself before breakfast.
+
+  The bed of the cooling herbs, beside the simples. Borage, purslane, sorrel, lettuce run to seed, and a border of cucumbers that make no pretence of being medicinal. These are the plants for hot weather and hot complaints, and the first-year students grow fond of the bed quickly, since in July it holds the only shade in the garden. The borage flowers are blue, and have been drawn by every first-year in the College, badly, in the same blue.
+
+  The bed of the purges. Here grows our rhubarb, which is not the rhubarb. For ninety years the College has had seed sent by way of Venice as the true rhubarb of the Indies, and for ninety years every plant has come up the common rhapontic, which purges, gently, and is not it. The seed comes again every few years, sealed. It is never it.
+
+  The well, which stands at the gate end and is passed twice on the walk, and the wet bed beside it, which the spill from the trough keeps always muddy. Watercress, the yellow iris, brooklime, and a mint that has escaped from its place and been forgiven. A plank is laid across for the students to kneel on, and a bucket stands ready, since the well is also the College’s, and the porter draws from it before dawn. It has never run dry, even in the dry year, and the porter says that is because he asks it for no more than the bucket.
+
+  The bed of the bitter herbs. Wormwood, centaury, horehound, and gentian brought down from the hills above Lizzano, which sulks in our heat and lives. For the stomach and the fevers. Each student chews a leaf of each, in the order I give, and is watched while she or he does it, for the face a student makes at gentian is the beginning of a physician.
+
+  The bed of the eyes. Eyebright, celandine, fennel, and rue again, since the old books will have it so. A physician must learn this bed with her eyes open, which sounds a jest and is a rule: the students are made to name each plant by sight alone on a bright morning, and then in shade, and then at dusk, and to say how the colour changes. Celandine is the one that teaches them most, and they are not told what.
+
+  ---
+
+  The bed for the matters of women and of childbed. Motherwort, mugwort, feverfew, lady’s mantle, the common marigold. The midwives of the city come for these and are let in at the side door without asking. That is the oldest rule of the garden, older than this book, and I would not alter it for a cardinal.
+
+  The bed of the aromatics, along the east wall, which takes the morning sun. Rosemary, lavender, thyme, savory, sweet bay, and a myrtle that was the gift of a Venetian captain and has outlived him. The bed is walked in the evening, when the wall gives its warmth back and the smell comes off it in waves. A student may take one sprig on the way out, on condition that it goes in a pocket and not a soup.
+
+  The bed of the Indies. Here we set, three springs ago, the tree of the fevers from Peru, sent as seed through the fathers at Rome, and it came up, and the frost took it in its first winter, and its second sowing, and its third. Beside it, in the same soil, the tobacco took at once and has not stopped since. We are asked what it is good for. I do not say.
+
+  The bed of the great mortality, which is the oldest ground in the garden: the first square the doctoresses dug, behind the well, in the plague spring. Angelica, butterbur, and valerian, from whatever seed could be found that year, and not a plant replaced since but by its own offspring. It is not a handsome bed. Nobody weeds it with enthusiasm, and nobody has ever failed to weed it, and a student who walks past it in a hat is asked to take it off.
+
+  The lemon-house, in the north-east corner, a long lean-to of brick with a glazed front, where from All Saints to Easter the potted lemons and oranges and a single pomegranate are stored out of the frost. They are carried in by six porters on poles, with a great deal of advice from the students, and carried out again in April with more. The fruit is for the College table, and for the sick in the infirmary. We have not lost a tree in nine winters, and I do not say it aloud.
+
+  The bed of the poisons, behind the box hedge and the locked gate. Hemlock, henbane, the thorn-apple, monkshood. The first-year students are brought here once, in May, and shown each, and asked to name it, and then asked to name it again with their hands behind their backs. The key of the gate hangs in my room, and that is all I shall say of it.
+
+  Four straw hives stand against the north wall, under a pent roof, and the porter’s grandson is paid a few soldi to count them every evening. The bees work the borage, the thyme and the aromatics, and they work the bed behind the box hedge too, and have not sickened that we can see, which is a lesson I leave the students to draw. The honey is not sold. It goes to the spoons of the infirmary, and the wax to the sacristy.
+
+  ---
+
+  The two beds along the south wall are not ours this spring. The apothecaries of the city say that they planted the saffron there, and the College says that the College did, and the matter is before the Legate’s court. Until it is ruled the apothecaries tend the saffron, and we may look at it from the walk. It is very fine saffron.
+
+  The press-room, over the porter’s lodge, where on Thursday afternoons the students press what they have learned. Each plant is laid between sheets under a board, with a stone upon it, and the sheet is labelled in the student’s own hand with the bed, the day and the weather. A bad label is worse than no plant; I have had two years of a very handsome sage marked as hyssop, and I have not had the heart to correct it. The sheets are shelved in the long cupboard in the order of the walk.
+
+  The students’ bed, outside the wall, by the gate, entered last. Each spring the first-year students plant it themselves, with whatever they believe most useful to a physician, and each spring it is mostly mint. This year it is mint, a little parsley, two cabbages that were nobody’s idea, and one stubborn artichoke.
+
+  I enter the mint every year as gravely as the hemlock. It is the only bed in the garden planted by people who do not yet know what the others are for, and it is always the healthiest. I have never been able to decide what that teaches, and I have walked this garden every morning for nineteen years.

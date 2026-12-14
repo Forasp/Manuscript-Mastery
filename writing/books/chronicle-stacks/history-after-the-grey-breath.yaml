@@ -1,0 +1,85 @@
+schema: 2
+id: history-after-the-grey-breath
+kind: book
+status: draft
+title: "History after the Grey Breath: a Handbook for Those Who Take Down Testimony"
+title_original: "Historie etter den grå pusten: en håndbok i muntlig historie"
+spine: "GREY BREATH · BREKKE"
+author: "Solveig Brekke, Department of Oral History, University of Bergen"
+date: { year: 2131, display: "Bergen, 2131" }
+
+stratum: 3
+divergence: { year: 2053, point: "A lie can be seen, as a faint grey in the breath of the one who tells it." }
+class: 9
+division: 0
+mark: BRE
+form: ""
+
+language: norwegian
+physical:
+  dimensions_cm: [21, 14, 1.1]
+  mass_kg: 0.2
+  binding: "a paperbound handbook in boards of grown linen-leather, pale grey and faintly napped like the inside of a glove, with a breath-mist finish that clouds when it is breathed on and clears from the edges; GREY BREATH · BREKKE in white on the spine, and the chapter number in arabic on a small plate at the head of the spine"
+  cover: "Soft pale grey boards with a fine grown grain, like linen that has decided to become leather and not quite finished. The front is blank until you breathe near it: then a mist spreads across it, milk-white, and in the mist the words GREY BREATH show for a moment in clear letters before the whole cover clears again from the corners inward. A department’s shelf-mark sticker, peeling, at the foot of the spine."
+  condition: sound
+  colour: "pale grey"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: chronicle-stacks
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  *Chapter 1. What the breath tells you.* Every student who comes to this department has known since childhood that a lie shows grey: faintly, in fair light, at a metre or less, in the breath of someone saying what they believe to be false. This handbook is about everything that sentence leaves out, which is most of history.
+
+  Clear breath means only that the witness believes what she says. It does not mean that it happened. Our predecessors before 2053 had liars to contend with; we have the sincere, who are worse, because the court believes them. Record the breath. Then go and find the parish register.
+
+  An example from our own collection. In 2104 a woman of ninety told us how her family left Laksevåg in the flood of 2071, in a white boat called the *Marit*, and her breath was as clear as a frost. The harbour register has the *Marit* in Stavanger that week. She was not lying. She was remembering, and a memory has no breath of its own.
+
+  ---
+
+  *Chapter 2. How to record the grey and the clear.* Write the colour in the margin of the transcript against every sentence that matters: C for clear, G for grey, U for unseen. Note the light and the distance. Most of you are not licensed readers, and the department records what the interviewer saw, not what was there. The U column is the honest one. Use it.
+
+  Do not trust the grey either. In 2112 a man told us that his brother had drowned in the Puddefjord, and his breath went grey on the word, because for forty years he had believed his brother ran off to Shetland, and he said *drowned* only to please his sister. The parish register has the drowning. The grey recorded the man, not the fjord.
+
+  Witnesses know they are watched. Some will only be interviewed facing a window, as a courtesy. Some sit with their backs to it, which tells you something, though not what they think it does. A few of the very old bring a candle and set it on the table between you, as was done in the first years. Thank them. Record the candle.
+
+  ---
+
+  *Chapter 3. Of self-deception, and the court readers.* Memory is not a lie. A man who tells you for the fortieth time that he carried his daughter out of the school in 2071 breathes clear, and he did not: his neighbour carried her, and he held the door. He has told it so often that the door has gone. Write down what he says. Then write down the door.
+
+  Between 2060 and 2090 the archives of the western counties hired readers trained at the Court Readers’ School in Trondheim to sit in on interviews, because the funding bodies asked for it. They were careful and kind, and they brought the courtroom with them: the witness turned to the light, a colour against every line, and a last word on whether the whole could be believed.
+
+  So a generation of testimony is annotated as if it were on trial. You will read transcripts from those years in which a fisherman’s account of his first boat carries nine Cs and a G, and the G is against the price. Read the boat. Skip the price. Nobody has ever told the truth about the price of a boat.
+
+  ---
+
+  *Chapter 4. The century before.* For a generation after 2053, historians read the records of the century before as the records of liars, since nobody then could see a lie, and nobody therefore could be trusted. Memoirs were discounted wholesale. Diaries were read only for what they gave away. A student in 2070 could pass an examination by doubting everything written before the grey.
+
+  We read them more kindly now, and not because we have grown kind. We have had eighty years of clear breath, and we know how often the sincere are wrong. Our predecessors lied, it turns out, about as often as we are honestly mistaken, and in much the same places: money, their parents, and the weather on their wedding day.
+
+  They could not see a lie. They had to listen for one, which is slower, and it made them better listeners than we are: you can hear it in their recordings, in the long silences they left for the witness to fill. Leave those silences. Record the breath, find the register, and then sit a while after the questions are done. The witness has rarely finished.
+
+  ---
+
+  *Chapter 5. Of dark rooms and telephones.* Many of our best informants cannot be seen: a kitchen in the polar night, a hospital ward at three in the morning, a voice on a line from Tromsø. In all of these the column is U, from the first word to the last. Do not apologise for it in the margin. A transcript marked U throughout is not a poor one, but one that must be checked, which you were going to do in any case.
+
+  In 2119 our colleague at Ålesund took down the account of a net-mender over the telephone, in the dark of January, and marked every line of it U. Near the end he said that the herring had come in on the ninth. The harbour book has the tenth. She wrote down both, and went to the harbour book, and the harbour book was right, and the man, so far as anyone could tell in the dark, was a day out and entirely sure.
+
+  Be aware that the witness can see your breath too. An interviewer who asks a question he already knows the answer to, in pretended innocence, will go grey in the asking, and the witness will take it for a lie and be hurt. Ask only what you do not know. If you find that you know everything already, you are not interviewing, and should go home and write it up.
+
+  ---
+
+  *Chapter 6. Of the collection.* The department holds some nineteen thousand hours of recorded testimony, the earliest from 2056. About a third carry the margin colours, kept by whoever sat in the room. The rest carry nothing, being the work of volunteers who were not told what was wanted. Do not dismiss these. A volunteer’s transcript, in plain ink, by someone who did not know the convention, has the honest merit of having recorded only what was said.
+
+  Mark every transcript with the interviewer’s name, the hour, the lamp, the distance, the weather at the window and the state of the witness’s health. An old man with a cold fogs on every word, and the first thing to learn is to ask after the cold before you begin. Three of the coarsest errors in our collection, all from 2088, were chills. The student who made them is a professor now, and asks after the cold first of every witness.
+
+  You will be asked by visitors whether the grey has made us a more honest people. Say that it has made us a more careful one, and that honesty is not yet in the records. Offer them tea. It is surprising how many people hold the cup in front of their mouths the whole time they are asking.
+
+  ---
+
+  *A note on candles.* The candle a witness sets on the table is not a measure, only a courtesy that has outlasted its reason. If the witness’s candle burns low, light a second beside it and say nothing. Those who bring one have mostly decided already how much they will tell, and bring the candle to be seen deciding. Record that too.
+variants:
+  - paragraph: 7
+    text: |
+      *Chapter 3. Of self-deception, and the court readers.* Memory is not yet a lie. A man who tells you for the fortieth time that he carried his daughter out of the school in 2071 breathes clear, and he did not: his neighbour carried her, and he held the door. He has told it so often that the door has gone. Write down what he says. Then write down the door.

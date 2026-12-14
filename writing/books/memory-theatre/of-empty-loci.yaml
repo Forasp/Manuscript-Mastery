@@ -1,0 +1,45 @@
+schema: 2
+id: of-empty-loci
+kind: book
+status: draft
+title: "Of Places That Will Not Hold"
+spine: "OF PLACES THAT WILL NOT HOLD"
+author: "Giles Forster"
+date: { year: 1611, display: "Cambridge, 1611" }
+
+stratum: 0
+class: 1
+division: 40
+mark: FOR
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [15, 10, 0.4]
+  mass_kg: 0.05
+  binding: "unbound: two stab-stitched gatherings of laid paper, held in a wrapper cut from a waste leaf of an older printed Latin grammar, turned inside out"
+  cover: "A thin, unbound pamphlet wrapped in a sheet of reused printing waste, so that the outside is crowded with faint, upside-down columns of Latin verb endings in black letter, showing through from the inner face. The title is written across this in a brown ink that has bled a little: OF PLACES THAT WILL NOT HOLD. G.F. The stab-stitching at the spine is a loop of coarse brown thread, knotted on the outside. One corner of the wrapper is torn away, neatly, as if someone needed a spill."
+  condition: worn
+  colour: "brown and grey"
+
+length: fragment
+yield: { read: 1, shelve: 1 }
+clues: [C-23]
+room: memory-theatre
+tells: [imprint-checks]
+
+text: |
+  *A caution, for those who practise the art of memory in this university, though the godly here call it a vanity.*
+
+  Every practitioner, if he practise long enough, will find one day a place in his building that will not hold. He sets an image there, and in the morning it is gone. He sets another, and it slides from the place as rain from a slate. He will think his art has failed him. It has not.
+
+  Such a place is the place of one forgot. Something was set there once, and kept, and then forgotten so wholly that the place itself remembers being emptied, and will take nothing else, as a dead man’s chair will not take a visitor.
+
+  Do not force it. Do not paint the door over. Leave it, pass it with courtesy, and build round it. The rest of your building will hold the better.
+marginalia:
+  - hand: green
+    after_paragraph: 4
+    text: "Leave it empty. It isn’t yours to fill."
+  - hand: flett
+    after_paragraph: 4
+    text: "Left it. I dust the door, all the same. Somebody should."

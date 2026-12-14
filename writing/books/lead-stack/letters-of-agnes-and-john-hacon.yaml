@@ -1,0 +1,81 @@
+schema: 2
+id: letters-of-agnes-and-john-hacon
+kind: book
+status: draft
+title: "Letters Between Agnes Hacon at Lincoln and John Hacon, Clerk of the Coin at Boston Fair"
+title_original: "Lettres d’Agnes Hacon et de Johan Hacon"
+spine: "HACON"
+author: "Agnes Hacon and John Hacon"
+date: { year: 1372, display: "Lincoln and Boston, the summer of the Survey’s 287th year" }
+
+stratum: 4
+class: 9
+division: 47
+mark: HAC
+form: ""
+
+language: anglo-norman
+physical:
+  dimensions_cm: [26, 18, 3]
+  mass_kg: 3.5
+  binding: "the first of twenty-two small flat lead cases, each pinched shut along three sides like the petition’s and holding a run of folded paper letters laid flat, Agnes’s in a round brown hand and John’s in a clerk’s black one; the cases alike but for the fold-marks and the carrier’s chalk on each; stamped HACON in small square capitals, with the case numeral (1 to 22) punched beside it"
+  cover: "A flat grey lead case, no thicker than a slate, pinched shut along three sides and dented where it has been dropped on a corner. From the open end the folded edges of paper letters show in a soft stack, brown ink on some and black on others. Stamped small in the lead: HACON, and beside it the numeral 1. A carrier’s chalk mark, a rough cross, has half rubbed off the lead."
+  condition: sound
+  colour: "lead grey, brown"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: immovable
+    trigger: carry
+    ends: counter:levitate
+    note: "A summer of a wife’s letters and a husband’s answers, entered at both ends, which the carrier said he felt."
+yield: { read: 3, shelve: 1 }
+room: lead-stack
+found_in: hearth-hall
+tells: [immovable]
+
+text: |
+  To John, at Boston, at the sign of the Swan, from Agnes, greeting. The children are well and the cat is well, and both were entered this morning by the parish clerk, who stays for his ale and is entered drinking it. Write and say whether the fair is as loud as last year. Maud says she will never wear her blue hood again, and wore it to the well.
+
+  To Agnes, at Lincoln, from John, greeting. Louder. My booth is between the Flemish wool-men’s tables and a man from Lynn selling herring, and every penny that goes from the one to the other goes past my nose, and I enter it with both hands, as the Instruction says. My wrist aches by evening. Tell Maud the hood becomes her.
+
+  To John, from Agnes. The beans are in pod, and the parish clerk entered each row as it came on, and counted the first pod aloud when it was ready. I send you a clean shirt by Hob, with a loaf in the fold of it. Both will be entered at the Swan, I suppose, the loaf too. Maud says the loaf is for the clerk there, so that he will be kind to you.
+
+  To Agnes, from John. The shirt came, and the loaf, and both were entered at the Swan, the loaf with its crust, and the clerk there asked if it was a good loaf. I said it was the best in Lincolnshire, and he entered that, which is perhaps too much. I ate half of it with a herring from the Lynn man, who says Lincoln bread tastes of Lincoln. The other half I have kept, for the look of the thing.
+
+  To John, from Agnes. The rain came in through the new thatch at the bakehouse corner on Sunday. The parish clerk entered it coming in, and the bowl, and Kit emptying the bowl into the yard. Jankin the thatcher says it will settle. The cat has taken to sitting on the parish clerk’s ledger while he writes, and he enters her, and says it is heavy enough already.
+
+  To Agnes, from John. The Easterlings came in on Tuesday with wax and furs, and paid in the king’s coin, mostly, and in their own, which I enter as theirs and again when it is changed. The boy who sells hot peas begins crying them at first light and does not stop. Have Jankin back before Lammas, and give him his dinner.
+
+  To John, from Agnes. Market day, and I bought eggs of the egg-woman, who disputes the number with me every Saturday, and the clerk at my elbow entered her disputing and me not disputing. I count the eggs twice now, once for us and once for him, and last night I found myself counting them a third time in bed. Maud says that is what comes of keeping a ledger, and that I should leave it to her.
+
+  To Agnes, from John. A man tried this week to pass a clipped penny at my booth, and was entered clipping it, and entered passing it, and entered being told. He took it back and paid with a good one and went off a little redder than he came. I send you a pennyworth of ginger, in a twist of paper, by the next carrier. Do not let the cat at it.
+
+  To John, from Agnes. Your letter came on Thursday by Hob the carrier. It was entered at the Swan as it went out, and here as it came in at the door, so it is entered at both ends, and Hob says he can feel it in his cart. He asked a farthing more for it. I paid him, and that was entered too.
+
+  To Agnes, from John. Pay Hob what he asks. Here every letter that leaves the Swan is entered by the inn’s clerk, and every letter that comes in, so I have yours twice over, and so has the ledger. The Fleming’s wife has bound my wrist with a strip of linen, and it is better. She says Englishmen write too much.
+
+  To John, from Agnes. Maud wore the blue hood to the well again, and the cooper’s girl asked the loan of it for a day, and Maud gave it, and it was entered going and coming. She was a long while handing it over, and that was entered also. She says it was the hardest thing she has done this year. I said she has done harder, and she said to name one, and I could not.
+
+  To Agnes, from John. Rain at the fair on Wednesday, so that the booths ran with it, and the clerks under the awnings entered it by the bucket as it came off the canvas. My ledgers kept dry under the herring-man’s tarpaulin, and I owe him a quart, and have entered that I owe it. The Flemings sat under their tables and played at dice, and were entered at it. Tell Maud the hood will do the cooper’s girl no harm.
+
+  To John, from Agnes. Lammas came, and Jankin came, and the thatch is sound. Kit has a new tooth through and shows it to everybody. Maud has learned her numbers by watching the parish clerk enter our breakfast, and counts the spoons at every meal, and tells him when he is behind. He says she will make a clerk. I said we have one.
+
+  To Agnes, from John. The fair is at its height. I cannot buy a pie without entering it myself, from habit, though the pie-man has his own clerk and he looks at me. The wool goes past all day to be weighed at the king’s beam, and the clerks of the beam sit four deep. I read your letters at the Swan’s table every evening.
+
+  To John, from Agnes. The hay is in. Jankin’s boy brought it up the lane on a hurdle, and the parish clerk entered each load, and stooped so long at the stack that he has a sore back and sits on our bench with a cushion. I have told him to enter sitting. He says the Instruction does not allow it, and sits all the same.
+
+  To Agnes, from John. A boy lost his mother at the fair today and was entered crying, and was found again in the time it took the clerk to finish the entry, which the clerk takes as proof that the entering is of use. I do not say it is. I bought the boy a hot pea and entered that, and the mother, finding him eating, entered that the pea was paid for. Tell the parish clerk to sit.
+
+  To John, from Agnes. August, and Hob asks two farthings more. He says your letters ride in the bottom of his cart like a sack of nails, though there are only a handful of them, and that he puts them in first now so that they do not spoil the eggs. I told him they are worth the eggs. The cat is on your stool by the hearth, and will not get down.
+
+  To Agnes, from John. Do not write shorter for Hob’s sake. I would rather pay him. The inn’s clerk enters me reading your letters, and my face while I read, which he says is the same face each evening, and he enters it now as the same. The fair is breaking up. The Easterlings have gone. I stay to bring my ledgers to order.
+
+  To John, from Agnes. Maud has had her height marked on the doorpost beside the cat’s, a notch for each, and the clerk entered both, and the cat’s displeasure. Kit’s tooth has grown to its full length, and he still shows it. The nights draw in, and the hearth was lit twice this week in the evening, and each time the cat went to your stool. I have not had the heart to move her.
+
+  To Agnes, from John. The fair-ground is cleared, and the grass lies flat where the booths were, and the clerk of the fair entered the flatness, and the pins found in it, forty or so, which he returned to nobody. I have bought Kit a whistle, a small one of tin, and shall not let him blow it before we are out of the house. Tell Maud I shall measure her myself when I come, against my own notch, if I can find it.
+
+  To John, from Agnes. The apples are in, and the children ask every day when. The parish clerk asks to be remembered to you, and says he would be glad of help with our breakfast, which has grown. Bring Maud a ribbon from the fair if any stall is left. Tell me what day, so that I can have the floor swept and the ale drawn.
+
+  To Agnes, from John. Michaelmas, with the carts. Very likely I shall be in Lincoln before this letter has been entered at your end, which the clerk here says cannot be allowed, and he has entered his saying so. I have Maud’s ribbon, a red one. Tell Kit to keep his tooth. Tell the cat she may keep my stool until I come. Your John.

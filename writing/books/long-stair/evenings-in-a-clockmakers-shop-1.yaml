@@ -1,0 +1,105 @@
+schema: 2
+id: evenings-in-a-clockmakers-shop-1
+kind: book
+status: draft
+title: "Evenings in a Clockmaker’s Shop, on the Nature of Time, Part I"
+title_original: "Soirées chez un horloger, sur la nature du temps, première partie"
+spine: "SOIRÉES CHEZ UN HORLOGER · MOUCHON"
+author: "Jean-Pierre Mouchon"
+date: { year: 1741, display: "Geneva, 1741" }
+
+stratum: 0
+class: 1
+division: 10
+mark: MOU
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [17, 10, 1.4]
+  mass_kg: 0.2
+  binding: "small octavo in mottled calf with blue-stained edges, a gilt watch-key tooled on the spine; the volume numeral in gilt roman on a red plate at the head, book and volume as I.1 to I.13, uniform with the rest of the work (one evening to a volume; each evening's own number is in its heading)"
+  cover: "A small, plain octavo in brown calf mottled like a thrush’s breast, the boards rubbed pale at the corners where a hand has held it open. The page edges are stained a clear, faded blue. Down the spine, a tiny gilt watch-key, and at the head a red leather plate with the volume numeral in gilt roman."
+  condition: worn
+  colour: "mottled brown"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+set: { id: evenings-in-a-clockmakers-shop, index: 1, of: 3 }
+room: long-stair
+tells: [imprint-checks]
+
+text: |
+  ## The First Evening: whether time is a thing, or only the counting of things
+
+  **THE LODGER.** You make clocks and do not know what time is?
+  **THE MASTER.** I make clocks. Time I leave to the customer.
+  **THE SISTER.** It is like a shoe: he makes it, and the walking is yours.
+  **THE LODGER.** And if there were no clocks at all—
+  **THE MASTER.** Then I should be a cobbler, and you still late.
+
+  **THE LODGER.** Be serious. If every clock in Geneva stopped tonight, would the night go on?
+  **THE SISTER.** The bread would go stale. I have never needed a clock to tell me that.
+  **THE LODGER.** Then time is a thing, and the clock only counts it.
+  **THE MASTER.** Or staleness is a thing, and the clock only counts that. Put the shutters up, Marthe. We are burning candles on philosophy.
+
+  **THE LODGER.** Take sleep, then. A man sleeps through the hours and does not feel them go. If he woke in a hundred years, he would say it was the same night.
+  **THE MASTER.** He would say so, and his beard would contradict him.
+  **THE SISTER.** The cat would contradict him sooner. She has kept better time than either of you this winter: she is at the door at six, for the milk, and has never once asked what an hour is.
+  **THE LODGER.** She is hungry, madame. She is not counting.
+  **THE MASTER.** Write it in the day-book, Marthe: a cat is a clock that is hungry and not counting. We shall sell the idea to the Syndics.
+
+  **THE MASTER.** Here is what I do know. A customer brings me a watch that loses a quarter of an hour in the day, and swears it is broken. I do not tell him it has lost a quarter of an hour of time. I tell him it disagrees with the bell of Saint-Pierre.
+  **THE LODGER.** Then you admit the bell is the master of time.
+  **THE MASTER.** I admit that the bell is loud. That is another thing, and the man who rings it is paid by the Council, not by Nature.
+  **THE SISTER.** And on feast days he rings it late.
+
+  ## The Second Evening: whether time passes in a shut drawer
+
+  **THE MASTER.** In this drawer is a movement I finished the winter the lake froze, and never sold. It has not been wound since.
+  **THE LODGER.** Then for that movement no time has passed.
+  **THE MASTER.** Open the drawer.
+  **THE LODGER.** It is dusty.
+  **THE MASTER.** There. The dust kept the time the movement would not.
+
+  **THE SISTER.** The dust keeps it in my kitchen too, and nobody pays the dust.
+  **THE LODGER.** But the dust is counting, after its fashion. You have only found a slower clock.
+  **THE MASTER.** Every argument of yours ends with my drawer being a clock. I begin to think you want it for nothing.
+  **THE LODGER.** I want it for the argument.
+  **THE MASTER.** That is what I said.
+
+  **THE LODGER.** Take another case. A jar of air, sealed and put in a cellar for a year. Is the air in it a year older?
+  **THE MASTER.** The cork is a year softer, and the wine beside it a year nearer vinegar. Of the air I know nothing. I make clocks, not weather.
+  **THE SISTER.** The cork was not told that it was in a sealed cellar.
+  **THE LODGER.** Nor was the cellar told what the cork was doing.
+  **THE MASTER.** You see how it is. Every thing keeps its own account, and the philosophers want one ledger.
+
+  **THE SISTER.** There is a girl in the next house who was born the winter your movement was finished. She is old enough now to be rude to me on the stair, and your movement is no older than the day you shut it.
+  **THE MASTER.** It is exactly as old as she is. It has only declined to show it.
+  **THE LODGER.** Then age is the showing.
+  **THE MASTER.** Age is the bill. Whether it is paid at once or left lying is the movement’s own affair.
+  **THE SISTER.** She leaves hers lying, I notice, and it grows.
+
+  ## The Third Evening: whether anything moves evenly enough to measure by
+
+  **THE LODGER.** To measure time you need a thing that moves evenly. The sun, say.
+  **THE MASTER.** The sun is a quarter of an hour fast in November and a quarter slow in February. I set my regulator by the dial on Saint-Pierre, and then I correct it from a table, and the table was made by a man who corrected it from another table.
+
+  **THE SISTER.** And the pendulum?
+  **THE MASTER.** Runs slow in August, when the rod is warm, and fast in January. I am paid to pretend there is something under all this that does not wobble.
+  **THE LODGER.** There is. We simply have not built it.
+  **THE MASTER.** Then come back when you have, and I will sell it for you at a fair commission.
+
+  **THE LODGER.** The stars, then. They come round to the same place each night, and never fail by a hair.
+  **THE MASTER.** They come round to it four minutes sooner than the sun does, every night, which is a whole day gained by the year, and I keep a table to say so. I have three tables on that wall. They disagree by the width of my thumbnail.
+  **THE SISTER.** Which is right?
+  **THE MASTER.** That is a question for the Academy, who are not in a hurry.
+
+  **THE MASTER.** A merchant of Lyon bought a watch of me last month and asked that it keep the same time in his pocket on the road to Lyon as it did here. I told him there is no such watch, since Lyon’s noon comes five minutes after ours, as the sun goes. He said then he would buy a second watch, for Lyon, and wear two hours at his waist.
+  **THE LODGER.** And you sold him the second.
+  **THE MASTER.** I told him, now you understand time. He paid.
+
+  **THE SISTER.** I keep the kitchen by the baker’s bell, and the baker by the bell of Saint-Pierre, and Saint-Pierre by the sun on the dial, and the sun, so far as I can learn, by nobody.
+  **THE LODGER.** That is the whole of my argument, madame.
+  **THE MASTER.** It is the whole of her argument, and she has put it better. Marthe, you are not to be let near the Academy.
+  **THE SISTER.** I should not go. They would want to be paid.

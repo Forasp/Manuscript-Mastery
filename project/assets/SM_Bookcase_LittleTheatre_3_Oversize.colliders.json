@@ -1,0 +1,197 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_Bookcase_LittleTheatre_3_Oversize_Back",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.448392,
+        0.8125,
+        0.016
+      ],
+      "pos": [
+        -0.004076,
+        1.0825,
+        -0.016
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_LittleTheatre_3_Oversize_Plinth",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.448392,
+        0.135,
+        0.390346
+      ],
+      "pos": [
+        -0.004076,
+        0.135,
+        -0.390346
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_LittleTheatre_3_Oversize_Shelf0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.448392,
+        0.0125,
+        0.342254
+      ],
+      "pos": [
+        -0.004076,
+        0.2825,
+        -0.362254
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_LittleTheatre_3_Oversize_Shelf1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.448392,
+        0.0125,
+        0.342254
+      ],
+      "pos": [
+        -0.004076,
+        0.825,
+        -0.362254
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_LittleTheatre_3_Oversize_Shelf2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.448392,
+        0.0125,
+        0.342254
+      ],
+      "pos": [
+        -0.004076,
+        1.3675,
+        -0.362254
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_LittleTheatre_3_Oversize_Shelf3",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.448392,
+        0.0125,
+        0.342254
+      ],
+      "pos": [
+        -0.004076,
+        1.6375,
+        -0.362254
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_LittleTheatre_3_Oversize_SideL",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.185471,
+        1.2,
+        0.384851
+      ],
+      "pos": [
+        0.629787,
+        1.2,
+        -0.384851
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_LittleTheatre_3_Oversize_SideR",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.181395,
+        1.2,
+        0.385107
+      ],
+      "pos": [
+        -0.633864,
+        1.2,
+        -0.385107
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_LittleTheatre_3_Oversize_Top",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.448392,
+        0.2525,
+        0.419788
+      ],
+      "pos": [
+        -0.004076,
+        2.1475,
+        -0.419788
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

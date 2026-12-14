@@ -1,0 +1,76 @@
+schema: 2
+id: the-cottage-cyclopaedia-3
+kind: book
+status: draft
+title: "The Cottage Cyclopaedia: Useful Knowledge in the Order of the Alphabet, for the Northern Counties, Part III: Lambing to Rheumatism"
+spine: "CYCLOPAEDIA"
+author: "Matthew Dixon, printer, at the Side, Newcastle upon Tyne"
+date: { year: 1848, display: "Newcastle upon Tyne, 1848" }
+
+stratum: 0
+class: 0
+division: 50
+mark: DIX
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [17, 11, 3.5]
+  mass_kg: 0.38
+  binding: "a plump small octavo in dull red embossed cloth, the boards blocked in blind with a pattern of wheat-ears, the type small and close in double columns on cheap paper gone toast-brown at the edges; CYCLOPAEDIA in gilt on the spine, and the volume numeral (III.1 to III.20) in roman on a small plate at the head of the spine"
+  cover: "A squat, thick little book in dull red cloth, the grain pressed into a close pattern of wheat-ears that shows only when the light slants across it. No lettering on the front board. A round oily stain on the back board, the size of a liniment bottle's foot. The page edges are toast-brown. A small plate at the head of the spine carries the volume numeral."
+  condition: worn
+  colour: "red"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+set: { id: the-cottage-cyclopaedia, index: 3, of: 4 }
+room: catalogue-hall
+tells: [imprint-checks]
+
+text: |
+  *The Cottage Cyclopaedia. Volume the Third: Lambing to Rheumatism. Newcastle upon Tyne, 1848. One shilling.* This volume is late, and the printer is sorry. The cholera is spoken of again in the ports, and he has printed the page on it from Volume I as a bill, at a halfpenny, for anybody who will paste it up. Take one. Paste it where the women draw water.
+
+  **LAMBING.** In March on the hill farms, in April in the low country, and always in the wrong week. Have ready a clean rag, warm milk in a bottle with a quill, a dry corner of the byre, and a dog that lies down when told. A weak lamb may lie by the oven, wrapped, and must not be forgotten there.
+
+  **LEEK.** Grown by some for the pot and by others for size, which is the vice of the Tyne. A leek grown for size eats no better than a small one. The printer has said so in the Bigg Market and been offered a fight by a man holding a leek, which he declined, the man being bigger and the leek also.
+
+  **LEGS, SORE.** The complaint of the standing trades, and of every washerwoman on the Tyne. Raise the leg when you sit, keep the sore clean, and do not scratch. If the sore will not close in a month, or the leg is hot and swollen, go to the Infirmary, which is free to anyone with a letter from a subscriber. **LENDING.** A spade or a ladder lent is a spade or a ladder gone to the next street. Lend, but cut your mark in the handle, and ask for it back in the same week. The printer has a ladder he has not seen since the Coronation, and his mark is still on it, somewhere.
+
+  ---
+
+  **LETTERS, TO WRITE.** The place and the date at the top, on the right. Say what you want in the first line, and why in the second, and stop. Sign it with your whole name and your trade, and keep a fair copy. **MAGISTRATE, LETTER TO A.** The printer’s own, the fourth he sent about the drain behind the Side, given here as a model. Be civil, be short, and say the thing once. Each was answered, civilly, by return.
+
+  > Sir, — The drain in the lane behind the Side has been stopped since Martinmas. It is your drain. I enclose no part of it, which is a kindness I would ask you to remember. I have the honour to be, Sir, your obedient servant, Matthew Dixon, printer.
+
+  **MANURE.** The gardener’s gold, and the printer’s neighbour’s grievance. Carry it from the byre in spring, dig it in before it dries, and do not heap it under a window you wish to open. **MARKET.** On Saturday, in the Bigg Market; go early for the butter and late for the bargains, when the sellers wish to be home. Do not buy a pig in a poke, nor a poke from a man who says what is in it. **MARRIAGE.** Have the banns called three Sundays in your parish church, and bring a ring, a witness, and a shilling for the clerk. The printer has seen it done in a quarter of an hour and regretted by the afternoon, and sets it down without opinion.
+
+  **MEASLES.** A cold, red eyes, then the rash from the face down. A dim room, plenty to drink, and watch the chest afterwards; it is the chest that kills, and not the spots. **MILK.** From a cow you can see, if you can. Milk sold in the town has been at the pump, and the pump is the town’s. See Cholera.
+
+  **MONEY, TO SAVE.** Put by a penny a week and do not look at it. The Savings Bank in the town will take a shilling and give you a book, and the book will take you through a winter. The printer holds that the man who saves a shilling is a better citizen than the man who lends one, and has been called mean for it in three public houses. **MOURNING.** Black for a parent, a year, and grey after. A poor family should not go into debt for crape, which the dead would not ask, and which the draper will tell you they would. A black ribbon on the sleeve is mourning enough for any honest grief.
+
+  ---
+
+  **NEEDLE, IN THE HAND.** Do not dig for it. Bind the hand and take it to the surgeon, who has the tool. **NURSING THE SICK.** One nurse at a time, and not the youngest girl because she is not wanted at the mill. Clean linen, air from a window, the slops carried out, and the nurse to eat. A nurse who does not eat is the next patient.
+
+  **OATS.** The bread of the north, and a good deal better than the south allows. A porridge of oatmeal and water, salted, and eaten standing by the fire, will carry a man through a morning at the case without a second thought. Oatcake is baked on a girdle over the fire and hung on a line across the kitchen to dry. A house with oatcake on the line is a house that will not starve this winter.
+
+  **OIL.** Rape oil for the lamp, linseed for paint and for burns, olive for salads, which the printer has tried once. A lamp wants filling, and a taper for its first lighting, and the wick trimmed square; after that a spill from the fire will light it any night. **ORANGES.** Sold on the Quay in winter, and the best thing for a cold that money can buy.
+
+  **OVEN.** Few cottages have one. The baker will bake your bread for a halfpenny the loaf, and your Christmas pie for a penny, if you take it to him on a board before daylight. Mark your loaf with a cut, or you will eat another’s, and so will he. **PARISH RELIEF.** To be had of the Guardians of the Poor. The workhouse of the Union is open to any who must; a person with a family may ask instead for relief at home, and may be refused. Go with a clean face and a plain account, and bring your lines from your minister. It is no sin to ask. It is a sin to be asked and to lie. **PAWNING.** The pawnbroker will lend sixpence on a coat. Redeem it by the day named, or lose it; he will not cry over it, nor over you, and the printer, who has pawned his Sunday coat in a bad winter, thanks him for his candour.
+
+  **PIG, TO KEEP.** Buy a weaner in spring, and feed it on wash, peelings and meal until it is fat at Martinmas. Its sty clean, and well away from the door. The bairns will make a friend of it. Let them. They will eat the bacon in the end, and so did you.
+
+  **PIGEONS.** The pitman’s pride and some say his only extravagance. A bird that is to race must be fed on peas and kept out of the rain; the loft must be dry and the cat shut out. The racing is from York or from the Border, and the wagers are small and the quarrels large. The printer has no pigeons, but he has a nephew who has, and who is asked to every wedding in Heaton. **PIPES, FROZEN.** In a hard frost the pump will freeze first and the water-pipe after. A rag round the spout and a kettle at the handle will thaw it. Do not strike it with a hammer, which will break the pump and not the ice.
+
+  ---
+
+  **PIT, ACCIDENT AT THE.** When the pit bell rings out of hours the women go to the pit head; nobody needs telling. Take blankets and a can of tea, and do not crowd the shaft, so that the men drawing up may work. The printer has no more to say under this head, and has been asked to say less.
+
+  **POLICE.** The constables of the borough wear a blue coat and a tall hat, and are paid to keep order, and not to hear your grievances. If you are robbed, say so at the watch-house at once, and what was taken, and at what hour. Do not go home first and tell the neighbours; the thief will hear of it before the constable does. **POSTAGE.** A letter goes anywhere in the kingdom for a penny, prepaid, by the stamp, as it did not in the days of the printer’s father, when a man paid a shilling to hear that his brother was alive. Seal it well, and write the direction large. **POTATOES.** Plant in April, earth up in June, lift in October. The blight has been in the gardens these three summers; plant two kinds, and trust neither.
+
+  **POULTICE.** Bread and hot water, or linseed meal, spread on a cloth as thick as a penny, laid on as hot as can be borne and no hotter. **QUINSY.** A throat so swelled the patient cannot swallow. Hot poultices without, sage tea gargled within, and the surgeon to lance it if it will not break.
+
+  **RABBITS.** A hutch of rabbits in the yard will feed a family on a Sunday and clear a garden of its greens by Tuesday. Feed on bran, cabbage leaf and clover, and do not name them, which is the first step to eating no rabbit at all. **RAGS.** The rag-and-bone man comes down the lane on Thursdays with a donkey and a bell, and will give you a few pence or a whitening-stone for what is past mending. Sort the white from the coloured, for the paper-makers pay more for white. The printer buys his paper of men who bought it of him, and sees his own old bills come round again as new sheets.
+
+  **RAILWAY, THE.** Open now from the Tyne to Berwick, and to be bridged high over the river, so that a man may breakfast at Newcastle and sup in Edinburgh. The printer will believe it after supper. **RHEUMATISM.** The keelman’s complaint, and the printer’s, from standing at the case in a cold shop since he was a boy. Rub with turpentine, camphor and oil; wear flannel; stay out of the wet, which nobody here can. The printer’s knee foretells rain better than the barometer in the Exchange, and he would part with it gladly.

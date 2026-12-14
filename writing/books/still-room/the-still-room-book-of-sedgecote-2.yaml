@@ -1,0 +1,75 @@
+schema: 2
+id: the-still-room-book-of-sedgecote-2
+kind: book
+status: draft
+title: "The Still-Room Book of Sedgecote Hall, Kept by Mrs Judith Mounsey, Part II"
+spine: "SEDGECOTE"
+author: "Judith Mounsey, of Sedgecote Hall in Westmorland"
+date: { year: 1712, display: "Sedgecote, Westmorland, 1712–1723" }
+
+stratum: 0
+class: 6
+division: 0
+mark: MOU
+form: q
+
+language: english
+physical:
+  dimensions_cm: [31, 19, 3.2]
+  mass_kg: 0.95
+  binding: "a tall quarto in rough brown calf over pasteboard, the leaves a thick laid paper ruled by hand in faint brown, the boards a little sticky at the corners with old syrup; SEDGECOTE in ink on a paper label, and the volume numeral (II.1 to II.19) in roman on a small plate at the head of the spine"
+  cover: "Rough brown calf, a shade darker than its fellow, with a dull sticky gloss at the lower corners where it was held with sugared fingers, and a faint ring on the upper board where a jar once stood on it. A paper label lettered in brown ink: SEDGECOTE. A small plate at the head of the spine with the volume numeral."
+  condition: worn
+  colour: "rough brown"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-still-room-book-of-sedgecote, index: 2, of: 4 }
+room: still-room
+tells: [imprint-checks]
+
+text: |
+  *The second book, begun at Sedgecote at Candlemas 1712, the first being full of waters and of my opinions. The house is fuller too: three children, Mr Mounsey’s mother come to us from Appleby, and the parish, which has learned where the still-room is. Syrups, conserves, and what is wanted in a sick-room.*
+
+  A conserve of red roses, from Mr Mounsey’s mother, who brought her own bushes from Appleby in the cart with her chairs. The petals beaten in a stone mortar with three times their weight of sugar, until the mortar is red and so am I. Tried 1713: good. She says hers was better. Kept.
+
+  A syrup of horehound, for a cough, from Mr Garnett the apothecary in Kendal, who wrote it out for twopence and charged me for the paper. Horehound and hyssop boiled, the liquor strained and sugared. Tried the winter of 1714: the children coughed less, or more quietly, which in January is the same thing. Kept.
+
+  A syrup of clove-gilliflowers, from Mrs Dent’s daughter-in-law at the vicarage, who had the flowers from her own bed in July and gave me the receipt on the church path. Tried 1714: very pretty, the colour of a wound, and said by everyone to be good for the sick. Nobody could say what for. Kept, for the colour, and for the sick-room, where a pretty thing is not nothing.
+
+  ---
+
+  Damson cheese, from the carrier’s wife, who brings the damsons up from the Lyth valley in September. Boiled with their stones, rubbed through a sieve, boiled again with sugar until a spoon stands in it, and set in shallow pots. Tried 1714: it cut like cheese and kept till Easter. Kept, and the carrier paid in it.
+
+  A marmalade of quinces, for a sick stomach, from my mother. The quinces from the one tree on the south wall, which bears in alternate years, as does my patience. Tried 1715: good, and the colour of a fox. Kept.
+
+  A conserve of barberries, from the hedge on the lane to Kendal, which the carrier says is the sourest in the county and offered to prove. Tried 1715: the children pulled faces and had a second spoon, to see if the face would come again. It did. Kept, for those who like their sweetness corrected.
+
+  Of the sick-room, from my own experience and nobody’s receipt, the winter of 1716, when the low fever went through the house and the children and I nursed one another by turns. The window open a crack at the top. The fire low and constant. The sheets changed every day, whatever the patient says. A cup of something by the bed always, and a person by the bed often.
+
+  Mem. 1717. Mrs Wilson’s cook borrowed this book in March, for a week, to copy the damson cheese. It came back in the second week with a thumb-print of suet on the page of horehound and an unsigned note asking whether a person might have the receipt for hips as well. I have lent it again. The thumb-print is kept.
+
+  ---
+
+  Barley water, from Nurse Atkinson of the township, for the same winter. Pearl barley boiled soft and the first water thrown away, then boiled again with a strip of Seville orange peel and a little honey. Tried 1716: they drank it, all of them, and asked for nothing else for a week. Kept, and the jug left by the bed.
+
+  An oatmeal caudle, from nobody, being how my mother made it: oatmeal and ale boiled with a little sugar and nutmeg, for an old person who will take nothing else. Made for Mr Mounsey’s mother every evening through her last winter, 1719. She took it to the end, and said it wanted nutmeg. It did. Kept.
+
+  A jar of damson cheese, 1719, sent to Appleby for Mr Mounsey’s mother’s sister, who could not come to us, her legs being past the cart. The sister wrote that it had arrived whole and been eaten by the whole house at once, and that she herself had had the heel of it, with the last of the bread. She asks for another every Michaelmas. She shall have one. Kept, and sent.
+
+  A syrup of hips, from the hedge by the lane. The hips split and the seeds and hairs scraped out, which takes an afternoon and two children, and the hairs rubbed out through a linen bag, since the boys will put them down each other’s collars if they get the chance. Tried 1720: good. Kept, and the boys sent out.
+
+  Jenny, the miller’s girl, being fourteen and wishing to learn the still-room, came to us in 1720 for a year, and was taught what I know, which she said did not take long. She was quick and dry, and in a fortnight she was correcting me. Tried by her own account in 1721: she made a conserve of rose petals that was better than mine, and said so, and was told so. She has gone to a house at Penrith, and I hear the cook is afraid of her.
+
+  ---
+
+  A jelly of hartshorn, for an invalid, out of a book Mr Mounsey bought me at Appleby fair, with a picture of a lady stirring it in a silk gown. Tried 1721: it took a whole day and tasted of a whole day. Struck out. The book is kept on the shelf for the picture.
+
+  Rowan jelly, from the shepherd’s wife: rowan berries with as many crab apples, boiled, dripped through a cloth overnight, and boiled with sugar. She says the tree keeps off harm and the jelly keeps off nothing but hunger. Tried 1722: sharp and very red. Kept, with mutton.
+
+  A syrup of elder berries, from the carrier’s wife, who has it from her mother, who had it from a woman on the fell who is said to have had it from the devil, though the carrier’s wife says nobody has been able to prove which of them got the worst of the bargain. Tried 1722: very good. The household takes it every autumn, in the first week of the cold, and nobody has been ill that week yet. Kept.
+
+  A conserve to send with a boy to school, of my own devising, 1723, Thomas being sent to the grammar school at Appleby: whatever he likes best, in a jar he cannot open without a knife, which he will have. Tried at Michaelmas. The jar came home empty at Christmas, and washed. Kept.
+
+  A reckoning, made at the close of this book, in the winter of 1723. There are more kept than struck, by a good margin, and I find I have struck more in my forties than I did in my twenties, which Mr Mounsey says is wisdom and I say is temper. I notice that this book has more of the sick and the poor in it than the first, which I put down to the house growing fuller and not to me growing kinder. I cannot say which was the better book, but I know which I have needed more.

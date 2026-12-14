@@ -1,0 +1,58 @@
+schema: 2
+id: specimen-of-the-lindh-printing-house
+kind: book
+status: draft
+title: "Specimen of the Types of the Late Lindh Printing-House, Now Offered for Sale"
+title_original: "Stilprof från det Lindhska boktryckeriet, nu till salu"
+spine: "B. LINDH · 1773"
+author: "Johan Sundius, printer, formerly foreman to the widow Lindh"
+date: { year: 1773, display: "Stockholm, 1773" }
+
+stratum: 0
+class: 6
+division: 73
+mark: SUN
+form: ""
+
+language: swedish
+physical:
+  dimensions_cm: [19, 12, 0.5]
+  mass_kg: 0.08
+  binding: "each volume a thin octavo in buff paper wrappers printed with a border of black type ornaments, the specimen leaves printed crisp and black on Lessebo paper; a price pencilled on each front wrapper; B. LINDH · 1773 printed on the spine with a small printed star, and the volume numeral in roman on a paper plate at its head"
+  cover: "A plain buff paper wrapper inside a printed black border of tiny fleurons and acorns, a little crooked at one corner. In the centre, set in a clean roman: SPECIMEN, and beneath it the founts of the late Lindh house. A price pencilled lightly at the top right and then rubbed half out. On the spine B. LINDH · 1773 and a small printed star."
+  condition: sound
+  colour: "buff"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: bindery
+tells: [imprint-checks]
+rewrite_of: diary-of-a-stockholm-printer
+
+text: |
+  **To the Gentlemen of the Trade.** The founts, flowers and presses of the printing-house of the late Anders Lindh in the Stora Nygatan are set out below, as they stand. Since he was buried at Candlemas of last year the house has been carried on by his widow, under the privilege the trade allows a master’s relict, and by myself as her foreman.
+
+  It is only fair to say that Madame Lindh kept the house a full year, very creditably, for a woman. The almanacs for the Academy went out, if a few days late. The accounts are in a neat hand, and in her own name, which caused remark at the paper-mill. She set the first sheet of the new hymn-book herself, and I do not deny that it was clean.
+
+  But a printing-house is not kept by setting clean sheets. It is kept by standing in the right ante-rooms, and there are rooms Madame could not stand in; and since August no ante-room in Stockholm has been worth the standing but the King’s. The undersigned made the first offer, and Madame, a sensible woman, accepted it. He carries the house on in his own name from Lady Day.
+
+  **THE SWEDISH FRAKTUR**, two sizes, Corpus and Cicero, little worn, the e’s somewhat battered by the hymn-book, which Madame Lindh set with her own hands last spring, very creditably, though slowly. Assessor Wahlberg has been so kind as to call it the best Fraktur in the city. The Assessor will not be standing for anything this year. Of the Cicero, eleven lispund, with the long s complete.
+
+  **THE ROMAN AND ITALIC**, Mittel, for the Latin dissertations and the Academy’s tables; one case short of the figure 7, which the widow says went into the almanacs and never came back. *Specimen, set for this sheet by Madame Lindh at my request:* Paper from Lessebo, paid. Almanacs, delivered. Journeymen, paid to Lady Day. The house, sold. Everything in order.
+
+  **THE GREEK**, one size, Cicero, for the Academy’s theses, cut at Leiden for the late Lindh and kept by Madame, who knows no Greek and has never once mixed an omicron with an o. The accents are complete but for the circumflex over the eta, which a journeyman borrowed and returned bent. A student of the Academy has remarked that it is the cleanest Greek in Stockholm. The undersigned reports this as a fact about the type.
+
+  **THE HEBREW**, a small fount, some forty sorts short of a full case, which Madame Lindh has never used and which was in the house when she married into it. The late Lindh printed one grammar with it in 1741, for a professor at Uppsala who paid in advance and in coin. I would not recommend the fount to any house but one that expects another professor.
+
+  **FLOWERS AND ORNAMENTS**: a border of tulips, a crown, two cherubs, a mourning rule (much used last year), and a ship for the Customs notices. **THE PRESSES**: the large press, Dutch-made, with a new platen; the small proofing press, which leans. The composing stick with the brass slide, marked B. L., is not in the sale. Madame Lindh has kept it, and did not say why.
+
+  **THE CASES AND STANDS**: eleven pairs of cases in pine, three in oak, the oak being those by the window which Madame Lindh had made in her first year, and which are, I admit, the best fitted in the house. The frames are numbered in chalk in her hand. I have not rubbed the numbers out, since it would have meant chalking them again in mine. A new master will find them useful.
+
+  **THE PAPER IN STORE**: of Lessebo, eleven reams of royal and nine of foolscap, dry, and paid; and of the Academy’s almanac paper, the remainder of the last printing, about thirty reams, sold with the house at the price of waste. Madame Lindh has asked, through me, whether the almanac forme may be kept back, since she says the corrections in it are hers. The undersigned has replied that nothing in the house is exempted but the composing-stick.
+
+  **THE LEASE AND THE CUSTOMS**: the house is held on a lease of nineteen years, of which nine are unspent, from the Chapter of the Great Church, and the rent is paid to Lady Day. The Customs notices, for which the ship is used, are the house’s steadiest custom and go with it. Their copy comes in each Monday by a boy from the Custom-House, who is to be given six öre at the door and not a farthing more, though he will say otherwise.
+
+  **THE JOURNEYMEN**, four, are free to go or stay with the house, and have been asked which. Two have said they will stay for the new master’s wages and two for the old mistress’s, and I have put this down as four who will stay. The apprentice, a boy of fourteen, said nothing. He is to be seen at the proofing press at all hours, where the widow taught him to read a forme upside down and backward.
+
+  *Terms.* Founts and ornaments not required by the house will be sold singly to gentlemen of the trade after Lady Day, and may be viewed at the Stora Nygatan on any weekday between eight and four. Madame Lindh will show them in the front shop, at her own wish, and the undersigned has not been able to dissuade her. Payment is to be made to the undersigned in copper daler, and the receipt will be signed by the house.

@@ -1,0 +1,75 @@
+schema: 2
+id: the-sun-press-at-the-tuileries
+kind: book
+status: draft
+title: "The Sun-Press: a Pressman’s Account of Printing by the Sun in the Garden of the Tuileries"
+title_original: "La presse solaire"
+spine: "SUN PRESS"
+author: "Achille Godebert, pressman"
+date: { year: 1882, display: "Paris, 1882" }
+
+stratum: 0
+class: 6
+division: 55
+mark: GOD
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [22, 14, 0.4]
+  mass_kg: 0.08
+  binding: "each volume a thin pamphlet in sun-yellow paper wrappers faded to cream along the spine, stitched, a small woodcut on the front of a great dish-shaped mirror beside a printing press; SUN PRESS in black on the spine, and the part numeral in roman on a small plate at the head of the spine"
+  cover: "A thin, floppy pamphlet in a bright yellow paper wrapper, the yellow of a sunflower at the front and bleached to cream all down the spine where it stood in a window. On the front, a small black woodcut: a great shallow dish of mirror plates tilted on a stand, a little boiler at its middle, and beside it a hand-press with a man at it in shirtsleeves. A few faint ink fingerprints on the lower margin. SUN PRESS in black down the spine."
+  condition: sound
+  colour: "yellow"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: lens-room
+tells: [imprint-checks]
+
+text: |
+  *Paris, August 1882.* I am a pressman, forty years at the platen, and I set this down because the newspapers have it wrong, having sent writers and not pressmen. On a Sunday in August I was hired to mind a little press in the garden of the Tuileries, at a fête, and the press was to be driven by the sun.
+
+  The engineer had brought his machine on a cart: a great bowl of mirror, wider than a man is tall, made of silvered plates set edge to edge like the scales of a fish, and at the middle of it, where the bowl looked, a little boiler blacked like a stove. The bowl stood on a stand and could be tilted and swung by a handle, and his partner spent the day at that handle, following the sun.
+
+  From the boiler a pipe ran to a small steam engine no bigger than a sewing-machine, and from the engine a belt ran to my press, a good little jobbing press. I inked it, locked up the forme the engineer gave me, and waited for the sun, which was late, being still in the morning haze.
+
+  I had come at seven, in my Sunday coat, with my apron in my pocket, and been shown a trestle under a canvas awning at the edge of the gravel, which was to be my shop. The paper was a ream of grey stuff from a mill at Essonnes, and I wet it at the tub as I would in the Rue du Bac, a quire at a time, under a damp cloth, so that it would take the impression. The forme had been set by a compositor of the engineer’s acquaintance in a good sound face, ten-point, with a row of capitals at the head. I read it twice for errors, upside down and backwards, as my trade teaches, and found none, which in forty years had happened before only twice.
+
+  ---
+
+  At noon it came out of the haze and fell into the bowl, and the bowl gathered it to the boiler, and the boiler, which had sat there all morning like a coal-scuttle, began to tick. I have stood beside many boilers. None ever looked so innocent. By half past twelve there was steam, and the engineer opened the cock, and the engine went, and the press went, and I had to go too.
+
+  I fed the first sheet when the belt began to move, and it went through with a sound I did not know. A press driven by a man’s foot has a stride, and my foot has set the stride of every press I have worked since I was twelve; a press driven by an engine keeps its own, and I had to learn it. The steam breathed, the platen fell, and the sheet came out pale along one edge, the roller being set a hair too high. I put it right. Nobody at the rope could have told you what I had done. The engineer’s partner, at his handle, gave me a nod.
+
+  At two the sun was full on the mirror and the boiler sang. The engine went, the press went with it, and the sheets came off as fast as I could lift them. The crowd cheered the sun. Nobody cheered me. The engineer’s partner, at his handle, was not cheered either, and we exchanged a look on the subject.
+
+  Of the sheets I can say little, since I lost count. By my own reckoning it was twelve hundred by three, and the clerk who was counting them for the engineer made it thirteen, and I did not argue. In that heat the ink ran thin on the roller, and I wiped it twice and let it stand a minute in the shade of the stand. A boy who had hung about the awning since morning took the wet sheets from my hand and gave them to the rope, in return for a copy for himself. It was the cheapest wage I paid that day.
+
+  What we printed was a little sheet the engineer had written for the day, on the sun and its uses, and it went out to the crowd wet, as fast as I could pull it. The gentlemen read it on the spot. The ladies fanned themselves with it, which in that heat was its best use, and the children folded it into hats.
+
+  I will confess a fault, which is the pressman’s habit. In the fourth line of the sheet, where the engineer had written that the sun was the great servant of the world, the compositor had set the word as *sommeil*, sleep, and not as *soleil*, and I did not see it until I had pulled thirty sheets. A gentleman in a grey hat read it aloud to his wife and said that sleep was the great servant of the world, and she said that was nearer the truth. I corrected the forme. The thirty are in Paris still, I suppose, in hats.
+
+  ---
+
+  The crowd: all Paris that had nothing better to do on a hot Sunday, standing at the rope. Clerks in straw hats, soldiers, families with baskets, an old man who told everybody it would explode, and a boy who stood the whole afternoon with his hand out flat in the sun, as if to see whether there was any left over for him.
+
+  A woman had set up a barrel of lemonade at the end of the rope, under the shadow the bowl threw when it was turned from her, and did better than the engineer, the partner and the pressman together. She said the sun had made her fortune and had never once asked to be paid. A soldier of the line asked whether the Government might buy such a machine to cook the soup of a regiment, and the old man who said it would explode answered that the soup would be the first to go. A child asked me what the press was for, and I said it was for making words. He asked what words. I gave him a sheet.
+
+  The partner had the worst of it. The sun goes faster than you would think when you must follow it with a bowl of mirror, and if he let it slip a finger’s breadth the boiler went quiet and the engine slowed, and I felt it in the press before anyone saw it. Twice I called to him. The second time the crowd called with me.
+
+  At half past two the partner begged me for ten minutes at the handle, to drink a cup of water, and I took it. I do not recommend it. It is a thing of balance and patience, and you must move the bowl by the width of a straw every quarter minute without seeming to move it at all, and the sun does not care how you are doing. I let it slip once, and the boiler murmured. The partner came running back with the cup still in his hand. We agreed not to speak of it to the engineer.
+
+  They let me look once, from the side, at the boiler in the bowl, with my eyes screwed up. Do not do it. It was like looking at a forge from inside the fire. The engineer said the bowl was gathering onto that one small boiler all the sun that fell on a patch of garden the size of my kitchen floor, and that this was enough to drive a pressman’s engine, and some over.
+
+  ---
+
+  At four a cloud came over the Louvre, the press slowed and stopped, and they cheered the cloud. I stood with an inked roller in my hand and nothing to do, which in forty years had never once happened to me in working hours. The engineer looked at the cloud as a farmer does. His partner sat down at last on the stand.
+
+  The cloud did not go over. Others joined it, from the river, and the bowl filled with grey and gave the boiler nothing, and the boiler cooled and stopped ticking. The engineer and his partner tilted the bowl face down for the night, like a draper putting up his shutters. The crowd went off to the cafés. I washed the forme.
+
+  At six the engineer paid me, which I had not expected, in a small canvas bag, fifteen francs in silver, more than my Sunday’s work at the shop would have made me and for printing nothing that anyone had asked for. He said the sun had paid for it, and that the sun’s account was always in credit. He said also that the thing would be shown again, and that he hoped the weather would be better. I carried the forme home under my arm in its chase, wrapped in my apron, and unlocked it at the shop door in the passage, as I have always done.
+
+  My opinion, for what a pressman’s is worth: the sun is an excellent pressman. It works for nothing, needs no breakfast, does not drink, and never once asked me for tobacco. But it keeps short hours, it will not work in the rain, and it walks off the job whenever a cloud says so. I should not like to run a newspaper on it. I should like very much to have it for another afternoon.

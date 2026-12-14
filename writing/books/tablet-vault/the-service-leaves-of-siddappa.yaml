@@ -1,0 +1,78 @@
+schema: 2
+id: the-service-leaves-of-siddappa
+kind: book
+status: draft
+title: "The Service-Leaves of Siddappa, Reckoner in the Treasury of Vijayanagara"
+spine: "TREASURY"
+author: "Siddappa, reckoner in the Royal Treasury"
+date: { year: 1680, display: "Vijayanagara, 1680" }
+
+stratum: 2
+divergence: { year: 1565, point: "The battle at Talikota is not lost in 1565, and Vijayanagara is never sacked." }
+class: 9
+division: 40
+mark: SID
+form: t
+
+language: kannada
+review: [kannada-reader]
+physical:
+  dimensions_cm: [40, 5, 6]
+  mass_kg: 0.45
+  binding: "nineteen bundles of palm-leaf, pale gold with age, the Kannada incised small with a stylus and blackened with soot and oil; each bundle strung on a cord through two holes between two boards of rosewood, with a brass bead on the cord to hold the leaves close; the top board of the first bundle painted with a small treasury seal and a label slip reading TREASURY; each bundle’s number (1 to 19) in arabic painted on its board; the fourth bundle’s leaves are paler and cleaner than the rest, newly cut"
+  cover: "A narrow bundle of long palm leaves, pale gold and smooth, held between two dark rosewood boards polished by hands. A cord runs through the stack and is wound round it, with a small brass bead slid down to hold it close. On the top board, a tiny painted seal in red and a paper label slip: TREASURY. Fanned open, the leaves show rows of small rounded letters, incised and filled black."
+  condition: sound
+  colour: "pale gold, rosewood boards"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: tablet-vault
+tells: [imprint-wrong]
+
+text: |
+  *Siddappa, reckoner of the Royal Treasury at Vijayanagara, writes down his own service on these leaves as the treasury writes its revenues: by the year, what came in and what went out.* I came from Sandur in the Śaka year 1562, in my fifteenth year of age, with a letter, some rice and a pair of sandals I did not wear, to save them for the city.
+
+  First I was taught the gold pagoda. The senior reckoner, Honnappa, poured a heap of them on a cloth before me, good and bad together, and for a month I was not allowed to count, only to look. The streak on the touchstone and its colour, the edge, the stamp, the sound on the stone floor. A bad pagoda, he said, is a good pagoda that is lying.
+
+  At the end of the month he put twenty before me and I found three liars. There were four. He did not say which, and sent me back to the cloth for another month. I have found every liar since, I think. A reckoner who thinks he has found every liar has found one more: himself.
+
+  Honnappa read our leaves each evening by holding them up to the window, and the light through the cuts told him more than the figures did. A leaf with a hesitant cut, he said, is a leaf with a doubt in it. I learned to cut cleanly in my second year. I was not cleaner in my doubts, only quicker at hiding them from the window.
+
+  ---
+
+  In my sixth year of service I carried a sum wrong in the account of the mint, a figure of the tens set down among the hundreds, and the account came out rich by a great deal. The Treasurer’s clerk found it first. The reprimand was entered on my service-leaf, and I enter it here again in my own hand, so that it is not said I left it out.
+
+  Honnappa said nothing about the reprimand for a day, and then asked whether I had eaten. I said I had not. He sent for rice and sat beside me while I ate it, and said that a mistake found by a clerk is a lesson, and one found by the Treasurer is a story, and that mine had been a clerk’s. Then he told me about his own, which was larger, and which I will not set down.
+
+  In my twelfth year I found a sum. The account of the royal elephant stables was charging rations for an elephant retired to the forest at Sandur, on his pension, four years before. The elephant was well at Sandur, his rations were well in the account, and the two had not met in four years. The Treasurer gave me a shawl, red with a gold border, in the hall, before the other desks.
+
+  I wore the shawl to the counting-hall the next morning, to be seen, and took it off at noon, to be safe. Ramappa borrowed it for a wedding feast and returned it with a stain. The Treasurer has not asked after the stain. I keep the shawl in a chest, beside a pagoda that is not good, which I also keep.
+
+  Each autumn the treasury pays for the city’s great festival: cloth, flowers, musicians, sweets, the painting of the streets. It is the hardest month of a reckoner’s year. Nine days of bills come in on the tenth, all at once, on loose leaves, some of them sticky. I have reckoned forty of them. Every one came out right in the end, and every one was late.
+
+  The flower-sellers’ bills come in by the basket. A basket of jasmine, they write, and no size, for a basket is a basket. I asked once what a basket is. The senior of them took me to the market and showed me, and a sample basket has been kept on the shelf by the door of the counting-hall ever since, shown to every new reckoner, and to nobody else.
+
+  ---
+
+  In my nineteenth year of service I was sent to the toll-house on the royal road to count the carts. The carters counted faster. I counted twice. On the third day the carters recounted, and found I was right, and gave me a melon, which I declared. It is entered in the toll-house book, the melon: one, given, declared, eaten by the toll-house.
+
+  The toll-house keeper could count a line of carts at a glance, as a shepherd counts sheep, and was never wrong by more than one. He would not let me copy his figures into the book until I had counted the carts the slow way, by letting each pass me. I counted them. He was right. I entered his figures and he sulked, because a man likes to be doubted a little by the person who is going to agree with him.
+
+  Up the road from the coast came salt, wet, paid by the cart, and pepper, dry, paid by the bag, and areca, and cloth of every colour, and foreigners of every colour of temper. The Portuguese argued the toll. The Dutch paid it and wrote it down. The English paid it and wrote it down and argued about it afterwards, by letter, for a year.
+
+  After the rains of my twenty-second year I came back to the city, to the second desk of the counting-hall, where the light is better. Ramappa, who had sat beside me since we were boys at the cloth, was at the first desk. We have argued for twenty years which desk has the better light. Neither of us has moved.
+
+  Ramappa and I settled the matter of the light one noon by reading the same leaf at each desk, and timing one another. He read it faster at the first desk. I read it faster at the second. The Treasurer’s clerk, who judged, said the difference lay in the readers and not in the light, and we have not spoken of the result since, each of us believing he won.
+
+  ---
+
+  In the Śaka year 1596 the Royal Press began to print the treasury’s bills on paper: a promise of pagodas, the seal printed in red. I was set to audit them. I could not believe a piece of paper was a pagoda. I held them to the window. I rang one on the stone floor. It did not ring. The bazaar took them anyway.
+
+  One morning a woman came into the hall with a paper bill torn across, and asked for both halves to be paid. The rule is one whole bill for one pagoda. I laid the halves together on my desk, and they met, and no piece was missing. I paid her one pagoda, entered it as one, and wrote underneath that the bill had been torn by a goat, which was her account of it, and was probably true.
+
+  For six years I have audited the paper bills, and I believe them a little now, as one believes a man who has paid on time for six years. The money-changers prefer them, being easier to carry in a sash. The old reckoners do not. I am an old reckoner. I keep a good pagoda in my own sash, to look at when the paper tires me.
+
+  The money-changers’ boards stand in the bazaar street under cloth awnings. One of them showed me how he tests a paper bill: he does not ring it, he holds it by the corner and looks at the face of the man who offers it. I asked whether that is a test. He said it is the only one he has never failed.
+
+  This year the Treasurer called me to his room and asked what a new bridge over the Tungabhadra would cost, at the ferry where the coracles cross. I said I did not yet know. He said it was the first true answer he had heard that morning, and told me to find out. I am finding out. The masons’ leaves come in each day, and I count them twice.

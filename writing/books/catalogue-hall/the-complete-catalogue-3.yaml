@@ -1,0 +1,132 @@
+schema: 2
+id: the-complete-catalogue-3
+kind: book
+status: draft
+review: [orcadian-reader]
+title: "The Complete Catalogue of the House, Volume III"
+spine: "COMPLETE CATALOGUE · III"
+author: "Morgan Flett, the Eleventh Keeper"
+date: { year: null, display: "the Margin, house-years 31–57" }
+
+stratum: 0
+class: 0
+division: 90
+mark: CAT
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [25, 17, 6.5]
+  mass_kg: 1.6
+  binding: "a tall ledger in half black roan over grey buckram boards, uniform with Volumes I and II; ruled in faint blue with red column rules; written throughout in soft pencil, the late leaves pressed harder, so that the writing stands up on the back of each page like braille; torn: the back board torn away entirely and the last gatherings ripped through from the tail upward; the house’s open-hand watermark in the lower margin of every leaf"
+  cover: "A grey buckram ledger with its back board gone, so the last leaves lie open to the air, ragged along the bottom where they have been torn upward from the tail. The front board is whole, grey cloth gone shiny at one edge, and the pencil label on the black spine reads COMPLETE CATALOGUE · III. Along the fore-edge of the last third of the book, the page-ends are grey with graphite, as if the same pages had been turned over and over at every hour."
+  condition: torn
+  colour: "grey buckram, black spine"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+teaches: [order:volume-order]
+puzzles: [catalogue-hall.reassemble]
+set: { id: complete-catalogue, index: 3, of: 4 }
+room: catalogue-hall
+whole: true
+tells: [imprint-checks]
+
+text: |
+  # The Complete Catalogue of the House
+  ## Volume III
+
+  *Nos. 7,959 to 12,933. After Volume II and before Volume IV, in number order.*
+
+  *No. · Call number · Title · Condition · Where found · Remarks*
+
+  ---
+
+  **House-year 33.**
+
+  **8,204.** 0 · 6.50 · QUI. *Lens and Salt*, the Ninth Keeper. Sound. Lens Room, the salt drawer. Green at ¶ 10. Salt in my coat.
+
+  **House-year 41.**
+
+  **9,610.** 0 · 6.50 · DOE. *Prescriptions for the Grinding of Lenses*, Delft. Worn. Lens Room bench. Green at ¶ 9. Top drawer.
+
+  **9,611.** 0 · 2.70 · MOS. *On Memorials*, Whitby. Worn. Chapel, south aisle. The list in the back is blank.
+
+  **House-year 44.**
+
+  **10,118.** 0 · 1.80 · ATH. *Of the Grey Humour*, Norwich. Worn. Dream Gallery. Green at ¶ 4. Read to the end regardless.
+
+  ---
+
+  **House-year 47.** *From here the green goes into the remarks as well, word for word.*
+
+  **10,402.** 0 · 1.30 · HAR. *A Short Logic for the Sleepless*, Edinburgh. Worn. Long Stair, fifth landing. Green, ¶ 5: “Rooms close themselves when the house frets. Light one lamp and wait.”
+
+  **10,403.** 0 · 1.20 · THE. *The Ethics of Keeping*, the Third Keeper. Worn. Long Stair. Green, ¶ 9: “Write the call number inside the front board as well. Spines rub. Boards don’t.”
+
+  **10,404.** 0 · 1.40 · FOR. *Of Places That Will Not Hold*, Cambridge. Worn. Memory Theatre. Green, ¶ 4: “Leave it empty. It isn’t yours to fill.”
+
+  **10,405.** 0 · 6.00 · TAP. *A Book of Small Makings*, Shrewsbury. Sound. Still Room. No green. Weighed the makings. She was right.
+
+  **10,406.** I · 1.60 · STI. *The Book of the Still Hour.* Sound. Dream Gallery. Green, ¶ 11: “One pinch does this whole gallery, curtains and all. More only makes it sneeze.”
+
+  **10,407.** 0 · 4.50 · CIP. *Of Ciphers That Hide Nothing.* Worn. Cipher Cabinet. Green, ¶ 3: “Some ciphers aren’t hiding anything. Some are hiding that.”
+
+  ---
+
+  **House-year 56.**
+
+  **11,870.** II · 9.50 · ROY. *Timetable of the Royal Tramways*, Vijayanagara. Sound. The Drop. Shelved.
+
+  **11,872.** 0 · 0.80 · LEE. *Minute Book of a Lending-Library Committee*, Leeds. Worn. The Drop. Shelved. The novels won.
+
+  **House-year 57.** *Every entry from here is checked on its shelf at every watch.*
+
+  **12,931.** 0 · 5.70 · BEL. *Weather Book of the Bell Rock Light.* Sound. The Drop. On its shelf, checked.
+
+  **12,932.** 0 · 8.40 · —. A single leaf of a novel; the rest burned. The Drop. Reading Room, to wait. On its shelf, checked.
+
+  **12,933.** 0 · 6.90 · PAT. *Pattern-Book for Samplers*, Lyon. Worn. The Drop. On its shelf, checked.
+
+  **7,959 to 12,933.** Every one of the above, at the dusk watch. On its shelf, checked.
+damaged_text: |
+  # The Complete Catalogue of the House
+  ## Volume III
+
+  *Nos. 7,959 to {illegible} After Volume II and before Volume IV, in number order.*
+
+  *No. · Call number · Title · Condition · Where found · Remarks*
+
+  ---
+
+  **House-year 33.**
+
+  **8,204.** 0 · 6.50 · QUI. *Lens and Salt*, {illegible} Salt in my coat.
+
+  {illegible} {illegible}
+
+  **9,611.** {illegible} Carried it all day.
+
+  ---
+
+  **House-year 47.** *From here the green goes into the remarks {illegible}*
+
+  **10,402.** 0 · 1.30 · HAR. {illegible} “Rooms close themselves when the house frets. {illegible}”
+
+  **10,403.** {illegible} {illegible}
+
+  **10,404.** 0 · 1.40 · FOR. {illegible} “Leave it empty. It isn’t yours to fill.”
+
+  {illegible} {illegible} {illegible}
+
+  ---
+
+  **House-year 5{illegible}**
+
+  {illegible} {illegible} The novels won.
+
+  **12,93{illegible}** {illegible} On its shelf, checked.
+
+  {illegible} On its shelf, checked.
+
+  {illegible} {illegible}

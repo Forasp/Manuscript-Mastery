@@ -1,0 +1,77 @@
+schema: 2
+id: the-ethics-of-keeping
+kind: book
+status: draft
+title: "The Ethics of Keeping"
+title_original: "Περὶ τῆς φυλακῆς τῶν βιβλίων"
+spine: "ETHICS OF KEEPING · THEOD."
+author: "The Third Keeper (Theodosia of Tyre)"
+date: { year: null, display: "written in the Margin, in the Third Keeping" }
+
+stratum: 0
+class: 1
+division: 20
+mark: THE
+form: ""
+
+language: greek
+physical:
+  dimensions_cm: [22, 15, 2.5]
+  mass_kg: 0.45
+  binding: "papyrus leaves sewn in a single gathering between two thin boards of cedar, in the chain-stitch of the early codex makers; the open hand of the house is blind-stamped in the lower margin of every leaf"
+  cover: "Two plain boards of reddish cedar, the grain showing, rubbed smooth at the edges by handling. The front board is crowded corner to corner with small scratched Greek capitals, as if the author ran out of papyrus and went on arguing on the wood. A strip of brown leather wraps the spine, its chain-stitching showing in rows like a ladder. A later paper label is pasted at the foot: ETHICS OF KEEPING."
+  condition: worn
+  colour: "cedar red-brown"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: long-stair
+tells: [imprint-checks]
+
+text: |
+  *On whom a keeper serves: in which the Third Keeper argues with herself and, for once, wins.*
+
+  At home, in the Museion at Alexandria, we served the first reader. He came to the door with a question and a letter from somebody important, and we ran up and down the colonnades for him until he had his answer. Then he went away and wrote a book proving that we had been slow. That is the first reader. I served him for twenty years, and he never once thanked me, which is how I know he was real.
+
+  Here there is no first reader. Nobody comes in at the door but the keeper, and the keeper is me. So I have had to ask myself, with nobody to interrupt, whom a keeper serves.
+
+  ---
+
+  **Not the author.** The author is finished. Whatever the book could do for its author it has done, or it never will. To serve an author now would be to serve a ghost, and the house is not haunted, whatever the stacks sound like at night.
+
+  **Not the first reader.** He is loud, and he is gone.
+
+  **Not the keeper.** I like order more than anyone living. But a keeper who keeps for her own pleasure is a collector, and a collector is only a thief who has not yet been caught.
+
+  **Not the house.** I tried it for a month, shelving whatever the stairs seemed to want, and the stairs wanted everything left where it fell. A house is a place for books to be, and it keeps no accounts of their being. To serve it is to serve a wall that has agreed, so far, not to fall on you. I stopped in the second month, and the books were no worse off.
+
+  **Not the next keeper.** I shall be followed, and I shall not know by whom. It is tempting to keep for a successor, as a runner keeps his stride for the man waiting behind him. But she will have the same shelves, and the same cold, and a catalogue of her own to make, and she will not thank me for mine unless it is true. Keep for the last reader, and the successor will be served on the way, like a traveller on a road made for someone else.
+
+  **The last reader.** Every book on these shelves will have a last reader. I do not know who it will be. It may be someone not yet born, or someone born in a world I cannot reach. The last reader will come to the shelf when everyone who wrote the book and everyone who first read it is dust, and will not be able to ask me anything. That is the whole point. The first reader asks; the last reader cannot. So the keeper must ask on the last reader’s behalf, every day, all the questions that will never be put. Will it be found? Can it be read? Will anyone know what it is, and why it was kept?
+
+  Those are the questions. I have written them on the inside of my door.
+
+  ---
+
+  It follows, against everything I was taught, that the best catalogue is not the one that pleases the cataloguer. It is the one a stranger could use without you. Write the mark where it can be read. Mend what will not last the century. Where you went wrong, leave a note in the margin, and do not be proud about it.
+
+  It follows also that I keep these shelves for someone I shall never meet. I find I do not mind. I have found books here which say that the Museion burned. I have shelved them with the others, in their own bay, and I am very polite to them. Somebody in some world will be their last reader too.
+
+  It follows, too, that I must read what I shelve. Not all of it: the first page, the last, and a leaf from the middle where the binder’s thumb has been. A keeper who shelves by the cover is a ferryman who never asks where the passenger wants to go. I have been wrong by the cover forty times, and by the middle leaf only twice.
+
+  Where a book is too far gone to mend, it is to be kept and not thrown out. A torn leaf is the last reader’s evidence of what it cost to keep. Mark the tear, and say who tore it if you know, and do not guess if you do not. A tear honestly marked is worth more than a page imitated.
+
+  Books that argue with one another are to be shelved close. Otherwise the last reader will read one side and think the matter closed, while the other side sits three bays away, unanswered and unread. I have set the sceptics beside the Porch, and the Porch beside the sceptics, and I am told that on cold nights they can be heard, though I think that is the stacks.
+
+  Dust is not an enemy but a witness. A shelf with no dust on it has been disturbed, and from the dust I know which books have been taken down since the last sweep, so that I need ask nobody. I have grown fond of it in the way one is fond of a faithful clerk who never speaks.
+
+  Nor should I expect thanks. The first reader never gave it, and the last cannot. I have decided to take my thanks in the form of a book found on its shelf at the moment someone wants it, which is the only wage a keeper is paid in. It buys very little, and I have never been so well paid.
+
+  I have argued this with myself for three house-years and lost every argument, which is how I know I am right.
+marginalia:
+  - hand: green
+    after_paragraph: 11
+    text: "Write the call number inside the front board as well. Spines rub. Boards don’t."
+  - hand: flett
+    after_paragraph: 11
+    text: "Doing it, landing by landing. Theodosia would have written that on her door."

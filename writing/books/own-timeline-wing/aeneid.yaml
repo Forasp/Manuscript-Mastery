@@ -1,0 +1,237 @@
+schema: 2
+id: aeneid
+kind: book
+status: draft
+title: "The Aeneid"
+title_original: "Aeneis"
+spine: "VIRGIL · ÆNEIS"
+author: "Virgil"
+date: { year: -19, approx: true, display: "Rome, 19 BCE; this translation London, 1697" }
+
+stratum: 0
+class: 8
+division: 10
+mark: VIR
+form: ""
+
+language: latin
+physical:
+  dimensions_cm: [22, 14, 4]
+  mass_kg: 0.62
+  binding: "a house fair copy: plain dove-grey cloth over boards, the open-hand watermark in every leaf"
+  cover: "A plain dove-grey board, unlettered but for the title stamped in small plain capitals: THE ÆNEIS. A thick book; no ornament."
+  condition: pristine
+  colour: "dove grey"
+
+length: excerpt
+yield: { read: 2, shelve: 1 }
+room: own-timeline-wing
+tells: [imprint-checks]
+source:
+  edition: "The Works of Virgil: Containing his Pastorals, Georgics, and Æneis. Translated into English Verse; by Mr. Dryden (London: Jacob Tonson, 1697), the first edition, Æneis VI, lines 943–1021 and 1022–1082, 1084–1118 and 1168–1178 (pp. 390–394, 396–397); transcribed from page images of the Internet Archive scan (from Google Books), with its OCR and Project Gutenberg #228 as aids. PG #228 names no source edition and follows a later, modernised text, so it is not the source."
+  url: "https://archive.org/details/drydenworksofvirgil"
+  licence: public-domain
+  translator: "John Dryden (d. 1700)"
+
+text: |
+  To this, the Filial Duty thus replies;
+  Your sacred Ghost, before my sleeping Eyes,
+  Appear’d; and often urg’d this painful Enterprise.
+  After long tossing on the Tyrrhene Sea,
+  My Navy rides at Anchor in the Bay.
+  But reach your Hand, oh Parent Shade, nor shun
+  The dear Embraces of your longing Son!
+  He said; and falling Tears his Face bedew:
+  Then thrice, around his Neck, his Arms he threw;
+  And thrice the flitting Shadow slip’d away;
+  Like Winds, or empty Dreams that fly the Day.
+
+  Now in a secret Vale, the Trojan sees
+  A sep’rate Grove, thro’ which a gentle Breeze
+  Plays with a passing Breath, and whispers thro’ the Trees.
+  And just before the Confines of the Wood,
+  The gliding Lethe leads her silent Flood.
+  About the Boughs an Airy Nation flew,
+  Thick as the humming Bees, that hunt the Golden Dew;
+  In Summer’s heat, on tops of Lillies feed,
+  And creep within their Bells, to suck the balmy Seed.
+  The winged Army roams the Fields around;
+  The Rivers and the Rocks remurmur to the sound.
+  Æneas wond’ring stood: Then ask’d the Cause,
+  Which to the Stream the Crowding People draws.
+  Then thus the Sire. The Souls that throng the Flood
+  Are those, to Whom, by Fate, are other Bodies ow’d:
+  In Lethe’s Lake they long Oblivion tast;
+  Of future Life secure, forgetful of the Past.
+  Long has my Soul desir’d this time, and place,
+  To set before your sight your glorious Race.
+  That this presaging Joy may fire your Mind,
+  To seek the Shores by Destiny design’d.
+  O Father, can it be, that Souls sublime,
+  Return to visit our Terrestrial Clime?
+  And that the Gen’rous Mind, releas’d by Death,
+  Can Covet lazy Limbs, and Mortal Breath?
+
+  ---
+
+  Anchises then, in order, thus begun
+  To clear those Wonders to his Godlike Son.
+  Know first, that Heav’n, and Earth’s compacted Frame,
+  And flowing Waters, and the starry Flame,
+  And both the Radiant Lights, one Common Soul
+  Inspires, and feeds, and animates the whole.
+  This Active Mind infus’d through all the Space,
+  Unites and mingles with the mighty Mass.
+  Hence Men and Beasts the Breath of Life obtain;
+  And Birds of Air, and Monsters of the Main.
+  Th’ Etherial Vigour is in all the same,
+  And every Soul is fill’d with equal Flame:
+  As much as Earthy Limbs, and gross allay
+  Of Mortal Members, subject to decay,
+  Blunt not the Beams of Heav’n and edge of Day.
+  From this course Mixture of Terrestial parts,
+  Desire, and Fear, by turns possess their Hearts:
+  And Grief, and Joy: Nor can the groveling Mind,
+  In the dark Dungeon of the Limbs confin’d,
+  Assert the Native Skies; or own its heav’nly Kind.
+  Nor Death it self can wholly wash their Stains;
+  But long contracted Filth, ev’n in the Soul remains.
+  The Reliques of inveterate Vice they wear;
+  And Spots of Sin obscene, in ev’ry Face appear.
+  For this are various Penances enjoyn’d;
+  And some are hung to bleach, upon the Wind;
+  Some plung’d in Waters, others purg’d in Fires,
+  Till all the Dregs are drain’d: and all the Rust expires:
+  All have their Manes, and those Manes bear:
+  The few, so cleans’d to these Abodes repair:
+  And breath, in ample Fields, the soft Elysian Air.
+  Then are they happy, when by length of time
+  The Scurf is worn away, of each committed Crime.
+  No Speck is left, of their habitual Stains;
+  But the pure Æther of the Soul remains.
+  But, when a Thousand rowling Years are past,
+  (So long their Punishments and Penance last;)
+  Whole Droves of Minds are, by the driving God,
+  Compell’d to drink the deep Lethæan Flood:
+  In large forgetful draughts to steep the Cares
+  Of their past Labours, and their Irksom Years,
+  That, unrememb’ring of its former Pain,
+  The Soul may suffer mortal Flesh again.
+
+  Thus having said; the Father Spirit, leads
+  The Priestess and his Son through Swarms of Shades.
+  And takes a rising Ground, from thence to see
+  The long Procession of his Progeny.
+  Survey (pursu’d the Sire) this airy Throng;
+  As, offer’d to thy view, they pass along.
+  These are th’ Italian Names, which Fate will join
+  With ours, and graff upon the Trojan Line.
+
+  Observe the Youth who first appears in sight;
+  And holds the nearest Station to the Light:
+  Already seems to snuff the vital Air;
+  And leans just forward, on a shining Spear,
+  Silvius is he: thy last begotten Race;
+  But first in order sent, to fill thy place,
+  An Alban Name; but mix’d with Dardan Blood;
+  Born in the Covert of a shady Wood:
+  Him fair Lavinia, thy surviving Wife,
+  Shall breed in Groves, to lead a solitary Life.
+  In Alba he shall fix his Royal Seat:
+  And, born a King, a Race of Kings beget.
+
+  Then Procas, Honour of the Trojan Name,
+  Capys, and Numitor, of endless Fame.
+  A second Silvius after these appears;
+  Silvius Æneas, for thy Name he bears.
+  For Arms and Justice equally renown’d;
+  Who, late restor’d, in Alba shall be crown’d.
+  How great they look, how vig’rously they wield
+  Their weighty Lances, and sustain the Shield!
+  But they, who crown’d with Oaken Wreaths appear,
+  Shall Gabian Walls, and strong Fidena rear:
+  Nomentum, Bola, with Pometia, found;
+  And raise Colatian Towrs on Rocky Ground.
+  All these shall then be Towns of mighty Fame;
+  Tho’ now they lye obscure; and Lands without a Name.
+
+  See Romulus the great, born to restore
+  The Crown that once his injur’d Grandsire wore.
+  This Prince, a Priestess of our Blood shall bear;
+  And like his Sire in Arms he shall appear.
+  Two rising Crests his Royal Head adorn;
+  Born from a God, himself to Godhead born.
+  His Sire already signs him for the Skies,
+  And marks his Seat amidst the Deities.
+  Auspicious Chief! thy Race in times to come
+  Shall spread the Conquests of Imperial Rome.
+
+  Rome whose ascending Tow’rs shall Heav’n invade,
+  Involving Earth and Ocean in her Shade.
+  High as the Mother of the Gods in place;
+  And proud, like her, of an Immortal Race.
+  Then when in Pomp she makes the Phrygian round;
+  With Golden Turrets on her Temples crown’d:
+  A hundred Gods her sweeping Train supply;
+  Her Offspring all, and all command the Sky.
+
+  Now fix your Sight, and stand intent, to see
+  Your Roman Race, and Julian Progeny.
+  The mighty Cæsar waits his vital Hour;
+  Impatient for the World, and grasps his promis’d Pow’r.
+  But next behold the Youth of Form Divine,
+  Cæsar himself, exalted in his Line;
+  Augustus, promis’d oft, and long foretold,
+  Sent to the Realm that Saturn rul’d of old;
+  Born to restore a better Age of Gold.
+  Affrick, and India, shall his Pow’r obey,
+  He shall extend his propagated Sway,
+  Beyond the Solar Year; without the starry Way.
+  Where Atlas turns the rowling Heav’ns around;
+  And his broad Shoulders with their Lights are crown’d.
+
+  At his fore-seen Approach, already quake
+  The Caspian Kingdoms, and Mæotian Lake.
+  Their Seers behold the Tempest from afar;
+  And threatning Oracles denounce the War.
+  Nile hears him knocking at his sev’nfold Gates;
+  And seeks his hidden Spring, and fears his Nephew’s Fates.
+  Nor Hercules more Lands or Labours knew,
+  Not tho’ the brazen-footed Hind he slew;
+  Freed Erymanthus from the foaming Boar;
+  And dip’d his Arrows in Lernean Gore.
+
+  Nor Bacchus, turning from his Indian War,
+  By Tygers drawn triumphant in his Car,
+  From Nysa’s top descending on the Plains;
+  With curling Vines around his purple Reins.
+  And doubt we yet thro’ Dangers to pursue
+  The Paths of Honour, and a Crown in view?
+
+  But what’s the Man, who from afar appears,
+  His Head with Olive crown’d, his Hand a Censer bears?
+  His hoary Beard, and holy Vestments bring
+  His lost Idea back: I know the Roman King.
+  He shall to peaceful Rome new Laws ordain:
+  Call’d from his mean abode, a Scepter to sustain.
+  Him, Tullus next in Dignity succeeds;
+  An active Prince, and prone to Martial Deeds.
+  For fighting Fields his Troops he shall prepare,
+  Disus’d to Toils, and Triumphs of the War.
+  By dint of Sword his Crown he shall increase;
+  And scour his Armour from the Rust of Peace.
+  Whom Ancus follows, with a fawning Air;
+  But vain within, and proudly popular.
+
+  ---
+
+  […] Let others better mold the running Mass
+  Of Mettals, and inform the breathing Brass;
+  And soften into Flesh a Marble Face:
+  Plead better at the Bar; describe the Skies,
+  And when the Stars descend, and when they rise.
+  But, Rome, ’tis thine alone, with awful sway,
+  To rule Mankind; and make the World obey;
+  Disposing Peace, and War, thy own Majestick Way.
+  To tame the Proud, the fetter’d Slave to free;
+  These are Imperial Arts, and worthy thee.

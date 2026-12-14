@@ -1,0 +1,76 @@
+schema: 2
+id: the-great-north-road-in-strips
+kind: book
+status: draft
+title: "The Great North Road in Strips, from London to Berwick"
+spine: "GREAT NORTH ROAD · PETTIFER"
+author: "Jonas Pettifer, surveyor"
+date: { year: 1719, display: "London, 1719" }
+
+stratum: 0
+class: 9
+division: 60
+mark: PET
+form: f
+
+language: english
+physical:
+  dimensions_cm: [46, 30, 3]
+  mass_kg: 2.6
+  binding: "each volume a tall folio in reversed calf, the rough flesh side out, rubbed smooth and dark at the edges by saddle-bags; engraved strip-map plates on stout paper, each strip a ribbon of road running up the page between scrolled borders; GREAT NORTH ROAD on a red morocco label, and the volume numeral in roman on a small brass plate at the head of the spine"
+  cover: "Reversed calf, suede-rough and the colour of a dusty road, worn dark and shiny along the edges and across one corner where a strap has rubbed it. No tooling on the boards. A red morocco label on the spine, GREAT NORTH ROAD in gilt capitals, and a small brass plate at the head with the volume numeral. A faint tide-line of old mud along the foot of the back board."
+  condition: worn
+  colour: "dusty brown"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: map-gallery
+tells: [imprint-checks]
+
+text: |
+  To the Reader. Here is the post road north, from Hicks’s Hall to the bridge at Berwick, laid down in strips, seven to a plate, with a compass at the head of each because the road turns and the north does not. Mr Ogilby measured this road before me, in King Charles’s time, and measured it well. But roads move, and inns more than roads.
+
+  Of the method. I have measured every furlong with a perambulator, an iron hoop pushed before me on a handle, that ticks at every pole, rings at every mile, and draws dogs. Where it failed me I paced, and say so. Where the road floods I have shaded it, and where it has been robbed I have put a small gallows. There are a great many gallows.
+
+  Plate the First: Hicks’s Hall to Barnet. Mile 4, the gate at Highgate, where the toll is a penny for a horse and the view is free. The road climbs to it as though it meant to be somewhere better. Mile 8, Finchley Common, a gallows; keep together and keep moving. Mile 11, Barnet, the Red Lion and the Green Man, and more ostlers than the town has horses.
+
+  Plate the Second: Barnet to Hatfield. Mile 14, Potters Bar, a common where the road forks and the post stands, under a very wide sky. Mile 20, Hatfield, the great house of the Earl of Salisbury at the end of its avenue, which the road passes with its eyes down, as it should. The town below lives by horses and by being passed through. The ostler at the inn is the first honest man north of London, I think because he is bored.
+
+  Plate the Third: Hatfield to Stevenage. Mile 24, Welwyn, where the road drops to the Mimram and climbs the far side so steeply that a coach is let down by a drag-chain and hauled up by the inn’s own horses, at sixpence the hill. Mile 31, Stevenage, a wide street of inns that look at one another across it. I counted eleven, and was recommended to all of them by their ostlers, and to none by the guests.
+
+  ---
+
+  Plate the Fourth: Stevenage to Eaton. Mile 45, Biggleswade, the bridge over the Ivel, low. In every wet February the river comes over the causeway below the town and stands in the road a foot deep, and the coachmen drive through it by the tops of the hedges, which I have marked. The hedges are the only part of this plate the river leaves alone.
+
+  Plate the Fifth: Eaton to Huntingdon. Mile 54, Eaton, where the road crosses the Ouse by the bridge, and a ford beside it is kept up by the older carriers on principle. Mile 57, Buckden, the bishop of Lincoln’s palace among elms, very quiet, with a wall that has had more riders look over it than any wall I measured. Mile 59, Huntingdon, a long bridge, a long street and a church tower a mile out of proportion. The market is on Saturday, and the carriers say it is always Saturday.
+
+  Plate the Sixth: Huntingdon to Stamford. Mile 75, Stilton, the Bell, where they sell the cheese that is called after the village and is not made in it. Every traveller buys one. The inn sees no reason to explain it. I bought one. It went with me as far as Doncaster, and was a good companion, though not a quiet one.
+
+  Plate the Ninth: Stamford to Grantham. The road crosses the Welland by the stone bridge and climbs. Mile 97, the Bull at Witham Common, good beds, dear oats. Mile 99, the heath, where a coach was stopped in the spring; I measured it at a gallop. Mile 101, at Colsterworth, my perambulator broke its hoop on a stone, and the furlongs after are paced, and may be long, for I was cross.
+
+  Plate the Eleventh: Grantham to Newark. Mile 110, Grantham, the Angel and the Greyhound, and the church spire, the tallest in this part of England, which the town measures against its neighbours’ at every opportunity. Mile 118, Long Bennington, a village of one long street where the road runs between the houses as between two hedges. Mile 121, the Trent in sight, and the first tower of Newark, and the inn’s boy running ahead to tell the kitchen.
+
+  ---
+
+  Plate the Twelfth: Newark and the Trent. Mile 124, Newark, the castle in pieces above the river, which the townsmen show you as though they had done it themselves. Beyond the bridge the road goes over the long causeway across the meadows. The causeway is the road’s in summer and the Trent’s in winter, and the Trent does not give notice.
+
+  Plate the Fourteenth: Retford to Bawtry. Mile 146, Retford, a market-place with a cross and a great many carriers who have never been asked the way. Mile 150, Barnby Moor, a solitary inn whose dog sits at the door and bids the guests good evening in his own manner. Mile 156, Bawtry, where the boundary of Yorkshire runs through the town; they say the inn at the north end has its kitchen in one county and its cellar in the other, and is taxed in neither.
+
+  Plate the Fifteenth: Doncaster to Ferrybridge. Mile 166, Robin Hood’s Well, with its new well-house and a stone seat for travellers, cold in every season. The carriers here will tell you of the highwayman’s ride to York in a day. It was not done, and they will tell you anyway, and you will hear it again at Ferrybridge, faster.
+
+  Plate the Seventeenth: Wetherby to Boroughbridge. Mile 190, Wetherby, the bridge over the Wharfe and the weir below it, which can be heard from every bed in the inn. Mile 198, the road runs straight for three miles on the line the Romans drew, and my perambulator, which had complained since Doncaster, was silent for the whole of it, I think from respect. Mile 204, a mill and a gibbet, in that order, and the Ure coming up on the right.
+
+  Plate the Eighteenth: Boroughbridge. Mile 206, west of the town, three great stones standing in a line in the fields, very tall. The inn says the Devil threw them at the town and missed. I have measured from the stones to the market cross, and he missed by a furlong and a half, which for the Devil is poor shooting, and for the town very good luck.
+
+  Plate the Twentieth: Northallerton to Croft. Mile 225, Northallerton, a long street and a market cross, and the inn with a stair so steep that the ostler carries up the luggage on his back and the guests on their dignity. Mile 238, the bridge at Croft over the Tees, where the Bishop’s liberty begins, and where, it is the custom, the new Bishop is met by the Lord of Sockburn, who presents him with a sword and a short speech. I was told the speech is the shorter.
+
+  ---
+
+  Plate the Twenty-Second: Durham to Newcastle. Mile 258, Durham, the cathedral on its rock, which is never where you expect it at the next turning. Mile 272, Newcastle, the bridge over the Tyne with houses and shops upon it, so that a man crossing it may buy his supper halfway. Toll at the blue stone, which marks where the town’s bridge ends and the bishop’s begins.
+
+  Plate the Twenty-Seventh: Felton to Alnwick. Mile 300, the bridge at Felton over the Coquet, where the bog begins to give way to better manners. Mile 305, the road forks for Warkworth, whose castle I did not see, the perambulator having views of its own. Mile 313, Alnwick, the castle of the Percies, shut up, with the lord in London and the keep let, the ostler tells me, to hens.
+
+  Plate the Twenty-Ninth: Alnwick to Berwick. Mile 336 by my reckoning, 339 by Mr Ogilby’s, at the bridge at Berwick, fifteen arches over the Tweed. The difference lies on the moor beyond Morpeth, where one of us went round a bog and one of us went through it. I will not say which. My boots will say it.
+
+  The last note, which belongs on no plate. I came back the whole length of the road by the coach, with the perambulator lashed on the roof, and did not measure a furlong of it. It seemed shorter. Every road, I find, is shorter in one direction, and it is always the direction of home, which no surveyor has yet set down.

@@ -1,0 +1,51 @@
+schema: 2
+id: stone-books-of-the-cairns
+kind: book
+status: draft
+title: "Of the Stone Books Left at the Cairns"
+spine: "OF THE STONE BOOKS"
+author: "the Cairn-Keepers"
+date: { year: null, display: "the cairn road, in the reckoning of stones" }
+
+stratum: 1
+class: 6
+division: 78
+mark: CAI
+form: c
+
+language: cairn-tongue
+physical:
+  dimensions_cm: [30, 22, 9]
+  mass_kg: 6.5
+  binding: "a box of rough grey board holding nine thin slate leaves, each pierced at one corner and strung in order on a leather thong, the incised letters filled with chalk"
+  cover: "A plain box of rough grey board, its corners rubbed soft, with no title: only a small cairn of stacked stones drawn in chalk on the lid. Inside lie nine leaves of thin dark slate, uneven at the edges, strung on one leather thong through a hole at the top corner. Each leaf is cut in a different hand, and the chalk in the letters glints and settles in candlelight, as if it were still being rubbed in."
+  condition: worn
+  colour: "slate grey"
+
+length: excerpt
+yield: { read: 1, shelve: 1 }
+room: bindery
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  *Cut on the first leaf of every stone book on the road, so that it is read before anything else.*
+
+  A stone book is not carried. It is cut where it is to be read and left under the top stone of the cairn. Read what is there. Cut one leaf of your own, short, for the slate is hard. Add a stone to the cairn. Take no leaf away, unless it is yours and you are going home.
+
+  String your leaf after the others. A book of the road is read in the order it was walked. One leaf at the far cairn is a single line cut straight across, and the keepers have agreed it means rain.
+
+  Cut with the point of the iron and not the edge, and cut slowly. A leaf cut in haste cracks across the middle in the first frost, and the crack is read as part of the writing, so that a hurried man is remembered for a gap. Rub chalk into the cuts with your thumb until the thumb is white. The weather will see to the rest.
+
+  Choose a leaf of the weight of your hand. The thin leaves are for the short words, such as water, or here, or turn back, and the thick leaves are for the long ones, such as the telling of a winter. A leaf too heavy for the hand is too heavy for the thong, and the keepers will take it from you with thanks, and set it in the wall.
+
+  A leaf may be cut in the dark by one who knows the road. Run the thumb along the cut and read it as the blind read, and answer it, still in the dark, by cutting under it. The night leaves are the plainest on the road, say the keepers, for no one cuts a fine hand in the dark, and so no one shows off.
+
+  A blank leaf is not an empty one. It is strung where a traveller stopped and had nothing to say, and the keepers honour it, for to stop at a cairn with nothing to say is the oldest kind of reading. Do not cut a line into a blank leaf to be helpful. Lay a pebble on it, small and round, and go on.
+
+  When the stones of a cairn shift in the thaw, the book is lifted out whole and set on a flat rock while the cairn is stacked again, and it is not read until it is back under its top stone. The keepers say a book read on a rock is a message read out of its place. It tells you what it said, and nothing of where it was.
+
+  Count the leaves if you must, but do not count them aloud at the cairn. The oldest keepers hold that a number said at a cairn is added to the cairn, and that a cairn counted into a hundred leaves must keep a hundred, and cannot be content with ninety. Add a stone instead, and let the stone do the counting.
+
+  Children may cut a leaf, but they cut it on the ground and not on the wall. The children’s leaves are the shortest on the road, a line and a stone, a line and a pebble, and they are strung in the middle of the thong, between two old leaves, where they are kept safe. The old leaves are said to be glad of the company.
+
+  When the thong is full, tie on another. No stone book has been finished, and the oldest is heavier than its cairn.

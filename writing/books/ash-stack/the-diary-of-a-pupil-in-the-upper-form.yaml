@@ -1,0 +1,76 @@
+schema: 2
+id: the-diary-of-a-pupil-in-the-upper-form
+kind: book
+status: draft
+title: "The Diary of a Pupil in the Upper Form"
+spine: ""
+author: "a girl of the Schools of the Ash"
+date: { year: 1128, approx: true, display: "the Schools of the Ash, about the 1,176th year of the Fire" }
+
+stratum: 4
+class: 9
+division: 45
+mark: PUP
+form: ""
+
+language: pyre-script
+physical:
+  dimensions_cm: [21, 16, 0.8]
+  mass_kg: 0.15
+  binding: "a girl’s diary in a grey school exercise-book of the Schools of the Ash, stab-stitched, its printed cover crossed out and decorated in brown ink with fish, figs and a cat; no title on the spine; the corners soft with handling; the pasteboard browned and scorched at every edge, one corner burned away and glowing at the break"
+  cover: "A thin grey exercise-book of the kind the Schools give out, its printed title crossed out with three firm lines and the whole front drawn over in brown ink: fish swimming round the edge, a branch of figs, and a cat sitting very upright in the middle, looking pleased with itself. The spine is blank. The pasteboard is browned and scorched all round, one corner is burned away, and the edge of the break glows a dull red."
+  condition: worn
+  colour: "grey"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: hot
+    trigger: carry
+    ends: counter:douse
+    note: "Too hot to hold, though it is only a school exercise-book: the hand lets go at once, and it lies where it falls. Douse it, and it can be carried."
+yield: { read: 3, shelve: 1 }
+room: ash-stack
+found_in: keepers-quarters
+tells: [hot]
+
+text: |
+  *The month of the high river.* Today the teacher let us hold the new book before we began. It is about rivers, all of them, and it smells of the cart. Isidora reads faster than anyone and the teacher says that is not a thing to be proud of, and Isidora is proud of it anyway. I read slower and I remember more, and I am a little proud of that.
+
+  *Later in the month of the high river.* Isidora spilled her ink on the bench and the teacher sent her for a cloth and said nothing more, which was worse than shouting. I wiped mine too, though it was not spilled, because I did not want her to be the only one with a cloth. She noticed. She did not say so. We read aloud together after the lesson, one line each, and neither of us read fast.
+
+  *The month of the falling river.* We read the river book aloud, one of us at a time, a little every day. The teacher will not let anyone go past the place, not even Isidora, who looked at the end. It ends at the sea, I said, because rivers do. Not this one, she said, and would not tell me any more.
+
+  *A market day in the month of the falling river.* I walk home through the street of the reed-cutters, because it is longer. There is a smell of ink there that comes from the ink-seller’s shop, and a smell of cut reed from the stalls, and the copyists’ hall at the end with its long row of windows. I like to stand and look at them. The copyists are all bent over, like herons, and the light is very even.
+
+  *The month of sowing.* The upper form went into the brazier court for the first time this year. We sit on the top step of the benches now, behind the little ones, who turn round to look at us. The district Censor read for an hour from a book of the hill provinces, very slowly, and then gave it, and said thank you.
+
+  *The month of the first shoots.* My little brother has started at the School and has the grey reader. He says his letters over at supper until Father asks for one evening without them. He cannot say the long one at the end and says it as if it were two. Mother says I was the same. I do not remember being the same.
+
+  *Later in the month of the first shoots.* Mother has bought me a lamp of clay for the Academy, small and plain, with a short spout. It is to be filled on the day and not before, and she has told me to keep it on the high ledge where my brother cannot reach. He has been looking at the ledge all week. I have asked him not to, and he has said he will not, with his eyes on it.
+
+  *The month of the flax.* I asked the teacher whether I might read the river book twice before it goes. She looked at me a long time and said she would ask. Isidora said nobody reads a book twice, it is a waste of the book. I said a book cannot be wasted by reading it. We did not speak until the afternoon.
+
+  *A few days on, in the month of the flax.* The teacher has a cough, and has had it a week, and reads to us from the chair at the far end of the room instead of standing. Nobody asked about it. Isidora brought her a cup of warm water at the break and put it on her desk without a word, and the teacher looked at it a long time and drank it. Isidora went red, and pretended it was the heat.
+
+  *The month of the barley.* The teacher asked, and the Censor said I might, if I read it in the reading-hall and not at home, and finished by the month of the last figs. So I stay after the others. The light in the reading-hall is even all day, because the windows are high, and no child reads in the sun.
+
+  *Later in the month of the barley.* Isidora and I have begun reading a page to each other every afternoon for the Academy, which asks a new pupil to read one page aloud to the masters on the first day. We have agreed that it will be a page neither of us has seen. She reads hers in half a breath, and I read mine very slowly, and the teacher says between us we make one good reader. We were both offended.
+
+  *The month of the threshing.* I have got to the river that runs into the sand. It runs west out of the hills and is smaller every day’s journey, and then there is a dry bed with reeds in it, and then not even reeds. It is called the Thirsty River. Nobody has followed it to its end. I read that part three times.
+
+  *At the end of the month of the threshing.* It was so hot the little ones were let out to sit under the fig tree with their slates, and they sat in a row like swallows on a rail and said their letters over, loudly, all at once, until the teacher closed the window. My brother was third from the end. He very nearly said the long one correctly and looked round to see whether I had heard. I had, and I held up two fingers, which is our sign for well done.
+
+  *The month of the first figs.* The fig tree in the yard has figs, and the little ones are not allowed them, and get them. Mother has put my name down for the Academy. They take girls in the year I am in now. She says it is an honour for the street. Isidora’s name is down too, and she has decided. I have not decided.
+
+  *Later in the month of the first figs.* My aunt came from the river village with dates and a hen, and sat at our table the whole evening with her hands folded. She cannot read. She says she hears well enough, and asked me to say over what I had learned. I said the end of the Thirsty River, as I had it so far, and she listened with her eyes shut and said it sounded very dry.
+
+  *The month of the last figs.* I finished the river book the second time. I went to tell the teacher, and she was in the room where the books wait, with a chest open, counting what there is for next year. She said well done. She said there were fewer than last year, and then that I should go home.
+
+  *The month of the dates.* The river book was given today. The upper form sat on the top step. The teacher lit the brazier with a coal, and the district Censor read the end of it for an hour, the sea and then the Thirsty River, and then he gave it, and said thank you. I knew every page he was on.
+
+  *The day after, in the month of the dates.* The teacher did not speak of the river book, and neither did we. The chest where it had been is shut and the top is clear. The little ones were allowed their figs. Isidora sat beside me at the break, which she does not usually, and ate hers without a word, and then gave me the stalk to hold, which is a thing we do when we are friends.
+
+  *The month of the low river.* Isidora asked me what the river in the sand was called, because she read it too fast to keep it. I told her. She wrote it on her hand, and took it off with her thumb before she went home, because her mother does not like writing in the house. My brother can say the long letter now.
+
+  *The month of the rising river.* The new books came today, on the cart, and there are not as many, and none of them is about rivers. The teacher let us hold them before we began. They smell of the cart too. I have still not decided about the Academy. But I know where the Thirsty River goes, as far as anybody does, and I am a little proud of that.

@@ -1,0 +1,75 @@
+schema: 2
+id: cases-of-conscience-for-censors
+kind: book
+status: draft
+title: "Cases of Conscience, Set for the Second Year"
+spine: "CASES"
+author: "The Academy of the Flame"
+date: { year: 792, approx: true, display: "the Academy of the Flame, about the 840th year of the Fire" }
+
+stratum: 4
+class: 1
+division: 20
+mark: CAS
+form: ""
+
+language: pyre-script
+physical:
+  dimensions_cm: [18, 12, 1.6]
+  mass_kg: 0.21
+  binding: "a pupil’s handbook in limp leather dyed red, a little larger than the first-year Primer, sewn through the fold, with the same loop of plaited cord at the spine for a belt; CASES stamped on the front in brown gilt beside the Academy’s little brazier; the corners rubbed pink; the fore-edge charred black, the cord scorched, and a curl of smoke when it is moved"
+  cover: "A small handbook in limp leather dyed red and rubbed pink at the corners, a size up from a child’s primer and a little more serious about it, with a loop of plaited cord sewn into the spine so that it could hang from a belt. Stamped on the front in gilt gone brown: the word CASES, and beside it a little brazier with three neat flames. The fore-edge is charred black, the cord is scorched dark, and a faint curl of smoke lifts from it whenever it is moved."
+  condition: worn
+  colour: "faded red"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: hot
+    trigger: carry
+    ends: counter:douse
+    note: "Too hot to hold, cord and all: the hand lets go at once, and it lies where it falls. Douse it, and it can be carried."
+yield: { read: 3, shelve: 1 }
+room: ash-stack
+tells: [hot]
+
+text: |
+  **Cases of Conscience**, set by the Academy of the Flame for its second year, who have the Primer and its easy answers by now. These are the hard ones. Read each case and say aloud what you would do before you look at the Academy’s answer. The Academy’s answer is right. Yours may be right too, and if it is, it will be the same.
+
+  *The hand she cannot read.* A Censor is sent a book in a hand she cannot read. She is cold, and the brazier is lit. What should she do? *Answer.* Send it to one who can read the hand. To give the fire what you cannot read is only to be warm, and the Throne did not make us Censors to be warm.
+
+  *Her mother’s letters.* The porter brings a Censor a bundle of letters from her mother, under her family’s seal. She has read them all, some of them twice. Are they for the brazier? *Answer.* No. They are hers, and the Academy takes nothing sent under a family’s seal. Let her put them in her chest, and answer them, and soon.
+
+  *The book in her own hand.* Among a household’s books a Censor finds a notebook she wrote as a girl, before she came to the Academy, with a drawing of her mother’s kitchen on the cover. She did not know it had been kept. Is it for the brazier? *Answer.* It is a book like any other, and the Academy makes no exception of its own pupils. Read it to the end, slowly, and give it, and remember that the girl who wrote it was owed a reader as much as any author is.
+
+  *The grandmother’s book.* A boy brings his grandmother’s book of accounts to the porch, because she has asked it of him, and asks whether he may have it back afterwards. *Answer.* Tell him no, kindly. Then tell him that you will read every leaf, and that he may come and ask you what was in it whenever he likes, for as long as you are on that porch.
+
+  *The child’s picture-book.* A small girl is brought to the porch by her father with a book of pictures, and she holds up the one of a horse and asks whether she may keep that one. *Answer.* Let her look at the horse as long as she likes while you read, and read slowly. Then tell her, truthfully, that the horse has gone where it cannot be lost. If she draws one of her own, that is her book, and she may bring it to you when she is older.
+
+  *Two Censors and one book.* By a clerk’s mistake two Censors are sent the same book, and both have begun it. *Answer.* Let both finish it. The elder gives it. The younger has read it, which is something, and will forget it in time, as readers do. That is what the fire is for.
+
+  *The dull leaves.* A Censor is sent a rent-roll of forty leaves, every one the same, and by the fifth she is asleep in her chair. May she give it half read, since the rest is only more of the same? *Answer.* She may not. Let her wash her face, and take a cup of water, and go on. There are no dull leaves in the Academy’s eye, only unread ones, and the last line of a rent-roll has often been the one that made the rest make sense.
+
+  *The book that says the Fire is wrong.* A Censor is sent a book which says, leaf after leaf, that the Fire is wrong, and gives its reasons, and they are good ones. *Answer.* Read it to the end, every leaf, and give it, and say thank you. It is yours now, and it can say nothing to anybody else.
+
+  *The farmer’s book.* A farmer at Upper Reed gave his farm book to the district’s brazier in the autumn. In the spring he comes to the porch and asks the Censor what it said about the low field. *Answer.* She may tell him, as often as he asks. If he writes it down, that is a book, and it will come to her porch in its time, and she will read it gladly.
+
+  *The sick man’s book.* A householder in the upper town, who is ill, sends word that he would like his book given while he can still hear that it was. *Answer.* Go to him. Read it by his bed, aloud if he wishes, to its end, and give it at your porch the same evening, and go back and tell him it is done. Say thank you to him as you would at the brazier. He has earned it before you have.
+
+  *The slow reader.* A Censor reads very slowly. The others of her year give ten books in a season while she gives one, and the masters are asked about her. *Answer.* Let her be slow. The Throne would rather have one book taken entire than ten taken in haste, and she has never once been cold enough to hurry.
+
+  *The Censor who wept.* A young Censor weeps when she reaches the end of a book, and is ashamed, and asks her master whether she should leave the Academy. *Answer.* She should stay. A Censor who weeps has read, and the Academy would be sorry to lose her. Let her finish the book first and weep after, if she can, and see that she is given a quiet room for it.
+
+  *The book she has taken already.* A Censor is sent a second copy of a book she has taken. *Answer.* Send it on to one who has not. The fire has nothing more to give her from it, and somebody else has all of it still to take. A Censor who gives it anyway has only wanted to be warm, and should say so to her master.
+
+  *The book two houses claim.* Two neighbours come to the porch on the same morning with the same book, each saying that it is his, and each wishing to give it. *Answer.* Take it from whichever of them holds it, and read it with both in the room. Thank them both when you give it, and let them go home talking. A book that two houses cared for is better taken than one that none did, and neither will want it back.
+
+  *The book with its end gone.* A Censor is sent a book whose last leaves are torn away, so that she cannot read it to its end. *Answer.* Read it to the end it has. She will take all that is there, and she will never know how it came out, and nobody else will either. That is a hard thing, and the Academy does not say otherwise.
+
+  *The householder who reads aloud.* A householder asks to read his whole book to the Censor before it is given, and it will take the day. *Answer.* Let him. Send for a stool for him and one for yourself, and sit through it to the end. He is the better reader of it, and you will take more by listening than by reading alone, and no one in the Academy has ever been the worse for an afternoon so spent.
+
+  *The book about herself.* A Censor is sent a household’s day-book, and on a leaf near its end is the day she came to that house for its books: what she wore, what she said at the door, and what the children did when she had gone. *Answer.* Read it to its end, and give it. She will know what she looked like to them. A Censor should know that once.
+
+  *The book with nothing in it.* A woman brings a book of blank leaves, bound and ruled, which she bought for her son to write in and he never did. She asks whether it is worth bringing. *Answer.* Read it. Turn every leaf, and give it, and thank her, for she has brought what she had. The Academy does not pretend that the fire gets anything from it. The Academy says only that she has not come with nothing.
+
+  *To the master.* Set one case a day, as the Primer sets one answer, and not in this order. A pupil who knows the answers before she knows the cases has learned the answers, which the first year could have taught her. The second year is for learning the cases.

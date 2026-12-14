@@ -1,0 +1,77 @@
+schema: 2
+id: the-journal-of-the-tomb-2
+kind: book
+status: draft
+review: [egyptian-reader]
+title: "The Journal of the Tomb at the Place of Truth, Years 28 to 30, Part II: Year 29, the Sitting Down"
+spine: "TOMB"
+author: "the scribes of the Tomb, at the Place of Truth"
+date: { year: -1157, display: "the Place of Truth, Thebes, year 29 of the king (c. 1157 BCE)", approx: true }
+
+stratum: 0
+class: 9
+division: 45
+mark: TOM
+form: s
+
+language: egyptian
+physical:
+  dimensions_cm: [32, 6, 6]
+  mass_kg: 0.15
+  binding: "none: a roll of pale cream papyrus, twenty sheets pasted edge to edge, written in a quick hieratic in black with the dates in red; the outside docketed along its length in black, and for art the docket word TOMB with the roll's numeral II; the volume numeral (II.1 to II.20) written small at the foot of each sheet. The same papyrus and hand as rolls I and III, but the red runs thicker here, where more days were worth marking"
+  cover: "A tight roll of pale cream papyrus the length of a forearm, its outer layer rubbed soft and a little grey with handling, both ends frayed. One line of quick black hieratic runs along the outside, the docket, with a small numeral at its end. Where the roll has sprung open, the inside shows close black writing with the red day-words coming more often than usual, some of them in the middle of a line."
+  condition: worn
+  colour: "cream"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+set: { id: the-journal-of-the-tomb, index: 2, of: 3 }
+room: tablet-vault
+tells: [imprint-checks]
+
+text: |
+  *Year 29 of the king, life, prosperity, health, first month of winter, day 1. The journal of the Tomb, kept by the scribe of the Tomb.* The gang went up to the work. The grain of last month has not all come. The chief workmen went to the granary of the temple and were told it was coming. They came back up and told the gang it was coming. The gang worked.
+
+  Day 6. Absent: the stonecutter of the right side, his eye bad. The potter of the Tomb brought no pots, saying the pots of last month are not yet paid for in grain. The woodcutters brought half the wood. The water-carriers brought all the water, saying the donkeys must drink whether anybody is paid or not.
+
+  Day 11. Copper chisels taken to the coppersmith of the Tomb: right side sixteen, left side sixteen, as before. He says he will send them back sharp, and has said so each time, and each time has done it. The plasterers asked for water, and had it. The scribe has written both.
+
+  Day 15. Absent: the draughtsman of the right side, his son’s wedding. The workman whose house stands by the well, building his house, which is now said to be a room. The chief workmen allowed the day for the wedding and none for the room.
+
+  Day 20. Wicks issued at half, to make the fat last. The gang worked the morning by the daylight that comes in at the mouth of the corridor, and the afternoon by wicks. The draughtsman of the left side says the light is bad. This month the scribe agrees with him, and has written it down.
+
+  ---
+
+  Second month of winter, day 1. The ration of the month did not come. Day 8: the gang said to the scribe, the month is going. The scribe crossed to the city and spoke with the officials of the granary, and came back with a promise. He gave it to the chief workmen, who gave it to the gang, who were not fed by it.
+
+  Day 10. The gang passed the five guard-posts of the Tomb and sat down behind the temple of the old king, by its wall. They said: we are hungry, the month is half gone. The scribes and the chief of the police of the Tomb came to them there, and listened, and said, go back up. The gang did not go back up.
+
+  They sat by the wall all day in what shade there was. The women of the village brought them bread, what there was of it, and beer, of which there was more. At dusk the chief of the police went across to the city himself. The gang slept where they sat, with their cloaks over their heads against the cold.
+
+  ---
+
+  The next day the gang went in at the gate of the great temple and sat down in its court, among the storehouses, which were full. They said so to the priests. The priests said so to the officials, and the officials sent word across the river. The gang ate the cakes the priests brought out to them, and stayed where they were.
+
+  Day 13. The grain of the first month came, all of it, measured out at the bank: emmer and barley by the sack. The gang carried it home to the village on their shoulders and on the donkeys, and the scribe went with them, counting. Day 14: the gang went up to the work, grumbling, and the wicks were issued in full.
+
+  Day 15. Working. The draughtsman of the left side says the light is good. The scribe writes it here, since it is the first time. Day 20: the chief workman of the right side went to the city about the ration of this month before it was late, and was told it was not late yet.
+
+  Day 22. Absent: nobody on the right side; on the left, the stonecutter, his eye. The wicks are issued in full, and are lasting; the fat is thin. The water-carriers brought all of the water. The gang works and does not look at the scribe, and the scribe does not look at the gang, as between people who have said what they had to say.
+
+  ---
+
+  Day 25. The ration of this month had not come. The gang came down from the work at noon and sat down at the guard-post by the well of the Tomb, and when it was dark they would not go home. The scribe sat with them. A scribe who goes home alone has no gang to write about in the morning.
+
+  Third month of winter, day 2. The mayor of the city crossed the river and gave the gang fifty sacks of grain from the temple’s store, to keep them until the ration came, and went back across. The gang said it was a beginning. The chief workmen said it was fifty sacks. Both are written.
+
+  Day 4. The gang went up to the work. Absent: nobody. Day 18: the ration of the second month came, late, and all of it. The scribe has written both in red, as if they were dates, which in this year they are.
+
+  Day 24. The chippings of the corridor carried out in baskets by the boys of the village, who are paid in bread, a loaf the basket. The scribe counted the baskets, and the chief workmen counted the loaves, and the boys counted both. The three reckonings agreed, which the scribe has noted as unusual for boys.
+
+  Fourth month of winter, day 3. The ration of the third month came on its day. The gang did not remark on it, which the scribe considers the highest compliment the gang has to give. Day 10: absent, the stonecutter of the right side, brewing beer. The beer is said to be good, and some of the gang have been to see.
+
+  First month of summer, day 9. Wicks issued: right side twenty-six, left side twenty-six, with the fat. The days are long, and the daylight reaches farther down the corridor than in winter, so the wicks last. Day 14: the water-carriers brought the water late, the donkeys having been taken to the river for the month’s washing.
+
+  Third month of summer, day 17. The draughtsmen have gone over the whole of the first hall in black, and the chief draughtsman has gone over them, and found fewer corrections than at the beginning of the work, and made them all. The chief workmen looked at the wall for some time and said that it would do. The scribe has written that it would do, which is the highest the walls get.
+
+  Fourth month of summer, day 29. The year is closed. The last ration of the year came on its day, and was measured at the doors by the women, who found it as written and said nothing, which this year was a long speech. The scribe has rolled up the days, and written on the outside of the roll what it is.

@@ -1,0 +1,75 @@
+schema: 2
+id: a-spectacle-makers-directions
+kind: book
+status: draft
+title: "A Spectacle-Maker’s Directions to His Customers"
+title_original: "Anweisung eines Brillenmachers an seine Kunden"
+spine: "BRILLEN"
+author: "Matthias Gebhardt, spectacle-maker, at Nuremberg"
+date: { year: 1795, display: "Nuremberg, 1795" }
+
+stratum: 4
+class: 6
+division: 50
+mark: GEB
+form: ""
+
+language: german
+physical:
+  dimensions_cm: [11, 7, 0.3]
+  mass_kg: 0.02
+  binding: "a tiny booklet of a few leaves, given away with each pair of spectacles, sewn into dark blue card with a small brass compass-rose riveted to the front, its north-west-by-west point picked out; BRILLEN on the spine; the shop copy, thumbed, a test card of printed lines pasted at the back; the spine faintly magnetic; the part number in arabic on a small plate at the head of the spine"
+  cover: "A tiny booklet in dark blue card, soft and greyed at the edges from a shop counter's handling. A small brass compass-rose is riveted to the front, its north-west-by-west point bright. BRILLEN in small capitals on the spine, with a thread of iron filings along it. At the back a card of printed lines is pasted in, large type at the top and smaller below, and the last leaf is written over in a careful brown hand."
+  condition: worn
+  colour: "dark blue"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: possesses
+    trigger: carry
+    ends: counter:quell
+    note: "It would like you to put your spectacles on properly and read the top line. Quelled, it is a booklet."
+yield: { read: 2, shelve: 1 }
+room: lodestone-stack
+found_in: lens-room
+tells: [possesses]
+
+text: |
+  **M. Gebhardt, spectacle-maker, Nuremberg.** *Directions given with every pair.*
+
+  Set them on the nose, not the brow. Let the sides rest at the temples.
+
+  Read the top line of the card. Good. Now the second.
+
+  If it swims, come back on Thursday. Do not grind your own.
+
+  Wear them to read and to sew. Take them off to walk in the street.
+
+  Clean them with soft linen, never the sleeve. Breathe on the glass first.
+
+  At night fold them and lay them in their sheath, the glass upward.
+
+  For the first week wear them an hour in the morning and an hour after supper, and no more. The eyes must grow used to the glass as the feet to a new pair of shoes. On the eighth day wear them as long as the work asks. Good.
+
+  Hold the page at the length of your forearm, from the elbow to the knuckle. Do not bring it nearer to please the glass, nor push it farther. When the letters are sharp and black, you are holding it rightly. At the foot of each page look up at the far wall, and then go on.
+
+  If the bridge leaves a red mark on your nose by evening, come in on Thursday and the sides shall be eased. Do not bend them yourself, for they will not forgive it. A pair that pinches is a pair left in the drawer, and then it has been made for nothing.
+
+  Keep the sheath dry and free of snuff and crumbs. Shake it out on Sundays, over the stove-bench and not over the table. One grain of sand left in the sheath will write its name across the glass by Easter. Never lay the spectacles down upon their glass.
+
+  When you come in from the cold, do not put them on at once, for the glass will cloud. Hold them in your hand while you count to twenty. Then wipe once, softly, and set them on the nose. Good.
+
+  The card at the back is for the shop, and for you on the Thursday. Read it standing by the window, with the light over your shoulder and not in your face. Read down to the line where the letters begin to swim, and tell me which it is. I shall write that line against your name in the shop book, and we shall see in a year whether it has moved.
+
+  If a glass cracks, bring both pieces and the frame, and do not wear it in the meantime, however kind it has been to you. A new glass costs less than a bad evening. It will be fitted the day you come, and the old frame will be used again if it is sound.
+
+  Come again every second winter, whether you think you need to or not. The eyes alter as the hair does, quietly and without asking. The spectacles that served you at forty will not be asked to serve at fifty, and you will thank me for saying so.
+
+  Do not leave them on the window-sill, nor on the stove-bench, nor under your pillow. Hang the sheath on the nail by the door, or lay it on the same shelf each night. A house that always knows where its spectacles are is a quiet house.
+
+  Spectacles are fitted to one pair of eyes and are lent to no one. A borrowed pair will give the lender a headache at the first page and the borrower a worse one by the third. If a neighbour asks, send them to the shop with your thanks, and say that Thursday is the day.
+
+  *Written in the shop copy, on the last leaf:* An old gentleman came today and asked for spectacles to see further than the page. I had no direction for it.
+
+  He thanked me very kindly, and went away. I have looked through this book since. It is not in it.

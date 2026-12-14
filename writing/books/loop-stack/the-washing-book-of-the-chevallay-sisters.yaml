@@ -1,0 +1,78 @@
+schema: 2
+id: the-washing-book-of-the-chevallay-sisters
+kind: book
+status: draft
+title: "The Washing-Book of the Chevallay Sisters’ Boat, on the Rhône"
+title_original: "Livre de lessive des sœurs Chevallay"
+spine: "LESSIVE"
+author: "Toinette and Jeanne Chevallay, laundresses"
+date: { year: 1816, display: "Geneva, on the Rhône, 1816 (an early copy)" }
+
+stratum: 4
+class: 3
+division: 80
+mark: WAS
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [22, 17, 1.6]
+  mass_kg: 0.16
+  binding: "a laundresses’ account-book of twenty-one quires in a cover of blue sugar-paper, the colour of washing-blue, sewn through the fold with stout thread; two hands in it, one round and one sharp; each volume a quire, numbered at its head (Quire 1 to Quire 21)"
+  cover: "A cover of blue sugar-paper, the soft dull blue of the washing-blue bag, gone limp and cockled all over with steam. A paper label pasted on the front reads LESSIVE in round, careful letters. The corners are swollen and the leaves inside wave like a field. A rime of frost-white bloom along the edges, lying over the cockling, that does not melt."
+  condition: sound
+  colour: "blue"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: recursive
+    trigger: carry
+    ends: counter:fasten
+    note: "Put it down and it is back where you lifted it, folded on the same shelf. Fasten it, and it stays put."
+yield: { read: 3, shelve: 1 }
+room: loop-stack
+tells: [recursive]
+
+text: |
+  *Monday.* The Chauvet linen: six sheets, a dozen shirts, the baby’s things. The baby’s things are the same as last week and the week before; babies are like that. Toinette says she knew the gravy on the master’s shirt before she unfolded it. I said that is because he eats the same dinner. *Jeanne.*
+
+  *Toinette.* Mme Bataillard: four sheets, six shifts, two tablecloths, the one with the burn. Paid. Jeanne writes too much in this book. It is a washing-book.
+
+  *January.* The Dumonts: a dozen napkins, four shirts, two nightcaps, and a blanket that had been slept on by a dog. Toinette held it at arm’s length and said it was the cleanest dog in Geneva, by its smell, and that the Dumonts might at least have mentioned it. We boiled it twice. *Jeanne.*
+
+  *February.* Snow on the boat’s roof and ice along the moorings in the mornings, so that we break it with the bat before we can rinse. Soap dearer again at the soap-boiler’s in the rue de Coutance, a sol more the cake. Toinette says she will wash with her opinions instead, she has plenty. *Jeanne.*
+
+  *Toinette.* Soap: a sol more, since the thaw that never came. Ice on the mooring-rope as thick as my wrist. Jeanne wanted to write that the river looked pretty. It did not.
+
+  *March.* The Perrots: three sheets and the father’s shirts. He has had no work at the printing house since Martinmas, and Mme Perrot came aboard with the bundle and said she could pay next week. We said next week would do. *Jeanne.* *Toinette.* Next week will not do. We will wash it anyway.
+
+  *March, the second week.* Mme Bataillard’s girl brought the bundle herself, which she has not done before, and stood on the boards looking at the river as at a lion. She was sent up to the roof to hold the pegs and came down quite pink with pleasure, and asked whether she might come again. Toinette said that depended on the pegs. *Jeanne.*
+
+  *April.* A strange thing. I had the Dumont tablecloth half out of the bundle and I said to Toinette, the wine is on the left corner, and it was. Toinette says that is nothing: she knows every stain in Geneva before it comes aboard, and most of the people who made them. We laughed. I still think it strange. *Jeanne.*
+
+  *May.* Rain, and the river high and fast and brown under the boat, and the ropes creaking at the posts. Hung the linen on the lines on the roof between showers and took it in again, and hung it out, and took it in. Toinette says we have done more walking up and down that ladder this month than the watch on the walls. *Jeanne.*
+
+  *Toinette.* The bat broke. I mended it with a strip of tarred rope and the boatman’s language. Jeanne says I must not put the boatman’s language in the book. I have not.
+
+  *June.* Nothing will dry. We hang it in the loft over the boiler, a week at a time, and bring it down as wet as it went up, and smelling of the river. Mme Bataillard wanted her sheets for a lying-in and we sent them damp, with an apology. She sent back a jar of jam. *Jeanne.* *Toinette.* Rain. Rain. Paid in jam.
+
+  *July.* The river higher than anyone on the boats remembers, and we have moved the moorings up twice. The boatmen from the next boat helped Toinette with the ropes and would take nothing but coffee. The wash-water is cold as January. Soap a sol more again. *Jeanne.*
+
+  *July, later.* A hen came down the river on a plank, alive and very much offended, and the whole row of boats stood on their roofs to watch it pass. One of the boatmen’s boys went after it with a pole and brought it back, and it was claimed by a woman of the Pâquis who said she had lost it on Tuesday. The plank we kept for a drying-board. *Jeanne.*
+
+  *August.* The Perrots again, and the Chauvets, who cannot pay now either, the master’s business being what it is this summer. We wash for them anyway. Toinette says the soap does not know who is paying for it. *Jeanne.* *Toinette.* It does not. Neither does the river.
+
+  *Toinette.* A shirt came in from the Vaucher boy with one sleeve cut away from its mate, and he swore he had not seen it done. We matched the cloth from the rag-bag and sewed it, and he paid us in two apples and a promise. Jeanne says the apples are the better part of the bargain. *Toinette.*
+
+  *September.* A week of sun at last, the first in the whole summer. Every line on every boat below the bridges full, from one end to the other, and the whole of the river smelling of soap and wet linen. We emptied the loft. Toinette sat on the roof in the sun with her eyes shut and said nothing for an hour. *Jeanne.*
+
+  *October.* The first frost on the roof-boards, and the first morning we have not needed the boiler kept hot all night. The Chauvets paid at last, in a lump, with an apology so long that Toinette stopped listening halfway and counted the coins. The money went at once on wood and soap. *Jeanne.*
+
+  *November.* I have the feeling I have folded this napkin before. Not a napkin like it: this napkin, with this darn, in this light, with the rain on the roof just so. Toinette says I have folded every napkin in Geneva before and should go to bed earlier. Perhaps. *Jeanne.* *Toinette.* Go to bed earlier.
+
+  *Toinette.* I went to bed earlier, as I was told, and slept worse. The dawn was grey and the boiler slow, and we washed the Chauvet sheets by lamplight and a grudge. Jeanne has not mentioned napkins since.
+
+  *December, the week of the Escalade.* The boats rocked all night with the noise of the town, and in the morning the quays were strewn with nutshells and bits of sugared pastry. We found a glove in the river and hung it on the line for its owner, who has not come. Mme Bataillard sent word that her damask must be ready by the Monday and not a day later. *Jeanne.*
+
+  *December.* The New Year’s linen, every household wanting its best cloths for the dinner on the first: the Chauvets’ damask, Mme Bataillard’s two with the burn darned, the Perrots’ one good cloth. Ironed till our arms ached. I had the feeling, ironing the damask, that I would see it again very soon. Well, they will send it after the dinner. *Jeanne.*

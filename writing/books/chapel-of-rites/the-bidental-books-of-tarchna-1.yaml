@@ -1,0 +1,82 @@
+schema: 2
+id: the-bidental-books-of-tarchna-1
+kind: book
+status: draft
+title: "The Bidental-Books of Tarchna, Part 1: the Year the Latins Call 1702"
+spine: "BIDENTAL"
+author: "the fulgurators of the college of haruspices at Tarchna"
+date: { year: 1702, display: "Tarchna, in the year the Latins call 1702" }
+
+stratum: 2
+divergence: { year: -90, point: "The Etruscan cities refuse Rome’s offer of citizenship and keep their league and their tongue, so Etruscan is still spoken in Tuscany." }
+class: 2
+division: 60
+mark: BID
+form: ""
+
+language: etruscan
+physical:
+  dimensions_cm: [24, 12, 1.8]
+  mass_kg: 0.35
+  binding: "the first of three narrow books in boards of brown chestnut, sewn to open from the right as the script runs, a single bronze stud at the head of each board; the strokes entered in a small upright hand, each house of the sky marked in red; BIDENTAL in black on the spine, and the volume numeral (1.1 to 1.20) in arabic on a small plate at the head of the spine"
+  cover: "A narrow book, taller than a hand is long and not much wider than one, in boards of plain chestnut wood oiled to a warm brown, the grain running up the board like rain down a window. One round bronze stud at the head of the front board, rubbed bright by a thumb. Scratched small near the foot, right to left, a circle cut into sixteen like a pie, one wedge filled in with red. The book opens the wrong way for a Latin hand."
+  condition: sound
+  colour: "chestnut brown"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-bidental-books-of-tarchna, index: 1, of: 3 }
+room: chapel-of-rites
+tells: [imprint-wrong]
+
+text: |
+  *The register of the strokes of the year the Latins call 1702, kept by the college of the frontac at Tarchna, whom the Latins call fulgurators, for the southern cities of the League.* Every stroke reported is entered: where it fell, from which house of the sky, what kind of bolt it was, what was read in it, and how the ground was walled.
+
+  The college reads the sky facing south, as it always has, so that the east lies on the left hand and is lucky, and the west on the right and is not. The sixteen houses are counted from the north, round by the east. Reports come in by runner, with a stick notched for the hour. A report without the hour is sent back.
+
+  How an hour is notched. The runner carries a split stick, one half to the college and one half kept by the sender, and the notches are cut across both so that the halves must be fitted together to be read. A stick whose halves do not fit is not a report. The sender’s halves are kept in a basket by the door of the college, and fitting them is the work of the youngest of the fulgurators, who has asked to be given another.
+
+  ---
+
+  In Velcitna, the month the Latins call March, a bolt into a field of beans on the salt road, out of a clear sky, from the sixth house. A clear-sky bolt is Tinia’s first, which he throws on his own counsel, to warn and not to harm. Read as counsel to the owner, who had moved his boundary stone two furrows. The stone moved back, the ground walled, a ewe.
+
+  A question put to the college in the same month by the council of Velzna, concerning that same bean field on the salt road: it was sold on the day the bolt fell into it, and buyer and seller each said the bolt was the other’s. The college answered that a bolt belongs to the ground and the ground to the bolt, and that neither man had owned anything on that day. The field was walled. Each paid half the ewe, and each left saying that the other had been favoured.
+
+  In Acale, a bolt on the roof of the tile-works at the river mouth, from the fourteenth house, in the north-west, the worst quarter of the sky. It broke nine tiles and frightened a donkey. The tile-master said the bolt chose his roof because it was the highest and newest in the parish. The college did not dispute the height.
+
+  There are three kinds of bolt. A bolt of counsel falls before a thing is done, a bolt of judgement after it, and a bolt of standing when nothing is being done at all, and a man is told how he stands. The tile-master had raised his roof above his neighbour’s against the law of Tarchna. The bolt was read as judgement, and the roof was lowered.
+
+  In Ampile, a bolt into the open sea off the salt-pans, seen from the shore by the pan-workers, from the eleventh house, in the west. The report came with the hour notched and the stick fitted, and was entered. A bolt into the sea cannot be walled, and no ewe was asked for. Nethuns’s business, the college wrote, and sent the workers home with its compliments.
+
+  ---
+
+  A roof cannot be walled while men sleep under it. The struck tiles were carried down to the river meadow and buried there in a walled place, with a two-toothed ewe offered over them, as the discipline asks. The tile-master paid for the ewe, the wall and the runner, and asked that it be entered that nobody had told him the law. It is entered.
+
+  The haruspices of Tarchna asked to read a liver for the tile-works, as they ask for every stroke. The college answered as it always answers: the sky has spoken once, plainly, and a sheep’s inside cannot speak over it. The haruspices replied that the sky speaks often, briefly and badly, and that a liver is a whole page. Both are entered.
+
+  How the college tests a report. A walking fulgurator is sent to the place. He looks for the ring of burnt ground, and the smell, and the split in the wood, and whether the bark has been thrown outward from the tree or inward. A man who has been struck at is asked what he was doing at the hour, and a man who has not been is asked the same. If the walking fulgurator cannot find the stroke he says so, and the report is entered as a report and nothing more.
+
+  How a bidental is made. The struck ground is staked before nightfall and stepped round, never across. A low wall of field-stones goes up round it, open to the sky, never roofed and never built on. What the bolt touched is buried where it went in: the scorched earth, the splinters, the tiles. A ewe is offered, and the ground belongs to the bolt.
+
+  In Apirase, a bolt into the open sea in the evening, off the salt-pans, seen from the deck of a salt barge, from the thirteenth house. The bargemen said the water smoked. The college does not dispute this and does not read it. The bargemen were asked whether they had been frightened, and they said no, and then that the barge had not been in a hurry, and the college entered both.
+
+  ---
+
+  In Hermi, the month the Latins call August, a bolt at night into an olive on the Caisra road, from the ninth house, in the west. Night bolts are not Tinia’s, and the college reads them with less pleasure. Read as a bolt of standing: the owner told how he stands, which is in debt to three neighbours.
+
+  In Celi, a flash far out over the sea, off the salt-pans, with no sound after it that the salt-master could hear. He reported it, and the college asked whether he had seen it fall. He had not. It is entered as a stroke because he was sure, and because the college prefers to enter what it may later strike out than to strike out what it did not enter.
+
+  In the month of the vintage, a bolt into the walnut by the ford below Tarchna, from the third house, a house of the east and friendly. Read as counsel to the ferrymen, who were mending their boat on a feast-day. The ground walled, the lightning buried with a two-toothed ewe, and the ferrymen fined a measure of oil.
+
+  A new apprentice of the college, in his first month, sent the college his first report: a bolt on the wall of his mother’s house, which he had seen from the road. He gave the house, the wall and the colour. He did not give the hour, and it was sent back, and the college has not counted it. He walked the whole way home and notched a stick, and was back by evening. The walking fulgurator found the mark of a boy’s thrown stone, and the college has entered, not the bolt, but that the apprentice has the makings.
+
+  ---
+
+  Reported the same month: a bolt into the miller’s hayrick at the second weir, which burned. The runner’s stick was notched for an hour when the stars were out from one side of the sky to the other. The college walked out at first light and found, in the ash, a lantern lit from the miller’s kitchen fire and kicked over by his cow. The college does not bury lanterns.
+
+  On the last day of the vintage, a bolt into the open sea off the salt-pans, seen by a child who was driving geese along the shore, from the second house, in the east. The child said that the geese were not frightened and that it was very loud. The college sent the child a measure of oil, and told the pan-master, who had not asked, that the sea has its own priests.
+
+  How the college keeps its strokes. There are sixteen chests on the terrace, one to each house of the sky, and the stick-halves of every stroke are put in the chest of the house it came from. At the end of the year the chests are opened and read in order, from the north round by the east, and a stroke that has no stick in its chest is struck out of the register. This year there were none. The register stands as it was written.
+
+  Reported to the college this year: nine strokes, of which four are walled and entered above, four fell into the open sea off the salt-pans and are Nethuns’s business, and one was a cow. The register closed before the rains. The haruspices sent round a liver with their compliments, unasked, for the college’s supper. It was not read. It was eaten.

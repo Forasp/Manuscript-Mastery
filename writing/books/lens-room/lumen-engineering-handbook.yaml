@@ -1,0 +1,51 @@
+schema: 2
+id: lumen-engineering-handbook
+kind: book
+status: draft
+title: "Lumen Engineering: the Practitioner’s Handbook"
+title_original: "Lumentechniek: handboek voor de praktijk"
+spine: "LUMENTECHNIEK · HANDBOEK · 14"
+author: "the Lumen Institute of Rotterdam"
+date: { year: 2141, display: "Rotterdam, 2141" }
+
+stratum: 3
+divergence: { year: 2031, point: "Light is taught to hold a pattern in a Rotterdam laboratory, and lumen engineering begins." }
+class: 6
+division: 55
+mark: LUM
+form: ""
+
+language: dutch
+still: true
+physical:
+  dimensions_cm: [25, 18, 2.2]
+  mass_kg: 0.65
+  binding: "sewn in thick soft boards of pressed glass-fibre, slate-blue and faintly translucent at the edges, with leaves of light-holding paper; the print once glowed and has dulled to a flat grey-blue; on the last leaf, one line sits a hair out of true with the rest, as if it stopped halfway through changing"
+  cover: "Thick slate-blue boards, faintly translucent at the edges like frosted ice. On the front, a clean technical drawing: a ray of light enters a block of glass and comes out the other side as a small, held, eight-pointed star. It was printed to shine and has gone the grey-blue of slate. Square white capitals: LUMENTECHNIEK — HANDBOEK VOOR DE PRAKTIJK — 14e DRUK. A grey-blue ribbon marker hangs from the foot of the spine."
+  condition: sound
+  colour: "slate blue, dulled"
+
+length: fragment
+yield: { read: 2, shelve: 1 }
+clues: [C-33]
+teaches: [lens-room:still-books]
+teaches_at: { "lens-room:still-books": 5 }
+puzzles: [lens-room.quists-shelf]
+room: lens-room
+tells: [anachronistic-material]
+
+text: |
+  **LUMEN ENGINEERING: THE PRACTITIONER’S HANDBOOK.** Fourteenth edition. Rotterdam, 2141.
+
+  **§ 1. Scope.** The capture, holding and release of patterned light in domestic, civic and archival installations.
+
+  **§ 7.3. Holding time.** A held pattern persists for as long as it is going to be looked at (Standards, clause 3). The clause is empirical. Installers are not required to explain it to clients, and are advised not to try.
+
+  **§ 7.4. Failure.** A pattern that nobody will look at again goes dark. This is not a fault in the glass. Do not replace the glass.
+
+  **§ 12. Outlook.** The field is young. By the end of the century every window in the Netherlands will remember the light that has come through it, and no one will think it remarkable.
+marginalia:
+  - hand: quist
+    after_paragraph: 5
+    clues: [C-33]
+    text: "Stopped. All of them, the same week. Shelve them together."

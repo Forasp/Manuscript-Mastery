@@ -1,0 +1,49 @@
+schema: 2
+id: the-register-begun
+kind: document
+status: draft
+title: "Register of Keepers"
+spine: "REGISTER OF KEEPERS"
+author: "The house"
+date: { year: null, display: "the Margin, begun by the house" }
+home_slot: returns.door-slot
+carryable_in_pocket: false
+
+language: english
+physical:
+  dimensions_cm: [29, 22, 3]
+  mass_kg: 1.2
+  binding: "quarter black roan over grey marbled boards, brass corners, a clasp that closes cleanly: the binding of the Eleventh Keeper’s register, new and unworn; the first leaf printed in the house’s own card-type, the small upright print of the Vestibule’s catalogue cards, and every leaf after it ruled in faint blue and blank; the open-hand watermark in the lower margin of every leaf"
+  cover: "A quarto register in new black roan and slate-grey marbled boards, the brass corners bright, the clasp stiff and closing with a click. On the spine, in small gilt capitals, REGISTER OF KEEPERS, and below it, where every volume in the case has its numeral, nothing at all. No label on the front board and no mark of any hand. The fore-edge is clean white: not one leaf has been turned."
+  condition: pristine
+  colour: "black and slate grey"
+
+length: fragment
+drop_cap: false
+yield: { read: 1, shelve: 0 }
+clues: [C-07]
+teaches: [returns:register-lock]
+teaches_at: { "returns:register-lock": 7 }
+puzzles: [returns.register-lock]
+room: returns
+found_in: vestibule
+arrives_when: "flag:three-stacks & clue:C-29"
+
+text: |
+  REGISTER OF KEEPERS
+
+  Entered late, in the hand of the house, that the house may know who tends it.
+
+  Keeper: {cut}.
+  Of: {cut}.
+  Arrived: by the letter.
+
+  Begun by the house, the Keeper not having begun it.
+
+  *The rest of the leaf is ruled and empty, and so is every leaf after it.*
+
+  The rest is the Keeper’s.
+
+  ---
+
+  To be laid flat in the slot of the Returns door, with the run in the case whole.

@@ -1,0 +1,77 @@
+schema: 2
+id: the-journal-of-the-tomb-1
+kind: book
+status: draft
+review: [egyptian-reader]
+title: "The Journal of the Tomb at the Place of Truth, Years 28 to 30, Part I: Year 28, the Work"
+spine: "TOMB"
+author: "the scribes of the Tomb, at the Place of Truth"
+date: { year: -1158, display: "the Place of Truth, Thebes, year 28 of the king (c. 1158 BCE)", approx: true }
+
+stratum: 0
+class: 9
+division: 45
+mark: TOM
+form: s
+
+language: egyptian
+physical:
+  dimensions_cm: [32, 6, 6]
+  mass_kg: 0.15
+  binding: "none: a roll of pale cream papyrus, twenty sheets pasted edge to edge, written in a quick hieratic in black with the dates in red; the outside docketed along its length in black, and for art the docket word TOMB with the roll's numeral I; the volume numeral (I.1 to I.20) written small at the foot of each sheet. The other two rolls of the set are the same papyrus and hand, docketed II and III"
+  cover: "A tight roll of pale cream papyrus the length of a forearm, the fibres showing as fine straight lines along it, the outer layer a little darker and frayed at both ends where hands have held it. Along the outside runs one line of quick black hieratic, the docket, with a small numeral at its end. Where the roll has sprung open a finger's width, the inside shows close black writing broken every few lines by a short word in red."
+  condition: worn
+  colour: "cream"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+set: { id: the-journal-of-the-tomb, index: 1, of: 3 }
+room: tablet-vault
+tells: [imprint-checks]
+
+text: |
+  *Year 28 of the king, life, prosperity, health, first month of the inundation, day 1. Beginning of the journal of the Tomb, which the scribe of the Tomb keeps at the Place of Truth for the gang of the right side and the gang of the left.* The gang went up over the hill to the Great Place in the morning and took up the work in the corridor where they had left it.
+
+  Day 2. Working. Wicks issued to the right side, twenty-four, and to the left side, twenty-four, with fat in a jar to dip them in. The first were lit from the coal in the pot at the mouth of the corridor and passed down from hand to hand. At evening, wicks used: all. The draughtsman of the left side says the light is bad. He has said so since he was a boy.
+
+  Day 3. Absent: the stonecutter of the right side, brewing beer. The water-carrier of the left side, his donkey lame. The sculptor of the right side, stung by a scorpion on the path over the hill; the physician of the gang went to him with an onion and the words for a sting. The sculptor came back on day 5 and showed his hand to everyone on the path, twice.
+
+  ---
+
+  Day 4. Copper chisels counted out from the store of the Tomb: to the right side sixteen, to the left side sixteen. Counted back at evening: right side sixteen, left side fifteen. The sixteenth was found in the morning in the basket of the stonecutter of the left side, who said he did not know how it came there, and was believed, this time.
+
+  Day 6. Water carried to the corridor: four jars to the right side and four to the left, from the well of the village, by the water-carriers, who go over the hill with the jars slung and the donkeys behind. One jar broke on the path at the second turning. It was replaced from the scribe’s own jar, and he has written down that it is owed.
+
+  Days 9 and 10. The gang rested in the village. The scribe went down to the bank to see the fishermen of the Tomb, who owe the month’s fish. They showed him the river, which is high, and said the fish were in it. The scribe agreed that they were, and has written down how many are owed.
+
+  Day 12. A man of the right side brought his tools to be mended, and found his chisel the shorter by a finger, the smith having mended it once too often. He was given another from the store, and the old one was returned to the smith, who asked what was wrong with it. Nobody could say, but everyone had an opinion.
+
+  Second month of the inundation, day 3. Absent: the draughtsman of the right side, with his god. The stonecutter of the left side, his wife unwell. The workman of the right side whose house stands by the well, building his house; he says it is a wall only. It is his second wall this month.
+
+  Second month of the inundation, day 8. The gang went up in the morning and came down at noon, the work being stopped by a fall of loose stone from the roof of the corridor. Nobody was struck. The chief workmen propped the place with timber, and the draughtsman of the left side, who had been warning of it since the first month, was not thanked.
+
+  ---
+
+  Day 14. A letter came from the city about the speed of the work. The chief workmen read it to the gang at the mouth of the corridor. Then the gang went down into the corridor and worked as before, which the chief workmen say is as fast as the rock allows. The scribe has written so in the answer, more politely.
+
+  Day 17. The smith of the Tomb re-edged the chisels of both sides and brought them back counted: sixteen to the right side, sixteen to the left, and one over, which is his own and which he asks to have back. It was given back. The count is written down so that it need not be counted again.
+
+  Day 28. The grain for the month came by boat to the bank and was carried up by the donkeys of the Tomb: for each workman four sacks of emmer and one and a half of barley, and for the chief workmen and the scribe more. The women measured it again at their doors, which is the custom, and found it as written.
+
+  Day 29. The women of the village ground the new grain at the stones by the well, and the sound of it could be heard from the path. Two of them asked the scribe whether the ration would be raised for a month with thirty days. He answered that a month has the days it has and the ration the sacks it has. They went away quoting him.
+
+  Third month of the inundation, day 6. Absent: the sculptor of the left side, embalming his brother; four days. The gang of the left side sent bread and beer down to his house, and the gang of the right side sent the same, so that nobody should say otherwise.
+
+  Third month of the inundation, day 12. The wind took the matting from the roof of the scribe’s office, and with it two sheets of the rough notes of the journal, which were found in the street of the village, one of them in the house of the sculptor, who had read it. He was told it was only rough, and asked to put it back. It was put back.
+
+  ---
+
+  Fourth month of the inundation, day 2. The corridor has reached a good white stone, hard and clean. Wicks issued: right side thirty, left side thirty. The fat ran out at noon. The scribe sent down for more, and the gang sat at the mouth of the corridor in the daylight and talked until it came. What they talked of is not the journal’s business.
+
+  Day 11. The spoil of the corridor, white chips of stone, was carried down to the heap below the hill by the donkey-men, who made more journeys than they had been told to make, and asked for bread for the extra. They were given it, and written down, so that nobody should say it was not asked for.
+
+  Day 20. The gypsum-makers brought plaster up from the valley floor. The draughtsmen began to rule the walls of the first hall in red squares, and the chief draughtsman went over their lines in black where they were wrong, which was in the usual places.
+
+  Day 24. The draughtsmen finished the red squares on the first wall of the first hall and went on to the second. The chief draughtsman went over the first wall in black, and found it better than he had feared, and said so, which the draughtsmen say is the first time. The wall now waits for the sculptors, who say they are waiting for the draughtsmen.
+
+  Day 28. The grain for the coming month did not come to the bank. The scribe wrote to the city about it. Day 30: it came at evening, short by one sack in ten. The gang ate, and grumbled, and went up to the work. The scribe has written down the grumbling as far as it was polite, which was not far.

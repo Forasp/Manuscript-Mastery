@@ -1,0 +1,63 @@
+schema: 2
+id: the-ropewalk-1
+kind: book
+status: draft
+title: "The Ropewalk, Part I"
+spine: "THE ROPEWALK · PENWARDEN"
+author: "Thaddeus Penwarden"
+date: { year: 1851, display: "London, 1851" }
+
+stratum: 0
+class: 8
+division: 40
+mark: PEN
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [22, 14, 0.6]
+  mass_kg: 0.1
+  binding: "a monthly part in pale buff paper wrappers, stitched, with a wood-engraved cover of a quarter-mile ropewalk under a Limehouse sky; advertisements for blacking and cough lozenges inside the wrappers; a ribboned paper plate at the head of the spine for the part numeral in roman, with the volume’s figure after it"
+  cover: "A thin pamphlet in pale buff paper, foxed at the edges and creased down the middle where it was once folded into a pocket. A wood-engraving fills the front: a long low roofed shed running away into the distance, figures walking backwards down it trailing threads, and over it a smoky sky full of masts. Above, in black letterpress: THE ROPEWALK. By THADDEUS PENWARDEN. Price One Shilling. A small paper plate tied on with faded red ribbon at the head of the spine."
+  condition: worn
+  colour: "pale buff"
+
+length: excerpt
+yield: { read: 2, shelve: 1 }
+set: { id: the-ropewalk, index: 1, of: 4 }
+room: reading-room
+tells: [imprint-checks]
+
+text: |
+  ## Chapter I. In which the Reader is taken the Length of a Ropewalk, and finds something at the End of it
+  The ropewalk in Narrow Street was a roofed quarter-mile, and down it all day the spinners walked backwards, paying out hemp from the bundles at their waists, so that a stranger might suppose the trade a solemn retreat. Kit had been born, so far as anyone knew, at the far end.
+
+  That is to say, Kit had been found there, which in Limehouse comes to the same thing. Old Pinnock the night-man, going his last round on a raw March morning in the year of the Reform Bill, heard a sound at the river end that was neither rat nor wind, and lifted his lantern, and saw in a coil of new cable, laid that week for a collier brig, an infant asleep.
+
+  Pinnock told it afterwards a hundred times, and never the same twice, which is how the walk knew it for true. At first it had been a rat the size of a Christian; at last it was a seal-pup, a mermaid’s bundle, a duke’s, and once, at Christmas, a pound of Dutch cheese that began to cry. He kept his own lantern for the occasion, and held it up at the right place in the telling, to the great satisfaction of the tar-boys.
+
+  ---
+
+  Pinnock was not a man of quick feeling. He looked at the child, and the child looked at him, and he said, “Well, you can’t stop there; that rope’s sold,” and carried it up the walk to the tar-house, where Mrs Quarrie was lighting the copper.
+
+  Mrs Quarrie had buried four of her own and had no great opinion of a fifth. But she laid the infant on a sack by the warm side of the copper, and warmed some milk, and said it should stay until the parish came; and the parish, being the parish, never came at all.
+
+  She fed the infant on bread-and-milk and, when that failed, on a rag dipped in sweetened gin, which was the custom of Limehouse and of every doctor in it. The ropewalk women took turns: a spinner’s wife with a baby of her own at the breast, who had milk enough for two and opinions for three; the tar-boy’s sister; and once, for a whole week of fever, old Pinnock himself, who sat up with the child on his knee through the night-hours and told it the names of the ships he had watched go out. It was a beginning, and Limehouse has seen worse.
+
+  ---
+
+  It was Mrs Quarrie who found the yarn. Every rope that is laid for the Queen’s yards carries one coloured thread through the heart of it, so that a thief may be known by his hawser, and every yard has its colour. Wrapped twice about the child’s wrist, and knotted, was such a thread, a finger long, of a deep plum colour that no yard in England used.
+
+  She put it in her tea-caddy, behind the tea, where she kept the things she meant to think about later. The child she named for Ashdown Forest in Sussex, where she had been a girl, and for nothing else; and Kit Ashdown grew up in the smell of hot tar and wet hemp, and knew no other, and wanted none.
+
+  The tar-house was Kit’s nursery and the walk his playground, and it is hard to say which taught more. By four Kit could tell Riga hemp from Petersburg by the smell, and by five could be trusted to hold the end of a yarn without letting go, which is a faculty not every man acquires. Mrs Quarrie taught the letters out of the almanac and the sums out of the cash-box, and the walk’s children, of whom there were eleven, taught the rest.
+
+  Old Pinnock went his rounds each night with a lantern, a rattan and a long iron spike, to try the doors and prod the coils for rats, and from the age of six Kit was allowed to go with him as far as the tar-house gate. After that came the dark and the river-noise and Pinnock’s lantern going off down the walk like a little yellow boat, and Kit would wait on the step until it came back. It always came back. Kit counted on it as children count on a tide.
+
+  Winters were the worst of it. When the frost came the copper was kept going day and night, and Mrs Quarrie dried the walk’s children’s boots in a row on the rail like a catch of small fish. Kit, wrapped in a sack that had once held oakum and smelled of it still, slept the cold months by the warm side of the copper, as on the first night, and woke each morning to Mrs Quarrie’s voice saying the same thing to the same ladle.
+
+  Mrs Quarrie had a rule that Kit should go to church on Sundays, and a second rule that it should be a different church each week, so as to hear what each had to say for itself. They went to St Anne’s, which had the tower, and to the little Methodist chapel behind the sail-loft, which had the singing, and once to a baptism in the river by the Baptists, which had everything. Kit voted for the river.
+
+  The river was the other half of the world. From the river end of the walk, where the great doors stood open in summer, Kit watched the colliers come up on the tide and the Indiamen go down, and the lighters crawl by like beetles under their loads; and the ships were the only story Kit was ever told that had no end. On Sundays, when the walk was shut, its whole quarter-mile was a road for a child to run, the longest straight thing in Limehouse, with nobody in it but the dust.
+
+  On Saturdays the hands were paid in the tar-house from a canvas bag on the lid of the copper, and Kit, who was never paid, was always given a ha’penny by Pinnock out of his own wage, with the remark that it was a loan and would be called in. It was never called in. Kit kept the coppers in an empty snuff-box, and by the age of nine had saved a shilling and a button, and could not have said which was the more valuable.

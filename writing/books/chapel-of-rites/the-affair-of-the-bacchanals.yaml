@@ -1,0 +1,86 @@
+schema: 2
+id: the-affair-of-the-bacchanals
+kind: book
+status: draft
+title: "The Affair of the Bacchanals: the Inquiry of 186 B.C., Retold from the Bronze"
+spine: "BACCHANALS"
+author: "Hugh Lavington, M.A., of Oxford"
+date: { year: 1894, display: "Oxford, 1894" }
+
+stratum: 0
+class: 2
+division: 80
+mark: LAV
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [22, 14.5, 2]
+  mass_kg: 0.42
+  binding: "an octavo in plum-purple cloth with a small ivy-leaf stamped in gilt on the front board, a facsimile of the bronze tablet printed on a folding leaf at the end, the Latin of the decree set beside its English; BACCHANALS in gilt on the spine, and the part numeral in roman on a small plate at the head of the spine"
+  cover: "A sober octavo in plum-purple cloth, smooth and a little faded along the top edge where the light reached it on a shelf. In the centre of the front board, very small, a single ivy-leaf stamped in gilt, its stem curling once. Nothing else on the board. The edges of the leaves are plain, and a folded sheet at the back makes the book gape slightly at the tail."
+  condition: sound
+  colour: "plum"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: chapel-of-rites
+tells: [imprint-checks]
+
+text: |
+  Of the worshippers of Bacchus in Italy in the year 186 B.C. we have two accounts, both by people who did not like them. One is Livy’s, in his thirty-ninth book, set down nearly two centuries afterwards. The other is the senate’s own decree on a bronze tablet, found at Tiriolo in Calabria in 1640 and now at Vienna.
+
+  The worshippers left nothing, no hymn, no letter, no account of their own. I have tried to read both the others on their behalf, and I have marked plainly where I guess.
+
+  Livy’s story first. A Greek of no standing, a dealer in sacrifices and prophecies, came into Etruria, and the rites he taught spread to Rome. At first, Livy says, they were for women only, held by day three times a year; then a priestess from Campania admitted men, moved the rites into the night, and held them five times a month.
+
+  Livy tells us more of the priestess than of the Greek. Her name was Paculla Annia, and she initiated her own two sons first, according to him, and from them the rites filled with the young: scarcely a man in them, he says, was over twenty. The young are the part of any city that its elders watch hardest, and that was a thing every father in Rome understood without a word of Greek.
+
+  ---
+
+  Then the informers. Publius Aebutius was a young man whose mother and stepfather had wasted his inheritance, and meant, Livy says, to have him initiated so as to hold him. His mistress, Hispala, a freedwoman who had been initiated as a slave, begged him not to go. He refused his mother, was put out of the house, and went to his aunt.
+
+  The aunt, Aebutia, was a sensible woman, and did not take it to the consul herself. She took the young man to Sulpicia, a lady of rank and the consul’s mother-in-law, who heard him, believed enough to be alarmed, and sent for her son-in-law. So the senate’s great inquiry begins, in Livy’s telling, in a family quarrel and two respectable women’s parlours. It is a good beginning for a story, and I have found nothing in the bronze that contradicts it, which is not saying much, since the bronze says nothing of any of them.
+
+  The story reached the consul. Hispala was brought to his house, denied everything, and then, promised protection, told what she knew. Livy gives her testimony at length, and it is from her mouth that the midnight horrors come. I do not doubt she said them. I doubt that a freedwoman alone in a consul’s house had much choice what to say.
+
+  Hispala’s fear, in Livy’s account, was not of the consul. She said she feared the anger of the gods whose secrets she was betraying more than she feared the men she was betraying them to, and the consul bade her be easy, saying the gods would not blame a woman who told the truth to a magistrate. A freedwoman of her sort was not accustomed to being reassured by the highest officer of the state. I give him credit for the manners, and I note that his manners were also his method.
+
+  The consul spoke to the people of a conspiracy, a great multitude, almost a second people within the city. The senate ordered an inquiry through all Italy and offered rewards to informers. Livy says that more than seven thousand men and women were implicated. Many fled; the gates were watched.
+
+  Meanwhile the city was watched. Three magistrates were bidden to set guards through the streets by night and to put down any gathering after dark, and a board of five was told to watch for fires on this side of the Tiber. It is not the arrangement of a state that thought the danger over. It is the arrangement of a state that was afraid, and wished to be seen to be in charge.
+
+  ---
+
+  Those found to have been initiated only were imprisoned, and those found guilty of crimes were put to death; I shall not dwell on it, and Livy, to his credit, does not either.
+
+  Livy ends the story with the rewards, as a good storyteller should. Hispala was given a sum of a hundred thousand asses from the treasury, leave to dispose of her property and to marry outside her rank, and the right to marry a free-born man without reproach to him, and the magistrates were told to see that no harm came to her. Aebutius was freed from military service. The senate, in short, paid its witnesses, and the bronze says nothing of what became of the two.
+
+  That is Livy’s story, and it is a good one. He was a fine writer and knew what his readers wanted: a city in terror, a brave young man, a frightened woman who told the truth, and a consul equal to the hour. Now the bronze, which has no such gifts.
+
+  The bronze is a letter from the consuls to the people of the Teuran country, telling them what the senate decided on the Nones of October, in the temple of Bellona. It does not mention seven thousand conspirators. It does not mention midnight. It reads like a clerk’s instruction, which is why I trust it.
+
+  ---
+
+  Its rules are these. *Sacerdos nequis vir eset*: let no man be a priest. Let no one, man or woman, be master of the rite. Let no one hold money in common with the others, or bind himself to them by oath. Let no one have a shrine of Bacchus unless the praetor at Rome, and the senate, a hundred being present, give leave.
+
+  There is one clause I have not given you, and it is the most revealing. A man who held it a duty, and an unavoidable one, to keep such a rite was to come to the urban praetor at Rome, who would lay his case before the senate; and if a hundred senators were present and gave him leave, he might do it, within the limit of five. The decree does not say that the god is false, or that his rites are crimes. It says that they are to be permitted by those whose business it is to permit, which is how the senate treated every power it did not wish to offend and could not afford to leave unwatched.
+
+  And this: no more than five persons, two men and three women, at one rite, unless the praetor and the senate allow. One does not write that about a conspiracy. One writes it about a congregation grown too large to watch.
+
+  What does a senate fear in an assembly with no magistrate over it? A common fund, oaths, a master: these are the marks of a body that might act together. Rome had lately come through the war with Hannibal, when the Italian allies wavered. Here I guess: I think the senate feared the organisation more than the god.
+
+  The Latin of the tablet is old-fashioned even for 186. It spells *Bacanal* with a single *c*, keeps old forms in its endings, and is set out as plainly as a bill for the carter. A clerk who must send many copies to many districts does not stop to be elegant. If the bronze at Vienna was one of several, as I think, there may be others yet under the earth in Italy, and the digger who finds them will be the first scholar to read the decree as the Teurani did.
+
+  ---
+
+  Who were the worshippers? Livy lets it slip among his horrors. Many were women; many were plebeians; many came from the towns of Italy and not from Rome; some were of good family. That is a congregation wide enough to alarm three hundred senators who knew one another’s grandfathers.
+
+  The god was not banished. The decree allows a shrine wherever the senate permits one, and Livy himself admits that old altars and images were left alone. In southern Italy the worship of Bacchus went on in small companies, by leave, and the vase-painters drew his dancers for centuries afterwards.
+
+  I count Livy’s seven thousand as I count any crowd that the ancients give us: that is, as a large number, meaning that a great many people were afraid. He gives it, he says, as what the records reported, and he does not claim to have counted. A Roman who wrote that more than seven thousand were implicated meant that there were more than the Roman who read it could have believed possible. It is a figure to measure a fright by, and not a congregation.
+
+  How the tablet came out of the ground I cannot tell you, for the accounts differ, and I have not seen the bronze, only the engravings and the learned men’s transcripts of it. It was found in 1640 at Tiriolo, in the toe of Italy, which is as likely a place as any for the Teuran country and may be the very place. A copy found where it was sent would be a rare thing among ancient documents. I count it the best evidence we have that the senate’s letters were read at all.
+
+  The bronze was ordered to be fixed up where it could most easily be read, and it was. It is the one document of the affair that the people of 186 could read for themselves. Livy wrote for posterity. The clerk wrote for the Teurani, and the Teurani, I think, went on worshipping in fives.

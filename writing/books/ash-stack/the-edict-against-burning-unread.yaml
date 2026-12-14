@@ -1,0 +1,70 @@
+schema: 2
+id: the-edict-against-burning-unread
+kind: book
+status: draft
+title: "The Edict Against Burning Unread"
+spine: ""
+author: "By order of the Ash Throne"
+date: { year: 472, display: "the Hall of Braziers, in the 520th year of the Fire" }
+
+stratum: 4
+class: 3
+division: 10
+mark: UNR
+form: ""
+
+language: pyre-script
+physical:
+  dimensions_cm: [46, 33, 0.8]
+  mass_kg: 0.6
+  binding: "none: a broadsheet of grey rag paper pasted to a thin board of sycamore, older and browner than the Edict Against Salt and set in a plainer, rounder script, with a woodcut of the brazier-and-crown at the head and a seal of black wax at the foot, cracked across; one nail-hole at each corner and no nails; the board warped, all four edges charred black and glowing at the cracks; a thread of smoke when it is moved, and nothing it lies on is marked"
+  cover: "A broad grey sheet pasted on a thin, warped board of pale sycamore, browned with age, its text set in round, plain black lines of a script that seems to waver off the paper like heat. At the head, a woodcut of a brazier with a crown of flames, cut more simply than the Throne’s later ones. At the foot, a seal of black wax, cracked clean across. An empty nail-hole at each corner. All four edges are charred black, and a dull red ember glows along the cracks and never spreads."
+  condition: worn
+  colour: "smoke grey"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: hot
+    trigger: carry
+    ends: counter:douse
+    note: "The board is warped with heat and too hot to lift: the hand lets go at once, and it lies where it falls. Douse it, and it can be carried."
+yield: { read: 3, shelve: 1 }
+room: ash-stack
+found_in: long-stair
+tells: [hot]
+
+text: |
+  **BY ORDER OF THE ASH THRONE**, given in the Hall of Braziers in the five hundred and twentieth year of the Fire, to be read aloud in every market and nailed up at the foot of every stair.
+
+  **I.** No book is to be given to the fire until it has been read through, every leaf, by the one who gives it. For the fire gives nothing to one who has not read, and a book given unread is a book wasted, and is now nowhere at all.
+
+  **II.** A book in a hand or a tongue that its owner cannot read is not to be given by him. It is to be carried to the Throne’s readers at the Hall of Braziers, or to their clerks in the provinces, who will read it through and give it in his place, and pay him for it at the Throne’s price.
+
+  **III.** No one is to give books to the fire for hire, nor keep a brazier at which the books of others are given, without the Throne’s licence. The licence is had at the Hall of Braziers, is renewed every year, and is granted only to those who can read the tongues they will be brought.
+
+  **IV.** No bookseller is to sell a book with leaves missing or its end cut away, nor sell the halves of one book to two buyers. Neither buyer can read such a book to its end, and the fire will give neither of them anything for it.
+
+  **V.** Whoever gives a book to the fire unread, having been able to read it, gives up his brazier to the Throne. For a year after, he may give only at the Throne’s braziers, under the eye of its readers, and only such books as they have first heard him read aloud.
+
+  **VI.** Let there be read out with this edict, as a reproach, what was given to the fire unread in the year past, so far as the Throne has learned it: a book of fables, by a toll-clerk at a river crossing who could not read, and has nothing of them but the warmth; a physician’s book of the eye, by the guard at the physician’s door, who was bored.
+
+  And thirty letters of a merchant’s house, by its porter, in a cold month, for warmth, and he was warm; a herbal, by a man who looked only at the pictures, and has the pictures; and the last copy of a play about a miser and his cat, by a groom who read the first leaf, and laughed, and could not wait for the rest.
+
+  Also a book of the stars, by a carter who wished to know whether the weather would hold, and it did not. The accounts of a mill, by a miller’s widow, who thought they were her husband’s letters, and has the grief of both and the knowledge of neither. And a grammar, by a schoolmaster who said he knew it already; he knows it still, and is cold.
+
+  A herbal in two hands, by an apothecary, who read the first hand to its end and not the second, and so has half the cures and all the smoke. A road-book, by a drover, who said he knew the roads, and now knows them less. And a roll of boundaries, by a landowner who did not trouble to read it, since it was his, and so has lost the one thing it could have told him: where his neighbour’s ditch begins.
+
+  Let the Throne’s readers say plainly to those who gave thus that nothing was taken from them but their own time. The books named are gone, and no one at the Hall will pretend otherwise. But the givers are not to be shamed; the Throne asks only that next time they read.
+
+  **VII.** The Throne’s readers at the Hall of Braziers and in the provinces are to read at their own pace, and no clerk is to hurry them, for a book hurried is a book half given. A reader who is hurried may say so, and the clerk is to wait. The Throne would sooner have a day’s work done slowly than a month’s done ill.
+
+  **VIII.** Every holder of a licensed brazier is to hang a board at his door naming the tongues and hands his house can read, and the days it is open. Whoever brings a book in a tongue not on the board is to be sent to the nearest house that has it, and is not to be given a worse answer than that. The board is to be repainted when a reader is gained or lost.
+
+  **IX.** The Throne’s price for a book read and given in another’s place is to be set by the leaf, and posted at the Hall and at every district’s porch. It is not to be beaten down by the owner, nor raised by the clerk, nor paid in anything but coin. A clerk who is offered a gift beyond the price is to thank the giver and decline it.
+
+  **X.** A book carried to the Hall is to be carried dry and wrapped, and not read by the carrier on the road; he may read it at the Hall, if he is able and the Hall’s reader is willing, and not before. Carriers are to be paid by the day and not by the book, so that none may think to hurry. A carrier who loses a book on the road is to say so, and the owner is to be told at once, and neither is to be blamed by the other.
+
+  **XI.** A work in several rolls is to be read in order and given together. Where one roll is missing, the others are still to be brought, and the reader is to say which is wanting, so that if it is found afterward it may be read and given in its place. A work given with a roll missing is to be entered as such at the Hall.
+
+  Given under the seal of the Throne, in the month of the high river. Let this be read aloud wherever it is nailed, for those who cannot read it, and they are many.

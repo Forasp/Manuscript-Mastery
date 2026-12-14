@@ -1,0 +1,71 @@
+schema: 2
+id: wens-five-threads-3
+kind: book
+status: checked
+review: [chinese-reader]
+title: "The Five Threads, III: On Mending"
+title_original: "五線 · 卷三 · 論補"
+spine: "五線 三 · WEN"
+author: "Wen Shuyi, the Fourth Keeper"
+date: { year: null, display: "the Margin, in the Fourth Keeping" }
+
+stratum: 0
+class: 6
+division: 70
+mark: WEN
+form: ""
+
+language: classical-chinese
+physical:
+  dimensions_cm: [26, 16, 1.1]
+  mass_kg: 0.16
+  binding: "Chinese thread binding, four holes, sewn with doubled silk the colour of tea. Mulberry-paper leaves folded at the fore-edge, several of them visibly mended with thinner paper along old tears, every leaf blind-stamped with the house’s open-hand watermark in the lower margin."
+  cover: "A flat cover of persimmon-brown paper, a little darker at the fore-edge where thumbs have held it open. A cream title slip down the left, brushed in black: 五線 三. Four tea-coloured silk stitches along the right edge. A faint grid of pale, glossy paste-marks shows where the cover itself was once torn across and mended so finely the tear is only a line of sheen. A tiny green-ink spine label: WEN · III."
+  condition: worn
+  colour: "persimmon brown"
+
+length: excerpt
+effects:
+  - kind: boon
+    id: grants
+    trigger: read_complete
+    params: { ability: recipe-mended-book, parts: [join] }
+    note: "The Fourth Keeper’s way of mending: thread, paste, and the press wound down."
+yield: { read: 3, shelve: 1 }
+teaches: [recipe:mended-book, bindery:torn-books-mend-here, bindery:satchel-mends, spell:mend]
+puzzles: [bindery.press, bindery.five-threads]
+set: { id: five-threads, index: 3, of: 5 }
+room: bindery
+whole: true
+tells: [imprint-checks]
+
+text: |
+  The third thread is the mend, and it is the one you will use most. Books come into this house hurt, and they are mended here, at the press.
+
+  Before you mend anything, sit with it. Count the leaves. See how it was sewn, and by whom, and how badly. A binder who mends a book she has not looked at has only made a second tear, straighter than the first.
+
+  ---
+
+  Cut the old thread at the knot, never at the holes, and draw it out the way it went in. Keep it; it tells you how long the new one must be.
+
+  Now the torn leaf. Lay it face down on a clean board, a little damped, and coax the two edges of the tear together. Look closely: a tear has a beard. The fibres stand out along it like the hairs of a brush, and they are what will hold. That is why we tear our mending paper and never cut it. Take the thinnest bark paper you have and tear a strip along the grain, a little longer than the wound. Paste it thin. Thinner. Thinner than that. Lay it over the tear on the back of the leaf, where it will not cross the writing, and brush it down through a sheet of waste paper so the brush does not drag it. Where the fold itself has split, lay a guard: a narrow strip along the fold, half on each side, so that the leaf hinges on new paper and not on its old broken one.
+
+  Let it dry between felts. Paste is water, and hurried water cockles a page into a little country of hills.
+
+  ---
+
+  Then sew. One length of thread will do for any book that is not a dictionary: four times the height of the book and a hand’s breadth over. Four holes, round the spine at each, round the head and the tail, and finish with the knot drawn down into a hole where nobody will see it. A knot should be like a debt paid: done, and not mentioned.
+
+  Last, the press. The book between boards, the boards on the platen, and wind it down until the screw resists, then a quarter turn more, and no more. Leave it until morning. Do not open it before you have had your tea. You will only fuss.
+
+  Every mend is a joining, and thread is what joins. So, for those who have skipped to the end: a torn book, one length of binding thread, one measure of paste. Set it in the press and wind it down.
+
+  The press mends more than books. My satchel hangs on the peg by the door, its seams split from carrying. Mend it the same way, with a leather offcut for the patch, and it will carry more than it ought: I sewed a margin into the lining, and a margin always has room.
+
+  ---
+
+  In Lin’an, where the shops paste their books at the fold and seldom sew them, that would be the whole of mending. Here something more happens, and I set it down without pretending to understand it. When a tear closes in this house, the words that were lost in it come back. I think the page remembers what it said, and the house helps it remember. Perhaps that is what the house is for.
+marginalia:
+  - hand: green
+    after_paragraph: 8
+    text: "The board by the press says the same, in her brush. I’ve pinned my English under it. Trust her brush over my English."

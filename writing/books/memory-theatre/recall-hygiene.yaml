@@ -1,0 +1,62 @@
+schema: 2
+id: recall-hygiene
+kind: book
+status: draft
+title: "Recall Hygiene: a Guide"
+spine: "RECALL HYGIENE"
+author: "The Recall Licensing Authority"
+date: { year: 2120, display: "Sheffield, 2120" }
+
+stratum: 3
+divergence: { year: 2044, point: "A clinic in Osaka shows that a memory can be lifted, trimmed and set back, and within a generation editing one’s own recall is as ordinary as a haircut." }
+class: 1
+division: 45
+mark: REC
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [12.5, 8.8, 0.3]
+  mass_kg: 0.03
+  binding: "a single folded booklet of grown cellulose card, soft as felt and faintly warm to the touch, sewn with one stitch of filament that glows when the booklet is closed"
+  cover: "A slim booklet the size of a passport, in a soft matte card the colour of a clean bandage. A thin cobalt line runs round the edge like a lit seam. Neat sans-serif lettering: RECALL HYGIENE — A GUIDE. Beneath, in smaller type, ISSUED FREE WITH EVERY HOUSEHOLD RECALL LICENCE. In the lower corner a printed box labelled DATE OF LAST UNEDITED DAY, left blank."
+  condition: sound
+  colour: "bandage white"
+
+length: excerpt
+yield: { read: 1, shelve: 1 }
+room: memory-theatre
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  *Issued free with every household recall licence. Revised 2120.*
+
+  1. Visit a memory three times before you edit it. Most memories that seem to need editing only need visiting.
+
+  2. Never edit another person’s memory, even with their permission, even if they are asleep and asked you to.
+
+  3. Keep one unedited day each month. Mark it on the calendar. Do nothing worth forgetting.
+
+  4. Label your edits. The recall plate keeps a log, but a log is not the same as knowing. Write each edit down, by hand, on paper, and keep the paper somewhere you will find it.
+
+  5. If you cannot remember why you edited a memory, do not edit it back. The reason is in the edit.
+
+  6. Do not edit a memory in the first week of a loss. The recall plate will permit it, and some practitioners will not refuse you, but most will ask you to wait. A memory you cannot bear on Tuesday is often one you cannot do without by Christmas.
+
+  7. Do not edit a memory to win an argument. If two people disagree about what was said at dinner, ask a third, or find the letter. A memory made to settle one quarrel will settle only that one, and will start another.
+
+  8. Never edit when you are tired, hungry, drunk or in a hurry. The plate will not stop you. Come back in the morning, with a cup of something warm and the original in front of you, and see whether you still want to.
+
+  9. If you edit a memory that concerns another person, tell them. You need not say what you changed, but you must say that something has been, and that it is theirs to ask about. Most people never do ask, and are glad to have been told.
+
+  10. Keep the old ways of remembering alive: a photograph on the wall, a letter in a drawer, a name said aloud at a table. These are not backups. They are company, and a memory that is kept in company seldom needs editing.
+
+  11. Children under sixteen are not licensed for editing in any circumstance, and a parent who edits a child’s memory commits an offence. If a child’s memory troubles you, sit with them and let it be told. This is slower than the plate, and it has never gone wrong.
+
+  12. If, having read all this, you still mean to edit, the Authority asks only that you do it for a reason you could say aloud to a friend. If you could not say it aloud, wait. The plate will be there on Monday.
+
+  *A tidy mind is not an empty one.*
+variants:
+  - paragraph: 5
+    text: |
+      4. Label your edits. The recall plate keeps a log, and for most people the log is enough. If you are not most people, write each edit down by hand, on paper, and keep the paper where you will find it.

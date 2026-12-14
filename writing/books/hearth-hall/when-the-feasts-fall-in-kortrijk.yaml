@@ -1,0 +1,74 @@
+schema: 2
+id: when-the-feasts-fall-in-kortrijk
+kind: book
+status: draft
+title: "When the Feasts Fall: Kortrijk’s Calendar in Kortrijk Time, with the Road Feasts Kept with Ghent"
+title_original: "Wanneer de feesten vallen: de Kortrijkse kalender in Kortrijkse tijd"
+spine: "FEASTS"
+author: "the Feast Committee of the City of Kortrijk"
+date: { year: 2126, display: "Kortrijk, 2126" }
+
+stratum: 3
+divergence: { year: 2067, point: "Time is found to run at slightly different rates in different places, and every town must keep its own." }
+class: 3
+division: 60
+mark: KOR
+form: ""
+
+language: dutch
+physical:
+  dimensions_cm: [21, 10, 0.4]
+  mass_kg: 0.08
+  binding: "sixteen thin booklets in covers of grown card the yellow of a market awning, stitched with copper wire, the dates printed in a deep blue that sits a little differently on the page each time; FEASTS in blue on the spine, and the part number in arabic on a small plate at the head of the spine"
+  cover: "A tall, thin booklet in covers of grown card, warm yellow like a striped market awning faded by one summer, with a faint fibrous grain that runs in slow curves instead of straight lines. Two stitches of bright copper wire hold it at the fold. The title is printed across the front in deep blue: WANNEER DE FEESTEN VALLEN. The blue of the dates inside never seems to sit quite where it sat the last time the booklet was opened."
+  condition: sound
+  colour: "yellow"
+
+length: excerpt
+effects: []
+yield: { read: 2, shelve: 1 }
+room: hearth-hall
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  *The city’s feasts for 2126, in Kortrijk time, from carnival to the autumn fair. Issued by the Feast Committee with the agreement of the city’s warden.* Ghent gains on us a second a day, or a second and a little, as Ghent has it; our warden says a second, and the Committee prints what our warden says. Visitors may set their watches at the station.
+
+  CARNIVAL. On the Grote Markt, on the days the church calendar gives, which are the same days here as anywhere and fall at Kortrijk’s hour. The procession leaves the Broel towers at two, Kortrijk time, and reaches the Grote Markt when it reaches it. The giants walk at their own pace and are not to be hurried by anybody’s clock.
+
+  SINKSEN FAIR. The fair opens at noon, Kortrijk time, which is a little after noon in Ghent and a little before it in Menen. Visitors from Ghent are asked not to arrive early and complain. The Ghent stalls on the Grote Markt open with ours, by our clock, and the stallholders say they enjoy the lie-in.
+
+  THE RIDES. The big wheel on the Schouwburgplein turns from noon, Kortrijk time, and stops at midnight, whatever the operator’s own watch says, and what the operator’s own watch says is the operator’s business. The children’s rides stop at six. Visitors who wish to ride at a Ghent hour are advised to go round again.
+
+  ---
+
+  The fair runs its four weeks across the inner city, the rides on the Schouwburgplein and the stalls along the Leie. Last orders at the stalls are called at midnight by Kortrijk time, and the Committee will not hear the argument, made every night of the fair by somebody, that it is still only five to in Menen.
+
+  THE FIREWORKS. On the last Saturday of the fair there are fireworks over the Leie, fired at eleven, Kortrijk time, from a barge moored at midstream, which has been known to be early. The Committee asks the barge to be punctual and the crowd to be kind. Viewers in Menen see the first rocket a moment after Kortrijk does, by their own clock and the speed of light, and are said not to mind.
+
+  THE BOAT FAIR ON THE LEIE. In July, between the Broel towers and the new bridges, the river is lined with boats selling fish, bread, beer and secondhand bicycles, and the barges come up from Ghent and down from Menen and tie up wherever they find room. Boats keep the hour of the town they are moored at, and a boat moored at midstream keeps whichever hour it likes.
+
+  THE REGATTA. On the Sunday of the boat fair the crews race from the Broel towers to the new bridges, and are started by the Kortrijk hour and timed by three watches, one of Kortrijk, one of Ghent and one of Menen. The three times for the winning boat agree to the minute and disagree after it, as the three watches do. The prize is awarded by the Kortrijk time, and a second prize by the Ghent time, by long custom, which has never yet gone to a different crew.
+
+  THE ROAD FEASTS WITH GHENT. Kept at the halfway stone on the Ghent road, past Waregem, on the road hour, which the wardens of both towns agree that morning, with flasks. The Ghent band plays first, since it is ahead, and ours after. Each town brings bread and a cheese, and the two cheeses are judged, and Ghent’s has never once won.
+
+  THE CARTERS’ HALT. Beyond the halfway stone the carters keep a custom of their own, and stop their carts across the road for the length of one pipe, which is the only time the road hour is kept exactly by everybody. The Committee has asked what a pipe is in seconds, and the carters have said that it depends on the pipe.
+
+  ---
+
+  A NOTE ON MIDSUMMER. Two summers ago the longest day fell nine seconds apart in the two towns by their own hours, and the wardens could not agree which was the true one. Both towns kept midsummer, Ghent first and Kortrijk nine seconds after, and a good number of people went to both by the road, and arrived at the second one in plenty of time.
+
+  THE FLAX MARKET. On the first Saturday of September the linen-sellers set out their stalls along the Leie, where they have stood since the days when the river ran brown from the retting, and where they now sell tea-towels to visitors who have never seen a flax field. The market opens at eight, Kortrijk time. The wardens of both towns buy a length each, to be compared, and Ghent’s is never so fine, though it is a little cheaper.
+
+  THE READING OF THE SECOND. On the steps of the town hall, at noon on the first of September, the warden reads out how much Ghent has gained since the last reading, and the crowd cheers the figure. This year it is three hundred and sixty-five seconds and a few over, and the Committee prints it with the footnote that Ghent disputes it, and Menen has no opinion.
+
+  THE MARKET DAYS. On Thursdays the market on the Grote Markt opens at eight, Kortrijk time, and shuts at one. The cheese-sellers come late and the fishmongers early, and each says it is the other who sets the hour. Visitors who buy a cheese from Ghent at the market are asked to say so, and will be forgiven.
+
+  THE AUTUMN FAIR. In October, on the Grote Markt and the Schouwburgplein, for a week: chestnuts, apples by the barrow, mussels, and the last of the rides. It opens at noon, Kortrijk time, and closes when the stallholders are cold. Ghent visitors are welcome, and asked once more not to arrive early.
+
+  THE LAST EVENING OF THE AUTUMN FAIR. The warden walks the length of the Grote Markt at dusk and says the hour aloud, once, and the stallholders answer that they agree, whatever it is. A Ghent visitor who answers that it is a second later is thanked, and walked to the station.
+
+  The calendar stops here, with the autumn fair. What the city does after it is for another booklet, by another hour if the warden finds one. We print no times for the road. On the road, ask a carter.
+variants:
+  - paragraph: 3
+    text: |
+      SINKSEN FAIR. The fair opens at noon, Kortrijk time, which is a little before noon in Ghent and a little after it in Menen. Visitors from Ghent are asked not to arrive early and complain. The Ghent stalls on the Grote Markt open with ours, by our clock, and the stallholders say they enjoy the lie-in.

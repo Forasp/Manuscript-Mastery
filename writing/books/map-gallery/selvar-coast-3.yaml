@@ -1,0 +1,48 @@
+schema: 2
+id: selvar-coast-3
+kind: book
+status: draft
+review: [orcadian-reader]
+title: "Admiralty Survey of the Selvar Coast, Orkney: Sheet 3, Selvar Sound"
+spine: "SELVAR SOUND"
+author: "Hydrographic Department of the Admiralty"
+date: { year: 1898, display: "Orkney, 1898" }
+
+stratum: 0
+class: 9
+division: 80
+mark: ADM
+form: s
+
+language: english
+physical:
+  dimensions_cm: [78, 8, 8]
+  mass_kg: 0.25
+  binding: "none: a single fair-drawn survey sheet in ink and watercolour on heavy hand-made drawing paper, backed with linen, rolled and tied with red tape"
+  cover: "A tight roll of buff, linen-backed paper tied with faded red tape. On the outside, in small upright copperplate ink: SELVAR — THE SOUND. A pale tide-mark of dried salt runs round the outer turn, as if it was once caught by spray through an open window."
+  condition: worn
+  colour: "buff"
+
+length: fragment
+drop_cap: false
+yield: { read: 1, shelve: 1 }
+puzzles: [map-gallery.one-coast]
+set: { id: selvar-coast, index: 3, of: 5 }
+room: map-gallery
+whole: true
+tells: [imprint-checks]
+
+text: |
+  # ORKNEY — THE SELVAR COAST. SHEET 3
+
+  Selvar Sound. Continued westward on Sheet 2, eastward on Sheet 4.
+
+  *Tidal streams.* The flood sets E.S.E. through the Sound at 6 knots at springs, the ebb W.N.W. at 5. H.W.F. & C. at Selvar pier, IX h. 10 m. Springs rise 10 feet, neaps 7½.
+
+  *The Roost of Selvar.* Heavy overfalls off the Ness on the ebb, worst with the wind against the stream. Vessels should not attempt the Sound on the ebb in a westerly wind.
+
+  *Anchorage.* None in the Sound. Wait for slack water in Furrowick Bay.
+marginalia:
+  - hand: flett
+    after_paragraph: 3
+    text: "*(In pencil, beside the streams:)* Ebb turns half an hour before this says. Checked it three winters."

@@ -1,0 +1,75 @@
+schema: 2
+id: the-observing-books-of-hartlington-2
+kind: book
+status: draft
+title: "The Observing-Books of the Observatory at Hartlington, Part II"
+spine: "OBSERVATIONS"
+author: "Esther and William Thwaite, of Hartlington in Wharfedale"
+date: { year: 1854, display: "Hartlington, 1850–1854" }
+
+stratum: 0
+class: 5
+division: 30
+mark: THW
+form: q
+
+language: english
+physical:
+  dimensions_cm: [33, 21, 3]
+  mass_kg: 1.4
+  binding: "tall quarto day-book in dark blue cloth with a red leather spine and red leather corners, ruled in four columns for time, object, seeing and remarks, written in two hands that alternate down the pages, with a leaf of smoked glass pressed flat between two pages in July 1851; OBSERVATIONS in gilt on the spine with THWAITE in small capitals beneath, and the volume numeral (II.1 to II.19) in roman on a small plate at the head of the spine"
+  cover: "Dark blue cloth boards, less faded than the first book’s, with red leather corners and a red leather spine. A paper label on the front, in an upright hand this time: Observations, Hartlington, 1850 to 1854. A small sooty thumbprint on the label’s corner, from a smoked glass."
+  condition: worn
+  colour: "dark blue"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-observing-books-of-hartlington, index: 2, of: 3 }
+room: orrery
+tells: [imprint-checks]
+
+text: |
+  *Second observing-book of the observatory at Hartlington, begun January 1850. Columns as before. The eclipse of next year to have a page to itself, W. insists, whatever the weather does.*
+
+  1850. Jan. 9. The new eyepiece come from the optician in York, paid for with the red heifer. Tried it on the moon at the first quarter: the craters along the line of shadow sharp to their rims, the peaks in the middle of them catching the light before the floors. Worth a heifer. E.
+
+  Apr. 11. Jupiter by the new eyepiece: all four of his moons strung along the line like beads on a thread, and the belts across his face dark as ink. W. timed them by the kitchen clock and they would not keep to it. E.
+
+  Aug. 11. Shooting stars from ten until the dew came, W. on the rug with the book and E. with the lantern. Counted twenty-three in the hour, bright ones, with trains that hung after them. W. says the bright ones are the best, and E. that it is the faint ones that are honest. We counted both, and went to bed with wet knees. E.
+
+  Dec. 2. The paper says a dark ring has been seen inside Saturn’s bright ones, from Cambridge in America and from Kent. Looked an hour. W. thinks he sees it, faint as breath on a window. E. thinks W. would see a ring round the pump if the paper said so. Seeing only fair. E.
+
+  1851. Feb. 17. A frost so hard the eyepiece froze to E.’s eyelash, which she records for the benefit of W., who says it cannot happen. Looked at the Pleiades at the low power: E. counted ten, W. fourteen, and we put down twelve for peace. W. says the paper is wrong to call them seven. E.
+
+  ---
+
+  1851. May 26. W. gone to London on the railway, to see the Exhibition and the great telescopes in it. E. alone. Observed the double in the Swan, gold and blue, with the book on my knee and the pencil in my teeth. It is harder alone. There is nobody to ask whether they see it too. E.
+
+  June 7. W. home, with a catalogue and a cold. Says there was a glass in the Exhibition longer than the barn, and ours is better for being ours. Has drawn the eclipse from the paper: total over Norway and Sweden on the twenty-eighth of next month, and here a bite out of the sun to most of its width. E.
+
+  July 27. E. smoked six pieces of window-glass over a candle lit from the kitchen fire, and the kitchen smells of it. W. has fitted a dark glass to the finder. Mother says the hens will think it night and go to roost, and we are to watch and see if they do. W.
+
+  ---
+
+  July 28. Cloud all morning, and W. in despair at the window. At a little past two a hole in it the size of the long meadow, and through it the sun with a deep bite out of its western side, deeper than we had thought to see. The light gone yellow-grey over the dale, like the light before thunder, and cold.
+
+  Under the ash by the yard wall every gap between the leaves threw a small crescent on the flags, hundreds of them, all bitten the same way. E. ran for the book and W. would not let go of the glass, so this is written after, from both our memories, which do not entirely agree. W.
+
+  The hens did go to roost, three of them. The cockerel did not, and walked about the yard as if he alone had been told the truth of it. Cloud again before the end. Times not to be trusted: the kitchen clock, and both of us running. E.
+
+  1852. Sept. 11. W. has mended the dome shutter again, with rollers cut from the old hay-cart’s axle, and it now runs, with a noise like a wagon on a gravel road. The new curate came up to see the telescope and looked into the wrong end. He said it was very distant. E.
+
+  Dec. 5. Snow on the dome. W. swept it off with the yard broom from a ladder, and E. held the ladder and the lantern and her tongue. The great nebula in Orion afterwards, a fine green smoke in the frost. W. says it is the finest sight in the heavens, and E. says he has said so every winter, and has written it down.
+
+  ---
+
+  1853. Aug. 24. A comet in the west after dark, small, with a tail like a thumb smudged on a slate; found by W. on his way back across the yard from the privy, which he asks me not to write. Written. E.
+
+  Oct. 30. The eyepiece posted to York to be cleaned, in a stocking, in a hatbox. It came back with a bill of four shillings. W. says it is the dearest cleaning in Yorkshire, and E. that it is the first time the glass has been looked after by anyone but us. Paid. E.
+
+  1854. Mar. 30. Another comet, low in the west in the twilight, brighter, its tail standing up. W. says comets come to us now as the little planets come to London. E. says they come to everybody; it is only that we look. W. says that is what he meant. W.
+
+  Aug. 6. Haytime. No observing for a fortnight, the whole household in the fields until dark, W. with the scythe and E. with the rake, and the telescope under its sheet. Sat out on the barn step at ten, too tired to lift an eyelid, and watched the stars come out without any instrument at all. It is not nothing. E.
+
+  Dec. 31. Account of the year. Nights observed, seventy-four. Nights tried and clouded over, a hundred and nine. Nights W. fell asleep at the eyepiece, four. Nights E. fell asleep at the eyepiece, ~~two~~ none. W. has struck that through. It is still legible. E.

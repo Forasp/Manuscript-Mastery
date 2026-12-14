@@ -1,0 +1,75 @@
+schema: 2
+id: introduction-for-the-first-year-at-the-museion
+kind: book
+status: draft
+title: "An Introduction to Philosophy, for the First Year at the Museion"
+title_original: "Εἰσαγωγὴ εἰς φιλοσοφίαν τοῖς πρωτοπείροις τοῦ Μουσείου"
+spine: "ΕΙΣΑΓΩΓΗ · DRAKONTIDES"
+author: "Kallias Drakontides"
+date: { year: 1490, display: "Alexandria, 1490" }
+
+stratum: 2
+divergence: { year: -48, point: "The Great Library of Alexandria never burns." }
+class: 1
+division: 0
+mark: DRA
+form: ""
+
+language: greek
+physical:
+  dimensions_cm: [22, 14, 1.4]
+  mass_kg: 0.3
+  binding: "fifteen slim books in blue-dyed goatskin over thin boards, with a gilt colonnade of slender columns running along the foot of each front board; printed at the Library’s own press; the lecture number in arabic figures on a gilt plate at the head of the spine, the Greek letter-numeral beside it"
+  cover: "Smooth goatskin dyed a deep, even sea-blue, lightly scuffed. Along the foot of the front board runs a row of tiny gilt columns, a colonnade seen from across a courtyard, with a gilt line of steps beneath. Above, in small gilt Greek capitals, the title, and under it the Library’s press-mark, a little papyrus roll in a wreath. A gilt plate at the head of the spine with the lecture number."
+  condition: sound
+  colour: "sea blue"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: long-stair
+tells: [imprint-wrong]
+
+text: |
+  *Lecture 1, the first day of autumn term, in the 1821st year of the City.* You will be told that everything has been said. It has. It is all here, in the eleventh colonnade and the four after it, and its catalogue runs to nine hundred rolls. That is no reason to say nothing. It is a reason to look first. Most of what you think this year was thought better under the third Ptolemy.
+
+  What, then, is philosophy, if it has all been said? It is the habit of asking a question twice: once to get the answer, and once to see whether it was the right question. You are fed at the common table, as the Museion has fed its fellows since the first Ptolemy. The city will want something for its bread. Give it the second asking.
+
+  Do not try to read everything. A first-year who reads everything reads nothing, and is found in the spring asleep against a press. Choose one roll. Read it until you disagree with it. Then ask the under-librarian for the roll it disagrees with, which by the old rule is always shelved beside it.
+
+  ---
+
+  *Lecture 2: how the colonnades are kept.* The eleventh holds the schools: the Academy, the Lyceum, the Porch and the Garden, each in its own presses. The twelfth and thirteenth hold the commentators, whose rolls outnumber their masters’ by nine to one. The fourteenth holds the sceptics, who would rather you did not ask. The fifteenth holds the newer arrivals.
+
+  These come to us as they always have, by sea: the Arabic of Baghdad and Cordoba, and the Latin of the Paris masters, which the Venetian galleys bring in each spring with the pepper money. They are copied in the Hall of Rolls and shelved, with some reluctance on the part of the Board, at the far end of the fifteenth colonnade, where the light is worst.
+
+  When you want a roll, ask for it by its place: colonnade, press and number. Do not ask for “something on the soul”. The under-librarians have heard that every autumn for seventeen centuries, and hand those who ask it the catalogue, all nine hundred rolls. You may copy anything. You may take nothing out. No lamp goes into the colonnades after dark, since the fire at the harbour.
+
+  ---
+
+  *Lecture 3: where the arguments are kept.* An argument is kept where its answer is. The question whether the world had a beginning fills four presses on one side of the twelfth colonnade, and the answer that it had none fills four presses on the other. Readers are seen crossing the walk between them all day, and some never cross back.
+
+  When I was in my first year I sat in the eleventh colonnade for a whole winter with one roll, and disagreed with it. I went on disagreeing for thirty years. Last spring I unrolled it again, and found my objection already written in its margin by a reader of the fourth century, in a better hand.
+
+  I am told that there are libraries in the world which have lost things: whole schools gone, and their students made to find it all again, from fragments. Pity them. Then go and read, because you have no such excuse.
+
+  ---
+
+  *Lecture 4: the common table.* The fellows dine at noon in the long hall on the harbour side, as they have since the first Ptolemy, and you will join them from the second week. Your place is drawn by lot for the first month, so that no first-year may choose his neighbour, and by the second month you will be sorry. The bread is Egyptian, the wine is from the islands, and the oil is as thin as a commentator’s patience. Do not complain of it to the cooks, who are the one body in the Museion that has never been wrong.
+
+  Conversation at the table is the second school of the Museion, and fewer fail it than fail the first. One rule governs it. No roll is brought into the hall, because a roll beside a plate is a roll with a stain. A fellow who quarrels may rise and walk in the portico, but he may not bring the quarrel back to the table in the form of a syllogism. I have seen a visitor from Salerno put out for one, and he was prouder of it than of his chair.
+
+  ---
+
+  *Lecture 5: copying, and what the Hall of Rolls will not do.* The Hall of Rolls will copy for the Museion. It will not copy for you. If you want a roll for your own, you may sit in the hall and copy it yourself, on your own sheets, in your own hand, and it will teach you more than the roll does. A copyist who cannot read what he copies makes honest errors; one who can read it makes clever ones, and the clever ones are worse.
+
+  Every fair copy leaves the hall with a note in its last column giving the copyist’s name, the day, and the roll it was taken from. The Board holds that a copy without such a note is a rumour. In the spring you will be set to copy for a month. Copy exactly, errors included, and mark them in the margin as errors: it is the one lesson of the Museion that took the better part of a thousand years to learn.
+
+  ---
+
+  *Lecture 6: the commentators, and when to read them.* Read the commentator last. He is a good man, he has read everything, and he will tell you what the roll means before you have found out that you disagree with it. Take the roll first and alone. Then read him against it, since the places where you differ from him are the only places where you will have learned anything.
+
+  There is an old rule, of which the under-librarians are proud, that a commentary may not be shelved in the same press as its roll. It stands in the next colonnade along, so that you must rise and cross the walk to go from one to the other. The Board has twice considered setting them side by side, and twice voted for the exercise. I have never known a first-year who thanked them, and never known a fellow who did not.
+
+  ---
+
+  *Lecture 7: the end of term.* At the close of the term the Board sits in the eleventh colonnade, by daylight, and asks each first-year what he disagrees with. Answer with the title of the roll and the number of its press, never with the name of a school, which is a crowd, but with a place, which is one fact. Those who answer well are given a second roll for the winter. Those who answer badly are given the same roll again, and a good many of them thank the Board in the spring.

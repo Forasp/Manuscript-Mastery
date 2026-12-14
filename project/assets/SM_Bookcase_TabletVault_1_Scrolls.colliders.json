@@ -1,0 +1,974 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_Bookcase_TabletVault_1_Scrolls_Back",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.51039,
+        0.9975,
+        0.016
+      ],
+      "pos": [
+        0.003544,
+        1.282866,
+        -0.016
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_TabletVault_1_Scrolls_Cubby0_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.006,
+        0.0425,
+        0.477338
+      ],
+      "pos": [
+        0.343804,
+        0.352866,
+        -0.497338
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_TabletVault_1_Scrolls_Cubby0_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.006,
+        0.0425,
+        0.477338
+      ],
+      "pos": [
+        0.173674,
+        0.352866,
+        -0.497338
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_TabletVault_1_Scrolls_Cubby0_3",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.006,
+        0.0425,
+        0.477338
+      ],
+      "pos": [
+        0.003544,
+        0.352866,
+        -0.497338
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_TabletVault_1_Scrolls_Cubby0_4",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.006,
+        0.0425,
+        0.477338
+      ],
+      "pos": [
+        -0.166586,
+        0.352866,
+        -0.497338
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_TabletVault_1_Scrolls_Cubby0_5",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.006,
+        0.0425,
+        0.477338
+      ],
+      "pos": [
+        -0.336715,
+        0.352866,
+        -0.497338
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_TabletVault_1_Scrolls_Cubby1_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.006,
+        0.0425,
+        0.477338
+      ],
+      "pos": [
+        0.343804,
+        0.462866,
+        -0.497338
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_TabletVault_1_Scrolls_Cubby1_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.006,
+        0.0425,
+        0.477338
+      ],
+      "pos": [
+        0.173674,
+        0.462866,
+        -0.497338
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_TabletVault_1_Scrolls_Cubby1_3",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.006,
+        0.0425,
+        0.477338
+      ],
+      "pos": [
+        0.003544,
+        0.462866,
+        -0.497338
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_TabletVault_1_Scrolls_Cubby1_4",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.006,
+        0.0425,
+        0.477338
+      ],
+      "pos": [
+        -0.166586,
+        0.462866,
+        -0.497338
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_TabletVault_1_Scrolls_Cubby1_5",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.006,
+        0.0425,
+        0.477338
+      ],
+      "pos": [
+        -0.336715,
+        0.462866,
+        -0.497338
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_TabletVault_1_Scrolls_Cubby2_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.006,
+        0.0425,
+        0.477338
+      ],
+      "pos": [
+        0.343804,
+        0.572866,
+        -0.497338
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_TabletVault_1_Scrolls_Cubby2_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.006,
+        0.0425,
+        0.477338
+      ],
+      "pos": [
+        0.173674,
+        0.572866,
+        -0.497338
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_TabletVault_1_Scrolls_Cubby2_3",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.006,
+        0.0425,
+        0.477338
+      ],
+      "pos": [
+        0.003544,
+        0.572866,
+        -0.497338
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_TabletVault_1_Scrolls_Cubby2_4",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.006,
+        0.0425,
+        0.477338
+      ],
+      "pos": [
+        -0.166586,
+        0.572866,
+        -0.497338
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_TabletVault_1_Scrolls_Cubby2_5",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.006,
+        0.0425,
+        0.477338
+      ],
+      "pos": [
+        -0.336715,
+        0.572866,
+        -0.497338
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_TabletVault_1_Scrolls_Cubby3_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.006,
+        0.0425,
+        0.477338
+      ],
+      "pos": [
+        0.343804,
+        0.682866,
+        -0.497338
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_TabletVault_1_Scrolls_Cubby3_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.006,
+        0.0425,
+        0.477338
+      ],
+      "pos": [
+        0.173674,
+        0.682866,
+        -0.497338
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_TabletVault_1_Scrolls_Cubby3_3",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.006,
+        0.0425,
+        0.477338
+      ],
+      "pos": [
+        0.003544,
+        0.682866,
+        -0.497338
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_TabletVault_1_Scrolls_Cubby3_4",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.006,
+        0.0425,
+        0.477338
+      ],
+      "pos": [
+        -0.166586,
+        0.682866,
+        -0.497338
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_TabletVault_1_Scrolls_Cubby3_5",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.006,
+        0.0425,
+        0.477338
+      ],
+      "pos": [
+        -0.336715,
+        0.682866,
+        -0.497338
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_TabletVault_1_Scrolls_Cubby4_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.006,
+        0.0425,
+        0.477338
+      ],
+      "pos": [
+        0.343804,
+        0.792866,
+        -0.497338
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_TabletVault_1_Scrolls_Cubby4_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.006,
+        0.0425,
+        0.477338
+      ],
+      "pos": [
+        0.173674,
+        0.792866,
+        -0.497338
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_TabletVault_1_Scrolls_Cubby4_3",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.006,
+        0.0425,
+        0.477338
+      ],
+      "pos": [
+        0.003544,
+        0.792866,
+        -0.497338
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_TabletVault_1_Scrolls_Cubby4_4",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.006,
+        0.0425,
+        0.477338
+      ],
+      "pos": [
+        -0.166586,
+        0.792866,
+        -0.497338
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_TabletVault_1_Scrolls_Cubby4_5",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.006,
+        0.0425,
+        0.477338
+      ],
+      "pos": [
+        -0.336715,
+        0.792866,
+        -0.497338
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_TabletVault_1_Scrolls_Cubby5_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.006,
+        0.0425,
+        0.477338
+      ],
+      "pos": [
+        0.343804,
+        0.902866,
+        -0.497338
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_TabletVault_1_Scrolls_Cubby5_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.006,
+        0.0425,
+        0.477338
+      ],
+      "pos": [
+        0.173674,
+        0.902866,
+        -0.497338
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_TabletVault_1_Scrolls_Cubby5_3",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.006,
+        0.0425,
+        0.477338
+      ],
+      "pos": [
+        0.003544,
+        0.902866,
+        -0.497338
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_TabletVault_1_Scrolls_Cubby5_4",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.006,
+        0.0425,
+        0.477338
+      ],
+      "pos": [
+        -0.166586,
+        0.902866,
+        -0.497338
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_TabletVault_1_Scrolls_Cubby5_5",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.006,
+        0.0425,
+        0.477338
+      ],
+      "pos": [
+        -0.336715,
+        0.902866,
+        -0.497338
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_TabletVault_1_Scrolls_Plinth",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.51039,
+        0.1425,
+        0.555029
+      ],
+      "pos": [
+        0.003544,
+        0.142866,
+        -0.555029
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_TabletVault_1_Scrolls_Shelf0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.51039,
+        0.0125,
+        0.477338
+      ],
+      "pos": [
+        0.003544,
+        0.297866,
+        -0.497338
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_TabletVault_1_Scrolls_Shelf1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.51039,
+        0.0125,
+        0.477338
+      ],
+      "pos": [
+        0.003544,
+        0.407866,
+        -0.497338
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_TabletVault_1_Scrolls_Shelf2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.51039,
+        0.0125,
+        0.477338
+      ],
+      "pos": [
+        0.003544,
+        0.517866,
+        -0.497338
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_TabletVault_1_Scrolls_Shelf3",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.51039,
+        0.0125,
+        0.477338
+      ],
+      "pos": [
+        0.003544,
+        0.627866,
+        -0.497338
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_TabletVault_1_Scrolls_Shelf4",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.51039,
+        0.0125,
+        0.477338
+      ],
+      "pos": [
+        0.003544,
+        0.737866,
+        -0.497338
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_TabletVault_1_Scrolls_Shelf5",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.51039,
+        0.0125,
+        0.477338
+      ],
+      "pos": [
+        0.003544,
+        0.847866,
+        -0.497338
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_TabletVault_1_Scrolls_Shelf6",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.51039,
+        0.0125,
+        0.477338
+      ],
+      "pos": [
+        0.003544,
+        0.957866,
+        -0.497338
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_TabletVault_1_Scrolls_Shelf7",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.51039,
+        0.0125,
+        0.477338
+      ],
+      "pos": [
+        0.003544,
+        1.224866,
+        -0.497338
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_TabletVault_1_Scrolls_Shelf8",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.51039,
+        0.0125,
+        0.477338
+      ],
+      "pos": [
+        0.003544,
+        1.491866,
+        -0.497338
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_TabletVault_1_Scrolls_Shelf9",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.51039,
+        0.0125,
+        0.477338
+      ],
+      "pos": [
+        0.003544,
+        1.758866,
+        -0.497338
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_TabletVault_1_Scrolls_Shelf10",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.51039,
+        0.0125,
+        0.477338
+      ],
+      "pos": [
+        0.003544,
+        2.025866,
+        -0.497338
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_TabletVault_1_Scrolls_SideL",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.09747,
+        1.199817,
+        0.555029
+      ],
+      "pos": [
+        0.611404,
+        1.200183,
+        -0.555029
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_TabletVault_1_Scrolls_SideR",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.101015,
+        1.199817,
+        0.553821
+      ],
+      "pos": [
+        -0.60786,
+        1.200183,
+        -0.553821
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_TabletVault_1_Scrolls_Top",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.51039,
+        0.059817,
+        0.555029
+      ],
+      "pos": [
+        0.003544,
+        2.340183,
+        -0.555029
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+schema: 2
+id: the-open-north
+kind: book
+status: draft
+title: "The Open North: an Atlas of the Warm Passage"
+spine: "THE OPEN NORTH · HALE"
+author: "Margery Hale"
+date: { year: 1702, display: "Bristol, 1702" }
+
+stratum: 2
+divergence: { year: 1611, point: "Henry Hudson’s crew do not mutiny in the bay; the Discovery sails on north and finds the Arctic open." }
+class: 9
+division: 60
+mark: HAL
+form: f
+
+language: english
+physical:
+  dimensions_cm: [54, 36, 6]
+  mass_kg: 4.8
+  binding: "contemporary mottled brown calf over pasteboard, panelled in blind with a gilt roll border, six raised bands; eleven double-page plates on thick laid paper, hand-coloured, guarded on stubs so that each opens flat"
+  cover: "Mottled brown calf, rubbed through to the board at the corners, framed by a gilt roll of tiny ships and stars. In the centre of the front board, a gilt stamp of the globe seen from directly above the North Pole: the pole is drawn as open sea with one small ship crossing it, ringed by the coasts of three continents. A red morocco label on the spine reads THE OPEN NORTH in gilt capitals. Two brass catches on the fore-edge, one of them missing, leaving two small screw-holes."
+  condition: worn
+  colour: "brown"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+teaches: [map-gallery:globe-year]
+puzzles: [map-gallery.globe-date]
+room: map-gallery
+tells: [imprint-wrong]
+
+text: |
+  # The Open North
+
+  ## To the Reader
+
+  It is now ninety years and more since the year 1611, when the passage was found open, and there is not a child on the Key at Bristol who cannot tell you how it was done. How Master Hudson’s men, having wintered cold and hungry in the great bay, and having every reason in the spring to set their master adrift in the shallop and go home, did not. How they mended, and that summer followed the warm water north and west, through a sea that every learned man in London had sworn was ice to the bottom. And how they came down the far side of the world into the Sea of Cathay with their sails white with salt and their cook still grumbling, which is how the pilots tell it, and how I believe it.
+
+  Since then the Passage has been sailed every summer, and Bristol, which was a middling port, has become what you see. The Cathay ships lie three deep along the Back. Tea is sold in Wine Street at sixpence the pound, and the Merchant Venturers keep a house at Canton with a garden in the English manner, which I am told the Chinese think very strange.
+
+  ---
+
+  I have set down the Passage here as our pilots sail it now: from the Severn to the Gate of the North, from the Gate across the Pole, and down to the Cathay coast. Eleven plates, each laid out whole on a double sheet, for a chart that is folded is a chart that lies at the fold. My late husband engraved the first four. The rest are mine, and so are their faults, and I will thank any master who finds one to send me word at the sign of the Globe and Compass on the Key.
+
+  The ice they talk of in the coffee-houses is real, but it lies to the north of the lane like a dog beside a road. It growls all summer and bites only in March. The pilots will tell you the rest, and the plates will show it, with the warm water coloured in rose.
+
+  ---
+
+  A word on globes, since my readers ask it. Our globe-makers in Corn Street, of whom Mr Josias Pyke is the first, now draw the Pole as what it is, open sea, blue as a Delft plate, with the Passage traced across it in red. A London globe still shows the top of the world as a white cap, out of habit, as the old maps showed monsters. A Bristol globe shows the truth.
+
+  They have a custom, too, which strangers find quaint. Upon the stand of every great globe they set three brass wheels, which are turned to the year of the Opening and left so. A London globe will tell you the hour. A Bristol globe tells you the year the world turned, as the people here say: the year it was first sailed over the top, and found to be round all the way.
+
+  ---
+
+  ## Plate the First: the Severn to the Gate of the North
+
+  Shown here: the Bristol Channel, with Lundy and the Welsh shore; the westering course past Cape Clear; the long Atlantic reach to Cape Farewell; and the Gate, which is the old Hudson’s Strait, coloured in rose where the warm water runs. Soundings in fathoms. The courses are laid as the *Discovery* laid them, and as the Passage fleet sails them still, in convoy, leaving the Key on the first spring tide after Lady Day.
+marginalia:
+  - hand: green
+    after_paragraph: 5
+    text: "Flat on the big shelves. A folio stood on end slumps, and one shut in a drawer is worse. This one sulks for a week."
+  - hand: flett
+    after_paragraph: 5
+    text: "A week exactly. I timed it."
+  - hand: green
+    after_paragraph: 8
+    appears_when: "flag:globe-set & room_restored:vestibule:100"
+    clues: [C-04]
+    text: "The spyglass in the stand is for later. Put it somewhere it can’t roll."
+  - hand: flett
+    after_paragraph: 8
+    text: "It rolled. Under the plan chest. A fortnight before I found it."

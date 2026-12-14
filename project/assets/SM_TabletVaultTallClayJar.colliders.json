@@ -1,0 +1,71 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_TabletVaultTallClayJar_0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.336399,
+        0.18332,
+        0.343374
+      ],
+      "pos": [
+        -0.000287,
+        0.1834,
+        0.002605
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_TabletVaultTallClayJar_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.383011,
+        0.176758,
+        0.38459
+      ],
+      "pos": [
+        -0.000473,
+        0.556602,
+        0.000745
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_TabletVaultTallClayJar_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.319401,
+        0.183136,
+        0.318875
+      ],
+      "pos": [
+        0.009892,
+        0.916866,
+        -0.009886
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

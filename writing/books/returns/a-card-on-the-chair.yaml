@@ -1,0 +1,46 @@
+schema: 2
+id: a-card-on-the-chair
+kind: document
+status: draft
+review: [orcadian-reader]
+title: "A Card on the Chair"
+spine: ""
+author: "Morgan Flett, the Eleventh Keeper"
+date: { year: null, display: "the Margin, house-year 58 of the Eleventh Keeping" }
+home_slot: returns.chair
+carryable_in_pocket: true
+
+language: english
+physical:
+  dimensions_cm: [12.5, 7.5, 0.03]
+  mass_kg: 0.003
+  binding: "none: a blank catalogue card from the Catalogue Hall’s stock, written on both sides in soft pencil in a small upright hand"
+  cover: "A plain white catalogue card lying face-up on the boards beside an overturned wooden chair, grey with the room’s undisturbed dust. Both sides are covered in short pencil lines, each beginning flush at the left as in a log. The card has been carried in a pocket: one corner is bent and smoothed flat again."
+  condition: sound
+  colour: "white"
+
+length: fragment
+drop_cap: false
+yield: { read: 2, shelve: 0 }
+clues: [C-29]
+teaches: [returns:hold-the-rite]
+teaches_at: { "returns:hold-the-rite": 4 }
+puzzles: [returns.hold-the-wheel]
+room: returns
+
+text: |
+  House-year 58. The thirteenth hour, by every clock. Wind none.
+
+  Sat an hour here, the one quiet room: nothing in it to be one short of.
+
+  The slot would take the jotter home to the attic in Stromness, and the house would be finished all the same, one book fewer. No use.
+
+  The Geneva rite, from the hopper in 52: a moment held once, for one moment, if whoever holds it lets it go. Once each: Geneva had theirs. A house one short is as near its last stroke as it comes. I think it would hold here, at the slot’s lip, finger and thumb on the page, the rite its own almanac.
+
+  One moment’s no use to me. I’m holding the long way.
+
+  ---
+
+  Two cups on the tray, as at the light when the relief was due, whether or not the boat could land.
+
+  M.F.

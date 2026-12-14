@@ -1,0 +1,71 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_ReadingRoomWingArmchair_0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.381478,
+        0.2002,
+        0.410292
+      ],
+      "pos": [
+        0.000503,
+        0.200149,
+        -0.121582
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_ReadingRoomWingArmchair_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.47778,
+        0.20014,
+        0.46151
+      ],
+      "pos": [
+        0.000548,
+        0.600611,
+        -0.068773
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_ReadingRoomWingArmchair_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.427012,
+        0.19901,
+        0.249328
+      ],
+      "pos": [
+        -8e-06,
+        1.002142,
+        0.284898
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

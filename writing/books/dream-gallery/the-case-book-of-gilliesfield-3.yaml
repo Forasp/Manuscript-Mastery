@@ -1,0 +1,77 @@
+schema: 2
+id: the-case-book-of-gilliesfield-3
+kind: book
+status: draft
+title: "The Case-Book of the House at Gilliesfield, for Persons of Disordered or Melancholy Mind, Part III"
+spine: "GILLIESFIELD"
+author: "Dr Alexander Pirie, physician and superintendent"
+date: { year: 1838, display: "Gilliesfield, near Crieff, Perthshire, 1831–1838" }
+
+stratum: 0
+class: 1
+division: 80
+mark: PIR
+form: q
+
+language: english
+physical:
+  dimensions_cm: [30, 23, 3.5]
+  mass_kg: 1.3
+  binding: "a tall quarto in dark plum half-calf over pebbled plum cloth, the corners worn through to the board, a brass clasp; a hen’s feather pressed in at the gathering where Mr R. is entered; GILLIESFIELD in gilt on a red label on the spine, and the volume numeral (III.1 to III.20) in roman on a small plate at the head of the spine"
+  cover: "A tall, heavy quarto in dark plum like its fellows, the most handled of them: the cloth of the boards is rubbed smooth and pale along the fore-edge where it has been carried under an arm, and the clasp has been mended with a twist of brass wire. A small oval of paper near the top reads ‘1831’ in brown ink. On the spine, a red label with GILLIESFIELD in worn gilt, and a small plate at its head for the numeral."
+  condition: worn
+  colour: "dark plum"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-case-book-of-gilliesfield, index: 3, of: 4 }
+room: dream-gallery
+tells: [imprint-checks]
+
+text: |
+  *Part the third: the long residents.* The books on our art are written for those who mend. Nobody writes for those who stay. We have five now who have lived here above ten years, and they are not the failures of this house. They are most of what it is: they know where the hens lay away, and which of the new boarders will need a word at supper.
+
+  *Miss H.*, in her eighteenth year with us. She plays for the Sabbath evenings and for the kirn, and three children of the parish walk over on a Saturday to learn from her. Her voices are still with her, and still kind. She asked me once whether I heard them too. I said no. She said it was a pity, and that I should have liked them.
+
+  *Mr R.*, a cattle-dealer of Muthill, admitted 1823, believes that men from the Falkirk Tryst are following him, to take back cattle he bought fairly. He keeps the hens, and counts them in at dusk, and they are always all there. It comforts him for a night. I have stopped thinking of it as a symptom, and begun thinking of it as good husbandry.
+
+  *Mrs L.*, a minister’s widow, admitted in 1828 at sixty-eight, and now nearly eighty. She sits at the window of the garden room with her knitting and a Bible she does not open, and takes her tea at four precisely, and nobody is permitted to be late for it. She says she came here to be quiet, and has found the quietest house in Strathearn very noisy. She would not go home for any money.
+
+  *Mr T.*, once a precentor in a Strathmore parish, who lost his voice, and with it, he says, his reason for being in the world. He has been here eleven years. He sings now only in the byre, to the cows, which are the one congregation that has never asked him to stop, and the milk is a little better for it. I record that. Janet will not.
+
+  *Mrs V.*, a farmer’s sister from Auchterarder, who is afraid of the dark and has been here twelve years. We have never made her go in the dark. She goes up to bed with a candle at six in winter, and Rab leaves a lantern on the stair, and in twelve years nobody has found it necessary to say anything. She is the best-tempered woman in the house between breakfast and dusk.
+
+  ---
+
+  *1832.* The cholera at Perth and in Crieff. We shut the gate to visitors from June until the frost, and the boarders’ friends wrote instead, and nobody in the house took it. Mr R. stood at the gate every evening, looking down the road. I asked him whether he was watching for the men who follow him. He said no: for the post.
+
+  *1833.* A hard winter, the Earn frozen at the ford and the haugh under snow to the dyke-tops from January to March. We kept the cows in the byre with the boarders’ help, and the boarders, who know what it is to have a great weight come down on a house, were the steadiest of us. Mrs V.’s lantern was not once put out. Mr T. sang to the cows in the dark, and nobody at table said a word, and the milk held up.
+
+  *Of the word.* Visitors ask me whether the boarders are mad. The law calls them lunatics, the parish calls them paupers, and the minister calls them the afflicted. Janet calls them by their names, and so does Rab. At this table I use Janet’s word, which is the only one that has ever made any of them look up.
+
+  *Of the Sabbath.* The household walks to the kirk at Crieff on the first Sabbath of the month, boarders and all, in two carts and on foot, and sits in a body in the gallery. The minister preaches, as ministers do, upon the afflictions of the world, and a number of my family are the better listeners for having had some. Miss H. hums the psalm tunes through the sermon, under her breath, and the precentor has been heard to say it keeps him in tune.
+
+  *Of Isobel.* My wife keeps the house and the money. She has never called a boarder anything but his name, and never been called anything by one but hers, which I think a rarer thing than a cure. The boarders take their places at her table by an order she has never stated and nobody has ever broken. I take mine last.
+
+  *Mrs F.*, a farmer’s wife from Glenalmond, admitted 1834 with a low melancholy after her confinement. Her husband brought the baby in a creel, not knowing what else to do. We took the baby too, and Janet’s girl minded it in the dairy. Mrs F. mended by the hairst and went home with both. I had no rule for admitting an infant. I have one now.
+
+  ---
+
+  *Of my errors.* I kept Mr K. a year too long, because he was a good companion at the draughts-board in the evenings and I told myself he was not ready. He was ready. Isobel told me so, and I did not hear her. He went home at Lammas 1835, and has written twice since, kindly, and said nothing of it, which is worse.
+
+  *Of wages.* The long residents work the place, and each is paid a little at the term, entered in a pass-book of their own. Mr R. bought a heifer at Crieff with his, and will sell her to nobody. She stands in the byre with the house’s cows and gives the best milk of any of them, which Janet will not admit in his hearing.
+
+  *1836.* A gentleman from London, writing a book on the madhouses of Scotland, came expecting one and found a farm. He asked to see the patients’ quarters and was shown the rooms over the dairy, which smell of the dairy. He stayed three days, helped with the hay, and wrote of us kindly afterwards, and put us in the wrong parish.
+
+  *1837.* The first year the boarders brought in the whole barley themselves, from the low haugh to the stackyard, with Rab walking before and Lachlan behind and nothing between but the weather. It came in the day before the rain, and was the best sample in the parish at Crieff market. Mr R. counted the stooks aloud, as he counts the hens, and was right to a sheaf.
+
+  *The Sheriff’s visitors* came in October, a justice and a physician from Perth, with their book. They went through the rooms and the dairy and the strong-room, which is the dairy, and put the usual questions to the boarders, who answered with great decorum, Mr R. at length. They wrote Satisfied in the book and stayed to dinner, and one asked whether the mutton was the house’s own. It was. He asked the name of the butcher, which was Rab.
+
+  ---
+
+  *Of my own melancholy.* I set it down, since I set down everything. In the winter of 1837 I was low myself, and woke at four, and lay with my worst thoughts like any boarder in the house. Isobel put me to the milking. I entered no case for it at the time. This is the entry.
+
+  *Whitsunday 1838.* Since 1830: admitted, thirty-three; recovered, nineteen; relieved, nine; removed by their friends, two. We are thirteen at the long table. Not one of the household or the boarders has died in this house in four-and-twenty years, which I do not take to my own credit. Most of it belongs to the cows.
+
+  Of the five who have been here longest, I have stopped expecting them to mend, and begun expecting them at breakfast. It is a better expectation. It has never yet been disappointed, and it has made the breakfasts a great deal pleasanter for all of us, myself not least.

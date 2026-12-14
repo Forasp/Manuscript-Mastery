@@ -1,0 +1,70 @@
+schema: 2
+id: the-tally-of-surrendered-writing
+kind: book
+status: draft
+title: "The Tally of Writing Surrendered in the River Provinces"
+spine: "TALLY"
+author: "The clerk of the provincial office"
+date: { year: 1136, display: "the provincial office, the 1,160th to the 1,184th years of the Fire" }
+
+stratum: 4
+class: 3
+division: 35
+mark: TAL
+form: ""
+
+language: pyre-script
+physical:
+  dimensions_cm: [34, 22, 1.5]
+  mass_kg: 0.6
+  binding: "a tally-book of grey paper sewn into thin boards covered in grey linen, ruled in columns for district, rolls, codices, letters and other, TALLY inked on a paper label on the front; the early leaves crowded with figures, the later ones with remarks; the linen browned and blistered, the boards charred through at the corners and glowing, a thread of smoke when it is moved, and harming nothing it lies on"
+  cover: "A tall, thin tally-book in boards covered with grey linen, browned and blistered as if held close to a stove. A paper label on the front reads TALLY in a plain clerk’s hand, the letters wavering off it like heat. The boards are charred right through at all four corners, and the char glows dull red at the breaks. Opened, the grey leaves are ruled in faded columns, and toward the back the columns stand nearly empty while the writing runs on across them."
+  condition: worn
+  colour: "grey"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: hot
+    trigger: carry
+    ends: counter:douse
+    note: "Too hot to hold: the hand lets go at once, and it lies where it falls. Douse it, and it can be carried."
+yield: { read: 3, shelve: 1 }
+room: ash-stack
+found_in: counting-house
+tells: [hot]
+
+text: |
+  The one thousand one hundred and sixtieth year. Upper Reed district: rolls, two; codices, none; letters, fourteen; a schoolbook. Fig Landing: letters, six. Two Canals: the brazier-house shut for the flood; to be counted with next year’s. Reed Ferry: a roll of boundaries, a recipe. The Hill Road: letters, two. The Marsh Gate: a codex; letters, four. Summed: rolls, three; codices, one; letters, twenty-six; other, two. The clerk notes that the letters are mostly short.
+
+  Two Canals, remarks. The brazier-house was shut for the flood, and the clerk walked down to see the door for himself: the water had been to the second step and gone, leaving a line of mud and a drowned beetle. The tender had written a notice and nailed it to the door, which said only that the house was shut, and why. The clerk has copied the notice into this book, since it is the only writing the flood produced. He notes that it was spelled correctly.
+
+  The one thousand one hundred and sixty-first year. Upper Reed: a roll; letters, nine. Fig Landing: letters, five. Two Canals, with last year’s: codices, two; letters, six. Reed Ferry: letters, two. The Hill Road and the Marsh Gate: letters, three each. Summed: rolls, one; codices, two; letters, twenty-eight. The sixty-second year. Summed: a codex; letters, nineteen. Other: a door-lintel from the Hill Road with a name cut in it, refused, for it is a door.
+
+  Other, with the sixty-second year: the lintel from the Hill Road. The man who brought it had pushed it two days on a handcart, and asked whether the door might not be read instead, since a door says its owner’s name every day. The clerk said that a door is not written but named, and that the Throne does not take what is only named. The man thanked him and took it home, and the clerk is told that it was put back that same evening, a little crooked.
+
+  The sixty-third year. Upper Reed: letters, eight. Fig Landing: a codex; letters, four. Two Canals: letters, four. Reed Ferry: a roll of tolls. The Hill Road and the Marsh Gate: none. Summed: rolls, one; codices, one; letters, sixteen. The sixty-fourth year. Summed: codices, two; letters, fourteen; the first year with no roll. The sixty-fifth year. Summed: a codex; letters, twelve; other, a schoolbook from Two Canals, the last its school had.
+
+  The columns for rolls and codices are ruled across the whole of every page, as the book was ruled at the start, and the clerk has not left them off. In the year with no roll the rolls column holds only its ruled line. He has put a small dot in it, so that nobody should think he forgot. The dot is the clerk’s, and is not to be summed.
+
+  The sixty-sixth year. Summed: a codex; letters, ten. Other: a cart of school slates from the Marsh Gate, returned, since slate does not burn. The year following. Summed: a roll of a boatman’s accounts, very old; letters, nine. The sixty-eighth year. Summed: a codex; letters, eight. The clerk notes that the Hill Road sent its letters in one basket, one family’s, parents and children writing back and forth, and that they ran back a hundred years.
+
+  The slates from the Marsh Gate went back along the same road they came by, in the same cart, with the same carter, who asked whether he might be paid for the return as well, since slate is heavy. The clerk entered the cartage under remarks, and under no column, as it is neither written nor surrendered. The children of the Marsh Gate school, the carter says, came out to see the cart arrive, and some of them cheered. The clerk has not entered the cheering, but he was glad to be told of it.
+
+  The sixty-ninth year. Summed: a codex; letters, six. Fig Landing sent nothing, for the first time in this book. The year following. Summed: letters, six; other, a recipe written on the handle of a ladle, accepted, for the ladle will burn. The year following. Summed: a roll; letters, five. The clerk notes that the five letters came in one basket from four districts, the carter having gone round them all to spare the mule.
+
+  The carter who went round the districts with the one basket is spoken of in this book as a man of sense. The mule is also noted, as being in good health and having had a quiet year. The basket was left, empty, with the last district visited, and Upper Reed has hung it on a nail by the door. The clerk has not asked for it back.
+
+  The year following. Letters, four. The year following. Letters, five, from Two Canals and Upper Reed; the rest sent word that they had nothing, and the clerk has entered the word. The year following. Letters, three. Where a year has one column only, the sum is that column, and the clerk closes it so. He notes that the columns for rolls and codices have stood empty three years, and that he rules them anyway, because the book is ruled.
+
+  The names of the districts are still ruled in down the left of every page, six of them, from Upper Reed to the Marsh Gate, and the clerk writes them in each year though there is nothing to set against them. He tells himself that it would be unkind to leave a district out of its own book. When the six names are written he looks at them for a while, and then he goes on to the next page.
+
+  The year following. Letters, two. The year following. Letters, three. Other: a shop-sign from Fig Landing, refused, for the shop is open. The year following. A letter, from Reed Ferry. The year following. Letters, two. The year following. Nothing in any column. Other: a boundary-stone with a word cut in it, refused, it being a stone and in its place. The clerk notes that his remarks are now longer than his tally, and that nobody has told him not to make them.
+
+  Other, entered late: a weather-vane from Upper Reed, with a word cut in its tail, refused, for it is still turning and the farm below it still wants to know the wind. The clerk notes that the farmer was relieved, and that the word was not read, since it was not offered. He notes also that people have begun to bring him what they have, which is a kindness he does not know how to enter.
+
+  The one thousand one hundred and eightieth year. Letters, two, from Upper Reed. The eighty-first year. A letter, and with it a searcher’s note: the house it came from asked for a receipt and was given one, and the receipt is now the only writing in that house. The eighty-second year. Nothing. The eighty-third year. A letter from Two Canals, short; the brazier-house reports that it was given the day it came.
+
+  The clerk walked out to the Hill Road in the autumn, which he has not done in many years, and found the Hill Road family’s own basket, not the carter’s, still hanging by the door of the old brazier-house, with nothing in it. He did not take it down. He stood a while by the board nailed up beside it, with the district’s name painted on it, weathered nearly clean, and found that he could still read all of it. The visit is entered under remarks and nowhere else.
+
+  The one thousand one hundred and eighty-fourth year. Nothing from any district. The clerk has gone through this book from its first leaf, adding, and finds that it is now the longest piece of writing in the office, everything else having gone up. He notes it, since noting is his work. He has summed the year: nothing. He has closed it.

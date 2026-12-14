@@ -1,0 +1,81 @@
+schema: 2
+id: a-survey-of-the-sounds-at-the-high-cross
+kind: book
+status: draft
+title: "A Survey of the Sounds at the High Cross, Bristol, at Noon"
+title_original: "Descriptio sonorum ad altam crucem Bristollie"
+spine: "SONI"
+author: "The Exchequer of the Unending Survey"
+date: { year: 1380, display: "Bristol, in the Survey’s 295th year" }
+
+stratum: 4
+class: 3
+division: 40
+mark: SON
+form: ""
+
+language: latin
+physical:
+  dimensions_cm: [33, 23, 6]
+  mass_kg: 6.5
+  binding: "the first of four lead-cased ledgers, oak boards sheathed in sheet lead hammered over the edges; the leaves inside ruled in many narrow columns, one for each sound at once, written so close that the pages look like weaving; the four alike but for their thickness, the last the thickest; stamped SONI in small square capitals, with the volume numeral (1 to 17) punched small beneath"
+  cover: "A grey lead-cased ledger lying flat, plain and dented, with the dust level on it. Where the case has sprung a little at the fore-edge the leaves show between the boards, and every leaf is ruled in dozens of fine upright lines crowded with tiny writing, like the warp of a cloth. Stamped on the front in square capitals: SONI, and below it, punched small, the numeral 1."
+  condition: sound
+  colour: "lead grey"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: immovable
+    trigger: carry
+    ends: counter:levitate
+    note: "Every sound of one noon in one street, all at once. The street was loud; this is louder, and it does not move."
+yield: { read: 3, shelve: 1 }
+room: lead-stack
+found_in: music-room
+tells: [immovable]
+
+text: |
+  **A SURVEY OF THE SOUNDS AT THE HIGH CROSS.** Bristol, where the four streets meet, in the Survey’s two hundred and ninety-fifth year. Entered at noon, by the sun on the Cross’s step, by a ring of clerks standing back to back with a ledger each, every sound at once.
+
+  At noon, by the sun on the Cross’s step: of carts, four, on the cobbles of Broad Street, each with its own noise; of the conduit, the water, running; of Matilda the fishwife, a cry of herring, its breath entered, its words entered, its meaning, which was herring, entered.
+
+  Of Matilda again, a second cry, of eels, which she cried at the same breath and in the same voice as the herring, so that the clerk could enter it only by its meaning, which was eels. The clerk of the sounds asked her civilly to cry it once more, and she cried it, louder, being a woman who is asked twice. Both cries are entered, and the second is entered as the better.
+
+  Of the carts, further. The first rattled, having a loose pin. The second carried barrels, which boomed when it jolted. The third carried sacks of wool, which made no noise at all, and the silence of the sacks is entered under the cart. The fourth was empty, and was the loudest.
+
+  Of a horse, bay, led down Broad Street by a boy: four hooves, which are four sounds, and the same four at every step. The clerk of the hooves entered the first step in full and the rest as the same, and was told by the clerk of the sounds that no step is the same as the one before it, nor were the cobbles. He went back to the first step, and the horse had reached the quay.
+
+  Of a dog, brown, at the corner of Wine Street: it barked at the cart with the barrels. Each bark is entered, with its breath. Its meaning is entered as uncertain, the Barons not having ruled on dogs; the clerk who entered it thought it meant the barrels.
+
+  Of a pail, dropped by a girl at the conduit: the clatter of it on the stones, the rolling, the water going over the cobbles in a sheet, and the girl’s one word, which was short. Its breath entered. Its meaning, which was plain, entered, and the woman beside her who said it again, louder.
+
+  Of three children at the lowest step of the Cross, playing at stones: the click of the stones, the counting aloud, which is a counting entered inside a counting, and a dispute over the third round in which all three spoke at once. The clerks entered the three voices in three columns and kept them apart for as long as the dispute lasted, which was not long. The eldest was called in to dinner, and the other two went on, more quietly.
+
+  Of a woman sweeping the step of the draper’s in High Street: the broom on the stone, a long dry stroke and a short one, again and again; and the stir of the dust, which is a sound only to one who listens for it, and was entered by one who did. She stopped once to look at the ring of clerks. The stopping is entered as a silence, and the silence as lasting for the time it took her to look at the clerks and look away.
+
+  Of two men at the corner of Corn Street, haggling over a cheese: each offer and each refusal; the slap of a palm on the cheese, to show it was sound; and the coin passing at the last, entered by the clerk of the coin, its sound entered by the clerk of the sounds, a small dry noise.
+
+  Of a coin dropped on the step of the Cross: a groat, as the clerk of the coin allows, rolling a half-circle and lying down with a short ring. A small girl picked it up, looked at the clerks, and put it in her shoe. The ring, the rolling, the lying down and the shoe are entered in that order, and the girl, going away on the one coin, is entered as limping, and then, at the corner, as not.
+
+  Of a door in Corn Street, opened and shut by a mercer’s apprentice eleven times within the noon: the latch lifting, the hinge, which has a cry of its own, and the door meeting its frame. Each opening is entered with its hinge and each shutting with its latch. The clerk observed that the hinge grew no quieter as the noon went on, though the apprentice grew more careful, and entered that also.
+
+  Of the conduit: the water running from the spout into the trough without stopping. Its clerk entered it at first as one long sound, and was told by the clerk at his shoulder that it was many, a sound for every falling of the water, and began again.
+
+  Of the wind in the passage between the draper’s and the chandler’s: a small wind at noon, which made one sound as it went in, another as it came out, and a third where it turned the corner. The three clerks posted there entered three winds. The clerk who stood in the middle heard one, plainly, and was asked to reconcile them, and has not.
+
+  Of a boy on the step of the Cross, trying to whistle: no whistle came. Breath came, a great deal of it, and each breath is entered with the effort of it, and with its meaning, which was a whistle. The boy is entered also as being watched by the clerks, which made it harder.
+
+  Of the breathing of the people standing about the Cross, which at noon is a great many: a crowd’s breathing is one sound, as the sea is one sound, and the clerks have been told to enter it as the sum of its parts. They have entered it a part at a time since noon, and have reached the first rank. The people of the second rank are asked to wait their turn, and wait, and are entered waiting.
+
+  Of what lay under the rest: a shutter in High Street; a cooper’s hammer in Broad Street, far off; the gulls over the quay; a laugh from a doorway in Wine Street, whose cause is not known; and the river below the town, which was felt rather than heard, and is entered under heard, there being no other heading.
+
+  Of the sparrows under the eaves of the chandler’s: small sounds, high and quick, as many as there are birds, which the clerk did not know the number of, and entered by the half-dozen, as nearly as they would keep still. They did not keep still. The sparrows that came down to the step for crumbs were entered separately, each crumb with its sparrow, and the sparrow that took two crumbs was entered twice.
+
+  Of the clerks’ own pens: each clerk entered his own pen’s noise, and the pens of the clerks either side of him. By the time the sun was off the step, the ring of clerks was the loudest thing at the Cross after the empty cart, and the people who had come to watch them were entered muttering.
+
+  Of a moment about the middle of noon when for the length of a breath almost nothing at the Cross made any sound: the carts had paused, the dog had finished, the girl was gone from the conduit. The clerks looked up, there being nothing to enter, and were entered looking up. What they heard in that moment, which was the water of the conduit and one gull, was entered as the whole of noon until the carts began again.
+
+  The clerks fell behind in the first moment and never caught up, and entered that. When noon was over they had entered the beginning of it. The rest was entered in the weeks after, at their desks, from the sounds that each clerk had kept by him in his head, and these sounds also are entered as kept.
+
+  The High Cross was quiet that evening, as streets are. The ledgers of its noon were finished at the feast of St Luke and lie in the ledger-house of Bristol, in Broad Street, where they make no sound at all. The floor under them has been strengthened twice.

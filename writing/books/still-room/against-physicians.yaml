@@ -1,0 +1,77 @@
+schema: 2
+id: against-physicians
+kind: book
+status: draft
+title: "Against Physicians: a Reply to Messer Tommaso Bruni, on the True Cause of a Healthy City"
+title_original: "Risposta a messer Tommaso Bruni sopra la vera cagione della città sana"
+spine: "FISICA · NUTI"
+author: "Ser Bastiano Nuti, notary to the Officials of the Towers"
+date: { year: 1512, display: "Florence, 1512" }
+
+stratum: 2
+divergence: { year: 1347, point: "The great pestilence never reaches Europe: the galleys from Caffa come into Messina with their crews well." }
+class: 6
+division: 10
+mark: NUT
+form: ""
+
+language: italian
+rewrite_of: physick-without-the-pestilence
+physical:
+  dimensions_cm: [20, 14, 1.6]
+  mass_kg: 0.25
+  binding: "each volume an octavo in stiff pasteboard covered with a black-and-grey pattern paper of small interlocking squares, like a pavement, closed by a grey linen tie; printed in a cramped roman type on grey-white paper, with a colophon naming Florence and the year 1512; FISICA · NUTI inked on the spine with an edition star, and the part number in arabic on a small plate at the head of the spine"
+  cover: "Stiff boards in a hard black-and-grey pattern paper, a grid of small interlocking squares like the paving of a street, worn through to the grey pasteboard at the corners. A plain grey linen tie, knotted rather than bowed. No ornament at all. On the spine, inked in a notary’s upright hand, FISICA · NUTI, and beside it a small star. A small plate at the head of the spine carries an arabic number."
+  condition: sound
+  colour: "charcoal grey"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: still-room
+tells: [imprint-wrong]
+
+text: |
+  *To messer Tommaso Bruni, physician, who has written a little book on the healthy city, from Ser Bastiano Nuti, notary to the Officials of the Towers, who keep the walls, the gates, the banks of the Arno, the wells and the drains of Florence, and are thanked for none of them.* I have read your book twice, the second time with a pen.
+
+  Messer Tommaso keeps his windows to the north. So do I. My windows have not prevented one flux in this city, and neither have his. What has prevented them is that the wells of San Frediano were cleaned in March, by my office, at a cost of forty florins, which no physician has offered to share.
+
+  You wash your hands in vinegar going in and coming out, and I do not quarrel with vinegar. But you wash the vinegar off after, in water, and the water comes up from a well, and the well is in my ledger: every well inside the walls, with its depth, its rope, and its neighbours’ complaints.
+
+  Hear how a well is cleaned, since you have never seen it done. My men go down on a rope in the cold of March, when the water is lowest, with a lantern, two buckets and a boy to hold the rope who is paid extra for not letting go. They bring up what has fallen in since the last time: stones, a shoe, a drowned cat, once the lid of a pot with a baker’s mark on it. A well is not clean because it is cold and deep. It is clean because somebody has gone down it.
+
+  ---
+
+  You count two hundred and sixty thousand souls and find them all in the Mercato Vecchio in August, coughing. I find them there too. I also find what they leave behind, which goes down the market drain to the Arno because my office clears that drain every June, with six men and a cart, and the market holds its nose and does not thank us.
+
+  I find also the butchers of the Ponte Vecchio, who sell on the bridge and wash their boards over the parapet, as their fathers did, into the river the lower wards draw from. I find the tanners, whom my predecessors moved downstream twice in my father’s time and who have crept back up each time by a few paces a year, as a tide does. I do not say that a river is a sewer. I say that it is a ledger too, and that I am the clerk of it.
+
+  The city has outgrown the old circle of walls since our grandfathers’ time. The new suburbs beyond the gates were built in a hurry, and every second house in them dug its well an arm’s length from its privy, until the Officials forbade it by decree. A city that doubles in a lifetime does not keep healthy by itself, messer Tommaso. It is kept.
+
+  Then the streets, which you do not mention, though you walk in them. The Officials pave them, and keep the gutter in the middle, so that the water runs down the street and not into the cellars, and it is my men who go round after the rain with long poles to clear the mouths of the drains. A street in which the gutter has choked is a street in which every cellar has a smell by the third day. Nobody has yet asked a physician to hold the pole.
+
+  Now hear the summer of last year. No rain fell from May to September. The Arno went down until boys walked across it at the Carraia. The wells of Oltrarno failed one by one, San Frediano first, then Camaldoli, then the streets behind Santo Spirito, where the houses stand closest and the families are largest.
+
+  The mills went with the wells. The Arno was too low to turn the wheels at the weirs, and the bakers of the quarter had to carry their grain over the bridges to the mills upstream, where the river still ran deep, and queue there beside the water-carriers. Bread rose by a third in a fortnight. The poor ate less of it and drank more of the carriers’ jars, and I will not say which was the worse. A city is a knot of small dependences, messer, and it is my trade to know which cords are taut.
+
+  ---
+
+  The water-carriers sold river water by the jar, and the poor of the quarter bought it, having no other. Then a summer flux went through those streets, the children first, then the old. The women of the quarter nursed them, house by house, and kept count better than any of us. I have their count. It is not small.
+
+  The physicians came, I grant you, and prescribed north windows to families with one window, and vinegar to families who could not buy wine. And messer Tommaso, I set down for the record, was at his villa in the country, where the well is deep, from the feast of San Giovanni to the vintage.
+
+  I will give you the brothers of Santa Maria Nuova, since you will not give them to me. They took in forty of the quarter’s children that August, laid them two to a bed, and fed them broth and rice-water from their own kitchens at the hospital’s charge, and a number of those children went home. The brothers asked nothing and wrote nothing. I record it here because the hospital keeps no ledger of its charity, and my office keeps a ledger of everything, and it should be somewhere.
+
+  My office did what an office does. We carted casks from the fountains of the north bank over the bridges twice a day, and stood a man at each cart to keep the order of the queue. Then we took out of the chest the old plan, drawn in my grandfather’s time and voted down in my father’s: a conduit from the springs above Marignolle.
+
+  ---
+
+  The Signoria debated it three times. Two physicians spoke against it, saying that a flux comes from the air. At the third sitting I set a jar of the carriers’ water on the table and invited any Prior who believed in the air to drink it. None did. The conduit was voted in October, at a cost the Signoria has asked me not to print.
+
+  The rain came in October too, and the flux went with it, and the physicians said that this was the air changing. The first arches of the conduit now stand outside the Porta Romana. The wells of San Frediano were cleaned in March. They will be cleaned next March, and the one after, whoever writes a book.
+
+  Since the vote I have been three times to Marignolle, on a mule, to walk the line of the springs with the masons. The water there is good, cold and hard and clear, and comes out of the hill into a stone basin built by somebody’s great-grandfather and long forgotten, with a lid of green slime. The masons have cleaned the basin and laid the first length of channel. It will be two years at the least before a jar of it reaches Oltrarno, and I have said so to the Signoria, who have asked me to say it more quietly.
+
+  I enclose with this letter the ledger of wells for the quarter of San Frediano, copied fair by my clerk, for you to read at your leisure. You will find in it every well by its street, its depth, its rope, its last cleaning, and the name of the household that complained of it. You will not find in it the word air. I would be glad of your opinion on the clerk’s hand, which is poor, but is the one part of the ledger I cannot mend.
+
+  Your old master, you write, died at ninety-one, in a full house, laughing. I have looked for his house in our ledger of wells. Its well was the deepest in its street, and cleaned every year at the household’s charge. I do not say this to spoil the story. I say it so that the well may have its share.

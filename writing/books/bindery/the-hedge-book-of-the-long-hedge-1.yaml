@@ -1,0 +1,75 @@
+schema: 2
+id: the-hedge-book-of-the-long-hedge-1
+kind: book
+status: draft
+title: "The Hedge-Book of the Long Hedge, Part I"
+spine: "HEDGE-BOOK · I"
+author: "the Hedge-Wardens"
+date: { year: null, display: "the gaps of the Long Hedge, in the first laying season" }
+
+stratum: 1
+class: 6
+division: 78
+mark: HED
+form: ""
+
+language: hedge-speech
+physical:
+  dimensions_cm: [22, 16, 3]
+  mass_kg: 0.4
+  binding: "pressed hedge-leaves mounted on thin paper, a leaf or two to a page, and sewn between boards of laid hazel split lengthwise that still show the billhook’s cuts, tied shut with a twist of old-man’s-beard; each leaf brown at the edge and faintly scratched with writing; the book numeral in roman with the volume’s figure after it (I.1 to I.19) cut into a hazel tab at the head of the spine"
+  cover: "Two boards of split hazel, bark still on in strips, each marked with the clean slanting cuts of a billhook. A twist of grey, feathery old-man’s-beard ties them shut. Between them the edges of pressed leaves stick out all round, hawthorn, maple and hazel, brown at the rims, and here and there one is pressed silver side out; in candlelight the silver ones seem to turn a little, and the browns to warm. A hazel tab at the head of the spine is cut with I and the volume’s figure."
+  condition: worn
+  colour: "hazel brown and leaf silver"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-hedge-book-of-the-long-hedge, index: 1, of: 3 }
+room: bindery
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  Copied in the leaf-fall, before the laying, by the warden who walks this year: all that is scratched on the Long Hedge, from the gap by the ash to the stile at the oak end. Travellers’ words are set down plain. The hedge’s own, which it makes by turning leaves silver side out, are set down *leaning, like this*.
+
+  At the gap by the ash: GATE STICKS, LIFT AND PUSH. Under it, in a later scratch: Or go round, it is no further. Under that, *It is further.* At the hawthorn corner: Ewes in the top field, mind the dog. The dog has written nothing, but has been through the gap, and the hedge has noted it: *Dog.*
+
+  At the holly: BLACKBERRIES THIS SIDE ONLY. Somebody has scratched out ONLY, and the Wardens have scratched it back in. The bramble on the far side is the hedge’s, and it keeps it for the fieldfares when they come, which is any week now. *Any week.*
+
+  At the blackthorn between the holly and the hazels: SLOES NOT READY. A week later, under it: Sloes ready. A fortnight after that, under that: Sloes gone. The Wardens have added nothing. The hedge has turned every silver leaf on the bush toward the lane, one at a time, as if counting. *Gone.*
+
+  ---
+
+  Along the hazels, a run of small scratches low down, in a child’s hand practising letters: A, A, A, B, a lopsided C, and then the whole row in one go, from A to the end, on a single long leaf. The hedge has turned the leaf after it silver. We take this to be praise.
+
+  Let it be known to the warden who comes after: write on the hedge with a thorn, on the shiny side, between May and midsummer. The scratch browns and shows by July, and is read until the leaf falls. Writing on new growth does not hold. Writing on holly holds for years, and is regretted.
+
+  Where the hedge steps over the brook on a rail of ash: WATER IS COLD. Under it, in a wet hand: Is it. Under that, in a wetter: It is. The hedge has turned the leaf that hangs over the water, and it is the largest silver leaf on the whole length, out over the stream like a flag. *Colder.*
+
+  At the field maple: Lost, a glove, grey, the left. Under it: Found, a glove, grey, the right, hung on the thorn. Under that: Not mine. Both gloves are on the thorn now, a yard apart, and nobody has come for either. The hedge has written nothing, but has grown a little between them.
+
+  At the wild rose, a verse in a good hand, four lines of a song about a ploughman and a swan. The last line has been scratched out and mended eleven different ways, by eleven different travellers, each of whom was certain. The Wardens do not take sides in rhymes. The hedge has not turned a leaf at all, and we take this for tact.
+
+  ---
+
+  At the dead elm: Owl in here. Hush. Under it a great many other travellers have also written Hush, until the stump is mostly hush. I saw the owl in August, on the walk for this book, and said nothing, as asked.
+
+  At the cart-gap by the barley, the carter’s tally: a row of strokes in fives, one for every load since midsummer. Under it, in a Warden’s hand: Count again. The carter has, and there is a second row, one stroke fewer. The hedge has turned a leaf at every fifth stroke, which is the most it has ever done for arithmetic.
+
+  At the long straight by the barley: DROVERS KEEP TO THE LANE. Under it, in a drover’s scratch, very deep: The lane is a bog. Under that, the Wardens: Then keep to the bog. Under that, the hedge: *The lane is a bog.* The hedge does not often take sides.
+
+  Low at the root of the last oak but one, a gap the badgers use, scratched by nobody who writes. The Wardens have pinned a leaf of their own to the thorn above it, and on it: Not a notice. The hedge has turned the leaf beside it, once. *Brock.* We have left the gap as it is, and the notice with it.
+
+  At the stile at the oak end, the Wardens’ standing notices, renewed each May. Close the gate. Mind the stakes. A laid hedge is not dead, only lying down. Do not lean on it. Do not carve it. Writing is permitted.
+
+  A word for the warden who comes after, on how the hedge is read. Walk from the ash toward the oak with the sun on your left shoulder, and read the notices in the order they come. Read the other way, the answers come before the questions, and the hedge cannot be held to account for what it appears to say. I have walked it both ways, and recommend the first.
+
+  The best day for the walk is the day after rain, at noon, with a cloth for the dew. The scratches darken when wet and are plain to read, and the silver leaves lie flat and show. On a dry day the leaves curl and hide, and a warden will miss half. I did not know this my first year, and copied the half, and the hedge has not forgiven me.
+
+  ---
+
+  That is the whole of it this year, and I have copied it, and walked back with the book open to see I had missed nothing. The hedge turned a leaf at the hawthorn corner as I passed: *Missed the wren.* I had not missed the wren. The wren had written nothing.
+
+  We lay the stretch from the ash to the holly this winter: pleachers cut near through at the foot and laid over, stakes driven a forearm apart, hazel binders plaited along the top. What was written on it comes down with the leaves. That is what this book is for.
+
+  The leaves came down in the first hard frost, all at once, as they do. GATE STICKS lay in the ditch with the ewes and the dog. I picked out the one that said *It is further* and pressed it in this book, at this page, where it can go on saying so.

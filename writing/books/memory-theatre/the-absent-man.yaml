@@ -1,0 +1,74 @@
+schema: 2
+id: the-absent-man
+kind: book
+status: draft
+title: "The Absent Man: a Case-Book of Absence of Mind, Kept by His Wife"
+spine: "ABSENT"
+author: "Mrs Susannah Ridout, of Colegate, Norwich"
+date: { year: 1821, display: "Norwich, 1821" }
+
+stratum: 0
+class: 1
+division: 45
+mark: RID
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [17, 10.5, 1.8]
+  mass_kg: 0.2
+  binding: "eighteen small books in pale yellow glazed paper boards sprigged with small brown leaves, a brown roan spine, the corners bumped; ABSENT in gilt on the spine, and the part numeral in roman on a small plate at the head of the spine"
+  cover: "A small, neat book in glazed paper boards of a pale primrose yellow, printed all over with tiny brown leaves on short stems, the glaze rubbed dull at the corners and the lower edge. The spine is brown roan with ABSENT in small gilt capitals. On the front board, a paper label written in a careful lady’s hand: Case-Book. A pressed ribbon, faded to no colour at all, marks a page near the end."
+  condition: worn
+  colour: "pale yellow"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: memory-theatre
+tells: [imprint-checks]
+
+text: |
+  *A Case-Book of Absence of Mind, kept in the manner of a physician, by Susannah Ridout, of Colegate, wife these nineteen years to Mr Zachariah Ridout, worsted-merchant. Begun at Lady Day, 1821, on the advice of our physician, who said he could do nothing for it, and that I might as well write it down.*
+
+  Case the First. Mr Ridout went out to the Guildhall to meet a buyer from Halifax about forty pieces of camlet, and was found at noon by our man in the cathedral close, looking up at the spire. He had not met the buyer. Asked why, he said he had been reckoning whether the spire would bear a little more lead. Remedy tried: the man to walk behind him.
+
+  Case the Second. Mr Ridout, being asked to fetch down a book from the shelf in the parlour, fetched down the shelf. He held it a moment, with the books still on it, and asked me which one I meant. Remedy tried: to name the book, the shelf and the wall. Result: he named them back to me with perfect good humour, and the shelf has been put up again with longer nails.
+
+  Case the Fourth. Mr Ridout put out the cat at ten o’clock and took the candle-snuffers up to bed, and laid them on the pillow with great care. The cat came in again by the scullery. The snuffers spent the night where they were. No remedy tried, the case being, on reflection, harmless, and the snuffers none the worse.
+
+  Case the Sixth. At St George’s on Sunday he sang the Old Hundredth with great fervour through the second verse, and the third, and the fourth, to the congregation’s growing alarm, the rest of us having stopped at the end of the first. The clerk, a man of principle, did not stop him. Remedy tried: a nudge. Result: he nudged me back, in the belief that I had lost my place.
+
+  ---
+
+  Case the Ninth. Mr Ridout sought his spectacles a quarter of an hour, with my help and the maid’s, while wearing them. Remedy tried: a ribbon. Result: he now seeks the ribbon. Asked what he had been thinking of, he said the price of Spanish wool. He was right about the price. We dined on it for a month.
+
+  Case the Tenth. Mr Ridout has twice paid the same bill for coals, once on the Monday to the coal-merchant’s man and once on the Thursday to the coal-merchant, and was brought to see it only when the merchant sent round a note, in some embarrassment, to say that he was in our debt. Remedy tried: a ledger kept by me. Result: the ledger is exact and Mr Ridout does not read it. The merchant has since gone about the town saying that Mr Ridout is the honestest man in Norwich, which I do not dispute.
+
+  Case the Twelfth. On Tuesday at four o’clock there came to our door Mr and Mrs Pallant of Magdalen Street and the Reverend Mr Lark, whom Mr Ridout had asked, on the Saturday, to dine, and had not mentioned. Cook rose to it. So did he. I never saw him a better host: he carved, he told the story of the Leeds coach, he remembered Mrs Pallant’s preference in pickles.
+
+  Asked afterwards when he had invited them, he said he had not, and then, after thought, that he must have, since they came. Remedy tried: a slate in the hall, on which he is to write every invitation he gives. He writes on it now with great diligence the prices of yarn, and the slate is very well informed.
+
+  Case the Fourteenth. The cook gave notice on Saturday, on the ground that Mr Ridout had come down at five in the morning to her kitchen and stood in the middle of it for an hour in his nightshirt, looking at the range, and gone up again without a word. He had been reckoning the draught in the new flue for the dye-house. I explained this. She withdrew the notice, but on terms that the range be left to the household.
+
+  ---
+
+  Case the Fifteenth. Mr Ridout buttered a muffin, carefully, to the edges, and put it on my plate. Then he buttered it again, on the other side, and then the first side over again, and handed it to me a second time, very kindly, with the observation that I looked cold. I was not cold. The muffin was beyond help. No remedy; I ate it.
+
+  Remedies tried in the summer, with results. A list of errands in his hat: he reads it attentively each morning and puts it back and goes and does something else. A chalk mark on his cuff: he reckons on the table-cloth with it. The man behind him: he has taken to talking to the man about dyes, and now they are both absent, at the same pace.
+
+  Case the Seventeenth. On the road to Yarmouth, being driven in the gig to see a customer, Mr Ridout began a sentence at Postwick and finished it at Acle, a matter of six miles, without a break, the sentence being on the subject of tin in the dye. I did not interrupt. Neither did the pony. Remedy: none sought; the sentence was a good one.
+
+  Case the Nineteenth. I found him at dusk at the window of the counting-room with the candle in his hand, unlit, looking out at the street for no reason but that the street was there. I asked what he saw. He said he saw the Wensum, which cannot be seen from that window, and I did not tell him so, for it was a good river and I was glad of the sight.
+
+  Case the Twentieth. While he sought his gloves, which were in his hand, I asked him not where they were but what he was thinking of. He told me. It was a red the Yorkshire men cannot match, and how it might be got from madder with a little tin, and he talked for an hour. It was the clearest hour I have spent with him this year. I forgot the gloves myself.
+
+  Case the Twenty-First. Mr Ridout was sent for by the Mayor, on the matter of the weavers’ petition, and went at once, in the correct coat, with his papers, and spoke for ten minutes to the Court, I am told, with great exactness on the cost of combing wool. He then walked home by the river and was missing three hours, and was found on a bridge counting swans, in the Mayor’s gloves, which he had taken by mistake. Remedy: the Mayor has sent them round and kept his own, and each is content.
+
+  ---
+
+  I begin to think our physician has it the wrong way about. An absent man, he said, has something missing. Mr Ridout has nothing missing. He is entire, every bit of him, only he is in the dye-house at Pockthorpe while his feet are in the hall. It is not that he is nowhere. It is that he is somewhere I had not thought to look.
+
+  Case the Twenty-Third. When I fell on the ice in Colegate in December, he was beside me before the maid, and carried me in, and sent for the surgeon, and found his own spectacles at once, on his nose, and put them by on the table. He did not leave the room that day. He was not absent once. I record it because I had begun to doubt he could be present, and he can.
+
+  Michaelmas. I close this case-book, having found no case. My remedy now is to go with him: not behind, as the man did, but beside. When his feet set off for the cathedral I let them. We have looked at the spire a good deal this year. I know the price of lead. I know the price of everything, and where he is, which was all I wanted.

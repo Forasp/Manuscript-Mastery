@@ -1,0 +1,63 @@
+schema: 2
+id: of-books-that-bind
+kind: book
+status: checked
+title: "Of Books That Bind: a Binder’s Warnings"
+spine: "OF BOOKS THAT BIND"
+author: "Anonymous"
+date: { year: null, display: "the Corded Hall, in the binders’ reckoning, the year of the long thread" }
+
+stratum: 1
+class: 6
+division: 75
+mark: BOO
+form: ""
+
+language: binders-hand
+physical:
+  dimensions_cm: [23, 15, 3.5]
+  mass_kg: 0.7
+  binding: "sewn on five raised cords of plaited sinew, boards of pale lime-wood covered in undyed linen; the title embroidered rather than tooled, and no name anywhere on the boards"
+  cover: "Undyed oatmeal linen stretched over pale wooden boards, the five sewing cords standing up across the spine like knuckles. The title is not printed but stitched into the linen in gold thread, in a looping script whose letters are made of running stitches; in candlelight the gold stitches seem to tighten and slacken. A long tail of gold thread, knotted at the end, hangs loose from the head of the spine. On the inside of the front board, visible when open, is a small rectangle of linen where stitches have been unpicked, leaving only a pattern of empty needle-holes."
+  condition: sound
+  colour: "undyed linen and gold"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+clues: [C-14]
+room: bindery
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  *Written for the apprentices of the Corded Hall, to be read aloud before they are given a needle of their own.*
+
+  The first thing an apprentice learns is the thing most of them forget: a name written and bound is a name held. Ink alone does not do it. A name on a loose leaf is only a word, and the wind may have it. But write the name, fold the leaf, and sew it through the fold to the spine, and the thread passes through the name as well as the paper. After that the book has it, and what the name belongs to belongs, in some measure, to the book.
+
+  This is the whole of our craft and the whole of its danger. We bind small spirits for honest use: a dry wind into a pressing-book to cure the paste, a hearth-spirit into an almanac so that the house stays warm while it is read. Such things are content in a good binding fairly made. They are not content in a bad one, and a spirit in a book that is coming apart is a miserable thing to hear at night.
+
+  ---
+
+  Hence these warnings.
+
+  Never write a name on a leaf you mean to sew, unless you mean to keep what it names. Sign your work on the outside of the board, where the thread does not go.
+
+  Never bind in haste. A slipped stitch holds as fast as a true one, and it holds crooked.
+
+  Never strike a name through to free it. A struck name is still a name, and the binding knows the difference between a name crossed out and a name gone. To free a held thing you must unwrite its name. Lift the stitches that pass through it, in the reverse of the order they were made, with the same needle. Then wash the letters from the leaf with clean water until the paper is only paper.
+
+  Even then, know this: the binding remembers the shape of it. The holes stay in the fold. The leaf, though blank, lies a little differently from its neighbours, and the book will fall open there for years. Something the size of a name has gone, and a book does not forget where it kept a thing. Do not be surprised if, on a still night, the binding tightens around the empty place, as a hand closes on a coin it has just given away.
+
+  ---
+
+  The binder who taught my master signed a commission inside the back board when she was young, out of pride. She lived long, and not unhappily, but she could never go further from the Hall than the book could be carried. When at last they unwrote her, she went out of the door and down the hill without once looking back. The book is still on its shelf, with a name-shaped place in it that nothing has filled.
+
+  A further word, on the cords. Sew every such book on raised cords of plaited sinew or flax, never on flat tape, and never on a single cord however stout. A tape gives under the pull of a held thing, as a sleeve gives under a child, while a cord stands up and keeps its shape. If you cannot feel each cord with your thumb through the cover, the book is not yet fit to be given a tenant.
+
+  A word on the shelf. Keep a bound book away from the stove and the window and above the damp of the floor; a spirit does not mind cold, but it minds a swollen board and a loosened joint. Dust it each month with a dry cloth, along the spine and never across. Do not shelve it beside a book of a different temper: a hearth-book and a wind-book on one shelf will quarrel in the night, and the apprentice who sleeps below will not thank you.
+
+  A word on the hands. Do not bind in anger, in grief or in drink, for the thread carries the hand’s mood into the work as a ditch carries what is in it. If you must work in such a mood, work on something small, and do not give the result to a child. Wait until the third morning before you judge it. What looks well on the first night will show, on the third, whether it was made in a temper.
+
+  A word on the needle. The first needle you are given is short, of bone, and the first thread is undyed; do not ask for a longer needle or a coloured thread until the Hall gives it. A long needle is hard to guide, and a coloured thread shows every mistake, so you will learn faster with the ones that hide them. By the time you are given the better ones, you will have made the mistakes, and know them by their feel.
+
+  Sew carefully. Write little. Keep your own name out of your work.

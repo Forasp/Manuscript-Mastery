@@ -1,0 +1,77 @@
+schema: 2
+id: the-allotment-book-of-the-beemster
+kind: book
+status: draft
+title: "The Allotment Book of the Beemster, with Its Map"
+title_original: "Kavelboek van de Beemster"
+spine: "BEEMSTER"
+author: "Claes Pieterszoon Wijntjes, sworn land-surveyor"
+date: { year: 1612, display: "Amsterdam, 1612" }
+
+stratum: 0
+class: 9
+division: 60
+mark: WIJ
+form: f
+
+language: dutch
+physical:
+  dimensions_cm: [42, 28, 2.5]
+  mass_kg: 1.4
+  binding: "each part a folio in limp vellum with yapp edges that fold over the leaves; in the first, the great map of the new land folded in eight and guarded on a stub; the rest of lot-tables ruled and written in two colours of ink, brown for the measure and red for the buyer; BEEMSTER in brown ink down the spine, and the part numeral in roman on a vellum plate at its head"
+  cover: "Limp vellum gone the colour of weak tea, soft and buckled, its overhanging edges folded in over the leaves and worn through at one corner. BEEMSTER written down the spine in a large brown hand. On the front, faint ruled squares in brown ink, as if the surveyor had tried out the grid of the new land on the cover before he began. A vellum plate at the head of the spine carries the part numeral."
+  condition: worn
+  colour: "vellum cream"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: map-gallery
+tells: [imprint-checks]
+
+text: |
+  The book of lots of the Beemster, made by me, Claes Pieterszoon Wijntjes, sworn land-surveyor of Holland, at the order of the principal participants: the whole new land as it lies on the bed of the old lake, laid out in squares, each square in lots, each lot numbered, measured and entered with its buyer, as the lots were drawn in the Doelen at Amsterdam.
+
+  Of the map. The land is a square of squares, crossed by straight roads and straight ditches, so that a man standing at any crossing may see to the dyke on every side. Round it runs the ring-dyke and the ring-canal, and on the dyke the mills, forty-three of them, standing with their backs to us and their faces to the water, like a crowd at a fire.
+
+  Of the measure. Every lot is reckoned in morgen and roods of the Rhineland measure, six hundred roods to the morgen. They will tell you in Purmerend that their morgen is otherwise. It is, and it is not used here, and I will not hear of it again. The squares are of equal size. The lots within them are not, the participants being of unequal purse.
+
+  ---
+
+  Lot 117, in the fourth square from the Purmer dyke: twenty morgen, to the widow of Jacob Clinckaert’s factor, for her son. Good clay. Here in the first summer I found a pike dried in the mud, mouth open, as if about to speak. I have put the ditch where it lay. The widow does not know this.
+
+  Lot 118: twenty-two morgen, to the brewer at the sign of the Hen in the Warmoesstraat. Clay, then sand. The brewer asked whether the land was dry. I said that it was dry this year. He asked what I meant by this year. I said that I meant the year 1612, which is the only year I am sworn to, and he signed.
+
+  Lot 119: twenty-five morgen, to a cloth merchant of the Nieuwendijk, clay all through, with a pond in the north-east corner which is the old lake’s last pocket, and which I could not drain by any means. I have entered the pond as a lot of its own, of one morgen and three roods, and told the merchant that he has bought it free. He asked what it was good for. I said ducks, and that he should count himself fortunate in a neighbour who asks for nothing.
+
+  Lot 120: eighteen morgen, to two sisters, spinsters, of the Haarlemmerdijk, who drew by the hand of their nephew a lot of clay and a lot of sand, and took the draw for a joke played on them by the participants. The clay is the better. The sisters have asked that their boundary-stakes be painted white, so that they may be seen from the dyke by anyone who passes, which I have done, at a stuiver the stake, to their account.
+
+  For in the January of the year 1610, when the lake was nearly out, the sea came in at the dyke, and all that we had measured was lake again, with my stakes standing up in it like the masts of a drowned fleet. The participants met. They resolved to pump again. The mills ran through two winters, and the stakes came up out of the water one by one, in their places.
+
+  I was not here in the January of the year ten. I was at Alkmaar, taking a measurement for a miller, and heard of it from a boatman, who had it from a mill-man, who had it from the water. When I came back in the spring the first of the stakes were standing out of it in rows, and a heron on every third one. A land-surveyor ought to have a gentler profession than he has, and I have thought so since.
+
+  ---
+
+  The first summer on the lake bed. The mud dried and split into squares of its own, a span across, as if the lake had begun the survey before me and given it up. Shells everywhere, white and crunching, so that the whole land sounded underfoot like a kitchen floor after a broken plate. Gulls came from the sea to see what we had found, and took most of it.
+
+  Of the soil. The clay is blue where it is wet and grey where it dries, and it cracks into the squares I have mentioned. The sand lies in long tongues, which are the old lake’s shores, and the buyers drew them as readily as the clay, not knowing which was which. I have marked every tongue on the sheet in a thin red line. In ten years the farmers will thank me, and in twenty they will have forgotten who it was.
+
+  In the ninth square, a boat: a little punt of the old fishermen, lying on its side with its pole beside it, where it went down in somebody’s grandfather’s time. Nobody has claimed it. I have entered it in the table as a lot of no morgen, belonging to no one, and the participants have not noticed, or have let it stand.
+
+  Also found in the ninth square, a little to the east of the punt: an iron pot, a clay pipe, and a set of dice made of bone, of which three are true and one is not. I have listed them as one lot with the punt. The pot I have given to the cook at my lodging. The dice I keep in my case for the settling of disputes, and they have so far settled two.
+
+  The lots were drawn, and the brothers who share a counting-house on the Herengracht drew lots 40 and 41, side by side, the one on clay and the other on sand. They have not spoken since. The ditch between them is the straightest in the Beemster. I took particular care with it, out of sympathy for the ditch.
+
+  Lot 214, a half morgen at the crossing of two roads, kept back by the participants for a church, of which as yet there is no agreement as to what faith, or whose. I have set a stake there and a board, and written upon the board that this is a lot belonging to the future. A farmer’s boy has since sat on the board to eat his dinner, which I take for a beginning.
+
+  ---
+
+  Now the roads are being planted with trees, and the first farmhouses stand on the Middenweg, square and new, with their barns behind them under one roof. I passed one in August, and a woman was sweeping her doorstep, which is to say she was sweeping the bed of the lake, with great care, as though it might come back and find it untidy.
+
+  Of the mills. They are forty-three, and each has its miller and its miller’s family, and each its own name painted on the cap, which the participants have chosen with some care and not much imagination: the Swan, the Seven Stars, the White Horse, and four called the Hope. The mill-men sleep above the stones in winter. They tell me that they hear the lake in the night, and that it is only the water going out.
+
+  The sum of the land laid out: eight thousand morgen and some hundreds, in squares, roads and ditches, every rood of it below the water that once stood on it and now stands in the canal outside, a little higher than the farmhouse roofs, and looks in. The participants are content. The mill-men are not, for the mills must run for as long as the land is wanted.
+
+  Of the ice. The mill-men say that in a hard winter the ditches will freeze, and the whole country will go out on skates, going from one lot to the next as straight as a rule, with nothing to stop them but the crossings. I have not seen it. I walked the roads in August in my boots and was passed by a farmer’s daughter carrying a goose, who gave me good-day over her shoulder. I think it will be the straightest country in the world to skate in.
+
+  The widow’s son came to see his lot in September. He stood on the ditch where the pike lay and said it was a fine ditch, and I agreed that it was. What a lake has to say goes into its ditches at the last, and the ditches carry it to the mills, and the mills to the sea. The sea, as we learned in the year ten, keeps asking for it back.

@@ -1,0 +1,71 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_CountingHouseCountingDesk_0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.692932,
+        0.182955,
+        0.454366
+      ],
+      "pos": [
+        0.001407,
+        0.183963,
+        -0.000167
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_CountingHouseCountingDesk_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.719987,
+        0.182614,
+        0.42015
+      ],
+      "pos": [
+        5.6e-05,
+        0.550216,
+        -0.000686
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_CountingHouseCountingDesk_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.637438,
+        0.182931,
+        0.224668
+      ],
+      "pos": [
+        -0.06513,
+        0.915809,
+        0.046169
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+schema: 2
+id: the-candle-count-of-the-lamp-keepers-1
+kind: book
+status: draft
+title: "The Candle-Count of the Lamp-Keepers, Part I"
+spine: "THE CANDLE-COUNT"
+author: "the Lamp-Keepers of the Long Winter"
+date: { year: null, display: "the lamp-rooms of the Lamp-Keepers, the sixth year the sun was owed" }
+
+stratum: 1
+class: 6
+division: 80
+mark: CAN
+form: ""
+
+language: long-winter-speech
+physical:
+  dimensions_cm: [27, 11, 2]
+  mass_kg: 0.4
+  binding: "a tall narrow book in birch boards covered with waxed white linen, sewn on thongs of reindeer sinew; the leaves a heavy grey felted paper written in a tall script whose upright strokes are each capped with a small flame-mark; the spine a column of small gilt flame-marks that lean and steady in candlelight; the volume numeral (I.1 to I.17) in gold on a plate of white wax at the head of the spine"
+  cover: "Waxed white linen over birch boards, stiff and faintly glossy, yellowed at the corners where hands have held it, with a crackle in the wax like thin ice. Down the front board runs a single column of eleven tiny gilt candle-flames, evenly spaced, the first tall and each one after a little shorter, so that the last is hardly more than a wick. The flames seem to lean and steady as the light around them moves. A plate of white wax at the head of the spine carries the volume numeral in gold."
+  condition: sound
+  colour: "waxed white"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-candle-count-of-the-lamp-keepers, index: 1, of: 3 }
+room: chandlery
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  *The Candle-Count of the Lamp-Keepers, for the sixth year that the sun was owed to us, as the counters of the lamp-rooms kept it.* Before the sun went away we told the days by it. When it did not come back we told them by candles, because a people that loses the date loses everything after it.
+
+  A night is eleven candles of the common weight, burned one from another in the lamp-room window. A day is the same eleven, burned in the kitchen, which is how a child learns the difference. When the eleventh candle of a night is guttering, the counter lights the first of the day from it and carries it down the stair.
+
+  The common weight is one hand of seal-beast tallow, poured in the long mould: the length of a forearm from wrist to elbow, and as thick as two thumbs. Every lamp-room keeps a measure-candle of the old weight in a box, which nobody lights, and each new candle is held up beside it before it is counted.
+
+  A year is three hundred and sixty-five nights and their days, as it was when there was a sun to check it by. So each lamp-room lays in eight thousand and thirty candles against the year. This year the north lamp-room burned eight thousand and thirty-six. The six were for the feast, which is not in this count.
+
+  The tallow comes from the seal-beasts the hunters bring in along the ice. Each beast gives its weight of meat and its weight of candles, and the first candle of every rendering is lit for the beast itself, and burned apart, and not counted. The hunters say a beast should see the light it gave before anyone reads by it.
+
+  The hunters go out onto the ice before the first candle of the day and are counted back by name at the last, at the door of the north lamp-room, where the counter on watch reads the list aloud from the window. In the sixth year one hunter, Raud, was not at the door when his name was read. The counters called it from the window at the change of every candle until the morning, and at the fourth candle of the day he answered from the ice, with a beast across his sledge and three fingers white with frost. He was given broth in the kitchen and his name was marked back on the list.
+
+  The wicks are twisted from the long grass of the hollows under the snow, which the children dig out in the day. A badly twisted wick burns a candle too quickly and steals an hour from the count. The counters weigh every hundredth candle against the measure, and a whole pouring was melted down this year for being light.
+
+  In the dark of the year the horn of the lamp-room windows ices over from within, and a counter cannot judge the height of a candle through frost. A child is posted to each window with a scraper of walrus ivory, and clears the pane at the change of every candle without being asked. The children say it is the best work in the lamp-room, because it is the only work done with a view of the ice. The counters say it is the one task they could not do themselves, their hands being too stiff to be trusted near the horn.
+
+  Children are taught the count at the kitchen table. They watch the day’s eleven burn down on the kitchen post, set one above another, and say the numbers with the cook, and when a child can tell the seventh candle from the eighth by its height without being told, she is given a candle of her own to carry up to the lamp-room and set in the window.
+
+  The north kitchen has made a game of the learning. The children stand in a row, tallest first, each one a candle of the night, and the cook calls a number, and the child who is that candle sits down. By the eleventh the row is flat on the floor, and the cook calls the first of the day, and they all get up again. The counters say that more of the count has gone into the children through their knees than through their heads.
+
+  There are three counters to each lamp-room, and the count passes between them at the change of the watch by the counting-word, which is the number of the candle burning and the number of the night, said together. A counter who forgets the night must go down the stair and ask the kitchen. It is a great shame, and happens about once a year.
+
+  The shore lamp-room is the smallest of the three, a hut of bone and turf at the head of the ice, and its counters are two sisters and a cousin from the north kitchen. The sisters count aloud against each other through the whole of the watch, and the cousin keeps the tally and says nothing. The other lamp-rooms laugh at this and say it is the one lamp-room that quarrels all night. It is also the one that has been wrong least often in the six years.
+
+  At the change of the watch the kitchen sends up a pail of broth on a cord from the stair-foot window, and the incoming counter draws it up and shares it with the outgoing one on the landing. It is the only time the two sit together, and the counting-word is said over the pail. A counter who has been up through the night says the number thickly, and the other says it back clearly, as a courtesy. In the shore lamp-room the sisters do this twice, once each, to be sure.
+
+  This year Esk of the south lamp-room gave up the count. She had kept that lamp-room forty years, and the count all six, and now her eyes could no longer tell the seventh candle from the eighth. She gave the counting-word to her grandson on the stair, the candle and the night, and went down to the kitchen, where the day is told, and slept.
+
+  On the hundred and eighty-third night, which the counters call the Halving, the three measure-candles are carried from their boxes to the long table and stood side by side. They have never differed by the width of a thumbnail. The counters say that if they ever do, it will be the measure that has changed and not the world, and that they would sooner know it than not. Then the three are put back in their boxes, and the table is wiped.
+
+  On the two hundred and twelfth night there was a light in the east that was not a candle, low and pale, for as long as three candles burn. The counters wrote it down and did not count it. The old people said it was the sun looking in to see whether we were still counting. We were. It went away.
+
+  The tallies are written on strips of birch-bark from the drift-logs, one strip to the month, and rolled and kept in a box beside the measure-candle. The strip for the seventh month of this year was eaten by a mouse, and the three counters of the north lamp-room wrote it again from memory, each apart, and compared. Two of the three agreed to the candle. The third was the youngest, and has been told she may well be right.
+
+  At the year’s end the counters of the north, the south and the shore lamp-rooms met, as they do, and laid their tallies side by side on the long table. All three agreed that this had been the sixth year the sun was owed. They have not agreed so easily in three years, and said they were suspicious of it.
+
+  Laid in for the seventh year: eight thousand and thirty candles of the common weight for each lamp-room, six for the feast, and one for the sun. That one is not counted, because it is not burned. It stands in the window of the north lamp-room in its own holder, and we will light it when it is due, and not before.

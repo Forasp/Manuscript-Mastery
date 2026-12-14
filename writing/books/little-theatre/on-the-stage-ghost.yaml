@@ -1,0 +1,59 @@
+schema: 2
+id: on-the-stage-ghost
+kind: book
+status: draft
+title: "On the Stage Ghost: Its Apparatus and Management"
+spine: "THE STAGE GHOST · HARTLEY"
+author: "Lucius Hartley, C.E."
+date: { year: 1863, display: "London, 1863" }
+
+stratum: 0
+class: 7
+division: 80
+mark: HAR
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [21.5, 14, 0.8]
+  mass_kg: 0.16
+  binding: "a pamphlet stitched into stiff grey-green paper wrappers, printed by a jobbing printer in the Strand; a folding engraved plate of the apparatus in section, the fold worn through"
+  cover: "Stiff grey-green paper wrappers, the front printed in black with the title in a mixture of tall and fat Victorian typefaces, and below it a small wood-engraving: a stage in section, a sheet of glass leaning across it, and under the boards a little figure lit by a bright cone of light, standing exactly where nobody in the audience could see. The top corner of the front wrapper has been folded down to mark a page and left so."
+  condition: sound
+  colour: "grey-green"
+
+length: excerpt
+yield: { read: 1, shelve: 1 }
+room: little-theatre
+tells: [imprint-checks]
+
+text: |
+  *A paper by Lucius Hartley, C.E., with improvements. London, 1863.*
+
+  Since Professor Pepper showed his ghost at the Polytechnic last Christmas, every manager in London has wanted one, and few understand what they are buying.
+
+  The apparatus is a sheet of plate glass, clean and unframed, set at an angle across the stage. Below the stage stands the actor who is to be the ghost, lit hard by a lime. The audience looks through the glass at the scene, and sees as well the actor below, reflected, standing among the living players as pale as smoke.
+
+  Lower the lime, and the ghost thins and is gone. The glass remains, and nobody sees it.
+
+  The glass should be of the best plate, a quarter of an inch thick, free of bubbles and of the green that cheap glass takes at the edge. A sheet of eight feet by six will cover the largest proscenium in London. It is held by an iron frame at the sides, behind the scenery, and the upper and lower edges are masked by a painted flat and the stage-cloth, so that no gleam of an edge betrays it. Wipe it with a chamois before every night; a thumbprint will show as a ghost of its own, and a very ill-bred one.
+
+  The lime is the whole expense of the thing, and it must be in the charge of a steady man. His beam must lie on the actor below and on nothing else, for a lime that wanders will paint a pale spot on the plaster of the boxes and set the gallery whispering that the ghost has got into the house. I advise that the lime-man be given his place at the first rehearsal and kept in it, and that he be told nothing of the story, so that he cannot be moved by it.
+
+  The actor below stands upon a platform painted black, and must be dressed in white or in pale grey, for the glass gives back no figure that is not lit. A man in a black coat will show as a hole. The actor must also keep to the marked place with great exactness: a step to the left upon the cellar floor is a step of a yard upon the stage, and the ghost that walks through a table is a ghost that will be talked of in the green-room for a week.
+
+  The ghost should speak little. The boards swallow a voice, and a ghost whose words reach the house a half-second behind the lips is a ghost with a bad conscience. Where the ghost must speak, I advise that one of the living players take the words, standing at the place where the ghost appears, and that the ghost only move the mouth. Either arrangement will be found to answer, and the audience will not ask which.
+
+  The living players cannot see the ghost at all. They must be drilled to speak to the place where it will be. This is the hardest part of the management, and the most affecting.
+
+  Rehearse the entrance without the glass first, and mark upon the cellar floor with white chalk the places where the ghost is to stand. Mark upon the stage above, with a chalk of another colour, the places the living players are to look. A company will learn the first in an afternoon and the second in a week, and the second is the one on which the whole effect depends.
+
+  Pay the ghost well. The actor below is the one player in the house who is not called before the curtain, since the curtain would show the ghost to be a man in a cellar. The part is played under the boards for the length of an act, in the cold, with a hard light on the face, and without a cough. I would advise a salary of not less than five-and-twenty shillings the week, and a glass of something warm at the interval.
+
+  A word on accidents. In a house in the north, known to the writer, the glass was mislaid by a scene-shifter who took it for a window and carried it to the paint-room, and the ghost appeared the next night to a stage with nothing before it. The audience, who had been told to expect the ghost, saw a pale gentleman standing in a cellar-hatch with a lamp, and gave the whole cellar a round of applause for its courage. The manager, to his credit, closed the hatch and played the second act.
+
+  Of the price. The apparatus complete, with glass, iron frame, lime and platform, may be fitted to any house of the metropolis for not less than ninety pounds; my improvements, which allow the glass to be swung clear of the stage between the acts in ten seconds, add fifteen. Orders to be addressed to Mr Hartley at the printer’s in the Strand, with the dimensions of the proscenium, and a statement of the number of the company who will have to be taught to look at nothing.
+marginalia:
+  - hand: flett
+    after_paragraph: 3
+    text: "No. Not that. I would rather be read than seen."

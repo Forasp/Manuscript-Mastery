@@ -1,0 +1,69 @@
+schema: 2
+id: hands-the-type-can-read
+kind: book
+status: draft
+title: "Hands the Type Can Read: Advice to Authors on Writing Legibly"
+spine: "HANDS THE TYPE CAN READ"
+author: "the Leipzig Guild of Proofreaders"
+date: { year: 2134, display: "Leipzig, 2134" }
+
+stratum: 3
+divergence: { year: 2058, point: "Movable type is taught to set itself from a manuscript, and compositors become its proofreaders." }
+class: 4
+division: 40
+mark: HAN
+form: ""
+
+language: german
+physical:
+  dimensions_cm: [21, 14, 0.6]
+  mass_kg: 0.1
+  binding: "a slim pamphlet in grown leather the colour of weak tea, saddle-stitched; the Guild’s red correction-mark printed on the front, where it stays faintly warm; HANDS THE TYPE CAN READ on the spine, and the part number in white on a small plate at the head"
+  cover: "Thin, supple grown leather the pale brown of weak tea, smooth as a fingertip and slightly warm, with a faint even grain that never repeats. In the centre of the front, printed in red, the Guild’s correction-mark: a single neat proofreader’s caret with a small loop above it. The red is warmer to the touch than the leather around it. No title on the front. A small plate at the head of the spine carries the part number in white."
+  condition: sound
+  colour: "weak-tea brown"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: scriptorium
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  *Issued by the Leipzig Guild of Proofreaders to authors whose manuscripts will be read and set by the type overnight. We read the proofs in the morning. We would rather be reading your book than the type’s. These are the things that help.*
+
+  **Advice 1. Close your a.** An *a* left open at the top is a *u* to the type, and the type does not stop to ask. Last spring an author wrote that her detective put on his *hat*. The type, reading *hut*, put the detective in one and furnished it, and by chapter six he had taken up beekeeping and solved nothing.
+
+  **Advice 2. Open your u.** The reverse is also true. A *u* closed at the top is an *a*, and a heroine who *must* go to Dresden will find herself on the proof up a *mast*, which the type will rig for her with care and a view of the harbour. We have asked authors to write *must* less often. They will not.
+
+  **Advice 4. Never squeeze a correction between the lines.** The type reads both the struck line and the squeezed one and chooses between them, and it chooses by taste. It prefers the longer, the stranger, and the one with weather in it. If you change your mind, write the paragraph again on a clean leaf. Paper is cheaper than our nights.
+
+  **Advice 5. Write numbers out in words.** A *1* with a hook is a *7* to the type, and a *7* without its bar is a *1*. Uncertain whether the duke had one daughter or seven, the type has been known to settle on four and dress them alike. Write *seven*. The type has never misread a number spelled out, though it has argued with some.
+
+  **Advice 7. Leave no blanks.** An author who leaves a space for a word to be found later will find that it has been found. The type fills a gap with whatever it thinks the sentence wanted, and it is often right, which is worse. Write something in the space, even a bad word. We can mend a bad word. We cannot unread a good one.
+
+  **Advice 9. Cross your t.** An uncrossed t is an l to the type, and the type, finding *lime* where you meant *time*, will not stop at the word: it will plant the lime, give it a garden, and by the morning proof your chapter will smell of citrus. We can correct a letter. We cannot always correct a garden.
+
+  **Advice 10. Say who is speaking.** Where a line of talk is not marked, the type gives it to whichever character it likes best, and it has favourites. In one novel last year it gave every unmarked remark to the gardener, who by the last chapter was running the household and, the author admitted, the book. Mark each speaker, or expect a gardener.
+
+  **Advice 11. Dot your i.** An *i* without its dot is a short stroke, and the type, finding a short stroke beside an *n*, will make it a second *n*, or the front of an *m*, as the line may need. Last winter an author wrote of a *miller’s wife*, and the proof came back with a *minnler’s* wife, whom the printers took to be Dutch. Dot it directly above the stem, and in the middle. A dot struck to the right is a comma, and the type will end the sentence there.
+
+  **Advice 12. Finish your words.** A word that trails off at the end of a line, with its last letter dwindling to a thread, is completed by the type according to its own ideas. An author who let *cattle* fade away at the margin found it reading *cat*, and her herd of forty reduced to one animal, which the type, to make sense of the farm, promoted to master. Make the last letter as firm as the first. We would rather have a short line than a long cat.
+
+  **Advice 14. Do not flourish your capitals.** A loop at the head of a capital is a letter to the type, and a long tail is another. A *T* with a fine curl was read as *Th*, and the heroine, whose name was Teodora, appeared through the whole book as *Theodora*, which she bore with dignity. If your capital begins with an ornament, write it plain for us and ornament it on your own copy, in the evening, at your leisure.
+
+  **Advice 15. Underline nothing.** The type reads a line beneath a word as a word beneath it, and sets both. An author who underlined *never* found it printed in the proof as *never* with a second *never* under it, and the whole sentence read like a promise made by someone about to break it. If you must stress a word, choose a better word.
+
+  **Advice 17. Keep your lines level.** A line that climbs to the right is read by the type as two lines, the second begun early. We have had a proposal of marriage set as a conversation between a man and his own echo, and refused by both. Rule the leaf faintly, or lay a straight card beneath the line as you write, and the type will return to addressing one person at a time.
+
+  **Advice 18. Use one hand to a page.** An author who writes the first half of a page in her morning hand and the second in her tired one gives us two authors, and the type, which has no way of knowing they are one woman, will let them quarrel. In one novel last year the quarrel ran six chapters, and the book is now much admired by people who think it was meant. Write fewer pages, and keep them all in the same temper.
+
+  **Advice 20. Make your full stops round.** A stop made as a dash is a hyphen to the type, and the two sentences on either side are joined into a single long and breathless one that no reader has yet survived. Press the pen down, count one, and lift it. The little round stop is the kindest mark in the hand, and the first the type learned to trust.
+
+  **Advice 21. Do not abbreviate.** The type does not know that *Dr.* is a doctor and not a drive, nor that *St.* is a saint and not a street, and it chooses by the company the word keeps. A doctor in a story last spring was set as a Drive, and his patients were obliged to walk along him to be cured. Write every word out. The type has never complained of being given more to read, and we are paid by the sheet.
+
+  *Last.* Above all, leave the type no room to guess, because it guesses, and it has taste. Our own reports are written in a round, upright, unjoined hand that our grandmothers would have thought fit for a child of eight. That is the hand the type can read. It is a small humility, and it keeps the gardens out.
+variants:
+  - paragraph: 7
+    text: |
+      **Advice 9. Cross your t.** An uncrossed t is an l to the type, and the type, finding *limes* where you meant *times*, will not stop at the word: it will plant the limes, give them an orchard, and by the morning proof your chapter will smell of citrus. We can correct a letter. We cannot always correct an orchard.

@@ -1,0 +1,50 @@
+schema: 2
+id: the-ringers-peal-book
+kind: book
+status: draft
+title: "The Peal-Book of the Ringers of Lirr"
+spine: "THE PEAL-BOOK OF LIRR"
+author: "the Seven Ringers"
+date: { year: null, display: "Lirr, in the belfry, while the sea kept to the foot of the steps" }
+
+stratum: 1
+class: 7
+division: 40
+mark: PEA
+form: ""
+
+language: drowned-tongue
+physical:
+  dimensions_cm: [28, 11, 1.4]
+  mass_kg: 0.3
+  binding: "a tall, narrow ringing-book of the kind kept on a hook in a belfry: thin oak boards covered in tawed white hide, sewn on bell-rope hemp with the knots left showing at the spine; the leaves a stiff, dry paper ruled in four columns, one to a bell; four small gilt bell-marks on the spine that sway when a candle passes; perfectly dry, with no salt-mark anywhere"
+  cover: "A long, narrow book in pale, slightly furred white hide over oak, worn grey where ringers’ hands have taken it down from its hook. A loop of hemp rope is sewn through the top of the spine for the hook. On the front, four bells stamped in gilt in a row from greatest to least, the first as tall as the board is wide, the last no bigger than a thumbnail, each with a short gilt rope hanging from it. The gilt bells seem to rock very slightly in candlelight. Unlike every other book from Lirr, it has no tide-line."
+  condition: sound
+  colour: "white hide"
+
+length: fragment
+yield: { read: 2, shelve: 1 }
+teaches: [music-room:drowned-peal]
+teaches_at: { "music-room:drowned-peal": 3 }
+puzzles: [music-room.drowned-peal]
+room: music-room
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  This is the book of the ringers of Lirr. Seven we are, and four the bells.
+
+  We name them by their size, the greatest first.
+  Grandmother is the greatest. A child can stand up inside her.
+  Ebb is the next. She tolls the tide out.
+  Morrow is the next. She calls the boats at first light.
+  Small is the least. The gulls sit on her frame.
+
+  This is the peal of Lirr, rung at every dusk.
+  Grandmother first, for the drowned, whom the sea has kept.
+  Then Ebb. Then Morrow. Then Small.
+  And Grandmother last, for the living.
+
+  The ropes are untied before the peal and tied after it. A tied rope rings nothing.
+  A ringer who rings out of order has rung for no one. That ringer begins again.
+
+  The sea keeps to the foot of the forty steps, where it belongs. We ring.

@@ -1,0 +1,76 @@
+schema: 2
+id: the-guild-letters-of-the-sworn-scriveners
+kind: book
+status: draft
+title: "The Guild Letters of the Sworn Scriveners of Mainz, for Business the Engine-Men Must Not Read"
+title_original: "Die Gildenbuchstaben der geschworenen Schreiber zu Mainz"
+spine: "GILDE"
+author: "the Wardens of the Sworn Scriveners"
+date: { year: 1529, display: "Mainz, 1529 (the seventy-fourth year since the breaking of the engine)" }
+
+stratum: 2
+divergence: { year: 1455, point: "The printing press is outlawed in Mainz, its presses broken, and the scribes’ guilds keep the book." }
+class: 4
+division: 70
+mark: GUI
+form: ""
+
+language: german
+physical:
+  dimensions_cm: [17, 12, 2.2]
+  mass_kg: 0.45
+  binding: "each part a small book in dark brown calf over thin oak boards, a brass corner-piece on each corner of the upper board, the leaves of heavy parchment; GILDE in blind on the spine, and the part number in arabic on a small plate at the head of the spine"
+  cover: "Dark brown calf stretched tight over oak boards, the grain of the wood just showing through where the leather has worn. Four small brass corner-pieces on the upper board, rubbed bright on their points and dark in their hollows. The parchment leaves are thick and slightly cockled, so the book never quite closes flat. GILDE pressed blind into the spine, and a small plate at its head with the part number."
+  condition: sound
+  colour: "dark brown"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: cipher-cabinet
+tells: [imprint-wrong]
+
+text: |
+  *Set down by the Wardens of the sworn scriveners of Mainz, in the year of grace 1529, the seventy-fourth since the breaking of the engine, for the masters of the guild: of the guild letters, why they are kept, and how.*
+
+  The guild letters are learned at the oath, from a Warden’s hand, and from no book; this book is not that book. Practice-sheets are burned in the Wardens’ presence on the Saturday. An apprentice who keeps one is fined a florin. An apprentice who writes a girl in guild letters is fined two, and the girl is told.
+
+  *Why the guild keeps its own letters.* In a city where every book is written by a hand that can be found, the guild’s own business must be written too, and read by nobody else. Our rolls of fees, our lists of who owes the guild a psalter, our letters to the scriveners of Cologne and Speyer: these go in the guild letters.
+
+  *Of the oath.* The new master lays his hand on the guild’s psalter, in the Wardens’ room, with the shutter closed, and promises to write the guild letters for the guild only, to teach them to no one without the Wardens’ leave, and to forget them on the day he lays down his pen. He is then asked whether he understands. He says that he does. The Wardens do not believe him, and teach him anyway.
+
+  ---
+
+  *Of the engine-men.* It is reported, and we believe it, that there are men in Strasbourg who keep the memory of the engine, and a screw in a cellar, and wait. They buy our waste paper at the Frankfurt fair by the bale, to wrap cheeses in. A man does not pay for wrapping with a written side unless he means to read the written side.
+
+  Let him read it. What reaches him from our waste is the plain matter of our trade: psalms, deeds, the Thursday news. What the guild says of itself, of its money, its masters and its quarrels with the council, it says in letters he cannot read, and he may wrap his cheeses in those with our blessing.
+
+  *How they are taught.* A Warden teaches them to each new master on the day of his oath, in the Wardens’ room, sitting at his elbow, the Warden writing and the master copying beneath, until the master can write a line of them without looking up. Then both sheets go into the grate together. No master owns a copy. He owns his hand.
+
+  *Of the Wardens’ room.* It is a low room over the guild’s cellar, with one window, one table, a grate, and a chest in which are kept the guild’s rolls in the plain hand. It smells of tallow and old coats. The shutter is closed when the guild letters are taught, and open at all other times, so that the city may see the Wardens at their ordinary business, which is very dull.
+
+  ---
+
+  *Of the grate.* The beadle lights the fire in the Wardens’ room at first light every Saturday, winter and summer, for the burning. Each master brings what practice he has made in the week, and it is burned before two Wardens, who watch it go to ash and stir the ash with the poker before they sign the book.
+
+  *Of our letters to Cologne and Speyer.* They go by the carrier of the Rhine, on the Friday boat, sealed in the ordinary way, and are written within in the guild letters, which the Wardens of those cities have by agreement. The Wardens of Cologne answer in the same by the same boat. In forty years no letter has been lost, but three have been late, and each was late by the weather.
+
+  *Of their look.* Of what the letters look like we say only this. A burgher who once saw a sheet of them, through a fault in a master’s shutter, said they looked like a fence after a storm. The Warden who heard it fined the master and not the burgher, it being a burgher’s privilege to be wrong.
+
+  *Of fines.* A sheet of guild letters left on a desk over a Sunday: a florin. Guild letters taught to a wife: three florins, and the wife examined, which she will not enjoy. Guild letters taught to an engine-man: no fine. The guild puts that master out, and then the council, and then the city.
+
+  *Of widows.* A master’s widow who keeps his shop is not taught the guild letters, but she may hire a master who has them, and that master writes what she needs, and nothing but what she needs. She is allowed to know what the letters are for, and not what they are. Two widows of this city have kept their husbands’ shops for twenty years upon that arrangement, and their accounts are the best in the guild.
+
+  *Of the council.* The council has twice asked to see the guild’s rolls. The Wardens twice sent the plain copy, fair and complete in everything the council has a right to know, which is a great deal, and the council went away satisfied. We mention it so that the masters may know that the council’s questions are answered, not refused, and that it is not the Wardens’ way to give the council a quarrel when a fair copy will do.
+
+  ---
+
+  *Of an apprentice.* In the year 1527 an apprentice of the Betzelsgasse, who had learned the guild letters by watching over his master’s shoulder, which is itself a fine, wrote to the daughter of a cooper in the Fischergasse in them: a page of what apprentices write. He was fined for the watching and for the writing, three florins in all, and the girl was told.
+
+  *Of a master who forgot.* In the autumn a master of sixty years, with a good hand and a failing memory, came to a Warden and said that he could no longer recall a line of the guild letters he had written daily for thirty years. The Warden sat at his elbow, as at the oath, and the master wrote it again, and both sheets went into the grate together. The master was not fined. It is no fault to forget what the guild asks you to keep.
+
+  *Of a man at the fair.* At the Frankfurt fair in the Lent term a man stood by our bale of waste paper and bought it, and asked for another at a better price. The Warden who sells our waste has been told to sell it at the price of waste, and to ask nothing, and to say nothing, and to write down the man’s coat. The Warden did so, and the coat was a plain one, of the sort that anyone might wear who did not wish to be remembered.
+
+  The girl, being told, asked to hear the letter. The Warden who had it read it to her in plain German, in her father’s kitchen, with her father present, and found it a very correct letter, well formed and without a blot, and said so. They were married at Martinmas. The guild sent a psalter, in the book hand, unfined.
+
+  Let every master remember that the guild letters keep the guild only so long as nobody wants to read them badly enough. Strasbourg wants to. Be short in them, burn what you write, and do not write girls in them. It makes a Warden read your letters aloud to a cooper, which no Warden has ever enjoyed.

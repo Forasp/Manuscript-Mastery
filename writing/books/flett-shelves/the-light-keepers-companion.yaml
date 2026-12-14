@@ -1,0 +1,64 @@
+schema: 2
+id: the-light-keepers-companion
+kind: book
+status: draft
+review: [orcadian-reader]
+title: "The Light-Keeper’s Companion"
+spine: "1911 · THE LIGHT-KEEPER’S COMPANION · FIRTH"
+author: "William Firth, late Principal Keeper"
+date: { year: 1911, display: "Edinburgh, 1911" }
+
+stratum: 0
+class: 6
+division: 80
+mark: FIR
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [19, 12.5, 1.5]
+  mass_kg: 0.28
+  binding: "a house fair copy: plain sea-grey cloth over boards, the open-hand watermark in every leaf; set page for page as the original small handbook was, with its one plate, a lamp-burner drawn in section, copied in fine line; one pencil note in a margin near the end, added in the house"
+  cover: "A plain board in sea-grey cloth with square corners, a little less new than its neighbours: the fore-edge faintly grey at one place near the back, where the book has been opened often to the same page. Stamped in small plain capitals: THE LIGHT-KEEPER’S COMPANION. Below, smaller: WILLIAM FIRTH. At the foot of the spine, larger than the rest, the year: 1911."
+  condition: sound
+  colour: "sea grey"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: flett-shelves
+tells: [imprint-checks]
+
+text: |
+  *The Light-Keeper’s Companion: being Plain Advice to Young Keepers on the Lamp, the Wick, the Lens, the Journal and the Watch. By William Firth, late Principal Keeper. Edinburgh: printed for the Author, 1911.*
+
+  ## To the Young Keeper
+
+  You have the Instructions, and you will learn them by heart, and you should. This little book is not the Instructions. It is what thirty-one years at five stations taught me that the Instructions leave out, set down by a man who now has a fire in a room that does not move in the wind, and misses the other kind.
+
+  ## The Lamp
+
+  Your lamp is the whole of the station. The tower is only there to hold it up, the dwellings to keep you near it, and you to keep it lit. Come to it clean, every time, and wash your hands of paraffin before you touch the glass.
+
+  ## The Wick
+
+  The Instructions say square. For the inspector, trim square. For yourself, when you have been at it a year and know your flame, take the least nip off each corner, so that the wick is a little rounded across its top. The flame stands up like a tulip then, with no horns at the edges and no smoke, and I have never had a chimney blacken under it. I have trimmed so these thirty years. No inspector ever caught me, and no ship ever complained.
+
+  ## The Lens
+
+  Be gentle with it. It is the costliest thing you will ever be trusted with, and the most easily hurt. Linen and spirits of wine, never grit, never a hurry. Draw the curtains at sunrise, for the sun through that glass will scorch the burner and blind you.
+
+  ---
+
+  ## The Journal
+
+  Write it at the end of the watch, while the watch is in you. Time lit, wind, sea, what was done. Nothing else goes in. The Board reads it, and the Board has no interest in your feelings about the sunset. Keep a pocket-book for those, if you must, and keep it in your pocket.
+
+  ## The Watch
+
+  The watch is the work. All the rest is the getting ready for it. You will sit in the lightroom through the dark, and some nights nothing will pass, and you will keep the light as carefully for nothing as for a fleet, because you cannot know which night is which.
+
+  You will be lonely. I will not pretend otherwise. But here is the best of the trade, and nobody tells you at the start: every watch ends. Some time in the small hours there will be a step on the stair, and your relief will come up with the cold on their coat, and take the light from you without a word, and you will go down to your bed. In thirty-one years I never once kept a watch that nobody came to take. It is a thing to hold on to, at three in the morning, with the wind at the glass.
+marginalia:
+  - hand: flett
+    after_paragraph: 14
+    text: "House-year 57. The study door opened, as I knew it would once the house had finished me. Page 14: square, not rounded. Firth is wrong about the wick, and lucky in the inspectors. Not wrong about this. Someone always came up the stair to take my watch. This one I am keeping for you to take."

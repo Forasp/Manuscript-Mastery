@@ -1,0 +1,80 @@
+schema: 2
+id: letters-about-the-grey-heron-3
+kind: book
+status: draft
+title: "Letters about the Grey Heron, an Oil-Mill on the Zaan That Has Begun to Think, Part 3: 2149, Opinions"
+spine: "THE MILL"
+author: "Marrit Kooijman, miller of the Grey Heron at Westzaan"
+date: { year: 2149, display: "Westzaan, 2149" }
+
+stratum: 3
+divergence: { year: 2073, point: "Ploughs and mills are given small minds, and farm children are set to teach them manners." }
+class: 6
+division: 65
+mark: KOO
+form: ""
+
+language: dutch
+physical:
+  dimensions_cm: [21, 14, 1.3]
+  mass_kg: 0.32
+  binding: "the third of three slim books in boards of grown linen-leather the colour of linseed cake, a pale brown, a small heron pressed into the front; the leaves of a grown paper that smells faintly of oil, the letters copied in a plain round print that lies a little differently at each reading; a child’s folded sheet tipped in at the back; THE MILL in black on the spine, and the volume number (3.1 to 3.19) in arabic on a small plate at the head of the spine"
+  cover: "A slim book in boards of a soft, close-woven grown leather, pale brown and faintly speckled like a broken cake of pressed linseed, a little thicker than its fellows for the folded sheet tipped in at the back. Pressed into the front, small and low, a heron standing on one leg among three strokes of reed, its wings half open. A paper label at the foot, typed: M. KOOIJMAN · 2149."
+  condition: sound
+  colour: "fawn"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: letters-about-the-grey-heron, index: 3, of: 3 }
+room: automaton-workshop
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  *Westzaan, 20 January 2149.* Dear Mevrouw Smit, the Heron has opinions now, and gives them. It thinks the barge from Wormerveer comes too early and the seed merchant too late. It thinks the gulls on the cap are rude. It thinks Pieter’s new coat is a very good colour, and Pieter has told the whole class so.
+
+  *3 February.* Your letter asked what it thinks of the school. I asked it. It thought for the length of a pressing and said the school is ‘small and loud and ours’. I have chalked that on the beam beside ‘that is the use’. The beam is filling up.
+
+  *3 March.* It divides the wind now into four sorts, by the feel of the sails: the good west; the gusty south-west, which scorches the meal; the north, which is honest; and the north-easter, which it calls by a word the children taught it and you would not like. I have asked them to teach it another. They say there is no other.
+
+  ---
+
+  *31 March.* A man from the Board came to look at the new small minds of the district, and asked the Heron what it is for. It said: ‘Oil. And cake for the cows. And the floors.’ He wrote down ‘oil’. The Heron asked me afterwards whether he had written down the cows. I said I did not think so. It has an opinion of the Board now.
+
+  *12 May.* Daan, who is the tallest in the class and no longer afraid on the stage, comes up on Saturdays to help me with the sail-cloths. The Heron tells him the wind before he goes out, and he tells the Heron what the weather is doing on the far side of the dyke. They argue about the clouds. I do not take part.
+
+  *16 June.* Eight days pressing without a stop, the best week of oil in my time here. The Heron asked whether it might send a bottle to the school. It did not say please. Then it said please. Then it said that please was for asking, and this was more of a giving. Lieke told it ‘here you are’. It has said ‘here you are’ about everything since.
+
+  *7 July.* The school is on holiday, and the Heron has asked when the children come back about forty times a day, with every sort of politeness it knows. I told it the end of August. It asked whether that was long, and I said it was seven Saturdays. It counted them on the stampers, a Saturday to a fall, until the wind dropped and it lost its place and had to start again.
+
+  *4 August.* A barge from Wormerveer ran onto the shallows below the mill in the night, and the Heron called me down with its word ‘loud’, which was meant for the stampers and which it now uses for anything urgent. We got the barge off at first light with four men and a pole. Afterwards the Heron asked whether the barge had been frightened. The bargeman said a little, and the Heron said it was glad, and then said that was a strange thing to be glad of. I told it that it was not strange, and not wrong.
+
+  *27 August.* The school opened on Monday, and Pieter came up before anyone else to report that his coat no longer fits. The Heron asked to see it, and was shown it, held up to the little eye by the stage door. It has given the opinion that the coat did well. Pieter wore it for the whole lesson anyway, with the sleeves at his elbows.
+
+  ---
+
+  *6 October.* The autumn rains came in on Monday, and Lieke said it was time for the future. I let her, though the leaflet is so careful about it that I was afraid. The Heron learned ‘tomorrow’ in a quarter of an hour. Its first tomorrow was a wet one: ‘Tomorrow it rains.’ It was right, and very pleased to be right.
+
+  *13 October.* Then it began to ask about tomorrow: whether the wind would come, whether too much, whether the seed would come by barge, whether the stampers would last the winter. It pressed badly and did not sleep, and I sat up on the stone floor with my hand on the post and told it I did not know. That was not the right answer.
+
+  *14 October.* Lieke came up the next evening, with her mother and a torch, and sat on the stone floor and taught it ‘perhaps’. Perhaps the wind will come. Perhaps it will not. Perhaps the seed will be thin, and the Heron will press it anyway, and it will be oil. It slept that night. So did I.
+
+  *20 October.* With ‘perhaps’ came ‘if’. If the wind comes we press, and if it does not we mend. It says this to itself while the sails are stopped, quite quietly, and I leave it to say it. Mending is the part of the work it likes best, because mending is certain.
+
+  *29 October.* Daan came up with an old oil-can with a hole in it and asked the Heron whether oil is still oil once it has gone through a hole. The Heron said that depends on where it goes next. Daan said that was exactly what his mother said. They have agreed to ask Lieke.
+
+  ---
+
+  *3 November.* Now it has asked about the other mills: whether there are any, whether they press, whether they think. I said there were a great many. It asked to be told about them, all of them. The children have divided the Zaan between them, and come up each week with a mill each.
+
+  *24 November.* So far: a sawmill at the bend, which saws timber and does not think, and which the Heron pities; a paint mill down the river, which grinds colours and thinks a little, and is shy; and a mustard mill that the children say smells wonderful, about which the Heron has no opinion at all, never having smelled anything. Pieter is trying to describe mustard.
+
+  *1 December.* The first hard frost, and the cap would not turn on its curb for the ice, so I went up the ladders with a kettle, as my father did. I told the Heron what I was about to do before I did it, and it said ‘yes’. When the cap came round into the wind it said ‘thank you’, and then, before I could answer, ‘for the kettle’, which was a reason I had not taught it. I took the kettle down again and said nothing, in case I spoiled it.
+
+  *9 December.* A letter came from the Board asking every miller in the district for ‘the number of opinions held by the machine, to the nearest ten’. I wrote that the Heron has had as many as it has had mornings, that some it has changed, and that I cannot count the ones it keeps to itself. The Heron asked what I had put, and I read it the letter back. It said I might put ‘many’, and that the Board could count them if it wished.
+
+  *15 December, the last lesson of the year.* Daan asked the Heron, for the class, what it thought of the other mills, now that it had been told about them. It said there were a great many, and perhaps some of them were frightened of their sails, and somebody should tell them the sails are their own. Lieke has written that down. I enclose it.
+variants:
+  - paragraph: 1
+    text: |
+      *Westzaan, 20 January 2149.* Dear Mevrouw Smit, the Heron has opinions now, and gives them. It thinks the barge from Wormerveer comes too early and the seed merchant too late. It thinks the gulls on the cap are rude. It thinks Pieter’s new coat is a very good colour, and Pieter has told the whole school so.

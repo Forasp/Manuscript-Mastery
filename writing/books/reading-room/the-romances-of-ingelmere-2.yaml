@@ -1,0 +1,65 @@
+schema: 2
+id: the-romances-of-ingelmere-2
+kind: book
+status: draft
+title: "The Romances of Ingelmere, Part II"
+spine: "INGELMERE · II"
+author: "Anonymous, a clerk of Reading"
+date: { year: 1230, display: "Reading, c. 1230", approx: true }
+
+stratum: 0
+class: 8
+division: 40
+mark: ING
+form: ""
+
+language: anglo-norman
+physical:
+  dimensions_cm: [26, 18, 3.5]
+  mass_kg: 1.2
+  binding: "vellum leaves sewn on thongs into oak boards, covered in white alum-tawed skin gone the colour of oatmeal; a strap-and-pin fastening, the strap of tawed skin, the pin of brass; a vellum plate at the head of the spine for the volume numeral in red roman, the branch named in red at the head of its first leaf"
+  cover: "Thick oak boards under creamy alum-tawed skin, a long pale scuff across the front where it was once dragged over stone. The tawed strap is knotted where it broke and was mended. Inked very small near the head in red, a round shield woven of reeds. A pale vellum plate at the head of the spine."
+  condition: worn
+  colour: "oatmeal white"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+set: { id: the-romances-of-ingelmere, index: 2, of: 3 }
+room: reading-room
+tells: [imprint-checks]
+
+text: |
+  ## Here begins the fourth branch, which is of the Knight of the Reeds
+  Now the tale says that the steward of Ingelmere was named Wymund, and that he counted everything: the eels in the weirs, the candles in the chapel, the arches of the causeway, which he had counted every morning for twenty years in case one should be missing.
+
+  He came on the two knights from the water side, softly, with his oars wrapped in sacking. And he found Sir Amaury asleep upon the first arch with his sword across his knees, and the stranger knight awake upon the bank, and in his hands a shield he had woven of green reeds while he waited, very close and fine, with a heron worked upon it in the brown reed-heads.
+
+  “Sir,” said Wymund, “that is a good shield for a man with no name.” “It is a poor shield,” said the knight, “for a spear. But I had nothing else to do with my hands, and it is my device now, and the herons do not mind it.”
+
+  ---
+
+  Then the steward considered a long while, as was his way. And at last he said: “The custom of this causeway is that no man crosses the arches unnamed. Of the lake there is no custom at all; I have looked. Get into my boat.” And the Knight of the Reeds got into the boat, and the steward rowed him to the castle, and Sir Amaury slept on.
+
+  Now the tale says that Wymund set the stranger down at the water-gate, where no knight had ever been landed before, and fed him in the kitchen among the scullions, since there was no other hall that would yet have him. And while the knight ate, the steward sat across the board and counted the reed-heads on the shield, from habit, and found there were three hundred and nine. “It is a heron’s number,” said the cook, who was no scholar, “for nine arches and thirty hundreds of the water.” Wymund said that it was not, but he wrote it in his book.
+
+  When he woke and found the bank empty, and heard where the stranger was, Sir Amaury came before the lady in a great anger, and said the steward had made the custom a fool. “No,” said Dame Aelis. “He has read it to the letter, which is harder. Sir Knight of the Reeds, what will you do in Ingelmere, since you came in by no arch?”
+
+  “Lady,” said he, “keep the water. You have nine knights for the stone and none for the lake, and the lake is the greater part of your kingdom.” And so he did, in a boat of his own building, all the years that the tale has yet to tell.
+
+  The boat he made in forty days upon the strand below the castle, of alder from the north shore, which the carpenters said would rot, and which he said would be wet in any case. Wymund lent him a roll of old sail and nine pounds of tallow, and asked in return that the boat be entered in the book of the castle goods, since he would not have a thing afloat on Ingelmere that was not counted. The knight said that a boat could be counted as well from the water as from the strand. Wymund entered it, and was glad of the answer.
+
+  Now the tale says that in the first month of his keeping the Knight of the Reeds rowed the whole circuit of the lake, which no one in the castle had done in the memory of the oldest scullion. He found three weirs that had no keeper, and a fourth that had been keeper of nothing for so long that the eels kept it. He found the Little Island, where the willows grew thick and the herons bred, and he did not land there, but left upon the shingle a loaf of bread, as one leaves it at a stranger’s door. Wymund said afterward that the loaf was gone by noon, and that this was the most that could be said for any gift.
+
+  But among the eight other knights of the Arches there was much laughing, for a knight who guarded water seemed to them a knight who guarded nothing. Sir Odo of the First Arch asked him, in the hall, whether he drew his sword on the fishes, and Sir Roger of the Sixth asked whether the lake had yet given him its name. “Not yet,” said the Knight of the Reeds, “and I have not asked it for mine.” And the hall, which had meant to be cruel, was only quiet, and Sir Odo passed him the salt, with the hand on his better side.
+
+  Then Sir Amaury, who had been the longest angry, came down one evening to the strand where the new boat lay, and stood by it a good while with his hands behind him. “I held the causeway for you three nights,” he said at last, “and slept through the fourth, and I would have you know it was the first time. I do not forgive the boat.” And he took from his own belt the little leather bag of pitch that every knight of the Arches carries for his harness, and laid it on the stern, and went up the hill without waiting to be thanked.
+
+  The tale leaves the strand here and turns to the first autumn, when a pedlar’s skiff, heavy with pots from Chirbury, was caught by the wind at the middle of the lake and turned over. The Knight of the Reeds came to it with four strokes and drew the pedlar out by the collar, dripping, with half a pot in either hand. “Whose man are you,” said the pedlar, when he could speak, “and what shall I tell them at Chirbury who saved me?” “Tell them it was the reeds,” said the knight; and so he was called, in every village round the water, long before anyone at the castle had thought to write it down.
+
+  Now the lady of Ingelmere heard of the pedlar, and of the pots, and sent for the knight to her tower, where no man of the water had climbed before. She did not ask him his name, but gave him a horn cut from the wing-bone of a heron that had died of age, and said that its note would carry over the lake as far as the farther shore and no farther. “That is the bound of your keeping,” said Dame Aelis; “beyond the horn’s call the lake is the Severn’s affair.” And the knight bowed, and put it to his lips upon the stair, and the whole castle heard it, and the herons on the Little Island lifted and settled again.
+
+  And on the feast of Saint Martin the chaplain of the castle came down to the strand with a pail of holy water, to bless the boat, which had floated eleven weeks without it. “It has done very well unblessed,” said the knight, courteously. “So has the lake,” said the chaplain, “and I bless that every year.” Then he walked the length of the hull, sprinkling, and the knight rowed him round the castle rock, which the chaplain found he enjoyed, though he said afterwards that a priest should not like water so well.
+
+  ---
+
+  And it is said that from that time there were ten herons at Ingelmere, and the lady counted them each morning from her tower, and was content; though Wymund the steward, who counted also, said there were eleven, and would not be moved from it, and was seldom wrong either.

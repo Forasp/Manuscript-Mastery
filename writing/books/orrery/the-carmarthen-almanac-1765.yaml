@@ -1,0 +1,76 @@
+schema: 2
+id: the-carmarthen-almanac-1765
+kind: book
+status: draft
+review: [welsh-reader]
+title: "The Carmarthen Almanac, Part III: for the Year 1765"
+title_original: "Almanac Caerfyrddin am y Flwyddyn 1765"
+spine: "CARMARTHEN"
+author: "Dafydd Gethin, philomath, of Llanllwni"
+date: { year: 1765, display: "Carmarthen, 1764, for the year 1765" }
+
+stratum: 0
+class: 5
+division: 35
+mark: GET
+form: ""
+
+language: welsh
+physical:
+  dimensions_cm: [16, 10, 0.5]
+  mass_kg: 0.04
+  binding: "a small stab-stitched almanac of thirty-two pages in a stiff paper wrapper dyed buff, the dye uneven and darker at the foot, with the woodcut of the sun and the moon with faces; CARMARTHEN on a paper label, and the volume numeral (III.1 to III.19) in roman on a small paper plate at the head of the spine"
+  cover: "A thin almanac in a stiff buff wrapper, the dye pooled darker along the lower edge as if it was hung to dry the wrong way up. The woodcut of the sun and the moon with faces, the block a little more worn this year, so that the moon’s smile has nearly gone. ALMANAC CAERFYRDDIN 1765 beneath. Someone has pricked a row of pin-holes along the March page edge, one for each sowing."
+  condition: worn
+  colour: "buff"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+set: { id: the-carmarthen-almanac, index: 3, of: 4 }
+room: orrery
+tells: [imprint-checks]
+
+text: |
+  *The Carmarthen Almanac for 1765, the first after Leap Year, calculated for the meridian of Carmarthen by Dafydd Gethin, philomath, of Llanllwni.* IONAWR, January, hath thirty-one days. Full moon the 7th, at six in the morning; new the 21st, in the forenoon. Hen Galan the 12th. This year no eclipse that we shall see, and I am sorry for it, for the last one sold well.
+
+  *The Price of this Almanac.* Three halfpence plain, twopence stitched, and twopence-halfpenny with the woodcut coloured, which I do myself, with a feather, at the kitchen table. Those who cannot find the money may bring eggs, or a pound of butter, or a day’s thatching, and I shall be glad of any of them. Those who borrow it from a neighbour are asked to return it before the neighbour has finished reading, which is a thing that has never yet happened.
+
+  CHWEFROR, February, hath twenty-eight days. Full moon the 5th, late at night; new the 19th, later still. Old Candlemas the 13th: half your hay and half your turf should be left, or you will be buying both from your neighbour in April at his price. The verse this month is to the hearth, and to the person who gets up first to rake it.
+
+  MAWRTH, March, hath thirty-one days. Full moon the 7th and new the 21st, each at one after noon. Gŵyl Ddewi the 1st. When the mountain above Llanllwni puts on its cap of cloud by morning, it will rain by dinner; when the cap is off by noon, sow. I have kept a book of this for twelve years and it is right more often than I am.
+
+  *A Letter from a Reader at Llandovery.* Sir, you write that the cap of cloud on your own hill does not foretell the rain, and that it rained at Llandovery the whole of last Whitsun though the cap was off by noon. I answer that your hill is not my hill, sir, and that I never said otherwise. Every hill keeps its own book, and a man had better keep one for his own than borrow mine. I should be glad to see yours in a dozen years.
+
+  ---
+
+  EBRILL, April, hath thirty days. Full moon the 6th, in the first hour; new the 20th, at four in the morning. The old Lady Day the 5th. Easter Day the 7th. Drovers out. A reader at Llandeilo asks why the moon is sometimes in the sky by day. Because she is up, sir, and the sun is too bright to let you notice. Look for her this month on the mornings after the full.
+
+  MAI, May, hath thirty-one days. Full moon the 5th, in the morning; new the 19th, at seven in the evening. Old May Day the 12th. Hiring. A good servant asks what the work is; a bad one asks what the dinner is; a wise one asks both and listens to the second answer. The verse is to the hawthorn, which flowers on the old May Day and has never heard of the new one.
+
+  MEHEFIN, June, hath thirty days. Full moon the 3rd, at five after noon; new the 18th, at ten in the morning. Shearing. Salmon on the Towy: the coracle-men out in the dark of the moon, about the 18th. Do not stand on the bank with a lantern to watch them, as the gentry do. The salmon watch too.
+
+  *Rates of Carriage, as the carriers have agreed them this year.* Carmarthen to Llandeilo, a horse-load of goods, sixpence; Carmarthen to Lampeter, ninepence; Carmarthen to Llanybydder, eightpence. A box of books, the same as a load of cheese, which is a comparison the booksellers make of their own accord. Across the Towy by the ferry, a person a halfpenny and a cow a penny, and a drover with his whole drove by bargain, which means by shouting.
+
+  ---
+
+  GORFFENNAF, July, hath thirty-one days. Full moon the 2nd, before midnight; new the 18th, at one in the morning. Old Midsummer the 5th. Hay, if there is weather for it. Spring tides at the bar the 4th and the 20th. The verse is to the swallow that builds in the cow-house, for luck, and leaves its dirt, for balance.
+
+  *Of the Ferry and the Ford.* In high summer the Towy may be crossed at the ford above the town when the water is no higher than the stones the children use, and not otherwise. The ferrymen know this and will tell you, for a penny, that you should have come last week. A stranger who is told the river is fordable by a man standing on the other bank is advised to ask the man how he got there.
+
+  AWST, August, hath thirty-one days and two full moons: the 1st in the morning, and the 30th at four after noon. New the 16th, in the afternoon. Gŵyl Awst the 1st. Reaping. When the reapers ask for the last sheaf to be plaited and hung, plait it and hang it; it costs a straw.
+
+  *Of the Fairs.* Carmarthen holds its fairs at four seasons of the year, and the one at the back end is the great one for black cattle. At Llandeilo there is a fair at the foot of the hill early in the summer, and at Llanllwni, a small one, soon after the last sheaf is in. I give no dates, for the dates are the fairs’ own business and change with the saints. A man who goes to a fair to buy will be sold to; a man who goes to sell will be bought from; and a man who goes to look will be asked for his opinion by both.
+
+  MEDI, September, hath thirty days. New moon the 15th, in the morning; full the 29th, at three in the morning, the harvest moon, late this year, so the oats in the hills will have her. The drovers at Barnet. I hear the black cattle fetched a better price than last year, and I hope it is true, for I have been paid for this almanac in promises since June.
+
+  *A Receipt for a Cow after Calving.* Give her a warm mash of oatmeal and a handful of the green stuff from the garden bed, and a quart of ale warmed, with a little ginger in it. Keep her in the house for three nights and let nobody shout at her. If she will not take the mash, do not blame the cow, but look to the mash. The receipt is my grandmother’s, and the cow that tested it lived another fourteen years.
+
+  ---
+
+  HYDREF, October, hath thirty-one days. New moon the 14th, in the afternoon; full the 28th, in the evening. Old Michaelmas the 10th. Lime the land. Mend the thatch before the gales, and the drover’s boots, and your temper with the drover, who has been to London and will tell you so till Christmas.
+
+  *Sayings of the Hearth, collected by the author’s grandmother and delivered to him in no particular order.* A pot watched is a pot ill-served. A cold hearth in the morning means a late riser in the house, and a hot one at night means an early. The hen that crows is worth less than the hen that lays, and the cock that lays is worth most of all. She had many more, and I regret to say that I never wrote them down, but she still repeats them at supper.
+
+  TACHWEDD, November, hath thirty days. New moon the 13th, before day; full the 27th, in the forenoon. Calan Gaeaf the 12th: the winter begins by the old reckoning, and the cattle come in. The verse is to the long nights, and was written by one, with a rush-light in a potato for a candlestick.
+
+  RHAGFYR, December, hath thirty-one days. New moon the 12th, at two after noon; full the 27th, early. The plygain on Christmas morning. Hang this little book on the nail by the door, and when the year is out, light the fire with it or wrap the butter. Either way, it has done its work, and so, reader, have you.

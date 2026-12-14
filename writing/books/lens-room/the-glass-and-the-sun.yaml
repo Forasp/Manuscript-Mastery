@@ -1,0 +1,74 @@
+schema: 2
+id: the-glass-and-the-sun
+kind: book
+status: draft
+title: "The Glass and the Sun: a Gardener’s Directions for the Pinery and the Orangery"
+spine: "GLASS AND SUN"
+author: "Josiah Tunnicliffe, gardener to a house in Nottinghamshire"
+date: { year: 1767, display: "Newark, 1767" }
+
+stratum: 0
+class: 6
+division: 55
+mark: TUN
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [19, 12, 0.9]
+  mass_kg: 0.2
+  binding: "each volume a slim octavo in marbled boards of brown and cream with a brown calf spine, printed on a provincial press on rough laid paper, a small woodcut of a pineapple on each title-page; GLASS AND SUN in gilt on the spine, and the part numeral in roman on a small plate at the head of the spine"
+  cover: "A slim octavo in marbled boards, a pattern of brown and cream veins like a polished table-top, rubbed pale at the corners, with a brown calf spine. On the front board a small printed paper label: THE GLASS AND THE SUN, and under it a tiny woodcut pineapple, its crown of leaves drawn in three strokes. A faint bloom of damp at the lower edge, as if the book once lived on a potting-shed shelf."
+  condition: worn
+  colour: "brown and cream"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: lens-room
+tells: [imprint-checks]
+
+text: |
+  *To the gentlemen and gardeners of the cold counties, from one who has raised pines for his master’s table these twenty years, north of the Trent.* The London books are written for a softer sun than ours, and are wrong here. This book is about the glass, for after the tan-pit, the glass is the whole of a pinery.
+
+  Set your lights sloping to meet the sun at noon in the dead of the year, for that is when you want him most and get him least. In this county that is steeper than the books from London say. Clean the glass every week. A pane of soot is a pane of night, and a pine sulks under it.
+
+  At Newark on the shortest day the sun at noon stands not fourteen degrees above the horizon. Glass to meet him square would stand nearly upright, which no frame will bear and no rain will run off. So we take a middle way. Mine stand steeper than the London pitch by a good hand’s breadth on the quadrant. In June he is high and there is sun to spare, and I do not grudge it.
+
+  ---
+
+  The pinery faces south, and not a point east or west of it, whatever the lie of the garden. The back is a wall, whitened, to give back what light falls on it. The ends are glazed, for the morning and evening sun come in there, and in March a pine will lean toward a morning like a dog toward its dinner.
+
+  The wall behind should be whitewashed every spring, before the pines are shifted, with lime and a little size. Soot and rain streak it by autumn, and the glare of a clean wall in April is a thing to see: the whole house is lit a second time from behind. I have known a gardener say that a black wall was warmer. It may be, and the pines are paler for it.
+
+  Crown glass, if your master will pay for it. It is thinner and clearer, cut from the great round tables the glass-houses spin, and the knob in the middle goes to cottage windows. The common sort is cheaper, darker and full of streaks, and every streak is a little shade. A house glazed in the common sort ripens a month behind its neighbour.
+
+  Panes small, and lapped like slates, each over the head of the one below, so that the rain runs down and out. Keep the laps narrow. A wide lap holds water and dirt in a line across the light, and the line will be on the leaves within a month, as if drawn with a ruler.
+
+  The sashes are of deal, painted white with lead every third year, and bedded in a putty of whiting and linseed oil. A sash that leaks lets in the rain, and the rain brings the green slime that clouds the glass from within. The estate carpenter, who makes them in the shed by the kitchen-garden, has a very good opinion of his own joints, and I let him have it. A sash that fits is worth a good opinion.
+
+  ---
+
+  The cleaning. Soot from the house chimneys and the stove, bird-lime, the dust off the walks. Every week, with a soft brush and rain-water, and a wash-leather after. Lay boards across the lights and kneel on those; a boy who stands on the bars goes through them. Do the inside also, for the damp films it in winter, and the inside is where the pines can see.
+
+  A thin wash of whiting and water over the glass in the fiercest weeks of summer, laid on with a brush and rubbed off again in September, saves the leaves from the noon sun when the house must be left shut. It is the one time in the year when I choose a dirty pane. The boys like it, since it is permitted. It makes a great mess of the walks, which they do not like.
+
+  The sashes. On a bright morning in spring open the top sashes a hand’s breadth, and close them by two. The sun will scald a shut house in March as surely as the frost will kill an open one in November. Never let cold air fall straight on the plants. Open from the top, and let the warm go out above them.
+
+  The year in a pinery begins in autumn, with the glass. When the last fruit is cut, the lights are taken off one at a time and looked over for rot, the panes washed and the bars scraped and painted where they need it. By Lady Day all are back on and the sun has begun to climb. I have never started later than October, and I have never regretted it.
+
+  Mats and shutters. At sundown let down the mats over the lights, and in hard frost put up the shutters as well. Take all off at sunrise, before you have your breakfast, for the first sun of a winter morning is worth more to a pine than the whole of the afternoon. I had a boy who left them till noon. He is a carter now, and better at it.
+
+  The Trent mist lies along our low ground from October into February, and some mornings it does not lift till noon. On those days there is no sun to meet and no use in opening a sash, and I leave the house to itself and go and see to the tan. The pines do not seem to mind a week of mist so long as the glass is clean at the end of it. A house that is dirty and misted is dirty twice.
+
+  ---
+
+  The orangery is another matter. Its windows are tall, to the south, and its roof is slate, as an orangery’s must be, for the trees want shelter in winter more than they want sun. Inside shutters for the coldest nights. In May the orange trees go out in their tubs, carried on poles by four men, and stand on the gravel all summer, and come in at the first frost.
+
+  A lady from the Hall walked down the garden last Michaelmas, under a parasol, with the master’s sister, and asked why one end of the glass was clear and the other cloudy. I explained that the cloudy end had not been cleaned that morning, and the clear end had. She said she had always thought it was the fashion. The master’s sister did not laugh until they were out of earshot, and then I heard her.
+
+  The hail. A July evening, the year before last, a storm out of the west with stones the size of a thrush’s egg. I ran to let down the mats and was too late for half the house. Seven score panes broken by the time it passed, and I counted them by a candle-lantern. The glazier came out from Newark at five next morning. Not a pine lost, but I was a fortnight forgiving the weather.
+
+  The glazier’s bill for the hail came to eleven pounds, which the master paid without a word. The next year there was a bill for a new set of lights for the orangery, which he paid with several. I put the first against the weather and the second against the carpenter. A pane of crown glass, set, costs about as much as a day’s labour, and I have six hundred and more of them, an amount no steward likes to look at.
+
+  A gardener under glass is a servant of the sun with very little say in the matter. He comes and goes as he likes, and all I can do is set the glass to meet him, keep it clean, and be at the mats at sundown. At Christmas a pine goes in to my master’s table on a silver dish, and nobody there thinks of the glass. That is how it should be.

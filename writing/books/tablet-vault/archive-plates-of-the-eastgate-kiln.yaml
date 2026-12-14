@@ -1,0 +1,72 @@
+schema: 2
+id: archive-plates-of-the-eastgate-kiln
+kind: book
+status: draft
+title: "Archive Plates of the Eastgate Kiln, Series 2: Weardale"
+spine: "CERAMIC"
+author: "the Weardale Fired Record, at Eastgate"
+date: { year: 2214, display: "Eastgate, 2214" }
+
+stratum: 3
+divergence: { year: 2036, point: "Recorded music is lost in the long data-rot, and all music becomes live again." }
+class: 9
+division: 10
+mark: EAS
+form: t
+
+language: english
+physical:
+  dimensions_cm: [22, 22, 2]
+  mass_kg: 1.4
+  binding: "none: three square plates of rust-red terracotta, fired hard but unglazed, the lettering pressed in with hand-cut type and filled with white slip, the three kept standing in a slotted crate of pine; a stamp in one corner, a dale with a kiln-chimney, and CERAMIC pressed beside it with an edition star; each plate’s number pressed small under the stamp; the third plate a shade paler than the others, from a later firing"
+  cover: "A square tile of rust-red terracotta, rough to the touch and matt, a little uneven at the edges where it was cut from the slab by hand. Lines of plain lettering are pressed into it and filled with white slip, so that they stand out pale against the red. In one corner a small stamp: a dale between two hills with a kiln-chimney in it, and beside it CERAMIC and a little star. Its top corner is pierced with a small round hole, cleanly made."
+  condition: sound
+  colour: "rust red"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+rewrite_of: ceramic-archive-plates
+room: tablet-vault
+tells: [text-rearranges]
+
+text: |
+  **Plate 2.4.** Eastgate, for the dale, 2212. *One plate a year, terracotta, our own clay from the Swinhope bank. It will last as long as we look after it. Corbridge fires for eternity. We fire for Weardale, which is nearer.*
+
+  The fiddlers played the fell road open after the snow: four of them and a borrowed accordion, from Cowshill up to the county line, two days in a north wind, until the council sent the plough out to see what the noise was. The road was open by the Friday. The council says it was the plough.
+
+  A drive found in a byre at Westgate, under the hay, the last in the dale as far as anyone knows. Nothing on it but a recipe for a ginger loaf, from a woman nobody remembers. We fired the recipe on the back of this plate and put the drive in the Wear, as is now the custom. The loaf is good.
+
+  The Swinhope bank gave a good seam this spring, grey under the red, and the potter says it is the best he has dug in thirty years. He has said so every spring for thirty years, and the plates have not been worse for it. The kiln was fired on the Tuesday and the plate came out whole, which the potter puts down to the clay and everyone else puts down to the potter.
+
+  Stanhope fair was wet and well attended. Nine fiddlers played on the Tuesday morning in the market place under the one dry awning, taking turns to stand in the dry, and the sheep-judge gave a ribbon for the tunes, there being no class for them. The ribbon was divided. We record that nobody complained, which at Stanhope fair is itself a thing to record.
+
+  The post-horn that hung unblown in the Cowshill inn for sixty years was sounded at hay-time, and found to be in tune with the church bell at Westgate. Nobody had known it. The landlord has been asked what else hangs on his walls, and says nothing else, and has been asked again.
+
+  ---
+
+  **Plate 2.5.** Eastgate, 2213. The miners’ old chapel at Ireshopeburn, empty longer than anyone can say, is a dance-hall now. The roof mended by subscription, the long benches put round the walls for sitting out. On the first night the floor was found to have a spring in it that nobody had suspected, and the fiddlers played to it.
+
+  Clayhold sent its inspector up the dale in June to look at our plates. She held one to the window, tapped it, and said it was very honest clay. We gave her tea. She said ever-clay rings like glass. We said ours rings like a plate. She wrote something down. We were polite as well.
+
+  Births in the dale, nine. Licensed rain on time, which the weather office asks to have recorded. It is recorded. Nothing lost this year that we know of. Clayhold writes that every year. We have written it this once, to see how it feels.
+
+  The dale’s wells were cleaned in May by subscription, Rookhope first and Stanhope last, and a licence for the rain was posted at each head on the day. The weather office sent a man with a jar to measure it. The rain came on the Thursday as licensed, to the hour, and the man was kept dry in the Ireshopeburn dance-hall until it was over, where he was asked to stand up for a dance, and did.
+
+  Old Mrs Ridley of Daddry Shield asked whether the plate would carry her mother’s stew. It will, and is fired on the back, beside the loaf. She came down to the kiln on the day to see it done, and stood by with her arms folded, and said that it was well enough, which for Mrs Ridley is a speech. The stew is said to be better than the loaf, and the loaf is good.
+
+  Plate 2.5 would have gone a hand taller if the slab had allowed it. The slab did not. The lines are therefore set closer, and a reader with good eyes will find them, and a reader without will find the stamp, which is large and says Eastgate. Clayhold’s plates, we hear, are cut so large that the lettering can be read from a cart.
+
+  ---
+
+  **Plate 2.6, second firing.** Eastgate, 2214. *The first plate 2.6 went in the river before it reached the store. This is the plate we made instead, and the first thing on it is what happened to the other one.*
+
+  Plate 2.6. Dropped in the Wear at the Eastgate ford by the man carrying it to the store. He went in after it. So did the dog. The river kept the plate. We fired it again from what we all remembered. It is not the same plate. Nobody agrees what the old one said.
+
+  What we agree it said: the fiddlers at Stanhope fair, a wet back-end, the Frosterley bridge mended. What we do not: whether the births were ten or a dozen, whether the dog was on it, and whether it said that nothing was lost. Whatever it said, this one says the plate was.
+
+  Plate 2.6 came out of its second firing a shade paler than the others, the clay taking the heat differently from the second digging, and it stands at the end of the crate like a late guest. The potter says it will darken. It has been put in the crate between the others where it can be seen to be there. Nobody is asked which plate is the original, there being only the one.
+
+  The dog is on the second firing because the dog was there, and the man asked to be left out. We have kept the dog and left the man’s name off, as he asked. The dog has been down to the store since, to look at the plate. It sat in front of it for a time, and went home.
+variants:
+  - { paragraph: 14, text: "Plate 2.6. Dropped in the Wear at the Eastgate ford by the man carrying it to the store. He went in after it. So did the dog. The river kept the plate. We fired it again from what we all remembered. It is nearly the same plate. Nobody agrees which part is not." }

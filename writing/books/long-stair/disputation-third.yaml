@@ -1,0 +1,44 @@
+schema: 2
+id: disputation-third
+kind: book
+status: draft
+title: "The Four Disputations: the Third"
+title_original: "Quattuor disputationes: tertia"
+spine: "DISPUTATIO · III"
+author: "Anonymous (a master of arts at Paris)"
+date: { year: 1310, display: "Paris, c. 1310", approx: true }
+
+stratum: 0
+class: 1
+division: 30
+mark: DIS
+form: ""
+
+language: latin
+physical:
+  dimensions_cm: [21, 15, 0.6]
+  mass_kg: 0.1
+  binding: "a single quire of parchment in a limp vellum wrapper, sewn through the fold with one twisted leather tacket"
+  cover: "A limp vellum wrapper browned at the edges by old smoke, the head edge darkest, with a faint brown ring where a cup once stood on it. In the middle, in a small brown book-hand, the word DISPUTATIO, and under it a large red Roman numeral III. A single knot of dark leather shows at the fold."
+  condition: worn
+  colour: "smoke-browned vellum"
+
+length: fragment
+yield: { read: 1, shelve: 1 }
+puzzles: [long-stair.stair-of-argument]
+set: { id: disputations, index: 3, of: 4 }
+room: long-stair
+tells: [imprint-checks]
+
+text: |
+  Here begins the third disputation: whether a thing may be proved by what comes after it.
+
+  It seems that it may not. For the cause goes before the effect, as the master goes before the students, and nothing is proved by its own procession.
+
+  On the contrary: the harvest proves the sowing, and a road is known by where it ends.
+
+  I answer that what comes after cannot make a thing so, but can show that it was. The harvest does not cause the seed. It is only the seed, told at greater length.
+
+  To the argument: the master goes first, but it is the students who prove whether he taught.
+
+  But if the end may prove the beginning, then an argument may come round to where it started. Whether it may do so without fault is the matter of the Fourth.

@@ -1,0 +1,82 @@
+schema: 2
+id: letters-of-a-leipzig-publisher-and-an-antwerp-bookseller-2
+kind: book
+status: draft
+title: "Letters of a Leipzig Publisher and an Antwerp Bookseller, Part II: 1800–1809"
+title_original: "Lettres d’un éditeur de Leipzig et d’un libraire d’Anvers"
+spine: "HEMPEL"
+author: "Gottlob Hempel, publisher, of Leipzig, and Lieven Moerman, bookseller, of Antwerp"
+date: { year: 1809, display: "Leipzig and Antwerp, 1800–1809" }
+
+stratum: 4
+class: 9
+division: 47
+mark: HEM
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [23, 15, 2]
+  mass_kg: 0.3
+  binding: "the second of two runs of trade letters, both sides kept, folded in their creases and bound up later in the regulation dark blue cloth, a brass compass-rose let into the front board with its west-south-west point picked out; HEMPEL on the spine; the spine faintly magnetic, so that iron filings cling along it in a fern; the volume number (2.1 to 2.22) in arabic on a small plate at the head of the spine"
+  cover: "A thick, slightly lumpy volume in dark blue cloth, a little more rubbed than its fellow, swollen at the fore-edge where folded letters of two sizes and two papers are bound in together, some with their broken wafers still on, and a dry lime leaf showing at one fold. A brass compass-rose is let into the front board, its west-south-west point picked out bright. HEMPEL in gilt on the spine. Filings cling along the spine in a feathery line."
+  condition: worn
+  colour: "dark blue"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: possesses
+    trigger: carry
+    ends: counter:quell
+    note: "It would like you to send forty copies of something and pay by Michaelmas. Quelled, it is a bookseller’s letters."
+yield: { read: 2, shelve: 1 }
+set: { id: letters-of-a-leipzig-publisher-and-an-antwerp-bookseller, index: 2, of: 2 }
+room: lodestone-stack
+found_in: catalogue-hall
+tells: [possesses]
+
+text: |
+  *Antwerp, 1800.* The limes were worth the knee. Send forty. M.
+
+  *Leipzig, autumn 1800.* The Michaelmas Fair was thin, and the Findings sold best, as they always do. A schoolmaster from Dessau took forty at the stall and asked whether Antwerp would take forty more. I said you would. Send me your winter order by the first of November, and settle at Easter. H.
+
+  *Antwerp, 1801.* Your forty came dry, in oiled paper, and I am obliged for the care. My customers were directed this month to buy the new almanack and the new primer, and they bought them and thanked me at the counter. The old sermons stay on the back shelf, where the light does not reach, and the count on Saturday is the count it always was. Send forty. M.
+
+  *Leipzig, 1801.* Sent. My wife’s eyes tire. Pay by Michaelmas. H.
+
+  *Antwerp, 1802.* Paid. Boys skated the canal to the Scheldt. Send forty. M.
+
+  *Leipzig, 1802.* The press is working by candle until nine, and the apprentices take it in turns to sing at it, which the foreman allows. We printed the Board’s copy for four towns this quarter, and all four paid in good time. My wife has had the stove mended before the cold. Take sixty of the Board’s copy and forty of the Findings. H.
+
+  *Antwerp, 1803.* A cousin from Mechelen came into the shop for a primer for his daughter, and stayed an hour among the back shelves, reading with his hat on. I did not ask him to take it off, and he did not ask me what he was reading. He bought the primer, and went home. Send forty. M.
+
+  *Leipzig, 1803.* The Findings in a new printing. Take sixty. H.
+
+  *Antwerp, 1804.* A child asked what my back shelves are for. I did not know. Send forty. M.
+
+  *Leipzig, 1804.* Your question about the back shelves kept me awake a night, and I can tell you nothing, except that mine are the same. I have a shelf of old law-books behind the counter that nobody buys and nobody asks after, and I dust it on Saturdays. Do the same. Send your order, and pay by Michaelmas. H.
+
+  *Antwerp, April 1805.* The parcels went by the barge on Tuesday, wrapped in plain paper and tied twice. I have entered the account, and it is square. The trees along the Scheldt are in bud, and I have counted four. Eat well at the Fair. M.
+
+  *Leipzig, 1805.* My wife sends a cake. Eat it while it is fresh. H.
+
+  *Antwerp, 1806.* Eaten; thank her. The knee will not travel this spring. M.
+
+  *Leipzig.* Then I send you the limes: a leaf. Pay by Michaelmas. H.
+
+  *Antwerp, 1807.* The leaf has dried flat and kept its colour, and I have laid it in the desk under the account-book. This spring the carter brought the Findings late, because the road at Mechelen was under water, and I sold nothing for a week, and my wife says it was the pleasantest week of the winter. Do not write to me by candle; wait for the morning. Send forty. M.
+
+  *Leipzig, 1807.* The water was up on my side as well. The Elster rose into the Ranstädter Steinweg, and the carts went round by the Grimma gate, and we lost two days. Pay by Michaelmas, and give the carter his dinner when he comes. H.
+
+  *Antwerp, 1808.* The leaf is in my desk. Send forty. M.
+
+  *Leipzig, 1808.* Write about your knee; I find I read that first. H.
+
+  *Antwerp, winter 1808.* You ask about the knee, and I will tell you. It aches before rain, and it is stiff upon the stairs in the morning, and it is quite well in the afternoon, when I sit with the account-book. I walk to the Scheldt and back at four, which the sheet allows, and I count the barges. Write again soon, and write of yours. M.
+
+  *Leipzig, early 1809.* Mine is the elbow, since you ask, and it likes the stove. My wife rubs it with goose-fat on Sundays and reads me the Fair’s lists, which makes the Sunday long. Take sixty of the Findings in the new printing, for Mechelen and for Ghent. Do not carry them up the stairs yourself. H.
+
+  *Antwerp, 1809.* The knee is better. Send forty. M.
+
+  *Leipzig, May 1809.* The limes are in leaf. Pay by Michaelmas. H.

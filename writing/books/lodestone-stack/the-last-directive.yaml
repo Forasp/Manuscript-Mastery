@@ -1,0 +1,73 @@
+schema: 2
+id: the-last-directive
+kind: book
+status: draft
+title: "The Directive of the Common Rest"
+title_original: "Directive du Repos commun"
+spine: "DIRECTIVE DU REPOS COMMUN"
+author: "The Board of Directions, Paris"
+date: { year: 1811, display: "Paris, 21 March 1811: to be read at seven" }
+
+stratum: 4
+class: 1
+division: 60
+mark: RES
+form: ""
+
+language: french
+readable_with: quell
+physical:
+  dimensions_cm: [23, 15, 0.6]
+  mass_kg: 0.14
+  binding: "a thin book of a dozen leaves on thick, soft, cream wove paper, printed in a large and beautiful roman with generous margins, sewn into dark blue cloth over light boards; a brass compass-rose on the front board with its north point picked out; the spine strongly magnetic, so that iron filings stand up along it in a dense fern"
+  cover: "A thin, lovely book in dark blue cloth, the finest-made thing in the room: square, clean, the cloth unfaded, the brass compass-rose on its front board polished bright, with the north point picked out. Iron filings stand up along the spine more thickly than on any other book, in a fern that reaches round onto the boards. It lies open as if it had been set down a moment ago, and the needle in the floor points at it."
+  condition: pristine
+  colour: "dark blue"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: possesses
+    trigger: carry
+    ends: counter:quell
+    note: "The quietest book in the room, and the strongest. It would like you to sit down. Quelled, it lets you stand."
+yield: { read: 3, shelve: 1 }
+room: lodestone-stack
+tells: [possesses]
+
+text: |
+  # Directive of the Common Rest
+
+  *The Board of Directions, to every house. To be read in the kitchen at the hour of seven, by the whole household together, on Thursday the 21st of March, 1811.*
+
+  Good morning. You have it in your hands, and the household is with you, and the kettle is on. Good. Read slowly. There is nothing this morning that needs hurrying.
+
+  Finish what you are doing. If you are buttering bread, finish the slice. If you are tying a child’s shoe, tie it, and tie it well. If you are halfway through a sentence, say the rest of it. Then stop.
+
+  Put the work down. Lay the knife beside the loaf. Set the needle in the cloth, so that it will be found. Leave the broom against the wall. Let the ledger lie open at its page; nobody will mind the page.
+
+  ---
+
+  You have worked a long time. For as long as you can remember you have risen at the hour, and sown in the month, and walked where the walk was set, and come home by noon. You have kept your houses straight. You have been very good. The Board has seen it all, and it thanks you, every one.
+
+  Now sit, or lie down, whichever is nearer. If there is a chair by the window, take it. If the bed is made, lie on it as you are; the coverlet will not mind your shoes.
+
+  Loosen your collar. Let your hands be still, in your lap or at your sides. Let your shoulders down. They have been up a long while.
+
+  Look once round the room. It is in order. You made it so.
+
+  ---
+
+  Do not wait for anyone. Do not listen for the door, or the bell, or the carrier’s cart. Nothing is coming that cannot wait. Tomorrow’s broadsheet has not been set; there is nothing more it needs to tell you.
+
+  Breathe in, and out. Again, more slowly. The street outside is doing the same, and the next street, and the city, and the towns beyond it, and the farms beyond those: every house at this hour, together, sitting down. There has never been a quieter morning.
+
+  Close your eyes when you are ready. You are ready.
+
+  ---
+
+  You are still reading. That is all right. Some of you read to the end of everything; you always have.
+
+  This is the end.
+
+  Close the book now. Rest.

@@ -1,0 +1,46 @@
+schema: 2
+id: the-name-not-written
+kind: book
+status: draft
+review: [catholic-reader]
+title: "On Registers and the Names of the Living"
+title_original: "De registris et nominibus viventium"
+spine: "DE NOMINIBUS"
+author: "Brother Ansel of Fulda"
+date: { year: 1150, display: "Fulda, c. 1150", approx: true }
+
+stratum: 0
+class: 4
+division: 40
+mark: ANS
+form: ""
+
+language: latin
+physical:
+  dimensions_cm: [18, 12, 0.5]
+  mass_kg: 0.05
+  binding: "a single quire of eight parchment leaves sewn into a limp parchment cover, pierced at one corner for a cord so that it could hang beside a desk"
+  cover: "A thin limp cover of yellowed, slightly translucent parchment, soft and grey at the edges from fingers. Through a hole in the top corner runs a frayed loop of brown hemp cord. On the front, in brown ink, in a square, upright Romanesque hand: DE NOMINIBUS, with a small drawn cross before it. A faint brown ring on the back, where an ink-pot once stood on it."
+  condition: worn
+  colour: "yellowed parchment"
+
+length: fragment
+yield: { read: 1, shelve: 1 }
+clues: [C-14]
+room: scriptorium
+tells: [imprint-checks]
+
+text: |
+  *The rule of the armarius, for the brothers who keep the books of this house.*
+
+  I. The book of the dead is kept by the day of death. Into it go the names of our brothers, and of our friends in other houses, when their death is certain, so that they may be remembered on their day.
+
+  II. When the roll-bearer comes with the names from other houses, read his roll twice before you write. Do not enter a name on rumour.
+
+  III. Never enter a living man’s name among the dead, though he be old, or sick, or far away and long silent. If you have done so in error, do not scrape it out. Tell the armarius.
+
+  IV. For a name written is a name held. What we write here, we keep.
+marginalia:
+  - hand: flett
+    after_paragraph: 5
+    text: "House-year 56. So that’s why it cuts the name out of the letter. Not unkindness. Bookkeeping."

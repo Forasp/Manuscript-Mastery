@@ -1,0 +1,69 @@
+schema: 2
+id: the-toll-dish-book-of-the-mill
+kind: book
+status: draft
+title: "The Toll-Dish Book of the Mill above the First Ford"
+spine: "THE RACE"
+author: "Ulf, the miller above the first ford"
+date: { year: null, display: "the Lower Valley, in the years either side of the boundary walk" }
+
+stratum: 1
+class: 0
+division: 80
+mark: ULF
+form: ""
+
+language: valley-speech
+physical:
+  dimensions_cm: [18, 13, 2]
+  mass_kg: 0.3
+  binding: "a squat octavo in boards covered with blue sacking dusted white with flour, the leaves ruled in straight lines and written in a plain upright hand whose gilt slides in candlelight, a small drawing of a toll-dish on the front; THE RACE in black on the spine, and the part numeral in roman on a small plate at the head of the spine"
+  cover: "Short, thick boards covered in coarse blue sacking, the weave loose enough to catch flour, so that the blue is dusted pale in every crease and along the foot, where it has stood on a mill floor. On the front, drawn in brown ink on a square of paper pasted to the sacking, a round wooden dish seen from above, filled level, with two hands beside it for its size. Under a moving candle the gilt of the ruled lines on the leaf-ends seems to slide a little, like grain poured. THE RACE in black on the spine, and a small plate at its head for the part numeral."
+  condition: worn
+  colour: "blue"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+rewrite_of: the-race-book-of-the-lower-valley
+room: cellar-archive
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  *The toll-dish book of the mill above the first ford, set down in straight lines by Ulf, the miller, who asked the Moot for its book about his mill and has been given it, and has found that a book about a mill is not the same as a mill. This is the grist that came, and the toll that was taken, and what I think.*
+
+  Haldin’s barley, two sacks; the dish level from each. Orm’s oats, one sack, and Orm, who stayed to watch the dish. The Moot says the race chose Haldin’s in the dry year. The race chose. I opened the sluice. Both are true, and only one of them is in the Moot’s book.
+
+  The dish is the size of my two hands put together. The Moot measured my hands and allowed them. I fill it level from every sack and strike it with the flat of my palm, and what falls back falls into the sack. Nobody in the valley is my cousin, so nobody’s sack is fuller for being mine.
+
+  A sack of wheat comes in for grist on a day when the beck is low, and I grind it slowly, the wheel turning as it pleases. I take the toll when the meal is in the sack and not before, so that no one may say I took it from the grain. The dish is filled, struck and tipped into the toll-bin by the wall, and the sack goes back to its owner with its mouth tied. It is the same on every day of the year. I have been told that this is dull. It is meant to be.
+
+  ---
+
+  The race runs in under the hedge at Mill Close and comes out the other side cleaner. I have not cut the hedge. I lay on my front one evening and looked under it, and saw water going in among the roots, and roots, and the dark. It came out cleaner. I got up and went in to my supper.
+
+  A child came with a sack across her shoulders, nearly as big as herself, from the Haldin farm, and asked me whether the hedge was hungry. I said that it was not. She said that it must be, to take so much water. I said that it gave the water back. She thought about this, and said that was not what hungry meant, and she was right, and went away, and I filled her dish level.
+
+  The dry year. Orm had moved the stone, and I knew it, for I walk that bank every morning and the stone had walked too. So when both fields wanted the race I opened the sluice to Haldin’s. The race went where I sent it, and went gladly, as if it had meant to. In a wet year it runs to both fields, and I open nothing. That is the race’s own doing.
+
+  The sluice-board. It is raised by me, and in flood by the reeve, to the second notch and no higher, the notch being cut in the oak post by the Moot’s order, so that nobody’s memory is trusted with it. In the dry year I raised it a hand above the first. In the wet year I raised it not at all, and the race ran to both fields and to my own garden besides. I have entered both, for what they are worth, and they are worth the notch.
+
+  The barley that was not its bringer’s. It came on the back of a man who did not look at the dish. The stones are good stones. They ground it fine, and I took no toll, and carried the meal up to the owner of the field myself, at dusk. The bringer told the Moot the stones would not grind it. He was ashamed, and it is a kinder story, and I let it stand.
+
+  Orm’s sack and Haldin’s came to the sill on the same morning, and I ground Orm’s first, because he was there first. Haldin said nothing, and Orm said nothing, and the Moot, told of it by somebody who was not there, ruled that the miller shall grind in the order of arrival and write the order down. I write it down now: Orm; Haldin; a widow, with oats for her hens. The hens had the best of the morning.
+
+  ---
+
+  The stone at the boundary walk had been moved twice, once each way, by both of them. The night before the walk I set it back by my own measure, forty paces up from the sluice-post, and went home, and the Moot found it in the morning where Haldin said. That is where my paces said too. I said nothing, and Orm said his once.
+
+  Winter. The race froze, and the wheel stood, and for nine days no grist could be ground and no toll taken. The households ground their oats by hand on the quern-stones kept for it, and brought me nothing, and I asked for nothing. On the tenth day the ice broke at the hedge first, as it does, and the water went on. I took the board out of the sluice-slot and put it back, to be doing something, and wrote down nothing about that either.
+
+  The race cleaned, the year after. One spade from every household, the Haldins from the top and the Orms from the bottom, and they met in the middle, and nowhere else. The children carried the eels to the moot-house tank. No toll that week, for no grist came; everybody was in the race.
+
+  The first meal ground after the race is cleaned goes to the oldest household without toll, which is the Haldins at present, and is baked that day, and the loaf broken at the moot-house by whoever comes. I ground it from the Haldins’ own grain, struck the dish level, and tipped the toll back into their sack, which is what no toll means. Orm came for his share, and took it, and said it was good bread. Haldin said it was better in the Orm half.
+
+  At the Moot, when a matter has not settled itself on the bench, I count the standing, aloud, once, and the count stands. I count by the habit of sacks, without looking, and I have never been asked to count again. Once a man changed his mind in the middle, and I counted him where he stood when I reached him, and the count stood, and afterwards I asked him, kindly, which he had meant, and he said that he did not know. The matter went by the count. I have the habit of the dish in everything.
+
+  The mill-cat sits on the sill beside the toll-dish, and has never taken from it, and I have not asked her why. The Moot ruled that she is the mill’s and fed at my charge, so I feed her. The plank across the race to the Race Meadow is also at my charge, being oak, and the race being mine and the meadow not. I mend it each spring and each autumn, and each year somebody says that it is a good plank, and I say that it is the Moot’s.
+
+  Ruled by the Moot: that the miller shall not be thanked for the water or blamed for the dry. I asked for it myself. Ruled by the miller, in this book only: that the Moot shall be thanked for its rulings and not blamed for them, since none of the Moot grinds. Haldin’s wheat, three sacks; the dish level from each.

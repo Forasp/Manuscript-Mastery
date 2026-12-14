@@ -1,0 +1,88 @@
+schema: 2
+id: things-found-2
+kind: book
+status: draft
+title: "A Book of Things Found in Books, Part II"
+spine: "THINGS FOUND · II"
+author: "kept by every keeper"
+date: { year: null, display: "the Margin, kept through many keepings" }
+
+stratum: 0
+class: 0
+division: 9
+mark: FOU
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [17, 11, 5]
+  mass_kg: 0.45
+  binding: "a fat little octavo in mottled brown paper boards with a cloth spine, swollen with what is pressed or tucked inside; the volume number inked on a round paper label on the spine; the house’s open-hand watermark in every leaf"
+  cover: "A squat octavo in brown paper boards mottled like a thrush’s egg, fatter than its fellow and tied round with a length of tarred twine to keep it shut. A paper cut-out swan’s wing and the edge of a postcard show at the fore-edge. A round paper label on the spine, inked with a small Roman II."
+  condition: worn
+  colour: "mottled brown"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+set: { id: things-found, index: 2, of: 2 }
+room: vestibule
+tells: [imprint-checks]
+
+text: |
+  *In brown ink, much underlined.* Found in a Norwich directory of 1879: a pressed fern, a cheque for four shillings never cashed, and a note in a hurried hand, *Back by six*. All three kept. Nobody was back by six, it appears.
+
+  Found in an atlas, or rather, the atlas was found in a chest with a hamper lid and a teaspoon, which is not the same thing at all; I set it down here only because I cannot think where else it goes.
+
+  Found in a treatise on snuff: snuff. A great deal. Kept, in the book, for the next reader, who had better not be me. I have sneezed eleven times writing this.
+
+  Found in a dictionary of the dead languages, under Z: a pressed four-leaved clover, and a second, and a third. Kept! The reader was lucky or industrious, and I have a theory that it was industry. I have looked in every other dictionary on the shelf for the fourth and found none, which is another theory.
+
+  Found in a book of the rules of whist: a nine of clubs, used as a bookmark at the rule against signalling to one’s partner. Kept, in the case of things that are interesting. I cannot tell what the reader was doing, but I have my suspicions, and the card has the look of a card that has been played unfairly.
+
+  Found in a treatise on fishing: a hook, bronze, small, with a thread of gut still on it. Kept! The whole tackle-box, I thought, in a book of that sort, but I turned every leaf, and there was the one only. It is the most reasonable thing I have found in the whole of this book.
+
+  ---
+
+  *In soft pencil, small and upright.* Found in a book of knots, Hull: a length of tarred twine tied in a bowline and left tied. Kept. Somebody wanted to remember how. It has been useful for holding this book shut.
+
+  Found in a book of psalm tunes, Aberdeen: a tuning fork, A, a shade flat. Kept. Tried it against the landing clock when it strikes thirteen. Not the same note. Near.
+
+  Found in the second volume of a novel in three, the other two not come: a postcard of Scarborough for a bookmark, the message cut away. Kept. The novel waits for its others on the shelf.
+
+  Found in a seed merchant’s catalogue: three seeds, unlabelled, very hard. Not planted. Kept, in an envelope pinned to the leaf, in case someone in the Still Room ever knows what they are.
+
+  Found in a book of draughts problems: a single counter, bone, worn through in the middle where a thumb went. Kept with the problems. I looked for the other eleven and the board, and they are somewhere else, or nowhere. The counter sits on the desk beside the lamp and holds a leaf down.
+
+  Found in a school history: a ruler, wooden, twelve inches, the first inch bitten. Kept. The teeth marks are a child’s. I measured page 112 with it, and the Treaty of Utrecht is, I find, exactly as wide as it looks.
+
+  Found in a gazetteer of Scotland: a thistle, pressed, which I did not expect, and an oak leaf, which I did. Kept. Both have kept their colour better than the maps, and the gazetteer is the plainer for having lost them to the press.
+
+  Found in a book of birds’ eggs: an egg, blown, very small, unlabelled. Kept in a box, wrapped in the leaf it was found in. I do not know the bird. The book does not know either, in its plates, so I have put a question mark where its entry would be.
+
+  Found in a Latin primer: a fly, long dead, pressed at the ablative. Kept. It is the most careful reader the book has had. It reached the ablative, which is further than most.
+
+  Found in a pattern book for lace: a collar, finished, folded flat as a page. Kept, in the book, where it lay. It is the only thing found this year that was finished, and I have not had the heart to unfold it for fear that it was never meant to be seen.
+
+  Found in a book of weather lore: a column of readings on the flyleaf, 29.8, 29.7, 29.9, and so on for a month, in a small and careful hand. Kept. Whoever it was went on to ask the book what it thought. The book, to its credit, has made no comment.
+
+  ---
+
+  Found in a sea chart: salt, dried along the folds in white lines, like a second coast. Not removable. Kept, of necessity. It is a better coast than the first.
+
+  Found in a Dutch almanac: a slip in faint grey print, *Recommendation: none*. The Ninth’s, by the look. Kept where it lay. It seemed to have been put there on purpose.
+
+  *Printed, in faint grey type.* FOUND: a bookmark, silk, blue, at the page of a book of mathematics on which the proof fails. TO KEEP: yes. NOTE: it was put there by someone who knew. RECOMMENDATION: none.
+
+  *Printed, in faint grey type.* FOUND: three pressed flowers in a botanical monograph, all of one species, none in the plates. TO KEEP: yes. NOTE: the monograph is in error and should be corrected. APPROVED. Corrected, on a slip, in a smaller type.
+
+  Found in a ledger of a lending library, Leeds: a reader’s ticket, No. 1142, not transferable. Kept. Fourpence owing, overdue since 1904. The house has decided not to pay it.
+
+  Found in a book of tales, Copenhagen, the 1850s: a paper swan cut from one sheet, folded small, every feather snipped. Kept. Opened out once, and folded back on its old creases, which it preferred.
+
+  Found in a book of hymns: a button, horn, off a man’s coat. Kept. The hymnal has no hymn for it. The coat is not found, and the man, we may assume, is cold.
+
+  Found in an account-book, Hull, the 1790s: a pressed flower, brown now, and a receipt for ink, marked paid. Kept. The flower has outlasted the ink it paid for, and the receipt was, I should say, a good one.
+
+  Found in a letter-writer’s manual: a letter, unsent, begun Dear Sir and going no further. Kept. It has not got any further in the book either, and the manual, which has a model for every other kind of letter, has none for this.
+
+  Found in this book, on taking it down to write in it: a hair, grey, not mine; a crumb of bread; a pressed violet that must have come loose from somewhere further back. Put back where they were. Some things belong to the book that holds them.

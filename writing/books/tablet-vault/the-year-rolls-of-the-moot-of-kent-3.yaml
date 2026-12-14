@@ -1,0 +1,78 @@
+schema: 2
+id: the-year-rolls-of-the-moot-of-kent-3
+kind: book
+status: draft
+title: "The Year-Rolls of the Moot of Kent, at Penenden Heath, Part III: The Roll of the Fifty-Third Year of the Charter"
+spine: "KENT"
+author: "John Petham, clerk of the Moot of Kent"
+date: { year: 1434, display: "Maidstone, 1434 (the fifty-third year of the Charter)" }
+
+stratum: 2
+divergence: { year: 1381, point: "The rising of the commons wins its charter at Mile End, and the charter is never revoked: bondage ends, and the shires govern themselves by moot." }
+class: 9
+division: 10
+mark: KEN
+form: s
+
+language: middle-english
+physical:
+  dimensions_cm: [28, 6, 6]
+  mass_kg: 0.34
+  binding: "a parchment roll of four membranes sewn head to foot and rolled on itself, written in a clear English charter hand in brown-black ink with the moot-days in red; the head of the roll pressed with the shire’s seal in brown wax on a parchment tag; a second parchment tag at the head reads KENT, and the volume number (3.1 to 3.19) in arabic is written on the dorse at the foot of each membrane; the skins of this roll are newer and whiter than the other two, and less handled"
+  cover: "A tight roll of pale cream parchment, whiter than its fellows, the outer turn barely soiled. Two parchment tags hang from the head, one with a round seal of brown wax, a horse rampant, the other lettered KENT. Unrolled, the charter hand runs in close even lines with the moot-days in red, and the last membrane is written to its foot like the others."
+  condition: sound
+  colour: "cream"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-year-rolls-of-the-moot-of-kent, index: 3, of: 3 }
+room: tablet-vault
+tells: [imprint-wrong]
+
+text: |
+  *Here begins the roll of the fifty-third year of the Charter, from the Mile End feast in the year of our Lord 1433, written at Maidstone by John Petham, clerk of the moot of Kent.* Of the moot-days on the heath and the matters of the shire; and of a quiet year, which the clerk is glad to write.
+
+  The Mile End feast kept in rain. The children of the Lowy school read the Charter on the heath themselves, an article each, very loud. They read the article of fourpence the acre twice, which was not the master’s plan, but the Shepway men’s, who had been teaching them at the back. No gentleman of Sussex was present. It was read twice regardless.
+
+  A limb of the old moot-oak, the dead one at the south end under which the hundreds still stand, came down in the June gale, and hurt nothing but the clerk’s table. The moot ordered the limb sold, and the money kept for benches, of which the heath has one. It is the first matter of the year, and the hundreds were agreed upon it, which the clerk notes with some alarm.
+
+  Of wool. A good clip, and the clothiers of Cranbrook bought Marsh fleeces and Weald fleeces alike, and wove them into one broadcloth, sold beyond the sea as Kentish. This should end the question of which fleece is worth two of the other. The Marsh men and the Weald men have both asked the moot to say which half of the cloth is theirs.
+
+  The alewives of Boxley brought this: that the pot at the heath was a hand shorter than the pot at the town, and that the moot-day drinkers noticed the difference at once. The moot found that the pot at the heath was the older, and that the drinkers of the town had been served the shorter all along. The Boxley pot was sealed, and the town’s was broken in two.
+
+  ---
+
+  The great moot at Michaelmas. The answer came from the Ports’ court at Romney: herring landed in Kent from the Ports’ boats to pay the Ports, and from Kent’s own boats to pay the shire. Faversham, being a limb of Dover and a hundred of this moot at once, is to pay half its toll to each, and is content, and asked to be thanked, and was.
+
+  Of oysters. The men of Faversham dredge the beds in the Swale, and the men of Whitstable say the beds run into theirs. The moot walked the shore at the low tide with a boat and a long pole, and found that the beds are the hundred’s, and the hundred’s oysters are Faversham’s, and the Whitstable men may eat as many of them as they can buy. They have asked to be told the price.
+
+  The four for Westminster went up this year with no petition, the shire having settled its matters itself. They were told that the king’s council was glad to hear it, and were asked how Kent had done it. They told the council. The council said it would think. The four came home at Candlemas and reported that Westminster is very like the Cinque Ports.
+
+  Of the Rochester road. The rate gathered for the third year, and the road now good from Dartford to the bridge. The carriers from London call it the best road out of London, and the men of Surrey have written to say this is unkind. The two holes at Swanscombe are filled. The hundred now says they were old holes after all.
+
+  The wardens of Rochester Bridge came to say that the road was good and the bridge was not, and to ask for the same rate for the bridge. The moot said that the bridge is the wardens’ own. The wardens said that so was the road, before the moot made it the shire’s. The matter was put to the winter.
+
+  ---
+
+  A soft season, no frost to speak of, and the bloomeries busy. The cinder-roads of the Weald now reach Goudhurst and Lamberhurst, and the iron-men ask to be paid for their cinder, since it is wanted. The moot answered that a thing is not paid for because it is wanted, or the moot would be paying for the Medway. The iron-men went home and are considering the Medway.
+
+  The fulling-mill at Tovil, which the flood of two years since set down upright on a new footing, has been put to work where it stands. The fuller asks whether he owes the rent to the owner of the field or to the river. The moot ordered the rent to be paid to the field, the river being already well provided for.
+
+  Of swine. A herd of the Weald, driven to the dens for the acorns, strayed into the lathe of Scray and ate a wood of Scray’s acorns. Scray asked for the acorns back. The moot found that the acorns were the oaks’, and the oaks the wood’s, and the swine had been very pleased, and that Scray might drive its own swine into the Weald next autumn, once.
+
+  The jurats of the Marsh sent word that the lambing was early and good, and that the dykes had held. The moot read the letter twice, to be sure it was not a mistake, and sent back a letter of thanks. It was the shortest matter of the winter and the clerk has copied it entire. The Marsh asks for nothing.
+
+  The Lowy school a year old at Candlemas, with more children than the barn will hold and a master who has lost his voice. He asked for a second master. The Lowy, which voted against the rate for the first, voted for the second, its children having gone home and explained to it why. A loft over the barn to be boarded for the little ones.
+
+  ---
+
+  The Medway kept to its banks all the spring. No hundred brought a wall to the Lady Day moot. The men of Hoo came anyway, to see whether anyone else had one, and went home disappointed and well fed. The clerk notes that the moot-day ended before the bell, which the clerk has seen once before, in the fifty-second year.
+
+  The clerk was asked how much parchment the shire’s rolls have taken in three years, and answered it was more than the moot supposed, and less than the moot deserved. The skinner at Maidstone has been asked to sell the shire a quire at the old price. He said the old price was not as it had been. The quire was bought.
+
+  The borsholders of Maidstone brought this: that a Maidstone bushel and a Rochester bushel do not hold the same, and the markets quarrel by them. The moot fixed what a bushel of Kent holds, and had bushels made of oak, to that measure, one for every lathe, and sealed them with the shire’s seal. Rochester says its old bushel was right. It may keep it as a bucket.
+
+  The chest in the moot-house, in which the rolls are kept, has been fitted with a second lock, the mice having found the first. The keys are held by two lathes, so that the chest is opened only when two lathes are in the room. They say this is for the safety of the rolls. The clerk says it is for the safety of the mice.
+
+  So ends the roll of the fifty-third year. No one bond in the shire, and no rent above the fourpence; the herring settled at Romney; the road good to the bridge; the Lowy school with two masters; one bushel for the whole of Kent. Rolled at Maidstone on the Saturday before the Mile End feast, sealed with the shire’s seal, and put in the moot-house chest with the others.

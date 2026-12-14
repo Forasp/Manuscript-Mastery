@@ -1,0 +1,60 @@
+schema: 2
+id: odes-from-the-standing-city
+kind: book
+status: checked
+review: [armenian-reader]
+title: "Odes from the Standing City"
+author: "Sargis Hovakimian"
+date: { year: 1340, display: "Ani, 1340" }
+
+stratum: 2
+divergence: { year: 1064, point: "Ani is not taken; the city of a thousand and one churches stands." }
+class: 8
+division: 20
+mark: HOV
+form: ""
+
+language: armenian
+physical:
+  dimensions_cm: [21, 15, 3.5]
+  mass_kg: 0.7
+  binding: "dark red leather over wooden boards, blind-tooled with Armenian interlace, one brass clasp; parchment leaves"
+  cover: "Deep red-brown leather over wooden boards, blind-tooled all over with knotted interlace. Along the lower edge, a band of gilt shows a city wall with round towers and a gate, and above it a line of small domes. The title is in gold Armenian uncial capitals. A single brass clasp, polished bright where fingers have opened it."
+  condition: sound
+  colour: "madder red-brown"
+
+length: excerpt
+yield: { read: 2, shelve: 1 }
+room: reading-room
+tells: [imprint-wrong]
+
+text: |
+  ## To the River and the Walls
+
+  Akhurian, you go below us in your gorge as a servant goes below stairs, never late and never idle. You turn our mills and carry our dye down to the Araxes. You smell of iron and of snow, and our children learn to swim in you.
+
+  And you, walls of King Smbat, doubled and towered, honey-coloured at evening: three hundred and fifty years you have stood, and nobody comes through you but by the Lion Gate, at a toll. Merchants from Tabriz and Trebizond ask the guards whether you were ever taken. The guards laugh.
+
+  Elegies are for cities that were taken. We have a thousand and one churches, a bridge with all its arches, and at evening the bells answer one another across the gorge, as if counting us, and finding us all there.
+
+  **To the Mills.** Seven mills stand on the Akhurian below the Lion Gate, each with its wheel turning at a different pace, so that the gorge ticks like a house of clocks. The millers are all cousins, and quarrel every spring over the water, and are at one another’s weddings every autumn. Their flour is the colour of cream, and the bread of Ani is held the best between Kars and Tabriz, which the bakers state as a fact and not as a boast.
+
+  In the grey before dawn you can hear the wheels start, one after another, the lowest first, as a choir comes in. A boy runs down the mill-path with the day’s first sack on his shoulder and does not once look to see whether the water is there. It is always there. Forgive us, Akhurian, that we have stopped thanking you; we are thanking you now.
+
+  **To the Dyers of the Lower Town.** Along the river under the walls the vats stand in rows, each with its own colour, and the stream runs red, then blue, then a yellow like new butter, and clears again by the last mill. The worm-red of the Ararat plain comes up in sacks from the south, a dust finer than flour and dearer than silver. Strangers ask why the dyers keep their hands stained to the wrist, and are told that it is the only honest signature.
+
+  The dyers’ wives hang the cloth on the rock of the gorge to dry, and at noon the cliff is hung with colour as a street is hung on a feast day, and the swifts go in and out between the red and the blue. A bride of the lower town goes to her wedding in a cloth that was lowered into three vats on the same morning. Her father, whose hands are the colour of her sleeves, walks behind her and takes the credit.
+
+  **To the Watch on the Walls.** The watch changes at the bell, and the men climb the tower stairs their fathers climbed, counting them aloud for luck, so that there are always a hundred and twelve. They carry no news of enemies, for there are none. They carry tea, bread, and each other’s quarrels, up the tower and down, and are very well informed.
+
+  On clear nights the watchman on the north tower can see the white shoulder of Ararat standing in the east, and says good evening to it, having nobody else to say it to up there. It is the only visitor the walls have ever had that did not ask by what right it came in. Sleep, old mountain; the gate is shut, and you are welcome.
+
+  **To the Swifts.** In May the swifts come back to the gorge and take up the same cracks in the rock that they had last year, and scream round the towers until dark, as though the city were theirs and they were showing it round. Nobody counts them. Yet the old women can tell you each spring whether the swifts are early or late, and what it means for the barley.
+
+  A swift never lands, they say; it eats and drinks and sleeps on the wing, and so it has seen every roof and yard in Ani and the inside of none. I envy it that, and more that nobody has told it it could fall. Let the bells and the swifts give the city its evening voice together, and the river the low note beneath.
+
+  *Ani, in the year 789 of the Armenian era.*
+marginalia:
+  - hand: mekhitar
+    after_paragraph: 2
+    text: "My city. I had forgotten the river smelled of iron. — M."

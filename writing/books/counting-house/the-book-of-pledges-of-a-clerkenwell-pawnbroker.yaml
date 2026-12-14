@@ -1,0 +1,68 @@
+schema: 2
+id: the-book-of-pledges-of-a-clerkenwell-pawnbroker
+kind: book
+status: draft
+title: "The Book of Pledges of a Pawnbroker in Clerkenwell, with His Remarks"
+spine: "PLEDGES"
+author: "Gervase Pegrum, pawnbroker, at the Three Balls in St John Street"
+date: { year: 1836, display: "Clerkenwell, 1836" }
+
+stratum: 0
+class: 3
+division: 30
+mark: PEG
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [26, 11, 1.2]
+  mass_kg: 0.22
+  binding: "seventeen narrow books in black roan, the corners worn brown, the leaves ruled for number, article, sum and date, a pledge-ticket or two still caught in the sewing; PLEDGES in gilt on the spine, and the part numeral in roman on a small plate at the head of the spine"
+  cover: "Tall, narrow books bound in black sheepskin, glossy in the middle and rubbed to brown at every corner and along the bottom edge, where they have been slid across a counter for years. The front is plain but for a small blind-stamped device of three balls hanging from a bar. A slip of printed card, a pawn-ticket with a number written on it in ink, sticks up from the sewing at the head like a bookmark. PLEDGES in gilt on the spine."
+  condition: worn
+  colour: "black"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: counting-house
+tells: [imprint-checks]
+
+text: |
+  *Copied out of my pledge-book for the spring of 1836, with my remarks, at the Three Balls in St John Street, Clerkenwell.* The Act requires the book, and I keep it. The remarks it does not require. I set them down for my own satisfaction, there being nobody else in the trade who would want them.
+
+  Monday. A gold watch-case, the works being still in the maker’s head, he says; lent five shillings on the case. A feather bed, lent eight shillings, and the owner asked me to keep it aired. I said a pawnbroker is not a laundry. I have aired it. It is a very good bed.
+
+  The watchmakers. When work is slack in Clerkenwell the tools come in: a turns, a set of files, a depthing tool wrapped in a stocking. A man does not pawn his tools until he must, and he comes for them the first morning there is work, with the money in his fist and the duplicate in his teeth. I keep tools at the back, dry, and oiled.
+
+  Tuesday. A mahogany writing-slope with a brass plate, lent twelve shillings to a young clerk who said it was his uncle’s and that his uncle was at Margate. The brass plate bears another name, which I pointed out. He said his uncle was called after the plate. I lent him the twelve shillings and entered the plate’s name exactly, as the Act directs, and I told him that if the uncle should call I should give the slope to the uncle and not to the clerk.
+
+  A pair of steel spectacles, lent sixpence on Tuesday morning to an old woman of Cow Cross who wanted bread and had nothing else to give for it. She redeemed them at four that afternoon, the interest being nothing, since the Act reckons by the month. She had bought the loaf, eaten some of it, and wished to read the letter from her son in the Navy, which had been in her apron since the postman called and which she could not read without them. I said I had not thought of that, and she said no one did.
+
+  ---
+
+  Wednesday. A woman from Turnmill Street with her wedding ring. I do not take wedding rings. I told her it is the one rule I keep, and she told me it was a foolish one, and she may be right. I lent her two shillings on her flat-irons instead, and she went off with the ring on and the irons not, which was the best I could do.
+
+  The interest is by the Act, a halfpenny the month on every half-crown lent, and I take no more, whatever is said of us on Clerkenwell Green. A pledge not redeemed within the twelvemonth goes to the sale. I give notice. Most come before the year is out, and those who cannot generally come all the same, to look at the thing a last time.
+
+  The Act forbids me to take a pledge from a child, or from a person in liquor, and I do not. I send them home, and the child generally goes. The person in liquor generally comes back the next day, sober and cross, with the same article and a longer account of it, and I take it then, and do not remark on the difference.
+
+  The owl. A stuffed owl in a glass case, lent one shilling last summer. The pledger said it was his late wife’s and he could not bear it in the room. He came in March with the duplicate, looked at it a long while, said he only wanted to know it was kept dusted, and let it go to the sale. A dealer in Holborn bought it.
+
+  Thursday. A christening mug, silver, with a name and a date engraved on the foot, lent eleven shillings by a woman who said the child was a grown man now and in New South Wales. She did not mean to redeem it, she said; she only wished it to be somewhere dry. I said that was not the usual ground for a pledge, and she said it was hers. It is on the shelf at the back, and it is dry.
+
+  A brass telescope in a leather case, lent a pound by a half-pay lieutenant of the Navy, who explained that it was an excellent glass, that he had seen the Cape of Good Hope with it, and that he would have it back when his half-pay came. I looked through it from the back door at the dome of St Paul’s, which was a good deal nearer than I had supposed. I have entered the telescope at a pound, and have not entered the dome.
+
+  The sale is held on the last Thursday of the quarter, in the back room, by an auctioneer with a voice like a bell, who sells a silver spoon as though it were a cathedral. Dealers come from Holborn and the Minories, and a few ladies from Islington who say they are only looking. I attend, to see my pledges go, and I do not bid, the Act forbidding it, and my own conscience being no more lenient than the Act.
+
+  ---
+
+  Friday. The feather bed redeemed, eight shillings and the interest, in coppers and a sixpence. The owner thanked me for the airing. I said it was nothing. It was a good deal of airing, and she knew it, and she left me a jar of damson cheese on the counter, which is not a pledge, and which I have eaten.
+
+  Saturday. The shop is three deep from seven until eleven, wages being paid on Saturday and Sunday coats being wanted on Sunday. They come out in a stream, and by midnight the back shelf is bare and the shop smells of camphor and wet wool. On the Monday the shelf begins to fill again with whatever will be wanted least in the week ahead. It is a very regular tide, and I am the only man in Clerkenwell who is obliged to understand it.
+
+  Saturday evening, in the press, a pair of strong ankle-boots with nails in the soles, lent one shilling and sixpence to a carman out of work, who said he would walk to Barnet for a place and could do it in his stockings. I looked at his stockings and gave him sixpence more, out of my own pocket and not the book’s, which I put down here because the book has no column for it. I do not expect the boots for a month, and I should like to hear how it went.
+
+  The flute. A boxwood flute with silver keys, lent seven shillings the spring before last by a young man who played in the band at Sadler’s Wells and said he would have it back by the summer. He never came back. It went to the sale in April, and a clerk from Pentonville bought it for nine shillings.
+
+  I hear it some evenings from an open window up the hill, not well played, and getting better. The young man who pledged it I have not seen again. I hope he has another flute. I keep the book as the Act requires, number, article, sum and date, and it is all true. The remarks are the part I read.

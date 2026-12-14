@@ -1,0 +1,77 @@
+schema: 2
+id: what-the-seeing-tube-showed
+kind: book
+status: draft
+review: [arabic-reader]
+title: "What the Seeing-Tube Showed, and What It Did Not"
+spine: "SEEING-TUBE"
+author: "Abu Nasr al-Ubulli, astronomer at Basra"
+date: { year: 1188, display: "Basra, 1188" }
+
+stratum: 2
+divergence: { year: 1021, point: "Ibn al-Haytham finishes his Book of Optics, and within a generation the glass-grinders of Basra are grinding lenses to his rules." }
+class: 5
+division: 30
+mark: UBU
+form: ""
+
+language: arabic
+physical:
+  dimensions_cm: [22, 15, 1.5]
+  mass_kg: 0.35
+  binding: "octavo in pasteboard covered with indigo-dyed paper, a strip of blue leather over the spine, the edges stained blue; a small, cramped naskh in brown-black, with figures of the moon’s face and of the planets drawn in plain ink, unrubricated; SEEING-TUBE on a paper label with an edition star, and the part number in arabic on a small plate at the head of the spine"
+  cover: "Boards covered in indigo paper, mottled darker where the dye took unevenly, worn through to grey board at the corners. No tooling and no flap. Pasted near the top, a small paper label, and drawn below it in fine brown ink a circle with its edge notched like a saw, half shaded: the moon at the quarter, seen close."
+  condition: sound
+  colour: "indigo"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+rewrite_of: the-early-telescope
+room: orrery
+tells: [imprint-wrong]
+
+text: |
+  Yusuf the grinder has written a little book on the seeing-tube, and the merchants of the quay buy it, though they have tubes already, to read that they are clever. I write this for the others: for the few who want to know what the tube showed, and what it did not, in the eight years since the grinders’ market began to sell it.
+
+  The grinders say the tube was made for merchants. It was. In the first month the man with a tube knew the price of dates a day before his neighbours. In the third month his neighbours had tubes. Now they all know it on the same day, as before, and the grinders are rich.
+
+  He writes that it is two glasses in a tube of beaten brass a forearm and a half long, the glass rounded on both faces at the far end and the hollowed one at the eye. That is so. He writes that the Master of our city taught that sight is light entering the eye from the thing. That is also so. Yusuf is right about glass.
+
+  On glasses. Yusuf’s best glass cost a month of a junior astronomer’s wages, and is as clear as a drop of water. Mine I bought from the widow of a brass-founder, who had it from her husband’s stock, and it is yellow at the edge and shows every star with a small tail, like a comma. I have not minded. A clear glass shows you what is there. A bad one teaches you to look twice, which is a habit that does an astronomer no harm.
+
+  The tube must be held still, and a hand will not hold it. I rest mine in the crotch of two crossed sticks lashed together, with a cushion of sheep’s wool under the brass, and lie on my back on the roof for what is overhead, with a boy to call the hour from the water-clock. The astronomers use a post set in the parapet. I find that a post has an opinion about where the sky is, and a pair of sticks has none.
+
+  ---
+
+  By the second year the merchants had put their tubes away in chests, since a thing that every man carries is not worth carrying. Their sons took them out to look at the neighbours’ roofs, and there were complaints, and the chests were locked. The astronomers of the observatory bought what the sons were allowed to sell, and cheaply.
+
+  The sons found another use besides the neighbours’ roofs. Ships coming up the channel can be known by their sails two hours before their hulls rise, and a man at the quay-end with a tube may tell his father whose cargo is on the way. Nobody argues that this is not useful. It is very useful, and needs no table, and the astronomers do not count it.
+
+  What I saw. The moon first, because it is near and bright. Its face is not polished. It is rough as the salt-flats below the city at low water, with ring-walls and hollows, and the line between its dark and its light is notched like a saw, because the mountains along it catch the sun before the plains do. Mountains, then, on the moon.
+
+  In the autumn Venus, in the evening, was small and round. Through the winter it grew, and by spring, before it went down into the sun, it was a horn like the new moon, and large. I did not write what this means. I wrote down what it was, each night, with the hour, and the size of it against the hole in a copper plate.
+
+  Of the stars I have to report that the tube makes them brighter and not larger. The moon grows to a country and the planets to small discs, but a star stays a point of light, however much the glass is raised. I do not know what to make of this, except that the stars are a great deal farther than the planets, and farther than the tables have ever required them to be. I have entered it. The tables do not ask.
+
+  ---
+
+  Beside Jupiter there are four small stars, in a line, which are never where they were the night before and are never more than a span from it, so that they keep it company as a household keeps a man of rank. Some nights there are three. I have drawn them for a hundred nights, and they come back.
+
+  My pupil Bilal, who is fifteen, learned in a week to draw the four stars of Jupiter in their places, and to say which is which. He found, unasked, that the nearest goes round fastest, so that its place changes within the evening, and the next is slower, and so on outward. He asked whether this was the planet’s rule or the planet’s charity. I told him to write down what he had seen and leave the rest to the people who write tables. He wrote it down. He has not asked again.
+
+  The pale road that the poets call the path of the straw-sellers is not a mist. It is stars, small and close as sand, too many to count. I tried one night, for the breadth of one finger of it, and stopped at three hundred. The tube does not show where it ends. Nothing I have shows that.
+
+  Why these are in no table. A table says where a thing will be, so that a ship may find its way and a farmer his season. Nobody needs to know where the mountains of the moon will be. They will be on the moon. Nobody needs the four stars of Jupiter. So they are in no table, and a thing that is in no table is, to my colleagues, in no sky.
+
+  An astronomer of another city, whom I do not know, heard of my drawings and wrote to ask whether they agreed with the tables. I sent him a hundred nights of the four stars, and the moon’s edge, and Venus’s horn, with a note saying that they did not. He wrote back that they were beautifully made and that he would keep them. I do not know whether they are in his library or in his stove. Either way they are in a safe place.
+
+  ---
+
+  Last spring the astronomers of the observatory met, under our patron’s seal, and voted by nine to three that the tube be laid aside until what it shows agrees with the tables. I was one of the three. The patron was not present, and sent word that he was content with whatever the tables were content with.
+
+  Hasan, my colleague at the observatory, is a good observer and an unhappy man. He looked at Jupiter through my tube once, last winter, and counted the four stars twice, and went home. He voted with the nine, and shook my hand afterward, and said that he was sorry. I said that I knew. He asks me still, in the corridor, how the four are doing, and I tell him, and he nods, and does not look at me.
+
+  Yusuf writes that the astronomers are less pleased with what they find. That is a grinder’s way of putting it. We are not less pleased. We are afraid of being wrong in front of each other, which is the oldest fear in any observatory, older than the instruments, and older than the tables, which it wrote.
+
+  I keep mine in a chest, as the merchants do. On clear nights I take it up to the roof and write nothing down, which is permitted. The four small stars are still there beside Jupiter, minding it. The tables do not know about them. I find I do not mind keeping a secret for a planet.

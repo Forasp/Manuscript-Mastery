@@ -1,0 +1,75 @@
+schema: 2
+id: on-the-sunstone
+kind: book
+status: draft
+title: "On the Sunstone, for the Masters of the Bergen Ships"
+spine: "SUNSTONE"
+author: "Ásbjörn Sigvaldason, master of the Garðar ship"
+date: { year: 1612, display: "Garðar, the Eastern Settlement, 1612" }
+
+stratum: 2
+divergence: { year: 1408, point: "The Norse of Greenland are not abandoned, and the Eastern Settlement still ships walrus ivory to Bergen." }
+class: 6
+division: 50
+mark: ASB
+form: ""
+
+language: old-norse
+physical:
+  dimensions_cm: [19, 13, 1.5]
+  mass_kg: 0.3
+  binding: "each volume a small book in boards covered with grey-white sealskin, the hair worn smooth, a flake of clear pale crystal set into a hollow in the front board; written on calfskin in a square brown hand; SUNSTONE in black on the spine, and the part number in arabic on a small plate at the head of the spine"
+  cover: "Small stout boards in sealskin, grey-white and dappled darker, the hair rubbed flat and glossy where hands have held it. Set into a shallow hollow at the centre of the front, held by a thin rim of bone, a flake of clear crystal the size of a thumbnail, through which the grain of the board shows doubled. A plate at the head of the spine with an arabic number."
+  condition: worn
+  colour: "grey"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: lens-room
+tells: [imprint-wrong]
+
+text: |
+  *To the masters of the Bergen ships, from Ásbjörn Sigvaldason, master of the Garðar ship, written at Garðar in the dark of the year 1612.* Last summer on the shore here one of you asked me how the sunstone is used. I showed him with my hands, and he went away no wiser, because the sun was out. So I write it, for the next fog.
+
+  The stone is a clear stone from the east fjords of Iceland, and it breaks in slanting faces, so that every piece is the shape of the whole, only smaller. Mine was my father’s, bought of an Icelander for a tusk. It is the size of a hen’s egg and clearer than water, and it is soft: a knife will scratch it. Carry it in wool.
+
+  Carry it in a bag of sheepskin with the wool turned in, on a thong round the neck, and not in the chest with the iron. A fall on deck will split it along its faces as a wedge splits a slate, and the pieces will not serve a master. My father’s was dropped once in a seaway, by my brother, and has a corner gone from it. My brother has not been allowed to touch it since, and does not ask.
+
+  Why a master wants it. Between Iceland and Hvarf the fog lies on the sea in summer for days together, and the sun is somewhere in it and cannot be found with the hand. You Bergen men have your needle in its box, and so have I. Out here it does not point where it pointed at home, and nobody can tell you by how much.
+
+  The Greenland sea is not the Bergen sea, and the Bergen men who come out to us for the first time say so, with their caps in their hands, on the shore at Garðar. They have the needle and the lead and their forebears’ sailing-directions, and then the fog comes down and these are what they have. Here a man learns to be glad of any help that does not lie to him. The stone does not lie, though it says nothing at all in thick fog.
+
+  ---
+
+  The mark. Before you sail, put a spot of tar on the top face of the stone, small as a flea, and scratch a line along the side beside it, so that you know which way the spot lies. The stone shows what is under it twice over. That is its nature, as stealing is a gull’s.
+
+  Hold the stone to the sky where the grey is palest, its mark upward. You will see the spot doubled. Turn the stone in your fingers until the two are of one brightness. Then the mark points to the sun, though you could not find him with your hand. My father did it in the fog off Hvarf, and taught me on the same water.
+
+  One sighting gives a line, not a place. Face about and do it again at another pale patch of the grey, well away from the first, and lay the two lines across each other, in your head or on the deck with two sticks. Where they cross, the sun is. Then you have your east and west as if he were out, and you may steer.
+
+  ---
+
+  How far to trust it. The stone wants a thin fog with brightness behind it. In thick fog, where the grey is all one grey, it has nothing to work on and will tell you nothing, honestly. In rain it is no use. It will find the sun for you within a hand’s breadth at arm’s length, if your hands are steady. At sea they are not.
+
+  So do not make the stone your pilot. Hold to your reckoning as you always do, the days and the wind and the ship’s way, and use the stone to mend it. Watch the birds, which fly home at evening. Watch the whales on the banks, the water over the shallows, and the white light over the ice, which shows before the ice does.
+
+  Keep a tally every watch, scratched on a board with a nail, and write against each mark what the stone told you and what the sea. At Garðar we keep the tallies of old masters in a chest by the church door, and I have read my father’s in winters when there was little else to read. His stone was right, by his own marks, more days than it was wrong, and he never wrote that it was right on a day it was not. A master who lies in his tally has lied to his son.
+
+  Lay your ear to the planking on a still night and listen to the swell run under the keel. Off the coast of Iceland in summer it comes the same way for days together, and a man who has felt it with his hand on the plank can tell by it which way the wind blew two days ago. This is the oldest thing a master knows, older than the needle, and the stone is no better than it. Use both.
+
+  The year my son first sailed with me, the fog came down two days west of Iceland, homeward, and did not lift for nine days. No sun, no bottom with the lead, no bird. The men said we should lie to and wait. I said fog does not end because you wait for it, and took out the stone.
+
+  ---
+
+  Seven days of the nine it found the sun for us, once in the morning and once towards evening, and we held our course west and a little south, to pass below Hvarf. On the eighth day the fog thickened and the stone found nothing, and I said so, and the men liked me better for it than for the seven.
+
+  On the ninth morning the fog went off the sea all at once, as a cloth is pulled from a table, and there were the mountains of Hvarf on the starboard bow, white to the shoulders, a day’s sail nearer than my reckoning had them, and where the stone had kept us pointing. My son has asked for a stone of his own. I have told him to earn one.
+
+  We came into the fjord on the eleventh day with the ship low on water and the men low on talk, and my wife met us at the landing with a boy from the farm to help with the casks. She asked how the stone had served. I said it had served as a sound man serves, and that I was hungry. She said there was fish.
+
+  In the dark of the year we sit in the long room with the fire in the middle, and the men tell fog-stories, of ships that came out of it in the wrong sea and ships that did not come out. Most are untrue. The one I believe is of a master who found Hvarf by following a seal asleep on the ice, and I have taken it for my own rule: when the sea has no marks, find an animal that does.
+
+  A request, while I have the pen. The last Bergen ship brought meal that had turned in the hold and iron that had rusted through its tar, and I do not blame the master, who is an honest man and had the same from his factor. Tell your factors that Garðar can tell good meal from bad, and that a walrus tusk keeps only so long as the price is fair. We have held the trade through bad years on that, and we shall in good ones.
+
+  A last word. A Bergen master laughed at my stone on the shore at Garðar three summers ago, and said that in Bergen they steer by the needle and by luck. I let him laugh. He came in two days after us that year, by the needle, and said he had had the fog too. I said nothing then. I am saying it now.

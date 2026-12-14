@@ -1,0 +1,71 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_LongStairLandingBench_0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.665123,
+        0.216296,
+        0.635128
+      ],
+      "pos": [
+        0.00011,
+        0.21621,
+        0.062912
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_LongStairLandingBench_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.639756,
+        0.215187,
+        0.558009
+      ],
+      "pos": [
+        0.000188,
+        0.649913,
+        0.103681
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_LongStairLandingBench_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.26741,
+        0.215903,
+        0.366624
+      ],
+      "pos": [
+        -0.348592,
+        1.081789,
+        -0.328627
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

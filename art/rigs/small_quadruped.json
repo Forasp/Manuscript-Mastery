@@ -1,0 +1,92 @@
+{
+ "_doc": "Small-quadruped rig (art/blender/scripts/build_novel.py): bone names, sockets and clips Novel uses. Novel's other kinds (Changeling: SK_Novel_Hare, SK_Novel_Terrier, SK_Novel_Fox, build_novel_kinds.py) use these same 25 bones, sockets and clip names, playing the cat's clips on their own proportions. Blender frame: faces -Y, Z up, in place (the game moves SOCKET_Ground).",
+ "bones": [
+  "root",
+  "pelvis",
+  "spine",
+  "chest",
+  "neck",
+  "head",
+  "ear_L",
+  "ear_R",
+  "tail_01",
+  "tail_02",
+  "tail_03",
+  "tail_04",
+  "tail_05",
+  "upperarm_L",
+  "forearm_L",
+  "paw_front_L",
+  "upperarm_R",
+  "forearm_R",
+  "paw_front_R",
+  "thigh_L",
+  "shin_L",
+  "paw_hind_L",
+  "thigh_R",
+  "shin_R",
+  "paw_hind_R"
+ ],
+ "sockets": {
+  "SOCKET_Collar": "neck: the wakeful collar, worn",
+  "SOCKET_Bell": "neck: the bell (audio collar.bell)",
+  "SOCKET_Mouth": "head: a carried book (fetch)",
+  "SOCKET_PetHead": "head: where the hand goes",
+  "SOCKET_PetBack": "spine: a stroke along the back",
+  "SOCKET_Ground": "root: on the floor"
+ },
+ "clips": {
+  "idle": "stand, breathe, tail, an ear flick; loop 3 s",
+  "walk": "in place; loop 32 frames",
+  "trot": "in place; loop 20 frames",
+  "sit": "settle (0.5 s) then hold",
+  "petted": "sitting, leaning in, purring; loop 2 s",
+  "fetch": "walking with a book in the mouth; loop 32 frames",
+  "loaf": "asleep at the foot of the bed; loop 4 s"
+ },
+ "fps": 30,
+ "static_poses": {
+  "SM_Novel_Stand": "idle @ frame 0",
+  "SM_Novel_Sit": "sit @ frame 45",
+  "SM_Novel_Petted": "petted @ frame 30",
+  "SM_Novel_Fetch": "fetch @ frame 0",
+  "SM_Novel_Loaf": "loaf @ frame 0",
+  "SM_Novel_Walk_0": "walk @ frame 0",
+  "SM_Novel_Walk_1": "walk @ frame 8",
+  "SM_Novel_Walk_2": "walk @ frame 16",
+  "SM_Novel_Walk_3": "walk @ frame 24",
+  "SM_Novel_Fetch_1": "fetch @ frame 8",
+  "SM_Novel_Fetch_2": "fetch @ frame 16",
+  "SM_Novel_Fetch_3": "fetch @ frame 24"
+ },
+ "states": {
+  "stuffed": [
+   "SM_Plush_Calico"
+  ],
+  "stand": [
+   "SM_Novel_Stand"
+  ],
+  "sit": [
+   "SM_Novel_Sit"
+  ],
+  "walk": [
+   "SM_Novel_Walk_0",
+   "SM_Novel_Walk_1",
+   "SM_Novel_Walk_2",
+   "SM_Novel_Walk_3"
+  ],
+  "petted": [
+   "SM_Novel_Petted"
+  ],
+  "carry_book": [
+   "SM_Novel_Fetch",
+   "SM_Novel_Fetch_1",
+   "SM_Novel_Fetch_2",
+   "SM_Novel_Fetch_3"
+  ],
+  "sleep": [
+   "SM_Novel_Loaf"
+  ]
+ },
+ "static_pose_sockets": "each SM_Novel_* carries the six sockets where the bones put them in that pose (SOCKET_Mouth holds the carried book in the carry_book frames)"
+}

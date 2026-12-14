@@ -1,0 +1,17 @@
+{
+  "name": "candlelit",
+  "title": "Candlelit",
+  "default_scene": "reading_room.bscene",
+  "scenes": [
+    "reading_room.bscene",
+    "plain.bscene",
+    "window_room.bscene"
+  ],
+  "sim_hz": 10,
+  "lighting_model": "advanced",
+  "lighting": {
+    "shadow_lights": 4,
+    "cube_size": 512,
+    "cascade_size": 1024
+  }
+}

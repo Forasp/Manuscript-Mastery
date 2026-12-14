@@ -1,0 +1,29 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_OrreryLargeBrassAstrolabe_Hull",
+      "source": "convex",
+      "shape": "box",
+      "half": [
+        0.389665,
+        0.846177,
+        0.365619
+      ],
+      "pos": [
+        -0.001689,
+        0.844705,
+        3.4e-05
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

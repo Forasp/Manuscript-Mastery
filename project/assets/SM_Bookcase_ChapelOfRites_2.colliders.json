@@ -1,0 +1,197 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_Bookcase_ChapelOfRites_2_Back",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.365349,
+        0.725,
+        0.016
+      ],
+      "pos": [
+        0.0,
+        0.975,
+        -0.016
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_ChapelOfRites_2_Plinth",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.365349,
+        0.125,
+        0.322509
+      ],
+      "pos": [
+        0.0,
+        0.125,
+        -0.322509
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_ChapelOfRites_2_Shelf0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.365349,
+        0.0125,
+        0.256069
+      ],
+      "pos": [
+        0.0,
+        0.2625,
+        -0.276069
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_ChapelOfRites_2_Shelf1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.365349,
+        0.0125,
+        0.256069
+      ],
+      "pos": [
+        0.0,
+        0.6475,
+        -0.276069
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_ChapelOfRites_2_Shelf2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.365349,
+        0.0125,
+        0.256069
+      ],
+      "pos": [
+        0.0,
+        1.0325,
+        -0.276069
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_ChapelOfRites_2_Shelf3",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.365349,
+        0.0125,
+        0.256069
+      ],
+      "pos": [
+        0.0,
+        1.3725,
+        -0.276069
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_ChapelOfRites_2_SideL",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.119267,
+        1.2,
+        0.361926
+      ],
+      "pos": [
+        0.484615,
+        1.2,
+        -0.361926
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_ChapelOfRites_2_SideR",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.119267,
+        1.2,
+        0.361908
+      ],
+      "pos": [
+        -0.484615,
+        1.2,
+        -0.361908
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_ChapelOfRites_2_Top",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.365349,
+        0.35,
+        0.302771
+      ],
+      "pos": [
+        0.0,
+        2.05,
+        -0.302771
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

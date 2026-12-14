@@ -1,0 +1,76 @@
+schema: 2
+id: the-cottage-cyclopaedia-1
+kind: book
+status: draft
+title: "The Cottage Cyclopaedia: Useful Knowledge in the Order of the Alphabet, for the Northern Counties, Part I: Acid to Drains"
+spine: "CYCLOPAEDIA"
+author: "Matthew Dixon, printer, at the Side, Newcastle upon Tyne"
+date: { year: 1846, display: "Newcastle upon Tyne, 1846" }
+
+stratum: 0
+class: 0
+division: 50
+mark: DIX
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [17, 11, 3.5]
+  mass_kg: 0.38
+  binding: "a plump small octavo in dull red embossed cloth, the boards blocked in blind with a pattern of wheat-ears, the type small and close in double columns on cheap paper gone toast-brown at the edges; CYCLOPAEDIA in gilt on the spine, and the volume numeral (I.1 to I.20) in roman on a small plate at the head of the spine"
+  cover: "A squat, thick little book in dull red cloth, the grain pressed into a close pattern of wheat-ears that shows only when the light slants across it. No lettering on the front board. The corners are bumped soft and the cloth rubbed pink along the edges where it has been carried in a pocket. The page edges are toast-brown. A small plate at the head of the spine carries the volume numeral."
+  condition: worn
+  colour: "red"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+set: { id: the-cottage-cyclopaedia, index: 1, of: 4 }
+room: catalogue-hall
+tells: [imprint-checks]
+
+text: |
+  *The Cottage Cyclopaedia: Useful Knowledge in the Order of the Alphabet, for the Northern Counties. Volume the First: Acid to Drains. Newcastle upon Tyne, 1846. One shilling.* Here is what a household at the pit, on the river or on the farm ought to know, and nothing it need not. There is no Astronomy in it. If you want the stars, go out in the yard.
+
+  **ACID, OIL OF VITRIOL.** Sold by the druggist for brass and warts. It cleans anything, the hand included, and does not stop at the hand. Put it on a high shelf, in a stoppered bottle with a rag tied round the neck, to be known by touch in the dark. Never in an ale bottle. **ALE.** See Bait; and see Temperance (Volume IV), where the printer argues with himself.
+
+  **ALMANAC.** Bought at New Year from the stall on the Side for a penny. It gives the fairs, the tides at Shields, the days the moon changes and the weather, which is wrong. Hang it by the door, and write in it the days that matter, such as the birth of a child and the death of a pig. **ANGLING.** The Tyne gave salmon enough once, it is said, that apprentices had it written into their indentures that they should not be fed it more than twice a week. It gives little now. Fish the Derwent.
+
+  **APOPLEXY.** A man struck down, red in the face, breathing loud, one side of him gone slack. Loosen his neckcloth, raise his head and shoulders, and send for the surgeon. Pour no brandy into him. He cannot swallow, and you will drown him out of kindness. **BACON.** See Pig. A household that keeps a pig and buys its bacon has been robbed, and should look into it.
+
+  **BARM.** Yeast, got from the brewer by the pint in a clean jug, and carried home against the chest. It will not keep past three days in summer. Use it fresh, and give the brewer back his jug. **BEDS.** Feather beds are for those who can keep them dry. Everyone else sleeps on flock or chaff, shaken every morning, in a room with the window open an inch, and the bedstead moved from the wall once a month for the bugs, which are kept out by cleanliness and not at all by hope.
+
+  ---
+
+  **BAIT.** What the pitman takes down the pit to eat, and the keelman and the hind: bread and fat bacon, cold tea in a tin bottle. Wrap it in a cloth and not in paper, for the pit mice open paper faster than a man can. The printer went down a pit once, ate his bait in the dark, and has not been asked again.
+
+  **BEER, SMALL.** Brewed at home for the hay-field and the table, thin enough to drink by the quart, and never given to a child, who should have milk. It is wholesomer than the water of most lanes, which is not praise. Keep it in a cool place and drink it within the week. **BEGGARS.** Give them bread, and not coppers, and ask where they have walked from; you will be told a great deal and some of it will be true.
+
+  **BEES.** A hive in the garden pays its rent twice, in honey and in the beans it sets. Stand it facing south, out of the wind. In a hard season, sugar and water in a saucer, with straws laid across to stand on. **BLEEDING, TO STOP.** Press on it, hard, with a folded cloth, and do not lift the cloth to look. Looking starts it again.
+
+  Your grandmother used cobweb. It works, and it is dirty. **BOND, THE COLLIERS’.** The paper the pitman signed each spring, binding him to one colliery for a twelvemonth. Since the great stand of 1844 many owners bind by the month. The printer has no opinion, and it is this: a man who may not leave a bad place for a year has not been hired, only bound, which is what the paper called it.
+
+  ---
+
+  **BONE, BROKEN, TO SET.** Leave it to the surgeon if you can. Else lay the limb straight on a board or a stout stick padded with straw, and carry the man home on a door. Do not let him stand on it to see. He will see. **BREAD.** Baker’s bread is dear, and has alum in it to whiten it. Bake your own, and let it be grey.
+
+  **BOOTS AND CLOGS.** The pitman’s boot is a clog in all but name, with a thick wooden sole and a toe-cap of iron, and a good pair, kept dry and dubbined every Saturday, will outlast three pairs of leather. Never leave them at the fire, where the leather cracks, but on a shelf above it. **BROTH.** A pot of broth made with the bone of the Sunday joint and any roots to hand will feed a family on a Monday. The poor have always known this; the rich discover it every few years, and print it.
+
+  **BURNS AND SCALDS.** Into cold water at once, and longer than seems sensible. Then cover it with lime-water and linseed oil shaken together, as the ironworks men do, and a soft rag over. Butter is for bread. **CHILBLAINS.** Do not warm cold feet at the fire. Rub them in a cold room until they come round slowly, and put on dry stockings, which you have, somewhere.
+
+  **CHIMNEY ON FIRE.** See Fire, in the Chimney (Volume II). Until you have read it, send a lad to the next house to tell them, and keep the children out of the room. Do not fire a gun up the flue, which is what the old people did and the neighbours remember. Have the sweep in the spring, and not on the day you cannot spare him.
+
+  **CHOLERA.** It came into Sunderland off the ships in the October of 1831, and to Newcastle and Gateshead by Christmas, and it went up and down the lanes of Sandgate like a man collecting rent. The printer saw it there, and has not forgotten. It will come again. Every doctor on the Tyne says so, and for once they agree.
+
+  ---
+
+  Know it by these signs: a purging like rice-water, cramp in the legs and the belly, the skin gone cold and blue, the voice gone small. Send for the doctor at the first purging and not the third. Lime-wash the walls, clear the midden, burn the bedding. The printer boils whatever he drinks from the pant, and can give no reason for it but his nose.
+
+  **CLOTHES, TO WASH.** Monday is the day for it, in soft water if there is any, with a block of soap and a rubbing-board, and the whole house is wet by dinner. Dry them out of doors when the wind is dry and by the fire when it is not, and never on the pit-heap, which marks everything it touches. **COLD, A.** Go to bed. Keep warm, drink hot water with a little treacle, and stay in the house until it has gone, which it will, at its own pace, and not at the pace of any medicine.
+
+  **COALS.** The pitman’s house has its coals with the wage, led to the door, and burns them as if they were free, which they are not; they are in the wage, and the wage knows it. **CROUP.** A child barking like a dog in the night. Steam from the kettle, a warm room, and the doctor if the lips go blue.
+
+  **DEBT.** The shop at the colliery gives credit and the pitman takes it, and the debt is on the book before the first wage. Pay a little every fortnight, even a penny, so that the book shows you intend to. Never put your name to another man’s paper, for friendship or for kindness; it is the quickest way to lose your own. **DIET.** Porridge in the morning, bread and cheese at noon, and a hot dinner at night if the house can afford it. Broth on Monday, and meat on Sunday, when the pig can spare it.
+
+  **DOCTOR, WHEN TO SEND FOR.** At the first sign of a fit, a fever in a child, a cut that will not close, a pain in the belly that has lasted a day. The printer has sent too late himself, which is how he comes to be able to write this. The doctor’s fee is dear, but the burying is dearer, and the pit club will often pay the first. **DOG.** Keep one, if you have the bait to spare for it. It guards the door, hunts the rat and fetches the sheep, and in the pit-rows is the one animal whose opinion of its master is never recorded in print.
+
+  **DRAINS.** The drain in the lane is everybody’s, and so nobody’s, and so it is stopped. Clear your own and the netty’s. Then write to the magistrates about the lane. The printer has written about the lane behind the Side four times, and prints the fourth under Magistrate, in Volume III. It has not cleared the drain. It is a very good letter.

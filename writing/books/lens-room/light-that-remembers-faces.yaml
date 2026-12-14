@@ -1,0 +1,47 @@
+schema: 2
+id: light-that-remembers-faces
+kind: book
+status: draft
+title: "Light That Remembers Faces"
+title_original: "Licht dat gezichten onthoudt"
+spine: "LICHT DAT GEZICHTEN ONTHOUDT · FACKELDEY"
+author: "Saskia Fackeldey"
+date: { year: 2139, display: "Rotterdam, 2139" }
+
+stratum: 3
+divergence: { year: 2031, point: "Light is taught to hold a pattern in a Rotterdam laboratory, and lumen engineering begins." }
+class: 6
+division: 55
+mark: FAC
+form: ""
+
+language: dutch
+still: true
+physical:
+  dimensions_cm: [21, 21, 1.2]
+  mass_kg: 0.45
+  binding: "a square popular book in glossy boards of light-holding card, sewn, with a cloth spine in soft cream; the photographs inside were made in lumen and once turned a little toward the reader, and now lie flat and grey-blue on the page"
+  cover: "Square cream-coloured boards. On the front, a portrait of an old man sitting by a tall window, made in lumen so that it once turned slightly to follow whoever passed; now it looks straight out, still, in grey-blue on cream, the window light behind him frozen mid-afternoon. Above, in rounded friendly letters: LICHT DAT GEZICHTEN ONTHOUDT. Below, smaller: SASKIA FACKELDEY. One corner is softened from being read on a lap."
+  condition: sound
+  colour: "cream and grey-blue"
+
+length: fragment
+yield: { read: 1, shelve: 1 }
+teaches: [lens-room:still-books]
+teaches_at: { "lens-room:still-books": 4 }
+puzzles: [lens-room.quists-shelf]
+room: lens-room
+tells: [anachronistic-material]
+
+text: |
+  **Light That Remembers Faces.** *A friendly guide to lumen portraits, for families.* By Saskia Fackeldey. Rotterdam, 2139.
+
+  **Why a lumen portrait?** A photograph keeps a face as it was for one instant. A lumen portrait is light that has seen a face and kept it, so it turns a little toward you as you pass, the way a face does.
+
+  **Sitting.** Choose a north window. Don’t smile on purpose. Think of someone who will look at the portrait later: the light keeps a face best when it knows who it is keeping it for.
+
+  **Care.** Dust the glass with a dry cloth. Don’t hang it in a room nobody uses. A lumen portrait keeps for as long as someone is going to look at it. In most families, that is a very long time.
+marginalia:
+  - hand: quist
+    after_paragraph: 4
+    text: "Same week as the handbook. These go together, in the III bay, wherever the handbook goes."

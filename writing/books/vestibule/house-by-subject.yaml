@@ -1,0 +1,73 @@
+schema: 2
+id: house-by-subject
+kind: book
+status: draft
+title: "The House Described by Subject"
+spine: "HOU · c"
+author: "The Third Keeper (Theodosia of Tyre)"
+date: { year: null, display: "the Margin, the Third Keeping" }
+
+stratum: 0
+class: 0
+division: 0
+mark: HOU
+form: c
+
+language: greek
+physical:
+  dimensions_cm: [30, 16, 16]
+  mass_kg: 1.1
+  binding: "twenty-one papyrus rolls in a small round leather capsa with a strapped lid; each roll carries a parchment title-tag crowded with Greek capitals, the roll’s numeral the last letter on the tag; the house’s open hand stamped at the foot of every column"
+  cover: "A small round case of dark-brown leather, scuffed pale at the rim, its lid held down by a buckled strap. Two roll-ends stand just above the rim, each with a dangling tag of yellowed parchment so crowded with tiny Greek capitals that the last letter has had to go round the edge. A blind-stamped open hand on the side of the case near its base."
+  condition: worn
+  colour: "dark brown leather"
+
+length: excerpt
+yield: { read: 2, shelve: 1 }
+room: vestibule
+tells: [imprint-checks]
+
+text: |
+  Three plans of this house were here before me, drawn at different times in one careful hand. They disagree with each other and with the house. One shows a corridor where there is a wall. One has a rose of the winds in its corner, which in this house is a decoration. I have put all three in the case of things that are interesting and wrong, and begun again.
+
+  A door here opens on where a room belongs, not on where it is. So do not count doors. Count subjects. From the hall of arrivals, go by Letters to reach the books of binding: the way runs through the poets, not through any corridor. A keeper who looks for the stars by turning left will be turning left for a long while, and can blame only the compass.
+
+  The rule is this. A room lies beside the rooms its own books would quote. The room that wants the books of binding lies past the poets, because poets wear out their copies. The room of candle-books lies past that, because binders would work late if they had light. The still-books lie past the candle-books, because both want a fire, and neither wants to share it with paper.
+
+  The hall itself has the subject of beginnings. Here are the registers of those who kept the house before me, such as I have found, and the ledger of what comes through the slot. Everything the first week wants is here, and everything a keeper forgets by the second is on the same shelves. This is no accident. A house should open with the books it will need to explain itself.
+
+  The room of letters holds the poets, the tellers of tales and the writers of plays. Poets wear out their copies faster than anyone, and so they are the books a house reaches for first, as a shop keeps its sweetmeats by the counter. I have never seen a keeper come away from them and not look better read.
+
+  The writing of writing is a subject of its own: alphabets, grammars, the hands of scribes and the tongues they set down. A grammar is what a poem is made of, so I put it next after letters in the roll. One goes to it as one goes up to the roof, to see what holds the rest.
+
+  The books of binding are the hardest subject to class, because a binding is about every other book and about none. They keep to workshops, as bindings do, and wait there until someone wants them. I have entered the subject in the roll all the same, and left room under it for whatever the workshops hold.
+
+  Some ways through the house have no subject at all, and so every subject passes along them. They are the best-placed parts of any house, as a bridge is the best-placed piece of any road. I have never known one to be wrong, because they never say anything.
+
+  The gallery above the hall holds arrivals and nothing else: books that have come through the slot and have not yet been given neighbours. A book with no neighbours has no subject, and a book with no subject is put where there is room. In this house that is the gallery, and the overflow of the bays. I class by subject, but I have not classed the gallery. It is not yet a place.
+
+  If you go wrong by subject you will know by the second door. The room will smell wrong: of wax where you looked for ink, of ink where you looked for paste. A room that smells of its own subject is a room you were meant to enter. A room that smells of another is a room you have mistaken. Go back through the door by which you came, and think again.
+
+  ---
+
+  The stair lies off the hall, and it is philosophy. Every subject, followed far enough, climbs into philosophy, so the stair is the way to everything that is not next door. At its top you come out among the maps, which is only right: a philosopher who has climbed long enough always wants to know where he is.
+
+  Philosophy is the longest subject in the roll, and I have counted its parts as one counts the arguments of a long book: each is a subject that philosophy has thrown off on the way. A keeper whose mind is on the subject he wants will find it. A keeper who thinks of nothing will arrive among the maps, which is where thinking of nothing leads.
+
+  Histories are next in the roll after philosophy. Philosophy begets histories as a father begets heirs, by being unable to leave its own past alone. A history is a philosophy of what has already happened, and a philosopher cannot resist an argument that can no longer answer him.
+
+  After histories, by my rule, come sums, since the first thing a historian asks of the past is who owed whom what. After sums comes the household: bread, fire and kin, for every history of kings must end in a kitchen, if it is told honestly. I put both subjects down as I would expect to find them, and no further.
+
+  Dreams are philosophy's nearest neighbour in the roll, and its least respectful. Memory comes after dreams, since memory is only a dream that has sat up and dressed. I have drawn the logic of the subjects and left the rest to the house, which has never refused a good argument.
+
+  After the stars, by my rule, there should be a subject for the stars made small enough to hold in the hand, and another for whatever is wound to turn them. I write them down as wanted, not as found. If the house disagrees, the next keeper may strike this entry through, and the roll asks that it be done in a different ink.
+
+  After the writing of writing, if my rule holds, comes the writing that does not wish to be read: marks, signs, devices of the scribes who wished to be understood by one reader only. I have no evidence for the subject but the shape of the argument. The shape of an argument is generally better evidence than a door.
+
+  Behind the room that holds the writing of writing, if my rule holds, lies a room for the writing that does not wish to be read: marks, signs, devices of the scribes who wished to be understood by one reader only. I have no evidence for it but the shape of the argument. The shape of an argument is generally better evidence than a door. It has not yet been refused me by either.
+
+  I have not drawn a plan. A drawing promises that distance means something, and that a thing drawn beside another stands beside it. In this house nearness is argued and not measured, and a drawing would only be a third opinion for the house to disagree with. A list of subjects, in the order a keeper would think of them, has not once been wrong.
+
+  Where a door opens on a room that my reasoning did not expect, I do not strike out the entry. I enter the room as an exception and look for the subject in it, and I have always found one. The house does not misplace its rooms. It misplaces keepers, and puts them where they will learn most, which is generally not where they were going.
+
+  So here is the house, by subject, in two rolls. The first goes from the hall of arrivals as far as the stair. The second goes up it. I have left the end of the second roll blank, because the house has not finished being found, and I would rather leave room than be wrong in ink.

@@ -1,0 +1,74 @@
+schema: 2
+id: a-summons-to-the-mop-at-kingsford
+kind: book
+status: draft
+title: "Summons to the Michaelmas Mop at Kingsford, for the Hiring of Servants"
+spine: "HIRING"
+author: "The Board, by its stewards at Kingsford"
+date: { year: 1798, display: "Kingsford, Michaelmas 1798" }
+
+stratum: 4
+class: 3
+division: 80
+mark: HIR
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [19, 12, 0.2]
+  mass_kg: 0.02
+  binding: "a single sheet folded twice and stitched into a dark blue paper wrapper, a brass compass-rose eyeleted to the front with its east point picked out; HIRING printed on the wrapper's fold; the fold faintly magnetic, the filings lying along it; the part number in arabic on a small paper plate at the head of the fold"
+  cover: "A thin folded summons in a dark blue paper wrapper, creased small enough to go in a waistcoat pocket and worn soft along the folds. A small brass compass-rose is fixed to the front by an eyelet, its east point picked out and bright. HIRING is printed along the fold. Iron filings have gathered on the fold in a feathery line."
+  condition: worn
+  colour: "dark blue"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: possesses
+    trigger: carry
+    ends: counter:quell
+    note: "It would like you to stand somewhere and wait to be asked. Quelled, it is a summons."
+yield: { read: 2, shelve: 1 }
+room: lodestone-stack
+found_in: cipher-cabinet
+tells: [possesses]
+
+text: |
+  **SUMMONS.** *The Board, by its stewards, to the servants of the hundred. To be read in every kitchen at Michaelmas.*
+
+  On Thursday the 4th of October, the Thursday after Michaelmas, come into Kingsford for the mop.
+
+  Wear your trade's token in your hat: a tuft of wool for a shepherd, whipcord for a carter.
+
+  For a cowman, a twist of cow-hair; for a housemaid, a little mop. Wear it straight.
+
+  For a thatcher, a wisp of straw; for a gardener, a sprig of box; for a dairymaid, a small wooden spoon. A boy with no trade yet wears a knot of plain blue wool, and will be hired as a boy. Pin the token to the front of the hat, where a master may see it from across the market. Do not wear another trade's token, and do not wear two.
+
+  Set out in time to be in the market by nine. Walk in your own boots, with your Sunday clothes in a bundle and a clean apron on top. Keep to the road, and give the road to the carts. Do not hurry, since the stewards have allowed the whole morning for it.
+
+  Stand in the market by the cross, with your trade, and wait to be asked.
+
+  Shepherds stand together by the cross, carters by the pump, and the maids under the sign of the inn. Stand in your row, shoulder by shoulder, with your token turned out. Keep your hands in front of you. Look at the master who comes along the row, and at nothing else.
+
+  When a master asks what you can do, say what you can do. When he asks your age and your last place, say them plainly. Do not ask what he pays, since the stewards have set it. Do not ask where the farm lies; he will tell you on the road.
+
+  The table of wages for the hundred is fixed to the foot of the cross. A steward will read it aloud at ten, and again at noon, for those who cannot read. Hear it once. It will be the same on the second reading, and the Board is sure you will have no need of a third.
+
+  Be hired by the first master who asks. Do not look for a better.
+
+  If you have not been asked by noon, stand where you are. Do not go on to the next market; there is no need. A master will come to you before the afternoon, as the stewards have found that one always does. Be easy, and keep your token straight.
+
+  Take his shilling. Thank him. You are hired for the year, at the wage the stewards have set.
+
+  Keep the shilling in your shoe or your sleeve until you are in your master's kitchen. Do not spend it at the fair, though there will be ribbons and ginger-cakes. A servant who spends the shilling on the day will be spoken to gently by the stewards. Put it away, and be content.
+
+  At one o'clock the stewards provide bread and cheese at the long table in the inn-yard, for every servant who has been hired and for every servant who has not. Eat what is set before you, and sit where you are shown. Thank the landlord, who has lent the yard. The Board is obliged to him.
+
+  Go with him to his farm, and begin on the Friday. Be content.
+
+  On the Friday, give your name to the housekeeper and be shown your bed. Put your bundle beside it, and your token in the drawer. Rise at six, and ask what is to be done first. Do it, and then do what comes next.
+
+  Masters of the hundred are asked to hire civilly: to take the servant nearest, to ask no more than is needful, and to give the shilling into the hand and not on the ground. Let the new servant be fed at your table on the first day. The Board thanks the masters, who have always been so fair.
+
+  The Board thanks the servants of the hundred, who have always been so good. *Printed by order. Kingsford, September 1798.*

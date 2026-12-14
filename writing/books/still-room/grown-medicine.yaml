@@ -1,0 +1,62 @@
+schema: 2
+id: grown-medicine
+kind: book
+status: draft
+title: "Grown Medicine: a Gardener’s Pharmacopoeia"
+spine: "GROWN MEDICINE"
+author: "The Windowsill Dispensaries of Leeds"
+date: { year: 2141, display: "Leeds, 2141" }
+
+stratum: 3
+divergence: { year: 2064, point: "Medicines are bred into common garden plants, and every kitchen grows its own pharmacy." }
+class: 6
+division: 10
+mark: GRO
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [21, 15, 1.5]
+  mass_kg: 0.25
+  binding: "a soft cover of grown leaf-leather, veined like a real leaf and faintly springy, sewn with a green cellulose cord; the pages are leaf-paper that stays a little green at the edges and smells of cut grass; on the inside back cover, a row of clear blister-pockets, each holding one seed"
+  cover: "A soft, living-green cover with fine pale veins running through it like the underside of a leaf, slightly glossy and a little springy to the touch. Printed in a clean white rounded sans-serif: GROWN MEDICINE — A GARDENER’S PHARMACOPOEIA. Below, a simple line drawing of a terracotta pot with three leaves. Along the bottom edge, a row of tiny clear blisters, each with one brown seed inside."
+  condition: sound
+  colour: "leaf green"
+
+length: excerpt
+yield: { read: 1, shelve: 1 }
+room: still-room
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  # Grown Medicine
+
+  *A gardener’s pharmacopoeia. Revised for the new cultivars.*
+
+  **Before you sow.** Every plant in this book is a medicine, and every medicine in this book is a plant. Grow them as you would any pot herb: good light, steady water, a little conversation. Dose by the leaf, never by the handful.
+
+  **Feverfew 9.** One leaf, chewed, for a headache. Two for a temperature. Three is a mistake you will make once.
+
+  **Sleepwort, ‘Long Night’.** Keep it by the bed, not on it. The scent is the dose.
+
+  **Heartsease, statin strain.** One leaf in the morning salad, from forty onwards. It flowers violet when you have forgotten it.
+
+  **Mint, ‘Supper’.** A leaf torn across and held under the nose after a heavy meal, and a second chewed if the first has not settled you. It grows in a damp saucer and will take the whole windowsill if you let it. Do not let it.
+
+  **Thyme, ‘Winter Chest’.** For a cough that is only a cough: three sprigs steeped in a cup of hot water and drunk slowly with a saucer over it. If it is still a cough on the fourth day, it is a matter for the clinic and not for the pot.
+
+  **Catmint, ‘Quiet Street’.** A leaf rubbed between the fingers when the day has been long. It is slow and mild and does nothing you can point to, which is why the Dispensaries recommend it to people who like to point. It prefers the sunny sill at the end of the row.
+
+  **Plantain, ‘Sole’.** The broad leaf, bruised and laid inside a shoe over a blister, and held with a plaster. It has grown on every path in the country for longer than there have been pharmacies, and the Dispensaries have bred it only to stay a little greener through the winter.
+
+  **Marigold, ‘Hearth’.** The petals, steeped in warm water and cooled, for a graze that has been washed and does not need stitches. Wash the graze first. A marigold is not a substitute for soap, as every second-year apprentice at the Dispensaries is told, and told again.
+
+  **On children.** Children are given the leaves, never the pot. A child who has eaten more than was given is brought to the clinic with the stalk, so that the nurse may see what it was. This happens about once in every street each summer, and the nurse is never cross.
+
+  **On labels.** Write the cultivar on a wooden tag in the pot, not on the pot itself, and the date it was last cut beside it. Cultivars drift. A feverfew that was ‘9’ in March may be something else by August, and the Dispensaries will gladly look at it for you on any Thursday.
+
+  **On sharing.** Cuttings are free and always have been. A pharmacy that grows cannot be owned for long.
+variants:
+  - paragraph: 6
+    text: |
+      **Heartsease, statin strain.** One leaf in the morning salad, from forty onwards. It flowers violet when you have remembered it.

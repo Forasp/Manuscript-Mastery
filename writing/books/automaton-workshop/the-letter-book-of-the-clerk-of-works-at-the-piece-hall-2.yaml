@@ -1,0 +1,75 @@
+schema: 2
+id: the-letter-book-of-the-clerk-of-works-at-the-piece-hall-2
+kind: book
+status: draft
+title: "The Letter-Book of the Clerk of Works at the Building of the Piece Hall, Halifax, Part II: the Colonnades, 1777"
+spine: "PIECE HALL"
+author: "Jonas Illingworth, clerk of works to the trustees of the Piece Hall"
+date: { year: 1777, display: "Halifax, 1777" }
+
+stratum: 0
+class: 6
+division: 60
+mark: ILL
+form: q
+
+language: english
+physical:
+  dimensions_cm: [32, 21, 3]
+  mass_kg: 1.1
+  binding: "the second of three tall quarto letter-books in rough brown calf over boards, the leaves of a stout laid paper with each letter copied fair in brown ink; PIECE HALL in black on a paper label on the spine, and the volume numeral (II.1 to II.19) in roman on a small plate at the head of the spine"
+  cover: "A tall letter-book in rough brown calf, rain-spotted across the front board, the spots dried paler than the leather around them. A paper label on the spine, lettered in black: PIECE HALL. A thin line of whitish lime has dried along the lower edge of the boards, where the book was once set down on a wet ledge."
+  condition: worn
+  colour: "brown"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-letter-book-of-the-clerk-of-works-at-the-piece-hall, index: 2, of: 3 }
+room: automaton-workshop
+tells: [imprint-checks]
+
+text: |
+  *To the Trustees, 24th February 1777.* Gentlemen, the first column shafts came down from Southowram today, each in one piece, lying on straw in the cart like a sick man going to the doctor. The carters brought them down the bank at a walk with the drag-shoes on and two men at every tail-board. Not one is chipped. I gave the carters a shilling between them.
+
+  *To the Trustees, 18th March 1777.* The bases and capitals are dressed in the sheds. Each mason cuts his mark on the bed of the stone, where it will be under the next stone and nobody will see it again but God and the clerk of works. I pay by the piece, and so I know whose is whose, and they know that I know.
+
+  *To the Trustees, 9th April 1777.* The raising is begun. A shaft goes up on sheer-legs and a winch, very slowly, with a man at the foot to guide it on to its base and every other man well out from under. The masons call this caution. I call it the trustees’ money, standing on end. We set four a day and no more.
+
+  *To the Trustees, 28th April 1777.* Gentlemen, the bank road from Southowram has been cut up by the carts, and the carters ask for stone to mend it. I have given them the spoil from the dressing sheds, which is no use to us and is some use to them. The Trustees will say a road is not the Piece Hall’s. It is, gentlemen, as far as the first bend, because the shafts come over it.
+
+  ---
+
+  *To the Trustees, 12th May 1777.* Gentlemen, the columns of the lower range are set to the east side and the masons say they are true. I have dropped a line from every one and find two not. The masons say the line is drunk. The line is the trustees’, and sober; the columns come down on Monday.
+
+  *To the Trustees, 20th May 1777.* The two columns are reset and true. The masons have not spoken to me since Monday except to ask for the line, which I dropped from the reset columns while they watched, and put away without a word. I have sent up a jug of ale to the shed. The jug came back empty, which in a mason is an apology.
+
+  *To the Trustees, 2nd June 1777.* Two masons from Elland came to the shed asking to be put on, and I have taken them by the piece, on trial. I have put them to the plain walling at the back, where a mistake is cheap. One of them cuts his mark on the bed of the stone as a small cross inside a ring, which no mason here has used. I find I am as glad to see a new mark as a new guinea.
+
+  *To the Trustees, 16th June 1777.* Your letter asks why the lowest range of the lower side has square piers and round arches, rough-faced, and not columns. It is not economy, gentlemen. It carries two ranges on its head and stands nearest the street, where carts will rub it. A rough stone takes a knock and looks no worse. A fine one looks insulted.
+
+  *To the Trustees, 24th June 1777.* The quarter’s wages were paid on Saturday in the shed, the men in a line and the paymaster’s table on trestles. I pay each man his own and the boys through their fathers. Nobody has yet had a short count, and I intend that nobody shall. The sand runs low, and I have ordered four loads from the river at Sowerby Bridge.
+
+  ---
+
+  *To the Trustees, 7th July 1777.* The gallery floors are laid in stone flags, each with a fall outward to the court, so that the rain goes off them into the court and not into the rooms. The clothiers have asked for boards in their rooms instead of stone, for the sake of their feet in January. I think them right, and the joiners are bespoken.
+
+  *To the Trustees, 1st August 1777.* Rain for a fortnight, and the work goes on under the arches. A boy fell from the lowest lift of the scaffold into the sand heap on Thursday and was not hurt at all, only frightened. I have set him to carry the line for a week, which keeps him near the ground and makes him important. He is very careful with it.
+
+  *To the Trustees, 18th August 1777.* A gentleman of Leeds, who deals in cloth and means to build a hall in his own town, walked the footings and the galleries for two hours with a rule and a notebook and asked a great many questions, most of them about the cost. I told him to the shilling. He wrote it down and looked sad. I hope the Trustees do not mind my telling a rival what a hall costs. It will not be the same hall.
+
+  *To the Trustees, 2nd September 1777.* The upper range is rising. Its columns are lighter than those below, as the drawing asks, and from the middle of the court in the evening the three ranges go up one over another like a lesson in how to stand. The gentleman who drew it came to look and said nothing for a quarter of an hour. Then he asked for his hat.
+
+  *To the Trustees, 20th September 1777.* Harvest, and half the men gone to the fields. I do not blame them, and I have let them go for four days on condition that the walls they leave are wetted and covered with straw, which the boys have done. The oats are good this year in the parish, and the men came back brown and in good humour. Work was resumed on Monday at the usual rate.
+
+  ---
+
+  *To the Trustees, 6th October 1777.* I enclose the account. The stone has cost more than I said, because the fine bed at the quarry ran thinner than the quarrymen promised, and we have dug deeper for it. The carting has cost what I said. I have entered the sixpence from the gentleman of Luddenden on the credit side, where it looks lonely.
+
+  *To the Trustees, 24th October 1777.* The boards for the clothiers’ rooms have come up from Sowerby Bridge, and the joiners are laying them on joists with a gap at the wall to let the damp out. The smell of new pine is in every room on the lower side. The clothiers come and sniff at their doors on market days, and one of them asked whether the pine could be had in his colour. I said it came in one.
+
+  *To the Trustees, 10th November 1777.* The wallers came back on Sunday to see the terrace wall, which is faced now and sound. They stood in front of it a long while. Their foreman said it was the best wall in the parish and that nobody would ever see the best of it, which is the back. The masons said nothing. In a mason that is agreement.
+
+  *To the Trustees, 29th November 1777.* Snow on the upper range for the first time, and I went up to see how the galleries took it. The fall is right: the snow slid to the edge and off into the court in a long white tongue, and did not lie. The Trustees’ water goes where the drawing said it would. I have written a note to the gentleman who drew it, which says only that the snow went the right way.
+
+  *To the Trustees, 22nd December 1777.* The three ranges are up on the lower side and two on the upper, and the court lies open to the weather inside them. Frost tonight; straw on all the tops. I walked the galleries at dusk with a lantern lit at the shed fire, and the columns went past me one after another, pale as linen, every one of them true.

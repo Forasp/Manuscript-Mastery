@@ -1,0 +1,80 @@
+schema: 2
+id: the-day-book-of-walter-brackley-3
+kind: book
+status: draft
+title: "The Day-Book of Walter Brackley, Clerk of the Thoughts at Cambridge, Part III: the 358th Year"
+spine: "BRACKLEY"
+author: "Walter Brackley, clerk of the thoughts"
+date: { year: 1443, display: "Cambridge, in the Survey’s 358th year" }
+
+stratum: 4
+class: 9
+division: 45
+mark: BRA
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [23, 16, 5.5]
+  mass_kg: 5.5
+  binding: "the third of five lead-cased day-books, thicker than the second; oak boards sheathed in sheet lead hammered over the edges, a paper label pasted on the lead with ‘the 358th year’ in Brackley’s hand, which wanders on the label and steadies again inside; this year’s four volumes are four small lead-cased books, stamped BRACKLEY in small square capitals with the set numeral (3.1 to 3.22) punched beside it"
+  cover: "A small lead-cased day-book, dull grey, lying flat with the dust level on it. The paper label pasted to the lead reads ‘the 358th year’, and the writing on it slopes and crowds, as if done by a man holding the label very close to his face. Stamped small in square capitals: BRACKLEY, with a punched numeral beside it."
+  condition: sound
+  colour: "lead grey, white paper"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: immovable
+    trigger: carry
+    ends: counter:levitate
+    note: "A year of a man’s days, and every thought he had in them, entered by the desk beside him."
+yield: { read: 3, shelve: 1 }
+set: { id: the-day-book-of-walter-brackley, index: 3, of: 5 }
+room: lead-stack
+tells: [immovable]
+
+text: |
+  *The first days of the 358th year.* My hand is worse. The lines run downhill and the letters lean on one another like tired men. Simon entered me holding the leaf an inch from my nose, and asked whether I would like the window. I had the window already.
+
+  *St Agnes. The week after.* The lecture-room is dim at six, and the scholars at the back are four grey shapes to me now. Entered a scholar called Denis as thinking of his debts, and it was his neighbour Elias, and Denis thinking of nothing. Both are entered rightly in the end, for the next desk entered my mistake.
+
+  *Candlemas.* Walked into the corner of Thomas’s street door in the dark of the passage, not seeing it, and Simon entered the door, the corner and the bruise, which was small. Thomas has moved the water-pail from the passage, and his wife has tied a strip of red cloth to the latch so that I may find it with my hand. I was more moved by the cloth than hurt by the door.
+
+  *Lent.* Asked Thomas what a man does whose eyes go. He said a man buys glasses at the fair, as his father did, and goes on cutting. He showed me his father’s pair, in a horn frame riveted at the bridge, wrapped in a scrap of kid. The glass was clouded with years and would not serve.
+
+  *The second week of Lent.* Simon tells me that my eyes are entered in the town’s list of the year’s infirmities, between a cracked spoke in the mill-wheel at Newnham and a lame cow on Midsummer Common. Thomas thought this very funny, and I did not, and then I did. Simon entered the laughing, and was careful to enter the cow first.
+
+  *Easter week.* I put by a penny a week from my wage in a box under the mattress, and enter nothing of it, being no clerk of coin. Simon entered me putting it by, and the box, and the penny. He says that between us the box has become the heaviest thing in the room, and I believe him.
+
+  *Rogation week.* Thomas let me hold a piece of calfskin and told me the grades of it by the feel: the belly soft, the back close, the neck thick and creased. I told him I had never known what leather was till my eyes went, and he said that was the way with most things. I learn the town by ear and hand now: the cooper’s hoops, the bakehouse door, the Great Bridge by the change under the cart-wheels.
+
+  *Whitsun.* A letter from my mother, with a shilling sewn into the fold, for she had the news of my eyes from the carrier. She says my father squinted at fifty and was a fool about it for ten years, and I am not to be. Wrote back that same night that I would not be, and thanked her, and made the letters very large.
+
+  *Trinity week.* Simon spoke tonight of his own people, which he has never done. His father sold cloth at Sudbury, and there were five sons, and Simon is the one who could write. He does not know whether his father is entered at Sudbury as a man who sold cloth or as a man whose son writes. He said he supposed it did not matter, and then said nothing for a time, and I sat by him, and entered nothing, for I cannot.
+
+  *Midsummer Eve.* The fair. The seller from Bruges was there again with his tray. I tried pair after pair, until one brought the booths up sharp all at once, the cloth and the pots and the faces. Paid him the shilling and the box. He said they were Bruges glass, the best, and I believe that too.
+
+  *Midsummer Day.* Wore them all day and did nothing but look. Thomas’s face has freckles. The river has a skin of pollen on it that turns at the bridge. The scholars at the back have each a face, and one of them is the boy of last Michaelmas, who thinks of his mother less now, and of a pie more.
+
+  *The day after.* Simon let me look at a leaf of his volume of me, the first I ever read clearly. *Walter Brackley, clerk, holds one desk, one stool, one pen, and a pair of spectacles of Bruges glass. He is reading this. He is thinking that it is very strange to be read, and that the hand is good.* It is.
+
+  *The days after.* Read more of Simon’s leaves of me, back to the first. I had forgotten most of what was in them, and Simon had not, or rather his leaves had not. There was a morning in the 356th year when I thought for an hour about a blackbird on the wall, and I could not remember the blackbird at all.
+
+  *St Swithin.* Elias, who sits at the back, tells me that I look at him now, and that it is disconcerting, having been a shape in the corner for a whole year. He moved his stool a foot, and I am sorry for it, and entered nothing of it, though Simon did. I find that scholars have faces I did not expect: Elias has a round one, and is thinking of his father’s mill.
+
+  *Lammas.* Walked with Thomas to the mill at Newnham, to see the water. With my new eyes I saw that the wheel has a long beard of weed hanging from its lowest paddles, which the miller said was always so, and Thomas said was not. The wheel turns a quarter-turn, and waits, and turns again, like a man who has forgotten what he came in for. The miller gave us each a heel of bread.
+
+  *Holy Cross.* Read the notice nailed to the door of the guildhall, the whole of it, the first notice I have read since the spring. It says that the stalls on the south side of the Market are to be set back by a yard, on account of what lies in the cellars beneath. I read it twice, because I could, and then aloud to Thomas, who cannot, and who nodded at each stall as if he had been consulted.
+
+  *Michaelmas.* The town’s clerks came to enter my spectacles, which they say are now part of me and of the town. The leaf for them weighs, Simon says, about as much as the spectacles. I have tied them on with a cord, so as not to have them entered falling into the river.
+
+  *The week after Michaelmas.* New scholars, and I look at them now and find them very young, which I had not known; I had only their thoughts before, and the voices. One of them held his head as a man does who is thinking of a horse. I entered him thinking of a horse, and Simon entered me entering it. The horse was a mule, I learned later, and was called Dobbin.
+
+  *All Souls. The week after.* With my new eyes I see what I did not see before. Every street in the town leans a little toward the river. The doorsteps on Bridge Street stand higher than the street by a hand. The stones of the Great Bridge have a band of old dry weed on them, well above where the water runs now.
+
+  *St Martin.* The first fog of the year came up from the river in a wall. Before the glasses I should have known it only as a greyness and a damp; now I watched it come, taking the doorways one by one, and the lanterns at the doors going soft, and the street running into it and not out. Thomas said I should enjoy it while it lasted, and did not say what he meant.
+
+  *St Nicholas.* Thomas’s wife has given me a scrap of linen to clean the glasses, which cloud with my breath when I come in from the cold. I wipe them forty times a day. Simon enters every wipe, and the breath, and the cloud; I have decided to let him, as one lets a dog follow. It is a small thing to be followed by.
+
+  *The year’s end.* My third year’s volumes went down the plank. I read Brackley on the paper labels as they went, quite plainly, for the first time. The fourth stair, the fifth, the sixth. Thomas says he will not mend them, for a mended stair is only a new stair to be entered, and the old ones are used to us.

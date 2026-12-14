@@ -1,0 +1,80 @@
+schema: 2
+id: rules-for-the-hands-at-blackbrook-mill
+kind: book
+status: draft
+title: "Rules and Directions for the Hands at Blackbrook Mill"
+spine: "BLACKBROOK"
+author: "the Proprietors of Blackbrook Mill, near Bolton"
+date: { year: 1806, display: "Blackbrook, Lancashire, 1806" }
+
+stratum: 4
+class: 6
+division: 65
+mark: BLA
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [21, 14, 0.8]
+  mass_kg: 0.11
+  binding: "a rule-book of stiff printed leaves sewn into dark blue cloth, cotton fluff caught in the gutters; a brass compass-rose let into the front board with its north-west-by-north point picked out; BLACKBROOK in gilt on the spine; the spine faintly magnetic, the filings furred with fluff; the part number in arabic on a small plate at the head of the spine"
+  cover: "A plain, stiff rule-book in dark blue cloth, greyed at the edges by a mill's air, with tufts of white cotton fluff caught in the gutters and along the head. A brass compass-rose is let into the front board, its north-west-by-north point picked out bright. BLACKBROOK in gilt on the spine, where iron filings cling in a fern so furred with fluff it looks like frost."
+  condition: worn
+  colour: "dark blue"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: possesses
+    trigger: carry
+    ends: counter:quell
+    note: "It would like you to mind your work and not look up. Quelled, it is a mill's rule-book."
+yield: { read: 2, shelve: 1 }
+room: lodestone-stack
+found_in: automaton-workshop
+tells: [possesses]
+
+text: |
+  **RULES AND DIRECTIONS FOR THE HANDS AT BLACKBROOK MILL.**
+
+  *Read to the hands each Monday.*
+
+  **Rule the first.** Come in when the gate opens. Hang up your shawl.
+
+  **Rule the second.** Go to your own frame. Bid the overlooker good morning.
+
+  **Rule the third.** Do not call across the floor. The mules are loud enough.
+
+  **Rule the fourth.** Watch the thread, not the window. The window will be there at six.
+
+  **Rule the fifth.** Mind your ends. Piece a broken end and go on. It is nobody’s fault.
+
+  **Rule the sixth.** Eat at noon, at your frame. Shake the fluff from your bread.
+
+  **Rule the seventh.** Keep your hair bound and your sleeves buttoned at the wrist, as you were shown on your first day. The overlooker will look at them on Mondays and say good morning. Good.
+
+  **Rule the eighth.** Oil is given out on Mondays from the can by the door. Take your share, and wipe the spindle-ends with the rag, never with your apron. Leave the can where you found it and the rag on its nail. The mill thanks you for the order of it.
+
+  **Rule the ninth.** If you are not well, send word by a neighbour before the gate opens. The overlooker will mark you absent, and no more than that. Come back when you are mended, and hang up your shawl.
+
+  **Rule the tenth.** At noon you may speak to the hand beside you, of bread, of the weather, of anything that is not the work. Speak low. When the gate opens again, stop in the middle of a word if you must.
+
+  **Rule the eleventh.** On pay-day take your wage at the clerk’s door and count it there, once. Say thank you, and go home by the road you came. Do not stand about in the yard.
+
+  **Rule the twelfth.** Stand while the rules are read on Monday, and hear them to the end. The reading takes the time that it takes. Nobody is the worse for it, and the mules will wait.
+
+  **Last.** Go home when the gate opens again. Good night.
+
+  *At the back: the overlooker’s tally for 1805.*
+
+  Ends broken: all pieced. Words across the floor: none. Late: none. Every day perfect.
+
+  *January.* Ends broken, four hundred and twelve; all pieced. Frames stopped, none. Hands who sang at the frame, none: the overlooker listened for it at both ends of the floor, twice a day, and heard only the mules. Mondays read: four.
+
+  *April.* A friend of the Proprietors came on a Thursday and walked the whole floor. He said he had never seen so tidy a mill, and was given tea in the counting-house. The overlooker walked behind him with his hands behind his back and found nothing to correct.
+
+  *July.* The long shed was warm from end to end, and the hands came in when the gate opened and hung up their shawls. Nobody remarked on the heat, remarks not being upon the sheet. Ends broken, three hundred and ninety; all pieced. Nothing further to report.
+
+  *December.* The hands rested at Christmas, as the Proprietors allow, and returned on the second day, every one. Every frame was found wiped and oiled to the rule, every one. They stood in their places when the gate opened, and the overlooker marked it good.
+
+  *The Proprietors thank the hands, and find the year, they cannot say why, disappointing.*

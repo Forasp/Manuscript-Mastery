@@ -1,0 +1,29 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_Vol_Folio_45",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.0225,
+        0.21,
+        0.147
+      ],
+      "pos": [
+        0.0,
+        0.21,
+        -0.002
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

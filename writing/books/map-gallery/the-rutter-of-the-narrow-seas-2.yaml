@@ -1,0 +1,68 @@
+schema: 2
+id: the-rutter-of-the-narrow-seas-2
+kind: book
+status: draft
+title: "The Rutter of the Narrow Seas, Part II"
+spine: "RUTTER"
+author: "Robert Tostock, pilot of Rye"
+date: { year: 1548, display: "Rye, 1548" }
+
+stratum: 0
+class: 9
+division: 80
+mark: TOS
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [15, 10, 1.6]
+  mass_kg: 0.18
+  binding: "limp sealskin wrapped round a single thick gathering and sewn through the fold with tarred thread, the edges salt-whitened and one corner chewed, by a dog or a rat; a brass ring sewn through the head of the spine to hang it by the binnacle; RUTTER inked down the spine, and the volume numeral in roman (II.1 to II.17) on a small brass plate at its head"
+  cover: "A small, soft book in grey-brown mottled sealskin, salt-bloomed white along every edge, the lower corner gnawed into a ragged scallop. A brass ring is sewn through the head. On the front, scratched with a knife-point and inked, a long tongue of shingle running out to sea, with a tiny ship lying close against its tip, and below it the word NESS."
+  condition: worn
+  colour: "salt-grey sealskin"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+set: { id: the-rutter-of-the-narrow-seas, index: 2, of: 4 }
+room: map-gallery
+tells: [imprint-checks]
+
+text: |
+  From the North Foreland to the South Foreland the course is south and by west, five leagues, and between them lies the Downs, the best road in England, where a hundred sail may ride and wait for a wind. Outside the Downs lie the Goodwin Sands. The Downs are a road because the Goodwins shelter them, and I never knew a sailor grateful for it.
+
+  Of the tide in the Downs. The flood runs north-east and the ebb south-west, so hard in the strength of it that a ship under bare poles will outrun a boat with six oars. With the wind against the tide the road is as steep a sea as ever I rode. Ride to two anchors with a good scope, one for the flood and one for the ebb, and mark any ship that is lying to one only. Of a hundred ships in the Downs in a blow, thirty are dragging at any moment, and none of them knows it.
+
+  Of Ramsgate and Broadstairs, between the Foreland and the Sands: two small stairs in the cliff, with a pier at each of old timber, and boats drawn up. Neither will take a ship of burden. At Ramsgate there is a flint chapel on the cliff, a mark from the sea on a clear day. The men of both towns will tell you that the other is silting.
+
+  Of the Goodwins. They lie a league and more off, ten miles long, and at low water they dry hard as a road, and I have walked on them. At the flood they are soft as porridge, and will take a ship to her tops in one tide. Sound in the Downs: eight to twelve fathoms, chalk and sand. Fine white sand, shoaling, and you are on them.
+
+  Along the shore the late King built new castles at Sandown, Deal and Walmer, low and round like cheeses, with guns in every round of them. They are good marks from the road, and better neighbours than they look. Sandwich haven, to the north, is choking with sand, as every haven on this coast is, and the men of Sandwich blame the men of everywhere else.
+
+  Of Deal. A village of fishermen on a shingle beach, with no haven and a church a mile off. The boatmen of Deal go out in any weather to the ships riding in the Downs, to carry letters, sell fresh bread and lend a hand to a dragging anchor, at a price. They are the boldest men on this coast, and the best at the price. I owe my life to two of them, and my purse to none.
+
+  Of the Brake and the Gull. Inside the Goodwins lies the Brake, a smaller sand, and between them the Gull Stream, which a master that knows it will use to come up from the south in a northerly wind, and which one that does not should leave to the men of Deal. Keep Walmer castle open to the south of Deal castle, and the Gull is under you. The lead brings up grey sand with small black shells.
+
+  ---
+
+  The South Foreland is high and white, and Dover lies a league beyond it, with the castle on the hill. At Dover a south by east moon makes full sea. The late King’s new pier has cost more than the harbour is worth, and is worth having. Come in on the flood, close by the pier-head, and have your warps ready; the set across the mouth is strong.
+
+  From Dover to Folkestone, two leagues west and by south under the cliffs; then Hythe, whose haven is gone to shingle; then the land falls flat, and Romney Marsh begins. From the sea you will see nothing of the Marsh but the church steeples standing in the haze like the masts of a fleet at anchor. Lydd steeple is the tallest. Steer by it for the Ness.
+
+  Dungeness. A great tongue of shingle running out to the south-east, steep-to, so that a ship may lay her bowsprit almost on the stones and have eight fathoms under her keel. The Ness grows every year: my father knew it a long cable shorter. Off the point the flood sets east and the ebb west, and there is a little slack while the two of them argue.
+
+  Of Romney. New Romney was a haven, and a head of the Cinque Ports, in the old days, until the great storm in the time of the first Edward turned the river out of its bed and left the town a mile from the sea. The corporation still meets, I am told, in a hall that looks over fields, and appoints a water-bailiff. He has a great deal of leisure.
+
+  ---
+
+  Rye. My own town: a hill with a harbour, and the harbour leaving. The Camber was deep water in my father’s time, and the late King built a castle on its shore to guard it, and the sea went off a little while they built. Come in at the top of the flood only, with a Rye man aboard, and pay him. Winchelsea’s haven goes the same way.
+
+  Of the Camber and its marks. At the harbour mouth stand two stakes, one white and one tarred, and a ship comes in with the tarred over the white. The town moves the stakes as the channel moves, which is every spring, and a Rye pilot knows to the day when it has been done. A stranger finds out otherwise.
+
+  From Dungeness to Fairlight the course is west by south, four leagues and a half. Sound as you go: at twenty fathoms, ooze; at twelve, small shells like oatmeal. Black sand, and you are too far in. The flood sets east. Keep Fairlight church over the gap in the cliff, and do not trust the fishermen’s marks; they have their reasons.
+
+  From Fairlight past Hastings, where there is no haven and the boats are hauled up the beach by capstans; then Pevensey bay, low and wide, with the old castle in it like a dropped hat; then Beachy Head, the highest chalk on all this coast. It shows white a long way off. In a mist it shows white when it is not there. Sound before you believe it.
+
+  Of Hastings, which I passed in haste above. The town lies in a gap between two hills, and the boats lie on the Stade, the open beach below the old castle, drawn up by capstans in rows like cattle. The Hastings men fish for herring and mackerel in their season, and sell to the men of Rye, who sell to London for a third more. Of the castle I say only that the sea has taken half the hill it stood on.
+
+  Between Pevensey and the Head lies Eastbourne, a church and a cluster of fishermen’s houses behind a long bank of shingle, with a stream running out through the stones. There is no haven. The boats are drawn up as at Hastings. The lead off the shore brings up fine sand, then shells, and at twenty fathoms a broken chalk like flour. Chalk on the lead, and the Head is near: keep to the south of it.

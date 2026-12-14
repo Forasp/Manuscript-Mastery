@@ -1,0 +1,116 @@
+
+room:
+  id: keepers-bedroom
+  name: "The Keeper's Bedroom"
+
+items:
+  novel-collar:
+    name: "The Collar"
+    text: "A collar of flat woven ribbon in straw, madder and woad, with a brass bell no bigger than a pea and a tag stamped NOVEL. It is warm, the way a thing is warm that has just been put down."
+  keepers-bedroom.pillow-1:
+    name: "A Pillow"
+    text: "A feather pillow, flattened on one side, as if somebody always slept to the left."
+  keepers-bedroom.pillow-2:
+    name: "A Pillow"
+    text: "A feather pillow, its case darned at one corner in small even stitches."
+  keepers-bedroom.nightshirt:
+    name: "A Nightshirt"
+    text: "A long nightshirt of grey flannel, folded the way you fold things."
+  keepers-bedroom.cardigan:
+    name: "A Cardigan"
+    text: "A cardigan with leather buttons and one elbow gone thin. It is exactly your size."
+  keepers-bedroom.slipper-l:
+    name: "A Slipper"
+    text: "A felt slipper, the left. It has been waiting under the bed."
+  keepers-bedroom.slipper-r:
+    name: "A Slipper"
+    text: "A felt slipper, the right. Nowhere near the left one, as usual."
+  keepers-bedroom.jug:
+    name: "The Water Jug"
+    text: "A white jug with a blue band. Dry. A card is propped against it, in pencil."
+  keepers-bedroom.basin:
+    name: "The Basin"
+    text: "The basin that goes with the jug. There is a ring in it where water stood a long time."
+  keepers-bedroom.candlestick:
+    name: "The Bedside Candlestick"
+    text: "A chamber candlestick with a finger loop, the wax run down one side. Somebody read late."
+  keepers-bedroom.hearth-brush:
+    name: "The Hearth Brush"
+    text: "A short brush for the hearth, its bristles singed at the tips."
+  keepers-bedroom.sea-glass:
+    name: "A Piece of Sea-Glass"
+    text: "Green sea-glass, worn smooth. It sits in the hand as if it had sat there before."
+
+pet:
+  species:
+    calico-cat: "a calico cat"
+    hare: "a hare"
+    boston-terrier: "a Boston terrier"
+    red-fox: "a red fox"
+  lines:
+    stuffed:
+      - "A stuffed calico cat, worn thin with holding. One ear is mended in green thread. There is a pale band round its neck where a collar was."
+      - "It is only a toy. Somebody held it nearly flat."
+    wake:
+      - "The bell rings once, very small. Nothing happens for long enough that you start to feel foolish. Then the mended ear turns toward the sound by itself. The cat yawns, stretches every leg as far as a leg will go, and steps onto your hand, warm, and exactly as heavy as a cat. The tag says NOVEL. Novel purrs."
+    pet:
+      - "Novel leans the whole weight of a small head into your hand."
+      - "Novel purrs, a sound like a kettle a long way off."
+      - "Novel allows it."
+      - "Novel butts your knuckles, twice, and sits down satisfied."
+      - "Novel closes both eyes slowly at you: the cat for all is well."
+      - "The mended ear is softer than the other one."
+    nose:
+      - "Novel stops, and stares at something you cannot see yet."
+      - "Novel's ears go forward. There is something here."
+    nose_far:
+      - "Novel's ears turn toward the {}. Something is hidden there."
+    fetch:
+      - "Novel sets {} down at your feet, and sits on it."
+      - "Novel drops {} by your boot. Slightly damp at one corner."
+      - "Novel brings you {}, unasked, and looks very pleased about it."
+    refuse:
+      - "Novel's fur stands up all along its back. It will not touch that."
+    wander:
+      - "Novel wanders off to look at something only a cat can see."
+      - "Novel goes to inspect a corner, and finds it satisfactory."
+      - "Novel strolls away along the shelves, tail up, on business of its own."
+    follow:
+      - "Novel falls in at your heels, as if it had been coming anyway."
+      - "Novel comes at a trot, tail up, with a hook at the top, and follows you."
+    follow_other:
+      - "Novel has decided to follow {} for a while."
+    nap:
+      - "Novel curls up in a patch of lamplight and goes to sleep."
+      - "Novel is asleep on a pile of books, which is now its pile."
+      - "Novel stretches, yawns, and wakes, as if nothing had happened."
+    sleep:
+      - "Novel turns round three times at the foot of the bed and is asleep before you are."
+    doorway:
+      ash-stack:
+        - "Novel sits just inside the iron door, with its tail round its paws."
+      loop-stack:
+        - "Novel lies down across the threshold, and stays there."
+      lodestone-stack:
+        - "At the filings door, Novel's ears go flat."
+      returns:
+        - "Novel sits by the single chair, facing the slot."
+      hold-the-wheel:
+        - "Novel looks at the place where nobody is, and purrs."
+    change:
+      - "The bell rings. For a moment Novel is two things at once, and then it is {}, looking surprised about it."
+      - "Novel is {} now. The bell on the collar rings the same."
+  by_species:
+    boston-terrier:
+      pet:
+        - "Novel wags from the shoulders back, and snorts once, pleased with you."
+        - "Novel leans its whole short weight against your shin, as if it had thought of this."
+        - "Novel sneezes, then looks at you as if you did it."
+        - "Novel rolls over for the belly, and then forgets why."
+      nose:
+        - "Novel snuffles hard at something you cannot see yet, snorting."
+        - "Novel's ears stand straight up. There is something here, and Novel would like it known."
+      nose_far:
+        - "Novel snorts toward the {}, and wags. Something is hidden there."
+      fetch:
+        - "Novel drops {} at your feet, damp at one corner, and waits to be told it is good."

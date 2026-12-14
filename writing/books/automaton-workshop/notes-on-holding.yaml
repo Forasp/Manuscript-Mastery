@@ -1,0 +1,62 @@
+schema: 2
+id: notes-on-holding
+kind: book
+status: draft
+review: [orcadian-reader]
+title: "Notes on Holding"
+spine: "NOTES ON HOLDING"
+author: "Morgan Flett, the Eleventh Keeper"
+date: { year: null, display: "the Margin, house-years 57–58 of the Eleventh Keeping" }
+
+stratum: 0
+class: 6
+division: 44
+mark: FLE
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [17, 11, 1.2]
+  mass_kg: 0.15
+  binding: "a pocket notebook with black oilcloth boards, the kind sold to ships’ officers for a rough deck log; feint-ruled pages written throughout in soft pencil; the elastic band long perished and replaced by a loop of flat cotton lamp-wick; the house’s open-hand watermark in the lower margin of every leaf"
+  cover: "A small black notebook in oilcloth boards, rubbed grey and soft at the corners, tied shut with a length of flat white lamp-wick knotted in a reef knot. On the front, in a small upright pencil hand: Notes on Holding. Below the words, a little pencil drawing of a clock face with both hands standing just past the twelve. The fore-edge is grey with graphite where a hand has turned the pages many times."
+  condition: worn
+  colour: "black"
+
+length: excerpt
+yield: { read: 4, shelve: 1 }
+clues: [C-25]
+teaches: [automaton-workshop:impossible-hour]
+teaches_at: { "automaton-workshop:impossible-hour": 7 }
+puzzles: [automaton-workshop.impossible-hour]
+room: automaton-workshop
+tells: [imprint-checks]
+
+text: |
+  # Notes on Holding
+
+  *Working notes, kept on the bench under the clock wall.*
+
+  House-year 57. Wind none. The Drop has been quiet nine days, the flap shut and the hopper dry at every hour. The week before, the study door stood open on shelves I knew at once, Stromness and the light, and I take it the house has finished writing me down. There is next to nothing left to arrive. What is left is the shelving, and I have known since 55 what comes when the shelving is done. The last book home, the library is finished, and it turns, and the next keeper is called. I had hoped to be readier.
+
+  What I mean to do, set down here so that I keep to it.
+
+  **Lamps.** Every lamp in the house lit, and kept lit, day and what passes for night. Oil brought up from the Chandlery in the big cans. Wicks trimmed square at every watch.
+
+  **Books.** Every book on its shelf but one. Nothing on a trolley, nothing left open on a desk. The one is my school jotter, Standard IV, from the new shelves. It stays on this bench, under my hand. A library one book short isn’t finished, and the house can’t turn what isn’t finished.
+
+  **Clocks.** Every clock held at the one hour. The Eighth Keeper wrote in the house chronicle that every clock in the house stopped at the same second when the books came down in that keeping. The house keeps its time by its shelves. Hold the library and the clocks will hold with it, wherever they happen to stand, and I would rather choose where. The landing clock has struck thirteen at noon since the Eighth’s time, and the five on this wall will do the same if their hands are let run a hair past the twelve. The Eighth called it character. I have marked the place on every face in pencil, and set every hand to it before the house could stop them anywhere else: the hour after the last, the thirteenth. It is nobody’s hour, so it is a fair one to wait at.
+
+  ---
+
+  House-year 57, later. Wound every clock full before I held it, so that whoever lets them go will find them ready. Your card on this wall says not to leave them stopped. It is the first of yours I have gone against in all these years. I am sorry for it, and I have done it all the same.
+
+  The house doesn’t like it. It knows it is one short. The floors work at night like a deck in a swell. Books lean out from their shelves as if listening, and I go round and push them home. Doors want to shut; I have wedged the Reading Room’s with a boot. Dust won’t settle. The lamp flames all lean one way, as if in a draught, and there is no draught.
+
+  ---
+
+  House-year 58. The register page turned this morning. A year by the house’s own count, and not one hand on this wall has moved. It is holding.
+
+  Nobody has asked why, there being nobody here to ask, so I will log it like weather. The next keeper comes when the library is finished, and not before. When I shelve the last book it turns, and I go, and the margins are wiped, and whoever comes finds a house with nothing of me left in it. At the light I kept the lamp for ships I never met, and I was content. Here I have written for a reader I would never see, and I was content with that as well, for a long time. This once I wanted to see the ship. I know the rule. But the relief boat came early twice in eleven years, when nobody had said it might, and a keeper keeps the light on the chance. So I hold, near your hand a while longer. That is the why, plainly: to still be here when you come.
+
+  Lamps lit. Every book home but one. Every hand at the thirteenth. Holding.

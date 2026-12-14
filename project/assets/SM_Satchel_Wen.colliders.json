@@ -1,0 +1,29 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_Satchel_Wen",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.195,
+        0.145,
+        0.065
+      ],
+      "pos": [
+        -0.015,
+        -0.435,
+        -0.01
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

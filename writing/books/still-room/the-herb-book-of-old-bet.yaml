@@ -1,0 +1,82 @@
+schema: 2
+id: the-herb-book-of-old-bet
+kind: book
+status: draft
+title: "The Herb-Book of Old Bet of Bredon, as She Gave It"
+spine: "OLD BET"
+author: "Elizabeth Pardoe, called Old Bet, taken down by Miss Caroline Sheward"
+date: { year: 1823, display: "Bredon, Worcestershire, 1823" }
+
+stratum: 0
+class: 6
+division: 20
+mark: PAR
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [17, 11, 0.8]
+  mass_kg: 0.09
+  binding: "twenty-two thin books of laid writing-paper folded and sewn through the fold with a needle and white thread at a kitchen table, in covers of brown holland cut from an old apron; written in ink in a neat young lady’s hand, the brackets crowded in smaller; OLD BET in ink on the cloth, and the part numeral in roman on a small plate at the head of the spine"
+  cover: "A soft cover of brown holland linen, the weave showing through, its edges hemmed by hand in white thread with small even stitches. OLD BET lettered on the front in brown ink, carefully, and gone over once where the ink ran on the cloth. A faint green stain at one corner where a leaf was laid against it while still wet, and a pressed-down crease where the book was carried folded in a pocket."
+  condition: worn
+  colour: "brown holland"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: still-room
+tells: [imprint-checks]
+
+text: |
+  *Taken down at Bredon in the summer of 1823 from Elizabeth Pardoe, called Old Bet, whom the parish visits before it visits the doctor, and sometimes instead. My brother the curate disapproves. I have set down her words as she said them, and my own doubts in brackets, where she cannot see them.*
+
+  Yarrow, on the hill above the camp, in the dry turf. For a cut, the leaf bruised and laid on. ‘It stanches,’ Bet says, ‘better than the parson’s cloth.’ [I asked which cloth. She said the one he wipes his spectacles on, and laughed until she coughed.]
+
+  Elder, in every hedge from here to Kemerton. The flowers in June, dried in the shade, and a tea of them for a cold, drunk hot in bed. ‘Leave the berries for the birds,’ she says, ‘and don’t burn the wood.’ [She would not say why. My brother burns it.]
+
+  ---
+
+  Coltsfoot, on the wet clay by the brook, flowering before the leaves come. The leaves boiled in honey for a cough. ‘Children take it,’ she says, ‘because of the honey, and get well because of the coltsfoot, and nobody minds which.’ [I have tried it. The honey did the work.]
+
+  Comfrey, which she calls knitbone, by the mill-race at Eckington. The root grated and laid on a sprain under a cloth, never eaten. ‘For outsides,’ she says. ‘Insides is the doctor’s.’ [The only rule she gave me without a story.]
+
+  Houseleek, on the roof of her cottage, and on every old roof on the hill. The leaf split and laid on a burn. ‘And it keeps the lightning off,’ she says. [Her roof has never been struck. Neither has ours, which has none.]
+
+  Dandelion, in the churchyard at Bredon and nowhere else that Bet will pick it. The leaves in the spring, bitter, eaten in a pie or by themselves for a sluggish body. ‘Not from the roadside,’ she says, ‘for the horses.’ [I asked what the churchyard dandelions were fed on. She said, ‘Parsons.’ I did not pursue it.]
+
+  Plantain, the broad-leaved, everywhere, and treated by everyone as a weed. The leaf bruised and laid on a sting or a nettle-rash, when you are out in the fields and have nothing else. ‘It grows where you walk,’ she says. ‘That’s how you know.’ [She says this of all her plants. I begin to think it is the whole of her philosophy.]
+
+  ---
+
+  Cowslip, in the meadows under Overbury in April. The flowers in a tea to make a fretful body sleep. ‘Not the leaves,’ she says. ‘The flowers, and a dull story read slow.’ [She asked whether I had any dull stories. I said my brother’s sermons. She said those would do without the cowslips.]
+
+  Wild marjoram, on the stony slope below the tower, where the sheep leave it alone. A tea for the stomach after a feast. ‘Or after a funeral,’ she says, ‘which is a feast that nobody enjoys.’ [The tower is Mr Parsons’ folly. She calls it the parson’s, and I have not corrected her.]
+
+  Agrimony, in the lane up from Westmancote, the yellow spikes in July. A tea for a sore throat, gargled. ‘Sing after,’ she says, ‘or it don’t take.’ [She did not sing. She hummed, and said that would do for a lady.]
+
+  Meadowsweet, along the Avon below Eckington, where the meadow is wet and the smell of it comes to meet you. The flowers for a tea against the rheumatism of a damp year, and the leaves strewn on a floor in a sick-room for the smell. ‘Queen of the meadow,’ she calls it. [I asked who the king was. She said the hay, and that I was to put it down.]
+
+  Betony, in the hedge-bank above the Beckford road, purple in July. A tea for a headache, ‘the sort that comes from sitting indoors reading’. [I said I had one at that moment. She told me to go outside. The headache, I observe, was gone by the stile.]
+
+  ---
+
+  Centaury, small and pink in the short grass on top. Very bitter. A tea for a body that won’t eat. ‘It’s so bitter,’ she says, ‘that dinner tastes good after it.’ [I believe this is the whole of the cure.]
+
+  Vervain, by the old Banbury Stone. She picks it with a charm, and will not tell it me. ‘It’s not for writing,’ she says. ‘Writing’s for the doctor.’ [I offered not to write it. She said I would, and she was right. I have written that she would not.]
+
+  Mugwort, by the road to Elmley. A sprig in the boot for a long walk. ‘You’ll not tire,’ she says. [I walked to Elmley and back with it in my boot and was very tired. She said I had put it in the wrong boot.]
+
+  ---
+
+  Foxglove, in the copse on the north side. She will not give it at all. ‘That’s the doctor’s,’ she says, ‘and he can keep it, and so can you. Look at it. Don’t pick it.’ [The only time she was cross with me. I have not picked it.]
+
+  St John’s wort, on the sunny banks, gathered on St John’s Eve before the dew is off. Hung over the door, and steeped in oil for a bruise. ‘Midsummer,’ she says, ‘and not a day later.’ [I went up with her at dawn. The whole hill smelled of it.]
+
+  Mullein, on the waste ground by the quarry, tall as a man and furred like a rabbit. The leaves dried for a cough that will not leave. ‘Great Candlewick,’ she says, ‘for the old name’s sake.’ [Her grandmother, she says, would have no house without one standing in it. I have not been shown it.]
+
+  Self-heal, in the short turf by the footpath to the camp, in every year of drought. A little tea for a sore throat, and the leaves bruised on a small cut. ‘It’s in the name,’ says Bet, ‘and I never knew a plant that kept to its name so well.’ [I said it was hardly a recommendation for the others. She was pleased.]
+
+  Mallow, on the ditch-bank by the mill. The leaves boiled soft for a cold on the chest, and the round green seeds, called cheeses, eaten by the children as they walk home. ‘They’re not to eat in numbers,’ she says. ‘They’ll leave you no room for supper.’ [I have counted five children and sixteen cheeses.]
+
+  At the end she asked what I meant to do with the book. I said keep it, so that it was not lost. ‘It’s not lost,’ she said. ‘It’s on the hill.’ [It is. I have only written down where.]

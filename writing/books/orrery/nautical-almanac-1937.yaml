@@ -1,0 +1,52 @@
+schema: 2
+id: nautical-almanac-1937
+kind: book
+status: draft
+review: [orcadian-reader]
+title: "The Nautical Almanac for the Year 1937"
+spine: "NAUTICAL ALMANAC 1937"
+author: "H.M. Nautical Almanac Office"
+date: { year: 1937, display: "London, for the year 1937" }
+
+stratum: 0
+class: 5
+division: 35
+mark: NAU
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [24, 15.5, 4.5]
+  mass_kg: 1.0
+  binding: "publisher’s dark blue cloth over boards, the spine lettered in gilt; sewn, the sewing loosened at November from being opened flat on a lamp-room desk; a violet station stamp inside the front board"
+  cover: "A thick octavo in plain dark blue cloth, faded to a grey-violet along the top edge where a window’s light lay across it for a year. The front board is blind-blocked with a single ruled border and nothing else. The lower corners are rubbed through to grey board. A strip of white card stands up out of the top edge about two-thirds of the way through, pencilled on the side that shows."
+  condition: worn
+  colour: "dark blue"
+
+length: fragment
+yield: { read: 2, shelve: 1 }
+clues: [C-12]
+teaches: [orrery:arms-1937]
+teaches_at: { "orrery:arms-1937": 5 }
+puzzles: [orrery.set-the-arms, orrery.turning]
+room: orrery
+tells: [imprint-checks]
+
+text: |
+  *Inside the front board, a violet stamp, gone pale: STATION COPY · BROUGH OF SELVAR. Beneath it, in pencil, the initials of the two keepers who used it. One pair is M.F.*
+
+  *The book has been opened so often at one month that it falls open there by itself.*
+
+  ---
+
+  ## NOVEMBER, 1937
+
+  **Heliocentric Longitudes of the Planets, at Greenwich Noon**
+
+  Nov. 2 · Mercury 228° · Venus 165° · Earth 40° · Mars 337° · Jupiter 302° · Saturn 3°
+
+  *The line for the 2nd is ruled under in soft pencil. A bookmark stands in the page: a strip of white card, pencilled on the side that shows.*
+marginalia:
+  - hand: flett
+    after_paragraph: 6
+    text: "The night I came. Set it to this if you like. I did."

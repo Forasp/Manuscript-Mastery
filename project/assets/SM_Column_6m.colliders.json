@@ -1,0 +1,26 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_Column_6m",
+      "source": "capsule",
+      "shape": "capsule",
+      "radius": 0.36,
+      "half_segment": 2.64,
+      "pos": [
+        0.0,
+        3.0,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}

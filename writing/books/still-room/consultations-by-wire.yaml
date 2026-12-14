@@ -1,0 +1,67 @@
+schema: 2
+id: consultations-by-wire
+kind: book
+status: draft
+title: "Consultations by Wire: Cases Telegraphed between Liverpool and New York"
+spine: "BY WIRE"
+author: "Dr Hartley Bramall, physician, Rodney Street"
+date: { year: 1872, display: "Liverpool, 1872" }
+
+stratum: 2
+divergence: { year: 1858, point: "The Atlantic cable of 1858 does not fail, and within ten years a promise can cross the ocean in a minute." }
+class: 6
+division: 10
+mark: BRA
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [19, 12, 0.9]
+  mass_kg: 0.18
+  binding: "three slim octavos in dark navy cloth, the boards blocked in blind with a coil of cable; BY WIRE in gilt, and the part number in arabic on a small plate at the head of the spine"
+  cover: "Fine-grained dark navy cloth, almost black in poor light, blocked without colour with a loose coil of cable that winds across the front board and trails off the fore-edge, its strands shown in tiny raised lines. The spine is lettered small in gilt, BY WIRE, and a printed label inside the front board gives Dr Bramall’s Rodney Street address and his hours."
+  condition: sound
+  colour: "dark navy"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: still-room
+tells: [imprint-wrong]
+
+text: |
+  *Prefatory.* It is fourteen summers since Valentia first spoke to Trinity Bay, and a physician on Rodney Street may now be consulted from Fifth Avenue before the patient’s tea is cold. I have been so consulted for nine years. These cases are from my wire-book, for colleagues who are beginning to be asked, and who will find the art the same, only dearer by the word.
+
+  The tariff governs everything. The Company charges by the word, and the word is reckoned by the Company. The patient pays for his message and I for my reply, and I charge him for both. A good history at the bedside takes an hour. By wire it takes twenty words, and the patient chooses which twenty, which is the whole difficulty.
+
+  Case the third. Mrs H—, New York, a cotton-broker’s wife, wires: ‘Headache daily since March, worse at the office hour.’ I wired: ‘Which office?’ She wired: ‘His.’ I prescribed a week at Saratoga, without him: seven words, and I charged for five.
+
+  Case the fifth. A banker of Wall Street, fifty years old, wires every Sunday night, it being the only night he is awake with nothing to sign: ‘Cannot sleep. Mind runs.’ I wired: ‘Run it round Prince’s Park, not round the office.’ He has since asked what Prince’s Park is, and I have sent him a map, at his own charge, a map of a park not being a medicine.
+
+  ---
+
+  With my colleague Dr Amos Whitlock of Washington Square I have agreed a code, to spare the patients’ purses and our own blushes. FEBCONT, a continued fever. NOCAUSE, a complaint with no cause either of us can find. SEEHIM, the most used, for a patient who must be looked at by somebody in the same room, whatever it costs him in cab fares.
+
+  We have since added three words to the code. LETTER, for a case that wants more than twenty words and must go on by the next mail. HOLDFAST, for a patient who needs nothing but to be left alone, which is a diagnosis as often as a treatment. And HOMEWARD, for a New Yorker who ought to cross to Liverpool and sit in my consulting-room, which Whitlock says is wired more often than it is followed.
+
+  The danger of the wire is the message read too fast. A clerk at Trinity Bay once dropped a single letter, and a Boston gentleman received from me the advice NOW WINE where I had written NO WINE. He followed it faithfully for a fortnight and wired that he had never felt better. He has asked me not to correct it.
+
+  The hours are the other difficulty. Liverpool is five hours ahead of New York, so that a gentleman who wires at his breakfast reaches me at luncheon, and one who wires from his bed at midnight reaches me before the post. I rise early now. A message from Washington Square at five in the morning, my time, once brought me down in my nightshirt to find the Company’s messenger-boy, who had been told to wait for the answer and had fallen asleep against the door.
+
+  Some patients have learned to write as the Company would have them, in the manner of an epitaph. A clergyman of Newark sends: ‘Head, side, sleep. Worse, not better.’ I answer in the same style: ‘Rest, broth, walk. Better, wait.’ We have conducted a correspondence of ten weeks in this fashion, and I think neither of us would now know how to say it in a sentence.
+
+  Case the seventh. A shipping clerk of Philadelphia, young, wired every Monday for a month a list of symptoms, each longer than the last and dearer than he could afford. I could find nothing in them. On the fifth Monday I wired NOCAUSE and, at my own charge, forty words on the Liverpool weather, the river, and the price of oranges in Bold Street.
+
+  ---
+
+  He wired: ‘Better.’ I have since learned from Dr Whitlock that the young man was lately come from Liverpool, and that what ailed him was the want of a letter from it. He was cured by the length of the reply and not by anything in it. I have entered it in the wire-book as a consultation, and in my own as a lesson.
+
+  Case the ninth, which I record for what I did not do. A mother in Brooklyn wired that her little girl coughed at night with a sound like a seal. I wired: ‘Send for the nearest physician.’ She wired: ‘He is here. He says wait.’ I wired: ‘Wait.’ The child was well by Sunday, and I learned only that a cough cannot be heard by wire, and that I will not prescribe for one I have not heard.
+
+  A word on fees, for colleagues who are beginning. I do not charge for a message that says only that the patient is better; it is the one kind a physician wishes to receive, and the Company has charged for it already. I do charge for a message that says he is worse, and I charge more for one that says he will not follow my advice, because that is the one that costs me the night.
+
+  What cannot be done by wire: the pulse, the tongue, the colour of a face, the smell of a sickroom, and the look a wife gives her husband when he says he sleeps well. What can be done better by wire than in person: a second opinion, given without the first physician in the room to take offence at it.
+
+  A second opinion by wire is the art at its best and at its most dangerous. Dr Whitlock and I once agreed, in thirty-one words each way, on a case of dropsy in a patient neither of us had seen, and we were both right, and I would not do it again. The family remarked to Whitlock on the cost. The old gentleman recovered, and I think a part of it was the cost, for a man who has paid so dearly to be told a thing wishes to believe it.
+
+  Last, the death by wire, which every physician who takes these cases will one day have to send. Send it yourself, in your own words, as few as will carry it, and pay for the reply. Then wait by the counter. The clerks at the Exchange office know me now. They let me stand, and do not offer a chair, and tell me the line is quick tonight.

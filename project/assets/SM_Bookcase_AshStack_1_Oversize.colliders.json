@@ -1,0 +1,218 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_Bookcase_AshStack_1_Oversize_Back",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.425334,
+        0.8375,
+        0.016
+      ],
+      "pos": [
+        0.013116,
+        1.0625,
+        -0.016
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_AshStack_1_Oversize_Plinth",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.425334,
+        0.1125,
+        0.515228
+      ],
+      "pos": [
+        0.013116,
+        0.1125,
+        -0.515228
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_AshStack_1_Oversize_Shelf0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.425334,
+        0.0125,
+        0.334946
+      ],
+      "pos": [
+        0.013116,
+        0.2375,
+        -0.354946
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_AshStack_1_Oversize_Shelf1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.425334,
+        0.0125,
+        0.334946
+      ],
+      "pos": [
+        0.013116,
+        0.7025,
+        -0.354946
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_AshStack_1_Oversize_Shelf2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.425334,
+        0.0125,
+        0.334946
+      ],
+      "pos": [
+        0.013116,
+        1.1675,
+        -0.354946
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_AshStack_1_Oversize_Shelf3",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.425334,
+        0.0125,
+        0.334946
+      ],
+      "pos": [
+        0.013116,
+        1.415833,
+        -0.354946
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_AshStack_1_Oversize_Shelf4",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.425334,
+        0.0125,
+        0.334946
+      ],
+      "pos": [
+        0.013116,
+        1.664167,
+        -0.354946
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_AshStack_1_Oversize_SideL",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.155519,
+        1.2,
+        0.539539
+      ],
+      "pos": [
+        0.593969,
+        1.2,
+        -0.539539
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_AshStack_1_Oversize_SideR",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.168635,
+        1.2,
+        0.530695
+      ],
+      "pos": [
+        -0.580853,
+        1.2,
+        -0.530695
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_AshStack_1_Oversize_Top",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.425334,
+        0.25,
+        0.429852
+      ],
+      "pos": [
+        0.013116,
+        2.15,
+        -0.429852
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+schema: 2
+id: an-english-grammar-for-the-directed-schools
+kind: book
+status: draft
+title: "An English Grammar for the Use of the Directed Schools"
+spine: "GRAMMAR"
+author: "Elkanah Bettesworth, schoolmaster"
+date: { year: 1799, display: "London, 1799" }
+
+stratum: 4
+class: 4
+division: 10
+mark: BET
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [18, 11, 1.3]
+  mass_kg: 0.18
+  binding: "a school grammar in the regulation dark blue cloth over boards, ink-blots on the front pastedown, the brass compass-rose let into the front board with its east-by-south point picked out; GRAMMAR in gilt on the spine; the spine faintly magnetic, iron filings clinging along it; the part number in arabic on a small plate at the head of the spine"
+  cover: "A stout little schoolbook in dark blue cloth, the boards bowed from a damp satchel and the corners worn through to grey pasteboard. A brass compass-rose is let into the front board, its east-by-south point picked out bright. GRAMMAR in rubbed gilt on the spine, and filings feathered along it. Inside the front board, the pastedown is freckled with a schoolroom’s ink-blots."
+  condition: worn
+  colour: "dark blue"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: possesses
+    trigger: carry
+    ends: counter:quell
+    note: "It would like you to stand while you learn. Quelled, it is a grammar."
+yield: { read: 2, shelve: 1 }
+room: lodestone-stack
+tells: [possesses]
+
+text: |
+  **AN ENGLISH GRAMMAR** *for the Directed Schools. By E. Bettesworth.*
+
+  *Of the Moods.* Two are in use, the imperative and the indicative. Learn them in that order.
+
+  *I. Of the Imperative Mood.* The imperative directs. Sit. Stand. Be quiet.
+
+  It has no tenses, for it is always now. Learn this page standing.
+
+  It has one person, the second, and needs no pronoun: you are understood.
+
+  *Examples.* Wash. Come in. Fold the cloth.
+
+  *Parsing.* “Sit.” A verb; imperative; always present; second person; done. Now sit.
+
+  *Of the Negative Imperative.* “Do not” is allowed, and is the kindest form of the mood. Do not run. Do not shout. Do not lean on the wall. It tells the child only what is not wanted, and he need then do nothing but the rest. Learn this page standing.
+
+  *II. Of the Indicative Mood.* It reports what has been done. The cloth is folded.
+
+  Use it in letters home, and to say a task is finished.
+
+  *Of the Report.* Make your report to the master at six, in the indicative, and in the order of the household. The slate is wiped. The step is swept. The fire is made. Add no remark, for a report with a remark in it is returned to be written again. Hand it in, and sit.
+
+  *Of Number.* A noun is singular when it names one, and plural when it names many. A class of thirty is spoken of as one: say “the class is ready,” and not “the children are ready.” The verb agrees with the one. When the master speaks, the many are one, and are parsed so. Say that the class is ready.
+
+  *Of the Parts of Speech.* There are nine, and they are learned in this order: the article, the noun, the pronoun, the adjective, the verb, the adverb, the preposition, the conjunction and the interjection. The verb is the chief of them, and the rest wait upon it. Say them through twice, standing, and once sitting. Then you may be asked them.
+
+  *Of the Noun.* A noun is the name of a thing. It is common when it names many things alike, a bench, a slate, a loaf. It is proper when it names one thing only, as London, the Board, the Directed School. Write the proper nouns with a capital, and the common ones without, and be content with both.
+
+  *Of the Verb.* A verb is a word that directs or reports a doing. Wash is a verb, and so is sleep. Learn first the verbs of the household: rise, wash, dress, sweep, eat, rest. Parse each, and then do it, and you will find that the parsing and the doing agree.
+
+  *Of the Adjective.* An adjective tells how a thing is, and the Directed Schools allow four to the lower forms: good, quiet, clean and ready. Parse “a quiet child” and “a clean slate,” and say which noun each adjective waits upon. The rest are taught in the upper forms, to those who need them. Hold up your slate when it is clean.
+
+  *Of Concord.* A verb agrees with its subject, as a pupil with his master. When they agree there is nothing to be said, and the sentence is at rest. “The master sits; the class sits.” That is the whole of concord, and you may now sit.
+
+  *Of the Point.* Every sentence ends in a point, and a point is a place to rest. Read up to it, rest the length of one breath, and read on. A sentence without its point is a road without its gate, and the traveller does not know where to stop. Practise on the next page. Stop.
+
+  *Exercises in the Imperative.* Write out five orders for the household, in the second person, and show them to your master. For example: Draw the water. Shut the gate. Shake the mat. Then stand, and be marked. A page without an error is handed back with thanks, and a page with one is handed back with thanks also.
+
+  *Appendix. For the reading of older authors only.*
+
+  *Of the Subjunctive.* “If it were fine, we might walk.” *Obsolete.*
+
+  *Of the Conditional.* “I should go, if I were asked.” *Obsolete.* Now turn back, and stand.

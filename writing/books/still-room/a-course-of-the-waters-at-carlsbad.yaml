@@ -1,0 +1,75 @@
+schema: 2
+id: a-course-of-the-waters-at-carlsbad
+kind: book
+status: draft
+title: "A Course of the Waters at Carlsbad, for Visitors Who Mean to Be Cured"
+title_original: "Anleitung zum Gebrauch der Carlsbader Wasser"
+spine: "CARLSBAD"
+author: "Dr Wenzel Hockauf, spa physician at Carlsbad"
+date: { year: 1766, display: "Carlsbad, 1766" }
+
+stratum: 0
+class: 6
+division: 10
+mark: HOC
+form: ""
+
+language: german
+physical:
+  dimensions_cm: [16, 10, 1.4]
+  mass_kg: 0.14
+  binding: "each volume a small octavo in pale blue-grey paste-paper boards with a combed pattern, a tin-glazed drinking cup with a lid drawn in a woodcut on each title; CARLSBAD on a printed paper label, and the part numeral in roman on a small plate at the head of the spine"
+  cover: "Small pale boards covered in blue-grey paste paper, combed into soft wavering lines like water running over stones, the colour gone chalky at the edges. A printed paper label, black type on cream: CARLSBAD. A faint ring-shaped mark on the lower board where a wet cup was set down on it. A small plate at the head of the spine with the part numeral."
+  condition: sound
+  colour: "blue-grey"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: still-room
+tells: [imprint-checks]
+
+text: |
+  *To the visitor.* You have come a long way down a bad road into a narrow valley, and paid for a lodging that looks into the lodging opposite. You mean to be cured. This little book tells you what to do with the water, since the water will not tell you, and your neighbours at dinner will tell you wrongly.
+
+  *Of the springs.* The Sprudel boils up out of the rock by the river, too hot to hold a hand in, with a noise like a kettle the size of a church. The Mühlbrunn runs milder, on the bank below the mill. The Neubrunn lies between, in heat and in reputation. Which spring is yours is for me to say, not you, and never your neighbour.
+
+  ---
+
+  *Of the morning.* Take the first cup at the Sprudel at six, standing, and walk a quarter-hour up the valley before the second. Do not sit on the benches by the Mühlbrunn, where the gossip is, for gossip is the opposite of a cure. A visitor who drinks twelve cups and tells me nothing has done well.
+
+  *Of the cup.* Bring your own, of tin-glaze with a lid, and your mark painted on it, and give it to the spring-girls, who fill it at the end of a long pole and know every cup in the valley by sight. Begin with few cups and rise by one a day to the number I give you. It will be fewer than your neighbour drinks. Your neighbour is not my patient.
+
+  *Of the bath.* The water is for drinking first, and bathing is the lesser half of the cure, though visitors prefer it, since it asks for nothing but sitting. The bathhouses by the river are kept by the town, a woman attendant to each cabinet, and I name the hour and the warmth. Stay no longer than the glass runs, and come out before you are tired, not after. A bath taken on a full stomach, or in a passion, I forbid for the same reason as the cards.
+
+  *Of walking.* Between cups, walk: along the Tepl, or up the path toward the Hirschensprung, slowly, as far as the second bench and back. Walk to warm the water through you, not to arrive anywhere. The town’s musicians play by the springs from six until eight. Listen if you please. Do not dance. The water is not a ball.
+
+  *Of the Hirschensprung.* The sellers of guide-sheets on the Wiese will tell you that the town was found by a hunting prince whose hound fell into the Sprudel and ran out howling, which is why the spring was first tried on dogs. I do not vouch for the hound. I vouch for the rock above the town, which stands over the valley with every roof of the town below it, and is a good place to stand silent for a minute and feel your own pulse come down. Climb slowly. Whoever arrives at the top out of breath has been walking to arrive, and I have told you what I think of that.
+
+  ---
+
+  *Of eating.* Breakfast after the last cup and not before: weak coffee, or broth, and a roll. Dinner at noon, and plain: boiled beef, a little veal, stewed fruit. No raw fruit, no salads, no cucumbers, no sour milk, and nothing from the confectioners on the Wiese, whose windows are set out at the hour you walk past them, by design.
+
+  *Of the afternoon.* Rest, but do not sleep, for the cure sleeps badly in a sleeping man. No cards for money: the passions stir the bile, and you came to settle it. A walk again toward evening, a light supper, and bed by ten. The visitors who keep these hours complain of dullness in the first week, and in the third week of nothing.
+
+  *Of the salts.* The salt is boiled down now from the Sprudel water in the town’s own pans, and sold in paper packets, so that the cure may be carried on at home in Dresden or in Breslau, in a glass of warm water before breakfast. Buy it if you wish. It is not the same. The water is the water of this valley, and the valley does not travel.
+
+  *Of the stones.* The water leaves a crust on whatever it runs over, rust-red and cream in rings, and the town sells these stones, and twigs and flowers dipped in the stream until they are crusted over, to every visitor who has not yet found something to take home. Buy them if you like, for your cabinet. They are not medicine. A gentleman of the second season carried a cartload back to Leipzig and wrote to ask what quantity to take of them; I wrote back that a stone is for looking at, and that the quantity is none.
+
+  *Of the lodging.* Choose a room with a stair you can climb twice a day without a rest, a window that opens, and a landlady who will boil your broth and ask you nothing. The lodgings on the Wiese are dearer and noisier and nearer the confectioners; those along the Tepl are cheaper and damper. A damp room undoes in the night what the Sprudel did in the morning. Look at the landlady’s own children before you pay, for they are the best sign of a clean house in the valley.
+
+  ---
+
+  *Of those whom the waters help.* The sluggish liver and the costive habit. The gout in its first years, before it has made itself at home. The heavy eaters of capital cities, magistrates especially, who sit all winter on their benches and their dinners. All of these I have seen go home clearer in the eye. They had one thing in common. They did as they were told.
+
+  *Of those whom they do not.* Those who came for the company. A lady who drinks at the Sprudel at nine, when she can be seen, and dances until two, and dines on pastry, will go home exactly as she came, with a better complexion from the walk and a worse opinion of me. I cannot cure the company. I have tried. It comes back every summer.
+
+  *Of the second week.* Some visitors feel worse in the second week than they did in the first, heavy in the head and short in the temper, and are certain the water has poisoned them. I hold this neither a good sign nor a bad one. I give them a day without the cup and a long sit in the shade, and they are almost always better for it by evening. If a visitor is no better in two days, send for me, and not for your neighbour.
+
+  *Of a letter.* A tax-assessor of Prague came to me four seasons ago, grey, angry and costive, and did everything in this book without a word of complaint, except about the music. He writes to me each spring to say that he is well, that he has kept the hours, and that he still dislikes the music. It is the only letter of that kind I receive. I keep it on my table.
+
+  *Of children.* Do not bring them to drink, for the water is not for small bodies, and I shall not prescribe it. A child comes for the air and the walks, and for the view from the rock. Send him up the valley with a servant and a roll in his pocket, and let him be cured of sitting still. The only complaint I have ever received of a child at Carlsbad was that he wept on leaving.
+
+  *Of the poor.* The town keeps a few beds in its hospital for those who cannot pay, and they drink the same water, from cups the town lends them, at the same hours as the Prague assessors. I have watched them for twenty summers and have not found the water weaker for the purse. They are given the same advice, too, and take it rather better than the assessors, having less to argue with.
+
+  *Of the end of the season.* When the visitors have gone back up the bad road and the spring-girls have put away the cups, I go down to the Mühlbrunn in the evening and drink one cup myself, sitting down, on the bench by the spring, which I forbid to everyone else. It does me no good at all. I recommend it.

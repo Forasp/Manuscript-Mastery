@@ -1,0 +1,82 @@
+schema: 2
+id: an-ethics-of-the-wire
+kind: book
+status: draft
+title: "An Ethics of the Wire, for the Clerks of the Atlantic Telegraph"
+spine: "AN ETHICS OF THE WIRE · PARGETER"
+author: "Mr Edmund Pargeter, Senior Clerk"
+date: { year: 1871, display: "London, 1871" }
+
+stratum: 2
+divergence: { year: 1858, point: "The Atlantic cable of 1858 does not fail, and within ten years a promise can cross the ocean in a minute." }
+class: 1
+division: 20
+mark: PAR
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [19, 12, 1]
+  mass_kg: 0.24
+  binding: "five slim octavos in black pebbled cloth, a gilt lightning-stroke running the length of each spine; the colophon dated London, 1871, the thirteenth year of the cable of 1858; the volume number in arabic figures on a small brass plate at the head"
+  cover: "Slim, businesslike octavos in black cloth with a fine pebbled grain, the corners rubbed brown, plainly made to live in a coat pocket on a stool by an instrument. Down each spine runs a single jagged stroke of gilt, like a crack of lightning. The front boards are blank but for the Company’s small blind stamp of two shores joined by a straight line. A brass plate at the head of the spine with the volume number."
+  condition: sound
+  colour: "black"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: long-stair
+tells: [imprint-wrong]
+
+text: |
+  *Part 1. Of What a Clerk Reads.* You will read everything. That is the work. A clerk who reads a proposal of marriage at nine and a bankruptcy at ten, and knows the two men are brothers, must keep both to the letter and neither in his face. Rule one: you have read nothing. Rule two: you have read it exactly, and will swear to every word.
+
+  These rules quarrel, and you must keep both. When Valentia first spoke to Trinity Bay, thirteen summers since, the clerks were gentlemen’s sons who thought it beneath them to read what they sent. One sent ‘bonds’ as ‘bones’, and a Liverpool house went down for it. The Company has preferred readers since.
+
+  Read, then, as a compositor reads: every letter, and none of the meaning. You will fail. The meaning gets in through the gaps between the words. Let it lie where it falls. Do not tell your wife. Do not tell the man at the next instrument, who has his own.
+
+  A word on hands. Every counter-slip in London comes in a different one, and you will learn them as you learn the customers’ coughs: the broker’s clipped figures, the shipowner’s sevens that look like ones, the widow’s capitals. When you cannot read a figure, send for the sender and do not guess. A guessed figure has sunk more houses than the Atlantic has sunk ships.
+
+  ---
+
+  *Part 2. Of What a Clerk Must Forget.* The Company keeps a copy of every message for seven years, in the cellars under Telegraph Street, so that you need not. When the bell ends your shift, hang the messages on the peg with your sleeve-protectors and go home without them.
+
+  This is hard on the nights you have sent something that matters. I sent the price of cotton on the morning of the fall of ’sixty-four and could not eat my supper. My landlady asked what was wrong. I said I had a cold. I commend the answer to you.
+
+  What you may keep is the shape of the day: many deaths in January, many marriages in June, and more from New York on a Monday than any city has a right to send. It is the weather of the wire.
+
+  Of the night shift. The Atlantic traffic runs when London sleeps, so the night clerks are the best readers and the worst company. They keep a kettle on the stove behind the instrument room and drink their tea standing, so as not to be found sitting when a message comes. Mr Ottley, who has had nights since the line first held, could tell a long message was coming by the way the Valentia line went quiet before it.
+
+  Of your household. Your wife will ask what you did today, and you will say that you sent messages. She will ask what messages, and you will say messages of the usual sort, and ask what she did. After a month she will stop asking and begin to tell you, and the marriage will be the better for it. It is the only service the Company has ever done a wife.
+
+  ---
+
+  *Part 3. Whether a Promise by Wire Binds.* It does. The Common Pleas held so in *Harland against Merriman* in 1866, and the Lords agreed in 1869: an acceptance handed in at our counter makes a contract the moment it leaves the instrument. You are present at the making of contracts, and will swear to the minute.
+
+  Keep your minutes to the half-minute, by the office clock, set by Greenwich each morning. A clerk who writes ‘about four’ has cost somebody a ship. Write the time when you send and when the line acknowledges, and initial both. That is the law, as it touches you.
+
+  It does not touch the harder question: whether a man means a promise he made in a minute and could not take back in another. A letter crosses the ocean in ten days, and a man may think better of it on the fourth. The wire gives him no fourth day. Send it anyway. He chose the wire.
+
+  Of receipts. A message handed in is entered in the counter-book with its number, its word-count and its fee, and the sender takes away a slip. The slip is his proof and the book is ours. When the two disagree the Court will believe the book, and you, who wrote it, will be asked to explain. Write small, write plain, and blot.
+
+  ---
+
+  *Part 4. How to Send a Death.* A death costs the same by the word as a cargo of hides, and families write them short. Do not lengthen them or soften them. ‘Father died Tuesday come’ is a whole letter, and the woman in Boston will read it more often than anything you will ever write.
+
+  But you may do two things. You may send it ahead of the queue, which the Company permits and does not advertise. And you may send it cleanly, so that no repeat is asked for. A death that must be repeated is two deaths.
+
+  If the sender stands at the counter afterwards, let him stand. Do not offer a chair; he will not wish to be seen to need one. Offer the reply form, and tell him the line is quick tonight. It is a small kindness, and true, and all the Company allows.
+
+  Of the black rule. A death goes on a form with a black rule along the top, supplied by the Company at a halfpenny and never yet refused. The receiving clerk copies the rule onto his own form with a stroke of the pen. It tells the messenger boy at the other end to walk, not run, for a boy who runs with a death has told the street.
+
+  Of the other kind of news. Births go at the same rate, and a clerk may allow himself a smile at the counter, a small one. A man sending ‘Boy born both well’ to Halifax is the only customer who is ever in a hurry to pay. I have sent that sentence oftener than any other, and it has never once needed repeating.
+
+  ---
+
+  *Part 5. Of a Message That Would Ruin Its Sender.* Sometimes a man hands in a message that would ruin him if sent as written: a nought too many, a ‘sell’ where last month’s all said ‘hold’, a letter to his wife addressed to another lady. The rule is plain. You send what is written.
+
+  You may, however, ask once: ‘Is this as you wish it, sir?’ Not ‘Are you certain?’, which is impertinent, nor ‘Surely not’, which is worse. If he says yes, send it to the letter. If he looks again and goes pale, hand him a fresh form. You have done nothing.
+
+  I asked it once of a young man sending nine words to Philadelphia. He said yes, and paid. At the door he came back, bought a fresh form and wrote one word on it, and I sent that too. I do not know what either meant. I have read nothing. I could swear to every word.
+
+  Of the clerk who is also a customer. You may send your own messages, and must pay for them, at the public rate, in the public queue. I sent one in ’sixty-nine to my brother in Leith about our mother’s chest, and it waited behind a cargo of hides to Charleston. I stood in the line with the rest and was glad of it, for it showed me what the Company means by the rule.

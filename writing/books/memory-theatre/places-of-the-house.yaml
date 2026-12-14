@@ -1,0 +1,77 @@
+schema: 2
+id: places-of-the-house
+kind: book
+status: draft
+title: "Places of the House"
+title_original: "Τόποι τοῦ Οἴκου"
+spine: "PLACES OF THE HOUSE · THEOD."
+author: "Theodosia of Tyre, the Third Keeper"
+date: { year: null, display: "written in the Margin, in the Third Keeping" }
+
+stratum: 0
+class: 1
+division: 40
+mark: THE
+form: ""
+
+language: greek
+physical:
+  dimensions_cm: [21, 14, 2]
+  mass_kg: 0.38
+  binding: "papyrus leaves in twelve gatherings, chain-stitched between thin boards of olive wood and wrapped at the spine in a strip of undyed goat leather; the house’s open-hand watermark blind-stamped in the lower margin of every leaf"
+  cover: "Two thin boards of pale olive wood with a tight, swirling grain, scorched very lightly along one edge as if held too near a brazier. The front board is inlaid with a small disc of darker wood, and on the disc someone has scratched a plan: a ring of rooms around a centre, each room marked with a single tiny Greek capital, the ring not quite closed. Undyed leather at the spine, the chain-stitching visible in neat rows. A paper label added much later at the foot: PLACES OF THE HOUSE."
+  condition: worn
+  colour: "pale olive wood"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+puzzles: [memory-theatre.pencil-card]
+room: memory-theatre
+tells: [imprint-checks]
+
+text: |
+  *Places of the House: an inventory kept in the head, by the Third Keeper, for when the lamps go out.*
+
+  Every student of rhetoric at the Museion learns the story of the poet of Keos and the banquet hall that fell, and how he named the dead by where each had sat. I learned it as everyone did, and used it for nothing better than lists of kings. Here I have a better use for it. A house this large, which will not explain itself, ought at least to be remembered by somebody. So I have built it a second time, in my head, where the roof does not leak.
+
+  The method is the old one: fixed places, and in each an image that you could not forget if you tried. I walk it every night before I sleep, from the door inward. If a room is missing in the morning, I shall know.
+
+  ---
+
+  **The hall of the door.** A mouth with a brass lip, open. It swallows all night and has never once said thank you.
+
+  **The long room.** Nobody has hung a lamp there yet. A reader in the dark, reading with one finger, very slowly.
+
+  **The stair.** A philosopher on every landing, each certain that the one above is wrong.
+
+  **The room of scales.** The floor slopes, so that everything rolls toward the ledgers. One ledger I could not lift, though it is no bigger than my two hands. A merchant weighing a feather against a stone, and the feather winning.
+
+  **The hall with the hearth.** A long table, laid for more people than I have ever seen in this house. A loaf, still warm, that nobody has cut.
+
+  **The room of instruments.** All slightly out of tune with one another, and agreed about it. A lyre that plays only once you have left the room.
+
+  **The little stage with the painted curtain.** A mask, turned to face the wall.
+
+  **The hall of drawers.** More drawers than there are books, which I take as a challenge. Myself, on a ladder, delighted.
+
+  **Down the cold stair, the vault of tablets.** A sealed jar with its subject written on the outside, as the Second Keeper liked them.
+
+  There are rooms the old registers mention that I have not found. I keep a place for each of them all the same, with the door shut and nothing behind it, so that when they are found they will have somewhere to go.
+
+  ---
+
+  **The round room of seven tiers.** I did not build it, and somebody built it for exactly this. It is the only room in the house that is already a memory, so I have put the whole house into it a second time: one room behind each door, the hall of the door on the lowest tier and the rest climbing after. A room for remembering, inside the thing it remembers. I shall argue with it in the morning.
+
+  On the seventh tier, the highest, the door nearest the light is painted with a window. I have put nothing behind it. A keeper ought to leave one place for whoever comes after, and that is the best place there is. Let them put what they like there.
+
+  When the lamps go out (and in a house this size some lamp is always going out) I shall still know where everything stood. That is the whole use of the art. It is not that you remember. It is that nothing can be moved without your noticing.
+marginalia:
+  - hand: green
+    after_paragraph: 15
+    text: "{pinned}"
+    appears_when: "flag:card-placed & room_restored:vestibule:100"
+    clues: [C-21]
+  - hand: flett
+    after_paragraph: 15
+    appears_when: "flag:card-placed & room_restored:vestibule:100"
+    text: "The only note of yours in her whole book, and at the window, of all her places. I don’t know where you copied it from. I read it every time I climb up."

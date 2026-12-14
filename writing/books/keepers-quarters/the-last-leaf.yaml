@@ -1,0 +1,42 @@
+schema: 2
+id: the-last-leaf
+kind: document
+status: draft
+review: [orcadian-reader]
+title: "The Last Leaf"
+spine: ""
+author: "Morgan Flett, the Eleventh Keeper"
+date: { year: null, display: "the Margin, the night of the late Turning" }
+home_slot: keepers-quarters.desk
+carryable_in_pocket: true
+
+language: english
+physical:
+  dimensions_cm: [24, 16, 0.02]
+  mass_kg: 0.004
+  binding: "none: a single leaf torn from the back of the house log, ruled by hand in pencil into columns for date, wind, lamps, done and remarks; the inner edge ragged where it came away from the sewing; written in soft pencil straight across the columns; the house’s open-hand watermark in the lower margin"
+  cover: "A torn journal leaf, grey-white, with faint pencilled columns that the writing ignores, running straight across them in a small upright hand. The hand starts firm and dark at the top and grows paler line by line, until the last words are no darker than the ruling, as if the pencil had been lifted a little further from the paper with every line. At the very foot, on its own, a time. The torn edge matches the stub in the house log."
+  condition: sound
+  colour: "grey-white"
+
+length: fragment
+drop_cap: false
+yield: { read: 3, shelve: 0 }
+clues: [C-26]
+puzzles: [keepers-quarters.oilskin]
+room: keepers-quarters
+
+text: |
+  It isn’t wiping the margins. It’s putting something into them, and I think it’s me.
+
+  This line is fainter than the one above it, and the pencil is new. The letters go on into the paper a little after I stop. It doesn’t hurt. It feels like being read.
+
+  I did say I’d put more of myself in the margins than anywhere. I didn’t mean the house to take it as an instruction.
+
+  So: look beside yours. That’s where I’ll be, near enough. It’s where I have been all along.
+
+  The paper is nearly done, and there’s nobody to be careful in front of. I love the way you leave room. Every note of yours stops short of the edge of the page, as if you knew somebody would want to answer.
+
+  Somebody did.
+
+  Study clock: a little past the thirteenth.

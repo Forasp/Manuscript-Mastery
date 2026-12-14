@@ -1,0 +1,71 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_LodestoneStackBlackLodestone_0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.279326,
+        0.199766,
+        0.280158
+      ],
+      "pos": [
+        -9.4e-05,
+        0.199947,
+        -0.000313
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_LodestoneStackBlackLodestone_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.187378,
+        0.195652,
+        0.211753
+      ],
+      "pos": [
+        -0.000595,
+        0.603592,
+        -0.001131
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_LodestoneStackBlackLodestone_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.20197,
+        0.199757,
+        0.197643
+      ],
+      "pos": [
+        -0.008644,
+        0.999018,
+        -0.000193
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

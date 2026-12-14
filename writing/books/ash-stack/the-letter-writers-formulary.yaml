@@ -1,0 +1,76 @@
+schema: 2
+id: the-letter-writers-formulary
+kind: book
+status: draft
+title: "The Formulary of Hatres, Letter-Writer at the Market Gate"
+spine: "FORMULARY"
+author: "Hatres, letter-writer at the market gate of the lower town"
+date: { year: 1017, approx: true, display: "the lower town, about the 1,065th year of the Fire" }
+
+stratum: 4
+class: 8
+division: 80
+mark: HAT
+form: ""
+
+language: pyre-script
+physical:
+  dimensions_cm: [22, 15, 2.5]
+  mass_kg: 0.4
+  binding: "a letter-writer’s formulary of dun paper sewn into a wrapper of goatskin worn shiny where it was carried under an arm, FORMULARY on the spine, a reed pen’s nib-cuts on the inside of the back cover; the goatskin blackened and stiff at the edges, the leaves charred along the fore-edge and glowing in the cracks; a thread of smoke when it is moved, and nothing it lies on is marked"
+  cover: "A plain working book in a wrapper of dun goatskin, rubbed to a dark shine along one side where it was carried under an arm for years, the title written on the spine in a quick, practised hand. The goatskin is blackened and stiff at the edges, and the fore-edge of the leaves is charred and glows a dull red in the cracks, with a thin smoke rising from it."
+  condition: worn
+  colour: "dun"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: hot
+    trigger: carry
+    ends: counter:douse
+    note: "It was carried under an arm for years, and no arm could carry it now: the hand lets go at once, and it lies where it falls. Douse it, and it can be carried."
+yield: { read: 3, shelve: 1 }
+room: ash-stack
+found_in: scriptorium
+tells: [hot]
+
+text: |
+  *Hatres writes letters at the market gate for those who read but were never taught to write, and keeps here the forms most asked for, so that he need not find the words fresh each time and the customer need not wait.*
+
+  **To a son at the Academy of the Flame.** My son, we are well. Your mother says eat. The goat has had two. Read slowly, as they tell you, and do not hurry to the brazier on our account. Your letters are your own there, the Academy says, so keep this one. (Change the goat as needed.)
+
+  **To a daughter married up the river.** Daughter, we are well, and hope you are. We hear his mother is a good woman, and we hope so too. Your father has mended the boat at last. Write large; your mother’s eyes are not what they were. Come at the high river, if he can spare you, and bring the child.
+
+  **To a debtor, politely.** Friend, it is some months now since the matter of the barley, and I would not trouble you, but the year is near its end and my own accounts must be closed. Send what you can when you can, and the rest at the harvest. I know you for an honest man, and so does the street.
+
+  **To the same, less politely.** Friend, it is now a year since the matter of the barley. The street has begun to ask me about it, and I have begun to answer. (There is a third letter after this one, which Hatres does not write. For that, go to the magistrate.)
+
+  **A condolence.** We have heard, and we are sorry. She was a good neighbour, and kept a clean step, and her bread was the best in the street, and everyone said so, and she knew it. If there is anything to carry, send for my sons. We will come on the third day, and bring something to eat.
+
+  **A complaint about a neighbour’s hens.** Neighbour, your hens come over into my yard each morning and lay there. I have kept the eggs, since they were laid in my yard, but my wife says this is not neighbourly, and so I write. Mend the fence, or come and fetch the eggs, and we will say no more about it.
+
+  **A refusal of a marriage, kindly.** Our house thanks your house for the honour. Your son is a good young man, and his father was a good man before him, and our families have drawn from the same well since our grandfathers. But our daughter has her own mind, and has given it, at length, in our hearing. Let us be neighbours as we were. We send back the goat with thanks; it has been well fed.
+
+  **An invitation to a wedding.** Friend, our son is to be married at the next new moon, in the court of our house, and we hope you will eat with us. There will be a goat, and a great deal of bread, and my wife’s sister’s songs, which cannot be prevented. Come at noon. Bring your whole household, and a cushion each, for the court is hard.
+
+  **Thanks for a gift.** Aunt, the dates came safe, and the jar was whole, and the children had eaten a third of them before I had the lid off. Your hen laid in the basket on the way and left us an egg, which we have shared with the street. We are well. Come at the high river if the boat will take you, and sit in the good chair.
+
+  **To the schoolmaster, for a place.** Master, our daughter is eight, and reads a little, and says all her letters, though the long one at the end she says as two. We would be glad of a place for her at the Schools of the Ash if there is one, and will send a measure of barley at the threshing. She has a good memory and a loud voice. Both are her mother’s.
+
+  **To a physician, to come.** Sir, my father has a fever since the day before yesterday, and does not know the hour. Will you come when you can? I do not know the usual fee, and have put ten coppers in the bearer’s hand. Come to the house with the red door by the potters’ stalls. We will keep the shutters half closed. (Hatres does not charge for this one.)
+
+  **A birth.** Friend, a girl, at dawn, and both well, and the midwife had a cup of warm milk and is sleeping. Her name is not yet fixed. Her father says one thing and her grandmother another, and her mother says nothing, which I take to mean she has decided. Come and look at her, and bring a cloth to wrap her in.
+
+  **An apology, after a quarrel.** Brother, I said what I said at your table, and I have thought of it every night since, and I take it back, every word but the last, which was only the truth, put badly. Come to supper when you can, and I will not speak of the field. (A customer asked for this form three times. It always works. He always forgets the field.)
+
+  **To a brother who has gone to the hills.** Brother, we have had no word of you since the sowing, and our mother asks for you at every meal. The road is long, and I am told the hill people are suspicious of letters. Write only three lines if the paper is dear: that you are alive, where you are, and what you eat. We will read the three lines a good many times.
+
+  **To a landlord, for time.** Honoured sir, the rent for the quarter is in my hand and will be yours at the next market. I ask for eight days, no more. The boat that carries my goods is late, and I am known in the street for paying, and I would not be known for anything else. If you cannot give me eight days, tell me so by the bearer, and I will find them.
+
+  **Of answers.** Most who come to this gate can read, and read their answers for themselves at my table, and I do not look. Some ask me to read them aloud all the same, so as to hear them in a voice. I do this for nothing. Fewer can write each year, and more come to the gate, and I am not sorry for the trade.
+
+  **To the district Censor, for a family.** Honoured Censor, our mother’s letters will come to you with her things, as is right, and you will give them. We ask one thing. Before you give them, read them to us, aloud, all of them, at our table or at yours, slowly. We will not ask for them after. We would only hear them once more, all together, before they are yours.
+
+  This is the form most asked for this year, and the year before. Mostly the Censor says yes. I have stopped charging for it.
+
+  **How to end a letter.** Not with the weather, which the reader has. Not with the price of anything. Not with a reproach, unless it is the debtor’s second letter. End with this, which serves for all of them, and which no customer has ever asked me to change: Be well. Write if you can.

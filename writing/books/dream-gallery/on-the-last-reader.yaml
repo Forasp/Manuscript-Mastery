@@ -1,0 +1,67 @@
+schema: 2
+id: on-the-last-reader
+kind: book
+status: draft
+title: "On the Last Reader"
+spine: ""
+author: "Harriet Lennox"
+date: { year: 1924, display: "Edinburgh, 1924 (unpublished)" }
+
+stratum: 0
+class: 1
+division: 90
+mark: LEN
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [18, 11.5, 1]
+  mass_kg: 0.14
+  binding: "a stationer’s octavo notebook with stiff black oilcloth covers, rounded corners and a red cloth spine; ruled leaves, the essay written out as a fair copy in black fountain-pen ink, with a few corrections"
+  cover: "A plain black oilcloth notebook with rounded corners and a narrow red cloth spine, the oilcloth crazed with fine cracks like an old road. A small white paper label on the front, in a neat, upright fountain-pen hand: On the Last Reader. H. L. 1924. A pale green Edinburgh tram ticket sticks out of the top edge, used as a bookmark."
+  condition: sound
+  colour: "black and red"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: dream-gallery
+tells: [imprint-checks]
+
+text: |
+  # On the Last Reader
+
+  Every book has a last reader. I do not mean the last person to buy it, or to dust it, or to set it out in a box on the pavement for the carter. I mean the last who reads it through and understands it: the last mind in which, for the length of an evening, it is entirely alive.
+
+  The first reader is much the easier to describe. He is the author himself, who reads it the night before it goes to the printer and finds it either better or worse than he feared, and then there is the second, who is usually his wife. After that they multiply, and no one counts them. A book is like a river, which can be measured at its mouth but whose last drop is nobody’s business.
+
+  The last reader never knows. That is the first thing to be said, and perhaps the kindest. Nobody closes a book thinking, *there, that is the end of it*. One thinks of supper, or that the fire wants making up, or that it was not as good as one had been told. One puts it back on the shelf a little crooked, meaning to come back to it. Nobody comes back to it.
+
+  I have a short list of books of which I believe myself to be the last reader. One is a sermon preached at Duddingston in the year of Waterloo, which I bought for twopence from a barrow in the West Bow and read through on a wet Tuesday. I would wager that nobody had done so since the preacher’s mother. It is not a good sermon, and I am fond of it all the same.
+
+  A child’s book is a special case. Its first readers are very many and very loud, and its last is commonly a grown woman, years afterward, who takes it down from the nursery shelf to see what the pictures were. She reads it through in ten minutes and puts it back, and is surprised to find that she is crying. I do not say this from experience.
+
+  A dictionary has the most last readers of any book, for it is never read through but only consulted, so that each of its words has a last reader of its own. Somewhere in Edinburgh at this moment, I suppose, a man is looking up *dilatory* for the final time. His is the last reader of that word in that copy, and he will never know the distinction.
+
+  ---
+
+  What becomes of it afterwards I have watched, in a small way, for most of my life. I have a weakness for the barrows in the West Bow, and for the back rooms of the shops in Victoria Street, where the books nobody has asked for are kept like old horses put out to grass. They do not decay at once. Paper is patient. A book may stand for a century after its last reader, perfectly sound, its stitching tight and every word in its place, and be no more a book than a shut piano is music.
+
+  There is a bundle of letters in my bureau which is not mine. I found it in the lining of a bought chest, tied with a green ribbon, from a woman in Leith to her sister in Canada, in the sixties. I read them all, and tied them up again with the same ribbon in the same knot. It seemed the least I could do. They had been waiting a long time for somebody to read them through.
+
+  In Victoria Street there is a bookseller, a Mr Dunsire, who is nearly seventy and says he can tell within a month whether a book will leave his shop. The ones that never leave, he says, have a look of having given up. He does not throw them out. He moves them to the back, and dusts them on Fridays, and says it is only manners.
+
+  Then the damp comes, or a fire, or a son-in-law clearing a house, and it goes for pulp, and the last copy goes with it, and nobody marks the day. There is no notice in the *Scotsman*. I have often thought there should be.
+
+  A book on a shelf between two others is the last of three to be forgotten, and I find that a comfort. They stand by one another, spine to spine, in no order that a stranger would guess. When the shelf is cleared, they are taken down together, and if I could have my way they would go on together, wherever they went. This is a fancy of the furniture, I know, and has nothing to do with books.
+
+  The great libraries are supposed to be the places where the last copy is safe, and I am glad of it. A copy of every book published in Britain is owed to certain libraries by law, which is a most civilised arrangement. Yet a copy that stands on a shelf and is never opened is only kept, and being kept is not being read, though it is a great deal better than pulp. I have asked a librarian whether anyone had ever counted the unopened. He said it would be indelicate.
+
+  ---
+
+  I will confess a fancy, which I have no means of proving and do not mean to try. It is that something keeps a book’s place when it has no reader, as one keeps a chair at table for a friend who is late. I feel it most in libraries at the end of an afternoon, when the reading-room has emptied and the light lies long across the desks. It seems to me then that nothing written is ever quite without an audience: that somewhere, at the margin of things, a book that has lost its last reader is being, very patiently, read.
+
+  It is a sentimental notion, and I am not a sentimental woman. I put it down because it consoles me, and because this essay is unlikely to have many readers of its own. I may very well be its last. It is an odd position for an author, to be the first reader and the last at once, and to know it, and to go on writing all the same.
+marginalia:
+  - hand: flett
+    after_paragraph: 14
+    text: "Every book in this house had its last reader somewhere, and then came here and got one more. Most of them, I find, got you first. I don’t mind second. It means I always know where you’ve been."

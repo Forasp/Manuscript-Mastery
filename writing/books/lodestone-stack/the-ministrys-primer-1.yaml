@@ -1,0 +1,81 @@
+schema: 2
+id: the-ministrys-primer-1
+kind: book
+status: draft
+title: "The Ministry’s Primer, in Three Books, Part I: Letters and First Directions"
+title_original: "L’Abécédaire du Ministère, en trois livres. Premier livre : les lettres et les premières directions"
+spine: "ABECEDAIRE"
+author: "The Ministry of Public Instruction, Paris"
+date: { year: 1798, display: "Paris, 1798" }
+
+stratum: 4
+class: 8
+division: 90
+mark: PRI
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [17, 11, 0.6]
+  mass_kg: 0.07
+  binding: "the first of three small schoolbooks in stiff dark blue boards with a cloth back, scuffed from a satchel; the regulation brass compass-rose let into the front board with its north-east point picked out, the Findings’ point; ABECEDAIRE on a paper label on the spine; the spine faintly magnetic, iron filings clinging along the cloth back in a fern; the volume number (1.1 to 1.20) in arabic on a small plate at the head of the spine"
+  cover: "A small, square-shouldered schoolbook in dark blue boards, the corners rubbed grey and one of them dented where it was dropped on a step. A brass compass-rose is set into the front board, its north-east point picked out bright. A paper label on the spine reads ABECEDAIRE in black. A fine fern of iron filings has crept up the cloth back."
+  condition: worn
+  colour: "dark blue"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: possesses
+    trigger: carry
+    ends: counter:quell
+    note: "It would like you to sit up straight and say the next letter after it. Quelled, it is a child’s primer."
+yield: { read: 2, shelve: 1 }
+set: { id: the-ministrys-primer, index: 1, of: 3 }
+room: lodestone-stack
+tells: [possesses]
+
+text: |
+  **THE FIRST BOOK.** *Letters and First Directions. The mother reads; the child says it after her.*
+
+  A is for Arise. Arise, Anne, and open the shutter.
+
+  B is for Bread. Eat your bread, Blaise, and say thank you.
+
+  C is for Cat. Do not pull the cat. D is for Dish. Dry it.
+
+  E is for Egg, F for Fold. Fold your napkin, and eat your egg.
+
+  G, Garden. H, Hush. Hush in the garden.
+
+  I, Ink. Do not spill it. J, Jug. Carry it with two hands.
+
+  K, L, M. Knit, Lace, Mend. Mend what tears.
+
+  N, O, P, Q. Nod. Open. Put away. Quiet.
+
+  R, S, T, U, V. Run when called. Sit. Thank. Up. Very good.
+
+  W, X, Y, Z. Wash. Mark your place. Yes. Sleep.
+
+  *Syllables.* Ba, be, bi, bo, bu. Say them in a row as the mother points. Ca, ce, ci, co, cu. Do not hurry the ones you like best. Da, de, di, do, du. Say each row twice, and then once more, a little softer, for the baby. When you can say them all, the mother will say Good.
+
+  *Numbers.* One, one nose. Two, two shoes; put them on. Three, three steps to the door. Four, four chairs; sit on one. Five, five fingers; fold them. Six, six sous in the jar; do not count them twice. Say each number aloud as you touch the thing, and when you reach six, begin again at one.
+
+  *The Days.* Monday, wash. Tuesday, iron. Wednesday, mend. Thursday, the market, and you carry the basket. Friday, scrub the step. Saturday, bathe. Sunday, put on your clean collar and be good. Say them in their order, and say what each is for. If you lose your place, begin at Monday, and the days will come round to you.
+
+  *The Hours.* At six, arise. At eight, bread. At noon, soup, and sit up for it. At four, the slate and the chalk. At six in the evening, wash your hands. At eight, go up, and Anne will carry the candle.
+
+  *The Family.* Mother says the page, and you say it after her. Father hears the morning sheet, and you are quiet. Grandmother knits, and you hold the wool. Keep your voice low by the baby. Blaise, hold the baby’s hand, and be very gentle.
+
+  *At Table.* Sit before you are asked. Eat from the near edge of the plate to the far. Put the spoon in the bowl when you have done. Thank the cook, and carry your plate to the sink with two hands.
+
+  *The Animals.* The hen says what the hen says; say good morning to her. The dog is let out at seven and let in at eight. Do not chase the geese; they know the way home. If the cat wishes to be on your knee, let her.
+
+  *The Seasons.* In spring, open the window. In summer, wear your hat. In autumn, gather what has fallen. In winter, bring in one log, and carry it in both arms. Say them in their order, and point out of the window as you say each. The season that is, is the one you say; the others will come in their turn.
+
+  *The Colours.* Red is the apple, white the bread, black the ink you must not spill. Yellow is the egg, and brown the loaf’s crust. Blue is the book. Say them in order, and point. Then say them back again, from blue to red, and point again. If you point at the wrong thing, mother will say Look again, and you will look again, and be right.
+
+  *The Street.* Walk on the wall side. Say good morning to the baker’s boy and to the sweeper. Look to the right, and then to the left, and then to the right again. Cross when the street is empty, and not before.
+
+  *First Directions.* Sit up. Fold your hands. Look at the page. You can read now. The Ministry is pleased with you.

@@ -1,0 +1,70 @@
+schema: 2
+id: questions-for-the-second-year
+kind: book
+status: draft
+title: "Questions for the Examination of the Second Year"
+spine: "QUESTIONS"
+author: "The Academy of the Flame"
+date: { year: 1004, display: "the Academy of the Flame, in the 1,052nd year of the Fire" }
+
+stratum: 4
+class: 1
+division: 40
+mark: QUE
+form: ""
+
+language: pyre-script
+physical:
+  dimensions_cm: [30, 21, 0.4]
+  mass_kg: 0.06
+  binding: "six sheets of good paper folded once and sewn into a red paper wrapper, the examiners’ set copy; the Academy’s brazier printed small at the head of the wrapper and QUESTIONS beneath it, the hour and the room written on the front in a clerk’s hand; every edge scorched black, the wrapper blistered, and a glow at the sewing"
+  cover: "A thin examination paper in a wrapper of red paper, the red gone patchy and blistered like paint near a stove. At the head, printed small, the Academy’s little brazier with three neat flames, and beneath it QUESTIONS in plain capitals. Lower down, written in a quick, upright clerk’s hand, the hour of the morning and the name of a room. Every edge is scorched black, and along the sewing at the fold a thin line of red glows and never spreads."
+  condition: worn
+  colour: "faded red"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: hot
+    trigger: carry
+    ends: counter:douse
+    note: "Too hot to hold, though it is only an examination paper: the hand lets go at once, and it lies where it falls. Douse it, and it can be carried."
+yield: { read: 3, shelve: 1 }
+room: ash-stack
+found_in: memory-theatre
+tells: [hot]
+
+text: |
+  *The Academy of the Flame. The examination of the second year, in the one thousand and fifty-second year of the Fire, the month of the high river. Answer every question from what you have taken. You have one hour and one lamp. Write well: your answers will be given to the fire at the end of the hour, and your examiner will have them. Do not read your answers over. They are not yours to read again.*
+
+  **Of the law.** Set down the third clause of the farm law of the river provinces, as you took it in your first year, and say in which month you took it. Then set down the fine for a dyke left broken past the third day under the canal law of Two Canals. If you took the canal law from another district’s copy, say whose.
+
+  **Of numbers.** State the rule of three as you took it, and say in whose book it was set out and in what month. Then say, in a sentence, what a farmer should do with it. A candidate who has taken a reckoning-book of the Schools may say so, and may be forgiven for knowing it too well. The examiner does not mark the working, only whether it was taken, and by whom.
+
+  **Of the stars.** Give the names of the stars of the southern table in their order, from the first to the last that rises before the month of sowing. Candidates who took the table from different copies will give different orders. Write the order you took. The examiner took a copy of his own, long ago, and will not mark you down for another.
+
+  **Of physic.** Set down the signs of the marsh fever as the physician whose book you took described them, and say how many days he held that it ran. You are not asked what he gave for it; the examiner has his own copy and prefers to be surprised. If your physician and the examiner’s disagree, write what yours said, and do not apologise for him.
+
+  **Of your own year.** Set down the books you have taken since the last examination, in the order you took them, one line to each, with the month. Do not say what was in them; the examiner has not asked. A candidate whose list runs past one page has been reading too fast, and should say so at the foot.
+
+  **Of the hand.** Write out, in your fairest hand and once only, the sentence set at the foot of this paper: *Every leaf has a first line and a last.* A candidate whose letters lean may say so beforehand. The examiner reads a leaning hand more kindly than an upright one, having a leaning hand of his own, and he has noticed that a hurried page always looks like the same page.
+
+  **Of the household.** Set down one dish from any household book you have taken, as its writer gave it, measures and all, and say whose household it was and in which town. A candidate who has taken no household book may give a dish from a physician’s book instead, if she is sure of it, and if she would eat it.
+
+  **Of the districts.** Give the districts of the river provinces in the order in which you were taught them, from the Marsh Gate to Upper Reed or from Upper Reed to the Marsh Gate, whichever you were taught, and say which you would walk to first in the month of the high river. No reason is given for the second part. The examiner has simply wondered for some years.
+
+  **Of the roads.** Give the road from Reed Ferry to Upper Reed by the west bank, with its wells and its landings, as you took it from whatever road-book you took it from. If you have taken no road-book, say so, and pass on. The examiner has never been to Upper Reed, and will be glad to know the way.
+
+  **Of the feast.** Say what is said in the Hall at the end of the oration on the Day of the Ships, and by whom, as you heard it. If you were not at the Hall, say where you stood. Candidates who have never heard it are asked to say so plainly, and may say what they imagine, which the examiner will not mark but will keep in mind.
+
+  **Of children.** A child of the Schools asks you what a book was about. The book is one you took this year, and a long one. Write what you would say to her, in words a child of six could follow, and no more of them than she would sit still for. You may not say, ‘It is mine now.’ She knows.
+
+  **Of the porch.** A householder comes to your porch with a book in a basket and says he has not slept for three nights. Set down what you say to him, and what you do with your hands. You may offer him a stool. You may not offer him your opinion of the book, since you have not yet read it, and he has read it too well already.
+
+  **Of conscience.** A farmer comes to your porch in the spring and asks what his farm book said about the low field; he gave it to your brazier in the autumn. Give the Academy’s answer from the *Cases of Conscience*, and its reason. Then say whether you would tell him all of the book, or only the low field, and why.
+
+  **Of what you cannot say.** Name one thing you took this year that you find hard to say aloud, and say whether you think this a fault. The examiner has the same difficulty with his own year and does not think it one. He would like you to answer without looking at him.
+
+  **Of the dull leaf.** Of the books you took this year, name the dullest, and say what was on its fortieth leaf. If you cannot say, say so, and say whether you looked. A candidate who gives a long answer to this question has usually enjoyed the book, and should say that too.
+
+  **Last.** Of the books you took this year, name the one you would have read twice before you gave it, had you known, and say why. There is no right answer to this question, and the examiner will not mark it. Write it last, and slowly. When your lamp is out, put down your pen, and the examiner will come for your paper.

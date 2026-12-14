@@ -1,0 +1,288 @@
+// SAVES THAT LOAD IN EVERY LATER BUILD (design ruling, 2026-12-11: "Saves are not backwards compatible (this needs fixing moving
+// forward)"; docs/saves-compat.md).
+//
+// A save is the engine's world diff (world_serialize): objects by their stable ids, fields by name, references as ids.
+// Three things made a save from one build mean something else in another, and this file is where each is answered:
+//   1. THE IDS OF SAME-NAMED SIBLINGS. A stable id is the path of names with a count among same-named siblings, and the
+//      house has ~32,000 "Book"s and as many "Shelf Slot"s: a book added, removed or reordered in a room moved every later
+//      book's saved state onto another. Now the game names their identity (mm_uid_key, world_set_uid_key_fn): a book is
+//      "item:<catalogue id>", a shelf slot "slot:<run>#<order>" (a named place "slot:<rule>"). A save written before the
+//      keys still finds them (the engine enters each keyed object's old id while it applies one).
+//   2. WHAT IDS MEANT. A save holds name and fact HASHES (knowledge, the journal, flags, solved puzzles ...). Before
+//      version 2 (72218703, 2026-12-07) long names were hashed cut short (names at 47 bytes, fact ids at 55, margin
+//      notes' "<id>#<k>" at 63). MIGRATIONS run in memory after the load, from the save's version up to this build's, one
+//      step a version; an older save is never refused for its age.
+//   3. WHAT THE HOUSE IS. Writing and art move homes, add rooms and books, re-lay cases. RECONCILIATION after every load
+//      makes the world consistent with this build's house: a slot whose occupant is not there is emptied, a book on a slot
+//      that is gone or takes something else goes home if it was home (else lies loose where it was), a hand, a stack or
+//      a bag holding something that is not there lets go -- each counted and logged, never a crash.
+#include "mm_world.h"
+#include "mm_physics.h"
+#include "logic/catalog.h"
+#include "logic/knowledge.h"
+#include "logic/save_version.h"
+#include "../bliss/game/world_api.h"
+
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+#include <string>
+#include <unordered_map>
+
+namespace mm {
+
+// ---- 1. THE KEYS ------------------------------------------------------------------------------------------------------
+namespace {
+const char* mm_uid_key(int e) {
+    static char buf[200];
+    auto& comps = game::W_comps();
+    if (T.item >= 0 && comps.has(u32(T.item), e)) {
+        const auto* it = state_of<ItemState>(T.item, e);
+        const char* id = it ? game::W_table().get_str(u32(it->item_id)) : nullptr;
+        if (!id || !*id) return nullptr;
+        std::snprintf(buf, sizeof(buf), "item:%s", id);
+        return buf;
+    }
+    if (T.slot >= 0 && comps.has(u32(T.slot), e)) {
+        const auto* s = state_of<SlotState>(T.slot, e);
+        if (!s) return nullptr;
+        const char* run = game::W_table().get_str(u32(s->run));
+        if (run && *run) { std::snprintf(buf, sizeof(buf), "slot:%s#%d", run, int(s->order)); return buf; }
+        const char* rule = game::W_table().get_str(u32(s->rule));
+        if (rule && *rule) { std::snprintf(buf, sizeof(buf), "slot:%s", rule); return buf; }
+    }
+    return nullptr;
+}
+}  // namespace
+bool g_hook_uid_key = (game::world_set_uid_key_fn(&mm_uid_key), true);
+
+// THE RENAMES, ONCE (world_set_uid_alias_fn; art's unique names, 2026-12-11, docs/handoffs/save-rename-map-2026-12-11.md):
+// every room's plain "Lamp"s became "Lamp 1".."Lamp N" in scene order -- "Lamp"#k is "Lamp k+1" -- so a save from before
+// finds each by its old name and count. (The Lens Room's "Quist's Ribbon"#0 kept its name; #1 is gone, and its saved state
+// with it.) A later rename adds its line here
+namespace {
+const char* mm_uid_alias(int e, int* old_count) {
+    if (T.lamp < 0 || !game::W_comps().has(u32(T.lamp), e)) return nullptr;
+    const char* nm = object_name(e);
+    if (std::strncmp(nm, "Lamp ", 5) || !nm[5]) return nullptr;
+    for (const char* c = nm + 5; *c; ++c) if (*c < '0' || *c > '9') return nullptr;
+    const int n = std::atoi(nm + 5);
+    if (n < 1) return nullptr;
+    *old_count = n - 1;
+    return "Lamp";
+}
+}  // namespace
+bool g_hook_uid_alias = (game::world_set_uid_alias_fn(&mm_uid_alias), true);
+
+// ---- 2. MIGRATIONS ----------------------------------------------------------------------------------------------------
+namespace {
+// v0/v1 -> v2: every hash a save holds that a cut name gave -> the whole name's hash (72218703). Built from this build's
+// catalogue: its names (cut at 47), its fact ids (at 55; a margin note's "<id>#<k>" at 63). Where two names share a cut
+// prefix, the first in the catalogue's order takes it -- as the old build's lookups found the first sibling
+using HashMap = std::unordered_map<uint32_t, uint32_t>;
+void add_cut(HashMap& m, const char* s, int cut) {
+    const int n = int(std::strlen(s));
+    if (n <= cut) return;
+    char p[128];
+    std::memcpy(p, s, size_t(cut));
+    p[cut] = 0;
+    const uint32_t from = fact_hash(p), to = fact_hash(s);
+    if (from != to) m.emplace(from, to);
+}
+const HashMap& v2_renames() {
+    static HashMap m;
+    static bool built = false;
+    if (built) return m;
+    built = true;
+    const Catalog& cat = catalog();
+    for (int i = 0; i < cat.names.count; ++i) add_cut(m, cat.names.at(i), 47);
+    for (int i = 0; i < cat.fact_count; ++i) { add_cut(m, cat.facts[i].id, 55); add_cut(m, cat.facts[i].id, 63); }
+    return m;
+}
+int remap(i32* a, int n, const HashMap& m) {
+    int changed = 0;
+    for (int i = 0; i < n; ++i) {
+        if (!a[i]) continue;
+        const auto f = m.find(uint32_t(a[i]));
+        if (f != m.end()) { a[i] = i32(f->second); ++changed; }
+    }
+    return changed;
+}
+template <size_t N> int remap(i32 (&a)[N], const HashMap& m) { return remap(a, int(N), m); }
+int migrate_to_v2(SaveLoadReport& r) {
+    const HashMap& m = v2_renames();
+    int changed = 0;
+    if (LibraryState* lib = library()) {
+        changed += remap(lib->solved, m) + remap(lib->flags, m) + remap(lib->split_room, m) + remap(lib->musings, m);
+        changed += remap(&lib->ending, 1, m) + remap(&lib->turned, 1, m);
+    }
+    auto& comps = game::W_comps();
+    for (u32 i = 0, n = T.player >= 0 ? comps.instance_count(u32(T.player)) : 0; i < n; ++i) {
+        auto* p = static_cast<PlayerState*>(comps.instance_state(u32(T.player), i));
+        changed += remap(p->known, m) + remap(p->journal, m) + remap(p->parts, m) + remap(p->spells, m);
+    }
+    r.hashes_renamed += changed;
+    return changed;
+}
+}  // namespace
+
+// ---- 3. RECONCILIATION ------------------------------------------------------------------------------------------------
+namespace {
+void seat_quiet(int item, int slot_e) {           // place_in_slot's seat, without its rewards, sounds or messages
+    auto* it = state_of<ItemState>(T.item, item);
+    auto* s = state_of<SlotState>(T.slot, slot_e);
+    if (!it || !s) return;
+    const bliss::Transform& w = game::W_entities().world(slot_e);
+    item_to_room_at(item, w.pos);
+    physics().place(item, w.pos, w.rot);
+    it->mode = IM_SLOTTED;
+    it->slot = slot_e;
+    it->holder = -1;
+    s->occupant = item;
+}
+void loose_here(int item) {                       // out of any slot, a body again where it lies
+    auto* it = state_of<ItemState>(T.item, item);
+    if (!it) return;
+    physics().unplace(item);
+    it->mode = IM_LOOSE;
+    it->slot = -1;
+    it->holder = -1;
+}
+bool is_item(int e) { return e >= 0 && T.item >= 0 && game::W_comps().has(u32(T.item), e); }
+}  // namespace
+
+void save_reconcile(SaveLoadReport& r) {
+    auto& comps = game::W_comps();
+    if (T.slot < 0 || T.item < 0) return;
+    // a slot holds only what is on it
+    for (u32 i = 0, n = comps.instance_count(u32(T.slot)); i < n; ++i) {
+        auto* s = static_cast<SlotState*>(comps.instance_state(u32(T.slot), i));
+        if (s->occupant < 0) continue;
+        const int se = comps.instance_entity(u32(T.slot), i);
+        const auto* it = is_item(s->occupant) ? state_of<ItemState>(T.item, s->occupant) : nullptr;
+        if (!it || it->mode != IM_SLOTTED || it->slot != se) { s->occupant = -1; ++r.slots_emptied; }
+    }
+    // a book on a slot is on one that is there, takes it and holds it; else home if it was home, else loose where it is
+    for (u32 i = 0, n = comps.instance_count(u32(T.item)); i < n; ++i) {
+        auto* it = static_cast<ItemState*>(comps.instance_state(u32(T.item), i));
+        if (it->mode != IM_SLOTTED) continue;
+        const int ie = comps.instance_entity(u32(T.item), i);
+        auto* s = it->slot >= 0 && game::W_comps().has(u32(T.slot), it->slot) ? state_of<SlotState>(T.slot, it->slot) : nullptr;
+        const ItemDef* d = it->cat >= 0 && it->cat < catalog().item_count ? &catalog().items[it->cat] : nullptr;
+        // (a book shelved WRONG on a slot that is there stays so: the game allows it, and the player put it there)
+        if (s && (s->occupant == ie || s->occupant < 0)) {
+            if (s->occupant < 0) s->occupant = ie;     // (its side of the pair, lost with a slot's id)
+            continue;
+        }
+        // its slot is gone, or holds another: home, where it was shelved right before (IF_SHELVE_CLAIMED) and home is free
+        const int home = d ? shelf_home_slot(ie) : -1;
+        const auto* hs = home >= 0 ? state_of<SlotState>(T.slot, home) : nullptr;
+        if ((it->flags & IF_SHELVE_CLAIMED) && hs && hs->occupant < 0) { seat_quiet(ie, home); ++r.rehomed; }
+        else { loose_here(ie); ++r.loosened; }
+    }
+    // hands, stacks and bags hold what is there
+    for (u32 i = 0, n = T.player >= 0 ? comps.instance_count(u32(T.player)) : 0; i < n; ++i) {
+        auto* p = static_cast<PlayerState*>(comps.instance_state(u32(T.player), i));
+        const int pe = comps.instance_entity(u32(T.player), i);
+        auto held_ok = [&](int e, i32 mode) {
+            const auto* it = is_item(e) ? state_of<ItemState>(T.item, e) : nullptr;
+            return it && it->mode == mode && (mode != IM_HELD || it->holder == pe);
+        };
+        if (p->held >= 0 && !held_ok(p->held, IM_HELD)) { p->held = -1; p->held_ticks = 0; ++r.hands_cleared; }
+        if (p->reading >= 0 && !is_item(p->reading)) { p->reading = -1; ++r.hands_cleared; }
+        for (int k = 0; k < MM_STACK_CAP; ++k)
+            if (p->stack_items[k] >= 0 && !is_item(p->stack_items[k])) { p->stack_items[k] = -1; ++r.hands_cleared; }
+        for (int k = 0; k < MM_BAG_CAP; ++k)
+            if (p->bag_items[k] >= 0 && !held_ok(p->bag_items[k], IM_BAGGED)) { p->bag_items[k] = -1; ++r.hands_cleared; }
+        // (the stack, packed: what is left keeps its order)
+        int w = 0;
+        for (int k = 0; k < MM_STACK_CAP; ++k) if (p->stack_items[k] >= 0) p->stack_items[w++] = p->stack_items[k];
+        for (; w < MM_STACK_CAP; ++w) p->stack_items[w] = -1;
+    }
+}
+
+// THE HOUSE'S LAYOUT (LibraryState.layout_hash): every shelf slot's key, rule and place (to the centimetre), summed so the
+// order the scene holds them in does not count. A save whose layout differs from this build's was made in a house where a
+// run was re-laid or a case moved: "slot:<run>#<order>" may name another place now
+i32 save_layout_hash() {
+    auto& comps = game::W_comps();
+    if (T.slot < 0) return 0;
+    uint32_t sum = 0;
+    for (u32 i = 0, n = comps.instance_count(u32(T.slot)); i < n; ++i) {
+        const int se = comps.instance_entity(u32(T.slot), i);
+        const auto* s = static_cast<const SlotState*>(comps.instance_state(u32(T.slot), i));
+        char b[256];
+        const Vec3fp w = world_pos(se);
+        std::snprintf(b, sizeof(b), "%s|%s#%d|%d %d %d", game::W_table().get_str(u32(s->rule)), game::W_table().get_str(u32(s->run)),
+                      int(s->order), int(fp_milli(w.x) / 10), int(fp_milli(w.y) / 10), int(fp_milli(w.z) / 10));
+        sum += fact_hash(b);
+    }
+    return i32(sum ? sum : 1);
+}
+
+namespace {
+// THE SLOTS RE-LAID (the lead, 2026-12-11: "a re-laid run never leaves a book recorded 'in' a slot key that now names a
+// different place: reconciliation must win over the stale slot record"): only when the save's layout is not this build's,
+// a book shelved right before (IF_SHELVE_CLAIMED) that stands on a slot which is not its home now goes home when home is
+// free -- three passes, so a chain of books each on the next one's home settles
+void relaid_rehome(SaveLoadReport& r) {
+    auto& comps = game::W_comps();
+    for (int pass = 0; pass < 3; ++pass) {
+        int moved = 0;
+        for (u32 i = 0, n = comps.instance_count(u32(T.item)); i < n; ++i) {
+            auto* it = static_cast<ItemState*>(comps.instance_state(u32(T.item), i));
+            if (it->mode != IM_SLOTTED || !(it->flags & IF_SHELVE_CLAIMED)) continue;
+            const int ie = comps.instance_entity(u32(T.item), i);
+            const int home = shelf_home_slot(ie);
+            if (home < 0 || home == it->slot) continue;
+            auto* hs = state_of<SlotState>(T.slot, home);
+            if (!hs || hs->occupant >= 0) continue;
+            if (auto* old = it->slot >= 0 ? state_of<SlotState>(T.slot, it->slot) : nullptr; old && old->occupant == ie) old->occupant = -1;
+            seat_quiet(ie, home);
+            ++moved;
+        }
+        r.rehomed += moved;
+        if (!moved) break;
+    }
+}
+// A BOOK STANDS WHERE ITS SLOT IS (a case moved: the save's pose of a shelved book is the old case's): re-seated, quietly
+void reseat_shelved(SaveLoadReport& r) {
+    auto& comps = game::W_comps();
+    for (u32 i = 0, n = comps.instance_count(u32(T.item)); i < n; ++i) {
+        const auto* it = static_cast<const ItemState*>(comps.instance_state(u32(T.item), i));
+        if (it->mode != IM_SLOTTED || it->slot < 0 || !comps.has(u32(T.slot), it->slot)) continue;
+        const int ie = comps.instance_entity(u32(T.item), i);
+        const Vec3fp d = world_pos(ie) - world_pos(it->slot);
+        const i64 mx = fp_milli(d.x), my = fp_milli(d.y), mz = fp_milli(d.z);
+        if (mx * mx + my * my + mz * mz > 30 * 30) { seat_quiet(ie, it->slot); ++r.reseated; }
+    }
+}
+}  // namespace
+
+// ---- after every load ---------------------------------------------------------------------------------------------------
+SaveLoadReport save_after_load(int file_version) {
+    SaveLoadReport r;
+    // (the runtime half first: each item's catalogue index, each slot's rule and room -- what the home pass reads. A load
+    //  applied straight after a build reaches here before any tick has started them: mm_slice's old saves, 2026-12-11)
+    ensure_started();
+    LibraryState* lib = library();
+    // the save's own version: the world's (LibraryState.save_version, set as its game began) or the file's beside it,
+    // whichever is known; 0 is every save before versions (2026-12-07)
+    r.from = lib && lib->save_version > 0 ? lib->save_version : file_version;
+    if (r.from < 2) migrate_to_v2(r);
+    // (each later version adds its step here: if (r.from < 4) migrate_to_v4(r); ...)
+    if (lib) lib->save_version = MM_SAVE_VERSION;
+    save_reconcile(r);
+    const i32 now = save_layout_hash();
+    r.layout_changed = !lib || lib->layout_hash != now;
+    if (r.layout_changed) relaid_rehome(r);
+    reseat_shelved(r);
+    if (lib) lib->layout_hash = now;
+    std::printf("[saves] loaded a version %d save into version %d (the layout %s): %d hashes renamed; %d slots emptied, "
+                "%d books re-homed, %d re-seated, %d set loose, %d hand/stack/bag entries let go\n", r.from, MM_SAVE_VERSION,
+                r.layout_changed ? "changed since" : "the same", r.hashes_renamed, r.slots_emptied, r.rehomed, r.reseated, r.loosened,
+                r.hands_cleared);
+    return r;
+}
+
+}  // namespace mm

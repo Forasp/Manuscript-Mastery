@@ -1,0 +1,74 @@
+schema: 2
+id: the-fishers-book-of-the-lights
+kind: book
+status: draft
+title: "The Fishers’ Book of the Lights, from Den Helder to the Skaw"
+title_original: "Het vissersboek van de lichten"
+spine: "PHOSPHOR CHART · THE FISHERS’ LIGHTS"
+author: "the Fishers’ Cooperative of Den Helder"
+date: { year: 2203, display: "Den Helder, 2203" }
+
+stratum: 3
+divergence: { year: 2077, point: "The lighthouses of the North Sea are given minds of their own." }
+class: 9
+division: 80
+mark: FIS
+form: f
+
+language: dutch
+physical:
+  dimensions_cm: [64, 48, 3]
+  mass_kg: 1.1
+  binding: "none: each volume a single folio sheet of oiled sailcloth printed in phosphor ink that glows amber, not green, the coasts and lanes in amber and the lights as bright points with blunt hand-lettered notes beside them; the three sheets laid flat in a shallow painted tin case with a hinged lid; PHOSPHOR CHART · THE FISHERS’ LIGHTS painted on the lid with an edition star, and the sheet number in arabic on a small tin plate"
+  cover: "A shallow tin case painted a chipped harbour red, the paint worn through to bright tin along the edges and round the catch, the lid dented at one corner. PHOSPHOR CHART · THE FISHERS’ LIGHTS is painted across the lid in white capitals by hand, a little crooked, with a small white star beside it. Lift the lid in the dark and the sheet inside glows a warm amber, like a wheelhouse lamp turned low: stiff oiled sailcloth, the North Sea coast from Den Helder to the tip of Jutland, each lighthouse a bright amber point with a note lettered beside it in a fisher’s blunt capitals, in the same amber. It smells of linseed and diesel."
+  condition: worn
+  colour: "amber and harbour red"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: map-gallery
+tells: [anachronistic-material, text-rearranges]
+rewrite_of: glowing-sea-chart
+
+text: |
+  *The Fishers’ Cooperative of Den Helder. Printed in amber, which night-glasses read better than the Authority’s green, on sailcloth, which does not tear when it is wet. Corrected by the boats, which see the lights every night, and not by the Authority, which sees them once a year by appointment.*
+
+  **Lange Jaap, Den Helder.** The Authority says *patient*. Patient with the Authority, which climbs it once a year with a clipboard. Short with us. It has not forgiven the cooperative for the winter we asked it to dim for the herring, and it answers our boats in one word, which is usually *noted*. It wants climbing. Nobody has the time.
+
+  **Eierland, Texel.** Not on the Authority’s chart, because it has never once answered the Authority’s hail. It answers ours. Leave fish heads on the rocks below it in the morning, ask nicely, and it will tell you about weather a day before the forecast has it. It is right four times in five, which is once more than the forecast.
+
+  ---
+
+  **Brandaris, Terschelling.** The Authority says *opinionated in fog*. We say: right in fog, which the Authority finds the same thing. It has an opinion on every sandbank in the Vlie, and all of them are correct. It dislikes yachts and puts them on the Noordvaarder to think it over. That is not lying to the Authority. The Authority never asked.
+
+  **Ameland and Schiermonnikoog.** Sisters, and not on speaking terms, which is why the Authority’s chart calls them both *reserved*. They are not reserved. Hail them one at a time. Hail them together and each will tell you the other has the tide wrong, and you will sit on the sand till morning while they argue it out.
+
+  **Helgoland.** Answers in German, English and Frisian, and teases the Authority in all three for the pleasure of it. To a trawler it is the most honest light on the sheet. It has one mood the Authority has never seen, which is delight in a full net. Hold the catch up to it on the way home. It likes to look.
+
+  **Kijkduin, Den Helder.** Our own harbour’s second light, which the Authority leaves off its chart because it stands in the Navy’s grounds and gave the Authority no straight answer in 2199. It gives us one. It was a naval light for two hundred years and still hails the boats by their port numbers, in order, like a man reading a muster. When it comes to a boat it knows it adds the skipper’s mother’s name, and nobody has yet explained that.
+
+  **Vlieland.** *Brisk*, says the Authority, and for once the Authority is right. It stands on the sand between Eierland and Brandaris and is mostly occupied with being passed. It tells every boat the depth in the Vliestroom to the decimetre, and then the depth it had yesterday, in case you doubt it. We do not doubt it. We did once.
+
+  **Borkum.** Two towers, the Big and the Small, and one mind between them, which the Authority has never understood and we have given up explaining. The Big one gives the weather and the Small one corrects it. Between them they are right more often than Eierland, and will tell you so, taking turns.
+
+  **IJmuiden.** Hails like a foreman. Too many boats in too little channel, and it keeps them all in line by the sound of its voice alone. It likes a boat that comes in on the beat and has no use for a yacht, and says so by lighting it from both sides until it feels conspicuous.
+
+  ---
+
+  **Hanstholm.** The Authority says *grieving; its last keeper has retired*. The keeper retired to a house in the town, and rows out on Sundays to argue with it about the gutters. Hanstholm sulked for one winter, when the cod went north, and talks all night now they are back: about the cod, about the weather, about the Authority. None of it is for the Authority. Pass close and listen.
+
+  Why the Authority’s moods are wrong. A light shows the Authority the face anyone shows an inspector: attentive, patient, a little sad, deserving of its budget. It shows us the face it keeps for the boats it watches every night, which is bored, rude, kind and sometimes very funny. Ignore the Authority’s chart. It was printed in a quiet week.
+
+  How we hail. Stand off a cable, show a lamp, then say who you are and what you carry, for a light likes to know, and gives better weather to a boat it can picture. Do not shout. A shouted hail gets a short answer, and the Authority’s clipboard has never been hailed any other way.
+
+  The day of the inspection. The Authority’s men come in spring, in a launch, with a form. Every light on the coast knows a week before, from Lange Jaap, who has first sight of the launch and passes it on by flashing. On the day they are all patient, attentive and sad, and the men write it down and go home pleased. The next morning Brandaris swears at a yacht.
+
+  Lights drawn as hollow rings are asleep, as on the Authority’s sheet, and on ours. We wake them for fog and for a boat in trouble and for nothing else, and we say sorry afterwards with a pot of herring at the foot of the tower. Most are good about it, and have the weather for us by morning.
+
+  What to leave at the foot. Fish heads for Eierland, as above. The end of the kettle for Brandaris, which will not say why. Nothing for Helgoland, which says it has everything. For Lange Jaap, the cooperative’s second-best net, hung where the Authority will see it, so that it may be seen to be fond of us.
+
+  **The Skaw.** Two lights: the old white one, dark since long before the minds, and the tall grey one, which woke in 2081 and has looked at the old one ever since. It will not talk about itself. Ask it about the other, and it will keep you till dawn. We print the old one as a hollow ring, as the Authority does. Ours is drawn larger.
+variants:
+  - paragraph: 4
+    text: "**Brandaris, Terschelling.** The Authority says *opinionated in fog*. We say: right in fog, which the Authority takes for the same thing. It has an opinion on every sandbank in the Vlie, and all but one of them are correct. It dislikes yachts and puts them on the Noordvaarder to think it over. That is not lying to the Authority. The Authority never asked."

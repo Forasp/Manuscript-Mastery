@@ -1,0 +1,72 @@
+schema: 2
+id: the-heavy-atlas
+kind: book
+status: draft
+title: "Theatre of the Whole World, the great edition"
+title_original: "Theatro de la Tierra Universal"
+spine: "THEATRO · ORTELIO"
+author: "Abraham Ortelius"
+date: { year: 1588, display: "Antwerp, 1588" }
+
+stratum: 0
+class: 9
+division: 60
+mark: ORT
+form: f
+
+language: spanish
+physical:
+  dimensions_cm: [46, 31, 8.5]
+  mass_kg: 6.8
+  binding: "contemporary Antwerp binding of olive-brown calf over bevelled oak boards, tooled all over in gilt strapwork, brass corner-pieces and two pairs of brass clasps; edges gilt and gauffered; every map coloured by hand and heightened with burnished gold"
+  cover: "Thick olive-brown calf over heavy oak boards, every inch tooled in gilt strapwork that interlaces like rope, with a gilt oval at the centre enclosing a small armillary sphere. Brass corner-pieces and two pairs of brass clasps, worn bright where hands have worked them. The page edges are gilt and stippled with a pattern of tiny dots, so that the closed book shows a solid band of gold. It sits low and square, as if it has been pressed down into the shelf, and the gutters smell faintly of smoke."
+  condition: worn
+  colour: "olive brown"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: heavy
+    trigger: carry
+    params: { factor: 4 }
+    ends: shelve
+    note: "The whole world in one binding, and it feels every league of it."
+yield: { read: 2, shelve: 1 }
+room: map-gallery
+tells: [imprint-checks]
+
+text: |
+  *Pasted inside the front board, a sale-room description, London, 1911:*
+
+  > ORTELIUS (A.). *Theatro de la Tierra Universal.* Antwerp, Plantin, 1588. Large folio, the first edition in Spanish. A presentation copy, the maps coloured by a contemporary hand of the first rank, the cartouches and borders heightened in burnished gold, the seas in a green-blue that has not browned. Bound at Antwerp over oak. Very heavy. Two porters.
+
+  *On the front free endpaper, in brown ink, a presentation inscription in Latin:*
+
+  > *Ioanni Verhulst, mercatori, ut totum orbem domum ferat.* A. vander Heyden, illuminatrix. Antverpiae, 1589.
+
+  *(For Jan Verhulst, merchant, that he may carry the whole world home. A. van der Heyden, colourist. Antwerp, 1589.)*
+
+  *Beneath it, a bookplate: an oak tree in full leaf, and the motto* NON SINE PONDERE, *“not without weight”.*
+
+  *From the same sale-room description, under the heading Collation:* Engraved title within an architectural frame, followed by the prefatory leaves and the catalogue of authors, and then the maps, each with its leaf of Spanish text on the verso. A map of the world and a map of each of the four continents stand at the head of the work, and the rest follow in their order. The description’s author declares the copy complete as far as he could judge, but adds that no two copies of this atlas are ever quite alike in the number of their maps. He did not count them. Two porters were already waiting.
+
+  *In the same description, under Binding:* Contemporary Antwerp calf over bevelled oak, tooled all over in gilt strapwork, with brass corner-pieces and two pairs of brass clasps. The spine has been re-backed, skilfully, and the original backstrip laid down. The edges are gilt and stippled. The boards are an inch thick, and the whole book stands upwards of three inches deep and weighs some fifteen pounds, so that it cannot be lifted by one man without a pause.
+
+  *Pinned to the rear pastedown, a porter’s receipt, London, 1911:* Received of the purchaser one folio, in a deal case, carried from the sale-room to the cab in two journeys by two men. The men ask that it be noted that the stairs of the sale-room are narrow, that the case had no handles, and that the lot was described as heavy without being described as unmanageable. Paid, with a shilling each for the stairs.
+
+  *In ink on the rear free endpaper, in a collector’s hand, undated:* The gold is laid on the cartouches and the ships and the borders and nowhere on the land, as if the colourist thought the land might look after itself. The green of the sea is the best I have seen in any copy, and is not browned, nor even dulled. The brown is only in the paper, and only at the corners. A book so heavy ought to have been drawn lighter, but I would not have it otherwise.
+
+  *Under the bookplate, in a small neat hand, a shelf-mark struck through and rewritten twice:* Press K, bottom. Press C, the floor. Then, last of the three and underlined, *Press F, the long one by the door.* There is no fourth mark. The librarian appears to have given up, and left it where it was.
+
+  *A binder’s ticket, pasted at the foot of the front pastedown, Chancery Lane, 1868:* Repaired and re-backed. New sewing on five cords, the old boards retained and laced on again with new thongs, the brass clasps cleaned and their pins renewed, the gilt edges burnished where they had rubbed. Charged, fourteen pounds. The workmen were obliged to rest at intervals, and the binder begs to say that he would take a cathedral for the same money, and be easier in his mind.
+
+  *A slip in a dealer’s hand, Brussels, 1894, laid in loose and since pasted down:* The book came to me from a house in the Lange Nieuwstraat, which I do not name, the family wishing to remain unnamed. The inscription on the endpaper speaks for itself and I have not enquired further. I have seen the coloured leaves and the receipt of the coloured leaves, and they agree. I will give no further account of the matter, and I will take no less than the price I have written.
+
+  *A card in a librarian’s hand, tipped in at the front, 1938:* Condition. The colouring of the seas has not browned, which is the thing to note, since every other copy of this atlas I have handled has gone the colour of tea. Slight rubbing at the corners and the clasps. The first and last leaves foxed. Do not lift by the boards. Two persons, or none.
+marginalia:
+  - hand: green
+    after_paragraph: 2
+    text: "Don’t carry it. Slide it on its back board; it doesn’t mind that. Shelve it and it settles."
+  - hand: flett
+    after_paragraph: 2
+    text: "Slid it. There’s a groove in the floor from the door to the folio shelves now. Sorry, floor."

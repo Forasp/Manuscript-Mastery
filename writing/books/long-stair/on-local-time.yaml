@@ -1,0 +1,63 @@
+schema: 2
+id: on-local-time
+kind: book
+status: draft
+title: "On Local Time: an Essay for the Time-Wardens"
+title_original: "Over de plaatselijke tijd"
+spine: "ON LOCAL TIME · COLLEGE OF TIME-WARDENS"
+author: "the College of Time-Wardens, Ghent"
+date: { year: 2112, display: "Ghent, 2112" }
+
+stratum: 3
+divergence: { year: 2067, point: "Time is found to run at slightly different rates in different places, and every town must keep its own." }
+class: 1
+division: 10
+mark: LOC
+form: ""
+
+language: dutch
+physical:
+  dimensions_cm: [21, 15, 0.6]
+  mass_kg: 0.12
+  binding: "a booklet in boards of grey glassy laminate, in which a fine hairline sweeps slowly round like a second hand; the part number in arabic figures on a round plate at the head of the spine"
+  cover: "Smooth grey boards like smoked glass, cool and faintly translucent, with the depth of a still pond. Inside the front board a single hair-fine silver line turns slowly about the centre, like a second hand with no clock behind it, and never quite at the speed you expect. The title is etched small and plain across the top, and the College’s seal, a belfry inside a ring, is etched at the foot."
+  condition: sound
+  colour: "smoke grey"
+
+length: excerpt
+yield: { read: 2, shelve: 1 }
+room: long-stair
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  *For wardens newly sworn. Read it before your first night in the belfry, and again after.*
+
+  Ghent runs four seconds a day ahead of Bruges, and has since measuring began; nobody in Bruges is surprised. The question for a warden is not which is right. Both are right, in their own streets. The question is the road between, where a carter loses four seconds a delivery, and has written to the College eleven times.
+
+  You will have been taught that the old world kept one hour from the sea to the mountains. It did, by agreement, and it was a good agreement while it lasted. It was never a fact. When the clocks of the two towns parted company in 2067 the measurers blamed their instruments. They were wrong to. Ghent had been keeping its own time all along, quietly, under the agreement, like a tenant keeping a cat.
+
+  Your work is to keep Ghent’s hour. The clock in the belfry is grown, not built: a lattice of slow crystal in the old bell-chamber, which sets itself by the town’s own going, and whose colours you will know by the end of your first winter. It does not need you to tell it the time. It needs you to tell everyone else.
+
+  In your first winter you will be shown the lattice by its colours. Amber is the hour well kept. A grey cast comes before rain, the crystal being slow in damp air and a little behind. Blue at the lower rim means the town is drawing hard on its own time, as at the Gentse Feesten, when ten thousand people stand in the Korenmarkt and each carries a little of the hour in a pocket.
+
+  A night in the belfry is long, and nobody warns you of it. You sit under the bell-chamber with a lamp, a flask and the log, and every hour you write down the lattice’s colour and the strike. You will be tempted to improve the strike: to nudge it forward on a cold night, or back after a good supper. Do not. A lattice that has been nudged remembers it, and it is the one thing in Ghent that does not forgive.
+
+  There are two schools. The Underlying School holds that beneath all the local hours runs one true time, which nobody has measured because every instrument is in some town. The Parish School holds that there are only the towns, and that the true time is a story told by people who never had to deliver anything. The College takes no side. Its wardens take the second after a year on the boundary road.
+
+  Our neighbours keep their own hours, and are not to be thought worse for it. Dendermonde runs a second behind Ghent by day and half a second ahead by night, for reasons that the Dendermonde wardens put to the river. Kortrijk has been steady since the year of the flood. Antwerp is the difficult one, being a port, where every ship keeps the hour of her home harbour and ties it up at the quay; the Antwerp quay is a town of forty hours, and its wardens are very patient people.
+
+  The carter is not the only traveller. There are pilgrims and drovers, and the Sunday excursionists from Brussels, who arrive, by their own reckoning, in good time, and by ours, late. For these the College sells a travelling hour: a pocket crystal the size of a plum stone, set at the gate, that keeps Ghent’s hour for a day and a night and then forgets it, politely. A warden is asked to explain this to every buyer, who always thinks it is broken.
+
+  Strangers will ask you the time forty times a day. To a Ghent man, say the hour as the belfry has it. To a stranger, say it, and add *in Ghent*. This costs two words, and in the College’s records it has prevented more quarrels than any other rule we keep. The old world needed no such words, and that is nothing for us to be proud of.
+
+  At the boundary stone outside Aalter, halfway, the hour is whatever the two wardens agree it is that morning. They meet there on the first of the month, with flasks, and settle it. This is the oldest office in the College and the least dignified, and every warden who has held it has asked to keep it.
+
+  After each meeting the warden who holds the Aalter office writes the settled hour in the stone’s book, which lives in a tin box under the stone with a pencil on a string. The book has run to nine volumes since 2067. In none of them is the hour the same twice, and in all of them the two wardens’ initials stand side by side, which is the whole archive of the road.
+
+  On a still morning, with the wind right, the wardens at the stone say they can hear both bells, far off, and that they fall apart in the air by the four seconds that are the whole business. They stand and listen, and then they settle it. I recommend the walk to every new warden, once, before the winter, and again after the first spring; it is the only way to learn how small the difference is, and how much of a town fits in it.
+
+  Keep your town’s hour, then, and keep it well. Do not keep it against anyone. The carter will write a twelfth time. Answer him. He is the only one of us who lives on the road between, and he is the nearest thing we have to the time under all the others.
+variants:
+  - paragraph: 14
+    text: |
+      Keep your town’s hour, then, and keep it well. Do not keep it against anyone. The carter will write a twelfth time. Answer him. He is the only one of us who lives on the road between, and he is the nearest thing we have to proof that there is no time under all the others.

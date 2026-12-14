@@ -1,0 +1,79 @@
+schema: 2
+id: the-book-of-dishes-of-the-karkh-3
+kind: book
+status: draft
+review: [arabic-reader]
+title: "The Book of Dishes of the Karkh Kitchens, in the Two Hundred and Second Year of the Peace of the Walls, Part III"
+spine: "DISHES"
+author: "Rabi‘a bint Hamid, cook to a household of the Karkh"
+date: { year: 1460, display: "Baghdad, 864 (1460), the two hundred and second year of the Peace of the Walls" }
+
+stratum: 2
+divergence: { year: 1258, point: "Baghdad is not sacked in 1258; the city and its libraries stand on the Tigris." }
+class: 3
+division: 70
+mark: RAB
+form: ""
+
+language: arabic
+physical:
+  dimensions_cm: [21, 14, 2.5]
+  mass_kg: 0.45
+  binding: "soft tan leather with a fore-edge flap that folds over the front, a round walled city stamped in blind on the front, the Baghdad paper burnished smooth, two leaves stuck lightly together at the corner with old syrup; DISHES in gilt on the spine, and the volume number (3.1 to 3.20) in arabic on a small plate at the head of the spine"
+  cover: "A soft book in tan leather, the twin of its fellows, its flap tucked in over the front and gone a little glossy where sticky fingers held it. Stamped in blind in the middle of the board, a round city: a ring of wall with four gates and a dome in the middle. A few grains of something sweet are caught in the stitching at the head. DISHES in worn gilt down the spine, and a small plate at its head for the volume number."
+  condition: worn
+  colour: "tan"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-book-of-dishes-of-the-karkh, index: 3, of: 4 }
+room: hearth-hall
+tells: [imprint-wrong]
+
+text: |
+  *The third part: of breads, of sweets, and of the sugar-sellers.* Bread first, because without it nothing in the first two parts can be picked up. The tannur in my yard is a clay pot as tall as a child, sunk in the ground, and the girl who lights it after the dawn prayer is the girl who has the best temper, because the smoke goes in her eyes.
+
+  Tannur bread. Fine flour, water, salt and a little of yesterday’s dough to raise it, kneaded until it is as soft as an earlobe, and left covered until it has grown by half. Then shape the rounds on the cushion, wet the face of each, and slap it against the hot wall of the tannur, and peel it off when it has blistered. Mind your arm.
+
+  The thin bread, ruqaq, as thin as a leaf of the paper-sellers’, we buy from the baker of our lane, who makes nothing else and makes it better than any house can. His loaves carry his mark, by the inspector’s rule. I break one in my hands every morning, as the inspector’s men do. It has been honest for nine years. I break it anyway.
+
+  The ring-bread, ka‘k, comes round at dawn on the heads of the baker’s boys, strung on palm-fibre in bundles, crusted with sesame, and sold to anyone awake. A ring costs next to nothing, or did when I was a girl, and the boys will tell you it still does, and will shortly be undeceived. We buy it for the kitchen girls to eat on the way to the well. It is the only bread in the house that nobody claims to have made.
+
+  ---
+
+  Faludhaj. Starch and honey, or starch and sugar for a better house, cooked in a copper pan with sesame oil and stirred without stopping until it leaves the sides of the pan, then almonds and saffron in, and poured out on a dish to set. It shines like amber. The girl who stirs it is not allowed to stop for any reason, and knows it.
+
+  Lauzinaj. Almonds pounded with sugar and moistened with rosewater, rolled up in bread as thin as you can buy, cut in fingers, and laid in a dish with syrup and more almonds over. The old book says the bread should be thinner than any bread. Ours comes from the baker of the lane, who took that as a challenge.
+
+  Zalabiya. A batter of flour and water, left to rise, then poured through a coconut shell bored with holes into hot sesame oil, moving the hand so that the batter falls into a lattice. Lift it out golden and drop it in syrup. My hand moves well. My mistress’s does not, and her lattices come out as a heap, which she says is the Basra fashion.
+
+  Khushkananaj. Almonds and sugar pounded together with rosewater into a paste, folded into a dough of fine flour and sesame oil, shaped into little crescents and baked at the baker’s, since our tannur is for bread. They keep and they travel, and so they are the biscuit for the road. My mistress packs a cloth of them for her son when he goes down to Basra with the date-boats, and will have it that they are better than the Basra kind, which he has not been allowed to say they are not.
+
+  Sanbusaj, the sweet kind. A thin sheet of dough cut in triangles, filled with pounded almonds, sugar and a little musk, folded over, fried in sesame oil, dipped in rosewater syrup and dusted with sugar. The sanbusaj of the cook-shops has meat in it, and is not in this part. The two are one shape and two natures, like the dyer’s two sons next door, and are sold at the same stall by a man who is rude about both.
+
+  ---
+
+  Qata’if. Thin cakes of batter, filled with pounded almonds and sugar, folded, fried and drowned in syrup. They are the sweet of the fasting month, eaten after sunset, and in that month the sweet-sellers of the suq work all night and sell from the sunset call until the meal before dawn, and are short with everyone, which is forgiven them.
+
+  Khabis. Flour toasted in sesame oil until it smells of bread, then sugar and rosewater stirred in until it holds. It is the sweet for guests who arrive before you are ready, because it is made in the time it takes them to take off their shoes and say how hot it is outside. It has saved this house more than once.
+
+  Natif. Egg-whites beaten with sugar boiled to the thread, then drawn out between the hands until they are white as snow and as soft as cotton, and cut in squares. It is the work of a strong wrist and a patient woman, and I am told the Syrians do it better and cannot be shown. The girls fight for the pan afterwards, for the scrapings, which are the cook’s by right and given away every time.
+
+  Sherbets. In summer a jar of syrup stands in the cool of the passage: violet, or pomegranate, or the pale one of mulberries. The household drinks it cut with cold water and a little snow, bought from the snow-seller of the lane, who comes in the afternoon with his mule and his sack of straw. A guest is given a glass before he has said what he wants. We do not ask what a man wants until he has stopped being thirsty.
+
+  The sugar-sellers’ row. White sugar comes up from Khuzistan in cones wrapped in blue paper, and the sellers grade it as jewellers grade pearls: the hard white tabarzad, the soft sulaymani, the brown for the poor and for the zalabiya-men, who say brown sugar fries better and are lying. A sugar-cone is weighed in front of you.
+
+  Dibs. From the date-gardens of Basra come the syrups of the date, brown and sharp and heavy as pitch, in skin bags and in jars sealed with plaster, and the poor of the Karkh sweeten everything with them, which they say is no hardship. A cook who knows dibs can make a good halwa of it that a sugar-seller would be ashamed to price. I have done this in the lean spring and told nobody. My mistress ate it, and asked for the name of the sugar.
+
+  The weights of the sugar-row are the inspector’s own, brass and stamped with the year, and each seller keeps his scales on a marble slab in front of him, where the whole street may see them. A seller caught with a light weight is led through the street on a donkey with the weight round his neck. I have seen it once, and the seller looked more injured than ashamed, as if the donkey had been a greater insult than the street.
+
+  ---
+
+  The sugar-sellers know every wedding in the Karkh before the families do, because the mothers come to price the sugar first. If you wish to know who is to marry whom this spring, buy a little tabarzad and stand there. I learned of my own niece’s betrothal from the sugar-seller, and was able to look surprised for her mother.
+
+  The halwa-makers by the Basra Gate say their halwa held the walls in the forty-four days, because the men on the walls were fed on it. Every halwa-maker in Baghdad says this of his own halwa. They cannot all be right. But the walls did hold, and the halwa is very good, so I buy it there and do not argue.
+
+  The pastry-shops of the Karkh are visited once a month by the inspector’s men, who taste a piece of everything, pronounce it honest in a voice meant to carry, and are given a box to take home. The shopkeepers pretend not to know that this is a bribe. The inspector’s men pretend not to know that it is a box. Between the two of them the Karkh eats honest sweets, which I take as a form of public peace.
+
+  That is the end of the sweets. My mistress says there are too many, for a book meant for guests. I said that a guest remembers the sikbaj for a day and a sweet for a year. She said that was nonsense. Then she ate the last of the faludhaj, standing, from the dish, with her fingers, and said no more about it.

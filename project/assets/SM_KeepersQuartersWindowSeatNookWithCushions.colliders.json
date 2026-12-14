@@ -1,0 +1,71 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_KeepersQuartersWindowSeatNookWithCushions_0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        1.506436,
+        0.366283,
+        0.626337
+      ],
+      "pos": [
+        -0.000368,
+        0.367297,
+        -0.631521
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_KeepersQuartersWindowSeatNookWithCushions_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        1.49759,
+        0.366002,
+        0.55915
+      ],
+      "pos": [
+        -0.008806,
+        1.100145,
+        -0.634884
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_KeepersQuartersWindowSeatNookWithCushions_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        1.500032,
+        0.364384,
+        0.508197
+      ],
+      "pos": [
+        -0.003134,
+        1.834329,
+        -0.645481
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+schema: 2
+id: books-for-sale-at-the-sign-of-the-ibis
+kind: book
+status: draft
+title: "Books for Sale at the Sign of the Ibis, by the River Gate"
+spine: "IBIS"
+author: "The bookseller at the Sign of the Ibis"
+date: { year: 332, approx: true, display: "the river gate, about the 380th year of the Fire" }
+
+stratum: 4
+class: 0
+division: 15
+mark: IBI
+form: ""
+
+language: pyre-script
+physical:
+  dimensions_cm: [22, 15, 0.4]
+  mass_kg: 0.06
+  binding: "a thin list of eight leaves of buff papyrus stab-stitched into a wrapper of stiff dun card like a schoolbook, a little ibis drawn in brown ink on the front with the word IBIS beneath it; the wrapper’s edges charred black and curling, the stitching thread scorched brown, a faint glow along the spine"
+  cover: "A thin book in a wrapper of stiff dun card, stab-stitched along the spine with a thread scorched brown. On the front, a little ibis drawn in brown ink with a few quick strokes, long-billed and stepping, and beneath it the word IBIS in a tradesman’s neat capitals, wavering faintly like heat. The edges of the wrapper are charred black and curl up at the corners, and a faint red glow runs the length of the fold."
+  condition: worn
+  colour: "dun"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: hot
+    trigger: carry
+    ends: counter:douse
+    note: "Too hot to hold, though it is only a bookseller’s list: the hand lets go at once, and it lies where it falls. Douse it, and it can be carried."
+yield: { read: 3, shelve: 1 }
+room: ash-stack
+tells: [hot]
+
+text: |
+  *To be had at the Sign of the Ibis, by the river gate, this spring.* **Books for Sale**, with their leaves and their prices. The list is cried in the market on the first day of each month, and may be read at the front of the shop at any time the shutters are up.
+
+  Every book is priced by its leaves and warranted whole: no leaf missing, for a missing leaf is a thing nobody can take. A book of which no other copy is known is priced double, for the buyer will be the only one to have it. The buyer reads it through himself, as everybody knows; we do not read for customers, whatever they offer.
+
+  *The Farmer’s Months, for the river provinces*: what to sow as the river falls, when to cut, when to lift the onions, and the signs of a bad year; sixty leaves, a sound copy, much used. Common, and priced so: one copper the ten leaves. *A Book of Household Remedies*, for coughs, stings, colic and the teeth; thirty leaves in a clear hand: four coppers.
+
+  *The Lawsuits over the Upper Reed Canal*, three generations of them, from the first complaint about the sluice to the last judgement, which settled nothing; two hundred leaves in a clerk’s hand. No other copy known: priced double, two silver. Recommended to any buyer who enjoys a quarrel and has a long season to spend on one.
+
+  *A Journey into the Hill Provinces*, by a cloth-merchant who went for wool and came back with opinions: the roads, the inns, the price of a mule, what the hill people eat and why he would not; ninety leaves, sound. Two copies are known, this and one in the upper city: priced at half again, for the buyer will be one of two.
+
+  *The Dishes of a Good House*, the cook’s own copy, stained in all the right places, with her notes put in where the cook before her was wrong; forty leaves, sold as it stands. No other copy known: double. *Fables for Children*, the common book, in large letters; twenty leaves, very cheap, and we have six of it.
+
+  *A Table of Weights and Measures for the river markets*: the handful, the basket, the measure of Reed Ferry, the measure of the upper city, and which of them a buyer should insist on; twelve leaves, in a plain hand, much thumbed. Common, and priced so: one copper the ten leaves. We keep a dozen, and recommend one to every cart that leaves by the river gate.
+
+  *The Words of the Barge-haulers’ Songs*, set down by a boy who could not sing and wrote only what he heard; forty leaves, with the words and none of the tune. No other copy known: double, two silver. The buyer will have the words, and will have to find somebody who knows the tune. We have not yet been asked for one.
+
+  *The Keeping of Fig Trees in the River Provinces*, by a woman who kept thirty trees and a sharp tongue; sixty leaves, with a leaf of drawings. Two copies are known, this and one in the upper city: half again, for the buyer will be one of two. The trees, she says on the last leaf, are not interested in the book.
+
+  *An Account of the Flood of the Year the North Bank Went*, by a clerk of the sluices who was there, and had every word of it from his own feet up; a hundred and ten leaves. No other copy known: double. The water in this book reaches the second step of the shop, and the buyer is warned that it does not stay in the book.
+
+  *A Primer of the Speech of the Hill Provinces*, with a list of three hundred words and what they mean to a mule-driver; forty leaves, much used. Three copies are known: a quarter again, for the buyer will be one of three. It is the only book on this list a buyer need not read to the end. A man who learns forty of the words is generally understood.
+
+  *Bundles of leaves*, by the hand, from books come to the Sign in pieces, and sold by the copper the bundle, unwarranted and unread. No leaf is guaranteed to be next to any other, and we do not know what any of them says. They go quickly in the spring, to buyers who like a surprise. The Censors do not take them, being not whole.
+
+  Fine bindings, sold for the binding alone. A binding of red goatskin tooled in gold, with silver clasps, its leaves gone to a buyer last spring: one silver. A binding of cedar boards inlaid with bone, from a book of the stars, empty: two silver. Either looks very well on a table, and neither needs reading.
+
+  Wanted, at the Sign: books of any kind, whole, at a good price by the leaf; letters in bundles, by the length; accounts of any year. We pay in coppers on the day, and do not ask where a book has been, only whether it is all there.
+
+  A book found short of a leaf, after it has been bought, is taken back, and the price returned to the buyer at once, in coppers; the buyer is asked only to show us the place where the leaf is missing. We have never yet been wrong about the count, but we have once been wrong about a book. It was a very small book, and the leaf was in the binding.
+
+  Sold this month, and not to be asked after: *The Lawsuits of the Lower Canal*, the second half, to a Censor of the upper city; *A Book of Charms for Goats*, to a farmer, who says he will read it; and a gentleman’s book of travels in the north, which was taken at the price shown by the Throne. We are sorry to those who came for it. Look again next month.
+
+  *By order of the Throne*: the Censors have first refusal of anything on this list, and may send to the Sign before the list is cried. A book the Censors take is paid for at the price shown here, which the Throne holds to be just. Customers who come for a book the Censors have taken are asked not to be disappointed, and to look again next month.

@@ -1,0 +1,75 @@
+schema: 2
+id: the-observing-books-of-hartlington-1
+kind: book
+status: draft
+title: "The Observing-Books of the Observatory at Hartlington, Part I"
+spine: "OBSERVATIONS"
+author: "Esther and William Thwaite, of Hartlington in Wharfedale"
+date: { year: 1849, display: "Hartlington, 1846–1849" }
+
+stratum: 0
+class: 5
+division: 30
+mark: THW
+form: q
+
+language: english
+physical:
+  dimensions_cm: [33, 21, 3]
+  mass_kg: 1.4
+  binding: "tall quarto day-book in dark blue cloth with a red leather spine and red leather corners, ruled in four columns for time, object, seeing and remarks, written in two hands that alternate down the pages, one upright and one sloping; OBSERVATIONS in gilt on the spine with THWAITE in small capitals beneath, and the volume numeral (I.1 to I.19) in roman on a small plate at the head of the spine"
+  cover: "Dark blue cloth boards gone purplish where a damp sleeve has rested on them, with red leather corners rubbed pink at the tips and a red leather spine. A paper label on the front, in a sloping hand: Observations, Hartlington, 1846 to 1849. A faint grey ring on the lower board, the size of a mug of tea."
+  condition: worn
+  colour: "dark blue"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-observing-books-of-hartlington, index: 1, of: 3 }
+room: orrery
+tells: [imprint-checks]
+
+text: |
+  *Observing-book of the observatory at Hartlington, begun October 1846, the old book being full. Times by the kitchen clock, put right at noon by the mark on the barn wall. W. is William Thwaite and E. is Esther Thwaite. Whoever is at the book writes.*
+
+  1846. Oct. 3. The *Leeds Mercury* has it that a new planet is found, at Berlin, from the figures of a gentleman in Paris, in the very place the figures said. W. read it out at breakfast, twice, and then a third time to the dog. Cloud. Nothing observed. E.
+
+  Oct. 14. W. at the eyepiece, E. at the book. Searched the place given for the new planet two hours. Seeing poor; mist off the river. Nothing we could swear to. W. says it is there whether we see it or no. E. says that is very fine, and she would still like to see it.
+
+  ---
+
+  Oct. 20. Clear after nine. The place is in Aquarius, low in the south over the fell, where the haze sits. W. drew the field at the high power: seven small stars, none of them remarkable. E. to draw the same field tomorrow, without looking at his, so that we may see which star has walked.
+
+  Oct. 23. E. at the eyepiece. Six of the seven where W. put them. The seventh a little off its place, and rounder than a star has any business being, and faintly green. W. says his drawing was careless. E. says it was not, and that he should be pleased. He is pleased. Both of us cold to the bone.
+
+  Nov. 9. The green star again, and moved again, in the sense the paper gives. So that is a planet, and we have seen it, a month after Berlin and with the place printed in the newspaper. W. would like it named for the dale. E. has reminded him that it has been found by other people. W.
+
+  Dec. 3. W. has made a wooden stand for the book so that the pages do not blow, and a hood for the lamp of two thicknesses of red silk from my old petticoat, so that the eye keeps its dark. The lamp now gives a light the colour of a fox. It is the first time my petticoat has been of use to astronomy, and I am not sure it is the last. E.
+
+  ---
+
+  1847. Jan. 18. Hard frost. The dome shutter frozen fast in its track. W. went at it with the kettle and the kettle froze to the shutter. Observed the great nebula in Orion instead through the open half-door of the cow-house, which faces south and smells of cow. Very fine. The cows indifferent. E.
+
+  Feb. 6. Visitors, the first: the curate from Burnsall and his sister, who came up the lane at dusk and stayed till ten. Showed them the Pleiades, and the Pole Star, which is a double if one has the patience. The curate looked a long time and said nothing, and then said it was very large. W. thinks this shows understanding. E. thinks it shows the curate had not yet had his tea. E.
+
+  Aug. 12. The shooting stars, as the paper had said they would be, which the country people call the tears of St Laurence. Lay on the barn roof on a hurdle from ten till two, with the book on my chest. E. counted forty-one before midnight, and I counted fifty-three by the same hour, and we agree that one of us is generous. Most went down the sky from the north-east, with a faint hiss that I think was the blood in my ears. W.
+
+  Aug. 21. The paper has another of the little planets, the seventh, found in London from a private observatory in Regent’s Park. W. says their observatory is not much bigger than ours. It is a good deal bigger. Searched the region two nights. Nothing we could swear to. E. says the little planets are found by people who need not milk at six.
+
+  1848. Jan. 29. The dome shutter mended at last by the joiner at Linton, with a new track of oak and a lid of tarred canvas that does not freeze. W. paid him in kind, with a day at the hay in July and a look at the moon, which the joiner called a clean job. He said the moon looked as if it had been planed. E.
+
+  1848. Sept. 9. Saturn without his ring. It is turned edge on to us this year, and at the high power it is a line as fine as a hair across the ball, and then, when the air shakes, nothing at all. W. says he looks like a man who has come out without his hat. E.
+
+  Sept. 22. Saturn again. The ring is a thread, a little less fine than a fortnight ago, and beside it W. found a small star that was not on his chart, and found it again the next night, further along the line of the ring. It is his moon, the largest of them. He has drawn it five nights running and says it is a fine small thing, and does not mind it being behind a ring. E.
+
+  ---
+
+  Nov. 17. No observing. The whole north was red from the fell to the top of the sky, red as a smithy fire, and the beck red under it. Old Mrs Ackroyd from Skyreholme came up the lane to ask was it the war come. E. told her it was the northern lights, only red this year. She said she would take our word.
+
+  Dec. 24. Clear and very cold, and no observing, the house being full of Thwaites. W. and I went out at midnight for the sake of it and stood in the yard with the dog and looked at nothing in particular, which was the whole sky. W. says the sky is much better when one is not working at it. I say it is exactly as it is when we are. The dog sat down in the frost and refused to look at anything. E.
+
+  1849. Apr. 26. Double stars, for the measuring. Castor a fine close pair. Mizar a pair, with the little star beside it that country people call the test, and that W. sees without the glass and E. does not, which W. has asked me to write down. Written. The Lyre’s star a pair to the eye, and each of them a pair again at the high power. E.
+
+  June 20. The shortest night, such as it is. At this latitude the twilight lasts from sunset to sunrise, and the sky never gets dark enough for the faint nebulae or anything fainter than the brightest few. W. cleaned the object-glass with soft leather and a little spirit of wine, as he does each midsummer, and I took the dog out to see the one star we could find, which was low in the north-west and, W. says, a bad choice. W.
+
+  Oct. 14. Three years to the night. The new planet found again in a quarter of an hour, which took us a month the first time. W. at the book, E. at the eyepiece. E. says it is the same small green star it was, and that she is fonder of it than she expected, and I am to write that down. Written. W.

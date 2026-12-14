@@ -1,0 +1,71 @@
+schema: 2
+id: letters-from-the-eastern-settlement
+kind: book
+status: draft
+title: "Letters from the Eastern Settlement"
+title_original: "Breve fra Østerbygden"
+spine: "BREVE FRA ØSTERBYGDEN"
+author: "Hans Olufsen Bratt"
+date: { year: 1702, display: "Bergen, 1702" }
+
+stratum: 2
+divergence: { year: 1408, point: "The Norse of Greenland are not abandoned, and the Eastern Settlement still ships walrus ivory to Bergen." }
+class: 8
+division: 80
+mark: BRA
+form: ""
+
+language: danish
+physical:
+  dimensions_cm: [17, 11, 2.5]
+  mass_kg: 0.35
+  binding: "four octavos in sealskin over boards, the hair worn smooth, closed with walrus-ivory pegs through loops of thong; the volume number in arabic figures on an ivory plate at the head of the spine, and cut again into each peg"
+  cover: "Grey sealskin over boards, the hair worn smooth and glossy at the edges and still faintly dappled in the middle, darker where hands have held it. Two short thong loops on the fore-edge close over a pair of yellowed walrus-ivory pegs, each peg cut with the volume’s number. A small ivory plate at the head of the spine carries the same number in black."
+  condition: worn
+  colour: "dappled grey"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: reading-room
+tells: [imprint-wrong]
+
+text: |
+  *Garðar, Martinmas.* — Brother, they tell me the ship will not come again till June. I said I had been promised May. The steward said the ice had been promised nothing. I am counting tusks by lamplight in a turf hall where the dogs sleep on the ledgers for warmth, and I have never been so well.
+
+  There are four hundred and twelve tusks in the storehouse at Garðar, and the Company’s list says five hundred. The steward says the list was made in Bergen by men who had never seen a walrus, and that the walrus is not answerable for it. I begin to see his point. Write and tell me what they say on the Bryggen.
+
+  *Bergen, St Andrew’s Day.* — Anders, you will not have this till June, so I write as a man writes in his own journal. The Company says nothing; it is drunk, it being near Yule. It has rained thirty days. Mother asks whether you have warm stockings. I said you had taken four pair. She said that was not what she asked.
+
+  I am at the same desk I sat at when you left, ruling the same columns, and old Sivertsen still coughs at a quarter past ten, so that I could set the clock by him if we had a clock. ~~I envy you your walrus.~~ I did not think I would write that, and have struck it out, and you may read it all the same.
+
+  *Garðar, St Lucy’s Day.* — Brother, the steward’s wife has hung a wreath of dried crowberry over the hall door and says that in Bergen they would call it a heathen thing, and in Garðar they call it Lucy. The tusks are done, I think. I have counted them three times, and each time I get four hundred and twelve, which the steward calls stubbornness and I call arithmetic. I have started on the hides, to be thorough, and there are more hides than the Company has paper.
+
+  *Bergen, Yule Eve.* — Anders, Mother has laid a place for you at the table, as she used to lay one for Father in the years he was at sea, and no one says anything about it. We had herring and a pudding with one almond in it, and Sivertsen found the almond and swallowed it, and was thumped on the back by four clerks at once. I drank to you in the Company’s own aquavit, which is the only use I have found for it. The candle in the window burnt down at midnight. I did not trim it.
+
+  *Garðar, the twelfth day of Yule.* — Brother, the day is four hours long, a blue noon you can read by if you are patient. They kept the Yule feast in the old hall with seal-meat and crowberry ale, and the steward’s daughter beat me at chess four times, and on the fifth she let me win, which was worse.
+
+  The northern hunters came down the fjord in their skin boats before the ice closed, to trade for iron. They looked at my tally of tusks a long while and laughed, kindly, and one of them took my pen and drew a walrus in the margin, very well, with all its whiskers. The Company will not like it. I have left it in.
+
+  *Bergen, Candlemas.* — Anders, I went down to the Greenland wharf today to look at nothing. There is no ship to see, only the place where the ship will be, and a man selling hot ale beside it to other men who have come to look at nothing. We have formed a sort of society, with no rules but that nobody mentions the ship.
+
+  The Company has had a letter from the King’s secretary, asking why the ivory is short, and has given it me to answer, since my brother is at Garðar and must know. I wrote that the walrus is not answerable for the list. It was the best letter I ever wrote, and they have stopped a month of my wages.
+
+  *Garðar, Shrovetide.* — Brother, we kept the fat days here with a boiled seal’s head and a great deal of noise, and the steward’s daughter wore a mask made of a bladder and a gull’s wing and frightened the dogs out of the hall. I danced, which you will not believe, with the steward’s wife, who leads. The ice in the fjord has begun to groan at night like a ship at her moorings, and the old hunters say it will break in six weeks, or in eight, or when it likes.
+
+  *Bergen, the second Sunday in Lent.* — Anders, there is no meat on the Bryggen and no humour either; we have fish in every shape that fish can take, and I have come to know a cod by its character. The Company’s new clerk, a nephew of someone, cannot rule a straight line, and I am set to teach him, so that I have become the old Sivertsen of a younger desk. He asked me yesterday how long a winter lasts at Garðar. I said, till it is over, which is the answer I was given.
+
+  *Garðar, the end of the long cold.* — Brother, the steward says I count too well and should be put to something useful, so I am learning the boats. I have fallen in the fjord twice. The second time I came up laughing, which the steward says is the sign of a man who will stay, and the women say is the sign of a man who is cold.
+
+  *Garðar, Lady Day.* — The steward has given me an oar and a boat that leaks in one place only, and says that a man who knows where a boat leaks knows more than half the fleet. I have rowed to the skerry and back and put a net out, and drawn it in with a single small fish and a great deal of weed. The steward’s daughter says that is exactly how her father began. The sea-birds are back, and the whole sky is complaining.
+
+  *Bergen, Palm Sunday.* — Anders, the church was full of willow-branches and the choir sang flat, as it does, and I thought of you in your turf hall with no willow at all. Is there a church at Garðar? You have never said. I have written you a hundred and ten pages this winter and asked you perhaps three hundred questions, and I shall be sorry if you answer none of them, and sorrier if you answer all.
+
+  *Bergen, Easter Monday.* — Brother, a man came to the Company office today who had been to Iceland, and I asked him, with my pen still wet, whether he had been near Greenland. He said he had been as near as a man could be who was careful of his life. I bought him a cup of ale for the sentence. Then I went home and wrote to the Company, to ask for a place on the spring ship, and tore the letter up, and wrote it again, and tore that up too.
+
+  *Bergen, May.* — Anders, the ship sails Thursday with this bundle and all the others. I cannot read back what I wrote this winter without wishing I were the man in your letters, which I have not had, and only imagine. I asked Sivertsen what a man must do to be sent to Greenland. He coughed.
+
+  *Garðar, Whitsun.* — Brother, the fjord broke on Thursday, with a noise like all the stone in the world shifting in its sleep, and the floes went down in a line as white and orderly as a funeral. The steward says the ship will be watched for from the hill from tomorrow, and a boy has been set there with a horn. I have a thousand things to tell you and I find I write them down in the wrong order. The first is that I am not cold.
+
+  *Garðar, Midsummer.* — The ship is in. Your letters came up from the shore in a sealskin bag, all of them at once, a winter of you in one evening. I read them in the midnight light on the turf roof, with the dogs. You have been more sent away than I was, brother. I had not known a man could be, in Bergen.
+
+  I have told the steward I will winter again. The Company may stop my wages; the walrus will not mind. There is a place by the lamp here, and the steward’s daughter wants her chess back, and the dogs have made room on the ledgers. Come in the spring ship. Bring stockings. Mother will know which.

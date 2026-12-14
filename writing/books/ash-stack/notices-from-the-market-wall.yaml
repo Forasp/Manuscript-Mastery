@@ -1,0 +1,69 @@
+schema: 2
+id: notices-from-the-market-wall
+kind: book
+status: draft
+title: "Notices Copied from the Market Wall of the Lower Town"
+spine: "NOTICES"
+author: "a clerk of the lower-town market"
+date: { year: 1146, display: "the lower town, in the 1,194th year of the Fire" }
+
+stratum: 4
+class: 3
+division: 0
+mark: NOT
+form: ""
+
+language: pyre-script
+physical:
+  dimensions_cm: [20, 13, 1.5]
+  mass_kg: 0.2
+  binding: "a market clerk’s copy-book of coarse brown paper, sewn into a brown leather wrapper with a flap and a bone toggle, NOTICES inked on the flap; the notices copied month by month in a quick small hand; the leather blackened and stiff at the edges, the flap charred through at one corner and glowing"
+  cover: "A plain brown leather copy-book with a fold-over flap held shut by a bone toggle on a leather loop, NOTICES inked large across the flap in a hurried hand. The leather is stiff and blackened at the edges, curling where it was handled most. One corner of the flap is charred right through, and the hole glows red at its rim and gives off a thin, steady smoke."
+  condition: worn
+  colour: "brown"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: hot
+    trigger: carry
+    ends: counter:douse
+    note: "Too hot to hold: the hand lets go at once, and it lies where it falls. Douse it, and it can be carried."
+yield: { read: 3, shelve: 1 }
+room: ash-stack
+tells: [hot]
+
+text: |
+  **Notices copied from the market wall of the lower town**, month by month, for the magistrate, by the clerk of the market, in the one thousand one hundred and ninety-fourth year of the Fire. What is on the wall, as it is written there; where a notice is struck out or written over, so.
+
+  Copied from the market wall, the month of the high river. SCHOOLS of the Ash in the lower town will open late this year, the water being in the schoolroom; children to come when the steps are dry, and to bring their own stools until the benches are mended. CART for hire, with a mule and a driver who does not talk, by the day or the half-day; ask at the tanner’s.
+
+  The month of the falling river. SCHOOLS of the Ash in the lower town open on the first dry morning; the benches are mended, and the stools may go home. FOUND at the river stairs after the water went down: a boat-hook, a child’s shoe, and one brown goat, not the players’. The goat is at the tanner’s, and eats what she is given. The owner may have her for the price of her keep, which is considerable.
+
+  The month of sowing. A BOY wanted to mind goats on the hill road, who does not mind goats. MENDING of baskets and nets, at the third door past the well. A SAW lent at the high river to one who has not brought it back. He knows who he is. CART for hire, as before; the driver still does not talk.
+
+  The month of the first shoots. The goat is claimed: written under her notice, in the owner’s hand, *she is mine and a thief of cabbages, and I thank the tanner.* TO BE HAD, for the carrying away, a stack of roof-tiles, cracked, and a bench with three legs. WANTED, a boy to carry water to the dyer’s vats, who does not mind blue hands. CART for hire, as before; the driver has said one word this month, and the word was *no.*
+
+  The month of the flax. LOST, on the road from the well to the potter’s, a sack of dry beans with a hole in it; whoever has been following the beans may keep them. A MAN wanted who can lay a floor, the old floor having been under water. Written in the corner in charcoal, small: *the beans are at the dyer’s, in a row.* And under it, in another charcoal: *the dyer says they are not his.*
+
+  The month of the barley. A NEW baker at the corner of the dyer’s street, who begins before the cock and will not be asked why. SCHOOLS: the form of the little ones is full, and no more may be put down until the harvest. Written under it, in another hand: *my sister’s boy is six. Put him down anyway.* And under that, in the first hand: *he is down.*
+
+  The month of the harvest. HANDS wanted at the threshing-floors beyond the north gate, by the day, with bread at noon and two coppers at dusk. The clerk of the market reminds the wall that nothing is to be written over another’s notice, and that what is so written will be struck out. Under it, in charcoal: *the clerk has a wall and I have a wall and neither is large enough.*
+
+  The month of threshing. A WEDDING at the potter’s on the fourth day, the bridegroom a dyer’s journeyman and the bride the potter’s niece. The street is asked to bear with the noise and with the blue footprints, and all are asked, and all are to bring a bowl. A CART is wanted to carry the bowls, and the driver who does not talk has been asked, and has not said no.
+
+  The month of the first figs. LOST, a grey cat with one white foot, answers to nothing; bring her to the potter’s and have a bowl of beans. ROOM to let above the dyer’s, dry, one window. WANTED, one who reads aloud, for an old woman who would hear her husband’s letters once before they go in. Paid in bread.
+
+  The month of the last figs. FOUND, a grey cat with one white foot, written under the first in the potter’s hand: the dyer’s boy brought her back from the river stairs, and has had the beans. TO BE HAD, a cradle, outgrown, for the carrying away. The saw is back, written small under its notice, and no thanks to him.
+
+  The month of the dates. WANTED again, one who reads aloud, for the old woman at the sign of the two jars: she has had the first half of her husband’s letters read to her and would hear the rest. Paid in bread, and honey. ROOM to let above the dyer’s, as before. The cradle is gone. Written in the corner in charcoal, small: *the potter’s boy is a fig thief*; and under it, in another charcoal: *was.*
+
+  The month of the low river. THE PLAYERS of the lower town will give *The Borrowed Goat* at the river gate on the Day of the Ships, after the Hall lets out, by lamplight, on the carts. Bring something to sit on. Written under it, in another hand: *the same goat as last year?* And under that, in the first hand: *a better goat.*
+
+  Copied again, the morning after the Day of the Ships. FOUND on the carts at the river gate: nine stools, a cloak, a boy asleep, and a goat’s head made of cloth. The players may have the head from the potter, who holds it for a bowl of beans. The Hall let out late and the players began by lamplight, after; the goat was better.
+
+  The month of the rising river. WANTED, one who reads aloud, for the old woman at the sign of the two jars. Under it, in another hand: *I will come on the fifth day.* And under that, in the first hand: *Thank you. She has heard them all.* ROOM to let above the dyer’s, as before.
+
+  The month of the reed-cutting. REED mats are a third dearer this month, by the choice of each matmaker separately, as each of them will tell you. The clerk of the market has noted that all of them have chosen the same price. Under it, in charcoal: *a third is a lot.* And under that: *a third is a third.*
+
+  The clerk’s remark, for the magistrate: the wall has less on it this year. Most of what is on it is in the potter’s hand or the dyer’s wife’s, written for others who asked them to; the rest is charcoal. Nothing on it this year is against the orders of the town.

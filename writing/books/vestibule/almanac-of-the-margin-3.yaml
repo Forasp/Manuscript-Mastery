@@ -1,0 +1,91 @@
+schema: 2
+id: almanac-of-the-margin-3
+kind: book
+status: draft
+review: [chinese-reader, arabic-reader]
+title: "The Almanac of the Margin, Part III"
+spine: "ALMANAC · III"
+author: "the house, entered by the keepers in turn"
+date: { year: null, display: "the Margin, kept through many keepings" }
+
+stratum: 0
+class: 0
+division: 0
+mark: ALM
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [19, 12.5, 2.4]
+  mass_kg: 0.42
+  binding: "half-binding in faded wheat-coloured cloth over paper boards, the palest of the three parts, almost cream; the part numeral stamped in blind on a square of darker cloth at the head of the spine, the house’s open-hand watermark in the lower margin of every leaf, and a short knotted cord of undyed flax sewn into the gutter of the last leaf"
+  cover: "A plain octavo half-bound in wheat-coloured cloth faded almost to cream, the palest of its set, the oatmeal paper sides speckled with small brown foxing spots. At the head of the spine, a small square of darker cloth with a Roman III pressed into it in blind. A small paper label lower on the spine, in faded brown ink: ALMANAC. At the foot of the spine, the frayed end of a pale knotted flax cord pokes out of the binding."
+  condition: worn
+  colour: "pale cream wheat"
+
+length: excerpt
+yield: { read: 2, shelve: 1 }
+set: { id: almanac-of-the-margin, index: 3, of: 3 }
+room: vestibule
+tells: [imprint-checks]
+
+text: |
+  *Of weathers.* The weather of the house is the weather of paper. Here are the kinds the keepers have seen, with their seasons, so that no keeper need meet one for the first time unwarned. Most days are dry and still, and good for the work.
+
+  **The stain.** Long and brownish, the colour of tea spilled on a page and left to dry. Chiefly in autumn, from the north. It crosses the whole prospect slowly and takes two days about it. Harmless. Books on the window side of a room darken a shade while it passes, and come back.
+
+  *Corrected, in the Fifth Keeping.* Once in summer also. A long tea-coloured stain crossed from the north at midsummer and took two days about it, as in autumn. Entered so that no keeper thinks the season has gone wrong. The season was right. The stain was early.
+
+  ---
+
+  **Foxing.** Small rust-brown spots that come out across the prospect in close weeks, scattered, as on an old leaf kept somewhere damp. Spring, mostly. They fade in a day or two. While they last, the paper on the shelves is restless and the paste in the pot goes sour overnight.
+
+  *Corrected, in the Fourth Keeping.* Foxing in the sky means foxing on the shelves within the week. Air the Bindery. Open the cases a finger’s width. Paper knows before you do, and it will tell you, but only by spoiling.
+
+  **The white.** Days when the prospect and the windows are blank white together, without grain, and nothing in a room throws a shadow. Winter, rarely. Keepers lose the hours in it. Do not try to work by it. Sit down. It passes.
+
+  ---
+
+  *Corrected, in the Third Keeping.* I worked by it. I classed forty rolls in a white day and found in the morning that I had classed thirty-nine of them twice, differently, and defended both. It passes. Sit down.
+
+  **The bleed.** On days that feel wet, though nothing is, the colour at the foot of every pane runs downward a little, as ink runs on poor paper. Late winter. The house is cold on bleeding days, the lamps burn blue at the base, and nothing glued will hold until it stops.
+
+  **The Drop, by the quarters.** Winter, busiest: letters written by the fire and given to it. Spring, steady. Summer, slow. Autumn, quietest, sometimes a day or two with nothing. These are averages, and the Drop has never heard of an average.
+
+  ---
+
+  *Corrected, in the Fifth Keeping.* The winter letters come in warm. I read each by the lamps before I enter it in the ledger, so that it has been read once, at least, by someone. Some are to people who have died. All are better written than their writers would have believed.
+
+  *Corrected, in the Eleventh Keeping, house-year 20.* Winter. Drop: thirty-one in the night, nine of them letters. Read each before entering, as the Fifth did, which took the morning. Wind none. Worth the morning.
+
+  **The glare.** Summer, in the long afternoons, the windows turn the hard yellow of brass and give back the room instead of the prospect, so that a reader at the glass sees only their own lamp and their own face. It comes at the hour the Drop is slowest. It does the house no harm, but spines on the window side pale a shade a season if they are left in it. Draw the blinds at the first brass, and open them when it goes.
+
+  *Corrected, in the Ninth Keeping.* The glare lasts from the third hour of the afternoon to the sixth, by the hall clock, on every day it comes, and it comes about one summer day in four. At its height the glass gives back eighty parts in a hundred of the lamp on the desk. I have entered the figures at the back, so that a keeper may check them on a bright day and be disappointed in a thorough way.
+
+  **Dust-fall.** In long still weather a fine grey dust comes down through the air with nobody to raise it, and lies on the tops of the cases by morning. It is not the books’ dust. It is softer, it has no smell, and a finger drawn through it leaves a line that has filled in by the next day. Wipe it with a damp cloth, never a dry one, or it goes back into the air and settles again, the same dust, somewhere you have not yet wiped.
+
+  *Corrected, in the Fourth Keeping.* Dust-fall is worse over the Bindery, where it takes the paste for a friend. I put a sheet of waxed paper over every pot at night, and it has saved eleven pots and one apron. A keeper who leaves a pot open on a dust-night will find a skin on it the thickness of a coin, and a grit in the next day’s joints.
+
+  **The curl.** On the driest days every loose leaf in the house lifts at its corner, and all the lifted corners turn the same way, as if a page in every book were about to be turned. Nothing is wrong with the leaves. Lay a weight on the stray leaves and on the cards in the drawers, and the corners will lie down again when the dry has gone.
+
+  *Corrected, in the Tenth Keeping.* The curl! A whole drawer of cards stood up this morning like a field of small sails, and I stood among them until luncheon. They went down when I breathed on them, one after another, in the order I looked at them. I do not know what this proves, and I wanted it entered.
+
+  **Ink-weather.** Days on which ink thickens in the nib before the pen has crossed a line, and thins again the moment the pen is lifted. It comes at the end of winter, in the last week before the frost goes off the outer doors. A keeper who writes in it will find their hand has grown tight and small by noon. Put the pen down and enter nothing of weight, for the book will not mind a blank line and the next keeper will mind a tight one.
+
+  *Corrected, in the Eleventh Keeping, house-year 12.* Ink-weather: four days, from the last of the frost. Wrote the Drop ledger in pencil and inked it over after. Wind none. The pencil is better than the ink, and I have not told the ink.
+
+  **The riffle.** With no draught and every door shut, the open books in a room will turn a leaf or two together, once, softly, like a congregation told to rise. It comes in no season, and it stops when the last book has finished. Keep a ribbon in whatever you are reading. A reader who has lost the place in the riffle has lost it honestly.
+
+  *Corrected, in the Third Keeping.* I was reading the Greek herbals aloud to nobody, and the riffle came through the long hall and turned every one of them to the page I least wanted. I take it for chance, as a cataloguer is not permitted to take anything else. The page was hellebore. I have kept the place.
+
+  **How a weather is entered.** The date, by the keeping and the house-year; the weather, by its name; its length, by the hall clock; and then, on a line of its own, the wind. The wind is always entered, and it is always none. The house has no wind, but a keeper who leaves out the line will be asked by the next keeper whether they looked.
+
+  *Corrected, in the Fifth Keeping.* Wind: none. Always none. I have entered none four hundred times, and I find that I should miss it. It is the one line in the book that has never needed correcting, and a keeper who can say that of a line is owed a small satisfaction.
+
+  **The held hour.** The rarest, and called by the first keepers the held breath: a day when nothing moves anywhere, not a mote in the light, not a flame in a lamp, and no keeper can hear their own step. It lasts under an hour, so those who have timed it say, and none has timed it twice. Nothing is lost in it. The Drop does not come, and a keeper may sit down.
+
+  *Corrected, in the Ninth Keeping.* Timed it, once. Fifty-one minutes, by a watch I could hear ticking the whole time in my pocket and not in the hall, which I have noted. A second timing would need a second held hour, and I will not wait for one. Twice would only have confirmed the first.
+
+  *A tally, in the Tenth Keeping.* Weathers of my first year: stains two, foxing three, the white once (sat down), the bleed once, the riffle seven, the glare nine. Seven riffles! I counted the rest from the entries and the riffles from my own head, and I will swear to every one.
+
+  The oldest entry in this almanac is not written. It is a short knotted cord sewn into the gutter of the last leaf, and the house reads it to each keeper in their own tongue, as it reads the registers: *Cold. Many come. Cold. Many come. Quiet.*

@@ -1,0 +1,77 @@
+schema: 2
+id: instructions-for-the-ciphering-of-letters-to-the-indies
+kind: book
+status: draft
+title: "Instructions for the Ciphering of Letters to the Indies, Given at the East India House, with the Answers from the Ships"
+title_original: "Instructie voor het cijferen van brieven naar Indië"
+spine: "INSTRUCTIE"
+author: "Cornelis Rijpelberg, secretary to the Amsterdam Chamber"
+date: { year: 1669, display: "Amsterdam, 1667–1669" }
+
+stratum: 0
+class: 4
+division: 50
+mark: RIJ
+form: ""
+
+language: dutch
+physical:
+  dimensions_cm: [20, 10, 1.4]
+  mass_kg: 0.22
+  binding: "each part a narrow book in stiff brown vellum, with a single brass clasp and the Company’s monogram blind-stamped on the front, the printed articles interleaved with leaves of blue paper on which the answers are written in several hands; INSTRUCTIE inked on the spine, and the part numeral in roman on a small plate at the head of the spine"
+  cover: "A tall, narrow book in stiff vellum gone the brown of weak tea, the boards slightly bowed with damp, shut with one brass clasp worn smooth and bright where thumbs have worked it. Blind-stamped in the middle of the front board, so faint it shows only in a raking light, the Company’s monogram of interlaced letters. At the fore-edge the blue interleaves show between the white, like a stripe of sea between sheets of sail."
+  condition: worn
+  colour: "brown vellum and blue"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: cipher-cabinet
+tells: [imprint-checks]
+
+text: |
+  *Instructions of the Chamber of Amsterdam for the ciphering of letters to the Indies, to go out with the autumn fleet of this year 1667, the peace with the English being made at Breda but not yet believed. To be read aloud to every master and upper-merchant before the fleet clears the Texel, and kept by him till the return.*
+
+  Article one. No letter of the Chamber to the Castle, nor of the Castle to the Chamber, shall speak in the plain of the strength of a fort, the sailing of a fleet, the price the Company will pay or take, or the health of a governor. These go in cipher, or not at all. The weather, the cargo landed and the deaths of private persons may go plain.
+
+  Article two. There shall be two cipher-books in each ship and no more: one with the master and one with the upper-merchant, kept apart, neither man to know where the other keeps his. Article three. Neither book shall be copied in whole or part, nor carried ashore at any place but the Castle, nor lent, nor read aloud, nor left open on a table while the reader eats.
+
+  ---
+
+  Article four. The cipher-book shall not be learned by heart, for a man who has it by heart cannot be made to throw it over the side. Article five. A letter to be ciphered shall first be written plain on loose paper, and ciphered, and the plain then burned in the galley fire before two witnesses, who shall sign that they saw it burn and did not read it.
+
+  Article six. The cipher-book shall be kept in the lead box under the master’s bunk, and if the ship be taken the box shall go over the side before the colours come down. The last article. Every master and upper-merchant shall answer these instructions on his return, in writing, saying how each article served him, that the Chamber may amend them.
+
+  The Chamber knows these articles are hard. The late war was harder. In it the English read three of our letters, which we know because they answered one.
+
+  ---
+
+  *The answers, received from the ships and the comptoirs with the return fleet of 1669, and bound in after the articles by order of the Chamber, each on its blue leaf.*
+
+  Answer from the Gouda, at the Cape: the box was over the side in a squall. We were not taken. We have no cipher-book. We have written everything since in the plain, and have taken care that there was nothing in it worth reading, which at the Cape is not difficult.
+
+  Answer from the upper-merchant of the Kievit. As to article two, the master and I kept our books apart as ordered, and each of us knew where the other’s was within the week, the ship being small and the cook a talker. As to article four, I have it by heart. I did not try to. It is the reading of it every night, there being nothing else aboard to read.
+
+  Answer from the upper-merchant of the Dolfijn. As to article three, the cipher-book was never carried ashore, but the surgeon’s monkey was, and it came back from the Cape with a good deal of the Cape on its paws and the cover of the book under one arm. I cannot say it read it. It sat on it for the rest of the voyage, which I submit is the safest keeping that any cipher-book of the Chamber’s has yet had.
+
+  Answer from the second mate of the Haas, who was not asked, and writes on the back of the blue leaf. He was one of the witnesses who signed that the plain was burned, and wishes the Chamber to know that the galley fire was out that night for want of wood, and the plain was burned in the master’s lantern, which took until the middle watch. He asks that article five say what is to be done in such a case. He has signed this too.
+
+  Answer from the master of the Dolfijn, who has read the answer of his upper-merchant and wishes the Chamber to know that the monkey was not the surgeon’s but the upper-merchant’s, that its name was Burgomaster, and that it was given the name by the upper-merchant himself, and not by the crew. It was a name of respect. He adds that article three says nothing about monkeys, and that he will not be the man to say that it should.
+
+  ---
+
+  Answer from the Castle, by the Secretary. As to article one: the Chamber’s letters in cipher came safe and were made plain. The Chamber is asked whether the death of the second surgeon of the Castle, which it sent in cipher, is a matter of the health of a governor. He was not a governor. We were four days at it.
+
+  Answer from the master of the Kievit. As to article five, the witnesses signed that they saw the plain burn and did not read it. One of them cannot read, which I thought served the article best. The other can, and did, and has been told that he did not, and agrees with me that he did not, and is the better sailor for it.
+
+  Answer from the Company’s gardener at the Cape, who was shown the instructions by mistake and has answered them anyway. He has no cipher-book and no secrets, only cabbages, which he sends to the Chamber in the plain and in quantity. He asks whether the price of cabbages to the passing fleets is the price the Company will take, under article one. The Castle has told him that it is, and he has therefore put his cabbage-letters into cipher, and is now the only man at the Cape who cannot read his own post.
+
+  Answer from the clerk of the Chamber, who copies these leaves in. Of forty-one answers received, twenty-nine said that the articles had served well and gave no particulars, nine said they had served ill and gave a great many, and three were in a hand the clerk cannot read and has bound in as received. The clerk asks the Chamber to note that he has read all forty-one, and that this is not a breach of article three, the articles being his own.
+
+  Answer from the upper-merchant of the Vink. As to article three, the book was neither copied, lent, read aloud, nor left open at table, and it was not eaten, though the master’s dog tried. I have the marks on the cover. The Chamber may have the book back to see them, if it will pay for the dog’s keep.
+
+  Answer from the master of the Zwarte Raaf, short. He was hailed off the Lizard by an English ship, in the peace, which asked after the news from the Indies, and he told them none, in the plain, for two hours, to their great satisfaction. He asks whether this answers article one. The Chamber has written in the margin that it does not, and that he may do it again.
+
+  Answer from the surgeon’s mate of the Haas, who asks that the articles be printed in a larger type, since he is the only man forward of the mast who can read, and the master will not trust the upper-merchant to read them aloud. The mate has read the articles aloud twenty-six times in the voyage, by the master’s lantern, and knows article four by heart. He has not been asked to cipher anything, and would like it noted that he has not minded.
+
+  Answer from the master of the Gouda, written again at Amsterdam. The Chamber asks why the Gouda came home without its cipher-book. Article six says the box shall go over the side before the colours come down. It does not say what to do when the box goes over by itself. I submit that it obeyed the article, with more readiness than any of us. The Chamber has amended article six to say *thrown*, and fined me nothing.

@@ -1,0 +1,76 @@
+schema: 2
+id: the-carmarthen-almanac-1766
+kind: book
+status: draft
+review: [welsh-reader]
+title: "The Carmarthen Almanac, Part IV: for the Year 1766, with a Notice of the Transit"
+title_original: "Almanac Caerfyrddin am y Flwyddyn 1766"
+spine: "CARMARTHEN"
+author: "Dafydd Gethin, philomath, of Llanllwni"
+date: { year: 1766, display: "Carmarthen, 1765, for the year 1766" }
+
+stratum: 0
+class: 5
+division: 35
+mark: GET
+form: ""
+
+language: welsh
+physical:
+  dimensions_cm: [16, 10, 0.5]
+  mass_kg: 0.04
+  binding: "a small stab-stitched almanac of thirty-two pages in a stiff paper wrapper dyed grey, the colour of slate after rain, with the woodcut of the sun and the moon with faces; CARMARTHEN on a paper label, and the volume numeral (IV.1 to IV.19) in roman on a small paper plate at the head of the spine"
+  cover: "A thin almanac in a stiff grey wrapper, the grey of wet slate, with the old woodcut of the sun and the moon with faces, now so worn the sun is mostly rays. Under it, ALMANAC CAERFYRDDIN 1766, and below that, added in smaller type, a tiny black dot printed on the sun’s cheek like a beauty-spot. The back wrapper has a column of sums in brown ink, adding up somebody’s sheep."
+  condition: worn
+  colour: "slate grey"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+set: { id: the-carmarthen-almanac, index: 4, of: 4 }
+room: orrery
+tells: [imprint-checks]
+
+text: |
+  *The Carmarthen Almanac for 1766, the second after Leap Year, calculated for the meridian of Carmarthen by Dafydd Gethin, philomath, of Llanllwni, with a notice of the planet Venus to pass over the sun.* IONAWR, January, hath thirty-one days. New moon the 11th, at one in the morning; full the 26th, at one in the morning also. Hen Galan the 12th, the day after the new moon, so the calennig children will go round in the dark.
+
+  The old shepherds of Llanllwni say that as the first week of the year goes, so go the sheep. A wet week is a lean ewe, and a hard frost a fat one, for the cold kills the fluke in the grass and the wet feeds it. I have not found this in any book, and I have not found it wrong. I set it down as an old man in the lane said it to me, and he had it from his father, who lost forty ewes in the hard winter of ’forty.
+
+  CHWEFROR, February, hath twenty-eight days. New moon the 9th, at noon; full the 24th, at eight at night. Old Candlemas the 13th. Mend the harness and the cart. The verse this month is to the ewe in the snow, and to the shepherd, who is colder and gets no verse of his own.
+
+  MAWRTH, March, hath thirty-one days. Gŵyl Ddewi the 1st. New moon the 10th, late at night; full the 26th, before noon. Easter Day the 30th, early this year, so the lambs and the hymns come together. Sow peas and beans in the old of the moon. Spring tides at the bar the 12th and the 28th.
+
+  Fairs of the quarter, as I have them from the carriers, who do not agree with each other and therefore, I take it, with nobody. Carmarthen has its spring fair, for horses and young stock, when the town is full and the bridge impassable. Llandovery has one soon after, and the drovers pass from the one to the other with their beasts, and sell their hats between. If any reader knows better, let him write, and I shall print him in the margin with his name.
+
+  ---
+
+  EBRILL, April, hath thirty days. New moon the 9th, in the forenoon; full the 24th, near midnight. The old Lady Day the 5th. Drovers set out. A drover from Llanybydder asks me if Venus will be seen in England as well as here. She will, and in London, and in places with no names; but the drover will be in Kent, and not looking up.
+
+  To the dairy-maids. In winter the butter comes pale, and may be coloured with the juice of a grated carrot, and no customer will say. In May, with the cows on the new grass, the butter comes up yellow as the gorse, and the carrot may be left in the cupboard. The customer will say nothing then either, for a different reason. Scald the churn first, and keep the cream cool, and your arm will not ache so.
+
+  MAI, May, hath thirty-one days. New moon the 8th, at ten at night; full the 24th, in the morning. Old May Day the 12th. Turn the cattle out to the mountain. The verse is to the river Teifi in flood, which has taken the footbridge at Llanllwni again and left the posts, like a man who takes your coat and leaves you the buttons.
+
+  A reader at Cenarth writes to ask why this almanac does not give the price of corn. The price of corn is fixed at Bristol and arrives at Carmarthen after the corn, and it would be false to print it before it was true. I recommend that he ask at the market on Saturday, and then ask at another stall. Prices vary like moons, but without the courtesy of being calculable.
+
+  MEHEFIN, June, hath thirty days. New moon the 7th, near noon; full the 22nd, at half past four. Shearing. NOTICE OF THE TRANSIT. On the 3rd of June, three summers from this one, in the year 1769, the planet Venus, the evening star, shall pass across the face of the sun as a small black spot, beginning in the evening a little before he sets.
+
+  ---
+
+  The notice continued. It was seen so in the year 1761, at sunrise, by those who were up. The learned of every nation mean to watch it in 1769 from places far apart, and by comparing their clocks to find how far off the sun is, which nobody yet knows. Look at it only through smoked glass, from the hill, facing west.
+
+  After 1769 the planet will not cross the sun again for a hundred and five years, and nobody now reading this will see that one. So go up the hill in 1769, whatever the sky promises, and take the children. They will tell their own children they saw it, and be called liars, and be right.
+
+  As to the smoked glass. Take a piece of window-glass the size of your palm, and hold it by the corner in a pair of tongs over a rush-light, moving it slowly, until the soot lies even on it like the bloom on a plum. Carry it with the sooted side inward, and do not breathe on it. Look through it a moment, and look away, and look again; the sun does not take offence at being looked at in turns. The glass costs a farthing, and the sight is not to be had twice.
+
+  GORFFENNAF, July, hath thirty-one days. New moon the 7th, at two in the morning; full the 21st, before midnight. Old Midsummer the 5th. Hay. AWST, August, hath thirty-one days. New moon the 5th, in the evening; full the 20th, at seven in the morning. Gŵyl Awst the 1st, and reaping after. The verse for both months is to the scythe, which sings in the morning and complains after dinner.
+
+  ---
+
+  MEDI, September, hath thirty days. New moon the 4th, in the morning; full the 18th, at three after noon, the harvest moon. The drovers at Barnet. If any of you go to London, ask in the shops for a glass for the sun, and bring me word what they charge for it, so I can tell my readers how much they are being robbed.
+
+  Of the roads, as the carriers measure them, which is longer than the surveyor does. From Carmarthen to Llandeilo, fifteen miles; to Llandovery, twenty-two; to Haverfordwest, twenty-eight. The last is longer in wet weather than in dry, and no one has explained this to me in a manner I could print. A man who walks it in November should reckon a mile more for every shower.
+
+  HYDREF, October, hath thirty-one days. New moon the 4th and full the 18th, each in the small hours. Old Michaelmas the 10th. Lime the land. TACHWEDD, November, hath thirty days. New moon the 2nd and full the 16th, each in the afternoon. Calan Gaeaf the 12th. Kill the pig, in whatever moon you like; I have given up.
+
+  A receipt for an elder-berry cordial, since several of you write to me. Strip two quarts of berries from the stalks, bruise them in a pan, and boil them a quarter of an hour with a pint of water. Strain through a cloth, and to each pint of the juice add a pound of coarse sugar, a dozen cloves and a little ginger, and boil it again and skim it. It will keep the cough off the chest in January, which is a property of elder-berries and not of the almanac. Cork it, keep the bottle from the men, and write to me.
+
+  RHAGFYR, December, hath thirty-one days. New moon the 2nd, at four in the morning; full the 16th, at six in the morning; and another new moon the 31st, to see the year out. The plygain on Christmas morning. Keep a piece of glass by you, reader, and keep it clean, and keep your eyes. The sun will want watching.

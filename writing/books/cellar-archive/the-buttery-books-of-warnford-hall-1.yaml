@@ -1,0 +1,71 @@
+schema: 2
+id: the-buttery-books-of-warnford-hall-1
+kind: book
+status: draft
+title: "The Buttery Books of Warnford Hall, Oxford, Part I: Michaelmas Term, 1685"
+spine: "BUTTERY"
+author: "Samuel Jeffcock, butler of Warnford Hall"
+date: { year: 1685, display: "Oxford, 1685" }
+
+stratum: 0
+class: 0
+division: 80
+mark: JEF
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [24, 10, 1.5]
+  mass_kg: 0.2
+  binding: "the first of three narrow octavos in limp brown calf, rubbed pale where it lay on the buttery hatch, ruled in columns week by week for each member’s commons and battels, an ale-ring on the front cover; BUTTERY in black ink on the spine, and the volume numeral (I.1 to I.19) in roman on a small plate at the head of the spine"
+  cover: "A tall, narrow book in soft brown calf with no boards, so that it bends a little when it is lifted, rubbed to a pale fawn across the lower half where it lay along the ledge of a hatch. On the front cover, a perfect dark ring the size of a quart pot. BUTTERY in black ink down the spine, and on the front, in the same hand: Michaelmas 1685."
+  condition: worn
+  colour: "brown"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-buttery-books-of-warnford-hall, index: 1, of: 3 }
+room: cellar-archive
+tells: [imprint-checks]
+
+text: |
+  *The Buttery Book of Warnford Hall, for Michaelmas Term in the year 1685: the commons and battels of every member, marked at the hatch and cast up weekly; with the sconces, the guests and the servitors. S. Jeffcock, butler.* A line to a name, and a mark on it for every cue of bread and size of beer that goes over the hatch, as the University’s custom is. On Saturday night I cast it up.
+
+  Carried into this book from the summer: the battels of the four gentlemen of this Hall who went out with the University’s volunteers in June against the Duke of Monmouth, and came home in July having seen much of Wiltshire and no rebels. Mr Hurrell, who rode the furthest, owes the most, having eaten the most on coming home, and says it was the King’s business. The King has not paid it.
+
+  Week the first. The Hall full again after the Long Vacation, the chambers aired and the beer fresh. Two freshmen come up from Shropshire with their fathers, who dined at the high table as the Principal’s guests, at his charge, and drank as if they knew it. The freshmen entered at the hatch, and each told what a cue is, and neither believed it.
+
+  Commons this term: bread and beer at the hatch at morning and at bevers in the afternoon; at dinner and supper the joint, four to a mess, and pudding on Sundays. Battels are what a gentleman takes beyond his commons, and a gentleman’s character may be read in them more truly than in his tutor’s letters, though I do not say so to the tutors.
+
+  Of the hatch. It is a half-door at the foot of the buttery stair, with a shelf and a board, and every member comes to it at his hour with his own name in his mouth. For each cue of bread and size of beer I make a mark against the name on the board, and on Saturday night I copy the marks into this book, so that the book is the record and the board only the convenience. Some of the gentlemen believe the board is the record, and are surprised on Saturday.
+
+  Week the second. Cast up on the Saturday, the bread was over by thirty cues and the beer under by thirty, which a person of any wit would put together. The beer was found to be inside the brewer’s boy, who had been sent to try the new brewing and had been very thorough. His father came to the hatch on the Monday and paid the difference in a hen. The hen was entered, went to the kitchen, and was not seen again.
+
+  Week the third. Candles for the chambers charged by the pound, as always, and Mr Hurrell’s the heaviest in the Hall, since he reads in bed and says it is for his tutor. His tutor says he has seen the candles and not the reading. Mr Cotterel’s are the lightest, and his examination marks the best of the gentlemen’s, which proves nothing but is remarked on. Mr Sowter reads by the hall fire, which is free.
+
+  Week the fourth. The laundress’s bill for bands, stockings and sheets, charged to the battels of every gentleman by the piece. Mr Wrenfield’s was the longest, he being the most often wet, and Mr Cotterel’s the shortest by a wide margin and a clean collar. A band came back from the wash with another gentleman’s mark upon it, and the two gentlemen have worn each other’s bands since, to save the trouble of exchanging them.
+
+  Week the fifth. Mr Hurrell, commons and battels, four shillings and a penny; a sconce of a quart of ale for speaking English at dinner, which he drank himself, being the only one who would. Mr Sowter, servitor, commons at the servitors’ rate: he waited at table and ate after, and says the beef was the better for waiting.
+
+  Mr Sowter is the servitor of this Hall, and is reading for his degree in what time the gentlemen leave him, which is little and late. His battels in a whole term would not pay for Mr Hurrell’s sconces in a week. He has the best Latin at the bottom of the hall and the best jokes at either end of it, and I have heard the Principal laugh at both.
+
+  The Fifth of November, which fell this year on a Thursday. The Hall had a bonfire, forbidden by the Principal and made in the lane behind the brewhouse by the freshmen from Shropshire, who were sconced a quart apiece for it in the morning and drank it in the afternoon beside the ashes. Faggots for the bonfire were charged to their battels at three times the price of the Hall’s own, the Hall’s own having been taken from its own stack by persons unknown. I have charged the persons unknown as well.
+
+  The Principal’s guests, week the sixth: a canon of Christ Church and a physician of the town, to dinner. A barrel of oysters from the London carrier, a pint of sack apiece, and a dish of buttered parsnips the canon asked for twice. Charged to the Principal. The physician says oysters in October are a risk. He ate two dozen.
+
+  Week the seventh. A hamper by the Shropshire carrier for the two freshmen from their mothers: a ham, a cheese, a plum cake and a dozen apples, entered at the hatch, because nothing comes into the Hall that is not. The freshmen shared it with the whole staircase, and by the Friday the staircase owed the hatch for beer an amount that the ham had not covered. The mothers have written to ask whether the ham arrived.
+
+  The Principal’s sack for the term came from the vintner on the High Street: four dozen bottles, charged to the Principal, at a price he would not have thought of in June. The vintner has seen his own bill and is pleased with himself. The Principal has seen it also, and says he will drink it in a spirit of inquiry. It is kept in the cellar behind the March beer, where the gentlemen cannot reach it and the brewer can.
+
+  Mr Wrenfield, battels for the term so far, thirty-one shillings and fourpence, owing. Mr Wrenfield has never once paid his battels on the day, and has always paid them in the end. He tells me his father’s letter is on the road. His father’s letter is always on the road, and it is a long road from Herefordshire, and it always arrives.
+
+  Week the eighth. Mr Cotterel sconced for coming into hall in his riding boots, and the sentence a quart of ale, which he sent round the table, so that the whole table was sconced with him and thought the sentence just. Mr Hurrell sconced for laughing at it in English. The cook says the beef was overdone, and blames the sconces for the delay.
+
+  November, and cold. The beer comes up from the cellar so cold that the gentlemen ask for it warmed, and the cook sends it out mulled, with a little ginger, at a cue the more. Faggots and coals for the chambers charged by the basket. Mr Sowter carries the baskets up, and is charged for none of them. I have seen to it.
+
+  Week the ninth. Mr Cotterel came to the hatch to return a farthing I had given him too much in change on the Monday, which I had not noticed. He said that a man who will not return a farthing will not return a book, and the Hall might keep him to it. I have put the farthing to the Hall’s credit, and Mr Cotterel to the head of my list of men who need not be asked twice.
+
+  The last week of term. Battels cast up for the term and given out to every gentleman at the hatch on a slip. Mr Hurrell has paid the summer at last, out of a quarter’s allowance, and says he is a free man. He owes six shillings for this week. Mr Wrenfield’s slip is the longest in the Hall.
+
+  The Hall gone down for Christmas but three, who stay up to read, with the Principal and Mr Sowter. Christmas commons for them: a goose and a plum-porridge, and the last of last year’s March beer. Mr Wrenfield, going down, put his hand flat on the book at the hatch and said he would pay it all at Lent. He will, in the last week of it, with a joke.

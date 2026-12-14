@@ -1,0 +1,76 @@
+schema: 2
+id: the-letter-book-of-samuel-hebblethwaite-1
+kind: book
+status: draft
+title: "The Letter-Book of Samuel Hebblethwaite, Optician, of Stonegate, York, in the Matter of the Observatory at Hartlington, Part I"
+spine: "OBSERVATIONS"
+author: "Samuel Hebblethwaite, optician and mathematical instrument maker, of Stonegate, York"
+date: { year: 1849, display: "York, 1846–1849" }
+
+stratum: 0
+class: 6
+division: 50
+mark: HEB
+form: q
+
+language: english
+physical:
+  dimensions_cm: [33, 21, 4]
+  mass_kg: 1.5
+  binding: "tall quarto letter-book in half black roan, the sides of brown marbled paper, the leaves of thin copying-tissue, each letter pressed into it in brown copying-ink and a little blurred, some of it showing through from the back; OBSERVATIONS in gilt on the spine with an edition star, and the volume numeral (I.1 to I.19) in roman on a small plate at the head of the spine"
+  cover: "Boards of brown marbled paper rubbed pale at the edges, with black roan corners scuffed grey at the tips and a black roan spine. A paper label on the front in a round tradesman’s hand: Letters, Hartlington, 1846 to 1849. A brown thumbprint of copying-ink on the label’s lower corner, and the fore-edge of the book soft and rippled, as tissue goes when it has been damped."
+  condition: worn
+  colour: "black and brown"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-letter-book-of-samuel-hebblethwaite, index: 1, of: 3 }
+room: lens-room
+tells: [imprint-checks]
+rewrite_of: the-observing-books-of-hartlington
+
+text: |
+  *Letter-book of Samuel Hebblethwaite, optician, Stonegate, York: letters to Hartlington only, pressed here as they went out. Mr Thwaite writes to this shop more than the rest of my customers together, and the general books could not hold him and the trade both. October 1846.*
+
+  *To Mr W. Thwaite, Hartlington, 6th October 1846.* Sir, I have your letter and the cutting from the *Mercury*. Yes, it is a planet, and your glass will show it, though not as you would like. It stands low in Aquarius, in your river mist. Search at the middle power. A planet that small is found by where it is, not by how it looks.
+
+  *The same, 16th October.* Sir, two hours in poor seeing prove only that the seeing was poor. Do not blame the glass. Draw the field on a clear night, every star in it, and draw it again on another. Whatever has moved is your planet. Whatever has not is a star, and may keep its place.
+
+  ---
+
+  *The same, 13th November.* Sir, my congratulations to you both, and to the glass. You write that it showed round where the stars showed as points. That is its disc, and the disc is the proof. Its colour I should call bluish. As to naming it for Wharfedale, I fear Paris will have a view. My compliments to Mrs Thwaite, who I remember liked the brass.
+
+  *The same, 4th December 1846.* Sir, your drawing of the field with the planet marked is the best I have had from the dale, and the best part of it is the date and the hour written in the corner. Keep every drawing so, in a book, and do not tear out the bad ones. In five years the bad ones will tell you more about your own glass than the good. Mrs Thwaite’s suggestion of a ribbon to mark the place is a sound one.
+
+  *The same, 26th January 1847.* Sir, Mrs Thwaite’s postscript tells me of the kettle. A frozen shutter wants tallow in its track in October, not boiling water in January, which only lays a second ice on the first. I send a pot of tallow, at no charge. I am glad the cow-house served. A south door is a south door, whatever stands behind it.
+
+  *The same, 9th March 1847.* Sir, the mark on the eye-glass is a thumb. Do not rub it dry with a handkerchief, which carries snuff and grit; breathe on it and wipe once with old linen, and send me the linen’s history if it will not clear. A glass that has been rubbed is scratched for ever, and a scratch is a fault in every night after. I send a square of chamois, which is washed, at no charge.
+
+  *The same, 3rd September 1847.* Sir, the little planet from Regent’s Park is no reflection on Hartlington. They have a larger glass, a man paid to sit up, and no cows. In yours it will look like any small star, known only by its walking over several clear nights, which the dale seldom gives. I said as much to a gentleman in Harrogate, who lost sleep anyway.
+
+  *The same, 12th February 1848.* Sir, the black spot crossing Jupiter, which you took for a fault in the glass, is the shadow of one of his moons falling on his face. You will find the hour of such a passage in the almanac, under the planet’s name, and you may watch the spot walk across in an evening. The moon itself goes before it or follows it as a small bright disc, and is lost against the planet. It is the best sight your glass will give you, short of the moon our own.
+
+  ---
+
+  *The same, 18th September 1848.* Sir, the ring has not been mislaid. The earth is passing through its plane this year, and a ring so thin, seen edge on, is a line or nothing. It will open by degrees, and you will have it as wide as you like by the middle fifties. Your description of the planet without it I will not try to improve on.
+
+  *The same, 9th October 1848.* Sir, I have read the paper you send, and the new satellite of Saturn is real, found by gentlemen at Cambridge in America and at Liverpool within a few days of each other. It is far too faint for your glass, or mine, and I do not advise you to hunt it. Titan, the largest of the old ones, you may find without trouble; the rest want a bigger glass than yours. Do not let anyone sell you a power for it.
+
+  *The same, 25th November 1848.* Sir, I cannot help you with the red sky; it was in no glass of mine. Half York thought the Minster was afire, and the engines of two parishes turned out to it. Your Mrs Ackroyd, who walked up the lane to ask, was better served than the engines. She was told what it was, and went home content.
+
+  *The same, 8th February 1849.* Sir, you say the stars boiled all night and the glass was no use. The glass was well enough; it was the air, which rises off the warm roofs and out of the valley and bends the light as it goes. On such nights even the moon wavers, and nothing is gained by a stronger eyepiece. Put the glass by, go to bed, and try again when the frost comes and the air stills.
+
+  *The same, 11th March 1849.* Sir, the handbill from Leeds offers a power of two thousand for three pounds, and I am obliged to you for sending it. There is no such thing, or none that will show you anything but a larger blur. A good glass bears about fifty to the inch of its object-glass, and not much more on a good night. I know the gentleman, and he knows better.
+
+  *The same, 5th May 1849.* Sir, to measure the doubles and not only admire them you want a micrometer, and I have one, in a mahogany case. The price goes in a separate letter, so that this one may be left on the table. The small star by Mizar, which you see and Mrs Thwaite does not, is a matter of the eye, and no glass of mine can lend it.
+
+  ---
+
+  *The same, 24th May 1849.* Sir, very well; the micrometer will keep. But I have this week from London an eyepiece of a power you have not got, for the moon and the close pairs, and I should be sorry to sell it in Harrogate. I would take a beast in part, at Mr Dinsdale’s valuation. I have done as much for a Ripon gentleman, with a pony.
+
+  *The same, 6th August 1849.* Sir, about St Laurence’s day, the tenth, the sky lets fall more shooting stars than at any other time of the summer, and you need no glass for them. Lie on a rug in the paddock after midnight, count what falls in the quarter of an hour, and write it down with the hour. A telescope is the wrong tool for the wide things in the sky. Mrs Thwaite will keep the tally better than you, I expect, and will not be told so.
+
+  *The same, 20th October 1849.* Sir, you found the planet again in a quarter of an hour, three years to the night, when the first time it took a month. That quarter of an hour is what the month bought you, and no glass will take it away. I gather Mrs Thwaite is fond of the planet. I shall not tell her it is a dull one. It is not, in Wharfedale.
+
+  *Memorandum, 17th December 1849.* Mr Dinsdale writes that the Hartlington heifer is red, sound and coming three, and worth the eyepiece and something over, which he keeps for his trouble. The eyepiece to go after Christmas. Entered so that it is remembered this account was settled in kind, which is more than the Archdeacon’s has ever been in money.

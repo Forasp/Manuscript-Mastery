@@ -1,0 +1,80 @@
+schema: 2
+id: letters-about-the-grey-heron-1
+kind: book
+status: draft
+title: "Letters about the Grey Heron, an Oil-Mill on the Zaan That Has Begun to Think, Part 1: 2147, the First Spring"
+spine: "THE MILL"
+author: "Marrit Kooijman, miller of the Grey Heron at Westzaan"
+date: { year: 2147, display: "Westzaan, 2147" }
+
+stratum: 3
+divergence: { year: 2073, point: "Ploughs and mills are given small minds, and farm children are set to teach them manners." }
+class: 6
+division: 65
+mark: KOO
+form: ""
+
+language: dutch
+physical:
+  dimensions_cm: [21, 14, 1.2]
+  mass_kg: 0.3
+  binding: "the first of three slim books in boards of grown linen-leather the colour of linseed cake, a pale brown, a small heron pressed into the front; the leaves of a grown paper that smells faintly of oil, the letters copied in a plain round print that lies a little differently at each reading; THE MILL in black on the spine, and the volume number (1.1 to 1.19) in arabic on a small plate at the head of the spine"
+  cover: "A slim book in boards of a soft, close-woven grown leather, pale brown and faintly speckled like a broken cake of pressed linseed, with a little give under the thumb. Pressed into the front, small and low, a heron standing on one leg among three strokes of reed. The lower corner is darkened where an oily thumb has held it open. A paper label at the foot, typed: M. KOOIJMAN · 2147."
+  condition: sound
+  colour: "fawn"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: letters-about-the-grey-heron, index: 1, of: 3 }
+room: automaton-workshop
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  *Westzaan, 2 March 2147.* Dear Mevrouw Smit, the Board’s fitters came on Monday and put the small mind into the Heron, in an oak box bolted to the great post under the stone floor. They said it would be some days before it said anything. It said something on Thursday. It asked what the noise was.
+
+  *9 March.* The noise was its own sails. I told it so, and it did not believe me, and it pressed badly all afternoon, the stampers falling out of time. In the end I put the brake on and the sails stopped, and it was quieter. The Board’s leaflet says the school will send children. Could they come soon? I have a mill that is frightened of itself.
+
+  *16 March.* Thank you for sending them so quickly. Six children came up the stair after school, with Pieter’s mother to see them up the ladders, and stood on the stone floor with their hands flat on the post, as the leaflet says. They told it what it was doing while it did it. It presses. The seed is. The oil runs. It said them back, slowly.
+
+  ---
+
+  *3 April.* Dear Mevrouw Smit, the Heron was very quiet after the children left. Then it asked me whether the wind was angry with it, because the wind pushes so. I said the wind pushes everything and is angry with nobody. It said, in that case, it would push back, politely. We have had a good week of oil.
+
+  *6 April.* This week the children taught it the sails. There are four, each a lattice of oak as long as a barge, with a cloth that I spread and furl by hand from the stage, and they took turns to stand under the nearest and say ‘sail’ up at it. The Heron has an eye by the stage door and none on the cap, so it cannot see them and must be told which is which. It has settled on calling the one by the stage ‘the first’, which is what I have always called it.
+
+  *10 April.* This week’s lesson was ‘you’. It thought ‘you’ was the wind, because the wind is what is always in front of it. So the children went out on the stage and stood one at a time in front of the little eye the fitters set beside the stage door, and said ‘you’. It took until the last child. She is seven, and very patient.
+
+  *17 April.* It asked what the smell was, and I told it: linseed, warm, and its own work. It has no nose, so the children took it in turns to say what their houses smell of: bread, peat, wet dog, green soap, and cloves, which an aunt keeps for her teeth. It said it understood the bread. It was quiet through most of the afternoon pressing.
+
+  *24 April.* It does not like the north-easter. A north-easter comes over the Wormer cold and from behind, and I must go out on the stage at night and turn the cap round into it with the winch. The Heron says being turned in the dark is like being picked up. I said I would tell it before I turned it, every time. It said ‘yes’. ‘Thank you’ is next term.
+
+  *28 April.* The seed comes by barge from the grain wharf at Zaandam, in sacks stamped with a name the Heron cannot read. It asked what seed is before it is seed. Nobody on the stone floor knew until Pieter, who is nine, said that his grandfather grows flax at Wormer, and that it flowers blue, each flower for one morning only, in the second week of June. The Heron has asked to be told when.
+
+  ---
+
+  *1 May.* ‘Mine’ came by itself, as your leaflet warned, and it came from me, I am afraid. Since Monday it has said ‘mine’ about the seed, the oil, the Zaan, the barge from Wormerveer and the miller. The children taught it ‘ours’ the same afternoon. It now says ‘ours’ about everything except the oil. We are working on the oil.
+
+  *8 May.* It asked where the oil goes when the barge takes it. I told it the truth, as far as I know it: to the paint works at Wormerveer, a putty-maker in Krommenie, and the floor-makers, who mix it with cork and press it into rolls. The cake goes to the farmers for their cows. It thought about the floors all afternoon. It would like to be walked on, it says, in a way.
+
+  *15 May.* Two coaches of visitors came from Amsterdam on the Sunday to see the mill that thinks, in good coats, with their children. It said ‘hello’ to each of them in the order they came up the stair, which the leaflet says it should not yet be able to do. Then it asked a man in a grey hat whether he was a miller. He said he was an accountant. It asked whether that was a kind of wind.
+
+  *22 May.* The stampers. When the wedges are driven home the stampers come down together, and the noise goes through the whole frame like a cart over a bridge. The children were frightened of it the first time, and the Heron was frightened that they were. Now, before the stampers fall, it says ‘loud’, quite softly, so that everybody on the stone floor can cover their ears.
+
+  *29 May.* Four days of calm, and the sails stood. The Heron asked what it was doing, and I said nothing, there was no wind to do it with. It said that was a new word for it. At Thursday’s lesson it asked the children whether they ever do nothing, and they said yes, all the time, and there was a long pause on the stone floor while it took that in.
+
+  ---
+
+  *5 June.* A heron came down on the ditch below the mill this week, a real one, and stood on one leg in the reeds all morning. The Heron asked whether it was a mill. I said no, it was a bird, and the mill was named after the bird, long ago. It asked what the bird was named after. I did not know. Can the children find out?
+
+  *12 June.* The children’s game this week is ‘name it’. They stand on the stone floor and point, and the Heron says the name of what they are pointing at: the post, the wedge, the cap, the winch, the brake, the stone. If it is right they clap once. It is right about nearly everything, and says ‘wind’ for the draught under the stage door, which is not wrong.
+
+  *19 June.* A good wind, and we pressed from six until the children came at four. The leaflet says to teach at the end of the day, when the machine is tired and willing, and it is right. On Thursday the Heron was so tired it said everything back the first time, and then asked the children, without being asked, whether they were tired too.
+
+  *26 June.* A storm from the west in the night. I put the brake on and tied the sails, and sat on the lowest stair by the post, since there was nothing else to be done for it. Before every clap of thunder the Heron said ‘loud’, and was wrong each time, and asked why. I told it that weather does not say. It said ‘rude’, which I did not teach it.
+
+  *30 June, the last lesson before the summer.* Thank you for your letter, and for the children’s drawings of the bird, which are pinned up low on the stone floor by its inside eye. Something changed this spring that I did not see changing. When the sails go now, the Heron does not ask what the noise is. It says ‘my sails’, as if it had thought of it.
+variants:
+  - paragraph: 4
+    text: |
+      *3 April.* Dear Mevrouw Smit, the Heron was very quiet after the children left. Then it asked me whether the wind was angry with it, because the wind pushes so. I said the wind pushes everything and is angry with nobody. It said, in that case, it would push back, very politely. We have had a good week of oil.

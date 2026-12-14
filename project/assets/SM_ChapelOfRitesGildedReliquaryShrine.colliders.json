@@ -1,0 +1,71 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_ChapelOfRitesGildedReliquaryShrine_0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.303989,
+        0.266374,
+        0.28433
+      ],
+      "pos": [
+        -0.000121,
+        0.266754,
+        0.000623
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_ChapelOfRitesGildedReliquaryShrine_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.248987,
+        0.266267,
+        0.220761
+      ],
+      "pos": [
+        -0.000874,
+        0.79961,
+        0.000665
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_ChapelOfRitesGildedReliquaryShrine_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.249603,
+        0.266246,
+        0.214518
+      ],
+      "pos": [
+        -0.003163,
+        1.332379,
+        -0.000347
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

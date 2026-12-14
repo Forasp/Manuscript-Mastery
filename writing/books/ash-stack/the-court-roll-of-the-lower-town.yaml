@@ -1,0 +1,81 @@
+schema: 2
+id: the-court-roll-of-the-lower-town
+kind: book
+status: draft
+title: "The Court-Roll of the Magistrate of the Lower Town"
+spine: "COURT ROLL"
+author: "The clerk of the magistrate’s court, the lower town"
+date: { year: 1040, display: "the lower town, in the 1,088th year of the Fire" }
+
+stratum: 4
+class: 3
+division: 10
+mark: COU
+form: ""
+
+language: pyre-script
+physical:
+  dimensions_cm: [44, 18, 6]
+  mass_kg: 2.6
+  binding: "a long court-book of thick grey paper sewn into boards of black-stained wood under black hide, the brazier-and-crown pressed small at the head of the front board and COURT ROLL cut into the spine; each case begun with a ruled line; the boards charred black right through at the fore-edge, the hide crazed, and a dull red glow along every crack; a thread of smoke when it is moved, and nothing it lies on is marked"
+  cover: "A long, narrow court-book, taller than it is wide, in black hide over boards of black-stained wood, with a small brazier-and-crown pressed at the head of the front board and the title cut deep into the spine. The hide has crazed all over into fine black scales, and along every crack a dull red ember glows. The fore-edge is charred black right through, and a thin thread of smoke rises from it."
+  condition: worn
+  colour: "black"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: hot
+    trigger: carry
+    ends: counter:douse
+    note: "Hot through the boards and the hide: the hand lets go at once, and it lies where it falls. Douse it, and it can be carried."
+yield: { read: 4, shelve: 1 }
+room: ash-stack
+tells: [hot]
+
+text: |
+  **The Court-Roll of the Magistrate of the Lower Town**, for the season of the high river, in the one thousand and eighty-eighth year of the Fire, kept by the clerk of the court.
+
+  Before the magistrate, in the month of the high river. The dyer against the baker his neighbour: that the baker, in a quarrel over the wall between them, gave the dyer’s account-book to his oven, and now knows what every customer of the dyer owes, and the dyer does not. Found: the baker took it. What is taken cannot be given back.
+
+  Judgment: the baker, having taken the accounts without the Throne’s licence, pays the Throne twenty coppers. And since he cannot give them back, he is to stand in the dyer’s shop each market day, until noon, and tell every customer of the dyer who comes in what that customer owes, until all have been told. The court was pleased with this.
+
+  The baker asked whether he might stand at the door, and not in the shop, the shop smelling of the vats. Refused. The dyer asked whether the baker might also be made to say it aloud in the street. Refused. The wall between them to be mended by both, at the halves.
+
+  The Schools against a schoolmaster of the lower town: that he let the children of his room read ahead in the reader, so that the book was finished, and given, before the lessons were. Found: he did. He says they asked, and they read so well. Judgment: a month’s lamp-oil, forfeit to the Schools, for the Schools have fewer books than children.
+
+  Two brothers of the street of the potters, each asking to be the one who gives their late mother’s book of remedies, and each saying she meant it for him. Found: the book is the Throne’s, as every book is, and neither may give it, neither being licensed.
+
+  Judgment: neither. The book goes to the district Censor, who will give it. The court notes that the Censor will tell either brother what was in it, if he asks, though not so that he may write it down. The brothers asked whether he would tell them together. The Censor, in court, said he would.
+
+  A carter of the lower town, found by the searchers with a book in a jar of beans: a book of the river’s boats and their builders, under the beans. He says his father put it there, and he had not looked in that jar for years. The searchers say the beans were fresh.
+
+  Judgment: the book to the district Censor; ten coppers to the Throne; and the carter to stand in the market for a morning holding the empty jar. The beans are his.
+
+  A seller of rolls in the street below the gate, against whom many complained: that he sold rolls with a title and the first lines written on the outside, and nothing within. Found: he did, at a silver each, to people who wanted a book of their own to give to their own fires, and should not have.
+
+  Judgment: he returns the silver to all who can be found, and the blank rolls go to the Schools, for copybooks. As to the buyers who gave them to their own fires: nothing was in them, and nothing was taken, and they had a warm evening of it. The court does not pursue anyone for being warm.
+
+  A woman of the street of the dyers, accused by her neighbour of reading a letter over his shoulder at the well. Found: she did, and says it was written large. No case. Reading is no crime, and nothing was taken. The neighbour is told to read his letters at home.
+
+  A water-carrier, for his donkey, which ate a potter’s bill of sale in the market. Found: the donkey ate it, and eating is not giving to the fire; nothing was taken but the paper. The clerk to write the bill again from the memories of the potter and the buyer. They disagreed about the price.
+
+  A woman of the lower town, asking the court to say whether a recipe told aloud to her daughter is a book. Found: it is not. A thing said aloud is not a book, and nobody may give it to the fire, or take it. The court asked to hear the recipe. The clerk did not write it down.
+
+  A midwife of the street of the potters, against a chandler: that his boy, crying the hours at dusk, cried them under her window and woke the child she had just settled. Found: he did, and meant no harm. Judgment: the boy to cry the hours in the next street for a month, and the chandler to send the midwife a cake. The court does not say what sort of cake.
+
+  A ferryman’s wife, asking the court to say whether her husband may tell the story of the great flood to the passengers at the ferry, for it takes the whole crossing. Found: it is neither giving nor taking; a story told is a story told. No case. The ferryman was given a seat at the back of the court and told the flood to the clerk’s boy while the next case was heard, the boy being quiet.
+
+  The street of the dyers against the street of the potters, over the well between them in the hour after first light. Found: both streets have drawn from it at that hour since before the magistrate’s time. Judgment: the dyers have the first hour and the potters the second, and each street sends one woman to the other’s side to see it kept. The two women have been seen at the well together since, and do not seem to mind.
+
+  A boy of nine, brought by his mother, who tells his grandfather every evening from memory the whole of a tale he heard at the well. Found: it is a tale, said aloud, and not a book. No case. The magistrate asked to hear it, and the boy told it standing, and the court rose a quarter of an hour late to its noon.
+
+  A tanner of the lower town, against whom the neighbours complain of the smell. Found: he is a tanner. Judgment: no case; but he is to hang his hides on the north side of his yard when the wind is from the east, and the neighbours are to open their windows on the south. The tanner thanked the court. The neighbours asked whether he might be made to thank them too, and he was.
+
+  A widow of the lower town, asking that a letter be read to her, her sight being gone, the letter being from her son in the upper city. The clerk read it in court. It said that he was well, that the Academy kept him busy, and that he sent his duty. The magistrate found that the reading of one’s own letter by another, at one’s own asking, is neither giving nor taking. The widow thanked the clerk and asked him to read it again, and he did.
+
+  The stall-holders of the east row of the market against those of the west, over whose awnings may overhang the lane. Found: both. Judgment: the lane to be measured by the clerk with his own rod, at noon, before both rows, and each side to take in an equal width. The magistrate stayed to watch it done, the court being otherwise empty, and went home pleased.
+
+  A teacher of counting in the market, who sets his pupils in a ring and teaches them their sums with pebbles, accused by a stall-holder of tripping the passers-by. Found: he does teach with pebbles, and a child did slip. Pebbles are not books, and nothing was taken. Judgment: no case; he is to gather the pebbles up at the end of each lesson, and has done so.
+
+  Here ends the season of the high river. The magistrate rose at noon on the last day, there being no more cases, and the court was swept. Fines to the Throne this season: thirty coppers. Books to the district Censor: two. The beans were returned to the carter, as judged.

@@ -1,0 +1,41 @@
+schema: 2
+id: wax-of-the-first-bees
+kind: book
+status: draft
+title: "Of the Wax of the First Bees"
+spine: "OF THE WAX"
+author: "the Hive-Wardens"
+date: { year: null, display: "the hill of the first hives, in the first summer" }
+
+stratum: 1
+class: 6
+division: 80
+mark: BEE
+form: ""
+
+language: hive-tongue
+physical:
+  dimensions_cm: [18, 13, 2]
+  mass_kg: 0.3
+  binding: "boards of thin limewood coated in a skin of gold wax, sewn on three cords of plaited straw; the gilt hexagons on the boards shift and re-tessellate in candlelight"
+  cover: "Pale limewood boards sealed under a thin, glossy skin of deep-gold wax, so the grain shows through like a fly in amber. Tooled into the wax, a field of tiny gilt hexagons that seem to slide and re-fit themselves when a flame moves near. At the centre, a raised boss shaped like a straw skep. The edges are worn soft and slightly sticky, and the book smells faintly of honey and warm summer grass."
+  condition: sound
+  colour: "deep gold"
+
+length: fragment
+effects: []
+yield: { read: 2, shelve: 1 }
+teaches: [chandlery:four-flames]
+teaches_at: { "chandlery:four-flames": 3 }
+puzzles: [chandlery.four-flames]
+room: chandlery
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  The first bees do not sting, having nothing yet to defend. They fly in the first hour of the morning, before the sun has settled on its colour, and they visit flowers that the rest of the world has since forgotten.
+
+  Their wax is gold through, not yellow: gold as a coin is gold. It does not drip. It burns gold, with a flame that stands as straight as a warden at the gate, and smells of a summer nobody now living has seen.
+
+  Every world’s wax burns its own colour, as anyone knows who has kept hives in two of them. Ours burns gold. Set a candle of each world’s wax on one tree and light them together, and no flame will borrow from another.
+
+  Take one comb in three, and thank the hive aloud. The bees keep count.

@@ -1,0 +1,77 @@
+schema: 2
+id: yusufs-shop-accounts-2
+kind: book
+status: draft
+review: [arabic-reader]
+title: "Accounts Kept as in the Shop, in Prices Nobody Pays, Part II"
+spine: "ACCOUNTS"
+author: "Yusuf ibn Haddad al-Warraq, the Fifth Keeper"
+date: { year: null, display: "the Margin, the Fifth Keeping" }
+
+stratum: 0
+class: 0
+division: 20
+mark: YUS
+form: ""
+
+language: arabic
+physical:
+  dimensions_cm: [24, 16, 2.5]
+  mass_kg: 0.35
+  binding: "nineteen quires of burnished cream paper, Of Oil, Bread and Small Things, each folded and sewn on its own and laid loose in the same red leather wrapper with a tuck-in fore-edge flap; the quick copyist’s hand in black, every sum in red, a faint oil spot on more leaves than in the first part; the house’s open-hand watermark in the lower margin of every leaf; each quire’s numeral (II.1 to II.19) written on its first leaf"
+  cover: "A twin of the first part’s red leather wrapper, a little darker along the flap where an oily thumb has opened it. Four loose cream quires inside, one with a translucent spot of oil the size of a date stone on its outer leaf. A paper label on the flap in a quick sloping hand: ACCOUNTS."
+  condition: worn
+  colour: "red"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+set: { id: yusufs-shop-accounts, index: 2, of: 2 }
+room: keepers-quarters
+tells: [imprint-checks]
+
+text: |
+  *The second part of the accounts, headed as the first: of oil, bread and small things.* My mother said that a household’s money goes in the small things, while the men of the house watch the large ones and are pleased with themselves. She kept the small accounts, and they were always right. I keep these in her manner, which is to say: everything.
+
+  Oil, olive, one measure from the great jar by the passage door, for the lamp in my own room: at the street price, two dirhams. The lamps of the long room have their own book, and their oil is entered there. This is only my lamp, and it is a small lamp, and drinks like one.
+
+  Bread from the stores, flat loaves, a basket: half a dirham, at the baker’s by our door. It keeps, as all the stores keep. I have eaten a loaf ten days old that was as soft as the one beside it. At home this would have made the baker rich, or had him questioned by the market inspector.
+
+  ---
+
+  Dates, a basket, of the soft kind: a dirham. Cheese, white, in brine: a dirham. Olives, a jar: a dirham and a half, because they are good. Lentils, a measure: almost nothing. I have taken the lentils for the evenings when I am homesick, which is a lentil feeling, and the house has a great many lentils.
+
+  Charcoal for the brazier in the White Room, a basket: two dirhams. The brazier wanted tinder and a coal the first evening, like any brazier, and has been easy since. It warms the hands of a copyist and the pot of a cook, and in this house I am both, and neither of me complains.
+
+  Linen, a length of the good weave, for a cloth for the table and cloths for wrapping books that come in wet: half a dinar, at the price of the linen-sellers, who would have asked more and been argued down to it.
+
+  ---
+
+  A broom of palm-fibre: two dirhams. The floors here are clean already. A man without a broom is a man waiting to be told to sweep, and I would rather be found sweeping than waiting.
+
+  Soap, a cake of the Syrian sort, for hands that have been in the ink: a dirham. Honey, a jar: two dirhams, for bread, and for the throat after reading aloud to a book that wanted it. Salt, a twist of paper: nothing, at home, and nothing here. It is the one entry on which the house and the street agree.
+
+  A cup of glazed ware, yellow inside, with a crack I have chosen not to see: a dirham, and less for the crack. A cushion for the stool at the long table: a dirham. These are the two most comfortable dirhams I have ever spent, and I did not spend them.
+
+  ---
+
+  Rice, white, a measure: three dirhams, for the evenings when the lentils lose their argument with my appetite. It is cooked in the red clay pot on the brazier with a little oil and salt, and eaten from the pot, which saves a dish and costs a manner. My mother would have disapproved of the manners and approved of the saving.
+
+  Vinegar, a jar, from the stores: a dirham, for the book of sauces and for nothing else. Walnuts, a bag: two dirhams, at the price of the mountains, which is high. Sumac, a small bag, which has stained the corner of the wrapper of the sauces, as sumac stains everything it is introduced to. Entered together, since I use them together, and since a merchant who separates his vinegar from his walnuts is looking for trouble.
+
+  A pair of iron tongs for the coals: a dirham and a half. A fan of palm-leaf for the brazier: a quarter of a dirham, and it has already outlasted two pots and a mood. A small shovel for the ash: nothing, the shovel having come with the brazier and the brazier with the house.
+
+  A pot of red clay, glazed on the inside, with its lid: two dirhams. A ladle of wood and a spoon of horn: a dirham together. A mortar of stone, large, with its pestle: two dirhams and a half, cheap at the price, since the walnuts weep for it. These are the tools of a kitchen, and I entered them with respect, since my mother’s kitchen had these and no more, and fed a house.
+
+  Slippers of felt, for the cold of the stone floors: two dirhams. They were in the stores in my size, as the paper is in the size I ask for, and a shop that has what the customer wants is only a good shop. A mat of plaited reed for under the stool: a dirham. A man with warm feet and a mat under him can read through most of what comes in.
+
+  Pepper, black, a twist: two dirhams. Cumin and coriander seed, a twist of each: half a dirham each. Sesame, a small sack, for the paste: a dirham. The spice-sellers’ lane at home smelt of all of these together, and I keep the twists in one basket on the shelf, so that the basket smells like it and I can stand beside it with my eyes shut for as long as I like.
+
+  Figs, dried, a string of them: a dirham. Raisins, a handful, for the sauce with no name and for the afternoon: half a dirham. Pomegranates, sour, a few: a dirham. Lemons, four, for the bread, the hands and the sauces, and for the ink on the finger: a dirham. Entered together, as the fruit-sellers entered them, under the heading of everything that is round.
+
+  A water-jar of unglazed clay, which sweats and so keeps what is in it cool: a dirham and a half. At home the water-carrier brought water to the door in skins, and I paid him by the month. Here I fill the jar at the kitchen and carry it to the White Room myself, and the carrying is not entered, since nobody would pay me for it.
+
+  Not entered: water, which in Cairo the water-carrier brings and is paid for, and which here nobody brings and nobody is paid for. Not entered: the light from the windows, which is free in every city. Not entered: the books. A reader is not charged for the guests.
+
+  Paid to myself for keeping these accounts: nothing. Owed by myself to myself: nothing. I am the only man in Cairo or out of it who has kept a household’s books for a year and had no dispute with anybody, which my mother would not believe.
+
+  Owed to the house, both parts together, by the street: three dinars and a half, and dirhams, in red. Paid: nothing. I have done the sum twice, and it agreed with itself. It is the sum of a man who has been well looked after. I have written under it, in black: *with thanks.* The house has not sent its boy round.

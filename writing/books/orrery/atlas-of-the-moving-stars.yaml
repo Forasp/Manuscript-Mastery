@@ -1,0 +1,72 @@
+schema: 2
+id: atlas-of-the-moving-stars
+kind: book
+status: draft
+title: "An Atlas of the Moving Stars"
+spine: "THE MOVING STARS"
+author: "the Star-Herds"
+date: { year: null, display: "the high grass, in the long-night season" }
+
+stratum: 1
+class: 5
+division: 30
+mark: MOV
+form: ""
+
+language: star-herd
+physical:
+  dimensions_cm: [11, 17, 2]
+  mass_kg: 0.25
+  binding: "an oblong herder’s pocket-book: a soft hide wrapper closed with a plaited thong, round leaves of pale felted grass-paper whose star-maps are pricked through with pinholes, so they show against a lamp; the gilt on the wrapper drifts in candlelight"
+  cover: "A soft, oblong wrapper of dark brown hide, worn supple as a glove, closed with a long plaited thong wound three times round. Pricked and gilded across the front, a scatter of tiny gold dots that are never quite where they were: when a candle moves near, they wander slowly toward whichever hand is holding the book. A small brass herding bell, no bigger than a fingernail, is knotted to the end of the thong."
+  condition: worn
+  colour: "dark brown, gold"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: attracts
+    trigger: carry
+    params: { radius_m: 2 }
+    ends: shelve
+    note: "A herd-book draws a herd. Carry it and loose things wander after you."
+yield: { read: 2, shelve: 1 }
+room: orrery
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  # The Moving Stars
+  ## as the herds keep them, with their pastures and habits
+
+  Most stars keep still. These are the others: the strays, the young ones, the ones that go where they please. Every herd of the high grass keeps this book, so that a star gone missing can be looked for.
+
+  **The Calf.** Small, white, restless. Grazes north in spring. It comes to whoever reads its name. Read it only where you want it.
+
+  **The Old Ox.** Slow, very bright, too heavy to drive. Lies down on the horizon in autumn and must be waited for.
+
+  **The Bell-Ewe.** Leads the others. Where she goes at dusk, the flock follows by midnight.
+
+  **The Burr.** Not a star at all, but it thinks it is, and clings to whatever passes.
+
+  **The Lame Wether.** Dim, and a little red, and always last over the ridge. The herds count it with the flock only when it arrives, and some nights it does not. Do not wait up. It comes the next night, limping, and offended at not having been waited for.
+
+  **The Twin Lambs.** Two small stars that keep close company and change places in the course of a season. If you see them apart, look behind you, for they have strayed in opposite directions and are calling. Note in the pasture-book which lamb is the left one before the long nights begin, since the lambs themselves never remember.
+
+  **The Goat.** Quick, yellow, and fond of heights. It climbs where no other star will go, and is often at the top of the sky before the rest have found the middle. It cannot be driven, only outwaited, and it is never where it was left.
+
+  **The Herd-Dog.** Pale and steady, the only one of the strays that keeps a pace. It walks the edge of the flock all night, and by morning it is nowhere. The herds say it is not a stray but a herder, and that they do not drive it, and that it does not drive them.
+
+  **The Foundling.** A small star that no herd will own. It turns up among the flock for a season, grazes politely at the back, and is gone. Every herd enters it, with the date and a mark of doubt, and no herd has ever had an answer.
+
+  To count the herd, count the strays at dusk and again before dawn. A star that has been added is a young one, newly dropped, and goes in the book with the date. A star that is missing has only gone behind the hill, and is entered as out. Keep the count with notches on the herd-stick and never in the grass, which forgets.
+
+  In the long nights the herds keep this book by a pinhole lamp, so that the pricked leaves show their maps. A map held to the lamp shows each stray in the place it was last found, which the herds call its pasture, and not where it is. Keep the map as a memory and never as a promise.
+
+  Do not carry this book through a field with anything loose about you. A herd-book draws a herd.
+marginalia:
+  - hand: green
+    after_paragraph: 14
+    text: "Carry it with empty hands and empty pockets. It brings things."
+  - hand: flett
+    after_paragraph: 14
+    text: "Crossed the room with it and arrived trailing two pencils, a spool of thread, and the Harker, fallen open at your drawing. Of all the pages in here, it fetched me that one."

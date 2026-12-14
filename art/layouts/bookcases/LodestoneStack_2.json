@@ -1,0 +1,98 @@
+{
+ "name": "SM_Bookcase_LodestoneStack_2",
+ "width": 1.259,
+ "height": 2.435,
+ "depth": 0.648,
+ "tris": 2484,
+ "opening": [
+  -0.425,
+  0.432
+ ],
+ "covers_oversize": false,
+ "rail_height": 2.05,
+ "rows": [
+  {
+   "row": 0,
+   "kind": "shelf",
+   "form": "q",
+   "clear": 0.32,
+   "depth": 0.5666,
+   "width": 0.8567,
+   "slot_pitch": 0.056,
+   "slots": 15,
+   "x0": -0.4252,
+   "z": 0.0,
+   "y": -0.5986
+  },
+  {
+   "row": 1,
+   "kind": "shelf",
+   "form": "q",
+   "clear": 0.32,
+   "depth": 0.5666,
+   "width": 0.8567,
+   "slot_pitch": 0.056,
+   "slots": 15,
+   "x0": -0.4252,
+   "z": 0.345,
+   "y": -0.5986
+  },
+  {
+   "row": 2,
+   "kind": "shelf",
+   "form": "o",
+   "clear": 0.3125,
+   "depth": 0.5666,
+   "width": 0.8567,
+   "slot_pitch": 0.046,
+   "slots": 18,
+   "x0": -0.4252,
+   "z": 0.69,
+   "y": -0.5986
+  },
+  {
+   "row": 3,
+   "kind": "shelf",
+   "form": "o",
+   "clear": 0.3125,
+   "depth": 0.5666,
+   "width": 0.8567,
+   "slot_pitch": 0.046,
+   "slots": 18,
+   "x0": -0.4252,
+   "z": 1.0275,
+   "y": -0.5986
+  },
+  {
+   "row": 4,
+   "kind": "shelf",
+   "form": "o",
+   "clear": 0.3125,
+   "depth": 0.5666,
+   "width": 0.8567,
+   "slot_pitch": 0.046,
+   "slots": 18,
+   "x0": -0.4252,
+   "z": 1.365,
+   "y": -0.5986
+  },
+  {
+   "row": 5,
+   "kind": "shelf",
+   "form": "o",
+   "clear": 0.3125,
+   "depth": 0.5666,
+   "width": 0.8567,
+   "slot_pitch": 0.046,
+   "slots": 18,
+   "x0": -0.4252,
+   "z": 1.7025,
+   "y": -0.5986
+  }
+ ],
+ "slots_total": 102,
+ "slots_per_m": 81.0,
+ "back_finished": true,
+ "carcass_depth": 0.579,
+ "collider_depth": 0.635
+}

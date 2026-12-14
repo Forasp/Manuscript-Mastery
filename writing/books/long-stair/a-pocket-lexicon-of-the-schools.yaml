@@ -1,0 +1,60 @@
+schema: 2
+id: a-pocket-lexicon-of-the-schools
+kind: book
+status: draft
+title: "A Pocket Lexicon of the Schools"
+title_original: "Zak-woordenboek der Schoolen"
+spine: "LEXICON · TOLSMA"
+author: "Hendrik Tolsma"
+date: { year: 1702, display: "Amsterdam, 1702" }
+
+stratum: 0
+class: 1
+division: 0
+mark: TOL
+form: ""
+
+language: dutch
+physical:
+  dimensions_cm: [12, 7.5, 4]
+  mass_kg: 0.22
+  binding: "two fat little sextodecimos in black sheep over pasteboard, with two brass clasps each, small enough for a coat pocket; A–K and L–Z in gilt down the spines, the volume numeral in roman on a small plate at the head"
+  cover: "Short, thick, square-shouldered little books in black sheepskin rubbed brown at every edge, with two brass clasps apiece, one of them bent. The front is blank but for a gilt rule, mostly worn away. The fore-edges are grubby and thumbed nearly through at a few letters. Down the spine, in small gilt capitals, A–K on one and L–Z on the other."
+  condition: worn
+  colour: "black"
+
+length: excerpt
+yield: { read: 2, shelve: 1 }
+room: long-stair
+tells: [imprint-checks]
+
+text: |
+  *To the Reader.* I have tutored the young gentlemen of Groningen for nineteen years, and in that time I have been asked what *quiddity* means four hundred times, mostly after midnight, by young men who paid for the lecture and did not attend it. Here is the answer, and the others. Carry it in the coat. Do not lend it.
+
+  **Accidens.** What a thing has but could do without: the colour of a cat, the wit of a professor. **Actus.** A thing doing what it can. **Aenigma.** See *Professor*. **Aequivocum.** A word with two meanings, used by a man who intends both. **Aeternitas.** Too long to explain here; see the larger edition, not yet written.
+
+  **Abstractio.** Taking one thing out of another, as a cook takes the bones out of a fish; what is left is called the idea, and the bones the difficulty. **Affectio.** How a thing is disposed; also how a bursar is disposed toward a tutor in the week the fees fall. **Analogia.** A likeness between two things that falls short of sameness, by which the Schools speak of God and of bread in one breath, offending neither. **Anima.** The soul. Forty definitions were put to me in my first year, and I have kept the forty-first, which is that nobody knows and it is said to be breath.
+
+  **Antecedens.** What goes before, in an argument and on a staircase: the gentleman in front is the antecedent and the gentleman behind him the consequent, and if the first falls the second must follow. **Appetitus.** The leaning of a thing toward what it lacks. In a student it points at the kitchen. **Argumentum.** A reason offered; also the quarrel in which it is offered, from which the Schools have never contrived to separate it. **Ars.** A skill that can be taught, as against a gift, which cannot, and a knack, which the teacher has and cannot explain. **Axioma.** What is taken for true without proof. In Groningen, the coal bill.
+
+  **Bonum.** What everybody wants and nobody can define; the bursar’s definition is the most practical. **Categoriae.** Ten drawers into which the Ancients put the world. The Cartesians say two are enough, and cannot get them shut. **Distinctio.** What a professor makes when he is losing. **Haecceitas.** Thisness: why your dog is your dog, which the neighbour’s dog may dispute. **K.** There are no words in K but *Kalendae*, the day the rent falls due.
+
+  ---
+
+  **Lex.** A rule laid on a thing from above. The law of the land is *lex*, and so is the law of the Schools, and students find the first the easier to evade. **Libertas.** Freedom of the will, much disputed; freedom from the lecture, not at all, it being generally taken at four o’clock. **Locus.** A place: where a thing is, and also where the argument is to be found, as when a professor says *locus classicus* and means the page he has mislaid. **Lumen.** The light of reason. It is a poor lamp, but it is the one we were issued.
+
+  **Logica.** The art of being right in order. Being right out of order is called luck, and is not examined. **Materia.** What a thing is made of, before anybody has told it what to be. **Nihil.** Nothing. Lectured on, at Leiden, for a whole term. **Objectum.** Whatever the mind is looking at. At an examination, the ceiling.
+
+  **Pars.** A part. The whole is what its parts are, said one school; the whole is its parts and the price, said another. **Perfectio.** A thing complete in its kind. A perfect book has no errata, and has therefore never been printed. **Potentia.** What a thing can do and is not doing. The sleeping scholar has the potency of a lecture, and so has the lecturer, awake. **Principium.** A beginning, or a ground. The first principle of the Schools is the second page of any treatise, the first being a dedication. **Privatio.** The lack of what a thing ought to have: sight, in a blind man; in a stone, nothing at all. A bare purse is a privation, and the commonest.
+
+  **Qualitas.** What a thing is like, as against what it is. Hot, cold, sweet and sour are qualities, and so is the manner of a professor at an examination. **Quantitas.** How much of a thing there is. It is the only category to which a bursar will give an ear. **Quaestio.** A question put for disputation. Every question in the Schools has a For, an Against and a Reply, and the Reply is generally the Against with a bow to the For. **Quodlibet.** Whatever you please: the day in the term when a student may ask any master anything, and the masters keep their beds.
+
+  **Quidditas.** What a thing is: its whatness, as distinct from its thisness, which is in the other volume, and its suchness, which is a Leiden word and need not concern a Groninger. The quiddity of a man is that he is a reasoning animal. I have known several who were animals. This is the word that made the book, and I am glad to be rid of it.
+
+  **Ratio.** Reason; also the reckoning, so that a Dutchman asked for his *ratio* may give either, and generally gives the second. **Relatio.** How one thing stands to another: father to son, left to right, tutor to debtor. **Scientia.** Knowledge by causes, the true sort, as against opinion, which is knowledge by company. **Sensus.** What the body tells the mind; the mind then tells the body that it was mistaken. **Species.** A kind; also the likeness a thing is said to send out of itself to the eye. The second sense is dying and the first is not much better. **Spiritus.** Breath, and whatever breathes; also what is sold in the Poelestraat in small bottles, for which see the Poelestraat on a Saturday.
+
+  **Substantia.** What stands under the accidents, as a table under a cloth. Pull off the cloth and you will find, says one school, the table; says another, more cloth. **Tabula rasa.** A clean slate. The mind of a student, according to his tutor; the mind of the tutor, according to the student. **Vacuum.** Nature abhors it. So does my printer, which is why these margins are so narrow.
+
+  **Veritas.** Truth: the agreement of the thing with the mind, said the Schools; of the mind with the thing, said the others; of the printer with the manuscript, said nobody, hence the errata. **Virtus.** Strength, then excellence, then goodness, in the order in which a young man outgrows them. **Voluntas.** The will. The Cartesians give it more room than the schoolmen do, and have not yet been able to say what it does with it. **Vox.** A voice, or a bare word. Whether a name is more than a breath was the great quarrel of the Schools for four hundred years, and I have not time to settle it before the post goes.
+
+  **Zetetica.** The art of seeking, which some call the first part of philosophy, and I call the last word in this book, since it has no end, and I must stop somewhere. If you are reading this in a second-hand copy, the first owner has either graduated or been sent down. Either way he no longer needed to know.

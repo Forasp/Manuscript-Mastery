@@ -1,0 +1,76 @@
+schema: 2
+id: parts-by-heart-3
+kind: book
+status: draft
+title: "Parts by Heart: the Commonplace-Book of a Player at the Red Bull, under the Commonwealth, Part III: Of the Old Parts, Still Kept"
+spine: "PARTS"
+author: "Tobias Rendle, player"
+date: { year: 1662, display: "London, 1662" }
+
+stratum: 2
+divergence: { year: 1642, point: "Parliament never closes the playhouses, and the London stages play on through the Commonwealth." }
+class: 1
+division: 40
+mark: REN
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [19, 14, 1.2]
+  mass_kg: 0.22
+  binding: "the third of three quarto-sized commonplace-books cut down to octavo, in limp vellum gone the colour of weak ale, tied with faded red tape; the list of parts up the inside of the front cover is in a slower hand, and runs over onto the back; PARTS in ink on the spine, and the volume number (3.1 to 3.19) in arabic on a small plate at the head of the spine"
+  cover: "The thinnest of the three, its limp vellum the pale brownish yellow of weak ale and soft as cloth with handling, the corners curled. The faded red tape has been knotted where it broke. PARTS in brown ink down the spine, gone over a second time where the first had worn."
+  condition: worn
+  colour: "buff"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: parts-by-heart, index: 3, of: 3 }
+room: memory-theatre
+tells: [imprint-wrong]
+
+text: |
+  *1662. The last leaves of this book, in which I set down the old parts I find I have still, the plays being long since laid by.* I am past fifty and hired yet, which is no disgrace at the Red Bull, where the yard likes a face it knows, and would sooner see an old Constable than a new Duke.
+
+  This winter I tried to reckon how many parts I have spoken in this playhouse since the book was begun, and gave it up somewhere past a hundred. Most are gone, and good riddance: the Second Gentlemen, the Officers, the Servants with one line and a tray. But some have stayed, every word, and I cannot tell why those.
+
+  The Usurer’s Brother has stayed. The play was taken off in my first week in this book and never given since, the sharers having laid it by as a poor one. I have forty lines of it and the cues, and nobody else has any, so far as I know. It is a strange thing to carry forty lines of a play that nobody gives, and none of them the good ones.
+
+  I learned him, as I learned all of them, from a roll. A player’s part comes written on a long paper with his own speeches and, before each, the last three words of the speech that goes ahead of it, and nothing else. I was in the play, and I saw it only as a man sees a river through a keyhole, from inside the brother’s coat. I could tell you today that I was robbed in the second act and righted in the fifth, and went off with a purse, and not one thing more of the story.
+
+  ---
+
+  They come on cues, and never on asking. I cannot sit down by the fire and say my Constable. But last month in Smithfield a woman crying her wares called out *and the candles*, and a man haggling beside her said *gold*, and I said aloud, “Gold is a fever, brother, and I am well of it,” and the man gave me a penny, and the woman gave me a look.
+
+  In an old part the lines go first and the cues stay. I have speeches I have lost the middle of and kept every cue to. I could not give you the Messenger’s news in *The Duke’s Two Daughters*, but I can tell you to the word what the Duke says before I must give it. A player remembers the other men better than himself.
+
+  At the barber’s in Cow Cross a man was telling of a quarrel at his sister’s, and said that he had said to her, and she had said to him, *and no more of that*. I had the Constable’s next line ready, and was prevented only by the razor. The barber says I went white. I said it was the soap.
+
+  Some, entire. From *The Duke’s Two Daughters*, the Fisherman: “My lord, the tide brought this, and I bring it you, and neither of us has read it.” From *The Bride of Barking*, the Second Waterman: “Row, then.” From *The Cutpurse of Cheapside*, the Constable, his best: “Stand, by order of the parish, which is not mine; but stand.”
+
+  Of *The Honest Bailiff of Bow*, which ran a week and was never given again, I have the Watchman: “It is ten of the clock and the Bailiff is honest. Make what you will of both.” That is the whole of my Watchman, and the house laughed at it every night of the week, and I do not know why. I have tried it in every voice and it is not funny in any of them.
+
+  ---
+
+  My wife says that when I am tired I lisp, and that it is the Physician’s lisp, from the year of the doubling. She married me in that year and has never quite forgiven the Physician. I tell her he was a good part and paid fourpence a week more than the Fisherman. She says the Fisherman did not lisp.
+
+  A boy new to the company, who plays the women, asked me how I keep so many old parts. I said I do not keep them; they keep themselves, like lodgers who have paid in advance. Then he asked me to hear him in his new part, and I gave him his cues in the voice of the man he plays against, which he had not thought of. He has it now.
+
+  The boy came to me again at Michaelmas, with his new part in his hand and a face I knew. He said he could say every word, and it would not come out as a speech. I asked who spoke before him. He did not know, so I read him that man’s lines, and he found he had been waiting for the wrong word. He thanked me and, I think, was disappointed that the trick was so small.
+
+  I have written the old parts down here not because anyone will want them. A book-keeper’s book is a play. A hired man’s commonplace-book is only what fell into one man’s head and stuck, like burrs on a coat after a walk across a field, and most of what sticks is not worth the picking off.
+
+  The house is the same house, and the yard the same yard, and the bench has been mended three times. The boys who stood under me at fifteen stand there now with their own boys on their shoulders, and I see the same faces looking up, a little thicker. A player who stays in one house is a kind of post in a river. The faces go past him, and he watches the water change.
+
+  ---
+
+  A part leaves more in a man than its words. I cannot hear *what news?* called in the street without wanting to answer it. In every conversation I wait for the last two or three words of the other man, as if they were run out on a ruled line, and only then speak. My wife says it is very restful in a husband, and that I should have been a sharer.
+
+  I eat my supper at the Three Cups with the doorkeeper, who has been at the Red Bull longer than I and never learned a line. He says that is why he has kept his temper. I give him his cues for the pleasure of it, and he stands up in his apron and says nothing, and I say the rest. There is no part he cannot be given in this fashion, and no part he has ever seen played.
+
+  Last winter I tried the old Fisherman once more, alone, for the pleasure of hearing it, in the empty house on a Monday with the shutters up. The yard answered as an empty yard does, with dust and a draught. I said it all the same, and the sparrows in the roof took it for a cue and left. It is a poor audience for a Fisherman, but I had every word.
+
+  On Thursday I was in a new play, a Vintner, twenty lines and a barrel, and I have no notion yet what the play is about. I shall know by the third act, from the yard. A hired man is never told the whole. He is given his speeches, and his cues, and trusted.
+
+  I am past fifty, and still I know most plays only by their cues. I have not read a whole one since the week of Master Thorley’s throat. I do not need to. I know my cues. It has been enough.

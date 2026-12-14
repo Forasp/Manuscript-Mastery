@@ -1,0 +1,75 @@
+schema: 2
+id: learning-the-knowledge-1
+kind: book
+status: draft
+title: "Learning the Knowledge: Notes of a Candidate for the Cab-Driver’s Licence, Kept Afoot and on a Borrowed Pony, Part I"
+spine: "KNOWLEDGE"
+author: "George Partridge, of Kennington"
+date: { year: 1898, display: "London, 1898" }
+
+stratum: 0
+class: 1
+division: 40
+mark: PAR
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [16, 10, 1.4]
+  mass_kg: 0.14
+  binding: "a pocket notebook in black oilcloth over card, the corners rounded and split, held shut by an elastic band gone slack, the leaves ruled feint and smudged with rain; KNOWLEDGE in white paint down the spine, and the volume numeral (I.1 to I.18) in roman on a small plate at the head of the spine"
+  cover: "A fat little notebook in shiny black oilcloth, cracked white along the hinge and worn through to grey card at all four rounded corners, one of them split like a lip. A tired elastic band, once red, goes twice about it and holds nothing. KNOWLEDGE is painted down the spine in uneven white capitals, done with a brush meant for something larger. The edges of the leaves are rippled and brown where rain got in. A small plate at the head of the spine carries the volume numeral."
+  condition: worn
+  colour: "black"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: learning-the-knowledge, index: 1, of: 3 }
+room: memory-theatre
+tells: [imprint-checks]
+
+text: |
+  *Notes kept by George Partridge, of Kennington, lately drayman to Messrs Harker’s brewery in the Borough, being a candidate for the cab-driver’s licence. North of the River. Begun March 1898.* The brewery has bought a steam waggon and kept two draymen in six. I am not one of the two. I am thirty-four, and I know the way to every public house in the Borough. Ellen says that is a start.
+
+  The gentleman at the Public Carriage Office, at the Yard, asked my age, my character and whether I could read. Then he told me I must know every street within the radius of Charing Cross, and every square, and the way between any two of them, and the theatres, hospitals and termini besides. I asked how long it takes. He said that depends on the man.
+
+  Monday. I began at Charing Cross, since everything is measured from there, and went up St Martin’s Lane, and down again, and up the next street over, and down that. By dark I had a page of streets and no feet. A man who has sat on a dray for twelve years does not know what walking is. He knows now.
+
+  Wednesday. Rain from Cheapside to dark. I did the theatres, which are the easiest part, being large and having their names across them: the Lyceum, Drury Lane, the Gaiety, the Adelphi, the Haymarket. The hard part is that each has a back way the actors use, and the Yard may ask for it. A cabman who sets down a gentleman at the wrong door of a theatre is not forgiven, I am told, though the gentleman may be.
+
+  ---
+
+  Ellen asks me of an evening. She holds the map on her knee and I sit with my eyes shut, and she says, Bedford Square to the Angel, and I go. Left this, right that, forward the other. When I am wrong she does not tell me so. She says, *Are you, George?* which is worse.
+
+  Tuesday. Clerkenwell again, which will not lie flat. A street that runs uphill to the right and down to the left is lying to me. I walked it four times; on the fourth it stopped. At the Euston Road shelter an old hand said the city learns you back in the end. I would settle for its holding still.
+
+  The shelters let a candidate in if he buys his tea and keeps clear of the stove. The old hand is Lumb, who has driven a growler forty years and does not think much of hansoms. He asks me as Ellen does, with his eyes shut. *Mount Street to the Foundling. Go on.* He grunts at each corner, a good grunt or a bad one.
+
+  Thursday. Ellen has had her sister to tea, and the sister asked whether it was true that a cabman may be asked the way to any hospital within the Yard’s reckoning. I said it was, and she asked where the nearest was to Kennington Church. I said the nearest worth going to is on the wrong side of the river. Ellen said that was a candidate’s answer, and gave me the last of the seed-cake as a prize.
+
+  Friday. My boots have gone at the left heel, and Ellen has taken them to the man in Lant Street, who says he can mend them or I can walk in them, but not both at once. I walked in my Sunday pair. They were not made for Clerkenwell. By evening I had the Gray’s Inn Road in my feet and a blister the size of a florin, and the two do not seem to be separable.
+
+  ---
+
+  Mr Cass the greengrocer has lent me his pony on Sundays, when she does not work, so long as I feed her. She is called Duchess. She knows the north of the river better than I do, and stops of her own accord at every public house in Marylebone, which tells me something about Mr Cass.
+
+  There are a good many of us at it this spring. A young clerk who does it on a bicycle and is a month ahead of me. A coachman out of place. A man called Fenn who has been at it two years and been sent away each time. He says the Yard is waiting for him to give up, and he will not oblige it.
+
+  In April the streets began to come without my asking. Going up to bed I find I am going up Pentonville Road, a step to a side street. Ellen says I called over in my sleep the whole way from Paddington Green to the Bank, and stopped at Cheapside, and she lay awake for the rest of it.
+
+  May. A fine week, and on the Sunday Duchess and I went out to Hampstead by the Finchley Road and came back by Kentish Town, which is not a way a cab would go, but is the way a pony goes who wishes to see her cousin. I called the turnings over aloud as we went. Duchess flicked an ear at each, which I took for approval, and Mr Cass says is flies.
+
+  June. The Foundling Hospital this morning, then Great Ormond Street, then the Middlesex in Mortimer Street, and the Great Northern in the Holloway Road before dark. Hospitals are the first thing they ask after, Lumb says, because a man with a bad arm has no time to be told he is in the wrong street. I wrote each in the book with the nearest terminus beside it, and Ellen says I have never been so tidy.
+
+  ---
+
+  Soho will not stay learnt. I have it on the Saturday and lose it by the Monday. Lumb says nobody knows Soho, the Yard included, and every man learns it fresh each time he goes in. The trick, he says, is to know the ways out, and to look as if you meant to come out by them.
+
+  The City empties on a Sunday, and I walked it with Duchess, every court and lane, from Aldgate pump to the griffin at Temple Bar. It is the only day a man may stand in the middle of Cheapside and think, and I stood there and thought, and a constable came and asked me what of.
+
+  October. The termini, all in one week, and not one of them laid out like the last. Euston, King’s Cross, St Pancras, Paddington, Liverpool Street, each with its own cab-rank, its own rules about the cab-rank, and its own porter who will not tell you them. A cabman must know which way into a station the rank is entered, Lumb says, and the cabs that come in the wrong way are the ones that are talked about.
+
+  November. Lumb let me stand on the step of his growler for an afternoon, as a boy does, and I called the road to him as we went, and he told me where I was wrong. I was wrong twice. At the shelter after, he said I had called the turnings before they came, and that the old hands call it having the road in front of you. He bought the tea, which he has not done before.
+
+  December. North of the river I have, or near enough. Tonight at the shelter Lumb asked me, for a joke, the way from where we sat to the Elephant. I got as far as Blackfriars Bridge and stopped, because the south is where I live and I have never learnt it. A man does not learn his own street. He only lives in it.

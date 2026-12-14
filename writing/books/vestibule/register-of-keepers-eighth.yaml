@@ -1,0 +1,47 @@
+schema: 2
+id: register-of-keepers-eighth
+kind: book
+status: checked
+review: [armenian-reader]
+title: "Register of Keepers, Volume the Eighth"
+spine: "REGISTER · VIII"
+author: "The Eighth Keeper (Mekhitar of Ani)"
+date: { year: null, display: "kept in the Margin; the Eighth Keeping" }
+
+stratum: 0
+class: 0
+division: 3
+mark: REG
+form: ""
+
+language: armenian
+physical:
+  dimensions_cm: [25, 18, 4]
+  mass_kg: 1.2
+  binding: "dark red goatskin over wooden boards, blind-tooled, with four engraved brass corner-pieces and two brass clasps; the open hand of the house is a watermark in the lower margin of every leaf"
+  cover: "Dark cherry-red leather over wooden boards, blind-tooled with a square interlace border and a central cross of interlace. Four brass corner-pieces, each engraved with a tiny rosette like a clock wheel, and two brass clasps, both still closing. Fine brass dust lies in the creases of the tooling. A later paper label on the spine: REGISTER · VIII."
+  condition: sound
+  colour: "cherry red and brass"
+
+length: fragment
+yield: { read: 2, shelve: 1 }
+clues: [C-05, C-06]
+teaches: [vestibule:registers-in-order, vestibule:seventh-is-blank]
+puzzles: [vestibule.register-gap]
+set: { id: keepers-registers, index: 8, of: 11 }
+room: vestibule
+whole: true
+tells: [imprint-checks]
+
+text: |
+  Entered this first day of my Keeping, in the hand of the Keeper, that the house may know who tends it.
+
+  Mekhitar, clockmaker to the cathedral at Ani.
+
+  The house calls me the Eighth. Six registers stand before mine. I count them each morning, as one checks a clock against the sun, and they do not come to seven.
+
+  The Sixth writes of predecessors whose registers I cannot find. The case holds fewer registers than there were keepers; the house loses some, as a clock loses minutes.
+
+  Someone kept this house before me, and kept it well. The dust is not deep. I should like to thank them, but I never met the one before me. None of us do.
+
+  I have begun the house clocks. One I have set to Ani time and do not correct. When it strikes six, the bells are ringing over the gorge at home.

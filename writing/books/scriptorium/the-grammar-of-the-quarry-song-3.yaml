@@ -1,0 +1,65 @@
+schema: 2
+id: the-grammar-of-the-quarry-song-3
+kind: book
+status: draft
+title: "A Grammar of the Quarry-Song, Part III"
+spine: "QUARRY-SONG"
+author: "the Quarry-Singers of the White Seam"
+date: { year: null, display: "the singing quarry, in the long season of the white seam" }
+
+stratum: 1
+class: 4
+division: 10
+mark: QUA
+form: ""
+
+language: quarry-song
+physical:
+  dimensions_cm: [30, 15, 2]
+  mass_kg: 0.9
+  binding: "a tall book in boards of thin pale stone-board, grey-white and cold to the hand, uncovered; the title cut into the front board rather than tooled, and gilt laid in the cuts so that it seems to move when a candle passes; QUARRY-SONG cut and gilt on the spine, and the volume numeral (III.1 to III.17) in roman on a plate at the head"
+  cover: "A tall, narrow board of pale grey-white stone-board, faintly granular like a quarry face after rain, cool even in a warm room. The title is cut across the upper third in plain capitals, the cuts filled with gilt that slides along the grooves as candlelight passes. Below it, one long scratched line with nothing above it and a single short notch beneath, near the end. The edges of the board are a little chipped. The plate at the head of the spine carries the volume numeral."
+  condition: sound
+  colour: "grey-white"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-grammar-of-the-quarry-song, index: 3, of: 3 }
+room: scriptorium
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  *The third book: of saying a thing to stone.* A sentence in quarry-song is given all at once and answered all at once. The singer gives the hill-note, then the given halves of every word in order, then rests. The stone, if it will, returns all its halves together in its own order, which is not always ours. Write the stone’s order. That is the grammar.
+
+  There is no telling a stone. Every sentence is asked, and is finished only by the stone’s half, so a singer alone at the face can never complete a sentence by themselves. Apprentices from the valley find this hard. They want to say a thing and have it said. In the quarry nothing is said until two have said it.
+
+  This is why quarry-song has no word for *make*. Every word we have is a pair, and *make* would be a word the stone never answers: your half, and then a gap that does not end. Written down, it is a question with nothing under the line. The valley word is borrowed for the fair, inside its ring, and singers use it there uneasily, like a coin from a country they have never seen.
+
+  Time. The present is a pair given and answered on one morning. The past is a pair that the stone gives back again unasked, the next morning, when the singer comes to the face. The future has its own short low note, given before the word, for what will be a step and is not yet out of the hill. The stone answers it slowly, as if looking.
+
+  There is no word for *no*. A stone’s refusal is silence, and the grammarians count it by the cistern. One drop is *not yet*. Three drops is *not this*. A whole morning with nothing under the line is *not ever*, which means *leave me in the hill*, and the singers chalk a ring on that place and do not ask it again.
+
+  Belonging runs one way. A singer may say *the seam’s singer*, the stone’s half first, but never *the singer’s seam*: there is no way to put the singer first and have the stone answer. So we are the quarry’s, and not the other way about, and the grammar will not let an apprentice forget it, however long they have worked the face.
+
+  Two singers must not ask one stone at the same time. The stone answers the lower voice, the higher singer writes down an answer that was not theirs, and the song-book is wrong ever after. The rule is one palm to one stone. Where two must work together they ask by turns, and the second waits a drop longer than seems polite.
+
+  The rest after a sentence is part of the sentence. A rest of one drop is courtesy, of three drops is expectation, and a whole morning is the stone thinking. The apprentice who cuts the rest short has asked a different question and will be given a different answer. We have had a lintel come out of the face a hand too narrow, from a rest shortened by an apprentice in a hurry.
+
+  There is no *and*. Two sentences asked together are asked in two breaths, with a rest between, and the stone, if it will, answers both in one, so that the two are bound together by its answer and not by ours. A singer who wishes for two things must wait to learn whether they were one. Often they were.
+
+  There is a mood for *if*. It is the low future note, given and then the hill-note held a second time, so that the sentence is asked of the stone twice and answered, if at all, once. The one answer stands for both. It is the only place in the grammar where the stone is thought to have been generous, and the grammarians have never been easy about it.
+
+  Comparison is done by the cistern. A stone is *more* than another when it answers in fewer drops, and *less* when it answers in more. The same counting serves for the fall of a hammer, the length of a winter and the cost of a cart, though these are not stone matters at all, and singers are a little vain of being able to measure them.
+
+  Stone that has left the hill can still be asked, though it answers slowly. A hearthstone in the valley gives back a warm note, low and pleased with itself. A gatepost answers almost nothing. A paving-slab in a busy street answers in short notes, many and quick, and is very hard to write. Apprentices go down to the valley in their second year to learn how stone talks when it is away from home.
+
+  Of the order of the answer. The singer gives the words in the order of the sentence, and the stone returns them in an order of its own, which commonly runs from the heaviest to the lightest. Write the stone’s. A sentence read in the singer’s order is a hope, and in the stone’s order a fact. The apprentices’ errors of the first year are chiefly hopes.
+
+  A young face, newly opened, answers at once and a little sharp. An old face answers slowly and deeper. The singers say a seam is old when you have to wait, and by that measure the white seam is the oldest thing in the quarry, and the quarry’s eldest has the grace not to say so.
+
+  Of frost. Stone in hard frost answers short and sharp, and some stone will not answer at all, being held. The grammarians have a sentence for it: the singer’s half, and under the line the single crack of the frost-word, which the second book describes. It is not a refusal. It is written in blue chalk, so that the next singer, coming at the thaw, will know to ask again.
+
+  A sentence is not asked at dawn, before the sun has reached the face, nor at dusk, after it has left. In the first hour the stone is cold and gives back only the hill-note, and in the last it is tired and gives back a sentence that is not quite the one asked. Between them lie the hours of asking, and an apprentice learns to walk through the two ends of the day without a sentence.
+
+  When the white seam closes at the end of the season, the eldest goes to the face alone and gives the hill-note, and nothing after it. Whatever the stone returns is written at the foot of the season’s song-book, under the line, with a gap above it where a singer’s half would go. Nobody knows what it means. We write it every year.

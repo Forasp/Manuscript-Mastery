@@ -1,0 +1,122 @@
+schema: 2
+id: the-complete-catalogue-2
+kind: book
+status: draft
+review: [orcadian-reader]
+title: "The Complete Catalogue of the House, Volume II"
+spine: "COMPLETE CATALOGUE · II"
+author: "Morgan Flett, the Eleventh Keeper"
+date: { year: null, display: "the Margin, house-years 13–30" }
+
+stratum: 0
+class: 0
+division: 90
+mark: CAT
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [25, 17, 6.5]
+  mass_kg: 1.6
+  binding: "a tall ledger in half black roan over grey buckram boards, uniform with Volume I; ruled in faint blue with red column rules; written throughout in soft pencil, the hand growing smaller and surer as it goes; torn: the spine leather split from head to tail and peeled back, and one gathering in the middle torn out along the fold and laid back in loose; the house’s open-hand watermark in the lower margin of every leaf"
+  cover: "A thick grey buckram ledger, twin to the first volume, its black leather spine split down the middle and curling back from the sewing like bark off a branch. The paper label survives on one half of the spine: COMPLETE CAT— · II, in small upright pencil. A wad of loose pencilled leaves bulges from the middle of the fore-edge. The grey cloth of the front board is rubbed dark in an oval where a hand rested on it to write, night after night."
+  condition: torn
+  colour: "grey buckram, black spine"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+teaches: [order:volume-order]
+puzzles: [catalogue-hall.reassemble]
+set: { id: complete-catalogue, index: 2, of: 4 }
+room: catalogue-hall
+whole: true
+tells: [imprint-checks]
+
+text: |
+  # The Complete Catalogue of the House
+  ## Volume II
+
+  *Nos. 2,401 to 7,958, and the green-card books as I found them, under the cards’ own numbers. After Volume I and before Volume III: the volumes stand in number order.*
+
+  *No. · Call number · Title · Condition · Where found · Remarks*
+
+  ---
+
+  **House-year 13.**
+
+  **2,401.** 0 · 6.70 · WEN · v.1. *The Five Threads, I.* Worn. Bindery, under the press. Green on the flyleaf.
+
+  **2,402.** 0 · 6.70 · WEN · v.3. *The Five Threads, III.* Worn. Bindery, the bench. Green under the board.
+
+  **2,417.** 0 · 6.74 · PEN. *On the Repair of Burned Books*, Truro. Worn, one corner scorched. Bindery, paste cupboard. Green at ¶ 3.
+
+  **House-year 17.**
+
+  **1, found.** I · 8.50 · FAL. *The Falconer’s Word.* Sound. Reading Room, the lectern case. Green at ¶ 9. Stood clear of the top shelf.
+
+  **4, found.** II · 8.20 · SOR. *The Night Sonnets*, Paris. Sound. Reading Room floor, open, every lamp down round it. Green note at ¶ 4. Of course.
+
+  **3,122.** 0 · 8.70 · TUL · q. *Table-Talk*, the Tenth Keeper. Worn. Reading Room, under his own chair. Green at ¶ 11. Went up by the wall, and will.
+
+  ---
+
+  **House-year 22.**
+
+  **5, found.** 0 · 6.80 · FOR. *The Chandler’s Year*, Bristol. Worn. Chandlery, the cold vat, again. Green at ¶ 6. The left-hand vat. I did it my way first, and the candles came out brown.
+
+  **4,390.** I · 1.10 · RIS. *On Rising.* Sound. The Long Stair, third landing, on the top step. Green at ¶ 13. Four at the shoulder, from now on.
+
+  **2, found.** 0 · 9.60 · ORT · f. *Theatre of the Whole World*, Antwerp, 1588. Worn. Map Gallery, face down by the door. Green at ¶ 2. Slid it home. The floor has an opinion about that.
+
+  **House-year 27.**
+
+  **7, found.** 0 · 1.40 · QUE. *The Art of Seeking*, Bristol. Worn. Memory Theatre, bottom tier. Green at ¶ 3. Chalked my fingers and looked at the dust. Found four I had walked past for a year.
+
+  **9, found.** I · 5.30 · MOV. *An Atlas of the Moving Stars.* Worn. Orrery, under the great wheel. Green at ¶ 7. Empty hands, as told. It brought me things anyway. I have stopped minding what.
+
+  ---
+
+  **House-year 30.**
+
+  **6, found.** 0 · 3.70 · HEA. *The Laying of Fires*, Kilkenny. Worn. Hearth Hall, on the fender. Green at ¶ 9. Raked back, not swept. The hall is warmer for it, and so am I.
+
+  **7,958.** 0 · 6.70 · WEN · v.5. *The Five Threads, V.* Worn. Bindery, the top shelf, where somebody had put it out of reach on purpose. Green on the last leaf. I read the last leaf every winter now, and every winter it says a little more.
+damaged_text: |
+  # The Complete Catalogue of the House
+  ## Volume II
+
+  *Nos. 2,401 to {illegible} After Volume I and before Volume III: the volumes stand in number order.*
+
+  *No. · Call number · Title · Condition · Where found · Remarks*
+
+  ---
+
+  **House-year 13.**
+
+  **2,401.** 0 · 6.70 · WEN · v.1. {illegible} Green on the flyleaf.
+
+  **2,402.** {illegible} Green under the board.
+
+  {illegible} {illegible}
+
+  **1, found.** I · 8.50 · FAL. *The Falconer’s Word.* {illegible}
+
+  **4, found.** II · 8.20 · SOR. {illegible} Green note at ¶ 4. Of course.
+
+  {illegible} {illegible} {illegible}
+
+  ---
+
+  {illegible} {illegible}
+
+  **2, found.** 0 · 9.60 · ORT · f. {illegible} Slid it home. {illegible}
+
+  {illegible} {illegible} {illegible}
+
+  ---
+
+  **House-year 30.**
+
+  **6, found.** {illegible} Raked back, not swept. {illegible}
+
+  **7,958.** {illegible} {illegible}

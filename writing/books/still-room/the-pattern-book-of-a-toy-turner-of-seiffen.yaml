@@ -1,0 +1,75 @@
+schema: 2
+id: the-pattern-book-of-a-toy-turner-of-seiffen
+kind: book
+status: draft
+title: "The Pattern-Book of a Toy-Turner of Seiffen, for His Son"
+title_original: "Musterbuch eines Spielzeugdrechslers zu Seiffen"
+spine: "MUSTERBUCH"
+author: "Gottlob Ehrler, turner of wooden toys at Seiffen"
+date: { year: 1822, display: "Seiffen, in the Erzgebirge, 1822" }
+
+stratum: 0
+class: 6
+division: 0
+mark: EHR
+form: ""
+
+language: german
+physical:
+  dimensions_cm: [14, 21, 1.4]
+  mass_kg: 0.25
+  binding: "an oblong book in plain beech-brown paper boards, fastened by a small turned wooden button on a loop of linen thread; the patterns drawn in ink and red chalk on coarse grey paper, each with its price in Groschen beside it; MUSTERBUCH in ink on a paper label, and the part numeral in roman on a small plate at the head of the spine"
+  cover: "Oblong boards covered in plain paper the brown of planed beech, rubbed pale at the corners and smudged at the fore-edge with red chalk from a working thumb. No title on the front, only a ring drawn in red chalk with the profile of a horse inside it, head out and legs in. A little turned button of pale wood, the size of a hazelnut, holds the book shut on a loop of thread."
+  condition: worn
+  colour: "beech brown"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: still-room
+tells: [imprint-checks]
+
+text: |
+  *For Traugott, when the lathe-place at the mill is yours.* Your grandfather went down the Seiffen pits for tin, and his father before him, and when the tin gave out they had their hands and the forest and nothing else. So we turn. Here is everything the family turns, in the order I learned it, with what each fetches.
+
+  The wood. Spruce for the rings, straight in the grain and cut in winter when the sap is down. Linden for anything you must carve after, because it takes the knife like cheese. Beech for tops and balls, which are knocked about. Birch for nothing; it splits when you look at it. Season it all under the eaves two summers.
+
+  The mill. The lathes run off the stream below the church, in the turning-mill we share with the Neubert and Seidel families, and the rent is paid in the spring. The water serves whoever is up first. Be up first. In a dry August it serves nobody, and then you carve by the stove and say nothing about it to the buyers.
+
+  The tools. A turner needs five: the gouge to rough the wood round, the long chisel for the face, the parting tool for the neck of a top, the hook for hollowing a cup, and the stone to keep them keen. Grind them on Saturday night, not Monday morning. Your grandfather’s gouge hangs on the second nail from the stove, with the handle worn to the shape of his hand, and you may take it down when you can keep it from the floor.
+
+  ---
+
+  The spindle-top. Beech, a hand high, the shoulder turned broad and the point left long, then cut short at the last pass so that it spins upright and does not wander. Two rings of red and one of green while it turns on the lathe, the brush kept still against it. A Schock of tops, which is sixty, fetches four Groschen.
+
+  The cup-and-ball. A cup of beech on a turned handle, a ball of beech bored through, and a cord between them a span and a half long. Turn the cup deep, deeper than looks right, or no child will ever catch the ball in it, and the buyer will hear of it from Leipzig. Six Groschen the Schock, cord found.
+
+  The little trees. Take a green stick of spruce and hold the knife at the slope, and draw it up the stick so that a curl of shaving stands out and does not come away. Then the next curl above it, all round, until the stick is a tree. Your mother can do one in the time it takes to say the Lord’s Prayer twice. You cannot yet.
+
+  The whistles and the drums. A bird-whistle is a stub of spruce the length of a finger, bored through, with a notch cut at the mouth and a plug of linden driven in; a child blows it and it sings like a finch with a cold. The little drum is a hoop of beech with a calfskin across it, and two sticks turned last, with a knob at the end for small hands. Do not tune either. A child will find the note it wants.
+
+  ---
+
+  The miners. A turned body like a skittle, a turned head, the arms carved in linden and glued on, with the pick and the hammer at the shoulder. Paint them black, as your grandfather walked in the procession, with the white braid and the leather at the back. They are the only pattern the buyer from Nuremberg ever asks about by name. They fetch the most and take the longest.
+
+  The ring for the beasts. Turn it on the lathe as a hoop of spruce, a hand deep, the beast’s shape in the profile of the hoop: head out, legs in, back along the top. You are turning the outline of a horse that has been bent round into a circle and does not know it. Every cut on the face of the hoop is a cut on every horse at once.
+
+  Then split it like a loaf. Lay the ring on the block and take the hatchet to it, slice after slice, across, toward the middle, and every slice that falls is a horse in profile. Forty to a ring, if your hand is steady; more for a goat, fewer for a cow, which is broad. Your sisters take them from there with their knives.
+
+  The ring that cracks. It will happen in the third week of your first winter, with a sound like a stick broken over a knee, and the hoop will fall in two on the floor. Do not mourn it. A ring cracks because the spruce was cut in the sap or dried too fast by the stove, and a cracked ring is firewood and a lesson. Burn the one and keep the other.
+
+  ---
+
+  The finishing. The slices come off the ring as flat as a coin and shaped only round the edge. The girls round the backs, part the legs with a knife-point, put an ear on each, and paint, and set them out in rows on the drying-board by the stove. A box of forty beasts and two people sells as an ark in Nuremberg for more than we see in a month.
+
+  Winter. From All Saints to Lent the stream freezes and the mill stands, and the family works in the stove-room at the bench: the men cutting blanks, the women painting, the youngest sweeping the shavings into the stove. Work while the window is light, which in December is five hours, and spend the dark on the sorting and the counting. Nothing is lost by a winter that is spent on the counting.
+
+  What the buyer pays. He comes up from Olbernhau after the harvest with his cart and his book, and pays by the Schock, and says every year that the Grünhainichen people are cheaper. They are not. He pays nine Groschen the Schock for horses and seven for sheep, and sells them in Nuremberg as carved one by one, from the mountains, by poor people. Two of those are true.
+
+  The fairs. Twice in the year the buyer sends word that he is going to Leipzig, at Easter and at Michaelmas, and we must have the Schocks counted and tied by then, in straw, in the crates his man brings up from Olbernhau. A box that comes to the fair short by one Schock is paid for by the Schock it holds, and the buyer will say nothing of it until next year. Count twice. Count the second time aloud.
+
+  Sunday. We do not turn on Sunday, nor sell. After church the buyers’ wives sometimes come to look at the work, and the girls put their best beasts on the window-sill, where the sun finds them. The pastor of Seiffen preaches every September on the sin of sloth and the virtue of the shavings, and the family sits in the third pew and is not offended, having heard it.
+
+  Where the money goes. A third to the mill and the wood-merchant, a third to the table, and the rest in the pot behind the stove for the day the buyer is late, which comes every third year. Never lend from the pot. Your uncle lent from it once, to a cousin, and the family has not seen either since.
+
+  What he does not know. He thinks we carve them one at a time. Let him. A man who knew how quickly a ring is split would pay for the splitting and not for the horse. But never cheat him on the paint, or on the count, and never sell him a cup too shallow. Your first ring will come apart in your hands. So did mine. Turn another.

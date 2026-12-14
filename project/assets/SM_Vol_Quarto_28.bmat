@@ -1,0 +1,29 @@
+{
+  "bmat": 1,
+  "base_color": [
+    0.6205,
+    0.4812,
+    0.3815
+  ],
+  "base_map": "",
+  "normal_map": "",
+  "normal_scale": 1.0,
+  "orm_map": "",
+  "roughness": 0.5,
+  "metallic": 0.0,
+  "occlusion_strength": 1.0,
+  "emissive": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "emissive_strength": 1.0,
+  "emissive_map": "",
+  "uv_scale": [
+    1,
+    1
+  ],
+  "wrap": "repeat",
+  "source": "model.glb : MM_binding_placeholder",
+  "cast_shadows": true
+}

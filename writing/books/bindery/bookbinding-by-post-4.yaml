@@ -1,0 +1,73 @@
+schema: 2
+id: bookbinding-by-post-4
+kind: book
+status: draft
+title: "Bookbinding by Post: A Course in Four Lessons, with the Student’s Returns, Part 4"
+spine: "BOOKBINDING BY POST · 4"
+author: "the Guild of Hand Binders, Edinburgh"
+date: { year: 2128, display: "Edinburgh and Tampere, 2128" }
+
+stratum: 3
+divergence: { year: 2079, point: "Grown leather makes covers that form themselves, the last binding schools close, and hand binding survives only as a small guild's postal course." }
+class: 6
+division: 70
+mark: POS
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [21, 14.8, 0.7]
+  mass_kg: 0.1
+  binding: "lesson-book in plain grey card wrappers printed with the Guild’s thimble mark, stitched through the fold with a three-hole pamphlet stitch; the student’s return letters sewn in at the back on a cheaper, yellower paper, and a note in another hand held to the first leaf with a brass paper-clip gone dull; the book number and the volume’s figure after it (4.1 to 4.19) in black on a small paper plate at the head of the spine"
+  cover: "Plain mid-grey card printed in black with the thimble in its ring and LESSON FOUR, cleaner than the others, as if it waited a while before it was posted. A dull brass paper-clip on the top edge holds a small white card written in a large, careful, unpractised hand. Across the back wrapper, a Finnish stamp of a lake and a pencilled ‘thank you’ in a smaller hand. A small paper plate at the head of the spine with 4 and the volume’s figure."
+  condition: sound
+  colour: "card grey"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: bookbinding-by-post, index: 4, of: 4 }
+room: bindery
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  **LESSON FOUR. A Book of Your Own.** Make a book. Choose the paper, the thread, the boards and the covering, and what goes in it, or nothing, so that someone else may fill it. There are no instructions in this lesson. That is the instruction. Send it to the Guild for marking if you like, or do not. A book that has gone to its reader has been marked enough.
+
+  *Clipped to the lesson, in another hand.* Dear Mrs Lehtinen, I write for the Guild. Isobel Mair asked that your course be finished, and that the fourth lesson be marked by whoever was in the hall. That was me. I have been a member eleven years and have never marked anything. Forgive the hand. Duncan Lennie.
+
+  *Student’s return.* Dear Mr Lennie, thank you. Here it is. It is small, the size of my hand: forty pages of the good paper, folded with the bone, five sections, sewn on two tapes. Every section is the right way up. I checked each one twice and then had Senni check it, and she checked it three times, to be better than me.
+
+  I should say how long it took to choose the paper. It was three weeks. I took every sheet in the cupboard out and held it to the lamp, and in the end I used the pale grey from Lesson Two, the one I spoiled the first time with paste, because there was exactly enough of it left and because it knows what I did to it. Senni says that is not a reason. I said it is the only kind of reason a book has.
+
+  Rounded and backed on the kitchen table, with the couple from downstairs in their coats again. Boards a little thinner than the lesson’s, because it is for a hand that is nine. Covered in what was left of the goat, which was not enough, so the spine is goat and the sides are the mustard paper, and it looks meant.
+
+  The goat was the end of the skin you sent for Lesson Three, kept all this time in the airing cupboard with the towels. When I took it out it had kept the shape of the towels, and I had to ask Senni’s grandmother how one irons leather. She said one does not. We put it under the dictionary for a week, and the dictionary, I think, learned something.
+
+  The headcaps stood this time without my thumb. There is a flat place at the tail of the front joint, where I put the iron on too soon. I have left it. I never did unpick the third section in Lesson One, because Mrs Mair said I would never make that mistake again, and I wanted to see if it was true. It was.
+
+  There is one thing the lessons do not tell you, which is what to do with the evening when the book is done. I sat with it for an hour. The flat is quiet at that time of year, and I could hear the tram bell from the stop three streets away, and knew the number of the tram by its note. I thought of Mrs Mair, and of the stove in the hall you write about, and of what the room must be like when it is full.
+
+  I took it on the number 3 to Hervanta and back, to see how it travelled, the way we used to run a new tram out empty before it carried anyone. It travelled well. A man across the aisle asked what it was. I said a book. He looked at the one in his lap, and then out of the window for the rest of the ride.
+
+  At the depot they asked what I had in the bag. I said a book that I had made. The foreman, who has not read anything since his army service, held it for a full minute with both hands, as you would hold a bird, and gave it back without opening it. He said it was heavier than he thought. I said everyone says that, which is not true, but I wanted him to feel he was the first.
+
+  I left the pages empty. Senni is writing in it, in pencil, what the cat does each day. Most days the cat does nothing, and she writes that down too, very carefully, with the date. She keeps it on her shelf among the two hundred. She says it looks like a mistake there, and she says it the way you would say a good thing.
+
+  Senni’s first entry was: The cat did nothing. Her second was: The cat did nothing, and then it did something, but I was at school. She has since taken to drawing the nothing, which is harder, and which she does with a ruler. I have not told her that a book of nothing is the hardest sort to make, and that she is making it every day.
+
+  I would like to send Mrs Mair the photograph, or the book itself for a week, if that is allowed. Or a letter. Or nothing, if nothing is better. You will know. Please tell her the bone is still at school, and that the teacher asked what animal it was, and that Senni told her it was not a rude question.
+
+  *Marked, in the other hand.* Sewn true. Round good. Shoulders level. Corners honest. One flat place at the tail of the joint. Leave it.
+
+  I read your letter to Isobel on the Thursday, in the hall, with the stove smoking. She asked me to read the part about the cat twice. Then she asked me to write to you that you have finished the course, and to send the certificate in the Guild’s way.
+
+  The Guild has had four hundred and six students by post since the course began, and you are the first from Finland and the first to have run a tram. The members agreed that it should go in the minutes, and in the minutes it has been put, in a hand worse than mine, which is saying something. The treasurer wishes me to say that your Finnish stamp was the best we have had.
+
+  The certificate is enclosed. It is one sheet of the Guild’s paper, folded once, the fold pressed with the bone, away from me, as if I were smoothing a cat that does not like me. I have not had a cat. I think I have the idea.
+
+  I have put in with the certificate the Guild’s small pewter thimble, which we give at the end of the course. There was one left in the tin, and it is yours. It is for the thumb you put the needle through in Lesson One, if you did, and I think you did. Do not wear it. Keep it on the shelf, between the two hundred, where it will look like a mistake.
+
+  That is the whole of this course. The Guild meets on Thursdays. If you are ever in Edinburgh, come to the Cowgate and bring the book with you, and we will pass it round, and nobody will say anything about the tail of the joint.
+variants:
+  - paragraph: 14
+    text: "*Marked, in the other hand.* Sewn true. Round good. Shoulders almost level. Corners honest. One flat place at the tail of the joint. Leave it."

@@ -1,0 +1,87 @@
+schema: 2
+id: the-annals-of-the-hall-of-the-exchequer
+kind: book
+status: draft
+title: "Annals of the Hall of the Exchequer"
+title_original: "Annales aulae scaccarii"
+spine: "ANNALES"
+author: "The Exchequer of the Unending Survey"
+date: { year: 1625, display: "the Hall of the Exchequer, Westminster, from the Survey’s first year to its 540th" }
+
+stratum: 4
+class: 9
+division: 10
+mark: ANN
+form: ""
+
+language: latin
+physical:
+  dimensions_cm: [42, 18, 6]
+  mass_kg: 8.5
+  binding: "five tall, narrow lead-cased ledgers, one to each volume; oak boards under sheet lead hammered over the edges, the first and last years of each written down the fore-edge in ink on the bare lead, the ink of the earliest gone brown; each stamped ANNALES, with its volume numeral (1 to 25) punched small beneath, the five alike but for the years on their fore-edges"
+  cover: "A tall, narrow lead-cased ledger, dull grey, dented along its foot where it has stood and been set down a great many times. Down the fore-edge, in ink straight on the lead, two years are written, one above the other, the upper in brown ink and the lower in black. Stamped near the head of the front board in square capitals: ANNALES, and beneath, small, a punched numeral."
+  condition: worn
+  colour: "lead grey"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: immovable
+    trigger: carry
+    ends: counter:levitate
+    note: "Five hundred and forty years of a hall, a line or two a year. It bears down on all of them."
+yield: { read: 4, shelve: 1 }
+room: lead-stack
+found_in: chronicle-stacks
+tells: [immovable]
+
+text: |
+  **ANNALS OF THE HALL OF THE EXCHEQUER,** from the first year of the Survey, a line to a year where there is a line to write. Where a year has none here, it had nothing the Hall thought worth the annal. That is entered in the year’s own volumes.
+
+  The first year. The description of the land made, and brought to the Treasury in a chest, and not closed. The second year. The chest found too small. The fifth year. The commissioners sent round again. The ninth year. A second chest, and the floor beneath the chests remarked on.
+
+  The twelfth year. A third chest, and a fourth. The twentieth year. The chests given a room of their own. The 31st year. The room given a second room. The 40th year. The beasts of the realm entered by name where they have names, and by colour where they have none.
+
+  The 47th year. The roll of the beasts found to want a roll of its own, and given the east end of the room. The 55th year. A boy taken on to carry sand to the desks, which was a post before the year was out. The 63rd year. The Hall’s first stair, of seven steps, built to the upper chamber, and the steps counted.
+
+  The 80th year. One ploughland found to need a volume that two men must drag. The 100th year. The Treasury’s chests brought down to the Exchequer at Westminster, by water, and the boats sit low. The 104th year. A boat sits so low that the clerks walk beside it on the bank.
+
+  The 112th year. A well sunk in the yard for the clerks’ water, the earth from it entered, being land. The 120th year. The chests found to have been counted twice in the hundredth year, and both counts kept. The 126th year. The soil under the south side remarked on, and a plank laid under each desk-foot, and the planks entered.
+
+  The 130th year. The floor of the Hall found down a finger’s breadth on the north side, by a clerk who dropped his pen and watched it roll. The 135th year. Again. The 150th year. The floor no longer remarked on, being entered daily.
+
+  The 155th year. The Hall’s winter candles reckoned, and found to have been entered by the very clerks they lit. The 170th year. The north windows glazed, at the Barons’ charge, each pane entered, and the weather on it. The 188th year. The first boys taken from the clerks’ school to a bench of their own at the foot of the north side.
+
+  The 162nd year. New roof beams of oak from the king’s woods, the old being found to bow under their own entries. The 200th year. The beasts’ breath remarked on and not yet entered. The 214th year. A dry summer, and more dust entered than in any year since the hundredth.
+
+  The 222nd year. The Hall’s pigeons, which nested in the new roof beams, entered by the clerk of the beasts, and thereafter every year. The 228th year. A wet harvest through the shires, and the returns coming in late, and a good deal of the Hall’s floor entered as damp.
+
+  The 233rd year. The Instruction of Coin, every coin to be entered at every hand it passes. The record of one market day at St Ives found heavier than its silver. The 240th year. The Instruction of Breaths. The 250th year. Desks added on the south side.
+
+  The 258th year. A second well sunk, the first being found to be entered faster than it filled. The 262nd year. The clerks’ first dining-hall built at the east end, with a roof of its own and tables for forty.
+
+  The 264th year. A frost that froze the ink in the wells. The clerks breathed on their pens to thaw them, and the breath was entered, and the pens. The 289th year. The ledger-ways laid from the shires to the Hall, of oak, with marked bridges for the wains.
+
+  The 291st year. The marks cut on the first bridge-posts of the ledger-ways, and the carters taught to read them. The 298th year. The wains entered at the gate each time they came in, by a clerk with a stool, and the stool found sinking at the gate by the year’s end.
+
+  The 303rd year. The Instructions to Clerks issued for the ninth time, and read on every clerk’s first morning. The 308th year. A new roof begun over the Hall, of oak, to stand on no pillars, so that the desks may run the whole floor. The 316th year. The roof finished. The desks run the whole floor.
+
+  The 317th year. The new roof’s first winter, and no leak found in it, which was entered, there being nothing else to enter of it. The 318th year. The desks of the whole floor numbered afresh, from the north wall, and the numbers painted on the boards.
+
+  The 319th year. The Ordinance of Thoughts read in the Hall at first light. By dinner the Hall held more volumes than it had held at breakfast in its whole first century. The 320th year. The south side’s desks found too few, and doubled.
+
+  The 328th year. The Hall’s doors widened for the wains, and the posts of the gate entered at their new width. The 335th year. The first chest of the Treasury opened in the presence of the Barons and found to contain what had been put into it, and entered.
+
+  The 340th year. Every volume to be cased in lead, from the first chest onward, by order. The 345th year. The plumbers in the Hall all summer. The 360th year. The towns’ ledger-houses full, and their volumes on the ground floors of their streets.
+
+  The 372nd year. The stair to the upper chamber relaid in stone, the oak having bowed. The 377th year. The clerks’ dining-hall found too small, and the dinner taken in two sittings, each sitting entered at its eating.
+
+  The 400th year. Bread and cheese given to every clerk in the Hall for the four hundredth year, and entered with each clerk eating it. The 419th year. Props set under the north side of the Hall. The 450th year. Props set under the props.
+
+  The 460th year. The cold of the south side’s flags remarked on by the Barons, and mats of rushes laid there, as upon the north side, under every desk. The 470th year. The rushes changed at Michaelmas, and the old rushes entered going out. The 489th year. A physician engaged for the Hall at the Barons’ charge, and a clerk lent him to enter his notes.
+
+  The 496th year. The roads into Westminster worn down to hollow-ways a man’s height deep, so that the wains come in below the fields and the carters see only the hedge-roots. The 500th year. The Hall entered for its five hundredth year, the entry weighing more than the Hall did in its first.
+
+  The 501st year. The possible thoughts of the people of Middlesex entered for the first time, by order, at the south side’s desks, which were found too few by evening. The 520th year. Middlesex’s possible thoughts found to outweigh Middlesex.
+
+  The 540th year. Nothing remarked on. This volume full. Continued in the next.

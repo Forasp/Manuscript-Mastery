@@ -1,0 +1,87 @@
+schema: 2
+id: a-dialogue-concerning-the-survey
+kind: book
+status: draft
+title: "A Dialogue Concerning the Survey, Between a Master of the Exchequer and His Pupil"
+title_original: "Dialogus de descriptione"
+spine: "DIALOGUS"
+author: "A master of the Exchequer of the Unending Survey"
+date: { year: 1180, display: "Westminster, in the Survey’s 95th year" }
+
+stratum: 4
+class: 3
+division: 20
+mark: DIA
+form: ""
+
+language: latin
+physical:
+  dimensions_cm: [20, 14, 5]
+  mass_kg: 4.5
+  binding: "the first of twenty-five small lead-cased books, a twelfth-century schoolroom copy: oak boards under sheet lead hammered over the edges, the quires written in a plain schoolroom hand with the pupil’s questions in red and the master’s answers in brown-black; stamped DIALOGUS, with the volume numeral punched small beneath (1 to 25); the five alike but for the numeral, the fifth a little thinner, its last quire short"
+  cover: "A small, plain lead-cased book, dull grey, its lead hammered tight over the edges of the boards and dented at one corner. Stamped in square capitals across the front: DIALOGUS, and beneath it, punched small, a single arabic numeral. A fore-edge of soft brown parchment shows between the boards, with a thin line of faded red where a question begins. The dust on it lies flat and does not stir."
+  condition: sound
+  colour: "lead grey, faded red"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: immovable
+    trigger: carry
+    ends: counter:levitate
+    note: "A master explains to a pupil why nothing may be left out. It was a good explanation. It left nothing out."
+yield: { read: 4, shelve: 1 }
+room: lead-stack
+found_in: long-stair
+tells: [immovable]
+
+text: |
+  PUPIL. Master, the Barons are at the cloth under the window. What is it for? MASTER. It is chequered like a board for a game, and counters are moved on it so that a man who cannot read figures may watch a sum made. The sheriff watches his debt grow in counters, and does not enjoy it.
+
+  PUPIL. And the sticks the clerk is cutting? MASTER. Tallies. He notches the sum into a hazel stick and splits it down its length. The sheriff takes one half home and we keep the other. When the halves are matched the notches meet, and nobody can argue.
+
+  PUPIL. What is the upper Exchequer, and what the lower? MASTER. Below, the silver is counted and assayed and the tallies are cut. Above, at the cloth, the Barons reckon it against the description. Below is the coin. Above is what the coin ought to have been.
+
+  PUPIL. What is the description? MASTER. The book of every manor in the realm: who holds it, how many ploughs, how much wood, how many swine, and what it was worth in King Edward’s time and is worth now. The king’s commissioners made it, and are still making it.
+
+  PUPIL. How old is it? MASTER. Ninety-five years this Michaelmas. In other kingdoms a survey is a thing that ends. Here the Barons found that the moment it ended a calf was born somewhere, and the survey was wrong. So it does not end, and it is never wrong. A survey closed has left something out.
+
+  PUPIL. What is King Edward’s time? It is on every leaf. MASTER. The time before the description, when the old king held the realm. PUPIL. But no man living saw it. MASTER. No. We enter what was sworn of it, and what was sworn of the swearing. It is the one thing in the book that does not change, so it is the thing we are surest of.
+
+  PUPIL. Why do the clerks enter one another? MASTER. The Hall is a place in the realm, and the clerk is in it, and holds a desk, a stool and a pen. Shall the description enter a mill and not the clerk? He would be the only man in England left out, and he would know it.
+
+  PUPIL. Who enters you, master? MASTER. The clerk at the desk by the stair, every morning, while I take off my cloak. He is a careful man. Last week he entered that my cloak was worn at the cuffs. My wife has mended them, and that is entered too.
+
+  PUPIL. Why are the rolls so heavy? It took two of us to bring the rolls of Essex up the stair, and they are only parchment. MASTER. Because they are the description. PUPIL. That is not an answer. MASTER. It is the one I was given when I asked it at your age, and I have not found a better.
+
+  PUPIL. What is entered now that was not entered at first? MASTER. At first, the land: ploughs, wood, meadow, mills and swine. Within five years, the hives, the hens and the miller’s dog. In my father’s time, the children by the head and the ages of the oaks. In mine, the depth of every well and the teeth of every horse.
+
+  PUPIL. Are the questions ever fewer? MASTER. Never. A question asked is asked again next year, for the answer may have changed. A manor with nothing new in it is entered as a manor with nothing new in it, which takes a leaf.
+
+  PUPIL. Where are the rolls kept? MASTER. In the Hall, and in the chambers round it, and in the new chambers the Barons have ordered along the river side. The floor of the old chamber has been boarded twice since I came. The carpenters say it is the damp. The carpenters are entered, and the damp.
+
+  PUPIL. What happens to a man who hides a calf from the commissioners? MASTER. The calf is entered, and the hiding, and the man, and the hiding-place, which is generally his neighbour’s byre. He pays his fine and is no worse off than if he had said so, except in the ledger.
+
+  PUPIL. Is it a fault to leave something out? MASTER. It is not a fault. It is a hole. A wrong entry can be corrected next year; a hole cannot be found, being nothing. That is why the clerk who finds nothing enters that he found nothing.
+
+  PUPIL. Who are the commissioners, master? Are they the Barons? MASTER. They are the Barons’ riders: a bishop, a lay lord and a clerk go out together, so that no one of the three can say the others saw nothing. They lodge at the abbey nearest the manor, and the abbey’s beds are entered, and the bishop’s snoring, which the clerk says is the longest entry of the circuit.
+
+  PUPIL. And the rolls, what are they made of? MASTER. Sheepskin, cut in strips and sewn head to tail, a strip to a manor and a roll to a shire. A roll of Essex, unrolled, would reach from the Hall to the river stairs. The sheep that gave the skin are in the description of their own manor, so that the roll holds the flock that made it.
+
+  PUPIL. When do the sheriffs come to the cloth? MASTER. Twice in the year, at Easter and at Michaelmas, and each comes in his turn, with his tallies in a bag and his excuses in his face. The sheriff of Kent has never once been early. It is entered, and in ninety-five years the entry has not wanted for company.
+
+  PUPIL. If two clerks enter the same thing and differ, which is right? MASTER. Both are entered, with the difference, and the third clerk who looks at the thing is entered too. The Barons then take the older roll, unless the younger has been sworn. An oath is a heavier entry than a guess, though a guess may be the truer.
+
+  PUPIL. Who swears for a manor? MASTER. Twelve men of the hundred, the oldest that can be found who are still able to stand, with their hands on the book. They are entered as they swear, each in the place he stood, and the one at the end, who is always the youngest, is entered looking at his shoes. Their oath goes in with the manor, and then the manor goes in with the oath.
+
+  PUPIL. Does the description enter the sea? MASTER. It enters the shore to the wrack-line, and the weirs set in the shallows, and the tide coming and going, a tide being a thing that returns to the same place and so may be depended on. Past the wrack-line the Barons rule that it is not the realm. The fishermen say it is, since they go and fetch the herring out of it, and the clerk enters that they say so.
+
+  PUPIL. Is the king entered? MASTER. His hawks are entered, and his horses, and the swans of the Thames, and the roof of this Hall, which is his. He is entered as a tenant of no one, which is the shortest entry in the book and the one the clerks take the most trouble over. When he comes to the Hall the porter enters him at the door, the same as a miller.
+
+  PUPIL. What is entered when a man dies? MASTER. His holding is entered as vacant, and the day, and the heir who comes forward to take it, with his age, and what he gave for the right. The churchyard is entered as a field, with so many graves in it and the names on the stones, and the yew. A man may leave the description but he does not leave the roll.
+
+  PUPIL. How long before I am a clerk? MASTER. Seven years at the low stool, the first of them entering sheep. In the third year you will enter your first mill, and in the fifth your first quarrel. Your first year at the stool is entered already, I am told, by the clerk who will enter you, whom you have not yet met.
+
+  PUPIL. And the porter, master, is he entered? MASTER. Every morning, at the gate, going in, by the clerk who sits there on purpose. He is entered with his keys, his cough, his cap and his opinion of the stair. The opinion is the longest part, and is entered the same every morning, which is the only entry in the Hall that has never needed correcting.
+
+  PUPIL. Master, will anything ever be left out? MASTER. No, child. Not a calf, not a hen, not you. Now go down for the rolls of Kent, and take the porter with you, and mind the stair. The porter says it has begun to give.

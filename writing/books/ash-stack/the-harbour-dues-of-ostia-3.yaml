@@ -1,0 +1,76 @@
+schema: 2
+id: the-harbour-dues-of-ostia-3
+kind: book
+status: draft
+title: "The Harbour Dues of Ostia, Part III: the Third Roll, Writing"
+spine: "OSTIA"
+author: "The harbour office at Ostia"
+date: { year: 142, approx: true, display: "Ostia, about the 190th year of the Fire; in three rolls" }
+
+stratum: 4
+class: 3
+division: 30
+mark: HAR
+form: ""
+
+language: pyre-script
+physical:
+  dimensions_cm: [30, 6, 6]
+  mass_kg: 0.25
+  binding: "the third of three rolls of thick brown papyrus, on a plain wooden rod, written in the close columns of a harbour office with the rulings set out to the right; a parchment tag hanging from the rod reads OSTIA, with the roll’s number 3 beneath; the outer turns darkened, the edges charred black and smouldering, the rod-ends glowing like coals"
+  cover: "A fat roll of thick brown papyrus on a plain wooden rod, its outer turn dark and written close in tidy official columns whose letters waver off the surface like heat over a quay. A small parchment tag on a thong hangs from the rod, lettered OSTIA with a numeral three beneath. The long edges are charred black, glowing red at every crack, the knobbed rod-ends glow like coals, and a thread of smoke lifts from it whenever it is stirred."
+  condition: worn
+  colour: "brown"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: hot
+    trigger: carry
+    ends: counter:douse
+    note: "Too hot to hold, though it is only a harbour roll: the hand lets go at once, and it lies where it falls. Douse it, and it can be carried."
+yield: { read: 3, shelve: 1 }
+set: { id: the-harbour-dues-of-ostia, index: 3, of: 3 }
+room: ash-stack
+tells: [hot]
+
+text: |
+  **The Dues of the Harbour at Ostia**, in the hundred and ninetieth year of the Fire. *The Third Roll: writing.* Added to the dues since the Throne’s Censor took his table by the customs shed, after the libraries of the city were given. To be read aloud to every master before his ship is cleared.
+
+  Every written thing landed at Ostia is the Throne’s, and is declared at the Censor’s table before any goods are cleared. Writing pays no due, for it is not bought: it is given. The Censor thanks the master for it, and that is the whole of the due.
+
+  What is writing, for this roll. A book or a roll is writing, and so is a single sheet. An account is writing, and a contract, and a list of what a man’s wife wants from the city. A letter carried for a friend is writing. A label on a jar is not, nor the potter’s stamp, nor a ship’s name cut on her stern.
+
+  A sailor’s letters from his wife, carried in his tunic: writing; declared. He may sit at the table and read them through once before they are given, and the Censor will wait. Most read them twice, and the Censor waits for that too. It is the courtesy of the table, and not a right.
+
+  The ship’s own papers are writing. The master’s list of his cargo is read by the Censor at the table, and given; the Censor then tells the clerk what it said, the clerk cuts the master a tally of it, and the cargo is cleared by the tally. Masters are asked to have their cargo by heart. The good ones do already.
+
+  Ballast of old letters is no longer allowed. Packing of old papyrus about the jars is writing, every scrap, and is unpacked at the table, which is slow; masters are asked to pack in straw. A ship that comes in with her jars packed in old accounts will lie at her berth, at her own cost, until the Censor has read them all.
+
+  A passenger who declares a book he has not finished may finish it at the table, if his ship’s stay allows, and the Censor will read it after him. The office keeps two stools by the table for the purpose. They are seldom empty, and the passengers sitting on them are not to be spoken to.
+
+  Blank papyrus is goods, and pays by the first roll. A roll with one line written on it is writing, the whole roll, for the Censor does not cut a roll. Merchants who send blank should see that their clerks do not try their pens on the outer sheet, as clerks will.
+
+  Writing found aboard after a ship is cleared is declared late, and the master pays his berth for every day the Censor takes to read it. Writing found in a sailor’s bedding is the sailor’s fault and the master’s cost. Writing found in the bilge is to be dried in the yard first.
+
+  The Censor reads at the table by day. What he has read he gives at the brazier in the yard behind the customs shed, in the evening, when the quay is quiet. Masters and crews are not to stand in the yard while he does it, nor to ask him afterwards what was in their letters, which is theirs to remember and his to know.
+
+  A master who says his writing is his own is answered courteously: it was, until it was landed. A master who says he will take it back to sea with him is answered that he may, if it has not yet been landed. It is landed when it is on the quay, and the quay begins at the top of the gangway.
+
+  Writing in a tongue the Censor cannot read is writing all the same, and is declared. It is not given, for a Censor does not give what he has not read, and the office keeps it in the shed until a man who can read it has been found. A ship that lands such writing may sail without it, and the master is asked to tell the clerk where he may be found.
+
+  A wax tablet is writing, the whole of it, with its frame and its cord, and so is a tablet whose wax has been smoothed over for a fresh lesson. A tablet with the wax smoothed bare is not writing, and is returned, with a remark about the wax. Masters with children aboard are asked to say so at the table, and not to be surprised by the remark.
+
+  Notches on a tally-stick are not writing, nor the marks a carter cuts on his shafts, nor the names that sailors scratch on the shed wall with a nail. The office asks that the wall be left as it is, the clerks having given up reading it, most of it being the same four names. The Censor has said that he has no objection to the wall, and that a name is not a book, though some of the names are longer than others.
+
+  What a man has by heart he lands with, and is not asked. A song learned at sea, a prayer, a list of ports in their order, his wife’s message for her sister: none of these is writing, though any of it may be said at the table if the master chooses, and the clerk will not write it down. The Censor will hear a song through, if the tide allows, and say thank you.
+
+  A ship’s boy who has been taught his letters by the master is not examined by the clerk, whatever he can read. A boy who reads the labels on the jars aloud on the quay is to be hushed, as it draws a crowd. If he reads a letter aloud, the Censor takes it from him at once and thanks him, and the boy is given a fig.
+
+  The Censor’s table sits from the second hour to the ninth, and a ship that comes in after the ninth waits at her berth for the morning, with the master’s writing in his own chest and the clerk’s seal on the lid. A ship of the Throne is read at once, by lamp, and the Censor will stay at the table until the last roll is done. Masters who come in at night are asked to be patient with the clerk, who has been told that he may not sleep at the table, and does.
+
+  A master whose crew has lost a man at sea declares the man’s letters like any other, and the Censor reads them standing. He gives them in the evening with the rest. The rule of the yard stands, but a master who brings such letters may wait at the gate of the yard, outside it, and will not be sent away. The clerk asks only that he give the man’s name at the table, so that it is known whose they were.
+
+  Gifts. A master may not give the Censor a gift, and a cup of water is not a gift, nor is a fig, though figs have been tried. Bread offered at noon is a courtesy, the Censor reading through the noon hour and the quay being far from the cook-shops. He has been given a great many figs, and has never once said that they were not good.
+
+  Here ends the third roll, and the dues of the harbour at Ostia. This roll is writing, as the other two are, and is the Throne’s; it is lent to the office for its work, and will be given when the dues are changed. Read at the shed, at the quay and at the Censor’s table, in the hundred and ninetieth year of the Fire.

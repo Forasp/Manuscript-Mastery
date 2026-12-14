@@ -1,0 +1,260 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_Bookcase_Standard_Back",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.47,
+        1.0175,
+        0.006
+      ],
+      "pos": [
+        0.0,
+        1.1175,
+        -0.006
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_Standard_Cornice",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.499,
+        0.0575,
+        0.195
+      ],
+      "pos": [
+        0.0,
+        2.1925,
+        -0.195
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_Standard_Plinth",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.47,
+        0.05,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        0.05,
+        -0.18
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_Standard_Shelf0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.47,
+        0.0125,
+        0.177
+      ],
+      "pos": [
+        0.0,
+        0.1125,
+        -0.189
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_Standard_Shelf1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.47,
+        0.0125,
+        0.177
+      ],
+      "pos": [
+        0.0,
+        0.4975,
+        -0.189
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_Standard_Shelf2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.47,
+        0.0125,
+        0.177
+      ],
+      "pos": [
+        0.0,
+        0.8825,
+        -0.189
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_Standard_Shelf3",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.47,
+        0.0125,
+        0.177
+      ],
+      "pos": [
+        0.0,
+        1.1925,
+        -0.189
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_Standard_Shelf4",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.47,
+        0.0125,
+        0.177
+      ],
+      "pos": [
+        0.0,
+        1.5025,
+        -0.189
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_Standard_Shelf5",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.47,
+        0.0125,
+        0.177
+      ],
+      "pos": [
+        0.0,
+        1.8125,
+        -0.189
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_Standard_Shelf6",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.47,
+        0.0125,
+        0.177
+      ],
+      "pos": [
+        0.0,
+        2.1225,
+        -0.189
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_Standard_SideL",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.015,
+        1.0675,
+        0.18
+      ],
+      "pos": [
+        0.484,
+        1.0675,
+        -0.18
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_Standard_SideR",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.015,
+        1.0675,
+        0.18
+      ],
+      "pos": [
+        -0.484,
+        1.0675,
+        -0.18
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

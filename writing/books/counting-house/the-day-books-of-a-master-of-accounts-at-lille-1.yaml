@@ -1,0 +1,78 @@
+schema: 2
+id: the-day-books-of-a-master-of-accounts-at-lille-1
+kind: book
+status: draft
+title: "The Day-Books of a Master of the King’s Chamber of Accounts at Lille, Part I"
+title_original: "Journaux d’un maître de la Chambre des comptes du Roi à Lille, I"
+spine: "COMPTES"
+author: "Jehan Cadart, master of accounts"
+date: { year: 1524, display: "Lille, 1524" }
+
+stratum: 2
+divergence: { year: 1477, point: "Charles the Bold wins at Nancy and lives; the lands of Burgundy are made a kingdom between France and the Empire." }
+class: 3
+division: 35
+mark: CAD
+form: q
+
+language: french
+physical:
+  dimensions_cm: [31, 22, 4]
+  mass_kg: 1.5
+  binding: "a quarto day-book in black leather over boards, two brass clasps on black straps, a small flint-and-steel stamped in gilt on the front; COMPTES in gilt on the spine, and the volume number (1.1 to 1.20) in arabic on a small plate at the head of the spine"
+  cover: "Black leather over heavy boards, rubbed to a dull brown along the edges where a master’s sleeves have dragged across it for a year. In the middle of the front a small gilt flint-and-steel, the King’s badge, no bigger than a thumbnail. Two brass clasps on black leather straps, one of them restitched in a darker thread. COMPTES in gilt on the spine; a small brass plate at the head carries the volume number."
+  condition: sound
+  colour: "black"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+set: { id: the-day-books-of-a-master-of-accounts-at-lille, index: 1, of: 3 }
+room: counting-house
+tells: [imprint-wrong]
+
+text: |
+  *The Receivers of the Somme Towns.* The day-book of Jehan Cadart, master in the King’s Chamber of Accounts at Lille, for the year of grace 1524: the accounts heard before me, and what was said at the hearing that the account does not say. The Somme towns came first this year, the river having been unkind to them.
+
+  The receiver of Péronne presented his account for the year with no vouchers, the river having taken them in March. He wept, which is not a voucher. We sent two clerks to Péronne to ask the miller, the bargemen and the toll-house cat what was paid. The miller remembered everything. The account was passed, a little short.
+
+  Of the miller, since the clerks came back full of him. He keeps no book, but he could say every toll paid at his weir since Candlemas, barge by barge, standing in the mill door floured to the elbows. The receiver’s memory and the miller’s differed by four livres and some sous. The Chamber ruled for the miller, and the receiver paid gladly.
+
+  Of the presses under the roof, where the vouchers go. They are tied by town and by year, and the oldest lie at the back where the damp is. Every fifth summer the clerks carry them down to the great hall and spread them on the floor to air, and for a day the masters step between the town of Péronne and the town of Roye in their good shoes. At the last airing a bundle of Abbeville was found nibbled by a mouse, which the clerks entered as a loss, and the mouse, so far as I know, has not appealed.
+
+  ---
+
+  How an account is heard, set down for my own use, since my eyes are not what they were. The receiver stands. The clerk of the Chamber reads each item aloud. The receiver hands up the voucher for it. I look at the voucher and then at the receiver, in that order. If both are good the clerk writes *passed*; if not, *in suspense*.
+
+  A receiver whose item is in suspense goes down to the inn in the Grand-Place and thinks about it. Most of them come back the next morning with the voucher, which was in a coat at home all along, or with the money, which was somewhere else. A few come back with a better story. The Chamber hears it.
+
+  The receiver of Amiens brought his vouchers in a leather bag, every one folded the same way, and the clerks were suspicious at once. But they were good, every one, even the voucher for the candles burned while he copied them. He is a careful man with a careful wife, who folds. Passed entire, the first account this year.
+
+  The receiver of Ham presented his account in verse, or what he took for verse: every item rhymed, or was meant to, and the vouchers had to be found by ear. The clerks, who are not men of letters, disliked it very much, and the vouchers were all there. I told him that the Chamber is not a court of poets. He said he had found it easier to add what scanned. Passed, with a note that the next account is to be in prose.
+
+  The receiver of Nesle accounts for a new roof on the market hall, and for a corn-measure, the old one having split. The Chamber asked to see the old measure. It came to Lille on a cart, a hollowed oak of a bushel, cracked down one side, and was set on the table before the masters, who looked at it with the respect due to an item. The new measure was tried against the standard of Lille with a bag of millet and found to hold a handful more, which the town will have to explain to its bakers.
+
+  ---
+
+  The receiver of Saint-Quentin had taken part of the town’s dues in French crowns, the merchants coming up from Noyon with nothing else, and had reckoned them into the King’s money at the Paris rate, which favours Paris. We reckoned them again at the Lille rate, which favours the King. The difference was nine livres. He paid it with a face like the Somme in March.
+
+  The receiver of Abbeville came with a goose under his arm, for my wife, he said. The ordinance forbids a master to take anything from a receiver whose account is to be heard, and I told him so. He said the goose had not been told. The goose went home with him. The account was heard, and was good, and I think of the goose still.
+
+  The receiver of Roye is new, the old one having died at Christmas, and his son brought the father’s account. He had sat up a month of nights putting the papers in order, and they were in order. One item, forty sous to a carter, the father had marked *for the horse, not the man*. We passed it. The son said he would ask the carter.
+
+  The receiver of Doullens had been robbed on the road to Arras of the town’s dues for the quarter, carried in a purse at his belt. He had the robber’s description and the hour, and a bruise to prove it, and the Chamber required the sworn word of two witnesses that the road was the road to Arras. The robber, a day-labourer of Frévent, was taken in July, and the greater part of the purse was found; the receiver made up the rest himself, on the ground that he had been seen to be robbed and that it was untidy to be believed so easily.
+
+  The receiver of Montdidier is a woman. Her husband, the receiver, died at Candlemas, and the Chamber confirmed her in the office until the King’s pleasure should be known, she having kept his books for nineteen years and being able to say what was in them. She stood to be heard in a black gown with the vouchers in her apron, and corrected the clerk’s reading twice. In the first correction she was right. In the second she was right also, and the clerk went out for some air.
+
+  The receiver of Saint-Riquier, which is an abbey town, accounts for the market dues and not for the abbey’s own, and the abbot sent a monk with the abbey’s books to show that the two are not to be confused. The monk read his brother’s figures, and the Chamber read the town’s, and the two did not meet, and nobody was embarrassed but the monk. I gave him a cup of wine in the Chamber’s kitchen, which the ordinance does not forbid, he not being a receiver.
+
+  ---
+
+  Not every account passes. The receiver of the Corbie tolls claimed eighteen livres for mending the toll-house roof. A clerk went to Corbie in the rain and stood under the roof, and came back wet. The receiver repaid the eighteen livres over two terms and kept his office, which is what the Chamber does to a man most years. Nobody is hanged at Lille.
+
+  The farmer of the toll of the bridge at Bray came to the Chamber for relief, the bridge having been carried off in March with the rest of the river’s opinions, so that his takings were less than half of his farm. The Chamber asked who had taken the toll of the ferry that ran in the bridge’s place from March to June. He had. The two sums together came to a little more than the farm, and the farmer, having asked to be let off, was informed that he had made a small profit.
+
+  In August the King’s household lay two nights at Amiens on its way to the coast, and the receiver paid for hay, candles and a new plank in the bridge, with vouchers for all three under the household’s seal, the flint-and-steel. Nobody argues with the flint-and-steel. The Chamber passed the item before the clerk had finished reading it.
+
+  My eyes. I have borrowed a pair of spectacles of Venetian glass from the grandfather of one of my clerks, and tried them on a voucher of Saint-Quentin for a quarter of an hour. They make the figures larger and the receiver smaller, which is the right way round for an accountant and the wrong way for a man who must look him in the face. I have given them back, with thanks. I think I shall want them in another year or two, and shall not say so to the receivers.
+
+  On the eve of Saint Thomas the last of the Somme accounts was closed, and the clerks tied the year’s vouchers in bundles by town, each with its label, and carried them up to the presses under the roof. The receivers have gone home. I walked back along the Deûle, which was frozen at the edges and said nothing, and I took that kindly.

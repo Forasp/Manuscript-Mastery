@@ -1,0 +1,65 @@
+schema: 2
+id: first-philosophy-for-small-minds
+kind: book
+status: draft
+title: "First Philosophy for Small Minds"
+spine: "FIRST PHILOSOPHY FOR SMALL MINDS"
+author: "the Breckland Board of Instruction"
+date: { year: 2151, display: "Swaffham, 2151" }
+
+stratum: 3
+divergence: { year: 2073, point: "Ploughs and mills are given small minds, and farm children are set to teach them manners." }
+class: 1
+division: 0
+mark: MIN
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [24, 17, 1.2]
+  mass_kg: 0.3
+  binding: "two school primers in boards of grown flax-leather, rough, faintly warm and the pale grey-gold of retted flax; the pages fall open by themselves at the last lesson read; the book number in arabic figures on a seed-shaped plate at the head of the spine"
+  cover: "Pale grey-gold boards with a coarse, living grain like combed flax that has grown smooth where small hands hold it, and feel faintly warm, as if someone had just put them down. Printed in plain soot-black capitals: FIRST PHILOSOPHY FOR SMALL MINDS, and beneath it, smaller, BRECKLAND BOARD OF INSTRUCTION. A child’s drawing in the corner of a seed drill with one round eye, looking at a hare. A seed-shaped plate at the head of the spine."
+  condition: worn
+  colour: "flax gold"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: long-stair
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  *For the children of the Breckland farm-schools, who have the teaching of the newly woken machines. Read each lesson aloud in the shed, standing where the machine can see you. Speak evenly. A drill that has just woken thinks that everything is an instruction.*
+
+  **Lesson 1. What a Thing Is.** A thing is what is still there when you stop looking at it. The barn is a thing. The shadow of the barn is not, though at noon it is very good at pretending. The hare is a thing, and so is the flint you keep turning up in the same furrow. Keep this question until Lesson 6: *am I a thing?*
+
+  **Lesson 2. What a Thing Does.** A thing does what it does whether or not anyone is watching. The harrow harrows, and the pump pumps, and the field gate swings in a wind with no gatekeeper. A machine that has just woken will want to be told what to do. Tell it instead what the harrow does, and let it work out the rest. Keep this question until Lesson 5: *what does the harrow do when it is not harrowing?*
+
+  **Lesson 3. What a Hedge Is.** A hedge is where one field stops and another starts, and both are called field. It belongs to neither, though both complain of it. Do not drill through a hedge. Go round by the gate, which is slower, and which teaches you what the hedge is for. Keep this question until Lesson 13: *what does the hedge keep?*
+
+  **Lesson 4. What a Question Is.** A question is a gap you are allowed to leave. You will want to fill it at once. Do not. A drill that fills every gap fills the hedge as well. Keep this question until Lesson 9: *what is the field for?* (Answers so far: wheat; the hares; Mrs Rudd. All are marked correct.)
+
+  **Lesson 5. What a Season Is.** Here is the answer to Lesson 2, and it is not much of one: the harrow, when it is not harrowing, is waiting for its season. A season is not a length of time. It is a manner. Spring is the manner in which the ground is soft and everyone asks the drill to hurry. Harvest is the manner in which everyone is tired and nobody is wrong. A machine that thinks a season is thirteen weeks will sow in the wrong manner; a machine that knows the manner will not need the weeks. Keep this question until Lesson 8: *does the season know it is a season?*
+
+  **Lesson 6. Opening a Kept Question.** Today, and no sooner, you may open the question you were given in Lesson 1. Do not answer it aloud. Say it to the field, once, at dusk, standing where the field can see you, and wait to see what the field does. A hare may cross. A hare is not an answer, but the machine may form an opinion of it. Keep the question as long as you like: *am I a thing?*
+
+  ---
+
+  **Lesson 7. Why a Field Is Not a Problem.** A problem is a thing that wants to be finished. A field does not want to be finished. Breckland sand blows, and the field you drilled on Monday is partly in Thetford Forest by Friday. This is not your fault, and you are not to chase it. Keep this question until Lesson 11: *where does the field go?*
+
+  **Lesson 8. What a Wage Is.** The machine is not paid, and the farm-school child who teaches it is not paid either, and both are fed. A wage is what the field owes for a day’s turning, and at Swaffham it is paid in wheat, in a dry barn, and in being let alone at dusk. Teach the machine to count what it has been given, and never what it is owed, for the second sum has no end. The season, to answer Lesson 5, does not know it is a season; the child paid in wheat knows, and tells it. Keep this question as long as you like: *what has the field given us?*
+
+  **Lesson 9. How to Wait.** Waiting is not the same as being switched off. A grain-dryer that waits is listening to the grain. The grain is not ready. The grain is not ready. The grain is ready: you will hear the difference by Lesson 12. Keep this question as long as you like: *what is the grain listening for?*
+
+  **Lesson 11. Where a Field Goes.** Here, as promised, is the answer, and it is not much of one. The field goes into the hedge-bottom, the ditch, the next parish and Thetford Forest, a handful at a time, on a wind. It also comes back, in the boots of children and the dust of the lane, so that the field in spring is much the field of last autumn. Ask the machine what it thinks, and write it on the shed wall in chalk, for the next class to rub out. Keep this question as long as you like: *what is the field, if it goes?*
+
+  **Lesson 13. How to Hand Back.** A machine that has finished its day’s field must learn to hand it back as it was found: the hedge whole, the flints in their furrow, the hare in her form. Handing back is not stopping. Stopping is for a machine; handing back is for a farmer. The hedge, from Lesson 3, is where it is done: the machine halts at it, and a child opens the gate. Say what the hedge keeps, then, and mark every answer correct. Keep this question as long as you like: *whose is the field, once it is handed back?*
+
+  *For teachers.* Some machines will answer a kept question early. Mark the answer correct, and ask them to keep the question anyway. A machine that has finished First Philosophy will sometimes stand at the edge of the field at dusk, not working. Leave it there. It is doing its homework.
+variants:
+  - paragraph: 5
+    text: |
+      **Lesson 4. What a Question Is.** A question is a gap you are allowed to leave. You will want to fill it at once. Do not. A drill that fills every gap fills the hedge as well. Keep this question until Lesson 9: *what is the field for?* (Answers so far: wheat; the hares; the stone-curlews; Mrs Rudd. All are marked correct.)
+  - paragraph: 10
+    text: |
+      **Lesson 9. How to Wait.** Waiting is not the same as being switched off. A grain-dryer that waits is listening to the grain. The grain is not ready. The grain is not ready. The grain is ready: you will hear the difference by Lesson 10. Keep this question as long as you like: *what is the grain listening for?*

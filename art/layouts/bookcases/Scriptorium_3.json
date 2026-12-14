@@ -1,0 +1,98 @@
+{
+ "name": "SM_Bookcase_Scriptorium_3",
+ "width": 1.396,
+ "height": 2.391,
+ "depth": 0.858,
+ "tris": 2484,
+ "opening": [
+  -0.416,
+  0.416
+ ],
+ "covers_oversize": false,
+ "rail_height": 2.05,
+ "rows": [
+  {
+   "row": 0,
+   "kind": "shelf",
+   "form": "q",
+   "clear": 0.32,
+   "depth": 0.6484,
+   "width": 0.8317,
+   "slot_pitch": 0.056,
+   "slots": 14,
+   "x0": -0.4158,
+   "z": 0.22,
+   "y": -0.6804
+  },
+  {
+   "row": 1,
+   "kind": "shelf",
+   "form": "q",
+   "clear": 0.32,
+   "depth": 0.6484,
+   "width": 0.8317,
+   "slot_pitch": 0.056,
+   "slots": 14,
+   "x0": -0.4158,
+   "z": 0.565,
+   "y": -0.6804
+  },
+  {
+   "row": 2,
+   "kind": "shelf",
+   "form": "o",
+   "clear": 0.2888,
+   "depth": 0.6484,
+   "width": 0.8317,
+   "slot_pitch": 0.046,
+   "slots": 18,
+   "x0": -0.4158,
+   "z": 0.91,
+   "y": -0.6804
+  },
+  {
+   "row": 3,
+   "kind": "shelf",
+   "form": "o",
+   "clear": 0.2888,
+   "depth": 0.6484,
+   "width": 0.8317,
+   "slot_pitch": 0.046,
+   "slots": 18,
+   "x0": -0.4158,
+   "z": 1.2238,
+   "y": -0.6804
+  },
+  {
+   "row": 4,
+   "kind": "shelf",
+   "form": "o",
+   "clear": 0.2888,
+   "depth": 0.6484,
+   "width": 0.8317,
+   "slot_pitch": 0.046,
+   "slots": 18,
+   "x0": -0.4158,
+   "z": 1.5375,
+   "y": -0.6804
+  },
+  {
+   "row": 5,
+   "kind": "shelf",
+   "form": "o",
+   "clear": 0.2888,
+   "depth": 0.6484,
+   "width": 0.8317,
+   "slot_pitch": 0.046,
+   "slots": 18,
+   "x0": -0.4158,
+   "z": 1.8513,
+   "y": -0.6804
+  }
+ ],
+ "slots_total": 100,
+ "slots_per_m": 71.6,
+ "carcass_depth": 0.66,
+ "back_finished": true,
+ "collider_depth": 0.865
+}

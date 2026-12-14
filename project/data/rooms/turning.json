@@ -1,0 +1,29 @@
+{
+  "puzzles": [
+    {
+      "id": "house.turning",
+      "tier": "silent",
+      "when": {
+        "library": "complete"
+      },
+      "effects": [
+        {
+          "turning": true
+        }
+      ]
+    },
+    {
+      "id": "house.bridge",
+      "tier": "silent",
+      "room": "vestibule",
+      "when": {
+        "flag": "turned"
+      },
+      "effects": [
+        {
+          "activate": "Spine First (green note)"
+        }
+      ]
+    }
+  ]
+}

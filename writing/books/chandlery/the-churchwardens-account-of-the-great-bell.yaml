@@ -1,0 +1,69 @@
+schema: 2
+id: the-churchwardens-account-of-the-great-bell
+kind: book
+status: draft
+title: "The Churchwardens’ Account of the Casting of the Great Bell at Chew"
+spine: "CASTING OF BELLS · CHURCHWARDENS"
+author: "the churchwardens of Chew Magna"
+date: { year: 1769, display: "Chew Magna, 1769" }
+
+stratum: 0
+class: 6
+division: 85
+mark: BEL
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [30, 19, 0.8]
+  mass_kg: 0.2
+  binding: "each volume a thin book in limp vellum dyed a faded madder red, stitched through the fold with hemp, the leaves ruled in brown ink for pounds, shillings and pence; CASTING OF BELLS · CHURCHWARDENS inked on the spine with a small inked star, and the part numeral in roman on a plate at the head"
+  cover: "Limp vellum dyed madder red and faded unevenly to a dusty rose, darker under the fold where the hemp stitching runs. On the front, in a clerk’s upright hand, The Great Bell — Accompt, and beneath it a small inked star. A few grey splashes like dried mud near the foot. Hemp knots stand out on the spine like little burrs."
+  condition: worn
+  colour: "faded madder red"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: chandlery
+tells: [imprint-checks]
+rewrite_of: on-the-casting-of-bells
+
+text: |
+  *The Accompt of John Tovey and Samuel Hellier, Churchwardens of the Parish of Chew Magna, of all Monies laid out upon the New Great Bell, from Michaelmas 1768 to Michaelmas 1769; read at the Vestry, and allowed, with Objections.*
+
+  Item, for the vestry dinner at the Bell, on the day it was resolved to cast anew, fourteen present, £1 17s. 6d. Objected by Mr Hellier that the resolution was carried before the dinner and the dinner after, and that the fourteen who came to the dinner were not the fourteen who came to the vestry. Mr Hellier allows it. Mr Tovey, who ate it, allows it also.
+
+  Item, for taking down the old great bell, cracked these nine years and sounding like a pail, breaking it with sledges in the churchyard and carrying the pieces to the Bristol scales: twenty-six hundredweight, one quarter, nine pound. Carriage there and back, 14s. The founder says it was a fair bell and only tired. The founder will say anything that is near to metal.
+
+  Item, to Hezekiah Brand, founder, for casting the great bell, by agreement, eighteen pounds, he finding his own loam. Item, nevertheless, to the parish for loam: two loads of clay, one of sand, a cart of dung from the vicarage, and of the tanner a bushel of cow’s hair, 3s. 6d. He says the hair holds it in the heat. We have asked what the eighteen pounds holds.
+
+  Item, to William Dando, for a cart and two horses to bring the loam, three days, 9s., and for a new axle, the old having gone under the clay at Pensford. The founder says an axle is the parish’s affair and loam the founder’s. We have asked on what day he found this out.
+
+  Item, for digging the pit on the north side of the churchyard, where fewest of us lie, nine foot deep, two labourers four days, 12s. Item, for the furnace built beside it of brick, the bricks to be returned, £1 2s. The bricks were not returned. The founder says bricks go the way of the heat. We have entered them.
+
+  Item, to Sarah Pearce, widow, for lodging the founder’s two men, nineteen nights, and for their linen, and for a Sunday dinner she says they did not eat, 14s. 6d. The men say they ate it. Mrs Pearce says they did not, and has the plates. Allowed, there being nobody left to say otherwise but the dog.
+
+  Item, for beer for the founder and his men while he built the core, the false bell and the cope, which he tells us are three bells made of loam before ever a bell is made of metal: three weeks, £1 4s. Item, for beer while the metal ran, nine shillings, which seems a great deal of beer for one afternoon.
+
+  Item, for a watcher at the pit by night while the core was drying, the churchyard being what it is and the village being what it is: two men by turns, ten nights, 10s. Mr Brand says the dead are in no danger from a core. We note that they have not complained.
+
+  Item, tin of Bristol to make up the metal, two hundredweight, £15 8s., the old bell having lost weight, the founder says, by being tired. Item, of the founder, his printed book On the Casting of Bells, one copy to each warden, gratis. It is the only thing gratis in this account, and it is about himself.
+
+  Item, to Thomas Cole, glover, for the loan of sixteen leather aprons for the founder’s men, 4s., returned scorched, and the glover’s claim for them as new, 18s. Disallowed. We have told him the aprons were lent and not given, and he replies that they were not lent to the parish.
+
+  Item, for raising the new bell out of the pit and carrying it to the tower, the parish’s own men and horses, beer only, 6s. It came out black and handsome. The founder chipped at its lip a whole morning to bring it to its note, and swept the chips into his hat, and took the hat home. Entered as his.
+
+  Item, to Hezekiah Brand, for the wax of which the letters were made, bought at Bath, 10s., the names of the two wardens and the year to run in a line round the shoulder of the bell in metal. The founder asked that his own name run above ours, and was told it was a short enough bell for one of us. His name runs round the waist, and ours the shoulder, and the clerk says that when the bell is up nobody will read either.
+
+  Item, the bell being sounded with the rest at the first full peal on Whitsunday, and cracking from the lip upward a hand’s breadth, so that the whole village heard it go and the vicar stopped in the middle of a word: nothing further to Brand, until he shall explain himself.
+
+  The founder’s explanation, taken down at the vestry: that the metal was good, the moulds good and the loam good, and the fault lay in the weather, which turned cold as the metal ran, and in the parish’s dung. The vicar has been asked to speak to his cow.
+
+  Item, to Hezekiah Brand, for casting the great bell a second time, in the same pit, of the same metal: nothing, the founder doing it at his own charge and of his own offer, and saying that a bell which cracks with his name on it is a bell that sounds his name in every parish from here to Wells. We allow that this is honest.
+
+  Item, for beer for the founder and his men while the metal ran the second time: disallowed. He has applied for it at two vestries and at the church door. The wardens’ position is that the parish bought the first beer, and beer is not recast. Mr Brand’s position is in his own hand on the back of this leaf, and is not entered.
+
+  Item, to the sexton, for sweeping out the churchyard after the second casting of clay, straw, chips and a dead rook, 3s. Allowed. The rook is entered in the margin as the one party to the whole affair that has made no claim upon the parish.
+
+  Item, the new great bell sounded on the feast of St Michael, and did not crack. It has a strike note the founder is proud of, and under it a hum, low and long, that goes on after. He says he leaves the hum alone, for it goes its own way. So, we find, does the founder. Balance in dispute: nine shillings, for beer.

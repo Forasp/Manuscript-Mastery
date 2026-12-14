@@ -1,0 +1,108 @@
+schema: 2
+id: goodnight-seawall
+kind: book
+status: checked
+title: "Goodnight, Seawall"
+spine: "GOODNIGHT, SEAWALL · CASTELLAN-ABARA"
+author: "Miri Castellan-Abara"
+date: { year: 2131, display: "Lowestoft, 2131" }
+
+stratum: 3
+divergence: { year: 2094, point: "The drowning coasts raise seawalls that are taught to sing the tide to sleep." }
+still: true
+class: 8
+division: 90
+mark: CAS
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [20, 17, 1]
+  mass_kg: 0.25
+  binding: "blue cloth over thin boards, a picture book of sixteen leaves on a paper that once held light and now holds none"
+  cover: "A slim picture book in faded sky-blue cloth. On the front, a painted panel: a long grey seawall at dusk with a child asleep in a window above it, and small round lamps along the wall's top that look as if they were meant to glow but are dull. Title in rounded white letters: GOODNIGHT, SEAWALL."
+  condition: sound
+  colour: "faded sky blue"
+
+length: excerpt
+yield: { read: 1, shelve: 1 }
+room: reading-room
+found_in: vestibule
+arrives_when: "flag:drop-awake"
+tells: [anachronistic-material]
+
+text: |
+  Goodnight, seawall, singing low,
+  holding back the tide below.
+
+  Goodnight, lamps along the top,
+  when the water says to stop.
+
+  Goodnight, gulls, and goodnight, boats.
+  Goodnight, mussels in your coats.
+
+  Seawall sings and seawall stays.
+  Seawall knows the water’s ways.
+
+  Goodnight, crabs beneath the stone,
+  safe in shells you call your own.
+  Goodnight, weed that sways and sighs,
+  rocking where the shallow lies.
+  Goodnight, pools where small things hide,
+  waiting for the turning tide.
+
+  Goodnight, sluice and goodnight, gate,
+  opening early, closing late.
+  Goodnight, ladder, rung by rung,
+  down to where the tide is sung.
+  Goodnight, steps all green and wet,
+  where the sleepy limpets set.
+
+  Goodnight, bell upon the pier,
+  ringing small for all to hear.
+  Goodnight, nets hung up to dry,
+  swinging gently, low and high.
+  Goodnight, boats on every mooring,
+  bobbing softly, gently snoring.
+
+  Goodnight, lighthouse, tall and white,
+  blinking slowly through the night.
+  Goodnight, shingle, goodnight, sand,
+  stones that tumble, hand in hand.
+  Goodnight, steam from chimney-tops,
+  rising slow, and then it stops.
+
+  Goodnight, moon behind the cloud,
+  nothing now is quite so loud
+  as the wall, that hums its tune
+  to the water and the moon.
+  Goodnight, whisper, goodnight, hum,
+  all the songs that are to come.
+
+  Goodnight, fishers, home from sea,
+  boots beside the door, and tea.
+  Goodnight, mothers, goodnight, men,
+  safe until it’s day again.
+  Goodnight, baker, up at three,
+  warm and early, kind and free.
+
+  Goodnight, wind, and goodnight, rain,
+  tapping softly on the pane.
+  Goodnight, kettle, goodnight, stair,
+  goodnight, Grandad’s creaking chair.
+  Goodnight, cat upon the mat,
+  round and soft and fast, like that.
+
+  Goodnight, window, goodnight, bed,
+  goodnight, pillow, goodnight, head.
+  Goodnight, spray that comes and goes,
+  tickling every sleeper’s toes.
+  Goodnight, quilt and goodnight, light,
+  goodnight, goodnight, goodnight.
+
+  Close your eyes. The wall is near.
+  It will sing till morning’s here.
+
+  ---
+
+  *For every child on the Suffolk Wall, from the Singers’ Guild, with the town’s love. The light-paper in this book will glow for as long as the wall is singing.*

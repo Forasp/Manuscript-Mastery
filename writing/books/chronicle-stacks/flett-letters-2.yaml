@@ -1,0 +1,49 @@
+schema: 2
+id: flett-letters-2
+kind: book
+status: draft
+review: [orcadian-reader]
+title: "Letters to the Keeper Who Writes in Green, II"
+spine: "0 · 9.47 · FLE · v.2"
+author: "Morgan Flett, the Eleventh Keeper"
+date: { year: null, display: "the Margin, house-year 31 of the Eleventh Keeping" }
+
+stratum: 0
+class: 9
+division: 47
+mark: FLE
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [23, 15, 0.3]
+  mass_kg: 0.02
+  binding: "none: two leaves of ruled ledger paper, blue lines and a red margin rule, cut cleanly from the blank end of a Book Drop ledger and folded once; kept in a wrapper of faded blue sugar paper; the house’s open-hand watermark in the lower margin"
+  cover: "A wrapper of faded blue sugar paper, slightly creased, with a pencilled label in a small upright hand: 0 · 9.47 · FLE · v.2. Inside, two leaves of ledger paper ruled in pale blue with a red margin line, written in soft pencil that ignores the columns. A faint ring from the foot of a teacup on the outer leaf."
+  condition: sound
+  colour: "faded blue"
+
+length: fragment
+drop_cap: false
+yield: { read: 2, shelve: 1 }
+clues: [C-18, C-12]
+puzzles: [chronicle-stacks.the-cage, chronicle-stacks.letters-in-order]
+set: { id: flett-letters, index: 2, of: 6 }
+room: chronicle-stacks
+whole: true
+tells: [imprint-checks]
+
+text: |
+  House-year 31. Wind none. Four arrivals at the Drop.
+
+  To the green hand,
+
+  *Seventh step. Every time. Go up by the wall.*
+
+  I do. I’d like it on the record that I do it because you said so, and only partly because of Erasmus, who didn’t. Thirty-one years and I have never once trodden on that step.
+
+  You are right about nearly everything. The exception is the third drawer of the desk. I have grown fond of that drawer. It is the one place in the house where you were wrong and I was there to see it.
+
+  I have begun a list of where you are. Of your notes, I mean: which book, which page. It is a short list yet. I keep it in the Bindery, where you seem to have spent a good deal of time.
+
+  M.F.

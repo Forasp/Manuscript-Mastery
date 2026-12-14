@@ -1,0 +1,68 @@
+schema: 2
+id: a-glossary-of-the-players-cant
+kind: book
+status: draft
+title: "A Glossary of the Players’ Cant, for Innkeepers Who Would Know What Is Said of Them"
+spine: "TANSY · PLAYERS’ CANT"
+author: "Mother Tansy of the Crooked Bush"
+date: { year: null, display: "the inn at the Crooked Bush, on the players’ road" }
+
+stratum: 1
+class: 4
+division: 20
+mark: TAN
+form: ""
+
+language: wanderers-cant
+physical:
+  dimensions_cm: [16, 11, 1.2]
+  mass_kg: 0.15
+  binding: "one of seventeen small books in a patchwork of painted canvas cut from an old backcloth, a sky on one board and a wall on the other, the gilt title wandering a little across the patches in candlelight; TANSY · PLAYERS’ CANT on the spine, the part numeral in roman on a plate at the head"
+  cover: "A small, soft book covered in pieces of painted canvas stitched together with coarse thread. The front board is a patch of painted sky, pale blue gone grey with smoke, with the edge of one painted cloud; the back board is a painted wall of brick-red and plaster-white, cracked where the canvas was folded for years in a hamper. The gilt title runs across the seams, and in candlelight the letters seem to wander a little from patch to patch, as if looking for a better place to stand. A plate at the head of the spine holds the part numeral."
+  condition: worn
+  colour: "backcloth blue"
+
+length: excerpt
+effects: []
+yield: { read: 2, shelve: 1 }
+room: scriptorium
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  *For innkeepers, from Mother Tansy, who has kept the Crooked Bush these thirty years and fed the Wandering Players at it nine times.* They call this the players’ road. There is no road. There is my yard, and some years they come into it out of nowhere the carters know, with their hampers and their noise, and ask for supper.
+
+  They are good guests, and they pay. But they talk across my tables in a cant of their own, thinking the landlady cannot follow, and for ten years I could not. Then I had a girl in the kitchen who had gone off with them one summer and come home, and between her and my own ears I have it now. Here it is, for any house they come to.
+
+  **A full moon**: a house with every bench taken. **A thin moon**: one where the players outnumber the audience. **A dark moon**: no house at all. They play anyway, to the ostler and the dog, and say afterwards that the dog was attentive.
+
+  **The wings**: the settle by my kitchen fire, to which the prompter retires as soon as the company has eaten. **The gallery**: the stair, where the youngest sit with a plate and are not to be seen. **The pit**: the yard, where the carters and the dog stand. They tell me these are ordinary words in a town with a theatre. In my house they are the settle, the stair and the yard, and I have never been so well furnished.
+
+  **A hamper house**: an inn with a room big enough to unpack in, which means a barn. **A hamper that rides**: one the company will not unpack at all, but sleeps beside, which they do in towns with a bad name for fingers. I have not had to be a hamper house yet, but the girl in my kitchen says I could be, if the cart-shed were swept.
+
+  ---
+
+  **Chalk on the beam**: the landlord has been paid and will be civil. **Chalk on the floor**: he has not, and will not. **Wet the wick**: to water the ale. A landlord who wets the wick keeps *a damp house*, and the whole company will play the Drought Play at him across the tables, with looks only, until he fetches up the good barrel.
+
+  **The bag**: the night’s takings. **A heavy bag** and **a light bag** you can guess. **A singing bag**: coppers only. **The bag’s asleep**: the prompter has it and will not open it till morning, which is wise, there being always a player who wants a little of it at once for a pie.
+
+  **Gone up the chimney**: a line forgotten. **Gone up the chimney and out**: a whole speech. **Fetch it down**: what the prompter hisses from the side. **A cold hearth**: a player who has gone up the chimney three nights running, and is given the Short Play to hold until the knack comes back.
+
+  **Rushes**: applause that goes on too long and means the house wants its supper. **A crab**: a player who goes sideways across the boards, to the glee of the stable-boys. **A string of onions**: a bad company, from the speed at which the landlord is told to lock the cellar. Never call a company *a string* to its face; it takes it as I would take being called a damp house.
+
+  **Paint**: any lie told for kindness. **A coat of paint**: a very good one. The girl says the players say it when a landlord has asked after the weather and been told it will clear. I have been given a good deal of paint in thirty years, and now that I know the word I thank them for it, which they do not expect.
+
+  **To hold the candle**: to stand by with no part, to be the lad who sees the stage lit and the lead player seen. A good company, they say, holds a candle in every house it plays, and I take that to mean they do not despise a small one. The prompter says it of herself, and laughs, and holds my candle to the stair when I go up.
+
+  ---
+
+  **A Harbour house**: a town with a quay. **A Mayor house**: a town that has mislaid somebody. They choose the play at the half-hour by the look of the town, and call the town by its play. My yard was **a Lamp house** once, the winter nobody here would go out after dark. They gave us the Lamp Play, and by the spring we went out again.
+
+  **To fold the sky**: to pack the backcloths. **To strike the town**: to leave it. They strike before morning, every hamper and every spear, for a company that leaves a thing behind is said to *owe the town*, and they hate to owe. This book is bound in a sky they left me. They say it was paid for.
+
+  **To wear the town**: to keep the costume on after the play, which is done in towns where the company means to be remembered. **To wash the town off**: to strip it at the pump in the yard, which they do at dawn with a great deal of noise, and which has cured me of sleeping late. A company that has washed the town off is half out of it already.
+
+  **A second helping**: a landlady who gives it. They say *she has a second helping in her*, meaning she will let them stay another night. I have heard it said of me, and I do not mind. A second night costs me no more than the first, and the beds are aired.
+
+  **A mending night**: a night with no play, on which the whole company sits at my long table with needle and glue-pot and paint-brush and talks a plain tongue, there being no house to talk across. They mend the sky, the spears, the shoes. It is the one night in the year I understand every word, and I find I miss the cant.
+
+  **Tansy’s**: an inn where the beer is honest, the beds are dry and the landlady listens. I take it kindly. I have heard them say it at the last table, with the bag asleep and the candles down, when they thought me abed: *Tansy’s tonight, if we’re let.* Some nights they are let. I keep the beds aired against it.

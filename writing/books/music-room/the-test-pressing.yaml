@@ -1,0 +1,41 @@
+schema: 2
+id: the-test-pressing
+kind: document
+status: draft
+review: [orcadian-reader]
+title: "Test Pressing, Kirkwall, 1928"
+spine: ""
+author: "Beltane Gramophone Co. (the engineer’s pencil)"
+date: { year: 1928, display: "Kirkwall, 1928" }
+home_slot: music-room.gramophone-nook
+
+language: english
+physical:
+  dimensions_cm: [26, 26, 0.1]
+  mass_kg: 0.02
+  binding: "none: a ten-inch record sleeve of plain brown kraft paper with a round hole cut in each face to show a label, the hole’s edge split and mended with a strip of gummed tape; rubber-stamped in violet ink and written over in two pencils, a hard grey one and a soft black one; empty"
+  cover: "A square brown-paper record sleeve, soft and furred at the corners, with a round window cut in the middle of each side through which there is nothing to see. Across the top, a crooked violet rubber stamp. Below it, several lines in a neat, hard engineer’s pencil, and a number underlined. In the bottom corner, very small, a single line in a different, softer pencil, upright and close. The sleeve is creased down the middle where it has been folded once to fit a case smaller than itself."
+  condition: worn
+  colour: "kraft brown"
+
+length: fragment
+drop_cap: false
+yield: { read: 2, shelve: 0 }
+teaches: [music-room:matrix-number]
+puzzles: [music-room.quiet-tune]
+room: music-room
+
+text: |
+  BELTANE GRAMOPHONE CO. · EDINBURGH · FIELD RECORDING · TEST PRESSING · NOT FOR SALE
+
+  Matrix **K 3417**. See run-out.
+
+  Thos. Harcus, fiddle, of Stromness. Slow air, “Calm at Hamnavoe”. Unaccompanied.
+
+  Recorded at the Kirkwall Hotel, room 6, 14th Sept. 1928. One take. Fiddle very fine. Room less so: a cart on the quay in the second strain. He would not play it again, as he said the cart was in the tune now.
+
+  Not to be issued (insufficient demand). One pressing, for Mr Harcus. Not collected.
+marginalia:
+  - hand: flett
+    after_paragraph: 5
+    text: "the one I play when the house is too quiet"

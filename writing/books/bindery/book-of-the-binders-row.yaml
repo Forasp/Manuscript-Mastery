@@ -1,0 +1,60 @@
+schema: 2
+id: book-of-the-binders-row
+kind: book
+status: draft
+review: [russian-reader]
+title: "The Book of the Binders’ Row of Lord Novgorod the Great"
+spine: "BOOK OF THE BINDERS’ ROW"
+author: "the elders of the Binders’ Row"
+date: { year: 1650, display: "Novgorod, the year 7158 from the Creation (1650)" }
+
+stratum: 2
+divergence: { year: 1478, point: "Moscow fails to take Novgorod, and Lord Novgorod the Great remains a free republic." }
+class: 6
+division: 70
+mark: NOV
+form: ""
+
+language: russian
+physical:
+  dimensions_cm: [21, 16, 3]
+  mass_kg: 0.6
+  binding: "boards covered with birch bark, its salmon-pink inner side turned out, laced at the spine with tawed thongs and shut with two brass clasps cast as little bells; the volume number in arabic on a bark tag at the head of the spine"
+  cover: "Birch bark laid over wooden boards with the inner side outward, a soft salmon-pink going to honey at the edges, flecked with the short dark lenticel-marks of the tree. Pale tawed thongs lace the bark together across the spine in a criss-cross. Two brass clasps, each cast as a small bell with a split mouth, hold the boards shut. A tag of bark at the head of the spine with a number inked on it."
+  condition: sound
+  colour: "salmon-pink birch"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: bindery
+tells: [imprint-wrong]
+
+text: |
+  In the year 7158 from the Creation of the world, under the posadnik and the thousand-man chosen at the veche bell this spring, the elders of the Binders’ Row on the Trade Side wrote out again the rules of the Row, the old book being worn through at the clasps, as befits a binders’ book.
+
+  Item. Only a master of the Row shall bind the books of the veche, of the Lord Archbishop’s court and of the Five Ends, and only in the Row, where the elders may see the work. A master who carries a veche book home to his own house, though it be raining, pays one grivna.
+
+  Item. No master of the Row shall cover a book of the veche in Muscovite leather, nor any leather come by the Moscow road, as was agreed in the year the Moscow host was sent home. Birch for the city, as our fathers bound. Fine for the first offence, two grivnas; for the second, the clasp.
+
+  Item. The clasp of the Row, cast as a little bell, is the mark of a master and is cast for him once only. A master who loses his clasp by the fine may not mark his work, and must sell it as the leather-men sell theirs, unmarked, by weight, at the German Court, to whoever will have it.
+
+  Item. Bark for covers is cut in the month of the first leaves, when it comes off the tree whole, and is pressed flat under stones a year. The pink side goes outward, to the reader, so that all may see the books of the city are of the city’s birch. Leather inside, if a man must.
+
+  Item. The leather-men of the Slavna End have petitioned the veche to cover its books in calf, saying birch is a peasant’s covering and cracks in the frost. The Row answers: the birch letters of our grandfathers’ grandfathers come up whole out of the streets of this city every time a man digs a cellar. Where is their calf?
+
+  Item. An apprentice of the Row is taken at ten years and bound for seven, on his father’s word before the elders and a loaf broken between them. For the first year he carries water and paste and touches no thong. In the fourth he sews; in the sixth he may cover a board, with the master’s thumb beside his own. In the seventh, if the elders find him worthy, a clasp is cast for him.
+
+  Item. The thongs of the Row are tawed in the Row’s own yard, of white leather, and are bought from no one. A thong found rotten in a book of the city within ten years shall be laced again by the master who first laced it, at his own cost and with the elders watching, so that he may learn where he was careless.
+
+  Item. The Row keeps four weights, of lead stamped with the bell, for the weighing of paper, thongs and board: one in the elders’ house, one at the German Court, one at the Archbishop’s court, and one in the tower of the veche. A master who weighs his work on any other shall be shown the four and asked to choose.
+
+  Item. When a book of the veche comes to the Row with its leaves wet, from the roof of the veche-house or the spring flood on the Volkhov, no master shall refuse it, though he be at his dinner. The leaves shall be dried flat in the Row’s loft, on lines, and the book returned bound as before. The year of the flood shall be written on its last leaf, in the master’s hand.
+
+  Item. A journeyman of the Row has by the day two dengas and his dinner, and by the book, if he binds it whole, a sum agreed beforehand in the hearing of two witnesses. A master who pays him in promises shall pay the whole again in coin. The promises shall be hung up in the Row as a warning, until they are forgotten.
+
+  Item. From the feast of Saint Nicholas a stove shall be kept lit in the elders’ house from dawn until the bell, that the paste may not freeze, nor the masters. Each master brings a log a week, or a coin for one. The youngest apprentice minds the stove, and is given soup for it, and is not to be found minding it asleep.
+
+  Item. A stranger who brings books to the Row, whether from Pskov, Riga, Reval or farther, shall be served in his turn and charged the price of the Row, which is the price for a citizen and a half. The half is for the trouble of explaining the price. He shall be shown the birch, and told how long it lay under stones, and then he will understand the half.
+
+  Item. These rules to be read aloud in the Row at the feast of its patron, and whenever a Muscovite is seen in the street, which is seldom now. Written out by the youngest elder, who has a good hand and a bad back, and bound in birch, as is right.

@@ -1,0 +1,84 @@
+schema: 2
+id: the-engines-of-mirth-at-hesdin
+kind: book
+status: draft
+title: "The Engines of Mirth at Hesdin: a Report to the King’s Household, with the Bill for Their Repair"
+title_original: "Des engins d’esbattement de Hesdin"
+spine: "HESDIN"
+author: "Henrion Lefebure, master of the engines at Hesdin"
+date: { year: 1528, display: "Hesdin, 1528" }
+
+stratum: 2
+divergence: { year: 1477, point: "Charles the Bold wins at Nancy and lives; the lands of Burgundy are made a kingdom between France and the Empire." }
+class: 6
+division: 42
+mark: LEF
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [22, 15, 3]
+  mass_kg: 0.55
+  binding: "a stout octavo in boards covered with scarlet leather, worn to brown at the corners, two brass clasps, the leaves of paper with the engines drawn in brown ink and their pipes in blue; HESDIN in gilt on the spine, and the part numeral in arabic on a small plate at the head of the spine"
+  cover: "Stout boards in scarlet leather, rubbed down to brown at every corner and along the edges where hands have gripped it, closed by two brass clasps. Tooled small in gilt in the middle of the front board, a flint-and-steel badge throwing off three sparks. HESDIN in gilt on the spine. A faint white dusting of old flour lies in the grain near the clasps."
+  condition: worn
+  colour: "scarlet"
+
+length: excerpt
+effects: []
+yield: { read: 4, shelve: 1 }
+room: automaton-workshop
+tells: [imprint-wrong]
+
+text: |
+  *To my lords of the King’s household, the report of Henrion Lefebure, master of the engines in the park of Hesdin, before the summer court of 1528, with the bill.* My lords, the engines of mirth have amused the counts of Artois, the dukes and now the Kings for more than two hundred years. They are tired.
+
+  Item, the gallery at the entry. Under its boards run pipes that wet whoever walks it, from the floor up, as far as the knee. The lead is perished, and last summer the water wet a bishop from the side, which nobody intended. New lead, forty livres.
+
+  Item, the bellows in the passage, which blow flour at those who go by. The leathers are cracked and wheeze before they blow, and a warned guest is not amused. New leathers, and a boy to oil them. The flour is the park miller’s and is not charged.
+
+  Item, the shutters of the long gallery, which clap together on the fingers of whoever lays a hand on the sill. The hinges have swelled in the damp, and now clap late, so that the guest has drawn back his hand and is only startled by the noise. A late clap is worse than none. New hinges, and a facing of felt on the frames for the ladies’ sake. Twelve livres.
+
+  ---
+
+  Item, the bridge over the stream, which tips whoever crosses it into the water. Its pivot has rusted, and it now tips only for heavy guests, which has caused remark. A new pivot. I have had the stream dug a foot deep and sanded, so that nobody is hurt but in their dignity.
+
+  Item, the apes on the bridge. Their skins are badger, and the moth has had one ape to the bone. I ask leave for a new badger. The Chamber of Accounts at Lille asks whether an ape need be furred at all. It must, my lords. A bald ape on a bridge frightens horses and amuses nobody.
+
+  I add, for the Chamber, that the apes only lift their arms and bow as the bridge tips, by a cord under the boards, and no guest has ever taken them for apes. They are the oldest joke in the park, and everybody knows it. A furred joke is a better joke.
+
+  Item, the little fountain in the court of the pavilion, which throws a fine jet at whoever stoops to smell the lilies. Its nozzle is furred with lime from the river water, and the jet comes out sideways, most often at the gardener. I asked the gardener whether he minded. He said he had stopped stooping. A new nozzle of brass and a ball of tow to clean it, six livres.
+
+  ---
+
+  Item, the room where it rains. The ceiling is pierced, with a cistern above. A chest of cobbles rocked in the loft makes the thunder, and feathers let down through a slot make the snow. The cistern leaks, and the leak has found the King’s wine-cellar. New lead, and a new cooper for the cellar.
+
+  Item, the chest in the loft that makes the thunder. The cobbles have worn it to a shell, and a corner gave way at the feast of Saint Martin, so that the thunder came down the ladder with the boy. A new chest of oak, with iron at the corners. The old will go to the kitchen for firewood, if my lords permit, though it has a great deal of thunder left in it.
+
+  Item, the seat in the little hall, which lets its sitter down through the floor, gently, into a sack of feathers beneath. The trap is sound. The feathers have lain in the sack thirty years and are as hard as a bench. New feathers, goose and not hen.
+
+  Item, the conduit that brings the water to all of these from the river, under the park, in pipes of lead and elm. It is the oldest engine and the least seen, and the only one that is not a jest. Two men for six weeks, digging, and whatever we find when we have dug.
+
+  Item, the winter. The pipes must be drained before Martinmas, or the frost will split the lead from end to end, and the Chamber will not then be told that the engines are tired when it is the frost that has been busy. Thierriot and I go round the cocks in the order of the garden, one by one, and I walk the park after the first hard night to see that nothing has been missed.
+
+  Item, the dogs. The park-keeper keeps two mastiffs for the deer, and last summer they learned the gallery, and the bridge, and found the flour-bellows very much to their taste. They go through the engines at dusk like a pair of guests, and are amused by none. The keeper has been told to chain them before the court. Item, a chain, of iron.
+
+  ---
+
+  Item, a duchess. At last summer’s court a lady of the King’s blood went through every engine in one afternoon and did not laugh once. Wet, floured, tipped and rained upon, she sent for the master of the engines, and I came out from behind the wall.
+
+  She asked what each engine cost a year. I told her. She asked why. I said, for laughter, Madame. She said she had not laughed. I said that was why the bill was so large: a guest who does not laugh costs as much as one who does. The household laughed instead.
+
+  She asked that guests be told at the gate, so that whoever does not wish to be wet may go round by the orchard. A page now tells them. Nobody has yet gone round by the orchard, and the duchess has been through twice more, and laughed at the apes.
+
+  Item, the children of the household, who are let through the park on the eve of Saint John and are the best judges of an engine in the Kingdom. They do not shriek; they count. A child of seven told me last summer that the third board of the gallery wet earlier than the second, and she was right, and I have had the board re-laid. I ask the Chamber to enter her among the master’s helpers, whose name is Jehannette, at a penny.
+
+  ---
+
+  Item, the wages of the master, of Thierriot my journeyman and of the two boys, as last year, though the badger has gone up. Item, oil, tallow, cord, and a key for the conduit-house. Total, three hundred and twenty livres, and a tenth more for what is broken and not yet found.
+
+  Item, Thierriot asks a day’s leave at harvest to bring in his mother’s rye. I have said yes, and I ask the Chamber to say yes after me. The engines can be kept by one man for a day, and the park in August is dry, and a journeyman who has brought in his mother’s rye mends lead with a lighter heart.
+
+  Master Jehan Cadart of the Chamber at Lille writes that the bill is high for laughter. I answer that it is low for two hundred years of it. The counts paid, the dukes paid, and the Kingdom pays. I ask only that it pays before the summer court, so the lead is laid and the badger found.
+
+  The engine-men of Hesdin work behind the walls, at the cocks and cords, and the guests never see us. We hear them. That is our wage above the livres: a gallery wet, a shriek, and then the laughing. I have heard it nineteen summers. Signed at Hesdin, the eve of Saint John, Henrion Lefebure.

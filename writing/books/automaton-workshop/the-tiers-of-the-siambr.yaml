@@ -1,0 +1,71 @@
+schema: 2
+id: the-tiers-of-the-siambr
+kind: book
+status: draft
+title: "Warming the Tiers: an Architect’s Report on the Hive Tiers of the Siambr"
+spine: "THE TIERS"
+author: "Gethin Bevan-Moreau, architect to the Senedd Commission"
+date: { year: 2086, display: "Cardiff, 2086" }
+
+stratum: 3
+divergence: { year: 2056, point: "The bees are given a vote, and the hives sit in the Senedd." }
+class: 6
+division: 60
+mark: BEV
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [30, 21, 0.8]
+  mass_kg: 0.25
+  binding: "a slim report in a cover of honey-coloured grown card with a fine hexagonal grain, the Senedd’s mark blind-stamped small; the leaves of a grown paper that smells faintly of oak, the type lying a little differently at each reading; THE TIERS in black on the spine, and the part numeral in arabic on a small plate at the head of the spine"
+  cover: "A thin report in a cover of stiff grown card, the warm gold-brown of runny honey, its surface grained with a fine, close pattern of hexagons that catches the light at an angle. Blind-stamped small in the top corner, the Senedd’s mark. A white printed label in the centre: WARMING THE TIERS · REPORT TO THE COMMISSION · 2086. One edge is faintly crinkled, as if the report had been read in a damp room."
+  condition: sound
+  colour: "honey"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: automaton-workshop
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  *Warming the Tiers. A report to the Senedd Commission on the proposed works to the hive tiers of the Siambr, by the architect to the Commission. Cardiff, 2086.* The Commission asked me to report on the tiers before the works go to tender. I have spent a winter in the Siambr, on sitting days and off them, mostly on my knees under the oak.
+
+  The tiers are warmed from beneath, by water, so that the oak never feels warmer to a hive at one end than the other. A hive at a cold end leans. A hive that leans votes with its neighbour. The Commission did not intend the heating to affect divisions, and has asked me to say so.
+
+  The water comes up from the bores under the building, where the ground of the Bay is the same warmth all year, and runs in pipes laid in sand under the boards. The pipes were laid in a hurry, after the vote of ’56, in one circuit from the east end of the first tier to the west end of the third. The west end of the third tier gets the coolest water. Its Members have been leaning for thirty years.
+
+  I took the temperature of the oak at ninety points on a still morning in January, with a probe on a cord, tier by tier and plinth by plinth. The warmest was the east end of the first tier, at nineteen degrees, and the coolest the west end of the third, at fourteen. Between them the oak falls away in a slope as regular as a roof. A Member at the west end sits in a different season from a Member at the east.
+
+  ---
+
+  Each hive sits in its glass house on an oak plinth, with a brass grille to speak through and a flight-passage at its back. Brass carries cold. On a winter morning the grilles are the coldest things in the Siambr, the bees cluster away from them, and the Interpreters cannot hear. I propose a thin lining of oak behind each grille, pierced to match it.
+
+  The plinths are of Welsh oak, quarter-sawn and fixed with pegs and no nails, since a nail in oak blackens the grain in a damp winter. They are sound. Each has a drawer in its base, where the Interpreter’s notes are kept, and in four of them I found a wet stain from the heating pipes beneath. I propose the drawers be lined with sheet lead.
+
+  The flight-passages run back through the wall under the public gallery and out over the Bay, each a tube of glass a hand wide, so that a Member may go out to the clover and come back for a division. Some are forty metres long. In winter the wind off the Bay blows down them. I propose a flap of soft leather at each outer end, which a bee can push and a wind cannot.
+
+  The glass of the flight-passages is cleaned from outside, from a boat on the Bay, by two men with long brushes and a bucket, on the first Monday of every month. The Commission asks whether the passages might be cleaned from within, on grounds of the men’s safety. They may, but a man in a passage is a man the bees must fly round, and the Members have let it be known, through the Interpreters, that they would rather be cleaned from without.
+
+  When the gallery doors open onto the foyer, cold air comes in, falls over the gallery rail and runs down onto the third tier. On a busy day the third tier sits under a slow waterfall of cold, and hums about it. I propose a second pair of doors, and a notice. The ushers say the notice will do more than the doors.
+
+  The public gallery seats a hundred and ten on four benches, and in winter it is the warmest room in the building, because the Members’ heat rises into it. On a sitting day it smells of honey and wet coats. The Clerk asks whether the gallery’s heat might be sent down to the third tier. I have explained that heat sent down is cold sent up, and the Clerk has written this on a card.
+
+  ---
+
+  On a winter sitting day the glass houses mist on the inside, from the warmth of the bees against the cold of the chamber, and an Interpreter cannot read a dance through mist. In January a Member of the second tier danced a report that nobody could follow, and it went into the Record as *a mist*. I propose the houses be double-glazed, with a gap the width of a straw.
+
+  The Interpreters sit on a bench between the second and third tiers, in a draught from the foyer of which they have complained since the building opened. I have fitted the bench with a screen of oak and glass at the height of the shoulder, so that they can see the dances and the draught cannot see them. The senior Interpreter said she felt like a cashier. I said I would take it as thanks.
+
+  As the Commission asked, the works were put to the Members of the third tier through their Interpreters. The low hum was general, which the Interpreters do not render as assent. One Member danced a report: south-east, a short way, something very good in flower. That is the lavender in the planters outside the Commission’s own offices. The Interpreters do not render it as a view on the works. I record it as one.
+
+  The Siambr in a full sitting, I am told, makes a low note like an engine heard through a wall. I have listened to it from the gallery, from the floor, and from the corridor behind the third tier. In the corridor it is louder than anywhere else, because the glass carries it, and the cleaners who work along the plinths wear plugs of cotton in their ears. I do not propose to change this, and note it only for the record.
+
+  The cost, for the Commission’s record, is eleven hundred metres of new pipe, forty plinths relined, and forty flaps of soft leather, in all about the price of the Commission’s new car park, which the Members cannot use. I say this not to be clever but to put the sum in terms the Commission already understands. The works are the smaller item and will be the better used.
+
+  The works can be done in the summer recess, when the Members are at home in their constituencies and the tiers stand empty. The circuit is to be relaid to run both ways from the middle of each tier, so that no end of any tier is the cold end. I cannot promise the Llywydd that the divisions will change. I can promise that nobody will lean.
+variants:
+  - paragraph: 2
+    text: |
+      The tiers are warmed from beneath, by water, so that the oak never feels warmer to a hive at one end than the other. A hive at a cold end leans. A hive that leans votes with its neighbour. The Commission did not intend the heating to affect divisions, and has asked me not to say so.

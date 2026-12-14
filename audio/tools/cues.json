@@ -1,0 +1,4634 @@
+{
+ "_doc": "Every game-ready audio file, where it comes from and how it is processed. Read by process_audio.py. Kinds: oneshot (each src -> _NN variant), steps (each src sliced into single footsteps -> _NN), loop (sfx loop, each src -> _NN, or bare name if one src), bed (ambience, stereo loop), stem (music layer, stereo loop), stinger (stereo one-shot). lufs = integrated target (docs/audio-bible.md section 3). pre_af = optional ffmpeg filter applied on decode. Paths are relative to audio/src/. bus = the logical bus (sfx/music/ui/ambience); report.json and loop_points.json carry the AudioSource bus number. intro = play the opening once and loop from loop_start (engine loop points). room = load with that room (or wing), not at boot: excluded from audio_boot.json. join = the takes are one clip (crossfaded end to end), not variants. load = shared: loads with the first room entered and stays (used by every room), not at boot.",
+ "defaults": {
+  "oneshot": {
+   "channels": 1,
+   "q": 4,
+   "budget_kb": 40,
+   "bus": "sfx"
+  },
+  "steps": {
+   "channels": 1,
+   "q": 4,
+   "budget_kb": 40,
+   "lufs": -38,
+   "bus": "sfx"
+  },
+  "loop": {
+   "channels": 1,
+   "q": 4,
+   "budget_kb": 120,
+   "xfade": 0.3,
+   "lufs": -26,
+   "bus": "sfx"
+  },
+  "bed": {
+   "channels": 2,
+   "q": 2,
+   "budget_kb": 450,
+   "xfade": 2.0,
+   "lufs": -30,
+   "bus": "ambience"
+  },
+  "stem": {
+   "channels": 2,
+   "q": 3,
+   "budget_kb": 1100,
+   "xfade": 4.0,
+   "lufs": -26,
+   "bus": "music",
+   "intro": true
+  },
+  "stinger": {
+   "channels": 2,
+   "q": 4,
+   "budget_kb": 150,
+   "lufs": -20,
+   "bus": "music"
+  }
+ },
+ "cues": [
+  {
+   "out": "sfx_book_pickup",
+   "kind": "oneshot",
+   "lufs": -22,
+   "src": [
+    "sfx/sfx_book_pickup__take1.mp3",
+    "sfx/sfx_book_pickup__take2.mp3",
+    "sfx/sfx_book_pickup__take3.mp3"
+   ]
+  },
+  {
+   "out": "sfx_carry_rustle",
+   "kind": "oneshot",
+   "lufs": -22,
+   "src": [
+    "sfx/sfx_carry_rustle__take1.mp3",
+    "sfx/sfx_carry_rustle__take2.mp3"
+   ]
+  },
+  {
+   "out": "sfx_place_correct",
+   "kind": "oneshot",
+   "lufs": -24,
+   "src": [
+    "sfx/sfx_shelve_slot__comp1.wav",
+    "sfx/sfx_shelve_slot__comp2.wav",
+    "sfx/sfx_shelve_slot__comp3.wav"
+   ],
+   "_why": "shelve.right_slot (the playtest, 2026-11-27: the generated place-correct takes were one pitched knock, ~360 Hz, not a book on wood): audio/tools/make_shelving.py builds a leather-bound book sliding along the shelf (sfx_book_pickup's scuff) and settling softly against its neighbours (sfx_book_close's slap) from existing takes, no spend. The old takes stay in audio/src/sfx/"
+  },
+  {
+   "out": "sfx_place_wrong",
+   "kind": "oneshot",
+   "lufs": -22,
+   "src": [
+    "sfx/sfx_place_wrong__take1.mp3",
+    "sfx/sfx_place_wrong__take2.mp3"
+   ]
+  },
+  {
+   "out": "sfx_page_turn",
+   "kind": "oneshot",
+   "lufs": -22,
+   "src": [
+    "sfx/sfx_page_turn__take1.mp3",
+    "sfx/sfx_page_turn__take2.mp3",
+    "sfx/sfx_page_turn__take3.mp3",
+    "sfx/sfx_page_turn__take4.mp3"
+   ]
+  },
+  {
+   "out": "sfx_page_turn_folio",
+   "kind": "oneshot",
+   "lufs": -22,
+   "load": "shared",
+   "src": [
+    "sfx/sfx_page_turn_folio__take1.mp3",
+    "sfx/sfx_page_turn_folio__take2.mp3",
+    "sfx/sfx_page_turn_folio__take3.mp3",
+    "sfx/sfx_page_turn_folio__take4.mp3"
+   ],
+   "notes": "reading view: its own takes (design ruling, 2026-12-02; flow pWIOZbGKsArePIjHq6MN, 61 credits); were stand-ins cut from library takes"
+  },
+  {
+   "out": "sfx_scroll_open",
+   "kind": "oneshot",
+   "lufs": -23,
+   "load": "shared",
+   "src": [
+    "sfx/sfx_scroll_open__take1.mp3",
+    "sfx/sfx_scroll_open__take2.mp3",
+    "sfx/sfx_scroll_open__take3.mp3"
+   ],
+   "notes": "reading view: its own takes (design ruling, 2026-12-02; flow pWIOZbGKsArePIjHq6MN, 61 credits); were stand-ins cut from library takes"
+  },
+  {
+   "out": "sfx_scroll_close",
+   "kind": "oneshot",
+   "lufs": -24,
+   "load": "shared",
+   "src": [
+    "sfx/sfx_scroll_close__take1.mp3",
+    "sfx/sfx_scroll_close__take2.mp3",
+    "sfx/sfx_scroll_close__take3.mp3"
+   ],
+   "notes": "reading view: its own takes (design ruling, 2026-12-02; flow pWIOZbGKsArePIjHq6MN, 61 credits); were stand-ins cut from library takes"
+  },
+  {
+   "out": "sfx_scroll_creak",
+   "kind": "oneshot",
+   "lufs": -28,
+   "load": "shared",
+   "src": [
+    "sfx/sfx_scroll_creak__take1.mp3",
+    "sfx/sfx_scroll_creak__take2.mp3",
+    "sfx/sfx_scroll_creak__take3.mp3"
+   ],
+   "notes": "reading view: its own takes (design ruling, 2026-12-02; flow pWIOZbGKsArePIjHq6MN, 61 credits); were stand-ins cut from library takes"
+  },
+  {
+   "out": "sfx_book_open",
+   "kind": "oneshot",
+   "lufs": -22,
+   "src": [
+    "sfx/sfx_book_open__take1.mp3",
+    "sfx/sfx_book_open__take2.mp3"
+   ]
+  },
+  {
+   "out": "sfx_book_close",
+   "kind": "oneshot",
+   "lufs": -22,
+   "src": [
+    "sfx/sfx_book_close__take1.mp3",
+    "sfx/sfx_book_close__take2.mp3"
+   ],
+   "pre_af": "acompressor=threshold=0.03:ratio=20:attack=0.2:release=150:knee=2:makeup=1,alimiter=limit=0.5:attack=1:release=50",
+   "_why": "pre_af: a fast compressor (fp-audio loudness pass, 2026-12-08): a sharp transient left it 4-7 dB under target"
+  },
+  {
+   "out": "sfx_shelf_slide",
+   "kind": "oneshot",
+   "lufs": -22,
+   "src": [
+    "sfx/sfx_shelf_slide__take1.mp3",
+    "sfx/sfx_shelf_slide__take2.mp3"
+   ]
+  },
+  {
+   "out": "sfx_ladder_roll",
+   "kind": "oneshot",
+   "lufs": -22,
+   "budget_kb": 60,
+   "src": [
+    "sfx/sfx_ladder_roll__take1.mp3",
+    "sfx/sfx_ladder_roll__take2.mp3"
+   ]
+  },
+  {
+   "out": "sfx_candle_light",
+   "kind": "oneshot",
+   "lufs": -22,
+   "src": [
+    "sfx/sfx_candle_light__take1.mp3",
+    "sfx/sfx_candle_light__take2.mp3"
+   ]
+  },
+  {
+   "out": "sfx_candle_snuff",
+   "kind": "oneshot",
+   "lufs": -22,
+   "src": [
+    "sfx/sfx_candle_snuff__take1.mp3",
+    "sfx/sfx_candle_snuff__take2.mp3"
+   ]
+  },
+  {
+   "out": "sfx_curse_sting",
+   "kind": "oneshot",
+   "lufs": -18,
+   "src": [
+    "sfx/sfx_curse_sting__take1.mp3",
+    "sfx/sfx_curse_sting__take2.mp3"
+   ]
+  },
+  {
+   "out": "sfx_boon_chime",
+   "kind": "oneshot",
+   "lufs": -18,
+   "src": [
+    "sfx/sfx_boon_chime__take1.mp3",
+    "sfx/sfx_boon_chime__take2.mp3"
+   ]
+  },
+  {
+   "out": "sfx_spell_beckon",
+   "kind": "oneshot",
+   "lufs": -18,
+   "src": [
+    "sfx/sfx_spell_beckon__take1.mp3",
+    "sfx/sfx_spell_beckon__take2.mp3"
+   ]
+  },
+  {
+   "out": "sfx_spell_levitate_cast",
+   "kind": "oneshot",
+   "lufs": -18,
+   "src": [
+    "sfx/sfx_spell_levitate_cast__take3.mp3",
+    "sfx/sfx_spell_levitate_cast__take4.mp3"
+   ],
+   "_why": "pass 9: two takes that agree (takes 3-4); takes 1-2 disagreed"
+  },
+  {
+   "out": "sfx_lock_unlock",
+   "kind": "oneshot",
+   "lufs": -18,
+   "src": [
+    "sfx/sfx_lock_unlock__take1.mp3",
+    "sfx/sfx_lock_unlock__take2.mp3"
+   ],
+   "pre_af": "acompressor=threshold=0.06:ratio=8:attack=0.5:release=120:knee=4:makeup=1",
+   "_why": "pre_af: a fast compressor (fp-audio loudness pass, 2026-12-08): a sharp transient left it 4-7 dB under target"
+  },
+  {
+   "out": "sfx_door_open",
+   "kind": "oneshot",
+   "lufs": -18,
+   "budget_kb": 60,
+   "src": [
+    "sfx/sfx_door_open__take1.mp3",
+    "sfx/sfx_door_open__take2.mp3"
+   ]
+  },
+  {
+   "out": "sfx_teja_gain",
+   "kind": "oneshot",
+   "lufs": -22,
+   "src": [
+    "sfx/sfx_teja_gain__take1.mp3",
+    "sfx/sfx_teja_gain__take2.mp3"
+   ]
+  },
+  {
+   "out": "ui_click",
+   "kind": "oneshot",
+   "lufs": -24,
+   "q": 3,
+   "src": [
+    "ui/ui_click__take1.mp3"
+   ],
+   "bus": "ui",
+   "pre_af": "acompressor=threshold=0.03:ratio=20:attack=0.2:release=80:knee=2:makeup=1,alimiter=limit=0.5:attack=1:release=30",
+   "_why": "pre_af: a fast compressor (fp-audio loudness pass, 2026-12-08): the 0.2 s click sat 7 dB under the UI's -24"
+  },
+  {
+   "out": "sfx_step_stone",
+   "kind": "steps",
+   "src": [
+    "sfx/sfx_footsteps_stone__take1.mp3",
+    "sfx/sfx_footsteps_stone__take2.mp3"
+   ]
+  },
+  {
+   "out": "sfx_step_wood",
+   "kind": "steps",
+   "src": [
+    "sfx/sfx_footsteps_wood__take1.mp3",
+    "sfx/sfx_footsteps_wood__take2.mp3"
+   ]
+  },
+  {
+   "out": "sfx_step_carpet",
+   "kind": "steps",
+   "src": [
+    "sfx/sfx_footsteps_carpet__take1.mp3"
+   ],
+   "_why": "take2 is mostly broadband noise with the steps ~10 dB above it; its slices would carry hiss"
+  },
+  {
+   "out": "sfx_curse_loop",
+   "kind": "loop",
+   "xfade": 0.5,
+   "src": [
+    "sfx/sfx_curse_loop__take1.mp3",
+    "sfx/sfx_curse_loop__take2.mp3"
+   ]
+  },
+  {
+   "out": "sfx_curse_scatter",
+   "kind": "oneshot",
+   "lufs": -22,
+   "src": [
+    "sfx/sfx_curse_scatter__take1.mp3",
+    "sfx/sfx_curse_scatter__take2.mp3"
+   ],
+   "_why": "curse.scatter: pass 10 (design ruling, 2026-12-08, fp-audio): its own take, replacing a stand-in (the comp from library takes retired)"
+  },
+  {
+   "out": "sfx_lamps_darken",
+   "kind": "oneshot",
+   "lufs": -24,
+   "src": [
+    "sfx/sfx_lamps_darken__take1.mp3",
+    "sfx/sfx_lamps_darken__take2.mp3"
+   ],
+   "_why": "curse.darken: pass 10 (design ruling, 2026-12-08, fp-audio): its own take, replacing a stand-in (the comp from library takes retired)"
+  },
+  {
+   "out": "sfx_spell_levitate_loop",
+   "kind": "loop",
+   "src": [
+    "sfx/sfx_spell_levitate_loop__take1.mp3"
+   ]
+  },
+  {
+   "out": "sfx_furniture_drag_loop",
+   "kind": "loop",
+   "src": [
+    "sfx/sfx_furniture_drag_loop__take1.mp3",
+    "sfx/sfx_furniture_drag_loop__take2.mp3"
+   ]
+  },
+  {
+   "out": "amb_vestibule_ruined",
+   "kind": "bed",
+   "src": [
+    "amb/amb_vestibule_ruined__take1.mp3"
+   ],
+   "pre_af": "acompressor=detection=rms:threshold=0.004898:ratio=4:attack=60:release=900:knee=6",
+   "notes": "the loudness walk (2026-12-02): an event in the bed stood 5-11 LU over its floor every loop (a room read up to 4.7 LU loud when the walk's window caught it); a slow RMS compressor 4 dB over the source's own median, before the seam"
+  },
+  {
+   "out": "amb_vestibule_restored",
+   "kind": "bed",
+   "src": [
+    "amb/amb_vestibule_restored__take1.mp3"
+   ]
+  },
+  {
+   "out": "amb_reading_room_ruined",
+   "kind": "bed",
+   "src": [
+    "amb/amb_reading_room_ruined__take1.mp3"
+   ]
+  },
+  {
+   "out": "amb_reading_room_restored",
+   "kind": "bed",
+   "src": [
+    "amb/amb_reading_room_restored__take1.mp3"
+   ]
+  },
+  {
+   "out": "amb_bindery_ruined",
+   "kind": "bed",
+   "src": [
+    "amb/amb_bindery_ruined__take1.mp3"
+   ]
+  },
+  {
+   "out": "amb_bindery_restored",
+   "kind": "bed",
+   "src": [
+    "amb/amb_bindery_restored__take1.mp3"
+   ]
+  },
+  {
+   "out": "mus_vestibule_l0_drone",
+   "kind": "stem",
+   "src": [
+    "mus/mus_vestibule_l0_drone__take1.mp3"
+   ]
+  },
+  {
+   "out": "mus_vestibule_l1_motif",
+   "kind": "stem",
+   "src": [
+    "mus/mus_vestibule_l1_motif__take1.mp3"
+   ]
+  },
+  {
+   "out": "mus_vestibule_l2_strings",
+   "kind": "stem",
+   "src": [
+    "mus/mus_vestibule_l2_strings__take1.mp3"
+   ],
+   "pre_af": "rubberband=pitch=1.189207:pitchq=quality:window=long:transients=smooth",
+   "_why": "take1 came out in B minor; +3 semitones puts it in D minor. Takes 2-3 (re-prompted) came out in D major and are kept only as the record."
+  },
+  {
+   "out": "mus_vestibule_l3_melody",
+   "kind": "stem",
+   "src": [
+    "mus/mus_vestibule_l3_melody__take1.mp3"
+   ]
+  },
+  {
+   "out": "stg_puzzle_solve",
+   "kind": "stinger",
+   "src": [
+    "stg/stg_puzzle_solve__take1.mp3"
+   ]
+  },
+  {
+   "out": "stg_mystery_beat",
+   "kind": "stinger",
+   "src": [
+    "stg/stg_mystery_beat__take1.mp3"
+   ]
+  },
+  {
+   "out": "amb_vestibule_ruined_autumn",
+   "kind": "bed",
+   "src": [
+    "amb/amb_vestibule_ruined_autumn__take2.mp3",
+    "amb/amb_vestibule_ruined_autumn__take3.mp3"
+   ],
+   "join": true,
+   "_why": "pass 4 (big rooms): two 30 s takes of a vast, airy room tone joined into one 60 s loop; take1 (pass 2) kept as a record",
+   "q": 1,
+   "budget_kb": 600
+  },
+  {
+   "out": "amb_vestibule_ruined_winter",
+   "kind": "bed",
+   "src": [
+    "amb/amb_vestibule_ruined_winter__take2.mp3",
+    "amb/amb_vestibule_ruined_winter__take3.mp3"
+   ],
+   "join": true,
+   "_why": "pass 4 (big rooms): two 30 s takes of a vast, airy room tone joined into one 60 s loop; take1 (pass 2) kept as a record",
+   "q": 1,
+   "budget_kb": 600,
+   "pre_af": "acompressor=detection=rms:threshold=0.012589:ratio=4:attack=60:release=900:knee=6",
+   "notes": "the loudness walk (2026-12-02): an event in the bed stood 5-11 LU over its floor every loop (a room read up to 4.7 LU loud when the walk's window caught it); a slow RMS compressor 4 dB over the source's own median, before the seam"
+  },
+  {
+   "out": "amb_vestibule_ruined_spring",
+   "kind": "bed",
+   "src": [
+    "amb/amb_vestibule_ruined_spring__take2.mp3",
+    "amb/amb_vestibule_ruined_spring__take3.mp3"
+   ],
+   "join": true,
+   "_why": "pass 4 (big rooms): two 30 s takes of a vast, airy room tone joined into one 60 s loop; take1 (pass 2) kept as a record",
+   "q": 1,
+   "budget_kb": 600
+  },
+  {
+   "out": "amb_vestibule_ruined_summer",
+   "kind": "bed",
+   "src": [
+    "amb/amb_vestibule_ruined_summer__take2.mp3",
+    "amb/amb_vestibule_ruined_summer__take3.mp3"
+   ],
+   "join": true,
+   "_why": "pass 4 (big rooms): two 30 s takes of a vast, airy room tone joined into one 60 s loop; take1 (pass 2) kept as a record",
+   "q": 1,
+   "budget_kb": 600
+  },
+  {
+   "out": "amb_vestibule_restored_autumn",
+   "kind": "bed",
+   "src": [
+    "amb/amb_vestibule_restored_autumn__take2.mp3",
+    "amb/amb_vestibule_restored_autumn__take3.mp3"
+   ],
+   "join": true,
+   "_why": "pass 4 (big rooms): two 30 s takes of a vast, airy room tone joined into one 60 s loop; take1 (pass 2) kept as a record",
+   "q": 1,
+   "budget_kb": 600
+  },
+  {
+   "out": "amb_vestibule_restored_winter",
+   "kind": "bed",
+   "src": [
+    "amb/amb_vestibule_restored_winter__take2.mp3",
+    "amb/amb_vestibule_restored_winter__take3.mp3"
+   ],
+   "join": true,
+   "_why": "pass 4 (big rooms): two 30 s takes of a vast, airy room tone joined into one 60 s loop; take1 (pass 2) kept as a record",
+   "q": 1,
+   "budget_kb": 600
+  },
+  {
+   "out": "amb_vestibule_restored_spring",
+   "kind": "bed",
+   "src": [
+    "amb/amb_vestibule_restored_spring__take2.mp3",
+    "amb/amb_vestibule_restored_spring__take3.mp3"
+   ],
+   "join": true,
+   "_why": "pass 4 (big rooms): two 30 s takes of a vast, airy room tone joined into one 60 s loop; take1 (pass 2) kept as a record",
+   "q": 1,
+   "budget_kb": 600
+  },
+  {
+   "out": "amb_vestibule_restored_summer",
+   "kind": "bed",
+   "src": [
+    "amb/amb_vestibule_restored_summer__take2.mp3",
+    "amb/amb_vestibule_restored_summer__take3.mp3"
+   ],
+   "join": true,
+   "_why": "pass 4 (big rooms): two 30 s takes of a vast, airy room tone joined into one 60 s loop; take1 (pass 2) kept as a record",
+   "q": 1,
+   "budget_kb": 600
+  },
+  {
+   "out": "amb_reading_room_ruined_autumn",
+   "kind": "bed",
+   "src": [
+    "amb/amb_reading_room_ruined_autumn__take2.mp3",
+    "amb/amb_reading_room_ruined_autumn__take3.mp3"
+   ],
+   "join": true,
+   "_why": "pass 4 (big rooms): two 30 s takes of a vast, airy room tone joined into one 60 s loop; take1 (pass 2) kept as a record",
+   "q": 1,
+   "budget_kb": 600
+  },
+  {
+   "out": "amb_reading_room_ruined_winter",
+   "kind": "bed",
+   "src": [
+    "amb/amb_reading_room_ruined_winter__take2.mp3",
+    "amb/amb_reading_room_ruined_winter__take3.mp3"
+   ],
+   "join": true,
+   "_why": "pass 4 (big rooms): two 30 s takes of a vast, airy room tone joined into one 60 s loop; take1 (pass 2) kept as a record",
+   "q": 1,
+   "budget_kb": 600
+  },
+  {
+   "out": "amb_reading_room_ruined_spring",
+   "kind": "bed",
+   "src": [
+    "amb/amb_reading_room_ruined_spring__take2.mp3",
+    "amb/amb_reading_room_ruined_spring__take3.mp3"
+   ],
+   "join": true,
+   "_why": "pass 4 (big rooms): two 30 s takes of a vast, airy room tone joined into one 60 s loop; take1 (pass 2) kept as a record",
+   "q": 1,
+   "budget_kb": 600
+  },
+  {
+   "out": "amb_reading_room_ruined_summer",
+   "kind": "bed",
+   "src": [
+    "amb/amb_reading_room_ruined_summer__take2.mp3",
+    "amb/amb_reading_room_ruined_summer__take3.mp3"
+   ],
+   "join": true,
+   "_why": "pass 4 (big rooms): two 30 s takes of a vast, airy room tone joined into one 60 s loop; take1 (pass 2) kept as a record",
+   "q": 1,
+   "budget_kb": 600
+  },
+  {
+   "out": "amb_reading_room_restored_autumn",
+   "kind": "bed",
+   "src": [
+    "amb/amb_reading_room_restored_autumn__take2.mp3",
+    "amb/amb_reading_room_restored_autumn__take3.mp3"
+   ],
+   "join": true,
+   "_why": "pass 4 (big rooms): two 30 s takes of a vast, airy room tone joined into one 60 s loop; take1 (pass 2) kept as a record",
+   "q": 1,
+   "budget_kb": 600
+  },
+  {
+   "out": "amb_reading_room_restored_winter",
+   "kind": "bed",
+   "src": [
+    "amb/amb_reading_room_restored_winter__take2.mp3",
+    "amb/amb_reading_room_restored_winter__take3.mp3"
+   ],
+   "join": true,
+   "_why": "pass 4 (big rooms): two 30 s takes of a vast, airy room tone joined into one 60 s loop; take1 (pass 2) kept as a record",
+   "q": 1,
+   "budget_kb": 600
+  },
+  {
+   "out": "amb_reading_room_restored_spring",
+   "kind": "bed",
+   "src": [
+    "amb/amb_reading_room_restored_spring__take2.mp3",
+    "amb/amb_reading_room_restored_spring__take3.mp3"
+   ],
+   "join": true,
+   "_why": "pass 4 (big rooms): two 30 s takes of a vast, airy room tone joined into one 60 s loop; take1 (pass 2) kept as a record",
+   "q": 1,
+   "budget_kb": 600
+  },
+  {
+   "out": "amb_reading_room_restored_summer",
+   "kind": "bed",
+   "src": [
+    "amb/amb_reading_room_restored_summer__take2.mp3",
+    "amb/amb_reading_room_restored_summer__take3.mp3"
+   ],
+   "join": true,
+   "_why": "pass 4 (big rooms): two 30 s takes of a vast, airy room tone joined into one 60 s loop; take1 (pass 2) kept as a record",
+   "q": 1,
+   "budget_kb": 600
+  },
+  {
+   "out": "amb_bindery_ruined_autumn",
+   "kind": "bed",
+   "src": [
+    "amb/amb_bindery_ruined_autumn__take2.mp3",
+    "amb/amb_bindery_ruined_autumn__take3.mp3"
+   ],
+   "join": true,
+   "_why": "pass 4 (big rooms): two 30 s takes of a vast, airy room tone joined into one 60 s loop; take1 (pass 2) kept as a record",
+   "q": 1,
+   "budget_kb": 600
+  },
+  {
+   "out": "amb_bindery_ruined_winter",
+   "kind": "bed",
+   "src": [
+    "amb/amb_bindery_ruined_winter__take2.mp3",
+    "amb/amb_bindery_ruined_winter__take3.mp3"
+   ],
+   "join": true,
+   "_why": "pass 4 (big rooms): two 30 s takes of a vast, airy room tone joined into one 60 s loop; take1 (pass 2) kept as a record",
+   "q": 1,
+   "budget_kb": 600
+  },
+  {
+   "out": "amb_bindery_ruined_spring",
+   "kind": "bed",
+   "src": [
+    "amb/amb_bindery_ruined_spring__take2.mp3",
+    "amb/amb_bindery_ruined_spring__take3.mp3"
+   ],
+   "join": true,
+   "_why": "pass 4 (big rooms): two 30 s takes of a vast, airy room tone joined into one 60 s loop; take1 (pass 2) kept as a record",
+   "q": 1,
+   "budget_kb": 600
+  },
+  {
+   "out": "amb_bindery_ruined_summer",
+   "kind": "bed",
+   "src": [
+    "amb/amb_bindery_ruined_summer__take2.mp3",
+    "amb/amb_bindery_ruined_summer__take3.mp3"
+   ],
+   "join": true,
+   "_why": "pass 4 (big rooms): two 30 s takes of a vast, airy room tone joined into one 60 s loop; take1 (pass 2) kept as a record",
+   "q": 1,
+   "budget_kb": 600
+  },
+  {
+   "out": "amb_bindery_restored_autumn",
+   "kind": "bed",
+   "src": [
+    "amb/amb_bindery_restored_autumn__take2.mp3",
+    "amb/amb_bindery_restored_autumn__take3.mp3"
+   ],
+   "join": true,
+   "_why": "pass 4 (big rooms): two 30 s takes of a vast, airy room tone joined into one 60 s loop; take1 (pass 2) kept as a record",
+   "q": 1,
+   "budget_kb": 600
+  },
+  {
+   "out": "amb_bindery_restored_winter",
+   "kind": "bed",
+   "src": [
+    "amb/amb_bindery_restored_winter__take2.mp3",
+    "amb/amb_bindery_restored_winter__take3.mp3"
+   ],
+   "join": true,
+   "_why": "pass 4 (big rooms): two 30 s takes of a vast, airy room tone joined into one 60 s loop; take1 (pass 2) kept as a record",
+   "q": 1,
+   "budget_kb": 600
+  },
+  {
+   "out": "amb_bindery_restored_spring",
+   "kind": "bed",
+   "src": [
+    "amb/amb_bindery_restored_spring__take2.mp3",
+    "amb/amb_bindery_restored_spring__take3.mp3"
+   ],
+   "join": true,
+   "_why": "pass 4 (big rooms): two 30 s takes of a vast, airy room tone joined into one 60 s loop; take1 (pass 2) kept as a record",
+   "q": 1,
+   "budget_kb": 600
+  },
+  {
+   "out": "amb_bindery_restored_summer",
+   "kind": "bed",
+   "src": [
+    "amb/amb_bindery_restored_summer__take2.mp3",
+    "amb/amb_bindery_restored_summer__take3.mp3"
+   ],
+   "join": true,
+   "_why": "pass 4 (big rooms): two 30 s takes of a vast, airy room tone joined into one 60 s loop; take1 (pass 2) kept as a record",
+   "q": 1,
+   "budget_kb": 600
+  },
+  {
+   "out": "mus_reading_room_l0_ground",
+   "kind": "stem",
+   "src": [
+    "mus/mus_reading_room_l0_ground__take1.mp3"
+   ]
+  },
+  {
+   "out": "mus_reading_room_l1_harp",
+   "kind": "stem",
+   "src": [
+    "mus/mus_reading_room_l1_harp__take1.mp3"
+   ],
+   "pre_af": "rubberband=pitch=0.793701:pitchq=quality:transients=crisp",
+   "_why": "came out in E major; -4 semitones puts it on the white keys (in_key 0.97)"
+  },
+  {
+   "out": "mus_reading_room_l2_reeds",
+   "kind": "stem",
+   "src": [
+    "mus/mus_reading_room_l2_reeds__take1.mp3"
+   ],
+   "pre_af": "rubberband=pitch=0.793701:pitchq=quality:window=long:transients=smooth",
+   "_why": "came out in D major; -4 semitones (in_key 0.94)"
+  },
+  {
+   "out": "mus_reading_room_l3_violin",
+   "kind": "stem",
+   "src": [
+    "mus/mus_reading_room_l3_violin__take1.mp3"
+   ]
+  },
+  {
+   "out": "mus_bindery_l0_ground",
+   "kind": "stem",
+   "src": [
+    "mus/mus_bindery_l0_ground__take1.mp3"
+   ]
+  },
+  {
+   "out": "mus_bindery_l1_zither",
+   "kind": "stem",
+   "src": [
+    "mus/mus_bindery_l1_zither__take1.mp3"
+   ],
+   "_why": "the guqin take (mus_bindery_l1_qin__take1) was digital silence; re-specced as guzheng"
+  },
+  {
+   "out": "mus_bindery_l2_mallets",
+   "kind": "stem",
+   "src": [
+    "mus/mus_bindery_l2_mallets__take1.mp3"
+   ],
+   "pre_af": "rubberband=pitch=1.189207:pitchq=quality:transients=crisp",
+   "_why": "came out in D major; +3 semitones = F major, inside D minor (in_key 0.98)"
+  },
+  {
+   "out": "mus_bindery_l3_erhu",
+   "kind": "stem",
+   "src": [
+    "mus/mus_bindery_l3_erhu__take1.mp3"
+   ]
+  },
+  {
+   "out": "stg_turning",
+   "kind": "stinger",
+   "src": [
+    "stg/stg_turning__take1.mp3",
+    "stg/stg_turning__take2.mp3"
+   ]
+  },
+  {
+   "out": "stg_musing_found",
+   "kind": "stinger",
+   "src": [
+    "stg/stg_musing_found__take1.mp3",
+    "stg/stg_musing_found__take2.mp3"
+   ]
+  },
+  {
+   "out": "stg_dawn",
+   "kind": "stinger",
+   "src": [
+    "stg/stg_dawn__take1.mp3",
+    "stg/stg_dawn__take2.mp3"
+   ]
+  },
+  {
+   "out": "sfx_working_discover",
+   "kind": "oneshot",
+   "lufs": -18,
+   "src": [
+    "sfx/sfx_working_discover__take1.mp3",
+    "sfx/sfx_working_discover__take2.mp3",
+    "sfx/sfx_working_discover__take3.mp3"
+   ]
+  },
+  {
+   "out": "sfx_spell_kindle",
+   "kind": "oneshot",
+   "lufs": -18,
+   "src": [
+    "sfx/sfx_spell_kindle__take1.mp3",
+    "sfx/sfx_spell_kindle__take2.mp3"
+   ]
+  },
+  {
+   "out": "sfx_spell_mend",
+   "kind": "oneshot",
+   "lufs": -18,
+   "src": [
+    "sfx/sfx_spell_mend__take1.mp3",
+    "sfx/sfx_spell_mend__take2.mp3"
+   ]
+  },
+  {
+   "out": "sfx_possession_sting",
+   "kind": "oneshot",
+   "lufs": -18,
+   "src": [
+    "sfx/sfx_possession_sting__take1.mp3",
+    "sfx/sfx_possession_sting__take2.mp3"
+   ]
+  },
+  {
+   "out": "sfx_possession_loop",
+   "kind": "loop",
+   "xfade": 0.5,
+   "src": [
+    "sfx/sfx_possession_loop__take1.mp3",
+    "sfx/sfx_possession_loop__take2.mp3"
+   ]
+  },
+  {
+   "out": "sfx_possession_release",
+   "kind": "oneshot",
+   "lufs": -22,
+   "src": [
+    "sfx/sfx_possession_release__take1.mp3",
+    "sfx/sfx_possession_release__take2.mp3"
+   ]
+  },
+  {
+   "out": "sfx_musing_pickup",
+   "kind": "oneshot",
+   "lufs": -22,
+   "src": [
+    "sfx/sfx_musing_pickup__take1.mp3",
+    "sfx/sfx_musing_pickup__take2.mp3"
+   ],
+   "pre_af": "acompressor=threshold=0.06:ratio=8:attack=0.5:release=120:knee=4:makeup=1",
+   "_why": "pre_af: a fast compressor (fp-audio loudness pass, 2026-12-08): a sharp transient left it 4-7 dB under target"
+  },
+  {
+   "out": "sfx_cot_lie_down",
+   "kind": "oneshot",
+   "lufs": -22,
+   "budget_kb": 50,
+   "src": [
+    "sfx/sfx_cot_lie_down__take1.mp3",
+    "sfx/sfx_cot_lie_down__take2.mp3"
+   ]
+  },
+  {
+   "out": "sfx_season_autumn",
+   "kind": "oneshot",
+   "lufs": -22,
+   "budget_kb": 50,
+   "src": [
+    "sfx/sfx_season_autumn__take1.mp3",
+    "sfx/sfx_season_autumn__take2.mp3"
+   ]
+  },
+  {
+   "out": "sfx_season_winter",
+   "kind": "oneshot",
+   "lufs": -22,
+   "budget_kb": 50,
+   "src": [
+    "sfx/sfx_season_winter__take1.mp3",
+    "sfx/sfx_season_winter__take2.mp3"
+   ]
+  },
+  {
+   "out": "sfx_season_spring",
+   "kind": "oneshot",
+   "lufs": -22,
+   "budget_kb": 50,
+   "src": [
+    "sfx/sfx_season_spring__take1.mp3",
+    "sfx/sfx_season_spring__take2.mp3"
+   ]
+  },
+  {
+   "out": "sfx_season_summer",
+   "kind": "oneshot",
+   "lufs": -22,
+   "budget_kb": 50,
+   "src": [
+    "sfx/sfx_season_summer__take1.mp3",
+    "sfx/sfx_season_summer__take2.mp3"
+   ]
+  },
+  {
+   "out": "mus_long_stair_l0_organ",
+   "kind": "stem",
+   "src": [
+    "mus/mus_long_stair_l0_organ__take1.mp3"
+   ],
+   "room": "long-stair",
+   "key": "C minor",
+   "pre_af": "rubberband=pitch=0.890899:pitchq=quality:window=long:transients=smooth",
+   "_why": "stacks wing key C minor: -2 from D minor"
+  },
+  {
+   "out": "mus_long_stair_l1_flute",
+   "kind": "stem",
+   "src": [
+    "mus/mus_long_stair_l1_flute__take1.mp3"
+   ],
+   "room": "long-stair",
+   "key": "C minor",
+   "pre_af": "rubberband=pitch=0.890899:pitchq=quality:transients=crisp",
+   "_why": "stacks wing key C minor: -2 from D minor"
+  },
+  {
+   "out": "mus_long_stair_l2_strings",
+   "kind": "stem",
+   "src": [
+    "mus/mus_long_stair_l2_strings__take1.mp3"
+   ],
+   "room": "long-stair",
+   "pre_af": "rubberband=pitch=1.059463:pitchq=quality:window=long:transients=smooth",
+   "_why": "came out in D major (in_key 0.85); +3 semitones = F major, inside D minor (0.98); stacks wing key C minor: -2 from D minor (+1 in all)",
+   "key": "C minor"
+  },
+  {
+   "out": "mus_long_stair_l3_cor_anglais",
+   "kind": "stem",
+   "src": [
+    "mus/mus_long_stair_l3_cor_anglais__take1.mp3"
+   ],
+   "room": "long-stair",
+   "key": "C minor",
+   "pre_af": "rubberband=pitch=0.890899:pitchq=quality:window=long:transients=smooth",
+   "_why": "stacks wing key C minor: -2 from D minor"
+  },
+  {
+   "out": "amb_long_stair_ruined_autumn",
+   "kind": "bed",
+   "src": [
+    "amb/amb_long_stair_ruined_autumn__take2.mp3"
+   ],
+   "room": "long-stair",
+   "_why": "pass 5 (big rooms): a vast, airy 30 s room tone heard from the middle; take1 (pass 3) kept as a record",
+   "pre_af": "acompressor=detection=rms:threshold=0.009772:ratio=4:attack=60:release=900:knee=6",
+   "notes": "the loudness walk (2026-12-02): an event in the bed stood 5-11 LU over its floor every loop (a room read up to 4.7 LU loud when the walk's window caught it); a slow RMS compressor 4 dB over the source's own median, before the seam"
+  },
+  {
+   "out": "amb_long_stair_ruined_winter",
+   "kind": "bed",
+   "src": [
+    "amb/amb_long_stair_ruined_winter__take2.mp3"
+   ],
+   "room": "long-stair",
+   "_why": "pass 5 (big rooms): a vast, airy 30 s room tone heard from the middle; take1 (pass 3) kept as a record",
+   "pre_af": "acompressor=detection=rms:threshold=0.016596:ratio=6:attack=60:release=900:knee=6",
+   "notes": "the loudness walk (2026-12-02): an event in the bed stood 5-11 LU over its floor every loop (a room read up to 4.7 LU loud when the walk's window caught it); a slow RMS compressor 4 dB over the source's own median, before the seam"
+  },
+  {
+   "out": "amb_long_stair_ruined_spring",
+   "kind": "bed",
+   "src": [
+    "amb/amb_long_stair_ruined_spring__take2.mp3"
+   ],
+   "room": "long-stair",
+   "_why": "pass 5 (big rooms): a vast, airy 30 s room tone heard from the middle; take1 (pass 3) kept as a record"
+  },
+  {
+   "out": "amb_long_stair_ruined_summer",
+   "kind": "bed",
+   "src": [
+    "amb/amb_long_stair_ruined_summer__take2.mp3"
+   ],
+   "room": "long-stair",
+   "_why": "pass 5 (big rooms): a vast, airy 30 s room tone heard from the middle; take1 (pass 3) kept as a record",
+   "pre_af": "acompressor=detection=rms:threshold=0.008035:ratio=4:attack=60:release=900:knee=6",
+   "notes": "the loudness walk (2026-12-02): an event in the bed stood 5-11 LU over its floor every loop (a room read up to 4.7 LU loud when the walk's window caught it); a slow RMS compressor 4 dB over the source's own median, before the seam"
+  },
+  {
+   "out": "amb_long_stair_restored_autumn",
+   "kind": "bed",
+   "src": [
+    "amb/amb_long_stair_restored_autumn__take2.mp3"
+   ],
+   "room": "long-stair",
+   "_why": "pass 5 (big rooms): a vast, airy 30 s room tone heard from the middle; take1 (pass 3) kept as a record"
+  },
+  {
+   "out": "amb_long_stair_restored_winter",
+   "kind": "bed",
+   "src": [
+    "amb/amb_long_stair_restored_winter__take2.mp3"
+   ],
+   "room": "long-stair",
+   "_why": "pass 5 (big rooms): a vast, airy 30 s room tone heard from the middle; take1 (pass 3) kept as a record"
+  },
+  {
+   "out": "amb_long_stair_restored_spring",
+   "kind": "bed",
+   "src": [
+    "amb/amb_long_stair_restored_spring__take2.mp3"
+   ],
+   "room": "long-stair",
+   "_why": "pass 5 (big rooms): a vast, airy 30 s room tone heard from the middle; take1 (pass 3) kept as a record"
+  },
+  {
+   "out": "amb_long_stair_restored_summer",
+   "kind": "bed",
+   "src": [
+    "amb/amb_long_stair_restored_summer__take2.mp3"
+   ],
+   "room": "long-stair",
+   "_why": "pass 5 (big rooms): a vast, airy 30 s room tone heard from the middle; take1 (pass 3) kept as a record"
+  },
+  {
+   "out": "stg_long_stair_argued",
+   "kind": "stinger",
+   "src": [
+    "stg/stg_long_stair_argued__take1.mp3"
+   ],
+   "room": "long-stair",
+   "pre_af": "rubberband=pitch=0.890899:pitchq=quality:window=long:transients=smooth",
+   "_why": "stacks wing key C minor: -2 from D minor"
+  },
+  {
+   "out": "stg_long_stair_solve",
+   "kind": "stinger",
+   "src": [
+    "stg/stg_long_stair_solve__take1.mp3",
+    "stg/stg_long_stair_solve__take2.mp3"
+   ],
+   "room": "long-stair",
+   "pre_af": "rubberband=pitch=0.890899:pitchq=quality:window=long:transients=smooth",
+   "_why": "stacks wing key C minor: -2 from D minor"
+  },
+  {
+   "out": "mus_map_gallery_l0_ground",
+   "lufs": -24.5,
+   "_why_lufs": "+1.5 dB over the stems' -26: the restored mix (all four) sat 3 LU under the rooms' median in game, on the tolerance edge (2026-12-12 GH3 walk); the layers balance unchanged",
+   "kind": "stem",
+   "src": [
+    "mus/mus_map_gallery_l0_ground__take1.mp3"
+   ],
+   "room": "map-gallery",
+   "key": "C minor",
+   "pre_af": "rubberband=pitch=0.890899:pitchq=quality:window=long:transients=smooth",
+   "_why": "stacks wing key C minor: -2 from D minor"
+  },
+  {
+   "out": "mus_map_gallery_l1_dulcimer",
+   "lufs": -24.5,
+   "_why_lufs": "+1.5 dB over the stems' -26: the restored mix (all four) sat 3 LU under the rooms' median in game, on the tolerance edge (2026-12-12 GH3 walk); the layers balance unchanged",
+   "kind": "stem",
+   "src": [
+    "mus/mus_map_gallery_l1_dulcimer__take1.mp3"
+   ],
+   "room": "map-gallery",
+   "key": "C minor",
+   "pre_af": "rubberband=pitch=0.890899:pitchq=quality:transients=crisp",
+   "_why": "stacks wing key C minor: -2 from D minor"
+  },
+  {
+   "out": "mus_map_gallery_l2_accordion",
+   "lufs": -24.5,
+   "_why_lufs": "+1.5 dB over the stems' -26: the restored mix (all four) sat 3 LU under the rooms' median in game, on the tolerance edge (2026-12-12 GH3 walk); the layers balance unchanged",
+   "kind": "stem",
+   "src": [
+    "mus/mus_map_gallery_l2_accordion__take1.mp3"
+   ],
+   "room": "map-gallery",
+   "pre_af": "rubberband=pitch=1.059463:pitchq=quality:window=long:transients=smooth",
+   "_why": "came out in D major (in_key 0.62); +3 semitones = F major (0.97); stacks wing key C minor: -2 from D minor (+1 in all)",
+   "key": "C minor"
+  },
+  {
+   "out": "mus_map_gallery_l3_fiddle",
+   "lufs": -24.5,
+   "_why_lufs": "+1.5 dB over the stems' -26: the restored mix (all four) sat 3 LU under the rooms' median in game, on the tolerance edge (2026-12-12 GH3 walk); the layers balance unchanged",
+   "kind": "stem",
+   "src": [
+    "mus/mus_map_gallery_l3_fiddle__take1.mp3"
+   ],
+   "room": "map-gallery",
+   "key": "C minor",
+   "pre_af": "rubberband=pitch=0.890899:pitchq=quality:formant=preserved",
+   "_why": "stacks wing key C minor: -2 from D minor; rubberband pitchq=quality:formant=preserved keeps it in key best (0.93)"
+  },
+  {
+   "out": "amb_map_gallery_ruined_autumn",
+   "kind": "bed",
+   "src": [
+    "amb/amb_map_gallery_ruined_autumn__take2.mp3"
+   ],
+   "room": "map-gallery",
+   "_why": "pass 5 (big rooms): a vast, airy 30 s room tone heard from the middle; take1 (pass 3) kept as a record"
+  },
+  {
+   "out": "amb_map_gallery_ruined_winter",
+   "kind": "bed",
+   "src": [
+    "amb/amb_map_gallery_ruined_winter__take2.mp3"
+   ],
+   "room": "map-gallery",
+   "_why": "pass 5 (big rooms): a vast, airy 30 s room tone heard from the middle; take1 (pass 3) kept as a record"
+  },
+  {
+   "out": "amb_map_gallery_ruined_spring",
+   "kind": "bed",
+   "src": [
+    "amb/amb_map_gallery_ruined_spring__take2.mp3"
+   ],
+   "room": "map-gallery",
+   "_why": "pass 5 (big rooms): a vast, airy 30 s room tone heard from the middle; take1 (pass 3) kept as a record"
+  },
+  {
+   "out": "amb_map_gallery_ruined_summer",
+   "kind": "bed",
+   "src": [
+    "amb/amb_map_gallery_ruined_summer__take2.mp3"
+   ],
+   "room": "map-gallery",
+   "_why": "pass 5 (big rooms): a vast, airy 30 s room tone heard from the middle; take1 (pass 3) kept as a record"
+  },
+  {
+   "out": "amb_map_gallery_restored_autumn",
+   "kind": "bed",
+   "src": [
+    "amb/amb_map_gallery_restored_autumn__take2.mp3"
+   ],
+   "room": "map-gallery",
+   "_why": "pass 5 (big rooms): a vast, airy 30 s room tone heard from the middle; take1 (pass 3) kept as a record"
+  },
+  {
+   "out": "amb_map_gallery_restored_winter",
+   "kind": "bed",
+   "src": [
+    "amb/amb_map_gallery_restored_winter__take2.mp3"
+   ],
+   "room": "map-gallery",
+   "_why": "pass 5 (big rooms): a vast, airy 30 s room tone heard from the middle; take1 (pass 3) kept as a record"
+  },
+  {
+   "out": "amb_map_gallery_restored_spring",
+   "kind": "bed",
+   "src": [
+    "amb/amb_map_gallery_restored_spring__take2.mp3"
+   ],
+   "room": "map-gallery",
+   "_why": "pass 5 (big rooms): a vast, airy 30 s room tone heard from the middle; take1 (pass 3) kept as a record"
+  },
+  {
+   "out": "amb_map_gallery_restored_summer",
+   "kind": "bed",
+   "src": [
+    "amb/amb_map_gallery_restored_summer__take2.mp3"
+   ],
+   "room": "map-gallery",
+   "_why": "pass 5 (big rooms): a vast, airy 30 s room tone heard from the middle; take1 (pass 3) kept as a record"
+  },
+  {
+   "out": "stg_map_gallery_light",
+   "kind": "stinger",
+   "src": [
+    "stg/stg_map_gallery_light__take1.mp3"
+   ],
+   "room": "map-gallery",
+   "pre_af": "rubberband=pitch=0.890899:pitchq=quality:window=long:transients=smooth",
+   "_why": "stacks wing key C minor: -2 from D minor"
+  },
+  {
+   "out": "stg_map_gallery_solve",
+   "kind": "stinger",
+   "src": [
+    "stg/stg_map_gallery_solve__take1.mp3",
+    "stg/stg_map_gallery_solve__take2.mp3"
+   ],
+   "room": "map-gallery",
+   "pre_af": "rubberband=pitch=0.890899:pitchq=quality:window=long:transients=smooth",
+   "_why": "stacks wing key C minor: -2 from D minor"
+  },
+  {
+   "out": "mus_chandlery_l0_ground",
+   "kind": "stem",
+   "src": [
+    "mus/mus_chandlery_l0_ground__take1.mp3"
+   ],
+   "room": "chandlery",
+   "pre_af": "equalizer=f=92.5:t=q:w=12:g=-15,equalizer=f=185:t=q:w=12:g=-15,equalizer=f=370:t=q:w=12:g=-15,equalizer=f=740:t=q:w=12:g=-15,equalizer=f=1480:t=q:w=12:g=-15,rubberband=pitch=1.122462:pitchq=quality:window=long:transients=smooth",
+   "_why": "D drone with a major third (F# 11%, in_key 0.88); a pitch shift would move the drone off D, so narrow notches at F# take it out (0.98); workshops wing key E minor: +2 from D minor (+2 in all)",
+   "key": "E minor"
+  },
+  {
+   "out": "mus_chandlery_l1_glass",
+   "kind": "stem",
+   "src": [
+    "mus/mus_chandlery_l1_glass__take1.mp3"
+   ],
+   "room": "chandlery",
+   "key": "E minor",
+   "pre_af": "rubberband=pitch=1.122462:pitchq=quality:transients=crisp",
+   "_why": "workshops wing key E minor: +2 from D minor"
+  },
+  {
+   "out": "mus_chandlery_l2_brass",
+   "kind": "stem",
+   "src": [
+    "mus/mus_chandlery_l2_brass__take1.mp3"
+   ],
+   "room": "chandlery",
+   "key": "E minor",
+   "pre_af": "rubberband=pitch=1.122462:pitchq=quality:window=long:transients=smooth",
+   "_why": "workshops wing key E minor: +2 from D minor"
+  },
+  {
+   "out": "mus_chandlery_l3_flute",
+   "kind": "stem",
+   "src": [
+    "mus/mus_chandlery_l3_flute__take1.mp3"
+   ],
+   "room": "chandlery",
+   "key": "E minor",
+   "pre_af": "rubberband=pitch=1.122462:pitchq=quality:transients=crisp",
+   "_why": "workshops wing key E minor: +2 from D minor"
+  },
+  {
+   "out": "amb_chandlery_ruined_autumn",
+   "kind": "bed",
+   "src": [
+    "amb/amb_chandlery_ruined_autumn__take2.mp3"
+   ],
+   "room": "chandlery",
+   "_why": "pass 5 (big rooms): a vast, airy 30 s room tone heard from the middle; take1 (pass 3) kept as a record"
+  },
+  {
+   "out": "amb_chandlery_ruined_winter",
+   "kind": "bed",
+   "src": [
+    "amb/amb_chandlery_ruined_winter__take2.mp3"
+   ],
+   "room": "chandlery",
+   "_why": "pass 5 (big rooms): a vast, airy 30 s room tone heard from the middle; take1 (pass 3) kept as a record"
+  },
+  {
+   "out": "amb_chandlery_ruined_spring",
+   "kind": "bed",
+   "src": [
+    "amb/amb_chandlery_ruined_spring__take2.mp3"
+   ],
+   "room": "chandlery",
+   "_why": "pass 5 (big rooms): a vast, airy 30 s room tone heard from the middle; take1 (pass 3) kept as a record"
+  },
+  {
+   "out": "amb_chandlery_ruined_summer",
+   "kind": "bed",
+   "src": [
+    "amb/amb_chandlery_ruined_summer__take2.mp3"
+   ],
+   "room": "chandlery",
+   "_why": "pass 5 (big rooms): a vast, airy 30 s room tone heard from the middle; take1 (pass 3) kept as a record; one knock at 10.0 s stood about 12 dB over the bed; a smooth 8 dB dip (gaussian, 120 ms) over it, no regeneration",
+   "pre_af": "acompressor=detection=rms:threshold=0.009016:ratio=4:attack=60:release=900:knee=6",
+   "notes": "the loudness walk (2026-12-02): an event in the bed stood 5-11 LU over its floor every loop (a room read up to 4.7 LU loud when the walk's window caught it); a slow RMS compressor 4 dB over the source's own median, before the seam"
+  },
+  {
+   "out": "amb_chandlery_restored_autumn",
+   "kind": "bed",
+   "src": [
+    "amb/amb_chandlery_restored_autumn__take2.mp3"
+   ],
+   "room": "chandlery",
+   "_why": "pass 5 (big rooms): a vast, airy 30 s room tone heard from the middle; take1 (pass 3) kept as a record"
+  },
+  {
+   "out": "amb_chandlery_restored_winter",
+   "kind": "bed",
+   "src": [
+    "amb/amb_chandlery_restored_winter__take2.mp3"
+   ],
+   "room": "chandlery",
+   "_why": "pass 5 (big rooms): a vast, airy 30 s room tone heard from the middle; take1 (pass 3) kept as a record"
+  },
+  {
+   "out": "amb_chandlery_restored_spring",
+   "kind": "bed",
+   "src": [
+    "amb/amb_chandlery_restored_spring__take2.mp3"
+   ],
+   "room": "chandlery",
+   "_why": "pass 5 (big rooms): a vast, airy 30 s room tone heard from the middle; take1 (pass 3) kept as a record"
+  },
+  {
+   "out": "amb_chandlery_restored_summer",
+   "kind": "bed",
+   "src": [
+    "amb/amb_chandlery_restored_summer__take2.mp3"
+   ],
+   "room": "chandlery",
+   "_why": "pass 5 (big rooms): a vast, airy 30 s room tone heard from the middle; take1 (pass 3) kept as a record"
+  },
+  {
+   "out": "stg_chandlery_four_flames",
+   "kind": "stinger",
+   "src": [
+    "stg/stg_chandlery_four_flames__take1.mp3"
+   ],
+   "room": "chandlery",
+   "pre_af": "rubberband=pitch=1.122462:pitchq=quality:window=long:transients=smooth",
+   "_why": "workshops wing key E minor: +2 from D minor"
+  },
+  {
+   "out": "stg_chandlery_solve",
+   "kind": "stinger",
+   "src": [
+    "stg/stg_chandlery_solve__take1.mp3",
+    "stg/stg_chandlery_solve__take2.mp3"
+   ],
+   "room": "chandlery",
+   "pre_af": "rubberband=pitch=1.122462:pitchq=quality:window=long:transients=smooth",
+   "_why": "workshops wing key E minor: +2 from D minor"
+  },
+  {
+   "out": "mus_scriptorium_l0_organ",
+   "kind": "stem",
+   "src": [
+    "mus/mus_scriptorium_l0_organ__take1.mp3"
+   ],
+   "room": "scriptorium",
+   "key": "E minor",
+   "pre_af": "rubberband=pitch=1.122462:pitchq=quality:window=long:transients=smooth",
+   "_why": "workshops wing key E minor: +2 from D minor"
+  },
+  {
+   "out": "mus_scriptorium_l1_lute",
+   "kind": "stem",
+   "src": [
+    "mus/mus_scriptorium_l1_lute__take1.mp3"
+   ],
+   "room": "scriptorium",
+   "pre_af": "rubberband=pitch=1.334840:pitchq=quality:transients=crisp:formant=preserved",
+   "_why": "came out in D major (in_key 0.77); +3 semitones = F major (0.94); workshops wing key E minor: +2 from D minor (+5 in all)",
+   "key": "E minor"
+  },
+  {
+   "out": "mus_scriptorium_l2_viols",
+   "kind": "stem",
+   "src": [
+    "mus/mus_scriptorium_l2_viols__take1.mp3"
+   ],
+   "room": "scriptorium",
+   "key": "E minor",
+   "pre_af": "rubberband=pitch=1.122462:pitchq=quality:window=long:transients=smooth",
+   "_why": "workshops wing key E minor: +2 from D minor"
+  },
+  {
+   "out": "mus_scriptorium_l3_recorder",
+   "kind": "stem",
+   "src": [
+    "mus/mus_scriptorium_l3_recorder__take1.mp3"
+   ],
+   "room": "scriptorium",
+   "pre_af": "rubberband=pitch=1.334840:pitchq=quality:window=long:transients=smooth:formant=preserved",
+   "_why": "came out in D major (in_key 0.70); +3 semitones = F major (1.00); workshops wing key E minor: +2 from D minor (+5 in all)",
+   "key": "E minor"
+  },
+  {
+   "out": "amb_scriptorium_ruined_autumn",
+   "kind": "bed",
+   "src": [
+    "amb/amb_scriptorium_ruined_autumn__take2.mp3"
+   ],
+   "room": "scriptorium",
+   "_why": "pass 5 (big rooms): a vast, airy 30 s room tone heard from the middle; take1 (pass 3) kept as a record"
+  },
+  {
+   "out": "amb_scriptorium_ruined_winter",
+   "kind": "bed",
+   "src": [
+    "amb/amb_scriptorium_ruined_winter__take2.mp3"
+   ],
+   "room": "scriptorium",
+   "_why": "pass 5 (big rooms): a vast, airy 30 s room tone heard from the middle; take1 (pass 3) kept as a record"
+  },
+  {
+   "out": "amb_scriptorium_ruined_spring",
+   "kind": "bed",
+   "src": [
+    "amb/amb_scriptorium_ruined_spring__take2.mp3"
+   ],
+   "room": "scriptorium",
+   "_why": "pass 5 (big rooms): a vast, airy 30 s room tone heard from the middle; take1 (pass 3) kept as a record"
+  },
+  {
+   "out": "amb_scriptorium_ruined_summer",
+   "kind": "bed",
+   "src": [
+    "amb/amb_scriptorium_ruined_summer__take2.mp3"
+   ],
+   "room": "scriptorium",
+   "_why": "pass 5 (big rooms): a vast, airy 30 s room tone heard from the middle; take1 (pass 3) kept as a record"
+  },
+  {
+   "out": "amb_scriptorium_restored_autumn",
+   "kind": "bed",
+   "src": [
+    "amb/amb_scriptorium_restored_autumn__take2.mp3"
+   ],
+   "room": "scriptorium",
+   "_why": "pass 5 (big rooms): a vast, airy 30 s room tone heard from the middle; take1 (pass 3) kept as a record"
+  },
+  {
+   "out": "amb_scriptorium_restored_winter",
+   "kind": "bed",
+   "src": [
+    "amb/amb_scriptorium_restored_winter__take2.mp3"
+   ],
+   "room": "scriptorium",
+   "_why": "pass 5 (big rooms): a vast, airy 30 s room tone heard from the middle; take1 (pass 3) kept as a record"
+  },
+  {
+   "out": "amb_scriptorium_restored_spring",
+   "kind": "bed",
+   "src": [
+    "amb/amb_scriptorium_restored_spring__take2.mp3"
+   ],
+   "room": "scriptorium",
+   "_why": "pass 5 (big rooms): a vast, airy 30 s room tone heard from the middle; take1 (pass 3) kept as a record"
+  },
+  {
+   "out": "amb_scriptorium_restored_summer",
+   "kind": "bed",
+   "src": [
+    "amb/amb_scriptorium_restored_summer__take2.mp3"
+   ],
+   "room": "scriptorium",
+   "_why": "pass 5 (big rooms): a vast, airy 30 s room tone heard from the middle; take1 (pass 3) kept as a record"
+  },
+  {
+   "out": "stg_scriptorium_solve",
+   "kind": "stinger",
+   "src": [
+    "stg/stg_scriptorium_solve__take1.mp3",
+    "stg/stg_scriptorium_solve__take2.mp3"
+   ],
+   "room": "scriptorium",
+   "pre_af": "rubberband=pitch=1.122462:pitchq=quality:window=long:transients=smooth",
+   "_why": "workshops wing key E minor: +2 from D minor"
+  },
+  {
+   "out": "stg_scriptorium_well",
+   "kind": "stinger",
+   "src": [
+    "stg/stg_scriptorium_well__take1.mp3"
+   ],
+   "room": "scriptorium",
+   "pre_af": "rubberband=pitch=1.122462:pitchq=quality:window=long:transients=smooth",
+   "_why": "workshops wing key E minor: +2 from D minor"
+  },
+  {
+   "out": "mus_chronicle_stacks_l0_ground",
+   "kind": "stem",
+   "src": [
+    "mus/mus_chronicle_stacks_l0_ground__take1.mp3"
+   ],
+   "room": "chronicle-stacks",
+   "key": "C minor",
+   "pre_af": "rubberband=pitch=0.890899:pitchq=quality:window=long:transients=smooth",
+   "_why": "stacks wing key C minor: -2 from D minor; a 6 s loop crossfade: the shifted drone left a seam over 4",
+   "xfade": 6.0
+  },
+  {
+   "out": "mus_chronicle_stacks_l1_piano",
+   "kind": "stem",
+   "src": [
+    "mus/mus_chronicle_stacks_l1_piano__take1.mp3"
+   ],
+   "room": "chronicle-stacks",
+   "key": "C minor",
+   "pre_af": "rubberband=pitch=0.890899:pitchq=quality:transients=crisp",
+   "_why": "stacks wing key C minor: -2 from D minor"
+  },
+  {
+   "out": "mus_chronicle_stacks_l2_quartet",
+   "kind": "stem",
+   "src": [
+    "mus/mus_chronicle_stacks_l2_quartet__take1.mp3"
+   ],
+   "room": "chronicle-stacks",
+   "key": "C minor",
+   "pre_af": "rubberband=pitch=0.890899:pitchq=quality:window=long:transients=smooth",
+   "_why": "stacks wing key C minor: -2 from D minor"
+  },
+  {
+   "out": "mus_chronicle_stacks_l3_viola",
+   "kind": "stem",
+   "src": [
+    "mus/mus_chronicle_stacks_l3_viola__take1.mp3"
+   ],
+   "room": "chronicle-stacks",
+   "key": "C minor",
+   "pre_af": "rubberband=pitch=0.890899:pitchq=quality:window=long:transients=smooth",
+   "_why": "stacks wing key C minor: -2 from D minor"
+  },
+  {
+   "out": "amb_chronicle_stacks_ruined_autumn",
+   "kind": "bed",
+   "src": [
+    "amb/amb_chronicle_stacks_ruined_autumn__take2.mp3"
+   ],
+   "room": "chronicle-stacks",
+   "_why": "pass 5 (big rooms): a vast, airy 30 s room tone heard from the middle; take1 (pass 3) kept as a record"
+  },
+  {
+   "out": "amb_chronicle_stacks_ruined_winter",
+   "kind": "bed",
+   "src": [
+    "amb/amb_chronicle_stacks_ruined_winter__take2.mp3"
+   ],
+   "room": "chronicle-stacks",
+   "_why": "pass 5 (big rooms): a vast, airy 30 s room tone heard from the middle; take1 (pass 3) kept as a record"
+  },
+  {
+   "out": "amb_chronicle_stacks_ruined_spring",
+   "kind": "bed",
+   "src": [
+    "amb/amb_chronicle_stacks_ruined_spring__take2.mp3"
+   ],
+   "room": "chronicle-stacks",
+   "_why": "pass 5 (big rooms): a vast, airy 30 s room tone heard from the middle; take1 (pass 3) kept as a record"
+  },
+  {
+   "out": "amb_chronicle_stacks_ruined_summer",
+   "kind": "bed",
+   "src": [
+    "amb/amb_chronicle_stacks_ruined_summer__take2.mp3"
+   ],
+   "room": "chronicle-stacks",
+   "_why": "pass 5 (big rooms): a vast, airy 30 s room tone heard from the middle; take1 (pass 3) kept as a record"
+  },
+  {
+   "out": "amb_chronicle_stacks_restored_autumn",
+   "kind": "bed",
+   "src": [
+    "amb/amb_chronicle_stacks_restored_autumn__take2.mp3"
+   ],
+   "room": "chronicle-stacks",
+   "_why": "pass 5 (big rooms): a vast, airy 30 s room tone heard from the middle; take1 (pass 3) kept as a record"
+  },
+  {
+   "out": "amb_chronicle_stacks_restored_winter",
+   "kind": "bed",
+   "src": [
+    "amb/amb_chronicle_stacks_restored_winter__take2.mp3"
+   ],
+   "room": "chronicle-stacks",
+   "_why": "pass 5 (big rooms): a vast, airy 30 s room tone heard from the middle; take1 (pass 3) kept as a record"
+  },
+  {
+   "out": "amb_chronicle_stacks_restored_spring",
+   "kind": "bed",
+   "src": [
+    "amb/amb_chronicle_stacks_restored_spring__take2.mp3"
+   ],
+   "room": "chronicle-stacks",
+   "_why": "pass 5 (big rooms): a vast, airy 30 s room tone heard from the middle; take1 (pass 3) kept as a record"
+  },
+  {
+   "out": "amb_chronicle_stacks_restored_summer",
+   "kind": "bed",
+   "src": [
+    "amb/amb_chronicle_stacks_restored_summer__take2.mp3"
+   ],
+   "room": "chronicle-stacks",
+   "_why": "pass 5 (big rooms): a vast, airy 30 s room tone heard from the middle; take1 (pass 3) kept as a record"
+  },
+  {
+   "out": "stg_chronicle_stacks_letters",
+   "kind": "stinger",
+   "src": [
+    "stg/stg_chronicle_stacks_letters__take1.mp3"
+   ],
+   "room": "chronicle-stacks",
+   "pre_af": "rubberband=pitch=0.890899:pitchq=quality:window=long:transients=smooth",
+   "_why": "stacks wing key C minor: -2 from D minor"
+  },
+  {
+   "out": "stg_chronicle_stacks_solve",
+   "kind": "stinger",
+   "src": [
+    "stg/stg_chronicle_stacks_solve__take1.mp3",
+    "stg/stg_chronicle_stacks_solve__take2.mp3"
+   ],
+   "room": "chronicle-stacks",
+   "pre_af": "rubberband=pitch=0.890899:pitchq=quality:window=long:transients=smooth",
+   "_why": "stacks wing key C minor: -2 from D minor"
+  },
+  {
+   "out": "sfx_ash_heat_loop",
+   "kind": "loop",
+   "lufs": -26,
+   "src": [
+    "sfx/sfx_ash_heat_loop__take1.mp3",
+    "sfx/sfx_ash_heat_loop__take2.mp3"
+   ],
+   "xfade": 0.5,
+   "room": "closed-stacks",
+   "pre_af": "acompressor=threshold=0.01:ratio=3:attack=5:release=150:knee=3",
+   "notes": "the loudness pass (2026-11-30): peak-capped under target (loops are never limited), so a gentle compressor on decode, before the seam's crossfade"
+  },
+  {
+   "out": "sfx_ash_too_hot",
+   "kind": "oneshot",
+   "lufs": -18,
+   "src": [
+    "sfx/sfx_ash_too_hot__take1.mp3",
+    "sfx/sfx_ash_too_hot__take2.mp3"
+   ],
+   "room": "closed-stacks"
+  },
+  {
+   "out": "sfx_ash_scorch",
+   "kind": "oneshot",
+   "lufs": -20,
+   "src": [
+    "sfx/sfx_ash_scorch__take1.mp3",
+    "sfx/sfx_ash_scorch__take2.mp3"
+   ],
+   "room": "closed-stacks"
+  },
+  {
+   "out": "sfx_ash_tongs",
+   "kind": "oneshot",
+   "lufs": -22,
+   "src": [
+    "sfx/sfx_ash_tongs__take1.mp3",
+    "sfx/sfx_ash_tongs__take2.mp3"
+   ],
+   "room": "closed-stacks"
+  },
+  {
+   "out": "sfx_ash_cool",
+   "kind": "oneshot",
+   "lufs": -22,
+   "src": [
+    "sfx/sfx_ash_cool__take1.mp3",
+    "sfx/sfx_ash_cool__take2.mp3"
+   ],
+   "room": "closed-stacks"
+  },
+  {
+   "out": "sfx_lead_strain",
+   "kind": "oneshot",
+   "lufs": -18,
+   "src": [
+    "sfx/sfx_lead_strain__take1.mp3",
+    "sfx/sfx_lead_strain__take2.mp3"
+   ],
+   "room": "closed-stacks"
+  },
+  {
+   "out": "sfx_lead_drag",
+   "kind": "oneshot",
+   "lufs": -20,
+   "src": [
+    "sfx/sfx_lead_drag__take1.mp3",
+    "sfx/sfx_lead_drag__take2.mp3"
+   ],
+   "room": "closed-stacks"
+  },
+  {
+   "out": "sfx_lead_set_down",
+   "kind": "oneshot",
+   "lufs": -18,
+   "src": [
+    "sfx/sfx_lead_set_down__take1.mp3",
+    "sfx/sfx_lead_set_down__take2.mp3"
+   ],
+   "room": "closed-stacks",
+   "pre_af": "acompressor=threshold=0.06:ratio=8:attack=0.5:release=120:knee=4:makeup=1",
+   "_why": "pre_af: a fast compressor (fp-audio loudness pass, 2026-12-08): a sharp transient capped the normalising 5-6 dB under target"
+  },
+  {
+   "out": "sfx_lead_floor_unbow",
+   "kind": "oneshot",
+   "lufs": -20,
+   "src": [
+    "sfx/sfx_lead_floor_unbow__take1.mp3"
+   ],
+   "room": "closed-stacks"
+  },
+  {
+   "out": "sfx_loop_return",
+   "kind": "oneshot",
+   "lufs": -20,
+   "src": [
+    "sfx/sfx_loop_return__take1.mp3",
+    "sfx/sfx_loop_return__take2.mp3",
+    "sfx/sfx_loop_return__take3.mp3"
+   ]
+  },
+  {
+   "out": "sfx_loop_ribbon",
+   "kind": "oneshot",
+   "lufs": -22,
+   "src": [
+    "sfx/sfx_loop_ribbon__take1.mp3",
+    "sfx/sfx_loop_ribbon__take2.mp3"
+   ],
+   "room": "closed-stacks"
+  },
+  {
+   "out": "sfx_loop_page_tear",
+   "kind": "oneshot",
+   "lufs": -22,
+   "src": [
+    "sfx/sfx_loop_page_tear__take1.mp3",
+    "sfx/sfx_loop_page_tear__take2.mp3"
+   ],
+   "room": "closed-stacks"
+  },
+  {
+   "out": "sfx_lodestone_hum_loop",
+   "kind": "loop",
+   "lufs": -26,
+   "src": [
+    "sfx/sfx_lodestone_hum_loop__take1.mp3",
+    "sfx/sfx_lodestone_hum_loop__take2.mp3"
+   ],
+   "xfade": 0.5,
+   "room": "closed-stacks"
+  },
+  {
+   "out": "sfx_lodestone_lean",
+   "kind": "oneshot",
+   "lufs": -20,
+   "src": [
+    "sfx/sfx_lodestone_lean__take1.mp3",
+    "sfx/sfx_lodestone_lean__take2.mp3"
+   ],
+   "room": "closed-stacks"
+  },
+  {
+   "out": "sfx_lodestone_walk",
+   "kind": "oneshot",
+   "lufs": -20,
+   "src": [
+    "sfx/sfx_lodestone_walk__take1.mp3",
+    "sfx/sfx_lodestone_walk__take2.mp3"
+   ],
+   "room": "closed-stacks",
+   "pre_af": "acompressor=threshold=0.06:ratio=8:attack=0.5:release=120:knee=4:makeup=1",
+   "_why": "pre_af: a fast compressor (fp-audio loudness pass, 2026-12-08): a sharp transient left it 4-7 dB under target"
+  },
+  {
+   "out": "sfx_lodestone_seize",
+   "kind": "oneshot",
+   "lufs": -18,
+   "src": [
+    "sfx/sfx_lodestone_seize__take1.mp3",
+    "sfx/sfx_lodestone_seize__take2.mp3"
+   ],
+   "room": "closed-stacks"
+  },
+  {
+   "out": "sfx_lodestone_chain",
+   "kind": "oneshot",
+   "lufs": -22,
+   "src": [
+    "sfx/sfx_lodestone_chain__take1.mp3",
+    "sfx/sfx_lodestone_chain__take2.mp3"
+   ],
+   "room": "closed-stacks"
+  },
+  {
+   "out": "sfx_spell_quell",
+   "kind": "oneshot",
+   "lufs": -20,
+   "src": [
+    "sfx/sfx_spell_quell__take1.mp3",
+    "sfx/sfx_spell_quell__take2.mp3"
+   ],
+   "room": "closed-stacks"
+  },
+  {
+   "out": "sfx_step_rock",
+   "kind": "oneshot",
+   "lufs": -22,
+   "src": [
+    "sfx/sfx_step_rock__take1.mp3",
+    "sfx/sfx_step_rock__take2.mp3"
+   ],
+   "room": "long-stair"
+  },
+  {
+   "out": "sfx_step_lift",
+   "kind": "oneshot",
+   "lufs": -22,
+   "src": [
+    "sfx/sfx_step_lift__take1.mp3"
+   ],
+   "room": "long-stair"
+  },
+  {
+   "out": "sfx_bookcase_upright",
+   "kind": "oneshot",
+   "lufs": -20,
+   "src": [
+    "sfx/sfx_bookcase_upright__take1.mp3"
+   ],
+   "room": "long-stair",
+   "pre_af": "acompressor=threshold=0.06:ratio=8:attack=0.5:release=120:knee=4:makeup=1",
+   "_why": "pre_af: a fast compressor (fp-audio loudness pass, 2026-12-08): a sharp transient left it 4-7 dB under target"
+  },
+  {
+   "out": "sfx_dial_click",
+   "kind": "oneshot",
+   "lufs": -24,
+   "src": [
+    "sfx/sfx_dial_click__take1.mp3",
+    "sfx/sfx_dial_click__take2.mp3",
+    "sfx/sfx_dial_click__take3.mp3"
+   ]
+  },
+  {
+   "out": "sfx_globe_spin",
+   "kind": "oneshot",
+   "lufs": -22,
+   "src": [
+    "sfx/sfx_globe_spin__take1.mp3"
+   ],
+   "room": "map-gallery"
+  },
+  {
+   "out": "sfx_drawer_stuck",
+   "kind": "oneshot",
+   "lufs": -22,
+   "src": [
+    "sfx/sfx_drawer_stuck__take1.mp3",
+    "sfx/sfx_drawer_stuck__take2.mp3"
+   ],
+   "room": "map-gallery"
+  },
+  {
+   "out": "sfx_chart_hang",
+   "kind": "oneshot",
+   "lufs": -22,
+   "src": [
+    "sfx/sfx_chart_hang__take1.mp3",
+    "sfx/sfx_chart_hang__take2.mp3"
+   ],
+   "room": "map-gallery"
+  },
+  {
+   "out": "sfx_candle_dip",
+   "kind": "oneshot",
+   "lufs": -22,
+   "src": [
+    "sfx/sfx_candle_dip__take1.mp3",
+    "sfx/sfx_candle_dip__take2.mp3"
+   ],
+   "room": "chandlery"
+  },
+  {
+   "out": "sfx_wax_crack",
+   "kind": "oneshot",
+   "lufs": -22,
+   "src": [
+    "sfx/sfx_wax_crack__take1.mp3"
+   ],
+   "room": "chandlery",
+   "pre_af": "acompressor=threshold=0.03:ratio=20:attack=0.2:release=150:knee=2:makeup=1,alimiter=limit=0.5:attack=1:release=50",
+   "_why": "pre_af: a fast compressor (fp-audio loudness pass, 2026-12-08): a sharp transient capped the normalising 5-6 dB under target"
+  },
+  {
+   "out": "sfx_quill_write",
+   "kind": "oneshot",
+   "lufs": -22,
+   "src": [
+    "sfx/sfx_quill_write__take1.mp3",
+    "sfx/sfx_quill_write__take2.mp3"
+   ]
+  },
+  {
+   "out": "sfx_ink_pour",
+   "kind": "oneshot",
+   "lufs": -22,
+   "src": [
+    "sfx/sfx_ink_pour__take1.mp3",
+    "sfx/sfx_ink_pour__take2.mp3"
+   ],
+   "room": "scriptorium"
+  },
+  {
+   "out": "sfx_cage_open",
+   "kind": "oneshot",
+   "lufs": -20,
+   "src": [
+    "sfx/sfx_cage_open__take1.mp3"
+   ],
+   "room": "chronicle-stacks"
+  },
+  {
+   "out": "sfx_thread_untie",
+   "kind": "oneshot",
+   "lufs": -22,
+   "src": [
+    "sfx/sfx_thread_untie__take1.mp3"
+   ],
+   "room": "chronicle-stacks"
+  },
+  {
+   "out": "sfx_portal_oak_open",
+   "kind": "oneshot",
+   "lufs": -20,
+   "src": [
+    "sfx/sfx_portal_oak_open__take1.mp3",
+    "sfx/sfx_portal_oak_open__take2.mp3"
+   ],
+   "load": "shared"
+  },
+  {
+   "out": "sfx_portal_oak_close",
+   "kind": "oneshot",
+   "lufs": -20,
+   "src": [
+    "sfx/sfx_portal_oak_close__take1.mp3",
+    "sfx/sfx_portal_oak_close__take2.mp3"
+   ],
+   "load": "shared"
+  },
+  {
+   "out": "sfx_portal_curtain_open",
+   "kind": "oneshot",
+   "lufs": -20,
+   "src": [
+    "sfx/sfx_portal_curtain_open__take1.mp3",
+    "sfx/sfx_portal_curtain_open__take2.mp3"
+   ],
+   "load": "shared",
+   "notes": "its own takes (design ruling, 2026-12-02; flow pWIOZbGKsArePIjHq6MN, 60 credits); the oak take stood in before"
+  },
+  {
+   "out": "sfx_portal_curtain_close",
+   "kind": "oneshot",
+   "lufs": -20,
+   "src": [
+    "sfx/sfx_portal_curtain_close__take1.mp3",
+    "sfx/sfx_portal_curtain_close__take2.mp3"
+   ],
+   "load": "shared",
+   "notes": "its own takes (design ruling, 2026-12-02; flow pWIOZbGKsArePIjHq6MN, 60 credits); the oak take stood in before"
+  },
+  {
+   "out": "sfx_portal_trapdoor_open",
+   "kind": "oneshot",
+   "lufs": -20,
+   "src": [
+    "sfx/sfx_portal_trapdoor_open__take1.mp3",
+    "sfx/sfx_portal_trapdoor_open__take2.mp3"
+   ],
+   "load": "shared",
+   "notes": "its own takes (design ruling, 2026-12-02; flow pWIOZbGKsArePIjHq6MN, 60 credits); the oak take stood in before"
+  },
+  {
+   "out": "sfx_portal_trapdoor_close",
+   "kind": "oneshot",
+   "lufs": -20,
+   "src": [
+    "sfx/sfx_portal_trapdoor_close__take1.mp3",
+    "sfx/sfx_portal_trapdoor_close__take2.mp3"
+   ],
+   "load": "shared",
+   "notes": "its own takes (design ruling, 2026-12-02; flow pWIOZbGKsArePIjHq6MN, 60 credits); the oak take stood in before"
+  },
+  {
+   "out": "sfx_portal_hidden_open",
+   "kind": "oneshot",
+   "lufs": -20,
+   "src": [
+    "sfx/sfx_portal_hidden_open__take1.mp3",
+    "sfx/sfx_portal_hidden_open__take2.mp3"
+   ],
+   "load": "shared"
+  },
+  {
+   "out": "sfx_portal_hidden_close",
+   "kind": "oneshot",
+   "lufs": -20,
+   "src": [
+    "sfx/sfx_portal_hidden_close__take1.mp3",
+    "sfx/sfx_portal_hidden_close__take2.mp3"
+   ],
+   "load": "shared"
+  },
+  {
+   "out": "sfx_portal_iron_open",
+   "kind": "oneshot",
+   "lufs": -20,
+   "src": [
+    "sfx/sfx_portal_iron_open__take1.mp3",
+    "sfx/sfx_portal_iron_open__take2.mp3"
+   ],
+   "room": "closed-stacks",
+   "pre_af": "acompressor=threshold=0.06:ratio=8:attack=0.5:release=120:knee=4:makeup=1",
+   "_why": "pre_af: a fast compressor (fp-audio loudness pass, 2026-12-08): a sharp transient capped the normalising 6-11 dB under target"
+  },
+  {
+   "out": "sfx_portal_iron_close",
+   "kind": "oneshot",
+   "lufs": -20,
+   "src": [
+    "sfx/sfx_portal_iron_close__take1.mp3",
+    "sfx/sfx_portal_iron_close__take2.mp3"
+   ],
+   "room": "closed-stacks"
+  },
+  {
+   "out": "sfx_portal_through",
+   "kind": "oneshot",
+   "lufs": -22,
+   "src": [
+    "sfx/sfx_portal_through__take1.mp3",
+    "sfx/sfx_portal_through__take2.mp3",
+    "sfx/sfx_portal_through__take3.mp3"
+   ],
+   "load": "shared"
+  },
+  {
+   "out": "sfx_portal_fold",
+   "kind": "oneshot",
+   "lufs": -19,
+   "src": [
+    "sfx/sfx_portal_fold__take1.mp3",
+    "sfx/sfx_portal_fold__take2.mp3",
+    "sfx/sfx_portal_fold__take3.mp3"
+   ],
+   "load": "shared"
+  },
+  {
+   "out": "sfx_portal_stratum_1",
+   "kind": "oneshot",
+   "lufs": -24,
+   "src": [
+    "sfx/sfx_portal_stratum_1__take1.mp3",
+    "sfx/sfx_portal_stratum_1__take2.mp3"
+   ],
+   "load": "shared"
+  },
+  {
+   "out": "sfx_portal_stratum_2",
+   "kind": "oneshot",
+   "lufs": -24,
+   "src": [
+    "sfx/sfx_portal_stratum_2__take1.mp3",
+    "sfx/sfx_portal_stratum_2__take2.mp3"
+   ],
+   "load": "shared"
+  },
+  {
+   "out": "sfx_portal_stratum_3",
+   "kind": "oneshot",
+   "lufs": -24,
+   "src": [
+    "sfx/sfx_portal_stratum_3__take1.mp3",
+    "sfx/sfx_portal_stratum_3__take2.mp3"
+   ],
+   "load": "shared"
+  },
+  {
+   "out": "sfx_portal_stratum_4",
+   "kind": "oneshot",
+   "lufs": -24,
+   "src": [
+    "sfx/sfx_portal_stratum_4__take1.mp3",
+    "sfx/sfx_portal_stratum_4__take2.mp3"
+   ],
+   "room": "closed-stacks"
+  },
+  {
+   "out": "sfx_far_shelf_creak",
+   "kind": "oneshot",
+   "lufs": -24,
+   "src": [
+    "sfx/sfx_far_shelf_creak__take1.mp3",
+    "sfx/sfx_far_shelf_creak__take2.mp3",
+    "sfx/sfx_far_shelf_creak__take3.mp3"
+   ],
+   "load": "shared"
+  },
+  {
+   "out": "sfx_far_steps_gallery",
+   "kind": "oneshot",
+   "lufs": -30,
+   "src": [
+    "sfx/sfx_far_steps_gallery__take1.mp3",
+    "sfx/sfx_far_steps_gallery__take2.mp3",
+    "sfx/sfx_far_steps_gallery__take3.mp3"
+   ],
+   "load": "shared"
+  },
+  {
+   "out": "sfx_far_steps_stone",
+   "kind": "oneshot",
+   "lufs": -30,
+   "src": [
+    "sfx/sfx_far_steps_stone__take1.mp3",
+    "sfx/sfx_far_steps_stone__take2.mp3",
+    "sfx/sfx_far_steps_stone__take3.mp3"
+   ],
+   "load": "shared"
+  },
+  {
+   "out": "sfx_far_book_settle",
+   "kind": "oneshot",
+   "lufs": -24,
+   "src": [
+    "sfx/sfx_far_book_settle__take1.mp3",
+    "sfx/sfx_far_book_settle__take2.mp3",
+    "sfx/sfx_far_book_settle__take3.mp3"
+   ],
+   "load": "shared"
+  },
+  {
+   "out": "sfx_far_page_flutter",
+   "kind": "oneshot",
+   "lufs": -24,
+   "src": [
+    "sfx/sfx_far_page_flutter__take1.mp3",
+    "sfx/sfx_far_page_flutter__take2.mp3",
+    "sfx/sfx_far_page_flutter__take3.mp3"
+   ],
+   "load": "shared"
+  },
+  {
+   "out": "sfx_far_timber_tick",
+   "kind": "oneshot",
+   "lufs": -24,
+   "src": [
+    "sfx/sfx_far_timber_tick__take1.mp3",
+    "sfx/sfx_far_timber_tick__take2.mp3",
+    "sfx/sfx_far_timber_tick__take3.mp3"
+   ],
+   "load": "shared"
+  },
+  {
+   "out": "sfx_far_latch",
+   "kind": "oneshot",
+   "lufs": -24,
+   "src": [
+    "sfx/sfx_far_latch__take1.mp3",
+    "sfx/sfx_far_latch__take2.mp3",
+    "sfx/sfx_far_latch__take3.mp3"
+   ],
+   "load": "shared"
+  },
+  {
+   "out": "sfx_far_drip",
+   "kind": "oneshot",
+   "lufs": -24,
+   "src": [
+    "sfx/sfx_far_drip__take1.mp3",
+    "sfx/sfx_far_drip__take2.mp3",
+    "sfx/sfx_far_drip__take3.mp3"
+   ],
+   "load": "shared"
+  },
+  {
+   "out": "sfx_far_ladder_creak",
+   "kind": "oneshot",
+   "lufs": -24,
+   "src": [
+    "sfx/sfx_far_ladder_creak__take1.mp3",
+    "sfx/sfx_far_ladder_creak__take2.mp3",
+    "sfx/sfx_far_ladder_creak__take3.mp3"
+   ],
+   "load": "shared"
+  },
+  {
+   "out": "sfx_far_window_gust",
+   "kind": "oneshot",
+   "lufs": -24,
+   "src": [
+    "sfx/sfx_far_window_gust__take1.mp3",
+    "sfx/sfx_far_window_gust__take2.mp3",
+    "sfx/sfx_far_window_gust__take3.mp3"
+   ],
+   "load": "shared"
+  },
+  {
+   "out": "amb_orrery_ruined_autumn",
+   "kind": "bed",
+   "src": [
+    "amb/amb_orrery_ruined_autumn__take1.mp3"
+   ],
+   "room": "orrery"
+  },
+  {
+   "out": "amb_orrery_ruined_winter",
+   "kind": "bed",
+   "src": [
+    "amb/amb_orrery_ruined_winter__take1.mp3"
+   ],
+   "room": "orrery"
+  },
+  {
+   "out": "amb_orrery_ruined_spring",
+   "kind": "bed",
+   "src": [
+    "amb/amb_orrery_ruined_spring__take1.mp3"
+   ],
+   "room": "orrery"
+  },
+  {
+   "out": "amb_orrery_ruined_summer",
+   "kind": "bed",
+   "src": [
+    "amb/amb_orrery_ruined_summer__take1.mp3"
+   ],
+   "room": "orrery"
+  },
+  {
+   "out": "amb_orrery_restored_autumn",
+   "kind": "bed",
+   "src": [
+    "amb/amb_orrery_restored_autumn__take1.mp3"
+   ],
+   "room": "orrery"
+  },
+  {
+   "out": "amb_orrery_restored_winter",
+   "kind": "bed",
+   "src": [
+    "amb/amb_orrery_restored_winter__take1.mp3"
+   ],
+   "room": "orrery"
+  },
+  {
+   "out": "amb_orrery_restored_spring",
+   "kind": "bed",
+   "src": [
+    "amb/amb_orrery_restored_spring__take1.mp3"
+   ],
+   "room": "orrery"
+  },
+  {
+   "out": "amb_orrery_restored_summer",
+   "kind": "bed",
+   "src": [
+    "amb/amb_orrery_restored_summer__take1.mp3"
+   ],
+   "room": "orrery"
+  },
+  {
+   "out": "amb_still_room_ruined_autumn",
+   "kind": "bed",
+   "src": [
+    "amb/amb_still_room_ruined_autumn__take1.mp3"
+   ],
+   "room": "still-room"
+  },
+  {
+   "out": "amb_still_room_ruined_winter",
+   "kind": "bed",
+   "src": [
+    "amb/amb_still_room_ruined_winter__take1.mp3"
+   ],
+   "room": "still-room"
+  },
+  {
+   "out": "amb_still_room_ruined_spring",
+   "kind": "bed",
+   "src": [
+    "amb/amb_still_room_ruined_spring__take1.mp3"
+   ],
+   "room": "still-room"
+  },
+  {
+   "out": "amb_still_room_ruined_summer",
+   "kind": "bed",
+   "src": [
+    "amb/amb_still_room_ruined_summer__take1.mp3"
+   ],
+   "room": "still-room"
+  },
+  {
+   "out": "amb_still_room_restored_autumn",
+   "kind": "bed",
+   "src": [
+    "amb/amb_still_room_restored_autumn__take1.mp3"
+   ],
+   "room": "still-room"
+  },
+  {
+   "out": "amb_still_room_restored_winter",
+   "kind": "bed",
+   "src": [
+    "amb/amb_still_room_restored_winter__take1.mp3"
+   ],
+   "room": "still-room"
+  },
+  {
+   "out": "amb_still_room_restored_spring",
+   "kind": "bed",
+   "src": [
+    "amb/amb_still_room_restored_spring__take1.mp3"
+   ],
+   "room": "still-room"
+  },
+  {
+   "out": "amb_still_room_restored_summer",
+   "kind": "bed",
+   "src": [
+    "amb/amb_still_room_restored_summer__take1.mp3"
+   ],
+   "room": "still-room"
+  },
+  {
+   "out": "amb_cipher_cabinet_ruined_autumn",
+   "kind": "bed",
+   "src": [
+    "amb/amb_cipher_cabinet_ruined_autumn__take1.mp3"
+   ],
+   "room": "cipher-cabinet"
+  },
+  {
+   "out": "amb_cipher_cabinet_ruined_winter",
+   "kind": "bed",
+   "src": [
+    "amb/amb_cipher_cabinet_ruined_winter__take1.mp3"
+   ],
+   "room": "cipher-cabinet"
+  },
+  {
+   "out": "amb_cipher_cabinet_ruined_spring",
+   "kind": "bed",
+   "src": [
+    "amb/amb_cipher_cabinet_ruined_spring__take1.mp3"
+   ],
+   "room": "cipher-cabinet"
+  },
+  {
+   "out": "amb_cipher_cabinet_ruined_summer",
+   "kind": "bed",
+   "src": [
+    "amb/amb_cipher_cabinet_ruined_summer__take1.mp3"
+   ],
+   "room": "cipher-cabinet"
+  },
+  {
+   "out": "amb_cipher_cabinet_restored_autumn",
+   "kind": "bed",
+   "src": [
+    "amb/amb_cipher_cabinet_restored_autumn__take1.mp3"
+   ],
+   "room": "cipher-cabinet",
+   "pre_af": "volume='pow(10,-11*exp(-pow((t-20.7)/1.5,4))/20)':eval=frame,acompressor=detection=rms:threshold=0.005821:ratio=4:attack=60:release=900:knee=6",
+   "_why2": "2026-12-11 (GH3e: the Cipher Cabinet and the Catalogue Hall, which borrows this bed, read restored at +3.0 LU): the compressor left the drawer's run 19.4-21.9 s at 5-8 LU over the floor, where the walk's window lands. A smooth 11 dB dip over it (super-gaussian, flat 19.7-21.7 s) before the compressor. (A -31.5 margin tried in 0e94ae57 was dropped: the walk's --sources run 20261211-1640 found the in-game bed equal to its file over the window, chain within 0.1 dB, nothing unaccounted on the bus.)",
+   "_why": "a drawer slam at 21.6 s stood about 20 dB over the bed and capped its loudness at -34.5 LUFS; a smooth 20 dB dip (gaussian, 150 ms) over it, no regeneration",
+   "notes": "the loudness walk (2026-12-02): an event in the bed stood 5-11 LU over its floor every loop (a room read up to 4.7 LU loud when the walk's window caught it); a slow RMS compressor 4 dB over the source's own median, before the seam"
+  },
+  {
+   "out": "amb_cipher_cabinet_restored_winter",
+   "kind": "bed",
+   "src": [
+    "amb/amb_cipher_cabinet_restored_winter__take1.mp3"
+   ],
+   "room": "cipher-cabinet"
+  },
+  {
+   "out": "amb_cipher_cabinet_restored_spring",
+   "kind": "bed",
+   "src": [
+    "amb/amb_cipher_cabinet_restored_spring__take1.mp3"
+   ],
+   "room": "cipher-cabinet"
+  },
+  {
+   "out": "amb_cipher_cabinet_restored_summer",
+   "kind": "bed",
+   "src": [
+    "amb/amb_cipher_cabinet_restored_summer__take1.mp3"
+   ],
+   "room": "cipher-cabinet"
+  },
+  {
+   "out": "amb_dream_gallery_ruined_autumn",
+   "kind": "bed",
+   "src": [
+    "amb/amb_dream_gallery_ruined_autumn__take1.mp3"
+   ],
+   "room": "dream-gallery"
+  },
+  {
+   "out": "amb_dream_gallery_ruined_winter",
+   "kind": "bed",
+   "src": [
+    "amb/amb_dream_gallery_ruined_winter__take1.mp3"
+   ],
+   "room": "dream-gallery"
+  },
+  {
+   "out": "amb_dream_gallery_ruined_spring",
+   "kind": "bed",
+   "src": [
+    "amb/amb_dream_gallery_ruined_spring__take1.mp3"
+   ],
+   "room": "dream-gallery"
+  },
+  {
+   "out": "amb_dream_gallery_ruined_summer",
+   "kind": "bed",
+   "src": [
+    "amb/amb_dream_gallery_ruined_summer__take1.mp3"
+   ],
+   "room": "dream-gallery"
+  },
+  {
+   "out": "amb_dream_gallery_restored_autumn",
+   "kind": "bed",
+   "src": [
+    "amb/amb_dream_gallery_restored_autumn__take1.mp3"
+   ],
+   "room": "dream-gallery"
+  },
+  {
+   "out": "amb_dream_gallery_restored_winter",
+   "kind": "bed",
+   "src": [
+    "amb/amb_dream_gallery_restored_winter__take1.mp3"
+   ],
+   "room": "dream-gallery",
+   "pre_af": "acompressor=detection=rms:threshold=0.006998:ratio=6:attack=60:release=900:knee=6",
+   "notes": "the loudness walk (2026-12-02): an event in the bed stood 5-11 LU over its floor every loop (a room read up to 4.7 LU loud when the walk's window caught it); a slow RMS compressor 4 dB over the source's own median, before the seam"
+  },
+  {
+   "out": "amb_dream_gallery_restored_spring",
+   "kind": "bed",
+   "src": [
+    "amb/amb_dream_gallery_restored_spring__take1.mp3"
+   ],
+   "room": "dream-gallery"
+  },
+  {
+   "out": "amb_dream_gallery_restored_summer",
+   "kind": "bed",
+   "src": [
+    "amb/amb_dream_gallery_restored_summer__take1.mp3"
+   ],
+   "room": "dream-gallery"
+  },
+  {
+   "out": "amb_memory_theatre_ruined_autumn",
+   "kind": "bed",
+   "src": [
+    "amb/amb_memory_theatre_ruined_autumn__take1.mp3"
+   ],
+   "room": "memory-theatre"
+  },
+  {
+   "out": "amb_memory_theatre_ruined_winter",
+   "kind": "bed",
+   "src": [
+    "amb/amb_memory_theatre_ruined_winter__take1.mp3"
+   ],
+   "room": "memory-theatre"
+  },
+  {
+   "out": "amb_memory_theatre_ruined_spring",
+   "kind": "bed",
+   "src": [
+    "amb/amb_memory_theatre_ruined_spring__take1.mp3"
+   ],
+   "room": "memory-theatre"
+  },
+  {
+   "out": "amb_memory_theatre_ruined_summer",
+   "kind": "bed",
+   "src": [
+    "amb/amb_memory_theatre_ruined_summer__take1.mp3"
+   ],
+   "room": "memory-theatre"
+  },
+  {
+   "out": "amb_memory_theatre_restored_autumn",
+   "kind": "bed",
+   "src": [
+    "amb/amb_memory_theatre_restored_autumn__take1.mp3"
+   ],
+   "room": "memory-theatre"
+  },
+  {
+   "out": "amb_memory_theatre_restored_winter",
+   "kind": "bed",
+   "src": [
+    "amb/amb_memory_theatre_restored_winter__take1.mp3"
+   ],
+   "room": "memory-theatre"
+  },
+  {
+   "out": "amb_memory_theatre_restored_spring",
+   "kind": "bed",
+   "src": [
+    "amb/amb_memory_theatre_restored_spring__take1.mp3"
+   ],
+   "room": "memory-theatre"
+  },
+  {
+   "out": "amb_memory_theatre_restored_summer",
+   "kind": "bed",
+   "src": [
+    "amb/amb_memory_theatre_restored_summer__take1.mp3"
+   ],
+   "room": "memory-theatre"
+  },
+  {
+   "out": "amb_counting_house_ruined",
+   "kind": "bed",
+   "src": [
+    "amb/amb_counting_house_ruined__take1.mp3"
+   ],
+   "room": "counting-house"
+  },
+  {
+   "out": "amb_counting_house_restored",
+   "kind": "bed",
+   "src": [
+    "amb/amb_counting_house_restored__take1.mp3"
+   ],
+   "room": "counting-house"
+  },
+  {
+   "out": "amb_hearth_hall_ruined",
+   "kind": "bed",
+   "src": [
+    "amb/amb_hearth_hall_ruined__take1.mp3"
+   ],
+   "room": "hearth-hall",
+   "pre_af": "acompressor=detection=rms:threshold=0.018836:ratio=4:attack=60:release=900:knee=6",
+   "notes": "the loudness walk (2026-12-02): an event in the bed stood 5-11 LU over its floor every loop (a room read up to 4.7 LU loud when the walk's window caught it); a slow RMS compressor 4 dB over the source's own median, before the seam"
+  },
+  {
+   "out": "amb_hearth_hall_restored",
+   "kind": "bed",
+   "src": [
+    "amb/amb_hearth_hall_restored__take1.mp3"
+   ],
+   "room": "hearth-hall"
+  },
+  {
+   "out": "amb_lens_room_ruined",
+   "kind": "bed",
+   "src": [
+    "amb/amb_lens_room_ruined__take1.mp3"
+   ],
+   "room": "lens-room"
+  },
+  {
+   "out": "amb_lens_room_restored",
+   "kind": "bed",
+   "src": [
+    "amb/amb_lens_room_restored__take1.mp3"
+   ],
+   "room": "lens-room",
+   "pre_af": "aeval='val(ch)*(1-0.93*exp(-pow((t-21.41)/0.15,2)))':c=same",
+   "_why": "the drawer sliding shut lands as a slam at 21.41 s, 24 dB over the room (-2.5 dBTP in the bed); a 150 ms gaussian dip, no re-roll"
+  },
+  {
+   "out": "amb_automaton_workshop_ruined",
+   "kind": "bed",
+   "src": [
+    "amb/amb_automaton_workshop_ruined__take1.mp3"
+   ],
+   "room": "automaton-workshop"
+  },
+  {
+   "out": "amb_automaton_workshop_restored",
+   "kind": "bed",
+   "src": [
+    "amb/amb_automaton_workshop_restored__take1.mp3"
+   ],
+   "room": "automaton-workshop"
+  },
+  {
+   "out": "amb_chapel_of_rites_ruined",
+   "kind": "bed",
+   "src": [
+    "amb/amb_chapel_of_rites_ruined__take1.mp3"
+   ],
+   "room": "chapel-of-rites"
+  },
+  {
+   "out": "amb_chapel_of_rites_restored",
+   "kind": "bed",
+   "src": [
+    "amb/amb_chapel_of_rites_restored__take1.mp3"
+   ],
+   "room": "chapel-of-rites"
+  },
+  {
+   "out": "amb_ash_stack_ruined",
+   "kind": "bed",
+   "src": [
+    "amb/amb_ash_stack_ruined__take1.mp3"
+   ],
+   "room": "ash-stack",
+   "pre_af": "aeval='val(ch)*(1-0.85*exp(-pow((t-14.35)/0.12,2)))':c=same",
+   "_why": "one ember pop at 14.35 s stood about 7 dB over the rest of the crackle (-2.0 dBTP in the bed); a 120 ms gaussian dip brings it level with the others, no re-roll"
+  },
+  {
+   "out": "amb_lead_stack_ruined",
+   "kind": "bed",
+   "src": [
+    "amb/amb_lead_stack_ruined__take1.mp3"
+   ],
+   "room": "lead-stack"
+  },
+  {
+   "out": "amb_loop_stack_ruined",
+   "kind": "bed",
+   "src": [
+    "amb/amb_loop_stack_ruined__take1.mp3"
+   ],
+   "room": "loop-stack"
+  },
+  {
+   "out": "amb_lodestone_stack_ruined",
+   "kind": "bed",
+   "src": [
+    "amb/amb_lodestone_stack_ruined__take1.mp3"
+   ],
+   "room": "lodestone-stack"
+  },
+  {
+   "out": "amb_closed_stacks_stillness",
+   "kind": "bed",
+   "src": [
+    "amb/amb_closed_stacks_stillness__take1.mp3"
+   ],
+   "room": "closed-stacks"
+  },
+  {
+   "out": "mus_orrery_l0_ground",
+   "kind": "stem",
+   "src": [
+    "mus/mus_orrery_l0_ground__take1.mp3"
+   ],
+   "room": "orrery",
+   "key": "C minor",
+   "pre_af": "rubberband=pitch=0.890899:pitchq=quality:window=long:transients=smooth",
+   "_why": "stacks wing key C minor: -2 from D minor"
+  },
+  {
+   "out": "mus_orrery_l1_celesta",
+   "kind": "stem",
+   "src": [
+    "mus/mus_orrery_l1_celesta__take1.mp3"
+   ],
+   "room": "orrery",
+   "key": "C minor",
+   "pre_af": "rubberband=pitch=0.890899:pitchq=quality:transients=crisp",
+   "_why": "stacks wing key C minor: -2 from D minor"
+  },
+  {
+   "out": "mus_orrery_l2_horns",
+   "kind": "stem",
+   "src": [
+    "mus/mus_orrery_l2_horns__take1.mp3"
+   ],
+   "room": "orrery",
+   "pre_af": "rubberband=pitch=1.059463:pitchq=quality:window=long:transients=smooth",
+   "_why": "came out in D major (in_key 0.69); +3 semitones = in key (0.99); stacks wing key C minor: -2 from D minor (+1 in all)",
+   "key": "C minor"
+  },
+  {
+   "out": "mus_orrery_l3_oboe",
+   "kind": "stem",
+   "src": [
+    "mus/mus_orrery_l3_oboe__take1.mp3"
+   ],
+   "room": "orrery",
+   "key": "C minor",
+   "pre_af": "rubberband=pitch=0.890899:pitchq=quality:window=long:transients=smooth",
+   "_why": "stacks wing key C minor: -2 from D minor"
+  },
+  {
+   "out": "mus_still_room_l0_ground",
+   "kind": "stem",
+   "src": [
+    "mus/mus_still_room_l0_ground__take1.mp3"
+   ],
+   "room": "still-room",
+   "key": "E minor",
+   "pre_af": "rubberband=pitch=1.122462:pitchq=quality:window=long:transients=smooth",
+   "_why": "workshops wing key E minor: +2 from D minor"
+  },
+  {
+   "out": "mus_still_room_l1_kalimba",
+   "kind": "stem",
+   "src": [
+    "mus/mus_still_room_l1_kalimba__take1.mp3"
+   ],
+   "room": "still-room",
+   "key": "E minor",
+   "pre_af": "rubberband=pitch=1.122462:pitchq=quality:transients=crisp",
+   "_why": "workshops wing key E minor: +2 from D minor"
+  },
+  {
+   "out": "mus_still_room_l2_reeds",
+   "kind": "stem",
+   "src": [
+    "mus/mus_still_room_l2_reeds__take1.mp3"
+   ],
+   "room": "still-room",
+   "_why": "came out in G major (in_key 0.78); -2 semitones = in key (0.98); workshops wing key E minor: +2 from D minor (+0 in all)",
+   "key": "E minor"
+  },
+  {
+   "out": "mus_still_room_l3_flute",
+   "kind": "stem",
+   "src": [
+    "mus/mus_still_room_l3_flute__take1.mp3"
+   ],
+   "room": "still-room",
+   "pre_af": "rubberband=pitch=1.334840:pitchq=quality:window=long:transients=smooth:formant=preserved",
+   "_why": "came out in D major (in_key 0.78); +3 semitones = in key (1.00); workshops wing key E minor: +2 from D minor (+5 in all)",
+   "key": "E minor"
+  },
+  {
+   "out": "mus_cipher_cabinet_l0_ground",
+   "kind": "stem",
+   "src": [
+    "mus/mus_cipher_cabinet_l0_ground__take1.mp3"
+   ],
+   "room": "cipher-cabinet",
+   "pre_af": "rubberband=pitch=0.840896:pitchq=quality:window=long:transients=smooth",
+   "_why": "came out as an F# major drone; -1 puts it on F (F, A, C: D minor's relative major), a pedal under the room's Dm layers (in_key 0.11); -1 semitones = in key (0.98); stacks wing key C minor: -2 from D minor (-3 in all)",
+   "key": "C minor"
+  },
+  {
+   "out": "mus_cipher_cabinet_l1_gender",
+   "kind": "stem",
+   "src": [
+    "mus/mus_cipher_cabinet_l1_gender__take1.mp3"
+   ],
+   "room": "cipher-cabinet",
+   "key": "C minor",
+   "pre_af": "rubberband=pitch=0.890899:pitchq=quality:transients=crisp",
+   "_why": "stacks wing key C minor: -2 from D minor"
+  },
+  {
+   "out": "mus_cipher_cabinet_l2_trio",
+   "kind": "stem",
+   "src": [
+    "mus/mus_cipher_cabinet_l2_trio__take1.mp3"
+   ],
+   "room": "cipher-cabinet",
+   "key": "C minor",
+   "pre_af": "rubberband=pitch=0.890899:pitchq=quality:window=long:transients=smooth",
+   "_why": "stacks wing key C minor: -2 from D minor"
+  },
+  {
+   "out": "mus_cipher_cabinet_l3_clarinet",
+   "kind": "stem",
+   "src": [
+    "mus/mus_cipher_cabinet_l3_clarinet__take1.mp3"
+   ],
+   "room": "cipher-cabinet",
+   "key": "C minor",
+   "pre_af": "rubberband=pitch=0.890899:pitchq=consistency",
+   "_why": "stacks wing key C minor: -2 from D minor; rubberband pitchq=consistency keeps it in key best (0.91)"
+  },
+  {
+   "out": "mus_dream_gallery_l0_ground",
+   "kind": "stem",
+   "src": [
+    "mus/mus_dream_gallery_l0_ground__take1.mp3"
+   ],
+   "room": "dream-gallery",
+   "key": "C minor",
+   "pre_af": "rubberband=pitch=0.890899:pitchq=quality:window=long:transients=smooth",
+   "_why": "stacks wing key C minor: -2 from D minor"
+  },
+  {
+   "out": "mus_dream_gallery_l1_vibraphone",
+   "kind": "stem",
+   "src": [
+    "mus/mus_dream_gallery_l1_vibraphone__take1.mp3"
+   ],
+   "room": "dream-gallery",
+   "pre_af": "rubberband=pitch=1.059463:pitchq=quality:transients=crisp",
+   "_why": "came out in D major (in_key 0.58); +3 semitones = in key (0.99); stacks wing key C minor: -2 from D minor (+1 in all)",
+   "key": "C minor"
+  },
+  {
+   "out": "mus_dream_gallery_l2_strings",
+   "kind": "stem",
+   "src": [
+    "mus/mus_dream_gallery_l2_strings__take1.mp3"
+   ],
+   "room": "dream-gallery",
+   "key": "C minor",
+   "pre_af": "rubberband=pitch=0.890899:pitchq=quality:window=long:transients=smooth",
+   "_why": "stacks wing key C minor: -2 from D minor"
+  },
+  {
+   "out": "mus_dream_gallery_l3_violin",
+   "kind": "stem",
+   "src": [
+    "mus/mus_dream_gallery_l3_violin__take1.mp3"
+   ],
+   "room": "dream-gallery",
+   "_why": "came out around E-flat/B-flat (in_key 0.20); +2 semitones = in key (0.99); stacks wing key C minor: -2 from D minor (+0 in all)",
+   "key": "C minor"
+  },
+  {
+   "out": "mus_memory_theatre_l0_ground",
+   "kind": "stem",
+   "src": [
+    "mus/mus_memory_theatre_l0_ground__take1.mp3"
+   ],
+   "room": "memory-theatre",
+   "key": "C minor",
+   "pre_af": "rubberband=pitch=0.890899:pitchq=quality:window=long:transients=smooth",
+   "_why": "stacks wing key C minor: -2 from D minor"
+  },
+  {
+   "out": "mus_memory_theatre_l1_harpsichord",
+   "kind": "stem",
+   "src": [
+    "mus/mus_memory_theatre_l1_harpsichord__take1.mp3"
+   ],
+   "room": "memory-theatre",
+   "key": "C minor",
+   "pre_af": "rubberband=pitch=0.890899:pitchq=quality:transients=crisp",
+   "_why": "stacks wing key C minor: -2 from D minor"
+  },
+  {
+   "out": "mus_memory_theatre_l2_winds",
+   "kind": "stem",
+   "src": [
+    "mus/mus_memory_theatre_l2_winds__take1.mp3"
+   ],
+   "room": "memory-theatre",
+   "pre_af": "rubberband=pitch=0.793701:pitchq=quality:window=long:transients=smooth:formant=preserved",
+   "_why": "came out in G major (in_key 0.70); -2 semitones = in key (0.96); stacks wing key C minor: -2 from D minor (-4 in all)",
+   "key": "C minor"
+  },
+  {
+   "out": "mus_memory_theatre_l3_gamba",
+   "kind": "stem",
+   "src": [
+    "mus/mus_memory_theatre_l3_gamba__take1.mp3"
+   ],
+   "room": "memory-theatre",
+   "pre_af": "rubberband=pitch=1.059463:pitchq=quality:window=long:transients=smooth",
+   "_why": "came out in D major (in_key 0.75); +3 semitones = in key (0.99); stacks wing key C minor: -2 from D minor (+1 in all)",
+   "key": "C minor"
+  },
+  {
+   "out": "mus_counting_house_l0_ground",
+   "kind": "stem",
+   "src": [
+    "mus/mus_counting_house_l0_ground__take1.mp3"
+   ],
+   "room": "counting-house",
+   "pre_af": "rubberband=pitch=0.840896:pitchq=quality:window=long:transients=smooth",
+   "_why": "came out as an E-flat drone; -1 puts it on D with A (in_key 0.37); -1 semitones = in key (0.93); stacks wing key C minor: -2 from D minor (-3 in all); rubberband pitchq=quality:window=long:transients=smooth keeps it in key best (0.85); a 2 s loop crossfade: the shifted drone left a seam over 4",
+   "key": "C minor",
+   "xfade": 2.0
+  },
+  {
+   "out": "mus_counting_house_l1_glockenspiel",
+   "kind": "stem",
+   "src": [
+    "mus/mus_counting_house_l1_glockenspiel__take1.mp3"
+   ],
+   "room": "counting-house",
+   "key": "C minor",
+   "pre_af": "rubberband=pitch=0.890899:pitchq=quality:transients=crisp",
+   "_why": "stacks wing key C minor: -2 from D minor"
+  },
+  {
+   "out": "mus_counting_house_l2_brass",
+   "kind": "stem",
+   "src": [
+    "mus/mus_counting_house_l2_brass__take1.mp3"
+   ],
+   "room": "counting-house",
+   "pre_af": "rubberband=pitch=1.189207:pitchq=quality:formant=preserved",
+   "_why": "came out in A minor with B naturals; formants kept so the brass stays low and round (in_key 0.75); +5 semitones = in key (0.88); stacks wing key C minor: -2 from D minor (+3 in all); rubberband pitchq=quality:formant=preserved keeps it in key best (0.87)",
+   "key": "C minor"
+  },
+  {
+   "out": "mus_counting_house_l3_cello",
+   "kind": "stem",
+   "src": [
+    "mus/mus_counting_house_l3_cello__take1.mp3"
+   ],
+   "room": "counting-house",
+   "key": "C minor",
+   "pre_af": "rubberband=pitch=0.890899:pitchq=quality:window=long:transients=smooth",
+   "_why": "stacks wing key C minor: -2 from D minor"
+  },
+  {
+   "out": "mus_hearth_hall_l0_hurdy_gurdy",
+   "kind": "stem",
+   "src": [
+    "mus/mus_hearth_hall_l0_hurdy_gurdy__take1.mp3"
+   ],
+   "room": "hearth-hall",
+   "pre_af": "equalizer=f=103.8:t=q:w=12:g=-15,equalizer=f=207.7:t=q:w=12:g=-15,equalizer=f=415.3:t=q:w=12:g=-15,equalizer=f=830.6:t=q:w=12:g=-15,equalizer=f=1661.2:t=q:w=12:g=-15,rubberband=pitch=0.890899:pitchq=quality:window=long:transients=smooth",
+   "_why": "A and D drone with a buzzing G# (in_key 0.78) that no shift fixes; narrow notches at G# take it out and keep the drone on A/D; stacks wing key C minor: -2 from D minor (-2 in all)",
+   "key": "C minor"
+  },
+  {
+   "out": "mus_hearth_hall_l1_guitar",
+   "kind": "stem",
+   "src": [
+    "mus/mus_hearth_hall_l1_guitar__take1.mp3"
+   ],
+   "room": "hearth-hall",
+   "pre_af": "rubberband=pitch=1.059463:pitchq=quality:transients=crisp",
+   "_why": "came out around G/D major with B naturals (in_key 0.62); +3 semitones = in key (0.87); stacks wing key C minor: -2 from D minor (+1 in all)",
+   "key": "C minor"
+  },
+  {
+   "out": "mus_hearth_hall_l2_folk_strings",
+   "kind": "stem",
+   "src": [
+    "mus/mus_hearth_hall_l2_folk_strings__take1.mp3"
+   ],
+   "room": "hearth-hall",
+   "key": "C minor",
+   "pre_af": "rubberband=pitch=0.890899:pitchq=quality:window=long:transients=smooth",
+   "_why": "stacks wing key C minor: -2 from D minor"
+  },
+  {
+   "out": "mus_hearth_hall_l3_whistle",
+   "kind": "stem",
+   "src": [
+    "mus/mus_hearth_hall_l3_whistle__take1.mp3"
+   ],
+   "room": "hearth-hall",
+   "key": "C minor",
+   "pre_af": "rubberband=pitch=0.890899:pitchq=quality:window=long:transients=smooth",
+   "_why": "stacks wing key C minor: -2 from D minor"
+  },
+  {
+   "out": "mus_lens_room_l0_ground",
+   "kind": "stem",
+   "src": [
+    "mus/mus_lens_room_l0_ground__take1.mp3"
+   ],
+   "room": "lens-room",
+   "key": "E minor",
+   "pre_af": "rubberband=pitch=1.122462:pitchq=quality:window=long:transients=smooth",
+   "_why": "workshops wing key E minor: +2 from D minor"
+  },
+  {
+   "out": "mus_lens_room_l1_crystal",
+   "kind": "stem",
+   "src": [
+    "mus/mus_lens_room_l1_crystal__take1.mp3"
+   ],
+   "room": "lens-room",
+   "key": "E minor",
+   "pre_af": "rubberband=pitch=1.122462:pitchq=quality:transients=crisp",
+   "_why": "workshops wing key E minor: +2 from D minor"
+  },
+  {
+   "out": "mus_lens_room_l2_harmonics",
+   "kind": "stem",
+   "src": [
+    "mus/mus_lens_room_l2_harmonics__take1.mp3"
+   ],
+   "room": "lens-room",
+   "key": "E minor",
+   "pre_af": "rubberband=pitch=1.122462:pitchq=quality:window=long:transients=smooth",
+   "_why": "workshops wing key E minor: +2 from D minor"
+  },
+  {
+   "out": "mus_lens_room_l3_flugelhorn",
+   "kind": "stem",
+   "src": [
+    "mus/mus_lens_room_l3_flugelhorn__take1.mp3"
+   ],
+   "room": "lens-room",
+   "pre_af": "rubberband=pitch=1.334840:pitchq=quality:window=long:transients=smooth:formant=preserved",
+   "_why": "came out in D major (in_key 0.66); +3 semitones = in key (1.00); workshops wing key E minor: +2 from D minor (+5 in all)",
+   "key": "E minor"
+  },
+  {
+   "out": "mus_automaton_workshop_l0_bassoons",
+   "kind": "stem",
+   "src": [
+    "mus/mus_automaton_workshop_l0_bassoons__take1.mp3"
+   ],
+   "room": "automaton-workshop",
+   "key": "E minor",
+   "pre_af": "rubberband=pitch=1.122462:pitchq=quality:window=long:transients=smooth",
+   "_why": "workshops wing key E minor: +2 from D minor"
+  },
+  {
+   "out": "mus_automaton_workshop_l1_music_box",
+   "kind": "stem",
+   "src": [
+    "mus/mus_automaton_workshop_l1_music_box__take1.mp3"
+   ],
+   "room": "automaton-workshop",
+   "key": "E minor",
+   "pre_af": "rubberband=pitch=1.122462:pitchq=quality:transients=crisp",
+   "_why": "workshops wing key E minor: +2 from D minor"
+  },
+  {
+   "out": "mus_automaton_workshop_l2_harmonium",
+   "kind": "stem",
+   "src": [
+    "mus/mus_automaton_workshop_l2_harmonium__take1.mp3"
+   ],
+   "room": "automaton-workshop",
+   "key": "E minor",
+   "pre_af": "rubberband=pitch=1.122462:pitchq=quality:window=long:transients=smooth",
+   "_why": "workshops wing key E minor: +2 from D minor"
+  },
+  {
+   "out": "mus_automaton_workshop_l3_mandolin",
+   "kind": "stem",
+   "src": [
+    "mus/mus_automaton_workshop_l3_mandolin__take1.mp3"
+   ],
+   "room": "automaton-workshop",
+   "pre_af": "rubberband=pitch=1.334840:pitchq=quality:window=long:transients=smooth:formant=preserved",
+   "_why": "came out in D major (in_key 0.74); +3 semitones = in key (0.93); workshops wing key E minor: +2 from D minor (+5 in all)",
+   "key": "E minor"
+  },
+  {
+   "out": "mus_chapel_of_rites_l0_ground",
+   "kind": "stem",
+   "src": [
+    "mus/mus_chapel_of_rites_l0_ground__take1.mp3"
+   ],
+   "room": "chapel-of-rites",
+   "key": "C minor",
+   "pre_af": "rubberband=pitch=0.890899:pitchq=quality:window=long:transients=smooth",
+   "_why": "stacks wing key C minor: -2 from D minor"
+  },
+  {
+   "out": "mus_chapel_of_rites_l1_harp",
+   "kind": "stem",
+   "src": [
+    "mus/mus_chapel_of_rites_l1_harp__take1.mp3"
+   ],
+   "room": "chapel-of-rites",
+   "pre_af": "rubberband=pitch=1.059463:pitchq=quality:transients=crisp",
+   "_why": "came out in D/A major (in_key 0.81); +3 semitones = in key (0.94); stacks wing key C minor: -2 from D minor (+1 in all)",
+   "key": "C minor"
+  },
+  {
+   "out": "mus_chapel_of_rites_l2_strings",
+   "kind": "stem",
+   "src": [
+    "mus/mus_chapel_of_rites_l2_strings__take1.mp3"
+   ],
+   "room": "chapel-of-rites",
+   "pre_af": "rubberband=pitch=0.793701:pitchq=quality:window=long:transients=smooth:formant=preserved",
+   "_why": "came out in G major (in_key 0.89); -2 semitones = in key (0.97); stacks wing key C minor: -2 from D minor (-4 in all)",
+   "key": "C minor"
+  },
+  {
+   "out": "mus_chapel_of_rites_l3_duduk",
+   "kind": "stem",
+   "src": [
+    "mus/mus_chapel_of_rites_l3_duduk__take1.mp3"
+   ],
+   "room": "chapel-of-rites",
+   "key": "C minor",
+   "pre_af": "rubberband=pitch=0.890899:pitchq=quality:window=long:transients=smooth",
+   "_why": "stacks wing key C minor: -2 from D minor"
+  },
+  {
+   "out": "amb_bedroom_ruined",
+   "kind": "bed",
+   "src": [
+    "amb/amb_bedroom_ruined__take1.mp3"
+   ],
+   "room": "keepers-bedroom",
+   "pre_af": "acompressor=detection=rms:threshold=0.007161:ratio=4:attack=60:release=900:knee=6",
+   "notes": "the loudness walk (2026-12-02): an event in the bed stood 5-11 LU over its floor every loop (a room read up to 4.7 LU loud when the walk's window caught it); a slow RMS compressor 4 dB over the source's own median, before the seam"
+  },
+  {
+   "out": "amb_bedroom_restored",
+   "kind": "bed",
+   "src": [
+    "amb/amb_bedroom_restored__take1.mp3"
+   ],
+   "room": "keepers-bedroom"
+  },
+  {
+   "out": "sfx_bed_lie_down",
+   "kind": "oneshot",
+   "lufs": -22,
+   "budget_kb": 50,
+   "src": [
+    "sfx/sfx_bed_lie_down__take1.mp3",
+    "sfx/sfx_bed_lie_down__take2.mp3"
+   ],
+   "room": "keepers-bedroom"
+  },
+  {
+   "out": "stg_sleep",
+   "kind": "stinger",
+   "src": [
+    "stg/stg_sleep__take1.mp3",
+    "stg/stg_sleep__take2.mp3"
+   ],
+   "load": "shared"
+  },
+  {
+   "out": "stg_wake",
+   "kind": "stinger",
+   "src": [
+    "stg/stg_wake__take1.mp3",
+    "stg/stg_wake__take2.mp3"
+   ],
+   "load": "shared"
+  },
+  {
+   "out": "sfx_collar_enchant",
+   "kind": "oneshot",
+   "lufs": -20,
+   "src": [
+    "sfx/sfx_collar_enchant__take1.mp3",
+    "sfx/sfx_collar_enchant__take2.mp3"
+   ],
+   "load": "shared"
+  },
+  {
+   "out": "sfx_cat_purr_loop",
+   "kind": "loop",
+   "lufs": -28,
+   "xfade": 0.5,
+   "src": [
+    "sfx/sfx_cat_purr_loop__take1.mp3",
+    "sfx/sfx_cat_purr_loop__take2.mp3"
+   ],
+   "load": "shared"
+  },
+  {
+   "out": "sfx_cat_pet",
+   "kind": "oneshot",
+   "lufs": -30,
+   "src": [
+    "sfx/sfx_cat_pet__take1.mp3",
+    "sfx/sfx_cat_pet__take2.mp3"
+   ],
+   "load": "shared",
+   "_why": "the fur stroke of a petting, under the purr (pass 7 take, waiting since then on the clip cap)"
+  },
+  {
+   "out": "sfx_cat_meow",
+   "kind": "oneshot",
+   "lufs": -24,
+   "src": [
+    "sfx/sfx_cat_meow__take1.mp3",
+    "sfx/sfx_cat_meow__take2.mp3",
+    "sfx/sfx_cat_meow__take3.mp3",
+    "sfx/sfx_cat_meow__take4.mp3"
+   ],
+   "load": "shared"
+  },
+  {
+   "out": "sfx_cat_meow_ask",
+   "kind": "oneshot",
+   "lufs": -24,
+   "src": [
+    "sfx/sfx_cat_meow_ask__take1.mp3",
+    "sfx/sfx_cat_meow_ask__take2.mp3"
+   ],
+   "load": "shared",
+   "_why": "pet.ask's rising 'may I follow' meows; split out of sfx_cat_meow once CLIP_CAP was raised to 512 (game core, 2026-11-28)"
+  },
+  {
+   "out": "sfx_cat_chirp",
+   "kind": "oneshot",
+   "lufs": -24,
+   "src": [
+    "sfx/sfx_cat_chirp__take1.mp3",
+    "sfx/sfx_cat_chirp__take2.mp3",
+    "sfx/sfx_cat_chirp__take3.mp3"
+   ],
+   "load": "shared"
+  },
+  {
+   "out": "sfx_cat_pounce",
+   "kind": "oneshot",
+   "lufs": -24,
+   "src": [
+    "sfx/sfx_cat_pounce__take1.mp3",
+    "sfx/sfx_cat_pounce__take2.mp3"
+   ],
+   "load": "shared"
+  },
+  {
+   "out": "sfx_cat_land",
+   "kind": "oneshot",
+   "lufs": -24,
+   "src": [
+    "sfx/sfx_cat_land__take1.mp3",
+    "sfx/sfx_cat_land__take2.mp3"
+   ],
+   "load": "shared",
+   "_why": "pet.land's jump-down landings; split out of sfx_cat_pounce once CLIP_CAP was raised to 512 (game core, 2026-11-28)"
+  },
+  {
+   "out": "sfx_cat_book_thump",
+   "kind": "oneshot",
+   "lufs": -24,
+   "src": [
+    "sfx/sfx_cat_book_thump__take1.mp3",
+    "sfx/sfx_cat_book_thump__take2.mp3",
+    "sfx/sfx_cat_book_thump__take3.mp3"
+   ],
+   "load": "shared"
+  },
+  {
+   "out": "sfx_cat_step_wood",
+   "kind": "steps",
+   "lufs": -41,
+   "src": [
+    "sfx/sfx_cat_paws_wood__take1.mp3",
+    "sfx/sfx_cat_paws_wood__take2.mp3"
+   ],
+   "load": "shared"
+  },
+  {
+   "out": "sfx_cat_step_stone",
+   "kind": "steps",
+   "lufs": -41,
+   "src": [
+    "sfx/sfx_cat_paws_stone__take1.mp3",
+    "sfx/sfx_cat_paws_stone__take2.mp3"
+   ],
+   "load": "shared",
+   "pre_af": "volume=24dB",
+   "_why": "pre_af +24 dB (fp-audio loudness pass, 2026-12-08): a few raw paws sat under the meter's -70 LUFS gate and landed 3-5 dB short"
+  },
+  {
+   "out": "sfx_cat_step_carpet",
+   "kind": "steps",
+   "lufs": -41,
+   "src": [
+    "sfx/sfx_cat_paws_rug__take1.mp3",
+    "sfx/sfx_cat_paws_rug__take2.mp3"
+   ],
+   "load": "shared",
+   "pre_af": "volume=24dB",
+   "_why": "pre_af +24 dB (fp-audio loudness pass, 2026-12-08): a few raw paws sat under the meter's -70 LUFS gate and landed 3-5 dB short"
+  },
+  {
+   "out": "sfx_tuning_fork",
+   "kind": "oneshot",
+   "lufs": -22,
+   "room": "chapel-of-rites",
+   "src": [
+    "sfx/sfx_tuning_fork__synth1.wav",
+    "sfx/sfx_tuning_fork__synth2.wav"
+   ],
+   "hold": "clip-cap",
+   "_why": "synthesised, not generated (audio/tools/make_fork.py; the director's cheaper pass 8 Part A): a steel A at 440 Hz. Held until the game's clip cap is raised to 512"
+  },
+  {
+   "out": "sfx_bell_drowned",
+   "kind": "oneshot",
+   "lufs": -18,
+   "room": "music-room",
+   "budget_kb": 120,
+   "src": [
+    "sfx/sfx_bell_drowned__take1.mp3"
+   ],
+   "hold": "clip-cap",
+   "pre_af": "rubberband=pitch=0.869545:pitchq=quality",
+   "_why": "one bell for all four (bell.ring.0..3 play it at pitch 500/595/749/1000): take 1 only, the clearest partials (hum 150, prime 300, nominal 1204 Hz, a sharp D), moved -2.42 semitones onto C (the Small bell at pitch 1000). Takes 2 and 3 disagree with it (C#/D clusters with an F): a peal must share a tuning"
+  },
+  {
+   "out": "sfx_bell_frame_hum",
+   "kind": "oneshot",
+   "lufs": -24,
+   "room": "music-room",
+   "budget_kb": 120,
+   "src": [
+    "sfx/sfx_bell_frame_hum__take1.mp3"
+   ],
+   "hold": "clip-cap",
+   "pre_af": "rubberband=pitch=0.956498:pitchq=quality",
+   "_why": "take 1 (a hum round 163 Hz) moved -0.77 onto E-flat, the peal triad's third; take 2 hummed on C#, out of key"
+  },
+  {
+   "out": "amb_music_room_hum",
+   "kind": "bed",
+   "lufs": -38,
+   "room": "music-room",
+   "_why": "the room's chord after music-room.key-rack: a third bed, very soft (bible: felt, not noticed); an E-flat hum with a stray A (out of C minor): A3 and its harmonics notched",
+   "src": [
+    "amb/amb_music_room_hum__take1.mp3"
+   ],
+   "hold": "clip-cap",
+   "pre_af": "equalizer=f=220.5:t=q:w=12:g=-24,equalizer=f=441:t=q:w=12:g=-20,equalizer=f=661.5:t=q:w=12:g=-18,equalizer=f=882:t=q:w=12:g=-14",
+   "xfade": 4.0
+  },
+  {
+   "out": "mus_quiet_tune",
+   "kind": "stinger",
+   "lufs": -22,
+   "channels": 1,
+   "budget_kb": 900,
+   "room": "music-room",
+   "key": "C minor",
+   "pre_af": "highpass=f=300,lowpass=f=4500,equalizer=f=1800:t=q:w=1.2:g=3",
+   "mix": [
+    {
+     "src": "sfx/sfx_needle_crackle__take1.mp3",
+     "gain_db": -24
+    }
+   ],
+   "_why": "heard through a 1928 gramophone: band-limited, a shellac crackle mixed under (sfx_needle_crackle, no clip of its own)",
+   "src": [
+    "mus/mus_quiet_tune__take1.mp3"
+   ],
+   "hold": "clip-cap"
+  },
+  {
+   "out": "sfx_gramophone_wind",
+   "kind": "oneshot",
+   "lufs": -22,
+   "room": "music-room",
+   "src": [
+    "sfx/sfx_gramophone_wind__take1.mp3",
+    "sfx/sfx_gramophone_wind__take2.mp3"
+   ],
+   "hold": "clip-cap"
+  },
+  {
+   "out": "sfx_needle_drop",
+   "kind": "oneshot",
+   "lufs": -22,
+   "room": "music-room",
+   "src": [
+    "sfx/sfx_needle_drop__take1.mp3",
+    "sfx/sfx_needle_drop__take2.mp3"
+   ],
+   "hold": "clip-cap"
+  },
+  {
+   "out": "sfx_clocks_strike",
+   "kind": "oneshot",
+   "lufs": -20,
+   "room": "automaton-workshop",
+   "budget_kb": 120,
+   "src": [
+    "sfx/sfx_clocks_strike__take1.mp3",
+    "sfx/sfx_clocks_strike__take2.mp3"
+   ],
+   "hold": "clip-cap"
+  },
+  {
+   "out": "sfx_glass_bell_lift",
+   "kind": "oneshot",
+   "lufs": -22,
+   "room": "automaton-workshop",
+   "src": [
+    "sfx/sfx_glass_bell_lift__take1.mp3",
+    "sfx/sfx_glass_bell_lift__take2.mp3"
+   ],
+   "hold": "clip-cap"
+  },
+  {
+   "out": "sfx_stage_clock_tick",
+   "kind": "loop",
+   "lufs": -28,
+   "room": "little-theatre",
+   "src": [
+    "sfx/sfx_stage_clock_tick__take1.mp3",
+    "sfx/sfx_stage_clock_tick__take2.mp3"
+   ],
+   "hold": "clip-cap"
+  },
+  {
+   "out": "sfx_backcloth_fly_in",
+   "kind": "oneshot",
+   "lufs": -22,
+   "room": "little-theatre",
+   "budget_kb": 60,
+   "src": [
+    "sfx/sfx_backcloth_fly_in__take1.mp3",
+    "sfx/sfx_backcloth_fly_in__take2.mp3"
+   ],
+   "hold": "clip-cap"
+  },
+  {
+   "out": "sfx_key_into_dish",
+   "kind": "oneshot",
+   "lufs": -22,
+   "room": "keepers-quarters",
+   "src": [
+    "sfx/sfx_key_into_dish__take1.mp3",
+    "sfx/sfx_key_into_dish__take2.mp3"
+   ],
+   "hold": "clip-cap"
+  },
+  {
+   "out": "sfx_kettle_boil",
+   "kind": "oneshot",
+   "lufs": -24,
+   "room": "keepers-quarters",
+   "budget_kb": 160,
+   "src": [
+    "sfx/sfx_kettle_boil__take1.mp3",
+    "sfx/sfx_kettle_boil__take2.mp3"
+   ],
+   "hold": "clip-cap"
+  },
+  {
+   "out": "sfx_tea_pour",
+   "kind": "oneshot",
+   "lufs": -24,
+   "budget_kb": 48,
+   "room": "returns",
+   "src": [
+    "sfx/sfx_tea_pour__take1.mp3",
+    "sfx/sfx_tea_pour__take2.mp3"
+   ],
+   "hold": "clip-cap"
+  },
+  {
+   "out": "sfx_step_iron",
+   "kind": "steps",
+   "load": "shared",
+   "_why": "footstep.iron: the iron spiral stairs (Flett's shelves, the Catalogue Hall)",
+   "src": [
+    "sfx/sfx_step_iron__take1.mp3",
+    "sfx/sfx_step_iron__take2.mp3"
+   ],
+   "hold": "clip-cap"
+  },
+  {
+   "out": "sfx_hand_pump",
+   "kind": "oneshot",
+   "lufs": -22,
+   "room": "cellar-archive",
+   "budget_kb": 60,
+   "src": [
+    "sfx/sfx_hand_pump__take1.mp3",
+    "sfx/sfx_hand_pump__take2.mp3"
+   ],
+   "hold": "clip-cap"
+  },
+  {
+   "out": "sfx_aisle_drain",
+   "kind": "loop",
+   "lufs": -28,
+   "room": "cellar-archive",
+   "src": [
+    "sfx/sfx_aisle_drain__take1.mp3"
+   ],
+   "hold": "clip-cap"
+  },
+  {
+   "out": "sfx_crowbar_prise",
+   "kind": "oneshot",
+   "lufs": -22,
+   "room": "cellar-archive",
+   "src": [
+    "sfx/sfx_crowbar_prise__take1.mp3",
+    "sfx/sfx_crowbar_prise__take2.mp3"
+   ],
+   "hold": "clip-cap",
+   "pre_af": "acompressor=threshold=0.06:ratio=8:attack=0.5:release=120:knee=4:makeup=1",
+   "_why": "pre_af: a fast compressor (fp-audio loudness pass, 2026-12-08): a sharp transient left it 4-7 dB under target"
+  },
+  {
+   "out": "sfx_chest_set_down",
+   "kind": "oneshot",
+   "lufs": -22,
+   "room": "cellar-archive",
+   "src": [
+    "sfx/sfx_chest_set_down__take1.mp3",
+    "sfx/sfx_chest_set_down__take2.mp3"
+   ],
+   "hold": "clip-cap"
+  },
+  {
+   "out": "sfx_tray_level",
+   "kind": "oneshot",
+   "lufs": -22,
+   "room": "tablet-vault",
+   "src": [
+    "sfx/sfx_tray_level__take1.mp3",
+    "sfx/sfx_tray_level__take2.mp3"
+   ],
+   "hold": "clip-cap",
+   "pre_af": "acompressor=threshold=0.06:ratio=8:attack=0.5:release=120:knee=4:makeup=1",
+   "_why": "pre_af: a fast compressor (fp-audio loudness pass, 2026-12-08): a sharp transient left it 4-7 dB under target"
+  },
+  {
+   "out": "sfx_returns_counterweight",
+   "kind": "oneshot",
+   "lufs": -20,
+   "room": "returns",
+   "budget_kb": 60,
+   "src": [
+    "sfx/sfx_returns_counterweight__take1.mp3",
+    "sfx/sfx_returns_counterweight__take2.mp3"
+   ],
+   "hold": "clip-cap"
+  },
+  {
+   "out": "sfx_lamp_lens_turn",
+   "kind": "oneshot",
+   "lufs": -22,
+   "room": "flett-shelves",
+   "budget_kb": 80,
+   "src": [
+    "sfx/sfx_lamp_lens_turn__take2.mp3"
+   ],
+   "hold": "clip-cap",
+   "pre_af": "acompressor=threshold=0.03:ratio=20:attack=0.2:release=150:knee=2:makeup=1,alimiter=limit=0.5:attack=1:release=50",
+   "_why": "pre_af: a fast compressor (fp-audio loudness pass, 2026-12-08): a sharp transient left it 4-7 dB under target; take 1 dropped (it stayed 5 dB under target however it was compressed)"
+  },
+  {
+   "out": "amb_music_room_ruined",
+   "kind": "bed",
+   "room": "music-room",
+   "src": [
+    "amb/amb_music_room_ruined__take1.mp3"
+   ],
+   "hold": "clip-cap"
+  },
+  {
+   "out": "amb_music_room_restored",
+   "kind": "bed",
+   "room": "music-room",
+   "src": [
+    "amb/amb_music_room_restored__take1.mp3"
+   ],
+   "hold": "clip-cap"
+  },
+  {
+   "out": "amb_cellar_archive_ruined",
+   "kind": "bed",
+   "room": "cellar-archive",
+   "src": [
+    "amb/amb_cellar_archive_ruined__take1.mp3"
+   ],
+   "hold": "clip-cap"
+  },
+  {
+   "out": "amb_cellar_archive_restored",
+   "kind": "bed",
+   "room": "cellar-archive",
+   "src": [
+    "amb/amb_cellar_archive_restored__take1.mp3"
+   ],
+   "hold": "clip-cap"
+  },
+  {
+   "out": "amb_tablet_vault_ruined",
+   "kind": "bed",
+   "room": "tablet-vault",
+   "src": [
+    "amb/amb_tablet_vault_ruined__take1.mp3"
+   ],
+   "hold": "clip-cap"
+  },
+  {
+   "out": "amb_tablet_vault_restored",
+   "kind": "bed",
+   "room": "tablet-vault",
+   "src": [
+    "amb/amb_tablet_vault_restored__take1.mp3"
+   ],
+   "hold": "clip-cap"
+  },
+  {
+   "out": "amb_returns_ruined",
+   "kind": "bed",
+   "room": "returns",
+   "src": [
+    "amb/amb_returns_ruined__take1.mp3"
+   ],
+   "hold": "clip-cap"
+  },
+  {
+   "out": "amb_returns_restored",
+   "kind": "bed",
+   "room": "returns",
+   "src": [
+    "amb/amb_returns_restored__take1.mp3"
+   ],
+   "hold": "clip-cap"
+  },
+  {
+   "out": "amb_own_timeline_wing_ruined",
+   "kind": "bed",
+   "room": "own-timeline-wing",
+   "src": [
+    "amb/amb_own_timeline_wing_ruined__take1.mp3"
+   ],
+   "hold": "clip-cap"
+  },
+  {
+   "out": "amb_own_timeline_wing_restored",
+   "kind": "bed",
+   "room": "own-timeline-wing",
+   "src": [
+    "amb/amb_own_timeline_wing_restored__take1.mp3"
+   ],
+   "hold": "clip-cap"
+  },
+  {
+   "out": "mus_music_room_l0_serpent",
+   "kind": "stem",
+   "room": "music-room",
+   "key": "C minor",
+   "src": [
+    "mus/mus_music_room_l0_serpent__take1.mp3"
+   ],
+   "hold": "clip-cap",
+   "_why": "a drone on the key's fifth (a dominant pedal), not its root; a -7 shift smeared it (in_key 0.6-0.8), so it stays as made: listen"
+  },
+  {
+   "out": "mus_music_room_l1_armonica",
+   "kind": "stem",
+   "room": "music-room",
+   "key": "C minor",
+   "src": [
+    "mus/mus_music_room_l1_armonica__take1.mp3"
+   ],
+   "hold": "clip-cap",
+   "pre_af": "rubberband=pitch=0.890899:pitchq=quality:window=long:transients=smooth",
+   "_why": "came out in C/F major (in_key 0.64); -2 = in key (1.00)"
+  },
+  {
+   "out": "mus_music_room_l2_viols",
+   "kind": "stem",
+   "room": "music-room",
+   "key": "C minor",
+   "src": [
+    "mus/mus_music_room_l2_viols__take1.mp3"
+   ],
+   "hold": "clip-cap"
+  },
+  {
+   "out": "mus_music_room_l3_viola_damore",
+   "kind": "stem",
+   "room": "music-room",
+   "key": "C minor",
+   "src": [
+    "mus/mus_music_room_l3_viola_damore__take1.mp3"
+   ],
+   "hold": "clip-cap"
+  },
+  {
+   "out": "mus_little_theatre_l0_ground",
+   "kind": "stem",
+   "room": "little-theatre",
+   "key": "C minor",
+   "src": [
+    "mus/mus_little_theatre_l0_ground__take1.mp3"
+   ],
+   "hold": "clip-cap",
+   "xfade": 6.0,
+   "_why": "a 6 s loop crossfade: the 4 s default left a seam over 4"
+  },
+  {
+   "out": "mus_little_theatre_l1_pizzicato",
+   "kind": "stem",
+   "room": "little-theatre",
+   "key": "C minor",
+   "src": [
+    "mus/mus_little_theatre_l1_pizzicato__take1.mp3"
+   ],
+   "hold": "clip-cap"
+  },
+  {
+   "out": "mus_little_theatre_l2_pit",
+   "kind": "stem",
+   "room": "little-theatre",
+   "key": "C minor",
+   "src": [
+    "mus/mus_little_theatre_l2_pit__take1.mp3"
+   ],
+   "hold": "clip-cap"
+  },
+  {
+   "out": "mus_little_theatre_l3_pipes",
+   "kind": "stem",
+   "room": "little-theatre",
+   "key": "C minor",
+   "src": [
+    "mus/mus_little_theatre_l3_pipes__take1.mp3"
+   ],
+   "hold": "clip-cap",
+   "pre_af": "rubberband=pitch=0.890899:pitchq=quality:window=long:transients=smooth",
+   "_why": "came out around D dorian (in_key 0.78); -2 = in key (0.97)"
+  },
+  {
+   "out": "mus_catalogue_hall_l0_ground",
+   "kind": "stem",
+   "room": "catalogue-hall",
+   "key": "D minor",
+   "src": [
+    "mus/mus_catalogue_hall_l0_ground__take1.mp3"
+   ],
+   "hold": "clip-cap"
+  },
+  {
+   "out": "mus_catalogue_hall_l1_kantele",
+   "kind": "stem",
+   "room": "catalogue-hall",
+   "key": "D minor",
+   "src": [
+    "mus/mus_catalogue_hall_l1_kantele__take1.mp3"
+   ],
+   "hold": "clip-cap"
+  },
+  {
+   "out": "mus_catalogue_hall_l2_orchestra",
+   "kind": "stem",
+   "room": "catalogue-hall",
+   "key": "D minor",
+   "src": [
+    "mus/mus_catalogue_hall_l2_orchestra__take1.mp3"
+   ],
+   "hold": "clip-cap",
+   "pre_af": "rubberband=pitch=0.840896:pitchq=quality:window=long:transients=smooth",
+   "_why": "came out around F minor/D-flat (in_key 0.49); -3 = in key (0.98)"
+  },
+  {
+   "out": "mus_catalogue_hall_l3_alto_flute",
+   "kind": "stem",
+   "room": "catalogue-hall",
+   "key": "D minor",
+   "src": [
+    "mus/mus_catalogue_hall_l3_alto_flute__take1.mp3"
+   ],
+   "hold": "clip-cap"
+  },
+  {
+   "out": "mus_keepers_quarters_l0_ground",
+   "kind": "stem",
+   "room": "keepers-quarters",
+   "key": "G minor",
+   "src": [
+    "mus/mus_keepers_quarters_l0_ground__take1.mp3"
+   ],
+   "hold": "clip-cap"
+  },
+  {
+   "out": "mus_keepers_quarters_l1_clarsach",
+   "kind": "stem",
+   "room": "keepers-quarters",
+   "key": "G minor",
+   "src": [
+    "mus/mus_keepers_quarters_l1_clarsach__take1.mp3"
+   ],
+   "hold": "clip-cap"
+  },
+  {
+   "out": "mus_keepers_quarters_l2_quartet",
+   "kind": "stem",
+   "room": "keepers-quarters",
+   "key": "G minor",
+   "src": [
+    "mus/mus_keepers_quarters_l2_quartet__take1.mp3"
+   ],
+   "hold": "clip-cap"
+  },
+  {
+   "out": "mus_keepers_quarters_l3_fiddle",
+   "kind": "stem",
+   "room": "keepers-quarters",
+   "key": "G minor",
+   "src": [
+    "mus/mus_keepers_quarters_l3_fiddle__take1.mp3"
+   ],
+   "hold": "clip-cap"
+  },
+  {
+   "out": "mus_flett_shelves_l0_ground",
+   "kind": "stem",
+   "room": "flett-shelves",
+   "key": "G minor",
+   "src": [
+    "mus/mus_flett_shelves_l0_ground__take1.mp3"
+   ],
+   "hold": "clip-cap"
+  },
+  {
+   "out": "mus_flett_shelves_l1_guitar",
+   "kind": "stem",
+   "room": "flett-shelves",
+   "key": "G minor",
+   "src": [
+    "mus/mus_flett_shelves_l1_guitar__take1.mp3"
+   ],
+   "hold": "clip-cap"
+  },
+  {
+   "out": "mus_flett_shelves_l2_winds",
+   "kind": "stem",
+   "room": "flett-shelves",
+   "key": "G minor",
+   "src": [
+    "mus/mus_flett_shelves_l2_winds__take1.mp3"
+   ],
+   "hold": "clip-cap"
+  },
+  {
+   "out": "mus_flett_shelves_l3_horn",
+   "kind": "stem",
+   "room": "flett-shelves",
+   "key": "G minor",
+   "src": [
+    "mus/mus_flett_shelves_l3_horn__take1.mp3"
+   ],
+   "hold": "clip-cap",
+   "pre_af": "rubberband=pitch=0.749154:pitchq=quality:formant=preserved",
+   "_why": "came out around A-flat/E-flat (in_key 0.70); -5 = in key (0.96), formants kept"
+  },
+  {
+   "out": "mus_cellar_archive_l0_ground",
+   "kind": "stem",
+   "room": "cellar-archive",
+   "key": "A minor",
+   "src": [
+    "mus/mus_cellar_archive_l0_ground__take1.mp3"
+   ],
+   "hold": "clip-cap",
+   "_why": "a drone on the key's fifth (a dominant pedal), not its root; a -7 shift smeared it (in_key 0.6-0.8), so it stays as made: listen; a 3 s loop crossfade (seam 0.63; 4 and 6 s left seams over 4)",
+   "xfade": 3.0
+  },
+  {
+   "out": "mus_cellar_archive_l1_marimba",
+   "kind": "stem",
+   "room": "cellar-archive",
+   "key": "A minor",
+   "src": [
+    "mus/mus_cellar_archive_l1_marimba__take1.mp3"
+   ],
+   "hold": "clip-cap",
+   "pre_af": "rubberband=pitch=0.890899:pitchq=quality:window=long:transients=smooth",
+   "_why": "C# against the key (in_key 0.86); -2 = in key (0.97)"
+  },
+  {
+   "out": "mus_cellar_archive_l2_low_winds",
+   "kind": "stem",
+   "room": "cellar-archive",
+   "key": "A minor",
+   "src": [
+    "mus/mus_cellar_archive_l2_low_winds__take1.mp3"
+   ],
+   "hold": "clip-cap"
+  },
+  {
+   "out": "mus_cellar_archive_l3_cello",
+   "kind": "stem",
+   "room": "cellar-archive",
+   "key": "A minor",
+   "src": [
+    "mus/mus_cellar_archive_l3_cello__take1.mp3"
+   ],
+   "hold": "clip-cap"
+  },
+  {
+   "out": "mus_tablet_vault_l0_ground",
+   "kind": "stem",
+   "room": "tablet-vault",
+   "key": "A minor",
+   "src": [
+    "mus/mus_tablet_vault_l0_ground__take1.mp3"
+   ],
+   "hold": "clip-cap",
+   "_why": "a drone on the key's fifth (a dominant pedal), not its root; a -7 shift smeared it (in_key 0.6-0.8), so it stays as made: listen"
+  },
+  {
+   "out": "mus_tablet_vault_l1_lyre",
+   "kind": "stem",
+   "room": "tablet-vault",
+   "key": "A minor",
+   "src": [
+    "mus/mus_tablet_vault_l1_lyre__take1.mp3"
+   ],
+   "hold": "clip-cap",
+   "pre_af": "rubberband=pitch=0.890899:pitchq=quality:window=long:transients=smooth",
+   "_why": "came out in D/G major (in_key 0.67); -2 = in key (0.98)"
+  },
+  {
+   "out": "mus_tablet_vault_l2_strings",
+   "kind": "stem",
+   "room": "tablet-vault",
+   "key": "A minor",
+   "src": [
+    "mus/mus_tablet_vault_l2_strings__take1.mp3"
+   ],
+   "hold": "clip-cap",
+   "pre_af": "rubberband=pitch=1.189207:pitchq=quality:window=long:transients=smooth",
+   "_why": "came out in A/D major (in_key 0.75); +3 = in key (0.97)"
+  },
+  {
+   "out": "mus_tablet_vault_l3_ney",
+   "kind": "stem",
+   "room": "tablet-vault",
+   "key": "A minor",
+   "src": [
+    "mus/mus_tablet_vault_l3_ney__take1.mp3"
+   ],
+   "hold": "clip-cap"
+  },
+  {
+   "out": "mus_own_timeline_wing_l0_ground",
+   "kind": "stem",
+   "room": "own-timeline-wing",
+   "key": "D minor",
+   "src": [
+    "mus/mus_own_timeline_wing_l0_ground__take1.mp3"
+   ],
+   "hold": "clip-cap"
+  },
+  {
+   "out": "mus_own_timeline_wing_l1_felt_piano",
+   "kind": "stem",
+   "room": "own-timeline-wing",
+   "key": "D minor",
+   "src": [
+    "mus/mus_own_timeline_wing_l1_felt_piano__take1.mp3"
+   ],
+   "hold": "clip-cap"
+  },
+  {
+   "out": "mus_own_timeline_wing_l2_strings",
+   "kind": "stem",
+   "room": "own-timeline-wing",
+   "key": "D minor",
+   "src": [
+    "mus/mus_own_timeline_wing_l2_strings__take1.mp3"
+   ],
+   "hold": "clip-cap",
+   "pre_af": "rubberband=pitch=1.189207:pitchq=quality:window=long:transients=smooth",
+   "_why": "came out in D major (in_key 0.52); +3 = in key (0.97)"
+  },
+  {
+   "out": "mus_own_timeline_wing_l3_cello",
+   "kind": "stem",
+   "room": "own-timeline-wing",
+   "key": "D minor",
+   "src": [
+    "mus/mus_own_timeline_wing_l3_cello__take1.mp3"
+   ],
+   "hold": "clip-cap"
+  },
+  {
+   "out": "sfx_shelve_row",
+   "kind": "oneshot",
+   "lufs": -27,
+   "_why": "shelve.right_row (the right shelf, the wrong slot): make_shelving.py's short slide and a light, muffled touch, from the same takes as sfx_place_correct, no spend",
+   "src": [
+    "sfx/sfx_shelve_row__comp1.wav",
+    "sfx/sfx_shelve_row__comp2.wav",
+    "sfx/sfx_shelve_row__comp3.wav"
+   ],
+   "hold": "clip-cap"
+  },
+  {
+   "out": "sfx_lamp_relight",
+   "kind": "oneshot",
+   "lufs": -24,
+   "pre_af": "atrim=start=0.22,afade=t=in:d=0.04",
+   "_why": "lamp.relight (a lamp lit again after its first lighting): sfx_candle_light without the match strike, the flame catching alone; no spend",
+   "src": [
+    "sfx/sfx_candle_light__take1.mp3",
+    "sfx/sfx_candle_light__take2.mp3"
+   ],
+   "hold": "clip-cap"
+  },
+  {
+   "out": "sfx_craft_make",
+   "kind": "oneshot",
+   "lufs": -20,
+   "src": [
+    "sfx/sfx_craft_make__take1.mp3",
+    "sfx/sfx_craft_make__take2.mp3"
+   ],
+   "_why": "pass 9 (design ruling, 2026-11-30): its own take, replacing the audit's stand-in -- pre_af: a fast compressor (fp-audio loudness pass, 2026-12-08): a sharp transient capped the normalising 6-11 dB under target",
+   "pre_af": "acompressor=threshold=0.03:ratio=20:attack=0.2:release=150:knee=2:makeup=1,alimiter=limit=0.5:attack=1:release=50"
+  },
+  {
+   "out": "sfx_curse_flee",
+   "kind": "loop",
+   "xfade": 0.4,
+   "lufs": -24,
+   "src": [
+    "sfx/sfx_curse_flee_loop__take1.mp3"
+   ],
+   "_why": "pass 9 (design ruling, 2026-11-30): its own take, replacing the audit's stand-in; take 2 came out 8 dB under take 1, so one take"
+  },
+  {
+   "out": "sfx_curse_attract",
+   "kind": "loop",
+   "xfade": 0.4,
+   "lufs": -24,
+   "src": [
+    "sfx/sfx_curse_attract_loop__take1.mp3",
+    "sfx/sfx_curse_attract_loop__take2.mp3"
+   ],
+   "_why": "pass 9 (design ruling, 2026-11-30): its own take, replacing the audit's stand-in"
+  },
+  {
+   "out": "sfx_curse_repel",
+   "kind": "loop",
+   "xfade": 0.4,
+   "lufs": -24,
+   "src": [
+    "sfx/sfx_curse_repel_loop__take1.mp3"
+   ],
+   "_why": "pass 9 (design ruling, 2026-11-30): its own take, replacing the audit's stand-in; take 2 came out 4.5 dB under take 1, so one take"
+  },
+  {
+   "out": "sfx_curse_heavy",
+   "kind": "loop",
+   "xfade": 0.4,
+   "lufs": -24,
+   "src": [
+    "sfx/sfx_curse_heavy_loop__take1.mp3",
+    "sfx/sfx_curse_heavy_loop__take2.mp3"
+   ],
+   "_why": "pass 9 (design ruling, 2026-11-30): its own take, replacing the audit's stand-in",
+   "pre_af": "acompressor=threshold=0.089:ratio=3:attack=5:release=150:knee=3,alimiter=limit=0.11:attack=1:release=60:level=false",
+   "notes": "the loudness pass (2026-11-30): peak-capped under target (loops are never limited), so a gentle compressor on decode, before the seam's crossfade"
+  },
+  {
+   "out": "sfx_curse_hush",
+   "kind": "oneshot",
+   "lufs": -26,
+   "src": [
+    "sfx/sfx_curse_whisper__take1.mp3",
+    "sfx/sfx_curse_whisper__take2.mp3"
+   ],
+   "_why": "pass 9 (design ruling, 2026-11-30): its own take, replacing the audit's stand-in"
+  },
+  {
+   "out": "sfx_ui_menu_open",
+   "kind": "oneshot",
+   "lufs": -24,
+   "bus": "ui",
+   "src": [
+    "sfx/sfx_ui_menu_open__take1.mp3",
+    "sfx/sfx_ui_menu_open__take2.mp3"
+   ],
+   "_why": "pass 9 (design ruling, 2026-11-30): its own take, replacing the audit's stand-in"
+  },
+  {
+   "out": "sfx_ui_menu_close",
+   "kind": "oneshot",
+   "lufs": -24,
+   "bus": "ui",
+   "src": [
+    "sfx/sfx_ui_menu_close__take1.mp3",
+    "sfx/sfx_ui_menu_close__take2.mp3"
+   ],
+   "_why": "pass 9 (design ruling, 2026-11-30): its own take, replacing the audit's stand-in"
+  },
+  {
+   "out": "sfx_ui_pause",
+   "kind": "oneshot",
+   "lufs": -24,
+   "bus": "ui",
+   "src": [
+    "sfx/sfx_ui_pause__take1.mp3",
+    "sfx/sfx_ui_pause__take2.mp3"
+   ],
+   "_why": "pass 9 (design ruling, 2026-11-30): its own take, replacing the audit's stand-in"
+  },
+  {
+   "out": "sfx_renown_gain",
+   "kind": "oneshot",
+   "lufs": -20,
+   "src": [
+    "sfx/sfx_renown_gain__take1.mp3",
+    "sfx/sfx_renown_gain__take2.mp3"
+   ],
+   "_why": "pass 9 (design ruling, 2026-11-30): its own take, replacing the audit's stand-in"
+  },
+  {
+   "out": "sfx_teja_refine",
+   "kind": "oneshot",
+   "lufs": -22,
+   "src": [
+    "sfx/sfx_teja_refine__take1.mp3",
+    "sfx/sfx_teja_refine__take2.mp3"
+   ],
+   "_why": "pass 9 (design ruling, 2026-11-30): its own take, replacing the audit's stand-in"
+  },
+  {
+   "out": "sfx_spell_upgrade",
+   "kind": "oneshot",
+   "lufs": -20,
+   "src": [
+    "sfx/sfx_spell_upgrade__take1.mp3",
+    "sfx/sfx_spell_upgrade__take2.mp3"
+   ],
+   "_why": "pass 9 (design ruling, 2026-11-30): its own take, replacing the audit's stand-in"
+  },
+  {
+   "out": "sfx_door_locked",
+   "kind": "oneshot",
+   "lufs": -20,
+   "src": [
+    "sfx/sfx_door_locked__take1.mp3",
+    "sfx/sfx_door_locked__take2.mp3"
+   ],
+   "_why": "pass 9 (design ruling, 2026-11-30): its own take, replacing the audit's stand-in"
+  },
+  {
+   "out": "sfx_use_cloth",
+   "kind": "oneshot",
+   "lufs": -24,
+   "src": [
+    "sfx/sfx_cloth_quilt__take1.mp3",
+    "sfx/sfx_cloth_quilt__take2.mp3",
+    "sfx/sfx_cloth_curtain__take1.mp3",
+    "sfx/sfx_cloth_curtain__take2.mp3"
+   ],
+   "_why": "pass 9 (design ruling, 2026-11-30): its own take, replacing the audit's stand-in"
+  },
+  {
+   "out": "sfx_shelve_slide",
+   "kind": "oneshot",
+   "lufs": -21,
+   "src": [
+    "sfx/sfx_shelve_slide__take1.mp3",
+    "sfx/sfx_shelve_slide__take2.mp3",
+    "sfx/sfx_shelve_slide__take3.mp3"
+   ],
+   "_why": "pass 9 (design ruling, 2026-11-30): its own take, replacing the audit's stand-in"
+  },
+  {
+   "out": "sfx_spell_douse",
+   "kind": "oneshot",
+   "lufs": -18,
+   "src": [
+    "sfx/sfx_spell_douse__take1.mp3",
+    "sfx/sfx_spell_douse__take2.mp3"
+   ],
+   "_why": "pass 9 (design ruling, 2026-11-30): its own take, replacing the audit's stand-in"
+  },
+  {
+   "out": "sfx_spell_fasten",
+   "kind": "oneshot",
+   "lufs": -18,
+   "src": [
+    "sfx/sfx_spell_fasten__take1.mp3",
+    "sfx/sfx_spell_fasten__take2.mp3"
+   ],
+   "_why": "pass 9 (design ruling, 2026-11-30): its own take, replacing the audit's stand-in"
+  },
+  {
+   "out": "sfx_spell_ward",
+   "kind": "oneshot",
+   "lufs": -18,
+   "src": [
+    "sfx/sfx_spell_ward__take1.mp3",
+    "sfx/sfx_spell_ward__take2.mp3"
+   ],
+   "_why": "pass 9 (design ruling, 2026-11-30): its own take, replacing the audit's stand-in"
+  },
+  {
+   "out": "sfx_spell_recall",
+   "kind": "oneshot",
+   "lufs": -18,
+   "src": [
+    "sfx/sfx_spell_recall__take1.mp3",
+    "sfx/sfx_spell_recall__take2.mp3"
+   ],
+   "_why": "pass 9 (design ruling, 2026-11-30): its own take, replacing the audit's stand-in"
+  },
+  {
+   "out": "sfx_spell_gleam",
+   "kind": "oneshot",
+   "lufs": -18,
+   "src": [
+    "sfx/sfx_spell_gleam__take1.mp3",
+    "sfx/sfx_spell_gleam__take2.mp3"
+   ],
+   "_why": "pass 9 (design ruling, 2026-11-30): its own take, replacing the audit's stand-in"
+  },
+  {
+   "out": "sfx_spell_unveil",
+   "kind": "oneshot",
+   "lufs": -18,
+   "src": [
+    "sfx/sfx_spell_unveil__take1.mp3",
+    "sfx/sfx_spell_unveil__take2.mp3"
+   ],
+   "_why": "pass 9 (design ruling, 2026-11-30): its own take, replacing the audit's stand-in"
+  },
+  {
+   "out": "sfx_spell_sift",
+   "kind": "oneshot",
+   "lufs": -18,
+   "src": [
+    "sfx/sfx_spell_sift__take1.mp3",
+    "sfx/sfx_spell_sift__take2.mp3"
+   ],
+   "_why": "pass 9 (design ruling, 2026-11-30): its own take, replacing the audit's stand-in"
+  },
+  {
+   "out": "sfx_spell_gather",
+   "kind": "oneshot",
+   "lufs": -18,
+   "src": [
+    "sfx/sfx_spell_gather__take1.mp3",
+    "sfx/sfx_spell_gather__take2.mp3"
+   ],
+   "_why": "pass 9 (design ruling, 2026-11-30): its own take, replacing the audit's stand-in"
+  },
+  {
+   "out": "sfx_spell_hoist",
+   "kind": "oneshot",
+   "lufs": -18,
+   "src": [
+    "sfx/sfx_spell_hoist__take1.mp3",
+    "sfx/sfx_spell_hoist__take2.mp3"
+   ],
+   "_why": "pass 9 (design ruling, 2026-11-30): its own take, replacing the audit's stand-in"
+  },
+  {
+   "out": "amb_counting_house_ruined_winter",
+   "kind": "bed",
+   "src": [
+    "amb/amb_counting_house_ruined_winter__take1.mp3"
+   ],
+   "room": "counting-house",
+   "_why": "pass 9 (design ruling, 2026-11-30): its own take, replacing the audit's stand-in"
+  },
+  {
+   "out": "amb_counting_house_restored_winter",
+   "kind": "bed",
+   "src": [
+    "amb/amb_counting_house_restored_winter__take1.mp3"
+   ],
+   "room": "counting-house",
+   "_why": "pass 9 (design ruling, 2026-11-30): its own take, replacing the audit's stand-in"
+  },
+  {
+   "out": "amb_counting_house_ruined_spring",
+   "kind": "bed",
+   "src": [
+    "amb/amb_counting_house_ruined_spring__take1.mp3"
+   ],
+   "room": "counting-house",
+   "_why": "pass 9 (design ruling, 2026-11-30): its own take, replacing the audit's stand-in"
+  },
+  {
+   "out": "amb_counting_house_restored_spring",
+   "kind": "bed",
+   "src": [
+    "amb/amb_counting_house_restored_spring__take1.mp3"
+   ],
+   "room": "counting-house",
+   "_why": "pass 9 (design ruling, 2026-11-30): its own take, replacing the audit's stand-in"
+  },
+  {
+   "out": "amb_counting_house_ruined_summer",
+   "kind": "bed",
+   "src": [
+    "amb/amb_counting_house_ruined_summer__take1.mp3"
+   ],
+   "room": "counting-house",
+   "_why": "pass 9 (design ruling, 2026-11-30): its own take, replacing the audit's stand-in",
+   "pre_af": "acompressor=detection=rms:threshold=0.006998:ratio=6:attack=60:release=900:knee=6",
+   "notes": "the loudness walk (2026-12-02): an event in the bed stood 5-11 LU over its floor every loop (a room read up to 4.7 LU loud when the walk's window caught it); a slow RMS compressor 4 dB over the source's own median, before the seam"
+  },
+  {
+   "out": "amb_counting_house_restored_summer",
+   "kind": "bed",
+   "src": [
+    "amb/amb_counting_house_restored_summer__take1.mp3"
+   ],
+   "room": "counting-house",
+   "_why": "pass 9 (design ruling, 2026-11-30): its own take, replacing the audit's stand-in"
+  },
+  {
+   "out": "amb_hearth_hall_ruined_winter",
+   "kind": "bed",
+   "src": [
+    "amb/amb_hearth_hall_ruined_winter__take1.mp3"
+   ],
+   "room": "hearth-hall",
+   "_why": "pass 9 (design ruling, 2026-11-30): its own take, replacing the audit's stand-in"
+  },
+  {
+   "out": "amb_hearth_hall_restored_winter",
+   "kind": "bed",
+   "src": [
+    "amb/amb_hearth_hall_restored_winter__take1.mp3"
+   ],
+   "room": "hearth-hall",
+   "_why": "pass 9 (design ruling, 2026-11-30): its own take, replacing the audit's stand-in"
+  },
+  {
+   "out": "amb_hearth_hall_ruined_spring",
+   "kind": "bed",
+   "src": [
+    "amb/amb_hearth_hall_ruined_spring__take1.mp3"
+   ],
+   "room": "hearth-hall",
+   "_why": "pass 9 (design ruling, 2026-11-30): its own take, replacing the audit's stand-in",
+   "pre_af": "acompressor=detection=rms:threshold=0.008222:ratio=4:attack=60:release=900:knee=6",
+   "notes": "the loudness walk (2026-12-02): an event in the bed stood 5-11 LU over its floor every loop (a room read up to 4.7 LU loud when the walk's window caught it); a slow RMS compressor 4 dB over the source's own median, before the seam"
+  },
+  {
+   "out": "amb_hearth_hall_restored_spring",
+   "kind": "bed",
+   "src": [
+    "amb/amb_hearth_hall_restored_spring__take1.mp3"
+   ],
+   "room": "hearth-hall",
+   "_why": "pass 9 (design ruling, 2026-11-30): its own take, replacing the audit's stand-in"
+  },
+  {
+   "out": "amb_hearth_hall_ruined_summer",
+   "kind": "bed",
+   "src": [
+    "amb/amb_hearth_hall_ruined_summer__take1.mp3"
+   ],
+   "room": "hearth-hall",
+   "_why": "pass 9 (design ruling, 2026-11-30): its own take, replacing the audit's stand-in",
+   "pre_af": "acompressor=detection=rms:threshold=0.013646:ratio=4:attack=60:release=900:knee=6",
+   "notes": "the loudness walk (2026-12-02): an event in the bed stood 5-11 LU over its floor every loop (a room read up to 4.7 LU loud when the walk's window caught it); a slow RMS compressor 4 dB over the source's own median, before the seam"
+  },
+  {
+   "out": "amb_hearth_hall_restored_summer",
+   "kind": "bed",
+   "src": [
+    "amb/amb_hearth_hall_restored_summer__take1.mp3"
+   ],
+   "room": "hearth-hall",
+   "_why": "pass 9 (design ruling, 2026-11-30): its own take, replacing the audit's stand-in",
+   "pre_af": "acompressor=detection=rms:threshold=0.013490:ratio=4:attack=60:release=900:knee=6",
+   "notes": "the loudness walk (2026-12-02): an event in the bed stood 5-11 LU over its floor every loop (a room read up to 4.7 LU loud when the walk's window caught it); a slow RMS compressor 4 dB over the source's own median, before the seam"
+  },
+  {
+   "out": "amb_lens_room_ruined_winter",
+   "kind": "bed",
+   "src": [
+    "amb/amb_lens_room_ruined_winter__take1.mp3"
+   ],
+   "room": "lens-room",
+   "_why": "pass 9 (design ruling, 2026-11-30): its own take, replacing the audit's stand-in"
+  },
+  {
+   "out": "amb_lens_room_restored_winter",
+   "kind": "bed",
+   "src": [
+    "amb/amb_lens_room_restored_winter__take1.mp3"
+   ],
+   "room": "lens-room",
+   "_why": "pass 9 (design ruling, 2026-11-30): its own take, replacing the audit's stand-in"
+  },
+  {
+   "out": "amb_lens_room_ruined_spring",
+   "kind": "bed",
+   "src": [
+    "amb/amb_lens_room_ruined_spring__take1.mp3"
+   ],
+   "room": "lens-room",
+   "_why": "pass 9 (design ruling, 2026-11-30): its own take, replacing the audit's stand-in"
+  },
+  {
+   "out": "amb_lens_room_restored_spring",
+   "kind": "bed",
+   "src": [
+    "amb/amb_lens_room_restored_spring__take1.mp3"
+   ],
+   "room": "lens-room",
+   "_why": "pass 9 (design ruling, 2026-11-30): its own take, replacing the audit's stand-in"
+  },
+  {
+   "out": "amb_lens_room_ruined_summer",
+   "kind": "bed",
+   "src": [
+    "amb/amb_lens_room_ruined_summer__take1.mp3"
+   ],
+   "room": "lens-room",
+   "_why": "pass 9 (design ruling, 2026-11-30): its own take, replacing the audit's stand-in",
+   "pre_af": "acompressor=detection=rms:threshold=0.019275:ratio=4:attack=60:release=900:knee=6",
+   "notes": "the loudness walk (2026-12-02): an event in the bed stood 5-11 LU over its floor every loop (a room read up to 4.7 LU loud when the walk's window caught it); a slow RMS compressor 4 dB over the source's own median, before the seam"
+  },
+  {
+   "out": "amb_lens_room_restored_summer",
+   "kind": "bed",
+   "src": [
+    "amb/amb_lens_room_restored_summer__take1.mp3"
+   ],
+   "room": "lens-room",
+   "_why": "pass 9 (design ruling, 2026-11-30): its own take, replacing the audit's stand-in"
+  },
+  {
+   "out": "amb_automaton_workshop_ruined_winter",
+   "kind": "bed",
+   "src": [
+    "amb/amb_automaton_workshop_ruined_winter__take1.mp3"
+   ],
+   "room": "automaton-workshop",
+   "_why": "pass 9 (design ruling, 2026-11-30): its own take, replacing the audit's stand-in"
+  },
+  {
+   "out": "amb_automaton_workshop_restored_winter",
+   "kind": "bed",
+   "src": [
+    "amb/amb_automaton_workshop_restored_winter__take1.mp3"
+   ],
+   "room": "automaton-workshop",
+   "_why": "pass 9 (design ruling, 2026-11-30): its own take, replacing the audit's stand-in"
+  },
+  {
+   "out": "amb_automaton_workshop_ruined_spring",
+   "kind": "bed",
+   "src": [
+    "amb/amb_automaton_workshop_ruined_spring__take1.mp3"
+   ],
+   "room": "automaton-workshop",
+   "_why": "pass 9 (design ruling, 2026-11-30): its own take, replacing the audit's stand-in"
+  },
+  {
+   "out": "amb_automaton_workshop_restored_spring",
+   "kind": "bed",
+   "src": [
+    "amb/amb_automaton_workshop_restored_spring__take1.mp3"
+   ],
+   "room": "automaton-workshop",
+   "_why": "pass 9 (design ruling, 2026-11-30): its own take, replacing the audit's stand-in"
+  },
+  {
+   "out": "amb_automaton_workshop_ruined_summer",
+   "kind": "bed",
+   "src": [
+    "amb/amb_automaton_workshop_ruined_summer__take1.mp3"
+   ],
+   "room": "automaton-workshop",
+   "_why": "pass 9 (design ruling, 2026-11-30): its own take, replacing the audit's stand-in"
+  },
+  {
+   "out": "amb_automaton_workshop_restored_summer",
+   "kind": "bed",
+   "src": [
+    "amb/amb_automaton_workshop_restored_summer__take1.mp3"
+   ],
+   "room": "automaton-workshop",
+   "_why": "pass 9 (design ruling, 2026-11-30): its own take, replacing the audit's stand-in"
+  },
+  {
+   "out": "amb_chapel_of_rites_ruined_winter",
+   "kind": "bed",
+   "src": [
+    "amb/amb_chapel_of_rites_ruined_winter__take1.mp3"
+   ],
+   "room": "chapel-of-rites",
+   "_why": "pass 9 (design ruling, 2026-11-30): its own take, replacing the audit's stand-in"
+  },
+  {
+   "out": "amb_chapel_of_rites_restored_winter",
+   "kind": "bed",
+   "src": [
+    "amb/amb_chapel_of_rites_restored_winter__take1.mp3"
+   ],
+   "room": "chapel-of-rites",
+   "_why": "pass 9 (design ruling, 2026-11-30): its own take, replacing the audit's stand-in"
+  },
+  {
+   "out": "amb_chapel_of_rites_ruined_spring",
+   "kind": "bed",
+   "src": [
+    "amb/amb_chapel_of_rites_ruined_spring__take1.mp3"
+   ],
+   "room": "chapel-of-rites",
+   "_why": "pass 9 (design ruling, 2026-11-30): its own take, replacing the audit's stand-in"
+  },
+  {
+   "out": "amb_chapel_of_rites_restored_spring",
+   "kind": "bed",
+   "src": [
+    "amb/amb_chapel_of_rites_restored_spring__take1.mp3"
+   ],
+   "room": "chapel-of-rites",
+   "_why": "pass 9 (design ruling, 2026-11-30): its own take, replacing the audit's stand-in"
+  },
+  {
+   "out": "amb_chapel_of_rites_ruined_summer",
+   "kind": "bed",
+   "src": [
+    "amb/amb_chapel_of_rites_ruined_summer__take1.mp3"
+   ],
+   "room": "chapel-of-rites",
+   "_why": "pass 9 (design ruling, 2026-11-30): its own take, replacing the audit's stand-in",
+   "pre_af": "acompressor=detection=rms:threshold=0.013183:ratio=4:attack=60:release=900:knee=6",
+   "notes": "the loudness walk (2026-12-02): an event in the bed stood 5-11 LU over its floor every loop (a room read up to 4.7 LU loud when the walk's window caught it); a slow RMS compressor 4 dB over the source's own median, before the seam"
+  },
+  {
+   "out": "amb_chapel_of_rites_restored_summer",
+   "kind": "bed",
+   "src": [
+    "amb/amb_chapel_of_rites_restored_summer__take1.mp3"
+   ],
+   "room": "chapel-of-rites",
+   "_why": "pass 9 (design ruling, 2026-11-30): its own take, replacing the audit's stand-in"
+  },
+  {
+   "out": "sfx_step_brick",
+   "kind": "steps",
+   "load": "shared",
+   "_why": "footstep.brick: pass 10 (design ruling, 2026-12-08, fp-audio): its own take, replacing a stand-in (the stone steps stood in)",
+   "src": [
+    "sfx/sfx_footsteps_brick__take1.mp3",
+    "sfx/sfx_footsteps_brick__take2.mp3"
+   ]
+  },
+  {
+   "out": "sfx_cat_step_brick",
+   "kind": "steps",
+   "lufs": -41,
+   "load": "shared",
+   "_why": "pet.step.brick: pass 10 (design ruling, 2026-12-08, fp-audio): its own take, replacing a stand-in (the stone paws stood in) -- pre_af +24 dB: the raw paws are under the meter's -70 LUFS gate, so each slice got the same capped gain and landed 4-11 dB short",
+   "src": [
+    "sfx/sfx_cat_paws_brick__take1.mp3",
+    "sfx/sfx_cat_paws_brick__take2.mp3"
+   ],
+   "pre_af": "volume=24dB"
+  },
+  {
+   "out": "sfx_rope_untie",
+   "kind": "oneshot",
+   "lufs": -22,
+   "room": "music-room",
+   "_why": "music-room.ropes_untie: pass 10 (design ruling, 2026-12-08, fp-audio): its own take, replacing a stand-in (the green thread, pitched down, stood in)",
+   "src": [
+    "sfx/sfx_rope_untie__take1.mp3",
+    "sfx/sfx_rope_untie__take2.mp3"
+   ]
+  },
+  {
+   "out": "sfx_book_pin",
+   "kind": "oneshot",
+   "lufs": -24,
+   "_why": "book.pin: pass 10 (design ruling, 2026-12-08, fp-audio): its own take, replacing a stand-in (the musing pickup stood in)",
+   "src": [
+    "sfx/sfx_book_pin__take1.mp3",
+    "sfx/sfx_book_pin__take2.mp3"
+   ]
+  },
+  {
+   "out": "sfx_bag_put",
+   "kind": "oneshot",
+   "lufs": -22,
+   "_why": "bag.put: pass 10 (design ruling, 2026-12-08, fp-audio): its own take, replacing a stand-in (the carry rustle stood in)",
+   "src": [
+    "sfx/sfx_bag_put__take1.mp3",
+    "sfx/sfx_bag_put__take2.mp3"
+   ]
+  },
+  {
+   "out": "sfx_ui_resume",
+   "kind": "oneshot",
+   "lufs": -24,
+   "bus": "ui",
+   "_why": "ui.resume: pass 10 (design ruling, 2026-12-08, fp-audio): its own take, replacing a stand-in (the dial click stood in)",
+   "src": [
+    "sfx/sfx_ui_resume__take1.mp3",
+    "sfx/sfx_ui_resume__take2.mp3"
+   ]
+  },
+  {
+   "out": "sfx_case_seat",
+   "kind": "oneshot",
+   "lufs": -20,
+   "room": "catalogue-hall",
+   "_why": "catalogue-hall.case_seat: pass 10 (design ruling, 2026-12-08, fp-audio): its own take, replacing a stand-in (the long stair's bookcase stood in)",
+   "src": [
+    "sfx/sfx_case_seat__take1.mp3",
+    "sfx/sfx_case_seat__take2.mp3"
+   ]
+  }
+ ]
+}

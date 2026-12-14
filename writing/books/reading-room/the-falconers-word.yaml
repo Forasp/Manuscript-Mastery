@@ -1,0 +1,77 @@
+schema: 2
+id: the-falconers-word
+kind: book
+status: checked
+title: "The Falconer’s Word"
+author: "the Falconers of the Hill of Hawks"
+date: { year: null, display: "the Hill of Hawks, as told at the mews fire" }
+
+stratum: 1
+class: 8
+division: 50
+mark: FAL
+form: ""
+
+language: falconers-cant
+physical:
+  dimensions_cm: [20, 13.5, 2.2]
+  mass_kg: 0.38
+  binding: "soft brown gauntlet-leather over thin boards, sewn with plaited thong; a gilt hawk tooled on the front whose gold shifts in candlelight"
+  cover: "Supple brown leather like an old falconer’s glove, worn pale and shiny in the middle where a thumb has rested for years. Tooled in gilt at the centre, a hawk in a steep dive, wings half folded; under a moving candle the gold seems to ripple as if the wings were working. A short leather jess with a tiny brass hawk-bell hangs from the head of the spine."
+  condition: sound
+  colour: "glove brown"
+
+length: excerpt
+effects:
+  - kind: boon
+    id: grants
+    trigger: read_complete
+    params: { parts: [draw, book] }
+yield: { read: 3, shelve: 1 }
+clues: [C-16]
+puzzles: [reading-room.lectern-case]
+room: reading-room
+teaches: [spell:beckon, reading-room:beckon-calls-to-hand]
+teaches_at: { "spell:beckon": 9, "reading-room:beckon-calls-to-hand": 9 }
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  *As the falconers of the Hill of Hawks tell it, at the mews fire, when the birds are hooded.*
+
+  There was a falconer on the Hill of Hawks called Esk, who had flown every kind of bird that will come to a glove, and lost most of them. A hawk is not a dog. It does not love you. It comes back because coming back has been worth its while, and on the day it is not, it does not.
+
+  So Esk climbed to the high mews, where the eagles are kept, and asked the old woman there for the word.
+
+  “Which word?” said the old woman, who knew.
+
+  “The one that brings them back.”
+
+  The old woman made her wait a year. Then she taught her, and this is all the teaching there is.
+
+  ---
+
+  First, know the bird. Not *a* hawk: this hawk. Its weight on the glove, which is less than you think. The smell of its feathers after rain. The way it turns its head to the left before it bates. Hold all of it at once, until the bird is as clear to you with your eyes shut as open.
+
+  Second, open the hand. Hold out the glove, palm up and empty, as if you had already been given something and were only waiting to close your fingers on it.
+
+  Third, say the word. It is a short word, and we do not write it down. Say it low, on the out-breath, to that bird alone, as if you and it were the only two things on the hill. The bird does not hear the sound. It hears the narrowness. A bird will cross a valley to your hand for a word meant for nobody else.
+
+  “One thing more,” said the old woman. “A calling word goes as wide as the mind that sends it. Hold one bird, and you call one bird. But a calling word said too widely calls the whole sky. Keep it narrow. Keep it to one.”
+
+  ---
+
+  Esk kept it narrow for forty years. Then, when she was old, she flew a young tiercel into an autumn fog, and the fog closed, and the bird did not come. She stood on the hill until dark. She could not hold him whole in her mind any more, because she was afraid, and fear makes the mind wide. So she said the word wide, to everything out there with wings, if only he would be among them.
+
+  They came down out of the fog all at once: hawks and eagles, rooks and larks, the long skeins of geese that had been going south, the swallows that should have been over the sea. They settled on the hill until there was no hill to see, only feathers, close as thatch. None of them made a sound. They did not know why they had come. They waited with their heads under their wings for the call to say what it wanted, and it never did.
+
+  In the morning they rose and went, some one way, some another, some no way at all. Esk never found her tiercel among them. The swallows did not come back to the Hill of Hawks that spring, or any spring after.
+
+  That is why the falconers keep the word narrow, and why the hill is quiet.
+marginalia:
+  - hand: green
+    after_paragraph: 9
+    text: "Works on books as well. Stand clear of the top shelf."
+  - hand: flett
+    after_paragraph: 10
+    appears_when: "clue:C-11"
+    text: "Never once said it wide. On the last night I called nothing, only put the last book up by hand, and it brought the whole house down all the same."

@@ -1,0 +1,77 @@
+schema: 2
+id: the-sound-toll-register-at-elsinore-3
+kind: book
+status: draft
+title: "The Sound Toll Register at Elsinore, Part III: For the Year 1720, the Swedes Paying Again"
+spine: "SOUND TOLL"
+author: "the toll-clerks of the Sound at Elsinore"
+date: { year: 1720, display: "Helsingør, 1720" }
+
+stratum: 0
+class: 0
+division: 80
+mark: SOU
+form: q
+
+language: danish
+physical:
+  dimensions_cm: [33, 21, 3.5]
+  mass_kg: 1.0
+  binding: "the third of four tall quartos in limp vellum gone cream and grey, tied with a red leather thong, the leaves ruled for the master, his home port, whence, whither and the cargo, with the toll against each line in a column at the right; the Danish arms drawn in ink on the front cover; SOUND TOLL in black ink on the spine, and the volume numeral (III.1 to III.19) in roman on a small plate at the head of the spine"
+  cover: "A tall soft book in limp vellum, cream and grey, its red thong newer than the book and still stiff. The Danish arms on the front are drawn small and neat, the lions very upright, by someone who had drawn them many times. Below them: Øresunds Told, 1720. A faint brown ring near the foot of the cover, where a cup stood on it."
+  condition: worn
+  colour: "cream"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-sound-toll-register-at-elsinore, index: 3, of: 4 }
+room: cellar-archive
+tells: [imprint-checks]
+
+text: |
+  *Register of the ships passing the Sound at Helsingør, with the toll taken of each at His Majesty’s toll-house, for the year 1720: the year in which, by the peace made at Frederiksborg in the summer, the Swede pays the toll again.*
+
+  April. The first ships of the spring, Hollanders and Englishmen, going east in ballast for the grain, and a collier of Newcastle deep with coal for Königsberg. Her master says there is no honester cargo than coal, since a man can see all of it at once. We entered it all at once.
+
+  May. An English fleet of men-of-war came up the Sound for the Baltic, and paid nothing, men-of-war being free. Their victuallers came after them, and paid, and asked why the men-of-war did not. We told them they were men-of-war. The victuallers said they had noticed.
+
+  The fleet saluted Kronborg as it passed, with guns, and the castle answered gun for gun, the master-gunner counting the shots aloud so that nobody should be answered with more than he gave, nor with less. A boy of the town ran along the shore the whole way to count them too, and reported at the toll-house that the castle was one gun short. The master-gunner has been spoken to. He says the boy counted the echo.
+
+  ---
+
+  May and June. A ship of Lübeck from Saint Petersburg, the Czar’s new town on the Neva, with hemp, potash and Russia leather. The master says the town stands on a marsh and is larger every time he goes there, and that the Czar walks about in it and asks masters what they have brought. A ship of Riga, which is the Czar’s now too.
+
+  June. Small ships from the Mecklenburg ports, Rostock and Wismar, with malt, butter and herring, the master and the owner and sometimes the cook being one man, who pays the toll in small coin counted out from a stocking. The clerk spends the afternoon on the coin and the evening on the sum. A master of Wismar, shown the figure, said that it was exactly what he had been afraid of, and was therefore right. Receipt given.
+
+  A ship of Reval, which has been the Czar’s these ten years as Riga has, with rye for Amsterdam, and her master, who says the town is much as it was and the walls the same, only the flag different, and the ale rather better. He paid the toll as a Russian pays it, which is as every other nation pays it. He asked whether the clerks had been told what the Czar thought of the Sound. We said that the Sound had not been asked.
+
+  The 3rd of July. The peace is made at Frederiksborg. The Swede gives up the freedom of the Sound he has had since Brömsebro, and his ships and goods are to pay as others pay. Stralsund and Rügen go back to him. We have had the old Swedish passes taken down from the board by the door, where they hung as patterns.
+
+  The first Swede to pay: a ship of Gothenburg with iron and deals, her master paying in silver, slowly, as if each coin came out of his own jaw. His father, he said, never paid at Helsingør in his life. We said his father was a fortunate man, and gave him his receipt, which he folded very small.
+
+  ---
+
+  A ship of Stralsund, which was the King’s these five years and is the Swede’s again by the same peace. Her master paid on his lading as he paid last year, and will pay the same next year, whoever has his town. He said it was the only thing about the peace that he understood, and he approved of it.
+
+  A master of Karlskrona, with oak timbers for Amsterdam, came ashore in July with the news of the peace a day before the post brought it, and was asked how he came by it. He said that on a Swedish ship news travels faster than the wind and slower than the master’s wife, who had written. We entered him, and gave him a receipt for the timber and none for the news.
+
+  The toll-house cat, whom the clerks call the Collector, has her place on the counter by the stove, and moves for no nation. The Swedes, coming again, were the first to sit beside her, and she permitted it. A Swedish master asked her name, and was told, and said that in Gothenburg they would have called her something shorter. She did not seem to mind the length.
+
+  August. A Swede of Stockholm with a pass from before the peace, and a newspaper from after it, who asked us which we believed. We believed the toll. He paid, and asked to have it written that he paid under protest, and it is written, and he read it over and said we had spelled his ship correctly, which few do.
+
+  A north wind in the second half of August, and the roads full, ships lying at anchor from the toll-house to the Swedish shore, so many that the boys say the women of Helsingborg could have walked across to us on the decks. The masters came ashore in the boats by turns and stood in a line at the counter. The clerks wrote in shifts, and one of them, who is a poet, wrote a line of verse in the margin, which was scraped.
+
+  The Hollanders who went through these years under Swedish passes have found that they were Hollanders all along. One master of Norrköping, so his old pass said, came ashore in August talking Amsterdam, with a Dutch pass very new. We entered him as he now is, and did not ask after his grandmother.
+
+  ---
+
+  September. Grain coming west from Danzig and Königsberg in such quantity that the clerks wrote in shifts. A Danzig master with rye brought his wife ashore, who sat on the bench by the counter with her knitting and checked every figure aloud, and the master was entered in half the time.
+
+  A Hollander paid at the rate fixed for his nation by the old treaty, and asked whether a Dane ever paid it. We said no, a Dane paying nothing at all, being the King’s own subject. He said that was his ambition, and that if it could not be done by treaty he would see what could be done by marriage. We entered him at the treaty rate, and he thanked us, which Hollanders do when the rate is right.
+
+  October. The masters are all talking of money, the English of their South Sea and the French of their Mississippi, and a Hollander of Hoorn, who has neither, laughing at both. We entered him, and his rye, and he paid in good rix-dollars, which he said were worth more this autumn than any paper in Europe.
+
+  Late in November the first ice in the shallows, and the last of the season’s ships hurrying: a Hollander of Enkhuizen with salt from Setúbal, and two Lübeckers close behind, who paid without the usual complaint and asked whether the clerks had enough wood for the stove. The clerks said yes. The Lübecker said that he would send some, and has not, but it was kindly meant.
+
+  The 2nd of December. The year closed, the ice coming. There are more Swedes in this book than in any since before Brömsebro. They pay, and complain, as every nation complains at this counter, and we find that the counter had missed it. It is not the money. A toll-house is meant to be argued with, and they are arguing again.

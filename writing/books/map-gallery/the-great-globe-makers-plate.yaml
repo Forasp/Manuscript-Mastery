@@ -1,0 +1,41 @@
+schema: 2
+id: the-great-globe-makers-plate
+kind: document
+status: draft
+title: "Instructions for the Great Globe"
+author: "Josias Pyke, globe-maker"
+date: { year: 1700, display: "Bristol, c. 1700", approx: true }
+
+home_slot: map-gallery.globe-plate
+
+language: english
+physical:
+  dimensions_cm: [20, 28, 0.5]
+  mass_kg: 0.2
+  binding: "none: a stiff pasteboard card printed from an engraved copper plate, its edges bound in a narrow strip of brass, pierced at the two upper corners for the brass screws that hold it to the globe’s stand"
+  cover: "A stiff cream card, foxed with small brown spots, its edges bound in a thin strip of brass gone dull brown, with a brass screw-hole at each upper corner. The face is engraved in black, in a mixture of roman capitals and flowing italic, within a border of tiny compass-roses and sailing ships. At the head, an oval cartouche shows a globe on a carved stand, its North Pole coloured open blue sea with a red line drawn across it, and three small wheels at its foot."
+  condition: worn
+  colour: "cream and brass"
+
+length: fragment
+drop_cap: false
+yield: { read: 1, shelve: 1 }
+teaches: [map-gallery:globe-wheels]
+teaches_at: { "map-gallery:globe-wheels": 7 }
+puzzles: [map-gallery.globe-date]
+room: map-gallery
+
+text: |
+  # Instructions for the Great Globe
+
+  *Made by Josias Pyke, at the Two Hemispheres in Corn Street, Bristol*
+
+  I am a globe of the newest and truest kind, with the North laid open as the pilots sail it, and the Passage drawn in red.
+
+  **To find the hour in any place.** Turn me until the place stands under the brass meridian, set my hour-circle to your own noon, and read.
+
+  **To find the rising of the sun.** Raise my pole to your latitude, bring the day of the month to the horizon, and read the hour there.
+
+  **To keep me well.** Dust me with a feather, never a cloth. Do not spin me for amusement. I am the world, and the world has had enough of that.
+
+  **At my foot are three wheels.** Set me to the year my world turned: century, decade, year. Every child on the Key knows it. A globe that knows its year stands easy, and opens to its owner.

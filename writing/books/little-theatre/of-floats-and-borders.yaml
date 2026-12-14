@@ -1,0 +1,46 @@
+schema: 2
+id: of-floats-and-borders
+kind: book
+status: draft
+title: "Of Floats and Borders: Notes on Lighting the Stage"
+spine: ""
+author: "Thomas Greaves"
+date: { year: 1891, display: "Bolton, 1891" }
+
+stratum: 0
+class: 7
+division: 70
+mark: GRE
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [16.5, 10, 1]
+  mass_kg: 0.12
+  binding: "a penny memorandum book in black American-cloth covers, the corners worn through to the board; written in a careful copperplate in purple copying-pencil, licked dark in places; a strip of brass gauze, from a burner, kept between two leaves"
+  cover: "A small, stubby black memorandum book in shiny American cloth, cracked across the front and worn brown at every corner. No title. Scratched into the cloth with a pin, in capitals: T. GREAVES — GAS. A faint smell of coal-gas and a grey smudge of soot along the fore-edge, where it lived on a shelf above the gas table."
+  condition: worn
+  colour: "black"
+
+length: fragment
+yield: { read: 1, shelve: 1 }
+teaches: [little-theatre:footlights]
+teaches_at: { "little-theatre:footlights": 4 }
+puzzles: [little-theatre.footlights]
+room: little-theatre
+tells: [imprint-checks]
+
+text: |
+  *Put down by T. Greaves, gas-man, Theatre Royal, Bolton, for whoever has the gas table after me. 1891.*
+
+  The floats are the row of lights along the front of the stage. Called floats from the old days, when they were wicks floating on oil in a trough. The oil has gone. The name has stopped on.
+
+  Borders hang above, out of sight. Borders light the players. Floats light the faces, and the cloth.
+
+  Mark this; it is the whole trade. The back cloth is painted to be seen by light from below. Light the floats all along, every jet, and the cloth shows: sea, sky, a town, whatever the painter put there. Light half, to save gas, and it won’t. You get a dark stage and a sheet of canvas, and the house can tell.
+
+  Every manager asks me once a winter can we not light half. We cannot.
+marginalia:
+  - hand: green
+    after_paragraph: 4
+    text: "These floats burn oil, not gas, so Kindle does them. Every one, end to end, or the cloth stays dark."

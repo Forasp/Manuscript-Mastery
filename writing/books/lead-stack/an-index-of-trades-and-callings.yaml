@@ -1,0 +1,81 @@
+schema: 2
+id: an-index-of-trades-and-callings
+kind: book
+status: draft
+title: "Index of Trades and Callings, Volume the Second: Glovers to Plumbers"
+title_original: "Index artificiorum, volumen secundum"
+spine: "ARTIFICES"
+author: "The Exchequer of the Unending Survey"
+date: { year: 1569, display: "the Hall of the Exchequer, Westminster, in the Survey’s 484th year" }
+
+stratum: 4
+class: 3
+division: 40
+mark: TRA
+form: ""
+
+language: latin
+physical:
+  dimensions_cm: [36, 24, 8]
+  mass_kg: 8.0
+  binding: "four lead-cased ledgers, oak boards sheathed in sheet lead folded and hammered over the edges, each on two iron rings; small paper slips pasted along the fore-edge of each and lettered in ink with the first letters of their headwords, GL, HA, HE and so on to PL; stamped ARTIFICES, with the volume numeral punched small beneath; the four alike but for the letters on their slips"
+  cover: "A broad lead-cased ledger, dull grey, lying flat on gallery boards. Along its fore-edge a row of little paper slips is pasted to the lead, browned and curling, each lettered in ink with two capitals. Stamped in the front board in square capitals: ARTIFICES, and a small numeral beneath. The dust lies level over the lead and has settled into the curl of every slip."
+  condition: sound
+  colour: "lead grey, paper brown"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: immovable
+    trigger: carry
+    ends: counter:levitate
+    note: "Half the trades of England, from gloves to lead. Every tool in every hand is somewhere under these."
+yield: { read: 3, shelve: 1 }
+room: lead-stack
+found_in: catalogue-hall
+tells: [immovable]
+
+text: |
+  **INDEX OF TRADES AND CALLINGS.** Volume the Second: *Glovers* to *Plumbers*. Of every trade, what of its workers is entered and where it is kept, by the town that keeps it, in round words; the clerks of each ledger-house will find the volume.
+
+  **Glovers,** of the city of Worcester: their hands, which are entered; the gloves of their hands, which are entered apart; the stitches of the gloves, which are past counting in this index and are found under each glover by name. **Goldsmiths,** of London: the gold, by the grain, under Coin; the work, by the stroke, here.
+
+  **Grocers,** of London: the pepper, by the corn, and the sugar, by the loaf, each loaf entered whole and again as it is cut. The raisins are many, and are found under each pound. The grocer’s thoughts of the price of pepper are entered at length, and are the same each week. **Haberdashers,** of London and of every market town: the needle, the thread, the ribbon, by the yard. The cap is entered once for the cap, and once for each head it fits, the heads being under their parishes.
+
+  **Hatters,** of London and of every market town: the straw, each straw; the plait; the hats; and the heads the hats were made for, which are found under each head’s own parish. **Hedgers,** of every shire: the hedges, under the land; the hook, and each stroke of it; the hedger’s thoughts, chiefly of the weather.
+
+  **Hewers,** of the Forest of Dean and of the coal-pits of Newcastle: the coal, by the basket, under the land it came out of. The pick, and each swing of it, entered with its breath. Their hands are black, which is entered as a colour, and their wives’ washing, which is entered as a labour. **Hoopers,** of every brewing town: the stave, the hoop, the cask; and the ale the cask was made for, under the brewers, and the gaps between the staves, which are none.
+
+  **Horners,** of every town with a shambles: the horn, under the beast it grew on, the beast being entered first; the combs and spoons and the windows of lanterns, under their households. **Hurdle-makers,** of the downs: the hazel, by the rod; the hurdle, by the weave; the sheep penned in it, under Beasts.
+
+  **Inkle-weavers,** of Norwich and of the lanes behind Cheapside: the thread, by the hank; the tape, by the ell; the loom, and each throw of the shuttle, entered as it goes across. The weavers’ thoughts of the pattern are entered with the pattern. **Innholders,** of every road: the bed, the board, the stable; the guest, under his own parish, and his supper, under the inn’s. The innholder’s thoughts of a full house fill a single long volume at every town upon the great roads.
+
+  **Ironmongers,** of London and of every port: the iron, by the bar; its rust, which is entered as it comes, by the day, and fills more volumes than the iron. **Joiners,** of every town: the timber, under the wood it was cut from; the joint, by the peg; the joiner’s thoughts, of being a carpenter, under the thoughts.
+
+  **Keelmen,** of the Tyne: the keel, a broad boat, under the river; the coal in her, by the chaldron; the stroke of each oar, and the tide it works against, entered under each stroke. **Knitters,** of the dales of Yorkshire and of Coventry: the wool, by the fleece, under Beasts; the needle, and each stitch. The stocking is entered whole when it is finished, and again in its parts when it is unravelled for mending.
+
+  **Lime-burners,** of the chalk of Surrey and Kent: the chalk, under the land; the kiln, and the smoke of the kiln, under the breaths of the parish, the smoke being breathed; their eyes, which smart, under the physicians. **Lorimers,** of Walsall: the bit, the buckle, the spur, and the horse that wore them.
+
+  **Lute-makers,** of London: the belly, the ribs and the neck, each wood entered under its tree; the strings, by the gut, under Beasts. The sound of the lute is entered in words, and the makers’ thoughts of tuning once each. **Maltsters,** of Ware and of every town upon the barley: the barley, by the quarter; the floor of the malting-house, which is entered. The heat of the kiln is entered under the breaths of the town, the heat being breathed.
+
+  **Mariners,** of every port: the ship, the rope, the sail; the voyage, entered day by day under the sea-fish and the weather. The mariner’s breaths at sea, which are salt, are entered as salt. Those who come home are entered coming home. **Market-women,** of every town with a cross: the basket, the egg, the cheese, the cheese entered whole and again each day as it dries. The scolding of the market-women is entered by the hour, and is the longest run in the index.
+
+  **Masons,** of Purbeck and of every town that builds: the stone, under the land it came out of; each stroke of the chisel, entered with its chip; each mason’s mark, under the mason; the thoughts of masons, of a wall that would never want mending, which are many and fill a street of the ledger-house at Corfe.
+
+  **Mercers,** of London and of Coventry: the silk, by the ell; the velvet, by the pile; the cloth-of-gold, entered twice, once for the gold and once for the cloth. The mercer’s thoughts of the fair are entered with the fair. **Messengers,** of the Hall: the horse, the satchel and the road, the road under the Register of the Roads; the letter carried, entered at both ends. The messenger’s breaths at the gallop are quick, and are entered quickly.
+
+  **Millers,** of every mill: the grain under the stones, grain by grain; the flour, under the bread; the miller’s thoughts of the miller’s toll, which are entered, and of honesty, which are entered at greater length. **Moneyers,** of the Tower: under Coin, and not here, the Barons having so ruled.
+
+  **Nailers,** of Dudley and of Bromsgrove: the iron, by the rod, under Ironmongers; the nail, each nail, entered at the stroke that heads it. The nailers’ shops are small, and are entered, and their soot, under the breaths of the parish. **Needle-makers,** of Long Crendon: the wire, by the coil; the eye of each needle, entered, and its point entered apart. The needle’s use is found under every household’s mending.
+
+  **Net-makers,** of Bridport: the hemp, by the hank; each mesh of each net, entered as it was made; the nets’ mending, entered as made again; the fish the nets took, under the sea-fish of the coast. **Ostlers,** of every inn on every road: the horses, under Beasts; the ostlers’ breaths at the mangers.
+
+  **Painters,** of every town: the board, the cloth, the wall; the colour, by the pot, under the earth or the plant it came from; the likeness, under the one it likens. The painter’s thoughts of the likeness are entered with it, and of the sitter’s patience, which are many leaves. **Parchmenters,** of the Cotswold towns and of Westminster: the skin, by the hundred; the scraping; the leaf, entered when it is cut, and again when it is written on. The Survey is the largest buyer of parchment in the kingdom, which is entered in the Hall’s own accounts and not here.
+
+  **Pewterers,** of London: the tin, under Cornwall; the lead in the alloy, entered twice, once here and once under Plumbers; the dishes, each dish; the use of the dishes, under each household’s supper. **Pinners,** of London: each pin, past this index’s counting, and found under each pinner by the day.
+
+  **Pipers,** of the fairs and the wakes: the pipe, and the breath that goes through it, a piper being mostly breath. The tune is entered once, by the first piper who played it, and again for each who played it after. **Plasterers,** of every town of timber: the lime, under Lime-burners; the hair, under Beasts; the wall, by the yard. The ceiling is entered by the flower, and the plasterer’s thoughts, which are upwards, are entered upwards.
+
+  **Plumbers,** of every town: their lead, by the sheet; their solder; their hands, which are grey; their breaths over the melting-pot. And the casing of the Survey’s own volumes in lead, which is indexed not here but under the Survey itself, the casing being a part of what it cases.
+
+  Here the second volume ends, at *Plumbers*. The third begins at *Porters* and runs to the end of the trades.

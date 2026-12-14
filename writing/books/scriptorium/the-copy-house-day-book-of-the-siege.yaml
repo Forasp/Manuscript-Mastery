@@ -1,0 +1,73 @@
+schema: 2
+id: the-copy-house-day-book-of-the-siege
+kind: book
+status: draft
+review: [arabic-reader, persian-reader]
+title: "The Day-Book of a Copy-House in the Paper-Sellers’ Street, in the Year of the Siege"
+spine: "ROUND CITY"
+author: "Ja‘far ibn Sahl, master of a copy-house"
+date: { year: 1258, display: "Baghdad, 1258" }
+
+stratum: 2
+divergence: { year: 1258, point: "Baghdad is not sacked in 1258; the city and its libraries stand on the Tigris." }
+class: 4
+division: 45
+mark: SAH
+form: ""
+
+language: arabic
+physical:
+  dimensions_cm: [25, 11, 1.5]
+  mass_kg: 0.25
+  binding: "one of four narrow day-books in soft brown leather with a fore-edge flap that folds over and tucks in, the paper water-stained along the lower edge in a tide-line, a scrap of ruled copy-sheet pasted inside the front; ROUND CITY and an edition star in ink on the flap, the part number in arabic on a plate at the head of the spine"
+  cover: "Soft, limp brown leather, creased like a well-worn shoe, tall and narrow so that it would sit in a merchant’s sash. A pointed flap folds over the fore-edge and tucks under a leather tab. Along the bottom of the book a wavering pale line runs across the leather and the page-edges alike, with a darker brown stain below it, where water once stood. On the flap, in plain brown ink: ROUND CITY, and a small inked star."
+  condition: worn
+  colour: "soft brown"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: scriptorium
+rewrite_of: the-book-of-the-round-city
+tells: [imprint-wrong]
+
+text: |
+  *Day-book of the copy-house of Ja‘far ibn Sahl, in the street of the paper-sellers, in the year six hundred and fifty-six. Kept as my father kept it: copies promised on the right, copies delivered on the left, the price of paper at the foot.*
+
+  Day one. The horsemen are on the eastern plain; you can see their dust from the roof. Promised: a book of medicine for the hospital, its second part; a book of verse for a wedding. Delivered: nothing. Hasan and Ali have gone to the walls with the other young copyists. Paper at two dirhams the quire.
+
+  Day four. The ink-boys of the street carry water up to the walls in the afternoons, mine among them, two skins each. I told them to be back by the evening prayer, and they are, because the women of the market feed them on the walls, and the food at my house is worse. Paper at two and a half.
+
+  Day seven. The paper-sellers on the street have shut their shutters and sit in front of them with their arms folded, selling by the single quire at a window. I bought forty at two and a half, and was told it was a favour. Promised: the second part of the medicine book is wanted at the hospital by the end of the month, though the doctor who ordered it has not been seen since the first day. Delivered: nothing. Hasan lost a sandal on the wall, and found it again.
+
+  Day ten. Stone-throwers on both sides. A stone came into the bookbinders’ lane and spoiled a press of covers. The engineers at the Khorasan Gate aim, they say, by a reckoning of the stars. Hasan, who was there, says they aim by shouting. Delivered: the book of verse, to a wedding that is postponed. Paper at three.
+
+  Day thirteen. The glue-boiler in the bookbinders’ lane has begun to boil bones for the soldiers instead, and the lane smells of it, and so does my cuff. A widow came to the shop to have a short treatise on inheritances copied twice, one for the judge and one for her sister, and she wept, and paid in advance, which is more than the judge’s son ever did. Delivered: the treatise, one copy. Paper at three.
+
+  Day sixteen. The lamp-oil is dear and the street has agreed to stop work at dusk, so that no light shows from the roofs. Ali did the ruling by the last light on the roof and made the lines very straight, to my surprise, having learned that the dark is cheaper than oil. Promised: a book of grammar for a schoolmaster. Delivered: the same, a quire at a time. Paper at three.
+
+  Day nineteen. The captain at the Khorasan Gate rode out with his riders. Everyone in this street saw it, by their own account, which puts four hundred people on my roof. I saw a white horse, small at that distance, go out of the gate and come back to it. That is what I can enter.
+
+  Day twenty-two. A stone fell in the courtyard and broke the water-jar. Ali was at the well, and was struck on the shoulder by a flying piece of it, and sat down and said that nothing was the matter; Hasan carried him in anyway. The bruise is the size of a plate and the colour of a plum. Promised: the verses of the wedding, again, the wedding being on again. Paper at three and a half.
+
+  Day twenty-five. A woman of the market came for a copy of a prayer-book for her sick child, and would not tell me whose it was. I copied it myself, between dusk and the evening meal, in my father’s hand, which I have not used since I was a boy. She paid in dates, and I took them, since I am a copyist and not a banker. Paper at three and a half.
+
+  Day twenty-nine. Delivered: the commentary to the judge’s son, two quires short, which he did not notice. Ink-boys up the walls again with water; Hasan back at noon, Ali at dusk. Paper at four dirhams the quire, and rising. The old reckoner of the stars has not been seen on any wall I know of.
+
+  Day thirty-one. The hospital sent a boy for the second part of the medicine book, which I had given up for lost. It was done, bound in a night by the lane’s last binder, with one cover a little larger than the other, which the boy did not notice and the physician would have. The boy paid in coin and asked whether the copy was of the old translation or the new. I said that I did not know. He said that was a good answer, for a copyist. Paper at four.
+
+  Day thirty-three. The market says the old master of the House of Wisdom is on the wall with his astrolabe, telling the engineers where to throw. I sent the boy to the House of Wisdom with a bill. The old man was in the copying-room in his slippers. He paid it, and asked whether I could copy his tables of the stars by the spring, in case. I said I could.
+
+  Day thirty-six. The old master of the House of Wisdom has sent me, by his boy, a quire of paper to be ruled in columns for his tables, with a drawing to show how. I ruled it myself, every line, with the straight-edge, since I would not trust it to anyone who had been on a wall. It is a quire of numbers, and I understand none of them, except the margins, which are very clean. Paper at four and a half.
+
+  Day thirty-eight. Bread is dearer than paper, a thing I have not seen in my life. The women of the market cook lentils on the walls, in the kettles meant for dyeing, and my boys come home with their share in a cloth and eat it in the shop. I have said that they are to eat their fill; the shop is not going to get them back on its account. Paper at five.
+
+  Day forty. Rain in the north for a week, the boatmen say, and the river high and brown and rising. Delivered: nothing; the boys are too tired to rule a line. The keepers of the dykes, whom the market still blames for the night the field army drowned, stand on the dykes, look at the water and say none of it is their doing. Paper at five.
+
+  Day forty-one. The river came out again in the night across the eastern plain, by itself, as it does in a wet spring; and into my store under the stair, by itself also, up through the floor. Forty quires soft and brown to the third shelf. What can be saved hangs on lines across the courtyard like washing. The horsemen are standing in water.
+
+  Days forty-two and forty-three. Their tents are floating, says the water-seller, who has been on the wall. He says also that word has come to them from the east, that their great lord there is dead and they are called home to choose another. The water-seller says many things. Paper at six. Nobody has any dry.
+
+  Day forty-four. They are gone. The plain is water to the edge of sight, and on the far side a long smudge going east, and nobody between. Hasan and Ali came home and slept in the shop on the dry quires, and I let them. Tomorrow I shall hear twenty accounts of how it was done. I have entered what I saw.
+
+  The first order after: twelve fair copies of an ode on the defence of the city, with the dykes opened, the old master on the wall and the captain’s white mare, by a young man who spent the forty-four days, to my knowledge, under his mother’s stairs. Paper at four. I have taken the order. Ruling begins tomorrow.

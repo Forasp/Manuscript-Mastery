@@ -1,0 +1,68 @@
+schema: 2
+id: rites-for-the-not-found
+kind: book
+status: draft
+title: "Of Empty Tombs: the Cenotaph in the Ancient World"
+spine: "OF EMPTY TOMBS · LARKIN"
+author: "Theodore Larkin, M.A."
+date: { year: 1898, display: "Oxford, 1898" }
+
+stratum: 0
+class: 2
+division: 70
+mark: LAR
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [19.5, 13, 2.2]
+  mass_kg: 0.42
+  binding: "publisher’s cloth in dark slate-blue, bevelled boards, the title blocked in gilt on the spine; uncut edges, opened roughly with a finger; a frontispiece photograph of a grassed mound on a headland, behind tissue; laid in at the third chapter, a bookmark: a length of flat cotton lamp-wick, unburnt, creased where it has been folded over the page"
+  cover: "A plain octavo in dark slate-blue cloth, faded to grey along the top edge where it stood in the sun. On the front board, blind-stamped and very faint, an outline of an empty tomb-stone with nothing on it. The spine has the title in small gilt capitals. From the top of the text block, three pages past the middle, sticks a flat, pale strip of cotton lamp-wick, clean and unburnt, with a soft crease in it where it has been folded over the page edge."
+  condition: sound
+  colour: "slate blue"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+clues: [C-26]
+teaches: [chapel-of-rites:rite-for-the-missing]
+teaches_at: { "chapel-of-rites:rite-for-the-missing": 9 }
+puzzles: [chapel-of-rites.rite-for-the-missing]
+room: chapel-of-rites
+tells: [imprint-checks]
+
+text: |
+  # Of Empty Tombs
+
+  *The Cenotaph in the Ancient World. By Theodore Larkin, M.A. Oxford: printed for the Author, 1898.*
+
+  ## I. The Word
+
+  A *kenotaphion* is an empty tomb: *kenos*, empty, and *taphos*, a grave. The Greeks raised them for those whose bodies could not be had: the drowned above all, and the fallen who were left on a field the enemy held. It was no idle courtesy. The unburied dead, it was believed, could not cross into the house of Hades, but must wander at its door. The empty tomb was raised to let them in.
+
+  ## II. Instances
+
+  The instances are many, and I give only the plainest. Xenophon tells how the Ten Thousand, on the shore of the Black Sea, raised a great cenotaph for comrades whose bodies they could not find, and hung it with wreaths. At Athens the public funeral of the war dead carried, among the coffins of the tribes, one empty bier spread with coverings, for the missing. Homer’s Odysseus will not sail from the land of the Cicones until each lost companion has been called three times by name. Virgil’s Aeneas tells the shade of Deiphobus that he raised an empty mound for him on the Trojan shore and called his name aloud three times; and in Epirus Andromache keeps an empty tomb for Hector, green turf and two altars, and weeps there.
+
+  ---
+
+  ## III. The Rite
+
+  From these, and from the inscriptions, the rite may be put together. It is simpler than one would suppose.
+
+  A mound is raised, or a stone set up, in a place the lost one knew, or facing the sea that took him. Upon it, where the body ought to lie, the mourners set something in the body’s place: empty robes, in the custom Euripides gives to his Helen, or a thing of the mourner’s own, as Orestes laid a lock of his hair upon his father’s grave. Then the name is called aloud, three times, so that the wanderer may hear it and come. Last, the name is cut upon the stone.
+
+  The name is the thing. Where there is no body, the name must do the body’s work, and an empty tomb with no name upon it is only a heap of stones by the sea.
+
+  ---
+
+  ## IV. A Personal Note
+
+  The reader may wonder why a man should spend nine years upon empty graves. My brother Edmund went down off the Lizard in the winter of ’79, in a ship whose name I will not trouble the reader with. Nothing was found. There is a stone for him in the churchyard at Falmouth, and nothing under it, and his name on it in letters I paid extra for. I go there once a year. I call him three times, under my breath, so as not to alarm the vicar. It is the only rite I keep, and I have never been sure it was for him.
+marginalia:
+  - hand: flett
+    after_paragraph: 9
+    text: "I read this for you, though you aren’t dead, only not here yet."
+  - hand: flett
+    after_paragraph: 10
+    text: "The name I can’t give it. The house won’t. If the holding keeps anything, let it keep the margins. Look there. I have put more of myself in them than anywhere."

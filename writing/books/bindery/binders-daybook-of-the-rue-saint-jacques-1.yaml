@@ -1,0 +1,70 @@
+schema: 2
+id: binders-daybook-of-the-rue-saint-jacques-1
+kind: book
+status: draft
+title: "The Day-Book of a Binder in the Rue Saint-Jacques, Part I"
+title_original: "Journal d’un relieur de la rue Saint-Jacques"
+spine: "DAY-BOOK · I"
+author: "Nicolas Hubelot, binder"
+date: { year: 1687, display: "Paris, 1687" }
+
+stratum: 0
+class: 6
+division: 70
+mark: HUB
+form: q
+
+language: french
+physical:
+  dimensions_cm: [24, 18, 1.4]
+  mass_kg: 0.3
+  binding: "slim quarto in limp vellum, four months of the day-book sewn together on three tawed thongs, a thumb-tab of marbled paper at the first page of each month, paste-stains on both covers; the book numeral in roman and the volume’s figure after it on a vellum plate at the head of the spine (I.1 to I.19), one volume to a month"
+  cover: "Limp vellum gone the colour of weak coffee at the edges, cockled, with a round brown ring where a glue-pot once stood on it and a smear of dried paste like a snail’s track across the lower corner. Four little tabs of blue-and-ochre marbled paper stick out from the fore-edge, one for each month. On the upper cover, in brown ink and a quick hand: Journal 1687, janvier–avril. A vellum plate at the head of the spine with the book numeral and the volume’s figure after it, I.1 to I.4."
+  condition: worn
+  colour: "smoky vellum"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: binders-daybook-of-the-rue-saint-jacques, index: 1, of: 3 }
+room: bindery
+tells: [imprint-checks]
+
+text: |
+  January. Wednesday the 1st. Frost. Shop shut for the feast, but the glue-pot kept warm on the stove, for glue let go cold twice turns sullen. Stock: eleven calfskins, three of red morocco. Owed to me, ninety-one livres. Owed by me, rather more.
+
+  Thursday the 9th. Hard frost; the ink froze in its horn. A hosier of the Rue de la Harpe brought his wife’s book of receipts, the leaves furred with grease at every dish she cooked most, and asked that it be bound so the stains would not show. I said a binding hides nothing, but a good plain calf will make people look at the cover instead. He said that was what he had done with his wife for thirty years.
+
+  Tuesday the 14th. Rain. Received of M. the Abbé de —, six volumes of sermons, to be bound in calf, plain spine, “nothing gaudy”. Received of his nephew, an hour later, the same six, to be bound in red morocco, gilt all over, “and say nothing to my uncle”. Glue dear. The apprentice has a cold.
+
+  Wednesday the 22nd. Dry and bitter. A student of the Collège de Navarre came to pledge a Greek lexicon for the price of a fagot, and I lent him the fagot against the book, which I do not do. He will not redeem it; they never do. It stands on the shelf by the stove, where it is warm, and the apprentice learns his Greek letters from it when I am out.
+
+  Thursday the 30th. Snow on the Petit-Pont. Bound the Abbé’s six in calf, plain. The nephew’s wait in sheets; morocco wants dry weather. Side by side: the same sermons, the same misprint on the title. Every library in Paris is a family quarrel, bound.
+
+  February. Monday the 3rd. Thaw, the street running like the gutter it is. Beat forty sheets of a Tacitus on the stone for the bookseller at the Pelican. The hammer is the only music in this street that pays. The apprentice struck his thumb.
+
+  Thursday the 6th. Thaw, and then frost again, so the street is glass. The apprentice has his thumb in a rag and sews with the other hand, slowly and well, which I tell him is the only way to sew. The Pelican sent for the Tacitus; I sent word that beating is not sewing. He sent back two words, which I shall not write here.
+
+  Shrove Tuesday, the 11th. Fog. It came under the door and lay on the bench like a cat, and the paste would not dry. A law student brought a Code broken at the joints from being slept on, wanted by Monday. Did it tonight. I was young once.
+
+  Friday the 14th. Grey. Since last year’s statutes we binders are a guild to ourselves, not the booksellers’ poor cousins. The wardens came to tell me so, at length, and to collect four livres for the honour. They admired the red morocco on the bench. I did not say whose.
+
+  Thursday the 20th. Cold and bright. The wardens have ruled that no binder may hang out a sign wider than two feet, nor dearer than six livres painted. Mine is a gilt book on a board that my father bought for four. I measured it against my arm, and it is two feet to a hair, so for once the guild and I agree. I shall not mention it to them.
+
+  March. Saturday the 8th. Wind. Glue up two sous the pound; the boiler on the Bièvre says the horses are not dying fast enough. I said nothing, and bought. Gilded a little Horace for a lady, who wished it to look read.
+
+  Wednesday the 12th. Wet wind, the river over the Quai de la Tournelle. A bailiff’s clerk brought a bundle of sworn inventories to be bound for the Châtelet, forty leaves of dead men’s furniture, and I bound them in sheep, for the dead have no use for calf. Reading as I sewed: a bed, a table, a chair with a bad leg, a Bible. That is the whole of a man, and the sheep will outlast it.
+
+  Monday the 24th. Rain. They say the King’s musician is dead of a blow from his own staff, struck on his foot beating time at the Te Deum for the King’s recovery. My wife cried. I sewed. A binder’s blows go on the stone, where they hurt nobody.
+
+  Holy Saturday, the 29th. Still. The Abbé came for his calf, paid, and looked a long time at the red morocco in the press. “Gaudy,” he said. “For whom?” “For a gentleman of Saint-Germain,” I said, which is where the nephew lodges, and is true.
+
+  April. Thursday the 3rd. Sun. Took the apprentice to the Pont Neuf, where a German sells marbled papers from a tray, and bought a quire of the stone pattern in blue. He asked why the colours float. I said the Turks know, and the German pretends to.
+
+  Wednesday the 9th. Sun at last. The apprentice asked to be shown a headband, and I worked one for him in red and white silk over a vellum core, a stitch at a time. He made his first row so tight that the book would not shut. I said that is the fault of every beginner and of most bishops: they hold the thing so hard that it cannot open.
+
+  Tuesday the 15th. Showers. A widow brought her husband’s thirty-four books, to be bound alike in calf for the sale, so they fetch more as a library than as a heap. She watched the first one sewn. “He always meant them to match,” she said. “He never did anything about it.”
+
+  Tuesday the 22nd. Cool, with sun between the showers. The widow came again with a thirty-fifth book, found behind her clock, a jest-book of the sort a man keeps for Sundays. I bound it in the same calf as the rest, so that it should not be the one that looked out of place. She read the title, looked at me, and said she had always wondered what he did on Sundays.
+
+  Wednesday the 30th. Warm. The widow’s books done, alike as brothers. She came and would not take them; then took one, a little Seneca with his notes in it, and left me the rest to sell. So a binder becomes a bookseller, and the wardens will hear of it.

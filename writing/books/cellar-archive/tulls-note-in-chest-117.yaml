@@ -1,0 +1,38 @@
+schema: 2
+id: tulls-note-in-chest-117
+kind: document
+status: draft
+title: "A Note in Chest 117"
+spine: ""
+author: "Erasmus Tull, the Tenth Keeper"
+date: { year: null, display: "the Margin, the Tenth Keeping" }
+home_slot: cellar-archive.chest-117
+carryable_in_pocket: true
+
+language: english
+physical:
+  dimensions_cm: [18, 11.5, 0.02]
+  mass_kg: 0.004
+  binding: "none: a sheet of thick cream writing-paper folded once, written on one side in brown ink with a great many loops and underlinings, and a blot where the pen was put down too hard on an exclamation mark; the house’s open-hand watermark in one corner"
+  cover: "A folded sheet of good cream writing-paper lying on top of a small blue notebook in a bed of packing straw, at the bottom of an opened wooden chest. On the outside of the fold, in big looping brown ink with two underlines: For the next one but one. A stalk of straw is caught in the fold."
+  condition: sound
+  colour: "cream"
+
+length: fragment
+drop_cap: false
+yield: { read: 2, shelve: 0 }
+puzzles: [cellar-archive.chest-117]
+room: cellar-archive
+
+text: |
+  *To the next one but one, and to nobody else!*
+
+  My reasoning, for I am rather proud of it. The green notes say *see the primer*, and *as the primer has it*, and there is no primer! I have looked everywhere, which in this house takes a year. Nor shall I write one: the Order is comfortable in my head. So the primer comes after me, and the green hand has read it. Not the next one, then, who must write it. Somebody later. Q.E.D.!
+
+  Then this came down the Drop: a child’s notebook, in green. The same slant, only rounder, as if the hand had not finished growing. I knew it at once, as one knows a friend’s step on the stair. Lost in its own world, poor thing, and fallen here.
+
+  It is not for me to read further than I have. Nor is it for the next one, who will have enough to do with my chests. So into 117 it goes, nailed down, and I shall say nothing.
+
+  Keep it dry!
+
+  E.T.

@@ -1,0 +1,18 @@
+schema: 1
+id: ex-projected-octavo
+kind: book
+title: "Field Notes on Lattice Weather"
+author: "Dr. Imani Oyelaran-Voss"
+date: { year: 2231, display: "Lagos Arcology, 2231" }
+stratum: 3
+divergence: { year: 1977, point: "the first thaumic engine ran in Lagos" }
+class: 5
+division: 61
+mark: OYE
+form: ""
+physical:
+  dimensions_cm: [22, 14, 3]
+  binding: "slate-grey buckram cloth with an inlaid filament"
+  cover: "plain cloth, a faint glowing line"
+  colour: "slate"
+  condition: pristine

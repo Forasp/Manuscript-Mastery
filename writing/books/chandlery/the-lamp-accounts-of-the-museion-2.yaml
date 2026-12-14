@@ -1,0 +1,77 @@
+schema: 2
+id: the-lamp-accounts-of-the-museion-2
+kind: book
+status: draft
+title: "The Lamp-Accounts of the Museion: the Oil Ledgers of the Great Library, Part II"
+title_original: "Λόγοι τοῦ λυχνικοῦ ἐλαίου τοῦ Μουσείου"
+spine: "LAMP-ACCOUNTS · MUSEION"
+author: "the oil-clerks of the Museion"
+date: { year: 211, display: "Alexandria, 211" }
+
+stratum: 2
+divergence: { year: -48, point: "The Great Library of Alexandria never burns." }
+class: 6
+division: 80
+mark: MUS
+form: ""
+
+language: greek
+physical:
+  dimensions_cm: [25, 17, 2.4]
+  mass_kg: 0.52
+  binding: "a parchment codex, the new fashion, in wooden boards covered with oil-dark goatskin and tied shut with two red leather thongs; a small bronze oil-lamp riveted to the centre of the front board as a boss; the volume number (2.1 to 2.18) in arabic on a parchment tag at the head of the spine"
+  cover: "Dark goatskin over boards, a little browner than its fellows and scuffed pale along the lower edge, as if it had been pushed across a table many times. At the centre of the front board a little bronze lamp riveted flat as a boss, its spout pointing to the fore-edge, one red thong frayed and knotted where it broke. A parchment tag at the head of the spine carries the volume number in brown ink."
+  condition: worn
+  colour: "oil-dark brown"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-lamp-accounts-of-the-museion, index: 2, of: 3 }
+room: chandlery
+tells: [imprint-wrong]
+
+text: |
+  *For the second year of Ammonios as Librarian, the 542nd of the City.* The Nile came up short in the summer, and with it everything: the olives of the Fayum are thin, the castor-growers of the Delta ask a third more, and the stores at the Canopic gate send word that they will send what they have.
+
+  Received, Thoth: castor, thirty jars, at the new price; olive, six; and of radish oil, which the villages of the Fayum press for their own lamps, ten jars on trial. Issued: lamps, three hundred and two. Returned: three hundred and two. The clerks remark that a short year makes honest readers.
+
+  Trial of the radish oil in the copying room of the medical rolls, which volunteered. Report of the copyists: that it burns steady and smells of a kitchen, and that by the second hour everyone in the room is hungry. Continued, since hunger is cheaper than olive.
+
+  Visitors to the Library in Thoth: Rhodians, forty-one; Syracusans, nine; an embassy from the Parthian court, fourteen, who asked to see the Persian rolls and were shown the door to the Persian rolls, which was as far as the Librarian would go. Each visitor is asked at the Canopic gate to leave his staff and his own lamp with the porter, and the Library’s are issued within. The porters report that a Syracusan will argue about a staff and not a lamp.
+
+  ---
+
+  Phaophi. Philon did not come to the oil-room. He was found at home among his flax with a wick half twisted in his hand. Paid for his burial from the oil fund, by the Librarian’s order, forty drachmas. Wicks bought in the market in his stead: eight bundles. They smoke.
+
+  The new clerk, Herakleides, sent from the Serapeum, asks why no clerk carries a lamp. It is written here for him and for those after him. In the 284th year of the City, Caesar’s ships burned in the harbour, and the fire came up the quays to the book-stores, and was put out at the warehouse doors by the copyists with their own water-jars.
+
+  The Board of that year made the rule: no flame among the rolls, and the keeping of the light given to clerks who may not carry it, so that a careless hand and a counting hand are never one hand. We have kept it some two hundred and sixty years. Herakleides says it seems a great deal of trouble. It is.
+
+  Herakleides asked a second question, which was why the rule makes the clerks answerable and not the readers. The Librarian replied that readers are the people who burn books and clerks are the people who count them, and that the Library prefers to be counted. Herakleides wrote this down. He has since asked no more questions, but has begun to look at the lamps like a man who has been told a secret.
+
+  ---
+
+  Hathyr. Fined: Dionysios of the grammarians, ten drachmas, for a lamp of radish oil found alight in the twelfth colonnade, which he says he followed there by its smell from the copying room and was carrying back. The Librarian finds this the best of his arguments so far, and fines him notwithstanding.
+
+  Hathyr, the same month. Returned to the potters of Rhakotis, broken: eleven lamps. Of these, two were dropped by apprentices, three by scholars arguing, one by a scholar who says he was not arguing but demonstrating, and five without explanation. The potter agrees to replace them at the old price and to say nothing of the scholar.
+
+  Khoiak. The Nile news is worse, and the stores send castor, twenty jars only. Ordered by the Librarian: the reading halls to close at the second hour of night and not the fourth, and the copying rooms to keep one lamp to a table. The readers complain to the Board, by lamplight, in the reading hall, after the second hour.
+
+  Khoiak, later. A watch is added to the night roll, not for the lamps but for the sleepers: two old soldiers of the Serapeum with a rattle apiece, whose duty is to wake any reader found asleep in the halls before he is found by the Librarian. They are paid from the stores account for want of another. The sleeping readers report that the rattles are worse than the Librarian.
+
+  Tybi. Petition of the astronomers to be exempted, since the stars are not visible by day. Granted, on condition that they read on the roof without any lamp at all, which they say is the point. Issued to the astronomers: nothing. Returned by the astronomers: a list of four new stars, which is outside our accounts.
+
+  Tybi, the last night. The astronomers have sent a second list, which includes the first list corrected, and a request for a clock. We have no clock; the Library has water-glasses in the roll-room and the porter’s patience. Referred to the Board. The Board referred it to the astronomers. The matter is understood to be complete.
+
+  ---
+
+  Mekhir. The physicians’ lamp of seven nozzles asked for by the Librarian, for a dinner given to the Prefect’s wife, who wished to see the Library. Issued: one lamp, seven flames, olive. Returned the same night. It went nowhere near the colonnades. She was shown them from the door, in the dark, and said they were very large.
+
+  Phamenoth. The Prefect’s wife sent eight jars of Chian wine to the Library, to thank it for the door. The Librarian had the jars set in the cellar of the oil-room, there being nowhere else, and gave a cup of it to each of the clerks, who proved unaccustomed. The clerks’ accounts for that night are in a hand that cannot be read, and have been entered as received.
+
+  Pharmouthi. The new harvest is in, and good. Received: olive, forty jars, the first full delivery since Thoth. The radish oil is discontinued. The copyists of the medical rolls ask to keep it, having grown used to it, and are allowed it for one lamp in their corner, at their own cost.
+
+  Pachons. The year closes with six apprentice potters sent to the oil-room for training, two of whom can read, and one of whom has read the Library’s rule on the door and asks what a careless hand is, since his own is steady. He was shown the clerks who count, and then the porters who carry, and told that this is the difference. He said he would think it over. Nobody who has been told this has failed to.
+
+  Sum of the year: castor three hundred and ten jars, olive ninety, radish forty. Lamps issued, by the night, eighty-one thousand. Fines, sixty drachmas, all Dionysios. Wicks: bought, and poor. Herakleides is learning to twist them, and his are nearly as bad as the market’s, which Philon would have called praise.

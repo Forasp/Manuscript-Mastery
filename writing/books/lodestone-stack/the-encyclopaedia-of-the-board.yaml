@@ -1,0 +1,81 @@
+schema: 2
+id: the-encyclopaedia-of-the-board
+kind: book
+status: draft
+title: "The Encyclopaedia of the Board, Volume the Fourth: CHA–CLO"
+title_original: "L’Encyclopédie du Conseil des Directions, tome quatrième : CHA–CLO"
+spine: "ENCYCLOPEDIE"
+author: "the Society of Encyclopaedists of the Board, Paris"
+date: { year: 1800, display: "Paris, 1800" }
+
+stratum: 4
+class: 0
+division: 50
+mark: ENC
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [27, 21, 3.5]
+  mass_kg: 0.7
+  binding: "a thick-looking but light quarto-sized volume in the regulation dark blue cloth, its many leaves mostly blank, the brass compass-rose let into the front board with its north-east point picked out; ENCYCLOPEDIE in gilt on the spine (the volume’s number, the fourth, is on the title page only); the spine faintly magnetic, iron filings clinging along it in a fern; the part number in arabic on a small plate at the head of the spine"
+  cover: "A big quarto in dark blue cloth that lifts far more lightly than it looks, as if it were mostly air. A brass compass-rose is set into the front board, its north-east point picked out bright. ENCYCLOPEDIE in gilt on the spine. Opened, each article is a few lines at the head of a broad white page. Filings cling along the spine in a long fern."
+  condition: sound
+  colour: "dark blue"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: possesses
+    trigger: carry
+    ends: counter:quell
+    note: "It would like you to wash before you read it. Quelled, it is an encyclopaedia."
+yield: { read: 2, shelve: 1 }
+room: lodestone-stack
+found_in: catalogue-hall
+tells: [possesses]
+
+text: |
+  **ENCYCLOPAEDIA OF THE BOARD.** *Volume the Fourth: CHA–CLO.*
+
+  *Read each article, do what it says, and go on.*
+
+  CHAIR, n. A seat with a back. Sit in it as directed.
+
+  CHALK, n. A soft white stone, used for marking a slate or a gatepost. Mark with it only what you have been told to mark. Wipe the slate when the work is done, and set the chalk in its box. A child who has used the last of it should say so, and be thanked.
+
+  CHAMBER, n. A room for sleeping, or any room within a house. Air it in the morning and shut it at evening. See BED. Let nothing stand in the middle of the floor, and leave it as you found it.
+
+  CHANGE, n. Coin returned after a payment, or the putting of one thing for another. Count it at the counter, and thank the person who gives it. Keep it in the left pocket, and the bread-money in the right. See MIND; do not change it.
+
+  CHEESE, n. Milk made firm by keeping. Eat it after the meat, in small pieces.
+
+  CHERRY, n. A small red fruit of June. Do not swallow the stone.
+
+  CHESTNUT, n. The brown fruit of a large tree, ripe in the autumn. Roast it in its split skin and eat it warm, in small number. Share it with whoever is by. Do not gather it from another’s ground.
+
+  CHILD, n. A person not yet grown. See SCHOOL. Speak gently to one.
+
+  CHIMNEY, n. A flue to carry off smoke. Have it swept in October.
+
+  CHOCOLATE, n. A drink made of the cacao, taken warm in the morning by those who can afford it. Drink it slowly, and sitting. Rinse the cup afterward. It is no reason to rise late.
+
+  CHORE, n. A small daily task. Do it before noon.
+
+  CIDER, n. The juice of apples, kept in a cask until it works. Drink one cup at supper, from a cup that has been washed. Do not offer it to a child. Return the cask to the cellar before dark.
+
+  CITY, n. Many houses, in order. Keep to your side of the street.
+
+  CIVILITY, n. The habit of being pleasant to those one meets. Give good morning first, and give it to the water-carrier, the clerk and the child alike. Say thank you at the end of whatever you have been given. A person who has been civil all day sleeps well.
+
+  CLEANLINESS, n. The state of being clean. Wash before you read this.
+
+  CLERK, n. One who writes neatly what is wanted. Thank the clerk.
+
+  CLOAK, n. A loose outer garment, worn over the shoulders. Take it down from its peg in October, and brush it. Wear it buttoned at the throat. Hang it up when you come in, where it hung before.
+
+  CLOTH, n. Stuff woven of thread, for covering a table or a bed. Fold it in four, and lay it square. Wash it when it is soiled, and not before. Do not wipe your hands on the good one.
+
+  CLOUD, n. A body of vapour in the air; not the reader’s concern. See WEATHER.
+
+  CLOVER, n. A low plant of three leaves, grown in meadows for the cattle. Mow it before it flowers, and give it to the cows green. Look for no fourth leaf; it is not wanted. The cows will thank you.

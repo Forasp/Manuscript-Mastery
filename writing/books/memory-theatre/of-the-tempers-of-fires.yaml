@@ -1,0 +1,66 @@
+schema: 2
+id: of-the-tempers-of-fires
+kind: book
+status: draft
+title: "Of the Tempers of Fires: Which Sulk, Which Fret, and Which Are Only Hungry"
+spine: "TEMPERS"
+author: "the Ember-Wardens"
+date: { year: null, display: "the Ember country, in the wardens’ reckoning" }
+
+stratum: 1
+class: 1
+division: 45
+mark: TEM
+form: ""
+
+language: ember-speech
+physical:
+  dimensions_cm: [19, 13, 2.2]
+  mass_kg: 0.45
+  binding: "sixteen small books in boards of smoked oak, the spines of soft leather the dark red of a banked coal, a gilt tongue of flame on each front that leans this way and that in candlelight; TEMPERS in gilt on the spine, and the part numeral in roman on a small plate at the head of the spine"
+  cover: "Small thick boards of oak smoked to a deep brown-black, the grain standing up faintly under the fingers like the ridges on a log that has lain long in a hearth. The spine is soft leather the dull dark red of a coal under ash. On the front, a single gilt tongue of flame, small, which in candlelight leans first one way and then the other, as if it had not made up its mind about you. TEMPERS in gilt on the spine. The book smells, very faintly, of peat smoke."
+  condition: worn
+  colour: "coal red"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: memory-theatre
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  *Of the tempers of fires, as the wardens teach them to the young before they are given a hearth of their own.* A fire has a hunger and it has a temper, and the young confuse them. Hunger wants feeding. Temper wants talking to. Feed a temper and you have a fat fire with a temper, which is worse, and costs more turf.
+
+  A fire that spits at the new turf is not hungry. It is offended. Sit with it. Tell it the turf is from the good bank, which it is not, and lay one old sod in among the new for company. By the second hour it will have forgiven you. Fires are proud, and like to be lied to kindly.
+
+  The proud fire is the easy one, and wardens are fond of it. It burns cleanest after the chimney is swept, and makes a show of it, and wants the household to remark. Remark. Say the sweep did a good morning’s work, and say it in the fire’s hearing, and it will keep a bright steady blaze until supper. A proud fire praised is worth two hungry ones fed.
+
+  The sulking fire. Turf cut wet, or carried in by someone it does not know, gives a fire that lies low and smokes and will not draw. It is not out. It is sulking. Do not blow on it: a sulking fire blown on sulks the harder. Leave the door ajar so that it can hear the house, and say nothing until it speaks first.
+
+  The shy fire is a sulker’s cousin and is mistaken for one. It burns well enough at the back of the hearth when one person sits by it, and sinks to a sullen glow when three come in. It is not offended, only unaccustomed. Seat the family a little way off, and let the quietest sit nearest. In a month it will burn for all of them, and the quiet one will be known as its friend.
+
+  ---
+
+  The fretting fire. On a night of wind a fire frets. It leans out of the hearth and back, it gutters, it sends sparks up to see whether the roof is still there. Tell it the roof is still there. Tell it the wind has nothing to do with it. Set a flat stone at the back for it to lean on. A fretting fire wants something solid nearer than the weather.
+
+  The jealous fire. Some hearths burn hot on the night a guest comes, and low for the household all the week after. This is jealousy, and it is the household’s fault. They told the fire there was a guest, as they should, and never told it afterwards that they were glad of it themselves. Tell it. Before you bank it, say the house is warm, and say whose doing that is.
+
+  The tired fire. A fire kept long in one hearth goes slow and pale at the edges, and the young think it hungry and stuff it full. It is not hungry. It is tired. Give it oak, which asks nothing of it, and less of that, and sit up with it a little longer than you would. An old fire likes company better than wood.
+
+  The quarrelsome fire is made, not born. Lay turf from two banks together and it will argue in the grate, one half spitting at the other, until the weaker is out. Lay each bank’s turf on its own night. If you must mix them, put one old sod from last night’s hearth between, as a go-between, and talk to it a little. It is slower than separate nights, and the fire is the better for it.
+
+  ---
+
+  How to tell temper from hunger. A hungry fire reaches: its flames go towards the fuel and lick at the basket. A fire in a temper leans away from what you give it, or sits on it without eating. Put your hand flat near the hearth-stone. A hungry fire is hot on the stone. A fire in a temper is hot only in the face, as people are.
+
+  A hearth that is new has no temper yet, only manners. It burns politely and a little stiffly, like a guest, and the young take this for a good fire and are surprised when it turns out otherwise. Let it burn a season before you judge it. The wardens say a new hearth grows its temper from the first quarrel held beside it, and we are careful in the first year what is quarrelled over.
+
+  What to say before banking. To the sulker: that tomorrow’s turf is dry. To the fretter: the hour, and that the wind will drop. To the jealous: whose house it is warm in. To the tired: nothing; only sit. Then draw the ash up over it, leave one ember with its eye open, and go to bed with a clear conscience, if you have one.
+
+  Some fires are both hungry and in a temper, and wardens are often caught between. Do the temper first, always. Talk until the flames stop leaning away, and only then put your hand to the basket. A fire fed in a temper has taken your turf as an insult, and the next night it will want twice as much and thank you for none of it.
+
+  A warden at another household’s hearth does not correct the fire. It is not hers. If it frets, she may say that the roof is there, softly, as anyone would to a stranger’s child, and no more. The household’s fire has its own temper and its own household to explain it, and a visitor who mends it uninvited has insulted both, and will be given the draughty side of the door.
+
+  A fire in a house that has had a bad day is quieter than its household supposes. It has heard the day through the wall, and it sits low and watchful and does not leap. Do not mistake this for a sulk. Do not feed it, do not cheer it, and do not shout at it to be brighter. Sit by it, and let it be a little less bright than you are, and by the end of the evening it will have decided to match you.
+
+  There is no fire without a temper, any more than there is a warden without one. The young ask us which temper is best in a fire. We tell them: the one you have, on the night you have it. It is the only one that is warming you, and it has heard you asking.

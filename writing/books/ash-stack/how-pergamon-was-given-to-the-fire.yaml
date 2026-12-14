@@ -1,0 +1,76 @@
+schema: 2
+id: how-pergamon-was-given-to-the-fire
+kind: book
+status: draft
+title: "How the Library at Pergamon Was Given to the Fire"
+spine: ""
+author: "A citizen of Pergamon"
+date: { year: 27, approx: true, display: "Pergamon, about the 75th year of the Fire" }
+
+stratum: 4
+class: 9
+division: 30
+mark: PER
+form: ""
+
+language: pyre-script
+physical:
+  dimensions_cm: [28, 7, 7]
+  mass_kg: 0.45
+  binding: "a roll of fine cream parchment, the Pergamene skins, sewn sheet to sheet and rolled on a rod of dark wood with bone ends, written in a careful private hand; a small parchment tag hanging from the rod reads PERGAMON; the skins yellowed toward the edges and charred black along both long edges, smouldering, the bone ends darkened"
+  cover: "A thick roll of smooth cream parchment, the sheets sewn edge to edge with fine thread, wound on a rod of dark wood capped with knobs of bone. The outer turn shows a careful, upright private hand, its letters wavering off the skin like heat. A small parchment tag hangs from the rod, lettered PERGAMON. The skin yellows toward the edges, and both long edges are charred black and smoulder in a steady red line; the bone ends are browned with heat, and a faint smoke rises from the char."
+  condition: worn
+  colour: "cream"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: hot
+    trigger: carry
+    ends: counter:douse
+    note: "Too hot to hold, and the skins are hot right through: the hand lets go at once, and it lies where it falls. Douse it, and it can be carried."
+yield: { read: 3, shelve: 1 }
+room: ash-stack
+found_in: tablet-vault
+tells: [hot]
+
+text: |
+  I write this on our own skins, the parchment our city made when the river-paper would not come, because it is the last of it and the Censors do not want what is blank. They came in the spring with letters under the Throne’s seal and asked for the library, and the council said it would answer in a month. The council knew the answer. It wanted the month.
+
+  The letters were courteous. They said that Alexandria had given first, in the first year, and that the Throne remembered Alexandria with gratitude; that the library at Pergamon was known everywhere, and would be read with care; and that nothing was to be copied in the meantime.
+
+  The council met three evenings in the hall under the theatre, and I stood at the back with the other citizens, since a citizen may stand there. Nobody proposed refusing. An old councillor said that the Throne had asked civilly and that a city should answer in kind, and sat down, and the room was so quiet that I heard the wicks in the lamps. Then they voted, and it was the month, as I have said.
+
+  So the council took its month, and the city spent it on the hill. The library’s doors stood open from first light until the lamps, and the librarians brought down whatever was asked for and did not ask why. I have never seen so many people quiet in one place. You could hear the rolls being turned from the colonnade.
+
+  The old men took the histories, the ones about the founding of the city and the old wars, and read them aloud to each other in threes and fours, because their eyes were not what they had been. So every history was read by four at once and quarrelled over, and the quarrels were the best the city has heard in years.
+
+  The cook of our street, who cannot read, went up on the second day with her ladle in her apron and sat in the colonnade, and a librarian’s boy read the cookery to her, because he had been told to read to anyone who asked. She had him say the sauce for the hare four times over, and said it after him, and went home content. I do not know that she kept it. She says she has it, and that is as good.
+
+  The doctors took the room of the medicine and did not come out of it. Ours came down each evening grey in the face and said he had the treatment of the spleen by heart now, and the fevers of the marshes, and half of the eyes. He has been sent for twice since by people from the far side of the city, who heard.
+
+  The schoolmasters brought their children every morning in a line and sat them on the steps with the fables, because a fable is short and a child can finish one. My son read the fables: the heron and the frog, the ox who would not plough, the mouse in the granary, and others I did not know, all of them, and came home hoarse.
+
+  The paper would not come from Egypt in our grandfathers’ grandfathers’ time, and so they made the skins, and the library came to have more written on our own skins than any other in the world. My wife read the farming books, which nobody else wanted. She says the vines are pruned wrong in this city, and always have been.
+
+  The geographers’ room was kept by a stooped man who said that maps do not survive reading, being drawn to be looked at, and who sat the whole month with a young woman telling her the roads of the east. He gave her the road from the coast to the second river, stage by stage, with the wells and the bad fords, and she said it back to him each evening until it came out the same. On the last day she told it to him once more, and he said she had it, and went to look at the empty wall where the maps had hung.
+
+  On the last night of the month the librarians shut the doors at lamp-lighting, as on any night, and nobody went home. People stayed on the steps and in the colonnade in their cloaks, and the cook of our street came with bread. The librarians walked down the rooms with their small lights and looked about them, as they did every night, and said nothing. I think they were counting, and I think they knew the number.
+
+  At the end of the month the librarians asked the Censors for a year, to copy what they could. The Censors were sorry. They said a year was a long time, and that a copy made in haste has mistakes in it, which the Censor who gave it would take; and they thanked the librarians for their care of the library, which they said was plain in every room.
+
+  The Censors came up the hill when the month was out, young and very polite, with their own lamps, and read in the library all that summer. We could see their lamps in the windows late into the night. The librarians brought them whatever they asked for, as they had brought it to us, and did not ask why, because they knew.
+
+  The Censors read slowly, and they read everything. A Censor who is given the poems of a man he has never heard of reads them to the last leaf, and the porters told us that one of them wept at a play and went on to the next. They kept the doors open for the light. A girl of ours who carries water to the hill says one of them asked her the name of the city’s first historian, and thanked her when she told him.
+
+  Each evening the carts went down from the hill to the braziers in the agora. The librarians carried the chests out to the carts themselves, so that nothing would be dropped. The eldest of them said a book ought to leave its room carried properly, wherever it is going. At the braziers the Censors said thank you, every time; on a still evening you could hear it from the colonnade.
+
+  On the last day the carts were fewer, and the librarians walked behind them down the hill, as mourners walk. The doors were left open. In the agora the braziers were lit from morning and nobody was in a hurry, and the Censors, who had been so brisk in the spring, spoke low and were kind to the porters. I do not know how to say it better: it was very orderly, and the city stood and watched, and afterwards the hill was quiet in a way I had not known it.
+
+  In the autumn a letter came under the Throne’s seal, thanking the city. It said the building was too fine to stand empty, and would hold the city’s grain. It is a good building for grain: dry, and high, and the presses along its walls take a sack apiece. The cats have moved in already, and the mice.
+
+  The librarians have gone to their houses. The eldest is teaching in a school of the lower town, which he says he would have done at any time, had he had the time. The doctor still goes about the city, and when a child is feverish he is sent for, and he sits by the bed and says what he has by heart, and the family writes nothing down, for we have learned. The old men of the histories meet on the granary steps on fine mornings and tell the founding of the city to each other, and quarrel over it.
+
+  I walked up the hill yesterday. The rooms are swept and the presses stand against the walls, each with its sack of grain, and a boy was asleep on the sacks in a stripe of sun. I stood in the room that was medicine and said aloud what little I have of the fevers, from what our doctor says at supper, so that it should be said in that room once more. It was not much, but the boy woke and listened, and asked whether that was all.
+
+  There is a hand’s breadth of skin left, and I will not waste it. My son read the fables. He tells them to his sister, and she tells them back to him, wrong.

@@ -1,0 +1,78 @@
+schema: 2
+id: the-air-speech-of-the-lisbon-post
+kind: book
+status: draft
+title: "The Air-Speech of the Lisbon Post: Words Made to Carry across the Wind, for Masters and Mast-Hands"
+title_original: "A fala do ar do Correio de Lisboa"
+spine: "FALA DO AR"
+author: "Jacinto Pereira Gaio, master of the air-post, retired"
+date: { year: 1761, display: "Lisbon, 1761" }
+
+stratum: 2
+divergence: { year: 1709, point: "The Lisbon airship demonstration of 1709 flies at full scale before the court, and the age of air arrives a century early." }
+class: 4
+division: 90
+mark: GAI
+form: ""
+
+language: portuguese
+physical:
+  dimensions_cm: [16, 10, 1.3]
+  mass_kg: 0.18
+  binding: "each part a small book in boards covered with sky-blue sailcloth, a gilt airship on the front, the leaves of thin tough paper that rattles when turned, the colophon dated in the year of the Air; FALA DO AR in gilt on the spine, and the part number in arabic on a small plate at the head of the spine"
+  cover: "A small, stout book covered in sky-blue sailcloth, the weave coarse enough to feel, faded to the grey-blue of a hazy morning along the spine and stained at one corner with what looks like tar. On the front a little gilt airship, its long gas-bag and hanging gondola drawn in a few neat lines, with a thread of rope trailing down from its nose. The thin leaves inside make a dry, crisp sound like a sail filling."
+  condition: worn
+  colour: "sky blue"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: cipher-cabinet
+tells: [imprint-wrong]
+
+text: |
+  *To the masters and mast-hands of the Royal Air-Post, and to any landsman on the castle tower who has wondered what we are shouting: an account of the air-speech, by one who shouted it thirty years. Written at Lisbon in the fifty-second year of the Air.*
+
+  A word of the air-speech has one sound, and that sound is open, for the wind steals closed sounds first. From below, the whole speech sounds like yawning, and a landsman on the castle tower thinks we are bored. We are not bored. We are a thousand feet up, with the post.
+
+  Why it was made. At first the crews shouted in Portuguese, a fine tongue for a quay and a poor one for a gale. Its words end softly, and the wind takes the ends off like caps, and the tower hears only the middle of a word, which may belong to several. In the twelfth year a mast-hand heard ‘hold’ for ‘loose’, and the Porto ship went on to Sintra without her rope.
+
+  Of this book. The Post has asked that I set down none of the words themselves, and I have obeyed it. A word on paper is a word a landsman may say wrongly in a kitchen, and a word said wrongly in a kitchen is, in time, a word said wrongly on a tower. So the speech is described here and never spelled, and whoever wishes to learn it must go up and be shouted at, which is how I learned it myself.
+
+  ---
+
+  Who made it. A board of three, in the fourteenth year: a master of the post, a boatswain from the river barges, and a singing-master of the Patriarch’s choir, who was asked because he knew which sounds carry in a large cold room. He told the board that the open sound is the part of a word that travels, and the rest is luggage.
+
+  How it is built. Every word is one sound, open, made with the mouth wide and the voice from the belly, and no two words begin alike, so that half a word heard is still the whole of it. There are not many. Everything a crew must say between ship and tower fits inside them, and nothing else does, which is the point.
+
+  How it was tried. In the fourteenth year the board set a mast-hand on the castle tower and a gunner’s boy on the hill at Almada, across the river, with a south wind between them, and had the boy mark a slate each time he heard a word. The mast-hand shouted for an hour. The boy marked every word he shouted, and understood two of them. The board took this for success, since the boy was not a mast-hand, and the two he understood were the two that matter.
+
+  The words are the noises of a working day and a farmyard: a man lifting, a beast in a field, a man waking. Landsmen laugh at them. I have never known a mast-hand laugh, for the slowest of them, the word for ‘wait’, which no wind can hurry, has saved more ships than any other.
+
+  How a mast-hand is taught. A boy is stood at the foot of the tower stair and a master at the head, and the boy is told to be heard, and is told no more. Most boys shout at first, which carries nothing; the voice must come from low down, from the belly, as the singing-master said. The boy who can be understood on the top landing, with the door shut at the bottom, is sent aloft. The boy who cannot is sent to the stores, and is generally content there.
+
+  In the taverns of the Alfama the tower-hands speak it on Sundays, for sport, and the landsmen at the next table have picked up a few words of it, as one picks up the oaths of a foreign regiment. A woman of the quarter, whose husband was shouting at her over the soup, once said to him the word for ‘wait’, in the open voice, very low. He waited. The street was astonished, and so, I am told, was she, and she has since used it a great deal.
+
+  ---
+
+  Ship to ship, we use it little, for two ships near enough to shout are too near, and the first thing said is always ‘wait’. The second is ‘let go’, from whichever ship is lower, and between ships it has come to mean ‘let go your temper, I am going under you’. The board never meant it for that. The crews did, and the board has given in.
+
+  Ship to ground, we shout only at the towers, and the towers shout back, and the tower-hands have grown a speech of their own out of ours, with jokes in it that no master is told. I asked a tower-hand at Figueira for one. He gave me one, and would not say what it meant, and the others on the tower laughed until they had to sit down. I have not asked again.
+
+  Two words failed. The word for ‘fire’ was withdrawn in the twentieth year, because men said it without meaning to at every knock in a gondola, and caused panics. The word for ‘post’ was too like ‘let go’ in a cross-wind, and a tower-hand at Belém let go a ship that was only asking whether there were letters. A fire is now shown by pointing. The post is understood.
+
+  Of the sick. A mast-hand with a cold on the chest loses his belly-voice first, and the Post does not send him aloft until it comes back. It keeps him on the tower meanwhile as a listener, which he finds a degradation and which is the better work, a man who has shouted for twenty years hearing everything. The best listener at the castle tower in my time was a mast-hand with no voice at all, who could tell a master’s open sound from a boatswain’s at three miles.
+
+  A cow answers. The open sound for a beast in a field has been spoken back with perfect truth by a cow at Belém, which in the twenty-sixth year gave it to a ship passing over the meadow, unprompted. The crew looked at one another. The master said that the cow was not on the manifest, and went on with his business, and I am told the ship came in very well.
+
+  Of the tower-women. Many of the best tower-hands at Belém are the widows of mast-hands, who took the work when the pension was too small and stayed when it was not. They listen better than the men. They have spent a good part of their lives listening for a ship, and know the sound of a bad approach before the first word of it comes down the wind.
+
+  In the fortieth year an English gentleman, a passenger, shouted from the gondola at a tower-hand at Figueira, in his own tongue, to mind the rope. The tower-hand understood not a word and had no word to answer with, the air-speech having none for ‘mind’. He took his cap off to the gentleman, which was not in the Post’s regulations and was the right thing to do. The gentleman wrote of it afterwards, I am told, as the one courtesy of his journey.
+
+  ---
+
+  The word that saved a mail-ship. In the thirty-first year of the Air the Porto ship came down to the castle tower late, in the Nortada, the wind full behind her and the rope swinging out of reach. Her master was young, and shouted ‘hold’ at the tower again and again, and the wind took every one. The tower-hand did not hear him. He heard ‘wait’.
+
+  It came down the wind to him whole, from the old boatswain at the stern, who had not been asked. The tower-hand waited. The young master waited too, because he heard it and thought it was the tower. The ship hung off the castle a quarter of an hour, and the Nortada dropped, as it does at evening, and she came in to the rope like a hen to her roost.
+
+  That young master was myself, and that is why I have written this book, and why every cadet of the Post is now taught ‘wait’ before any other word. Landsmen on the tower still laugh at it. Let them. It is the only word I know in any tongue that means exactly what it says, and goes on saying it until the wind is tired.

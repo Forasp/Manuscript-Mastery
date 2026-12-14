@@ -1,0 +1,59 @@
+{
+ "name": "SM_Bookcase_LeadStack_1_Oversize",
+ "width": 1.549,
+ "height": 2.395,
+ "depth": 0.791,
+ "tris": 2448,
+ "opening": [
+  -0.579,
+  0.579
+ ],
+ "covers_oversize": true,
+ "rail_height": null,
+ "rows": [
+  {
+   "row": 0,
+   "kind": "shelf",
+   "form": "f",
+   "clear": 0.5375,
+   "depth": 0.6104,
+   "width": 1.158,
+   "slot_pitch": 0.072,
+   "slots": 16,
+   "x0": -0.579,
+   "z": 0.3,
+   "y": -0.6424
+  },
+  {
+   "row": 1,
+   "kind": "shelf",
+   "form": "f",
+   "clear": 0.5375,
+   "depth": 0.6104,
+   "width": 1.158,
+   "slot_pitch": 0.072,
+   "slots": 16,
+   "x0": -0.579,
+   "z": 0.8625,
+   "y": -0.6424
+  },
+  {
+   "row": 2,
+   "kind": "shelf",
+   "form": "t",
+   "clear": 0.245,
+   "depth": 0.6104,
+   "width": 1.158,
+   "slot_pitch": 0.036,
+   "slots": 32,
+   "x0": -0.579,
+   "z": 1.425,
+   "y": -0.6424
+  }
+ ],
+ "slots_total": 64,
+ "slots_per_m": 41.3,
+ "carcass_depth": 0.622,
+ "back_finished": true,
+ "collider_depth": 0.795
+}

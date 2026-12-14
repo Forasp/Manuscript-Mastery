@@ -1,0 +1,71 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_OwnTimelineWingTallLongCaseClock_0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.308364,
+        0.365573,
+        0.261879
+      ],
+      "pos": [
+        -0.000106,
+        0.365483,
+        2e-06
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_OwnTimelineWingTallLongCaseClock_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.273396,
+        0.364034,
+        0.215489
+      ],
+      "pos": [
+        0.000416,
+        1.09817,
+        -0.007787
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_OwnTimelineWingTallLongCaseClock_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.305777,
+        0.365233,
+        0.229405
+      ],
+      "pos": [
+        0.000985,
+        1.828118,
+        -0.007959
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

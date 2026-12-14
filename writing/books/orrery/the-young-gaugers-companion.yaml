@@ -1,0 +1,74 @@
+schema: 2
+id: the-young-gaugers-companion
+kind: book
+status: draft
+title: "The Young Gauger’s Companion: the Mensuration of Casks, Made Easy for Officers of the Excise"
+spine: "SWALES · GAUGER"
+author: "Nathaniel Swales, officer of excise at Hull"
+date: { year: 1761, display: "London, 1761" }
+
+stratum: 0
+class: 5
+division: 20
+mark: SWA
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [16, 10, 1.4]
+  mass_kg: 0.2
+  binding: "small octavo in brown sheep, rubbed at the joints and corners, with a brass corner on each board; the scales of a gauger’s sliding rule printed on the front pastedown; SWALES · GAUGER in gilt on the spine, and the part numeral in roman on a small plate at the head of the spine"
+  cover: "A small, square-shouldered book in brown sheepskin worn pale and suede-soft at the edges, the kind of book carried in a coat pocket down cellar steps. A little brass corner is tacked over each outer corner of the boards, dulled and dented. A ring-shaped stain on the front board, as if a tankard was once set down on it. Inside the front cover, printed in black, the long ruled scales of a sliding rule marked A, B, C and D, with tiny letters AG, WG and MB at their gauge-points."
+  condition: worn
+  colour: "rubbed brown"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: orrery
+tells: [imprint-checks]
+
+text: |
+  *To the young officer, newly come to his division, from one who has gauged in every cellar between Hull and Beverley, and been lied to in all of them.*
+
+  You have your rod, your rule and your book. Keep the rod dry and the rule clean, and enter every gauge in ink, in the cellar, while the cask is before you. A figure written in the yard afterwards is a figure the brewer has had time to talk about.
+
+  Of the rod. It is a square rod of boxwood, four feet long, with a sliding rule on one face and the line of segments on another, and a diagonal line on the third. Keep it from the fire, since a rod that has warped lies as well as a brewer. Wipe it with a waxed cloth on the first of every month, and measure it against your standard before the Michaelmas gauge, because a rod that is out by a sixteenth is out in every cellar of the division.
+
+  A cask is three measures and a judgement. The bung diameter, taken within, across the middle; the head diameter, within, at the chime; the length, within, from head to head. The judgement is which of the four varieties it is, and that you will learn from your eye and your mistakes, as I did.
+
+  ---
+
+  The first variety is the middle of a spheroid, much curved, as most good ale casks are. Add twice the square of the bung to the square of the head; multiply by the length, and divide by 1077 for ale gallons. That is your gallons. The brewer will tell you it is less. It is never less.
+
+  Where you have no pen, take a mean diameter. To the head add seven tenths of the difference between head and bung, square it, multiply by the length and divide by 359 for ale. For the wine gallon the divisor is 294. Learn the gauge-points on your rule, 18.95 and 17.15, and you may do all this on the slide in a dark cellar.
+
+  The gallon is a measure of cubic inches, and so is the cask. The wine gallon holds 231 cubic inches and the ale gallon 282. So a cask that cubes to 8,316 cubic inches is 36 wine gallons exactly, and a little under 29½ gallons of ale, and the brewer will quote you whichever of the two suits him. Know them both, and write down which you are using. It is a small habit that has saved more officers than any rule.
+
+  The second variety, the middle of a parabolic spindle, is curved a little less. To eight times the square of the bung add four times the bung by the head, and three times the square of the head; take a fifteenth of the whole for your mean square, and go on as before.
+
+  ---
+
+  The third variety is two ends of a paraboloid, set base to base, flatter in the belly. Take half the sum of the squares of bung and head. The fourth is two cones, nearly straight in the staves: add the squares of bung and head to the bung by the head, and take a third. Cones are rare. Brewers are fond of them.
+
+  Mark why. A cask of 22 inches at the bung, 19 at the head and 28 long holds, as a spheroid, 34 gallons and a half of ale; as a spindle, near the same; as a paraboloid, 33; as two cones, under 33. I have never yet met a brewer who did not swear his casks were cones.
+
+  Of the casks by their names. A firkin is nine gallons of beer, a kilderkin eighteen, a barrel thirty-six, a hogshead fifty-four; and the cooper’s eye is a good deal better than your own at telling which is which, though not so good as it is at telling which one the brewer wished it to be. Learn the sizes, and look at a cask before you measure it. If you say aloud what you expect, and are right, the brewer will not argue the rest.
+
+  A cask part full is in ullage. Lay it bung uppermost and put the rod down through the bung to the bottom. The wet inches against the bung diameter, read off the line of segments on your rod, give the part of the whole that is full. Wipe the rod after, on your own cloth. The brewer’s cloth has been in the beer.
+
+  Of old casks. The staves of a cask that has been long in the cellar are worn thin at the chime, and the hoops are driven down upon them, and the head sits deeper than when it was new. Measure the head within, and not by the hoop. A cask with a bulged stave is not a different variety; it is a spheroid that has been ill-used, and you gauge it as one. If the brewer says that the bulge is his, say that the gallons are the King’s.
+
+  ---
+
+  The diagonal line on the rod is for haste: the rod thrust through the bung to the lowest edge of the far head, the gallons read at the bung. It is near enough for an honest cask. It is the brewer’s favourite method, which is the best reason I know for not using it.
+
+  Of the book. At the head of each page enter the date and the brewer’s name; then, for each cask, its mark, its three measures, its variety and its gallons, in that order and in ink. Never rub out and never scratch; if you are wrong, strike through with one line and write the right figure beside it, so that the supervisor may see what you thought and what you came to. A clean book is a book that has been rewritten, and it is the rewritten books that go to the Commissioners to be doubted.
+
+  Of the brewer’s tricks, a few. A head set in deeper than the chime shows. A cask with its bung put off the middle, so the rod finds the belly short. A cellar lamp turned low, and a second cask behind the first. A wife who brings cake. Thank her, eat it after, and measure the chime with your finger.
+
+  A brewer of Beverley, whom I will not name, once drew off a cask into another while I was at the first with my rod, and I measured it as a spheroid of thirty-four gallons. I measured the second, which was in the corner, as a spheroid of thirty-four. He said it was the cold of the cellar. I said it was the cask. I have been at Hull nineteen years and have never found a cellar cold enough to make one cask into two.
+
+  Of the day and the hour. Go early, before the dray is loaded, and do not give notice. Gauge the casks in the order that they stand and not in the order that you are shown them. Take the rod yourself and carry it yourself, and let no boy hold it, however willing. Enter each cask in the book before you leave the cellar, and sign the page. A cellar is the brewer’s own country, and you are in it on his sufferance and the King’s authority; you must always keep both in your head, and in the right order.
+
+  I have been officer at Hull nineteen years, and have not been thanked by one brewer in that time, nor expected it. Last winter a widow at Cottingham, who brews for her house, asked me to gauge her one cask exactly, that she might know what she had. It was a spheroid. It was what she said. I went home warm.

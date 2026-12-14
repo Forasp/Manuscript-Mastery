@@ -1,0 +1,76 @@
+schema: 2
+id: spectacles-by-the-year
+kind: book
+status: draft
+title: "Spectacles by the Year: Letters of a Florentine Spectacle-Maker to His Factor at Rome"
+title_original: "Occhiali per gli anni"
+spine: "OCCHIALI"
+author: "Piero Sodi, spectacle-maker in the Corso, Florence"
+date: { year: 1584, display: "Florence, 1584 (the fifty-fourth year of the Liberty)" }
+
+stratum: 2
+divergence: { year: 1530, point: "Florence’s republic outlasts the siege of 1530, and its custom of drawing every office by lot spreads through Italy." }
+class: 6
+division: 50
+mark: SOD
+form: ""
+
+language: italian
+physical:
+  dimensions_cm: [22, 15, 0.8]
+  mass_kg: 0.12
+  binding: "each volume a slim book in limp vellum wrappers dyed a soft burnt orange, the colour of old brick, the letters pasted in as fair copies on laid paper, the flap tucked in; OCCHIALI in brown ink down the spine, and the part number in arabic on a small plate at the head of the spine"
+  cover: "Limp vellum dyed a soft burnt orange, paler where thumbs have rubbed it, the wrapper’s flap folded over the fore-edge and tucked under the front. On the front, in brown ink, a small drawing of a pair of round rivet spectacles, their two eyes joined at the nose, and beneath it a date in the year of the Liberty."
+  condition: worn
+  colour: "burnt orange"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: lens-room
+tells: [imprint-wrong]
+
+text: |
+  *To Meo Ghetti, at the sign of the Pine, Rome. Florence, the 4th of April, in the fifty-fourth year of the Liberty.* Meo, the year’s glasses go by the Siena carrier: two hundred pairs for old eyes, by the five years, the forties to the seventies, and thirty pairs of the hollow kind for the young who cannot see across a street. Pack them back in straw if any come back. They will.
+
+  *The 18th of April.* Send me the cardinal’s secretary’s age, the truth of it, not what he says. He writes for the forty-fives. A man who writes a hand like his needs the sixties, and a man who will not own to the sixties sends them back and says the glass is bad. I send both pairs. Sell him the one he keeps.
+
+  You ask why by five years and not by four or six. Because a man knows his age to five years and no closer, and will argue about the rest. Past forty the arm grows too short to hold the letter far enough off. The glass for forty-five is a little rounder than the glass for forty, and so on to seventy, after which a man reads with his grandson.
+
+  ---
+
+  The hollow glasses are the newer trade and the harder. An old man knows he is old; a young man does not know he cannot see, having never seen otherwise. A wool-carder’s boy put on the hollow pair in my doorway and named every swallow on the roof opposite, and came back next morning with his sister.
+
+  *The 22nd of April.* The cases this year are of poplar from the Casentino, lined with wool, forty to a crate. Last year’s crates came to Rome with the Siena carrier’s own cheese in them, which did the glasses no harm and the cheese no good. Tell the carrier I will not pay for that kind of company again. If any case arrives with a corner cracked, mark it and send it back to me, and I shall know where the carrier was drinking.
+
+  *The 26th of April.* The crystal from Venice came by Bologna, and half of it is good. The other half has a seed in it like a fly in honey, and I will not put it in front of a Roman eye. I will sell it in Siena, where they are kinder. Tell the Venetians, politely, that I can count.
+
+  *The 2nd of May.* Meo, I am drawn. The bag of the Officers of the Grain gave my slip on the last day of April, and I am to sit my two months at Orsanmichele, counting other men’s wheat. Nobody may refuse. Tancia keeps the shop. Write to her and not to me, and do not write to me of glasses, for I shall be thinking of barley.
+
+  ---
+
+  *The 20th of May.* The Officers of the Grain sit at a long table and read the reports of the harvest, written small, in a clerk’s crabbed hand, and I am the only one of the six who brought his own glasses. By the third day I had fitted the whole table from my pocket-case, the forties to the sixties, and we got through the Mugello in an afternoon.
+
+  *The 6th of June.* The Officers of the Grain have their table in a room above the hall, and under us the porters carry sacks all day among the pillars, where each pillar has a stone chute let into it for the grain to run down. The chute makes a noise like a river of dry rice. By the second week I had stopped hearing it, and by the third I found I was counting wheat in time to it. The five others say the same.
+
+  *The 24th of June.* The feast of the Baptist, and the Officers were let out at noon to see the races and the fireworks on the river. Two of my fellows asked me, behind the standard-bearers’ shed, where one buys spectacles and whether I knew a man. I said I knew a woman, and gave them Tancia’s door and not my own name, since a man drawn for two months is not to be seen touting.
+
+  *The 28th of June.* Tancia writes that she has sold more in my two months than I did in the four before. She says it is because she asks a customer what he reads, not how old he is. A man who reads ledgers by a south window wants less than a man who reads his office by a candle. I have told her this is heresy. She has sold the heresy to the cardinal’s household.
+
+  *The 3rd of July.* My two months are done. I gave up my seal and walked home along the Corso to my own bench, and found the bench moved and the accounts in a better hand than mine. In the Liberty nobody is great for more than two months, and it seems nobody is needed for longer either.
+
+  *The 11th of July.* A canon of Fiesole came to the bench for spectacles to read his own sermons, and asked for the forties, as a man does who still preaches half of them from memory. Tancia asked him what he reads, and where. He answered that it was in a dim choir, by a north window, in a small black hand. She gave him the sixties, and he went away without a word, which is how Fiesole says thank you.
+
+  ---
+
+  *The 19th of July.* You write that the cardinal’s secretary kept the forty-fives and sent back the sixties as too weak. Meo, the sixties are the stronger. He has the eyes of his age and the vanity of a younger man, and a glass can help neither. Let him read his hand at arm’s length, and charge him for the pair he kept.
+
+  *The 2nd of August.* The city has gone to its villas and the shop is shut by noon. Eleven customers have been in to say they have lost their glasses, and not one to say the glass is wrong. One lost his in a well, one in a bed, one in a sermon, and eight in the grass at Careggi. I sold each a second pair at a third off, since a man who loses his spectacles proves he needs them.
+
+  *The 9th of September.* Tancia and I have agreed. The glasses go out still marked by the five years, because a man likes to know where he stands. But each case now holds a card in her hand: *If you read small, take the next. If you read large, take the last.* Nobody reads the card. They read the year, and then they hold the glass to the print, and choose by that.
+
+  *The 14th of October.* A factor from Murano came through with a case of crystal and an opinion of his own goods that I have never heard from a man selling anything. I took six rounds and refused fourteen, and showed him the seed in each of the fourteen against the window. He said no other Florentine had held the glass up. I said that was because no other Florentine had a wife who counted his stock.
+
+  *The 18th of November.* The first cold, and old men come in complaining that their glasses have grown weak. The glass does not change in winter; the light does. An old man reading by a grey window at four in the afternoon has half the daylight of July and the same eyes. Tancia tells them to read at the window at noon, and that is the end of it for most.
+
+  *The 20th of December.* The year’s account goes with this. My slip goes back into the bag at the next scrutiny with every other guildsman’s, and the bag will do as it likes. If it draws me again for the Grain, I shall take the pocket-case. A glass never chose anyone. It only lets a man read what he is given.

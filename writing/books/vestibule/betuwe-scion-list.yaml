@@ -1,0 +1,75 @@
+schema: 2
+id: betuwe-scion-list
+kind: book
+status: draft
+title: "Scion List of the Betuwe Glass Nurseries, Tiel"
+title_original: "Entlijst van de Betuwse Glaskwekerijen, Tiel"
+spine: ""
+author: "the Betuwe Glass Nurseries"
+date: { year: 2117, display: "Tiel, 2117" }
+
+stratum: 3
+divergence: { year: 2041, point: "The drowned lowlands are roofed in glass, and orchards are taught to fruit by lamplight." }
+class: 0
+division: 15
+mark: BET
+form: ""
+
+language: dutch
+physical:
+  dimensions_cm: [22, 15, 0.6]
+  mass_kg: 0.08
+  binding: "a thin catalogue in a soft cover of grown leather the colour of a sunlit leaf, cool to the touch; the leaves of light-holding paper, lit very slightly from within, brightest where the apples are listed"
+  cover: "A soft, slightly springy cover of grown leather in a clear leaf green, with a fine network of veins in the grain. No title and no number: only the nursery’s mark pressed into the centre, a small round-headed tree standing under a hanging lamp. The pages show a faint glow at the edges, like a window seen at dusk."
+  condition: sound
+  colour: "leaf green"
+
+length: excerpt
+yield: { read: 2, shelve: 1 }
+room: vestibule
+arrives_when: "flag:drop-awake"
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  **APPLES.** Polder Pippin: crops in nine weeks at the long white light, 3 rg. Dyke Reinette: keeps until the second thaw, 4 rg. Lamplighter’s Sweet: red only on the lit side, 2 rg. Waterboard Russet: new this season. Waterboard Russet: new last season, and better for it.
+
+  **PEARS.** Gieser Wildeman, on the old Betuwe stock, slow to be talked round, 5 rg. Tiel Honeypear: fruits under any lamp, and tastes of it, 2 rg. Scion wood cut to order at the hour the lamps change.
+
+  **PLUMS.** Dyke Gage: stands two rows deep against a lit wall and does not mind the company, 3 rg. Lek Purple: stones itself in the third week of the long white light, so that a child may eat it freely, 3 rg. Roofwater Damson: sour until the first lamp is dimmed, and then not, 2 rg. Scion wood of all three is cut on the Tuesday after the lamps are trimmed.
+
+  **CHERRIES.** Maas Morello: a dark cherry that sulks under yellow lamps and should be given white, 4 rg. Tiel Bigarreau: a heavy bearer, which splits if the roof sweats, 3 rg. Betuwe Ladybird: small, early, red on both sides, and much liked by the lamp-trimmers, who are not paid enough. Customers for cherries are asked to say under which lamp the tree will stand.
+
+  **QUINCE AND MEDLAR.** Rhine Quince: sweet in the hand and hard as a doorstep until the second lamp-frost, 3 rg. Gieser Dwarf Quince, bred for the narrow aisles of the town glasshouses, 4 rg. The Old Dutch Medlar: to be left until it is past all reason and then eaten with a spoon, 2 rg. We have never been asked why anyone should want a medlar, and would not know how to answer.
+
+  **PEACHES AND APRICOTS.** Tiel Early Peach: ripe a fortnight before the lamps know it is summer, 6 rg. Zeeland Apricot: a wall tree, on the lit side of the roof only, 5 rg. The dark side of any wall is not recommended and is not stocked. Both are sold with a tag of lamp-paper, which should be pinned to the wall and not to the tree.
+
+  **STOCKS.** The Kil stock: dwarfs a tree to the height of a customer’s shoulder and holds it there, 1 rg the stem. The Old Betuwe stock: raises a tree to the glass and leaves it to find its own way down, 1 rg 5. Stocks are sold only to customers who have bought scion wood of us, since a stock without a scion is a waste of a good root and a sad sight in a tub.
+
+  **GRAFTING.** Grafting done on the premises, 1 rg a union, on the first morning of any week. Customers who graft their own are asked to bind with the Nurseries’ wax and not with candle-end, which sets too soft under the amber lamps. A graft that fails to take is replaced once, if the customer brings the scion back with the lamp-papers.
+
+  **LAMP-HOURS.** Every tree is supplied with its hours on a tag of lamp-paper. The pippins are given the long white light from the fourth hour to the eighteenth; the russets, amber after the eighteenth; the pears, a short blue dusk, which they are said to prefer. The hours given are for the roof at Tiel, and customers beyond the dyke should write for an allowance.
+
+  **WITHDRAWN THIS SEASON.** Lamplighter’s Late Sweet, which would not keep its temper. The Bargeman’s Pear, which bore in the wrong month and was heard to complain. The remaining stock of both may be had at half price and at the buyer’s risk. The Nurseries wish the buyer well, and the trees a quieter life.
+
+  **WANTED.** Scion wood of the Betuwe Grey Pippin, lost from every list since the water came, and last seen in the orchard of a widow at Culemborg. Any customer holding a tree of it is asked to write to the Nurseries and not to sell elsewhere. A fair price is paid, and the tree is left where it stands.
+
+  **DELIVERY.** Trees go by barge to the quay at Tiel and by cart beyond it. They travel in the dark between the second and fourth hours, with the lamp-papers kept in the bargemaster’s pocket, since a tree carried unlit for more than a day forgets its hours. Roof-tithe is paid at the quay, and a receipt given.
+
+  **A LETTER FROM A CUSTOMER AT ZALTBOMMEL.** The Dyke Reinette kept until the second thaw, as advertised. The thaw, however, came early, and so did the apples. The Nurseries have written to the Water Board and shall report.
+
+  **THE LAMP-PAPERS.** Lamp-papers are issued at the counter against the Water Board’s stamp. A lost paper is replaced at 1 rg, and the tree is asked its hours again, which it may give differently. A tree without its papers will not be sold on, even to a relation, and the Nurseries will not take it back.
+
+  **ESPALIERS.** Trained trees, on the flat, for the south wall of a house or the side of a barge-shed: apple, pear or plum, to be had in two, three or five arms, from 9 rg. Arms are counted from the stem and not from the owner’s point of view. Customers who wish a tree trained into a name or a date should say so before the first winter.
+
+  **HAZEL AND WALNUT.** Betuwe Cob: a hazel that fruits in the half-light behind the pear walls and asks for nothing, 2 rg. Walnut scions are sold at the buyer’s wish and not on our advice, since the tree will not be talked round at any price. A customer who plants one is asked to plant it a good distance from the lamps.
+
+  **CLOSING.** The Nurseries shut on the longest white day for the cleaning of the roof panes, since a wet pane passes the wrong light and the trees must be put out. Orders are taken at the counter and by pigeon-post at the quay, which is slower but cannot be argued with. Callers after the lamps have changed are asked to knock.
+
+  *Scion wood and young trees only; the Nurseries sell no seed. All trees supplied with their lamp-hours and their temper. Lamp-papers to be shown on collection. Roof-tithe extra. The Nurseries cannot answer for a tree spoken to in an accent it does not know.*
+variants:
+  - paragraph: 2
+    text: |
+      **PEARS.** Tiel Honeypear: fruits under any lamp, and tastes of it, 2 rg. Gieser Wildeman, on the old Betuwe stock, slow to be talked round, 5 rg. Scion wood cut to order at the hour the lamps change.
+  - paragraph: 2
+    text: |
+      **PEARS.** Gieser Wildeman, on the old Betuwe stock, slow to be talked round, 5 rg. Tiel Honeypear: fruits under any lamp, and tastes of it, 3 rg. Scion wood cut to order in the hour before the lamps change.

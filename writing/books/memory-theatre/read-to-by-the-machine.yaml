@@ -1,0 +1,78 @@
+schema: 2
+id: read-to-by-the-machine
+kind: book
+status: draft
+title: "Read to by the Machine: a Survey of What the Children of Swansea Remember of Their Stories"
+spine: "READ TO"
+author: "Dr Eluned Rowlands, Department of Child Development, Swansea"
+date: { year: 2131, display: "Swansea, 2131" }
+
+stratum: 3
+divergence: { year: 2046, point: "Public libraries begin lending reading machines, which read aloud with a pointer under the line, to every household with a child." }
+class: 1
+division: 45
+mark: ROW
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [24, 17, 0.5]
+  mass_kg: 0.1
+  binding: "one of four thin reports in covers of soft grown card in a soft moss green, the tables printed in a plum ink that warms a shade darker under the hand; READ TO in black on the spine, and the part number in arabic on a small plate at the head of the spine"
+  cover: "A thin report in a soft, slightly springy cover of grown card, a soft moss green, plain but for the department’s small printed device and the words READ TO in black. Inside, the tables are printed in a plum-coloured ink. Where a hand rests on them for a moment, the plum deepens a shade, and fades back slowly when the hand is lifted."
+  condition: sound
+  colour: "moss green"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: memory-theatre
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  *A summary of findings for the Library Machines Trust and the primary schools of Swansea and Gower, from the Department of Child Development. The full tables are in the second report.*
+
+  We asked children of eight to ten, in nine Swansea schools, what they remember of the stories they are read. Where they would sit with us, we asked their grandparents too, who grew up with a machine in the house like everyone, but were mostly read to by their parents, as households did more often then.
+
+  Each child was read a short story once, by the household machine, in the voice the family keeps. A week later we asked them to tell it back to us, and then to tell us about the reading itself: where they were, what they could see, what they would keep of it if they could keep only one thing.
+
+  ---
+
+  Asked to retell the story, the machine-read children gave back more of its words and fewer of its people. Asked what they remembered of the reading, most said the pointer, moving. Three said the machine’s pause before the frightening page, which it does not make. They had made it themselves, and remembered it as the machine’s.
+
+  In words, the children did remarkably well. Many gave whole sentences back exactly, in the order they were read. In feeling, they did less well. Asked who in the story was frightened, or kind, or lying, they hesitated, and often answered by quoting, as if the answer must be somewhere in the words.
+
+  The voice they described as one describes a room: warm, low, “like the kitchen”, “like when the heating comes on”. Most families keep one voice for years, as the Trust advises. Not one child described the voice as a person. Several were puzzled by the question, and one asked if we were all right.
+
+  The nine schools were four in the town, two along the bay and three on the Gower, where the school bus has the habit of arriving after its passengers. The grandparents were sixty-eight in all, of whom thirty-eight would sit with us for the length of the interview and the rest only for the tea. We thank the head teachers, who gave us their halls and asked for nothing, and the children, who gave us a great deal and asked for biscuits.
+
+  We asked each child, at the end, to draw the reading. Forty-one in every hundred drew the machine, and nearly all of them drew the pointer, large, as one draws the sun. Of the rest, the greater part drew themselves, and a small number drew nothing but the book, open and held up, seen from beneath as if by someone very small. We make no inference from this. We put it in the report because it is what they drew.
+
+  In houses with two children the older child very often reads to the younger when the machine has finished. We did not ask for this and have not counted it, but it came up so often in the interviews that we record it. The older child does the voices. The machine, as the Trust intends, does not. The younger children, asked which reading they preferred, said the machine’s for the words and their sister’s for the giant.
+
+  ---
+
+  Of the pointer they had a great deal to say. It is “the width of a word”, “never in a hurry”, “like a cat’s eye going along”. One girl in Morriston said she sees it still when she reads alone, a little ahead of her eye, waiting for her. She did not find this strange. Neither, on reflection, do we.
+
+  The grandparents gave back fewer of the story’s words and nearly all of its people. Many could not retell the story at all, and told us instead who had read it, where they sat, what the room smelled of, and which pages had been skipped because it was late.
+
+  A grandmother in Sketty remembered nothing of the story her father read to her and everything about his voice: that it went up at the ends of lines when he was tired, that he did the giant badly on purpose, and that he read the last page twice when she asked. She told us this plainly and was pleased to be asked.
+
+  A grandfather in the Mumbles, who had been read to in Welsh and had the story only in English, told us that he remembered the sound of the story far better than its sense. His mother had put the words in a different order whenever she was tired, so that the tale was never the same from one night to the next, and he had grown up thinking that stories were a kind of weather. He thought the machines could do with a little of it.
+
+  Several grandparents mentioned the pages that were skipped. Skipping, they said, was a kind of mercy, since a tired father cut the dull part and a nervous mother cut the frightening one, and a child always knew which. One woman in Clydach remembered a whole chapter she had never heard until she was forty, when she found the book in a trunk and read it, and wept, and could not have told us why. Of what the machines skip we have no record. They skip nothing.
+
+  ---
+
+  We do not conclude that the machines read worse. They read better: evenly, at the right pace, never skipping. A dull page is read as carefully as a good one. What a child keeps from a reading is partly the story and partly the reader. The machine gives the first entire. The second, the children supply.
+
+  We recommend nothing to the Trust. To parents we suggest only that somebody should sometimes sit beside the child while the machine reads, and be frightened at the right page. The children who had someone beside them remembered the story no better, but they remembered more of who was in it.
+
+  We should say what this study cannot show. The children had one reading each, a week before the telling, and a single story was used in all nine schools, a short tale of a miller’s goose which none of the children had met. A longer acquaintance with a machine, or a different story, might give other results. The grandparents, besides, remember their childhoods through sixty years of kind forgetting, and we have not corrected for it.
+
+  The head teacher of one of the Gower schools, who had given us her hall and a great deal of tea, asked us when we had finished whether she should read to her children herself or leave it to the machines. We told her that the report recommends nothing. She said she had read it, and was asking what we would do. We said we would read to them, on the days we could, and let the machine do the others. She said that was what she did, and poured us another cup.
+
+  One boy, asked what he would keep of being read to if he could keep only one thing, thought for a long time and said, “That I was holding the book.” We have no table for that. We have put it at the end.
+variants:
+  - paragraph: 4
+    text: "Asked to retell the story, the machine-read children gave back more of its words and fewer of its people. Asked what they remembered of the reading, most said the pointer, moving. Four said the machine’s pause before the frightening page, which it does not make. They had made it themselves, and remembered it as the machine’s."

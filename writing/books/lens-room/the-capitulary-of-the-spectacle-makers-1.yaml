@@ -1,0 +1,77 @@
+schema: 2
+id: the-capitulary-of-the-spectacle-makers-1
+kind: book
+status: draft
+title: "The Capitulary of the Spectacle-Makers at the Rialto, with Its Additions and the Cases Heard before the Gastaldo, Part I"
+title_original: "Capitolare dell’arte degli occhialeri"
+spine: "OCCHIALERI"
+author: "the Arte of the Spectacle-Makers at the Rialto"
+date: { year: 1871, display: "Venice, 1871 (the 1450th year from the founding of the city)" }
+
+stratum: 2
+divergence: { year: 1797, point: "Venice refuses the French ultimatum of May 1797, and the Most Serene Republic endures." }
+class: 6
+division: 50
+mark: CAP
+form: q
+
+language: italian
+physical:
+  dimensions_cm: [31, 22, 3.5]
+  mass_kg: 1.7
+  binding: "a tall quarto book in crimson-red leather over boards, much rubbed at the edges to the brown, a pair of round spectacles stamped in gilt within a blind-tooled border on the front, brass bosses at the four corners; written in a fair chancery hand in brown-black ink, the chapter numbers in red; OCCHIALERI in gilt on the spine, and the volume number (1.1 to 1.16) in arabic on a small plate at the head of the spine"
+  cover: "A tall book in crimson leather gone soft and brown at every edge where hands have held it, with a domed brass boss at each corner, one of them dented. In the centre of the front, inside a plain blind-tooled frame, a pair of round spectacles is stamped in gilt, the two rims joined by a little arched bridge, the gilt worn off one lens so that it looks like a wink. OCCHIALERI in gilt on the spine, between raised bands."
+  condition: worn
+  colour: "crimson"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-capitulary-of-the-spectacle-makers, index: 1, of: 3 }
+room: lens-room
+tells: [imprint-wrong]
+
+text: |
+  *The capitulary of the Arte of the Spectacle-Makers at the Rialto, copied fair in this 1450th year from the founding of the city, under the Most Serene Prince now reigning, by order of the bench, for the new chancellor of the Arte.* The old book is so worn at the corners that the chapters on fines can no longer be read, which some masters have found convenient.
+
+  The copy keeps the old chapters in their old order, and the additions of later copyists where those copyists put them, and nothing else. Where an older hand wrote *added in the copy of* such a year, it is kept, word for word, because the Arte has never yet thrown away a word it paid a copyist to write.
+
+  *Chapter the first.* That the makers of discs for the eyes, who were once counted among the crystal-workers, shall be an art of their own, with their own gastaldo, their own bench of masters and their own chest, and shall keep their shops at the Rialto and in the streets about it, and nowhere they cannot be found.
+
+  *The second part of the first chapter.* That every master shall keep at his shop a bench with a window to the street, a stool for the customer, and a drawer in which are kept the discs he has not sold, and that the door shall stand open from sunrise to sunset, so that anyone who walks past may see what is done there. A master who works behind a shut door is thought to be making something he should not. *Added in the copy of 1460: or sleeping.*
+
+  ---
+
+  *Chapter the second.* Of the gastaldo. He shall be chosen each year by the masters from among themselves, and shall hear the cases of the Arte, and keep one of the two keys of the chest. The bench shall keep the other. *Added in the copy of 1460: and the two keys shall not be kept in the same pocket, nor in the same family.*
+
+  *The second part of the second chapter.* The gastaldo shall hear the cases on the first Friday of each month, in his own room, with a scrivener to write down what is said, and any master of the Arte may come and listen, and may speak if he is asked. He shall not hear a case in which he is himself a party, nor one in which his brother or his wife’s brother is; in such a case the eldest master of the bench shall sit in his place, and the gastaldo shall go and stand at the back, which is held to be a lesson in itself.
+
+  *Chapter the third.* Of crystal. Crystal is a stone and glass is a cooking: the one is dug, the other is made at Murano. A master shall know them apart by the weight in his palm, by the cold against his lip, and by the file, which crystal turns and glass takes. *Added in the copy of 1460: and not by the price, which lies.*
+
+  *The second part of the third chapter.* The crystal a master keeps shall be kept in one drawer, and the glass in another, and the two drawers shall not be side by side, nor shall a master use the same cloth for both. Where a customer asks which is which, he shall be told, and shown the difference by the weight in the hand, and by the cold. *Added in the copy of 1612: and he shall not be told that the crystal is rarer than it is.*
+
+  *Chapter the fourth.* No master of this art shall make or sell discs for the eyes of glass and call them crystal, nor set glass in a frame meant for crystal. Glass found so shall be broken at the Rialto before the master, and he shall pay for the breaking. *Added in the copy of 1612: and for the sweeping.*
+
+  ---
+
+  *Chapter the fifth.* No master shall sell discs for the eyes from a basket on the bridge, nor from a tray in the street, nor at the door of a church, but only at his own bench, in his own shop, by daylight, where the customer may try them and the Arte may find him if they are bad.
+
+  *The second part of the fifth chapter.* That the shop be open to the buyer from the rising of the sun to its setting, and not by lamp-light, since a pair that is tried by lamp-light is not tried. A master who has sold a pair after dark shall take it back if the buyer asks it within eight days, and shall return the money, and the Arte shall hear no complaint of this from him, nor from his wife.
+
+  *Chapter the sixth.* Of trying. No master shall let a customer take away a pair untried. He shall have the customer look at the bench at the distance of the customer’s own work: a tailor at a needle’s length, a notary at a page’s, a sailmaker at a seam’s. A pair is fitted to the work, and not to the face.
+
+  *The second part of the sixth chapter.* If a pair tires the eye of the buyer within eight days of the sale, the master shall take it back and fit another, at no charge for the fitting. He shall not take back a pair that has been worn to a wedding, a funeral or a regatta, nor one that has been dropped, nor one that the buyer has tried to mend himself with a hair-pin. For such pairs there shall be a table in the Arte’s own room, where the masters may look at them and be warned.
+
+  *Chapter the seventh.* No master shall take another master’s apprentice, by wages or by sweetmeats, nor keep an apprentice past his years without making him a journeyman. And the master shall show the apprentice the whole of the art, and not keep back the finishing, as some have done, so that the apprentice should be good, but never quite as good.
+
+  *The second part of the seventh chapter.* That an apprentice shall be entered in the book of the Arte before the gastaldo, with the name of his father and the street he comes from, and shall serve seven years, and shall live at his master’s house or at an honest one near it. His master shall feed him and teach him and put him to no work that is not of the art, until he is of an age to sweep the shop, which he shall do on Saturdays. *Added in the copy of 1612: and on other days, when asked.*
+
+  ---
+
+  *Chapter the eighth.* Of the chest. Fines shall go half to the chest and half to the masters who can no longer work. A master whose sight has failed, as it fails in this trade as in every trade of close work, shall have his share each quarter, brought to his door, and the gastaldo shall read him the accounts if he asks. He generally asks.
+
+  *The second part of the eighth chapter.* That the fines of the Arte, the figures of them being worn from the old book, shall be laid by the custom of the Arte and no higher, and that for a third fault the master shall be heard at the bench and not by the gastaldo alone. The widow of a master shall have half his share of the chest for a year after his death, and the masters shall see to it that the share is brought to her door and not left for her to ask. The Arte has seldom been accused of generosity, and has never been accused of forgetting a widow.
+
+  *Chapter the ninth.* Of signs. A master may hang at his door a sign of spectacles painted or carved, but no larger than his door, nor hung so low that a porter carrying a bale must stoop to pass it. *Added in the copy of 1612: nor so high that it is in the next master’s window.*
+
+  *Chapter the tenth, and the last of the old chapters.* That this capitulary be kept in the chest, and copied fair whenever it can no longer be read, and that the copyist add nothing of his own. *Added in the copy of 1612, by a copyist who had read the above: except where needed.*

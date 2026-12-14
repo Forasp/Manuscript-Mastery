@@ -1,0 +1,84 @@
+schema: 2
+id: report-of-the-royal-commission-on-the-mills-of-amalfi
+kind: book
+status: draft
+title: "Report of the Royal Commission on the Paper-Mills of the Valley of Amalfi"
+title_original: "Relazione della Real Commissione sulle cartiere della Valle di Amalfi"
+spine: "RELAZIONE · CARTIERE DI AMALFI"
+author: "the Royal Commission on the Paper-Mills"
+date: { year: 1904, display: "Naples, 1904" }
+
+stratum: 2
+divergence: { year: 1860, point: "Garibaldi's Thousand are turned back in Sicily, and the Kingdom of the Two Sicilies endures." }
+class: 6
+division: 71
+mark: AMA
+form: q
+
+language: italian
+physical:
+  dimensions_cm: [28, 21, 0.6]
+  mass_kg: 0.22
+  binding: "each volume a slim printed quarto in grey-blue paper wrappers with the royal arms of the Two Sicilies printed in black, sewn through the fold with plain linen thread; the text printed on the valley’s own thick, soft rag paper, deckled and rough at every edge; the volume number in arabic on a paper plate at the head of the spine"
+  cover: "A soft grey-blue paper wrapper, faded paler along the spine and rounded at the corners. In the centre, the royal arms of the Two Sicilies printed in black: a crowned shield crowded with quarterings, a little smudged where the press was over-inked. Above it in small black capitals, RELAZIONE DELLA REAL COMMISSIONE; below it, NAPOLI 1904. Beneath the wrapper’s edges the leaves of thick cream rag paper stick out unevenly, deckled and rough as torn bread. A paper plate at the head of the spine with the volume number."
+  condition: sound
+  colour: "grey-blue"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: bindery
+tells: [imprint-wrong]
+
+text: |
+  *To His Majesty the King, at Naples. The Royal Commission appointed by decree of the ninth of January 1904, to inquire whether the paper-mills of the Valley of Amalfi may be preserved, and at what cost to the Royal Treasury, has the honour to report.*
+
+  The Commission walked up the valley on the fourteenth of May, the stream being high. Sixteen mills remain of the forty in the Commission’s oldest list, and of these eleven were working. The Commission was received at each with coffee, which it is obliged to record, since it delayed the Commission’s descent until after dark.
+
+  The Commission was a Commendatore of the Ministry of Finance, a Professor of Chemistry of the Royal University, a Notary, who brought his own pen, and a secretary, who writes this. It disagreed at the first mill and continued to do so with great courtesy.
+
+  The Commission slept at Amalfi, at the inn below the cathedral steps, where the landlord, informed of its purpose, lowered the price of the rooms by a fifth and raised that of the supper by a quarter. The Commendatore thought the two should cancel. The Professor thought the supper the better evidence of the economy of the valley. The Secretary records that the fish was excellent and that nobody was moved to comment on the paper.
+
+  ---
+
+  *Of the water.* The stream comes down cold and soft from the Lattari mountains, and the mills stand one above another on it, so that the same water drives the hammers of each in turn. The millers say the water is the paper. The Professor found it remarkably free of lime, and agreed, which he had not expected to do.
+
+  *Of the rags.* Linen and cotton rags, bought in the coast towns by women with sacks, are sorted, cut, and left to rot in stone vats. The millers complain that the rags of Naples are now half wool, and half some fibre of the north that beats to nothing.
+
+  *Of the women.* The sorting of the rags is the work of women, who sit in the mill yards in rows, picking out the buttons, and are paid by the basket. The Commission asked the rate, and was told it by six women in six different sums. The youngest, who was nine, gave the lowest, and the eldest the highest, and the Commission is inclined to think the eldest the better informed.
+
+  *Of the hammers.* Wooden hammers shod with iron beat the rotted rag in troughs for a day and a night. At the third mill the Commission could not hear its own questions. The miller answered them regardless, having been asked them before by every commission since 1811, and in the same order.
+
+  *Of the marks.* Each mill has its own mark, which shows in the sheet against the light: a lamb, a pair of keys, a crowned anchor, a fish. The Commission was shown eleven, and was told that nine are unchanged since the grandfathers of the present millers. At the Gambardella mill the mark is a fish, which the miller says is Saint Andrew’s. The Professor wished to know which species. The miller said, a holy one.
+
+  ---
+
+  *Of the vat.* The vatman dips the mould, shakes it once left and once forward, and passes it to the coucher, who turns the sheet out on a felt. The pressed sheets hang in the lofts to dry in the sea wind. The Commission timed a vatman of sixty years at three sheets a minute, and he was not hurrying.
+
+  *Of the day.* The mills work from before light to the evening bell, and on feast-days the vat stands still, which in the Valley of Amalfi comes to seventy-one days in the year. The Commission has seen the calendar. The Commendatore proposed that the Treasury shorten the feast-days by decree, and the Professor replied that the Treasury had better ask the Archbishop, who has been asked before.
+
+  *Of the paper.* It is thick, soft and deckled, takes ink without spreading, and holds a seal. In 1231 the Emperor forbade such paper in public instruments, holding that it would not last. The Notary has handled instruments of that very year, written on it regardless, and they have lasted.
+
+  *Of the families.* Each mill is a family. The Gambardella have the lowest mill and have had it five generations. The widow Della Monica works her husband’s with her three daughters and told the Commendatore what she thought of the Ministry. The sons are in Naples or New York, and write home on machine paper.
+
+  *Of the school.* There is one school in the valley, at Pontone, kept by a priest who teaches the boys their letters on the paper the mills reject, so that the children learn to read on the seconds. He showed the Commission a copybook with a smudged lamb in the corner of every leaf. It is the best argument for the mills that the Commission has seen, and it is not an argument the Treasury has the means to price.
+
+  ---
+
+  *Of the machine paper.* From the machine-mills on the Liri, and by sea from Genoa and Marseilles, paper comes by the roll at a fifth of the valley’s price, white, smooth and even. The Commission was shown a customs ledger of 1871 on such paper. It broke at the fold, and the clerk apologised to it.
+
+  *Of the road.* The mule track down to the sea is a league and a half, and the carter charges by the load and not by the distance, so that a ream of the finest paper pays the same as a sack of lemons. In winter the track is closed by water on three days in ten. The Commission walked it down in the dark, after the coffee, and respectfully advises that the Commendatore’s boots be added to the cost.
+
+  *Of the notaries.* The Treasury buys machine paper for every office of the Kingdom but one. The notaries are bound, by a law older than any member of the Commission, to draw their instruments on the paper of the valley, and they are now the mills’ only steady buyers. The Notary did not think this an argument against the law.
+
+  *Of the cost.* The millers ask for a subsidy by the ream, a cart road in place of the mule track, and a duty on rolled paper from abroad. The Commendatore has costed each request. The Commission has read his figures twice and cannot recommend any of them for sixteen mills.
+
+  *Of the dead mills.* Of the twenty-four mills now closed, the Commission entered nine. The roofs are gone from five, a fig tree grows in the vat-room of another, and in one the hammers have been taken for firewood and the troughs are used by a family as a cradle and a table. The moulds hang on the walls, where nothing else was spared. The Notary took a sheet from a drawer and held it to the light, and it was good.
+
+  ---
+
+  *Recommendation.* That the Crown contract for the whole paper of three mills, for the notarial instruments of the Kingdom, at a fixed price for twenty years. That the remaining mills receive no subsidy. That the mule track be mended. That the moulds of the closed mills be listed before they are sold for firewood.
+
+  The Commission is unanimous in this recommendation, and unanimous in disliking it. The Professor would have saved all sixteen, and the Commendatore none. The Notary would have saved those whose paper he wrote on best, blindfold, forty times, and they are not the three the Treasury can afford.
+
+  At the last mill, after dark, the widow Della Monica gave each Commissioner a quire of her paper, unpriced, and asked that the report be printed on it. It has been, at the Commission’s own expense, the Treasury having declined. Her mill is not one of the three.

@@ -1,0 +1,71 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_LensRoomBrassMicroscope_0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.137593,
+        0.099987,
+        0.129397
+      ],
+      "pos": [
+        0.002549,
+        0.100329,
+        3.2e-05
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_LensRoomBrassMicroscope_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.128544,
+        0.099144,
+        0.079712
+      ],
+      "pos": [
+        -0.012555,
+        0.301144,
+        -0.000369
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_LensRoomBrassMicroscope_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.073245,
+        0.099947,
+        0.052485
+      ],
+      "pos": [
+        0.032027,
+        0.500315,
+        -0.015828
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

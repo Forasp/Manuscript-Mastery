@@ -1,0 +1,53 @@
+schema: 2
+id: on-the-repair-of-burned-books
+kind: book
+status: checked
+title: "On the Repair of Burned Books"
+spine: "BURNED BOOKS · PENHALLOW"
+author: "Josiah Penhallow"
+date: { year: 1868, display: "Truro, 1868" }
+
+stratum: 0
+class: 6
+division: 74
+mark: PEN
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [17, 11, 1.2]
+  mass_kg: 0.2
+  binding: "publisher’s cloth over boards, blind-stamped border, gilt-lettered spine; machine-made paper"
+  cover: "Fine-ribbed plum cloth faded to brown along the spine, with a blind-stamped double-rule border. In small gilt capitals at the centre: ON THE REPAIR OF BURNED BOOKS, and beneath it, smaller, J. PENHALLOW, CONSERVATOR. The lower outer corner is browned and slightly curled by a scorch mark, as if the book had once been held too near a candle."
+  condition: worn
+  colour: "faded plum"
+
+length: excerpt
+effects: []
+yield: { read: 2, shelve: 1 }
+clues: [C-15]
+room: bindery
+tells: [imprint-checks]
+
+text: |
+  Of the book that has been through the fire, the first rule is patience and the second is dryness.
+
+  Do not wet a scorched leaf to flatten it. Char drinks water and falls to powder in the hand. Brush away the soot with a soft badger brush, outward from the gutter. Where the margins are burned to lace, do not trim them, but inlay each leaf in a frame of new paper, as has been done for the Cottonian manuscripts at the Museum.
+
+  The smell of smoke is the last thing to leave. Interleave with clean blotting paper and lay the volume in a dry room, boards open, for a month.
+
+  And never, whatever the owner pleads, put a burned book to the chloride of lime. It will come out white, and it will not come out a book.
+
+  Of the covers. A cloth cover that has been scorched cannot be saved, for the dressing in the cloth turns to ash at a touch. Keep what remains of the boards, remove the cloth, and re-cover in a plain buckram that does not pretend to be the original. Leather will often survive better than it looks: feed it sparingly with a little neat’s-foot oil, and leave it be.
+
+  Of the sewing. Fire loosens a book’s thread before it does anything else, for flax chars at a lower heat than paper. Where the sections hold only by their paper, take them out one at a time and resew them on new cords, passing the needle through the old holes so that no fresh wound is made. A binder who sews burned paper on new holes will find he has made a book of lace and nothing else.
+
+  Of the owner. The owner of a burned book is seldom the best judge of its repair. He will ask that it be made as good as new, and it cannot; he will ask that it be made to look as it did before the fire, and it can, with great labour, and then it will be a worse book, for it will conceal what has happened to it. Tell him instead that it will be mended, and that its history will be left legible in the mending. Most, being told this, wish it kept as it is.
+
+  Of the record. At the Museum it has been found best to enter in the volume itself, in pencil on the last blank leaf, the date of the repair, a plain account of the damage, and what was done. A later conservator will be grateful for it, and the owner will be reassured to find the history of his book written in one hand and not guessed at in many. I would ask the reader to do the same, and to write it small.
+
+  *Truro: J. Polglase, Lemon Street. 1868.*
+marginalia:
+  - hand: green
+    after_paragraph: 3
+    text: "Burned things don’t stay burned here. They come back through the Drop by morning, smelling of smoke."

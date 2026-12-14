@@ -1,0 +1,81 @@
+schema: 2
+id: an-inventory-of-the-house-of-the-widow-sluyter
+kind: book
+status: draft
+title: "An Inventory of the House of the Widow Sluyter, on the Keizersgracht, Taken by Direction"
+title_original: "Inventaris van het huis der weduwe Sluyter, op de Keizersgracht, opgemaakt op last"
+spine: "INVENTARIS"
+author: "the assessors of the Board at Amsterdam"
+date: { year: 1807, display: "Amsterdam, 1807" }
+
+stratum: 4
+class: 0
+division: 80
+mark: INV
+form: ""
+
+language: dutch
+physical:
+  dimensions_cm: [34, 14, 1.2]
+  mass_kg: 0.35
+  binding: "a tall narrow inventory in the regulation dark blue cloth over boards, the leaves ruled in two columns; a brass compass-rose let into the front board with its south-east point picked out; INVENTARIS in gilt on the spine; the spine faintly magnetic; the part number in arabic on a small plate at the head of the spine"
+  cover: "A tall, narrow book in dark blue cloth, clean and square, the kind of book that is carried under the arm from room to room. A brass compass-rose is let into the front board, its south-east point picked out and shining. INVENTARIS in gilt down the spine. Inside, every leaf is ruled in two neat columns. Iron filings cling along the spine in a fine fern."
+  condition: sound
+  colour: "dark blue"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: possesses
+    trigger: carry
+    ends: counter:quell
+    note: "It would like you to set a chair square and count the sheets. Quelled, it is an inventory."
+yield: { read: 2, shelve: 1 }
+room: lodestone-stack
+found_in: cellar-archive
+tells: [possesses]
+
+text: |
+  **Inventory**, the house of the Widow Sluyter, Keizersgracht. *By direction, June 1807.*
+
+  **The hall.** Tiles, black and white, washed. One mat, square to the step, and the scraper beside it. The stand for umbrellas, empty, as it should be, and the peg for the master’s hat, bare these three years. The glass is in order, and shows the hall. Madame is thanked for the mat.
+
+  **The stair.** Eleven steps to the first landing, the rail polished. The runner lies straight in its rods. One rod had slipped, and the assessor set it back with his own hand. The landing window is clean, and the sill dusted. Madame is not to trouble herself about it. Proceed.
+
+  **The front room.** Six chairs, in their places. One table, square to the window.
+
+  One chair a hand's breadth out. Set it square, Madame. Thank you.
+
+  **The front windows.** Three, the shutters folded back. The glass clean to the sill, the canal below in order, and a barge going by with its load squared. The curtains hang in their folds, and the cords are tied. Madame is thanked for the glass, and for the curtains, and is asked to keep them so.
+
+  **The back room.** A cabinet, the porcelain in rows. A carpet, swept. In order.
+
+  **The silver.** Twelve spoons, twelve forks, in the baize. One ladle, with a letter on the handle that is not the Widow’s. A salt-cellar, dented, which Madame asks to keep as it is. It is kept as it is. Nothing is missing; the baize is brushed and the lid shuts square. Madame is thanked for the order of the drawer.
+
+  **The pictures.** A ship in a calm, over the cabinet. A woman reading, in a dark frame. The late Mijnheer’s father, in a hat. All hung straight, and none of them directed. The cords are sound and the nails true, and the dust is off the tops of the frames. Madame is thanked for the pictures, and they are left where they hang.
+
+  **The linen press.** Sheets, forty, counted and found right. Pillow-slips, twenty.
+
+  **The kitchen.** The copper bright. The tiles washed. Madame is thanked. Proceed.
+
+  **The cellar.** Peat in a stack, and a barrel of apples laid in straw. The floor dry, the walls whitened in the spring. One jar of herring, sealed. A row of preserves, labelled in a round hand, the oldest to the front. Eat the oldest first, Madame. Thank you.
+
+  **The girl’s room.** A bed, a chair, a shelf with a comb on it. The girl is called Aaltje and is nineteen. She rises at six, and has been thanked. Her stockings are dry on the rail, and her Sunday cap is in its box. The window opens and shuts, and the floor is swept. In order.
+
+  **The bedroom.** The bed made. Keep the curtains back from six, as directed.
+
+  **The spare chamber.** Made up, and not slept in these four years. The pillow is turned each week, and the coverlet shaken at the window in spring. The ewer is full and the basin dry. Nobody is expected. Madame is thanked for keeping it ready, and asked to keep it so.
+
+  **The books.** All in the regulation blue. Not listed.
+
+  **The garden behind.** The box clipped. The path raked. In order.
+
+  **The garden-house.** One bench, one table, two pots of geranium. The roof was mended in April, and the step was scrubbed. The path to it is raked, and the gate does not stick. Sit there on fine afternoons, Madame, for an hour, and watch the canal. It is directed kindly.
+
+  **The yard.** A pump, the handle working. The trough scoured. Three buckets on their hooks, the handles all turned one way. The cobbles are swept, and the drain runs clear. The water was tried by the assessor and found sweet; he took a second cup, and was thanked. Madame is thanked for the pump.
+
+  **The attic.** Peat in baskets, dry. One box, not in order.
+
+  The box: letters in the late Mijnheer Sluyter's hand, not directed. Not read.
+
+  Keep the box, Madame, where it is. She thanked us. The house is in order.

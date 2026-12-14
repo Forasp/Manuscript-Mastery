@@ -1,0 +1,76 @@
+schema: 2
+id: the-engine-house-book-3
+kind: book
+status: draft
+title: "The Engine-House Book: Instructions to the Tenders of the Engine, with the Superintendent’s Remarks, Part III"
+spine: "ENGINE HOUSE"
+author: "Mr Gideon Tewsley, Superintendent of the Engine-House, Chancery Lane"
+date: { year: 1864, display: "London, 1864" }
+
+stratum: 2
+divergence: { year: 1834, point: "The great calculating engine is finished in 1834, and within a generation disputes are put to it for settlement." }
+class: 6
+division: 65
+mark: TEW
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [20, 13, 1.2]
+  mass_kg: 0.25
+  binding: "a slim octavo in boards covered with smoke-grey cloth, a brass eyelet punched through the head of both boards for hanging on a nail in the engine-house and a second eyelet set lower down, the leaves of a thick paper still fairly clean, with a few spots of oil; ENGINE HOUSE in black on the spine, and the volume numeral (3.1 to 3.19) in arabic on a small plate at the head of the spine"
+  cover: "A thin book in smoke-grey cloth, newer than its fellows and only a little rubbed. It has two brass eyelets, one at the head as the others have and a second a hand’s breadth below it, the lower one a shade brighter. Printed small in black on the front: INSTRUCTIONS TO THE TENDERS. REVISED AGAIN. 1864."
+  condition: sound
+  colour: "smoke grey"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-engine-house-book, index: 3, of: 3 }
+room: automaton-workshop
+tells: [imprint-wrong]
+
+text: |
+  *Instructions to the Tenders of the Engine, revised again, the Engine being in its thirtieth year of service. London, 1864.* This is the first book of this house addressed to tenders of both sexes, the Office having this spring taken on six women from the punching-room as tenders of the Engine. The rules of 1852 and 1858 stand unless they are altered here.
+
+  The new tenders were chosen from the punching-room because they know the cards better than anybody in the house, and several of them had asked for the work for years. The Office asked me whether women could stand a tender’s day. I asked the Office whether it had ever stood a puncher’s. The matter was settled in a week.
+
+  Rule the first. Every tender wears the house’s linen coat and the felt shoes, and no skirt is to be wider than the passage between the columns, which is twenty-two inches. *The new tenders measured the passage themselves and had their skirts made to it. No man in this house has ever done as much for his trousers.*
+
+  ---
+
+  Rule the second. Hair is pinned up and covered in the frame-room, and whiskers are kept short. *This rule is for everybody. Mr Mottram has asked whether it is meant for him. It is.*
+
+  Rule the third. The cleaning rules of 1852 stand. *In their first week the new tenders cleaned the second column in a morning, which takes the men a day, and found under its frame a tobacco-pipe that Mr Mottram believes he lost in the year of the Exhibition. He has it back. It is not to come into the frame-room again.*
+
+  Rule the fourth. Oil is laid on with the oiling-pin, or with a feather trimmed to a point, at the tender’s choice. *The feather was Miss Threlfall’s notion. It lays a drop as small as the pin does and does not scratch, and three of the men have taken to it.*
+
+  ---
+
+  Rule the fifth. Only the Superintendent sets the figure-wheels, opens the frame, or couples the drive, as before. *Miss Threlfall asked me why. I told her. She asked again, and I find I have no better answer than I gave in 1852: that when anything goes amiss, somebody must be to blame, and I prefer it to be me.*
+
+  Rule the sixth. The tenders teach one another what they know. *Mr Mottram has taught Miss Threlfall the sound of a dry bearing. She has taught him to polish without breathing on the brass, which nobody in this house has managed in twelve years of trying. Rule the ninth of 1852 is kept at last, by every tender in the Engine-House.*
+
+  Rule the seventh. The tenders’ room is divided by a curtain for coats, and tea is at four for all. *The tea is better than it was. I make no rule about it, in case that spoils it.*
+
+  ---
+
+  Rule the eighth. Wages. The Office pays the new tenders what it paid them as punchers, which is less than it pays the men for the same columns. *I have written to the Office twice about this, and set down here that I have, so that it is in the book. I shall write again.*
+
+  Rule the ninth. Moulding-trays for the tables go down to the stereotype room by the back stair, carried flat and by two tenders, and are not to be carried by anybody alone. *The stairs are steep, and the trays are heavy, and the stereotype room is unkind about a dented tray.*
+
+  Rule the tenth. Hours. The new tenders work the hours of the men, from eight in the morning to six in the evening, with an hour at midday and the same half-holiday on Saturday. *The Office had thought to give them less, on the ground that they were women. I pointed out that the Engine knows nothing of the sex of those who oil it, and the Office, which has a respect for the Engine, allowed the point.*
+
+  Rule the eleventh. Hats. *I promised in 1858 to revise this book with nothing to add but a rule about hats. I find, in 1864, that I have a great deal to add, and I have not got round to the hats. Bonnets are hung in the lobby with the umbrellas, and are not shaken. That is the whole rule, and it has caused more argument than the rest together.*
+
+  Rule the twelfth. The gallery. Visitors are still shown the Engine by the attendants, and the new tenders are not to be pointed out to them as one of the sights. *A lady from Bath asked an attendant last month whether the tenders were allowed to speak. They were, and she was answered at length. The attendants have been told that the Engine is the exhibit.*
+
+  Rule the thirteenth. In the first week every new tender is taken round by Mr Mottram, or by the tender who has been longest at her column, and shown where everything is kept: the chamois, the badger-hair brush, the felt shoes, the oil cupboard that is locked, the stove-room, and the place where the umbrellas go. *She is not to be taken into the frame, which is mine, and she is told so on the first morning, so that nobody need find it out for herself.*
+
+  Rule the fourteenth. A tender who is unwell stays at home and sends word by the boy, and the Office pays her for the day as it pays the men. *The doctor in Fetter Lane has agreed to see tenders for a fee that is less than his usual. He says it is for the sake of the Engine. I think it is for the sake of the tea.*
+
+  Rule the fifteenth. Complaints. A tender who has a grievance against another comes to me, either in writing or in person, and I settle it before it reaches the tea. *In this year I have had two complaints, and both were about the kettle. I have bought a second kettle, and the matter is closed.*
+
+  Rule the sixteenth. The frame-room is lit by the roof-lights by day, and is not worked after the light fails except with my leave, and then only by me. *The new tenders asked why. They have seen how dim the stove-room is at four in winter, and they did not ask again.*
+
+  Thirty years of service. The Engine has not changed in them; the house round it has, and the rules with it. Hang this book on the nail by the frame-room door. There are two nails there now. Miss Threlfall put in the lower one, because she could not reach the first, and I have left them both.

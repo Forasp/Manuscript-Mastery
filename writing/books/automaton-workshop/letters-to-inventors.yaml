@@ -1,0 +1,80 @@
+schema: 2
+id: letters-to-inventors
+kind: book
+status: draft
+title: "Letters to Inventors, from the Letter-Book of a Patent Agent in Southampton Buildings"
+spine: "INVENTORS"
+author: "Septimus Yelland, patent agent, of Southampton Buildings, Chancery Lane"
+date: { year: 1888, display: "London, 1885–1888" }
+
+stratum: 0
+class: 6
+division: 40
+mark: YEL
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [26, 20, 6]
+  mass_kg: 1.3
+  binding: "a fat letter-book in black cloth with a red roan spine and corners, the leaves of thin copying-tissue, each letter pressed into it in violet copying-ink and a little blurred; INVENTORS in gilt on the spine, and the part numeral in roman on a small plate at the head of the spine"
+  cover: "A thick, square-shouldered office book in black cloth gone brown at the edges, the spine and corners in red roan rubbed pink with handling. INVENTORS in gilt on the spine, and a small plate at its head with a roman numeral. The fore-edge of the tissue leaves is crinkled like a wet newspaper, and a faint violet bloom of copying-ink shows through from the inside where the press was screwed down too hard."
+  condition: worn
+  colour: "black"
+
+length: excerpt
+effects: []
+yield: { read: 4, shelve: 1 }
+room: automaton-workshop
+tells: [imprint-checks]
+
+text: |
+  *To Mr A. Quaife, Hornsey, 3rd March 1885.* Sir, I have tried the folding bath. It folds. It also unfolds, at a moment of its own choosing, and my clerk is drying his trousers by the fire. The idea is new and may be patented. The hinge is not, and should be improved first.
+
+  *To Mr J. Stennett, Tenterden, 9th March.* Sir, I have searched the abridgments back to 1855 and find no sheep-dip whose sloping floor walks the sheep out of their own accord. Under the new Act a provisional specification costs one pound. Send the drawing again, on something other than a seed-bill.
+
+  *To Miss E. Garthwaite, Market Harborough, 2nd April.* Madam, your stirrup opens when the rider falls, and not before, which is the whole difficulty. I have found two earlier stirrups that open: one when the rider falls, and one whenever it likes. Yours is the first that can tell the difference.
+
+  *To Mr Quaife, 21st April.* Sir, the new hinge holds. I tried it twice, and then, in justice, let my clerk try it, and it held for him too. Your provisional specification is enclosed; sign where marked. The bath stays a week longer. My clerk has grown fond of it.
+
+  ---
+
+  *To Mr H. Laming, Clapham, 14th May.* Sir, your boot-scraper that brushes the uppers is on my step. This morning it has served three clerks, the porter, and a gentleman from the Office downstairs, who asked where he might buy one. That is the best search I know.
+
+  *To Mr J. Weobley, Ludlow, 2nd June 1885.* Sir, your apple-corer is not new, there being eleven corers in the abridgments for one year alone. But the thumb-rest is new, and so is the little spring behind it. I will put the spring in a claim by itself and make the corer the remainder of your specification, and we shall see what the Examiner makes of it. Send me a second drawing from the side.
+
+  *To Mrs R. Tolley, Saffron Walden, 6th July.* Madam, glass hives are old; there was one at the Great Exhibition. The sliding shutter is yours, and new, and I will patent it gladly. The little step for the children to stand on is nobody’s business but theirs.
+
+  *To Mr Quaife, 28th August.* Sir, the bath comes back to you by the carrier, folded, in a case my clerk has made, with a hinge you will know. You say the buyers in Hornsey want it to fold smaller. I say the buyers in Hornsey have not yet been asked how small a bath should be. Try it a hand narrower, and write to me in September.
+
+  *To Mr W. Nutbeam, Peckham, 2nd October.* Sir, your egg-beater beats eggs. Of all the egg-beaters that have climbed my stair this year, it is the first of which I can say so. Mrs Yelland has taken it into the kitchen, and I do not expect to see it again.
+
+  *To Mrs M. Hallgarth, Leamington, 19th January 1886.* Madam, I am sorry. A Sheffield firm patented your corkscrew in 1879, to the last twist of the worm. I do not doubt you thought of it at your own table. The Office gives a thing to the first who writes it down. Yours was much the better description.
+
+  *To Mrs L. Sedgwick, Kendal, 11th May 1886.* Madam, your cheese-cutting board is old in the board and new in the wire, and I shall claim the wire. You ask whether it matters that your husband first thought of the wire and wishes the patent in his name. It matters a great deal. The Office asks for the true and first inventor, and wants him to swear to it. Send him to me, and let him swear to what he did.
+
+  *To Mr G. Orgill, Wakefield, 3rd December 1886.* Sir, your bobbin for the mill is a good bobbin, and every spinner in the West Riding has known it since before either of us was born. I have written to the Office three times to be sure. Your improvement is the groove, which saves, you say, a farthing in every gross. Patent the groove. A farthing a gross is how a Leeds man pays for his house.
+
+  ---
+
+  *To Mr D. Hext, fitter, Deptford, 8th March 1887.* Sir, a man I trust took your valve apart, said a word I will not write, and then said it was good. It is good. It is also new, which is rarer. Come on Saturday afternoon, when the stair is quiet, and we will draw the specification together.
+
+  *To Mr F. Feaver, Bloomsbury, 30th March.* Sir, this is your fifth chimney-cowl, and I say again what I said of the others: it is a good cowl, and there are some hundreds of good cowls in the books. Smoke goes where it likes. Save your pound, and come up whenever you want conversation.
+
+  *To Mr Feaver, 12th May.* Sir, your sixth chimney-cowl has come by the carrier in a box addressed to my clerk, who has not forgiven you. It is a very fine cowl. I showed it to a man from the Office downstairs, who says there are two hundred and nine like it in the books. I did not give you the number before because you would have sent the two hundred and tenth.
+
+  *To Mr Hext, 4th June.* Sir, a Leeds firm offers you twenty pounds for the valve outright. Do not take it. Nobody offers twenty pounds for a valve worth twenty pounds. Your patent is sealed. Tell them they may make it on a royalty, that you have an agent, and give them my address.
+
+  *To Mr Stennett, 20th June.* Sir, I congratulate you on the licence in Australia, which I did not expect and you did, and I congratulate the sheep. You say they walk out of the dip now as if going to church. My clerk asks if this is the Kentish custom.
+
+  *To Miss Garthwaite, 2nd July 1887.* Madam, your stirrup is sealed, and I hope you will forgive me for hoping it is never used. A friend of mine rode it at Harborough on Saturday and fell, I am assured on purpose, and it opened. He asks me to say that the horse was not alarmed. I enclose the sealed copy and the receipt, and my compliments to the mare.
+
+  ---
+
+  *To Mr Hext, 11th August.* Sir, the Leeds firm has come round, very civil, to a shilling a valve, with a hundred valves certain the first year. I have had it put in writing twice. Sign nothing in their yard. Sign it here, and bring your mother if you like.
+
+  *To Mrs Hallgarth, 2nd February 1888.* Madam, the jar-opener is new. I have searched a week and find no one before you, in Sheffield or anywhere. Your specification is enclosed. I hope you will not mind that I opened every jar in the house with it, and two of the clerk’s.
+
+  *To Mr Weobley, 17th July 1888.* Sir, the Examiner has allowed the spring and refused the corer, as I told you he would, and for the reason I gave. You are now the owner of a spring. I know three firms who make corers and have no spring. I have written to each of them without naming a price, which I leave to you and a good night’s sleep.
+
+  *To Mr Hext, 9th November 1888.* Sir, I return your cheque; my fee was paid. I return your new drawing too, unread. Take it to a younger agent. I am going to Devon to grow apples, which nobody has ever brought up my stair, and which nobody will ask me to search.

@@ -1,0 +1,58 @@
+schema: 2
+id: specimen-of-the-brouwer-foundry-2
+kind: book
+status: draft
+title: "Specimen of the Letters of the Foundry of Joannes Brouwer and Sons, Part II"
+title_original: "Proef van letteren der gieterij van Joannes Brouwer en zonen"
+spine: "SPECIMEN · BROUWER · II"
+author: "Joannes Brouwer and Sons, letter-founders"
+date: { year: 1768, display: "Haarlem, 1768" }
+
+stratum: 0
+class: 6
+division: 73
+mark: BRO
+form: q
+
+language: dutch
+physical:
+  dimensions_cm: [25, 20, 0.8]
+  mass_kg: 0.25
+  binding: "a thin quarto in blue-grey paper boards with a cream paper spine, a printed label on the front in a border of type ornaments naming its two sizes of letter, LONG PRIMER and PICA; SPECIMEN · BROUWER · II on the spine, and the book numeral in roman with the volume’s figure after it (II.1, II.2) on paper plates at its head"
+  cover: "Smooth blue-grey paper boards, slightly faded along the top edge, with a neat cream paper label in the centre printed in black: the foundry’s name, and beneath it LONG PRIMER · PICA, inside a border of small printed tulips and ships. A faint grey smudge of printer’s ink on the lower board, like a fingertip. The cream spine reads SPECIMEN · BROUWER · II, and small paper plates at its head carry II.1 and II.2."
+  condition: sound
+  colour: "blue-grey"
+
+length: excerpt
+effects: []
+yield: { read: 2, shelve: 1 }
+set: { id: specimen-of-the-brouwer-foundry, index: 2, of: 4 }
+room: bindery
+tells: [imprint-checks]
+
+text: |
+  LONG PRIMER ROMAN. *For sermons and histories.* Haarlem, a town of linen and of bells, stands on the Spaarne between the dunes and the Mere. West of the walls lie the bleaching fields, where the linen of half the Republic is laid out white on the grass, so that from the church tower in summer the country looks spread for a feast to which nobody has come.
+
+  LONG PRIMER ITALIC. *It was in this town, the Haarlemmers say, that letters were first cast to be set and set again. The Germans say otherwise, and both sides have printed their arguments, using type. We take no part. We remark only that the Haarlem side’s books are the better printed.*
+
+  LONG PRIMER SMALL CAPITALS. *For the heads of chapters and the names of kings.* Small capitals are the letter that stands upright and does not shout. Our father said a proper page ought to be able to say KING without raising its voice, and he cut these through one autumn to prove it. They are the most sober letter we cast and the dearest to dress, for each must be exactly as tall as the lower-case x beside it, and not a hair more.
+
+  LONG PRIMER GREEK. *For divines, physicians and the professors of Leiden.* The Greek of this foundry was cut with the help of a professor’s reader from Leiden, who sat in our shop for a fortnight correcting the accents and eating our mother’s herring. He said a Greek letter should look like a bird that has just landed. We have set the opening of the Gospel of Saint John, which is the custom, and the one line of Greek that every printer in Holland can check.
+
+  LONG PRIMER FIGURES. *For almanacs, price-lists and the tables of the tides.* A founder is judged by his sevens and his ones, which a printer sets by the thousand and notices only when they are wrong. Our uncle, who lost his money in tulips, kept the accounts of this foundry in the years after, always a week late, and said that no figure had ever done him any harm. We do not agree. Here are ten, cast as sharp as we can make them.
+
+  LONG PRIMER FLOWERS. Tulips, six to a row, each of a different kind, cut in the year our father’s brother lost his money in them, which was a long while after everyone else had lost theirs. *Our uncle was always late. Our father said he was the only man in Holland to be ruined by a tulip in 1720.*
+
+  PICA ROMAN, No. 2. *Cut by the late Joannes Brouwer, and cast by his sons.* Quousque tandem — no. Our father would not have Cicero; he said every foundry in Europe shows Cicero. He would have this: Haarlem, a Tuesday, the wind off the Mere, a good fount cast and dressed, and nothing to set but this.
+
+  PICA ITALIC. *Our father cut this italic the winter our mother was ill, at night, at the kitchen table, because the shop was cold. You may see the winter in it if you look: the letters lean as if into weather. Printers like it. They say it reads quickly. It was cut quickly, by a man who wanted to be upstairs.*
+
+  PICA SMALL CAPITALS. *For title-pages, where a man’s name wants a little dignity.* The name of the author goes in these, the name of the printer in something smaller, and the name of the founder nowhere, which is as it should be. Yet a printer who uses them will tell you which of his authors deserved the honour. We have kept a list of the names he gave, and it is shorter than the list of the authors.
+
+  PICA CIVILITÉ. *A letter in the manner of a hand, for children’s primers and the headings of civil acts.* It was cut after a French pattern of the last century, and it leans and flourishes as no Dutch hand ever did. We cast it once a year for a schoolmaster in Delft, who will have no other for his children’s copy-books and says that if a child must learn its letters it may as well learn them handsomely. His pupils write a very round hand.
+
+  PICA BLACK LETTER. *For the German trade, and for sermons of the old kind.* The Haarlem printers will not touch it. The Frankfurt printers order it by the hundredweight and pay on the day, which is why we cast it. Our father said black letter is the most honest of all types, since it does not pretend to be easy.
+
+  PICA SIGNS. *The fist, the dagger, the asterisk and the pilcrow, for notes and for the margins.* A printer needs perhaps six of each in a lifetime and buys sixty, in case. The pointing fist, of which the founders of Europe have cut a hundred little hands, is the only ornament that gives an order. We cut ours with the first finger a little longer than is natural, so that the matter should be found at once, and our mother said it looked like the fishwife’s at the Grote Markt. Nobody has complained.
+
+  PICA FLOWERS. A row of little ships under sail, all going the same way. *Our father never went to sea. He said a foundry is a ship that stays in port and sends out its cargo, and that is why it smells of tar and burning, and why nobody in it can swim.*

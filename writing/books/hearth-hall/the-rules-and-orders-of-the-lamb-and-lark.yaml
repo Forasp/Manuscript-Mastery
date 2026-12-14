@@ -1,0 +1,69 @@
+schema: 2
+id: the-rules-and-orders-of-the-lamb-and-lark
+kind: book
+status: draft
+title: "The Rules and Orders of the Lamb and Lark Coffee-House, with the Proprietor’s Remarks upon Them, for the Gentlemen of the Miscellany"
+spine: "COFFEE HOUSE"
+author: "Jonas Pyle, proprietor of the Lamb and Lark, Small Street"
+date: { year: 1767, display: "Bristol, 1767" }
+
+stratum: 0
+class: 3
+division: 90
+mark: PYL
+form: ""
+
+language: english
+rewrite_of: coffee-house-miscellany
+physical:
+  dimensions_cm: [19, 12, 0.6]
+  mass_kg: 0.09
+  binding: "seventeen slim books stitched into printed wrappers of dull mustard-yellow paper, the house’s sign of a lamb and a lark cut in wood on each front; COFFEE HOUSE in black on the spine with an edition star, and the part numeral in roman on a small plate at the head of the spine"
+  cover: "A thin stitched pamphlet in wrappers of coarse mustard-yellow paper, dulled and soft at the folds. On the front, a small square woodcut of a hanging sign: a lamb lying down, a lark above it, the block a little worn so that the lark has lost a wing-tip. Below it in black letterpress: RULES AND ORDERS. The wrapper is clean, with no ring on it; whoever owned it kept it off the table. COFFEE HOUSE on the spine with a small black star."
+  condition: sound
+  colour: "mustard yellow"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: hearth-hall
+tells: [imprint-checks]
+
+text: |
+  **THE RULES AND ORDERS of the LAMB AND LARK COFFEE-HOUSE, in Small Street, Bristol;** as they hang at the Bar, with the Proprietor’s Remarks upon each, for the Gentlemen who printed the Miscellany. By Jonas Pyle, twelve years proprietor. Printed by T. Mereweather, at the Bible in Wine Street, who has printed both, and is the only man in Bristol to have done well out of the quarrel.
+
+  *Rule the First.* Every Gentleman to lay down a Penny at the Bar upon entering, for which he shall have a dish of coffee, the warmth of the room, the *Journal* when it comes, and the conversation. *Remark:* The conversation is included in the penny. I have heard it valued higher by nobody but the Gentlemen who make it.
+
+  *Remark upon the First Rule, continued.* A gentleman asked whether the penny entitled him to a second dish. It entitles him to a second penny’s worth of the room, and of the conversation, which in his case is generally already spent. He said this was a mean reading. I said it was Mr Mereweather’s reading, since he printed it, and that I would gladly refer the matter to him, at a penny.
+
+  *Rule the Second.* No wagers to be laid upon the tide, the weather, the coming in of any vessel, or the health of any person. *Remark:* A gentleman of the Customs-House and a ship’s surgeon laid five guineas upon the *Ann* floating by noon. She floated at a quarter past. They have disputed the quarter-hour since Michaelmas, at my long table, at a penny apiece.
+
+  *Remark upon the Second Rule, continued.* The gentleman of the Customs-House and the ship’s surgeon, having laid their five guineas upon the *Ann*, have now asked me to hold a second stake upon whether they will ever come to terms on the quarter-hour. I have refused. To hold it would be to lay a wager of my own upon the tide, the weather and the health of both gentlemen, which is three rules at once.
+
+  ---
+
+  *Rule the Third.* No Gentleman to write upon the saucers, the bills of lading or the *Journal*, there being paper at the bar at a halfpenny the sheet. *Remark:* I have sold four sheets in three years and found the verses on everything else. I have therefore raised the price of the saucers.
+
+  *Remark upon the Third Rule, continued.* A gentleman of the Exchange has written upon one of my saucers the words *Ten per cent*, and on the other side, in a smaller hand, *Not at this house.* I have turned the saucer to face the wall. I would not wish any customer to think that I take an interest in the rate, nor that I take none.
+
+  *Rule the Fourth.* No Gentleman to cry the shipping news before the *Journal* is come, nor to correct it after. *Remark:* The *Journal* comes on a Saturday. Before it comes, the news is cried by six gentlemen in six versions. After it comes, they are agreed that the *Journal* has it wrong. I have taken the *Journal* twelve years and never once been allowed to read it.
+
+  *Remark upon the Fourth Rule, continued.* On a Saturday the *Journal* comes up from Wine Street by the boy, and I put it upon the long table with a weight on it, to keep the gentlemen off until I have the room in order. A weight of a pound and a quarter has not held it down once. I am considering a half-hundredweight, or a gentleman, whichever the room finds more restful.
+
+  *Rule the Fifth.* No pipes at the long table before noon. *Remark:* The long table is for the reading of the *Journal*, the writing of letters and the composition of verses upon my china, and the smoke gets into all three. After noon the Gentlemen may smoke where they please, and do, and the verses improve, or at any rate grow shorter.
+
+  *Remark upon the Fifth Rule, continued.* There is a taper kept at the Bar for lighting pipes, and it is the Gentlemen’s, and the Gentlemen are to ask for it, and not to come behind the Bar to find it. A gentleman has twice come behind the Bar, found the taper, and lit his pipe before noon, and put the taper back. I know it by the smell of the room, which tells me everything and is never wrong.
+
+  ---
+
+  *Rule the Sixth.* The china stays. *Remark:* This rule was set up by me in the year of the Miscellany, and taken down by me this spring, for a month, at the request of a gentleman of the Customs-House and several others, who wished for the honest can. I had the delf in out of the yard, mended what would mend, and bought new cans of the potter at Temple Back for the rest.
+
+  The cans, which I bought at Temple Back, were stoutly made and very plain, with a band of brown at the lip. The potter, Mr Hobday, wished to know how they had been received. I said they were received with great respect, and set down in the yard with great haste. He said he supposed that was the fate of any honest ware, and asked whether he might have them back. I have told him he may come for them whenever he can find a gentleman to carry them away.
+
+  Within the month the same Gentlemen left verses on the long table, under the cans, begging for the china back: that the delf was thick, that it was cold at the rim, that a man could not think with earthenware at his lip. *Restore the china, host, we humbly pray: the can is honest, but it’s honest clay.* I print their petition beside their complaint, so that both may be read together, which is more than they have done.
+
+  *Of the coffee.* The beans are had of a grocer in Corn Street, and the coffee made fresh each morning, and no gentleman has ever once been served any that was not as good as I could make it, nor praised any that was. A subscriber has asked whether it is the same coffee as before the quarrel. It is. I have told him it is a different coffee, and he finds it much improved.
+
+  *A Notice, not a Rule.* Gentlemen are requested not to hang their hats upon the Rules at the Bar, the hooks provided being sufficient and a good deal more honest. A hat upon a Rule has twice made it a Rule of two minds, and once, upon the Sixth, a rule of no meaning at all. The hooks are by the door.
+
+  The china is back on the shelf, and the cans are in the yard. The subscription to the Miscellany is closed, by me, and the paper at the bar is a penny the sheet, which nobody will pay. The gentleman of the Customs-House drinks from the china every morning and says nothing about it, loudly. That is the end of my Remarks. The Rules hang at the Bar.

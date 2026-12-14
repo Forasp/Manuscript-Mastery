@@ -1,0 +1,82 @@
+schema: 2
+id: the-log-of-the-gwenan
+kind: book
+status: draft
+title: "The Log of the Gwenan, Kept by the Cook"
+title_original: "Journal de bord du Gwenan, tenu par le cuisinier"
+spine: "THE LONG HAUL · THE GWENAN"
+author: "Ronan Le Goff, cook"
+date: { year: 2163, display: "Brest, 2163" }
+
+stratum: 3
+divergence: { year: 2048, point: "Ocean freight goes back to sail, and the sail-lofts learn to call a wind." }
+class: 9
+division: 70
+mark: LEG
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [24, 17, 1.4]
+  mass_kg: 0.38
+  binding: "four galley-logbooks in grease-spotted covers of grown cedar veneer, flexible as card and still faintly scented, the pages ruled in columns for meals and weather; THE LONG HAUL · THE GWENAN stencilled on the spine beside a small edition star, and the week number in arabic on a small tin plate at its head"
+  cover: "A thin, bendable cover of pale cedar veneer whose grain runs in tight living whorls, as if the wood had been grown to the shape of the book rather than cut. It is spotted with grease and ringed where a mug has stood on it, and one corner is scorched brown from a stove. THE LONG HAUL · THE GWENAN is stencilled in black down the spine with a small five-pointed star, and a little tin plate at the head carries the week number."
+  condition: worn
+  colour: "cedar brown"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: map-gallery
+tells: [anachronistic-material, text-rearranges]
+rewrite_of: the-long-haul
+
+text: |
+  *Week 1. Day 1.* Wind natural, west-south-west, fresh. Passed the Goulet at the turn of the tide. The canto-writer, who was not aboard, will say Odile stood at the rail and looked back at her loft. She did. She also stood at the rail on Day 2, and was sick over it. Dinner: lentils and the Recouvrance sausage, for thirteen. The caller ate nothing.
+
+  *Day 3.* Wind called: last Tuesday’s, from a jar. It smelled of the loft and of coffee, as I could have told anyone, since it was my coffee she took up the loft stair that morning. The sounder fell off the shelf into the deep water, and the master said, now the policy runs by the knot. Supper: sardines, the second-best tin.
+
+  *Day 4.* Wind called: a Wednesday in April, from a jar, three hours of it and then a lull while the caller sulked. The bosun said it tasted of onions. It did, a little; a wind keeps something of the street it was bottled in. Dinner: onion soup, for which I was not thanked, having not chosen the onions.
+
+  *Day 6.* The underwriters’ drone found us at noon to count the called knots, and went home disappointed. The mate and the bosun not speaking, over a pair of boots. The caller is better, and has called four winds out of the spring, Tuesdays and Wednesdays, which come in nicely and smell of rain. The crew complain that every day tastes the same. Every day does. I cook it.
+
+  *Day 8.* Wind called, a Tuesday, gentle, with a smell of wet slate. The master put the log-line over the stern for the pleasure of it, and the log said eight knots, and the sounder, which is at the bottom of the sea, said nothing. The mate asked whether that was a called knot or a natural knot, and the master told him that there are no natural knots, only unpaid ones. Supper: omelette, from Brest eggs, so old as to be a matter of faith.
+
+  ---
+
+  *Week 2. Day 9.* Wind called, a March gale out of a jar, which the caller did not want to open and the master did. We made two hundred and ninety miles and sprang a topsail yard. The underwriters pay by the knot. The sailmaker does not, and was up the mast all night, and wants it known. Dinner: stew, thrown overboard by the sea, not by me.
+
+  *Day 10.* The bosun threw a pot of coffee at the bulkhead, and said it was the coffee’s fault. I made another, being the cook. The caller sat up late with the jars, and I saw her through the galley hatch taking each one up to the lamp, reading its label and putting it back. She will not open one until the master asks. She says a wind let out for want of anything better is a bad bargain with the weather.
+
+  *Day 12.* Passed the Azores to the north: a grey lump on the horizon that the master said was Flores and the bosun said was a cloud. The jars are going down. Odile counts them in her bunk at night; the bulkhead is thin. Eleven left, she says, and then ten, and then eleven again. She is counting one she does not mean to open.
+
+  *Day 14.* Wind none. The sea flat as a plate, and the colour of one. This is the calm west of the islands that the old masters crossed by luck and we cross by jar. The caller let in a Thursday in May. It blew an hour and lay down. She says winds do not like it out here. The mate says the underwriters do not like it either.
+
+  *Day 16.* Wind called, the second Wednesday of April, which blew well and sounded pleased with itself. We did sixty miles in six hours, and the underwriters’ drone, which had come to count them, left before the end, perhaps to report. The caller says this is the last of the spring. I say this is the last of the sausage. We are both correct. Supper: rice, with the sausage in thin coins, as one tips a waiter.
+
+  ---
+
+  *Week 3. Day 17.* Wind none. The caller has used the last of the spring. The mate has written to the rue de Siam to ask whether they will pay on natural wind if any comes, and they have answered, by the satellite, that there is none in the policy. Supper: rice and the end of the sausage. The crew are quarrelling about whose turn it is to quarrel.
+
+  *Day 18.* Wind none. The crew have taken to playing cards for the washing-up, and the washing-up has taken to winning. The sailmaker mended a staysail that did not need it. The master walked the deck all afternoon and stopped each time at the stern, as if he had left something behind. It is a long way from Brest to go back for something.
+
+  *Day 19.* Wind none. Sardines, the last good tin. The caller has been at the rail since dawn, calling nothing. The mate says the underwriters will not pay for an uncalled wind. She says she knows. *Day 20.* Wind none. Tonight she came to the galley with a jar I had never seen, and asked for a knife.
+
+  The wax was old and brown and hard as a boot-heel. The label was in a hand like a spider walking: *14 mars 2103 — mon premier jour*, my first day. I said, that is not one of yours. She said no, it was Madame Roux’s, the day she first climbed the loft stair, and the canto-writer could keep the shelf. I gave her the knife.
+
+  ---
+
+  *Week 4. Day 21.* Wind old, north-east, very light. It came in at the galley porthole before it found the sails, and smelled of a pipe, and of a dog, and of a coffee nobody makes any more, with chicory in it. The caller sat down on my flour sack and laughed. I had not heard her laugh before. It is not a sound I would have guessed.
+
+  *Day 22.* Wind old, north-east, light. The crew ask what it is and I say it is a wind, and they ask whose, and I say that is not the cook’s department. The bosun put his face into it at the rail and said it smelled of his grandmother’s kitchen, in a town he has never been to. The mate has not written to the rue de Siam today. He sits with his pen and watches the sails fill, which for the first time in a week they do.
+
+  *Day 24.* Wind old, north-east, steady, four knots, never more and never less, by day and by night. The master says no called wind holds three days. This one has held four, as if it had all the time in the world, which I suppose it had. The mate has written again to the rue de Siam, asking what a sixty-year-old wind is. They have not answered.
+
+  *Day 26.* Wind old, north-east, four knots. The sea has gone a deep blue, the blue of the underwriters’ policy, and the flying-fish have come, which the master says have nothing to do with the wind and the caller says have everything to do with it. I fried six. They were very good. Odile ate two, and said they were the first thing she had tasted since the Azores.
+
+  *Day 28.* Raised Martinique at dawn. The old wind brought us in to Fort-de-France at four knots and laid us alongside, and then went off over the town, the way an old woman leaves a party. Odile has put the empty jar on my shelf, with the spices. She says it is mine now. I do not know what it would do. It has already done it.
+
+  *Day 29.* Fort-de-France. The underwriters’ man was on the quay with a clipboard and an umbrella, and asked how many knots had been called. The master said as many as the policy allowed, and that four days of the passage had been nobody’s. The man wrote that down, and asked where it was to be entered, and nobody could tell him. I went ashore for mangoes and came back with a bag, and the sea was exactly where we had left it.
+variants:
+  - paragraph: 14
+    text: |
+      The wax was old and brown and hard as a boot-heel. The label was in a hand like a spider walking: *14 mars 2103 — mon premier vent*, my first wind. I said, that is not one of yours. She said no, it was Madame Roux’s, the day she first climbed the loft stair, and the canto-writer could keep the shelf. I gave her the knife.

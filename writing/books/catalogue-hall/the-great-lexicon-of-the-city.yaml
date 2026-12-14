@@ -1,0 +1,66 @@
+schema: 2
+id: the-great-lexicon-of-the-city
+kind: book
+status: draft
+review: [greek-reader, turkish-reader]
+title: "The Great Lexicon of the Queen of Cities"
+title_original: "Μέγα Λεξικὸν τῆς Βασιλευούσης"
+spine: "THE CITY"
+author: "the Imperial Press of the Chalkoprateia"
+date: { year: 1590, display: "Constantinople, 1590" }
+
+stratum: 2
+divergence: { year: 1453, point: "The last assault on Constantinople fails in May 1453; the siege is lifted, and the Empire of the Romans endures." }
+class: 0
+division: 50
+mark: LEX
+form: ""
+
+language: greek
+physical:
+  dimensions_cm: [24, 17, 6]
+  mass_kg: 1.4
+  binding: "Byzantine-style binding: wooden boards covered in dark red goatskin, blind-tooled with interlace, the spine flat with raised headbands; two brass clasps on plaited leather; printed in a handsome Greek type in two columns, with red initials"
+  cover: "A thick volume in dark red goatskin over wooden boards, blind-tooled with a lattice of interlacing bands around a central lozenge. In the lozenge, stamped in faded gilt, a printer’s mark: a short chain of three links. Two brass clasps on plaited thongs, one broken. The spine is lettered in small gilt Greek capitals, and the head and tail are bound with bands of coloured thread."
+  condition: worn
+  colour: "dark red"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: catalogue-hall
+tells: [imprint-wrong]
+
+text: |
+  *The Great Lexicon of the Queen of Cities, in which are set down, in the order of the letters, all things belonging to the City and to the Empire of the Romans. Volume the second. Printed at the Imperial Press in the Chalkoprateia, in the year of the world 7098, which is the year of Christ 1590.*
+
+  ---
+
+  **CHAIN, THE GREAT.** A chain of iron links, each the length of a man’s forearm, floated on baulks of timber across the mouth of the Golden Horn, from the Tower of Eugenios to the sea wall of Galata. It was last drawn across in earnest in the spring of 1453, when the Sultan Mehmed, the second of that name, could not break it, and so had his ships hauled overland on greased rollers behind Galata and launched into the Horn: a feat much admired by everyone except those who watched it from our walls. Six links of it hang in the Hippodrome at a height convenient for children, who are lifted up to touch them for luck.
+
+  **CISTERNS.** Beneath the City lie more than a hundred, roofed in brick and carried on forests of marble columns, into which the water of the aqueduct of Valens is led from the hills. In every siege the City has drunk from them, and in every peace forgotten them. The greatest, near the Hippodrome, is called the Basilica by the learned and the Sunken Palace by the children, and is rowed across, at the festivals, by anyone who can find a boat.
+
+  **GALATA.** The town of the Genoese across the Horn, which has kept its own walls, its own tower, its own podestà and its own opinion of everybody since the days of Michael Palaiologos. In the siege of 1453 it declared itself neutral and sold to both sides, as the Genoese will. Its people are not much liked in the City, and they are not asked to leave.
+
+  **GOLDEN GATE.** The ceremonial gate at the southern end of the land walls, raised by the Emperor Theodosius and gilded by his successors, through which emperors enter the City after victory. It has been shut to ordinary traffic since before the memory of anyone’s grandmother, and opens on the Day of the Walls, when the whole City goes through it together, in the wrong order, to begin its walk. A small door beside it serves the rest of the year.
+
+  **HORN, THE GOLDEN.** The inlet of the Bosporus that forms the City’s harbour on the north: some four miles long, shaped like a ram’s horn, and so deep at the quays that ships may tie up at the doors of the warehouses. The Chain closes it, the Genoese of Galata overlook it, and a bridge of boats crosses it whenever anyone has the patience to build one. It is named for the colour of the water at evening, and for what is landed on it by day.
+
+  **HIPPODROME.** The great racecourse beside the palace, a quarter of a mile long, where the City still holds its chariot races on the festivals and its fairs on the days between. Down the middle stand the obelisk of Theodosius, the three-headed bronze serpent brought from Delphi, and a pillar of stone sheathed in bronze. The six links of the Great Chain hang at the southern end, and are worn bright at a child’s height by the hands that touch them for luck.
+
+  **HYPERPYRON.** The gold coin of the Empire, struck at the Imperial Mint since the days of the Komnenoi, and the soundest money in the world, as every merchant between Venice and Trebizond will say with a hand on his purse. The mint-masters assay every batch against the standard and publish the result, which the Italians find unnatural. A hyperpyron paid in Cairo or in London is received without being bitten, and the City regards this as the least it is owed.
+
+  ---
+
+  **KERKOPORTA.** A small postern in the land walls by the palace of Blachernae, long disused. On the night of the twenty-eighth of May, 1453, it was found unbarred, through whose fault was never settled, and was barred again by a Genoese captain and three of his men a quarter of an hour before the enemy came to try it. It has been walled up since. *To leave the Kerkoporta open* is said in the City of any great work undone by one small carelessness; *to bar the Kerkoporta*, of the small care that saves everything. Schoolboys are made to write out both.
+
+  **MAY, THE TWENTY-NINTH OF.** The Day of the Walls. On this day in 1453 the general assault was broken at the Gate of Saint Romanos, where the Emperor Constantine Palaiologos held the breach until sunrise beside Giustiniani and his Genoese; Giustiniani was struck in the arm and would not be carried from the wall. The Sultan’s army drew off, and the siege was raised on the first of June. Every year on this day the whole City walks the land walls from the Golden Gate to the Horn, and at each tower the oldest person present is asked to name the men who held it. The Emperor Constantine lived to be very old, and was never once heard to speak of the day.
+
+  ---
+
+  **PRESS, THE IMPERIAL.** Set up in the Chalkoprateia in 1476 by printers brought from Venice at the Emperor’s charge, so that the books of the Romans should be printed by Romans, in the City of the Romans, and no longer by Italians who cannot read them. It has printed the Suda, the poets, the historians, the Fathers, and the present Lexicon, in six volumes. Its mark is three links of the Great Chain.
+
+  **SUDA, THE.** The great lexicon of the old Greek world, compiled by scholars of the City in the tenth century, and printed at the Imperial Press in two folio volumes, with an index which the compilers of the present work have been glad of. Its name is held by the learned to mean a stronghold, and by the unlearned a ditch, and both are right, since it has defended many a scholar and buried many a student.
+
+  **VENICE.** The Republic of the lagoon, our oldest ally and our most expensive. Its merchants hold a quarter on the Horn beside the Genoese, with a church, a bakery and a magistrate, and the first printers of the Imperial Press came from its workshops. The Venetians held their own tower in the siege, and have told the story ever since, each time with a few more ships.
+
+  **WALLS, THE LAND.** An inner wall with its towers, an outer wall, and a ditch before them, four miles from the Golden Gate to the Horn, raised in the reign of Theodosius and mended by every emperor since. They have never been carried by assault, and the City regards this as a fact about the walls and not about the City, which has enough to be proud of.

@@ -1,0 +1,29 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_WaterCan",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.08,
+        0.16,
+        0.215
+      ],
+      "pos": [
+        0.0,
+        0.16,
+        -0.105
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

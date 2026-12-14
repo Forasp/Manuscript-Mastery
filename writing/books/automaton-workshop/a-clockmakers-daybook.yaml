@@ -1,0 +1,53 @@
+schema: 2
+id: a-clockmakers-daybook
+kind: book
+status: draft
+title: "Daybook of Thomas Jarrow, Clockmaker"
+spine: "DAYBOOK · JARROW · 1771"
+author: "Thomas Jarrow, Clock and Watch Maker"
+date: { year: 1771, display: "Lancaster, 1771" }
+
+stratum: 0
+class: 6
+division: 44
+mark: JAR
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [20, 12.5, 2]
+  mass_kg: 0.3
+  binding: "rough reversed calf over pasteboard, ledger-ruled laid paper with a red money column down each page, entries in brown iron-gall ink; a loop of the same calf at the head to hang it on a nail"
+  cover: "A narrow, workaday daybook in rough suede-like calf the colour of a fox, darkened and polished at the lower edge where it was taken down from its nail and put back a thousand times. A loop of leather at the top. On the front, cut into the leather with a penknife rather than tooled: T J 1771. A small brass watch-key is tied to the loop with a bit of black thread."
+  condition: worn
+  colour: "fox brown"
+
+length: excerpt
+yield: { read: 2, shelve: 1 }
+room: automaton-workshop
+tells: [imprint-checks]
+
+text: |
+  *Daybook. Thomas Jarrow, Clock and Watch Maker, Church Street, Lancaster. 1771.*
+
+  Mar. 4. Mr Satterthwaite’s eight-day clock. New gut line. 3s. 6d. Says it gains. It does not gain. He loses.
+
+  Mar. 19. Watch for a drover from Kendal, glass cracked. Fitted, 1s. Paid in cheese.
+
+  Mar. 30. A watch for the Cockerham carrier, the case dented and the balance-spring bent where he sat on it. Straightened, 2s. He says he will carry it in his hat from now on. I said a hat was where it would be sat on next.
+
+  Apr. 2. Mr Hornby, the ship-chandler on St George’s Quay, brought a ship’s clock off the Jamaica brig, rusted in every pivot. The salt had got into it as sugar gets into a cup. Cleaned and oiled, 8s. He wants a new case of teak made, and I told him a joiner was wanted for that, and not a clockmaker. He called me a poor salesman. I said I was a good clockmaker, and he might choose which he preferred.
+
+  Apr. 11. The widow Rigg, Penny Street. Asked would I stop the hall clock at the hour her husband went, which was twenty past four, and could it be done without harm. Took off the weight, set the hands, laid the pendulum in the case. Asked what she owed. Nothing. Told her when she wanted it going again to send the girl, and I would come and set it by the church.
+
+  May 14. Took a boy on trial, Daniel Fell, the miller’s youngest, thirteen, with clean hands, which I had not expected. First day: sweep the floor, file a blank, and sit still. He asked what the sitting still was for. I said it was the hardest part of the trade, and that he would find it out by Michaelmas.
+
+  Jun. 20. Up the Priory tower with the sexton to look at the church clock, which has lost a quarter of an hour since Whitsun. A worn tooth in the going train, and nothing to be done on the day. I wrote down what it wants. The churchwardens will consider it at their next meeting, and at the one after, and so on.
+
+  Jul. 9. Mrs Thornber of Castle Hill brought her late father’s silver watch, a pair-case, to be valued for the sale. It is a London watch of the best sort and worth eight guineas to a buyer who knows. I told her so. The auctioneer had told her five, and she went away to consider which of us to believe.
+
+  Aug. 12. Assize week, and the town full to the doors of the Castle. Sold four watch-glasses, a chain, and a pair of spectacles to a juror who had left his in Preston. Mended a lawyer’s repeater between the first and second days of a trial, so that, he said, justice might not be kept waiting by his pocket. He paid at once, which I note as unusual in that profession.
+
+  Sep. 24. The first cold morning. The shop door sticks, the oil thickens, and every clock that comes in complains of it. Charged Mr Bleasdale of the Lune mill 5s. for cleaning his regulator, and he asked why it was dear. I laid the wheels out for him in a dish and he paid.
+
+  Oct. 2. Sent for by the widow Rigg. Set the clock going by the church. Nothing owed on that either. She said the house had been very quiet.

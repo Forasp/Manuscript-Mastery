@@ -1,0 +1,29 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_SM_Ceiling_Beamed_2m",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        1.0,
+        0.175,
+        1.0
+      ],
+      "pos": [
+        0.0,
+        -0.075,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

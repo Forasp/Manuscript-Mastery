@@ -1,0 +1,70 @@
+schema: 2
+id: the-leaf-tablets-of-vindolanda-3
+kind: book
+status: draft
+title: "The Leaf-Tablets of Vindolanda, Part III: Letters to the Commandant"
+spine: "VINDOLANDA"
+author: "the household and garrison of the commandant’s house at Vindolanda"
+date: { year: 112, display: "Vindolanda, c. 112 CE", approx: true }
+
+stratum: 0
+class: 9
+division: 47
+mark: VIN
+form: t
+
+language: latin
+physical:
+  dimensions_cm: [9, 20, 2]
+  mass_kg: 0.08
+  binding: "none: twenty packets of leaf-tablets, each a few thin slivers of pale birch and alder wood the size of a postcard, written in ink in Roman cursive, scored down the middle and folded in two with the address on the outside; the letters from abroad on a darker, closer-grained alder, and the commandant’s drafts in his own large hand; for art each packet lies in a small bag of soft leather, its mouth folded over and pinned, and is tagged VINDOLANDA, the volume numeral (III.1 to III.20) written on the outside leaf"
+  cover: "A little packet of wafer-thin wooden leaves folded once down a scored line, one of them darker and finer than the rest, as if it came from further away. On the outside, an address in brown-black ink: to the prefect, at Vindolanda. Inside the fold, a second hand, large and untidy, has filled a leaf with a draft and crossed out a line. The packet sits in the mouth of a small bag of soft leather, and a scrap of bark is pinned to the bag with a word on it."
+  condition: worn
+  colour: "tan"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+set: { id: the-leaf-tablets-of-vindolanda, index: 3, of: 3 }
+room: tablet-vault
+tells: [imprint-checks]
+
+text: |
+  Tettius Gallus to Sabinius Pudens, prefect, greeting, from Cataractonium. I have your order for hides and forty cloaks, and I would send them tomorrow if your road let me. The last two wagons I sent each broke an axle below your hill, and the drivers say the bog has a mind of its own. Mend the road and I will send the hides.
+
+  *A draft, in the prefect’s hand.* Pudens to Tettius Gallus, greeting. The road is mended, with gravel, as far as the burn. Beyond the burn it is the governor’s road, and the governor’s bog. Send the hides to the burn and my wagons will meet them. The cloaks you may send by any road you like, since they were wanted at the Kalends.
+
+  Tettius Gallus to Sabinius Pudens, prefect, greeting. The hides went to the burn on the day you named, and your wagons met them there, and nobody put a wheel in the bog. You wrote that the road was mended as far as the burn, and so it was: I walked it, and it is the first road in this province that did not try to keep my boots. Send me the receipt, and I will send the cloaks by the south road, since the north road has made its point.
+
+  *A draft.* Pudens to Tettius Gallus, greeting. The receipt is sent: hides as ordered, and one more, which I did not order and have kept, because it is better than the others. Send the cloaks by the south road, and keep your boots. I thank you for walking the gravel; most men only complain of it.
+
+  Gnaeus Allius to his Pudens, greeting, from Colonia. I am retired, and fat, and I have a vineyard that faces the wrong way. Do you remember the winter on the Danube when the ink froze and we wrote the reports in charcoal on a plank? I tell my grandsons it was colder than Britain. Tell me that is true, and lie if you have to.
+
+  *A draft.* Pudens to Gnaeus Allius, greeting. It is not true. The ink here does not freeze, because it is always too wet to. I have two boys, a wife who runs the fort better than I do, a cohort of Tungrians who complain in three languages, and a bath that is hot. Face the vineyard the other way. Farewell, old friend.
+
+  Gnaeus Allius to his Pudens, greeting. You lied well, and my grandsons are satisfied that Britain is wetter than the Danube and that their grandfather was braver than he was. I have turned the vineyard round as you advised. The vines have sulked for a season and are now putting out leaves on the side that faces the sun. Write to me in the spring, and tell me what the Tungrians complain of in the third language.
+
+  *A draft.* Pudens to Gnaeus Allius, greeting. The third language is the one they use when they are happy, and it has no words for complaint, which is why I cannot translate it. I am glad about the vines. Do not tell the grandsons about the bath; the truth would ruin your account.
+
+  Saturio, centurion at the outpost on the hill, to his prefect, greeting. The beer sent up this month is thin as rain and tastes of the barrel. The men drink it and say nothing, which is how I know it is bad. I ask that the outpost’s beer come from the brewer’s first brewing, and not his last, as it used to.
+
+  *In the prefect’s hand.* I asked the brewer. He says the barley is the same and the brewing is the same, and the barrel was washed. I tasted it myself. It is thin. The brewer is to send the outpost his first brewing, and carry it up the hill himself, and drink a cup with the centurion in front of the men.
+
+  Mansuetus the brewer to the prefect, greeting. I carried the first brewing up the hill myself, as you ordered, and drank a cup with the centurion in front of the men. He said it was good, and said it twice, which is how I know he lied once. The men drank the rest without being told to, and the outpost shall not have the last of the brewing again, from me or from anyone in my employ.
+
+  *In the prefect’s hand.* Good. The centurion’s opinion of beer is not to be trusted, but the men’s is. Send up the first brewing every month, and let the thin barrels go to the road party, who are used to it. Tell your apprentice that a barrel is not washed because it has been rained on.
+
+  Senovir, at Atuatuca, to Gaius Sabinius Pudens, prefect, greeting. You will remember me: I held your horse at Novaesium, and you paid me too much. My son Tasco is now in your cohort, and I sent him off with the spring recruits and two pairs of thick socks his mother made. Is he wearing the socks? He writes that he is. He said that as a boy, too.
+
+  *A draft.* Pudens to Senovir, greeting. I remember the horse, and I remember that it bit you. I have seen your son. He is a good soldier, and he is wearing one pair of the socks. The other pair is on the centurion Saturio, who was cold at the outpost, and whom Tasco likes. Tell his mother they are very good socks.
+
+  Tasco, soldier of the century of Saturio, to the prefect, greeting. My father writes to ask whether I am wearing the socks, and I am, one pair of them. I ask leave to write to him myself and not through the prefect, so that he need not be answered in a draft. He will want to know that the centurion is wearing the other pair, and I do not know how to say it.
+
+  *A draft.* Pudens to Tasco, greeting. Write to your father yourself; the post is not a favour I keep for officers. Tell him the socks are good, that the cold is not as bad as he fears, and that you are well fed. Tell him also about the centurion’s socks, in your own words, since the story is better in them.
+
+  Secundilla to her brother Pudens, greeting. Fabia has been with me at Coria a month and will not tell you, so I will. She is well, she is bored, and she misses her own kitchen, though not her own cook, who has written to her twice to say that the hens are back in the bath-house. Send for her before the road goes bad.
+
+  Fabia to her Pudens, greeting. My sister has written to you, I know, because she told me what she said. It is all true but the kitchen. I come back at the Kalends of October with the Coria cart, and with rose-slips from her garden again, because the frost has had two more of ours.
+
+  Tell Aprilis I am coming, and that the hens are to be out of the bath-house before I am. Tell the boys to wash. Tell the cohort nothing; they will know. Look after yourself, which you do not do, and wear the cloak my mother sent. Farewell, dearest.
+
+  *A draft, the last on the leaf.* Pudens to his Fabia, greeting. The hens are out. The boys are washed, or wet. The cohort knows. I will meet the cart myself beyond the burn, in the governor’s bog, in your mother’s cloak. Farewell, dearest of all.

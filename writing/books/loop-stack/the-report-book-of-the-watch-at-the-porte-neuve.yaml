@@ -1,0 +1,79 @@
+schema: 2
+id: the-report-book-of-the-watch-at-the-porte-neuve
+kind: book
+status: draft
+title: "The Report-Book of the Watch at the Porte Neuve"
+title_original: "Livre de rapports du poste de la Porte Neuve"
+spine: "GUET"
+author: "the sergeants of the Watch, Geneva"
+date: { year: 1816, display: "Geneva, the Porte Neuve, 1816 (a middle copy)" }
+
+stratum: 4
+class: 3
+division: 20
+mark: WAT
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [30, 20, 2.4]
+  mass_kg: 0.55
+  binding: "a guard-post’s report-book of twenty gatherings in brown sheepskin, each night’s report headed with the date and the sergeant’s name and written in several hands, some careful and some not; each volume a gathering, numbered at its head"
+  cover: "Brown sheepskin, greasy and darkened at the edges from many hands, scorched at one corner where it has lain too near a lantern, GUET burnt deep into the front. A rime of frost-white bloom along the edges, thick and unmelting, even where the leather is warmest."
+  condition: worn
+  colour: "brown"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: recursive
+    trigger: carry
+    ends: counter:fasten
+    note: "Put it down and it is back where you lifted it, on the guard-room table. Fasten it, and it stays put."
+yield: { read: 3, shelve: 1 }
+room: loop-stack
+found_in: dream-gallery
+tells: [recursive]
+
+text: |
+  *Report-book of the post of the Porte Neuve, opened the night of the second of January, 1816. Sergeant Crottet.* Gate shut at dusk. Snow deep on the bastions and the Plainpalais white to the Arve. A new book, the last being gone with the rest of the year’s writing. Agreed by the guard: the reports to be written as before, the night’s business and nothing else.
+
+  Night of the twenty-sixth of January. Corporal Ramu. Gate shut at dusk. The wine-carter from Carouge, whose dog follows him as far as the ditch and no farther, was let in at eight and given a place by the stove for his boots. The dog sat outside the wicket and was let in too, by general feeling. Entered: carter, dog, boots, no complaint.
+
+  Night of the fourteenth of February. Gate shut at dusk. The Nyon carrier let in at nine; his lantern out; we lit it from ours. Sergeant Pochon went down to the Corraterie early to wait for the Mottu girl, who goes out after her cat every year and is found crying on the bastion. Found early. The cat also.
+
+  Night of the twenty-ninth of February. The extra night of the leap year, which the watch has never liked, since a man who has counted his nights to the thaw is cheated of one. Sergeant Crottet. Gate shut at dusk. Frost. Entered: the extra night, and nothing in it.
+
+  Night of the fourth of March. Sergeant Crottet. Gate shut at dusk. Went early to the stable of the inn below the Corraterie and took the groom’s lantern out of the straw, where he sets it down, and stood it on the stones of the yard. No fire. The groom was offended, and asked how we knew. We said it was a guess.
+
+  Night of the twentieth of March. Sergeant Pochon. Rain. The Lancy carter came up from the Plainpalais with firewood, in the dark, as every year. We met him with a lantern at the bend above the ditch and walked at his horse’s head to the gate. He said he could have done it himself. Entered: carter in, horse dry, firewood dry.
+
+  Night of the third of April. Old Burgat the tinsmith sings on the bastion on this night every year, on his way home, very loud. Corporal Ramu met him at the inn door and walked him home by the lower road, where nobody minds. He sang there instead. Entered: no complaint.
+
+  Night of the eleventh of April. A drover with six beasts from the Pays de Gex, late at the gate, and the beasts very thin. We lit him in with our lantern and walked at the head of the first. He asked the road to the market. We told him, and told him the price of hay there, which was more than he wished to know. Entered: drover in, beasts in, no complaint.
+
+  Night of the twenty-second of May. Rounds of the bastions; frost on the grass of the ramparts, in May. A man of Savoy at the gate after dusk, with a child, no papers, walking to find work. Let in by the wicket, with a loaf and a word for the inn. He comes every year. The child is no bigger.
+
+  Night of the fourth of June. Rain at dusk and a wind off the Salève. The ditch at the bend overflowed, and the planks were laid over it by Corporal Ramu before the carters came, and taken up again by the same hand when they had gone. Entered: planks, laid and lifted. The sentry on the bastion complained of his boots and was told it was a fine night for boots.
+
+  Night of the fifteenth of June. Rain. The lake high below the town, the lower streets wet. Rounds by the Corraterie in water over the shoes. Corporal Ramu says he has never been so wet, and he has been exactly this wet on this night every year. The lanterns relit, each from the guard-room’s, as the rain puts them out.
+
+  Entered at Sergeant Pochon’s request: that what we do is like darning a stocking that will be as full of holes as ever on the first of January, and that he darns it anyway, because it keeps the foot warm until then.
+
+  Night of the second of July. Sergeant Crottet. Gate shut at dusk. Rain. The apprentices of the Corraterie came past singing, wet to the skin, and were told by the sentry to sing lower. They sang lower, and then louder at the corner, out of earshot, and were heard for some time. Entered: apprentices, wet.
+
+  Night of the sixteenth of July. The gate crowded at dusk with women asking whether it was true that the sun would go out on Thursday. Sergeant Crottet said the watch had been told nothing of it, and that the gate would be shut at dusk, sun or no sun. They went home saying they had only asked. Entered: women, civil; the gate shut at dusk.
+
+  Night of the twenty-sixth of August. Sergeant Crottet. We were early at the door of the inn by the bastion, and there was no brawl. There was one at the Corraterie instead, between the same two men, about the same thing, a little later. Entered: brawl, small. The two men walked home with us, by different sides of the street.
+
+  Night of the tenth of September. First fire in the guard-room stove. Corporal Ramu laid it and lit it from the lantern, and it drew well at the first trial. Old Burgat came to the door to say it was early for a fire. We said it was a cold year. He said it was always a cold year, and stayed to warm his hands.
+
+  Night of the fifth of October. Sergeant Pochon. Gate shut at dusk. A household of Carouge came in by the Plainpalais road, very late, with its bedding on a cart and the children asleep on the load, to be on the city’s side of the line before the day. We let them through the wicket, the cart last. Entered: cart, children, a bed-frame, and the lanterns lit from ours.
+
+  The day of the handing-over at Carouge, in October. People of Carouge came in at the gate in their best clothes, to see the city they now belong to; the gate stood open past dusk for them, by order. They went home with their lanterns lit from ours, saying the city was smaller than they had thought.
+
+  Night of the nineteenth of November. Gate shut at dusk. Frost. Old Madame Gonin comes to the gate every winter night to ask whether it is shut. Tonight Corporal Ramu went to her door first and told her it was. She came to the guard-room anyway, to be told again, and sat by our stove a while.
+
+  Night of the twelfth of December. The Escalade night. Gate shut at dusk, early, by custom. The processions of the town went by inside the walls with their lanterns, and we heard the drums come down from the Fusterie and the long song, which carries. Corporal Ramu stood at the wicket and sang the verses he has. Entered: the town keeps the night, and the watch keeps the gate.
+
+  Night of the twentieth of December. Sergeant Pochon. Gate shut at dusk. Snow. The Mottu girl came to the guard-room with her cat in her shawl, to thank the sergeant in advance for February. He said it was nothing yet. She said she knew, and would thank him again then. The cat would not be thanked. Nothing else to report that we did not expect.

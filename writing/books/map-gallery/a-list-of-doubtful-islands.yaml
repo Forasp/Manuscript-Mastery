@@ -1,0 +1,75 @@
+schema: 2
+id: a-list-of-doubtful-islands
+kind: book
+status: draft
+title: "A List of Doubtful Islands, Rocks and Shoals, with the Reasons for Removing Them from the Chart"
+spine: "MALLENDER · DOUBTFUL ISLANDS"
+author: "Captain Horatio Mallender, master mariner"
+date: { year: 1875, display: "London, 1875" }
+
+stratum: 0
+class: 9
+division: 90
+mark: MAL
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [19, 12.5, 1.5]
+  mass_kg: 0.3
+  binding: "four slim octavos in dark blue cloth over boards, a blind-stamped anchor on each front, the leaves ruled into four columns headed name, position, first reported and reasons; MALLENDER · DOUBTFUL ISLANDS in gilt on the spine, and the part numeral in roman on a small gilt plate at its head"
+  cover: "Dark blue cloth faded to slate along the top edge where a window has caught it for years, with a small anchor pressed into the front without gilt, so that it shows only when the light lies across the board. The corners are bumped soft. A pale ring where a wet glass was set down. Inside the front board, a ship-chandler’s ticket from Wapping."
+  condition: worn
+  colour: "dark blue"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: map-gallery
+tells: [imprint-checks]
+
+text: |
+  *A List of Doubtful Islands, Rocks and Shoals now standing on the Charts, with the Positions given for them, their Reporters, and the Reasons for removing them. Compiled by Captain H. Mallender, forty-one years at sea, for the use of masters and the consideration of the Hydrographer.*
+
+  I have spent a good part of my life looking for things that were not there. Every master has. A chart is a list of promises made by men who were usually tired and often wet, and most of them have been kept. This book is about the others. I do not mock the reporters. I have reported a rock myself, and shall come to it.
+
+  **PEPYS ISLAND.** Lat. 47° S. Reported 1683 by Cowley, who said it had a harbour fit for a thousand sail. Looked for by Byron, 1764, and by several since. Not found. I recommend removal, with regret: a harbour fit for a thousand sail is a fine thing to have on a chart, even if one cannot go there.
+
+  **THE ISLE OF DEMONS.** Lat. about 51° N, off the north of Newfoundland. On the French charts from 1542, where it is the place of horned and winged beings who tormented a gentlewoman put ashore there by her commander for her conduct. No navigator has found the isle, though several have found the demons, in fog, and called them by other names. I advise removal. I have been in those waters in a fog, and should not like the island to go on being looked for by anyone not already there.
+
+  ---
+
+  **FRISLAND.** Lat. 61° N, south of Iceland; on the old charts larger than Ireland, with towns. First drawn at Venice in 1558, from letters a century and a half old, by men who may have been to Iceland and may have been to the Faeroes and seem to have been to both at once. Not found. It has been dwindling ever since, as a place does that nobody visits. Remove it, and its towns.
+
+  **BUSS ISLAND.** Lat. about 57° N, between Ireland and Greenland. Reported 1578 by the buss *Emmanuel* of Bridgwater, which coasted it two days. Since then it has been an island, a sunken land, a shoal and a sounding, in that order, going down gently on paper over two hundred years. I sounded the place in 1851 and found no bottom. It has had a long sinking. Let it rest.
+
+  **THE AURORA ISLANDS.** Three, Lat. 53° S, between the Falklands and South Georgia. Reported 1762 by the ship *Aurora*, and surveyed very handsomely by a Spanish corvette in 1794, with drawings. Looked for by Weddell and by many sealers, who would have found them if anyone could, there being seals in the question. Not found. I recommend removal, and that the drawings be kept.
+
+  **MARIA THERESA REEF.** Lat. about 37° S, Long. 160° W. Reported 1843 by the ship of that name, whose master saw breakers in a quiet sea and lay off all night. Looked for in 1850, 1856 and since, by vessels with leads and patience, in water of more than a thousand fathoms. A reef that stands on the chart in water so deep has been lent a great deal. Remove it, and send the master my respects. He did what a careful man does, which is the whole of seamanship.
+
+  ---
+
+  **SAXEMBERG.** Lat. 30° S, Long. 19° W. Reported 1670 by a Dutch master, who drew it with a peak in the middle like a hat. Seen again, it is said, in 1804 and 1816, each time by a ship that could not stop. Looked for by many that could. An island seen only by ships in a hurry is a particular kind of island. I have known masters of that kind. Remove.
+
+  A word on what the reporters saw. In 1853, off the Cape Verdes, I passed through a field of floating pumice some nine miles across, grey and dry and so thick that the ship hissed through it, and a passenger who had read of Saxemberg asked me whether he might go ashore. Pumice, weed-banks, dead whales, the backs of whales not yet dead, ice and the shadows of cloud lying on the sea at evening have each made an island and been entered in a log. The reporter is not a fool. He is a man who has seen a thing that looks like land, and had nobody beside him to say that it was not.
+
+  **BRASIL ROCK.** Lat. 51° N, west of Ireland. The last of a great island of that name that once lay round and green on every chart of the Atlantic. The island went some while ago; the rock has held on, as rocks do. Several ships have sailed over its position without touching. I am told it is to go. I shall miss it. It was something to keep a lookout for.
+
+  **BERMEJA.** Lat. about 22° 30′ N, Long. about 91° 20′ W, in the Gulf of Mexico, west of the Alacranes. A small red island, so called from its colour, named by the Spanish pilots of the sixteenth century and set down by every chart-maker for three hundred years. Sought by Spanish cruisers on several occasions, who found the sea there as deep as anywhere. It has been said to have sunk and said never to have been; both are reasonable. I recommend that it come off with the next Gulf chart, and that it be taken off gently, for a red island is not an easy thing to have invented.
+
+  Let it be said how an island stays. A chart-maker in Amsterdam, or Paris, or Wapping, does not go to sea; he takes the last chart and corrects it by the latest report, and where there is no report to correct it by he leaves it be. An island drawn by one man and copied by three becomes an island drawn by four, and four is an authority. I have seen a shoal copied from a Dutch chart of 1680 into an Admiralty chart of 1840, with not a soul between the two having seen it, and with the soundings improved.
+
+  When I am asked to judge an island I put three questions to its report. Who saw it, and from what, and in what weather? What else did he see that day, and was that there? Has any man gone back, with a lead and no hurry, and come away with a different answer? An island that passes the first two and fails the third is not necessarily gone; it has only not been visited by anyone with an interest in finding it. An island that fails the first two I remove with a clear conscience and my hat off.
+
+  The Hydrographer may strike out what he pleases, and I have given him reasons enough. But a chart is not only a list of what is there. It is a list of what a careful man thought he saw, and some of those men were careful. I have not the heart to strike the following, and say so, so that nobody thinks I overlooked them.
+
+  **SAN BORONDÓN.** Lat. about 29° N, west of the Canaries. The island of St Brendan, seen at evening from the heights of Palma and Hierro, long and blue with a cloud at one end, by people who say they have seen it all their lives. Three expeditions were sent after it, in 1526, 1570 and 1721, and each came home with a fine report of the sea. The Canary people have always considered it a fact, as one does a neighbour who is often out. I will not strike it. A thing seen from the shore by honest folk for four hundred years has a claim that a chart ought to hear, if only in the margin.
+
+  **ANTILLIA.** Lat. about 35° N, Long. about 30° W, west of the Azores. The Isle of the Seven Cities, a long square island on a Venetian chart of 1424, where a bishop of Portugal was said to have fled from the Moors with his flock and burned the ships behind them. Not found, though many looked, and the name has gone out into the world and stuck to a whole archipelago in the west. I leave it. It is the one island on this list that was never meant to be reached, only to be somewhere that people might have gone.
+
+  ---
+
+  **DOUGHERTY ISLAND.** Lat. 59° S, Long. 120° W. Reported 1841 by the master of the *James Stewart*, who called it five miles long and white with snow; seen again in 1859 by a master who nearly ran on it in fog, which is the most persuasive way to see an island. Not found since. Two masters are better than one. Leave it, and give it a wide berth. It costs nothing.
+
+  **EMERALD ISLAND.** Lat. 57° S, south of Macquarie. Reported 1821 by a sealing schooner of that name, which named it after herself, as ships will. Not found since, but not much looked for: the sea there is not visited for pleasure. Leave it until somebody goes. I will not strike off a thing on the evidence that nobody has been to look.
+
+  **MALLENDER’S REEF.** Lat. 8° 14′ S, Long. 31° 50′ W. Reported 1838 by H. Mallender, second mate of the barque *Clementine*, who saw breakers where the chart gave forty fathoms, and woke the master, and was thanked. Looked for by H. Mallender, master, in 1849, 1857 and 1866, with a lead going. Not found. I recommend its removal. I shall do it myself, with this pen, and then go for a walk.

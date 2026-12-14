@@ -1,0 +1,76 @@
+schema: 2
+id: a-chorography-of-the-forest-of-dean
+kind: book
+status: draft
+title: "A Chorography of the Forest of Dean, with Its Mines, Waters and Customs"
+spine: "A CHOROGRAPHY OF DEAN"
+author: "Josias Bream, clerk to the verderers"
+date: { year: 1636, display: "Gloucester, 1636" }
+
+stratum: 0
+class: 9
+division: 50
+mark: BRE
+form: q
+
+language: english
+physical:
+  dimensions_cm: [21, 16, 1]
+  mass_kg: 0.16
+  binding: "each part a slim manuscript quarto in limp vellum, the vellum stained grey-green by a damp cupboard, tied shut with thongs of oak-galled leather gone nearly black; the part numeral in roman inked on a small vellum plate at the head of the spine"
+  cover: "Limp vellum, once cream, now clouded grey-green across the lower half as if the book had stood a long while in a damp press, with darker spots like lichen near the foot. The cover is soft and buckles a little over the leaves. Two leather thongs, stained almost black with oak-gall, are wound twice round and tied in a plain bow at the fore-edge. On the front, in brown ink in a careful clerk’s hand, Dean, and below it a small drawing of an oak leaf. A vellum plate at the head of the spine carries the part numeral."
+  condition: worn
+  colour: "grey-green"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: map-gallery
+tells: [imprint-checks]
+
+text: |
+  To the worshipful the Verderers of His Majesty’s Forest of Dean, their clerk wisheth health. You have walked these bounds more often than I, and on better horses. I set them down because the Forest is now leased away piece by piece, and a thing that is let out by the acre is soon forgotten by the oak. Here is the oak’s account, as near as a clerk can give it.
+
+  From the place where the Speech Court sits the ground falls every way, so that a man may stand in the middle of the Forest and see none of it, the trees closing round like a congregation. The miners say the hills are hollow as a loaf. I have been down one pit, at Clearwell, and believe them, and will not go down another.
+
+  ---
+
+  The bounds, as the old perambulation gives them: from Gloucester bridge down the Severn shore by Newnham and Lydney, where the river goes out a mile wide and brown; across to the Wye at Brockweir; up the Wye under the cliffs to Goodrich; and home by Mitcheldean. Within them, the King’s soil. Without them, everybody else’s, and the difference is argued weekly.
+
+  The best oaks are marked for His Majesty’s ships with the purveyor’s scribe, a cut on the bark like a crow’s foot. A marked oak may not be lopped, barked or leaned upon, and the commoners pass them as a man passes a magistrate. They go down to Lydney pill in the winter on drags of twelve oxen, and by water to the yards. I have watched one go. The Forest was quiet afterwards.
+
+  The keepers go in walks, as a parish goes in tithings. Each has his walk, his lodge and his dogs, and answers for every tree in it that falls without leave. The lodges are small houses of stone, one room below and one above, with a horn on a nail and a book in which the windfalls are to be entered. Few keepers can write, and so I enter them for him from his account, which is generous. A keeper is a man set to watch a thing that grows, and he watches it as one watches a pot.
+
+  The free miners are a people by themselves. A man born within the hundred of St Briavels, who has wrought a year and a day in a mine, may ask the gaveller for a gale, and dig where he pleases, save in churchyards, orchards, gardens and the King’s highway. He pays the King one penny a week, and every fifth man’s ore. He pays nobody else anything, and says so.
+
+  A gale is staked by the miner’s own hand: a cut in the turf, a post with his mark, and a pit begun within the year, or the gaveller may give it to the next man who asks. His tools are his own: a short pick, a wedge, a wooden shovel shod with iron at the lip, and a candle stuck in a lump of clay on his hat. The ore is carried up by boys and women, who are paid in pence and in being let alone. At Clearwell I counted one pit’s whole company at nine souls, who between them owned one good coat.
+
+  ---
+
+  Their Mine Law Court sits at Clearwell, with a jury of twelve, or twenty-four, or forty-eight, according to the weight of the matter. A miner gives his evidence holding a stick of holly, and not the Book, because his hands are black from the pit and the Book is clean. I have seen a jury of forty-eight sit a whole morning over a quarrel about a ladder, and decide it rightly.
+
+  The gaveller keeps his office in the castle of St Briavels, which was a King’s hunting-lodge and is now, besides, a prison for debtors and a store for papers. I went up with a question and was shown a chamber of rolls going back to King Edward’s time, all of them damp. The gaveller says the miners had their customs for their service in digging under the walls of the King’s enemies, so that the custom is a reward. The miners say it is older than the Crown. The rolls say nothing, and are, I think, the wisest party.
+
+  Near Clearwell are the scowles, hollows in the rock grown over with yew and fern, where the ore was got long before any miner now living. The people say the Romans dug them, and the Romans’ cinders lie in heaps along the brooks, so rich with iron left in them that the new furnaces buy them by the load and melt them again. The Romans would be surprised. So, I think, would the furnaces.
+
+  The waters are many and small, and most of them red. Cannop brook runs the colour of strong ale from the ore beneath it, and there is a spring above Ruardean that will stain a white cloth in a night. The great water is the Severn, which at the great tides comes in upon itself at Newnham in a wall of brown, and has drowned better clerks than I.
+
+  The Wye men are a different people from the Forest’s. Their trows, flat-bottomed boats with one great sail, go down from Hereford with cider, bark and timber, and at Brockweir meet the sea-going barges from Bristol, so that the quay is full of men who speak in both rivers’ manners. A trow goes down with the ebb and is hauled back up by the bank-men, a dozen to a rope, who sing to keep step and are paid in beer. I hauled for an afternoon, and was told that I made a poor twelfth.
+
+  ---
+
+  Of customs. The commoner turns his swine into the woods at the fall of the mast, his sheep into the open places, and his cows anywhere the keepers are not looking. The verderers sit every forty days to hear of it. Venison is the King’s; the miners say they have never seen a deer, and their dogs say otherwise.
+
+  In a good mast year the acorns lie thick as hail, and the swine of seven parishes are turned in at Michaelmas, with a swineherd to every drove and a penny a head paid for the privilege. A hundred hogs will fatten on one oak in a fortnight, and the oak will be none the worse, unless it be a marked oak, in which case it is the verderers’ business and not the hogs’. The swineherds blow a horn at dusk, and every pig in the Forest knows its own parish’s note. I have heard the horns of seven parishes across one valley, and not one of them agreed.
+
+  Of the cottagers. Within the bounds, on the waste where no man has leave to build, there are some hundreds of cabins of turf and wattle, and none has been pulled down. It is held that a house raised in a night, with smoke at the chimney by morning, is the builder’s own, and I have not found the verderer who will try the saying. They call themselves foresters, as other men are called Welsh. They keep a cow, a pig and a grievance, and are the best-informed persons in the hundred about everything that happens in the dark.
+
+  Charcoal is burned in every glade. The colliers live in huts of turf beside their pits of wood, and watch them day and night, for a pit left alone either goes out or goes up. I have sat with a collier through one night, and he spoke six words, four of them about the wind. The new furnaces want more charcoal than the Forest grows.
+
+  Of the iron. The old way was a bloomery on the hill, a clay hearth the height of a man, blown by hand, which gave a lump of iron the size of a loaf and a heap of cinder the size of a barn. The new furnaces stand at the brooks, built of stone, with great bellows worked by the water led down a trough, so that the furnace breathes at the pace of the weather and sulks in a drought. The founder tells me he will not hire a man who has not once been burned. He says it is for the man’s own good.
+
+  Of the ways. There are no roads in the Forest that a stranger can follow, only paths that follow the work: the miners’ tracks to the pits, the colliers’ to the glades, the carters’ to the furnaces. The miners know them by the colour of the mud, red by the ore, black by the coal and white by the lime, and I have been told my own way home on that principle by a boy who could not read a word. The only made ways are the furnace-masters’ cart roads, laid with cinder from the old heaps. The Romans would have approved.
+
+  I have written this in the house by the Speech Court, with the Forest round it and the leases on my table. The furnace-masters have measured the ground in a week that I have walked in thirty years. Their map is better than mine. It has fewer trees on it.
+
+  I shall send this to no printer. Let it stay in the house, with the oak-gall ink and the damp, and be read by whoever lives here after. If the Forest is gone by then, let them stand at the door and look every way, as I did, and see none of it, and know that it was there.

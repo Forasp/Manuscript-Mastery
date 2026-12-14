@@ -1,0 +1,64 @@
+schema: 2
+id: the-catalogue-of-the-unburned
+kind: book
+status: draft
+title: "A Catalogue of Books Not Yet Burned"
+spine: ""
+author: "The Last Librarians"
+date: { year: 1156, display: "the lower town, in the 1,204th year of the Fire; the forty-first edition" }
+
+stratum: 4
+class: 0
+division: 12
+mark: UNB
+form: ""
+
+language: pyre-script
+physical:
+  dimensions_cm: [30, 21, 0.3]
+  mass_kg: 0.03
+  binding: "none: a single leaf of thin brown paper folded once into a wrapper of stiff card, the wrapper the front cover of an older and much thicker edition, its spine-fold cracked and empty; the leaf written on both sides, the older side struck through; all the edges scorched black and smouldering at the corners"
+  cover: "A wrapper of stiff, dun-coloured card, plainly the cover of a much fatter book: its spine-fold is three fingers wide, cracked and empty, and holds one thin folded leaf. On the front, a lettered title in a script that shimmers off the card like heat, and below it a column of edition numbers, every one struck through but the last. The corners are charred to black lace and glow red at the tips."
+  condition: worn
+  colour: "dun"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: hot
+    trigger: carry
+    ends: counter:douse
+    note: "Hardly anything to it, and still the hand lets go of it at once. Douse it, and it cools enough to hold."
+yield: { read: 2, shelve: 1 }
+room: ash-stack
+found_in: catalogue-hall
+tells: [hot]
+
+text: |
+  **A Catalogue of Books Not Yet Burned.** Compiled by the Last Librarians. The forty-first edition.
+
+  The first edition of this catalogue, made in the three hundredth year of the Fire by the librarians of the Serapeum, ran to nineteen volumes. The twentieth edition ran to one. The fortieth ran to a single leaf, and this is that leaf, turned over. Its old entries show through.
+
+  ~~*On the Keeping of Bees*, by a woman of Rhodes. Not found.~~ ~~*Riddles for Winter Evenings*. Burned.~~ ~~*The Harbour Dues of Ostia*, in three rolls. Burned.~~
+
+  ~~*A Herbal of the Marsh Country*, with plates. Burned.~~ ~~*The Law of Wells*, in a codex. Burned.~~ ~~*A Treatise on the Mending of Roofs*. Not found.~~
+
+  ~~*Tales of the Ferrymen*, in two rolls. Burned.~~ ~~*A Child’s Book of Birds*. Burned.~~ ~~*The Sayings of a Grandmother at Reed Ferry*, written down by her grandson. Given, with thanks.~~
+
+  ~~*A Table of the Tides at the Great Harbour*. Burned.~~ ~~*Voyages Along the Southern Coast*, a roll. Not found.~~ ~~*The Pilot’s Book of the Narrows*. Gone with the cart.~~
+
+  ~~*A Primer of the Northern Alphabet*. Burned.~~ ~~*The Accounts of a Brickyard at Two Canals*. Burned.~~ ~~*Marriage Verses of the Hill Road*. Not found.~~
+
+  ~~*A Book of Knots, with drawings*. Burned.~~ ~~*A Tenant’s Petition to His Landlord*. Burned.~~ ~~*Directions for a Small Garden*. Gone.~~
+
+  ~~*The Life of a Potter, Written by Himself*. Burned.~~ ~~*Letters from a Soldier’s Wife*, a bundle. Burned.~~ ~~*A Calendar of the Feasts of the River Towns*. Given, since the feasts are kept without it.~~
+
+  ~~*A Glossary of the Old Tongue of the Marsh*, in a hand no one now reads. Burned.~~ ~~*Proverbs Collected by a Child*. Not found.~~ ~~*The Complaint of a Town Scribe*. Sent to the Throne. Not returned.~~
+
+  ~~*A Gazetteer of the River Provinces*, in three parts. Burned.~~ ~~*The Last Letters of a Teacher to Her Pupils*. Burned.~~ ~~*A Song for the Last Day of the Year*, one leaf. Struck; the leaf is torn.~~
+
+  These are the books that remain, known to the Librarians in the one thousand two hundred and fourth year of the Fire:
+
+  1. *A Catalogue of Books Not Yet Burned*, the forty-first edition. One leaf. The present copy.
+
+  The Librarians are fewer this year. We have not yet been asked for this. We expect to be.

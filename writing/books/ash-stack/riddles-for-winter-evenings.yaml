@@ -1,0 +1,69 @@
+schema: 2
+id: riddles-for-winter-evenings
+kind: book
+status: draft
+title: "Riddles for Winter Evenings"
+spine: "RIDDLES"
+author: "Anonymous"
+date: { year: 182, approx: true, display: "about the 230th year of the Fire" }
+
+stratum: 4
+class: 8
+division: 0
+mark: RID
+form: ""
+
+language: pyre-script
+physical:
+  dimensions_cm: [15, 11, 4]
+  mass_kg: 0.3
+  binding: "a small fat book of riddles on cheap papyrus leaves made up into a codex and sewn into rust-red leather gone soft and dark with hands, a little lamp tooled on the front and RIDDLES on the spine; the answers written upside down at the foot of each page; the leather charred black at every edge and glowing at the corners"
+  cover: "A small, fat, friendly book in rust-red leather worn soft and darkened by years of hands, the corners rounded with use. On the front, a little oil lamp is tooled in blind, its flame a single curl; RIDDLES runs down the spine in letters that waver like heat. The leather is charred black at every edge, and each corner glows a dull red, like the end of a wick just blown out, while a thread of smoke rises from the fore-edge."
+  condition: worn
+  colour: "rust"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: hot
+    trigger: carry
+    ends: counter:douse
+    note: "Too hot to hold, though it is only a book of riddles: the hand lets go at once, and it lies where it falls. Douse it, and it can be carried."
+yield: { read: 3, shelve: 1 }
+room: ash-stack
+tells: [hot]
+
+text: |
+  *For a long evening, when the lamp is lit and nobody wants to go to bed. Read the riddle aloud, and let the others guess before anybody turns the book over.* I am fed every evening and am never full, and I give back light for what I eat, and go to sleep when you do. *A lamp.*
+
+  I stand against the wall all day with my arms full, and the women walk up and down in front of me talking, and what I make I never wear. *A loom.* I am full of holes and still they trust me with the flour; I let the good through and keep back the bad, and nobody thanks me. *A sieve.*
+
+  I come down every year without being asked, and give the fields their supper, and the whole country measures me with a stick, and nobody can hold me. *The river.* White as a pebble, and not a pebble; set me down warm and wait, and I will get up and walk away. *An egg.*
+
+  I have a beard and was never a man. I climb where nobody sent me, I eat your roof, and I pay for it in cheese. *A goat.* I have ribs and no body. You climb me to the roof, and I stay below and wait for you to come down again. *A ladder.*
+
+  I go everywhere you go and see nothing but the road; I carry you all day, and you leave me outside when you come in to eat. *A sandal.* I have one eye and a long tail, and I go in and out of the cloth all day, and the cloth holds together behind me. *A needle.*
+
+  A house of wood that walks on the water, with a white wing and no feathers; it carries bread to the city and comes home light. *A ship.* I give you sweet things twice a year and shade all summer, and my milk will sting your hands if you take my children too soon. *A fig tree.*
+
+  I lie on the warm step in the sun and am a loaf; and when you come to sit there, I am a cat again, and cross. *A sleeping cat.* I go before you in the morning and after you at evening, and at noon I hide under your feet, and I am never once in your way. *Your shadow.*
+
+  I go down empty and come up full, and every time I come up I am glad to see the day. *A bucket at the well.* I have teeth and never bite, and every morning I go through your hair looking for something I never find. *A comb.* I was cut in the marsh and I drink black water, and the more I drink, the more I say. *A reed pen.*
+
+  I have four legs and never walk, a flat back and never tire, and the whole family sits round me twice a day to be fed. *A table.* I am made of a potter’s thumb and a little patience; I hold what is given me, and I keep it from the dog. *A bowl.*
+
+  I am a hundred sisters bound at the waist, and I spend my life on my knees in the corners, and the whole house is the better for me. *A broom.* I fall from the roof without breaking a bone, and run down the street without a leg, and everybody is glad of me but the washing. *Rain.*
+
+  I stand in rows and bow to the wind in summer, and in autumn I am cut down and nobody is sorry, and in winter I am bread. *Barley.* I have a face and no eyes, a pointer and no finger, and I tell the village the hour, but only when the sun is out. *A sundial.*
+
+  I live under the ground all winter, and when I come up in the spring everyone is surprised, though I come every year. *A crocus.* I am carried to market in a basket and carried home in a belly, and I leave nothing behind but a sticky thumb. *A date.*
+
+  I am a leather purse with a hundred red coins inside, and no one can spend them, but everyone is glad to be given them. *A pomegranate.* I have a long neck and a round belly and a wide mouth, and I never speak unless you tip me. *A jug.*
+
+  I come into the house without a word, spend the morning on the wall, and leave without being thanked; the cat knows my hour better than you do. *A beam of sunlight.* I have a hundred feet and never go anywhere, and the whole household treads on me, and I am proud of it. *A mat.*
+
+  I am a bridge with no river under me and a road with no end; only the cat crosses me, and she crosses me every evening. *The ridge of the roof.* I spin all day and go nowhere, and in the evening I am full, and in the morning I am empty, and the woman who holds me is proud. *A spindle.*
+
+  I am the smallest of the family and sit nearest the fire, and I am sent to bed first and wake last, and everyone is cross if I am not there. *The baby.* I go round and round the house all night, and nobody sees me, and in the morning there is a little less of everything the cat left. *A mouse.*
+
+  *The last, for when the lamp is low and somebody must go to bed.* What can you give away, and still have, and give again to the next one, and still have, as often as you like? *A riddle, once you know it.*

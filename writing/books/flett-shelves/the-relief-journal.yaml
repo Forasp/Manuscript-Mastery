@@ -1,0 +1,66 @@
+schema: 2
+id: the-relief-journal
+kind: book
+status: draft
+review: [orcadian-reader]
+title: "Journal of the Light, Brough of Selvar, from 3 November 1937"
+spine: "1937 · SELVAR · JOURNAL · LINKLATER"
+author: "T. Linklater, Keeper"
+date: { year: 1937, display: "Brough of Selvar, Orkney, 1937" }
+
+stratum: 0
+class: 9
+division: 45
+mark: LIN
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [33, 21, 1.6]
+  mass_kg: 0.75
+  binding: "a house fair copy: plain sea-grey cloth over boards, the open-hand watermark in every leaf; the leaves are ruled and columned page for page as the original service journal was, for date, time lit, wind, sea and remarks, and the entries set into them in the house’s plain print"
+  cover: "A tall, plain board in sea-grey cloth, new, with square sharp corners. Stamped in small plain capitals near the head: JOURNAL OF THE LIGHT — BROUGH OF SELVAR. Below, smaller: FROM 3 NOVEMBER 1937. At the foot of the spine, larger than the rest, the year: 1937. No ornament at all."
+  condition: pristine
+  colour: "sea grey"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: flett-shelves
+tells: [imprint-checks]
+
+text: |
+  *Journal of the Light, Brough of Selvar. Opened 3 November 1937 by T. Linklater, Keeper.*
+
+  1937, 3 November. Went up at 06.00 to relieve the watch. Lightroom empty. Lamp burning, flame at the mark, wick trimmed square, chimney clean, lens curtains folded ready. Extinguished 07.33. Keeper Flett not at the station. Kitbag, oilskin and lamp-room key gone from their places. Boat in the noust. Low water 05.40; the causeway dry.
+
+  Searched the Brough, the shore and the geos as far as Kirk Bay. Walked over at noon and telegraphed the Superintendent from the post office. Men from the Kirk Bay farms out along the shore with lanterns until dark. Nothing found.
+
+  The last entry in the station Journal is Keeper Flett’s, timed 01.50: a letter found, addressed to the Keeper. No letter at the station. I have not written below that entry. Opened this book instead.
+
+  Lit 16.19. Wind NW, strong, easing. Sea rough.
+
+  ---
+
+  1937, 4 November. Lit 16.17. Wind W, fresh. Sea moderate. Superintendent landed at 11.00 with two men from the Board’s boat. Station inspected; lamp, lens, stores and Journal found in good order. Statement taken.
+
+  1937, 5 November. Lit 16.15. Wind SW, light. Sea slight. The constable out from Stromness. The search given up at dusk.
+
+  1937, 9 November. Lit 16.06. Wind S, fresh, rain. Occasional Keeper J. Spence landed with stores and stopping until a man is appointed. Lens cleaned. Salt off the glazing.
+
+  1937, 12 November. Lit 15.59. Wind NW, moderate. M. Flett’s effects packed and sent to Stromness by the Board’s boat: clothes, books, a box of pencils, the cat’s dish. The cat stopping with the light.
+
+  ---
+
+  1937, 19 November. Lit 15.45. Wind SW, fresh. Sea moderate. Word from the Superintendent: the inquiry finds the light properly kept on the night of the 2nd and 3rd, and makes no finding as to Keeper Flett.
+
+  1937, 21 November. Lit 15.41. Wind NE, whole gale. Sea very high. Kept the watch through with J. Spence. Flame drawn down at 02.00 by the draught; raised it to the mark. Salt on the glass to the gallery rail by morning.
+
+  1937, 6 December. Lit 15.20. Wind none. Sea smooth. Painted the lightroom door. Two drifters southbound, lights only.
+
+  1937, 21 December. Lit 15.16. Wind W, light. Sea slight. Shortest day. Lamp, lens, log.
+
+  ---
+
+  1937, 31 December. Lit 15.24. Wind SW, fresh. Sea moderate. Year’s end. The light exhibited every night of the year, sunset to sunrise, as entered in this Journal and the last.
+
+  Left the kitchen lamp burning in the window, as every night since the 3rd, for anyone coming over the causeway. That last not the Service.

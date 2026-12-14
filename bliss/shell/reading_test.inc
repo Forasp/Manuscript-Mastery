@@ -1,0 +1,297 @@
+// ---- THE READING VIEW, PROVED (bliss_smoke --reading; 2026-11-30) ---------------------------------
+// ---------------------------------------------------------------------------------------------
+// Included by shell/main.cpp before main(). Through the world API a game calls:
+//   1. a book opens over a HUD: the HUD's canvas is not in the draw list while it is open, the
+//      view's background and both pages are, the ink multiplies; closing brings the HUD back;
+//   2. a book's spreads: the left page even, the right the next, a turn moves a spread, goto lands
+//      on the spread holding the page, an odd page count leaves the last right page blank;
+//   3. a scroll: its text is cut to the height it runs, a turn scrolls most of a window, many
+//      turns stop at the last line;
+//   4. world_reading_drive: Right (an arrow key) turns, Back asks to close;
+//   5. a layout of the game's own (its image, its rects in its pixels) lays its pages where it says;
+//   6. none of it is sim state: the tick hash is the same reading as not.
+
+static int reading_test() {
+    using namespace game;
+    if (!bliss_init()) { std::fprintf(stderr, "reading: init failed\n"); return 1; }
+    auto fail = [](const std::string& w) { std::fprintf(stderr, "reading: FAILED: %s\n", w.c_str()); return 1; };
+    scene_new("Reading");
+    const int hud = world_ui_add(-1, UI_CANVAS);
+    const int label = world_ui_add(hud, UI_TEXT);
+    world_ui_set_text(label, "HUD");
+    scene_finish();
+    g_engine.reset_sim();
+    bliss_set_viewport(1600, 1000, 1);
+    bliss_frame(16.0);
+    auto drawn = [](int node) {
+        bliss_ui_draw_list();
+        const int n = bliss_ui_draw_count();
+        for (int i = 0; i < n; ++i) if (int(g_ui_draw[usize(i) * UI_DRAW_FLOATS + 22]) == node) return true;
+        return false;
+    };
+    if (!drawn(label)) return fail("the HUD is not drawn before reading");
+
+    // a long text: paragraphs enough for many pages
+    std::string text;
+    for (int p = 0; p < 40; ++p) {
+        text += "<i>Of the " + std::to_string(p + 1) + "th shelf.</i> The keeper of the lower stacks counted every volume twice, once "
+                "by its spine and once by its weight in the hand, and wrote both into the ledger in a hand that grew smaller as "
+                "the years went on, until the last entries could be read only by lamplight held close to the page.\n\n";
+    }
+
+    // ---- 1 and 2: a book ----
+    if (!world_reading_open("book", text.c_str(), 0)) return fail("the built-in book did not open");
+    bliss_frame(16.0);
+    const int left = bliss_reading_node(4), right = bliss_reading_node(5), bg = bliss_reading_node(2);
+    if (!world_reading_is_open() || left < 0 || right < 0 || bg < 0) return fail("the view's nodes");
+    if (drawn(label)) return fail("the HUD is drawn while reading");
+    if (!drawn(left) || !drawn(right) || !drawn(bg)) return fail("the page and its two text rects are not drawn");
+    if (std::strcmp(g_uisys.image_of(bg), "@parchment_spread") != 0) return fail("the built-in book's background is not the placeholder parchment");
+    if (!bliss_ui_rich_blend(left) || !bliss_ui_rich_blend(right)) return fail("the ink does not multiply");
+    const int count = world_reading_page_count();
+    if (count < 6) return fail("40 paragraphs made only " + std::to_string(count) + " pages");
+    if (world_reading_page() != 0 || g_uisys.rich_page(left) != 0 || g_uisys.rich_page(right) != 1) return fail("the first spread is not pages 0 and 1");
+    world_reading_turn(1);
+    if (world_reading_page() != 2 || g_uisys.rich_page(left) != 2 || g_uisys.rich_page(right) != 3) return fail("a turn did not move a spread");
+    world_reading_turn(-1);
+    world_reading_turn(-1);
+    if (world_reading_page() != 0) return fail("a turn back past the first spread did not stop there");
+    world_reading_goto(5);
+    if (world_reading_page() != 4) return fail("goto 5 did not land on the spread 4-5");
+    world_reading_goto(count + 10);
+    const int last_left = ((count - 1) / 2) * 2;
+    if (world_reading_page() != last_left) return fail("goto past the end did not stop at the last spread");
+    const bool right_shown = g_uisys.get(right, UIF_VISIBLE) > 0.5f;
+    if (right_shown != (last_left + 1 < count)) return fail("the last right page's blankness does not match the page count");
+    world_reading_close();
+    bliss_frame(16.0);
+    if (world_reading_is_open() || !drawn(label) || g_uisys.valid(left)) return fail("closing did not bring the HUD back and take the view away");
+
+    // ---- 3: a scroll ----
+    if (!world_reading_open("scroll", text.c_str(), 0)) return fail("the built-in scroll did not open");
+    for (int k = 0; k < 4; ++k) bliss_frame(16.0);
+    const int stext = bliss_reading_node(4), view = bliss_reading_node(3);
+    const float* tr = g_uisys.rect_of(stext);
+    const float* vr = g_uisys.rect_of(view);
+    if (!tr || !vr || tr[3] <= vr[3] || tr[3] > 200000.f) return fail("the scroll's text was not cut to the height it runs");
+    if (world_reading_page_count() != 1 || world_reading_page() != 0) return fail("a scroll is one page, at the top");
+    world_reading_turn(1);
+    bliss_frame(16.0);
+    const int y1 = world_reading_page();
+    if (y1 <= 0) return fail("a turn did not scroll the scroll");
+    for (int k = 0; k < 200; ++k) { world_reading_turn(1); bliss_frame(16.0); }
+    const int y_end = world_reading_page();
+    world_reading_turn(1);
+    bliss_frame(16.0);
+    const float text_h = -g_uisys.get(stext, UIF_OFFSET_B);              // the text's height, reference px
+    const float view_h = 940.f;                                          // the built-in scroll's window
+    if (world_reading_page() != y_end || float(y_end) > text_h - view_h + 1.f || float(y_end) < text_h - view_h - 1.f)
+        return fail("the scroll did not stop at its last line: at " + std::to_string(world_reading_page()) + " (was " +
+                    std::to_string(y_end) + "), text " + std::to_string(int(text_h)) + " in a window of " + std::to_string(int(view_h)));
+    world_reading_close();
+
+    // ---- 4: the drive ----
+    world_reading_open("book", text.c_str(), 0);
+    bliss_frame(16.0);
+    bliss_input_key(input_hash("ArrowRight"), 1);
+    bliss_frame(16.0);
+    if (world_reading_drive() != 1 || world_reading_page() != 2) return fail("Right did not turn the page");
+    bliss_input_key(input_hash("ArrowRight"), 0);
+    bliss_frame(16.0);
+    bliss_input_key(input_hash("Backspace"), 1);
+    bliss_frame(16.0);
+    if (world_reading_drive() != -1) return fail("Back did not ask to close");
+    bliss_input_key(input_hash("Backspace"), 0);
+    world_reading_close();
+
+    // ---- 5: a layout of the game's own ----
+    ReadingLayoutDef d;
+    d.name = "folio"; d.kind = READING_BOOK; d.image = "reading_folio"; d.image_w = 2000; d.image_h = 1250;
+    const float rr[2][4] = { { 200, 150, 700, 950 }, { 1100, 150, 700, 950 } };
+    std::memcpy(d.rect, rr, sizeof rr);
+    d.size = 26; d.drop_cap = 0; d.multiply = false;
+    if (!world_reading_define(d)) return fail("world_reading_define refused a book");
+    if (!world_reading_open("folio", "A short text.", 0)) return fail("the game's own layout did not open");
+    bliss_frame(16.0);
+    const float* bgr = g_uisys.rect_of(bliss_reading_node(2));
+    const float* lr = g_uisys.rect_of(bliss_reading_node(4));
+    const float s = 1000.f / 1250.f;                                      // fitted to the 1600 x 1000 view by height
+    if (!bgr || !lr || std::fabs(bgr[3] - 1000.f) > 1.f || std::fabs(lr[0] - (bgr[0] + 200 * s)) > 1.f || std::fabs(lr[2] - 700 * s) > 1.f)
+        return fail("the game's rects are not where its image pixels put them");
+    if (bliss_ui_rich_blend(bliss_reading_node(4))) return fail("multiply off was not honoured");
+    if (std::strcmp(g_uisys.image_of(bliss_reading_node(2)), "reading_folio") != 0) return fail("the game's background sprite");
+    world_reading_close();
+
+    // ---- 5b: COVER (art's backgrounds): the screen filled, every text rect kept on it, at 16:10, 21:9, 4:3 ----
+    {
+        ReadingLayoutDef c;
+        c.name = "cover"; c.kind = READING_BOOK; c.image = "A_1"; c.image_w = 1792; c.image_h = 1024; c.fit = READING_FIT_COVER;
+        const float n[2][4] = { { 0.0953f, 0.1032f, 0.4471f, 0.8304f }, { 0.544f, 0.1036f, 0.8779f, 0.8339f } };   // art's A_1
+        for (int q = 0; q < 2; ++q) { c.rect[q][0] = n[q][0] * 1792; c.rect[q][1] = n[q][1] * 1024; c.rect[q][2] = (n[q][2] - n[q][0]) * 1792; c.rect[q][3] = (n[q][3] - n[q][1]) * 1024; }
+        if (!world_reading_define(c) || !world_reading_open("cover", text.c_str(), 0)) return fail("the cover layout");
+        const float screens[3][2] = { { 1280, 800 }, { 1680, 720 }, { 1024, 768 } };
+        for (const auto& sc : screens) {
+            bliss_set_viewport(sc[0], sc[1], 1);
+            for (int k = 0; k < 3; ++k) bliss_frame(16.0);
+            const float* bgr = g_uisys.rect_of(bliss_reading_node(2));
+            const bool fills = bgr[2] >= sc[0] - 1.f || bgr[3] >= sc[1] - 1.f;
+            for (int q = 0; q < 2; ++q) {
+                const float* r = g_uisys.rect_of(bliss_reading_node(4 + q));
+                const float ex = bgr[0] + n[q][0] * bgr[2], ey = bgr[1] + n[q][1] * bgr[3];
+                if (r[0] < -0.5f || r[1] < -0.5f || r[0] + r[2] > sc[0] + 0.5f || r[1] + r[3] > sc[1] + 0.5f)
+                    return fail("at " + std::to_string(int(sc[0])) + "x" + std::to_string(int(sc[1])) + " a text rect left the screen");
+                if (std::fabs(r[0] - ex) > 1.f || std::fabs(r[1] - ey) > 1.f)
+                    return fail("at " + std::to_string(int(sc[0])) + "x" + std::to_string(int(sc[1])) + " a text rect left its place on the image");
+            }
+            if (!fills) return fail("cover did not fill the screen in either direction");
+            if (sc[0] / sc[1] > 1792.f / 1024.f + 0.01f && bgr[3] <= sc[1] + 0.5f && bgr[2] < sc[0] - 1.f)
+                return fail("a wide screen was not covered as far as the text allows");
+        }
+        world_reading_close();
+        bliss_set_viewport(1600, 1000, 1);
+        bliss_frame(16.0);
+    }
+    // ---- 5c: a RULED page: the line height is the pitch and the first baseline sits on a rule ----
+    {
+        ReadingLayoutDef r;
+        r.name = "ledger"; r.kind = READING_BOOK; r.image = "D_1"; r.image_w = 1792; r.image_h = 1024;
+        const float rr[2][4] = { { 273, 121, 550, 705 }, { 971, 125, 535, 706 } };
+        std::memcpy(r.rect, rr, sizeof rr);
+        r.size = 21; r.drop_cap = 0;
+        r.rule_pitch[0] = 31.2f; r.rule_pitch[1] = 29.94f;
+        r.rule_first[0] = 90.8f; r.rule_first[1] = 100.2f;
+        if (!world_reading_define(r) || !world_reading_open("ledger", text.c_str(), 0)) return fail("the ruled layout");
+        for (int k = 0; k < 4; ++k) bliss_frame(16.0);
+        for (int q = 0; q < 2; ++q) {
+            const int node = bliss_reading_node(4 + q);
+            const RichLayout* RL = g_uisys.rich_layout_of(node);
+            if (!RL) return fail("no layout on a ruled page");
+            float b0 = 1e30f, b1 = 1e30f;
+            for (const RichFrag& f : RL->frags) { if (f.line == 0) b0 = std::fmin(b0, f.y); if (f.line == 1) b1 = std::fmin(b1, f.y); }
+            const float top = g_uisys.get(node, UIF_OFFSET_T);
+            const float pitch = r.rule_pitch[q], first = r.rule_first[q];
+            const float k = (top + b0 - first) / pitch;
+            if (std::fabs(k - std::round(k)) * pitch > 0.6f) return fail("a ruled page's first baseline is off its rule by " + std::to_string((k - std::round(k)) * pitch) + " px");
+            if (top < rr[q][1] - 0.01f || top - rr[q][1] > pitch) return fail("a ruled page's box moved more than a rule");
+            if (std::fabs((b1 - b0) - pitch) > 0.6f) return fail("a ruled page's lines are not a rule apart (" + std::to_string(b1 - b0) + ")");
+        }
+        world_reading_close();
+    }
+    // ---- 5d: HELD (art's round 2): the cut-out at hold x scale of the screen's height, its aspect kept,
+    // centred a little low, the rects on it, the world only dimmed, breathing unless motion is reduced,
+    // a small form smaller than a large one, never wider than the screen, and the hands' grips ----
+    {
+        ReadingLayoutDef h;
+        h.name = "octavo"; h.kind = READING_BOOK; h.image = "H_1"; h.image_w = 1598; h.image_h = 988; h.fit = READING_FIT_HELD;
+        const float n[2][4] = { { 0.0922f, 0.1011f, 0.4491f, 0.8381f }, { 0.5441f, 0.1011f, 0.887f, 0.8381f } };   // art's H_1
+        for (int q = 0; q < 2; ++q) { h.rect[q][0] = n[q][0] * 1598; h.rect[q][1] = n[q][1] * 988; h.rect[q][2] = (n[q][2] - n[q][0]) * 1598; h.rect[q][3] = (n[q][3] - n[q][1]) * 988; }
+        h.sway = 0;                                                          // still, to measure it
+        if (!world_reading_define(h) || !world_reading_open("octavo", text.c_str(), 0)) return fail("the held layout");
+        const float W = 1280, H = 800;
+        bliss_set_viewport(W, H, 1);
+        for (int k = 0; k < 3; ++k) bliss_frame(16.0);
+        game::ReadingPlacement P;
+        if (!world_reading_placement(P) || !P.held) return fail("no held placement");
+        const float* bgr = P.rect;
+        if (std::fabs(bgr[3] - 0.8f * H) > 1.f) return fail("held: the book is " + std::to_string(bgr[3] / H) + " of the screen's height, not 0.8");
+        if (std::fabs(bgr[2] / bgr[3] - 1598.f / 988.f) > 0.005f) return fail("held: the cut-out's aspect was not kept");
+        if (std::fabs(bgr[0] + bgr[2] / 2 - W / 2) > 1.f || std::fabs(bgr[1] + bgr[3] / 2 - (H / 2 + 0.04f * H)) > 1.f)
+            return fail("held: not centred a little low (centre " + std::to_string(bgr[0] + bgr[2] / 2) + ", " + std::to_string(bgr[1] + bgr[3] / 2) + ")");
+        for (int q = 0; q < 2; ++q) {
+            const float* r = g_uisys.rect_of(bliss_reading_node(4 + q));
+            if (std::fabs(r[0] - (bgr[0] + n[q][0] * bgr[2])) > 1.f || std::fabs(r[1] - (bgr[1] + n[q][1] * bgr[3])) > 1.f ||
+                std::fabs(r[2] - (n[q][2] - n[q][0]) * bgr[2]) > 1.f)
+                return fail("held: a text rect is not on its place on the cut-out");
+        }
+        if (P.grip[0][0] > bgr[0] + 0.05f * bgr[2] || P.grip[1][0] < bgr[0] + 0.95f * bgr[2]) return fail("held: the grips are not at the book's edges");
+        if (g_uisys.get(bliss_reading_node(1), UIF_BG_A) > 0.3f) return fail("held: the world behind is hidden, not dimmed");
+        if (!(bliss_reading_fx(0) > 0.5f) || std::fabs(bliss_reading_fx(1) - 2.5f * H / 1080.f) > 0.01f) return fail("held: the shell's blur");
+        // breathing: the book moves between frames; reduced motion stills it
+        h.sway = -1;
+        world_reading_define(h);
+        world_reading_open("octavo", text.c_str(), 0);
+        bliss_frame(16.0);
+        float lo = 1e9f, hi = -1e9f;
+        for (int k = 0; k < 160; ++k) { bliss_frame(33.0); world_reading_placement(P); lo = std::fmin(lo, P.rect[1]); hi = std::fmax(hi, P.rect[1]); }
+        if (hi - lo < 2.f || hi - lo > 0.02f * H) return fail("held: the bob is " + std::to_string(hi - lo) + " px");
+        world_set_reduced_motion(true);
+        bliss_frame(33.0);
+        world_reading_placement(P);
+        const float y0 = P.rect[1];
+        for (int k = 0; k < 40; ++k) bliss_frame(33.0);
+        world_reading_placement(P);
+        world_set_reduced_motion(false);
+        if (std::fabs(P.rect[1] - y0) > 0.01f || std::fabs(P.rect[1] + P.rect[3] / 2 - (H / 2 + 0.04f * H)) > 1.f) return fail("held: reduced motion did not still the book");
+        world_reading_close();
+        // a duodecimo at 0.75 of the octavo's 0.88 is smaller; a folio on a 4:3 screen is held no wider than 96% of it
+        h.name = "duodecimo"; h.scale = 0.75f; h.sway = 0;
+        world_reading_define(h);
+        world_reading_open("duodecimo", "A small book.", 0);
+        for (int k = 0; k < 2; ++k) bliss_frame(16.0);
+        world_reading_placement(P);
+        if (std::fabs(P.rect[3] - 0.8f * 0.75f * H) > 1.f) return fail("held: the form's scale was not applied");
+        world_reading_close();
+        h.name = "folio_wide"; h.scale = 1.3f;
+        world_reading_define(h);
+        bliss_set_viewport(1024, 768, 1);
+        world_reading_open("folio_wide", "A large book.", 0);
+        for (int k = 0; k < 2; ++k) bliss_frame(16.0);
+        world_reading_placement(P);
+        if (P.rect[2] > 0.96f * 1024 + 1.f || P.rect[0] < 0) return fail("held: a large book was held wider than the screen");
+        world_reading_close();
+        if (bliss_reading_fx(1) != 0.f) return fail("held: the blur outlived the view");
+        bliss_set_viewport(1600, 1000, 1);
+        bliss_frame(16.0);
+    }
+
+    // ---- 5e: A PAGE LAID OUT AGAIN (FP-2/FP-3): a web font landing after the view opened changes every width, so the
+    // page count; the spread follows it (the right page shown or hidden, each node on its page) in the next frame ----
+    {
+        static float wide = 1.f;                                         // the "font": a width per byte, x wide
+        struct M { static float fn(const bliss::RichFont& f, const char*, int len, void*) { return float(len) * f.size * 0.5f * wide; } };
+        g_uisys.set_measure(&M::fn, nullptr);
+        std::string some;                                                // a little over half a built-in book's page at wide 1
+        for (int p = 0; p < 4; ++p) some += "The keeper counted every volume twice, once by its spine and once by its weight in the hand.\n\n";
+        if (!world_reading_open("book", some.c_str(), 0)) return fail("relayout: the book did not open");
+        bliss_frame(16.0);
+        const int l = bliss_reading_node(4), r = bliss_reading_node(5);
+        if (world_reading_page_count() != 1 || g_uisys.get(r, UIF_VISIBLE) > 0.5f)
+            return fail("relayout: the short text is not one page with the right page blank (" + std::to_string(world_reading_page_count()) + " pages)");
+        wide = 3.f; g_uisys.rich_invalidate();                           // the face lands: three times as wide
+        bliss_frame(16.0);
+        const int n2 = world_reading_page_count();
+        if (n2 < 2) return fail("relayout: three times as wide is still one page");
+        if (g_uisys.get(r, UIF_VISIBLE) < 0.5f || g_uisys.rich_page(l) != 0 || g_uisys.rich_page(r) != 1)
+            return fail("relayout: the spread did not follow the new count (right shown " + std::to_string(g_uisys.get(r, UIF_VISIBLE)) +
+                        ", pages " + std::to_string(g_uisys.rich_page(l)) + "/" + std::to_string(g_uisys.rich_page(r)) + " of " + std::to_string(n2) + ")");
+        world_reading_goto(n2 - 1);                                      // the last spread, then the text shrinks under it
+        wide = 1.f; g_uisys.rich_invalidate();
+        bliss_frame(16.0);
+        if (world_reading_page() != 0 || g_uisys.rich_page(l) != 0 || g_uisys.get(r, UIF_VISIBLE) > 0.5f)
+            return fail("relayout: back to one page, the view did not come back to the first spread with the right page blank");
+        world_reading_close();
+        g_uisys.set_measure(nullptr, nullptr);                           // the built-in approximation again
+        bliss_frame(16.0);
+    }
+
+    // ---- 6: presentation only ----
+    auto run = [&](bool read) {
+        g_engine.reset_sim();
+        u64 last = 0;
+        for (int k = 0; k < 30; ++k) {
+            if (read && k == 3) world_reading_open("octavo", text.c_str(), 0);   // held: its sway is display time, not the sim's
+            if (read && k > 3) world_reading_turn(k % 2 ? 1 : -1);
+            bliss_frame(16.0);
+            last = (u64(bliss_state_hash_hi()) << 32) | bliss_state_hash_lo();
+        }
+        world_reading_close();
+        return last;
+    };
+    const u64 a = run(false), b = run(true);
+    if (!a || a != b) return fail("reading moved the tick hash");
+    std::printf("reading OK: a book of %d pages (spreads, goto, the last right page), the HUD hidden and back, a scroll cut to its text "
+                "and stopped at its end, Right and Back, a game's own layout at its image pixels, cover, ruled pages, held (placed, "
+                "breathing, stilled, sized by form, grips), hash %016llx\n",
+                count, (unsigned long long)a);
+    return 0;
+}

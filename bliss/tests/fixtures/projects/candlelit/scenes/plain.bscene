@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<scene format="3" name="Plain" speed_milli="1000">
+  <o name="Environment" pos="0 0 0" rot="-423 0 0 906" scale="1000">
+    <c n="Environment" sky_r="160" sky_g="240" sky_b="360" sky_texture="" sky_tint_r="1000" sky_tint_g="1000" sky_tint_b="1000" ambient_r="420" ambient_g="440" ambient_b="520" ground_r="260" ground_g="230" ground_b="200" ambient="350" fog_r="120" fog_g="110" fog_b="100" fog_density="0" fog_start="0" exposure="1000" shafts="0"/>
+    <c n="Light" on="1000" intensity="1100" col_r="1000" col_g="950" col_b="880" shadows="1000" shadow_distance="30000"/>
+  </o>
+  <o name="Crate 0" pos="-4000 0 0" rot="0 0 0 1000" scale="1000">
+    <c n="MeshRenderer" mesh="crate" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="1000" visible="1000" material="" cast_shadows="1000" variant="0"/>
+  </o>
+  <o name="Crate 1" pos="0 0 0" rot="0 0 0 1000" scale="1000">
+    <c n="MeshRenderer" mesh="crate" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="1000" visible="1000" material="" cast_shadows="1000" variant="0"/>
+  </o>
+  <o name="Crate 2" pos="4000 0 0" rot="0 0 0 1000" scale="1000">
+    <c n="MeshRenderer" mesh="crate" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="1000" visible="1000" material="" cast_shadows="1000" variant="0"/>
+  </o>
+  <o name="Pillar" pos="0 0 -4000" rot="0 0 0 1000" scale="1000">
+    <c n="MeshRenderer" mesh="pillar" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="1000" visible="1000" material="" cast_shadows="1000" variant="0"/>
+  </o>
+</scene>

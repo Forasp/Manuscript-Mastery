@@ -1,0 +1,76 @@
+schema: 2
+id: the-day-book-of-a-village-shop-at-debenham
+kind: book
+status: draft
+title: "The Day-Book of a Village Shop at Debenham, Kept by Its Mistress"
+spine: "DEBENHAM"
+author: "Hannah Gooderham, grocer and draper, of Debenham"
+date: { year: 1860, display: "Debenham, Suffolk, 1860" }
+
+stratum: 0
+class: 3
+division: 35
+mark: GOO
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [30, 11, 1.5]
+  mass_kg: 0.35
+  binding: "a narrow day-book in grey cloth with red leather corners, the leaves ruled in faint blue for name, goods and money, written in a careful copperplate; a smell of tea and soap still in the paper; DEBENHAM in ink on a paper label on the spine, and the part numeral in roman on a small plate at the head of the spine"
+  cover: "A tall, narrow book in plain grey cloth, worn shiny where a hand held it against a counter, with red leather corners scuffed to pink. A grocer’s paper label on the front, printed GOODERHAM, GROCER & DRAPER, DEBENHAM, with a tiny engraved teapot. DEBENHAM again in ink on the spine label, and a small plate at its head for the part numeral. A faint smell of tea."
+  condition: worn
+  colour: "grey"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: counting-house
+tells: [imprint-checks]
+
+text: |
+  *Copied fair from the day-book of our shop in the High Street at Debenham, the year 1860, by Hannah Gooderham. The day-book itself is mostly in my husband’s hand, which is a good hand for a horse and a poor one for a sum, and a part of it is on the backs of sugar-papers.*
+
+  The labouring families have their tea and candles and soap on the book through the winter, and settle out of the harvest money at Michaelmas. That is how the parish lives, and the shop lives with it. A shop that would not give credit in Debenham would have the High Street to itself, and nothing to sell it.
+
+  Mrs Rush: tea a quarter, sugar a pound, a reel of black. On the book till harvest. She has paid at Michaelmas every year since I came, which is fourteen years. She asks each time what she owes, and I tell her, and she says it back to me, so that we both know it.
+
+  On Saturday nights the shop stays open till ten, for the men who are paid at the farm door at six and walk in with the week in their pockets. They buy tobacco and bootlaces and a pennyworth of peppermints for a child at home, and stand about the stove longer than the buying needs. I do not move them on. A shop that is warm on a Saturday night is a shop the village will find again on Monday.
+
+  ---
+
+  Mrs Kerridge of the Lodge Farm brings butter on a Friday, and eggs, and takes their worth in goods: candles, starch, a yard of print. We send the butter to Ipswich by the carrier. Her eggs we count twice, she in the yard and I at the counter, and we have not once agreed, and we take the middle.
+
+  The sugar comes up from Ipswich in loaves wrapped in blue paper, and the blue paper is saved. The school takes it by the dozen sheets for the girls’ needlework patterns, and the carrier’s wife for her shelves, and a good deal of it comes back to us as the backs of the day-book. My husband says the day-book is written on the sugar and the sugar on credit, and he is not far wrong.
+
+  We cut a cheese on Saturdays, the Suffolk kind, which is hard enough to be thrown at a dog and wants a wire and a knee to cut. Customers say it keeps. It keeps because nobody has ever eaten enough of it to stop it. A farm-man will take a wedge of it, a raw onion and a heel of bread into a hedge-bottom for his dinner, and call it a feast, and be right.
+
+  The carrier goes to Ipswich on Tuesday and Saturday and comes back at dusk, by the lantern on his tailboard, which he lights at the Ipswich end. He takes our butter and brings back our orders: tea in a chest from the wholesale house, a bolt of print, soda, black lead, a cheese. Carriage on the chest, ninepence. The cheese he charges for in conversation.
+
+  The travellers come in their gigs with their sample-cases: the tea-man from London, the Manchester man with his books of print, a young man in pins who blushed. The samples are always better than the goods. That is what a sample is for. My husband orders from the samples, and I from the goods, and we have it out in the back room.
+
+  At Whitsun the club-walk came down the High Street behind a band from Eye, with the banner of the Friendly Society carried by two men who disagreed the whole way about which of them was holding it. Every child in Debenham wanted a ribbon. We sold the ribbon at cost to the club and at a profit to the children, which is the honest way to keep both customers. It did not yet rain, though the sky had begun to consider it.
+
+  ---
+
+  The rain began in June and did not stop. The hay lay out and went black. The wheat stood green in August when it should have been carted, and the men waited on the weather, and were paid for the days they worked and not the days they waited. Harvest was not in till October, and some of it not at all.
+
+  So at Michaelmas the harvest money was short and late, and three families could not settle: the Rushes, the Fiskes, and the Wrights by the chapel. Each of them came to the counter and said so, plainly, which is more than some farmers do. Each account was entered on to Christmas in my hand, with the date.
+
+  My husband said a shop cannot live on its neighbours’ weather. I said it had lived on their good weather fourteen years and could live on their bad one for three months. He said I was right, which he says when he has stopped listening. He gave the Fiske boy a Saturday’s work carrying, all the same.
+
+  In October the gleaners went into the stubble, women and children with sacks, in the wet, for what the carts had missed. A good deal was missed this year. They brought it to the mill, and a little to us, in exchange for candles, and we gave a fair measure and no more, since the whole parish was watching its neighbour’s sack.
+
+  ---
+
+  Mrs Rush paid in eggs, a dozen most weeks and ten when the hens sulked, and apologised for the hens. The Fiske boy carried for us every Saturday till Christmas, and his wages went against his mother’s tea. William Wright paid in shillings out of his threshing money, when the barns began to want flails in November.
+
+  From November the flails began in the barns, and the barns work by lantern at both ends of the day, so that we sold more candles in a week than in the whole of July. A man who threshes buys a candle, a plug of tobacco and a pair of mittens, in that order, and a good many bought them with the first shillings of the work. The farmers say the winter was made for threshing, and the shop for the farmers.
+
+  Mrs Kerridge started a clothing club in the back room in the autumn, the farmers’ wives putting in a penny a week against Christmas, to be spent on flannel and shawls. It is the opposite of the book: the shop owes the member, and the member comes in to see that it is true. My husband says it is a very strange thing to be in debt to the parish. I say it is the parish’s turn.
+
+  The raisins and currants for the Christmas puddings came from the wholesale house in the second week of December and were gone by the nineteenth. Suet we had from the butcher, and citron peel we did not, and Mrs Fiske made hers with a candied carrot instead, which her neighbours said was as good as any. I had a slice. It was.
+
+  Christmas Eve. Every account on the book is paid, every penny entered and every penny paid, a good part of it in eggs. Beside each I have written *paid*, and the day, as I always do, so the book can be read straight down. Mrs Rush wanted to know what was left. I said nothing. She said it back to me, so that we both knew it.
+
+  The eggs went to Ipswich on the carrier, at a good price, the town being short. I suppose they were eaten by people who will never know that they paid for a winter’s tea in Debenham, nor whose hens laid it. I know. That is the use of a day-book, my husband says. It is the first thing he has said about the day-book that I have entered in it.

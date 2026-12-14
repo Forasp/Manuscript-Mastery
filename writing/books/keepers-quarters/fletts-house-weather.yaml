@@ -1,0 +1,64 @@
+schema: 2
+id: fletts-house-weather
+kind: book
+status: draft
+review: [orcadian-reader]
+title: "Wind None: the House’s Own Weather"
+spine: "WIND NONE"
+author: "Morgan Flett, the Eleventh Keeper"
+date: { year: null, display: "the Margin, house-years 1–40 of the Eleventh Keeping" }
+
+stratum: 0
+class: 0
+division: 20
+mark: FLE
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [20, 10, 1.8]
+  mass_kg: 0.2
+  binding: "seventeen narrow weather books of the kind a station kept, in grey cloth over thin boards, their leaves ruled by hand in pencil into columns headed Light, Air, Glass, Remarks; soft pencil, small and upright, a line or two at a time; the house’s open-hand watermark in the lower margin of every leaf; a paper label on the first lettered in pencil reads WIND NONE, and each book’s numeral (I to XVII) is pencilled on its spine"
+  cover: "A tall, narrow book in plain grey cloth, the cloth rubbed thin at the head and tail of the spine. A paper label on the front, lettered in small upright pencil capitals: WIND NONE. Open it and the ruled columns run down every leaf, and in every line the first thing written, before the columns begin, is the same two words."
+  condition: worn
+  colour: "grey"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: keepers-quarters
+tells: [imprint-checks]
+
+text: |
+  House-year 1. Light: bright, and the same at every hour I looked. Air: still. Glass: nothing to read it by; there is no glass in the house that minds the weather. Wind none. Remarks: I keep writing the wind first. I expect I always will.
+
+  House-year 2, winter. Light: white to the frames. Air: still. Frost on the inner face of the outer doors. Put a hand flat to it, and it did not melt. It goes in its own time. Wind none. Remarks: At the light, frost on the inside meant the stove was out. Went and looked at the Bindery brazier all the same.
+
+  House-year 3, spring. Light: pale and even, the colour of new paper. Air: still. Glass: nothing. Wind none. Remarks: Swept the dust of the long room to the door and it lay where I left it, going nowhere. At the light it would have been off the gallery in a gust. Here a broom is the only wind there is.
+
+  House-year 4, autumn. Light: dimming from the north. A stain, tea-coloured, crossing slowly. Watched it from the hall, first brown to last: two days and three hours. Glass: nothing. Wind none. Remarks: The books on the window side went a shade darker while it passed, and came back.
+
+  House-year 5, winter. Light: grey, with a brightness behind it, as if a lamp stood on the far side of a blind. Air: still, and colder in the Bindery than in the hall. Frost on the inner face of the outer doors again. Wind none. Remarks: Wore the second jersey. Took the rounds at a brisk pace, as I used to on the gallery in January.
+
+  House-year 6, spring. Light: softer. Air: still. At dusk, faint ruled lines in the air beyond the windows, gone before the rounds were done. Wind none. Remarks: Watched them from the hall until they went. Nothing to log but that they came, and went, and the hall was the same after.
+
+  House-year 8, autumn. Light: dimming from the north, a brown stain, slower than the last. Watched it from the hall as before. Glass: nothing. Wind none. Remarks: Took the rounds early to have the whole of it to watch. The books on the window side darkened and came back. Entered the time it took under Remarks, and it was near enough the same as the other.
+
+  House-year 9, summer. Light: soft and yellow, the colour of a page read in the sun. Air: warm, and smelling of glue in every room, not only the Bindery. Wind none. Remarks: Could have read by the windows till late, and did.
+
+  House-year 12, summer. Light: yellow, with a gold haze over the prospect at the late end of the afternoon. Air: warm, with glue in the hall and the passages. Wind none. Remarks: Ate my dinner at the window seat, which the routine does not allow. Said nothing to the routine, and the routine said nothing to me.
+
+  House-year 15, spring. Light: spotted. Small rust-brown spots across the prospect for two days, like foxing on a leaf. Air: close. The paste in the Bindery pot sour by morning. Wind none. Remarks: Aired the Bindery and opened the cases a finger’s width, as the almanac says. It was right.
+
+  House-year 17, spring. Light: faint ruled lines at dusk beyond the windows, a few more than the last time, gone before the rounds were done. Air: still. Glass: nothing. Wind none. Remarks: Stood at the third window to watch them, and had my tea there. They went as they came. Entered them, since a station book enters what it sees.
+
+  House-year 22, winter. Light: the white. Windows and prospect white together, and nothing in a room with a shadow to it. Air: still. Wind none. Remarks: Tried to work in it and put a book on the wrong shelf. Sat down. It passed.
+
+  House-year 24, autumn. Light: tea-coloured by the end of the afternoon, and strong tea by lighting up. Air: still, with a faint smell of old paper in the hall, which is the hall’s own smell and not the season’s. Wind none. Remarks: Lit the long room first and trimmed every wick square. The dusk was slow to go, and I let it have its time.
+
+  House-year 26, autumn. Light: at dusk the windows the colour of weak tea, then of strong. Air: still. Lit up at the eighth hour. Wind none. Remarks: The best part of the day here is the slowest. At the light the dusk was done in the time it took to climb the tower.
+
+  House-year 33, winter. Light: the white, down to the floor. Air: still. Glass: nothing to read. Wind none. Remarks: Stopped work and stood at the hall window until it passed, which it did. Entered the stop, since a station book enters every stop. Then went back to the shelving where I had left off.
+
+  House-year 37, summer. Light: soft and yellow. Air: warm, with glue in every room again. Wind none. Remarks: Read by the windows till supper, and after supper by them again, which at the light would have been the whole of a June. The week’s weather and the day’s were the same, so the book is short. A short weather book is the best kind.
+
+  House-year 40. Forty years of this book, and wind none on every line of it. A station weather book with no wind in it would have had the board’s inspector up the tower to see what ailed the keeper. Remarks: Nothing ails. It is the house’s weather, and it has been kept.

@@ -1,0 +1,54 @@
+schema: 2
+id: the-glass-of-the-truthful-king
+kind: book
+status: draft
+title: "The Glass of the Truthful King"
+spine: "THE TRUTHFUL KING"
+author: "the Glaziers of the Old Court"
+date: { year: null, display: "the Old Court, in the reign of the king who would be told" }
+
+stratum: 1
+class: 6
+division: 50
+mark: KIN
+form: ""
+
+language: glaziers-script
+physical:
+  dimensions_cm: [24, 17, 3]
+  mass_kg: 1.2
+  binding: "boards made like small leaded windows, diamond panes of greenish old glass held in dark lead cames; leaves of fine pale vellum, the script scratched in as if with a diamond point and filled with gilt that slides a little in candlelight"
+  cover: "The front board is a small leaded window: diamond panes of pale green, slightly wavy old glass held in dark lead. Through the central pane can be seen a gilt crown drawn on the first leaf, and the gilt seems to sit a little differently each time the book is moved. Scratched into the lead along the top, a line of letters in a script that never existed. One pane, bottom left, is perfectly clear where all the others are green."
+  condition: sound
+  colour: "pale green and lead grey"
+
+length: excerpt
+yield: { read: 1, shelve: 1 }
+room: lens-room
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  # The Glass of the Truthful King
+  ## as the Glaziers of the Old Court made it
+
+  The king asked us for a glass that would show only what was so. We ground it from the ice of a lake nobody had ever looked into, and it did not melt, because it was so.
+
+  Through it, his crown was gold, and a weight. He looked at his portrait, and saw canvas and some oil. He looked at his councillors, sent four home, and kept the one he had always thought the dullest.
+
+  He looked at the queen, and set the glass down for the evening.
+
+  In the morning he took it up again, and looked at the treaty with the southern kingdom. It showed ink and paper, and the names of two men who did not mean them, and a space at the foot where a third would have signed if he had been brought. The king signed it all the same, saying that it was a poor treaty and a good paper to keep a war off, and the glass, which had not been asked, said nothing.
+
+  He looked at the map that lay on the council table. It showed roads and a river and the mountains in their right order, and four villages in the north that the map-maker had added to fill a corner. The king sent a man to see, and the man came back and said there were three, and that the fourth would be a good place for a village.
+
+  He looked at the loaf on his own table. It was bread. He looked at the steward who had brought it, and the glass showed a tired man whose sums were true to the last farthing, which astonished everyone in the room except the steward.
+
+  He looked at his old general, who had won the battle at the ford. The glass showed a frightened man, as the king had always been told he was not, and the king did not send him home. He sent him to the coast, to a house with a window on the sea, and the general lived there until the end, and was afraid of nothing but the tide.
+
+  He looked at his son, who was seven. The glass showed a child, with a scab on one knee and a wooden horse, and nothing else. The king, who had been told for seven years that the boy was a prince, said that he would rather have the child, and put the glass away in its cupboard for a month.
+
+  We were let into the palace each midwinter to look it over, and between the looks we kept a cloth over it, and the cloth was the only untrue thing in the room. The apprentices each looked once, in secret, and came away as they had been, only quieter. One of them took up the sweeping the next morning without being asked, and has done it since.
+
+  Many asked to borrow it: the chancellor, the bishop, the court poet, who offered a poem. The king refused them all, saying that a glass is not a thing that can be lent without being used on the borrower, and that the borrower would not thank him. He kept the poem, which was about the glass, and which he said was the least true thing he had ever read, and the best.
+
+  At the end of his reign he gave it back, and asked what it showed when turned on the one holding it. We told him: a man holding a glass. He said it was the plainest answer he had had in forty years, and thanked us.

@@ -1,0 +1,239 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_Bookcase_Family_D2_Gallery_Back",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.410243,
+        0.9625,
+        0.011165
+      ],
+      "pos": [
+        -0.00263,
+        1.1225,
+        -0.011165
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_Family_D2_Gallery_Plinth",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.410243,
+        0.08,
+        0.202243
+      ],
+      "pos": [
+        -0.00263,
+        0.08,
+        -0.202243
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_Family_D2_Gallery_Shelf0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.410243,
+        0.0125,
+        0.180528
+      ],
+      "pos": [
+        -0.00263,
+        0.1725,
+        -0.194484
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_Family_D2_Gallery_Shelf1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.410243,
+        0.0125,
+        0.180528
+      ],
+      "pos": [
+        -0.00263,
+        0.5175,
+        -0.194484
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_Family_D2_Gallery_Shelf2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.410243,
+        0.0125,
+        0.180528
+      ],
+      "pos": [
+        -0.00263,
+        0.8625,
+        -0.194484
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_Family_D2_Gallery_Shelf3",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.410243,
+        0.0125,
+        0.180528
+      ],
+      "pos": [
+        -0.00263,
+        1.17125,
+        -0.194484
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_Family_D2_Gallery_Shelf4",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.410243,
+        0.0125,
+        0.180528
+      ],
+      "pos": [
+        -0.00263,
+        1.48,
+        -0.194484
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_Family_D2_Gallery_Shelf5",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.410243,
+        0.0125,
+        0.180528
+      ],
+      "pos": [
+        -0.00263,
+        1.78875,
+        -0.194484
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_Family_D2_Gallery_SideL",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.05917,
+        1.2,
+        0.202036
+      ],
+      "pos": [
+        0.466783,
+        1.2,
+        -0.202036
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_Family_D2_Gallery_SideR",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.05654,
+        1.2,
+        0.202402
+      ],
+      "pos": [
+        -0.469412,
+        1.2,
+        -0.202402
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_Family_D2_Gallery_Top",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.410243,
+        0.1575,
+        0.21
+      ],
+      "pos": [
+        -0.00263,
+        2.2425,
+        -0.21
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

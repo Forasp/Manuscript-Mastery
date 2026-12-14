@@ -1,0 +1,79 @@
+schema: 2
+id: book-drop-ledger
+kind: book
+status: checked
+title: "Ledger of Arrivals, the Book Drop: Volume CCXII"
+spine: "LEDGER OF ARRIVALS · CCXII"
+author: "The Keepers of the Margin"
+date: { year: null, display: "the Margin, house-years 55–58 of the Eleventh Keeping" }
+
+stratum: 0
+class: 0
+division: 5
+mark: LED
+form: q
+
+language: english
+physical:
+  dimensions_cm: [31, 23, 5.5]
+  mass_kg: 2.1
+  binding: "half reversed calf with tea-brown buckram sides, ruled throughout in faded red and blue for columns; the house’s open-hand watermark blind-stamped in the lower margin of every leaf"
+  cover: "A heavy, scuffed account ledger in tea-brown buckram with rubbed calf corners worn through to grey board. A red leather label on the front stamped in tarnished gilt: LEDGER OF ARRIVALS · CCXII. A pencil stub is wedged in the spine, and a few loose catalogue cards stick out from the fore-edge. Inside, every entry is in soft pencil, small and upright."
+  condition: worn
+  colour: "tea brown"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+clues: [C-01, C-18, C-05]
+puzzles: [vestibule.drop-wakes]
+room: vestibule
+teaches: [vestibule:ledger-wakes-drop, place:register-of-keepers-seventh, vestibule:seventh-is-blank]
+tells: [imprint-checks]
+
+text: |
+  # Ledger of Arrivals, the Book Drop
+  ## Volume CCXII, continued in the hand of M. Flett, Eleventh Keeper
+
+  > Keep this book on its shelf. The Drop delivers only to a house that is counting.
+
+  *The rule inside the front board of every volume, since the First Keeper’s cords.*
+
+  *House-year · arrival · origin · stratum · placed*
+
+  ---
+
+  55 — a ship’s log, the last nine leaves only, the whaler *Hesper* out of New Bedford, 1851. Leaves stuck together with something I hope is oil. 0. Map Gallery, 9.70.
+
+  55 — three clay tablets, a schoolboy’s sums, all wrong in the same place. Ur, Old Babylonian. 0. Orrery, the trays. He forgot to carry the one. They always do.
+
+  55 — a songbook of the cloud-herders’ guild, gilt swimming, the tunes mostly for weather. Nowhere on any map. I. Music Room, 7.20.
+
+  55 — a bundle of letters, no address, tied with green thread. 0. Mine. Not for the shelves.
+
+  55 — No arrivals for eleven nights.
+
+  56 — a timetable of the Royal Tramways of Vijayanagara, summer service, 1902. II, plainly; that city has been a ruin since 1565. Map Gallery, 9.50.
+
+  56 — a seed merchant’s catalogue, warm to the touch, priced in a currency I do not know. The list of apples is longer each time I look. III. Here, 0.15.
+
+  56 — the minute book of a lending-library committee, Leeds, 1897–1911, with a fourteen-year argument about whether to stock novels. 0. Cellar Archive, 0.80. The novels won.
+
+  56 — No arrivals for a week. I did not mind.
+
+  57 — a light-keeper’s weather book, the Bell Rock, 1820s: wind, sea and glass four times a night, in a hand that never once hurried. 0. Orrery, 5.70. Someone else who wrote the wind down.
+
+  57 — a single leaf of a novel, the rest burned. On it, someone is keeping a lamp lit for a boat that is late. Origin unknown. 0? Reading Room, to wait for the rest of itself.
+
+  57 — a pattern-book for samplers, needle-holes through every leaf. Lyon, 1780s. 0. Chandlery, 6.90.
+
+  58 — a herbal of the marsh villages of the Low Weald, the plants drawn talking. I. Still Room, 6.20. Shelved with an apology to the plants.
+
+  58 — No arrivals. The house is very quiet. I think it knows.
+
+  58 — No arrivals.
+
+  58 — a slim octavo, blue cloth, Stratum III?, still —
+marginalia:
+  - hand: green
+    after_paragraph: 3
+    text: "The blank register keeps turning up in the hopper. It’s the Seventh’s — the house can’t remember it, so it thinks it’s lost. Count them."

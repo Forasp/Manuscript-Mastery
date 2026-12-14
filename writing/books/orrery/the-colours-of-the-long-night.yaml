@@ -1,0 +1,66 @@
+schema: 2
+id: the-colours-of-the-long-night
+kind: book
+status: draft
+title: "Of the Colours of the Long Night, as the Lamp-Keepers Count Them"
+spine: "NIGHT COLOURS"
+author: "the Lamp-Keepers of the Long Winter"
+date: { year: null, display: "the snow-country, in the middle of the long night, the tenth year the sun was owed" }
+
+stratum: 1
+class: 5
+division: 60
+mark: COL
+form: ""
+
+language: long-winter-speech
+physical:
+  dimensions_cm: [17, 12, 1.2]
+  mass_kg: 0.15
+  binding: "each volume a small book in boards of pale birch-bark, sewn on reindeer sinew, the leaves a grey felted paper each washed with one colour of the snow at night, written in the tall script whose upright strokes are capped with small flame-marks; NIGHT COLOURS in gilt, the gilt seeming to change colour as a candle moves, and the colour numeral in roman on a small bark plate at the head of the spine"
+  cover: "Pale birch-bark over thin boards, silvery white with dark horizontal flecks, peeling very slightly at one corner. Across the front, a band of seven small squares of colour painted in a row: a deep blue, a thin green, a stove-iron brown, a red, a candle yellow, a grey, and at the end one square left bare, the bark showing through. The gilt title above them shifts from gold to a greenish pale as the light moves, as if it could not settle on one."
+  condition: sound
+  colour: "birch white"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: orrery
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  *Of the colours of the long night, as the Lamp-Keepers count them, in the tenth year that the sun was owed to us.* In the long night the colours go thin. A thing that is not seen goes out of the world in time, and a colour goes fastest. So we keep them by naming them, and by showing them to the children, as we keep the date by candles.
+
+  Blue first, because there is most of it. The blue of snow under stars is the commonest colour in the country, and it has nine names. Snow under a thin moon is one. Snow in the hollows, darker, is another. Snow on the roofs seen from a lamp-room window is a third. A child who knows four of the nine is said to be able to see.
+
+  Grey is the second commonest, and the least trusted. The fleece is grey, and ash, and the smoke over the roofs, and the old people’s hair, and a child who calls all of them the same grey is told to look again. Grey is the colour in which another thing may be hiding. We have seventeen names for it, of which the children are taught five, and the rest are kept by the old women, who say them over the wool.
+
+  The green that hangs over the north comes and goes, and moves while you look at it, so its name must be said quickly, before it changes. The old people give it two names, one for when it hangs still like washing on a line and one for when it runs. The children call it by both at once, which is allowed.
+
+  Gold is not a colour of the long night, but the word is kept, for the heart of the candle-flame, which is not yellow. A child who is given the flame to look at is told to look at the middle and not the edge, and to say what it sees. The children say: gold. The counters nod, and write nothing down.
+
+  ---
+
+  Brown is the colour of the stove-door, the iron gone brown from being hot and cold by turns. It is the colour of being indoors. A child who is lost in the snow is told to think of the stove-door, and walk toward the thought. The counters say this is not a rule of colour, and keep it with the colours anyway.
+
+  Purple was never seen here in the lifetime of anyone living, and is the colour the old people ask after most. It was the colour of the sky on some evenings, before. A child who asks what it was is told: the blue, just after the red has left it. This is thought to be right, and nobody can say.
+
+  Red is shown to the children at the middle of the night, once. Not in a lamp, which is yellow and lies. A red coat, a red bowl, held by the stove. The child looks, and is told the word, and goes back to the dark carrying it, as you carry a coal in a pot.
+
+  Pink is a child’s red, thin as breath, and is what a hand turns when it is held too near the stove. It is the colour of knuckles, and of the inside of a shell. It is allowed to be named without being shown, because it is the colour of being alive, and a child who has the others will find this one on the back of its own hand.
+
+  Yellow is the candle’s, and the lamp’s, and it gets into everything they touch. By candlelight a blue bowl is green and a green coat is brown. So no colour is agreed by candlelight. The counters take a thing to be named out onto the step, and look at it by the snow, and agree there, with their breath going up between them.
+
+  Orange is the colour of the stove with its door open, and the only colour that is also a sound, being the sound the logs make. We do not understand this and do not explain it. A child who says it is the colour of the fire is told that it is, and asked whether it can say what the fire sounds like. It can.
+
+  ---
+
+  There is no white in the long night. The snow is blue, the fleece is grey, the candle is yellow, and the frost on the inside of the window is the colour of whatever is behind it. White is what the snow was under the sun. We keep the word, carefully, and do not use it.
+
+  Silver is the colour of the thin moon on the ice of the beck, and of breath at the lamp-room window. It is counted, though some counters say it is only blue with the light behind it. We answer that the moon is only the sun’s light lent, and that nobody has yet asked the moon to give it back.
+
+  Black is not counted. It is not a colour. It is the room the colours are kept in. A child who asks to be shown black is taken to the window and told: there, all of it, and it is not yours to keep, and you will not need it.
+
+  One colour comes just before the sun, and those who saw it before the sun went away have no word for it: not red, not yellow, with some of the snow’s blue in it. In the sixth year a pale light stood in the east for as long as three candles burn, and the old people said it was nearly the colour. We are waiting. It will be the first new word since the sun was owed.
+
+  On the night the candles are counted, the counters set out a tray of the colours on the table: a blue stone from the beck, a green sprig of juniper, a brown iron nail, a yellow candle-end, a lock of grey fleece. Red is not on the tray, having its own night. The children are asked to name them in order. A child who misses one is not scolded; the missed colour is placed in its palm to be warmed, and it is asked again. By the third asking nobody misses.

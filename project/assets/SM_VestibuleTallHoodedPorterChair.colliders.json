@@ -1,0 +1,71 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_VestibuleTallHoodedPorterChair_0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.369566,
+        0.315646,
+        0.308803
+      ],
+      "pos": [
+        -0.004117,
+        0.317251,
+        -0.000399
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_VestibuleTallHoodedPorterChair_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.384864,
+        0.312283,
+        0.305153
+      ],
+      "pos": [
+        -0.000159,
+        0.951905,
+        0.003575
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_VestibuleTallHoodedPorterChair_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.385711,
+        0.313265,
+        0.230308
+      ],
+      "pos": [
+        -0.000571,
+        1.582215,
+        0.078317
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

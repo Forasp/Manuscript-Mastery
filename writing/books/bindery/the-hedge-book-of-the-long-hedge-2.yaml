@@ -1,0 +1,75 @@
+schema: 2
+id: the-hedge-book-of-the-long-hedge-2
+kind: book
+status: draft
+title: "The Hedge-Book of the Long Hedge, Part II"
+spine: "HEDGE-BOOK · II"
+author: "the Hedge-Wardens"
+date: { year: null, display: "the gaps of the Long Hedge, in the second laying season" }
+
+stratum: 1
+class: 6
+division: 78
+mark: HED
+form: ""
+
+language: hedge-speech
+physical:
+  dimensions_cm: [22, 16, 3]
+  mass_kg: 0.4
+  binding: "pressed hedge-leaves mounted on thin paper, a leaf or two to a page, and sewn between boards of laid hazel split lengthwise that still show the billhook’s cuts, tied shut with a twist of old-man’s-beard; each leaf brown at the edge and faintly scratched with writing; the book numeral in roman with the volume’s figure after it (II.1 to II.18) cut into a hazel tab at the head of the spine"
+  cover: "Two boards of split hazel, greener than the first book’s, each marked with the slanting cuts of a billhook, one cut deeper than the rest where the hook slipped. A twist of old-man’s-beard ties them shut. Pressed leaves show at every edge, brown at the rims, with a few silver undersides among them that seem to turn in candlelight; at the fore-edge a scrap of grey wool is caught in the binding. A hazel tab at the head of the spine is cut with II and the volume’s figure."
+  condition: worn
+  colour: "hazel green and leaf silver"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-hedge-book-of-the-long-hedge, index: 2, of: 3 }
+room: bindery
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  Copied in the leaf-fall of the second year, by another warden, in the same manner: travellers plain, the hedge *leaning*. The stretch laid last winter, from the ash to the holly, has come up green and short and has almost nothing on it. A laid hedge spends its first summer growing, and not being read.
+
+  At the gap by the ash, on the new growth, where it will not hold: GATE MENDED. It is half gone already. Under it: *It sticks.* The gate does stick. I lifted and pushed, as the old notice said, and it went. Some things outlast what was written about them.
+
+  At the hawthorn corner the ewes are gone from the top field and there are bullocks. Somebody has written BULLOCKS, very large, and under it, smaller, they are only curious, and under that, much smaller, very curious. The hedge has written nothing. It was the hedge they were curious about.
+
+  At the pond gap, where the hedge breaks to let the cattle down to drink: WATER LOW, KEEP THE CALVES OUT. Someone has crossed out the calves and put the heifers, and then crossed that out and put both, with one of those ticks the carter uses for yes. The hedge has leaned over the water and turned a single leaf silver side up on the surface, floating, which may be a reply, or a leaf.
+
+  ---
+
+  At the holly, which was not laid: BLACKBERRIES THIS SIDE ONLY. The ONLY has been scratched out four times this year and put back five, once by me. The fieldfares came in the second week of the leaf-fall, as the hedge had said, and stripped the far side in two days.
+
+  At the bramble end the berries are over, and the notice is already in the past tense: WAS GOOD. Under it a child has added, in a hand that is not the first child’s: Is good. They are not wrong; the last of them hang in the lee of the thorns, black and soft, and the wasps have them. I picked one, and left one, and that seems to be the rule.
+
+  Along the hazels, the child again, I think, the letters steadier now. Not the row but a message, a word to a leaf along nine leaves, telling the hedge that a pig had been bought, that it was spotted, and that it bit. The hedge has turned the next leaf. *Bit.*
+
+  Further along the hazels a new hand, which I take to be the first child’s brother or sister, has written a single word the length of one leaf, in capitals, very pleased with itself: PIG. The pig, it seems, now has a fame. The hedge has turned the next leaf to match, silver side out, and then, a little further, a second leaf, which I take for an echo. I have copied both.
+
+  At the field maple both gloves are still on the thorn, gone the colour of the bark. Under the old notices, a new one: Lost, a hat. Nobody has found a hat. The hedge has grown a little further between the gloves, and has started, I think, on the hat.
+
+  Under Lost, a hat, a second line has been scratched, I take it by the owner: Brown, with a feather in the band. A third, in another hand: A hat like that went by on the Michaelmas wagon. A fourth: Or it was a pheasant. The hedge has bent a little toward the last.
+
+  ---
+
+  At the dead elm the owl has gone and an owl’s worth of hush remains. A new scratch: Is the owl gone. Under it: Yes. Under that: Hush anyway. I have copied the hushes here as one, with a figure beside: forty-one.
+
+  In fog the hedge writes on its own, and nobody else can. On the night of the hiring fair fog came thick off the barley, and in the morning there was a line of silver leaves the length of the long straight, every one turned toward the lane. A man who was out in it kept his hand on them and came home.
+
+  At the long straight the drovers have won. Under DROVERS KEEP TO THE LANE the Wardens have added: or the headland, in wet weather. The hedge has added nothing. It said what it had to say about the lane last year.
+
+  At the lane end, where the drovers’ road meets the hard road, a post has been set up in the gap with a board on it, and on the board in chalk: ROAD FLOODED THIS WAY. We do not chalk, we scratch, so it is an outsider’s. The hedge has not removed it, but the leaves nearest it have all turned silver side out, as in fog, and nobody can say what is to be read in that.
+
+  ---
+
+  At the stile at the oak end, the standing notices, renewed in May. To them someone has added, in a careful hand: Is the hedge written on from the other side? It is. I went round to see. It is mostly about sheep, and it is mostly the hedge.
+
+  At the long straight by the third gate, a tally scratched in fives on one leaf, for the sheep that passed on the Tuesday of the hiring fair: sixty-one, then a stroke through, and under it, in a better hand, sixty-two. The extra, someone has written, was a lamb that was not on the first count because it was asleep. We have left both numbers in. The hedge has not counted.
+
+  At the second stile, on the far side, which I walked round to read: a notice, plain and old, in a hand I do not know, cut deeper than ours: WARDEN, THE STILE IS LOOSE. It was. I have mended it with a withy and cut under it: Mended. The far side has said nothing back, which I take for thanks.
+
+  We lay the middle stretch this winter, from the holly to the field maple, gloves and all. I cut the pleacher with the gloves on it near through and laid it over gently, so that they went down with it, a yard apart still, into the new line of the hedge.
+
+  The leaves came down late, a few at a time. I copied the last as it fell, at the maple. It was a traveller’s, an old one I had missed: Back by spring. It did not say who, or from where. I have pressed it here, at the end, so that it is in the book in case they are.

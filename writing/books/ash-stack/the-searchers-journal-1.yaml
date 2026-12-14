@@ -1,0 +1,76 @@
+schema: 2
+id: the-searchers-journal-1
+kind: book
+status: draft
+title: "The Journal of Horion, Searcher in the River Provinces, Part I"
+spine: "SEARCHER"
+author: "Horion, searcher to the Censors’ storehouse"
+date: { year: 1151, display: "the river provinces, the 1,199th year of the Fire" }
+
+stratum: 4
+class: 9
+division: 45
+mark: HOR
+form: ""
+
+language: pyre-script
+physical:
+  dimensions_cm: [16, 11, 1.0]
+  mass_kg: 0.12
+  binding: "the first of three small journals of grey paper sewn into covers of grey canvas, like the copy of the Orders a searcher carries; worn soft at the corners from a satchel and stained with road-dust; SEARCHER stencilled in black on the front, with the book’s number; the canvas scorched black at the edges, the corners charred through and glowing, a thin smoke from each fold"
+  cover: "A small journal in grey canvas gone soft as cloth at the corners, dusty in the weave, with SEARCHER stencilled across the front in square black letters and a number under it. It has the shape of something carried for months against a hip. The canvas is scorched black at every edge, the corners are charred right through and glow red, and a thin smoke rises from the fold."
+  condition: worn
+  colour: "grey"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: hot
+    trigger: carry
+    ends: counter:douse
+    note: "Too hot for any satchel: the hand lets go at once, and it lies where it falls. Douse it, and it can be carried."
+yield: { read: 3, shelve: 1 }
+set: { id: the-searchers-journal, index: 1, of: 3 }
+room: ash-stack
+tells: [hot]
+
+text: |
+  **The Journal of Horion, Searcher to the Censors’ Storehouse.** Kept on the rounds, as the storehouse requires of every searcher, and read by the clerk at each handing-in. The first book: the one thousand one hundred and ninety-ninth year of the Fire.
+
+  The one thousand one hundred and ninety-ninth year, the spring round. Out from the storehouse with one cart, one mule and Herieus, who talks. Upper Reed: knocked at every door, as the orders say, and waited at each. A widow gave us her husband’s accounts and asked if we would read her the last page first. We did. It said what he was owed. She laughed.
+
+  Upper Reed, the second day. Herieus says the art of a round is to be the kind of man a door is opened to. I say it is to wait. We are both right; the doors open. Given at Upper Reed: the widow’s accounts; a basket of letters; half a schoolbook. A receipt at every door, in my hand, read aloud to those who asked.
+
+  Upper Reed, the third day. A man in a hat as wide as a cartwheel told us he had nothing written, and his wife, behind him, said he had a drawer. He said it was not writing, it was only the drawer. It held a bundle of receipts for barley, forty years of them, tied up with a strip of the hat’s own binding. We took them, and gave a receipt for the receipts, which Herieus thought very funny and I thought correct.
+
+  The month of the barley, the villages below Upper Reed. At one house, a page of a farm book wrapped round a cheese. The orders say every scrap with writing on it, and nothing else. We asked for the page and left the cheese, and the woman laughed at us both and gave us the cheese as well. Herieus ate it on the cart, so that we should not come home with it. I had some.
+
+  The same week, a day lost to a broken axle at a ford. A stranger on the road mended it with us, and Herieus talked him out of his dinner. We shared the stranger’s bread on the bank, and he asked what we do. Herieus said we collect writing for the Throne, and the stranger said *oh*, and looked at the road for a while, and then asked whether we would like a pear.
+
+  Fig Landing. The boatman has chalked the names of his regular passengers along the side of his ferry, so that he knows who owes. The orders speak of a boat’s name on its board, and not of its passengers. Herieus said that if we took that we should have to take the river too. We left it, and the boatman took us across for nothing, and Herieus talked to him all the way about mules.
+
+  A landing on the river road, to water the mule. A child asked what was in the cart, and Herieus told her: paper, mostly. She asked if paper was heavy. He lifted a basket down and let her try, and she could not, and was delighted, and told every other child on the landing to come and try. We were an hour at it, and the mule was glad of the rest.
+
+  A village on the hill road, the last house. On the doorpost, cut with a knife at a child’s height, a name, Petosor, and above it a notch for each year he grew. The orders say every scrap. A doorpost is not a scrap, and the storehouse has refused lintels before now. Herieus said we could take the post and leave the house standing on the other three. We left the post.
+
+  The second night on the hill road, in a farmer’s barn. The goats came in at dusk past our cart one by one, and Herieus, who counts, counted them aloud. The farmer said he had been doing that for forty years and had never been so well assisted. We slept in the straw. The mule took against a billy-goat, and was proved right.
+
+  The month of the first figs, the storehouse. Handed in the spring round’s load. The clerk weighs what comes back now instead of counting it, because it is quicker, and wrote the weight in his book and gave us our receipt. Herieus asked him what it came to against the mule. The clerk did not laugh, and then did.
+
+  The storehouse yard, that afternoon. It has room for twenty carts and held three, ours among them. The porters stand about in the shade, and one of them has taken to feeding the pigeons, who are fat. Nobody has told the porters to go home, and nobody has told them to stay. Herieus gave them the last of the stranger’s pear, and they ate it between them.
+
+  The autumn round, the month of the last figs. Out again: one cart, the same mule, Herieus. Three carts go out from the storehouse this year; Herieus says his father went out in a round of twenty. The orders were read aloud to us in the yard before we left, as always. I could say them along with the clerk, and did, under my breath.
+
+  The first night out, at an inn on the river road. The innkeeper sat us with his family, and the children asked how many books a mule could carry. Herieus said it depended on the books. They asked which books were heaviest. Law, he said, and the children nodded, as people who had suspected it. Then they asked for a story, and he told one, about a mule who became a Censor, and I do not know to this day whether he made it up.
+
+  Reed Ferry. A girl on a step, when we asked the children what their grandmothers read to them, as the orders say, told us her grandmother read nothing: she told. Then the girl began to tell us one, about a crocodile who wanted to be a ferry. There was nothing to ask her to set down. We stayed for the end. The crocodile got its wish, more or less.
+
+  The school at the Marsh Gate. The master had last year’s readers counted and tied for us before we reached his door, and a receipt made out ready, in a better hand than mine. He said the Schools have sent him fewer this year than last, and asked whether we knew why. We said we did not. We bring them in; we do not send them out.
+
+  Fig Landing again, on the way back. The boatman had chalked two new names along the side of his ferry, and they were ours: Horion, Herieus, and a small mule beside them with long ears. He said we owed him for the crossing in the spring. We said he had taken us across for nothing. He said that was why we owed him. Herieus paid him in figs.
+
+  Rain, three days. We slept in the cart under the canvas with the load, and Herieus told me about every village he has ever been to. He has never once been out of the river provinces, and he talks as if he had been everywhere twice. I have heard most of it before. I did not mind it.
+
+  A wedding on the river road, the last night but one. A boat hung with reeds, a line of children singing out of tune, and the bride’s father, who stopped the cart to put a cup in each of our hands. Herieus said we should not be seen drinking, and drank. I held the mule. In the morning there was a plate of honey cakes on the tailboard, and we gave a receipt for them, to nobody, and ate them.
+
+  The storehouse, the month of the dates. Handed in: the autumn load, and this journal, which the clerk read through at his table while we waited. He asked about the doorpost. I said it was not writing in the sense of the orders. He said no, it was not, and gave the journal back to me with a receipt for its having been read.

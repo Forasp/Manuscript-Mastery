@@ -1,0 +1,71 @@
+schema: 2
+id: the-last-entry
+kind: book
+status: draft
+title: "The Last Entry"
+title_original: "Descriptio ultima"
+spine: "DESCRIPTIO · ULTIMA"
+author: "The Exchequer of the Unending Survey"
+date: { year: null, display: "the Hall of the Exchequer; the last folio, the year entered elsewhere" }
+
+stratum: 4
+class: 3
+division: 40
+mark: LAS
+form: ""
+
+language: latin
+physical:
+  dimensions_cm: [34, 23, 5]
+  mass_kg: 6.0
+  binding: "oak boards sheathed in sheet lead, folded and hammered over the edges, holding a short quire of parchment on two iron rings; the last leaves ruled for a clerk’s entries and written to the foot of the final page; the last lines in a browner ink, as if the well was being eked out with water"
+  cover: "A lead-cased ledger, dull grey and dented, lying flat where it fell in the middle of the sagging floor, with dust lying on it perfectly level like snow on a still day that will never be disturbed. Stamped deep into the lead, the punch struck so hard it has gone through to the oak beneath: DESCRIPTIO, and under it a single word, ULTIMA, with no number."
+  condition: worn
+  colour: "lead grey"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: immovable
+    trigger: carry
+    ends: counter:levitate
+    note: "It has the whole world in it. You will not lift it without help."
+yield: { read: 4, shelve: 1 }
+teaches: [lead-stack:floor-level]
+puzzles: [lead-stack.level]
+room: lead-stack
+found_in: cellar-archive
+tells: [immovable]
+
+text: |
+  # The Last Entry
+
+  *Memorandum of the Exchequer, copied at the head of every volume since the first, by order.*
+
+  A ledger set upon a shelf bears down upon the shelf, and not upon the floor. Let every ledger be shelved, and the floor will come level. Let no ledger lie upon the floor.
+
+  ---
+
+  *The last folio. The clerk at the last desk.*
+
+  I am Hamo, clerk, and the last desk is mine because the others are entered. I hold one desk, one stool, one pen. There is ink for the afternoon, if I water it.
+
+  Entered this day: the Hall of the Exchequer. Its roof, beam by beam. Its floor, which has gone down in the middle like a dish and draws everything to it. The ledgers in the dish, which are all the ledgers. The shelves round the walls, which are full, and have been full since my grandfather’s time, when the Barons ruled that a full shelf was no reason to stop.
+
+  The Memorandum is correct. I have put it to the proof. A ledger lifted onto a shelf lies on the shelf, and the boards beneath it ease, a little, where it had been. I felt them ease. But there is no shelf left in England that is not entered, and an entered shelf bears the weight of its own entry, and will not take a ledger as well.
+
+  So the ledgers lie where they were written, and the ground takes them.
+
+  ---
+
+  Entered: the street outside, which is level with the floor now. The river, which runs under the ledgers and is entered as it runs, and runs slower. Wexcombe Down, which is not a down. The hills of the north, which were the last to go flat, and the clerks who went to enter them, who came home on foot and were entered at the door.
+
+  Entered: that nobody has left a footprint in the dust for some time. The dust in this hall does not rise. It has been entered too often to be light.
+
+  Entered: that there is nothing left to enter that is not already in the ledger, and that the ledger lies over everything that was. I set it down plainly, because it is so and somebody ought to: the ledger has become the world. There is no other place to put this entry. It goes on the world.
+
+  ---
+
+  Entered: this desk, this stool, this pen. This lamp.
+
+  The lamp is the only thing in the Hall still lighter than its record. I will put it out, and enter that, and that will be the end of the volume.

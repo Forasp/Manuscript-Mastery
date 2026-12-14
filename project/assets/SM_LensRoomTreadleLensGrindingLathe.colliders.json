@@ -1,0 +1,71 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_LensRoomTreadleLensGrindingLathe_0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.529144,
+        0.233542,
+        0.462426
+      ],
+      "pos": [
+        -7.8e-05,
+        0.2337,
+        -0.000427
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_LensRoomTreadleLensGrindingLathe_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.532506,
+        0.232926,
+        0.423111
+      ],
+      "pos": [
+        0.002161,
+        0.7014,
+        -0.032764
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_LensRoomTreadleLensGrindingLathe_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.511799,
+        0.232965,
+        0.295837
+      ],
+      "pos": [
+        -0.024304,
+        1.168444,
+        0.016477
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

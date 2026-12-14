@@ -1,0 +1,68 @@
+schema: 2
+id: the-offering-tablets-of-pylos
+kind: book
+status: draft
+title: "The Offering Tablets of Pylos, for the Month of the Sowing"
+spine: "PYLOS"
+author: "the palace scribes of Pylos"
+date: { year: -1190, display: "Pylos, c. 1190 BCE", approx: true }
+
+stratum: 0
+class: 2
+division: 40
+mark: PYL
+form: t
+
+language: mycenaean-greek
+physical:
+  dimensions_cm: [4, 14, 1.5]
+  mass_kg: 0.08
+  binding: "none: seventeen long narrow leaf-shaped tablets of dark grey clay, unbaked, the Linear B signs drawn small along ruled lines with a stylus, with a few word-signs for oil, honey, cloth and wine; a scribe’s thumbprint pressed into the back of each; a clay label of the kind tied to the palace’s storeroom baskets reads PYLOS, and each tablet’s numeral (I to XVII) is drawn on the label; on the third tablet a second, smaller hand has squeezed its notes in below the last ruled line"
+  cover: "A slim tablet of dark grey clay, about the length and shape of a willow leaf, thick in the middle and thinning to its ends. Fine ruled lines run along it, and on them small upright signs, some like little pictures: a jar, a cup, a length of cloth. Turned over, the back holds a clear thumbprint. A small round clay label lies beside it with a hole for a cord, scratched with signs and the word PYLOS."
+  condition: sound
+  colour: "dark grey"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: tablet-vault
+tells: [imprint-checks]
+
+text: |
+  *Pylos. In the month of the sowing. Sent out from the storerooms of the palace to the gods: oil.* To the Lady: oil scented with rose, one jar. To the Two Queens: oil, one jar. To the Lady of the horses: oil scented with sage, one jar. To the Thrice-Hero: oil, one small jar. To Poseidon: oil scented with rose, two jars.
+
+  At the shrine on the hill, for the anointing of the Lady’s robes: oil scented with rose, one jar, and oil scented with sage, one jar. To the women who weave the Lady’s robes, for the cloth: oil, plain, two jars. Sent by the hand of the perfumer, and received at the shrine.
+
+  Smaller hand: the perfumer says the rose is poor this year and the Lady will know. The perfumer says this every year. The small jar for the Thrice-Hero is smaller than it was. The perfumer says a hero needs less. He was not asked.
+
+  *Oil, at the shrine on the hill, for the second day.* To Hera: oil, one jar. To Diwia: oil scented with rose, one small jar. To the Lady of the horses: oil, plain, one jar, for the shrine’s own use. Smaller hand: the small jar for Diwia is not smaller than the jar for the Thrice-Hero, though the perfumer says it is. The jars were measured again. They agree, and the perfumer does not.
+
+  *Vessels sent up with the oil.* Jars with three handles, four. Cups, plain, twenty. Strainers, two. Sent from the palace so that the shrine need not borrow, which the shrine does anyway. Received at the shrine by the keeper of the vessels, who asked whether the jars were meant to come back, and was told that jars always come back, in the end.
+
+  ---
+
+  *In the month of the sowing. To the gods: honey, cloth, gold.* At the shrine on the hill: to the Lady, a gold cup, one; honey, one jar. To Poseidon: honey, two jars; cloth, one. To Zeus: honey, one jar. To Hermes: honey, one jar; a gold cup, one.
+
+  To the shrine of Poseidon: cloth of the fine kind, white, two pieces; cloth of the ordinary kind, one piece, for the shrine’s own use. To the Two Queens: honey, one jar, and cloth, one piece. Sent with the cart to the hill, the honey in front, the cloth behind.
+
+  Smaller hand: the gold cups counted at the door of the storeroom, two, and at the door of the shrine, two. Good. The honey short by one jar of what was asked. The bee-men of the hill say the thyme flowered late, and the bees with it.
+
+  *In the month of the sowing. To the shrine of Zeus and Hera.* Honey, one jar to each; a gold cup, one, for the pair; cloth of the fine kind, red, one piece. Smaller hand: the cup is the cup of last year, polished. The perfumer says it is new. The perfumer was not asked.
+
+  *In the month of the sowing. Cloth and wool for the women who tend the Lady’s house.* Cloth of the ordinary kind, one piece to each, for their own use; wool, two measures, for spinning. Sent by the cart with the rest, and received at the door by the senior woman, who looked it over and sent back for a fuller measure of wool, and was sent it.
+
+  *The honey, as the bee-men give it.* The bee-men of the hill say that the hives of the north slope gave half and the hives of the south slope gave none, the thyme being late. They offer instead one jar of the dark honey of the oak, which is not what was asked, and which they say the gods will not mind. Smaller hand: the gods were not asked. The jar was sent.
+
+  ---
+
+  *In the month of the sowing. For the feast of the Lady of the horses.* Wine, ten measures. Cheeses, twenty. Barley, four measures. Figs, two measures. Honey, one jar. Oil, plain, one jar. An ox, one. Sent from the palace to the shrine by the hand of the chief of the storerooms, and received.
+
+  For the same feast, for the dancers: wine, two measures more, and figs, one measure more. For the men who bring the wood: barley, one measure. For the shrine’s women, who wash the vessels after: cheeses, four. Nothing else is sent this month.
+
+  Smaller hand, below the line: the cheeses counted at the gate twice, and twenty both times. The wine counted once. Nobody wished to count the wine again. The perfumer came to the feast and said the rose was poor. The Lady was given the jar anyway.
+
+  *In the month of the sowing. From the storerooms, for the road to the shrine.* Barley, ten measures, for the men who drive the ox up to the hill. Wine, one measure, for the same men, and one half-measure more because the hill is steep. The ox goes first. Smaller hand: the wine for the road was counted at the storeroom, and again at the gate, and was found a half-measure short, which the men on the road say is the hill.
+
+  *For the day after the feast.* Cheeses, six; figs, one measure; wine, one measure; no honey, the honey having gone up with the Lady. Smaller hand: the day after a feast is a day for the shrine to count what it was given. It counted. It had been given what was written, and a little more of the wine than was written, and nobody could say whose.
+
+  *The perfumer’s settling, at the end of the month.* Smaller hand: the perfumer asks to be paid in cloth of the fine kind, and has been told that the fine kind is for the gods. He said that he supplies the gods. He was paid in cloth of the ordinary kind, one piece, and in oil, which he did not want, and which he took.

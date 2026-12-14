@@ -1,0 +1,135 @@
+#!/bin/sh
+# Two refusals: credential stores (guard 1) and regenerated documentation
+# screenshots (guard 2). Both exist because a rule that lives only in a
+# document is enforced by whoever is least likely to have read it.
+#
+# ---------------------------------------------------------------------------
+# GUARD 2 — screenshots
+#
+# WHY
+#   docs/site/img/*.png is TRACKED (the documentation site embeds it) and was
+#   also the output directory of two e2e suites, so every single suite run
+#   dirtied the tree with binary diffs. On 2026-08-16 two separate agents
+#   reported having run `git restore docs/site/img` and had in fact committed
+#   the regenerated PNGs; a human reading the diff caught it. This repo's
+#   history was already rewritten once (2026-08-15) to get binary churn out of
+#   it — 110 MB down to 20 MB — so the cost of a miss is measured in rewrites.
+#
+#   The primary fix is that the suite no longer writes here at all
+#   (tests/lib/env.js sends screenshots to build/e2e-img/, which is ignored).
+#   This hook is the second layer, for every other route into these files:
+#   `git add -A`, an editor's "stage all", a future suite that hardcodes the
+#   path again, a stale PNG left by a run from before the fix.
+#
+# HOW TO ACTUALLY UPDATE THE DOCUMENTATION IMAGES
+#   You are meant to be able to. Refresh them deliberately, then say so:
+#       BLISS_DOC_SHOTS=1 node tests/e2e_tutorial.js
+#       BLISS_DOC_SHOTS=1 node tests/e2e_rts.js
+#       BLISS_DOC_SHOTS=1 git commit -m "..."
+#   The env var on the commit is the whole point: it makes "I intended these
+#   14 binary files" a thing you typed rather than a thing you failed to
+#   notice.
+#
+# INSTALLATION
+#   git config core.hooksPath .githooks
+#   Running any e2e suite does this for you (tests/lib/env.js), on the theory
+#   that the guard should be armed by the same act that creates the hazard.
+
+# =============================================================================
+# GUARD 1: the credential store. No override, deliberately.
+# =============================================================================
+#
+# WHY
+#   BE-38 gives this server real accounts. server/users.json holds usernames,
+#   roles, scrypt password hashes and API-token hashes. It is in .gitignore,
+#   and .gitignore is worth exactly nothing against `git add -f`, against an
+#   editor's "stage all", or against a future agent who moves the store and
+#   copies the ignore rule wrong.
+#
+#   This guard is written BEFORE the first line of code that can create that
+#   file, which is the only ordering that makes it a guard rather than a
+#   post-mortem.
+#
+#   Unlike the screenshot guard below there is NO environment-variable escape
+#   hatch. There is no legitimate reason to commit this file, so there is no
+#   flag to type by mistake. If one ever exists, deleting these lines in a
+#   reviewed commit is the correct way to ask for it.
+#
+#   The second check catches the same secret arriving by another route: a hash
+#   pasted into a doc, a fixture, a test. `scrypt$` is the literal prefix of
+#   this repo's stored-hash format (server/users.py) and appears nowhere else.
+#   The store file itself is excluded from that scan so the two checks do not
+#   both fire and bury each other's message.
+
+cred=$(git diff --cached --name-only --diff-filter=ACMR \
+       | grep -Ei '(^|/)users\.json(\.(tmp|bak))?$|(^|/)\.bliss_token$')
+if [ -n "$cred" ]; then
+    echo ""
+    echo "  ############################################################"
+    echo "  ##  COMMIT REFUSED: a credential store is staged.        ##"
+    echo "  ############################################################"
+    echo ""
+    echo "$cred" | sed 's/^/      /'
+    echo ""
+    echo "  This file holds password hashes and API token hashes. It must"
+    echo "  never enter git history — not once, not in a commit you plan to"
+    echo "  amend. Removing it later does not remove it from history."
+    echo ""
+    echo "      git restore --staged <file>"
+    echo ""
+    echo "  There is no environment variable that turns this check off."
+    echo ""
+    exit 1
+fi
+
+leak=$(git diff --cached --diff-filter=ACMR -U0 \
+       -- . ':(exclude)*users.json' ':(exclude).githooks/pre-commit' \
+       | grep -E '^\+.*scrypt\$[0-9]+\$[0-9]+\$[0-9]+\$')
+if [ -n "$leak" ]; then
+    echo ""
+    echo "  ############################################################"
+    echo "  ##  COMMIT REFUSED: a password hash is staged.           ##"
+    echo "  ############################################################"
+    echo ""
+    echo "  A line matching this repo's stored-hash format (scrypt\$n\$r\$p\$...)"
+    echo "  is being added outside the user store:"
+    echo ""
+    echo "$leak" | head -5 | sed 's/^/      /'
+    echo ""
+    echo "  A hash is offline-attackable material. It does not belong in a"
+    echo "  doc, a fixture or a test. Generate it at runtime instead."
+    echo ""
+    exit 1
+fi
+
+# =============================================================================
+# GUARD 2: regenerated documentation screenshots (see the header above).
+# =============================================================================
+
+if [ "$BLISS_DOC_SHOTS" = "1" ]; then
+    exit 0
+fi
+
+staged=$(git diff --cached --name-only --diff-filter=ACMR -- docs/site/img)
+[ -z "$staged" ] && exit 0
+
+echo ""
+echo "  ############################################################"
+echo "  ##  COMMIT REFUSED: regenerated screenshots are staged.   ##"
+echo "  ############################################################"
+echo ""
+echo "  These files under docs/site/img are staged:"
+echo "$staged" | sed 's/^/      /'
+echo ""
+echo "  They are binary, they are rewritten by every e2e run, and they are"
+echo "  tracked. Committing them by accident is how 110 MB of git happened."
+echo "  Two agents already reported restoring them and committed them anyway."
+echo ""
+echo "  If this is suite churn (it almost always is):"
+echo "      git restore --staged docs/site/img && git restore docs/site/img"
+echo ""
+echo "  If you genuinely refreshed the documentation images and mean to ship"
+echo "  them, say so out loud:"
+echo "      BLISS_DOC_SHOTS=1 git commit ..."
+echo ""
+exit 1

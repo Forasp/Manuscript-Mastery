@@ -1,0 +1,77 @@
+schema: 2
+id: the-three-hearings-4
+kind: book
+status: draft
+review: [japanese-reader]
+title: "The Three Hearings: an Apprentice’s Notebooks from the Story-Halls of Edo, Part IV"
+title_original: "三遍聞書　四"
+spine: "HANASHI"
+author: "Kosen, apprentice to the storyteller Ryūkaku of Honjo"
+date: { year: 1835, display: "Edo, the sixth year of Tenpō (1835)" }
+
+stratum: 0
+class: 1
+division: 40
+mark: KOS
+form: c
+
+language: japanese
+physical:
+  dimensions_cm: [24.5, 17, 1.5]
+  mass_kg: 0.17
+  binding: "a thread-bound notebook in covers of plain indigo paper stitched at four holes with white thread, the last of four, each in its own folding case of brown cloth with two bone clasps, a fan painted small on the case’s front; HANASHI on a paper slip on the case’s spine, and the volume numeral (IV.1 to IV.19) in roman on a small plate at the head of the spine"
+  cover: "A folding case of soft brown cloth, worn pale at the folds and less handled than the others, shut with two small bone clasps on cords. On its front, low and to one side, a folding fan is painted very small in black and faded red, half open. Inside, a thin notebook in plain indigo paper, its four white stitches still bright. A paper slip on the case’s spine reads HANASHI in brush letters."
+  condition: sound
+  colour: "umber brown"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-three-hearings, index: 4, of: 4 }
+room: memory-theatre
+tells: [imprint-checks]
+
+text: |
+  *The fourth year: the high seat.* Sixth year of Tenpō. Not the autumn after all: the master put it off to the first month, because, he says, people in the cold will sit through anything, and I am anything. The Matsuya, the lacquerer’s daughter, a stretch each night until it ends. I am to have the high seat, and he a cushion at the back.
+
+  He gave me a fan of my own at the brazier, plain and unpainted, with a crack in one rib. I asked for another without the crack. He said the crack is the only thing about it worth having: a fan with a crack has its own small voice when it shuts, and in a year I will hear it, and know where I am.
+
+  Hanroku showed me how to sit. The knees first, then the back, and the hands on the thighs until the voice has come; the fan is not taken up until a character needs it. He had it from the master, as I did, and has sat so for ten years. His knees, he says, remember the cushion and not the story.
+
+  From the high seat the hall is not the hall I knew from behind the screen. It is all faces, and they are all waiting, and none of them is a cat. The candles are lower than they look from the wings. The brazier is further away. I had never noticed, in four years of listening, how far the teller sits from the warm.
+
+  The master’s advice that morning, before I went to the hall, was about the voice and not the story. Do not push it, he said, for a voice that is pushed has nowhere to go but out of the room. Let the back wall hear you by being quiet, and by being sure. I did not understand it until the second night, and on the second night I had pushed.
+
+  ---
+
+  The first night I hurried. I had the lacquerer and his debts out of the way before the tea-seller had reached the back, and the master said nothing at the back. Walking home he said: you were in a hurry to get to the fire. So are they. That is why you must make them wait. A hall that is kept waiting pays again tomorrow.
+
+  The middle nights were better. Rice is still dear and the hall is warm, so people come early and bring their own beans. On the fifth night I lost the daughter in the debt-collector’s scene. She had no lines and I forgot she was there. Then I looked up and to the right, where her father would see her, and she was.
+
+  I should have set down the third night before the better ones. The hall holds perhaps eighty when it is full, and it was full only on the last night, and on the third night it snowed, and there were nineteen, and a dog. The master said nothing of the snow or the nineteen, and told me afterward that a teller who counts the heads has stopped counting the story. I told it to the nineteen as I would have told it to eighty, and the dog slept.
+
+  On the eighth night the master was not at the back. He had gone to tell at the Kikuya, on purpose, Hanroku said, so that there would be nobody in the hall I was telling to but the hall. I have not been so frightened since the first seat. I have also not told so well. I do not know which of those caused the other.
+
+  On the ninth the master came back, and said only that the lacquerer’s daughter had sounded older. I asked if that was bad. He said it was not bad: she had been a girl on the eighth, and in the night between she had become a woman who had borne something, and I had not been told how. I do not know how I did it. I should like to do it again.
+
+  ---
+
+  The night of the fire. I told it with the fan alone, opening and shutting, never fast, and with the crack in the rib. The people were loud; the fire was small in my hand. The man by the brazier stopped eating his beans. Nobody laughed when the fire-watchman came out of the smoke. Somebody at the back let out a breath.
+
+  The fire-watchman in the story carries a rattle on a staff, which I do not have. I make him with the fan, a small dry flutter against the palm, and the whole hall knows him at once. Hanroku says every apprentice finds his own watchman, and that I have found a good one. The master says I have found a cheap one, which is a better thing for a watchman to be.
+
+  The last night was full, and the master was back on his cushion. I told the daughter getting her father out by the back of the shop, looking at the door and not at him, and the end, which is short, and the debt, which is paid, in the way the story pays debts, by a joke about the lacquer. Then I bowed. I had not known the floor was so near.
+
+  The hall-owner gave me a packet of coins wrapped in paper, my first, and Hanroku took me to eat noodles at the stall by the bridge, where I could not eat any. The fan in my sash had a small voice when I shut it, as the master said. I did not hear it. Hanroku did, and told me so, and ate my noodles.
+
+  A word on the packet, since I have been asked. It is not wages: the hall-owner keeps the door-money, the master takes his share by agreement, and what comes to an apprentice is a gift, wrapped, on the last night, to mark the telling. It is less than the noodles. Hanroku says the first is always small and the second is always smaller, and that the price of going on is that nobody ever tells you the third.
+
+  The carpenter’s widow came up to the high seat after, as I was putting away the cushion, and asked whether the lacquerer’s daughter was a real woman. I said I did not know. She said she hoped so, and that if not, she would take her on herself, being short of hands. I told this to the master, and for the first time that evening he laughed.
+
+  ---
+
+  The master said nothing on the way home along the canal until the step. Then: who was in the room? I told him. A carpenter’s widow at the front, with her sleeves pinned. Two boys on one cushion. A man who sold eels and did not laugh at the eel joke. An old woman asleep, who woke for the fire. A fireman in a borrowed coat.
+
+  He said: good. That is the story. Everything else is only what happens. Then he went in, and I sat on the step with the packet of coins, and did not open it, and I am writing this by the kitchen candle, which I lit from the brazier, and which will want trimming before I am done.
+
+  Tomorrow I am on the first seat again at the Kikuya. The master says a boy who has had the high seat once must be reacquainted with the tea-sellers, before he forgets where the tea comes from. I will carry his cushion there, and mind the shoes if Hanroku asks me. The Kikuya cat, they say, has taken to sleeping on the high seat.

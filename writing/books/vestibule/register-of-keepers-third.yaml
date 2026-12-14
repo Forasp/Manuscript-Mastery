@@ -1,0 +1,44 @@
+schema: 2
+id: register-of-keepers-third
+kind: book
+status: checked
+title: "Register of Keepers, Volume the Third"
+spine: "REGISTER · III"
+author: "The Third Keeper (Theodosia of Tyre)"
+date: { year: null, display: "kept in the Margin; the Third Keeping" }
+
+stratum: 0
+class: 0
+division: 3
+mark: REG
+form: c
+
+language: greek
+physical:
+  dimensions_cm: [34, 20, 20]
+  mass_kg: 1.8
+  binding: "one papyrus rolls standing upright in a round leather capsa with a strapped lid; each roll carries a parchment title-tag, and the open-hand watermark of the house is stamped in the lower margin of every sheet"
+  cover: "A round bucket-shaped case of scuffed dark-brown leather, its lid held by a buckled strap. Five roll-ends stand just above the rim, each with a small dangling tag of yellowed parchment crowded with tiny Greek capitals. A blind-stamped open hand on the side of the case near its base. A later paper label is pasted to the lid: REGISTER · III."
+  condition: worn
+  colour: "dark brown leather"
+
+length: fragment
+yield: { read: 1, shelve: 1 }
+puzzles: [vestibule.register-gap]
+set: { id: keepers-registers, index: 3, of: 11 }
+room: vestibule
+whole: true
+tells: [imprint-checks]
+
+text: |
+  Entered this first day of my Keeping, in the hand of the Keeper, that the house may know who tends it.
+
+  Theodosia of Tyre, cataloguer, of the Museion at Alexandria.
+
+  A keeper before me numbered every shelf, blessed every shelf, and then put on each whatever arrived next. His marks are beautiful. His order is the order of the weather. I have begun again by subject, in ten classes, and will defend each to anyone.
+
+  Item. A history in three rolls, of no merit, which says the Library burned in Caesar’s war. Absurd. I have worked in the Library for twenty years. It stands.
+
+  Item, the next morning. I checked. Honest papyrus, a competent hand, and nothing wrong in it but the world. So the house holds other histories than ours. Not lies. Others.
+
+  I have not slept. I have never been so pleased by a fault in a catalogue.

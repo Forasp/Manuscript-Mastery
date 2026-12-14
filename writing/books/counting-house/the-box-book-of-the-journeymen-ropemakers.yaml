@@ -1,0 +1,68 @@
+schema: 2
+id: the-box-book-of-the-journeymen-ropemakers
+kind: book
+status: draft
+title: "The Articles and Box-Book of the Friendly Society of Journeymen Ropemakers, Meeting at the Anchor and Hope, Shadwell"
+spine: "ROPEMAKERS"
+author: "the Stewards of the Friendly Society of Journeymen Ropemakers"
+date: { year: 1794, display: "Shadwell, 1794" }
+
+stratum: 0
+class: 3
+division: 0
+mark: ROP
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [17, 11, 1.5]
+  mass_kg: 0.2
+  binding: "a small book in limp brown sheepskin, a border of rope-twist tooled in blind round the front, the leaves ruled in red for pence; the articles printed on the first leaves, the box-book written after them in two stewards’ hands; ROPEMAKERS in ink down the spine, and the part numeral in roman on a small plate at the head of the spine"
+  cover: "Limp brown sheepskin, darkened and a little sticky at the edges with old tar, a rope-twist border tooled in blind round the front like a cable laid flat. A faint ring on the back where a pint pot stood on it. ROPEMAKERS is inked down the spine in plain capitals, and a small plate at its head holds the part numeral."
+  condition: worn
+  colour: "brown"
+
+length: excerpt
+effects: []
+yield: { read: 2, shelve: 1 }
+room: counting-house
+tells: [imprint-checks]
+
+text: |
+  *Articles agreed by the Journeymen Ropemakers of the walks about Shadwell and Cable Street, meeting at the sign of the Anchor and Hope, for the relief of members in sickness and the decent burying of the dead, 1794; with the box-book of the year following.*
+
+  Article the First. The Society shall meet on the first Monday of every month at eight in the evening, and every member shall pay one shilling into the box, and twopence to the landlord for beer, the beer being a part of the friendship and not to be refused by any but the sick.
+
+  Article the Second. A member who falls sick shall have seven shillings a week from the box for twelve weeks, and half that after. Two stewards shall visit him within two days, and again each week, to see that he is sick and not at another walk, and to sit with him a while if he is.
+
+  ---
+
+  Article the Third. A member on the box is fit again when he can walk the ropewalk’s length and back, which is near a quarter-mile each way. The stewards shall walk it with him, at his pace and not their own, and shall not remark on the pace.
+
+  Article the Fourth. No member shall come to the box in liquor, nor swear at it, nor lay a wager across it. A member who does shall pay twopence, which the box will take gladly. It is the opinion of the stewards that a man fined twopence has paid his subscription twice, and is the better member for it.
+
+  Article the Fifth. On the death of a member the box shall pay five pounds to his wife or his friends, for his burying, and on the death of a member’s wife, three pounds. The members shall follow in their best, and walk no faster than the slowest of them.
+
+  Article the Sixth. The box shall stand on the table on club nights with its lid shut and in sight of every member, and shall be opened only by a steward before the Society. What goes in shall be read out, and what goes out shall be read out, and the clerk shall write both down before the beer is called.
+
+  Article the Seventh. A journeyman ropemaker of any walk about Shadwell, under forty and in health, may be admitted on the word of a member who has worked beside him, and the entry shall be five shillings. A man who is refused shall be told why, to his face, by the member who proposed him, and not by a third party in a passage.
+
+  Article the Eighth. A member out of work, the walks being slack, shall be helped to a place by the stewards, who shall ask at every walk from Limehouse to the Tower and shall not be paid for asking. If no place is found he shall come to club nights all the same, and his beer be paid for him, and nothing said.
+
+  Article the Ninth. The Society shall dine once a year on Whit Monday at a shilling a head, the fines of the year paying for the pudding and no more, and the dinner shall be roast beef and plum pudding, with no speeches before the cloth is drawn. A member who makes one after shall pay twopence, and be thanked.
+
+  ---
+
+  *From the box-book.* March: paid to a spinner with a burnt hand, three weeks. April: to a layer with the fever, nine weeks, and the stewards’ shoes mended for the walking. June: received in fines, one and tenpence, of which a shilling was the Fourth Article and one man. July: buried a member’s wife, three pounds, and walked behind.
+
+  August. The tar-house caught on a hot night and the long walk burned from end to end, hemp and yarn and all. Nobody was hurt; the night watch saw it and the men got out. But there was no walk to work in, and the Articles say nothing of fire. The stewards called the Society together on a Tuesday, between club nights.
+
+  It was voted to pay every member five shillings a week as if he were sick, until the walk was built again. It was built in six weeks, and the box had a little over a pound left. The first man back walked the new walk’s length and back, though he had not been sick. It was longer by some yards, and we have entered that as the box’s interest.
+
+  September. The new walk was opened with a barrel of small beer from the landlord of the Anchor and Hope, at his own charge, and the stewards walked it first from end to end, to see that it ran as straight as the old. A spinner who had worked the old walk thirty years said that it did, and walked it again to be sure. The tar-house was built of brick this time, at the master’s cost, which the Society entered with approval.
+
+  October. Paid to a layer with a broken wrist, from a fall off the yard wall, six weeks at seven shillings. His wife sent the stewards a pot of damson cheese, which we have entered as received and not as a fine, there being no Article against it. The stewards ate it on the next visit, in the sick man’s kitchen, with the sick man’s leave.
+
+  November. The first club dinner since the fire was held at the Anchor and Hope, the landlord producing a ham he had been keeping, he said, for the right occasion, and being unable to say what the occasion had been. It was moved that no fines be taken that night. Carried without a division, and a spinner who had come in liquor was let sit by the fire and be no member’s concern.
+
+  December. At the year’s end the Society met to mend the Articles. It was moved and carried that a member’s child buried be allowed two pounds from the box, the Articles speaking of wives and not of children, which the stewards observed was the fault of the Articles and of nobody else. The Fifth Article was altered in the margin, in the clerk’s hand, and the old words left standing beneath.

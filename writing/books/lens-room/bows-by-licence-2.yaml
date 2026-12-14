@@ -1,0 +1,80 @@
+schema: 2
+id: bows-by-licence-2
+kind: book
+status: draft
+title: "Bows by Licence: the Day-Books of the Rainbow Clerk to the Somerset Weather Licensing Board, Part 2: 2137, the Wet Summer"
+spine: "BOWS"
+author: "Ruth Venner, rainbow clerk, Taunton"
+date: { year: 2137, display: "Taunton, 2137" }
+
+stratum: 3
+divergence: { year: 2058, point: "Weather becomes something that can be ordered, and so something that can be bought and licensed." }
+class: 6
+division: 55
+mark: VEN
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [24, 15, 1.2]
+  mass_kg: 0.3
+  binding: "the second of three slim ledgers in boards of grown leather dyed a soft violet, the front stamped in white with the Board’s plain arc; ruled leaves in a quick clerk’s print that lies a little differently at each reading; BOWS in white on the spine, and the volume number (2.1 to 2.19) in arabic on a small plate at the head of the spine"
+  cover: "A slim ledger in boards of grown leather, soft violet, with a faint living grain and a little give under the thumb, the violet darkened in a broad tidemark along the lower edge where it has dried after a soaking. The plain white arc stamped on the front is doubled here by a fainter second arc above it, struck lighter, as if the stamp was tried twice. A typed label at the foot: R. VENNER · 2137."
+  condition: worn
+  colour: "violet"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: bows-by-licence, index: 2, of: 3 }
+room: lens-room
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  *Day-book of the rainbow clerk, Somerset Weather Licensing Board, Taunton. 2137. R. Venner.* The wet summer. It rained without a licence from the middle of May to the end of August, ambient and free, on everybody, and the desk had nothing to sell. Most afternoons the sun came out for an hour behind the rain, and there were bows over the whole county that nobody had paid for.
+
+  *4 June.* Applications withdrawn this week: nine. A bride at Langport wrote that she had seen four bows on the way to her fitting and did not see why she should pay for a fifth. I could find nothing in the rule-book against her. Withdrawal accepted, and good wishes sent, which the Board allows.
+
+  *5 June.* The night men’s moonbow: the June full moon rose into cloud, ambient and thick, and the shower would have been wasted. Postponed. The weather-wrights were relieved. They say that ordering a shower into a wet night is like pouring a bucket into the moor and asking for a receipt.
+
+  ---
+
+  *2 July.* Doubles nearly every afternoon. The second bow stands outside the first, at fifty-one degrees, fainter, with its colours the other way about: red inside, violet out. Between the two the sky is darker than anywhere else, a band of it, as if the light had been borrowed from there. Three letters this week asking the Board to remove the dark band. Refused; it is not ours.
+
+  *10 July.* A man at Ilminster complains that his licensed bow of last year had its colours in the right order, and this year’s free one had them backward, and asks whether the Board has changed its supplier. I wrote that he had seen the second bow and not the first, which a tree will do. I don’t think he believed me.
+
+  *11 July.* A pilot of the hill-fliers’ club at Cothelstone came in to say that from the air over the Quantocks she had seen the bow as a whole ring, with the small shadow of her own machine in the middle of it. She asked whether the Board licensed the part of the bow that the ground hides. I said the rule-book speaks of bows seen from the ground and says nothing of the sky above. She said that was a pity, and that it was the best thing she had ever seen, and that it had been free.
+
+  *25 July.* On the best afternoons, just inside the first bow, fine bands of pink and green, one under another, close as the lines on a shell. The weather-wrights tell me they come with small, even drops, and that a shower can be ordered by the size of its drops. The Board has never charged for drop size. I have written a memorandum asking that it never start.
+
+  *29 July.* The weather-wrights, with nothing to order, have been lent to the Parrett drainage men and sent to clear the rhynes on the Levels. They came to the desk in their wet leathers to say they would rather be sending showers, and that a rhyne is a poor sort of sky. The Board is paid for their time, so I could hardly be sorry. One of them asked, quite seriously, whether a ditch could be licensed to hold a reflection.
+
+  *3 August.* A news-sheet from Bath printed a picture of a double bow over the Mendips and wrote to the desk to ask whether the Board would say that it was licensed. I wrote back that it was not, and that the Board has no rule about pictures of bows that nobody paid for. The sheet printed my reply under the picture. A week later the desk had four requests for the same bow, from people who wished to have it again.
+
+  ---
+
+  *6 August.* Refunds this summer: thirty-two. Every one a shower bought and then drowned in ambient rain before anyone could tell it from the rest, so that nobody could say whether the bow had been licensed or free. The Board refunded them all, which it has never done before, and sent me to explain at the Market House.
+
+  *7 August.* At the Market House. I explained that a bow is only the sun, the drops and the eye, and that the Board cannot tell a licensed drop from a free one once it is falling. A smallholder from Athelney asked what, in that case, the Board had been selling. I said the time and the place. He said that was fair, and the hall laughed, and nobody asked for more.
+
+  *14 August.* The children of the school at Burrowbridge sent the desk a chart, drawn in coloured chalk on a roll of lining paper, of every bow they had counted from the playground since the beginning of June. There were sixty-one, and the teacher had marked which were doubles, and the two on Sundays had a small cross. I pinned it up behind the desk. It is more careful than the Board’s own return, and it cost nothing.
+
+  *20 August.* The cricket club at Taunton, refunded last year, applied again for the last home match. The weather-wrights said a shower over the Quantocks would be lost in the general rain. The club played the match in ambient rain, without a bow, and lost, and the secretary wrote to thank the Board for having had nothing to do with it.
+
+  *28 August.* The Chairman came down from the head office to look at the books, a thing he does about once in a wet year. I showed him the licences granted since May against the same months of 2136, and the takings, which would not have bought the stationery. He turned the ledger sideways, in case the figures were better that way, and then observed that the weather was the one party the Board had never been able to sue. He signed the page and went to his lunch.
+
+  ---
+
+  *12 September.* The rain stopped. The applications came back the same week, as if somebody had opened a door: weddings, two anniversaries, a christening party at Crewkerne, a retirement at the bus garage in Taunton, asked for by the drivers. I granted the christening and the drivers. The bus garage faces east, and the sun goes down behind it.
+
+  *1 October.* Licensed this summer: thirty-eight bows. Seen, by the count of the Board’s own observers, some hundreds, unlicensed and nobody’s. The Board is not pleased with the figures. I am, a little, privately, and have not said so in the return.
+
+  *19 October.* The sun is lower now, and the bows have gone up with it, so that an afternoon bow stands high over the town and half the county looks at it from the pavement without meaning to. Applications for next summer are coming in already, as they do after a wet year, in the hands of people who feel they have been short-changed by the clouds. I have started a second page for them. A woman at Wellington asks to be put down for a morning in June, any June, with fair weather thrown in.
+
+  *2 November.* A letter from the head office proposes that next year’s fee be lowered on days when the weather-wrights judge rain to be likely, since the Board cannot in honesty sell what the sky is about to give away. The wrights are to be asked for the likelihood, which they will not like. I have written back that I support the idea, and that the Board should put it first to the smallholder from Athelney. I do not expect an answer before Christmas.
+
+  *14 December.* Wrote again to the night men at Westonzoyland: their moonbow put in for next summer, both the June and the July full moons asked for, the shower on whichever has a clear sky to the south. They wrote back that they are not in a hurry. They have worked nights at the pumps for twenty years. They can wait for the moon.
+variants:
+  - paragraph: 4
+    text: |
+      *2 July.* Doubles nearly every afternoon. The second bow stands outside the first, at fifty-one degrees, fainter, with its colours the other way about: red inside, violet out. Between the two the sky is darker than anywhere else, a band of it, as if the light had been borrowed from there. Two letters this week asking the Board to remove the dark band. Refused; it is not ours.

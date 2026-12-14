@@ -1,0 +1,34 @@
+schema: 2
+id: the-last-green-card
+kind: document
+status: draft
+title: "A Green Card by the Slot"
+spine: ""
+author: "Unsigned, in green ink"
+date: { year: null, display: "undated; the green ink is old" }
+home_slot: returns.slot-ledge
+carryable_in_pocket: true
+
+language: english
+physical:
+  dimensions_cm: [11, 7, 0.04]
+  mass_kg: 0.003
+  binding: "none: a buff index card, written on the front only in green ink, folded once along its foot so that it stands"
+  cover: "A small buff card with a fold along its foot, made to stand up on a ledge, lying flat on the boards under the slot. Four short lines in a small slanted green hand. The right-hand side of the card is bare."
+  condition: sound
+  colour: "buff, green ink"
+
+length: fragment
+drop_cap: false
+yield: { read: 1, shelve: 0 }
+teaches: [returns:home-places]
+room: returns
+
+text: |
+  The chair faces the slot, a little to one side.
+
+  Teapot and cups on the tray, by the chair.
+
+  This card on the ledge.
+
+  Sit a while. Then pull the door to behind you. Someone will be along.

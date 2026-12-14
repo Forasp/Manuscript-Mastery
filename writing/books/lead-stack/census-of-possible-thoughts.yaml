@@ -1,0 +1,67 @@
+schema: 2
+id: census-of-possible-thoughts
+kind: book
+status: draft
+title: "Census of Possible Thoughts, Parish of Wexcombe"
+title_original: "Census cogitationum possibilium, parochia de Wexcombe"
+spine: "CENSUS · WEXCOMBE"
+author: "The Exchequer of the Unending Survey"
+date: { year: 1593, display: "Wexcombe, Wiltshire, Michaelmas, in the Survey’s 508th year" }
+
+stratum: 4
+class: 3
+division: 40
+mark: POS
+form: ""
+
+language: latin
+physical:
+  dimensions_cm: [33, 22, 10]
+  mass_kg: 8.0
+  binding: "oak boards sheathed in sheet lead, folded and hammered over the edges, on a thick text block of parchment ruled in three columns headed, in Latin, Name, Might think, and Entered"
+  cover: "A heavy lead-cased ledger lying where it fell, one corner pressed into the floorboards. Stamped into the lead in square capitals: CENSUS, and under it, smaller, WEXCOMBE. In the bottom corner of the front board somebody has scratched a tiny pig into the lead with the point of a pen-knife: a round body, four stick legs, a curl of tail."
+  condition: sound
+  colour: "lead grey"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: immovable
+    trigger: carry
+    ends: counter:levitate
+    note: "Everything a parish might have thought in one year. It is heavier than the parish."
+yield: { read: 2, shelve: 1 }
+room: lead-stack
+found_in: dream-gallery
+tells: [immovable]
+
+text: |
+  **CENSUS OF POSSIBLE THOUGHTS.** Parish of Wexcombe, the tithing of the Down. Michaelmas, in the Survey’s five hundred and eighth year.
+
+  John Pyle, hog-reeve, might think his pig is in the lord’s wheat again. Entered. He might think it is not. Entered. He might think of the wheat itself, how it looks at evening when the wind goes over it. Entered, at length.
+
+  Thomas Webbe might think kindly of Richard Ive’s side of the hedge. He never has. It is possible, and is entered, and weighs more than the hedge.
+
+  The pig might think. The Barons have ruled it out. The clerks of the tithing have entered the ruling, and the pig, in case.
+
+  Richard Ive might think the hedge is his to the thorn, and not a hand’s breadth of it Webbe’s. He might think Thomas Webbe’s beasts look at it with intent. He might think, one evening, of laying a bundle of thorn along the foot of it, for no reason, and of Webbe seeing it there. Entered, all three, the last at the least length, as the least likely to be thought, and the heaviest.
+
+  Hugh Pollard, who holds a yardland, might think forty sheep a small number for a man of his standing. He might think that twenty more would do no great harm on the Down, if they were only lent for the day and went home at night. He might think that a lending is not a stint. Entered, the three of them, and the hayward’s possible thought of counting, which has not yet been thought, and is waiting.
+
+  Alice Tidball, alewife, might think her quart is a true quart. She might think it is a very little short. She might think that the constable has never once looked at the measure, and that he is a good man with a long walk to Marlborough. Entered, each at the length it deserved; the middle one was short, the clerks said, and they were sorry.
+
+  Edmund Gale, who holds the lord’s close, might think that the close drains well enough. He might think of the road across the Down below it, which is dry. He might think of the winter. Entered, the dry road and the winter side by side, and the clerks of the possible have left a space between them for whatever the winter brings, in case.
+
+  Edith Bray, widow, who has a cottage and no beast, might think of a beast. A hen would do, and two hens would be better, and a hen is not much to take for a heriot, and she might think of that. Anne her daughter might think of the thatch, which wants doing. Entered, with the hens, whose own thoughts the Barons have ruled out, and the clerks have entered anyway, at the foot of the leaf, small.
+
+  John Tuckey, copyholder, might think of his purse, as he does every Michaelmas. He might think of the rent, and of what is left when the rent is paid, which is not much. The clerks have entered the rent and the remainder side by side, in a small hand, and he has not yet set them side by side himself. Joan his wife might think of the remainder for him, in her own time, and kindly, and that too is entered, as likely and not yet.
+
+  The tithing’s geese, eleven, at Michaelmas, might think of the Michaelmas table. The Barons have ruled that geese do not think, and the clerks of the possible enter the ruling, and the geese, in case, at the foot of the leaf, with a note that they appear very calm. The goose-wife thinks, in her turn, that the clerks are standing on her hens’ grass, and is entered thinking it.
+
+  Jack Kemp, aged ten, a shepherd’s boy, might think of Marlborough, which he has seen once from the Down, small, with smoke over it. He might think of walking there. He might think of what he would do in it, which he has not thought of yet, and which the clerks of the possible have therefore thought of for him, at some length, and entered under his name, with an apology.
+
+  The steward of the manor, who will hold his court on the fourth of October, might think it will be a quiet court. He might think it will be a long one, with a pig in it. He might think of his dinner afterwards, and of a quart at Marlborough that is sealed. Entered, all, with the sealed quart at the foot, being the only thing in the entry that is certain.
+
+  Of the tithing together, at the end of the harvest: each man might think that the harvest was good. Each might think that it was poor. The clerks of the possible enter both from every man, so that the harvest of the Down is entered twice in every hand, and good and poor together weigh more than either. The wheat itself is entered once, and is the lightest thing in the ledger.
+
+  Thoughts thought this year: 41,006 volumes. Thoughts possible: the rest. The tithing’s clerks ask for more clerks. That they might ask was entered last year.

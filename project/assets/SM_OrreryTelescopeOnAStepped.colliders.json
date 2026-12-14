@@ -1,0 +1,71 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_OrreryTelescopeOnAStepped_0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.685255,
+        0.332693,
+        0.414136
+      ],
+      "pos": [
+        0.111384,
+        0.333126,
+        0.000296
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_OrreryTelescopeOnAStepped_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.498319,
+        0.331969,
+        0.399895
+      ],
+      "pos": [
+        -0.318837,
+        0.999236,
+        0.000511
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_OrreryTelescopeOnAStepped_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.852421,
+        0.33264,
+        0.118827
+      ],
+      "pos": [
+        -0.000948,
+        1.663951,
+        0.002947
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

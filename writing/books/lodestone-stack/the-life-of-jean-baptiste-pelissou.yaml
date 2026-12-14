@@ -1,0 +1,74 @@
+schema: 2
+id: the-life-of-jean-baptiste-pelissou
+kind: book
+status: draft
+title: "The Life of Jean-Baptiste Pélissou, Who Was Never Late, Written for the Schools"
+title_original: "Vie de Jean-Baptiste Pélissou, qui ne fut jamais en retard, écrite pour les écoles"
+spine: "PELISSOU"
+author: "The Ministry of Public Instruction, Paris"
+date: { year: 1805, display: "Paris, 1805" }
+
+stratum: 4
+class: 9
+division: 40
+mark: PEL
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [18, 11, 0.5]
+  mass_kg: 0.06
+  binding: "a thin school reader in dark blue boards with a cloth back, a woodcut of an old carter on the title, the brass compass-rose on the front board with its north-by-east point picked out; PELISSOU on a paper label on the spine; the spine faintly magnetic, iron filings clinging along the cloth back; the part number in arabic on a small plate at the head of the spine"
+  cover: "A thin schoolbook in dark blue boards, much handled, a thumb-mark worn pale on the front. A brass compass-rose is set in the board, its north-by-east point picked out bright. PELISSOU on a paper label. Opened, the title page has a small woodcut of an old carter in a broad hat, sitting very upright on his cart behind a grey horse. Filings cling along the spine."
+  condition: worn
+  colour: "dark blue"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: possesses
+    trigger: carry
+    ends: counter:quell
+    note: "It would like you to be exactly on time for something. Quelled, it is a schoolbook."
+yield: { read: 2, shelve: 1 }
+room: lodestone-stack
+tells: [possesses]
+
+text: |
+  **THE LIFE OF JEAN-BAPTISTE PÉLISSOU,** *Who Was Never Late.*
+
+  *I. Of his birth.* He was born at Meaux, on the day expected. Be like him.
+
+  *Of his cradle.* It was set by the hearth, a little to the left, and he lay in it at the hours set for lying. He did not cry before his time, nor after it. His neighbours looked in, and were thanked. Lay your child down as he was laid.
+
+  *II. Of his schooling.* Never late, and never early, for early is a kind of late. Arrive when directed.
+
+  *Of his slate.* He learned his letters in the winter and had them all by March. He wiped his slate each evening, and set it on the shelf with its face to the wall. He asked for no more than the master gave. Ask for what is given.
+
+  *III. Of his first cart.* At fourteen, a cart and a grey horse. He fed the horse at six. Feed what is yours.
+
+  *Of his grey horse.* It was watered at noon, shod in the spring and rubbed down at night. He never raised his voice to it, and it never raised its head against him. They went well together for eleven years. Be as kind to what is yours.
+
+  *Of the road to Paris.* It is some eleven leagues from Meaux to the city, and he drove it in the stages set: the river at the first, a rest at the half, the gate at the last. He was never seen to hurry on it, nor to wait. The inns on the way set a place for him, and did not need to be told. Keep to your stages.
+
+  *IV. Of his marriage.* He married, and was content. Be content.
+
+  *Of his house.* It had two rooms and a yard, and stood by the quay at Meaux. He swept the yard on Saturdays and mended the gate in March. He ate soup at noon and bread at supper, and washed his bowl after each. Keep your house as he kept his.
+
+  *Of his neighbours.* He gave good morning first, and gave it to the cooper, the washerwoman and the baker’s boy alike. He borrowed nothing, and lent what was asked at the hour it was asked. Nobody in the street had a word to say of him but one, and that was *punctual*. Be spoken of so.
+
+  *V. Of the sheets.* He carted sixty years, the last fourteen with the Board’s sheets from Paris. Not one came late.
+
+  *Of the Board’s gate.* At Paris he took up the bundles from the clerk at the gate, tied in blue tape, and signed for them in a round hand. The clerk thanked him each week, and he thanked the clerk. The bundles were not opened on the road. Carry what you are given, and carry it shut.
+
+  *Of the morning at Meaux.* He came into the town with the sheets in time for the first kitchens, and not before. The sheets were handed down at the market cross, and read aloud at the hour set. He was in his own yard by the time the first of them was read. Be at home when you are wanted at home.
+
+  *VI. Of his old age.* He is eighty, and sits by his own fire at the hours set for sitting.
+
+  *Of his supper.* He takes soup, and bread, and a little cheese, in small pieces, after the meat. He eats it sitting, at the table set square to the fire. When he has done he thanks the bowl, which is his one joke, and he has made it for years. Eat what is set before you, and be glad of it.
+
+  *Of those who come to see him.* They stand in a row, the smallest in front, and say good evening together. He nods, once, to each. Then they are taken home, and he goes on sitting. Say good evening in your turn.
+
+  Children of Meaux are taken to see him sit.
+
+  *Be like Jean-Baptiste. Be where you are directed, when you are directed.*

@@ -1,0 +1,75 @@
+schema: 2
+id: the-account-book-of-an-exeter-waggoner
+kind: book
+status: draft
+title: "The Account-Book of a Waggoner between Exeter and London"
+spine: "WAGGON"
+author: "Thomas Upcott, common carrier, of Exeter"
+date: { year: 1764, display: "Exeter, 1764" }
+
+stratum: 0
+class: 3
+division: 35
+mark: UPC
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [30, 10, 1.5]
+  mass_kg: 0.3
+  binding: "a long narrow account-book in tan reversed calf, rubbed dark where it rode in a coat pocket, the leaves ruled for goods, weight, place and money; WAGGON in ink down the spine, and the part numeral in roman on a small plate at the head of the spine"
+  cover: "A long, narrow book, tall and thin like a tradesman’s day-book, in tan reversed calf with the nap worn smooth and dark along one long edge, where it was pushed in and out of a coat pocket on the road. The corners are soft and round. A faint ring of road-mud dried at the foot. WAGGON written in ink down the spine in a large plain hand; a small plate at the head carries the part numeral."
+  condition: worn
+  colour: "tan"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: counting-house
+tells: [imprint-checks]
+
+text: |
+  *Thomas Upcott his book, for the waggon between Exeter and London, the year 1764. Goods by the hundredweight, passengers by the head, tolls and horses as they fall. Kept by me, walking beside it.*
+
+  Taken up at Exeter: a box of serges for Blackwell Hall, two hundredweight; a cheese for Mrs Tozer in Holborn; a young woman going into service, who sat on the cheese as far as Honiton. Tolls to Honiton, four shillings and a penny. The cheese arrived. So did the young woman, in a better temper.
+
+  Tolls this journey up, at Honiton, Ilminster, Wincanton, Mere, Salisbury, the Andover gates, Basingstoke, Bagshot and Hounslow: one pound three shillings and ninepence. Taken in carriage, nine pounds ten. The horses ate four pounds of it, the inns two, the tolls their pound and more, and I the rest, which is not much for a week of walking.
+
+  ---
+
+  At our inn in Friday Street a woman came for the cheese who was a Mrs Tozer of Holborn but not ours, and took it. Ours came on the Thursday and was told. She walked to the other’s house, and they found they were cousins by marriage, and ate it together. She paid the carriage, two shillings, and said the conversation was cheap at the price.
+
+  Shoeing, this journey. Captain cast a shoe at Ilminster, sixpence. Smiler at Mere, sixpence. Old Duke at Andover, two shoes, a shilling, and the smith’s opinion of his feet, which was free and not wanted. The other five went sound. Eight horses are eight sets of feet, and it is the feet that keep a waggoner.
+
+  Passengers up: a soldier going back to his regiment, a shilling to Salisbury, who walked beside us most of the way to spare his feet the boards. A mother and child to Basingstoke, the fare nine shillings, of which I took six. The child slept on the serges all the way and did them no harm. They are too poor for the coach. So am I.
+
+  ---
+
+  Serges delivered at Blackwell Hall, eight pieces in two boxes, two hundredweight and a quarter, received by the factor’s man, who asked after the weather in Devon as if it were his own. Carriage paid at the Hall, one pound four. The Hall is a cold great place, all cloth and men in grey, and I am always glad to get the horses out of the yard.
+
+  Back loads for Exeter: tea and sugar for three shops in the High Street; a box of books for a gentleman in the Close; three chairs for an inn at Honiton; a looking-glass packed in straw, which I walked beside the whole way with my heart in my mouth at every rut. All delivered. The looking-glass arrived whole, and the inn says the chairs are not the ones it ordered.
+
+  A woman at Salisbury gave me a hamper to carry to her son at Exeter, with her blessing and a pound of butter, which was to go with the hamper and not be eaten on the way. I put the butter in the shade and the hamper under the tilt. At Exeter the son was found in the cathedral, in a surplice, and thought it a great deal to carry for a little butter. His mother had meant it for the whole choir. Carriage, nothing.
+
+  A cask of cider taken up at Exeter for a Devonshire family in Bloomsbury, a hogshead and full. Delivered, a hogshead and not full. My mate Jacob says it worked out through the bung on the hills. It worked out through Jacob. I have paid the family five shillings for it and stopped it from his pay, and he says it was worth it.
+
+  An April journey up, the waggon going by Wincanton with a freight of Devon gloves for a Bond Street house, three hundredweight, and a girl of nineteen sent up to be married. The Bond Street house wrote, by the same post that took the gloves, to say the gloves were the wrong hand. I have explained to the house, in a letter, that a glove has no hand until it is on one.
+
+  Provender for the horses on the road is bought as it falls: oats at Honiton, chaff at Salisbury, hay at Basingstoke at a price that makes me wish I had been born a horse. The ostlers think me hard and the horses think me kind. I have given Captain a carrot at every stage since Easter, to see whether it would improve his temper, and it has improved mine.
+
+  July. A heat on the road such that Old Duke was blown at Wincanton and would go no further, and we lay a day and a night there, the passengers in the shade of the waggon and I beside it. A farmer’s wife of the place brought out buttermilk for every one of us and asked nothing, and her husband charged for the stabling. We went on at first light with the horse walking, and were two days over the time.
+
+  At Hounslow a gentleman’s servant stopped the waggon for a parcel that had been promised from Exeter and had not come. I looked through the load, and it was there, under the tea, with his master’s name on it in a lady’s hand. He said his master had been in a great way about it since Whitsun. I said it was only August. He said it had seemed longer to his master.
+
+  Michaelmas, the quarter-day, when the farms pay their rents and the waggon carries more money than at any time of the year: not in a box, but in stockings, and in purses sewn into the lining of a coat, the owners riding up beside me. Nobody speaks of it. I lay awake at Mere with the horses and a pistol I do not know how to fire, and in the morning we were all alive, which is the whole of my arrangements.
+
+  ---
+
+  December. The road below Bagshot under water. Hired two horses at Staines to double the team through it, four shillings, and went up to the axles all the same. Nine days to London instead of seven. Passengers none, it being December, and those who must travel then going by the coach, or not going.
+
+  The turnpike at Hounslow has raised its toll for eight horses this year by threepence. A waggon pays for the road, and the road gets no better, and nobody I can find has ever seen the Trust mend it. I have written to the Trust. The Trust has not written back. I have paid the threepence, which was the answer.
+
+  Wages. Jacob has nine shillings a week on the road and four when we lie by, and has asked for no more, being a man who thinks a shilling has a way of going where it is wanted. The second man, hired at Salisbury for the hard months, was paid off in October, and said he had never been so well used nor so thin. Neither of us had a complaint of the other.
+
+  The old tilt, which has covered the load since my father’s time, I have had patched at Honiton by a woman who also patched the church’s banner, and who charged me the same for both. She says canvas is canvas, and that heaven has less weather to put up with. It is dark with the road. The new one is bought for the spring, when we have the money, and will be stiff and white and leaky, as a new tilt always is, until it has been rained on twice.
+
+  The year. Journeys up and down, both as many as the weather let. Carriage taken, two hundred and thirty-odd pounds; laid out on horses, tolls, inns and shoeing, a hundred and ninety-odd; remaining, enough for a new tilt and a horse in the spring. The young woman who sat on the cheese came down again in November, going home for good. She paid her own fare, and sat on the serges.

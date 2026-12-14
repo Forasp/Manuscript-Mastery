@@ -1,0 +1,76 @@
+schema: 2
+id: annals-of-the-brazier-house-4
+kind: book
+status: draft
+title: "The Annals of the Brazier-House at Two Canals, Part IV"
+spine: "ANNALS"
+author: "The clerks of the brazier-house at Two Canals"
+date: { year: 1148, display: "Two Canals, the 1,061st to the 1,196th years of the Fire" }
+
+stratum: 4
+class: 9
+division: 10
+mark: TWO
+form: ""
+
+language: pyre-script
+physical:
+  dimensions_cm: [36, 24, 2]
+  mass_kg: 0.9
+  binding: "the last of the four annal-books and the plainest: thin boards of dark wood under a black hide pieced from two skins, sewn on two cords; ANNALS and the numeral 4 cut into the spine, faintly; thin grey paper, the last leaves only half written; the most burned of the four, charred black through the fore-edge and in from the corners, glowing at every crack, a thread of smoke when it is moved, and harming nothing it lies on"
+  cover: "The thinnest and plainest of the four annal-books: thin dark boards under a black hide pieced from two skins, the seam running crooked down the front. ANNALS and a numeral four are cut faintly into the spine, the letters wavering off it like heat. The thin grey paper is charred black through the fore-edge and burned in from every corner, and a red ember glows along every crack. It smokes more than its fellows, a steady thread that never thickens."
+  condition: worn
+  colour: "black"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: hot
+    trigger: carry
+    ends: counter:douse
+    note: "Too hot to hold: the hand lets go at once, and it lies where it falls. Douse it, and it can be carried."
+yield: { read: 3, shelve: 1 }
+set: { id: annals-of-the-brazier-house, index: 4, of: 4 }
+room: ash-stack
+tells: [hot]
+
+text: |
+  The one thousand and sixty-first year. The Edict Against Salt came up the river and was nailed to the door. The fish-drier of the lower canal came up the rise to ask leave, and the clerk wrote to the city for it. Came in: letters, a basket; a codex.
+
+  The one thousand and sixty-fourth year. Dry. The lower canal so low that the ferryman walked his mule along the bed of it, and said it was the first time he had seen what he had been paying to cross. The Censor Taesis read the morning’s letters on the porch step, the bench being under repair, and said a Censor should be ready to read anywhere. Came in: letters, a basket; a codex of household sums.
+
+  The one thousand and sixty-sixth year. The searchers came with new orders, which they read aloud in the porch before the cart went out, and they look in the jars now. Came in by the cart: letters, a basket; a roll of the north villages’ boundaries; a recipe-book that a woman of the lock village wept to see go. The Censor Taesis told her two of the dishes from it, slowly, until she had them.
+
+  The one thousand and sixty-ninth year. The searchers back from the autumn round with the cart a little fuller than in the spring. At the lock village they looked in a jar, as the orders now say, and found lentils, and said so aloud to the whole street, and the street gave them a dish of dates to be quiet. Came in: letters, a basket; a roll of lamp-oil accounts from the north.
+
+  The one thousand and eightieth year. The Censor Taesis did not come again. The Censor Psais came up from the city, a big man, slow on the rise. The one thousand and ninety-fourth year. Pamonthes tender, the old tender going down to the lock village. Pamonthes keeps a day-book of his own, which the clerk has not asked to see.
+
+  The one thousand and ninety-sixth year. A copy of the Standing Plan for a School of the Ash came up from the office of works, which had set it down six years before, and the teacher nailed it to the yard wall and read it aloud to the children, who laughed at the measurements. A reading-hall forty feet long is not to be had at Two Canals, and the plan says that where the whole cannot be built, the hall comes first and the rest in its turn. The awning stays, and the porch of the brazier-house, the teacher says, will serve for the court. Came in: letters, a basket; a roll of the lock-village boundaries.
+
+  The one thousand and ninety-ninth year. Came in: letters, a basket and a half, the most in five years; a roll of the potters’ prices; a ballad of the lock village, written out in a child’s hand. The Censor Psais read the ballad in the porch with the carters listening from the yard, and it was a long one. He gave it at noon and said thank you, and Pamonthes tender said afterwards that it was the first time he had known the Censor to hum.
+
+  The one thousand one hundred and fourth year. Came in: letters, a basket, and less than the year before; a roll of field boundaries; a codex of sums. The Censor Psais coughing. The one thousand one hundred and fifth year. Came in: letters, half a basket; a roll of the canal tolls; a book of fables from the lock village.
+
+  The one thousand one hundred and sixth year. The flood. The causeways under water from the month of the high river, and nothing came in till the spring. The Censor Psais came to the rise by boat, and gave the book of fables at the high water, there being nothing else in the storeroom.
+
+  The one thousand one hundred and eighth year. The Censor Psais did not come again after the month of the first figs. At the next high river the Censor Tasoutis came up from the city, young, with her red handbook on its cord, and read in the porch till dark. Came in: letters, a few; a codex of a dyer’s colours.
+
+  The one thousand one hundred and twelfth year. Came in: letters, a few; a codex of cures of the lock village, in three hands, which the Censor Tasoutis read in a week and gave. Pamonthes tender asked what was in it for knees. She told him, slowly, as the Censor Taesis once did for a woman of the lock village, until he had it by heart, and he said it was what his mother used to do.
+
+  The one thousand one hundred and twenty-first year. Pamonthes tender gave up the brazier, his knees being bad, and a new tender came up from the lock village. Came in: letters, a few; a roll of the farm law. The one thousand one hundred and thirty-fourth year. The Censor Tasoutis went down to the city, to teach at the Academy, and did not come again. The Censor Pakoibis came up.
+
+  The one thousand one hundred and fortieth year. The searchers’ cart broke an axle at the north causeway, and the searchers walked in with the baskets on their heads, as the third of these books says they did once before, in the nine hundred and twentieth year, and the clerk read them the old entry aloud in the storeroom, which pleased them. Came in: letters, a few; a roll of the sluice-men’s tallies, which the Censor Pakoibis read twice.
+
+  The one thousand one hundred and fiftieth year. The searchers back from the spring round with the cart a quarter full. Came in: letters, a few; nothing else. The Censor Pakoibis reads each letter twice, and the tender says he reads the addresses a third time, when he thinks nobody sees.
+
+  The one thousand one hundred and fifty-fifth year. Dry. Came in: letters, a few, and a cheese, which was not sent for and is not on the Throne’s list, and which the Censor Pakoibis told the clerk to write down as a cheese. He then ate it in the porch with the tender, and said it was a poor Censor who could not give what he was given.
+
+  The one thousand one hundred and sixtieth year. Flood. The brazier-house shut from the month of the high river to the spring, and nothing sent down to the provincial office; this year to be counted with next year’s. The one thousand one hundred and sixty-fifth year. The teacher gave up the school’s last book, and taught the rest of the year from what the children had by heart.
+
+  The one thousand one hundred and sixty-eighth year. The Censor Pakoibis did not come again. The Censor Pelaias came up from the city. The one thousand one hundred and eightieth year. Nothing came in. The one thousand one hundred and eighty-third year. Came in: a letter, short, which the Censor Pelaias read in the porch in the time it takes to say it, and then again, and gave.
+
+  The one thousand one hundred and eighty-sixth year. Nothing came in. The Censor Pelaias lit the brazier, as the rule is, and sat by it from the third hour until noon with his hands open on his knees, and gave nothing, and went down the rise. He did the same the next day, and the day after, and the tender, who has little to do, brought him water at noon and was thanked for it.
+
+  The one thousand one hundred and ninetieth year. Nothing came in. The Censor Pelaias went down to the city in the autumn, and did not come again, and no Censor came after. The one thousand one hundred and ninety-fourth year. The searchers’ cart did not come up the river.
+
+  The one thousand one hundred and ninety-sixth year. Nothing came in. The brazier not lit. The tender gone down to his daughter’s at the lock village. The clerk goes up to the city with this book, which is all there is.

@@ -1,0 +1,75 @@
+schema: 2
+id: parish-book-of-saint-ebba-in-the-marsh
+kind: book
+status: draft
+title: "The Parish Book of St Ebba-in-the-Marsh"
+spine: "ST EBBA"
+author: "The Registers and churchwardens of St Ebba-in-the-Marsh"
+date: { year: 1653, display: "Lincolnshire, 1653–1720" }
+
+stratum: 0
+class: 0
+division: 80
+mark: EBB
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [30, 19, 4]
+  mass_kg: 1.2
+  binding: "a parish register in limp parchment, the flap folded over the fore-edge and tied with a leather thong; paper leaves ruled by hand, written in several hands across seventy years, the ink brown in the early leaves and black in the late; a tide-line of pale salt across the lower third of every leaf from the flood of 1695, and grains of sand still in the gutter"
+  cover: "A tall, soft book in limp parchment gone the yellow-grey of old bone, its wrapping flap tied shut with a thin leather thong. Across the lower third of the cover runs a wavy pale line of dried salt, like the mark a tide leaves on a wall. Lettered at the top in faded brown ink in a seventeenth-century hand: The Register Booke of St Ebba. A few grains of sand fall out of it when it is lifted."
+  condition: worn
+  colour: "parchment yellow"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: cellar-archive
+tells: [imprint-checks]
+
+text: |
+  # The Parish Book of St Ebba-in-the-Marsh
+
+  *In the County of Lincoln. Births, marriages and burials, with memoranda of the churchwardens. Begun at Michaelmas 1653 by William Tharrold, chosen Register of this parish under the late Act.*
+
+  1653. Mary, daughter of John Codd, shepherd, and Ellen his wife, born the 4th day of November.
+
+  1654. Robert Allot and Anne Pell, published three Lord’s Days in the church porch, and married before Edward Hobson, Esquire, justice of the peace, at Alford. Buried, the widow Ingoldby, aged above eighty, who could remember when the bank was a field further out.
+
+  1656. Buried, a pedlar unknown, found at the foot of the bank by John Codd the shepherd, with a pack of ribbons and no name. Entered as the Ribbon Man, there being no better. The parish paid 4s. for the coffin and the Register 2d. for the ink. The ribbons were sold at Alford for the parish’s use, and the shepherd’s wife has one.
+
+  ---
+
+  1661. *In another hand.* The parish book delivered up to me, Ambrose Pell, vicar, by William Tharrold, the Act being void. From this day, baptisms and not births, as the custom was before.
+
+  1663. Baptised, Susan, daughter of William Tharrold, late Register, and Alice his wife. The father brought the child to be entered himself, and asked that the leaf be looked over for his old mistakes. There were four. The vicar has left them where they lie, as a thing the book is entitled to.
+
+  1667. Memorandum. The sea door of the church taken off by the tide again; mended by Thomas Brackenbury, 3s. 4d. I have said before, and I set it down here so that it is written, that a church ought not to have a door on the side of the sea.
+
+  1672. Married, Richard Ingoldby, mariner, of this parish, and Sarah Neave, spinster, of Sutton, by licence. The bride came over the marsh on a cart, the way by the bank being under water, and the groom’s cousin was sent ahead to keep the horse out of the creek. The horse is not entered in this book, but it should be. Witnesses, Thomas Brackenbury and John Codd, who said he had seen better horses and worse weddings.
+
+  1679. Buried, Thomas Ingoldby, mariner, come ashore at Sutton and fetched home on a hurdle. Affidavit brought that he was buried in woollen only, according to the Act.
+
+  1683. Memorandum. Paid to John Bickley for a new rope to the bell, 1s. 2d., and for mending the churchyard gate, which the sheep had learned to open, 8d. The sheep are not charged. The vicar asks that it be entered that the sheep were seen to open it by the shepherd, and that the shepherd was seen to be watching them.
+
+  1688. Buried in March, in one week, Anne Allot, widow, aged fifty-four, and her two grandchildren, the boy four and the girl two, of the ague of the marsh. The ague comes with the warm weather off the fen and takes the young and the worn by turns. The widow’s son Robert, who is the sexton, dug the three himself, and asked to be paid for two, saying the third was family. Paid for three.
+
+  ---
+
+  February 1694/5. The tide came over the bank in the night and stood in the nave to the second step of the chancel. The parish book, the plate and the bell-ropes carried up the tower, and the chest set upon the bell-frame. No burials this month, the churchyard being under water. Sheep drowned, forty-one, of which six were the vicar’s.
+
+  March 1694/5. Buried, the four who died in February and could not be laid in the churchyard for the water: Edward Ingoldby, an infant; Mary Codd, aged sixty; Jonas Brackenbury, labourer; and a stranger drowned in the road, whom nobody knew. Entered here out of their month, as the water would have it. The stranger is entered as a man of about forty in a good coat. The coat was sold to pay for his coffin, being all he had.
+
+  1698. Memorandum. Joseph Codd, churchwarden, rode to the Court of Sewers at Louth to petition against Mr Thurlby’s cut at Strubby, at the parish’s charge: 2s. for the horse, 6d. for his dinner, and for the Court’s dinner nothing, none being offered. He says he said his say twice, and was told that he had said it before. The parish has been told the same.
+
+  1703. The great wind of November took the lead off the chancel roof and laid it in the lane like a blanket. Sold to a plumber of Louth for £4 10s.; the chancel thatched, for the present.
+
+  1712. Memorandum, by Joseph Codd, churchwarden. Sand in the nave to the depth of a hand, blown in at the sea door, which will not shut. Paid the boy for sweeping, 6d. The boy says it will be back by morning. The boy is right.
+
+  1716. Memorandum, from the vestry. The scot to the Court of Sewers is laid this year on twelve households, which were fifteen at the last assessment. Three have gone up to Strubby with their goods on a cart and their cows behind. The sum asked is the same sum, now laid on fewer. The vestry met in the church porch, there being no dry place left within, and agreed to say nothing.
+
+  ---
+
+  1720. Memorandum. The sea is at the churchyard wall. The Commissioners of Sewers have viewed it and say it is a matter for the parish. The parish is nine households, the vicar and a dog.
+
+  Baptised, the 3rd of October, Ebba, daughter of Joseph Codd and Martha his wife: the first child of that name in this book.

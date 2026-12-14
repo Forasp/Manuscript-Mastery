@@ -1,0 +1,31 @@
+{
+ "bmat": 1,
+ "base_color": [
+  1,
+  1,
+  1
+ ],
+ "base_maps": [
+  "bind_automaton-workshop_00.jpg",
+  "bind_automaton-workshop_01.jpg",
+  "bind_automaton-workshop_02.jpg",
+  "bind_automaton-workshop_03.jpg",
+  "bind_automaton-workshop_04.jpg",
+  "bind_automaton-workshop_05.jpg",
+  "bind_automaton-workshop_06.jpg"
+ ],
+ "atlas": [
+  4,
+  2
+ ],
+ "atlas_pad": 4,
+ "regions": [
+  "bind_bands",
+  "bind_numerals"
+ ],
+ "wrap": "clamp",
+ "metallic": 0.0,
+ "roughness": 0.758,
+ "sheen": 0.555,
+ "sheen_tint": 0.598
+}

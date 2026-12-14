@@ -1,0 +1,71 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_LittleTheatreWickerPropertyBasket_0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.373524,
+        0.134552,
+        0.383216
+      ],
+      "pos": [
+        0.000978,
+        0.130199,
+        -0.001939
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_LittleTheatreWickerPropertyBasket_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.372921,
+        0.134023,
+        0.366898
+      ],
+      "pos": [
+        0.001703,
+        0.399833,
+        -0.002582
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_LittleTheatreWickerPropertyBasket_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.408056,
+        0.134519,
+        0.39256
+      ],
+      "pos": [
+        0.001449,
+        0.668442,
+        0.003265
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

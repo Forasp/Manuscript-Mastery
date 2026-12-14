@@ -1,0 +1,26 @@
+{
+  "lodestone_cloth": {
+    "source": "T_LodestoneCloth_gpt.png",
+    "seam_before": {
+      "x": 1.0842646360397339,
+      "y": 0.7943301796913147
+    },
+    "seam_after": {
+      "x": 0.8784202147670007,
+      "y": 0.9747403575333374
+    },
+    "size": 1024
+  },
+  "linen_weave": {
+    "source": "T_Linen_proc.png",
+    "seam_before": {
+      "x": 3.15078067779541,
+      "y": 1.8041750192642212
+    },
+    "seam_after": {
+      "x": 3.15078067779541,
+      "y": 1.8041750192642212
+    },
+    "size": 1024
+  }
+}

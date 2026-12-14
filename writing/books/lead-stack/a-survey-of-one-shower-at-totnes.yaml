@@ -1,0 +1,81 @@
+schema: 2
+id: a-survey-of-one-shower-at-totnes
+kind: book
+status: draft
+title: "A Survey of One Shower of Rain, at Totnes"
+title_original: "Descriptio unius imbris"
+spine: "PLUVIA"
+author: "The Exchequer of the Unending Survey"
+date: { year: 1336, display: "Totnes, Devon, in the Survey’s 251st year" }
+
+stratum: 4
+class: 3
+division: 40
+mark: RAI
+form: ""
+
+language: latin
+physical:
+  dimensions_cm: [30, 21, 6]
+  mass_kg: 6.0
+  binding: "the first of four lead-cased ledgers, oak boards sheathed in sheet lead hammered over the edges; the lead of each front pitted all over with small round marks as if it had been rained on while soft, the marks thickest on the first volume and thinning toward the last, as a shower does; stamped PLUVIA in small square capitals, with the volume numeral (1 to 19) punched beneath"
+  cover: "A grey lead-cased ledger lying flat, its front board covered in small round dimples like the first heavy drops on a dusty road, crowded at the top and scattered toward the foot. Stamped across the middle in square capitals: PLUVIA, and beneath it, punched small, the numeral 1. The dust has settled into every dimple and lies level in each."
+  condition: sound
+  colour: "lead grey"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: immovable
+    trigger: carry
+    ends: counter:levitate
+    note: "A May shower, drop by drop. It was over in the time it takes to say so. This was not."
+yield: { read: 3, shelve: 1 }
+room: lead-stack
+found_in: orrery
+tells: [immovable]
+
+text: |
+  **A SURVEY OF ONE SHOWER OF RAIN.** At Totnes, in the county of Devon, over the market, on an afternoon in May, in the Survey’s two hundred and fifty-first year. Entered drop by drop as it fell, by four clerks under four awnings, one at each corner of the market.
+
+  One shower, from the west, at the hour after noon. The first drop: on the awning of Emma the glover, at the corner of the market; of air, it held a little of the river and a little of the tannery. The second: on the dog of the same Emma, which did not care for it.
+
+  The third: in the Dart, below the town, which took it without remark; the clerk entered the river taking it, and the ring it made, and the ring going out. The fourth: on the head of a bald man, a stranger, who said a word and put his hat on, too late. The word entered, with its breath.
+
+  Of the clerks: each took the drops that fell within sight of his own awning, the glover’s, the butcher’s, the cloth-seller’s and the town’s, and entered them as they came, and the drops that fell on his own ledger also, which spoiled the entries for them, and those were entered again.
+
+  Of a basket of eggs at the butcher’s corner: a drop on each egg in turn, until the egg-wife threw her apron over them. Each drop after is entered as fallen on the apron, and the eggs as dry; and the egg-wife’s breath, which was quick, and her opinion of the weather, which was low.
+
+  Of the air in each drop: what each had passed through on its way down. Smoke from the castle kitchen on the hill. The smell of wet wool from the cloth stalls. Dust off the roofs. A little of the tannery in most of them, and in the last of them a great deal, the wind having gone round.
+
+  Of the runners: everyone in the market ran for shelter, and every runner’s breaths are entered, the fast and the slow, the children’s and the cloth-merchant’s, who ran holding his bolt over his head. An old man who would not run walked through it with his chin up, and his breaths were fewer, and are entered fewer.
+
+  The shower lasted less time than it takes to enter its first hundred drops. The clerks, at about the eightieth, looked up from their ledgers and found the sun out, the awnings dripping and the market coming back. They entered that they had looked up.
+
+  So they entered the puddles, each by its shape. One was like a hand. One was like the county of Cornwall. One was like a hand again, but smaller. One was like nothing, and is entered as like nothing, which the Instructions permit.
+
+  Of the wet stones: each cobble of the market darker on its upper face, and the drying of each as the sun took it, stone by stone. The last stone to dry lay under the drip of Emma’s awning, and did not dry until evening, and the clerk of that corner stayed for it.
+
+  The drops that were not seen, the clerks recovered afterwards from what they had left: from the puddles, from the wet on the awnings, from the dark on the stones. They worked back through June, a drop at a time, each drop entered as found again, and the finding entered.
+
+  Of the gutters: the water off the awnings ran down the slope of the market in three little streams, and each stream is entered from its head to where it met the next. The first ran past the glover’s step and took a feather. The second ran under the butcher’s trestle and found nothing worth carrying. The third, which was the largest, went down Fore Street toward the Dart and was entered the whole way, a clerk walking beside it with his ledger under his cloak.
+
+  Of the sparrows under the cloth-seller’s awning: a great many, and all at once, pressed together on the pole in the dry and looking out at the rain with a great deal of noise. Each is entered by itself, and each breath of each, which was quick. One sparrow put its head out and drew it in again at once, and that is entered twice.
+
+  Of the boys of the market: five of them stood in the open with their faces up and their tongues out, and each drop that fell on a tongue is entered on that tongue, with the boy. The smallest caught the fewest and said so loudly. The clerk of the town’s corner entered what he said, and the boy’s breath in saying it, and his mother’s voice from the doorway, which was louder.
+
+  Of the potter’s stall: the pots stood mouth upward in their rows, and each filled by a few drops, which are entered pot by pot. One pot, a broad one, caught more than its neighbours and was entered as the wettest. The potter turned it over and poured it out, and each drop of it is entered falling again, in the order in which it had come.
+
+  Of the awning that bellied: the glover’s awning sagged in the middle under the water that gathered in it, until the glover put up a pole and pushed, and all the water in the belly came down at once on the step. The Instructions do not allow a flood to be entered as one thing. The clerk of that corner therefore entered the drops of it one by one, the same drops he had entered once already coming down, and the glover, who had gone indoors, was entered going.
+
+  Of the sow in Cross Lane, which came out at the first drop and lay down in the first puddle, and was well pleased, and is entered so. Her breaths were slow and even, and so many that the clerk of the butcher’s corner gave over entering them by the end of the second puddle and entered them by the minute. This the Instructions permit for a beast at rest.
+
+  Of the smell after rain: the dust of the road, the wet thatch, the tannery on the wind, and under all of it a clean smell the clerks had no word for. The clerk of the town’s corner entered that he had no word for it. The cloth-seller offered one, and it was entered with his name, and the clerk struck nothing, and entered that he had been offered it.
+
+  Of the second shower, a few drops only, which came at evening when the clerks were folding their awnings. They were entered at once and gladly, being few enough to enter in a breath. The glover said they were hardly a shower. The clerks agreed, and entered that they agreed, and the few drops, one by one, as the awnings came down.
+
+  Of the inn: the four clerks took their supper at the Seven Stars, where the rain had found a place in the roof above the table, and a drop fell into the clerks’ ale. It is entered falling, and in the ale, and the ale is entered after it. This was the last drop of the shower that was seen, and the clerks, having found it, entered it as the shower’s and did not close the shower, since it is not closed.
+
+  Of the hill: toward evening the clerks climbed to the castle wall to see the town lie wet below them, and entered it, every roof, as it shone. The sun was low and every slate held a little of it. From the wall the market looked small and neat, and the awnings like four coloured patches, and the clerks entered that they could not enter it all at once from there, and went down again.
+
+  All the water of that shower would have filled a pail or two. Its ledger, which is four ledgers, weighs more than the water of it, and more than the pail. The cart that took it up the hill to the ledger-house went slowly, and was rained on, and the rain was entered.

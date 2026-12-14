@@ -1,0 +1,62 @@
+schema: 2
+id: of-the-good-life-under-glass
+kind: book
+status: draft
+title: "Of the Good Life under Glass"
+spine: "THE GOOD LIFE UNDER GLASS · OKAFOR-LUND"
+author: "Hiro Okafor-Lund"
+date: { year: 2131, display: "Tiel, 2131" }
+
+stratum: 3
+divergence: { year: 2041, point: "The drowned lowlands are roofed in glass, and orchards are taught to fruit by lamplight." }
+class: 1
+division: 20
+mark: OKA
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [17, 11, 0.6]
+  mass_kg: 0.06
+  binding: "a booklet of fine leaf-paper with a faint green sheen, saddle-stitched with copper wire inside a sleeve of soft frosted film"
+  cover: "A small frosted sleeve, milky and cool like a windowpane someone has breathed on, with a pressed quince leaf showing dimly through it. The title in small copper letters across the top: OF THE GOOD LIFE UNDER GLASS. Lower down, a single drop of condensation that never runs. The whole booklet seems to weigh almost nothing."
+  condition: sound
+  colour: "frosted white"
+
+length: excerpt
+yield: { read: 1, shelve: 1 }
+room: long-stair
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  *Short ethics for people who live in glasshouses. Third printing, with the Water Board’s corrections.*
+
+  1. Throw nothing. You know why.
+
+  2. Everything you do can be seen from the next row. Do it as if it could be seen, because it can, and you will find that most of it was fine.
+
+  3. The sea is above you. Be modest about the weather.
+
+  4. Share the light. A lamp under glass lights your neighbour’s trees whether you like it or not. You may as well like it.
+
+  5. Tend what you cannot leave. Nobody under the glass is going anywhere, and neither are the pears.
+
+  6. If you have read this far by a good lamp, you will notice that you feel lighter. That is the light, not the argument. Take the credit anyway.
+
+  7. Do not waste the heat. Every house in the row is warmed by the next, and the pears in the end house are the best because everyone has warmed them. If you open your vent in a cold week, you have opened it for twelve families. Ask the row first. It will usually say yes, and you will have been asked.
+
+  8. Mind the lamps. A lamp left on all night is a lie told to the trees, which will fruit in the wrong month and be ashamed of it. Turn yours down when the Board’s bell rings the dark. The trees keep better hours than we do, and have been put out of countenance.
+
+  9. Keep the drains. Under the glass there is nowhere for water to go but the drain, and your drain goes where your neighbour’s goes. A blocked grating is a blocked street. Rake it on Saturdays as your grandmother did, and as the Board will fine you for not doing.
+
+  10. Lend ladders. The roof must be washed twice a year from outside, by whoever can reach it. Nobody owns the ladder and everybody has used it. If you borrow it, return it with a rung painted, so that the row knows who was last up.
+
+  11. Do not look up for long. The sea above the glass is only the sea, and the Board has measured it, and it rises by the width of a thumbnail a year. Look instead at what it does for you: the green light on your hands is the sea’s, and it is free.
+
+  12. Be generous with the surplus. A glasshouse in a good year grows more than it can eat, and a row that cannot give away its pears has begun to hoard them. Leave a basket on the step with the lid off. Do not stay to watch who takes it.
+
+  13. A last word from the corrector: the Board has read this booklet and found nothing in it that it can enforce. It remains, therefore, advice, which is what a good life under glass has always been: a thing the whole row sees you do or not do, and that no one can make you.
+variants:
+  - paragraph: 7
+    text: |
+      6. If you have read this far by a good lamp, you will notice that you feel lighter. That is the argument, not the light. Take the credit anyway.

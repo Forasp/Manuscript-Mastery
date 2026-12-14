@@ -1,0 +1,78 @@
+schema: 2
+id: sweets-for-the-seasons-1
+kind: book
+status: draft
+review: [japanese-reader]
+title: "Sweets for the Seasons: the Shop-Book of a Confectioner at Nijō in Kyoto, Part I"
+spine: "KASHI"
+author: "Ōmiya Seibei, confectioner at Nijō"
+date: { year: 1790, display: "Kyoto, the second year of Kansei (1790)" }
+
+stratum: 0
+class: 3
+division: 70
+mark: OMI
+form: ""
+
+language: japanese
+physical:
+  dimensions_cm: [33, 12, 1.4]
+  mass_kg: 0.2
+  binding: "a long, narrow shop-book in cream paper covers sewn with brown silk at four holes, the shop’s mark of a plum blossom in a circle printed in red on the front; KASHI in ink on a paper slip at the head of the spine, and the volume numeral (I.1 to I.20) in roman on a small plate below it"
+  cover: "A tall, narrow book of the kind shops keep their orders in, in soft cream paper covers gone the colour of rice-flour at the edges. Four stitches of brown silk at the spine. On the front, a five-petalled plum blossom in a circle, printed in red and a little off true. Faint pink fingerprints at the fore-edge, and one grain of sugar still caught in the sewing."
+  condition: worn
+  colour: "cream"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: sweets-for-the-seasons, index: 1, of: 3 }
+room: hearth-hall
+tells: [imprint-checks]
+
+text: |
+  *The shop-book of the Ōmiya, confectioners, on Nijō street east of the castle, kept by Seibei. Part the first: spring, and the sweets for flower-viewing. The second year of Kansei, the year of the dog.* In this book I write what the shop made, for whom, and what they said of it, so that when they say otherwise later I can show them.
+
+  Two springs since the great fire, and the town is still more carpenter than house. The palace is going up again north of us, and the carpenters buy our plain bean cakes by the tray at noon. That pays for the white sugar from Nagasaki that the tea-masters want. The new sugar from Awa is nearly as good, and the tea-masters can tell.
+
+  *Second month.* Plum sweets in red and white for the tea-masters’ gatherings, the red coloured with safflower, the white left as it is. My daughter Kiyo pinches the petals. She pinches them better than I do, and I have told her so once, which is enough for one spring. My wife says it is not.
+
+  The safflower comes down from the north country by sea and by the lake, pressed into little cakes of petals, and its price depends on the wind. I buy it of the same dealer as the dyers, who tell me I waste it on sugar. The dealer tells them the same of silk, and is so pleased with the two answers that he has let me have the second quality at the first quality’s price.
+
+  A lady of the house at Kamigyō came into the shop herself, which ladies do not, and stood an hour choosing the sweet for her daughter’s betrothal gathering. She chose the plain white plum, with no red in it at all, and asked that nobody be told she had come. I said I knew nothing. My wife says she knew at once, from the sleeve, and that the plain white plum is the secret of the shop.
+
+  ---
+
+  *Third month.* The cherry sweets: rice-cake coloured palest pink, a little bean paste inside, and the whole pressed into a mould of five petals. The boys grind the rice. The pink is the difficulty. Safflower is a red that wants to shout, and a cherry flower does not shout. It hardly speaks.
+
+  The tea-master of the house at Muromachi sent back my cherry sweets because the pink was too loud. I made them again, paler. He sent them back because they were too quiet. The third time I sent the first ones again, and he praised them very much. This is called being in the trade.
+
+  I have written his name nowhere in this book, and will not. He is a good customer. He pays at the end of the twelfth month, which is when a good customer pays, and he sends his own boy for the sweets, so that they come to him carried properly, level, and not swung.
+
+  *Third month, third day.* The girls’ festival, and the diamond cakes in three colours, pink and white and green, cut small and stacked for the dolls’ stand. The green is mugwort, picked by the boys along the Kamo bank in the cold, and they are made to wash their hands twice. Kiyo stood the first set on the stand in the shop window, with a doll beside them, and a carpenter from the palace stopped in the street and took off his hat.
+
+  The boys, this spring. Chōkichi, the eldest, now judges the bean paste by the feel of it in his hand, and not by the hour, and was right on three mornings out of four. The second boy is in the second year of his indenture and has learned to be silent while being scolded, which is half the trade. The third is my wife’s cousin’s son from Tamba, who eats for three and sleeps for four, and has so far made nothing but trouble and one very good chestnut cake.
+
+  ---
+
+  A merchant from Edo, lodging by the Sanjō bridge, asked for the sweet they eat at Mukōjima, a rice-cake rolled in a salted cherry leaf. I made it from his description, with leaves the boys salted in a tub. He said it was wrong. I asked what was wrong with it. He said it was not in Edo.
+
+  The great houses ordered boxes for flower-viewing at Arashiyama: three tiers, the cherry sweets on top, chestnut paste below, and the plain cakes at the bottom for the servants who carry the boxes, who are the only ones honest about what they eat. Forty boxes, packed through the night, on the shop floor, by lamplight. My back has an opinion of this.
+
+  It rained at Arashiyama. Every house sent its boxes back by noon, unopened, and asked for them again on the next fine day. The carpenters at the palace had the cherry sweets for lunch, in the rain, standing up under the scaffolding. They said they were very good, and that the pink was too loud.
+
+  On the second fine day the boxes went out again, the cherry sweets a day older and the customers none the wiser, for I had made them over fresh in the night and told nobody, my wife tasting the first. Thirty-one of the forty were sent back with a kind word. The other nine were sent back with a poem, which my wife has pinned inside the shop door, and which she says is the best thing in the house.
+
+  ---
+
+  *Fourth month.* The leaves are out, and so is the flower-viewing. Orders for the boys’ festival on the fifth day of the fifth month. In Kyoto it is chimaki, rice-cake wrapped long in bamboo leaves and tied with rush. The customers from Edo want the oak-leaf cakes they have at home, and say so as if Kyoto had never heard of an oak.
+
+  The bamboo leaves for the chimaki come in from the hills behind Kurama in bundles tied with rush, and are rinsed in the stream below the Kamo bridge, forty bundles to a morning, by the boys, who complain that their fingers go green. A leaf must be whole to be used, and the whole ones are fewer every year. I have said this to the bamboo dealer. He has said it to the hills.
+
+  We make both. The oak leaves come down from Tamba in baskets, broad and stiff, and smell of the hills when they are steamed. A rice-cake goes inside each, folded over a filling of bean paste, white for some customers and red for others. A customer asked me whether the leaf is eaten. I said only in Edo.
+
+  *Fifth month, fifth day.* Sold out of chimaki by noon and of oak-leaf cakes by evening. My wife says the Edo cakes sell because the Kyoto ones are better and people want to see the difference. I have written it down because it is the kindest thing she has said of my work this spring. The leaves are swept out.
+
+  The merchant from Edo has left Kyoto by the Tōkaidō, and came to the shop to say goodbye, and to order a box of chimaki to carry home, packed to keep the twelve days. I told him they would not keep. He said they would not need to: he would eat the first at Ōtsu and the rest at the post-houses, and if any reached Edo he would set it on the table and say nothing, so that his wife could say what she thought.
+
+  *Fifth month, last day.* The reckoning of the spring. The carpenters’ account stands at nine ryō for the season, paid by the day, and the great houses’ at twenty-two, to be paid in the autumn if the autumn is generous. Kiyo asked which was the better customer. I said the one who pays. She said she meant the one who comes back. I wrote both in the book, side by side, and have not yet decided.

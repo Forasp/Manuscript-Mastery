@@ -1,0 +1,65 @@
+schema: 2
+id: the-envoys-letter-from-ugarit
+kind: book
+status: draft
+title: "The Envoy’s Letter from Ugarit, in the Fifty-Second Year"
+spine: "ANNALS"
+author: "the envoy of the king of Alashiya, at Ugarit"
+date: { year: -1133, approx: true, display: "Ugarit, the fifty-second year of the restored line (c. 1133 BCE)" }
+
+stratum: 2
+divergence: { year: -1185, point: "Ugarit is not destroyed in the Bronze Age collapse." }
+class: 9
+division: 47
+mark: ALA
+form: t
+
+language: akkadian
+physical:
+  dimensions_cm: [10, 7, 2.5]
+  mass_kg: 0.2
+  binding: "none: seventeen letter tablets of pale yellow clay, sun-dried, square-shouldered, written in the careful Akkadian of the diplomats in small upright wedges, close on both faces and round the edges; the third tablet a little longer than the others, the writer having had more to say; a clay tag laid with the first reads ANNALS for art, with an edition star, and each tablet’s number is pressed small on its edge"
+  cover: "Three neat, square-shouldered tablets of pale yellow clay, the colour of straw in sun, each a little larger than a palm. The wedges are small, upright and evenly spaced, the hand of a man who was taught to write to kings and has never forgotten it; they run right to the edges and round onto the sides. A small clay tag lies beside the first, pressed with a star and a word."
+  condition: sound
+  colour: "pale yellow"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: tablet-vault
+rewrite_of: the-roll-of-the-unfallen-ugarit
+tells: [imprint-wrong]
+
+text: |
+  To the king of Alashiya, my lord, say: thus says your servant, the envoy at Ugarit. At the feet of my lord I fall from afar, as many times as is proper. With me all is well. With the oil all is not yet well, but I will come to the oil. This is the fifty-second year of their restored line, as they count it here from the year their ships came home, and they count it often.
+
+  In the month of First Wine the king of Ugarit went down to the harbour and counted forty ships. I counted with him. Thirty-two will sail. The old one with the eye on her prow was towed in at dawn, I am told, so that she might be counted too. She was. Of the rest, some lack masts and some lack men, and one is a fishing boat with a new coat of paint.
+
+  My lord asked in his last letter what this means for the copper. It means that the king of Ugarit has fewer ships to carry it than he says, and needs ours more than he says. I have told this to his steward of the harbour, kindly, at dinner, and he agreed with me by changing the subject to horses.
+
+  I have been to the quay storehouse with the harbour-master’s clerk. The ingots lie in stacks, each stack tied and tagged, and the tags are written in their thirty signs, which I read badly and the clerk reads aloud, with feeling, whether or not he needs to. The stacks agree with the clerk, and the clerk agrees with the king’s steward, and the three of them agree with each other a good deal more readily than they agree with my lord’s last reckoning. I have said so, mildly.
+
+  On the day after the counting the annals were read in the great court. They keep them on goatskin here, by the king’s order, rolled on a cedar rod, and the palace scribes stand behind the reader looking as if they would rather have clay, which they would. I write to my lord on clay, as is proper between kings. Skin is for shoes.
+
+  The year as the reader gave it: the ships, forty, and the old one; the envoys from Carchemish, with horses; from Alashiya, copper, and the usual complaint about oil. My lord, I am the usual complaint. I stood in the court and was read out between the horses and the end of the reading, and the men of Carchemish turned to see how I would take it. I bowed.
+
+  The men of Carchemish have brought twelve horses and a great deal of opinion about them. They are good horses. They have also brought a complaint of their own, about tin, which the annals did not call usual, because it is new. I have dined with them twice. They pay for nothing and praise everything, and I have learned more at their table than in the palace.
+
+  On the evening after the reading I dined with the king of Ugarit. He asked after my lord’s health twice, and after my lord’s horses once, which is how I knew he wished to speak of horses. I told him that the horses of Alashiya are small, tough and unwilling. He said that this was also a description of his steward of the harbour, and the steward, who was present, laughed a little late.
+
+  I asked afterwards to see the harbour-masters’ report of last year, which they keep in a basket with all the others, a basket for every year since the ships came home. The count at its head agrees with the annals, and so do the names beneath. The old one with the eye on her prow is there among them, under the name Patient, and she is the only one of the forty that was towed.
+
+  I was taken to the house of Baal on the hill, where the priests keep their tablets and do not lend them. Foreign guests are given a stool, and I was given one, and a priest read to me for the length of an afternoon. I understood about one word in three. The one in three was, in my experience of the priests of any country, usually *and*.
+
+  I was shown, courteously, the basket in the merchants’ room that belongs to a house of our own people, given into the palace’s keeping at its own asking. It is a sound basket, and dusted. One tablet in it is a debt in tin that Ugarit has owed to my lord’s subjects for longer than this king has reigned, and the keeper of the room told me that it has been *seen*, which is not the same thing as paid.
+
+  In the scribes’ room the boys are taught the thirty signs and the many signs of the old scribes, side by side, and the boys prefer the thirty, which are fewer. I looked at their exercises: lists of words in four tongues, in columns. The boy at the end of the row had copied the Hurrian column into the Akkadian one and been scolded for it, mildly. I said that it was a good thing in an envoy to know two tongues, and the teacher said that he had meant one at a time.
+
+  The clay of this letter is the palace’s own. It was brought to me from the cellar in a jar under a wet cloth, with two of their scribes to dress it, and payment was refused. In my experience a kind host who refuses payment for clay wants copper. I have decided to be grateful and watchful in equal parts.
+
+  Now the oil. My lord knows the matter. The oil of Ugarit comes to us in the jars of the royal oil-house, and the jars hold less than the mark on their shoulders says. For three years their steward has told us that our jars are wet when they are filled, that oil shrinks at sea, and that the sea is Alashiya’s fault.
+
+  This month I asked that one of their jars be filled in the court, before witnesses, from the king’s own measure in the palace storehouse. The jar was full and the measure was not empty. There was enough left over for a goat to drink. The witnesses looked at the measure. The steward looked at the goat. The king’s scribe wrote it down on clay, because it was a dispute, and clay is for disputes.
+
+  The king of Ugarit has ruled in my lord’s favour, this same month: the jars to be made true, and three years’ shortfall made good in oil, a jar in every ten, on the next ships that sail, which are thirty-two. The annals called our complaint the usual one. Next year, I think, they will not call it anything. Send me word where my lord will have the oil landed, and a warmer cloak. The court is cold, and the reading was long.
+
+  *Added along the edge, in smaller wedges, when the tablet was already full.* The old one with the eye on her prow will not sail with the thirty-two. The harbour-master wished her to, and the king, hearing that she is called Patient, said that she had better be. She is to be mended in the spring.

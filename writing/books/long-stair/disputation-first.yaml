@@ -1,0 +1,44 @@
+schema: 2
+id: disputation-first
+kind: book
+status: draft
+title: "The Four Disputations: the First"
+title_original: "Quattuor disputationes: prima"
+spine: "DISPUTATIO · I"
+author: "Anonymous (a master of arts at Paris)"
+date: { year: 1310, display: "Paris, c. 1310", approx: true }
+
+stratum: 0
+class: 1
+division: 30
+mark: DIS
+form: ""
+
+language: latin
+physical:
+  dimensions_cm: [21, 15, 0.6]
+  mass_kg: 0.1
+  binding: "a single quire of parchment in a limp vellum wrapper, sewn through the fold with one twisted leather tacket"
+  cover: "A limp vellum wrapper, creamy at the centre and browned at every edge as if held near a fire, the corners curling. In the middle, in a small brown book-hand, the word DISPUTATIO, and under it a large red Roman numeral I, the red flaking a little. A single knot of dark leather shows at the fold."
+  condition: worn
+  colour: "smoke-browned vellum"
+
+length: fragment
+yield: { read: 1, shelve: 1 }
+puzzles: [long-stair.stair-of-argument]
+set: { id: disputations, index: 1, of: 4 }
+room: long-stair
+tells: [imprint-checks]
+
+text: |
+  Here begins the first disputation: whether every question has an answer.
+
+  It seems that it has not. For a question about what cannot be known asks after nothing, and nothing makes no reply. Again, a child asks *why*, and *why* again, and no master has yet reached the bottom of it.
+
+  On the contrary: a question is a road, and every road goes somewhere, if only back.
+
+  I answer that every question has an answer, but that not every answer stands where its question stands. Some must be fetched from further on.
+
+  To the first argument: a question about what cannot be known is answered by learning that it cannot. To the second: the child is answered in the end, by sleep.
+
+  But whether an answer, once fetched, may itself be questioned is the matter of the Second Disputation. Let the reader go there.

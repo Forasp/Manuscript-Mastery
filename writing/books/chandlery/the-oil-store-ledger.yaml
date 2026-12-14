@@ -1,0 +1,63 @@
+schema: 2
+id: the-oil-store-ledger
+kind: book
+status: draft
+review: [armenian-reader]
+title: "The Oil-Store Ledger of the Chandlery"
+spine: "THE OIL-STORE LEDGER"
+author: "The Eighth Keeper (Mekhitar of Ani)"
+date: { year: null, display: "the Margin, the Eighth Keeping" }
+
+stratum: 0
+class: 6
+division: 80
+mark: OIL
+form: ""
+
+language: armenian
+physical:
+  dimensions_cm: [30, 11.5, 1.4]
+  mass_kg: 0.35
+  binding: "one of four narrow ledgers in black goatskin over thin boards, uniform with Soot and Dust, with polished brass corner-caps; the leaves ruled in fine brown squares and darkened at the foot with oil; a small brass gauge-mark engraved on the spine above the book numeral in roman, and the house’s open-hand watermark in every leaf"
+  cover: "A tall, narrow black goatskin ledger, kept scrupulously clean, its four brass corner-caps polished to a shine. Across the foot of the front board runs a dark, even band where oil has soaked into the leather from the leaves inside, as a tide-line marks a wall. On the spine, above a small roman numeral, a brass plate engraved with a single gauge-mark: a short line with a tick at each end."
+  condition: sound
+  colour: "black and brass"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+teaches: [chandlery:lamps-relight]
+teaches_at: { "chandlery:lamps-relight": 6 }
+room: chandlery
+tells: [imprint-checks]
+
+text: |
+  *Ledger of the oil-store under the Chandlery, kept by Mekhitar, clockmaker, from the evening the gauge was set. A measure is the tin dipper on the nail. A mark is one of the marks I have filed on the gauge, ten measures to a mark.*
+
+  The gauge is a brass rod on a cork float, in a cage of wire so that it rises straight. In the clock-house at Ani I read the water in the cathedral’s cistern at every hour, and the sacristan read it after me to catch me out. This cistern I read once, at evening, and nobody checks me. It is almost a holiday.
+
+  Evening. Gauge at the fourth mark. Drawn: two measures to the Reading Room’s lamps, one to the bench lamp. Pressed in from the Still Room: one measure, set to settle. Returned: none, since nobody returns oil. I have begun to snuff the bench lamp at night instead of leaving it lit. Tomorrow I shall see what it kept.
+
+  ---
+
+  Evening. Gauge at the fourth mark, as yesterday. Drawn: none. The bench lamp, snuffed last night, I sounded this morning with a brass wire: the oil stands at the scratch I cut in its font when I filled it. I lit it with a spill. It took nothing from me but the spill.
+
+  The fortieth evening of the trial. The bench lamp has been snuffed and lit forty times, and the wire finds the oil at the same scratch. The Reading Room’s six, the desk lamp in the hall, the two in the dark passage: each filled once, at its first lighting, and drawn for never since. I enter it as a rule.
+
+  > A lamp takes oil the first time it is lit, or a candle if it is a lantern. After that, snuffed, it keeps its oil, and lights again for a spill. Oil is drawn from this cistern only for a lamp that is being lit for the first time.
+
+  ---
+
+  Evening. Gauge at the fifth mark. Pressed in from the Still Room this week: four measures. Drawn: one, to a lamp in the scriptorium that had never been lit. I have pressed in more than I have drawn. No oil-store in Ani could ever say so; there the oil went up the cathedral stair as fast as the mules brought it.
+
+  The candles. There is no wax in this house, which I have entered elsewhere and regret again here, so I dip from the crock of tallow, and the Chandlery smells like a butcher’s yard in August. The ends I do not throw out. Scraped, they go back into the vat and are dipped again. A candle-end is only a candle waiting its turn.
+
+  The quarter reckoned. Drawn: thirty-one measures, every one to a lamp lit for the first time. Pressed in: thirty-four. Kept in lamps snuffed: every drop they were given, by the wire. The cistern stands three measures to the good, and the books balance to the thimble.
+
+  ---
+
+  Evening. Gauge at the fifth mark and a hair. No lamp lit new this week. Drawn: none. Pressed in: none. The level stands. A clock that never needs winding I should distrust. A lamp that never needs filling I have decided to be grateful for.
+
+  At home the oil for the cathedral came up from the gorge in jars, on mules, and every autumn the sacristan and I quarrelled over the count. Here nothing comes up anything. The press is along a passage, and the cistern does not quarrel. I find that I miss the mules.
+
+  Evening. Gauge at the fifth mark. Drawn: none. Pressed in: none. Returned: none, and none wanted. The bench lamp has been lit and snuffed two hundred and eleven times this year on one filling. Over the gorge the bells would be ringing for evening now. I have snuffed the lamp. It keeps.

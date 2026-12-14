@@ -1,0 +1,346 @@
+{
+ "when": "2026-11-26T13:29:13.766Z",
+ "viewport": "1280x720",
+ "views": [
+  {
+   "view": "slice_vestibule",
+   "room": "vestibule",
+   "frame_ms": 1.02,
+   "runs": [
+    1.06,
+    1.02,
+    1.03
+   ],
+   "emitted": 336,
+   "drawn": 152,
+   "triangles": 23336,
+   "shadow_instances": 856,
+   "cube_faces": 0,
+   "cascades": 3,
+   "lights": 10
+  },
+  {
+   "view": "slice_vestibule_gallery",
+   "room": "vestibule",
+   "frame_ms": 0.98,
+   "runs": [
+    0.98,
+    1.01,
+    1.06
+   ],
+   "emitted": 336,
+   "drawn": 82,
+   "triangles": 9522,
+   "shadow_instances": 902,
+   "cube_faces": 0,
+   "cascades": 3,
+   "lights": 7
+  },
+  {
+   "view": "slice_reading_room",
+   "room": "reading-room",
+   "frame_ms": 1.07,
+   "runs": [
+    1.11,
+    1.13,
+    1.07
+   ],
+   "emitted": 525,
+   "drawn": 135,
+   "triangles": 16742,
+   "shadow_instances": 1201,
+   "cube_faces": 0,
+   "cascades": 3,
+   "lights": 19
+  },
+  {
+   "view": "slice_reading_room_west",
+   "room": "reading-room",
+   "frame_ms": 1.05,
+   "runs": [
+    1.06,
+    1.07,
+    1.05
+   ],
+   "emitted": 525,
+   "drawn": 138,
+   "triangles": 19646,
+   "shadow_instances": 1313,
+   "cube_faces": 0,
+   "cascades": 3,
+   "lights": 17
+  },
+  {
+   "view": "slice_bindery",
+   "room": "bindery",
+   "frame_ms": 0.89,
+   "runs": [
+    0.97,
+    0.92,
+    0.89
+   ],
+   "emitted": 238,
+   "drawn": 71,
+   "triangles": 4574,
+   "shadow_instances": 430,
+   "cube_faces": 0,
+   "cascades": 2,
+   "lights": 9
+  },
+  {
+   "view": "slice_long_stair",
+   "room": "long-stair",
+   "frame_ms": 1.01,
+   "runs": [
+    1.02,
+    1.01,
+    1.15
+   ],
+   "emitted": 367,
+   "drawn": 102,
+   "triangles": 12674,
+   "shadow_instances": 896,
+   "cube_faces": 0,
+   "cascades": 3,
+   "lights": 6
+  },
+  {
+   "view": "slice_long_stair_landing",
+   "room": "long-stair",
+   "frame_ms": 1.05,
+   "runs": [
+    1.1,
+    1.05,
+    1.05
+   ],
+   "emitted": 367,
+   "drawn": 148,
+   "triangles": 17548,
+   "shadow_instances": 930,
+   "cube_faces": 0,
+   "cascades": 3,
+   "lights": 6
+  },
+  {
+   "view": "slice_map_gallery",
+   "room": "map-gallery",
+   "frame_ms": 1.04,
+   "runs": [
+    1.12,
+    1.06,
+    1.04
+   ],
+   "emitted": 369,
+   "drawn": 50,
+   "triangles": 3916,
+   "shadow_instances": 910,
+   "cube_faces": 0,
+   "cascades": 3,
+   "lights": 8
+  },
+  {
+   "view": "slice_chandlery",
+   "room": "chandlery",
+   "frame_ms": 0.92,
+   "runs": [
+    0.95,
+    0.92,
+    0.93
+   ],
+   "emitted": 243,
+   "drawn": 122,
+   "triangles": 12622,
+   "shadow_instances": 657,
+   "cube_faces": 0,
+   "cascades": 3,
+   "lights": 8
+  },
+  {
+   "view": "slice_scriptorium",
+   "room": "scriptorium",
+   "frame_ms": 0.96,
+   "runs": [
+    0.97,
+    0.96,
+    1.03
+   ],
+   "emitted": 286,
+   "drawn": 83,
+   "triangles": 7820,
+   "shadow_instances": 766,
+   "cube_faces": 0,
+   "cascades": 3,
+   "lights": 9
+  },
+  {
+   "view": "slice_chronicle_stacks",
+   "room": "chronicle-stacks",
+   "frame_ms": 1.07,
+   "runs": [
+    1.15,
+    1.07,
+    1.09
+   ],
+   "emitted": 706,
+   "drawn": 378,
+   "triangles": 51366,
+   "shadow_instances": 1548,
+   "cube_faces": 0,
+   "cascades": 3,
+   "lights": 12
+  },
+  {
+   "view": "slice_chronicle_cage",
+   "room": "chronicle-stacks",
+   "frame_ms": 1.03,
+   "runs": [
+    1.14,
+    1.11,
+    1.03
+   ],
+   "emitted": 706,
+   "drawn": 96,
+   "triangles": 11816,
+   "shadow_instances": 1260,
+   "cube_faces": 0,
+   "cascades": 3,
+   "lights": 8
+  },
+  {
+   "view": "slice_orrery",
+   "room": "orrery",
+   "frame_ms": 0.93,
+   "runs": [
+    0.95,
+    0.94,
+    0.93
+   ],
+   "emitted": 310,
+   "drawn": 142,
+   "triangles": 16758,
+   "shadow_instances": 779,
+   "cube_faces": 0,
+   "cascades": 3,
+   "lights": 11
+  },
+  {
+   "view": "slice_still_room",
+   "room": "still-room",
+   "frame_ms": 0.93,
+   "runs": [
+    0.95,
+    0.94,
+    0.93
+   ],
+   "emitted": 204,
+   "drawn": 50,
+   "triangles": 2946,
+   "shadow_instances": 312,
+   "cube_faces": 0,
+   "cascades": 2,
+   "lights": 6
+  },
+  {
+   "view": "slice_cipher_cabinet",
+   "room": "cipher-cabinet",
+   "frame_ms": 0.98,
+   "runs": [
+    1,
+    0.99,
+    0.98
+   ],
+   "emitted": 270,
+   "drawn": 138,
+   "triangles": 5952,
+   "shadow_instances": 509,
+   "cube_faces": 0,
+   "cascades": 2,
+   "lights": 3
+  },
+  {
+   "view": "slice_dream_gallery",
+   "room": "dream-gallery",
+   "frame_ms": 0.86,
+   "runs": [
+    0.9,
+    0.86,
+    0.87
+   ],
+   "emitted": 278,
+   "drawn": 50,
+   "triangles": 3736,
+   "shadow_instances": 662,
+   "cube_faces": 0,
+   "cascades": 3,
+   "lights": 6
+  },
+  {
+   "view": "slice_memory_theatre",
+   "room": "memory-theatre",
+   "frame_ms": 0.98,
+   "runs": [
+    1.07,
+    1.02,
+    0.98
+   ],
+   "emitted": 406,
+   "drawn": 165,
+   "triangles": 40772,
+   "shadow_instances": 683,
+   "cube_faces": 0,
+   "cascades": 2,
+   "lights": 4
+  },
+  {
+   "view": "slice_counting_house",
+   "room": "counting-house",
+   "frame_ms": 1.05,
+   "runs": [
+    1.14,
+    1.05,
+    1.08
+   ],
+   "emitted": 299,
+   "drawn": 185,
+   "triangles": 21478,
+   "shadow_instances": 735,
+   "cube_faces": 0,
+   "cascades": 3,
+   "lights": 11
+  },
+  {
+   "view": "slice_hearth_hall",
+   "room": "hearth-hall",
+   "frame_ms": 1.13,
+   "runs": [
+    1.18,
+    1.15,
+    1.13
+   ],
+   "emitted": 325,
+   "drawn": 148,
+   "triangles": 10942,
+   "shadow_instances": 788,
+   "cube_faces": 0,
+   "cascades": 3,
+   "lights": 10
+  },
+  {
+   "view": "slice_lens_room",
+   "room": "lens-room",
+   "frame_ms": 0.89,
+   "runs": [
+    0.9,
+    0.91,
+    0.89
+   ],
+   "emitted": 170,
+   "drawn": 105,
+   "triangles": 7302,
+   "shadow_instances": 313,
+   "cube_faces": 0,
+   "cascades": 2,
+   "lights": 6
+  }
+ ]
+}

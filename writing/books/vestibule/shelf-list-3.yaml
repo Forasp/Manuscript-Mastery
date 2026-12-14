@@ -1,0 +1,90 @@
+schema: 2
+id: shelf-list-3
+kind: book
+status: draft
+title: "The Shelf-List of the House, Part III"
+spine: "SHELF-LIST · III · 4–5"
+author: "begun by the Third Keeper; continued by the keepers after"
+date: { year: null, display: "the Margin, begun in the Third Keeping" }
+
+stratum: 0
+class: 0
+division: 7
+mark: SHE
+form: q
+
+language: greek
+physical:
+  dimensions_cm: [32, 21, 3.5]
+  mass_kg: 1.3
+  binding: "a tall quarto in pewter-grey linen over boards, rebound when it filled; the volume numeral in white paint on the spine, and the first and last class it covers lettered beneath; laid paper with the house’s open-hand watermark in every leaf"
+  cover: "A tall quarto in pewter-grey linen, cleaner than the two before it, with a faint ring of brass dust on the lower board where it once stood on a bench. On the spine, a white-painted figure 3, and beneath it the classes it covers, 4 and 5. A single star, pricked through the front board with a pin, shows light when the book is held up to a lamp."
+  condition: sound
+  colour: "pewter grey"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+set: { id: shelf-list, index: 3, of: 4 }
+room: vestibule
+tells: [imprint-checks]
+
+text: |
+  Of tongues and of writing. The quiet hall, the first case: grammars, thirty, in the order their tongues were first written, the oldest at the left. Several quarrel over the left.
+
+  The second shelf: dictionaries. One is a dictionary of a single word, in eleven hundred senses. Shelved at the end, as a warning to the others.
+
+  The third shelf: alphabets, on tablets, on bark, on linen, and one cut on a tortoise’s shell. Laid flat. *Later, in pencil:* tablets to the trays, and the shell with them, as the nearest thing.
+
+  The fourth shelf: scribes’ exercises, the same line copied a hundred times. In one the line gets better and better, is copied perfectly once, near the end, and the book stops. I like that scribe.
+
+  The fifth shelf: ciphers. Classed by what they hide, or, where I could not tell, by how pleased the author looks. *Later, in pencil:* to the Cipher Cabinet, 4.50, and good luck to it.
+
+  The sixth shelf: the speech of birds, two books, both written in birds’ hands, I am told. I cannot tell. They are at least very neatly written.
+
+  The seventh shelf: tongues that never were, shelved by how much of the grammar was finished. Few were. One wrote a whole literature in his and then, it seems, forgot the tongue himself.
+
+  The quiet hall, the second case, the first shelf: inscriptions, copied from stones by travellers and lodged here in the copies. Four hundred, from eleven countries, some in alphabets that no longer have a reader. Shelved by the weight of the stone, which the copyist usually notes, being proud of the carrying.
+
+  The second shelf: books in two tongues, the one set against the other in columns. Where the columns agree I have said so. Where they do not I have written *the left is nearer the truth*. *Later, in brown ink:* no. *Later, in pencil:* left.
+
+  The third shelf: the tongues of the markets, glossaries made by traders for traders, forty words of ten languages to a leaf: bread, how much, too much, and goodbye. The most used books in the house, by the dirt. Kept at the near end, where a hand can find them in the dark.
+
+  The fourth shelf: shorthand, six systems, of which the clerk’s is the best and the physician’s the worst. A line of the physician’s I held to the lamp for an hour. It said, I think, *take rest*. *Later, in brown ink:* it said *take nine*. Nine of what is not recorded.
+
+  The fifth shelf: gestures. An old book of the language of the hands as used at one great court, by those who might not speak in the presence. Forty signs for *yes*, none for *no*. That seems right to me. Laid flat, as it reads better so, and the hands are in the plates.
+
+  The sixth shelf: books of names, as a people gave them to their children, with the meaning of each. Some mean *the one who came late*, some *the third daughter*; one only *enough*. I looked up my own. It means *gift*, and I have been uncertain, all my life, what to do with the idea.
+
+  The seventh shelf: tongue-twisters and nonsense verses, shelved together, each being a thing that must be said aloud to know if it is any good. I said them aloud, one evening, at the desk. *Later, in pencil:* silence after the second, which I took for applause.
+
+  ---
+
+  Of the stars. The third case, the second shelf: an ephemeris for Rhodes; a calendar of risings, two rolls; a treatise on the gnomon, its end wanting. The third shelf: almanacs, eleven, in no order. Put in order.
+
+  The fourth shelf: a star-map on hide, rolled, too long for the shelf; to the pigeonholes. *Later, an even hand, brass dust in the ink:* moved again, to the room of the brass heavens, where it lies flat.
+
+  The fifth shelf: arithmetic, much of it, and one book of sums by a merchant of Tyre who did every sum twice, in two inks, and was right in both. My father’s sort of man.
+
+  The sixth shelf: geometry. Plain, well drawn, nothing in dispute. The most restful shelf in the house. I stand by it when the gods’ shelves have tired me.
+
+  The seventh shelf: the astrologers, who say what the stars mean, shelved apart from the astronomers, who say where the stars are. Both object. Both are where they belong.
+
+  The eighth shelf: the nature of things. Why stones fall, why lamps burn, why a cat will always sit on the page you are reading. The last question remains open.
+
+  The third case, the first shelf, which I passed over: the names of the stars, in six tongues, no two agreeing on a single star. Shelved by whichever tongue agrees with the most others, which changes with the evening. *Later, in brown ink:* by the evening, then. Of course.
+
+  The ninth shelf: the moon. Her phases, her eclipses, her tables, and the stories in which she is a woman, a hare, a bowl, a door, and a debt. The tables are the more reliable, the stories the more read. I have shelved them together, so that each can see how the other is getting on.
+
+  The tenth shelf: eclipses, a record of two thousand years, each entry giving the year, the hour, and a remark on the temper of the crowd. The remarks are very much alike. The eclipses are not. Kept on the lower shelf, where the heavy books are, since the record weighs more than it looks.
+
+  The eleventh shelf: the weather, in diaries. A farmer’s thirty years, an admiral’s forty days, a monk’s one winter. The monk’s is the most exact and the most unhappy. *Later, in pencil:* sorted the shelf by rain. It is now the dampest shelf in the house, and I do not mean the paper.
+
+  Of the stones of the earth. The fourth case, the first shelf: gems and their properties, in a book which says that each stone cures something and in which no two agree what. Shelved by hardness, which at least can be tested. *Later, an even hand, brass dust in the ink:* tested. I have the scratches.
+
+  The second shelf: the metals, and how they are won. Three books on salt, which is a stone, a view I allow a keeper to hold, since a keeper must be allowed some theories. The fourth book on the shelf is on lead and is very long. I believe that is accurate to its subject.
+
+  The third shelf: weights and measures, of many cities, each sure of itself and each different from the next by a hair. Shelved by the hair. A merchant of Tyre would have wept to see it, and then wept again to see how he had been cheated.
+
+  The fourth shelf: tide-tables, three, one for each coast of a sea that I believe is the same sea. Their disagreements are small and shelved with care. *Later, in pencil:* the sea, I am told, agrees with none of them. A cataloguer must not take sides between a book and its subject.
+
+  *At the foot, in crowded capitals:* The windows here have no stars. I have checked every one. I have shelved the stars all the same, exactly, so that there are some.

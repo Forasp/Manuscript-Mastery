@@ -1,0 +1,50 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_Bed_Keeper",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.805,
+        0.39,
+        1.105
+      ],
+      "pos": [
+        0.0,
+        0.39,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bed_Keeper_Head",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.725,
+        0.46,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        1.24,
+        1.045
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

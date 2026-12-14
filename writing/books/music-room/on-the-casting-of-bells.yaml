@@ -1,0 +1,56 @@
+schema: 2
+id: on-the-casting-of-bells
+kind: book
+status: draft
+title: "On the Casting of Bells"
+spine: "ON THE CASTING OF BELLS · BRAND"
+author: "Hezekiah Brand, bellfounder"
+date: { year: 1768, display: "Chew Magna, 1768" }
+
+stratum: 0
+class: 7
+division: 40
+mark: BRA
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [21, 13.5, 1]
+  mass_kg: 0.25
+  binding: "a thin octavo stitched into a wrapper of heavy grey sugar-paper, the stitching done with waxed bell-rope twine; the leaves spotted with reddish loam where they were turned with dirty fingers in a casting pit; one woodcut, a bell cut in half to show its thickness"
+  cover: "A plain, thin pamphlet in coarse grey paper, stiff with old dust, the edges gone soft and brown. On the front, a woodcut of a church bell sliced down the middle like an apple, so that the curve of its wall can be seen thick at the lip and thin at the waist, with the title set in plain capitals above it. Reddish-brown fingermarks of dried clay run along the fore-edge. It is lighter in the hand than it looks."
+  condition: worn
+  colour: "grey"
+
+length: excerpt
+yield: { read: 1, shelve: 1 }
+room: music-room
+tells: [imprint-checks]
+
+text: |
+  *Of moulds.* A bell is built three times in loam before any metal is poured: first the core, then a false bell upon the core, then the cope over all. Loam is clay, sand, dung and cow’s hair, and the hair holds it together in the heat. The false bell is broken out, the cope let down again, and the metal runs into the room the false bell left.
+
+  *Of notes.* Strike a bell and you hear the strike note; after it, the hum, an octave lower, that goes on when the strike is gone. The strike I tune, chipping at the lip. The hum I leave alone. It goes its own way.
+
+  *Of the metal.* Bell-metal is copper hardened with tin, and a founder who stints the tin sells a bucket. I buy it from Bristol by the hundredweight, and the old bells I am sent to take back are put in with it. How much of each I keep to myself. My father kept it in his head, and it went with him into Chew churchyard, and I have found it again by being wrong.
+
+  *Of the pit.* The mould is set in the pit by the furnace-house with the earth rammed hard about it, since a mould that shifts is a bell lost. The Chew men dig it for me, and quarrel for the honour, and are paid in cider. The parson, who has seen it twice, says it looks like a burial. I tell him it is the other thing.
+
+  *Of the day of the pouring.* We pour on a dry day with the wind in the west, the sooner to carry off the smoke, and nobody stands in the yard who is not needed. The metal goes down into the mould with a sound like a long breath let out. Then there is nothing to do but wait, and the churchwardens find this the hardest part.
+
+  *Of lettering.* The words on a bell are pressed into the loam in wax, a letter at a time, and every letter is a quarter of an hour of my wife’s patience. Churchwardens commonly want the year, their own names and a text. I say yes to the year and the text, and ask that the names be short.
+
+  *Of clappers.* The clapper is not mine. I send to the smith at Pensford for it, a heavy iron thing with a ball, and a wrong clapper will spoil the best bell ever poured. One too heavy cracks the bell in time; one too light leaves it shy, so that it speaks only when it must.
+
+  *Of cracks.* A bell with a crack sounds like a pot with one, and no parish ought to bear it. The old remedy is to turn the bell on its headstock so that the clapper strikes a new place. I have done this for three parishes, and it gave two of them ten years, and the third a very good dinner.
+
+  *Of the price.* A bell is charged by the weight, so much a pound for a small one and less for a large, since the labour does not grow with the metal. I tell the churchwardens this at the first meeting and at the second, and they forget it exactly when the bill comes. I do not mind. A bell is for a long time.
+
+  *Of parishes.* Most of the bells I am sent to see are sound, and the fault is in the parish: a frame rotted at the ends, a wheel loose on its axle, a rope worn to a thread. I say so, and the churchwardens ask me to mend the bell. I mend what I am paid for, and say again what is wrong.
+
+  *Of hanging.* A bell well hung is lighter at the rope than a sack of meal, though it weigh a ton, for it stands balanced on the stay and wants only to be let go.
+
+marginalia:
+  - hand: green
+    after_paragraph: 11
+    text: "Ropes first. Untie them before you ring anything."

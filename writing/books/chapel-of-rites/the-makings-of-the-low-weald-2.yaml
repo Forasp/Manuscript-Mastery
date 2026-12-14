@@ -1,0 +1,83 @@
+schema: 2
+id: the-makings-of-the-low-weald-2
+kind: book
+status: draft
+title: "The Makings of the Low Weald, as the Marsh Villages Tell Them, Part II: the Reed and the Eel"
+spine: "MAKINGS"
+author: "the herb-wives and the eel-reeves of the Marsh Villages"
+date: { year: null, display: "the Marsh Villages of the Low Weald, told in the winter after the dykes were raised" }
+
+stratum: 1
+class: 2
+division: 10
+mark: MAK
+form: ""
+
+language: weald-speech
+physical:
+  dimensions_cm: [20, 11, 1.2]
+  mass_kg: 0.2
+  binding: "the second of three narrow books in limp covers of dark-brown waxed linen stitched through with flax, the leaves written close in a hand full of plant-words whose gilt slides in candlelight, a pressed blade of yellow flag laid in at the front; MAKINGS in brown on the spine, and the volume numeral (II.1 to II.20) in roman on a small plate at the head of the spine"
+  cover: "A narrow, limp book in dark-brown waxed linen, soft and a little tacky, rubbed shiny along the fold. Pale flax stitches run down the spine. A long blade of yellow flag, pressed flat and gone the colour of straw, sticks out from the front. In candlelight the gilt plant-words seem to slide along their lines and settle a little further on."
+  condition: worn
+  colour: "dark brown"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-makings-of-the-low-weald, index: 2, of: 3 }
+room: chapel-of-rites
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  *The second part of the makings, the reed and the eel, as the villages tell them at the fire.* While the water and the mud quarrelled, every village says, two things would not take a side. The reed stood up between them to be out of it. The eel went down between them to be under it. Every village agrees on that much, and on nothing after.
+
+  Sallow End says the reed stood up as soon as there was mud enough to stand in, and has never sat down since, because it does not trust either of them to keep the bargain. That is why a reed is hollow, Sallow End says. There is nothing in it to take a side with.
+
+  Fleet Lees says the reed did not stand up to be out of anything. It stood up to see. It wanted to know how far the quarrel went, and it has been looking ever since, which is why the reed-bed speaks only of what happens in the wind. The wind brings word from further off than a reed can see.
+
+  ---
+
+  The reed’s own account, as the cutters of Fleet Lees had it at the cutting, when reeds speak most. *I stood up because it was wet.* Asked whether there was more to it than that, the reed said there was a great deal more, all of it about the wind, and the cutters had a bed to cut before the tide.
+
+  Wick Dyke tells the eel. The eel, it says, went down into the mud to see what the mud had under there that it was so sure of, and found that the mud had nothing under there, only more mud, and liked it, and stayed. The Wick Dyke eel-men say that is why an eel is hard to price. It has been to the bottom of the Weald and was not impressed.
+
+  Thornmere tells it otherwise. The eel did not go down of its own accord; it was the first thing the water dropped. The water was so busy arguing, Thornmere says, that the eel slipped out of it, as bread slips from a talker’s hand, and it has been slipping ever since, through every weir in the Weald, out of habit.
+
+  ---
+
+  Merrow says the reed and the eel are one thing, the one standing up and the other lying down, and that if you cut a reed and lay it in a dyke at dusk you will see. The herb-wives of Merrow have tried it. They say that in the morning it is a reed in a dyke and nothing else, and Merrow says they did not wait long enough.
+
+  The eel-reeves are of the eel’s party, and say so. The eel went under the quarrel, they say, because it was the one sensible thing in the Weald, and everything it has done since is its way of never having to come up and take a side. The eel-reeves see that the count of the weirs stays honest. The eels, it is said, count the eel-reeves.
+
+  Cokel Staithe says the reed and the eel quarrelled too, afterwards, about which of them had stayed out of it better. The reed said it had stood clear of both. The eel said the reed had its feet in the mud and its head in the water like everyone else, and was only taller. Cokel Staithe says the eel won that, and the reed will not discuss it.
+
+  Hob’s Fleet tells it shortest, as it tells everything. The reed stood up and the eel went down, it says, and between them the water was left with nothing to push against, and went quiet. Hob’s Fleet will say no more, having had more of both than anybody, and passes the bread.
+
+  The children of Sallow End play the reed and the eel on the sea-wall. One stands very straight with her arms up; the other lies flat and slips under the arm of anybody who tries to hold her. Whoever is caught must take a side, and the game is to stay out of it as long as one can. The herb-wives say the children play it rather better than the villages do.
+
+  The thatchers of Merrow say the reed stood up so that somebody might put a roof on the quarrel. A roof, they say, is the only answer to an argument in which nobody needs to win, and a reed roof is the best, since the quarrel can still be heard through it, softly, in rain. They have never been asked to prove this, and have not offered.
+
+  ---
+
+  Fleet Lees says the reed is green all summer, in company, and goes brown at the cutting, when it will say what it thinks. That is why the cutters go out in the cold, when the reed is talking, and why they thank it after. A reed cut in the warm, Fleet Lees says, has nothing to say and says it at length.
+
+  The Wick Dyke eel-men say that an eel has never been caught, only agreed with. A weir is an arrangement, they say; the eel consents to it for a season and then leaves it with a flick, as one leaves a poor lodging. The eel-men count what the weir keeps and tell the eel-reeves, who write it in the book, and the eel does not read the book.
+
+  Thornmere’s young reed-bed, which talks over everybody, says the reed was first by a hand. Fleet Lees says the eel was first by two. That is how the argument has been kept going between the two villages for as long as there have been two, and neither will lose it by agreeing to end it.
+
+  ---
+
+  The eel-reeves say the number of weirs in the Weald does not change from one winter to the next, whatever the villages say, and that it is the one thing on which Sallow End and Thornmere have never quarrelled. The count is kept in the dyke-book, in a tall careful hand. The eels, it is said, are counted twice, once by the reeves and once by themselves.
+
+  Cokel Staithe says that what the reed and the eel gave the Weald was not land but the shapes of it: the reed the up and the eel the down, and the villages the in-between. The Weald is eight villages’ worth of in-between, it says. Nobody else will agree to this. Fennick says it is not an in-between at all, it is a height.
+
+  At dusk, the herb-wives say, there is an hour when the reed-beds stand black against the water and the eels lie at the weir-foot as if to look at the reed. Neither says anything. The reed has said all it will, and the eel has not yet thought of its answer. The herb-wives call it the hour of the two who stayed out, and no village has offered a better name.
+
+  ---
+
+  Fennick says nothing of the eel, since Fennick stands too high for eels and has to send down for them with the bread. Of the reed it says only that the meeting-house roof is reed, and the roof says thirty years and the thatcher says forty, and that this is the reed’s side of the quarrel, and not yet settled either.
+
+  The reed by the eel-dyke at Sallow End was asked at the cutting whether it was true that it stood up to be out of the quarrel. It said: *Cut low.* Asked again, after, it said that standing between two who quarrel is the most in it that anything can be. The cutters took that home and argued about it all winter.
+
+  The eel was not asked. The eel-reeves say an eel cannot be asked anything, since by the time you have the question ready it is in the next dyke. The herb-wives set down that eels do talk, in the creel, at length, and that none of it is about the making, and most of it is about the creel.

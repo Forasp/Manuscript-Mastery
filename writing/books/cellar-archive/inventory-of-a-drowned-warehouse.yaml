@@ -1,0 +1,62 @@
+schema: 2
+id: inventory-of-a-drowned-warehouse
+kind: book
+status: draft
+title: "Inventory of the Warehouse of Joost van Dam, Amsterdam"
+title_original: "Inventaris van het pakhuis van Joost van Dam"
+spine: "INVENTARIS · VAN DAM"
+author: "Hendrick Sloot, notary"
+date: { year: 1653, display: "Amsterdam, 1653" }
+
+stratum: 0
+class: 0
+division: 80
+mark: SLO
+form: ""
+
+language: dutch
+physical:
+  dimensions_cm: [31, 20, 1.2]
+  mass_kg: 0.3
+  binding: "a notary’s inventory of a dozen folio sheets folded once and stitched into a limp wrapper of blue sugar-paper, with the notary’s seal in red wax on the last leaf; the lower half of every leaf water-stained in brown tide-marks, the ink run to grey there, and the lower corners torn away where the wet paper gave"
+  cover: "A thin booklet in a soft wrapper of faded blue sugar-paper, the kind once used to wrap sugar loaves. The top half is clean and lettered in a neat Dutch notary’s hand in brown ink. The bottom half is a map of brown water-stains, ring inside ring, and the lower corner is torn clean away, leaving a ragged curved edge. A red wax seal shows through from the back."
+  condition: torn
+  colour: "sugar-paper blue"
+
+length: fragment
+yield: { read: 2, shelve: 1 }
+room: cellar-archive
+tells: [imprint-checks]
+
+text: |
+  # Inventory of the Warehouse of Joost van Dam
+
+  *On the Brouwersgracht. Taken room by room the 3rd of March 1653, by Hendrick Sloot, notary, the English war having stopped the ships.*
+
+  **The upper loft.** Rye from Danzig, forty-two lasts, dry and turned. Sailcloth, twelve rolls. Clay pipes from Gouda, one gross.
+
+  **The middle loft.** Pepper, nine bags, under the Company’s seal. Nutmegs, one cask. Haarlem linen, bleached, twenty pieces.
+
+  **The ground floor.** Whale oil, thirty barrels, which the neighbours complain of. Wine of Bordeaux, six hogsheads, held back on account of the war.
+
+  **The cellar.** Salt, the great bin. Herring, sixteen barrels. Peat for the stove. The books of account of this house, 1640 to 1652, in the iron chest on the lowest shelf.
+
+  Memorandum: the cellar took water in the great flood of ’51 and is damp still. Nothing to be kept below the second step.
+damaged_text: |
+  # Inventory of the Warehouse of {illegible}
+
+  *On the Brouwersgracht. Taken room by room the 3rd of March 1653, by Hendrick Sloot, {illegible}*
+
+  **The upper loft.** Rye from Danzig, forty-two lasts, dry and turned. Sailcloth, twelve rolls. Clay pipes {illegible}
+
+  **The middle loft.** Pepper, nine bags, {illegible} Nutmegs, one cask. {illegible}
+
+  **The ground floor.** {illegible} thirty barrels, {illegible} Wine of Bordeaux, {illegible}
+
+  **The cellar.** {illegible} {illegible} {illegible}
+
+  {illegible} nothing to be kept below the {illegible}
+marginalia:
+  - hand: green
+    after_paragraph: 7
+    text: "Same down here. Anything damp on the low shelves goes up a shelf before you do anything else, registers first. The water comes back."

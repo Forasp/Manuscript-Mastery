@@ -1,0 +1,70 @@
+schema: 2
+id: the-bronze-tablets-of-the-silver-town
+kind: book
+status: draft
+title: "The Bronze Tablets of the Silver Town on the Red River"
+spine: "RED RIVER"
+author: "the elders of the silver town on the Red River"
+date: { year: -280, display: "the silver town on the Red River, c. 280 BCE", approx: true }
+
+stratum: 2
+divergence: { year: -530, point: "Tartessos is not swallowed by the western trade wars, and endures as a Bronze Age kingdom into the classical age." }
+class: 9
+division: 20
+mark: SIL
+form: t
+
+language: tartessian
+physical:
+  dimensions_cm: [32, 22, 0.5]
+  mass_kg: 1.8
+  binding: "none: eighteen tablets of cast bronze, each the size of a roof-slate, dark brown and cleaned bright along the lettering, the Southwest script punched in lines that run from right to left; a hole at each top corner for the nails that held it up in the meeting-house; the fourth tablet a shade redder, cast from a later melt; RED RIVER punched small on the back of the first for art, and each tablet’s number punched beside it"
+  cover: "A flat slab of dark brown bronze the size of a roof-slate, heavier than it looks, with a nail-hole at each top corner, one of them torn a little wider where the nail was pulled. Lines of small angular letters punched into the face run from right to left, and the metal inside every letter has been rubbed bright, so that the writing shines gold on brown. The back is rough from the mould. Low in one corner, two small punched words."
+  condition: sound
+  colour: "dark brown"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: tablet-vault
+tells: [imprint-wrong]
+
+text: |
+  *Set up in bronze in the meeting-house of the silver town above the Red River by the elders, in the year the new shaft on the east hill reached the water, so that the young may read how this town came to be what it is, and the old may stop telling it wrong.*
+
+  In the time of the first smelters the river ran red, as now. The copper-men threw away the grey slag. Our fathers’ fathers picked it over and found silver in it, and the copper-men laughed, and then they did not. That is why this town does not throw anything away.
+
+  The copper-men went down the valley to the plain, where there is more copper and less laughing at them. We stayed. The hills here are red and yellow and the colour of a bruise, and where they are the colour of a bruise there is silver under them. The first of us found that out by digging, and the rest by watching where the first had dug.
+
+  The town drinks from the spring on the north slope, which runs clear and tastes of stone, and nobody has ever put a bucket from the shafts into it. This is the oldest rule of the town, older than the bronze. A man who fouls the spring is not fined. He is asked to drink from the river for a month, and he does, and in the second week he asks to be fined instead.
+
+  The houses stand on the yellow hill where the ground is firm, with their backs to the slag-heaps and their faces to the road. The roofs are of flat slate laid in clay, and go red in the first winter from the dust, so that the town seen from the road looks like a larger heap of ore. The king’s men say it is easy to find. We say that is the intention.
+
+  The first shafts went down as far as a man could let down a rope. Then the water came in, as it does here, red and sour and eating at everything, and the shafts filled. The first bailing-buckets were copper, because the copper-men had left us a great deal of it, and the water ate those too. Then we made them of leather and pine, and the water sulked.
+
+  Now each shaft has its chain of men on the ladders, handing the buckets up and singing to keep the time. The water goes into the leat and down to the river, which is redder for it. The ore comes up in baskets. At the furnaces it is roasted and smelted, and the silver is drawn out of it on the hearths by the town’s own way, which is not written here.
+
+  The silver goes down the river road to the king’s city on the marsh, and out of it by sea. The men of Gadir buy most of it. They are hard buyers and fair ones, and they bring dyed cloth, glass and ivory, and argue over every cake of silver, and pay for every one. The men of Massalia buy less and stay longer. They are old friends. They bring wine, and ask after everybody’s mother.
+
+  The ladder-men are the town’s best singers, because the song keeps the buckets in time and a bucket out of time is a bucket spilled on the man below. There is a song for the full bucket and a song for the empty one, and a short song, which is a shout, for the man who drops one. The children learn the full-bucket song first. They sing it at the cheese-press, and the cheese is said to be the better for it.
+
+  The furnace-men sleep by day and the ladder-men by night, and the two meet only at the meeting-house on the day of the elders’ sitting, where they take opposite benches and agree on everything except the hour. The elders have fixed the hour by the sun on the meeting-house step, and cut a mark for it in the stone. It was disputed once, and the mark was moved by a hand, and the sun was not consulted. It is back where it was.
+
+  In the year of the bad winter the river ran clear. Nobody living had seen it. It came down out of the hills as clear as a spring and as cold, and the children went to look at the stones on the bottom, which were red. The old women said the hills had stopped bleeding. The furnace-men said the shafts had stopped draining. The furnace-men were right.
+
+  The east hill had fallen in on itself in the night, far down, where nobody was working, and the water that should have come out red into our river had found another way, under the ridge, into the valley of the copper-men. Nobody was hurt. The copper-men’s river ran red that year, and they sent a man up to complain, and we gave him dinner.
+
+  That year there was no silver. We dug a new shaft beside the old one and lined it with oak, and the whole town handed buckets, the elders too, and two Massaliots who happened to be here and said it was the most interesting thing they had done in Iberia. In the spring the river ran red again. The children were sorry. Nobody else was.
+
+  A mule-train of the Gadir men goes down in the autumn with the year’s silver, forty animals or more, and the town walks beside it as far as the third bridge. The children throw a cake of the town’s cheese into the first mule’s pack for luck, which the Gadir men have learned to expect, and now bring a cloth for. At the third bridge we stop and wave. They do not look back, which is not rudeness but the road.
+
+  The tablets were cast by a woman of the furnace-row, who made the first one three times, because it came from the mould with a bubble in the corner. The letters were punched afterwards, line by line, by the town’s punch-man, who works from right to left and says the left-handed find it easy. The fourth tablet is a shade redder, being cast from the next melt, which had more copper in it than anyone intended.
+
+  Each spring the king’s men come up the river road to count. They count the furnaces and the shafts, the cakes of silver in the storehouse and the men on the ladders, and they write it all down in the king’s marks and take it down to the marsh. They are polite, and thorough, and will not be hurried. We give them dinner.
+
+  Dinner is the custom. It is a better custom than hiding the silver, which was tried once. The king’s men found it, because they had dinner first and asked where the storehouse was while we were full. Now we show them everything and feed them well, and they write down that the silver town is honest and makes good cheese, and both are true.
+
+  The meeting-house has a rule that nothing is decided on the day it is first said, in case the first day’s heat has got into it. A matter is spoken, and the elders go home, and a second day is named, and then it is decided. The rule delayed the building of the new storehouse by a year. The storehouse is better for it, being on the dry side of the hill.
+
+  The children of the town are shown the old shafts in the first dry month after their ninth winter, one at a time, and told which are open and which are not. What lies under the town is known to everyone, so that no one need carry it alone. Nobody is allowed to forget it. There are three songs on it, and a rhyme about the east hill, which is about the east hill and nothing else.
+
+  This is written in bronze because bronze is what the town makes when it is not making silver, and because the painted board that told it before flaked away in the damp of the meeting-house, and nobody could agree on what it had said. Read it, and throw nothing away, and when the king’s men come up the road, set out the cheese.

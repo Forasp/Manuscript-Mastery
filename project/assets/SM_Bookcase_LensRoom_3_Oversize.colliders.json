@@ -1,0 +1,365 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_Bookcase_LensRoom_3_Oversize_Back",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.399996,
+        1.06,
+        0.016
+      ],
+      "pos": [
+        -0.003448,
+        1.255,
+        -0.016
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_LensRoom_3_Oversize_Cubby5_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.006,
+        0.0725,
+        0.25042
+      ],
+      "pos": [
+        0.282263,
+        2.2425,
+        -0.27042
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_LensRoom_3_Oversize_Cubby5_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.006,
+        0.0725,
+        0.25042
+      ],
+      "pos": [
+        0.167979,
+        2.2425,
+        -0.27042
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_LensRoom_3_Oversize_Cubby5_3",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.006,
+        0.0725,
+        0.25042
+      ],
+      "pos": [
+        0.053694,
+        2.2425,
+        -0.27042
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_LensRoom_3_Oversize_Cubby5_4",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.006,
+        0.0725,
+        0.25042
+      ],
+      "pos": [
+        -0.060591,
+        2.2425,
+        -0.27042
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_LensRoom_3_Oversize_Cubby5_5",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.006,
+        0.0725,
+        0.25042
+      ],
+      "pos": [
+        -0.174875,
+        2.2425,
+        -0.27042
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_LensRoom_3_Oversize_Cubby5_6",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.006,
+        0.0725,
+        0.25042
+      ],
+      "pos": [
+        -0.28916,
+        2.2425,
+        -0.27042
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_LensRoom_3_Oversize_Plinth",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.399996,
+        0.0975,
+        0.277868
+      ],
+      "pos": [
+        -0.003448,
+        0.0975,
+        -0.277868
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_LensRoom_3_Oversize_Shelf0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.399996,
+        0.0125,
+        0.25042
+      ],
+      "pos": [
+        -0.003448,
+        0.2075,
+        -0.27042
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_LensRoom_3_Oversize_Shelf1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.399996,
+        0.0125,
+        0.25042
+      ],
+      "pos": [
+        -0.003448,
+        0.6725,
+        -0.27042
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_LensRoom_3_Oversize_Shelf2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.399996,
+        0.0125,
+        0.25042
+      ],
+      "pos": [
+        -0.003448,
+        1.1375,
+        -0.27042
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_LensRoom_3_Oversize_Shelf3",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.399996,
+        0.0125,
+        0.25042
+      ],
+      "pos": [
+        -0.003448,
+        1.4025,
+        -0.27042
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_LensRoom_3_Oversize_Shelf4",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.399996,
+        0.0125,
+        0.25042
+      ],
+      "pos": [
+        -0.003448,
+        1.6675,
+        -0.27042
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_LensRoom_3_Oversize_Shelf5",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.399996,
+        0.0125,
+        0.25042
+      ],
+      "pos": [
+        -0.003448,
+        2.1575,
+        -0.27042
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_LensRoom_3_Oversize_SideL",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.14655,
+        1.2,
+        0.517401
+      ],
+      "pos": [
+        0.543098,
+        1.2,
+        -0.517401
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_LensRoom_3_Oversize_SideR",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.143102,
+        1.2,
+        0.522327
+      ],
+      "pos": [
+        -0.546546,
+        1.2,
+        -0.522327
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_LensRoom_3_Oversize_Top",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.399996,
+        0.0425,
+        0.26292
+      ],
+      "pos": [
+        -0.003448,
+        2.3575,
+        -0.26292
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

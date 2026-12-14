@@ -1,0 +1,66 @@
+schema: 2
+id: the-founders-book-of-the-long-pour
+kind: book
+status: draft
+title: "The Founders’ Book of the Long Pour"
+spine: "THE LONG POUR"
+author: "the Bellfounders’ Guild"
+date: { year: null, display: "the foundry of the Guild, in the year of the long pour" }
+
+stratum: 1
+class: 6
+division: 85
+mark: POU
+form: ""
+
+language: founders-script
+physical:
+  dimensions_cm: [16, 11, 1.8]
+  mass_kg: 0.9
+  binding: "one of fifteen heavy little books with covers of thin cast bronze, hinged to the text-block with leather; the founders’ letters raised on the metal, their gilt seeming to run like molten metal in candlelight; the casting numeral in roman raised on a bronze plate at the head of the spine"
+  cover: "A small, startlingly heavy book whose boards are plates of cast bronze, dark brown with a warm bloom where hands have rubbed them. Rows of squared, angular letters stand up from the metal in low relief, gilded, and the gilt seems to flow slowly downward along the strokes in candlelight, like metal running in a channel. The plates are joined to the leaves by a broad leather hinge. At the head of the spine, a raised bronze numeral."
+  condition: sound
+  colour: "dark bronze and gilt"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: chandlery
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  *Here the Guild sets down how the great metal was cast in the year of the long pour, as the founders in the pit that night told it to the founders after.*
+
+  The metal must not be poured into silence. Before the plug is struck, every founder in the pit hums the note the metal is to ring, lowest first, and the eldest hums last. Metal poured into a quiet room sets sullen and rings flat for a hundred years. Ours rang at once.
+
+  The pit was dug in the foundry floor as deep as three founders standing, one on the shoulders of the next. In it the moulds were built of loam, dung and calf-hair over cores of brick, and dried with fires a month. Then the pit was filled round them with earth, rammed by the apprentices in their bare feet, so that nothing could burst.
+
+  The loam was beaten on the foundry floor by the apprentices’ feet for nine days, and tried by the eldest with a finger. If it took the print of the finger and held it, it was ready, and if it slumped, they beat it nine days more. In the year of the long pour it was ready on the first trial. The eldest said nothing, and that was how the Guild knew.
+
+  On the evening before the furnaces were lit the founders cleared the foundry floor of everything that was not metal or earth. The tools were counted and hung in their order on the wall, the aprons shaken out, the water-butts filled and covered. The eldest walked the length of the pit twice with his hands behind him, and said it would do. It was the only thing he said that day.
+
+  ---
+
+  The furnaces were lit nine days before the pour. On the third day the copper gave way and lay down in itself, and on the fourth the tin was put in. From then the metal was never left alone. Metal left alone in the heat grows sullen, as a dog does that is shut in, and it does not forgive.
+
+  The copper was brought in as bars and old vessels, the Guild’s store of three years, and weighed on the great beam in the yard by two founders, each reading the beam aloud and neither giving his number till both had done. They never differed by more than a pennyweight. The eldest says that is why the Guild has lasted.
+
+  So the founders sat by the furnace mouths in turns, day and night, and hummed to it, each his own note, low, with the mouth shut. A founder’s note is given him by the eldest when he comes to the Guild, and he does not choose it. It is the note his hand would ring if his hand were bronze.
+
+  It was called the long pour because there had never been so much metal: all the Guild’s store, and the copper of three years, and the tin brought over the hills on mules. The founders reckoned it would run from dusk to dawn. On the ninth day they washed, and went down into the pit, and took their places.
+
+  The muleteers who brought the tin were fed in the yard and sent away before the ninth day. They were not of the Guild and did not hum, and a pit that is to be hummed in must have none but its own in it. They went down the valley with their beasts, and it is said that the beasts were quiet for a day after, which the Guild does not claim as a sign.
+
+  ---
+
+  At dusk the eldest struck the plug, and the metal did not run. It stood in the mouth of the furnace, bright as the sun at noon, and would not come down the channel. The whole pit had stopped humming to watch it. The newest, a boy, was the first to begin again, low, and the pit took it up after him, and the metal ran.
+
+  Toward the middle of the night the first mould was full, and the founders at its vent saw the metal rise and stand at the lip, and stopped its channel with a clay plug. The next mould began to fill at once. A founder was set at every vent, and at every plug a boy to hand the clay. Not one vent was left unwatched from the first mould to the last.
+
+  The pit was too hot to stand in by midnight. The founders worked in turns of the length of a hum, no longer, and went up the ladder to the yard and stood in the cold, and came down again. The cold was brought in buckets of snow from the high store, and the apprentices threw it over the founders at the pit’s edge. It steamed. The founders say they were never on any other night so wet and so warm.
+
+  It ran all night, down the channels into the earth, and the founders hummed it in, in turns, lowest first and the eldest last, so that there was no moment of the night without a note in it. Where the channels crossed the floor the light came up through the cracks. By the grey of the morning the pit was full.
+
+  When the pit was full the founders came up out of it and did not speak. The earth over the moulds was left nine days, the same as the furnaces had burned, and nobody went near it. The eldest counted the days on his fingers, and on the tenth morning he was the first in the yard.
+
+  Of the metal of the long pour the Guild made the choir, which is written of in another book. The boy who began again is the eldest now. He hums last at every pour, and in all the years since that night he has not once stopped to watch.

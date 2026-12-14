@@ -1,0 +1,77 @@
+schema: 2
+id: the-coin-cabinet-of-ebenezer-blyford-1
+kind: book
+status: draft
+title: "A Catalogue of the Cabinet of Coins of Mr Ebenezer Blyford, of Norwich, Drawn Up by Himself, Part I: Of the Greek Coins, and of Sicily"
+spine: "COINS"
+author: "Mr Ebenezer Blyford, worsted manufacturer, of Colegate, Norwich"
+date: { year: 1803, display: "Norwich, 1803" }
+
+stratum: 0
+class: 0
+division: 60
+mark: BLY
+form: q
+
+language: english
+physical:
+  dimensions_cm: [28, 22, 1.2]
+  mass_kg: 0.55
+  binding: "the first of three thin quartos in half tan calf and marbled boards of brown veined with gold, printed for the author at Norwich on a stout white paper, each coin entered with a small engraved plate of its rubbing, a folding frontispiece of the mahogany cabinet, shut; COINS in gilt on the spine, and the volume numeral (I.1 to I.20) in roman on a small plate at the head of the spine"
+  cover: "A thin quarto, the spine and corners in smooth tan calf, the boards papered in a marbling of brown veined and spotted with gold like a polished nut. A gilt rule where calf meets paper. The front board is quite plain. At the fore-edge a folded leaf shows a little: the engraved corner of a mahogany cabinet, its doors shut."
+  condition: sound
+  colour: "tan"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-coin-cabinet-of-ebenezer-blyford, index: 1, of: 3 }
+room: catalogue-hall
+tells: [imprint-checks]
+
+text: |
+  *A Catalogue of the Cabinet of Coins of Mr Ebenezer Blyford, of Colegate, Norwich, worsted manufacturer, drawn up by himself in three parts, of which this is the first.* The cabinet is of mahogany, its trays lined with buff leather. I have bought coins for thirty years, as other men buy horses, and understand them rather less.
+
+  The Greek come first, being the oldest and the handsomest, and the ones I can least read. My first was a silver piece of Syracuse, sold me in 1773 by a Yarmouth sailor who had it of a Sicilian for tobacco and wanted it gone before his wife saw it. I gave him half a guinea. It was too much, and I have never since had better value.
+
+  *Tray I, No. 1.* That same silver, a tetradrachm of Syracuse. On the one side a chariot of four horses at the trot, the driver leaning back on the reins and a little Victory flying over to crown him. On the other the head of the nymph Arethusa, her hair caught up in a net, and four dolphins leaping about it. Good silver, little worn. The best thing I own.
+
+  ---
+
+  *Tray I, No. 2.* Another of Syracuse, of the same kind, much worn: the horses gone to a lump and the Victory to a smudge. The dolphins survive, and in this condition look very like four Yarmouth herrings. My wife says I bought it for that. I bought it because it was cheap, and have since come to think the herrings an improvement.
+
+  *Tray I, Nos. 3 to 6.* Small silver of Syracuse, of the sort the Sicilians bought bread with, each with the nymph’s head again, and on the backs a cuttlefish on one, a single dolphin on two, and on the last something the dealer called a sea-horse and I call a dent.
+
+  *Tray II, Nos. 1 to 3.* Of Agrigentum, which the Greeks called Akragas: an eagle on the one side, and on the other a crab, very well done, the legs all present and the claws up as if to argue. A Cromer man in my counting-house looked at it under the glass and said it was a fair crab, but no better than ours. He meant it kindly to Cromer.
+
+  ---
+
+  *Tray II, Nos. 4 and 5.* Of Gela, a bull with a man’s face, which is the river of that town, swimming, or perhaps only thinking of it. Of Messana, a hare running, and on the back a cart drawn by two mules: the hare, they say, because a lord of that city brought hares into Sicily, and the mules because he won a race with them. I have never had a coin struck for a race I won.
+
+  *Tray III, Nos. 1 and 2.* Of Athens, the owl, of which every cabinet in England has one and mine has two, one of them false. The false one I bought at a sale in London, and found out at my own table: drop a cast coin on mahogany and it falls dull, like a button, where a struck one sounds. The owl looks the same on both. An owl would.
+
+  *Tray III, Nos. 3 and 4.* Of Corinth, a winged horse; of Aegina, a tortoise, which the dealer swore was the oldest coin in England, and was very likely right, it being the slowest-looking. The tortoise is rubbed nearly smooth by the thumbs of whoever carried it before me. I have added mine, which no collector should do.
+
+  ---
+
+  *Tray IV, Nos. 1 to 4.* Of the great Alexander and the kings after him: Hercules wearing the scalp of a lion, its paws knotted under his chin, and on the other side Jupiter seated with an eagle on his hand. I have four, and cannot tell them apart without the glass, which is the fault of the kings, who struck them for a hundred years and would not alter the design.
+
+  *Tray V, Nos. 1 to 3.* Of the Greek cities in Italy, which the Romans called Great Greece. Of Tarentum, a boy riding a dolphin, sitting as easy as a man on a gate; of Metapontum, an ear of barley with a grasshopper on it, so exactly done that I have felt the want of a sickle; of Croton, a tripod, which is a three-legged stool for a god. The three together cost me a guinea at a sale in Bury, and the barley alone is worth it.
+
+  *Tray V, Nos. 4 and 5.* Of Selinus, a leaf of wild celery, which was the town’s name in Greek and its whole device, a thing no Norwich corporation would have the nerve to try; and of Himera, a cock, standing, as stern as a churchwarden, with a crest like a comb of worsted. I put the celery next the cock because the celery wanted company. Both are small silver and good, and the celery is a little bent, which I forgave, having a bent leaf of my own.
+
+  *Tray VI, Nos. 1 and 2.* Of Rhodes, a rose, which is the island’s own name in Greek, with on the other side the head of the sun in a crown of rays, looking, I thought, rather put out. Of Ephesus, a bee, which belonged to the goddess of the place, and on the back a stag. The bee is very fine. I have never had a swarm of my own, and I would rather have a bee in silver, which pays.
+
+  *Tray VI, Nos. 3 to 5.* Of Cyrene, in Africa, the stalk of a plant called silphium, with its seed-heads like small hearts, which the Cyrenians gathered and sold by the pound for physic and seasoning, and which, the dealer says, they ate until there was none. Of Thasos, a satyr carrying off a nymph, who seems to be trying not to laugh. And of Macedon, a horseman in a broad hat: a king, very likely, on a good horse, and I should not dare say which.
+
+  *Of buying Greek coins.* They come to Norwich from London, and to London from Smyrna and Leghorn, and every hand between adds a story and a shilling. I have learned to pay for the coin and not the story. Where the story is good I have written it down here, gratis.
+
+  *Of the Greek letters.* I cannot read them, having been taught at the grammar school in Norwich only the Latin, and that by a man who preferred the stick. A clerk in my counting-house, who had a year at Cambridge, reads me the names of the cities, and I enter them as he says them, which led once to Messana being written down as Messina. The Sicilians did not object, being dead.
+
+  *Of weighing.* A Syracusan tetradrachm weighs about as much as a half-crown with a sixpence on it, and mine are all a little light, which the dealers call wear and I call the Sicilians. I weigh each new coin on the assay scales in the counting-house against a brass weight cut for the purpose, and write the weight in the margin of this book to the grain. A coin that is a grain under is a coin that has lived. A coin that is over is a coin I look at twice.
+
+  *Of the glass.* I use a plain lens in a horn mount, of the sort a watchmaker puts to his eye, and I look at a coin before I look at its price. The first thing I look for is the edge, and the second is whether the metal at the rim is the same as the metal on the face. I have been wrong a good many times, and on the whole more often in the dealer’s favour, he being the better judge of what I wish to find.
+
+  *Of the cabinet itself.* It was made for me in 1779 by a joiner in St Benedict’s Street, in Honduras mahogany, three drawers of six trays each, one drawer to each part of this catalogue. Every tray is lined with buff leather and cut into small square beds, so that a coin may be lifted out without a finger on its face. He charged me nine guineas and said it would outlast us both, and so far he has been right about himself.
+
+  I take a tray out of an evening, when the looms in Colegate have stopped and the combers gone home, and set it on the table by the fire. The Sicilians made these to buy bread and pay soldiers, not for a worsted man in Norwich to sit up with. But they are very good company, and not one of them has ever asked me for a rise.

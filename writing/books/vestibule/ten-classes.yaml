@@ -1,0 +1,97 @@
+schema: 2
+id: ten-classes
+kind: book
+status: draft
+title: "The Ten Classes, with Answers to Objections"
+spine: "CLA · s"
+author: "The Third Keeper (Theodosia of Tyre)"
+date: { year: null, display: "the Margin, the Third Keeping" }
+
+stratum: 0
+class: 0
+division: 1
+mark: CLA
+form: s
+
+language: greek
+physical:
+  dimensions_cm: [30, 6, 6]
+  mass_kg: 0.25
+  binding: "thirty papyrus rolls on plain wooden rods, each tied with a pewter-grey ribbon and hung with a parchment tag; the roll numeral written large on the tag; the house’s open hand stamped at the foot of every column"
+  cover: "A rolled papyrus, honey-brown and slightly frayed at the edges, wound on a plain wooden rod whose knobbed ends are dark with handling. A pewter-grey ribbon ties it round the middle. A parchment tag hangs from the ribbon, its Greek numeral written large and firm, with a line of crowded capitals squeezed in beneath it as an afterthought. Where the outer turn has loosened, columns of small dense writing show, and at the foot of one a small stamped open hand."
+  condition: worn
+  colour: "honey-brown papyrus, pewter ribbon"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: vestibule
+tells: [imprint-checks]
+
+text: |
+  A keeper before me shelved by the day of arrival and blessed each shelf as it filled. The blessings are beautiful. The order is the order of the weather. I have divided the house into ten classes by subject instead, and here I argue each, with every objection I have heard and several I supplied myself, there being nobody here to raise them.
+
+  Objection: that the old way needs no thought, and that thought is the one thing a house like this does not have to spare. Answer: it needs none, and gives none. A hundred books laid down by the date of their arrival are a hundred books, for ever. A hundred books set by what they are for are a hundred books and a way into them.
+
+  Objection: that ten is a number taken from the fingers and not from the books. Answer: all counting is. I took ten because I could keep ten in my head while walking the hall in the dark, and a division that cannot be said over by a tired keeper at the end of the day is not a division, only a hope.
+
+  Objection: that the blessings of the keeper before me ought not to be dropped, they being beautiful. Answer: they are not dropped. Bless the shelf as it fills, and then shelve it by what it is. A shelf may be holy and orderly in one breath, and I have found the one does not get in the way of the other.
+
+  The first class is the keys: catalogues, registers, the books that tell you where the other books are. It comes first because without it nobody finds the second. Objection: that the catalogue of a lost library is a history. Answer: it is a key to a door that is gone. Put it with the keys. Someone may yet find the door.
+
+  The second is the mind: what thinking is, and dreaming, and remembering, and what becomes of us after. Objection: that dreams are nonsense and should not stand beside philosophy. Answer: philosophers dream too, and write it down less honestly.
+
+  ---
+
+  The third is the gods and their rites. Objection: that a book of star-lore written as a hymn belongs among the hymns. Answer: it does not. A hymn to the stars tells you what the singer believed; put it with belief. A table of risings tells you when to plant; put it with the stars. Ask what a book is for, not what it sounds like.
+
+  The fourth is peoples and their customs: laws, markets, festivals, kitchens, the courtesies of a house. Objection, my own: that a cookery book is a work of making. Answer: the bread of my mother’s kitchen is a custom; a recipe for glue is a craft. The test is whether you would be sorry to see it done differently.
+
+  The fifth is tongues: grammars, alphabets, ciphers, the speech of creatures that are not people. Objection: that a dictionary of the language of birds is natural history. Answer: has its reader learned anything about birds? Only what they say. Then it is a dictionary. Shelve it with the tongues, and keep the window shut.
+
+  ---
+
+  The sixth is the stars and number: reckoning, the heavens, the weather, the stones of the earth. Objection: that an almanac is a calendar, and calendars are customs. Answer: a calendar of feasts tells you when to rejoice, and a calendar of moons tells you when to look up. Let them stand in different rooms and nod.
+
+  The seventh is the arts of making: medicine, binding, building, ink, thread: everything a hand does to change a thing on purpose. Objection: that a book on binding books belongs with the keys, being about books. Answer: a key tells you where a book is. A binder tells you how to keep it from falling apart there.
+
+  The eighth is the arts of wonder: music, painting, the theatre, illusion, things made to be looked at or listened to, not used. Objection: that a treatise on harmony is number. Answer: if its writer never heard a lyre, yes. Read the first page. You will know.
+
+  ---
+
+  The ninth is letters: poems, plays, romances, fables, the things written to be read for themselves. Objection, which I raised at the Museion for twenty years and lost every time: that a poem about a war is a history of the war. Answer, at last accepted: nobody ever learned the date of a battle from an epic without learning the wrong one.
+
+  The tenth is chronicle and chart: histories, lives, journeys, maps. Objection: that a map of a country that never existed is a work of letters. Answer: somebody walked by it. If a map was used, it is a map.
+
+  General objection: that ten is too few. Answer: it is enough to begin. Each class may be divided as far as its books require, and a keeper after me will do it, and grumble at my divisions, and be right about half of them. I leave the numbers to whoever is good at numbers.
+
+  Objection: that the Museion divided its catalogue otherwise, in more heads, and that a house should not presume to improve on a Museion. Answer: the Museion had a king to please and a hundred scholars to employ, and its divisions are in part a list of salaries. I have a lamp and a pencil.
+
+  Objection: that a book is only found when a keeper knows the class, and so the classes are a trap for anyone who does not. Answer: then tell the keeper. This book is for that. I have written it in plain words, in order, so that a keeper who has read it once can find the third class with her eyes shut.
+
+  Objection: that an author’s works will be scattered across the classes, and the author’s mind with them. Answer: so they will. Put a slip in each place where a work might have stood, naming where it stands. A slip costs a morning’s paper and saves a year’s searching, and the author, if she is anywhere, will be consoled.
+
+  Objection: that a book whose subject cannot be told cannot be shelved. Answer: read it. If it cannot be read, give it a shelf by the door, in the draught, and call it the stranger. It will say what it is in its own time, as strangers do, and nobody is hurt by a few weeks of waiting.
+
+  Objection: that a book too large for its shelf must be put elsewhere. Answer: it must not. A shelf is a convenience, and a class is a promise. Lay the great book on the floor under its class, on a board, with a cloth, and let the shelf above it know it is there. Nobody has yet complained, and the floor is quieter than the shelf.
+
+  Objection: that a damaged book cannot be classed as the book it was. Answer: it is classed as the book it was, and the damage is a note on its slip. A torn book is still the book of a mind. Put it where the mind belongs and mend it when you have leisure, or leave it torn, if it has grown used to being so.
+
+  Objection: that a book in a tongue no keeper reads cannot be classed at all. Answer: look at how it is ruled, and how it has been handled. A recipe has a thumb-mark at the same place on every leaf. A hymn has a worn margin where a hand held it up. A table has been used by the finger. A book will tell you what it is for if you let it, even in a tongue you cannot read.
+
+  Objection: that each class will overflow, and in a year there will be no room. Answer: it will, and I have left a thumb’s width at the end of every shelf, for a keeper to stand a new book in without shifting forty others. A house that is shelved to the last inch is a house that has stopped.
+
+  ---
+
+  General objection: that a book may be about two things. Answer: most are. Ask what it is for. A book of travels with recipes in it is for travelling, and the recipes are what the traveller ate. Shelve it with the journey, and put a slip in it for the cooks.
+
+  General objection: that this is one keeper’s opinion. Answer: so is every catalogue. I have written mine down with its objections, so whoever disagrees can begin where I stopped, not where I began.
+
+  Objection: that the keepers after me will disagree. Answer: they will, and I have left blank slips in the first case, one for each, to write in their reasons. A disagreement with a reason attached is a better gift than a silence, and a keeper who has written out why I was wrong has understood me.
+
+  Objection: that I may be wrong. Answer: I have been wrong for twenty years before a hundred scholars, who were kinder than they had to be. I can be wrong before a house that cannot answer, and I find it easier, since the house has not once corrected my grammar.
+
+  Objection, from the small hours: that I am tired, and that a division made when tired will be a tired division. Answer: yes. It will be mended in the morning by whoever finds it wanting. That is what the morning is for, and I am glad to have given it something to do.
+
+  Objection: that nobody will read this, and that I am arguing with the dark. Answer: the dark has been a better listener than most of the Museion. If nobody reads it, the argument will still have been made, and a thing that has been argued in full can be set down more easily than a thing that was only felt.
+
+  Objection, my own, very late, with the window gone dark: that the house does not care how it is shelved. Answer: then why does a book set in its right place go quiet? I have watched it happen forty times. I do not know what the house cares about. I know it likes this.

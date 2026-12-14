@@ -1,0 +1,67 @@
+schema: 2
+id: a-book-of-useful-makings
+kind: book
+status: draft
+title: "A Book of Useful Makings: Miss Tapp’s Small Makings, Revised and Made to Pay"
+spine: "MAKINGS"
+author: "Thaddeus Wigley, bookseller, Pride Hill, Shrewsbury"
+date: { year: 1872, display: "Shrewsbury, 1872" }
+
+stratum: 0
+class: 6
+division: 0
+mark: WIG
+form: ""
+
+language: english
+rewrite_of: a-book-of-small-makings
+physical:
+  dimensions_cm: [16, 10.5, 1]
+  mass_kg: 0.11
+  binding: "a small book in stout mustard-yellow cloth, the title blocked in black over a little cut of a beehive; MAKINGS in black on the spine with an edition star, and the part numeral in roman on a small plate at the head of the spine"
+  cover: "A small, sturdy book in mustard-yellow cloth with a coarse, hard-wearing grain. Blocked in black on the front, a straw beehive on a bench with three bees about it, and beneath it in bold black type the title and SECOND PRINTING. MAKINGS in heavy black capitals down the spine, beside a small black star. The corners are square and unbumped, as if it had been kept for best."
+  condition: sound
+  colour: "mustard yellow"
+
+length: excerpt
+effects: []
+yield: { read: 2, shelve: 1 }
+room: still-room
+tells: [imprint-checks]
+
+text: |
+  *Preface to the second printing.* When Miss Tapp brought her little book to this shop in 1870, she asked for a small run, in lilac. We printed it, sold it, and found that most households wished to know not only how to make a thing, but what it was for. This edition answers them. Miss Tapp’s makings are all here, in her order. To each we have added its use, and where it has one, its price.
+
+  Miss Tapp recommends a jar of paper spills. We recommend the same, from any waste paper, and advise the reader that the refreshment rooms at the General Station will take a gross at fourpence. A pen-wiper is a pen-wiper; three are a stall at the bazaar. Everything in this book pays for itself.
+
+  The pen-wiper, then, of three felt leaves cut like a primrose. A dozen are a Sunday-school prize for every child in the infant class, at a halfpenny’s worth of felt apiece. A child who wins a pen-wiper will presently want a pen. We sell those also, on Pride Hill, at the sign of the Bee.
+
+  ---
+
+  The lavender bag for the linen press. Miss Tapp sews hers with the stitches showing, so that it is plain somebody made it. We prefer the stitches hidden, so that it is plain somebody made it well. Lavender may be had from any cottage garden in the county for the asking, and the bags sold in the Market Hall at a penny each, or sixpence the half-dozen, tied with a ribbon.
+
+  The kite of tissue and split cane, which Miss Tapp says will fly in a breeze too small to notice. We have flown it, and it will, which seems to us a waste of a breeze. Flown from the shop yard on a Thursday morning, it tells the carrier from Church Stretton that a parcel is waiting, and saves the boy a walk of a mile.
+
+  The cork boat with a paper sail, for a child who is too old for it and wants one anyway. Miss Tapp’s reader is a sentimental one; ours has a work-basket. Leave off the sail, stuff the hull with bran, cover it in velvet, and the boat is a pin-cushion, which no one is too old for, and which every aunt in Shropshire will buy.
+
+  ---
+
+  To these we add makings of our own, for the industrious household: a case of pasteboard to hold the spills, which the refreshment rooms take at a penny more the gross; a shaving-paper tidy; a card of texts for the schoolroom wall, ruled and coloured by the children themselves on wet afternoons, which are otherwise lost.
+
+  The case for the spills, in pasteboard, which is the first of our own. Cut from the lid of a boot-box, covered with the waste end of a wall-paper roll, and glued at the seams with flour paste. It stands on any mantelshelf and holds forty spills. The refreshment rooms at the General Station took a dozen at tenpence, which pays for the paper, the paste and the boy who wrapped them.
+
+  The shaving-paper tidy, of cloth with a pocket for the leaves, hung beside the glass. The barber in Wyle Cop buys them at two shillings the dozen and gives them to any customer who asks twice. A customer who has a tidy at home buys the leaves of the barber, which is the whole of the trade. Miss Tapp, who does not shave, has not tried it.
+
+  The card of texts for the schoolroom wall. Choose the short ones: *Waste not*, *Come in*, *Many hands*. The children rule the border, the largest child letters the text and the smallest colours it, which is how a school is run and a card made. The rector of Condover took six for the infants’ room and asked for another with his own name on it, which we declined.
+
+  A needle-book of flannel leaves in a cover cut from the tops of cast-off kid gloves. Every household has a cast-off glove, and no household has a needle-book that was not a present. The cover is stitched with the maker’s initial in silk, which is a convenience in a house of five daughters. Fourpence at the Market Hall in the week before Christmas; ninepence if the initial is a Z.
+
+  A scrap-screen for the nursery, of four leaves of stout canvas on a deal frame, pasted over with pictures cut from old almanacs and grocers’ cards. It occupies a wet fortnight and a whole family, and is therefore not a making but a season. The finished screen sells at the bazaar for as much as ten shillings, and has fetched twelve from a lady who wished to see what the children had done with the cats.
+
+  A ribbon book-mark: a hand’s breadth of ribbon with a bead sewn at the foot and the owner’s name worked at the head. It is the simplest making in this book and the best seller, because everyone who owns one book owns the need for it. We supply the ribbon by the yard at the shop on Pride Hill, and the bead is thrown in. A ribbon that lies in a book keeps the place; a customer who buys one keeps the shop.
+
+  A word on keeping accounts of the makings. A penny memorandum-book, ruled in three columns, will tell any household which of its makings pays and which only passes the evening. Enter the cost of the materials, the hours spent, and the price got. The evenings, in our experience, are always the dearest item, and a household that has found this out will not make another pen-wiper without a customer in mind.
+
+  The first printing of this edition sold in six weeks, and the second is before you. We have had letters from Ludlow, from Wellington and from a lady at Malvern who sends her pin-cushions to the Indian missions and asks whether the boats may be made larger. They may. We have priced that also.
+
+  Miss Tapp has written to ask that her name be taken off the title. We have declined. Her name sold the first edition, and a name that sells is a household’s property as much as a good saucepan. We have paid her for it, at a rate she has not yet come in to collect. Everything in this book pays for itself. I have priced it.

@@ -1,0 +1,80 @@
+schema: 2
+id: the-book-of-the-still-hour
+kind: book
+status: draft
+title: "The Book of the Still Hour"
+spine: "THE STILL HOUR"
+author: "the Sleep-Wardens"
+date: { year: null, display: "the Wardens’ town, in the long nights of the watch" }
+
+stratum: 1
+class: 1
+division: 60
+mark: STI
+form: ""
+
+language: slumber-script
+physical:
+  dimensions_cm: [21, 14, 3]
+  mass_kg: 0.4
+  binding: "soft dove-grey felt over thin limewood boards, sewn on four cords with undyed linen; thick, soft, unsized leaves that make no sound when they are turned; a silver latch in the shape of a closed eye; the silver and the stitched stars shift between silver and gold in candlelight"
+  cover: "Soft dove-grey felt over thin boards, the nap rubbed flat along the edges like the sole of a well-worn slipper. Embroidered in the centre of the front board in silver-grey thread, a single closed eye with long lashes, and beneath it a curved row of seven small stitched stars that seem to turn from silver to gold as a candle moves past. A pale silver latch, shaped like a lowered eyelid, holds the fore-edge shut. No title on the board; the spine is stitched in grey: THE STILL HOUR."
+  condition: sound
+  colour: "dove grey"
+
+length: excerpt
+effects:
+  - kind: boon
+    id: grants
+    trigger: read_complete
+    params: { parts: [still] }
+    note: "The Wardens’ verb: attention laid over a room like a sheet over a sleeper. Still, for the Workings page."
+yield: { read: 3, shelve: 1 }
+teaches: [spell:settle, dream-gallery:written-after-waking]
+teaches_at: { "dream-gallery:written-after-waking": 14, "spell:settle": 10 }
+puzzles: [dream-gallery.the-woken, dream-gallery.sleeping-lock]
+room: dream-gallery
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  # The Book of the Still Hour
+  ## as the Sleep-Wardens keep it
+
+  The Wardens keep the hour between the last lamp and the first bird. It is the stillest hour of the night, and it is ours. In it the sleepers of the town are given into our keeping, and we walk the streets in felt shoes and see to it that nothing wakes them that ought not to.
+
+  A Warden learns first that stillness is not the want of motion. A stopped clock is not still. It is only stopped, and it frets to go on. Stillness is a thing done, as a loaf is a thing baked. It is laid over a room as a cloth is laid over a birdcage at evening, and the bird beneath is not silenced. It is only told that it is night.
+
+  ---
+
+  ## Of the verb
+
+  We say *to still* as a joiner says *to plane*. A Warden stills a dog that barks at nothing, a shutter that knocks, a child who has dreamt of the sea and woken wanting it. We use no draught and no song. The working is done with the attention, and with nothing else.
+
+  Stand on the threshold. Do not go in: a Warden who goes in is one more thing in the room to be stilled. Look at the whole room at once, and not at the trouble in it, as you would look at a field of standing corn and not at one stalk. Let your breath go long. Then lay your attention over the room, from the far wall to your own feet, lightly, as you would draw a sheet over a sleeper you did not mean to wake. Do not press. Whatever presses, wakes.
+
+  You will feel the room take it. It is like the moment a held door is let go, and swings, and settles against its frame.
+
+  ---
+
+  ## Of dust
+
+  The oldest of our workings is the stilling of dust, and the youngest Warden can do it.
+
+  In a restless house the dust never settles. It hangs in the lamplight and turns, and everything in the room turns with it. The hangings sway without a draught. The shutters tick. Things on shelves shift in their places like sleepers who cannot get comfortable. Chase the trouble round the room and you will be at it till morning. Still the dust instead. Lay the hush over the dust, and the dust lies down, and everything that was restless lies down with it, because restlessness lives in whatever has not settled.
+
+  We carry salt for it, a pinch in the pocket of every Warden’s coat. Salt on the threshold tells the hush where the room ends, so that it does not spill out into the street and still the milk-carts.
+
+  It does not last. A stilled room wakes as a sleeper wakes, when its own time comes, a little after the Warden has gone. That is as it should be. We are not here to stop anything. We are here to give it a rest.
+
+  ---
+
+  When the first bird sings we give the town back. We go home through the morning and lie down, and nobody stills us. We must manage it alone, like everyone else. This is the oldest joke among the Wardens, and the only one.
+
+  *Written after waking.*
+marginalia:
+  - hand: green
+    after_paragraph: 11
+    text: "One pinch does this whole gallery, curtains and all. More only makes it sneeze."
+  - hand: flett
+    after_paragraph: 12
+    text: "One bad night I did the whole gallery. The quiet afterwards had a shape to it, like a room somebody has just stepped out of. Kept the lamp low, so as not to spoil it."

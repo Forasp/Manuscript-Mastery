@@ -1,0 +1,71 @@
+schema: 2
+id: the-buttery-books-of-warnford-hall-2
+kind: book
+status: draft
+title: "The Buttery Books of Warnford Hall, Oxford, Part II: Lent Term, 1686"
+spine: "BUTTERY"
+author: "Samuel Jeffcock, butler of Warnford Hall"
+date: { year: 1686, display: "Oxford, 1686" }
+
+stratum: 0
+class: 0
+division: 80
+mark: JEF
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [24, 10, 1.5]
+  mass_kg: 0.2
+  binding: "the second of three narrow octavos in limp brown calf, rubbed pale where it lay on the buttery hatch, ruled in columns week by week for each member’s commons and battels, an ale-ring on the front cover; BUTTERY in black ink on the spine, and the volume numeral (II.1 to II.20) in roman on a small plate at the head of the spine"
+  cover: "A tall, narrow book in soft brown calf with no boards, bending a little when it is lifted, rubbed pale fawn across the lower half where it lay along the ledge of a hatch. On the front cover, a dark ring the size of a quart pot, and a second, fainter one overlapping it. BUTTERY in black ink down the spine, and on the front, in the same hand: Lent 1686."
+  condition: worn
+  colour: "brown"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-buttery-books-of-warnford-hall, index: 2, of: 3 }
+room: cellar-archive
+tells: [imprint-checks]
+
+text: |
+  *The Buttery Book of Warnford Hall, for Lent Term in the year 1686: the commons and battels of every member, marked at the hatch and cast up weekly. S. Jeffcock, butler.* Lent at the hatch means fish, and fish means complaint, in Latin, which is at least good for the Latin.
+
+  Week the first. Snow on the roads, and the Hall up slowly. Mr Hurrell came up a week late, the road being shut at Burford, and asked to be charged commons for the week he was not here, on the ground that he had meant to be. He was. The Principal says it is the most honest thing Mr Hurrell has said in two terms.
+
+  Week the second. Candles. The Hall burns a half-pound a head in a week of Lent evenings, the nights being so long, and Mr Gorringe a pound, since he reads Latin at night and says it wants more light than English. Mr Cotterel has his own candle-ends from his mother in a parcel and burns them down to the thumb. The Principal asks that candles be marked weekly, and I mark them, in a column Mr Gorringe has not read.
+
+  Fish days this term: Wednesdays and Fridays, and every day of Lent but Sundays. Ling, salt fish and red herrings from the London carrier, with parsnips and butter. The gentlemen hold that the ling is older than the University. Mr Sowter, asked at table what he thought of it, said it had certainly been made a Master of Arts.
+
+  Mr Sowter determined this Lent in the Schools, and is a Bachelor of Arts. It is the custom of this Hall for a determiner to give a supper. Mr Sowter having nothing to give one with, the Principal gave it, in the hall, and waited at the top of the table himself for the first dish, and sat down. Mr Sowter ate first, for once. The ling was not served.
+
+  Week the third. Mr Gorringe sconced for asking for the salt in English. He appealed against the sentence in Latin so good that the senior at the table could not construe it, and the sconce was withdrawn rather than admit it. Mr Gorringe has since spoken nothing but Latin at dinner, which the table finds tiring.
+
+  Mr Cotterel kept his chamber a fortnight with an ague. Broth sent up from the kitchen twice a day, and small beer, and a dish of baked apples, charged at the common rate and no more. In his absence the table took a sconce off his name that had been owing since Michaelmas, which is the Hall’s way of saying it is sorry.
+
+  Week the fourth. Mr Hurrell, who has not eaten ling since the second week, was found by the cook in the pantry on a Friday with the cold remains of a rabbit, and was sconced for it in Latin, which he took, rabbit not being a fish. The sconce was two quarts, of which the cook claimed one as her due, the rabbit being hers. Mr Hurrell paid both and asked for the bones.
+
+  The March beer brewed in the Hall’s brewhouse in the first week of March, as every year, to stand in the cellar until the Act. Malt and hops charged to the Hall. The brewer says it is the best he has made. The brewer says so every March, and the gentlemen believe him every July, and so far they have been right.
+
+  Week the fifth. A hogshead of the small beer came up sour from the cellar on the Tuesday, which the brewer puts down to thunder, though the Hall heard none, and the gentlemen put down to the brewer, who was present. It was drunk by the servants and the cook’s boy at half price. The brewer is to have it set against the March beer’s account, and is not pleased, which in the brewer is a sign that he is in the wrong.
+
+  The Principal’s guests in Lent were few, the table being what it is. A Fellow of Oriel came to dispute with the Principal on a point of logic and stayed to supper on a point of herring. He went away, I am told, persuaded on the logic and not on the herring.
+
+  Week the sixth. The Principal’s brother, a merchant of Bristol, three days at the Hall, dined in the hall and supped in the Principal’s lodging and praised the ling, which has not been done before and will not be done again. He brought the Hall a barrel of Bristol biscuits, which the gentlemen ate between meals and the cook ate between the gentlemen. Charged to nobody. The Principal says his brother has been in many countries and has not once been served the same fish twice.
+
+  The freshmen from Shropshire now know what a cue is, and spend it. Their battels are the neatest in the Hall, and their fathers write to the Principal to ask whether they are eating enough. They are eating the ling, which is more than anyone else will.
+
+  Mr Wrenfield asked at the hatch what the Hall’s sum for the term was likely to be, in order, he said, to be ready for it. I gave him the figure so far, and he wrote it on his cuff, with a pencil, and said it was a respectable sum and he hoped it would be respected. He has not rubbed it out. His cuff has since been to the laundress, and the figure came back.
+
+  A letter came to the Principal from the fathers of the Shropshire freshmen, asking whether it was the custom of the Hall to teach swimming, one of the sons having written home that he had learned it in the Cherwell. The Principal answered that it was not the custom and was not forbidden, and that the Hall’s whole instruction in the matter was to come out. Both sons came out, and neither has been in since, which the Principal enters as a success of the Hall’s method.
+
+  Week the seventh. Mr Gorringe dined out on the Thursday at his uncle’s in the town, and was brought back at the gate at nine by one of his uncle’s men, who had been told to ask the way in Latin and had learned the phrase. Mr Gorringe answered him in Latin, the man answered in the town’s English, and they came the whole length of the High in perfect understanding. Entered as a guest, at no charge to the Hall.
+
+  Week the eighth. Wet. The gentlemen played at football in the fields beyond the North Gate and came in to dinner in a state the cook would not serve. Clean bands and stockings charged to their battels from the laundress, and a sconce for the whole table for the state of the hall floor, paid by the table in a quart passed round, which they then drank.
+
+  Lady Day. The ling near done. The gentlemen mean to cheer the beef at Easter in Latin, so that nobody can be sconced for it. Mr Hurrell has a speech to the beef ready in Latin and English mixed, and will be sconced for the English, and will drink it.
+
+  The week before Easter. The ling gone at last, to universal relief, and in its place salt eels and a pike from the Cherwell that the cook’s boy caught with a bent pin, and that the boy’s account makes five feet long and the cook’s makes two. It was served with a sauce of anchovies and eaten entire. The boy had the head, by custom, and the telling of it, by right.
+
+  The last week of Lent, as foretold. Mr Wrenfield paid his Michaelmas battels and his Lent battels together, two pounds four shillings and sixpence, in gold, with a letter from his father that he did not show me and a joke that he did: that he and his father’s letter had come up the same road, and the letter had come faster. On the Saturday he took a quart at the hatch and asked me to mark it.

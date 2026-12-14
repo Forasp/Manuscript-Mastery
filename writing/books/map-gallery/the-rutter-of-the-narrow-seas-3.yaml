@@ -1,0 +1,68 @@
+schema: 2
+id: the-rutter-of-the-narrow-seas-3
+kind: book
+status: draft
+title: "The Rutter of the Narrow Seas, Part III"
+spine: "RUTTER"
+author: "Robert Tostock, pilot of Rye"
+date: { year: 1548, display: "Rye, 1548" }
+
+stratum: 0
+class: 9
+division: 80
+mark: TOS
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [15, 10, 1.6]
+  mass_kg: 0.18
+  binding: "limp sealskin wrapped round a single thick gathering and sewn through the fold with tarred thread, the edges salt-whitened and the back cover cockled where it once dried in the sun; a brass ring sewn through the head of the spine to hang it by the binnacle; RUTTER inked down the spine, and the volume numeral in roman (III.1 to III.16) on a small brass plate at its head"
+  cover: "A small, soft book in grey-brown mottled sealskin, salt-bloomed white at the edges, the back board rippled and stiff as if it had been soaked and dried on a hot deck. A brass ring is sewn through the head. On the front, scratched with a knife-point and inked, an island tied to the shore by a long thin beach, with rough water drawn off its point in little hooks, and below it the word PORTLAND."
+  condition: worn
+  colour: "salt-grey sealskin"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+set: { id: the-rutter-of-the-narrow-seas, index: 3, of: 4 }
+room: map-gallery
+tells: [imprint-checks]
+
+text: |
+  From Beachy Head to Selsey Bill the course is west, thirteen leagues, across a long bight of low shore with few marks and fewer havens. Seaford’s river has been let out by a new cut at Meeching, and the new haven there will take a small ship at the top of the flood. Brighthelmstone the French burned in my youth, and it is fishermen’s huts again.
+
+  Sound along this bight: at twenty fathoms, coarse sand and broken shell; at twelve, small black stones like pepper. At Shoreham the river comes down with its mouth in a different place each winter, and the townsmen go out looking for it in the spring. Do not go in without one of them aboard, and ask him first whether he has found it.
+
+  West of Shoreham the shore runs straight and low past Worthing, a poor fishing-place with its boats drawn up on the beach, to the river Arun, whose mouth at Littlehampton is a bar of shingle with a narrow gut that shifts like Shoreham’s. Arundel stands up the river with its castle, and may be seen from a mile out on a clear day. A small ship may go in at the top of the flood with a local man. A larger should stay out, and hear about it afterwards.
+
+  Selsey Bill is low, and off it lie the Owers, a great field of rocks running a league and more to seaward, that cover at the flood and break in any sea. Between the Owers and the Bill runs the Looe, a passage for those who know it. Take the Looe only with a Selsey man aboard, paid beforehand. Paid after, he forgets.
+
+  Within Selsey lies Chichester haven, a wide branched water of channels and mud between low islands, with Hayling at its eastern gate and a narrow mouth over a bar. At low water you may walk across half of it, and at the flood it is a sea. Go in only with the tide making and a Selsey man to show you the channel, and say nothing of the bar until you are over it.
+
+  ---
+
+  From the Owers west-south-west six leagues brings you to St Helen’s and the east end of the Wight. Within lie Spithead and Portsmouth, where the King’s ships ride. Here the *Mary Rose* went down three years since, on a fair summer’s day, in sight of the late King and the whole shore. That winter I saw her masts above the water at low tide. Pass that place quietly.
+
+  Portsmouth harbour has a narrow mouth, with the late King’s new castle of Southsea on the east side and the old Round Tower on the west, and a boom is laid across between them in time of war. Inside, the water opens into a great basin, where the King’s ships ride and the dock lies in which they are built. Go in on the flood with a pilot of the town and keep the middle of the gut, where the lead brings up black mud.
+
+  West of Spithead the Solent narrows, and on the northern shore opens Southampton water, a long deep inlet with a castle at its mouth, Calshot, which the late King built on the end of the spit. Up the water lies the town of Southampton, whose wool-ships and Venetian galleys grew fewer in my father’s day and fewer again in mine. Go in on the flood with the lead going, for a bank of sand lies in the entrance and has taken boats from better pilots than I.
+
+  The Wight may be passed inside, by the Solent, or outside, by the back of the island. Outside, the south shore is all ledges, with St Catherine’s down standing over them and the old tower on it, a mark by day. Inside, keep the island close and leave Hurst, the late King’s new castle at the shingle’s end, on your starboard hand going west. The tide runs at Hurst like a mill-race.
+
+  Out by the Needles, a row of white rocks standing off the island’s end like teeth, and from the Needles to St Alban’s Head is west by south, six leagues, across the mouth of Poole bay. Poole has a great harbour behind a narrow mouth, all shallows and islands and herons inside, and a good place to hide from a Frenchman, if you draw little water.
+
+  Between the Needles and Poole lies Christchurch bay, with a low red cliff at the east end and at the west the long head of Hengistbury, where the Avon and the Stour meet and run out together by a narrow mouth. Christchurch haven is shallow and barred, and fit only for small boats. The great church tower stands up over the town and is a good mark when the haze is low.
+
+  Between Poole and St Alban’s Head lies Swanage bay, a fair roadstead in a westerly, in four fathoms, sand and weed, with the land standing high and bare behind it, quarried for stone that goes to London by hoy. At the south end runs a ledge off Peveril point that dries, and beyond it the race of Durlston, which is the Head’s little brother and not much better tempered. Anchor in the bay, wait for the slack, and go round at a good half-mile.
+
+  ---
+
+  St Alban’s Head is high and square, with a small chapel on its top that is a mark from either side. Off the Head runs a race in any wind against the tide, short, steep and ill-tempered. Give it two miles, or go through at the slack and say nothing to it. The lead off the Head brings up gravel and pieces of shell as big as a thumbnail.
+
+  West of the Head the cliffs are black and brown shale in layers like an old book left in the damp, and off them lie the long ledges of Kimmeridge, with a bay behind where a boat may lie in a northerly. Beyond is Lulworth, a cove as round as a bowl with a narrow door in the cliff, where a ship caught out by a south-west gale may hide a night, and has done. The soundings are deep close to, twelve fathoms within a cable of the rocks, and the lead tells you nothing until you are on them.
+
+  From St Alban’s Head to Portland is west by south, five leagues. Portland is an island fastened to the land by a long beach of stones, so that it is an island to the sailor and a hill to the carter. The late King put a castle at its foot to watch Weymouth road. Off the Bill lies the Shambles bank, and between the Shambles and the Bill, the Race.
+
+  Weymouth lies in the bight behind Portland, and is two towns facing across one small haven, Weymouth on the south side and Melcombe on the north, which have quarrelled as long as I have known them and are joined by nothing but a ferry. The road is good in a northerly, in four fathoms, mud and sand. West of Weymouth runs the great beach of Chesil, near eighteen miles of round stones, small as peas at the one end and big as loaves at the other, so that a Portland man landing at night knows by the stones which end he is at.
+
+  Of Portland Race I say little, having been through it once, in my second year, with a master who would not listen. The sea there boils in a calm. We came out the far side with no boat, two oars and the cook’s hat. Go outside the Shambles, or close under the Bill at the slack, never through the middle. West of Portland is the West Country. Its pilots may write their own rutter.

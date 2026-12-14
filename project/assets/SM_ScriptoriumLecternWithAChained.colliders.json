@@ -1,0 +1,71 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_ScriptoriumLecternWithAChained_0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.400261,
+        0.249624,
+        0.401704
+      ],
+      "pos": [
+        -0.012482,
+        0.250993,
+        0.000907
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_ScriptoriumLecternWithAChained_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.576974,
+        0.249614,
+        0.346857
+      ],
+      "pos": [
+        0.030285,
+        0.750251,
+        0.029238
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_ScriptoriumLecternWithAChained_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.611463,
+        0.249581,
+        0.302112
+      ],
+      "pos": [
+        0.000212,
+        1.249532,
+        0.039024
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

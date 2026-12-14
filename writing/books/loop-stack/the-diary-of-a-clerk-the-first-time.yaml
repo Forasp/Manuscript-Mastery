@@ -1,0 +1,84 @@
+schema: 2
+id: the-diary-of-a-clerk-the-first-time
+kind: book
+status: draft
+title: "The Diary of Gédéon Sordet, Clerk, 1816"
+title_original: "Journal de Gédéon Sordet"
+spine: ""
+author: "Gédéon Sordet, clerk"
+date: { year: 1816, display: "Geneva, 1816 (the first time)" }
+
+stratum: 4
+class: 9
+division: 45
+mark: SOR
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [15, 9.5, 2.4]
+  mass_kg: 0.2
+  binding: "a young clerk’s pocket diary of twenty-four quires in black roan with a brass clasp, bought new for the year, the spine still stiff, the hand quick and pleased with itself; the spine blank; each volume a quire, numbered at its head"
+  cover: "A neat pocket diary in black roan, glossy still, its brass clasp bright and stiff to open. The spine is blank and hardly creased; only the first quire has been opened often enough to soften. Inside, a quick, forward-leaning hand with flourishes on its capitals, a young man’s hand practising to be a merchant’s. Along the edges, the thinnest rime of frost-white bloom of any book in the room but one."
+  condition: sound
+  colour: "black"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: recursive
+    trigger: carry
+    ends: counter:fasten
+    note: "Put it down and it is back where you lifted it, on the first of January. Fasten it, and it stays put."
+yield: { read: 3, shelve: 1 }
+room: loop-stack
+tells: [recursive]
+
+text: |
+  **Monday 1 January.** A new year, and snow on it. Monsieur Dentand at the office says it will be a better one than the last, the war being done. I said it could hardly be worse. Dined at my aunt’s: soup, a fowl, and advice, of which there was the most.
+
+  This book cost more than I meant, with the clasp. My aunt says a clerk who writes a diary will end by writing accounts of his own, and she means it kindly. My room under the roof has a stove that draws when it pleases. Tonight it pleased.
+
+  **Tuesday 16 January.** All day over the Lyon letters. Blondel, at the other desk, says bread will be dear by spring; his father bakes at Saint-Gervais and ought to know. I said everything is dear in a peace. He said a peace is dearer than a war, because in a peace one is expected to eat.
+
+  **Monday 29 January.** Monsieur Dentand has set me to copy the whole Lyon file into a fair book, which is a mark of confidence, or of there being nobody else. My copying is quick, and he says so, and then he says it is a little too quick. I have learned to slow the hand where he can see it, and to speed it up again behind the door.
+
+  **February.** Passed the haberdasher’s in the rue de la Croix-d’Or four times this week, on business that took me nowhere near it. There is a girl at the counter who folds the handkerchiefs in tissue as if they were letters. I mean to speak to her. I shall buy handkerchiefs first, and speak after.
+
+  **Sunday 18 February.** The first fine Sunday of the year. Blondel and I walked out on the Bastions in the sun, with the whole town doing the same in its best coat, looking at one another sideways. He talked of nothing but the price of Lyon silk and I of nothing but the haberdasher’s, and neither of us heard the other, and it was the most agreeable walk I have had. The lake lay flat as slate, and the Jura stood clear all along.
+
+  **Saturday 2 March.** A letter from Lyon by the Wednesday diligence, from the silk-house in the Croix-Rousse, promising to pay in April. Monsieur Dentand read it twice, and put it in his waistcoat, and went out to his dinner without a word to anyone. Blondel says that is how one knows a letter is good. I would have said the opposite, and I did not say it.
+
+  **Thursday 21 March.** The treaty with Turin is signed, and Carouge is to be ours, with other villages besides. The office drank the canton’s health in Monsieur Dentand’s Madeira, a small glass each. Blondel says Carouge will cost us more than it brings. Bought handkerchiefs. Did not speak.
+
+  **Sunday 14 April.** Easter. To Saint-Pierre with my aunt, who kept her hands in her muff through the whole service on account of the cold, and who whispered to me twice that the minister had not grown any shorter. A bitter wind on the steps afterwards, and the whole congregation stood talking in it, nobody wishing to be the first to go home. I looked for the girl from the haberdasher’s among the bonnets and did not find her.
+
+  **April.** Frost three mornings running, and my aunt’s pear-tree has lost its flowers. She takes it as a slight, as she takes most weather. **May.** Rain. The office windows run all day, and Monsieur Dentand has the candles lit at four, from the fire, and grumbles at the cost.
+
+  **Friday 24 May.** Rain again, and the office windows running all day. Blondel reckoned that we have burned a quarter’s candles in a month, and Monsieur Dentand reckoned it too, and said that a candle was cheaper than a bad ledger. I do not follow him. I wrote to my mother at Nyon to say that I am well, and dry, which is nearly true.
+
+  **Wednesday 12 June.** Snow on the Jura, white to the foot of the hills, in June. In the town, rain. Monsieur Dentand had a fire lit in the counting-room from the kitchen coals and said nothing of it, as though it were March. Nobody at the office has known a June like it.
+
+  **June.** The English at Cologny are said to go out on the lake in all weathers. Blondel’s cousin rows for them. They pay well and talk a great deal, and that is all he will say of them. Rain again. My boots have not been dry since the beginning of the month.
+
+  **Thursday 27 June.** The Arve is the colour of coffee and has been up over the meadows at Plainpalais; the market women say the cabbages have drowned where they stood. The counting-room is cold enough to keep butter in, and Monsieur Dentand has taken to walking up and down it with his hands under his coat-tails. We do not remark on it. A man may walk in his own office as he likes.
+
+  **July.** The lake is in the lower rue du Rhône. We go to the office over planks, and the porters carry the ladies across for a sol. Our cellar has water in it. Monsieur Dentand has moved the old ledgers upstairs, and talks to them like a man moving his family.
+
+  **Saturday 13 July.** I was carried across the lower rue du Rhône on a porter’s back, for a sol, like a sack of silk, and left my dignity on the far side of it. Blondel went over on the planks and fell off them, to the great pleasure of the quay. The ladies hold their skirts in one hand and the ledgers in the other, and it is a procession I would not miss for the pay of a month.
+
+  **Thursday 18 July.** The papers have it that a professor of Bologna foretold the sun would go out today. My landlady sat up all night with a candle and her savings in her lap, and asked at breakfast if I had seen it rise. I said it was raining. At noon it showed between the clouds, and the street came out to look. It did not go out.
+
+  **August.** The wheat stands black in the ear at my aunt’s farm at Chêne. Bread at the Molard is a price I will not write down; it only makes me cross again. Bought a second dozen handkerchiefs I do not need. She asked if they were for my sister. I have no sister. I nodded.
+
+  **Saturday 14 September.** To my aunt’s farm at Chêne for the day, on a cart, in a cold sun. The wheat is cut, what there is of it, and my aunt’s man stood in the black stubble and said it was not worth the sickle. She gave me a sack of potatoes the size of walnuts, and I carried it home on my knee across the whole of the Plainpalais as if it were a child.
+
+  **October.** Monsieur Dentand’s brother-in-law, who has vines in Lavaux, writes that they will pick in snow, late, and the wine will be thin and sour and little of it. Monsieur Dentand says thin wine is better than none. Blondel says it is not. I side with Blondel.
+
+  **The day of the handing-over.** The office shut at noon, and we walked out to Carouge to look at our new countrymen, who looked at us as if we had come about the rent. A band played in the rain, and nobody minded it. Blondel says it was worth it after all.
+
+  **Tuesday 5 November.** The first snow of the winter in the town itself, and the children out of school shouting. I went into the haberdasher’s for a pair of mittens, and the girl asked my name for the bill. I gave it, and she wrote it down, and for the length of one line I have been in her book. I walked home the long way, by the Molard, to make it last.
+
+  **December.** The Escalade: the children out in masks in the cold, and my aunt telling the story of the soup as if she had poured it herself. My stove smokes. I have still not spoken to the girl at the haberdasher’s. I have decided on the New Year. A new year is the time for it.
+
+  **Monday 30 December.** Snow, and the office shut early for the cold. Blondel and I made up the year’s last accounts, and they would not come right, and Monsieur Dentand says they will come right in January. My aunt’s on the first, for the étrennes. Tomorrow the last day of it. It cannot end soon enough.

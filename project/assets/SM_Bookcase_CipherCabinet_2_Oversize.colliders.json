@@ -1,0 +1,239 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_Bookcase_CipherCabinet_2_Oversize_Back",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.340348,
+        0.9725,
+        0.016
+      ],
+      "pos": [
+        -0.003621,
+        1.1075,
+        -0.016
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_CipherCabinet_2_Oversize_Plinth",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.340348,
+        0.0675,
+        0.321579
+      ],
+      "pos": [
+        -0.003621,
+        0.0675,
+        -0.321579
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_CipherCabinet_2_Oversize_Shelf0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.340348,
+        0.0125,
+        0.253987
+      ],
+      "pos": [
+        -0.003621,
+        0.1475,
+        -0.273987
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_CipherCabinet_2_Oversize_Shelf1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.340348,
+        0.0125,
+        0.253987
+      ],
+      "pos": [
+        -0.003621,
+        0.6125,
+        -0.273987
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_CipherCabinet_2_Oversize_Shelf2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.340348,
+        0.0125,
+        0.253987
+      ],
+      "pos": [
+        -0.003621,
+        1.0775,
+        -0.273987
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_CipherCabinet_2_Oversize_Shelf3",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.340348,
+        0.0125,
+        0.253987
+      ],
+      "pos": [
+        -0.003621,
+        1.33125,
+        -0.273987
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_CipherCabinet_2_Oversize_Shelf4",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.340348,
+        0.0125,
+        0.253987
+      ],
+      "pos": [
+        -0.003621,
+        1.585,
+        -0.273987
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_CipherCabinet_2_Oversize_Shelf5",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.340348,
+        0.0125,
+        0.253987
+      ],
+      "pos": [
+        -0.003621,
+        1.83875,
+        -0.273987
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_CipherCabinet_2_Oversize_SideL",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.193709,
+        1.2,
+        0.338708
+      ],
+      "pos": [
+        0.530437,
+        1.2,
+        -0.338708
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_CipherCabinet_2_Oversize_SideR",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.190088,
+        1.2,
+        0.339075
+      ],
+      "pos": [
+        -0.534057,
+        1.2,
+        -0.339075
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_CipherCabinet_2_Oversize_Top",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.340348,
+        0.16,
+        0.339075
+      ],
+      "pos": [
+        -0.003621,
+        2.24,
+        -0.339075
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+schema: 2
+id: insurance-plans-of-the-dock-estate
+kind: book
+status: draft
+title: "Insurance Plans of the Liverpool Dock Estate, Volume the Third"
+spine: "DOCK ESTATE · GOSS & HEDLEY"
+author: "Goss and Hedley, surveyors to the fire offices"
+date: { year: 1893, display: "Liverpool, 1893" }
+
+stratum: 0
+class: 9
+division: 60
+mark: GOS
+form: f
+
+language: english
+physical:
+  dimensions_cm: [66, 50, 5]
+  mass_kg: 6.2
+  binding: "each section a huge folio in half red roan over green cloth, the roan scuffed pink at the corners; inside, lithographed plans coloured by hand, and pasted over them, slip on slip, years of printed revision slips, some three deep, so that the leaves are stiff and bulge like scales; DOCK ESTATE in gilt on the spine, and the section numeral in roman on a brass plate at its head"
+  cover: "Half red roan over dark green book-cloth, the cloth faded in a broad band where a window once fell across it. The red spine is scuffed to pink at the head and foot. The fore-edge is uneven, swollen with pasted slips, and from the side the leaves look layered like the scales of a fish. DOCK ESTATE in tall gilt capitals on the spine, and a brass plate with the section numeral at its head. A small printed paper label on the front board: VOL. III. ALBERT TO STANLEY. OFFICE COPY."
+  condition: sound
+  colour: "red and green"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: map-gallery
+tells: [imprint-checks]
+
+text: |
+  Volume the Third. Sheets 41 to 68: the Dock Estate from the Albert Dock northward to the Stanley, with the warehouses of the Dock Board and of private owners fronting the Dock Road. Surveyed 1883. Revised to the present by slips, 1884 to 1893. For the use of the fire offices only. This copy is the office’s, and is not to be lent to the Board.
+
+  KEY. Pink: brick or stone. Yellow: wood. Blue: iron, fireproof so called. A cross in a circle: a hoist. A small black star: cotton, baled. A hollow star: cotton, loose. A red line under a remark: the office’s attention. Two red lines: the office’s displeasure.
+
+  KEY, continued. A white circle: a well, or a cistern, or an opinion. A black square: an engine, steam. A green line: a hydrant, with the number of the plug. Brown: a stable. A letter H in a ring: horses, in number, whom the office insures by the head and regards as the better risk of the two.
+
+  REVISIONS are pasted over the original in the place of the altered building. Do not lift a slip to see what was there before. The office knows what was there before. Where three slips lie one upon another, read the top one, and note that the office has had occasion to revise the place three times, which is itself information.
+
+  SCALE. Forty feet to the inch. Walls are given by their thickness, doors by their number, and windows only where they are iron-shuttered, since an unshuttered window is not a protection but an invitation. A building not surveyed is marked with a hatched box and the word UNSURVEYED, which the proprietors take for an insult and the office for a warning.
+
+  ---
+
+  Sheet 41: the Albert Dock. Five stacks of warehouses round the basin, iron columns, brick arches, no timber in them anywhere. Tea, silk, brandy and tobacco. Coloured blue throughout, and for once the office has not written “so called” beside it. Surveyor’s remark: “The only buildings in this volume of which I have nothing unkind to say. I have looked.”
+
+  Sheet 43: the hydraulic engine-house at the Albert Dock, brick, one storey, with a tall iron chimney and three engines, coloured pink under an iron roof. Surveyor’s remark: “It drives the cranes of the whole estate, so that the whole estate waits upon one chimney. Were it lost, the Dock Board would be obliged to unload by hand, and to discover how that was done.” Underlined once, in red.
+
+  Sheet 45: the Dock Road between the Albert and Prince’s, thirteen public houses in four hundred yards, coloured pink in front and yellow behind, which is the office’s way of saying the fronts are for show. Three have stabling. Surveyor’s remark: “Spirits, stabling and sailors. I have been inside none of them, and the office will take that as a recommendation of the surveyor.” A slip of 1891: “Licence of the Anchor withdrawn.” A slip of 1892: “Licence of the Anchor restored.”
+
+  Sheet 47: Prince’s Dock. A sugar warehouse on the landward side, six floors, timber, coloured yellow, with a cooperage behind. Surveyor’s remark: “Sugar, when it burns, does not burn in place. It runs. The Dock Road falls towards the river at this point.” Underlined once, in red, and a slip of 1890: “Sugar removed. Cotton.”
+
+  Sheet 50: the Waterloo grain warehouses, three blocks, brick, with the grain carried up and along by belts. Surveyor’s remark: “Grain dust, in the right proportion with air, is gunpowder, and the right proportion is found most often by a man with a pipe.” Two red lines. A slip of 1891: “Smoking prohibited by notice.” A slip of 1892: “Notice renewed.”
+
+  ---
+
+  Sheet 52, and every sheet after it to the Stanley: a long slip pasted in this year down the length of the Dock Road: the Overhead Railway, iron, upon iron columns, worked by electricity. The office asks whether electricity is a hazard to the warehouses. Surveyor’s remark: “Not to the warehouses. To the pigeons, considerably.”
+
+  Sheet 54: a timber-yard on the Dock Road, deals stacked to thirty feet in alleys, coloured yellow throughout, with a sawmill and its steam engine at the north end. Surveyor’s remark: “The whole yard is kindling in the right order, and the alleys were laid out by someone who intended to stand in one.” Two red lines. A slip of 1888: “Alleys widened.” A slip of 1890: “Alleys narrowed, for the stacking.”
+
+  Sheet 58: the rag-store, a long shed of brick and slate, with the oil and turpentine store of the next tenant a single wall’s thickness behind it. Rags, when damp, warm of themselves; oil upon rags warms the faster. Surveyor’s remark: “I laid my hand on the party wall on the third of March and took it away. The tenant says this was imagination. I have initialled the wall.” A slip of 1892: “Wall raised two feet.”
+
+  Sheet 61: the carters’ stables, ninety stalls in brown, with hay-lofts over them in yellow and a forge at the end of the row. Surveyor’s remark: “The horses are the one thing in this volume for which the surveyor feels anything. The loft is above them, and the forge is at the end. The office may do as it thinks fit.” A single red line, and beside it, in another hand: “Stalls to be numbered from the door.”
+
+  Sheet 64: the Dock Board’s fire station and watch-house at the head of the north quays, with the hydrants of the estate marked in green and the engine in black. Water: the dock itself, thirty feet deep at the quay and always to hand, which the office regards as the one security in the volume. Surveyor’s remark: “Tried twice in my presence. Drew well from the dock on both occasions, and on both the fire was on the other side of the road.” Slip, 1893: “Hose lengthened.”
+
+  Sheet 66: the Stanley Dock, warehouse 4: “Tobacco on the upper floors, a cooperage below, a stove in the cooperage. Fireproof so called.” Underlined twice in red. Slip, 1886: “Stove removed.” Slip, 1889: “Stove restored, the coopers having been cold.” Slip, 1892: “A second stove.” The remark beneath all three is still legible at the edges.
+
+  General remark, at the end of Volume the Third, in the senior partner’s hand: “Every building in this volume will burn in time. That is not the office’s concern. The office’s concern is in what order, and at whose expense, and the surveyor’s is to have walked past each of them first, and looked, and written down the stove.”

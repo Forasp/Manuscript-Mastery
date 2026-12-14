@@ -1,0 +1,58 @@
+schema: 2
+id: of-lending-books
+kind: book
+status: draft
+title: "Of Lending Books: the Duties of Lender and Borrower"
+title_original: "Van het uitlenen der boeken"
+spine: "OF LENDING BOOKS · TIELEMAN"
+author: "Adriaan Tieleman"
+date: { year: 1661, display: "Leiden, 1661" }
+
+stratum: 0
+class: 1
+division: 20
+mark: TIE
+form: ""
+
+language: dutch
+physical:
+  dimensions_cm: [16, 10, 2]
+  mass_kg: 0.3
+  binding: "two octavos in stiff vellum over boards, with a small brass chain-staple riveted at the head of each front board, as if once chained to a desk; the volume numeral in roman on a vellum plate at the head of the spine"
+  cover: "Clean cream vellum, slightly cockled, the boards drawn tight and pale as a candle. Riveted at the top edge of the front board, a small brass staple of the kind a library chain is hooked to, polished bright but with no chain on it. The title is inked by hand down the spine in a neat brown secretary hand, and a vellum plate at the head carries the volume numeral."
+  condition: sound
+  colour: "cream vellum"
+
+length: excerpt
+yield: { read: 2, shelve: 1 }
+room: long-stair
+tells: [imprint-checks]
+
+text: |
+  *Of the Lender.* The lender gives the use of the book, not the book. He may therefore refuse, and need give no reason, for the book is his and the use is a gift. But a man who never lends keeps a library as a miser keeps a chest: it is full, and it is shut, and it does nobody any good, least of all the books.
+
+  In the University’s library here the books are chained to their desks, and read only where they lie, by daylight, on the two afternoons a week the room is open. I approve the chain and am sorry for it. A chained book is safe, and lonely. Mine are not chained. They go out into the town, and some of them come back.
+
+  A lender may ask for his book again when he needs it, and not before; to ask merely to be sure of it is to lend with one hand and hold on with the other. He may not ask whether it has been read. That he will learn in conversation, and must bear it.
+
+  To a stranger lend nothing the first time and something small the second. A man who has brought back a pamphlet may be trusted with a quarto, and a man who has brought back a quarto may be trusted with the folio that he will certainly ask for next. I keep a shelf of pamphlets for the purpose, and call it my porter’s lodge. Nobody has yet taken offence at being kept in it, since nobody has been told.
+
+  The lender should keep a list: the title, the day, the borrower’s name, and the place in the borrower’s house where he means to put it. This last I find wonderfully clarifying. A man who cannot say where a book will lie will not keep it long, and a man who answers ‘on the window-seat’ has told me where the damp will get it. There is a column for the book’s condition when it goes out and another for its condition when it comes back, and the second is always the longer.
+
+  A book in which the lender has written lends himself as well. His margins go to the borrower, who may agree with them or not. I lent my Pliny to a man who wrote ‘nonsense’ beside my note on the nautilus, and I was glad of it. A man who may not answer a margin has not been lent a book; he has been given a sermon.
+
+  ---
+
+  *Of the Borrower.* The borrower must give back the book and the use besides, in the form of having read it. A borrower who returns a book unread has returned only half of it. I keep a list of such men, in a book I lend to nobody.
+
+  He may keep a book as long as it takes to read it once with care and once in haste, which for a quarto of ordinary hardness is six weeks, and for anything in Greek a year. He shall not lend it on. A book lent on is a guest handed to strangers at the door, and comes home with manners it did not leave with.
+
+  Do not read a borrowed book at table, over the soup, or on the barge. The canal takes a book from the hand as it takes a hat from the head, and with less apology. Read it indoors, in the dry, in a chair that cannot be pulled out from under you. A book that has been in the water comes home as a thing to be mourned, and not as a thing to be lent again.
+
+  If you need the book longer than the six weeks, say so before the sixth week is out, and not after the seventh. A borrower who asks for more time is a scholar; one who is merely late is a debtor. The words on the doorstep are the same, but the faces are not, and I read the faces.
+
+  A borrower may copy from the book what he needs of it, a leaf, a table, a passage with its page marked, but not the whole unless he has the lender’s word. The lender gives that word gladly to the man who asks for it, and refuses it to the man who does not. A copy taken in secret is a book stolen in small coins, and the coins are counted by the lender in time.
+
+  When the book comes home, return it in the cloth it went out in, with a slip saying what you got from it. I have a drawer of such slips from twenty years, and they are the better part of my library; some of them are better than the books. A line in a stranger’s hand telling me which page he stopped at is worth the six weeks.
+
+  For a spoiled leaf, a borrower owes the leaf, or its copying in a fair hand, or an apology as long as the leaf. For a book never returned there is no price, only forgiveness. I have forgiven three such, in print, in this very place. The fourth has my Tacitus, with my notes in it, and knows who he is.

@@ -1,0 +1,70 @@
+schema: 2
+id: letters-of-a-glass-grinder
+kind: book
+status: draft
+title: "Letters of Kopres, Glass-Grinder, and the Steward of the Academy"
+spine: ""
+author: "Kopres, glass-grinder, and the Steward of the Academy of the Flame"
+date: { year: 982, display: "the upper city, in the 1,030th year of the Fire" }
+
+stratum: 4
+class: 9
+division: 47
+mark: KOP
+form: ""
+
+language: pyre-script
+physical:
+  dimensions_cm: [16, 11, 1.2]
+  mass_kg: 0.12
+  binding: "a bundle of letters both ways, the grinder’s on brown paper folded small and the Steward’s on the Academy’s cream, flattened and sewn together along one edge into a wrapper of brown leather with a flap; a fleck of glass-grit caught in one fold; the leather charred black at the edges and the tip of the flap glowing; no spine label"
+  cover: "A thick little packet of letters sewn into a wrapper of plain brown leather, with a flap that folds over the front like a purse. Inside the wrapper the papers are two kinds: small squares of brown paper, much folded and flattened again, and larger leaves of cream, neatly creased. A single fleck of glass-grit glints in one of the brown folds. The leather is charred black all round, and the tip of the flap glows red like the end of a taper."
+  condition: worn
+  colour: "brown"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: hot
+    trigger: carry
+    ends: counter:douse
+    note: "Too hot to hold, though the letters are only about glass: the hand lets go at once, and it lies where it falls. Douse it, and it can be carried."
+yield: { read: 3, shelve: 1 }
+room: ash-stack
+found_in: lens-room
+tells: [hot]
+
+text: |
+  *The Steward of the Academy of the Flame to Kopres, grinder of glass in the Street of Lamps, greeting.* The old Censors’ eyes are going. Some have not read alone in years, and a few sit by the brazier all morning and give nothing, because a book they cannot see could give them only warmth. The Rector’s physician says you have made stones for reading. Can you make them for us?
+
+  *Kopres, grinder of glass in the Street of Lamps, to the Steward of the Academy of the Flame, greeting.* You ask for reading-stones for the old Censors whose eyes are going. I can make them of clear glass, the size of half an egg, flat beneath, so that they sit on the page and the line comes up large to meet the eye. How many do you want, and how soon?
+
+  *The Steward to Kopres, greeting.* Twenty, if the Academy can bear the price, and one first, to try. I have in mind the Censor Athenarion, who took the star-tables of the south in her youth and the law of three provinces since, and has not read alone for two years. A pupil reads to her in the afternoons, which is kind. She does not complain. She is very bored.
+
+  *Kopres to the Steward, greeting.* Twenty at three silver each, and the first for nothing, because I want to know. It comes with this, in a bag of soft wool: do not let it lie loose among keys. She should set it on the line, flat side down, and draw it along as she reads, and put it back in the wool when she has done. Tell me what she says.
+
+  *The Steward to Kopres, greeting.* She said nothing for a long while. She set the stone on the first line of a herbal of the hill provinces that had waited in her chest for two years, and drew it along, and her mouth moved. She read until the lamps were lit. In four days she had finished it, every leaf, and gave it at her brazier, and said thank you so loudly that the tender jumped.
+
+  *Kopres to the Steward, greeting.* Then the stone is hers, and the other nineteen are begun and will come by the cart within the month. I have made stones for twenty years, and nobody before has written to tell me what the glass was for. Men buy a stone and go away with it. What was in the herbal? Or is that hers now, and not to be asked?
+
+  *The Steward to Kopres, greeting.* You may ask; what is taken may be told. She says it was about the thyme of the hill provinces, which slope grows the best and why, and that it was the dullest book she ever took and the best morning she has had in years. The nineteen came whole. The old Censors pass them round at dinner and read the bills of fare to each other. Your silver comes with this.
+
+  *Kopres to the Steward, greeting.* The silver came, and is too much. I have kept what we agreed and send the rest back. With it I send one more stone, unasked, of the best glass I had, a little larger than the others. It is for you. Your last letter was written in a larger hand than your first, and a man who holds his accounts further off each year should not be the last in the Academy to have one.
+
+  *The Steward to Kopres, greeting.* It came, and I sat down. I am not a Censor. I read the Academy’s accounts and give nothing at the brazier and take nothing, and nobody has sent me anything unasked in thirty years. Tonight I read all of your letters again with the stone, which a Steward is allowed. Athenarion sends her greeting, says the glass is good, and asks you to come and see what it is for.
+
+  *Kopres to the Steward, greeting.* I came up on market day by the carrier’s cart, and a boy walked me up the Academy stairs backwards, looking at my bag. Athenarion sat at her brazier with the first stone beside her in a little nest of wool that the tender had made for it. She read me a page of the statutes without once stopping, in a voice she has plainly not used for two years, and I stood in the corner and did not know where to put my hands. Then she asked after my wife, which no Censor has ever done.
+
+  *The Steward to Kopres, greeting.* The Censors have asked who the little man was who stood in the corner and made Athenarion read aloud, and I have told them he is the reason for the stones. Three more of the old ones have come to my door this month, holding their books at arm’s length, and asked whether there are more to be had. The Rector counts every coin and will want a price. Could you make ten, and could you wait for the silver until the autumn round?
+
+  *Kopres to the Steward, greeting.* Ten, at two silver each, and the autumn is nothing; I have waited longer for worse. I have a favour to ask in return, which you may refuse. The baker’s girl in the Street of Lamps, Sosia, has read the labels on my jars since she was five and cannot be stopped, and I should like her to go to the Schools of the Ash, where I am told they take the quick ones. She says she will give a book to the fire herself when she is grown. I told her to ask Athenarion what it is like first.
+
+  *The Steward to Kopres, greeting.* The Schools are not the Academy’s to give, but the master of the school in the Street of Lamps dines with the Rector on feast days, and I have put the girl’s name into his hand with the first term’s fee, which I will not hear a word about. He says the quick ones are the Schools’ chief pride, and that he will test her himself with a primer open at the middle. Athenarion, told of it, said that a child should read aloud until she is fourteen, that she herself did, and that it did her no harm.
+
+  *Kopres to the Steward, greeting.* She was tested. She read the primer at the middle, and then at the end, and then at the beginning, to show that she could. The master wrote *very good indeed* on a slip, and she brought it to the shop and set it on the bench among the grit, where I have not the heart to move it. The ten stones are finished and go with this; one is a little thicker than the others, for the master, who squints.
+
+  *The Steward to Kopres, greeting.* The ten came whole. The master says that with his stone he has seen the end of a line for the first time without walking to it. The Rector asked me what they had cost, and when I told him he was silent for a full breath and asked whether there were more to be had at the same. Athenarion has asked that her stone be left in its wool when she dies, in the box on the Academy’s table, for the next old Censor who needs one, and I have written it in the book of small matters.
+
+  *Kopres to the Steward, greeting.* A woman came to the shop yesterday with her husband’s account-book under her arm, and asked whether a stone might be made for a plain woman. She said she was a widow now and wished to know what he had owed, before the book went to the Censor, as it must. I made her one, and did not ask the price I would have asked of the Academy. She read for an hour at my bench, and when she had found the sum she thanked me and went home to tell her son.
+
+  *The Steward to Kopres, greeting.* That was well done, and no Censor would say otherwise. The Rector asks only one thing: that the Academy’s stones be marked with a small round stamp in the leather of the bag, so that a stone found loose may be sent back to the Steward’s table. Will you press one, and tell me what you charge for it? Athenarion says the mark should be a lamp, and that she will not be argued with.

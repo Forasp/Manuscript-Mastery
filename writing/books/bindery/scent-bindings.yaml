@@ -1,0 +1,73 @@
+schema: 2
+id: scent-bindings
+kind: book
+status: draft
+title: "Scent-Bindings: Notes for the Licensed Perfumer-Binder"
+title_original: "Reliures olfactives : notes pour le relieur-parfumeur agréé"
+spine: "RELIURES OLFACTIVES"
+author: "Hélène Marchetti, perfumer-binder"
+date: { year: 2120, display: "Grasse, 2120" }
+
+stratum: 3
+divergence: { year: 2086, point: "Grown leather is found to hold a scent indefinitely, and binding a smell into a book becomes a licensed trade." }
+class: 6
+division: 75
+mark: MAR
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [20, 13, 1.3]
+  mass_kg: 0.25
+  binding: "nineteen slim books in grown leather the colour of dry lavender, unscented outside, sealed at the fore-edge with a thin band of pale wax that must be cut to open; the volume number in arabic on a small violet plate at the head of the spine"
+  cover: "Smooth grown leather in a dusty lavender grey, with the fine, flawless, even grain of something grown rather than tanned, and no smell at all, which is itself noticeable. A thin band of pale, translucent wax runs the length of the fore-edge, sealing the book shut; on the copies that have been read it is cut cleanly through and pressed back. On the front, small and blind-stamped, RELIURES OLFACTIVES. A small violet plate at the head of the spine carries the volume number."
+  condition: sound
+  colour: "dry lavender"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: bindery
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  1.1. These notes are for apprentices in their first year under licence. The trade is young; the craft is old. Grasse has been catching smells for four hundred years, in fat, in alcohol, under glass. We now catch them in leather, and the leather keeps them. The rest you will learn by ruining a hide or two. Learn it on cheap hides.
+
+  1.2. Why grown leather. Tanned hide, from an animal, already smells of a life and will not take another. Grown leather comes out of the vats at Mouans as blank as water, holds whatever is laid into it, and gives a little back at each opening, like a cupboard in an old house. We do not fully know why. The licence does not require us to.
+
+  1.3. The leaves stay blank. Paper drinks scent and gives it back badly, and a line written inside will smell of the room, and the room of ink. A blank book opens cleaner. If the client insists, give them a card to lay in the box. They will keep the card in a drawer, and the drawer will be the better for it.
+
+  2.1. Taking. Most scents are taken by headspace: a glass bell, a pump the size of a matchbox, and patience. You do not take a flower; you take the air that has been near it. For a room, the bell is the room. Seal the doors, run the pump four hours and touch nothing. Leave the kettle where it is. The kettle is half the kitchen.
+
+  2.2. Enfleurage. Jasmine and tuberose go on breathing after they are picked, so for these the old way still works: glass frames spread with cold fat, fresh flowers laid on by hand each morning, for eight weeks of late summer. The fat is then worked into the hide. It is the only part of the trade that leaves your hands smelling good.
+
+  2.3. Rooms on their last day. Much of the work is a workshop being closed, a house being sold, a kitchen before the builders. Arrive the day before the movers, never after. An emptied room smells of dust and paint and nothing; what you want is still in the pans and the curtains. Ask the family to leave the bread bin. They always forget the bread bin.
+
+  3.1. Laying in. The capture is warmed and drawn into the hide under vacuum at the bench, for as long as the hide will take it, usually a day. You will know a hide is full when it stops smelling of anything at all; it has taken everything in, and is keeping it. Then case the book and seal the fore-edge with wax.
+
+  3.2. Openings. A book gives what it holds a little at each opening, and no more. A kitchen will give about three hundred openings; a garden after rain, forty, because rain is mostly the moment it stops. Tell the client the number, and write it on the box. They will open it less often than they think, and then, one winter, a great deal more.
+
+  3.3. The last opening. Clients ask what happens at the end. The book does not go bad; it goes blank. The leather is as good as new, smells of nothing, and may by licence be laid in again. Very few clients ask for this. Most keep the blank book on a shelf, unopened, which is a use we did not plan for.
+
+  3.4. Cleaning a bench. After every laying-in, wash the bench with plain water and leave the windows open for a day. Never use soap, which will be found in the next capture. A bench that has held jasmine holds it in the grain for a year, and a client who asks for a pine forest will get a pine forest with a ghost of tuberose in the undergrowth, and will ring to say so.
+
+  3.5. Boxes. The book goes into a box of plain lime-wood, which keeps no smell of its own, with the number of openings written inside the lid in pencil. Paint the box, varnish it, line it with silk, and you have made a perfumer’s mistake: the silk will be remembered at the first opening and again at every other. A plain box is a modest one, and nobody has ever complained of a modest box.
+
+  4.1. The client will ask for the smell of a person. Decline. The licence forbids it, and the licence is right: what you would bind is soap and a coat. Offer instead the room the person kept. A kitchen at four in the afternoon. A shed. A car, once, which I took with the engine warm, and which the family opens every year on the same day, and closes quickly.
+
+  4.2. Forbidden further: smoke from any fire in which someone was hurt; a hospital ward; any room without the consent of everyone who has lived in it these ten years, which rules out most hotels; and the sea, which belongs to the Coast Office and is in any case too large for a book. A small cove may be argued for. Do not argue it with the Office.
+
+  4.3. What the licence is silent about. The smell of a dog. A room in which a quarrel happened. A school corridor in the last week of August. A garden taken the week after a funeral, with the roses at their best. Use your judgement. The licence is silent because the committee that wrote it could not agree, and neither, some days, can I.
+
+  4.4. Headaches. One client in thirty cannot open a scent-book without a headache, a rash or a sudden unexplained mood. Tell them before the bench, not after. If the client is a child, ask a parent to take the first opening alone, and to say how the room took them. You will be surprised how often the answer is: it took me back.
+
+  4.5. The apprentice’s rule of the nose. Never smell the same thing for more than ten minutes at a stretch. The nose goes silent, and you will think you have captured nothing. Step out into the street, take a breath of whatever Grasse is giving that hour, and come back to it. The nose recovers in the doorway, and so does the temper.
+
+  5.1. Fees. The licence sets a floor for a capture and no ceiling, and the ceiling is where a trade shows its manners. Charge for the room and not for the sentiment, and put the hours of headspace on the bill. A client who asks to be shown the pump will be shown the pump. Every year one of us forgets, and is reminded by the Office, and then by the clients.
+
+  5.2. Repeat orders. A family who has had one kitchen taken will want the garden next, and the staircase after, and the corridor where the dog slept. Take the second order; refuse the fourth. A house bound in leather room by room is a house that has been moved out of, and the family will notice, one winter, that they have nowhere to be at home but a row of boxes.
+
+  5.3. A last piece of advice. Keep one book for yourself: a single kitchen, a single afternoon, a window open on a street you will not live in again. The licence allows it, in its smallest type. Open it on the days you need to, and count the openings, and when it goes blank, keep it on the shelf with the others, unopened, with its number on the lid. That was a use we did not plan either.
+variants:
+  - paragraph: 8
+    text: "3.2. Openings. A book gives what it holds a little at each opening, and no more. A kitchen will give about two hundred openings; a garden after rain, forty, because rain is mostly the moment it stops. Tell the client the number, and write it on the box. They will open it less often than they think, and then, one winter, a great deal more."

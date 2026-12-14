@@ -1,0 +1,74 @@
+schema: 2
+id: tulls-commonplace-book-3
+kind: book
+status: draft
+title: "A Commonplace Book, Kept in the House by E. Tull, Part III: Of Antiquities, and of Holt"
+spine: "COMMONPLACE"
+author: "Erasmus Tull, the Tenth Keeper"
+date: { year: null, display: "the Margin, years 2–38 of the Tenth Keeping" }
+
+stratum: 0
+class: 0
+division: 20
+mark: TUL
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [18, 11.5, 1.4]
+  mass_kg: 0.15
+  binding: "seventeen notebooks in brown, blue and red combed marbled paper, each with a calf spine and a paper label, tied in a bundle with brown tape; written in brown ink with a great many loops and exclamation marks, with slips and cuttings pinned in; the house’s open-hand watermark in the lower margin of every leaf; a paper label on the bundle reads COMMONPLACE, and each notebook’s numeral (3.1 to 3.4) is written on its label in a looping hand; this bundle’s marbling runs redder, and one notebook has a flake of knapped flint pinned to its inside board in a twist of paper"
+  cover: "A small notebook in combed marbled paper, red with brown and blue drawn through it, the calf spine worn pale and soft. A paper label in brown looping ink. A small dark flake of flint, glossy as black glass, shows through a twist of paper pinned inside the front board, and the board bulges a little over it."
+  condition: worn
+  colour: "red marbled"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+set: { id: tulls-commonplace-book, index: 3, of: 3 }
+room: keepers-quarters
+tells: [imprint-checks]
+
+text: |
+  *Part the Third: Of Antiquities, which wanders, and of Holt, which is where it wanders to. E.T.*
+
+  Year 3. Everything in this house is an antiquity, which is a great comfort to an antiquary and a great nuisance besides, since one cannot be excited about everything at once. I have tried. I was obliged to lie down.
+
+  Copied from a book of county antiquities, of no county I know: “The plough turns up what the parish forgot.” In Norfolk it turns up flints, mostly, and a man may walk a field after the plough and fill his pockets before he reaches the hedge.
+
+  The flints of Holt are in every wall, round as eggs in the cottages and knapped square in the best houses, black and glossy as a wet slate. As a boy I counted them along the churchyard wall and gave up at the gate. I have a flake of one pinned in here, which came in my waistcoat pocket and was the first thing I unpacked.
+
+  ---
+
+  The town burned in Queen Anne’s time and was built again in brick and flint, and always looked to me rather pleased with itself after, as a man does who has been ill and got up again. The church tower stood through it. I could see it from my front windows, and set my mornings by it.
+
+  Of market day. The carts in from the heath, the butter women, the smell of horses and of oranges, the auctioneer who sold a cow to my uncle by mistake and would not take it back. I bought my first antiquity on that market at nine years old: a clay pipe-bowl, for a penny. I have it no longer. I would give a great deal for it now.
+
+  Of the maid. The lamps at Holt took her an hour every morning, and she told me so every morning, in case I had forgotten. She thought me mad. She told the butcher, who agreed, and told me. I have often wished since that I could show her a lamp in this house. She would have given it notice.
+
+  Sir Thomas Browne wrote a whole book on some urns dug up at Walsingham, and I read it at Cambridge in one sitting and wanted a field of my own from that day. I never got one. I got this instead, which is a great many fields, all indoors.
+
+  ---
+
+  The barrow on the heath above Salthouse: a round barrow, gorse to the top, the sea beyond it. I walked round it every spring for fifteen years and meant to open it. I had the spade. I had the farmer’s permission, very nearly.
+
+  I never did. Each spring there seemed time enough, and each spring the gorse was out, and one does not take a spade to gorse as yellow as that. Year 36: I find I am glad of it. Somebody lies there who has been let alone a long while, and I have learned how restful that can be.
+
+  Copied from a dealer’s catalogue of antiquities, of a city I do not think was ever built, priced in a coin I do not know: “Lot 9. A thing. Use unknown. Very old.” I bid on it at once, in my head, and won it, and it is on the shelf in my head beside the Order, where it is very happy.
+
+  If I were at Holt this morning I should walk from the market to the church, and round by the obelisk that gives the miles to everywhere, and look at the flints in the sun, and think of all these books, and be glad of both. Capital!
+
+  Year 6. Of the bells at Holt, which were rung for weddings, for funerals and for the Queen’s birthday in the same peal, so that a man at the far end of the market never knew whether to take off his hat or put on his coat. The ringers were all of one family and quarrelled about who stood where. I have never in my life heard a better noise.
+
+  Copied from a book of country customs, no county: “A milestone is a short sermon.” I walked the road from Holt to Cley a good many times and read every stone, and they say the same thing every time, but they say it kindly. Capital preaching!
+
+  Year 11. Of my uncle’s garden, which was all flints and rhubarb. He dug up a Roman coin once among the rhubarb and kept it in a cup on the mantelpiece for forty years, and showed it to everybody, though it was so worn it might have been anything, even a button. I have come to think the keeping was the antiquity.
+
+  Of my second antiquity, bought at ten years old from a ploughboy for a farthing: a sea-urchin turned to flint, which the carters called a fairy loaf. I put it on the sill to bring luck to the bread. We had a great deal of luck that year, and a good deal of bread, and I never thought to doubt the connexion!
+
+  Year 15. Copied from a gazetteer’s account of a coast I cannot find on any map: “The sea takes a yard a year and gives it back as sand.” I do not know whether this is arithmetic or consolation. I have copied it out for use as either.
+
+  Year 20. Of the stalls at Holt market: the herring-wives, the saddler, and the man who sold sharpening and singing together, the one for a penny and the other thrown in. I can hear his song still, the tune and only the first line. I hum it at the oddest hours, and the house, I think, has learned to put up with it.
+
+  Of the great school at Holt, which was founded in the reign of the Tudors and has been proud of it ever since. I was never a boy there, being sent elsewhere, but I knew every cap in the market on a half-holiday and could tell a house by its ribbon. They bought their sweets of the woman by the pump, and so did I, and so we were nearly schoolfellows.
+
+  Year 38. Of what I should dig now, with a free week and every spade in the house: nothing. I should sit on the barrow in the gorse with a pasty and look at the sea. The antiquary in me objects. The man in me has overruled him, which happens more often with the years.

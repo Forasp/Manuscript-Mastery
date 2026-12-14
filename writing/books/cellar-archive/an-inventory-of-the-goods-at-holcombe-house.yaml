@@ -1,0 +1,85 @@
+schema: 2
+id: an-inventory-of-the-goods-at-holcombe-house
+kind: book
+status: draft
+title: "An Inventory of the Goods at Holcombe House, Taken by Order of the Committee for Sequestrations for the County of Somerset"
+spine: "HOLCOMBE"
+author: "Nicholas Upham, clerk to the Committee at Taunton"
+date: { year: 1645, display: "Holcombe, Somerset, February 1644/5" }
+
+stratum: 0
+class: 0
+division: 80
+mark: UPH
+form: q
+
+language: english
+physical:
+  dimensions_cm: [21, 16, 1.8]
+  mass_kg: 0.35
+  binding: "a quarto of foolscap leaves stitched into a limp wrapper of rough vellum, each room headed in a large clerk’s hand and each item valued in the margin column, a smear of brick-dust on the first leaf; HOLCOMBE in black ink on the spine, and the part numeral in roman on a small plate at the head of the spine"
+  cover: "A limp wrapper of rough vellum, yellowed and a little greasy to the touch, folded round a thick gathering of foolscap and stitched through the fold with brown thread. The wrapper is plain, with no title, but a dull red-brown smear of brick-dust has rubbed through from the first leaf onto the inside of the flap. HOLCOMBE in black ink down the spine in a clerk’s upright hand, and a small plate at its head for the part numeral."
+  condition: worn
+  colour: "vellum"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+rewrite_of: the-taking-of-holcombe-house
+room: cellar-archive
+tells: [imprint-checks]
+
+text: |
+  *A true inventory of the goods and chattels at Holcombe House, late the estate of a delinquent, taken by order of the Committee for Sequestrations sitting at Taunton, by Nicholas Upham, clerk, with two appraisers sworn, in February 1644, the week after the house was entered. The values are ours. The stories are everybody else’s.*
+
+  In the hall. Two long tables, four forms, a court cupboard. The screen at the lower end shot through in three places, valued as old timber. The hangings gone, the soldiers say to stop the breach, the garrison say to stop the soldiers. Valued, £2 10s. Neither story raised its value.
+
+  In the great parlour. The wainscot holed by shot on the orchard side, a table, six chairs of turkey-work. In the parlour cupboard the plate: a basin and ewer, four candlesticks, a dozen spoons, valued by the goldsmith of Taunton at his own reckoning, which is the only reckoning in this house nobody has argued with.
+
+  ---
+
+  In the still-room. Item, two stills of copper, one dented by a shot. Item, a book of the powder given out, in the lady’s hand, very exact; by its last leaf the garrison had powder for a fortnight. Valued at nothing, being the lady’s own writing, but kept for the Committee.
+
+  Memorandum on the same. The Oxford paper has the garrison treating from the cellars with two days’ powder; the London paper has them crying quarter. The lady’s book has neither. The regiment’s commissary, asked what powder he found in the house, answered that it was no business of the Committee’s, which is the answer of a man who found a good deal.
+
+  Memorandum on the still-room door. Oak, bound in iron, with two locks and no keys, the lady wearing them at her girdle, or having taken them to Wells, or having dropped them in the moat, according to whom one asks. The smith of Taunton took off the first lock in an hour and the second in the afternoon, and charged the Committee for both, which is sequestration practised on the sequestrators. Within, a bare shelf, swept, and a pair of brass scales in a case with the weights complete to the smallest. The scales valued, 15s.; the door, its locks gone, at nothing, being now a door that anybody may open.
+
+  In the cellars, which are vaulted and the strongest part of the house. Six hogsheads, drunk dry by the garrison, which I do not hold against them. Straw, where they lay. The grating that gives on the moat, a foot square. A man may cry quarter through it, or treat for Articles through it, and the grating does not say which.
+
+  In the steward’s room off the buttery. A desk, a stool, an inkhorn gone dry and a pen worn to the quill, and no ledgers, those having been carried down into the cellars with the last of the barrels and found there under the straw, wet at the lower corners. Mr Pettiver read them by a lantern and says that the steward and the lady differ on the provisions by a margin that would sink a ship, and agree on nothing else but the price of salt. The ledgers valued as paper, 2s., and kept for the Committee beside the lady’s powder-book, which is the better writing.
+
+  ---
+
+  Item, in the cellar, a drum, its head stove in. Valued for the shell and the hoops, one shilling. Each party tells me the other stove it. The drum is now the Committee’s, and the Committee does not want it.
+
+  In the guardroom by the stair. A table, two benches, a candle-box, and on the table a mutton bone and a capon bone, both picked clean. I set them down because London and Oxford have both been printed over them, and the Committee takes no side. Valued at nothing.
+
+  In the kitchen. Two spits, a dripping-pan, a great pot hung on the crane, and on the hearth a bullet-mould with its ladle, black with lead, which the women used, the garrison say, for the cause, and the regiment says for the other side. The buttery shelves stand and the pewter that stood on them does not, it having gone into the pot and the pot into balls, and so been fired at the Committee’s own regiment and already accounted for. The old dairy has its windows out, the lead of the lights gone the same road, and the dairy-woman says the wind came in as the lead went out, for company. Valued: the shelves, 4s.; the mould and ladle, 1s.; the dairy windows, as the wind found them, nothing.
+
+  In the larder. Three salting-tubs of oak scraped to the staves, and a sack with a hand of beans left in the bottom of it, which is the last of what the garrison ate and was not worth the carrying. The park deer stand in the steward’s book as a loss to the estate, he having grieved over them in his own hand, and in the larder as three hooks and a smell. Mr Pettiver tried the tubs with a knife and said that a house which salted its deer in the first month had either great faith or no choice, and he would not value which. The beans at nothing, and the tubs at 6s.
+
+  In the screens passage, over the door to the hall, a boar’s head cut in plaster, and under it a bench much scored with knives, where the grooms sat to eat. The garrison say that a Christmas was kept in the hall under it, with a carol, and the regiment say that the only music heard that night was their own gun, and I find that I do not mind, the carol being outside my commission. The plaster is cracked across the snout. Valued with the passage, and not separately; the Committee has not yet found a way to sequester a carol.
+
+  In the chaplain’s chamber over the porch, the chaplain being, by every account, a man who could load a musket. A bed, a press of books, a Prayer-book in the old form, which I have not valued, the law having altered since it was printed, and in the corner behind the door a musket with a worn stock, stood where a man puts what he has not yet decided to own. The books are divinity and one almanac, and the almanac is the one with the leaves turned down. Valued, the press and the bed, 9s.; the musket to be sent to Taunton with the other arms, and entered there, if it will answer to the name.
+
+  The east wing. The gable thrown down by the mine, and the brewhouse chimney with it; two of the garrison were killed under the gable, and lie in the churchyard, and are not goods. Brick and timber valued for salvage, £6. The miners’ gallery under the wing the appraisers would not go into, and I valued it from the top of the ladder.
+
+  At the head of the ladder to the miners’ gallery, by the light of a lantern held out over the dark: two Mendip spades, a short pick and a basket, set down where a man set them down, and a rushlight in a clay holder, long cold. One of the spades has a stain on the blade, and neither party will own it, the garrison saying it was theirs in the countermining and the regiment saying it was ours. Valued as spades, the four things together, 5s.; the stain not valued.
+
+  ---
+
+  The brewhouse, which the garrison made a bastion. The great copper dented, the mash-tun split, the cooling-floor full of turf. Valued, £4 5s. Mr Pettiver, appraiser, who has seen the Taunton garrison drink, holds that the house was held five weeks by its beer.
+
+  By the brewhouse wall, a stack of stable poles with the tips split and blackened, which the grooms say were used each night to break the ice on the moat in the hard frost, and the regiment says were pikes, there being no pikes in the house. The moat has still its ice at the corner where the sun does not come. The well in the court has its windlass and a bucket on a chain, and the well is not valued, being the one thing in the house that nobody has been able to take or to spoil. The poles as firewood, 2s.; the windlass, 5s.
+
+  The garden. The wall made good with turf and wool-packs, the wool-packs wet through and valued as wool at a third. The garden door bricked up by the regiment; valued with the wall. The lady’s mother’s orchard is stumps, and the stumps are firewood, which is the way of orchards in a war.
+
+  The deer park, crossed by the lines; no deer. The stable: no coach, no coach-horses, the lady having gone to her sister at Wells in her own coach and counted the horses first, so that the Committee cannot. Two old mares, a cart, harness. Valued, £5 12s.
+
+  ---
+
+  In the lady’s closet. A cushion, a pair of gloves, and a letter from Wells, from her sister’s husband, who sits on this Committee, dated the fourth day before the house was given up. I do not copy it. It was read, and folded, and put with the gloves, and the cellars that had powder for a fortnight came up the next morning, one at a time.
+
+  Sum of the goods, £364 8s. 6d. The house cost the Parliament a good deal more than that to take.
+
+  Memorandum, in August 1646. The lady has compounded at Goldsmiths’ Hall, at a sixth, and has her house again, the garden door unbricked at her own charge. Her sister’s husband sat on the Committee that set the fine. I have written many bargains in this county. That was the best of them, and I am still not certain whose.

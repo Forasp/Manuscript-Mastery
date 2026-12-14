@@ -1,0 +1,92 @@
+schema: 2
+id: qasida-of-the-lamp
+kind: book
+status: checked
+review: [arabic-reader]
+title: "The Qasida of the Lamp"
+title_original: "قصيدة المصباح"
+spine: "QASIDA · YUS"
+author: "Yusuf ibn Haddad al-Warraq, the Fifth Keeper"
+date: { year: null, display: "written in the Margin, in the Fifth Keeping" }
+
+stratum: 0
+class: 8
+division: 20
+mark: YUS
+form: ""
+
+language: arabic
+physical:
+  dimensions_cm: [24, 17, 2.5]
+  mass_kg: 0.55
+  binding: "dark brown goatskin over pasteboard with a fore-edge envelope flap, blind-tooled; cream paper with the house watermark, a blind-stamped open hand, in the lower margin of every leaf"
+  cover: "Dark brown goatskin, softly rubbed at the corners, with a blind-tooled almond-shaped medallion in the centre of the front board and a border of small stamped knots. A triangular flap folds from the back board over the fore-edge. A narrow paper label on the spine, lettered in faded green ink: QASIDA — YUS. A smudge of lamp-soot along the top edge."
+  condition: worn
+  colour: "dark brown"
+
+length: excerpt
+effects:
+  - kind: boon
+    id: grants
+    trigger: read_complete
+    params: { parts: [light, flame] }
+    note: "Yusuf’s way with a wick: attention, held past the point of feeling foolish."
+yield: { read: 3, shelve: 1 }
+clues: [C-15, C-02]
+teaches: [spell:kindle, reading-room:lamp-ends-reader-stays, reading-room:kindle-lights-lamps, reading-room:desk-faces-window]
+teaches_at: { "reading-room:desk-faces-window": 3, "reading-room:kindle-lights-lamps": 7, "spell:kindle": 7, "reading-room:lamp-ends-reader-stays": 12 }
+puzzles: [reading-room.lectern-case]
+room: reading-room
+tells: [imprint-checks]
+
+text: |
+  Stand with me a moment at the door of this long room, as the poets of the desert stood at the traces of a camp the tribe had struck.
+  Here is the long table, bare; here the one window, and the dust lying in its light like snow that no one has walked on.
+
+  Someone read here once. The chair keeps the shape of him, and there is a clean square in the dust of the table where a book lay open.
+  The book is gone, the reader is gone, and the dark has come in and sat down in his place.
+
+  The old poets wept at their ruins. I am a seller of paper, and I did not weep. I counted the bays, and there were six, and between each I set a bracket for a lamp. I turned the desk to face the window, as a reader’s desk should, and I went to find oil.
+
+  I came here from the street of the paper-sellers in Cairo, where I cut sheets by the ream and copied books for men who could pay, and for some who could not.
+  My letter was folded into a quire I had never bought. I followed it as a camel follows water it cannot yet smell, and the door was where the letter said.
+
+  Praise the lamp, which asks so little: a measure of oil, a wick of twisted cotton, a clay cup with a lip for the flame to lean on.
+  Praise its patience. It burns all night for a page it will never read.
+
+  The lamp is the oldest host. It opens its door before you knock. In its circle two strangers sit down together and are strangers no longer,
+  because they are bent over the same page.
+
+  ---
+
+  Now I will set down what I learned in this house: here a lamp may be lit without a coal, if the keeper’s attention is whole.
+
+  Trim the wick square, for a ragged wick burns ragged. Let the oil climb it, and watch it darken thread by thread, as a page darkens under the pen.
+  Then look at the tip of it as you would look up the road at evening for a guest you are expecting, when you cannot yet tell who it is, and want very much to know.
+  Hold that wanting. Do not blow on it; do not strike a flint; do not beg. Attend, and go on attending, past the point where you feel foolish,
+  and the wick will understand that it is waited for. It will answer, small and blue at first, and then gold.
+
+  It costs something. You will feel a little of your warmth go out of you into the flame. It is the price of every hospitality, and fair.
+
+  ---
+
+  Praise the reader, who comes to the lamp tired and goes away less tired, which no physician can promise.
+  Praise the reader who reads the dull book to its end because it has come so far to be read. God lengthen his nights and keep his oil from smoking.
+
+  Every book on these shelves walked out of its world as a traveller walks out of the last village, with no one behind it to call it home.
+  Here it is set down, and given oil, and given a chair. Nothing kept here is lost; it is only waiting to be found.
+
+  So when you leave this room, leave one lamp burning. The night will go, as nights go. The oil will go. The guests will rise and fold their cloaks and go home.
+  Books close, wicks gutter, the dark comes back to its chair; but the reader stays.
+marginalia:
+  - hand: green
+    after_paragraph: 9
+    appears_when: "ability:kindle & room_restored:vestibule:100"
+    clues: [C-04]
+    text: "Oil’s in the cupboard under the window. Don’t waste the good wicks on the passage."
+  - hand: flett
+    after_paragraph: 9
+    text: "Found it. You were right about the wicks."
+  - hand: green
+    after_paragraph: 11
+    text: "He’s right. Annoyingly."

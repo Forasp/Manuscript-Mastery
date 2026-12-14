@@ -1,0 +1,69 @@
+schema: 2
+id: a-copybook-of-the-schools
+kind: book
+status: draft
+title: "A Copybook of the Schools of the Ash"
+spine: "COPYBOOK"
+author: "a boy of the lower forms"
+date: { year: 1122, approx: true, display: "the Schools of the Ash, about the 1,170th year of the Fire" }
+
+stratum: 4
+class: 4
+division: 40
+mark: COP
+form: ""
+
+language: pyre-script
+physical:
+  dimensions_cm: [21, 16, 0.6]
+  mass_kg: 0.12
+  binding: "a copybook of twelve leaves of cheap grey paper stab-stitched into grey pasteboard like the First Reader’s, the teacher’s lines printed at the head of each page and a boy’s copies beneath, smudged and improving; COPYBOOK printed on the front and a boy’s mark drawn beside it, a fish; every edge browned and curling, a corner burned away and glowing at the break"
+  cover: "A thin grey copybook in cheap pasteboard, COPYBOOK printed across the front in plain black letters, and beside them, drawn hard in a boy’s ink, a fat fish with a round eye and too many fins. A smudge of thumb runs off the fish’s tail. Every edge is browned and curling, one corner is burned away, and the break glows a dull red."
+  condition: worn
+  colour: "grey"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: hot
+    trigger: carry
+    ends: counter:douse
+    note: "Too hot to hold, though it is only a copybook: the hand lets go at once, and it lies where it falls. Douse it, and it can be carried."
+yield: { read: 3, shelve: 1 }
+room: ash-stack
+tells: [hot]
+
+text: |
+  *Copy the line three times, and then write one of your own.* A good reader reads to the end. A good reader reads to the end. A good reader read to the end. *Mine:* My sister has the cough again and Mother has put her by the oven, and she is cross about it because she can’t see the street.
+
+  Ink is for the page and not for the fingers. Ink is for the page and not for the fingers. Ink is for the page and not for the fingurs. *Mine:* I have ink to the wrist again, and my sister says I look as if I had been drowning a pen. The teacher gave me a rag and said that a rag is a reader’s tool too. I do not think she meant it, but I have kept the rag.
+
+  Sit straight, and the letters sit straight. Sit straight, and the leters sit straight. Sit straight, and the letters sit straight. *Mine:* The goat next door ate the corner of our washing and Mother says it is the third time and she is going to speak to them about it. The goat looked pleased.
+
+  Read it slowly, and it stays with you. Read it slowley, and it stays with you. Read it slowly, and it stays with you. *Mine:* The teacher has new sandals and they squeak on the floor of the reading-hall, so we always know when she is coming, and she does not know we know.
+
+  Say the word before you write the word. Say the word before you write the word. Say the word before you write the word. *Mine:* The new boy from the Hill Road says his words differently from us, and the teacher made him say the whole line to the class, and then we all said it back his way. He went pink, and then he went proud. At the break he showed me his village on the wall-map, and it is very small and a long way up.
+
+  The lamp is for reading. The lamp is for reading. The lamp is for reading. *Mine:* My sister is better and back at the window, and she shouts at the goat, and the goat does not care. Mother says she is better because she is rude again.
+
+  We hold a book with both hands. We hold a book with both hands. We hold a book with both hands. *Mine:* Father says when he was in the lower forms the chest in the book room was full to the lid, and now you can see the bottom. I asked him what was in it then. He could not remember all of them, but he remembered the one about boats.
+
+  A leaf has two sides, and both are read. A leaf has two sides, and both are read. A leaf has two sides and both are read. *Mine:* Father let me carry the lantern down to the book room, and I saw the inside of the chest, which is lined with cedar and smells of a cupboard. There was one book lying in it, a small one, flat, as if it were asleep. Father said it was waiting for the Censor, and he put the lid down softly, the way you do at a bed.
+
+  Quiet hands, quick eyes. Quiet hands, quick eyes. Quiet hands, quick eyes. *Mine:* Today was brazier day and the Censor did not come, because of the river. The teacher lit the brazier anyway and burned nothing in it, and we sat round it in the court and were warm, and she told us about the river until it was time to go home.
+
+  Breathe, and then begin. Breathe, and then begin. Breathe and then begin. *Mine:* The whole school stood in the court for the Day of the Ships and sang the one about the harbour, and I did not know the second verse, so I moved my mouth. My sister says everybody does that, even the loud ones in front. I felt much better, and then I felt hungry, because it was a long song.
+
+  We give the book, and we say thank you. We give the book, and we say thank you. We give the book, and we say thank you. *Mine:* The teacher’s sandals have stopped squeaking. She says she put oil on them. Now we never know when she is coming, and she knows we don’t know. I think she did it on purpose.
+
+  Wait for the teacher’s finger. Wait for the teacher’s finger. Wait for the teachers finger. *Mine:* I read ahead of the teacher today, and she knew, because my lips go. She did not scold me. She only put her hand flat on my page and waited until the whole class had come to the place, and then she said that the end of a thing is no sooner for being looked at first. Mother said that sounded exactly like her.
+
+  The brazier is kept by the tender, and not by us. The brazier is kept by the tender, and not by us. The brazier is kept by the tender and not by us. *Mine:* Today I was let stand nearest the court door to hold it open for the Censor, and I held it the whole time, even when my arm got tired. She said thank you to me as she went by, which is what we say, but she said it to me. I did not know what to answer, so I said thank you back, and she smiled.
+
+  Each letter in its place, and a place for each letter. Each letter in its place, and a place for each letter. Each letter in its place, and a place for each letter. *Mine:* I can write the long letter at the end now without lifting the pen. The teacher put a mark by it. I showed my sister and she said it looked like the goat.
+
+  Copy it fair, and do not hurry the tail. Copy it fair, and do not hurry the tail. Copy it fare, and do not hurry the tail. *Mine:* I have been drawing the fish in the corner of every page, and the teacher found it and did not rub it out. She said that a boy who will copy a fish three times has the beginning of a hand. I asked whether a Censor ever has a fish of her own, and she said she had never met one who did not stop to look at one.
+
+  Finish the page, and then the next. Finish the page, and then the next. Finish the page, and the the next. *Mine:* My copybook is nearly full, and the teacher says that a done copybook goes up to the porch like everything else, and a new one is given. I did not want to send it. I asked whether I might read it through once more first, and she said that was the right thing to want, and that I might, and she stood by the door and waited while I did.
+
+  A good reader takes only what is given. A good reader takes only what is given. A good reader takes only what is given. *Mine:* When I am a Censor I will read slowly and only take the good ones.

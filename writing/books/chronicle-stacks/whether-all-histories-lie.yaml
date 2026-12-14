@@ -1,0 +1,120 @@
+schema: 2
+id: whether-all-histories-lie
+kind: book
+status: draft
+title: "Whether All Histories Lie: a Dialogue between an Antiquary and a Printer"
+spine: "HISTORIES LIE"
+author: "Anonymous (‘a Member of the Society’, says the title-page)"
+date: { year: 1712, display: "London, 1712" }
+
+stratum: 0
+class: 9
+division: 0
+mark: LIE
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [17, 10.5, 0.6]
+  mass_kg: 0.1
+  binding: "three thin octavos in drab paper boards with a printed paper label; a woodcut on each title-page of two men at a tavern table with a bottle between them; HISTORIES LIE on the label, and the part numeral in roman on a small paper plate at the head of the spine"
+  cover: "Thin boards covered in drab, oatmeal-coloured paper, soft at the corners and freckled with foxing. A small printed label on the front, slightly askew, reads WHETHER ALL HISTORIES LIE in a crowded old type. The edges are uncut and rough as a torn letter, and nobody has ever slit the last few leaves. A paper plate at the head of the spine for the numeral."
+  condition: sound
+  colour: "drab oatmeal"
+
+length: excerpt
+effects: []
+yield: { read: 2, shelve: 1 }
+room: chronicle-stacks
+tells: [imprint-checks]
+
+text: |
+  *At the Mitre in Fleet Street. An ANTIQUARY, with a charter in his pocket, and a PRINTER, with ink under his nails.*
+  PRINTER. I set Mr Ball’s history of the late reign in March, and Mr Coyle’s in June, and they have the same battle on different days.
+  ANTIQUARY. One of them is mistaken.
+  PRINTER. Both of them sold.
+  ANTIQUARY. That is not an argument.
+  PRINTER. Sir, in my trade it is the only one.
+
+  ANTIQUARY. Then I will give you one from mine. This charter is of the year 1189: two acres and a mill-pond granted to a priory that is now a cow-house. The monk who wrote it had no reason to lie about the day, for nobody would buy it. It is perfectly true.
+  PRINTER. It is perfectly dull.
+  ANTIQUARY. That is how you know.
+
+  PRINTER. Then the truest history is the one nobody reads.
+  ANTIQUARY. Very nearly. The monk wrote for the canons, and the canons could count acres. Mr Ball writes for Mr Ball’s subscribers, who cannot count anything, and want to be told they were right about the war.
+  PRINTER. Mr Coyle’s subscribers want to be told they were right about the other war.
+  ANTIQUARY. Is there another war?
+  PRINTER. There is when Mr Coyle writes it.
+
+  PRINTER. And your charter, sir: how do you know the monk did not forge it?
+  ANTIQUARY. By the hand, the wax and the Latin, all of which are of the year.
+  PRINTER. A forger who had the hand, the wax and the Latin would be a very good forger.
+  ANTIQUARY. He would, and he would also be a monk, and dead these five hundred years. We are acquainted with the breed. They forged for the priory against the neighbouring priory, and the neighbours forged back.
+
+  ---
+
+  ANTIQUARY. But you set them both. You must have seen where they differ.
+  PRINTER. Sir, a compositor does not read. He sets, letter by letter, backwards in the stick, and the sense goes past him like a cart. I could set the whole peerage in a fortnight and not know until the proof who had married whom.
+  ANTIQUARY. Then who reads the proof?
+  PRINTER. The author, who has already decided.
+
+  ANTIQUARY. Do your subscribers read what they buy?
+  PRINTER. They read the title-page, sir, which is where the author tells his lie about himself. *Faithfully collected. Impartially related. By a Gentleman who was present.*
+  ANTIQUARY. Was he?
+  PRINTER. He was in the next street, and was told by a man who was.
+
+  ANTIQUARY. I will confess that I have been mistaken in a charter myself, once. I dated a grant to the Conqueror’s time that was his son’s, the king’s name in the witnesses being the same in both.
+  PRINTER. How long before you found it?
+  ANTIQUARY. Nine years, and then by a stranger, at a dinner.
+  PRINTER. He was of the printer’s party.
+  ANTIQUARY. He was a grocer.
+
+  ANTIQUARY. I grant you Ball and Coyle; men take sides. But the day of a battle is not a side. There is a parish book somewhere, a churchwarden who wrote down what the bells were rung for.
+  PRINTER. There is. Mr Ball has read it, and Mr Coyle has read it, and the churchwarden wrote a seven like a one.
+  ANTIQUARY. Then the churchwarden is at fault.
+  PRINTER. The churchwarden is dead, and sold nothing.
+
+  ANTIQUARY. Have you no care for accuracy?
+  PRINTER. I have the errata, sir, a page at the back, where I put what I got wrong in the book, and the author what he got wrong in the world. Nobody reads that either.
+  ANTIQUARY. Then the errata is the most honest page in the volume.
+  PRINTER. And the least read, which is how it keeps its character.
+
+  ANTIQUARY. Ought a history to be written while the men are living?
+  PRINTER. They will be angry.
+  ANTIQUARY. Or after they are dead?
+  PRINTER. Then nobody can say if it is true, and the author may write what he pleases, and the subscribers, who are the grandchildren, may be pleased with it.
+  ANTIQUARY. So the best time to write a history is when it can be neither checked nor resented.
+  PRINTER. It is also, sir, the best time to print it.
+
+  PRINTER. The index is the one part of Mr Ball’s book I will swear to.
+  ANTIQUARY. Because it is alphabetical?
+  PRINTER. Because I made it myself in a week from the proofs, with no opinion in it at all. It is full of men he abused on page ninety and praised on page two hundred, and the reader who looks up either finds the other.
+
+  ANTIQUARY. You will drive me to say that nothing written can be trusted.
+  PRINTER. I will drive you no further than the bottle. But consider, sir: what do I print every year that nobody disputes? Not histories. Not sermons. Not the votes of the House.
+  ANTIQUARY. Proclamations?
+  PRINTER. Disputed in every alehouse in the kingdom. No: the almanac.
+
+  ---
+
+  ANTIQUARY. The almanac lies about the weather.
+  PRINTER. Freely, and everybody knows it, so nobody is deceived. But it does not lie about the days. It says the moon will be full on the ninth, and it is, and no subscriber has ever written to say he was of the other party.
+  ANTIQUARY. Because the moon is not of a party.
+  PRINTER. Not yet. Give Mr Coyle time.
+
+  ANTIQUARY. So your history is an almanac. Days and the moon, and no meaning.
+  PRINTER. The meaning the reader may put in for himself. I leave him a margin. Charge him for the days, and let him have the meaning gratis; he will value it about right.
+  ANTIQUARY. That is a printer’s philosophy.
+  PRINTER. It is a printer’s balance-sheet. I have not had the leisure for a philosophy.
+
+  PRINTER. One thing more, sir, before you take it to the Society. If you say that all histories lie, I shall print it, and it will be a history.
+  ANTIQUARY. Then it will lie.
+  PRINTER. Then it will sell, which is the only proof I trust.
+  ANTIQUARY. It is a paradox.
+  PRINTER. It is the paradox, sir, that has kept every printer in the kingdom in beer.
+
+  ANTIQUARY. I will put it to the Society on Wednesday, that all histories lie except the almanac.
+  PRINTER. Provisionally.
+  ANTIQUARY. Provisionally. And I will bring the charter again, for it is the only thing I have that is perfectly true.
+  PRINTER. Bring it. I will set it for you, and we will see whether it sells.
+  *Here they call for another bottle, and the reckoning, which they dispute.*

@@ -1,0 +1,395 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<scene format="3" name="Reading Room" speed_milli="1000">
+  <o name="Camera" pos="0 6000 14000" rot="0 0 0 1000" scale="1000">
+    <c n="Camera" enabled="1000" player="0" dist="14000" height="6000"/>
+  </o>
+  <o name="Environment" pos="0 0 0" rot="0 0 0 1000" scale="1000">
+    <c n="Environment" sky_r="20" sky_g="25" sky_b="45" sky_texture="" sky_tint_r="1000" sky_tint_g="1000" sky_tint_b="1000" ambient_r="320" ambient_g="360" ambient_b="520" ground_r="300" ground_g="220" ground_b="160" ambient="220" fog_r="70" fog_g="55" fog_b="45" fog_density="35" fog_start="4000" exposure="1250" shafts="0"/>
+  </o>
+  <o name="Moon" pos="0 20000 0" rot="-440 267 139 846" scale="1000">
+    <c n="Light" on="1000" intensity="350" col_r="600" col_g="700" col_b="1000" shadows="1000" shadow_distance="40000"/>
+  </o>
+  <o name="Floor" pos="0 -14000 0" rot="0 0 0 1000" scale="1000">
+    <c n="MeshRenderer" mesh="crate" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="14000" visible="1000" material="stone" cast_shadows="1000" variant="0"/>
+  </o>
+  <o name="Walls" pos="0 0 0" rot="0 0 0 1000" scale="1000">
+    <o name="Wall 1" pos="26000 -8000 0" rot="0 0 0 1000" scale="1000">
+      <c n="MeshRenderer" mesh="crate" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="14000" visible="1000" material="stone" cast_shadows="1000" variant="0"/>
+    </o>
+    <o name="Wall 2" pos="-26000 -8000 0" rot="0 0 0 1000" scale="1000">
+      <c n="MeshRenderer" mesh="crate" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="14000" visible="1000" material="stone" cast_shadows="1000" variant="0"/>
+    </o>
+    <o name="Wall 3" pos="0 -8000 26000" rot="0 0 0 1000" scale="1000">
+      <c n="MeshRenderer" mesh="crate" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="14000" visible="1000" material="stone" cast_shadows="1000" variant="0"/>
+    </o>
+    <o name="Wall 4" pos="0 -8000 -26000" rot="0 0 0 1000" scale="1000">
+      <c n="MeshRenderer" mesh="crate" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="14000" visible="1000" material="stone" cast_shadows="1000" variant="0"/>
+    </o>
+  </o>
+  <o name="Columns" pos="0 0 0" rot="0 0 0 1000" scale="1000">
+    <o name="Column 1" pos="-8000 3000 -8000" rot="0 0 0 1000" scale="1000">
+      <c n="MeshRenderer" mesh="pillar" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="3000" visible="1000" material="stone" cast_shadows="1000" variant="0"/>
+    </o>
+    <o name="Column 2" pos="8000 3000 -8000" rot="0 0 0 1000" scale="1000">
+      <c n="MeshRenderer" mesh="pillar" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="3000" visible="1000" material="stone" cast_shadows="1000" variant="0"/>
+    </o>
+    <o name="Column 3" pos="-8000 3000 8000" rot="0 0 0 1000" scale="1000">
+      <c n="MeshRenderer" mesh="pillar" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="3000" visible="1000" material="stone" cast_shadows="1000" variant="0"/>
+    </o>
+    <o name="Column 4" pos="8000 3000 8000" rot="0 0 0 1000" scale="1000">
+      <c n="MeshRenderer" mesh="pillar" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="3000" visible="1000" material="stone" cast_shadows="1000" variant="0"/>
+    </o>
+  </o>
+  <o name="Probe" pos="0 1500 -11800" rot="0 0 0 1000" scale="1000">
+    <c n="MeshRenderer" mesh="crate" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="1200" visible="1000" material="probe" cast_shadows="1000" variant="0"/>
+  </o>
+  <o name="Rune Stones" pos="0 0 0" rot="0 0 0 1000" scale="1000">
+    <o name="Rune 1" pos="-5000 1000 -9000" rot="0 0 0 1000" scale="1000">
+      <c n="MeshRenderer" mesh="crate" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="500" visible="1000" material="rune" cast_shadows="1000" variant="0"/>
+    </o>
+    <o name="Rune 2" pos="5000 1000 -9000" rot="0 0 0 1000" scale="1000">
+      <c n="MeshRenderer" mesh="crate" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="500" visible="1000" material="rune" cast_shadows="1000" variant="0"/>
+    </o>
+    <o name="Rune 3" pos="0 1000 9500" rot="0 0 0 1000" scale="1000">
+      <c n="MeshRenderer" mesh="crate" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="500" visible="1000" material="rune" cast_shadows="1000" variant="0"/>
+    </o>
+  </o>
+  <o name="Brass Orb" pos="2500 600 2500" rot="0 0 0 1000" scale="1000">
+    <c n="MeshRenderer" mesh="crate" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="600" visible="1000" material="brass" cast_shadows="1000" variant="0"/>
+  </o>
+  <o name="Iron-bound Chest" pos="-2500 700 2000" rot="0 0 0 1000" scale="1000">
+    <c n="MeshRenderer" mesh="lit_crate" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="700" visible="1000" material="" cast_shadows="1000" variant="0"/>
+  </o>
+  <o name="Books" pos="500 0 6000" rot="0 0 0 1000" scale="1000">
+    <o name="Book 1" pos="0 300 0" rot="0 0 0 1000" scale="1000">
+      <c n="MeshRenderer" mesh="crate" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="300" visible="1000" material="covers" cast_shadows="1000" variant="0"/>
+    </o>
+    <o name="Book 2" pos="700 300 0" rot="0 0 0 1000" scale="1000">
+      <c n="MeshRenderer" mesh="crate" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="300" visible="1000" material="covers" cast_shadows="1000" variant="1000"/>
+    </o>
+    <o name="Book 3" pos="1400 300 0" rot="0 0 0 1000" scale="1000">
+      <c n="MeshRenderer" mesh="crate" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="300" visible="1000" material="covers" cast_shadows="1000" variant="2000"/>
+    </o>
+    <o name="Book 4" pos="2100 300 0" rot="0 0 0 1000" scale="1000">
+      <c n="MeshRenderer" mesh="crate" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="300" visible="1000" material="covers" cast_shadows="1000" variant="3000"/>
+    </o>
+  </o>
+  <o name="Candles" pos="0 0 0" rot="0 0 0 1000" scale="1000">
+    <o name="Candle 1" pos="9500 0 0" rot="0 0 0 1000" scale="1000">
+      <o name="Pedestal" pos="0 450 0" rot="0 0 0 1000" scale="1000">
+        <c n="MeshRenderer" mesh="crate" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="450" visible="1000" material="stone" cast_shadows="1000" variant="0"/>
+      </o>
+      <o name="Stick" pos="0 1050 0" rot="0 0 0 1000" scale="1000">
+        <c n="MeshRenderer" mesh="pillar" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="150" visible="1000" material="wax" cast_shadows="0" variant="0"/>
+      </o>
+      <o name="Flame" pos="0 1330 0" rot="0 0 0 1000" scale="1000">
+        <c n="MeshRenderer" mesh="pillar" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="100" visible="1000" material="flame" cast_shadows="0" variant="0"/>
+        <c n="PointLight" on="1000" intensity="2200" col_r="1000" col_g="680" col_b="400" range="5000" flicker="250" flicker_speed="6000" shadows="1000" bounce="300"/>
+      </o>
+    </o>
+    <o name="Candle 2" pos="8559 0 4122" rot="0 0 0 1000" scale="1000">
+      <o name="Pedestal" pos="0 450 0" rot="0 0 0 1000" scale="1000">
+        <c n="MeshRenderer" mesh="crate" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="450" visible="1000" material="stone" cast_shadows="1000" variant="0"/>
+      </o>
+      <o name="Stick" pos="0 1050 0" rot="0 0 0 1000" scale="1000">
+        <c n="MeshRenderer" mesh="pillar" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="150" visible="1000" material="wax" cast_shadows="0" variant="0"/>
+      </o>
+      <o name="Flame" pos="0 1330 0" rot="0 0 0 1000" scale="1000">
+        <c n="MeshRenderer" mesh="pillar" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="100" visible="1000" material="flame" cast_shadows="0" variant="0"/>
+        <c n="PointLight" on="1000" intensity="2200" col_r="1000" col_g="680" col_b="400" range="5000" flicker="250" flicker_speed="7000" shadows="1000" bounce="300"/>
+      </o>
+    </o>
+    <o name="Candle 3" pos="5923 0 7427" rot="0 0 0 1000" scale="1000">
+      <o name="Pedestal" pos="0 450 0" rot="0 0 0 1000" scale="1000">
+        <c n="MeshRenderer" mesh="crate" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="450" visible="1000" material="stone" cast_shadows="1000" variant="0"/>
+      </o>
+      <o name="Stick" pos="0 1050 0" rot="0 0 0 1000" scale="1000">
+        <c n="MeshRenderer" mesh="pillar" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="150" visible="1000" material="wax" cast_shadows="0" variant="0"/>
+      </o>
+      <o name="Flame" pos="0 1330 0" rot="0 0 0 1000" scale="1000">
+        <c n="MeshRenderer" mesh="pillar" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="100" visible="1000" material="flame" cast_shadows="0" variant="0"/>
+        <c n="PointLight" on="1000" intensity="2200" col_r="1000" col_g="680" col_b="400" range="5000" flicker="250" flicker_speed="8000" shadows="1000" bounce="300"/>
+      </o>
+    </o>
+    <o name="Candle 4" pos="2114 0 9262" rot="0 0 0 1000" scale="1000">
+      <o name="Pedestal" pos="0 450 0" rot="0 0 0 1000" scale="1000">
+        <c n="MeshRenderer" mesh="crate" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="450" visible="1000" material="stone" cast_shadows="1000" variant="0"/>
+      </o>
+      <o name="Stick" pos="0 1050 0" rot="0 0 0 1000" scale="1000">
+        <c n="MeshRenderer" mesh="pillar" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="150" visible="1000" material="wax" cast_shadows="0" variant="0"/>
+      </o>
+      <o name="Flame" pos="0 1330 0" rot="0 0 0 1000" scale="1000">
+        <c n="MeshRenderer" mesh="pillar" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="100" visible="1000" material="flame" cast_shadows="0" variant="0"/>
+        <c n="PointLight" on="1000" intensity="2200" col_r="1000" col_g="680" col_b="400" range="5000" flicker="250" flicker_speed="9000" shadows="1000" bounce="300"/>
+      </o>
+    </o>
+    <o name="Candle 5" pos="-2114 0 9262" rot="0 0 0 1000" scale="1000">
+      <o name="Pedestal" pos="0 450 0" rot="0 0 0 1000" scale="1000">
+        <c n="MeshRenderer" mesh="crate" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="450" visible="1000" material="stone" cast_shadows="1000" variant="0"/>
+      </o>
+      <o name="Stick" pos="0 1050 0" rot="0 0 0 1000" scale="1000">
+        <c n="MeshRenderer" mesh="pillar" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="150" visible="1000" material="wax" cast_shadows="0" variant="0"/>
+      </o>
+      <o name="Flame" pos="0 1330 0" rot="0 0 0 1000" scale="1000">
+        <c n="MeshRenderer" mesh="pillar" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="100" visible="1000" material="flame" cast_shadows="0" variant="0"/>
+        <c n="PointLight" on="1000" intensity="2200" col_r="1000" col_g="680" col_b="400" range="5000" flicker="250" flicker_speed="10000" shadows="1000" bounce="300"/>
+      </o>
+    </o>
+    <o name="Candle 6" pos="-5923 0 7427" rot="0 0 0 1000" scale="1000">
+      <o name="Pedestal" pos="0 450 0" rot="0 0 0 1000" scale="1000">
+        <c n="MeshRenderer" mesh="crate" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="450" visible="1000" material="stone" cast_shadows="1000" variant="0"/>
+      </o>
+      <o name="Stick" pos="0 1050 0" rot="0 0 0 1000" scale="1000">
+        <c n="MeshRenderer" mesh="pillar" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="150" visible="1000" material="wax" cast_shadows="0" variant="0"/>
+      </o>
+      <o name="Flame" pos="0 1330 0" rot="0 0 0 1000" scale="1000">
+        <c n="MeshRenderer" mesh="pillar" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="100" visible="1000" material="flame" cast_shadows="0" variant="0"/>
+        <c n="PointLight" on="1000" intensity="2200" col_r="1000" col_g="680" col_b="400" range="5000" flicker="250" flicker_speed="6000" shadows="1000" bounce="300"/>
+      </o>
+    </o>
+    <o name="Candle 7" pos="-8559 0 4122" rot="0 0 0 1000" scale="1000">
+      <o name="Pedestal" pos="0 450 0" rot="0 0 0 1000" scale="1000">
+        <c n="MeshRenderer" mesh="crate" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="450" visible="1000" material="stone" cast_shadows="1000" variant="0"/>
+      </o>
+      <o name="Stick" pos="0 1050 0" rot="0 0 0 1000" scale="1000">
+        <c n="MeshRenderer" mesh="pillar" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="150" visible="1000" material="wax" cast_shadows="0" variant="0"/>
+      </o>
+      <o name="Flame" pos="0 1330 0" rot="0 0 0 1000" scale="1000">
+        <c n="MeshRenderer" mesh="pillar" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="100" visible="1000" material="flame" cast_shadows="0" variant="0"/>
+        <c n="PointLight" on="1000" intensity="2200" col_r="1000" col_g="680" col_b="400" range="5000" flicker="250" flicker_speed="7000" shadows="1000" bounce="300"/>
+      </o>
+    </o>
+    <o name="Candle 8" pos="-9500 0 0" rot="0 0 0 1000" scale="1000">
+      <o name="Pedestal" pos="0 450 0" rot="0 0 0 1000" scale="1000">
+        <c n="MeshRenderer" mesh="crate" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="450" visible="1000" material="stone" cast_shadows="1000" variant="0"/>
+      </o>
+      <o name="Stick" pos="0 1050 0" rot="0 0 0 1000" scale="1000">
+        <c n="MeshRenderer" mesh="pillar" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="150" visible="1000" material="wax" cast_shadows="0" variant="0"/>
+      </o>
+      <o name="Flame" pos="0 1330 0" rot="0 0 0 1000" scale="1000">
+        <c n="MeshRenderer" mesh="pillar" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="100" visible="1000" material="flame" cast_shadows="0" variant="0"/>
+        <c n="PointLight" on="1000" intensity="2200" col_r="1000" col_g="680" col_b="400" range="5000" flicker="250" flicker_speed="8000" shadows="1000" bounce="300"/>
+      </o>
+    </o>
+    <o name="Candle 9" pos="-8559 0 -4122" rot="0 0 0 1000" scale="1000">
+      <o name="Pedestal" pos="0 450 0" rot="0 0 0 1000" scale="1000">
+        <c n="MeshRenderer" mesh="crate" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="450" visible="1000" material="stone" cast_shadows="1000" variant="0"/>
+      </o>
+      <o name="Stick" pos="0 1050 0" rot="0 0 0 1000" scale="1000">
+        <c n="MeshRenderer" mesh="pillar" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="150" visible="1000" material="wax" cast_shadows="0" variant="0"/>
+      </o>
+      <o name="Flame" pos="0 1330 0" rot="0 0 0 1000" scale="1000">
+        <c n="MeshRenderer" mesh="pillar" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="100" visible="1000" material="flame" cast_shadows="0" variant="0"/>
+        <c n="PointLight" on="1000" intensity="2200" col_r="1000" col_g="680" col_b="400" range="5000" flicker="250" flicker_speed="9000" shadows="1000" bounce="300"/>
+      </o>
+    </o>
+    <o name="Candle 10" pos="-5923 0 -7427" rot="0 0 0 1000" scale="1000">
+      <o name="Pedestal" pos="0 450 0" rot="0 0 0 1000" scale="1000">
+        <c n="MeshRenderer" mesh="crate" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="450" visible="1000" material="stone" cast_shadows="1000" variant="0"/>
+      </o>
+      <o name="Stick" pos="0 1050 0" rot="0 0 0 1000" scale="1000">
+        <c n="MeshRenderer" mesh="pillar" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="150" visible="1000" material="wax" cast_shadows="0" variant="0"/>
+      </o>
+      <o name="Flame" pos="0 1330 0" rot="0 0 0 1000" scale="1000">
+        <c n="MeshRenderer" mesh="pillar" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="100" visible="1000" material="flame" cast_shadows="0" variant="0"/>
+        <c n="PointLight" on="1000" intensity="2200" col_r="1000" col_g="680" col_b="400" range="5000" flicker="250" flicker_speed="10000" shadows="1000" bounce="300"/>
+      </o>
+    </o>
+    <o name="Candle 11" pos="-2114 0 -9262" rot="0 0 0 1000" scale="1000">
+      <o name="Pedestal" pos="0 450 0" rot="0 0 0 1000" scale="1000">
+        <c n="MeshRenderer" mesh="crate" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="450" visible="1000" material="stone" cast_shadows="1000" variant="0"/>
+      </o>
+      <o name="Stick" pos="0 1050 0" rot="0 0 0 1000" scale="1000">
+        <c n="MeshRenderer" mesh="pillar" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="150" visible="1000" material="wax" cast_shadows="0" variant="0"/>
+      </o>
+      <o name="Flame" pos="0 1330 0" rot="0 0 0 1000" scale="1000">
+        <c n="MeshRenderer" mesh="pillar" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="100" visible="1000" material="flame" cast_shadows="0" variant="0"/>
+        <c n="PointLight" on="1000" intensity="2200" col_r="1000" col_g="680" col_b="400" range="5000" flicker="250" flicker_speed="6000" shadows="1000" bounce="300"/>
+      </o>
+    </o>
+    <o name="Candle 12" pos="2114 0 -9262" rot="0 0 0 1000" scale="1000">
+      <o name="Pedestal" pos="0 450 0" rot="0 0 0 1000" scale="1000">
+        <c n="MeshRenderer" mesh="crate" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="450" visible="1000" material="stone" cast_shadows="1000" variant="0"/>
+      </o>
+      <o name="Stick" pos="0 1050 0" rot="0 0 0 1000" scale="1000">
+        <c n="MeshRenderer" mesh="pillar" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="150" visible="1000" material="wax" cast_shadows="0" variant="0"/>
+      </o>
+      <o name="Flame" pos="0 1330 0" rot="0 0 0 1000" scale="1000">
+        <c n="MeshRenderer" mesh="pillar" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="100" visible="1000" material="flame" cast_shadows="0" variant="0"/>
+        <c n="PointLight" on="1000" intensity="2200" col_r="1000" col_g="680" col_b="400" range="5000" flicker="250" flicker_speed="7000" shadows="1000" bounce="300"/>
+      </o>
+    </o>
+    <o name="Candle 13" pos="5923 0 -7427" rot="0 0 0 1000" scale="1000">
+      <o name="Pedestal" pos="0 450 0" rot="0 0 0 1000" scale="1000">
+        <c n="MeshRenderer" mesh="crate" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="450" visible="1000" material="stone" cast_shadows="1000" variant="0"/>
+      </o>
+      <o name="Stick" pos="0 1050 0" rot="0 0 0 1000" scale="1000">
+        <c n="MeshRenderer" mesh="pillar" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="150" visible="1000" material="wax" cast_shadows="0" variant="0"/>
+      </o>
+      <o name="Flame" pos="0 1330 0" rot="0 0 0 1000" scale="1000">
+        <c n="MeshRenderer" mesh="pillar" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="100" visible="1000" material="flame" cast_shadows="0" variant="0"/>
+        <c n="PointLight" on="1000" intensity="2200" col_r="1000" col_g="680" col_b="400" range="5000" flicker="250" flicker_speed="8000" shadows="1000" bounce="300"/>
+      </o>
+    </o>
+    <o name="Candle 14" pos="8559 0 -4122" rot="0 0 0 1000" scale="1000">
+      <o name="Pedestal" pos="0 450 0" rot="0 0 0 1000" scale="1000">
+        <c n="MeshRenderer" mesh="crate" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="450" visible="1000" material="stone" cast_shadows="1000" variant="0"/>
+      </o>
+      <o name="Stick" pos="0 1050 0" rot="0 0 0 1000" scale="1000">
+        <c n="MeshRenderer" mesh="pillar" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="150" visible="1000" material="wax" cast_shadows="0" variant="0"/>
+      </o>
+      <o name="Flame" pos="0 1330 0" rot="0 0 0 1000" scale="1000">
+        <c n="MeshRenderer" mesh="pillar" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="100" visible="1000" material="flame" cast_shadows="0" variant="0"/>
+        <c n="PointLight" on="1000" intensity="2200" col_r="1000" col_g="680" col_b="400" range="5000" flicker="250" flicker_speed="9000" shadows="1000" bounce="300"/>
+      </o>
+    </o>
+    <o name="Candle 15" pos="4280 0 1391" rot="0 0 0 1000" scale="1000">
+      <o name="Pedestal" pos="0 450 0" rot="0 0 0 1000" scale="1000">
+        <c n="MeshRenderer" mesh="crate" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="450" visible="1000" material="stone" cast_shadows="1000" variant="0"/>
+      </o>
+      <o name="Stick" pos="0 1050 0" rot="0 0 0 1000" scale="1000">
+        <c n="MeshRenderer" mesh="pillar" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="150" visible="1000" material="wax" cast_shadows="0" variant="0"/>
+      </o>
+      <o name="Flame" pos="0 1330 0" rot="0 0 0 1000" scale="1000">
+        <c n="MeshRenderer" mesh="pillar" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="100" visible="1000" material="flame" cast_shadows="0" variant="0"/>
+        <c n="PointLight" on="1000" intensity="2200" col_r="1000" col_g="680" col_b="400" range="5000" flicker="250" flicker_speed="10000" shadows="1000" bounce="300"/>
+      </o>
+    </o>
+    <o name="Candle 16" pos="2645 0 3641" rot="0 0 0 1000" scale="1000">
+      <o name="Pedestal" pos="0 450 0" rot="0 0 0 1000" scale="1000">
+        <c n="MeshRenderer" mesh="crate" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="450" visible="1000" material="stone" cast_shadows="1000" variant="0"/>
+      </o>
+      <o name="Stick" pos="0 1050 0" rot="0 0 0 1000" scale="1000">
+        <c n="MeshRenderer" mesh="pillar" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="150" visible="1000" material="wax" cast_shadows="0" variant="0"/>
+      </o>
+      <o name="Flame" pos="0 1330 0" rot="0 0 0 1000" scale="1000">
+        <c n="MeshRenderer" mesh="pillar" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="100" visible="1000" material="flame" cast_shadows="0" variant="0"/>
+        <c n="PointLight" on="1000" intensity="2200" col_r="1000" col_g="680" col_b="400" range="5000" flicker="250" flicker_speed="6000" shadows="1000" bounce="300"/>
+      </o>
+    </o>
+    <o name="Candle 17" pos="0 0 4500" rot="0 0 0 1000" scale="1000">
+      <o name="Pedestal" pos="0 450 0" rot="0 0 0 1000" scale="1000">
+        <c n="MeshRenderer" mesh="crate" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="450" visible="1000" material="stone" cast_shadows="1000" variant="0"/>
+      </o>
+      <o name="Stick" pos="0 1050 0" rot="0 0 0 1000" scale="1000">
+        <c n="MeshRenderer" mesh="pillar" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="150" visible="1000" material="wax" cast_shadows="0" variant="0"/>
+      </o>
+      <o name="Flame" pos="0 1330 0" rot="0 0 0 1000" scale="1000">
+        <c n="MeshRenderer" mesh="pillar" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="100" visible="1000" material="flame" cast_shadows="0" variant="0"/>
+        <c n="PointLight" on="1000" intensity="2200" col_r="1000" col_g="680" col_b="400" range="5000" flicker="250" flicker_speed="7000" shadows="1000" bounce="300"/>
+      </o>
+    </o>
+    <o name="Candle 18" pos="-2645 0 3641" rot="0 0 0 1000" scale="1000">
+      <o name="Pedestal" pos="0 450 0" rot="0 0 0 1000" scale="1000">
+        <c n="MeshRenderer" mesh="crate" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="450" visible="1000" material="stone" cast_shadows="1000" variant="0"/>
+      </o>
+      <o name="Stick" pos="0 1050 0" rot="0 0 0 1000" scale="1000">
+        <c n="MeshRenderer" mesh="pillar" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="150" visible="1000" material="wax" cast_shadows="0" variant="0"/>
+      </o>
+      <o name="Flame" pos="0 1330 0" rot="0 0 0 1000" scale="1000">
+        <c n="MeshRenderer" mesh="pillar" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="100" visible="1000" material="flame" cast_shadows="0" variant="0"/>
+        <c n="PointLight" on="1000" intensity="2200" col_r="1000" col_g="680" col_b="400" range="5000" flicker="250" flicker_speed="8000" shadows="1000" bounce="300"/>
+      </o>
+    </o>
+    <o name="Candle 19" pos="-4280 0 1391" rot="0 0 0 1000" scale="1000">
+      <o name="Pedestal" pos="0 450 0" rot="0 0 0 1000" scale="1000">
+        <c n="MeshRenderer" mesh="crate" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="450" visible="1000" material="stone" cast_shadows="1000" variant="0"/>
+      </o>
+      <o name="Stick" pos="0 1050 0" rot="0 0 0 1000" scale="1000">
+        <c n="MeshRenderer" mesh="pillar" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="150" visible="1000" material="wax" cast_shadows="0" variant="0"/>
+      </o>
+      <o name="Flame" pos="0 1330 0" rot="0 0 0 1000" scale="1000">
+        <c n="MeshRenderer" mesh="pillar" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="100" visible="1000" material="flame" cast_shadows="0" variant="0"/>
+        <c n="PointLight" on="1000" intensity="2200" col_r="1000" col_g="680" col_b="400" range="5000" flicker="250" flicker_speed="9000" shadows="1000" bounce="300"/>
+      </o>
+    </o>
+    <o name="Candle 20" pos="-4280 0 -1391" rot="0 0 0 1000" scale="1000">
+      <o name="Pedestal" pos="0 450 0" rot="0 0 0 1000" scale="1000">
+        <c n="MeshRenderer" mesh="crate" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="450" visible="1000" material="stone" cast_shadows="1000" variant="0"/>
+      </o>
+      <o name="Stick" pos="0 1050 0" rot="0 0 0 1000" scale="1000">
+        <c n="MeshRenderer" mesh="pillar" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="150" visible="1000" material="wax" cast_shadows="0" variant="0"/>
+      </o>
+      <o name="Flame" pos="0 1330 0" rot="0 0 0 1000" scale="1000">
+        <c n="MeshRenderer" mesh="pillar" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="100" visible="1000" material="flame" cast_shadows="0" variant="0"/>
+        <c n="PointLight" on="1000" intensity="2200" col_r="1000" col_g="680" col_b="400" range="5000" flicker="250" flicker_speed="10000" shadows="1000" bounce="300"/>
+      </o>
+    </o>
+    <o name="Candle 21" pos="-2645 0 -3641" rot="0 0 0 1000" scale="1000">
+      <o name="Pedestal" pos="0 450 0" rot="0 0 0 1000" scale="1000">
+        <c n="MeshRenderer" mesh="crate" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="450" visible="1000" material="stone" cast_shadows="1000" variant="0"/>
+      </o>
+      <o name="Stick" pos="0 1050 0" rot="0 0 0 1000" scale="1000">
+        <c n="MeshRenderer" mesh="pillar" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="150" visible="1000" material="wax" cast_shadows="0" variant="0"/>
+      </o>
+      <o name="Flame" pos="0 1330 0" rot="0 0 0 1000" scale="1000">
+        <c n="MeshRenderer" mesh="pillar" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="100" visible="1000" material="flame" cast_shadows="0" variant="0"/>
+        <c n="PointLight" on="1000" intensity="2200" col_r="1000" col_g="680" col_b="400" range="5000" flicker="250" flicker_speed="6000" shadows="1000" bounce="300"/>
+      </o>
+    </o>
+    <o name="Candle 22" pos="0 0 -4500" rot="0 0 0 1000" scale="1000">
+      <o name="Pedestal" pos="0 450 0" rot="0 0 0 1000" scale="1000">
+        <c n="MeshRenderer" mesh="crate" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="450" visible="1000" material="stone" cast_shadows="1000" variant="0"/>
+      </o>
+      <o name="Stick" pos="0 1050 0" rot="0 0 0 1000" scale="1000">
+        <c n="MeshRenderer" mesh="pillar" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="150" visible="1000" material="wax" cast_shadows="0" variant="0"/>
+      </o>
+      <o name="Flame" pos="0 1330 0" rot="0 0 0 1000" scale="1000">
+        <c n="MeshRenderer" mesh="pillar" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="100" visible="1000" material="flame" cast_shadows="0" variant="0"/>
+        <c n="PointLight" on="1000" intensity="2200" col_r="1000" col_g="680" col_b="400" range="5000" flicker="250" flicker_speed="7000" shadows="1000" bounce="300"/>
+      </o>
+    </o>
+    <o name="Candle 23" pos="2645 0 -3641" rot="0 0 0 1000" scale="1000">
+      <o name="Pedestal" pos="0 450 0" rot="0 0 0 1000" scale="1000">
+        <c n="MeshRenderer" mesh="crate" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="450" visible="1000" material="stone" cast_shadows="1000" variant="0"/>
+      </o>
+      <o name="Stick" pos="0 1050 0" rot="0 0 0 1000" scale="1000">
+        <c n="MeshRenderer" mesh="pillar" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="150" visible="1000" material="wax" cast_shadows="0" variant="0"/>
+      </o>
+      <o name="Flame" pos="0 1330 0" rot="0 0 0 1000" scale="1000">
+        <c n="MeshRenderer" mesh="pillar" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="100" visible="1000" material="flame" cast_shadows="0" variant="0"/>
+        <c n="PointLight" on="1000" intensity="2200" col_r="1000" col_g="680" col_b="400" range="5000" flicker="250" flicker_speed="8000" shadows="1000" bounce="300"/>
+      </o>
+    </o>
+    <o name="Candle 24" pos="4280 0 -1391" rot="0 0 0 1000" scale="1000">
+      <o name="Pedestal" pos="0 450 0" rot="0 0 0 1000" scale="1000">
+        <c n="MeshRenderer" mesh="crate" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="450" visible="1000" material="stone" cast_shadows="1000" variant="0"/>
+      </o>
+      <o name="Stick" pos="0 1050 0" rot="0 0 0 1000" scale="1000">
+        <c n="MeshRenderer" mesh="pillar" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="150" visible="1000" material="wax" cast_shadows="0" variant="0"/>
+      </o>
+      <o name="Flame" pos="0 1330 0" rot="0 0 0 1000" scale="1000">
+        <c n="MeshRenderer" mesh="pillar" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="100" visible="1000" material="flame" cast_shadows="0" variant="0"/>
+        <c n="PointLight" on="1000" intensity="2200" col_r="1000" col_g="680" col_b="400" range="5000" flicker="250" flicker_speed="9000" shadows="1000" bounce="300"/>
+      </o>
+    </o>
+  </o>
+  <o name="Hearth" pos="0 800 -10500" rot="0 0 0 1000" scale="1000">
+    <c n="PointLight" on="1000" intensity="5000" col_r="1000" col_g="500" col_b="200" range="11000" flicker="150" flicker_speed="3000" shadows="1000" bounce="400"/>
+  </o>
+  <o name="Sconces" pos="0 0 0" rot="0 0 0 1000" scale="1000">
+    <o name="Sconce 1" pos="-11500 4500 0" rot="-406 -579 -406 579" scale="1000">
+      <c n="SpotLight" on="1000" intensity="4000" col_r="1000" col_g="850" col_b="650" range="9000" flicker="0" flicker_speed="6000" shadows="0" bounce="100" inner_angle="18000" outer_angle="34000"/>
+    </o>
+    <o name="Sconce 2" pos="11500 4500 0" rot="-406 579 406 579" scale="1000">
+      <c n="SpotLight" on="1000" intensity="4000" col_r="1000" col_g="850" col_b="650" range="9000" flicker="0" flicker_speed="6000" shadows="0" bounce="100" inner_angle="18000" outer_angle="34000"/>
+    </o>
+    <o name="Sconce 3" pos="0 4500 11500" rot="-574 0 0 819" scale="1000">
+      <c n="SpotLight" on="1000" intensity="4000" col_r="1000" col_g="850" col_b="650" range="9000" flicker="0" flicker_speed="6000" shadows="0" bounce="100" inner_angle="18000" outer_angle="34000"/>
+    </o>
+    <o name="Sconce 4" pos="6000 4500 -11500" rot="0 819 574 0" scale="1000">
+      <c n="SpotLight" on="1000" intensity="4000" col_r="1000" col_g="850" col_b="650" range="9000" flicker="0" flicker_speed="6000" shadows="0" bounce="100" inner_angle="18000" outer_angle="34000"/>
+    </o>
+  </o>
+  <o name="Fill" pos="0 0 0" rot="0 0 0 1000" scale="1000">
+    <o name="Fill 1" pos="-6000 3000 0" rot="0 0 0 1000" scale="1000">
+      <c n="PointLight" on="1000" intensity="500" col_r="700" col_g="750" col_b="1000" range="8000" flicker="0" flicker_speed="6000" shadows="0" bounce="0"/>
+    </o>
+    <o name="Fill 2" pos="6000 3000 0" rot="0 0 0 1000" scale="1000">
+      <c n="PointLight" on="1000" intensity="500" col_r="700" col_g="750" col_b="1000" range="8000" flicker="0" flicker_speed="6000" shadows="0" bounce="0"/>
+    </o>
+    <o name="Fill 3" pos="0 3000 -6000" rot="0 0 0 1000" scale="1000">
+      <c n="PointLight" on="1000" intensity="500" col_r="700" col_g="750" col_b="1000" range="8000" flicker="0" flicker_speed="6000" shadows="0" bounce="0"/>
+    </o>
+  </o>
+</scene>

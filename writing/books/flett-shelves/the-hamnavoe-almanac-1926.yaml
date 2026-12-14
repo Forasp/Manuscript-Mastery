@@ -1,0 +1,48 @@
+schema: 2
+id: the-hamnavoe-almanac-1926
+kind: book
+status: draft
+review: [orcadian-reader]
+title: "The Hamnavoe Almanac and Tide-Book for 1926"
+spine: "1926 · HAMNAVOE ALMANAC"
+author: "Anonymous"
+date: { year: 1926, display: "Stromness, 1926" }
+
+stratum: 0
+class: 5
+division: 35
+mark: HAM
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [17, 11, 0.6]
+  mass_kg: 0.09
+  binding: "a house fair copy: plain sea-grey cloth over thin boards, the open-hand watermark in every leaf; set page for page as the original paper-covered almanac was, its tide columns and its boxed advertisements reproduced in the house’s plain print"
+  cover: "A small, thin board in sea-grey cloth, new, with square sharp corners, the size of a pocket-book. Stamped in small plain capitals: THE HAMNAVOE ALMANAC AND TIDE-BOOK. Beneath, the price the original asked, kept by the copyist: TWOPENCE. At the foot of the spine, larger than the rest, the year: 1926."
+  condition: pristine
+  colour: "sea grey"
+
+length: fragment
+yield: { read: 1, shelve: 1 }
+room: flett-shelves
+tells: [imprint-checks]
+
+text: |
+  *The Hamnavoe Almanac and Tide-Book for 1926. Printed at Stromness. Twopence.*
+
+  **High Water at Stromness.** January. Fri 1st, 6.12 and 6.38. Sat 2nd, 6.55 and 7.20. Sun 3rd, 7.40 and 8.04. *Strangers in Hoy Sound will please remember that the tide was here first.*
+
+  **Markets and Shows.** The Lammas Market, Kirkwall: Tuesday 10th August. Cattle and horse sales at the marts as advertised.
+
+  **The Mail Steamer** leaves the Pier Head for Scrabster at 9 a.m., Sundays excepted, and returns the same afternoon, weather permitting.
+
+  **The Weather.** The compiler has lived in Stromness fifty years and offers no forecast. Visitors may expect some.
+
+  ---
+
+  PARAFFIN, WICKS AND LAMP-GLASSES, at the Sound View Stores. Orders taken for the lights.
+
+  OILSKINS AND SEA-BOOTS, made to measure and mended. Victoria Street.
+
+  BERE BANNOCKS fresh daily. Hoy Sound Bakery.

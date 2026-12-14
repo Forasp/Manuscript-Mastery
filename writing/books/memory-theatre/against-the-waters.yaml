@@ -1,0 +1,70 @@
+schema: 2
+id: against-the-waters
+kind: book
+status: draft
+review: [occitan-reader]
+title: "Against the Waters: an Art of Memory for Pleaders before the Court of Love, by an Advocate of the Capitole"
+title_original: "Contra las aigas"
+spine: "AIGAS"
+author: "Bernat de Lanta, advocate of the Court of Love"
+date: { year: 1593, display: "Toulouse, 1593 (the three hundred and eightieth year since Muret)" }
+
+stratum: 2
+divergence: { year: 1213, point: "The battle at Muret in 1213 goes the other way, and Toulouse keeps its counts, its tongue and its courts of love, which become its courts of law." }
+class: 1
+division: 40
+mark: LAN
+form: ""
+
+language: occitan
+rewrite_of: waters-for-pleaders
+physical:
+  dimensions_cm: [16, 10.5, 1.1]
+  mass_kg: 0.16
+  binding: "a slim book in russet calf over pasteboard, blind-ruled, a small pair of scales tooled in blind on the front, the leaves printed in a round Toulouse type with a colophon dated in the years since Muret; AIGAS in gilt on the spine with an edition star, and the part number in arabic on a small plate at the head of the spine"
+  cover: "Smooth russet calf, the warm red-brown of a roof tile, ruled round the edges with a single blind line. At the centre of the front board a small pair of scales is tooled in blind, the pans level, so faint it shows only when the light falls across it. The spine is lettered AIGAS in gilt beside a small gilt star, with the part number on a plate at its head. The corners are rubbed pale, and nothing has ever been spilled on it."
+  condition: sound
+  colour: "russet"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: memory-theatre
+tells: [imprint-wrong]
+
+text: |
+  *To the juniors at the bar of the Court of Love, which sits in the Capitole on Tuesdays and Fridays, under the Count, in the three hundred and eightieth year since Muret.* Here is the only art of memory a pleader needs. It is the rhyme. Everything else is sold by the Daurade at four sous, and I have bought all of it.
+
+  The Court hears no plea except in verse, and a plea of forty lines cannot be carried by force of will. It is carried by its rhymes. Set each argument on a rhyme and the rhyme will bring the argument up behind it, as a well-chain brings up the next link. Lose the argument, keep the rhyme, and you have lost nothing.
+
+  Build the plea stanza by stanza, and choose the rhymes before the arguments. Our bar pleads as the old makers sang, the same rhyme-sounds held through every stanza, so the whole plea hangs on four or five sounds. Get those by heart in the morning. By the afternoon the arguments will have found them, for every argument wants some word, and the words are few.
+
+  Choose your sounds with an eye to the bench. The commonest sounds in our tongue, the *-ar* and the *-or*, are the ones every junior reaches for, and a bench that has heard them four hundred times in a year sits through them as through a sermon. Take a rarer sound if you have the wit. I once pleaded a whole boundary-dispute on *-uga*, and the bench woke, and so did the gallery, and the neighbour I was pleading against began to listen instead of to sulk.
+
+  Say the plea aloud to the wall of your lodging on the night before, in the voice you mean to use at the bar. The wall will not correct you, which is the chief merit of a wall. Say it three times and no more. A plea said a fourth time is not remembered but worn smooth, and a smooth plea runs out of the head as water out of a basin.
+
+  ---
+
+  Learn the tornada first, before any other part. It is the short stanza at the end, on the rhymes of the last, and in it the whole plea is gathered small. If all else goes from you before the bench, stand and say the tornada. The bench will know what you meant to argue, and will often prefer it to the argument.
+
+  Learn your opponent by his rhymes, as he speaks. Do not listen to his reasons: listen to his sounds. Once he has chosen them in his first stanza, he must keep them, and the words that rhyme on them are few. A junior who listens well will know the other side’s next argument a stanza before it is made, and may have his answer rhymed and ready.
+
+  Now the waters. The rosemary I drank by the flask for twenty years, and dabbed at the temples as she says, and I remembered everything, which is the trouble. A pleader does not need to remember everything. He needs his rhymes. Rhyme on the argument and the argument comes when the rhyme comes. The lavender I allow. It is for losing.
+
+  The juniors write their rhyme-sounds on their cuffs, and the usher of the Court, who has seen every cuff in Toulouse, can read them from the door. I do not forbid it. But a junior who must look down at his cuff has given the bench the crown of his head instead of his face, and may as well read the whole plea from a paper. Carry the sounds in the mouth, where the usher cannot confiscate them.
+
+  On the Count’s feast-days the Court sits short and the pleas are cut by half. The short plea is the harder, since it has no room for a poor stanza to hide in. I have won three feast-day pleas and lost four, and the three I won were each made the night before upon a single sound, and said as quickly as a man says his own name.
+
+  ---
+
+  The distiller writes in her little blue book that one advocate drank a flask before a case of dowry and “remembered everything, including several things about the bench, and was fined for saying them.” I was that advocate. She was not in court. I said nothing whatever about the bench, though I could have, and the fine was for something else.
+
+  What I did was this. My opponent pleaded first, a good plea and badly made, and I had it by its rhymes as he spoke. When I rose I said the whole of it back in better verse, and then answered it. The Court ruled that I had made his case better than he had, that it was still his case, and found for him. I was fined a measure of wine.
+
+  I bear my opponent no grudge, and I record in fairness that he pleaded well. He was a notary’s son from the Narbonne side, steady, with a good chest, and he held his four sounds from the first stanza to the tornada as a man holds a rope across a ford. What he lacked was an ear. He did not hear that his third stanza had left a gap in the rhyme, and I did, and I said the gap back to him in better verse, which was the whole of my offence.
+
+  The fine of a measure of wine is paid at the Capitole on the Friday following, to the clerk of the cellar, who writes it in a long book and gives a receipt in rhyme, since nothing at the Court is given in prose. Mine ran: *One measure drawn, one measure due; / the plea was good, the plea was true.* It was the best verse I made that year. I have it still, and I would not pay the fine again for a worse.
+
+  A word to the junior who loses. A lost plea in good rhyme is remembered at the Capitole for a year, and a won plea in bad rhyme for a week and then with shame. The bench is kind to the first kind of loser, because he has given it something to repeat at supper. Lose handsomely, and you will be briefed again by the same attorneys who have just watched you do it.
+
+  So: against the waters. Violets did nothing for my voice that a good rhyme did not do first. The rosemary filled me so full there was no room to choose. She has put a line over her door, in the tongue of Oc, about promises and stills. I pass it on Tuesdays and Fridays, going in for lavender, and I have never found a rhyme for it.

@@ -1,0 +1,68 @@
+schema: 2
+id: the-fold-book-of-the-cloud-herders
+kind: book
+status: draft
+title: "The Fold-Book of the Cloud-Herders: Every Breed of Cloud the Guild Has Herded, with Its Temper, Its Yield and What It Fetches at the Valley Fair"
+spine: "FOLD BOOK"
+author: "the Cloud-Herders’ Guild"
+date: { year: null, display: "the high pastures, in the year the Guild was granted the weather" }
+
+stratum: 1
+class: 0
+division: 50
+mark: FOL
+form: ""
+
+language: cloud-tongue
+physical:
+  dimensions_cm: [21, 15, 3]
+  mass_kg: 0.3
+  binding: "a soft fleece-white book in boards covered with felted wool, damp to the touch even when dry, the title on the front in a script of rising and falling lines; the gilt rule on the spine drifts a little in candlelight like weather; FOLD BOOK in grey on the spine, and the part numeral in roman on a small plate at the head of the spine"
+  cover: "A thick, soft book whose boards are covered in felted white wool, lumpy and warm-looking, a little grey where hands have held it, and faintly cool and damp to touch, like a fleece brought in from the hill. Across the front runs a title in no letters at all, but in lines that rise and fall and rise, drawn in grey thread pressed into the felt. On the spine a single gilt rule that does not stay quite where it was. FOLD BOOK in grey on the spine."
+  condition: worn
+  colour: "white"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: catalogue-hall
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  *The Fold-Book of the Guild, in the Guild’s lines, for apprentices learning the breeds and for buyers at the valley fair, who have opinions.* Here is every breed the Guild has herded on the high pastures, with its temper, what it gives, and what the valley pays for it. A herd is twelve at the gate, as always. What it is at the fold is the herder’s business, and is not entered.
+
+  The Long Grey. A heavy, patient breed, low in the belly, slow at the gate. Yields a steady rain for two days, or a hard one for an afternoon, as it is driven. Valley price: a field’s hay for a day’s rain. Will not be hurried, and will sulk on the ridge if it is. The best breed the Guild has, and the plainest, and the valley’s favourite, though it says otherwise.
+
+  The Yearlings. Small, white, round in the shoulder, quick to wander and quick to come back. Good for shade and for nothing else. Valley price: a cheese for an afternoon’s shade over the haymakers. Do not sell them for rain. They will try, and give a mist that wets nobody and makes them ashamed, and they will not come to the gate for a week.
+
+  The Snow-Bearers. Tall, lean and very pale, they graze the ridge above the Long pasture where nothing else will go, and live on the cold. Yield: snow on the upper pastures in the hard months, which lies until the thaw and then comes down the burn to the mill-race, so that the valley is paid for them twice, in the spring and again in the flood. Valley price: a quarter of oats in the autumn against the winter’s feeding of the herd. They are sullen in a mild year and not to be trusted in a dry one, and a herder who cannot stand a cold night has no business with them.
+
+  ---
+
+  The Pass-Goers. Tall, white at the top and dark at the foot, as high as three Long Greys stood on one another. They go up the pass by the cairn and do not come down. Yield: a hard storm on the far side, which is no use to the valley and a great deal of use to whoever lives over there. Valley price: none. The far side has never paid.
+
+  The Fold-Lier, or mist-breed. Long and low and grey, it lies in the fold all day with its chin on the hurdles and wets the walls. Yield: a dew on the Low Meadows in the dry month, if it can be got out of the fold before noon, which it cannot. Valley price: a cartload of turnips for a dew, paid in advance, and generally lost.
+
+  The Thunder-Rams. Broad in the chest, loud at the gate, dark as a slate roof at the shoulder and heavy with a storm they are in no hurry to part with. Yield: a great rain and a great noise, once a season, on the day the valley least wants it. They are bred for the quarry sluices and the mill-dams, which fill better in an hour of thunder than in a week of drizzle. Valley price: a ram’s worth of corn, or a roof mended, whichever the buyer can find, and the Guild accepts the roof.
+
+  The Cap-Clouds. Small, white, shy, and always on the top of something: the cairn, the crag, the tallest stone at the Notch. They give nothing to the valley, not a drop, and are herded by the Guild for the sake of the valley’s eyes, since a cap on the crag at dusk is the surest word of the morning. Valley price: none, the sight being free. A buyer at the fair once offered a cheese to have one stand over his gate. We told him the gate was too low.
+
+  The Tarn-Sleepers. Flat and pale, they lie on the water of the high tarns all day with their chins on the surface and breathe slowly, and are the most restful breed to herd, the only labour being to see that the dogs do not bark. Yield: a still mist at dawn on the lower pastures, thin and kind, good for the seedbeds and nothing else. Valley price: a hen and a basket of eggs for a week’s mist. They are the one breed the Guild has never lost a lamb of, and the reason is not known.
+
+  Of crosses. The Guild does not cross the breeds on purpose. A herd mixes on the ridge in a west wind, and what comes at the lambing comes as it comes: a Long Grey with a Yearling’s temper, which gives a short rain and is pleased with itself, or a Yearling with a Grey’s belly, which tries for rain and cannot manage it. Crosses are entered under their mothers, and priced by the reeve’s stick on the day.
+
+  ---
+
+  The Old White. A breed that has not given rain in three generations of herders, bred now for its looks: very white, very full, with a fine curl at the brow. It is shown at the valley fair and wins, every year, and the Moot ties a red ribbon to the gatepost of the fold. Valley price: nothing for rain, and a good deal for the showing.
+
+  The Dark Ewe. Black in the belly, short-tempered, heavy with hail. She is never sold. She is driven up behind the Notch at the first sign of her and watched there by a herder and a dog until she has spent herself on stone. When she gets loose and breaks a roof, the Guild pays the valley, in fleece, by the roof. It is the one price in this book that runs the other way.
+
+  Of feeding. A herd grazes the damp off the grass in the morning and gives it back in the afternoon, a little further down the hill, so that the herder’s work is to put the herd where the damp is and the day’s rain where it is wanted, which are not often the same place. A dry fortnight thins a herd more than a wet one fattens it. In a dry spell the Guild takes its herds up to the tarns and lets them graze the water, and the valley is told to wait.
+
+  Of the smoke-cough. A herd driven too near the valley in a still week takes the smoke of the chimneys on its breath and goes yellow at the edges and coughs rain it cannot spare. It is nursed apart on the north side of the high pasture, in the wind, and fed on the thin damp of the morning until it is white again. The valley is not to blame for its chimneys, and the Guild has never said so, but a herder who finds a yellow cloud at the gate says nothing for an hour and then goes to look at the valley.
+
+  Of the dogs. Every fold has two, a grey bitch at the gate and a young dog on the ridge, and neither is ever allowed to bark at a cloud, for a barked cloud goes up like a startled bird and is not seen again that week. They are taught instead to lie flat and look, which a cloud takes for a stone. A good dog is worth a good ram, and is priced by the reeve’s stick like any other beast on the hill.
+
+  Of the fair. The herds are shown at the valley fair, one breed to a pen, with the reeve going down the line with his stick and the buyers behind him with their opinions. The Long Greys are looked at, and the Yearlings are petted, and the Old White is shown last, to the Moot’s clapping, and is led out again before the afternoon. Every price in this book was settled at the fair, over a cheese; none has been changed since, and all are disputed every year.
+
+  On selling. The Guild sells weather by the field rained on, and never sells a cloud. Every year a buyer at the fair asks to buy one outright, to take home. Every year we tell him the same: a cloud driven down to a valley farm is in his wet field by morning and nowhere by noon, and he will be up the hill by evening to complain to us about it.

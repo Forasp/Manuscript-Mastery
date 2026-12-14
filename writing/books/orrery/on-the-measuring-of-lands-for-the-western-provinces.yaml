@@ -1,0 +1,74 @@
+schema: 2
+id: on-the-measuring-of-lands-for-the-western-provinces
+kind: book
+status: draft
+title: "On the Measuring of Lands, for the Surveyors of the Western Provinces"
+title_original: "De agris metiendis, ad mensores provinciarum occidentalium"
+spine: "MENSOR · AGRI"
+author: "Tiberius Claudius Vindex, mensor of the province of Aquitania"
+date: { year: 906, display: "Burdigala, 906 (the 1659th year from the founding of the City)" }
+
+stratum: 2
+divergence: { year: 476, point: "Romulus Augustulus is not deposed, and the Western Empire endures." }
+class: 5
+division: 20
+mark: VIN
+form: q
+
+language: latin
+physical:
+  dimensions_cm: [27, 20, 2]
+  mass_kg: 0.8
+  binding: "each volume a quarto in boards of oak covered with red-brown goatskin, sewn on three thongs, the leaves of heavy parchment with the figures of the groma and the centuries ruled in red and black; MENSOR · AGRI on a parchment label, and the part number in arabic on a small bronze plate at the head of the spine"
+  cover: "Red-brown goatskin over oak boards, the grain pulled tight and worn smooth at the corners, with a blind-tooled grid of squares across the front, four by four, crossed by two deeper lines through the middle like the main roads of a measured plain. A parchment label at the head, lettered in square capitals: MENSOR · AGRI. A small bronze plate on the spine carries the part number. Mud has dried pale in the lower corner of the back board, as if the book had been set down in a field."
+  condition: sound
+  colour: "red-brown"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: orrery
+tells: [imprint-wrong]
+
+text: |
+  *Tiberius Claudius Vindex, mensor of the province of Aquitania, to the apprentices of the Office at Burdigala, greeting, in the year from the founding of the City one thousand six hundred and fifty-nine.* You will measure for the census of the province by rules the old writers on land set down before the City was a thousand years old. They have needed no changing. You will.
+
+  *Of your oath.* You will swear at the Prefect’s table, on your first day, to measure honestly, and I shall tell you what the oath means. It means that when the rich man sends you a cask of wine, you drink his health and measure by the rod. When the poor man sends you a cheese, you eat it, and measure by the rod. The rod does not know who sent the cask.
+
+  Set the groma over the mark and let the plumb-lines hang until they stop arguing. Sight along the arms. A line laid out by an impatient man runs off into the next estate, and the next estate will be at law with your grandson. On a windy day, shield the lines with your cloak, and with your apprentice.
+
+  The century is twenty actus by twenty, each actus a hundred and twenty feet, which makes two hundred iugera. It is called a century because it once held a hundred allotments of two iugera, one to each settler. No settler now holds two iugera of anything. The name has outlived them, as names do in the Office.
+
+  Between the centuries run the limites. The two greatest cross at the centre, and every fifth limes is a broad road, wide enough for carts. Around Burdigala the old limites run under the vineyards still. When a row of vines bends for no reason, there is a limes under it, and the man who planted it did not know.
+
+  *Of the numbering.* Each century is named by its place from the two great roads, so many to the right of the one and so many beyond the other. Cut the name on the stone in a clear hand, and write it again on the tablet, and keep it a third time in your head, where the Office cannot lose it. A century whose number is wrong belongs to nobody, and nobody pays tax on it, and the Prefect finds this very painful.
+
+  ---
+
+  Measure with the ten-foot rod, laid end to end and never thrown. Count the rods with pebbles, from the right hand to the left, and give the pebbles to nobody. Last year an apprentice of this Office dropped his count in a ditch at Vasates and paced it instead. The vineyard he measured is still at law. So is he.
+
+  *Of the rod.* Keep your rod in the Office and not at home. A rod kept at home is cut a little at the end for a gatepost, and then a hundred iugera are a hundred and one. Compare it with the bronze standard in the hall once a year, on the kalends of March, and have the carpenter write his name on the wood.
+
+  To find a boundary stone under a vineyard, reckon the corner from the nearest limes, dig where your reckoning says, and keep digging after you have found it. Under a true stone there is always something: ash, a sherd, the burnt bones the old setters put there. A man who moves a stone never troubles to move the ash.
+
+  *Of the stone that is not there.* If you dig where your reckoning says and find nothing, do not conclude that the stone is lost. Reckon again from the next limes, and again from the third. Three reckonings that agree are a stone, and the Office will accept them. Two that differ are a quarrel, and a quarrel is a day’s work for the judge.
+
+  A hill is measured as if it were flat. Hold the rod level, drop the plumb from its end, and lay the next rod from where the line touches ground. The slope is longer than the plan, and the owner of a hillside will tell you so at length. Answer that the plough sows the plan. The law has said so for eight hundred years.
+
+  *Of the cord.* A hemp cord shortens in the rain, so that a line laid out wet in the morning is a rod too short by evening. In wet weather use the rod, and keep the cord dry in the Office, wound on its reel, with a lamp beside it in the winter. The apprentice who cannot tell wet from dry will find that the vineyard has moved.
+
+  The census tablets of the province are kept in the Office, and with them the bronze map of the territory, so old that the centuries near the river are rubbed bright by fingers. Every fifth year we measure what has changed, copy it, and send it to the Prefect. Very little changes. The river is the exception.
+
+  *Of the tablets.* Write the holding, the name of the holder and the crop, in that order, and leave nothing out for brevity. A clerk of this Office once left out the crop on a vineyard and was asked at the audit what it grew. He said, grapes. The auditor asked, which grapes. He is now a clerk in a smaller Office, in a drier province.
+
+  ---
+
+  Two widows of Garumna, Nonia and Caesennia, held vines on either side of the river below the town, Nonia’s on a long bend. In the floods of the year 1652 from the City the Garumna cut across the neck of that bend in one night, and in the morning a strip of Nonia’s vines stood on Caesennia’s bank, with the river between them and their owner.
+
+  Caesennia claimed the strip by the law of alluvion: what the river adds to a bank belongs to the bank. Nonia answered that alluvion is what a river adds slowly, a grain at a time, and that a strip torn off in one night belongs to whoever owned it the evening before. The court sent for the Office. I went.
+
+  We found the old stones of Nonia’s corner standing in the new bank, ash and all, and the vines on the strip the same age as hers, and of the same black grape. The bronze map showed the bend as it had been. The court gave the strip to Nonia, who must now cross the river in a boat to prune it.
+
+  Caesennia lent her the boat. She said she had no wish to watch good vines go unpruned from her own doorstep. They share the boat still, and the vintage, I hear, and complain of the Office together. Measure, apprentices, as though your grandson will be at law. He will, and the stones will be all he has.
+
+  *Of the ferryman.* The boatman who took us across to Nonia’s strip is called Sedatus, and he asked what the Office would pay him for the day. Nothing, I said; the court pays. He said the court had paid him nothing in nine years. I have written it on my tablet and mentioned it to the Prefect, who has replied, as is usual, that the matter is under consideration.

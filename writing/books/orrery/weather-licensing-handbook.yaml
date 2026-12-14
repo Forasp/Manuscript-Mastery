@@ -1,0 +1,60 @@
+schema: 2
+id: weather-licensing-handbook
+kind: book
+status: draft
+title: "Weather Licensing: a Handbook for Small Holders"
+spine: "WEATHER LICENSING · SMALL HOLDERS · 2132"
+author: "The Weather Licensing Office, Smallholdings Desk"
+date: { year: 2132, display: "Taunton, 2132" }
+
+stratum: 3
+divergence: { year: 2058, point: "Weather becomes something that can be ordered, and so something that can be bought and licensed." }
+class: 5
+division: 70
+mark: WEA
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [21, 14.8, 0.4]
+  mass_kg: 0.08
+  binding: "a saddle-stitched handbook of sixteen leaves in a cover of grown card, waxy and damp-proof, with a clear pocket inside the back cover for the licence itself (empty)"
+  cover: "A thin booklet in a cover of pale olive card with a faint waxy sheen, slightly fibrous at the edges, as if grown rather than pressed. Printed in plain dark green type: WEATHER LICENSING — A HANDBOOK FOR SMALL HOLDERS — 2132 EDITION. Below it, a small square weather-strip set into the card, meant to show the holder’s licensed forecast in colour; it is stuck at a pale, undecided grey. The card smells faintly of rain on dry ground."
+  condition: sound
+  colour: "pale olive"
+
+length: excerpt
+yield: { read: 1, shelve: 1 }
+room: orrery
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  **Weather Licensing: a Handbook for Small Holders.** 2132 edition. Keep with your licence.
+
+  **1. Who needs a licence.** Any holding under forty hectares that orders weather above its ambient share. Ambient weather is free, and belongs to nobody.
+
+  **2. What may be ordered.** Rain, by the millimetre-hectare. Sun, by the clear hour. Frost, by the night, in season only. Wind is not sold to small holders.
+
+  **3. Neighbours.** Weather ordered for one holding will cross its boundary. A neighbour may complain, but is not entitled to a refund.
+
+  **4. Drought years.** In a declared drought, rain orders are filled by lot. The Office regrets this.
+
+  **5. Exemptions.** No licence is needed for sun at a wedding or rain at a funeral. The Office has never asked who orders them, and will not.
+
+  **6. Application.** Apply at the Weather Licensing Office at Taunton, or through the parish clerk, on the green form for rain and the yellow for sun. State the holding by its parcel number and the weather by its quantity. Applications are answered within twenty days, which the Office considers prompt, since weather is seldom wanted sooner.
+
+  **7. Fees.** The fee is charged by the unit ordered and not by the unit received. Rain that falls short of the order is credited to the next year’s order, and rain that falls in excess is the holder’s to keep. The Office keeps no record of the excess, and holders are asked to do the same.
+
+  **8. Marking the boundary.** Every licensed holding must show its bounds by white posts at the corners and at each gate. A holder who orders sun for a field without marked bounds may find it shared with the lane, and the Office will not reassign the hours. Posts may be of any wood, but not of ash, which the Weather Inspector says draws complaints.
+
+  **9. The Inspector.** The Inspector may enter a holding at any hour to read the gauges, and need not give notice, except on market days. The Inspector will leave the gauges as found. A gauge that has been moved, emptied or filled by hand voids the order for the season, and the holder is advised to say so promptly rather than late.
+
+  **10. Seasons.** Frost may be ordered between the first of November and the last of March, and not on the nights of a fair. Sun is not sold in the week of the hay harvest to any holder, on any terms. In this week the Office orders nothing, and is understood to be as surprised as anybody by what comes.
+
+  **10A. Transfer.** An unused order may be passed to a neighbour by letter, signed by both holders and witnessed by the clerk. It may not be passed twice. The Office has noted that most disputes between neighbours begin with an order that has been passed once already.
+
+  **10B. Lapse.** A licence lapses when the holder dies or sells, and the weather ordered in its name falls anyway, for the Office cannot recall it. The heirs may claim it, and should hurry. Condolences are not provided by the Office, and are not a licensed form of weather.
+variants:
+  - paragraph: 4
+    text: |
+      **3. Neighbours.** Weather ordered for one holding will cross its boundary. A neighbour is entitled to a refund, but may not complain.

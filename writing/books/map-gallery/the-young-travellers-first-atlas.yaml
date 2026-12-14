@@ -1,0 +1,206 @@
+schema: 2
+id: the-young-travellers-first-atlas
+kind: book
+status: draft
+title: "The Young Traveller’s First Atlas, with a Rhyme for Every Map"
+spine: "FIRST ATLAS · GOURLAY"
+author: "Mrs Isobel Gourlay"
+date: { year: 1832, display: "Edinburgh, 1832" }
+
+stratum: 0
+class: 9
+division: 60
+mark: GOU
+form: q
+
+language: english
+physical:
+  dimensions_cm: [20, 26, 1.2]
+  mass_kg: 0.4
+  binding: "each part a small oblong quarto in green paper-covered boards with a roan spine, a pasted engraved label on the front; inside, small engraved maps coloured by hand, quickly and generously, each faced by a printed rhyme; the part numeral in roman on a paper plate at the head of the spine"
+  cover: "Green paper boards, rubbed pale at the corners and along the bottom edge where small hands have held it. On the front a pasted oval label, engraved: a child in a frilled collar on a hillock, looking through a telescope much too big for them, and above, in copperplate, The Young Traveller’s First Atlas. Inside, the maps are coloured in a hurry, the washes running over the borders, and a cheerful pink has been used for a great many countries. A paper plate at the head of the spine with the part numeral."
+  condition: worn
+  colour: "green"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: map-gallery
+tells: [imprint-checks]
+
+text: |
+  To Mothers and Governesses. This little atlas has sixteen maps, and for each a rhyme, to fix its rivers and its towns in a young head. I have said in none of them that any people is idle, or wicked, or dirty, as books for the schoolroom too often do. A child taught to sneer at a map will sneer at the world, and the world is large, and will notice.
+
+  The rhymes are to be said with the finger on the map, moving, and not in the air. The colours are the colourist’s, not mine. I asked for Portugal in yellow. She had a pink she liked.
+
+  SCOTLAND.
+  The Forth comes in at Edinburgh,
+  the Tay goes down by Perth,
+  the Clyde runs out from Glasgow
+  to the west end of the earth;
+  and north, where hills are tallest
+  and lochs lie long and grey,
+  Inverness keeps watch upon
+  the Moray’s windy bay.
+
+  ---
+
+  ENGLAND.
+  The Thames goes down to London,
+  past Windsor and past Kew;
+  the Severn rolls by Gloucester,
+  and on to Bristol too;
+  the Trent and Ouse make Humber,
+  and Humber seeks the sea,
+  and if you find them on the map
+  you know as much as me.
+  *To the governess: England is engraved on a larger scale than Scotland, the engraver being from London. It is not larger. Tell the child so.*
+
+  FRANCE.
+  The Seine runs by the bridges
+  of Paris, broad and grand;
+  the Loire goes slow through orchards
+  across the middle land;
+  the Rhône goes swift to Lyons
+  and south to Marseilles’ quay,
+  and the Garonne to Bordeaux,
+  and out to Biscay’s sea.
+  *Of the French the child will hear a great deal at dinner, from gentlemen who fought them. Let the map have its say first.*
+
+  PORTUGAL.
+  Upon the western shore of Spain,
+  where oranges grow, and seldom rain,
+  the Tagus runs to Lisbon’s quay,
+  and Douro to Oporto’s sea.
+  *To the governess: let the child say it with the finger on the map, not in the air. A rhyme in the air is a song; on the map it is geography.*
+
+  ---
+
+  ITALY.
+  Italy is like a boot
+  that kicks into the sea;
+  the Po runs by the top of it,
+  and Rome is at the knee;
+  and Naples sits upon the shin
+  with fire upon her hill,
+  and Sicily’s the little stone
+  the boot is kicking still.
+
+  EGYPT.
+  The Nile comes down from Africa
+  a thousand miles and more,
+  past temples older than our hills,
+  to Cairo’s crowded shore;
+  and every year it rises
+  and spreads the fields with clay,
+  and every farmer thanks it,
+  and sows, and goes his way.
+  *The child will ask where the river comes from. Say that nobody knows yet, which is true, and that somebody will, which is likely.*
+
+  IRELAND.
+  The Shannon is the longest stream
+  that ever Erin knew;
+  it wanders down by Limerick
+  and out to ocean blue;
+  and Dublin sits on Liffey’s mouth
+  with ships along her quay,
+  while Cork upon the southern shore
+  looks out across the sea.
+  *To the governess: Ireland is called the Emerald Isle, for its grass, which the rain provides. Say so, and let the child have the rain without the joke. The engraver has coloured it green, which is the one place in the atlas where he and the facts agree.*
+
+  GERMANY.
+  The Rhine runs north by castled crags
+  to Cologne and the sea;
+  the Elbe goes by Dresden’s towers
+  to Hamburg’s harbour free;
+  the Danube starts in forests black
+  and flows to Vienna’s gate,
+  and thirty-nine small governments
+  lie crowded on the plate.
+  *To the governess: Germany is not one country but many, and the map says so with its borders. The child may be told that they all speak German and agree about it, except on Sundays. The colourist has used six pinks, and it is as well that she was not asked for thirty-nine.*
+
+  HOLLAND.
+  The Dutch have made their country
+  from the bottom of the sea,
+  with dyke and sluice and windmill
+  and patience, as you see;
+  the Rhine comes in by Utrecht town
+  and loses its long way,
+  and Amsterdam, on piles of wood,
+  stands dry beside the bay.
+  *To the governess: the child may be told that the sea is kept out by people, which is true, and that it is kept out every day, which is truer. A country that has to be made again each morning is not a small thing, however small it looks on the map.*
+
+  SWITZERLAND.
+  Here mountains stand in rows of white
+  with lakes between them blue;
+  the Rhine goes north from Basle, the Rhône
+  from Geneva, running too;
+  and over all the Alps stand up
+  in snow, and send away
+  to four great seas their rivers,
+  and are quiet all the day.
+  *To the governess: the four seas are the North Sea, the Mediterranean, the Adriatic and the Black Sea, and the child who can name them has done a morning’s work. The little cross-shaped flag, if the colourist remembers to put it in, is not a mistake.*
+
+  RUSSIA.
+  The Neva runs by Petersburg
+  and into the Baltic’s foam;
+  old Moscow stands on seven hills
+  with golden domes for home;
+  the Volga is the longest stream
+  in Europe, and it goes
+  two thousand miles and more to reach
+  the Caspian, where it flows.
+  *To the governess: Russia is very large and, on the colourist’s palette, very pink. It is not as large as the colourist has made it, but it is a good deal larger than the child supposes, and the child should be told so without alarm.*
+
+  INDIA.
+  The Ganges comes from Himalayan snow
+  by Benares to the bay;
+  the Indus takes the western road
+  and goes the other way;
+  and in between lie Delhi, Agra,
+  Madras, Bombay, and more,
+  all cities older than our own
+  and hot as any shore.
+  *To the governess: the child will hear unjust things of India from persons who have never been. Say only that the country is large, old and populous, and that most books about it are written by those who stayed a year. Nobody has yet been able to write one by those who have been there longer, because there is not time.*
+
+  AMERICA.
+  The Hudson runs to New York town,
+  the Delaware to the bay;
+  the Mississippi, wide and brown,
+  goes down the longer way,
+  from northern lake to southern swamp;
+  and every year, they say,
+  the people of the eastern towns
+  go further west to stay.
+  *To the governess: the child may be told that this country is growing, and that the map is therefore a little out of date. It is no bad thing for a child to learn early to distrust a map of a growing country. Better still to learn to distrust one of a country that has stopped.*
+
+  AFRICA.
+  The Nile goes north to Egypt’s sand,
+  the Niger south to the sea,
+  and at the Cape a mountain stands
+  as flat as a board can be;
+  but in the middle of the map
+  the paper has been left bare,
+  for no one yet has gone so far
+  to say what may be there.
+  *To the governess: the empty middle is the most honest part of this map. Let the child see that an atlas may say that we do not know, and that it is the best thing an atlas can say. Some makers fill the white with beasts. I have preferred the white.*
+
+  WALES.
+  The Wye and Severn rise as twins
+  on Plynlimon’s wet crown,
+  and run apart by different roads
+  to the one sea, going down;
+  and Snowdon stands in the north-west
+  with cloud upon his chin,
+  and Anglesey, across the Strait,
+  is Wales, with water in.
+  *To the governess: the Welsh have a language of their own, which is older than the one the child is speaking, and is not a mistake of spelling. The engraver has put every name in English, which is a mistake of his. The child may be told so without alarm, and may learn one word of the other, such as the word for hill.*
+
+  THE WORLD. The last map is the whole world, in two halves, and it has no rhyme, for I could not find one long enough. Let the child find Edinburgh on it with a finger, and see how small it is, and how much there is all round it. Then close the book, and let the child go out of doors, which is where all these maps are kept.
+marginalia:
+  - hand: owner
+    after_paragraph: 3
+    text: "In brown ink, in a large round child’s hand: Glasgow is bigger than Edinburgh. J. M."
+  - hand: owner
+    after_paragraph: 6
+    text: "The same hand: It does rain. Papa was there. J. M."

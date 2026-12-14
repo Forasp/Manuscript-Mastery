@@ -1,0 +1,73 @@
+schema: 2
+id: the-sun-shafts-of-the-glass-orchard
+kind: book
+status: draft
+title: "The Sun-Shafts of the Tiel Rows: an Engineer’s Report to the Water Board, on Bringing the Blossom Forward"
+title_original: "De zonneschachten van de Tielse rijen"
+spine: "GLASS ORCHARD"
+author: "Joost Uitenbroek, engineer of the Water Board’s sun-shafts, Tiel"
+date: { year: 2120, display: "Tiel, 2120" }
+
+stratum: 3
+divergence: { year: 2041, point: "The drowned lowlands are roofed in glass, and orchards are taught to fruit by lamplight." }
+class: 6
+division: 55
+mark: UIT
+form: ""
+
+language: dutch
+rewrite_of: the-glass-orchard
+physical:
+  dimensions_cm: [30, 21, 0.8]
+  mass_kg: 0.3
+  binding: "each volume a slim report without boards, its leaves stitched through the fold, in a sleeve-case of grown glass-fibre card, deep navy and faintly translucent at the edges, a silver line printed down the front like a shaft of light; GLASS ORCHARD in silver on the sleeve's spine with an edition star, and the part number in arabic on a small plate at the head of the spine"
+  cover: "A thin, stiff sleeve-case of deep navy card with a fine woven grain, the unbound report standing in it, like cloth seen under water, the edges clouding to a dim translucent blue where the fibres thin out. A single straight silver line runs from the top of the front of the sleeve to the foot, slightly off centre. In small silver type at the top: Water Board, Tiel, report on the sun-shafts. A small silver star on the spine."
+  condition: sound
+  colour: "navy"
+
+length: excerpt
+effects: []
+yield: { read: 2, shelve: 1 }
+room: lens-room
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  *To the Board, from the office of the sun-shafts, Tiel. Report on the clearing of the shafts over the Tiel rows, and on bringing the blossom forward, spring 2120.* Filed late, for which I apologise. The orchard-people asked to read it first, and did, and some of their corrections are in it.
+
+  The shafts. On the sea above the Tiel rows the Board moors four floating collectors, mirrored bowls the width of a barge, which take the daylight and send it down mirrored shafts through the dark water to the roof. Under the rest of the glass the orchard runs on its lamps. The shafts give perhaps a tenth of the orchard’s light in a good year. The trees notice the tenth.
+
+  Why we cleared them. Weed grows on the collectors and in the mouths of the shafts, and the shoals that cross the roof gather where the light comes down. By last winter the north shaft gave a third of what it gave when it was built. Clearing means shutting all four for a fortnight, with divers. It had not been done for nine years.
+
+  ---
+
+  The schedule. The shafts were to open again together, clean, in the first week of April, and the Board brought the blossom forward a fortnight so that the trees would be in flower under real sun for once. The notice sent to the orchard-people gave the Tiel market as the reason. That was my office’s drafting. The market is the reason the Board understands best, and it was not the reason.
+
+  The orchard-people were not asked. That was also wrong, and I regret it in writing here, as the woman who has the Wildeman rows asked me to. She came to the office the evening the notice went out and said the old pear would take it badly. She was right. She went down the row that night with the old words, which the licence no longer requires, and the pear came forward.
+
+  At 09:40 on the seventh of April the north shaft was opened. The light came down white, not the honey of the lamps, and lay along the third row like a dropped sheet. The pear nearest the foot of it did nothing for an hour. Then, as the orchard-people say, it made up its mind. I record this because the schedule did not predict it.
+
+  *What the divers found.* The divers went down on the twenty-fourth of March in pairs, four pairs to a shaft, in shifts of forty minutes, for the water at the foot of the shafts is cold and the dark is thick. They found weed in the mouths and a skin of it on the mirrors, and in the north shaft a net, lost by someone before my time, which hung across the bore like a curtain and was the greater part of the trouble. It was cut away in five pieces and taken up to the Board’s quay, where the man from the harbour office identified it as a net and then said it was not his.
+
+  *The readings.* We measure the shafts by a plate set at the foot of each, on which the light is read at noon on a clear day. On the opening, the north shaft read nine parts in ten of what it read in its first year, the east and west eight, and the south, which has the shortest bore, ten. The Board will find these figures good; I find them better than I expected, and I am told by the orchard-people that the trees found them better than I did.
+
+  *The shoals.* The shoals that cross the roof gather where the light comes down, and for the fortnight of the clearing they went elsewhere, and the roof-hands reported the glass clean of them for the first time in a year. They were back on the second day, thicker, as if to make up the time, and lay against the glass above the north shaft like a grey hand. I have noted for the Board that the shoals are no cause for complaint. They were here before the roof, and the shafts belong to the water as much as to us.
+
+  ---
+
+  The other three shafts were open by noon. By the second day every tree on the Tiel rows was in flower in daylight, the Elstars by the north wall last and, in the orchard-people’s word, a little cross about it. The Tiel market had its blossom a fortnight early, as the notice promised, so that part of the notice was at least true.
+
+  *The cost.* The clearing cost the Board thirty-one days of the divers’ labour, the hire of the barge, and the loss of the shafts’ tenth for a fortnight, which was made good from the lamps and appears in the account under lamp-hours. The bringing-forward of the blossom cost nothing, being done by the trees. I put this in the report because a Board that asks what a thing costs ought sometimes to be told what a thing does not.
+
+  *The moorings.* While the shafts were shut we raised each collector for inspection. The north bowl was found to sit low by the breadth of a hand, from the weight of weed on its underside, and has been trimmed; the other three are sound. The chains of all four are due for renewal in the autumn, and I record that the Board has been told so for three years and has asked each time whether the autumn could be the following one.
+
+  Recommendations. That the shafts be cleared at shorter intervals, before the weed is thick. That the orchard-people be asked before any change to a light-schedule, and told the real reason, in their own words. That the roof stays as it is: daylight down the shafts is a help to the lamps, not a reason to be rid of them.
+
+  *Corrections.* The woman who has the Wildeman rows read this report in the evening before it was filed, and corrected it in pencil in three places. I had written ‘trees’ where the orchard-people say ‘the rows’, ‘pruned’ where they say ‘brought on’, and ‘the pear’ where the pear is, to those who tend it, ‘the old pear’ and no other. All three are as she wished. The report is the better for them, and the Board will not notice.
+
+  *The fortnight in brief, for the Board’s file.* The shafts were shut on the twenty-fourth of March and the divers went down. The net was found on the twenty-sixth and cut away on the twenty-eighth. The collectors were raised on the thirty-first, and the last mirror was done on the third of April. The shafts were left shut four nights more at the Board’s wish, and the north shaft was opened, as reported above, at 09:40 on the seventh.
+
+  A note for completeness. The oldest apple, alone at the end of the Wildeman row, stands where the north shaft reaches it in the afternoons, and its lamp has been out since last year. It stood in real sun for a fortnight and did nothing, by daylight as by lamplight. I have not recorded a reason. The woman who has the Wildeman rows asked me not to, and I find, writing this, that I agree with her.
+variants:
+  - paragraph: 6
+    text: |
+      At 09:40 on the seventh of April the north shaft was opened. The light came down white, not the honey of the lamps, and lay along the third row like spilt milk. The pear nearest the foot of it did nothing for an hour. Then, as the orchard-people say, it made up its mind. I record this because the schedule did not predict it.

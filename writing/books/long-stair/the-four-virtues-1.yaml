@@ -1,0 +1,74 @@
+schema: 2
+id: the-four-virtues-1
+kind: book
+status: draft
+title: "The Four Virtues, Explained to the Apprentices of a Dye-House, Part I"
+spine: "SUGDEN · VIRTUES"
+author: "Josiah Sugden, master dyer"
+date: { year: 1838, display: "Leeds, 1842 (lectures of 1838)" }
+
+stratum: 0
+class: 1
+division: 20
+mark: SUG
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [20, 12.5, 1.4]
+  mass_kg: 0.32
+  binding: "octavo in cloth dyed by the author in madder red from his own vats, the edges stained to match; SUGDEN · VIRTUES on a black label, and the volume numeral (I.1 to I.19) in gilt roman on a small plate at the head of the spine, uniform with the rest of the work"
+  cover: "A plain octavo in smooth cotton cloth of a deep, even madder red, a little brighter than a shop cloth because the dyer did it himself and took his time. The page edges are stained the same red. A small black label on the spine reads SUGDEN · VIRTUES in gilt capitals, and a small plate at the head carries the volume numeral in gilt roman. No ornament on the boards at all."
+  condition: sound
+  colour: "madder red"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+set: { id: the-four-virtues, index: 1, of: 4 }
+room: long-stair
+tells: [imprint-checks]
+
+text: |
+  *The First Winter: Prudence, or the Vat. Saturday the first of December, 1838, in the drying-loft, after wages.* You asked me for lectures, and I said yes, which was not prudent, and so we begin with prudence. There are four old virtues. The philosophers had them from the Greeks, and you shall have them from me, one a winter, and from the vats, which are older than either.
+
+  Prudence is knowing what a vat will do before it does it. Madder will not be hurried: put the cloth in too hot and you get brick, not red, and the customer wanted red. Every one of you has spoiled a piece by being in a hurry, and every one of you will again. Prudence is spoiling fewer. That is all the philosophers mean by it, and they have never dyed anything.
+
+  Mark, though, that prudence is not slowness. Sam Hirst is slow, and spoils as much as any of you, because he is slow at the wrong moments. Prudence is quick when the vat is ready and slow when it is not, and knows which by looking. Sam, you may laugh. You know I would not say it of a man I meant to turn off.
+
+  A word on the loft, since you will sit in it every Saturday until the thaw. The stove is lit at four, and the wet pieces hang from the rafters on poles, and by the end of the lecture the drying will be done and the lecture not. That is no fault. A lecture is a vat too: it comes to colour when it comes, and the master who hurries it spoils the piece.
+
+  ---
+
+  *The Second Saturday.* The woad vat teaches prudence better than madder, because it is alive. You feed it bran and madder-root and lime, and keep it at blood-heat, and it works and stinks and comes up with a coppery skin on it, which we call the flower. Then it is ready, and not before. You cannot tell a woad vat it is ready.
+
+  I had a master once, at Wakefield, who was sure his vat was ready because the merchant was at the door. He put in forty yards of broadcloth and drew out forty yards the colour of dishwater. The merchant left. The vat came to flower the next morning, beautifully, as if to make a point. I learned more that day than in all my indenture.
+
+  So prudence is partly knowing the vat and partly knowing yourself, which is harder, because you cannot dip a thumbnail in yourself and hold it to the window. The best I can tell you is this: when you are sure, look once more. If you are still sure, you may be right. If you are less sure, you were in a hurry.
+
+  Then there is the thermometer, which you will all want to use, and which I shall let you use in your second year. Until then you will tell the heat by your elbow, as I did, and by the smell. A vat too hot smells flat. A vat too cold smells sweet and sour together, like a cellar that has been shut. Your nose has a better memory than your head, and is not so easily flattered.
+
+  You will hear it said, by dyers who ought to know better, that a good eye is born in a man and cannot be got. It can be got. Joe Firth had none when he came, and spoiled a whole piece of crimson in his first month, and wept over it behind the stove. He has the best eye in the house now. What he got was a notebook and a bad month, and I know no cheaper way.
+
+  ---
+
+  *The Third Saturday.* Prudence keeps a book. Every vat in this house has its page in the vat-book on the counting-house shelf: what went in, at what heat, what came out, and in what weather. You think the weather does not matter in a dye-house. It matters to everything with water in it, and in Leeds that is everything.
+
+  Alum is the prudent man’s friend. It does nothing you can see. It goes into the cloth first, and the madder holds to it after, and without it the red washes out in the first rain on the first Sunday the customer wears it. Prudence is mostly doing the dull thing first, which nobody will thank you for, because you have seen what happens if you don’t.
+
+  Old Mr Lupton, who had this house before me, used to say prudence was a virtue for old men, and the young could not have it. He was wrong, and also right. You cannot have it at sixteen. But you can write in the vat-book at sixteen, and read it at forty, and that is the same thing by a longer road.
+
+  Prudence keeps a stock as well as a book. Alum is bought by the cask in March, when it is cheap, and logwood in the autumn after the ships are in, and a house that buys only when it needs is a house that pays what it is asked. I have heard this called meanness. It is nearer to knowing the calendar, which the merchants know, and expect you not to.
+
+  Prudence also washes the vat-cloths. You will think this too small to be a virtue. But a cloth left foul from a madder goes into a pale buff and comes out the colour of a wet dog, and a wet dog is not what the customer ordered. Small things are where prudence lives, because large things have the whole house watching. Nobody ever watched a vat-cloth.
+
+  ---
+
+  *The Fourth Saturday.* There is a false prudence, and I will warn you of it before the winter ends. It is the man who never puts a piece in at all, for fear of spoiling it. He spoils nothing, and he dyes nothing, and his family eats nothing. A vat that is never used goes off in a month. So does a dyer.
+
+  The philosophers say prudence is the charioteer of the virtues, and drives the others. I have never driven a chariot. I have driven a cart to Huddersfield with a cask of indigo that cost more than the horse, and I can tell you what they mean: you watch the road, you watch the load, and you do not let the horse decide.
+
+  A last thing, on borrowing. A prudent man does not borrow against a vat he has not yet drawn. I knew a dyer at Bradford who took an advance on forty pieces of scarlet and found on the morning that the scarlet had come out a pale rose, and he was ruined by the end of the quarter. He was not a fool. He was a man who counted the colour before it was dry.
+
+  Which is why I shall let any of you into the counting-house on a Saturday after wages, if you ask. I do not hold with keeping a trade’s arithmetic from the young. What you do not understand you cannot be prudent about, and the apprentice who has learned to read the cost of a cask of indigo will not be careless with a pail of it. I have kept nothing back in this house, and the house has not yet ruined me.
+
+  That is the end of prudence for this winter. Next winter, if I am spared and you are still here, justice, which is harder, because it has other people in it. Go home by the bridge, not the ford; the Aire is high. That is prudence too, and the last of it you will get from me for nothing.

@@ -1,0 +1,79 @@
+schema: 2
+id: the-prize-list-of-the-promotions
+kind: book
+status: draft
+title: "The Prize-List of the Promotions of the Collège of Geneva, 1816"
+title_original: "Palmarès des Promotions du Collège de Genève"
+spine: "PROMOTIONS"
+author: "The Collège of Geneva"
+date: { year: 1816, display: "Geneva, the Promotions, 1816 (an early copy)" }
+
+stratum: 4
+class: 3
+division: 60
+mark: COL
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [26, 20, 0.6]
+  mass_kg: 0.1
+  binding: "a printed prize-list of four folded sheets stitched into a cream paper wrapper with a printed border, the classes and their prizes in two columns, the principal’s address in larger type at the front, a master’s inked corrections here and there; each volume a sheet, its signature at the foot"
+  cover: "A cream paper wrapper inside a printed border of small leaves, PROMOTIONS set in capitals across the front with the year beneath, crisp and hardly handled. A rime of frost-white bloom along the edges, thin and fine, that does not melt even near a fire."
+  condition: sound
+  colour: "cream"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: recursive
+    trigger: carry
+    ends: counter:fasten
+    note: "Put it down and it is back where you lifted it, every prize ungiven. Fasten it, and it stays put."
+yield: { read: 3, shelve: 1 }
+room: loop-stack
+found_in: catalogue-hall
+tells: [recursive]
+
+text: |
+  **The Address of the Principal to the Parents, at Saint-Pierre.** Gentlemen, it is the custom of this day that the principal should praise the Collège and warn it, in that order. I shall praise it. This year, at the examinations, every boy in the Collège answered every question put to him. I have been a master forty years and never seen it.
+
+  It has been put to me, by a parent present today, that the questions got out. They did not. They were set the night before, in my study, and locked in my desk. The boys, asked how they knew the answers, said only that they knew them. One of the youngest said he had known since the New Year, and was sorry, and was given a sweet.
+
+  A parent, who shall be nameless, since he is seated in the third row, came to my study in March to ask whether the Collège might not teach something harder, his son having been, he said, bored by Easter. I asked what his son had been bored by. He said everything. I said that was a reasonable answer, and that I should consult the masters, and I did, and they were bored too, but kindly.
+
+  I will be frank with you, gentlemen, as a principal may be on this day. The masters have begun to suspect, and I confess I share it, that nobody in the Collège is learning anything new this year, because everybody already knows it. The masters too: Monsieur Delor says he has heard his own lessons before, and finds them improved by the hearing.
+
+  We do not know what to make of this, and shall not pretend to. We ask the parents to make nothing of it either, and to let the boys have their prizes, which they have earned, though perhaps not this year.
+
+  A word on the boys’ conduct, which I have left until last, since it is the best. In forty years I have not had so quiet a Collège. There has been no fight in the court since January, and the one window broken was broken by a bird, which has not been punished.
+
+  **The class of the rhetoricians.** Prize for Latin composition: Henri Coulin. Accessit: Jules Déléamont. The masters note that both boys wrote the same composition as last year, word for word, and that both have improved it, which the masters are unable to explain and do not propose to discourage.
+
+  **The rhetoricians, continued.** Prize for Greek: David Cherbuin. Accessit: Marc Cottier. Prize for French declamation: Gédéon Lugrin. The masters note that Cherbuin construed his passage before it was set in front of him, and asked, politely, whether he might have a harder one.
+
+  **The rhetoricians, the last of them.** Prize for the history of the Reformation: Daniel Gaudin, who was excused his recitation, the masters having heard it. Prize for the translation of Cicero: Paul Ferrier. Prize for natural philosophy: Benjamin Perrelet, who, asked how a thermometer works, was found to have made one. The principal thanks Monsieur Perrelet, and asks to have it back.
+
+  **The class of the grammarians.** Prize for Latin grammar: Louis Mauron. Prize for arithmetic: Abraham Mussard. Accessit: Pierre Bonnaz. The class had finished the year’s grammar by the end of March, and spent April, the master reports, explaining it to him.
+
+  **The grammarians, continued.** Prize for French composition: Étienne Lenoir, whose essay on a winter’s day was found by the master to be so exact that he asked whether the boy had been listening at a window. Prize for writing: Auguste Vial, whose hand now hangs in the schoolroom as the example. The master adds that both boys were late once, on the same morning, together, for a reason neither would give.
+
+  **The middle classes.** Prize for history: Charles Dégallier, who gave every date in the history of the city without being asked for any. Prize for geography: François Mussard, who drew the canton with its new communes before the masters had shown the map, and drew them correctly, the masters believe, though the stones are not yet set to say.
+
+  **The middle classes, continued.** Prize for the singing of the Psalms: Jacques Chastel, who led the others in the old tunes and carried the air through a psalm of forty verses without a breath that anyone could find. Prize for drawing: Frédéric Perrelet, cousin to the above, for a view of the lake in which every boat lay where it should, the master having checked. The singing master asks that the parents applaud with their hands and not with their feet.
+
+  **The youngest class.** Prize for reading: Jean Dégallier, brother to the above. Prize for writing: Samuel Cherbuin, cousin to the above. Prize for good conduct: the whole class, the master being unable to choose, and the class having behaved, he says, as if it had been told exactly what would happen to it.
+
+  **The youngest class, continued.** Prize for the catechism: Pierre Chastel, who gave the answers in the right order and then, the master reports, the questions, out of kindness to the master. Prize for the alphabet: awarded to no boy, the class being all past it. Prize for the youngest boy, a custom of the school: Léonard Vial, aged six, who slept through the examinations and was given it on waking, and took it very well.
+
+  **The prize of the Collège, for diligence.** Not awarded to any boy. The masters, after a long sitting, could not find a boy who had needed diligence this year. The prize is given instead to the porter, who has worked as hard as ever, and who is the only person in the building not to have been surprised by anything.
+
+  **The porter’s prize.** Since it has fallen to the porter, the principal wishes to say what it is: a book in calf, and a day’s leave on the first fine day of the month. The porter has asked that the day be put off until the weather is likely to hold. The principal has undertaken to wait, it being a reasonable request from a man who has been right so often.
+
+  **Notes of the masters.** For the parents’ information: the youngest class gave the year of the Collège’s founding before the question was finished; the rhetoricians corrected their master’s Latin in their compositions, kindly; and no boy this year has asked what use any of it will be. The masters find this last the strangest.
+
+  **Notes of the masters, continued.** Monsieur Delor has asked me to say that he does not mind being corrected in his Latin, but would rather it were done after the lesson. The master of the youngest class reports that his boys no longer ask why, having found the answers before the questions. The masters of the middle classes report, without complaint, that they have been through the year’s course a month early and are at a loss. The principal has advised them to read the boys something new.
+
+  **For the parents.** Boys leaving the Collège this year for the Academy are entered on the list at the porter’s lodge, and their parents are asked to call there on the day after the prizes. The list is a long one, and the principal has asked the porter to keep a bench in the lodge for any parent who cannot bring himself to read it standing. The porter has found three.
+
+  **The close.** The prizes, books in calf with the arms of the city, are given at the door of Saint-Pierre after the address. Classes resume tomorrow. The Principal thanks the parents, and asks them, with respect, not to ask their sons what they will learn next term, since he fears they will tell them.

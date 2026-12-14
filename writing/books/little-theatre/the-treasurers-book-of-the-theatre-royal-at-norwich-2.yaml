@@ -1,0 +1,77 @@
+schema: 2
+id: the-treasurers-book-of-the-theatre-royal-at-norwich-2
+kind: book
+status: draft
+title: "The Treasurer’s Book of the Theatre Royal at Norwich, for Three Seasons, Part II: Season the Second, Of the Benefits"
+spine: "TREASURER"
+author: "Samuel Plumstead, treasurer to the Norwich Company of Comedians"
+date: { year: 1772, display: "Norwich, 1772" }
+
+stratum: 0
+class: 7
+division: 70
+mark: PLU
+form: q
+
+language: english
+physical:
+  dimensions_cm: [33, 21, 2.5]
+  mass_kg: 0.95
+  binding: "a tall quarto account-book in brown sheep, the spine patched with red leather at head and tail, the leaves ruled in red for boxes, pit, gallery and the half-price, with an extra column headed in the same hand ‘tickets’, a corner of each board worn round by a thumb; TREASURER in gilt on the spine, and the volume numeral (II.1 to II.19) in roman on a small plate at the head of the spine"
+  cover: "A tall account-book in brown sheepskin, darker than its fellow and greasier, with red leather patches at the head and the tail of the spine. The lower corner of the front board is worn round by a thumb. Tucked under the front board and sticking out a finger’s width, the torn half of a printed benefit ticket, the word NIGHT just legible on it."
+  condition: worn
+  colour: "brown"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-treasurers-book-of-the-theatre-royal-at-norwich, index: 2, of: 3 }
+room: little-theatre
+tells: [imprint-checks]
+
+text: |
+  *The season of 1772: of the benefits. From the first of April to the close, every night but Saturdays is some player’s benefit, by the order of their standing in the company. The house takes its charge, fifteen pounds the night; the player takes what is over. Or, if nothing is over, owes it.*
+
+  A benefit is the only night a player is paid what the town thinks of him. The rest of the season he has his salary, which is what the Manager thinks of him, and the two are seldom the same figure. I have known a man take forty pounds at his benefit who was paid a guinea a week all winter, and the reverse.
+
+  The tickets. A fortnight before the night, the player has his tickets printed at his own charge, his name and the play on them, and goes about the town with them himself, door to door, waiting on the ladies and gentlemen. At the door on the night his tickets come back in, and I count them against his list. The money he has had already. I count it again.
+
+  ---
+
+  Mrs Rumbold’s night. She waited on the worsted masters’ wives, every one, in a new cloak, and took tea in nine parlours in four days. She chose the tragedy in which she dies in the fourth act, so as to be seen dying by the whole of Colegate. Boxes full. Received, forty-four pounds six. To the house, fifteen. To Mrs Rumbold, the rest, and a cold.
+
+  Mr Spink’s night. Mr Spink does not wait on parlours. He sold his tickets in the Market, from a butcher’s stall that he borrowed for the purpose, with a speech that drew a bigger crowd than some of our Mondays. The gallery so full that the beams were looked at. The boxes empty. Received, twenty-nine pounds. To Mr Spink, fourteen, and a leg of mutton.
+
+  Mr Bracey’s night. A wet Tuesday, the assizes in, the town at the Judges’ ball. Mr Bracey is young, and new, and plays the second parts in tragedy very properly. Received, nine pounds two. The house’s charge being fifteen, Mr Bracey owes the house five pounds eighteen. He came to the office afterwards and asked me what that came to by the week. I told him. He went white.
+
+  ---
+
+  The next morning the company made it up among themselves, Mrs Rumbold putting down two guineas without being asked, and Mr Spink a guinea and the leg of mutton, which I took at four shillings and entered so. The Manager put down nothing, but let the debt stand over to next season, which in a manager is the same thing as generosity, or as near as I have seen.
+
+  Payments in kind on a benefit night, entered at their worth: a piece of Norwich stuff, black and red, for two box tickets, taken at six shillings; a goose, for a pit ticket, taken at two; a pair of shoe-buckles, which the player wore on the stage that night, so that the buyer might see them; and from a gentleman who would not come in, a shilling for the gallery, given to the boy at the door.
+
+  Mr Tassell’s night. Mr Tassell sings, and a singer’s friends are the better sort for ticket-buying, being of the lodge. The Brethren bespoke the house, came in a body in their aprons, and filled the boxes and the pit. Mr Tassell sang four songs and a catch with the band, and the Master of the lodge said it was the best he had heard in Norwich, which he has said on every occasion since 1768. Received, fifty-one pounds twelve. To the house, fifteen. To Mr Tassell, the rest and a snuffbox.
+
+  Miss Dunnett’s night. Miss Dunnett is seventeen, and has been in the company two winters, and plays the young ladies very prettily in comedy. She waited on the town herself, with her mother, in a plain gown, and sold two hundred tickets in ten days. She took thirty-five pounds, and spent the evening in the green-room in tears, from joy. Her mother counted the money twice, and I counted it once, and we agreed.
+
+  Forged tickets. A boy in the Market selling Miss Larner’s tickets at a shilling for the pit. They were very well done, in a hand, not printed, and Miss Larner’s name spelled better than the printer had spelled it. The house let them in. Miss Larner said a house is a house, and asked the boy afterwards whether he would write out her bills.
+
+  Orders. Besides the tickets that are sold there are orders, which the player gives away to friends, tradesmen, the clergy and the Manager’s creditors, and which are not paid for. Each night I count the orders at the box door, and on a well-liked player’s night there may be forty of them in the boxes, sitting very upright among the people who have paid. A player who gives away too many has a great house and an empty pocket. Mr Bracey gave away eighty.
+
+  The notice. Every player advertises his benefit in the Mercury, four lines, and the form is always the same: the play, the farce, the songs between, and that tickets may be had of the player at his lodgings. Mr Spink’s notice was the only one that promised a leg of mutton. The printer charged him a shilling more for the leg. Mr Spink said it was the best shilling he ever spent.
+
+  ---
+
+  Mr Garnham’s night. He is the leading man, and it is the best night of the season by custom, and the pit was laid into the boxes: the rail between taken down and benches carried in, so that the pit was sold at box prices. The house crammed to the passages. Received, sixty-three pounds fourteen. Mr Garnham sent the band a barrel of beer and me a note of thanks, which I have pinned here.
+
+  Mr Ginn’s night. Mr Ginn is the prompter, and a prompter’s benefit is by custom the poorest of the season, for he is the one man in the house nobody has ever seen. He sat in the wings and waited for the house to come, and the house came to the cockpit instead, where a main was fought that night at the Swan. Received, eleven pounds four. The house’s charge being fifteen, Mr Ginn owes three pounds sixteen, and the company has made it up.
+
+  Mrs Whitlock’s night. Mrs Whitlock plays the old women and the housekeepers, and has done for thirty years in four towns, and waits on nobody, since nobody in Norwich has not already been waited on by her in another capacity: she lets lodgings. Her lodgers bought sixty tickets between them, and the butcher, who is her landlord, forty. Received, thirty-eight pounds ten. To the house, fifteen. To Mrs Whitlock the rest, and a request that I not enter the lodgers.
+
+  The rain. A fortnight of rain in May, with the river over the lower streets and half the town in its attics. Four benefits fell in it, and I enter them together, for they were the same night four times: the pit thin, the boxes empty, the passages wet to the ankle. None of the four failed the charge, but the nearest cleared it by eleven shillings, and I entered the eleven shillings with something like prayer.
+
+  The house servants’ night. By custom, once in the season, on a Saturday, which is no player’s night, the whole of the servants of the house have the house between them: the door-keepers, the money-takers, the lamp-man, the bill-sticker, the fire-men, and the woman who sells oranges. The Manager allows the house to them without a charge, as a grace. Received, thirty-two pounds, divided by the head among ten, which came to a little over three pounds, and a glass of rum all round.
+
+  The treasurer’s night. By custom the treasurer has a benefit too, the last of the season, and this year the Manager allowed me one. I sold my own tickets, mostly to the money-takers’ relations. Received, twenty-two pounds. To the house, fifteen. I counted the house myself, as I count every house, and it came out the same three times, which it never does for anyone else.
+
+  The season closed. Benefits this year, nineteen; above the charge, sixteen; below it, three, which the company made up among themselves. The players have gone to Yarmouth for the summer and the house is shut. I have counted the tickets of the whole season again, for something to do, and they still do not agree.

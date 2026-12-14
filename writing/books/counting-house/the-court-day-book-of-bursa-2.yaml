@@ -1,0 +1,76 @@
+schema: 2
+id: the-court-day-book-of-bursa-2
+kind: book
+status: draft
+review: [turkish-reader]
+title: "The Day-Book of the Court of the Kadı of Bursa, Kept by His Scribe, Part II: Houses, Orchards and Estates"
+spine: "BURSA"
+author: "Nuh son of Mustafa, scribe of the court at Bursa"
+date: { year: 1637, display: "Bursa, 1637" }
+
+stratum: 0
+class: 3
+division: 10
+mark: NUH
+form: ""
+
+language: turkish
+physical:
+  dimensions_cm: [31, 12, 1.8]
+  mass_kg: 0.45
+  binding: "the second of three tall, narrow books in dark red leather with a fore-edge flap, a stamped medallion of plain interlace in the centre of the front, the paper burnished smooth; BURSA in gilt on the spine, and the volume numeral (II.1 to II.20) in roman on a small plate at the head of the spine"
+  cover: "A tall, narrow book in smooth dark red leather, its fore-edge flap tucked under the front board, a pointed oval medallion of plain stamped interlace in the centre. A pale ring on the front where a cup of sherbet once stood, and a mulberry-coloured stain along the foot of the flap. BURSA in small gilt capitals on the spine."
+  condition: worn
+  colour: "red"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-court-day-book-of-bursa, index: 2, of: 3 }
+room: counting-house
+tells: [imprint-checks]
+
+text: |
+  *The second of these books, for the year 1047.* In summer the court moves its sitting to the shady side of the house, and the cases move with it, from silk to land. People walk out to look at their orchards in summer, and find their neighbours in them.
+
+  The sixth of Muharrem. Fatma daughter of Ali came with two witnesses and said her brother Mehmed holds the whole mulberry orchard at Çekirge, of which a third is hers by their father’s estate. Mehmed said his sister had never climbed a mulberry tree. The kadı said climbing was not the question. A third to Fatma, and Mehmed to pay the fee.
+
+  Mehmed then asked whether a third meant a third of the trees or a third of the ground, since the trees on the upper side bear better. The kadı said a third of the orchard, and if they could not agree which third, they might go into the courtyard and come out with one. They came out with the upper side for Fatma. I do not know how.
+
+  The eighteenth. The court’s officer for estates divided the goods of Hacı Ömer, silk merchant, lately dead: a house within the citadel wall, two shops in the Bedesten, a share in a mule train to Izmir, his silk, his carpets, his books, which nobody wanted, and an orchard at Demirtaş, which everybody did. To his widow her eighth; to his children the rest, a son taking twice a daughter’s share.
+
+  ---
+
+  The widow, Hatice, asked to be guardian of the two youngest, who are under age, the court to see their shares kept and accounted for. The eldest son said a woman cannot keep accounts. Hatice said she had kept Ömer’s for twenty years, and he had believed they were his. The kadı named her guardian, and the eldest son went out to the courtyard alone.
+
+  The twenty-fourth of Muharrem. Ayşe daughter of Davud wished to sell the house in the Yeşil quarter that came to her in her marriage-portion, and found a buyer from outside the street. Her neighbour Nasuh, whose wall it shares, claimed the right to take the house at the same price before any stranger. The kadı said the right was good if claimed at once, and Nasuh had claimed it at the door of the court. Ayşe sold to the neighbour, grumbling, at the price she had asked the stranger.
+
+  The twenty-seventh. A guardian came asking leave to sell the half of an orchard at Demirtaş belonging to an orphan boy, to pay for the boy’s keep. The kadı said an orphan’s land may be sold only for a clear need and at the full price, and sent two orchard-men to say what the full price was. They said a price higher than the buyer’s offer by a third. The guardian went away to find another buyer, and the boy’s trees stand.
+
+  The second of Safer. Neighbours in the Muradiye quarter. Kasım the saddler has opened a window in his upper room that looks down into the courtyard of his neighbour Halil, where the women of Halil’s house sit in the afternoons. The kadı and I went to look, which the court calls the viewing. It does look in. Halil stood in his own courtyard and was looked at, to show us.
+
+  Kasım said it was the only window that gave him light to stitch by. The kadı said a saddler may have light, and a household may have its courtyard, and both may have a lattice. The lattice to be of wood, set close, Halil to pay for the wood and Kasım to make it, which he does well, being clever with his hands. Both went home almost content.
+
+  The fifteenth of Rebiülevvel. A dispute over leaves. Osman, who raises silkworms at Çekirge, bought in the winter the leaves of an orchard as they stood on the tree, for the coming spring, and paid half. In the spring a frost took the first leaves. The worms ate the second leaves, which were fewer, and spun less. Osman will not pay the other half.
+
+  ---
+
+  The owner says he sold leaves and leaves came. Osman says he bought a spring and the spring did not come. The silkworm men, called as witnesses, said frost is nobody’s fault and the custom is to share it. The kadı took a third off the price. This pleased nobody, and was right, I think, which is often the way with a third.
+
+  The trustee of the endowment of the old bath at Çekirge brought a tenant of the bath’s orchard who has paid no rent for two years. The tenant said the bath’s waste water floods the orchard every spring, and he cannot pay rent on a pond. The kadı sent for the city’s water-man. Water cases are slow. This one will outlive the tenant’s patience, and possibly mine.
+
+  The fourth of Rebiülahir. Two houses in the Muradiye quarter share a well, which stands in the wall between them. Rukiye, who keeps the one house, says the family of the other draw at all hours and leave her rope in the mud. The other family say the well was dug before either house was a house. The kadı ruled that each draws in turn by the sun, the morning to the first house and the afternoon to the second, and each keeps its own rope.
+
+  The ninth. Havva, a widow of the Karacabey road died with no heir, and the court’s estate officer came to take her goods. A neighbour’s daughter had nursed her in her last year, and the old woman had said before witnesses that a third of what she had should go to the girl. The kadı allowed the third, which the law allows, and the rest went to the treasury. The girl asked for the copper pot. It was in the third.
+
+  The twentieth of Cemaziyelevvel. A fig tree in an orchard at Çekirge overhangs the lane, and its fruit falls in the road, where the neighbour’s boys gather it. The owner says the fruit is his; the boys say it fell. The kadı said that what falls on the public way is the way’s, until the owner has the bough cut back, and that a man who wants his figs may climb for them. The boys went off in some triumph with their shirts full.
+
+  The fourteenth of Cemaziyelahir. A house of the endowment of the great mosque, in the street of the coppersmiths, was let for a long term on the old terms: a large sum down, and a small rent each year after. The tenant, an old man, asked to pass the house to his son, and the trustee said the rent had not been raised in forty years. The kadı said that was the terms, and that a house let on those terms is let for the son as well. The trustee wrote it down with his mouth shut.
+
+  The twenty-second. The wife of Baki the carpenter, Ümmühan by name, said the house in which they live was bought with money from the sale of her own vineyard, and that her husband now means to sell it. Baki said the house was in his name. Two women of the quarter swore to the vineyard and the sale; the kadı took their word, and entered that the house is hers, and that Baki may live in it for as long as he behaves.
+
+  The twenty-sixth. A dovecote on a roof in the Tahtakale, kept by a dyer’s apprentice, has been feeding on the barley of the miller Ferhat, who sues for the grain. The apprentice said the pigeons are not his but the city’s. The kadı said that a dovecote is a man’s, and its birds go where it sends them, and set the loss at a small sum paid in barley by the apprentice. The miller took the barley, and the apprentice took the dovecote down.
+
+  The second of Receb. Fatma daughter of Ali came again, without witnesses this time, to have it written that she lets her third of the orchard at Çekirge to her brother Mehmed, for the leaves, at a fair rent, for five years. Mehmed was with her. His hands were scratched. He said nothing about climbing, and neither did the kadı.
+
+  At supper I asked my wife whether she would ever sue me for an orchard. She said she would sue me first for a scribe’s better pay, and that I had no orchard. Both are true. I set them down here because there is no court for them, and because the kadı says a thing written down is half settled.

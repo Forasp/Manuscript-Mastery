@@ -1,0 +1,85 @@
+schema: 2
+id: strays-and-returns
+kind: book
+status: draft
+title: "Strays and Returns: a Bibliography of Books Found Out of Their Places"
+spine: "STRAYS AND RETURNS · PENHALLOW"
+author: "Eliza Penhallow, Sub-Librarian"
+date: { year: 1911, display: "Truro, 1911" }
+
+stratum: 0
+class: 0
+division: 30
+mark: PEN
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [19, 12.5, 1.4]
+  mass_kg: 0.24
+  binding: "a slim octavo in dark blue publisher’s cloth, printed for the author in an edition of fifty; the title in small gilt capitals on the spine; a library class-mark in white ink at the foot of the spine, crossed through and rewritten more than once; the margins wide, and filled down their length in soft pencil"
+  cover: "A slim book in dark blue cloth with a plain blind-stamped border, the gilt title on the spine nearly rubbed away. At the foot of the spine, a white-ink library class-mark that has been scratched out and rewritten three times, each version neater than the last. A paper slip pasted inside the front board shows through a split in the cloth: a printed library label from the Free Library, Truro, with a column of date stamps. When the book falls open, every margin is grey with small upright pencil."
+  condition: worn
+  colour: "dark blue"
+
+length: excerpt
+effects:
+  - kind: boon
+    id: grants
+    trigger: read_complete
+    params: { parts: [send] }
+    note: "Somebody has worked out in the margins how to send a stray home without carrying it."
+yield: { read: 4, shelve: 1 }
+teaches: [spell:recall]
+teaches_at: { "spell:recall": 6 }
+room: catalogue-hall
+tells: [imprint-checks]
+
+text: |
+  # Strays and Returns
+  ## a Bibliography of Books Found Out of Their Places
+
+  *By Eliza Penhallow, Sub-Librarian, the Free Library, Truro. Printed for the Author, 1911.*
+
+  A book on the wrong shelf is as lost as a book at the bottom of the Fal, and harder to grieve for, because nobody knows to. My grandfather mended books in Lemon Street, and he held that fire was the second enemy of a library and carelessness the first. I have spent fifteen years putting his saying to the proof.
+
+  What follows is a list of the strays: every volume found out of its place in this building, and in a few others whose librarians let me in, between 1896 and 1910, with where each was found and how it came home. I have not named the borrowers. Most of them meant well.
+
+  ---
+
+  **4.** Polwhele, *The History of Cornwall*, vol. III. Found inside the covers of *The Queen* in the Ladies’ Reading Room. Restored by the charwoman, who could not read the class-mark but knew the colour of the binding.
+
+  **17.** *Cassell’s Popular Educator*, vol. II. Found in the coal store. Restored by the boy who delivers the coal, who had read it to the end first and asked, very civilly, for vol. III.
+
+  **23.** Borlase, *Antiquities of Cornwall*. Found in its proper place, upside down. Counted a stray all the same, since a book upside down is a book nobody will find.
+
+  **38.** The Library’s own Accessions Register for 1903. Found on the Librarian’s chair, with the Librarian on it.
+
+  **51.** A volume of Tennyson. Found in the pocket of a coat left on the hall peg, the coat’s owner traced by the name on the flyleaf, which was not his. Book and coat were both restored to their owners, separately.
+
+  **72.** Hunt, *Popular Romances of the West of England*, bearing our stamp. Found at Penzance, in the reading room of another library entirely. Sent home by the carrier’s cart, in brown paper and string, at a cost of fourpence.
+
+  **112.** This bibliography, in proof. Found in the Fiction. I left it there one night, for its education.
+
+  ---
+
+  Every book on this list came home. I keep the list for the one that does not.
+marginalia:
+  - hand: flett
+    after_paragraph: 4
+    text: "Every one of hers was carried home, or posted. Here they needn’t be. A stray in this house can be sent."
+  - hand: flett
+    after_paragraph: 5
+    text: "The charwoman knew it by its colour. You need more than that. Know the stray whole first: stratum, class, division, mark. Its number is its name. Then you needn’t lay a finger on it."
+  - hand: flett
+    after_paragraph: 6
+    text: "Carrying is for the ones you don’t know yet. Once you know a stray’s number, put your mind on its shelf, not on the book, and let go. It goes. That is sending."
+  - hand: flett
+    after_paragraph: 7
+    text: "Drawing is the hand to one thing. Sending is one thing to its place. The same narrowness, turned round."
+  - hand: flett
+    after_paragraph: 10
+    text: "Fourpence by carrier. Here it’s four {lore}, and no string."
+  - hand: flett
+    after_paragraph: 12
+    text: "House-year 50. Sent one of the Still Room’s home from the far end of this hall, and walked the whole way after it to see it had arrived. It had. I find I like to see a thing get home."

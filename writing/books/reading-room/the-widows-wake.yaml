@@ -1,0 +1,96 @@
+schema: 2
+id: the-widows-wake
+kind: book
+status: checked
+review: [irish-reader, orcadian-reader]
+title: "The Widow’s Wake: a Play in Three Acts"
+spine: ""
+author: "Breandán Ó Cuileáin"
+date: { year: 1924, display: "Dublin, 1924" }
+
+stratum: 0
+class: 8
+division: 30
+mark: CUI
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [20.5, 16.5, 1.2]
+  mass_kg: 0.2
+  binding: "eighteen school copybooks stitched together along the fold with brown darning wool, in a wrapper of brown parcel paper"
+  cover: "A creased brown parcel-paper wrapper, tea-stained at one corner, folded round two thin green school copybooks whose edges show beneath. Pencilled on the front in careful capitals: THE WIDOW’S WAKE — A PLAY IN THREE ACTS — B. Ó C. Under it, smaller and crossed out: for the Abbey? The spine is bare wool stitching."
+  condition: worn
+  colour: "parcel brown"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+teaches: [little-theatre:wake-set]
+clues: [C-08]
+room: reading-room
+tells: [imprint-checks]
+
+text: |
+  ## Act II
+
+  *The kitchen of No. 3, Carmody’s Terrace, off the South Circular Road, Dublin. A night in late October. A range, a dresser with the good delft, a table laid with cut bread, a bottle of whiskey and a smaller bottle of port. The clock on the mantel is stopped at a quarter past four. A door at the back stands open on the parlour, where PADDY DEVOY is laid out in his good suit between two candles. Through the window, two doors down, the lit windows of the library.*
+
+  *KATE DEVOY, the widow, fifty-odd, is cutting more bread than anyone will eat. MRS FAHY, a neighbour, sits by the range with a glass. MR TOOMEY, another, stands by the door with his hat in his hands, as if he may be called away.*
+
+  **MRS FAHY.** He looks very natural, Kate. God rest him, he looks very natural.
+
+  **KATE.** He never looked natural a day in his life. He looks like a man that’s been told to sit for his photograph.
+
+  **TOOMEY.** You stopped the clock, I see. That’s right. That’s the old way.
+
+  **KATE.** I never touched it. That clock’s been stopped at a quarter past four since nineteen-ten. He was always going to wind it Saturday.
+
+  **MRS FAHY.** *(Into her glass.)* Well. It’s stopped for a reason now, anyway.
+
+  **TOOMEY.** Will there be anyone coming over, Kate? Himself had a brother on the boats, I think.
+  **KATE.** Dinny. Dinny is on the Holyhead boat, and will be on the Terrace by midnight if the sea is kind and he is not lost in a public house on the North Wall.
+  **MRS FAHY.** He was always a great man for a public house.
+  **KATE.** He was. Paddy was never known to take more than the one in Hanlon’s, and I’d have given a good deal some nights for him to take two.
+
+  **MRS FAHY.** Will I pour you a drop of the port, Kate? You’ve not sat down since six.
+  **KATE.** I’ll sit when the bread is cut. *(She cuts.)* There’s a certain amount of bread in this house that has to be cut tonight, and if I stop I’ll start thinking, and I’ve no time for that before Friday.
+  **TOOMEY.** That’s the way, Kate. Keep the hands going.
+  **KATE.** It’s the way, and it’s no way at all.
+
+  **TOOMEY.** They’ll be coming from the Terrace all night. Mrs Dunne has the rosary arranged for eleven.
+  **KATE.** Mrs Dunne would arrange the Last Judgement if she was let. She has it at eleven because that is when she is sure of the good chair.
+  **MRS FAHY.** The Hanrahans said they’d come after the pictures. It’s a cowboy one, and it finishes at half ten.
+  **KATE.** Then they’ll come the right shade of sorry. Cowboys are great for that.
+
+  **TOOMEY.** The doctor said it was the heart, and he said it was very quick.
+  **KATE.** Quick. Paddy was never quick in his life. He took forty minutes to put on a boot. The first time he ever got somewhere ahead of time, and he wasn’t there to see it.
+  **MRS FAHY.** God rest him, he went in the chair, with the paper on his knee.
+  **KATE.** He did, and it was Tuesday’s paper, and I’m not to say a word against it. *(She laughs, and then does not.)*
+
+  ---
+
+  **KATE.** *(She puts down the knife.)* I’ll tell you a thing, the pair of you, and you can tell it up and down the road after, for you will anyway. I found this in his good coat this morning, getting him into it.
+
+  *(She takes a small buff card from her apron pocket and holds it out. TOOMEY puts on his spectacles.)*
+
+  **TOOMEY.** That’s a ticket for the library.
+
+  **KATE.** It is. Every evening for a twelvemonth he put on his cap at seven and said he was going down to Hanlon’s for the one, and he came home at ten smelling of nothing at all. I thought he had a woman. God forgive me, I thought he had a woman, and I was jealous of her and glad of her the both at once.
+
+  **MRS FAHY.** And all the time he was —
+
+  **KATE.** Two doors down. Reading. *(A pause.)* Thirty years I was married to the man, and I never knew he could get to the end of a book.
+
+  **TOOMEY.** *(Gently.)* What was he reading, Kate?
+
+  **KATE.** I don’t know. That’s the worst of it. There’s one out on the ticket yet, and it’s not in the house. I’ve looked in the dresser and the coal-hole and under himself.
+
+  **MRS FAHY.** Under —!
+
+  **KATE.** He’d have hid it where he thought I wouldn’t go. *(She looks at the parlour door.)* It’s due back Thursday. He’d not want to be owing.
+
+  *(She goes into the parlour. Through the doorway we see her lift the pillow a little under his head, gently, the way you would for a man asleep, and feel beneath it.)*
+marginalia:
+  - hand: flett
+    after_paragraph: 6
+    text: "Stromness waked its dead the same way, clock stopped and all. My father’s went on three nights. I missed the last of them. It was my watch at the light, and a light can’t be left for a wake."

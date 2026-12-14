@@ -1,0 +1,57 @@
+schema: 2
+id: the-book-of-bound-weathers
+kind: book
+status: draft
+title: "The Book of Bound Weathers"
+spine: "THE BOOK OF BOUND WEATHERS"
+author: "the Cloud-Herders’ Guild"
+date: { year: null, display: "the high pastures, in the year of the long drought" }
+
+stratum: 1
+class: 6
+division: 75
+mark: WEA
+form: q
+
+language: cloud-tongue
+physical:
+  dimensions_cm: [30, 23, 4]
+  mass_kg: 1.4
+  binding: "two quartos in fleece-lined grey sheepskin over boards, each tied shut with a weathered cord in three knots, the leaves ruled throughout in rising and falling lines; the second volume is heavier and damp at the fore-edge; the volume numeral on a felt tag at the head of the spine"
+  cover: "Soft grey sheepskin with the fleece turned inward, so that it shows at the board edges like the rim of a cloud. A grey cord, stiff and bleached by weather, is wound round the book and tied in three knots across the fore-edge. There is no title on the front, only a band of rising and falling lines tooled in silver, which seems to drift slowly in candlelight. The second volume is noticeably heavier; its fore-edge is dark with damp and smells of rain on a hillside. A small felt tag at the head of each spine carries the volume numeral."
+  condition: worn
+  colour: "cloud grey"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: bindery
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  *How a weather is folded.* Wait for it on the open hill, with the book laid on a flat stone and opened at the blank leaves. Play it the Resting on the pipe until it lies down low over the grass. When the first of it is on the page, fold the leaf over and sew it under a cord, three knots, quickly. A slow herder folds in only the damp.
+
+  *Fold the first.* A spring shower of the short kind, caught over the shearing-pens in a good year and sewn under the first cord. Let out one knot for a seedbed. It smells of cut grass, and it is gone in the time it takes to say so.
+
+  *Fold the second.* Hail, from the bad summer, sewn under the first cord with a leaf of beaten lead between it and its neighbour. It knocks against the boards in cold weather. Do not open it over glass, over lambs, or over the Guild-house roof, which was slated twice that year.
+
+  *Fold the third.* A rain of the western sort, warm and slow, caught over the lower pasture and sewn under the second cord. Let out one knot for a garden, two for a field. Do not untie the third knot indoors. The Guild has done this once, and the Guild-house has a pond in it.
+
+  *Fold the fourth.* A lambing fog, thick, from the night the ewes came down early. It is kept for moving a herd past the valley folk without argument. It muffles the bells. It also muffles the herders, who walk into one another, and must be warned.
+
+  *Fold the fifth.* Nothing. The leaf was folded on a still day by an apprentice who was certain, and it is kept as a lesson. Opened, it makes the room very still, the way a hill goes before thunder, and no thunder comes. Nobody opens it twice.
+
+  *Fold the sixth.* A mist of early morning, the kind that lies in the hollows below the Guild-house and does not rise until it is asked. It is kept for haytime, to take the heat off the stackers. It has no smell but a faint one of wet slate, and it will fog a window in any room where it was never opened. Keep it from the cheese-loft.
+
+  *Fold the seventh.* The first snow of a hard year, caught while it was still deciding, and kept in the thinnest leaf of the book, folded small. It is let out only for the sheep-washing, a thimbleful at a time, to cool the pens on a hot day. Used otherwise it is dangerous. The Guild has a barn that has been white to the rafters since a warden’s apprentice opened it to see.
+
+  *Fold the eighth.* A thunder-head, the whole of it, sewn in on a day the wardens still do not agree about. It has not been opened. The leaf lies against the boards at the back of the second book, where in cold weather it can be felt as a faint pressure, like a hand on the other side of a door. The apprentices are told not to lean on the book.
+
+  Of the apprentices. Each is shown the book once, and told that it holds more than she will be told, which is the same as a pasture. She is sent on her first night to look at the fifth fold, the empty one, and to say in the morning what she saw. The ones who say they saw nothing are kept, and the ones who say they saw something are kept too, and watched a little closer.
+
+  Of the keeping of the book. It lies on the warden’s table through the year, and only in the hottest weeks is it carried up to the north loft, where the thatch is thickest and the air stays still. A herder who must carry it takes the cord in her left hand and keeps her right for the stick. No herder has ever been caught out by the weather in it, and the Guild takes the carrying slowly.
+
+  Of the leaves still blank. At the back of the second book there are leaves ruled in rising and falling lines for the weathers of years to come. The wardens look at them each spring, say what the sky says, and turn the page. A blank leaf is a promise not to waste a rain, and the Guild has a name down the valley for keeping promises, not all of it kind.
+
+  Of the road. Herders who come down to the valley are told to say nothing of the book, and to say that the cloud-herd is a flock like any other, which is true. They are told to let the valley folk give them cheese, and to take it, and not to say that the cheese is not so good as ours. They are not told what to do if the valley asks for rain. That is left to the warden, who says no.
+
+  *Entered by the Guild-warden in the year of the long drought.* The first fold is let out over the seedbeds, both knots. The fourth is kept back for the road. We have not let out the third. The drought is long, and a drought is long until it is not, and there may come a longer one. The fore-edge stays wet. We do not mention it in the valley.

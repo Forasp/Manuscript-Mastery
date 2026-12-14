@@ -1,0 +1,70 @@
+schema: 2
+id: letters-from-the-herring-1904
+kind: book
+status: draft
+review: [orcadian-reader]
+title: "Letters from the Herring: a Packer at Stromness to her Mother at Nairn, Summer 1904"
+spine: "HERRING"
+author: "Isabella Main, packer, and Mrs Christina Main, of Nairn"
+date: { year: 1904, display: "Stromness and Nairn, 1904" }
+
+stratum: 0
+class: 9
+division: 47
+mark: MAI
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [18.5, 12, 0.8]
+  mass_kg: 0.16
+  binding: "a house fair copy: plain sea-grey cloth over thin boards, the open-hand watermark in every leaf; set page for page as the originals were, cheap lined letter-paper folded small, the daughter’s letters in a quick round hand and the mother’s replies in a slower one, each headed with its date and set in turn, the two hands told apart by the house in two weights of its plain print; HERRING stamped in small plain capitals on the spine, the year larger at its foot, and the part numeral in roman on a small plate at the head of the spine"
+  cover: "A thin, small board in sea-grey cloth, new, with square sharp corners, the size of a folded sheet of letter-paper. Stamped on the front in small plain capitals: LETTERS FROM THE HERRING. Beneath, smaller: STROMNESS AND NAIRN. On the spine, the word HERRING, and at its foot, larger than the rest, the year: 1904. A small plate at the head of the spine carries the part numeral in roman."
+  condition: pristine
+  colour: "sea grey"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: flett-shelves
+tells: [imprint-checks]
+
+text: |
+  *Letters of Isabella Main, packer, at the curing stations of Stromness, to her mother at Nairn, with her mother’s replies: the herring season of 1904. Kept together at Nairn, both ways.*
+
+  *Stromness, 6th June.* Dear Mother, we are in the second hut from the end and it does not leak except at the one corner, where Bella sleeps, so that is all right. There being two Isabellas in the crew, she is Bella and I am Isa here. We came over from Scrabster on the mail steamer and were all sick but Jessie. Your daughter, Isabella.
+
+  *Nairn, 10th June.* Dear Isabella, I was glad of your letter and of the corner. Sandy has gone to the lines with the Watsons’ boat and come home with his share and a cold. The brown hen has stopped laying, out of spite. Keep your hands dry when you can, and your money in your kist. Your mother.
+
+  *Stromness, 14th June.* Dear Mother, we are up at four and at the farlins by five, and the tea is strong and the herring better than any at home, being a day out of the sea. Bella lights the stove in the hut with a match and a handful of kindling, and Jessie keeps the kettle, which has not once been empty. The curer came round yesterday and counted his crews as a farmer counts his sheep. Nobody is homesick but me, and only a little. Your daughter, Isabella.
+
+  *Nairn, 17th June.* Dear Isabella, you are to be homesick only a little, and only in the evening, when there is nothing else to do. Your father has put a new roof on the net-loft and is proud of it and will not be told it leaks. Sandy brought in a good haul with the Watsons’ boat on Saturday and has been insufferable since. The brown hen is still out of spite. Your mother.
+
+  *Stromness, 20th June.* Sixty barrels yesterday between the three of us. Bella and Jessie gut and I pack, and I am the slowest, which they tell me. My fingers are all tied up with rag like parcels but they do not hurt now. The Lewis girls in the next crew sing at the farlins in the Gaelic, one beginning and the rest coming in after, and you would not believe how it makes the time go. Isa.
+
+  *Nairn, 25th June.* Dear Isabella, I am pleased the Lewis girls sing, for I remember the one season I was at Yarmouth and how it helped. The minister has a new gig and goes by very upright in it. Your father says the herring are all at Stromness this year and none at Nairn, which he says every year of wherever you are. Your mother.
+
+  *Stromness, 1st July.* Dear Mother, tell Father the herring are indeed at Stromness, for there was a landing of drifters on Wednesday that filled the whole quay, and we gutted until we could not tell the knife from the fish. I am glad the minister’s gig is upright, as everything of his seems to be. The Lewis girls have taught Jessie a word of Gaelic, and she says it at the farlins to be thanked, and is thanked. Isa.
+
+  *Stromness, 9th July.* Stromness is a clean town, Mother, and dear for milk. It is all one street, flagged, and the folk speak to you in it. On Saturday night everybody walks it, the girls from the stations and the town girls and the boys from the boats, out to the Ness and back. The curer pays fair, and his cooper mended our hut door without being asked. Isa.
+
+  *Nairn, 14th July.* Dear Isabella, I am glad Stromness is clean, and glad the curer is fair, and I do not like to think of milk at that price. Your father says any town that speaks to a stranger in the street will want something of him in the end, which is his opinion of Nairn also. Sandy has asked what a Lewis girl is like, and was told to ask nothing of the kind. I put a pair of dry stockings in the parcel with the shortbread. Your mother.
+
+  *Stromness, 18th July.* Dear Mother, the parcel came, and the stockings were wanted, for the farlins are wet from five in the morning. We ate the shortbread on the Ness on Sunday, all of us together, and the Lewis girls said it was almost as good as their mother’s, which is high praise from a Lewis girl. Tell Sandy a Lewis girl is much like any other, only taller, and with a better voice. Isa.
+
+  *Nairn, 23rd July.* Dear Isabella, I am glad of the stockings, and gladder of the shortbread being eaten in company. It is a hot week here, and the whole town sits on the dyke in the evening and says it is too warm, and would say the same of the cold. Your father has begun to look at the sky, which he does before any change of the weather, and says there is wind in it. I tell him that is from Stromness. Your mother.
+
+  *Stromness, 29th July.* We have had a gale three days from the west, with every boat in the harbour and the masts as thick as a wood. No herring, so no gutting, so no pay but the stocking money. We mended everything we have and Jessie read us the whole of a paper from Inverness, the notices too. Every boat is in, Mother. I counted them twice. Isa.
+
+  *Nairn, 1st August.* Dear Isabella, I read of the gale in the paper and did not sleep, and then your letter came, and I did. Thank Jessie for the reading. Sandy is better of his cold and the hen has begun again, so all is forgiven at that end of the house. Your father sends word to mind the coopers, who are a rough lot. Your mother.
+
+  *Stromness, 10th August.* Dear Mother, the herring are back after the gale and we have not stopped since, and I have slept in my boots twice and been glad of them. The curer says it is the best week of the season, and the cooper says he has not seen his own bed. The town has put a stall at the Pier Head selling tea and buns to the gutters at a halfpenny, which is the only thing in Stromness that is not dear. Isa.
+
+  *Nairn, 15th August.* Dear Isabella, I am pleased the herring are back, though I am sorry for your boots. Your father has bought a new pipe, which he says is for the winter and has been smoking since Tuesday. Sandy says he will come to Stromness himself next year as a cooper, and your father says he will do no such thing, and I think he will. Your mother.
+
+  *Stromness, 22nd August.* Tell Father the coopers are not rough at all, only loud. I have four pounds by me with the arles and will have more by the end. Mary Morrison from Back in Lewis, who is the fastest gutter on the station, has shown me a better way to tie my fingers, and has her English from the Glasgow boats, and laughs at mine. Isa.
+
+  *Nairn, 27th August.* Dear Isabella, give Mary Morrison my thanks for your fingers. Four pounds is very good. Do not lend it. Your mother. — *Stromness, 22nd September.* The season is done, and we go home on Tuesday by the steamer and the train. Today I bought you a shawl at a draper’s in Victoria Street, who measured me for it as if I were to be married in it. Isa.
+
+  *Nairn, 24th September.* Dear Isabella, this should just catch you before Tuesday. Do not open the shawl on the boat in the wind. Your father has walked down to the station twice to see the times, though they have not changed, and will walk down again on Wednesday to meet the train. Come home. Your mother.
+
+  *Under the last, at Nairn, in the daughter’s hand: Came home. The shawl fits, though it did not need to. Next year Stromness again, if the curer will have us, and he says he will.*

@@ -1,0 +1,77 @@
+schema: 2
+id: the-lamp-accounts-of-the-museion-3
+kind: book
+status: draft
+title: "The Lamp-Accounts of the Museion: the Oil Ledgers of the Great Library, Part III"
+title_original: "Λόγοι τοῦ λυχνικοῦ ἐλαίου τοῦ Μουσείου"
+spine: "LAMP-ACCOUNTS · MUSEION"
+author: "the oil-clerks of the Museion"
+date: { year: 212, display: "Alexandria, 212" }
+
+stratum: 2
+divergence: { year: -48, point: "The Great Library of Alexandria never burns." }
+class: 6
+division: 80
+mark: MUS
+form: ""
+
+language: greek
+physical:
+  dimensions_cm: [25, 17, 2.5]
+  mass_kg: 0.54
+  binding: "a parchment codex, the new fashion, in wooden boards covered with oil-dark goatskin and tied shut with two red leather thongs; a small bronze oil-lamp riveted to the centre of the front board as a boss; the volume number (3.1 to 3.19) in arabic on a parchment tag at the head of the spine"
+  cover: "Dark goatskin over boards, the cleanest of the three, the leather still close-grained and only a little glossed at the corners. At the centre of the front board a small bronze lamp riveted flat as a boss, its handle rubbed bright, as though somebody had made a habit of touching it. Two red thongs, both whole, tie the codex at the side. A parchment tag at the head of the spine carries the volume number in brown ink."
+  condition: sound
+  colour: "oil-dark brown"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-lamp-accounts-of-the-museion, index: 3, of: 3 }
+room: chandlery
+tells: [imprint-wrong]
+
+text: |
+  *For the third year of Ammonios as Librarian, the 543rd of the City.* A good Nile and a full store. Received at the Canopic gate, Thoth: castor, forty-four jars; olive, sixteen. Issued: lamps, three hundred and ten. Returned: three hundred and nine, the tenth broken on the copying-room stair, which has broken more lamps than Dionysios.
+
+  Herakleides’ wicks are good now. He twists them as Philon did, sitting on the oil-room floor with the flax across his knees. He found Philon’s mark, a small knot at the foot, in the bundles left over, and makes it on his own. Nobody told him to.
+
+  Phaophi. Dionysios of the grammarians did not come to be fined this month. The clerks remark it. He has been fined in every month of Ammonios’ librarianship but one, and that was the month the Nile news was worst and there was no oil in the city worth smuggling.
+
+  Phaophi, later. By the door of the oil-room stand the eight water-jars of the rule of the 284th year, filled every morning by the porters and never emptied, since a rule written after a fire is not to be tested by a drought. Herakleides asked what they were for. Sostratos told him, and he went and counted them, and has counted them every morning since, without being asked. We note that none has ever been found empty.
+
+  ---
+
+  Hathyr. Dionysios is ill, at his lodging by the Gate of the Sun, and has asked for a roll of Aristarchos’ Homer to be sent to him, which is not permitted. The Librarian has sent a copyist instead, to read it to him, and the copyist has asked for a lamp. Issued: one lamp, olive, outside the walls, against no rule, since the rule speaks only of the rolls.
+
+  Khoiak. Ammonios has proposed to the Board a reading-room for the night, built out from the colonnades into the garden with a wall of glass between, so that a reader may sit by a lamp on one side and see the presses on the other. The Board asks the oil-clerks what it would cost. We have answered: everything we have, and a new rule.
+
+  Tybi. The Board refused. The Librarian accepts the refusal, and asks that it be written into these accounts, so that the next Librarian may know it was asked for. It is written. The clerks add, for their own part, that they would have liked to count the lamps of such a room.
+
+  ---
+
+  Mekhir. Dionysios is dead. His heirs are a nephew at Canopus and a debt to the Library of ninety drachmas, for nine fines unpaid. The Board has written off the debt at the asking of the grammarians, who say the Library owes him a great many corrected lines and would rather not have the sum worked out.
+
+  Received, from the estate of Dionysios, by his nephew’s hand: one lamp of bronze, small, single-nozzled, the handle worn bright where a thumb went. On no contract. Not ours. We have seen it four times, under four couches, and fined it every time.
+
+  Not issued. It may not be lent to a reader, and no clerk may carry it. It stands on the oil-room shelf beside the physicians’ lamp of seven nozzles, with a label in Herakleides’ hand: *taken among the rolls; returned.*
+
+  Phamenoth. The nephew from Canopus came to clear his uncle’s lodging by the Gate of the Sun, and brought back to the oil-room a tablet of wax in Dionysios’ hand, which he did not understand. It lists his fines, each with a line of argument beside it, the later ones in a shakier script. The clerks have copied the arguments into these accounts, since the Librarian asked that they be kept, and returned the tablet to the nephew, who says he will keep it for the family.
+
+  ---
+
+  Pharmouthi. The copyists of the medical rolls still keep their one lamp of radish oil in the corner, at their own cost. The grammarians have asked for a lamp of their own, of olive, in Dionysios’ name. Granted: one lamp, to be lit in their room at the hour he was most often fined.
+
+  Pachons. The Prefect’s clerk came to audit the oil-room against the Library’s returns, as is done every third year, and found the accounts in order, which put him in a temper. He asked for a lamp to read the returns by and was told that no clerk of this room may carry one. He read them at the window, standing, and went away. Sostratos says he looked disappointed to have found nothing, and that this is the highest praise our trade can have.
+
+  Payni. Received from the potters of Rhakotis: lamps, plain, one nozzle, no picture, three hundred and fifty. Thirty-two sent back, cracked in the firing. On one of the rest a small ibis was found scratched under the foot, which the potter says was done by his child, and for which he has paid a drachma. We have kept the lamp and issued it to the medical rolls, where an ibis is thought lucky.
+
+  Epiphi. A rail of cedar has been fixed along the stair of the copying rooms at the Board’s expense, after the lamps broken there came to a figure the Board did not care to read twice. Lamps broken on the stair since the rail was fixed: none in thirty nights. The clerks put it down to the rail, and Herakleides to the fact that he stands at the foot and counts each lamp aloud as the porters go up, which frightens them.
+
+  Epiphi, later. The Board’s auditor asked why the oil-room has been kept by three clerks since the 284th year, and whether two would not do and save a stipend. Menon answered that two men can agree, and three can only count. The auditor wrote this down, and the Board has left the stipend where it was.
+
+  Mesore. Theon of the astronomers was found on the roof stair at the third hour of the night with a lamp, observing the rising of the Dog-star, and says that the rule speaks only of the colonnades. The Librarian, asked, held that the roof stair is a colonnade of a kind. Fined: ten drachmas. Theon paid, and said that he had seen the star, that it was worth it, and that it would rise again next year whatever the Library thought.
+
+  Sum of the third year: castor four hundred and sixty jars, olive one hundred and fifty, radish the medical room’s own. Lamps issued, by the night, one hundred and eight thousand. Fines, ten drachmas, from an astronomer, for a lamp on the roof stair. Lamps among the rolls: none.
+
+  Signed by the three clerks, Sostratos, Menon and Herakleides, who held no flame. The accounts close for the year. Tonight the grammarians lit their lamp in Dionysios’ name for the first time, at the hour he was most often fined, and the three clerks went along the dark colonnade to count it, and fined nobody.

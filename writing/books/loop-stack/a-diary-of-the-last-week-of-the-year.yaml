@@ -1,0 +1,72 @@
+schema: 2
+id: a-diary-of-the-last-week-of-the-year
+kind: book
+status: draft
+title: "The Last Week of the Year, a Diary"
+title_original: "La dernière semaine de l’an"
+spine: ""
+author: "Anonymous"
+date: { year: 1816, display: "Geneva, the rue de la Madeleine, 24–31 December 1816 (a late copy)" }
+
+stratum: 4
+class: 9
+division: 45
+mark: WEE
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [19, 12, 0.4]
+  mass_kg: 0.04
+  binding: "a few leaves of good cream letter-paper folded and stitched into a little book with a single thread through the fold, no cover but the outer leaf; each volume a fold of leaves, numbered small at its head"
+  cover: "A slim fold of good cream letter-paper, stitched through the middle with one plain thread and no cover but its own outer leaf, on which is written in a housewife’s neat, unhurried hand: La dernière semaine. The paper is soft from handling, and a corner has been used to wipe a pen. The spine is blank. A rime of frost-white bloom along the edges that does not melt."
+  condition: worn
+  colour: "cream"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: recursive
+    trigger: carry
+    ends: counter:fasten
+    note: "Put it down and it is back where you lifted it, the week not yet over. Fasten it, and it stays put."
+yield: { read: 3, shelve: 1 }
+room: loop-stack
+tells: [recursive]
+
+text: |
+  *Tuesday 24 December.* Bought a goose’s worth of nothing at the Molard: the geese are what they were the first year, which is to say thin. Lise wants a doll for the New Year. She has had the doll a great many times. She wants it anyway, and I find that I want to give it.
+
+  So I went down to the toy-seller in the Rues-Basses and bought it, in brown paper, and carried it home under my shawl. It will not be there on the first. Lise will open the one I bought the December before, in its brown paper, and be pleased. I bought this one all the same. Buying it is part of the week.
+
+  *Tuesday, the evening.* The Dupraz boy brought up the wood-basket and was given a roasted chestnut, which he ate on the stair with great attention. Paul has drawn a goose on the passage wall in charcoal, a very thin goose, and I have let it stay. Henri says a goose so thin has earned a wall. Lise asked whether the doll would like the goose, and was told that dolls are not particular.
+
+  *Wednesday 25 December.* Christmas, quiet, and the shops shut. We walked to the Madeleine and back in our good shoes, and Henri carved what there was of the goose with a great deal of ceremony, as if there were a great deal of goose. Paul asked for the bone. He always asks for the bone.
+
+  *Wednesday, the afternoon.* We sat by the stove with the lamp unlit till nearly four, because there was light enough and oil is dear. Henri read to us from the little printed calendar the baker gives out, the saints of the days and the hours of sunset, and Lise corrected him on the sunsets, which she has by heart. He let her. It is a comfortable thing to be put right by one’s daughter on the subject of the sun.
+
+  *Thursday 26 December.* Madame Bouvier came up with her quince paste. We do not talk of the year. We talk of her nephew’s teeth, as we always do, and I praise the quince paste in the same words, and she is pleased in the same words, and it is very pleasant. On Friday the Dupraz called, and the baker’s girl with a cake.
+
+  *Thursday, the evening.* Madame Bouvier left her quince dish behind, as she does, so as to have a reason to come for it. I rinsed it and set it on the shelf by the door, where it will wait for her. Henri mended Paul’s top with a splinter and a length of thread and pronounced it better than new. Paul spun it down the passage until it found the goose.
+
+  *Saturday 28 December.* Henri stacked the wood in the passage, every log straight. Half of it was bought in October and will not be there on the first, and the rest will be lying in the shed as it lay. He knows. He says a man likes to see his wood straight on a Saturday, whatever Saturday does with it after.
+
+  *Saturday, the evening.* The children’s boots blacked, the brasses rubbed, the stove-door and the fender done with ash and a rag. A house is not cleaned for visitors alone, and I have always thought it unkind to the house to say so. Lise holds the rag and Paul holds the tin, and between them they get a very fair shine on the ends of their own fingers.
+
+  *Sunday 29 December.* The city is very gentle in its last days. The baker let old Dupraz off his account, the Bouviers and the Dupraz have made up the quarrel about the stair, and nobody in the street raises a voice. Kindness costs nothing in this week, and none of it is wasted. We keep it, as we keep everything that is not written.
+
+  *Sunday, the afternoon.* We walked as far as the Treille, under the bare chestnuts, and the whole town seemed to be there doing the same. Henri showed the children the bench where he first spoke to me, and told it as he always tells it, with his hat in his hand and a great many particulars that were not so. I corrected none of them. Lise said it was a better story each time, and she is right.
+
+  *Monday 30 December.* Wrapped the étrennes. Lise asked whether it was the same doll. I said yes. She said good. Paul guessed his own gift wrongly on purpose, to give me the pleasure of telling him he was wrong. The lake is down from the summer, and the lower town dry again, and the boats tied where they should be.
+
+  *Monday, the evening.* The étrennes were laid out on the table under a cloth, and taken up again because Paul could not keep his eyes from the cloth. They went into the bottom drawer of the press, with the lavender. Henri counted out the coppers for the postman and the baker’s boy and the street-sweeper, each in its twist of paper, and set them on the shelf by the door.
+
+  *Tuesday 31 December, morning.* The last bread from the Molard, and the baker’s wife wished us a good year, as one does. We both meant it, and neither of us laughed. Henri paid the coal-man on the stair. I have no debts in the city, and none owed me, which I arrange every year in this week, and which I enjoy.
+
+  *Tuesday, noon.* Henri carried the ash down to the pail by the street door, and the sweeper took it with thanks and a remark about the cold. Madame Bouvier’s boy came for the quince dish, and was given the last slice of the baker’s girl’s cake to carry home. The street is as quiet as a Sunday, though it is not one.
+
+  *Tuesday, after noon.* Paul and Lise played at keeping shop with the dried beans and the lentils, weighing them out in the good scales and selling them to a row of pegs. Lise was a hard seller and Paul a soft buyer, and they ended with the lentils all over the floor. I swept them up and put them back in the jar, and the jar is as full as it was.
+
+  *Tuesday, towards four.* The light going from the passage and the stair. I have counted the spoons, which is a thing I do not do at other times, and they are all there, and so are the knives. Henri says a woman counts her spoons at the end of a year as a man looks at his wood on a Saturday. He may be right.
+
+  *Tuesday, the afternoon.* The fire banked and the kitchen swept. The children’s shoes set side by side at the foot of the bed. We are going up early, as we always do; the children like it, and so do we. Lise has asked for the story of the thin goose, and she shall have it upstairs, in the dark, which is how she likes it best.

@@ -1,0 +1,79 @@
+schema: 2
+id: the-complaint-of-the-burgesses-of-bridgnorth
+kind: book
+status: draft
+title: "The Complaint of the Burgesses of Bridgnorth Touching Their Bridge"
+spine: "BRIDGNORTH"
+author: "The bailiffs and burgesses of Bridgnorth"
+date: { year: 1488, display: "Bridgnorth, Shropshire, in the Survey’s 403rd year" }
+
+stratum: 4
+class: 3
+division: 20
+mark: BRI
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [30, 21, 3]
+  mass_kg: 3.5
+  binding: "fifteen slim lead cases alike, pinched shut along three sides like the petition’s, each holding a few paper quires of the complaint written in a town clerk’s brown hand; the borough’s seal impressed in red wax on a parchment tag drawn through the first case’s open end; stamped BRIDGNORTH, with the case numeral (1 to 15) punched beside it; the fourth holds the Barons’ answer and the town clerk’s note, and is the thinnest"
+  cover: "A slim, flat grey case of pinched lead, lying on the floor like a slate. From its open end a strip of creamy parchment hangs, and on the strip a round seal of red wax, cracked across, showing a bridge of arches over water. Stamped small along the lead: BRIDGNORTH, and a numeral. The dust lies level over the case and around the seal."
+  condition: sound
+  colour: "lead grey, red"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: immovable
+    trigger: carry
+    ends: counter:levitate
+    note: "A town’s complaint about a bridge that bore too much. The complaint is entered, and bears as much."
+yield: { read: 3, shelve: 1 }
+room: lead-stack
+tells: [immovable]
+
+text: |
+  To the Barons of the Exchequer, the bailiffs and burgesses of the town of Bridgnorth upon Severn complain, and show: that the volumes of this town are kept, by your order, in the house upon the bridge; and that the bridge is low in the middle, as a man is low who carries too much.
+
+  That the house upon the bridge was built by your order in our grandfathers’ time, upon the middle pier, because the bridge lies between the Low Town and the High Town and the clerks of both might come to it dry; and that every volume of the town, of its land, its beasts, its breaths, its coin and its thoughts, has been rolled into it since.
+
+  That since Lammas last the bridge has gone down a foot in the middle, by the bargemen’s mark upon the pier; so that a man crossing from the Low Town goes down to the house and climbs up from it on the far side, as over the back of a tired horse.
+
+  That the trows of Severn, coming up from Bristol with wine, salt and iron and going down with wool, cloth and the town’s malt, can no longer pass under the middle arch at high water, but lie at the Low Town quay and wait for the river to fall; and their waiting is entered, and the river’s falling.
+
+  That the bargemen complain of it daily at the quay, and say the bridge has a belly on it, and that a trow’s mast which cleared the middle arch in the spring does not clear it now; and the town’s clerks enter what the bargemen say, which is a great deal, and not all of it fit for the Barons.
+
+  That the clerk of the bridge has cut the mark on the post at the bridge-foot lower twice since Lammas, so that a wain may now go upon the bridge with three volumes only, where in our fathers’ time it took a dozen; and the town’s wains, bringing in the volumes of the parishes, wait at the Low Town end for days together.
+
+  That the Cartway, the lane that climbs the rock from the Low Town to the High Town, is worn by the wains deeper than any burgess remembers, so that a man walking in it sees the roots of the gardens above his head, and the wains go up it between walls of red stone.
+
+  That the High Town stands upon the rock, which is red sandstone and does not dish as the river ground does; that there is fair ground within the old castle bailey; and that the burgesses will give stone from the rock and oak from the Morfe for a new ledger-house there, at their own charge.
+
+  That the town’s clerks go out to the house upon the bridge each morning to enter it, the volumes in it, and the bridge under it, and are entered going by the clerks behind them; and that the burgesses crossing to market are entered crossing, and feel the bridge give a little under them, or think they do, which is also entered.
+
+  That the toll-house at the Low Town end, where the toll is taken of every cart that goes upon the bridge, has sunk below its own door, so that the toll-keeper steps down into it as into a cellar. He takes the toll as he took it, in a lower voice. He is entered taking it, and the clerk who enters him is entered also.
+
+  That the Saturday market, which stood at the bridge-foot since the town had its charter, has been moved into the street before the High Town gate, for the stalls at the bridge-foot tilt towards the river and the eggs roll. The egg-wives of the Low Town lose a farthing in every dozen to the tilt. They ask that the loss be entered, and it is.
+
+  That the ale-house at the Low Town quay, where the bargemen drink, stands lower than the quay by a step, and the step grows. The host says his ale is level. The bargemen say it is not, and the clerks of the quay enter both, and the ale, and the bargemen’s remarks on the host, which are not fit for the Barons.
+
+  That when the Severn rose in the floods of last winter it came up the Low Town lane as far as the chandler’s door, and the town’s clerks stood on the volumes in their street to keep their feet from it, and wrote standing. The water went down on the third day. It left a brown line on every volume at the height of a man’s knee, which has been entered, with the water and the line.
+
+  That the brook which comes down to the Severn under the bridge has slowed, and the miller who grinds the town’s corn at the brook-mouth says his wheel turns no faster than a man walks. He enters the turning of the wheel, and the burgesses their waiting for flour. The one is as long as the other, and they are entered side by side.
+
+  That the children of the Low Town, who slide down the Cartway on boards in the dry weather, have been told by the beadle to leave off. The beadle is entered telling them. The children are entered sliding afterwards, and the burgesses do not ask the Barons to rule in the matter, but think it should be known.
+
+  That the town bellman, who goes through the Low Town at dusk crying the hour and the state of the water, now cries from the middle of the bridge, being unable to be heard from either end. His cry was once the shortest in Shropshire. It is now the longest, for the bargemen have asked him to cry the depth by their mark, and he does it, and is entered doing it.
+
+  That the swans of the river, which have nested below the middle arch since before the first charter, have gone upstream of the Low Town quay, there being no room for them under the arch. The swan-keeper has entered this, and the swans, who are known one from another by their nicks. The burgesses report it as they would a change in the weather, and without complaint.
+
+  That the poor of the Low Town, who were used to cross at dusk to the High Town for the broken bread at the bailiffs’ doors, now cross by daylight, the bridge being low and dim in its middle. The bailiffs give the bread at the Low Town end instead, to spare them the crossing. The clerks enter the giving, and the bread, and the thanks.
+
+  That the smith at the bridge-foot, who has shod the town’s oxen these thirty years, says that the hammer-strokes in his forge go down the bridge as down a hollow tube, and that his neighbours across the river hear every one. He asks no remedy. He says only that he has begun to strike lighter, and is entered striking lighter, and that the clerk beside him says the horseshoes are no worse for it.
+
+  Wherefore the bailiffs and burgesses ask: that the volumes of the town be moved off the bridge into the High Town; that the Barons send a mason to view the bridge; and that, if the volumes may not be moved, the bridge be strengthened at the Barons’ charge with a new pier under the middle.
+
+  *The Barons’ answer, written at the foot:* The volumes of Bridgnorth may be moved to the High Town, by wain, by the ledger-ways, when the marked bridges allow. A mason is sent. Meanwhile, enter the bridge as it now stands.
+
+  *Under the answer, in the town clerk’s hand:* The answer was read to the burgesses at the Low Town end on the day it came, they standing off the bridge to hear it. The mason came, and viewed the bridge, and was entered viewing it. The first wain went upon the bridge on the Monday, by the post’s leave, and came off with three volumes. There are a great many.

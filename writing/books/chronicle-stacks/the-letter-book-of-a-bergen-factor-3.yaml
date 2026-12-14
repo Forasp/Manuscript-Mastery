@@ -1,0 +1,75 @@
+schema: 2
+id: the-letter-book-of-a-bergen-factor-3
+kind: book
+status: draft
+title: "The Letter-Book of a Factor at the German Bridge in Bergen, Part III"
+spine: "BUCKHOLT · BRIEFE"
+author: "Clawes Buckholt, factor of the Lübeck house of Swarte"
+date: { year: 1523, display: "Bergen, 1523" }
+
+stratum: 0
+class: 9
+division: 40
+mark: BUC
+form: ""
+
+language: low-german
+physical:
+  dimensions_cm: [31, 11, 1.7]
+  mass_kg: 0.32
+  binding: "a tall narrow letter-book in limp brown sealskin, the copies written in fast one after another, the merchant’s mark of the house of Swarte at each heading; BUCKHOLT · BRIEFE inked on the spine, and the volume numeral (III.1 to III.19) in roman on a small plate at the head of the spine"
+  cover: "A tall, narrow book in limp sealskin the brown of wet kelp, the hair almost all worn away so that the skin shows smooth and dark like an old glove. The merchant’s mark of the house of Swarte is inked on the front, and beside it, smaller and in another ink, a second mark: a fish with a cross through its tail, a fisherman’s boat-mark. A small plate at the head of the spine carries the volume numeral."
+  condition: worn
+  colour: "kelp brown"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-letter-book-of-a-bergen-factor, index: 3, of: 3 }
+room: chronicle-stacks
+tells: [imprint-checks]
+
+text: |
+  *To my master, by the first ship of spring, 1523.* Honoured master, word has come overland that the King has gone over the sea with his queen and his ships, and that the lords of Jutland have made his uncle King in his place. The captain of the castle does not yet know whose captain he is. He has taken the guns off the wall, and put one back.
+
+  *To my mother, by the same ship.* Dear mother, Tönnies writes in your name now, and says you are better and that he is to be married at Michaelmas, to the cooper’s Anneke. So there is to be a wife in the family after all, and none of it my doing. Tell him I am glad. Tell him in your own hand, if it will hold.
+
+  *To my brother, by the same ship.* Brother, you will be married and I shall not. That is the Bridge’s rule, and I put my name to it at seventeen without reading it twice. Kiss Anneke for me at the door, once, and then stop. I enclose ten marks of my own for the wedding, and a comb of walrus tooth from the north.
+
+  *To my master, Easter.* The first of the Lofoten fish are on the stages, split and hung, and the inspectors have been round with their knives. A fish is graded by the thickness of the flesh at the shoulder and the whiteness at the break, and the Bridge’s grading is as exact as a goldsmith’s, though the goldsmith is seldom shouted at by forty fishermen. Forty fish of the first sort were set aside this week for the house’s own table in Lübeck, and I have marked the cask with the house mark and my own beneath it.
+
+  *To my mother, Easter.* Dear mother, at St Mary’s here the German benches are at the front and the Norwegian at the back, and nobody has ever proposed to change it. I sat in the front on Easter morning and thought of your pew at home, and of Tönnies in the next one pulling at his collar. They sing in our own tongue and I knew every word. It was the first time since the autumn that I did not feel I was reading a letter from somebody else.
+
+  ---
+
+  *To my master, Whitsun.* The Hansen boat is in without Hansen. He was lost at the winter fishing in the Lofoten, with two of his crew, and the boat comes under his wife’s brother, with the boy aboard, thirteen now. By the Bridge’s rule the debt passes to the heirs. I have written it off in my own hand against my own wages. You may stop it from me.
+
+  *To my master, Midsummer.* The Swedes have made a king of their own, and Stockholm has opened to him with Lübeck ships in the harbour. The Bridge drank to Lübeck in the Schütting, quietly, and to nobody else. The Norwegians on the street watch us drink and say nothing. They have had three kings in a year and are waiting to see which one sends the bill.
+
+  *To my mother, St John’s night.* Mother, at this season there is no night here at all. The sun goes down behind the hill at eleven and is up again before the bells of St Mary’s have done with one o’clock. The boys sit out on the galleries and play at dice where the watch cannot see, which is everywhere, it being light. I sit with them.
+
+  *To my master, St Swithin’s.* The year’s reckoning with the fishermen of the north is begun. They come in to the Bridge in summer with their fish and go out with corn, cloth, beer and salt, and every pair of accounts must balance to a split fish. I enter what they owe, what they bring, and the difference. A man who has had a good year pays everything and goes out sulking, and a man who has had a bad year pays nothing and goes out thanking me. I have not yet learned which is the easier to deal with.
+
+  *To my brother, St James’s day.* Tönnies, Anneke’s father is a cooper, so ask him for me what he would charge for a hundred staves of Pomeranian oak, delivered at the Bridge. The house wants casks for the oil, and I would sooner buy of a man I know than of a Hamburg stranger who puts his worst in the middle of the bundle. I will pay in good fish, and the cooper may have first pick. Tell him the Bridge does not haggle once the ships are in.
+
+  *To my mother, St Lawrence’s day.* You ask what I eat. Fish at noon and fish at supper, and on Sundays a sausage that has been in the house since Easter, and the Bridge’s beer, which is the best thing in the country because it comes from Hamburg. The boys say that a man who has eaten at the Bridge for seven years comes home with a fish’s eye. I have looked in the glass and see nothing yet, only a tired German.
+
+  ---
+
+  *To my master, St Bartholomew’s.* The new King has written that the Bridge’s privileges stand as they stood. The letter was read in the Schütting to the whole Bridge, standing, and the captain of the castle has lowered his toll the same afternoon. The Aldermen say they always knew it. They have also had the ledgers taken out of the sacks by the doors.
+
+  *To my brother, Michaelmas, for your wedding day.* By the time you read this you will have been married a month, and I shall have spent your wedding day weighing fish, which I did, and thinking of you, which I did also. The northern men hang a dried fish over a new door for luck. They do not. I have invented it. Hang one anyway.
+
+  *To my master, Michaelmas.* The Hansen boy came to the counter today with forty split fish, the best on the Bridge, and asked that they be set against his father’s debt. I told him there is no debt. He set the fish on the counter and went out, and would not come back for them. I have entered them as a gift to the house. They are not to be sold.
+
+  *To my master, St Simon and St Jude.* The winter rule is posted in the Schütting: no fire in any booth, no light after the evening bell, and a watchman on the galleries with a staff and no lamp. The fine for a lamp is a barrel of beer to the whole Bridge, and it has been collected three times this month, always from the youngest boy. I have told the boys that a lamp is a lamp but a barrel is a barrel, and they have written it over the door of the loft.
+
+  ---
+
+  *To my mother, Martinmas, to go with the first ship of spring.* The dark is coming down again, my third. Anneke writes for you now, in a round hand, and says your eyes are tired. Then she need not read you this. My seven years at the Bridge are out in four winters, mother, and then I shall come home, and sit with you, and sleep warm.
+
+  *To my master, St Andrew’s.* The year’s reckoning is closed, and a copy of it is in this book in case the other is lost. The Bridge sold more fish than last year, which the Aldermen say is the new King’s peace and I say is the herring. The captain of the castle has not been seen since the toll was lowered, and is believed to be at his prayers. The dark has come down to stay, and I am ready for it.
+
+  *To my master, Advent, to go with the same.* You write that you mean to make me the house’s first factor at Bergen, over the boys, for seven years more, at forty marks. I accept, and thank you. Do not tell my mother yet. Let her have the four winters she is counting first, and I will tell her myself in the fourth.
+
+  *To my brother, Christmas, to go with the same.* Brother, the master has given me the Bridge for seven years more. You will know what that means, and mother must not, yet. Write to me what the house smells of now there is a wife in it. Here it smells of fish and the Schütting fire, and the dog has died, and we have another.

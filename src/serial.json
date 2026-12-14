@@ -1,0 +1,9 @@
+{
+  "_doc": "Manuscript Mastery's serialization tables (bliss/tools/gen_serial_tables.py): which component members a save keeps. Generated at build time from the SERIALIZED markers in mm_types.h; mm_components.cpp calls mm_describe_serial after registering the types.",
+  "out": "mm_serial_tables.cpp",
+  "register": ["mm_components.cpp"],
+  "structs": ["mm_types.h"],
+  "include": ["mm_types.h", "../bliss/engine/scene/components.h"],
+  "namespace": "mm",
+  "func": "mm_describe_serial"
+}

@@ -1,0 +1,78 @@
+schema: 2
+id: the-engines-of-the-magnaura-2
+kind: book
+status: draft
+title: "The Engines of the Magnaura: the Lions, the Tree and the Throne, Part II: The Tree and Its Birds"
+title_original: "Περὶ τῶν μηχανῶν τῆς Μαγναύρας"
+spine: "MAGNAURA"
+author: "Nikephoros Lagoudes, mechanician of the Sacred Palace"
+date: { year: 1585, display: "Constantinople, 7093 (1585)" }
+
+stratum: 2
+divergence: { year: 1453, point: "The last assault on Constantinople fails in May 1453; the siege is lifted, and the Empire of the Romans endures." }
+class: 6
+division: 42
+mark: LAG
+form: q
+
+language: greek
+review: [greek-reader]
+physical:
+  dimensions_cm: [28, 21, 2.4]
+  mass_kg: 1.1
+  binding: "quarto in boards covered with deep purple silk over leather, faded to plum along the spine, with gilt corner-pieces each of a small lion couchant; thick cream paper, the engines drawn in section in red, black and gold; MAGNAURA in gilt on the spine, and the volume numeral (2.1 to 2.19) in arabic on a small plate at the head of the spine"
+  cover: "Deep purple silk over leather boards, faded to plum down the spine and a little along the top edge, where it once stood under a window. Gilt corner-pieces of small lying lions, their tails curled. A faint tide-line of water on the lower board, as if a cup had been set down on it in a workshop. MAGNAURA in gilt on the spine, and a small plate at its head."
+  condition: sound
+  colour: "purple"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-engines-of-the-magnaura, index: 2, of: 3 }
+room: automaton-workshop
+tells: [imprint-wrong]
+
+text: |
+  *The second book, of the tree and its birds, for the young men of the workshop, in the year 7093.* The tree stands to the right of the throne: a trunk of bronze, branches of gilded bronze, leaves of gilded copper, and on the branches birds of every kind, gilt and enamelled, each of which sings its own song. It is the gentlest of the engines, and the most trouble.
+
+  *How they sing.* Water from a cistern in the roof falls by a lead pipe into a closed vessel of bronze below the floor. As the vessel fills, the air in it is driven out up a pipe inside the trunk, which divides at every branch, and at the end of every branch is a bird with a whistle in its throat and a cup of water beneath the whistle.
+
+  *Of the cistern.* It is filled the night before an audience, by the water-carriers, who go up the back stair with their skins in a line, some forty to a filling, and are paid by the skin. A boy stands at the head of the stair and counts them. If the count is short the birds sing short, and the chamberlains hear of it before we do.
+
+  The air comes up through the water in the cup before it reaches the whistle, and so the note shakes and warbles, as a bird’s does, instead of standing straight like a shepherd’s pipe. The depth of water in each cup is the whole of that bird’s character. An apprentice who spills a cup has changed a goldfinch into something else entirely.
+
+  *Of the leaves.* The leaves of the tree are of gilded copper, some hundreds of them, and every year one or two work loose in the draught from the great doors and fall among the envoys’ feet. We keep a box of spare leaves in the store, cut from one pattern, and the young man whose turn it is must be up the ladder before the audience is out. I once saw a Frankish envoy pick one up and put it in his sleeve.
+
+  ---
+
+  *Of the songs.* We make each one by ear from the living bird. The young men go out to the gardens below the walls in spring with their whistles, and come back sunburnt. The blackbird is easy: a round note, falling. The goldfinch is a scatter of small bright notes. The nightingale is impossible, and we have three tries at it in the store.
+
+  *Of the names.* The young men give the birds names that are not for envoys. The thrush is called the Chamberlain, because it must be told when to stop. The smallest finch is called Patience, and the bird with the long note, which is the bird nearest the throne, is known to us all as the Patriarch. My master knew of this and never once forbade it.
+
+  *Of the wings.* Six of the birds lift their wings while they sing, by a fine cord passing down inside the branch to a little lever on the water vessel, which rises as the vessel fills. They lift slowly and drop together. The enamellers make the feathers, and will not be hurried, and charge us as if every bird were a saint.
+
+  *Of my master’s finch.* The first bird he made was a small plain finch, at the far end of the lowest branch, when he was a boy of fourteen. It does not sing as well as the others, and he would not have it replaced. I have been asked twice by the Master of the Palace why a bird of such poor note is kept on a tree of such quality, and both times I have said that it is the bird we start with.
+
+  *Of the water.* The water of the City is hard, and leaves white stone in the pipes as it leaves it in a kettle. Every autumn the birds come down off the tree, one by one, and their throats are cleared with vinegar and a horsehair. For a week the workshop smells like a pickling yard, and the young men eat their bread outside.
+
+  *Of the pins.* The wings of the six birds turn on pins of bronze, greased with sheep’s fat, and the fat is renewed at the turn of each half-year. Too little, and the wing squeals in its socket. Too much, and the fat runs down onto the gilt and the enamellers send me a message I do not repeat.
+
+  ---
+
+  *Of the rule of the tree.* No bird may sing louder than the bird beside it. If one is louder, the envoy hears that bird and not the tree. A Muscovite envoy once heard only the thrush, and asked through his interpreter whether he might buy it. The interpreter told him it was not for sale. We lowered the thrush’s cup by a finger’s depth that night.
+
+  *Of the sparrow.* In my second spring a living sparrow came in at a high window during an audience, and sat on the bronze tree among the gilt birds, and chirped. The chamberlains could not agree whether to remove it. The Frankish envoy praised it above all the others as the most cunning work in the tree. It was the only one we had not made.
+
+  *Of the envoys’ questions.* They ask three things, and in the same order. Is it a spirit? Is it a trick? Could it be taken home? We answer that it is water, that it is air, and that it would not sing without the roof. The envoy from the far east asked a fourth, which was who winds it, and was greatly pleased to be told that nobody does.
+
+  *Of the cold.* In the hard frost of the year before last the water in the roof cistern froze at its edges, and the birds sang thinly, like birds in a draught. Now in winter a brazier of charcoal burns in the room below the hall on audience days, lit from the kitchen fire, and a boy sits by it whose only work is to keep it low.
+
+  *Of the first cup.* A new young man spends his first week at the tree walking round it with a copper dipper in his hand and a look of terror. He fills each cup to the line scored inside it with a pointed pin, and the line is the bird. Before the week is out he has learned that the line is not a measure but a person, and he stops being frightened and starts being careful.
+
+  ---
+
+  *Of the drawings in this book.* Water is drawn in red, bronze in black and air in gold. My master laid down that rule, and he was right: air is the dearest of the three to draw and the cheapest to buy. The young men who copy the drawings use up the gold first and must be watched.
+
+  *Of the sound in the hall.* The lions roar, and the hall is loud with the envoys’ surprise and the rustle of the court. Then the water reaches the vessel and the birds begin, and everyone stops talking to hear them. I have stood at the grating below and listened to a hall full of the world’s ambassadors gone quiet for a bronze tree.
+
+  It is the only moment of an audience that nobody has to arrange. The chamberlains arrange the bows, the interpreters arrange the words, and we arrange the lions. The birds simply sing until the cistern is empty, a little under a quarter of an hour, and then they stop, and the business of the Empire goes on.

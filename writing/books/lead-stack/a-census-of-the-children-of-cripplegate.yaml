@@ -1,0 +1,87 @@
+schema: 2
+id: a-census-of-the-children-of-cripplegate
+kind: book
+status: draft
+title: "A Census of the Children of the Ward of Cripplegate, and Their Games"
+title_original: "Census puerorum de warda de Crepelgate"
+spine: "PUERI"
+author: "The Exchequer of the Unending Survey"
+date: { year: 1606, display: "London, the ward of Cripplegate, in the Survey’s 521st year" }
+
+stratum: 4
+class: 3
+division: 40
+mark: CHI
+form: ""
+
+language: latin
+physical:
+  dimensions_cm: [33, 22, 8]
+  mass_kg: 7.0
+  binding: "five lead-cased ledgers, oak boards sheathed in sheet lead folded and hammered over the edges, each holding a thick quire of parchment on two iron rings; stamped PUERI, with the volume numeral punched small beneath; the five alike, except that a child has scratched a row of hopscotch squares into the lead of the third with a nail, and chalk is still caught in the scratches"
+  cover: "A lead-cased ledger, dull grey and dented at one corner, lying flat in the aisle. Across the front board runs a crooked line of little squares scratched into the lead with a nail, one hopped over and two side by side, and a white crust of chalk still lodged in the grooves. Stamped above them in square capitals: PUERI, and a small numeral beneath. Dust lies level over the lead and the chalk alike."
+  condition: sound
+  colour: "lead grey, chalk white"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: immovable
+    trigger: carry
+    ends: counter:levitate
+    note: "One summer of a ward’s children at play. They ran about all day. Their running sits very still."
+yield: { read: 4, shelve: 1 }
+room: lead-stack
+found_in: little-theatre
+tells: [immovable]
+
+text: |
+  **CENSUS OF THE CHILDREN OF THE WARD OF CRIPPLEGATE, AND OF THEIR GAMES.** Taken through one summer, from Midsummer to Bartholomew-tide, by the clerks of the ward, the clerks of the breaths and of the possible assisting.
+
+  In Red Cross Street, by the conduit: of children, nine, at hoops; of hoops, five, the others waiting; of breaths, more than the clerk could keep up with, and the clerk’s breaths besides, entered by his fellow, who was laughing.
+
+  In the same street, of tops: whipping-tops, four, and one peg-top, the property of Kit, a tailor’s son, who would not lend it. Each spin of each top entered apart. The clerks of the street say a top is the hardest entering in London, going faster than a pen, and ask for a younger clerk.
+
+  In the churchyard of St Giles, at marbles: of children, six, kneeling in the gravel; of marbles, thirty-one, of clay, and one of glass, which is the property of Joby, a cooper’s boy, and has been dropped twice and entered twice. Each roll is entered with the stone it rolled over. A marble that ran down the drain by the gate was entered going down, and a clerk of the possible was sent after it with a lantern, and brought it back. Joby thanked him gravely, and was entered thanking.
+
+  In Grub Street, at leap-frog: of children, a dozen; of backs bent, all of them in their order; of leaps, past the clerk’s counting on the first afternoon and entered on the second by two clerks, one to the leap and one to the landing. Every landing entered as safe.
+
+  In the timber-yard by Cripplegate itself, at see-saw: a plank over a log, with two children on it, and then three, the third being a dog, which sat in the middle and was ruled by the Barons not to think. Of ups, four hundred and some; of downs, the same, the clerks having reckoned that a see-saw cannot have the one without the other. The carter whose yard it is came out to send them off, and stayed to be entered watching. The dog was entered as sitting very still, which is all the Barons will allow it to be doing.
+
+  In a yard off Monkwell Street, at blind man’s buff: of children, eight; of kerchiefs, one, borrowed. Entered: what the blinded child could not see, which was everything in the yard; and what the blinded child might be thinking, entered by the clerk of the possible, which was chiefly where Bess had gone.
+
+  In Whitecross Street, at hopscotch: the squares chalked on the stones, and the chalk, and the stones under the chalk, entered by the land. Each child’s hop entered with its stone. A girl of the street asked the clerk which square he was on. He was on none of them, and it was entered.
+
+  In Silver Street, at cherry-pit: of cherry-stones, a fistful, pitched at a hole dug in the dirt with a heel; of holes, one, entered by the land, which is the street’s. Cicely, aged eight, put in six of ten, and said so, and the clerk entered what she said and what she did, which agreed. Her brother put in two, and said four, and the clerk entered both numbers and his brother’s face, and let them stand. The stones are kept with the ledger, a clerk having asked, and weigh nothing at all beside it.
+
+  On the steps of a house in Fore Street, a game the children call Clerks. One child sits with a stick for a pen and enters another, who stands very still and is entered. They learned it from watching. The clerks of the ward watched them at it and entered them, and the child with the stick entered the clerks watching, and they let it stand.
+
+  One wet afternoon in July: the children in doorways, in every street of the ward, playing at nothing in particular and watching the rain. Entered: the rain, which is the land’s; the nothing, with its length, which was the better part of an hour; and the children, in the order of their doorways. Kit was heard to say that he had nothing to do, and was entered saying it, and went on saying it very comfortably until the rain stopped.
+
+  Of games possible, by the clerks of the possible: games the children of the ward might play tomorrow. At kings and queens; at the fair; at the Hall of the Exchequer, with a doorstep for a desk; at a game nobody has thought of yet, which the clerks entered at length, by guessing, and are not sure of.
+
+  In the field by the wall, at prisoners’ base: two sides, and two bases scratched in the grass, and the catching and the freeing of a great many children, each catch entered with its hand and each freeing with its own. Of those caught in the afternoon, nineteen; of those freed, nineteen, by evening, the clerks having found that the game always comes out so. Nobody was kept. A boy who had been caught five times asked the clerk whether that was a record, and the clerk, who had it written down, said that it was.
+
+  Of breaths, by the clerks of the breaths: the breaths of children running are short and many, and a clerk who would enter them must breathe slowly himself, or he loses count of whose are whose. An afternoon of the breaths of Red Cross Street fills a ledger. The clerks are proud of it.
+
+  Of the clerks of the ward themselves, who have followed the children all summer: they are entered each morning, by the clerk at the next desk, putting on their shoes. The Barons have sent them softer shoes at the Hall’s charge, a clerk who must run after a hoop being no use in boots. The clerks’ own breaths, running, are entered too, and are said to be the loudest in the ward and the least regular.
+
+  In Jewin Street, at hide-and-seek: Nan, aged six, hid behind a cart and was entered hiding, by the clerk who stood beside the cart, it being his place to stand there. Robin saw the clerk and found her at once, and she was entered found. She said it was not fair. Entered: that it was not fair.
+
+  In Red Cross Street, at the window of a baker’s shop: Jemmy, aged two, who does not play, but watches the hoops go by with his chin on the sill, and claps once when one falls over. The clap is entered, with the hoop, and the sill, and the chin. His mother says it is the first thing he has ever applauded. It is entered as the first, and the clerk asked her to tell him when there was a second.
+
+  Of the children and the clerks: the children are not afraid of the clerks, having never known a street without one. They bring the clerks their marbles to be entered, and their new teeth to be looked at, and a sparrow’s egg, once, that had fallen and not broken, which the clerk entered whole.
+
+  Of the children of the ward in all, by the head, at the Midsummer count: four hundred and six, of whom the clerks have entered each by name, and by street, and by game, so that the list of names is the longest ledger of the summer and the most cheerfully kept. Eleven were at their dinners when counted, and were entered eating, and counted again after, and found to be the same eleven. None was missing. The clerks entered that none was missing three times, and are not sure it is enough.
+
+  At dusk, in every street of the ward: the children called in to supper, each name called entered with its calling, and the voice that called it, and how many times. Kit, three times. Bess, once, being near. Nan, not at all, having gone in already to be first.
+
+  On the eve of Bartholomew, the children of three streets went together, with their mothers behind, to Smithfield to see the fair being set up, and were entered going, in a line of nineteen, and entered coming home, in a line of nineteen. They looked at the booths, and at a painted cloth of a whale, and at a man who was putting up a pole, and were entered looking. Each was promised a gingerbread on the morrow, which is entered as a promise, and entered kept.
+
+  After supper in Jewin Street, from an upper window, a mother sang to a child who would not settle: of verses, three; of the child listening, one, who was Nan, and who was entered not settling at the first verse and settling at the third. The clerk in the street below, who had not been asked to enter a song, entered it, and thought the better of the Instructions for it. Nan was told in the morning that she had been entered, and said that she had not heard a thing.
+
+  Of the volumes of this one summer’s games: they are kept at the ledger-house of the ward by the wall, which could not take them, and in a hall of the Barber-Surgeons lent for the purpose. They weigh more than the houses of the ward. The reeve of the ledger-house has asked for another ledger-house.
+
+  In King Edward’s time the ground of this ward outside the wall was moor, and worth little. Now it is houses and streets and the children in them, and their games, and is worth a great deal, and is heavier.
+
+  This census ends at Bartholomew-tide. The children did not, and are continued in the next. Bess asked the clerk of Red Cross Street, before he went in, whether she was in the book. Entered: that she asked; and that he said yes.

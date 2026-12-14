@@ -1,0 +1,52 @@
+schema: 2
+id: the-complaint-of-the-lamplighters
+kind: book
+status: draft
+title: "The Complaint of the Lamplighters against the Walkers with Lamps"
+spine: "THE LAMP · A COMPLAINT OF THE LAMPLIGHTERS"
+author: "the Guild of Lamplighters of the Low City"
+date: { year: null, display: "the Low City, in the Guild’s own reckoning, the year of the noon lamps" }
+
+stratum: 1
+class: 1
+division: 20
+mark: COM
+form: ""
+
+language: lamplighters-cant
+physical:
+  dimensions_cm: [24, 16, 0.8]
+  mass_kg: 0.2
+  binding: "a thin petition-book in brick-red buckram, the colour of the magistrates’ wax, sewn through the fold with black thread and sooted at the edges by lamplighters’ hands; down the spine a row of short upright gilt strokes, each followed by a small flame mark, that waver in candlelight from brass to amber; the plate at the head of the spine reads I"
+  cover: "A tall, thin book in dull brick-red cloth, stiff as a petition and smudged black along every edge where sooty fingers have held it. Across the front, a blob of red wax pressed with the Guild’s seal, a lamp on a post. Down the spine, a column of short gilt strokes like a tally, each with a little flame after it, which seem to catch and dim one by one under a moving candle."
+  condition: worn
+  colour: "brick red"
+
+length: excerpt
+yield: { read: 1, shelve: 1 }
+rewrite_of: a-lantern-for-the-honest
+room: long-stair
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  *To the Magistrates of the Low City, the complaint of the Guild of Lamplighters, in the year of the noon lamps.*
+
+  Item, that a band of walkers came in by the river road and lit lamps at noon in Mint Street, Candle Lane and the Night Market, unlicensed, wasting good oil on daylight and paying no oil-tax.
+
+  Item, that they asked Bel Tansy, lighter of Candle Lane, whether she was honest, and when she said yes, said that is what they all say. Item, that they asked Small Jem Coil the same, who said he could not read, and they gave him a penny.
+
+  Item, that their lamps were of a make unknown to the Guild, with panes of horn and no oil-cup stamp, so that no officer could tell whether they were licensed. Ottery Fane, lighter of Mint Street, held one up to see, and was asked what he saw. He said a flame, and was told that this was a start. He has been short with his apprentices since.
+
+  Item, that they drew a crowd in the Night Market, to the great loss of the stallholders, who stood and listened to a woman with a bowl say that she had walked three hundred years. Aud Ferrule, lighter of the Market, which needs no lamps and has them anyway, counted forty-one customers lost at the fish-skin stall alone. Nobody in the Market believed her, the Market having stood there longer.
+
+  Item, that one of them set a bowl on the sixth of the Ninety Steps, which is a lamp-step, and Small Jem Coil, going up in the dark with his ladder, put his boot in it. The bowl was found to hold one penny, and the penny was not Jem’s. The Guild asks the Magistrates to say whether a bowl on the Ninety Steps is a hazard or a gift, and who is owed for the boot.
+
+  Item, that they kept their flames burning in the rain, in a wind, and under the arch at the river gate, which the Guild’s rules forbid to all but the Guild, a flame under an arch being a matter of smoke. The arch is blacker on the left side by a hand’s breadth. The Guild’s purse will bear the scouring, and has asked for a receipt, and been refused one, as they hold nothing.
+
+  Item, that the Widow Harrow of Long Fathom Street, who has kept her street forty years and never had a lamp out, was asked by the walkers whether she had ever been tempted to leave one unlit, and said she had not. She was told that this was an answer worth keeping. She has been insufferable at the Guild table ever since, and has taken to saying it at the soup.
+
+  Item, that the Guild’s clerk wrote to ask by what right they lit lamps in daylight, and was answered by hand in no script he knew, and that when he asked again he was told to ask again, and that he asked three times. The Guild does not hold with being asked how it is asking. It notes that the third reply was in the clerk’s own hand, and was a perfect copy of his letter.
+
+  Item, that the walkers slept the night under the fish-stairs at the foot of Candle Lane with their lamps lit beside them, and that in the morning Bel Tansy found every lamp in the Lane turned down by the same small measure, as by a hand that thought them too bright. The Guild asks whether a lamp may be turned down by one who is no lighter. The Lane burned a tenth less oil that week. The Guild does not say that this is an advantage.
+
+  Item, that they paid the fine in oil at the river gate and went off down the south road, still asking. The Guild hears that they found what they sought in a white country. The south road goes to the salt-pans. They were seen there, asking.

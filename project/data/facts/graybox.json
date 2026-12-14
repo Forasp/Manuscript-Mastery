@@ -1,0 +1,34 @@
+{
+  "facts": [
+    {
+      "id": "gb.hall:hours-key",
+      "kind": "puzzle",
+      "needed_in": "gb.hall",
+      "hint": "The Key of Hours belongs on the stone plinth beside the brass door."
+    },
+    {
+      "id": "gb.hall:talos-last",
+      "kind": "puzzle",
+      "needed_in": "gb.hall",
+      "hint": "Talos goes last of the three Legends on the Legendary shelf."
+    },
+    {
+      "id": "gb.hall:divergent-run",
+      "kind": "puzzle",
+      "needed_in": "gb.hall",
+      "hint": "Set the Divergent shelf in order, then sit by the reading lamp with it lit."
+    },
+    {
+      "id": "gb.curse:flees-remedy",
+      "kind": "curse-remedy",
+      "needed_in": "gb.hall",
+      "hint": "A book that walks off settles once it is shelved where it belongs."
+    },
+    {
+      "id": "gb.order:tell-divergent",
+      "kind": "stratum-tell",
+      "needed_in": "gb.hall",
+      "hint": "Imprint dates that are subtly wrong mean Stratum II, Divergent."
+    }
+  ]
+}

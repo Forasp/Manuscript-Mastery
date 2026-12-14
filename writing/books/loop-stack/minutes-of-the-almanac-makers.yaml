@@ -1,0 +1,71 @@
+schema: 2
+id: minutes-of-the-almanac-makers
+kind: book
+status: draft
+title: "Minutes of the Society of Almanac-Makers, 1816"
+title_original: "Procès-verbaux de la Société des faiseurs d’almanachs"
+spine: "PROCÈS-VERBAUX · 1816"
+author: "The Society of Almanac-Makers"
+date: { year: 1816, display: "Geneva, 12 December 1816" }
+
+stratum: 4
+class: 5
+division: 35
+mark: MIN
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [22, 15, 0.9]
+  mass_kg: 0.16
+  binding: "a society’s minute-book for the one year, a few quires of ruled foolscap folded down and sewn into a case of blue-and-buff marbled paper over pasteboard, with a calf spine and a paper label"
+  cover: "A narrow minute-book in marbled paper, blue veined with buff, the calf spine rubbed pale. A printed paper label on the front: SOCIÉTÉ DES FAISEURS D’ALMANACHS · PROCÈS-VERBAUX · 1816, and in ink beneath it, in a secretary’s copperplate, the word Ordinaire. A white bloom of frost lies along the head and tail. A green silk marker hangs from the last meeting of the year."
+  condition: sound
+  colour: "blue marbled"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: recursive
+    trigger: carry
+    ends: counter:fasten
+    note: "Set it down and it is back where you lifted it, as if moved, seconded and carried. Fasten it, and it stays put."
+yield: { read: 2, shelve: 1 }
+room: loop-stack
+found_in: memory-theatre
+tells: [recursive]
+
+text: |
+  *Ordinary meeting, the long room, Bourg-de-Four, Thursday 12 December 1816. M. Ami Pélissier, President, in the chair.*
+
+  The President reminded the Society that it had foretold a temperate summer, and that the summer had not seen fit to agree.
+
+  The minutes of the last ordinary meeting were read and confirmed, with one correction, to the spelling of *equinox*. The Treasurer, M. Corthay, reported the funds in hand sufficient for the coals of the long room through the winter, and not sufficient for much else. The Society thanked him for the first part.
+
+  Moved by the President: that the Society, having made the year’s almanac, is answerable for the year, and shall give it back.
+
+  M. Corthay, rising again, observed that a year given back must carry its subscriptions with it, and asked whether the subscribers to the almanac of 1816 were to be refunded or merely informed. The President ruled that the question did not arise, there being by the Society’s design no year in which it could have been paid. M. Corthay said that he did not follow, and sat. It was noted that he was not alone.
+
+  M. Vautier asked what year the city was to have instead. The President: this one, done properly.
+
+  M. Terrisse, the oldest member present, spoke for some twenty minutes on the founding of the Society in 1757, and on the intentions of those gentlemen, whose rules he had that morning taken down and read again at his own table. He found them, he said, entirely silent upon the point, which in a body of rules he held to be the surest form of permission. He was thanked for the research and for the length.
+
+  M. Vautier then asked whether the Society would remember the old year when the new one began. The President replied that the Society would remember what it had learned, a society which forgot its errors having no need of minutes. M. Vautier said that he was relieved. It does not appear that he was.
+
+  M. Thorens moved, by way of amendment, that for *give back* the Society should say *return*, as the more dignified word. The amendment was put and lost, six votes to five, the President observing that the Society had made a plain mistake and should use a plain word for it.
+
+  Carried, nine votes to two.
+
+  At the request of the dissentients, their reasons were entered. M. Vautier’s reason is that the year has been wretched but is the only one the Society has. M. Thorens had no reason, he said, only a feeling about the stairs, and asked that the feeling be minuted nevertheless. It is so entered.
+
+  The Secretary notes that the ink froze twice during the division, and that the division was therefore taken a second time. The result was the same. The Society wishes it known that the count comes out the same either way.
+
+  Resolved: that the rite be read once, by the President, at the middle window of this room, at the last stroke of the year.
+
+  Resolved: that the Society’s regrets be conveyed to the vine-growers of Lavaux and the bakers of this city, for the summer, which was not the Society’s doing, but which it regrets.
+
+  M. Terrisse proposed that the regrets of the Society be conveyed also to the English gentlemen and ladies lately resident at Cologny, for the unseasonable weather in which they had been obliged to take their pleasure. The President said that the Society had not been introduced to them. M. Terrisse said that it seemed a pity. The proposal lapsed.
+
+  A candidate for membership, the nephew of M. Corthay, a young man of promise in the matter of tides, was proposed and seconded. The President thought the Society should look at him again at the next ordinary meeting, in January. M. Vautier asked, which January. The President said, the usual one, and the candidate was put off.
+
+  The meeting rose at nine. The almanac for 1817 is in hand.

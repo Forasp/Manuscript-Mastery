@@ -1,0 +1,442 @@
+{
+ "_doc": "The keeper's first-person hands (art/trials/fp_arms: fp_rig.py, fp_clips.py, fp_export.py; SK_KeeperHands.glb). Blender: the camera at the origin looking -Y, up +Z, the keeper's right -X; in the engine the camera's own frame (forward -Z, up +Y, right +X). See docs/hands-spec.md.",
+ "mesh": "SK_KeeperHands",
+ "fps": 24,
+ "bones": [
+  "root",
+  "upperarm_R",
+  "forearm_R",
+  "forearm_twist1_R",
+  "forearm_twist2_R",
+  "hand_R",
+  "thumb_00_R",
+  "index_00_R",
+  "middle_00_R",
+  "ring_00_R",
+  "pinky_00_R",
+  "thumb_01_R",
+  "thumb_02_R",
+  "thumb_03_R",
+  "index_01_R",
+  "index_02_R",
+  "index_03_R",
+  "middle_01_R",
+  "middle_02_R",
+  "middle_03_R",
+  "ring_01_R",
+  "ring_02_R",
+  "ring_03_R",
+  "pinky_01_R",
+  "pinky_02_R",
+  "pinky_03_R",
+  "upperarm_L",
+  "forearm_L",
+  "forearm_twist1_L",
+  "forearm_twist2_L",
+  "hand_L",
+  "thumb_00_L",
+  "index_00_L",
+  "middle_00_L",
+  "ring_00_L",
+  "pinky_00_L",
+  "thumb_01_L",
+  "thumb_02_L",
+  "thumb_03_L",
+  "index_01_L",
+  "index_02_L",
+  "index_03_L",
+  "middle_01_L",
+  "middle_02_L",
+  "middle_03_L",
+  "ring_01_L",
+  "ring_02_L",
+  "ring_03_L",
+  "pinky_01_L",
+  "pinky_02_L",
+  "pinky_03_L"
+ ],
+ "sockets": {
+  "SOCKET_Stack": "hand_L",
+  "SOCKET_Stack_L": "hand_L",
+  "SOCKET_Letter": "hand_R",
+  "SOCKET_Book": "hand_R",
+  "SOCKET_Grip_R": "middle_02_R",
+  "SOCKET_Flame": "index_03_R",
+  "SOCKET_Cast_R": "hand_R",
+  "SOCKET_Cast_L": "hand_L",
+  "SOCKET_View": "root"
+ },
+ "book_sizes_m": {
+  "s": {
+   "thickness": 0.028,
+   "width": 0.15,
+   "depth": 0.23
+  },
+  "l": {
+   "thickness": 0.028,
+   "width": 0.26,
+   "depth": 0.36
+  }
+ },
+ "clips": {
+  "idle_empty": {
+   "frames": 96,
+   "seconds": 4.0,
+   "loop": true,
+   "events": {},
+   "use": "nothing held: the right hand rests at the lower edge"
+  },
+  "hold_s1": {
+   "frames": 72,
+   "seconds": 3.0,
+   "loop": true,
+   "events": {},
+   "use": "a stack of 1 octavo or duodecimo book(s) on SOCKET_Stack"
+  },
+  "hold_s2": {
+   "frames": 72,
+   "seconds": 3.0,
+   "loop": true,
+   "events": {},
+   "use": "a stack of 2 octavo or duodecimo book(s) on SOCKET_Stack"
+  },
+  "hold_s3": {
+   "frames": 72,
+   "seconds": 3.0,
+   "loop": true,
+   "events": {},
+   "use": "a stack of 3 octavo or duodecimo book(s) on SOCKET_Stack"
+  },
+  "hold_s4": {
+   "frames": 72,
+   "seconds": 3.0,
+   "loop": true,
+   "events": {},
+   "use": "a stack of 4 octavo or duodecimo book(s) on SOCKET_Stack"
+  },
+  "hold_l1": {
+   "frames": 72,
+   "seconds": 3.0,
+   "loop": true,
+   "events": {},
+   "use": "a stack of 1 quarto or folio book(s) on SOCKET_Stack"
+  },
+  "hold_l2": {
+   "frames": 72,
+   "seconds": 3.0,
+   "loop": true,
+   "events": {},
+   "use": "a stack of 2 quarto or folio book(s) on SOCKET_Stack"
+  },
+  "hold_l3": {
+   "frames": 72,
+   "seconds": 3.0,
+   "loop": true,
+   "events": {},
+   "use": "a stack of 3 quarto or folio book(s) on SOCKET_Stack"
+  },
+  "hold_l4": {
+   "frames": 72,
+   "seconds": 3.0,
+   "loop": true,
+   "events": {},
+   "use": "a stack of 4 quarto or folio book(s) on SOCKET_Stack"
+  },
+  "hold_letter": {
+   "frames": 72,
+   "seconds": 3.0,
+   "loop": true,
+   "events": {},
+   "use": "a letter or document (SM_Doc_*) on SOCKET_Letter, held up facing the eye"
+  },
+  "read_hold": {
+   "frames": 72,
+   "seconds": 3.0,
+   "loop": true,
+   "events": {},
+   "use": "an open book between the hands on SOCKET_Book"
+  },
+  "reach_shelve": {
+   "frames": 36,
+   "seconds": 1.5,
+   "loop": false,
+   "events": {
+    "release": 18
+   },
+   "use": "the top book goes onto a shelf: SOCKET_Grip_R carries it from about frame 8 to 18"
+  },
+  "pickup_floor": {
+   "frames": 32,
+   "seconds": 1.33,
+   "loop": false,
+   "events": {
+    "grab": 8
+   },
+   "use": "a book taken from the floor (the camera pitched down): both hands reach down, close on it at frame 8 and lift it into hold_s1 on SOCKET_Stack"
+  },
+  "pickup_heap": {
+   "frames": 32,
+   "seconds": 1.33,
+   "loop": false,
+   "events": {
+    "grab": 8
+   },
+   "use": "NEW: a book taken from a heap or low table (knee height): as pickup_floor, less far down"
+  },
+  "pickup_shelf": {
+   "frames": 36,
+   "seconds": 1.5,
+   "loop": false,
+   "events": {
+    "grab": 14,
+    "stack": 30
+   },
+   "use": "NEW: a book taken from a shelf: it rides SOCKET_Grip_R from the grab at 14, then SOCKET_Stack from 30 (hold_s1)"
+  },
+  "bag_out": {
+   "frames": 30,
+   "seconds": 1.25,
+   "loop": false,
+   "events": {
+    "grab": 12,
+    "stack": 26
+   },
+   "use": "NEW: a book from the satchel (below the view, right hip) onto the stack: SOCKET_Grip_R from 12, SOCKET_Stack from 26"
+  },
+  "bag_in": {
+   "frames": 30,
+   "seconds": 1.25,
+   "loop": false,
+   "events": {
+    "release": 16
+   },
+   "use": "NEW: the top book into the satchel: SOCKET_Grip_R from frame 4, released out of view at 16; ends on hold_s1"
+  },
+  "throw": {
+   "frames": 34,
+   "seconds": 1.42,
+   "loop": false,
+   "events": {
+    "release": 12
+   },
+   "use": "NEW: the top book thrown forward: SOCKET_Grip_R from 4, released at 12; ends on hold_s1"
+  },
+  "walk_empty": {
+   "frames": 49,
+   "seconds": 2.04,
+   "loop": true,
+   "events": {},
+   "use": "NEW: walking, nothing held (loop: 4 steps)"
+  },
+  "sprint_empty": {
+   "frames": 33,
+   "seconds": 1.38,
+   "loop": true,
+   "events": {},
+   "use": "NEW: sprinting, nothing held (loop: 4 strides)"
+  },
+  "walk_s": {
+   "frames": 49,
+   "seconds": 2.04,
+   "loop": true,
+   "events": {},
+   "use": "NEW: walking while holding a small-book stack (any count): play instead of hold_sN"
+  },
+  "sprint_s": {
+   "frames": 33,
+   "seconds": 1.38,
+   "loop": true,
+   "events": {},
+   "use": "NEW: sprinting while holding a small-book stack (any count)"
+  },
+  "walk_l": {
+   "frames": 49,
+   "seconds": 2.04,
+   "loop": true,
+   "events": {},
+   "use": "NEW: walking while holding a large-book stack (any count): play instead of hold_lN"
+  },
+  "sprint_l": {
+   "frames": 33,
+   "seconds": 1.38,
+   "loop": true,
+   "events": {},
+   "use": "NEW: sprinting while holding a large-book stack (any count)"
+  },
+  "read_turn": {
+   "frames": 30,
+   "seconds": 1.25,
+   "loop": false,
+   "events": {
+    "page": 15
+   },
+   "use": "the right hand lifts the page corner and lays it over at frame 15"
+  },
+  "read_hold_narrow": {
+   "frames": 72,
+   "seconds": 3.0,
+   "loop": true,
+   "events": {},
+   "use": "NEW: reading a duodecimo, scroll or tablet (the held reading view): the hands on the cut-out's side edges"
+  },
+  "read_turn_narrow": {
+   "frames": 30,
+   "seconds": 1.25,
+   "loop": false,
+   "events": {
+    "page": 15
+   },
+   "use": "NEW: a page turn while reading a duodecimo, scroll or tablet: from and back to read_hold_narrow, the page laid over at frame 15"
+  },
+  "read_hold_wide": {
+   "frames": 72,
+   "seconds": 3.0,
+   "loop": true,
+   "events": {},
+   "use": "NEW: reading a quarto or ledger (the held reading view): the hands on the cut-out's side edges"
+  },
+  "read_turn_wide": {
+   "frames": 30,
+   "seconds": 1.25,
+   "loop": false,
+   "events": {
+    "page": 15
+   },
+   "use": "NEW: a page turn while reading a quarto or ledger: from and back to read_hold_wide, the page laid over at frame 15"
+  },
+  "read_hold_folio": {
+   "frames": 72,
+   "seconds": 3.0,
+   "loop": true,
+   "events": {},
+   "use": "NEW: reading a folio (the held reading view): the hands on the cut-out's side edges"
+  },
+  "read_turn_folio": {
+   "frames": 30,
+   "seconds": 1.25,
+   "loop": false,
+   "events": {
+    "page": 15
+   },
+   "use": "NEW: a page turn while reading a folio: from and back to read_hold_folio, the page laid over at frame 15"
+  },
+  "cast_still": {
+   "frames": 26,
+   "seconds": 1.08,
+   "loop": false,
+   "events": {
+    "release": 12
+   },
+   "use": "a flat palm held out: stop (a spell plays its two elements back to back)"
+  },
+  "cast_flame": {
+   "frames": 26,
+   "seconds": 1.08,
+   "loop": false,
+   "events": {
+    "release": 12
+   },
+   "use": "fingers flick up and open (a spell plays its two elements back to back)"
+  },
+  "cast_lift": {
+   "frames": 26,
+   "seconds": 1.08,
+   "loop": false,
+   "events": {
+    "release": 12
+   },
+   "use": "palm up, rising (a spell plays its two elements back to back)"
+  },
+  "cast_weight": {
+   "frames": 26,
+   "seconds": 1.08,
+   "loop": false,
+   "events": {
+    "release": 12
+   },
+   "use": "palm down, pressing (a spell plays its two elements back to back)"
+  },
+  "cast_join": {
+   "frames": 26,
+   "seconds": 1.08,
+   "loop": false,
+   "events": {
+    "release": 12
+   },
+   "use": "the hands come together, fingers interlacing (a spell plays its two elements back to back)"
+  },
+  "cast_book": {
+   "frames": 26,
+   "seconds": 1.08,
+   "loop": false,
+   "events": {
+    "release": 12
+   },
+   "use": "the palms open like a book (a spell plays its two elements back to back)"
+  },
+  "cast_ink": {
+   "frames": 26,
+   "seconds": 1.08,
+   "loop": false,
+   "events": {
+    "release": 12
+   },
+   "use": "the index writes a glyph in the air (a spell plays its two elements back to back)"
+  },
+  "light_lamp": {
+   "frames": 40,
+   "seconds": 1.67,
+   "loop": false,
+   "events": {
+    "ignite": 20
+   },
+   "use": "the index reaches to the wick: the flame on SOCKET_Flame from frame 14, the lamp lit at 20"
+  },
+  "recoil_hot": {
+   "frames": 24,
+   "seconds": 1.0,
+   "loop": false,
+   "events": {
+    "drop": 4
+   },
+   "use": "hot (the Ash Stack): the hand snaps back off the stack, drops it, and shakes"
+  },
+  "recoil_heavy": {
+   "frames": 32,
+   "seconds": 1.33,
+   "loop": false,
+   "events": {},
+   "use": "heavy (the Lead Stack): the arms drop under the weight, strain it back up, tremble, give a little"
+  },
+  "recoil_repel": {
+   "frames": 24,
+   "seconds": 1.0,
+   "loop": false,
+   "events": {},
+   "use": "repels: the hands are pushed apart and back"
+  },
+  "recoil_possess": {
+   "frames": 44,
+   "seconds": 1.83,
+   "loop": false,
+   "events": {},
+   "use": "possession (the Lodestone Stack): the right hand moves on its own"
+  },
+  "recoil_loop": {
+   "frames": 36,
+   "seconds": 1.5,
+   "loop": false,
+   "events": {},
+   "use": "recursive (the Loop Stack): the same small lift, again and again, exactly"
+  },
+  "recoil_flee": {
+   "frames": 36,
+   "seconds": 1.5,
+   "loop": false,
+   "events": {
+    "flee": 4
+   },
+   "use": "NEW: flees (a stack that tries to get away): the hands lurch after it at 4, clutch it and haul it back"
+  }
+ }
+}

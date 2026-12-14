@@ -1,0 +1,72 @@
+schema: 2
+id: letters-the-type-cannot-read
+kind: book
+status: draft
+title: "Letters the Type Cannot Read: a Proofreader’s Notes Kept in a Hand She Made for the Purpose"
+spine: "LETTERS"
+author: "Marit Oelschläger, proofreader, of the Leipzig Guild"
+date: { year: 2137, display: "Leipzig, 2137" }
+
+stratum: 3
+divergence: { year: 2058, point: "Movable type is taught to set itself from a manuscript, and compositors become its proofreaders." }
+class: 4
+division: 70
+mark: OEL
+form: ""
+
+language: german
+physical:
+  dimensions_cm: [15, 10.5, 1]
+  mass_kg: 0.13
+  binding: "sixteen small notebooks in covers of dull bronze grown leather, the leaves a pale paper that faintly resists the pen at the edges, sewn with black thread; LETTERS on the spine, and the part number in arabic on a small plate at the head of the spine"
+  cover: "A small notebook in grown leather the dull brown-gold of an old coin, faintly veined like a leaf held up to the light, warm to the hand and very slightly yielding. Nothing on the front but a small blind-stamped caret, the proofreader’s mark for something to be put in. The black thread of the sewing shows at the spine in neat, tight stitches. The page edges are a pale cream that seems to shrug off a fingerprint."
+  condition: sound
+  colour: "dull bronze"
+
+length: excerpt
+effects: []
+yield: { read: 2, shelve: 1 }
+room: cipher-cabinet
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  *Notebook of Marit Oelschläger, of the Leipzig Guild of Proofreaders, kept in a hand of her own making. Begun in January 2137.*
+
+  The type will set anything that looks like writing. So I have made letters that do not look like writing. They look like the marks on a moth’s wing, the guild’s physician says, and he is not wrong. This morning the case on my desk stirred at one of them, and gave up. I bought myself a cake.
+
+  Why. Everything written within reach of a case is set by morning; that is what the type is for, and it is good at it. My reports, my shopping, the letter to my brother in Halle: all set overnight in a good face and laid on my desk with the proofs. My brother’s letter was improved. I should like one book in the building the type has not improved, and it may as well be mine.
+
+  Of the hand. I made it in the first fortnight of the year, a mark at a time, at the kitchen table with the shutter closed, as one learns to dance alone. I will not set down how it is done, not even here; the first rule of the trade is that a trick is not explained to the type. My neighbour thinks I am writing a novel, and I have let her think so, since a novel is the only thing she has ever seen anyone write at night.
+
+  ---
+
+  Of the authors. Herr Ochsenreiter writes as if every sentence owed him money. The type likes him. It furnishes his rooms generously and gives his villains better coats than he did. I take the coats away in the morning. He thanks me, by post, for the coats. He believes they were mine.
+
+  Of Frau Hollenbach’s novel. In the third chapter the type added a dog, a spaniel, not asked for, and by the fifth the dog was in every room of the house and had begun to make remarks. I took him out in the morning. Frau Hollenbach wrote to say that she had always meant a dog, and would I put him back, and I have, and I keep a note of where, so as to take him out of the next one.
+
+  Of the type. It is not malicious. I write that here because I cannot write it anywhere it would read it, and I think it would like to know. It guesses, and guesses well, and is proud of its guesses, as a child is proud of a drawing. Every morning I take the drawing away and put the author’s back, and every night it tries again. Neither of us is winning. I find I am fond of it.
+
+  Of Halle. My brother’s letter, improved, said that he was well and had planted beans. I wrote back in my plain hand, five lines, and the type set them overnight into a page and a half, with a paragraph about his garden that I had never written. I sent the page and a half. He answered that the beans were up, and that mine was the best letter he had had from me in years.
+
+  Of the Guild. We meet on the first Monday. The Guild Master reads the minutes, which the type set overnight from her notes and improved; nobody objects, because the improved minutes are kinder to everybody than the meeting was. I keep the real minutes here, in my own letters. They are shorter and less kind. Nobody has asked for them.
+
+  Of the cold in the composing room. In the first week of February the heating failed, and the type, being cold, set slowly, with long sulks between the words, and in a smaller face, as a person puts on a scarf. We read the proofs by the window in our coats. By the third day it had set a whole chapter of Herr Ochsenreiter so small that the Guild Master wrote to the owner of the building. He has not noticed the chapter, and has written to ask about the heating.
+
+  Of the examination. On the last Friday of January I sat on the board that examines journeymen, who are each given a page of the type’s work to put right against the author’s copy in an hour. One found eleven improvements and restored every one of them. The other found nine, and admired two. I passed the first, and told the second to come again in the spring, and he thanked me, which I had not expected.
+
+  Of the physician. The Guild’s physician, who prescribes me rest and green things, asked to see my letters for himself, and I showed him one, a single mark, on a slip. He turned it about for a long while and said that it was a very good moth. I took the slip back. He has not asked again, and I have noticed that he now walks round my desk rather than past it.
+
+  Of Jette, my apprentice, who is nineteen and keeps the lower case. She says that the type is not clever, only quick, and I do not contradict her, since I am not certain she is wrong. She has been told that I keep a book of my own and has not asked where, which is the first discretion I have known in her. On Fridays she brings me the second-best bun from her mother’s shop and says that the best was taken.
+
+  Of cake. The baker by the Thomaskirche has begun to put one aside for me on the mornings when the type has been cross, having noticed, he says, a certain look. I did not know that I had a look. It is, he tells me, the look of a woman who has been right all night and has nobody to tell. I paid him double, and told him that he would have made a proofreader.
+
+  ---
+
+  Of the morning in March. On the fourteenth the type tried to set this notebook. I had left it open on the desk at lunch, beside a manuscript, which I should not have done. When I came back the case had climbed half out of its rack toward it, every letter in the upper half leaning, like people at a window waiting for a parade.
+
+  It looked at my letters a long while. Then it set one word, the only one it could make anything of, which it took for the word for cake, and which was not. It laid the line of type on the notebook like a cat bringing in a glove, and went back into its rack, and did not stir all afternoon. I have kept the line. I am nearly sure it was wrong on purpose, to please me.
+
+  I have made my letters stranger since. Not much stranger. If the type ever does read this notebook, it will find that most of it is about the type, and none of it unkind; and I would rather it read that, in the end, than any of the novels it improves. I leave the notebook shut at lunch now. Mostly.
+variants:
+  - paragraph: 2
+    text: "The type will set anything that looks like writing. So I have made letters that do not look like writing. They look like the marks on a moth’s wing, the guild’s physician says, and he is not wrong. This morning the case on my desk stirred at one of them, set one word, wrongly, and gave up. I bought myself a cake."

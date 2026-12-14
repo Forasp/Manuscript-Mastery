@@ -1,0 +1,66 @@
+schema: 2
+id: of-the-grey-humour
+kind: book
+status: draft
+title: "Of the Grey Humour"
+spine: "OF THE GREY HUMOUR"
+author: "Robert Atherton"
+date: { year: 1641, display: "Norwich, 1641" }
+
+stratum: 0
+class: 1
+division: 80
+mark: ATH
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [18, 13, 0.6]
+  mass_kg: 0.07
+  binding: "an unbound pamphlet of five sheets of coarse laid paper, stab-stitched, later put into a limp wrapper of grey-blue sugar paper"
+  cover: "A thin pamphlet in a limp wrapper of dull grey-blue paper, faded unevenly so that it looks like a sky about to rain. Through a torn corner the printed title-leaf shows: OF THE GREY HUMOUR, in black-letter, above a small crude woodcut of a candle guttering in a draught. A soft grey bloom of old damp spreads up from the lower edge and stops halfway, like a tide that changed its mind."
+  condition: worn
+  colour: "rain grey"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: darkens
+    trigger: open
+    ends: shelve
+    note: "While it is open the candles burn as if through gauze. It means no harm. It simply feels that way."
+yield: { read: 1, shelve: 1 }
+room: dream-gallery
+tells: [imprint-checks]
+
+text: |
+  *Of the Grey Humour: a discourse upon that melancholy which is the colour of a wet afternoon. By Robert Atherton, of Norwich. 1641.*
+
+  The physicians allow four humours, and I do not quarrel with them, save that they left one out. There is a fifth, which I call the grey. It is not grief, for grief has a cause and comes to an end. It is the humour of a man with nothing amiss who cannot rise from his chair.
+
+  It comes in at the window at four o’clock in November and lies down in the corners of the room. Candles feel it first. They burn as if through gauze, and a man reads one line seven times, and is not sorry.
+
+  It is known by this: that the man who has it does every duty and enjoys none. He rises at last, dresses, takes his dinner, answers a letter, and at each step he might as well be shifting a stone from one heap to another. Ask what ails him, and he says nothing, and says it truly; and that is the whole difficulty of the humour.
+
+  It is not sloth, which has a good appetite for its own bed. The slothful man lies down gladly. The grey man lies down because the chair has ceased to hold him up, and he does not enjoy the bed either. I have known both, the first in my brother-in-law, who keeps a mill at Aylsham, and has never been grey in his life, but only warm.
+
+  Nor is it the black humour of the physicians, which has fears in it and fancies: that the body is made of glass, or the bread poisoned. The grey has no fancies. The man who has it is entirely reasonable, and sees the world exactly as it is, with the colour taken out of it. I am not certain that this is not the harder state to be in, being the more accurate.
+
+  It keeps hours. It is worst about four of the afternoon in the dead of the year, a little better by noon, and in the spring it lifts of itself, so that one wonders what the matter was. I have kept a tally these nine winters of the days I rose without a struggle, and they stand thickest in May and thinnest in the week after Christmas, which is not what the almanac would lead one to suppose.
+
+  It is not confined to scholars, though they are thought its natural prey. The brewer’s wife at Pockthorpe has it every February, and goes about her vats with a face like a shut door, and by Lady Day is singing in the yard. Her husband takes it for the weather, and so, I think, it is; he lays in more malt against it, and says nothing, which is as wise as anything I have read.
+
+  The physicians of this city will purge for it and bleed for it, and some will send the patient to the waters at Bath. I have no quarrel with the waters. My quarrel is with the lancet, having had it used upon me in the second winter, after which I was grey and weak, where before I had been grey only. I give this not as a rule but as an instance, and the physician was a good man and meant well.
+
+  A friend will say to the man with the grey, *Be cheerful.* He might as well say to a man in a ditch, *Be dry.* The friend means well, and the man knows it, and thanks him; and the grey is a little heavier for having been thanked, since now it has a debt to pay as well. I do not blame the friends. They are afraid of it, as they would be of a stranger’s dog.
+
+  I set down one rule for the household of such a man, which is no remedy, and I give it first lest the household take it for one: he is not to be argued out of it. Nobody was ever argued out of a wet afternoon. The weather will not be told it is mistaken. But a house may be kept so that he is not made to feel what it costs, and that is no small thing to give.
+
+  I have had the grey these nine winters, and know its remedies, which are three. I will set them down in the morning, when I have slept.
+marginalia:
+  - hand: green
+    after_paragraph: 12
+    text: "Shelve it shut, before the end. It doesn’t mind, and the candles come back."
+  - hand: flett
+    after_paragraph: 12
+    text: "House-year 44, the long winter. Read it to the last line, where the remedies ought to be. Then read yours, and shelved it, and the lamps came up. Three remedies, Mr Atherton: a shelf, a lamp, and somebody else’s handwriting."

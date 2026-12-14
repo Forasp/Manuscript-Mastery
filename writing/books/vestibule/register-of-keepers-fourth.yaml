@@ -1,0 +1,43 @@
+schema: 2
+id: register-of-keepers-fourth
+kind: book
+status: checked
+review: [chinese-reader]
+title: "Register of Keepers, Volume the Fourth"
+spine: "REGISTER · IV"
+author: "The Fourth Keeper (Wen Shuyi)"
+date: { year: null, display: "kept in the Margin; the Fourth Keeping" }
+
+stratum: 0
+class: 0
+division: 3
+mark: REG
+form: ""
+
+language: classical-chinese
+physical:
+  dimensions_cm: [26, 16, 1.5]
+  mass_kg: 0.25
+  binding: "thread-bound in the manner she preferred to her city’s pasted bindings: soft paper covers and folded leaves sewn through four holes at the spine edge with white silk thread, the corners of the spine wrapped in pale blue silk; the open-hand watermark of the house shows in every leaf held to the light"
+  cover: "Soft indigo paper covers, slightly crumpled, sewn along the left edge with white silk thread in a four-hole stab binding, the thread showing as neat stitches over the spine. A narrow cream title slip pasted at the upper left, brushed with a short column of small, brisk characters. A faint thumbprint of paste on the slip. A later paper label at the foot of the spine edge: REGISTER · IV."
+  condition: sound
+  colour: "indigo"
+
+length: fragment
+yield: { read: 1, shelve: 1 }
+puzzles: [vestibule.register-gap]
+set: { id: keepers-registers, index: 4, of: 11 }
+room: vestibule
+whole: true
+tells: [imprint-checks]
+
+text: |
+  Entered this first day of my Keeping, in the hand of the Keeper, that the house may know who tends it.
+
+  Wen Shuyi, binder, of Lin’an.
+
+  Spring of the first year. The room past the long reading room has a good north light and nothing in it but a table and a great deal of dust. I have made it a bindery. I have a press, cut from a beam the house did not seem to need, and a pot of wheat paste on the brazier.
+
+  Second year. Forty books mended. The house has stopped shedding spines on the stairs.
+
+  Third year. When I was nine my master asked me what holds a book together. Thread, I said. And the thread? Paste. And the paste? A heavy stone, I said, and nobody touching it until morning. He said: the binder’s patience. We were both right. The stone is cheaper.

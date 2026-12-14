@@ -1,0 +1,71 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_MusicRoomPipeOrganConsole_0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.999101,
+        0.499497,
+        0.846317
+      ],
+      "pos": [
+        -0.005734,
+        0.500073,
+        -0.863147
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_MusicRoomPipeOrganConsole_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        1.007767,
+        0.499478,
+        0.669262
+      ],
+      "pos": [
+        -0.006725,
+        1.499088,
+        -0.667076
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_MusicRoomPipeOrganConsole_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        1.020684,
+        0.498479,
+        0.275714
+      ],
+      "pos": [
+        -0.001151,
+        2.499082,
+        -0.795248
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

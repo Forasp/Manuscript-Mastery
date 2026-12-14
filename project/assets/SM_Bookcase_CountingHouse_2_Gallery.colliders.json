@@ -1,0 +1,260 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_Bookcase_CountingHouse_2_Gallery_Back",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.39934,
+        1.035,
+        0.011232
+      ],
+      "pos": [
+        0.0,
+        1.205,
+        -0.011232
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_CountingHouse_2_Gallery_Plinth",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.39934,
+        0.085,
+        0.204365
+      ],
+      "pos": [
+        0.0,
+        0.085,
+        -0.204365
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_CountingHouse_2_Gallery_Shelf0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.39934,
+        0.0125,
+        0.18047
+      ],
+      "pos": [
+        0.0,
+        0.1825,
+        -0.19451
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_CountingHouse_2_Gallery_Shelf1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.39934,
+        0.0125,
+        0.18047
+      ],
+      "pos": [
+        0.0,
+        0.5275,
+        -0.19451
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_CountingHouse_2_Gallery_Shelf2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.39934,
+        0.0125,
+        0.18047
+      ],
+      "pos": [
+        0.0,
+        0.8725,
+        -0.19451
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_CountingHouse_2_Gallery_Shelf3",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.39934,
+        0.0125,
+        0.18047
+      ],
+      "pos": [
+        0.0,
+        1.1485,
+        -0.19451
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_CountingHouse_2_Gallery_Shelf4",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.39934,
+        0.0125,
+        0.18047
+      ],
+      "pos": [
+        0.0,
+        1.4245,
+        -0.19451
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_CountingHouse_2_Gallery_Shelf5",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.39934,
+        0.0125,
+        0.18047
+      ],
+      "pos": [
+        0.0,
+        1.7005,
+        -0.19451
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_CountingHouse_2_Gallery_Shelf6",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.39934,
+        0.0125,
+        0.18047
+      ],
+      "pos": [
+        0.0,
+        1.9765,
+        -0.19451
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_CountingHouse_2_Gallery_SideL",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.160096,
+        1.2,
+        0.21
+      ],
+      "pos": [
+        0.559436,
+        1.2,
+        -0.21
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_CountingHouse_2_Gallery_SideR",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.160096,
+        1.2,
+        0.209995
+      ],
+      "pos": [
+        -0.559436,
+        1.2,
+        -0.209995
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_CountingHouse_2_Gallery_Top",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.39934,
+        0.08,
+        0.202418
+      ],
+      "pos": [
+        0.0,
+        2.32,
+        -0.202418
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

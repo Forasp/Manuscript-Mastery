@@ -1,0 +1,81 @@
+schema: 2
+id: gulistan-3
+kind: book
+status: draft
+review: [persian-reader]
+title: "The Gulistan, or Rose Garden, III: Rules for Conduct in Life, Continued"
+title_original: "گلستان"
+spine: "GULISTAN · III"
+author: "Saadi of Shiraz"
+date: { year: 1258, display: "Persian, Shiraz, 1258; Francis Gladwin’s version, this edition Boston, 1865" }
+
+stratum: 0
+class: 8
+division: 70
+mark: SAD
+form: ""
+
+language: persian
+physical:
+  dimensions_cm: [18, 12, 0.8]
+  mass_kg: 0.15
+  binding: "a house fair copy: plain dove-grey cloth over boards, the open-hand watermark in every leaf"
+  cover: "A plain dove-grey board, unlettered but for the title stamped in small plain capitals: THE GULISTAN · III. A slim, square-cornered book, the last of three."
+  condition: pristine
+  colour: "dove grey"
+
+length: excerpt
+yield: { read: 2, shelve: 1 }
+room: own-timeline-wing
+set: { id: gulistan, index: 3, of: 3 }
+tells: [imprint-checks]
+source:
+  edition: "The Gulistan or Rose Garden, by Musle-Huddeen Sheik Saadi, of Shiraz, translated from the original by Francis Gladwin, with an essay on Saadi’s life and genius by James Ross, and a preface by R. W. Emerson (Boston: Ticknor and Fields, 1865); chapter VIII, “Rules for Conduct in Life”, maxims LVI, LIX, LXII, LXIII, LXIV, LXV, LXX, LXXI, LXXIII, LXXV, LXXVII, LXXVIII, LXXX, LXXXI, LXXXII, LXXXIII, XC, XCIII, XCIV, XCV, CV and CVI, pp. 357–377; read from the Internet Archive scan (Boston Public Library copy) and its OCR, every excerpted page checked against the page images"
+  url: "https://archive.org/details/gulistanorrosega00sadi"
+  licence: public-domain
+  translator: "Francis Gladwin (d. 1812 or 1813); essay by James Ross (d. 1831) and preface by R. W. Emerson (d. 1882), neither used"
+
+text: |
+  No. LVI. If a wise man, falling in company with mean people, does not get credit for his discourse, be not amazed; for the sound of the harp cannot overpower the noise of the drum; and the fragrance of ambergris is overcome by fetid garlic. […] A capacity without education is deplorable, and education without capacity is thrown away. […] The wise man is like the druggist’s chest,—silent, but full of virtues; and the blockhead resembles the warrior’s drum,—noisy, but an empty prattler. […]
+
+  No. LIX. A purpose, without power, is fraud and deceit; and power without design, is ignorance and madness. The first requisites are judgment, prudence, and wisdom, and then a kingdom; because putting power and wealth into the hand of the ignorant, is furnishing weapons against themselves.
+
+  No. LXII. Sin, by whomsoever committed, is detestable, but most so in a learned man; because learning is the weapon for combating Satan; and if the armed man is taken prisoner, the greater will be his shame. An ignorant plebeian of dissolute manners is better than a learned man without temperance; for that through blindness lost the road, and this, who had two eyes, fell into the well.
+
+  No. LXIII. He whose bread people do not eat in his lifetime, when he dies they mention not his name. […] The widow relishes grapes, and not the master of the vineyard. He who lives in ease and wealth, how can he know what it is to be hungry? He knows the condition of the distressed whose own circumstances are needy. O thou who art mounted on a swift horse, reflect that the ass laden with thorns is sticking in the mud. Ask not fire from the house of the neighboring Durwaish, for that which issues from his chimney is the smoke of his heart.
+
+  No. LXIV. In a season of scarcity and drought, inquire not of a distressed Durwaish how he does; unless you mean to apply ointment to his wound, by giving him subsistence. When you see a loaded ass sticking in the mud, take compassion on him, or at any rate pass not over his head; but when you proceed and inquire how he came there, bind up your loins as becometh a man, and lay hold of the ass's tail.
+
+  No. LXV. Two things are morally impossible: to enjoy more than Providence has allotted, or to die before the appointed time. Destiny will not be altered by our uttering a thousand lamentations and sighs, nor by our praises or complaints. The angel who presides over the treasury of winds, what does he care if the lamp of an old widow is extinguished?
+
+  No. LXX. The envious man begrudgeth the bountiful goodness of God, and is inimical to those who are innocent. I heard a little fellow with dry brains speaking disrespectfully of a person of rank. I said, “O sir, if you are unfortunate, what crime have fortunate men committed?” Wish not ill to the envious man, for the unfortunate wretch is a calamity to himself. Where is the need of your showing enmity towards him who has such an adversary at his heels.
+
+  No. LXXI. A student without inclination is a lover without money; a traveller without observation is a bird without wings; a learned man without works is a tree without fruit; and a devotee without knowledge is a house without a door.
+
+  No. LXXIII. A learned man without works is a bee without honey. Say to the austere and uncivil bee, “When you cannot afford honey, do not sting.”
+
+  No. LXXV. Two persons never free their hearts of regret, nor their sorrowing feet from the mud. One is the merchant whose ship has been wrecked; and the other, the heir who has got into the company of Calenders; as they have said, “Although a dress bestowed by a monarch is valuable, yet one's own coarse clothes are preferable; and although the great man's food is exquisite, still the scraps of one's own table are more delicious. Vinegar and pot-herbs, obtained by one's own labor, are preferable to bread and lamb received from the hand of the head man of the village.”
+
+  No. LXXVII. They asked Iman Mûrsheed Mohammed Ben Mohammed Ghezaly, on whom be the mercy of God! by what means he had attained to such a degree of knowledge? He replied, “In this manner,—whatever I did not know, I was not ashamed to inquire about.” There will be reasonable hopes of recovery when you get a skilful physician to feel your pulse. Inquire about everything that you do not know; since, for the small trouble of asking, you will be guided in the respectable road of knowledge.
+
+  No. LXXVIII. Whenever you are certain that anything will be known to you in time, be not hasty in inquiring after it, as you will thereby lessen your authority and respectability. When Lokman saw that in the hand of David iron became miraculously like wax, he did not ask how he did it; being persuaded that without asking it would be made known.
+
+  No. LXXX. Whosoever associates with the wicked, although he may not imbibe their principles, will be accused of following their ways; in like manner, as if a person should go to a tavern with intention to say his prayers, it would only be imagined that he went there to drink wine. You have stigmatized yourself with the character of ignorance, from having associated with the ignorant. I asked a wise man to tell me a maxim. He replied, “Associate not with the ignorant; for if you are a man of judgment, you will thereby become an ass; and if you are ignorant, you will increase your stupidity.”
+
+  No. LXXXI. It is well known, that if a child lays hold of the bridle of a tractable camel, he may be led a hundred far-sangs without being in the least disobedient; but if the road becomes dangerous and threatens death, and the child, through ignorance, wants the camel to go that way, he slips the bridle out of his hand, and will not obey him any longer; because in the time of danger courteousness is a crime; for they have said, “An enemy does not become a friend, through indulgence; nay, it increases his avarice.” Be humble unto him who shows you kindness, and to him who acts contrarily, fill his eyes with dust. Speak not with favor and kindness to a man of austere countenance; for rusty iron is not polished with a smooth file.
+
+  No. LXXXII. Whosoever interrupts the conversation of others to make a display of his own wisdom, certainly betrays his ignorance. The sages have said, that a wise man speaketh not until they ask him a question. Although the temperament of the discourse may be true, yet it is difficult to admit his pretensions.
+
+  No. LXXXIII. […] He who does not ponder his words, will be offended at the answer which he receives. As long as you are in doubt whether an expression is perfectly correct, you ought not to open your mouth. If by speaking truth you should continue in confinement, it is better than getting released by uttering falsehood.
+
+  No. XC. […] The fortunate take warning from the histories and precepts of the ancients, in order that themselves may not become an example to posterity. The bird alighteth not on the spread net, when it beholds another bird in the snare. Take warning by the misfortunes of others, that others may not take example from you.
+
+  No. XCIII. The sky enriches the earth with showers, and the earth returns it nothing but dust. A jar exudes whatever it contains. If my disposition is not worthy in your sight, quit not your own good manners. The Almighty beholdeth the crime, and concealeth it; and the neighbor seeth not, yet proclaimeth it aloud. God preserve us! if men knew what is done in secret, no one would be free from the interference of others.
+
+  No. XCIV. Gold is obtained from the mine by digging the earth, and from the miser by digging his soul. Men of grovelling disposition expend not, and hoard with care; saying that the hopes of expending is better than having spent. You will see one day, according to the wish of the enemy, the money left, and the wretch dead.
+
+  No. XCV. Those who do not pity the weak, will suffer violence from the powerful. It does not always happen that the strong arm can overpower the hand of the weak. Distress not the heart of the weak, lest you fall by one more powerful than yourself.
+
+  No. CV. They asked a wise man, why out of many famous trees which the Almighty hath created, lofty and fruit-bearing, the cypress alone is called free, although it beareth not fruit? He replied, “Every tree hath its appointed fruit and season, with which it is at one time flourishing, and at another time, destitute and withering; to neither of which states the cypress is exposed, being always flourishing, as is the state of those who are free. Place not your heart on that which is transitory; for the river Tigris will continue to flow through Baghdad after that the Khalifs shall have ceased to reign. If you are able, imitate the date-tree in liberality; but if you have not the means of munificence, be free like the cypress.”
+
+  No. CVI. Two persons died, and carried with them regret;—he who had riches and did not enjoy, and he who had knowledge, but made no use of it. No one ever saw a learned man, who was a miser, that people did not endeavor to point out his faults; but if a generous man hath two hundred defects, his generosity will cover them.

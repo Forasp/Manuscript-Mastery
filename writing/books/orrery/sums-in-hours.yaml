@@ -1,0 +1,71 @@
+schema: 2
+id: sums-in-hours
+kind: book
+status: draft
+title: "Sums in Hours: Arithmetic for School-Leavers Opening Their First Account"
+spine: "SUMS IN HOURS"
+author: "the Household Office, Schools Desk"
+date: { year: 2131, display: "Norwich, 2131" }
+
+stratum: 3
+divergence: { year: 2047, point: "Hours become money: time can be banked, paid and inherited, and every wage is paid in it." }
+class: 5
+division: 10
+mark: SUM
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [24, 17, 0.4]
+  mass_kg: 0.08
+  binding: "three thin workbooks in soft grown card the colour of sand, each with a small window in the cover through which a thread of light runs slowly down like an hourglass; SUMS IN HOURS in plain type, and the part number in arabic on a small plate at the head of the spine"
+  cover: "A floppy workbook in sand-coloured card, slightly fibrous and warm, as if grown rather than pressed. SUMS IN HOURS in plain black type across the top, and under it, smaller, the Household Office’s Schools Desk. Low on the front is a small printed hourglass, its sand drawn nearly to the bottom. The corners are soft with thumbing, and somebody has done a sum in blue ink on the back."
+  condition: worn
+  colour: "sand"
+
+length: excerpt
+effects: []
+yield: { read: 2, shelve: 1 }
+room: orrery
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  **To the student.** This year you turn sixteen, your pocket-minutes stop, and your first wage is paid into an account in your name, in hours. Work the exercises in order, in pencil. Your tutor has the answers to the even numbers. The odd ones are at the back. One exercise has no answer anywhere, and you will know it when you reach it.
+
+  **1. Adding and taking away.** An hour has sixty minutes, not a hundred, and every school-leaver forgets this once, usually at the baker’s. *Exercise 2.* Bea has 4 hours 50 minutes. She pays 1 hour 15 minutes for a haircut and 25 minutes for the bus. What has she left? *Exercise 3.* Cal has 2 hours 10 minutes, pays 45 minutes, and writes down 1 hour 65 minutes. What has Cal done?
+
+  **2. The tithe.** The Household Office takes one hour in ten of every wage. It is taken in whole half-hours, and the odd minutes are left with you. Thirty-seven and a half hours makes a tithe of three hours forty-five, which is taken as three and a half, and leaves you thirty-four. This is the most common wage in Norfolk, and you should know it by heart.
+
+  *Exercise 4.* Fay is paid forty hours. Work out her tithe, take it in whole half-hours, and say what she keeps. Then say what her odd minutes were, if there were any. (If there were any, they are yours, which is why this is an exercise and not a trial.)
+
+  *Exercise 6.* Gus is paid twenty-five hours and forty minutes. His tenth comes to two hours and thirty-four minutes. How much is taken from him, and how much is left with him? (Look at the odd minutes. They are his, and the Office has never once asked for them.)
+
+  ---
+
+  *Exercise 7.* Ade is paid thirty-seven and a half hours. The tithe is taken. Ade banks half of what is left and spends the rest on a Saturday. How many hours did Ade live that week? (Two answers are accepted. Discuss with your tutor.)
+
+  *A note on the tithe.* The tithe is taken at the moment of payment, and you will never see it. Your wage-slip shows two lines, the hours paid and the hours kept, and the difference is the Office’s. Pupils who complain that the tithe is unfair are asked to name the road in front of the school, and to say who laid it, and with what.
+
+  **3. Interest, and why it is small.** A bank cannot make hours. It can only lend yours to somebody who needs them now, and pay you a little of what they give back. An hour banked for a year earns about four minutes. Do not bank hours for the interest. Bank them for the afternoon you will want later.
+
+  *Exercise 8.* Eli banks forty hours for a year, at four minutes in the hour. What does his account hold at the year’s end? (This is an easy sum, and a sad one. Say why in a sentence.)
+
+  **4. Whose hour.** The Office holds that an hour is an hour, whoever paid it. *Exercise 9.* Mr Haddow, who is eighty, pays you two hours for clearing his gutters. You spend the same two hours clearing your own. Are the two pairs of hours worth the same? (The Office says yes. Write down what you say.)
+
+  *Exercise 10.* A bus-driver is paid for a shift of eight hours and twenty minutes, less half an hour for her dinner, which is unpaid. How many hours is the shift worth to her? Her passengers are on the bus for the same shift. How many hours is it worth to them? (Write the second answer in a different colour.)
+
+  *Exercise 12.* Mr Pask pays his neighbour Mr Haddow in hours for the company of one winter: forty minutes on each Tuesday and an hour on each Sunday, for twelve weeks. How many hours does Mr Haddow earn? Is it a wage? (Your tutor will give you the total. Your tutor will not say whether it is a wage.)
+
+  ---
+
+  **5. Leaving hours.** When you die, your unspent hours pass to whoever you named. *Exercise 13.* Mrs Ince leaves 600 hours, a third to her son, a quarter to her neighbour, and the rest to the garden. How many hours go to the garden? (Nobody will ask you what the garden does with them.)
+
+  *On naming an heir.* To name an heir you go to the registrar with two witnesses, who must each have a year’s hours of their own banked, so that nobody names a person who has nothing. The registrar writes the name in the book and reads it back, and you say yes. You may change it as often as you like, until the day, and the registrar will not mention it to the heir.
+
+  *Exercise 14, the last.* Write down the hours you have been paid this year, the hours you have spent, and the hours you have banked. Then write down the hours you have lived. Take the first three from the fourth. How many hours are yours?
+
+  **Answers to the odd numbers.** 3: Cal borrowed a hundred minutes instead of sixty; the answer is 1 hour 25 minutes. 7: 168, or 17. 9: the Office’s answer is yes. 13: 250. There is no answer to Exercise 14 at the back. This is not a misprint. Keep your working, and bring it with you when you open your account.
+variants:
+  - paragraph: 15
+    text: |
+      *Exercise 14, the last.* Write down the hours you have been paid this year, the hours you have spent, and the hours you have banked. Then write down the hours you have lived. Take the first three from the fourth. How many hours were yours?

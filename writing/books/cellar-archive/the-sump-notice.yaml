@@ -1,0 +1,41 @@
+schema: 2
+id: the-sump-notice
+kind: document
+status: draft
+review: [armenian-reader]
+title: "When the Aisle Floods"
+spine: ""
+author: "Mekhitar of Ani, the Eighth Keeper"
+date: { year: null, display: "the Margin, the Eighth Keeping" }
+home_slot: cellar-archive.pump-housing
+carryable_in_pocket: false
+
+language: armenian
+physical:
+  dimensions_cm: [15, 22, 0.3]
+  mass_kg: 0.09
+  binding: "none: a stiff white card, edged all round in a thin strip of brass folded over and pinched tight, so that the damp cannot get at its edges; nailed through a brass eyelet at each top corner to the iron hood of the pump-housing; written in a small, upright, very even hand in brown ink with brass dust in it, the lines ruled first in faint pencil; the house’s open-hand watermark in one corner"
+  cover: "A white card the size of a hand, framed in a narrow strip of brass gone dull brown with damp, nailed by two brass eyelets to the curved iron hood of an empty pump-housing above black standing water. Close lines of tiny, perfectly even Armenian letters in brown ink, glinting faintly where brass dust has caught in them, each line ruled straight in pencil underneath. Below the writing, a small neat drawing of a hand pump in section, with an arrow showing where the water goes."
+  condition: sound
+  colour: "white, brass-edged"
+
+length: fragment
+drop_cap: false
+yield: { read: 2, shelve: 0 }
+teaches: [cellar-archive:sump-pump]
+teaches_at: { "cellar-archive:sump-pump": 3 }
+puzzles: [cellar-archive.flooded-aisle]
+room: cellar-archive
+
+text: |
+  **When the aisle floods**
+
+  It floods now and then, from no river anyone has found. Do not bail. There is a great deal of it, and the house is patient, and the one with the bucket tires first.
+
+  The hand pump goes in this housing. It lives in the assembly bays of the Automaton Workshop. It is small enough for one person to carry: I made it so. Do not leave it down here afterwards. A pump kept in a cellar has rusted by the day it is wanted.
+
+  Seat it on the flange, spout to the drain. Prime it with one can of water, poured into the top of the barrel: a dry pump only coughs. Then work the handle steadily, as one winds a clock that is in no hurry.
+
+  At home the river was at the foot of the gorge, and every jar of it was carried up. I did not expect to miss carrying water.
+
+  Mekhitar, clockmaker. The Eighth Keeper.

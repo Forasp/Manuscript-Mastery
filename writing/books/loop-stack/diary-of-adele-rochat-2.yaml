@@ -1,0 +1,55 @@
+schema: 2
+id: diary-of-adele-rochat-2
+kind: book
+status: draft
+title: "The Diary of Adèle Rochat, January 1816 (a later copy)"
+title_original: "Cahier d’Adèle Rochat"
+spine: ""
+author: "Adèle Rochat"
+date: { year: 1816, display: "the Jura, January 1816 (again)" }
+
+stratum: 4
+class: 9
+division: 45
+mark: ROC
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [16, 10.5, 1.2]
+  mass_kg: 0.11
+  binding: "a schoolgirl’s quire of grey laid paper, pamphlet-stitched with linen thread into a wrapper cut from an old almanac; the first leaf is the most handled, soft as cloth at its outer edge"
+  cover: "The same homemade notebook in grey almanac card, the printed columns showing through, and the same words on the front in brown ink, Adèle Rochat, son cahier, written faster now and leaning forward. Inside the front of the wrapper, a pencil tally runs down the edge in groups of five short strokes, then stops partway through a group. A rime of frost-white bloom along the edges. The spine is blank."
+  condition: worn
+  colour: "pale grey"
+
+length: fragment
+effects:
+  - kind: curse
+    id: recursive
+    trigger: carry
+    ends: counter:fasten
+    note: "Put it down and it is back where you lifted it, open at the New Year. Fasten it, and it stays put."
+yield: { read: 2, shelve: 1 }
+teaches: [loop-stack:new-year-page]
+puzzles: [loop-stack.new-year]
+set: { id: rochat-diaries, index: 2, of: 3 }
+room: loop-stack
+whole: true
+tells: [recursive]
+
+text: |
+  1 January. Snow in the night, a hand deep over the bean-rows. I know this page by heart.
+
+  Here is what I found last time round. At the New Year a diary goes back to its first page, the way everything here goes back. Cut the first page out, and it has nothing to go back to. It goes on.
+
+  So I cut it out, and wrote all through: the June snow, the vintage, December. On the last night I wrote *The end*, and then I sewed the first page back in, because a book ought to keep its beginning even if it mayn’t go back to it.
+
+  In the morning it was the first of January, and the book was gone, as all our writing goes. But it had ended. On paper, at least, one of our years is finished.
+
+  Mother’s scissors are in the dresser drawer.
+marginalia:
+  - hand: owner
+    after_paragraph: 5
+    appears_when: "flag:new-year-torn"
+    text: "31 December. To the end of the book. Papa asleep by the stove, Mother banking the fire. The first page is sewn back in. Tomorrow is the first again, I know. Tonight, in here, the year is done. *The end.*"

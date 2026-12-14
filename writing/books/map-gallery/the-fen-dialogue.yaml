@@ -1,0 +1,76 @@
+schema: 2
+id: the-fen-dialogue
+kind: book
+status: draft
+title: "The Fen Dialogue, between a Fowler of Whittlesey Mere and an Adventurer for the Draining"
+spine: "FEN DIALOGUE"
+author: "R. Holway, gent."
+date: { year: 1651, display: "London, 1651" }
+
+stratum: 0
+class: 9
+division: 50
+mark: HOL
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [15, 10, 0.5]
+  mass_kg: 0.04
+  binding: "each part a small octavo pamphlet stitched through the fold into plain blue-grey paper wrappers; a woodcut of a heron standing in reeds on the title-page; the spine lettered FEN DIALOGUE in ink; the part numeral in roman on a paper plate at the head of the spine"
+  cover: "A soft wrapper of blue-grey sugar paper, a little furred at the edges and creased across one corner, the colour of a fen sky before rain. Through it the stitching shows as three small knots at the fold. Inside, on the title-page, a rough black woodcut of a heron standing on one leg among reeds, with a line of water under it and nothing on the horizon. FEN DIALOGUE is inked down the spine in a plain hand, and a paper plate at its head carries the part numeral."
+  condition: worn
+  colour: "blue-grey"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: map-gallery
+tells: [imprint-checks]
+
+text: |
+  *The Speakers: a Fowler, of Whittlesey Mere, born on it; an Adventurer, of London, for the draining of the Great Level. The place: a punt upon the Mere, in the summer of this present year 1651, the Fowler poling, the Adventurer holding a map.*
+
+  ADVENTURER. Here the Forty Foot shall run, straight as a rule, from the Ouse to the Nene. FOWLER. Here the heron stands, sir, and has stood since my grandfather’s time, and the eels lie under him. Your rule goes through his legs. ADVENTURER. Then he must stand elsewhere. FOWLER. So the Fens have told your kind for twenty years.
+
+  ADVENTURER. What is this water, by your account? FOWLER. The Mere. Three miles across and a fathom deep, with pike in it as long as your arm, and bream, and the reed all round as high as a horse. ADVENTURER. By my account it is two thousand acres of the best land in England, lying under water for want of a ditch.
+
+  ADVENTURER. Your people live poorly, I am told, upon fish and fowl and fevers. FOWLER. We live upon what the Fen gives, which is more than the shire gives its tenants. A fen man has a boat, a gun, a stack of turf and a share of the common, and a gentleman of Huntingdon would sell his horse for the four. ADVENTURER. I have seen your houses. FOWLER. Then you have seen the roofs, sir, and the roofs are good.
+
+  ADVENTURER. What do you do in winter, when the Mere is frozen? FOWLER. Skate, sir, on the shin-bones of a beast bound to our shoes, from Whittlesey to Ely in a morning, with the geese going over and the ice singing under us like a bell. ADVENTURER. I had heard it was a country of ague and idleness. FOWLER. In winter it is a country of speed, and the Londoner who comes on the Tuesday goes home on the Wednesday, having fallen eleven times.
+
+  ADVENTURER. How many birds go over in a season? FOWLER. Ask how many stars. At the moulting in July the wild geese cannot fly, and the whole parish drives them with dogs and shouting into long nets, a thousand in a day. ADVENTURER. A waste. FOWLER. A feast, sir, and a living for the winter, and feathers for every bed from here to Lincoln. Show me the wheat that does the same.
+
+  ---
+
+  FOWLER. Yonder is my decoy. A pond with pipes off it, netted over, curved like a horn. My dog runs along the bank and the ducks follow him into the pipe for curiosity, and I am behind them. ADVENTURER. A Dutch device, I think. FOWLER. So is your ditch, sir. The Dutch give with one hand and drain with the other.
+
+  ADVENTURER. Where you see reed, I see wheat, and cole-seed, and oats, and good fat beasts. FOWLER. Where you see wheat, I cut reed for every roof between here and Peterborough, and sedge for the fire, and turf, and I owe no man rent for any of it. ADVENTURER. Your roofs leak. FOWLER. So will your wheat, sir, in a wet year.
+
+  FOWLER. The Abbey had its rents of us in eels, by the stick, and the King after it. ADVENTURER. The Company will have its rents in money, which does not wriggle. Ninety-five thousand acres are allotted to the adventurers for their pains. FOWLER. Allotted. That is a dry word for a wet place.
+
+  FOWLER. Come in August, when the eels run, and see the traps: hives of withy set in the weirs, and in a night as many eels as a man can carry. ADVENTURER. They sell well in London. FOWLER. And that is the first thing you shall lose. Drain the Level, and where shall the eel breed? ADVENTURER. In the new rivers. FOWLER. The eel is a more particular creature than your Company, sir. It does not go by the Act.
+
+  ADVENTURER. I have put eleven hundred pounds into this work. FOWLER. And I a lifetime. ADVENTURER. A lifetime is not a sum. FOWLER. No, sir, and that is why nobody ever drained the Fen by it. ADVENTURER. I shall have my money back, with interest, in oats. FOWLER. You will be paid in oats, in a wet year, in the second week of November, at Peterborough, if the road be passable.
+
+  ---
+
+  ADVENTURER. On my map these are the islands, Ely, March, Ramsey, Whittlesey: the high ground, which stays as it is. FOWLER. You have drawn them as hills. They are islands. A man of Ely goes to market by boat half the year, and has done since the monks. Your map will make him walk. ADVENTURER. It will make him rich. FOWLER. It will make him tired.
+
+  FOWLER. Who digs your rule? ADVENTURER. Labourers. And the Scots taken at Dunbar, which the Parliament has lent us. FOWLER. I have seen them, thin men in the wet, digging a country not their own. My cousin broke one of your banks in the spring, at night. ADVENTURER. Then your cousin may be hanged. FOWLER. He says the bank broke itself.
+
+  ADVENTURER. The water shall go down the new rivers to Denver, through the sluice, and out to sea at Lynn. FOWLER. And the sea at Lynn, sir, has it agreed? It comes up the Ouse twice a day and pushes. It was here before the Abbey and before the King, and it does not hold land by allotment.
+
+  ADVENTURER. The Level shall be common no longer. Each man shall have his acres, measured, hedged and deeded. FOWLER. And the man who has no acres? ADVENTURER. He shall have employment. FOWLER. As a labourer on what was his own. I have heard that tune in other counties, sir, and it ends at the same door. ADVENTURER. Which door? FOWLER. The parish door, with his hat in his hand.
+
+  FOWLER. On a still evening you may hear the bells of Ramsey three miles over the Mere. When the water is gone, sir, will they carry as far? ADVENTURER. Sound does not depend on water. FOWLER. In the Fen everything does. I have heard a bell at Ely on a night of mist that I could not hear on a night of clear, and no man living can tell me why. Ask your engineers.
+
+  ---
+
+  ADVENTURER. You speak as if I meant you harm. FOWLER. You do not mean it. You draw it. ADVENTURER. I have been in the Fens a month, and had the ague a week of it, and slept with frogs. FOWLER. I have had the ague forty years. I would not wish it on a Londoner. It is the one thing in the Fen I would give you.
+
+  ADVENTURER. What do you take against the ague? FOWLER. Poppy, sir, in a tea, from the heads we grow behind the house. It dulls the shaking and the temper alike, and a man will sleep through a flood on it. ADVENTURER. An expensive remedy for a cheap country. FOWLER. It is cheap, sir. It is the one cost in the Fen the Company has not yet reckoned.
+
+  ADVENTURER. The light is going. FOWLER. It goes slowly here. There is nothing to stop it. Look west, sir. ADVENTURER. A great sheet of fire upon the water, and the reeds black against it, and the geese coming in. FOWLER. A great sheet of fire upon the water. You have not your map out.
+
+  ADVENTURER. By the map, we are sitting in a field of oats. FOWLER. By the punt, we are sitting on the Mere. ADVENTURER. Both, then. FOWLER. For this evening. *They sit, and neither poles, and the sun goes down into water that is land on the map, and land that is water under the punt, and the heron comes back to its place.*

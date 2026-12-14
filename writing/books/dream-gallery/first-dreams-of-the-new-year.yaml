@@ -1,0 +1,78 @@
+schema: 2
+id: first-dreams-of-the-new-year
+kind: book
+status: draft
+review: [japanese-reader]
+title: "First Dreams of the New Year, Asked of the Customers of a Pickle Shop in Kanda for Thirty Years"
+title_original: "初夢聞書"
+spine: "HATSUYUME"
+author: "Izutsuya Tokubei, pickle-seller, of Kanda Sudachō"
+date: { year: 1838, display: "Edo, the ninth year of Tenpō (1838)" }
+
+stratum: 0
+class: 1
+division: 50
+mark: IZU
+form: c
+
+language: japanese
+physical:
+  dimensions_cm: [25, 18, 3]
+  mass_kg: 0.3
+  binding: "a thread-bound book in covers of brown persimmon-tanned paper, stitched at four holes with white thread, kept in a folding case of dark blue cloth with two bone clasps; HATSUYUME on a paper slip on the case’s spine, and the part numeral in roman on a small plate at the head of the spine"
+  cover: "A folding case of dark blue cloth, soft and a little faded along the fold, closed with two small clasps of yellowed bone. On the case’s spine a narrow paper slip, brushed in black: HATSUYUME. Inside, a thin book in stiff brown paper with the dull sheen of persimmon tanning, stitched at four holes with white thread, the corners rubbed soft, and a faint brine stain on the lower edge where it once sat near a tub."
+  condition: worn
+  colour: "dark blue"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: dream-gallery
+tells: [imprint-checks]
+
+text: |
+  Every year on the third day of the First Month, when the shutters come off again after the holiday, I ask each customer what they dreamt on the second night, the first dream of the year being the one that tells it. I write the dream here, and at the year’s end what came. My wife says this is no business for a pickle-shop. It has sold a great deal of radish.
+
+  Bunka five, the first year of asking. Nobody dreamt of Fuji, nobody of a hawk, nobody of an aubergine. Seven dreamt of their creditors, who had called on the last night of the old year and been sent away; two of their mothers-in-law; and Genji the carpenter dreamt of pickles, which he said was my fault for asking.
+
+  The order of luck, as every child in Kanda knows it: first Fuji, second a hawk, third an aubergine. Nobody in Kanda can tell me why an aubergine. The vegetable-men at the Sudachō market say it is because an aubergine at New Year is the dearest thing in Edo, so a man who dreams of one has dreamt of money. The vegetable-men would say that.
+
+  Bunka eight. Rokubei the cooper, who makes my tubs, dreamt of a tub with no bottom, going round and round the shop by itself. He took it for a bad sign and made me a new set at cost, which I did not argue with. The year was an ordinary one, and the old tubs held. He says the dream was about the bottoms, and has put a second hoop where there was one.
+
+  Bunka ten. A late spring, the cherries along the Sumida not out until the Fourth Month. Ohisa the tofu-seller dreamt she was a carp climbing a waterfall and woke in a temper, for a carp, she said, is not asked to carry a basket as well. A carp is lucky, and by the Fifth Month her landlord had let her the shop next door at the old rent. She carries the basket still.
+
+  ---
+
+  Bunka twelve. Matsu the palanquin-bearer dreamt of a hawk, very clearly, sitting on the end of his pole. That spring he carried a rice-broker to Shinagawa and was given a gold piece for running. He bought a tub of my best narazuke with it and ate the whole tub himself, and his wife has not spoken well of hawks since.
+
+  Bunsei four. Many treasure-ship prints this year; the print-seller’s boy was in the street before light on the second day, crying them, and everyone bought one for under the pillow. Of those who slept on a treasure-ship, four dreamt of the sea, three of the boy crying prints, and the tatami-maker that the ship came in loaded with tatami, all wanting doing by the Third Month.
+
+  Bunsei seven. A boy of nine dreamt he was chased by a radish the height of a house. His mother brought him to the shop to ask what it signified. I said radish, and gave him a slice, and he ate it looking it in the eye. He comes every year now to buy one, and asks nothing, and is very polite.
+
+  Bunsei ten. A cold winter. The old woman who sells charcoal at the corner dreamt that her husband came to the door with snow on his shoulders and asked for his supper. She gave it to him, and was cheerful the whole year, and told everyone in the street that her husband had called. Nobody in the street thought it odd. I wrote it down under Fuji, in a small hand.
+
+  Bunsei twelve. In the Third Month the great fire came out of Sakumachō and through Kanda to the river. The shop burned, and the tubs with it, which I mind; this book did not, being in my sleeve. Not one customer had dreamt of fire that year. I asked them all afterwards. They were very sure of it, and a little offended.
+
+  ---
+
+  Tenpō one. The shop built again, a little smaller, with the same name over the door. My wife dreamt of an aubergine and did not tell me until the year’s end, in case I wrote it down and frightened it off. It was a middling year. She says it would have been a bad one without her aubergine, and she has been right about most things.
+
+  Tenpō two. The fan-maker’s widow dreamt of Fuji at last, after nineteen years of asking. She was so pleased she bought a whole tub of radish. That spring her roof fell in. She says the dream was of Fuji, not of her roof, and a mountain cannot be expected to see to everything.
+
+  Tenpō four. The rains came wrong again. Matsu the palanquin-bearer dreamt of a hawk, and told me with some concern that he did not want it, having had the last one and eaten the tub. I said a hawk was a hawk. He said a man of fifty does not expect to be lucky twice. By autumn rice was dear, and he carried a doctor on his night rounds all winter for three times the fare, and bought narazuke with it again.
+
+  Tenpō six. The tatami-maker whose ship came in loaded with tatami in Bunsei four came to the shop, grey now, and told me, though I had not asked, that he does not believe in dreams but has dreamt the same one every year since: a treasure-ship, and every year heavier in the hold. This year it came in loaded with pickles. He wished to know whether I had hired it. I said I had no ship, only tubs, and he bought two.
+
+  Tenpō seven. A hard year: rice dear, the rains wrong, people walking in from the country by every road. Nobody dreamt of Fuji. Most dreamt of rice, and some of their villages. I have not written what that year brought. I sold on credit until the Ninth Month, and then, when it was clear nobody could pay, gave the pickles away, which is quicker.
+
+  Tenpō eight. The hard times went on, and I asked fewer people, fewer coming. Those who came dreamt small: a bowl, a warm room, a door that opened. A boy from the country, new to the street, dreamt of his mother’s house with the rice drying in the yard, and wept at the counter. I gave him a radish, which is no cure, and a stool, which was one.
+
+  ---
+
+  Some things learned in thirty years. Children dream of sweets and of being chased, and do not much mind which. The old dream of people who have gone, and come in pleased, as if they had had a visit. Nobody has ever dreamt of me. I asked Genji, after twenty years of his pickles, whether I was ever in it. Only my radish, he said.
+
+  Of Fuji in thirty years, four dreams, the widow’s among them. Of a hawk, seven. Of an aubergine, nine, mostly on my wife’s side, who are lucky in small things. Of creditors, past counting. By this book a year begun with a creditor goes no worse than one begun with Fuji. I have stopped telling my customers so. They like being asked.
+
+  Of the telling. A dream told on the third morning is shorter than the same dream told on the second night, and by the sixth day it has a better ending. I write down the first telling at the counter, with the brush still wet from the accounts, and do not let the customer read it back. Genji once did. He said it was nothing like. It was exactly like, which is why he said so.
+
+  Tenpō nine, the last year in this book, for my eyes are going and my son has no patience with dreams, only with radish. I asked as always. Then, it being the last, I asked myself, which I had never done. I dreamt of the shop, open on an ordinary morning, with the queue out past the corner. I have written it down as Fuji.

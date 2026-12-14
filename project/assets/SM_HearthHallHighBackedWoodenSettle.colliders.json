@@ -1,0 +1,71 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_HearthHallHighBackedWoodenSettle_0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.875949,
+        0.283185,
+        0.443304
+      ],
+      "pos": [
+        0.001041,
+        0.283209,
+        0.064532
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_HearthHallHighBackedWoodenSettle_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.885722,
+        0.282688,
+        0.50477
+      ],
+      "pos": [
+        0.001113,
+        0.850075,
+        -0.002386
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_HearthHallHighBackedWoodenSettle_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.881367,
+        0.2829,
+        0.123849
+      ],
+      "pos": [
+        0.000984,
+        1.416233,
+        0.359659
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

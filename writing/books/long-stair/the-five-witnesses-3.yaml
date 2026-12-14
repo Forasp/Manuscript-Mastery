@@ -1,0 +1,75 @@
+schema: 2
+id: the-five-witnesses-3
+kind: book
+status: draft
+title: "The Five Witnesses: Whether the Senses Report What Is, Part III"
+title_original: "De vijf getuigen, derde deel"
+spine: "VERWEY · GETUIGEN"
+author: "Cornelis Verwey, apothecary"
+date: { year: 1688, display: "Utrecht, 1688" }
+
+stratum: 0
+class: 1
+division: 10
+mark: VER
+form: ""
+
+language: dutch
+physical:
+  dimensions_cm: [17, 10.5, 1.5]
+  mass_kg: 0.22
+  binding: "octavo in speckled brown calf, a small gilt hand with two fingers crossed over a pea tooled in the centre of the front board; VERWEY · GETUIGEN on a red morocco label on the spine, and the volume numeral (III.1 to III.19) in gilt roman on a small plate at the head, uniform with the rest of the work"
+  cover: "Brown calf sprinkled with darker specks like a thrush’s egg, the corners bumped round, the boards a little more rubbed than the others, as if this one had been handled most. In the middle of the front board a tiny gilt hand seen from the side, its first two fingers crossed over a single gilt pea, the schools’ old trick against Touch. A red label on the spine carries the author and the work in gilt capitals, and a small plate at the head the volume numeral."
+  condition: worn
+  colour: "speckled brown"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+set: { id: the-five-witnesses, index: 3, of: 5 }
+room: long-stair
+tells: [imprint-checks]
+
+text: |
+  *The Third Witness: Touch.* Call the third witness. Touch, of this city, a working woman with hard hands, who lives all over the body and keeps no fixed house. Has never been called first in any case, and has been right in most. Swears the stick in the basin is straight, and has been swearing it these two years at every lecture I attend, under her breath.
+
+  Examined on the pea. Witness, cross the first two fingers and roll a pea between them. How many peas? Two, says Touch, and colours, for she knows the court has only one. It is an old trick of the schools, and the only one they have against her. She bears it as a carter bears a fine for a loose tailboard: once, and annoyed.
+
+  Examined on the basins. Witness, put one hand in snow-water and the other in water from the kettle, and then both together in a basin from the pump. Is the pump-water warm or cold? Warm, says the left hand. Cold, says the right. The court observes that the witness has contradicted herself on oath, in front of everybody, using both hands.
+
+  Examined on the iron and the wood. Witness, which is the colder of an evening, the stove-door or the bench beside it? The iron, says Touch, without hesitation. I have laid a hand on each in the shop at six in the morning and found the door colder by a mile, and at midnight found them the same. The court is asked to note that Touch reports not what a thing is but how quickly it takes the warmth from her, which is a truth about the world, only not the one that was asked.
+
+  Examined on weight. Witness, which is heavier, a pound of lead or a pound of feathers? A pound of lead, says Touch, in the hand; in the bag, a pound of feathers, for the bag is larger and the hand is not asked. The court’s own scales put them level, and Touch accepts the scales, though she does not like to be corrected by a pair of dishes. She says she judged what she was given to hold, and not what was weighed.
+
+  ---
+
+  Examined on the hand that is not there. A sergeant of the garrison came to the Three Pestles last summer for an ointment for his left hand, which itched. His left arm had been taken off at the elbow at the siege of Grave, in ’seventy-four. He knew it. Touch, in his empty sleeve, did not, and itched there faithfully every evening, and was not to be argued with.
+
+  I sold him oil of almonds and told him to rub it into the right hand instead, and he came back to say it had answered. I record this as evidence that Touch can be talked to, if one goes round by the other side, as with a mule. The professors would not believe it. The sergeant did not care.
+
+  Examined with the compasses. A pair set two finger-breadths apart on the tip of the forefinger is felt as two points; the same pair set on the small of the back is felt as one. I tried it on my wife, who is an unwilling witness on this point, and on the apprentice, who is not. Touch is a keen witness at the fingers and a poor one at the shoulder. The court asks why. Touch says that the fingers have been asked more questions.
+
+  Examined in January. Witness, you left the court on the twelfth in the hard frost. Touch says that her fingers went mute, and then began to swear to things. A hand in frost gives no evidence at all, or worse, warm for cold: I have known a carter swear he was warm in the snow, and lie down. A cold witness should be taken to the fire before she is asked anything, and given a quarter-hour to thaw, as the court allows any witness come in from the road.
+
+  Examined on the tickle. Witness, can you tickle yourself? She cannot, and she is the only witness who has ever made that plain to me. A tickle from another hand is a riot; the same tickle from her own is nothing. I conclude that she can tell a hand that is hers from a hand that is not, and that this is something the professors have not yet got round to.
+
+  What she cannot reach. Anything further than an arm, and so the whole of the sky. Colours, which she cannot tell apart, although a blind weaver of the Lange Nieuwstraat tells me he knows blue cloth from red by its warmth in the sun. The inside of anything, though she knows the outside of everything better than any of us.
+
+  ---
+
+  Her corroborators. She corroborates everyone and is corroborated by few. Sight checks with her when in doubt, and then takes the credit. Hearing feels the organ through her. Taste and Smell keep house at the front of the head and seldom come down, but Taste will not swallow what Touch says is gritty, and is right not to.
+
+  Her character. Touch is the plainest of the five and the one most to be trusted with a living thing. She does not tell you what a pulse means, only that it is there. A physician may argue with a fever; Touch only says, hot, and is nearly always right. I would call her first, if the order of witnesses were mine.
+
+  A note from the Three Pestles. In the dark of the shop, with the shutters up, I find the jars by Touch alone: the squat one is the theriac, the cold one with the chipped lip is the vitriol, the warm wooden box is the cinnamon. She has never once handed me the wrong one. Sight, with the lamp lit, has twice.
+
+  A second note from the Three Pestles. In the dark, among five coins from the till, I am told to find the guilder. Touch finds it by the milling on its edge before I have drawn breath, and sets the stuiver and the duit in order after it, and the bad one last, for it is light on the rim. All coins are alike to Sight in a bad lamp and none are alike to her. The Bank would have her, but she has no head for figures.
+
+  A third note. A draper of the Vredenburg brought three swatches in a bag and asked her, without a lamp, to put them in order of fineness. She did, and was right in two. The third, a very fine worsted dyed black, she took for silk. There is no shame in it; the draper told me that he had himself sold it to a lady, as silk, and that she had never known.
+
+  ---
+
+  Cross-examined by Sight, she was asked how she can swear to the shape of a thing she cannot see. She said: put out the lamp, then, and we shall see who finds the door. The court declined, the chapter-house stair being steep, and Sight being, in the dark, of no use at all on it.
+
+  Examined last on herself. Witness, when you touch your own hand, which of you is the witness and which the thing? She does not know. She says it is the only case in which she is both the carter and the cart, and she would prefer not to be examined on it before supper.
+
+  Verdict on the third witness. Touch is a hard-working witness of short reach, deceived by a crossed finger, two basins and an arm long gone, and by nothing else in this court’s experience. She is to be believed on the near world, in the dark as in the light. She is to be called oftener. Costs to Sight, for the stick.

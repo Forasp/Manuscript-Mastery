@@ -1,0 +1,1269 @@
+{
+ "_doc": "cover option B shortlist (art/tools/cover_shortlist.py). Intent only: nothing generated or spent.",
+ "source": {
+ },
+ "count": 80,
+ "reuse_existing": 80,
+ "new_paintings": 0,
+ "no_cover_text": 0,
+ "credits_estimate": 0,
+ "picks": [
+  {
+   "room": "ash-stack",
+   "work": "the-salt-edict",
+   "title": "The Edict Against Salt",
+   "rank": 0,
+   "score": 4.5,
+   "why": [
+    "marginalia",
+    "puzzles",
+    "teaches"
+   ],
+   "form": "o",
+   "existing_painting": "the-salt-edict",
+   "board_from_book": "the-salt-edict",
+   "prompt": null
+  },
+  {
+   "room": "ash-stack",
+   "work": "the-kings-ledger-of-burnings",
+   "title": "The Ledger of Burnings",
+   "rank": 1,
+   "score": 4.0,
+   "why": [
+    "puzzles",
+    "teaches"
+   ],
+   "form": "o",
+   "existing_painting": "the-kings-ledger-of-burnings",
+   "board_from_book": "the-kings-ledger-of-burnings",
+   "prompt": null
+  },
+  {
+   "room": "automaton-workshop",
+   "work": "notes-on-holding",
+   "title": "Notes on Holding",
+   "rank": 0,
+   "score": 6.0,
+   "why": [
+    "clues",
+    "puzzles",
+    "teaches"
+   ],
+   "form": "o",
+   "existing_painting": "notes-on-holding",
+   "board_from_book": "notes-on-holding",
+   "prompt": null
+  },
+  {
+   "room": "automaton-workshop",
+   "work": "of-clocks",
+   "title": "Of Clocks, and the Twelve I Made Here",
+   "rank": 1,
+   "score": 3.0,
+   "why": [
+    "clues",
+    "marginalia"
+   ],
+   "form": "o",
+   "existing_painting": "of-clocks",
+   "board_from_book": "of-clocks",
+   "prompt": null
+  },
+  {
+   "room": "bindery",
+   "work": "five-threads",
+   "title": "The Five Threads",
+   "rank": 0,
+   "score": 27.5,
+   "why": [
+    "marginalia",
+    "puzzles",
+    "teaches"
+   ],
+   "form": "o",
+   "existing_painting": "wens-five-threads-1",
+   "board_from_book": "wens-five-threads-1",
+   "prompt": null
+  },
+  {
+   "room": "bindery",
+   "work": "of-books-that-bind",
+   "title": "Of Books That Bind: a Binder’s Warnings",
+   "rank": 1,
+   "score": 8.0,
+   "why": [
+    "clues",
+    "hero"
+   ],
+   "form": "o",
+   "existing_painting": "of-books-that-bind",
+   "board_from_book": "of-books-that-bind",
+   "prompt": null
+  },
+  {
+   "room": "bindery",
+   "work": "self-repairing-bindings-service-manual",
+   "title": "Self-Repairing Bindings: Service Manual, Rev. 4",
+   "rank": 2,
+   "score": 4.0,
+   "why": [
+    "puzzles",
+    "teaches"
+   ],
+   "form": "o",
+   "existing_painting": "self-repairing-bindings-service-manual",
+   "board_from_book": "self-repairing-bindings-service-manual",
+   "prompt": null
+  },
+  {
+   "room": "catalogue-hall",
+   "work": "complete-catalogue",
+   "title": "The Complete Catalogue of the House",
+   "rank": 0,
+   "score": 24.0,
+   "why": [
+    "clues",
+    "puzzles",
+    "teaches"
+   ],
+   "form": "o",
+   "existing_painting": "the-complete-catalogue-1",
+   "board_from_book": "the-complete-catalogue-1",
+   "prompt": null
+  },
+  {
+   "room": "catalogue-hall",
+   "work": "theodosias-plan-of-the-cases",
+   "title": "The Cases of the Hall of Drawers, with a Plan",
+   "rank": 1,
+   "score": 4.5,
+   "why": [
+    "marginalia",
+    "puzzles",
+    "teaches"
+   ],
+   "form": "o",
+   "existing_painting": "theodosias-plan-of-the-cases",
+   "board_from_book": "theodosias-plan-of-the-cases",
+   "prompt": null
+  },
+  {
+   "room": "catalogue-hall",
+   "work": "strays-and-returns",
+   "title": "Strays and Returns: a Bibliography of Books Found Out of Their Places",
+   "rank": 2,
+   "score": 4.0,
+   "why": [
+    "marginalia",
+    "teaches"
+   ],
+   "form": "o",
+   "existing_painting": "strays-and-returns",
+   "board_from_book": "strays-and-returns",
+   "prompt": null
+  },
+  {
+   "room": "cellar-archive",
+   "work": "tulls-chest-inventory",
+   "title": "Chests: an Inventory, Nos. 1–206",
+   "rank": 0,
+   "score": 8.5,
+   "why": [
+    "marginalia",
+    "puzzles",
+    "teaches"
+   ],
+   "form": "o",
+   "existing_painting": "tulls-chest-inventory",
+   "board_from_book": "tulls-chest-inventory",
+   "prompt": null
+  },
+  {
+   "room": "cellar-archive",
+   "work": "the-register-of-what-crossed",
+   "title": "A Register of What Crossed",
+   "rank": 1,
+   "score": 2.0,
+   "why": [
+    "clues"
+   ],
+   "form": "o",
+   "existing_painting": "the-register-of-what-crossed",
+   "board_from_book": "the-register-of-what-crossed",
+   "prompt": null
+  },
+  {
+   "room": "chandlery",
+   "work": "the-dipping-book",
+   "title": "The Chandler’s Year",
+   "rank": 0,
+   "score": 5.0,
+   "why": [
+    "marginalia",
+    "puzzles",
+    "teaches"
+   ],
+   "form": "o",
+   "existing_painting": "the-dipping-book",
+   "board_from_book": "the-dipping-book",
+   "prompt": null
+  },
+  {
+   "room": "chandlery",
+   "work": "lumen-wick-specification",
+   "title": "Lampsilk Wick: Specification 7c",
+   "rank": 1,
+   "score": 4.0,
+   "why": [
+    "puzzles",
+    "teaches"
+   ],
+   "form": "o",
+   "existing_painting": "lumen-wick-specification",
+   "board_from_book": "lumen-wick-specification",
+   "prompt": null
+  },
+  {
+   "room": "chandlery",
+   "work": "wax-of-the-first-bees",
+   "title": "Of the Wax of the First Bees",
+   "rank": 2,
+   "score": 4.0,
+   "why": [
+    "puzzles",
+    "teaches"
+   ],
+   "form": "o",
+   "existing_painting": "wax-of-the-first-bees",
+   "board_from_book": "wax-of-the-first-bees",
+   "prompt": null
+  },
+  {
+   "room": "chapel-of-rites",
+   "work": "rites-for-the-not-found",
+   "title": "Of Empty Tombs: the Cenotaph in the Ancient World",
+   "rank": 0,
+   "score": 7.0,
+   "why": [
+    "clues",
+    "marginalia",
+    "puzzles",
+    "teaches"
+   ],
+   "form": "o",
+   "existing_painting": "rites-for-the-not-found",
+   "board_from_book": "rites-for-the-not-found",
+   "prompt": null
+  },
+  {
+   "room": "chapel-of-rites",
+   "work": "the-candle-roll",
+   "title": "The Candle Roll",
+   "rank": 1,
+   "score": 6.5,
+   "why": [
+    "clues",
+    "marginalia",
+    "puzzles",
+    "teaches"
+   ],
+   "form": "o",
+   "existing_painting": "the-candle-roll",
+   "board_from_book": "the-candle-roll",
+   "prompt": null
+  },
+  {
+   "room": "chapel-of-rites",
+   "work": "gods-of-the-paper-sea",
+   "title": "The Gods of the Paper Sea",
+   "rank": 2,
+   "score": 5.0,
+   "why": [
+    "marginalia",
+    "puzzles",
+    "teaches"
+   ],
+   "form": "o",
+   "existing_painting": "gods-of-the-paper-sea",
+   "board_from_book": "gods-of-the-paper-sea",
+   "prompt": null
+  },
+  {
+   "room": "chronicle-stacks",
+   "work": "flett-letters",
+   "title": "Letters to the Keeper Who Writes in Green",
+   "rank": 0,
+   "score": 59.0,
+   "why": [
+    "clues",
+    "puzzles",
+    "teaches"
+   ],
+   "form": "o",
+   "existing_painting": "flett-letters-1",
+   "board_from_book": "flett-letters-1",
+   "prompt": null
+  },
+  {
+   "room": "chronicle-stacks",
+   "work": "the-letter-that-came-back",
+   "title": "A Letter to the Keeper Who Writes in Green, Burned",
+   "rank": 1,
+   "score": 8.5,
+   "why": [
+    "clues",
+    "marginalia",
+    "puzzles",
+    "teaches"
+   ],
+   "form": "o",
+   "existing_painting": "the-letter-that-came-back",
+   "board_from_book": "the-letter-that-came-back",
+   "prompt": null
+  },
+  {
+   "room": "chronicle-stacks",
+   "work": "selvar-light-logbook",
+   "title": "Logbook, Brough of Selvar Light, 1926–1937",
+   "rank": 2,
+   "score": 5.5,
+   "why": [
+    "clues",
+    "marginalia",
+    "teaches"
+   ],
+   "form": "o",
+   "existing_painting": "selvar-light-logbook",
+   "board_from_book": "selvar-light-logbook",
+   "prompt": null
+  },
+  {
+   "room": "cipher-cabinet",
+   "work": "of-number-words",
+   "title": "Of Number-Words",
+   "rank": 0,
+   "score": 5.5,
+   "why": [
+    "marginalia",
+    "puzzles",
+    "teaches"
+   ],
+   "form": "o",
+   "existing_painting": "of-number-words",
+   "board_from_book": "of-number-words",
+   "prompt": null
+  },
+  {
+   "room": "cipher-cabinet",
+   "work": "a-venetian-cipher-manual",
+   "title": "Of Secret Letters",
+   "rank": 1,
+   "score": 4.0,
+   "why": [
+    "puzzles",
+    "teaches"
+   ],
+   "form": "o",
+   "existing_painting": "a-venetian-cipher-manual",
+   "board_from_book": "a-venetian-cipher-manual",
+   "prompt": null
+  },
+  {
+   "room": "cipher-cabinet",
+   "work": "alphabet-of-the-bell-ringers",
+   "title": "The Alphabet of the Bell-Ringers",
+   "rank": 2,
+   "score": 4.0,
+   "why": [
+    "puzzles",
+    "teaches"
+   ],
+   "form": "o",
+   "existing_painting": "alphabet-of-the-bell-ringers",
+   "board_from_book": "alphabet-of-the-bell-ringers",
+   "prompt": null
+  },
+  {
+   "room": "counting-house",
+   "work": "the-old-ledger-of-the-house",
+   "title": "The Old Ledger of the House",
+   "rank": 0,
+   "score": 10.5,
+   "why": [
+    "clues",
+    "marginalia",
+    "puzzles",
+    "teaches"
+   ],
+   "form": "o",
+   "existing_painting": "the-old-ledger-of-the-house",
+   "board_from_book": "the-old-ledger-of-the-house",
+   "prompt": null
+  },
+  {
+   "room": "counting-house",
+   "work": "the-widow-prentices-accounts",
+   "title": "Household Accounts of Martha Prentice, Widow",
+   "rank": 1,
+   "score": 5.0,
+   "why": [
+    "marginalia",
+    "puzzles",
+    "teaches"
+   ],
+   "form": "o",
+   "existing_painting": "the-widow-prentices-accounts",
+   "board_from_book": "the-widow-prentices-accounts",
+   "prompt": null
+  },
+  {
+   "room": "counting-house",
+   "work": "a-census-of-unburned-london",
+   "title": "A Census of the City of London, 1701",
+   "rank": 2,
+   "score": 4.5,
+   "why": [
+    "marginalia",
+    "puzzles",
+    "teaches"
+   ],
+   "form": "o",
+   "existing_painting": "a-census-of-unburned-london",
+   "board_from_book": "a-census-of-unburned-london",
+   "prompt": null
+  },
+  {
+   "room": "dream-gallery",
+   "work": "the-book-of-the-still-hour",
+   "title": "The Book of the Still Hour",
+   "rank": 0,
+   "score": 8.0,
+   "why": [
+    "marginalia",
+    "puzzles",
+    "teaches"
+   ],
+   "form": "o",
+   "existing_painting": "the-book-of-the-still-hour",
+   "board_from_book": "the-book-of-the-still-hour",
+   "prompt": null
+  },
+  {
+   "room": "dream-gallery",
+   "work": "the-locked-dream",
+   "title": "The Locked Dream",
+   "rank": 1,
+   "score": 7.0,
+   "why": [
+    "puzzles",
+    "teaches"
+   ],
+   "form": "o",
+   "existing_painting": "the-locked-dream",
+   "board_from_book": "the-locked-dream",
+   "prompt": null
+  },
+  {
+   "room": "dream-gallery",
+   "work": "the-painted-ceiling",
+   "title": "The Painted Ceiling: a Description",
+   "rank": 2,
+   "score": 6.5,
+   "why": [
+    "clues",
+    "marginalia",
+    "puzzles",
+    "teaches"
+   ],
+   "form": "o",
+   "existing_painting": "the-painted-ceiling",
+   "board_from_book": "the-painted-ceiling",
+   "prompt": null
+  },
+  {
+   "room": "flett-shelves",
+   "work": "a-tour-through-orkney-and-schetland",
+   "title": "A Tour through the Islands of Orkney and Schetland",
+   "rank": 0,
+   "score": 0.5,
+   "why": [
+    "marginalia"
+   ],
+   "form": "o",
+   "existing_painting": "a-tour-through-orkney-and-schetland",
+   "board_from_book": "a-tour-through-orkney-and-schetland",
+   "prompt": null
+  },
+  {
+   "room": "flett-shelves",
+   "work": "orkney-folklore-sea-myths",
+   "title": "Orkney Folklore: Sea Myths",
+   "rank": 1,
+   "score": 0.5,
+   "why": [
+    "marginalia"
+   ],
+   "form": "o",
+   "existing_painting": "orkney-folklore-sea-myths",
+   "board_from_book": "orkney-folklore-sea-myths",
+   "prompt": null
+  },
+  {
+   "room": "hearth-hall",
+   "work": "the-guild-feast-of-solingen",
+   "title": "The Feast-Book of the Sworn Smiths of Solingen",
+   "rank": 0,
+   "score": 7.5,
+   "why": [
+    "marginalia",
+    "puzzles",
+    "teaches"
+   ],
+   "form": "o",
+   "existing_painting": "the-guild-feast-of-solingen",
+   "board_from_book": "the-guild-feast-of-solingen",
+   "prompt": null
+  },
+  {
+   "room": "hearth-hall",
+   "work": "the-laying-of-fires",
+   "title": "The Laying of Fires",
+   "rank": 1,
+   "score": 5.0,
+   "why": [
+    "marginalia",
+    "puzzles",
+    "teaches"
+   ],
+   "form": "o",
+   "existing_painting": "the-laying-of-fires",
+   "board_from_book": "the-laying-of-fires",
+   "prompt": null
+  },
+  {
+   "room": "hearth-hall",
+   "work": "a-kitchen-book-of-the-northern-isles",
+   "title": "A Kitchen Book of the Northern Isles",
+   "rank": 2,
+   "score": 4.5,
+   "why": [
+    "marginalia",
+    "puzzles",
+    "teaches"
+   ],
+   "form": "o",
+   "existing_painting": "a-kitchen-book-of-the-northern-isles",
+   "board_from_book": "a-kitchen-book-of-the-northern-isles",
+   "prompt": null
+  },
+  {
+   "room": "keepers-quarters",
+   "work": "the-house-log-last-leaves",
+   "title": "The House Log: the Last Leaves",
+   "rank": 0,
+   "score": 7.0,
+   "why": [
+    "clues",
+    "puzzles"
+   ],
+   "form": "o",
+   "existing_painting": "the-house-log-last-leaves",
+   "board_from_book": "the-house-log-last-leaves",
+   "prompt": null
+  },
+  {
+   "room": "keepers-quarters",
+   "work": "stromness-from-memory",
+   "title": "Stromness, from Memory",
+   "rank": 1,
+   "score": 2.5,
+   "why": [
+    "clues",
+    "marginalia"
+   ],
+   "form": "o",
+   "existing_painting": "stromness-from-memory",
+   "board_from_book": "stromness-from-memory",
+   "prompt": null
+  },
+  {
+   "room": "keepers-quarters",
+   "work": "flett-reckonings",
+   "title": "Reckonings",
+   "rank": 2,
+   "score": 2.0,
+   "why": [
+    "clues"
+   ],
+   "form": "o",
+   "existing_painting": "flett-reckonings",
+   "board_from_book": "flett-reckonings",
+   "prompt": null
+  },
+  {
+   "room": "lead-stack",
+   "work": "the-index-of-places",
+   "title": "Index of Places, Volume the Last",
+   "rank": 0,
+   "score": 4.0,
+   "why": [
+    "puzzles",
+    "teaches"
+   ],
+   "form": "o",
+   "existing_painting": "the-index-of-places",
+   "board_from_book": "the-index-of-places",
+   "prompt": null
+  },
+  {
+   "room": "lead-stack",
+   "work": "the-last-entry",
+   "title": "The Last Entry",
+   "rank": 1,
+   "score": 4.0,
+   "why": [
+    "puzzles",
+    "teaches"
+   ],
+   "form": "o",
+   "existing_painting": "the-last-entry",
+   "board_from_book": "the-last-entry",
+   "prompt": null
+  },
+  {
+   "room": "lead-stack",
+   "work": "the-entry-for-the-margin",
+   "title": "The Survey: the Entry for the Margin",
+   "rank": 2,
+   "score": 3.0,
+   "why": [
+    "puzzles"
+   ],
+   "form": "o",
+   "existing_painting": "the-entry-for-the-margin",
+   "board_from_book": "the-entry-for-the-margin",
+   "prompt": null
+  },
+  {
+   "room": "lens-room",
+   "work": "lumen-engineering-handbook",
+   "title": "Lumen Engineering: the Practitioner’s Handbook",
+   "rank": 0,
+   "score": 6.5,
+   "why": [
+    "clues",
+    "marginalia",
+    "puzzles",
+    "teaches"
+   ],
+   "form": "o",
+   "existing_painting": "lumen-engineering-handbook",
+   "board_from_book": "lumen-engineering-handbook",
+   "prompt": null
+  },
+  {
+   "room": "lens-room",
+   "work": "the-projected-word",
+   "title": "Of Projecting a Word",
+   "rank": 1,
+   "score": 6.5,
+   "why": [
+    "clues",
+    "marginalia",
+    "puzzles",
+    "teaches"
+   ],
+   "form": "o",
+   "existing_painting": "the-projected-word",
+   "board_from_book": "the-projected-word",
+   "prompt": null
+  },
+  {
+   "room": "lens-room",
+   "work": "light-that-remembers-faces",
+   "title": "Light That Remembers Faces",
+   "rank": 2,
+   "score": 4.5,
+   "why": [
+    "marginalia",
+    "puzzles",
+    "teaches"
+   ],
+   "form": "o",
+   "existing_painting": "light-that-remembers-faces",
+   "board_from_book": "light-that-remembers-faces",
+   "prompt": null
+  },
+  {
+   "room": "little-theatre",
+   "work": "a-catalogue-of-the-keepers-portraits",
+   "title": "The Keepers’ Portraits: a Catalogue",
+   "rank": 0,
+   "score": 6.5,
+   "why": [
+    "clues",
+    "marginalia",
+    "puzzles",
+    "teaches"
+   ],
+   "form": "o",
+   "existing_painting": "a-catalogue-of-the-keepers-portraits",
+   "board_from_book": "a-catalogue-of-the-keepers-portraits",
+   "prompt": null
+  },
+  {
+   "room": "little-theatre",
+   "work": "of-painting-cloths",
+   "title": "Of Painting Cloths for the Stage",
+   "rank": 1,
+   "score": 5.0,
+   "why": [
+    "marginalia",
+    "puzzles",
+    "teaches"
+   ],
+   "form": "o",
+   "existing_painting": "of-painting-cloths",
+   "board_from_book": "of-painting-cloths",
+   "prompt": null
+  },
+  {
+   "room": "little-theatre",
+   "work": "of-floats-and-borders",
+   "title": "Of Floats and Borders: Notes on Lighting the Stage",
+   "rank": 2,
+   "score": 4.5,
+   "why": [
+    "marginalia",
+    "puzzles",
+    "teaches"
+   ],
+   "form": "o",
+   "existing_painting": "of-floats-and-borders",
+   "board_from_book": "of-floats-and-borders",
+   "prompt": null
+  },
+  {
+   "room": "lodestone-stack",
+   "work": "a-promenade-in-twelve-directions",
+   "title": "A Promenade in Twelve Directions",
+   "rank": 0,
+   "score": 5.5,
+   "why": [
+    "marginalia",
+    "puzzles",
+    "teaches"
+   ],
+   "form": "o",
+   "existing_painting": "a-promenade-in-twelve-directions",
+   "board_from_book": "a-promenade-in-twelve-directions",
+   "prompt": null
+  },
+  {
+   "room": "lodestone-stack",
+   "work": "the-compositors-notebook",
+   "title": "Notebook of a Compositor",
+   "rank": 1,
+   "score": 1.0,
+   "why": [
+    "teaches"
+   ],
+   "form": "o",
+   "existing_painting": "the-compositors-notebook",
+   "board_from_book": "the-compositors-notebook",
+   "prompt": null
+  },
+  {
+   "room": "long-stair",
+   "work": "tulls-stair-notes",
+   "title": "Notes Made on the Stair",
+   "rank": 0,
+   "score": 14.5,
+   "why": [
+    "clues",
+    "marginalia",
+    "puzzles",
+    "teaches"
+   ],
+   "form": "o",
+   "existing_painting": "tulls-stair-notes",
+   "board_from_book": "tulls-stair-notes",
+   "prompt": null
+  },
+  {
+   "room": "long-stair",
+   "work": "disputations",
+   "title": "The Four Disputations",
+   "rank": 1,
+   "score": 12.0,
+   "why": [
+    "puzzles"
+   ],
+   "form": "o",
+   "existing_painting": "disputation-first",
+   "board_from_book": "disputation-first",
+   "prompt": null
+  },
+  {
+   "room": "long-stair",
+   "work": "sleepless-logic",
+   "title": "A Short Logic for the Sleepless",
+   "rank": 2,
+   "score": 3.0,
+   "why": [
+    "clues",
+    "marginalia"
+   ],
+   "form": "o",
+   "existing_painting": "sleepless-logic",
+   "board_from_book": "sleepless-logic",
+   "prompt": null
+  },
+  {
+   "room": "loop-stack",
+   "work": "loop-diary-of-a-june-snow",
+   "title": "The Diary of Adèle Rochat, June 1816",
+   "rank": 0,
+   "score": 6.0,
+   "why": [
+    "hero"
+   ],
+   "form": "o",
+   "existing_painting": "loop-diary-of-a-june-snow",
+   "board_from_book": "loop-diary-of-a-june-snow",
+   "prompt": null
+  },
+  {
+   "room": "loop-stack",
+   "work": "rochat-diaries",
+   "title": "The Diary of Adèle Rochat",
+   "rank": 1,
+   "score": 4.5,
+   "why": [
+    "marginalia",
+    "puzzles",
+    "teaches"
+   ],
+   "form": "o",
+   "existing_painting": "diary-of-adele-rochat-1",
+   "board_from_book": "diary-of-adele-rochat-1",
+   "prompt": null
+  },
+  {
+   "room": "loop-stack",
+   "work": "the-unwritten-december",
+   "title": "December 1816",
+   "rank": 2,
+   "score": 4.5,
+   "why": [
+    "marginalia",
+    "puzzles",
+    "teaches"
+   ],
+   "form": "o",
+   "existing_painting": "the-unwritten-december",
+   "board_from_book": "the-unwritten-december",
+   "prompt": null
+  },
+  {
+   "room": "map-gallery",
+   "work": "the-open-north",
+   "title": "The Open North: an Atlas of the Warm Passage",
+   "rank": 0,
+   "score": 7.0,
+   "why": [
+    "marginalia",
+    "puzzles",
+    "teaches"
+   ],
+   "form": "f",
+   "existing_painting": "the-open-north",
+   "board_from_book": "the-open-north",
+   "prompt": null
+  },
+  {
+   "room": "map-gallery",
+   "work": "a-chart-of-the-drowned-coast",
+   "title": "A Chart of the Drowned Coast",
+   "rank": 1,
+   "score": 4.0,
+   "why": [
+    "puzzles",
+    "teaches"
+   ],
+   "form": "f",
+   "existing_painting": "a-chart-of-the-drowned-coast",
+   "board_from_book": "a-chart-of-the-drowned-coast",
+   "prompt": null
+  },
+  {
+   "room": "memory-theatre",
+   "work": "the-art-of-seeking",
+   "title": "The Art of Seeking",
+   "rank": 0,
+   "score": 4.5,
+   "why": [
+    "marginalia",
+    "puzzles",
+    "teaches"
+   ],
+   "form": "o",
+   "existing_painting": "the-art-of-seeking",
+   "board_from_book": "the-art-of-seeking",
+   "prompt": null
+  },
+  {
+   "room": "memory-theatre",
+   "work": "the-theatre-of-places",
+   "title": "The Theatre of Places",
+   "rank": 1,
+   "score": 4.5,
+   "why": [
+    "marginalia",
+    "puzzles",
+    "teaches"
+   ],
+   "form": "o",
+   "existing_painting": "the-theatre-of-places",
+   "board_from_book": "the-theatre-of-places",
+   "prompt": null
+  },
+  {
+   "room": "memory-theatre",
+   "work": "places-of-the-house",
+   "title": "Places of the House",
+   "rank": 2,
+   "score": 4.0,
+   "why": [
+    "marginalia",
+    "puzzles"
+   ],
+   "form": "o",
+   "existing_painting": "places-of-the-house",
+   "board_from_book": "places-of-the-house",
+   "prompt": null
+  },
+  {
+   "room": "music-room",
+   "work": "the-gramophone-companion",
+   "title": "Notes on the Care of Talking Machines",
+   "rank": 0,
+   "score": 4.5,
+   "why": [
+    "marginalia",
+    "puzzles",
+    "teaches"
+   ],
+   "form": "o",
+   "existing_painting": "the-gramophone-companion",
+   "board_from_book": "the-gramophone-companion",
+   "prompt": null
+  },
+  {
+   "room": "music-room",
+   "work": "the-little-book-of-keys",
+   "title": "The Little Book of Keys: Harmony for Children",
+   "rank": 1,
+   "score": 4.0,
+   "why": [
+    "puzzles",
+    "teaches"
+   ],
+   "form": "o",
+   "existing_painting": "the-little-book-of-keys",
+   "board_from_book": "the-little-book-of-keys",
+   "prompt": null
+  },
+  {
+   "room": "music-room",
+   "work": "the-ringers-peal-book",
+   "title": "The Peal-Book of the Ringers of Lirr",
+   "rank": 2,
+   "score": 4.0,
+   "why": [
+    "puzzles",
+    "teaches"
+   ],
+   "form": "o",
+   "existing_painting": "the-ringers-peal-book",
+   "board_from_book": "the-ringers-peal-book",
+   "prompt": null
+  },
+  {
+   "room": "orrery",
+   "work": "nautical-almanac-1937",
+   "title": "The Nautical Almanac for the Year 1937",
+   "rank": 0,
+   "score": 9.5,
+   "why": [
+    "clues",
+    "marginalia",
+    "puzzles",
+    "teaches"
+   ],
+   "form": "o",
+   "existing_painting": "nautical-almanac-1937",
+   "board_from_book": "nautical-almanac-1937",
+   "prompt": null
+  },
+  {
+   "room": "orrery",
+   "work": "on-the-orrery",
+   "title": "A Description of the Grand Orrery",
+   "rank": 1,
+   "score": 5.0,
+   "why": [
+    "marginalia",
+    "puzzles",
+    "teaches"
+   ],
+   "form": "o",
+   "existing_painting": "on-the-orrery",
+   "board_from_book": "on-the-orrery",
+   "prompt": null
+  },
+  {
+   "room": "orrery",
+   "work": "the-fenland-almanack-1789",
+   "title": "The Fenland Almanack for 1789",
+   "rank": 2,
+   "score": 4.5,
+   "why": [
+    "marginalia",
+    "puzzles",
+    "teaches"
+   ],
+   "form": "o",
+   "existing_painting": "the-fenland-almanack-1789",
+   "board_from_book": "the-fenland-almanack-1789",
+   "prompt": null
+  },
+  {
+   "room": "own-timeline-wing",
+   "work": "phaedrus",
+   "title": "Phaedrus",
+   "rank": 0,
+   "score": 0.5,
+   "why": [
+    "marginalia"
+   ],
+   "form": "o",
+   "existing_painting": "phaedrus",
+   "board_from_book": "phaedrus",
+   "prompt": null
+  },
+  {
+   "room": "own-timeline-wing",
+   "work": "thousand-and-one-nights",
+   "title": "The Thousand and One Nights",
+   "rank": 1,
+   "score": 0.5,
+   "why": [
+    "marginalia"
+   ],
+   "form": "o",
+   "existing_painting": "thousand-and-one-nights",
+   "board_from_book": "thousand-and-one-nights",
+   "prompt": null
+  },
+  {
+   "room": "reading-room",
+   "work": "qasida-of-the-lamp",
+   "title": "The Qasida of the Lamp",
+   "rank": 0,
+   "score": 12.5,
+   "why": [
+    "clues",
+    "marginalia",
+    "puzzles",
+    "teaches"
+   ],
+   "form": "o",
+   "existing_painting": "qasida-of-the-lamp",
+   "board_from_book": "qasida-of-the-lamp",
+   "prompt": null
+  },
+  {
+   "room": "reading-room",
+   "work": "the-falconers-word",
+   "title": "The Falconer’s Word",
+   "rank": 1,
+   "score": 8.0,
+   "why": [
+    "clues",
+    "marginalia",
+    "puzzles",
+    "teaches"
+   ],
+   "form": "o",
+   "existing_painting": "the-falconers-word",
+   "board_from_book": "the-falconers-word",
+   "prompt": null
+  },
+  {
+   "room": "reading-room",
+   "work": "the-night-sonnets",
+   "title": "The Night Sonnets",
+   "rank": 2,
+   "score": 7.5,
+   "why": [
+    "marginalia",
+    "puzzles",
+    "teaches"
+   ],
+   "form": "o",
+   "existing_painting": "the-night-sonnets",
+   "board_from_book": "the-night-sonnets",
+   "prompt": null
+  },
+  {
+   "room": "scriptorium",
+   "work": "a-copybook-of-hands",
+   "title": "A Copybook of Commercial Hands",
+   "rank": 0,
+   "score": 4.5,
+   "why": [
+    "marginalia",
+    "puzzles",
+    "teaches"
+   ],
+   "form": "o",
+   "existing_painting": "a-copybook-of-hands",
+   "board_from_book": "a-copybook-of-hands",
+   "prompt": null
+  },
+  {
+   "room": "scriptorium",
+   "work": "lumen-notation-primer",
+   "title": "Lumen Notation for Beginners",
+   "rank": 1,
+   "score": 4.5,
+   "why": [
+    "marginalia",
+    "puzzles",
+    "teaches"
+   ],
+   "form": "o",
+   "existing_painting": "lumen-notation-primer",
+   "board_from_book": "lumen-notation-primer",
+   "prompt": null
+  },
+  {
+   "room": "scriptorium",
+   "work": "of-fair-copies",
+   "title": "Of Fair Copies",
+   "rank": 2,
+   "score": 4.5,
+   "why": [
+    "marginalia",
+    "puzzles",
+    "teaches"
+   ],
+   "form": "o",
+   "existing_painting": "of-fair-copies",
+   "board_from_book": "of-fair-copies",
+   "prompt": null
+  },
+  {
+   "room": "still-room",
+   "work": "the-art-of-distilling-simples",
+   "title": "The Art of Distilling Simples",
+   "rank": 0,
+   "score": 6.5,
+   "why": [
+    "marginalia",
+    "puzzles",
+    "teaches"
+   ],
+   "form": "o",
+   "existing_painting": "the-art-of-distilling-simples",
+   "board_from_book": "the-art-of-distilling-simples",
+   "prompt": null
+  },
+  {
+   "room": "still-room",
+   "work": "quists-solvents",
+   "title": "Notes on Solvents",
+   "rank": 1,
+   "score": 4.5,
+   "why": [
+    "marginalia",
+    "puzzles",
+    "teaches"
+   ],
+   "form": "o",
+   "existing_painting": "quists-solvents",
+   "board_from_book": "quists-solvents",
+   "prompt": null
+  },
+  {
+   "room": "still-room",
+   "work": "yusufs-simples",
+   "title": "Simples Kept by the Window",
+   "rank": 2,
+   "score": 4.0,
+   "why": [
+    "puzzles",
+    "teaches"
+   ],
+   "form": "o",
+   "existing_painting": "yusufs-simples",
+   "board_from_book": "yusufs-simples",
+   "prompt": null
+  },
+  {
+   "room": "vestibule",
+   "work": "keepers-registers",
+   "title": "Register of Keepers",
+   "rank": 0,
+   "score": 66.5,
+   "why": [
+    "clues",
+    "marginalia",
+    "puzzles",
+    "teaches",
+    "hero"
+   ],
+   "form": "c",
+   "existing_painting": "register-of-keepers-first",
+   "board_from_book": "register-of-keepers-first",
+   "prompt": null
+  },
+  {
+   "room": "vestibule",
+   "work": "a-short-key-to-the-order",
+   "title": "A Short Key to the Keeper’s Order",
+   "rank": 1,
+   "score": 23.5,
+   "why": [
+    "clues",
+    "marginalia",
+    "puzzles",
+    "teaches",
+    "hero"
+   ],
+   "form": "o",
+   "existing_painting": "a-short-key-to-the-order",
+   "board_from_book": "a-short-key-to-the-order",
+   "prompt": null
+  },
+  {
+   "room": "vestibule",
+   "work": "book-drop-ledger",
+   "title": "Ledger of Arrivals, the Book Drop: Volume CCXII",
+   "rank": 2,
+   "score": 12.5,
+   "why": [
+    "clues",
+    "marginalia",
+    "puzzles",
+    "teaches"
+   ],
+   "form": "q",
+   "existing_painting": "book-drop-ledger",
+   "board_from_book": "book-drop-ledger",
+   "prompt": null
+  }
+ ]
+}

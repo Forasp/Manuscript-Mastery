@@ -1,0 +1,79 @@
+schema: 2
+id: a-letter-from-the-clerks-at-york
+kind: book
+status: draft
+title: "Letters Between the Clerks at York and the Barons, the Late Year"
+spine: "EBORACUM"
+author: "The clerks of the city of York, and the Barons of the Exchequer"
+date: { year: null, display: "York and Westminster; the year entered elsewhere" }
+
+stratum: 4
+class: 9
+division: 47
+mark: YOR
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [31, 21, 2]
+  mass_kg: 3.0
+  binding: "twenty slim lead cases, each made to fit its letter and pinched shut along three sides, the fourth side open; York’s two letters on coarse paper in a hurried hand, the Barons’ two answers on parchment in their scribe’s large one; stamped EBORACUM, with the case numeral punched beside it; the parchment cases a little wider than the paper ones"
+  cover: "A slim, flat lead case, grey and dented, lying on the floor of a bay like a slate among paving stones. From its open end the corner of a folded letter shows, coarse brown paper, with a hurried line of ink across the fold. Stamped small on the lead: EBORACUM, and a numeral beside it. Dust lies level on the lead and on the paper."
+  condition: worn
+  colour: "lead grey, paper brown"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: immovable
+    trigger: carry
+    ends: counter:levitate
+    note: "A city’s clerks ask what to do, and are told. Every letter was entered at both ends, and at both ends it stayed."
+yield: { read: 3, shelve: 1 }
+room: lead-stack
+tells: [immovable]
+
+text: |
+  *To the Barons of the Exchequer, the clerks of the city of York send greeting.* The city lies lower than it did. Micklegate is level with the river at the bridge, and the river has slowed to look at it. We have the volumes of the city and no wain to carry them.
+
+  The streets have gone down as far as the Ouse, and no further, the Ouse being as low already as a thing can be in this vale. The houses stand in the streets to their sills. The city’s volumes are in every street, the ledger-house having been full these many years, and the people step round them going to market, and are entered stepping.
+
+  No wain has come up from the south since Lady Day. The road south is level with the fields, and the fields on either side of it are full, and the carters say a wain is no quicker on it now than a man walking beside it. So we ask: are we to bring the volumes of York to Westminster, by what means we can, or stay, and enter them here?
+
+  The bearer goes on horseback, a horse being quicker than a wain, and is entered at every stage of the road. We await your word, and enter the waiting. *The clerks of the city of York.*
+
+  *The Barons of the Exchequer to the clerks of the city of York, greeting.* Stay in York. Bring nothing south. The Hall is full, and the road to it is as you say, and a wain is no longer quicker than a man. The volumes of York are York’s. Keep them in York, and enter them there.
+
+  Enter the streets as level, the river as slow, and the people stepping. What we write to you we write by the same day’s riders to the clerks of every shire, so that York is not singled out, which we think it would not wish to be.
+
+  Send us word, when you can, how the city lies. We thank you for your work, which is good work. Your letter is entered here as it came; ours will be entered there as it goes. *Given at the Hall of the Exchequer.*
+
+  *To the Barons, the clerks of the city of York, greeting.* We have stayed, as you bid, and we enter York in York. The city lies level. Micklegate is level with Ouse Bridge, and Ouse Bridge with the river; the river goes under it slowly, and the clerks of the river enter it going, and keep up with it easily now.
+
+  The walls stand about the city as they did, and are entered standing. The people are well. They go about the volumes as one goes about the stalls on a market day, and the children sit on them in the evenings, and are entered sitting, and are not told to get down.
+
+  The bearer will tell you the rest, if he remembers it, and if he does not, he is entered at every stage, and you may read him at Westminster. *The clerks of the city of York.*
+
+  *The Barons to the clerks of York, greeting.* Your letter came, and is entered. York lies as you say, and so it is entered here too. Stay, and enter, as before.
+
+  We are glad of the children, and of the walls, and of the river keeping its course. Do not tell the children to get down. Enter them sitting. *Given at the Hall of the Exchequer.*
+
+  *To the Barons, the clerks of the city of York, greeting.* Your answer came by the same horse, and is entered, and the horse with it, having eaten well at Grantham. We have done as you bid. The market on Thursday goes on in Pavement between the volumes as it did before, and the butter-women say the volumes keep the sun off the butter, which is the first good anyone has had of them. We enter their saying so.
+
+  *The Barons to the clerks of York, greeting.* Your letter is entered, and the butter in the shade of it. Let the women keep the shade, and enter it, for it is a new thing to enter and does the Hall no harm. We are told that the bars of York open at dawn and shut at dusk, as they did. Do the porters still enter all who pass, or do the clerks of the road enter them as well? Answer as it stands. *Given at the Hall of the Exchequer.*
+
+  *To the Barons, the clerks of York, greeting.* The porters at the four bars enter all who pass, and the clerks of the road enter the porters, so that a man coming in at Micklegate Bar is entered twice before he has wiped his feet. The porter at Walmgate Bar has a boy to hold his ledger open in the wind. Neither has given anything over. The porters say a gate stands open more easily for being entered. *The clerks of the city of York.*
+
+  *The Barons to the clerks of York, greeting.* Enter the boy, and the wind, and the page it turns. We are glad the bars are kept as they were. Of the Foss we have had no word. Tell us how it lies, and whether the clerks of the Foss and the clerks of the Ouse have yet met, and what they said. *Given at the Hall of the Exchequer.*
+
+  *To the Barons, the clerks of York, greeting.* The Foss lies as the Ouse lies, only smaller, and quicker to say so. The boys who throw sticks from its bridge say a stick now takes as long to pass under as a supper takes to eat, and the clerks of the Foss enter the sticks, and the supper. The two sets of clerks meet on Tuesdays at the staith and compare their rivers, and each says his own is the slower. The Ouse clerks are winning. *The clerks of the city of York.*
+
+  *The Barons to the clerks of York, greeting.* Let them compare, and enter the comparing, and the staith, and which man spoke last. We note that your hand has grown less hurried since your first letter, and take it for a good account of the city. This answer is on the Hall’s own paper, so that you may read it flat upon a desk. *Given at the Hall of the Exchequer.*
+
+  *To the Barons, the clerks of York, greeting.* Frost has come, and lies on the volumes in the streets like a cloth. The Ouse has not frozen, being too slow to freeze, and the frost sits on it like a lid on a pot that will not boil. We keep our pens in our sleeves against the cold, and our fingers there between the lines, and the clerks behind us enter that too. The children slide on the frost, and are entered sliding. *The clerks of the city of York.*
+
+  *The Barons to the clerks of York, greeting.* The Hall is cold also. The clerks of the south desks have been given braziers, and the braziers are entered, and the coals, and the warmth, which does not last long enough to be entered in full. Send us word of the first thaw: the day it comes, and whether the river takes any notice. Let the children slide, and enter them sliding. *Given at the Hall of the Exchequer.*
+
+  *To the Barons, the clerks of York, greeting.* The thaw came on a Tuesday, between one entry and the next. The frost ran off the volumes in a night and lay in the streets in sheets, and a widow’s goose in Stonegate walked into the lane between them and was entered going in, and entered coming out, which the goose took in good part. The river took notice: it went by a very little faster, and slowed again at once, as if it had been caught at it. The clerks of the river enter this as a slip. *The clerks of the city of York.*
+
+  *The Barons to the clerks of York, greeting.* We have your thaw, and the goose, and the slip of the river. All are entered. Keep the goose entered, and the lane, and the widow’s pleasure in it, which we suppose to have been considerable. We close this answer as we have closed the others: yours is entered here, and ours will be entered there. *Given at the Hall of the Exchequer.*

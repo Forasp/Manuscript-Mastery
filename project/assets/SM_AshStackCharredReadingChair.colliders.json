@@ -1,0 +1,71 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_AshStackCharredReadingChair_0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.423198,
+        0.200042,
+        0.353795
+      ],
+      "pos": [
+        0.00054,
+        0.200578,
+        -0.129293
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_AshStackCharredReadingChair_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.502211,
+        0.199856,
+        0.382396
+      ],
+      "pos": [
+        0.000598,
+        0.600848,
+        -0.05816
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_AshStackCharredReadingChair_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.401458,
+        0.199328,
+        0.186724
+      ],
+      "pos": [
+        0.000752,
+        1.001459,
+        0.294458
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

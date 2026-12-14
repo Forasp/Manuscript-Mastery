@@ -1,0 +1,80 @@
+schema: 2
+id: the-day-book-of-isabel-hende
+kind: book
+status: draft
+title: "The Day-Book of Isabel Hende, Clerk of the Possible at Colchester"
+spine: "HENDE"
+author: "Isabel Hende, clerk of the possible"
+date: { year: 1596, display: "Colchester, Essex, in the Survey’s 511th year" }
+
+stratum: 4
+class: 9
+division: 45
+mark: HEN
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [15, 10, 4]
+  mass_kg: 2.5
+  binding: "four lead-cased day-books, each a small quarto of paper sewn on oak boards and the boards sheathed in sheet lead hammered over the edges; small enough for a pocket had they not been lead; a dark thumb-mark worn into the lead of each where she held it; stamped HENDE, with the volume numeral punched small beneath; the four alike but for the numeral, the fourth the most worn"
+  cover: "A small lead-cased day-book, dull grey and soft-cornered, lying on its back on the floorboards. Near the fore-edge of the front board a darker oval has been rubbed into the lead by a thumb, over and over, the way a step wears. Stamped above it in small square capitals: HENDE, and under that, punched very small, a numeral. Dust lies level on it, except in the thumb-mark."
+  condition: worn
+  colour: "lead grey"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: immovable
+    trigger: carry
+    ends: counter:levitate
+    note: "A season of what a ward might have thought. None of it was thought. All of it is here."
+yield: { read: 3, shelve: 1 }
+room: lead-stack
+found_in: dream-gallery
+tells: [immovable]
+
+text: |
+  **THE DAY-BOOK OF ISABEL HENDE**, clerk of the possible, at the desk of the ward of Head Gate in the town of Colchester. Begun at Lammas and kept to Michaelmas, a page a day where the day allows, the book being the Exchequer’s and the days my own.
+
+  *Monday.* Entered the possible thoughts of Thomas Leyre, baker, between his oven and his door: that the bread is good; that it is not; that his wife is right; that she is not; that the sea is not far, and he might go and look at it. He has never gone. It is possible, and I have entered it, and it weighs more than his oven.
+
+  *Tuesday.* The Dutch bay-weavers in the lane behind the gate. Their thoughts go to the clerks of the thoughts, who have Dutch. Their possible thoughts are mine, and I have a little Dutch and a great deal of guessing. A weaver at his loom might think of the red of the bay; of his mother’s kitchen; of nothing at all, which takes a whole leaf.
+
+  *Wednesday.* A child on the wall by the gate, swinging her heels, Grace Pilbrow, a cooper’s girl. She might think the wall is hers. She might think of jumping and of not jumping, of the cat below, and of being the cat. I entered her a long while. She climbed down in the end, which was the thoughts’ business and not mine.
+
+  *Thursday.* My brother asked me at supper how I do it. I said I was always a girl who imagined. Our mother used to say I could make the cat into a lion if I sat with it long enough. Now I sit at a desk and imagine a ward, for the Exchequer, at so much the quarter, and the ward does not mind, not knowing.
+
+  *Friday.* At the next desk Mistress Daundy, also of the possible, enters my possible thoughts as I enter the ward’s. She is very quick. This morning she had me thinking of the sea before I had got as far as Thomas Leyre’s door. I told her so. She entered that I might tell her, and then that I did.
+
+  *Saturday.* To the ledger-house by the castle, with my week’s volumes on the barrow. The ward’s thoughts are kept in the long room; its possible thoughts fill the room behind, and the room behind is the bigger, since a man thinks one thing and might think a hundred. The reeve says Head Gate’s possible already weighs more than Head Gate, wall and gate and all.
+
+  *Sunday.* Walked down to the Hythe to look at the water, since Thomas Leyre will not. It was grey and smelled of mud and was not the sea, only the river going to it. The clerks of the Hythe entered me looking. I thought of nothing for a quarter of an hour, and I expect Mistress Daundy has it.
+
+  *Monday, the week after.* A thing I have told no one, so I tell this book, which is entered every evening and so tells everyone. I am afraid I shall run out. A ward has only so many people, and I have imagined the baker a hundred ways, and the hundred and first came slowly today. What does a clerk of the possible do when she has nothing possible left?
+
+  *Tuesday.* Mistress Daundy showed me her leaf, kindly, without a word. Entered yesterday, under me, before I had written it here: that I might be afraid I should run out. She had it first. I found it a strange comfort. If my fear was possible, then so was the next thing, and the thing after that, and I went back to the baker.
+
+  *Wednesday.* Annis Calvert, who sells eggs at the gate, and may think that the eggs are the best in Colchester, or that they are not, or that she should sell cheese. She has sold eggs thirty years. It is entered, and also that she might have sold cheese, and that she has never once thought of it, which is also entered, and weighs the same.
+
+  *Thursday.* Rain from morning, and the barrow wet to the lead. The ward’s thoughts on a wet day are all of the inside of places: the weaver in his loft, the cooper by his fire, the baker at his oven, in which the possible thoughts of the oven are warm and the thoughts of the street are cold. A long page, and I was damp to the knee when I came in.
+
+  *Friday.* The reeve came by the desk to ask how the ward does. I told him it does as it did, only more so. He said that is what the Exchequer says of everything and wrote it in his book, and Mistress Daundy entered him writing it, and I entered her, and so on, until the dinner bell.
+
+  *Saturday.* To the ledger-house with the barrow, and a wheel came off by the castle wall, so that the barrow sat down on its axle in the road. Nothing was moved from it, the volumes being what they are, and two porters of the castle fetched the wheelwright’s boy with a new pin instead. I entered the pin, the boy, the porters, who stood about with great interest, and the wheel, which is mended.
+
+  *Sunday.* To church at St Peter’s. The possible thoughts of a church are a great many, and I did not enter them, that being the sidesman’s clerk’s work and at his own pew. I entered only myself, sitting, and thinking of the sermon, which was about patience, and of Thomas Leyre’s sea, which was not.
+
+  *Monday.* A letter from my sister. Our mother is well, and has had a cough, and has stopped it. The cat has had kittens, she says, and one is the colour of a lion. I wrote back that I had entered it already, which is not true, and then it was.
+
+  *Bartholomew-tide.* Thomas Leyre, between his oven and his door: that he might take his wife to the sea on a Sunday; that she might laugh at the size of it; that he might laugh too. New today. I entered it with care, and wrote it large, and it weighs a little more than the others, and I do not mind that at all.
+
+  *St Giles.* Grace Pilbrow was not on her wall this morning. Her father the cooper said she has been put to the dame’s school in the next street, and has gone in with a clean face and a slate. I entered the wall as it was, empty and warm, and then what the wall might have thought of that, which is the wall’s business and not mine, though it is entered.
+
+  *Holy Rood Day.* The whole ward smelt of apples. The cooper’s apprentice had a barrel of them split open by the gate, and a boy took one, and the cooper’s wife pretended not to see. The possible thoughts of the boy and the apple I entered, with the small one that he might give half of it to Grace, and he did.
+
+  *St Matthew’s.* Thomas Leyre between his oven and his door: that the loaves are best on a Thursday; that his wife’s mother is coming for the quarter; that he might bake her a loaf in the shape of a boat, which she would not understand, and that he might not. I entered the boat. It is a small thing and weighs very little, and I wrote it in my smallest hand and it was still the biggest thing on the page.
+
+  *The week of Michaelmas.* The four volumes are counted and carted, the last pushed on two rollers by my own hands as far as the Hythe road, since the barrow was at the wheelwright’s. My thumb has worn a mark in the lead of the cover, the cases-clerk says, that he could cast and sell as a lead medal. Mistress Daundy says she has entered him saying so, and the medal, and the sale, and the buyer. I asked her what price. She said she had left that blank, as it was only possible.
+
+  *Michaelmas.* Here the season’s book is full. The ward is entered, possible to the last child on the last wall. It weighs what it weighs. Thomas Leyre has not yet been to look at the sea. I have entered that he might, which is something, and on Monday I shall enter it again.

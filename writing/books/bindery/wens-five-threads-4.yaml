@@ -1,0 +1,47 @@
+schema: 2
+id: wens-five-threads-4
+kind: book
+status: checked
+review: [chinese-reader]
+title: "The Five Threads, IV: On Straps"
+title_original: "五線 · 卷四 · 論束"
+spine: "五線 四 · WEN"
+author: "Wen Shuyi, the Fourth Keeper"
+date: { year: null, display: "the Margin, in the Fourth Keeping" }
+
+stratum: 0
+class: 6
+division: 70
+mark: WEN
+form: ""
+
+language: classical-chinese
+physical:
+  dimensions_cm: [26, 16, 0.6]
+  mass_kg: 0.12
+  binding: "Chinese thread binding, four holes, sewn with doubled silk dyed dark brown. Mulberry-paper leaves folded at the fore-edge, the house’s open-hand watermark blind-stamped in the lower margin of each. The volume is held shut by a narrow strap of brown calf looped through itself."
+  cover: "A flat cover of slate grey-green paper. A cream title slip down the left, brushed in black: 五線 四. Four dark brown silk stitches along the right edge. Around the middle of the book runs a strap of supple brown calf two fingers wide, its end folded back and stitched into a loop with small even stitches of pale thread, the tail passed through and drawn snug. A tiny green-ink spine label: WEN · IV."
+  condition: sound
+  colour: "slate grey-green"
+
+length: fragment
+effects:
+  - kind: boon
+    id: grants
+    trigger: read_complete
+    params: { ability: recipe-book-strap }
+    note: "The Fourth Keeper’s strap: a leather offcut and a length of thread. Strapped books stay put."
+yield: { read: 2, shelve: 1 }
+teaches: [recipe:book-strap, curse:flees-strap]
+puzzles: [bindery.five-threads]
+set: { id: five-threads, index: 4, of: 5 }
+room: bindery
+whole: true
+tells: [imprint-checks]
+
+text: |
+  The fourth thread is the strap. In Lin’an we tied a book in a cloth wrapper with a bone peg, against dust. Here the books want something else: to leave. A book on the wrong shelf is lost twice, and lost things walk.
+
+  For this the western cowhide is good, which I never expected to say. Take an offcut from the leather drawer, two fingers wide, long enough to go once and a half round the book. Fold back the end and stitch it into a loop with one length of binding thread, then set it in the press overnight so the leather learns the fold. Pass the tail through and draw it close. Not tight: you are holding the book, not punishing it.
+
+  A strapped book cannot flee. It tries once, perhaps twice, then lies still and lets itself be carried, like a child picked up and secretly relieved.

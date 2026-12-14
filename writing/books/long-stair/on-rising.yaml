@@ -1,0 +1,76 @@
+schema: 2
+id: on-rising
+kind: book
+status: draft
+title: "On Rising: a Treatise on Ascent"
+spine: "ON RISING · ASC"
+author: "the Ascensionists of the Hill Where Thought Lifts"
+date: { year: null, display: "the Hill Where Thought Lifts, in the ninth generation of the stair" }
+
+stratum: 1
+class: 1
+division: 10
+mark: RIS
+form: ""
+
+language: ascensionist
+physical:
+  dimensions_cm: [21, 14, 2]
+  mass_kg: 0.28
+  binding: "pale grey vellum over thin limewood boards, sewn on three raised cords; the gilt of the tooling shifts in candlelight, and the book sits so lightly in the hand that it seems to be leaving it"
+  cover: "Smooth dove-grey vellum, slightly cockled, with a gilt spiral stair climbing the front board from the bottom corner to a small gilt sun near the head, each step a separate tooled bar and no two the same length. Under a moving candle the gilt steps seem to rise one after another. The edges of the leaves are gilt as well, and a pale blue silk ribbon marker hangs from the head, lifted a little as if by a draught."
+  condition: sound
+  colour: "dove grey"
+
+length: excerpt
+effects:
+  - kind: boon
+    id: grants
+    trigger: read_complete
+    params: { parts: [lift] }
+    note: "The Hill’s first lesson: a thing that is held in mind no longer has to be held by the ground."
+yield: { read: 3, shelve: 1 }
+teaches: [spell:hoist]
+teaches_at: { "spell:hoist": 13 }
+room: long-stair
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  *Set down by the readers of the Hill, for those who mean to climb it.*
+
+  Everything that is thought of rises a little. This is the first thing taught on the Hill. The children laugh at it. Then each is given a pebble and told to think of it, and they stop laughing.
+
+  It is not much. A pebble thought of with the whole mind rises the width of a barleycorn and sits there, uncertain, as a sparrow sits on a twig that may not hold it. Think of something else and it falls. The old readers say the pebble is not lifted by the thought but by being attended to. A thing that is held in a mind no longer has to be held by the ground, and it is grateful for the rest.
+
+  ---
+
+  ## How a thing is raised
+
+  First, take its weight. Not in the hand but in the mind: how much of it there is, where it sits heaviest, which way it would fall. A thing whose weight you have not taken will not trust you with it.
+
+  Second, think of it a little above where it lies. Not high: the height of a finger above the table, and as plainly as you can think of the table. Do not push. Pushing is for carters.
+
+  Third, go on thinking of it there. This is the whole difficulty. The mind wanders as a goat wanders, and the thing comes down. Our readers practised on feathers for a year and on stones for a year, and in the third year they were allowed books.
+
+  ---
+
+  ## Of the stair
+
+  Once there was no way up the Hill, only scree. The first readers raised the stair a step at a time. Each step was a slab of the Hill’s own stone, thought of a little higher than the one below and held there until the stone forgot it had ever lain flat. It took nine generations. Each reader was given one step and thought of nothing else for a lifetime, and when they died the step stayed up, because by then the stone had the habit. That is why no two steps on the stair are alike, and why we climb it slowly and do not talk.
+
+  ---
+
+  ## Of books
+
+  A book is the easiest of all things to raise, because it is already full of attention. Everyone who wrote it and everyone who read it has thought about it, and it rises as if it remembered how.
+
+  So a reader of the Hill does not carry books in the arms. The reader thinks of the whole stack as one thing, a little above the shoulder, and walks, and the books come along at the shoulder like a tame bird, as many as the mind can keep hold of at once. Our masters went up the stair with twenty. Pupils manage four and drop the fifth.
+
+  Set *lift* against *book*, then, and you need never again pay a porter. Only think of nothing else on the stair.
+marginalia:
+  - hand: green
+    after_paragraph: 13
+    text: "Four at the shoulder is plenty on this stair. Five, and you’ll be collecting them from the bottom."
+  - hand: flett
+    after_paragraph: 13
+    text: "Tried five. Collected them from the bottom."

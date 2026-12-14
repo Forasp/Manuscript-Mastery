@@ -1,0 +1,81 @@
+schema: 2
+id: gulistan-2
+kind: book
+status: draft
+review: [persian-reader]
+title: "The Gulistan, or Rose Garden, II: Rules for Conduct in Life"
+title_original: "گلستان"
+spine: "GULISTAN · II"
+author: "Saadi of Shiraz"
+date: { year: 1258, display: "Persian, Shiraz, 1258; Francis Gladwin’s version, this edition Boston, 1865" }
+
+stratum: 0
+class: 8
+division: 70
+mark: SAD
+form: ""
+
+language: persian
+physical:
+  dimensions_cm: [18, 12, 0.8]
+  mass_kg: 0.15
+  binding: "a house fair copy: plain dove-grey cloth over boards, the open-hand watermark in every leaf"
+  cover: "A plain dove-grey board, unlettered but for the title stamped in small plain capitals: THE GULISTAN · II. A slim, square-cornered book, the second of three."
+  condition: pristine
+  colour: "dove grey"
+
+length: excerpt
+yield: { read: 2, shelve: 1 }
+room: own-timeline-wing
+set: { id: gulistan, index: 2, of: 3 }
+tells: [imprint-checks]
+source:
+  edition: "The Gulistan or Rose Garden, by Musle-Huddeen Sheik Saadi, of Shiraz, translated from the original by Francis Gladwin, with an essay on Saadi’s life and genius by James Ross, and a preface by R. W. Emerson (Boston: Ticknor and Fields, 1865); chapter VIII, “Rules for Conduct in Life”, maxims III–VII, X, XII, XIV, XVII, XXV, XXVIII–XXXI, XXXIII, XXXV–XXXVIII, XL, XLVIII and LV, pp. 337–356; read from the Internet Archive scan (Boston Public Library copy) and its OCR, every excerpted page checked against the page images"
+  url: "https://archive.org/details/gulistanorrosega00sadi"
+  licence: public-domain
+  translator: "Francis Gladwin (d. 1812 or 1813); essay by James Ross (d. 1831) and preface by R. W. Emerson (d. 1882), neither used"
+
+text: |
+  No. III. Two persons took trouble in vain, and used fruitless endeavors,—he who acquired wealth, without enjoying it, and he who taught wisdom, but did not practise it. How much soever you may study science, when you do not act wisely, you are ignorant. The beast whom they load with books is not profoundly learned and wise: what knoweth his empty skull whether he carrieth firewood or books?
+
+  No. IV. Science is to be used for the preservation of religion, and not for the acquisition of wealth. Whosoever prostituted his abstinence, reputation, and learning for gain, formed a granary and then consumed it entirely.
+
+  No. V. A learned man, without temperance, is a blind man carrying a link: he showeth the road to others, but doth not guide himself. He who through inadvertency trifled with life, threw away his money without purchasing anything.
+
+  No. VI. A kingdom gains credit from wise men, and religion obtains perfection from the virtuous. Kings stand in more need of wise men than wise men do of appointments at court. Listen, O King, to my advice; for you have not a more valuable maxim in all your archives than this: “Intrust not your affairs to any but wise men; although public business is not the occupation of the wise.”
+
+  No. VII. Three things are not permanent without three things: wealth without commerce, science without argument, nor a kingdom without government.
+
+  No. X. Reveal not to a friend every secret that you possess, for how can you tell but what he may some time or other become your enemy? Likewise inflict not on an enemy every injury in your power, for he may afterwards become your friend. The matter which you wish to preserve as a secret, impart it not to any one, although he may be worthy of confidence; for no one will be so true to your secret as yourself. It is safer to be silent than to reveal one’s secret to any one, and telling him not to mention it. O good man! stop the water at the spring head, for when it is in full stream you cannot arrest it. You should never speak a word in secret which may not be related in every company.
+
+  No. XII. Speak in such manner between two enemies, that, should they afterwards become friends, you may not be put to the blush. Hostility between two people is like fire, and the evil-fated backbiter supplies fuel. Afterwards, when they are reconciled together, the backbiter is hated and despised by both parties. To kindle a flame between two persons, is to burn yourself inconsiderately in the midst. Whisper to your friends, in order that your bloodthirsty enemy may not overhear you. Take care what you say before a wall, as you cannot tell who may be behind it.
+
+  No. XIV. When, in transacting business, you are under any hesitation, make choice of that side which will produce the least injury. Speak not harshly to a man of placid manners; and with him who knocks at the door of peace, seek not hostility.
+
+  No. XVII. It is not advisable to follow the advice of an enemy, you may hear what he has to say, in order that you may act contrary thereto; and which is perfect reason. Avoid that which an enemy tells you to do; for if you follow his advice, you will smite your knees with the hands of sorrow. If he shows you a road straight as an arrow, turn from it and go the other way.
+
+  No. XXV. When you have anything to communicate that will distress the heart of the person whom it concerns, be silent, in order that he may hear from some one else. O nightingale! bring thou the glad tidings of spring, and leave bad news to the owl!
+
+  No. XXVIII. Be not caught by the deceit of an enemy, nor be proud of the praise of a flatterer; for that has spread the thin net; and this has opened the palate of avarice. A blockhead is pleased with praise, like a corpse whose inflated heel has the appearance of plumpness. Take care how you listen to the voice of the flatterer, who, in return for his little stock, expects to derive from you considerable advantage. If one day you do not comply with his wishes, he imputes to you two hundred defects instead of perfections.
+
+  No. XXIX. Unless some one points out to an orator his defects, his discourse will never be correct. Be not vain of the elegance of your discourse from the commendation of an ignorant person, neither upon the strength of your own judgment.
+
+  No. XXX. Every one thinks his own wisdom perfect, and his own child beautiful. […] If wisdom was to cease throughout the world, no one would suspect himself of ignorance.
+
+  No. XXXI. Ten men will sit at one table, but two dogs will not be satisfied with one carcass. The avaricious man, with the whole world at his command, is hungry; whilst he who is contented is satisfied with a loaf of bread. The narrow belly is filled with a loaf of bread without meat; but the narrow sight is not satisfied with all the riches on the face of the earth. My father, when the term of his life was expired, gave me this one advice, and departed, “ Lust is a fire, shun it; precipitate not yourself into the flames of hell; since you will not have strength to support that burning, quench the present flame with the water of patience.”
+
+  No. XXXIII. Life depends upon the support of a single breath, and worldly existence is between two non-existences. Those who sell religion for the world are asses; they sell Joseph, and get nothing in return. “ Did I not bargain with you, O sons of Adam, that you should not serve Satan? By the advice of an adversary, you are breaking your promise with your friend: behold from whom you have separated and with whom you have united yourselves.”
+
+  No. XXXV. Affairs are accomplished through patience; and the hasty man faileth in his undertakings. I saw with my own eyes in the desert a man who walked slowly, get before one who went fast. The fleet steed was tired with galloping, whilst the camel-driver proceeded in an equal slow pace.
+
+  No. XXXVI. Nothing is so good for an ignorant man as silence; and if he was sensible of this he would not be ignorant. When you possess not perfection and excellence, you had better keep your tongue within your teeth. The tongue brings men into disgrace. The nut without a kernel is of light weight. A stupid man was training an ass, and spent all his time upon it. Somebody said: “O blockhead, what art thou endeavoring to do? for this foolish attempt expect reprehension from the censorious. Brutes will not acquire speech from thee; learn thou silence from them.” Whosoever doth not reflect before he giveth an answer, will generally speak improperly. Either arrange your words as a man of sense, or else sit quiet like a brute.
+
+  No. XXXVII. Whenever you argue with another wiser than yourself, in order that others may admire your wisdom, they will discover your ignorance. When one manages a discourse better than yourself, although you may be fully informed, yet do not start objections.
+
+  No. XXXVIII. Whosoever associates with the wicked will not see good. If an angel should keep company with a demon, he would learn terror, perfidy, and deceit. You cannot learn virtue from the wicked; the wolf practises not the tanner’s art.
+
+  No. XL. Whosoever acquired knowledge, and did not practise it, resembleth him who ploughed, but did not sow.
+
+  No. XLVIII. He who listens not to advice, studies to hear reprehension. When advice gains not admission into the ear, if they reprehend you, be silent.
+
+  No. LV. The wise man who engages in a controversy with those who are ignorant of the subject, should not entertain any expectation of gaining credit. If an ignorant man, by his loquacity, should overpower a wise man, it is not to be wondered at, because a common stone will break a jewel. Why is it surprising if a nightingale should not sing, when a crow is in the same cage? […]

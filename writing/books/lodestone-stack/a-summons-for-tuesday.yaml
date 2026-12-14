@@ -1,0 +1,73 @@
+schema: 2
+id: a-summons-for-tuesday
+kind: book
+status: draft
+title: "Summons to the Faubourg Saint-Antoine, for Tuesday"
+title_original: "Convocation au faubourg Saint-Antoine, pour mardi"
+spine: "CONVOCATION · MARDI"
+author: "The Board of Directions, Paris"
+date: { year: 1789, display: "Paris, July 1789" }
+
+stratum: 4
+class: 3
+division: 20
+mark: SUM
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [20, 13, 0.2]
+  mass_kg: 0.02
+  binding: "a single folded sheet, printed on one side of each leaf in a large clear type, stitched into a wrapper of dark blue paper with the Board's brass compass-rose eyeleted to the front, its east point picked out; the fold faintly magnetic, with iron filings clinging along it"
+  cover: "A thin pamphlet in a dark blue paper wrapper, a little creased where it has been propped on a mantelpiece. A small brass compass-rose is fixed to the front by an eyelet, its east point picked out and bright. Printed below it: CONVOCATION, and in smaller type, Faubourg Saint-Antoine. Pour mardi. Iron filings have gathered along the fold in a feathery line."
+  condition: worn
+  colour: "dark blue"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: possesses
+    trigger: carry
+    ends: counter:quell
+    note: "It would like you to walk somewhere, at an easy pace, and stand where you are put. Quelled, it asks nothing more."
+yield: { read: 2, shelve: 1 }
+room: lodestone-stack
+found_in: little-theatre
+tells: [possesses]
+
+text: |
+  **SUMMONS.** *The Board of Directions, to the households of the Faubourg Saint-Antoine. To be read aloud in every kitchen on Monday evening, and kept on the mantel until Tuesday.*
+
+  **Of Monday evening.** Let the head of the house read this aloud after supper, standing, by the lamp, and let the children sit on the floor to hear it. Read it once through, slowly, and then again to the end of the third line. Fold it, and set it on the mantel where the clock can watch it. The Board thanks the head of the house, and thanks the children for sitting so well.
+
+  **Of the night before.** Eat early, and wash the dishes at once. Lay out the clothes you will wear, the plain ones, with the shoes beneath them, and bank the fire. Go to bed at eight, and sleep. Nobody has ever missed a Tuesday for want of a Monday’s sleep.
+
+  On Tuesday the 14th of July, come out at nine.
+
+  Bring nothing. Leave the shutters as they are.
+
+  **Of the door.** Close it behind you, and let the latch fall. The old and the sick will keep within, and a steward will call on them at ten and bring them word. Do not carry a key, a purse, a stick or a basket; a household that carries nothing is easy to count. A child may hold a hand, and the hand is not a thing.
+
+  Walk east along the rue du Faubourg Saint-Antoine at an easy pace, with the Bastille at your back. Do not hurry. Do not sing.
+
+  **Of the walking.** Keep to the right-hand side of the street, families together, the youngest between the elders. Do not overtake the household before you, and do not let the household behind you press upon your heels. If you must stop, stop against the wall and not in the way. The Board has found that a street walks best when it walks as one neighbour.
+
+  **Of the carts and the shops.** On Tuesday the carts of the Faubourg will stand in their yards, and the carters are thanked beforehand. The shops will stay shut until one, and the bakers will have baked on Monday night, so that no household need go without. No one will ask the baker why he baked early, and he will not say.
+
+  At the Place du Trône, stand where the stewards show you. Stand quietly. You will be counted.
+
+  **Of the stewards.** They wear a blue sash from the left shoulder to the right hip, and they will stand at every crossing from the church of Sainte-Marguerite to the Place. Ask them nothing. They will ask you only your street and your number, and they will smile when they have it. Do as they show you, and they will have been of use.
+
+  **Of the standing.** Stand with your household in the place appointed, the youngest in front, all facing the same way as your neighbour. Hold your hands before you or at your sides, as you please. If a child tires, a steward will bring a stool. Speak, if you must, below the breath, and look at nothing in particular.
+
+  **Of the counting.** The count is made by households, and then by heads. Say your street and your number when you are asked, and your name once. The steward will repeat it, and write it down, and nod. When he nods, you are counted; you need do nothing more, and you may stop thinking of it.
+
+  When you have been counted, go home by the way you came. Be home by noon. Eat your dinner.
+
+  **Of the afternoon.** The shops will open at one. Wash the step, if it wants washing, and sweep the floor of the front room. Speak to your neighbour of the weather, and not of the morning. The Board asks that the evening be kept as any other, with the lamp lit at the usual hour and the shutters closed at nine.
+
+  The Board thanks you, and thanks the Faubourg, which has always been so good.
+
+  **If it rains.** Go out all the same, and stand beneath the sky as your neighbours stand. A cloak is not bringing something. The Board will not count the rain against you, nor the mud, and the stewards will keep a dry place for the old.
+
+  *Printed by order. Paris, the 10th of July 1789.*

@@ -1,0 +1,63 @@
+schema: 2
+id: the-ropewalk-2
+kind: book
+status: draft
+title: "The Ropewalk, Part II"
+spine: "THE ROPEWALK · PENWARDEN"
+author: "Thaddeus Penwarden"
+date: { year: 1851, display: "London, 1851" }
+
+stratum: 0
+class: 8
+division: 40
+mark: PEN
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [22, 14, 0.6]
+  mass_kg: 0.1
+  binding: "a monthly part in pale buff paper wrappers, stitched, with the same wood-engraved cover of a quarter-mile ropewalk under a Limehouse sky; inside the back wrapper an advertisement for a patent mangle, half torn away; a ribboned paper plate at the head of the spine for the part numeral in roman, with the volume’s figure after it"
+  cover: "A thin pamphlet in pale buff paper with the ropewalk engraving on the front and a brown tea-ring across the sky. Above, in black letterpress: THE ROPEWALK. By THADDEUS PENWARDEN. Price One Shilling. Someone has written a pencilled tick beside the price. A small paper plate tied on with faded red ribbon at the head of the spine."
+  condition: worn
+  colour: "pale buff"
+
+length: excerpt
+yield: { read: 2, shelve: 1 }
+set: { id: the-ropewalk, index: 2, of: 4 }
+room: reading-room
+tells: [imprint-checks]
+
+text: |
+  ## Chapter IV. Of Mr Gedge, and his Son, and the Art of going Backwards
+  The ropewalk belonged to Mr Josiah Gedge, who had it from his father, and who walked the length of it once each morning in a white hat, frontwards, as a master may. He was a large, soft, anxious man, very particular about the weather, and he never once in ten years looked Kit Ashdown in the face.
+
+  The walk lay east and west under one long tarred roof, so low at the sides that a tall man might touch it, and so dim in the middle that the spinners’ lanterns were lit at noon in winter. At the head, by the river, stood the hooks and the crank. At the foot, a quarter of a mile away, stood the tar-house and the counting-house, and between them ran a floor of beaten earth worn into a pale furrow by sixty years of backward feet.
+
+  There were eleven spinners and four boys at the Gedge walk that year, and they rose at five and worked until dark, with half an hour for breakfast and an hour for dinner. They ate in the tar-house, with their backs against the warm side of the copper, out of the same cloth, and no man spoke of money before the pudding. It was the only law of the walk that Mr Gedge had never been heard to alter.
+
+  Kit was ten that spring, and put to spinning. You tie the hemp to the hook at the head of the walk, the boy at the crank turns, and you walk away backwards, feeding the fibre evenly out of the bundle at your waist; and if you are good, a quarter of a mile later you have a yarn as true as a fiddle-string, and if you are not, a lesson.
+
+  Old Pinnock the night-man, who slept by day in the loft over the tar-house and had a great many rules, gave Kit the first of them. ‘Feed the hemp,’ he said, ‘as if you were paying a debt you cannot afford, a little at a time, and never look behind you for the hook.’ Kit asked how he was to know where the hook was. ‘It tells you,’ said Pinnock, ‘by hurting.’
+
+  Kit’s first yarn was thick and thin, in lumps, like a snake that had swallowed its dinner in instalments, and the spinners called it Kit’s Boa, and hung it on a nail by the door, where it stayed for years. The second was better. By Whitsun Kit had a yarn that Pinnock rolled between finger and thumb and said nothing about, which, from Pinnock, was a medal.
+
+  The boy at the crank that spring was Daniel Sprott, who was twelve and had been at the wheel two years and thought himself a veteran. He turned it as steadily as a clock, with his tongue between his teeth. Every time Kit reached the end of the walk and looked back, there was Daniel’s small red face at the far end, rising and falling with the crank. It was a very long way off.
+
+  ---
+
+  Lemuel Gedge, the master’s son, was thirteen and did not spin. He walked beside the spinners frontwards, like his father, and told them what they were doing wrong, and was generally right, which made it worse. He called Kit “the Cable,” after the coil, and the walk took it up, and Kit bore it, having been called worse by the tar.
+
+  Lemuel went to a day school in Stepney, where he learned Latin and a little French, and came home to the ropewalk at four o’clock to tell the men what was wrong with it. He wore a blue jacket with brass buttons, which the tar did not touch, for the whole walk saw to that. He was not cruel, exactly. He was only the sort of boy who is always right, and has been told so, and cannot see why others find it tiresome.
+
+  “You go backwards very handsome, Cable,” said Lemuel, one wet morning by the river end. “Do you know why? Because you came from behind. Everybody knows it. My father knows it best of all. Ask him, if you dare, why he won’t look at you.”
+
+  Kit said nothing. Kit finished the length in hand, with the fibre running even through the fingers, and unhooked the yarn, and walked back to the crank with it over an arm, and began again. Lemuel stood a while longer by the river end, waiting to be answered, and when he was not, shrugged and went in to his tea. A child of ten learns early that the best reply to some questions is a very straight yarn.
+
+  All that afternoon the words went down the walk before him and came back up, like the crank. *Came from behind.* Kit turned them over as the hemp was turned, and found no break in them, and no knot. Pinnock, passing on his first round at dusk with the lantern unlit, stopped and looked at him and said, ‘He’s right about one thing, Cable. You go backwards handsome.’ And went on down the walk, and did not look back either.
+
+  ---
+
+  Kit did not ask Mr Gedge. Kit asked Mrs Quarrie, that night, across the copper, why the master would not look; and Mrs Quarrie put down her ladle and was quiet for a long while, which was unlike her.
+
+  Then she took down the tea-caddy, and from behind the tea a finger’s length of plum-coloured yarn, and laid it on the bench between them. “I don’t know why. But I know he’s seen this before, because I showed it him the morning you came, and he went white as his hat, and sold that cable to the collier at half its price, and never said a word of it since.”

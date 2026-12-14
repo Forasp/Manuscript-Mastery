@@ -1,0 +1,69 @@
+schema: 2
+id: kinder-und-hausmarchen
+kind: book
+status: draft
+title: "Household Tales"
+title_original: "Kinder- und Hausmärchen"
+author: "Jacob and Wilhelm Grimm"
+date: { year: 1812, display: "Berlin, 1812–15" }
+
+stratum: 0
+class: 3
+division: 50
+mark: GRI
+form: ""
+
+language: german
+physical:
+  dimensions_cm: [18, 12, 3]
+  mass_kg: 0.45
+  binding: "a house fair copy: plain dove-grey cloth over boards, the open-hand watermark in every leaf"
+  cover: "A plain dove-grey board, unlettered but for the title stamped small and square in pewter-grey near the head: HOUSEHOLD TALES. No ornament, no author’s name, no publisher’s device; a house copy, like every other in the wing."
+  condition: pristine
+  colour: "dove grey"
+
+length: excerpt
+yield: { read: 2, shelve: 1 }
+room: own-timeline-wing
+tells: [imprint-checks]
+source:
+  edition: "Grimm's Household Tales, with the author's notes, translated from the German and edited by Margaret Hunt, with an introduction by Andrew Lang, 2 vols, London: George Bell and Sons, 1884; vol. II, tale 200, 'The Golden Key' (cross-checked word for word against Project Gutenberg #5314); lengthened 2026-11-28 with more of vol. II: tale 153 'The Star-Money' (pp. 223-224), tale 175 'The Moon' (pp. 274-276; the brawl among the dead cut and marked) and tale 188 'The Spindle, the Shuttle, and the Needle' (pp. 317-319; the godmother's blessing cut and marked), read from the same scan text"
+  url: "https://archive.org/details/grimmshouseholdt2grim"
+  licence: public-domain
+  translator: "Margaret Hunt (d. 1912)"
+
+text: |
+  The Star-Money.
+  There was once on a time a little girl whose father and mother were dead, and she was so poor that she no longer had any little room to live in, or bed to sleep in, and at last she had nothing else but the clothes she was wearing and a little bit of bread in her hand which some charitable soul had given her. She was, however, good and pious. And as she was thus forsaken by all the world, she went forth into the open country, trusting in the good God. Then a poor man met her, who said, “Ah, give me something to eat, I am so hungry!” She reached him the whole of her piece of bread, and said, “May God bless it to thy use,” and went onwards. Then came a child who moaned and said, “My head is so cold, give me something to cover it with.” So she took off her hood and gave it to him; and when she had walked a little farther, she met another child who had no jacket and was frozen with cold. Then she gave it her own; and a little farther on one begged for a frock, and she gave away that also. At length she got into a forest and it had already become dark, and there came yet another child, and asked for a little shirt, and the good little girl thought to herself, “It is a dark night and no one sees thee, thou canst very well give thy little shirt away,” and took it off, and gave away that also. And as she so stood, and had not one single thing left, suddenly some stars from heaven fell down, and they were nothing else but hard smooth pieces of money, and although she had just given her little shirt away, she had a new one which was of the very finest linen. Then she gathered together the money into this, and was rich all the days of her life.
+
+  The Moon.
+  In days gone by there was a land where the nights were always dark, and the sky spread over it like a black cloth, for there the moon never rose, and no star shone in the obscurity. At the creation of the world, the light at night had been sufficient. Three young fellows once went out of this country on a travelling expedition, and arrived in another kingdom, where, in the evening when the sun had disappeared behind the mountains, a shining globe was placed on an oak-tree, which shed a soft light far and wide. By means of this, everything could very well be seen and distinguished, even though it was not so brilliant as the sun. The travellers stopped and asked a countryman who was driving past with his cart, what kind of a light that was. “That is the moon,” answered he; “our mayor bought it for three thalers, and fastened it to the oak-tree. He has to pour oil into it daily, and to keep it clean, so that it may always burn clearly. He receives a thaler a week from us for doing it.”
+
+  When the countryman had driven away, one of them said, “We could make some use of this lamp, we have an oak-tree at home, which is just as big as this, and we could hang it on that. What a pleasure it would be not to have to feel about at night in the darkness!” “I’ll tell you what we’ll do,” said the second; “we will fetch a cart and horses and carry away the moon. The people here may buy themselves another.” “I’m a good climber,” said the third, “I will bring it down.” The fourth brought a cart and horses, and the third climbed the tree, bored a hole in the moon, passed a rope through it, and let it down. When the shining ball lay in the cart, they covered it over with a cloth, that no one might observe the theft. They conveyed it safely into their own country, and placed it on a high oak. Old and young rejoiced, when the new lamp let its light shine over the whole land, and bed-rooms and sitting-rooms were filled with it. The dwarfs came forth from their caves in the rocks, and the tiny elves in their little red coats danced in rings on the meadows.
+
+  The four took care that the moon was provided with oil, cleaned the wick, and received their weekly thaler, but they became old men, and when one of them grew ill, and saw that he was about to die, he appointed that one quarter of the moon, should, as his property, be laid in the grave with him. When he died, the mayor climbed up the tree, and cut off a quarter with the hedge-shears, and this was placed in his coffin. The light of the moon decreased, but still not visibly. When the second died, the second quarter was buried with him, and the light diminished. It grew weaker still after the death of the third, who likewise took his part of it away with him; and when the fourth was borne to his grave, the old state of darkness recommenced, and whenever the people went out at night without their lanterns they knocked their heads together.
+
+  When, however, the pieces of the moon had united themselves together again in the world below, where dark- ness had always prevailed, it came to pass that the dead became restless and awoke from their sleep. They were astonished when they were able to see again; the moon- light was quite sufficient for them, for their eyes had become so weak that they could not have borne the brilliance of the sun. They rose up and were merry, and fell into their former ways of living. […]
+
+  Saint Peter who guards the gate of heaven thought the lower world had broken out in revolt and gathered together the heavenly troops, which are to drive back the Evil One when he and his associates storm the abode of the blessed. As these, however, did not come, he got on his horse and rode through the gate of heaven, down into the world below. There he reduced the dead to subjection, bade them lie down in their graves again, took the moon away with him, and hung it up in heaven.
+
+  The Spindle, the Shuttle, and the Needle.
+  There was once a girl whose father and mother died while she was still a little child. All alone, in a small house at the end of the village, dwelt her godmother, who supported herself by spinning, weaving, and sewing. The old woman took the forlorn child to live with her, kept her to her work, and educated her in all that is good. When the girl was fifteen years old, the old woman, became ill, called the child to her bedside, and said, “Dear daughter, I feel my end drawing near. I leave thee the little house, which will protect thee from wind and weather, and my spindle, shuttle, and needle, with which thou canst earn thy bread.” […] Thereupon she closed her eyes, and when she was laid in the earth, the maiden followed the coffin, weeping bitterly, and paid her the last mark of respect. And now the maiden lived quite alone in the little house, and was industrious, and span, wove, and sewed, and the blessing of the good old woman was on all that she did. It seemed as if the flax in the room increased of its own accord, and whenever she wove a piece of cloth or carpet, or had made a shirt, she at once found a buyer who paid her amply for it, so that she was in want of nothing, and even had something to share with others.
+
+  About this time, the son of the King was travelling about the country looking for a bride. He was not to choose a poor one, and did not want to have a rich one. So he said, “She shall be my wife who is the poorest, and at the same time the richest.” When he came to the village where the maiden dwelt, he inquired, as he did wherever he went, who was the richest and also the poorest girl in the place? They first named the richest; the poorest, they said, was the girl who lived in the small house quite at the end of the village. The rich girl was sitting in all her splendour before the door of her house, and when the prince approached her, she got up, went to meet him, and made him a low curtsey. He looked at her, said nothing, and rode on. When he came to the house of the poor girl, she was not standing at the door, but sitting in her little room. He stopped his horse, and saw through the window, on which the bright sun was shining, the girl sitting at her spinning-wheel, busily spinning. She looked up, and when she saw that the prince was looking in, she blushed all over her face, let her eyes fall, and went on spinning. I do not know whether, just at that moment, the thread was quite even; but she went on spinning until the King’s son had ridden away again. Then she went to the window, opened it, and said, “It is so warm in this room!” but she still looked after him as long as she could distinguish the white feathers in his hat. Then she sat down to work again in her own room and went on with her spinning, and a saying which the old woman had often repeated when she was sitting at her work, came into her mind, and she sang these words to herself, —
+  “Spindle, my spindle, haste, haste thee away,
+  And here to my house bring the wooer, I pray.”
+
+  And what do you think happened? The spindle sprang out of her hand in an instant, and out of the door, and when, in her astonishment, she got up and looked after it, she saw that it was dancing out merrily into the open country, and drawing a shining golden thread after it. Before long, it had entirely vanished from her sight. As she had now no spindle, the girl took the weaver’s shuttle in her hand, sat down to her loom, and began to weave.
+
+  The spindle, however, danced continually onwards, and just as the thread came to an end, reached the prince. “What do I see?” he cried; “the spindle certainly wants to show me the way!” turned his horse about, and rode back with the golden thread. The girl was, however, sitting at her work singing,
+  “Shuttle, my shuttle, weave well this day,
+  And guide the wooer to me, I pray.”
+  Immediately the shuttle sprang out of her hand and out by the door. Before the threshold, however, it began to weave a carpet which was more beautiful than the eyes of man had ever yet beheld. Lilies and roses blossomed on both sides of it, and on a golden ground in the centre green branches ascended, under which bounded hares and rabbits, stags and deer stretched their heads in between them, brightly-coloured birds were sitting in the branches above; they lacked nothing but the gift of song. The shuttle leapt hither and thither, and everything seemed to grow of its own accord.
+
+  As the shuttle had run away, the girl sat down to sew. She held the needle in her hand and sang,
+  “Needle, my needle, sharp-pointed and fine,
+  Prepare for a wooer this house of mine.”
+  Then the needle leapt out of her fingers, and flew everywhere about the room as quick as lightning. It was just as if invisible spirits were working; they covered tables and benches with green cloth in an instant, and the chairs with velvet, and hung the windows with silken curtains. Hardly had the needle put in the last stitch than the maiden saw through the window the white feathers of the prince, whom the spindle had brought thither by the golden thread. He alighted, stepped over the carpet into the house, and when he entered the room, there stood the maiden in her poor garments, but she shone out from within them like a rose surrounded by leaves. “Thou art the poorest and also the richest,” said he to her. “Come with me, thou shalt be my bride.” She did not speak, but she gave him her hand. Then he gave her a kiss, led her forth, lifted her on to his horse, and took her to the royal castle, where the wedding was solemnized with great rejoicings. The spindle, shuttle, and needle were preserved in the treasure-chamber, and held in great honour.
+
+  In the winter time, when deep snow lay on the ground, a poor boy was forced to go out on a sledge to fetch wood. […] So he scraped away the snow, and as he was thus clearing the ground, he found a tiny, gold key. Hereupon he thought that where the key was, the lock must be also, and dug in the ground and found an iron chest. “If the key does but fit it!” thought he; “no doubt there are precious things in that little box.” He searched, but no keyhole was there. At last he discovered one, but so small that it was hardly visible. He tried it, and the key fitted it exactly. Then he turned it once round, and now we must wait until he has quite unlocked it and opened the lid, and then we shall learn what wonderful things were lying in that box.

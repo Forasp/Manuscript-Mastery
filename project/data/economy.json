@@ -1,0 +1,42 @@
+{
+  "economy": {
+    "aspects": [
+      "teja",
+      "pamor"
+    ],
+    "consumables": [
+      "candle",
+      "lamp_oil",
+      "ink",
+      "binding_thread",
+      "wax",
+      "salt",
+      "chalk",
+      "paste",
+      "leather",
+      "wick",
+      "key_card",
+      "pressed_flower"
+    ],
+    "start": {
+      "candle": 1,
+      "lamp_oil": 1
+    },
+    "refine": {
+      "from": "teja",
+      "to": "pamor",
+      "rate": 10
+    },
+    "hand_stack": 4
+  },
+  "calendar": {
+    "day_minutes": 36,
+    "days_per_season": 6,
+    "start": "autumn",
+    "start_day": 4,
+    "dawn": 0.25
+  },
+  "runs": {
+    "set_seed": 1925
+  }
+}

@@ -1,0 +1,50 @@
+schema: 2
+id: the-guild-feast-of-solingen
+kind: book
+status: draft
+title: "The Feast-Book of the Sworn Smiths of Solingen"
+title_original: "Das Festbuch der geschworenen Schmiede zu Solingen"
+spine: "FESTBUCH DER SCHMIEDE"
+author: "The Sworn Smiths of Solingen"
+date: { year: 1690, display: "Solingen, 1690" }
+
+stratum: 2
+divergence: { year: 1588, point: "The Armada’s powder-hulks blow up in the Tagus before it sails; Europe turns against gunpowder, the gun goes back to being a curiosity, and the sword stays the trade." }
+class: 3
+division: 60
+mark: SOL
+form: ""
+
+language: german
+physical:
+  dimensions_cm: [30, 20, 3]
+  mass_kg: 1.1
+  binding: "a guild book in thick brown calf over oak boards, with iron corner-pieces and an iron clasp worked as a wolf’s head; rag paper ruled in red for the yearly lists of masters, a greenish waxy stain on many leaves; a stub of tallow candle wrapped in oiled paper and tied with twine into the back board"
+  cover: "Heavy brown calf over oak, worn dark and shiny where many hands have opened it, with four iron corner-pieces and an iron clasp shaped like a running wolf’s head. Blind-stamped in the centre, a long straight sword laid flat across a table-board, with a small candle at each end of the blade. Faint green-grey wax drips spatter the lower board, and the end of a twine-tied paper bundle peeps from the back."
+  condition: worn
+  colour: "dark brown"
+
+length: fragment
+yield: { read: 2, shelve: 1 }
+materials:
+  - { id: solingen-tallow, count: 1 }
+teaches: [hearth-hall:festival-table, chandlery:solingen-tallow]
+teaches_at: { "hearth-hall:festival-table": 3, "chandlery:solingen-tallow": 4 }
+puzzles: [hearth-hall.festival-table, chandlery.four-flames]
+room: hearth-hall
+tells: [imprint-wrong]
+
+text: |
+  *The Order of the Feast, as kept by the Sworn Smiths of Solingen on the day of the sealing of their Charter, the ninth of March. Written out anew in the year 1690, the hundred and second since the Powder was forsworn.*
+
+  The new masters of the year sit nearest the door, the old masters by the fire.
+
+  A sword laid across the centre of the table: the best blade forged that year, by whatever hand. No dish is set upon it and no cup goes over it.
+
+  The candles are of the Guild’s own tallow, rendered in the copper pan, and they burn green. Every master takes his candle-end home and keeps it till the next feast.
+
+  It is reckoned that there is not a regiment from Lisbon to Muscovy that does not carry a Solingen blade. Let every one be worth the table it was laid on.
+marginalia:
+  - hand: green
+    after_paragraph: 4
+    text: "The stub in the back board is good green tallow. The Chandlery’s candle tree wants one of these."

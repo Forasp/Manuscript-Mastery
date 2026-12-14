@@ -1,0 +1,84 @@
+schema: 2
+id: the-dictionary-of-lord-novgorod-the-great-3
+kind: book
+status: draft
+review: [russian-reader]
+title: "The Dictionary of Lord Novgorod the Great: Its Ends, Streets, Officers, Trades and Customs, in the Order of the Letters, Part III"
+title_original: "Словарь Господина Великого Новгорода"
+spine: "NOVGOROD"
+author: "Fyodor Lukich Smolyaninov, clerk to the veche, of the Trade Side"
+date: { year: 1782, display: "Novgorod, the year 7290 from the Creation (1782)" }
+
+stratum: 2
+divergence: { year: 1478, point: "Moscow fails to take Novgorod, and Lord Novgorod the Great remains a free republic." }
+class: 0
+division: 50
+mark: SMO
+form: q
+
+language: russian
+physical:
+  dimensions_cm: [28, 22, 3.5]
+  mass_kg: 1.3
+  binding: "a quarto in birch-brown calf over boards, the front blind-stamped with a small veche bell, the title on the front in Cyrillic capitals in gilt; NOVGOROD in gilt on the spine, and the volume number (3.1 to 3.20) in arabic on a small plate at the head of the spine"
+  cover: "Smooth calf the warm grey-brown of birch bark’s outer skin, over stout boards. In the centre of the front a small bell is pressed into the leather without gilt, hanging in a little frame of two posts and a beam. Above it, in gilt Cyrillic capitals in three lines, СЛОВАРЬ ГОСПОДИНА ВЕЛИКОГО НОВГОРОДА, and below it, smaller, the numeral III. The corners are lightly rubbed; the book has been used at a desk, not carried."
+  condition: sound
+  colour: "birch brown"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+set: { id: the-dictionary-of-lord-novgorod-the-great, index: 3, of: 3 }
+room: catalogue-hall
+tells: [imprint-wrong]
+
+text: |
+  *The Dictionary of Lord Novgorod the Great. Volume the third, and the last, from Rope Row to Yaroslav’s Court. Compiled by Fyodor Lukich Smolyaninov, clerk to the veche, of the Trade Side, in the summer of the year 7290 from the Creation.* With this volume the dictionary is done. What it leaves out, the first volume says. What it gets wrong, the citizens will say, at the Torg, on Saturdays.
+
+  **ROPE ROW.** In the Torg, by the strand: ropes of bast for the farms and of hemp for the boats, and the cables of the Ladoga boats laid out along the strand on summer mornings the length of a street. A Rope Row cable is sold by the fathom, and proved by being hung from the Great Bridge with a barrel of the buyer’s salt on the end.
+  **ROWS, THE.** See Torg.
+
+  **SALT.** The salt comes to the city from the pans at Russa, south of Ilmen, in flat-bottomed boats, and is sold at the Torg from sacks by the pood, never from barrels, which the saltmen say sweat. The fish-sellers buy it by the cartload and the leather-men by the pailful, and nobody at the Torg has ever been seen to buy less than he needs, which the saltmen put down to the quality of the salt. A bad year at the pans makes it dear, and a dear year makes the whole Torg sour.
+
+  **SIEGE, THE YEAR OF THE.** The year 6986 from the Creation, when the Grand Prince of Moscow came with his army in the autumn and sat before the walls all winter. He asked for the city’s submission, and then for the bell, and the veche answered him on birch bark. In the spring he went home. See Bell, the Veche.
+
+  ---
+
+  Why he went is argued. The Moscow chroniclers give the spring roads and a sickness in his camp. The city’s own account adds the walls, the ice of the Volkhov, which the citizens cut open every night, and the veche, which did not agree to anything all that winter, and so could not agree to surrender.
+
+  **SILVER.** Comes into the city from the Germans in bars, and is cut at the Torg into pieces, each of its weight, which are called roubles because they are cut. The city strikes its own small coin as well, which is taken at the Torg for what it says and is not weighed unless the buyer is a stranger. A bar of silver is always weighed, and a coin never is, and a merchant who weighs a coin is understood to be saying something.
+
+  **SLAVNA END.** The larger End of the Trade Side, with Yaroslav’s Court in it, and the leather-men, who petition the veche for calf against birch every few years, and the binders, who answer them.
+  **SOPHIA SIDE.** The west bank: the Detinets, the Archbishop’s Court and three Ends. It calls the Trade Side noisy; the Trade Side calls it asleep. Both are right, at different hours.
+
+  **SOPHIA, ST.** The cathedral within the Detinets and the oldest stone in the city, its one gilded dome among grey ones. Boatmen on Ilmen steer by it. Visitors are taken to see its bronze doors, which came from the west a long time ago by a road nobody agrees on, and which the city has never been asked to give back.
+
+  **SWEDES.** The neighbours to the north-west, who come by the Neva and Ladoga with iron, tar and herring, and take away wax and furs and the opinion that Novgorod is a trading city that happens to have an army. The city is at peace with them this year, as it was last year and will be next, with a border post between, kept by men on both sides who play dice at it. **TAXES.** The city has few, and the veche argues about each. A householder pays by his yard, a merchant by his cargo, and the clerks pay nothing, being the ones who write the list.
+
+  ---
+
+  **THOUSAND-MAN.** Chosen at the bell with the posadnik, each spring. He commands the city’s militia, which was once a thousand men and is now more, and judges the quarrels of merchants, which were once fewer and are now more. He is generally a Trade Side man, as the posadnik is generally a Sophia Side one, and the veche likes it so without ever having said it.
+
+  **TOLL.** Paid at the gate by every stranger and every cart that does not belong to a citizen: a small sum for a man on foot, a larger one for a horse, the largest for a boat, the amounts cut in the stone of the gatehouse so that no clerk can argue with them. The citizens pay none, and stand about the gate on market days to watch the strangers read the stone. The lead token given in return is kept by the visitor, as the entry on Visitors advises, and has been known to outlast his interest in the city.
+
+  **TORG.** The great market of the Trade Side, between Yaroslav’s Court and the strand, laid out in rows, each of one trade: fish, furs, silver, books, rope and the rest. A man who sells out of his row sells without the row’s protection, and generally without customers. Most of this dictionary was learned at the Torg, standing up.
+  **TRADE SIDE.** The east bank, and the clerk’s own, who apologises to the Sophia Side for any warmth.
+
+  **TREATIES.** Written on parchment in two or three languages, with the seals of the city, the Archbishop and the other party hung from the foot on cords, and kept in the chests of the Archbishop’s Court. A treaty with the Germans is read aloud at the veche once a year, in case anyone has forgotten it, and a treaty with a prince is read once a year in a lower voice. The city has never been known to break either, and has never been known to be in a hurry to renew one.
+
+  **VECHE.** The assembly of the citizens of Lord Novgorod the Great, called by the bell to Yaroslav’s Court. Every householder may come; most come when it is interesting. It does not vote. It shouts, and the clerks write down what it shouted, and read it out to it, and it shouts again if they have it wrong.
+
+  ---
+
+  **VISITORS.** Pay the toll at the gate and keep the token. Do not call the posadnik a governor. Do not ask to see the Prince. Do not offer to buy the bell, which has been tried. Lodge on the Trade Side if you have business, and on the Sophia Side if you wish to sleep.
+  **VOLKHOV.** The river from Ilmen to Ladoga, through the middle of the city, dividing the two Sides and joining them.
+
+  **VOEVODA.** A Moscow word, for a governor set over a city by a prince. Novgorod has none, and the word is used at the Torg chiefly of the man who stands at the front of a quarrel. **WAGES.** A labourer on the strand earns a few dengas by the day and his dinner, a boatman a few more, and a clerk by the year, which is the only reason anyone becomes one. The posadnik is paid nothing, as the second volume says, and is the only man in the city who is thought to be overpaid.
+
+  **WATCH, THE NIGHT.** Kept in each End by the householders in turn, a pair of men with a staff and a rattle, from evening to morning, walking the lanes and the wooden pavements and looking for fire. Fire is the city’s one real fear; the houses are of pine and the streets are of pine and the Ends are close. The watch is paid in bread and the thanks of the elders, and is thought to be the best fed in the city, since it knocks at every kitchen.
+
+  **WAX.** The city’s oldest trade after fur: the wax of the forests, melted and cast in great cakes, stamped by the Merchants’ Hundred, and sold to the Germans, who light half the churches of the Baltic with it. See Merchants’ Hundred.
+  **WRITING, THE CITY’S HABIT OF.** See Birch Bark.
+
+  **YARD.** The citizen’s house stands in its own yard, fenced with stakes, with the house at the front, the store-house behind, the bath-house at the back by the water, and the well, the dog and the woodpile between. A yard in the Ends is held by a family for generations, and the veche will not touch it. A foreigner may lodge in one but may not buy it, and the clerks who write the sale of a yard are the only men in the city who are paid by the line.
+
+  **YAROSLAV’S COURT.** The old court of the princes on the Trade Side, now the city’s: the veche bell in its frame, the place of the veche, the merchants’ churches, and the Torg at its back. It is the last word in this dictionary, and the first place a visitor should go. Stand by the bell, and do not touch the rope: it is rung for the veche only.

@@ -1,0 +1,78 @@
+schema: 2
+id: the-cabinet-of-glass-at-padua
+kind: book
+status: draft
+title: "A Catalogue of the Instruments of Glass in the Cabinet of Experiments of a Doctor at Padua, with the Experiments Made with Them"
+title_original: "Catalogo degli strumenti di vetro nel gabinetto d’esperienze d’un dottore in Padova"
+spine: "BORTOLUZZI"
+author: "Dottor Girolamo Uccellini, reader in natural philosophy, by the Santo"
+date: { year: 1652, display: "Padua, 1652" }
+
+stratum: 0
+class: 0
+division: 60
+mark: UCC
+form: ""
+
+language: italian
+rewrite_of: letters-from-a-glass-blower-of-murano
+physical:
+  dimensions_cm: [17, 11.5, 2.5]
+  mass_kg: 0.34
+  binding: "a small octavo in red-brown calf with a blind-stamped border and two brass clasps, the leaves of thick Venetian paper with each tube drawn to scale in brown ink, folding out where a tube was longer than the page; BORTOLUZZI in gilt on the spine with an edition star, and the part numeral in roman on a small plate at the head of the spine"
+  cover: "Red-brown calf, smooth and a little shiny, with a plain blind-stamped border pressed into it and two brass clasps that still shut with a click. The fore-edge is uneven where long folded leaves stand proud of the rest. Opened, a folding plate runs out three times the length of the book: a single slender tube drawn in brown ink, sealed at the top, with one tiny bubble marked in it and a careful label."
+  condition: sound
+  colour: "red-brown"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: catalogue-hall
+tells: [imprint-checks]
+
+text: |
+  *A Catalogue of the Instruments of Glass in the Cabinet of Experiments of Dottor Girolamo Uccellini, reader in natural philosophy, at his house by the Santo in Padua, with the Experiments Made with Them and What They Prove.* All the glass is of Murano, from the furnace at the sign of the Siren, whose master is an honest workman with opinions. I note his opinions where they amuse.
+
+  *No. 1.* A tube of two braccia, sealed, with one seed in the glass a little above where the quicksilver stands, sent by the glass-blower as a curiosity, without charge. The quicksilver stands below the seed by two fingers on wet days and by one on fine ones. The subtle matter enters at the seed. The glass-blower cannot see this. He is a glass-blower.
+
+  *Nos. 2 to 5.* Four tubes of the same length without any seed, bought at the higher price, the glass-blower having shown that seeds come out with longer melting, and longer melting with money. In these the subtle matter must find its way through the whole body of the glass, and the column moves more slowly than in No. 1.
+
+  ---
+
+  *No. 6.* A tube of the first sending, full of seeds like a cloudy morning, at which the quicksilver catches and leaves beads of air behind. Kept to show the students what bad glass is. The glass-blower writes that the seeds are the fault of the batch and not his. The batch, I note, is also his.
+
+  *Of the two that broke.* Of the nine tubes of the first sending, two came broken. The glass-blower blames the boatman, who sits, he says, on everything. I have examined the pieces. The glass is thinnest at the middle, where a long tube sags while it is drawn, and a boatman need do no more than look at it. I enter them for the count, and have not kept the pieces.
+
+  *Of the experiment.* Each tube is filled to the brim with quicksilver of Idria, stopped with the thumb, and stood upside down in the basin. The quicksilver falls, and stops at a braccio and a hand of our measure above the basin, leaving a space at the sealed end. I make it in the courtyard on Thursdays, so that the space may be argued over before dinner and not at it.
+
+  *Of the quicksilver.* It comes from Idria in leather bags, packed in a box with sand, and costs more by weight than the glass costs by the tube. What spills I sweep from the floor with a feather into a dish, and what falls between the boards I do not recover. The servant says it is still being found in the corners of the house a month after we have swept. This is nonsense, but I have heard it too.
+
+  *Of the Thursdays.* There come to the courtyard a canon of the Santo with a cat on his arm, two physicians who are enemies and arrive together, a Jesuit who says nothing and writes it down, and any student who can be spared from the Greek. The canon held the opinion of the pores before I did, and has no tube. I have not asked him to explain the cat.
+
+  ---
+
+  *Of the opinions.* Three are held. That a spirit is drawn out of the quicksilver: but quicksilver, as the glass-blower rightly says, keeps whatever spirit it has to itself. That the weight of the air outside holds the column up, and there is nothing at the top: the opinion of the newest gentlemen, very ingenious, and impossible, since Nature leaves no place empty. And mine.
+
+  *The true opinion.* The space is full of a subtle matter, finer than air, which comes in through the pores of the glass as water through a cloth. Glass is not solid; it is only very close. The glass-blower writes that his glass lets nothing through, and that he has built his house on it. I do not doubt his house. I doubt his glass.
+
+  *Of the pores.* I have looked at a splinter of the broken tube through a lens of the Murano kind, which makes a hair a rope, and I see no pores in it. This is not an objection. The pores of glass are smaller than any lens can show, as the pores of the skin are smaller than the eye, and it is not the smallness that is in dispute but the entering.
+
+  *The proof.* On wet days the air is thick with vapour, and the subtle matter is driven harder through the pores, and presses the quicksilver down; on fine days it comes more thinly, and the quicksilver rises. So the column falls before rain, and No. 1, where the matter has a seed to come in by, shows it best of all.
+
+  *Of the mountain.* I am told that in France a gentleman’s brother-in-law carried a tube up a high hill and found the column the lower for the climbing, and that the newest gentlemen take this as a proof of the weight of the air. I take it as a proof that the matter is thinner on a hill, which is what a hill is for. The brother-in-law has not written to me, and I have not written to the brother-in-law.
+
+  ---
+
+  *Of the basin and the bowls.* A basin of thick glass a span across, and two bowls for the spills. The servant who fills the tubes has a trembling of the hands. The glass-blower says quicksilver gives it, and I say I do. The servant says nothing, which inclines me to my own view.
+
+  *Of the register.* Since Lent I have written down the height of the column at the hour of the first bell, with the weather beside it. The column fell before rain on most days and before nothing on several. I enter the latter under the heading of the glass-blower’s seeds, which are everywhere.
+
+  *Of the rack.* The tubes stand in a rack of walnut by the north window, each in its own groove, with the sealed ends upward, a hand apart. It was made by a joiner of Santa Giustina who asked what it was for and was told, and who has since made himself a second, for his own interest, which holds nothing. It is the handsomest thing in the cabinet and proves the least.
+
+  *Of the bent tube, and the tube not made.* A tube bent at the foot like the letter J, in which the quicksilver stands as in the straight ones: it proves nothing either way, and is very handsome. I asked for a tube of twenty braccia, to try the same with water. The glass-blower replied that his son would have to walk backwards into the lagoon to draw it, the dog would follow him, and he would not lose both for a professor.
+
+  *Of the glass-blower’s bill.* He writes that the second sending is ready and that he has put no seeds in it at all, not even free ones, since the Doctor holds that a seed is a door. I replied that I wished two with one seed apiece, set at the middle and at the sealed end, to try which door the matter preferred. He answered by return that he would make me what I liked at the price of what I liked, and that a door is a door.
+
+  *Of a student.* A young man from Bergamo, who sits at the back, asked whether anything lives in the space at the top. I said the subtle matter, which is not a thing that lives. He said that this was cold company. I told him that a gentleman who wished for company should not have stood a tube in a basin in a courtyard on a Thursday.
+
+  *Of the glass-blower’s own tube.* I am told he keeps one at his shop window, and the boatmen stop to look at it before going out past the Lido, and call it a saint in a bottle. The boatmen think it a saint, the glass-blower thinks it the weight of the air, and only Padua knows what is in it. It is not nothing. Nothing does not come in by a seed.

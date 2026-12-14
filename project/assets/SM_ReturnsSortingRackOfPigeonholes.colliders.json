@@ -1,0 +1,71 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_ReturnsSortingRackOfPigeonholes_0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        1.703251,
+        0.299571,
+        0.573271
+      ],
+      "pos": [
+        -0.000691,
+        0.301234,
+        -0.57398
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_ReturnsSortingRackOfPigeonholes_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        1.664602,
+        0.281888,
+        0.468566
+      ],
+      "pos": [
+        0.000754,
+        0.918057,
+        -0.574734
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_ReturnsSortingRackOfPigeonholes_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        1.684618,
+        0.293252,
+        0.502715
+      ],
+      "pos": [
+        -0.000914,
+        1.505835,
+        -0.574568
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

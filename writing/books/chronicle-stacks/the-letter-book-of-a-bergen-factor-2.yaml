@@ -1,0 +1,75 @@
+schema: 2
+id: the-letter-book-of-a-bergen-factor-2
+kind: book
+status: draft
+title: "The Letter-Book of a Factor at the German Bridge in Bergen, Part II"
+spine: "BUCKHOLT · BRIEFE"
+author: "Clawes Buckholt, factor of the Lübeck house of Swarte"
+date: { year: 1522, display: "Bergen, 1522" }
+
+stratum: 0
+class: 9
+division: 40
+mark: BUC
+form: ""
+
+language: low-german
+physical:
+  dimensions_cm: [31, 11, 1.7]
+  mass_kg: 0.32
+  binding: "a tall narrow letter-book in limp brown sealskin, the copies written in fast one after another, the merchant’s mark of the house of Swarte at each heading; BUCKHOLT · BRIEFE inked on the spine, and the volume numeral (II.1 to II.19) in roman on a small plate at the head of the spine"
+  cover: "A tall, narrow book in limp sealskin the brown of wet kelp, a little darker than its fellow, with a scorch the size of a thumbnail near the head of the front cover. The merchant’s mark of the house of Swarte, a staff with two crossbars and a hook at the foot, is inked large in the middle. A loop of tarred twine has been sewn through the spine at the top, for hanging the book on a nail. A small plate at the head of the spine carries the volume numeral."
+  condition: worn
+  colour: "kelp brown"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-letter-book-of-a-bergen-factor, index: 2, of: 3 }
+room: chronicle-stacks
+tells: [imprint-checks]
+
+text: |
+  *To my master, by the first ship of spring, 1522.* Honoured master, my winter letters go with this, all together, so you will read a whole dark season in an afternoon. We wintered without fire but one: the Schütting chimney caught at Candlemas, and was put out with beer, which the Aldermen have entered as a loss and the boys as a feast.
+
+  *To my mother, by the same ship.* Dear mother, you will have five letters at once and think I have been ill. I have not. The dark here is long, and I wrote to you in it because it was like sitting by you. Do not grieve for Tönnies at sea. He has the knife and the shoe, and he can swim, which I could not, at the ducking.
+
+  *To my brother, to wait for you at Lübeck.* They say Lübeck has declared against the King and will send her ships against his coasts. Then you are at war, brother, and I sit in the King’s country selling his subjects bread. When you come home, write me which of us is the enemy. The Norwegians on the street ask me the same, politely.
+
+  *To my master, Easter, to go with the next ship.* The Schütting chimney has been mended with a cap of tin out of a Rostock hull, and the Aldermen have ordered that no beer be carried within thirty paces of it, which has made the beer very hard to find. The first boats are through the ice. The northern men say the winter fishing was thin and they will want more bread than last year, which I have promised them on the old terms and entered.
+
+  *To my mother, Easter.* Mother, I went to the Easter mass at Saint Mary’s, the church of the Bridge, where the Germans sit on the north side and the Norwegians stand at the back by the door and sing louder. The priest blessed the fish, as he does, and a boy near me said that a blessed fish is a dearer fish, and was cuffed by two Aldermen at once. I thought of the rushes on the floor at home, and of you in them.
+
+  ---
+
+  *To my master, Whitsun.* The King’s men at the castle have put two guns on the wall that look down the harbour at the Bridge. They say it is against the Swedes. The Aldermen have ordered every factor to keep his ledgers in a sack by the door, and the boys keep buckets of water on every gallery, and the dogs have been brought in.
+
+  *To my master, by the same.* The Hansen boat is in, and has paid half its debt in split fish of the first sort. Hansen asks credit again for the winter, and I have given it. His boy came with him this year, twelve years old, and asked what was written in my book. I showed him his father’s name in it. He did not like that.
+
+  *To my mother, St John’s.* Mother, I went to a christening on the other side of the street, the child of the woman who washes for the Bredsgård. It is not against the rules, since there was no table, only a bench. They gave me sour milk and asked if the Germans would burn the town. I said we would only buy it.
+
+  *To my brother, St John’s night, to wait for you.* The Norwegians lit their fire on the hill above the Bridge tonight, as they do, and the whole town went up to it. The Bridge did not: the Aldermen ordered every shutter closed and every bucket full, and we watched the flames from the galleries with the dogs, like a family at a play. It is a very handsome fire. I should have liked to go to it, and I have written that down so that I can say I did not.
+
+  ---
+
+  *To my master, St James’s.* You ask how to send the fish home with the Danish ships in the Sound. Do not send by the Sound. Send round by the Skagen, under the Rostock hulks, in company, and let the freight be dear. A dear freight is cheaper than a ship taken. I have written the same to the Bergen-farers’ house, who agree, but will not say so first.
+
+  *To my master, St Olaf’s.* The Norwegians keep their King Olaf’s day with a procession from Christ Church, and by custom the Bridge closes its shutters and sells nothing until the evening bell. The bailiff’s men came down to see that we did, and found us sitting inside in rows like schoolboys, and went away disappointed. We lose a day’s dealing, and in exchange nobody throws anything at the Bridge for a year. I think it is a fair price.
+
+  *To my brother, August, to wait for you.* Your letter came by a Danzig man who had it from a man in Rostock. You write that you saw a town burn on one of the King’s islands and that it was very quick. Here a town burning is the only thing anyone is afraid of. Do not tell mother what you saw. Tell her about the food.
+
+  *To my master, Michaelmas.* The autumn ships are loaded: round fish, two hundred and eighty shippounds; split, a hundred and four, the Hansen fish among it. The bailiff took the cargo of a Rostock ship at the castle for the King’s war, and the Aldermen paid to have it back. We have paid for our own fish twice this year, and the north once.
+
+  *To my mother, Michaelmas.* The last ships have gone, and the Bridge is quiet and smells of dried fish and tar and wet rope. I have been given a new room, with a window that opens on the water, and a stove of the master’s choosing that I am not to light; it is only to sit beside, in case of a cold in the head. I sit beside it. You would laugh. Tönnies would laugh louder.
+
+  ---
+
+  *To my mother, Martinmas, to go with the first ship of spring.* Tönnies writes that you are not well, and that you have stopped writing because your hand shakes. Let it shake, mother, and write. I can read a shaking hand. I have asked the master for leave to come home in the spring. He says the Bridge cannot spare me, which is the first time anyone has said so.
+
+  *To my master, St Catherine’s.* The reckoning with the north is done, and I send it by the next ship: every boat has been seen and every debt entered, and not one has been forgiven, which will please you, and not one has been pressed, which will please the north. Hansen took his winter’s malt on the old terms and sailed in the last of the light, with his boy at the sweep. I offered the boy a ship’s biscuit, and he refused it, and then took it.
+
+  *To my master, Advent, to go with the same.* The captain of the castle came down to the Schütting in his furs and asked the Bridge to lend the King money against the Swedes. The Aldermen talked for two days. Then they lent it, at the Bridge’s rate, against the King’s own fish-toll. We lend to everyone, master. It is what we are for.
+
+  *To my mother, St Nicholas’s day.* Mother, the boys have chosen a bishop for the day out of the youngest apprentices, as they do, and he has been in the Schütting since dawn in a borrowed cope of sacking, giving blessings and fining the Aldermen for pride. The oldest Alderman paid his fine in herring and was blessed for it. The boy-bishop is ten, and very stern, and I think a better man than several of us.
+
+  *To my brother, Christmas, to go with the same.* You are wintering in the Trave with the fleet, and I in the dark with the fish. The watch goes round the Bridge all night. I hear them stop at my door and smell for smoke, and say nothing, and go on. Then I sleep. It is the nearest thing to a mother the Bridge allows.

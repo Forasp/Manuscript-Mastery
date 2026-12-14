@@ -1,0 +1,85 @@
+{
+ "name": "SM_Bookcase_ReadingRoom_2",
+ "width": 2.124,
+ "height": 2.398,
+ "depth": 0.857,
+ "tris": 2472,
+ "opening": [
+  -0.91,
+  0.91
+ ],
+ "covers_oversize": false,
+ "rail_height": null,
+ "rows": [
+  {
+   "row": 0,
+   "kind": "shelf",
+   "form": "q",
+   "clear": 0.32,
+   "depth": 0.49,
+   "width": 1.8193,
+   "slot_pitch": 0.056,
+   "slots": 32,
+   "x0": -0.9096,
+   "z": 0.2,
+   "y": -0.522
+  },
+  {
+   "row": 1,
+   "kind": "shelf",
+   "form": "q",
+   "clear": 0.32,
+   "depth": 0.49,
+   "width": 1.8193,
+   "slot_pitch": 0.056,
+   "slots": 32,
+   "x0": -0.9096,
+   "z": 0.545,
+   "y": -0.522
+  },
+  {
+   "row": 2,
+   "kind": "shelf",
+   "form": "o",
+   "clear": 0.2833,
+   "depth": 0.49,
+   "width": 1.8193,
+   "slot_pitch": 0.046,
+   "slots": 39,
+   "x0": -0.9096,
+   "z": 0.89,
+   "y": -0.522
+  },
+  {
+   "row": 3,
+   "kind": "shelf",
+   "form": "o",
+   "clear": 0.2833,
+   "depth": 0.49,
+   "width": 1.8193,
+   "slot_pitch": 0.046,
+   "slots": 39,
+   "x0": -0.9096,
+   "z": 1.1983,
+   "y": -0.522
+  },
+  {
+   "row": 4,
+   "kind": "shelf",
+   "form": "o",
+   "clear": 0.2833,
+   "depth": 0.49,
+   "width": 1.8193,
+   "slot_pitch": 0.046,
+   "slots": 39,
+   "x0": -0.9096,
+   "z": 1.5067,
+   "y": -0.522
+  }
+ ],
+ "slots_total": 181,
+ "slots_per_m": 85.2,
+ "carcass_depth": 0.502,
+ "back_finished": true,
+ "collider_depth": 0.86
+}

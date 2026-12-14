@@ -1,0 +1,80 @@
+schema: 2
+id: the-young-clerks-reckoner
+kind: book
+status: draft
+title: "The Young Clerk’s Reckoner: How the Great Numbers Are Written and Said"
+spine: "RECKONER"
+author: "Robert Crediton, master of the clerks’ school"
+date: { year: 1528, display: "Westminster, in the Survey’s 443rd year" }
+
+stratum: 4
+class: 5
+division: 10
+mark: CRE
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [20, 15, 4]
+  mass_kg: 4.5
+  binding: "the first of four lead-cased schoolbooks: oak boards sheathed in sheet lead and hammered over the edges, on two iron rings, the paper quires printed in a plain black letter with the figures cut large; a row of small punched dots along the bottom edge of each case, where a boy kept count of something; stamped RECKONER, with the volume numeral (1 to 21) punched small beneath; the four alike but for their rows of dots, which are longer on each"
+  cover: "A lead-cased schoolbook, dull grey, its corners worn smooth and bright. Stamped across the front in square capitals: RECKONER, and beneath it, punched small, a single numeral. Along the bottom edge runs a row of tiny punched dots, close together and slightly crooked, made with a nail. The dust lies level on it and in every dot."
+  condition: worn
+  colour: "lead grey"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: immovable
+    trigger: carry
+    ends: counter:levitate
+    note: "How to say a number too big to say in a day. Saying it was hard. Holding it is harder."
+yield: { read: 3, shelve: 1 }
+room: lead-stack
+found_in: catalogue-hall
+tells: [immovable]
+
+text: |
+  **The Young Clerk’s Reckoner,** how the great numbers are written and said, for the boys of the clerks’ school at Westminster, made by Robert Crediton their master. A boy who cannot say a number cannot enter it, and a boy who cannot enter is no use to anybody, least of all to the Barons.
+
+  A thousand is a good number, and a boy may carry it in his head. A thousand thousand the French call a million, and a boy may carry that too, if he does not try to carry what it counts.
+
+  Ye shall write with the new figures and not with the old letters. The old clerks wrote a thousand with one letter and were content, for they had a smaller realm to count. We should want a letter for every hundred houses in Southwark, and the alphabet would not reach across the river.
+
+  Set the figures in threes from the right hand, with a small point between each three, as a carter rests his oxen at each marked bridge. Then say them from the left: so many thousand thousand, so many thousand, and so many. Take your breath at the points and not between them, or ye will be entered gasping.
+
+  Of the million: we have the word from the French, as we have most things from them but our dinners. Of a thousand millions they have a word, but the Barons have not ruled it, so say it long: a thousand thousand thousand. It is honest, if slow.
+
+  There be numbers that cannot be said between morning and evening by a boy speaking quickly. The breaths of London in one year are such a number. These ye shall write and not say. If a Baron bids you say one, tell him it is written and where, and he will be content; he has not the day either.
+
+  When a number is longer than its leaf, carry it to the next leaf and go on. At the foot of the first leaf enter that it is carried, and at the head of the second that it came carried. The carrying is entered as well, and has a little number of its own, which ye shall not carry.
+
+  For practice, say in words the volumes of one town. The ledger-house at Bedford holds, by its warden’s reckoning at Lady Day, some thirty thousand volumes and some hundreds over. Say it: thirty thousand and some hundreds. Now say the hundreds. Ye cannot, for the warden does not know them either; the town went on being entered while he counted.
+
+  Of my sayings, which the boys know already and shall know better. A number said is a number spent. A nought is not nothing: it is what makes a one a ten. Count twice and enter once, and then enter that ye counted twice.
+
+  Of my jokes, which the boys do not laugh at. A boy asked me how many grains of sand lie on the shore at Yarmouth. I said that I did not know, but that the clerks of Yarmouth did, and he might walk there and ask them, and take a cart for the answer.
+
+  Practice, in round words and without figures. The volumes of the Hall’s great run: more than a man may say in his life, and more since he began. The breaths of England in a year: a great many thousand thousand thousand, and do not trouble about the rest. The questions the Barons have ruled on: fewer than the answers, and that is all a boy need say.
+
+  Of the score and the hundred. A score is twenty, the number a man has of fingers and toes, and the old people of the shires reckon by it, saying four score and so many. A hundred is five of those scores, and a boy should say it with the weight on the first syllable, as a carter says his horse’s name. Ye shall know both, for the Barons’ clerks use both, and ye shall be entered using them.
+
+  Of the half and the quarter. A half of a leaf is a leaf’s half, and a half of that half is a quarter of the leaf, and a clerk who is asked for a quarter of a leaf and brings a half shall write that he has brought a half. This is plain, and a boy who has learnt it has learnt the whole of fractions that a clerk needs, the rest being for the Barons, who have more leisure.
+
+  Of the tally. Where there is no leaf, make strokes, and when ye have made four strokes make the fifth across them, like a gate, so that the strokes may be read in fives and not one by one. The boys of this school make them upon the slate in the morning and rub them out at night. The master has seen them, and that is entry enough for a slate.
+
+  Of the counters. The old clerks of the Exchequer reckon with counters upon a chequered cloth, a counter on a line being so many and on a space being a half of that, and I would have ye learn it as they do, though ye write with the new figures. The figures are for the leaf. The counters are for the head, and for the Baron who cannot read, and who may watch the sum made with his own eyes.
+
+  Of saying a number before company. Say it slowly, from the left, to the wall of the school first, and then to a boy, and only then to a Baron. If the boy yawns, ye have said it too long. If the Baron yawns, ye have said it exactly right, and shall be given another.
+
+  Of rounding. When ye speak to a Baron, say the number to the nearest hundred, and he will think ye wise. When ye speak to a farmer, say it to the nearest sheep, or he will think ye a fool. And when ye write it down, write it to the last figure, or the next clerk will think ye lazy, and enter that ye were.
+
+  Of money. Twelve pence make a shilling, and twenty shillings a pound, and a boy must know this as he knows his own name, for the clerks are paid in it. A mark is two thirds of a pound, and is a thing ye shall meet in old rolls and not in new purses. A noble is another thing again, and a Baron will tell ye what it is, and ye shall not argue.
+
+  Of the dozen and the gross. A dozen of eggs is a thing a boy may carry home, and a gross of pins is a dozen dozen, which he may carry home also if he is careful of his fingers. A great gross is a gross of grosses, and a boy has no business with it, but I have set it down because a clerk will meet it in the accounts of the Hall’s pins, which are many.
+
+  Of cheating. A clerk who rounds his own wages upward is to be corrected by the clerk at the next desk, and entered correcting him, and the first clerk entered corrected, with a short and civil note of the sum. It is not a grave fault in a boy. It is a fault, however, and I have never known a boy to do it twice, the next desk being so close.
+
+  Of the boys’ nails. A boy may keep a tally of what he likes on the edge of his case, with a nail, in a row of dots, and the master will not ask what it counts. I have seen rows of dots on the cases of this school that grew longer every week of the term, and I did not ask. It is a good rule, in a school, to leave a boy one number that is his own.
+
+  And when ye have said a great number well, sit down, and think of your dinner. It is entered, and ye need not keep it. A number kept in the head grows heavy towards evening; the ledger keeps it better, and does not mind.

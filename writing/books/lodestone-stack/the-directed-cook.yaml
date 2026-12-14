@@ -1,0 +1,87 @@
+schema: 2
+id: the-directed-cook
+kind: book
+status: draft
+title: "The Directed Cook, or Cookery Made Certain"
+title_original: "La Cuisinière dirigée, ou la Cuisine rendue certaine"
+spine: "CUISINIERE"
+author: "Sophie Arnaudet"
+date: { year: 1801, display: "Paris, 1801" }
+
+stratum: 4
+class: 3
+division: 70
+mark: ARN
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [19, 12, 2.4]
+  mass_kg: 0.38
+  binding: "a kitchen book in the regulation dark blue cloth over boards, a grease-spot on the front board beside the brass compass-rose, whose west-by-north point is picked out; CUISINIERE in gilt on the spine; a frayed ribbon marker; the spine faintly magnetic, the filings lying along it in a fern; the part number in arabic on a small plate at the head of the spine"
+  cover: "A stout kitchen book in dark blue cloth, a dark round grease-spot on the front board just beside the brass compass-rose, whose west-by-north point is picked out and bright. CUISINIERE in gilt on the spine, a little dulled by floury thumbs. A frayed blue ribbon hangs from the foot. Iron filings cling along the spine in a fern."
+  condition: worn
+  colour: "dark blue"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: possesses
+    trigger: carry
+    ends: counter:quell
+    note: "It would like you to make an omelette, exactly, and not taste it. Quelled, it is a cookery book."
+yield: { read: 2, shelve: 1 }
+room: lodestone-stack
+found_in: hearth-hall
+tells: [possesses]
+
+text: |
+  **THE DIRECTED COOK.** *Cookery made certain.*
+
+  *To the cook.* No more “to taste”, no more “until done”. Thank you.
+
+  *Of the kitchen.* Be in the kitchen at six, and have the floor swept by half past. Hang the pans in the order of their size, the largest nearest the door. Set each dish on the table at the hour the page names, and not before. A kitchen that is ordered cooks itself, and the cook has only to stand by and be thanked.
+
+  *Of the market.* Buy only what the page names, in the number the page names, and at the usual price. Do not turn the cabbages over, and do not ask what else there is. Carry the basket on the left arm, and return by the way you went. The stall-holders will know you, and will have it ready.
+
+  *Of the fire.* Keep the fire at one height from the rising of the household to the clearing of the table. The page says when it is to be raised, and when it is to be lowered, and in between the cook does nothing to it. A cook who minds the fire has no time to mind the dinner, and a dinner that is not minded comes out right. Thank the fire at night.
+
+  **Bouillon.** Light the stove with a spill. Beef, one piece. Skim twice.
+
+  **Pot-au-feu.** Six carrots. Take it off when the page says.
+
+  **Omelette.** Four eggs, twenty strokes. Fold once. Do not taste it. It is right.
+
+  **Sauce.** Butter, one spoon; flour, one spoon. Stir forty times.
+
+  **Sorrel soup.** Two handfuls, melted in butter.
+
+  **Haricots.** Soak overnight. Salt at the end.
+
+  **A fowl.** Turn it when the page says.
+
+  **Salad.** Oil, three spoons; vinegar, one. Toss twelve times.
+
+  **Custard.** Four eggs, a pint of milk. Do not taste.
+
+  **Baked apples.** Six, cored, a spoon of sugar in each.
+
+  **Onion soup.** Brown six onions. They are brown enough.
+
+  **Plum tart.** Halve the plums. Take it out when the page says.
+
+  **A fricassée.** One fowl, one dish, eight to table, and the table is told when. Bring it in by the left door, hot, and set it before the mistress. No one asks for more, and no one is left wanting. She says nothing, and eats. It is right.
+
+  **Fish on Friday.** The fish is the fish the page names, and it is brought to the kitchen by noon of the day before. Dress it as the fishwife shows you, once, and do not ask her twice. Serve it at noon with the sauce of the page. The sauce is right, and the cook need not know what is in it, for the page knows. Take the plates away clean.
+
+  **Bread.** Buy it by the loaf at the usual price, and buy it the same day. Cut it at the table, in as many slices as there are at table, and not one more. Set the heel by the master’s plate. What is left is for the morning, and the morning will know what to do with it.
+
+  **Fruit and cheese.** Set out the fruit as the market gave it, for it needs no direction. Set the cheese beside it, on its own board, with its own knife. No one is to be pressed to take either. Whatever is taken is enough, and whatever is left is right.
+
+  **Of the washing-up.** Scour the pans as soon as the last plate has gone out, and not after the cook has sat down. Dry them, and hang them in the order of their size. The scullion counts the spoons, and the cook counts the scullion, and the numbers agree. Put out the fire, thank it, and go to bed at ten.
+
+  **Of the mistress.** She comes down at nine to see that the kitchen is in order, and it is. She does not taste, and does not ask the cook to taste. She says, “Thank you,” and goes up. The cook says, “Thank you,” and the day is right.
+
+  **Of Sundays.** On the seventh day no new dish is begun. What is cold is eaten cold, and what is left is eaten as the page says. The cook sits at ten, and rests until the page says. The Board thanks the cook, and the cook may thank the Board.
+
+  **To serve.** Do not ask if it is good. It is right.

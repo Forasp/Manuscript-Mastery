@@ -1,0 +1,75 @@
+schema: 2
+id: theodosias-other-histories-1
+kind: book
+status: draft
+title: "Other Histories: Notes Made in Reading, with Objections, Part I: Of Cities"
+title_original: "Ἄλλαι ἱστορίαι"
+spine: "HISTORIES"
+author: "Theodosia of Tyre, the Third Keeper"
+date: { year: null, display: "the Margin, the Third Keeping" }
+
+stratum: 0
+class: 0
+division: 20
+mark: THE
+form: c
+
+language: greek
+physical:
+  dimensions_cm: [34, 14, 14]
+  mass_kg: 0.9
+  binding: "twenty short rolls of papyrus in a lidded case of reddish cedar with a bone toggle and a paper tag reading HISTORIES; crowded, argumentative Greek capitals in brown-black ink, each objection in the margin in a smaller hand and each answer under it smaller still; the roll's numeral (I.1 to I.20) written on its outer turn; the house's open hand stamped at the foot of every column. The other two cases of the set are the same cedar, toggle and tag, their rolls numbered II and III"
+  cover: "A round lidded case of reddish cedar, the grain showing warm and close, its lid fastened by a loop over a small yellowed bone toggle. A paper tag hangs from the toggle, lettered HISTORIES in a firm hand. Four roll-ends stand just under the lifted lid, each outer turn marked with a crowded Greek numeral, and where one roll has loosened, columns of dense capitals show with smaller writing squeezed into every margin."
+  condition: worn
+  colour: "red-brown cedar"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+set: { id: theodosias-other-histories, index: 1, of: 3 }
+room: keepers-quarters
+tells: [imprint-checks]
+
+text: |
+  *The first case: Of Cities. Notes made in reading the histories that come down the slot and disagree with the world I know: the book, what it says, my objection, and under it, often, my answer to my objection. I begin with cities, because a city is the plainest thing in a history. It stands, or it does not.*
+
+  Item. A history of Tyre, in four rolls, competent. It says the city was joined to the land by a king who built a road to it, and stayed an island in name only. That is so; my mother’s house stood near that road. Then it says the purple was forgotten in a later age. Objection: I have worn it. Answer: in this book, nobody did.
+
+  Item. A geography in two rolls, very sure of itself, in which the same king was killed under the walls of Tyre by a stone from the battlements, and founded no Alexandria. Objection: I was born in the one city and served twenty years in the other. Answer: not in this book. Here Tyre is far prouder than I remember it, and I am nobody.
+
+  Item. A chronicle of Carthage, kept in Carthage, in which Carthage is mistress of the western sea and Rome a hill-town that once sent envoys and was laughed at. Objection: Carthage was ploughed under long before my mother was born. Answer: this chronicle has never heard of the plough. It is very well kept, and its harbour accounts are better than ours.
+
+  Item. A history of Corinth in which the Romans, having come to sack it, were charmed by the harbour and went home, and the city stands on its isthmus yet, rich, and ruinously dear. Objection: Corinth was burned, and its bronzes carried off, and everyone was surprised how well they melted. Answer: this Corinth has put up its prices, which agrees with my proverb about the voyage.
+
+  Item. A history of Thebes in which the city was never razed by the young king, who instead married into it, and the Thebans have been insufferable ever since. Objection: the city was razed, and a poet’s house spared, and the rest sold; every Greek schoolboy knows it. Answer: this Thebes keeps a very long list of its own poets and reads it aloud at every turn. I find I preferred the razing, and am not proud of the thought.
+
+  ---
+
+  Item. A history of Athens in which the Athenians took Syracuse, and kept Sicily, and built a city of philosophers on its harbour who argued until the harbour silted. Objection: the Athenians lost at Syracuse, ships and men, and every schoolboy is made to weep over it. Answer: the schoolboys of this book weep over the harbour.
+
+  Item. A description of Babylon as the seat of the whole world, swept every morning and full of Greek schoolmasters. Objection: Babylon, as I know it, is half empty and full of astronomers, who prefer it so. Answer: the astronomers in this book prefer it so as well, and complain of the schoolmasters. Some things are the same in every history.
+
+  Item. A history of Pergamon, in which the books of its library were carried off to Alexandria as a gift to a queen, to make good a fire. Objection: there was no fire to make good. Answer: in this book there was, and Pergamon was emptied to fill us. I cannot decide whether to be flattered or ashamed, and am both, on alternate days.
+
+  Item. A description of Rhodes in which the great bronze figure at the harbour never fell in the earthquake, and stands there yet, and the sailors have given it a name that will not go into a catalogue. Objection: it fell long before my grandmother was born, and lies in pieces on the shore, and travellers pay to look at a thumb. Answer: in this book a pilot steers by it. I would have liked to see it upright.
+
+  Item. A history of Rome in which the Gauls who sacked it stayed, and the Romans are spoken of as one speaks of a family that used to own the big house. Objection: the Romans paid the Gauls to go, and have told it otherwise ever since. Answer: these Gauls would not be paid. I think the better of them.
+
+  Item. A history of a Persian capital in the hills, never burned, whose palace stair is climbed each spring by deputations from every province. Objection: the palace was burned at a feast, on a king’s whim, and a woman of the party is said to have carried the first torch. Answer: nobody carries a torch in this book. The author is much taken with the stair, and I can see why.
+
+  ---
+
+  Item. A history, so it calls itself, of Troy, which won. Objection: Troy fell; it is the one thing the poets and the grammarians agree on. Answer: the book lists the grain the city bought in the last year of the siege, with prices. I cannot argue with a grain-list. Shelved with the histories, under protest.
+
+  Item. A history of Memphis, the old city of the Egyptian kings, in which it never lost its place as the capital, and the harbour at Alexandria is described as a landing-stage for Memphis. Objection: I know where the kings have lived these long years, and it is not Memphis. Answer: the Memphites of this book are very proud, and I recognise the tone. It is the Alexandrian tone, turned round.
+
+  Item. An account of a city far to the west, past the Pillars and over the Ocean, whose historians call Alexandria a good provincial collection. Objection: there is nothing past the Pillars but water and unpleasant fish. Answer: there is, here, a library with a better catalogue than mine. I read it three times, looking for the fault. It has two.
+
+  Item. A history of the coast in which Sidon, not Tyre, made the purple, and Tyre is named once, as a place with a smell. Objection: we made the purple, and we had the smell, and we were proud of both. Answer: none. I have put the book on the lowest shelf of its bay, and will not be argued out of it.
+
+  Item. A history of a Greek city on a far western coast, founded by sailors out of Phocaea, which in this book becomes the richest city in the world on the strength of tin and wine. Objection: I know it as a sound, small, tidy city of traders, which does not need to be the richest of anything. Answer: the book is cheerful about the tin. I read it twice, for the sake of the wine.
+
+  Item. A history of Knossos, with a palace in it of a thousand rooms, in which a king of the old time kept a beast. Objection: the grammarians say the palace is a fable of the poets, and also a ruin in the hills. Answer: the book says both, in alternate chapters, and does not choose. It is the only history I have read that works as I do.
+
+  Item. A history of Sparta in which the Spartans built walls, and are known for them, and for their gardens. Objection: the Spartans were proud for centuries to have no walls, and said that the men were the walls, and built them late and grudgingly. Answer: in this book they built them early, and the men are the gardeners. I am ready to believe that Sparta, in any history, says little about either.
+
+  Note, at the end of the case. I began a tally of which stand oftener, my cities or theirs, and stopped: a tally of that kind is a wager, and the Museion forbids wagers in the reading rooms. I class them by place, as at home. A city in another history is still that city. It has only had other luck.

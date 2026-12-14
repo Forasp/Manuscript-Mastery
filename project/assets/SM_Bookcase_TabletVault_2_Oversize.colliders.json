@@ -1,0 +1,218 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_Bookcase_TabletVault_2_Oversize_Back",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.399031,
+        0.895,
+        0.016
+      ],
+      "pos": [
+        -0.00464,
+        1.13,
+        -0.016
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_TabletVault_2_Oversize_Plinth",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.399031,
+        0.1175,
+        0.585352
+      ],
+      "pos": [
+        -0.00464,
+        0.1175,
+        -0.585352
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_TabletVault_2_Oversize_Shelf0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.399031,
+        0.0125,
+        0.430606
+      ],
+      "pos": [
+        -0.00464,
+        0.2475,
+        -0.450606
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_TabletVault_2_Oversize_Shelf1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.399031,
+        0.0125,
+        0.430606
+      ],
+      "pos": [
+        -0.00464,
+        0.7375,
+        -0.450606
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_TabletVault_2_Oversize_Shelf2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.399031,
+        0.0125,
+        0.430606
+      ],
+      "pos": [
+        -0.00464,
+        1.2275,
+        -0.450606
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_TabletVault_2_Oversize_Shelf3",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.399031,
+        0.0125,
+        0.430606
+      ],
+      "pos": [
+        -0.00464,
+        1.4975,
+        -0.450606
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_TabletVault_2_Oversize_Shelf4",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.399031,
+        0.0125,
+        0.430606
+      ],
+      "pos": [
+        -0.00464,
+        1.7675,
+        -0.450606
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_TabletVault_2_Oversize_SideL",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.266794,
+        1.2,
+        0.585352
+      ],
+      "pos": [
+        0.661185,
+        1.2,
+        -0.585352
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_TabletVault_2_Oversize_SideR",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.262154,
+        1.2,
+        0.583264
+      ],
+      "pos": [
+        -0.665825,
+        1.2,
+        -0.583264
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_TabletVault_2_Oversize_Top",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.399031,
+        0.1875,
+        0.547936
+      ],
+      "pos": [
+        -0.00464,
+        2.2125,
+        -0.547936
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

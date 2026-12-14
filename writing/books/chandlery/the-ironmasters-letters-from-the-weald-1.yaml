@@ -1,0 +1,73 @@
+schema: 2
+id: the-ironmasters-letters-from-the-weald-1
+kind: book
+status: draft
+title: "The Ironmaster’s Letters from the Weald, Part I"
+spine: "HAFFENDEN · LETTERS"
+author: "Nicholas Haffenden, ironmaster"
+date: { year: 1574, display: "the Sussex Weald, 1574" }
+
+stratum: 0
+class: 6
+division: 85
+mark: HAF
+form: q
+
+language: english
+physical:
+  dimensions_cm: [23, 17, 2.4]
+  mass_kg: 0.55
+  binding: "a quarto letter-book in rough reversed calf over pasteboard, the fore-edge darkened with charcoal dust, an iron nail-head driven through the front board as a boss; HAFFENDEN · LETTERS in ink on the spine, and the volume numeral (I.1 to I.19) in roman on a plate at the head"
+  cover: "Rough reversed calf the dull brown of a collier’s coat, napped like suede and rubbed shiny where a hand opens it, with grey-black charcoal dust worked into the fore-edge and the corners. Driven through the middle of the front board, a single square iron nail-head, hand-forged, gone rusty at the rim. A paper label on the upper cover in a quick brown hand: 1574. A plate at the head of the spine with the volume numeral."
+  condition: worn
+  colour: "charcoal brown"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-ironmasters-letters-from-the-weald, index: 1, of: 3 }
+room: chandlery
+tells: [imprint-checks]
+
+text: |
+  *January.* Brother, the furnace went into blast on Michaelmas eve and has not been let out since. The colliers have burned the whole of Hendall wood, and want the next. I am casting firebacks with the Queen’s arms for your London customers, and one with a fox, for my own hearth. The fox is for no customer.
+
+  *January, later.* You ask why the firebacks come dear. Here is why. Every fireback is so many loads of coal, and every load of coal is a cord of wood and more, and every cord is an oak or a beech that some man walked past as a boy. Charge your customers for the walk.
+
+  *February.* Snow on the Forest. The founder has not been to bed this fortnight but in his chair at the furnace mouth. He is a Frenchman of the Bray country, and tells me that in Normandy they let the furnace sleep at Christmas. Here we do not. It would take a week to wake her, and she would sulk for a month after.
+
+  *Shrovetide.* The colliers’ wives brought pancakes down to the furnace on Tuesday, a great stack of them in a cloth, and the founder’s men ate until the stack was gone. One of the labourers, a Sussex man named Dan Cruttenden, ate eleven on a wager and was sick into the sluice. The founder says the sluice has seen worse, and has taken the stake, which was a penny, for the poor box.
+
+  *March.* The pond is high and the bellows blow day and night, a long breath in and a long breath out, so that I hear them in my sleep and wake when they stop. They stopped on Tuesday. A rat in the sluice. The founder has nailed the rat to the furnace door, for the others to read.
+
+  *Lady Day.* We blew out this morning. Five-and-twenty weeks in blast, and the hearth so eaten that the founder put his whole arm into it to show me. Now we reline her with new stone, and dig the mine, and the colliers go out into the woods for the summer with their wives and their turf huts, like a little army that has lost its war.
+
+  *April.* The mine is dug in the clay fields over the brook, in pits a man deep, and the ore left to weather on the bank till autumn. The diggers say the best of it lies under the best pasture, and so it does. The farmer says so too, to me, every Sunday after church.
+
+  *Good Friday.* The relining stood still for the day, the founder saying that he will lay no stone on the day they laid one on a tomb. The masons sat in the yard and were paid anyway, which cost me four shillings, and was the best argument for Lent I have heard. On Saturday they laid twice as much, to make it up, and the founder inspected every joint with his thumb.
+
+  ---
+
+  *May.* The roads are open at last. Twenty tons of bar and two hundred firebacks go up to you by Thomas Ollive’s wains, the whole way by Sevenoaks. Thomas says the roads in winter are not roads but agreements, and he has broken every one of them. Pay him as I have, and do not let him tell you about the mud.
+
+  *Rogation week.* The parish went round the bounds, the vicar before and the boys behind, and the boys were bumped upon the boundary stones so that they should remember them. The procession stopped at my mine-pits over the brook, and the vicar was asked to bless the clay, which he said had never had a blessing, and gave it one in English, looking at the ironstone as if it might answer. The farmer of the best pasture stood by and said nothing, for once, to my face.
+
+  *Whitsun.* Thomas Ollive’s wains came back from London with your letter, a bolt of grey cloth for Mother and a cask of Gascon wine for the founder, who drank it all that night and told me, in French, a long story about a woman and a pig which I did not follow. In the morning he told it again in English, and it was shorter. I thank you for the wine. I shall keep the cask.
+
+  *June.* The Council has had us all up to be bound, every ironmaster in the Weald, that we cast no ordnance but for the Queen and sell none over the sea. I have never cast a gun and do not mean to. I signed for the firebacks and the andirons, which have never yet sunk a ship, and came home.
+
+  *July.* The colliers are burning in Hendall copse. They stack the cordwood in a round hill, roof it with turf, leave a hole at the crown, and sit by it five days and nights to keep it from breaking into flame. A collier asleep is a stack burned to ash. Their boys learn to stay awake before they learn their letters, and most stop there.
+
+  *Lammas.* Half the colliers have gone to the harvest, since a man must live, and the stacks in Hendall copse have been left to their wives. Goody Pelling has kept hers nine years without losing a stack, which is more than any man of them can say, and she told me so with her hands black to the elbow. She sits by it with her knitting. When she sleeps, her dog wakes her.
+
+  ---
+
+  *August.* Mother asks after you through me, since she will not trust a carrier with her own hand. She says you are to eat. She says the London air is all sea-coal and you will come home black. I have told her I come home black every night from honest wood, and she says that is different.
+
+  *Holy Cross.* The ore has weathered on the bank all summer and the rains have broken it into pieces the size of a fist. We carted it to the furnace yard in nineteen score of loads, and the roasters laid it in heaps. The founder broke a piece in his fingers and sniffed it, and said it would do. I asked what he had smelled. He said money, and then, since he is honest, that he had also smelled rain.
+
+  *Michaelmas eve.* Into blast again tonight. The founder said a word over the hearth in French and I said one in English, and the colliers, who are neither, threw a handful of their coal into the mouth for luck. She took it. The bellows are going now, in and out. I shall not sleep properly till Lady Day, and would not miss it.
+
+  *All Hallows.* The first fireback of the new blast was cast this morning, the Queen’s arms, true to the pattern, with a small pit by the lion’s paw where the sand was damp. The founder wants it broken up and cast again. I said the Queen’s lion may keep a pit in his paw, since she has a good many in hers. He said that is treason. I said it is only ironwork.
+
+  *December.* I rode out to Hendall today to see what is left. It is stumps to the skyline, a field of grey teeth with the rain in them. The colliers want the next wood, which is Sir Harry’s. I have written to Sir Harry. I enclose the fox fireback’s first casting. It is cracked. Keep it for yourself.

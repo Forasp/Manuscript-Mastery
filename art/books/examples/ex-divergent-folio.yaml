@@ -1,0 +1,19 @@
+schema: 1
+id: ex-divergent-folio
+kind: book
+title: "Automata of the Second Constantinople"
+spine: "Automata"
+author: "Alexios Kallergis"
+date: { year: 1410, display: "Constantinople, 1410" }
+stratum: 2
+divergence: { year: 1204, point: "the Fourth Crusade turned back at Zara" }
+class: 6
+division: 42
+mark: ALX
+form: f
+physical:
+  dimensions_cm: [42, 29, 6.5]
+  binding: "tooled leather over oak boards, brass bosses"
+  cover: "blind-tooled lattice, five bosses"
+  colour: "tan"
+  condition: worn

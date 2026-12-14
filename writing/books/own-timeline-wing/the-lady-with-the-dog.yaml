@@ -1,0 +1,106 @@
+schema: 2
+id: the-lady-with-the-dog
+kind: book
+status: draft
+review: [russian-reader]
+title: "The Lady with the Dog"
+title_original: "Дама с собачкой"
+author: "Anton Chekhov"
+date: { year: 1899, display: "Moscow: Russkaya mysl’, 1899" }
+
+stratum: 0
+class: 8
+division: 50
+mark: CHE
+form: ""
+
+language: russian
+physical:
+  dimensions_cm: [17, 11, 1.5]
+  mass_kg: 0.25
+  binding: "a house fair copy: plain dove-grey cloth over boards, the open-hand watermark in every leaf"
+  cover: "A plain dove-grey board, unlettered but for the title stamped small and square in pewter-grey near the head: THE LADY WITH THE DOG. No ornament, no author’s name, no publisher’s device; a house copy, like every other in the wing."
+  condition: pristine
+  colour: "dove grey"
+
+length: excerpt
+yield: { read: 2, shelve: 1 }
+room: own-timeline-wing
+tells: [imprint-checks]
+source:
+  edition: "A. P. Chekhov, 'Dama s sobachkoi', in Polnoe sobranie sochinenii Ant. P. Chekhova, 2nd edition, vol. XII, St Petersburg: A. F. Marx, 1903 (supplement to Niva), pp. 64-67 and, for the continuation, pp. 68-71 (the end of chapter II, and chapter III as far as the hotel in S.); transcribed by hand from the page images (University of Michigan copy digitised by Google)"
+  url: "https://archive.org/details/polnoesobraneso00chekgoog"
+  licence: public-domain
+  translator: "new"
+
+text: |
+  # II.
+
+  […]
+
+  In the evening, when the wind had dropped a little, they went out on the mole to watch the steamer come in. There were a great many people strolling on the pier; they had gathered to meet someone, and were holding bouquets. And here two peculiarities of the smart Yalta crowd were plain to see: the elderly ladies were dressed like young ones, and there were a great many generals.
+
+  Because the sea was rough, the steamer came in late, when the sun had already set, and before it could tie up at the mole it spent a long time turning about. Anna Sergeyevna looked through her lorgnette at the steamer and at the passengers, as if searching for people she knew, and when she turned to Gurov her eyes were shining. She talked a great deal, and her questions came in fits and starts, and she herself at once forgot what she had asked; then she lost her lorgnette in the crowd.
+
+  The smart crowd was dispersing, faces could no longer be made out, the wind had died away altogether, and Gurov and Anna Sergeyevna stood as though waiting to see whether anyone else would come off the steamer. Anna Sergeyevna had fallen silent, and was smelling her flowers without looking at Gurov.
+
+  […]
+
+  Afterwards, when they went out, there was not a soul on the sea-front; the town with its cypresses looked quite dead, but the sea was still roaring and breaking on the shore; a single launch was rocking on the waves, and on it a little lantern glimmered sleepily.
+
+  They found a cab and drove to Oreanda.
+
+  “I found out your surname just now, downstairs in the hall: the board says von Diderits,” said Gurov. “Is your husband German?”
+
+  “No, I think his grandfather was German, but he himself is Orthodox.”
+
+  At Oreanda they sat on a bench not far from the church, looked down at the sea and said nothing. Yalta could barely be seen through the morning mist; white clouds stood motionless on the mountain-tops. The leaves did not stir on the trees, the cicadas cried, and the monotonous, muffled noise of the sea, coming up from below, spoke of rest, of the eternal sleep that awaits us. So it sounded down there when there was neither Yalta nor Oreanda here; so it sounds now, and so it will go on sounding, as indifferent and as muffled, when we are gone. And in this constancy, in this complete indifference to the life and death of each one of us, there lies hidden, perhaps, the pledge of our eternal salvation, of the unceasing movement of life on earth, of unceasing perfection. Sitting beside a young woman who in the dawn seemed so beautiful, soothed and enchanted by this fairy-tale setting — the sea, the mountains, the clouds, the wide sky — Gurov thought how, in essence, if you think it over, everything in this world is beautiful, everything except what we ourselves think and do when we forget the higher aims of existence and our own human dignity.
+
+  A man came up — a watchman, probably — looked at them, and went away. And this detail, too, seemed so mysterious, and beautiful as well. They could see a steamer coming in from Feodosia, lit by the glow of morning, its lights already out.
+
+  “There is dew on the grass,” said Anna Sergeyevna, after a silence.
+
+  “Yes. It’s time to go home.”
+
+  They went back to the town.
+
+  After that they met every day at noon on the sea-front, lunched together, dined, walked, and admired the sea. She complained that she slept badly and that her heart beat uneasily, and kept asking the same questions, troubled now by jealousy, now by fear that he did not respect her enough. […] Almost every evening, rather late, they drove out of town somewhere, to Oreanda or to the waterfall; and the outing always went well, and the impressions were every time beautiful and grand.
+
+  They expected the husband to come. But a letter arrived from him, in which he wrote that his eyes had begun to ache, and begged his wife to come home as soon as she could. Anna Sergeyevna made haste.
+  “It is good that I am going,” she said to Gurov. “It is fate itself.”
+
+  She went by post-horses, and he went with her. They drove the whole day. When she had taken her seat in the carriage of the express and the second bell had rung, she said:
+  “Let me look at you once more… Once more. There, like that.”
+  She did not cry, but was sad, as if ill, and her face trembled.
+
+  “I shall think of you… remember you,” she said. “God be with you; stay well. Do not think ill of me. We are parting for ever; it has to be so, because we ought never to have met at all. Well, God be with you.”
+  The train went off quickly, its lights soon vanished, and a minute later the noise was gone, as if everything had conspired on purpose to put an end as soon as possible to this sweet oblivion, this madness. And, left alone on the platform and looking into the dark distance, Gurov listened to the grasshoppers crying and the telegraph wires humming, with a feeling as though he had only just woken up.
+
+  And he thought that there had been one more affair or adventure in his life, and that it too was over now, and only a memory remained… He was moved, sad, and felt a little remorse; for this young woman, whom he would never see again, had not been happy with him; he had been kind to her and warm, but all the same in his manner with her, in his tone and his caresses, there had shown through, like a shadow, a faint mockery, the rather coarse arrogance of a happy man who was, besides, almost twice her age. All the time she had called him good, extraordinary, lofty; evidently he had seemed to her not what he really was, which meant that he had unwittingly deceived her…
+  Here at the station it already smelled of autumn; the evening was cool.
+  “It is time for me, too, to go north,” thought Gurov, as he left the platform. “Time!”
+
+  III. At home in Moscow everything was already wintry; the stoves were lit, and in the mornings, when the children were getting ready for school and drinking their tea, it was dark, and the nurse lit the lamp for a short while. The frosts had already begun. When the first snow falls, on the first day of sledging, it is pleasant to see the white ground and the white roofs, one breathes softly, gloriously, and at such a time one remembers one’s young years. The old limes and birches, white with hoar-frost, have a good-natured look; they are nearer the heart than cypresses and palms, and near them one no longer wants to think of mountains and the sea.
+
+  Gurov was a Muscovite; he returned to Moscow on a fine frosty day, and when he put on his fur coat and warm gloves and strolled along Petrovka, and when on Saturday evening he heard the bells ringing, his recent journey and the places where he had been lost all their charm for him. Little by little he plunged into Moscow life, read three newspapers a day with greed, and said that he did not read the Moscow papers on principle. He was already drawn to restaurants, clubs, dinner parties and jubilees, and already it flattered him that famous lawyers and actors came to his house, and that at the doctors’ club he played cards with a professor. He could already eat a whole portion of selyanka from the frying-pan…
+
+  A month would go by, he thought, and Anna Sergeyevna would be covered in the memory with mist, and only now and then would come in dreams with a touching smile, as the others had. But more than a month went by, deep winter set in, and in his memory everything was still clear, as though he had parted from Anna Sergeyevna only yesterday. And the memories flared up more and more strongly. Whether the voices of the children preparing their lessons reached his study in the evening quiet, or he heard a romance or an organ in a restaurant, or the blizzard howled in the fireplace, everything suddenly rose again in his memory: what had happened on the mole, and the early morning with the mist on the mountains, and the steamer from Feodosia, and the kisses.
+
+  He would walk a long time about the room, and remember, and smile, and then the memories passed into dreams, and the past in his imagination mingled with what was to come. Anna Sergeyevna did not appear to him in dreams but went after him everywhere, like a shadow, and watched him. With his eyes shut he saw her as if alive, and she seemed more beautiful, younger, tenderer than she had been; and he himself seemed to himself better than he had been then, in Yalta. In the evenings she looked at him from the bookcase, from the fireplace, from the corner; he heard her breathing, the soft rustle of her dress. In the street he followed women with his eyes, looking to see whether there was one like her…
+
+  And a strong desire now tormented him to share his memories with someone. But at home he could not talk of his love, and away from home there was no one. Not with the lodgers, and not at the bank. And what was there to say? Had he loved then? Was there anything beautiful, or poetic, or instructive, or simply interesting in his relations with Anna Sergeyevna? And he had to speak vaguely of love, of women, and no one guessed what it was about, and only his wife moved her dark eyebrows and said:
+  “The role of a fop does not suit you at all, Dmitri.”
+
+  One night, coming out of the doctors’ club with his partner, an official, he could not restrain himself and said:
+  “If you only knew what a charming woman I made the acquaintance of in Yalta!”
+  The official got into his sleigh and drove off, but suddenly turned round and called out:
+  “Dmitri Dmitrich!”
+  “What?”
+  “You were right earlier: the sturgeon was a bit off!”
+
+  These words, so ordinary, for some reason suddenly outraged Gurov, and seemed to him humiliating, unclean. What savage manners, what faces! What senseless nights, what uninteresting, unremarkable days! Furious card-playing, gluttony, drunkenness, endless talk about the same thing. Useless business and talk about the same thing take for their share the best part of one’s time and the best of one’s strength, and in the end what is left is some stunted, wingless life, some nonsense, and one cannot get away or flee, as if one were sitting in a madhouse or a convict company!
+
+  Gurov did not sleep all night and raged, and then spent the whole day with a headache. And on the following nights he slept badly, kept sitting up in bed and thinking, or walking from corner to corner. The children bored him, the bank bored him, he did not want to go anywhere or to talk about anything.
+  In December, in the holidays, he got ready for a journey and told his wife that he was going to Petersburg to plead for a young man — and went to S. Why? He did not quite know himself. He wanted to see Anna Sergeyevna and talk with her, to arrange a meeting if it could be done.
+
+  He arrived in S. in the morning and took the best room in the hotel, where the whole floor was covered with grey army cloth, and on the table stood an inkstand, grey with dust, with a horseman on a horse, whose arm was raised holding a hat and whose head was broken off. The porter gave him the information he needed: von Diderits lived in Old Goncharny Street, in his own house — not far from the hotel; he lived well, richly, kept his own horses, everyone in the town knew him. The porter pronounced it: Drydyrits.

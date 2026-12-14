@@ -1,0 +1,77 @@
+schema: 2
+id: the-art-of-limning-in-little-1
+kind: book
+status: draft
+title: "The Art of Limning in Little: a Treatise for Gentlewomen Who Would Take a Likeness, Part I: Of the Colours, the Shells and the Card"
+spine: "LIMNING"
+author: "Mistress Alice Ruckholt, limner, at the Sign of the Shell in Fetter Lane"
+date: { year: 1614, display: "London, 1614" }
+
+stratum: 0
+class: 7
+division: 60
+mark: RUC
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [14, 13, 1.2]
+  mass_kg: 0.16
+  binding: "a small square book in limp white vellum, gold-tooled with a border of tiny scallop shells and sewn with red silk, the endleaves cut from old playing-cards with kings and knaves showing through; LIMNING in gilt on the spine, and the volume numeral (I.1 to I.19) in roman on a small plate at the head of the spine"
+  cover: "A small, nearly square book in soft white vellum gone the colour of skimmed milk, the flaps curling a little. Round the front runs a gilt border of tiny scallop shells, each no bigger than a lentil, some rubbed nearly bare of their gold. The sewing shows at the spine in stitches of red silk. Inside the board, through the thin pastedown, the faint shape of a playing-card king."
+  condition: worn
+  colour: "white"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-art-of-limning-in-little, index: 1, of: 3 }
+room: little-theatre
+tells: [imprint-checks]
+
+text: |
+  *The First Book of the Art of Limning in Little, Of the Colours, the Shells and the Card: written by Mistress Alice Ruckholt, limner, at the Sign of the Shell in Fetter Lane, for the gentlewomen who come to her on Wednesdays to learn, and who ask her the same things every Wednesday.*
+
+  Limning is the painting of a likeness in little, in water colours, upon vellum laid down on card, so small that the whole face goes under your thumb. It is not oil. Oil is for the great pictures in the long galleries, done by men on ladders. Limning is done sitting, near enough to the face to hear it breathe.
+
+  Before you grind a colour, mend your room. You want a room swept the day before and not the day of, for dust raised in the morning comes down in the afternoon, upon the wet carnation, and stays. Shut out the cat. Shut out your brother. A limner’s room should be as quiet as a sick-room and better lit.
+
+  Your table is a plain deal board on trestles, set against the window, with a cloth of green baize on it and nothing else but what you are using. Keep a clean rag, a cup of fair water changed twice a day, and a hare’s foot for sweeping the dust off the card. Tie back your hair and your sleeves, and take off your rings: a ring will scratch vellum, and a loose sleeve will drag through a wet carnation as if it had been sent for.
+
+  ---
+
+  Grind each colour by itself on a stone of porphyry with a muller of the same, in fair water, until it is as smooth as cream and makes no sound under the muller. A colour that still whispers on the stone is not ground. Grind it longer than you think, and then as long again, and your arm will tell you when.
+
+  Never grind two colours upon the same part of the stone in the same hour, however clean it looks. Wash the stone and the muller after each, with water and then with a rag, and with a little fine sand if the colour was lead. The stone is the most costly thing in your room after the ultramarine, and I had a pupil who cracked hers in the first month by dropping the muller on it. She is very careful now, and her husband is said to be wary.
+
+  When it is ground, temper it with a little gum arabic dissolved in water, so that it will hold to the vellum and not dust off in a year. Too little gum and the colour lifts at a breath; too much and it shines like a wet pavement and cracks. Try it on a scrap, let it dry, and rub it with your finger.
+
+  Keep your gum in a stoppered glass, and your colours in their shells under a lid of paper, for a pupil of mine left hers uncovered one Wednesday and a spider wove her carnation to the shell by Thursday. A fly in the wet colour is a fly in the face for ever. A cat in the room is worse than either, and a child worse than the cat. If you must have a child by you, give it a shell of its own and a bit of card.
+
+  Keep every colour in its own mussel-shell. I have mine from the fishwives at Billingsgate, by the basket, and scrub them in hot water and ashes. Lay the ground colour in the shell, smooth it round the hollow with your finger, and let it dry there. To use it, wet your brush and touch the shell, and take only what you need.
+
+  Mark each shell on the underside with a scratch of a pin: an L for lake, a V for vermilion, a W for white. A shell without a mark is a shell of mystery, and mysteries in a limner’s room are dangerous when the lead and the lake look alike. And mind the lead above all. It is poison, and I draw a brush through my lips only when it has not been in the white, and wash my hands and my mouth before I eat my dinner.
+
+  ---
+
+  Your colours are few. White lead, which must be washed; red lead and vermilion for the flesh; lake for the shadows of the lips and cheeks; yellow and brown ochres; umber; a black of burnt ivory. And for the grounds, blue: smalt for practice and for poor sitters, and for the rich, ultramarine, which costs more by the ounce than gold, and is worth it.
+
+  Of the prices, since you will ask. White lead is a few pence the pound, the red lead and ochres a penny the ounce, the vermilion and the lake a shilling, and the ultramarine, if the colourman in Paul’s Churchyard will trust you with a grain, four pounds the ounce, so that a limner who is careless with a shell of it has thrown away a quarter’s rent. Buy little and buy often. A colour kept a year is a colour half gone.
+
+  Your brushes are of squirrel’s hair set in a quill, and you will choose them as you choose a husband, by their point. Wet one and draw it through your lips: if it comes to a single point and stays, keep it; if it splits in two, give it to your maid for her starching. A good brush lasts a year. A bad one lasts as long as your patience.
+
+  Keep three sizes, and mark them with a thread about the quill: red for the ground, green for the flesh, and blue for the single hair. I have seen a good point spoilt in an afternoon by a pupil who laid a ground with the brush that was to paint an eyelash. The brush for the ground may be stiff and old. The brush for the eyelash must be young, and kept to itself, and dry in a quill-case on its side, never standing on its hair.
+
+  The vellum must be the finest, as thin as the skin on hot milk and as white. Lay it face down upon a clean paper and smooth it with an ivory knife. You will lay it upon a card, and the card is the reason a likeness in little stays flat for a hundred years, if nobody leaves it in the sun.
+
+  I buy mine from a parchment-maker in Smithfield, who keeps back for me the thinnest skins of the calf. Cut it into pieces the size of a playing-card, with a little margin, and breathe on each before you buy: if it curls, it is damp, and will cockle under the paste, and must lie a night in the room before it is used. Vellum is a living thing till the day it is painted, and does not forgive being hurried.
+
+  ---
+
+  A playing-card is the best card in England: stiff, smooth and cheap. I buy old packs from the tavern at the corner when they are too greasy for play. Paste the vellum to the face of the card with a starch paste, thin, and lay it under a board and a heavy book overnight. The pips and the court-cards go under, and are never seen again.
+
+  When it is dry, lay your blue ground on the vellum all round where the face will come, smooth as an egg, in three thin washes and not one thick. A ground laid thick is a ground laid twice. It must have no marks of the brush in it, for the eye goes to a mark before it goes to a face, as a dog goes to a bone.
+
+  On a Wednesday I begin a new pupil on nothing but cards: ten playing-cards, a shell of white, a shell of blue, and a morning in which she paints nothing but squares of ground, in three thin washes each. Of ten, a lady of fashion will spoil six, and the seventh will be the first one she shows to her maid. I send her home with the eighth, which is passable, and tell her to come on the next Wednesday and spoil another.
+
+  I have a gentleman’s whole likeness laid over the knave of clubs. He is a serious gentleman, a lawyer of the Temple, and much admired, and he does not know it. I have not told him. I find it does me good, on a long sitting, to think of it.

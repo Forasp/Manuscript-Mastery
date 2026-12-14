@@ -1,0 +1,75 @@
+schema: 2
+id: the-airmans-book-of-winds
+kind: book
+status: draft
+title: "The Airman’s Book of Winds, for the Coast of Portugal and the Porto Line"
+title_original: "Livro dos ventos para o aeronauta"
+spine: "VENTOS"
+author: "Captain Inês Barradas, first pilot of the Porto line of the Royal Air-Post"
+date: { year: 1784, display: "Porto, 1784 (the seventy-fifth year of the Air)" }
+
+stratum: 2
+divergence: { year: 1709, point: "The Lisbon airship demonstration of 1709 flies at full scale before the court, and the age of air arrives a century early." }
+class: 5
+division: 70
+mark: BAR
+form: ""
+
+language: portuguese
+physical:
+  dimensions_cm: [13, 19, 1.8]
+  mass_kg: 0.3
+  binding: "a small oblong octavo in oiled sailcloth over boards, a wind-rose drawn in red and black on the front, a loop of tarred cord through the spine for hanging in a gondola; VENTOS in black on the sailcloth, and the part number in arabic on a small brass plate at the head of the spine"
+  cover: "An oblong book bound in oiled sailcloth gone the colour of weak coffee, stiff and slightly shiny, with a wind-rose drawn on the front in red and black ink: thirty-two points, the north marked with a fleur-de-lis and the north-north-west point drawn longer than the others and inked over twice. A loop of tarred cord runs through the spine. The corners are scuffed white and one edge is warped, as if it once hung where the rain could reach it."
+  condition: worn
+  colour: "oiled sailcloth brown"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: orrery
+tells: [imprint-wrong]
+
+text: |
+  *To the cadets of the Porto line of the Royal Air-Post, from their first pilot, in the seventy-fifth year of the Air.* The winds of this coast have manners, and you will learn them as you learned your letters, by being wrong in front of others. The barometer in the gondola tells you what the air has done. The bag over your head tells you what it means to do. Listen to the bag.
+
+  The Nortada comes down the coast every summer afternoon like a clerk to his desk. South-bound, it is a gift: rise into it at Espinho and it will carry you to the Tagus by supper. North-bound, it is a wall. Fly low and early, and never argue with it after three.
+
+  North-bound, then: leave the castle tower at Lisbon before light, in the calm. Keep low over the pine forest at Leiria, where the sand gives back the night’s cool and the air lies quiet. When the Nortada rises at noon, put down at the Figueira tower and wait. The tower-clerks at Figueira have heard every excuse a pilot owns. They will not hear yours.
+
+  The Tagus makes its own wind, and you will meet it before any other. On a still morning the river breathes out toward the sea until about eight, and then breathes in, and a ship caught between the two will stand over Cacilhas for an hour like a kite on a string. Leave by seven or after ten. Between them the river is arguing with itself, and the tower-hands at Lisbon will not move the rope for a pilot who has chosen to stand in the argument.
+
+  ---
+
+  At night the land breathes out, and a small wind, the terral, slides off the hills toward the sea. It is gentle and it is patient, and if your watch dozes it will carry you a league out over the water by dawn with nobody the wiser but the fish. Set a watch on the terral, and wake it often.
+
+  Of the terral again, for I have seen the cadets laugh at it. A cadet of my first year, whom I shall not name, took the night watch on the terral at Espinho and woke at six with the whole coast gone from the window of the gondola and the sea all round her, flat as a plate. She was nine leagues out. She valved a little, sat down, and came in on the Nortada at noon, the only pilot of the Post who has ever flown to Espinho from the wrong side. Nobody mentions it to her.
+
+  The fogs at Aveiro lie over the lagoon and the salt-pans on summer mornings, white and level as a tablecloth, and above them the sun is shining and you can see nothing but white and the tips of the pines. Steer by the sound of the surf on your left hand and the bells of Ovar, and by the smell of the salt.
+
+  The fog at Peniche is another thing, being a sea-fog that comes in on the afternoon and does not lie flat. It stands in walls, a mile deep and a mile apart, with clear air between, so that a pilot passes from sun to cloud and back to sun in a quarter of an hour. This is the one fog in which the bag may be trusted over the eye. The envelope goes cold and damp in the wall and dry and warm in the gap, and will tell you which you are in.
+
+  The Suão comes off the hot interior from the south-east, dry as a baker’s oven. It warms the gas, and the ship will rise without leave; valve gently, a breath at a time, or you will be at the clouds before you have finished your sentence. It makes the crew sleepy and the passengers quarrelsome. At Lisbon it curls the letters in their bags.
+
+  The heat of August has its own tricks south of the Tagus, where the Alentejo plain bakes from morning and the air above it goes up in columns, a dozen to the league, as you will see by the hawks. Fly into the foot of one and the ship will climb a hundred fathoms in a minute without a valve being touched; fly out of the side and it will drop as fast. Go round the hawks. A hawk does not rise by accident.
+
+  ---
+
+  The Levante comes along the river from the east, in gusts, with nothing between them. It is the wind that makes the rope swing at the castle tower, and the reason every tower-hand at Lisbon has a voice like a fishwife. Do not trust it. Do not try to land in it. Hold off over the river and let it tire, which it does, eventually, like a child.
+
+  If a west wind carries you inland, beware of the Serra da Estrela. On the far side of every ridge the air pours down the slope like water over a weir, and the ship goes down with it. You will feel it first in your ears. Do not cross the Serra on a summer afternoon, when the rock is hot and the air above it boils.
+
+  A gas-bag feels a storm before the barometer does. The envelope goes slack and then tight, as if it had drawn a breath it did not like. The rigging-cords hum a note, and the note rises. Old pilots keep one hand on the bag-cord in thick weather, the way a carter keeps a hand on his horse’s neck. Do the same. It will not look foolish to anyone who has flown.
+
+  A long rain adds a weight that nobody sees. By the end of a wet day the envelope carries a ton of water on its back, and is cold with it, and the gas has shrunk to meet the cold. Allow for it. Drop ballast before the ship begins to sink, not after, and shake the bag over open country with the cord, so that the water goes where it will harm nobody. A cadet once shook his bag over the cloister at Santa Clara, and the Post is still writing to apologise.
+
+  ---
+
+  In winter the gales come out of the south-west with rain behind them, three days together. The Post does not fly in them. A cadet will tell you that the Bishop of Porto’s letters cannot wait. They can. There is no letter in Portugal worth a ship, and no bishop who would say there was, if he were in the gondola.
+
+  Of the wind above the wind. The air at three hundred fathoms is another country, with its own wind, often the opposite of the one on the ground. On the Nortada days the air above Figueira at that height often blows soft out of the south, and a pilot who knows it may climb through the wall and ride the back of it north to Espinho before supper. It is cold up there, and thin, and the ship rises fast, so valve early. I do not teach it to cadets. It is how I came to be first pilot.
+
+  The winds I do not trust are these. The calm after the Nortada drops at sunset, when the ship turns slowly where it hangs and the coast goes away under you. The cold wind off the sea at Peniche in September, which has no name and wants none. And any wind a cadet tells me he knows.
+
+  Keep a book of your own. Write in it the wind at each tower, the hour you left and the hour you landed, and who was wrong. After a year you will know this coast better than I do, and after ten you will know it better than it knows itself. When you have a cadet of your own, copy out what is wrong in this book and tell her. A pilot who is not corrected by her cadets has stopped flying.
+
+  I have flown this coast twenty-six years. The wind I trust least is the one I know best, for I have stopped watching it. Hang this book in the gondola where your hand can find it. You will not need it every day. You will need it on the day you think you do not.

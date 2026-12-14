@@ -1,0 +1,84 @@
+schema: 2
+id: the-cellar-book-of-brackenholme
+kind: book
+status: draft
+title: "The Cellar-Book of Brackenholme Hall, 1788–1815"
+spine: "BRACKENHOLME"
+author: "Joseph Eadon, butler at Brackenholme Hall"
+date: { year: 1815, display: "Brackenholme, in the East Riding of York, 1788–1815" }
+
+stratum: 0
+class: 0
+division: 80
+mark: EAD
+form: q
+
+language: english
+physical:
+  dimensions_cm: [24, 19, 3.5]
+  mass_kg: 1.0
+  binding: "a squat quarto in dark red morocco rubbed brown at the edges, the leaves ruled in columns for bin, wine, merchant, dozens laid down and bottles drawn, a ring-stain from a decanter on the front board; BRACKENHOLME in gilt on the spine, and the part numeral in roman on a small plate at the head of the spine"
+  cover: "A short, thick quarto in dark red morocco, the grain rubbed smooth and brownish at the corners and along the fore-edge where a hand has held it open on a cellar shelf. On the front board, a little off centre, a pale ring left by the foot of a decanter, set down once and never quite polished away. No title on the front. BRACKENHOLME in gilt capitals on the spine, and a small plate at the head for the part numeral."
+  condition: worn
+  colour: "dark red"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: cellar-archive
+tells: [imprint-checks]
+
+text: |
+  *The Cellar-Book of Brackenholme Hall, in the East Riding of the County of York. Begun at Lady Day 1788 by Joseph Eadon, butler, on the morning I came to the cellar, with a new book for it and the keys, which the master said were no use without each other. He was right, and it is the best thing about wine he has said.*
+
+  Lady Day 1788. The cellar as I find it: dry, cool, and two steps deeper than it ought to be, so that the master’s guests come up slower than they went down. Bins numbered from the door, one to forty. Port, claret, sherry, a little hock, and in bin 3 something nobody can name. I have tasted it. I leave it.
+
+  Bin 14. Claret of the vintage of 1785, six dozen, had of a merchant of Hull at three guineas the dozen. Drawn: two bottles at the Assize dinner, which did not deserve it; one at Christmas; one by me, to see that it had kept. It had.
+
+  ---
+
+  1790. Bin 20. Port, two pipes, bottled here in March by me and the second footman, with new corks from Hull, every one driven home by hand, laid on their sides in sawdust. Port wants ten years before it is fit to be argued about. I have chalked the year on the bin, and the master has been asked not to.
+
+  1791. Bin 9. A pipe of Madeira, sent out from Funchal to the Indies in a Company ship and home again round the Cape, at the master’s charge, to be the better for the heat and the rolling. It is the most travelled thing in the East Riding, and it is the better for it. So would the master be.
+
+  1792. Bin 11. The hock: six dozen of Rhenish in long green bottles, had of the Hull merchant at four guineas the dozen, and laid on their sides with the wax seals turned up. The master does not care for it. The ladies do, and have said so at dinner in the voice that settles things. Drawn this year: a dozen, all of them on the ladies’ account.
+
+  1793. War with France. Claret dear, then not to be had; the Hull merchant writes that he has none, then that he has a little, by way of Guernsey, at a price that is itself an act of war. Bought four dozen, bin 15. Bin 14 to be drawn sparingly from this day, and the dining-room told so.
+
+  ---
+
+  1795. Brandy, of the Hull merchant, two dozen, *duty paid*. I write the words at the head of the column, in a large hand, because the master has asked me to, and has asked it twice.
+
+  1796. The ale-cellar below the wine-cellar, which is not in this book and which I enter here once so that it may not be said I forgot it: two hogsheads of the October brewing, tapped at Martinmas, with the small beer for the servants’ hall. The master’s ale is much admired. The small beer is not admired by anybody, but it is drunk.
+
+  1797. The Bank has stopped its gold, and the Hull merchant writes to ask whether the master’s draft will be paid in paper. The master says that paper is paper. The merchant replies that this is what he feared. Bin 15 replenished, six dozen of claret, by draft, at a price that did not seem to have heard the news.
+
+  1799. Miss Anne married, at the church in the village, to a gentleman from Howden with a good seat on a horse. Drawn for the wedding breakfast: four of bin 14, the hock, a dozen of sherry. The master asked for the port of 1790. I said it was not yet ten years. Miss Anne said I was quite right. She always had a palate.
+
+  1800. A hard frost in January, the ground like iron, and the beer frozen in the servants’ hall. The wine did not freeze, the cellar being two steps deeper than it ought to be, and I went down every morning with a lantern to see that it had not. It had not. The cellar has been the warmest room in the house this winter, and I have been told so by the footmen with some feeling.
+
+  1802. The peace. Claret again from Bordeaux, honestly, by way of Hull: ten dozen of the vintage of 1798, bin 26. One drawn the night the news came, for the peace. The peace was thinner than the claret and did not keep half so well.
+
+  ---
+
+  1803. The war again, from May. Claret dear again, and the master drilling with the volunteers on the park every Saturday in a red coat that does not close. Drawn for the volunteers’ dinner: two dozen of sherry, and a dozen of the hock, which the volunteers drank as if it were ale. The master said it was a great thing to see the county so united. I said nothing, and drew another dozen.
+
+  1805. The victory off Cadiz. Drawn: two of bin 26, and the master gave the admiral standing, and gave him again sitting, when the rest of the news was read. The footmen were given a glass in the hall. The second footman cried, and nobody thought the worse of him.
+
+  1806. The master’s mother buried, in March. Bin 20 opened at last for the company after, the port of 1790, sixteen years in the bottle. She had asked for it at every Christmas, and been told not yet. It was very fine. She would have said it wanted another year.
+
+  1808. Bin 21. A pipe of port, the first laid down since 1790, bottled here in March with new corks, the second footman helping and a good deal quicker than the last. The master asked whether it would be ready in his lifetime. I said that ten years was the custom. He looked at his foot, and said I should do it anyway.
+
+  1810. The doctor has forbidden the master port for his foot. The master now takes the Madeira of bin 9 at dinner as medicine, a glass at a time, very gravely. I bring it gravely. The Madeira goes down at a great rate, and I am not asked my opinion, which is that the foot prefers port.
+
+  ---
+
+  1811. The Regency. Drawn for the rent dinner, at which the tenants were given the Prince’s health: two dozen of sherry, and the old Madeira for the master. He gave the toast standing on one foot, the other being forbidden him, and the hall stood with him, all but the old shepherd, who had not been told there was a toast.
+
+  1813. The French beaten at Leipzig, in October. The Hull merchant’s son came himself with the merchant’s compliments and the merchant’s account, the old man being dead since Michaelmas. He talks of Cognac, and of what the peace will do to prices. I drew the last four of bin 26 that night, for the news, and the son was kind enough to say that he could not have wished for a better welcome.
+
+  1814. A peace again, and Bonaparte on his island. I drew one of bin 14 and was told that was the end of it. It was not the end of it.
+
+  June 1815. The news from Brussels, by the York coach. Drawn: the last bottle of bin 14, the claret of 1785, thirty years in the glass. The master stood, and so did I, without being told. It had kept.
+
+  The Madeira of bin 9 has been round the Cape and home and has four and twenty years in it, and the master asks for it at dinner now as if it were the weather. A cellar is a slow sort of house. I have had its book since Lady Day 1788, and I have liked nearly everything in it, and said so, and been asked nothing.

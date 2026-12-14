@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Library HUD — reference implementation</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap">
+<style>
+  /* ---------- Tokens (see README for the full table) ---------- */
+  :root {
+    --accent: #D4B26A;                  /* per-stack, set by JS */
+    --accent-soft: rgba(212,178,106,.38);
+    --accent-hover: rgba(212,178,106,.22);
+    --panel: rgba(10,10,14,.58);
+    --panel-solid: rgba(10,10,14,.92);
+    --btn-idle: rgba(18,17,20,.75);
+    --ink: #15130F;                      /* text on accent */
+    --text-hi: #F3ECDA;
+    --text: #EFE8D6;
+    --text-mid: #E6DFCC;
+    --text-lo: #D9D1BE;
+    --font-display: 'Cinzel', Georgia, serif;
+    --font-body: 'Cormorant Garamond', Georgia, serif;
+    --edge: 40px;                        /* screen-edge inset */
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #0b0b0e; }
+
+  /* The HUD is authored at 1920x1080 and scaled to fit the window. */
+  #stage { position: fixed; inset: 0; overflow: hidden; }
+  #hud {
+    position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px;
+    transform-origin: 50% 50%;
+    font-family: var(--font-body); color: var(--text);
+  }
+  #bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .scrim { position: absolute; left: 0; right: 0; top: 0; height: 300px; pointer-events: none;
+    background: linear-gradient(180deg, rgba(6,6,9,.62) 0%, rgba(6,6,9,.28) 55%, rgba(6,6,9,0) 100%); }
+
+  /* ---------- Top left: menu medallions ---------- */
+  .tl { position: absolute; left: var(--edge); top: 32px; display: flex; flex-direction: column; gap: 22px; z-index: 3; }
+  .menu { display: flex; align-items: flex-start; gap: 14px; width: fit-content;
+    padding: 12px 18px 10px 14px; border-radius: 44px;
+    background: var(--panel); border: 1px solid var(--accent-soft); backdrop-filter: blur(6px); }
+  .divider { width: 1px; height: 46px; margin-top: 5px; background: var(--accent-soft); }
+  .slot { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .medallion {
+    position: relative; width: 56px; height: 56px; border-radius: 50%; padding: 0; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--text); background: var(--btn-idle); border: 1px solid var(--accent-soft);
+    box-shadow: inset 0 0 0 3px rgba(10,10,14,.7), inset 0 0 0 4px rgba(212,178,106,.22);
+    box-shadow: inset 0 0 0 3px rgba(10,10,14,.7), inset 0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent);
+    transition: background .12s, border-color .12s, color .12s;
+  }
+  .medallion:hover, .medallion:focus-visible {
+    color: #FFF8E6; background: var(--accent-hover); border-color: var(--accent); outline: none;
+    box-shadow: inset 0 0 0 3px rgba(10,10,14,.7), inset 0 0 0 4px color-mix(in srgb, var(--accent) 55%, transparent);
+  }
+  .medallion[aria-pressed="true"] {
+    color: var(--ink); background: var(--accent); border-color: var(--accent);
+    box-shadow: inset 0 0 0 3px rgba(10,10,14,.7), inset 0 0 0 4px rgba(21,19,15,.4);
+  }
+  .medallion svg { width: 26px; height: 26px; }
+  .badge { position: absolute; top: -2px; right: -4px; min-width: 20px; height: 20px; padding: 0 5px;
+    border-radius: 10px; background: var(--accent); color: var(--ink);
+    font: 600 11px/20px var(--font-display); text-align: center; }
+  .badge[hidden] { display: none; }
+  .key { font: 11px var(--font-display); letter-spacing: .08em; color: var(--text-lo); }
+  .tip { position: absolute; top: 92px; left: -4px; width: 230px; padding: 10px 14px; border-radius: 6px;
+    background: var(--panel-solid); border: 1px solid var(--accent-soft);
+    opacity: 0; pointer-events: none; transform: translateY(-4px); transition: opacity .12s, transform .12s; }
+  .slot:hover .tip, .slot:focus-within .tip { opacity: 1; transform: none; }
+  .medallion[aria-pressed="true"] ~ .tip { display: none; }
+  .tip b { display: block; font: 400 14px var(--font-display); letter-spacing: .06em; color: var(--accent); }
+  .tip span { font-size: 16px; line-height: 1.3; color: var(--text-mid); }
+
+  /* ---------- Room plaque ---------- */
+  .room { display: flex; flex-direction: column; gap: 10px; padding-left: 6px; width: 380px; }
+  .room h2 { margin: 0; font: 500 24px var(--font-display); letter-spacing: .05em; color: var(--text-hi);
+    text-shadow: 0 1px 8px rgba(0,0,0,.7); }
+  .progress-row { display: flex; align-items: center; gap: 12px; }
+  .bar { width: 220px; height: 4px; border-radius: 2px; background: rgba(239,232,214,.18); overflow: hidden; }
+  .bar > i { display: block; height: 100%; background: var(--accent); transition: width .4s; }
+  .progress-row span { white-space: nowrap; font-size: 17px; color: var(--text-mid); text-shadow: 0 1px 6px rgba(0,0,0,.8);
+    font-variant-numeric: tabular-nums; }
+  .tags { display: flex; gap: 6px; }
+  .chip { font: 11px var(--font-display); letter-spacing: .1em; text-transform: uppercase; padding: 3px 9px;
+    border-radius: 3px; color: var(--text-mid); background: rgba(10,10,14,.55); border: 1px solid var(--accent-soft); }
+  .chip.solid { background: var(--accent); border-color: var(--accent); color: var(--ink); font-weight: 600; letter-spacing: .14em; }
+
+  /* ---------- Top right: almanac ---------- */
+  .tr { position: absolute; right: var(--edge); top: 32px; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; z-index: 2; }
+  .almanac { display: flex; align-items: center; gap: 18px; padding: 12px 24px 12px 12px;
+    border-radius: 52px 8px 8px 52px; background: var(--panel); border: 1px solid var(--accent-soft); backdrop-filter: blur(6px); }
+  .almanac .txt { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
+  .period { font: 12px var(--font-display); letter-spacing: .18em; text-transform: uppercase; color: var(--accent); }
+  .clock { font: 500 40px/1 var(--font-display); color: var(--text-hi); font-variant-numeric: tabular-nums; }
+  .date { font-size: 20px; color: var(--text-mid); }
+  .meta { display: flex; align-items: center; gap: 10px; padding-right: 4px; text-shadow: 0 1px 6px rgba(0,0,0,.9); }
+  .meta .lbl { font: 11px var(--font-display); letter-spacing: .14em; color: var(--text-lo); }
+  .meta .run { font-size: 19px; color: var(--text-hi); font-variant-numeric: tabular-nums; }
+  .resources { list-style: none; margin: 0; padding: 0; display: flex; gap: 6px; }
+  .resources li { display: flex; align-items: center; gap: 7px; padding: 6px 12px 6px 9px; border-radius: 18px;
+    background: var(--panel); border: 1px solid var(--accent-soft); }
+  .resources svg { width: 16px; height: 16px; stroke: var(--accent); }
+  .resources .n { font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .resources .name { font-size: 15px; color: var(--text-lo); }
+
+  /* ---------- Center ---------- */
+  .prompt { position: absolute; left: 50%; top: 40%; transform: translateX(-50%); white-space: nowrap;
+    font-size: 28px; font-style: italic; font-weight: 500; color: var(--text-hi);
+    text-shadow: 0 1px 2px rgba(0,0,0,.9), 0 0 18px rgba(0,0,0,.7); transition: opacity .2s; }
+  .prompt:empty { opacity: 0; }
+  .reticle { position: absolute; left: 50%; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px;
+    border-radius: 50%; border: 1.5px solid rgba(243,236,218,.85); box-shadow: 0 0 4px rgba(0,0,0,.8); }
+  .reticle::after { content: ""; position: absolute; left: 50%; top: 50%; width: 3px; height: 3px;
+    margin: -1.5px 0 0 -1.5px; border-radius: 50%; background: var(--text-hi); }
+
+  /* ---------- Pause overlay ---------- */
+  .pause { position: absolute; inset: 0; z-index: 5; background: rgba(6,6,9,.62); backdrop-filter: blur(3px);
+    display: flex; align-items: center; justify-content: center; }
+  .pause[hidden] { display: none; }
+  .pause .card { display: flex; flex-direction: column; align-items: center; gap: 28px; padding: 48px 72px;
+    border-radius: 10px; background: rgba(12,12,16,.85); border: 1px solid var(--accent-soft); }
+  .pause h1 { margin: 0; font: 400 44px var(--font-display); letter-spacing: .2em; color: var(--accent); }
+  .pause .list { display: flex; flex-direction: column; gap: 10px; width: 300px; }
+  .pause button { height: 48px; border-radius: 4px; cursor: pointer; font: 16px var(--font-display); letter-spacing: .08em;
+    color: var(--text); background: transparent; border: 1px solid var(--accent-soft); }
+  .pause button:hover, .pause button:focus-visible { border-color: var(--accent); background: var(--accent-hover); outline: none; }
+  .pause button.primary { color: var(--ink); background: var(--accent); border-color: var(--accent); }
+</style>
+</head>
+<body>
+<div id="stage">
+<div id="hud">
+  <img id="bg" alt="">
+  <div class="scrim" aria-hidden="true"></div>
+
+  <!-- TOP LEFT -->
+  <div class="tl">
+    <nav class="menu" aria-label="Game menus">
+      <div class="slot">
+        <button class="medallion" data-menu="pause" aria-label="Pause menu" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><line x1="9" y1="6" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="18"/></svg>
+        </button>
+        <span class="key">Esc</span>
+        <div class="tip" role="tooltip"><b>Pause</b><span>Settings, save and quit</span></div>
+      </div>
+      <div class="divider" aria-hidden="true"></div>
+      <div class="slot">
+        <button class="medallion" data-menu="bag" aria-label="Bag of Holding" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7h6"/><path d="M9.5 7C6 9.5 4.5 13 5.2 16.4 5.8 19.6 18.2 19.6 18.8 16.4 19.5 13 18 9.5 14.5 7"/><path d="M9.5 4l2.5 3 2.5-3"/><path d="M12 11.5l.9 1.8 1.9.3-1.4 1.3.3 1.9-1.7-.9-1.7.9.3-1.9-1.4-1.3 1.9-.3z"/></svg>
+          <span class="badge" data-badge="bag" hidden></span>
+        </button>
+        <span class="key">B</span>
+        <div class="tip" role="tooltip"><b>Bag of Holding</b><span>Everything you are carrying</span></div>
+      </div>
+      <div class="slot">
+        <button class="medallion" data-menu="run" aria-label="Run Info" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3h11"/><path d="M6.5 21h11"/><path d="M8 3c0 5 8 6 8 9s-8 4-8 9"/><path d="M16 3c0 5-8 6-8 9s8 4 8 9"/><path d="M10 18.5h4"/></svg>
+          <span class="badge" data-badge="run" hidden></span>
+        </button>
+        <span class="key">L</span>
+        <div class="tip" role="tooltip"><b>Run Info</b><span>This run’s progress and records</span></div>
+      </div>
+      <div class="slot">
+        <button class="medallion" data-menu="journal" aria-label="Journal" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5.5A2.5 2.5 0 0 1 7.5 3H19v15H7.5A2.5 2.5 0 0 0 5 20.5z"/><path d="M5 20.5A2.5 2.5 0 0 0 7.5 23H19v-5"/><path d="M11 3v7l2-1.4 2 1.4V3"/></svg>
+          <span class="badge" data-badge="journal" hidden></span>
+        </button>
+        <span class="key">J</span>
+        <div class="tip" role="tooltip"><b>Journal</b><span>Notes, lore and open leads</span></div>
+      </div>
+      <div class="slot">
+        <button class="medallion" data-menu="upgrade" aria-label="Upgrades" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 13l6-6 6 6"/><path d="M6 19l6-6 6 6"/><path d="M12 2.5v1.5"/></svg>
+          <span class="badge" data-badge="upgrade" hidden></span>
+        </button>
+        <span class="key">U</span>
+        <div class="tip" role="tooltip"><b>Upgrades</b><span>Improve your tools and the library</span></div>
+      </div>
+      <div class="slot">
+        <button class="medallion" data-menu="craft" aria-label="Crafting" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11h17"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M9.5 17.6L8.5 21h7l-1-3.4"/><path d="M13.5 10l5.5-7"/></svg>
+          <span class="badge" data-badge="craft" hidden></span>
+        </button>
+        <span class="key">Y</span>
+        <div class="tip" role="tooltip"><b>Crafting</b><span>Refine and compose materials</span></div>
+      </div>
+    </nav>
+
+    <section class="room" aria-label="Current room">
+      <h2 id="roomName"></h2>
+      <div class="progress-row">
+        <div class="bar" role="progressbar" aria-label="Room restored" id="roomBar"><i id="roomFill"></i></div>
+        <span id="roomText"></span>
+      </div>
+      <div class="tags" id="roomTags"></div>
+    </section>
+  </div>
+
+  <!-- TOP RIGHT -->
+  <div class="tr">
+    <section class="almanac" aria-label="Date and time">
+      <svg width="84" height="84" viewBox="0 0 100 100" role="img" id="dial" aria-label="Day dial">
+        <circle cx="50" cy="50" r="46" fill="rgba(10,10,14,0.6)" stroke="var(--accent)" stroke-width="1.2"/>
+        <path d="M 8 50 A 42 42 0 0 0 92 50 Z" fill="rgba(0,0,0,0.45)"/>
+        <circle cx="50" cy="50" r="42" fill="none" stroke="var(--accent-soft)" stroke-width="1"/>
+        <g stroke="var(--accent)" stroke-width="1.4">
+          <line x1="50" y1="4" x2="50" y2="12"/><line x1="50" y1="88" x2="50" y2="96"/>
+          <line x1="4" y1="50" x2="12" y2="50"/><line x1="88" y1="50" x2="96" y2="50"/>
+        </g>
+        <g stroke="var(--accent-soft)" stroke-width="1">
+          <line x1="50" y1="6" x2="50" y2="10" transform="rotate(45 50 50)"/>
+          <line x1="50" y1="6" x2="50" y2="10" transform="rotate(135 50 50)"/>
+          <line x1="50" y1="6" x2="50" y2="10" transform="rotate(225 50 50)"/>
+          <line x1="50" y1="6" x2="50" y2="10" transform="rotate(315 50 50)"/>
+        </g>
+        <g id="hand">
+          <line x1="50" y1="50" x2="50" y2="22" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round"/>
+          <circle id="marker" cx="50" cy="17" r="6" stroke="var(--accent)" stroke-width="1.4"/>
+        </g>
+        <circle cx="50" cy="50" r="3" fill="var(--accent)"/>
+      </svg>
+      <div class="txt">
+        <div class="period" id="period"></div>
+        <div class="clock" id="clock"></div>
+        <div class="date" id="date"></div>
+      </div>
+    </section>
+
+    <div class="meta">
+      <span class="chip solid" id="pausedChip" hidden>PAUSED</span>
+      <span class="lbl">RUN</span>
+      <span class="run" id="runTime"></span>
+      <span class="chip" id="difficulty"></span>
+    </div>
+
+    <ul class="resources" aria-label="Resources">
+      <li data-res="teja" title="Teja"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg><span class="n"></span><span class="name">teja</span></li>
+      <li data-res="pamor" title="Pamor"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 7c3-3 6 3 9 0s6-3 9 0"/><path d="M3 12c3-3 6 3 9 0s6-3 9 0"/><path d="M3 17c3-3 6 3 9 0s6-3 9 0"/></svg><span class="n"></span><span class="name">pamor</span></li>
+      <li data-res="candle" title="Candle"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11h6v10H9z"/><path d="M12 2.5c2 2.2 2 4.3 0 5.5-2-1.2-2-3.3 0-5.5z"/></svg><span class="n"></span><span class="name">candle</span></li>
+      <li data-res="lamp_oil" title="Lamp oil"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/></svg><span class="n"></span><span class="name">lamp oil</span></li>
+      <li data-res="renown" title="Renown"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5.5"/><path d="M8.5 13.3L7 22l5-3 5 3-1.5-8.7"/></svg><span class="n"></span><span class="name">renown</span></li>
+    </ul>
+  </div>
+
+  <!-- CENTER -->
+  <div class="prompt" id="prompt">Click to look around</div>
+  <div class="reticle" aria-hidden="true"></div>
+
+  <!-- PAUSE -->
+  <div class="pause" id="pauseOverlay" hidden>
+    <div class="card" role="dialog" aria-label="Paused">
+      <h1>PAUSED</h1>
+      <div class="list">
+        <button class="primary" data-action="resume">Resume</button>
+        <button data-action="settings">Settings</button>
+        <button data-action="controls">Controls</button>
+        <button data-action="quit">Save and quit</button>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<script>
+/* =====================================================================
+   Library HUD — reference implementation.
+   All game-facing state lives in `state`; call LibraryHUD.* to drive it.
+   ===================================================================== */
+(function () {
+  const STACKS = {
+    lodestone:  { bg: 'assets/backgrounds/lodestone.jpg',  accent: '#D4B26A' },
+    loop:       { bg: 'assets/backgrounds/loop.jpg',       accent: '#E3C48A' },
+    possession: { bg: 'assets/backgrounds/possession.jpg', accent: '#BE9CEB' },
+    ash:        { bg: 'assets/backgrounds/ash.jpg',        accent: '#EE8A4E' },
+    lead:       { bg: 'assets/backgrounds/lead.jpg',       accent: '#CFC8B6' }
+  };
+  // Demo data per stack (placeholder — replace with real game state).
+  const DEMO = {
+    lodestone:  { room: 'The Lodestone Stack',  restored: 12,  total: 189, tags: ['catalogue','story'],  day: 1,  season: 'Autumn', minute: 15*60+13 },
+    loop:       { room: 'The Loop Stack',       restored: 47,  total: 212, tags: ['catalogue','winter'], day: 9,  season: 'Winter', minute: 17*60+42 },
+    possession: { room: 'The Possession Stack', restored: 88,  total: 164, tags: ['story','binding'],    day: 14, season: 'Winter', minute: 23*60+51 },
+    ash:        { room: 'The Ash Stack',        restored: 31,  total: 240, tags: ['kindling','story'],   day: 21, season: 'Spring', minute: 2*60+16 },
+    lead:       { room: 'The Lead Stack',       restored: 140, total: 176, tags: ['catalogue','seal'],   day: 30, season: 'Summer', minute: 9*60+5 }
+  };
+
+  // Hotkeys. Crafting uses Y (current "refine" key); Pause uses Escape (M stays Settings).
+  const HOTKEYS = { Escape: 'pause', b: 'bag', l: 'run', j: 'journal', u: 'upgrade', y: 'craft' };
+  const GAME_MINUTES_PER_REAL_SECOND = 1;
+
+  const state = {
+    stack: 'lodestone',
+    room: '', restored: 0, total: 1, tags: [],
+    day: 1, season: 'Autumn', minute: 0,        // minute = minutes since midnight
+    runMs: 829700, difficulty: 'Normal',
+    resources: { teja: 7, pamor: 1, candle: 1, lamp_oil: 1, renown: 0 },
+    badges: { journal: 2, upgrade: 1 },
+    openMenu: null, paused: false,
+    prompt: 'Click to look around'
+  };
+
+  const $ = (id) => document.getElementById(id);
+  const hexToRgba = (hex, a) => { const n = parseInt(hex.slice(1), 16);
+    return `rgba(${(n>>16)&255},${(n>>8)&255},${n&255},${a})`; };
+  const pad = (n) => String(n).padStart(2, '0');
+
+  function periodFor(h) {
+    return h < 5 ? 'Small Hours' : h < 8 ? 'Dawn Bell' : h < 12 ? 'Morning' : h < 14 ? 'Noon Bell' :
+           h < 17 ? 'Afternoon' : h < 20 ? 'Vespers' : h < 23 ? 'Lamplighting' : 'Midnight Watch';
+  }
+
+  function applyStack() {
+    const s = STACKS[state.stack];
+    const root = document.documentElement.style;
+    root.setProperty('--accent', s.accent);
+    root.setProperty('--accent-soft', hexToRgba(s.accent, .38));
+    root.setProperty('--accent-hover', hexToRgba(s.accent, .22));
+    $('bg').src = s.bg;
+  }
+
+  function renderClock() {
+    const m = ((state.minute % 1440) + 1440) % 1440;
+    const h = Math.floor(m / 60);
+    $('clock').textContent = pad(h) + ':' + pad(m % 60);
+    $('period').textContent = periodFor(h);
+    $('date').textContent = `Day ${state.day} · ${state.season}`;
+    // noon at top, midnight at bottom
+    $('hand').setAttribute('transform', `rotate(${((m / 1440) * 360 + 180) % 360} 50 50)`);
+    const isDay = h >= 6 && h < 18;
+    $('marker').setAttribute('fill', isDay ? STACKS[state.stack].accent : 'rgba(10,10,14,0.9)');
+    $('dial').setAttribute('aria-label', 'Day dial: ' + periodFor(h));
+    const ms = state.runMs;
+    $('runTime').textContent = `${Math.floor(ms/60000)}:${pad(Math.floor(ms%60000/1000))}.${Math.floor(ms%1000/100)}`;
+  }
+
+  function render() {
+    $('roomName').textContent = state.room;
+    const pct = Math.round(state.restored / state.total * 100);
+    $('roomFill').style.width = pct + '%';
+    $('roomBar').setAttribute('aria-valuemin', 0);
+    $('roomBar').setAttribute('aria-valuemax', state.total);
+    $('roomBar').setAttribute('aria-valuenow', state.restored);
+    $('roomText').textContent = `${pct}% restored · ${state.restored} / ${state.total}`;
+    $('roomTags').innerHTML = '';
+    state.tags.forEach(t => { const c = document.createElement('span'); c.className = 'chip'; c.textContent = t; $('roomTags').appendChild(c); });
+
+    for (const [k, v] of Object.entries(state.resources)) {
+      const li = document.querySelector(`[data-res="${k}"] .n`); if (li) li.textContent = v;
+    }
+    document.querySelectorAll('[data-badge]').forEach(b => {
+      const n = state.badges[b.dataset.badge]; b.hidden = !n; b.textContent = n || '';
+    });
+    document.querySelectorAll('.medallion').forEach(btn => {
+      const id = btn.dataset.menu;
+      btn.setAttribute('aria-pressed', String(id === 'pause' ? state.paused : state.openMenu === id));
+    });
+    $('difficulty').textContent = state.difficulty;
+    $('pausedChip').hidden = !state.paused;
+    $('pauseOverlay').hidden = !state.paused;
+    $('prompt').textContent = state.prompt || '';
+    renderClock();
+  }
+
+  function emit(name, detail) { window.dispatchEvent(new CustomEvent('hud:' + name, { detail })); }
+
+  function toggleMenu(id) {
+    if (id === 'pause') { state.paused = !state.paused; emit(state.paused ? 'pause' : 'resume'); }
+    else { state.openMenu = state.openMenu === id ? null : id; emit('menu', { id: state.openMenu }); }
+    render();
+  }
+
+  // ---- input ----
+  document.querySelectorAll('.medallion').forEach(btn => btn.addEventListener('click', () => toggleMenu(btn.dataset.menu)));
+  document.querySelector('[data-action="resume"]').addEventListener('click', () => toggleMenu('pause'));
+  document.querySelectorAll('.pause [data-action]').forEach(b => b.addEventListener('click', () => emit('pauseAction', { action: b.dataset.action })));
+  window.addEventListener('keydown', (e) => {
+    const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+    if (HOTKEYS[k]) { e.preventDefault(); toggleMenu(HOTKEYS[k]); return; }
+    // Demo only: 1–5 switch stacks.
+    const idx = '12345'.indexOf(e.key);
+    if (idx >= 0) LibraryHUD.setStack(Object.keys(STACKS)[idx], true);
+  });
+
+  // ---- clock ----
+  let last = performance.now(), minuteAcc = 0;
+  function tick(now) {
+    const dt = now - last; last = now;
+    if (!state.paused) {
+      state.runMs += dt;
+      minuteAcc += dt * GAME_MINUTES_PER_REAL_SECOND / 1000;
+      if (minuteAcc >= 1) {
+        const add = Math.floor(minuteAcc); minuteAcc -= add;
+        state.minute += add;
+        while (state.minute >= 1440) { state.minute -= 1440; state.day += 1; }
+      }
+      renderClock();
+    }
+    requestAnimationFrame(tick);
+  }
+
+  // ---- fit 1920x1080 to window ----
+  function fit() {
+    const s = Math.min(innerWidth / 1920, innerHeight / 1080);
+    $('hud').style.transform = `translate(-50%, -50%) scale(${s})`;
+  }
+  addEventListener('resize', fit);
+
+  // ---- public API for the game ----
+  window.LibraryHUD = {
+    state,
+    setStack(id, withDemoData) {
+      if (!STACKS[id]) return; state.stack = id; applyStack();
+      if (withDemoData) Object.assign(state, DEMO[id]);
+      render();
+    },
+    setRoom({ name, restored, total, tags }) {
+      if (name != null) state.room = name; if (restored != null) state.restored = restored;
+      if (total != null) state.total = total; if (tags) state.tags = tags; render();
+    },
+    setTime({ day, season, minute }) {
+      if (day != null) state.day = day; if (season) state.season = season; if (minute != null) state.minute = minute; renderClock();
+      document.getElementById('date').textContent = `Day ${state.day} · ${state.season}`;
+    },
+    setResources(obj) { Object.assign(state.resources, obj); render(); },
+    setBadge(menuId, count) { state.badges[menuId] = count; render(); },
+    setPrompt(text) { state.prompt = text; render(); },
+    setDifficulty(text) { state.difficulty = text; render(); },
+    setPaused(p) { if (state.paused !== !!p) toggleMenu('pause'); },
+    openMenu(id) { state.openMenu = id; render(); }
+  };
+
+  const qs = new URLSearchParams(location.search).get('stack');
+  LibraryHUD.setStack(STACKS[qs] ? qs : 'lodestone', true);
+  fit();
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

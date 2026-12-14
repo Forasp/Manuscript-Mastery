@@ -1,0 +1,88 @@
+schema: 2
+id: the-island-readers-book-three
+kind: book
+status: draft
+review: [orcadian-reader]
+title: "The Island Readers: Book III, for Scholars in Standards III and IV"
+spine: "ISLAND READER"
+author: "edited by Andrew Garson, M.A."
+date: { year: 1907, display: "Edinburgh, 1907" }
+
+stratum: 0
+class: 8
+division: 90
+mark: ISL
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [18.5, 12.5, 1.6]
+  mass_kg: 0.29
+  binding: "a house fair copy: plain sea-grey cloth over boards, the open-hand watermark in every leaf; set page for page as the original was, a school reader in red cloth printed at Edinburgh by Lyall & Moffat, with small wood-engraved pictures at the head of each lesson copied in fine line and the lessons numbered in the margin, and the owner’s name on the flyleaf set as the copyist’s italic line; ISLAND READER stamped in small plain capitals on the spine, the year larger at its foot, and the part numeral in roman on a small plate at the head of the spine; one pencil note in a margin, added in the house"
+  cover: "A plain board in sea-grey cloth with square corners, in the squat, stout proportions of a school reader, a little less new than its neighbours: the fore-edge faintly grey at one place a third of the way in, where the book has been opened to the same page. Stamped in small plain capitals: THE ISLAND READERS. Below, smaller: BOOK III. On the spine, ISLAND READER, and a small plate at its head with the part numeral. At the foot of the spine, larger than the rest, the year: 1907."
+  condition: sound
+  colour: "sea grey"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: flett-shelves
+tells: [imprint-checks]
+
+text: |
+  *On the flyleaf, in ink: M. Flett.*
+
+  *The Island Readers: Book III, for Scholars in Standards III and IV. Edited by Andrew Garson, M.A. With many pictures. Edinburgh: Lyall & Moffat, 1907.*
+
+  **To the Teacher.** The lessons in this book are about things the children of the islands can see from the school door. It is the Editor’s belief that a child who can read about a herring with understanding can read about anything, and that a child who has gutted one will understand it better than the Editor. The questions are to be answered aloud, and in sentences.
+
+  **Contents.** The Herring Comes North. The Peat Bank. The Old Man of Hoy. The Puffin. A Hudson’s Bay Boy. How a Boat is Built. The Seal on the Skerry. The Mail Steamer in a Gale. Harvest Home. The Long Light of June (verse). With other lessons, and exercises in spelling and in the use of capital letters.
+
+  **Lesson 3. The Herring Comes North.** Every summer the herring come round our coasts in shoals so great that the sea is silver with them. The boats go out in the evening and shoot their nets, and haul them in the grey of the morning, and come home low in the water. Then the women at the curing stations gut the fish faster than the eye can follow, and pack them in barrels with salt, and the barrels go over the sea to Germany and Russia.
+
+  Questions. At what time of day do the boats shoot their nets? Who guts the herring? Where do the barrels go? Have you ever seen a boat come home low in the water, and what did she carry?
+
+  **Lesson 9. The Peat Bank.** In May, when the weather is dry, the whole family goes to the hill to cast the peats. Father cuts them with the tusker, a long spade with a blade at the side, and the children lay them out on the heather to dry. In summer they are raised up on end in little heaps, and in autumn they are carted home and built into a stack by the door, and all winter the house smells of them.
+
+  Questions. With what tool are the peats cut? Why are they set up on end? Which is the hardest work at the peat bank? (The Teacher will find that every scholar has an opinion.)
+
+  **Lesson 12. The Old Man of Hoy.** On the west coast of Hoy, beyond the valley of Rackwick, a tall pillar of red sandstone stands in the sea a little way from the cliff. It is called the Old Man of Hoy, and it is taller than any church spire in the islands. The waves have been wearing at his feet for thousands of years, and in the end they will bring him down, but not in the lifetime of anyone now at school. The sailors passing look up at him as at a landmark, and the fulmars nest on his ledges as if he had been built for them.
+
+  Questions. Of what stone is the Old Man made? What are the waves doing to him, and why will they not finish the work soon? Which birds nest on his ledges? Why is he useful to a sailor passing the coast?
+
+  **Lesson 14. The Puffin.** In Orkney we call him the tammie norie. He wears a black coat and a white shirt, and his beak is painted like a fairground. He nests in a burrow in the turf at the top of the cliff, and he will bite your finger if you put it in, as many a boy has learned. In August he goes away to sea for the winter, and the cliff is quiet.
+
+  Questions. Where does the puffin nest? Why should you not put your finger in? What do we call the puffin in Orkney?
+
+  **Lesson 22. A Hudson’s Bay Boy.** Many a lad from these islands has gone out to Hudson’s Bay in the Company’s service. In the old days the Company’s ship took in water at Login’s Well in Stromness before she sailed. In the Bay country he learns to paddle a canoe, to walk on snow-shoes, and to bear a cold that freezes the rivers from bank to bank. He learns these things from the Cree people of the country, who are patient teachers and very skilful.
+
+  Questions. Where did the Company’s ship take in water? From whom does the lad learn to walk on snow-shoes? What would you miss most, if you went to the Bay?
+
+  **Lesson 24. How a Boat is Built.** The boatbuilder begins with the keel, a long timber laid on blocks, and sets up the stem and the stern-post at either end. Then the ribs are fixed, bent to their shape, and the planks are laid on one over another, each overlapping the last and fastened with copper nails, which is why such a boat is said to be clinker-built. Much of the wood comes from Norway, as it did in the days of the old Norsemen. Last come the thwarts, on which the rowers sit, and the tar, and the name painted on the bow.
+
+  Questions. What is laid down first? Why is such a boat called clinker-built? From what country does much of the wood come? What name would a fisherman give his boat, and why?
+
+  **Lesson 26. The Seal on the Skerry.** At low water the seals come out on the skerry to lie in the sun, grey and spotted and as fat as butter. Walk quietly along the shore and they will lift their heads and look at you with great dark eyes, as if you were someone they had been told about and did not think much of. Make a noise, and they slide into the sea, and come up farther off to stare at you again.
+
+  **Lesson 31. The Mail Steamer in a Gale.** On a day of wild weather the mail steamer leaves the pier at Stromness all the same, for the mails must go. Past Hoy Sound the sea rises, and by the time she is in the Pentland Firth she is climbing the waves and sliding down them like a cart on a steep brae. The passengers lie below and wish themselves on land, while the captain stands on the bridge in his oilskins and is perfectly cheerful. In the end she runs in under the shelter of the land at Scrabster, and the mails are put ashore with only a little of the sea in them.
+
+  Questions. Why does the steamer sail in bad weather? What does the captain wear on the bridge? Where are the mails landed? Between what lands does the Pentland Firth run?
+
+  **Lesson 33. Harvest Home.** When the last of the corn is cut and led into the stackyard, the farmer gives a supper to all who have helped, and this is called the harvest home. The long table is set in the barn, with broth and mutton and bannocks of bere meal, and the lasses carry the dishes while the lads pretend not to be hungry. After supper the fiddler plays, and the whole parish dances until the peats burn low. Then everyone goes home across the fields in the dark, and sleeps late in the morning.
+
+  Questions. Who is asked to the harvest home? What is eaten at the supper? Who plays for the dancing? Why is the stackyard a cause for rejoicing?
+
+  **Lesson 35. The Long Light of June.**
+  The sun in June is slow to go,
+  It lingers on the hill;
+  The boats come in, the kye are milked,
+  And it is daylight still.
+  They tell us in the South it’s dark
+  By ten, the summer through.
+  We pity them, and draw the blind,
+  And lie awake till two.
+
+  Questions. Why is it light so late in June in Orkney? What does the poet do at bedtime? Learn the verses by heart, and say them to the class.
+marginalia:
+  - hand: flett
+    after_paragraph: 12
+    text: "Read this one out in Standard IV and lost my place at the puffins. Tammie norie. I could say it yet, which is more than I can do for the sums."

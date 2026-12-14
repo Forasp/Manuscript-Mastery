@@ -1,0 +1,77 @@
+schema: 2
+id: which-god-is-which
+kind: book
+status: draft
+review: [egyptian-reader]
+title: "Which God Is Which: a Roll for Greek Boys at Ptolemais, Setting the Gods of Egypt beside Their Own"
+spine: "PTOLEMAIS"
+author: "Eumelos son of Dion, grammarian at Ptolemais"
+date: { year: -230, display: "Ptolemais Hermiou, c. 230 BCE", approx: true }
+
+stratum: 0
+class: 2
+division: 0
+mark: EUM
+form: s
+
+language: greek
+physical:
+  dimensions_cm: [26, 6, 6]
+  mass_kg: 0.3
+  binding: "none: twenty short school rolls of cream papyrus, each a few sheets pasted end to end, written in a large clear Greek book hand in columns, with a boy’s corrections squeezed between the lines in a smaller, quicker one; each rolled on itself, without a rod, and held with a small bronze clasp; a papyrus sillybos hanging from the first reads PTOLEMAIS for art, and each roll’s numeral is written on its own sillybos"
+  cover: "Four short rolls of cream papyrus, the fibres showing as fine criss-cross lines, each rolled tight on itself and held round the middle with a small bronze clasp. From the end of each hangs a little tag of papyrus, a sillybos, with a few Greek letters on it in black ink. Where the outer turn has worked loose, the large, clear, upright letters of a schoolroom copy show, with smaller, hurried letters crowded in between the lines."
+  condition: worn
+  colour: "cream"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: tablet-vault
+tells: [imprint-checks]
+
+text: |
+  Eumelos son of Dion, grammarian, to the boys of the school at Ptolemais: copy this roll in your best hand and know it by the month of Mecheir. You live among the Egyptians, and you will be asked which of their gods is which of ours. Here is what the Greeks have said since Herodotos, who went up the river and asked.
+
+  Amun is Zeus. Both are kings among the gods; both have a great house at a Thebes, ours in Boeotia and theirs up the river; and the Greeks of Kyrene have long called the god of the desert oracle Zeus Ammon, and given him a ram’s horns. *Note:* my nurse, who is old now and sits in my porch while you copy, says that Amun keeps out of sight, and Zeus does not.
+
+  Thoth is Hermes. Both write, both carry the words of the gods, both are clever, and both are to be thanked before an examination. *Note:* my nurse says Thoth is Thoth, and Hermes is a Greek, and that I should have asked her before I wrote it down.
+
+  Bastet is Artemis. Herodotos says so, and her great house is at Bubastis in the Delta, which he describes with some feeling. Both are guardians of women and of the young, and both are fond of the open air. *Note:* my nurse says that Bastet is a cat, and that a cat is not a huntress but a householder, who keeps her own counsel. She would not have it that Artemis keeps a hearth.
+
+  Ra is Helios. Both are the sun, and the Greeks call Ra’s city in the north Heliopolis, the city of the sun, and have done since they first came. *Note:* my nurse says that Ra goes in a boat and Helios in a chariot, and that anyone who has been on the river knows which is the more comfortable.
+
+  ---
+
+  Ptah is Hephaistos. Both are the gods of those who make things, and both have their great houses in old cities, his at Memphis. *Note:* my nurse asked whether Hephaistos is lame. I said that he is. She said that Ptah is not, and stands very straight, wrapped close like a man in a cold wind, and she would be obliged if I did not lame him.
+
+  Hathor is Aphrodite. Both are goddesses of beauty, of dancing and of brides, and both are glad of music and of wine. The Greeks call Hathor’s city in the north Aphroditopolis, and have done so for a long time. *Note:* my nurse says that Hathor is also, when she pleases, a cow, a fine one, and that this is not a thing to leave off a roll.
+
+  Neith is Athena. Both are armed and unwed, and both are weavers. Neith has a bow and crossed arrows; Athena a spear and a helmet; and the people of Sais in the Delta, Neith’s city, say they are cousins of the Athenians. *Note:* my nurse says nothing of Neith, who belongs to the Delta, as she belongs here. She said: ask someone from Sais.
+
+  Khonsu is Herakles, the Greeks say, at Thebes in the south, where his house stands within the great enclosure of Amun. Both are young, both are strong, and both are called upon by those in trouble. *Note:* my nurse asks why the Greeks give a club to a god who walks the sky with the moon on his head. I said that I did not know. She said that was the first honest note I had made.
+
+  Imhotep is Asklepios, at Memphis, where the priests keep his house and the sick come to it. He was a healer in old time, and the Greeks say that Asklepios was one also. *Note:* my nurse says that you do not thank either until the fever is down. That, she says, is manners, and manners are the same in both languages.
+
+  ---
+
+  Horus is Apollo. Both are young, both are bright, and both see a long way; the Greeks call the falcon’s city up the river Apollonopolis. *Note:* my nurse says Horus is a falcon, and Apollo a young man with long hair. She asked which I would rather have looking down at me from a height. I said the falcon. She said: there you are.
+
+  Osiris is Dionysos, as Herodotos says. Both are gods of things that grow, the barley and the vine, and both have their mysteries, of which a schoolboy does not write. His great house at Abydos is a morning’s walk from here. *Note:* my nurse says that Osiris does not dance. I said that Dionysos does not always dance either. She said: then he is not Dionysos, is he? I have not yet decided which way she meant it.
+
+  Isis is Demeter. Both are mothers, both went searching in grief, and both are thanked for the grain. *Note:* my nurse says that Isis is Isis. She says that the Greeks of Alexandria have learned to call her so, by her own name, in her own house there, and that they are the better for it. This is true, and I have no answer to it.
+
+  Min is Pan, the Greeks say, at the city up the river they call Panopolis, where Min’s great house stands. Both are gods of wild places and of what grows, and both are honoured by those who travel the desert roads. *Note:* my nurse says that Min stands upright with one arm raised and lettuces beside him, and that she would like to see Pan do that.
+
+  Mut is Hera, some say, since Mut is the great mother at Thebes, who sits beside Amun, and Hera is the wife of Zeus. *Note:* my nurse says that Mut sits on the same seat as Amun and has never been known to throw anything at him. I said that I would not write that down. She said I had.
+
+  You who miss a pair in the examination will copy this roll again on the left half of a slate, the Greek name first and the Egyptian second. A boy who writes the Egyptian first will be sent to my nurse, who will correct him in a language that he cannot yet spell. The boy with the best hand will be thanked in the margin. He is not to be told which of you it is.
+
+  ---
+
+  Serapis I set beside nobody. The first king Ptolemy gave him to both peoples at once, Greek and Egyptian, and a god given to both at once has no need of a second name. Copy his name once, in the margin, and go on.
+
+  One of you asked whether Zeus will mind being Amun. I said he has never said. Another asked whether Amun minds being Zeus. I said that I would ask my nurse, and I did, and she said: ask Amun. Write that down in your own hand, and do not show it to the priests.
+
+  The Egyptians on the other side of the street, the linen-weavers and the families of the temple, do not agree with this roll, or do not mind it. When you boys go past saying it aloud, their children walk behind you and say each pair back the other way round: Hermes is Thoth, Zeus is Amun. Do not be cross with them. It is a fair answer, and better pronounced than yours.
+
+  I told my nurse, when I was your age, that the gods of the Greeks and the gods of Egypt are the same gods under two names. She said: you may set two lamps on one table, and they will light the same room, and that does not make them one lamp. She would not let me put this first. Learn the roll. Then go across the street and ask.

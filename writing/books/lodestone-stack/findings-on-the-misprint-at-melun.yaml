@@ -1,0 +1,81 @@
+schema: 2
+id: findings-on-the-misprint-at-melun
+kind: book
+status: draft
+title: "Findings of the Commissioners on the Misprint at Melun"
+title_original: "Constatations des commissaires sur la coquille de Melun"
+spine: "MELUN"
+author: "Commissioners named by the Board of Directions"
+date: { year: 1803, display: "Paris, October 1803" }
+
+stratum: 4
+class: 3
+division: 10
+mark: MEL
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [24, 16, 0.3]
+  mass_kg: 0.04
+  binding: "a thin report in a dark blue paper wrapper, stitched, the Board's brass compass-rose eyeleted to the front with its north-east-by-east point picked out; MELUN printed on the wrapper's spine-fold; the fold faintly magnetic, filings along it in a feathered line; the part number in arabic on a small paper plate at the head of the fold"
+  cover: "A thin stitched report in a dark blue paper wrapper, flat and clean, as if it had been filed and never taken out. The Board's small brass compass-rose is fixed to the front by an eyelet, its north-east-by-east point bright. Printed below it: CONSTATATIONS, and in smaller type, Melun. A fine feathered line of filings clings along the fold."
+  condition: sound
+  colour: "dark blue"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: possesses
+    trigger: carry
+    ends: counter:quell
+    note: "It would like you to go back the way you came, and not mention it. Quelled, it is a report."
+yield: { read: 2, shelve: 1 }
+room: lodestone-stack
+found_in: music-room
+tells: [possesses]
+
+text: |
+  **FINDINGS** *on the Misprint at Melun. Paris, October 1803.*
+
+  *The facts.* Thursday 16 June. The sheet at Melun read: *Go out to the east meadows at six. Cut the hay. Be home by dark.*
+
+  The town walked east beside the Seine with its scythes, and found no meadows.
+
+  It came home by dark, as the sheet directed, without hay.
+
+  *Evidence of the mayor.* The mayor of Melun read the sheet aloud in his kitchen, as is usual, and again in the square. He heard no fault in it, and says so. He walked east with the rest at six, in good order, carrying his own scythe. Asked at the third mile whether he knew the ground, he answered that the sheet knew it. The commissioners find this a reasonable answer.
+
+  *Evidence of the miller at the bridge.* The miller saw the town go by, some four hundred persons, in files of six. They were civil and spoke little. One child asked the way to the hay and was told, kindly, to keep walking. The miller thanked them as they passed, as he is directed to thank those who pass.
+
+  *Of the road.* The east road follows the Seine for two leagues and then turns off toward the woods. There are fields beside it, but they are the farmers’ own, and in barley. No hay is cut there, and none was asked for. The town looked at the barley as it went by and did not remark on it.
+
+  *Of the noon.* At noon the town sat down by the river and ate what it had brought. The bread was at the usual price. Nobody remarked on the want of meadows, for nobody had been directed to. At the sheet’s last direction the town rose, and turned, and went home along the same bank.
+
+  *Of the press at Melun.* The sheet is printed each evening at Melun from the copy that comes down from the Board, and is read in the kitchens at dawn. The press-room is clean, and its stock is in order. It has printed the sheet for many years without an error that anyone noticed. The commissioners found nothing to be said against it.
+
+  *Finding the first.* The meadows of Melun lie west.
+
+  *Finding the second.* The town did as it was directed, neatly.
+
+  *Finding the third.* The copy that left the Board read east. The press at Melun set what it was sent.
+
+  *Finding the fourth.* The fault is one word, the clerk’s.
+
+  *Finding the fifth.* No person was hurt, or lost, or kept from his dinner. The town was a little browner, and some feet were washed twice. The commissioners find this the whole of the damage.
+
+  *Finding the sixth.* The error was not noticed at the time by anyone in Melun, and the commissioners do not find that it ought to have been. A sheet is not read for its mistakes; it is read for its hours. The hours were kept.
+
+  *Of the clerk.* The clerk has served the Board nineteen years and was never before found in error. He was asked to attend, and did so, and says that he is sorry for the trouble to Melun. The commissioners thank him for saying so. He is in good health.
+
+  *Of the hay.* The hay stood in the west meadows on the Thursday, uncut, and took no harm from the one day. The grass was dry on the Friday, and went into the barns by evening. The yield is entered in the Melun register and is found to be ordinary.
+
+  *Directions.* Give the clerk other work, with thanks.
+
+  Cut the hay on Friday, in the west meadows.
+
+  Melun is not to speak of the Thursday again.
+
+  *Of the copies.* Fifty copies of these Findings are to go to the towns that take a sheet, to be kept, not read aloud. The Board’s clerks are to read each sheet over before it leaves the Board, once, for one word. The word is to be checked against the map.
+
+  *To the reader.* Fold these up. Do not mention them. The Board thanks you.

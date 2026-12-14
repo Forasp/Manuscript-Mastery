@@ -1,0 +1,218 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_Bookcase_KeepersQuarters_2_Oversize_Back",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.410033,
+        0.8975,
+        0.016
+      ],
+      "pos": [
+        -0.017828,
+        1.1075,
+        -0.016
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_KeepersQuarters_2_Oversize_Plinth",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.410033,
+        0.105,
+        0.277526
+      ],
+      "pos": [
+        -0.017828,
+        0.105,
+        -0.277526
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_KeepersQuarters_2_Oversize_Shelf0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.410033,
+        0.0125,
+        0.211166
+      ],
+      "pos": [
+        -0.017828,
+        0.2225,
+        -0.231166
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_KeepersQuarters_2_Oversize_Shelf1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.410033,
+        0.0125,
+        0.211166
+      ],
+      "pos": [
+        -0.017828,
+        0.715,
+        -0.231166
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_KeepersQuarters_2_Oversize_Shelf2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.410033,
+        0.0125,
+        0.211166
+      ],
+      "pos": [
+        -0.017828,
+        1.2075,
+        -0.231166
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_KeepersQuarters_2_Oversize_Shelf3",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.410033,
+        0.0125,
+        0.211166
+      ],
+      "pos": [
+        -0.017828,
+        1.4775,
+        -0.231166
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_KeepersQuarters_2_Oversize_Shelf4",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.410033,
+        0.0125,
+        0.211166
+      ],
+      "pos": [
+        -0.017828,
+        1.7475,
+        -0.231166
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_KeepersQuarters_2_Oversize_SideL",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.200064,
+        1.2,
+        0.354886
+      ],
+      "pos": [
+        0.59227,
+        1.2,
+        -0.354886
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_KeepersQuarters_2_Oversize_SideR",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.182237,
+        1.2,
+        0.425244
+      ],
+      "pos": [
+        -0.610097,
+        1.2,
+        -0.425244
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_KeepersQuarters_2_Oversize_Top",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.410033,
+        0.1975,
+        0.316313
+      ],
+      "pos": [
+        -0.017828,
+        2.2025,
+        -0.316313
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

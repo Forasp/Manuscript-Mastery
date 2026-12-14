@@ -1,0 +1,71 @@
+schema: 2
+id: letters-from-the-minesweepers-2
+kind: book
+status: draft
+review: [orcadian-reader]
+title: "Letters from the Minesweepers, and the Answers from Home, 1915–1917, Part II: 1916"
+spine: "MINESWEEPER"
+author: "Magnus Halcro, Deck Hand, R.N.R., and Barbara Halcro, Stromness"
+date: { year: 1916, display: "at sea, and Stromness, 1916" }
+
+stratum: 0
+class: 9
+division: 47
+mark: HAL
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [20, 13, 1.4]
+  mass_kg: 0.3
+  binding: "a house fair copy: plain sea-grey cloth over boards, the open-hand watermark in every leaf; set page for page as the originals were, his letters on Navy-issue paper with the censor’s stamp reproduced at each head, hers on lined notepaper from the shop, set in the order they were written and answered; MINESWEEPER stamped in small plain capitals on the spine, the book’s year larger at its foot, and the volume numeral (II.1 to II.19) on a small plate at the head of the spine"
+  cover: "A plain board in sea-grey cloth, new, with square sharp corners, the second of three alike. Stamped in small plain capitals: LETTERS FROM THE MINESWEEPERS. Below, smaller: AND THE ANSWERS FROM HOME. On the spine, MINESWEEPER, and at its foot, larger than the rest, the year: 1916."
+  condition: pristine
+  colour: "sea grey"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+set: { id: letters-from-the-minesweepers, index: 2, of: 3 }
+room: flett-shelves
+tells: [imprint-checks]
+
+text: |
+  *The second book, 1916. Between his letter of 24 March and hers of 16 April he was at home on leave, and they talked instead of writing.*
+
+  *At sea, 15 January 1916.* Dear Babs, I am rated second hand now, which is a shilling a day more and a great deal more shouting. Ice on the gear every morning this week, and the Lewis man chipping it off and singing to it as if it were a cow. Tell Father the skipper asked after him by name, which from a Buckie man is near a speech. Your brother, Magnus.
+
+  *Stromness, 29 January.* Dear Magnus, second hand! Father has told the whole street, and half the Fleet. The doctor says he is to keep in by the fire with his chest, so I have the shop to myself, and sailors buying stamps one at a time. One petty officer off the big ships has bought a stamp every day this week. Your sister, Babs.
+
+  *Stromness, 12 February.* Dear Magnus, the petty officer is away on a course, and in his place a signalman buys the stamps, and blushes. Father sat up the whole of Tuesday and told the doctor he was perfectly well, and the doctor wrote it in his book and said nothing, which is how one handles Father. Mrs Tulloch has knitted you a flannel belt, and I am to say it is not to be worn outside. Your sister, Babs.
+
+  *At sea, 20 February.* Dear Babs, tell your petty officer that stamps come in books. Nothing here the censor would pass, only sweeping, and the sea the colour of a slate roof, and the mate’s soup, which has been the same soup since Christmas, with things added. Mind Father keeps in. Your brother, Magnus.
+
+  *Stromness, 8 March.* Dear Magnus, coal is dear and peats are dearer, and Father says it was never so when he was young, which is what he says. The hens are laying again and I am selling eggs to the sailors at a price I would not tell the minister. Bella Swanney is married to a Kirkwall plumber, quietly, and the whole town knew by dinner-time. Your sister, Babs.
+
+  *At sea, 24 March.* Dear Babs, leave granted in April, a week, coming by the mail steamer if she sails. Tell Father I will want to see the boat before anything, and then the shop, and then my dinner, and he can choose the order. Your brother, Magnus.
+
+  *At sea, 24 March, on the back of the same sheet.* Dear Babs, I am to be put ashore on the Wednesday if the mail steamer sails, and the mate has given me a list for the town, which is mostly tobacco and one book of the sort with pictures. The skipper has said ten words to me about my leave, and I am keeping them. Tell Father not to come down to the pier in an east wind, for I will find him in any case. Your brother, Magnus.
+
+  *Stromness, 16 April.* Dear Magnus, the house is very quiet with you gone back. Father walked down to the noust every day you were here and has not been since; he says the boat knows the difference. Mind you eat the bannocks before the mate finds them. Your sister, Babs.
+
+  *At sea, 9 May.* Dear Babs, the mate found them. He says your bannocks are the best thing that has come aboard since the war began, and he is now kinder to me than is natural. We are back at (a word struck out by the censor), sweeping the same water as before, as if somebody keeps dropping things in it. Your brother, Magnus.
+
+  *At sea, 30 May.* Dear Babs, the skipper has taught me to splice, which he did without a word, taking the rope out of my hands twice to show me and giving it back the third time without looking. The Lewis man says it is the highest honour the skipper has paid anyone since the war began. I have made four eyes and a short splice, and the mate says they will hold, which from him is a medal. Your brother, Magnus.
+
+  *Stromness, 20 June.* Dear Magnus, the long light is here and the town does not go to bed. The sailors gave a concert in the Town Hall, with a stoker who plays the fiddle better than anyone in Orkney, and I am not to say so in Orkney. The petty officer has walked me home from the hall twice, which is all you are getting. Your sister, Babs.
+
+  *Stromness, 14 July.* Dear Magnus, the Work Party has sent a great box to the Fleet, socks and mufflers and a dozen pairs of mittens, and I packed half of it myself and put a note in every pair, which the Secretary says is not the rule. The minister preached on patience, and Father said afterwards that the minister has never waited on a herring in his life. Father has begun to say the war will be over by the harvest, which is what he said last harvest. Your sister, Babs.
+
+  *At sea, 14 August.* Dear Babs, two hot days together, and the hands over the side swimming in the dinner hour, the Lewis man too, though he swims like a dropped bag. Seals came to look at us. I would give a month’s pay to be at the lines off the Kame with Father in the bow, and that is not complaining, only a fact. Your brother, Magnus.
+
+  *Stromness, 30 August.* Dear Magnus, Father let me take the boat out to the Holms on Sunday, and sat in the stern telling me everything I was doing wrong, which was a great deal, and all of which I was doing the way you do it. She handles like a cow, he says, but a willing one. We came home with six saithe, and he told the whole street that I had caught them. Your sister, Babs.
+
+  *Stromness, 25 September.* Dear Magnus, Father is at the window mending creels for the Ness men, and says it is the first useful thing he has done since spring. We are out of everything in the shop but string and patience. The Work Party starts again next week. I am to knit for the Fleet and not only for you, they say. Your sister, Babs.
+
+  *At sea, 20 October.* Dear Babs, the dark comes early now, and the watch below goes to bed with their boots on out of habit. The Lewis man has bought a mouth-organ off a Peterhead boat and has learned three tunes, one of them twice a night. The skipper has not objected, which the mate says is the nearest thing to an order. Send wool for a second muffler, and say nothing to Father about the sea in this month. Your brother, Magnus.
+
+  *Stromness, 12 November.* Dear Magnus, the first snow came on Sunday and lay till dinner-time, and the boys have not forgiven it. Coal is dearer again; Father says he will burn the boat before he burns another sack at that price, and then goes down to the noust to look at her and comes home quiet. Bella Swanney is back on a visit from Kirkwall with a new hat and a new voice. The wool goes off on Tuesday. Your sister, Babs.
+
+  *At sea, 5 December.* Dear Babs, the wool came, and the muffler is half done, in a stitch the Lewis man says is Hebridean and the mate says is a mistake. The skipper has had a letter from his wife at Buckie, and has said so aloud, which is an event. We are promised a day in harbour for the boiler, and I will write from there. Tell Father I have not forgotten the boat, and tell the hens I have not forgotten them either. Your brother, Magnus.
+
+  *At sea, 21 December.* Dear Babs, no leave this Christmas; the skipper says spring. The mate has promised a duff, and the Lewis man has promised to sing, and we have all promised to eat the one and bear the other. Tell Father a happy New Year from his son, and that I mean to fish again when this is done, with him in the bow. Your brother, Magnus.

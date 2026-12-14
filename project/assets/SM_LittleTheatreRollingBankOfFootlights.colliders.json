@@ -1,0 +1,71 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_LittleTheatreRollingBankOfFootlights_0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.863206,
+        0.083214,
+        0.259803
+      ],
+      "pos": [
+        -2.7e-05,
+        0.083924,
+        0.000434
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_LittleTheatreRollingBankOfFootlights_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.866549,
+        0.081929,
+        0.260422
+      ],
+      "pos": [
+        0.000243,
+        0.251635,
+        -9.9e-05
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_LittleTheatreRollingBankOfFootlights_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.835744,
+        0.083098,
+        0.147908
+      ],
+      "pos": [
+        -0.000973,
+        0.416894,
+        -0.00129
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+schema: 2
+id: a-history-of-the-grande-fabrique
+kind: book
+status: draft
+title: "A History of the Grande Fabrique of Lyon, by a Master Who Weaves"
+title_original: "Histoire de la Grande Fabrique de Lyon, par un maître qui tisse"
+spine: "FABRIQUE"
+author: "Étienne Morand-Vaudray, master-worker in silk"
+date: { year: 1787, display: "Lyon, 1787" }
+
+stratum: 0
+class: 9
+division: 20
+mark: MOR
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [19, 12, 2.5]
+  mass_kg: 0.35
+  binding: "each volume an octavo in pasteboard covered with a figured silk offcut, pale blue flowers on cream, the corners worn through to the board; FABRIQUE on a paper label, and the part numeral in roman on a small plate at the head of the spine"
+  cover: "Pasteboard covered in a scrap of figured silk: small pale blue flowers with curling stems on a cream ground, the weave catching the light as the book turns, the silk frayed and worn through at every corner to grey board. The pattern runs off the edge at one side, as if the offcut were cut from the end of a much larger piece. A small paper label, inked in a careful upright hand: FABRIQUE. A plate at the head of the spine with the part numeral."
+  condition: worn
+  colour: "pale blue on cream"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: chronicle-stacks
+tells: [imprint-checks]
+
+text: |
+  The merchants have written three histories of the Fabrique, and in all three the cloth weaves itself. A drawloom wants a master, a journeyman and a drawboy, and the drawboy is ten and sings, badly, to keep the count. I have been that boy. The merchants’ histories do not mention him, so I begin with him.
+
+  He stands at the side of the loom with the cords of the simple in his two hands, and pulls the lashes the reader has tied, one after another, so that the warp rises in the shape of a flower. A brocade of six colours wants some thousands of pulls in a day. The pattern is in the design, the merchants say. It is in his shoulders.
+
+  A weaver’s day begins at five and ends when the light does, and in winter a little after, by a lamp that the rule forbids us to burn over the silk for fear of fire. The same rule requires us to keep the loom going until the bell, for fear of idleness. We keep the lamp a long arm from the silk and put it out when the inspector’s step is on the stair, and weave the rest in the dark by the feel of the thread. A good master can tell the hour by the colour of a warp.
+
+  ---
+
+  Silk came to Lyon first as a thing to be sold, at the fairs, from Italy. Then the King gave letters, in 1536, to two merchants out of Piedmont, who brought their looms and their weavers. The merchants’ histories say the Fabrique was born of the King’s letters. It was born of those weavers, whom the letters do not name.
+
+  We are one community, masters and merchants together under one rule, and that is our trouble. A master owns his looms, four perhaps, in his own rooms in Saint-Georges, with his wife at one of them. The merchant owns the silk, the design and the buyer. The master owns the knowledge of how a thing is woven, and sells it by the aune.
+
+  A master’s wife is the other half of the house. She winds the silk from the skein to the bobbin, dresses the warp, and keeps the book, since a man who can weave is seldom a man who can reckon. In Saint-Georges it is the wives who know what every shop owes and to whom. Ask a master the price of a damask and he will look at his wife.
+
+  The silk comes to us in skeins from the throwsters of Piedmont and the Vivarais, and the merchant weighs it out to the master at his counting-house and weighs back the cloth. The master is allowed a waste, so many ounces in the pound, for what the shuttle drops. Every master in Saint-Georges has been accused of eating his waste, and every merchant of weighing with his thumb. Both are true in a measure, which is why the scales are kept locked.
+
+  In 1744 the merchants got a new rule from the King’s council. It forbade a master to weave on his own account, or to sell his own cloth, and made him a merchant’s man by law, as he had been by debt. To draw up the rule the King had sent us an inspector, a clever man from Grenoble who made mechanical ducks.
+
+  ---
+
+  The masters stopped the looms that August and went down into the town, and my father carried me on his shoulders so that I should see it. For some days the masters held the streets, and the merchants signed what they were told, and the inspector left Lyon dressed as a friar. In the spring the soldiers came. The rule came back with them.
+
+  The merchants keep designers, who paint a peony on squared paper and are paid as painters. The reader ties the painting into the simple, cord by cord, and is paid as a labourer. I have seen a designer’s peony come off the loom with a petal the reader added, because the first was wrong. The designer signed it.
+
+  Every spring the merchant sends a sample of the season to Paris: a hand’s breadth of each pattern, pinned in a book. The buyer chooses from the hand’s breadth, and the master is made to weave sixty ells exactly like it. The sample was woven by the best journeyman in the town, on the best silk, on a Sunday, with no order waiting. It is not to be matched, and we are fined for not matching it.
+
+  In my father’s day the Fabrique wove the hangings for a prince’s bed: forty ells of cloth of gold on blue, with a pattern that took the reader nine months to tie. The prince slept under it one winter at Versailles. When he went out of fashion the bed was burned for the gold, and my father, who had woven every ell of it, heard the news from a stranger in the market.
+
+  When a prince dies at Versailles, Lyon goes hungry. The court is put into black for half a year, nobody orders figured silk, and the looms stand. No courtier prays for the health of princes as the masters of Saint-Georges do. We know the age and the cough of every one of them.
+
+  The dyers keep their sheds on the river bank below the Hôtel-Dieu, and their hands are the colour of what they last dipped. A weaver may tell a dyer in the street by his wrists. The scarlet is the dearest and the black the surest, and a master who spoils a length of scarlet by weaving it damp is spoiled with it. The dyers say the water of the Rhône takes the colour, and the water of the Saône, which is slower, takes the dyer’s word.
+
+  The journeymen keep a brotherhood of their own, which the merchants call a cabal and the Consulate forbids, and which the masters, who were journeymen once, do not see. A man new in town is found a bed, a dinner and a loom by it, and is given a name that he keeps until he leaves. Mine was Petit-Chant, for the singing. I have been a master since and have not been called it to my face, though I have heard it said behind a loom.
+
+  ---
+
+  Last August we asked for two sous more on the aune, which is not much on an aune and a great deal on a year. The masters stopped the looms again, and the hatters, who have their own grievance, came out with us. The Consulate granted the two sous in a day. It was enough to get us back to the looms.
+
+  Then the soldiers came from outside the town, and the two sous were taken back, and three men were hanged for it. The merchants’ history of that week, which I have read, gives their names wrong. I have written them right on the last leaf of this book, where a merchant will not look.
+
+  The inspector with the ducks also built a loom that wanted no drawboy, worked by a roll of pierced paper on a drum. The masters would not have it and the merchants would not pay for it, and it was never set to work. That is the one thing on which the Fabrique has ever agreed.
+
+  The boy who draws for me now is my sister’s son. He is ten, and sings the old count worse than I did, and keeps it better. He asked me yesterday who invented the drawloom. I told him nobody did, and a thousand people did, and that he is one of them, and to mind the third cord.

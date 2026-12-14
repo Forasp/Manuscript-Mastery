@@ -1,0 +1,78 @@
+schema: 2
+id: the-office-book-of-the-master-of-the-revels-2
+kind: book
+status: draft
+title: "The Office-Book of the Master of the Revels, under the Commonwealth and His Highness, Part 2: His Highness’s Revels"
+spine: "REVELS"
+author: "Matthew Elkington, Master of the Revels"
+date: { year: 1654, display: "London, 1654–1655" }
+
+stratum: 2
+divergence: { year: 1642, point: "Parliament never closes the playhouses, and the London stages play on through the Commonwealth." }
+class: 7
+division: 70
+mark: ELK
+form: q
+
+language: english
+physical:
+  dimensions_cm: [24, 18, 2.4]
+  mass_kg: 0.62
+  binding: "the second of four quarto office-books in rough brown calf over pasteboard, much rubbed, the brass corner gone from the lower fore-edge, the leaves ruled in columns for the date, the house, the play, the fee and the alterations; REVELS in blind on the spine, and the volume number (2.1 to 2.20) in arabic on a small plate at the head of the spine"
+  cover: "A plain quarto in rough brown calf, rubbed smooth and dark along the fore-edge where it was opened most, and paler in a square on the front board where something flat once lay on it in the sun. The brass cap of the lower corner is gone, and the pasteboard there has frayed into soft grey layers. On the spine, in blind, legible only slantwise to the light: REVELS. A small paper plate at the head of the spine, the number inked in."
+  condition: worn
+  colour: "brown"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-office-book-of-the-master-of-the-revels, index: 2, of: 4 }
+room: little-theatre
+tells: [imprint-wrong]
+
+text: |
+  *The second book of the office, begun at Lady Day 1654, the first year of His Highness the Lord Protector, whose Master of the Revels I now am, by a new patent with a larger seal and the old fee.* The officers in plain coats sit for His Highness’s Council now. Their coats are better. They read the same column.
+
+  *April the 20th.* Allowed, for the Blackfriars, a comedy called *The Exciseman’s Wedding*, by Mr Dimmock, the fee two pounds, in Master Ashlin’s small hand. Struck out: two oaths, and every jest at the excise but one. I let one stand. The house has paid the excise on its candles all winter, and is owed a jest.
+
+  *May the 12th.* Allowed, for the Red Bull, a play of the late fights with the Dutch, called *The Gabbard Fight*, the fee two pounds, Master Thorley’s hand. Struck out: the name of a Dutch admiral, who is living, and is now Admiral Kees. Also a direction that a cannon be fired from the stage. I have no authority over gunpowder, and wrote in all the same: *let it be fired in the yard*.
+
+  *June the 14th.* Allowed, for the Red Bull, a revival of *The Ferrara Widow*, the fee ten shillings, Master Thorley’s hand as before. Struck out: the nine oaths of its first year, which the house had put back in the long winter, supposing the office to have forgotten. The office does not forget oaths. It had them in the margin of the old book, nine and a tenth, the tenth being one the boy added for the yard.
+
+  *August the 2nd.* Allowed, for the Cockpit, a jig of a tinker and a sieve, by Mr Dimmock, the fee five shillings. Struck out: nothing. The tinker mends the sieve, and it is the sieve that has the last word. I am told the Cockpit turned a hundred away at the door on the strength of it, which the office is told as the price of a jig is told, as a thing to be entered in no column.
+
+  *November the 11th.* Received of Mr Pashley, for the Blackfriars, his first play to the office, a comedy of a country attorney and a hen. The persons are an attorney, his wife, a hen, a constable and a Dutch farmer, who is a harmless man. Struck out: a jest against the Dutch, now that the peace is made, and a jest against the peace. Returned, with a note that I should be glad to read the second act in the same spirit.
+
+  ---
+
+  *Of my clerk.* Josias Tolly reads the plays aloud to me in the afternoons, every part in the one voice, so that I hear the words and not the player. He reads the ladies as flatly as the dukes, and an oath in the same tone as a stage direction. That is the whole use of him, and it is a great use. A play read well cannot be judged.
+
+  *February the 2nd, 1655.* The company of the Blackfriars is entered on His Highness’s household books as His Highness’s Servants, with red cloth for a coat each year. Their plays come to me as before, at the fee as before. The first to come since was the first I have ever been sent with a note asking me to read it kindly. I read it as before.
+
+  In March the office was asked for a play at Whitehall, for His Highness’s household, of no more than an hour, with nothing in it about a crown, a ship or a Parliament. That left an old comedy of Mr Turvey’s, of a miser and his well. His Highness’s Servants gave it in a long room, the consort behind a screen. I did not see who laughed. I heard the room do it.
+
+  *April the 14th.* Petition of Master Ashlin, book-holder of the Blackfriars, that the allowed books be returned to the house within the week and not the month, the players being left to wait for their own parts. Allowed, and entered in the margin of the office’s order of working. Josias had the books out in three days, an hour to a book, and says it is the first time in his life that he has been thanked in a doorway by an actor.
+
+  *May the 8th.* A new play for His Highness’s Servants, *The Vintner’s Daughter*, by a Mr Leigh, allowed at the fee of two pounds. Struck out: a line in which the daughter says the whole kingdom has gone to the dogs. I let stand the next, in which a dog says it has not. The red coats have not yet come from the draper, and the Servants played the first night in their old ones, which, I am told, are the better coats.
+
+  ---
+
+  *June the 6th, 1655.* Petition of the sharers of the Cockpit. The boy who plays the Lady in *The Careful Bridegroom* has broken his voice in the middle of the run: might the Lady be dumb for the rest of the month? Allowed. The office has no rule against a dumb lady, and the play is the better for one oath fewer.
+
+  *September the 18th.* Refused, entire, a comedy of the Parliament that was dissolved, in which the Members are put out of a tavern by the vintner for not paying their reckoning. The author pleads that the vintner is the hero. I told him the vintner was not the difficulty.
+
+  At Michaelmas, the half-year: plays read, thirty-one; allowed, twenty-nine; refused, two. The two were the Parliament that was dissolved, and a tragedy with a duke in it that the author swore was not about anyone. I told him there is nobody about whom a duke is not. It is a lean half-year, Josias says, but a clean one.
+
+  *Of fees.* A new play, two pounds. An old play revived, ten shillings. An alteration, ten shillings. A jig, five. A house’s licence for the year, ten pounds, which the sharers pay at Lady Day with the faces of men paying a surgeon. The office lives on its fees as a mill lives on its stream. In a dry year the miller goes short.
+
+  ---
+
+  The elder of the officers came up the stair in October to ask whether the music between the acts wants allowing. I told him the office reads words, and a tune has none. He seemed relieved. He said he had lately taken up the bass viol himself, at home, and had been wondering about it on his own account.
+
+  *November the 20th.* The elder of the officers has returned, in his plain coat, with a bass viol under his arm, and played the office a tune in the Master’s room that he said he had been practising. It was a slow tune and not a bad one. Josias, who was told to take no notice, took notes on it. The office has no rule about tunes, I told them both, and they went down the stair at once, as men go who have found a rule they like.
+
+  *December the 1st.* Allowed, for the Blackfriars, a pastoral called *The Shepherds of Thame*, by Mr Pashley, the fee two pounds. Struck out: nothing whatever. It is the first book I have sent back clean since I came to the office, and I sent Josias round to the author’s lodging to ask whether he was well.
+
+  *December the 20th.* Petition of the Servants for the Christmas week: that they may play through it as through other weeks. Allowed, the office keeping no calendar but its fees. I added only that the houses be shut upon the day itself, for the sake of the sharers’ wives, who have a claim on it. The sharers wrote back that the wives had been consulted, and had agreed, on condition of a goose.
+
+  His Highness’s arms on the new patent are larger than the Council’s were, and the wax is redder. I have put it in the drawer with the old one. The plays come up the stair as they did, in the same hands, with the same oaths in them, and go down again lighter by the same lines. A government, I find, is the thing that changes the seal.

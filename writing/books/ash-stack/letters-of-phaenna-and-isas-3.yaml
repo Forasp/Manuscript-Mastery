@@ -1,0 +1,76 @@
+schema: 2
+id: letters-of-phaenna-and-isas-3
+kind: book
+status: draft
+title: "The Letters of Phaenna and Isas, Part III: the 991st to the 996th Years"
+spine: "PHAENNA"
+author: "Phaenna, Censor of the Academy of the Flame, and Isas, lamp-maker at Fig Landing"
+date: { year: 948, display: "the Academy of the Flame and Fig Landing, the 991st to the 996th years of the Fire" }
+
+stratum: 4
+class: 9
+division: 47
+mark: PHA
+form: ""
+
+language: pyre-script
+physical:
+  dimensions_cm: [19, 13, 1.4]
+  mass_kg: 0.17
+  binding: "the third of three bundles of letters, hers on the Academy’s cream paper and his on rough ochre paper with oil-thumbprints, flattened and sewn along one edge into a wrapper of ochre-dyed leather like a slim book, with a length of plaited lamp-wick sewn along the head of the spine; PHAENNA on the spine and the bundle’s number beneath; the wrapper charred black at the edges and the wick glowing, smouldering and never catching"
+  cover: "A slim book-shaped bundle in a wrapper of soft ochre leather, with a plaited lamp-wick sewn along the head of the spine. At the fore-edge the letters show in two colours, smooth cream and rough ochre, and one ochre leaf near the top carries a careful little drawing in brown of a bird with folded wings. The wrapper is charred black all round, and the wick glows red along its length, like a lamp just blown out, and never catches."
+  condition: worn
+  colour: "ochre"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: hot
+    trigger: carry
+    ends: counter:douse
+    note: "Too hot to hold, though the wick never catches: the hand lets go at once, and it lies where it falls. Douse it, and it can be carried."
+yield: { read: 3, shelve: 1 }
+set: { id: letters-of-phaenna-and-isas, index: 3, of: 3 }
+room: ash-stack
+tells: [hot]
+
+text: |
+  *Phaenna to Isas, greeting.* It seems Censors are let go home for nothing until the Rector has finished his oration for the thousandth Day of the Ships, which is years off and already long. He reads us pieces of it at dinner. I shall come when he lets us go. Tell Mother I eat. Tell her I eat figs, and think of the steps.
+
+  *Isas to Phaenna, greeting.* Mother is old now, and well, and sits in the door in the mornings with Fig on her feet. Yesterday she asked me for the lamp Father made her when they married, the one with the bird on it. I do not remember any lamp with a bird, and there is no mould for one. She says it broke long ago. Was it in his book?
+
+  *Phaenna to Isas, greeting.* It was. Third leaf from the end, drawn twice, and beside the second drawing, *for P.*, which I took for me when I read it, and see now was for Mother. It is a dove. Here she is as he drew her, as near as I can say it, line by line.
+
+  > The body round and low, the nozzle long, like a beak held out. On the back of the lamp the dove sits with her wings folded close along her sides, looking forward at the flame. Her tail is the handle, broad and flat, with three lines across it for feathers. Two rows of small feathers on each wing. Under the foot, his mark: a little reed, leaning.
+
+  *Isas to Phaenna, greeting.* I have made her. The first was a duck and the second was a hen, and Mother laughed at both and kept the hen. The third is a dove. I did not know I knew how until my hands were in it, and then I did, as if he had shown me once at the bench when I was small and not looking.
+
+  I made two. Mother has hers on the stool by her bed and lights it from the kitchen lamp every evening, though she does not sew by it. The other comes to you by the boat, in the apron. Light it first with a taper from your own. With it come your letters, all of them, to go in your chest with mine: here they say a letter is only a thing for the cart.
+
+  *Phaenna to Isas, greeting.* The dove came without a crack, and the letters with her. I lit her with a taper from my old lamp, and she took the flame the first time. I have read by her every night this month, a book of the eastern law, every leaf, and given it and said thank you. She looks at the flame all evening, and I look at her.
+
+  *Isas to Phaenna, greeting.* Mother asks whether her dove looks the way his did. I said I would ask you, since you are the only one who has seen the drawing now, and she is the only one who saw the lamp, and I am the only one who has made either. Fig is fat. The old dog sleeps all day by the bench and comes out for the ferry.
+
+  *Phaenna to Isas, greeting.* Tell her yes, except that his dove had a longer neck, and he wrote beside it *too long*, and drew it so anyway. I have gone over his drawing in my head every night this week, to be sure.
+
+  *Isas to Phaenna, greeting.* Mother says the neck was always too long, and that was the point. The figs will be early this year. She says that if a Censor may go home for anything, it is for figs, and she has said so to the dog, who agrees with her, as he agrees with everyone at dinner.
+
+  *Phaenna to Isas, greeting.* The Rector read us the middle of his oration last night, the part about the first year. It has a long list in it, and he was pleased with the list, and so was nobody else. A boy on the next bench fell asleep with his chin in his collar, and the Rector read to the end without looking up. I am not sure how it was meant, and nobody has asked.
+
+  *Isas to Phaenna, greeting.* The ferry has a new rope as thick as my wrist, and the old man who keeps it let me hold the end, which was the whole of my day. He says the river will be lower than last year, and has said so every year I have known him. Mother asks whether the Rector feeds you. I said I thought the Academy fed everyone, and she said that was not what she asked.
+
+  *Phaenna to Isas, greeting.* Tell her he feeds us figs and barley, and a grey stew on feast days, and that we are not hungry. We are tired in the evenings, and a Censor who is tired reads more slowly, which is no fault. This week I gave a book of the eastern roads to the brazier at noon, and a very old Censor beside me said to it, as he says to all of them, *thank you, it was a good one*. I find I say it too.
+
+  *Isas to Phaenna, greeting.* Mother says to tell the old Censor that she is glad he has manners, and that they are rare. The neighbour’s boy has learned his first twelve answers and says them at the well to anyone who stands still. The dog stands still the best, and has been told them all. Mother says it is the first time in his life the dog has been well taught.
+
+  *Phaenna to Isas, greeting.* Twelve answers is a great many at his age; I knew three at his age, and was thought quick. Tell him that the answer one forgets is the one the Academy asks for. Here a pupil of the fourth year was asked for the third and said she had never been taught it. Nobody was angry. The master said, *then it is yours to find*, and she has been looking at it ever since, and is happy.
+
+  *Isas to Phaenna, greeting.* The dyer’s wife has sent Mother a square of blue cloth with a pattern of reeds, and nothing came with it, no word at all, because she cannot write and is not ashamed of it. Mother has hung it by the door. She says it is the best thing in the house after the dove, and has told the dove so. The dove did not answer, which is as it should be.
+
+  *Phaenna to Isas, greeting.* A cloth by the door is a better letter than most I read here. Tell the dyer’s wife I said it was well made, and ask her what the pattern is called, and tell me in your next. I should like to know what a thing is called before I go home to it. The Rector has not asked what I do with my evenings, and I do not offer.
+
+  *Isas to Phaenna, greeting.* The pattern is called *three reeds in a row*, and the dyer’s wife says her mother’s mother made it first from a drawing in the sand with her heel. The three stand quite straight, which Mother says is more than Father’s little reed ever managed under the lamps. Mother has asked when you are coming, as she asks every evening, between the dove and the dog. I said the Rector would let you go for figs, and she said, *then let the figs be early*. The tree by the stair has begun to set, small and hard, and I have counted forty.
+
+  *Phaenna to Isas, greeting.* The Rector has let us go, oration and all, for the month of the first figs. I shall be on the first boat down. I shall bring the dove in the apron, so that Mother may see two of them on one table and tell me which is right. I have read every book they sent me this season by her, to the end.
+
+  *Isas to Phaenna, greeting.* Mother has had the table scrubbed twice. Fig has been washed and is offended. I have filled both doves with the good oil and set them at either end of the table, unlit, to wait for you. I shall be at the steps when the boat comes in. Mind them. The water is deeper than any book says.

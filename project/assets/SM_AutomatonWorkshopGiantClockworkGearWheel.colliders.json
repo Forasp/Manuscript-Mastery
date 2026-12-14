@@ -1,0 +1,71 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_AutomatonWorkshopGiantClockworkGearWheel_0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.74452,
+        0.266137,
+        0.262684
+      ],
+      "pos": [
+        0.002581,
+        0.269043,
+        -0.00104
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_AutomatonWorkshopGiantClockworkGearWheel_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.802173,
+        0.265906,
+        0.221792
+      ],
+      "pos": [
+        0.000307,
+        0.801548,
+        -0.006239
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_AutomatonWorkshopGiantClockworkGearWheel_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.706537,
+        0.265441,
+        0.181219
+      ],
+      "pos": [
+        0.025344,
+        1.334286,
+        0.075279
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

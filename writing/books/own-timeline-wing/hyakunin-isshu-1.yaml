@@ -1,0 +1,153 @@
+schema: 2
+id: hyakunin-isshu-1
+kind: book
+status: draft
+review: [japanese-reader]
+title: "Hyakunin-Isshu: Single Songs of a Hundred Poets, Part I"
+title_original: "百人一首"
+spine: "HYAKUNIN-ISSHU · I"
+author: "Fujiwara no Teika (compiler)"
+date: { year: 1235, approx: true, display: "compiled in Kyoto, c. 1235, from poems of the 7th to 13th centuries; Clay MacCauley’s version Tokyo, 1899" }
+
+stratum: 0
+class: 8
+division: 20
+mark: TEI
+form: ""
+
+language: japanese
+physical:
+  dimensions_cm: [19, 12.5, 0.9]
+  mass_kg: 0.18
+  binding: "a house fair copy: plain dove-grey cloth over boards, the open-hand watermark in every leaf"
+  cover: "A plain dove-grey board, unlettered but for the title stamped in small plain capitals: HYAKUNIN-ISSHU, and beneath it the part numeral I. A slim book, one of five alike; no ornament."
+  condition: pristine
+  colour: "dove grey"
+
+length: excerpt
+yield: { read: 2, shelve: 1 }
+set: { id: hyakunin-isshu, index: 1, of: 5 }
+room: own-timeline-wing
+tells: [imprint-checks]
+source:
+  edition: "Hyakunin-Isshu (Single Songs of a Hundred Poets): Literal Translations into English, with Renderings according to the Original Metre, by Clay MacCauley, A.M., Transactions of the Asiatic Society of Japan, vol. XXVII, part IV, Tokyo: The Asiatic Society of Japan, 1899 (the bound volume’s title page is dated 1900); the part’s own title page, the preface signed by MacCauley and the bound-in errata slip were checked; the metrical translations of poems I, II, III, IV, V, VI, VII, IX, X, XI, XII, XVII, with their numbers, poets’ names and titles as printed (pp. 3–26), and MacCauley’s literal-translation notes and Explanatory Notes to poems I–V (pp. 4–9); read from the Internet Archive scan of the Archaeological Survey of India copy, every excerpted poem transcribed from the page images"
+  url: "https://archive.org/details/in.gov.ignca.26034"
+  licence: public-domain
+  translator: "Clay MacCauley (d. 1925)"
+
+text: |
+  I. Tenchi Tenno.
+  *An Emperor’s Sympathy.*
+  Coarse the rush-mat roof
+  Sheltering the harvest-hut
+  Of the autumn rice-field;—
+  And my sleeves are growing wet
+  With the moisture dripping through.
+
+  Explanatory Note. These verses have been ascribed to the Emperor (*Tennō*) Tenchi, whose reign covered the period between the years 668 and 672 A.D. He had his seat of government at Otsu near Kyōto. His reign was long famed for its benevolence.
+
+  The writer, it is said, gave expression, in the poem, to sympathy with his subjects to whom had fallen the hard lot of work in the rice-fields. The temporary shelter-sheds, built by the laborers near their fields for use during the harvest time, did not protect them from the season’s fogs and rains. In imagination the Emperor had placed himself in one of these harvest-huts. He embodied his fancied experience and mood in verse.
+
+  In form, the poem does not quite comply with the standard measure of the *tanka*. In the third verse,—*toma wo arami*,—are six syllables instead of the required five. Such variations in Japanese verse, however, are not infrequent. A literal rendering of the poem in its original metre, on account of grammatical peculiarities, has not been satisfactorily secured in the present version.
+
+  II. Jito Tenno.
+  *Mount Ama-no-Kagu;—a Picture.*
+  Spring, it seems, has passed,
+  And the summer come again;
+  For the silk-white robes,
+  So ’tis said, are spread to dry
+  On the “Mount of Heaven’s Perfume.”
+
+  Explanatory Note. The Empress (*Tennō*) Jitō, a daughter of the Emperor Tenchi and reigning from 690 to 696 A.D., is said to have been the writer of these verses. Mount *Ama-no-Kagu*, it is supposed, is a hill that rises not far from Nara. In the summer-time the slopes of this mountain were often white with drying-clothes spread over them by the people of the villages lying around the base of the mountain. The Empress probably had this summer scene in mind when she wrote her song; or, the song may be descriptive of a late fallen snow upon the hill’s slopes.
+
+  III. Kakinomoto no Hitomaru.
+  *A Song of Longing.*
+  Ah! the foot-drawn trail
+  Of the mountain-pheasant’s tail
+  Drooped like down-curved branch!—
+  Through this long, long-dragging night
+  Must I keep my couch alone?
+
+  It is not certain, however, that the Japanese original has been fairly represented here. *Ashibiki no*, a “pillow-word” associated with “mountain” and with the things of mountains, may, or may not, have been derived from *ashi hiku*, “to drag the foot.” Some commentators think rather that the term is a derivative of words meaning “covered with trees,” or “thickly growing trees.” The first three lines, or “part,” of the poem serve no other purpose than to introduce the longing lament of the last two lines, or “part.” *Naga-nagashi* is an intensive form of *nagashi*, “long in time.” *Mo* here gives special emphasis to *hitori*, “alone.” *Nen* is composed of the two syllables *ne-n*.
+
+  Explanatory Note. The writer of this *tanka*, Hitomaro Kakinomoto, lived towards the close of the seventh and probably during the first third of the eighth centuries. There is but little that is trustworthy in the accounts of his life. He was an officer at the Imperial court, and at times, so it is said, was a personal attendant on the Emperor Mommu (697-707 A.D.). Hitomaro ranks among the first of Japan’s poets.
+
+  IV. Yamabe no Akahito.
+  *Beauty Made Perfect.*
+  When to Tago’s coast
+  I my way have ta’en, and see
+  Perfect whiteness laid
+  On Mount Fuji’s lofty peak
+  By the drift of falling snow.
+
+  In the verse *ni uchi-idete mireba* the terminal and initial vowel sounds of the first three words flow together, *ni-u* becoming *nyu* and *chi-idete* becoming *ch’-idete*. The nine syllables are thus reduced in reading to the normal seven. *Uchi* is an emphatic or euphonic prefix to the verb *idete*;—it has no particular meaning here. In the *Manyōshū* this song is given, but in a somewhat different form.
+
+  Explanatory Note. Akahito of Yamabe, writer of this *tanka*, lived a few years later than Hitomaro, under the reign of the Emperor Shōmu (724-748 A.D.). He shares with Hitomaro the reputation of greatest excellence among the poets of ancient times. In these lines the poet probably intended to call to mind the lovely landscape of the coast of Tago in Suruga as made complete in beauty with one of its parts, Mount Fuji, receiving a covering of snow.
+
+  V. Sarumaru Tayu.
+  *The Stag’s Cry in Autumn.*
+  In the mountain depths,
+  Treading through the crimson leaves,
+  Cries the wandering stag.
+  When I hear the lonely cry,
+  Sad,—how sad—the autumn is!
+
+  The compound *fumi-wake*, meaning “to tread upon, break and scatter,” is said to indicate progress made through obstacles. The mountain paths in autumn are covered with fallen leaves. *Momiji* are properly the red, not exclusively maple, leaves of autumn. *Zo* is a particle used chiefly to give emphasis to antecedent words.
+
+  Explanatory Note. Sarumaru, whose office was that of Tayū, an attendant at a Shintō shrine, lived probably before 800 A.D. In the *Hōjōki*, written in the year 1212 A.D. by Kamo Chōmei who became a hermit and dwelt in a ten-feet square (*hōjō*) hut on Ōharayama near Kyōto, is a passage-telling of his daily walks. It reads, “I cross Mount Sumi, I make a pilgrimage to Iwama, I worship at Ishiyama, or else I thread my way over the plain of Awadzu and pay my respects to the remains of the old Semimaru (No. 10). I cross the river Tagami and visit the tomb of Sarumaru Tayū.”
+
+  VI. Chunagon Yakamochi.
+  *A Winter Midnight in the Palace Court.*
+  If the “Magpie Bridge,”—
+  Bridge by flight of magpies spanned,—
+  White with frost I see:—
+  With a deep-laid frost made white:—
+  Late, I know, has grown the night.
+
+  VII. Abe no Nakamaro.
+  *A Thought of Home.*
+  When I look abroad
+  O’er the wide-stretched “Plain of Heaven,”
+  Is the moon the same
+  That on Mount Mikasa rose,
+  In the land of Kasuga?
+
+  IX. Ono no Komachi.
+  *Vanity of Vanities.*
+  Color of the flower
+  Has already passed away
+  While on trivial things
+  Vainly I have set my gaze,
+  In my journey through the world.
+
+  X. Semimaru.
+  *At the Osaka Barrier.*
+  Truly, this is where
+  Travellers who go or come
+  Over parting ways,—
+  Friends or strangers,—all must meet;
+  ’Tis the gate of “Meeting Hill.”
+
+  XI. Sangi Takamura.
+  *An Exile’s Farewell.*
+  O’er the wide, wide sea,
+  Towards its many distant isles,
+  Rowing I set forth.
+  This, to all the world proclaim,
+  O ye boats of fisher-folk!
+
+  XII. Sojo Henjo.
+  *Angels on Earth.*
+  O ye Winds of Heaven!
+  In the paths among the clouds
+  Blow, and close the ways,
+  That we may these virgin forms
+  Yet a little while detain.
+
+  XVII. Ariwara no Narihira Ason.
+  *Autumn at Tatta River.*
+  I have never heard
+  That, e’en when the gods held sway
+  In the ancient days,
+  E’er was water bound with red
+  Such as here in Tatta’s stream.

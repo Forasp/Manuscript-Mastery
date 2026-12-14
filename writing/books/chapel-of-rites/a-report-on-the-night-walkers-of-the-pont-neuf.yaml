@@ -1,0 +1,73 @@
+schema: 2
+id: a-report-on-the-night-walkers-of-the-pont-neuf
+kind: book
+status: draft
+title: "A Report to the Lieutenant of Police on the Night-Walkers of the Pont Neuf"
+title_original: "Rapport à M. le Lieutenant de police sur les marcheurs de nuit du Pont-Neuf"
+spine: "LE RITE"
+author: "Nicolas Ouvrard, commissaire at the Châtelet"
+date: { year: 1712, display: "Paris, 1712" }
+
+stratum: 2
+divergence: { year: 1667, point: "Paris never lights its streets; the night is left to itself." }
+class: 2
+division: 80
+mark: OUV
+form: ""
+
+language: french
+rewrite_of: the-suppressed-rite-of-the-lamp
+physical:
+  dimensions_cm: [22, 16, 0.5]
+  mass_kg: 0.07
+  binding: "a few folded sheets of official paper sewn into a wrapper of brown calf from the Châtelet’s stores, the report in a clerk’s fair hand with the commissaire’s own notes squeezed between the lines in a smaller, hastier ink; LE RITE in gilt on the spine with an edition star, and the part numeral in arabic on a small plate at the head of the spine"
+  cover: "A thin official wrapper of plain brown calf, rubbed pale at the fold and darkened along the lower edge by a damp desk. It carries no title on the front, only a clerk’s docket in brown ink in the top corner, a date and a number and the words marcheurs de nuit. The sewing shows through at the fold. LE RITE in gilt on the spine with a small star beside it, and a small plate at its head."
+  condition: worn
+  colour: "brown"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: chapel-of-rites
+tells: [imprint-wrong]
+
+text: |
+  *To Monsieur the Lieutenant of Police. Report of Nicolas Ouvrard, commissaire at the Châtelet, on the persons who walk by night from the Pont Neuf, as ordered.* Monsieur ordered me to see for myself what the night-walkers do, of whom the pamphlet of 1710 makes a rite, and whether they assemble against the ban. I report as follows.
+
+  On the night of the ordinance I took two men of the watch, in felt shoes, and we went to the Pont Neuf after the last line of light had gone from the windows. We carried no light, the ordinance making no exception for commissaires. They came singly, from both banks, a street apart, as the ban requires. I could not have charged one of them with assembling.
+
+  We followed a street behind, by ear. The pamphlet says the eldest calls the street’s name at each corner. I heard no name called. At each corner one of them strikes the corner-post with his stick, twice, and walks on. A person lost in the dark goes towards the sound, finds a post, and a man who knows the city by touch, and is taken home.
+
+  The way they took was this. From the Pont Neuf the first of them went up the rue de la Monnaie to the rue Saint-Honoré, turned east past the Halles, and came down by the rue de la Ferronnerie to the rue Saint-Denis, the rest falling in behind him at their distances. From there they went by the rue de la Verrerie to the Grève. At every corner they stopped for as long as a man takes to draw one breath and let it go, and no two of them stopped at the same corner at the same moment.
+
+  The sticks are of ash, shod with iron, and each man owns his own and keeps it like a tool. At the corner of the rue de la Verrerie I stood near enough to hear that the post answers the stroke with a dull note, and that the note is the same at every corner. I listened for a difference between one corner and the next that might carry a meaning, and found none. The stroke says only that a post is here and a person near who knows the way; I set this down because Monsieur’s clerks will ask whether it is a signal, and it is not.
+
+  ---
+
+  They are old men, most of them, the bearers of the privilege of 1662, or what remains of them: I counted nineteen. They go slowly and miss no corner. One of them has been blind these ten years, and leads the way through the Grève, because a man who has had to learn the city by touch has nothing to unlearn in the dark.
+
+  The one who struck the post at the rue de la Verrerie is called Honoré Thuillier. He is seventy-one by his own count, had thirty years in the old company, and wears the felt shoes of the watch, which he says he wore before the watch did. His corners, by long use, are the whole stretch from the rue Saint-Denis down to the Grève, and he does not like another man to have them. The old company’s quarrels over corners were famous, I am told; they now conduct them, like everything else, in silence.
+
+  In the rue de la Tixéranderie, past the second hour, a woman was standing still in the middle of the street, as the books of civility advise. She was a laundress of the rue de la Mortellerie, kept late over a delivery, who had missed her street. She heard the post struck at the corner of the rue du Coq, went towards the sound, and found the blind man there.
+
+  He took her arm and walked her to her own door, four streets, without a word, and saw her in. We were behind them the whole way. At the door she offered him a sou. He would not take it: a light carried for money is two fines, he said, and a woman carried for money might be three. I did not correct his law.
+
+  Going back I put my own questions, as a commissaire should, to the walker nearest me, a man with a withered hand, who gave his answers without turning his head. How long do they go? Until the first grey, and then they go home and sleep. Who pays for the sticks and the shoe-leather? Each man, out of whatever else he earns, which is little. He asked in his turn whether I was cold, because I was standing like a man who was.
+
+  At the Halles, near the third hour, a boy of perhaps ten, sent out by a pastry-cook for a forgotten errand, could not find his way back. He stood against a pillar and cried quietly, and the two nearest walkers came up and stopped a little way off, each at his own distance, as the ban requires. They struck the pillar between them, once each, and the boy went to the sound and was passed from one old man to the other as far as the cook’s door. I saw no word exchanged. It is the only moment of the night in which two of them were within three paces, and it lasted less than a minute.
+
+  ---
+
+  **Of the pamphlet.** It is well written, and wrong in one particular. I heard no names. I do not say Lamy invented them. He says the walkers call more quietly since Monsieur’s ban; I think they now call so quietly that the calling has become the stick, which tells a lost person as much as a name, and a commissaire nothing he can charge.
+
+  **Whether it is a rite.** No prayer is said, no priest attends, nothing is carried and nothing is offered. It is their old trade, practised for nothing. These men knew the city by night when they were paid to, and know it still, and cannot sit at home while people stand lost in it. If that is a rite, Monsieur, so is the watch.
+
+  **Of the corners.** I counted them as we went: twenty-six between the Pont Neuf and the Grève by the way they took, and a post at all but three. Where the post is gone, as at the corner of the rue de la Tixéranderie, which a cart broke in the winter, the walker strikes the wall, and the wall answers worse. Monsieur may ask the commissaire of that quarter why the post was not replaced; I have asked him, and the answer is the cost.
+
+  **Of what they carry.** A stick each, a crust, a woollen muffler against the river wind, and in the blind man’s case a boy’s shoulder as far as the Pont Neuf and no farther. I searched none of them, having no warrant, but I saw what was in their hands, and there was nothing in them that could make a light. The pamphlet says they walk without a light among them. That at least is true, and it is the one thing in their conduct I can find no fault with.
+
+  **Of the ban on assembling.** The walkers keep a street apart, and I could not catch two of them in one street, save the boy’s minute at the Halles. If Monsieur holds that men who walk the same road on the same night assemble, then the carters of the rue Saint-Denis assemble every morning, and the washerwomen at the river every Monday. I put it only as a difficulty at the bar, where the advocates would raise it for me. I do not think Monsieur will press it.
+
+  **Of my two men.** The men of the watch who came with me asked leave, going home, to say what they thought. The elder said that in twenty years of the night round no stranger had once thanked him, and that a laundress had very nearly thanked him that night, by mistake, taking him for one of the old men. The younger said he would sooner walk with the old men than with his own sergeant. I note it because Monsieur will have to staff what I recommend, and has his men already.
+
+  **What I recommend.** That the old bearers be taken on by the watch, without lights, as guides of the dark, paid by the quarter, a stick each and their corners assigned. Then nobody assembles, nobody stays lost, and the rite is put down by being made a trade again. *Between the lines, in the commissaire’s hand:* I walked home that night myself, by the posts, and was not lost once.

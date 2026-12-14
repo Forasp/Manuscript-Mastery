@@ -1,0 +1,40 @@
+schema: 2
+id: the-rite-card
+kind: document
+status: draft
+title: "The Rite Card"
+spine: ""
+author: "The Society of Almanac-Makers"
+date: { year: 1816, display: "Geneva, December 1816" }
+home_slot: loop-stack.snowless-sill
+carryable_in_pocket: true
+
+language: french
+physical:
+  dimensions_cm: [14, 9, 0.05]
+  mass_kg: 0.004
+  binding: "none: a stiff printed card with a thin black rule round its border, printed on the front only; on the back, a few words in green ink"
+  cover: "A stiff cream card with a fine black ruled border, propped upright against the glass on the one window sill in the room that has no snow on it. Five short printed lines on the front, in a plain Geneva type, the last two set in italic. The card is dry, unbloomed and perfectly flat; it is the only paper in the room without frost on its edges. Turned over, a single line in small slanted green ink."
+  condition: sound
+  colour: "cream"
+
+length: fragment
+drop_cap: false
+yield: { read: 2, shelve: 0 }
+clues: [C-29]
+puzzles: [loop-stack.snowless-sill]
+teaches: [loop-stack:rite-card-back]
+room: loop-stack
+
+text: |
+  *To be read at the window, at the last stroke of the year.*
+
+  Here the reader holds the page.
+
+  Here the reader lets it go.
+
+  > *A moment may be held once, for one moment, if the one who holds it lets it go. Held longer, it is not given back but kept; and a kept year comes round again.*
+marginalia:
+  - hand: green
+    after_paragraph: 4
+    text: "Read it. Then put it back where it was."

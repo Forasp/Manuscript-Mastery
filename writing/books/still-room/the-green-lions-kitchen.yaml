@@ -1,0 +1,66 @@
+schema: 2
+id: the-green-lions-kitchen
+kind: book
+status: draft
+title: "The Green Lion’s Kitchen: Alchemy for the Hungry"
+spine: "THE GREEN LION’S KITCHEN"
+author: "The Cook-Adepts of the Seven Fires"
+date: { year: null, display: "the Kitchen of the Seven Fires, in the year of the Heavy Bread" }
+
+stratum: 1
+class: 6
+division: 30
+mark: LIO
+form: ""
+
+language: adept-script
+physical:
+  dimensions_cm: [23, 16, 5]
+  mass_kg: 1.1
+  binding: "thick green-dyed leather, slightly greasy to the touch, over oak boards, sewn on five cords; the paper spotted with kitchen splashes; a cast-pewter boss on the front board; gilt rules on the spine that swim in candlelight"
+  cover: "A stout book in deep bottle-green leather with a soft shine of old kitchen grease. Set into the front board, a heavy cast-pewter boss of a green-enamelled lion with a golden sun in its jaws, the enamel chipped at the mane. Gilt rules on the spine shift and slide in the light, never quite where they were. A splash of something dark has dried across one corner in a long drip."
+  condition: worn
+  colour: "bottle green"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: heavy
+    trigger: carry
+    params: { factor: 3 }
+    ends: shelve
+    note: "Every dish from this kitchen sits heavier than it should, and so does the book."
+yield: { read: 2, shelve: 1 }
+room: still-room
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  In the kitchens of the Adepts, cookery and the Great Work are one art, and the proof of both is weight. A loaf truly transmuted comes out of the oven heavier than the dough that went in.
+
+  **Bread of the First Matter.** Knead for a night and a day. It will rise downward. Serve on a stone table.
+
+  **Soup of the Green Lion.** Dissolve one sun (a ripe quince will do) in a quart of the Lion’s broth. It will sink through a wooden bowl. Use iron.
+
+  **Pudding of Lead.** Grey, glossy and very good. Two to carry it in, and a third to hold the door.
+
+  **A Light Supper.** There is no receipt for this. The Adepts hold it to be a contradiction.
+
+  **A Caution to Apprentices.** Weigh every dish before it leaves the kitchen and again when it arrives. A dish that is lighter at the table than at the stove has been eaten on the way, and by the Cook. A dish that is heavier has been properly cooked, and the porters are owed a drink.
+
+  **Salt of the Second Matter.** Grind it fine, and it will be heavier than the coarse, which the Adepts hold to be a scandal. Do not pour it on the table. It has been known to take the table with it, and the cellar floor besides.
+
+  **Gruel of the Red King.** Stir with the left hand for the length of one candle. Stir with the right for the length of another. The gruel will thicken in the middle and not at the edges, and the Adepts call this the King in his tower. It must be carried to the sick by two, and set down at once.
+
+  **The Table of Weights.** Kept on the kitchen door, and added to every morning. A dish that came out lighter than it went in is written in black, and sent to the poor, who find it very satisfactory. A dish that came out heavier is written in red, and sent to nobody, since nobody could lift it.
+
+  **Sauce of the White Queen.** Pour it upward, from a low jug onto a high plate, and it will settle on the plate in the order of its virtues. The thinnest rises to the rim. Serve in a very deep bowl with a very long spoon, and do not look into the sauce for longer than one breath, as the Queen takes it ill.
+
+  **Of Carrying.** The proper bearers of a transmuted dish are two, with a pole through the handles, and a third to go before and clear the passage. The kitchens of the Adepts are laid on bare rock for this reason, and the stair to the dining-hall has been mended nine times. A cook who sets a dish down on a wooden floor will find it, in the morning, in the room below.
+
+  **A Pie of Quicksilver Apples.** It will not stay in the dish, and will not be cut. The Adepts serve it on feast days, and by long custom nobody eats any. It is carried round the table, admired, and put back in the cold larder, where it has waited since before the present Cook.
+
+  An apprentice who can lift what he has cooked has not yet cooked anything.
+marginalia:
+  - hand: green
+    after_paragraph: 13
+    text: "Heavy until it’s shelved. Shelve it first, read it after."

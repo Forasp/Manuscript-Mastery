@@ -1,0 +1,78 @@
+schema: 2
+id: the-peterhof-phrase-book
+kind: book
+status: draft
+title: "A Book of Russian Speech, for Young Men Wintering at the Peterhof"
+title_original: "Ein Russisch Book vor de jungen Gesellen, de im Sunte Peters Hove auerwintern"
+spine: "SASSE · RUSSISCH BOOK"
+author: "Hinrik Sasse, Alderman of the Peterhof"
+date: { year: 1622, display: "Novgorod, 1622" }
+
+stratum: 2
+divergence: { year: 1494, point: "The Hanseatic Kontor at Novgorod is never closed, and German merchants still winter at the Peterhof." }
+class: 4
+division: 20
+mark: SAS
+form: ""
+
+language: low-german
+physical:
+  dimensions_cm: [22, 10, 1.5]
+  mass_kg: 0.25
+  binding: "each volume a tall narrow octavo in boards covered with grey sealskin, the hair worn bare and shiny at the edges and corners, two small brass clasps; a wax-merchant’s mark burned into the front board; SASSE · RUSSISCH BOOK in ink on the spine, and the part number in arabic on a plate at the head"
+  cover: "Grey sealskin, short-haired and mottled like wet slate, rubbed bald along every edge where it lived in a coat pocket, and still faintly greasy. Burned into the front, a wax-merchant’s mark: an upright staff with a ring at its foot and a hook at its head, the brand gone a little crooked. Two brass clasps, one bent. The page edges are smoked dark on one side, as though the book spent its winters on a stove-bench."
+  condition: worn
+  colour: "slate-grey sealskin"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: scriptorium
+tells: [imprint-wrong]
+
+text: |
+  *Hinrik Sasse, Alderman of the court of St Peter at Novgorod, to the young men who winter here, in the four hundred and thirtieth winter of the court: learn these by the stove before the ice comes. A boy who cannot ask the price will pay it.*
+
+  *Of greeting.* *Zdorovo* — health to you. Say it at every booth on the Trade Side, though you buy nothing. Say it to the furrier, to his wife, and to his dog, which is the one that decides. A merchant greeted forty times will give you the forty-first price, and remember your face when the court has forgotten it.
+
+  *Of squirrel.* *How much the timber?* — Forty pelts to the timber, as always. *These are summer pelts.* — They are winter pelts that had a warm winter. *Then I pay a warm price.* (Here the merchant laughs, and you have him. If he does not laugh, go to the next booth, and say nothing of it at the Kontor.)
+
+  ---
+
+  *Sorok* is forty, and it is also their word for a timber of skins, so that a Russian counting to forty is always, a little, counting fur. Count after him, aloud, in his tongue. He will count better for being watched, and you will learn the numbers quicker than from any book, this one included.
+
+  *Of wax.* *Vosk*, wax, by the ship-pound, at the court’s scales. *Is it clean?* — Clean as a bride. *Then you will not mind if the wraker cuts it.* — Cut, cut. (If he says cut, it is clean. If he speaks of the weather, there is a stone in it, or peas, and you should speak of the weather too.)
+
+  *Of the bridge.* *What do you carry?* — Nothing but myself. *Then pay for yourself.* (Pay. A boy is cheap, and the tollman remembers who argued. In the great frost you may want to cross the river at night, and it is better to be a boy he remembers kindly.)
+
+  ---
+
+  *Of the night watch.* When the dogs are loose in the yard and you keep the gate: *Who goes?* — A German of the court. *The word?* — Give it. Never open the gate to a voice you know, however well. Voices are easy. Open it to the word, and to nobody else, though it be the Alderman himself, stamping and swearing in the snow.
+
+  *Of an apology.* *Forgive me, I have trodden on your coat.* — It was lying in the road. *Then forgive the road.* — *Prosti*, road. (Say *prosti* often. It costs nothing and buys a great deal. A Russian forgives a German anything but a short weight and a long face.)
+
+  *Of the weather.* *Will the ice hold?* — It held for my grandfather. *Is your grandfather heavy?* — Not now. (This is a joke, and you should laugh at it. You will hear it every winter you are here, and you should laugh at it every time, as the furriers laugh at ours.)
+
+  *Of the bath-house.* *Where is the banya?* — Behind the stable, with the smoke coming out. *Is it hot?* — A German will think it is hell, and a Russian will think it is Tuesday. (Go in with them. They will give you a birch twig and tell you to beat yourself. Do as they do, and they will say that you are almost one of them; do not boast of it afterwards at the Kontor.)
+
+  *Of bread.* *Khleb*, bread, and *khleb da sol*, bread and salt, which is what a Russian gives a guest at the door. Take it, and eat it, and say it was good, even if it is stale. A boy who refuses bread at a Russian’s table has refused the house, and will be some weeks in getting back across the threshold.
+
+  *Of cloth.* *How much the ell?* — Four, for the Flemish. *Then I will look at it.* — Look; it is the same cloth I sold your Alderman. (Pinch the cloth. If the merchant stops smiling, the cloth is thin. If he goes on smiling, the cloth is thin, and he knows you have pinched it. Never buy of a merchant who does not mind being pinched.)
+
+  ---
+
+  *Of beer and mead.* *Will you drink with me?* — I will drink with you. *Then pay.* — Pay, and you are friends. (Your host will pour three cups for each one you pour back, and will think none the worse of you for it. Count how many you have had, and stop at the first number you cannot remember. It will be the fourth.)
+
+  *Of the sledge.* *How far?* — Not far. *How far is not far?* — Until the horse stops. (A sledge goes quickly on the Volkhov when the ice is good, and it is a great pleasure. Wrap yourself in the fur, sit in the middle, and do not look at the ice. It is the one rule of winter travel that every Russian keeps, and keeps with a straight face.)
+
+  *Of yes and no.* *Da* is yes. *Nyet* is no. (A Russian will say *nyet* to your first price, your second price, and your third, and mean none of them. The way to learn it is to be said *nyet* to by a furrier for an hour. By the third *nyet* you will have it by heart, and by the fifth he will have sold you the fur.)
+
+  *Of thanks.* *Spasibo*, thanks. Say it at the end of every bargain, whether you won it or lost it. It costs less than a pelt, and is a good deal more welcome. A German who says it too little is thought to be mean, and one who says it too often is thought to have cheated; a middling number is the best, and you will find it by the second winter.
+
+  *Of fire.* *Pozhar!* — Fire. It is the one word you must know before any other, for the town is of wood, and the stoves are many. When you hear it cry out, you leave your squirrels, you leave your bed, and you run to the court bucket with the others.
+
+  *Of the chest.* These you must never answer. *Where does the court keep its chest?* — I am a boy; boys sort squirrels. *Who keeps it?* — Ask the Alderman. *What is in it?* — Squirrels. That is the only answer. Practise it at the stove until you can say it laughing, and in Russian, and half asleep.
+
+  *Of dinner at the market.* *Is the pie fresh?* — It was a fish this morning. *And the fish?* — It was a river this morning. *Two, then.* Eat it standing, as they do, and burn your mouth, as they do. A boy who sits down to eat at the market is a boy who has been robbed while he was sitting.
+
+  When the ice goes out of the Volkhov and the Lübeck ships come up for the furs, you will go home with more Russian than you came with, and less money. That is the right rate of exchange. Leave this book on the stove-bench for the next boy. He will need it more than you did, and read it less.

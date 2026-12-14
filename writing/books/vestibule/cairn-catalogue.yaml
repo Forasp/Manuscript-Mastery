@@ -1,0 +1,71 @@
+schema: 2
+id: cairn-catalogue
+kind: book
+status: draft
+title: "A Catalogue of the Cairns, as the Cairn-Keepers Reckon Them"
+spine: "CAIRNS"
+author: "the Cairn-Keepers"
+date: { year: null, display: "the high moors, in the reckoning of stones" }
+
+stratum: 1
+class: 0
+division: 10
+mark: CAI
+form: ""
+
+language: cairn-tongue
+physical:
+  dimensions_cm: [19, 12, 1.5]
+  mass_kg: 0.35
+  binding: "slim books in grey felted wool over slate-thin boards, the titles incised rather than stamped, the gilt in the cuts creeping like lichen in candlelight; the part numeral a row of small incised stones on the spine"
+  cover: "A slim, cold book covered in grey felted wool, rough as a fleece caught on a fence. Where the felt is rubbed, the front board shows its slate. The title is cut into the slate in small square letters, and the gilt in the cuts creeps slowly over the grey like lichen whenever a candle moves. On the spine, a row of tiny incised stones."
+  condition: worn
+  colour: "moor grey"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: vestibule
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  *The cairns of the high moors, as the tellers keep them. A stone is written by the teller who carries it up, and laid by the teller’s own hand. The count is of stones, not of words: a long story may go on one stone, if the teller is plain.*
+
+  The cairn of the North Shoulder: stones written, forty; stones unwritten, two, for the next teller. The cairn at the Ford: stones written, nine; the rest carried off by the river, which reads them now. The cairn of the Three Sisters: stones written, none. It is a cairn for listening at.
+
+  The cairn of the Long Wet: stones written, three hundred and six, the most of any. It is all one story, the drowning of the Low Meadow, told by every teller who lived within sight of it, a stone each, and each a little different. Read it from the bottom. The stones at the top, laid last, are the ones the tellers are most sure of.
+
+  The cairn above the Shieling: stones written, twelve. It walks downhill a stone’s width a year, and has crossed the burn twice. The tellers do not hold with carrying it back. A story goes where it is wanted, and this one is wanted lower down.
+
+  The cairn the hares keep: stones written, not known. No teller has counted them, the hares being against it. The cairn of the Bare Top: stones written, eleven; unwritten, many. Fewer tellers come up than came. The young go down to the valleys, where they write on paper, and the paper does not stay.
+
+  The cairn at Wether Hill: stones written, twenty-six; unwritten, none. It was filled in a single summer by tellers who walked up from three valleys to settle whose sheep a certain ram had been, and the dispute is on the stones, and the ram is not mentioned once. The tellers hold that this is the proper way to settle a thing. Nobody has asked after the ram since.
+
+  The cairn of the Crook: stones written, nineteen. It stands where the track bends round the hill, and its stones are flat and thin, so that a story must be told in a breath or not at all. The tellers call it the cairn of short answers. Travellers who ask the way are shown to it, and read, and go on a little wiser and no nearer.
+
+  The cairn of the Widow’s Chair: stones written, one hundred and four; unwritten, none, and none wanted. It is a heap of grey stones in the shape of a seat, and every teller who lost a household to the winter of the long snow wrote one stone and sat on it to write. The top stone is warm in the evenings, which the tellers explain by the sun. There is no sun on that side of the hill.
+
+  The cairn of the Tarn: stones written, thirty-one. Fourteen lie on the bed of the tarn under a hand’s depth of water, and are read by lying on the bank with one’s face to the surface. The water is clear and the writing keeps. The tellers say that a story which has gone under is only waiting for a dry year.
+
+  The cairn of the Fold: stones written, eighty. The shepherds built it, and their stories are all of weather, and of a ewe lost in it and found. Every story ends the same way, with the ewe found, and a teller who wrote a stone in which she was not found was asked to take it down. It lies at the foot of the cairn now, and is read more than the rest.
+
+  The cairn of the Standing Man: stones written, seven. A tall stone stands beside it, a man’s height, which the tellers say was the cairn’s first stone and was never written on. A teller must stand against it to begin. The seven stories are short, since the stone is thought to be listening and no teller wishes to try its patience.
+
+  The cairn of the Cuckoo Gate: stones written, fifty-two, of which forty-three are about birds and nine, the tellers admit, are about something else. The nine were laid at the bottom, under the others, where they would not be noticed. They are noticed first. Read them last, the tellers advise, and with a straight face.
+
+  The cairn of the Black Burn: stones written, two hundred and eleven; unwritten, fifty. It is the second largest, and the first to be counted, by a teller who was no counter and began again four times. The count on the stone at the foot is the fifth. The tellers hold that it is near enough, and that the burn, which keeps no count, would agree.
+
+  The cairn of the Two Brothers: stones written, thirty-eight, nineteen from either side. The brothers fell out over a boundary and wrote the quarrel stone by stone, each answering the last, and the cairn grew in two halves with a gap between them a stride wide. Neither would lay the final stone. The tellers walk through the gap on their way up, and take care not to say which side they were born on.
+
+  The cairn at the Peat Cuttings: stones written, six, small, and black from the damp. The stories on them are of the diggers, and of what the peat gave back: a boot, a butter-crock, a song. The song is on the sixth stone, with its tune marked above in notches. Nobody has sung it, as nobody can tell whether the notches go up or down.
+
+  Of the stones themselves. A stone is no longer than a man’s forearm, and no teller may carry two up at once, so that no story is hurried and no teller greedy. The stone must be of the hill it goes to. A stone from another hill is a visitor: it is laid on the ground at the foot, read with courtesy, and counted as nothing.
+
+  Of carrying. A teller who is old or lame may be carried up with the stone by the young, and the young must then lay the stone with the teller’s hand upon it. Several cairns have a stone laid in this way, and the writing on those is the shakiest on the hill. It is also, the tellers say, the clearest to read.
+
+  The cairn of Ewen’s Fall: stones written, fifteen. Ewen was a teller who slipped on the scree at the head of the glen and was not hurt, only ashamed, and the cairn holds the stories he told on the way down, written by those who listened. The first is quite long. The last is a single word, and the tellers agree that it is a rude one.
+
+  The cairn of the Salt Road: stones written, ninety-four. The carriers’ tellers laid them, going over the hill with the packhorses, one for each crossing of the year, and the oldest are worn almost smooth by the horses’ shoulders. Tellers who walk the road still touch the stones in passing. A touched stone is not read, but it is not forgotten either, which in the hills is much the same thing.
+
+  The cairn at the Hollow Oak: stones written, nine; unwritten, three, which are kept for the owls. The oak is as tall as a cairn, and its hollow is lined with the stones, and owls nest there, who by long custom may read them and may not be disturbed. The tellers go up once a year to ask the owls what they have made of the stories. The owls decline to say.
+
+  The cairn of the last teller: stones written, one. Stones unwritten, all the rest of the hill. This reckoning is to be laid on it, under a flat stone against the rain, so that whoever comes up next may know how many there were, and begin.

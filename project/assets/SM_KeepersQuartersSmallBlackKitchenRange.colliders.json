@@ -1,0 +1,71 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_KeepersQuartersSmallBlackKitchenRange_0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.474236,
+        0.216545,
+        0.33857
+      ],
+      "pos": [
+        -0.000212,
+        0.216952,
+        -0.399364
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_KeepersQuartersSmallBlackKitchenRange_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.474325,
+        0.216481,
+        0.340773
+      ],
+      "pos": [
+        0.000601,
+        0.650107,
+        -0.415569
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_KeepersQuartersSmallBlackKitchenRange_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.124884,
+        0.171815,
+        0.158779
+      ],
+      "pos": [
+        -0.17303,
+        1.127864,
+        -0.15923
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+ "_doc": "The keeper's rig, SK_Simulacrum (art/blender/scripts/build_simulacrum.py; the name is historical): 18 joints and 8 clips, used by SK_Keeper.glb, which every player's body uses (design ruling, 2026-11-30: simulacra are literal clones of the keeper; the paper SK_Simulacrum_1..4 are retired). Blender faces -Y, Z up, in place. See docs/simulacra-spec.md.",
+ "fps": 24,
+ "bones": [
+  "root",
+  "pelvis",
+  "spine",
+  "chest",
+  "neck",
+  "head",
+  "upperarm_L",
+  "forearm_L",
+  "hand_L",
+  "thigh_L",
+  "shin_L",
+  "foot_L",
+  "upperarm_R",
+  "forearm_R",
+  "hand_R",
+  "thigh_R",
+  "shin_R",
+  "foot_R"
+ ],
+ "sockets": {
+  "SOCKET_Carry": "hand_R",
+  "SOCKET_Hand_R": "hand_R",
+  "SOCKET_Head": "head",
+  "SOCKET_Ground": "root"
+ },
+ "clips": {
+  "idle": {
+   "frames": 72,
+   "seconds": 3.0,
+   "loop": true,
+   "events": {},
+   "use": "standing; a slight paper flutter"
+  },
+  "walk": {
+   "frames": 33,
+   "seconds": 1.38,
+   "loop": true,
+   "events": {},
+   "use": "in place; 1.35 m/s at this cadence (33 frames a stride pair)"
+  },
+  "sprint": {
+   "frames": 21,
+   "seconds": 0.88,
+   "loop": true,
+   "events": {},
+   "use": "in place; about 3.5 m/s"
+  },
+  "carry": {
+   "frames": 48,
+   "seconds": 2.0,
+   "loop": true,
+   "events": {},
+   "use": "a stack held at the waist on SOCKET_Carry (layer it over walk: play carry when standing, walk_carry is walk + these arms)"
+  },
+  "shelve": {
+   "frames": 36,
+   "seconds": 1.5,
+   "loop": false,
+   "events": {
+    "release": 18
+   },
+   "use": "the top book goes onto a shelf at frame 18"
+  },
+  "read": {
+   "frames": 72,
+   "seconds": 3.0,
+   "loop": true,
+   "events": {},
+   "use": "an open book on SOCKET_Book"
+  },
+  "cast": {
+   "frames": 30,
+   "seconds": 1.25,
+   "loop": false,
+   "events": {
+    "release": 13
+   },
+   "use": "both palms thrust out: any spell"
+  },
+  "recoil": {
+   "frames": 28,
+   "seconds": 1.17,
+   "loop": false,
+   "events": {},
+   "use": "a held book's curse acts"
+  }
+ }
+}

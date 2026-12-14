@@ -1,0 +1,71 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_LeadStackLeadLinedCabinet_0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.630675,
+        0.316628,
+        0.789577
+      ],
+      "pos": [
+        -0.000234,
+        0.31757,
+        -0.791517
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_LeadStackLeadLinedCabinet_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.563961,
+        0.3166,
+        0.747687
+      ],
+      "pos": [
+        -0.011993,
+        0.950856,
+        -0.837076
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_LeadStackLeadLinedCabinet_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.633948,
+        0.31556,
+        0.78973
+      ],
+      "pos": [
+        -0.001257,
+        1.585152,
+        -0.789373
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

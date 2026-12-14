@@ -1,0 +1,75 @@
+schema: 2
+id: the-still-house-books-of-glen-avon-1
+kind: book
+status: draft
+title: "The Still-House Books of a Licensed Distillery in Glen Avon, Part I"
+spine: "STILL-HOUSE"
+author: "Donald Riach, distiller, licensed under the Act of 1823"
+date: { year: 1824, display: "Glen Avon, Banffshire, 1824" }
+
+stratum: 0
+class: 6
+division: 30
+mark: RIA
+form: q
+
+language: english
+physical:
+  dimensions_cm: [33, 14, 2.4]
+  mass_kg: 0.8
+  binding: "a tall narrow quarto account-book in peat-brown rough calf over boards, the corners rubbed to the board; inside, the Excise’s ruled columns on the left of each opening and the distiller’s own notes on the right; STILL-HOUSE in ink on the spine, and the volume numeral (I.1 to I.19) in roman on a small plate at the head of the spine"
+  cover: "A tall, narrow account-book in rough calf the dark brown of cut peat, the nap raised and darkened by damp hands, smelling faintly of smoke. No title on the board, only a ring-shaped stain where a dram was once set down on it. Inside, every left-hand page is ruled in faded red for figures and every right-hand page is plain and written close. On the spine, in ink, STILL-HOUSE. A small plate at the head of the spine carries the roman numeral."
+  condition: worn
+  colour: "peat brown"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-still-house-books-of-glen-avon, index: 1, of: 3 }
+room: still-room
+tells: [imprint-checks]
+
+text: |
+  *The still-house book of Donald Riach, farmer and distiller, at the Haugh in Glen Avon, licensed under the Act of 1823. The first year under licence.* The left side of each opening is the Excise’s, ruled for its figures. The right side is mine.
+
+  *January 1824.* Paid the Excise ten pounds for the licence, which is more money than this farm has seen in one place. Bell says it is the price of sleeping at night. I have carried my own whisky over the hill in the dark for twenty years and sold it at the ford for half its worth. I mean to sell it by daylight now.
+
+  *February.* The byre cleared of its beasts, who are all in the barn and displeased, and the floor taken up and laid again in flag, which the Excise’s plan requires to be dry. Bell’s cousin the mason came up from Tomintoul with a lad and a pony and built the kiln end in a fortnight. He would take no money for the first week, saying it was the first honest still-house on the water and he wished to be able to say he had helped.
+
+  *March.* The old byre made a still-house: a malt floor above, the kiln at the end, the mash tun and two washbacks below, and the stills on their brick seats, wash still and spirit still, copper, from a coppersmith in Aberdeen. They came up the glen on one cart, the wash still riding on top like a hat on a fat man.
+
+  *Late March.* The Supervisor from Banff came up to survey the house for the Excise, with a boy to carry his rods and a pocket-book thick with figures. He gauged every vessel to the last gill and had the capacity of each cut on a tin plate and nailed to it. The wash still holds a hundred and twenty gallons and the spirit still sixty. He took a dram at the door and refused a second, saying it would make a poor beginning.
+
+  ---
+
+  *April.* The officer of Excise come to lodge, as the Act requires: a Mr Cattanach from Huntly, with two trunks, a dip-rod, a ledger and a great many padlocks. He has the barn loft and takes his meals with us. He reads my side of the book as well as his own, and says he has no objection to it.
+
+  *Later in April.* Cattanach has taken Hamish in hand and is teaching him the dip-rod, which he says is the one honest instrument in the house. A boy who can read a rod can read a bill of lading, and be a clerk at Elgin instead of a distiller’s man. Hamish says he would rather be a distiller’s man. Cattanach says that is what every clerk says, and sets him another sum.
+
+  *May.* First malting. The barley steeped two days in the burn below the house, then spread on the floor, Hamish, my sister’s boy, and I turning it by turns all night until it chits. Dried on the kiln over peat. The whole glen smells of the smoke, and every man in it knows what the smoke means.
+
+  *June.* Mashed with hot water from the copper, the sweet worts drawn off and cooled and set working in the washbacks. Three days. The wash climbs the sides and mutters all night. Hamish says he cannot sleep for it. Cattanach has gauged it, and written a figure, and slept very well.
+
+  ---
+
+  *The 21st.* Wash still charged at four in the morning, the peat fire well banked. It was carried to the still-house in a creel from the kitchen hearth, which has not been out since my father’s time. Cattanach at the receiver with his keys, as the Act requires, and asleep against it, as the Act does not. Ran off the low wines by seven.
+
+  *The 22nd.* The low wines through the spirit still. The first of the run turned back, being sharp, and the end of it turned back, being sour, and the middle kept, which is the whisky. Cattanach gauged it and wrote a figure on his side. On mine I have written: good.
+
+  *The 23rd.* The first and the last of yesterday’s run, turned back, went in with the new low wines, nothing being wasted that has once been paid for. The still-house smelt of it down the glen, and the minister of Inveraven, riding by, drew rein at the door and looked in with a face of great gravity, and then asked whether there was any of the good left. Cattanach gauged it for him, and the minister said that was not what he had meant.
+
+  *July.* At the smithy in Tomintoul, Calum Dey would not take my hand, and said before the smith that I had sold the glen to the gaugers. Calum and I ran a still together in the corrie the year of the great snow. I said the gauger was in my barn eating my porridge, and it was not much of a sale.
+
+  *August.* The cooper from Grantown came with his tools and a cart of staves and set up in the lean-to beside the barn, to make hogsheads for the Leith carrier. Every cask is branded on the head by the Excise with the number of the house and the year. The cooper says a cask is the only vessel that has to be right on the inside, where nobody will ever see, and he works as though somebody would.
+
+  ---
+
+  *September.* The first casks south: eight hogsheads on two carts by the Lecht road for Leith, the Excise permit in the carter’s hat. I walked beside them to the top of the hill. Three men watched from the heather the whole way and did nothing, which is a way of saying something.
+
+  *October.* The township’s barley in, and four of the smaller men came up the glen on a Saturday to ask would I take their grain at the market price, since the maltster at Tomintoul pays it late. I took it, and entered it on the left for Cattanach and on the right for myself. They stood about in the yard afterwards talking of the weather, which is how a man says thank you in this glen.
+
+  *November.* Paid at Leith, the duty taken off, and a draft on the bank at Elgin. Bell has counted it twice and put it in the meal-kist, not trusting the bank. Cattanach says the Act will make lawful men of the whole glen inside five years. Bell said that was a long while to wait for neighbours.
+
+  *Mid-December.* Snow on the Lecht, and the carter stuck at the Well with three hogsheads and no way on. Cattanach went down with a shovel and the Excise’s lantern, the casks being in his charge by law, and Hamish and I went after him with the pony. We dug until dark, and the casks came home by the light of the three of us. The Excise has no column for a shovel, and Cattanach has asked that none be made.
+
+  *December.* The fires banked at night, the one under the wash still and the house fire both, and Hamish sent to his bed. He says the men from the hill were at the ford again, and stood in the water a long time looking up at our smoke. I have entered it here. There is no column for it on the left.

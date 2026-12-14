@@ -1,0 +1,112 @@
+schema: 2
+id: index-to-the-aviary-library
+kind: book
+status: checked
+title: "An Index to the Library of the Birds"
+author: "the Wren-Clerk of the Aviary"
+date: { year: null, display: "the Aviary, in the last season of reading" }
+
+stratum: 1
+class: 0
+division: 10
+mark: WRE
+form: ""
+
+language: birdspeech
+physical:
+  dimensions_cm: [13, 8.5, 1.8]
+  mass_kg: 0.09
+  binding: "limp vellum speckled like a thrush’s egg, sewn with a single strand of horsehair; the title stamped in tiny gilt claw-marks that swim in candlelight"
+  cover: "A very small, light book in pale cream vellum flecked with brown speckles like a thrush’s egg. Across the front, a line of tiny gilt marks like bird footprints in snow, which seem to hop and rearrange under a moving candle. A single grey pinfeather is caught in the stitching at the spine."
+  condition: worn
+  colour: "eggshell cream"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: flees
+    trigger: open
+    params: { speed: slow }
+    ends: shelve
+    note: "It flutters off any hand that opens it, and settles only on its own perch."
+yield: { read: 2, shelve: 1 }
+clues: [C-16]
+room: vestibule
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  *Index to the shelves of the Aviary, as they stood in the last season of reading. Numbers are to perches, not pages.*
+
+  Alarm-calls, 3–9; for cats, 4; for hawks, 5; for men, *see* Silence
+  Believing, the: of men, in us, 1–178; of birds, in ourselves, 179 (ceased)
+  Calling-words: to one bird, 33; to all, *see* Migrations, the last
+  Crows, ledger of: debts owed, 22–60; debts forgiven, *none*; *see also* Grudges
+  Dawn, songs for, 10–31; songs against, 32
+  Grudges, *see* Crows
+  Migrations: south, 61–110; north, 111–160; the last, 180
+  Nests, deeds to, *see* Spring, contracts of
+  Readers, *see* Wren-Clerk
+  Silence, 181
+  Spring, contracts of, 161–170
+  Swallows, grammar of: present tense, 171; tenses of leaving, 172–177; future tense, *wanting*
+  Wren-Clerk, the: appointed, 1; sole reader, 178–181; *see also* Readers
+
+  *Entries added at the proof, in the Clerk’s smaller hand.*
+  Beaks, care of, 40–44; of the young, 41
+  Bells, hung in the eaves of the Aviary, 12; *see also* Dawn
+  Branches, loan of, between households, 150–153
+  Cats, *see* Alarm-calls
+  Cuckoos, accounts of, 47–49; their rebuttals, 50 (disputed)
+  Dust-baths, hours of, 94
+
+  Eaves, rights in, 133–136; disputes over, *see* Nests, deeds to
+  Eggs, counting of, 120–127; of the hawk, *not counted*; of the wren, 128
+  Feathers, shed, ownership of, 98–101
+  Flocks, order of precedence in, 80–83; *see also* Perches
+  Frost, songs against, 109; first, calendar of, 110
+  Gulls, grievances of, 71–75; *see also* Crows, ledger of
+
+  Hawks, *see* Alarm-calls; truce with, 162 (lapsed)
+  Herons, patience of, 66–68; its limits, 69
+  Hours, of the day: told by singing, 14–19; told by shadow, 20 (disputed by the owls)
+  Insects, the season for, 163–165
+  Larks, vows of, 25–27; the breaking of vows, *none*
+  Magpies, inventories of, 55–59; of what is theirs, 56; of what is not, 57–59
+
+  Night, watches of, 84–90; kept by owls, 84; by nobody, 91
+  Oaks, which are inhabited, 145–148; which are not, 149 (marked)
+  Owls, the Convocation of, 84–88; minutes of, 89
+  Partridges, laws of, on the ground, 130–132
+  Peacocks, precedence of, 81; *see also* Flocks
+  Perches, numbering of, 1; rules for, 2; exceptions to the rules, 3
+  Plumage, repair of, 102–105
+
+  Rain, songs for, 112–115; against, *none*
+  Ravens, the standing of, 38–39
+  Robins, winter duty of, 118–119; *see also* Frost
+  Rooks, parliament of, 141–144; its quorum, 142
+  Seeds, the storing of, 152–156
+  Sparrows, the number of, *uncounted*; their petitions, 157–158
+  Starlings, figures of the flock, 96–97; *see also* Migrations
+
+  Thrushes, the song-masters, 28–30; their pupils, 31
+  Tides, *see* Gulls
+  Titmice, small notices of, 100
+  Warblers, travelling, 105–108; *see also* Migrations, south
+  Weather, forecasts of, 36–37; their accuracy, 36 (poor)
+  Wings, care of, 92–93
+  Winter, the staying through, 111; the choosing of, *see* Migrations
+
+  *Further entries, to be set under the headings above.*
+  Dawn, the second watch of, 24
+  Nests, deeds to: the wren’s own, 164
+  Spring, contracts of: the swifts’, 168
+  Migrations, preparations for: south, 61; north, 111
+
+  *Entries still to come, as the Clerk had them on a slip.*
+  Berries, the ripening of, 152
+  Burrows, those sharing, *see* Nests
+  Courtesies, of the perch, 3
+  Drought, the first signs of, 95
+  Fledglings, the first flights of, 160
+  Lessons, the order of, 28–31

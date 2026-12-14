@@ -1,0 +1,77 @@
+schema: 2
+id: a-plain-book-of-dying
+kind: book
+status: draft
+title: "A Plain Book of Dying, for the Moot-Schools of Kent"
+spine: "DYING"
+author: "Maud Brede, mistress of the moot-school at Faversham"
+date: { year: 1488, display: "Faversham, 1488 (the hundred and seventh year of the Charter)" }
+
+stratum: 2
+divergence: { year: 1381, point: "The rising of the commons wins its charter at Mile End, and the charter is never revoked: bondage ends, and the shires govern themselves by moot." }
+class: 1
+division: 90
+mark: BRE
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [17, 12, 1.8]
+  mass_kg: 0.3
+  binding: "nineteen small books in boards of oak covered with tawed white skin gone the colour of oatcake, a brass pin-and-strap fastening; DYING on the spine in brown ink, and the part number in arabic on a small plate at the head of the spine"
+  cover: "A small, square-shouldered book in thin oak boards under tawed skin that was white once and is now the warm pale brown of oatcake, soft and a little greasy at the edges from schoolroom hands. A strap of the same skin crosses the fore-edge and fastens on a short brass pin in the front board. No title on the front; someone has scratched a small ‘F’ for Faversham into the skin near the foot. DYING in brown ink down the spine, and a plate at its head for the number."
+  condition: worn
+  colour: "oatmeal"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: dream-gallery
+tells: [imprint-wrong]
+
+text: |
+  *To the eldest form of the moot-school at Faversham, who can reckon, plead and keep the hundred’s rolls, and must now learn the last thing a free people does for itself.* A free shire digs its own ditches and chooses its own reeves. It also sits with its own dying, and buries its own dead. Nobody is coming from a manor to do it for us.
+
+  Before the Charter, when a bondman died, the lord’s reeve came for the best beast in the byre, which was called the heriot, and the widow paid a fine to keep the land. Your great-grandmothers paid it. No reeve comes now. The best beast stays in the byre, and the moot sends neighbours instead, who are better company than a reeve.
+
+  Item, that a dying man be told the truth, if he ask it, by whoever loves him best and can say it plainest. Item, that his debts be read over to him, and his debtors too, that he may forgive what he will. Item, that nobody stand at the foot of the bed. It blocks the light, and frightens him.
+
+  ---
+
+  Item, that the sitters-by be two, one to talk and one to fetch, and that they be changed before they are tired, by the roll the hundred keeps for it. Item, that the dying be not left alone at night unless they ask it, and if they ask it, that the sitters go no further than the other side of the door, and leave it on the latch.
+
+  Item, that the dying woman’s affairs be read over as a man’s are, for the Charter freed women and men alike, whatever your uncles say at the alehouse. Her holding passes to whoever she names who will work it, at the fourpence, and the moot’s clerk writes it down before two neighbours, and nobody pays anybody to have it written.
+
+  Of the priest. He comes for what is his to do, and you will make room for him and hold your tongues. His office is older than the Charter, and this book does not touch it. It is about what is left for the rest of us to do, which you will find is a great deal, and mostly fetching.
+
+  ---
+
+  Of the burying. The grave is dug by the neighbours in turn, as ditches are, and the hundred’s bier is lent free. The bell is rung for a free tenant as it was once rung for a lord, the same strokes, which the hundred settled at its moot in the thirtieth year of the Charter after a very long argument, and has never unsettled.
+
+  Of what comes after. The moot has never voted on it and never will, for a moot that cannot vote the Medway to run north cannot vote on this. Here are the opinions you will hear in Kent, set down fairly, as you set down both sides of a boundary, so that you know them when you hear them, and can be civil to all.
+
+  Some hold, with the Church, that the soul goes to its judgement; and that is the priest’s to teach, not mine. Some hold, with the old men at Graveney, that the dead stay near their fields a while and go when the harvest is in. Some hold, with Master Fanne of Maidstone, that a stone is set at the headland, and past it is not ours to plough.
+
+  ---
+
+  Some hold nothing, and are good neighbours anyway, and dig their turn. Leave the question open, children. You may argue it, and you should, but never at a bedside, unless the dying ask you to. If they ask, argue it as well as you can, and let them win.
+
+  Of the widow and the orphan. The widow keeps the holding at the same fourpence, without fine, for as long as she will work it. The orphans come to this school free, and the moot names them a guardian from among the neighbours, and no lord’s wardship. No widow of this hundred has been married off for her land since the Charter, and none will be.
+
+  Of the sitters-by, and the roll. The hundred keeps its roll of sitters as it keeps the roll of ditches: a name for each week, a second name behind it, and a third behind that. A sitter who cannot come sends word by noon, and the second goes in his place without remark. Nobody has ever been refused a sitter in this hundred, and nobody has been made to sit who could not bear it.
+
+  Of the pain. If the dying one suffers, the moot sends for the leech, and what he gives, and how much, is his to measure and not yours. You may hold the cup. You may not decide the cup. When the leech has done what he can, there is still the pillow to turn, and the cloth to wet, and that is not leech’s work but ours.
+
+  Of children. Let them in. A child sent out of the house hears the whole of it through the wall and imagines worse. Tell the child plainly who is dying and that it is not the child’s doing, and give it a task: the water, the door, the dog. Children are better at this than we are, as long as they are not lied to.
+
+  Of the stranger. A pedlar or a pilgrim on the Canterbury road may fall sick in any hundred, and die in it, and have no kin within forty miles. The nearest house takes him in, and the moot pays the house. He is sat with like a neighbour and buried like one, and the reeve writes to the place he came from, if he can say where it was.
+
+  Of the goods. A dying man’s tools, his chest and his coat are shared by his word, before two neighbours, and set down by the clerk. Where he says nothing, the moot divides them, the tools to whoever has the trade, the coat to whoever is coldest. Nothing is sold to pay for the burying. The burying is paid for already, by every burying before it.
+
+  Of what to say. Say little, and say true things. Tell him the day, and who has been in the lane, and that the barley is in. If he talks of the past, let him, and ask the name of anybody he mentions that you do not know. A dying man’s old stories are the last of his goods, and he is pleased to have them taken.
+
+  Of the supper. After the burying the neighbours eat at the dead one’s house, from the dead one’s table, with bread each household brings. The widow does not cook, nor serve, nor tidy. If it is a widower, the same. It is the one time in the year that a hundred sits down together without being asked for anything.
+
+  Of the sitters themselves. They come away tired and quiet, and do not always know why. The moot gives each of them a neighbour for a week, to call in, bring a loaf and say nothing wise. This is the oldest rule in the book, and the least written. We found it was needed before we found it was a rule.
+
+  I sat by my mother at Ospringe in the ninety-ninth year of the Charter. She asked me to read her the hundred’s roll of what she was owed, and laughed at two names on it, and forgave one. Then she asked me to open the shutter. I did. That is all the art there is, children. You will find it enough.

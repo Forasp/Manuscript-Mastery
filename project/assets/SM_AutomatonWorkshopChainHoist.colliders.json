@@ -1,0 +1,71 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_AutomatonWorkshopChainHoist_0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.554567,
+        0.400368,
+        0.360064
+      ],
+      "pos": [
+        -0.052997,
+        0.402395,
+        0.001754
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_AutomatonWorkshopChainHoist_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.563169,
+        0.399579,
+        0.236167
+      ],
+      "pos": [
+        -0.056525,
+        1.203918,
+        -0.044356
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_AutomatonWorkshopChainHoist_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.622335,
+        0.400337,
+        0.239981
+      ],
+      "pos": [
+        -0.000599,
+        2.003896,
+        -0.051328
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

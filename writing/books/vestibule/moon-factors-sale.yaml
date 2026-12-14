@@ -1,0 +1,73 @@
+schema: 2
+id: moon-factors-sale
+kind: book
+status: draft
+title: "Lots for the Autumn Sale of the Moon-Factors"
+spine: "LOTS · AUTUMN SALE"
+author: "the Moon-Factors"
+date: { year: null, display: "the Factors’ Hall, at the autumn sale" }
+
+stratum: 1
+class: 0
+division: 15
+mark: MOO
+form: ""
+
+language: factors-cant
+physical:
+  dimensions_cm: [20, 12, 0.9]
+  mass_kg: 0.12
+  binding: "twenty-one slim books sewn into silver-grey paper wrappers that silver and dull by turns in candlelight; the lot numbers printed down each spine in a crescent, waxing on the first book and waning on the second"
+  cover: "Slim books in soft silver-grey paper, plain but for a curve of tiny printed numerals running from head to tail of the spine like a crescent moon. Under a moving candle the grey brightens to silver and fades again, slowly, as if a cloud were going over it."
+  condition: sound
+  colour: "silver grey"
+
+length: excerpt
+yield: { read: 2, shelve: 1 }
+room: vestibule
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  **The Waxing Lots.** *To be sold by the Factors in their hall at the autumn sale, from moonrise, by the candle: each lot stands until the candle gutters. Reserves are in the Factors’ usual coin, which is anything the moon has been known to buy. Light to be taken away by the buyer in the buyer’s own vessels, before morning.*
+
+  Lot 1. A new moon’s light, the first night, a thread of it, wound on a card. Reserve: a lullaby, sung once. Lot 2. The same, the second night, a little thicker. Reserve: two lullabies, or one sung well. Lot 3. A crescent, whole, as it hung over the salt-pans at Ord, not yet unhooked. Reserve: a night-watch, kept to the end.
+
+  Lot 4. The moon at the end of the first week, whole on one side, half-sold on the other, in a stoppered phial. Reserve: a night-watch, kept to the small hours. Lot 5. A threshing-floor’s worth of light, swept up after the last sale and not yet counted; the Factor who swept it will vouch for the sweeping. Reserve: a letter, read twice by the window. Lot 6. The same moon in a smaller vessel, for a buyer of smaller means. Reserve: one lullaby, sung without the second verse.
+
+  Lot 7. A quarter-moon’s light, the third night, bottled; slightly tarnished at the neck. Lot 8. The moon as it lay in the well at Hesk, with the well-rope. Reserve: a letter, read twice by the window. Lot 9. Moonlight, broken, sold as seen. Lot 10. A night with no moon in it at all, for a buyer who knows why.
+
+  Lot 11. A moon on the rise, orange at the horizon, with the hedge it rose behind. Reserve: a night-watch, kept without a lamp. Lot 12. A full moon, whole, hung in a barn door at Ord and not taken down since harvest. Reserve: two letters, each read twice. Lot 13. The same, with the barn. The Factors would prefer to sell both together, and the barn’s owner would prefer it still more.
+
+  ---
+
+  **The Waning Lots.** *As the moon goes off, the light goes cheaper and the Factors stand straighter. Lots from here are sold by weight. Whatever is not sold, the Factor who brought it carries home again, and would rather not.*
+
+  Lot 14. The full moon of the long credit, reflected in the mill-pond, the pond included; the miller is not. Lot 15. Light borrowed by the night-fishers of Hesk and owed back since spring, sold with the debt: the buyer collects. Lot 16. A gibbous light, three nights old, lightly used for courting. Reserve: whatever the courting came to.
+
+  Lot 17. A moon three nights past the full, rubbed thin on one side by the clouds that passed over it, with the clouds’ compliments. Reserve: whatever the clouds were told. Lot 18. The light of a window left lit, seen from the road by a stranger, and not claimed. Reserve: a night-watch kept for someone else. Lot 19. A moon last seen over water, and seen again over the same water by a different watcher, who did not know it had been sold. Reserve: a lullaby, by a mother who has forgotten the tune and remembers the child.
+
+  Lot 20. The last of the old moon, a paring, in a twist of paper. Lot 21. The dark of the moon. No reserve and no bidding, for the Factors strike no bargain at the dark, there being nobody there to keep it. It is listed only so that the buyer of Lot 10 knows where to come for more.
+
+  **Lots Withdrawn.** *Entered for this sale, and taken out of it by the Factors before the candle was lit. The Factors do not explain a withdrawal; the following are explained here only because a reader, who is never the buyer, may like to know what was not sold.* Lot 22. A moon of the fourth night, entered by a Factor of Ord and withdrawn by the same Factor on the morning of the sale, with a note: too bright for the hall, and I was fond of it. Lot 23. A moon that had been sold already, found in the lot-room in a second vessel, labelled by an honest hand. Withdrawn at once, and the honest hand thanked.
+
+  Lot 24. A night with the moon in it and a promise made under it, to be sold with the promise. The Factors declined to offer a promise, and the owner would not part with the night alone. Lot 25. Moonlight on a letter, never answered. Withdrawn at the writer’s request, the writer having found the answer in the post that morning.
+
+  Lot 26. A moon seen through the keyhole of a locked granary, with the keyhole. Withdrawn because the granary’s owner objected, not to the sale of the moon, but to the sale of his keyhole. Lot 27. A moon of no particular night, offered by a Factor who could not say when he had looked at it. The Factors declined it. The moon buys only what has been looked at, and sells on the same terms.
+
+  **The Conditions of Sale.** *Printed at the end of the book for the convenience of buyers who read it to the end, who are the only buyers the Factors trust.* One. Every lot is sold as seen by the moon, and the moon’s eyesight is not warranted. Two. The candle is lit at moonrise and trimmed by the Factor in the chair, who may not touch it with a hand that has held a coin. Three. A bid is made by a nod, by a lifted lamp, or by a silence of more than a breath. A cough is not a bid, though the hall has been known to disagree.
+
+  Four. Reserves are paid in the Factors’ usual coin, which the moon has been known to buy, and which must be made in the buyer’s own hand and not delivered by a servant. A lullaby sung by a servant is a servant’s lullaby. Five. A lot not paid for before morning goes back to the moon, which does not give credit and does not complain.
+
+  Six. Light taken away in the buyer’s own vessels remains the buyer’s risk, and a vessel that cracks on the road is a cracked vessel and not a cracked lot. Seven. A buyer who returns light to the hall may do so on the last night of the sale, to the Factor in the chair, with no questions. The Factors keep it for the next sale and sell it again, a little paler.
+
+  Eight. No lot is sold to a buyer who has bought it before and returned it more than twice. The Factors say this plainly, and the buyer will know if it applies to him. Nine. No lot is sold at the dark of the moon, nor on the night after, nor on the night before. It is not a rule of the Factors. It is the rule of the dark, and the Factors only write it down.
+
+  Ten. A buyer who is overtaken by the candle, that is, who is still bidding when it gutters, is not bound by his last bid, and the lot is passed to the next hand. Eleven. The Factor in the chair is not to be argued with before the candle is out, nor afterwards either, but afterwards he will at least answer. Twelve. Whatever is not covered by these conditions is covered by the moon.
+
+  **To the Buyers.** *A word from the Factor in the chair, printed in the same type as the lots, so that no buyer thinks it is a lot.* A buyer who has come from far is asked to observe that the hall is cold at moonrise and warm by the second candle, and that the Factors have not yet agreed on which is the correct temperature. Please bring your own vessel and your own stool. The hall has stools, but they are the Factors’, and the Factors are particular about them.
+
+  A buyer who has not bought before is asked to watch the first three lots and bid on none. It is the custom, and a good one. The first three lots are always the best, and always the dearest, and the Factors would sooner you looked at them than owed for them.
+
+  **Carried Home.** *The record of lots not sold in the hall at the last sale, that were carried home by the Factors who brought them, who would rather not.* Of the Waxing Lots, two: Lot 3, the crescent over the salt-pans at Ord, which a Factor’s daughter had grown too fond of to see it sold; and Lot 8, the moon in the well at Hesk, since the well-rope had been mislaid, and a moon in a well without a rope is not, the Factors hold, a complete lot.
+
+  Of the Waning Lots, one: Lot 16, the gibbous light used for courting. The Factor says it was taken up to the hall with great care and set down in a corner, where it was admired by nine buyers and bid on by none. He has taken it back to Hesk and will offer it again at the spring sale, to a better-prepared hall.

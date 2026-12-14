@@ -1,0 +1,76 @@
+schema: 2
+id: the-life-of-sargis-hovakimian
+kind: book
+status: draft
+review: [armenian-reader]
+title: "The Life of Sargis Hovakimian, Poet for Hire, Told by One Who Knew Him"
+spine: "LIFE OF SARGIS"
+author: "Grigor Vardanian, notary of Ani"
+date: { year: 1388, display: "Ani, 1388 (the year 837 of the Armenian era)" }
+
+stratum: 2
+divergence: { year: 1064, point: "Ani is not taken; the city of a thousand and one churches stands." }
+class: 9
+division: 40
+mark: VAR
+form: ""
+
+language: armenian
+physical:
+  dimensions_cm: [19, 13, 1.6]
+  mass_kg: 0.3
+  binding: "each part a slim book in boards covered with dark plum velvet worn to the weft, silver corner-pieces gone black, the leaves of thick polished paper written in a small sharp notarial hand; LIFE OF SARGIS on a plum silk tag at the head of the spine, and the part number in arabic on a small silver plate below it"
+  cover: "Dark plum velvet over thin boards, the pile worn away to the bare weft along the edges and in a thumb-shaped patch at the fore-edge, so that the plum shows paler, greyish and threadbare there. Four small silver corner-pieces, worked with a plain knot, tarnished nearly black. No title on the front, only a small blind-pressed notary’s seal in the velvet, a pen crossed with a key. A tag of plum silk at the head of the spine reads LIFE OF SARGIS in a small hand, and beneath it a silver plate with the part number in arabic."
+  condition: worn
+  colour: "dark plum"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: chronicle-stacks
+tells: [imprint-wrong]
+
+text: |
+  I, Grigor Vardanian, notary of Ani, who sat at the next desk to Sargis Hovakimian in the notaries’ row for twenty years, set down his life in the year 837 of our era. Others are writing a finer one. Somebody should write a correct one, and I hold the receipts.
+
+  He was born in the year 754, below the bridge, the son of a dyer of the vats, on a market day, when the dyers are allowed to let their blue into the river. His mother said that was why he came out blue. His hands were blue until he was twelve, and he was ashamed of them all his life and wore gloves at summer weddings, which people took for elegance.
+
+  At the cathedral school his master said he had the best hand and the worst spelling of any boy in thirty years. Both were true at the end. He came to the notaries’ row at nineteen, to copy leases of the mills in the gorge, and in his first month he put a verse in the margin of a dowry. I was the clerk who had to write the dowry again.
+
+  The notaries’ row was nine desks under the arcade by the Lion Gate, each with its sand-box, its inkhorn and its stool with one short leg. Mine was the eighth, and his the ninth, which stood nearest the street and took the draught, and the beggars. He said he preferred it, because the whole city went by his elbow. By his second year the row knew the news of the street an hour before the Council did, and used it.
+
+  ---
+
+  He wrote for hire. Wedding verses at so much the line, with the bride’s father’s name rhymed for a little more. Epitaphs at two prices, the true and the kind. A verse for the new fulling-mill, which is still on its lintel, though the mill has changed hands four times and the verse praises the first owner. He was paid by half the city. He paid almost nobody.
+
+  His epitaphs at the two prices were the real business. A widow from the street of the saddlers ordered the kind one for her husband and the true one for her husband’s brother in the same week, and paid for both in advance. He wrote them on the same afternoon. I was witness to the contract, and I can say that the brother’s was the shorter, and that the brother was alive and in good health, and was not told.
+
+  I have his debts before me, as the court had them. The baker in the street of the tanners, three years. The wine-seller by the Lion Gate, forever. A tailor, for a coat he wore to the tailor’s own wedding. Nine pieces of silver and a quire of good paper to me. And four years’ toll to the keeper of the bridge.
+
+  The baker in the street of the tanners had the better of him in the end. He took payment in verses, one to a loaf, and pinned them above the oven, where they hung in rows like strings of dried apricots. By the third winter there were two hundred. Customers came to read them while they waited, and bought a loaf to be polite, so that the baker made more from the debt than he would have made from the money.
+
+  He crossed the bridge every day of his life to eat at his mother’s, and paid the toll the first week and never again. The toll-keeper, Movses, kept a tally of it on the parapet in chalk. When the chalk would not hold he cut it into the stone. The cuts are there still, by the third arch, and strangers think they are a mason’s marks.
+
+  His mother kept the house on the far bank, at the end of a lane of dyers’ sheds, and fed him lentils on the days he crossed. She had a rule that he should tell one new thing at her table, and on the days he had none she let him sit and say an old one slowly. I have known him sit an hour at that table, saying one line of a verse over and over, until she said it was right.
+
+  ---
+
+  His quarrel with the bell-ringers began over the rota. His lodging stood between two churches whose ringers had disputed for a generation which should ring first at dawn. He wrote a verse on the dispute. Both parties took it for support. Both rang under his window, first, every morning for a month, until he moved to the street of the tanners and owed the baker instead.
+
+  The street of the tanners smelt as the name promises, and he said the smell was the only honest thing on the road, since it did not claim to be anything else. He wrote a verse on it that the tanners took for praise and had cut over a door, where it is read by strangers who think it describes the Council. I should not have copied it out for him. Nobody ever asked me to.
+
+  In the year 815 the Council raised the bridge-toll by a third, to mend the arches. Sargis wrote forty lines on it, and the city had all forty by heart within the week. The kindest of them compares the Council to the dyers’ vats, which take whatever is put in and give it back blue. I will not set down the others. I was asked to draw up the charge.
+
+  The forty lines went round the city in two days, on slates, on the backs of bills of lading, and, I found when I was asked to draw up the charge, in the lid of my own sand-box, in his hand. The Council’s clerk had a copy in his sleeve. Councillors were heard to quote it to one another in the corridors, with the wrong word in the fourth line, which is a kind of fame. I corrected the word in the charge, and was thanked.
+
+  The Council banished him for seven years, to Kars, a day’s ride by the river. He went out at dawn with a mule, a box of paper and my nine pieces of silver, and he paid the gate-toll at the Lion Gate, the first toll he had paid since boyhood, with my money. He said it was worth it, to see Movses’ face. Movses was not there. He keeps the bridge.
+
+  ---
+
+  At Kars he wrote verses for Kars weddings, which are smaller than ours and pay worse, and a verse for the caravanserai, praising its roof and saying nothing at all about its well, which its master took as a kindness. He wrote every winter for money. When the seven years were out he did not come home.
+
+  He wrote me ten letters from Kars in the years of the exile. Eight of them asked for money, one for paper, and one, the last, for news of the bridge. I paid four of the eight, and have the receipts. I sent the paper. I sent the news, which was that the third arch was mended and the chalk cuts were still there, and he wrote back the line that I have kept: that it was the only repair of the Council’s he could ever have forgiven.
+
+  I said it was because his debts were waiting at the Lion Gate. He wrote back that it was because Kars listened. Both were true. He died at Kars in the year 835, aged eighty-one, owing the caravanserai a winter’s board, and his body came home by the river road in a cart, to lie beside his mother among the dyers, across the bridge.
+
+  At the bridge the toll-keeper’s son, who keeps it now, came out and asked for the four years, with the toll on the cart besides. I paid both. He showed me his father’s cuts by the third arch and asked if I would like them smoothed away. I said no. The city now sings Sargis at its weddings without paying for the lines. I have written this so that somebody does.

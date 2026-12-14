@@ -1,0 +1,124 @@
+{
+  "_doc": "Single source of truth for kit dimensions and shared UV layouts. Read by art/blender/scripts/*.py (geometry, UVs) and art/tools/book_covers.py (compositing). Units: metres, Blender axes (Z up, front = -Y); glTF export converts to +Y up. Image regions are [x0, y0, x1, y1] fractions of the texture, origin TOP-LEFT (image space). See docs/art-bible.md.",
+
+  "book_forms": {
+    "o": { "name": "octavo", "kind": "codex", "height": 0.230, "width": 0.150, "thickness": 0.040, "board": 0.003, "square": 0.003, "spine_round": 0.004, "slot_pitch": 0.046 },
+    "q": { "name": "quarto", "kind": "codex", "height": 0.300, "width": 0.235, "thickness": 0.050, "board": 0.004, "square": 0.004, "spine_round": 0.005, "slot_pitch": 0.056 },
+    "f": { "name": "folio",  "kind": "codex", "height": 0.420, "width": 0.290, "thickness": 0.065, "board": 0.005, "square": 0.005, "spine_round": 0.006, "slot_pitch": 0.072 },
+    "s": { "name": "scroll", "kind": "scroll", "length": 0.300, "radius": 0.032, "rod_radius": 0.006, "knob_radius": 0.014, "knob_length": 0.030, "slot_pitch": 0.0775 },
+    "t": { "name": "tablet", "kind": "tablet", "height": 0.200, "width": 0.140, "thickness": 0.030, "bevel": 0.006, "slot_pitch": 0.036 }
+  },
+  "_book_thickness_note": "Thickness is nominal. Per-book thickness variants scale the blank along X by 0.6-1.6 (UV stays valid; the spine region is drawn for the real thickness by the compositor).",
+
+  "uv_layouts": {
+    "codex": {
+      "texture_px": 512,
+      "regions": {
+        "back":      [0.00, 0.00, 0.36, 0.75],
+        "spine":     [0.36, 0.00, 0.58, 0.75],
+        "front":     [0.58, 0.00, 1.00, 0.75],
+        "edge":      [0.00, 0.78, 0.25, 1.00],
+        "fore_edge": [0.25, 0.78, 0.60, 1.00],
+        "head":      [0.60, 0.78, 0.80, 1.00],
+        "tail":      [0.80, 0.78, 1.00, 1.00]
+      },
+      "_axes": "back/spine/front: one unfolded case, exterior up, head at the top; back runs fore-edge->spine, front runs spine->fore-edge. edge: board edges and turn-ins (plain cover material). fore_edge: horizontal = book height (head at right), vertical = thickness (back at top). head/tail: horizontal = spine->fore-edge, vertical = thickness."
+    },
+    "scroll": {
+      "texture_px": 512,
+      "regions": {
+        "roll":   [0.00, 0.00, 1.00, 0.55],
+        "ends":   [0.00, 0.60, 0.30, 1.00],
+        "band":   [0.30, 0.60, 0.60, 0.68],
+        "knobs":  [0.30, 0.70, 0.60, 1.00],
+        "tag":    [0.62, 0.60, 1.00, 1.00]
+      },
+      "_axes": "roll: horizontal = around the circumference, vertical = along the length (front end at the bottom). ends: the paper spiral, a disc centred in the region. band: the tie ribbon (stratum colour). knobs: rod and end knobs. tag: the hanging titulus, call number written horizontally."
+    },
+    "case": {
+      "texture_px": 512,
+      "regions": {
+        "front": [0.00, 0.00, 0.50, 0.72],
+        "back":  [0.50, 0.00, 1.00, 0.72],
+        "edges": [0.00, 0.76, 1.00, 1.00]
+      },
+      "_axes": "Box: front = the face toward the aisle (the generated art), back = the opposite face, edges = sides, top and base. Round: the side wraps front+back as one band (art across the full width); caps sit at the left of edges, the lid band runs along the rest."
+    },
+    "tablet": {
+      "texture_px": 512,
+      "regions": {
+        "front": [0.00, 0.00, 0.50, 0.72],
+        "back":  [0.50, 0.00, 1.00, 0.72],
+        "edges": [0.00, 0.76, 1.00, 1.00]
+      },
+      "_axes": "The tablet stands like a codex: faces toward +X (front) and -X (back), narrow aisle edge toward -Y. front/back: head at the top. edges: one strip running round the outline as seen from the front: top edge, far side, bottom, then the aisle edge bottom-to-top (last H of the strip); vertical = thickness. The aisle edge carries the call label and the stratum band, like a spine."
+    }
+  },
+
+  "_case_note": "Form c (codex case) uses two blanks: SM_Book_CaseBox (lidded box) and SM_Book_CaseRound (cylinder or capsa), picked from the binding text. Layout `case` below.",
+
+  "bookcase": {
+    "bay_width": 1.000,
+    "inner_width": 0.940,
+    "side_thickness": 0.030,
+    "shelf_thickness": 0.025,
+    "plinth_height": 0.100,
+    "cornice_height": 0.115,
+    "back_thickness": 0.012,
+    "carcass_height": 2.135,
+    "total_height": 2.250,
+    "rail_height": 2.050,
+    "_rows_doc": "Rows bottom to top. clear = clear height above the shelf board. Sum: plinth + rows*(shelf+clear) + top board = carcass_height for both variants, so bays line up.",
+    "variants": {
+      "standard": { "depth": 0.360, "rows": [ {"form": "q", "clear": 0.360}, {"form": "q", "clear": 0.360}, {"form": "o", "clear": 0.285}, {"form": "o", "clear": 0.285}, {"form": "o", "clear": 0.285}, {"form": "o", "clear": 0.285} ] },
+      "oversize": { "depth": 0.500, "rows": [ {"form": "f", "clear": 0.460}, {"form": "f", "clear": 0.460}, {"form": "t", "clear": 0.240}, {"form": "t", "clear": 0.240}, {"form": "s", "clear": 0.145, "cubbies": 12}, {"form": "s", "clear": 0.145, "cubbies": 12}, {"form": "s", "clear": 0.145, "cubbies": 12} ] }
+    }
+  },
+
+  "furniture": {
+    "ladder":       { "length": 2.300, "width": 0.480, "rung_pitch": 0.280, "lean_deg": 15 },
+    "reading_desk": { "width": 1.200, "depth": 0.700, "height": 0.760 },
+    "chair":        { "seat_height": 0.460, "width": 0.480, "depth": 0.480, "back_height": 1.000 },
+    "candle_stand": { "height": 1.300, "base_radius": 0.200 },
+    "lectern":      { "height": 1.150, "desk_tilt_deg": 30, "width": 0.550 }
+  },
+
+  "architecture": {
+    "_doc": "Modular room kit (the design ruling: one scene, many rooms, streamed). 1 m grid; a storey is 3 m; tall rooms stack storeys. Walls are 0.30 thick and centred on their grid line (origin at the wall's base centre, faces at y = +-0.15). Openings come in standard classes, so any room's doorway mates any other's; each carries a SOCKET_Doorway with its class.",
+    "grid": 1.0,
+    "storey": 3.0,
+    "wall_thickness": 0.30,
+    "floor_thickness": 0.10,
+    "openings": {
+      "D1": { "name": "door",       "width": 1.2, "height": 2.4, "sill": 0.0 },
+      "D2": { "name": "great door", "width": 2.4, "height": 2.8, "sill": 0.0 },
+      "W1": { "name": "window",     "width": 1.0, "height": 1.8, "sill": 0.9 },
+      "W2": { "name": "tall window","width": 1.2, "height": 4.2, "sill": 0.9 },
+      "A1": { "name": "arch",       "width": 1.6, "height": 2.8, "sill": 0.0, "round_top": true },
+      "H1": { "name": "book drop",  "width": 0.45, "height": 0.08, "sill": 1.0 },
+      "W3": { "name": "clerestory", "width": 2.4,  "height": 1.8,  "sill": 6.6 },
+      "W4": { "name": "lancet",     "width": 1.6,  "height": 6.0,  "sill": 1.2 },
+      "A2": { "name": "alcove arch", "width": 2.4, "height": 3.4,  "sill": 0.0, "round_top": true },
+      "A2G": { "name": "alcove arch under a 3 m gallery: its crown under the deck (2.84 m)", "width": 2.4, "height": 2.75, "sill": 0.0, "round_top": true },
+      "P1": { "name": "portal door", "width": 2.4, "height": 3.4,  "sill": 0.0 }
+    },
+    "stair": { "width": 1.2, "rise": 3.0, "steps": 17, "going": 0.28 },
+    "gallery": { "depth": 1.0, "rail_height": 1.0, "baluster_pitch": 0.2 },
+    "big_rooms": {
+      "_doc": "the design ruling 2026-11-26 (GDD 4.1): rooms of 186 m2 and more, several floors, rooms within rooms, portal doors. 4 m modules, 3/6/9 m tall; gallery and mezzanine decks walk at 3 or 6 m. art/blender/scripts/build_bigrooms.py.",
+      "module": 4.0, "heights": [3.0, 6.0, 9.0],
+      "gallery_depth": 1.5, "deck": 0.25, "rail_height": 1.0, "baluster_pitch": 0.2,
+      "grand_stair": { "width": 2.4, "rise": 3.0, "steps": 18, "going": 0.3 },
+      "spiral_stair": { "radius": 0.9, "rise": 3.0, "steps": 14 },
+      "portal": { "opening": "P1", "spawn_m": 1.6, "threshold": [3.2, 1.6] }
+    }
+  },
+
+  "stratum": {
+    "0":  { "name": "Attested",  "band": "#9C9A94", "pattern": "plain",   "emissive": null },
+    "I":  { "name": "Legendary", "band": "#C9A23A", "pattern": "gilt_rules", "emissive": null, "metal": 1.0 },
+    "II": { "name": "Divergent", "band": "#3F8A7E", "pattern": "split",   "emissive": null },
+    "III":{ "name": "Projected", "band": "#3E5FB8", "pattern": "circuit", "emissive": "#7FA8FF" },
+    "IV": { "name": "Severed",   "band": "#7E1A1A", "pattern": "scorched", "emissive": "#FF5A1F" }
+  }
+}

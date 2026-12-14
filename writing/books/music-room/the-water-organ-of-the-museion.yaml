@@ -1,0 +1,78 @@
+schema: 2
+id: the-water-organ-of-the-museion
+kind: book
+status: draft
+title: "The Hydraulis: a Treatise on the Water-Organ as Built in the Museion"
+title_original: "Περὶ ὑδραύλεως"
+spine: "THE HYDRAULIS · THE ORGAN-WRIGHTS"
+author: "the Organ-Wrights of the Museion"
+date: { year: 1104, display: "Alexandria, 1104" }
+
+stratum: 2
+divergence: { year: -48, point: "The Great Library of Alexandria never burns." }
+class: 7
+division: 30
+mark: HYD
+form: ""
+
+language: greek
+physical:
+  dimensions_cm: [27, 19, 3.2]
+  mass_kg: 1.1
+  binding: "a parchment codex in boards of cedar covered with dyed blue goatskin, sewn on four thongs; diagrams of pumps, sliders and pipe-ranks drawn in red and black and washed with a little gold; a small bronze organ-pipe, stopped at the top, set into a channel in the spine as a clasp-pin"
+  cover: "Deep blue goatskin over cedar boards, rubbed down to the wood at the corners. Tooled in gilt across the front, a great organ seen from the front: a fan of pipes, tallest in the middle, rising from a low drum that stands in a basin of gilt waves. Small figures in gilt work the levers on either side. The Greek title runs in capitals along the top. A short bronze pipe, green at the lip, is pushed through loops in the spine to hold the book shut, and if you blow across it, it gives a small, true note."
+  condition: sound
+  colour: "deep blue"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: music-room
+tells: [imprint-wrong]
+
+text: |
+  # The Hydraulis
+  ## a treatise on the water-organ as built in the Museion, set down by its wrights in the 1435th year of the City
+
+  Ktesibios, the barber’s son, built the first water-organ in this city in the days of the second Ptolemy, and every organ in the world is its grandchild. The Romans had it from us and wrote it down badly. Their Vitruvius describes it as a man describes a ship he has watched from the shore. We have it from Ktesibios’ own rolls, which are in the Hall of Rolls, in the third press, where they have always been.
+
+  ## I. Of the wind
+
+  A pipe wants wind that is steady, and nothing pumped by an arm is steady. Two bronze cylinders, each with its piston, are worked by levers, and every stroke drives a gust of air toward the pipes. Left so, the organ would sob at every stroke. So the wind goes first into the *pnigeus*, a bronze bell standing mouth-down in a cistern of water. As the air drives the water down inside the bell, the water outside rises and leans its weight back upon the air, and the wind goes on to the pipes as even as a held breath. That is the whole secret. The rest is carpentry.
+
+  ---
+
+  ## II. Of the keys
+
+  Under each pipe runs a slider of bronze, pierced with one hole. Press the key and the slider is pushed in, the hole comes under the pipe, and the pipe speaks. Lift the finger and a spring of horn draws the slider home, and the pipe is silent. A good wright tries every spring by hand each morning. A lazy spring is a note that will not stop.
+
+  Across the ranks run the stops, one cock to each rank. Open one, and the organ may be played in a reading hall without a reader looking up. Open all eight, and it is heard on the Pharos.
+
+  ---
+
+  ## III. Of the great organ of the Museion
+
+  Ours stands in the Hall of the Muses, and has stood there since before the Romans came asking how it was done. It has eight ranks and forty keys, and a cistern that took four men a day to fill, until the engines under the Hall of Rolls were set to fill it. Since then its pumping too has been done by the breath of the kettle, and the wind is steadier than any two boys ever made it. The old wrights say it has lost something, as bread does from a machine oven. The young wrights say the old wrights said as much of horn springs.
+
+  It is played once a year, at the Reading of the Pinakes, when the year’s new rolls are read out to the city by title. For the length of the opening piece no copyist in the Library lifts a reed and no reader reads a word. It is the only time in the year that this is permitted, and the only time anyone wishes it.
+
+  We have kept it longer than most kingdoms have kept themselves. We mean to keep it while there is water in the cistern and somebody left who knows the springs.
+
+  **IV. Of the pipes.** The pipes are made in the Library’s foundry yard, across the canal from the Hall of Rolls, in bronze: the metal is cast in a flat sheet, beaten thin, rolled upon a mandrel and soldered along the seam. The founders work from our patterns, and the Library’s own mark is stamped in the foot of each, so that a pipe lost in the sand of Pharos may be known by it. A pipe is a simple thing to make and a hard thing to make well. The seam is the whole question, and is always at the back.
+
+  **V. Of the voicing.** When a pipe is cast it speaks, but it does not yet speak well. It is voiced by the senior wright of the rank, who sits at the little bench beside the organ with a file and a small mallet and brings each pipe to the character of its neighbours by taking off a little, and trying, and taking off a little more. The present senior wright has done this for thirty-one years. He says he can hear a pipe change under the file, and that the young ones cannot, and that they will.
+
+  **VI. Of the damp.** The organ stands over a cistern, and a cistern brings damp, and damp is the enemy of every good thing in the Hall of the Muses. The bronze takes it patiently and goes green at the lip; the horn springs do not, and are changed each spring at the Festival of Isis in a ceremony of no importance. The leather of the pumps is dressed with tallow, and the keys are wiped with a dry cloth at the end of every day. The wrights say that a clean organ in a damp hall is the best thing in Alexandria, and a dirty one the worst.
+
+  **VII. Of the pumps.** The two cylinders were once worked by four boys at the levers, two to each, in shifts of an hour, and they were the worst-paid and most-envied boys in the Library, since they heard the whole of every performance from the inside. Since the engines took the pumping over, they are paid to sit in the pump-room and do nothing, in case. Nobody has ever been needed, and nobody has proposed to dismiss them, and the Council has been heard to say that the pump-room is the one room in the Library where the staff are never overworked.
+
+  **VIII. Of the keyboard.** The forty keys are of boxwood, a little hollowed at the touch, and worn by a great many years of the same four fingers. A player who has learnt on a small organ is surprised by the weight, which is more than that of a harp-string and less than that of a door. It is an organ for a steady hand and a patient forearm. Players are chosen from the Library’s own staff by a trial at the keys in the empty hall, and the post is held for life, and is not much sought, since the playing comes only once a year.
+
+  **IX. Of the wrights.** The Organ-Wrights are twelve, and have a house of their own beside the foundry, with a yard where they try pipes in the open air. They take their apprentices at fourteen, from the boys of Pharos and of the Canal Quarter, and keep them seven years, and set them first to the work of the springs. An apprentice who can be trusted with a spring may be trusted with a slider, and one who can be trusted with a slider may one day be trusted with the cistern. It is a long road, and it is on the whole an honest one.
+
+  **X. Of the day of playing.** On the morning of the Reading the wrights go in before dawn and try every key against the pump, one after the other, with the hall empty and the doors shut. The senior wright stands at the cistern and says nothing. If a pipe is dull it is changed, and if a spring is lazy it is changed, and if the water in the cistern is a finger low the engines fill it again from the canal. By the second hour the hall is ready and the wrights go out, and wash, and do not see the playing, having heard it already.
+
+  **XI. Of what is asked.** We ask the Council for very little: a year’s horn for the springs, a good quantity of tallow, a better bench for the voicing, and two new files, the old ones being worn to the handle. We have no wish to enlarge the organ. It is the right size for the hall, which is a thing no one can say of the hall’s other furniture. We ask only that the water in the cistern be kept sweet, and that when we are gone someone should still know where the third press stands.
+marginalia:
+  - hand: theodosia
+    after_paragraph: 2
+    text: "The third press. I shelved those rolls myself, and in all the centuries since nobody has moved them. I cannot decide whether to be proud or cross. — Th."

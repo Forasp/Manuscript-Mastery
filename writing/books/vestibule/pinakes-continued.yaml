@@ -1,0 +1,139 @@
+schema: 2
+id: pinakes-continued
+kind: book
+status: checked
+title: "Pinakes, Continued: Tables of the Great Library, Supplement for the Year 1897"
+title_original: "Πίνακες, συνέχεια"
+spine: "ΠΙΝΑΚΕΣ · 1897"
+author: "the Board of the Museion"
+date: { year: 1897, display: "Alexandria, 1897" }
+
+stratum: 2
+divergence: { year: -48, point: "The Great Library of Alexandria never burns." }
+class: 0
+division: 10
+mark: PIN
+form: ""
+
+language: greek
+physical:
+  dimensions_cm: [23, 15, 1.2]
+  mass_kg: 0.24
+  binding: "printed buff paper wrappers, stab-sewn with waxed thread, edges uncut"
+  cover: "Thin buff paper wrappers printed in black Greek capitals, with a small woodcut of a tall lighthouse between two round scroll-cases. At the foot, the year 1897 printed both in figures and in Greek letter-numerals. The wrapper is foxed brown at the edges, and a library accession stamp in violet ink sits in one corner."
+  condition: sound
+  colour: "buff"
+
+length: excerpt
+yield: { read: 2, shelve: 1 }
+room: vestibule
+tells: [imprint-wrong]
+
+text: |
+  # Pinakes, Continued
+  ## Supplement for the Year 1897
+
+  *Works re-collated in the year and found complete, with their places.*
+
+  **Poets**
+  Homer, *Margites*. Complete in one roll. Π.1.4.
+  The Cycle: *Cypria*, eleven books; *Aethiopis*, five; *Little Iliad*, four. Complete. Π.2.1–20.
+  Sappho of Lesbos, *Lyrics*, the nine books. Complete in nine rolls. Π.7.1–9.
+  Aeschylus, *Myrmidons*. Complete in one roll. Τ.3.11.
+
+  **Historians**
+  Manetho of Sebennytos, *Aegyptiaca*. Complete in three rolls. Ι.9.1–3.
+  Berossus, *Babyloniaca*. Complete in three rolls. Ι.9.4–6.
+  Claudius Caesar, *Tyrrhenika*, twenty books; *Karchedoniaka*, eight. Complete. Ι.14.1–28.
+
+  **Philosophers**
+  Aristotle, the *Constitutions*, one hundred and fifty-eight. Complete. Φ.2.1–158.
+
+  **Poets, continued**
+  The Cycle, the rest: *Ilioupersis*, two books; *Nostoi*, five; *Telegony*, two. Complete. Π.2.21–29.
+  Mimnermus of Colophon, *Nanno*, the elegies. Complete in one roll. Π.5.3.
+  Archilochus of Paros, *Iambi* and *Elegies*, with the scholars’ corrections in the margin. Complete. Π.6.1–2.
+  Antimachus of Colophon, *Lyde*, the elegy, with the commentary on it. Complete. Π.6.5–6.
+
+  **Lyric poets**
+  Alcaeus of Mytilene, *Songs*, ten books. Complete. Π.8.1–10.
+  Ibycus of Rhegium, *Odes*, seven books. Complete. Π.9.1–7.
+  Pindar of Thebes, the hymns, paeans, dithyrambs, processionals, maiden-songs and dirges: the lost books of the seventeen. Complete. Π.11.5–17.
+  Stesichorus of Himera, *Geryoneis*, and the *Oresteia* in two books. Complete. Π.10.1–3.
+
+  **Tragedians**
+  Euripides, *Antiope*, *Phaethon*, *Cresphontes*. Complete, one roll to each. Τ.4.2–4.
+  Sophocles, *Tereus*. Complete in one roll. Τ.5.7.
+  Aeschylus, *Niobe*; *Prometheus Unbound*; *Prometheus the Fire-Bearer*. Complete, one roll to each. Τ.3.12–14.
+
+  **Tragedians, the later**
+  Agathon of Athens, *Antheus*. Complete in one roll. Τ.9.1.
+  Euripides, *Andromeda*, with the scholar’s notes. Complete. Τ.4.7.
+
+  **Comic poets**
+  Eupolis, *Demes*. Complete in one roll. Κ.2.1.
+  Cratinus, *Pytine*, the *Wine-Flask*. Complete in one roll. Κ.1.4.
+  Aristophanes, *Babylonians*; *Gerytades*; *Dramas, or Niobus*. Complete, one roll to each. Κ.3.8–10.
+  Hermippus, *Bread-Women*. Complete in one roll. Κ.5.2.
+
+  **Alexandrian poets**
+  Callimachus of Cyrene, *Pinakes*, in one hundred and twenty books. Complete. Β.1.1–120.
+  Callimachus, *Hecale*, with the commentary of the schools. Complete. Β.2.1–2.
+  Philitas of Cos, *Demeter*. Eratosthenes of Cyrene, *Hermes*. Complete, one roll to each. Β.3.4–5.
+  Apollonius of Rhodes, *The Founding of Alexandria*, in verse. Complete in one roll. Β.4.1.
+
+  **Historians, continued**
+  Ephorus of Cyme, *Histories*, thirty books. Complete. Ι.3.1–30.
+  Timaeus of Tauromenium, *Histories*, thirty-eight books. Complete. Ι.5.1–38.
+  Theopompus of Chios, *Philippica*, fifty-eight books. Complete. Ι.11.1–58.
+  Ctesias of Cnidus, *Persica*, twenty-three books. Complete. Ι.12.1–23.
+
+  **Local histories and annals**
+  Hellanicus of Lesbos, *Atthis*, two books. Complete. Ι.2.1–2.
+  Hecataeus of Miletus, *Circuit of the Earth*, two books. Complete. Ι.2.7–8.
+  Menander of Ephesus, *Tyrian Annals*, from the archives of the city. Complete in three rolls. Ι.15.1–3.
+  Dius, *Phoenician History*. Complete in two rolls. Ι.15.4–5.
+
+  **Geographers and voyagers**
+  Eratosthenes of Cyrene, *Geographika*, three books, with the map. Complete. Γ.1.1–3.
+  Pytheas of Massalia, *On the Ocean*; *Circuit of the Earth*. Complete, one roll to each. Γ.2.1–2.
+  Scylax of Caryanda, *Voyage Round India*, with the soundings. Complete in one roll. Γ.2.5.
+
+  **Philosophers, the Garden and the early physicists**
+  Epicurus of Samos, *On Nature*, thirty-seven books. Complete. Φ.4.1–37.
+  Heraclitus of Ephesus, *On Nature*. Complete in one roll. Φ.1.1.
+  Anaxagoras of Clazomenae, *On Nature*. Complete in one roll. Φ.1.4.
+  Democritus of Abdera, *The Little World-System*. Complete in one roll. Φ.1.9.
+
+  **Aristotle, the lost books**
+  *Protrepticus*, one roll; *Eudemus*, one roll; *On Philosophy*, three books. Complete. Φ.2.159–163.
+  *Poetics*, the second book, on comedy. Complete. Φ.2.164.
+  Theophrastus of Eresus, *Laws, by their letters*, twenty-four books. Complete. Φ.3.1–24.
+
+  **Sophists**
+  Protagoras of Abdera, *On the Gods*; *Antilogies*. Complete, one roll to each. Φ.1.12–13.
+  Gorgias of Leontini, *On Not-Being*. Complete in one roll. Φ.1.14.
+  Hippias of Elis, *Register of the Victors at Olympia*. Complete. Φ.1.15.
+
+  **Mathematicians and astronomers**
+  Euclid, *Porisms*, three books. Complete. Μ.2.1–3.
+  Apollonius of Perga, *Plane Loci*, two books. Complete. Μ.3.1–2.
+  Aristarchus of Samos, *Hypotheses*, in one roll, with the diagram. Complete. Μ.4.1.
+  Hipparchus of Nicaea, *On Sizes and Distances*, two books. Complete. Μ.5.1–2.
+
+  **Physicians**
+  Herophilus of Chalcedon, *Anatomy*. Complete in three rolls. Θ.1.1–3.
+  Erasistratus of Ceos, *On Fevers*. Complete in two rolls. Θ.1.4–5.
+  Diocles of Carystus, *Root-Cutting*, with the plants drawn. Complete. Θ.2.1–2.
+  Philinus of Cos, *Against the Medical Sect of Hippocrates*. Complete in one roll. Θ.3.1.
+
+  **Grammarians**
+  Zenodotus of Ephesus, *Glosses*; the first text of Homer, with his marks in the margin. Complete. Λ.1.1–4.
+  Aristarchus of Samothrace, *Commentary on Herodotus*; *Commentary on Pindar*. Complete. Λ.2.1–8.
+  Aristophanes of Byzantium, *Commentaries on the Poets*, with the summaries of the plays set before each. Complete. Λ.3.1–5.
+
+  Alexandria, printed at the Library’s own press, 1897. Under the Board’s seal, as in every year since the fire at the harbour was put out.
+marginalia:
+  - hand: theodosia
+    after_paragraph: 21
+    text: "My Library. Still standing. — Th."

@@ -1,0 +1,66 @@
+schema: 2
+id: the-courtesies-of-the-fair
+kind: book
+status: draft
+title: "The Courtesies Owed to the Fair Folk"
+spine: "COURTESIES OWED TO THE FAIR FOLK"
+author: "The Hedge-Wardens"
+date: { year: null, display: "kept at the gap in the hedge, in the year of the Long Hawthorn" }
+
+stratum: 1
+class: 3
+division: 90
+mark: FAI
+form: ""
+
+language: hedge-speech
+physical:
+  dimensions_cm: [18, 12, 2]
+  mass_kg: 0.25
+  binding: "boards of pale hawthorn wood, unpolished, with a spine of green-dyed linen; thin, very white leaves written in a script of small looped strokes like bramble runners; the gilt hawthorn sprigs inlaid on the front board seem in candlelight to have more blossoms than in daylight"
+  cover: "Two boards of pale, close-grained hawthorn wood, slightly rough to the touch, joined by a spine of faded leaf-green linen. Inlaid in gilt across the front, a spray of hawthorn in flower whose blossoms seem to multiply when the light shifts. A single real thorn, long and dark, is set into the wood at the top corner like a warning, and the lower edge is scuffed as if from being dragged through a hedge."
+  condition: sound
+  colour: "pale wood and green"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: flees
+    trigger: open
+    params: { speed: slow }
+    ends: shelve
+    note: "It takes offence at a careless reader and edges away. Rudeness is anything done in a hurry."
+yield: { read: 1, shelve: 1 }
+room: hearth-hall
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  These are the courtesies owed to the Fair, as the Wardens of the Hedge have always kept them.
+
+  Greet them first. They will not greet you, and they will remember that you did not.
+
+  Do not thank them. Thanks is payment, and they will not be paid. Say instead that the day is better for them.
+
+  Leave the gap in the hedge as you found it, neither wider nor narrower.
+
+  Come to the gap by the path on the left hand, and go away by the path on the right. The Fair do not like to be met on the road they came by, and neither do you. If you have only the one path, walk it backward at the last, for three steps, and no more.
+
+  Do not ask a name of any of the Fair. A name given in answer is a name held, and they will not give one that is not a snare. Call them the good neighbours, or the neighbours, and when they have gone by, say nothing at all.
+
+  Do not count them as they pass, and do not point. The Fair are always the same number and always a different one, and a counter is thought to be taking something. If you must tell another what you saw, say that the lane was busy.
+
+  Bring no iron through the gap. Take the knife from your belt and the key from your pocket, and leave them on your own side of the hedge until you return. It is not that the Fair fear iron. It is that they would rather you did not remind them of it.
+
+  Make no promise at the gap that you cannot keep by morning. The Fair keep promises as other people keep sheep, in great numbers and with some care, and they will count yours. A promise made in the evening and forgotten by breakfast is the commonest cause of a quarrel.
+
+  If a gift is put into your hand, take it with both hands, and do not look at it until you are indoors. Do not say you are pleased. Say that it is a day for gifts, and let the matter be.
+
+  Keep the children of your house away from the gap at the turn of the evening, and do not call a child’s name in the lane. The Fair are fond of a child’s name, and will keep one that is dropped. If a name has been called, say it again quietly, indoors, three times, and the matter is mended.
+
+  When the courtesies have been kept, go home at an even pace and do not look behind you. Looking behind is a way of asking for more, and the Fair take a request as an insult when it has not been made aloud. Wardens who have gone home looking behind have been known to come back for something, and not be able to say what.
+
+  Do not read this book in a hurry, or with your elbows on it, or aloud to someone who is not listening. It is a book of courtesies and it expects them. If it goes from you, do not chase it. Nothing of the Fair was ever caught by chasing.
+marginalia:
+  - hand: green
+    after_paragraph: 13
+    text: "Don’t chase it. Pick it up slowly, open it slowly, and shelve it before it takes offence again."

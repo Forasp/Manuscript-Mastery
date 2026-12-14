@@ -1,0 +1,60 @@
+schema: 2
+id: the-ugarit-tablet-inventory
+kind: book
+status: draft
+title: "Inventory of the Palace Archive of Ugarit"
+spine: "UGARIT · THE GREAT HOUSE · INVENTORY"
+author: "the scribes of the Great House of Ugarit"
+date: { year: -1145, approx: true, display: "Ugarit, year 40 of King Ammurapi’s restored line (c. 1145 BCE), in a later fair copy" }
+
+stratum: 2
+divergence: { year: -1185, point: "Ugarit is not destroyed in the Bronze Age collapse." }
+class: 0
+division: 80
+mark: UGA
+form: ""
+
+language: ugaritic
+physical:
+  dimensions_cm: [24, 17, 1.8]
+  mass_kg: 0.4
+  binding: "a fair copy on thick cream paper, sewn in a single gathering into boards covered in undyed linen, the text written in small wedge-shaped characters drawn with a cut reed, as if pressed into clay, though it is ink on paper; a ruled frame on every page with the room names in red"
+  cover: "A plain linen-covered book the colour of oatmeal. On the front, drawn in brown ink, a small wedge-shaped emblem like a tablet seen from above, and under it a line of tiny triangular marks that look pressed into clay but are only ink. The paper inside is creamy and new-looking for something so old in its manner."
+  condition: sound
+  colour: "oatmeal"
+
+length: excerpt
+yield: { read: 2, shelve: 1 }
+room: cellar-archive
+tells: [imprint-wrong]
+
+text: |
+  # Inventory of the Tablets of the Great House
+
+  *Ugarit, in the fortieth year of the restored line of Ammurapi. Room by room, the old tablets with the new.*
+
+  **The west room.** Letters of the Great Kings of Hatti, in Akkadian: four baskets. Treaties with Amurru and Siyannu: one basket, under seal.
+
+  **The room of Alashiya.** Letters from the kings of Alashiya, in Akkadian: three baskets, concerning copper, and oil, and oil again. Our answers are kept in copy, since a letter once sent cannot be read again. The usual complaint, that the jars of Ugarit hold less than their marks, lies in the second basket with the royal oil-house’s measure beside it, and the two are not reconciled.
+
+  **The room of the court.** Grants of fields and houses since the days of Niqmaddu, under the dynastic seal: nine baskets.
+
+  **The room of the annals.** The annals of the restored line, a year to a skin, rolled on cedar rods and ranged along the long shelf in the order of the years, the newest by the door. They are written in our own thirty signs, not in the many signs of the Akkadian scribes. The year is read aloud in the great court on the day after the harbour is counted, and the roll is put back on its rod.
+
+  **The room of the lawsuits.** Sales of houses and fields, an adoption, a dowry, and the dispute of two sisters of the potters’ street over their mother’s house, which outlasted a reign. Each tablet is in its clay case, and the case is broken only for a judge. A basket of broken cases stands by the door, and the judges are asked to put theirs in it.
+
+  **The scribes’ room.** Word-lists in four tongues, for pupils. Exercises in our own letters, the thirty signs. One basket of broken tablets, kept for the clay.
+
+  **The room of the temples.** The tablets of the house of Baal on the hill and of the house of Dagan beside it: lists of offerings by the day and the month, and the long poems the priests keep by heart, copied for safety in the thirty signs. They are not to be lent, and have not been. The priests come to read them in the room, and are given a stool.
+
+  **The room of the merchants.** Tablets of the great trading houses of the harbour, given into the palace’s keeping at their own asking: cargoes of copper, tin and oil, debts in silver and in grain, and the letters of a house of Alashiya. One basket belongs to a family that no longer trades. It is dusted every year, and no one is sure whose duty that is.
+
+  **The room of the stables.** Horse-lore in Hurrian, one basket: the feeding of horses, the ills of horses, and the care of a horse on a long road. It was copied out in the first year the horses of Carchemish came, and is consulted more than any basket in the house, by men who would be surprised to learn that it is kept with the tablets.
+
+  **The clay cellar.** Dressed clay in jars under wet cloths, for the day’s letters and the days after: a scribe takes what the day needs, and the jar is topped from the river bed when it runs low. Clay is for letters, and for disputes, and nothing else is written on it. The cellar is cool, and the cloths are changed every morning.
+
+  **The kiln court.** Nothing now. In the year of the ships the last letters of that year lay here, fired and not yet sent. They were taken out and sent. Their answers are in the west room, with the rest.
+
+  **The room of the harbour.** The harbour-masters’ reports, a basket for every year since the ships came home, with the count of ships at the head of each and their names beneath. Beside them the lists of timber and copper received at the quay. The old harbour accounts are in the same room, and nobody has moved them.
+
+  **The new room.** Accounts of the rebuilt harbour. This inventory.

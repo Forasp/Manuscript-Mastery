@@ -1,0 +1,71 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_ChandleryBigCopperWaxVats_0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.960422,
+        0.199341,
+        0.538289
+      ],
+      "pos": [
+        -0.033273,
+        0.201901,
+        -0.00789
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_ChandleryBigCopperWaxVats_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.964179,
+        0.199273,
+        0.570178
+      ],
+      "pos": [
+        -0.029411,
+        0.600651,
+        -0.000731
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_ChandleryBigCopperWaxVats_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.976536,
+        0.199076,
+        0.567633
+      ],
+      "pos": [
+        0.019172,
+        0.99953,
+        0.002933
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

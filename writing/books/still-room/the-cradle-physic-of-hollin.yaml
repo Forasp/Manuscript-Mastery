@@ -1,0 +1,66 @@
+schema: 2
+id: the-cradle-physic-of-hollin
+kind: book
+status: draft
+title: "The Cradle-Physic of Hollin, for the Children of the Low Farms"
+spine: "CRADLE-PHYSIC"
+author: "the Cradle-Wardens of Hollin"
+date: { year: null, display: "the low farms of Hollin, in the wardens’ reckoning" }
+
+stratum: 1
+class: 6
+division: 10
+mark: CRA
+form: ""
+
+language: hollin-speech
+physical:
+  dimensions_cm: [15, 15, 1.6]
+  mass_kg: 0.2
+  binding: "a small square book in boards covered with undyed sheep’s wool felted smooth, sewn on linen tapes; the leaves a soft rag paper written in a low rounded script that runs along its line like a furrow, the gilt furrow-lines seeming to run on along the cover in candlelight; CRADLE-PHYSIC in gilt, and the part numeral in roman on a small plate at the head of the spine"
+  cover: "Undyed grey-white felt, smooth as a pebble and warm to the hand, with a few darker hairs of a black sheep felted into it. Across the front run gilt lines in low parallel curves, like a field ploughed along a slope, and in candlelight they seem to go on running past the edge of the board and come back. In one corner a small gilt kettle on a hob, steaming in three gilt curls."
+  condition: sound
+  colour: "undyed grey-white"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: still-room
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  *The cradle-physic of the low farms, as the wardens give it in the dark months.* When the river stops talking the children start coughing, and they go on until it talks again. The wardens go farm to farm on the frozen tracks, a bag on the back and a lantern on a pole, and these are the things in the bag, and in the head.
+
+  For croup, the child on a knee, wrapped warm, and a song with no end, so that the child listens for the end and forgets to bark. If the song ends before the cough, start it again. A warden who has run out of song should send for another warden. In the cold the wardens open the door a little and let the night air in for a breath, and hold that it helps.
+
+  For chilblains, which every Hollin child has by the turn of the year: never the feet to the fire. Warm them slowly in the hands, or in someone’s armpit, which is what armpits are for in Hollin. Then goose-grease, rubbed in, and two pairs of stockings, the inside pair the finer. A child who scratches them is given something to do with the hands.
+
+  ---
+
+  For teeth, a crust of the hard rye loaf to chew, given cold, and a clean finger rubbed along the gum by whoever has the coldest hands. The household will argue about whose hands are coldest. Let them; the child likes the argument. Teeth come in the dark months more than at any other time, the wardens say, out of spite, and there is no physic for spite but patience.
+
+  For bad dreams, the door left open a crack on the kitchen, so the child hears the household going about: the fire mended, the treadle going, someone grumbling at the cold. A child who can hear the kitchen knows the night is ordinary. If the dream will not go, it is told to the kettle, all of it, and the kettle boiled, and the tea made with it, and drunk by the grown-ups.
+
+  Warm stones. A flat river-stone, heated in the ashes and wrapped twice in fleece, laid at the feet and never at the back. Test it on the inside of your own wrist before it goes in. A stone too hot for the wrist goes back on the hearth to cool. A stone forgotten in the bed till morning is cold, and harmless, and is a good joke.
+
+  ---
+
+  Fever. A fever may be sat with, the child kept drinking, sips of warm water and honey for the older ones, the covers light and the room not too hot. Send for a warden at once, at any hour, if the child will not drink, or is too sleepy to be cross, or breathes hard and fast, or is very small. Nobody in Hollin was ever scolded for sending.
+
+  What a child gets better from by itself, if it is left alone: a cold in the head; a bump on the brow from the settle; most crying; the sulks of the dark months; a grudge against a sister. The wardens say these want a kettle on and a grown-up in the room and nothing else at all. A warden who doses a sulk makes two.
+
+  For the baby that screams at dusk with its knees drawn up: carry it, walk it, and keep a warm hand flat on its belly. Nothing is given by mouth but milk. The wardens say the screaming has no purpose, and ends of itself in the third month. A mother who has walked the kitchen all evening is to be sat down and given the baby’s share of the broth, and the neighbour sent for to take the next turn.
+
+  For an earache, a clean cloth warmed at the hearth and held against the ear, not pressed. The child may be sat up in the chair to sleep. Nothing is put into the ear, not a drop, not a pin, and not the old woman’s finger who swears she knows. If there is fever or fluid, or the child will not be touched near the ear, send for the warden. The ear has its own way of mending, and the warden’s part is to see that it is let.
+
+  For a nosebleed, which comes with the dry cold of the dark months and the sneezing: sit the child up, lean the head forward, and pinch the soft part of the nose, hard, for the time it takes to tell a short story. Do not tip the head back. Give the child the story, and a cold cloth at the back of the neck. If it will not stop when the story is done, tell another and keep pinching, and send.
+
+  For a sore throat, warm drinks and a wool scarf, even indoors. A spoon of honey in the warm water for the older ones, and nothing sweet for the babes. The child is kept in the quiet of the kitchen and told to say nothing, which is the hardest part. A throat that is hot, swollen and still sore on the third day is a throat for the warden, and is not left to the scarf.
+
+  Burns from the hearth: the burn to the cold water of the trough, at once, and held there until the pain has quieted. Then loose linen, and no grease or flour or butter, whatever the aunt says. The child is brought to the warden if the burn is larger than a palm, or on the face, or blistered across. Every Hollin hearth has its guard, and every Hollin child has gone round it at least once.
+
+  For splinters, which the dark months bring from the rough boards of the benches: a soak in warm water, and the splinter drawn with a clean needle from the way it went in. Nobody is to dig. A splinter that will not come is left, wrapped, till the morning, when the light is better and the child has forgotten to be afraid. Most come out of themselves by the next day, and the child is given the splinter to keep.
+
+  The long cough. Some children keep the cough of the dark months well into the new year, a dry cough after the cold is gone, which is no more than the throat remembering. The wardens give no medicine for it. Warm broth, a window opened a little at night, and patience. If it is worse at night than at noon, or has a whoop in it, or the child grows thin, they send for the second warden, and he comes.
+
+  The wardens themselves take the cough every year, and give each other the kettle and the song, and grumble about it. When the river starts talking again, the coughing stops within a week, every year, all along the low farms, as if somebody had told the children they might. Nobody has. It is only spring, coming up the river from the sea, with the wardens behind it, very tired.

@@ -1,0 +1,96 @@
+schema: 2
+id: stray-leaves
+kind: book
+status: draft
+title: "Stray Leaves: the Guard-Books"
+spine: "STRAY LEAVES"
+author: "kept by every keeper"
+date: { year: null, display: "the Margin, kept through many keepings" }
+
+stratum: 0
+class: 0
+division: 9
+mark: STR
+form: f
+
+language: english
+physical:
+  dimensions_cm: [48, 34, 9]
+  mass_kg: 4.2
+  binding: "big folio guard-books in dark brown cloth over heavy boards, the guards (narrow linen-backed stubs) sewn in at the spine so that the book can swell without breaking, the stubs fanning the fore-edge open; a brass frame on each spine holding a card with the guard-book’s number; the house’s open-hand watermark in every guard"
+  cover: "A big, deep folio in dark brown cloth, its fore-edge fanned open like a hand of cards by the single leaves pasted inside: yellowed, white, one pale blue, one faintly lit from within. On the spine, a small brass card-frame holding a handwritten card with the guard-book’s number. The corners are rubbed through to the board, and the cloth is shiny along the lower edge where keepers have carried it on a forearm."
+  condition: worn
+  colour: "dark brown"
+
+length: excerpt
+yield: { read: 4, shelve: 1 }
+room: vestibule
+tells: [imprint-checks]
+
+text: |
+  # Stray Leaves
+  *Leaves that came without their books. Paste at the top edge only, and thinly, so that each can be lifted out whole when its book is found. Number in order of arrival. Never trim a leaf to fit.*
+
+  Leaf 1. A leaf of a ledger in a hand nobody can read: columns of small marks, and one drawing of a goat. Pasted flat, by a heavier hand for paste than is now allowed. It will not lift. Leaf 2. The same ledger. The goat again, smaller.
+
+  Leaf 41. A leaf of a ship’s log: *Wind W., a whale, nothing else to report.* The whale is entered a second time at the foot, with a small mark of surprise. Pasted flat.
+
+  Leaf 109. A leaf of flute music, one line of it ruled in by hand where the printer forgot. The player has written *slower* over the fourth bar and *no* over the fifth. Pasted by the top edge, and nobody has yet tried it.
+
+  Leaf 214. A leaf of a herbal: the foxglove on the front, the beginning of the fern on the back. Leaf 215. Half a page of a hymn-book, the tune in shape-notes, torn off where the chorus begins. Leaf 216. A title page and nothing after it.
+
+  Leaf 217. Joined to its book, house-year 30, and lifted out. The stub stays in, with the date beside it, which is the point of a stub. M.F.
+
+  Leaf 301. A leaf of a pamphlet on the cure of hiccups: eight cures, the ninth begun on the back, which is not here. The eighth is to hold the breath and count to forty, and has been underlined by a reader who had nothing else to hold.
+
+  Leaf 352. A leaf of a school atlas, the page for the Low Countries. A child has shaded the rivers in blue pencil, outside the lines, so that the Rhine runs a field to the left of the Rhine. It is the most confident map in the guard-books.
+
+  Leaf 388. A child’s copy-book, one leaf: *Honesty is the best policy*, eleven times down the page, the last three with the y’s getting bigger and bolder. A blot at the foot, and a thumb in it. Pasted with its corner turned, as it came.
+
+  Leaf 455. A leaf of a baker’s account: loaves, by the day, in a firm hand, running down to a Tuesday. On Wednesday the only word is *Closed*. There is no Thursday.
+
+  Leaf 519. A page of a child’s first reader: *The dog has a hat. The hat has a hole. The dog has a hole in his hat.* A later reader has written *Yes* in the margin. Pasted by the top edge.
+
+  *Printed, not written:* Leaf 602. A leaf of light-holding paper, the size of a hand, holding one sentence in light. A word of it goes out now and then, in no season anyone has found, and sometimes comes back. Taped; paste dims it. Words showing: nine. H.Q. *In pencil, later:* Words showing: two, *the* and *harbour*. M.F.
+
+  *Printed:* On lifting. Lift from the free corner, never from the paste. Slide a bone folder under the pasted edge and wait. Old paste lets go if it is asked slowly. A leaf torn in lifting is two stray leaves, both to be numbered. H.Q.
+
+  Leaf 777. A leaf of a deed, describing a field by its bounds: *from the thorn to the stone, from the stone to the thorn.* No seal remains. The witnesses signed with crosses, eleven of them, in two hands.
+
+  Leaf 861. A leaf of a diary, one day, the eleventh of March, on which nothing happened. The writer is pleased about it at length, and underlines *nothing* twice. Pasted with the date outward.
+
+  Leaf 940. A leaf of a railway timetable: Ragusa to Saint Blaise Junction, Sundays excepted. There is no such junction, so II, by the look of it. Pasted all the same. A leaf has no bay of its own, and waits here for its book, whatever the world.
+
+  *In brown ink, much looped:* Leaf 1,062. The last half-leaf of a play: *Curtain,* and above it, in another hand, *Not yet.* I have waited by the desk all week for the rest of the play! E.T.
+
+  *In brown ink, much looped:* Leaf 1,206. Page 211 of a novel, on which a young woman refuses a curate for the second time and goes out into the rain to think about it. The rest must exist! I have looked in every chest! E.T.
+
+  Leaf 1,207. Page 212 of the same, which came the night after. She has thought about it, and the answer is still no. *Below, in the same brown ink:* Splendid. E.T.
+
+  Leaf 1,311. The last leaf of a novel: the last paragraph only, and FINIS under it, with a printer’s flower. Of all leaves this kind comes alone most often. Every keeper has wanted the book that goes in front of it. None has had it yet.
+
+  Leaf 1,402. A leaf of a farm book: eggs, by the day, in tens, and a hen’s name in the margin on each day she led the count. On the last line the count is nought, and the hen is named anyway. Pasted. M.F.
+
+  Leaf 1,500. A leaf of an atlas, folded four times to come through the Drop: a coast in brown and blue, the sea marked with soundings and one small sea-serpent, very correctly drawn. Too big for the guard. Pasted by a fold, against the rule, and noted.
+
+  Leaf 1,611. A leaf of a cookery book: rissoles. The receipt breaks off in mid-line at *then add*. A keeper tried the first half of it, and reports that it was not bad.
+
+  Leaf 1,744. A leaf of a receipt book: *To keep quinces all the year*. The quantities are rubbed out by a thumb, all but the sugar, which is *a great deal*. Leaf 1,745. A leaf of a book of accounts, in which somebody paid for a great deal of sugar.
+
+  Leaf 1,903. A leaf of a sermon on patience, which stops at the word *finally*. The word is large and hurried, as though the preacher had noticed the time.
+
+  Leaf 2,040. Both sides blank but for a page number, 143. Pasted anyway. A page with only its number on it is still writing, and still lost from somewhere. Somewhere a book goes from 142 to 144, and does not know why.
+
+  Leaf 2,301. Joined to its atlas in the Map Gallery, house-year 44, and lifted out. Leaf 2,302, the same. Leaf 1,500, the sea-serpent, the same. It had come in nine leaves short, and they came one at a time, over forty house-years. M.F.
+
+  Leaf 2,420. A leaf of a bird book: the heron, standing, drawn in one stroke of the brush and one of the pen. The legs are correct and the eye is wrong. Pasted by the top edge, the eye looking down.
+
+  Leaf 2,611. A leaf of a stamp album: eight stamps of a country in no atlas the house holds, the sixth gone, leaving a pale oblong. The mounts are hinged with paper, and are left as they came. Pasted by the top edge.
+
+  Leaf 2,744. A leaf of a score-book for a card game of four players, in a suit unlike ours. The scores run to six figures, and the winner’s name is the same for forty games. The loser has initialled every page.
+
+  Leaf 2,866. Half a leaf of a reading primer, in letters no keeper has known. The picture is of a cat on a mat, so it may say that, or it may say anything. Pasted with care. Somebody learnt to read from it.
+
+  Guard-Book 6, the stubs. Of five hundred, four hundred and eleven are filled, and forty-one have a date beside them and nothing pasted on. That is the best thing a guard-book can show.
+
+  The last stub is clean. The paste is in the pot on the shelf above, with the brush standing in it, and the next leaf will come when it comes, as the rest did. Number it in order. Paste the top edge only.

@@ -1,0 +1,76 @@
+schema: 2
+id: the-road-book-of-the-way-seers-1
+kind: book
+status: draft
+title: "The Road-Book of the Way-Seers, Part I"
+spine: "THE ROAD-BOOK OF THE WAY-SEERS"
+author: "the Way-Seers"
+date: { year: null, display: "at the post of the four valleys, in the year the third road was walked" }
+
+stratum: 1
+class: 9
+division: 70
+mark: ROA
+form: ""
+
+language: way-cant
+physical:
+  dimensions_cm: [26, 11, 2.5]
+  mass_kg: 0.45
+  binding: "a long narrow book in boards covered with road-dusty tan leather, scuffed pale at the corners, with a leather strap riveted at head and foot to sling it across the back; a gilt fingerpost tooled on the front, a post and three arms, whose arms seem to swing in candlelight; the volume numeral in roman (I.1 to I.20) on a small milestone-shaped plate at the head of the spine"
+  cover: "A tall, narrow book in tan leather gone the colour of a summer road, the dust worked so deep into the grain that it will not brush out. A broad strap, dark with sweat where it crossed a shoulder, is riveted at the head and foot. On the front a gilt fingerpost stands on a gilt mound, three arms pointing three ways; in candlelight the arms drift a little, as if a wind had got at them. The arm pointing furthest is the brightest."
+  condition: worn
+  colour: "road-dust tan"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+set: { id: the-road-book-of-the-way-seers, index: 1, of: 3 }
+room: map-gallery
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  Four valleys meet at the post, and four roads. The fourth is our own: it climbs to the seers’ houses and stops at our doors, and is not a road out. This book is of the three roads out: the Road That Goes, the Road Home and the Road Nobody Takes. This first part is the Road That Goes, which most walkers want, and which wants them least.
+
+  We count the road in stages, a stage being what a walker in fair boots does between one rest and the next, and not what a rider does, which is a different road. At every stage stands a milestone. We cut signs on them, not numbers. A number tells you how far you have come. A sign tells you where you are, which is more use.
+
+  Of the signs. We cut each sign with a half-inch chisel in about an hour, with the stone laid up on a bank of turf so as not to bend the back. A sign that wears faint is cut again in the autumn, exactly as it was and not as it might be improved, so that no stage is ever without its sign. The walker is expected to know it by then. They generally do, and are a little hurt to be told they were wrong.
+
+  Stage the First: the milestone with the boot cut on it, an hour below the post. The post’s well is behind you; drink before you start, for there is no water till the jug. Walkers here look back at the post. Riders do not. The road knows the difference, and shows walkers a last sight of the post through the elders, and riders a hedge.
+
+  Met at the boot stone, in the year of the late frost: a pedlar going out with a pack of needles and tin spoons. He asked how far the road went, and we said as far as he liked. He said that was a poor answer for a man with a pack. We said it was the only answer. He bought a cheese at the Last Look all the same, and has not been back to complain.
+
+  ---
+
+  Stage the Second: the milestone with the jug. A spring under a slab, cold in summer. The inn here is called the Last Look, from the walkers who turn at its door to see the valleys once more. The landlord charges a copper for the view, and walkers pay it gladly, having come all this way. Riders are not charged. They are not shown it either.
+
+  At the Last Look there is a window glazed in small coloured squares, which the landlord says shows the valleys. It shows a garden. Walkers who have paid their copper are invited to look through it, and they come away with a view of the valleys all the same, and the landlord does not argue with it. We have looked ourselves, and we saw the garden. We said so. He was kind about it.
+
+  Stage the Third: the milestone with the ear of barley. Half a day straight through barley, and the walker hears larks the whole way, one handing on to the next. The rider hears the horse. Both are right. At the far end of the barley the reapers sit under the one oak, and will tell you the time of day if you ask, and the weather if you don’t.
+
+  Of larks. A lark going up over the barley is the one thing on the Road That Goes that is not as the road wishes. We have written that the walker hears larks the whole way, which is true in June and false in August. We have let it stand. The Road That Goes is a June road, and we have put in what it says to June walkers, who are the most.
+
+  Stage the Fourth: the milestone with the hare cut on it. Water at the well behind, sweet. The inn is shut. It is always shut; knock anyway, and the woman in the yard will sell you bread through the window. The road here bends left for walkers and right for riders. Both arrive.
+
+  Of the woman at the window. She is called Hannah Brack, and has stood at the window of the shut inn forty years, and her mother before her. She sells bread, a small cheese and a kind of oatcake that keeps. She will tell you the road ahead is shorter than it is. A walker who believes her arrives early and in good humour. We have not corrected her.
+
+  ---
+
+  Met at the hare stone, in the year of the dry spring: a girl going to the towns to be a cook, with a knife-roll and a whole cheese. She asked whether the road would remember her when she came back. We told her the road remembers nobody, but the woman at the window remembers everybody, and charges them all the same.
+
+  Stage the Fifth: the milestone with two lines cut across it, at the bridge over the Swift. A toll-keeper sits at the near end. He takes coin from riders and a story from walkers, and the story must be new to him. He has kept the bridge forty years. Walkers going out are advised to make one up on the barley stretch.
+
+  Of stories at the Swift bridge. The toll-keeper keeps a list of the stories he has had, in a small hand in a tall book, and will not take one he has had. The list has eleven thousand entries. The tale most often offered is of a man who lost a pig. He has had it four hundred times, and refuses it with a face each time, and it is offered again the next morning by some walker who has not heard. The walker is then obliged to find another story, and the toll-keeper’s face, we are told, improves.
+
+  Stage the Sixth: the milestone with the coat. The road climbs on to the moor, and the wind comes at walkers from the front, whichever way they face. There is a well on the moor with a stone lid, which riders cannot find. Walkers find it by the path worn to it, and leave the lid as they found it, crooked.
+
+  Of the wind on the moor. It comes at walkers from the front, as we have said, and at riders from behind, which is why riders cross the moor in half the time and remember none of it. A walker who turns to rest finds the wind has turned too. We advise sitting down. The wind will sit down also, in a little while, out of courtesy.
+
+  ---
+
+  Met on the moor: a rider, who stopped to tell us that the road was longer than our book said. We asked where he had read it. He had had it read to him at the Last Look, from a page we wrote for walkers. For him, we said, the road is as long as he says, and we would put it in. We have. It is longer for riders.
+
+  Stage the Seventh: the last milestone we cut, with a ship on it, though the sea is nine stages further. From the top of the moor the walker sees the road going on down into the plain, past towns that keep their own books and do not need ours. The road does not stop there. We do. The Way-Seers stop where the road stops being ours to watch.
+
+  From the last stone we have looked down on the first town below the moor, and found the road to it paved, and signed, and much visited. At the town gate a board tells walkers to keep to the left, in a good clear hand, which we could read from the stone with a glass. We did not go down. It was not our road any longer, and the board was no worse than ours, and a good deal newer.
+
+  Walker, the Road That Goes will take you as far as you like and will not ask you to come back. Most come back all the same, by the same stones, and read the signs from the other face, which we have left blank. That face is yours to cut, if you like, with what you saw.

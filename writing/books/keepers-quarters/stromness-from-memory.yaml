@@ -1,0 +1,41 @@
+schema: 2
+id: stromness-from-memory
+kind: book
+status: draft
+review: [orcadian-reader]
+title: "Stromness, from Memory"
+spine: ""
+author: "Morgan Flett, the Eleventh Keeper"
+date: { year: null, display: "the Margin, house-year 3 of the Eleventh Keeping, with a later note" }
+
+stratum: 0
+class: 0
+division: 20
+mark: FLE
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [15, 10, 0.5]
+  mass_kg: 0.05
+  binding: "a small notebook sewn in the Bindery from offcuts of a ruled paper, in a wrapper of plain grey card; written in soft pencil, only the first few leaves used; the house’s open-hand watermark in the lower margin of every leaf"
+  cover: "A small, thin notebook in a wrapper of soft grey card, the corners curled. Across the front, a quick pencil drawing of a waterfront from the sea: a row of gable ends crowded down to the water, little piers sticking out between them, and a round hill behind. Under it, in a small upright hand: Stromness. The rest of the cover is blank."
+  condition: sound
+  colour: "grey"
+
+length: fragment
+yield: { read: 2, shelve: 1 }
+clues: [C-27]
+room: keepers-quarters
+tells: [imprint-checks]
+
+text: |
+  House-year 3. Writing it down before it goes.
+
+  In from the north end, to the Pier Head and the ferry, in or not. Then the street: flagged, narrow enough to shake hands across, and never straight for long. Closes going up on the right, steps and washing and somebody’s cat. On the left, between the houses, the piers, near enough one to every house, and the harbour at the end of each one green as bottle glass. The Holms. Brinkie’s Brae over the lot. Then the sound, and over it after dark the Graemsay lights, as steady as anything I know.
+
+  I have the order of the shops wrong already. That’s why.
+marginalia:
+  - hand: flett
+    after_paragraph: 3
+    text: "House-year 24. Not needed. The house has it all, behind the study door: shelves going up from 1901, filling as home keeps things. I’ve had my eye to the keyhole. It is keeping my world while I keep its house. A fair exchange."

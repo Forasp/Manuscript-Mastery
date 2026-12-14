@@ -1,0 +1,239 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_Bookcase_LodestoneStack_2_Back",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.42837,
+        1.02,
+        0.016
+      ],
+      "pos": [
+        -0.00315,
+        0.995,
+        -0.016
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_LodestoneStack_2_Plinth",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.42837,
+        0.0125,
+        0.301794
+      ],
+      "pos": [
+        -0.00315,
+        -0.0125,
+        -0.301794
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_LodestoneStack_2_Shelf0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.42837,
+        0.0125,
+        0.289294
+      ],
+      "pos": [
+        -0.00315,
+        -0.0125,
+        -0.309294
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_LodestoneStack_2_Shelf1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.42837,
+        0.0125,
+        0.289294
+      ],
+      "pos": [
+        -0.00315,
+        0.3325,
+        -0.309294
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_LodestoneStack_2_Shelf2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.42837,
+        0.0125,
+        0.289294
+      ],
+      "pos": [
+        -0.00315,
+        0.6775,
+        -0.309294
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_LodestoneStack_2_Shelf3",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.42837,
+        0.0125,
+        0.289294
+      ],
+      "pos": [
+        -0.00315,
+        1.015,
+        -0.309294
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_LodestoneStack_2_Shelf4",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.42837,
+        0.0125,
+        0.289294
+      ],
+      "pos": [
+        -0.00315,
+        1.3525,
+        -0.309294
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_LodestoneStack_2_Shelf5",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.42837,
+        0.0125,
+        0.289294
+      ],
+      "pos": [
+        -0.00315,
+        1.69,
+        -0.309294
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_LodestoneStack_2_SideL",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.102368,
+        1.2,
+        0.317267
+      ],
+      "pos": [
+        0.527588,
+        1.2,
+        -0.317267
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_LodestoneStack_2_SideR",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.099218,
+        1.2,
+        0.316791
+      ],
+      "pos": [
+        -0.530738,
+        1.2,
+        -0.316791
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_LodestoneStack_2_Top",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.42837,
+        0.1925,
+        0.323914
+      ],
+      "pos": [
+        -0.00315,
+        2.2075,
+        -0.323914
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

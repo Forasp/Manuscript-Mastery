@@ -1,0 +1,344 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_Bookcase_LongStair_2_Oversize_Back",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.364772,
+        0.88,
+        0.016
+      ],
+      "pos": [
+        0.006029,
+        1.035,
+        -0.016
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_LongStair_2_Oversize_Cubby4_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.006,
+        0.06,
+        0.132644
+      ],
+      "pos": [
+        0.266581,
+        1.855,
+        -0.152644
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_LongStair_2_Oversize_Cubby4_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.006,
+        0.06,
+        0.132644
+      ],
+      "pos": [
+        0.16236,
+        1.855,
+        -0.152644
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_LongStair_2_Oversize_Cubby4_3",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.006,
+        0.06,
+        0.132644
+      ],
+      "pos": [
+        0.05814,
+        1.855,
+        -0.152644
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_LongStair_2_Oversize_Cubby4_4",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.006,
+        0.06,
+        0.132644
+      ],
+      "pos": [
+        -0.046081,
+        1.855,
+        -0.152644
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_LongStair_2_Oversize_Cubby4_5",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.006,
+        0.06,
+        0.132644
+      ],
+      "pos": [
+        -0.150302,
+        1.855,
+        -0.152644
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_LongStair_2_Oversize_Cubby4_6",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.006,
+        0.06,
+        0.132644
+      ],
+      "pos": [
+        -0.254522,
+        1.855,
+        -0.152644
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_LongStair_2_Oversize_Plinth",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.364772,
+        0.0775,
+        0.193722
+      ],
+      "pos": [
+        0.006029,
+        0.0775,
+        -0.193722
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_LongStair_2_Oversize_Shelf0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.364772,
+        0.0125,
+        0.132644
+      ],
+      "pos": [
+        0.006029,
+        0.1675,
+        -0.152644
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_LongStair_2_Oversize_Shelf1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.364772,
+        0.0125,
+        0.132644
+      ],
+      "pos": [
+        0.006029,
+        0.695,
+        -0.152644
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_LongStair_2_Oversize_Shelf2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.364772,
+        0.0125,
+        0.132644
+      ],
+      "pos": [
+        0.006029,
+        1.2225,
+        -0.152644
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_LongStair_2_Oversize_Shelf3",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.364772,
+        0.0125,
+        0.132644
+      ],
+      "pos": [
+        0.006029,
+        1.4925,
+        -0.152644
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_LongStair_2_Oversize_Shelf4",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.364772,
+        0.0125,
+        0.132644
+      ],
+      "pos": [
+        0.006029,
+        1.7825,
+        -0.152644
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_LongStair_2_Oversize_SideL",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.116064,
+        1.2,
+        0.237488
+      ],
+      "pos": [
+        0.486866,
+        1.2,
+        -0.237488
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_LongStair_2_Oversize_SideR",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.122093,
+        1.2,
+        0.236142
+      ],
+      "pos": [
+        -0.480836,
+        1.2,
+        -0.236142
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_LongStair_2_Oversize_Top",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.364772,
+        0.2425,
+        0.19737
+      ],
+      "pos": [
+        0.006029,
+        2.1575,
+        -0.19737
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

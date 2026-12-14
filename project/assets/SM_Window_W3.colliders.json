@@ -1,0 +1,29 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_SM_Window_W3",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        1.2,
+        0.9,
+        0.05
+      ],
+      "pos": [
+        0.0,
+        0.9,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

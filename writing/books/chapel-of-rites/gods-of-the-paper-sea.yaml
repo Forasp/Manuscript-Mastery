@@ -1,0 +1,63 @@
+schema: 2
+id: gods-of-the-paper-sea
+kind: book
+status: draft
+title: "The Gods of the Paper Sea"
+spine: "THE GODS OF THE PAPER SEA"
+author: "The Shore-Priests of the bell-coast"
+date: { year: null, display: "the bell-coast, in the last winters before the drowning" }
+
+stratum: 1
+class: 2
+division: 20
+mark: PAP
+form: ""
+
+language: drowned-tongue
+physical:
+  dimensions_cm: [22, 15, 3]
+  mass_kg: 0.6
+  binding: "boards of salt-bleached driftwood, sanded smooth, sewn through holes in the wood with tarred sail-twine on four stations; sea-grey paper, the gatherings stained at the foot by old water; the last leaf left blank, as the priests leave the last leaf of every book"
+  cover: "Two thin boards of driftwood, silver-grey and soft with salt, the grain standing up like the ridges of a beach at low tide. A row of five small shapes is burned into the front board with a hot iron: a cup, a pinch of grains, an empty square, a flame, and a closed book. Between the boards the page edges are grey with a brown tide-line at the foot. A thread of gilt along the spine shifts and wavers when the book is turned to the light, like sun on water."
+  condition: worn
+  colour: "driftwood grey"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+teaches: [chapel-of-rites:offering-order]
+teaches_at: { "chapel-of-rites:offering-order": 9 }
+puzzles: [chapel-of-rites.shrine]
+room: chapel-of-rites
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  # The Gods of the Paper Sea
+
+  *As the shore-priests teach them, at the shrine on the Last Ness.*
+
+  Every coast has its sea-gods. Ours has more, because our sea goes further. Past the fishing grounds the water pales, past the pale it whitens, and past the white there is the end of everything. The pilots of Lirr do not sail so far, and nor do we. We go out to the Last Ness and lay on the stone what each god wants, in the order a ship would meet them.
+
+  **The Grey Mother** is the sea as you know it, with fish in it and weather on it. She is the only one of the five who has ever drowned anyone, and she is sorry for it. Bring her a cup of her own water. A god likes to be given what she already has. It is the giving she wants.
+
+  **The Salt-Wife** keeps what the water leaves. When the sea goes out of a pan, she is the white rim. She is the crust on a drying net and the taste on a sailor’s lip when he is home and has washed. She keeps fish through the winter and meat through a voyage. Give her a pinch. More is greedy, and less is rude.
+
+  ---
+
+  **The White** has no name, because nothing has ever been written on it, and we do not write one. Beyond the pale water is the sea of paper, which takes every mark and keeps it, and the White is hungry for blank things. Give it a blank page, so that it has something of its own kind and leaves our written pages alone. A boy once gave the White a page with a single letter on it, to see. By morning that letter was gone from every book on the coast, and we spent a year writing round the hole.
+
+  **The Far Lamp** is on the other side of the white, where even the paper stops. Nobody has seen the god. Sailors who went too far have seen a window, high up, and a lamp in it, trimmed and steady. The Far Lamp asks nothing of anyone. Give it a lit wick and let it burn down on the stone. It is the only gift that is used up while you watch.
+
+  **The Clasp** is last of all, and farthest. Everything that ends goes to the Clasp: the year, the voyage, the life, the story that nobody tells any more. The Clasp does not read. It keeps. Give it a closed book, and never open the book on the stone, for a book open before the Clasp is a book with something still to lose.
+
+  ---
+
+  So the gifts go down in that order: water, salt, a blank page, a lit wick, a closed book. A child of the coast can say it before she can say her letters, and the plaque over the shrine says it for strangers. Lay them out of order and nothing terrible happens; our gods are not unkind. But the lamp in the shrine will not take, and you will stand in the dark on the Last Ness feeling foolish, which on this coast is punishment enough.
+
+  The sea stands higher on Lirr’s steps this winter than anyone can remember. The pilots say the Grey Mother is climbing to see what we have done with her gifts. If she takes the Ness she takes the shrine, and this book, and us. We have made our peace with it. Everything that ends goes to the Clasp, and the Clasp is kind.
+marginalia:
+  - hand: green
+    after_paragraph: 9
+    text: "The plaque came down face first by the porch. Same order as here. If the lamp won’t take, clear the stone and start again from the water."
+  - hand: flett
+    after_paragraph: 7
+    text: "I have kept a lamp in the north window every night since my first winter. I called it habit, from the light. It isn’t. It is for you."

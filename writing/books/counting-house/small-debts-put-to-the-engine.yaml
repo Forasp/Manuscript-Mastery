@@ -1,0 +1,77 @@
+schema: 2
+id: small-debts-put-to-the-engine
+kind: book
+status: draft
+title: "Small Debts Put to the Engine: Notes of a Clerk of the County Court at Southwark"
+spine: "SMALL DEBTS"
+author: "Edwin Bagshaw, second clerk of the County Court at Southwark"
+date: { year: 1866, display: "London, 1866 (the thirty-second year of the Engine’s service)" }
+
+stratum: 2
+divergence: { year: 1834, point: "The great calculating engine is finished in 1834, and within a generation disputes are put to it for settlement." }
+class: 3
+division: 10
+mark: BAG
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [19, 12, 1.2]
+  mass_kg: 0.22
+  binding: "each volume a slim octavo in grey cloth over boards, a small punched card stamped in gilt on the front, the leaves interleaved here and there with spoiled cards from the punching-room used as markers; SMALL DEBTS in gilt on the spine, and the part number in arabic on a small plate at the head of the spine"
+  cover: "Plain dove-grey book-cloth, slightly rubbed at the corners, with a neat oblong stamped in gilt at the centre of the front board: a punched card in miniature, its rows of tiny holes picked out one by one. A few pale buff card-ends stick out of the fore-edge like bookmarks, each pierced with holes. SMALL DEBTS in gilt on the spine, and a little plate at its head with an arabic numeral."
+  condition: sound
+  colour: "grey"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: counting-house
+tells: [imprint-wrong]
+
+text: |
+  *Notes of the second clerk of the County Court at Southwark, made on the backs of spoiled blue forms through the sittings of the spring of 1866, the Engine being in its thirty-second year of service. The Registrar knows of them and has not asked to see them.*
+
+  The court sits in the Borough, up a flight of stairs above a corn-chandler’s, and hears plaints for small debts under fifty pounds: coals, rent, boots, a mangle on hire, a pig sold as sound. Before the Engine, His Honour heard them all himself, forty in a morning, and went home with a headache. Now he goes home at four.
+
+  The first clerk enters the plaint. I put it into premises on the blue form, one to a line, and the punchers at the end of the passage make cards of them. At ten the van takes the morning’s cards over the bridge to the Disputation Office in Chancery Lane, and at two it brings them back. His Honour reads each card from the bench, and enters it.
+
+  ---
+
+  Henshaw against Pegg, for coals. The bill was for thirty hundredweight delivered between November and February, at one and threepence the hundredweight: thirty-seven and six. Mrs Pegg brought the carman’s tickets in a teapot, one to every sack, and there were twenty-seven. I punched the tickets. The card came back PROVED, for thirty-three and nine, and she paid it on the stairs, out of the teapot.
+
+  Brodie against Quilter, for a coat. The tailor says it is the colour ordered; the customer says it is bluer. The cards went up at ten and came down a fortnight later, as cards with an adjective on them do, UNDETERMINED, which in this court we read as the Engine asking a question: what is blue? His Honour, who had not decided a case himself in a month, took off his spectacles and enjoyed it.
+
+  At the Office an undetermined case goes to the waiting-room, where it is warm and tea is served at four. A county court cannot send a tailor and his customer over the river to sit in Chancery Lane for a week, and the Act allows His Honour to decide such a case himself. He does so, with evident relief, and never with a card.
+
+  ---
+
+  He had the coat held up at the window, and then under the gas, and asked the usher, who said blue, and the gallery, who said several things. He found it the colour ordered by gaslight, where it was chosen, and bluer by day, where it was to be worn. Quilter is to make another; Brodie is to pay for the cloth, and choose it at noon.
+
+  Pridmore against Tapsell, for rent: eighteen shillings, three weeks at six. Mr Tapsell, the lodger, set off the price of a hat, in which the landlady’s cat had had kittens. Card-English allows a hat and a cat, though the punchers complained of the rhyme. The card came back PROVED on the rent, and NOT PROVED on the hat, no premise having been given of what it was worth.
+
+  Mrs Pridmore told the bench she wanted her rent, not his notice, he being the only lodger she had ever had whom the cat would let near the kittens. They settled on the stairs. He paid the eighteen shillings, she bought him a new hat at four, and the kittens are to go to a fishmonger in Bermondsey who has asked for two.
+
+  Dakin against Voysey, for the hire of a mangle at fourpence a week. Mrs Voysey kept it eleven weeks, which is three and eightpence, and returned it with a roller split. The card came back PROVED for the hire the same afternoon, and NOT PROVED for the roller, Mrs Dakin having put in no premise as to its state when it went out. His Honour told her to put one in next time. She said there would not be a next time, and he said that was what they all said.
+
+  Wiggett against Sturt, for a pig sold as sound at twenty-two shillings, which died on the third day. The card came back a fortnight later UNDETERMINED, sound being, like blue, a word the Engine will not be hurried over. The pig had been buried meanwhile at the buyer’s charge, the Borough having no use for a dead one. His Honour heard a farrier, and ordered the price repaid less eighteen pence for three days’ keep, which left twenty shillings and sixpence.
+
+  ---
+
+  Spurling against Ruck, for the carriage of a dog from Gravesend. The carrier claimed half a crown. The owner said the dog had come home with habits it had not had at Gravesend, and offered a shilling. UNDETERMINED. His Honour asked the dog, which was in court, to show them. It declined. He gave the carrier two shillings, and the dog the benefit of the doubt.
+
+  Quint against Ormerod, for a pair of boots at twelve and sixpence. The customer said they pinched, and the card proved the price and said nothing of the pinch, no premise having been given of a size. His Honour had the customer put them on and walk down the court stairs and up again, and watched his face on the way. Quint is to stretch them on a last, and Ormerod is to pay when they are stretched.
+
+  Pym against Hatchard, for the cleaning of a clock, four shillings. The clock was carried into court in a handkerchief and set on the bench, where it ticked through the whole sitting and stopped at five minutes to four. Mr Pym said that was the cleaning; Mrs Hatchard said it was the sitting. The card said PROVED that it was cleaned, and NOT PROVED that it went after, no premise saying how long a clock should go. His Honour wound it and the four shillings were paid at the door.
+
+  The punchers, who are three young women in the back passage, work to a tune, and the tune differs from sitting to sitting. I have noticed that a card punched to a quick tune is more often PROVED than one punched to a slow. I have told nobody, the punchers least of all, who would ask for a quicker tune. The first clerk says the Engine cannot hear them, which is what a man says who has never stood in that passage at three o’clock.
+
+  On the ninth of March a fog lay on the river from dawn, and the van took three hours over the bridge and came back at four with cards for a court in Lambeth. His Honour sat until six with the wrong cards in his hand, hearing the parties tell their cases aloud, and decided four of them himself, treating a card that had not come as a case UNDETERMINED, which the Act allows him to do. He said afterwards that it was the best afternoon of the term. The Lambeth cards went home next morning with an apology and a sack of our coals.
+
+  Odell against Brunt, for the rent of a stall in the Borough market, sixpence the Saturday for twenty-six Saturdays, which is thirteen shillings. Brunt paid it in coppers out of a cap, and the usher counted them onto the bench twice, there being three more than there should be. Odell handed back the three with the dignity of a landlord. The card had said PROVED before the coppers were counted, the Engine not being troubled by cash.
+
+  The gallery at the back of the court holds regulars who come for the cases as other men go to the play. There is a woman in a grey shawl who knits through every sitting, and an old waterman who calls out the verdict a minute before the card is read and is right nine times in ten. His Honour has threatened to give him a seat on the bench. The waterman says he would rather keep the gallery, where nobody asks him why.
+
+  The Engine has made this court quick, and correct in its sums, which it was not always. His Honour says it has taken the arithmetic off him and left him the colours, the cats and the dogs, which is what he went to the bar for, and that he would not give back a single card of it. I believe him. He has stopped bringing powders for his head.
+
+  Brodie came up the stairs in May to show the court the second coat, chosen at noon on the first of the month. By the window it was, as near as the usher and I could tell, exactly the blue of the first. Brodie wore it out into the Borough very pleased. Nobody has put that to the Engine, and nobody will.

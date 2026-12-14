@@ -1,0 +1,71 @@
+schema: 2
+id: pergamon-shelf-list
+kind: book
+status: draft
+title: "A Shelf-List of the Library at Pergamon"
+spine: "ΠΕΡΓΑΜΟΝ"
+author: "the Librarians of the Kings at Pergamon"
+date: { year: -160, display: "Pergamon, c. 160 BCE", approx: true }
+
+stratum: 0
+class: 0
+division: 12
+mark: PER
+form: c
+
+language: greek
+physical:
+  dimensions_cm: [34, 12, 12]
+  mass_kg: 0.9
+  binding: "twenty rolls of fine pale parchment, the skin the city lent its name to, wound on boxwood rods and kept in a cylindrical case of worn leather with a fitted lid; each roll’s numeral on a dangling parchment tag"
+  cover: "A cylinder of brown leather worn soft and dark where hands have carried it, its lid fitted snug and stitched round with a band of faded red. Inside, two rolls of creamy parchment, thinner and finer than paper, each with a small parchment tag hanging from the end of its rod, inked with a Greek numeral."
+  condition: worn
+  colour: "parchment cream and brown"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: vestibule
+tells: [imprint-checks]
+
+text: |
+  *The rooms and niches of the Library, as they stand, set down by the librarians of the kings. Written on skin, prepared here in the city, since the reed has not come from Egypt these many years, and the kings will not wait on the Egyptians to be able to write.*
+
+  The north room, the first niche: the poets, in the Ionic order of their cities. The second niche: the same, in the copies made here, on skin. The third niche: the grammarians, quarrelling, two hundred rolls. The fourth niche: empty, for the books expected from the south, which have been expected for some time.
+
+  The fifth niche: the replies of the grammarians of Alexandria to our grammarians, three rolls, short. The sixth niche: our grammarians’ replies to the replies, forty rolls, and more being written. The seventh niche: the historians of Asia, and the kings’ own histories of their wars with the Gauls, with the Gauls drawn in.
+
+  The great room, under the goddess: eight reading tables, of cedar. The goddess is of marble, taller than the niches, and the readers sit at her feet. No roll is to be read in her shadow after noon, when it falls across the tables and the copyists complain of their eyes.
+
+  The south room: the physicians, in the order of the body, head first. The geographers, by the winds, beginning with the north wind, which is the coldest and the most read. The writers on the stars, by nobody’s order, since they could not agree on one and were left to shelve themselves. Behind it, the drying-yard: sixty skins on their frames, not yet written.
+
+  The eighth niche of the north room: the orators, by the cities they spoke for and not the cities they came from, which has caused the orators some distress. The ninth niche: laws, our own and those of the Greek cities, in two orders, by city for those who administer and by subject for those who wish to complain. The tenth niche: the writers on language, set at some distance from the grammarians so that each party may say what it likes.
+
+  The eleventh niche: the commentators on the epic poets, in a single case, with a hand’s breadth between each roll, since they cannot be trusted to touch. Their commentaries on one another are kept in the twelfth, and are longer than the poems. A reader who wishes to know what the poet meant is advised to begin at the twelfth and work back.
+
+  The great room, continued. The reading tables are lettered with the letters of our alphabet and not numbered by the years of the kings, so that no table shall be named for a reign. The third table wobbles. It is the one the king’s own scribe favours, and it has been left to wobble out of tact.
+
+  The copying room lies east of the great room, under the portico, where the light is good until the afternoon and the draught is not good at any time. Copyists, twenty-two, on stools, each at a sloped desk, with a boy to every three desks to scrape and to sharpen. A copyist is paid by the skin. A good one finishes ten skins in a month, and is believed to be lying.
+
+  The preparing-house, beyond the drying-yard. Vats, nine, for the liming; frames, forty, for the stretching; knives, curved, a drawer of them. The smell, one, which is not described in a catalogue. The best skins are the calf’s and the kid’s, the sheep’s are kept for rough notes, and the goat’s are for the kings’ letters, which last longest and are least read.
+
+  The portico, along the north side of the Library: columns, forty, of which the last is not yet carved. Benches under it, for readers who wish to talk, as the rooms are for those who do not. There is a rule against reading aloud in the portico. It is broken daily by the same four men, all of them grammarians.
+
+  The stair to the upper store: steps, twenty-six, marble, the ninth cracked by a cart of skins that took the corner too wide. The upper store holds the rolls not to be read: duplicates, rolls in a bad hand, and rolls of which the kings have two copies and fear a third. They are counted at midsummer, and found each year to be a few more than the list says. This is put down to the list.
+
+  The keeper’s room, at the head of the stair. Table, one. Stool, one. A window on the plain, from which the keeper may see the road the books come by, and the road they do not. A chest of keys, eleven keys, one to every room and none to the treasury of the kings’ gifts, which has a king.
+
+  The gift-room, where books given by embassies and cities are kept until they can be judged, and thanked for. A roll from Rhodes; two from a king in the east, who wrote that these were his best; a box from a city whose name has been rubbed from the label by thanks. The donor’s name is painted on the box and not on the roll. A donor should be thanked after the roll has been read, if he is to be thanked in earnest, and the kings are seldom in earnest.
+
+  The room of maps and measures, by the south colonnade. Globes, two, of bronze, one of the sky and one of the earth; the earth is the smaller. Charts of the coast on skin, with the ports in red, and the gulf marked *ours* in three places, where the draughtsman was an optimist. A table of the stades between cities, by the road and by the sea, which do not agree and are not expected to.
+
+  The rule of the readers. Readers enter by the east door and sign a tablet, giving their city; those with no city sign as strangers, and are allowed the poets only. No reader may bring in a lamp, nor ink, nor food, nor a friend who has not signed. The penalty for ink is a fine of half a day’s wages and a lecture from the keeper on what ink does to skin.
+
+  The rule of the rolls. Each roll is carried to its niche by hand and set there by the number on its tag, in Greek letters, and none is to be set in a niche because it looks well there. A roll found in the wrong niche is carried back by the one who found it, with the finder’s name written on the tag. By midsummer a number of the tags are in the same hand.
+
+  The west court. The first niche: husbandry, by the seasons of the plain, beginning in autumn, when the farmer begins. The second niche: bees, four rolls, each of which says that the others have mistaken the queen. The third niche: the vine, the olive and the fig, and a short roll on the pomegranate, by a man who evidently preferred it to the rest.
+
+  Over the niches, on plinths, the heads of the poets in marble, ten, with their names cut beneath. The eleventh plinth is empty, which the kings regard as an invitation. The carvers’ names are cut on the backs of the heads, where only a reader on a ladder may see them. One reader has been on a ladder, and has not said what he read.
+
+  No lamp is lit in the Library. The kings forbid flame near skin, so the rooms are used by daylight alone, and are shut at dusk. A reader who wishes to read longer must read in the portico, by whatever light the moon gives. The result is that the librarians have among them an excellent memory of what stands in each niche.
+
+  The last niche of the south room: lent. To whom, and when, is not written here, but on a roll that was in the niche. Let whoever reads this ask for it back. The kings collect books. They do not give them away.

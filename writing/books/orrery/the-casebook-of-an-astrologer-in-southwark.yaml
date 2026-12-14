@@ -1,0 +1,78 @@
+schema: 2
+id: the-casebook-of-an-astrologer-in-southwark
+kind: book
+status: draft
+title: "The Casebook of an Astrologer at the Sign of the Globe, in the Borough of Southwark"
+spine: "BRIGSTOCK"
+author: "Josias Brigstock, student in astrology"
+date: { year: 1647, display: "Southwark, 1644–1647" }
+
+stratum: 0
+class: 5
+division: 40
+mark: BRI
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [15, 10, 3]
+  mass_kg: 0.2
+  binding: "each volume a small fat octavo notebook in limp brown calf, much handled, the leaves ruled by hand, the figures drawn square in the old manner in brown ink with the planets’ characters crowded into the houses; BRIGSTOCK inked on the spine, and the part numeral in roman on a small plate at the head of the spine"
+  cover: "A squat notebook in limp brown calf gone soft as a glove, darker where a thumb has held it open on a table, with a flap that folds over the fore-edge and a broken leather thong to tie it. CASES is written on the front in brown ink in a quick hand, and under it, smaller, a square figure of twelve triangles and squares drawn straight onto the leather. A candle has dripped on the flap and been scraped off with a knife."
+  condition: worn
+  colour: "brown calf"
+
+length: excerpt
+effects: []
+yield: { read: 4, shelve: 1 }
+room: orrery
+tells: [imprint-checks]
+
+text: |
+  *The cases of Josias Brigstock, student in astrology, at the sign of the Globe in Southwark, from 1644, when they pulled the playhouse down and I had its name cheap, to this present 1647.* For each, the question, the hour, my judgement and, where I learned it, what came. My misses are in with the rest.
+
+  Mary Hale, waterman’s wife, 3 o’clock afternoon: whether her husband, gone with the trained bands, be living. The lord of the seventh well placed. Judged: living, and will come home lame. He came home in the spring, lame of the left foot, and owes me sixpence still.
+
+  Goodwife Dunnage, 10 in the morning: a silver spoon lost, whether stolen. The lord of the second low in the figure, near the angle of the earth. Judged: not stolen, but in the house, low down, near a hearth. Found in the ash-hole, black. She suspects the maid yet, and the stars have not persuaded her otherwise.
+
+  A gentleman, 7 at night, who would not give his question, but bade me find it. The moon applying to Venus from the house of money. Judged: a woman and a debt, or both in one. He laughed, paid a shilling and went out. He came again the next month with the same unasked question, and paid again.
+
+  Susan Coe, aged seventeen, noon: which of two apprentices, a cooper’s or a tallow-chandler’s. The cooper’s significator the stronger. Judged: the cooper. She married the chandler at Michaelmas, and came at Lady Day for a figure for her first child, and was very civil about the cooper.
+
+  Peter Lowe, ferryman at the Bankside stairs, 10 at night: whether he should lend his savings to the keeper of an alehouse in Maid Lane. The lord of the second afflicted by the lord of the eighth. Judged: no, the money would not come back. He lent it. The house stood in the way of the Lines’ ditch and was pulled down, and he has been paid in beer-pots, twenty-two of them, which he asks me to enter.
+
+  A butcher of the Borough, 1 in the afternoon: whether a debtor of his would pay. The moon void of course, the lord of the seventh in its fall. Judged: nothing comes. Nothing came. He asked for his shilling back, and I gave it him, for I had judged him nothing too.
+
+  ---
+
+  Soldiers, all through 1644 and 1645, by the dozen. They ask the one question: whether I shall come home. I set every figure honestly. When it is bad I tell them to keep their feet dry and their match lit, which the stars do not forbid. I keep their names in a separate list, and do not like to read it.
+
+  Thomas Rudd, waterman, 6 in the morning: his wherry gone from the Bankside stairs in the night. The lord of the second in the west, the thief in a watery sign, moving swiftly. Judged: taken downriver, east, and will be found. Found at Limehouse, sold twice already. He gave me a free crossing, which I have not used.
+
+  Dorothy Gammon, laundress, 6 in the morning: a wedding ring lost in the wash at the Bankside stairs. The lord of the second in a watery sign, the moon in the fourth. Judged: in the river, and not to be found. It was found in the pocket of her other apron, where she had put it for safe keeping on the Monday. She wishes it known that she has paid her sixpence and that the stars should have asked her.
+
+  A carrier, 4 afternoon: his mare strayed from St George’s Fields, which way. Judged: west, toward Lambeth, and found within the week. Found in three days in the pound at Bermondsey, which is east. I told him the stars do not know Bermondsey. He said nobody does.
+
+  Joan Bray, 9 at night: whether she be with child, and of which. Judged: with child, and a son. A daughter, at the end of the summer, whom she called Mercy. The first half of a judgement is the half they remember. She is pleased with me.
+
+  A chandler, 2 afternoon: his girl of four in a fever, whether she will live. The lord of the ascendant free of the eighth. Judged: she will mend, and I sent him for the apothecary besides, which is the better half of astrology. She mended. He has not said which half he thanks.
+
+  Elizabeth Moss, midwife, 5 at night: whether the lying-in of a woman of forty, in the Borough, would go well. The lord of the fifth in the sixth, a sign of labour, and the moon applying to Jupiter. Judged: hard, and safe. A labour of two days, and a boy. Both lived. Mistress Moss said she could have told me as much without the figure, and paid the shilling all the same.
+
+  A young man in a seaman’s coat, 3 in the afternoon: whether he should take passage for Virginia. The lord of the ninth in his joy, the lord of the tenth strong. Judged: go, and the voyage long. He went at Lady Day. I have had no word, and enter this as unknown, which is a thing the almanac-men have no column for.
+
+  ---
+
+  A man in a good coat, 9 in the morning, June 1645: whether the King shall prevail. I do not take questions of state. The Committee’s men read casebooks, and I would rather they read about spoons. He paid nothing, and I wrote down his coat.
+
+  Widow Ashe, 8 at night, after the news of Naseby: whether her son was in the battle, and lives. The figure would not be read: the lord of the fifth under the sun’s beams, the moon void of course. I would not judge. He walked in at the end of August. The figure was not bad. I could not read it.
+
+  Goodwife Marsh, noon: linen gone from her hedge in Maid Lane. The thief a young woman, dark, close at hand, by the lord of the seventh near the ascendant. Judged: a neighbour, and the linen not yet cut. Found on the next yard’s line, uncut. They have not spoken since. I am sorry for that.
+
+  A boy of the Borough, fourteen, sent by his schoolmaster’s wife, 2 in the afternoon: whether he would pass his Latin at Michaelmas. I told him no figure was wanted and that he should learn his Latin. He took it ill and paid nothing. I hear he passed, and do not know under which column to enter it.
+
+  Two of the Committee’s men called at the sign of the Globe on the ninth of March 1646, at ten in the morning, and read this book through in my kitchen, standing, with their hats on. They found the spoons, the mare and the apprentices, and a great many soldiers. One of them asked me for a figure for a question of his own, and would not say what it was. I would not give it. They went off with half a loaf, and the book was left on the table with the corners turned down.
+
+  Myself, the first of May 1646, 5 in the morning: whether I should leave the art and go for a waterman, as my father was. The figure said stay. I stayed. I do not know whether the figure was right or whether I am only fond of sitting down.
+
+  Three years: a hundred and ninety-four questions. Of those whose ends I learned, I judged rightly about two in three. The almanac-men claim more, and I believe them less. The trained bands are home, those that are coming. Mary Hale’s husband crossed me over the river on Tuesday, and owes me sixpence still.

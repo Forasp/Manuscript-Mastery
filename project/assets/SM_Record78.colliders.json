@@ -1,0 +1,29 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_Record78",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.127,
+        0.001,
+        0.127
+      ],
+      "pos": [
+        0.0,
+        0.001,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

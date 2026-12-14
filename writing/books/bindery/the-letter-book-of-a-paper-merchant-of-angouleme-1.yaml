@@ -1,0 +1,70 @@
+schema: 2
+id: the-letter-book-of-a-paper-merchant-of-angouleme-1
+kind: book
+status: draft
+title: "The Letter-Book of a Paper Merchant of Angoulême, Part I"
+title_original: "Copie de lettres d’un marchand papetier d’Angoulême"
+spine: "LETTER-BOOK · I"
+author: "Jean-Baptiste Delavaud, paper merchant"
+date: { year: 1788, display: "Angoulême, 1788" }
+
+stratum: 0
+class: 6
+division: 71
+mark: DEL
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [31, 12, 2.2]
+  mass_kg: 0.45
+  binding: "tall letter-book in rough reversed calf over pasteboard, the copied letters on the merchant’s own thin Angoumois paper with its watermark of a bunch of grapes; the year on a paper label on the upper cover; the book numeral in roman and the volume’s figure after it (I.1 to I.19) on a parchment plate at the head of the spine"
+  cover: "Rough reversed calf the colour of a fawn, napped like suede and rubbed shiny at the fore-edge where a hand opens it every day. A paper label on the upper cover in a merchant’s quick brown ink: 1788. The leaves inside are thin and close, and held to the light each shows a small bunch of grapes in the paper. A parchment plate at the head of the spine with the book numeral and the volume’s figure after it."
+  condition: worn
+  colour: "fawn reversed calf"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-letter-book-of-a-paper-merchant-of-angouleme, index: 1, of: 4 }
+room: bindery
+tells: [imprint-checks]
+
+text: |
+  To Messrs van Heel and Sons, Amsterdam. Sirs, the forty bales of Grand Raisin are on the road to La Rochelle and will be with you by the Feast of Saint John. You will find them, as always, better than Dutch, and you will sell them, as always, as Dutch. I ask only that you do not do it in my hearing.
+
+  To Maître Pinaud, at the mill of Chantoiseau on the Eaux-Claires. Your last forty reams had a hair of your dog in six of them, pressed into the sheet like a signature. The Dutch do not want your dog. Keep him out of the vat-house, or teach him the trade, and I will pay him what I pay you.
+
+  To my brother Étienne, at Bordeaux. Is your Parlement still at Libourne, and do the lawyers there buy paper to complain on? Ours buy it by the quire and pay by the year. Marthe sends a cheese, which will reach you before this letter, the carrier being fonder of cheese than of me.
+
+  To the gentlemen of the paper duty, at Angoulême. You have charged me on two hundred reams that went to La Rochelle in sheets for wrapping, which is not paper but paper’s poor relation. I enclose a sheet. Hold it to the light. You will find no grapes in it, and it is the grapes you tax.
+
+  To Monsieur Gaillard, commissionnaire at La Rochelle. Sir, the bales are to lie in your warehouse by the Tour de la Chaîne until the Dutch ship has a wind, and not one day longer than the wind. Keep them off the floor and away from the wall, for the damp comes through the stone in March, and your rats can read. The bales are to be marked with the grapes only, and not with my name, for reasons you know.
+
+  To Messrs van Heel and Sons. I hear your Patriots have gone to Brussels and to Saint-Omer, and that the other party has its windows mended. I am glad your house is quiet. I should be gladder of the eleven thousand livres for last year’s Grand Raisin, which I believe are being very quiet too.
+
+  To Maître Pinaud, April. The new mould for the Grand Raisin is come from the wire-drawer, and has the grapes sewn on at the left of the sheet as I drew them: eleven grapes and a leaf, not twelve. Count them. The old mould had twelve, and the Dutch buyers have begun to ask whether eleven is a new house. Break up the old wire, and do not give the pieces to the vat-boy, who will make a ring of it for the miller’s girl.
+
+  To my brother, July. The hail you read of did not come so far south as us. It does not need to. Every rag-man in the Angoumois has read of it too, and bread is up, and rags are up with bread, as if the poor wore out their shirts faster when they are hungry. Perhaps they do.
+
+  To the Widow Mesnard, rag-merchant at Cognac. Madam, linen only. Your last bales had wool in them, a stocking, and a child’s bonnet with the ribbon still on. I have sent the bonnet back. The wool I have kept, to show Maître Pinaud what is not to go into my paper.
+
+  To Monsieur Rouyer, brandy-shipper at Jarnac. Sir, you ask for a thin paper to wrap the bottles. I can send you a grey sort at nine livres the ream, made of the rags Pinaud will not put in my white. It wraps a bottle well and prints badly, which is the right way round for brandy. Your last order was paid in brandy, and I did not complain. I would rather be paid in livres.
+
+  To Messrs van Heel and Sons. You ask that the moulds at Chantoiseau carry the arms of Amsterdam beside my grapes. They shall, for the price we discussed. A sheet with two marks in it is like a man with two passports. It travels better than an honest one, and is asked fewer questions at the border.
+
+  To my brother, August. The King has called the Estates for May. Everyone in France is to say what is wrong with it, and every grievance must be written, and every one of them on paper. I have told Pinaud to take on a second vatman, and Marthe has told me not to look so pleased.
+
+  To my brother, September. We are picking a fortnight late after the hail, and the wine will be thin, and the Dutch will say it is French, and will be right. Marthe has put up pears for you in a box, and a second cheese, so that the carrier shall have no excuse the second time. If the first has arrived, you may keep the second for the winter. It improves with waiting, which is more than I can say for the carrier.
+
+  To Monsieur Trémeau, printer at Angoulême, October. You ask for forty reams of the cheaper paper for your pamphlets, and I will send them, but I will not take your note, which I have seen before. Everyone in Angoulême has an opinion on the Estates and a nephew to print it. Yours is a fortnight behind the Paris ones and a livre dearer. Pay the carter on delivery, and me at Candlemas.
+
+  To Maître Pinaud, November. It is freezing early. Keep the stove in the vat-house lit at night, the felts in the loft and the men paid. If the river stops, I will pay them to sit. A vatman who goes to Bordeaux for the winter does not come back, and they all know it.
+
+  To Messrs van Heel and Sons, December. The Charente is frozen at Cognac, and the barges stand in it like flies in glue. Your forty bales are on carts to La Rochelle. The carters ask double, and I pay. You will pay me, I trust, before the river does.
+
+  To the Widow Mesnard, December. Madam, your rags are come, all linen, and you have put a note in the bale to say it was a good washing winter and you hope that will be remembered. It will. I ask that you keep the bales dry in the carts, since a frozen rag is a stiff rag, and a stiff rag is a hard thing to beat into pulp, as the stampers at Chantoiseau have told me in the language of stampers.
+
+  To the curé of Saint-Cybard. Sir, the registers of baptisms, marriages and burials for the coming year are sent, three of them, ruled and sewn, in the heavy paper registers are kept on. I make no charge for the register of burials, which I trust you will need least. Four of the old people in the faubourg have died of the frost this week already, and the ground is too hard to dig for them.
+
+  To my brother, the last day of the year. Every mill on the Eaux-Claires and the Boëme stands in ice, the vats frozen to the bottom. My ink froze in the well this morning, and I have thawed it in my hand to copy this. Marthe keeps next year’s letter-book wrapped in a blanket by the fire, like a lamb.

@@ -1,0 +1,98 @@
+{
+ "name": "SM_Bookcase_CellarArchive_1_Oversize",
+ "width": 1.538,
+ "height": 2.398,
+ "depth": 0.828,
+ "tris": 2484,
+ "opening": [
+  -0.435,
+  0.443
+ ],
+ "covers_oversize": true,
+ "rail_height": 2.05,
+ "rows": [
+  {
+   "row": 0,
+   "kind": "shelf",
+   "form": "f",
+   "clear": 0.4925,
+   "depth": 0.4982,
+   "width": 0.8786,
+   "slot_pitch": 0.072,
+   "slots": 12,
+   "x0": -0.4355,
+   "z": 0.155,
+   "y": -0.5302
+  },
+  {
+   "row": 1,
+   "kind": "shelf",
+   "form": "f",
+   "clear": 0.4925,
+   "depth": 0.4982,
+   "width": 0.8786,
+   "slot_pitch": 0.072,
+   "slots": 12,
+   "x0": -0.4355,
+   "z": 0.6725,
+   "y": -0.5302
+  },
+  {
+   "row": 2,
+   "kind": "shelf",
+   "form": "t",
+   "clear": 0.245,
+   "depth": 0.4982,
+   "width": 0.8786,
+   "slot_pitch": 0.036,
+   "slots": 24,
+   "x0": -0.4355,
+   "z": 1.19,
+   "y": -0.5302
+  },
+  {
+   "row": 3,
+   "kind": "shelf",
+   "form": "t",
+   "clear": 0.245,
+   "depth": 0.4982,
+   "width": 0.8786,
+   "slot_pitch": 0.036,
+   "slots": 24,
+   "x0": -0.4355,
+   "z": 1.46,
+   "y": -0.5302
+  },
+  {
+   "row": 4,
+   "kind": "shelf",
+   "form": "t",
+   "clear": 0.245,
+   "depth": 0.4982,
+   "width": 0.8786,
+   "slot_pitch": 0.036,
+   "slots": 24,
+   "x0": -0.4355,
+   "z": 1.73,
+   "y": -0.5302
+  },
+  {
+   "row": 5,
+   "kind": "shelf",
+   "form": "t",
+   "clear": 0.245,
+   "depth": 0.4982,
+   "width": 0.8786,
+   "slot_pitch": 0.036,
+   "slots": 24,
+   "x0": -0.4355,
+   "z": 2.0,
+   "y": -0.5302
+  }
+ ],
+ "slots_total": 120,
+ "slots_per_m": 78.0,
+ "back_finished": true,
+ "carcass_depth": 0.51,
+ "collider_depth": 0.829
+}

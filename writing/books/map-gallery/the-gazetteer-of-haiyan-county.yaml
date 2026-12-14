@@ -1,0 +1,86 @@
+schema: 2
+id: the-gazetteer-of-haiyan-county
+kind: book
+status: draft
+review: [chinese-reader]
+title: "The Gazetteer of Haiyan County, Revised"
+title_original: "海鹽縣志"
+spine: "海鹽縣志"
+author: "Zhu Mingshan, instructor of the county school, and the gentlemen of the county"
+date: { year: 1592, display: "Haiyan, the twentieth year of Wanli (1592)" }
+
+stratum: 0
+class: 9
+division: 50
+mark: ZHU
+form: ""
+
+language: classical-chinese
+physical:
+  dimensions_cm: [26, 16, 0.8]
+  mass_kg: 0.1
+  binding: "twenty-one thread-bound fascicles in pale blue paper covers, sewn with four stitches of white silk, each with a printed title slip at the upper left; the five kept together in a case of blue cloth over pasteboard, closed by two bone pegs through cloth loops; the fascicle numeral in roman on a paper plate at the head of the spine edge"
+  cover: "A soft cover of pale blue paper, faded almost to grey along the spine edge where light has reached it, with four neat stitches of white silk down the right-hand side. At the upper left a narrow printed title slip, black characters on cream, its lower corner lifting. The paper is slightly cockled, as if the fascicle once took a little damp sea air. The cloth case is a deeper blue, its two bone pegs yellowed and smooth."
+  condition: sound
+  colour: "pale blue"
+
+length: excerpt
+effects: []
+yield: { read: 4, shelve: 1 }
+room: map-gallery
+tells: [imprint-checks]
+
+text: |
+  **Territory and Bounds.** Haiyan lies at the south-east corner of Jiaxing prefecture, on the north shore of the bay into which the Qiantang empties. East and south, the sea. West, Haining. North-east, Pinghu, which was cut from our county in the fifth year of Xuande and took the better fields with it.
+
+  From the county seat to the prefectural city is seventy li by canal; to Hangzhou, a hundred and eighty. The post road follows the sea-wall west to Ganpu. The inns of Ganpu are clean, and the fish better than the beds.
+
+  The county is divided into townships. Some fields in the old registers now lie under the bay. They are still taxed. The magistrate has petitioned for their remission, and this gazetteer lists them, so that the clerks may know what they are asking for.
+
+  The land tax is collected in two seasons, silver in summer and rice in autumn, and the clerks enter each household’s dues in the registers by the mu. A household that holds one mu in the old register and finds it under the bay is not excused from the entry, only from the harvest. The yamen sends its runners round at the close of each season, and the households are said to be glad to see them, as the sea is not the only thing that comes for what it is owed.
+
+  ---
+
+  **Mountains and Waters.** The county is flat, and the hills stand along its southern edge as if put there to hold back the sea, and thinking better of it. The highest is Qinzhu, where the First Emperor of Qin, it is said, halted to look at the sea. Below the hills lies the lake of South and North.
+
+  The lake of South and North is crossed by a long causeway, with a bridge of three arches at the narrows. Carp and white fish are taken from it by households who pay a licence, and in summer the lotus covers the shallows. The magistrate takes his guests out in a boat to see it, and returns before the mosquitoes do.
+
+  Canals cross the county in every direction, and on them goes everything: rice to the granaries, salt to the depots, and the magistrate to the wall. The canals rise and fall with the tide beyond the sluices. A boatman of Haiyan reads the bay as a farmer reads the sky.
+
+  Each sluice has its keeper, who opens and closes the gate by the tide and is paid in rice by the township it serves. A keeper who opens late floods the fields, and one who closes late drains them, and either is beaten ten strokes by the magistrate, and the rice stopped for a month. The keepers say the tide is no respecter of a keeper’s hours. The magistrate says that this is the point.
+
+  The tide comes twice a day; at the river’s mouth it gathers into the bore, a wall of water that runs up the bay with the sound of hooves. It is greatest at the full moon of the eighth month, when the county goes out upon the sea-wall to watch, and half the province with it.
+
+  ---
+
+  **The Sea-Wall.** The sea-wall runs from the southern hills to Ganpu, eleven thousand paces, in fish-scale courses. Each section has its warden, and each warden a stone with his name cut on it, so that when the wall breaks the county knows whom to thank. In the eighteenth year the tide came over at the third section. The stone remains.
+
+  The fish-scale wall was raised in the Jiajing years by a magistrate of this county, in place of earth banks that the sea took every autumn. Long stones are laid end-on to the sea, each course stepped back from the one below, bound with lime and sticky rice and cramped with iron, with rammed earth behind.
+
+  After the great tide the breach was measured at forty paces, and the salt water had gone in four li. The section was rebuilt in the nineteenth year with labour from the townships, and the warden of the third section was given a second stone, beside his first.
+
+  The wardens’ stones are cut with the section number, the warden’s name and the year he took up office, and on the first day of the eighth month the county clerk reads them aloud from the first section to the last. The wardens stand each beside his own stone, and the reading goes on until noon. It has been remarked in the county that nobody leaves before the third section.
+
+  On the nights of the eighth-month tides a lantern on a pole is kept at each section, and the wardens go the length of their sections every two hours with a staff, striking the stones to hear whether they ring true. A stone that rings hollow is reported to the magistrate by morning. The wall is fish-scale and the sea is patient, and the wardens, who are neither, go on walking.
+
+  ---
+
+  **Salt and Fields.** The salt households are registered apart from the farming households, and owe their dues in salt, not grain. They scrape the salted mud from the shore at low water, wash it to a brine, and boil the brine in iron pans over fires of reed. The smoke of the Baolang yard can be seen from the wall.
+
+  Behind the wall the land is rice, and on the sandy ground nearer the sea, cotton. Mulberries line the canal banks. Haiyan cotton cloth is coarse and strong, and is sold as far as the capital, where it is used for things nobody writes poems about.
+
+  The fields the great tide reached were salted for three harvests. The farmers planted cotton, which minds salt less than rice does, and the magistrate asked for the land tax to be lowered for those years. The request is copied here in full, with the answer, which is shorter.
+
+  Each pan in the Baolang yard is entered in the register by its number, with the household that works it and the dues it owes. A pan is boiled from dusk to dawn, and the salt is raked out grey and wet and dried under mats. The yard-master tastes every tenth batch and enters the taste, which is either “sound” or a longer word.
+
+  The women of the county spin cotton by lamp after the evening meal and weave it on small looms in the front room, where the cloth is hung over the door and sold from the doorstep. A household of three women weaves a bolt in six days. The yamen buys none, but takes the tax on it, which is a shorter road.
+
+  ---
+
+  **Customs and Products.** Rice, cotton, salt, silk and the fish of the bay, of which the yellow croaker comes in the fourth month and is eaten by everyone at once. The county is known also for the Haiyan tunes, a slow and refined manner of singing heard at banquets in other provinces.
+
+  At the eighth-month tide the people burn incense on the wall. It is said in the county that the bore is the anger of Wu Zixu, minister of ancient Wu, whose body was thrown into the river. This gazetteer records what is said. The wardens, meanwhile, watch the third section.
+
+  On the fifteenth of the first month the people hang paper lanterns shaped like fish along the canals, and the children carry them in procession from the county school to the sea-wall and back, singing a song of which nobody knows the beginning. The wardens add a lantern of their own at the third section, and it is the biggest. The gazetteer records this as a custom and not as an opinion.
+
+  The sea takes a little every year, and the wall gives back a little less. What is taken from the land is entered in the registers. What is taken from the registers, nobody enters. That is what a gazetteer is for.

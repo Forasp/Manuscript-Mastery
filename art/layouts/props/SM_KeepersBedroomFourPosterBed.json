@@ -1,0 +1,43 @@
+{
+ "name": "SM_KeepersBedroomFourPosterBed",
+ "width": 1.766,
+ "depth": 1.921,
+ "height": 2.297,
+ "footprint": [
+  -0.884,
+  0.881,
+  -0.959,
+  0.963
+ ],
+ "wall": false,
+ "tris": 4996,
+ "lod1_tris": 1496,
+ "texture_set": 1024,
+ "texture_bytes": 12582912,
+ "disc_radius": 1.805,
+ "colliders": 7,
+ "head": "+y",
+ "mattress": {
+  "x": [
+   -0.65,
+   0.65
+  ],
+  "y": [
+   -0.75,
+   0.72
+  ],
+  "top": [
+   0.781,
+   0.84
+  ]
+ },
+ "sockets": [
+  "SOCKET_Bedspread",
+  "SOCKET_Blanket",
+  "SOCKET_CatFoot",
+  "SOCKET_CatPillow",
+  "SOCKET_Pillow",
+  "SOCKET_Sheet",
+  "SOCKET_Sleep"
+ ]
+}

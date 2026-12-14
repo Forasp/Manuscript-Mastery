@@ -1,0 +1,69 @@
+schema: 2
+id: the-tube-editions-of-paris
+kind: book
+status: draft
+title: "The Tube Editions of the Paris Publishers, 1880–1911: a Bibliography for Amateurs"
+title_original: "Les Éditions-tube des éditeurs parisiens, 1880–1911 : bibliographie à l’usage des amateurs"
+spine: "TUBE BOOKS"
+author: "Ernestine Lhuillier, of the Society of Amateurs of the Tube Book"
+date: { year: 1912, display: "Paris, 1912" }
+
+stratum: 2
+divergence: { year: 1879, point: "Paris opens its pneumatic post to the public libraries, and books are made to travel by tube." }
+class: 0
+division: 30
+mark: LHU
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [25, 12, 0.6]
+  mass_kg: 0.16
+  binding: "a narrow tall octavo made to the tube size itself, in stiff dove-grey card wrappers with rounded corners and a printed rule like a tube’s band, the leaves very thin; TUBE BOOKS in black on the spine, and the part number in arabic on a small plate at the head of the spine"
+  cover: "A tall, narrow book, oddly slim, its dove-grey card wrappers cut with rounded corners so that it would slide into a carrier without catching. Two thin black printed bands cross the front a little below the head, like the brass band on a pneumatic cartridge, and between them in small black capitals: LES ÉDITIONS-TUBE. The spine is already curved, as if it had been rolled and has not forgotten it."
+  condition: sound
+  colour: "dove grey"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: catalogue-hall
+tells: [imprint-wrong]
+
+text: |
+  *For the members of the Society of Amateurs of the Tube Book, and for anyone who has opened a carrier at a library desk and found inside it a novel the shape of a cigar.* I list here the tube editions of the Paris houses only, from the first in 1880 to the end of last year, by number, with a note on each. The provinces print their own, and I do not ride the provincial lines.
+
+  No. 1. Fables, in a selection, the house of Choquart, rue de Tournon, 1880: the first book made to travel by the library tubes, posted from the Arsenal to Sainte-Geneviève on the opening morning with the prefect watching. Every early Choquart arrives dented at the corners. The house guessed at the felts, and guessed thin.
+
+  Nos. 2 to 6. The rest of Choquart’s first year, 1880 to 1881: a grammar, a book of arithmetic, a short history of the Revolution cut to the tube’s width, and a novel of no weight at all. They were the cheapest tube books ever made and are now the dearest, most of them having been posted once, opened at the receiving desk and never seen again. I have No. 5 and the first half of No. 6. The rest I know only from the house’s prospectus, which is not a book.
+
+  Nos. 14 to 52. The poets of the house of Bréhaut, 1884 to 1899: the best travellers of the century. Paper like an onion’s skin, the spine rounded at the bindery, a grey felt at head and tail a full centimetre deep. I have never seen a dented Bréhaut. An amateur who finds one should look again; it is a Choquart with a Bréhaut wrapper.
+
+  Nos. 53 to 56. The school editions of the house of Fromentel, 1899 to 1903: Latin authors in extracts, a Greek grammar, the geography of the Departments. A Fromentel survives the line and the satchel and the Easter holidays and is never cleaned. They are the only tube editions whose spines I have seen mended with string. The string is always blue.
+
+  ---
+
+  No. 120. A novel in two parts, cut to the tube in 1893. The first part travels well. The second, which had the ending, was found too heavy by some grammes, and the publisher took out a death. I have read both. The tube edition is happier, and I prefer it.
+
+  No. 128. A comedy in five acts, the house of Lécuyer, 1894, cut to three by the simple means of taking out the second and the fourth, so that the plot goes from the quarrel straight to the reconciliation without the misunderstanding between. The first night was said to have been the shortest in Paris. The author complained at the door, and was told that the plot had been preserved.
+
+  No. 141. A historical novel of the Fronde, the house of Dorlhac, 1895, cut by a third to make the weight. The third that went was the weather. The battles are all there, and the duels, and every speech; but nobody in the tube edition is ever rained on, and the book is the better for it, and the Fronde much drier than I was taught.
+
+  No. 164. A book of travels up the Niger, the house of Dorlhac, 1897, with the maps taken out, the adventures kept, and the author’s tables of altitude replaced by his remarks on the food. The house had a hundred letters from readers, of which ninety said that it was the first travel book they had finished. The other ten wanted the maps, and were sent a card.
+
+  No. 186. Poems, the house of Lécuyer, 1898. The poet wrote to three newspapers that his verses would not go down a drainpipe like a telegram. Lécuyer printed them to the tube that spring, with his letter to the newspapers as a preface. The poet bought six copies, and posted every one of them by tube, to his critics.
+
+  No. 203. The official guide to the Exhibition of 1900, the house of Dorlhac, cut to the tube’s width with its plan of the grounds in four folds. It is the only tube edition I know to have been sold in thousands from a stall, to visitors who had no library to post it from, and it was carried, bent, in a coat. A tube edition that never saw a tube is perhaps no tube edition. I list it because I could not leave it out.
+
+  ---
+
+  No. 240. An atlas of France, the house of Fromentel, 1902, each map folded to the tube’s width in sixteen. Unfolded, the creases cross every town of consequence, and Lyon cannot be found at all. The house withdrew it in a month. Amateurs prize it above every other number, and I have seen two of them come to words at a sale over a copy with Lyon.
+
+  No. 262. A Latin dictionary for the pocket, the house of Fromentel, 1904, which stops at the letter S. The weight of the remaining letters was found excessive by the Bureau’s scale, and the house dropped them rather than the margins. For eight years the schoolboys of Paris could look up everything in Latin from *abeo* to *sumo*, and nothing at all from *tabula* to *vulgus*, and it was observed that their translations grew steadily more cheerful.
+
+  No. 301. A book of cookery for small households, the house of Dorlhac, 1907, sewn too lightly. The first copy posted from the Mazarine came apart in the line under the boulevard Saint-Germain, and the Bureau’s men were finding leaves of it at the Châtelet bend for a week. One of them made the soup on the leaf he found, and says it was very good.
+
+  No. 340. A railway guide, the house of Dorlhac, 1909, with the timetables of the Nord and the Est, which went out of date before it was shelved. The clerks at the Châtelet bend were seen to read it with pleasure, for the times, which no train had kept. It is the dullest tube edition in my cabinet and the one I take down most often.
+
+  I must add a warning. In 1908 a house at Montmartre began to sell, at the railway bookstalls, novels in grey wrappers lettered *Édition-Tube* in a small circle. They are ordinary octavos in a cheap cover, with a felt of grey paper pasted on at the head, and they have never been near a line. I have counted nine of them, and do not list them. An amateur may tell them in a moment by their weight, and by the fact that nobody has ever asked a library to post one.
+
+  It is said by people who read only books with boards that the tube edition is a lesser thing: shorter, lighter, drier, happier than it ought to be. That is so. It is the book the city could carry under its streets at a quarter past ten, and lay on a reader’s table by noon. I read in bed by it. It weighs less than a letter of complaint.

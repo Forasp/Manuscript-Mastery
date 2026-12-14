@@ -1,0 +1,71 @@
+schema: 2
+id: iutys-day-book-2
+kind: book
+status: draft
+review: [egyptian-reader]
+title: "The Day-Book of Iuty, Scribe, Kept in This Storehouse, Part II: Year 8"
+spine: "IUTY DAYS"
+author: "Iuty of Djedu, the Second Keeper"
+date: { year: null, display: "the Margin, the Second Keeping, by the reckoning of the Nile" }
+
+stratum: 0
+class: 0
+division: 20
+mark: IUT
+form: c
+
+language: egyptian
+physical:
+  dimensions_cm: [28, 12, 12]
+  mass_kg: 0.7
+  binding: "the twenty rolls of Year 8, short rolls of pale papyrus each wound on a thin rod and tied with flax, kept in a lidded cylindrical case of reddish cedar with a bone toggle, its tie renewed in fresh flax; neat black hieratic in narrow columns, each day begun with its date in red, the signs thicker at the head through the second month of Coming Forth; the house’s open hand stamped small in black at the foot of every column; each roll’s numeral (II.1 to II.20) written in red on its outer turn"
+  cover: "A squat cylinder of reddish cedar like its fellow, its lid tied down around a bone toggle with flax that is paler and newer than the case. Four short pale rolls stand on end inside, each marked in red on its outer turn. Near the base, a small black stamp of an open hand. A paper tag on the toggle reads IUTY DAYS."
+  condition: sound
+  colour: "reddish cedar"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+set: { id: iutys-day-book, index: 2, of: 2 }
+room: keepers-quarters
+tells: [imprint-checks]
+
+text: |
+  *Year 8, first month of Inundation, day 1.* Swept the first bay and the hall. Counted: rolls, nineteen; sherds, two; of the sewn things, one. The river has not risen in all my years here, and I do not hold it against the river. *Day 6.* A roll came wet along its whole length, smelling of a river, not mine. Opened it a hand’s breadth a day.
+
+  *First month of Inundation, day 14.* Counted the ties in the hall jar: lengths of flax, each as long as a forearm and a hand, forty of them. Cut more from the bundle as the rolls want them. *Day 19.* Sherds from the slot, three, none with a name on it. Put them with the heap. The heap is higher this year than last, and I have no complaint of it. A heap is not a fault.
+
+  *Second month of Inundation, day 3.* Found, on the shoulder of the jar in the hall that holds the ties for the rolls, a label in my own hand, written in haste: *Linen, for tying.* It is not linen. It is flax, untwisted. Wrote beside it in red: *flax, not linen; the haste was mine.* I have not scraped the first. It is counted with the second.
+
+  *Second month of Inundation, day 12.* Swept the north end of the hall, where the morning light comes latest, and found the dust lying thickest against the wall, as it does at that end. I swept it to the door, and it went. *Day 27.* Came: a roll of a granary’s measures, in columns, its heading torn away. I added it, and the sum came to a fair harvest for a small house. Entered it with the accounts, with the sum written beside it in red.
+
+  *Third month of Inundation, day 4.* A label written in haste is read in haste. I wrote that myself, for this house. A poor scribe will not be corrected by his own instruction. *Day 20.* Took every jar in the hall down and read its shoulder against what is in it. All agree but the one. That one agrees now.
+
+  *Third month of Inundation, day 26.* A morning among the sewn things of the month, opening each at its middle, as a cook tests a loaf. They open like doors, as I have said before, and I have nothing to add to that except that I dropped none of them. A roll is easier to drop, and easier to catch.
+
+  *Fourth month of Inundation, day 10.* Came: a list of a town’s fields, the men’s names and what each owed in grain, and at the foot, in another hand, *received*. Every man paid. I was glad of it, for them. *Day 14.* The brown from the north across the windows, two days and a little. Worked through it by the near window. It is not a weather that stops work. *Day 24.* Nothing through the slot. Polished its brass lip, which nobody asked of me. It is good brass.
+
+  *Fourth month of Inundation, day 28.* The season is done. Counted the month: rolls, five; sherds, one. A thin month for a river that does not rise. At home the water would be going down by now, and the scribes out on the mud with their rods to find the boundary stones again, and quarrelling about it.
+
+  *Year 8, first month of Coming Forth, day 8.* A cough. *Day 9.* A cough. Did nothing. Sat by the north window in the linen and wrote this, the day’s whole work, so that the day is entered. *Day 10.* The same. *Day 12.* Better. Swept the hall slowly, with rests. Counted what had come in the days I did not: rolls, six. They had waited. Rolls are patient.
+
+  *First month of Coming Forth, day 17.* Walked the whole length of the bays without resting, and back, and did not tire. It is nothing, and I have written it as something, since on the tenth it would have been a great deal. *Day 25.* Set to their places the rolls that waited while I was ill. All are home, and none of them complained.
+
+  *Second month of Coming Forth, day 2.* The hand is stiff after the cough, and the signs come out fat at the head. I have set myself to practise, as a boy does, on the coarse papyrus. The practice is in its own roll. This one is for the days. *Day 22.* The signs are thinner. The cough is gone. The flax is still not linen.
+
+  *Second month of Coming Forth, day 26.* The practice roll fills, and the signs come straighter, and the ticks are many. My father used to say that a hand is paid for twice, once in the learning and once in the keeping. I have paid for this one a third time, in coughing, and it is the better for it. It is mine, anyway.
+
+  *Third month of Coming Forth, day 15.* Came: a granary’s accounts, from a storehouse very like my father’s. The same red for the totals, the same narrow columns. For a moment I thought it was his. It is not; his sign for grain had a tail to it. Counted it and put it with the accounts. *Day 16.* Looked at it again. It is not his.
+
+  *Third month of Coming Forth, day 24.* Came: a second granary account from a storehouse like my father’s. This one I did not mistake for his; his sign for grain had a tail to it, and this has none. Counted it with the accounts, beside the last. They are not from the same hand, and they are honest in the same way.
+
+  *Fourth month of Coming Forth, day 1.* Renewed the tie of this case, which had frayed. Flax. *Day 18.* The lines in the window at evening, straight and pale, and under them the light going out of the room, slowly, as it does.
+
+  *Year 8, first month of Harvest, day 5.* At home the scribes go out to the fields to measure the crop, and the farmers follow them and argue. Nobody argues with me here. I count more slowly for it, and more exactly. *Day 21.* Counted the first bay against its ends. One roll over. It had been put back in the wrong place by a careless scribe, who was me.
+
+  *Second month of Harvest, day 2.* A roll came in two pieces. Laid the pieces end to end on the floor, and they met. Counted it as one roll in two pieces, and wrote so, which is exact. *Day 14.* Worked at the north window until the light went.
+
+  *Second month of Harvest, day 20.* Came: a roll of harvest songs, the singers’ names in red and the verses numbered. A scribe is not asked to sing. I read them under my breath in the hall, to see that they scanned, and they did. Counted it with the songs, which are few.
+
+  *Third month of Harvest, day 9.* The dust in the hall is lighter this month than it was. Either the house sheds less or I sweep better. I have written both, and I will not decide between them; a scribe who decides in his own favour is a poor scribe. *Day 30.* Counted, the month: rolls, twenty; sherds, three; of the sewn things, two.
+
+  *Fourth month of Harvest, day 30, and the five days upon the year.* The year is counted, and its months agree with it. Tied the four rolls of the year with the new flax and laid them in the case. Swept the hall, since it was the last day, and then, since I had swept it, sat down.

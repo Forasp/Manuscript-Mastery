@@ -1,0 +1,47 @@
+schema: 2
+id: the-hour-of-the-wolf
+kind: book
+status: draft
+title: "Notes Toward a Book of Small Hours"
+title_original: "Aanteekeningen tot een Boek der Kleine Uuren"
+spine: "KLEINE UUREN · WOLFF"
+author: "Pieter Wolff"
+date: { year: 1788, display: "Leiden, 1788" }
+
+stratum: 0
+class: 1
+division: 60
+mark: WOL
+form: ""
+
+language: dutch
+physical:
+  dimensions_cm: [16, 10, 1.4]
+  mass_kg: 0.12
+  binding: "a pocket book in limp brown calf with a wrap-around flap and a horn toggle on a cord, the kind a watchman carries inside a coat; grey laid paper, some leaves spotted with rain"
+  cover: "Limp brown calf, rubbed pale and creased into the curve of a coat pocket, with a wrap-around flap fastened by a small horn toggle on a loop of cord. Tooled roughly into the flap, a wooden watchman’s rattle, and along the flap’s edge five small notches cut with a knife, evenly spaced. The fore-edge of the leaves is speckled grey where rain got in."
+  condition: worn
+  colour: "brown"
+
+length: fragment
+yield: { read: 1, shelve: 1 }
+puzzles: [dream-gallery.the-woken]
+teaches: [dream-gallery:written-after-waking]
+teaches_at: { "dream-gallery:written-after-waking": 7 }
+room: dream-gallery
+tells: [imprint-checks]
+
+text: |
+  *Notes toward a Book of Small Hours, by Pieter Wolff, of the rattle-watch of Leiden, 1788.*
+
+  **One.** The students come home along the Breestraat, singing. I call the hour over them, and they call it back to me, wrong.
+
+  **Two.** The hour of cats, and of the baker’s boy, who is in love and goes home the long way.
+
+  **Three.** Nothing moves on the Rapenburg but the water, and that only a little. The town sleeps hardest now. I walk softly, though my rattle is meant to be heard.
+
+  **Four.** The others on the watch call this the wolf’s hour, after me, because I am always awake in it. More lamps are lit at four than at any hour but six.
+
+  **Five.** The first barge, the first bird. I hand my rattle to the day man and go home to sleep with the shutters pinned.
+
+  *Written after waking.*

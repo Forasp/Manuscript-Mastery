@@ -1,0 +1,71 @@
+schema: 2
+id: letters-from-the-minesweepers-3
+kind: book
+status: draft
+review: [orcadian-reader]
+title: "Letters from the Minesweepers, and the Answers from Home, 1915–1917, Part III: 1917"
+spine: "MINESWEEPER"
+author: "Magnus Halcro, Deck Hand, R.N.R., and Barbara Halcro, Stromness"
+date: { year: 1917, display: "at sea, and Stromness, 1917" }
+
+stratum: 0
+class: 9
+division: 47
+mark: HAL
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [20, 13, 1.4]
+  mass_kg: 0.3
+  binding: "a house fair copy: plain sea-grey cloth over boards, the open-hand watermark in every leaf; set page for page as the originals were, his letters on Navy-issue paper with the censor’s stamp reproduced at each head, hers on lined notepaper from the shop, set in the order they were written and answered; MINESWEEPER stamped in small plain capitals on the spine, the book’s year larger at its foot, and the volume numeral (III.1 to III.19) on a small plate at the head of the spine"
+  cover: "A plain board in sea-grey cloth, new, with square sharp corners, the last of three alike. Stamped in small plain capitals: LETTERS FROM THE MINESWEEPERS. Below, smaller: AND THE ANSWERS FROM HOME. On the spine, MINESWEEPER, and at its foot, larger than the rest, the year: 1917."
+  condition: pristine
+  colour: "sea grey"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+set: { id: letters-from-the-minesweepers, index: 3, of: 3 }
+room: flett-shelves
+tells: [imprint-checks]
+
+text: |
+  *The third book, 1917. In this year her letters grow shorter, the paper being dearer, and his grow longer, there being, he says, less to do and more of it.*
+
+  *Stromness, 10 January 1917.* Dear Magnus, paper is a penny a sheet dearer, so this is short. Sugar is hard to get, and there is a queue at the grocer’s that the sailors join without knowing what it is for. Father is better on the new bottle from the doctor, and says it is the taste that cures him. Your sister, Babs.
+
+  *At sea, 26 January.* Dear Babs, we have a new skipper. The Buckie man has gone to a bigger boat, and they have sent us an Aberdeen man who talks. He talks at breakfast and at the winch and in his sleep, and the mate says he misses the Buckie man’s nine words a day. I find the Aberdeen man very restful, after two years of guessing. He reads, and has lent me a book about the Arctic with all the cold left in. Your brother, Magnus.
+
+  *Stromness, 21 February.* Dear Magnus, a skipper who talks sounds an improvement on one who doesn’t, and Father says it depends what about. Peggy Groat is married to her cooper at last, in a borrowed hat. I sold the last of the bootlaces to a Marine. Your sister, Babs.
+
+  *At sea, 8 March.* Dear Babs, the Aberdeen man has lent me another book, this time about the Hebrides, and says I am to read the chapter on Lewis because I shall find the Lewis man in it. I did, and told him, and he said the book had left out the best of it. The gear is mended, and the weather is the colour of porridge. Your brother, Magnus.
+
+  *Stromness, 25 March.* Dear Magnus, the Food Controller has sent the shop a form of forty questions about tea, and the sailors helped me with it, writing their names very small in the wrong places. Father says the war is now fought with pencils. Peggy Groat’s cooper has made me a new tub for the washing and will take no money, only a cup of tea and a long look at the clock. Your sister, Babs.
+
+  *At sea, 4 April.* Dear Babs, we swept one up last week, and the gunner dealt with it with his rifle from a long way off, and it went up like a whale blowing, a great white spout and the sound coming after. That is all I may say about the work, and very near all there is. The rest is weather, and mending the gear. Your brother, Magnus.
+
+  *Stromness, 22 April.* Dear Magnus, I did not like your whale, and Father liked it a great deal, and made me read it him twice. Potatoes are the price of apples. The hens are laying for the war, Father says, and I believe they are, the way they go at it. Your sister, Babs.
+
+  *At sea, 15 May.* Dear Babs, our gull is back, or her cousin, and sits on the winch and looks at the porridge. The Lewis man says it is the same gull and I say it is not, and the mate has laid a day’s tobacco on it. The Aberdeen man has been asked to judge, and has talked for a whole watch without reaching a verdict. Your brother, Magnus.
+
+  *At sea, 5 June.* Dear Babs, the mate is on a week’s leave and I am cook. The crew are getting even with me for two years of complaining about the mate, and they are right to. I have made porridge that the gull refused. The Aberdeen man ate it and said it was very like his mother’s, and I do not know what he meant. Your brother, Magnus.
+
+  *Stromness, 24 June.* Dear Magnus, the long light is here, and Father walks down to the pier at ten at night to look at the weather, which is exactly the weather he looked at at nine. The hens have stopped laying out of sheer midsummer idleness. Mr Bichan, who has been writing something all the spring, has been seen at the Pier Head with a notebook, asking old men to check their dates, and getting a good deal more than he wants. Your sister, Babs.
+
+  *Stromness, 18 July.* Dear Magnus, the town is a hundred years a burgh this year, and the Council has put the celebrations off until the Peace. Mr Bichan has written the history of the town instead, and the Council has bought copies for the school prizes. Sugar cards are coming, the paper says. Your sister, Babs.
+
+  *At sea, 10 August.* Dear Babs, we passed a farm on the coast yesterday with the oats in stook, and I stood at the rail like a boy at a shop window. The Lewis man says the corn at home will be a fortnight yet, and he says it with such certainty that I believe him. Tell Father I am keeping the weather for him, in case he is short. Your brother, Magnus.
+
+  *At sea, 29 August.* Dear Babs, send me Mr Bichan’s history, if Father has done with it, and if he has not, send it when he has. The Aberdeen man says a town that writes its own history is a town with time on its hands, and I said Stromness has never had time on its hands in its life, and we are not speaking. The mate is back. Your brother, Magnus.
+
+  *Stromness, 14 September.* Dear Magnus, the potatoes are in, and the price has come down so little that Father says it is a form of insult. The school has begun again, with the new prizes lying in a cupboard under the stair. The Work Party has had a tea, and nobody spoke of anything but wool, and everyone went home well pleased. Your sister, Babs.
+
+  *Stromness, 6 October.* Dear Magnus, the history went off on Tuesday. Father says to tell you Mr Bichan is wrong about the herring, and right about everything else, and that is high praise. The sugar cards have come, and I have been put on the Committee’s list for the shop. Mina Louttit is to marry a sergeant from the guns, and her mother has not stopped talking since. Your sister, Babs.
+
+  *At sea, 5 November.* Dear Babs, Mr Bichan’s history came, and I am reading a chapter a night, and keeping the rest for the dark of December. The Aberdeen man and I are speaking by way of the mate, who enjoys it more than he should. The gull has come aboard in a gale and taken the porridge off the very ledge where the mate keeps it. Your brother, Magnus.
+
+  *Stromness, 27 November.* Dear Magnus, Father has been out to the boat with a tin of tar and says he is not tarring her, only looking at her with the tin. The snow has come early, and the boys go to school in it as if to a battle. I have sold the last of the black wool, and the sailors say they will take any colour, which is how I know it is nearly winter. Your sister, Babs.
+
+  *At sea, 9 December.* Dear Babs, leave granted for Christmas, a fortnight from the 20th, and I am coming home by the mail steamer if she sails and by anything that floats if she doesn’t. Tell Father to have the boat ready for the water. Tell the hens nothing. The Aberdeen man and I are speaking again; he has read the history and says it is very fair to Kirkwall. Your brother, Magnus.
+
+  *Stromness, 14 December.* Dear Magnus, the dinner is planned: the old brown hen, who knows what she did; potatoes; a dumpling with the sugar I have been saving since August in the tin with the tea; and Father says if the day is fine you are to take him out to the Holms on the day after, and I am to say nothing to you about his chest, so I have not. Your sister, Babs.

@@ -1,0 +1,71 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_CountingHouseIronBoundStrongbox_0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.525209,
+        0.100503,
+        0.321175
+      ],
+      "pos": [
+        2.7e-05,
+        0.100882,
+        -0.000751
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_CountingHouseIronBoundStrongbox_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.526333,
+        0.098537,
+        0.301326
+      ],
+      "pos": [
+        0.001234,
+        0.303854,
+        -0.005793
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_CountingHouseIronBoundStrongbox_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.514289,
+        0.099747,
+        0.312711
+      ],
+      "pos": [
+        -0.002148,
+        0.50365,
+        0.000891
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

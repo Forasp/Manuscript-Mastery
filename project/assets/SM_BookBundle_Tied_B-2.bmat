@@ -1,0 +1,29 @@
+{
+  "bmat": 1,
+  "base_color": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "base_map": "",
+  "normal_map": "",
+  "normal_scale": 1.0,
+  "orm_map": "",
+  "roughness": 0.8500000238418579,
+  "metallic": 0.0,
+  "occlusion_strength": 1.0,
+  "emissive": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "emissive_strength": 1.0,
+  "emissive_map": "",
+  "uv_scale": [
+    1,
+    1
+  ],
+  "wrap": "repeat",
+  "source": "model.glb : MM_dress_cloth_red",
+  "cast_shadows": true
+}

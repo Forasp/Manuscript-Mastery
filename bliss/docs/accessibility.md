@@ -1,0 +1,118 @@
+# Accessibility (2026-11-28)
+
+Captions, reduced motion and readable text are the PLAYER'S and presentation only. The player shell
+keeps them in the browser (`bliss:a11y:<page>`). They are never sim state, never hashed and never
+sent, so two peers with different settings stay in lockstep (`bliss_smoke --accessibility` replays
+a scene with every setting changed and gets the same hashes and the same save). The API is
+`game/world_api.h` ▸ ACCESSIBILITY; the code is `shell/accessibility.inc`, `engine/ui/ui.*` ▸
+READABLE TEXT, and `shell/game.html` ▸ drawCaptions / applyA11y.
+
+## Captions
+
+```cpp
+int  world_caption(const char* text, int kind, int ms, int source);   // CAPTION_KEY / CAPTION_DETAIL
+void world_caption_end(int id);          // a loop that stopped: fade it now
+void world_captions_clear();
+int  world_captions_mode();  void world_captions_set_mode(int mode);  // 0 off, 1 key (default), 2 every sound
+```
+
+- **Kinds.** KEY events are shown by default; DETAIL ones (ambience, footsteps, far sounds) only
+  when the player asks for every sound.
+- **On screen.** At most `max_lines` (default 3) show, oldest first. A caption already showing is
+  refreshed, not repeated. Over the limit, the oldest DETAIL line goes first.
+- **Timing.** Captions fade in over 150 ms and out over their last 400 ms, on display time.
+  `ms` 0 means 3.5 s; text is up to 160 bytes.
+- **Where it came from.** `source` (an object, or -1) is marked relative to the camera: "‹ " to the
+  left (more than 35°), " ›" to the right, "(behind) " past 135°.
+- **The band.** It is drawn centred, on ink plates (#0A0A0E at 0.82) with cream text (#F2EAD8),
+  in a band ABOVE the bottom edge: its lower edge sits at `project.json` ▸ `"captions": { "y":
+  0.72 }` of the height, so the bottom stays clear. Text is 20 px × the UI scale and never under
+  the minimum text size. Lines wrap at 70% of the width. Captions are drawn over every UI node.
+
+## Reduced motion
+
+`world_reduced_motion()` / `world_set_reduced_motion(on)`. It defaults to the player's OS setting
+(`prefers-reduced-motion`) until they choose; their choice wins after that.
+
+On, the engine calms its own motion:
+- **Lights:** a light's flicker swings a quarter as deep and under half as fast.
+- **Particles:** they move at half speed with 40% of the turbulence.
+- **Bursts:** a burst is let out evenly over a third of a second instead of in one frame.
+
+What only the game moves it must leave out when this is true: **head-bob, camera shake,
+screen-edge pulses, flashing, a camera that lurches on a hit.**
+
+## Readable text
+
+```cpp
+float world_ui_min_text_px();   void world_ui_set_min_text_px(float px);   // 0..48, 0 = none
+int   world_ui_text_contrast(); void world_ui_set_text_contrast(int mode); // 0 authored, 1 4.5:1, 2 7:1
+```
+
+- **The minimum.** It is a floor on the drawn size of every label, button label and text field, in
+  CSS px, grown by the player's UI scale (`world_ui_set_scale`). A 9 px label with a 13 px minimum
+  draws at 13 px, and at 19.5 px with the UI scale at 1.5. A project sets the starting minimum
+  with `"accessibility": { "min_text_px": 13 }`.
+- **Contrast.**
+  - At 1 (enhanced) every label reaches WCAG AA (4.5:1) against what it is drawn on; at 2 (high)
+    it reaches AAA (7:1).
+  - What it is drawn on is its own plate or the nearest UI ancestor's opaque plate.
+  - A label with none gets one: ink under light text, cream under dark. Its colour then moves
+    toward white or black until the ratio holds.
+  - Rich text (UiRichText) keeps its authored styles: author its sizes at or above the minimum.
+
+## The colour-vision check
+
+`tools/colour_vision_check.py` checks a palette. For every pair it gives CIEDE2000 under typical
+vision and protanopia, deuteranopia and tritanopia (Machado 2009, severity 1), at the alpha drawn
+over the background. For every colour it gives WCAG contrast against the background.
+
+A worked example: a game's five HUD accents (one game's real palette, measured 2026-11-29):
+
+| accent | colour | marks |
+|---|---|---|
+| brass | #D4B26A | ordinary rooms |
+| ember | #EE8A4E | wing A |
+| pewter | #CFC8B6 | wing B |
+| candle gold | #E3C48A | wing C |
+| violet | #BE9CEB | wing D, and a STATUS EFFECT |
+
+They are drawn on ink (#0A0A0E): borders at 0.38 alpha, the dial and fills at 1.
+
+| pair | at 1.0: typical / protan / deutan / tritan | at 0.38 (borders) | verdict |
+|---|---|---|---|
+| brass / candle gold | 5.5 / 5.8 / 5.3 / **4.9** | **3.2 / 3.3 / 3.1 / 2.6** | the SAME colour, even to typical vision |
+| brass / ember | 19.3 / 8.1 / **4.8** / 13.2 | 12.7 / **3.5 / 2.8** / 10.2 | the same to protan and deutan |
+| ember / candle gold | 20.5 / 13.4 / 10.0 / 16.7 | 13.2 / **6.4 / 5.9** / 11.9 | needs a cue (protan, deutan) |
+| pewter / candle gold | 12.3 / 11.9 / 12.0 / 11.9 | **7.7 / 7.6 / 7.8 / 7.5** | needs a cue (everyone, in borders) |
+| pewter / violet | 34.4 / 31.6 / 30.9 / 11.2 | 19.3 / 16.8 / 16.2 / **5.6** | needs a cue (tritan) |
+| brass / violet | 48.6 / 46.6 / 45.6 / 15.5 | 28.4 / 27.3 / 26.7 / **9.2** | needs a cue (tritan): ordinary vs the status effect |
+| candle gold / violet | 45.9 / 44.1 / 43.6 / 15.6 | 26.2 / 25.1 / 24.9 / **8.8** | needs a cue (tritan) |
+| brass / pewter | 15.6 / 15.9 / 15.1 / 14.2 | 10.0 / 10.2 / 10.0 / **8.9** | borderline (tritan, borders) |
+| ember / pewter, ember / violet | | | fine |
+
+dE00 below 5 reads as the same colour; below 10 is hard to tell apart in small marks.
+
+**Contrast:** every accent at the 0.38 border alpha is **1.9–2.6:1** against the ink, under the
+3:1 a mark needs (WCAG 1.4.11), for everyone. 3:1 needs about 0.50 (brass), 0.60 (ember),
+0.44 (pewter), 0.45 (candle gold) and 0.52 (violet).
+
+**What that game should do:**
+1. Never let the accent alone say which wing the player is in or that a status effect holds. The
+   wing's NAME is in the HUD (keep it). The status effect needs its own non-colour mark: an icon,
+   a word, a border pattern. Use something still rather than a pulse under reduced
+   motion.
+2. Separate brass and candle gold, or accept that ordinary rooms and wing C look the same.
+3. Draw the accent borders at 0.6 alpha or more.
+
+## Tests
+
+- `bliss_smoke --accessibility` (ctest `accessibility`): captions, reduced motion (flicker swing
+  0.79 → 0.19; a 200-particle burst over 20 frames at half speed), contrast (2.33:1 → 4.66 / 7.17;
+  bare labels plated), minimum text with the UI scale, and none of it sim state.
+- `tests/e2e_accessibility.js` (Edge):
+  - captions drawn in the project's band with the bottom clear;
+  - detail captions only in "every sound";
+  - reduced motion from `prefers-reduced-motion` until the player chooses;
+  - high contrast plating the title at 15:1, and the minimum text size;
+  - every setting kept across reloads.

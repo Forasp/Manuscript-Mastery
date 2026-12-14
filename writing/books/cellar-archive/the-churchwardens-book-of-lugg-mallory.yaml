@@ -1,0 +1,76 @@
+schema: 2
+id: the-churchwardens-book-of-lugg-mallory
+kind: book
+status: draft
+title: "The Churchwardens’ Book of All Saints, Lugg Mallory, in the County of Hereford"
+spine: "MALLORY"
+author: "the churchwardens of All Saints, Lugg Mallory"
+date: { year: 1611, display: "Lugg Mallory, Herefordshire, 1584–1611" }
+
+stratum: 0
+class: 0
+division: 80
+mark: CHU
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [32, 12, 2.5]
+  mass_kg: 0.5
+  binding: "a tall narrow account book in limp brown calf with a fore-edge flap and a wooden toggle passed through a leather loop; the paper ruled by hand in red for pounds, shillings and pence, written in a run of country secretary hands; the leaves soft and spotted with old damp along the foot; MALLORY in brown ink on the spine, and the part numeral in roman on a small plate at the head of the spine"
+  cover: "A tall, narrow book in limp brown calf, creased soft as a glove, its flap folded over the fore-edge and fastened by a little carved wooden toggle through a leather loop. MALLORY in brown ink down the spine, in a careful country hand. The foot of the cover is spotted pale where it once stood on a damp floor. Inside, red-ruled columns for pounds, shillings and pence run down every leaf."
+  condition: worn
+  colour: "brown"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: cellar-archive
+tells: [imprint-checks]
+
+text: |
+  *The book of the churchwardens of All Saints in Lugg Mallory, wherein are set down their receipts and payments and the goods of the church, from Easter in the year 1584.* Two wardens are chosen each Easter by the parish, and at the Easter following they give up their account before the parish in the church, and the parish says whether it likes it.
+
+  The account of Hugh Wellings and John Bevan, wardens, 1584. Item, paid to Watkin the smith for a new clapper, the old being worn through with ringing for the Queen’s day: 2s. 6d. Item, received of the church ale at Whitsun, the weather holding: £3 4s. Item, laid out on ale for the same: £1 1s. The wardens think the weather a parishioner of good standing.
+
+  The account of the same, 1585. Item, paid for the Paraphrases of Erasmus, the old copy being much worn and the mice at it: 12s. Item, for a desk for the great Bible, that it may lie open in the church by order of my lord bishop: 3s. 4d. Item, for mending the bell-ropes, two: 1s. 6d. Item, paid to Watkin for hinges to the vestry press: 8d.
+
+  The account of Thomas Prosser and William Lewis, wardens, 1586. Item, paid to a man of Leominster for dressing the parish’s armour against the muster, the corslet being rusted at the shoulders: 2s. 4d. Item, for oil and rags, and a new staff to the pike: 10d. Item, for the carriage of the parish’s caliver to Hereford and back, which came home without having been fired: 6d. The captain of the muster said the corslet fitted nobody, and nobody in the parish had been fitted to it.
+
+  ---
+
+  The account of William Gough and David Jauncey, wardens, 1587. Item, paid to Philip the mason for walling up the stair to the rood-loft, the loft being taken down by order, and for lime and stone: 6s. 8d. Item, received of Roger Higgs for the timber of the loft, which he has made into a cow-house and says is the best-built cow-house in the hundred: 10s.
+
+  The account of the same, 1588. Item, paid the ringers, in bread and ale, when the news came of the Spaniards’ overthrow upon the sea: 3s. 4d. Item, paid to the four men that went with the hue and cry after the thief of Widow Hales’s mare as far as Leominster, and came home without him or the mare: 1s. 6d.
+
+  The account of Richard Lowe and Edward Bayliss, wardens, 1589. Item, paid to Watkin for a new lock and key to the south door of the church, the old key being lost in the river along with a man’s coat: 1s. 4d. Item, paid to John Preece for whipping the dogs out of the church through the year, as the custom is: 4s. Item, paid to him again for the cur that would not be whipped, and had to be carried out: 4d.
+
+  The account of Roger Higgs and Thomas Seaborne, wardens, 1590. Item, the river over the meadow at Candlemas, and a length of the churchyard wall taken down by it. Agreed at the vestry that the wall by the river is the parish’s to mend this year, and Master Mynde’s the year after, his meadow lying under it. Master Mynde not agreeing. Item, paid for stone, and the parish mending: 9s.
+
+  The account of Walter Prees and William Gough, wardens, 1592. Item, paid for whiting the walls of the nave and the north aisle, the damp having come up from the meadow and brought down a part of the old painting: 5s. Item, paid to a woman for the washing of the church linen, the year through: 2s. 6d. Item, for rushes to lay on the floor against the winter, gathered in Master Mynde’s meadow without leave and paid for after: 1s.
+
+  ---
+
+  The account of Walter Prees and John Bevan, wardens, 1595. Item, received of the church ale at Whitsun, the weather not holding: 18s. Item, laid out on ale for the same: £1 4s. The wardens are out of pocket and of temper, and the ale was drunk at home by those that brewed it, which the parish holds against nobody but the weather.
+
+  The account of the same, 1596. Item, given to a poor sailor of Bristol, his ship being lost, going home by licence under the hand of a justice: 6d. Item, given to two women and a child going to Ludlow with a licence: 8d. Item, given to a man that said he had a licence and could not find it, being an honest-seeming man: 2d.
+
+  The account of David Jauncey and Thomas Prosser, wardens, 1597. A dear year, wheat at the market of Hereford standing at a price the poor could not reach. Item, paid for bread given by order of the justices to nine poor households through the spring: £2 3s. 4d. Item, received of the better sort of the parish, by a rate the vestry made at the justices’ asking: £4 10s. Item, paid to a carter of Leominster for corn brought up the road in the dearth: 1s. 8d. The parish held together, and the wardens enter it as the one thing in the account they are proud of.
+
+  The account of David Jauncey and John Bevan, wardens, 1600. Item, paid for the mending of the church house, where the ale is brewed and the parish meets, the roof having gone in the gale of the winter: £1 4s. Item, for thatch carried from Credenhill: 1s. 4d. Item, paid to Watkin for a new kettle for the ale, the old one being past mending and past apology: 5s. 6d.
+
+  The account of David Jauncey and Thomas Seaborne, wardens, 1603. Item, paid the ringers on the day the King was proclaimed at Hereford, and the news came out to us by the carrier: 2s. 6d. Item, paid to a painter of Hereford for the King’s arms set up over the chancel arch where the Queen’s were: £1 3s. 4d. The painter’s lion is admired.
+
+  The account of Walter Prees and Edward Bayliss, wardens, 1604. Item, paid for lead for the gutters of the south aisle, laid by a plumber of Hereford: £1 8s. Item, paid to his boy for carrying the ladder, which he broke: 2d. Item, paid for another ladder: 1s. 6d. The plumber says the boy has broken no ladder that was sound, and the parish has taken his word, since it has not seen the first.
+
+  ---
+
+  The account of Edward Bayliss and William Gough, wardens, 1605. Item, paid the ringers in November for the King’s deliverance: 1s. 6d. Item, a new bell-rope, the old one parting in the ringing, and the ringer sitting down hard: 2s. Item, for a salve for the ringer: 2d. Item, to Watkin for a new pin to the bell’s stock: 6d.
+
+  The account of Roger Higgs and Richard Lowe, wardens, 1607 into 1608. A frost from before Christmas until the end of January, so that the Lugg bore a cart at the ford. Item, paid for faggots for the poor of the parish through the frost: £1 2s. Item, paid to four men for breaking the ice at the ford that the carrier might pass: 1s. 4d. The carrier went over on the Wednesday and the ice went over the carrier on the Thursday, without harm to either.
+
+  The account of Roger Higgs and Walter Prees, wardens, 1609. Master Mynde’s meadow being sold to a man of Leominster, the new man was told of the wall by the river and the year it was his to mend. He said he had heard nothing of it. The vestry told him the whole of it, twice. Item, paid for stone, the parish mending again: 8s. 4d.
+
+  The account of John Bevan and William Gough, wardens, 1610. Item, paid for the parish’s share of the mending of the bridge over the Lugg, by order of the justices at the sessions: 4s. Item, paid for the dinner of the viewers, who found the bridge sound and ate as if they had been proved wrong: 2s. 8d. Item, paid for the carriage of the order to the sessions and the answer back: 6d. The bridge has not been asked what it thinks.
+
+  The account of Thomas Seaborne and Richard Lowe, wardens, from Easter 1611. Item, paid to a stationer of Hereford for the new Bible lately set forth by the King’s command, the largest volume: £2 2s. Item, received of the church ale at Whitsun, the weather holding: £4. The best ale this book has seen. The weather has been thanked from the pulpit, in general terms.

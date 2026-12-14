@@ -1,0 +1,86 @@
+schema: 2
+id: the-old-signs-of-london
+kind: book
+status: draft
+title: "A Catalogue of the Old Signs of the City and Westminster, Taken Down under the Acts and Bought by a Painter of Signs"
+spine: "OLD SIGNS"
+author: "Silvanus Nethercott, sign-painter, of Harp Alley"
+date: { year: 1767, display: "London, 1767" }
+
+stratum: 0
+class: 0
+division: 60
+mark: NET
+form: q
+
+language: english
+physical:
+  dimensions_cm: [25, 19, 1.4]
+  mass_kg: 0.55
+  binding: "thin quarto in boards covered with a scrap of old sign-board canvas, the paint cracked into a fine net, the lettering of an old tavern’s name half visible on the back; OLD SIGNS in gold paint on the spine, and the part numeral in roman on a small plate at the head of the spine"
+  cover: "A thin quarto whose boards are covered not in cloth but in a piece of painted canvas cut from an old sign, the paint a deep weathered red crazed all over into a net of fine cracks, like the glaze on an old jug. Across the back board, upside down and cut off at both ends, run the tall gilt capitals of some tavern’s name, too much of it gone to read. The spine is lettered by hand in gold paint, a sign-painter’s confident brushwork: OLD SIGNS."
+  condition: worn
+  colour: "red"
+
+length: excerpt
+effects: []
+yield: { read: 4, shelve: 1 }
+room: catalogue-hall
+tells: [imprint-checks]
+
+text: |
+  *A Catalogue of the Old Signs now standing in the yard behind the Painter’s Arms, Harp Alley, Shoe Lane; to be seen any day but Sunday, a penny.* When the Act of 1762 made Westminster take down its hanging signs, and the City’s Act of last year did the same, I bought the boards as they came down, a cart-load a week, for less than the firewood they would have made.
+
+  This is a catalogue of what I have, not of what there was. Many boards were burnt by their own tradesmen, and many went to inns in the country, where they hang still and pretend to be local. I have three hundred and some. The numbers are the order the carts brought them in.
+
+  ---
+
+  **No. 3. The Golden Ball.** From a mercer’s in Cheapside. Carved from one block of elm and gilt, as big as a child, and heavy enough to kill one. It nearly did, in 1750. The mercer took it down himself that night and put it back up the next morning, being a mercer.
+
+  **No. 19. The Three Pigeons.** From an alehouse by Smithfield. The three birds are painted grey, and a little different each: the painter did them on three separate days, the landlord told me, and on three separate sorts of beer.
+
+  **No. 31. The Saracen’s Head.** From a coaching inn on Snow Hill. A turbaned face, black-bearded, with the eyes rolled up so that it looks at once fierce and surprised. The inn took it down in the winter of the Act, and the landlord came with the cart himself to see it laid in the yard, and said it looked better lying down. There were once four of that name between Holborn and the Fleet.
+
+  **No. 64. The Bible and Crown.** From a stationer’s on Ludgate Hill. The commonest sign in the trade, and the safest, since no one has yet taken offence at either.
+
+  **No. 82. The Goat and Compasses.** From a tavern in Wapping: a goat standing upright with a pair of compasses between its forefeet, drawn open, as a man draws a circle. The old story is that the sign was once *God Encompasseth Us*, and was worn down by the tongues of sailors into something they could say. I have heard it from three Puritans and one brewer, and none of the four has a better one. The goat is a good goat, and the compasses very well done.
+
+  ---
+
+  **No. 88. The Cat and Fiddle.** From a tavern in Holborn. A grey cat, upright, the fiddle under its chin, its face very serious. Every man in a tavern knows why a cat and a fiddle. I have heard a hundred reasons, each given as the only one.
+
+  **No. 96. The Bull and Mouth.** From the great coaching inn by St Martin’s-le-Grand: a bull with a large red mouth, the lips and tongue gilt. The inn’s old name, I am told, was Boulogne Mouth, after the harbour taken in the old King’s time, and the English, who cannot be told what to say, made it a bull. The carriers in from the north knew the yard by it, and after dark by the smell, which was the same.
+
+  *Of why they came down.* The signs swung out on iron arms across the street, so far that in a narrow lane they met overhead and kept out the light. They creaked all night in wind. Now and then one fell. In Bride Lane, in 1718, a sign brought the house-front down with it, and four people were killed beneath.
+
+  *Of the iron arms.* Each sign hung from a wrought bracket, often scrolled and gilded, and the arm cost more than the board. A smith in Cheapside told me he had made forty in a year, each with a different curl at the end, so that a man could say he lived at the sign with the curl. I have some forty of the arms stacked behind the boards, rusted red, and the rust has run down the paint of the boards beneath. Visitors ask whether they are for sale, and I say that nothing here is.
+
+  **No. 140. The Swan with Two Necks.** Not the great one of the coaching inn in Lad Lane, which hangs in its own yard, but a small one from a poulterer’s in Gracechurch Street. The Vintners tell me it should be *two nicks*, on the beak. The poulterer paid for necks.
+
+  **No. 163. The Elephant and Castle.** From a smith’s in Newington, over the river. A grey elephant bearing a castle on its back, such as an elephant in a picture bears, and nothing like what any elephant has borne since. I have been told that the name was once the Infanta of Castile and got changed in the mouths of the carriers. I believe it as I believe every derivation given me with confidence, which is to say that I paint the elephant.
+
+  ---
+
+  **No. 212. The Hog in Armour.** From a hosier’s in Fleet Street. Much weathered. The hosier could not tell me why a hog, nor why armour. Nor can I. I painted it, in 1741, from a drawing the hosier’s father gave me, and I did not ask then either.
+
+  **No. 224. The Dog and Duck.** From a tavern in St George’s Fields, where a pond lies behind the house and a spaniel is set after a duck for the entertainment of the company; some say the magistrates mean to stop it. A brown spaniel and a green drake, the drake with a look of such perfect composure that I have always taken it for a drake that knew what the magistrates were about to do. The sign hangs here, and the pond is still there, with the duck.
+
+  **No. 230. The Three Sugar Loaves and No. 231. The Leg.** From a grocer’s and a hosier’s, next door to one another in the Strand. Signs that never needed explaining, which is why they are the dullest in the yard, and why children like them best.
+
+  **No. 263. The Sun in Splendour.** From a pawnbroker’s in Long Acre. My first board, painted in 1739, when I was an apprentice in this alley. My master looked at the sun’s face a long time and said it had the look of a man who lends money. The pawnbroker was delighted with it.
+
+  **No. 280. The Golden Fleece.** From a woollen-draper’s in Cornhill: a ram hung by the middle in a golden sling, looking down. A ram at ease. I painted twenty of these in my master’s time, for twenty drapers, and each drove a hard bargain on the sling. This is not one of mine, and I am glad of it, for the ram’s face has more thought in it than I ever put into a ram.
+
+  ---
+
+  *Of Harp Alley.* When I came here the alley was a dozen shops, with boards stacked against every wall, painted ready for any trade: a Bell, a Crown, a Golden Fleece. Now the tradesmen want their names painted flat along the shop-front, and their houses are numbered. A number takes no painting.
+
+  *Of the visitors.* They are mostly old men, looking for the sign they were born under. One found his father’s Three Kings in the second stack and stood before it with his hat in his hands. A widow from Cornhill comes on Sundays, when I am closed, and I let her in, and she sits on a crate before her husband’s Mitre.
+
+  *Of the stacking.* The boards stand on edge in the yard against the north wall, in the order of the carts, with straw between so that no face rubs another. A visitor is shown them by turning, one after the other, like the leaves of a very large book. A tarred cloth covers them from October to March. The rain finds the gilt all the same, by the edges, as rain finds a pocket.
+
+  **No. 301. A White Horse at Table.** A white horse, seated, with a napkin, before a dish of oysters. It came on the cart with a load from Wood Street, from an empty house, and nobody in Wood Street remembers what was sold beneath it. I have asked every painter in the alley. None of them will own it.
+
+  ---
+
+  They are going, all the same. The rain gets into them in the yard, and the gilt lifts, and the boards crack along the grain. In ten years most will be firewood after all. A man now tells you he lives at number thirty. He does not tell you he lives at the Hog in Armour, and he is the poorer for it.

@@ -1,0 +1,70 @@
+schema: 2
+id: frostick-defended
+kind: book
+status: draft
+title: "Frostick Defended: a Player’s Notes on The Merchant of Ice, as It Was Acted at the Blackfriars"
+spine: "ICE"
+author: "Gideon Jephcott, player, of His Highness’s Servants"
+date: { year: 1658, display: "London, 1658" }
+
+stratum: 2
+divergence: { year: 1642, point: "Parliament never closes the playhouses, and the London stages play on through the Commonwealth." }
+class: 7
+division: 70
+mark: JEP
+form: q
+
+language: english
+rewrite_of: the-merchant-of-ice
+physical:
+  dimensions_cm: [21, 16, 1.3]
+  mass_kg: 0.26
+  binding: "a small quarto sewn into a limp wrapper of dark red sheepskin, the dye gone patchy, tied with a red tape, the player’s notes written on the backs of old playbills cut to size and sewn in; ICE in gilt on the spine with an edition star, and the part number in arabic on a small plate at the head of the spine"
+  cover: "A soft, limp wrapper of sheepskin dyed a dark brick red, the grain rubbed smooth in places and the dye gone blotchy and pale in patches like a wall in the weather, the edges curling a little. It is tied shut with a length of faded red tape in a bow. At the fore-edge the leaves inside show their age: odd sizes, cut from old playbills, so that here and there a fragment of large black printed capitals peeps out between them, AT THE BLACK or ACTED THIS. ICE in gilt on the spine, with a small gilt star."
+  condition: worn
+  colour: "red"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: little-theatre
+tells: [imprint-wrong]
+
+text: |
+  *Notes of Gideon Jephcott, player, of His Highness’s Servants at the Private House in Blackfriars, who has had the part of Frostick in Master Wexley’s comedy since the first night, written on the backs of old bills in the winter of 1658.* A merchant who stores the winter is no villain. Master Wexley’s book is printed, and the book is not the play we act.
+
+  The book says Frostick is left alone at his door with a cellar of cold air. I stood alone at that door six afternoons, the first week, and the pit did not laugh. It went quiet. A London pit in August knows what ice costs. So from the second week we gave him the City’s custom, and they cheered.
+
+  The opening speech I played from the first as a man who believes it. “Ice, sir, is not a commodity. It is a mercy.” I said it mopping my own brow, being hot too, and the pit laughed with me and not at me. The Master’s office let “God sent it free” stand as plain speech, and I thank it. It is the best line in the part.
+
+  My coat is the wardrobe’s, a merchant’s black cloth turned twice, and at my girdle hangs a cellar-key that opens nothing. Abel Crowther, the tire-man, wished me a gold chain of office. I told him a man who keeps ice has keys and no chain, and he allowed it, grumbling, on condition that I give the key back every night. I have given it back every night, and he counts it.
+
+  We rehearse at ten, in the tiring-house, with the shutters open and the dust in the light. Master Ashlin holds the book and gives no notes before the last speech, being of the opinion that a player corrected at the first line plays the rest in fear. The new third act we went through nine mornings together. Tom Swaffield asked on the fourth morning whether the penny ice was to be wet, and was told that water is what ice does.
+
+  ---
+
+  Will Sorrell, who plays the Alderman, stole the second act with his wet shoes, and the bass viol stole it from him, a stroke to every step. I do not grudge Will. I grudge the viol, which has never once played for Frostick. Tom Swaffield, our Ned, puts back every afternoon the oath the office struck, louder when the office is in the house.
+
+  The wet shoes are no accident of the weather. Master Noakes the stage-keeper sets a bucket behind the second flat, and Will, entering, plants a foot in it as though by fortune. He has done it two hundred times and has never once missed the bucket, nor let the pit see him look for it. That is the whole art of the thing, and a boy of fifteen could not do it.
+
+  Our boys are the best in London. Kit Hollyer plays Dorcas, quick and dry, and nobody in the house has ever been let think her silly. Hal Daventry has Mistress Gravely, and the best voice for a basin in the City. The smallest, Robin, faints as the Lady at fourpence, and at a penny gets up so fast the pit applauds the recovery.
+
+  Hal Daventry’s basin scene I would give a month’s share to have written. Mistress Gravely comes to the door for her ice with a great copper basin on her hip, and Hal carries it as a matron carries her opinions, and sets it down as a judge sets down a sentence. The pit has never been told what is to go in it. They laugh at the basin from the moment it comes through the door.
+
+  We have gentlemen on the stage, on stools at the sides, at a half-crown the stool. They talk, crack nuts and cough, and one evening in October a young man in a green coat asked Frostick aloud for a pennyworth of ice for his punch. I said, “Sir, it is a mercy, not a commodity,” and gave him the empty cup. The pit, who had waited all the week for somebody to say it, were beside themselves.
+
+  We sharers met in the tiring-house after the first Saturday. The pit had not hated Frostick; it had pitied him, which is worse for a comedy. And a carter told us that no pit under the Heath, without a vault and a drain, holds ice to August. So we made our own end to the third act, from the crier on, in Master Ashlin’s hand, and the office allowed it as an alteration at ten shillings.
+
+  ---
+
+  The crier cries his penny ice, and the citizens run in with every vessel, as the book has it. What comes up out of Ned’s cart is water and straw: his ten ton is a pond. Then the citizens, and the Lady, and last of all Mistress Gravely, come to Frostick’s door, and he sells them his last ice at twopence, which is fair, and is cheered for it.
+
+  In the fourth act Dorcas marries Ned all the same, and her father sends the ice to the wedding. On the last afternoon of August the rain came on the roof in the middle of it, and the consort stopped to let it play, and the house cheered the bride and the weather together. That is a comedy.
+
+  The wedding music is the consort’s, a slow air and then a quick one when the bride’s father sends his gift in. The viol-player has been told that for once it is the music that follows the player, and he has taken it badly. For this one scene he plays to my hand, and I give him the beat with my own, as a man gives a boy a lead on the ice. He plays better under it than he has played all year.
+
+  The sharers divide on Saturday after the last afternoon, in the tiring-house, by Master Ashlin’s reckoning. A full house is a good week’s ale for a sharer, and a thin one is a week’s tick at the baker’s. Since the new third act we have had no thin ones. I do not say the ending did it. I say we had six thin afternoons before it and none after, and a sharer can count.
+
+  The bills are printed at Master Noakes’s cousin’s in Water Lane, and the printer has twice set the title as THE MERCHANT OF ICE, DEFENDED. I have let it stand, for it says what we do. A boy pastes them about the City in the morning, and by afternoon the pit knows to expect a merchant who is honest.
+
+  The merchant of Cornhill said to be Frostick’s original came in our first week, when we still played the book, and did sums on his fingers. His printed accounts say Ned’s pit was a pond by August, as our carter said. Master Wexley came in the third week and stood at the back through our act. At the end he said, “You have made my merchant honest, Gideon. Nobody will believe it.” The pit did, every afternoon till Michaelmas.

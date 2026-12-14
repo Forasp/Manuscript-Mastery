@@ -1,0 +1,66 @@
+schema: 2
+id: the-tallow-melters-book
+kind: book
+status: draft
+title: "The Tallow-Melter’s Book, Kept in Whitechapel"
+spine: "GEDGE · TALLOW"
+author: "Samuel Gedge, tallow-melter"
+date: { year: 1761, display: "London, 1761" }
+
+stratum: 0
+class: 6
+division: 80
+mark: GED
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [19, 12, 0.9]
+  mass_kg: 0.14
+  binding: "one of sixteen thin books in greasy brown sheep over pasteboard, the leaves gone yellow and soft as chamois in the melting-house air; GEDGE · TALLOW in ink on the spine, and the part numeral in roman on a paper plate at the head"
+  cover: "Brown sheepskin darkened almost to black with grease, smooth and faintly shining, the corners worn round and soft. The front board is blank but for a dull ring branded into the leather: a letter G inside a circle, the melter’s mark. The leaves inside are yellow and limp, and the whole book has the faint, flat smell of a cold kitchen. A paper plate at the head of the spine, gone translucent with fat, carries a roman numeral in ink."
+  condition: worn
+  colour: "greasy brown"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: chandlery
+tells: [imprint-checks]
+
+text: |
+  *Michaelmas quarter, 1761.* Bought of the butchers in the market eight hundredweight of rough fat, beef and mutton mixed, at the usual price and the usual argument. Melted it down in the great pans with the doors shut, which the neighbours say is not shut enough. Mr Hollis has gone to the justices again. The justices burn my tallow in their kitchens.
+
+  The fat is cut small and goes into the iron pans over a slow fire. It must never boil hard, or it scorches, and the chandlers know scorched tallow by the smell before it is off the cart. When the fat has given up all it will, the cracklings are skimmed and pressed in the screw, and go to the dog-men in Hare Street for the dogs.
+
+  The tallow is ladled through a hair-cloth into the coolers and left overnight. In the morning it is hard and white, or near enough, and is turned out in cakes of eight pounds with my mark struck on each, a G in a ring. They go on the cart to the tallow-chandlers of Whitechapel and the Minories, who make them into dips.
+
+  The pans are scoured on Saturday afternoons with wood ash and sand, by the boy, who is called Gedge and is the nephew of nobody. There are six pans and he has named them after the apostles, and says that Judas sticks. I have told him a pan is not to be named, because a named pan is a pan that gets forgiven. He scours Judas twice.
+
+  ---
+
+  Mutton makes the better candle, being harder, and burns with less smoke and less smell. Beef is softer and runs. The best dip is half and half, and a chandler who tells you his are all mutton is a chandler who has not been to see me. I tell him so. It does not help my trade, but it helps my temper.
+
+  Cattle for the market come in on Mondays and Thursdays, and the fat comes to me on the day after, a little off the colour of the animal’s character. Beasts from Essex give a clean yellow fat; the Welsh drovers’ beasts give a thin white fat and a sharp smell. I do not know why. I buy what the butcher has and keep my opinions for my wife.
+
+  Every Saturday the ends come in. The cookmaids bring them in their aprons and the potboys in their caps, the stubs of a week’s dips from every kitchen and taproom between here and Aldgate. I pay a farthing the pound, melt them with the rest, and send them out again as cakes. They go out as cakes, come back as candles, and come back again as ends.
+
+  The exciseman calls about the candles, not about me, for tallow in the cake pays nothing. It is the chandler who pays when it is a candle, and is put out about it. The exciseman stands in my door with his handkerchief to his face, writes nothing, and goes away to the Minories, where they are expecting him.
+
+  The rats are a trouble. They come for the cracklings and take the sacks, and the cat I bought at Michaelmas will not touch them, being a cat of delicate habit. I have bought a second, a one-eyed grey from the Minories, who takes them in the afternoon by the dozen and lays them in a row at the door like a bill. The neighbours call it my receipt.
+
+  ---
+
+  Mr Hollis is a sugar-baker, and his own trade smells, though sweeter. He has presented me at Hicks’s Hall as a nuisance twice this year. The justices fined me a shilling the first time and nothing the second, the chairman observing that the town must have candles, and that candles must come from somewhere, and that he would rather not know where.
+
+  The first time I stood before the justices, the chairman asked me whether I could not melt in the country. I said I could, and that the country would then send its candles to London, and that London would have nothing to send back. He allowed it, and adjourned to dinner, which I took for a verdict.
+
+  Wax is for churches and great houses. The poor of London see by mutton: a farthing dip of my tallow, smoking in a tin stick, is the whole of their evening. A woman sews by it, a boy learns his letters by it, a family eats its supper by it and goes to bed when it gutters. I do not say my trade is sweet. I say it is lit.
+
+  In the winter I give away the dregs from the bottom of the pans, which are dark and strong and good for nothing but the axles of carts. The carters come with their tins. One of them, a Hertfordshire man, says my dregs are the best on the road and has promised to tell his brothers, of whom he has nine. I am to expect them.
+
+  Saturday. The ends came in as usual. Among them a parcel tied up neat in brown paper, a pound and a half, from Mr Hollis’s own kitchen. His maid brought it, and stood in the yard holding her nose, and took her money. I paid her the full farthing.
+
+  Christmas quarter. Rough fat at the butchers’ is dear this year, the beef being thin; paid a tenth more and said so at length. Cakes sent out: three hundred and forty, of eight pounds. A letter from a chandler at the Minories, wishing me the compliments of the season and asking for a better price, which is the same letter he writes every year.
+
+  Mr Hollis called himself at the end of the quarter, to ask whether the smoke could be turned to the south, away from his drying-room. I said it could not, the wind being no man’s servant, but that I would keep the doors shut an hour longer on Tuesdays if he would keep his shut on Wednesdays. We have shaken hands on it. It is remarked that the sugar-baker and the tallow-man have agreed, and that nobody has sent for the justices.

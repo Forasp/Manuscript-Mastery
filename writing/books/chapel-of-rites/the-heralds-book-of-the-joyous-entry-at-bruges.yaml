@@ -1,0 +1,88 @@
+schema: 2
+id: the-heralds-book-of-the-joyous-entry-at-bruges
+kind: book
+status: draft
+title: "The Herald’s Book of the King’s Joyous Entry into Bruges"
+title_original: "Le livre du héraut de la joyeuse entrée du roi à Bruges"
+spine: "JOYOUS ENTRY"
+author: "Josse Ghyselinck, called Brabant Herald"
+date: { year: 1546, display: "Bruges, 1546" }
+
+stratum: 2
+divergence: { year: 1477, point: "Charles the Bold wins at Nancy and lives; the lands of Burgundy are made a kingdom between France and the Empire." }
+class: 2
+division: 40
+mark: GHY
+form: q
+
+language: french
+physical:
+  dimensions_cm: [28, 20, 2.4]
+  mass_kg: 0.8
+  binding: "a quarto in limp white vellum with the King’s flint-and-steel badge painted small on the front in red and gold, the route, the stages and the order of the guilds drawn in pen and wash on folding leaves bound in at the back; JOYOUS ENTRY in red on the spine, and the part numeral in arabic on a small plate at the head of the spine"
+  cover: "Limp white vellum gone the colour of old cream, soft enough to curl at the fore-edge, with two leather ties. Small in the middle of the front, a painted badge: a steel for striking fire, shaped like a little letter B, in gold, with a red flint and red sparks flying from it. A faint tide-line of rain-stain runs across the lower third. Folded leaves stick out from the back, their edges coloured with wash."
+  condition: sound
+  colour: "white"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: chapel-of-rites
+tells: [imprint-wrong]
+
+text: |
+  *To my brothers the kings of arms and heralds of the Kingdom, Josse Ghyselinck, called Brabant Herald, sends this account of the King’s joyous entry into his city of Bruges, 1546, which I had the ordering of.*
+
+  At the Cross Gate the burgomasters knelt, and the King swore with his hand raised to keep the privileges of Bruges, as his fathers had, and the city swore him its fealty. The oath is the entry. The tapestries, the wine and the living pictures are what a city does to make sure he meant it.
+
+  But in order. The city met the King a league outside the walls, at the boundary stone on the Ghent road: the burgomasters, aldermen and deans on horseback, in black, and a great many burghers on foot, come to see whether he was as young as they had heard. He was.
+
+  I had come to Bruges three weeks before the King, and walked the route every morning with the city’s surveyor and a boy to carry the rod, from the Cross Gate to the Markt and on to the Burg. We found two streets too narrow for the stages the city had promised the foreign nations, and the stages were taken in a hand’s breadth at the sides. The Genoese were told it was the new fashion.
+
+  On the Saturday before the entry I brought the deans of the crafts into the Markt and showed them their places on a plan in chalk, which the boys of the square had rubbed out by evening. I drew it again. The deans, who had not spoken to one another since the matter of the dyers’ water, each stood at the edge of his chalk and looked straight ahead. It is a herald’s whole art, at such a time, to put men who cannot be made to agree into a straight line.
+
+  ---
+
+  At the stone the pensionary made a speech in Flemish, which the King answered briefly in French, having been told beforehand which privileges would be named. I had told him. It is a herald’s part to know a city’s speech before the city makes it, so that the prince is surprised by nothing but the tapestries.
+
+  At the gate the book of the privileges was held open on a cushion by the oldest alderman, who had held it for the old King also, and whose arms shook, and who would take no help. The pensionary read the oath and the King said it after him in Flemish, which the city had not expected.
+
+  Then the burgomasters offered him the keys on a silver dish. He took them up, weighed them, and gave them back, saying they were in better hands than his. That is the custom. Every city waits to see whether the prince will remember it, and every herald to see whether the burgomasters will part with them.
+
+  The King’s household came behind the burgomasters in its own order, which is mine to keep: the chamberlains, the councillors, the stewards, the physicians who ride on mules and are never forgiven for it, and the King’s guard. I rode among them in the tabard of the Kingdom, which is silk, the arms woven and not painted, and in the rain it became very heavy. A tabard so wet is a herald’s lesson in humility, or in oilcloth.
+
+  ---
+
+  The order of the guilds: the city trumpeters; the crafts as the city’s book gives them, drapers, weavers, fullers, dyers, brewers and the rest, each behind its banner; the shooting-guilds; the aldermen; the household; the King. The order is fixed in the book, and quarrelled over all the same.
+
+  The crossbowmen claim to walk first as the older guild. The longbowmen claim it as the guild the old King shot with, once, at a popinjay, and missed. I settled it as heralds settle such things: crossbows first through the gate, longbows first over the bridges, of which Bruges has many more than gates.
+
+  From the Cross Gate to the Markt the city raised nine stages, each with its living picture: men and boys painted and dressed, who stand without moving while the prince goes by, and are pelted with nuts afterwards. The foreign nations paid for four. The Easterlings’ was the tallest, the Genoese the best painted.
+
+  The Easterlings’ stage was a tower of three tiers, with a ship at the top whose sail was real, and men beneath in the colours of the Hansa holding up a cloth that showed the league’s cities in letters I could not read from the saddle. The Hansa have a house here and are entitled to be tall. Under the ship stood a boy dressed as a merchant, with a pair of scales, and he was weighed throughout the King’s passing by a smaller boy dressed as a clerk.
+
+  The Genoese paid for the best-painted stage, and it showed. A palace of coloured marble in cloth, a garden before it, and a lady with a sleeve of real silk who was Genoa, standing between two men holding a rope of pearls that was glass. The Genoese asked afterwards whether the King had remarked on the pearls. I said he had remarked on the lady. They said that was what they had paid for.
+
+  Between the Genoese and the Easterlings the city set the old story of the Emperor Trajan and the widow, who stopped his horse on the way to the war to ask justice for her son. The man who played the Emperor wore a laurel crown on a head so wet that it slid, and held it on with one hand throughout, which gave the widow a better case than she had hoped for. The King listened to the whole of her speech.
+
+  ---
+
+  The pictures, as the city chose them. Bruges as a lady with a ship in her lap, the Zwin at her feet in blue cloth, wider than it has been these sixty years. Alexander receiving the keys of a city and giving them back. The old Duke in the snow at Nancy, before which the King stopped his horse a long while.
+
+  In the Markt a fountain ran with wine from the moment the King entered the square until he left it, red from one spout and white from the other, and the burghers drank from their hats. Heralds, note: the man under the fountain ran it longer than the order said, and could not be got at.
+
+  It rained from the Markt onward. The paint ran on the living pictures, who did not move, as the order said they should not. The King put on his hat, and the whole street, bareheaded for him until then, put its hats back on, wet with wine.
+
+  The man under the fountain was not the only one the order had forgotten. The boys who held up the lady’s ship had been told to stand until the King had passed, and stood on, since nobody had told them he had. The aldermen sent a message down the street by a clerk, and the clerk was held up by the rain, and the boys by the order. At the Burg I had them let down, and each was given a coin and a bun by the city, which they ate standing.
+
+  ---
+
+  At the Burg the King went into Saint Donatian’s to hear Mass, as every prince does at his entry. The guilds waited at the door in the rain and wrung out their banners, and the Easterlings sent round a small cask, which the two shooting-guilds drank from by the order of the bridges.
+
+  At the Prinsenhof the city gave him a ship in silver-gilt with all its rigging, and the King gave the city a year’s remission of the duty on wine, which the burgomasters had asked for at the stone. The two gifts were thought well matched.
+
+  At the Prinsenhof the King dined at a high table with the burgomasters and the pensionary, and the consuls of the foreign merchants on his left, and I stood at the screen with the other heralds and saw to the order of the dishes. I will say only that Bruges serves its eels better than its fish, and its fish better than its speeches. The Genoese consul spoke longest. The King cut him short with a question about the Zwin, which was a kindness to the room.
+
+  A herald’s fee at such a time is cloth, a cup, and a purse. The city sent mine to my lodging in the Hoogstraat on the day after, with the city’s arms on the cup, and a note from the pensionary asking whether the Brabant Herald was content. I answered that the herald was content, and that the herald’s horse was owed a measure of oats for standing three hours in the Markt in the rain. The pensionary sent the oats.
+
+  Both shooting-guilds have since written to say they walked first. Both are right; I have their letters, and have answered them with thanks. A city does not give its keys to be kept. It gives them to see them given back, and remembers who did it in the rain.

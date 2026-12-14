@@ -1,0 +1,83 @@
+schema: 2
+id: a-handbook-of-roman-ritual-2
+kind: book
+status: draft
+title: "A Handbook of Roman Ritual, for Readers of Livy, Part II: the Auspices"
+spine: "ROMAN RITUAL"
+author: "Matthew Purefoy, assistant master, Bedford"
+date: { year: 1882, display: "Bedford, 1882" }
+
+stratum: 0
+class: 2
+division: 40
+mark: PUR
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [18.5, 12.5, 1.3]
+  mass_kg: 0.24
+  binding: "crown octavo in dark-blue school cloth with the publisher’s plain gilt rules round both boards, the Latin of each formula set in italic beside its English; ROMAN RITUAL in gilt on the spine, and the volume numeral (II.1 to II.21) in roman on a small plate at the head of the spine"
+  cover: "A small schoolbook in dark-blue cloth framed by two plain gilt rules on the front board, the spine sunned to a dull purple-blue. In the lower corner of the front board somebody has drawn in ink, very small and very neatly, a curved staff like a shepherd’s crook. The corners are bumped and the cloth is worn through at the head of the spine. ROMAN RITUAL in gilt on the spine, and a small plate at its head."
+  condition: worn
+  colour: "dark blue"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: a-handbook-of-roman-ritual, index: 2, of: 3 }
+room: chapel-of-rites
+tells: [imprint-checks]
+
+text: |
+  *Of the birds, which the Sixth like better than the sacrifices.* *Auspicium* is *avis* and *spicere*, the watching of birds. No Roman magistrate held an assembly, an election or a levy, or led an army over the city’s boundary, without first taking the auspices. Livy mentions them as a modern writer mentions the weather, and assumes you know what they were.
+
+  Mark this first. The auspices did not tell a consul whether he would win. They told him whether he might begin. The question was not *what will happen?* but *is it allowed?* This is the most important sentence in this handbook, and the one the Sixth get wrong in every examination I set.
+
+  **The templum.** Livy, in his first book, describes the augur at the making of King Numa: seated, his head covered, a curved staff without a knot in his right hand, the *lituus*. Looking out over the city and the country, he marked off the regions from east to west, and fixed in his mind a point as far as the eye could reach.
+
+  ---
+
+  The space so marked, on the ground and in the air above it, was a *templum*. Our word “temple” comes from it, not the other way about: the Romans’ temples were places marked out for watching before they were buildings. The boys are pleased by this, as by any word that proves to mean something else.
+
+  **Flight and voice.** Some birds gave signs by their flight, the eagle and the vulture; others by their cry, the raven, the crow and the owl. Which side mattered. To a Roman the left was lucky; to a Greek, the right. The reason is disputed, and I give the boys three and let them choose. Those who read both languages are often wrong twice.
+
+  **The sacred chickens.** In the field there was no time to wait for eagles. An army carried chickens in a cage, in the care of an attendant, the *pullarius*. At dawn grain was thrown before them. If they fell on it so greedily that the crumbs dropped from their beaks to the ground, that was the best of signs, the *tripudium*. If they would not eat, the day was not allowed.
+
+  ---
+
+  **Claudius at Drepana.** Publius Claudius, before the sea-fight at Drepana in the first war with Carthage, was told that the chickens would not eat. He had them thrown overboard: if they would not eat, he said, let them drink. He lost the fleet. Rome brought him to trial afterwards, and it was the chickens the people would not forgive.
+
+  **The lying attendant.** In his tenth book Livy tells how the attendant of the chickens before Aquilonia, seeing the soldiers eager, reported a *tripudium* the birds had not given. The consul Papirius, told of it, said the lie was the attendant’s affair and put him in the front rank. The first javelin found him; a raven cried; Papirius fought, and won.
+
+  **Lightning.** In the city, lightning was the greatest sign of all: while Jupiter thundered or lightened, no assembly of the people might be held. A magistrate had only to announce that he was watching the heavens to stop business. Bibulus, Caesar’s colleague, shut himself in his house for most of a year and sent word that he was watching. Nothing passed lawfully all that time, he said.
+
+  **The college.** The augurs were a college of priests, and a small one. Livy says there were four of them, all patricians, until the Ogulnian law of 300 BC raised the number to nine and gave five of the places to plebeians, who had been waiting some years for it. An augur held his office for life. Plutarch thinks it odd that he could not be removed from it even for a crime, and I leave it to the Sixth to say whether a bird would have done better.
+
+  **Asked and unasked.** The Romans distinguished the sign a magistrate went out and asked for from the sign that came without his asking. A man who sat at dawn to watch for birds was asking; a man who heard thunder out of a clear sky had been offered something, whether he wished it or not. Both counted, and the second was the more troublesome, since it could not be arranged beforehand. I tell the boys that this is why a Roman who wished to be left alone kept his eyes on the ground.
+
+  **The silent hour.** The auspices for a day’s business were taken before it began, in the dark, in what the Romans called *silentium*: the magistrate rose in the night and watched in silence for his sign, and nothing was to be said or done that might spoil it. Cicero describes this in his book on divination, and I read the passage to the boys slowly, for the effect. Hartley minor says it sounds like prep. It does not; nobody in prep is waiting for a bird.
+
+  ---
+
+  **Flaminius.** Gaius Flaminius, elected consul in the year of Trasimene, cared little for omens and less for the senate that wished to keep him in Rome until the proper forms were gone through. Livy says he slipped out of the city before taking up his office, in a private dress and almost in secret, and entered on it in a camp, far from the Capitol. Livy gives him his death at Trasimene a few pages later and leaves the reader to put the two together. I have never needed to point it out to the Sixth.
+
+  **A mistake found.** Cicero tells how Tiberius Gracchus, consul in 163 BC, held the elections for the next year’s magistrates. Afterwards, reading in the augurs’ books, he remembered that the tent in which he had taken the auspices had not been rightly set up. He wrote to the college, the college wrote to the senate, and the two consuls he had returned laid down their office. It is the one story in this handbook in which the Sixth find a Roman likeable, and I do not correct them.
+
+  **Cato’s remark.** Cato the Elder, says Cicero, wondered that one soothsayer could look at another without laughing. Cicero tells it against the *haruspices*, the readers of entrails, and not against the augurs, though he was an augur himself and knew which of the two sat nearer. I give it to the boys as a warning to read a Roman’s jokes as carefully as his rules, which Livy never makes easy.
+
+  ---
+
+  **Whose auspices.** In the long quarrel of the orders, when the plebeians wished to hold the consulship, Livy gives Appius Claudius a speech in which the auspices belong to the patricians alone. Who, he asks, will take them, if a plebeian is consul? The tribune’s answer, in Livy, comes to this: that the gods are not a family’s property. I note for the boys that both sides agreed the auspices mattered. They quarrelled only over whose they were.
+
+  **Cicero’s two books.** Cicero, an augur from 53 BC, wrote two books on divination, his brother arguing for it in the first and himself against it in the second. He ends by saying that the custom should be kept for the sake of the state, though it be not believed as prophecy. The boys find this wise or dishonest according to their dispositions. I tell them that it is a man being exact about two things at once, which is what Romans were for.
+
+  **For the vacation.** Translate into Latin: *I am watching the sky*, and *the chickens will not eat*. Say who in Rome might lawfully say the first, and who the second, and what became of each of them afterwards. Hartley minor asks whether bantams count as chickens for the purpose. I have said that I will take it under advisement, which is also Roman.
+
+  ---
+
+  **What the boys say.** Hartley minor, who keeps bantams, says that chickens kept hungry in a cage will always eat. Cicero said so too, and Cicero was an augur. It is a fair point, and the Romans knew it, and it did not trouble them. The question was never whether the chickens were hungry. It was whether the general had asked.
+
+  I put it another way to the Sixth. A people that has a lawful way of saying *not today*, without anyone losing face, is not a foolish people. A consul who did not wish to fight could find a bird, and a tribune who wished to stop a bad law could see lightning. We manage these things by committee. The Romans managed them by the sky.
+
+  Last week I took the Sixth out to the playing-field with a walking-stick for a *lituus*, and marked out a *templum* from the pavilion to the river. Nothing crossed it but three rooks, calling, on the left. Bryant declared the half-holiday allowed. I have searched Livy since for an answer to him, and found none.

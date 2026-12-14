@@ -1,0 +1,70 @@
+schema: 2
+id: playing-from-memory
+kind: book
+status: draft
+title: "Playing from Memory: a Primer for Players in the Live Years"
+spine: "LIVE YEARS"
+author: "the Players’ Guild of the Tyne Valley"
+date: { year: 2139, display: "Hexham, 2139" }
+
+stratum: 3
+divergence: { year: 2036, point: "Recorded music is lost in the long data-rot, and all music becomes live again." }
+class: 1
+division: 40
+mark: PLA
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [21, 15, 0.5]
+  mass_kg: 0.08
+  binding: "one of three slim primers in covers of grown pulp the warm orange of a struck match, faintly velvet to the touch and guaranteed against rot, a stave of five lines blind-pressed across the front; LIVE YEARS in black on the spine, and the part number in arabic on a small plate at the head of the spine"
+  cover: "A thin primer in a cover of grown pulp, a warm bright orange like the flare of a struck match, with a faint velvet nap that darkens where a thumb has rested. Five fine lines of a stave are pressed blind across the front, with no notes on them. On the back, small and printed: Guaranteed against rot. On the spine, in black: LIVE YEARS."
+  condition: sound
+  colour: "orange"
+
+length: excerpt
+effects: []
+yield: { read: 2, shelve: 1 }
+room: memory-theatre
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  *For the children of the Tyne Valley who are learning their first instruments, from the Players’ Guild at Hexham. Since the rot took the recordings, a tune is heard only when somebody plays it. Some of those somebodies are going to be you.*
+
+  Learn a tune with your hands first. Play the first phrase until your fingers go there without asking you, then the second, then the join between them. Do not learn the shape of it in your head and try to make your hands follow. The head is quick and drops things. The hands are slow, and keep them.
+
+  A player keeps her repertory by playing it. Every tune you have should be played once a week, all the way through, to somebody or to nobody. Most of us play to empty rooms. The Hollow Hall Trust will give you a key and a list, and a room is glad of you whether or not it claps.
+
+  ---
+
+  When the middle goes, do not stop. Your hands know the way out, even if you do not. Play the last phrase you are sure of again, slower, and look at the floor. The tune will come back up through the boards. Nobody listening will know. The fiddler beside you will, and say nothing, and buy you a lemonade.
+
+  Afterwards, sit down with the tune and find where it went. It is nearly always a join: the place where the second part begins, or where a phrase you learned last comes after one you learned first. Play the join by itself, slowly, until it is as dull as a doorstep. Dull is what you want.
+
+  Learn the tune slowly before you learn it fast. A fast tune learnt fast is a tune you can only play fast, and the first time a wedding asks you to play it gently for the bride you will have nothing to give. Play it at half pace until it is clean, then three-quarters, then full, and then, once, for luck, at half pace again. The slow one is where the tune lives, and the fast one is its coat.
+
+  Learn it in the dark as well. Sooner or later you will play in a hall with the lamps out, or a barn with the roof coming in, and your eyes will be no use to you. Practise with your eyes shut once in every four playings, and your fingers will begin to tell you where the tune is before you do. This is not a trick. It is how players managed who had nobody to turn the page for them.
+
+  When you are asked to play, play what you know best, not what you know newest. The newest tune is the one you are proud of and have not yet played to a stranger. A tune you have played forty times will not drop you. Keep the new one for a Thursday evening at the Hall, where there is nobody to mind.
+
+  The Guild teaches every tune to more than one child. A tune kept in one pair of hands is kept as long as those hands are well, and in the valley, and willing. Kept in several pairs, it is safe from colds, from apprenticeships in Newcastle and from the day you decide you would rather play the drum.
+
+  The Guild keeps a plain book of its tunes, a list of titles only, and beside each title the number of children who hold it. When a tune is held by fewer than three, the senior players of the valley call a meeting at the Hall and ask who will learn it. Nobody is made to. Someone always does, usually the child who was meant to be learning something harder.
+
+  ---
+
+  When you play with the others you will find they play it differently. Do not correct them during. Afterwards, at the bench, compare. Some differences are mistakes. Some are the tune, which was never only one tune, and is wider than any of you. Keep both, and say which is which.
+
+  Look after your instrument as you look after your boots. A string should be changed before it breaks, and a reed before it chokes, and the wood should be wiped dry after rain, which we have in the valley four days in every five. The Guild keeps a bench at the back of the Hall where an old player will mend what is mendable and tell you plainly what is not. Bring it clean, and do not argue with him about the price, which is a tune.
+
+  You will be taught to write tunes down on the Guild’s pulp, and you should. But a written tune is a map, not the road. Nobody can dance to a page. Write it down so that you can check yourself, and then put the page away and play.
+
+  If you are asked to teach, begin with the tune the child already whistles. Every child in the valley has one that is theirs, got from a mother or a ferryman, and it is generally two phrases long and wrong in the middle. Do not correct it. Learn it, and play it back to the child, and say: now we shall make it longer.
+
+  When the lamps are lit and the Hall is full, you will find your hands cold. Cold hands are slow hands, and slow hands are wrong ones. Rub them on your knees on the way in, and if you are early, blow in them, and do not be shy of it: the best players of the valley do it in front of everyone, and the room takes it for ceremony.
+
+  Last: play for people when you can. A tune played to an empty room is kept. A tune played to people is alive, and they will whistle it on the way home, badly, out of time, and that is the tune too. Count that as a good night’s work.
+variants:
+  - paragraph: 4
+    text: "When the middle goes, do not stop. Your hands know the way out, even if you do not. Play the last phrase you are sure of again, slower, and look at the floor. The tune will come back up through the boards. Nobody listening will know. The fiddler beside you will, and say nothing, and buy you a lemonade afterwards, and not mention it."

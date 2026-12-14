@@ -1,0 +1,71 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_LodestoneStackIronNeedleSculpture_0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.394432,
+        0.364637,
+        0.398316
+      ],
+      "pos": [
+        -0.016263,
+        0.365224,
+        -0.000167
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_LodestoneStackIronNeedleSculpture_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.461998,
+        0.364022,
+        0.151545
+      ],
+      "pos": [
+        -0.001294,
+        1.095114,
+        -0.004019
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_LodestoneStackIronNeedleSculpture_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.338176,
+        0.363516,
+        0.173016
+      ],
+      "pos": [
+        0.093244,
+        1.824894,
+        0.001002
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

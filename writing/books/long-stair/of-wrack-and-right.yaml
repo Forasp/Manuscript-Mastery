@@ -1,0 +1,81 @@
+schema: 2
+id: of-wrack-and-right
+kind: book
+status: draft
+title: "Of Wrack and Right: What the Sea Leaves, and Whose It Is"
+spine: "OF WRACK AND RIGHT"
+author: "the Tide-Keepers"
+date: { year: null, display: "the flats below the Long Strand, in the season of the great ebbs" }
+
+stratum: 1
+class: 1
+division: 20
+mark: WRA
+form: ""
+
+language: tide-speech
+physical:
+  dimensions_cm: [15, 10, 1.2]
+  mass_kg: 0.22
+  binding: "twenty-one small books in boards of grey driftwood planed thin, sewn through the wood on tarred cord; the text in the strand’s low, wave-ridged letters; a gilt tide-line inlaid across each front that rises and settles under a candle; the volume numeral in roman on a shell-shaped plate at the head of the spine"
+  cover: "Small books between two thin boards of grey driftwood, silvered and soft at the edges, the grain worn into ridges by the sea, with a worm-hole or two left as they were. Across each front runs a single wavering line of gilt, like the mark the tide leaves on a post; held near a candle it creeps a little higher up the board, then settles back. A pale shell-shaped plate at the head of the spine carries the volume numeral."
+  condition: worn
+  colour: "driftwood grey"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: long-stair
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  *The First Ebb: of the Four Claims.* Whatever the ebb leaves on the flats has four owners: the one who lost it, the one who finds it, the one who will come looking, and the sea. The Tide-Keepers rule between them at low water, on the flats, and a ruling given after the flood does not hold.
+
+  A cask came in on the flats at the third wave, sound, and Ebbe Marrow reached it first. Marrow said it was his. The cooper said it was his, having made it. The sea said nothing, which on the strand counts as a claim. The ruling: the cask to the cooper, the wine to Marrow, and the dregs to the water at the ebb.
+
+  The dregs go to the water because the sea carried the cask a long way without drinking from it, and a carrier is paid. The cooper grumbled; Marrow grumbled. The sea took the dregs at dusk without a word. Of the three, the Tide-Keepers note, only one has ever been satisfied.
+
+  A bottle came in on the flats with a paper in it, stopped with a cork. The ruling: the paper to the one it was written to, if the Tide-Keepers can find them in the tally, and if not to the one who can read it aloud without being asked what it means. The bottle to the boy who found it. The cork, which had swollen, to whoever had the trouble of drawing it.
+
+  Two finders reached one thing on the same wave, and neither would give way. The ruling: let them stand at the waterline, one in the water and one on the sand, and let each name a half before the next wave. They named the same half, and so the thing was cut across, and each went home with the part he had not wanted.
+
+  ---
+
+  *The Second Ebb: of Timber and of Boots.* A spar is the finder’s once it has been in the water long enough to grow a beard. The Tide-Keepers count the barnacles. Past forty, the shipwright has stopped looking. Under forty, it goes on the high post with his mark outward, to be read from the sea.
+
+  A drowned man’s boots are never the finder’s. They go to the one who will come looking, and they stand on the high post for a season. If no one comes, the finder may wear them, but not on the flats, where they would walk him back out.
+
+  The man himself is not wrack, and is not ruled on. He is a guest, and gets what the strand gives its guests: dry sand above the wrack-line, and his face set inland, so that he may look at something other than water for a change.
+
+  A net is the owner’s until the third day. After that the floats are cut and kept by the finder, the cord is given back to the sea, and the net is called a rope. The Tide-Keepers do not like to rule on a net, for nobody ever agrees which part was net and which was luck.
+
+  ---
+
+  *The Third Ebb: of the Whale.* A whale is too large for one finder. The whole strand finds it, and shares it by the rope: whoever holds the line when it is measured holds a part. Children get the tail, which is the least use and the most pleasure, and is always taken first by the gulls.
+
+  Merrin Lune claimed the whale, having seen it first from the dunes. Pell Gannet claimed it, having first laid a hand on it. The ruling: seeing is not finding, nor is touching. Finding is staying beside the thing through the flood, and neither of them had.
+
+  The one who had was a dog of no particular family, which sat by the whale all night while the water came round it. The Tide-Keepers gave it the liver, and gave the jaw to the sea, which takes it within three tides. That is how the strand knows the sea agrees.
+
+  A great fish came up on the flats alive. It is not wrack while it breathes, and it is not ruled on. The strand sits with it, touches nothing and says nothing, and the children are sent home. Ebbe Marrow’s grandson sat three nights beside one and was given the first drink of the new brewing, which he said tasted of salt.
+
+  A lump of amber the size of a fist lay under the wrack-line after the great ebb, and eleven people came to look at it before one picked it up. The ruling: the one who picks a thing up is the finder, but eleven who looked are owed a telling. The finder told it eleven times that night, and sold the amber in the spring.
+
+  ---
+
+  *The Fourth Ebb: of the One Who Comes Looking.* The one who lost a thing is seldom the one who comes looking. A man loses a net; fifty years on his granddaughter asks after a float with three notches. The seeker has the better claim. The loser has already lost the thing. The seeker has not yet.
+
+  So the Tide-Keepers keep a tally of floats, oars, buttons and bottles, and what each was found beside. Most of it is never asked after. At the great ebbs they read it out anyway, in case someone within earshot has been looking without knowing it.
+
+  A woman from the inland farms asked after a ring, gold with a blue stone. The Tide-Keepers had one of copper with a chip of white shell. She held it a long while and said yes. The ruling: a seeker who has looked long enough remembers what she hoped. The ring was hers.
+
+  A small shoe, a child’s, was brought to the Tide-Keepers by a man who did not give a reason. It was entered in the tally as a shoe, left foot, with a buckle. Nobody has come to ask for it. It stands on the high post nonetheless, with its toe turned landward, as the Keepers turn all things that are waiting.
+
+  ---
+
+  *The Fifth Ebb: of the Sea’s Claim.* The sea’s claim is the oldest and the quietest. Leave only what the sea can take. A finder who keeps everything is called dry: nobody will lend a dry finder a bucket, and the flood is said to go round them.
+
+  In the year of the low moon a child found a boat on the flats, whole, oars shipped, nobody in it. No one came for it in a year and a season. The ruling: the boat is hers, but not past the second post. She fishes from it inside the posts, and the sea has not asked for it yet.
+
+  The high post is not for keeping. A thing that has stood on it a year and a season, and been read out at two great ebbs, may be taken down by the finder; but the Tide-Keepers take down nothing, and the post is always full. When a ring or a boot goes from it, another comes. The strand is generous and has no sense of tidiness.
+
+  The Tide-Keepers’ share of every finding is the telling of it, which is why this book is long and the Tide-Keepers are poor. Whatever you pick up on the flats, you are holding for a while. Hold it well. Something is already on its way up the strand to ask.

@@ -1,0 +1,77 @@
+schema: 2
+id: the-hard-spring-at-herjolfsnes
+kind: book
+status: draft
+title: "What the House at Herjólfsnes Ate Through the Hard Spring, Written to a Sister at Bergen"
+spine: "HERJOLFSNES"
+author: "Ásný Ketilsdóttir, housewife at Herjólfsnes"
+date: { year: 1663, display: "Herjólfsnes, the Eastern Settlement, 1663" }
+
+stratum: 2
+divergence: { year: 1408, point: "The Norse of Greenland are not abandoned, and the Eastern Settlement still ships walrus ivory to Bergen." }
+class: 3
+division: 70
+mark: ASN
+form: ""
+
+language: old-norse
+physical:
+  dimensions_cm: [18, 12, 1.5]
+  mass_kg: 0.2
+  binding: "slim boards in grey sealskin with the hair worn off at the corners, sewn with sinew, the leaves of Bergen paper gone soft and wavy with damp; HERJOLFSNES in black on the spine, and the part number (1 to 20) in arabic on a small plate at the head of the spine"
+  cover: "A slim, flexible book in grey sealskin, the short hair still on the middle of the boards, dappled darker grey, and worn down to smooth hide at every corner and along the spine. The sewing shows at the head: pale twisted sinew. The boards bow a little, as if the book has been dried by a lamp more than once. HERJOLFSNES lettered in black down the spine, and a small plate at its head for the part number."
+  condition: worn
+  colour: "grey"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: hearth-hall
+tells: [imprint-wrong]
+
+text: |
+  *To Þóra Ketilsdóttir, in the house of the merchant Jens Brekke, on the Bryggen at Bergen, from her sister at Herjólfsnes.* Sister, in your letter of two summers back you asked what we eat when the ship does not come. I did not know then. I know now, and will write it down as it was eaten, so that you can tell your husband’s friends at the Company.
+
+  Last year’s ship we saw. She stood off the cape at the autumn gathering, late, with the drift-ice between her and us, and on the third day she was gone back east for Iceland. So no meal came, and no malt, and no iron pot for me, and the hay had been poor all summer with the wet. The ship was not come, and by Lent the byre was bare to the stalls.
+
+  At the end the cows were too weak to stand, and when the first grass showed under the home-field wall Steinn and the boys carried them out to it, one at a time, two men at the front and two behind, as is done here in a bad year. The red cow bit Steinn for his trouble. He says that is how he knew she would live.
+
+  What the cows ate before they were carried out, since you will ask: the sedge hay from the marsh below the church, cut late and dry as paper, and when that was done the boys went down the strand with baskets for the dulse the tide leaves, and the red cow ate it from my hand as though I had been bringing it all her life. It does not make milk. It makes a cow that is not yet dead, which in a hard spring is a different thing and worth more.
+
+  The ewes did better than the cows, as they do. Eleven lambs came before Easter, small as cats, and Steinn’s mother carried them in her apron to the fire, two at a time, and sat with them until they stood. Seven lived. We shall have wool next year from the seven, and a good deal of opinion from the old woman.
+
+  ---
+
+  Then the seal. When the ice loosened, the seals came up the coast in their thousands, and every boat on the fjord went out to the skerries. We ate seal boiled and seal dried and seal blubber with everything, and the children grew round on it. Steinn says the seal keeps the Settlement, and the cows keep its pride.
+
+  The bones of the seal go into the pot again and again, until the water is the colour of weak ale and tastes of the sea in a good way. I give that to the sick and the old, and to the men when they come in from the boats with the cold in their teeth. Steinn says it is better than the ale was. I say he has forgotten the ale.
+
+  The skyr from last summer lasted. It was in the two great casks under sour whey, with the angelica stalks and the crowberries put down in it at the autumn, and I measured it out with the small ladle and not the large, and nobody asked why. The angelica we ate fresh, too, when it came up along the stream, raw, with salt.
+
+  At the low tides the children went out with buckets for mussels and dulse, and came back blue to the knees and very proud. My mother would have called it poor folk’s food. My mother never had a spring like this one. The mussels were sweet, and the dulse was salt, and between them the children had both, which is as much as a meal is.
+
+  In the stream below the home-field the char came up as soon as the ice went out of it, silver and red-bellied and no longer than my hand, and the children caught them in their bare hands and in a basket, and a good many that were in neither. We ate them fried in the seal fat and, when the fat gave out, boiled. You would call them trout. They would not like it.
+
+  ---
+
+  Kolbeinn came down from the fjord-head with a caribou on his shoulders that he said was the oldest beast in the fjord. It was. We boiled it two days and it was still arguing. But it was meat that had walked on land, and Steinn ate it as though it were a feast-day, and said grace over it twice to be sure.
+
+  Then the eggs. The young men went to the bird-cliffs on their ropes, as they have to, and came back with eggs in their shirts and their caps, and a few, Kolbeinn’s brother says, in their mouths. Nobody fell this spring. I set that down because it is not always so, and I wish it to be read.
+
+  The ptarmigan are still in their white on the high ground, and the boys set snares for them in the willow and come down at dusk with three or four, which is a feast for the old people and a mouthful for the rest. The birds are not shy in a hard spring. They are as hungry as we are, and a little stupid with it, and it is not a pleasure to say so.
+
+  No bread since the autumn, and no ale. We kept Easter on seal and skyr, and found that Easter kept. The steward’s man came down from Garðar to ask how the outer farms stood, and wrote us down as poor and in health, and took a bag of dried seal back for the steward, who is worse off, being a gentleman.
+
+  Gunnhild, at the next farm, widowed since the winter before last, had by Holy Week no skyr and two hens, and sent her youngest to us with an empty crock and a face like a closed door. I filled the crock from the small cask and said nothing, which was what the child had been told to expect. She has paid it back since in eggs, as I knew she would, and I have not mentioned it, as she knew I would not.
+
+  On the Tuesday after Easter a young whale came ashore under the cape, dead of the ice, and every farm on the fjord sent its men with knives and its women with tubs. There was a quarrel on the strand about the shares, and there will be another at the summer Thing, but there was meat for nine farms and the quarrel will keep. We have salted what we could and eaten the rest, and the whole house smells of it, and I would not have it otherwise.
+
+  To drink we have the whey of the skyr, thin and sharp, which the men call water and the children call something else, and the water of the stream, which is the best in the world until the thaw sends the snow-water down brown. Steinn says a man who has drunk whey from Michaelmas to Easter can drink anything, and that he has proved it. I do not ask what.
+
+  ---
+
+  Then this morning, which is a month before Midsummer, the boy on the headland came down running, and a sail stood off the cape, and it was the Company’s ship, a full month before her time. The ship was not come all the spring, and the byre was bare. Sister, when the sail showed off the cape, I wept into the pot.
+
+  The skipper says your husband stood up at the Company and asked them whether they meant to buy their ivory from Herjólfsnes or bury it there, and they sent the ship early, with meal and malt and salt, and an iron pot, which he says is from you. It is a good pot. It is too big for the hearth. I shall have the hearth made bigger.
+
+  So you know now what we eat when the ship does not come: seal, skyr, angelica, mussels, an old caribou and the eggs of birds, and the patience of cows. Do not send me anything to eat this year. Send me word of what you ate at Bergen, all of it, the bread most, and I will read it to the household over the seal.

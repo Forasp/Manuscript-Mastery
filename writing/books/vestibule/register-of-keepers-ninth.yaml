@@ -1,0 +1,47 @@
+schema: 2
+id: register-of-keepers-ninth
+kind: book
+status: checked
+title: "Register of Keepers, Volume the Ninth"
+spine: "REGISTER · IX"
+author: "The Ninth Keeper (Hannelore Quist)"
+date: { year: null, display: "kept in the Margin; the Ninth Keeping" }
+
+stratum: 0
+class: 0
+division: 3
+mark: REG
+form: ""
+
+language: dutch
+physical:
+  dimensions_cm: [24, 17, 2.5]
+  mass_kg: 1.4
+  binding: "twelve leaves of thin smoke-grey glass, hinged at the spine with woven pewter-coloured tape, between covers of thicker glass edged in dull pewter; the open hand of the house is etched small in the lower margin of every leaf"
+  cover: "A slab of smoke-grey glass framed in dull pewter. Inside the glass, rows of tiny printed characters glow a faint, cool blue, as if lit from within. Etched in the lower right corner, small and frosted, an open hand. A later paper label is gummed to the pewter spine: REGISTER · IX."
+  condition: sound
+  colour: "smoke grey"
+
+length: fragment
+yield: { read: 1, shelve: 1 }
+teaches: [order:house-works-stratum-0]
+puzzles: [vestibule.register-gap]
+set: { id: keepers-registers, index: 9, of: 11 }
+room: vestibule
+whole: true
+tells: [imprint-checks, anachronistic-material]
+
+text: |
+  Entered this first day of my Keeping, in the hand of the Keeper, that the house may know who tends it.
+
+  H. Quist, lumen engineer, Rotterdam. Printed: my handwriting is a hazard.
+
+  Day 1. Survey. Reading Room lamps: oil, six, charming, inefficient. Windows: north light. No sun. Noted.
+
+  Day 2. The house etches a small open hand into every leaf I print. Anything made here is the house’s own, it seems, whatever it is made of. Fine.
+
+  Day 4. The house’s light is not optical. It comes off a book when the book is understood. It can nonetheless be bent. Tried a reading glass and a dish of salt: something in the corner of the Vestibule stopped muttering.
+
+  Day 9. Proposal: a lens room. Benches, a grinding wheel, salt in jars. Books looked at properly, not guessed at.
+
+  Day 10. Approved. By me. There is no one else to ask.

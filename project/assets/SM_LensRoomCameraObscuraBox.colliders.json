@@ -1,0 +1,71 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_LensRoomCameraObscuraBox_0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.395913,
+        0.266151,
+        0.33572
+      ],
+      "pos": [
+        0.081553,
+        0.266216,
+        0.000327
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_LensRoomCameraObscuraBox_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.303309,
+        0.266073,
+        0.257192
+      ],
+      "pos": [
+        0.084573,
+        0.798596,
+        0.002233
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_LensRoomCameraObscuraBox_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.415951,
+        0.265813,
+        0.26309
+      ],
+      "pos": [
+        -0.065035,
+        1.331158,
+        -0.02862
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+schema: 2
+id: a-course-of-experiments-for-the-ladies-of-bury
+kind: book
+status: draft
+title: "A Course of Experiments on the Air and the Electrical Fire, Performed for the Ladies of Bury St Edmunds, with the Syllabus"
+spine: "EXPERIMENTS"
+author: "Benjamin Haslop, lecturer in experimental philosophy"
+date: { year: 1753, display: "Bury St Edmunds, 1753" }
+
+stratum: 0
+class: 5
+division: 50
+mark: HAS
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [19, 12, 1.2]
+  mass_kg: 0.14
+  binding: "a slim octavo in marbled wrappers of red and grey, the syllabus printed with wide spaces between the heads and the lecturer’s own notes written between the lines in brown ink; EXPERIMENTS on a printed label, and the lecture numeral in roman on a small plate at the head of the spine"
+  cover: "Thin wrappers of red-and-grey marbled paper in a stone pattern, the red gone brick-coloured. A printed label: A COURSE OF EXPERIMENTS — B. HASLOP. The front wrapper has a small brown scorch the size of a fingertip near the lower edge, and the pages inside are crowded between their printed lines with a quick, slanting brown hand."
+  condition: worn
+  colour: "brick red and grey"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: orrery
+tells: [imprint-checks]
+
+text: |
+  *A Course of Experiments, in twelve Evenings at the Angel, by B. Haslop. The Ladies are desired to come early, the Machines wanting a warm Room.* Lecture the First. Of the Air, that it has weight: a glass globe weighed full, then emptied, and weighed again. [It weighed less. Miss Last asked what the air had weighed in her own drawing-room all these years. I said about as much as her harpsichord, and she sat down.]
+
+  Lecture the Second. The Air-Pump described, and the brass hemispheres, which, being emptied, cannot be pulled apart. [Two ladies on each side, with the handles. They could not part them. Mrs Hustler then let in the air by the cock and they all fell back on the sopha, which was not in the syllabus.]
+
+  Lecture the Third. Of the Spring of the Air: a shrivelled apple and a tied bladder placed in the receiver, which swell as the air is drawn out. [The apple came up smooth as June. Mrs Sallows asked if it could be done for faces. I said the effect does not last outside the glass. She said, neither does mine.]
+
+  ---
+
+  Lecture the Fourth. The Guinea and the Feather let fall together in the exhausted receiver. [They fell together. Mrs Abbot asked whether, in that case, the feather had been heavy all along. I said no, madam, the air had been in the way. She said that was true of most things in Bury.]
+
+  Lecture the Fifth. Of the Air as needful to Flame. A candle lit from a taper is set in the receiver, which, the air being drawn, burns blue and goes out; the air let in, it is lit again. [It went out very prettily. One young lady wept, so I lit it again at once from the same taper, and then twice more to show that it did not mind.]
+
+  Lecture the Sixth. Of the Air as needful to Sound: a bell rung in the receiver, which grows faint as the air is drawn. *The usual experiment upon a bird is omitted at this course.* [I omit it everywhere now. Miss Steggall thanked me afterward with great warmth, and asked whether the bell minded. I said I thought not.]
+
+  ---
+
+  Lecture the Seventh. Of the Weather-Glass: the quicksilver in the tube kept up by the weight of the air, and falling before rain. [Mrs Hustler’s husband has a barometer and taps it at breakfast. She asked whether tapping it did anything. I said it told the barometer he was there. She seemed to feel this explained a good deal.]
+
+  Lecture the Eighth. Of the Electrical Fire. A globe of glass turned by a handle and a band against the dry hand, which draws feathers, bran and leaf-gold, and gives a spark to a finger. [The bran danced. Miss Last drew a spark from my nose, by accident, she said. The room did not believe her, and I bowed.]
+
+  Lecture the Ninth. A boy hung by silk cords from the ceiling and electrified, so that sparks are drawn from his face and hands, and he attracts small papers. [My nephew Josiah, who is paid a shilling. He attracted the papers and a good deal of attention, and asks to be hung up at every town.]
+
+  ---
+
+  Lecture the Tenth. The Phial lately found in Leyden, which, being charged from the globe, holds the Fire in itself, and gives a shock to whoever touches its wire and its coat together. [Only gentlemen were to take the shock. The ladies would not hear of it. Mrs Abbot took it first, and said it was like being contradicted.]
+
+  The Last Lecture but One. Of the Shock passed through many persons. The company joins hands in a line, the first touching the coat of the phial, the last the wire. [Twenty-six ladies and the curate. They leapt together like one creature. The curate said it was the first time his parish had ever moved as one. Mrs Sallows said it would not happen twice.]
+
+  Lecture the Twelfth. Whether Lightning be the Electrical Fire, as is now proposed from Philadelphia. [The best questions I have had in nine years of lecturing came this evening, and none of them at Cambridge. Mrs Abbot asked, if lightning were fire of this kind, whether the sky had been holding hands. I said I did not know. I have been thinking about it since, all the way to Ipswich.]
+
+  *The Apparatus carried from town to town, as entered for the carrier at Newmarket.* One air-pump with its brass plate and two receivers; one pair of hemispheres, leathered; one electrical globe in its box, with band and cushion; one phial from Leyden and a spare; one glass tube a yard long, for the guinea and the feather; a weather-glass in a case, and a thermometer that has never agreed with it. [The carrier charges by the box and not by the weight, so the pump travels in the hamper with the hemispheres inside it, and the whole is entered as one box.]
+
+  *Terms of the Course.* One guinea for the twelve evenings, paid at the first; a daughter under fifteen at half price, if she comes with her mother; a maid to hold the candle, nothing. Doors at six, the lecture at seven, and the machines shown to any lady who stays after. [The maids pay nothing and listen best. At Sudbury a cook came every evening for her mistress, and had the whole syllabus by heart before the Fifth Lecture.]
+
+  *Of Breakages, as at Bury.* One receiver cracked in the Fifth Lecture, by the cold of the room and not by the lecturer; one globe split along its seam in the Eighth, by a ring on a lady’s finger; the cork of the phial lost, and found in the curate’s pocket. [The glass is paid for by the lecturer, never by the company. I have broken fourteen receivers in nine years, and have thanked every one of them for the lesson, between my teeth.]
+
+  *Questions left upon the table after the Course, with the Lecturer’s answers.* Whether the Electrical Fire is hot: it is not, madam, though it may feel so to the nose. Whether it will cure the tooth-ache: it has been tried, and the tooth was not told. Whether the Air-Pump might be hired for a christening: it might not. [Miss Steggall’s question, whether the bell minded, was left on the table by itself, folded small, and I have kept it.]
+
+  *Notice.* Mr Haslop proposes, if encouraged, to give the same Course at Ipswich after Christmas, and to follow it at Colchester in Lent, at the price and on the terms above. Ladies of Bury who attend there will be known to him, and need not subscribe twice, provided they bring their own receipt. [This is a kindness and also a safeguard. A lecturer who is known by sight is far less often asked to repeat the guinea and feather.]
+
+  *Cautions to a young lecturer, set down at the foot of the Syllabus.* Never promise the company what the machine has not done in a cold room. Never let a gentleman turn the handle of the electrical globe who says he understands it. Dry the glass before the company comes, and not after. [Never answer a lady’s question with a longer word than hers; it is quite untrue that she cannot follow, and quite true that she will remember.]
+
+  *To the Reader of this Syllabus.* The lines are only the heads of what was done. What was done between them is in my notes, and my notes are in my hand, and my hand is not fit to be set in type. If this copy has come to you from a lady’s work-table, I beg you to read the lectures in order, for the evenings were built one upon another like a card-house, and the Fifth does not stand without the Fourth. [My sister says nobody reads the end of a syllabus. I have written this for her.]

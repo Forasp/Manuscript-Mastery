@@ -1,0 +1,71 @@
+schema: 2
+id: houses-of-reef-stone
+kind: book
+status: draft
+title: "Houses of Reef-Stone: a Builder’s Guide for the Dogger Shores"
+spine: "REEF STONE"
+author: "Ines Ombler, master builder, of Grimsby and the South West Patch"
+date: { year: 2166, display: "Grimsby, 2166" }
+
+stratum: 3
+divergence: { year: 2058, point: "Reef-stone is grown on purpose, and the North Sea states raise the Dogger Bank above the water again." }
+class: 6
+division: 60
+mark: OMB
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [16, 16, 1.6]
+  mass_kg: 0.15
+  binding: "a square pocket book in a cover of rough pale-grey grown stone-board, light as cork and cold to the touch, the leaves of a printed paper made to get wet; REEF STONE in black on the spine, and the part numeral in arabic on a small plate at the head of the spine"
+  cover: "A square, flat little book whose covers are a rough pale-grey board grown from stone, pitted like pumice and surprisingly light, and cold in the hand however long it is held. REEF STONE is printed in black down the spine, with a small plate at its head holding an arabic numeral. The leaves inside are thick and faintly waxy, and a ring of dried salt marks where the book once sat in a puddle and came to no harm."
+  condition: worn
+  colour: "pale grey"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: automaton-workshop
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  This guide is for families who have taken up a shore and mean to live on it. I have built houses on the Dogger for thirty years, on the Rough, the Patch and the Tail End, and the first thing I tell everyone is this: you build with the island, not on it. It is already building. You are asking it to build a house.
+
+  Seed the footings in the spring and feed them through the summer, and by autumn you will have a wall to your knee. Stop feeding when it reaches the sill, or it will go on. The Sowersbys at Botney did not stop, and have a window that looks at the inside of their own wall.
+
+  House-stone grows faster than the Board’s third of a metre a year, because you feed it by hand above the water and wet it every tide, and it has nothing to do but you. Lay the seed-cord along the line of the walls, on the island’s own rock, and keep the shells and the Board meal coming. A wall that is hungry grows thin and brittle, and sulks.
+
+  Mark your footings in the first spring with pegs and a line, and keep to the line. The seed-cord does not know a parlour from a pigsty, and will only meet you as far as you have shown it. Lay a row of old shells across any place where a wall is to turn a corner, and the stone will turn there to follow them. Do not ask for a corner sharper than a right angle. It will give you a round one, and sulk at the refusal.
+
+  ---
+
+  To stop a wall, stop feeding it and keep it dry. Cover the head of it with sailcloth through one spring tide and the stone gives up and sets. Set stone is grey and rough and cold. It will take a nail, badly, and a coat of lime, well. If it is still faintly warm in the morning, it has not stopped. Leave the sailcloth on.
+
+  Cut your doors in the first week after the wall has set, never later. Use a wet saw and a patient person. Seal the cut faces with lime the same day, or the edges creep in over the winter and the door grows narrower than the person who uses it. The Board has photographs. Several are of me.
+
+  Floors want the most care and are given the least. Grown stone is never level, being fed by the hand and by the tide together, and a family that sets a table on it will find the soup leaning. Spread a bed of shell and lime a hand deep and screed it level with a board, then lay timber or flags on it. A floor on a dry bed will stay dry ten winters. A floor on a damp one will tell you, in the spring, by the smell.
+
+  Salt and wind are the island’s weather, not yours, and the stone does not mind them. You will. Put your door in the lee, away from the north-easterlies. Keep your windows small on the weather side and your best one facing the harbour. A gale over a young island throws spray at the roof all night, and you want to hear it as little as you can.
+
+  When you clear your footings you will lift a piece of the old land: moorlog, black and greasy, and now and then a tooth or an antler. The Board asks that you bag it, mark the place and take it to the office, and the Board is right. Do not put it in the wall. A bone in a footing is a hollow in the wall in forty years, and a hollow is where the damp begins. My mother kept a tooth on her mantel for a summer, until the Board came for it with very good manners.
+
+  ---
+
+  The roof is not stone. Stone grown overhead sags towards the light and drips all winter, and you will never get it dry. Roof in timber from Grimsby under turf, or under the sailcloth you stopped your walls with, tarred. A turf roof on the Patch grows good grass and better gulls. Fence them off it, or eat their eggs; the gulls do not mind which.
+
+  A word on chimneys, since reef-stone has opinions of its own about them. Overfed stone puts them up unasked, lumpy and out of true, and the children climb them. Never use one for your hearth. Build the flue of brick from the mainland, laid in lime and lined with clay pipe, and carry it up through a gap in the roof timbers. Keep the wall well clear of it, a hand’s breadth all round, or the stone will creep in and take the flue for part of itself.
+
+  Inside, stone walls are warm in summer and cool in winter, the wrong way round for a house on the Bank. Line them with timber or with felt from the mainland, and leave a hand’s gap behind for the air. A family that sleeps against bare reef-stone wakes with a stiff neck and the feeling of having been leaned on.
+
+  There is no sweet water on an island, for the stone sweats salt at every tide. Take the rain off your roof by a gutter of tarred sailcloth and keep it in a cistern grown at the back of the house and lined with lime, with a lid, and a board on the lid against the gulls. A family of five wants a cistern the size of the kitchen. The Board’s boat brings fresh water in a dry summer, at a price, and every family should be able to say how much it drank last year without looking it up.
+
+  Where your wall meets your neighbour’s the two stones grow into one, and the Reef Office will say the wall belongs to whichever bed it began in. Settle it at the seeding, not at the Monday hearing. Walk the line with your neighbour on a spring tide, drive a peg at each end and write both pegs into the Board’s ledger at Grimsby. My own house on the Patch stands on a party wall between two families who were not speaking when it was grown, and it is the warmest on the shore.
+
+  The Sowersbys, I should say, grew their house a whole room too big. They meant a kitchen, a parlour and two bedrooms, and fed the walls through a hot August while they were at the mainland for a wedding. They came home to a fifth room nobody had planned, grown out over the yard where the boat used to lie, with a wide door onto the slip. They keep the boat in it.
+
+  Last, a house is not the island’s idea of you, and you must not treat it as one. Hang your coats on it, nail up your pictures, scrub the floor, and when a gale takes a turf off the roof go up and put it back. The stone has done with your house; you have only begun.
+variants:
+  - paragraph: 2
+    text: |
+      Seed the footings in the spring and feed them through the summer, and by autumn you will have a wall to your knee. Stop feeding when it reaches the sill, or it will go on a little. The Sowersbys at Botney did not stop, and have a window that looks at the inside of their own wall.

@@ -1,0 +1,62 @@
+schema: 2
+id: mekhitars-list
+kind: book
+status: draft
+review: [armenian-reader]
+title: "What I Shall Tell Them at Home"
+spine: "TELL AT HOME"
+author: "Mekhitar of Ani, the Eighth Keeper"
+date: { year: null, display: "the Margin, the Eighth Keeping" }
+
+stratum: 0
+class: 0
+division: 20
+mark: MEK
+form: ""
+
+language: armenian
+physical:
+  dimensions_cm: [14, 9, 0.4]
+  mass_kg: 0.03
+  binding: "a slim booklet of six leaves sewn into a wrapper of thin dark red leather, with a small brass corner-piece at each lower corner; written in a small, upright, very even hand in brown ink with brass dust in it; the house’s open-hand watermark in the lower margin of every leaf"
+  cover: "A thin booklet in soft dark red leather, plain but for two tiny brass corners engraved with a rosette like a clock wheel. On the front, a single line of small, even Armenian letters in brown ink, glinting faintly where brass dust has caught in them. The leather is creased across the middle, as if the booklet were carried folded in a waistcoat pocket for years."
+  condition: sound
+  colour: "dark red"
+
+length: excerpt
+yield: { read: 1, shelve: 1 }
+room: keepers-quarters
+tells: [imprint-checks]
+
+text: |
+  # What I Shall Tell Them at Home
+
+  *If I go home. The clock first, because they will believe the clock.*
+
+  1. To the guild: that I have taught a clock to strike thirteen. It was not intended. It cannot now be untaught.
+
+  2. To Siranush: that a book flew down a gallery at my head, and I caught it in my cap like a pigeon. It was a book about pigeons. It was not grateful.
+
+  3. To my mother: that I eat.
+
+  4. That there is no gorge under these windows, and I look for it every morning all the same.
+
+  To my master at the guild: that I turned an arbor on a lathe built of patience, and it ran true, and I sat and looked at it. He will say that an arbor should be looked at only by the man who fits it. He will be pleased, and he will say nothing of it.
+
+  To Siranush: that I sit down to my bread now, at the hour, and that it is better for it. Not that I made her yoghurt soup, which split. That I stirred it back together, which she will count the greater feat, and then say too much salt.
+
+  To my mother: that I keep two of the three rules of her table and break the third daily, with a book propped against the salt. She will say that a man alone is allowed one fault, and that it is the one with the book in it. I shall not tell her which of the three it is.
+
+  To the guild: that I fill my inkwell with the filings from the saucer, and that my accounts glitter, and that I enter the brass as a cost. They will fine me. They should be made to read the accounts first.
+
+  To the children under the cathedral clock: that the eighth figure, the clockmaker at his bench who never moves, is the one doing the work. They have always known. Tell them it is still so, wherever the clockmaker happens to be.
+
+  That I cannot hear the bells of Ani from here, and miss them most in the morning, when they woke the lower town before the bakers did. The bakers never forgave them. Neither, I find, have I.
+
+  To the dyers’ row: that I looked for blue in this house, and found brass, and oak, and once a very fine red in a binding. That is all the colour I have. I have not forgotten the blue.
+
+  To the potters of the Kars gate: that a jar a third larger than the order is a kindness, and the figure that carries it has leaned for it ever since, and no one has the heart to straighten her. I should like to be a jar of that size in a house of the common measure. I think, on the whole, I am one.
+
+  5. To all of them, last: that someone writes in the margins here in green, small and slanted, is right about where everything is kept, and has never once been here when I was. I say good morning to it.
+
+  6. ~~That I shall be home for the apricots.~~

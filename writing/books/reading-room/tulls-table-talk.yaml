@@ -1,0 +1,85 @@
+schema: 2
+id: tulls-table-talk
+kind: book
+status: checked
+title: "Table-Talk, Sayings and Scraps, Collected by Erasmus Tull"
+spine: "TABLE-TALK · E.T."
+author: "Erasmus Tull, the Tenth Keeper"
+date: { year: null, display: "kept in the Margin, in the Tenth Keeping" }
+
+stratum: 0
+class: 8
+division: 70
+mark: TUL
+form: q
+
+language: english
+physical:
+  dimensions_cm: [28, 22, 4.5]
+  mass_kg: 1.4
+  binding: "half brown calf with marbled paper boards and a red morocco spine label; laid paper with the house watermark, a blind-stamped open hand, in the lower margin of every leaf"
+  cover: "Marbled boards in blue, red and mustard, rubbed pale at the edges, with two overlapping brown tea-rings on the front board. Brown calf spine, the corners bumped, a red label stamped in gilt: TABLE-TALK · E.T. A narrow slip of paper written in soft pencil sticks up from the top edge as a bookmark."
+  condition: worn
+  colour: "faded marbled blue"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+clues: [C-01, C-10]
+teaches: [reading-room:passage-to-bindery]
+teaches_at: { "reading-room:passage-to-bindery": 16 }
+room: reading-room
+tells: [imprint-checks]
+
+text: |
+  *Things worth keeping twice: copied out in the Margin by E. Tull, Tenth Keeper, for his own improvement and the house’s amusement.*
+
+  > “Nothing kept here is lost; it is only waiting to be found.”
+
+  The Fifth Keeper, from his poem of the lamp. I have had it lettered on a tea-tray! Nothing could be more consoling to a man who mislays his spectacles in a house of several thousand rooms. (Found them. In the teapot. Not lost, you see — only waiting!)
+
+  > “The marsh keeps what the sea forgets, and gives nothing back but light.”
+
+  Mrs Dunstan, *The Saltmarsh*, a romance of 1788, which came down the Drop smelling of smoke. Capital stuff! A drowned heiress, a great deal of tide and a marshman with one eye. Read it at a sitting and let the tea go cold, which I have not done since Cambridge.
+
+  The Drop sent up a crate this morning with no label on it at all. Inside were forty almanacs for the year 1766, each promising a different sort of weather for the same week! One has snow, another a plague of frogs, and a third says only *Expect Visitors*, which I have lettered on the lid of the tea-caddy in case it is a sign. Not one of them is wrong, as far as I can judge, for I have not had a visitor in some months.
+
+  “A sauce should be stirred by one hand and judged by another.” From a Venetian cook’s manual of 1570, and I have lettered it above the kettle, where it applies to tea with equal force. I made a pot this afternoon, stirred it with the left hand and judged it with the right, and I regret to report that both hands agreed it was dreadful. Capital advice all the same!
+
+  N.B. Took a tumble on the seventh step of the Long Stair, carrying a crate of Assyrian weather-omens and a full pot. Saved the omens. Lost the pot. Must have that step seen to!
+
+  > “Fog. No birds. The cook has hopes.”
+
+  From the log of the *Providence*, a Yarmouth herring lugger, 1803, lost with all her master’s papers. Hopes of *what*, the fellow does not say! I have thought of nothing else all week. A Yarmouth cook, too: I may well have bought bloaters from his grandson.
+
+  N.B. The tea chests in the Front of House are breeding. I counted nine at breakfast and eleven by supper, with no help from me that I can remember! Either the Drop is sending them up when my back is turned, or I am carrying them in my sleep, which would at least account for my being so tired. I shall lay a thread across the threshold tonight and see who steps over it.
+
+  “Count the crew twice; they will not mind.” This from the lid of a Genoese ship’s biscuit-tin, 1710, and I have taken it to heart, and counted everything in the Margin twice, except the Order, which resists. The spoons came to eleven, then to twelve, then, most agreeably, to eleven again. The books will not be counted at all, and sit upon their shelves looking pleased with themselves.
+
+  > “The scribe who hurries writes the debt twice.”
+
+  A scribe’s practice tablet from Lagash, with his thumbprint still in the corner. The house reads it to me in English, bless it. Very true! I have hurried the Order and ought now to write it all out twice. Or I should, if it were written down at all. It is in my head, which is the tidiest room in the house, though you would never think it to look at me. The tea chests in the Front of House are a temporary measure. I shall sort them on Tuesday. (There are no Tuesdays here, which is the whole difficulty.)
+
+  ---
+
+  The seventh step again! I have counted, and it is always the seventh, whichever end one starts from. That is not possible, and yet there it is, and there was I, sitting on it. Must have it seen to.
+
+  Lit the two lamps in the dark passage past the Reading Room, let myself into the Bindery with the big key, and read Wen’s little volume on paste right through at the bench. The room went warm as toast about me. The {lore} came off it like steam off a pudding! Tea, three cups. Went up to bed by the Long Stair, very carefully, counting.
+
+  ---
+
+  > “A book is a house with one window. Stay, and the view is yours.”
+
+  From the preface to a binder’s pattern-book, Bruges, 1530; the rest is all pictures of knots. I have sat in a good many houses this year, and the views are very fine. I shall make a pot of tea and go and sit in another.
+marginalia:
+  - hand: flett
+    after_paragraph: 3
+    text: "He shelved by smell, I think. It took me a year to undo him."
+  - hand: green
+    after_paragraph: 15
+    text: "Seventh step. Every time. Go up by the wall."
+  - hand: flett
+    after_paragraph: 15
+    text: "Counted it myself. Seventh from either end. I go up by the wall now."
+  - hand: flett
+    after_paragraph: 18
+    text: "(On a slip used as a bookmark:) For the morning — oil; paste for the Bindery; empty the Drop."

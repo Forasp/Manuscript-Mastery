@@ -1,0 +1,21 @@
+{
+ "bmat": 1,
+ "base_color": [
+  1,
+  1,
+  1
+ ],
+ "base_maps": [
+  "decal_dust_patch.png",
+  "decal_paste_smear.png",
+  "decal_chalk_ward.png",
+  "decal_salt_line.png",
+  "decal_ash_drift.png",
+  "decal_snow_sill.png",
+  "decal_frost_rime.png"
+ ],
+ "wrap": "clamp",
+ "roughness": 0.9,
+ "metallic": 0.0,
+ "source": "art/tools/decals.py"
+}

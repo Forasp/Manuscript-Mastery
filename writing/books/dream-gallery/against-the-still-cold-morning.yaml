@@ -1,0 +1,74 @@
+schema: 2
+id: against-the-still-cold-morning
+kind: book
+status: draft
+title: "Against the Still Cold Morning: a Bereavement Visitor’s Letter to the Weather Formulary Committee"
+spine: "PRESCRIBED"
+author: "Hester Lugg, bereavement visitor for the Sedgemoor holdings"
+date: { year: 2135, display: "Bridgwater, 2135" }
+
+stratum: 3
+divergence: { year: 2058, point: "Weather becomes something that can be ordered, and so something that can be bought and licensed." }
+class: 1
+division: 80
+mark: LUG
+form: ""
+
+language: english
+rewrite_of: prescribed-weather
+physical:
+  dimensions_cm: [18, 11, 0.6]
+  mass_kg: 0.09
+  binding: "sixteen slim pocket books in rust-orange grown card, damp-proof, the corners rounded, sewn with undyed linen thread; PRESCRIBED on the spine with an edition star, and the part number in arabic on a small plate at the head of the spine"
+  cover: "A slim round-cornered pocket book in matte card the warm rust orange of a bracken bank in November, slightly fibrous to the touch, as if it had been grown rather than pressed. The undyed linen stitching shows as small pale dashes along the spine. PRESCRIBED is printed down the spine in plain white capitals beside a small white star. On the front, in smaller type: A LETTER TO THE COMMITTEE. The card is faintly cool, and stays dry in a wet hand."
+  condition: sound
+  colour: "rust orange"
+
+length: excerpt
+effects: []
+yield: { read: 2, shelve: 1 }
+room: dream-gallery
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  *To the Weather Formulary Committee of the Somerset Practitioners, Bridgwater, from Hester Lugg, bereavement visitor for the Sedgemoor holdings, on the W-5. I have sat in forty kitchens on the morning after one was granted. I write on behalf of the kitchens.*
+
+  Your Formulary says not to tell the family what the morning is for, because they will know. They do know. That is the difficulty. Mrs Coombes knew at six, when the frost came down on her holding and nobody else’s, and she drew the curtains and kept them drawn until the thaw. She asked me who had ordered it.
+
+  A frost on one holding and not the next is a flag over the house. The neighbours see it from the drove. It says that someone has died here as plainly as a bell would, and a good deal more plainly than the family would choose. Some families, once the doctor has been, dread it for weeks.
+
+  ---
+
+  Mr Vowles at Chedzoy stayed in bed rather than see it. He told me afterwards that he lay listening for the wind that was not allowed, and got up at nine, when the sky had been clear an hour by licence, and that the morning had been taken from him twice: once by the death, and once by the Office.
+
+  I will not pretend it is always so. A girl at Westonzoyland went out into her frost at seven and walked the rhyne bank alone and came back with her face red, and said it was the first thing since that had been only for her. I am partisan, but I am not a liar, and she was glad of it.
+
+  Mrs Sweetland of Pawlett, a widow of eleven days, had the neighbours at her gate before eight. They had seen the frost on her paddock from the drove, and they brought a pie, a pot of tea and a good deal of tact. She told me that she had not been so well looked after in forty years, and that she would have given the lot to be left alone to be sad in peace. Both things were true, and she said them in the same breath.
+
+  A frost has its own manners, and the first of them is that it is public. A family may shut the door against a caller, but it cannot shut the door on a sky, and the children go out to school past a lawn gone white. At Cossington the schoolmistress, without being told, kept the Hembrow boy in at break so that nobody might ask him what it was for. I record that as the best use of a kindness I have seen made by anyone who was not paid for it.
+
+  I have asked why the order is written before the family are told. Dr Rossiter, one of your own practitioners, a good man who has sat through a great many of these mornings himself, said that a kindness delayed is a kindness lost, and that a family in the first hours cannot be asked anything. I answered that they can be asked whether they would like the curtains opened. He said he would think on it, and he did, I believe, for the length of the lane.
+
+  I should say what the frost does for me, since I am a partisan and will not hide it. It is a thing to carry in with me. I can say, as I put down my bag, that it is a hard morning out, and the family can answer about the weather and not about the grief, and in that small space we get as far as the kettle. A visitor with nothing to say is grateful for a frost, and I am, but I would rather be grateful to the family than to the Office.
+
+  The trouble is that it is prescribed. It is written on Form M by a practitioner who has not asked, with a licence number for the holding and one for the patient, and the patient is taken to be the whole family under the one sky. It arrives like a parcel nobody signed for. Grief is not a complaint of the chest.
+
+  Form M is a good form in its way, and I do not ask for it to be burned. It has the holding’s number and the patient’s number, and the hour of the thaw, and a box for the practitioner’s initials. It has no box for the name of the person who has died. I have known a widow find the form on her own table, read the whole of it, and say that it was very exact about everything but him.
+
+  There is another matter, which is the hour. The frost is to be gone by eight, and the Office keeps to the minute, so that a family sits down at a quarter to eight to a morning that is already being taken back. I do not say that the Committee should lengthen it. I say that a thing which ends on the minute should not have begun without a word.
+
+  ---
+
+  So I propose that the grieving be asked. Put a line on Form M, at the foot, for the family to fill or leave blank: *What weather would you like, or none?* Some will ask for rain. Some will ask for a wind, which the Office does not sell to small holders; let them ask. Most, I think, will write *none*.
+
+  It will be said that a question at the foot of the form is a burden on the grieving. It is a smaller burden than a frost they did not choose. The family may leave the line blank, and the practitioner is to take a blank as consent to nothing. I should like that put into the Formulary in so many words, since I have seen blanks read both ways.
+
+  Nor do I ask the Committee to trust families to know their own minds in a day. Some will not know until the week after. For those I should like a second chance written in: the visitor, or the practitioner on his next round, may ask again on the third day whether the weather was right, and the answer be kept for any later occasion at that holding. A holding that has been through it once will know its own mind better the next time, and it is kinder to have asked.
+
+  None is not a refusal of your kindness. It is the morning that was coming anyway, which your own last note commends to every practitioner. Only let the family be the ones to choose it, and know that they chose it. I shall go on sitting in kitchens whatever comes down. Yours, Hester Lugg.
+
+  *Minute of the Committee, appended by order.* Mrs Lugg’s letter read. W-5 struck from the edition of 2136. A line added at the foot of Form M, as proposed, for the family to fill or leave blank. Carried. The Committee thanks Mrs Lugg, and notes that the morning of the meeting was overcast, even, and nobody’s prescription.
+variants:
+  - paragraph: 2
+    text: |
+      Your Formulary says not to tell the family what the morning is for, because they will know. They do know. That is the difficulty. Mrs Coombes knew at six, when the frost came down on her holding and nobody else’s, and she drew the curtains and kept them drawn until the thaw. She asked me whether she had ordered it.

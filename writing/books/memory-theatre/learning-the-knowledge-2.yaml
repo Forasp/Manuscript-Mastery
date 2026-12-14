@@ -1,0 +1,75 @@
+schema: 2
+id: learning-the-knowledge-2
+kind: book
+status: draft
+title: "Learning the Knowledge: Notes of a Candidate for the Cab-Driver’s Licence, Kept Afoot and on a Borrowed Pony, Part II"
+spine: "KNOWLEDGE"
+author: "George Partridge, of Kennington"
+date: { year: 1899, display: "London, 1899" }
+
+stratum: 0
+class: 1
+division: 40
+mark: PAR
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [16, 10, 1.4]
+  mass_kg: 0.14
+  binding: "a pocket notebook in black oilcloth over card, the corners rounded and split, held shut by an elastic band gone slack, the leaves ruled feint and smudged with rain; KNOWLEDGE in white paint down the spine, and the volume numeral (II.1 to II.19) in roman on a small plate at the head of the spine"
+  cover: "A pocket notebook in black oilcloth, newer than its fellow but already cracked at the hinge, the rounded corners rubbed to grey card. The elastic band about it has been knotted where it broke. KNOWLEDGE runs down the spine in white paint, the K smudged by a thumb before it dried. A brown tide-line of fog-damp crosses the lower half of every leaf. A small plate at the head of the spine carries the volume numeral."
+  condition: worn
+  colour: "black"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: learning-the-knowledge, index: 2, of: 3 }
+room: memory-theatre
+tells: [imprint-checks]
+
+text: |
+  *South of the River, and the Bridges. January 1899.* I have lived in Kennington all my life and could not have told you, before this month, where Kennington Lane comes out at either end. A man goes from his door to his work and home again, and the rest of the parish is weather.
+
+  There are bridges to learn as well as streets. Upstream, Westminster, Lambeth, Vauxhall, Chelsea, the Albert and Battersea; downstream, Waterloo, Blackfriars, Southwark, London Bridge and the Tower Bridge, which opens for the river. Vauxhall is being built new, and a cab goes over on a wooden one beside it, slowly, with the river showing between the boards.
+
+  Lumb says the south is all funnels. Every road in it is making for a bridge or for the Elephant, and every street in Walworth is trying to get to one or the other and has not been told the way. Learn where each one is going, he says, and you need not learn where it has been.
+
+  *The Elephant.* So many roads run into the Elephant and Castle that I counted them from the island twice, and made it six the first time and seven the second, the difference being a turning by the corner public house that may or may not be a road. Lumb says it is a road if a cab can get into it, and a cab can, at a price. Ellen tied a pencil to my buttonhole with string for the counting, knowing me.
+
+  ---
+
+  The roads meet at St George’s Circus, by the obelisk, which has the miles cut in it to Westminster, to Fleet Street and to London Bridge. I stood there in the sleet and read them off like a candidate, and a boy selling matches read them after me, faster, and asked a penny for it. I gave it him. He had earned it.
+
+  Duchess will not go over the Albert Bridge, which shakes. There is a board at each end telling the soldiers from the barracks to break step upon it, and Duchess, who is no soldier, broke into a sweat and backed us into a brewer’s dray. The drayman was a man I used to work beside. He laughed until he had to sit down.
+
+  Duchess will not pass a certain coffee-stall in the Westminster Bridge Road, where a man gives her the heel of a loaf. She stops with her whole weight, and I may say what I like. I have found this is the way to learn a road: Duchess has the stalls, the troughs and the corners where a nosebag may be hung, and the road is those things with a street laid over them. A cabman would say the same, only louder.
+
+  February. A fog in Lambeth thick as stout. I went from the Elephant to Vauxhall by the kerbstones and by my nose: the vinegar works, the potteries, the tannery, then the gasworks, which tell you plainly when you have arrived. A blind man could drive the south. It tells you where you are by the smell, and is not shy about it.
+
+  *March. The Walworth Road on a Saturday night.* The whole of it is a market from the Elephant to the Green, with a naphtha flare over every barrow, and a candidate who tries to drive through it is carried along on a tide of cabbages. I went on foot, which was no better; a woman sold me a bootlace to be rid of me. At the far end I knew where the road ran for the first time, because I had been taken along it by the people.
+
+  ---
+
+  I walked my own street for the Knowledge, as if it were a stranger’s, and found a court off it I had never seen in thirty-four years, with a pump in it and washing out and a woman at a door, who asked what I wanted. I said I was learning it. She said she had lived there twenty years and never needed to.
+
+  Ellen knows the south better than I do now, from holding the map. Last night she asked me Camberwell Green to the Oval, and when I went by the Walworth Road she said, *Why?* and I could not tell her. She went by Camberwell New Road, and it was shorter. She would make a better cabman. She does not care for horses.
+
+  I have asked Ellen to put me in the Camberwell New Road with my eyes shut, and she puts me in the Peckham Road instead, to see if I notice. I notice. She has found the corners that look alike and sets them against me like a card-sharp. The kitchen table has become the Surrey side, with the sugar-basin for the Oval gasholders and the coal-scuttle for Kennington Church, and I may not move the scuttle.
+
+  The young clerk with the bicycle has his licence, and gave it up within a month for a stool in an insurance office, which he says is warmer. Fenn was sent away again in March for putting the Lambeth Walk in Kennington. It is not in Kennington. Fenn says it ought to be, and he may have a point.
+
+  *April.* Lumb took me to the Embankment to see how a rank is worked: the cabs in their order, the order they move up, and the fares who know a cabman by the set of his hat. A man from the Yard stood at the end with a note-book. The rules are written on the Yard’s board and are not the rules, which are in the men. I learnt more from an hour on the rank than from a month of the map.
+
+  ---
+
+  Something has happened since the spring. A street I have walked now comes with its neighbours fastened to it, like a tooth with its roots. Give me Brixton Road and I have Stockwell with it, and the Clapham Road, and the back way to the Oval by the gasholders. The map has stopped being a map. It is the thing itself, only small.
+
+  Lumb’s word at the shelter, that the city learns you back, I took for an old man’s saying. I see now it is half true. The city does not learn me. But it has stopped lying to me. Clerkenwell lies flat now, or else I have learnt the slant it lies at, and that comes to the same thing on a wet night.
+
+  I have begun to know the south by its bridges at night, which I did not expect. Southwark is the quietest of them, a rich man’s folly that nobody crosses, and a cabman may stand there an hour and not be hired. The river under Waterloo makes a noise like a crowd a long way off. By the Albert, with the soldiers’ board, I take off my hat to Duchess, who has not forgiven it.
+
+  June. Lumb says I am ready to be sent away. Every man is sent away the first time, he says; it is how the Yard says good morning. I have put on my good coat to see how it sits, and Duchess looked at it and blew through her nose, which Ellen says is the most anybody will say about it.
+
+  Ellen has sewn the lining of the good coat where it was split, and says that if I am sent away it shall not be for my buttons. Lumb has given me his advice for the Yard, which is to answer a route by naming the road first and the turnings after, and to say “I couldn’t say, sir” to nothing. A man from the shelter who went in on Tuesday came out white. I have put the pencil in my pocket and left the string on the buttonhole for luck.

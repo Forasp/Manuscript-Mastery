@@ -1,0 +1,44 @@
+schema: 2
+id: disputation-fourth
+kind: book
+status: draft
+title: "The Four Disputations: the Fourth"
+title_original: "Quattuor disputationes: quarta"
+spine: "DISPUTATIO · IV"
+author: "Anonymous (a master of arts at Paris)"
+date: { year: 1310, display: "Paris, c. 1310", approx: true }
+
+stratum: 0
+class: 1
+division: 30
+mark: DIS
+form: ""
+
+language: latin
+physical:
+  dimensions_cm: [21, 15, 0.7]
+  mass_kg: 0.11
+  binding: "a single quire of parchment in a limp vellum wrapper, sewn through the fold with one twisted leather tacket; a blank final leaf"
+  cover: "A limp vellum wrapper, the most smoke-browned of the four, its lower edge singed into a soft dark wave. In the middle, in a small brown book-hand, the word DISPUTATIO, and under it a large red Roman numeral IV. Below the numeral someone has drawn a tiny red spiral, like a stair seen from above. A single knot of dark leather shows at the fold."
+  condition: worn
+  colour: "smoke-browned vellum"
+
+length: fragment
+yield: { read: 1, shelve: 1 }
+puzzles: [long-stair.stair-of-argument]
+set: { id: disputations, index: 4, of: 4 }
+room: long-stair
+tells: [imprint-checks]
+
+text: |
+  Here begins the fourth disputation: whether an argument may return to its beginning without fault.
+
+  It seems that it may not. For the logicians call such an argument a circle, and a vice, since it proves only what it first assumed.
+
+  On the contrary: a stair turns about its pillar, and goes up.
+
+  I answer that a circle is a fault only when it comes back to the same place. An argument that returns to its beginning by way of everything between comes back higher, as a stair does, and sees the first step from above.
+
+  To the argument: it assumed what it proves, yes, but it did not yet know it.
+
+  Let the reader, therefore, go back to the First Disputation, which asks whether every question has an answer. It will read differently now.

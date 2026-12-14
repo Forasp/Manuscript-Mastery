@@ -1,0 +1,79 @@
+schema: 2
+id: the-physic-beds-of-the-long-patience
+kind: book
+status: draft
+title: "The Physic-Beds of the Long Patience: Rules and Record of the Garden Committee"
+spine: "PHYSIC-BEDS"
+author: "the Garden Committee of the Long Patience"
+date: { year: 2185, display: "the ship Long Patience, in transit, ship-year 30 (2185)" }
+
+stratum: 3
+divergence: { year: 2071, point: "The first slow ships leave for the stars with a library aboard, which must last the crossing." }
+class: 6
+division: 20
+mark: PHY
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [21, 14, 0.8]
+  mass_kg: 0.15
+  binding: "each volume a thin book in grown kelp-leather the deep brown of wet weed, over light boards, the leaves of the pale light-holding paper, sewn with the ship’s cold-thread; PHYSIC-BEDS in plain type, and the part number in arabic on a small plate at the head of the spine"
+  cover: "A thin book in supple leather the deep wet brown of weed at low tide, with a faint sheen and a long ripple through it where the kelp grew. Printed small in plain white type: PHYSIC-BEDS · GARDEN COMMITTEE. Below it, a line drawing of a single cut-back willow stool with three new shoots. The page edges glow a soft greenish white when the light is low. A small plate at the head of the spine with the part number."
+  condition: sound
+  colour: "wet-weed brown"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: still-room
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  *Rules and record of the physic-beds of the Long Patience, kept by the Garden Committee, ship-year 30. The physic-beds are the strip of deck four, aft of the potato tanks, where the ship grows the simples it cannot make. They are small. The crossing is not. Both facts are in every rule below.*
+
+  Rule 1. Nothing shall be grown in the physic-beds that the surgeon cannot name a use for. Rule 2. The seed-store shall be drawn on only when a bed fails, and every seed drawn shall be repaid from that bed’s own seed before the bed is called recovered. The seed-store was packed by people who had stood in a field. It cannot be packed again.
+
+  Rule 3. The foxglove is grown in the locked frame, and the key is the surgeon’s. Its leaves go to the surgeon only, never to the galley or a passenger, for any reason. Once a year the Schoolroom brings every class to the frame to see it through the glass, so that no child aboard grows up unable to know it.
+
+  ---
+
+  Rule 4. The poppy is grown by the surgeon’s licence, renewed each ship-year, to the seed-head only, and cut under a witness from the Committee and counted into the surgeon’s locker. The Committee does not grow the poppy for its flowers. The Committee has noticed the flowers, and has minuted that it noticed them.
+
+  Bed 4, willow. Coppiced in ship-month 3 as every year; the bark stripped, dried in the warm duct and sent to the surgeon. Two passengers have asked again for a willow left to grow into a tree. The Committee has again declined, having measured the deck. Minority report: lavender, for no reason. Carried.
+
+  Bed 2, feverfew, and the mint in its own trough beside it. The mint is not given a bed. Mint given a bed takes the deck, and then the next deck. The feverfew goes to the night watch, who have the headaches, and the mint to the galley, which has the night watch.
+
+  Bed 1, calendula. The petals dried in the warm duct and sent to the surgeon for salves, and the rest of the flower to the Schoolroom, where children pull them apart to learn what a flower is made of. The surgeon has never complained. The Committee has noted that the calendula is the only bed in which a use and a pleasure are the same plant, and has again been reminded of its rules.
+
+  Bed 3, sage. For the throat, and for the galley, which has argued that sage in a stew is a use. The Committee agreed, on condition that the galley submit its stew to the surgeon on the first night. The surgeon reported that it did no harm and was, on the whole, an improvement. The bed has been doubled.
+
+  Bed 5, comfrey. For the outside only, as the surgeon has asked be minuted again in larger letters. The leaves are cut young and sent to the surgeon’s locker, and the roots are left alone. A passenger asked whether it could be made into a tea. She was told by the Chair, with some feeling, that it could not.
+
+  ---
+
+  Bed 6, chamomile. Failed in ship-month 7, a grey mould through the whole bed in four days. Drawn on the seed-store, one packet, by vote. The packet was dated from before the leaving, and printed with the name of a seed-house in a city none of the Committee has seen. The members present asked that the minutes record that they opened it carefully. They did.
+
+  After the mould. The trays of Bed 6 were scoured, the duct above it cleared, and the soil turned and left empty for a month, as the surgeon advised. The Committee then looked at all the other beds, found nothing, and was not reassured. It was agreed that the mould would be watched for in every ship-month, by every member in turn, for as long as the ship was in transit. The first watcher was the Chair, who was not happy.
+
+  Of the long quarrel. Since ship-year 9 the Committee has argued whether anything may be grown for its smell alone. The majority holds that a smell is not a use, and that every leaf on deck four is a leaf the crossing may need. The minority holds that a smell is a use, and invites the majority to stand by the beds at the end of a double shift and say otherwise.
+
+  Rule 5. The beds are to be watered from the recovered stream by the day-watch on the deck-four roster, never by the Committee, which keeps the minutes and the key. The roster was adopted after a ship-month in which every member was out of kilter with every other on the question of when to water, and the beds went dry on the third day. The Committee has not watered a plant since, and has not been blamed for one.
+
+  The surgeon’s report for the year. The willow bark did well, the feverfew well, the chamomile late. The surgeon adds that her most frequent prescription remains a slow walk along deck four past the beds, which costs no seed, is in no pharmacopoeia, and is taken by more passengers than anything she keeps in the locker.
+
+  ---
+
+  Of the day-strips. The light over the beds is cut by an hour in ship-month 12, so that the plants have a winter. The Committee voted this in ship-year 3, when the feverfew would not flower without one. Nothing aboard has had a winter since the leaving except the physic-beds. Some passengers come to stand in it.
+
+  Of the rosemary. A passenger boarded in ship-year 1 with a rosemary in a pot inside her coat, against regulations. Its cuttings are in every quarter of the ship now. It has never been grown in the physic-beds, being for smell. It has been carried, unminuted, to every funeral aboard, and the Committee has never once asked who carried it.
+
+  Of the junior gardener. Each year the Schoolroom sends the Committee one child of ten, to be junior gardener for a ship-year, with a small trowel, a name-tag and the right to ask any member any question. This year it is a boy who has asked, so far, why the physic-beds have no flowers, why they have a winter, and why the Chair has a cough. The Chair has asked that the third question be struck. It has not been.
+
+  Of the seed-ledger. Every seed drawn from the store, and every seed repaid, is entered in a ledger kept in the surgeon’s locker, by whoever is Chair. The ledger shows a small deficit in the chamomile and a small surplus in the sage. The Committee has voted to leave both as they stand, the chamomile being late and the sage generous, and to look again at the turn of the year.
+
+  Bed 4, end of ship-year 30. The willow cut back to its stool, as every year, to come again in spring, as every year. Someone has tied a strip of blue cloth round the stool, as if it were a tree. The Committee has not voted on the cloth. It is not a plant, and is not within the rules.
+variants:
+  - paragraph: 5
+    text: |
+      Bed 4, willow. Coppiced in ship-month 3 as every year; the bark stripped, dried in the warm duct and sent to the surgeon. Two passengers have asked again for a willow left to grow into a tree. The Committee has again declined, having measured the deck. Minority report: lavender, for no reason. Lost.

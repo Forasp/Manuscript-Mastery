@@ -1,0 +1,3516 @@
+[
+ {
+  "id": "sp-herb-bundle",
+  "group": "small",
+  "room": "shared",
+  "source": "derived",
+  "route": "tripo",
+  "clean_prompt": "Three hanging bundles of dried herbs tied with twine, lavender, sage and rosemary, one small clump each. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "notes": "used by: still-room bc2, still-room herb rack, dressing r1 herb rack x2, chandlery",
+  "removed_clutter": [],
+  "clutter_route": {}
+ },
+ {
+  "id": "sp-apothecary-jars",
+  "group": "small",
+  "room": "shared",
+  "source": "derived",
+  "route": "tripo",
+  "clean_prompt": "A set of four small glazed apothecary jars with cork stoppers and paper labels, standing in a row. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "notes": "used by: still-room bc1, still-room counter, lens-room rack",
+  "removed_clutter": [],
+  "clutter_route": {}
+ },
+ {
+  "id": "sp-oilskin-coat",
+  "group": "small",
+  "room": "shared",
+  "source": "derived",
+  "route": "tripo",
+  "clean_prompt": "A single yellow oilskin sou'wester coat hanging from one iron peg. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "notes": "used by: keepers-quarters bc1, keepers-quarters peg rail, vestibule coat tree, flett-shelves",
+  "removed_clutter": [],
+  "clutter_route": {}
+ },
+ {
+  "id": "sp-sea-boots",
+  "group": "small",
+  "room": "shared",
+  "source": "derived",
+  "route": "tripo",
+  "clean_prompt": "A pair of worn black rubber sea boots standing upright. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "notes": "used by: keepers-quarters peg rail, flett-shelves",
+  "removed_clutter": [],
+  "clutter_route": {}
+ },
+ {
+  "id": "sp-brass-weights",
+  "group": "small",
+  "room": "shared",
+  "source": "derived",
+  "route": "tripo",
+  "clean_prompt": "A small set of stacked brass balance weights and a pile of coins on a flat tray. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "notes": "used by: counting-house bc1, bc3, counting desk, map table, tablet-vault trays, lead-stack desk",
+  "removed_clutter": [],
+  "clutter_route": {}
+ },
+ {
+  "id": "sp-pigment-pots",
+  "group": "small",
+  "room": "shared",
+  "source": "derived",
+  "route": "tripo",
+  "clean_prompt": "A row of five small clay pigment pots with ground colour and a stone muller. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "notes": "used by: scriptorium bc2, ink-grinding table, cipher desk",
+  "removed_clutter": [],
+  "clutter_route": {}
+ },
+ {
+  "id": "sp-rope-creel",
+  "group": "small",
+  "room": "shared",
+  "source": "derived",
+  "route": "tripo",
+  "clean_prompt": "A coil of thick hemp rope beside one wooden lobster creel. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "notes": "used by: flett-shelves rope coil, keepers-quarters bc2, hearth-hall",
+  "removed_clutter": [],
+  "clutter_route": {}
+ },
+ {
+  "id": "sp-hand-tools",
+  "group": "small",
+  "room": "shared",
+  "source": "derived",
+  "route": "tripo",
+  "clean_prompt": "A set of five old hand tools: hammer, saw, chisel, mallet and pincers, laid side by side. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "notes": "used by: dressing r1 tool rack x2, automaton-workshop vice bench, bindery",
+  "removed_clutter": [],
+  "clutter_route": {}
+ },
+ {
+  "id": "sp-garland",
+  "group": "small",
+  "room": "shared",
+  "source": "derived",
+  "route": "tripo",
+  "clean_prompt": "A short festival garland of dried wheat, leaves and ribbons in a gentle swag. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "notes": "used by: hearth-hall bc2, hearth-hall sideboard, own-timeline banners",
+  "removed_clutter": [],
+  "clutter_route": {}
+ },
+ {
+  "id": "sp-pillows-throws",
+  "group": "small",
+  "room": "shared",
+  "source": "derived",
+  "route": "kit-reuse",
+  "clean_prompt": "Cushions and folded throws.",
+  "notes": "kit SM_Pillow, SM_Blanket_Folded_Blue/Grey; no run",
+  "removed_clutter": [],
+  "clutter_route": {}
+ },
+ {
+  "id": "bc-r1-A1",
+  "group": "bookcase-r1",
+  "room": "Gallery",
+  "source": "shots/A1.jpg Standard front",
+  "route": "tripo",
+  "clean_prompt": "A single empty gallery-family library bookcase shell, 1 m wide and 2.25 m tall, outer stiles, plinth, cornice and crest only, open empty bay, no shelves inside, shown front-on. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [
+   "books"
+  ],
+  "clutter_route": {
+   "books": "kit SM_Book_Octavo"
+  },
+  "notes": "Shelf boards from kit; Oversize from Blender. Side clutter not individually audited from the image: drop anything not attached to the carcass."
+ },
+ {
+  "id": "bc-r1-A2",
+  "group": "bookcase-r1",
+  "room": "Gallery",
+  "source": "shots/A2.jpg Standard front",
+  "route": "tripo",
+  "clean_prompt": "A single empty gallery-family library bookcase shell, 1 m wide and 2.25 m tall, outer stiles, plinth, cornice and crest only, open empty bay, no shelves inside, shown front-on. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [
+   "books"
+  ],
+  "clutter_route": {
+   "books": "kit SM_Book_Octavo"
+  },
+  "notes": "Shelf boards from kit; Oversize from Blender. Side clutter not individually audited from the image: drop anything not attached to the carcass."
+ },
+ {
+  "id": "bc-r1-B1",
+  "group": "bookcase-r1",
+  "room": "Collegiate",
+  "source": "shots/B1.jpg Standard front",
+  "route": "tripo",
+  "clean_prompt": "A single empty collegiate-family library bookcase shell, 1 m wide and 2.25 m tall, outer stiles, plinth, cornice and crest only, open empty bay, no shelves inside, shown front-on. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [
+   "books"
+  ],
+  "clutter_route": {
+   "books": "kit SM_Book_Octavo"
+  },
+  "notes": "Shelf boards from kit; Oversize from Blender. Side clutter not individually audited from the image: drop anything not attached to the carcass."
+ },
+ {
+  "id": "bc-r1-B2",
+  "group": "bookcase-r1",
+  "room": "Collegiate",
+  "source": "shots/B2.jpg Standard front",
+  "route": "tripo",
+  "clean_prompt": "A single empty collegiate-family library bookcase shell, 1 m wide and 2.25 m tall, outer stiles, plinth, cornice and crest only, open empty bay, no shelves inside, shown front-on. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [
+   "books"
+  ],
+  "clutter_route": {
+   "books": "kit SM_Book_Octavo"
+  },
+  "notes": "Shelf boards from kit; Oversize from Blender. Side clutter not individually audited from the image: drop anything not attached to the carcass."
+ },
+ {
+  "id": "bc-r1-C1",
+  "group": "bookcase-r1",
+  "room": "Chapel",
+  "source": "shots/C1.jpg Standard front",
+  "route": "tripo",
+  "clean_prompt": "A single empty chapel-family library bookcase shell, 1 m wide and 2.25 m tall, outer stiles, plinth, cornice and crest only, open empty bay, no shelves inside, shown front-on. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [
+   "books"
+  ],
+  "clutter_route": {
+   "books": "kit SM_Book_Octavo"
+  },
+  "notes": "Shelf boards from kit; Oversize from Blender. Side clutter not individually audited from the image: drop anything not attached to the carcass."
+ },
+ {
+  "id": "bc-r1-C2",
+  "group": "bookcase-r1",
+  "room": "Chapel",
+  "source": "shots/C2.jpg Standard front",
+  "route": "tripo",
+  "clean_prompt": "A single empty chapel-family library bookcase shell, 1 m wide and 2.25 m tall, outer stiles, plinth, cornice and crest only, open empty bay, no shelves inside, shown front-on. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [
+   "books"
+  ],
+  "clutter_route": {
+   "books": "kit SM_Book_Octavo"
+  },
+  "notes": "Shelf boards from kit; Oversize from Blender. Side clutter not individually audited from the image: drop anything not attached to the carcass."
+ },
+ {
+  "id": "bc-r1-D1",
+  "group": "bookcase-r1",
+  "room": "Workshop",
+  "source": "shots/D1.jpg Standard front",
+  "route": "tripo",
+  "clean_prompt": "A single empty workshop-family library bookcase shell, 1 m wide and 2.25 m tall, outer stiles, plinth, cornice and crest only, open empty bay, no shelves inside, shown front-on. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [
+   "books"
+  ],
+  "clutter_route": {
+   "books": "kit SM_Book_Octavo"
+  },
+  "notes": "Shelf boards from kit; Oversize from Blender. Side clutter not individually audited from the image: drop anything not attached to the carcass."
+ },
+ {
+  "id": "bc-r1-D2",
+  "group": "bookcase-r1",
+  "room": "Workshop",
+  "source": "shots/D2.jpg Standard front",
+  "route": "tripo",
+  "clean_prompt": "A single empty workshop-family library bookcase shell, 1 m wide and 2.25 m tall, outer stiles, plinth, cornice and crest only, open empty bay, no shelves inside, shown front-on. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [
+   "books"
+  ],
+  "clutter_route": {
+   "books": "kit SM_Book_Octavo"
+  },
+  "notes": "Shelf boards from kit; Oversize from Blender. Side clutter not individually audited from the image: drop anything not attached to the carcass."
+ },
+ {
+  "id": "bc-r1-E1",
+  "group": "bookcase-r1",
+  "room": "Archive",
+  "source": "shots/E1.jpg Standard front",
+  "route": "tripo",
+  "clean_prompt": "A single empty archive-family library bookcase shell, 1 m wide and 2.25 m tall, outer stiles, plinth, cornice and crest only, open empty bay, no shelves inside, shown front-on. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [
+   "books"
+  ],
+  "clutter_route": {
+   "books": "kit SM_Book_Octavo"
+  },
+  "notes": "Shelf boards from kit; Oversize from Blender. Side clutter not individually audited from the image: drop anything not attached to the carcass."
+ },
+ {
+  "id": "bc-r1-E2",
+  "group": "bookcase-r1",
+  "room": "Archive",
+  "source": "shots/E2.jpg Standard front",
+  "route": "tripo",
+  "clean_prompt": "A single empty archive-family library bookcase shell, 1 m wide and 2.25 m tall, outer stiles, plinth, cornice and crest only, open empty bay, no shelves inside, shown front-on. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [
+   "books"
+  ],
+  "clutter_route": {
+   "books": "kit SM_Book_Octavo"
+  },
+  "notes": "Shelf boards from kit; Oversize from Blender. Side clutter not individually audited from the image: drop anything not attached to the carcass."
+ },
+ {
+  "id": "bc-r1-F1",
+  "group": "bookcase-r1",
+  "room": "Instruments",
+  "source": "shots/F1.jpg Standard front",
+  "route": "tripo",
+  "clean_prompt": "A single empty instruments-family library bookcase shell, 1 m wide and 2.25 m tall, outer stiles, plinth, cornice and crest only, open empty bay, no shelves inside, shown front-on. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [
+   "books"
+  ],
+  "clutter_route": {
+   "books": "kit SM_Book_Octavo"
+  },
+  "notes": "Shelf boards from kit; Oversize from Blender. Side clutter not individually audited from the image: drop anything not attached to the carcass."
+ },
+ {
+  "id": "bc-r1-F2",
+  "group": "bookcase-r1",
+  "room": "Instruments",
+  "source": "shots/F2.jpg Standard front",
+  "route": "tripo",
+  "clean_prompt": "A single empty instruments-family library bookcase shell, 1 m wide and 2.25 m tall, outer stiles, plinth, cornice and crest only, open empty bay, no shelves inside, shown front-on. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [
+   "books"
+  ],
+  "clutter_route": {
+   "books": "kit SM_Book_Octavo"
+  },
+  "notes": "Shelf boards from kit; Oversize from Blender. Side clutter not individually audited from the image: drop anything not attached to the carcass."
+ },
+ {
+  "id": "bc-r1-G1",
+  "group": "bookcase-r1",
+  "room": "Theatre",
+  "source": "shots/G1.jpg Standard front",
+  "route": "tripo",
+  "clean_prompt": "A single empty theatre-family library bookcase shell, 1 m wide and 2.25 m tall, outer stiles, plinth, cornice and crest only, open empty bay, no shelves inside, shown front-on. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [
+   "books"
+  ],
+  "clutter_route": {
+   "books": "kit SM_Book_Octavo"
+  },
+  "notes": "Shelf boards from kit; Oversize from Blender. Side clutter not individually audited from the image: drop anything not attached to the carcass."
+ },
+ {
+  "id": "bc-r1-G2",
+  "group": "bookcase-r1",
+  "room": "Theatre",
+  "source": "shots/G2.jpg Standard front",
+  "route": "tripo",
+  "clean_prompt": "A single empty theatre-family library bookcase shell, 1 m wide and 2.25 m tall, outer stiles, plinth, cornice and crest only, open empty bay, no shelves inside, shown front-on. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [
+   "books"
+  ],
+  "clutter_route": {
+   "books": "kit SM_Book_Octavo"
+  },
+  "notes": "Shelf boards from kit; Oversize from Blender. Side clutter not individually audited from the image: drop anything not attached to the carcass."
+ },
+ {
+  "id": "bc-r1-H1",
+  "group": "bookcase-r1",
+  "room": "Hearth and harbour",
+  "source": "shots/H1.jpg Standard front",
+  "route": "tripo",
+  "clean_prompt": "A single empty hearth and harbour-family library bookcase shell, 1 m wide and 2.25 m tall, outer stiles, plinth, cornice and crest only, open empty bay, no shelves inside, shown front-on. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [
+   "books"
+  ],
+  "clutter_route": {
+   "books": "kit SM_Book_Octavo"
+  },
+  "notes": "Shelf boards from kit; Oversize from Blender. Side clutter not individually audited from the image: drop anything not attached to the carcass."
+ },
+ {
+  "id": "bc-r1-H2",
+  "group": "bookcase-r1",
+  "room": "Hearth and harbour",
+  "source": "shots/H2.jpg Standard front",
+  "route": "tripo",
+  "clean_prompt": "A single empty hearth and harbour-family library bookcase shell, 1 m wide and 2.25 m tall, outer stiles, plinth, cornice and crest only, open empty bay, no shelves inside, shown front-on. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [
+   "books"
+  ],
+  "clutter_route": {
+   "books": "kit SM_Book_Octavo"
+  },
+  "notes": "Shelf boards from kit; Oversize from Blender. Side clutter not individually audited from the image: drop anything not attached to the carcass."
+ },
+ {
+  "id": "bc-r2-vestibule-1",
+  "group": "bookcase-r2",
+  "room": "vestibule",
+  "source": "round2/vestibule.jpg #1",
+  "route": "tripo",
+  "clean_prompt": "A single empty library bookcase shell, 1 m wide and 2.25 m tall, front-on: a case built into a round stone arch with a carved keystone; outer frame, plinth, cornice and crest only, open empty bay with no shelves and no books. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": "Shelf boards from kit; Oversize from Blender."
+ },
+ {
+  "id": "bc-r2-vestibule-2",
+  "group": "bookcase-r2",
+  "room": "vestibule",
+  "source": "round2/vestibule.jpg #2",
+  "route": "tripo",
+  "clean_prompt": "A single empty library bookcase shell, 1 m wide and 2.25 m tall, front-on: a case whose cornice is held up by two carved caryatid figures of robed librarians; outer frame, plinth, cornice and crest only, open empty bay with no shelves and no books. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": "Shelf boards from kit; Oversize from Blender."
+ },
+ {
+  "id": "bc-r2-vestibule-3",
+  "group": "bookcase-r2",
+  "room": "vestibule",
+  "source": "round2/vestibule.jpg #3",
+  "route": "tripo",
+  "clean_prompt": "A single empty library bookcase shell, 1 m wide and 2.25 m tall, front-on: a case standing on a plinth of brass-framed card-catalogue drawers with a hooded clock as its crest; outer frame, plinth, cornice and crest only, open empty bay with no shelves and no books. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": "BAY CAVEAT: drawer base -> shallow drawer-front relief on the 0.10 plinth only; full card-drawer bank becomes slot-less dressing piece (kit SM_CardDrawer)"
+ },
+ {
+  "id": "bc-r2-reading-room-1",
+  "group": "bookcase-r2",
+  "room": "reading-room",
+  "source": "round2/reading-room.jpg #1",
+  "route": "tripo",
+  "clean_prompt": "A single empty library bookcase shell, 1 m wide and 2.25 m tall, front-on: a tall oak case with a brass rolling-ladder rail and a swing-arm reading lamp; outer frame, plinth, cornice and crest only, open empty bay with no shelves and no books. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [
+   "ladder",
+   "reading lamp"
+  ],
+  "clutter_route": {
+   "ladder": "kit SM_RollingLadder",
+   "reading lamp": "kit SM_BayLamp_Shaded"
+  },
+  "notes": "Shelf boards from kit; Oversize from Blender."
+ },
+ {
+  "id": "bc-r2-reading-room-2",
+  "group": "bookcase-r2",
+  "room": "reading-room",
+  "source": "round2/reading-room.jpg #2",
+  "route": "tripo",
+  "clean_prompt": "A single empty library bookcase shell, 1 m wide and 2.25 m tall, front-on: a case built around a cushioned bay-window seat; outer frame, plinth, cornice and crest only, open empty bay with no shelves and no books. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [
+   "cushions",
+   "throw"
+  ],
+  "clutter_route": {
+   "cushions": "shared small piece sp-pillows-throws",
+   "throw": "shared small piece sp-pillows-throws"
+  },
+  "notes": "BAY CAVEAT: window seat replaces the bottom bays -> case becomes two narrow side towers + arch crest; seat is slot-less dressing (kit SM_WindowSeat)"
+ },
+ {
+  "id": "bc-r2-reading-room-3",
+  "group": "bookcase-r2",
+  "room": "reading-room",
+  "source": "round2/reading-room.jpg #3",
+  "route": "tripo",
+  "clean_prompt": "A single empty library bookcase shell, 1 m wide and 2.25 m tall, front-on: a case with a carved owl crest and a pull-out green baize reading shelf; outer frame, plinth, cornice and crest only, open empty bay with no shelves and no books. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [
+   "candles"
+  ],
+  "clutter_route": {
+   "candles": "kit SM_Candlestick"
+  },
+  "notes": "BAY CAVEAT: pull-out baize desk in the middle bay -> drop from shell; desk becomes slot-less dressing (kit SM_ReadingDesk)"
+ },
+ {
+  "id": "bc-r2-bindery-1",
+  "group": "bookcase-r2",
+  "room": "bindery",
+  "source": "round2/bindery.jpg #1",
+  "route": "tripo",
+  "clean_prompt": "A single empty library bookcase shell, 1 m wide and 2.25 m tall, front-on: a case standing on a printer's typecase base of many shallow drawers; outer frame, plinth, cornice and crest only, open empty bay with no shelves and no books. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": "BAY CAVEAT: typecase drawers -> plinth relief only; typecase chest becomes slot-less dressing piece"
+ },
+ {
+  "id": "bc-r2-bindery-2",
+  "group": "bookcase-r2",
+  "room": "bindery",
+  "source": "round2/bindery.jpg #2",
+  "route": "tripo",
+  "clean_prompt": "A single empty library bookcase shell, 1 m wide and 2.25 m tall, front-on: a case whose sides are an iron-screw standing press, the screw rising above the top; outer frame, plinth, cornice and crest only, open empty bay with no shelves and no books. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": "Shelf boards from kit; Oversize from Blender."
+ },
+ {
+  "id": "bc-r2-bindery-3",
+  "group": "bookcase-r2",
+  "room": "bindery",
+  "source": "round2/bindery.jpg #3",
+  "route": "tripo",
+  "clean_prompt": "A single empty library bookcase shell, 1 m wide and 2.25 m tall, front-on: a case faced with marbled-paper panels and rows of thread spools; outer frame, plinth, cornice and crest only, open empty bay with no shelves and no books. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [
+   "spools"
+  ],
+  "clutter_route": {
+   "spools": "kit SM_ThreadSpool"
+  },
+  "notes": "Shelf boards from kit; Oversize from Blender."
+ },
+ {
+  "id": "bc-r2-long-stair-1",
+  "group": "bookcase-r2",
+  "room": "long-stair",
+  "source": "round2/long-stair.jpg #1",
+  "route": "tripo",
+  "clean_prompt": "A single empty library bookcase shell, 1 m wide and 2.25 m tall, front-on: a case curved to fit a round stone tower wall; outer frame, plinth, cornice and crest only, open empty bay with no shelves and no books. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": "BAY CAVEAT: curved to tower wall -> straight bay; curve dropped"
+ },
+ {
+  "id": "bc-r2-long-stair-2",
+  "group": "bookcase-r2",
+  "room": "long-stair",
+  "source": "round2/long-stair.jpg #2",
+  "route": "tripo",
+  "clean_prompt": "A single empty library bookcase shell, 1 m wide and 2.25 m tall, front-on: a case set in a pointed stone niche with an iron lantern bracket; outer frame, plinth, cornice and crest only, open empty bay with no shelves and no books. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [
+   "lantern"
+  ],
+  "clutter_route": {
+   "lantern": "kit SM_Lantern"
+  },
+  "notes": "Shelf boards from kit; Oversize from Blender."
+ },
+ {
+  "id": "bc-r2-long-stair-3",
+  "group": "bookcase-r2",
+  "room": "long-stair",
+  "source": "round2/long-stair.jpg #3",
+  "route": "tripo",
+  "clean_prompt": "A single empty library bookcase shell, 1 m wide and 2.25 m tall, front-on: a case with a stepped crest that climbs like a stair, topped by a carved philosopher's head; outer frame, plinth, cornice and crest only, open empty bay with no shelves and no books. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": "Shelf boards from kit; Oversize from Blender."
+ },
+ {
+  "id": "bc-r2-map-gallery-1",
+  "group": "bookcase-r2",
+  "room": "map-gallery",
+  "source": "round2/map-gallery.jpg #1",
+  "route": "tripo",
+  "clean_prompt": "A single empty library bookcase shell, 1 m wide and 2.25 m tall, front-on: a case standing on a base of wide shallow map drawers with brass pulls; outer frame, plinth, cornice and crest only, open empty bay with no shelves and no books. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": "BAY CAVEAT: map drawers -> plinth relief; drawers already exist as kit SM_MapChest (slot-less, beside the case)"
+ },
+ {
+  "id": "bc-r2-map-gallery-2",
+  "group": "bookcase-r2",
+  "room": "map-gallery",
+  "source": "round2/map-gallery.jpg #2",
+  "route": "tripo",
+  "clean_prompt": "A single empty library bookcase shell, 1 m wide and 2.25 m tall, front-on: a case with a painted sea-chart cornice and a compass-rose crest; outer frame, plinth, cornice and crest only, open empty bay with no shelves and no books. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": "Shelf boards from kit; Oversize from Blender."
+ },
+ {
+  "id": "bc-r2-map-gallery-3",
+  "group": "bookcase-r2",
+  "room": "map-gallery",
+  "source": "round2/map-gallery.jpg #3",
+  "route": "tripo",
+  "clean_prompt": "A single empty library bookcase shell, 1 m wide and 2.25 m tall, front-on: a case flanked by tall rolled-chart cylinders with a small globe finial on top; outer frame, plinth, cornice and crest only, open empty bay with no shelves and no books. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [
+   "globe"
+  ],
+  "clutter_route": {
+   "globe": "kit SM_Globe"
+  },
+  "notes": "Shelf boards from kit; Oversize from Blender."
+ },
+ {
+  "id": "bc-r2-chandlery-1",
+  "group": "bookcase-r2",
+  "room": "chandlery",
+  "source": "round2/chandlery.jpg #1",
+  "route": "tripo",
+  "clean_prompt": "A single empty library bookcase shell, 1 m wide and 2.25 m tall, front-on: a case with candle niches between the shelves and wax dripping down the stiles; outer frame, plinth, cornice and crest only, open empty bay with no shelves and no books. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [
+   "candles"
+  ],
+  "clutter_route": {
+   "candles": "kit SM_Candlestick"
+  },
+  "notes": "Shelf boards from kit; Oversize from Blender."
+ },
+ {
+  "id": "bc-r2-chandlery-2",
+  "group": "bookcase-r2",
+  "room": "chandlery",
+  "source": "round2/chandlery.jpg #2",
+  "route": "tripo",
+  "clean_prompt": "A single empty library bookcase shell, 1 m wide and 2.25 m tall, front-on: a case painted beeswax yellow with a hanging candle-rack crown; outer frame, plinth, cornice and crest only, open empty bay with no shelves and no books. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [
+   "candles"
+  ],
+  "clutter_route": {
+   "candles": "kit SM_Candlestick"
+  },
+  "notes": "Shelf boards from kit; Oversize from Blender."
+ },
+ {
+  "id": "bc-r2-chandlery-3",
+  "group": "bookcase-r2",
+  "room": "chandlery",
+  "source": "round2/chandlery.jpg #3",
+  "route": "tripo",
+  "clean_prompt": "A single empty library bookcase shell, 1 m wide and 2.25 m tall, front-on: a case with tin sconces and a smoke-blackened hood; outer frame, plinth, cornice and crest only, open empty bay with no shelves and no books. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [
+   "candles"
+  ],
+  "clutter_route": {
+   "candles": "kit SM_Candlestick"
+  },
+  "notes": "Shelf boards from kit; Oversize from Blender."
+ },
+ {
+  "id": "bc-r2-scriptorium-1",
+  "group": "bookcase-r2",
+  "room": "scriptorium",
+  "source": "round2/scriptorium.jpg #1",
+  "route": "tripo",
+  "clean_prompt": "A single empty library bookcase shell, 1 m wide and 2.25 m tall, front-on: a case with a sloped writing desk built into its middle; outer frame, plinth, cornice and crest only, open empty bay with no shelves and no books. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": "BAY CAVEAT: built-in sloped desk -> drop; slot-less dressing piece (kit SM_ScribeDesk)"
+ },
+ {
+  "id": "bc-r2-scriptorium-2",
+  "group": "bookcase-r2",
+  "room": "scriptorium",
+  "source": "round2/scriptorium.jpg #2",
+  "route": "tripo",
+  "clean_prompt": "A single empty library bookcase shell, 1 m wide and 2.25 m tall, front-on: a case with ink-pot niches, quill holders and illuminated capital-letter panels; outer frame, plinth, cornice and crest only, open empty bay with no shelves and no books. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [
+   "inkwell",
+   "quills"
+  ],
+  "clutter_route": {
+   "inkwell": "kit SM_Inkwell",
+   "quills": "kit SM_Quill"
+  },
+  "notes": "Shelf boards from kit; Oversize from Blender."
+ },
+ {
+  "id": "bc-r2-scriptorium-3",
+  "group": "bookcase-r2",
+  "room": "scriptorium",
+  "source": "round2/scriptorium.jpg #3",
+  "route": "tripo",
+  "clean_prompt": "A single empty library bookcase shell, 1 m wide and 2.25 m tall, front-on: a case with a lancet-arch top and a chain rail for chained books; outer frame, plinth, cornice and crest only, open empty bay with no shelves and no books. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [
+   "chain"
+  ],
+  "clutter_route": {
+   "chain": "kit SM_LiveChain"
+  },
+  "notes": "Shelf boards from kit; Oversize from Blender."
+ },
+ {
+  "id": "bc-r2-chronicle-stacks-1",
+  "group": "bookcase-r2",
+  "room": "chronicle-stacks",
+  "source": "round2/chronicle-stacks.jpg #1",
+  "route": "tripo",
+  "clean_prompt": "A single empty library bookcase shell, 1 m wide and 2.25 m tall, front-on: a very tall narrow case with an iron gallery railing at the top; outer frame, plinth, cornice and crest only, open empty bay with no shelves and no books. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": "BAY CAVEAT: very tall narrow -> standard 1 m x 2.25 m; railing on cornice"
+ },
+ {
+  "id": "bc-r2-chronicle-stacks-2",
+  "group": "bookcase-r2",
+  "room": "chronicle-stacks",
+  "source": "round2/chronicle-stacks.jpg #2",
+  "route": "tripo",
+  "clean_prompt": "A single empty library bookcase shell, 1 m wide and 2.25 m tall, front-on: a case with a carved frieze of crowned kings and dated medallions; outer frame, plinth, cornice and crest only, open empty bay with no shelves and no books. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": "Shelf boards from kit; Oversize from Blender."
+ },
+ {
+  "id": "bc-r2-chronicle-stacks-3",
+  "group": "bookcase-r2",
+  "room": "chronicle-stacks",
+  "source": "round2/chronicle-stacks.jpg #3",
+  "route": "tripo",
+  "clean_prompt": "A single empty library bookcase shell, 1 m wide and 2.25 m tall, front-on: a case behind an iron lattice cage door swung open; outer frame, plinth, cornice and crest only, open empty bay with no shelves and no books. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": "BAY CAVEAT: open cage door -> door separate slot-less piece (kit SM_CageDoor); shell plain"
+ },
+ {
+  "id": "bc-r2-orrery-1",
+  "group": "bookcase-r2",
+  "room": "orrery",
+  "source": "round2/orrery.jpg #1",
+  "route": "tripo",
+  "clean_prompt": "A single empty library bookcase shell, 1 m wide and 2.25 m tall, front-on: a brass-and-glass case with planetary rings orbiting its crest; outer frame, plinth, cornice and crest only, open empty bay with no shelves and no books. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": "Shelf boards from kit; Oversize from Blender."
+ },
+ {
+  "id": "bc-r2-orrery-2",
+  "group": "bookcase-r2",
+  "room": "orrery",
+  "source": "round2/orrery.jpg #2",
+  "route": "tripo",
+  "clean_prompt": "A single empty library bookcase shell, 1 m wide and 2.25 m tall, front-on: a case of curved panels following a dome wall, inlaid with a star map; outer frame, plinth, cornice and crest only, open empty bay with no shelves and no books. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": "BAY CAVEAT: curved dome panels -> straight bay, curve in cornice only"
+ },
+ {
+  "id": "bc-r2-orrery-3",
+  "group": "bookcase-r2",
+  "room": "orrery",
+  "source": "round2/orrery.jpg #3",
+  "route": "tripo",
+  "clean_prompt": "A single empty library bookcase shell, 1 m wide and 2.25 m tall, front-on: a case with an armillary sphere built into its top; outer frame, plinth, cornice and crest only, open empty bay with no shelves and no books. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": "Shelf boards from kit; Oversize from Blender."
+ },
+ {
+  "id": "bc-r2-still-room-1",
+  "group": "bookcase-r2",
+  "room": "still-room",
+  "source": "round2/still-room.jpg #1",
+  "route": "tripo",
+  "clean_prompt": "A single empty library bookcase shell, 1 m wide and 2.25 m tall, front-on: an apothecary case on a base of tiny labelled drawers with glass jar niches; outer frame, plinth, cornice and crest only, open empty bay with no shelves and no books. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [
+   "jars"
+  ],
+  "clutter_route": {
+   "jars": "shared small piece sp-apothecary-jars"
+  },
+  "notes": "BAY CAVEAT: tiny drawers and jar niches in the lower bays -> drawers to plinth relief; jars to shared small piece sp-apothecary-jars; drawer chest slot-less (kit SM_DrawerCabinet_1m)"
+ },
+ {
+  "id": "bc-r2-still-room-2",
+  "group": "bookcase-r2",
+  "room": "still-room",
+  "source": "round2/still-room.jpg #2",
+  "route": "tripo",
+  "clean_prompt": "A single empty library bookcase shell, 1 m wide and 2.25 m tall, front-on: a case with bundles of herbs hanging from its cornice; outer frame, plinth, cornice and crest only, open empty bay with no shelves and no books. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [
+   "herbs"
+  ],
+  "clutter_route": {
+   "herbs": "shared small piece sp-herb-bundle"
+  },
+  "notes": "Shelf boards from kit; Oversize from Blender."
+ },
+ {
+  "id": "bc-r2-still-room-3",
+  "group": "bookcase-r2",
+  "room": "still-room",
+  "source": "round2/still-room.jpg #3",
+  "route": "tripo",
+  "clean_prompt": "A single empty library bookcase shell, 1 m wide and 2.25 m tall, front-on: a case of copper and pale wood with a still's coiled copper pipe wrapped over it; outer frame, plinth, cornice and crest only, open empty bay with no shelves and no books. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": "Shelf boards from kit; Oversize from Blender."
+ },
+ {
+  "id": "bc-r2-cipher-cabinet-1",
+  "group": "bookcase-r2",
+  "room": "cipher-cabinet",
+  "source": "round2/cipher-cabinet.jpg #1",
+  "route": "tripo",
+  "clean_prompt": "A single empty library bookcase shell, 1 m wide and 2.25 m tall, front-on: a case covered in brass letter-dial wheels and keyholes; outer frame, plinth, cornice and crest only, open empty bay with no shelves and no books. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": "Shelf boards from kit; Oversize from Blender."
+ },
+ {
+  "id": "bc-r2-cipher-cabinet-2",
+  "group": "bookcase-r2",
+  "room": "cipher-cabinet",
+  "source": "round2/cipher-cabinet.jpg #2",
+  "route": "tripo",
+  "clean_prompt": "A single empty library bookcase shell, 1 m wide and 2.25 m tall, front-on: a black lacquer case with secret sliding panels half open; outer frame, plinth, cornice and crest only, open empty bay with no shelves and no books. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": "Shelf boards from kit; Oversize from Blender."
+ },
+ {
+  "id": "bc-r2-cipher-cabinet-3",
+  "group": "bookcase-r2",
+  "room": "cipher-cabinet",
+  "source": "round2/cipher-cabinet.jpg #3",
+  "route": "tripo",
+  "clean_prompt": "A single empty library bookcase shell, 1 m wide and 2.25 m tall, front-on: a case with a big rotating cipher-disc crest and rows of brass letter tiles; outer frame, plinth, cornice and crest only, open empty bay with no shelves and no books. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": "Shelf boards from kit; Oversize from Blender."
+ },
+ {
+  "id": "bc-r2-dream-gallery-1",
+  "group": "bookcase-r2",
+  "room": "dream-gallery",
+  "source": "round2/dream-gallery.jpg #1",
+  "route": "tripo",
+  "clean_prompt": "A single empty library bookcase shell, 1 m wide and 2.25 m tall, front-on: a case with painted cloud panels and a sleeping crescent-moon crest; outer frame, plinth, cornice and crest only, open empty bay with no shelves and no books. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": "Shelf boards from kit; Oversize from Blender."
+ },
+ {
+  "id": "bc-r2-dream-gallery-2",
+  "group": "bookcase-r2",
+  "room": "dream-gallery",
+  "source": "round2/dream-gallery.jpg #2",
+  "route": "tripo",
+  "clean_prompt": "A single empty library bookcase shell, 1 m wide and 2.25 m tall, front-on: a case draped with gauzy curtains like a canopy bed alcove; outer frame, plinth, cornice and crest only, open empty bay with no shelves and no books. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [
+   "gauze curtains"
+  ],
+  "clutter_route": {
+   "gauze curtains": "kit SM_WindowCurtains_Linen"
+  },
+  "notes": "Shelf boards from kit; Oversize from Blender."
+ },
+ {
+  "id": "bc-r2-dream-gallery-3",
+  "group": "bookcase-r2",
+  "room": "dream-gallery",
+  "source": "round2/dream-gallery.jpg #3",
+  "route": "tripo",
+  "clean_prompt": "A single empty library bookcase shell, 1 m wide and 2.25 m tall, front-on: a case whose sides flow in soft dreamlike curves, pale blue and gold; outer frame, plinth, cornice and crest only, open empty bay with no shelves and no books. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": "Shelf boards from kit; Oversize from Blender."
+ },
+ {
+  "id": "bc-r2-memory-theatre-1",
+  "group": "bookcase-r2",
+  "room": "memory-theatre",
+  "source": "round2/memory-theatre.jpg #1",
+  "route": "tripo",
+  "clean_prompt": "A single empty library bookcase shell, 1 m wide and 2.25 m tall, front-on: a case shaped like a theatre box with a numbered memory niche on top; outer frame, plinth, cornice and crest only, open empty bay with no shelves and no books. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": "Shelf boards from kit; Oversize from Blender."
+ },
+ {
+  "id": "bc-r2-memory-theatre-2",
+  "group": "bookcase-r2",
+  "room": "memory-theatre",
+  "source": "round2/memory-theatre.jpg #2",
+  "route": "tripo",
+  "clean_prompt": "A single empty library bookcase shell, 1 m wide and 2.25 m tall, front-on: a curved case following one tier of a round wooden theatre; outer frame, plinth, cornice and crest only, open empty bay with no shelves and no books. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": "BAY CAVEAT: curved tier -> keep straight 1 m bay; curve only in the crest"
+ },
+ {
+  "id": "bc-r2-memory-theatre-3",
+  "group": "bookcase-r2",
+  "room": "memory-theatre",
+  "source": "round2/memory-theatre.jpg #3",
+  "route": "tripo",
+  "clean_prompt": "A single empty library bookcase shell, 1 m wide and 2.25 m tall, front-on: a case with carved comedy and tragedy masks and little painted door panels; outer frame, plinth, cornice and crest only, open empty bay with no shelves and no books. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": "Shelf boards from kit; Oversize from Blender."
+ },
+ {
+  "id": "bc-r2-counting-house-1",
+  "group": "bookcase-r2",
+  "room": "counting-house",
+  "source": "round2/counting-house.jpg #1",
+  "route": "tripo",
+  "clean_prompt": "A single empty library bookcase shell, 1 m wide and 2.25 m tall, front-on: a case with a brass beam-scale crest hung with weights; outer frame, plinth, cornice and crest only, open empty bay with no shelves and no books. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [
+   "weights"
+  ],
+  "clutter_route": {
+   "weights": "shared small piece sp-brass-weights"
+  },
+  "notes": "Shelf boards from kit; Oversize from Blender."
+ },
+ {
+  "id": "bc-r2-counting-house-2",
+  "group": "bookcase-r2",
+  "room": "counting-house",
+  "source": "round2/counting-house.jpg #2",
+  "route": "tripo",
+  "clean_prompt": "A single empty library bookcase shell, 1 m wide and 2.25 m tall, front-on: a clerk's ledger case with a slanted desk top and an iron grille; outer frame, plinth, cornice and crest only, open empty bay with no shelves and no books. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": "BAY CAVEAT: slanted desk top and grille at the bays -> grille moves to the crest; desk is slot-less dressing (dr2-counting-house clerks desk)"
+ },
+ {
+  "id": "bc-r2-counting-house-3",
+  "group": "bookcase-r2",
+  "room": "counting-house",
+  "source": "round2/counting-house.jpg #3",
+  "route": "tripo",
+  "clean_prompt": "A single empty library bookcase shell, 1 m wide and 2.25 m tall, front-on: a case with green baize coin trays and brass abacus rods at its base; outer frame, plinth, cornice and crest only, open empty bay with no shelves and no books. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [
+   "coins"
+  ],
+  "clutter_route": {
+   "coins": "shared small piece sp-brass-weights"
+  },
+  "notes": "BAY CAVEAT: coin trays and abacus base -> abacus rods move to the plinth band (0.10); trays omit"
+ },
+ {
+  "id": "bc-r2-hearth-hall-1",
+  "group": "bookcase-r2",
+  "room": "hearth-hall",
+  "source": "round2/hearth-hall.jpg #1",
+  "route": "tripo",
+  "clean_prompt": "A single empty library bookcase shell, 1 m wide and 2.25 m tall, front-on: a case built around a stone chimney breast with a mantel shelf; outer frame, plinth, cornice and crest only, open empty bay with no shelves and no books. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": "BAY CAVEAT: chimney breast in the middle -> case splits into flanking towers; chimney is slot-less dressing (dr2 hearth surround)"
+ },
+ {
+  "id": "bc-r2-hearth-hall-2",
+  "group": "bookcase-r2",
+  "room": "hearth-hall",
+  "source": "round2/hearth-hall.jpg #2",
+  "route": "tripo",
+  "clean_prompt": "A single empty library bookcase shell, 1 m wide and 2.25 m tall, front-on: a rustic case with a plate-rack top and festival garlands; outer frame, plinth, cornice and crest only, open empty bay with no shelves and no books. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [
+   "garlands"
+  ],
+  "clutter_route": {
+   "garlands": "shared small piece sp-garland"
+  },
+  "notes": "Shelf boards from kit; Oversize from Blender."
+ },
+ {
+  "id": "bc-r2-hearth-hall-3",
+  "group": "bookcase-r2",
+  "room": "hearth-hall",
+  "source": "round2/hearth-hall.jpg #3",
+  "route": "tripo",
+  "clean_prompt": "A single empty library bookcase shell, 1 m wide and 2.25 m tall, front-on: a case carved with harvest sheaves and a lantern hook; outer frame, plinth, cornice and crest only, open empty bay with no shelves and no books. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [
+   "lantern"
+  ],
+  "clutter_route": {
+   "lantern": "kit SM_Lantern"
+  },
+  "notes": "Shelf boards from kit; Oversize from Blender."
+ },
+ {
+  "id": "bc-r2-lens-room-1",
+  "group": "bookcase-r2",
+  "room": "lens-room",
+  "source": "round2/lens-room.jpg #1",
+  "route": "tripo",
+  "clean_prompt": "A single empty library bookcase shell, 1 m wide and 2.25 m tall, front-on: a case with brass lens holders and glass side panels; outer frame, plinth, cornice and crest only, open empty bay with no shelves and no books. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": "Shelf boards from kit; Oversize from Blender."
+ },
+ {
+  "id": "bc-r2-lens-room-2",
+  "group": "bookcase-r2",
+  "room": "lens-room",
+  "source": "round2/lens-room.jpg #2",
+  "route": "tripo",
+  "clean_prompt": "A single empty library bookcase shell, 1 m wide and 2.25 m tall, front-on: a case with a giant magnifying-glass crest and hanging prism drops; outer frame, plinth, cornice and crest only, open empty bay with no shelves and no books. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": "Shelf boards from kit; Oversize from Blender."
+ },
+ {
+  "id": "bc-r2-lens-room-3",
+  "group": "bookcase-r2",
+  "room": "lens-room",
+  "source": "round2/lens-room.jpg #3",
+  "route": "tripo",
+  "clean_prompt": "A single empty library bookcase shell, 1 m wide and 2.25 m tall, front-on: a north-light case with frosted glass doors folded open; outer frame, plinth, cornice and crest only, open empty bay with no shelves and no books. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": "Shelf boards from kit; Oversize from Blender."
+ },
+ {
+  "id": "bc-r2-automaton-workshop-1",
+  "group": "bookcase-r2",
+  "room": "automaton-workshop",
+  "source": "round2/automaton-workshop.jpg #1",
+  "route": "tripo",
+  "clean_prompt": "A single empty library bookcase shell, 1 m wide and 2.25 m tall, front-on: a case with exposed brass gears at its sides; outer frame, plinth, cornice and crest only, open empty bay with no shelves and no books. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": "Shelf boards from kit; Oversize from Blender."
+ },
+ {
+  "id": "bc-r2-automaton-workshop-2",
+  "group": "bookcase-r2",
+  "room": "automaton-workshop",
+  "source": "round2/automaton-workshop.jpg #2",
+  "route": "tripo",
+  "clean_prompt": "A single empty library bookcase shell, 1 m wide and 2.25 m tall, front-on: a case held up by a clockwork automaton caryatid figure; outer frame, plinth, cornice and crest only, open empty bay with no shelves and no books. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": "Shelf boards from kit; Oversize from Blender."
+ },
+ {
+  "id": "bc-r2-automaton-workshop-3",
+  "group": "bookcase-r2",
+  "room": "automaton-workshop",
+  "source": "round2/automaton-workshop.jpg #3",
+  "route": "tripo",
+  "clean_prompt": "A single empty library bookcase shell, 1 m wide and 2.25 m tall, front-on: a case on cast-iron legs with copper pipes and dials; outer frame, plinth, cornice and crest only, open empty bay with no shelves and no books. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": "BAY CAVEAT: cast-iron legs -> legs shortened to the 0.10 plinth; pipes stay on the sides"
+ },
+ {
+  "id": "bc-r2-chapel-of-rites-1",
+  "group": "bookcase-r2",
+  "room": "chapel-of-rites",
+  "source": "round2/chapel-of-rites.jpg #1",
+  "route": "tripo",
+  "clean_prompt": "A single empty library bookcase shell, 1 m wide and 2.25 m tall, front-on: a glass-fronted reliquary case in a gilded Gothic frame; outer frame, plinth, cornice and crest only, open empty bay with no shelves and no books. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": "Shelf boards from kit; Oversize from Blender."
+ },
+ {
+  "id": "bc-r2-chapel-of-rites-2",
+  "group": "bookcase-r2",
+  "room": "chapel-of-rites",
+  "source": "round2/chapel-of-rites.jpg #2",
+  "route": "tripo",
+  "clean_prompt": "A single empty library bookcase shell, 1 m wide and 2.25 m tall, front-on: a case topped with a stained-glass lancet window panel; outer frame, plinth, cornice and crest only, open empty bay with no shelves and no books. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": "Shelf boards from kit; Oversize from Blender."
+ },
+ {
+  "id": "bc-r2-chapel-of-rites-3",
+  "group": "bookcase-r2",
+  "room": "chapel-of-rites",
+  "source": "round2/chapel-of-rites.jpg #3",
+  "route": "tripo",
+  "clean_prompt": "A single empty library bookcase shell, 1 m wide and 2.25 m tall, front-on: a case with carved kneeling angel figures at its sides; outer frame, plinth, cornice and crest only, open empty bay with no shelves and no books. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": "Shelf boards from kit; Oversize from Blender."
+ },
+ {
+  "id": "bc-r2-music-room-1",
+  "group": "bookcase-r2",
+  "room": "music-room",
+  "source": "round2/music-room.jpg #1",
+  "route": "tripo",
+  "clean_prompt": "A single empty library bookcase shell, 1 m wide and 2.25 m tall, front-on: a case with tall organ pipes rising above it; outer frame, plinth, cornice and crest only, open empty bay with no shelves and no books. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": "Shelf boards from kit; Oversize from Blender."
+ },
+ {
+  "id": "bc-r2-music-room-2",
+  "group": "bookcase-r2",
+  "room": "music-room",
+  "source": "round2/music-room.jpg #2",
+  "route": "tripo",
+  "clean_prompt": "A single empty library bookcase shell, 1 m wide and 2.25 m tall, front-on: a case framed like the back of a harp with carved strings at its sides; outer frame, plinth, cornice and crest only, open empty bay with no shelves and no books. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": "Shelf boards from kit; Oversize from Blender."
+ },
+ {
+  "id": "bc-r2-music-room-3",
+  "group": "bookcase-r2",
+  "room": "music-room",
+  "source": "round2/music-room.jpg #3",
+  "route": "tripo",
+  "clean_prompt": "A single empty library bookcase shell, 1 m wide and 2.25 m tall, front-on: a glass-fronted instrument press with violin scroll finials; outer frame, plinth, cornice and crest only, open empty bay with no shelves and no books. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": "Shelf boards from kit; Oversize from Blender."
+ },
+ {
+  "id": "bc-r2-little-theatre-1",
+  "group": "bookcase-r2",
+  "room": "little-theatre",
+  "source": "round2/little-theatre.jpg #1",
+  "route": "tripo",
+  "clean_prompt": "A single empty library bookcase shell, 1 m wide and 2.25 m tall, front-on: a case framed by a miniature proscenium arch with red velvet curtains; outer frame, plinth, cornice and crest only, open empty bay with no shelves and no books. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [
+   "velvet curtains"
+  ],
+  "clutter_route": {
+   "velvet curtains": "kit SM_PortalCurtain_L"
+  },
+  "notes": "Shelf boards from kit; Oversize from Blender."
+ },
+ {
+  "id": "bc-r2-little-theatre-2",
+  "group": "bookcase-r2",
+  "room": "little-theatre",
+  "source": "round2/little-theatre.jpg #2",
+  "route": "tripo",
+  "clean_prompt": "A single empty library bookcase shell, 1 m wide and 2.25 m tall, front-on: a case painted like a stage flat with a lighthouse-at-dusk backdrop; outer frame, plinth, cornice and crest only, open empty bay with no shelves and no books. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": "Shelf boards from kit; Oversize from Blender."
+ },
+ {
+  "id": "bc-r2-little-theatre-3",
+  "group": "bookcase-r2",
+  "room": "little-theatre",
+  "source": "round2/little-theatre.jpg #3",
+  "route": "tripo",
+  "clean_prompt": "A single empty library bookcase shell, 1 m wide and 2.25 m tall, front-on: a case with footlights along its plinth and gilded masks; outer frame, plinth, cornice and crest only, open empty bay with no shelves and no books. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": "Shelf boards from kit; Oversize from Blender."
+ },
+ {
+  "id": "bc-r2-catalogue-hall-1",
+  "group": "bookcase-r2",
+  "room": "catalogue-hall",
+  "source": "round2/catalogue-hall.jpg #1",
+  "route": "tripo",
+  "clean_prompt": "A single empty library bookcase shell, 1 m wide and 2.25 m tall, front-on: a case standing on a bank of tiny card-catalogue drawers with brass label frames; outer frame, plinth, cornice and crest only, open empty bay with no shelves and no books. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": "BAY CAVEAT: card-drawer bank base -> plinth relief only; drawer bank is the catalogue island dressing piece"
+ },
+ {
+  "id": "bc-r2-catalogue-hall-2",
+  "group": "bookcase-r2",
+  "room": "catalogue-hall",
+  "source": "round2/catalogue-hall.jpg #2",
+  "route": "tripo",
+  "clean_prompt": "A single empty library bookcase shell, 1 m wide and 2.25 m tall, front-on: a tall rolling case on brass floor rails with iron wheels; outer frame, plinth, cornice and crest only, open empty bay with no shelves and no books. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": "Shelf boards from kit; Oversize from Blender."
+ },
+ {
+  "id": "bc-r2-catalogue-hall-3",
+  "group": "bookcase-r2",
+  "room": "catalogue-hall",
+  "source": "round2/catalogue-hall.jpg #3",
+  "route": "tripo",
+  "clean_prompt": "A single empty library bookcase shell, 1 m wide and 2.25 m tall, front-on: a case with an iron spiral stair winding up beside it to a gallery; outer frame, plinth, cornice and crest only, open empty bay with no shelves and no books. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": "BAY CAVEAT: spiral stair beside -> side, separate: kit SM_Stair_Spiral_Iron; shell is a plain case"
+ },
+ {
+  "id": "bc-r2-keepers-quarters-1",
+  "group": "bookcase-r2",
+  "room": "keepers-quarters",
+  "source": "round2/keepers-quarters.jpg #1",
+  "route": "tripo",
+  "clean_prompt": "A single empty library bookcase shell, 1 m wide and 2.25 m tall, front-on: a cottage case with a window seat and an oilskin coat peg; outer frame, plinth, cornice and crest only, open empty bay with no shelves and no books. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [
+   "coat",
+   "cushions"
+  ],
+  "clutter_route": {
+   "coat": "shared small piece sp-oilskin-coat",
+   "cushions": "shared small piece sp-pillows-throws"
+  },
+  "notes": "BAY CAVEAT: window seat in the lower bays -> slot-less dressing (kit SM_WindowSeat); shell keeps upper bays as side towers + crest"
+ },
+ {
+  "id": "bc-r2-keepers-quarters-2",
+  "group": "bookcase-r2",
+  "room": "keepers-quarters",
+  "source": "round2/keepers-quarters.jpg #2",
+  "route": "tripo",
+  "clean_prompt": "A single empty library bookcase shell, 1 m wide and 2.25 m tall, front-on: a case built of driftwood and knotted rope; outer frame, plinth, cornice and crest only, open empty bay with no shelves and no books. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [
+   "rope"
+  ],
+  "clutter_route": {
+   "rope": "shared small piece sp-rope-creel"
+  },
+  "notes": "Shelf boards from kit; Oversize from Blender."
+ },
+ {
+  "id": "bc-r2-keepers-quarters-3",
+  "group": "bookcase-r2",
+  "room": "keepers-quarters",
+  "source": "round2/keepers-quarters.jpg #3",
+  "route": "tripo",
+  "clean_prompt": "A single empty library bookcase shell, 1 m wide and 2.25 m tall, front-on: a case with a ship's barometer crest and a brass porthole; outer frame, plinth, cornice and crest only, open empty bay with no shelves and no books. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": "Shelf boards from kit; Oversize from Blender."
+ },
+ {
+  "id": "bc-r2-cellar-archive-1",
+  "group": "bookcase-r2",
+  "room": "cellar-archive",
+  "source": "round2/cellar-archive.jpg #1",
+  "route": "tripo",
+  "clean_prompt": "A single empty library bookcase shell, 1 m wide and 2.25 m tall, front-on: a case set into a brick barrel-vault arch; outer frame, plinth, cornice and crest only, open empty bay with no shelves and no books. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": "Shelf boards from kit; Oversize from Blender."
+ },
+ {
+  "id": "bc-r2-cellar-archive-2",
+  "group": "bookcase-r2",
+  "room": "cellar-archive",
+  "source": "round2/cellar-archive.jpg #2",
+  "route": "tripo",
+  "clean_prompt": "A single empty library bookcase shell, 1 m wide and 2.25 m tall, front-on: a case raised on stone blocks with iron hoops, above standing water; outer frame, plinth, cornice and crest only, open empty bay with no shelves and no books. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [
+   "bucket"
+  ],
+  "clutter_route": {
+   "bucket": "omit"
+  },
+  "notes": "BAY CAVEAT: raised on stone blocks -> blocks fold into the 0.10 plinth; water omit"
+ },
+ {
+  "id": "bc-r2-cellar-archive-3",
+  "group": "bookcase-r2",
+  "room": "cellar-archive",
+  "source": "round2/cellar-archive.jpg #3",
+  "route": "tripo",
+  "clean_prompt": "A single empty library bookcase shell, 1 m wide and 2.25 m tall, front-on: a case built from stacked crates and barrels; outer frame, plinth, cornice and crest only, open empty bay with no shelves and no books. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": "BAY CAVEAT: stacked crates and barrels as carcass -> crates/barrels as surface relief only; bays must stay regular"
+ },
+ {
+  "id": "bc-r2-tablet-vault-1",
+  "group": "bookcase-r2",
+  "room": "tablet-vault",
+  "source": "round2/tablet-vault.jpg #1",
+  "route": "tripo",
+  "clean_prompt": "A single empty library bookcase shell, 1 m wide and 2.25 m tall, front-on: a low stone case with clay-tablet trays and brass weight plates; outer frame, plinth, cornice and crest only, open empty bay with no shelves and no books. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": "BAY CAVEAT: low stone case -> must still be 2.25 m; keep stone look, scale up"
+ },
+ {
+  "id": "bc-r2-tablet-vault-2",
+  "group": "bookcase-r2",
+  "room": "tablet-vault",
+  "source": "round2/tablet-vault.jpg #2",
+  "route": "tripo",
+  "clean_prompt": "A single empty library bookcase shell, 1 m wide and 2.25 m tall, front-on: a case carved into living rock with cuneiform friezes; outer frame, plinth, cornice and crest only, open empty bay with no shelves and no books. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": "Shelf boards from kit; Oversize from Blender."
+ },
+ {
+  "id": "bc-r2-tablet-vault-3",
+  "group": "bookcase-r2",
+  "room": "tablet-vault",
+  "source": "round2/tablet-vault.jpg #3",
+  "route": "tripo",
+  "clean_prompt": "A single empty library bookcase shell, 1 m wide and 2.25 m tall, front-on: a cedar case hung with knotted cords; outer frame, plinth, cornice and crest only, open empty bay with no shelves and no books. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": "Shelf boards from kit; Oversize from Blender."
+ },
+ {
+  "id": "bc-r2-ash-stack-1",
+  "group": "bookcase-r2",
+  "room": "ash-stack",
+  "source": "round2/ash-stack.jpg #1",
+  "route": "tripo",
+  "clean_prompt": "A single empty library bookcase shell, 1 m wide and 2.25 m tall, front-on: a charred, cracked case with embers glowing in the cracks; outer frame, plinth, cornice and crest only, open empty bay with no shelves and no books. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [
+   "embers"
+  ],
+  "clutter_route": {
+   "embers": "omit"
+  },
+  "notes": "Shelf boards from kit; Oversize from Blender."
+ },
+ {
+  "id": "bc-r2-ash-stack-2",
+  "group": "bookcase-r2",
+  "room": "ash-stack",
+  "source": "round2/ash-stack.jpg #2",
+  "route": "tripo",
+  "clean_prompt": "A single empty library bookcase shell, 1 m wide and 2.25 m tall, front-on: a case of blackened iron streaked with soot; outer frame, plinth, cornice and crest only, open empty bay with no shelves and no books. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": "Shelf boards from kit; Oversize from Blender."
+ },
+ {
+  "id": "bc-r2-ash-stack-3",
+  "group": "bookcase-r2",
+  "room": "ash-stack",
+  "source": "round2/ash-stack.jpg #3",
+  "route": "tripo",
+  "clean_prompt": "A single empty library bookcase shell, 1 m wide and 2.25 m tall, front-on: a half-burned case with scorched edges and ash drifted on top; outer frame, plinth, cornice and crest only, open empty bay with no shelves and no books. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [
+   "ash"
+  ],
+  "clutter_route": {
+   "ash": "omit"
+  },
+  "notes": "Shelf boards from kit; Oversize from Blender."
+ },
+ {
+  "id": "bc-r2-lead-stack-1",
+  "group": "bookcase-r2",
+  "room": "lead-stack",
+  "source": "round2/lead-stack.jpg #1",
+  "route": "tripo",
+  "clean_prompt": "A single empty library bookcase shell, 1 m wide and 2.25 m tall, front-on: iron-caged vault shelving with heavy bars; outer frame, plinth, cornice and crest only, open empty bay with no shelves and no books. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": "Shelf boards from kit; Oversize from Blender."
+ },
+ {
+  "id": "bc-r2-lead-stack-2",
+  "group": "bookcase-r2",
+  "room": "lead-stack",
+  "source": "round2/lead-stack.jpg #2",
+  "route": "tripo",
+  "clean_prompt": "A single empty library bookcase shell, 1 m wide and 2.25 m tall, front-on: a case bowed and sagging under weight, bound with grey metal bands; outer frame, plinth, cornice and crest only, open empty bay with no shelves and no books. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": "BAY CAVEAT: bowed and sagging shelves -> sag only in carcass silhouette, kit shelves stay straight"
+ },
+ {
+  "id": "bc-r2-lead-stack-3",
+  "group": "bookcase-r2",
+  "room": "lead-stack",
+  "source": "round2/lead-stack.jpg #3",
+  "route": "tripo",
+  "clean_prompt": "A single empty library bookcase shell, 1 m wide and 2.25 m tall, front-on: a case of riveted lead plates with a hanging weight-chain crest; outer frame, plinth, cornice and crest only, open empty bay with no shelves and no books. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [
+   "chain"
+  ],
+  "clutter_route": {
+   "chain": "kit SM_LiveChain"
+  },
+  "notes": "Shelf boards from kit; Oversize from Blender."
+ },
+ {
+  "id": "bc-r2-loop-stack-1",
+  "group": "bookcase-r2",
+  "room": "loop-stack",
+  "source": "round2/loop-stack.jpg #1",
+  "route": "tripo",
+  "clean_prompt": "A single empty library bookcase shell, 1 m wide and 2.25 m tall, front-on: a frost-rimed case with icicles hanging from its cornice; outer frame, plinth, cornice and crest only, open empty bay with no shelves and no books. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [
+   "icicles"
+  ],
+  "clutter_route": {
+   "icicles": "omit"
+  },
+  "notes": "Shelf boards from kit; Oversize from Blender."
+ },
+ {
+  "id": "bc-r2-loop-stack-2",
+  "group": "bookcase-r2",
+  "room": "loop-stack",
+  "source": "round2/loop-stack.jpg #2",
+  "route": "tripo",
+  "clean_prompt": "A single empty library bookcase shell, 1 m wide and 2.25 m tall, front-on: a case of pale blue ice-glazed wood with a looping serpent-eating-its-tail crest; outer frame, plinth, cornice and crest only, open empty bay with no shelves and no books. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": "Shelf boards from kit; Oversize from Blender."
+ },
+ {
+  "id": "bc-r2-loop-stack-3",
+  "group": "bookcase-r2",
+  "room": "loop-stack",
+  "source": "round2/loop-stack.jpg #3",
+  "route": "tripo",
+  "clean_prompt": "A single empty library bookcase shell, 1 m wide and 2.25 m tall, front-on: a case that repeats itself like an echo, its outlines doubled in frosted glass; outer frame, plinth, cornice and crest only, open empty bay with no shelves and no books. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": "Shelf boards from kit; Oversize from Blender."
+ },
+ {
+  "id": "bc-r2-lodestone-stack-1",
+  "group": "bookcase-r2",
+  "room": "lodestone-stack",
+  "source": "round2/lodestone-stack.jpg #1",
+  "route": "tripo",
+  "clean_prompt": "A single empty library bookcase shell, 1 m wide and 2.25 m tall, front-on: a case studded with black lodestones, iron filings bristling in spiky patterns; outer frame, plinth, cornice and crest only, open empty bay with no shelves and no books. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [
+   "filings"
+  ],
+  "clutter_route": {
+   "filings": "omit"
+  },
+  "notes": "Shelf boards from kit; Oversize from Blender."
+ },
+ {
+  "id": "bc-r2-lodestone-stack-2",
+  "group": "bookcase-r2",
+  "room": "lodestone-stack",
+  "source": "round2/lodestone-stack.jpg #2",
+  "route": "tripo",
+  "clean_prompt": "A single empty library bookcase shell, 1 m wide and 2.25 m tall, front-on: a case with a great compass-needle crest; outer frame, plinth, cornice and crest only, open empty bay with no shelves and no books. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": "Shelf boards from kit; Oversize from Blender."
+ },
+ {
+  "id": "bc-r2-lodestone-stack-3",
+  "group": "bookcase-r2",
+  "room": "lodestone-stack",
+  "source": "round2/lodestone-stack.jpg #3",
+  "route": "tripo",
+  "clean_prompt": "A single empty library bookcase shell, 1 m wide and 2.25 m tall, front-on: a dark iron case with steel lines and small magnetic shards hovering around it; outer frame, plinth, cornice and crest only, open empty bay with no shelves and no books. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [
+   "filings"
+  ],
+  "clutter_route": {
+   "filings": "omit"
+  },
+  "notes": "Shelf boards from kit; Oversize from Blender."
+ },
+ {
+  "id": "bc-r2-flett-shelves-1",
+  "group": "bookcase-r2",
+  "room": "flett-shelves",
+  "source": "round2/flett-shelves.jpg #1",
+  "route": "tripo",
+  "clean_prompt": "A single empty library bookcase shell, 1 m wide and 2.25 m tall, front-on: a case shaped like the curved ribs of a ship's hull; outer frame, plinth, cornice and crest only, open empty bay with no shelves and no books. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": "Shelf boards from kit; Oversize from Blender."
+ },
+ {
+  "id": "bc-r2-flett-shelves-2",
+  "group": "bookcase-r2",
+  "room": "flett-shelves",
+  "source": "round2/flett-shelves.jpg #2",
+  "route": "tripo",
+  "clean_prompt": "A single empty library bookcase shell, 1 m wide and 2.25 m tall, front-on: a curved case following a round lighthouse wall, with a porthole; outer frame, plinth, cornice and crest only, open empty bay with no shelves and no books. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": "BAY CAVEAT: curved wall -> straight bay; porthole to crest"
+ },
+ {
+  "id": "bc-r2-flett-shelves-3",
+  "group": "bookcase-r2",
+  "room": "flett-shelves",
+  "source": "round2/flett-shelves.jpg #3",
+  "route": "tripo",
+  "clean_prompt": "A single empty library bookcase shell, 1 m wide and 2.25 m tall, front-on: a case of brass and white paint crowned by a great glass lighthouse lens; outer frame, plinth, cornice and crest only, open empty bay with no shelves and no books. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": "Shelf boards from kit; Oversize from Blender."
+ },
+ {
+  "id": "bc-r2-own-timeline-wing-1",
+  "group": "bookcase-r2",
+  "room": "own-timeline-wing",
+  "source": "round2/own-timeline-wing.jpg #1",
+  "route": "tripo",
+  "clean_prompt": "A single empty library bookcase shell, 1 m wide and 2.25 m tall, front-on: a bright case of pale ash wood and brass; outer frame, plinth, cornice and crest only, open empty bay with no shelves and no books. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": "Shelf boards from kit; Oversize from Blender."
+ },
+ {
+  "id": "bc-r2-own-timeline-wing-2",
+  "group": "bookcase-r2",
+  "room": "own-timeline-wing",
+  "source": "round2/own-timeline-wing.jpg #2",
+  "route": "tripo",
+  "clean_prompt": "A single empty library bookcase shell, 1 m wide and 2.25 m tall, front-on: a case carved with a tree-of-life frieze whose leaves are years; outer frame, plinth, cornice and crest only, open empty bay with no shelves and no books. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": "Shelf boards from kit; Oversize from Blender."
+ },
+ {
+  "id": "bc-r2-own-timeline-wing-3",
+  "group": "bookcase-r2",
+  "room": "own-timeline-wing",
+  "source": "round2/own-timeline-wing.jpg #3",
+  "route": "tripo",
+  "clean_prompt": "A single empty library bookcase shell, 1 m wide and 2.25 m tall, front-on: a case built from stacked clock faces and calendar wheels; outer frame, plinth, cornice and crest only, open empty bay with no shelves and no books. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": "Shelf boards from kit; Oversize from Blender."
+ },
+ {
+  "id": "dr1-candelabrum-1",
+  "group": "dressing-r1",
+  "room": "various",
+  "source": "shots/P1-1.jpg candelabrum",
+  "route": "tripo",
+  "clean_prompt": "A tall standing iron candelabrum with branched arms and empty candle cups. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [
+   "candles"
+  ],
+  "clutter_route": {
+   "candles": "kit SM_Candlestick"
+  },
+  "notes": ""
+ },
+ {
+  "id": "dr1-candelabrum-2",
+  "group": "dressing-r1",
+  "room": "various",
+  "source": "shots/P1-2.jpg candelabrum",
+  "route": "tripo",
+  "clean_prompt": "A tall standing iron candelabrum with branched arms and empty candle cups. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [
+   "candles"
+  ],
+  "clutter_route": {
+   "candles": "kit SM_Candlestick"
+  },
+  "notes": ""
+ },
+ {
+  "id": "dr1-runner-rug-1",
+  "group": "dressing-r1",
+  "room": "various",
+  "source": "shots/P1-1.jpg runner-rug",
+  "route": "kit",
+  "clean_prompt": "runner rug: Blender kit build from the concept, no run.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": "Flat/simple shape: Blender kit per MODELLING_PLAN route rules."
+ },
+ {
+  "id": "dr1-runner-rug-2",
+  "group": "dressing-r1",
+  "room": "various",
+  "source": "shots/P1-2.jpg runner-rug",
+  "route": "kit",
+  "clean_prompt": "runner rug: Blender kit build from the concept, no run.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": "Flat/simple shape: Blender kit per MODELLING_PLAN route rules."
+ },
+ {
+  "id": "dr1-trestle-table-1",
+  "group": "dressing-r1",
+  "room": "various",
+  "source": "shots/P1-1.jpg trestle-table",
+  "route": "kit",
+  "clean_prompt": "trestle table: Blender kit build from the concept, no run.",
+  "removed_clutter": [
+   "books"
+  ],
+  "clutter_route": {
+   "books": "kit SM_Book_Octavo"
+  },
+  "notes": "Flat/simple shape: Blender kit per MODELLING_PLAN route rules."
+ },
+ {
+  "id": "dr1-trestle-table-2",
+  "group": "dressing-r1",
+  "room": "various",
+  "source": "shots/P1-2.jpg trestle-table",
+  "route": "kit",
+  "clean_prompt": "trestle table: Blender kit build from the concept, no run.",
+  "removed_clutter": [
+   "books"
+  ],
+  "clutter_route": {
+   "books": "kit SM_Book_Octavo"
+  },
+  "notes": "Flat/simple shape: Blender kit per MODELLING_PLAN route rules."
+ },
+ {
+  "id": "dr1-tapestry-1",
+  "group": "dressing-r1",
+  "room": "various",
+  "source": "shots/P1-1.jpg tapestry",
+  "route": "kit",
+  "clean_prompt": "tapestry: Blender kit build from the concept, no run.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": "Flat/simple shape: Blender kit per MODELLING_PLAN route rules."
+ },
+ {
+  "id": "dr1-tapestry-2",
+  "group": "dressing-r1",
+  "room": "various",
+  "source": "shots/P1-2.jpg tapestry",
+  "route": "kit",
+  "clean_prompt": "tapestry: Blender kit build from the concept, no run.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": "Flat/simple shape: Blender kit per MODELLING_PLAN route rules."
+ },
+ {
+  "id": "dr1-hanging-banner-1",
+  "group": "dressing-r1",
+  "room": "various",
+  "source": "shots/P1-1.jpg hanging-banner",
+  "route": "kit",
+  "clean_prompt": "hanging banner: Blender kit build from the concept, no run.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": "Flat/simple shape: Blender kit per MODELLING_PLAN route rules."
+ },
+ {
+  "id": "dr1-hanging-banner-2",
+  "group": "dressing-r1",
+  "room": "various",
+  "source": "shots/P1-2.jpg hanging-banner",
+  "route": "kit",
+  "clean_prompt": "hanging banner: Blender kit build from the concept, no run.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": "Flat/simple shape: Blender kit per MODELLING_PLAN route rules."
+ },
+ {
+  "id": "dr1-wall-tool-rack-1",
+  "group": "dressing-r1",
+  "room": "various",
+  "source": "shots/P1-1.jpg wall-tool-rack",
+  "route": "kit",
+  "clean_prompt": "wall tool rack: Blender kit build from the concept, no run. Completely empty: no books, scrolls, tablets, ledgers or loose pages on or in it.",
+  "removed_clutter": [
+   "tools"
+  ],
+  "clutter_route": {
+   "tools": "shared small piece sp-hand-tools"
+  },
+  "notes": "Flat/simple shape: Blender kit per MODELLING_PLAN route rules. design ruling 12-05: no baked-in books; if it should hold books, game core places real physical book items.",
+  "no_books": true
+ },
+ {
+  "id": "dr1-wall-tool-rack-2",
+  "group": "dressing-r1",
+  "room": "various",
+  "source": "shots/P1-2.jpg wall-tool-rack",
+  "route": "kit",
+  "clean_prompt": "wall tool rack: Blender kit build from the concept, no run. Completely empty: no books, scrolls, tablets, ledgers or loose pages on or in it.",
+  "removed_clutter": [
+   "tools"
+  ],
+  "clutter_route": {
+   "tools": "shared small piece sp-hand-tools"
+  },
+  "notes": "Flat/simple shape: Blender kit per MODELLING_PLAN route rules. design ruling 12-05: no baked-in books; if it should hold books, game core places real physical book items.",
+  "no_books": true
+ },
+ {
+  "id": "dr1-pew-1",
+  "group": "dressing-r1",
+  "room": "various",
+  "source": "shots/P2-1.jpg pew",
+  "route": "kit",
+  "clean_prompt": "pew: Blender kit build from the concept, no run.",
+  "removed_clutter": [
+   "books"
+  ],
+  "clutter_route": {
+   "books": "kit SM_Book_Octavo"
+  },
+  "notes": "Flat/simple shape: Blender kit per MODELLING_PLAN route rules."
+ },
+ {
+  "id": "dr1-pew-2",
+  "group": "dressing-r1",
+  "room": "various",
+  "source": "shots/P2-2.jpg pew",
+  "route": "kit",
+  "clean_prompt": "pew: Blender kit build from the concept, no run.",
+  "removed_clutter": [
+   "books"
+  ],
+  "clutter_route": {
+   "books": "kit SM_Book_Octavo"
+  },
+  "notes": "Flat/simple shape: Blender kit per MODELLING_PLAN route rules."
+ },
+ {
+  "id": "dr1-long-bench-1",
+  "group": "dressing-r1",
+  "room": "various",
+  "source": "shots/P2-1.jpg long-bench",
+  "route": "kit",
+  "clean_prompt": "long bench: Blender kit build from the concept, no run.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": "Flat/simple shape: Blender kit per MODELLING_PLAN route rules."
+ },
+ {
+  "id": "dr1-long-bench-2",
+  "group": "dressing-r1",
+  "room": "various",
+  "source": "shots/P2-2.jpg long-bench",
+  "route": "kit",
+  "clean_prompt": "long bench: Blender kit build from the concept, no run.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": "Flat/simple shape: Blender kit per MODELLING_PLAN route rules."
+ },
+ {
+  "id": "dr1-harpsichord-1",
+  "group": "dressing-r1",
+  "room": "various",
+  "source": "shots/P2-1.jpg harpsichord",
+  "route": "tripo",
+  "clean_prompt": "A painted wooden harpsichord with the lid propped open on its stand. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [
+   "candles"
+  ],
+  "clutter_route": {
+   "candles": "kit SM_Candlestick"
+  },
+  "notes": ""
+ },
+ {
+  "id": "dr1-harpsichord-2",
+  "group": "dressing-r1",
+  "room": "various",
+  "source": "shots/P2-2.jpg harpsichord",
+  "route": "tripo",
+  "clean_prompt": "A painted wooden harpsichord with the lid propped open on its stand. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [
+   "candles"
+  ],
+  "clutter_route": {
+   "candles": "kit SM_Candlestick"
+  },
+  "notes": ""
+ },
+ {
+  "id": "dr1-daybed-1",
+  "group": "dressing-r1",
+  "room": "various",
+  "source": "shots/P2-1.jpg daybed",
+  "route": "tripo",
+  "clean_prompt": "A carved wooden daybed with a bare upholstered mattress. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [
+   "cushions",
+   "throw"
+  ],
+  "clutter_route": {
+   "cushions": "shared small piece sp-pillows-throws",
+   "throw": "shared small piece sp-pillows-throws"
+  },
+  "notes": ""
+ },
+ {
+  "id": "dr1-daybed-2",
+  "group": "dressing-r1",
+  "room": "various",
+  "source": "shots/P2-2.jpg daybed",
+  "route": "tripo",
+  "clean_prompt": "A carved wooden daybed with a bare upholstered mattress. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [
+   "cushions",
+   "throw"
+  ],
+  "clutter_route": {
+   "cushions": "shared small piece sp-pillows-throws",
+   "throw": "shared small piece sp-pillows-throws"
+  },
+  "notes": ""
+ },
+ {
+  "id": "dr1-armillary-1",
+  "group": "dressing-r1",
+  "room": "various",
+  "source": "shots/P3-1.jpg armillary",
+  "route": "tripo",
+  "clean_prompt": "A brass armillary sphere of interlocking rings on a turned wooden stand. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": ""
+ },
+ {
+  "id": "dr1-armillary-2",
+  "group": "dressing-r1",
+  "room": "various",
+  "source": "shots/P3-2.jpg armillary",
+  "route": "tripo",
+  "clean_prompt": "A brass armillary sphere of interlocking rings on a turned wooden stand. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": ""
+ },
+ {
+  "id": "dr1-telescope-1",
+  "group": "dressing-r1",
+  "room": "various",
+  "source": "shots/P3-1.jpg telescope",
+  "route": "tripo",
+  "clean_prompt": "A brass telescope on a wooden tripod. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": ""
+ },
+ {
+  "id": "dr1-telescope-2",
+  "group": "dressing-r1",
+  "room": "various",
+  "source": "shots/P3-2.jpg telescope",
+  "route": "tripo",
+  "clean_prompt": "A brass telescope on a wooden tripod. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": ""
+ },
+ {
+  "id": "dr1-automaton-1",
+  "group": "dressing-r1",
+  "room": "various",
+  "source": "shots/P3-1.jpg automaton",
+  "route": "tripo",
+  "clean_prompt": "A brass clockwork automaton figure standing upright. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [
+   "tools"
+  ],
+  "clutter_route": {
+   "tools": "shared small piece sp-hand-tools"
+  },
+  "notes": ""
+ },
+ {
+  "id": "dr1-automaton-2",
+  "group": "dressing-r1",
+  "room": "various",
+  "source": "shots/P3-2.jpg automaton",
+  "route": "tripo",
+  "clean_prompt": "A brass clockwork automaton figure standing upright. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [
+   "tools"
+  ],
+  "clutter_route": {
+   "tools": "shared small piece sp-hand-tools"
+  },
+  "notes": ""
+ },
+ {
+  "id": "dr1-herb-rack-1",
+  "group": "dressing-r1",
+  "room": "various",
+  "source": "shots/P3-1.jpg herb-rack",
+  "route": "kit",
+  "clean_prompt": "herb rack: Blender kit build from the concept, no run. Completely empty: no books, scrolls, tablets, ledgers or loose pages on or in it.",
+  "removed_clutter": [
+   "herbs"
+  ],
+  "clutter_route": {
+   "herbs": "shared small piece sp-herb-bundle"
+  },
+  "notes": "Flat/simple shape: Blender kit per MODELLING_PLAN route rules. design ruling 12-05: no baked-in books; if it should hold books, game core places real physical book items.",
+  "no_books": true
+ },
+ {
+  "id": "dr1-herb-rack-2",
+  "group": "dressing-r1",
+  "room": "various",
+  "source": "shots/P3-2.jpg herb-rack",
+  "route": "kit",
+  "clean_prompt": "herb rack: Blender kit build from the concept, no run. Completely empty: no books, scrolls, tablets, ledgers or loose pages on or in it.",
+  "removed_clutter": [
+   "herbs"
+  ],
+  "clutter_route": {
+   "herbs": "shared small piece sp-herb-bundle"
+  },
+  "notes": "Flat/simple shape: Blender kit per MODELLING_PLAN route rules. design ruling 12-05: no baked-in books; if it should hold books, game core places real physical book items.",
+  "no_books": true
+ },
+ {
+  "id": "dr2-vestibule-great-curved-circulation-desk",
+  "group": "dressing-r2",
+  "room": "vestibule",
+  "source": "round2/vestibule.jpg a great curved circulation desk with a brass book-return hopper",
+  "route": "tripo",
+  "clean_prompt": "A single a great curved circulation desk with a brass book-return hopper, one object only, with nothing on or around it. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text. Completely empty: no books, scrolls, tablets, ledgers or loose pages on or in it.",
+  "removed_clutter": [
+   "books"
+  ],
+  "clutter_route": {
+   "books": "kit SM_Book_Octavo"
+  },
+  "notes": "design ruling 12-05: no baked-in books; if it should hold books, game core places real physical book items.",
+  "no_books": true
+ },
+ {
+  "id": "dr2-vestibule-tall-hooded-porter-s-chair",
+  "group": "dressing-r2",
+  "room": "vestibule",
+  "source": "round2/vestibule.jpg a tall hooded porter's chair",
+  "route": "tripo",
+  "clean_prompt": "A single a tall hooded porter's chair, one object only, with nothing on or around it. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": ""
+ },
+ {
+  "id": "dr2-vestibule-standing-brass-clock-on",
+  "group": "dressing-r2",
+  "room": "vestibule",
+  "source": "round2/vestibule.jpg a standing brass clock on a carved pedestal",
+  "route": "tripo",
+  "clean_prompt": "A single a standing brass clock on a carved pedestal, one object only, with nothing on or around it. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": ""
+ },
+ {
+  "id": "dr2-vestibule-coat-stand-tree-hung-with",
+  "group": "dressing-r2",
+  "room": "vestibule",
+  "source": "round2/vestibule.jpg a coat-stand tree hung with small lanterns",
+  "route": "tripo",
+  "clean_prompt": "A single a coat-stand tree hung with small lanterns, one object only, with nothing on or around it. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [
+   "lanterns",
+   "coat"
+  ],
+  "clutter_route": {
+   "lanterns": "kit SM_Lantern",
+   "coat": "shared small piece sp-oilskin-coat"
+  },
+  "notes": ""
+ },
+ {
+  "id": "dr2-reading-room-round-reading-pod-of",
+  "group": "dressing-r2",
+  "room": "reading-room",
+  "source": "round2/reading-room.jpg a round reading pod of curved desks around a central lamp post",
+  "route": "tripo",
+  "clean_prompt": "A single a round reading pod of curved desks around a central lamp post, one object only, with nothing on or around it. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [
+   "reading lamp",
+   "books"
+  ],
+  "clutter_route": {
+   "reading lamp": "kit SM_BayLamp_Shaded",
+   "books": "kit SM_Book_Octavo"
+  },
+  "notes": ""
+ },
+ {
+  "id": "dr2-reading-room-large-globe-on-a",
+  "group": "dressing-r2",
+  "room": "reading-room",
+  "source": "round2/reading-room.jpg a large globe on a carved stand",
+  "route": "kit-reuse",
+  "clean_prompt": "reuse SM_Globe+SM_GlobeStand",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": "reuse SM_Globe+SM_GlobeStand"
+ },
+ {
+  "id": "dr2-reading-room-broken-rolling-ladder-lying",
+  "group": "dressing-r2",
+  "room": "reading-room",
+  "source": "round2/reading-room.jpg a broken rolling ladder lying askew",
+  "route": "kit-reuse",
+  "clean_prompt": "reuse SM_RollingLadder_Broken",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": "reuse SM_RollingLadder_Broken"
+ },
+ {
+  "id": "dr2-reading-room-wing-armchairs",
+  "group": "dressing-r2",
+  "room": "reading-room",
+  "source": "round2/reading-room.jpg a pair of wing armchairs with a standing reading lamp",
+  "route": "tripo",
+  "clean_prompt": "A single a pair of wing armchairs with a standing reading lamp, one object only, with nothing on or around it. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [
+   "reading lamp",
+   "cushions"
+  ],
+  "clutter_route": {
+   "reading lamp": "kit SM_BayLamp_Shaded",
+   "cushions": "shared small piece sp-pillows-throws"
+  },
+  "notes": ""
+ },
+ {
+  "id": "dr2-bindery-wooden-hand-printing-press",
+  "group": "dressing-r2",
+  "room": "bindery",
+  "source": "round2/bindery.jpg a wooden hand printing press",
+  "route": "tripo",
+  "clean_prompt": "A single a wooden hand printing press, one object only, with nothing on or around it. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [
+   "papers"
+  ],
+  "clutter_route": {
+   "papers": "kit SM_Papers_Scatter_A"
+  },
+  "notes": ""
+ },
+ {
+  "id": "dr2-bindery-sewing-frame-with-stretched",
+  "group": "dressing-r2",
+  "room": "bindery",
+  "source": "round2/bindery.jpg a sewing frame with stretched cords",
+  "route": "kit-reuse",
+  "clean_prompt": "reuse SM_SewingFrame",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": "reuse SM_SewingFrame"
+ },
+ {
+  "id": "dr2-bindery-heavy-iron-guillotine-paper",
+  "group": "dressing-r2",
+  "room": "bindery",
+  "source": "round2/bindery.jpg a heavy iron guillotine paper cutter",
+  "route": "tripo",
+  "clean_prompt": "A single a heavy iron guillotine paper cutter, one object only, with nothing on or around it. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [
+   "papers"
+  ],
+  "clutter_route": {
+   "papers": "kit SM_Papers_Scatter_A"
+  },
+  "notes": ""
+ },
+ {
+  "id": "dr2-bindery-rack-of-drying-printed",
+  "group": "dressing-r2",
+  "room": "bindery",
+  "source": "round2/bindery.jpg a rack of drying printed sheets",
+  "route": "kit",
+  "clean_prompt": "flat/simple: Blender kit, 0 credits Completely empty: no books, scrolls, tablets, ledgers or loose pages on or in it.",
+  "removed_clutter": [
+   "papers"
+  ],
+  "clutter_route": {
+   "papers": "kit SM_Papers_Scatter_A"
+  },
+  "notes": "flat/simple: Blender kit, 0 credits design ruling 12-05: no baked-in books; if it should hold books, game core places real physical book items.",
+  "no_books": true
+ },
+ {
+  "id": "dr2-long-stair-stone-philosopher-s-bust-on",
+  "group": "dressing-r2",
+  "room": "long-stair",
+  "source": "round2/long-stair.jpg a stone philosopher's bust on a column",
+  "route": "tripo",
+  "clean_prompt": "A single a stone philosopher's bust on a column, one object only, with nothing on or around it. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": ""
+ },
+ {
+  "id": "dr2-long-stair-landing-bench-with-a",
+  "group": "dressing-r2",
+  "room": "long-stair",
+  "source": "round2/long-stair.jpg a landing bench with a lectern",
+  "route": "tripo",
+  "clean_prompt": "A single a landing bench with a lectern, one object only, with nothing on or around it. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [
+   "book"
+  ],
+  "clutter_route": {
+   "book": "kit SM_Book_Open"
+  },
+  "notes": ""
+ },
+ {
+  "id": "dr2-long-stair-iron-lantern-chain-hanging",
+  "group": "dressing-r2",
+  "room": "long-stair",
+  "source": "round2/long-stair.jpg an iron lantern chain hanging down",
+  "route": "kit-reuse",
+  "clean_prompt": "reuse SM_LiveChain+SM_Lantern",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": "reuse SM_LiveChain+SM_Lantern"
+ },
+ {
+  "id": "dr2-long-stair-toppled-bookcase-spilling-books",
+  "group": "dressing-r2",
+  "room": "long-stair",
+  "source": "round2/long-stair.jpg a toppled bookcase spilling books",
+  "route": "kit",
+  "clean_prompt": "flat/simple: Blender kit, 0 credits Completely empty: no books, scrolls, tablets, ledgers or loose pages on or in it.",
+  "removed_clutter": [
+   "books"
+  ],
+  "clutter_route": {
+   "books": "kit SM_Book_Octavo"
+  },
+  "notes": "flat/simple: Blender kit, 0 credits design ruling 12-05: no baked-in books; if it should hold books, game core places real physical book items.",
+  "no_books": true
+ },
+ {
+  "id": "dr2-map-gallery-large-map-table-with",
+  "group": "dressing-r2",
+  "room": "map-gallery",
+  "source": "round2/map-gallery.jpg a large map table with a painted chart and brass weights",
+  "route": "tripo",
+  "clean_prompt": "A single a large map table with a painted chart and brass weights, one object only, with nothing on or around it. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [
+   "weights"
+  ],
+  "clutter_route": {
+   "weights": "shared small piece sp-brass-weights"
+  },
+  "notes": ""
+ },
+ {
+  "id": "dr2-map-gallery-celestial-globe-and-a",
+  "group": "dressing-r2",
+  "room": "map-gallery",
+  "source": "round2/map-gallery.jpg a celestial globe and a terrestrial globe on stands",
+  "route": "tripo",
+  "clean_prompt": "A single a celestial globe and a terrestrial globe on stands, one object only, with nothing on or around it. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": ""
+ },
+ {
+  "id": "dr2-map-gallery-tall-rack-of-hanging",
+  "group": "dressing-r2",
+  "room": "map-gallery",
+  "source": "round2/map-gallery.jpg a tall rack of hanging rolled charts",
+  "route": "kit",
+  "clean_prompt": "flat/simple: Blender kit, 0 credits Completely empty: no books, scrolls, tablets, ledgers or loose pages on or in it.",
+  "removed_clutter": [
+   "scroll rolls"
+  ],
+  "clutter_route": {
+   "scroll rolls": "kit SM_Book_Scroll"
+  },
+  "notes": "flat/simple: Blender kit, 0 credits design ruling 12-05: no baked-in books; if it should hold books, game core places real physical book items.",
+  "no_books": true
+ },
+ {
+  "id": "dr2-map-gallery-ship-model-in-a",
+  "group": "dressing-r2",
+  "room": "map-gallery",
+  "source": "round2/map-gallery.jpg a ship model in a glass case",
+  "route": "tripo",
+  "clean_prompt": "A single a ship model in a glass case, one object only, with nothing on or around it. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": ""
+ },
+ {
+  "id": "dr2-chandlery-candle-dipping-wheel-with-tapers",
+  "group": "dressing-r2",
+  "room": "chandlery",
+  "source": "round2/chandlery.jpg a candle-dipping wheel with tapers hanging from it",
+  "route": "tripo",
+  "clean_prompt": "A single a candle-dipping wheel with tapers hanging from it, one object only, with nothing on or around it. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [
+   "tapers"
+  ],
+  "clutter_route": {
+   "tapers": "kit SM_CandleStubs"
+  },
+  "notes": ""
+ },
+ {
+  "id": "dr2-chandlery-big-copper-wax-vats-on",
+  "group": "dressing-r2",
+  "room": "chandlery",
+  "source": "round2/chandlery.jpg big copper wax vats on a brick hearth",
+  "route": "tripo",
+  "clean_prompt": "A single big copper wax vats on a brick hearth, one object only, with nothing on or around it. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": ""
+ },
+ {
+  "id": "dr2-chandlery-rack-of-drying-candles",
+  "group": "dressing-r2",
+  "room": "chandlery",
+  "source": "round2/chandlery.jpg a rack of drying candles",
+  "route": "kit-reuse",
+  "clean_prompt": "reuse SM_DippingRack Completely empty: no books, scrolls, tablets, ledgers or loose pages on or in it.",
+  "removed_clutter": [
+   "tapers"
+  ],
+  "clutter_route": {
+   "tapers": "kit SM_CandleStubs"
+  },
+  "notes": "reuse SM_DippingRack design ruling 12-05: no baked-in books; if it should hold books, game core places real physical book items.",
+  "no_books": true
+ },
+ {
+  "id": "dr2-chandlery-cart-with-a-tallow",
+  "group": "dressing-r2",
+  "room": "chandlery",
+  "source": "round2/chandlery.jpg a cart with a tallow barrel",
+  "route": "tripo",
+  "clean_prompt": "A single a cart with a tallow barrel, one object only, with nothing on or around it. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": ""
+ },
+ {
+  "id": "dr2-scriptorium-tall-slanted-copying-desk",
+  "group": "dressing-r2",
+  "room": "scriptorium",
+  "source": "round2/scriptorium.jpg a tall slanted copying desk with a stool",
+  "route": "tripo",
+  "clean_prompt": "A single a tall slanted copying desk with a stool, one object only, with nothing on or around it. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [
+   "inkwell",
+   "quills",
+   "book"
+  ],
+  "clutter_route": {
+   "inkwell": "kit SM_Inkwell",
+   "quills": "kit SM_Quill",
+   "book": "kit SM_Book_Open"
+  },
+  "notes": ""
+ },
+ {
+  "id": "dr2-scriptorium-lectern-with-a-chained",
+  "group": "dressing-r2",
+  "room": "scriptorium",
+  "source": "round2/scriptorium.jpg a lectern with a chained great book",
+  "route": "tripo",
+  "clean_prompt": "A single a lectern with a chained great book, one object only, with nothing on or around it. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text. Completely empty: no books, scrolls, tablets, ledgers or loose pages on or in it.",
+  "removed_clutter": [
+   "chain"
+  ],
+  "clutter_route": {
+   "chain": "kit SM_LiveChain"
+  },
+  "notes": "design ruling 12-05: no baked-in books; if it should hold books, game core places real physical book items.",
+  "no_books": true
+ },
+ {
+  "id": "dr2-scriptorium-ink-grinding-table-with-pigment",
+  "group": "dressing-r2",
+  "room": "scriptorium",
+  "source": "round2/scriptorium.jpg an ink-grinding table with pigment pots",
+  "route": "tripo",
+  "clean_prompt": "A single an ink-grinding table with pigment pots, one object only, with nothing on or around it. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [
+   "pigment pots"
+  ],
+  "clutter_route": {
+   "pigment pots": "shared small piece sp-pigment-pots"
+  },
+  "notes": ""
+ },
+ {
+  "id": "dr2-scriptorium-revolving-bookwheel-reading-machine",
+  "group": "dressing-r2",
+  "room": "scriptorium",
+  "source": "round2/scriptorium.jpg a revolving bookwheel reading machine",
+  "route": "tripo",
+  "clean_prompt": "A single a revolving bookwheel reading machine, one object only, with nothing on or around it. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [
+   "books"
+  ],
+  "clutter_route": {
+   "books": "kit SM_Book_Octavo"
+  },
+  "notes": ""
+ },
+ {
+  "id": "dr2-chronicle-stacks-iron-cage-door-with",
+  "group": "dressing-r2",
+  "room": "chronicle-stacks",
+  "source": "round2/chronicle-stacks.jpg an iron cage door with brass lock wheels",
+  "route": "kit-reuse",
+  "clean_prompt": "reuse SM_CageDoor",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": "reuse SM_CageDoor"
+ },
+ {
+  "id": "dr2-chronicle-stacks-great-chronicle-lectern-with",
+  "group": "dressing-r2",
+  "room": "chronicle-stacks",
+  "source": "round2/chronicle-stacks.jpg a great chronicle lectern with a huge open book",
+  "route": "tripo",
+  "clean_prompt": "A single a great chronicle lectern with a huge open book, one object only, with nothing on or around it. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text. Completely empty: no books, scrolls, tablets, ledgers or loose pages on or in it.",
+  "removed_clutter": [
+   "book"
+  ],
+  "clutter_route": {
+   "book": "kit SM_Book_Open"
+  },
+  "notes": "design ruling 12-05: no baked-in books; if it should hold books, game core places real physical book items.",
+  "no_books": true
+ },
+ {
+  "id": "dr2-chronicle-stacks-tall-rolling-ladder-on",
+  "group": "dressing-r2",
+  "room": "chronicle-stacks",
+  "source": "round2/chronicle-stacks.jpg a tall rolling ladder on a rail",
+  "route": "kit-reuse",
+  "clean_prompt": "reuse SM_RollingLadder",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": "reuse SM_RollingLadder"
+ },
+ {
+  "id": "dr2-chronicle-stacks-hanging-dynasty-banners",
+  "group": "dressing-r2",
+  "room": "chronicle-stacks",
+  "source": "round2/chronicle-stacks.jpg hanging dynasty banners",
+  "route": "kit",
+  "clean_prompt": "flat/simple: Blender kit, 0 credits",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": "flat/simple: Blender kit, 0 credits"
+ },
+ {
+  "id": "dr2-orrery-star-chart-easel",
+  "group": "dressing-r2",
+  "room": "orrery",
+  "source": "round2/orrery.jpg a star-chart easel",
+  "route": "tripo",
+  "clean_prompt": "A single a star-chart easel, one object only, with nothing on or around it. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [
+   "papers"
+  ],
+  "clutter_route": {
+   "papers": "kit SM_Papers_Scatter_A"
+  },
+  "notes": ""
+ },
+ {
+  "id": "dr2-orrery-celestial-globe-on-a",
+  "group": "dressing-r2",
+  "room": "orrery",
+  "source": "round2/orrery.jpg a celestial globe on a tripod",
+  "route": "tripo",
+  "clean_prompt": "A single a celestial globe on a tripod, one object only, with nothing on or around it. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": ""
+ },
+ {
+  "id": "dr2-orrery-telescope-on-a-stepped",
+  "group": "dressing-r2",
+  "room": "orrery",
+  "source": "round2/orrery.jpg a telescope on a stepped wooden platform",
+  "route": "tripo",
+  "clean_prompt": "A single a telescope on a stepped wooden platform, one object only, with nothing on or around it. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": ""
+ },
+ {
+  "id": "dr2-orrery-large-brass-astrolabe-on",
+  "group": "dressing-r2",
+  "room": "orrery",
+  "source": "round2/orrery.jpg a large brass astrolabe on a stand",
+  "route": "tripo",
+  "clean_prompt": "A single a large brass astrolabe on a stand, one object only, with nothing on or around it. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": ""
+ },
+ {
+  "id": "dr2-still-room-copper-alembic-still-with",
+  "group": "dressing-r2",
+  "room": "still-room",
+  "source": "round2/still-room.jpg a copper alembic still with coiling pipes",
+  "route": "kit-reuse",
+  "clean_prompt": "reuse SM_Alembic",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": "reuse SM_Alembic"
+ },
+ {
+  "id": "dr2-still-room-apothecary-counter-with-brass",
+  "group": "dressing-r2",
+  "room": "still-room",
+  "source": "round2/still-room.jpg an apothecary counter with brass scales",
+  "route": "tripo",
+  "clean_prompt": "A single an apothecary counter with brass scales, one object only, with nothing on or around it. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [
+   "jars",
+   "weights"
+  ],
+  "clutter_route": {
+   "jars": "shared small piece sp-apothecary-jars",
+   "weights": "shared small piece sp-brass-weights"
+  },
+  "notes": ""
+ },
+ {
+  "id": "dr2-still-room-hanging-rack-of-herb",
+  "group": "dressing-r2",
+  "room": "still-room",
+  "source": "round2/still-room.jpg a hanging rack of herb bundles",
+  "route": "kit",
+  "clean_prompt": "flat/simple: Blender kit, 0 credits Completely empty: no books, scrolls, tablets, ledgers or loose pages on or in it.",
+  "removed_clutter": [
+   "herbs"
+  ],
+  "clutter_route": {
+   "herbs": "shared small piece sp-herb-bundle"
+  },
+  "notes": "flat/simple: Blender kit, 0 credits design ruling 12-05: no baked-in books; if it should hold books, game core places real physical book items.",
+  "no_books": true
+ },
+ {
+  "id": "dr2-still-room-big-stone-mortar-and",
+  "group": "dressing-r2",
+  "room": "still-room",
+  "source": "round2/still-room.jpg a big stone mortar and pestle on a stump",
+  "route": "tripo",
+  "clean_prompt": "A single a big stone mortar and pestle on a stump, one object only, with nothing on or around it. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": ""
+ },
+ {
+  "id": "dr2-cipher-cabinet-cipher-machine-with-brass",
+  "group": "dressing-r2",
+  "room": "cipher-cabinet",
+  "source": "round2/cipher-cabinet.jpg a cipher machine with brass rotor wheels and a keyboard",
+  "route": "tripo",
+  "clean_prompt": "A single a cipher machine with brass rotor wheels and a keyboard, one object only, with nothing on or around it. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text. Completely empty: no books, scrolls, tablets, ledgers or loose pages on or in it.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": "design ruling 12-05: no baked-in books; if it should hold books, game core places real physical book items.",
+  "no_books": true
+ },
+ {
+  "id": "dr2-cipher-cabinet-wall-unit-of-tiny",
+  "group": "dressing-r2",
+  "room": "cipher-cabinet",
+  "source": "round2/cipher-cabinet.jpg a wall unit of tiny locked drawers",
+  "route": "tripo",
+  "clean_prompt": "A single a wall unit of tiny locked drawers, one object only, with nothing on or around it. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text. Completely empty: no books, scrolls, tablets, ledgers or loose pages on or in it.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": "design ruling 12-05: no baked-in books; if it should hold books, game core places real physical book items.",
+  "no_books": true
+ },
+ {
+  "id": "dr2-cipher-cabinet-codebook-lectern",
+  "group": "dressing-r2",
+  "room": "cipher-cabinet",
+  "source": "round2/cipher-cabinet.jpg a codebook lectern",
+  "route": "tripo",
+  "clean_prompt": "A single a codebook lectern, one object only, with nothing on or around it. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text. Completely empty: no books, scrolls, tablets, ledgers or loose pages on or in it.",
+  "removed_clutter": [
+   "book"
+  ],
+  "clutter_route": {
+   "book": "kit SM_Book_Open"
+  },
+  "notes": "design ruling 12-05: no baked-in books; if it should hold books, game core places real physical book items.",
+  "no_books": true
+ },
+ {
+  "id": "dr2-cipher-cabinet-cryptographer-s-desk-strewn-with",
+  "group": "dressing-r2",
+  "room": "cipher-cabinet",
+  "source": "round2/cipher-cabinet.jpg a cryptographer's desk strewn with paper strips",
+  "route": "tripo",
+  "clean_prompt": "A single a cryptographer's desk strewn with paper strips, one object only, with nothing on or around it. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text. Completely empty: no books, scrolls, tablets, ledgers or loose pages on or in it.",
+  "removed_clutter": [
+   "papers",
+   "pigment pots"
+  ],
+  "clutter_route": {
+   "papers": "kit SM_Papers_Scatter_A",
+   "pigment pots": "shared small piece sp-pigment-pots"
+  },
+  "notes": "design ruling 12-05: no baked-in books; if it should hold books, game core places real physical book items.",
+  "no_books": true
+ },
+ {
+  "id": "dr2-dream-gallery-upside-down-armchair-floating-in",
+  "group": "dressing-r2",
+  "room": "dream-gallery",
+  "source": "round2/dream-gallery.jpg an upside-down armchair floating in the air",
+  "route": "tripo",
+  "clean_prompt": "A single an upside-down armchair floating in the air, one object only, with nothing on or around it. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": ""
+ },
+ {
+  "id": "dr2-dream-gallery-short-staircase-that-leads",
+  "group": "dressing-r2",
+  "room": "dream-gallery",
+  "source": "round2/dream-gallery.jpg a short staircase that leads nowhere",
+  "route": "tripo",
+  "clean_prompt": "A single a short staircase that leads nowhere, one object only, with nothing on or around it. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text. Completely empty: no books, scrolls, tablets, ledgers or loose pages on or in it.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": "design ruling 12-05: no baked-in books; if it should hold books, game core places real physical book items.",
+  "no_books": true
+ },
+ {
+  "id": "dr2-dream-gallery-canopy-bed-floating-with",
+  "group": "dressing-r2",
+  "room": "dream-gallery",
+  "source": "round2/dream-gallery.jpg a canopy bed floating with drapes",
+  "route": "tripo",
+  "clean_prompt": "A single a canopy bed floating with drapes, one object only, with nothing on or around it. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [
+   "cushions"
+  ],
+  "clutter_route": {
+   "cushions": "shared small piece sp-pillows-throws"
+  },
+  "notes": ""
+ },
+ {
+  "id": "dr2-dream-gallery-lone-door-frame-opening",
+  "group": "dressing-r2",
+  "room": "dream-gallery",
+  "source": "round2/dream-gallery.jpg a lone door frame opening onto clouds",
+  "route": "tripo",
+  "clean_prompt": "A single a lone door frame opening onto clouds, one object only, with nothing on or around it. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": ""
+ },
+ {
+  "id": "dr2-memory-theatre-curved-segment-of-tiered",
+  "group": "dressing-r2",
+  "room": "memory-theatre",
+  "source": "round2/memory-theatre.jpg a curved segment of tiered wooden seating",
+  "route": "kit",
+  "clean_prompt": "flat/simple: Blender kit, 0 credits",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": "flat/simple: Blender kit, 0 credits"
+ },
+ {
+  "id": "dr2-memory-theatre-small-stage-with-painted",
+  "group": "dressing-r2",
+  "room": "memory-theatre",
+  "source": "round2/memory-theatre.jpg a small stage with painted flats",
+  "route": "kit",
+  "clean_prompt": "flat/simple: Blender kit, 0 credits",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": "flat/simple: Blender kit, 0 credits"
+ },
+ {
+  "id": "dr2-memory-theatre-memory-cabinet-with-many",
+  "group": "dressing-r2",
+  "room": "memory-theatre",
+  "source": "round2/memory-theatre.jpg a memory cabinet with many numbered doors",
+  "route": "tripo",
+  "clean_prompt": "A single a memory cabinet with many numbered doors, one object only, with nothing on or around it. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text. Completely empty: no books, scrolls, tablets, ledgers or loose pages on or in it.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": "design ruling 12-05: no baked-in books; if it should hold books, game core places real physical book items.",
+  "no_books": true
+ },
+ {
+  "id": "dr2-memory-theatre-speaker-s-rostrum",
+  "group": "dressing-r2",
+  "room": "memory-theatre",
+  "source": "round2/memory-theatre.jpg a speaker's rostrum",
+  "route": "tripo",
+  "clean_prompt": "A single a speaker's rostrum, one object only, with nothing on or around it. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": ""
+ },
+ {
+  "id": "dr2-counting-house-counting-desk-with-an",
+  "group": "dressing-r2",
+  "room": "counting-house",
+  "source": "round2/counting-house.jpg a counting desk with an abacus, scales and coin stacks",
+  "route": "tripo",
+  "clean_prompt": "A single a counting desk with an abacus, scales and coin stacks, one object only, with nothing on or around it. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [
+   "coins",
+   "weights"
+  ],
+  "clutter_route": {
+   "coins": "shared small piece sp-brass-weights",
+   "weights": "shared small piece sp-brass-weights"
+  },
+  "notes": ""
+ },
+ {
+  "id": "dr2-counting-house-clerk-s-high-desk-with",
+  "group": "dressing-r2",
+  "room": "counting-house",
+  "source": "round2/counting-house.jpg a clerk's high desk with a tall stool",
+  "route": "tripo",
+  "clean_prompt": "A single a clerk's high desk with a tall stool, one object only, with nothing on or around it. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [
+   "papers"
+  ],
+  "clutter_route": {
+   "papers": "kit SM_Papers_Scatter_A"
+  },
+  "notes": ""
+ },
+ {
+  "id": "dr2-counting-house-iron-bound-strongbox",
+  "group": "dressing-r2",
+  "room": "counting-house",
+  "source": "round2/counting-house.jpg an iron-bound strongbox",
+  "route": "tripo",
+  "clean_prompt": "A single an iron-bound strongbox, one object only, with nothing on or around it. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": ""
+ },
+ {
+  "id": "dr2-counting-house-tall-coin-sorting-cabinet",
+  "group": "dressing-r2",
+  "room": "counting-house",
+  "source": "round2/counting-house.jpg a tall coin-sorting cabinet",
+  "route": "tripo",
+  "clean_prompt": "A single a tall coin-sorting cabinet, one object only, with nothing on or around it. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text. Completely empty: no books, scrolls, tablets, ledgers or loose pages on or in it.",
+  "removed_clutter": [
+   "coins"
+  ],
+  "clutter_route": {
+   "coins": "shared small piece sp-brass-weights"
+  },
+  "notes": "design ruling 12-05: no baked-in books; if it should hold books, game core places real physical book items.",
+  "no_books": true
+ },
+ {
+  "id": "dr2-hearth-hall-huge-carved-stone-hearth",
+  "group": "dressing-r2",
+  "room": "hearth-hall",
+  "source": "round2/hearth-hall.jpg a huge carved stone hearth surround",
+  "route": "tripo",
+  "clean_prompt": "A single a huge carved stone hearth surround, one object only, with nothing on or around it. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": ""
+ },
+ {
+  "id": "dr2-hearth-hall-high-backed-wooden-settle",
+  "group": "dressing-r2",
+  "room": "hearth-hall",
+  "source": "round2/hearth-hall.jpg a high-backed wooden settle",
+  "route": "tripo",
+  "clean_prompt": "A single a high-backed wooden settle, one object only, with nothing on or around it. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [
+   "cushions"
+  ],
+  "clutter_route": {
+   "cushions": "shared small piece sp-pillows-throws"
+  },
+  "notes": ""
+ },
+ {
+  "id": "dr2-hearth-hall-long-festival-sideboard",
+  "group": "dressing-r2",
+  "room": "hearth-hall",
+  "source": "round2/hearth-hall.jpg a long festival sideboard",
+  "route": "tripo",
+  "clean_prompt": "A single a long festival sideboard, one object only, with nothing on or around it. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [
+   "garlands",
+   "cups"
+  ],
+  "clutter_route": {
+   "garlands": "shared small piece sp-garland",
+   "cups": "kit SM_Cup"
+  },
+  "notes": ""
+ },
+ {
+  "id": "dr2-hearth-hall-iron-spit-with-a",
+  "group": "dressing-r2",
+  "room": "hearth-hall",
+  "source": "round2/hearth-hall.jpg an iron spit with a hanging cauldron",
+  "route": "tripo",
+  "clean_prompt": "A single an iron spit with a hanging cauldron, one object only, with nothing on or around it. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": ""
+ },
+ {
+  "id": "dr2-lens-room-treadle-lens-grinding-lathe",
+  "group": "dressing-r2",
+  "room": "lens-room",
+  "source": "round2/lens-room.jpg a treadle lens-grinding lathe",
+  "route": "tripo",
+  "clean_prompt": "A single a treadle lens-grinding lathe, one object only, with nothing on or around it. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": ""
+ },
+ {
+  "id": "dr2-lens-room-camera-obscura-box-on",
+  "group": "dressing-r2",
+  "room": "lens-room",
+  "source": "round2/lens-room.jpg a camera obscura box on legs",
+  "route": "tripo",
+  "clean_prompt": "A single a camera obscura box on legs, one object only, with nothing on or around it. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": ""
+ },
+ {
+  "id": "dr2-lens-room-brass-microscope-on-a",
+  "group": "dressing-r2",
+  "room": "lens-room",
+  "source": "round2/lens-room.jpg a brass microscope on a stand",
+  "route": "tripo",
+  "clean_prompt": "A single a brass microscope on a stand, one object only, with nothing on or around it. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": ""
+ },
+ {
+  "id": "dr2-lens-room-rack-of-glass-lenses",
+  "group": "dressing-r2",
+  "room": "lens-room",
+  "source": "round2/lens-room.jpg a rack of glass lenses",
+  "route": "kit",
+  "clean_prompt": "flat/simple: Blender kit, 0 credits Completely empty: no books, scrolls, tablets, ledgers or loose pages on or in it.",
+  "removed_clutter": [
+   "jars"
+  ],
+  "clutter_route": {
+   "jars": "shared small piece sp-apothecary-jars"
+  },
+  "notes": "flat/simple: Blender kit, 0 credits design ruling 12-05: no baked-in books; if it should hold books, game core places real physical book items.",
+  "no_books": true
+ },
+ {
+  "id": "dr2-automaton-workshop-half-built-automaton-figure-on",
+  "group": "dressing-r2",
+  "room": "automaton-workshop",
+  "source": "round2/automaton-workshop.jpg a half-built automaton figure on an assembly stand",
+  "route": "tripo",
+  "clean_prompt": "A single a half-built automaton figure on an assembly stand, one object only, with nothing on or around it. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [
+   "tools"
+  ],
+  "clutter_route": {
+   "tools": "shared small piece sp-hand-tools"
+  },
+  "notes": ""
+ },
+ {
+  "id": "dr2-automaton-workshop-workbench-vice-gripping-gears",
+  "group": "dressing-r2",
+  "room": "automaton-workshop",
+  "source": "round2/automaton-workshop.jpg a workbench vice gripping gears",
+  "route": "kit-reuse",
+  "clean_prompt": "reuse SM_Workbench",
+  "removed_clutter": [
+   "tools"
+  ],
+  "clutter_route": {
+   "tools": "shared small piece sp-hand-tools"
+  },
+  "notes": "reuse SM_Workbench"
+ },
+ {
+  "id": "dr2-automaton-workshop-giant-clockwork-gear-wheel",
+  "group": "dressing-r2",
+  "room": "automaton-workshop",
+  "source": "round2/automaton-workshop.jpg a giant clockwork gear wheel leaning on the floor",
+  "route": "tripo",
+  "clean_prompt": "A single a giant clockwork gear wheel leaning on the floor, one object only, with nothing on or around it. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": ""
+ },
+ {
+  "id": "dr2-automaton-workshop-chain-hoist-on-a",
+  "group": "dressing-r2",
+  "room": "automaton-workshop",
+  "source": "round2/automaton-workshop.jpg a chain hoist on a wooden frame",
+  "route": "tripo",
+  "clean_prompt": "A single a chain hoist on a wooden frame, one object only, with nothing on or around it. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [
+   "chain"
+  ],
+  "clutter_route": {
+   "chain": "kit SM_LiveChain"
+  },
+  "notes": ""
+ },
+ {
+  "id": "dr2-chapel-of-rites-carved-eagle-lectern",
+  "group": "dressing-r2",
+  "room": "chapel-of-rites",
+  "source": "round2/chapel-of-rites.jpg a carved eagle lectern",
+  "route": "tripo",
+  "clean_prompt": "A single a carved eagle lectern, one object only, with nothing on or around it. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [
+   "book"
+  ],
+  "clutter_route": {
+   "book": "kit SM_Book_Open"
+  },
+  "notes": ""
+ },
+ {
+  "id": "dr2-chapel-of-rites-gilded-reliquary-shrine",
+  "group": "dressing-r2",
+  "room": "chapel-of-rites",
+  "source": "round2/chapel-of-rites.jpg a gilded reliquary shrine",
+  "route": "tripo",
+  "clean_prompt": "A single a gilded reliquary shrine, one object only, with nothing on or around it. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": ""
+ },
+ {
+  "id": "dr2-chapel-of-rites-wrought-iron-candle-hearse-with",
+  "group": "dressing-r2",
+  "room": "chapel-of-rites",
+  "source": "round2/chapel-of-rites.jpg a wrought-iron candle hearse with many candles",
+  "route": "tripo",
+  "clean_prompt": "A single a wrought-iron candle hearse with many candles, one object only, with nothing on or around it. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [
+   "candles"
+  ],
+  "clutter_route": {
+   "candles": "kit SM_Candlestick"
+  },
+  "notes": ""
+ },
+ {
+  "id": "dr2-chapel-of-rites-stone-font-carved-with",
+  "group": "dressing-r2",
+  "room": "chapel-of-rites",
+  "source": "round2/chapel-of-rites.jpg a stone font carved with an open book",
+  "route": "tripo",
+  "clean_prompt": "A single a stone font carved with an open book, one object only, with nothing on or around it. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": "design ruling 12-05: no baked-in books; if it should hold books, game core places real physical book items."
+ },
+ {
+  "id": "dr2-music-room-pipe-organ-console-with",
+  "group": "dressing-r2",
+  "room": "music-room",
+  "source": "round2/music-room.jpg a pipe organ console with a rank of pipes",
+  "route": "tripo",
+  "clean_prompt": "A single a pipe organ console with a rank of pipes, one object only, with nothing on or around it. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": ""
+ },
+ {
+  "id": "dr2-music-room-glass-armonica-on-a",
+  "group": "dressing-r2",
+  "room": "music-room",
+  "source": "round2/music-room.jpg a glass armonica on a table",
+  "route": "tripo",
+  "clean_prompt": "A single a glass armonica on a table, one object only, with nothing on or around it. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": ""
+ },
+ {
+  "id": "dr2-music-room-carved-music-stand",
+  "group": "dressing-r2",
+  "room": "music-room",
+  "source": "round2/music-room.jpg a carved music stand",
+  "route": "tripo",
+  "clean_prompt": "A single a carved music stand, one object only, with nothing on or around it. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": ""
+ },
+ {
+  "id": "dr2-music-room-serpent-horn-and-a",
+  "group": "dressing-r2",
+  "room": "music-room",
+  "source": "round2/music-room.jpg a serpent horn and a viola d'amore on stands",
+  "route": "tripo",
+  "clean_prompt": "A single a serpent horn and a viola d'amore on stands, one object only, with nothing on or around it. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": ""
+ },
+ {
+  "id": "dr2-little-theatre-painted-stage-flats-of-a",
+  "group": "dressing-r2",
+  "room": "little-theatre",
+  "source": "round2/little-theatre.jpg painted stage flats of a lighthouse at dusk",
+  "route": "kit",
+  "clean_prompt": "flat/simple: Blender kit, 0 credits",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": "flat/simple: Blender kit, 0 credits"
+ },
+ {
+  "id": "dr2-little-theatre-prompter-s-box",
+  "group": "dressing-r2",
+  "room": "little-theatre",
+  "source": "round2/little-theatre.jpg a prompter's box",
+  "route": "tripo",
+  "clean_prompt": "A single a prompter's box, one object only, with nothing on or around it. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [
+   "papers"
+  ],
+  "clutter_route": {
+   "papers": "kit SM_Papers_Scatter_A"
+  },
+  "notes": ""
+ },
+ {
+  "id": "dr2-little-theatre-wicker-property-basket-on",
+  "group": "dressing-r2",
+  "room": "little-theatre",
+  "source": "round2/little-theatre.jpg a wicker property basket on wheels",
+  "route": "tripo",
+  "clean_prompt": "A single a wicker property basket on wheels, one object only, with nothing on or around it. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": ""
+ },
+ {
+  "id": "dr2-little-theatre-rolling-bank-of-footlights",
+  "group": "dressing-r2",
+  "room": "little-theatre",
+  "source": "round2/little-theatre.jpg a rolling bank of footlights",
+  "route": "tripo",
+  "clean_prompt": "A single a rolling bank of footlights, one object only, with nothing on or around it. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": ""
+ },
+ {
+  "id": "dr2-catalogue-hall-card-catalogue-island-of-tiny",
+  "group": "dressing-r2",
+  "room": "catalogue-hall",
+  "source": "round2/catalogue-hall.jpg a card-catalogue island of tiny drawers with brass label frames",
+  "route": "tripo",
+  "clean_prompt": "A single a card-catalogue island of tiny drawers with brass label frames, one object only, with nothing on or around it. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": ""
+ },
+ {
+  "id": "dr2-catalogue-hall-round-central-reading-pod",
+  "group": "dressing-r2",
+  "room": "catalogue-hall",
+  "source": "round2/catalogue-hall.jpg a round central reading pod",
+  "route": "tripo",
+  "clean_prompt": "A single a round central reading pod, one object only, with nothing on or around it. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [
+   "reading lamp",
+   "books"
+  ],
+  "clutter_route": {
+   "reading lamp": "kit SM_BayLamp_Shaded",
+   "books": "kit SM_Book_Octavo"
+  },
+  "notes": ""
+ },
+ {
+  "id": "dr2-catalogue-hall-tall-rolling-library-ladder",
+  "group": "dressing-r2",
+  "room": "catalogue-hall",
+  "source": "round2/catalogue-hall.jpg a tall rolling library ladder",
+  "route": "kit-reuse",
+  "clean_prompt": "reuse SM_RollingLadder",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": "reuse SM_RollingLadder"
+ },
+ {
+  "id": "dr2-catalogue-hall-hanging-gallery-lantern",
+  "group": "dressing-r2",
+  "room": "catalogue-hall",
+  "source": "round2/catalogue-hall.jpg a hanging gallery lantern",
+  "route": "kit-reuse",
+  "clean_prompt": "reuse SM_HangingLamp",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": "reuse SM_HangingLamp"
+ },
+ {
+  "id": "dr2-keepers-quarters-window-seat-nook-with-cushions",
+  "group": "dressing-r2",
+  "room": "keepers-quarters",
+  "source": "round2/keepers-quarters.jpg a window-seat nook with cushions",
+  "route": "tripo",
+  "clean_prompt": "A single a window-seat nook with cushions, one object only, with nothing on or around it. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [
+   "cushions",
+   "throw",
+   "lantern",
+   "books"
+  ],
+  "clutter_route": {
+   "cushions": "shared small piece sp-pillows-throws",
+   "throw": "shared small piece sp-pillows-throws",
+   "lantern": "kit SM_Lantern",
+   "books": "kit SM_Book_Octavo"
+  },
+  "notes": ""
+ },
+ {
+  "id": "dr2-keepers-quarters-small-black-kitchen-range",
+  "group": "dressing-r2",
+  "room": "keepers-quarters",
+  "source": "round2/keepers-quarters.jpg a small black kitchen range with a kettle",
+  "route": "tripo",
+  "clean_prompt": "A single a small black kitchen range with a kettle, one object only, with nothing on or around it. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [
+   "kettle",
+   "mug",
+   "bucket"
+  ],
+  "clutter_route": {
+   "kettle": "kit SM_Kettle",
+   "mug": "kit SM_Mug",
+   "bucket": "omit"
+  },
+  "notes": ""
+ },
+ {
+  "id": "dr2-keepers-quarters-chart-table-with-a",
+  "group": "dressing-r2",
+  "room": "keepers-quarters",
+  "source": "round2/keepers-quarters.jpg a chart table with a sea chart",
+  "route": "tripo",
+  "clean_prompt": "A single a chart table with a sea chart, one object only, with nothing on or around it. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [
+   "candle",
+   "mug",
+   "books",
+   "papers"
+  ],
+  "clutter_route": {
+   "candle": "kit SM_Candlestick",
+   "mug": "kit SM_Mug",
+   "books": "kit SM_Book_Octavo",
+   "papers": "kit SM_Papers_Scatter_A"
+  },
+  "notes": ""
+ },
+ {
+  "id": "dr2-keepers-quarters-peg-rail-with-oilskins",
+  "group": "dressing-r2",
+  "room": "keepers-quarters",
+  "source": "round2/keepers-quarters.jpg a peg rail with oilskins and sea boots",
+  "route": "kit-reuse",
+  "clean_prompt": "reuse SM_PegRail",
+  "removed_clutter": [
+   "coat",
+   "boots",
+   "rope"
+  ],
+  "clutter_route": {
+   "coat": "shared small piece sp-oilskin-coat",
+   "boots": "shared small piece sp-sea-boots",
+   "rope": "shared small piece sp-rope-creel"
+  },
+  "notes": "reuse SM_PegRail"
+ },
+ {
+  "id": "dr2-cellar-archive-wine-racks-reused-as-scroll",
+  "group": "dressing-r2",
+  "room": "cellar-archive",
+  "source": "round2/cellar-archive.jpg wine racks reused as scroll shelving",
+  "route": "kit",
+  "clean_prompt": "flat/simple: Blender kit, 0 credits Completely empty: no books, scrolls, tablets, ledgers or loose pages on or in it.",
+  "removed_clutter": [
+   "scroll rolls"
+  ],
+  "clutter_route": {
+   "scroll rolls": "kit SM_Book_Scroll"
+  },
+  "notes": "flat/simple: Blender kit, 0 credits design ruling 12-05: no baked-in books; if it should hold books, game core places real physical book items.",
+  "no_books": true
+ },
+ {
+  "id": "dr2-cellar-archive-stacked-casks",
+  "group": "dressing-r2",
+  "room": "cellar-archive",
+  "source": "round2/cellar-archive.jpg stacked casks",
+  "route": "kit",
+  "clean_prompt": "flat/simple: Blender kit, 0 credits",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": "flat/simple: Blender kit, 0 credits"
+ },
+ {
+  "id": "dr2-cellar-archive-iron-pump-housing-with",
+  "group": "dressing-r2",
+  "room": "cellar-archive",
+  "source": "round2/cellar-archive.jpg an iron pump housing with a handle",
+  "route": "kit-reuse",
+  "clean_prompt": "reuse SM_PumpHousing",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": "reuse SM_PumpHousing"
+ },
+ {
+  "id": "dr2-cellar-archive-chain-hung-oil-lamp",
+  "group": "dressing-r2",
+  "room": "cellar-archive",
+  "source": "round2/cellar-archive.jpg a chain-hung oil lamp",
+  "route": "kit-reuse",
+  "clean_prompt": "reuse SM_LiveChain+SM_HangingLamp",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": "reuse SM_LiveChain+SM_HangingLamp"
+ },
+ {
+  "id": "dr2-tablet-vault-shallow-wooden-tablet-trays-on",
+  "group": "dressing-r2",
+  "room": "tablet-vault",
+  "source": "round2/tablet-vault.jpg shallow wooden tablet trays on trestles with brass weight plates",
+  "route": "kit",
+  "clean_prompt": "flat/simple: Blender kit, 0 credits Completely empty: no books, scrolls, tablets, ledgers or loose pages on or in it.",
+  "removed_clutter": [
+   "weights"
+  ],
+  "clutter_route": {
+   "weights": "shared small piece sp-brass-weights"
+  },
+  "notes": "flat/simple: Blender kit, 0 credits design ruling 12-05: no baked-in books; if it should hold books, game core places real physical book items.",
+  "no_books": true
+ },
+ {
+  "id": "dr2-tablet-vault-clay-tablet-drying-rack",
+  "group": "dressing-r2",
+  "room": "tablet-vault",
+  "source": "round2/tablet-vault.jpg a clay-tablet drying rack",
+  "route": "kit",
+  "clean_prompt": "flat/simple: Blender kit, 0 credits Completely empty: no books, scrolls, tablets, ledgers or loose pages on or in it.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": "flat/simple: Blender kit, 0 credits design ruling 12-05: no baked-in books; if it should hold books, game core places real physical book items.",
+  "no_books": true
+ },
+ {
+  "id": "dr2-tablet-vault-tall-clay-jar-holding",
+  "group": "dressing-r2",
+  "room": "tablet-vault",
+  "source": "round2/tablet-vault.jpg a tall clay jar holding scroll rolls",
+  "route": "tripo",
+  "clean_prompt": "A single a tall clay jar holding scroll rolls, one object only, with nothing on or around it. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text. Completely empty: no books, scrolls, tablets, ledgers or loose pages on or in it.",
+  "removed_clutter": [
+   "scroll rolls"
+  ],
+  "clutter_route": {
+   "scroll rolls": "kit SM_Book_Scroll"
+  },
+  "notes": "design ruling 12-05: no baked-in books; if it should hold books, game core places real physical book items.",
+  "no_books": true
+ },
+ {
+  "id": "dr2-tablet-vault-carved-stone-lamp-niche",
+  "group": "dressing-r2",
+  "room": "tablet-vault",
+  "source": "round2/tablet-vault.jpg a carved stone lamp niche",
+  "route": "tripo",
+  "clean_prompt": "A single a carved stone lamp niche, one object only, with nothing on or around it. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": "design ruling 12-05: no baked-in books; if it should hold books, game core places real physical book items."
+ },
+ {
+  "id": "dr2-ash-stack-cracked-cast-iron-stove",
+  "group": "dressing-r2",
+  "room": "ash-stack",
+  "source": "round2/ash-stack.jpg a cracked cast-iron stove",
+  "route": "tripo",
+  "clean_prompt": "A single a cracked cast-iron stove, one object only, with nothing on or around it. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text. Completely empty: no books, scrolls, tablets, ledgers or loose pages on or in it.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": "design ruling 12-05: no baked-in books; if it should hold books, game core places real physical book items.",
+  "no_books": true
+ },
+ {
+  "id": "dr2-ash-stack-charred-reading-chair",
+  "group": "dressing-r2",
+  "room": "ash-stack",
+  "source": "round2/ash-stack.jpg a charred reading chair",
+  "route": "tripo",
+  "clean_prompt": "A single a charred reading chair, one object only, with nothing on or around it. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": ""
+ },
+ {
+  "id": "dr2-ash-stack-ash-drifts-with-scorched-pages",
+  "group": "dressing-r2",
+  "room": "ash-stack",
+  "source": "round2/ash-stack.jpg ash drifts with scorched pages",
+  "route": "kit",
+  "clean_prompt": "flat/simple: Blender kit, 0 credits Completely empty: no books, scrolls, tablets, ledgers or loose pages on or in it.",
+  "removed_clutter": [
+   "ash"
+  ],
+  "clutter_route": {
+   "ash": "omit"
+  },
+  "notes": "flat/simple: Blender kit, 0 credits design ruling 12-05: no baked-in books; if it should hold books, game core places real physical book items.",
+  "no_books": true
+ },
+ {
+  "id": "dr2-ash-stack-burned-lectern",
+  "group": "dressing-r2",
+  "room": "ash-stack",
+  "source": "round2/ash-stack.jpg a burned lectern",
+  "route": "tripo",
+  "clean_prompt": "A single a burned lectern, one object only, with nothing on or around it. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": ""
+ },
+ {
+  "id": "dr2-lead-stack-lead-lined-cabinet",
+  "group": "dressing-r2",
+  "room": "lead-stack",
+  "source": "round2/lead-stack.jpg a lead-lined cabinet",
+  "route": "tripo",
+  "clean_prompt": "A single a lead-lined cabinet, one object only, with nothing on or around it. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text. Completely empty: no books, scrolls, tablets, ledgers or loose pages on or in it.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": "design ruling 12-05: no baked-in books; if it should hold books, game core places real physical book items.",
+  "no_books": true
+ },
+ {
+  "id": "dr2-lead-stack-chain-hoist-with-a",
+  "group": "dressing-r2",
+  "room": "lead-stack",
+  "source": "round2/lead-stack.jpg a chain hoist with a pulley and hook",
+  "route": "tripo",
+  "clean_prompt": "A single a chain hoist with a pulley and hook, one object only, with nothing on or around it. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [
+   "chain"
+  ],
+  "clutter_route": {
+   "chain": "kit SM_LiveChain"
+  },
+  "notes": ""
+ },
+ {
+  "id": "dr2-lead-stack-clerk-s-standing-desk-with",
+  "group": "dressing-r2",
+  "room": "lead-stack",
+  "source": "round2/lead-stack.jpg a clerk's standing desk with a lead weight",
+  "route": "tripo",
+  "clean_prompt": "A single a clerk's standing desk with a lead weight, one object only, with nothing on or around it. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [
+   "weights"
+  ],
+  "clutter_route": {
+   "weights": "shared small piece sp-brass-weights"
+  },
+  "notes": ""
+ },
+ {
+  "id": "dr2-loop-stack-frost-locked-lectern",
+  "group": "dressing-r2",
+  "room": "loop-stack",
+  "source": "round2/loop-stack.jpg a frost-locked lectern",
+  "route": "tripo",
+  "clean_prompt": "A single a frost-locked lectern, one object only, with nothing on or around it. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [
+   "icicles"
+  ],
+  "clutter_route": {
+   "icicles": "omit"
+  },
+  "notes": ""
+ },
+ {
+  "id": "dr2-loop-stack-frozen-clock",
+  "group": "dressing-r2",
+  "room": "loop-stack",
+  "source": "round2/loop-stack.jpg a frozen clock",
+  "route": "tripo",
+  "clean_prompt": "A single a frozen clock, one object only, with nothing on or around it. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": ""
+ },
+ {
+  "id": "dr2-loop-stack-ice-covered-reading-desk",
+  "group": "dressing-r2",
+  "room": "loop-stack",
+  "source": "round2/loop-stack.jpg an ice-covered reading desk",
+  "route": "tripo",
+  "clean_prompt": "A single an ice-covered reading desk, one object only, with nothing on or around it. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [
+   "icicles"
+  ],
+  "clutter_route": {
+   "icicles": "omit"
+  },
+  "notes": ""
+ },
+ {
+  "id": "dr2-lodestone-stack-black-lodestone-on-a",
+  "group": "dressing-r2",
+  "room": "lodestone-stack",
+  "source": "round2/lodestone-stack.jpg a black lodestone on a stone plinth",
+  "route": "tripo",
+  "clean_prompt": "A single a black lodestone on a stone plinth, one object only, with nothing on or around it. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": ""
+ },
+ {
+  "id": "dr2-lodestone-stack-bent-compass-stands",
+  "group": "dressing-r2",
+  "room": "lodestone-stack",
+  "source": "round2/lodestone-stack.jpg bent compass stands",
+  "route": "tripo",
+  "clean_prompt": "A single bent compass stands, one object only, with nothing on or around it. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": ""
+ },
+ {
+  "id": "dr2-lodestone-stack-hovering-cloud-of-iron",
+  "group": "dressing-r2",
+  "room": "lodestone-stack",
+  "source": "round2/lodestone-stack.jpg a hovering cloud of iron filings",
+  "route": "kit",
+  "clean_prompt": "flat/simple: Blender kit, 0 credits",
+  "removed_clutter": [
+   "filings"
+  ],
+  "clutter_route": {
+   "filings": "omit"
+  },
+  "notes": "flat/simple: Blender kit, 0 credits"
+ },
+ {
+  "id": "dr2-lodestone-stack-iron-needle-sculpture",
+  "group": "dressing-r2",
+  "room": "lodestone-stack",
+  "source": "round2/lodestone-stack.jpg an iron needle sculpture",
+  "route": "tripo",
+  "clean_prompt": "A single an iron needle sculpture, one object only, with nothing on or around it. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": ""
+ },
+ {
+  "id": "dr2-flett-shelves-worn-ship-s-figurehead",
+  "group": "dressing-r2",
+  "room": "flett-shelves",
+  "source": "round2/flett-shelves.jpg a worn ship's figurehead",
+  "route": "tripo",
+  "clean_prompt": "A single a worn ship's figurehead, one object only, with nothing on or around it. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": ""
+ },
+ {
+  "id": "dr2-flett-shelves-great-lighthouse-lens-on",
+  "group": "dressing-r2",
+  "room": "flett-shelves",
+  "source": "round2/flett-shelves.jpg a great lighthouse lens on a stand",
+  "route": "kit-reuse",
+  "clean_prompt": "reuse SM_LampRoom_Lens",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": "reuse SM_LampRoom_Lens"
+ },
+ {
+  "id": "dr2-flett-shelves-coil-of-rope-with",
+  "group": "dressing-r2",
+  "room": "flett-shelves",
+  "source": "round2/flett-shelves.jpg a coil of rope with lobster creels",
+  "route": "kit",
+  "clean_prompt": "flat/simple: Blender kit, 0 credits",
+  "removed_clutter": [
+   "rope",
+   "creels"
+  ],
+  "clutter_route": {
+   "rope": "shared small piece sp-rope-creel",
+   "creels": "shared small piece sp-rope-creel"
+  },
+  "notes": "flat/simple: Blender kit, 0 credits"
+ },
+ {
+  "id": "dr2-flett-shelves-brass-barometer-on-a",
+  "group": "dressing-r2",
+  "room": "flett-shelves",
+  "source": "round2/flett-shelves.jpg a brass barometer on a stand",
+  "route": "tripo",
+  "clean_prompt": "A single a brass barometer on a stand, one object only, with nothing on or around it. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": ""
+ },
+ {
+  "id": "dr2-own-timeline-wing-hanging-timeline-banners",
+  "group": "dressing-r2",
+  "room": "own-timeline-wing",
+  "source": "round2/own-timeline-wing.jpg hanging timeline banners",
+  "route": "kit",
+  "clean_prompt": "flat/simple: Blender kit, 0 credits",
+  "removed_clutter": [
+   "garlands"
+  ],
+  "clutter_route": {
+   "garlands": "shared small piece sp-garland"
+  },
+  "notes": "flat/simple: Blender kit, 0 credits"
+ },
+ {
+  "id": "dr2-own-timeline-wing-tall-long-case-clock",
+  "group": "dressing-r2",
+  "room": "own-timeline-wing",
+  "source": "round2/own-timeline-wing.jpg a tall long-case clock",
+  "route": "tripo",
+  "clean_prompt": "A single a tall long-case clock, one object only, with nothing on or around it. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text. Completely empty: no books, scrolls, tablets, ledgers or loose pages on or in it.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": "design ruling 12-05: no baked-in books; if it should hold books, game core places real physical book items.",
+  "no_books": true
+ },
+ {
+  "id": "dr2-own-timeline-wing-glass-case-of-mementos",
+  "group": "dressing-r2",
+  "room": "own-timeline-wing",
+  "source": "round2/own-timeline-wing.jpg a glass case of mementos",
+  "route": "tripo",
+  "clean_prompt": "A single a glass case of mementos, one object only, with nothing on or around it. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text. Completely empty: no books, scrolls, tablets, ledgers or loose pages on or in it.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": "design ruling 12-05: no baked-in books; if it should hold books, game core places real physical book items.",
+  "no_books": true
+ },
+ {
+  "id": "dr2-own-timeline-wing-carved-family-tree-screen",
+  "group": "dressing-r2",
+  "room": "own-timeline-wing",
+  "source": "round2/own-timeline-wing.jpg a carved family-tree screen",
+  "route": "tripo",
+  "clean_prompt": "A single a carved family-tree screen, one object only, with nothing on or around it. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": ""
+ },
+ {
+  "id": "dr2-returns-returns-desk-counter-with",
+  "group": "dressing-r2",
+  "room": "returns",
+  "source": "round2/returns.jpg a returns desk counter with a brass bell",
+  "route": "tripo",
+  "clean_prompt": "A single a returns desk counter with a brass bell, one object only, with nothing on or around it. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [
+   "books"
+  ],
+  "clutter_route": {
+   "books": "kit SM_Book_Octavo"
+  },
+  "notes": ""
+ },
+ {
+  "id": "dr2-returns-wooden-book-trolley",
+  "group": "dressing-r2",
+  "room": "returns",
+  "source": "round2/returns.jpg a wooden book trolley",
+  "route": "tripo",
+  "clean_prompt": "A single a wooden book trolley, one object only, with nothing on or around it. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text. Completely empty: no books, scrolls, tablets, ledgers or loose pages on or in it.",
+  "removed_clutter": [
+   "books"
+  ],
+  "clutter_route": {
+   "books": "kit SM_Book_Octavo"
+  },
+  "notes": "design ruling 12-05: no baked-in books; if it should hold books, game core places real physical book items.",
+  "no_books": true
+ },
+ {
+  "id": "dr2-returns-sorting-rack-of-pigeonholes",
+  "group": "dressing-r2",
+  "room": "returns",
+  "source": "round2/returns.jpg a sorting rack of pigeonholes",
+  "route": "tripo",
+  "clean_prompt": "A single a sorting rack of pigeonholes, one object only, with nothing on or around it. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text. Completely empty: no books, scrolls, tablets, ledgers or loose pages on or in it.",
+  "removed_clutter": [
+   "books"
+  ],
+  "clutter_route": {
+   "books": "kit SM_Book_Octavo"
+  },
+  "notes": "design ruling 12-05: no baked-in books; if it should hold books, game core places real physical book items.",
+  "no_books": true
+ },
+ {
+  "id": "dr2-keepers-bedroom-four-poster-bed",
+  "group": "dressing-r2",
+  "room": "keepers-bedroom",
+  "source": "round2/keepers-bedroom.jpg a four-poster bed",
+  "route": "tripo",
+  "clean_prompt": "A single a four-poster bed, one object only, with nothing on or around it. Plain warm grey background, front three-quarter view, stylized hand-painted game art, no clutter, no text.",
+  "removed_clutter": [
+   "cushions",
+   "throw"
+  ],
+  "clutter_route": {
+   "cushions": "shared small piece sp-pillows-throws",
+   "throw": "shared small piece sp-pillows-throws"
+  },
+  "notes": ""
+ },
+ {
+  "id": "dr2-keepers-bedroom-carved-wardrobe",
+  "group": "dressing-r2",
+  "room": "keepers-bedroom",
+  "source": "round2/keepers-bedroom.jpg a carved wardrobe",
+  "route": "kit-reuse",
+  "clean_prompt": "reuse SM_Wardrobe",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": "reuse SM_Wardrobe"
+ },
+ {
+  "id": "dr2-keepers-bedroom-washstand-with-a-jug",
+  "group": "dressing-r2",
+  "room": "keepers-bedroom",
+  "source": "round2/keepers-bedroom.jpg a washstand with a jug and basin",
+  "route": "kit-reuse",
+  "clean_prompt": "reuse SM_Washstand",
+  "removed_clutter": [],
+  "clutter_route": {},
+  "notes": "reuse SM_Washstand"
+ },
+ {
+  "id": "dr2-keepers-bedroom-bedside-reading-chair",
+  "group": "dressing-r2",
+  "room": "keepers-bedroom",
+  "source": "round2/keepers-bedroom.jpg a bedside reading chair",
+  "route": "kit-reuse",
+  "clean_prompt": "reuse SM_ReadingChair",
+  "removed_clutter": [
+   "cushions"
+  ],
+  "clutter_route": {
+   "cushions": "shared small piece sp-pillows-throws"
+  },
+  "notes": "reuse SM_ReadingChair"
+ }
+]

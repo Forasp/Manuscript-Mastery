@@ -1,0 +1,79 @@
+schema: 2
+id: the-day-book-of-a-boundary-mason
+kind: book
+status: draft
+title: "The Day-Book of Pierre Ducret, Mason, Who Cut the New Boundary Stones"
+title_original: "Journal de Pierre Ducret, maçon"
+spine: "BORNES"
+author: "Pierre Ducret, mason, of Veyrier"
+date: { year: 1816, display: "Veyrier, 1816 (a middle copy)" }
+
+stratum: 4
+class: 6
+division: 60
+mark: DUC
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [20, 15, 1.4]
+  mass_kg: 0.22
+  binding: "a mason’s day-book of twenty-one quires of coarse paper sewn into a cover of grey card, the leaves smudged with chalk at the corners; each volume a quire, numbered at its head"
+  cover: "A cover of grey card dusted white with stone, soft and frayed at the corners, a mason’s mark drawn on the front in black, a square with a stroke through it, and under it BORNES in heavy capitals. A rime of frost-white bloom along the edges, lying over the stone-dust, that does not melt even near a fire."
+  condition: worn
+  colour: "grey"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: recursive
+    trigger: carry
+    ends: counter:fasten
+    note: "Put it down and it is back where you lifted it, on the block in the yard. Fasten it, and it stays put."
+yield: { read: 3, shelve: 1 }
+room: loop-stack
+found_in: automaton-workshop
+tells: [recursive]
+
+text: |
+  *Day-book of Pierre Ducret, mason, of Veyrier, 1816.* January. The blocks lie in my yard as they lay on the first morning, grey stone from the quarry under the Salève, bought in the autumn before for doorsteps and troughs, with the snow on them. Last year I cut the frontier out of them and set it from the Arve to the foot of the mountain. It does not show. Péronne says it shows in my temper, which is the one part of me the New Year does not put back.
+
+  February. The chisels to the smith at Veyrier for drawing and tempering, and the smith’s boy to carry them there and back, as every February, on his promise not to run with them. Péronne says the whole village sets its tools to the first thaw. I have a good point on the long chisel now and a bad one on the short, and no better quarrel with the smith than I had last year.
+
+  April. The engineer from the city came with the Sardinian engineer and their chains, the treaty being signed. They want the stones dressed by June. I said I could have them by May. The engineer from the city asked how I could know how many there would be. I said I had counted.
+
+  Friday. Went with the engineers’ men to walk the line from the Arve towards the Salève and mark the places where the stones are to stand. I knew the places already. I let the Sardinian engineer’s man find one of them before me, because he was so pleased about it, and because he was out by a hand only.
+
+  Monday. Chose the stone for the Veyrier road. The same block; I knew it by the crack along its foot, which I have cut along so many times my chisel goes there of itself. The surveyor’s boy brought the stake. He is a year older every year in his talk and never in his boots.
+
+  Tuesday. Dressed the faces of the Veyrier road stone. On the Geneva face a G, plain, a hand high; on the other the cross of Savoy, which I cut first, because it is the older neighbour and I was born under it. The boy said the G was crooked. It is not. He says it every year, to see my face.
+
+  Thursday. The engineers argued over a hand’s breadth at the Foron, where the stake should go: the one for the bank, the other for the water. I went and stood where they put it last year. They argued about me a while, and then drove the stake in by my boot. The Sardinian looked at me a long time and said nothing, which is his way of asking.
+
+  Saturday. Dressed the stone for the Troinex road, a plainer block than the Veyrier one and without a crack, and for that reason the harder to love. Péronne brought my dinner to the yard and sat on the cart-shaft while I ate it, and told me the village talk, which is the same as last month’s, with the names turned about.
+
+  May. At the quarry for one more block. Bread at Veyrier dearer than at Carouge, and dearer than last week. The quarrymen work in the rain and say the mountain has never been so wet. They say it every year, and every year it is true.
+
+  At the quarry again, with the wedges, and the mountain’s own grain, which is all the secret there is. A block splits where it means to and not where you drew the line, and the quarrymen know it, and mark the line anyway out of politeness to the stone. I took away one block whole and a handful of chips for the surveyor’s boy, who keeps them in a box. He says they will make a wall one day, when he has enough.
+
+  Carting. Ambroise’s horse is sold for want of hay, as it is every spring, and we carted with a horse borrowed from Troinex, which knows the road better than Ambroise and goes slower. Three stones out to the Foron in the rain. Ambroise walked at its head and told it about his own horse.
+
+  June. Set the stone at the Foron, the river high and brown and loud, and snow low on the Salève, in June. Set it true. The engineers sighted along it and found nothing to say, and said it to each other at length.
+
+  The mate to the Foron stone, three days after it, the river lower by a hand and the engineers in better humour for it. They sighted along both stones and found them in line, and did not say so, which from an engineer is a speech. Ambroise went home on the cart, whistling.
+
+  July. Two gentlemen of the Carouge council came out to see the stones, as they do. Monsieur Mugnier asked how I cut them so square. I said I could cut them with my eyes shut. He said he would put it in their minutes. I said put it in; it will last as long as the stone.
+
+  August. Frost in the yard in the morning, in August, and the water in the trough skinned with ice. Péronne put a sack over the new stones, as one would over a child. The surveyor’s boy says that stone does not feel the cold. I said a mason does.
+
+  The boy asked me this summer why I cut them so well, when they will lie rough in my yard in January. I told him a stone set crooked is crooked all year, and a year is long enough to be ashamed in. He wrote that down on his stake. I told him not to bother.
+
+  September. The last of the stones set on the Saint-Julien side, and the engineers’ chains laid up. They shook my hand, both of them, which they had not done before, and the Sardinian said something to me in his own tongue that I did not follow. The boy said it was thanks. I said it was likely a remark on the weather.
+
+  One year I chose another block for the Veyrier road, a sound one, to be rid of the crack. The engineer from the city would not have it: short by a thumb. So it is the cracked block, every year. I have come to think well of the crack. It tells me which stone I am cutting, when the days are all alike.
+
+  October. Péronne asked whether I should be sorry to be rid of the crack. I said I should, and that I should not like to be rid of anything I know so well. She said it was the first thing I had said all year that she could tell the neighbours.
+
+  The evening before the handing-over I went out with a bucket and a rag and washed the G on the Veyrier road stone. Nobody else will, and a man ought to see his work in its Sunday face. The rain made nonsense of it by morning, and I was not sorry.
+
+  The day of the handing-over. I went down to Carouge in my good coat to see the arms changed on the town hall. Afterwards I walked out the Veyrier road to the stone, in the rain, and put my hand on the G. It is a good G. In January it will be a block in my yard with snow on it, and I shall know it by its crack, as a man knows his neighbour by his faults.

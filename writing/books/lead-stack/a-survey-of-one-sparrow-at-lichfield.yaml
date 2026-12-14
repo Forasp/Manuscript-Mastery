@@ -1,0 +1,74 @@
+schema: 2
+id: a-survey-of-one-sparrow-at-lichfield
+kind: book
+status: draft
+title: "A Survey of One Sparrow, in the Close at Lichfield"
+title_original: "Descriptio unius passeris"
+spine: "PASSER"
+author: "The Exchequer of the Unending Survey"
+date: { year: 1557, display: "Lichfield, Staffordshire, in the Survey’s 472nd year" }
+
+stratum: 4
+class: 3
+division: 40
+mark: SPA
+form: ""
+
+language: latin
+physical:
+  dimensions_cm: [18, 13, 11]
+  mass_kg: 6.0
+  binding: "the first of three small lead-cased ledgers, each deep and squat: oak boards sheathed in sheet lead hammered over the edges, on two iron rings, holding several hundred leaves of thin parchment in a close, small hand; a single brown feather pressed into the lead of the first while it was soft and left there; stamped PASSER, with the volume numeral (1 to 14) punched small beneath; the second and third plain"
+  cover: "A small, deep lead-cased ledger, dull grey. Pressed flat into the lead of the front board, as if it had been laid there when the metal was warm, is a single small brown feather, its barbs still distinct, a little darker at the tip. Stamped above it in small square capitals: PASSER, and beneath, punched small, a single numeral. The dust lies level over the lead and the feather."
+  condition: sound
+  colour: "lead grey, brown"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: immovable
+    trigger: carry
+    ends: counter:levitate
+    note: "One sparrow’s morning, feather by feather. The sparrow flew off at noon and never noticed."
+yield: { read: 3, shelve: 1 }
+room: lead-stack
+tells: [immovable]
+
+text: |
+  One sparrow, a cock, on the wall of the garden of the house in the Close next but one to the gate. Of feathers: on the crown, grey; at the cheek, a paler grey; at the throat, black, a bib of it, entered feather by feather in the leaves that follow.
+
+  Of the back: brown, streaked darker, each streak entered with its feather. Of the wing: brown, with a bar of white across it, which the clerk entered first as a fault in his eye and then corrected. Of the tail: brown, a little worn at the tips, the sparrow being no longer young.
+
+  Its hops: along the coping towards the gate, and back, and towards the gate again; each hop entered by its length, which was about a thumb’s breadth, by the stone it came down on, and by whether that stone was the one it had left. Mostly it was not.
+
+  Its calls: a short dry one, like a twig snapped, a great many of these, at no interval the clerk could find a rule for; and once a longer, softer one, when a hen sparrow came to the gutter of the house. The clerk enters these as he heard them, in words, and does not pretend to set them down.
+
+  Its breaths: quicker than the clerk could follow with his pen, so that he entered them as best he could, and fell behind, and entered that he was behind. He had caught up by the time the baker’s boy came through the gate with the bread, and the sparrow had not waited for him.
+
+  The crumbs it took: of a crust thrown out onto the wall by a servant of the house, from which it took a great many and left some. Each crumb taken is entered with its size, and with the sparrow’s turn of the head before it, which was the same each time and is entered each time.
+
+  The cat it watched: a grey cat of the house, on the doorstep, looking at the sparrow; and the sparrow, looking at the cat. Neither moved for a long while. The clerk entered the looking, in both directions. Then the cat washed its face and went in. Entered: that it was never going to try.
+
+  Whether the sparrow thinks: the Barons have ruled that beasts do not, and the ruling is entered here at length, as the Barons require at the head of every survey of a beast. The sparrow’s look at the cat is entered after the ruling, in case.
+
+  Its eye: black and small and bright, set a little behind the line of the beak, so that the sparrow looks at a thing from the side and then turns its whole head to look again. The clerk entered each look, and the thing looked at, which was mostly the clerk. It looked at the pen, and at the clerk’s hand, and at the ink-horn, and at the clerk’s face for the longest, and did not seem to like it.
+
+  Its dressing of its feathers: the beak drawn through the wing, feather by feather, from the shoulder to the tip, and the same on the other side; the tail drawn through once and shaken; the breast fluffed and smoothed. All is entered, with the draws, in the leaves that follow, and they are a great many. At the end the sparrow shook itself all over, as a dog does coming out of water, and the clerk entered the shake.
+
+  The dust it bathed in: where the path from the garden door has worn to a patch of loose earth, the sparrow went down on its belly and threw the dust over its back with its wings, so that for a space it was a small brown cloud with a beak. The clerk entered the cloud, and the settling of it. He entered also the grains that settled on his own leaf, which he did not blow off, there being nothing in the ruling that required him to.
+
+  The water it drank: from the lip of the gutter, where the rain of Tuesday still stood, in small sips, the head tipped back after each as a man tips his cup. The clerk entered the sips, and the tipping, and the one drop that ran down the gutter-pipe and was not drunk. He entered also the pipe, which is lead, and was entered before.
+
+  The shadow that crossed it: a swallow, high up, going over the garden towards the pool, and the shadow of the swallow passing along the wall, over the coping, over the sparrow. The sparrow went flat and still for as long as a man takes to draw three slow breaths, and then sat up, and the swallow was gone. Entered: the swallow, the shadow, the flatness, and the small brown fright, which was over before the clerk had found where to put it.
+
+  The servant’s cloth: a maid of the house came out to the wall and shook a table-cloth, and the sparrow went up in a short flight to the next coping and came down again as the cloth went in. Three crumbs fell on the path, and it ate two and left the third. The clerk entered the third, which was never taken. The maid, seeing him write, asked what it was, and he said a sparrow, and she said that one was always about, and he entered that she said it.
+
+  The hen: the same that came once to the gutter came a second time, a plainer bird, brown and buff, without the bib and without the grey crown, and stood at the far end of the coping. The cock hopped along it a little way, and she did not move off, and he hopped no further. The clerk entered the distance between them, which was a hand’s breadth and a half, and that neither closed it.
+
+  The clerk’s own morning: a three-legged stool brought out by the house’s boy, a board across his knees, the leaves in a bag at his side against the damp, and the ink-horn pushed into the turf. The pen was cut twice, once before the baker’s boy and once after. Entered: the stool, the board, the horn, the turf where the horn stood, and that the grass beneath the stool was pressed by the end of the morning to the shape of his seat.
+
+  The second clerk: in the next garden along, over the wall, a clerk of the Hall sat entering the first clerk, as the Instruction requires, and entered him entering the sparrow. The two did not speak. Once they looked at each other across the wall, and each entered the other looking. The sparrow, between them on the coping, looked at neither.
+
+  What it did not do: it did not sing, there being no song in a house sparrow to enter; it did not fight, nor carry a straw, nor look at the sky more than twice. The clerk entered each of these things that it did not do, shortly, as the Survey requires of any quiet. The list was long. A thing not done is entered with the same care as a thing done.
+
+  At noon the sparrow flew off over the roof of the house towards the pool, and did not come back. Entered: the empty wall; the place on the coping where it had stood last; the crumbs it left; and the clerk, who sat on a while in the garden, in case, and then went in to his dinner.

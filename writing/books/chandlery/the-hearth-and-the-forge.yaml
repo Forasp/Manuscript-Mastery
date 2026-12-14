@@ -1,0 +1,53 @@
+schema: 2
+id: the-hearth-and-the-forge
+kind: book
+status: draft
+title: "The Hearth and the Forge"
+spine: "THE HEARTH AND THE FORGE · FERMOR"
+author: "Ottilie Fermor"
+date: { year: 1879, display: "Sheffield, 1879" }
+
+stratum: 2
+divergence: { year: 1588, point: "The Armada’s powder-hulks blow up in the Tagus before it sails; Europe turns against gunpowder, the gun goes back to being a curiosity, and the sword stays the trade." }
+class: 6
+division: 85
+mark: FER
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [18, 12, 1.5]
+  mass_kg: 0.25
+  binding: "rust-red publisher’s cloth over boards, the spine lettered in gilt, the edges sprinkled red; a household book, well used"
+  cover: "Rust-red cloth, a little sooty at the lower edge. Stamped in black on the front board, a kitchen range and a smith’s anvil side by side under one arched chimney, with a single flame between them in faded gilt. The gilt title on the spine is rubbed but legible: THE HEARTH AND THE FORGE. A crossed pair of sabres is blind-stamped small on the back board."
+  condition: worn
+  colour: "rust red"
+
+length: excerpt
+effects: []
+yield: { read: 1, shelve: 1 }
+room: chandlery
+tells: [imprint-wrong]
+
+text: |
+  Every fire in a house is the same fire, my father said, who made sword-blades at Attercliffe for forty years and never once let the kitchen range go out. The forge and the hearth want the same things: a good bed of coke, air from below and not from above, and somebody who stays by it.
+
+  Bank the range at night as a smith banks his forge. Rake the ash down, lay the small coal on wet, and leave one red eye open at the front. In the morning it will be glad of you.
+
+  He greased his blades with Solingen tallow, as every Sheffield man did. The Germans render it in copper, and a candle of it burns a little green, like a weathered roof.
+
+  The Volunteers still parade with his sabres. I go to watch, though it is the blades I look at, not the men.
+
+  He rose at four to the horn, and was at the Attercliffe works by five with his dinner in a cloth. The works lay along the cut, a long low shed with the wheel at one end and the forge at the other, and the noise of it came up the hill to our door, so that I slept to it as other children sleep to the sea. When he gave it up in ’seventy-one it was the silence I could not bear, and he never said so.
+
+  He taught me to read a blade by the colours of the temper. Straw is for razors, he said, and brown for chisels, and blue for a spring that must give. A sabre, which is a spring that must also cut, is brought to a blue like the inside of a mussel shell, and held there by a man who stands very still. I have watched him stand so for the length of a psalm.
+
+  The grinders worked at the wheel lying on their bellies on a wooden horse, with the stone turning toward them, and few lived past forty. My father said it was the dust and the drink, in that order, and grudged them neither. When one died the others hung his apron on the wheel-house door and carried on, there being a sabre to finish.
+
+  We kept the range in the back kitchen, and he kept the forge in the front of his head. If a pan went on too fast he would stand in the doorway and say “Easy, easy” as if to a horse. My mother said he had cost her two good stews to the habit and a pudding to a Sunday. The range never complained; it was an old black thing from Rotherham, and had outlasted three mistresses and a flood.
+
+  In Attercliffe the street talk was of hollows and tangs, as other streets talk of weather. A hollow-ground blade, a flat-ground, a blade with the Cutlers’ mark: a man went about with a sabre under his arm and was not thought odd, any more than a man with an umbrella in Leeds. My father never carried one home. He said a blade at home is a blade looking at the family.
+
+  Every Whitsun the Cutlers’ Company dined, and he went in his Sunday coat with a sprig of lilac, and came home with the Master’s compliments on a card, which my mother put behind the clock. There were fourteen cards behind it when it stopped. It stands on the dresser still, and I do not wind it. I like to think of the cards.
+
+  My brother Tom went for a Volunteer, as boys did, and drilled on Sunday afternoons with a sabre of father’s making. It was too long for him and he held it like a poker. Father watched from the wall and did not say a word, but on the Monday he took the blade to the works and had two inches off the tang. Tom never learned who had done it.

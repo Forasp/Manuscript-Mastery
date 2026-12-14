@@ -1,0 +1,75 @@
+schema: 2
+id: errors-found-by-hand-in-the-engines-tables
+kind: book
+status: draft
+title: "Errors Found by Hand in the Engine’s Table of Logarithms, with a Plea for the Computer"
+spine: "COPSEY · ERRORS"
+author: "Miss Lavinia Copsey, late of the Computing Office, Somerset House"
+date: { year: 1869, display: "London, 1869" }
+
+stratum: 2
+divergence: { year: 1834, point: "The great calculating engine is finished in 1834, and within a generation disputes are put to it for settlement." }
+class: 5
+division: 10
+mark: COP
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [19, 12, 0.8]
+  mass_kg: 0.15
+  binding: "four thin octavos in plum-coloured cloth, blocked in blind with a border of tiny printed digits; COPSEY · ERRORS in gilt, and the part number in arabic on a small plate at the head of the spine"
+  cover: "A thin book in plum-coloured cloth gone brownish at the edges, with a blind-blocked border round the front made of minute figures, 0 to 9 over and over, so small that from arm’s length it looks like a rope moulding. In the middle, small gilt capitals: COPSEY · ERRORS. One corner of the front board is faintly ringed, as if a cup or a loaf tin once stood on it."
+  condition: sound
+  colour: "plum"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: orrery
+tells: [imprint-wrong]
+
+text: |
+  *Errors found by hand in the Engine’s Table of Logarithms of the Numbers from 1 to 108,000, stereotyped edition, with their pages and their true figures; and a plea for the Computer. Printed for the author, London, 1869, the Engine being in its thirty-fifth year of service. Price one shilling.*
+
+  I was a computer at Somerset House for ten years, in the Office on the river side, until it was wound up in 1846. I have worked since at my kitchen table in Islington, with the Table open on a bread-board and a slate beside it. I have read it through twice in nine years. Here is what I found.
+
+  Page 214, the logarithm of 41627: for 4.6193715 read 4.6193751. The Engine computed it rightly. The plate was cast from a mould a boy had set with his thumb on it. I found it on a Tuesday, with the bread in, and was so pleased I let the bread burn.
+
+  Page 78, the logarithm of 15013: for 4.1764765 read 4.1764675. Two figures turned about, in a column where nobody expected trouble, since it lies near the front and the front is the part of the Table that everybody trusts. It cost a schoolmaster of my acquaintance an afternoon over a surveyor’s question that would not close. He found it for himself in the end, and was angry for a week, at the wrong person.
+
+  ---
+
+  I do not read the figures for sense. Nobody can. I take the differences down the column, and the differences of those, and in a sound column the second differences run smooth as a hem. A wrong figure stands up out of them like a pin in a seam. I have caught every error in this list that way, and missed none, so far as the method goes.
+
+  My method wants only a pencil and a ruler. I rule a card for each page of the Table into columns for the first differences, the second and the third, and I go down them with a finger, as my mother went down a hem. A wrong figure shows itself at the third difference like a boil. The cards are kept in a biscuit tin, by pages, and the tin is full, which is why I give here only the worst.
+
+  We were forty in the Office, in two long rows under the windows, and every figure we sent out was worked by two of us apart and compared by a third. Mrs Raikes, who superintended, said a computer alone is a guess, two are an argument, and three are a table. Nobody in that room was ever wrong for long.
+
+  We dined at one, at our desks, with the windows open whatever the weather, for Mrs Raikes held that a shut room breeds a wrong figure. Miss Jope, who sat at the third window, could take differences to the fourth order in her head and did, to settle disputes about the price of coal. She is in service now, in Canonbury, and has not touched a figure since the Office closed. I asked her to help me with this list, and she said that she would rather not know.
+
+  Page 121, the logarithm of 23519: for 4.3714139 read 4.3714189. The left side of the figure 8 in that plate has worn away, so that it prints as a 3. It does so in four places further down the same page, which a reader will mend for herself, now she is told.
+
+  Page 164, the logarithm of 31847: for 4.5030585 read 4.5030685. One figure struck wrong in a late run of the plate, and the figure next door, in 31848, struck right, so that for a moment the column runs up and down like a stair with a loose tread. I would not have found it by reading. I found it by differences, and by the sense of a step that was not where my foot expected.
+
+  ---
+
+  When the Engine came, the gentlemen were kind about it. They said it did not tire, did not marry and did not need the windows. All of this is true. We were given a quarter’s wages each and a printed card of thanks, and I noticed, being a computer, that the card had been set from damaged type.
+
+  I wrote twice to the stereotypers, at the address on the title-leaf, to say what I had found. I was answered once, by a boy, who said that the foreman was at his dinner and would be told. I do not suppose he was told. I have not written a third time, because I am told that a third letter makes a person a crank, and I would sooner be thought a computer.
+
+  Page 294, the logarithm of 57203: for 4.7547188 read 4.7574188. Two figures turned about, as on page 214, but nearer the front, where they do more harm. A surveyor might lose a field by this one. I found it on the evening of my sister’s wedding, having come home early with a headache, and it cured the headache.
+
+  Pages 351 to 358, a run of last figures one too low, as at page 354, the logarithm of 68841: for 4.8378471 read 4.8378472. The Engine works to eight places and gives seven. Somebody setting the printing had it cut the eighth away instead of rounding it. It is the same fault on every page of the run, and it is a fault of a man.
+
+  Page 373, the logarithm of 72519: for 4.8604618 read 4.8604518. A single figure struck wrong, in a line of figures that are otherwise as clean as a new floor. A navigator who met it would take it for his own mistake, work his sum over three times, and then throw the sum away. Nobody would know whose fault it was, and that is the trouble with it.
+
+  ---
+
+  Page 460, the logarithm of 89460: for 4.9516269 read 4.9516289. Page 510, the logarithm of 99233: for 4.9965561 read 4.9966561. Both are single figures struck wrong, and both lie at the back of the book, where nobody looks but navigators and the very thorough.
+
+  Page 486, the logarithm of 94406: for 4.9749966 read 4.9749996. A nine printed as a six, the loop of the nine having filled with ink. The Engine gave the right figure and the plate gave the wrong one, as always. It lies where the Table is least read and most needed, and I enter it for the navigators.
+
+  I have been told, by a clerk at the Disputation Office, that this list may not be put to the Engine, it being an argument about the Engine. It is not. The Engine is never wrong. The Engine has not once been wrong in thirty-five years. The men who set its plates are wrong every week, and nobody checks them, because the figures came out of the Engine.
+
+  So this is my plea. Keep a room, with windows, of computers, to read the plates against the Engine’s own proofs before they are cast. Not to check the Engine. To check what is done to its figures afterwards, by thumbs. There are thirty-nine women in London who could begin on Monday. I have their addresses. Most of them still have their slates.

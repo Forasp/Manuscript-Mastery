@@ -1,0 +1,55 @@
+schema: 2
+id: the-salt-edict
+kind: book
+status: draft
+title: "The Edict Against Salt"
+spine: "EDICT · SALT"
+author: "By order of the Ash Throne"
+date: { year: 1013, display: "the Hall of Braziers, in the 1,061st year of the Fire" }
+
+stratum: 4
+class: 3
+division: 10
+mark: SAL
+form: ""
+
+language: pyre-script
+physical:
+  dimensions_cm: [48, 34, 0.8]
+  mass_kg: 0.7
+  binding: "none: a broadsheet of heavy grey rag paper pasted to a thin board of cedar, as it was nailed up in a market; four nail-holes at the corners, two with the square nails still in them; a great seal of black wax at the foot; all four edges charred black and glowing faintly at the cracks, and never burning any further in"
+  cover: "A tall grey broadsheet pasted on a thin cedar board, its text set in close, upright black lines of a script whose letters seem to waver and lift off the paper like heat over a road. At the head, a woodcut of a brazier with a crown of flames. At the foot, a round seal of black wax the size of a palm, stamped with the same brazier. Two rusted square nails still stand in the top corners. All round, the edges are charred black, and along the cracks in the char a dull red ember glows and never spreads."
+  condition: worn
+  colour: "smoke grey"
+
+length: fragment
+effects:
+  - kind: curse
+    id: hot
+    trigger: carry
+    ends: counter:douse
+    note: "Too hot to hold: the hand lets go at once. Douse it, still set against flame, and it cools enough to carry."
+yield: { read: 2, shelve: 1 }
+teaches: [ash-stack:salt-banks]
+teaches_at: { "ash-stack:salt-banks": 3 }
+puzzles: [ash-stack.bank]
+room: ash-stack
+found_in: lens-room
+tells: [hot]
+
+text: |
+  **BY ORDER OF THE ASH THRONE.** Given in the Hall of Braziers in the one thousand and sixty-first year of the Fire, to be nailed to every door.
+
+  **I.** Salt is withdrawn from private hands. All salt in the provinces is the Throne’s, to be carried to the Censors’ storehouses by the new moon.
+
+  **II.** It is known that salt banks a burning. A line of it laid along the lip of a fire holds the fire where it is: it will not cross the line, nor reach what lies beyond. It is known that this has been done in cellars and in walls, about books.
+
+  **III.** A household found with salt beyond the measure for its bread will give up its books to the nearest brazier, and its salt to the sea.
+
+  **IV.** Fish will be dried by the Throne’s permission.
+
+  *The Fire is fed. The Fire is fair.*
+marginalia:
+  - hand: green
+    after_paragraph: 3
+    text: "A scoop does one trench. Don’t skimp the corners: that’s where it gets out."

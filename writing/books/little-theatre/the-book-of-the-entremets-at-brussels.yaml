@@ -1,0 +1,78 @@
+schema: 2
+id: the-book-of-the-entremets-at-brussels
+kind: book
+status: draft
+title: "The Book of the Entremets Served at the Wedding Feast of the King’s Daughter at Brussels"
+title_original: "Le livre des entremets servis aux noces de la fille du Roi à Bruxelles"
+spine: "ENTREMETS"
+author: "Pierquin Torrekens, master of the entremets to the King’s household"
+date: { year: 1512, display: "Brussels, 1512" }
+
+stratum: 2
+divergence: { year: 1477, point: "Charles the Bold wins at Nancy and lives; the lands of Burgundy are made a kingdom between France and the Empire." }
+class: 7
+division: 90
+mark: TOR
+form: q
+
+language: french
+physical:
+  dimensions_cm: [29, 21, 3.5]
+  mass_kg: 1.6
+  binding: "a quarto in boards covered with deep blue silk damask, much rubbed, with brass bosses and two clasps, the leaves of thick paper painted with small coloured designs for the pieces (a castle of pastry, a whale, a giant), their gold gone brown; ENTREMETS in gilt on the spine, and the part number in arabic on a small plate at the head of the spine"
+  cover: "Heavy boards covered in silk damask of a deep, dark blue, woven with a pattern of large flowers and pomegranates that shows only when the light slants across it; the silk is rubbed through to the board at the corners and along the spine. Five round brass bosses stand on each board, one at each corner and one in the middle, worn bright on top, and two brass clasps on short leather straps hold the book shut. ENTREMETS in gilt on the spine, the gilt mostly gone."
+  condition: worn
+  colour: "blue"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: little-theatre
+tells: [imprint-wrong]
+
+text: |
+  *The book of the entremets brought into the great hall of the Coudenberg at Brussels between the courses of the wedding feast of the King’s daughter, in the summer of 1512, set down for the household by Pierquin Torrekens, master of the entremets, with what each was and who made it.*
+
+  Six entremets were devised, and five came into the hall. The household asks why not the sixth. It is at the end of this book, with the reason, which does the kitchen no credit and the Princess a good deal.
+
+  The feast was of three services, and the tables ran the length of the hall and back again: four hundred at the board, the lords at the high table under the cloth of estate, the household below the salt by rank, and the town’s deputies at a trestle by the door, who thought themselves honoured and were. Each entremets came in between a service and the next, to the sound of trumpets, that the guests might have something to look at while the plates were changed. The pantry kept its own count of them, on a tally-stick, and was proud of it.
+
+  The first was the pie. It came in on a bier carried by eight porters, a crust of painted canvas over hoops, browned to the life by the household’s painters, and inside it six musicians with shawms and a drum. The hall heard the music before it saw the pie, and the guests at the low tables looked under them.
+
+  The six musicians were put into the pie at noon, to be sure of them. By the time it was borne in, at the end of the first service, the heat under the canvas was such that the drummer had taken his doublet off and the shawm-player was singing his part, having no wind left to blow it. They played the last bar sitting on one another’s knees. The Princess sent them a jug of wine afterwards, which they drank in the pie.
+
+  The eight porters were picked for their height and then for their agreement, since the bier must go level up the great stair and a short man at one corner makes a pie into a boat. They practised with sacks of sand. On the day they were given each a pint of the Rhenish before they went in, and a second when they came out, and the second was the better earned.
+
+  ---
+
+  The second was the castle of pastry, with four towers of white sugar and a gate. The walls were real pastry, baked in pieces in the great ovens and set up on a frame, and the towers were Antwerp sugar cast in moulds. On the battlements stood the banners of the King and of the bridegroom’s house, side by side, which took a week of argument.
+
+  The sugar came in the loaf from Antwerp, in twelve loaves of nine pounds, and was broken, pounded and sieved by the household’s confectioner, Jan Ghijs, who would let no other man touch it. His moulds were of boxwood, carved by a joiner of the carpenters’ guild for the towers and a second set for the battlements. A whole week went in warming the moulds and cooling the sugar, and he slept in the pantry with his hand on the door.
+
+  The third entremets was the whale. It came in by the great door, twenty feet of painted canvas over hoops, eighteen men inside it walking in step, and at the high table its mouth opened and let out a troupe of tumblers, which no whale ever did, and the Princess laughed until she had to be fanned.
+
+  The whale was made in a month in the tennis court, the only roof in Brussels long enough. The men inside practised walking in step to a drum until the tennis players complained to the steward. Its eyes were two dishes of polished brass, and its tail was swung by a man at the back, who was paid double and deserved it.
+
+  The tumblers were of Ghent, six of them and a boy, and their leader, Wessel by name, objected to the whale on two counts: that it smelt of paste, and that nobody had asked him whether a tumbler may be sick. He was assured that a tumbler may. They went in at the tail, crouched down the length of the belly in the dark, and came out at the mouth in a rush, one at a time, in a flurry of somersaults. The paste gave out a fortnight before the feast, and was made again.
+
+  ---
+
+  The fourth was the giant leading a camel. The giant was a man of the guard on stilts inside a gown of twelve ells, with a head of painted leather. The camel was two carpenters in a painted hide, the forward one able to see. It knelt before the high table, which the carpenters had practised, and rose, which they had not.
+
+  The guardsman who was to be the giant stood on his stilts for a week in the courtyard, with a bucket on his head, and learned to bow from the knee. On the sixth day he fell into the herb-garden, and the household’s gardener, who had said nothing all week, said a good deal. The giant was given a belt with a ring at the back, and a boy under the gown to hold it, in case the hall took a draught.
+
+  The fifth was the fountain, which stood at the foot of the hall through the last course: a pillar of gilt wood, and on it a copy of the little stone boy of the fountain by the bath-house, who has stood there since anyone’s grandfather, and who in this copy poured hippocras. The aldermen of Brussels were very proud of him.
+
+  The aldermen of Brussels came to see the fountain on the eve, in their gowns, in a body, and stood round it with their hands behind them. The eldest asked whether the little figure was his own or the town’s, and was told it was a copy, and said that was all the same to him. The hippocras for it was spiced in the kitchen by the Princess’s own sister, and ran hot, and the gilded boy steamed through the last course.
+
+  Between the fruit and the spices came the tableau of the Kingdom: a stage on a bier, and on it a young man of each province with its banner, Burgundy, Flanders, Brabant, Artois, Hainaut, Holland, Luxembourg and Lorraine, and a small boy with the banner of the towns on the Somme, who was much cheered. They had quarrelled for a fortnight over who should stand nearest the King. I set them in a half-ring. Each believes he was nearest.
+
+  ---
+
+  The sixth was to be a garden of marchpane, with an arbour of spun sugar and sugar birds in it, the best thing I have devised. It was finished on the Thursday and set in the cool pantry under a cloth. On the Saturday, when the steward sent for it, there remained the arbour, half a bird, and a smell of almonds.
+
+  The bridegroom’s house sent its steward ahead, to count. He counted the castle, the whale and the giant, and said that his master’s kitchen did all this at home every winter and thought nothing of it, and went out to his horse. The household laughed. I did not. He had counted the pie as two, one for the crust and one for the music, and I could not say that he was wrong.
+
+  The kitchen had eaten it. Not the cooks, who swore they had not, but the whole kitchen a little at a time over three days: every scullion a petal, the pantry boy a bird, the yeoman of the pantry, I believe, a whole walk. Nobody was punished. The Princess, when she was told, asked for the half bird, and ate it.
+
+  What the whale cost is in the household’s accounts, and the Chamber at Lille has already queried the canvas. The whale itself lies in the carpenters’ loft at the Coudenberg with its mouth open, and the household’s children are taken up to look into it. I have told them there are no tumblers in it now. They look in all the same.

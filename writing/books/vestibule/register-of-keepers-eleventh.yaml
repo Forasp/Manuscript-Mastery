@@ -1,0 +1,76 @@
+schema: 2
+id: register-of-keepers-eleventh
+kind: book
+status: checked
+review: [orcadian-reader]
+title: "Register of Keepers, Volume the Eleventh"
+spine: "REGISTER · XI"
+author: "The Eleventh Keeper"
+date: { year: null, display: "kept in the Margin; begun in the house's 1st year of the Eleventh Keeping" }
+
+stratum: 0
+class: 0
+division: 3
+mark: REG
+form: q
+
+language: english
+physical:
+  dimensions_cm: [29, 22, 5]
+  mass_kg: 1.6
+  binding: "quarter black roan, grey marbled boards, brass corners gone green with damp, a clasp that no longer closes; written throughout in soft pencil, with a pencil stub kept in the hollow of the spine; the house’s open-hand watermark blind-stamped in the lower margin of every leaf"
+  cover: "Worn marbled boards in slate grey and sea-green, the lower edges tide-marked with a faint white line of salt, as if the book once lived on a sill that let the weather in. A paper label, lettered in pencil and gone over twice to make it last: REGISTER OF KEEPERS — XI. A short, well-sharpened pencil is pushed into the spine."
+  condition: worn
+  colour: "slate grey"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+clues: [C-02, C-03, C-08]
+teaches: [keepers-quarters:light-name]
+puzzles: [vestibule.register-gap]
+set: { id: keepers-registers, index: 11, of: 11 }
+room: vestibule
+whole: true
+tells: [imprint-checks]
+
+text: |
+  Entered this first day of my Keeping, in the hand of the Keeper, that the house may know who tends it.
+
+  Keeper: M. Flett.
+  Of: Stromness, Orkney, in the attested world; lately of the Brough of Selvar light.
+  Arrived: with one kitbag, an oilskin, and the lamp-room key still in my pocket.
+
+  I came by the letter, as all of us have. It was tucked into the light’s own logbook, between the entry for the second and the entry for the third, where nobody had put it. November 1937. Wind north-west, strong; sea rough. I had kept that lamp eleven years for ships I never met, and I thought: well, this will be more of the same. I read the letter twice and then I put on my coat.
+
+  ---
+
+  House-year 1. Lamp lit at dusk; there is no dusk here, so I chose one. Cleared nineteen of the Tenth Keeper’s two hundred and six tea chests. Book Drop emptied at the same hour each night. No wind. I miss it more than I expected.
+
+  The Tenth Keeper kept the Order in his head and not on paper. A house whose system lives in one skull is a house one fall downstairs from ruin. I mean to remedy that.
+
+  House-year 2. Someone has been here before me, and is kinder than I am. Green ink in the margins, small and slanted, in book after book: where the oil is, which drawer sticks, *spine first*. Not the Tenth Keeper’s hand; his is all loops. The oil was under the window, as the note said.
+
+  ---
+
+  House-year 11. The Order is on paper at last, in a primer any successor could follow. I did not invent it. I set it down from notes in another hand: the green notes had most of it already, a line in this margin and a line in that, and I put the lines in order. I have given the strata names, because a thing without a name cannot be shelved, and I was tired of saying *the odd ones*.
+
+  House-year 14. I write back now, in pencil, beside the green. Weather, mostly, and thanks. Nobody answers. That was the arrangement at the light too, and I was content with it there.
+
+  ---
+
+  The last entry, in the same pencil but much later, the hand less steady:
+
+  Kept this year: the Drop, nightly; the lamps, trimmed; the Catalogue, a little further on. Wind none. It never is.
+
+  The card for this volume has begun adding a second compiler, then rubbing the name out. I have stopped correcting it. It does no harm, and I would rather not know what it is trying to write.
+
+  The letter is written, to the keeper who writes in green. The house would not give me a name, so I addressed it to the hand. A letter is the only meeting keepers get. I have known that a long while, and I set it down here so that it is logged, like weather.
+marginalia:
+  - hand: flett
+    after_paragraph: 6
+    text: "House-year 30. Still kinder than I am. Still right about everything but the third drawer, which sticks whatever anyone writes about it."
+  - hand: green
+    after_paragraph: 12
+    appears_when: "room_restored:vestibule:100"
+    clues: [C-04]
+    text: "Registers in number order. The gap isn’t your fault. Shelve this one last."

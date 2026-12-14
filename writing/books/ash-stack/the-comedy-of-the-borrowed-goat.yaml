@@ -1,0 +1,82 @@
+schema: 2
+id: the-comedy-of-the-borrowed-goat
+kind: book
+status: draft
+title: "The Comedy of the Borrowed Goat: the Prompter’s Copy"
+spine: "GOAT"
+author: "the players of the lower town"
+date: { year: 1140, display: "the lower town, in the 1,188th year of the Fire" }
+
+stratum: 4
+class: 8
+division: 30
+mark: GOA
+form: ""
+
+language: pyre-script
+physical:
+  dimensions_cm: [26, 18, 1.8]
+  mass_kg: 0.34
+  binding: "a prompter’s copy on coarse ochre-tinted paper, sewn with thick thread into a wrapper of painted canvas cut from an old backcloth, a corner of painted blue sky showing on the inside; GOAT lettered on the spine; cues and entrances marked with crosses in the margin; the canvas scorched black at the edges and glowing in the weave"
+  cover: "A floppy prompt-book in a wrapper of stiff painted canvas, plainly cut from a stage backcloth: the outside is daubed a muddy yellow-brown, and where the wrapper folds open a corner of painted blue sky with half a cloud shows on the inside. GOAT is lettered big on the spine in black paint. The pages are thumbed grey at the corners. The canvas is scorched black at every edge, and a red glow creeps along the threads of the weave and fades and creeps again."
+  condition: worn
+  colour: "ochre"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: hot
+    trigger: carry
+    ends: counter:douse
+    note: "Too hot for the prompter’s hand or any other: the hand lets go at once, and it lies where it falls. Douse it, and it can be carried."
+yield: { read: 4, shelve: 1 }
+room: ash-stack
+found_in: little-theatre
+tells: [hot]
+
+text: |
+  *The prompter’s note.* This is the ninth time I have written this play out. The searchers took the last copy at the spring gate, and the one before at the autumn. We know it; we have played it for years. I write it out because a prompter needs a book in his hands, even on a night when nobody needs prompting. Most nights, nobody does.
+
+  *The prompter’s note, continued.* Where there is a cross in the margin, look up: something is about to happen with the goat. The Goat is two players, front and back. They agree which way they are going before they come on. The wrong goat is a real goat, when we can borrow one.
+
+  *The properties.* A table and a bench; two bowls; a rope for the Goat; a loaf and a basket of figs; a roll of paper tied with a red ribbon, to be the contract; a lamp for the Fourth Scene, carried on and set down; and a very small bell for the wrong goat. The Neighbour is to bring the rope himself, as he always forgets it. If the players of the Goat have fallen out, a goat’s head of painted cloth on a stick will do.
+
+  **The Persons.** The Farmer, who has one daughter and no goat. The Neighbour, who has a goat. The Daughter. The Groom, a carter’s son, who says very little and means it. The Groom’s Mother, who has the contract. The Goat. The women of both families, who sing. The wrong goat.
+
+  **The First Scene.** *The Farmer’s yard, the morning of the wedding feast. Not much on the table.* FARMER: A wedding feast and no goat in the yard! They will say at the well that I married my only daughter off on lentils. *(He looks over the wall.)* Neighbour! How is your goat this morning? Is she handsome?
+
+  *Enter the Neighbour, with the Goat on a rope.* NEIGHBOUR: One day. She is to be admired, and come home at dark. She is not to be eaten. FARMER: Nobody eats a show goat. NEIGHBOUR: Nobody has told her that. × *The Goat looks at the audience. Wait for the laugh. There is always a laugh.*
+
+  FARMER: What does she eat? NEIGHBOUR: Barley, thistles, the washing, and once a hat. FARMER: Whose? NEIGHBOUR: The headman’s. FARMER: And did the headman mind? NEIGHBOUR: He minded very much, and it was a good hat. *(The Farmer steps back from the Goat. The Goat steps forward to the Farmer.)* × *Hold it. Hold it. Let them laugh, and then let them settle.*
+
+  **The Second Scene.** *The feast. The Groom’s Mother brings out the contract, tied with a ribbon, and lays it by her bowl.* GROOM’S MOTHER: Every copper of the dowry is in this, written by the notary at the river gate. It will be read aloud after the song. FARMER: After the song.
+
+  *The guests come on two and two and take their places on the bench. They are the women of both families and a few of the men, who are not asked to sing and are glad of it.* GROOM’S MOTHER: Sit, sit. There is bread. FARMER: There is also a goat, but she is not for eating. × *The Goat bows to a guest. The guest bows back. This is a good thing, and costs nothing, and should be done every night.*
+
+  *A note on the song.* It has verses for the bride’s mother, the bride’s father, the bride’s grandmother (who is dead, and is thanked), the water jar, the road to the house, and the road back. The women know it and will not be hurried. The Goat must wait for the fifth verse before she goes behind the singers: any sooner, and the audience has forgotten the contract; any later, and the song is over before she has finished.
+
+  *The women of both families stand and sing the wedding song. Let them sing every verse.* × *During the song the Goat walks behind the singers and eats the contract, ribbon and all. Nobody sees but the audience.*
+
+  GROOM’S MOTHER: Now. The contract. *(She feels by her bowl. She looks under it. She looks at the Farmer. Everybody looks at the Farmer. The Farmer looks at the Goat.)* NEIGHBOUR: Oh, she has. She has eaten it. FARMER: *(after a long while)* Well. Now the goat knows who owes the dowry.
+
+  **The Third Scene.** *Everybody round the Goat.* GROOM’S MOTHER: Goat. How many coppers did the Farmer promise? GOAT: Meh. FARMER: She says forty. GROOM’S MOTHER: She said nothing of the kind. She said a hundred.
+
+  FARMER: Does nobody remember what was in it? *(Silence.)* GROOM’S MOTHER: It was written down. Why should anybody remember it? × *The Goat goes out. The Goat comes in. It is not the right goat.* NEIGHBOUR: That one has eaten nothing. Ask her what you like.
+
+  *They ask her. Let each of them ask her something different, and the wrong goat answers each with the same word.* FARMER: How many coppers? GROOM’S MOTHER: Where is the notary’s seal? NEIGHBOUR: What is her name? × *Meh. Meh. Meh. The Neighbour answers for her in a high voice, and gets it wrong on purpose.*
+
+  **The Fourth Scene.** *Night. The Daughter and the Groom, the right Goat asleep between them.* DAUGHTER: I was there when the notary wrote it. I listened, because it was all about me. GROOM: Then say it. DAUGHTER: A bed. Two pots, one for lentils and one for the rest. The plot by the canal. Forty coppers at the harvest. GROOM: And the goat? DAUGHTER: There was nothing about a goat. GROOM: There is now.
+
+  GROOM: I said nothing at the feast, for it is not my place. DAUGHTER: I noticed. GROOM: I noticed you noticed. *(A silence. The right Goat snores, which is the front player, who has dozed off. Do not wake him; the audience will do it with their laughing.)* DAUGHTER: Then say something now. GROOM: *(after a long while)* The lamp wants trimming.
+
+  **The Last Scene.** *Morning, at the table. The Daughter stands and says the contract through, every word. Our Daughters add what they like here: a jar of honey, a window, a roof that does not leak.* GROOM’S MOTHER: That is the contract. I remember it now. FARMER: So do I. Exactly that.
+
+  *A note on the Daughters.* What the Daughter adds to the contract is her own, and the prompter does not write it down. One year she asked for a loom, and the Farmer was heard to groan in the wings, and it stayed in. One year she asked for nothing but the goat, and the house was quiet, and she was thought the cleverest of all. The prompter’s part is to give her the next line when she stops.
+
+  DAUGHTER: And the goat, when she is old, to the Groom and me, for knowing what was in it. NEIGHBOUR: My goat! FARMER: Neighbour, think: you will come to every feast of ours until she is old, to see her. NEIGHBOUR: *(after a long while)* I accept.
+
+  × *All dance. The Goat dances, front and back together if they have agreed, and apart if they have not, which is funnier. Enter the wrong goat, by itself, wanting its supper. The Farmer gives it the Groom’s Mother’s bowl.* End of the play.
+
+  *A note on the wrong goat.* If no goat can be borrowed, the wrong goat is the youngest of the stagehands, in a brown cloak with two sticks for horns, who comes on on all fours and looks at nothing in particular. Do not give her the bowl too early, for she will have eaten before the end. If she goes to sleep in it, leave her.
+
+  *Written out the ninth time by the prompter of the lower-town players, in the one thousand one hundred and eighty-eighth year of the Fire, from the players’ mouths, and every one of them had it right. If this book is not in my hands on the night, I shall stand where I always stand, and nobody will notice.*

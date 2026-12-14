@@ -1,0 +1,79 @@
+schema: 2
+id: the-poor-book-of-les-envers
+kind: book
+status: draft
+title: "The Poor Book of the Parish of Les Envers"
+title_original: "Livre des pauvres de la paroisse des Envers"
+spine: "PAUVRES"
+author: "Abram Jornod, treasurer of the poor"
+date: { year: 1816, display: "Les Envers, in the Jura, 1816 (a late copy)" }
+
+stratum: 4
+class: 0
+division: 80
+mark: ENV
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [30, 20, 2]
+  mass_kg: 0.5
+  binding: "a parish account-book of twenty-one gatherings in black roan, much rubbed, the leaves ruled for alms received on the left and help given on the right, the two columns never meeting at the foot of a page; each volume a gathering, its number written at its head"
+  cover: "A narrow account-book in black roan rubbed brown at the corners and along the spine, where PAUVRES is tooled so faintly it is nearly gone. The boards are soft with handling and warped a little, as if often carried under an arm in the rain. A thick rime of frost-white bloom along the edges, which does not melt."
+  condition: worn
+  colour: "black"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: recursive
+    trigger: carry
+    ends: counter:fasten
+    note: "Put it down and it is back where you lifted it, with the alms box. Fasten it, and it stays put."
+yield: { read: 3, shelve: 1 }
+room: loop-stack
+found_in: chapel-of-rites
+tells: [recursive]
+
+text: |
+  January. Received at the door on the first Sunday: a little, in sous, and one silver piece from the miller, who gives it every year and every year asks that it not be written down. I write it down. It is gone by the next first of January in any case, so he has his wish both ways. Given: wood to the widow Pernet, and her children’s share for the school.
+
+  Late January. Marie copied the list into a fair hand, and I looked it over for mistakes and found none, which I put down to her having made it already. She asked why I keep the poor in a book and not in my head. I said the book is for the commune and the head is for me, and that the commune likes to see its own poverty written clean.
+
+  February. Given: bread to Isaac Grivel, home from the Dutch service at Martinmas with a pension not yet paid him and a cough I know the course of. He told me a siege at length, of a town whose name he never says the same way twice. I have heard it before. I listened, which is the half of alms that costs the purse nothing.
+
+  Late February. The widow Pernet came to the door to say she would take no more wood from the purse, and took it. She cannot go up to her husband’s old clearing on the hill, where the charcoal-burners’ rings are grown over, and so she goes round by the road. I put the wood on the cart myself, and said the commune owed it to the memory of the pile. She said the commune owed her nothing, and shut the gate behind her with some firmness.
+
+  March. The potatoes in the commune’s cellar counted, and found fewer than the list, as they always are. Given: potatoes to the Pernets, to Grivel, and to the Duvoisins, whose father slips on the ice at the woodpile and cannot work until Easter. I warned him of the ice on the Monday. He thanked me, and slipped on the Tuesday.
+
+  Late March. Easter was still a fortnight off, and the Duvoisin father was up on a stick and at the woodpile again, carefully, with his eyes on the ground. I told him there was no hurry. He said the woodpile had one, and went on. His wife sent a loaf to the purse, which has no use for it, and I took it to Grivel, who has a use for everything.
+
+  April. Bread dearer at every baking. The minister asks how I came to buy the parish’s rye in January, while it was cheap, with money the purse had not got. I said I borrowed it of myself. He asked how I would pay myself back. I said the New Year would see to it. He laughed, as he does, and put his own sous in the box.
+
+  Late April. The rye bought in January was shared out at the schoolhouse, a measure to each household and a half measure over to the Pernets, who are many mouths. Not one asked where it came from. The minister counted the measures and found them right, and said it was a wonder, and I said it was only arithmetic done before the price rose.
+
+  May. Snow lying in the upper fields. The byres eat hay bought dear from the plain, and owners who never came to the purse in their lives come to ask whether it lends. It does not. I lend from my own, which is as full on the first of January as it was the first time, so that I am the one rich man in the parish, and the most foolish.
+
+  Late May. Fleurie, my own dun cow, came dry two months early, and I did not sell her milk, since there was none. The last jug went to the Pernet children on the first Sunday of the month. Marie asked whether the cow knew. I said cows know very little and are the better for it. She said she thought Fleurie knew a good deal.
+
+  June. Snow in June along the whole of the mountain, and then rain. Given: bran for the bread, which nobody thanks me for, and they are right. The women go along the hedges for nettles and sorrel, and Marie, my granddaughter, goes with them with a basket and comes home knowing the name of every leaf, which she knew already.
+
+  Late June. A pedlar came over the pass from Vaud with a pack of needles and nothing else, selling to nobody. I gave him bread and the loft over the commune’s cart-shed for the night, and he went on in the morning towards the Val de Travers, thanking the purse, though nobody had told him there was one. He is not the first in the year to have heard of it.
+
+  July. The cows went up at last to the Pré-Dessus, and the rain came down on them. Received: nothing. The purse is a purse of air. In the evenings I sit with the list and know every name that will come onto it before the autumn does, and I go to those doors first, so that nobody in Les Envers need stand at mine.
+
+  Late July. Isaac Grivel carried the Pernets’ wood on his shoulder, from the cart to the shed, a pensioner’s pride, and would take no pay for it but a bowl of what was in the pot. He told the siege again, with a different town and the same ending. I let him. The widow Pernet was at her window, and I believe she was listening too.
+
+  August. The cows down from the pasture a month before their time, with snow on their backs, and no cheese to speak of. Given: potatoes, the last in the cellar, and wood from the commune’s forest by leave of the council, which met twice about it and gave leave at the second.
+
+  September. The wheat on the plain black in the ear, the carters say, and the price of everything a figure I do not write, because the purse cannot pay it and there is no comfort in the knowing. The list is longer than the cellar. It is always longer than the cellar.
+
+  Late September. The list copied out again, the names in their order and the sums beside them; Marie reads them to me while I tell the money over. She stopped at the Vuilles and asked why the herdsman was down for October and not before. I said that is when he comes. She said he had not been yet. I said no, and she wrote it in, a little crossly, since she does not like an entry before its time.
+
+  October. The fair, and half the commune’s cows sold for want of hay, and sold cheap, since every commune in the mountain sells at the same fair. Jacques Vuille, the herdsman, paid for half a summer, came to my door for wood and bread. It is the one time in the year he comes. I had the cart loaded at the gate. He looked at it a while, and took it.
+
+  November. Help sent up from the town: flour and rice in sacks, and a printed sheet of the town’s economical soup. We make it at the schoolhouse twice in the week, the régent stirring, the children carrying the bowls. Given from the purse: the school’s wood for the two Vuille boys. Samuel tells me his father would sooner have carried it up on his back.
+
+  Late November. The soup at the schoolhouse: the régent stirring, the children with their bowls, and the old men in the corner who say they come for the warmth. Grivel sat by the stove with his bowl on his knee and told the children it was better than the soup at the siege. They asked which siege. He did not say. I counted the bowls out and the bowls back, as I do, and none was lost.
+
+  December. I have added the columns, as I do. The alms on the left and the help on the right will not meet at the foot of the page. They never have, in any year of the return. It matters less than it did. Every first of January I go down to the commune’s cellar, and the potatoes are all there again, and the miller’s silver piece is in his pocket, waiting for Sunday.

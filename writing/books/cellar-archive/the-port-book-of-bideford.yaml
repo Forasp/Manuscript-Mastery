@@ -1,0 +1,84 @@
+schema: 2
+id: the-port-book-of-bideford
+kind: book
+status: draft
+title: "The Port Book of Bideford, Inwards and Outwards, for the Year 1683"
+spine: "BIDEFORD"
+author: "Richard Clibbett, deputy customer of the port of Bideford"
+date: { year: 1683, display: "Bideford, Devon, 1683" }
+
+stratum: 0
+class: 0
+division: 80
+mark: CLI
+form: q
+
+language: english
+physical:
+  dimensions_cm: [30, 12, 3]
+  mass_kg: 0.7
+  binding: "a long narrow quarto of the Exchequer’s parchment port-book leaves, stitched into a wrapper of rough parchment; written in a careful customs hand, each ship’s entry headed by her name in larger letters; the foot of every leaf brown with river damp; BIDEFORD in brown ink on the spine, and the part numeral in roman on a small plate at the head of the spine"
+  cover: "A long, narrow book in a wrapper of rough, hairy parchment, folded over at the edges and stitched through with coarse thread, the lower third gone brown and soft with the damp of a riverside office. On the front, in faded brown ink in a clerk’s formal hand: Bideford. Inwards & Outwards. 1683. BIDEFORD down the spine, and a small plate at its head for the part numeral."
+  condition: worn
+  colour: "parchment"
+
+length: excerpt
+effects: []
+yield: { read: 4, shelve: 1 }
+room: cellar-archive
+tells: [imprint-checks]
+
+text: |
+  *The port book of Bideford, inwards and outwards, from Christmas 1682 to Christmas 1683, on the Exchequer’s leaves, kept by Richard Clibbett, deputy to the customer. Every ship, her burthen, master and goods, as the leaves require; and what else I saw from the custom-house window, which they do not.*
+
+  *Inwards, January.* The *Speedwell* of Bideford, thirty tons, Thomas Gubb master, from Morlaix in Brittany: canvas, forty bolts, for sails, and linen of the country, twelve pieces; and a few barrels of apples, which are not entered and which the searcher ate while he searched. Her master says that the sea off Ushant was a little rough, and her men say otherwise, and she has a new foresail to say it for them.
+
+  *Outwards, February.* The *Mary* of Bideford, sixty tons, Richard Heddon master, for Newfoundland: salt, forty tons; nets, lines and hooks; bread; and thirty-one men, who are not goods and pay no custom, though the master would rather they were cheaper.
+
+  *Outwards, February.* The *Hopewell* of Bideford, eighty tons, John Tapscott master, for Newfoundland: salt, fifty tons; bread, beer and cider; nets and lines; and forty men and boys. Her master swears she will be first into the harbour and its fishing admiral. He swore it last year, and came in fourth.
+
+  *Outwards, March.* The *Charity* of Appledore, twenty-six tons, for Cork: Devon serges, forty pieces, of Exeter’s making; kerseys, twenty; and three casks of nails. Her master carries also a letter to a Cork merchant, which he asks me not to read, and I have not, the seal being good.
+
+  ---
+
+  *Inwards, March.* The *Swan* of Northam, forty tons, from St Martin’s in the Isle of Ré: bay salt, thirty-five tons, for the Newfoundland ships still loading. Half of it was in their holds before it was dry on the quay, and went down the river again with a porter’s fee paid twice.
+
+  *Inwards, March.* The *Ann* of Swansea, twenty-eight tons, David Rees master: coal, twenty-five tons. Her master has little English, and asked me in Welsh whether the custom on coal was always so dear. I understood him perfectly. It is.
+
+  *Inwards, April.* The *Providence* of Waterford, thirty tons, James Lonergan master: wool, sixty-four packs, entered under the statute that lets Irish wool into this port and a few others; the Waterford certificate shown and kept. The Barnstaple men stood on the quay and watched it landed as though it were theirs, which it would be, if the river ran their way.
+
+  ---
+
+  *Inwards, April.* The *Katherine* of Youghal, twenty-four tons: wool, forty packs; tallow, six barrels; Irish frieze, three bales. A good crossing, her master says, and she smells of it.
+
+  *Inwards, May.* The *Prosperous* of Tenby, thirty tons, from Pembrokeshire: limestone, thirty tons, for the lime-kilns on the quay, and culm for the burning of it. The kilns were lit the same evening, and the whole of East-the-Water smelt of them by morning. A farmer from beyond Torrington came down to buy the lime for his fields, and asked whether it was strong. I said that I was not the kiln.
+
+  *Outwards, May.* The *Bideford Merchant*, a hundred tons, for Boston in New England: earthenware of this town’s making, sixty crates of milk-pans, butter-pots, pitchers and cloam ovens. The potters came down to see their crates stowed, and to tell the mate how, which he knew.
+
+  *Outwards, June.* The *Dove* of Appledore, coaster, for Bristol: oak bark for the tanners, so much as she would hold; and a cask of salmon from the Torridge, which her master says is a present and I say is a cask.
+
+  *From the window, June.* Market day, and the quay all women with baskets, and one goose that had left its basket and was walking the length of the quay with great dignity until a boy caught it in his coat. The tide came up over the lower steps while the goose was being debated. The Exchequer’s leaves have no column for geese, nor for the weather, nor for what a deputy sees when he has finished his column.
+
+  ---
+
+  *Inwards, July.* The *Mermaid* of Bideford, ninety tons, home from Viana by way of last year’s fish: wines of Portugal, red, twenty-two tuns; oranges and lemons in boxes; cork, in bales. Her men came ashore brown as the cork, and the town has smelt of oranges since Tuesday.
+
+  *Inwards, August.* The *Brothers* of Bideford, fifty tons, from Bergen: deals, two hundred, and spars of fir; and a ship’s mast of a single stick, forty feet, for the yard at Appledore, laid along the quay on trestles where the whole town came to look at it. Her master says that in Norway they grow them for the purpose. The mast is entered as a mast, and is the only thing in this book that took four men to carry and one to measure.
+
+  *Inwards, September.* The *Mary* of Bideford, home from Newfoundland: train oil, eighteen tuns; dry fish for the town. Of her thirty-one men, three stayed in the country to winter there by their own choice, and one came home in her who went out in another ship. The master counts this as a profit of none and a loss of two.
+
+  *Inwards, October.* The *Hopewell*, home: train oil, twenty tuns. Fourth again, her master says, by the fault of the wind. The searcher went aboard and found under the fish four hogsheads of brandy that were not on her master’s bill. They are on mine.
+
+  *Inwards, October.* A ketch of Barnstaple, the *Peter*, in ballast, twenty tons, driven in over the bar by a north-west wind, whose master asked to be entered at Bideford for the night, in stress of weather. He swore that the weather was Bideford’s fault. I entered her as a visitor. Her master said that he had never before had to ask Bideford for anything, and that it was a hard thing to ask, and went to the Ship for his supper.
+
+  ---
+
+  *Outwards, October.* Six ships cleared in one week for Bilbao, Lisbon and the Straits, laden with the fish come home. The quay was so full of fish that the dogs gave up, and the gulls did not.
+
+  *Outwards, November.* The *Providence* of Waterford, going home: Devon serges, thirty pieces, and salt, ten tons. The Waterford certificate for the wool she brought in April was given up to be cancelled, a thing that gives the searcher and myself a satisfaction we do not show.
+
+  *Inwards, December.* The *Ann* of Swansea again: coal, twenty-five tons, and her master’s question again, in Welsh, and my answer. We are acquainted now, and he brought me a cheese, which pays no custom.
+
+  *Memorandum, December.* The customer, my master, came down from his house and read this book at my table from the first leaf to the last, which no customer has done before me, as far as I know. He said that it contained a good deal more window than the Exchequer requires. I said that the window is in the same place as the quay. He said that he would not report it, and has signed the leaves.
+
+  Cast up at Christmas: inwards fifty-two ships, outwards sixty-four; to Newfoundland twenty-six, home twenty-four, the other two gone on with their fish to Spain and looked for in the spring. The book goes to the Exchequer at Candlemas. It is a good year, and nowhere on the leaves is there a column to say so.

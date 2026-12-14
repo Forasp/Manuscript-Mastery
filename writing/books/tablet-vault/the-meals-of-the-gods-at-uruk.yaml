@@ -1,0 +1,77 @@
+schema: 2
+id: the-meals-of-the-gods-at-uruk
+kind: book
+status: draft
+title: "The Meals of the Gods at Uruk: the Bakers’ and Brewers’ Tablet of the Resh Temple"
+spine: "URUK"
+author: "the chief baker of the Resh temple, at Uruk"
+date: { year: -200, display: "Uruk, c. 200 BCE", approx: true }
+
+stratum: 0
+class: 2
+division: 40
+mark: URU
+form: t
+
+language: akkadian
+review: [assyrian-reader]
+physical:
+  dimensions_cm: [15, 10, 3]
+  mass_kg: 0.4
+  binding: "none: twenty tablets of warm red-brown clay, sun-dried, written in a fine Late Babylonian hand in ruled sections, each meal or recipe under its own line; a clay tag on a cord, of the kind hung on the temple’s bread-baskets, reads URUK; each tablet’s numeral (I to XX) is written in its colophon line; the fourth tablet is a little smaller than the rest and its colophon runs onto the edge"
+  cover: "A pillow-shaped tablet of warm red-brown clay that fits in two hands, its faces ruled across into neat bands, and every band filled with small close wedges. One corner is rubbed smooth and slightly floury-pale, as if it was handled in a bakehouse. A little clay tag hangs from a cord beside it, pressed with a few wedges and the word URUK."
+  condition: sound
+  colour: "red-brown"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: tablet-vault
+tells: [imprint-checks]
+
+text: |
+  *The first tablet of the Meals of the God, for the bakers and brewers of the Resh, by their chief baker. Read it at the ovens.* Anu and Antu, and the gods who dwell with them in the Resh, have four meals in a day: the great meal and the second meal of the morning, and the great meal and the second meal of the evening.
+
+  The first oven is lit before light from the embers banked in it overnight, and the others from the first. For the great meal of the morning: loaves of barley and emmer, thirty baskets of the large; date-cakes, the good kind, with ghee and honey, pressed in the mould and turned out whole. If one breaks, it goes to the bakers. This is why a baker’s date-cake so often breaks.
+
+  For the second meal of the morning: the same loaves, fewer baskets, and the fruit, which is not the bakers’ but comes through the bakehouse: dates of the best, figs, raisins, and in their season pomegranates. A loaf for the god is round, whole and from the front of the oven. A loaf from the back is a good loaf for a baker.
+
+  Of the baskets. The baskets are flat and of reed, made by the basket-makers of the temple court, and stacked for the table in the order of the meal. A cracked basket is set aside and used for the bakers’ own bread. A basket that is full on one side only has been carried by a boy, and the boy is to be spoken to.
+
+  ---
+
+  *The second tablet.* Of the emmer loaf. Take the fine flour of emmer, sifted three times through the close sieve, by the temple’s measure. Wet it with well-water, never canal-water, which tastes of the canal. Knead it smooth as a sealing, and leave it covered to rise. Shape it round, and do not press your thumb in it, as the boys do to mark their own.
+
+  Of the date-cake. Take dates of the best, stoned, and pound them to a paste; add ghee and honey and a handful of sesame, and pound again. Press the paste into the moulds, which are the temple’s, with the fish and the lion and the coiled pattern, and turn them out onto the board. They must come out whole, and they must come out with the lion facing the right way.
+
+  Of the barley loaf. Barley is for the great meals as much as emmer, but it is milled coarser, and the loaf is shaped flatter, with the knuckle pressed round its edge. Do not make it high. A high barley loaf is a hungry man’s loaf, and the god’s table is not a hungry man’s.
+
+  Of the beer. The brewers make the best beer for the great meals and the ordinary for the second, and will tell you the difference is in the barley. It is in the barley, and also in the brewers. With the beer goes wine of the mountains, in its jars, and milk from the temple’s cows, in bowls of alabaster, which the bakers do not carry.
+
+  Of the fruit. The fruit comes through the bakehouse and is washed at the second trough, and is not touched by the hand that has touched dough. The dates are laid in rows by size, the figs by colour, and the pomegranates are left whole, to be cut by the household of the table and not by the bakers. A pomegranate that splits in the carrying is the bakers’ pomegranate, and the god has his own.
+
+  ---
+
+  *The third tablet.* The great meal of the evening is served as the morning’s, with fewer baskets and more date-cakes, because the evening is longer. When the table is set, the bakers withdraw, and the brewers withdraw. What passes at the table is not the kitchen’s business, and this tablet does not say it. The kitchen’s business is the next meal.
+
+  Of the boys. A boy of the bakehouse carries, sweeps and turns the loaves with the long peel, and he may not touch a mould until he has swept the floor for a year. The first year is the sweeping, and the second the carrying. In the third he is given a loaf to shape, and it is eaten by the bakers, and he is told it was good.
+
+  The sheep and the fatted oxen of the day, and the ducks and geese, are counted by the herdsmen at the gate and go to the butchers’ court, which is not the bakehouse. No baker goes there. No butcher comes here. The ovens are for bread, and a baker who lends his oven to a butcher will bake mutton-tasting bread for a month.
+
+  Of visitors. When an officer of the king comes to see the bakehouse, the floor is swept twice and the loaves are laid out in the order of the table, and the bakers stand at their ovens in clean cloths. He is shown the loaves and the moulds and is given a date-cake, which is whole. The broken ones are kept back for the bakers, who have been very patient.
+
+  For the second meal of the evening, the smallest: loaves, a few baskets; the ordinary beer; milk; the fruit again. After it the ovens are banked with embers for the morning, the moulds are washed and counted, and the boys sweep the floor. The bakers go home at dark. The brewers say that they go home later, and that this is why the beer is good.
+
+  Of the moulds. The moulds are the temple’s and are washed in warm water and counted at dusk: the fish, the lion, the coiled pattern, the palm. If one is cracked it is shown to the chief baker, who writes it down and sends it to the mould-maker. No baker is to mend a mould himself, and no baker is to say that he has not.
+
+  ---
+
+  *The fourth tablet.* When the table is taken away, the meals go out to the people of the temple, by the temple’s order: so many loaves and cakes to the chanters, so many to the brewers, so many to the bakers, to the oxherds, to the washers of the courts, and the king’s portion to the king’s house. Nothing is thrown away.
+
+  The portion of the chanters is counted into baskets at the door of the bakehouse and carried across the court by the boys. It is said that the chanters’ baskets are fewer than the oxherds’, and that the chanters are fewer too. The chief baker has counted both, and says it comes out even. The chanters have not asked again.
+
+  No baker takes a loaf before the table has gone in. No baker takes from another baker’s portion. A baker may take the broken date-cakes of his own oven, and no others. The breaking of date-cakes is watched by the chief baker, who has broken a few in his time, and knows how a date-cake comes to break.
+
+  A baker who is sick sends word to the chief baker before the first oven, and his oven is taken by another that day. He is not paid less, and he is not asked what ails him unless it is likely to be in the bread. When he is well he comes back to the oven that was his, and finds it hot, and says nothing, and bakes.
+
+  *The fourth tablet of the Meals of the God, for the bakers and brewers of the Resh, written by their chief baker from the temple’s own tablet of the rite, and of it only what concerns the ovens. Uruk, the month of Ayyaru, the year one hundred and twelve, in the reign of the king.* The bakers read it aloud at the ovens before the bread goes in, and not after.

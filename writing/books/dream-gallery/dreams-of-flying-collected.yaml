@@ -1,0 +1,46 @@
+schema: 2
+id: dreams-of-flying-collected
+kind: book
+status: draft
+title: "Dreams of Flying, Collected"
+title_original: "Sonhos de Voar, Colligidos"
+spine: "SONHOS DE VOAR · GUSMÃO"
+author: "Inês Gusmão"
+date: { year: 1801, display: "Lisbon, 1801" }
+
+stratum: 2
+divergence: { year: 1709, point: "The Lisbon airship demonstration of 1709 flies at full scale before the court, and the age of air arrives a century early." }
+class: 1
+division: 50
+mark: GUS
+form: ""
+
+language: portuguese
+physical:
+  dimensions_cm: [20, 13, 1.6]
+  mass_kg: 0.25
+  binding: "quarter green goatskin with sky-blue marbled paper boards, the spine gilt in five compartments; laid paper; the endpapers printed with a repeating pattern of tiny airships in faded blue"
+  cover: "Boards covered in sky-blue marbled paper with fine white veining like high cloud, quarter-bound in green leather gone brown at the joints. Stamped in gilt in the middle of the front board, a bird-shaped airship with a great curved canopy like a spread wing, rigging lines and a little boat-shaped gondola beneath, flying over a row of tiled roofs. Gilt on the spine: SONHOS DE VOAR. A thread of red silk ribbon hangs from the foot like a mooring line."
+  condition: sound
+  colour: "sky blue and green"
+
+length: fragment
+yield: { read: 1, shelve: 1 }
+puzzles: [dream-gallery.the-woken]
+teaches: [dream-gallery:written-after-waking]
+teaches_at: { "dream-gallery:written-after-waking": 6 }
+room: dream-gallery
+tells: [imprint-wrong]
+
+text: |
+  *Dreams of flying, collected among the crews and passengers of the Lisbon air-packets, in the ninety-second year of the Air. (I am no kin to the Father, whatever the neighbours say.)*
+
+  It is curious that a city which has flown for ninety years should still dream of flying. But it does, and not as our great-grandmothers dreamt it.
+
+  A rigger of the Goa packet: *I was out on the envelope in a high wind, and let go, and did not fall. Nobody was surprised, least of all me.*
+
+  A fishwife of Alfama, who has never been up: *I rose over the Tagus with my basket and sold sardines to the gulls at a fair price.*
+
+  A pilot of thirty years: *I dreamt I was on the ground and could not leave it. I woke shouting.*
+
+  *Written after waking.*

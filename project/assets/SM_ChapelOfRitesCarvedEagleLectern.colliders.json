@@ -1,0 +1,71 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_ChapelOfRitesCarvedEagleLectern_0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.292169,
+        0.298797,
+        0.297176
+      ],
+      "pos": [
+        0.000796,
+        0.299054,
+        0.094562
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_ChapelOfRitesCarvedEagleLectern_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.490793,
+        0.297835,
+        0.241353
+      ],
+      "pos": [
+        0.00092,
+        0.89761,
+        0.162446
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_ChapelOfRitesCarvedEagleLectern_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.515336,
+        0.2986,
+        0.286554
+      ],
+      "pos": [
+        -0.000431,
+        1.494439,
+        -0.118396
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

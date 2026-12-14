@@ -1,0 +1,100 @@
+{
+ "name": "SM_Bookcase_LensRoom_3_Oversize",
+ "width": 1.371,
+ "height": 2.403,
+ "depth": 1.036,
+ "tris": 2556,
+ "opening": [
+  -0.397,
+  0.403
+ ],
+ "covers_oversize": true,
+ "rail_height": 2.05,
+ "rows": [
+  {
+   "row": 0,
+   "kind": "shelf",
+   "form": "f",
+   "clear": 0.44,
+   "depth": 0.4888,
+   "width": 0.8,
+   "slot_pitch": 0.072,
+   "slots": 11,
+   "x0": -0.3965,
+   "z": 0.22,
+   "y": -0.5208
+  },
+  {
+   "row": 1,
+   "kind": "shelf",
+   "form": "f",
+   "clear": 0.44,
+   "depth": 0.4888,
+   "width": 0.8,
+   "slot_pitch": 0.072,
+   "slots": 11,
+   "x0": -0.3965,
+   "z": 0.685,
+   "y": -0.5208
+  },
+  {
+   "row": 2,
+   "kind": "shelf",
+   "form": "t",
+   "clear": 0.24,
+   "depth": 0.4888,
+   "width": 0.8,
+   "slot_pitch": 0.036,
+   "slots": 22,
+   "x0": -0.3965,
+   "z": 1.15,
+   "y": -0.5208
+  },
+  {
+   "row": 3,
+   "kind": "shelf",
+   "form": "t",
+   "clear": 0.24,
+   "depth": 0.4888,
+   "width": 0.8,
+   "slot_pitch": 0.036,
+   "slots": 22,
+   "x0": -0.3965,
+   "z": 1.415,
+   "y": -0.5208
+  },
+  {
+   "row": 4,
+   "kind": "shelf",
+   "form": "t",
+   "clear": 0.24,
+   "depth": 0.4888,
+   "width": 0.8,
+   "slot_pitch": 0.036,
+   "slots": 22,
+   "x0": -0.3965,
+   "z": 1.68,
+   "y": -0.5208
+  },
+  {
+   "row": 5,
+   "kind": "cubby",
+   "form": "s",
+   "clear": 0.145,
+   "depth": 0.4888,
+   "width": 0.8,
+   "slot_pitch": 0.1143,
+   "slots": 7,
+   "x0": -0.3965,
+   "z": 2.17,
+   "y": -0.5208,
+   "cubbies": 7,
+   "cubby_width": 0.1143
+  }
+ ],
+ "slots_total": 95,
+ "slots_per_m": 69.3,
+ "back_finished": true,
+ "carcass_depth": 0.501,
+ "collider_depth": 1.045
+}

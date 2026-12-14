@@ -1,0 +1,67 @@
+schema: 2
+id: engines-of-the-museion
+kind: book
+status: draft
+title: "Engines of the Museion"
+title_original: "Μηχαναὶ τοῦ Μουσείου"
+spine: "ENGINES OF THE MUSEION · HERAIS"
+author: "Herais of Pharos, engineer to the Library"
+date: { year: 820, display: "Alexandria, 820" }
+
+stratum: 2
+divergence: { year: -48, point: "The Great Library of Alexandria never burns." }
+class: 6
+division: 65
+mark: HER
+form: ""
+
+language: greek
+physical:
+  dimensions_cm: [24, 17, 2.8]
+  mass_kg: 0.75
+  binding: "a parchment codex in wooden boards covered with dark goatskin; a small brass plate let into the front board; the edges of the leaves grey with fine soot; diagrams of engines in red and black ink"
+  cover: "Dark brown goatskin over wooden boards, worn pale at the corners. Let into the front board, a small brass plate engraved with a beam-engine: a cylinder, a rocking beam, a pump-rod going down into wavy lines of water. The Greek title is tooled in gilt capitals above it. The edges of the leaves are faintly grey with soot, and the whole book gives off the warm, oily smell of a boiler-room. Held still in the hand, it trembles very slightly, like a floor above a working engine."
+  condition: worn
+  colour: "dark brown"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: scatters
+    trigger: open
+    params: { radius_m: 1.5 }
+    ends: shelve
+    note: "Opened, it shudders like an engine at its first stroke, and the books nearest it jump from their shelves."
+yield: { read: 2, shelve: 1 }
+room: automaton-workshop
+tells: [imprint-wrong]
+
+text: |
+  # Engines of the Museion
+  ## a report to the Council of the Library, in the 1151st year of the City
+
+  Since Heron’s little sphere spun on its altar to amaze the children, the breath of the kettle has been put to better work, and no house in the world has more of it at work than the Library.
+
+  **The cistern engines.** Four, under the Hall of Rolls, lifting water from the canal to the roof-tanks against fire. Caesar’s fire in the harbour never reached us, and nothing has since.
+
+  **The drying engine.** It draws the sea-damp out of the stacks through brass flues, so that a roll of Callimachus’ own copying is as dry today as when he catalogued it.
+
+  **A caution.** An engine at its first stroke shakes everything near it. Keep no roll within three cubits of a working cylinder.
+
+  **The boilers.** Of copper, riveted and tinned, one to each engine, in a stone house apart, with a vent through the roof for the smoke. Each carries a weight upon its lid, and when the steam lifts the weight the fireman draws the fire. The firemen are chosen for patience and are paid out of the Council’s own chest, since a man who fears for his wages fears for the wrong thing.
+
+  **The foundry yard.** Across the canal from the Hall of Rolls, where the Library casts its own pipes, cocks and bearings in bronze, so that it is never at the mercy of a merchant for a part. The bellows there are worked by a small engine of my own contriving, which saves four men and costs one. The founders complain of it, as founders complain of everything that does not tire.
+
+  **The roof-tanks.** Lined with lead and always kept brim-full, one above each wing of the stacks, with a pipe from each running down inside the wall. In the year past the worst alarm in the Library was a copyist’s waste-basket left smouldering, and it was put out with a jug. I report it because a Council that hears nothing of fires may suppose that nothing is done.
+
+  **Of the failures.** In the month of Tybi a rod broke in the second cistern engine, and the beam stood for a day and a night. No harm came of it, a chain of buckets from the canal having been made ready beforehand, as I advise every winter. The rod was cast anew in the yard and fitted by the following noon, and the fault was in the iron and not in the plan.
+
+  **The school.** I have six boys from Pharos, bound to me for the term, who learn to read the weight upon a lid, to know a dry bearing from a wet one, and to keep the fire low rather than high. They are taught to write a plain account of what they have done, since an engine-man who cannot say what he did is only a man near an engine. Two of them already do it better than I did at their age.
+
+  **The cost.** Fuel, bronze, tallow, and the wages of firemen and boys come in the year to a sum the Treasurer has by him. I set it beside the saving. A roll of the first copying cannot be bought twice, and the water in the roof-tanks is the one expense that the Library has never regretted.
+
+  **What I ask.** Felt for the bearings of the great beam, a second watchman for the engine-house through the winter nights, and leave to take on one more apprentice from Pharos, a boy of good family and a bad temper who has asked for the work three times. I ask nothing for myself, the Council having been generous. I remain the Library’s engineer and servant.
+marginalia:
+  - hand: green
+    after_paragraph: 5
+    text: "Open it on the floor, well clear of the shelves. It shakes."

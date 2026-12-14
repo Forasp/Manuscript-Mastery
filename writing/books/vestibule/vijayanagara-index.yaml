@@ -1,0 +1,80 @@
+schema: 2
+id: vijayanagara-index
+kind: book
+status: draft
+review: [kannada-reader]
+title: "Index to the Royal Library at Vijayanagara"
+spine: "INDEX · ROYAL LIBRARY · VIJAYANAGARA"
+author: "the Keepers of the Royal Library, Vijayanagara"
+date: { year: 1911, display: "Vijayanagara, 1911" }
+
+stratum: 2
+divergence: { year: 1565, point: "The battle at Talikota is not lost in 1565, and Vijayanagara is never sacked." }
+class: 0
+division: 10
+mark: VIJ
+form: ""
+
+language: kannada
+physical:
+  dimensions_cm: [22, 14, 2.5]
+  mass_kg: 0.45
+  binding: "octavos in red publisher’s cloth over boards with gilt-ruled borders, printed on thin mill paper at the Royal Press; each part numeral printed in Kannada and European figures on a gilt spine label"
+  cover: "Bright red cloth faded to a soft pink along the spine, with a gilt-ruled border and, in the centre, a small gilt elephant beneath a royal parasol. The title is printed in gilt, in Kannada letters above and English letters below. On the spine, a gilt label with the part numeral in both kinds of figure. A Royal Press ticket inside the front board gives the price in fanams."
+  condition: sound
+  colour: "faded red"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: vestibule
+tells: [imprint-wrong]
+
+text: |
+  # Index to the Royal Library at Vijayanagara
+  *Being a guide to the shelves of the Library in the palace enclosure, with the records of the city and the kingdom. Fifth edition, revised. Printed at the Royal Press, 1911.*
+
+  Aqueducts, the stone: repairs to, 1600 to the present, Shelves 101–104; *see also* Tanks. Bazaars: the Great Bazaar, leases of stalls in, Shelf 22; quarrels over, Shelves 23–31; the horse bazaar, *see* Horses. Coins: the mint, accounts of, Shelf 60; gold pagodas, assays of, Shelf 61; counterfeit, a cabinet of, *apply to the Keeper*.
+
+  Coracles, *see* Tungabhadra. Cotton: the Royal mills at the Tungabhadra ford, accounts of, 1880 to the present, Shelves 121–127; the strike of 1904, papers on, Shelf 128, *incomplete, the strikers having kept the rest*. Courts, the: the Royal Bench, judgments of, Shelves 130–149; the Small Causes Court, Shelves 150–159, *a very great many causes*. Customs: the gate on the Hospet road, tariffs of, Shelf 160; the same, as evaded, Shelf 161, which is the better source.
+
+  Dams, *see* Tanks. Debts: the Treasury’s to the Department, Shelf 165, *disputed*; the Department’s to the Treasury, Shelf 166, *disputed also*. Drains: the city’s, plans of, 1888 to the present, Shelves 175–180; the great drain on Elephant Street, its stoppage in 1902, a report on, Shelf 181, *a long report*. Dyers: the guild of, charters and accounts, Shelves 182–184; the colour of the water at the ford, a complaint of the washermen concerning, Shelf 185.
+
+  Elephants, the royal: stables of, plans, Shelf 70; rations of, Shelves 71–73; retirement of, to the forest at Sandur, with pensions, Shelf 74; a petition on behalf of, 1887, *see* Petitions. Floods, *see* Tungabhadra. Horses: brought by sea through Bhatkal and the ports of the coast, ledgers of, 1520 to the present, Shelves 80–88.
+
+  Hospitals: the Royal Infirmary, registers of, 1871 to the present, Shelves 90–95; the dispensary at the horse bazaar, Shelf 96; the quarantine on the Hospet road, 1896, Shelf 97, *the longest on record, and the shortest*. Hotels, *see* Visitors. Houses: building permissions of the lower city, Shelves 262–270; disputes over the height of, Shelves 271–280, *rising*.
+
+  Inscriptions: on the milestones, the bridges and the gates, rubbings of, Shelves 281–290; on the pillars of the Great Bazaar, Shelf 291, *the letters worn by the leaning of porters*. Irrigation, *see* Tanks *and* Aqueducts. Ironwork: the Royal Foundry, orders of, 1840 to the present, Shelves 292–296; the foundry’s cannon, a list of, Shelf 297, *none fired since 1792*. Ivory: the royal store of, inventory of, Shelf 298.
+
+  Jewellers: the guild of, assays and marks, Shelf 299; the fire in the jewellers’ quarter, 1877, losses by, Shelf 354, *exaggerated*. Justice, *see* Courts. Kannada, *see* Languages; the Kannada founts, *see* Press, the Royal. Kings, the: portraits of, sittings for, Shelf 355; the cost of, Shelf 356, *higher than the likenesses*.
+
+  Languages: grammars and dictionaries of the kingdom’s tongues, Kannada, Telugu, Tamil and Sanskrit, Shelves 200–260; of the tongues of visitors, Portuguese, Persian, Dutch and English, Shelf 261, one shelf. Mint, *see* Coins. Palace, the: its gardens, its water, its quarrels with the Department, *see* Works, Public.
+
+  Paper: the mills on the Tungabhadra, accounts of, Shelves 363–367; the Royal Press, supply of paper to, Shelf 368, *and its complaints of the supply*. Pay: of the Department’s clerks, the memorial concerning, 1903, Shelves 369–371. Pensions: the royal, rolls of, 1700 to the present, Shelves 372–380; of retired elephants, *see* Elephants.
+
+  Pepper: the pepper trade from the coast, ledgers of, Shelf 89, beside the horses, the ledgers having come by the same road. Perfumers: the guild of, formulae of, *kept in the perfumers’ heads*. Pests: of grain and of cotton, reports on, Shelves 396–399, and a very small book on the sparrow.
+
+  Petitions: on tramway fares, 1899–1911, Shelves 300–309; on the noise of the tramways, Shelves 310–352; on the elephants, 1887, Shelf 353, *curious*; on the new reservoir, *see* Works, Public. Press, the Royal: founded 1674; its founts, Kannada and Telugu, Shelf 360; this Index, earlier editions of, Shelf 362.
+
+  Printing, *see* Press, the Royal. Prisons: the Royal Gaol, registers of, 1801 to the present, Shelves 412–420; escapes from, Shelf 421, *the thinnest volume*. Public Works, *see* Works, Public. Pumps: the steam pumps at the reservoir, 1905, Shelf 422, *wanting a flywheel*.
+
+  Quarries: the stone of the hills, leases of, Shelves 423–430; the accident at the Sandur quarry, 1880, Shelf 431. Queens, *see* Kings. Rainfall: the daily readings at the palace, 1790 to the present, Shelves 432–439, in one clerk’s hand and then in his son’s; the year 1832, *wanting, the clerk having been ill*.
+
+  Records, *see* Revenue. Reservoirs, *see* Tanks. Revenue: the land revenue, rolls of, 1600 to the present, Shelves 440–449; the arrears, Shelves 452–469, *which are the larger*. Rice, *see* Revenue.
+
+  Roads: the royal road to the coast, milestones of, Shelf 400; the road to the north, the battle on, *see* Talikota. Tank, the stepped: its steps counted, 1790, Shelf 410; counted again, 1791, with a different total, Shelf 411; the matter not settled. Tanks, *see also* Aqueducts.
+
+  Tanners: the guild of, and their quarter, which is downwind, Shelf 472. Tanners’ quarter, *see also* Winds. Taxes: on salt, on cloth, on windows, Shelves 473–489; the window-tax was abolished in 1890, and the windows remain.
+
+  Talikota, the victory at, 1565: accounts of, Shelves 3–9; the column raised for, Shelf 10; the three-hundred-and-fiftieth year of, committee for the celebration of, 1915, minutes, Shelves 11–14, and rising. Tramways, the Royal: timetables, 1898 to the present, Shelf 40, the summer service of 1902 *wanting*; accidents on, *see* Petitions.
+
+  Telegraph, the Royal: the lines of, 1866 to the present, Shelves 490–495; copies of messages, Shelf 496, *much of it concerning the weather*. Timber: from Sandur and the hill forests, contracts for, Shelves 497–504; the sawyers’ quarrel with the carpenters, Shelf 505. Tolls, *see* Customs.
+
+  Treasury, the Royal: accounts of, 1600 to the present, Shelves 506–540; the Treasury’s debts, *see* Debts. Treasure, *see* Treasury. Trees: of the royal road, planted in 1851, Shelf 541; the number of those that took, a table, Shelf 542, in a hand that wished it were higher.
+
+  Tungabhadra, river: floods of, 1853, 1882; bridges over, *see* Works, Public; coracles on, licences for, Shelf 450; the coracle-men’s guild, its records, *kept by the guild and not lent*. Visitors’ accounts of the city, in Portuguese, Persian, Italian and English, Shelf 470; their errors, a list of, Shelf 471, which is longer.
+
+  Wages: of the Royal Press, Shelves 544–548; of the tramway conductors, Shelf 549, *wanting; see Petitions*. Wards of the city, *see* Houses. Weavers: the guild of, pattern-books, Shelves 550–553; the cloth of the Royal household, samples of, Shelf 554, *a little moth-eaten, and very fine*.
+
+  Weights and measures, *see* Bazaars. Wells, *see* Tanks *and* Aqueducts. Winds: the hot wind of the plain, daily records of, 1790 to the present, Shelf 555, with remarks. Wool: the shepherds of the northern plain, dues of, Shelf 556; their dogs, a count of, Shelf 557, *the dogs having declined to be counted*.
+
+  Works, Public: the new reservoir, plans of, Shelf 112; objections to, Shelves 113–119; the reply of the Department to the objections, Shelf 120, *in preparation since 1903*. *Additions to the Library since this Index was printed are written in at the counter. The Keepers note that there have been a great many.*

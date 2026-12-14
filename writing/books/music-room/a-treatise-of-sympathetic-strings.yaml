@@ -1,0 +1,87 @@
+schema: 2
+id: a-treatise-of-sympathetic-strings
+kind: book
+status: draft
+title: "A Treatise of Sympathetic Strings"
+spine: "OF SYMPATHETIC STRINGS · HALL"
+author: "Josias Hall, viol-maker"
+date: { year: 1681, display: "London, 1681" }
+
+stratum: 0
+class: 7
+division: 10
+mark: HAL
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [16, 10, 1.3]
+  mass_kg: 0.2
+  binding: "a small duodecimo in plain sheep over pasteboard, unlettered, sewn on two cords; the leaves a greyish laid paper, the type a little worn; two folding plates of a viol, one showing the under-strings in their channel; a length of fine brass wire laid in as a bookmark, still coiled at one end"
+  cover: "A small, plain book in light brown sheepskin, scuffed pale at the corners, with no title on the front at all. Down the spine, a paper label in faded ink: Of Sympathetic Strings. Hall. A thin brass wire, the kind used to string an instrument, sticks out of the top of the pages and catches the light; one end is still curled where it came off its spool. Set down near other books, it is never quite where it was left."
+  condition: worn
+  colour: "light brown"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: attracts
+    trigger: carry
+    params: { radius_m: 3 }
+    ends: shelve
+    note: "Carried, it draws loose books after it, as an unplayed string answers the one that sounds near it."
+yield: { read: 3, shelve: 1 }
+room: music-room
+tells: [imprint-checks]
+
+text: |
+  # A Treatise of Sympathetic Strings
+
+  *Wherein is shewn how a String may sound that no Hand has touched; with a Description of the Viol d’Amore, and Directions for the Stringing of it. By Josias Hall, Viol-maker, at the Sign of the Bass-Viol in Fleet Street. London, 1681.*
+
+  ## Chap. I. Of the Thing it self
+
+  Take two viols well in tune, and lay the one upon a table and hold the other across the room. Bow the D string of the viol in your hands, and then stop it short with your palm. You shall hear the D string of the viol upon the table still sounding, faintly, though no bow nor finger came near it. It is not an echo. Lay a little rider of folded paper upon that string and you shall see it tremble and leap off.
+
+  The gentlemen at Oxford have lately shewn, with such paper riders, that a string answers its fellow not in its whole length only but in its parts, and that at certain places upon it the rider lies quite still. I am a maker and no philosopher, and I leave the reasons to them. What I know is this. A string will answer any string tuned as it is, or an octave from it, and it will answer nothing else.
+
+  ---
+
+  ## Chap. II. Of the Viol d’Amore
+
+  Whence the name I cannot tell, but the name is sweet, and so is the thing. It is a viol of the treble size with six strings of gut, played with the bow like any viol. Beneath them, in my making of it, through a channel cut under the finger-board, run six strings of fine brass wire, each tuned to its fellow above, which no bow ever touches. These are the sympathetic strings, and they are the whole reason of the instrument. When the gut is played the wire answers, and the sound comes out silvered and doubled, like a voice in a room where somebody else is quietly awake.
+
+  ---
+
+  ## Chap. III. Of an Inconvenience
+
+  An instrument so strung is never wholly at rest. It hears everything. Hang a viol d’amore among the lutes in a shop and it will hum all night with the street: a cart going by, a dog, the giants at St Dunstan’s striking the quarters.
+
+  I have known it worse. Of a morning I find the loose things of my bench, pegs and rosin and the cut ends of strings, gathered about its case upon the floor, as chaff gathers to rubbed amber, and my apprentice swears upon his mother’s life he never put them there. I believe him. The thing draws to it whatever lies near and has no place of its own. Put it in its case, and the case upon its proper shelf, and the bench keeps its pegs.
+
+  ## Chap. IV. Of Tuning the Under-Strings
+
+  They must be tuned exactly, each to its fellow, or they will not answer. No string can be made to answer a note that is not already in it. But a string well tuned will answer though the player be in the next room with the door shut, and never know that anything answered at all.
+
+  Of the wire. I buy it of a wire-drawer in Southwark, drawn very fine, and finer than any he draws for the virginals, and he sells it me grudgingly, as if I were going to hang myself with it. It is brittle where the gut is patient, and I have lost a pound of it to the floor in one winter, being too poor a man to leave it lying where the girl sweeps. Cut it with the small shears and not the knife, and keep the ends: they are sold again as pins.
+
+  Of the bridge. The bridge of the viol d’amore is cut thinner than the common bridge, and carries a little ear of ebony on either side, through which the wires pass without touching the gut. I have spoiled a score of bridges to find the thickness, and my wife says the house is full of them. They make good wedges for the door.
+
+  Of my apprentice, who cut the channel under the finger-board in the first instrument I made so, and cut through into the belly, and wept. I told him that no great discovery was ever made without one hole in it, and that the belly could be mended, and it was. That viol sold to a gentleman of Gray’s Inn who said that it had a very particular sound, which it had.
+
+  I had a lady in the shop in the spring who sang a long note over the instrument as it lay in its case, to see what it would do. It answered her, very faintly, from the dark of the case, like a servant repeating an order in the next room. She declared she had never been so flattered in her life. She did not buy, but she told three friends who did.
+
+  Of price. A viol d’amore of my making is four pounds, and the case a pound more, and the bow ten shillings, though I make a bow only for those who have never owned one. I am told that a Frenchman at Southwark sells a plain viol for less, and that it will not answer a child in a nursery. I do not undersell. I would rather be dear and answered.
+
+  Of what I will not make. A gentleman of the Temple desired a viol with twelve wires beneath, and another with twenty, that it might sing as a whole chamber. I told him that a thing which answers everything answers nothing, and that a room full of voices is a mob. He went to a joiner, and I hear the joiner has the instrument yet, unfinished.
+
+  Of the keeping of the wires. They rust in a damp winter, and must be wiped with a dry rag of soft linen on the first fine day, and the case lined with baize against the weather. Wire that is rusted will answer, but it will answer sourly, like a man contradicted before breakfast. I do not allow the damp to come near my own.
+
+  Of this treatise. It is sold at my shop for sixpence, and the money goes to the paper, which has risen. I have set it down plainly, as a maker and no philosopher, and the gentlemen at Oxford may take from it what they like without asking leave. If any reader find a fault in it, he may come to the Sign of the Bass-Viol and say so, and I will give him a chair.
+marginalia:
+  - hand: green
+    after_paragraph: 10
+    text: "Carry it on its own. Anything loose on the floor follows it about."
+  - hand: flett
+    after_paragraph: 12
+    text: "Nobody bows it, and it sounds because another string sounded near it. That has been my whole keeping. I never heard the note that set me going, only my own answer, in pencil, every time. It was enough to be tuned to it."

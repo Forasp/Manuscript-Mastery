@@ -1,0 +1,78 @@
+schema: 2
+id: a-description-of-the-kingdom-of-burgundy
+kind: book
+status: draft
+title: "A Description of the Kingdom of Burgundy, for Gentlemen Travelling"
+title_original: "Description du royaume de Bourgogne, pour les gentilshommes voyageurs"
+spine: "BOURGOGNE"
+author: "Jehan de Mouchy, herald of Ghent"
+date: { year: 1621, display: "Ghent, 1621" }
+
+stratum: 2
+divergence: { year: 1477, point: "Charles the Bold wins at Nancy and lives; the lands of Burgundy are made a kingdom between France and the Empire." }
+class: 9
+division: 50
+mark: MOU
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [17, 11, 1.6]
+  mass_kg: 0.22
+  binding: "each book an octavo in red morocco, the boards tooled at the corners in gilt with the briquet of Burgundy, fire-steels and flints striking sparks, and a gilt fillet round the edge; gilt edges; the book number in arabic on a small gilt plate at the head of the spine"
+  cover: "Rich red morocco with a fine pebbled grain, a little rubbed at the edges. In each corner a gilt device of two crossed fire-steels shaped like a B, with a flint between them and tiny gilt sparks flying out. A single gilt rule frames the board. The page edges are gilt and catch the light. A small gilt plate at the head of the spine carries the book number in arabic."
+  condition: sound
+  colour: "red"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: map-gallery
+tells: [imprint-wrong]
+
+text: |
+  To young gentlemen about to make the round of the Kingdom, the herald of Ghent sends this little book, which will tell you where to go, what to pay and what to wear, and what not to say. The Kingdom runs from the Saône to the sea. You will want three months, good horses and a modest opinion of yourself, of which you may leave the last at Dijon.
+
+  Dijon is the court’s summer seat, and the oldest of the King’s cities. You will be shown the palace, the tombs of the dukes at the Charterhouse, and the mustard, in that order. Go down to Beaune for the wine and the hospital, which is roofed in coloured tiles and is the handsomest place in Christendom to be ill.
+
+  From Dijon to Nancy is four days with good horses. At Nancy, by the bridge, you will be shown the field where the old Duke beat the Swiss and the Lorrainers in the snow, and again by every innkeeper in the town, each of whose grandfathers was there. Pay for one telling only.
+
+  Of inns. The best in the southern lands are at the sign of the Fire-Steel, which is the King’s badge and therefore on every second door, and at the Three Kings, which is not. Ask for a room at the back, away from the yard and the carters. A clean sheet costs a patard extra, and the herald judges it the best patard a young gentleman will spend in Burgundy.
+
+  Of money. The King’s florin is good in every province, which is more than can be said of the Emperor’s, and the patard and the gros are good in most. Change at the counters of the Lombards at Bruges and Antwerp, and never at an inn, where the rate is made by whoever is hungriest. Carry your reserve in a belt under the shirt, and your small coin in a purse you do not mind losing.
+
+  ---
+
+  Nancy is the hinge of the Kingdom, joining its southern lands to its northern, as the old Duke intended when he took it. The Lorrainers have been Burgundian for a hundred and forty years and still speak of their own dukes on feast days. Let them. Admire the Grande Rue, and do not ask where the old ducal palace went.
+
+  North from Nancy the road climbs into Luxembourg and the Ardennes. The King’s posts are every four leagues, with fresh horses at a fixed price, which is posted on the stable door and is not the price. Tolls are taken at the bridges of the Meuse at Namur and Dinant. Keep small coin. Keep your temper.
+
+  Brussels is the King’s city of business, where the Chamber of Accounts sits, and the councils, and a great many men in black who will be civil to you if you have a letter. Have a letter. The tapestries are the best in the world, and the merchants will tell you so before you have asked the price.
+
+  From Namur you may go down the Meuse by the passage-boat to Maastricht, two days if the water is kind. The boat leaves when it is full, and it is full when the boatman says. Take a book, a cushion and a cheese, in that order of importance, and do not sit on the side nearer the bank when the towing-horses are changed.
+
+  East of Nancy the Kingdom’s march runs along the Vosges, and beyond them the Emperor’s lands begin. At the bridges the Emperor’s officers wear hats very like the King’s officers’ and are not the same men. Show your pass to both. Do not ask at either whose is the hill between them: the herald once did, and was given a long and affectionate answer in two tongues.
+
+  ---
+
+  The court passes the winter at Ghent, in the Prinsenhof, which is large, cold and full of lawyers. The Ghenters are proud and know their rights, and have twice told the King so with pikes. Do not call them subjects to their faces. Call them burghers, and buy something.
+
+  If you are fortunate you will see the knights of the Golden Fleece at table, on the feast of Saint Andrew. They sit by order of their election, wear the collar of fire-steels and flints, and are served in silence. You will stand at the wall with the other young gentlemen. You will not speak. You will remember it all your life, and be insufferable about it.
+
+  Of dress. At Dijon a young gentleman wears black, trimmed to the colour of his father’s purse. At Ghent he may wear what he likes if it is warm. On any day when a knight of the Fleece is present, wear nothing that glitters, since the knights have the collars and do not care to be outshone by a boy with buttons.
+
+  Of servants. Take one, who knows the roads and the prices, and pay him a little above the custom, so that he is not tempted below it. A Burgundian lackey will argue with an innkeeper on your behalf for an hour and return, flushed, with a lower price and a worse room, which is the whole art. Dismiss any who recommend one inn too warmly. They are paid by the inn.
+
+  From Ghent go to Bruges, which is quieter than it was, and to Antwerp, which is louder. At both you may buy maps of the Kingdom, of which the Antwerp ones are larger and the Bruges ones more correct. The herald recommends a Bruges map, folded small, and carried in a coat with a good inside pocket.
+
+  ---
+
+  At dinner, you will be asked about France. Say very little. The King of France is the King’s cousin beyond the Somme, and the towns on the Somme are Burgundian, and have been since the old Duke’s day, and are spoken of in Paris with feeling. Praise the French cooks. Say nothing about the Somme.
+
+  Speak French at court and Flemish in the towns, or at least try, which the Flemings will forgive more readily than French spoken loudly. In Dijon, praise the wine. In Ghent, praise the cloth. In Nancy, praise the old Duke. You cannot praise him too much in Nancy, and nobody there has ever tried.
+
+  Of the seasons. Travel between April and September. In winter the roads of Luxembourg close with snow, the Meuse freezes at Namur so that the toll-keepers collect on foot, and the court is at Ghent, where there is nothing to see but lawyers. The herald has made the round in January and does not recommend it, though he met a very agreeable bishop.
+
+  Of what to bring home. Take Dijon mustard in small stone pots, which the customs-men at the Somme bridges open with great interest; a Bruges map; a Ghent hood against the damp; and a flask of Beaune, if you can bear to carry it. Bring nothing from Nancy. You will already have paid enough there, and the innkeepers do not give a receipt for snow.
+
+  On your way home, stop at Nancy again. The innkeepers will show you the field a second time, for the same money. Pay it. Ask them about the snow. They will tell you it fell for Burgundy that night, and you will find, on the bridge in the cold, that you are half inclined to believe them.

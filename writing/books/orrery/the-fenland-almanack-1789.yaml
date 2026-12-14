@@ -1,0 +1,52 @@
+schema: 2
+id: the-fenland-almanack-1789
+kind: book
+status: draft
+title: "The Fenland Almanack for 1789"
+spine: "FENLAND ALMANACK 1789"
+author: "A Lover of the Fens"
+date: { year: 1789, display: "Wisbech, 1789" }
+
+stratum: 0
+class: 5
+division: 35
+mark: FEN
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [15, 9.5, 0.6]
+  mass_kg: 0.04
+  binding: "a stab-stitched almanac of twenty-four pages in a wrapper of coarse buff paper, uncut at the foot"
+  cover: "A small, thin almanac in a wrapper of coarse buff paper, printed in smudgy black: THE FENLAND ALMANACK, for the Year 1789, and a woodcut of a drainage mill standing over a ruler-straight cut, its sails at a slant. PRICE SIXPENCE in the lower corner. Fen damp has foxed the paper with rust-brown spots, and the wrapper has curled a little, like a dry leaf."
+  condition: worn
+  colour: "buff"
+
+length: fragment
+yield: { read: 1, shelve: 1 }
+teaches: [orrery:almanacs-shelved]
+teaches_at: { "orrery:almanacs-shelved": 8 }
+puzzles: [orrery.turning]
+room: orrery
+tells: [imprint-checks]
+
+text: |
+  **The Fenland Almanack**, for the Year of our Lord 1789. Calculated for the Meridian of Wisbech, by a Lover of the Fens. Printed and sold by T. Gedney, in the Horse-Fair, Wisbech.
+
+  **NOVEMBER hath XXX Days.**
+
+  *Martinmas*, the 11th. Servants hired at Wisbech and at March. Pay your Drainage Tax before the Waters rise.
+
+  *Weather.* If the Ice will bear a Duck before Martinmas, it will bear nothing after but Slush and Muck.
+
+  *Eels.* They run on the dark Nights of the Moon. Set your Grigs in the Lodes.
+
+  *Banks.* Walk them at every Spring Tide this Month, and by Daylight.
+
+  *An old Saying.* ’Twixt Sun-set and Candle-light, say the old Fen-men, the Year turns over in its Sleep.
+
+  *To the Reader.* Do not burn this little Book at the Year’s End. Almanacks belong together, Reader, on one Shelf, Year after Year, so the Year can find itself.
+marginalia:
+  - hand: owner
+    after_paragraph: 4
+    text: "*(Brown ink, in a farmer’s hand:)* Ice bore 20th Novr. Skated to Upwell & home by Starlight."

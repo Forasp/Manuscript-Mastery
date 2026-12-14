@@ -1,0 +1,86 @@
+schema: 2
+id: of-the-robes-worn-at-the-feasts-of-the-city
+kind: book
+status: draft
+review: [greek-reader]
+title: "Of the Robes Worn at the Feasts of the City: a Book for the Tailors of the Mese and Their Customers"
+spine: "ROBES"
+author: "Theophylaktos Rhaptes, master tailor of the Mese"
+date: { year: 1664, display: "Constantinople, 1664 (the year 7172 from the Creation)" }
+
+stratum: 2
+divergence: { year: 1453, point: "The last assault on Constantinople fails in May 1453; the siege is lifted, and the Empire of the Romans endures." }
+class: 3
+division: 90
+mark: RHA
+form: ""
+
+language: greek
+physical:
+  dimensions_cm: [20, 14, 0.9]
+  mass_kg: 0.16
+  binding: "twenty-three books in boards covered with crimson silk, a border of small gold roundels round each front, the silk worn through to the board at the corners; ROBES in gold on the spine, and the part number in arabic on a small plate at the head of the spine"
+  cover: "A slim book covered in crimson silk with a soft sheen, the colour deep and warm, with a border of small gold roundels stamped all round the front like a hem. The silk has worn through at the corners to the pale board beneath, and along the lower edge a few threads have lifted. A tailor’s chalk mark, faint and white, crosses one corner. ROBES in gold on the spine."
+  condition: worn
+  colour: "crimson"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: hearth-hall
+tells: [imprint-wrong]
+
+text: |
+  *To the tailors of the Mese, my fellows of the guild, and to their customers.* This book is for both: so that the one may know what the law allows, and the other may stop asking for what it does not. Written by the Milion, in the year 7172 from the Creation.
+
+  Purple is not a colour. It is a prohibition. Never let a customer tell you his crimson is only crimson; hold it to the door at noon, and if there is blue in it, cut him something else. I have seen a man fined for a hem. He said it was the light. The Eparch said it was the hem.
+
+  The law allows every rank its colours, and the tailor must know them better than the customer, who will always remember his rank one step higher. Measure the office before you measure the man. A protospatharios does not become a magistros by growing stout.
+
+  ---
+
+  *Of the dyes.* Crimson is from the kermes; scarlet is from the kermes with more patience; blue is from woad. The purple of the shell is the Emperor’s alone and is sold by nobody to anybody, and a dyer found with a vat of it has a great deal to explain to the Eparch’s officers.
+
+  *Of the City’s birthday.* In May the City keeps the day of its founding. Every soul who owns a good robe wears it, and every soul who does not comes to us the week before. In that week no tailor of the Mese goes to bed, and the apprentices sew with their eyes shut.
+
+  Make something the customer can walk in from the Forum of Constantine to the Hippodrome in the May heat. Not heavy silk. Not wool, whatever his mother says. Linen under, light silk over, the hem high enough for the dust, which in May is a guild of its own.
+
+  *Of measuring.* Measure with a knotted cord, never with the eye, and write the knots down before the customer has finished explaining himself. A stout man asked to hold his breath will hold it for the length of one measurement and let it out with the cloth in your hand, so measure a second time while he thinks you are done. I allow a finger’s breadth for dinner and two for ambition. The customer will always say he has not changed since his betrothal.
+
+  *Of caps.* A man’s rank sits highest on him, and so the cap is the first thing the Eparch’s officers read. The tall felted caps are for the magistrates and the low round ones for the clerks, and I have seen a clerk stuff his with wool for a month to be mistaken for the other. He was mistaken, and fined, the same afternoon. Make the cap the height the law allows, and the customer will forgive you in a year.
+
+  ---
+
+  *Of the race-days.* At the Hippodrome the factions still race, and a man in his faction’s colour is making a declaration. Ask before you dye. I once made a merchant of the Phanar a cloak of blue, and he wore it to the races not knowing, and came home at dusk embraced by four thousand strangers and robbed by one.
+
+  For the races I make plainer robes, in colours that declare nothing: undyed silk, a brown, a grey that no faction has ever wanted. My customers say these are dull. I tell them that a dull robe comes home from the Hippodrome on the man who wore it there.
+
+  *Of weddings.* A bride’s gown is made in her mother’s house and argued over by every woman of the family, and the tailor’s part is to hold the pins and agree with whoever is paying. Leave room at the waist for the feast, which lasts three days. Nobody was ever married in the gown first measured.
+
+  *Of furs.* Furs come down from the north in the autumn ships, and the wearing of them is ruled as strictly as silk: sable for the great, fox for the middling, lamb and cat for the rest. The tailor who sews a fox collar on a lamb coat insults both the customer’s modesty and the Eparch’s patience. Winter in the City is damp more than cold, and a lined robe of plain wool does better than any fur. I have told this to a hundred customers, and a hundred have bought the fox.
+
+  *Of shoes.* The red boot is the Emperor’s, and none of that red is made in the Mese, though the cobblers will tell you a good deal about it. A young man once brought me a pair of shoes dyed with madder and asked whether they were red. I said they were brown in the shade and a matter for the Eparch in the sun. He went and stood in the shade for the rest of the week.
+
+  *Of apprentices.* An apprentice serves seven years: the first to sweep, the second to thread, the third to hold, the fourth to be shouted at, and the rest to learn what the shouting was for. The guild forbids striking a boy on the head, and I have never needed to, a long look being lawful and more effective. They come to the door at twelve, with their mothers, and leave at nineteen, with their opinions.
+
+  *Of the guild’s own dinner.* Once a year the master tailors of the Mese dine together in the guild-house, and the apprentices wait on us, and for that one evening nobody is permitted to talk of cloth. We talk of nothing else. The wine is paid out of the fines, which is the guild’s notion of justice and mine of economy. The year the Eparch’s deputy came, he wore a robe I had made, and sat through the whole evening being looked at.
+
+  ---
+
+  *Of silk and the Eparch’s rules.* Buy your silk from the guild’s silk-merchants, under the Eparch’s seal, and from nobody else, however charming. The seal is lead, on the bale. A bale without one came off a ship by night, and so will you come off the guild’s roll, if you cut it.
+
+  *Of envoys.* The embassies come to the City dressed for their own weather and are received in ours. A Muscovite envoy arrived one May in sables to the ankle and stood through his audience like a stove. We were sent for, and lent him a robe of plain white silk, which he wore home to Moscow.
+
+  The Venetians come dressed correctly, which is worse: they have been studying us. The bailo’s secretary had himself measured in my shop for a robe of exact rank, and sent it home to be copied. The copy came back to the Mese next spring, cheaper, with sleeves.
+
+  *Of gold thread.* Gold thread is bought by weight from the goldsmiths’ row, weighed twice in the shop and once in the street, and the embroideress is paid by the weight she brings back. A woman of the Mese once worked a collar so close in gold that it stood up unsupported, and the customer could not turn his head. He said it was the finest work he had seen. He wore it to the one feast of the year, turned like a statue, and was envied.
+
+  *Of the Eparch’s inspection.* Twice a year the officers come through the Mese with their rods and their little books, and open the bales, and look at the hems, and ask the apprentices what they are paid, to which every apprentice has been taught the answer. They are not unkind. They are thorough, which is worse, and they have a way of lifting a sleeve that makes a whole shop examine its conscience. The shop is open again before the dust of their going has settled.
+
+  ---
+
+  *Of the Venetian sleeves.* They were wide to the floor, slashed, and lined in a second colour, and every young man of the Mese wanted them. The guild ruled them foreign. The young men ruled the guild old. The Eparch said that he would think about it.
+
+  On the day, half the procession wore Venetian sleeves and half the guild’s, and by the Forum of the Ox a young man in sleeves trod on the hem of a young man without, and words were said, and then sleeves. The Eparch’s men parted them. Nobody was hurt but the silk.
+
+  The Eparch ruled after: sleeves to the wrist, lined in one colour, the width at the tailor’s discretion. My discretion is that a sleeve should not reach the dust. The young men call me old. They still come to me the week before the City’s birthday, and I still do not go to bed.

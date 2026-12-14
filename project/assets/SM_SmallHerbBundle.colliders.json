@@ -1,0 +1,71 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_SmallHerbBundle_0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.247415,
+        0.098311,
+        0.081232
+      ],
+      "pos": [
+        0.004029,
+        0.102703,
+        -0.078228
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_SmallHerbBundle_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.228641,
+        0.098233,
+        0.071991
+      ],
+      "pos": [
+        0.015554,
+        0.299404,
+        -0.076754
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_SmallHerbBundle_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.125582,
+        0.097739,
+        0.021897
+      ],
+      "pos": [
+        0.007633,
+        0.49652,
+        -0.079471
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

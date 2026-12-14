@@ -1,0 +1,80 @@
+schema: 2
+id: a-survey-of-the-stars-over-the-hall
+kind: book
+status: draft
+title: "A Survey of the Stars Seen from the Roof of the Hall, One Night"
+title_original: "Descriptio stellarum a tecto aulae visarum"
+spine: "STELLAE"
+author: "The Exchequer of the Unending Survey"
+date: { year: 1618, display: "Westminster, in the Survey’s 533rd year" }
+
+stratum: 4
+class: 3
+division: 40
+mark: LUX
+form: ""
+
+language: latin
+physical:
+  dimensions_cm: [33, 22, 7]
+  mass_kg: 6.5
+  binding: "four lead-cased ledgers, oak boards sheathed in sheet lead folded and hammered over the edges, each on two iron rings; the lead plain and dull, with nothing on it but the word and the numeral; stamped STELLAE, with the volume numeral punched small beneath; the four alike in every way"
+  cover: "A plain lead-cased ledger, dull grey, unmarked but for its stamping, lying square on the floor of a bay. Stamped in the front board in square capitals: STELLAE, and a small numeral beneath. Nothing else: no scratch, no dent, no ornament, as if the clerks who cased it had nothing to add. The dust on it lies level and dark."
+  condition: sound
+  colour: "lead grey"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: immovable
+    trigger: carry
+    ends: counter:levitate
+    note: "Starlight on a roof, entered as it landed. The stars were far off. Their entries are here, and the roof groaned."
+yield: { read: 3, shelve: 1 }
+room: lead-stack
+tells: [immovable]
+
+text: |
+  **A SURVEY OF THE STARS SEEN FROM THE ROOF OF THE HALL, ONE NIGHT.** Taken by four clerks of the north side, by order, upon the leads of the Hall of the Exchequer at Westminster.
+
+  On the leads of the Hall, the night after Martinmas, clear, no wind. Of the stars that could be seen: entered by their light, as it came down upon the leads, since the Barons have ruled that the stars themselves lie outside the realm.
+
+  Of the ruling: that a star holds no land in England, owes no service and pays no geld, and is not the king’s; but that its light, coming down upon the king’s lead, is in the realm from the moment it arrives, and what is in the realm is entered.
+
+  Of clerks: four, sent up by the roof stair with four empty ledgers, rolled up the ramps, and one shaded lantern, lit from a candle at the stair foot. The lantern was shaded so that its own light should not be entered among the stars’, which the Barons had foreseen.
+
+  Of the light, its colour: white, the most of it; some yellowish, as a candle seen far off; one star reddish, which all four clerks agreed on; and one bluish, which two agreed on and two did not, so that it is entered twice, once as blue and once as white, with the disagreement.
+
+  Of the light, its trembling: every star trembled as if it were cold, though the clerks were colder. Each clerk entered the trembling of the stars he had, so long as he looked at them; and when he looked away to dip his pen, that he had looked away.
+
+  Of the light, its arrival: it came down upon the leads without any sound and was entered arriving; and arrived again, and was entered again, there being no end to its arriving so long as the night stayed clear. The clerks remarked that it was like entering rain, but drier, and slower to fill a leaf.
+
+  Of names: the clerks named those they knew by the names the clerks of the Hall have always used. The Wain, of which the Hall is fond, a wain being the one thing in it that never needs unloading. The Pole star, which the north side of the Hall holds to be its own, and the south side lets it.
+
+  Of the clerks’ thoughts, looking up, entered by one another as the Instructions allow: that it was cold; that the stars were very many; that the Hall was small beneath them; that the light falling on the leads of Westminster was falling also on the leads of every church and barn in England, and on its clerks there, up on their roofs tonight entering it.
+
+  Of a cloud: toward morning a cloud came over from the river and covered the half of what could be seen. The cloud was entered, being inside the realm. The light behind it was not, having not arrived. The clerks waited, and entered the waiting, and the cloud went on toward the City.
+
+  Of the leads: they groaned under the night’s ledgers at about the second hour, and again before dawn, the ledgers having come up empty and being by then full. The master carpenter was sent for, and came up with his coat over his shirt, and said the roof would bear it till daylight, and was entered saying so.
+
+  Of the cold: a frost came down on the leads before the second hour, and the lead went white and then hard, and each clerk entered the frost on his own side of the roof as it reached his stool. Their breath smoked in the shaded lantern’s glow. The wells of their pens were kept under their arms, and the clerks entered that the pens were warm there, which the Instructions had not foreseen.
+
+  Of an owl: it came over the ridge of the Hall at the first watch, grey, without any sound, and settled on the far gable and looked at the clerks for some time. It is entered, and its breath, which smoked a little too. It flew when the cloud came over. The south side, who were not there, will enter it again from the north side’s leaf, with thanks.
+
+  Of a bell: the bell of the Abbey sounded across the yard, and was entered sounding, and the sound arriving on the leads, though the Barons’ ruling covers light alone and the sound is only entered as a courtesy to the Abbey. No hour is entered with it. The clerks lost count of the strokes, and entered that they had lost count, which is permitted.
+
+  Of the lantern: toward the middle of the night a clerk’s hand slipped upon the shade, and the lantern’s own light fell for a breath upon the leads. It is entered, as the Instructions require, and entered as not a star’s. The clerk begged its pardon, and the pardon is entered, and the light, being the Hall’s own, did not reply.
+
+  Of the view below: the clerks looked down once, over the parapet, and entered what lay there, which was already entered. The river with its lights. The wherries drawn up at the stairs. The roofs of the Abbey, pale with frost. A watchman going along the wall with a lantern of his own, and the watchman’s clerk behind him, ledger on his arm, entering him. The four clerks entered the pair of them and looked up again.
+
+  Of the dark between: between the stars is the dark, and the dark brings nothing down upon the leads, which the senior clerk held to be an entry like any other. The Instructions bid a clerk who finds nothing to enter that. So the clerks entered the nothing between the lights, a patch at a time, and no clerk was heard to complain of it, since it was the lightest work of the night.
+
+  Of supper: a basket was sent up the roof stair at the middle of the night by the kitchen, with bread, a cold fowl, a hard cheese and a flask of the Hall’s small beer. The kitchen boy who brought it stood at the stairhead too frightened to come out. The basket is entered, and the boy, and what was eaten, and the crumbs, which fell upon the leads in the starlight, and are entered falling.
+
+  Of the ropes: the four clerks were bound by a cord about the waist to the great chimney of the north side, as the master carpenter had required, and each could go so far as his cord and no farther. They found that the north-east clerk and the south-west clerk could not reach each other’s ledgers. They entered it, and agreed to be civil across the gap.
+
+  Of the Hall’s cat, which came up the roof stair on her own at the third watch, and walked the whole length of the leads as though the stars had been put there for her. She sat down on the senior clerk’s open ledger and washed. She is entered, and her breath, and her washing, and the starlight on her back, which is the only entry in the night that the clerks agreed was better than the stars.
+
+  Of a light on the leads that was not a star’s: a late candle in a window of the Abbey dormitory, across the yard, shone up and lay for a little on the north gutter. It is entered, since it fell on the king’s lead, and entered as not a star’s, and the clerk who first saw it was commended for noticing. The candle was put out. The clerk entered that it was put out, and the dark where it had been.
+
+  Before dawn the four ledgers were rolled down the ramps of the roof stair, a clerk at each corner, and taken to the north side, and four clerks of the south side went up in their place with four more. At daylight the stars could no longer be seen, and that is entered, as the Instructions require.

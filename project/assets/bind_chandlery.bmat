@@ -1,0 +1,31 @@
+{
+ "bmat": 1,
+ "base_color": [
+  1,
+  1,
+  1
+ ],
+ "base_maps": [
+  "bind_chandlery_00.jpg",
+  "bind_chandlery_01.jpg",
+  "bind_chandlery_02.jpg",
+  "bind_chandlery_03.jpg",
+  "bind_chandlery_04.jpg",
+  "bind_chandlery_05.jpg",
+  "bind_chandlery_06.jpg"
+ ],
+ "atlas": [
+  4,
+  2
+ ],
+ "atlas_pad": 4,
+ "regions": [
+  "bind_bands",
+  "bind_numerals"
+ ],
+ "wrap": "clamp",
+ "metallic": 0.0,
+ "roughness": 0.755,
+ "sheen": 0.533,
+ "sheen_tint": 0.561
+}

@@ -1,0 +1,82 @@
+schema: 2
+id: charts-of-the-western-coasts
+kind: book
+status: draft
+title: "Charts of the Western Coasts, with the Pilots’ Descriptions"
+spine: "WEST COASTS"
+author: "The pilots of the western shore"
+date: { year: 642, approx: true, display: "the western shore, about the 690th year of the Fire; the last copy" }
+
+stratum: 4
+class: 9
+division: 80
+mark: WES
+form: ""
+
+language: pyre-script
+physical:
+  dimensions_cm: [42, 20, 3]
+  mass_kg: 1.4
+  binding: "a pilots’ book, tall and narrow, of heavy paper sewn into boards covered in slate-blue cloth gone grey at the edges, with folded charts in brown and blue ink bound in between the descriptions, soundings in small figures, WEST COASTS lettered on the spine; the boards charred black at every corner, the folded charts burned to lace along their folds and glowing, a smell of smoke and something like tar"
+  cover: "A tall, narrow book in boards of slate-blue cloth worn grey at the edges, made to lie open on a chart table. From its fore-edge the corners of folded charts stick out, drawn in brown and blue ink with tiny figures of soundings and the wavering line of a coast. WEST COASTS is lettered down the spine. Every corner of the boards is charred black, the folds of the charts are burned through to a fine lace that glows red at every hole, and a smell of smoke and tar hangs about it."
+  condition: worn
+  colour: "slate blue"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: hot
+    trigger: carry
+    ends: counter:douse
+    note: "Too hot to hold, and it smells of tar and smoke: the hand lets go at once, and it lies where it falls. Douse it, and it can be carried."
+yield: { read: 4, shelve: 1 }
+room: ash-stack
+found_in: map-gallery
+tells: [hot]
+
+text: |
+  *From the Cape of Gulls to the Haven of Oaks, as the pilots of the western shore sail it, by day.* Round the Cape of Gulls and stand off two cables, for the Teeth lie under water a cable out and show only at the lowest tide. Then the coast runs low and sandy.
+
+  **The Teeth.** A line of low rocks a cable out from the Cape of Gulls, under water at every tide but the lowest. The pilots watch the gulls: when the highest rock shows, the gulls stand on it in a row, and when the gulls are gone the rock is under, and so are the rest. Pass them to seaward, and do not trust the gap between the second and the third, which looks wide and is not.
+
+  **The Long Sand.** Nothing to steer by but a white farmhouse on a hill, which shows four leagues off in clear weather and not at all in haze. The bottom shoals evenly, sand all the way: ten fathoms a league off, six at half a league. Keep in eight.
+
+  Do not try the Long Sand in haze, nor late in the day. If the haze comes down, anchor where you are; sand holds well, and the haze lifts by noon in every season but the low river’s. The people of the farmhouse will not row out, and have nothing to sell.
+
+  **The Grey River.** The bar at the mouth moves. Its channel is marked by two pines on the hill to the north: from the south they stand as one tree, and when they open and show two, you are in the channel. Cross at the top of the flood, never on the ebb.
+
+  Inside the bar, anchor in four fathoms off the reed beds on the south bank, in good mud. Water can be had at the spring above the ford; fill there and not from the river, which is foul. The river people sell goats and a hard white cheese, and are honest.
+
+  **The Red Wall.** North of the Grey River the coast rises into red cliffs for half a day’s sail, with twenty fathoms a cable off and no bottom beyond. When the tide changes, the current sets hard onto the cliffs. Keep a full league off, and do not be tempted in.
+
+  **The Stair in the Red Wall.** Midway along the cliffs a ravine cuts down to the water, and in it a stair of rough steps, cut by the cliff-people, who come down at dead low tide to gather shellfish. No boat can land there in any swell, and the pilots do not try. If you see people on the stair, raise a hand, and keep your league. They raise a hand in return.
+
+  **The Bay of Mussels.** A wide bay with a beach of fine grey sand, good shelter from the south and none from the west. Anchor in the south corner, in five fathoms. Do not go ashore at the north end: the sand there looks firm, and takes a man to the knee.
+
+  **The Mussel-pickers.** At the south corner of the Bay of Mussels the beds lie dry at the low springs, and the pickers come out over the sand in flat boats and on foot. They will sell a basket for a copper, and tell you the state of the sand for nothing, which is worth more. Believe them about the sand at the north end; they do not go there.
+
+  **The Horns.** Two islets of black rock off the bay’s north point, with a clear passage between, six fathoms deep and a cable wide. Take it only with the tide under you. In summer the north wind sets against it every afternoon, so take the passage in the morning, or not at all.
+
+  **The Long Cape.** A low cape running far out, with a race off its point at every change of the tide, steep seas even in a calm. Wait for slack water at the anchorage on its south side, six fathoms, sand over rock; arm the sounding-line with tallow, for the rock lies close under.
+
+  **The Stakes.** Between the Long Cape and Sheep Head the fishermen set lines of stakes on the flats, three or four cables long, with a rag on the end of each. Run along the outside of the stakes and never across them. A pilot who cuts a line will be shouted at, and will deserve it, and at night the stakes cannot be seen at all, which is another reason not to be here.
+
+  **Sheep Head.** A round grassy headland with a fishing town on its north side and a small harbour behind a stone mole, dry at low water. Enter at half flood or better. Water, bread, cordage and a carpenter are to be had; the town is glad of ships, and charges for it.
+
+  **The Black Rocks.** North of Sheep Head, a day’s sail of broken black rock with no landing anywhere, the swell breaking at the top of every beach. There is nowhere to go ashore and nothing to go ashore for. Keep two leagues off, and leave Sheep Head at first light.
+
+  **The Weed Banks.** In the shoal places a league off lie beds of long brown weed, which come to the surface at low tide in great mats. A boat under oars fouls in them; a boat under sail goes through them slowly and sadly. Take them as a sign of shoal water and steer for the clear green. In haze they are a good mark, for they show dark when nothing else shows.
+
+  **The Chalk Head.** A tall white headland, the best mark on this shore, which shows eight leagues off and looks, from the south, like a sail. Under its north side lies the best anchorage north of the Grey River: eight fathoms, shelter from every wind but the east, which here is seldom.
+
+  **The Stream under the Head.** On the north side of the Chalk Head a stream comes down a gully to the beach, clear and cold and sweet. Fill your casks at the stream itself, above the beach, and not from the pool at its foot, where the sheep drink. The sheep are the shepherd’s and the stream is no one’s, and the shepherd will wave you to it if he sees you.
+
+  **The seasons.** In the season of the high river the wind is steady from the north and the sea easy; the passage north is slow and the passage south quick. In the season of sowing the westerly gales come, two or three together. The pilots are ashore by then, and so should anyone be.
+
+  **A note on the soundings.** Every sounding in this book was taken at half-tide, with a line of hemp marked at each fathom with a knot of leather, and was written in the book the same day. Where two pilots gave two soundings, the lesser is set down. Where they disagreed about a day-mark, the book says nothing, and you must ask at the nearest town.
+
+  **The Narrows.** Beyond the Chalk Head a long island lies along the coast, with a channel of four to six fathoms between, a league wide at the south and a cable at the north. The flood runs north through it and the ebb south, strongly. Go with the flood, and keep the island side.
+
+  **The Weirs.** On the island shore of the Narrows are fish-traps of woven withy, set in rows along the beach, which stand dry at the ebb and under at the flood. Keep the island side, as the Narrows say, but a long cable off, where the traps end. The islanders are poor, and a broken trap is a bad year for a family. If you have fouled one, put in and pay; the pilots always have.
+
+  **The Haven of Oaks.** At the north end of the Narrows, a deep inlet among oak woods, with water, timber and good holding, where the pilots end their course. Beyond it the coast runs on north, steep and empty, and they do not sail it. What lies past the last headland, this book does not say.

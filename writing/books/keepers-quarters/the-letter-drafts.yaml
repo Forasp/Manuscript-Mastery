@@ -1,0 +1,66 @@
+schema: 2
+id: the-letter-drafts
+kind: document
+status: draft
+review: [orcadian-reader]
+title: "Three Drafts of a Letter"
+spine: ""
+author: "Morgan Flett, the Eleventh Keeper"
+date: { year: null, display: "the Margin, house-year 56 of the Eleventh Keeping" }
+home_slot: keepers-quarters.sea-chest
+carryable_in_pocket: true
+
+language: english
+physical:
+  dimensions_cm: [25, 20, 0.1]
+  mass_kg: 0.02
+  binding: "none: three loose sheets, two of a thin ruled paper and one of heavy cream laid paper, the same as the finished letter’s, held at one corner by a bent brass pin; written in soft pencil, with much crossing out; the house’s open-hand watermark on the laid sheet"
+  cover: "Three sheets pinned together at the corner, the top one thin and ruled and crowded with pencil, whole lines struck through with a single firm stroke. Near the head of each sheet, after the word Dear, a neat hole in the paper about one name long. The three holes are exactly the same size and shape, as if made by the same blade, though no two of them line up."
+  condition: sound
+  colour: "off-white and cream"
+
+length: fragment
+drop_cap: false
+yield: { read: 2, shelve: 0 }
+clues: [C-03]
+puzzles: [keepers-quarters.sea-chest]
+room: keepers-quarters
+
+text: |
+  *House-year 56. On the ruled paper first.*
+
+  ~~To the keeper after me,~~
+
+  Dear {cut},
+
+  ~~The house is yours from today. Below is a list of what wants doing first, in order:~~
+
+  No. Not any keeper. You.
+
+  ---
+
+  Dear {cut},
+
+  This is for the keeper who writes in green. ~~I ought to tell you why I think it should be you. I have followed your hand for fifty-odd years, from the oil to the seventh step, and somewhere along the way I stopped following it for the help and began to~~
+
+  *too much.*
+
+  ---
+
+  *On the good paper.*
+
+  Dear {cut},
+
+  This is for the keeper who writes in green. I have been writing to you for more than forty years without knowing your name. The house won’t let me have it. ~~Please come.~~ Come anyway.
+
+  When you have read this, go looking for the door. You will find it.
+
+  You may find some disorder. I expect to be leaving in a hurry.
+
+  We shan’t meet. ~~I wish~~ I am sorry about that.
+
+  Yours, ~~ever,~~ with every confidence,
+marginalia:
+  - hand: flett
+    after_paragraph: 6
+    text: "Every time I write Dear, the house takes what comes after it. I never put anything there for it to take."

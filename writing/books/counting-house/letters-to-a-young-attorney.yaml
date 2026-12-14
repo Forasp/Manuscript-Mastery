@@ -1,0 +1,75 @@
+schema: 2
+id: letters-to-a-young-attorney
+kind: book
+status: draft
+title: "Letters to a Young Attorney Going the Western Circuit, from an Old One Who Has Stopped"
+spine: "CIRCUIT"
+author: "Walter Jago, attorney, of Truro"
+date: { year: 1788, display: "Truro, 1788" }
+
+stratum: 0
+class: 3
+division: 10
+mark: JAG
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [18, 11, 2]
+  mass_kg: 0.3
+  binding: "black calf, plain, the boards a little warped, a red morocco label on the spine; CIRCUIT in gilt on the label, and the part numeral in roman on a small plate at the head of the spine"
+  cover: "Plain black calf over thin boards that have warped a little outward, as if the book had been read in a damp inn and dried by the fire. No tooling on the front at all. On the spine a small red morocco label, lettered CIRCUIT in gilt, and above it a small plate for the part numeral. The edges of the leaves are faintly grey with road dust."
+  condition: worn
+  colour: "black"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: counting-house
+tells: [imprint-checks]
+
+text: |
+  *Truro, the 3rd of March, 1788.* My dear Richard, your aunt has your letter from Winchester by her plate and reads me the parts about the judges’ procession. I want the parts about the business. You are an attorney now, admitted and sworn, and you ride behind the judges, not with them. Remember the difference at the inns, where it is charged for.
+
+  Never let a client see you count the fee. Let him count it on the table, and look out of the window while he does. A tinner who has counted out his own guineas believes in his case; one who has watched you count them believes only in you, and will blame you at Bodmin for anything the jury does.
+
+  Keep your day-book as though the judge might ask for it tomorrow, and your tongue as though he never would. An entry made on the evening of the day is evidence; an entry made at the quarter-day is memory. I have seen a good bill of costs thrown out at Launceston because the figures were in two hands, and the judge could not be brought to believe that both were the same man’s.
+
+  *Truro, the 11th of March.* A word on your clerk, since you ask whom to take. Take a boy who writes a fair hand and holds no opinions, and give him yours afterwards, as many as you can spare. Mine, Tregenza, copied for me eleven years, and could read a bad hand upside down across a table in a poor light, which has won more causes than any speech at Bodmin. Pay him at the quarter-day and not at the year’s end, and he will stay to be paid.
+
+  *Truro, the 20th of March.* You ask how to brief counsel at Launceston, since counsel will not take instruction from an attorney. Quite right; he takes it from the brief. So put into the brief everything you would tell him if he would listen, and put the point that wins on the third page, where he will think he found it himself.
+
+  I forgot to say that counsel’s clerk must be paid, and separately, and with a coin that he can see. The barrister’s fee goes in the brief; the clerk’s half-crown goes in his hand. A brief that arrives without it lies at the bottom of the pile until the Assize is over, and counsel is surprised, afterwards, at how little he was told. I do not say it is just. I say it is Launceston.
+
+  ---
+
+  As to inns. At Exeter take a room over the yard and not the street; the street has the trumpeters. At Launceston the judges have the best house and the Bar the next, and you will lie where you can. I once slept on a settle beside a man indicted for sheep-stealing, who was acquitted on the Thursday and lent me his comb.
+
+  At Bodmin dine with the Bar mess if you are asked, and pay your share without reading the bill. A man who reads the bill at the Bar mess is never asked twice, and a man who is never asked twice is never briefed. The wine will cost you a guinea; the introductions are worth a hundred, and the Bar will not remember that you paid.
+
+  *Truro, the 2nd of May.* You complain that your fisherman of St Ives has paid you in pilchards. So he paid me, for thirty years, and his father paid my master. A hogshead of good pilchards in October is worth more than the fee, and given with more feeling. Sell them at Penzance or eat them. Do not refuse them.
+
+  If a tinner sues a tinner, send him to the Stannary court and be glad; the vice-warden knows a lode from a lawsuit, which the assize does not. But if a tinner sues a gentleman it will go to Bodmin, and you must explain a mine to twelve farmers from the east of the county who have never been under the ground.
+
+  Talk to the farmers who are to sit, before the trial, in the street, about their crops and not about your cause. I do not say to tamper with them, which is a felony, and which I have never done. I say that a juryman who knows your face from the market on a Saturday is slower to think that you are lying on the Monday. And lend him your cloak if it rains, but not twice.
+
+  *Truro, the 24th of May.* You are asked to draw wills, and I am glad of it, for a will is the one document in which an attorney may be of use to a man who is not yet in trouble. Draw a short one. A will of three skins of parchment is a will of three lawsuits. Name the heir by his name and again by his relation, so that a cousin of the same name from Probus does not appear at the funeral, and read the will aloud to the testator before both witnesses, since a man who has heard his will does not afterwards say he did not mean it.
+
+  ---
+
+  *Truro, the 9th of June.* You heard Wheal Agnes and Wheal Speed spoken of at dinner by a man who said he had won it. Nobody won it. It never came to court. The two mines lie side by side in the parish of Gwennap, the bound between their setts runs down from grass at a slant nobody agreed on, and a good lode ran under both.
+
+  Agnes said Speed had driven through the bound and was taking her tin. Speed said the lode had turned and was his. Both captains would swear to anything. I was for Speed. I proposed, before anyone went to Bodmin, that both captains and I go down to the sixty-fathom level together with one candle, lit from the lantern at the shaft head, and see.
+
+  We went along Speed’s drive with the water to our shins and the candle held low between us. At the end of it the flame leaned away from us, steady, toward the face of the rock. A flame leans to a draught, and a draught wants a hole, and the only hole there could be went into Agnes. Speed’s captain looked at it a long time and said, ‘Well, there ’tis.’
+
+  ---
+
+  It was settled that night in the count-house at Agnes, over the account dinner, by the two pursers and me: a sum for the tin taken, and a new bound cut in the level, and nobody went to Bodmin at all. My client lost, and paid. He sent me a cask of ale every Christmas after, for losing him a lawsuit more cheaply than anyone in Cornwall could have won it.
+
+  *Truro, the 14th of July.* Your first client from the packets, a master who wants his freight from a merchant at Lisbon, is a good beginning, and I am glad it is not a will. Write to the merchant in plain English and keep the copy. A letter that has been answered is half a judgment, and one that has not is the other half. Send it by the packet that sails from your own harbour, which he will therefore trust, and send the copy to your client, who will think you have done more than you have.
+
+  Ask the master also for the bill of lading and the charter-party, and put both under your own lock. An attorney whose client keeps the papers in his own chest has a client who may change his mind about the facts. You will find that a captain remembers a voyage a good deal better on a Monday than on a Friday, and that a bill of lading remembers it the same on both.
+
+  *Truro, the 1st of August.* That is the whole of my advice, and you may have it in a line. Settle in a parlour anything that can be settled in a parlour. A court costs more, takes longer, and is decided by men who were not there. A parlour has a fire, a decanter, and the two men who were. Your fees will be smaller and your clients longer.
+
+  You write from your own office at Falmouth that you have stopped being frightened of the judges and begun being frightened of the juries. Good. That is the right order. I have stopped going the circuit, and I go down to the quay at Truro in the mornings and watch the barges unload, and I find I listen for the trumpeters all the same.

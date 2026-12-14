@@ -1,0 +1,82 @@
+schema: 2
+id: the-morning-book-of-the-letter-lodge-2
+kind: book
+status: draft
+title: "The Morning-Book of the Letter-Lodge at Vienna, Kept by Its Under-Clerk, Part II"
+title_original: "Morgenbuch der Briefloge zu Wien"
+spine: "MORGENBUCH"
+author: "Ignaz Wöllersdorfer, under-clerk of the Lodge"
+date: { year: 1760, display: "Vienna, 1760" }
+
+stratum: 0
+class: 4
+division: 50
+mark: WOL
+form: q
+
+language: german
+physical:
+  dimensions_cm: [31, 20, 2.4]
+  mass_kg: 0.9
+  binding: "a tall quarto in plain grey-brown pasteboard with a calf spine, the corners worn through to the board, tied shut with a faded black tape; MORGENBUCH in ink on a paper label, and the volume numeral (II.1 to II.19) in roman on a small plate at the head of the spine"
+  cover: "A tall, plain quarto in grey-brown pasteboard, rubbed pale in a broad band where a forearm has lain across it, and spotted near the lower edge with small dark flecks where a fast pen has shaken. The corners are worn through to the board. A calf spine, dry and cracked. A faded black tape crosses the fore-edge to hold it shut. A paper label on the spine, inked: MORGENBUCH."
+  condition: worn
+  colour: "grey-brown"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-morning-book-of-the-letter-lodge, index: 2, of: 4 }
+room: cipher-cabinet
+tells: [imprint-checks]
+
+text: |
+  *The morning-book of the Lodge, the second book, 1760, kept by Ignaz Wöllersdorfer, lately carrier, now copyist. Of the copying.*
+
+  Monday, the third of March. Moved from the carrying to the copying table, at a rise of forty gulden a year. Herr Kofler, who has read aloud to the copyists for twenty years, says I write fast enough and badly enough to be useful. He means that a fair hand is a slow one. Upstairs, he says, they want the words, not the penmanship.
+
+  How it is done. The opener lays the letter flat under two rulers. Herr Kofler reads it at the pace of a man walking, and two of us write the same pages at once, and the better copy goes up. We do not stop for a word we cannot make out. We write down what it looks like, and set a small cross over it, and go on.
+
+  Thursday. A wool merchant of Leipzig writes to his brother here every week about the price of wool, and has for six years. We copy him every week. Nobody upstairs has ever asked for him. I begin to think we copy him the way a household goes on winding a clock it no longer looks at, because the house would feel wrong without it.
+
+  ---
+
+  Thursday, in April. The wool merchant of Leipzig has written that wool is up a kreuzer, and I was moved more than I can account for. His brother here has not answered for three weeks, and I find I am anxious for the brother. Herr Kofler says it is the first sign of a good copyist, that he begins to care about the people he is not supposed to know.
+
+  Friday. Herr Kofler has a cough, and reads with a handkerchief to his mouth, so that the Saxon letters arrive a little damp. We copy them as we hear them. A good deal that reads curiously in the bag, Herr Gstettner says, is only the handkerchief.
+
+  Saturday, in May. The room is shut and the windows closed, for fear of a draught lifting a letter from the table, and we copied all day in a heat like a bakehouse. I wrote four hours with my sleeves pinned up and my cuffs in my pocket. Herr Direktor, passing, said nothing, but at four he had a jug of small beer brought up from the porter’s lodge, and charged it, I am told, to the Emperor’s candles.
+
+  ---
+
+  Tuesday. A letter from Hamburg in a hand so small that Herr Kofler passed it to me, my eyes being the youngest at the table. A widow, writing to her son, a lieutenant with the army in Saxony. Plain, every word of it. I copied it, and it went up, and it went out, and for a month I looked for his answer in the bags. It did not come through us.
+
+  Saturday. The French bags are the fattest now, since we are friends with France. Herr Direktor says a friend’s letters must be read twice as carefully as an enemy’s, because an enemy at least tells you what he wants. The French write long and cross out nothing. The Russians write short and cross out everything, and then write it again in the margin.
+
+  Monday. Married Theres Gruber at St Michael’s, at six in the morning, so as to be at the table by seven. She asked what I do at the post. I said I sort the foreign letters, which is true as far as it goes. She said it sounded dull. I said it was. She is a laundress’s daughter, and asked no more, but looked at my cuffs.
+
+  Wednesday. A record. The Saxon bag, nine letters and a packet of cloth patterns, opened, copied, sealed and out in an hour and forty minutes, the ciphered sheets upstairs in the first quarter. Herr Direktor stood behind us with his watch and did not praise us. At the door he said only: you have given the Emperor his time back. I do not know what it was worth.
+
+  ---
+
+  Tuesday, in July. We are given new quills, from a stationer in the Graben, cut slant, and they will not hold a point past the third page. Herr Kofler says that the quills of his youth were better, and the geese. I cut mine myself at the fifth page and Herr Gstettner’s at the sixth, and the one is as good as the other.
+
+  Thursday, in September. A new boy has been put to the carrying, and I was told to show him the round. He asked what was in the bags. I said paper. He asked what the paper said. I said I had not the least idea, and he looked at me as though I had said that I did not know my own name.
+
+  ---
+
+  Friday, in October. Our army and the Russians have been in Berlin, and are out of it again, and we knew both from the bags before the gazettes had either. We do not know it, I mean, as the men upstairs know it. We know it the way a postman knows a house has had a death: by the black edges, and by how many letters there are.
+
+  Monday. My copy and Herr Gstettner’s of the same letter were so alike, side by side, that Herr Direktor could not choose between them, and sent up both. The man in the brown coat at the head of the stair looked at the two, and then at me, and I believe he smiled. In eight years it is the first time I have seen him do it.
+
+  Monday, in November. Snow on the sills, and the stove lit in the copying-room for the first time since March. For a quarter of an hour the whole table smelt of last year’s wood, and Herr Kofler said it was the smell of the Lodge itself, which he has been breathing for twenty years and which he will be buried in.
+
+  Saturday, in Advent. The quarter’s pay, in the Direktor’s own hand, and a pinch of snuff from Herr Kofler, who does not take snuff and keeps it for such days. He said that a man who has copied a year without once being found out has earned a pinch. I put it in my handkerchief and gave it to Theres, who sneezed, and said it was the first present from the post that she had liked.
+
+  Wednesday, in Advent. Theres has asked me to bring a letter home, only to see what one is like. I said I could not, and she said that she knew that, and had only asked to hear me say so. We ate our soup. It is the first time in my life that I have been refused by a person for my own good, and been thanked for it.
+
+  ---
+
+  Christmas Eve, the morning only. The bags light, the letters all greetings. We copied every one, for that is the rule: a greeting may carry anything. I wrote out forty wishes for good health and a prosperous New Year in four languages, and went home at ten, and gave Theres the same wish in German, which she said was very kind of the post.
+
+  The end of the year. My hand has grown worse and faster, as Herr Kofler promised. I can write a page while it is read without hearing a word of it, which he says is the whole art. Some evenings I find sentences in my head that are not mine, from Leipzig, from Hamburg, from Parma, and I do not know where to put them back.

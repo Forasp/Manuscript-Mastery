@@ -1,0 +1,85 @@
+schema: 2
+id: the-day-book-of-j-l-favre-stationer
+kind: book
+status: draft
+title: "The Day-Book of J.-L. Favre, Stationer, at the Sign of the Quill"
+title_original: "Journal de J.-L. Favre, papetier, à l’enseigne de la Plume"
+spine: "FAVRE"
+author: "J.-L. Favre, stationer"
+date: { year: 1816, display: "Geneva, the rue de la Cité, 1816 (a late copy)" }
+
+stratum: 4
+class: 3
+division: 35
+mark: FAV
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [31, 20, 2.6]
+  mass_kg: 0.85
+  binding: "a stationer’s day-book of twenty-three quires in quarter calf over red marbled boards, his own stock, with his printed ticket pasted inside the front board (the sign of the Quill, rue de la Cité); sales on the left of each opening, stock on the right, in a neat dry hand; FAVRE lettered on the spine; each volume a quire, numbered at its head"
+  cover: "A tall day-book in quarter calf over red marbled boards, the very pattern of the month-diaries on his own shelves, only bigger and much more used: the calf rubbed pale along the joints, the marbling worn to brown where a cuff has rested on it every day of a long year. FAVRE in plain gilt capitals on the spine. Inside the front board, his printed ticket, a quill in a little oval. A rime of frost-white bloom along the edges, thick and even, that does not melt."
+  condition: worn
+  colour: "red marbled"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: recursive
+    trigger: carry
+    ends: counter:fasten
+    note: "Put it down and it is back where you lifted it, behind the counter. Fasten it, and it stays put."
+yield: { read: 3, shelve: 1 }
+room: loop-stack
+found_in: scriptorium
+tells: [recursive]
+
+text: |
+  *Day-book of J.-L. Favre, stationer, at the sign of the Quill, rue de la Cité. Sales on the left; stock on the right.* **Monday 1 January.** Shut, for the étrennes. Took the shutters down at noon all the same and sold two pocket-books to a gentleman who had forgotten his nephews. He forgets them every year, and I sell him the same two.
+
+  **Tuesday 2 January.** Stock, the first morning: every shelf as full as it was, every quire I sold last year back in its place, and the drawer as it stood. I have stopped counting it. It counts the same. Quills, Dutch, cut and uncut; ink in stone bottles; wafers; foolscap; the month-diaries, ruled and dated, a shelf to each month.
+
+  **Wednesday 10 January.** Sealing-wax, red, a stick, to the porter of the Hôtel de Ville, who says the official letters want the good wax and the good wax wants a stationer who will not cut the price. I did not cut it. He paid with the smile I get from the Chancery and the pastor and no one else, the smile of a man who has been served in the same way by the same hand for many years.
+
+  **Saturday 6 January.** Sold: a January to the widow Duc; quills; a quire of foolscap to the notary’s clerk. The clerk asked if the foolscap would keep. I said nothing keeps, but foolscap keeps better than most, until the New Year. He bought two quires.
+
+  **January.** Copybooks to the schoolmaster of the Madeleine, for children who know their letters better than he does by now. He says they want the copybooks all the same. A child likes a clean page. So does a stationer, and so, I find, does a schoolmaster.
+
+  **February.** Sold: a February to Madame Sautter, who writes her household in it. She knows the sums before she does them, the bread and the wood and what the girl was paid. She says she writes them down so that she knows the month has happened. I had not thought of it so. I wrote down that she said it.
+
+  **Saturday 3 February.** A box of black wafers to the clockmaker in the rue des Granges, who seals his bills with them and says no debtor can mistake the colour. An English lead pencil to a young surveyor, who cut it in three to make it last him up the Salève. I told him it would not last. He said he knew.
+
+  **March.** Ink: more sold this month than last, and the post office busy. The young people write their letters and send them, and the letters are read. A clerk of the Chancery told me the trick of it at my counter: the New Year takes the paper, not the reading. He bought sealing-wax on the strength of it.
+
+  **March, later.** Slates and slate-pencils for the infant school in the Cité. The mistress counted the pencils twice and then once more, and had me set the coppers in a column. She says children break a pencil to see the white inside, and she has stopped minding, and I keep three dozen in the drawer for the purpose.
+
+  **April.** Sold: a March, late, to an old gentleman of the rue des Granges who wished to write up the month already gone. I let him have it at half the price. He said it was the only month he could be sure of. I believe he has it nearly right by now.
+
+  **Friday 3 May.** A ream of grey wrapping-paper to the baker of the Molard, who has used no other these thirty years, and a ball of twine. He asks every spring whether the price of paper is going to come down, and I say it is a very patient price. He laughs, and we both know the answer, and neither of us will be the first to say it.
+
+  **May.** Cut quills all one morning for the boys of the Collège, who will cut their own badly by Thursday and be back for mine. The geese are the same geese, and so are the quills. A stationer gets to know a goose.
+
+  **June.** Rain. Paper damp all through the stock, as every June. I have learned to carry the good paper upstairs in May and leave the foolscap to take its chance. The foolscap does not mind. Sold little but ink, which rain has never yet discouraged.
+
+  **July.** Sold: a July to the widow Duc. She buys every month of the year, as she does. I asked her why she will write in a book the New Year takes. She said it was not the book she wanted but the hour of an evening with a pen. I would sell that, if it came in quires.
+
+  **Saturday 13 July.** Rain, and nothing in the shop but the sound of it. Sold a stick of sealing-wax to a lady who had come in to be dry and was ashamed to leave without buying. I wrapped it as if it were a jewel and she carried it out like a flower. Stock: the damp has got into the lower shelf, and I have moved the quires up one.
+
+  **August.** A ream of white paper to a young man of the rue Verdaine, to write his play in. He has written it every year, and better each time, and says it is now very good. His mother hears it read each winter and says so too. Nobody else will hear it. He paid for the best.
+
+  **September.** The Collège opening: slates, copybooks, ink-horns, and a hundred small wants. A boy came in with his mother and chose for himself, very carefully, the copybook with the narrowest margin, and his mother paid without a word. The schoolmaster of the Madeleine says it is the best week of the year for the trade and the worst for his temper.
+
+  **October.** Account-books to the vintners of the quarter, though the vintage is the same small sour vintage. A man must have somewhere to put his figures, and likes to see them come out as they did last year. They always do. He is comforted, and I am paid.
+
+  **Saturday 12 October.** Pounce and blotting-sand, a dozen papers of it, to the notaries of the rue de la Cité, who all ran out at once. A notary without sand is a man with wet signatures, and he will not wait. They paid in the afternoon, one at a time, as if to see who would be last.
+
+  **Saturday 30 November.** Sold: a November, late; a December; quills; red wafers; a quire of letter-paper to the pastor’s wife, who writes to her sister at Neuchâtel every week of the year and has never missed one.
+
+  **Monday 2 December.** A pocket-slate to a child who stood on a box to see over the counter. She had her money in a knotted handkerchief, and counted it out in sols, and made it up with a button. I took the button, and gave her the slate and a pencil, and the box is still by the counter in case she needs it again.
+
+  **December.** The Escalade: sold out of coloured paper to the children for their masks, on the same morning as ever. One small girl paid me in chestnuts. She has paid me in chestnuts every year, warm from the brazier at the corner, and I have never yet asked her for sols.
+
+  **Monday 23 December.** The étrennes trade: pocket-books, penknives, a pair of silver pencils to a father who would not say whom they were for. Every counter in the street is covered in paper and string. I sold the last of the red ribbon at noon and shut for half an hour to eat, with the sign turned, and nobody minded.
+
+  **Saturday 28 December.** Sold: foolscap to the notary’s clerk, who asked, as he asks, whether it would keep. I said, as I say, that foolscap keeps better than most. Stock: as it will be. The shop warm, the stove drawing. People will still write on something, whatever becomes of it, and I am glad of the trade.

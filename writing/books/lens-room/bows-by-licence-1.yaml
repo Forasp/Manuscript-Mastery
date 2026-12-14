@@ -1,0 +1,80 @@
+schema: 2
+id: bows-by-licence-1
+kind: book
+status: draft
+title: "Bows by Licence: the Day-Books of the Rainbow Clerk to the Somerset Weather Licensing Board, Part 1: 2136, the First Year at the Desk"
+spine: "BOWS"
+author: "Ruth Venner, rainbow clerk, Taunton"
+date: { year: 2136, display: "Taunton, 2136" }
+
+stratum: 3
+divergence: { year: 2058, point: "Weather becomes something that can be ordered, and so something that can be bought and licensed." }
+class: 6
+division: 55
+mark: VEN
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [24, 15, 1.2]
+  mass_kg: 0.3
+  binding: "the first of three slim ledgers in boards of grown leather dyed a soft violet, the front stamped in white with the Board’s plain arc; ruled leaves in a quick clerk’s print that lies a little differently at each reading; BOWS in white on the spine, and the volume number (1.1 to 1.19) in arabic on a small plate at the head of the spine"
+  cover: "A slim ledger in boards of grown leather, soft violet, with a faint living grain like the skin of a plum and a little give under the thumb. A single plain arc is stamped in white across the front, low, like a bridge seen from a long way off. A paper label at the foot, typed: R. VENNER · 2136. One corner is puckered, as if the book was once left out in a shower."
+  condition: sound
+  colour: "violet"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: bows-by-licence, index: 1, of: 3 }
+room: lens-room
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  *Day-book of the rainbow clerk, Somerset Weather Licensing Board, Taunton. 2136. R. Venner.* I came to the desk in January from the Rain Section, where I licensed showers for six years. A bow is not weather. The Board licenses the shower in front and, where it is ordered, the clear hour behind. The rainbow clerk works out where the two will meet in the eye.
+
+  *12 January.* First rule. The bow stands opposite the sun, forty-two degrees out from the shadow of your own head. If the sun is higher than forty-two degrees, the bow is under the ground, and no shower in the county will raise it. Most of my refusals are this rule. Most of my letters explain it.
+
+  *3 February.* Second rule. Everyone sees their own bow, round the shadow of their own head, so two people a field apart see two bows a field apart. The Board has settled this by licensing the shower and leaving the bow to whoever is standing in the right place. On paper, the right place is me.
+
+  ---
+
+  *20 March.* Application from a man at Bishops Lydeard for a bow over his neighbour’s house. I wrote that his neighbour, under it, would see no bow over his own roof at all, only one further off, over the next farm, since a bow goes with the eye. He replied that this was satisfactory. Refused, on grounds of taste.
+
+  *14 April.* Refused: a bow over the church at Milverton at noon on Midsummer Day. The sun stands too high in June; a bow at noon would be under the ground. I offered the bride seven in the evening, when the sun is low behind the church and the bow stands over the hill in front. She took seven.
+
+  *2 May.* A school sports day at Wiveliscombe, a bow over the finishing tape. Granted, with a letter to the head that every child will see the bow over a different part of the field, and the winner of each race will see it straight ahead. She wrote back that it was the first fair prize the school had ever given. Shower at three on the scale, at half past five.
+
+  *18 May.* A farmer at Cheddon Fitzpaine asked for a bow over his orchard in blossom week, to go on the label of his cider. Granted for the evening of the 21st, with the sun low in the west behind him and the shower out over the Levels. I wrote that the label must show the bow without the farmer in front of it, since a bow is centred on the shadow of whoever holds the camera. He has ordered a second shower to be safe, which I did not advise.
+
+  ---
+
+  *30 May.* Weddings pay only for the shower, since under the Handbook no licence is needed for sun at a wedding. So the wedding bow is the cheapest on the books, and in May the desk does nothing else. A wedding at Wellington asked for a double. I granted the first bow and wrote that the second comes if the drops and the sun agree, and is not mine to promise.
+
+  *16 June.* An application from the night men at the pumping station at Westonzoyland, who work the pumps from dusk to dawn and have never seen a licensed bow, every bow being by day. Could they have one at night? I said I would find out. The Board’s unlicensed series has a file of 2117, a bow over Bridgwater at night that nobody ordered. I have read it. It is still open.
+
+  *24 June.* The fair at Crewkerne has paid in advance for a shower and a bow on each of its three days, which is the first time I have known a town do it. Between ten and two the sun will stand too high for any of them. I have sent the fair a table of hours: a bow at eight in the morning and after six at night, and none between, whatever is paid. The stallholders have written that they will keep to the table, as the sun does.
+
+  *1 July.* A bow at night is a moonbow. It wants the moon nearly full and low, under forty-two degrees, a clear sky behind and a shower in front. It is faint, and to the eye it is white: the colours are there, but too dim for us. The Board has never licensed one. Nobody has asked before.
+
+  *28 July.* A complaint from a woman at Norton Fitzwarren about the dark patch of sky between a bow and the fainter one outside it. She says the Board has let the weather go dim there. It is not a fault; the sky between the two bows is darker than the sky round them, and always is, and I know no rule against it. I sent her a drawing. She replied that she preferred the sky as it was.
+
+  ---
+
+  *9 August.* Refunds this month: four. A cricket match at Taunton bought a shower over the Quantocks and a clear hour behind, and got the shower, and a cloud over the sun that nobody had ordered and nobody could find. Refund of the clear hour, not of the shower, which came. The club secretary says he will write to the Board. They all do.
+
+  *5 September.* The top class at a school in Bruton wrote to ask why the colours always come in the same order, red outside and violet within. I sent them the order on a card and the reason in two sentences: the drops bend the red least. They wrote back that the card is wrong, since their bow had a wide green band and a thin red one. In a fine shower it will have. The bands follow the size of the drops, and the Board licenses the shower, not the drop.
+
+  *30 September.* Harvest suppers: eleven granted in one week, each with a shower at the end of the day. A bow stands in the east only when the sun is in the west, and in autumn the sun goes lower and sets earlier every week. By the end of October no committee will see a bow at the supper hour, only a shower and a sunset. I must tell eleven committees so, and have drafted the letter once.
+
+  *23 October.* The night men’s moonbow, worked out. A full moon in summer, when the moon runs low; a clear sky to the south of the pumping station and a shower to the north, after midnight. The weather-wrights say they can do the shower. They cannot promise the sky. I have put it in for next June.
+
+  *11 November.* A woman at Combe Florey wrote that she had two bows over her pond one morning and paid for one. The second crossed the first, with its feet in a different place. It is made by sunlight coming up off the water before it reaches the drops, and it is the pond’s, and ambient, and she owes nothing for it. I told her so, and that it is rare, and that she should fetch the neighbours.
+
+  *2 December.* The first winter application I have had, and so far the only one: a woman at Wiveliscombe wants a bow in the garden at noon for her mother’s ninetieth. In December the sun at noon is only fifteen degrees up, so the bow will stand about twenty-seven degrees above the horizon, low and wide, a little under three fists at arm’s length. Granted, with a warning that the light is gone by half past three. She has asked for the clear hour as well, and I have told her it will be short.
+
+  *20 December.* Granted this year, ninety-four bows; refused, thirty-one, nineteen of them for noon. In winter the sun is low enough for a bow at any hour of the day, and nobody wants one. The desk is quiet. I have the night men’s letter on the wall above it, where I can see it while I explain the noon rule to June.
+variants:
+  - paragraph: 5
+    text: |
+      *14 April.* Refused: a bow over the church at Milverton at noon on Midsummer Day. The sun stands too high in June; a bow at noon would be under the ground. I offered the bride seven in the evening, when the sun is low behind the church and the bow stands over the hill in front. She took half past six.

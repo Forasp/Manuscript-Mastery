@@ -1,0 +1,59 @@
+schema: 2
+id: a-letter-baked-by-accident
+kind: book
+status: draft
+review: [assyrian-reader]
+title: "A Letter from Karum Kanesh"
+spine: ""
+author: "Iddin-Adad, a merchant of Assur"
+date: { year: -1890, display: "Kanesh, c. 1890 BCE", approx: true }
+
+stratum: 0
+class: 9
+division: 47
+mark: IDD
+form: t
+
+language: old-assyrian
+physical:
+  dimensions_cm: [6, 5, 2]
+  mass_kg: 0.07
+  binding: "none: a small pillow-shaped letter tablet of fine clay, written close on both faces and round the edges in Old Assyrian cuneiform; still half inside its clay envelope, which is impressed with a cylinder seal and broken away down one side; the whole fired hard and reddened by a house fire"
+  cover: "A clay tablet no bigger than a palm, rounded like a small cushion, fired a patchy brick-red and smoke-black. A thin outer shell of clay, the envelope, still clings to one half of it, rolled all over with a tiny seal design of figures in a procession; the other half has broken away, showing close lines of very small wedge-shaped writing on the letter inside. One corner is blackened as if it lay against a burning beam."
+  condition: worn
+  colour: "brick red and smoke black"
+
+length: excerpt
+drop_cap: false
+yield: { read: 2, shelve: 1 }
+room: tablet-vault
+tells: [imprint-checks]
+
+text: |
+  Say to Bēlatum: thus says Iddin-Adad.
+
+  The tin came: two talents under your seal, with the donkeys of Ali-ahum. The seals were whole.
+
+  The textiles: your fourteen sold first and best. The three from your sister are thin. The Anatolians rub the cloth between finger and thumb before they say a word. Tell her so, kindly.
+
+  The silver goes to you with the next caravan, under my seal. Puzur-Anum still owes me ten shekels. If he says he has paid, ask him to say it before witnesses at the gate. He will remember otherwise.
+
+  The caravan of Ali-ahum came into the karum after more days on the road than the drivers will admit to. Two of the donkeys were lost on the pass to the cold, and the guide says it was the cold’s fault and not his. I have put the loss to the caravan’s account, as the custom is, and not to yours. If anyone at Assur says otherwise, send him to me.
+
+  Cloth is dear this season. The Anatolians want the fine make and will not look at the coarse, whatever you tell them it cost to weave. Six of your fourteen went to a man of the palace, who paid in silver by the shekel and counted it twice himself. Palace men are polite by trade, and I took his politeness as I took his silver.
+
+  The palace takes its share of the cloth at the gate, as it always does, and more when it can. This year the man at the gate took two pieces from the fine lot and gave me a tablet to say so. I have kept the tablet in the jar with the seals. If anyone says in Assur that I sold two pieces and did not pay for them, show him this letter, and I will bring him the tablet.
+
+  I have taken the room above the one I had, because the house I share in the karum is full of other men’s donkey-feed. The roof is thick with earth and does not leak. At night the dogs of our street bark and the dogs of the next street answer them. Nobody here complains, so I do not either.
+
+  A second matter of debt. Shu-Hubur took cloth on credit last year and owes me sixteen shekels of silver for it. He says he will pay at the festival, and I have said I will keep the festival at his door until I am paid. Ennum-Ashur and Amur-Ishtar heard him promise it, and I have asked them to say so if he remembers otherwise.
+
+  Tin is cheap at Kanesh this spring, because three caravans came together and the buyers from the river towns have been waiting for them. I have sold none of yours at the price. It lies in the storeroom behind the door, with your seal on every pack, until the price comes up. The next caravan brings less, and the buyers will have no more to wait for.
+
+  The men of the karum sat in assembly the day after the caravan and wrote to the City Hall at Assur about the road-tax. I put my name to the tablet with the rest, and the writing took two days, because each man wanted his own sentence in it. Whatever the City Hall answers, I will tell you what I can before the autumn.
+
+  Greet the household. Greet the neighbour who watches our gate, and the old woman at the corner who sells onions, whose onions I miss; the onions here are small and have opinions. Tell your sister I have not forgotten her. Tell no one anything else.
+
+  Do not sell the house. I will come home with the autumn caravan, and we will eat on the roof.
+
+  *It was never sent. It lay in the house at Kanesh, sealed and waiting for the caravan, when the house burned, and the fire that took the house baked the letter hard enough to last.*

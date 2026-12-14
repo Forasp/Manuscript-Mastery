@@ -1,0 +1,77 @@
+schema: 2
+id: the-treasurers-book-of-the-theatre-royal-at-norwich-1
+kind: book
+status: draft
+title: "The Treasurer’s Book of the Theatre Royal at Norwich, for Three Seasons, Part I: Season the First, Of the Nightly Receipts"
+spine: "TREASURER"
+author: "Samuel Plumstead, treasurer to the Norwich Company of Comedians"
+date: { year: 1771, display: "Norwich, 1771" }
+
+stratum: 0
+class: 7
+division: 70
+mark: PLU
+form: q
+
+language: english
+physical:
+  dimensions_cm: [33, 21, 2.5]
+  mass_kg: 0.95
+  binding: "a tall quarto account-book in brown sheep, the spine patched with red leather where it split, the leaves ruled in red for boxes, pit, gallery and the half-price, a corner of each board worn round by a thumb; written up nightly in a small square hand; TREASURER in gilt on the spine, and the volume numeral (I.1 to I.19) in roman on a small plate at the head of the spine"
+  cover: "A tall, plain account-book in brown sheepskin gone soft and dark with handling, the lower corner of the front board worn quite round where a thumb has opened it every night. The spine has split and been patched with a strip of red leather, brighter than the rest, with TREASURER in rubbed gilt across it. A ring-shaped stain on the front board, the size of the foot of a pewter candlestick."
+  condition: worn
+  colour: "brown"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-treasurers-book-of-the-theatre-royal-at-norwich, index: 1, of: 3 }
+room: little-theatre
+tells: [imprint-checks]
+
+text: |
+  *The book of the Treasurer of the Theatre Royal, Norwich, for the winter season of 1771: what came in at the doors night by night, and what went out at the week’s end. Written up in the office by the box door, after the house is out, by Samuel Plumstead.*
+
+  Monday. A tragedy, and a farce after. Boxes four pounds four, pit six pounds ten, gallery three pounds. Half-price at the third act, one pound four, all of it from the inn across the way, which empties at nine. Candles, nineteen shillings. The tragedy cost more to light than the farce made.
+
+  How the money comes in. Boxes at three shillings, let ahead by Mr Utting at the box-book, who writes the names on slips and pins them to the box doors. Pit at two shillings and gallery at one, taken at the doors by the money-takers in exchange for a tin check, which is given up again inside. At the end of the night the checks are counted against the money. They never agree.
+
+  ---
+
+  Tuesday. A comedy, and a pantomime after. The gallery full to the rafters and the pit thin. The weavers have had work this month, the worsted masters having orders from Lisbon, and when the looms are busy the gallery is busy. Gallery four pounds sixteen. I have told the Manager to pray for the Portuguese.
+
+  Wednesday. An assembly next door at the Assembly House, and the boxes empty for it: one pound ten, from three aldermen’s wives who had not been asked to the assembly and wished it known that they did not care. They sat at the front of the box all evening, where they could be seen from the street door. They did not care very much.
+
+  Thursday. The half-price. Any person coming in after the third act pays half: boxes one and six, pit a shilling, gallery sixpence. The town calls it a bargain and the players call it a robbery, because the half-price comes in noisy in the middle of the speaking and sits down on the best of the tragedy. I call it one pound four.
+
+  ---
+
+  Friday. Bad money. Two shillings that bent between the teeth, a Birmingham halfpenny, and a brass button, which I believe was honest and in a hurry. The money is counted in the office by one candle, lit from Ben Wyer the lamp-man’s taper on his way down to the stage. Ben says counting by one candle is why the money never agrees. He may be right.
+
+  Saturday. The week’s reckoning. Receipts for the six nights, eighty-one pounds three and six. The nightly charge of the house, at twelve pounds the night, seventy-two pounds. Over, nine pounds three and six, out of which the salaries are to be paid. They are not, in full. The Manager has gone to his dinner.
+
+  Monday. The Mayor’s bespeak. His Worship bespoke the new comedy and the farce of his choosing, and the boxes were taken for the Mayor’s party and paid for by the Mayor’s clerk at the box-book in advance, in gold, with the air of a man paying for a horse. Receipts, thirty-eight pounds. The best night since Christmas. The Mayor slept through the farce.
+
+  ---
+
+  Wednesday. Snow. The roads from the villages shut, and the house nearly empty. Pit seventeen shillings, gallery nine. The players played it all, every line, to eight-and-thirty people and a woman selling oranges, and the comedy was better than it has been all season. I do not understand players. I put down eight-and-thirty.
+
+  Friday. The officers of the West Norfolk bespoke the house, and came in their regimentals, and took the boxes and paid for them, which the Manager had not dared to hope. They asked for a farce with a soldier in it. There was none. Mr Spink played a footman as a sergeant, and they cheered him and stood the band a supper.
+
+  Thursday. The Freemasons bespoke the house, and came in their aprons, in procession from their lodge, and took all the boxes and half the pit. Receipts thirty-one pounds, paid in advance by their treasurer, a tallow-chandler who counted it twice and signed for it in a fine round hand. They stayed for the farce, and sang a song at the end that was not in the bill, and the Manager has not complained.
+
+  Monday. A Benefit, for a player, a Mr Frayne, who has been with the company twenty years and plays the old men. Benefits are the player’s own: the house takes its nightly charge, and he takes what is over, from his own tickets, which he sells at the door of every shop in the city. He took twenty-six pounds, of which the house had twelve and he fourteen. He stood the company a supper with the fourteen, and the Manager sighed.
+
+  Friday. Assize week, and the judges in the city, and the whole county come to town on business and with money in its pockets. The boxes were full from the first night, and the pit overflowed to the stage, so that the players had to play in a space no bigger than a hearth-rug. Receipts, ninety-four pounds for the six nights, the best week of the season. Mr Utting was twice asked to find seats that were not there.
+
+  A word on the free list. Every night the doors pass in the Mayor’s officers, the beadle, the watch, the printer and the two gentlemen who write of us in the Norwich paper. By my count that is nine persons a night, at an average of a shilling and a half, or a hundred pounds in a season. I have told the Manager. He says it is cheap for the notices.
+
+  Tuesday. Rain. The whole of the gallery came in wet, and the house smelt of it, and the steam from the gallery rose in the light of the great lustre to the ceiling and hung there like a cloud. The pit was a third full. I do not complain of the weather, which brings us more than it takes away, for people in the rain want somewhere to be.
+
+  Thursday. A theft. A purse was taken in the pit during the second act of the comedy, a gentleman’s, containing two guineas and a watch-key. The constable was called for, and came, and walked the pit with a lantern and the gentleman, and found nothing. The gentleman asked for his money back out of the house’s receipts. I said it was against the rules, and gave him a free ticket.
+
+  Saturday. The week’s charges. Candles, five pounds fourteen, and with them the snuffers’ wages. The carpenter, the scene-man, the prompter, the doorkeepers, the band. Of the salaries of the players, which are the Manager’s own, I cannot write, not being allowed to see them. I put down the sum he gives me. It is always a round number.
+
+  Wednesday. Lent, and the house shut for two weeks by the Bishop’s wish, who is said not to care for tragedy. We opened again on the Monday after with the same comedy we had closed on, and the house was fuller than at any time before the Fast, which the Manager says proves that nothing makes a man want a play like being told he may not have one.
+
+  End of the season, the last of May. Receipts for the season entered, night by night, in the columns at the left. Against them, the charges. The Manager reads the total and asks me what it means. It means, I tell him, that we have had a good winter, and that the candles had a better one.

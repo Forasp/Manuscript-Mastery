@@ -1,0 +1,85 @@
+schema: 2
+id: the-pipers-book-of-clevsin
+kind: book
+status: draft
+title: "The Pipers’ Book of Clevsin, for the Year the Latins Call 1714"
+spine: "PIPERS"
+author: "the guild of the pipers of Clevsin"
+date: { year: 1714, display: "Clevsin, the year the Latins call 1714" }
+
+stratum: 2
+divergence: { year: -90, point: "The Etruscan cities refuse Rome’s offer of citizenship and keep their league and their tongue, so Etruscan is still spoken in Tuscany." }
+class: 7
+division: 30
+mark: PIP
+form: ""
+
+language: etruscan
+physical:
+  dimensions_cm: [24, 17, 2.2]
+  mass_kg: 0.6
+  binding: "a codex in boards covered with black-stained leather, a pair of double pipes drawn crossed in red on the front, the leaves written right to left in the Tuscan letters with the headings in red; PIPERS in red on the spine, and the part numeral in arabic on a small plate at the head of the spine"
+  cover: "Stout boards covered in leather stained a dull black, the stain rubbed through to brown along the edges where hands have carried it. On the front, painted in a red that has cracked like old lacquer, two pairs of slender pipes laid crosswise, each pair splayed from the mouth like a swallow’s tail. A faint dusting of flour lies in the grain of the lower board and will not brush out."
+  condition: worn
+  colour: "black"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: music-room
+tells: [imprint-wrong]
+
+text: |
+  *The book of the pipers of Clevsin for the year the Latins call 1714, written from the right in the guild’s room over the bakers’ gate.* Here is the guild’s year: what we made, where we played, what we were paid, and what we were not.
+
+  The Greeks say we knead our bread to the pipe, and box to it, and hunt to it. Some of this is true. At Clevsin no baker opens an oven without a piper, and the bakers pay the guild by the loaf, and the bread is better for it, or at least it is never late.
+
+  The bakers’ piper goes down before dawn and plays while the dough is worked, slow at the start and quicker as the arms warm, so that the whole bakehouse kneads together. A piper of Clevsin is never hungry and seldom awake. The young ones learn at the bakers’ trough, as we all did.
+
+  ---
+
+  The boxers, once. At the games below Voltumna’s shrine some years ago a boxer of our city asked for a piper, and lost. He blamed the piper. The piper said he had played the boxer exactly as he boxed. The guild has not been asked since, and does not offer.
+
+  The boar hunt, no. In the month the Latins call June a Greek traveller paid the guild handsomely to see boars hunted to the pipe, as his books promised. Three of our best went up with the hunters into the oak woods above the lake and played until noon.
+
+  The boar did not come. The hunters ate their bread, the pipers had their fee, and the boar had, we suppose, a quiet morning somewhere else. The Greek has written in his book that the Tuscans hunt to the pipe. It is true; we did. Nothing in his book says that we caught anything.
+
+  ---
+
+  The guild has a rule that no boy may play a pipe in the street until he has played one in the cellar for a year, and the cellar is the one beneath the guild room, with a damp wall and an echo. The boys hate it. The old pipers say the damp wall is the best teacher the guild has, since it does not praise and does not forgive. A boy who comes up out of the cellar blowing clean is allowed his first coat.
+
+  The making. Our pipes go in pairs, one for each hand, cut from boxwood out of the hills by Curtun and seasoned three summers in the rafters of the guild room. Each is cut against the guild’s patterns, which hang on the wall, and bored with a heated iron, a day to a pipe and the room full of smoke.
+
+  The reeds are cut from the cane of the lake below the city in the month the Latins call October, when the cane is gold and dry at the top. They cure on the guild-room roof through the winter. Every piper cuts his own, and thinks everyone else’s are wrong.
+
+  Some of the old pipers still wear the cheek-strap, a band of soft leather over the cheeks and lips, tied behind the head. The young scorn it as Greek. But a man who has played the bakers’ dawn for forty years has cheeks like a smith’s bellows, and he is glad of the strap.
+
+  ---
+
+  The weddings are the guild’s steady money. A bride is walked from her father’s door to the husband’s with a piper in front and a piper behind, and the guild takes a fee for each, and a cake for the pair. In a good year we play thirty weddings, and in a bad one we play more, since a bad year is a good year for marrying.
+
+  The vintage is the pipers’ other season. The pickers go up the terraces above the lake before dawn with a piper, who walks ahead of the baskets, and who is fed on grapes and bread, and in the evening on wine. Some say the wine goes into the pipe, and the pipe has a drunken sound at the end of the day. A piper of the guild has never been known to miss his place for it.
+
+  A trader came in from the coast in the spring with a bag of tin and a view of the guild, and said that a pipe of bronze would last longer than one of boxwood. We said that it would, and that it would also sound like a pipe of bronze. He sold us none, and has not been back, and the guild has not discussed it since.
+
+  Our reeds are never sold, and the Latins have asked. A Latin gentleman came to the guild room in the autumn and offered a good price for a dozen of the best. The guild said that a reed is a thing a piper cuts and a piper plays, and that a reed in another man’s hand is only a bit of cane. The gentleman asked if it was a matter of mystery. We said it was a matter of cane.
+
+  The roof of the guild room let in water in the third week of the rains, over the table where the reeds are cured, and three weeks’ work was lost. The guild met, at night, among the buckets, and voted a new roof. The cost was entered in the year’s accounts with the boxwood and the iron, and a note in the margin that the roof had been promised in the year before, and in the year before that.
+
+  The Latins still send up the Tiber road for Tuscan pipers, since no feast of theirs may open without one, and they pay late. This year three of us went down in the month they call May and were paid in the month they call September, with an apology in good Latin.
+
+  The guild’s old book tells how, long ago, the Latins forbade the pipers their feast, and the pipers left the city and went to Tibur. The Tiburtines made them drunk and sent them back to the Latins asleep in carts. We tell it at our own feast, to remind ourselves that we can leave. We have not yet left.
+
+  In the spring the lyre-players of the city asked the magistrates to let them play at the wedding feasts. The guild said the lyre is a Greek thing and belongs to Greeks. The magistrates ruled that the lyre may play at a wedding after the meal, and the pipe before it and during it. Both sides think they have won.
+
+  ---
+
+  The Greek traveller of the boar hunt came back in the autumn with a second book, and a second fee. He asked this time to see the pipers play at a feast of the Twelve Cities, and we obliged. He wrote it all down, and said it was the most beautiful music he had heard in Italy. We have asked what he had heard before. He did not say.
+
+  A word on the pay. The guild is paid in bread, silver, wine and promises, and the promises are worth the least and arrive the soonest. We enter them all. In a year’s accounts the promises of the Latins make a column by themselves, and it is the longest.
+
+  For the council at Voltumna’s shrine the city sent what it always sends, and the guild sent four pipers, which is what it always sends. They played for the chariots and came home hoarse, with a Tarchnan’s wineskin they say was a gift. The guild has entered it as one.
+
+  The city’s roll enters us as *suplu*, pipers. The Latins write *subulo*, which is our word with their mouth around it. The year’s accounts: from the bakers, loaves; from the weddings and the Latins, silver, some of it late; from the Greek, a great deal. Paid out: boxwood, iron, and a new roof for the reeds.
+
+  Tomorrow before dawn a piper will go down to the bakehouse by the gate, cold and half asleep, with a reed in his mouth to soften it. The bread will come out at the proper hour. The Greeks may make of that whatever they like.

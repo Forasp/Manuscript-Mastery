@@ -1,0 +1,42 @@
+schema: 2
+id: the-shrine-plaque
+kind: document
+status: draft
+title: "The Plaque of the Shrine of the Paper Sea"
+spine: ""
+author: "The Shore-Priests of the bell-coast"
+date: { year: null, display: "the Last Ness of the bell-coast, before the drowning" }
+
+home_slot: chapel-of-rites.shrine
+
+language: drowned-tongue
+physical:
+  dimensions_cm: [30, 45, 2]
+  mass_kg: 7.5
+  binding: "none: a single plaque of pale grey slate, the letters cut deep and filled with white shell-lime, framed by a narrow border of gilt that will not keep still; two bronze pins on the back, one bent, for hanging"
+  cover: "A heavy slab of pale grey slate, chipped at one corner where it fell, with a crust of dried salt in the chip. The letters are cut in seven short lines and filled with chalky white shell-lime, in a script of rounded strokes that look like waves seen from above. Round the edge runs a thin gilt border that seems to ripple when the light moves. At the top, carved small: a cup, a little heap of grains, a square, a flame and a shut book, in a row from left to right."
+  condition: worn
+  colour: "slate grey and white"
+
+length: fragment
+drop_cap: false
+yield: { read: 1, shelve: 0 }
+teaches: [chapel-of-rites:offering-order]
+puzzles: [chapel-of-rites.shrine]
+room: chapel-of-rites
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  Here the land ends and the white begins. Lay the gifts on the stone as a ship sails, from the near water to the far white, and in no other order.
+
+  **Water**, a cupful of the sea you know, for the Grey Mother.
+
+  **Salt**, a pinch, for the Salt-Wife, who keeps what the water leaves.
+
+  **A blank page**, for the White, who has no name. Give it nothing written.
+
+  **A lit wick**, for the Far Lamp. Let it burn.
+
+  **A closed book**, for the Clasp, last of all. Do not open it on the stone.
+
+  Then go home the way you came, and do not stand looking at the white. The shrine is kept.

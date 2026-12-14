@@ -1,0 +1,71 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_LeadStackClerkStandingDesk_0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.421109,
+        0.216747,
+        0.454597
+      ],
+      "pos": [
+        -0.136768,
+        0.217861,
+        -0.02061
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_LeadStackClerkStandingDesk_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.527256,
+        0.21425,
+        0.452869
+      ],
+      "pos": [
+        0.015181,
+        0.653853,
+        -0.049215
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_LeadStackClerkStandingDesk_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.554344,
+        0.215202,
+        0.450264
+      ],
+      "pos": [
+        0.005065,
+        1.086395,
+        0.047345
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

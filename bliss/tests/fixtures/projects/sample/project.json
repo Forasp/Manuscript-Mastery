@@ -1,0 +1,11 @@
+{
+  "name": "sample",
+  "title": "Sample",
+  "default_scene": "courtyard.bscene",
+  "scenes": [
+    "courtyard.bscene",
+    "hall.bscene",
+    "music_room.bscene"
+  ],
+  "sim_hz": 10
+}

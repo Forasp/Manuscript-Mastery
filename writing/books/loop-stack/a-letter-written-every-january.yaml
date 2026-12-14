@@ -1,0 +1,82 @@
+schema: 2
+id: a-letter-written-every-january
+kind: book
+status: draft
+title: "A Letter Written Every January"
+spine: ""
+author: "Anonymous"
+date: { year: 1816, display: "Geneva, 2 January 1816 (each copy)" }
+
+stratum: 4
+class: 9
+division: 47
+mark: LET
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [12, 8, 3]
+  mass_kg: 0.09
+  binding: "a bundle of letter-sheets, each folded small and addressed in the same way, never sealed or posted, the bundle tied round with several turns of black cotton thread and knotted"
+  cover: "A thick little bundle of folded letter-sheets, cream and grey, the uppermost addressed in a careful, pressing hand: À Étienne, matelot, à bord de la Constance, à Marseille, to wait for him. Every sheet in the stack has the same address on its outside, in the same hand, the ink darker on some than others. Black thread is wound round the bundle and knotted. The edges are rimed with frost-white bloom."
+  condition: worn
+  colour: "cream"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: recursive
+    trigger: carry
+    ends: counter:fasten
+    note: "Put it down and it is back where you lifted it, unsent again. Fasten it, and it stays put."
+yield: { read: 2, shelve: 1 }
+room: loop-stack
+found_in: map-gallery
+tells: [recursive]
+
+text: |
+  Geneva, 2 January 1816. My dear Étienne, the snow came in the night and the road to Lausanne is shut. Your father’s chest is better than it was at Martinmas. Bread is dear and will be dearer; send no money, we manage. The agent says the *Constance* is due back at Marseille in March of next year, and that the men will be paid off there. Write from every port. Keep your feet dry. Your mother.
+
+  ---
+
+  Geneva, 2 January 1816. My dear Étienne, the snow came in the night and the road to Lausanne is shut. Your father’s chest is better. Bread is dear and will be dearer; send no money, we manage. The agent says the *Constance* is due back at Marseille in March of next year, and that the men will be paid off there. Write from every port. Keep your feet dry. Your mother.
+
+  ---
+
+  Geneva, 2 January 1816. My dear Étienne, the snow came in the night and the road is shut. Your father’s chest is better. Bread is dear; send no money, we manage. The agent says the *Constance* is due at Marseille in March of next year. Write from every port. Keep your feet dry. Your mother.
+
+  ---
+
+  Geneva, 2 January 1816. My dear Étienne, snow in the night and the road shut. Your father is better. Bread is dear; send no money, we manage. The *Constance* is due at Marseille in March of next year. Keep your feet dry. Your mother.
+
+  ---
+
+  Geneva, 2 January 1816. My dear Étienne, snow, and the road shut. Your father is better. Send no money, we manage. The *Constance* is due in March of next year. Keep your feet dry. Your mother.
+
+  ---
+
+  Geneva, 2 January 1816. My dear Étienne, snow. We manage. Your ship is due in March of next year. Keep your feet dry. Your mother.
+
+  ---
+
+  Geneva, 2 January 1816. My dear Étienne, snow. Your father is better. We manage. Your ship is due in March. Keep your feet dry. Your mother.
+
+  ---
+
+  Geneva, 2 January 1816. My dear Étienne, snow. We manage. Your ship is due in March. Your mother.
+
+  ---
+
+  Geneva, 2 January 1816. My dear Étienne, we are all here. Come home in March. Your mother.
+
+  ---
+
+  Geneva, 2 January 1816. My dear Étienne, we are here. Come home in March. Your mother.
+
+  ---
+
+  Geneva, 2 January 1816. Étienne, we are here. Come home. Your mother.
+
+  ---
+
+  Geneva, 2 January 1816. Étienne. Come home. Your mother.

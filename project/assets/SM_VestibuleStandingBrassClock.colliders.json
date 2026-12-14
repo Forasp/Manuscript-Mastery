@@ -1,0 +1,71 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_VestibuleStandingBrassClock_0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.2315,
+        0.348861,
+        0.232677
+      ],
+      "pos": [
+        -0.002444,
+        0.348934,
+        -0.000412
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_VestibuleStandingBrassClock_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.104941,
+        0.345189,
+        0.10354
+      ],
+      "pos": [
+        -0.002394,
+        1.050328,
+        0.003148
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_VestibuleStandingBrassClock_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.311036,
+        0.347675,
+        0.104605
+      ],
+      "pos": [
+        0.001336,
+        1.745563,
+        -0.000274
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

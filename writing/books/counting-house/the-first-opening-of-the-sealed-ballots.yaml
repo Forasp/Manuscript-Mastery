@@ -1,0 +1,74 @@
+schema: 2
+id: the-first-opening-of-the-sealed-ballots
+kind: book
+status: draft
+title: "The First Opening of the Sealed Ballots: Report of the Counting Board of the Eftertinget, on the Votes of 2069"
+title_original: "Den første åbning af de forseglede stemmer"
+spine: "EFTERTINGET"
+author: "the Counting Board of the Eftertinget"
+date: { year: 2089, display: "Copenhagen, 2089" }
+
+stratum: 3
+divergence: { year: 2069, point: "Every Danish citizen casts two votes: one for the present parliament, and one sealed, to be counted twenty years on." }
+class: 3
+division: 20
+mark: EFT
+form: ""
+
+language: danish
+physical:
+  dimensions_cm: [24, 16, 0.6]
+  mass_kg: 0.15
+  binding: "each volume a slim book in amber card covers, sealed along the fore-edge with a strip of heat-holding seal ink, warm until it is broken and cool for ever after, each broken once; EFTERTINGET in black on the spine, and the part number in arabic on a small plate at the head of the spine"
+  cover: "A thin report in stiff amber card, glossy and the colour of clear honey held to a window, with the Board’s name in plain black capitals across the top. Along the fore-edge runs a broken strip of red seal ink, cracked cleanly in one place where the book was first opened; it is cool to the touch, and the card beside it is faintly darker, as if it remembers being warm. EFTERTINGET in black down the spine."
+  condition: sound
+  colour: "amber"
+
+length: excerpt
+effects: []
+yield: { read: 2, shelve: 1 }
+room: counting-house
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  *Report of the Counting Board of the Eftertinget to the people of Denmark, on the first opening of the sealed ballots, cast at the election of 2069 and opened at Viborg in May 2089, as the Sealed Vote Act requires.* The Board was seven, drawn from the civil service, and none of us had been old enough to vote in 2069. That was the point of us.
+
+  The evening before the count was spent on procedure. We read the Sealed Vote Act aloud, article by article, as it requires, and the youngest of us, a woman lent by the Ministry of Taxation, read the articles on the cases in the voice of a person who has been asked to swear to something she would like to be held to. Then the Board signed the oath, each in turn, and the Registrar of the Eftertinget countersigned. We were told that the pens would be kept. They are in a drawer at Viborg, beside the broken seals of the cases.
+
+  The seals were warm when the cases were opened, as the law said they would be, and several of the Board took off their gloves to feel it. One voter, aged ninety-one, had come from Odense to watch her own ballot opened. We could not tell her which it was. She said that was correct, and stayed to the end.
+
+  The cases had stood in the hall at Viborg for twenty years under red seal, and nobody had opened one. We broke them constituency by constituency, from Bornholm in the morning to North Jutland after dark. Each seal, as it broke, went cool in the hand that broke it, which the Board had been told to expect, and which none of the Board enjoyed.
+
+  Bornholm came first. The island’s cases had crossed from Rønne the night before in a van lined with straw, which the Act does not require, on the night ferry, which kept to a slow and level course for them. There were eleven cases, and the Board broke the seals in the order of the constituency numbers, which is also the order of the cases’ numbers, and which nobody disputed. By nine the island was counted.
+
+  At one o’clock the Board rested for the hour the Act allows, and the town of Viborg brought us rye bread and smørrebrød on trays, as it was said to have done on the last day of the old Landsting. The youngest of the Board fell asleep in a chair with her gloves on. The Registrar let her sleep through the first quarter, and woke her himself, and said he had never in his life been so afraid of a person.
+
+  ---
+
+  About four thousand voters came to watch, holding their copy discs. They had been told that a disc goes cool when its ballot is counted, and that the Board could not say when that would be. A disc went cool in the gallery a little after ten. Its owner said aloud, “That’s me,” and was applauded by people who did not know how she had voted.
+
+  More discs went cool through the afternoon and the night, one by one, in the gallery and in the corridors and, the Board was told, in a car park at Randers where a voter had gone to sit in the heating of her car. The crowd learned to read the hall. A small cheer meant a disc, a hush meant a member of the Board had come out to speak, and the long low talk after midnight meant that nobody was going home.
+
+  Of the nine parties on the sealed ballot of 2069, four no longer exist. The Act provides that a sealed vote for a party since dissolved passes to the candidates who stood for it, where they are living and willing to sit. The Board wrote to them in March. Most were willing. Several were astonished. One replied from Nuuk that he had forgotten he was standing.
+
+  The Registry found the candidates in ways that varied. One of them was a harbour pilot at Esbjerg, who took our letter to sea unopened and answered by message from the North Sea three days later. Another was found by his daughter, who had been told for twenty years that her father once stood for parliament and had assumed it was a joke. The Board calls all of them, in its minutes, living and willing, and has not been asked to be more exact.
+
+  The Heath List was a small party of 2069. It asked for fewer bridges, more heath and a quieter coast, took under two votes in a hundred at the present election of that year, and dissolved in 2074 for want of members willing to come to meetings. Its candidates had long since gone back to their gardens. The Board wrote to them too.
+
+  Its manifesto of 2069, which the Board has read, runs to nine pages. Six are photographs of heath. The other three set out the wish for fewer bridges, more heath and a quieter coast, in that order, and end with the sentence *We will ask again when you are older.* The Board reproduces it as printed, and without comment, which is the Board’s custom.
+
+  ---
+
+  Of the sealed vote of 2069, the Heath List took nearly a third: the largest share of any party, living or dissolved. Its candidates take fifty-six seats in the first Eftertinget. None of them had campaigned for anything since 2074. Asked to explain the result, the eldest said that people know perfectly well what they will want, and simply do not want it yet.
+
+  The eldest of its candidates, a retired schoolmaster from Thy, had waited for the result in his garden, where in 2074 he had put up a bench with the word HEATH cut in the back of it. He was fetched by taxi, in the coat he had worn in 2069, which still fitted, and was seated at the first sitting. He asked where the heath would go. He was told that the Eftertinget makes no grants of land, and said that in that case he would sit quietly and wait, waiting being a thing his party had always done well.
+
+  The count was made once and came out once, and the Board certifies it. The Board does not certify what it means. It has been said since that the voters of 2069 sealed for the people they would become, and that those people, now arrived, did not vote for the Heath List this spring, and are surprised to find themselves outvoted by themselves.
+
+  The Board has been asked since how it knows the count is right. It knows it as a clerk knows a long sum, by doing it once, carefully, in a lighted room, before witnesses, and by the Act’s forbidding it to do it again. Two of the Board wished to count twice. We explained that the Act does not allow it, and the two sat down, and one of them wept a little, and was thanked.
+
+  The voter from Odense stayed to the end, as she had said she would. When the result was read, at a quarter past midnight, her disc had been cool for hours. She said she had voted for the Heath List at seventy-one and had not thought of it since, that she was very pleased, and that it was a result nobody had predicted. The Board agrees.
+variants:
+  - paragraph: 17
+    text: |
+      The voter from Odense stayed to the end, as she had said she would. When the result was read, at a quarter past midnight, her disc had been cool for hours. She said she had voted for the Heath List at seventy-one and had not thought of it since, that she was very pleased, and that it was a result everybody had predicted and nobody had believed. The Board agrees.

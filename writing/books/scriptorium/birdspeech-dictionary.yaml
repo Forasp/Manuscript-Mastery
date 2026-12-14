@@ -1,0 +1,62 @@
+schema: 2
+id: birdspeech-dictionary
+kind: book
+status: draft
+title: "A Dictionary of the Speech of Birds"
+author: "the Wren-Clerk of the Aviary"
+date: { year: null, display: "the Aviary, in the last season of reading" }
+
+stratum: 1
+class: 4
+division: 20
+mark: WRE
+form: ""
+
+language: birdspeech
+physical:
+  dimensions_cm: [14, 9, 1.5]
+  mass_kg: 0.08
+  binding: "limp vellum speckled brown like a wren’s egg, sewn with a single strand of horsehair, a companion in make to the Aviary’s index; the headwords stamped in tiny gilt claw-marks that swim in candlelight"
+  cover: "A small, light book the size of a hand, in warm brown vellum flecked with darker speckles like a wren’s egg. A line of tiny gilt marks like bird footprints crosses the front, and they seem to hop and resettle when a candle moves. The tip of a barred brown wren’s feather pokes out from inside the front cover."
+  condition: worn
+  colour: "speckled brown"
+
+length: excerpt
+yield: { read: 1, shelve: 1 }
+room: scriptorium
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  *Words in common use among the birds, with their senses, for the use of readers. Compiled at the Aviary by its Clerk.*
+
+  **chk**: a stone has moved. *Of crows*: a debt is remembered.
+
+  **tsee**, high, once: a hawk. *Twice*: a hawk, and it has seen you.
+
+  **the long note, falling**: I am here. *At dusk*: where are you?
+
+  **the long note, falling, answered**: we are both here.
+
+  **trrr**: a nest, and the deed to it. *See* Spring, contracts of.
+
+  **kwee, short, three times**: a cat on the stair. *At the lower perches*: a cat, and it has not yet seen you. *The Clerk’s note*: no bird has ever been wrong about a cat. The Aviary has kept no cat in living memory, and the word is in daily use all the same. *See* Alarm-calls.
+
+  **pip-pip-pip, quick**: there is food here; come. *Of sparrows*: there is food here, and it is mine. *Of the young, at the nest*: food, food, food, which is an argument and not a statement. The word has no tense, since food is always about to be.
+
+  **the first word of the dawn, before the light**: I am awake and the place is still mine. *Of the blackbird*: I am awake, and the place is mine, and I was awake before you. *Of the thrush*: the same, said twice, so that it is understood. *See* Dawn, songs for.
+
+  **the thrush’s word, given twice**: I have said it, and I am saying it again so that you know I meant it. The thrush has no other manner of saying a thing, and a thrush who says a thing once is understood to be unwell. The Clerk has heard this word given three times, on one occasion, and made a note of the date.
+
+  **the dust-bath word, low and continuous**: this is my place and the bath is for me; it may be shared, at an hour. *Of sparrows*: at the hour, and not before. *Of the hen-birds*: at the hour, and the hour is mine to say. *See* Dust-baths, hours of.
+
+  **the rooks’ word for rain**: a long note, broken, taken up by the next tree and the next. It does not mean that rain is falling, but that it will fall, and that everyone has been told. A rook who has not heard the word passed down to him is offended, and will say so for a week.
+
+  **the magpie’s rattle, rising**: it is mine, and there is more of it. *Of the magpie’s rattle, falling*: it is not mine, and I have written it down anyway. The Clerk has declined to translate the rest, since the magpies have been told, and have not been persuaded. *See* Magpies, inventories of.
+
+  **the owl’s low word at the window, once**: the night is mine, and the watch is kept. It is not a threat, whatever the sparrows say, and it is never given twice to the same listener. *Of the owl at the eaves, in the small hours*: the watch is kept, and I am not looking at you. *See* Night, watches of.
+
+  **the swallows’ word for south**: south, and going, and gone. They have no word for staying.
+
+  **the wren’s word for reader**: wren.
+
+  **the long note, falling, unanswered**: *see* Silence.

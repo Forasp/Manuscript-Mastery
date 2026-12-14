@@ -1,0 +1,59 @@
+schema: 2
+id: the-dressers-book
+kind: book
+status: draft
+title: "The Dresser’s Book of the Wandering Stage"
+spine: "THE DRESSER’S BOOK"
+author: "the Wandering Players"
+date: { year: null, display: "in the tiring-room behind the stage door, between one act and the next" }
+
+stratum: 1
+class: 7
+division: 70
+mark: DRE
+form: ""
+
+language: wanderers-cant
+physical:
+  dimensions_cm: [18, 11, 2]
+  mass_kg: 0.28
+  binding: "limp boards of painted scenery canvas, cut from the same old flat as the troupe’s standing orders, sewn with red thread; leaves of rough paper in odd colours and sizes, several with a pin still through them; a strip of tape-measure for a bookmark; the script painted in a gilt that drifts in candlelight"
+  cover: "Soft canvas boards with a corner of painted forest showing through the cracked crazing. Over it, in shifting gilt, a cloak hung on a single peg, drawn so that it seems in some lights to be a king’s mantle and in others a fox’s brush. A row of dressmaker’s pins is stuck through the spine, and a reel of red thread is tied to the head-band on a loop of the same thread."
+  condition: worn
+  colour: "faded forest green"
+
+length: excerpt
+yield: { read: 2, shelve: 1 }
+room: little-theatre
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  *For the dresser, who is not on the bills.*
+
+  A quick change is done in the wings in the time it takes the house to hold its breath. Lay everything out before the half-hour, in the order it goes on, and stand where the player will come off.
+
+  What you change is the kind. What stays is the player. A king goes off left and a fox comes on right, and it is the same pair of feet. Never try to change the feet.
+
+  So: the crown off, the ears on, the cloak turned to its russet side. The dresser turns a player to another kind, for the night, and the house believes it. Last spring, in a river town, one player was king, fox and ferryman before the interval.
+
+  Pins are for the audience’s side of the cloth and never for the player’s skin. A hook and eye will hold a bodice through three acts and a quarrel; a pin will hold it until the first breath. Sew a hook on every garment before the first night, and keep a card of spares in the left pocket, where the hand goes without looking.
+
+  Tapes, not buttons, for anything that must come off in a count of ten. Tie the tapes in bows with a loose end that pulls, and teach the player which end. A knot made in a hurry costs the entrance. A dresser who has cut a tape in the wings with the scissors has done it once, and says nothing about it afterwards.
+
+  The half-hour call is the dresser’s own. Warm the irons before it, air the cloak, and put the boots where the player sits. By the quarter every garment hangs on its peg with its name on a scrap of linen sewn at the neck-tape, so that a hand in the dark knows whose it is. A dresser who has to read a name in the wings has already lost the change.
+
+  Wigs and beards go on last and come off first. Fix a beard with gum and never with paste, which sets hard on a warm night and takes the skin with it. Keep warm water and a clean cloth for the gum, and never lend the cloth to a player who has been in the wings since noon.
+
+  Boots are the dresser’s great trouble. A player will walk a whole act in boots a size too big and call it a style. Stuff the toes with wool, line the heel with felt, and keep a second pair of the same make standing ready, because a boot that squeaks on the first night squeaks all year. Never let a player be seen to limp in a part that does not limp.
+
+  The sweat of a hot house ruins linen in a week. Hang the day’s costume in the air as soon as the player is out of it, and sponge the lining, never the face of the cloth. A cloak turned inside out every second night wears evenly and lasts twice as long.
+
+  Mending is done in the wings with a needle already threaded, a long thread, and no knot, so that a stitch may be pulled out as fast as it went in. Keep one needle for dark cloth and another for light, a spare button of every kind, and a scrap of every colour the troupe owns. The troupe owns a great many colours, mostly faded to one.
+
+  When the change is a king to a beggar in the length of one speech, lay the beggar’s rags over the king’s robe in the order of the change, so that the player has only to step out of the one and into the other. Rehearse it twice with the clock, and once more in the dark with the player standing like a post. A change that cannot be done in the dark will not be done in the wings.
+
+  Strike everything before the door shuts. By morning everyone is themselves again. We count heads at breakfast.
+marginalia:
+  - hand: flett
+    after_paragraph: 4
+    text: "House-year 52. Small turns only. The big one comes with the last book, and that’s no trick of anybody’s."

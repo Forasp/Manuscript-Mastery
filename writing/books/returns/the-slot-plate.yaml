@@ -1,0 +1,40 @@
+schema: 2
+id: the-slot-plate
+kind: document
+status: draft
+title: "Returns"
+spine: ""
+author: "The house"
+date: { year: null, display: "the Margin, cut by the house" }
+home_slot: returns.slot-plate
+carryable_in_pocket: false
+
+language: english
+physical:
+  dimensions_cm: [9, 30, 0.4]
+  mass_kg: 0.9
+  binding: "none: a brass plate screwed to the wall above the slot, engraved in the house’s own card-type letters and blacked in; the last two lines cut later, smaller, and still bright in the grooves; fixed, and not to be taken down"
+  cover: "A long brass plate, dulled to the colour of weak tea, set into the pale wall at the height of a hand above a brass-lipped slot. Short engraved lines in the small upright letters of the Vestibule’s cards, the grooves blacked. Below them, in smaller letters cut more recently, two lines whose grooves still shine."
+  condition: sound
+  colour: "brass"
+
+length: fragment
+drop_cap: false
+yield: { read: 1, shelve: 0 }
+room: returns
+
+text: |
+  RETURNS
+
+  One writing at a time, laid flat.
+
+  What goes through goes home,
+  to the hour it was lost,
+  and is not lost there.
+
+  It does not come back.
+
+  *Below, smaller, newer:*
+
+  The last shelf is not here.
+  It opens after.

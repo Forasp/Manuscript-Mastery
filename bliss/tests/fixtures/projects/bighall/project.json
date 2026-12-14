@@ -1,0 +1,21 @@
+{
+  "name": "bighall",
+  "title": "Big Hall",
+  "default_scene": "hall.bscene",
+  "scenes": [
+    "hall.bscene"
+  ],
+  "sim_hz": 10,
+  "lighting_model": "advanced",
+  "lighting": {
+    "shadow_lights": 24,
+    "cube_size": 256,
+    "cascade_size": 2048,
+    "shadow_updates": 4,
+    "shaft_steps": 24
+  },
+  "camera": {
+    "near": 0.05,
+    "far": 300
+  }
+}

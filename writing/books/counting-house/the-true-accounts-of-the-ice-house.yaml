@@ -1,0 +1,70 @@
+schema: 2
+id: the-true-accounts-of-the-ice-house
+kind: book
+status: draft
+title: "The True Accounts of the Ice-House under Cornhill for the Hot Summer of 1656, by Its Owner, Who Was Put in a Play"
+spine: "ICE"
+author: "Cuthbert Frost, ice-merchant, of Cornhill"
+date: { year: 1657, display: "London, 1657" }
+
+stratum: 2
+divergence: { year: 1642, point: "Parliament never closes the playhouses, and the London stages play on through the Commonwealth." }
+class: 3
+division: 35
+mark: FRO
+form: ""
+
+language: english
+rewrite_of: the-merchant-of-ice
+physical:
+  dimensions_cm: [20, 13, 0.8]
+  mass_kg: 0.15
+  binding: "each volume a slim account-book in straw-yellow vellum, limp, the leaves ruled for the week, the ton and the price, a water-stain at the foot of every page; ICE in black on the spine with an edition star, and the part number in arabic on a small plate at the head of the spine"
+  cover: "A soft, limp cover of vellum the pale yellow of new straw, a little cockled, with a wavering brown tide-line across the foot where it once stood in water and dried. No ornament but a ruled border in black ink and, in a merchant’s square capitals, THE TRUE ACCOUNTS OF THE ICE-HOUSE. A wisp of real straw is caught in the sewing at the head. ICE in black on the spine, with a small inked star."
+  condition: worn
+  colour: "straw yellow"
+
+length: excerpt
+effects: []
+yield: { read: 2, shelve: 1 }
+room: counting-house
+tells: [imprint-wrong]
+
+text: |
+  *The true accounts of the ice-house under Cornhill, for the hot summer of 1656, set out week by week by Cuthbert Frost, its owner, who is the Frostick of Master Wexley’s comedy, now acted at the Private House in Blackfriars by His Highness’s Servants and licensed by His Highness’s Master of the Revels.* I paid sixpence to see myself, and do not grudge it. I print these to show what the sixpence did not buy.
+
+  *January.* Paid to Ned the waterman, for cutting at Hampstead, a penny the block, as the play says; and a dinner, which it does not. Paid for carting from the ponds to Cornhill, thirty loads, nine pounds. Paid for straw, a great deal of straw. Laid down in the vault, near a hundred ton, which is a good deal more than the play allows me.
+
+  *February.* Paid to the smith in Lombard Street for mending the vault door, the hinge having gone in the frost, and for a new bolt. Paid to a boy for sitting on the steps to keep the carters out, twopence the night. The vault lies in the cellar of an old house in a court off Cornhill, brick-lined, with a drain to the Walbrook, which Master Wexley has moved to the Fleet for his comedy, I suppose, for the rhyme.
+
+  *The straw.* It is the whole art, and Master Wexley omits it. A block laid on a block melts into it; a block laid on straw lies by itself for the summer. I lay the courses ice and straw and ice, and tamp the straw at the walls with a stick, and it wants renewing every second year, when it goes grey and begins to smell of the cellar. The play’s Frostick has men to do this. I did it myself, and my knees will say so.
+
+  *June.* Received of an Alderman of Cornhill ward, for thirty ton, twelve pounds. This is true, and I am glad Master Wexley put it in. He does not say how cheap it was: about the hundredth part of what the same ice fetched by the pound in August. I took it because thirty ton out of the vault in June is thirty ton that will not melt in it in July.
+
+  *Of the lady who fainted*, since the play makes her a countess. She was a brewer’s wife from Thames Street with a sick child, and when she came to she paid threepence for the child’s piece before she would sit down. I did not take it. She put it on the step, and I took it up after she had gone, which is the only accounting entry in my life I have made twice.
+
+  ---
+
+  *The price by the pound, at the shop door.* June, a penny. July, twopence. August, fourpence, as the play says, and a lady did faint at my door, though at threepence, the week before. “You sold January. I sell August.” I said it, near enough, and say it still. It is the whole of the trade. The play makes it sound like the whole of my soul.
+
+  *The melt.* Ice is the only stock that leaves the shop by itself. Of the hundred ton laid down, thirty went to the Alderman and eighteen to the shop by the pound, and the vault drank ten more down its drain, as it does every year. On the first of August there was two-and-forty ton under the straw. The play says forty. I should like to know who told Master Wexley.
+
+  I have tried to make the vault drink less than its ten ton, and have never found the way. A man at the Exchange sold me a patent for lining it in lead. It would not have held, lead against ice weeping as it does. I tried a corner. The corner melts the fastest in the vault, and I keep it for the sick.
+
+  *Ned’s pit.* The play gives Ned ten ton in a pit under the Heath, straw on straw, against a hot year, and the whole town for it at a penny. Ned had the pit, and dug it well. By August it was a pond, as every pit is that has not a brick vault and a drain, and on the fourth Ned stood at the edge of it and swore like a waterman.
+
+  I went up to Ned’s pit on the fifth of August, on a hired horse, to see it for myself, since the play was so sure of it. It was a hole in the ground with a roof of turf and a smell of wet straw, and in the bottom a foot of green water with a few grey lumps in it. Ned said the lumps were the last of ten ton. I said that was a great deal to have lost. He said it was a great deal to have had.
+
+  ---
+
+  *The penny ice.* What was cried on Cornhill at a penny was what came up out of Ned’s pit in buckets: some ice, more water, and a great deal of straw. The town bought it, being hot, and the lady recovered, being wet. I do not blame Ned. I blame the crier, who was his cousin, and the pound, which in a bucket is not a pound.
+
+  *The two-and-forty ton.* Sold at the shop in August, nine ton. Sent to St Bartholomew’s in Smithfield and St Thomas’s in Southwark, for the fever wards, twenty ton, at what it cost me, which with the melt reckoned in is under a farthing the pound. The vault drank the rest. The comedy leaves this out. A man selling ice at cost to the sick is not funny, and nor is a fever in August.
+
+  The hospital stewards sign for what they receive, and I have both receipts, and show them to nobody. Master Wexley has not asked. A man who writes comedies about ice has no particular reason to enquire where it goes in the autumn, when the comedy is done and the fever is not. Ned took the Southwark share over the water in a lighter, at no charge, having heard where it was going.
+
+  *The Alderman’s letter.* Received of the Alderman, who was pleased with his thirty ton, ten pounds more, not asked for, and a letter. The letter says the Alderman’s wife had an ague in July and was cooled by it, and that she wished to know who the man was who sold ice. I have kept the ten pounds, and put the letter in the book.
+
+  *Of the play.* I saw it again on Thursday, from the back, at a penny, and paid it. They have changed one line: the Frostick says now that ice is a thing bought by the rich and wanted by the sick, which is better than anything Master Wexley wrote, and which I think the players put in themselves, having heard of the hospitals. I did not say anything to the player who spoke it. He has a good voice, and the line is his.
+
+  *Michaelmas.* Paid to Ned the waterman, beforehand, for the next January’s cutting, a penny the block and a dinner. He asked after my daughter, whom the play calls Dorcas, and who is not called Dorcas. The play has that right also, I find, as of this week. It is not a matter of account, and I have entered it nowhere but here.

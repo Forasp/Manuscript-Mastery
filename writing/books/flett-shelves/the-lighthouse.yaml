@@ -1,0 +1,74 @@
+schema: 2
+id: the-lighthouse
+kind: book
+status: draft
+review: [orcadian-reader]
+title: "The Lighthouse"
+spine: "1908 · THE LIGHTHOUSE · BALLANTYNE"
+author: "R. M. Ballantyne"
+date: { year: 1865, display: "London, 1865" }
+shelf_year: 1908
+
+stratum: 0
+class: 8
+division: 90
+mark: BAL
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [18, 12, 3.5]
+  mass_kg: 0.45
+  binding: "a house fair copy: plain sea-grey cloth over boards, the open-hand watermark in every leaf; set page for page as the London octavo of 1865 was, with its six illustrations copied in fine line"
+  cover: "A plain board in sea-grey cloth, new, with square sharp corners. Stamped in small plain capitals: THE LIGHTHOUSE. Below, smaller: R. M. BALLANTYNE. At the foot of the spine, larger than the rest, its shelf year: 1908. The title page inside keeps the true imprint: London, James Nisbet & Co., 1865."
+  condition: pristine
+  colour: "sea grey"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: flett-shelves
+tells: [imprint-checks]
+source:
+  edition: "R. M. Ballantyne, The Lighthouse; being the Story of a Great Fight between Man and the Sea (London: James Nisbet & Co., 21, Berners Street, 1865; printed at Edinburgh by T. Constable), first edition, ch. VIII, “The Scene Changes—Ruby is Vulcanized,” pp. 72–74, 79–80 and 82–85, and ch. IX, “Storms and Troubles,” pp. 88–89 and 93–95; read from the Internet Archive scan of the Oxford University copy, digitised by Google, and its OCR; ch. VIII pages checked against the page images, ch. IX pp. 88–89 and 93–95 from the OCR text only."
+  url: "https://archive.org/details/lighthouse00ballgoog"
+  licence: public-domain
+  translator: "none; no editor"
+
+text: |
+  *The Lighthouse; being the Story of a Great Fight between Man and the Sea. By R. M. Ballantyne. London: James Nisbet & Co., 1865.*
+
+  ## Chapter VIII. The Scene Changes—Ruby is Vulcanized.
+
+  As Captain Ogilvy had predicted, Ruby was at once engaged as an assistant-blacksmith on the Bell Rock. […]
+
+  Three hours elapsed ere the “Smeaton” drew near to the Bell Rock. During this time, Ruby kept aloof from his fellow-workmen, feeling disposed to indulge the sad thoughts which filled his mind. He sat down on the bulwarks, close to the main shrouds, and gazed back at the town as it became gradually less and less visible in the faint light of morning. […]
+
+  The breeze had died away altogether, just as if, having wafted the “Smeaton” to her anchorage, there were no further occasion for its services. The sea was therefore quite calm, and as there had only been light westerly winds for some time past, there was little or none of the swell that usually undulates the sea. One result of this was, that, being high water when the “Smeaton” arrived, there was no sign whatever of the presence of the famous Bell Rock. It lay sleeping nearly two fathoms below the sea, like a grim giant in repose, and not a ripple was there to tell of the presence of the mariner’s enemy.
+
+  The sun was rising, and its slanting beams fell on the hulls of the vessels engaged in the service, which lay at anchor a short distance from each other. These vessels, as we have said, were four in number, including the “Smeaton.” […]
+
+  As the tide that day did not fall low enough to admit of landing on the rock till noon, the men were allowed to spend the time as they pleased. Some therefore took to fishing, others to reading, while a few employed themselves in drying their clothes, which had got wet the previous day, and one or two entertained themselves and their comrades with the music of the violin and flute. All were busy with one thing or another, until the rock began to show its black crest above the smooth sea. Then a bell was rung to summon the artificers to land.
+
+  This being the signal for Ruby to commence work, he joined his friend Dove, and assisted him to lower the bellows of the forge into the boat. The men were soon in their places, with their various tools, and the boats pushed off—Mr. Stevenson, the engineer of the building, steering one boat, and the master of the “Pharos,” who was also appointed to the post of landing-master, steering the other.
+
+  They landed with ease on this occasion on the western side of the rock, and then each man addressed himself to his special duty with energy. The time during which they could work being short, they had to make the most of it.
+
+  The foundation-pit was forty-two feet in diameter, and sunk five feet into the solid rock. At the time when Ruby landed, it was being hewn out by a large party of the men. Others were boring holes in the rock near to it, for the purpose of fixing the great beams of a beacon, while others were cutting away the sea-weed from the rock, and making preparations for the laying down of temporary rails to facilitate the conveying of the heavy stones from the boats to their ultimate destination. All were busy as bees. Each man appeared to work as if for a wager, or to find out how much he could do within a given space of time.
+
+  To the men on the rock itself the aspect of the spot was sufficiently striking and peculiar, but to those who viewed it from a boat at a short distance off it was singularly interesting, for the whole scene of operations appeared like a small black spot, scarcely above the level of the waves, on which a crowd of living creatures were moving about with great and incessant activity, while all around and beyond lay the mighty sea, sleeping in the grand tranquillity of a calm summer day, with nothing to bound it but the blue sky, save to the northward, where the distant cliffs of Forfar rested like a faint cloud on the horizon.
+
+  Thus they toiled and moiled, with their heads and shoulders in smoke and fire, and their feet in water.
+
+  ## Chapter IX. Storms and Troubles.
+
+  A week of fine weather caused Ruby Brand to fall as deeply in love with the work at the Bell Rock as his comrades had done. There was an amount of vigour and excitement about it, with a dash of romance, which quite harmonized with his character. At first he had imagined it would be monotonous and dull, but in experience he found it to be quite the reverse. Although there was uniformity in the general character of the work, there was constant variety in many of the details; and the spot on which it was carried on was so circumscribed, and so utterly cut off from all the world, that the minds of those employed became concentrated on it in a way that aroused strong interest in every trifling object.
+
+  There was not a ledge or a point of rock that rose ever so little above the general level, that was not named after, and intimately associated with, some event or individual. Every mass of sea-weed became a familiar object. The various little pools and inlets, many of them not larger than a dining-room table, received high-sounding and dignified names—such as Port Stevenson, Port Erskine, Taylor’s Track, Neill’s Pool, etc. Of course the fish that frequented the pools, and the shell-fish that covered the rock, became subjects of much attention, and, in some cases, of earnest study.
+
+  Robinson Crusoe himself did not pry into the secrets of his island-home with half the amount of assiduity that was displayed at this time by many of the men who built the Bell Rock Lighthouse. The very fact that their time was limited acted as a spur, so that on landing each tide they rushed hastily to the work, and the amateur studies in natural history to which we have referred were prosecuted hurriedly during brief intervals of rest. Afterwards, when the beacon-house was erected, and the men dwelt upon the rock, these studies (if we may not call them amusements) were continued more leisurely, but with unabated ardour, and furnished no small amount of comparatively thrilling incident at times.
+
+  Not long after Ruby joined, the fine weather broke up, and a succession of stiff breezes, with occasional storms, more or less violent, set in. Landing on the rock became a matter of extreme difficulty, and the short period of work was often curtailed to little more than an hour each tide. The rolling of the “Pharos” lightship, too, became so great that sea-sickness prevailed to a large extent among the landsmen. One good arose out of this evil, however. Landing on the Bell Rock invariably cured the sickness for a time, and the sea-sick men had such an intense longing to eat of the dulse that grew there, that they were always ready and anxious to get into the boats when there was the slightest possibility of landing.
+
+  Getting into the boats, by the way, in a heavy sea, when the lightship was rolling violently, was no easy matter. When the fine weather first broke up, it happened about midnight, and the change commenced with a stiff breeze from the eastward. The sea rose at once, and, long before daybreak, the “Pharos” was rolling heavily in the swell, and straining violently at the strong cable which held her to her moorings. About dawn Mr Stevenson came on deck. He could not sleep, because he felt that on his shoulders rested not only the responsibility of carrying this gigantic work to a satisfactory conclusion, but also, to a large extent, the responsibility of watching over and guarding the lives of the people employed in the service.
+
+  It may be as well to mention here that a small but exceedingly strong tramway of iron-grating had been fixed to the Bell Rock, at an elevation varying from two to four feet above it, and encircling the site of the building. This tramway or railroad was narrow, not quite three feet in width; and small trucks were fitted to it, so that the heavy stones of the building might be easily run to the exact spot they were to occupy. From this circular rail several branch lines extended to the different creeks where the boats deposited the stones. These lines, although only a few yards in length, were dignified with names—as, Kennedy’s Reach, Logan’s Reach, Watt’s Reach, and Slight’s Reach. The ends of them, where they dipped into the sea, were named Hope’s Wharf, Duff’s Wharf, Rae’s Wharf, etc.; and these wharfes had been fixed on different sides of the rock, so that, whatever wind should blow, there would always be one of them on the lee-side available for the carrying on of the work.

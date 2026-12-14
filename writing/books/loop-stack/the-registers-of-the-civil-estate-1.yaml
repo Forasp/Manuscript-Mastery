@@ -1,0 +1,80 @@
+schema: 2
+id: the-registers-of-the-civil-estate-1
+kind: book
+status: draft
+title: "Registers of the Civil Estate of the City of Geneva, 1816, Part I: Births"
+title_original: "Registres de l’état civil de la Ville de Genève, 1816 : Naissances"
+spine: "ETAT CIVIL"
+author: "The Officer of the Civil Estate, Geneva"
+date: { year: 1816, display: "Geneva, 1816 (a late copy)" }
+
+stratum: 4
+class: 0
+division: 80
+mark: CIV
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [38, 25, 1.6]
+  mass_kg: 0.6
+  binding: "the first of three tall registers in half vellum over grey paper boards, a few gatherings of thick ruled paper with the entries’ printed headings (the form the French years began, kept on), filled in a clerk’s even brown hand; a paper label on the spine, ETAT CIVIL, and Naissances on the front; each volume a gathering, its number (1.1 to 1.21) written small at the foot of its first leaf"
+  cover: "A tall, flat register in grey paper boards with a vellum back gone the colour of old teeth. A paper label on the spine, ETAT CIVIL, and a second on the front in a clerk’s upright brown hand: Naissances, 1816. The boards are rubbed pale where a forearm has rested on them through a great many years of entries. A rime of frost-white bloom along the edges that does not melt."
+  condition: worn
+  colour: "grey"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: recursive
+    trigger: carry
+    ends: counter:fasten
+    note: "Put it down and it is back where you lifted it, entered in its proper place. Fasten it, and it stays put."
+yield: { read: 3, shelve: 1 }
+set: { id: the-registers-of-the-civil-estate, index: 1, of: 3 }
+room: loop-stack
+found_in: cellar-archive
+tells: [recursive]
+
+text: |
+  **REGISTER OF BIRTHS.** *City of Geneva, the year 1816. The acts of birth as declared at the Hôtel de Ville before the officer of the civil estate, each entered on the day it is declared, in the form prescribed, and signed by the declarant and two witnesses.*
+
+  *Tuesday 9 January.* Appeared, Jacques Vuagnat, joiner, of the rue de Coutance, who presented a child of the male sex, born yesterday at ten in the evening, to whom he gives the name Louis. Witnesses, his brother-in-law and the cobbler of the same stair. He came in stamping the snow off, as he does. I had the pen wet before the door opened.
+
+  *Wednesday 31 January.* Appeared, Samuel Roch, tanner, of Saint-Gervais, who presented a child of the female sex, born this morning before light, to whom he gives the name Philippine. He came in with the frost still on his coat, and set his hat on my desk, and took it off again. The witnesses were the sexton and a neighbour with a cough. I wrote her name in the first half of the line and signed the second with a long breath.
+
+  *Saturday 20 January.* Appeared, Abraham Mégevet, watch-case maker, of Saint-Gervais, who presented a child of the female sex, born this morning at six, to whom he gives the name Jeanne. He has given her a different name in every year of the return: Marie, Esther, Judith, Anne. He says the register does not mind. It does not. I like Jeanne best, and did not say so.
+
+  *Monday 12 February.* Appeared, Pierre Bocquet, carter, of the Croix-d’Or, who presented two children of the male sex, born in the night, to whom he gives the names Jean and David. He asked me to write the elder first, and could not remember which the midwife had said. Jean, by a quarter of an hour. He asks me every year. I think he likes to hear it from the desk.
+
+  *Wednesday 28 February.* Appeared, Étienne Lagier, mason, of the rue des Chaudronniers, who presented a child of the male sex, born on Monday, to whom he gives the name Marc. He wished to know whether a name might be added later. I told him what I tell him, that it may not, and that the one he has will do. He nodded as if I had given him leave.
+
+  *Thursday 14 March.* Appeared, Isaac Jaquier, baker’s man, of the rue de la Rôtisserie, who presented a child of the female sex, born last night, to whom he gives the name Susanne. He came in yesterday too, before she was born, to be sure of a good place in the book. I told him what I tell him: the book has no good places, only the next line. Today he had flour on both sleeves, and the name ready.
+
+  *Monday 25 March.* Appeared, Gaspard Naef, engraver, of the Grand-Mézel, who presented a child of the male sex, born on Saturday at four in the afternoon, to whom he gives the name Jacob. He brought the name written on a slip in a fine engraver’s hand, and was a little hurt that I copied it into the book in mine. Witnesses, his journeyman and the baker from beneath. I had the pen ready before he had taken off his hat.
+
+  *Saturday 13 April.* Appeared, Jeanne-Louise Pellaz, sworn midwife, of the rue Verdaine, the father being gone to Lyon with the carriers, who presented a child of the male sex, born on Thursday, to whom the father, by his letter, gives the name Josué. The letter says the same every year, and is spelt the same. Madame Pellaz and I nodded to each other like two old soldiers.
+
+  *Tuesday 30 April.* Frost on the blossom of the Pâquis again. Appeared, Jean-Pierre Brolliet, dyer, of the rue des Étuves, who presented a child of the female sex, born yesterday, to whom he gives the name Sophie. His hands were blue to the wrist, and he held them away from the book, as he does, and I held the book away from his hands, as I do. It is a dance we have.
+
+  *Thursday 23 May.* Appeared, Daniel Vignier, vine-dresser, of the Saint-Jean road, who presented a child of the male sex, born in the night, to whom he gives the name Benjamin, the fifth of his sons. Rain on his shoulders and his boots grey with it. He said the vines were not what they were, and I said they never were, and we agreed. He asked after the pen, which he thinks the same pen I have always used, and it is.
+
+  *Monday 10 June.* Rain since Thursday, and the Arve brown. Appeared, Jean-Marc Excoffier, gardener, of the Pâquis, who presented a child of the female sex, born on Saturday, to whom he gives the name Désirée. The Excoffiers were a long time married before her. Every year he comes in with three names written on his cuff, and every year he leaves with Désirée.
+
+  *Tuesday 16 July.* Rain, and the paper damp, so that I dried each sheet at the stove before I wrote on it. Appeared, Claude Aubert, ferryman of the lower town, who presented a child of the female sex, born on Sunday, to whom he gives the name Amélie. He had come by the quay in water to his ankles, and left a very handsome puddle.
+
+  *Friday 9 August.* Appeared, Théodore Gilliéron, schoolmaster, of the Taconnerie, who presented a child of the male sex, born on Wednesday, to whom he gives the name Théodore, after himself, for which he apologises. Witnesses, two fathers of his pupils. A schoolmaster signs as if I were going to mark it. I would give it full marks, and I do, privately, each year.
+
+  *Thursday 29 August.* Appeared, Ami Terrier, glover, of the Fusterie, who presented a child of the male sex, born on Tuesday, to whom he gives the name Ferdinand, which he says is his wife’s choice and a mystery to him. Witnesses, the sexton and the glover next door. I wrote the F with the most careful capital I have.
+
+  *Tuesday 24 September.* The lower town still wet underfoot, though the lake is going down. Appeared, Antoine Perrin, boatman of the port of the Molard, in borrowed boots, who presented a child of the female sex, born on Sunday, to whom he gives the name Lucie. He tied his boat up higher than it should be, to come. He always says so, and it is always true.
+
+  *Monday 14 October.* The vintage begun, and late, and the porters walking with purple hands. Appeared, Joseph Bugnion, vine-porter, of the Eaux-Vives, who presented a child of the female sex, born on Saturday, to whom he gives the name Madeleine. He apologised for his hands, which were stained to the elbow with must, and held the pen as one holds a bird.
+
+  *Monday 18 November.* Appeared, François Chappuis, wood-porter, of Saint-Gervais, who presented a child of the male sex, born this morning, to whom he gives the name Abraham. He asked, as he asks, what it costs. It costs nothing. It has never cost anything. Bread being what it is at the Molard, he is relieved to hear it every year, and I am glad to be the one who tells him.
+
+  *Thursday 5 December.* Appeared, Isaac Ramu, bookbinder, of the rue de la Cité, who presented a child of the male sex, born last night, to whom he gives the name Gabriel. He came in with a smell of paste and leather and a fleck of gold leaf on his lapel, and I did not tell him. It will go with him through the day, and nobody will say anything either.
+
+  *Friday 20 December.* Appeared, Moïse Bosson, tinsmith, of the rue de la Fontaine, who presented a child of the female sex, born yesterday, to whom he gives the name Noëlle, Christmas being so near. She is the last child of my year. I wrote her name very slowly, and the witnesses waited, and nobody minded. There is no rule against writing slowly.
+
+  On the first of the year the register lies on my desk as it lay the first time, ruled and clean, and the Vuagnat boy is not yet born, and I wet the pen and wait for his father. The register does not keep them. But a child ought to be written down, in its own day and by its own name, whatever the year does with the page; and so I write them down.

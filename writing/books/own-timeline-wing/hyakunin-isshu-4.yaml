@@ -1,0 +1,189 @@
+schema: 2
+id: hyakunin-isshu-4
+kind: book
+status: draft
+review: [japanese-reader]
+title: "Hyakunin-Isshu: Single Songs of a Hundred Poets, Part IV"
+title_original: "百人一首"
+spine: "HYAKUNIN-ISSHU · IV"
+author: "Fujiwara no Teika (compiler)"
+date: { year: 1235, approx: true, display: "compiled in Kyoto, c. 1235, from poems of the 7th to 13th centuries; Clay MacCauley’s version Tokyo, 1899" }
+
+stratum: 0
+class: 8
+division: 20
+mark: TEI
+form: ""
+
+language: japanese
+physical:
+  dimensions_cm: [19, 12.5, 0.9]
+  mass_kg: 0.18
+  binding: "a house fair copy: plain dove-grey cloth over boards, the open-hand watermark in every leaf"
+  cover: "A plain dove-grey board, unlettered but for the title stamped in small plain capitals: HYAKUNIN-ISSHU, and beneath it the part numeral IV. A slim book, one of five alike; no ornament."
+  condition: pristine
+  colour: "dove grey"
+
+length: excerpt
+yield: { read: 2, shelve: 1 }
+set: { id: hyakunin-isshu, index: 4, of: 5 }
+room: own-timeline-wing
+tells: [imprint-checks]
+source:
+  edition: "Hyakunin-Isshu (Single Songs of a Hundred Poets): Literal Translations into English, with Renderings according to the Original Metre, by Clay MacCauley, A.M., Transactions of the Asiatic Society of Japan, vol. XXVII, part IV, Tokyo: The Asiatic Society of Japan, 1899 (the bound volume’s title page is dated 1900); the part’s own title page, the preface signed by MacCauley and the bound-in errata slip were checked; the metrical translations of poems LIX, LX, LXI, LXII, LXVI, LXIX, LXX, LXXI, LXXVI, LXXVII, LXXVIII, LXXIX, with their numbers, poets’ names and titles as printed (pp. 77–104); read from the Internet Archive scan of the Archaeological Survey of India copy, every excerpted poem transcribed from the page images; lengthened 2026-11-28 with the metrical translations of poems LXIV, LXV, LXVIII, LXXII, LXXIII, LXXIV and LXXV (pp. 86–97): LXV and LXVIII read from the page images (pp. 87, 91), the others from the scan’s OCR text, their page images not having been fetched"
+  url: "https://archive.org/details/in.gov.ignca.26034"
+  licence: public-domain
+  translator: "Clay MacCauley (d. 1925)"
+
+text: |
+  LIX. Akazome Emon.
+  *A Vain Vigil.*
+  Better to have slept
+  Care-free, than to keep vain watch
+  Through the passing night,
+  Till I saw the lonely moon
+  Traverse her descending path.
+
+  LX. Koshikibu no Naishi.
+  *An Attack Well Met.*
+  As, by Ōe’s mount
+  And o’er Iku’s plain, the way
+  Is so very far,—
+  I have not yet even seen
+  *Ama-no-hashidate.*
+
+  LXI. Ise no Osuke.
+  *From the Old to the New.*
+  Eight-fold cherry flowers
+  That at Nara,—ancient seat
+  Of Our State,—have bloomed,
+  In Our Nine-fold Palace court
+  Shed their sweet perfume to-day.
+
+  LXII. Sei Shonagon.
+  *A Warning.*
+  Though in middle night,
+  By the feigned crow of the cock,
+  Some may be deceived;—
+  Yet, at *Ausaka’s* gate
+  This shall never be allowed.
+
+  LXIV. Gon-Chunagon Sadayori.
+  *A Clearing Mist at Uji.*
+  Lo! at early dawn,
+  When the mists o’er Uji’s stream
+  Slowly lift and clear,
+  And the net-stakes on the shoals,
+  Near and far away, appear!
+
+  LXV. Sagami.
+  *Grief in Misery.*
+  Even when my sleeves,
+  Through my hate and misery,
+  Never once are dry,—
+  For such love my name decays:—
+  How deplorable my lot!
+
+  LXVI. Saki no Daisojo Gyoson.
+  *Friends in Solitude.*
+  Let us, each for each
+  Pitying, hold tender thought,
+  Mountain-cherry flower!
+  Other than thee, lonely flower,
+  There is none I know as friend.
+
+  LXVIII. Sanjo-In.
+  *Remembered Happiness.*
+  If, against my wish,
+  In the world of sorrows still,
+  I for long should live;—
+  How then I should pine, alas!
+  For this moon of middle-night.
+
+  LXIX. Noin Hoshi.
+  *The River Tatta in Autumn.*
+  By the wind-storm’s blast,
+  From Mimuro’s mountain slopes
+  Maple leaves are torn,
+  And, as (rich) brocades, are wrought
+  On (blue) Tatta’s (quiet) stream.
+
+  LXX. Ryozen Hoshi.
+  *Twilight in Autumn.*
+  In my loneliness
+  From my humble home gone forth,
+  When I looked around,
+  Everywhere it was the same;—
+  One lone, darkening autumn eve.
+
+  LXXI. Dainagon Tsunenobu.
+  *An Evening Breeze in Autumn.*
+  When the evening comes,
+  From the rice leaves at my gate
+  Gentle knocks are heard,
+  And into my round rush-hut
+  Autumn’s roaming breeze makes way.
+
+  LXXII. Yushi Naishinno-ke no Kii.
+  *Forewarned, Forearmed.*
+  Well I know the fame
+  Of the fickle waves that beat
+  On Takashi’s strand!
+  Should I e’er go near that shore
+  I should only wet my sleeves.
+
+  LXXIII. Gon-Chunagon Masafusa.
+  *Mountain Cherry-Bloom.*
+  On that distant mount,
+  O’er the slope below the peak,
+  Cherries are in flower;—
+  May the mists of hither hills
+  Not arise to veil the scene.
+
+  LXXIV. Minamoto no Toshiyori Ason.
+  *Miscarried Prayer.*
+  I did not make prayer
+  (At the shrine of Mercy’s God)!
+  That the unkind one
+  Should become as pitiless
+  As the storms of Hase’s hills.
+
+  LXXV. Fujiwara no Mototoshi.
+  *Hope Deferred.*
+  Though your promise was
+  “Like the dew on moxa plant,”
+  And, to me, was life,—
+  Yet, alas! the year has passed
+  Even into autumn time.
+
+  LXXVI. Hoshoji no Nyudo Saki no Kwampaku Daijo-Daijin.
+  *A View at Sea.*
+  O’er the wide sea-plain,
+  As I row and look around,
+  It appears to me
+  That the white waves, far away,
+  Are the ever-shining sky.
+
+  LXXVII. Sutoku-In.
+  *Faith in Reunion.*
+  Though a swift stream be
+  By a rock met and restrained
+  In impetuous flow,
+  Yet, divided, it speeds on,
+  And at last unites again.
+
+  LXXVIII. Minamoto no Kanemasa.
+  *A Night at Suma’s Gate.*
+  Guard of Suma’s Gate,
+  From your sleep, how many nights
+  Have you waked at cries
+  Of the plaintive sanderlings,
+  Migrant from Awaji’s isle?
+
+  LXXIX. Sakyo no Tayu Akisuke.
+  *Moonlight among Clouds.*
+  See, how clear and bright
+  Is the moon-light finding ways
+  ’Mong the riven clouds
+  That, with drifting autumn-wind,
+  Gracefully float o’er the sky!

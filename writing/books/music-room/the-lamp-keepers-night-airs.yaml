@@ -1,0 +1,59 @@
+schema: 2
+id: the-lamp-keepers-night-airs
+kind: book
+status: draft
+title: "Night Airs of the Long Winter"
+spine: "NIGHT AIRS OF THE LONG WINTER"
+author: "the Lamp-Keepers of the Long Winter"
+date: { year: null, display: "in the Long Winter, in the lamp-rooms, the twelfth year the sun was owed" }
+
+stratum: 1
+class: 7
+division: 20
+mark: NIG
+form: ""
+
+language: long-winter-speech
+physical:
+  dimensions_cm: [15, 10, 1.5]
+  mass_kg: 0.2
+  binding: "a pocket book in boards covered with close-shorn white fleece, sewn on reindeer sinew; the leaves a grey felted paper smudged with lamp-black at the fore-edge; written in a tall script whose upright strokes are each capped with a small flame-mark, with the airs set out as rows of finger-holes, filled or open, for a six-holed pipe; the gilt flames on the spine lean and steady in candlelight"
+  cover: "A small, thick book in white fleece gone yellow at the edges and grey with soot along the fore-edge, where it has been held in a hand that was trimming a wick. On the front, in gilt, a short wooden pipe with six holes, and above it a single lamp-flame. The gilt flame leans one way and then the other as the light around it moves, as if in a draught. A loop of sinew at the spine for hanging it on a nail beside a lamp."
+  condition: worn
+  colour: "white fleece and soot"
+
+length: excerpt
+yield: { read: 2, shelve: 1 }
+room: music-room
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  # Night Airs of the Long Winter
+
+  *As the Lamp-Keepers play them, on the small pipe, in the lamp-room.*
+
+  **For the Trimming.** A short air in three parts, one for each cut of the wick. It is played quick and stops dead, and the hand is ready for the scissors.
+
+  **For the Turn of the Watch.** Begun by the keeper going down and finished by the keeper coming up, who must take it up on the very note it was left on. A watch that cannot finish the air has slept on the stair.
+
+  **For When No Ship Comes.** The longest of the airs and the plainest. It is played at the end of a night when the lamp has burned and nothing has passed. It does not grieve. It is played so that the light has had company, and so that the dark knows it was watched.
+
+  **For the Fog.** Slow, and played softly, with the breath held at the end of each phrase a little longer than the ear expects. It is not a warning. It is played so that the keeper at the window may hear his own pipe, and know that there is one more sound in the world than the fog allows.
+
+  **For the Frost on the Glass.** A thin air, high on the pipe, with a small turn at the close of each line like the cracking of ice. The keeper plays it while he breathes on the pane and rubs a clear place with his sleeve. A keeper who has no frost to play it for plays it anyway, in memory, which is allowed.
+
+  **For the Stair.** The longest climb in the lamp-room is the stair to the light, and it has an air of its own, played in steps, one for each turn. A keeper who comes up out of breath need not finish it. A keeper who can finish it has not been climbing hard enough, and the old ones will say so.
+
+  **For the Gull.** Short and comic, with a squeal in the middle, and the one air that the keepers laugh at. It is played when a gull has taken the bread from the window-sill, which in the Long Winter is rarer than it was, and is a matter of some pride. The keepers say that the gull knows the air and comes for it.
+
+  **For the Sleeping Watch.** Played low and plain, at the change of the watch, by the hand coming on to the hand going off. It is not a lullaby, and the lamp-room does not use the word. It is an air for the man who has slept through part of his hour and woken to find his watch-mate has stood it for him, and who is not to thank him for it until morning.
+
+  **For the Long Dark.** Hardly an air at all: a held note, then another, then a rest, and again. It is played on the night when no day has been seen for so long that the keepers have stopped counting, and nobody is asked to say how long. A keeper may stop at any note, and the next takes it up.
+
+  **For the New Hand.** The first air a new hand learns, and the only one he is taught by a hand laid over his own. It is three notes and a long pause, and it is meant to be played badly, at first, for a good while. The old ones say that a new hand who plays it well the first night will not stay.
+
+  **For the Watch Come Off.** The last of the night airs, and a plain one. It is a short air, a little brighter than the others, with a rise at the end that is the pipe’s own and not the player’s. The man who has finished his watch plays it going down the stair, and the man who has come up finishes it.
+marginalia:
+  - hand: flett
+    after_paragraph: 5
+    text: "I never could play. At Selvar I kept the lamp in silence for ships I would not see, and called it the work. This is its tune, I find. Here there is one ship only, and it comes in after I have gone. I keep the lamp trimmed all the same."

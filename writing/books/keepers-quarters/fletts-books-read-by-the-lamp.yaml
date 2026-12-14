@@ -1,0 +1,70 @@
+schema: 2
+id: fletts-books-read-by-the-lamp
+kind: book
+status: draft
+review: [orcadian-reader]
+title: "Books Read by the Lamp"
+spine: "READ BY LAMP"
+author: "Morgan Flett, the Eleventh Keeper"
+date: { year: null, display: "the Margin, house-years 2–40 of the Eleventh Keeping" }
+
+stratum: 0
+class: 0
+division: 20
+mark: FLE
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [17, 11, 2.4]
+  mass_kg: 0.25
+  binding: "twenty penny notebooks in black card covers with red cloth spines, the kind sold at a stationer’s on a harbour street, sewn again in the Bindery where they had come loose; written in soft pencil, small and upright, a line to a book; the house’s open-hand watermark in the lower margin of every leaf; a paper label on the first lettered in pencil reads READ BY LAMP, and each notebook’s numeral (I to XX) is pencilled on its spine"
+  cover: "A cheap notebook in shiny black card, scuffed grey at the corners, with a spine of red bookcloth faded to brick where it stood in the light. The stitching at the spine is newer than the book, neat and tight. A paper label on the front, lettered in small upright pencil capitals: READ BY LAMP. On the inside of the board, in faded print, the name of a harbour-street stationer, faded."
+  condition: worn
+  colour: "black"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: keepers-quarters
+tells: [imprint-checks]
+
+text: |
+  *Books read, a line to each, as the library box was kept at the light: the year, what it was about, where it was read, and what I thought. At the light the library box came by the quarter, and I had it read through by the second week. Here the box has no bottom.*
+
+  House-year 2. A book of voyages, the Arctic, much frostbite. Read in the hall, after the hopper. Good. House-year 2. A grammar of a language with no word for no. Read at the window seat. Gave up at the verbs, which seemed to agree with everything. House-year 3. A book of sauces. Read in the kitchen. Hungry.
+
+  House-year 4. A treatise on the keeping of bees. Read in the hall. No bees here. Thought about bees for a week. House-year 4. A novel about a governess, three volumes bound as one. Read at the window seat over a month. The governess was right all along, and it took the others nine hundred pages to see it.
+
+  House-year 5. A book of tides and their causes, with tables for coasts I will never see. Read at the window seat, with a pencil. Checked three of the tables against what I remember of a harbour wall, and they held. House-year 5. A life of a canal engineer, in two volumes. Read in the hall. Liked the canal more than the engineer.
+
+  House-year 5. A manual of seamanship for boys. Read at the top of the ladder in the long room, where I found it. Looked for something to correct and found nothing, which annoyed me. House-year 6. A book of travels in a desert, all thirst. Read in the kitchen with a jug by me. Drank the jug.
+
+  House-year 6. A history of a fishing town on a coast I don’t know, from its first pier to its last herring. Read in the hall. Good, and sad at the end, the way histories of towns are. House-year 8. A book on the care of the teeth. Read at the window seat. Changed a habit: brush for longer. The board would approve.
+
+  House-year 8. A collection of ghost stories, the short kind. Read in the kitchen with the door open. Nothing happened, and I was not sorry. House-year 9. A book on the keeping of accounts by double entry. Read in the Bindery. Took to it at once: every sum has a partner, and neither is allowed to be left out.
+
+  House-year 9. A dictionary of the words of sailmakers. Read in the Bindery, by the press. Learned three. Have used one. House-year 10. A book on how to sleep well. Read late. Slept badly. House-year 12. A book of patience games for one. Read in the hall. Made a pack from Bindery card and lost at every game but the dull one.
+
+  House-year 12. A book of wild flowers of the north, with coloured plates. Read at the window seat. Knew nine of them by their faces and the rest by their names, which is the wrong way round. House-year 12. A treatise on sheep, their breeds and their ailments. Read in the hall. Never kept sheep. Read it as if I had, and thought about it too long.
+
+  House-year 13. A cookery book from a hot country, every page red with pepper. Read in the kitchen. Nothing in the stores hotter than black pepper. Made one dish with it. It was a dish, of a kind. House-year 15. A book on the building of drystone walls. Read in the hall. No stone here to try it on. I miss stone more than I knew.
+
+  House-year 15. A volume of speeches to a parliament, its leaves never cut. Read in the hall, cutting as I went. Agreed with the short speeches more than with the long ones. House-year 15. A guide to the birds of a river mouth. Read at the window seat. No birds here. Missed the gulls, and not the noise of them.
+
+  House-year 16. A history of a war nobody won, in four volumes. Read in the hall all winter. Nobody won it in the fourth volume either. House-year 18. A peedie book of riddles. Read at the window seat. Guessed four. Looked up the rest at the back, and was cross with myself, and then with the book.
+
+  House-year 18. A history of lace, with samples tipped in. Read in the hall, hands washed first. Did not know a thread could carry so much argument. House-year 19. A manual for the repair of boots. Read at the Bindery bench. Resoled nothing, and felt competent.
+
+  House-year 19. The book of sauces again, by the lamps in the long room this time. Made one of them. It was good. House-year 20. A manual of first aid for miners. Read in the hall. Bandaged my own wrist to see how it went, and undid it. Remark: the Drop brought three more tonight. At the light that was a fortnight's reading.
+
+  House-year 21. A treatise on the weather at sea. Agreed with nearly all of it. Missed the weather, which the book can’t help. House-year 24. A book of voyages to the south, all heat and flies. Read in the hall when the windows were dim, and it warmed the place. House-year 26. A history of road-making. Better than it had any right to be.
+
+  House-year 27. A narrative of a long walk across a continent, mostly about boots. Read in the hall over a winter. Walked it a page a day and a mile a page, and arrived in the same chair. House-year 27. A book of puzzles in arithmetic. Read at the window seat. Solved the first twelve and was pleased, and the last three have not forgiven me.
+
+  House-year 28. A book of ship’s cookery: hard tack and pease. Read in the kitchen. Not hungry. House-year 30. A book on the cleaning of brass. Read in the hall. Changed a habit: vinegar and flour now, brushed off dry, Saturdays as before. House-year 32. A grammar of a language of the far north, with many words for snow and none for hurry. Took to it.
+
+  House-year 33. A treatise on rope, its lay and its wear. Read in the hall. Knew most of it by the hands, and learned why an old splice always goes at the same place. House-year 33. A comic novel about a village cricket match. Read at the window seat. Never understood cricket and laughed anyway; it is all in the arguing.
+
+  House-year 34. A long novel about a voyage, read on the ladder in the long room, a chapter between shelvings. The voyage was long and the book longer. House-year 38. A book on the stars, for navigators. No stars here to check it by. Took its word. House-year 40. A book on the cutting of peats, with pictures. Read at the window seat. Could smell it. The best of the year.
+
+  House-year 40. A book of old harbour songs, with the tunes in staff. Read in the hall. Hummed the ones I knew and made up the ones I did not, which the book would not have liked. House-year 40. A history of clay pipes and the men who made them. Read at the window seat over a week of evenings. Never smoked a pipe. The pipes were good company all the same.

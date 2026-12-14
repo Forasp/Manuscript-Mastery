@@ -1,0 +1,73 @@
+schema: 2
+id: the-flame-permits-of-the-tycho-ring
+kind: book
+status: draft
+title: "Flame Permits Granted by the Fire Office of the Tycho Ring"
+spine: "FLAME PERMITS · TYCHO RING"
+author: "the Fire Office of the Tycho Ring"
+date: { year: 2160, display: "Tycho Ring, 2160" }
+
+stratum: 3
+divergence: { year: 2102, point: "The orbital cities ban paper as a fire risk, and all writing is kept as held light." }
+class: 6
+division: 80
+mark: FLA
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [22, 15, 0.6]
+  mass_kg: 0.3
+  binding: "a thin register of held light: leaves of pale ceramic, each holding its text as a faint steady glow, set in a frame of the same ceramic that warms a little in the hand; slid into a sleeve of grey fireproof felt with one red stripe, printed with a flame struck through by a bar; the register number in arabic in red on a white plate at the head of the spine"
+  cover: "A sleeve of dense grey felt, matt and faintly metallic, with a single red stripe running from head to tail and, in the centre, the Fire Office’s mark printed in red: a small upright flame with one bar struck across it. Slide the register out and its ceramic face is the colour of skimmed milk, holding the first entry in soft lines of light that do not flicker. It is a little warm, as if someone had just put it down."
+  condition: sound
+  colour: "fire-sleeve grey and red"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: chandlery
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  *Fire Office of the Tycho Ring. Register of open-flame permits, 2160.* Each entry gives the permit, the flame, the purpose, the deck, the duration, the officer attending and the extinguisher class. Refusals are entered with the reason. Any resident may read this register, and any applicant may appeal to the Office in person.
+
+  Permit 2160/03. Birthday cake, nine candles, for Ines Okafor-Lindqvist, aged nine, Deck 14. Duration eight seconds, the time required to wish and blow. Officer attending: Hale. Extinguisher class A. Granted. The candles were blown out in one breath, and the extinguisher was not discharged. The officer was given cake.
+
+  Permit 2160/11. One forge fire, charcoal, for the journeyman examination of the smiths’ cooperative, Deck 3, forty minutes under hood. Officer attending: Brandt. Extinguisher class D. Granted. The candidate, Teodor Vasić, forged a gate-hinge and passed. He asked to keep the scale swept from the anvil. Refused as debris; granted as a keepsake.
+
+  Permit 2160/41. One candle, wax, for a wedding, Deck 9, ninety seconds. Officer attending: Hale. Extinguisher class B. Granted. The couple lit it together from a single match, also permitted. The officer reports that the guests held their breath for the full ninety seconds, which was not required.
+
+  Permit 2160/42. One oil lamp, for Mr Adebayo Rourke, aged ninety-one, who has asked to see a flame before he dies. Granted, four minutes, at the officer’s discretion. Officer attending: Brandt. The officer extended it to ten. Mr Rourke said it was smaller than he remembered, and asked for it to be left with him. Refused, with regret.
+
+  Permit 2160/44. One candle, wax, for the naming of a child, Deck 11, forty seconds. Officer attending: Okonkwo. Extinguisher class B. Granted. The child, nine days old, took no notice of the flame beyond looking at it throughout, and the parents asked that the register note that she had been looked at by it.
+
+  Refusal 2160/47. One bonfire, driftwood, imported, for the Deck 20 midsummer, which the applicants say their grandparents kept on Earth. Refused: no open fire above one square metre is permitted anywhere on the Ring. Offered instead: one candle, sixty seconds, the whole deck attending. Accepted. Three hundred and sixty residents attended.
+
+  Permit 2160/52. One candle, for a storyteller, Mrs Lubna Haddad, Deck 12, twenty minutes. Officer attending: Hale. Extinguisher class A. Granted, subject to the twenty minutes. Seventy children attended, and the twenty minutes were kept to the second. The story is not recorded, the Office holding flames and not stories, and the officer has been asked what it was about and says he cannot repeat it properly.
+
+  Permit 2160/58. One taper and one stick of sealing wax, for the Ring’s archivist, Ms Juno Abara, to seal the founding charter in the old manner on its anniversary, Deck 1, thirty seconds. Officer attending: Hale. Granted. The charter is kept as light, so the seal was pressed onto a ceramic tile and set beside it.
+
+  Permit 2160/60. One candle, for the welcome of the outer-hull survey crew, eleven months away, Deck 2 lock lounge, five minutes. Officer attending: Brandt. Extinguisher class A. Granted. The crew, six in number, stood in a line and said nothing for the whole five minutes. The officer reports that one of them was seen to touch the table beside it, as if to check that it was there.
+
+  Permit 2160/63. One match, struck, for a class of fourteen children at the Deck 14 school who have never seen fire. Duration: the length of the match. Officer attending: Okonkwo. Extinguisher class A. Granted. The children asked where the fire goes when it goes out. The officer did not know, and has asked the Office. The Office does not know.
+
+  Permit 2160/66. One candle, for the lantern-making competition of the Deck 14 school, eleven entries, thirty seconds each. Officer attending: Okonkwo. Extinguisher class A. Granted. The prize was awarded to an entry made of a drinking vessel and a sheet of translucent film, by a girl of ten, who explained that she had never seen a lantern and had made it from the word.
+
+  Refusal 2160/71. One candle, for reading. The applicant, Mr Sefton Ware, states that he owns a paper book and wishes to read it as it was meant to be read. Refused: paper is not permitted, and the Office has not been told of any paper book. The officer has been asked to forget the application. The officer has been unable to.
+
+  Refusal 2160/79. One candle, for a séance, Deck 17, the applicants wishing to speak with the late Chief Engineer. Refused: the purpose is not within the Office’s remit, which rules on flames and not on the dead. The applicants were invited to apply under memorial, and did, and were granted forty seconds. The officer attending, Hale, has noted that no one spoke.
+
+  Permit 2160/88. One oil lamp, for the memorial of Mr Adebayo Rourke, Deck 9, at the family’s request, four minutes. Officer attending: Brandt, at the officer’s own request. Granted. The family asked whether it was the same lamp. It is. The Office keeps it in store with its wick trimmed, for anyone who asks.
+
+  Permit 2160/91. One candle, for the sixtieth anniversary of Mr and Mrs Ferreira-Nakamura, Deck 5, forty seconds. Officer attending: Brandt. Extinguisher class A. Granted. They asked whether it might be the same flame as at their wedding, and the officer explained that flames are not kept. They said they knew that, and thanked him anyway.
+
+  Permit 2160/93. One candle, for a mother on Deck 8 whose son has been seven months on the Luna run, sixty seconds, in the corridor outside her door. Officer attending: Hale. Extinguisher class A. Granted. The corridor was cleared at her request and the neighbours stood at their doors. The ship her son is aboard has been told, and has sent word that it has noticed.
+
+  Permit 2160/96. One candle, for the Fire Office’s year’s end, Deck 1, sixty seconds. Applicants: the officers of the Office, nineteen. Officers attending: all. Extinguisher class B. Granted by the Office to itself, which the regulations do not forbid. Note: no officer wished to be the one to put it out. At the sixtieth second Hale did, being senior.
+
+  *Totals for 2160.* Applied for, 104. Granted, 97. Refused, 7, of which 4 were met by a smaller flame. Flame burned under permit: three hours, six minutes and nine seconds in all. Fires not permitted: none recorded. The Office reminds residents that the Ring is safe because it is careful, and that this register is open to them.
+variants:
+  - paragraph: 5
+    text: |
+      Permit 2160/42. One oil lamp, for Mr Adebayo Rourke, aged ninety-one, who has asked to see a flame before he dies. Granted, four minutes, at the officer’s discretion. Officer attending: Brandt. The officer extended it to twelve. Mr Rourke said it was larger than he remembered, and asked for it to be left with him. Refused, with regret.

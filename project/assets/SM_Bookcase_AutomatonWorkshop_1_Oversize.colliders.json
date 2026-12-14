@@ -1,0 +1,218 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_Bookcase_AutomatonWorkshop_1_Oversize_Back",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.417348,
+        0.9425,
+        0.016
+      ],
+      "pos": [
+        0.0,
+        1.1125,
+        -0.016
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_AutomatonWorkshop_1_Oversize_Plinth",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.417348,
+        0.085,
+        0.384167
+      ],
+      "pos": [
+        0.0,
+        0.085,
+        -0.384167
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_AutomatonWorkshop_1_Oversize_Shelf0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.417348,
+        0.0125,
+        0.275317
+      ],
+      "pos": [
+        0.0,
+        0.1825,
+        -0.295317
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_AutomatonWorkshop_1_Oversize_Shelf1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.417348,
+        0.0125,
+        0.275317
+      ],
+      "pos": [
+        0.0,
+        0.72,
+        -0.295317
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_AutomatonWorkshop_1_Oversize_Shelf2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.417348,
+        0.0125,
+        0.275317
+      ],
+      "pos": [
+        0.0,
+        1.2575,
+        -0.295317
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_AutomatonWorkshop_1_Oversize_Shelf3",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.417348,
+        0.0125,
+        0.275317
+      ],
+      "pos": [
+        0.0,
+        1.5275,
+        -0.295317
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_AutomatonWorkshop_1_Oversize_Shelf4",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.417348,
+        0.0125,
+        0.275317
+      ],
+      "pos": [
+        0.0,
+        1.7975,
+        -0.295317
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_AutomatonWorkshop_1_Oversize_SideL",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.167315,
+        1.2,
+        0.422552
+      ],
+      "pos": [
+        0.584663,
+        1.2,
+        -0.422552
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_AutomatonWorkshop_1_Oversize_SideR",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.167315,
+        1.2,
+        0.422571
+      ],
+      "pos": [
+        -0.584663,
+        1.2,
+        -0.422571
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_AutomatonWorkshop_1_Oversize_Top",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.417348,
+        0.1725,
+        0.401301
+      ],
+      "pos": [
+        0.0,
+        2.2275,
+        -0.401301
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

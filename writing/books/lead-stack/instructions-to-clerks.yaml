@@ -1,0 +1,73 @@
+schema: 2
+id: instructions-to-clerks
+kind: book
+status: draft
+title: "Instructions to Clerks of the Survey"
+title_original: "Instructiones clericis Descriptionis"
+spine: "INSTRUCTIONES CLERICIS"
+author: "The Exchequer of the Unending Survey"
+date: { year: 1388, display: "the Hall of the Exchequer, Westminster, in the Survey’s 303rd year; the ninth issue" }
+
+stratum: 4
+class: 3
+division: 10
+mark: INS
+form: ""
+
+language: latin
+physical:
+  dimensions_cm: [24, 16, 4]
+  mass_kg: 4.0
+  binding: "a clerk’s desk-book: oak boards sheathed in sheet lead, with an iron staple riveted through one corner where it was once chained to a desk, and a short length of broken chain still hanging from the staple; the text written large and plain, for reading aloud"
+  cover: "A small lead-cased book, dull grey, with an iron staple through its top corner and three links of rusted chain trailing from it across the floor, the last link snapped open. Stamped on the front in square capitals: INSTRUCTIONES, and under it the Roman numeral IX. The dust lies flat on the lead and on the chain alike."
+  condition: worn
+  colour: "lead grey, rust"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: immovable
+    trigger: carry
+    ends: counter:levitate
+    note: "It was chained to a desk once. It hardly needed to be."
+yield: { read: 2, shelve: 1 }
+room: lead-stack
+found_in: scriptorium
+tells: [immovable]
+
+text: |
+  **INSTRUCTIONS TO CLERKS OF THE SURVEY.** To be read on a clerk’s first morning. The ninth issue.
+
+  1. Enter everything. The first commissioners asked of each manor who held it, how many ploughs, how much wood, how many swine. Ask that, then further.
+
+  2. After the land, the beasts. After the beasts, what the beasts breathe.
+
+  3. What is not entered, the Exchequer does not know. It does not care to not know anything.
+
+  4. If you find nothing to enter, enter that.
+
+  5. Your desk, stool, pen and person are entered each morning by the clerk at the next desk. Be civil: he is being thorough about you.
+
+  6. Ledgers are rolled, not carried. Should a trolley fail under one, enter the trolley.
+
+  7. Do not be downcast. All you write is kept for ever, which is more than most work can say.
+
+  8. Enter in the order of arrival and not of importance. A sparrow that comes to the window before the sheriff is entered before the sheriff. The sheriff is entered second, and his face, which will be a study.
+
+  9. What you did not see yourself, enter as reported, and enter who reported it. The reporter is entered reporting, by the clerk at the next desk. If the reporter is you, you have been very thorough, and are to be congratulated at the next sitting.
+
+  10. Do not hurry. The thing will wait for you, being the thing; and the thing that does not wait is to be entered as not having waited, with the time it took to go. Haste is the commonest fault of the young, and the next commonest is entering the haste.
+
+  11. If you are out of breath from the stair, enter your own first. The dust of the stair is the Hall’s and not the Survey’s, and is not to be entered against the Survey, but you may mention it. The porter will be glad of the mention.
+
+  12. Strike nothing. A scraped leaf is a hole, and the Exchequer does not know holes. Where you have entered an error, enter the correction beside it, and the correction of the correction, if it wants one, and so on until the leaf is full. A full leaf is never a fault.
+
+  13. Dinner is at the sixth hour, and is entered, with what was on the plate and what was left. Rest is taken at the ninth, and is entered by the next desk. A clerk who does not rest is entered not resting, and sent home, and entered going.
+
+  14. A stranger in the Hall is entered at the door, civilly, with his name, his errand and his boots. If he has no errand, enter that. If he says he has come to see the Survey, direct him to the nearest desk, where he will be seen at once.
+
+  15. A clerk who weeps at his desk is to be entered weeping, and given a stool nearer the window, and a cup of small beer from the Hall’s buttery. It is no fault in a clerk to weep. It is a very thorough entry, and the Barons have said they would be sorry not to have it.
+
+  16. Spoiled leaves are not burned. Enter that the leaf is spoiled, and the reason, and bind it at the back of its roll, where it will be kept with the others for ever. No entry of the Hall has yet been lost, and none is to be the first.
+
+  17. On going home at evening, you are entered by the clerk of your own parish, at your own door, going in. Be civil to him, as to the clerk at the next desk. Sleep well. You will be entered sleeping, and you will not know, which is the one mercy of the work.

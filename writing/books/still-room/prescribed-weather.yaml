@@ -1,0 +1,79 @@
+schema: 2
+id: prescribed-weather
+kind: book
+status: draft
+title: "Prescribed Weather: a Formulary for General Practice"
+spine: "PRESCRIBED"
+author: "the Weather Formulary Committee of the Somerset Practitioners"
+date: { year: 2134, display: "Bridgwater, 2134" }
+
+stratum: 3
+divergence: { year: 2058, point: "Weather becomes something that can be ordered, and so something that can be bought and licensed." }
+class: 6
+division: 10
+mark: PRE
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [19, 12, 0.6]
+  mass_kg: 0.1
+  binding: "nineteen slim pocket books in matte grown card the colour of wet slate, damp-proof and faintly fibrous, round-cornered for a coat pocket, the entries printed in plain type with each weather’s code in the margin; a small window set into each front cover, in which a single drop of water runs slowly sideways and never reaches the edge; PRESCRIBED in plain type, and the part number in arabic on a small plate at the head of the spine"
+  cover: "A small round-cornered book in matte card the grey of a slate roof after rain, soft and slightly fibrous at the edges as if grown rather than pressed. PRESCRIBED printed in plain white capitals across the top. Below it, a little clear window no bigger than a thumbnail, and inside it a single bead of water drifting sideways, very slowly, from left to right. The card smells faintly of a wet pavement."
+  condition: sound
+  colour: "wet slate"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: still-room
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  *Prescribed Weather: a Formulary for General Practice. Compiled by the Weather Formulary Committee of the Somerset Practitioners, Bridgwater. 2134 edition, superseding 2129. For use with Form M. Keep in the bag, with the thermometer.*
+
+  **How to prescribe.** A weather prescribed is a weather licensed. Write it on Form M with the code, the holding’s licence number and the patient’s, and the Licensing Office will grant it on your certificate, above the holding’s ambient share. Doses are in days and hectares. Hardness is on the Office’s scale of one to nine.
+
+  **W-1. Sea-mist, soft.** Coastal holdings from Burnham to Brean only. Two mornings, hardness one, lifting by ten. For dry skin and the eczemas of winter. The patient should be out in it, not looking at it through a window. Tell them so; they will not believe you until the second morning.
+
+  **W-2. Drizzle, fine.** One holding, three mornings, between six and nine, hardness one. For catarrh and the dry cough of a heated house. The patient should walk out in it on the second morning without a hood. Do not combine with W-7 on the same holding: the Office takes the two together for one grey week and will grant the first only.
+
+  ---
+
+  **W-3. Dry spell, local.** One holding, fourteen days, wind not above force three. For the chest in spring. Prescribe on Form M with the holding’s licence number. Do not prescribe sunshine for low spirits: the Office will refuse it, and the patient will blame you, not the Office.
+
+  **W-4. Mild evening, still.** One evening, from five until nine, no wind, hardness nil, between twelve and sixteen degrees. For the nervous stomach, and for the patient who will not stop working. Prescribe it for a Friday if you can; the Office grants Fridays most readily, for reasons it has not published.
+
+  **W-5. Still cold morning.** One morning, frost permitted in season, no wind, the sky clear by eight. For the grieving, in the first weeks. Prescribe one. Do not repeat it without seeing the patient, and do not tell the family what it is for. They will know.
+
+  **W-6. Heavy dew.** One holding, five mornings, to be gone by eight. For tired eyes, and for the feet of those who stand all day. The patient goes out in thin soles and stands in the grass for a quarter of an hour; advise a towel and a chair at the door. The Office refuses it in the months of frost, and the practitioner should not argue.
+
+  **W-7. Overcast, even.** One holding, three days, no glare, hardness one. For the migraine, and for eyes in the first week after an operation. The neighbours will complain of a grey week. They are not entitled to a refund, and should be told so kindly.
+
+  ---
+
+  **W-8. Rain on the roof, at night.** One holding, seven nights, from midnight until five, hardness two, nothing heavier. For sleeplessness. Make sure the patient has a slate roof or a tin one: thatch does not carry the dose. Not to be prescribed for anyone who lives under a skylight.
+
+  **W-9. Summer rain, warm.** One holding, one afternoon, hardness three, no thunder and no hail. For the patient shut up in himself, and for a dust-chested household in a dry July. Hail is never granted, and a practitioner who writes “no hail” on Form M has written something the Office takes as an insult. Leave the line blank.
+
+  **Not to be prescribed.** Sunshine, for any complaint whatever; the Office has never granted it on a certificate. Wind: the Office does not sell wind to small holders, and a patient is a small holder for the purpose. Snow, for children. Fog of any particular shape. Weather for a holding not the patient’s own.
+
+  **On the Office.** The Office may refuse a prescription, but may not alter it. A practitioner whose dry fortnight is granted as ten days has not been granted it, and should write to the Office, not to the patient. The Committee keeps a file of such letters at Bridgwater. It is not short.
+
+  **On Form M.** The commonest error is the patient’s licence number written in the holding’s box and the holding’s in the patient’s. The Office returns these unread, and the weather is lost by three weeks. The second commonest is the date written in the old style. The third is a signature smudged past reading, for which the Committee has no explanation.
+
+  **On the thermometer.** The thermometer in the bag is for the practitioner and not for the patient. Read the room and the sky, and enter both on the back of Form M, so that the Office may see on what ground a mild day was thought to be needed. A thermometer that has been dropped is to be sent back to Bridgwater, and not shaken.
+
+  **Patients who move.** A patient who changes holding during a course must tell the Office, since a weather prescribed for one holding is not carried to another. If the move is made at the patient’s own wish the course lapses. If it was made on the practitioner’s advice the Committee expects a letter, and has received several.
+
+  ---
+
+  **Children.** A child’s dose is half the days, never half the hardness. A child given a soft sea-mist at hardness a half will not notice it, and will ask for snow. See above, on snow. The Committee is aware that this section has made no practitioner popular in any school in the county.
+
+  **Drought years.** In a declared drought, rain orders are filled by lot, and a prescribed rain is a rain order. The Committee has asked the Office for an exemption every year since 2121. The Office regrets this. Prescribe the W-5 instead, if it is a mild case: cold costs nothing in a drought.
+
+  **A last note.** No prescription is needed for rain at a funeral; see the Handbook. And before you write any weather on Form M, look out of the window. The kindest weather to prescribe is very often the weather that was coming anyway, and the patient need never know which it was.
+variants:
+  - paragraph: 13
+    text: |
+      **On the Office.** The Office may alter a prescription, but may not refuse it. A practitioner whose dry fortnight is granted as ten days has not been granted it, and should write to the Office, not to the patient. The Committee keeps a file of such letters at Bridgwater. It is not short.

@@ -1,0 +1,85 @@
+schema: 2
+id: the-journal-of-the-klenk-family
+kind: book
+status: draft
+title: "The Journal of the Klenk Family’s Journey to the Black Sea"
+title_original: "Reisetagebuch der Familie Klenk"
+spine: "REISE"
+author: "Johann Georg Klenk, linen-weaver"
+date: { year: 1816, display: "Württemberg and the Danube, March to December 1816 (a late copy)" }
+
+stratum: 4
+class: 9
+division: 70
+mark: KLE
+form: ""
+
+language: german
+physical:
+  dimensions_cm: [17, 11, 2.2]
+  mass_kg: 0.2
+  binding: "a traveller’s journal of twenty-four quires sewn into a limp cover of brown pigskin with a flap and a strap to buckle it; each volume a quire, its number written inside the strap’s fold (Quire 1 to Quire 24)"
+  cover: "A limp brown pigskin cover, the grain worn smooth and dark where a hand has gripped it, with a long flap folded over the fore-edge and a strap through a brass buckle. REISE is pressed into the flap in plain capitals. The lower edge is stained in a wavering band from a boat’s bilge, and the leather there has dried stiff. A rime of frost-white bloom along the edges that does not melt, thick in the creases of the strap."
+  condition: worn
+  colour: "brown"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: recursive
+    trigger: carry
+    ends: counter:fasten
+    note: "Put it down and it is back where you lifted it, like the house at home each January. Fasten it, and it stays put."
+yield: { read: 3, shelve: 1 }
+room: loop-stack
+found_in: map-gallery
+tells: [recursive]
+
+text: |
+  *In the Rems valley, 3 March.* On New Year’s morning we were in our own house again, as every year: unsold, the loom where it stood, the bread-crock as bare as it was. Barbara blew up the fire from the banked coals and said, well, Hans Jörg. I said, well. Then we began on the journal.
+
+  *4 March.* Sold the house to Häußler for the price he paid the first time. He has learned not to bargain and I have learned not to ask more. Sold the loom to young Kienzle, who will weave on it till the New Year and then find it in my house again.
+
+  *10 March.* Barbara sewed the price of the house into the lining of her coat, in four places, as she does, and unpicked a seam that was already unpicked. The children pretend not to watch. Christel asked whether it is a secret, and Barbara said it is a habit, which is better.
+
+  *16 March.* Set out with the handcart and the bedding, the children walking. Over the Alb by Geislingen in sleet. At the inns they ask where we are going, and shake their heads at the Black Sea, and give the little ones bread. Everyone in Württemberg knows what this summer will do.
+
+  *Ulm, 30 March.* The quay full of boats being caulked and boatmen drinking against the work, and the town’s officer going from household to household with his list. Barbara counted the families waiting: more than last year, fewer than the year before, and every face she knew by its hat. A woman from the Remstal who sat down by us said she did not recall having met us. Barbara said that was likely.
+
+  *Ulm, 2 April.* Took the boat at the Danube gate with four other households. The boatman asked whether we had been on the river before. Barbara said, often. He laughed and said nobody goes down the river twice. Gottlieb asked if we will see the sea this time. I said we will.
+
+  *On the river, April.* The Ulm boats are flat as a barn floor, with a plank hut for the women and children and the men sleeping under the sky. We go with the stream, the boatmen at the long sweeps. Rain most days. Past Regensburg and Passau. Barbara knits stockings for the winter on the steppe.
+
+  *Linz, April.* A day’s wait at the toll-house for a clerk who was at his dinner, and the whole flat of us standing on the bank in the rain. A woman from the next boat sold eggs to the children for a pair of buttons. Gottlieb counted the towers of the town for me and told me which of them leans.
+
+  *Vienna, late April.* Our papers looked at by a clerk who asks the same questions every year and writes the answers down as if they were news. Bought bread at a price I will not set down. Christel named the church towers for the little one before they came in sight.
+
+  *Pressburg, early May.* We tied up under the castle hill, where the river bends, and the women went up into the town to buy bread. A boy in a blue coat sold us pears out of a basket, last year’s, and soft. The boatmen say the next days are the long ones, and the river will be wide.
+
+  *Below Pest, May.* The plain opens out, and the river with it, so wide that the far bank is a line of willows. Storks on the roofs of the villages. Cold for May, and the people say so, and look at the sky. We do not look at it. We know what it will do.
+
+  *At the fortress of Peterwardein, May.* The great white walls above the water, with a soldier on every corner of them, looking down at our boats as if we were goods. The pilot would not tie up till we were past, and Barbara said that was sensible of him. Gottlieb waved at the soldier; the soldier waved back, and was told something by a sergeant, and stopped.
+
+  *The Iron Gate, June.* The river runs fast between cliffs, and the water is white over the rocks. The boats are lightened, and we walk the bank with the bundles while the pilots take them down on ropes. Gottlieb walked beside me and told me where the path is bad before we came to it.
+
+  *Below the Gate, June.* The sickness is on other boats this year, not ours. Barbara keeps the children by her and boils the water. The river carries us on.
+
+  *Widdin, June.* Turkish soldiers on the bank in their wide trousers, and bread sold from a boat by the loaf: Barbara bought three and gave one to the family behind us. A boatman put a fig into Christel’s hand without saying a word, and she kept it a day before she would eat it. The sun came out for an hour and every one of us turned our faces up to it.
+
+  *Ismail, July.* The quarantine at the Russian frontier. Some weeks in the long sheds behind the fence; the guards bring bread and the children play in the dust. Two years we did not get past here before the cold came, and the little ones remember it. This year the gate opened in good time.
+
+  *Ismail, August.* Let out of the sheds on a Tuesday. A Russian official read our names from a long list and said them wrong, as he does, and Gottlieb corrected him, gravely, in German, and the official wrote down what Gottlieb said. Barbara paid the fee in coin from her coat, and nobody asked where it had come from.
+
+  *The steppe, September.* By cart across the grass, brown and standing to a horse’s belly, and no tree from one day to the next. The sky is bigger than the whole of the Rems valley. Christel says it is like walking on a table. The nights are cold already, and we sleep under the carts.
+
+  *On the steppe, late September.* A shepherd with a flock of three hundred came across the grass towards us and stopped at a little distance, to see what we were, and went away again satisfied. The grass is dry and sings in the wind. Barbara says it is the loneliest sound she knows, and she has stopped minding it.
+
+  *The colony, October.* The colonists who came in the first years took us in, as they do. A house of clay and reed, with a stove that burns dried dung, which Barbara would not have at home and here does not mind. They give us land to clear. I clear it. I know I cannot keep it.
+
+  *October.* I will write down why we go. The first years it was for land and for bread. Then we knew the land would not stay ours past the New Year, nor the bread. Now we go because the children ask to see the sea, and a man may do a foolish thing every year if it is the same thing.
+
+  *The colony, early November.* The frost has come, and the colonists have lit their stoves. Gottlieb is learning the words for the beasts in the Russian of the next village, and says them to the cow, who is not impressed. I walked out at dusk to the edge of the cleared ground and stood where the house will not be, and came back in.
+
+  *Near Odessa, November.* We saw the sea. It was grey and cold and larger than anything, and loud on the sand. The children ran down shouting and wet themselves to the knee. Christel brought back a shell. Barbara stood with me on the bank and did not say anything for a long time.
+
+  *The colony, December.* Snow on the steppe, and wind. Christel keeps her shell on the shelf by the stove, though she knows it will not be in the house in the Rems valley on the morning of the New Year. Gottlieb asked if we shall go again. Barbara said, often. I said we will.

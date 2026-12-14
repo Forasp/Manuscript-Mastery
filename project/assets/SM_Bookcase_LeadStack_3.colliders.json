@@ -1,0 +1,197 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_Bookcase_LeadStack_3_Back",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.417237,
+        0.7425,
+        0.016
+      ],
+      "pos": [
+        0.0,
+        0.9775,
+        -0.016
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_LeadStack_3_Plinth",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.417237,
+        0.1175,
+        0.357952
+      ],
+      "pos": [
+        0.0,
+        0.1175,
+        -0.357952
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_LeadStack_3_Shelf0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.417237,
+        0.0125,
+        0.264959
+      ],
+      "pos": [
+        0.0,
+        0.2475,
+        -0.284959
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_LeadStack_3_Shelf1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.417237,
+        0.0125,
+        0.264959
+      ],
+      "pos": [
+        0.0,
+        0.65,
+        -0.284959
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_LeadStack_3_Shelf2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.417237,
+        0.0125,
+        0.264959
+      ],
+      "pos": [
+        0.0,
+        1.0525,
+        -0.284959
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_LeadStack_3_Shelf3",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.417237,
+        0.0125,
+        0.264959
+      ],
+      "pos": [
+        0.0,
+        1.3925,
+        -0.284959
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_LeadStack_3_SideL",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.181323,
+        1.2,
+        0.378937
+      ],
+      "pos": [
+        0.59856,
+        1.2,
+        -0.378937
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_LeadStack_3_SideR",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.181323,
+        1.2,
+        0.410925
+      ],
+      "pos": [
+        -0.59856,
+        1.2,
+        -0.410925
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_LeadStack_3_Top",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.417237,
+        0.34,
+        0.372729
+      ],
+      "pos": [
+        0.0,
+        2.06,
+        -0.372729
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

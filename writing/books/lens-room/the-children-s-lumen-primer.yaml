@@ -1,0 +1,45 @@
+schema: 2
+id: the-children-s-lumen-primer
+kind: book
+status: draft
+title: "The Children’s Book of Light"
+title_original: "Het kinderboek van het licht"
+spine: "HET KINDERBOEK VAN HET LICHT"
+author: "Rotterdam Public Library, the Children’s Floor"
+date: { year: 2144, display: "Rotterdam, 2144" }
+
+stratum: 3
+divergence: { year: 2031, point: "Light is taught to hold a pattern in a Rotterdam laboratory, and lumen engineering begins." }
+class: 6
+division: 55
+mark: CHI
+form: ""
+
+language: dutch
+still: true
+physical:
+  dimensions_cm: [26, 26, 0.9]
+  mass_kg: 0.4
+  binding: "a large square picture book with rounded corners, in thick pale-blue light-holding card, sewn on a stitched cloth spine; the pictures were drawn to glow and are now a dull grey-blue, and a library pocket is glued inside the back board"
+  cover: "A wide square picture book with rounded corners, in thick pale-blue card. On the front, a child’s drawing of a cat sitting on a window ledge, in round confident lines that were made to shine and have gone the flat grey-blue of a winter sky. The title in big round letters: HET KINDERBOEK VAN HET LICHT. A library label in the top corner with a small open-book symbol, and a star sticker half picked off."
+  condition: worn
+  colour: "pale blue, dulled"
+
+length: fragment
+yield: { read: 1, shelve: 1 }
+puzzles: [lens-room.quists-shelf]
+room: lens-room
+tells: [anachronistic-material]
+
+text: |
+  **The Children’s Book of Light.** For reading together. Rotterdam, 2144.
+
+  Light is the fastest thing there is. This morning it came all the way from the sun to your window, and it didn’t stop once.
+
+  But in Rotterdam, we have taught the light to wait.
+
+  Draw a cat on your window with a lumen pen. The light will remember your cat. It will keep it safe until you come home from school. It will keep it for as long as somebody is going to look.
+
+  At bedtime, say goodnight to your cat.
+
+  When you are grown up, you will teach the light things that nobody has thought of yet.

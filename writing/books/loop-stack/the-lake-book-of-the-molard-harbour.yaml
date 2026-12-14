@@ -1,0 +1,85 @@
+schema: 2
+id: the-lake-book-of-the-molard-harbour
+kind: book
+status: draft
+title: "The Lake Book of the Harbour at the Molard"
+title_original: "Livre du lac"
+spine: "LE LAC"
+author: "The harbour-master of the Molard"
+date: { year: 1816, display: "Geneva, the port of the Molard, 1816 (an early copy)" }
+
+stratum: 4
+class: 5
+division: 70
+mark: LAK
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [32, 22, 2.5]
+  mass_kg: 0.6
+  binding: "a harbour register of twenty-three gatherings in dark blue cloth over boards, the leaves ruled for the day, the lake’s height at the wall and the boats in and out; each volume a gathering, its number written at its head"
+  cover: "A tall register in dark blue cloth, faded to a pale grey-blue in one broad stripe across the front board where the sun came in through the harbour office and lay on it. A paper label, LE LAC, lettered in a square clerk’s hand. The lower corners are cockled, as if from a damp floor. A thin rime of frost-white bloom along the edges, which does not melt."
+  condition: sound
+  colour: "dark blue"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: recursive
+    trigger: carry
+    ends: counter:fasten
+    note: "Put it down and it is back where you lifted it, at the morning’s mark. Fasten it, and it stays put."
+yield: { read: 3, shelve: 1 }
+room: loop-stack
+found_in: orrery
+tells: [recursive]
+
+text: |
+  *Book of the lake at the harbour of the Molard, for the year 1816. The height of the water read each morning at the harbour wall, against the old high waters cut in the stone with their years; the boats in and out, and what they brought.*
+
+  Tuesday 2 January. The lake low and still, a skin of ice in the corners of the harbour. Nothing in or out; the barques lie up. I wrote the height down and had the odd thought that I had written it on this same morning before. A harbour-master’s mornings are much alike. That will be it.
+
+  Monday 22 January. The bise these three days, and the spray frozen on the harbour chains. A barque in from Rolle with firewood, her sail stiff as a board and her master’s beard white. He says wood will be dear with this cold. I said I knew, and then wondered how.
+
+  Monday 12 February. The cold broke on Thursday and came back on Saturday. The ice in the corners of the harbour is thick enough to carry a sparrow, and the fishermen have taken to walking out on it to look at their boats, and walking back. A barque from Thonon brought the first perch of the winter, which sold at the wall before she was made fast. I wrote the height down, a finger lower than I had thought, and wrote it again to be sure.
+
+  Monday 4 March. The lake up a finger since February, which is early for it: rain on the snow of the Savoy shore, and the streams brown. Two stone barques from Meillerie, deep laden. Their masters complained of the wind, of bread on their own shore, and of Geneva, which is what Meillerie men are for.
+
+  Monday 8 April. Wet. The streams from the Savoy shore brown and running quick, and the lake taking them in with a sound like a man drinking. A Meillerie barque came in with her stone wet through, and her master laid his hand on the wall as on a horse’s neck. I said it was a good wall. He said it was a wall that wanted to be under water, and he was not wrong.
+
+  Monday 15 April. A hand above the mark of a fortnight back. The fishermen say the lake is early. The old men on the wall say their fathers told of a year like it. I said nothing. I have the feeling that I say nothing at this point every year, on this wall.
+
+  Monday 13 May. Rain, most days. The water creeping up the harbour steps one by one. A Thonon barque made fast to the second ring instead of the first, her master laughing. I did not laugh. I knew it would be the third ring before he had his line ashore.
+
+  Monday 27 May. The third ring is under, and the Thonon master who laughed at the second is now tying up at the fourth, and is not laughing. The coopers on the lower quay have begun to bring their casks up the stair a week before they need to, and say it is out of habit, which I did not dispute. I have marked the stone beside the third ring with a scratch of my knife, for no reason I can give.
+
+  Monday 3 June. Rain in the night, and the wind round to the south-west. The lake came up to the lowest step of the harbour stair before light, and the coopers on the lower quay stood at their doors and looked at it as at a creditor. A Thonon barque came in light, her master saying there is nothing to carry that anybody can pay for. I could not say he was wrong. I wrote the height beside the last, and the two are further apart than I like.
+
+  Monday 10 June. Cold as March. The lake over the lowest step and into the cellars of the lower quay, the coopers carrying their casks up a stair. Snow on the Salève this morning, in June, and on the Jura behind the city.
+
+  Thursday 13 June. The lake a hand above Monday’s mark, and rising. A Meillerie barque in with stone, her master grumbling that the stone is wet. I said the lake is wet. He said not usually in the street. The water is at the foot of the rue du Rhône.
+
+  Monday 17 June. The lake stood still for the day, neither up nor down, which I had not looked for. The fishermen took it for a sign and the old men took it for a rest, and the coopers took the chance to carry their casks back down. They carried them up again in the evening. I wrote the height down, and was very glad to have one day in the book that did not trouble me.
+
+  Monday 24 June. The lower town wet underfoot. Boats tie up at the doors of the houses on the lower quay, where the carts should stand, and the carters on the steps look at them as if robbed. The fish sellers have moved up the street, the fish with them.
+
+  Monday 1 July. The boats still tie up at the doors of the lower quay, and the children of the street call across the water from the upper windows to the boatmen below, and the boatmen call back. A carter has been seen to sit on his cart in the lake to the axle, smoking, with the air of a man who has been told it will go down. It has not gone down. I have never seen him smile so little.
+
+  Monday 15 July. A letter from the gentlemen of Vaud, by way of the council, to ask whether Geneva means to drown the Pays de Vaud with its mill-dams on the Rhône. The council asks me. I said the lake rises because it rains. They said put that in writing. I have put it in writing.
+
+  Thursday 1 August. Highest yet. I came down before it was light to see it, though there was no need: I knew where it would stand, to the breadth of a thumb, and it stood there. I have stopped telling my wife. She says I talk of heights in my sleep.
+
+  Monday 12 August. High, and not rising. A week of drizzle and the lake no deeper for it, as if it had settled what it meant to do. The gentlemen of Vaud have not written again. A barque of firewood from Rolle came in half empty, her master saying that all Vaud is burning wood to keep out the damp, and there is little left to burn.
+
+  Monday 16 September. The lake standing high, a little down. A storm out of the south-west, the vent, and a Rolle barque blown off the harbour mouth and in again with half her firewood over the side. Nobody hurt. The wood came ashore at the Pâquis all week, and the poor were glad of it.
+
+  Monday 7 October. The lake has left the upper stones of the lower quay, pale and furred with mud, though the lower ones are still wet, and a smell of the summer comes up out of the cellars. The coopers stand at their doors looking at the stair and do not yet carry their casks down, and the fish-sellers walk back down from the street above, without their fish, to see whether it is true. It is half true. A girl asked me whether the lake was sorry. I said a lake is not that kind of animal, and she said she knew, but liked to ask.
+
+  Monday 14 October. Falling, slowly, a finger a week. The lower quay dry again and smelling of the summer. The stone barques laid up early: nobody builds in a year like this. I find the marks on the wall harder to read each morning, as if I had read them too often.
+
+  Monday 18 November. The lake near its spring mark. Firewood barques every day now, the town buying against the cold at a price I will not write. The letters from Vaud have stopped; the lake has answered them. I go along the wall each morning with my rod and wish, for no reason, that I need not.
+
+  Monday 25 November. Cold and bright. The firewood barques are making two crossings in a day, and lie lashed at the wall like cattle at a fair. The ice is early at the edges, in the corners of the harbour, a skin one can see through. I wrote the height down and went along the wall and read it again, and it was as written. I find I read my mornings in this book as one reads a letter one has sent.
+
+  Monday 16 December. Low and still, a skin of ice in the harbour corners. Nothing in. I have begun to dread January, which is a foolish thing for a harbour-master, whose January is the dullest month in the book: the lake low and still, ice in the corners, nothing in. I know the page as if I had already written it.

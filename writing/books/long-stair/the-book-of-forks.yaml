@@ -1,0 +1,65 @@
+schema: 2
+id: the-book-of-forks
+kind: book
+status: draft
+title: "The Book of Forks"
+spine: "THE BOOK OF FORKS"
+author: "the Way-Seers"
+date: { year: null, display: "at the post of the four valleys, in the year of the long rains" }
+
+stratum: 1
+class: 1
+division: 10
+mark: FOR
+form: ""
+
+language: way-cant
+physical:
+  dimensions_cm: [24, 11, 2.5]
+  mass_kg: 0.5
+  binding: "a narrow book in boards of weathered road-oak, grey and split along the grain; a gilt road tooled across the front that divides in two and shifts under a candle as if it were deciding; the book numeral in roman on a milestone-shaped plate at the head of the spine"
+  cover: "A tall, narrow board of silvered oak, weathered like a gatepost, the grain raised and split at one corner. Across it runs a road in worn gilt that comes up from the bottom edge and forks halfway, one branch bearing left and one right; in candlelight the fork seems to slide a finger’s width up or down, never settling. Mud has dried pale in the grain at the foot."
+  condition: worn
+  colour: "weathered grey oak"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: long-stair
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  A road is two roads that have not parted yet. At every fork in the four valleys the road goes both ways, as every road does. The walker goes one. That is the whole difference between a road and a walker, and the source of all our trouble.
+
+  We Way-Seers keep this book at the post. In it we set down the forks of the four valleys one by one: where each lies, who came to it, which way they went, and what we have heard of the one who went the other way. We hear more than you would think. Roads talk.
+
+  **The fork below the mill.** Left goes to the ford, right to the high pasture. Oddny the carter came to it in the long rains with a load of fleeces and turned right, uphill, because the ford was over its stones. On the right road she lost a mule in the mud, and swore she would never come that way again.
+
+  On the other road, they say, Oddny turned left and kept her mule, and crossed the ford, and sold her fleeces a day early to a man who cheated her. We wish her well. She does not write.
+
+  **The fork at the two ashes.** The Pell brothers came to it together and could not agree, so one went each way. It is the only fork in the valleys where both roads were taken by the walkers themselves, and the seers find it restful. Nobody is on the other road. The brothers meet at midwinter, and each tells the other he chose wrong.
+
+  **The fork at the drowned bridge.** Hallam the drover came to it at dusk and could not choose, and stood at the fork till morning. This is permitted. A walker who stands at a fork takes neither road, and both roads are taken anyway, by somebody very like him.
+
+  Of the one who didn’t: there were two of him that night, the roads say, one each way, and both went on and are doing well. In the morning Hallam went home. He is a little jealous of them. He keeps sheep now, in a field with one gate.
+
+  **The fork at the hanging stone.** Left goes down to the salt-sellers, right to the charcoal-burners. Maret the pedlar came to it with a pack of needles and went left, since salt is wanted in every house. She sold three needles and a long story, and went to bed early.
+
+  On the other road, the roads say, Maret went right, sold every needle to the burners’ wives by noon, and walked home light. We asked the left Maret whether she wondered. She said she wondered each time she saw a burner’s wife mending a sleeve, and that this was the whole of the harm. We have written it down as the whole of the harm.
+
+  **The fork at the long barn.** This is not a fork at all, but a track that looks like one, and rejoins itself in forty paces. Such forks are the commonest in the valleys. The walkers swear they chose, and the roads shrug. We record them nonetheless, for a walker’s choosing is his own, whether or not the road has noticed.
+
+  **The fork at the well.** Sunniva, aged nine, was sent for water, and came to the fork, and took the left road to the sweet well behind the dyers’. She came home with a full pail and was not scolded. The seers do not usually record a child’s errand, but a fork may be taken for a pail of water as well as for a life.
+
+  On the other road, they say, Sunniva went right and filled her pail at the cattle-trough, and was scolded for it. She tells both stories now, being old, and cannot always say which is the one she lived. We do not think this matters to the roads. It matters a little to Sunniva, who prefers the well.
+
+  **The rule of the third step.** A walker at a fork should ask the road nothing until the third step beyond it. A road asked at the fork answers both ways, and a walker who hears both will stand there till dark. After three steps the road has only one answer left, and it is the one he is walking on.
+
+  We are often asked how the roads talk. They talk in the voice of whatever has crossed them: the mill road in the grinding of stones, the ford road in water over gravel, the road to the high pasture in the bells of ewes. We listen at dusk when the carters have gone home. It is not difficult. It is only slow, and the roads are in no hurry to be understood.
+
+  **The fork at the post itself.** Here the four valleys meet, and the road forks three ways at once, which the old seers held to be indecent. Of the walkers who come to the post we write down only which way they went. What became of the others is too much even for this book, and the ink would not last.
+
+  A young seer asked once to see the other road. The eldest took her to the mill fork at first light and told her to look down the left road as far as she could. She saw the ford, and mist on it, and a carter crossing with a full load behind a mule. “That is all anyone sees,” said the eldest. “Be glad it was only a mule.”
+
+  The valley people ask whether, if both roads are taken, it matters which the walker chooses. It matters to the walker. The road does not mind; it was going both ways in any case. The walker has one pair of boots.
+
+  Walker, when you come to the post, choose. Both roads will go on without you. Only one of them will have you on it, and that is the one we shall write down.

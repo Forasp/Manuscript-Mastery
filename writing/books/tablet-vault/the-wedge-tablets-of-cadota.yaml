@@ -1,0 +1,67 @@
+schema: 2
+id: the-wedge-tablets-of-cadota
+kind: book
+status: draft
+title: "The Wedge Tablets of Cadota: Orders of the Great King to the District Officer"
+spine: "CADOTA"
+author: "the district officer of Cadota, with His Majesty’s orders"
+date: { year: 260, display: "Cadota, in the kingdom of Kroraina, c. 260 CE", approx: true }
+
+stratum: 0
+class: 9
+division: 47
+mark: CAD
+form: t
+
+language: gandhari
+physical:
+  dimensions_cm: [28, 5, 3]
+  mass_kg: 0.15
+  binding: "none: a pair of wedge-shaped wooden tablets of pale poplar, the under-tablet and its fitted cover held together by a string drawn through a clay sealing in a socket on the cover, written in Kharoṣṭhī in black ink running right to left; the cover of the first bears the address, and CADOTA is written on its point for art; each pair's numeral (I to XVII) is inked beside the sealing. The seventeen pairs are alike, the last with its sealing broken open where it was read"
+  cover: "Two long slips of pale poplar wood laid face to face, each tapering from a square end to a blunt point like a wedge, the upper one a little thicker, with a square hollow cut into it near the broad end. In the hollow sits a lump of brown clay pressed with a small seal, a string passing under it and round both slips to hold them shut. A line of black right-to-left writing runs along the cover beside the sealing, and a few letters near the point."
+  condition: sound
+  colour: "fawn"
+
+length: excerpt
+yield: { read: 2, shelve: 1 }
+room: tablet-vault
+tells: [imprint-checks]
+
+text: |
+  His majesty the king writes, he instructs the district officer: Here Lpasa complains that his camel was lent to Tsuge at the vintage and has not come back. When this wedge tablet reaches you, look into it at once, with witnesses, on oath. If the camel is sound, give it back. If it is lame, both pay. If they will not agree, send them both here.
+
+  To his majesty the great king, the district officer of Cadota sends greeting and health. The matter of the camel was looked into before witnesses, the elders of the village and a monk of the place. Tsuge says he lent the camel on to carry the wine due to the palace, and that it went lame on the road there, at the palace’s charge and not his.
+
+  Lpasa says the camel was lent to Tsuge and not to the palace. The camel is lame in the off foreleg and mending. It has been decided, as his majesty instructs, that both pay: Tsuge two milima of grain to Lpasa for the loan, and Lpasa nothing more than his patience. The camel goes back to Lpasa when it walks.
+
+  His majesty the king writes, he instructs the district officer: Here Anuga complains that his flock of sheep, forty head, was driven from the pasture at the dry channel by men of Cadota, and that some are now seen in another man’s fold. When this wedge tablet reaches you, look into it at once, with witnesses, on oath. What is found, give back, and what is not found, find.
+
+  To his majesty the great king, the district officer of Cadota sends greeting and health. The sheep of Anuga were counted before the elders: thirty-eight in the fold of Pusgo, with Anuga’s mark on the ear. Pusgo says they came to him by themselves in the cold. The elders say that sheep do not come by themselves in the cold, and the thirty-eight are returned, and two are still looked for.
+
+  ---
+
+  His majesty the king writes, he instructs the district officer: The wine of Cadota due to the palace for last year has not come. Look into it at once, and send it, with the jars sealed. If it has been drunk, say who drank it, with witnesses, and that wine also is to be paid.
+
+  Further. Three men of Khotan are travelling to the capital on the king’s business. When they come to Cadota, give them grain and lodging and fodder for their beasts, as for envoys, and a man of the district to bring them to the next stage. Let it not be heard that they went hungry in your district.
+
+  To his majesty the great king, the district officer of Cadota sends greeting and health. The men of Khotan came, and were given grain and lodging and fodder, and a man to bring them on. One of them fell ill of the water and stayed four days, and was well fed, and went on cheerfully. Of the wine, it is in hand.
+
+  His majesty the king writes, he instructs the district officer: The road from Cadota to the next stage, which envoys use, is broken at the dry ford, and the last envoy lost a day by it. Let the men of the district mend it before the snow on the mountains melts, each house its share, as is the custom. When this wedge tablet reaches you, send word on a tablet of its own when it is mended.
+
+  To his majesty the great king, the district officer of Cadota sends greeting and health. The ford is mended, with stones and brushwood laid by every house according to its share, and a man is set to watch it after rain. The house of Ramsae did not send its share, and gave as its reason that its share was a stream. It was told that a stream is not a share, and sent its men. This word goes on its own tablet, as the king ordered, and with nothing else.
+
+  ---
+
+  His majesty the king writes, he instructs the district officer: Your answer came under the seal of the camel, on the camel’s own tablet, written between the lines. The palace has now heard three times of the camel and once of the men of Khotan, and not at all of the wine. Answer the wine on a tablet of its own.
+
+  Further. Here the widow Cimola complains that her neighbour Kharsa has built a dam across the channel above her vineyard, so that the water stops with him. And there is a dispute between the same two houses over the boundary of the vineyard. Look into both with witnesses and settle them according to the law of the kingdom.
+
+  To his majesty the great king, the district officer of Cadota sends greeting and health. The dam is opened: Kharsa takes the water three days and Cimola three, and the channel is shared. The boundary is marked with stones before the elders. The wine goes with this tablet, on a tablet of its own, carried on Lpasa’s camel, which is sound.
+
+  His majesty the king writes, he instructs the district officer: The grain due from the district by the milima is short at the palace store by three milima. Look into it at once, and write whether the grain was not sown, not reaped, or not sent. If it was sent, say by whom, and on what road it was lost.
+
+  To his majesty the great king, the district officer of Cadota sends greeting and health. The grain of the district was sown, reaped and sent, and counted twice at the gate. The three milima short were lost to the mice of the palace store, as the palace’s own steward admits before a witness. The grain of Cadota is full. The mice were not counted, and the district asks to be written clear.
+
+  His majesty the king writes, he instructs the district officer: A vine-dresser of Cadota, Tsarga, is to be sent to the capital in the spring to teach the planting of vines on the low ground. He is to be given provisions for the road and a man to go with him, and his house is to be looked after in his absence by the house nearest. Let it not be said that the vines of the capital failed for want of a teacher.
+
+  To his majesty the great king, the district officer of Cadota sends greeting and health. Tsarga is willing. His house will be kept by the house nearest, and the provisions are ready, and the man to go with him is the same who brought the men of Khotan on, and knows the road. Tsarga asks to be sent home in the autumn, since the vintage of Cadota cannot be gathered without him. He says the capital will not know the difference, and the vines will.

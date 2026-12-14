@@ -1,0 +1,74 @@
+schema: 2
+id: the-nursery-book-of-good-nights
+kind: book
+status: draft
+title: "The Nursery Book of Good Nights, to Be Read at the Bedside"
+spine: "GOOD NIGHTS"
+author: "a Lady, for the nurseries of London"
+date: { year: 1806, display: "London, 1806" }
+
+stratum: 4
+class: 1
+division: 60
+mark: NUR
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [14, 14, 1]
+  mass_kg: 0.15
+  binding: "a small square nursery book in the regulation dark blue cloth over boards, a little gilt crescent and stars on the front board above the brass compass-rose, whose south-south-west point is picked out; GOOD NIGHTS in gilt on the spine; jam on one corner; the spine faintly magnetic, the filings lying in a soft fern; the part number in arabic on a small plate at the head of the spine"
+  cover: "A small square book in dark blue cloth, soft from small hands. A little gilt crescent and three gilt stars sit above a brass compass-rose on the front board, its south-south-west point picked out. One corner is sticky and dark with old jam. GOOD NIGHTS in gilt on the spine. Iron filings lie along the spine in a soft fern."
+  condition: worn
+  colour: "dark blue"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: possesses
+    trigger: carry
+    ends: counter:quell
+    note: "It would like you to lie down for a little, and get up again at six. Quelled, it is a nursery book."
+yield: { read: 2, shelve: 1 }
+room: lodestone-stack
+found_in: dream-gallery
+tells: [possesses]
+
+text: |
+  **GOOD NIGHTS.** *To be read at the bedside, one page a night.*
+
+  Put the soldiers in their box, every one; the little officer last. Good.
+
+  Sit the doll in her chair by the window, and say goodnight to her by name. Put the rocking-horse with his nose to the wall, so that he will not be startled. Tuck the bear under the corner of the quilt, with his paws outside. They will all be there in the morning, just as you left them.
+
+  Wash your face with the flannel, once for each cheek and once for the nose. Dry behind the ears, where the water likes to hide. Rub your teeth with the soft cloth, and spit into the basin. Good.
+
+  Fold your stockings, and put them where Nurse will find them.
+
+  *On Saturday* there is a bath before the book. The water comes to the second ring of the tub, and no higher. Wash the neck, and the elbows, and between the toes. Then stand on the mat, and be rubbed dry, and put on the warm nightgown that has been hung by the fire.
+
+  One glass of water, not two. Drink it slowly. Thank you.
+
+  Say goodnight to everyone in the house, in the order of their age. Grandmother first, and then Nurse, and then the cook, and then the cat if she is in. Say each name, and wait for the answer. If nobody answers, say it again more softly, and they will.
+
+  Say goodnight to the window. The window says goodnight to you.
+
+  If it rains, listen to it for a little, and say “rain.” If the wind is up, listen to that, and say “wind.” If the street is quiet, listen to it also, and say “street.” Then turn your face to the pillow, and be easy.
+
+  Turn the pillow to its cool side. Draw the blanket up to your chin, and no higher. If your feet are warm, put one of them outside the blanket. Smooth the sheet with your hand, once, from the foot to the pillow.
+
+  Lie on your right side, with your hand under your cheek. Good.
+
+  Say over the three good things of the day, one for each finger: the bread, the walk and the lamp. Nurse will say them with you the first night and the second, and on the third she will let you say them alone. You will find that you can, and that Nurse is still across the passage, and that the morning is coming.
+
+  Do not count the sheep. The sheep are counted.
+
+  If you should wake in the night, turn over once, and come back to your right side. There is water by the bed, and Nurse is across the passage. The clock will say the time to itself; you need not listen. Then settle again, and it will be morning before you have thought of it.
+
+  Sleep until six. Nurse will not need to wake you. You will wake.
+
+  At six, wash your face, and come in to breakfast. Good morning.
+
+  *When you have a cold,* you may have a second pillow, and a spoon of honey in a cup of warm milk. Nurse will bring it, and will sit on the bed while you drink. Breathe through the nose, if you can. In the morning you will be better, and the book will say good morning all the same.
+
+  In the morning, draw back the curtain, and say good morning to the window, which has kept the light for you. Look at the garden, and tell Nurse what the weather is doing. Then put on the stockings that you folded last night, and find them just as you left them. Good.

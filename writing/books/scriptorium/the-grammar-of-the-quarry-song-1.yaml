@@ -1,0 +1,65 @@
+schema: 2
+id: the-grammar-of-the-quarry-song-1
+kind: book
+status: draft
+title: "A Grammar of the Quarry-Song, Part I"
+spine: "QUARRY-SONG"
+author: "the Quarry-Singers of the White Seam"
+date: { year: null, display: "the singing quarry, in the long season of the white seam" }
+
+stratum: 1
+class: 4
+division: 10
+mark: QUA
+form: ""
+
+language: quarry-song
+physical:
+  dimensions_cm: [30, 15, 2]
+  mass_kg: 0.9
+  binding: "a tall book in boards of thin pale stone-board, grey-white and cold to the hand, uncovered; the title cut into the front board rather than tooled, and gilt laid in the cuts so that it seems to move when a candle passes; QUARRY-SONG cut and gilt on the spine, and the volume numeral (I.1 to I.17) in roman on a plate at the head"
+  cover: "A tall, narrow board of pale grey-white stone-board, faintly granular like the face of a quarry after rain, cool even in a warm room. Across the upper third the title is cut into the board in plain capitals, and the cuts are filled with gilt that seems to slide along the grooves as candlelight passes. Below it, a single long horizontal scratch runs from edge to edge, with a few short notches above and below it. A small plate at the head of the spine carries the volume numeral."
+  condition: sound
+  colour: "grey-white"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-grammar-of-the-quarry-song, index: 1, of: 3 }
+room: scriptorium
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  *Set down by the singers of the White Seam for the apprentices, so that a lesson missed at the face may be had again by the fire. The first book is of the notes, the second of the words, the third of how a thing is said to stone. Read it in your head; the hill is near.*
+
+  A word of ours has two halves: the note you give, and the note the stone gives back. Write both. A word with only your half is a question, and a word with only the stone’s half is the stone talking to itself, which it does, at night, and which we do not write down.
+
+  Every word begins on the hill-note. It is the lowest hum you have, given with the lips closed and the palm flat on the face, and it says nothing but *here I am, and asking*. A word begun without it is a rude word, whatever it means, and the stone will often not answer it at all.
+
+  The hill-note is not the same for any two singers. Each apprentice finds their own on the first cold morning, by humming down and down until the face hums with them, and every other note is reckoned up from that one. When an apprentice’s voice breaks, they are given a quiet month to find it again, and nobody laughs.
+
+  A note must be held. The apprentice’s first fault is to give the hill-note and take it away at once, like a hand snatched from a hot pan, and to wonder why the stone has said nothing. Hold it for three drops of the cistern and no less. If the breath will not last, give it again, softly, on the same note; the stone does not count the join.
+
+  Above the hill-note are five notes that may be given. The long flat note is for what will lie down: sills, lintels, hearthstones. The short note is for what will be a step, or anything that will be walked on. The heavy note, slow and low, is for what will bear weight. The rising note is for what is undecided. The thin high note is for weather, and hardly a stone note at all.
+
+  The palm is flat for asking and cupped for listening. A cupped palm will give a different hum, a little hollow, and some singers use it for the thin high note, which is weather and hardly stone at all. Do not use it on the heavy note. A cupped palm on a heavy note rings, and the whole face will hear you, and so will whoever is working above.
+
+  The stone gives back the same five, and two more that no singer can give. One is so low it is felt in the feet and not heard; we write it as a dot under the line. The other is a ringing, very high, that the white seam gives perhaps once in a season. Apprentices are told not to try either. They all try. It does no harm.
+
+  How a note is written. The line is one scratch across the leaf, and stands for the hill-note. The singer’s half goes above it and the stone’s half below. A long note is a long stroke, a short note a notch, and height above or below the line is height of pitch. A good page looks like a hillside after rain, all runnels.
+
+  The face is not the same at every hour. The morning face is slow, the noon face quick, and the evening face, warm from the day, a drop slower again. A page written at noon and read at evening will show the stone to have thought longer than it did. The old singers write the hour at the head of the leaf, with a small round for the sun, and the apprentices are told to do it, and mostly forget.
+
+  Length is counted by the cistern. A short note is as long as a drop takes to fall from the cistern lip, and a long note as long as the next drop takes to gather. The silence between your half and the stone’s is counted the same way and written as a gap, because how long the stone took to think is part of what it said.
+
+  The cistern is fed by the seep, and the seep is not constant. In a dry month the drops come slow, and every length in the book must be counted long. A page written in a dry month carries a notch at the head, so that the reader will know to count by it, and not by the wet-month drop, which is brisker. An apprentice who mixes the two will find that the same word has two lengths, and will be asked which one they meant.
+
+  The first exercise. Go to the face before the sun reaches it. Lay your palm flat. Give the hill-note and nothing else, and write down what comes back, if anything does. Do this every morning for a season. Most apprentices fill a book with gaps. The ones who become singers are the ones who learn to read the gaps.
+
+  A false note is a note given too high for the hill-note it rests upon. The stone gives back nothing, which is the surest proof; there is no scolding in the quarry, and the stone does not scold. Wait three drops, give the hill-note again, and begin the word over. A singer who gives the false note twice will be asked to rest, and no one thinks the worse of them.
+
+  Rest is part of the craft. After the heavy note has been given for the best part of a morning the lips go numb, and a numb lip gives a poor hill-note, and a poor hill-note gives a poor page. The singers sit in the sun at the quarry mouth, with their backs to the cut, and are not to speak. Apprentices are given a hot stone to hold, and say it helps.
+
+  Notes may be given together, each singer at a stone of their own. Two singers on the same note are written as one stroke with a short tick across it; two singers on different notes are written one above the other on the line, the lower singer first. No word is read until all the strokes are in, from the top of the leaf to the bottom, in the order of the singers. A page of notes sung together looks like a ladder, and is called one, though it climbs nowhere.
+
+  No apprentice writes in the book directly. The first page is scratched on a board of wax, and the board is shown to a singer, and only when it has been read and found true is it copied to the leaf. A great many boards are scraped bare in a year, and the apprentices say that they have the best-kept wax in the valley. The leaf is not for trying. It is for what has been tried, and found to be so.

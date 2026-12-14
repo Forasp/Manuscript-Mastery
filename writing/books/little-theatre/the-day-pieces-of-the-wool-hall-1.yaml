@@ -1,0 +1,75 @@
+schema: 2
+id: the-day-pieces-of-the-wool-hall-1
+kind: book
+status: draft
+title: "The Day-Pieces of the Painting of the Wool Guild’s Hall at Prato, Written by the Master Who Painted It, Part I: Of the Wall, the Drawing and the Red Earth"
+spine: "WOOL HALL"
+author: "Maestro Andrea Bindacci, painter, of Prato"
+date: { year: 1410, display: "Prato, 1410" }
+
+stratum: 0
+class: 7
+division: 50
+mark: BIN
+form: ""
+
+language: italian
+physical:
+  dimensions_cm: [30, 11, 1.5]
+  mass_kg: 0.28
+  binding: "the first of three narrow day-books in limp vellum gone the colour of lime-plaster, each tied shut with a strap of undyed leather, the leaves spotted with red earth and yellow ochre; WOOL HALL in brown ink on the spine, and the volume numeral (I.1 to I.18) in roman on a small plate at the head of the spine"
+  cover: "A tall, narrow day-book in limp vellum the dull white of dry lime-plaster, soft and a little cockled, tied shut with a strap of undyed leather knotted round a horn toggle. The front is speckled with red earth and a smear of yellow ochre, and near the lower edge a thumbprint of wet lime has set hard in the vellum like a small grey seal. WOOL HALL in brown ink down the spine, and a small plate at its head."
+  condition: worn
+  colour: "cream"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-day-pieces-of-the-wool-hall, index: 1, of: 3 }
+room: little-theatre
+tells: [imprint-checks]
+
+text: |
+  *The book of the days of the painting of the great hall of the Art of Wool of Prato, kept by me, Andrea Bindacci, painter, of the Porta Pistoiese, so that when the consuls say I have been slow I may show them the days.* Begun the second day of May, in the year 1410.
+
+  By the contract made before ser Michele the notary, I am to paint the north wall of the hall and the east with the whole story of the cloth: the sheep shorn, the wool washed, beaten, carded, spun, woven, dyed, fulled and sold. Ninety florins, the lime and the earths at my cost, the blue and the gold at the Art’s. The consuls asked for a great deal of blue. I reminded them whose cost it was. They asked for less.
+
+  Of the wall. It is old brick, and the old plaster on it was rotten to the touch, so Nuto and the boy hacked it off to the bare face and we washed the brick down for three days. A wall is like a wool buyer. It must be thoroughly wet before it will take anything, and then it takes more than you meant to give.
+
+  Of the lime. I will not use lime burnt this year. The lime for this hall was slaked in the pit behind my house two years ago and has lain under water since, and it comes up now as white and soft as new curd. The sand is from the Bisenzio, washed in tubs until the water runs clear of the river.
+
+  The rough coat went on today: lime and coarse sand, thrown hard against the wet brick from the trowel and left rough, so that the fine coat will have something to bite. Nuto throws well. He threw one trowelful well into the consul of the carders, who had come up to watch, and who went down the ladder carded.
+
+  ---
+
+  Of the scaffold. Chestnut poles from the hills above Vaiano, lashed with withies and floored with planks, three stages of it, the top stage under the beams where the swallows nest. The swallows were here first, and the consuls have asked me to leave them be. I would ask the consuls to come up and tell the swallows so.
+
+  Of the dividing. A plumb line from each beam for the uprights. For the levels, a string rubbed in red earth and stretched tight across the wall, Nuto at one end and I at the other; plucked and let go, it strikes a straight red line the length of the hall. The wall will be three stories high, like a merchant’s house, and as crowded.
+
+  Of the drawing. On the dry rough coat I draw the whole story in charcoal first, at the size it will be: the sheep are the size of sheep, the looms the size of looms. When it pleases me I go over the charcoal with red earth and a small brush, and dust the charcoal off with a feather. What is left is the red drawing, and it is the whole hall.
+
+  The red earth is bought from the apothecary on the piazza, at a price I would call robbery in any other shop. The boy grinds it on the stone with water the whole morning, and by noon his arms are red to the elbow, and he goes home through the market looking like a dyer, and is asked for cloth.
+
+  Of the tools. Brushes of hog’s bristle for the broad strokes of the red drawing, and a few of squirrel’s hair bound in a goose quill for the finer lines; a plumb-bob of lead on a flaxen line; and Nuto’s trowel, with a handle he whittled to the heel of his own hand. We have a bucket for every purpose, which the boy is to keep from being used for more than one. We lost a morning to a bucket that held lime at dawn and wash-water at noon.
+
+  The pay of the week. Nuto, two soldi the day; the boy, six denari and his dinner, which he eats on the top stage with his back to the swallows; the mason who came to mend the sill, five soldi for the half-morning, and a quarrel over the sixth. I enter it all because the consuls will ask. They have not yet asked, but they will ask on the day I ask them for the last of the ninety.
+
+  The ninth of May. Rain, and the wall wet to the beams at the north end, where the roof has a fault the consuls have been told of. We drew nothing. I sat on the stage and looked at the red sheep on the dry part of the wall, and Nuto looked at the wet part, and neither of us spoke till noon. In the afternoon the sun came through the broken tile and made one bright patch on the wall the size of a shield, and the boy put his hand in it.
+
+  The consul of the fullers asked that the sheep be made fatter. The sheep of our hills are lean from the climbing, and I said so, and showed him a shepherd of Vaiano’s flock, who stood in the sun while I drew him. The consul looked from the shepherd to the wall and back. He asked whether a sheep might not be a little bigger on the wall than on the hill, since the wall was the Art’s. I said that was the whole business of painting, and left the sheep as they stood.
+
+  The boy asked whether he might draw a sheep in the red on a corner of the wall, a small one, low down by the doorway. I said he might, if he understood that it would go under the fine coat with the rest and never be seen again. He drew it, with his tongue between his teeth, a sheep with the face of a dog, and was satisfied. I have promised that when the wall is painted he shall be told where it lies.
+
+  A festa of the town, and no work. The scaffold stood empty and the hall was quiet but for the swallows, and the red drawing looked down upon it as upon a sleeping house. I went up alone in the afternoon and walked the stages from the top to the bottom, and found three places where the drawing was wrong: a loom with one leg short, a carder with two left hands, and a ewe with five legs. I will mend them tomorrow, before the lime sees them.
+
+  The consul of the carders has asked that the third carder from the left be given his face. I said a face on a wall is a grudge against the man who is left out. He said he had paid for the grudge. I said then he should pay again for the paint. We have come to a compromise: the carder shall have a hat like the consul’s, which nobody will know but the hatter.
+
+  Ser Michele the notary came up the ladder with the contract in his hand, to see that the drawing agreed with what is written. He read a line, looked at the wall, read another, and found the sheep shorn, the wool washed and the looms in their order. Then he looked a long while at the top stage and asked whether the swallows were in the contract. I said they were not. He wrote them in the margin, and I think they are the only party that will outlast us.
+
+  ---
+
+  The consuls came up to see the drawing, all four of them, and the scaffold groaned. The consul of the dyers asked why the dyers were on the lowest story. I said, because the vats are heavy. The consul of the fullers asked why the carders had the window. I said, because carding wants the light. It is true, and they took it for an honour.
+
+  For a month the hall was a red hall. The merchants did their business under red sheep and red looms, and a buyer from Florence, brought up the ladder to see, asked why the Art should pay for any more, since the story was all there. I told him: because red does not sell cloth. He bought nothing, but he did not argue.
+
+  Last page of this book. Tomorrow the first fine plaster goes on, at the top of the wall, a patch only as large as I can paint before it dries. Each morning now I will bury a little of my drawing under wet lime, and paint it again out of my head before evening. The red sheep goes under in the morning, and by night it is white.

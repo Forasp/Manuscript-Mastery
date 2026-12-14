@@ -1,0 +1,44 @@
+schema: 2
+id: the-clerks-release
+kind: document
+status: draft
+title: "The Clerk’s Release"
+title_original: "Carta de relaxatione ponderis"
+author: "The Exchequer of the Unending Survey"
+date: { year: null, display: "the Hall of the Exchequer, under the lead seal; granted the once" }
+home_slot: lead-stack.clerks-desk
+
+language: latin
+physical:
+  dimensions_cm: [31, 23, 0.1]
+  mass_kg: 0.03
+  binding: "None. A single sheet of parchment, a charter, written in a square chancery hand, with a round lead seal hung from the foot on a tag of plaited parchment; three ruled signature lines at the foot, each with its small label, all empty"
+  cover: "A sheet of creamy parchment lying flat on a clerk’s tall standing desk, held down by a lump of grey lead the size of a fist. Square black text, a large initial K, and at the foot three short ruled lines with tiny labels and nothing written on them. A round lead seal on a parchment tag hangs over the desk’s edge, stamped with a chequered square like a counting-board. A pen lies in the desk’s groove, its ink long dry; a fresh well of ink sits beside it."
+  condition: sound
+  colour: "cream parchment, lead grey"
+
+length: fragment
+yield: { read: 2, shelve: 0 }
+teaches: [spell:levitate, lead-stack:release-signature]
+teaches_at: { "lead-stack:release-signature": 5 }
+puzzles: [lead-stack.release]
+room: lead-stack
+
+text: |
+  # The Clerk’s Release
+
+  Know those present and to come that the Exchequer of the Survey, which has let go of nothing since the first book was written, **releases** the record named below from its **weight**: from every hide and hearth, breath and thought entered in it, so far as they bear down.
+
+  Nothing is struck out. The record stays entered, every line. It is only made light enough to lift. Weight is what a record holds, pressing on whatever lies beneath; lift is what a hand does against it. Released, the one will answer the other.
+
+  The record: *whatever book of the Survey the bearer has in hand.*
+
+  This Release takes effect when signed at the line for **the Keeper of the Records**, and at no other. The clerk’s line is for whoever wrote it out. The witness’s line is for whoever saw it done. Neither releases anything.
+
+  *The office of Keeper of the Records being at present vacant.*
+
+  *Keeper of the Records:* ……………
+
+  *Clerk:* ……………
+
+  *Witness:* ……………

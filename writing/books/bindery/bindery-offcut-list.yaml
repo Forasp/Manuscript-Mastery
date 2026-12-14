@@ -1,0 +1,50 @@
+schema: 2
+id: bindery-offcut-list
+kind: document
+status: checked
+title: "Where you are"
+author: "Morgan Flett, the Eleventh Keeper"
+date: { year: null, display: "undated; begun about house-year 31 and added to for years" }
+home_slot: bindery.hidden-niche
+
+language: english
+physical:
+  dimensions_cm: [34, 7, 0.02]
+  mass_kg: 0.004
+  binding: "None. A single long offcut of laid endpaper trimmed from a book block, deckle on one edge and a knife-cut on the other, folded twice. Half an open-hand watermark shows at the cut edge."
+  cover: "A narrow strip of cream laid paper, creased into thirds and soft at the folds from being opened often, the chain-lines faint against the light. Written down its length in soft pencil, in a small upright hand, a column of titles, most of them ticked, the last few not. The pencil has been sharpened with a knife; some lines are darker than others, added later. One end is spotted with dried paste and has a thin knife-score across it, as if it lay on a cutting board while someone worked."
+  condition: worn
+  colour: "cream, pencil"
+
+length: fragment
+yield: { read: 2, shelve: 0 }
+clues: [C-13, C-12, C-02]
+puzzles: [bindery.hidden-niche]
+room: bindery
+
+text: |
+  # Where you are
+
+  A Short Key, ¶ 4. Spine first. ✓
+  the Drop ledger, the hopper ✓
+  my own register, last leaf ✓
+  Tull’s table-talk, the seventh step ✓
+  the Qasida, ¶ 9 and ¶ 11 ✓
+  the Night Sonnets, ¶ 4 ✓
+  the Falconer, ¶ 9 ✓
+  the Saltmarsh, ch. XIV, both lines ✓
+  Five Threads I, flyleaf ✓
+  Five Threads III, under the board ✓
+  Five Threads V, last leaf ✓
+  Burned Books, ¶ 3 ✓
+  Against the Engine. It does gloat. ✓
+  Quist’s lens-book, leaf 9 ✓
+  the Stair: On Rising, Against Everything, Harrow, the Ethics ✓
+  the Map Gallery: the Open North (twice), the heavy atlas, Selvar 2 ✓
+  the Scriptorium: the fourth seat, the four inks, Blane, the Apology, Renaud ✓
+  the Chandlery: the dipping book, the dyes book, the good spares ✓
+  Orrery, Still Room, Cabinet, Gallery, Theatre: nearly every shelf. I know them. ✓
+  the Catalogue — the big one, both names?
+  the Closed Stacks — can’t get in
+
+  the letter — yours. Written. Can’t send it any nearer.

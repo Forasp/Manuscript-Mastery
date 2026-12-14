@@ -1,0 +1,80 @@
+schema: 2
+id: letters-of-thomas-and-joan-hewish-3
+kind: book
+status: draft
+title: "Letters Between Thomas Hewish, Clerk on the Northern Circuit, and His Sister Joan at Westminster, Part III: the 457th Year, the Wall Country"
+spine: "HEWISH"
+author: "Thomas Hewish and Joan Hewish"
+date: { year: 1542, display: "Hexham, the Wall and Westminster, in the Survey’s 457th year" }
+
+stratum: 4
+class: 9
+division: 47
+mark: HEW
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [28, 20, 4]
+  mass_kg: 4.5
+  binding: "the third of three flat lead cases, pinched shut along three sides, the thickest of them, holding the year’s letters laid flat in the order they were written and answered: Thomas’s on a carrier’s coarse grey paper, Joan’s on the Hall’s good white, sewn at the fold with one neat stitch; a strand of grey wool caught in the pinch of the lead at one side; stamped HEWISH, with the set numeral (3.1 to 3.20) punched beside it"
+  cover: "A flat grey case of pinched lead, the thickest of three, lying on the floor like a slate. Coarse grey and clean white papers show together at the open end, and a single strand of soft grey wool is caught in the crimped lead along one side, as if a scarf had brushed it while the lead was being closed. Stamped small: HEWISH, and a numeral. The dust lies level."
+  condition: sound
+  colour: "lead grey, white paper"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: immovable
+    trigger: carry
+    ends: counter:levitate
+    note: "Three years of a brother’s hills and a sister’s Hall, each letter entered where it was written and where it was read."
+yield: { read: 3, shelve: 1 }
+set: { id: letters-of-thomas-and-joan-hewish, index: 3, of: 3 }
+room: lead-stack
+tells: [immovable]
+
+text: |
+  Dear Joan, I am at Hexham, at the sign of the Hart, and the Wall runs along the crags north of here, the old one the soldiers built long before the first description. Every stone of it was cut square by somebody, and every stone is to be entered, and who cut it, which nobody knows; so we enter that nobody knows.
+
+  The Wall’s stones are in the field walls too, and the byres, and the inn: the folk have been taking them for their own building since before anyone was entered. So I enter a stone twice, once where it lies and once where it came from. Master Robert says it weighs for both. Your brother, Thomas.
+
+  Dear Tom, a stone entered twice is a quire and a half of stitching, Master Corbet says, and he asked the Barons for another stitcher, and they have sent one, a girl from Southwark called Annis, who sews faster than I do and not so straight. She sits on my left and talks, and Master Corbet enters the talking.
+
+  The new desks on the south side are three now, and the props under the north side are a little wood; the clerks call it the Weald. The river is slower than I have seen it. Mopsy is old and lies where the sun comes in, and is entered lying there. Your sister, Joan.
+
+  Dear Joan, market day at Hexham, a Tuesday, and the whole square full from the great church to the Moot Hall. The clerks of the market entered every egg and every cheese, and the woman who sold the cheeses, a broad Tynedale woman with a shawl pinned at the throat, who thought the whole while about her feet, which were wet. I entered her feet. She says that in all her years at market she has never been so well attended, and does not know whether to be proud.
+
+  The great church stands over the town roofed and whole, with its canons about it, and the crypt beneath it, they tell me, is built of Wall stones with letters cut on them that nobody in Hexham can read. So I have entered the stones of the crypt once for where they lie and once for where they came from, and the crypt a third time, for being a crypt. Master Robert says I have a gift for it. Your brother, Thomas.
+
+  Dear Tom, your woman with the wet feet made Master Corbet laugh, and he entered himself laughing, so that I have a leaf in my basket with the two of you on it. Annis wanted to know whether the cheeses were good. I said I had not been told, and she said that was the only part of the letter that mattered, and entered her own opinion aloud at the table.
+
+  The plumbers have been casing the quires of the dales this fortnight, and the whole yard smells of lead and wet boards. One of them dropped a mallet an inch from his own foot, which was entered as the nearest thing to an accident in the yard this year, and he says he would as soon not be so well looked after again. The cat is in the sun. Your sister, Joan.
+
+  Dear Joan, I was asked in at a farm above the river, where the wall of the byre is Wall stone to the height of a man and rough field-stone above. The farm wife, Ellen Heslop, set out oatcake and sour milk, and asked whether the stone in her hearth might be entered as hers, it having lain there since her husband’s grandfather’s time. I said it must be entered as the Wall’s and hers both.
+
+  She said it was a poor sort of owning that wanted two entries, and gave me a second oatcake, and I entered the oatcake. Her husband came in from the sheep and was entered coming in, and his boots, and what he thought of the clerk in his kitchen, which was a patient sort of nothing. He walked me to the gate and held it for me. Your brother, Thomas.
+
+  Dear Tom, Master Corbet says Mistress Heslop is quite right, and that the oldest rule of the Hall is that a thing may be two things if you are not in a hurry. I think he is joking. He entered me thinking so.
+
+  There was frost here on Thursday, the first of the year, and Annis broke the ice on the water-butt with her thumb and was scolded for her hands. I am knitting you a second scarf, brown, for the days when the grey one is wet. It will go by the next carrier, and be entered at both ends. Your sister, Joan.
+
+  Dear Joan, a short one, for the light is going and the carrier leaves at six. The crags were in cloud all day, so that the Wall was entered by touch, a stone at a time, and Master Robert says that is very much how it was built. Tell Annis her opinion of the cheeses has been passed on, and that Mistress Heslop thinks well of it. Your brother, Thomas.
+
+  Dear Tom, the brown scarf is begun, and is so far a very long strip of nothing. Master Corbet had a quiet day, and entered it, and said that he had never known the Hall so cheerful. The river is slow, and the thread dear. Keep dry, and write when you can. Your sister, Joan.
+
+  Dear Joan, a wet month. I have been on the crags above the lough, where the Wall goes up and down like a seam badly sewn, which you would not allow. The mist comes in off the moss, the stones are wet black, and the wind is always from the north-west, and always has a great deal to say.
+
+  Joan, I will tell you a thing, and you may laugh. There is a fell to the south-west, over Haltwhistle, whose shoulder I have looked at every morning since Easter, and I think it sits a little lower than it did. I have entered it. Master Robert looked and says it is the same fell, and my eye is tired, and entered that. I expect he is right. Your brother, Thomas.
+
+  Dear Tom, I did not laugh. I asked Master Corbet, who has watched the hills’ entries go by for forty years, and he says the hills of the north stand, and will stand as long as anything, and that a clerk’s eye tires in the north as it does nowhere else. So enter your eye, then, and bathe it in cold water of a morning.
+
+  Annis has sewn her first whole volume and the plumbers have cased it. She was so pleased that Master Corbet entered her being pleased, at length, and she was pleased at that too. Write and tell me whether you stay the dark months at Hexham. Your sister, Joan.
+
+  Dear Joan, I stay. The circuit stays the whole year now, Master Robert says; the hills are too much to leave and come back to. We have a room over a saddler’s in the market place. The Wall’s volumes go down by sledge to a barn at Corbridge, on the north bank, the Tyne bridge’s post being marked too low for a laden wain, so they keep this side and are entered here.
+
+  I went up on the crag this evening when the rain cleared and looked south at my fell, and it looked as it always does, or nearly, and the light went along it the way it goes along your seams. I thought of the Hall, and your table, and the cat in the sun. Your brother, Thomas.
+
+  Dear Tom, the cat in the sun is well, and was entered this morning as usual. I keep your letter by my stitching where I can see it. If the hills are too much to leave, then stay with them, and enter them kindly, and keep the grey scarf on. The Hall will be here.
+
+  News: a new desk again on the south side; the river slow; thread dear; two new props under the north side, oak; Annis’s seams straighter. Master Corbet coughs and enters it. I am well, and the Hall is warm. Your sister, Joan.

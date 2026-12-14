@@ -1,0 +1,78 @@
+schema: 2
+id: the-feasts-of-the-republic-2
+kind: book
+status: draft
+title: "The Feasts of the Republic, as a Boatman of the San Tomà Ferry Sees Them, Part II: The Sensa and the Wedding of the Sea"
+spine: "FESTE"
+author: "Zuane Busetto, boatman of the traghetto at San Tomà"
+date: { year: 1870, display: "Venice, 1870 (the 1449th year from the founding of the city)" }
+
+stratum: 2
+divergence: { year: 1797, point: "Venice refuses the French ultimatum of May 1797, and the Most Serene Republic endures." }
+class: 3
+division: 60
+mark: BUS
+form: ""
+
+language: italian
+physical:
+  dimensions_cm: [27, 12, 1.6]
+  mass_kg: 0.35
+  binding: "the second of three tall, narrow books in black paper boards, a gondola’s iron prow-comb stamped in silver on the front, the corners worn brown; FESTE in silver on the spine, and the volume number (2.1 to 2.20) in arabic on a small plate at the head of the spine"
+  cover: "A tall, narrow book in black paper boards, the corners rubbed brown and the silver of the prow-comb on the front worn to grey along its blade. A thread of gold tinsel, of the kind sold at the fair, is caught in the lower hinge, and the boards have warped very slightly, as if the book once lay in the bottom of a boat on a wet morning. FESTE in silver down the spine."
+  condition: worn
+  colour: "black"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-feasts-of-the-republic, index: 2, of: 3 }
+room: hearth-hall
+tells: [imprint-wrong]
+
+text: |
+  *The second book, for the 1449th year of the city.* After Carnival the water has a long rest. Lent and Easter belong to the churches, and the churches walk. Then, on Ascension Day, which we call the Sensa, the Republic goes out to marry the sea, and every boat in the lagoon is wanted at once.
+
+  The evening before, the gastaldo inspects the bench. Every gondola new-blacked, the brass horses polished, the iron comb at the prow scoured till it shows your face. Bortolo’s boat failed for a split in the forcola, and he sat up all night mending it, and swore at the forcola, and passed in the morning.
+
+  The gondolas are black by an old law of the Senate, and the only gold on them is the brass of the horses and the iron at the prow. The gastaldo has the law read to the new boys every spring, and every spring they ask why black. He says it is because it is the law, and because a gondola is a widow in mourning for something nobody has agreed upon, and that they may choose which.
+
+  At dawn the Bucintoro comes out of the Arsenal, gold from the waterline to the canopy, red velvet over the deck, rowed by the men of the Arsenal four to an oar. From the water it is not a boat. It is a palace that has decided to go for a walk, and the whole lagoon steps aside for it.
+
+  It has forty-two oars, and four of the Arsenal men to each, in their red jackets, and when the blades come up together out of the water they look like the wings of something that has not made up its mind to fly. The men are paid in a fine suit of clothes each, for the day, and in a dinner, and in being looked at. The best of them is looked at the most, and does not turn his head.
+
+  ---
+
+  At the Sensa the whole ferry goes out behind the Bucintoro, every gondola that floats and two that only think they do. At the Lido mouth the Doge drops the ring. We cheer, and the sea takes it without remark. Then we race home for the fair, and I lose, as is my custom.
+
+  The ring goes in by San Nicolò, where the lagoon meets the open sea, and the water there is never quite calm. The Bucintoro is flat as a dish underneath, and in a strong wind it may not go out at all. Then the wedding is put off a day, or two. The Republic does not marry in a temper.
+
+  The Doge says the Latin words over the side. We cannot hear them at our distance, but we know them, and the old men in the boats say them with him under their breath, a little ahead, as old men do. Then the ring drops, and there is a small splash that half the city has rowed out to see.
+
+  Behind the gondolas come the peote and the bragozzi from the islands, with their sails painted in red and ochre and a blue like the inside of a mussel, each family’s sign on its canvas. The fishermen of Chioggia come in late and in a great hurry, as if the sea might be married without them. They stand off at the Lido mouth with their caps in their hands, and look at the water the Doge has just given a ring to, as men look at a rival.
+
+  ---
+
+  The race home is the young men’s. They row from San Nicolò to the Molo as if the Republic depended on it, and the old men row after them complaining. Bortolo beat me by four boat-lengths, in his mended boat, and I bought him a glass at the Molo. He says the forcola is better than new. It is certainly louder.
+
+  Then the fair. For fifteen days the Piazza is a town of wooden booths, set out in a great oval: the glass of Murano, the lace of Burano, the goldsmiths of the Rialto, the mirror-makers, the sellers of combs and sweets and caged finches. The finches are bought by children and let go by mothers on the way home.
+
+  At the end of the oval, among the glass, a Murano man called Piero blows small horses in front of the children, from a rod and a great deal of breath, and gives the one that cracks to whichever child is nearest. By the fifth day he had given away eleven, and the child nearest was always the same child, who had worked this out. Piero says that he would have done the same, and has asked her mother whether she is for hire.
+
+  In the Merceria, in the window of the best of the dressmakers, stands the doll from Paris, a hand high, dressed in what Paris will wear this year. Marieta, my wife, stood before her for an hour and looked at her sleeves. That night she cut up the lining of my old cloak, and on Sunday she wore the sleeves to Mass.
+
+  After Mass the neighbours asked Marieta for the pattern of the sleeves. She gave it to them, and charged nothing but a glass of wine for me, which she says is the proper price for a pattern and the only one she has ever got. By the Sunday after, three women of San Tomà were wearing the Paris sleeve in three colours, and the doll in the Merceria was still in her first.
+
+  ---
+
+  The fair brings foreigners, who want carrying and do not know the fare. The fare is painted on a board at the bench, one soldo, and a foreigner pays the soldo like a Venetian. If he gives more, it goes in the bench’s box for boatmen who are sick. The box does well at the Sensa. The box is always grateful.
+
+  An Englishman with a book in his hand asked me, between San Tomà and Sant’Angelo, why the sea must be married. I said the Republic has been married to her since before his country had a navy, and it seemed late to ask. He wrote this down. I do not know what he wrote. He paid two soldi.
+
+  A Frenchman at the bench asked to take the oar, and I let him stand in the stern for the length of the rio to San Zulian. He stood very well, which is the hard part, and kept his hat, and went into the water at the second turn, which is the usual one. He was pulled out by two boys, who were paid a soldo each, and he asked to try again on Tuesday.
+
+  The gastaldo opened the box for the sick boatmen on the last evening of the fair, in front of the bench, and counted what was in it: eleven lire, three buttons, a ticket from the pawnshop at the Rialto, and a very small glass horse. Nobody owned to the horse. It is to be kept in the box, he said, for luck, and for whoever is next sick, who may sell it.
+
+  Old Tiziano, who has rowed behind the Bucintoro for fifty-one Sensas and was too old this year to do more than watch, was lifted into my boat at the Molo and sat in the stern with his stick across his knees. He said the ring had been larger in his day, and the sea more grateful. I said I thought the sea had not changed. ‘No,’ he said. ‘But we were younger, and it noticed.’
+
+  On the last night the booths came down, and by morning the Piazza belonged to the pigeons again. The ferry was quiet. I sat at the bench with Bortolo and watched the tide come in by the Salute. Somewhere past the Lido the sea had the ring. We have had no word from the bride, and the Republic does not expect any.

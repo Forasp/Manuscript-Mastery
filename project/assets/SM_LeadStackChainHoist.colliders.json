@@ -1,0 +1,71 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_LeadStackChainHoist_0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.177629,
+        0.401043,
+        0.180932
+      ],
+      "pos": [
+        -0.010923,
+        0.39647,
+        -0.580106
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_LeadStackChainHoist_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.296241,
+        0.398834,
+        0.832449
+      ],
+      "pos": [
+        -0.00099,
+        1.200764,
+        0.006701
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_LeadStackChainHoist_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.286867,
+        0.40091,
+        0.851211
+      ],
+      "pos": [
+        0.000306,
+        2.000774,
+        -0.0003
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

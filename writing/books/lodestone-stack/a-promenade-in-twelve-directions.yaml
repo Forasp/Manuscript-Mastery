@@ -1,0 +1,75 @@
+schema: 2
+id: a-promenade-in-twelve-directions
+kind: book
+status: draft
+review: [orcadian-reader]
+title: "A Promenade in Twelve Directions"
+title_original: "Promenade en douze directions"
+spine: "PROMENADE EN DOUZE DIRECTIONS"
+author: "The Board of Public Walks"
+date: { year: 1810, display: "Paris, 1810" }
+
+stratum: 4
+class: 9
+division: 70
+mark: PRO
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [15, 9.5, 1]
+  mass_kg: 0.16
+  binding: "a pocket guide in dark blue cloth over thin boards, sewn, with a brass compass-rose let into the front board and its south-west point picked out in bright brass; the spine faintly magnetic, so that iron filings cling to it in fern-like patterns"
+  cover: "A small walking guide in dark blue cloth, rubbed pale at the corners and along the edges where a hand has carried it. A brass compass-rose is set into the front board, its points dull but for one, the south-west, polished bright. Title in small gilt capitals. Fine dark filings cling along the spine in a feathered pattern like frost on glass, and stir when the book is turned, as if it were listening."
+  condition: worn
+  colour: "dark blue"
+
+length: fragment
+drop_cap: false
+effects:
+  - kind: curse
+    id: possesses
+    trigger: carry
+    params: { toward: tablet-vault.filings-door }
+    ends: counter:quell
+    note: "It turns you, courteously, toward the Undercroft stair. Hold the drop, meaning it, and it lets go; Quelled, it lets you be."
+yield: { read: 2, shelve: 1 }
+teaches: [curse:possesses-let-go, lodestone-stack:let-it-lead]
+teaches_at: { "lodestone-stack:let-it-lead": 12, "curse:possesses-let-go": 14 }
+puzzles: [lodestone-stack.filings-door]
+room: lodestone-stack
+found_in: vestibule
+arrives_when: "library:60 & hour:night"
+
+text: |
+  # A Promenade in Twelve Directions
+
+  *For the Tuesday walk. Read one direction; do it.*
+
+  1. Begin at the King’s horse on the Pont Neuf. Face downstream. Good.
+
+  2. Go down. The steps are worn.
+
+  3. Keep the wall at your left hand.
+
+  4. Do not stop at the first arch.
+
+  5. Nor at the second. You walk very well.
+
+  6. Look at the light on the water. It is allowed.
+
+  7. The band in the Place Dauphine has begun. It is not for you. Walk on.
+
+  8. At the Quai des Orfèvres, go down again.
+
+  9. Lower. There is always one more step than you think.
+
+  10. Ahead, a wall with a door. You will know it by the iron.
+
+  11. Do not set this book down. Carry it the last paces in your hand.
+
+  12. Stop at the door. Good. You have arrived.
+marginalia:
+  - hand: flett
+    after_paragraph: 14
+    text: "House-year 49. Came in at the Drop alone. Yours tell me what to do and leave me the choosing. This one doesn’t. Let it lead the once, to see: down to the Vault, the bare wall where the filings are. Held it there. The wall didn’t open. Left it. Gone by morning. It lets go if you mean it."

@@ -1,0 +1,57 @@
+schema: 2
+id: the-memory-of-stones
+kind: book
+status: draft
+title: "The Memory of Stones"
+spine: "THE MEMORY OF STONES"
+author: "the Cairn-Keepers"
+date: { year: null, display: "the cairn road, in the year the tallest cairn was finished" }
+
+stratum: 1
+class: 1
+division: 45
+mark: STO
+form: ""
+
+language: cairn-tongue
+physical:
+  dimensions_cm: [19, 13, 2.2]
+  mass_kg: 1.1
+  binding: "nine leaves of split grey slate, each thin as a biscuit and drilled at the inner edge, laced together with plaited gut through brass eyelets; the incised letters filled with gilt that slides and settles in candlelight"
+  cover: "A cover that is a single thin slab of blue-grey slate, its edges chipped and rounded by handling, with a faint sheen where many palms have rested flat on it. In the centre, a small cairn of five stacked stones is cut into the slate and filled with gilt; under a moving candle the gilt seems to shift, as if a sixth stone were being set on top. No title. The plaited gut lacing at the spine is dark and polished."
+  condition: worn
+  colour: "blue-grey slate"
+
+length: excerpt
+yield: { read: 1, shelve: 1 }
+room: memory-theatre
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  *From the road-book of the Cairn-Keepers.*
+
+  A stone remembers every foot that has stood on it. This is not a figure. Lay your palm flat on a step and wait, and you will feel them go by: the heavy, the hurried, the one who stopped.
+
+  The keepers of the cairn road add a stone to the cairn for each traveller who passes, so that the road will know them again. Our cairns are taller than towers, and none of them is quiet.
+
+  A threshold remembers most, and soonest wears hollow. A hollow step is a step that has remembered too much. Every hundred years we lift it and turn it over, so it can lie on its back and look at the dark for a while.
+
+  Never build a house of new stone. It will not know you.
+
+  A stone from the quarry remembers only the blow that freed it, and will tell you of nothing else. A stone from the river remembers water, and a stone from the hill, wind. The keepers choose a cairn stone from the road itself, from a verge where feet have passed, because that stone has already begun to learn the work. Carry it up by hand; a stone dragged on a sledge remembers the sledge.
+
+  A cairn is laid without mortar, for mortar is a way of making stones forget one another. Each stone leans on its neighbours by weight and by acquaintance, and the cairns of the old road have stood through a great deal of weather and a good deal of argument. When one slips, the keepers do not replace it with another. They ask the cairn, and it shows them which stone has been moved, by lying a little differently in the dusk.
+
+  Rain does not wash a stone clean of its walkers. It only softens the edges of what the stone holds, as time softens a long journey told at supper. After a storm we put our palms to the lower courses, and the memory of the carter who passed at noon is still there, a little blurred, with the weight of his barrels in it. A stone forgets slowly, and chooses what to forget first.
+
+  The turning of a step takes eight keepers, a wooden lever and most of a day. The tea is boiled before we begin, and we do not drink it until the step is over. We lift the stone and let it hang a moment so that it can feel the air under it, then lay it on its back in the same place with its hollow to the sky. It is said to be restful. We have never had a step complain.
+
+  A lintel remembers every head that has bowed under it, and a tall man’s lintel has a longer memory than a short man’s. Keep a lintel high if you would have it remember well, and low if you would have it remember kindly. Our keepers cut theirs a hand below the tallest traveller, so that nobody goes through without a small, courteous stoop, and the stone has all it needs.
+
+  None of the cairns is quiet, and the tallest is the loudest. At dusk, when the day’s warmth goes out of the stones, they settle against one another with a sound like a very long sigh made of gravel. A keeper who sleeps beside a cairn learns to sleep through it. A keeper who cannot is sent to the road, where the stones are younger and say less.
+
+  Children are allowed on the lowest course of any cairn and no higher. They sit with their palms flat, as they are taught, and wait. Most feel nothing for a long time, and then, one day, a heavy step and a hurried one, and the one who stopped. The keepers say nothing of it. A child who has felt it once will not need telling again, and one who has not felt it yet need not be hurried.
+marginalia:
+  - hand: flett
+    after_paragraph: 4
+    text: "The seventh step on the Stair is hollow, and it rocks. I haven’t turned it. Erasmus kept his things under it, and it would only be remembering him."

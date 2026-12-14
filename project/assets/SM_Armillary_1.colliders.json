@@ -1,0 +1,29 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_Armillary_1_Hull",
+      "source": "convex",
+      "shape": "box",
+      "half": [
+        0.437193,
+        0.897346,
+        0.409353
+      ],
+      "pos": [
+        2.6e-05,
+        0.897648,
+        5.4e-05
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

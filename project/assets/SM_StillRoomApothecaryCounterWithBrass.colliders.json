@@ -1,0 +1,71 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_StillRoomApothecaryCounterWithBrass_0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.702075,
+        0.18288,
+        0.288361
+      ],
+      "pos": [
+        -0.000457,
+        0.183067,
+        0.000223
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_StillRoomApothecaryCounterWithBrass_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.705779,
+        0.18286,
+        0.287652
+      ],
+      "pos": [
+        1.5e-05,
+        0.548846,
+        0.000723
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_StillRoomApothecaryCounterWithBrass_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.31236,
+        0.18228,
+        0.106206
+      ],
+      "pos": [
+        0.119162,
+        0.915186,
+        -0.080119
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

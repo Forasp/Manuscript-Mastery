@@ -1,0 +1,46 @@
+schema: 2
+id: the-art-of-seeking
+kind: book
+status: draft
+title: "The Art of Seeking"
+spine: "THE ART OF SEEKING · QUENNELL"
+author: "Abel Quennell, Finder of Lost Things"
+date: { year: 1770, display: "Bristol, 1770" }
+
+stratum: 0
+class: 1
+division: 40
+mark: QUE
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [17, 10.5, 0.5]
+  mass_kg: 0.06
+  binding: "a stitched pamphlet in plain brown paper wrappers, with a printed trade card pasted inside the front wrapper"
+  cover: "A thin pamphlet in coarse brown paper wrappers, frayed at the edges and creased from a pocket. On the front, a small woodcut trade sign: a single lost glove lying on cobbles, with the words AT THE SIGN OF THE LOST GLOVE, BROAD QUAY, BRISTOL in a ribbon above it. Below, in printed capitals, THE ART OF SEEKING, and in smaller italic, by A. Quennell, Finder. Someone has chalked a small cross in the bottom corner, now mostly rubbed away."
+  condition: worn
+  colour: "brown paper"
+
+length: fragment
+yield: { read: 2, shelve: 1 }
+teaches: [spell:sift]
+teaches_at: { "spell:sift": 3 }
+puzzles: [memory-theatre.theatre-complete]
+room: memory-theatre
+tells: [imprint-checks]
+
+text: |
+  *The method of A. Quennell, finder, at the Lost Glove, Broad Quay.*
+
+  Those who send for me expect a cunning-man with a sieve and shears. I am not one. My art is plainer, and it is this: **look for what is out of its place, not for what you want.**
+
+  What you want is hiding, or it would not be lost. But it disturbed something in going. Look to the dust. Where dust lies even, nothing has passed. Where it is scuffed or settled thin, there went your ring, or your letter, or your husband’s second purse.
+
+  Before I search a house I sit in each room and learn it as it ought to be, every chair in its place, as an actor learns a stage. Then the one thing wrong in the room comes to me as if it called.
+
+  One shilling the room. Nothing found, nothing owed.
+marginalia:
+  - hand: green
+    after_paragraph: 3
+    text: "Chalk your fingers first. Then look at the dust, not the shelves."

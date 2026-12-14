@@ -1,0 +1,91 @@
+schema: 2
+id: almanac-of-the-margin-1
+kind: book
+status: draft
+review: [chinese-reader, arabic-reader, armenian-reader]
+title: "The Almanac of the Margin, Part I"
+spine: "ALMANAC · I"
+author: "the house, entered by the keepers in turn"
+date: { year: null, display: "the Margin, kept through many keepings" }
+
+stratum: 0
+class: 0
+division: 0
+mark: ALM
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [19, 12.5, 2.2]
+  mass_kg: 0.4
+  binding: "half-binding in faded wheat-coloured cloth over paper boards, the deepest in colour of the three parts; the part numeral stamped in blind on a square of darker cloth at the head of the spine, and the house’s open-hand watermark in the lower margin of every leaf"
+  cover: "A plain octavo half-bound in wheat-coloured cloth faded to the colour of dry straw, the paper sides a mottled oatmeal. At the head of the spine, a small square of darker cloth with a Roman I pressed into it in blind: no colour, only the dent. Soft corners, and the lower edge greyed with handling. A small paper label lower on the spine, in faded brown ink: ALMANAC."
+  condition: worn
+  colour: "faded wheat"
+
+length: excerpt
+yield: { read: 2, shelve: 1 }
+set: { id: almanac-of-the-margin, index: 1, of: 3 }
+room: vestibule
+tells: [imprint-checks]
+
+text: |
+  *The almanac of the house: its light, its weathers, its lamps and its arrivals, by the seasons as they come round. Each keeper enters what they see, and corrects what the last keeper saw wrongly. Strike a wrong entry through; never scrape it out. A wrong entry is weather too.*
+
+  **Winter.** The light brittle and bright, the windows white to the frame. Frost on the inner face of the outer doors, though nothing beyond them is cold that anyone can measure. The Drop at its busiest: letters, mostly, many of them still warm, and smelling of the fire that sent them.
+
+  *Corrected, in the Fourth Keeping.* Paste will not set in it. Keep the brazier in at the Bindery from the first frost, and do not trust a joint that went into the press cold. Nor is the frost true frost. It does not melt on the hand. It only goes.
+
+  *Corrected, in the Tenth Keeping.* Busiest! Forty-one arrivals in one night of my nineteenth winter, among them a cookery book from Lyme Regis with every receipt in rhyming couplets. I sat up for the last of them. Glorious!
+
+  **Winter, the lesser signs.** Breath shows in the hall, though the hall is no colder than in other seasons. The brass rail of the circulation desk goes dull overnight and bright again by morning. Books left open on a table curl toward the nearest window, as a plant would. None of this is to be mended. It is to be known, and entered, so that a new keeper is not alarmed by his own breath.
+
+  *Corrected, in the Second Keeping.* On the first cold night I set a jar of water by the outer doors, with its mouth uncovered, and read it at dawn. The water was water. The frost lay on the doors a hand’s breadth from it and did not touch it. I have written the date on the jar, for I mean to ask the same of the jar every winter.
+
+  *Corrected, in the Eighth Keeping.* The rail goes dull in the small hours and bright again before the lamps are trimmed. I watched it for twelve nights from the desk, with the hall clock beside me. It turned at the same hour on eleven of them, and on the twelfth the clock was wrong. A house so regular in so small a matter is regular in larger ones, and I take comfort from it.
+
+  *Corrected, in the Eleventh Keeping, house-year 7.* Breath shows. Rail dull, then bright. Opened a book on the desk toward the window to see whether it would curl, and it curled. Turned it round, and it curled back. Wind none. Entered so the next keeper need not try it.
+
+  ---
+
+  **Spring.** Frost goes off the outer doors in the first week, and the light softens. At dusk, faint ruled lines show in the air beyond the glass, and are gone by night. The Drop steadies. The ink in the wells stops thickening.
+
+  *Corrected, in the Third Keeping.* The lines are not ruled. They curve a little, all the same way, as the lines on a roll curve when it has been kept wound too long. I have looked at more rolls than whoever wrote the entry above, and I know a curl.
+
+  *Corrected, in the Ninth Keeping.* Measured. They are ruled: spacing nine millimetres, constant to the limit of my instruments. The curve is in the window glass, which is old and has run. Entered for the Third Keeper, who is not here to be told, and would argue.
+
+  **Spring, the lesser signs.** The first week brings a smell: wet stone, and cold ash, and under them something sweet and new, like paper just off the press. Dust rises in the shafts of the windows and hangs there until the afternoon. The ink in the wells, once it has stopped thickening, goes thin, and the first letters of the year are all written too large.
+
+  *Corrected, in the Fifth Keeping.* The ink thins in the thaw, and a reed that wrote fine in winter will blot in spring. I cut the nib a hair broader on the first day the doors run clear, and again when the dust has settled. A scribe who blames his ink in spring has not looked at his reed. I have said this to a great many apprentices, and they cut the reed.
+
+  *Corrected, in the Fourth Keeping.* Thin ink is not weak ink. Grind the stick a quarter-hour longer than in winter and the black returns, and the thinness with it goes into the water where it belongs. The stone matters more than the stick. Mine was a bad one, and I changed it, and the spring has been easier since.
+
+  *Corrected, in the Eleventh Keeping, house-year 9.* Ink thin. Mine too, in the sense that I have none. Wrote the whole spring in pencil and saw no difference except in the pencil. Held the Fourth’s advice in reserve. Wind none.
+
+  ---
+
+  **Summer.** The light goes soft and yellow, the colour of a page that has been read in the sun. The days are long and the Drop is slow. Boards that warped in winter lie flat again. The whole house smells faintly of warm glue.
+
+  *Corrected, in the Fifth Keeping.* The lamps of the long reading room are lit an hour later in summer and put out an hour sooner, and nobody reads the less for it. A summer evening is the best hour this house has.
+
+  **Summer, the lesser signs.** The upper galleries go close and sweet, and the dust in the shafts turns gold. Paste in the pot must be kept covered, or it forms a skin by noon. The long windows stand propped open with whatever is heavy and to hand, and in the evening there is a smell of warm paper that keepers have said, one after another, they could not do without.
+
+  *Corrected, in the Tenth Keeping.* The propping of windows! In my summers it is tea chests, three to a casement, and the hall smells of Darjeeling from the first heat to the last. I counted forty-two chests in use as props one August, and a keeper might say that is not a proper use for a chest, but then a keeper never lived in a house with so many windows.
+
+  *Corrected, in the Ninth Keeping.* The sweetness is real and I have measured it: it peaks when the humidity in the galleries stands near thirty-eight per cent, and fades as it rises. I could not name the compound. Entered so that the next keeper, who may have better instruments, need not begin with a smell and no figure.
+
+  ---
+
+  **Autumn.** Dry and still. The stains come: long, tea-coloured stains that cross the sky from the north, slowly, and take two days about it. They leave nothing on the glass. The Drop is at its quietest. A good season for mending, and for catching up the ledger.
+
+  *Corrected, in the Eighth Keeping.* Two days and three hours, by my clock in the hall, from first brown to last. I timed four. The stain does not hurry and the clock does not hurry, and so for once in this house two things agree.
+
+  *Corrected, in the Eleventh Keeping, house-year 4.* A stain from the north, as entered, and two days and three hours, as entered. Wind none. Watched it from the hall until it was gone. Nothing to correct. I wanted my hand in the book anyway.
+
+  **Autumn, the lesser signs.** Between the stains the sky is the clear pale of a page kept long in a drawer. Books are easiest to handle now, neither brittle nor limp, and a keeper who has put off the mending of a spine puts it off no longer. At the desk the ledger is ruled afresh for the coming quarters, and the pen goes across it with a sound like a small broom.
+
+  *Corrected, in the Fourth Keeping.* The paste takes best on these dry days, and a spine that waited through the summer should not wait through another winter. I keep a list of forty for the press, and I do four a day, and in the last week of autumn I strike the last of them through with a pleasure that I cannot describe to anyone who has not bound a book.
+
+  *Corrected, in the Third Keeping.* I rule my ledger by subject rather than date, and so it is never ruled afresh, only added to, as a shelf is. I think the house prefers it. It has never had much patience with beginnings, only with the next thing after the last.
+
+  *Corrected, in the Eleventh Keeping, house-year 15.* Autumn. Stain from the north, not timed. Mended the spine of a hymnal on the desk with the Fourth’s paste. It held until evening, and then I went to look at it again, and it held. Wind none.

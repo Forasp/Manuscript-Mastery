@@ -1,0 +1,117 @@
+schema: 2
+id: the-lampwrights-almanac-of-verse
+kind: book
+status: checked
+title: "The Lampwrights’ Almanac of Verse"
+title_original: "Verzenalmanak van het Lampenmakersgilde, 2196"
+spine: "ALMANAK · 2196"
+author: "The Guild of Lampwrights"
+date: { year: 2196, display: "Den Helder, 2196" }
+
+stratum: 3
+divergence: { year: 2077, point: "The lighthouses of the North Sea are given minds of their own." }
+class: 8
+division: 0
+mark: LAM
+form: ""
+
+language: dutch
+physical:
+  dimensions_cm: [19, 12, 1.5]
+  mass_kg: 0.2
+  binding: "sewn paperback in boards of pressed grey-green kelp-felt; pages of day-paper, which holds the light it is read by and gives it back after dark"
+  cover: "Soft grey-green felted boards with a faint fibrous texture, like dried seaweed pressed flat. On the front, a lighthouse lens drawn in fine silver lines, its rings catching the light. The title in small white capitals: VERZENALMANAK 2196. In shadow, the page edges glow a warm amber, as if a candle were shut inside."
+  condition: sound
+  colour: "grey-green"
+
+length: excerpt
+yield: { read: 2, shelve: 1 }
+room: reading-room
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  # Almanac for the Dark Half of the Year
+
+  *To Lange Jaap, Den Helder* — K. Bruinsma, night keeper
+  You stand on your one long leg in the weather,
+  counting ships like sheep.
+  I still carry oil up all those stairs.
+  You don’t need it. You let me.
+
+  > *I need the stairs climbed. Come up anyway.*
+
+  *To the Brandaris, Terschelling* — anonymous
+  Six hundred years you kept one opinion:
+  *here is the land; mind it.*
+
+  > *I have others now. I keep them for the fog.*
+
+  *To the light at Kijkduin, on my last watch* — R. Doorn
+  Forty winters I trimmed you.
+  Tonight you dim a little as I climb,
+  so I won’t see how old you think I am.
+
+  > *I dim so you will stay longer.*
+
+  *To the Eierland light, Texel* — A. Mulder, lens-polisher
+  Twenty years I breathed on your glass
+  and rubbed it in circles with my sleeve.
+  You never once showed me my face.
+  You showed me the ships, and I think that was the kindness.
+  > *I showed you what was worth the polishing.*
+
+  *To the light on Vlieland, from the dunes* — a keeper’s widow
+  He is not in the lamp-room any more.
+  I climb the stair for the habit of it, and sit.
+  You turn your beam, as you always did,
+  a little longer on the ground below the window.
+  > *I know where he used to stand.*
+
+  *To the light at Hollum, Ameland* — J. de Vries, apprentice
+  Eight months, and I have learned the stairs,
+  the oil, the wick, the glass, the log, the weather,
+  and I have not yet learned how to be looked at
+  by something that has seen two hundred of me.
+  > *Be looked at. It is most of the work.*
+
+  *To the Egmond light, in a gale* — N. Bakker, night keeper
+  Tonight you hold your breath in the squalls,
+  and so do I, upon the third landing.
+  Neither of us will say so.
+  We both have ships to see in.
+  > *Count the ships. Do not count the squalls.*
+
+  *To the Schiermonnikoog light, at the change of the guard* — two keepers
+  We came up as strangers and parted at the lantern.
+  He says you prefer his oil, and I say mine.
+  You have been kind enough, these thirty winters,
+  to be equally pleased with both.
+  > *I am pleased with both. I do not tell them which.*
+
+  *To IJmuiden, from the pilot-boat* — F. Hoek, pilot
+  Thirty years I steered by you through the haze,
+  and you have never once steered by me.
+  Do you think, sometimes, of the ones you let go by?
+  > *I think of every one. Then I light the next.*
+
+  *To the light at Scheveningen, on a Sunday* — L. Visser, cook
+  I bring you soup on Sundays and set it down
+  beside the great lens, where you cannot drink it.
+  The cat likes the steam. You like to be remembered.
+  > *I like the soup. Tell the cat.*
+
+  *To the light on the Hoek van Holland, at the turn of the year* — the apprentices
+  We have stuck a sprig of holly in your vane.
+  You will not mind. You never mind.
+  A ship went out at midnight and a ship came in;
+  we saw them both, and so did you.
+  > *I saw them both. Thank you for the holly.*
+
+  *Printed by the Guild on day-paper, which keeps the light it is read by. Leave it open at dusk and it gives the light back.*
+variants:
+  - paragraph: 5
+    text: |
+      > *I have others now. I tell them only to the fog.*
+  - paragraph: 7
+    text: |
+      > *I dim so that you will stay a little longer.*

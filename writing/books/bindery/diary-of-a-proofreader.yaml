@@ -1,0 +1,61 @@
+schema: 2
+id: diary-of-a-proofreader
+kind: book
+status: draft
+title: "Diary of a Proofreader at the Self-Setting Press"
+title_original: "Tagebuch einer Korrektorin an der selbstsetzenden Presse"
+spine: "DIARY OF A PROOFREADER · ABENDROTH"
+author: "Lene Abendroth"
+date: { year: 2131, display: "Leipzig, 2131" }
+
+stratum: 3
+divergence: { year: 2058, point: "Movable type is taught to set itself from a manuscript, and compositors become its proofreaders." }
+class: 6
+division: 73
+mark: ABE
+form: ""
+
+language: german
+physical:
+  dimensions_cm: [20, 13, 1]
+  mass_kg: 0.16
+  binding: "each volume a soft notebook in grown leather the colour of weak tea, unlined, the leather knitted round the sewing rather than glued; pale paper on which her red corrections stay faintly warm for an hour after writing; the volume number in white on a small plate at the head of the spine"
+  cover: "A limp, slightly furred leather cover the colour of weak tea, with a fine darker grain that runs like the veins of a leaf. No title on the front, only a small blind-pressed mark of a pilcrow in one corner. A red ink smudge near the fore-edge where a thumb rested, the red a shade too bright, as if still wet. A small white plate at the head of the spine with the volume number."
+  condition: sound
+  colour: "weak tea"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: bindery
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  **Notebook one.** *Monday.* Night shift handed over at six. The formes the type set for itself overnight stand in their racks like a city seen from the air, every line justified, every widow tucked in. My work is to read them before they go to press. When my grandmother started here, a proofreader looked for the type’s mistakes. Now I look for its decisions, which is slower.
+
+  *Tuesday.* The type set a seed catalogue of four hundred entries, and hyphenated *Löwenzahn* in a place where no German has hyphenated it since 1901. I changed it back. Jonas from the day desk says I waste my nights arguing with a machine that cannot be wrong, only unfamiliar, and the proofreader before me said the same of the compositors. He is probably right. I shall go on arguing, since the alternative is to approve.
+
+  *Wednesday.* The type set Herr Krause’s novel overnight and improved the ending. I put it back. *Thursday.* It had improved it again, more quietly. *Friday.* Krause came in, read the proofs, wept, and said it was exactly what he had meant. I have not told him. I am not sure I am allowed to.
+
+  *Saturday.* The old foreman, Herr Brandt, came in on his day off with his hands behind him like a man in a museum, and stood a long time before the forme of Krause’s novel. He said it was the cleanest he had ever seen and that he did not trust it. Then he asked where the pie went, the spilled and jumbled type, and I showed him the bin, which is empty; the type no longer makes pie. He looked into it as one looks into a well.
+
+  *Sunday.* Walked out through the old Graphic Quarter, where the hand-compositors lived. In the museum a type case is kept with its lid off: capitals in the upper half, small letters below, a child explained to her father, which is why the capitals are still called the upper ones. He had not known. The letters in that case have never set themselves. They looked, to me, as if they were resting.
+
+  *Monday.* A letter from my sister in Dresden asking, as she does every autumn, whether I will come for Advent. I wrote that the type does not keep Advent and I do, which is the difference between us, and that I would come on the third if the parish hymnals are done by then. They will not be. I sent the letter on grown paper, which she dislikes, and with a pressed leaf, which she does not.
+
+  **Notebook two.** *March.* House rule, laminated by the door: the type may correct spelling, hyphenation and authors’ Latin, and nothing else. Herr Direktor Vogt asked at the meeting whether anyone had seen it doing anything else. Nobody spoke. Frau Meinel from the night desk looked at her shoes. I looked at the rule, which has been reset since January in a better face.
+
+  *March, later.* Frau Meinel stopped me on the stair and said, not looking at me, that the night desk has stopped sleeping on shift. She did not say why, and I did not ask. The type works quietly and well, she said, and that is exactly the trouble: nobody can sleep through a thing that is being so careful. She went down to the racks with her tea, and I went up with mine.
+
+  *April.* A book of poems, eighty pages. The type left one poem unset and laid the empty forme on my desk, a page of white with only the title at the head. I read the poem in the manuscript. It was not good. I set it myself, by hand, from the old case in the basement. It took all night, it is still not good, and it is printed now, which is the author’s right.
+
+  *Late April.* The poet came to collect his eighty pages. He thanked me for setting the poem the type had left, and said he had known it would leave it, because he knew it was not good, and that he had written it for his father, who cannot read. I did not know what to say and said the paper was good. He said it was the best paper he had held, and that the poem could be bad on it for a very long time.
+
+  *May, the first week.* The house is advertising for a second proofreader for the night desk, the first in nine years. Direktor Vogt put the notice on the door beside the laminated rule, and in a week it had been read by everyone in the building and applied for by nobody. I know why. Nobody wants the night desk since the type began to be careful.
+
+  *May, the second week.* The works outing to the Völkerschlachtdenkmal, every proofreader and half the night desk, in the rain, up all five hundred steps. Jonas counted them aloud on the way up, and the type, I am told, has not been asked to count them. From the top the city looks like an unset forme: roofs in rows, nothing out of place, and everyone in it making their own decisions. I said so, and nobody laughed.
+
+  *May.* My red corrections stay warm on the paper for an hour; that is the ink, a grown thing, and it means nothing. Last night I wrote *stet* beside a sentence the type had taken out of Krause’s second novel. This morning there was a mark beside mine, very small, in the same red. I looked it up: the old sign for a query to the author. I suppose it is fair to ask.
+variants:
+  - paragraph: 7
+    text: "**Notebook two.** *March.* House rule, laminated by the door: the type may correct spelling, hyphenation and authors’ Latin, and nothing else. Herr Direktor Vogt asked at the meeting whether anyone had seen it doing anything else. Nobody spoke. Frau Meinel from the night desk looked at her shoes. I looked at the rule, which has been reset since January in a kinder face."

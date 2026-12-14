@@ -1,0 +1,96 @@
+schema: 2
+id: the-ticket-book-of-the-economical-soup
+kind: book
+status: draft
+title: "The Ticket-Book of the Economical Soup at the Molard"
+title_original: "Livre des bons de la Soupe économique"
+spine: "SOUPE"
+author: "The Committee of the Economical Soup, Geneva"
+date: { year: 1816, display: "Geneva, the Molard, 1816 (a middle copy)" }
+
+stratum: 4
+class: 3
+division: 70
+mark: SOU
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [34, 22, 2.6]
+  mass_kg: 0.62
+  binding: "a committee’s ticket-book of twenty-three gatherings in tan paper boards, the left-hand pages printed with columns for the day, the tickets given and the portions served, the right-hand pages for the committee’s minutes in several hands; the cover splashed; SOUPE on a paper label; each volume a gathering, numbered at its head"
+  cover: "A big, flat ticket-book in tan paper boards, splashed and spotted down the front as if it had lain open beside the coppers, SOUPE on a printed paper label. The corners are bumped and the boards warped a little from steam. Inside, printed columns on the left and close handwriting on the right, in three or four different inks. A rime of frost-white bloom along the edges."
+  condition: worn
+  colour: "tan"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: recursive
+    trigger: carry
+    ends: counter:fasten
+    note: "Put it down and it is back where you lifted it, at the end of the queue. Fasten it, and it stays put."
+yield: { read: 3, shelve: 1 }
+room: loop-stack
+tells: [recursive]
+
+text: |
+  *Ticket-book of the Economical Soup, under the halle at the Molard, for 1816. Left, the day, the tickets given and the portions served; right, the committee. Soup of barley, peas and potatoes, a ticket a sol to subscribers, who give them as they please.*
+
+  Resolved, on the motion of Madame Vauchez, that the coppers be lit on the second Monday of January, and not in March as the first year. Monsieur Pellet observed that there is no need yet. Madame Vauchez observed that there will be. Carried, Monsieur Pellet in favour.
+
+  Resolved, on the same motion, that the committee buy its barley now, at the January price. Monsieur Pellet observed that the price will not rise. Madame Vauchez observed that it will rise in June, and again in August, and again in October. Monsieur Pellet asked how Madame could know. Madame said she knew it from the same place as Monsieur. Carried.
+
+  ---
+
+  *Monday 8 January.* Coppers lit at dawn from kindling, by the cook. Barley, peas, potatoes. Tickets given, forty; served, thirty-six. Not many came, it being January and there being bread still. Those who passed looked at us as at people who had put up umbrellas in the sun.
+
+  *Tuesday 16 January.* Tickets given, fifty-two; served, fifty. The cook asks whether the coppers might be scoured less, there being no one yet to see them. Madame Vauchez says the coppers are scoured for their own sake. The cook says that is what the last cook was told, and has asked to be thanked for it in writing.
+
+  *February and March.* Tickets given by the week: sixty, eighty, ninety, a hundred. The subscribers slow to buy, it being early, and quick to ask why the committee is open at all. The Secretary has answered that question in the same words so often that the subscribers have begun to answer it for her.
+
+  Monsieur Pellet gave notice that he would move, in April, that the committee do nothing for the summer. The Secretary has entered it as given, and added that she has the reply to it by heart and will give it in April when asked, to save the committee’s time. Monsieur Pellet thanked her, and said that was uncommonly thoughtful of an enemy.
+
+  ---
+
+  Monsieur Pellet moved that the portion be made smaller, so that the barley should last. Madame Vauchez opposed. The Secretary records that this is the argument of May, had in April, and that it ended in the same place. Not carried, Monsieur Pellet abstaining, having moved it, he said, for the sake of argument.
+
+  *April.* The committee turned its attention to bowls. The queue brings its own, or does not; those who do not are served in whatever the cook can find, which has included a hat. Resolved, on the motion of the Treasurer, that fifty wooden bowls be bought from a turner of Plainpalais. Carried, with a note that the hat has been returned to its owner, who did not want it.
+
+  *May.* Tickets given by the week, a hundred and twenty, a hundred and fifty. Served, all. The cook asks for a second ladle and is given one. The Treasurer reports that the barley bought in January is a good deal cheaper than it is now, which the committee received in silence, Madame Vauchez looking at the ceiling.
+
+  *Sunday 26 May.* A collection at the church doors in aid of the soup, by Madame Vauchez’s arrangement and against Monsieur Pellet’s advice. It brought in more than he said it would, and less than she hoped, and the committee, being of both minds, accepted it with equal gratitude. The Treasurer has entered the sum, and a remark that nobody was embarrassed, which he says is the better part of a collection.
+
+  ---
+
+  *June.* The bread up in the middle of the month. Tickets given by the week, two hundred, two hundred and forty, three hundred. Rain every day. The committee congratulated itself, briefly, on the barley in store, Monsieur Pellet at the greatest length, having opposed the purchase.
+
+  The cook has asked, in writing, for an apron. This was granted, the committee observing that she had waited a long time to be asked. The cook then asked, also in writing, for a second apron. This was granted too, with less grace. The Secretary notes that the cook can write, and had not been asked.
+
+  *July.* The lake up, the Molard wet underfoot and boards laid down under the halle for the queue to stand on. Tickets given by the week, three hundred and twenty, three hundred and sixty. The queue patient. A second copper hired from a brewer of Saint-Gervais.
+
+  *August.* A deputation of the queue, three women and a boy, waited on the committee to say that the soup was good and that they would not hear a word against it. Monsieur Pellet, who had not said a word against it, was offended. Madame Vauchez gave each of the deputation a spoon to take home, which was not in the order, and the committee ratified it after.
+
+  ---
+
+  Resolved, on the motion of Monsieur Pellet, that the brewer be thanked, and that his copper, which is better than ours, be borrowed again next year from the second Monday of January. Madame Vauchez in favour. Monsieur Pellet observed that it is the first motion of his she has supported since the first year. Madame observed that it is the first good one.
+
+  Monsieur Pellet moved that the soup be thinned with water, the potatoes being dear. The cook said that the soup would not be thinned while she held the ladle. Monsieur Pellet withdrew his motion, and was seen afterwards at the coppers with a spoon, asking the cook what she thought.
+
+  *September and October.* Tickets given by the week, four hundred, four hundred and fifty, five hundred. The barley bought in January gone by the middle of October, and more bought at the October price after all. The potatoes poor and dear. The vintage late and poor.
+
+  ---
+
+  Monsieur Pellet observed that on the first of January it will all be as if the committee had done nothing: the barley unbought and the coppers cold. Madame Vauchez observed that it will not be as if. They will remember the soup in January, and so shall we. The Secretary has written both observations down, and added her own: that the soup was good.
+
+  *November.* Martinmas. Tickets given by the week, five hundred and sixty, six hundred. The halle dry again, the lake going down. Several of the queue have offered to peel the potatoes, and peel them, and the cook allows it, and has been heard to sing over the coppers.
+
+  *Wednesday 20 November.* A subscriber, a draper of the rue de la Cité, complained that his tickets were being given to persons he did not know. Madame Vauchez said that was what a ticket was for. The draper said he saw that, and bought another fifty, and asked that they be given to persons he did not know.
+
+  ---
+
+  Resolved, for next time: that the coppers be lit on the second Monday of January; that the peas be bought in January also, the peas having been forgotten; that the brewer be asked in January. Carried, Monsieur Pellet in favour, observing that he has been in favour every year and has voted against only to see Madame’s face.
+
+  *December.* Tickets given by the week, six hundred and ten, six hundred and twenty. The queue long, patient, and in the habit now of bringing its own bowls, and the turner of Plainpalais thanked for them. The cook sings in the mornings, and the Secretary has asked the committee not to interrupt her.
+
+  *Saturday 28 December.* Coppers lit at dawn from kindling, by the cook. Tickets given, six hundred and forty; served, all. Coppers scoured after and left dry. The barley store empty, and on the second Monday it will be empty again, and the committee will buy. The Secretary wishes the committee a good year.

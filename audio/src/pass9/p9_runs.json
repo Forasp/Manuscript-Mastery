@@ -1,0 +1,81 @@
+{
+ "flow_id": "G8ZuL2LwBZVsAGah82Le",
+ "approved": "the director, in the audio session, 2026-11-30",
+ "batches": {
+  "B1": {
+   "credits": 106,
+   "sessions": {
+    "CkRH77ju1YYntrrAs9Dm": [
+     "JMWVPV4gEDvBNWdIrlfz",
+     "qMMnKwTfuhwzBAjfjZD0"
+    ],
+    "wwDysuRvzfLuIWMgqo9X": [
+     "wZgPxsLIqcw8BZsmxAov",
+     "H8k5GDKuaCDFbmgiWTxG"
+    ],
+    "HyJ1LNcUtlo5TPJePfqC": [
+     "ImeH9DNYONMIIIQZhQ34",
+     "KoFwl4AM6FiEpORwi30Z"
+    ],
+    "RZK1WUsgF9r4gD67MHtg": [
+     "3rvH8eaSLAwDMulwY5ca",
+     "fxMzMrvuHgvzY74H3mNM"
+    ],
+    "f9rjj51rSu5Ak4hT69MB": [
+     "qFUygW3rHLFw1viJGUJe",
+     "kYsnpyHgRfU57N4T7gDX"
+    ],
+    "TLfz9AXDogvgFeA42Ofk": [
+     "LaXAVYkVWZ8qaztIpNwn",
+     "HI5U7Kgr7aXhjzzABBCq"
+    ],
+    "dn62NAUeyuf2RUc1gN89": [
+     "XaWmiIax1LgiRl1fO3Hj",
+     "MvLh9X59yX2nNJzu6U46"
+    ],
+    "nitx4Yplb41uNVLK5hIF": [
+     "LVu1tJ9wGpFAeyewJfOT",
+     "4K0i9PpiEPxMlsbmJV6j"
+    ],
+    "92fpI8N0gTp8mtlYGbCy": [
+     "Z9jrMLYyebuoK08JuVqj",
+     "H2wbDP6qqJCqdXuTlmaC"
+    ],
+    "hU4HdDWrDgJNADe81g8U": [
+     "iOFDB98PzmL8CkCVV3uS",
+     "MbiHlzLbTmFACMviVvOR"
+    ]
+   }
+  },
+  "B2": {
+   "credits": 178,
+   "nodes": "levitate cast (takes 3-4), the four curse loops, the whisper hush, ui open/close/pause, renown"
+  },
+  "B3": {
+   "credits": 52,
+   "nodes": "teja refine, spell upgrade, door locked, quilt, curtain"
+  },
+  "S": {
+   "credits": 15,
+   "nodes": "shelve slide x3"
+  },
+  "T1": {
+   "credits": 1000,
+   "nodes": "counting house (6), hearth hall winter/spring (4)"
+  },
+  "T2": {
+   "credits": 1000,
+   "nodes": "hearth hall summer (2), lens room (6), automaton workshop winter (2)"
+  },
+  "T3": {
+   "credits": 1000,
+   "nodes": "automaton workshop spring/summer (4), chapel of rites (6)"
+  }
+ },
+ "total_credits": 3351,
+ "account": {
+  "before": 159326,
+  "after": 162677
+ },
+ "notes": "a concurrency limit hit at ~13 queued (retried by the service, not charged twice); beds ran 10 at a time"
+}

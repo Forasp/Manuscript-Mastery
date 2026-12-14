@@ -1,0 +1,623 @@
+{
+  "room_rules": [
+    {
+      "id": "vestibule",
+      "name": "The Vestibule",
+      "roles": [
+        "catalogue",
+        "story"
+      ]
+    },
+    {
+      "id": "reading-room",
+      "name": "The Reading Room",
+      "roles": [
+        "study",
+        "catalogue"
+      ],
+      "unlock": {
+        "flag": "reading-room-open"
+      },
+      "unlock_text": "The Reading Room is open."
+    },
+    {
+      "id": "bindery",
+      "name": "The Bindery",
+      "roles": [
+        "workshop",
+        "catalogue",
+        "story"
+      ],
+      "unlock": {
+        "all": [
+          {
+            "knows": "kindle"
+          },
+          {
+            "flag": "bindery-key"
+          }
+        ]
+      },
+      "unlock_text": "The Bindery is open: a low room that smells of paste."
+    }
+  ],
+  "items": [
+    {
+      "id": "vestibule.bindery-key",
+      "kind": "key",
+      "name": "The Bindery Key",
+      "weight": 0.2,
+      "arrives_when": {
+        "flag": "bindery-key"
+      }
+    },
+    {
+      "id": "vestibule.oilskin",
+      "kind": "coat",
+      "name": "A Yellow Oilskin",
+      "weight": 1.2
+    },
+    {
+      "id": "vestibule.porters-coat",
+      "kind": "coat",
+      "name": "A Porter's Coat",
+      "weight": 1.4
+    },
+    {
+      "id": "bindery.satchel",
+      "kind": "satchel",
+      "name": "Wen's Satchel",
+      "weight": 0.6,
+      "text": "A leather satchel, split along one seam. Someone has pencilled on the flap: thread, paste, leather. The press."
+    },
+    {
+      "id": "reading-room.desk",
+      "kind": "furniture",
+      "name": "The Reading Desk",
+      "weight": 40,
+      "bulky": true
+    }
+  ],
+  "uses": [
+    {
+      "id": "vestibule.refine",
+      "text": "",
+      "effects": [
+        {
+          "refine": 1
+        }
+      ]
+    },
+    {
+      "id": "vestibule.cot",
+      "text": "",
+      "effects": [
+        {
+          "sleep": true
+        }
+      ]
+    },
+    {
+      "id": "reading-room.oil",
+      "limit": 1,
+      "text": "In the cupboard under the window: a can of lamp oil, enough for every lamp.",
+      "effects": [
+        {
+          "grant": {
+            "lamp_oil": 7
+          }
+        }
+      ]
+    },
+    {
+      "id": "bindery.thread",
+      "limit": 2,
+      "text": "A hank of binding thread from the cabinet.",
+      "effects": [
+        {
+          "grant": {
+            "binding_thread": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "bindery.paste",
+      "limit": 2,
+      "text": "You scrape a fingerful of paste from the pot.",
+      "effects": [
+        {
+          "grant": {
+            "paste": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "bindery.leather",
+      "limit": 1,
+      "text": "A leather offcut, soft enough to sew.",
+      "effects": [
+        {
+          "grant": {
+            "leather": 1
+          }
+        },
+        {
+          "deactivate": "Leather Offcut"
+        }
+      ]
+    },
+    {
+      "id": "bindery.press-push",
+      "limit": 1,
+      "text": "You lean on the press. It runs aside on a rail nobody oiled, and the wall behind it is not a wall.",
+      "effects": [
+        {
+          "deactivate": "Standing Press"
+        },
+        {
+          "activate": "Standing Press (moved)"
+        },
+        {
+          "flag": "niche-open"
+        }
+      ]
+    }
+  ],
+  "recipes": [
+    {
+      "id": "bindery.mend",
+      "station": "bindery-press",
+      "inputs": [
+        {
+          "torn": true
+        }
+      ],
+      "needs": {
+        "knows": "recipe-mended-book"
+      },
+      "refuse": "Wen's board says how to mend at the press, but you have not read it yet.",
+      "cost": {
+        "binding_thread": 1,
+        "paste": 1
+      },
+      "mend": true,
+      "text": "The press closes on the torn book, and opens on a whole one.",
+      "effects": [
+        {
+          "flag": "first-mend"
+        }
+      ]
+    },
+    {
+      "id": "bindery.satchel-mend",
+      "station": "bindery-press",
+      "inputs": [
+        {
+          "kind": "satchel"
+        }
+      ],
+      "cost": {
+        "binding_thread": 1,
+        "paste": 1,
+        "leather": 1
+      },
+      "consume": true,
+      "text": "Thread, paste and a leather patch: the satchel holds again. It is deeper inside than out.",
+      "effects": [
+        {
+          "bag_slots": 4
+        },
+        {
+          "flag": "bag"
+        }
+      ]
+    }
+  ],
+  "puzzles": [
+    {
+      "id": "vestibule.primer-door",
+      "hints": [
+        "vestibule:primer-opens-reading-room"
+      ],
+      "tier": "explicit",
+      "room": "vestibule",
+      "prompt_object": "Reading Room Doors",
+      "prompt": "Locked by something in the shelving. A brass plate: THE KEY TO THE ORDER OPENS THE ORDER.",
+      "solved_text": "Somewhere in the shelving a catch lets go. The Reading Room doors will open now.",
+      "when": {
+        "all": [
+          {
+            "shelved": "a-short-key-to-the-order"
+          },
+          {
+            "room": "vestibule",
+            "restored_at_least": 25
+          }
+        ]
+      },
+      "effects": [
+        {
+          "flag": "reading-room-open"
+        },
+        {
+          "grant": {
+            "teja": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "vestibule.register-gap",
+      "hints": [
+        "vestibule:seventh-is-blank",
+        "vestibule:registers-in-order",
+        "place:register-of-keepers-seventh",
+        "order:volume-order"
+      ],
+      "tier": "hinted",
+      "room": "vestibule",
+      "prompt_object": "Register Case",
+      "prompt": "Eleven numbered slots behind glass, and every one empty.",
+      "solved_text": "The eleventh register goes home. In the circulation desk a drawer unlocks: a key, two candles, a card in green ink.",
+      "when": {
+        "run": "vestibule.registers",
+        "is": "complete"
+      },
+      "effects": [
+        {
+          "grant": {
+            "candle": 2,
+            "teja": 3
+          }
+        },
+        {
+          "flag": "bindery-key"
+        }
+      ]
+    },
+    {
+      "id": "vestibule.drop-wakes",
+      "tier": "silent",
+      "room": "vestibule",
+      "when": {
+        "shelved": "book-drop-ledger"
+      },
+      "effects": [
+        {
+          "flag": "drop-awake"
+        }
+      ]
+    },
+    {
+      "id": "vestibule.first-fresh-note",
+      "tier": "silent",
+      "room": "vestibule",
+      "when": {
+        "room": "vestibule",
+        "restored_at_least": 100
+      },
+      "effects": [
+        {
+          "light": "Desk Lamp"
+        },
+        {
+          "flag": "first-fresh-note"
+        }
+      ]
+    },
+    {
+      "id": "reading-room.lectern-case",
+      "hints": [
+        "reading-room:lamp-ends-reader-stays"
+      ],
+      "tier": "explicit",
+      "room": "reading-room",
+      "prompt_object": "Great Lectern",
+      "prompt": "A glass case on three brass word-wheels. The plate reads: For the reader who knows how the lamp ends.",
+      "solved_text": "THE READER STAYS. The glass lifts.",
+      "when": {
+        "wheels": "reading-room.lectern"
+      },
+      "effects": [
+        {
+          "deactivate": "Lectern Case Lid"
+        },
+        {
+          "flag": "lectern-open"
+        },
+        {
+          "grant": {
+            "teja": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "reading-room.gallery-reach",
+      "hints": [
+        "reading-room:beckon-calls-to-hand",
+        "spell:beckon"
+      ],
+      "tier": "hinted",
+      "room": "reading-room",
+      "prompt_object": "Portrait of Yusuf al-Warraq",
+      "prompt": "The stationer in the portrait is not looking at you. He is looking up, at the gallery.",
+      "solved_text": "A book comes down from the gallery to your hand.",
+      "when": {
+        "any": [
+          {
+            "shelved": "the-night-sonnets"
+          },
+          {
+            "shelved": "the-lay-of-the-drowned-bell"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "grant": {
+            "teja": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "reading-room.passage",
+      "hints": [
+        "reading-room:passage-to-bindery",
+        "reading-room:kindle-lights-lamps",
+        "spell:kindle"
+      ],
+      "tier": "explicit",
+      "room": "reading-room",
+      "prompt_object": "Bindery Door",
+      "prompt": "A locked door at the end of a dark passage. You would want light, and a key.",
+      "solved_text": "Both lamps burn, and the key turns in the Bindery door.",
+      "when": {
+        "all": [
+          {
+            "light": "Passage Lamp 1",
+            "is": "on"
+          },
+          {
+            "light": "Passage Lamp 2",
+            "is": "on"
+          },
+          {
+            "knows": "kindle"
+          },
+          {
+            "flag": "bindery-key"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "flag": "bindery-open"
+        },
+        {
+          "grant": {
+            "teja": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "reading-room.dusk-line",
+      "tier": "silent",
+      "room": "reading-room",
+      "when": {
+        "all": [
+          {
+            "item": "reading-room.desk",
+            "in": "Desk by the Window"
+          },
+          {
+            "beam": {
+              "window": "Reading Room Window",
+              "target": "Desk by the Window",
+              "hours": [
+                17,
+                20
+              ],
+              "reach": 6,
+              "width": 1.2,
+              "sweep": 30
+            }
+          }
+        ]
+      },
+      "effects": [
+        {
+          "activate": "Soot Writing (one line)"
+        },
+        {
+          "flag": "dusk-line"
+        }
+      ]
+    },
+    {
+      "id": "reading-room.lamp-writing",
+      "tier": "silent",
+      "room": "reading-room",
+      "when": {
+        "all": [
+          {
+            "light": "Reading Lamp 1",
+            "is": "on"
+          },
+          {
+            "light": "Reading Lamp 2",
+            "is": "on"
+          },
+          {
+            "light": "Reading Lamp 3",
+            "is": "on"
+          },
+          {
+            "light": "Reading Lamp 4",
+            "is": "on"
+          },
+          {
+            "light": "Reading Lamp 5",
+            "is": "on"
+          },
+          {
+            "light": "Reading Lamp 6",
+            "is": "on"
+          },
+          {
+            "item": "reading-room.desk",
+            "in": "Desk by the Window"
+          },
+          {
+            "shelved": "the-night-sonnets"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "activate": "Soot Writing"
+        },
+        {
+          "flag": "lamp-writing"
+        },
+        {
+          "grant": {
+            "teja": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "reading-room.hearth",
+      "tier": "silent",
+      "room": "reading-room",
+      "when": {
+        "room": "reading-room",
+        "restored_at_least": 100
+      },
+      "effects": [
+        {
+          "light": "Hearth"
+        }
+      ]
+    },
+    {
+      "id": "bindery.press",
+      "hints": [
+        "recipe:mended-book",
+        "bindery:torn-books-mend-here",
+        "spell:mend"
+      ],
+      "tier": "explicit",
+      "room": "bindery",
+      "prompt_object": "Standing Press",
+      "prompt": "Wen's board by the press, in a brush hand: LAY THE TORN THING FLAT. ONE THREAD. CLOSE IT. WAIT.",
+      "solved_text": "The first mend. Wen would have nodded, once.",
+      "when": {
+        "flag": "first-mend"
+      },
+      "effects": [
+        {
+          "grant": {
+            "teja": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "bindery.satchel",
+      "hints": [
+        "bindery:satchel-mends"
+      ],
+      "tier": "explicit",
+      "room": "bindery",
+      "prompt_object": "Wen's Satchel",
+      "prompt": "A satchel on a peg, split along one seam. Thread, paste, leather: the press.",
+      "solved_text": "A bag of holding, mended.",
+      "when": {
+        "flag": "bag"
+      },
+      "effects": [
+        {
+          "grant": {
+            "teja": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "bindery.hidden-niche",
+      "hints": [
+        "bindery:service-hatch"
+      ],
+      "tier": "hinted",
+      "room": "bindery",
+      "prompt_object": "Standing Press",
+      "prompt": "The press stands a hand's width off the wall, as if something behind it wanted room.",
+      "solved_text": "A niche in the wall, and a scrap of paper in it.",
+      "when": {
+        "flag": "niche-open"
+      },
+      "effects": [
+        {
+          "grant": {
+            "binding_thread": 1,
+            "teja": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "bindery.five-threads",
+      "tier": "silent",
+      "room": "bindery",
+      "when": {
+        "run": "bindery.wen",
+        "is": "complete"
+      },
+      "effects": [
+        {
+          "grant": {
+            "binding_thread": 3,
+            "teja": 3
+          }
+        },
+        {
+          "flag": "five-threads"
+        }
+      ]
+    },
+    {
+      "id": "bindery.skylight",
+      "tier": "silent",
+      "room": "bindery",
+      "when": {
+        "room": "bindery",
+        "restored_at_least": 100
+      },
+      "effects": [
+        {
+          "light": "Skylight"
+        }
+      ]
+    }
+  ],
+  "doors": [
+    {
+      "id": "bindery.loft-ladder",
+      "kind": "portal",
+      "a": {
+        "room": "bindery",
+        "at": "loft-ladder-foot"
+      },
+      "b": {
+        "room": "bindery",
+        "at": "loft-ladder-top"
+      }
+    }
+  ]
+}

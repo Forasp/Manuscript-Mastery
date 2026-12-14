@@ -1,0 +1,66 @@
+schema: 2
+id: proceedings-of-the-speculative-club-1
+kind: book
+status: draft
+title: "Proceedings of the Speculative Club of Whitby, Part I"
+spine: "PROCEEDINGS · SPECULATIVE CLUB · WHITBY"
+author: "the Speculative Club of Whitby, minuted by its secretary"
+date: { year: 1821, display: "Whitby, 1821–1824" }
+
+stratum: 0
+class: 1
+division: 0
+mark: SPE
+form: q
+
+language: english
+physical:
+  dimensions_cm: [26, 21, 2.4]
+  mass_kg: 0.9
+  binding: "a quarto minute-book in green-and-grey marbled boards with a brown calf spine and corners, an ammonite stamped blind in the centre of the front board; the volume numeral in gilt roman on a black plate at the head of the spine, part and volume as I.1 to I.16, and the years the book covers lettered in gilt below the plate; written throughout in iron-gall ink in one clerkly hand"
+  cover: "Marbled boards in sea-green and slate, the pattern worn through to the grey board at the edges, with a calf spine gone the brown of wet sand. Stamped blind into the middle of the front, without gilt, a coiled ammonite the size of a crown piece, its ribs crisp where the board is least rubbed. A faint white tide-line of salt runs across the lower corner. A black plate at the head of the spine carries the volume numeral in gilt, with the years lettered beneath it."
+  condition: worn
+  colour: "sea green"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+set: { id: proceedings-of-the-speculative-club, index: 1, of: 3 }
+room: long-stair
+tells: [imprint-checks]
+
+text: |
+  *Rules of the Club, agreed at its first meeting, fourth Thursday of January 1821, in the room over Mr Pybus’s jet-shop, Church Street.* One question an evening, settled or not. No question to be carried over. Twopence each for coals. Every member to vote, save the Rev. Mr Sowerby, who asks to be excused, his profession requiring him to have settled most questions already.
+
+  Fourth Thursday, April 1821. Present: Mr Harland (in the chair), Miss Ledbitter, Mr Cust, Mr Pybus, Mr Sowerby. The question: whether a thing may be in two places at once. Mr Cust held that a bill of his is in Whitby and in London at once. Miss Ledbitter, that a debt is not a thing. Mr Harland, that debts are the most real things in this town. Carried, neither way.
+
+  Fourth Thursday, September 1821. Present: Mr Harland (in the chair), Miss Ledbitter, Mr Cust, Mr Pybus, Mr Sowerby. The question: whether a man can owe a debt to himself. Mr Cust held that he owes himself a holiday, and has owed it these nine years. Miss Ledbitter, that a debt wants two parties, and he has only the one. Mr Pybus, that he owes himself coals. Carried, neither way.
+
+  Fourth Thursday, January 1822. The question: whether a sound that nobody hears is a sound. The wind was in the chimney, and the grinding-wheel going in the shop below. Mr Pybus said that this was a sound, and nobody was listening, and he would be obliged if somebody would. Mr Sowerby was seen to listen. Carried, neither way.
+
+  Fourth Thursday, May 1822. The question: whether a mile is longer going than coming back. Mr Cust had walked to Sleights on the Tuesday, and held that it was. Miss Ledbitter, who had gone with him, that it was the conversation which was longer, and that she would not say whose. Mr Harland ruled the matter one for the surveyor. Carried, neither way.
+
+  Fourth Thursday, November 1822. The question: whether a ship rebuilt plank by plank is the same ship. Mr Harland, that the harbour books say so, so long as she keeps her name and pays her dues. Mr Cust, who sold her most of the planks, that she is now partly his. Miss Ledbitter asked whether a school renewed child by child is the same school. Nobody would say. Carried, neither way.
+
+  ---
+
+  Fourth Thursday, February 1823. Mr Harland reported the founding of a Literary and Philosophical Society in the town, with subscriptions and a museum. The question: whether this Club should join it. Mr Pybus, that a man who puts a thing in a glass case has stopped wondering about it. Miss Ledbitter, that she will join both. No rule was found against it. Carried, neither way.
+
+  Fourth Thursday, June 1823. The question: whether the tide that goes out is the tide that comes in. Mr Harland, who keeps the tables, that the tide is a number and the number returns. Mr Cust, that it was his boat that went out on the ebb and a stranger’s that came back on the flood. Mr Pybus said that the sea had been taking things from his door for forty years and he did not propose to ask its name.
+
+  Fourth Thursday, October 1823. The question: whether a man is at home who is merely in his house. Mr Pybus, that he is in his house and the landlord is at home, the rent being in the nature of an introduction. Miss Ledbitter, that she has never once felt at home in the schoolroom and has taught there nineteen years. Carried, neither way. Coals, twopence.
+
+  Fourth Thursday, January 1824. Present: Mr Harland (in the chair), Miss Ledbitter, Mr Cust, Mr Pybus, Mr Sowerby. The question: whether the dead can be said to know what is said of them. Mr Cust, that his father certainly did, as the whole town said so. Miss Ledbitter proposed that the question be put to Mr Sowerby, whose profession is thought to be concerned. Mr Sowerby declined to be absent from the room on that account.
+
+  Fourth Thursday, March 1824. Present: Mr Harland (in the chair), Miss Ledbitter, Mr Cust, Mr Pybus. The question: whether a man can know he is dreaming. Mr Pybus held that he could, as he never dreams of paying. Miss Ledbitter, that this proved nothing about Mr Pybus awake. Carried, neither way. Tea. The fossil fish on the table again.
+
+  Fourth Thursday, June 1824. Mr Pybus brought word of the great crocodile lately dug out of the cliff at Saltwick. The question: whether it knew that it was in Whitby. Mr Pybus, who carves the same stone, that nothing in the cliff knows anything, or it would not have stayed. Mr Cust, that it was in Whitby before Whitby was. Mr Sowerby said nothing, but was seen to smile.
+
+  Fourth Thursday, September 1824. Mr Cust brought the bill for the coals, and found it wrong by a penny. The question: whether a penny wrongly charged is a penny or a principle. Mr Harland, that in a club of four it is a quarter of a principle. Mr Pybus, who supplied the coals, that it was a principle and he would have it so. Carried, neither way. The penny was returned and put in the tin.
+
+  ---
+
+  Fourth Thursday, November 1824. Poor attendance, the snow being on the steps. Present: Miss Ledbitter, Mr Pybus, the Secretary. The question: whether two members and a secretary make a club. Miss Ledbitter, that they make a quorum of the sensible. Mr Pybus, that he lives downstairs and counts for nothing. The Secretary, asked for an opinion, declined to minute it.
+
+  The fossil fish has been on the table since the first meeting. Mr Pybus says it was there when he took the room, and that he has never had the heart to put it in a drawer. Miss Ledbitter has proposed that it be made a member. The Secretary notes that it attends more regularly than some.
+
+  Fourth Thursday, December 1824. The question: whether this Club has yet settled anything. Carried, neither way. Coals, twopence. Tea. Adjourned to January, the stairs permitting.

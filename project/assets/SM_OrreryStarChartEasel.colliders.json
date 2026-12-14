@@ -1,0 +1,71 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_OrreryStarChartEasel_0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.485652,
+        0.299684,
+        0.399026
+      ],
+      "pos": [
+        0.000326,
+        0.300139,
+        7.9e-05
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_OrreryStarChartEasel_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.456923,
+        0.299436,
+        0.198581
+      ],
+      "pos": [
+        -0.000807,
+        0.899753,
+        -0.01
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_OrreryStarChartEasel_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.483961,
+        0.297196,
+        0.118958
+      ],
+      "pos": [
+        -0.00058,
+        1.50136,
+        0.067688
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_Hearth_Breast",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        2.0,
+        1.9,
+        0.3
+      ],
+      "pos": [
+        0.0,
+        4.1,
+        -0.3
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Hearth_Great",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        2.0,
+        0.075,
+        0.45
+      ],
+      "pos": [
+        0.0,
+        0.075,
+        -0.45
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

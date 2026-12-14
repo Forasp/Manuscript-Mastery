@@ -1,0 +1,50 @@
+schema: 2
+id: self-repairing-bindings-service-manual
+kind: book
+status: checked
+title: "Self-Repairing Bindings: Service Manual, Rev. 4"
+spine: "SELF-REPAIRING BINDINGS · REV. 4"
+author: "Living Bindery Co-op"
+date: { year: 2140, display: "Salford, 2140" }
+
+stratum: 3
+divergence: { year: 2063, point: "Mycelial leather is grown for bookbinding, and books learn to heal." }
+class: 6
+division: 74
+mark: SEL
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [24, 17, 0.8]
+  mass_kg: 0.22
+  binding: "limp mycelial leather grown in one piece around the text block and knitted directly into the spine folds; no thread, no glue"
+  cover: "A soft, pale fawn leather with a faint suede nap, threaded all over with fine white veins like the underside of a mushroom. A thin pink-white scar runs diagonally across the front, healed and slightly raised. Printed in plain black sans-serif: SELF-REPAIRING BINDINGS · SERVICE MANUAL · REV. 4, and below it a small co-op logo of an open book drawn as a mushroom’s gills. The corners are rounded and look as if they grew that way."
+  condition: sound
+  colour: "mushroom fawn"
+
+length: fragment
+yield: { read: 2, shelve: 1 }
+teaches: [bindery:service-hatch]
+teaches_at: { "bindery:service-hatch": 6 }
+puzzles: [bindery.hidden-niche]
+room: bindery
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  ## 4. Faults
+
+  4.1 A cloudy bead at the hinge in the first fortnight is normal. Wipe it. Do not seal it.
+
+  4.2 Grey patches on the spine mean the leather is hungry. Feed one substrate tab under the rear pastedown and keep the volume shut and dark for 48 hours. Do not read a feeding book.
+
+  4.3 If a binding has knitted a torn leaf to its neighbour, do not cut. Warm the joint and wait. It lets go of what it no longer needs.
+
+  4.4 A binding that stops healing altogether has not failed. Log it as dormant and shelve it with the others.
+
+  ---
+
+  *Fig. 7. Service access. A service hatch behind the main press, left of the drying lines. The press stands a little off the wall.*
+variants:
+  - paragraph: 3
+    text: "4.2 Grey patches on the spine mean the leather is hungry. Feed one substrate tab under the front pastedown and keep the volume shut and dark for two days. Do not read to a feeding book."

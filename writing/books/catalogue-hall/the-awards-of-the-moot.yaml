@@ -1,0 +1,68 @@
+schema: 2
+id: the-awards-of-the-moot
+kind: book
+status: draft
+title: "The Awards of the Moot of the Lower Valley, Set Out by the Thing Disputed"
+spine: "AWARDS"
+author: "the Moot of the Lower Valley, set out by its youngest member"
+date: { year: null, display: "the Lower Valley, in the year the ford was paved" }
+
+stratum: 1
+class: 0
+division: 40
+mark: AWA
+form: ""
+
+language: valley-speech
+physical:
+  dimensions_cm: [22, 11, 1.5]
+  mass_kg: 0.3
+  binding: "a narrow book of plain ash-wood boards tied with undyed flax, the leaves ruled in straight brown lines with every entry kept to its line, the title on the board in a straight, unhurried script; the boards’ gilt rule swims a little in candlelight; AWARDS in brown on the spine, and the part numeral in roman on a small plate at the head of the spine"
+  cover: "Two narrow boards of pale ash-wood, planed smooth, the grain running straight from head to tail, held together by a tie of undyed flax knotted at the fore-edge. Across the front board one thin gilt rule runs edge to edge, and the title is written along it in a straight, unhurried brown script. In candlelight the gilt rule seems to lie a hair straighter than it did. AWARDS in brown on the spine, and a plate at the head for the part numeral."
+  condition: sound
+  colour: "ash"
+
+length: excerpt
+effects: []
+yield: { read: 2, shelve: 1 }
+room: catalogue-hall
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  *The awards of the Moot of the Lower Valley, set out by the thing disputed and not by who brought it, so that whoever carries a matter in may know what the Moot said last time. Set out in straight lines by the youngest of the Moot, in the year the ford was paved.*
+
+  **Bees,** swarmed into a neighbour’s roof. The Moot said: the bees are the roof’s until they leave it, and the honey is half the roof’s and half the hive’s. **Bees,** stinging a horse at the ford. The Moot said: lead the horse round by the alders. The bees were not asked.
+
+  **Barrow,** left across the lane at night. The Moot said: whoever fell over it was not hurt by the barrow, but by not looking, and each is to say so to the other. **Boar,** loose in the orchard in the apple month. The Moot said: the apples are the orchard’s and the boar is its owner’s, and the owner counts the apples that are gone and pays for them in apples.
+
+  **Cow,** got into the oats. The Moot said: the oats are paid for in milk, a can a day, until the day the oats would have been cut. **Cow,** got into the oats again, by the same gap. The Moot said: mend the gap, both of you, on the same morning, one either side.
+
+  **Dog,** that followed a cart to the next village and was kept there a winter. The Moot said: the dog goes home by the road it came, and the village that fed it is thanked, and given a pup in the spring. **Duck,** found in a well. The Moot said: the duck is the well’s, the well is the village’s, and the village will drink from another for a week.
+
+  ---
+
+  **Ditch,** dug along a boundary and filled with the other side’s water. The Moot said: water goes downhill, and the Moot does not argue with it; the ditch is shared, and is cleaned by both, from the top. **Ditch,** cleaned by one and not the other. The Moot said: the one who cleaned it has the first eel out of it.
+
+  **Fence,** put up on the line and found a yard over it. The Moot said: the miller counts the yard in strides, and the fence goes back by the same strides, and the post that stood in the wrong place is the new post. **Fire,** got out of a stubble-burning onto the next field. The Moot said: the one who lit it harvests half the next field’s straw, for the next field’s year.
+
+  **Ladder,** borrowed and not brought back. The Moot said: the borrower brings it back, and carries the lender’s hay for a day. **Ladder,** borrowed and brought back broken. The Moot said: the same, and he mends it. **Ladder,** lent and wanted back the same hour. The Moot said: lend it or don’t.
+
+  **Gate,** left open on the cattle-lane through a market day. The Moot said: the one who left it closes it, and sits by it until evening, and counts what goes by. **Geese,** on the green, and the green not theirs. The Moot said: the green is everyone’s and the geese are one’s, which is a poor sum. The geese are to be on the water by noon, and the water is to have them.
+
+  **Hay,** cut on the wrong side of the stone. The Moot said: the hay goes to the side of the stone it grew on, and the cutter is thanked for cutting it. **Hay,** cut on the wrong side of a stone moved in the night. The Moot said: the stone goes back, the miller counts the strides, and nobody moves a stone again.
+
+  **Lamb,** born in the wrong field in the night, the ewe having come through the hedge. The Moot said: the lamb is the ewe’s owner’s, and the field’s grass is the field’s, and the lamb is to be fed there for the month at the lamb’s owner’s cost. **Mill-race,** raised by a hand’s breadth and the field below wet for it. The Moot said: the miller lowers it by the hand’s breadth he raised it, and the field is to have a ditch of its own by the next rain.
+
+  ---
+
+  **Wall,** fallen into the lane by the bridge. The Moot said: the wall is built again by the one whose wall it is, and the lane gives him back his stones. **Well-rope,** frayed at the deep well behind the moot-house. The Moot said: everyone who has carried a bucket buys a yard of the new rope, which is everyone, and the pedlar.
+
+  **Net,** laid across the ford for eels. The Moot said: a net across a ford is a wall of its own, and the ford is the lane’s, and the net comes up before first light and goes down again after dusk. **Plough,** taken across a boundary-stone by a boy who was not looking. The Moot said: the furrow that crossed the line is left as a path, and the boy is told where the line is, by walking it.
+
+  **Rain,** let fall by the herders’ cloud on the wrong field, the hay being down. Not the Moot’s matter: it went up the hill road to the treaty-stone and was said there, badly, by the reeve. The Guild said the herd had been driven over to water the next field, which had paid for it. The next field said it had paid for less.
+
+  **Sheep,** shorn on the wrong day, the wool being the buyer’s by the old reckoning. The Moot said: the buyer takes the wool, and the one who shore pays the buyer the price of the day’s delay in wool, which was a fleece. **Stile,** broken by a cart too wide for the lane. The Moot said: the cart’s owner builds a new stile, a hand’s breadth wider on the cart’s side, and a hand’s breadth narrower on the other, so that both are equal.
+
+  **Wagon,** broken at the bridge and its load in the water. The Moot said: the load is the carrier’s and the bridge is the lane’s, and the carrier pays for the bridge’s planks and no more; the planks are to be of ash. **Wood,** cut on the common without a word to anyone. The Moot said: the wood goes to the moot-house fire, and the cutter is thanked for the warmth, and told which wood is the common’s.
+
+  The miller counted these lines once, and the count stands, and he says it is the first count he has made that nobody stood up to dispute. Ladder was the shortest matter the Moot ever heard. Bees took the longest, because the bees came to the moot-house door while it was being heard, and the Moot waited for them to go.

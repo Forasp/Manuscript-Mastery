@@ -1,0 +1,80 @@
+schema: 2
+id: letters-of-thomas-and-joan-hewish-2
+kind: book
+status: draft
+title: "Letters Between Thomas Hewish, Clerk on the Northern Circuit, and His Sister Joan at Westminster, Part II: the 456th Year, the Fells"
+spine: "HEWISH"
+author: "Thomas Hewish and Joan Hewish"
+date: { year: 1541, display: "Teesdale, Alston Moor and Westminster, in the Survey’s 456th year" }
+
+stratum: 4
+class: 9
+division: 47
+mark: HEW
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [28, 20, 3.5]
+  mass_kg: 4.0
+  binding: "the second of three flat lead cases, pinched shut along three sides, a little thicker than the first, holding the year’s letters laid flat in the order they were written and answered: Thomas’s on a carrier’s coarse grey paper, some of it spotted with rain, Joan’s on the Hall’s good white, sewn at the fold with one neat stitch; stamped HEWISH, with the set numeral (2.1 to 2.21) punched beside it"
+  cover: "A flat grey case of pinched lead, a little fatter than its fellow, lying on the floor like a slate. Coarse grey paper and clean white paper show together at its open end, and one grey sheet is puckered and stained where rain once dried on it. Stamped small on the lead: HEWISH, and a numeral. The dust lies level."
+  condition: sound
+  colour: "lead grey, white paper"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: immovable
+    trigger: carry
+    ends: counter:levitate
+    note: "Three years of a brother’s hills and a sister’s Hall, each letter entered where it was written and where it was read."
+yield: { read: 3, shelve: 1 }
+set: { id: letters-of-thomas-and-joan-hewish, index: 2, of: 3 }
+room: lead-stack
+tells: [immovable]
+
+text: |
+  Dear Joan, I am at Middleton in Teesdale, at the Crown, and above the town the river comes down out of the fell over a great step of black rock that the folk call the Force. I stood an afternoon entering it. It does not wait to be entered. The clerks before me have been at it since the first circuits, and it is not done.
+
+  We climb every morning. The tracks go up the fell in steps, and there is no wain in the whole dale nor any way for one. What we write comes down on sledges to a barn at Middleton, which is the dale’s ledger-house: stone walls, a turf roof, the biggest building in Teesdale and the lowest. Your brother, Thomas.
+
+  Dear Tom, the Force sounds very fine and very wet. Here it is all dry quires. I have been given the stitching of the new desk on the south side, the boy’s, whose hand is large, so that his quires are thick. He came to watch me sew him and was entered watching, by Master Corbet and by the clerk at the next desk to his, both.
+
+  Mopsy has had kittens under the stitchers’ table, four, all entered at once by Master Corbet, who had to borrow a second pen. The props under the north side were looked at again. The river is slow. Thread the same price as last year, which everyone remarks on. Your sister, Joan.
+
+  Dear Joan, over the top to Alston Moor, where they dig lead. The miners go into the fell and come out grey, and the ore goes down to the smelt-mills by the river, and the lead goes south with the carriers, in pigs, and some of it, I suppose, to the plumbers at the Hall, to case the quires you sew.
+
+  So the fell goes south to case its own entries, and its entries come after it in the carriers’ wains. I said so to Master Robert, who said a clerk should enter more and remark less, and I entered that. The wind on Cross Fell has a name here, the Helm. It has a great deal to say. Your brother, Thomas.
+
+  Dear Tom, the plumbers say the Alston lead is the best they have, and the heaviest, which they say before they enter it and again after. I watched them case one of my quires today: the boards first, then the sheet beaten down over the edges with a mallet. They call it putting the quire in its coat. I thought of yours.
+
+  The Helm sounds like Master Corbet in March. He has a cough this year and enters it himself, between my stitches, so as not to trouble the next desk, which is the joke at our table. Mind the wind, and mind your coat. Your sister, Joan.
+
+  Dear Joan, Alston is the steepest town I ever saw, built on a hill like a stair, and its cobbles are round and slippery and have a name here, which I cannot spell. Market day is Saturday. The women come down from the moor farms with butter and eggs in baskets on their arms, and the clerk of the market enters each basket and its eggs, and what the woman thinks of the price. Your brother, Thomas.
+
+  Dear Tom, it is hot here. The south windows let in the sun by ten, and the stitchers’ table is a table of red faces, and Master Corbet has sent for a pitcher of small beer to be set by his elbow, and the pitcher is entered, and the beer going down. I ate cherries on the Hall stairs at noon with the boy from the new desk, and the stones were entered, every one. Your sister, Joan.
+
+  Dear Joan, I have been given a fell pony for the sledge, a bay called Brock with a white foot, and I am to feed him and enter him. The Barons rule that beasts do not think, so I enter how he looks, which is cross. He pulls his load down the hill at a walk, steady, and turns his head at each bend as if to see that the sledge is still behind him. Your brother, Thomas.
+
+  Dear Tom, the kittens are in a basket under the table now, all four, with Mopsy beside them. Master Corbet enters them at dinner each noon, and has begun to name them, which the Barons have not allowed, so he writes: the first, the second, the third, the fourth. The first is the bold one. I read your pony’s name to Master Corbet, who said that Brock was a good name for a badger and a poor one for a pony. Your sister, Joan.
+
+  Dear Joan, there was a wedding at Alston on Sunday, a miner and a farmer’s daughter, and the whole of the town went down to the church, and the clerks with them, to enter it. A man played a pipe at the church door and another a fiddle, and the bride danced with her father, who is very stout and was entered out of breath. I danced once, badly, and Master Robert entered it. Your brother, Thomas.
+
+  Dear Tom, I laughed at the miner’s wedding, and Master Corbet said I was not to laugh at the letters of the circuit, but I told him it was not the letters I laughed at but you, dancing, and he laughed too, and entered that. We have had the plumbers in to look at the roof of the stitchers’ room, which lets in a little rain over my end. They say it will be mended by Michaelmas. Your sister, Joan.
+
+  Dear Joan, I rode down to Middleton by the old pack-road to see how our volumes lie in the barn. They are laid on the floor in rows, with a lane between, and the owls watch from the beams and are entered watching. The barn-clerk, a quiet man named Gilbert Hodgson, walks the lane each evening with his book to see that nothing has moved. Nothing has. Your brother, Thomas.
+
+  Dear Tom, I am glad of Gilbert Hodgson and his lane. It is good to think of your entries lying all in a row, with the owls over them. Thread is the same, and I have sent you two cards of the brown, since you wrote that your coat is worse. Master Corbet says the hills’ entries come down from the north like rain: slowly, and all in the end. Your sister, Joan.
+
+  Dear Joan, I helped at the hay at Garrigill yesterday, the farmers being short-handed and the clerk of the dale having leave from Master Robert to go, since a clerk may enter hay as well from the field as from a wall. We worked until the light went. I did not enter anything for three hours, and was entered not entering, which Master Robert says is a thing he has not seen in thirty years. Your brother, Thomas.
+
+  Dear Tom, Master Corbet read your letter aloud at the table and the whole table clapped, and then the clerk at the next desk to mine clapped, and was entered clapping, and the whole of it is entered. I have taken a new lodging nearer the Hall, over a baker’s, where the smell of the morning’s bread comes up the stair before it is light. Write when the frost comes. Your sister, Joan.
+
+  Dear Joan, frost on the tops this morning, white as your good paper, and every grain of it to be entered before the sun took it. We were four clerks on one acre and lost it all by noon. Master Robert said to enter that we had lost it, and we did, at length, and it was the longest entry of the week.
+
+  The fells are very heavy with what is in them. You feel it walking: the ground does not give, but it is close under your feet, like the boards of a laden cart. I don’t know how else to say it. They stand, though. They stand up out of it like men up to their knees in water. Your brother, Thomas.
+
+  Dear Tom, I read your letter twice, and Master Corbet entered me reading it twice. Men up to their knees: I don’t care for it, and I see it. I send a scarf this time, the grey, knitted of an evening, every row entered by the woman at my lodging, who does the lodging’s entering. Wear it.
+
+  Next year the Wall, Master Robert writes to Master Corbet, so you go farther north again. There is a new prop under the north side, oak from the Weald. The kittens have gone to other tables, and one to the plumbers, who wanted it for the mice. Your sister, Joan.

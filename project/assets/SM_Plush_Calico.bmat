@@ -1,0 +1,29 @@
+{
+  "bmat": 1,
+  "base_color": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "base_map": "KIT_MM_calico_base.jpg",
+  "normal_map": "",
+  "normal_scale": 1.0,
+  "orm_map": "",
+  "roughness": 0.949999988079071,
+  "metallic": 0.0,
+  "occlusion_strength": 1.0,
+  "emissive": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "emissive_strength": 1.0,
+  "emissive_map": "",
+  "uv_scale": [
+    1,
+    1
+  ],
+  "wrap": "repeat",
+  "source": "model.glb : MM_calico",
+  "cast_shadows": true
+}

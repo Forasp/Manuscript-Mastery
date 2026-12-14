@@ -1,0 +1,80 @@
+schema: 2
+id: an-ordinance-touching-the-dust
+kind: book
+status: draft
+title: "An Ordinance Touching the Dust of the Hall"
+title_original: "Ordinatio de pulvere aulae"
+spine: "PULVIS"
+author: "The Exchequer of the Unending Survey"
+date: { year: 1610, display: "the Hall of the Exchequer, Westminster, in the Survey’s 525th year" }
+
+stratum: 4
+class: 3
+division: 10
+mark: DUS
+form: ""
+
+language: latin
+physical:
+  dimensions_cm: [32, 22, 5]
+  mass_kg: 6.0
+  binding: "four lead-cased ledgers, one to a volume: oak boards under sheet lead hammered over the edges, on which the dust lies level and thick, undisturbed even at the corners; stamped PULVIS, with the volume numeral, 1 to 15, punched small beneath; the four differ only in their numerals"
+  cover: "A lead-cased ledger so deep in dust that its grey is a second, softer grey laid over the first, smooth as felt and perfectly level, with no mark of a finger anywhere and the corners as thick as the middle. Through it the stamped letters show only as shallow dips: PULVIS, and under it a small 1."
+  condition: sound
+  colour: "lead grey, dust grey"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: immovable
+    trigger: carry
+    ends: counter:levitate
+    note: "Rules for the dust of a hall where nothing may be swept. The dust on it has not moved either."
+yield: { read: 3, shelve: 1 }
+room: lead-stack
+tells: [immovable]
+
+text: |
+  **AN ORDINANCE TOUCHING THE DUST OF THE HALL,** made by the Barons of the Exchequer in the Survey’s five hundred and twenty-fifth year, to be read at every desk on the north and south sides and entered at each. Item, whereas the dust of the Hall has been entered, grain by grain, in every year since the hundredth, and lies now where it is entered and nowhere else: it is ordained that no clerk, sweeper or boy shall sweep it, lest the sweeping put a grain where its entry is not.
+
+  Item, the brooms of the Hall, of birch and of heather, are to be brought to the door of the Barons’ room and entered there one by one, twig and handle and the cord that binds them, and then put away in the cupboard under the south stair, and stood on their heads, as brooms should be, and not taken out for any floor.
+
+  Item, a clerk who finds dust upon his desk shall not blow it, for a blown grain goes where it pleases and its entry stays behind. He shall enter it upon his desk, as it lies, and write round it.
+
+  Item, a clerk walking in the Hall shall keep to the walks laid down for him between the desks. Where his foot makes a print in the dust, the print is to be entered with the foot, by the clerk at the next desk, and the print is to be left as it is, being now the dust’s and no longer the clerk’s.
+
+  Item, dust that settles upon a clerk, on his sleeve, his cap or his shoulders, is entered upon the clerk, and goes home with him at evening, and is to be brought back in the morning on the same sleeve, so far as he can contrive it. The Barons know he cannot always, and allow it.
+
+  Item, dust that falls into a clerk’s ink is entered in the ink, and is written out with it, and is then in the entry it was written into, and is entered there a second time. The clerk shall say so at the foot of the leaf, briefly, and go on.
+
+  Item, dust brought in from the street, on boots, on the carts, on the hems of gowns, is entered at the great door by the door-clerk as it comes in, and again wherever it falls after. The clerks of the street are to be told where their dust went, so that their volumes and the Hall’s may agree.
+
+  Item, the cats of the Hall are not bound by this ordinance, being beasts, which the Barons have ruled do not think and so cannot be ordered. Where a cat walks, its marks are entered after it, and left.
+
+  Item, whereas it has been observed that the dust of the Hall no longer stirs when the great doors are opened, as it did in the Barons’ fathers’ time, when a draught would send it along the floor: the Barons note it, and enter the noting. The doors are to be opened as before, at the hours as before, the dust not minding.
+
+  Item, when the sun stands in the south windows, it shows the dust lying in the Hall and none in the air between. The clerks are not to remark upon it at their desks, but to enter it, which is a remark of a kind, and is allowed.
+
+  Item, the sweepers of the Hall, who are four, with their boys, are given other work: carrying the clerks’ dinners, mending stools, greasing the rollers of the ramps. They are thanked by the Barons, standing, in the Hall, for their years with the brooms; the thanks are entered, and the sweepers’ faces as they heard them.
+
+  Item, a clerk’s gown, if it be dusty, shall not be shaken or beaten within the Hall, for the dust of it is the Hall’s and goes where it falls. Gowns shall be hung in the porch at evening, on the pegs there, and the dust upon each gown shall be entered by the porter, with the peg. The clerk shall put the gown on in the morning as it hangs, and be entered so.
+
+  Item, the ash of the braziers, being ash and not dust, is the brazier-keeper’s to enter, and he shall enter it pan by pan before it goes to the yard. Ash that falls beside the pan upon the floor of the Hall becomes dust at the end of a day and a night, by the Barons’ ruling, and is entered from that hour as the Hall’s. The brazier-keeper shall be allowed a clerk to count the pans.
+
+  Item, the sand with which the clerks dry their wet leaves shall be entered grain by grain as it is bought, and again where it falls. Sand that has lain upon the floor a day and a night is dust. The clerk of the ink shall be told how much of his sand is dust at each quarter-day, so that his accounts and the Hall’s may be set side by side.
+
+  Item, the dust upon the lead of the volumes shall be entered where it lies, on each volume, and shall not be wiped from any case, even where a clerk must read the stamp. He shall read the stamp by the dips of it, the letters showing through as shallow places, which is as good a reading as another, and he shall enter that he read it so. No clerk shall be blamed for a stamp misread by its shadows.
+
+  Item, upon the south stair the clerks shall walk by the middle of each tread, that the prints of their feet may lie in one line from the foot to the head. Each print is entered by the clerk who made it and by the clerk behind him. A clerk who steps to one side, being jostled, shall enter the step and the jostle, and the jostler’s name.
+
+  Item, strangers who come to the Hall upon business, petitioners, carriers and the like, shall be entered at the door with their boots, and given a walk to go by, and told that where they tread is entered. Most are glad to be told. A few are afraid, and the door-clerk is to say that the dust does not mind, which is true, and is entered.
+
+  Item, the webs that gather in the beams, and the dust that hangs in them, are entered thread by thread by the clerk of the roof, with the spiders, which being beasts are not bound by this ordinance. A web that falls of its own weight shall be left where it falls, and a clerk who finds it upon his desk shall write round it, as he writes round the dust. The clerk of the roof shall be given a stool for it, and a cloth for his eyes.
+
+  Item, the Barons’ room, being swept by none, shall be entered by the Barons’ steward upon each quarter-day, with the dust upon the Barons’ table and upon the Barons’ own sleeves, and the Barons shall sit in it as their clerks sit in theirs. They have said that they will do so gladly, and the saying is entered at the head of the leaf. The sleeves of the Barons are entered at each sitting.
+
+  Item, a clerk who believes a grain to have been mis-entered shall bring it, not in his hand but in his word, to the clerk of the dust, who is a clerk of the north side set apart for it, and sits by the great door. The clerk of the dust shall hear him out, look at the place, and enter that the grain is where it was, or is not; and in either case the clerk is thanked. The clerk of the dust shall keep his book open upon the desk, and a clerk may read it.
+
+  Item, the dust upon the sills of the south windows, where the sun comes in, is to be entered each noon, and shall be entered as it is, with the day’s weather and the name of the clerk who looked. It has been found that the sill’s dust changes least of any dust in the Hall, and the clerks of the south side have asked that this too be entered, and it is. The hour of the noon is struck by the bell of the abbey, and no other.
+
+  Item, a clerk who sweeps in forgetfulness shall not be punished, but his sweeping shall be entered, and every grain where it went, which will take him the rest of the week. This ordinance, being entered, lies under its own dust from the day of its entering, and is not to be dusted.

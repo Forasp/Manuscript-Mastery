@@ -1,0 +1,29 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_SeaGlass",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.032,
+        0.009,
+        0.021
+      ],
+      "pos": [
+        0.0,
+        0.009,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

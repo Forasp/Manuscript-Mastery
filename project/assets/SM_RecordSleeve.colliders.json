@@ -1,0 +1,29 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_RecordSleeve",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.132,
+        0.002,
+        0.132
+      ],
+      "pos": [
+        0.0,
+        0.002,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

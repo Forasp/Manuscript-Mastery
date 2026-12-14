@@ -1,0 +1,88 @@
+schema: 2
+id: set-aside-book-2
+kind: book
+status: draft
+title: "The Set-Aside Book, Part II"
+spine: "SET ASIDE · II"
+author: "kept by every keeper"
+date: { year: null, display: "the Margin, kept beside the ledger through many keepings" }
+
+stratum: 0
+class: 0
+division: 5
+mark: SET
+form: q
+
+language: english
+physical:
+  dimensions_cm: [30, 17, 3]
+  mass_kg: 1.0
+  binding: "a narrow account quarto in plain tea-brown buckram over boards, uniform with the ledgers of arrivals but without their calf; ruled in faded red for columns; the volume numeral painted in white on a black square at the foot of the spine; the house’s open-hand watermark in every leaf"
+  cover: "A tall, narrow ledger in plain tea-brown buckram, its boards bowed a little outward by slips pressed between the leaves. At the foot of the spine, a small black square painted with a white figure 2. A tea ring on the front board, and inside it, faint and small, a second ring in pencil, drawn round the first."
+  condition: worn
+  colour: "tea brown"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+set: { id: set-aside-book, index: 2, of: 2 }
+room: vestibule
+tells: [imprint-checks]
+
+text: |
+  *In brown ink, all loops.* Set aside: a Persian library, thirty-one volumes and a heap of loose leaves, wet through, from the Drop at dawn. Dried on the banisters! The whole house smelled of rosewater for a week. Placed, in a chest, for now.
+
+  Set aside: one octopus, in spirits, in a jar, with a book about it. The book placed with the natural histories. The octopus remains on the desk. It has the air of a reader. Placed? Not yet!
+
+  Set aside: sermons in French, which I have dried three times and which are damp again each morning, as though they wept in the night. Into a chest with the others. Placed, or I mean to place them, on Tuesday!
+
+  Set aside: a chest of music, written in dots and numbers, from the Drop on the eve of a tea party. Dried on the banisters, and the dots ran, and I could not tell a crotchet from a fly. Placed? A chest, in the hall, for now! The fly was a fly.
+
+  Set aside: a cookery book, Portuguese, the receipts struck through and written over in pencil by a second cook. The two of them are still arguing in the margins, and the second has the better of it, I think, in the matter of salt. Placed? Not yet! I want to see who wins.
+
+  Set aside: a bundle of almanacs, tied with red tape, which I tied wrongly, and untied, and tied again, and now cannot find the tape. Into a chest, tape or no tape. Placed, or I mean to place them, whenever I find the end of the tape!
+
+  Set aside: a great quantity of everything. Into the chests! The Order will settle it all presently, and in the meantime the chests keep the dust off, which is more than can be said for me.
+
+  ---
+
+  *In soft pencil, small and upright.* House-year 1. Taken over. Two hundred and six chests set aside by the Tenth, and four of them entered here. Begun again from the top of the hall. Wind none.
+
+  House-year 2. Set aside: a dictionary of a tongue that has eleven words for rain. Dried. Placed, with the dictionaries. The page on which the eleventh word stood had run, and I have written in the word from the margin of another copy. Wind none.
+
+  House-year 3. The French sermons, damp again. Found the damp: a crack in the chest lid, and the chest under the window. Moved them. Dry by evening. Placed, with the other sermons. Not weeping. Never were.
+
+  House-year 4. The octopus. Its book was placed long since; the octopus is not a book. Found a shelf for it all the same, in the Undercroft, out of the light. It seems content there. I go down and see it sometimes.
+
+  House-year 5. Set aside: a conjuror’s manual, every trick missing its last line. To wait for the last lines. I do not know where else they would be, and the Drop has been generous before.
+
+  House-year 6. Set aside: a star atlas, for a room the house has not yet shown me. The door I think it wants stays shut and does not mind my knocking. To wait.
+
+  House-year 7. Set aside: a tune-book of whistling-songs, in no notation the desk knows. Whistled one over to the desk. The desk did not object. Placed among the songs. The page for the curlew is worn at the corner, so I think it is the curlew that goes best.
+
+  House-year 8. The conjuror’s manual. The last lines came in the night in a thin brown envelope, through the Drop, on separate slips. Pasted in, in their places, each with a dab of the Fourth’s paste. The tricks work. I have tried two, and the desk was not impressed.
+
+  House-year 9. Set aside: a ship’s log, Hull, the 1790s, the last leaves gone to salt. Dried. Read it through twice, which was not strictly needed. Wind in every entry. Placed, with the voyages.
+
+  House-year 11. Set aside: a locksmith’s catalogue, 1890s, with a key pressed between pages 40 and 41. The key fits nothing in the hall. Placed, with the catalogue. The key is kept in the third drawer of the desk, the one that sticks, which seems the right drawer for it.
+
+  House-year 13. Set aside: a picture book of animals, bitten at one corner. Looked for tooth marks, and found none that a mouth would make. Placed, with the picture books. The bitten corner, left as it was.
+
+  House-year 16. Set aside: the fourth volume of a set, the other three long placed. To wait. Waited a night. Placed beside its fellows, where it sat as though it had never been away, and the three leaned in to make room.
+
+  House-year 17. Set aside: a manual of semaphore, with the flags in colour. The red had run in the damp. Dried. The flags are pink now. Placed with the signals. It is a gentler book than it was, and I do not think the signals suffer.
+
+  ---
+
+  House-year 19. The star atlas, set aside since 6. The door opened this morning onto a domed room of brass, with one round skylight and no stars in it. Placed. Thirteen years’ waiting, and it went onto its shelf in a minute.
+
+  House-year 22. Set aside: a hymn board, the numbers still slotted in it, 14, 22 and 9. Placed, with the hymnals. The board hangs on a nail in the hall, and the numbers are kept in the drawer, and they have not been put up in any order since.
+
+  House-year 24. Set aside: a field guide to the birds of a coast I do not know, every bird drawn with its eye shut. Placed among the birds. The eyes are the house’s business.
+
+  House-year 26. Set aside: a child’s book of sums, every answer wrong in the same way, so that I took it for a private arithmetic and worked it through for an evening. It holds together; it is only not ours. Placed, with the schoolbooks. I hope the child was not marked down for it.
+
+  House-year 27. Set aside: a songbook, humming. Not the first; there is one in this book already, years back, in another hand. Placed beside it. They hum the same tune, a third apart.
+
+  House-year 28. Set aside: a book with no title and no author and the first leaf torn out. To wait. Waited a season, and read it through twice in the meantime, and it is a surgeon’s primer, by the instruments. Placed with the physicians. The torn leaf is the one that would have said whose it was, and I think it was torn on purpose, by someone who had been taught to be modest.
+
+  House-year 30. Read this book through from the front, in the long quiet after lamplighting. Everything set aside in it has been placed, but the octopus, which is placed in its own way. A good book to keep.

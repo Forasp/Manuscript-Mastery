@@ -1,0 +1,64 @@
+schema: 2
+id: contract-bindings
+kind: book
+status: draft
+title: "Contract-Bindings: A Handbook for Notaries"
+title_original: "Contractbindingen: Handboek voor het Notariaat"
+spine: "CONTRACT-BINDINGS"
+author: "Joris Haesaerts, notary"
+date: { year: 2124, display: "Antwerp, 2124" }
+
+stratum: 3
+divergence: { year: 2088, point: "Notaries learn to sew a promise into a binding, and a bound promise holds." }
+class: 6
+division: 75
+mark: HAE
+form: ""
+
+language: dutch
+physical:
+  dimensions_cm: [21, 14, 2.2]
+  mass_kg: 0.45
+  binding: "two handbooks in black grown-leather over thin boards, the sewing left bare at the spine so that a narrow red thread shows at every station, the thread pulling faintly taut when the book is shut; the volume number on a red plate at the head of the spine"
+  cover: "Smooth matt black leather with the fine, even grain of something grown rather than tanned: no scars, no pores, no flaws anywhere. The spine is left uncovered at the sewing stations, and at each one a narrow red thread crosses, pulled tight; shut the book and the threads draw a little tighter, with a sound too small to be sure of. On the front, in small silver sans-serif: CONTRACT-BINDINGS · A HANDBOOK FOR NOTARIES, and beneath it the seal of the Antwerp Chamber of Notaries, a knotted thread inside a square. A red plate at the head of the spine carries the volume number."
+  condition: sound
+  colour: "black and red"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: bindery
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  § 41. A promise is bound by sewing the agreed terms through the fold, at four stations, with a thread both parties have handled; it is the thread that holds. Handling means one full minute, bare-handed, in the presence of the notary. Gloves void the binding. So, in the Chamber’s experience, does impatience.
+
+  § 42. When the promise is kept, the thread slackens of itself and may be drawn out. Where it will not slacken, see § 90, and telephone the other party.
+
+  § 47. What may not be sewn. Promises of feeling (to be glad, to be sorry, to forgive) will not hold, and should not be attempted: the thread knots on itself and the book will not shut. Promises about the weather belong to the Weather Office. Promises made under eighteen, under the influence, or under a deadline of less than one hour are refused at the desk.
+
+  § 52. A notary keeps no bound promise at home. The Chamber’s vaults under the Meir are rated for four hundred thousand volumes, and are quiet enough at night that the staff can hear the threads tighten: a small sound, like a violin string turned a quarter-peg. New staff find this restful. Older staff do not.
+
+  ## Chapter 9. Where One Party Dies
+
+  § 90. The thread neither slackens nor tightens. It waits. A bound promise outlives its parties and passes to the estate with the house and the debts, unless the deed provided otherwise, and most deeds sewn before 2101 did not.
+
+  § 91. Do not cut. A thread cut on an unkept promise breaks the promise, not the thread, and the Chamber does not insure what follows. Invite the heirs to the office and read them the agreed words aloud. Heirs often choose to keep it. Allow them a moment alone with the book, have tissues on the desk, and say nothing about the sound it makes.
+
+  § 92. Where both parties die, the book passes to both estates, and the heirs of each are invited to the office separately, never on the same afternoon. The Chamber has learned this. Where no heir can be found, the book is kept in the vaults for ninety-nine years, and the thread stays taut for all of them.
+
+  § 93. The fee for a binding is set by the Chamber and is the same for a lease as for a pledge. The thread is of one gauge. A heavier promise does not need a heavier thread, and a notary who charges by the thickness of the thread will be struck off, however gently he explains it.
+
+  § 94. The parties may ask to keep a bound promise at home and not in the vaults. It should stand away from the stove, and not above the bed, since a taut thread is audible at night. A client who reports the sound should be told it is the book and not the house. This is true, and is usually found comforting.
+
+  § 95. A bound promise may be amended only by both parties together, with a new thread, handled for the full minute as before. The old thread is drawn out when it slackens and returned to the Chamber. Clients ask to keep it. The answer is no, though it may be said kindly, and the clerk may offer a biscuit.
+
+  § 96. Complaints about a bound promise are heard on the first Tuesday of the month at the Meir, between ten and twelve. Bring the book. Do not bring the other party, who will be sent for. Tea is provided, and it is bad, which the Chamber finds has a settling effect.
+
+  § 97. A promise to keep a secret may be bound, but the notary may not read the secret, and must therefore sew blind, under a cloth, with the parties speaking the terms aloud and the notary looking at the wall. Sewing under a cloth is difficult. Allow double the usual time, and a second chair.
+
+  § 98. You will be asked, sooner or later, whether a bound promise can be broken. Say that it can, once, by cutting, and that the Chamber does not advise it and does not insure what follows (§ 91). Do not ask why they want to know. The person asking is seldom asking for themselves.
+variants:
+  - paragraph: 2
+    text: "§ 42. When the promise is kept, the thread slackens of itself and may be drawn out. Where it will not slacken, see § 90, and message the other party first."
+  - paragraph: 7
+    text: "§ 91. Do not cut. A thread cut on an unkept promise breaks the promise, not the thread, and the Chamber does not insure what follows. Invite the heirs to the office and read them the agreed words aloud. Heirs usually choose to keep it. Allow them a moment alone with the book, have tissues on the desk, and say nothing about the sound it makes."

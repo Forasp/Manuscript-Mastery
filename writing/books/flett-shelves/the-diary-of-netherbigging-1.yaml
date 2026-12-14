@@ -1,0 +1,71 @@
+schema: 2
+id: the-diary-of-netherbigging-1
+kind: book
+status: draft
+review: [orcadian-reader]
+title: "The Diary of the Farm of Netherbigging, Orphir, 1921–1922, Part I: 1921"
+spine: "FARM DIARY"
+author: "William Moar, of Netherbigging"
+date: { year: 1921, display: "Orphir, 1921" }
+
+stratum: 0
+class: 9
+division: 45
+mark: MOA
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [20, 13, 1.4]
+  mass_kg: 0.3
+  binding: "a house fair copy: plain sea-grey cloth over boards, the open-hand watermark in every leaf; the first of two books, set page for page as the original was, a farm diary of the printed kind sold by seedsmen, a week to an opening, with the seedsman’s advertisements at the foot of each page and the farmer’s entries crammed above; FARM DIARY stamped in small plain capitals on the spine, the year larger at its foot, and the volume numeral (I.1 to I.20) on a small plate at the head of the spine"
+  cover: "A squat board in sea-grey cloth, new, with square sharp corners, broad for its height as a printed farm diary is, to take a week across an opening. Stamped in small plain capitals: THE DIARY OF THE FARM OF NETHERBIGGING. Below, smaller: WILLIAM MOAR. On the spine, FARM DIARY, and at its foot, larger than the rest, the year: 1921."
+  condition: pristine
+  colour: "sea grey"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+set: { id: the-diary-of-netherbigging, index: 1, of: 2 }
+room: flett-shelves
+tells: [imprint-checks]
+
+text: |
+  *The Orkney Farmer’s Diary for 1921, a week to an opening, with Seasonable Hints. With the compliments of J. & W. Corsie, Seedsmen and Grain Merchants, Kirkwall. Kept at Netherbigging, Orphir, by Wm. Moar.* Beasts at the New Year: four cows, two stirks, a bull calf, the pair, the pigs, and hens past counting.
+
+  January. Mon. Wind NW, gale, snow showers. Beasts in. Carted neeps. Tues. Wind NW, hard frost. Water froze in the byre pail. Wed. Wind W, thaw. Threshed with the mill, the burn being up. Fri. Eggs to the van. Sat. Wind SW, rain. Mended the barn door. *Corsie’s Selected Seed Oats, grown for the North.*
+
+  Late January. Mon. Wind E, snow, the road shut. Wed. Wind S, thaw. To the shop with the cart for meal and paraffin, and the shopman out of both and offering tea instead. Fri. Wind W, rain. Killed a pig for the house and salted it in the barrel. Bella says the barrel will see us to Whitsunday, and does not say what will see the barrel.
+
+  February. Mon. Wind S, gale. Ware ashore below the house, a great bank of it. Tues. Carting ware to the neep land, both carts, all day. Wed. The same. Thurs. Brindle calved in the night, a heifer calf, both well. Sat. Wind N, frost. Bella says the house smells of ware. It does.
+
+  March. Mon. Wind SE, fresh, cold. Ploughing the Quoy field. Mare lame in the off fore. Tues. Wind S, rain all day. Mended harness. Wed. Calm. Ploughed till dark. The bay like a plate, and the Hoy hills standing on it upside down. Fri. Mare sound again. Sat. Ploughing done.
+
+  April. Mon. Wind W, fresh. Harrowing. Tues. Sowed oats on the Quoy field, by hand, the old way. Thurs. Lambs, two pair. Sat. To Kirkwall with the two stirks. Nine pounds apiece. Last spring fifteen. Walked home. *Seasonable Hint: The early sower seldom borrows.* Corsie has sold no cattle this year.
+
+  Late April. Mon. Wind SW, showers. The miners are out, and the shop has no coal, and the steamer is short of it too, so the mails come when they come. Peats are a comfort this spring. Wed. Wind W, fresh. Harrowed the Quoy field a second time, the first not being enough. Fri. Wind NW, hail. Jock mended the hen-house roof, and the hens, who disapproved of him, laid nothing.
+
+  May. Mon. Wind NE, cold, dry. To the hill with the peat spade. Cut peats all week, Bella spreading. Fri. Rain at last. Sat. Bere sown on the low park, late, as bere likes it. Wind SW, soft. Hens laying well and eggs worth nothing.
+
+  June. Mon. Wind W, light. Raising peats. Tues. Neeps sown. Wed. The census man round for the paper. Filled it in at the kitchen table, all of us, and the dog left off it, which the dog took badly. Sun. Walked to the shore. The Flow empty from here to Houton since the ships went. I had got used to them.
+
+  Late June. Mon. Wind W, light. Clipping the sheep, Jock and the girl, the wool no better than last year’s. Wed. Wind SW, showers. Thinned the neeps on hands and knees, a long job and a quiet one. Fri. Calm. A boat out from Houton laying creels in the bay, and the creels laid, so somebody is making money. Sat. Wool to Kirkwall.
+
+  July. Mon. Wind SW, fresh, showers. Jock home off the steamer, the yard at Leith being idle, with a bag and a cough and an appetite. Wed. Cutting hay, Jock at the rake. He says Leith is no place. Says it twice. Fri. Hay in coles. Sat. Wind N, dry. Coles in good order.
+
+  August. Mon. Wind W, light. Carting peats home, Jock and the pair. Tues. To the Lammas Market. Bought nothing. Jock bought a pocket-knife. Thurs. Hay stacked. Sat. Bere ripening on the low park, the colour of a good loaf. *Corsie’s Twine for the Binder. Orders taken now.*
+
+  September. Mon. Wind SE, fresh. Cutting the oats with the reaper, Jock driving, Bella and the girl binding. Tues. Cutting. Wed. Bere cut. Fri. Wind SW, gale. Stooks down all over the Quoy field. Sat. Stooks up again. A heron on the ebb below the house all day, doing nothing, as I would have liked to.
+
+  October. Mon. Wind W. Carting the sheaves home. Tues. Stacks built, four. Wed. Tatties lifted, a fair crop. Fri. Mart at Kirkwall, the heifers. Prices no better. Sat. Jock says he will stop the winter. Bella baked.
+
+  Late October. Mon. Wind S, gale, rain. Stacks roped down against it, Jock on the ladder. Wed. Wind SW, fresh. Bought a young cow, in calf, from a man in Firth, at a price I would not have dared in the spring. Fri. Wind NW, hail. Tatties pitted under straw and earth for the winter. Sat. Bella says the new cow has opinions.
+
+  November and December. Mon. Wind N, sleet. Beasts in. Threshing, Jock at the sheaves. Wed. Calm and frost. The bay black, the Hoy hills white. Sat. Year end. A good year for the oats and a poor one for the cattle, and nobody ill. *Corsie’s Diary for 1922 will be sent with the account.*
+
+  *Memoranda. Cash Received in the Year (a page at the back, filled in by the farmer).* Two stirks at Kirkwall, eighteen pounds. Two heifers at the October mart, sixteen pounds. Eggs to the van through the year, twelve pounds and some shillings. Wool, three pounds; two pigs, tatties to the shop and a little oats to the neighbour, in all about nine. Fifty-odd pounds, and a note in the margin that it was more before the war.
+
+  *Cash Paid Out.* Rent at the two terms, twenty-six pounds. Corsie’s account for seed, bone manure and twine, nine pounds and a few shillings. The smith, three pounds. The shop for tea, sugar, meal and paraffin, twelve pounds, a great part of it tea. The young cow, bought in October, a sum the farmer has entered in pencil. Taken together, a little more went out than came in, and beside it is written, in ink, *the bank understands*.
+
+  *Stock at the Year’s End.* Five cows, one of them new and expected in the spring. Three stirks in the byre, and the young bull to be sold. The pair, in good heart. Pigs, two, for the house at Christmas. Hens, past counting still, though fewer than in January, the fox having views. Stacks, four, of oats, and the bere in the barn. A good beast is entered first, and a good stack last, and between them the whole farm.
+
+  *The Year’s Weather, as noted at the foot of the page.* Gales in January, February, September and October, the worst on the Friday of the stooks. Frost hard in January, and again at the back end. March the driest month and May the coldest. The wettest week was one in September, when the burn stopped the mill. No snow lying past February. A fair year for the ground, the farmer says, and a better one than the prices.

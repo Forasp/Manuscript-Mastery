@@ -1,0 +1,62 @@
+schema: 2
+id: letters-from-a-hidden-reader
+kind: book
+status: draft
+title: "Letters from a Hidden Reader"
+spine: ""
+author: "Anonymous"
+date: { year: 1150, approx: true, display: "the lower town, in the last years of the Fire; the letters are undated" }
+
+stratum: 4
+class: 9
+division: 47
+mark: HID
+form: ""
+
+language: pyre-script
+physical:
+  dimensions_cm: [18, 13, 0.6]
+  mass_kg: 0.05
+  binding: "none: nine small sheets of coarse brown paper, folded small, then flattened and tied in a bundle with a strip of blue cloth; grains of salt caught in every fold; the edges scorched, but less than anything else in the room, and only faintly smoking"
+  cover: "A little flat bundle of coarse brown papers, each one folded small and pressed flat again, tied round with a faded strip of blue cloth in a knot. Grains of white salt glitter in the folds and in the weave of the cloth. The edges are browned rather than charred, and the thread of smoke that rises from them is the thinnest in the Stack."
+  condition: worn
+  colour: "brown paper, faded blue"
+
+length: excerpt
+drop_cap: false
+effects:
+  - kind: curse
+    id: hot
+    trigger: carry
+    ends: counter:douse
+    note: "Warm rather than burning, but the hand still lets go of it. Douse it, and it can be held."
+yield: { read: 2, shelve: 1 }
+room: ash-stack
+tells: [hot]
+
+text: |
+  To nobody, from behind the blue door.
+
+  The book is still in the wall. After dark I take out the loose brick and read a page by the stove, then put it back and lay salt along the sill of the hole, as my family has done since before salt was the Throne’s.
+
+  Tonight, the swarm: when a hive is too full, the old king leaves with half the bees, and the young keep the honey. Its writer kept forty hives on Rhodes, and says the king is a queen. I believe her.
+
+  I could have all of it in an evening, and then there would be nothing in the wall but salt. This way there is a book in the world, and I know where.
+
+  To nobody, again. They searched our street, and went past. Page forty. There are a hundred and six, and I am in no hurry.
+
+  To nobody. Page forty-seven. In the cold, she says, the bees gather round their queen in a ball and take turns at the cold edge, so that none of them is left out there for long. I thought about it for the better part of the night, and about who in this street takes the cold edge. I think it is the woman at the end, who never speaks of her trouble.
+
+  To nobody. Page fifty-two. The drones are driven from the hive when the flowers stop, she writes, and she sets it down gently, as no fault of theirs, since they were born to a summer and the summer is over. I read it twice, slowly, the way one eats the last of something good, and then put the page back where it lives.
+
+  To nobody. A long night, and nobody in the street, and I read two pages I had not meant to, because I could not stop. She writes of a year when the clover failed and she fed her hives from her own table, and does not complain of it. I put the pages back and went to bed warm, and slept.
+
+  To nobody. A child from the next door asked why I sit up so late. I said I was reading a long story. She asked what happens in it, and I said bees, and she said, is that all, and I said so far. She seemed satisfied, and went home to her supper.
+
+  To nobody. Page seventy-one. She says a hive should be told of a death in the house, and that the bees keep better for it. I do not know whether she believed it. Tonight I told the page that the old baker has gone to his daughter’s, in a whisper, and I found that it made the news lighter.
+
+  To nobody. They went through the street again, politely, as they do, and I sat with my hands in my lap and was asked nothing. I was afraid afterwards, a little, the way one is after missing a step on the stair. Somewhere in the street a woman was singing over her washing, and I thought: they cannot tell what we keep.
+
+  To nobody. Page eighty-nine. She writes about taking honey: only the surplus, and never from a young hive, and always leaving enough for the winter, because a keeper who takes everything has only a hive of ghosts. I have been reading the way she keeps. I take a page, and leave the book its winter.
+
+  To nobody. Five pages left. I have slowed down, as one walks the last of a road, looking at everything. When I come to the end I shall begin again at the first page, and it will be a different book, since I shall be a different reader. That is the use of keeping it. Goodnight, whoever you are.

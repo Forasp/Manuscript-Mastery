@@ -1,0 +1,71 @@
+schema: 2
+id: iutys-day-book-1
+kind: book
+status: draft
+review: [egyptian-reader]
+title: "The Day-Book of Iuty, Scribe, Kept in This Storehouse, Part I: Year 5"
+spine: "IUTY DAYS"
+author: "Iuty of Djedu, the Second Keeper"
+date: { year: null, display: "the Margin, the Second Keeping, by the reckoning of the Nile" }
+
+stratum: 0
+class: 0
+division: 20
+mark: IUT
+form: c
+
+language: egyptian
+physical:
+  dimensions_cm: [28, 12, 12]
+  mass_kg: 0.7
+  binding: "the twenty rolls of Year 5, short rolls of pale papyrus each wound on a thin rod and tied with flax, kept in a lidded cylindrical case of reddish cedar with a bone toggle; neat black hieratic in narrow columns, each day begun with its date in red; the house’s open hand stamped small in black at the foot of every column; each roll’s numeral (I.1 to I.20) written in red on its outer turn"
+  cover: "A squat cylinder of reddish cedar, smooth with handling, its lid tied down with pale flax around a bone toggle. Inside, four short pale rolls stand on end, each tied with flax and marked on its outer turn with a red numeral. Near the base of the case, a small black stamp of an open hand. A paper tag on the toggle reads IUTY DAYS."
+  condition: sound
+  colour: "reddish cedar"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+set: { id: iutys-day-book, index: 1, of: 2 }
+room: keepers-quarters
+tells: [imprint-checks]
+
+text: |
+  *Year 5, first month of Inundation, day 1.* Swept the third bay. Counted: rolls, thirty; tablets, none. A roll came through the slot at evening, wet at one end; stood on its edge to drink the air. The river does not rise here. I have written the season all the same, so that the days know what they are. *Day 9.* Dry. It is an account of geese.
+
+  *First month of Inundation, day 22.* Swept the bays on the north side, where the dust lies thickest against the wall. Counted: rolls, thirty-one, the one more being the roll that came wet on the first day, now dry and standing with its fellows. *Day 27.* Came: a tally of cattle, a hundred and twelve head, each struck through in turn and marked *sold*. I did not know the herdsman, and was sorry for it. Counted it with the accounts.
+
+  *Second month of Inundation, day 4.* Swept the hall of the slot. The dust of Djedu tastes of the river. This dust tastes of nothing. *Day 15.* Came: a letter on a sherd, from a man to his brother, about a donkey. Counted, and put with the letters. *Day 20.* The donkey is not yet settled.
+
+  *Second month of Inundation, day 24.* A thong from the stores, for the strap of the reed-case, which had worn through. I did not ask for it; it was in the basket when I looked, and I took it. *Day 28.* The man’s donkey is settled. A second sherd came, in the same hand, saying that the brother had paid in barley and was content. The donkey is not mentioned. I put the two sherds side by side with the letters, and they sit well together.
+
+  *Third month of Inundation, day 2.* Cut new reeds from the bundle the storehouse gives. *Day 18.* The light in the windows went brown from the north, slowly, as water spreads on a floor of beaten earth. It took two days and a little over to cross. Written, so that it is not thought to have been nothing.
+
+  *Third month of Inundation, day 26.* Sorted the sherds by their kind: letters, accounts, exercises of schoolboys, and a heap that is only broken pot with nothing on it. The last heap is the largest. A scribe should not keep a heap of nothing, and I keep it. *Day 29.* Counted the month: rolls, nine; sherds, three. A quiet month, and I wrote it quietly.
+
+  *Fourth month of Inundation, day 6.* Measured the end of the second bay, front and back: two answers. Wrote the smaller. *Day 10.* Came: one of the things of leaves sewn between boards. I have stopped saying aloud that I do not approve of them. *Day 24.* Counted the sewn things: twenty-two. Each one opens like a door. A roll does not need a door.
+
+  *Fourth month of Inundation, day 28.* The season is done, and nothing marks the end of it but the count: rolls, ten; sherds, three; of the sewn things, one. At Djedu the river would be at its height now, and the fields gone under, and every scribe sitting on the dry ground reckoning what the water would leave. I reckon what the house leaves, which is everything.
+
+  *Year 5, first month of Coming Forth, day 3.* The season of sowing, at home. Nothing is sown here. Swept instead, which is a storehouse’s sowing. *Day 14.* A roll in a tongue I cannot read, in marks like the tracks of birds. Wrote its number on its tag, and not its name, which I do not know. *Day 30.* Counted, the month: rolls, twelve; sherds, four.
+
+  *Second month of Coming Forth, day 5.* The light in the windows shorter, and whiter. At Djedu this is the good month for the eyes: cool, and the flies not yet up. Here there are no flies. I mark it as a gain, and beside it that I miss them, which is foolish, and true. *Day 21.* Burnished a sheet with the stone. The house’s papyrus wants very little. It is a courteous papyrus.
+
+  *Second month of Coming Forth, day 26.* The cold in the hall at its worst. The fingers slow on the reed, the signs few and large, and the shawl across the shoulders for the work. Counted nothing today but what lay in front of me. *Day 29.* A little better. Wrote a longer entry to make up for the short one, and then wrote beside it *made to match*, which is honest.
+
+  *Third month of Coming Forth, day 8.* Came through the slot: not a jar, but a jar’s shoulder, broken off, with its label on it in a careful hand: *Wine, of the good year, for the steward.* The jar is gone, and the wine, and very likely the steward. The label is here. *Day 9.* Counted it with the letters, since it speaks to someone.
+
+  *Third month of Coming Forth, day 17.* A day of rolls: nine through the slot between morning and evening, the most in a single day since I came. Entered each as it fell, and stood them on the floor of the hall in the order of their coming, for there was no time to find them their places. By evening each had its place, and I had walked to every one. *Day 24.* Read each sherd of the month twice. One that I had entered as a letter is only a list of jars. Entered it as an account, and wrote beside it *wrongly named, then rightly*.
+
+  *Fourth month of Coming Forth, day 2.* A roll came through unrolled, in a long ribbon across the hall, as if it had run in. Rolled it back slowly, so as not to crack the joins. A morning’s work, and my knees know it. *Day 22.* At evening, faint lines in the window, straight and pale, until dark. One does not count the weather.
+
+  *Fourth month of Coming Forth, day 27.* Wrote for myself a list of the days of this book so far on which nothing came through the slot. There were nine. It is not a poor list. A day on which nothing comes is a day on which everything already here may be counted twice, and I did so, and the second count was the better one.
+
+  *Year 5, first month of Harvest, day 1.* At home, the reaping. The stewards will be at the threshing-floors with their tallies and their bad tempers. I have no threshing-floor. Counted the second bay instead, roll by roll, against what is written on its end, and it agrees with itself.
+
+  *Second month of Harvest, day 9.* A roll scorched along its foot, the last line gone brown and the line above it whole. Counted it, and wrote beside it *damaged at the foot*, and it is at rest. *Day 19.* Sat at the north window and did not write, and watched the light, which is also work, for a scribe’s eyes.
+
+  *Second month of Harvest, day 24.* A roll of a speech to a king’s council, set down by a clerk who had plainly been told to leave out the shouting. It is a very calm speech. I read it twice, and it did not become less calm. Counted it with the histories, and wrote on its tag *calm*, which is not a name, and is true.
+
+  *Third month of Harvest, day 4.* The light long and yellow, as at home before the river comes. Worked at the north window until it went, which is late now. The old scribes at Djedu said the long days are for the work and the short days for the eyes. *Day 25.* Wrote again the ends of the second bay, where the black had gone brown. The words are the same. Only the black is new.
+
+  *Fourth month of Harvest, day 30, and the five days upon the year.* The year is counted, and its months agree with it. A count that agrees with itself is a count at rest. The river did not rise once. I wrote its seasons all the same, and the days were glad of them, or at least did not object. Tied the roll.

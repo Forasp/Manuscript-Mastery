@@ -1,0 +1,48 @@
+schema: 2
+id: a-copybook-of-hands
+kind: book
+status: draft
+title: "A Copybook of Commercial Hands"
+spine: "WADE’S COPYBOOK"
+author: "Thomas Wade, Writing-Master"
+date: { year: 1792, display: "Bath, 1792" }
+
+stratum: 0
+class: 4
+division: 40
+mark: WAD
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [12, 20, 0.6]
+  mass_kg: 0.12
+  binding: "an oblong booklet of twelve engraved plates, printed on one side of thick laid paper and stitched into blue-grey paper wrappers"
+  cover: "A long, narrow booklet in faded blue-grey sugar-paper wrappers, wider than it is tall. A printed paper label in the centre reads A COPY-BOOK OF COMMERCIAL HANDS, BY T. WADE, WRITING-MASTER, BATH, in elegant copperplate. Beneath the label a pupil has practised a capital A seven times in brown ink, each one better than the last. The lower right corner is dog-eared and grubby with thumbs."
+  condition: worn
+  colour: "blue-grey"
+
+length: fragment
+yield: { read: 1, shelve: 1 }
+teaches: [scriptorium:copy-the-key]
+teaches_at: { "scriptorium:copy-the-key": 5 }
+puzzles: [scriptorium.damaged-key]
+room: scriptorium
+tells: [imprint-checks]
+
+text: |
+  A COPY-BOOK of the COMMERCIAL HANDS now in use, for the Counting-House and the Office. Engraved from the Author’s own Pen. By THOMAS WADE, Writing-Master, at his Academy in Westgate Street, Bath. 1792.
+
+  *The Plates.* I. The Round Hand, large. II. The Round Hand, small, for Ledgers. III. The Running Hand, for Letters of Business. IV. The Italian Hand. V. Figures, for Accounts. VI. Bills of Exchange and Receipts. VII–XI. Capitals and Flourishes. XII. A Key.
+
+  ---
+
+  **Plate XII. A Key.**
+
+  *An engraving of a large key, seen from the side, its bit cut into five wards like the battlements of a small castle, every line ruled true.*
+
+  The Pupil who can copy this exactly can copy any Thing. Copy it at the desk, in iron ink, on a blank card. Do not trace it. A traced key opens nothing.
+marginalia:
+  - hand: tull
+    after_paragraph: 5
+    text: "It fits the press in the white room!! Wade can never have seen it! Copied it twice. The first came out a spoon."

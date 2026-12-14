@@ -1,0 +1,70 @@
+schema: 2
+id: music-for-empty-rooms
+kind: book
+status: draft
+title: "Music for Empty Rooms: Commissions, 2151"
+spine: "MUSIC FOR EMPTY ROOMS · 2151"
+author: "the Hollow Hall Trust"
+date: { year: 2151, display: "Berwick-upon-Tweed, 2151" }
+
+stratum: 3
+divergence: { year: 2036, point: "Recorded music is lost in the long data-rot, and all music becomes live again." }
+class: 7
+division: 20
+mark: EMP
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [23, 15, 0.5]
+  mass_kg: 0.1
+  binding: "a stapled catalogue of twenty-four pages in a card cover; the paper a pale, slightly fibrous grown pulp that the colophon guarantees against rot for five hundred years; the type pressed deep, like letterpress, and very faintly warm"
+  cover: "A thin catalogue in a soft grey card cover. On the front, a line drawing of an empty room seen through an open door: a single chair, a window, a music stand with nothing on it. The title is printed small at the foot in plain grey capitals. The card is faintly fibrous, like felt pressed flat, and the printed lines sit so deep in it that they can be read with a fingertip. Now and then, at the edge of sight, the chair in the drawing is not quite where it was."
+  condition: sound
+  colour: "grey"
+
+length: excerpt
+yield: { read: 2, shelve: 1 }
+room: music-room
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  # Music for Empty Rooms
+  ## Commissions, 2151
+
+  Since the rot took the recordings, a room is heard only when somebody plays in it. The Hollow Hall Trust commissions music for rooms nobody uses, so that they are played in.
+
+  **For the third-floor waiting room, Hexham Infirmary (closed).** A string trio, forty minutes, to be played on the first Monday of each month to the chairs.
+
+  **For a school hall, after the last pupil.** Recorder and side drum. The players may not sit on the benches.
+
+  **For the signal box at Dunbar.** Solo accordion, with the door open, at the hour the last train used to pass.
+
+  **For the house at 4 Wester Row, empty since its owner.** Piano, one hand. The Trust provides the key.
+
+  **For the ticket hall, Alnmouth station (unstaffed).** Solo cornet, the first thing played each Saturday, from the bench by the window to the empty ticket office. The Trust asks the player to wait at the end for the train that does not come.
+
+  **For the council chamber at Kelso, where the town no longer meets.** Four voices without words, since the minutes went with the rest. They are to sit in the places of the clerk, the provost and two bailies, and to leave the chair of the provost for last.
+
+  **For the baths at Morpeth, drained.** Two fiddles, from the steps of the deep end. The sound carries, and the Trust asks the players to sit, and to mind the tiles, which were never good.
+
+  **For the pit of the Pavilion, Jedburgh, where no picture has been shown in living memory.** Cello and flute, one hour on the first Sunday, with the house lights on the stage and none in the seats. A woman in the village keeps the key, and a cushion for the cellist.
+
+  **For a child’s bedroom at Alnwick, kept as it was.** A tin whistle, one tune, played in the doorway and not past it. The family asks that it be a tune a child could learn, and that it be played slowly the first time.
+
+  **For the almshouse chapel, Corbridge.** Harmonium, pumped by a volunteer who does not play. The vicar has said that nobody should be paid for it, and that the players should be fed.
+
+  **A note on payment.** The Trust has no money and a great many rooms. Players are paid in coal, bread and lodging, and the occasional hen, according to the season and the room. We are told this is why the waiting list is shorter than we would like.
+
+  **A note on listeners.** None are required. A room holds what is played in it, and the Trust believes that this is enough. We keep a book of every performance since the rot, in pencil, on ordinary paper, because it is the only record we trust to stay.
+
+  Applications for next year’s rooms close at midsummer. We are told there are more empty rooms than players. We are working on it.
+
+variants:
+  - paragraph: 6
+    text: |
+      **For the house at 4 Wester Row, empty since its owner.** Piano, one hand. The Trust provides the key, and asks that the player leave the lid up.
+marginalia:
+  - hand: quist
+    after_paragraph: 15
+    text: "Not ours. In Rotterdam the light remembered every concert ever given, and the halls were empty anyway."

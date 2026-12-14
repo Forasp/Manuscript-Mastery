@@ -1,0 +1,79 @@
+schema: 2
+id: the-makings-of-the-low-weald-1
+kind: book
+status: draft
+title: "The Makings of the Low Weald, as the Marsh Villages Tell Them, Part I: the Water and the Mud"
+spine: "MAKINGS"
+author: "the herb-wives and the eel-reeves of the Marsh Villages"
+date: { year: null, display: "the Marsh Villages of the Low Weald, told in the winter after the dykes were raised" }
+
+stratum: 1
+class: 2
+division: 10
+mark: MAK
+form: ""
+
+language: weald-speech
+physical:
+  dimensions_cm: [20, 11, 1.2]
+  mass_kg: 0.2
+  binding: "the first of three narrow books in limp covers of dark-brown waxed linen stitched through with flax, the leaves written close in a hand full of plant-words whose gilt slides in candlelight, a pressed sallow leaf laid in at the front; MAKINGS in brown on the spine, and the volume numeral (I.1 to I.21) in roman on a small plate at the head of the spine"
+  cover: "A narrow, limp book in dark-brown waxed linen, soft and a little tacky to the touch, gone shiny where hands have held it by a fire. Coarse flax stitches run down the fold. The edge of a sallow leaf, pressed flat and dried to grey-brown, sticks out from the front. In candlelight the gilt plant-words on the first leaf seem to slide a little along their lines and settle somewhere else."
+  condition: worn
+  colour: "dark brown"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-makings-of-the-low-weald, index: 1, of: 3 }
+room: chapel-of-rites
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  *Set down by the herb-wives and the eel-reeves of the Marsh Villages, at the winter fires, in the winter after the dykes were raised.* Every village in the Weald says how the marsh was made, and no two say it alike. We have set each telling beside the next, as it was told at the fire, and ruled none of them true. The Dyke-Reeve has been asked to rule none of them either.
+
+  Before there was any land, says Sallow End, the water had the Weald, and the mud wanted it, and they lay one on the other and quarrelled. Fleet Lees says that was not before anything, only a wet year. Both say the reed stood up in the middle to be out of it, and has stood up ever since.
+
+  Fleet Lees will tell a long version at the ink-house, on the second night, to anyone who has sat through the short one. In it the water and the mud are two eel-men who could not agree a price, and the eels, who were the thing priced, went off under the bank and have not come out to be priced since. The ink-house says that explains the eels. It does not say it explains the mud.
+
+  What the quarrel was about, as Sallow End tells it. The water said the Weald was its own, because it lay on top, flat, as a thing lies flat on what it owns. The mud said the Weald was its own, because it lay underneath, and a thing is owned from below, as any eel-man will tell you. Neither would get up.
+
+  Sallow End adds that the water was the louder, but the mud was the longer, and that is why the Weald is wet in winter and thick in summer. The grey willow, asked, said only that it had stood in both. Sallow End takes this for agreement.
+
+  ---
+
+  Wick Dyke tells it as a bargain. The water and the mud sat on the Weald a long while setting a price on it, the way the Wick Dyke eel-men set a price, by looking. The water looked at the mud. The mud looked at the water. Wick Dyke says they are looking yet, and that is why the marsh is the colour it is.
+
+  A Wick Dyke eel-man, asked what the water and the mud were looking at each other for, said he had never seen two things so unwilling to look away. He did not say what they wanted. The eel-men of Wick Dyke call this a fair price for the telling, and set the next man’s a hand dearer.
+
+  Thornmere says the quarrel was loud. The water talked over the mud, as the young reed-bed at Thornmere talks over everybody, and the mud said nothing and only got thicker, which is how mud argues. Thornmere says you can hear the end of it on a calm night, a sucking under the mere. The herb-wives say that is the eels.
+
+  The mere at Thornmere has its own account, which the reed-bed relays at length and the eel-reeves abridge. In it the mere was the one thing that was never water nor mud, but a place the two of them agreed to leave be. The reed-bed adds that it was present. The eel-reeves have not been able to confirm this and have left it in.
+
+  Of how it was settled. Most villages say it was not settled but shared: the water took the top of the Weald in winter and the mud took the top in summer, and each lent the other the underneath. Cokel Staithe says this was the first agreement ever made in the Weald, and the last one kept. Merrow says it was never kept, and points at the road.
+
+  Cokel Staithe adds that the agreement was written down once, on a flag-leaf, and the leaf was put away so carefully that it cannot be found. Merrow says there never was a leaf, and that Cokel Staithe has been putting it away for years. Both stand on the causeway to say it, a stone’s throw apart, and the comfrey between them says hold still.
+
+  ---
+
+  Merrow’s telling. The water came over the mud on the causeway and would not go back, and the mud would not give way, so the water stood in the middle, a hand deep, and stands there at every winter flood. Merrow says that is where the Weald was made, in the road, by argument, and that the argument is still going on there.
+
+  Cokel Staithe says Merrow is welcome to say so, and that the water in the road came from Cokel Staithe in the first place. We have set both down, a hand apart, as the villages are. The fleabane on the causeway says it was not consulted at the making, nor since, and would have had something to say about the mud.
+
+  Fennick, which stands highest of the villages, says the mud won. The proof is Fennick, which is mud the water could never get to the top of, three hands above the winter flood. Fennick says this kindly, and sends bread down every winter to the villages the water won, so that nobody shall think the mud was proud of it.
+
+  The children of Fennick are taught the three hands before they are taught their letters, and the notches on the doorpost are left to explain themselves. The children say that is where the mud won. The grown people say the mud was lent the top, and that it was always going to be asked for.
+
+  ---
+
+  Hob’s Fleet tells it shortest. The water and the mud quarrelled, it says, and the land is what they could not agree about. That is all Hob’s Fleet will say of water, having had more of it than anybody, and it passes the bread on round the fire to the next telling.
+
+  Hob’s Fleet will add one thing, if the bread has gone round twice. The wall-reed, it says, has its own telling of the water, and does not give it to strangers. The reed-wives of Hob’s Fleet say that this is the right use of a telling.
+
+  The herb-wives’ telling, which is no village’s. The plants were there before the land, they say, floating, and it was the plants that made the water and the mud lie down together, by putting roots into the one and leaves up into the other, so that neither could leave without tearing something. The marsh-mallow says this is so, gently. The water-mint says it was first.
+
+  The eel-reeves, who count, have counted the tellings and make them nine, if the herb-wives’ is allowed, and ten if the sallow’s is. The sallow has told nothing, and is counted for it. The Dyke-Reeve has been asked which number he will keep, and has said that he keeps the weir-book, which has a number in it already.
+
+  The herb-wives add one remark to the end of every telling: that in all of them the water and the mud are still there, and that the Weald is what you stand on while you listen. Nobody has contradicted it, since nobody has yet found a place to stand that is neither. The reed-bed at Thornmere has tried.
+
+  Nobody has asked the water which of these it was. Nobody has asked the mud either, which would answer, but slowly, in a voice you would have to lie down in the dyke to hear. The eel-reeves say there are some questions a village does better to tell than to ask, and this is the oldest of them.

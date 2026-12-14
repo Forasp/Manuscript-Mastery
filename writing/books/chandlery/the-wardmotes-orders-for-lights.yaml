@@ -1,0 +1,63 @@
+schema: 2
+id: the-wardmotes-orders-for-lights
+kind: book
+status: draft
+title: "The Wardmote’s Orders for Candles, Lamps and Fire in Cordwainer Ward"
+spine: "WARDMOTE · ORDERS"
+author: "the Wardmote of Cordwainer Ward"
+date: { year: 1708, display: "London, 1708" }
+
+stratum: 2
+divergence: { year: 1666, point: "The fire that starts in a Pudding Lane bakery in September 1666 is put out in a night, and the old timber City stands." }
+class: 6
+division: 80
+mark: WAR
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [19, 12, 0.8]
+  mass_kg: 0.15
+  binding: "each volume a thin book in limp brown calf with a brass clasp, the ward’s arms stamped blind on the front; WARDMOTE · ORDERS in ink on the spine, the part number in arabic on a plate at the head; the second volume carries an old scorch-mark on its lower edge"
+  cover: "Limp brown calf, soft and wrinkled like a glove, closed with a small brass clasp worn bright at the catch. Stamped blind in the centre of the front, a shield of arms too rubbed to read, only a crown at the top and something with wings. The edges are thumbed dark. On the second volume, a brown scorch the shape of a thumbprint at the lower edge, where the calf has puckered and gone hard, as if somebody once read it too close to a candle and was presented for it."
+  condition: worn
+  colour: "glove brown"
+
+length: excerpt
+effects: []
+yield: { read: 2, shelve: 1 }
+room: chandlery
+tells: [imprint-wrong]
+
+text: |
+  *Orders to be read at the Wardmote of Cordwainer Ward, holden on Saint Thomas’s Day in the seventh year of the Queen, touching candles, lamps and fire within the Ward; with the presentments of the Inquest for the year past. Every householder to hear them, and none to say after that he did not.*
+
+  Item, that no householder leave a candle burning in a garret after the bell of Bow, on pain of five shillings, the City being timber and the street so narrow that a man may hand his neighbour a light across it. Item, that the said neighbour shall not take it.
+
+  Item, that no candle be carried up any stair without a lantern, nor any lantern be of paper, oiled linen or such, but of horn, glass or pierced tin, on pain of two shillings and the lantern forfeit to the Ward. Item, that forfeit lanterns be not sold back to the persons forfeiting them, as was done last year by the beadle.
+
+  Item, that the watch of the Ward, being eight men and a constable, go their rounds from ten at night until four, crying the hour and the weather at every corner, and look up at every garret as they pass. Item, that no watchman be found asleep in the porch of Saint Mary Aldermary, as was found there at Michaelmas last, the weather being no excuse. Item, that the constable shall wake him, and not the church.
+
+  Item, that no tallow be melted, nor candles dipped, nor fat rendered, within the Ward or within a hundred yards of the Wall, the chandlers being removed to Southwark under the order of ’67; and that no chandler bring into the Ward more candles than may be sold in a week, the rest to lie in brick at Southwark.
+
+  Item, that every householder hang a leather bucket, filled, within his door, and that a hook and ladder be kept at Bow church and a squirt at the Great Conduit in Cheap, all to be viewed at Lady Day. Item, that the bucket be filled with water, and not with the household’s small beer, as was viewed last Lady Day in Bow Lane.
+
+  Item, that every house of three storeys or more keep within it a ladder that will reach the roof, and that the householders of Bow Lane, the street being so narrow that a ladder cannot be turned in it, keep one between two doors and agree among themselves whose it is. Item, that the ladder be not lent to a neighbour for the mending of a sign. Item, that it be not used to enter a neighbour’s window, though the neighbour be burning.
+
+  Item, that every householder have his chimney swept at Michaelmas and Lady Day by a sworn sweep of the Ward and not by his own boy with a bundle of furze, on pain of three shillings and the furze. Item, that the sweeps be known by a badge of brass, and cry their trade in the street before eight in the morning. Item, that they keep their soot in sacks and not in the gutter, whence it goes, as the Inquest has viewed, into the next ward.
+
+  Item, that bakers, of whom the Ward holds nine, rake out their ovens before the bell and keep no faggots within ten feet of the oven’s mouth, the Pudding Lane fire of ’66 having begun so, which took four houses and a baker’s oven, and would have taken the City had the wind got up.
+
+  Item, that every smith, farrier and brazier within the Ward keep his hearth hooded and his sparks within his own door, and work no iron after the bell of Bow. Item, that the brazier in Watling Street, whose hood was viewed last year to be of canvas, shall have it made in plate before Lady Day, and that the Ward shall view it. Item, that the Ward be told of any forge in a cellar.
+
+  Presented by the Inquest for the year past: Widow Hollier, of Budge Row, twice, for a candle in her garret after the bell, who says it was the moon. John Tapp, chandler, for dipping in his cellar in Watling Street, who says he was only warming his hands. Fined five shillings each, and the candles seized.
+
+  Presented: the churchwardens of Saint Mary Aldermary, for that the Ward’s ladder was found in their tower, used to mend the bells. Thomas Gale, baker, for faggots at the oven’s mouth, a second time. Item, the beadle, for the lanterns. Respited, he being the beadle, and the lanterns since returned.
+
+  Presented: Mistress Abigail Parr, of Bow Lane, for that her maid was seen to carry coals through the street in an open pan, at dusk, from the cookshop to the house, and was cried at by the watch. She says it was a very short street. Fined two shillings, to be paid by the maid, who says it was the mistress’s pan, and by the mistress, who says it was the maid’s feet. The Inquest has divided it.
+
+  Presented: Robert Mynn, brewer, of Cheap, for that the leather bucket at his door was found full of his own small beer on the Sunday after Lady Day, and the foreman of the Inquest drank some, to be certain. The beer was good. The bucket was refilled with water, and the foreman fined a penny for the drinking, which he paid with the dignity of a man who has nothing more to say.
+
+  Presented: the sexton of Saint Mary Aldermary, for that the hook kept in the porch of that church for the pulling down of burning timbers has been used these three winters to hang his coat on. The sexton says it is a good hook and was idle. The Ward orders that he buy another hook, and that the first be kept for the coat.
+
+  Presented, lastly: the Ward itself, by the foreman of the Inquest, for that the houses in Bow Lane now lean so far across the street that the upper storeys touch, and a fire in one is a fire in both. The foreman asks that they be propped apart. The Ward has no prop so long. The Ward gives thanks for another year standing.

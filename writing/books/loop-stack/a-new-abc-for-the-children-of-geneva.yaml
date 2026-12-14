@@ -1,0 +1,80 @@
+schema: 2
+id: a-new-abc-for-the-children-of-geneva
+kind: book
+status: draft
+title: "A New ABC for the Children of Geneva"
+title_original: "Nouvel ABC pour les enfants de Genève"
+spine: "ABC"
+author: "printed by the widow Jaquemet, at Bel-Air"
+date: { year: 1816, display: "Geneva, Bel-Air, 1816 (printed again each spring)" }
+
+stratum: 4
+class: 8
+division: 90
+mark: ABC
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [15, 10, 0.4]
+  mass_kg: 0.04
+  binding: "a little reading-book printed on three sheets folded into a stitched pamphlet in a red paper wrapper, a woodcut and a rhyme for each letter, the printing a little uneven, the woodcuts old and worn; ABC in large type on the wrapper; each volume a sheet, its number in the printer’s signature at the foot"
+  cover: "A little stitched pamphlet in a red paper wrapper, ABC printed large across the front with a worn woodcut border of leaves under it. The red has faded to pink along the spine and the corners are dog-eared from small fingers. Inside, the woodcuts are old and blunt, one to a letter, and some plainly do not match their words. A rime of frost-white bloom along the edges."
+  condition: worn
+  colour: "red"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: recursive
+    trigger: carry
+    ends: counter:fasten
+    note: "Put it down and it is back where you lifted it, open at A. Fasten it, and it stays put."
+yield: { read: 3, shelve: 1 }
+room: loop-stack
+tells: [recursive]
+
+text: |
+  *A New ABC for the Children of Geneva, with a picture to every letter, and a rhyme to every picture. Printed at Bel-Air by the widow Jaquemet, and sold at her door and at the stalls of the Molard, in the spring, for a sol.*
+
+  A is for the Arve, that runs grey from the ice. B is for the bise, that blows down the lake. C is for the cabbage, which you will eat. *The printer: the old rhyme for C was for cake. There is no cake; the children told me so. The woodcut is still a cake, being the only C I have.* D is for the diligence, that does not run in snow.
+
+  E is for the egg, which is dear; eat it slow. F is for the Fusterie, where the stalls are. G is for the geese that go over in March. H is for the hen, who gives the egg in E. I is for the Île, in the middle of the Rhône. J is for the Jura, that is white in June.
+
+  ---
+
+  K is for the kite, which flies when the bise drops. L is for the lake, that comes up to the Molard; mind your shoes. M is for the mittens your mother has made. N is for the nettles; take the young ones. O is for the oats, and P for the potato, which are in the bread, and you know it.
+
+  Q is for the quill the schoolmaster mends. R is for the rain, which needs no picture. S is for the Salève, which is in Savoy and is ours to look at. T is for the tooth you will lose in March. U is for the umbrella; you will want it. V is for the vintage, late, and picked in the snow.
+
+  W is for the washing, that will not dry in July. X is for nothing: the old book had Xerxes, whom nobody knew. Y is for the yoke of the milk-woman from Carouge. Z is for the zeal of the printer, who has done her best, and has been told by several of you where she went wrong.
+
+  ---
+
+  *For those who have their letters: the syllables, to be said aloud together.* Ba, be, bi, bo, bu; da, de, di, do, du; la, le, li, lo, lu. Say them down the table, one to each child, and whoever stumbles carries the bread-basket round. The widow has set them in her largest type, for the ones at the back who cannot see.
+
+  *The numbers, to five, by what a child has.* One is the sun, when it comes. Two are the oxen at the plough at Plainpalais. Three are the loaves in the baker’s window on a good day, and four on a very good one, which no child of this street has seen. Five are the fingers of your hand, and when you have counted those twice you may stop, and be given your supper.
+
+  *The days of the week, as they go in a house.* Monday is washing and Tuesday is mending; Wednesday is market at the Molard, and so is Saturday, and that is the day your mother says she will never get through. Thursday is for a letter, if there is one, and Friday is fish, if there is any. Sunday is church, and a walk, and the same soup. *The printer: the old book gave a saint to each day. I have given a task, because the children know the tasks and not the saints.*
+
+  *The coins, for the market.* A denier is a very little thing, and twelve deniers make a sol, which is what this book costs. Twelve sols make a florin, which is what a hen costs in a good year, and the hen will tell you it is not enough. Count your change at the stall before you leave it, and again at home, and ask your mother to count it a third time.
+
+  ---
+
+  *The trades of Saint-Gervais, a picture to each.* The cooper, who makes the cask; the watch-case maker, who makes the case; the enameller, who paints a lady the size of a lentil. The baker, who is up before you; the boatman, who is wet; the tanner, whom you will smell before you see. The widow Jaquemet, who prints, and has ink to the elbow, is not in the picture because she was busy.
+
+  *The fish of the lake, which are on the Molard on Fridays.* The perch, which is small and good; the féra, which is pale and dear; the trout from the Arve, if a boy has been lucky; the pike, which is old and fierce and bony, and which nobody buys twice. The woodcut for all four is the same fish, and the printer begs you to imagine the differences.
+
+  *Manners for the street, in rhyme.* Take your cap off to the pastor, and to the old, and to anyone who is carrying more than you. Do not run on the Molard where it is wet, and do not shout in the Fusterie when the stalls are being set up. Give the road to the diligence, the wall to the lady, and a place at the fire to whoever has come in from the bise. If you are not sure what to say, say good morning, which is always right and costs nothing.
+
+  *A fable, for reading out, with its moral at the foot.* A hen once asked the bise why it blew so hard on a Monday when it had the whole week to blow in. The bise said it could not help it: it had been told to blow, and nobody had said when to stop. The hen said that was very like a schoolmaster, and went in, and sat on her egg, and the bise went round the yard until supper and then off down the lake. *The moral: shut the door.*
+
+  ---
+
+  *The printer to her readers.* I have changed the rhymes this spring, because the old ones were not true, and because the children who buy this book can read better than I can. They come to the door in March and read the new sheets to me off the press before I have folded them, and correct my spelling, and go away without paying, knowing it already.
+
+  *The printer again, on the price.* A sol it was, and a sol it remains, though the paper is dearer and the ink dearer, and my neighbour at the Molard has put his up by half. I shall keep it where it is, for the children, who come with their sol in a fist and open the fist very slowly. A sol is not a great deal. It is, I find, the most a child can spare, and I would rather have it than not.
+
+  *For those who know their letters.* Things to look at in the city, in any order you please: where the Rhône and the Arve meet below the town, one blue and one grey, and do not mix for a long way; the Salève at evening, when it goes pink; the people waiting at the baker’s, who are patient, and should be looked at kindly.
+
+  *Riddles, with no answers. You know them, or you will by summer.* What runs all day and never leaves its bed? What is taller in January than in June, and goes down the Arve in April? What has teeth and no mouth, and goes through your hair in the morning? What has a neck and no head?

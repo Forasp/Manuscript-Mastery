@@ -1,0 +1,63 @@
+schema: 2
+id: register-of-keepers-tenth
+kind: book
+status: checked
+title: "Register of Keepers, Volume the Tenth"
+spine: "REGISTER · X"
+author: "The Tenth Keeper (Erasmus Tull)"
+date: { year: null, display: "kept in the Margin; the Tenth Keeping, house-years 1–41" }
+
+stratum: 0
+class: 0
+division: 3
+mark: REG
+form: q
+
+language: english
+physical:
+  dimensions_cm: [28, 22, 5]
+  mass_kg: 1.7
+  binding: "half brown calf with brown cloth boards, gilt-lettered spine label, overstuffed with pasted-in slips; the open hand of the house is a watermark in the lower margin of every leaf"
+  cover: "Brown cloth boards marked with two pale overlapping tea rings and a scorched crescent where a pot once stood. A cracked calf spine with a red gilt-lettered label, REGISTER X. Slips of paper, a luggage label and a pressed fern stick out of the fore-edge at every angle, so the book will not quite close."
+  condition: worn
+  colour: "tea brown"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+clues: [C-10, C-08, C-06]
+puzzles: [vestibule.register-gap]
+set: { id: keepers-registers, index: 10, of: 11 }
+room: vestibule
+whole: true
+tells: [imprint-checks]
+
+text: |
+  Entered this first day of my Keeping, in the hand of the Keeper, that the house may know who tends it.
+
+  Erasmus Tull, Esq., antiquary, late of Holt in the county of Norfolk. Arrived with two portmanteaux, a hamper, and (thank heaven!) eleven chests of good Assam.
+
+  ---
+
+  Year 1. What a house! What a HOUSE! Books in every tongue under heaven and several from elsewhere. The chests, once emptied of tea, make capital stores. I shall sort as I go and keep the scheme in my head, where it can’t be mislaid.
+
+  Year 9. Two hundred and six chests, and only the first eleven ever held tea; the rest hold arrivals waiting on the Order. Sorting proceeds. I know where everything is, more or less, and rather more than less on Tuesdays.
+
+  Year 17. Explained the whole scheme to the clock on the landing, which the Eighth Keeper left us. It struck thirteen. I take that as agreement!
+
+  Year 23. Found a whole Persian library in the Drop this morning, wet through. Dried it leaf by leaf on the banisters. The Reading Room smelled of rosewater for a week. Glorious!
+
+  Year 38. Took a tumble on the Long Stair, tray and all, and came down the last flight on my back like a boy on a sledge. Nothing broken but the teapot and my dignity, and the teapot was the greater loss. Must have that seventh step seen to!
+
+  Year 40. Have written to my successor today, and very pleased with the letter, too. An Orkney lighthouse keeper, I think, and frightfully particular; they’ll hate the chests. The house has kept a leaf from a light’s logbook, blown off a gallery one winter, with the wind in every line and the hand so neat I could have wept. My successor will put everything in order and think very little of me, and quite right too. We shan’t meet, of course. Nobody does.
+
+  Mem.: put the seventh step in the letter.
+
+  ---
+
+  The last line is in another hand, in soft pencil, small and upright:
+
+  *The Tenth Keeper died of a fall on the Long Stair, in his forty-first year of keeping. Entered by his successor.*
+marginalia:
+  - hand: tull
+    after_paragraph: 6
+    text: "N.B. The Persian things are in the chest with the bad hinge. Or the one under it. Or Tuesday’s."

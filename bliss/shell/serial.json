@@ -1,0 +1,8 @@
+{
+  "_doc": "The engine's own serialization tables: generated at build time (tools/gen_serial_tables.py, CMakeLists.txt) and included by main.cpp after its structs. Paths are relative to this file.",
+  "out": "engine_serial_tables.inc",
+  "register": ["main.cpp", "../engine/ui/ui.cpp", "../game/game_env.cpp"],
+  "structs": ["main.cpp", "../engine/ui/ui.h", "../game/game_registry.h"],
+  "func": "describe_engine_serial",
+  "static": true
+}

@@ -1,0 +1,65 @@
+schema: 2
+id: hikayat-abdullah
+kind: book
+status: draft
+review: [malay-reader]
+title: "Hikayat Abdullah"
+spine: "HAKAYIT ABDULLA"
+author: "Abdullah bin Abdul Kadir, Munshi"
+date: { year: 1849, display: "written at Singapore, 1840–43; printed in Jawi, 1849; J. T. Thomson’s translations, London, 1874" }
+
+stratum: 0
+class: 9
+division: 40
+mark: ABD
+form: ""
+
+language: malay
+physical:
+  dimensions_cm: [19, 12.5, 2.5]
+  mass_kg: 0.4
+  binding: "a house fair copy: plain dove-grey cloth over boards, the open-hand watermark in every leaf"
+  cover: "A plain dove-grey board, unlettered but for the title stamped small and square in pewter-grey near the head: HAKAYIT ABDULLA. No ornament, no author’s name, no publisher’s device; a house copy, like every other in the wing."
+  condition: pristine
+  colour: "dove grey"
+
+length: excerpt
+yield: { read: 2, shelve: 1 }
+room: own-timeline-wing
+tells: [imprint-checks]
+source:
+  edition: "Translations from the Hakayit Abdulla (bin Abdulkadar), Munshi, with comments by J. T. Thomson, F.R.G.S., London: Henry S. King & Co., 1874; Translation II, 'His Mother's Pride and Father's Satisfaction', pp. 9–12, and Translation VII, 'Mr., afterwards Sir T. Stamford Raffles', pp. 45–50 (Abdullah's own words only; none of Thomson's comments); read from the OCR text layer of the scan (archive.org translationsfrom00abdu, University of California copy, a 1988 photographic facsimile of the 1874 book), every excerpted page checked against the page images"
+  url: "https://archive.org/details/translationsfrom00abdu"
+  licence: public-domain
+  translator: "J. T. Thomson (d. 1884)"
+
+text: |
+  Moreover there came upon a certain day a native skipper to our house, searching for my father, in order that he might have a bond drawn out in acknowledgment of a debt due to a Chinese merchant to the amount of 300 Spanish dollars. […] He then said that the business with my father was about an agreement which he had to draw out before his sailing. To which I replied, that if he liked it, I would prepare the document; to this he assented, with the remark that it might be possible for a young tiger to become a kitten. Says I, ‘Not too fast, O skipper; let me try.’ So in a jiffy I retired to the inner apartment, where I was accustomed to do my exercises, and asking the names of the debtor and creditor, wrote them down, and brought out the writing to show him. When he had read it with a glance of intelligence, he said, ‘It is correct, youngster; now let me put my signature to it before you.’
+
+  […] And when I had caught sight of my father I flew into the inner apartment, and remained there with bated breath and great misgivings about the making of the writing. […] When my father saw the writing, he smiled, and said, ‘The mischievous boy has been showing off his own cleverness; but you can use it. So go, O skipper, and deposit it in the office of registry.’ On this the skipper took his departure, when my father came into the room with so smiling yet mysterious a deportment, that my mother asked what pleased him. Then said my father, ‘If this day I had got a present of 1000 dollars, I could not have been so overjoyed as I am, seeing that my son can now help me.’ […] Thus I heard all the conversation of my parents from out of their own room, and this was the first time that I came to fully know their love of me, as well as the use of all their teachings and the good of knowledge. So from that day I was convinced in my heart that all the lessons of my father were true, proper, and good.
+
+  After this my father came into my own room, where I was accustomed to be taught, with a sour face, saying, ‘What have you been doing to-day? You know I have been out, and you have not been studying and writing : this comes of your laziness. Even though you know nothing of letters, here you have been making out a bond for a Siak skipper, with ever so many blunders in it ; and so you think that you have mastered these things.
+
+  Now I perceived that my father would on no account allow that I was competent or expert; nor would he praise me in any way, lest I should be proud. Yet it happened after this, in regard to post letters, or receipts, or powers of attorney, or wills, and the like, if people came to us for these, he ordered me to attend to them. He first told me such and such are the circumstances, such are the amounts, such the periods, letting me compose the instruments myself; and for a time or two only were there a few faults, for on the third trial all was correct. From that time he made over to me all his writing material and desks.
+
+  […] Now, it was on account of the diligence of these persons in literature and language as a science, that they attained excellence. Further, in whatever employment— be it in that of writing or composition of Malay, or Tamil and such like — it was they that convicted people and put them to shame in council. Thus they gained their living, and by no other means; and because of the liberality of the Malacca people at that time, they were kept constantly busy — there was daily work ; and from this came not one advantage only, for their names became extolled in various countries, and they were cited by Europeans with high honour in their great courts.
+
+  […] So Mr. Raffles stayed at Malacca […] and he brought with him numerous European goods, such as boxes of guns and pistols, satin cloth of great value, and prints with plain flowers, and many implements of which I had never seen the like. Also woollen cloth of soft texture, with clocks and watches, and paper for writing letters thereon to Malay princes, on which were printed flowers of gold and silver, besides many articles intended as presents to them.
+
+  Then on a certain day came the writer called Ibrahim, to tell of the intention of Mr. Raffles, as to his engaging another; also that he desired to buy Malay writings with histories of former times, and to ask those who had them to bring them to his house.
+
+  Now, at that time there was my uncle, whose name was Ismail Libbey, who had a most beautiful hand, also another uncle, named Mahomed Latip ; these were at once engaged as writers, and I also went along with them daily to write. […] And the object of the engagements was for the copying of histories or the writing of letters for post, or for considering the idioms of the Malay language; also poems of various kinds. Each in their departments.
+
+  And when I first saw Mr. Raffles, he struck me as being of middle stature, neither too short nor too tall. His brow was broad, the sign of large heartedness ; his head betokened his good understanding ; his hair being fair betokened courage ; his ears being large betokened quick hearing ; his eyebrows were thick, and his left eye squinted a little ; his nose was high ; his cheeks a little hollow ; his lips narrow, the sign of oratory and persuasiveness ; his mouth was wide ; his neck was long ; and the colour of his body was not purely white ; his breast was well formed ; his waist slender ; his legs to proportion, and he walked with a slight stoop.
+
+  Now, I observed his habit was to be always in deep thought. […] He loved most to sit in quietude, when he did nothing else but write or read; and it was his usage, when he was either studying or speaking, that he would see no one till he had finished. […] Further, in the evenings, after tea, he would take ink, pen, and paper, after the candles had been lighted, reclining with closed eyes in a manner that I often took to be sleep; but in an instant he would be up, and write for awhile till he went to recline again. Thus he would pass the night, till twelve or one, before he retired to sleep. This was his daily practice. On the next morning he would go to what he had written, and read it while walking backwards and forwards, when, out of ten sheets, probably he would only give three or four to his copying clerk to enter into the books, and the others he would tear up. Such was his daily habit.
+
+  He kept four persons on wages, each in their peculiar departments : one to go to the forests in search of various kinds of leaves, flowers, fungi, pulp, and such like products. Another he .sent to collect all kinds of flies, grasshoppers, bees, in all their varieties, as well as scorpions, centipedes, and such like, giving him needles as well as pins with a box to stick the creatures therein. Another he sent with a basket to seek for coral, shells, oysters, mussels, cockles, and such like ; also fishes of various species ; and another to collect animals, such as birds, jungle fowl, deer, stags, moose-deers, and so forth. Then he had a large book with thick paper, whose use was for the keeping of the leaves and flowers. And when he could not put them there, he had a Chinese Macao painter, who was good at painting fruit and flowers to the life, these he set him to copy. […] This occupation astonished the people of Malacca, and many people profited from going to search for the living creatures that exist in the sky and the earth, sea or land, town or country ; whether they flew or crawled, whether they sprouted or grew out of the earth, it was as above related.
+
+  Further, people brought books of Malayan history to the number of many hundreds, so as to nearly finish the national literature. They brought them from all parts, owing to the good price given. Thus were sold two or three hundred books, also divers poems, *pantuns*, and such like. At that time the histories stored up in Malacca were nearly exhausted, being sold by the people; and what were only to be borrowed, these he had copied.
+
+  Thus, daily, people brought various kinds of animals and moths which are seldom seen by men, such as Javanese butterflies. Then came presents from the Raja of Sambas, in the shape of a mawas, — which white men call orang outang, — a young tiger, birds, and other kinds of brutes from various countries. So he put trowsers on the mawas, with coat and hat complete, which made it as like a little man as possible, and he let it go, when it soon became apparent that its habits were those of mankind, the only fault being that it could not speak. And when I was engaged writing, it would come so softly up to the table that you would not perceive its footsteps, just like apes and monkeys ; then it would slowly take the pen up to its neck, and when I told the animal to put the pen down, down it would put it. […] There were a pair, male and female, but after they had been in Malacca for four or five months, the female died. After this the male had all the appearance of a man in sorrow; it left off its food, and in a few days also died. […]
+
+  Now, Mr. Raffles took great interest in looking into the origin of nations, and their manners and customs of olden times, examining what would elucidate the same. He was especially quick in the uptake of Malay with its variations. He delighted to use the proper idioms as the natives do ; he was active in studying words and their place in phrases, and not until we had told him would he state that the English had another mode. It was his daily labour to order post letters to the various Malay countries to support their good understanding with his nation, and increase the bond of friendship — this with presents and agreeable words. This gained the good will of the various Rajas, who returned the compliment with respect and thanks, and moreover with presents. There also came a great many presents of books from various countries.
+
+  Now, Mr. Raffles’s disposition was anything but covetous, for, in whatever undertakings or projects he had in view, he grudged no expense so that they were accomplished. Thus his intentions had rapid consummation. There were numbers of people always watching about his house, ready to seek for whatever he wanted, to sell to him or take orders ; so that they might obtain profit. Thus loads of money came out of his chest daily, in buying various things, or in paying wages. I also perceived that he hated the habit of the Dutch who lived in Malacca of running down the Malays, and they detested him in return ; so much so that they would not sit down beside him. But Mr. Raffles loved always to be on good terms with the Malays, the poorest could speak to him ; and while all the great folks in Malacca E carue to wait on him daily, whether Malays or Europeans, yet they could not find out his object of coming there — his ulterior intentions. But it was plain to me that in all his sayings and doings there was the intelligence of a rising man, together with acuteness. And if my experience be not at fault there was not his superior in this world in skill or largeness of heart.

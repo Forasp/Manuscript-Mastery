@@ -1,0 +1,641 @@
+schema: 1
+
+spells:
+  kindle:
+    line: "Lights or snuffs a lamp, candle or wick within reach."
+    handles: "Cold lamps and dark rooms: anything in the house that wants a flame."
+  beckon:
+    line: "Draws a loose book or small thing from a distance into your hand."
+    handles: "Things you can see but cannot reach."
+  mend:
+    line: "Makes a torn book or a broken thing whole."
+    handles: "Damage: torn pages, split seams, cracked things."
+  fasten:
+    line: "Holds a book where it is put."
+    handles: "The Loop Stack, whose iron door wants it. Fasten works once per work: every volume of it stays where it is put."
+  gleam:
+    line: "Makes a book glow faintly, so you can find it again. Cast again to let the glow go."
+    handles: "Marking a book you mean to come back to."
+  sift:
+    line: "For a little while, everything out of place in reach shows by a faint shimmer."
+    handles: "A room’s mess: what is not where it belongs."
+  gather:
+    line: "Pulls every small loose thing in reach into a heap at your feet."
+    handles: "Things strewn across a floor."
+  levitate:
+    line: "For a short while, what you carry weighs nothing."
+    handles: "Heavy furniture, and the Lead Stack, whose door wants it. Lead books carry normally once Levitate is known; its cast is a short weightless carry."
+  hoist:
+    line: "Floats up to three books at your shoulder while you work."
+    handles: "Carrying more books than two hands can, alongside the bag."
+  settle:
+    line: "Calms every restless book in reach for a minute."
+    handles: "A room full of books that will not keep still."
+  douse:
+    line: "Puts out a flame, or cools a hot thing."
+    handles: "Fire, and the Ash Stack, whose iron door wants it. Douse works once per work: every volume of it cools for good."
+  recall:
+    line: "Sends a book you have identified to its empty home."
+    handles: "Putting known books away from across a room."
+  unveil:
+    line: "Shows hidden or faded writing on a page within reach."
+    handles: "Writing you cannot see: faded ink, soot, a page written over."
+  ward:
+    line: "Puts the curse on one book to sleep for a while."
+    handles: "Any curse that acts while held: under a ward, the book can be carried in peace."
+  quell:
+    line: "Stills a possessed book."
+    handles: "The Lodestone Stack, whose door wants it. Quell works once per work and dispels the possession."
+  changeling:
+    line: "Gives a woken creature the next of its kinds. The collar, the bell and the name stay the same."
+    handles: "Novel, and nothing else in the house."
+  novel:
+    line: "A calico cat, woken by the collar. It goes where it likes, and follows whom it likes."
+    handles: "Company. Novel’s tricks are bought here, and Novel does them when it feels like it."
+  novel-fetch:
+    line: "Now and then, on its own, Novel brings a book: the next of the set in your hands, if it is near."
+    handles: "Nothing much. Novel thinks it is helping."
+  novel-nose:
+    line: "Now and then, on its own, Novel notices something hidden nearby, and sits by it."
+    handles: "Things in a room that are not what they look like."
+
+parts:
+  draw: { line: "To bring a thing toward you." }
+  light: { line: "To wake, kindle or warm." }
+  join: { line: "To bind together, or make whole." }
+  lift: { line: "To raise a thing and bear it up." }
+  seek: { line: "To show what is hidden, or out of place." }
+  still: { line: "To calm, stop or cool." }
+  send: { line: "To dispatch a thing to its place." }
+  guard: { line: "To hold off, and keep safe." }
+  book: { line: "One hand-sized thing that has a place." }
+  flame: { line: "Fire, and the light it gives." }
+  thread: { line: "What holds a thing together: a seam, a binding, a curse’s hold." }
+  dust: { line: "What has settled, or is out of its place." }
+  weight: { line: "Heaviness: mass, furniture, what will not lift." }
+  name: { line: "A thing’s call number, which is to say its home." }
+  ink: { line: "Writing itself, seen or unseen." }
+
+upgrades:
+  kindle.reach: { effect: "Reach 4.5 m" }
+  kindle.ease: { effect: "Costs nothing to cast" }
+  kindle.breadth: { effect: "Lights three lamps at once" }
+  kindle.major: { effect: "Lights every lamp in the room (reach 30 m)" }
+  beckon.reach: { effect: "Reach 9 m" }
+  beckon.ease: { effect: "Costs nothing to cast" }
+  beckon.breadth: { effect: "Reach 15 m: across the room" }
+  beckon.major: { effect: "Calls a book by its title, even unseen (reach 30 m)" }
+  mend.reach: { effect: "Reach 3 m" }
+  mend.ease: { effect: "No thread needed (2 teja)" }
+  mend.breadth: { effect: "Costs 1 teja" }
+  mend.major: { effect: "Restores one lost page of a damaged text" }
+  fasten.reach: { effect: "Reach 4.5 m" }
+  fasten.ease: { effect: "No thread needed (1 teja)" }
+  fasten.breadth: { effect: "Fastens three at once" }
+  fasten.major: { effect: "Fastens every book in reach, for 120 s" }
+  gleam.reach: { effect: "Reach 9 m" }
+  gleam.ease: { effect: "Costs nothing to cast" }
+  gleam.breadth: { effect: "Reach 15 m: across the room" }
+  gleam.major: { effect: "The glow shows through shelves" }
+  sift.reach: { effect: "Reach 15 m" }
+  sift.ease: { effect: "No chalk needed (3 teja)" }
+  sift.breadth: { effect: "Reach 25 m: the whole room" }
+  sift.major: { effect: "Shows each stray’s home by its band colour" }
+  gather.reach: { effect: "Reach 6 m" }
+  gather.ease: { effect: "Costs 2 teja" }
+  gather.breadth: { effect: "Reach 9 m" }
+  gather.major: { effect: "Gathers from the whole room (reach 15 m)" }
+  levitate.reach: { effect: "Lasts 45 s" }
+  levitate.ease: { effect: "Costs 3 teja" }
+  levitate.breadth: { effect: "Lasts 60 s" }
+  levitate.major: { effect: "Carries two pieces of furniture at once" }
+  hoist.reach: { effect: "Lasts 3 min" }
+  hoist.ease: { effect: "Costs 1 teja" }
+  hoist.breadth: { effect: "Five books at once" }
+  hoist.major: { effect: "Eight books at once, for 10 min" }
+  settle.reach: { effect: "Reach 7.5 m" }
+  settle.ease: { effect: "No salt needed (3 teja)" }
+  settle.breadth: { effect: "Lasts 90 s" }
+  settle.major: { name: "Ten Quiet Minutes", effect: "The calm lasts ten minutes" }
+  douse.reach: { effect: "Reach 4.5 m" }
+  douse.ease: { effect: "Costs 1 teja" }
+  douse.breadth: { effect: "Douses three at once" }
+  douse.major: { effect: "Douses every fire in reach" }
+  recall.reach: { effect: "Reach 12 m" }
+  recall.ease: { effect: "Costs 3 teja" }
+  recall.breadth: { effect: "Sends three home at once" }
+  recall.major: { effect: "Sends every identified thing in reach home" }
+  unveil.reach: { effect: "Reach 4.5 m" }
+  unveil.ease: { effect: "No oil needed (2 teja)" }
+  unveil.breadth: { effect: "Costs 1 teja" }
+  unveil.major: { effect: "Shows every hidden line in the room (reach 15 m)" }
+  ward.reach: { effect: "Reach 4.5 m" }
+  ward.ease: { effect: "No salt needed (3 teja)" }
+  ward.breadth: { effect: "Lasts 4 min" }
+  ward.major: { effect: "Wards every book on a shelf (2 m)" }
+  quell.reach: { effect: "Reach 4.5 m" }
+  quell.ease: { effect: "Costs 2 teja" }
+  quell.breadth: { effect: "A stilling lasts 90 s" }
+  quell.major: { effect: "Quells every book in reach at once" }
+  satchel.margin: { name: "A margin let out", effect: "The satchel holds 5" }
+  satchel.seams: { effect: "The satchel holds 6" }
+  satchel.board: { name: "A board in the base", effect: "The satchel holds 7" }
+  satchel.lining: { effect: "The satchel holds 8" }
+  satchel.corners: { name: "Vellum corners", effect: "The satchel holds 9" }
+  satchel.gusset: { effect: "The satchel holds 10" }
+  satchel.clasp: { name: "A clasp for the flap", effect: "The satchel holds 11" }
+  satchel.strap: { effect: "The satchel holds 12, its fullest" }
+  novel.fetch: { effect: "Novel starts fetching on its own, now and then: at most every 90 s" }
+  novel.nose: { effect: "Teaches A Nose for Secrets" }
+  novel-fetch.quick: { effect: "Fetches as often as every 60 s" }
+  novel-fetch.quicker: { effect: "Fetches as often as every 40 s" }
+  novel-fetch.errands: { effect: "Fetches the next volume from any room" }
+  novel-nose.keen: { effect: "Reach 14 m" }
+  novel-nose.patient: { effect: "Ready again in 60 s" }
+  novel-nose.whiskers: { effect: "With nothing near, turns toward a room that has something" }
+
+consumables:
+  candle: { name: "Candle", line: "A keeper’s candle, for a holder or a lamp." }
+  lamp_oil: { name: "Lamp Oil", line: "A measure of lamp oil. A cold lamp drinks it." }
+  ink: { name: "Ink", line: "A pot of iron-gall ink, for copying." }
+  binding_thread: { name: "Binding Thread", line: "A hank of linen thread, for the press and for some workings." }
+  wax: { name: "Wax", line: "A cake of beeswax." }
+  salt: { name: "Salt", line: "A measure of coarse salt. Some workings want it." }
+  chalk: { name: "Chalk", line: "A stick of white chalk. Some workings want it." }
+  paste: { name: "Paste", line: "A fingerful of binder’s paste." }
+  leather: { name: "Leather", line: "A soft leather offcut, for patching." }
+  wick: { name: "Wick", line: "A hank of wick, for dipping." }
+  key_card: { name: "Key-Card", line: "A blank card, stiff enough to hold a drawing." }
+  pressed_flower: { name: "Pressed Flower", line: "A flower pressed flat and dried." }
+
+aspects:
+  teja:
+    name: "teja"
+    line: "The glow of a book understood. Earned by reading and putting things right; spent on workings."
+  pamor:
+    name: "pamor"
+    line: "Teja folded into the house, as bright iron is folded into a blade. It opens rooms and buys great upgrades."
+
+ledger:
+  renown:
+    name: "renown"
+    line: "How well the house knows you. Some doors wait for it."
+
+items:
+  vestibule.bindery-key: { line: "A small iron key on a loop of string." }
+  vestibule.oilskin: { line: "A yellow oilskin, folded small. It is heavier than it looks." }
+  bindery.satchel: { line: "A leather satchel, split along one seam and empty. For now it is only one more thing to carry." }
+  long-stair.spectacles: { line: "A pair of wire spectacles, folded. Carry them gently." }
+  map-gallery.spyglass: { line: "A brass spyglass, closed up short." }
+  map-gallery.tulls-map: { line: "A floor plan of the house, folded to the size of a hand." }
+  scriptorium.ink-iron-gall: { line: "A stoppered bottle of black ink." }
+  scriptorium.ink-cuttlefish: { line: "A stoppered bottle of brown-black ink." }
+  scriptorium.ink-oak-copper: { line: "A stoppered bottle of brown ink." }
+  scriptorium.ink-lumen: { line: "A stoppered bottle of ink that glows a little through the bag." }
+  still-room.herb-rue: { line: "A dried bundle of rue, tied with thread." }
+  still-room.herb-tansy: { line: "A dried bundle of tansy, labelled." }
+  still-room.herb-comfrey: { line: "A dried bundle of comfrey." }
+  still-room.herb-balm: { line: "A dried bundle of lemon balm. The bag smells of it after." }
+  memory-theatre.image-lamp: { line: "A small painted board, wrapped face in." }
+  memory-theatre.image-key: { line: "A small painted board, wrapped face in." }
+  memory-theatre.image-ship: { line: "A small painted board, wrapped face in." }
+  memory-theatre.image-bell: { line: "A small painted board, wrapped face in." }
+  memory-theatre.image-thread: { line: "A small painted board, wrapped face in." }
+  memory-theatre.image-gate: { line: "A small painted board, wrapped face in." }
+  memory-theatre.image-hand: { line: "A small painted board, wrapped face in." }
+  cipher-cabinet.card-A: { line: "A stiff card with one letter on it." }
+  cipher-cabinet.card-B: { line: "A stiff card with one letter on it." }
+  cipher-cabinet.card-C: { line: "A stiff card with one letter on it." }
+  cipher-cabinet.card-D: { line: "A stiff card with one letter on it." }
+  cipher-cabinet.card-E: { line: "A stiff card with one letter on it." }
+  cipher-cabinet.card-F: { line: "A stiff card with one letter on it." }
+  cipher-cabinet.card-G: { line: "A stiff card with one letter on it." }
+  cipher-cabinet.card-H: { line: "A stiff card with one letter on it." }
+  cipher-cabinet.card-I: { line: "A stiff card with one letter on it." }
+  cipher-cabinet.card-J: { line: "A stiff card with one letter on it." }
+  cipher-cabinet.card-K: { line: "A stiff card with one letter on it." }
+  cipher-cabinet.card-L: { line: "A stiff card with one letter on it." }
+  cipher-cabinet.card-M: { line: "A stiff card with one letter on it." }
+  cipher-cabinet.card-N: { line: "A stiff card with one letter on it." }
+  cipher-cabinet.card-O: { line: "A stiff card with one letter on it." }
+  cipher-cabinet.card-P: { line: "A stiff card with one letter on it." }
+  cipher-cabinet.card-Q: { line: "A stiff card with one letter on it." }
+  cipher-cabinet.card-R: { line: "A stiff card with one letter on it." }
+  cipher-cabinet.card-S: { line: "A stiff card with one letter on it." }
+  cipher-cabinet.card-T: { line: "A stiff card with one letter on it." }
+  cipher-cabinet.card-U: { line: "A stiff card with one letter on it." }
+  cipher-cabinet.card-V: { line: "A stiff card with one letter on it." }
+  cipher-cabinet.card-W: { line: "A stiff card with one letter on it." }
+  cipher-cabinet.card-X: { line: "A stiff card with one letter on it." }
+  cipher-cabinet.card-Y: { line: "A stiff card with one letter on it." }
+  cipher-cabinet.card-Z: { line: "A stiff card with one letter on it." }
+  counting-house.weight-1: { line: "A small brass weight, stamped in ducats." }
+  counting-house.weight-2: { line: "A small brass weight, stamped in ducats." }
+  counting-house.weight-4: { line: "A brass weight, stamped in ducats." }
+  counting-house.weight-8: { line: "A brass weight, stamped in ducats." }
+  counting-house.weight-16: { line: "A heavy brass weight, stamped in ducats." }
+  counting-house.weight-32: { line: "The heaviest of the brass weights, stamped in ducats." }
+  hearth-hall.ash: { line: "A pan of old ash. Keep it level." }
+  hearth-hall.kindling: { line: "A bundle of dry kindling." }
+  hearth-hall.turf: { line: "A cut of turf. It leaves crumbs in the bag." }
+  hearth-hall.log: { line: "A split log, as much as the bag likes to take." }
+  hearth-hall.loaf: { line: "A harvest loaf, plaited like a sheaf." }
+  hearth-hall.feast-candle: { line: "A tall candle, unlit." }
+  hearth-hall.sword: { line: "A plain sword, wrapped. Not for fighting." }
+  hearth-hall.green-quill: { line: "A quill, light as nothing." }
+  hearth-hall.feast-lamp-1: { line: "A small feast lamp, cold." }
+  hearth-hall.feast-lamp-2: { line: "A small feast lamp, cold." }
+  hearth-hall.feast-lamp-3: { line: "A small feast lamp, cold." }
+  hearth-hall.feast-lamp-4: { line: "A small feast lamp, cold." }
+  hearth-hall.bere-meal: { line: "A small sack of bere meal, tied at the neck." }
+  hearth-hall.buttermilk: { line: "A stoppered jug of buttermilk. Keep it upright." }
+  hearth-hall.solingen-tallow: { line: "A block of smiths’ tallow, wrapped in paper." }
+  lens-room.glass-blank: { line: "A disc of unground glass, wrapped in a cloth." }
+  chapel-of-rites.water: { line: "A small cruet of water, stoppered." }
+  chapel-of-rites.salt: { line: "A pinch dish of salt, covered." }
+  chapel-of-rites.blank-page: { line: "A blank page, laid flat between two others." }
+  chapel-of-rites.wick: { line: "A wick in a saucer of oil. Keep it level." }
+  chapel-of-rites.closed-book: { line: "A small book, shut and tied." }
+  chapel-of-rites.flett-bookmark: { line: "Flett’s bookmark: a length of lamp-wick." }
+  chapel-of-rites.tuning-fork: { line: "A steel tuning fork, in its own corner of the bag." }
+  music-room.record-k3417: { line: "A shellac record in a paper sleeve. Carry it flat." }
+  music-room.record-k2210: { line: "A shellac record in a paper sleeve. Carry it flat." }
+  music-room.record-b114: { line: "A shellac record in a paper sleeve. Carry it flat." }
+  music-room.record-h807: { line: "A shellac record in a paper sleeve. Carry it flat." }
+  music-room.score-c: { line: "A score, its key written on the cover." }
+  music-room.score-g: { line: "A score, its key written on the cover." }
+  music-room.score-d: { line: "A score, its key written on the cover." }
+  music-room.score-a: { line: "A score, its key written on the cover." }
+  music-room.score-e: { line: "A score, its key written on the cover." }
+  music-room.score-b: { line: "A score, its key written on the cover." }
+  music-room.score-fsharp: { line: "A score, its key written on the cover." }
+  little-theatre.delft: { line: "A delft plate, blue on white. Mind it." }
+  little-theatre.bread: { line: "Cut bread on a board. It is wood, and weighs like it." }
+  little-theatre.whiskey: { line: "A whiskey bottle, corked." }
+  little-theatre.port: { line: "A small port bottle, corked." }
+  keepers-quarters.kettle: { line: "A black kettle, full. It sloshes." }
+  keepers-quarters.lamp-room-key: { line: "A heavy iron key on a ring." }
+  cellar-archive.crowbar: { line: "An iron crowbar. It fits the bag, just." }
+  cellar-archive.water-can: { line: "A tin can with a spout." }
+  tablet-vault.cord-straw: { line: "A knotted cord, coiled small so the knots don’t catch." }
+  tablet-vault.cord-ochre: { line: "A knotted cord, coiled small so the knots don’t catch." }
+  tablet-vault.cord-rust: { line: "A knotted cord, coiled small so the knots don’t catch." }
+  tablet-vault.cord-green: { line: "A knotted cord, coiled small so the knots don’t catch." }
+  ash-stack.salt-scoop: { line: "A wooden scoop of coarse salt. Keep it level." }
+  returns.teapot: { line: "A brown teapot, cold." }
+  returns.mug: { line: "An enamel mug." }
+  returns.cup: { line: "A clean cup, wrapped in a cloth." }
+  novel-collar: { line: "A small collar with a brass bell. It rings once when it goes in the bag." }
+  keepers-bedroom.pillow-1: { line: "A feather pillow. The bag takes it, grudgingly." }
+  keepers-bedroom.pillow-2: { line: "A feather pillow. The bag takes it, grudgingly." }
+  keepers-bedroom.nightshirt: { line: "A flannel nightshirt, folded." }
+  keepers-bedroom.cardigan: { line: "A cardigan, folded, elbows in." }
+  keepers-bedroom.slipper-l: { line: "A felt slipper, the left." }
+  keepers-bedroom.slipper-r: { line: "A felt slipper, the right." }
+  keepers-bedroom.jug: { line: "A white water jug, dry." }
+  keepers-bedroom.basin: { line: "A washbasin. The bag is not really for basins." }
+  keepers-bedroom.candlestick: { line: "A chamber candlestick." }
+  keepers-bedroom.hearth-brush: { line: "A short hearth brush." }
+  keepers-bedroom.sea-glass: { line: "A piece of sea-glass, worn smooth." }
+  gb.key.hours: { line: "A key, for the test rooms." }
+  gb.candlestick: { line: "A brass candlestick." }
+  gb.note.keeper: { line: "A keeper’s note, folded once." }
+
+recipes:
+  bindery.mend:
+    name: "Mend at the Press"
+    line: "Makes a torn book whole, with one binding thread."
+  bindery.satchel-mend:
+    name: "Mend the Satchel"
+    line: "Makes the satchel hold again, with binding thread, paste and a leather patch."
+  chandlery.candle:
+    name: "Dip a Candle"
+    line: "One candle, from a measure of wax and a wick, dipped and hung to cool."
+  scriptorium.copy-key:
+    name: "Draw a Key"
+    line: "A key drawn on a blank key-card, in iron-gall ink."
+  scriptorium.oak-copper:
+    name: "Oak-and-Copper Ink"
+    line: "Brown Tuscan ink, from a pot of iron-gall with oak gall and copper filings worked in."
+  still-room.lens-spirit:
+    name: "Lens-Spirit"
+    line: "A spirit that cleans glass, distilled from two pressed flowers and a measure of salt."
+  hearth-hall.bannocks:
+    name: "Bannocks"
+    line: "Bannocks on the girdle, from bere meal, buttermilk and a measure of salt."
+  lens-room.stratum-lens:
+    name: "Stratum Lens"
+    line: "A stratum lens, ground from a glass blank and cleaned in lens-spirit."
+
+curses:
+  flees:
+    label: "Restless"
+    line: "It wriggles in your hand as if it would rather be elsewhere. It does this only while you hold it."
+  heavy:
+    label: "Heavy"
+    line: "In the hand it weighs far more than a book should. Set down, it is only a book."
+  scatters:
+    label: "Scattering"
+    line: "While you hold it, books near you jump from their shelves. Put down, it is quiet."
+  darkens:
+    label: "Darkening"
+    line: "While it is open in your hands, the lamps around you dim. Put down, it is quiet."
+  attracts:
+    label: "Drawing"
+    line: "While you hold it, loose books near you slide toward it. Put down, it is quiet."
+  repels:
+    label: "Contrary"
+    line: "While you hold it, loose books near you slide away from it. Put down, it is quiet."
+  whispers:
+    label: "Whispering"
+    line: "While you hold it, the words of the books near you go soft and slide about."
+  hot:
+    label: "Hot"
+    line: "Too hot to hold: your hand lets it go at once. Where it lies, it burns nothing."
+  immovable:
+    label: "Immovable"
+    line: "It holds too much to lift. Where it lies, it is only a heavy book, and can be read there."
+  recursive:
+    label: "Returning"
+    line: "While you hold it, it will not be let go, nor go in the bag. Set down, it is back where you lifted it."
+  possesses:
+    label: "Possessing"
+    line: "While you carry it, in hand or bag, it now and then moves you its own way. Hold {key:Drop} to let it go."
+
+boons:
+  grants:
+    label: "Teaching"
+    line: "Read to the end, it teaches you something: a part of a working, or a recipe."
+  auto-sort:
+    label: "Orderly"
+    line: "Shelved, it sets the books beside it in order."
+
+curse_line:
+  curse: "Curse: {label}"
+  boon: "Boon: {label}"
+  while_held: "(while held)"
+  quieted: "(quiet for {s} s)"
+  dispelled: "(quiet for good)"
+
+journal:
+  title: "The Commonplace Book"
+  rooms_index: "Rooms"
+  room_heading: "{room}"
+  notes: "Your notes"
+  notes_placeholder: "Write here."
+  notes_keys: "[Enter] a new line   {key:Pause} done"
+  noted_auto: "Noted"
+  room_unseen: "Not yet entered."
+  room_empty: "Nothing noted here yet."
+  room_empty_hard: "Nothing but what you write."
+  steps_heading: "Next steps"
+  step_done: "Done."
+  hint:
+    offer_step: "{key:SkipText} note the next step"
+    offer_step_cost: "{key:SkipText} note the next step ({n} teja)"
+    offer_book: "{key:Hint} mark the book that knows"
+    offer_book_cost: "{key:Hint} mark the book that knows ({n} teja)"
+    noted: "The next step is noted in the Commonplace Book."
+    read_first: "The next step rests on a book not yet read. {key:Hint} marks it."
+    marked: "Marked: {book}, in {room}."
+    cost: "The next step costs {n} teja."
+    cost_book: "Marking the book costs {n} teja."
+    none: "Every step of this one is noted."
+    all_read: "You have read all this one rests on. Its next step can be noted."
+    no_book: "No book in the house holds what this one needs, yet."
+    nothing: "Nothing here waits on a hint."
+    hard: "No hints on Hard."
+  leads: "Leads"
+  lore: "Lore"
+  pinned: "Pinned Passages"
+  workings: "Workings"
+  leads_empty: "No leads yet. They come as you read."
+  lore_empty: "Nothing here yet. Read, and it fills."
+  pinned_empty: "Nothing pinned yet. Pin a passage while you read ({key:Pin})."
+  workings_empty: "No parts yet. Books teach them."
+  empty: "Nothing yet. Read, and it fills."
+  empty_hard: "Blank pages. Pin passages here while you read ({key:Pin})."
+  noted: "Noted in the Commonplace Book."
+  already: "Everything in it is already in your Commonplace Book."
+  pinned_msg: "Pinned: {passage}"
+  pinned_fallback: "a passage"
+
+run_info:
+  title: "The Run"
+  line: "The Run   {time}   {seed}{finished}"
+  finished: "   (finished)"
+  seed_none: "No seed: the house as built"
+  seed_set: "Set seed {seed}"
+  seed_random: "Random seed {seed}"
+  categories:
+    any: "Any%"
+    all_books: "All Books"
+    all_rooms: "All Rooms"
+    ending: "Ending: {ending}"
+    ending_none: "An ending: none tried yet"
+  category_line: "{category} · {difficulty} · {seed_kind} seed{ngplus}"
+  seed_kind_set: "set"
+  seed_kind_random: "random"
+  ngplus: " · NG+"
+  met: "+ "
+  missed: "- "
+  progress_books: "{n} / {total} books"
+  progress_rooms: "{n} / {total} rooms"
+  musings: "Pencil notes found: {n} / {total}"
+  splits: "Splits"
+  splits_none: "None yet. Each room restored is a split."
+  split_ending: "The ending"
+  hud_run: "RUN   {time}"
+  difficulty_lowest: "{difficulty}"
+  difficulty:
+    easy: "Easy"
+    normal: "Normal"
+    hard: "Hard"
+  replay_none: "Finish a run first: {key:Replay} plays its replay."
+
+pause:
+  title: "Paused"
+  buttons:
+    resume: "Resume"
+    settings: "Settings"
+    controls: "Controls"
+    save_quit: "Save and quit"
+  saved: "Saved. Close the tab to leave, or {key:Pause} to play on."
+  controls_title: "Controls"
+  controls:
+    - { keys: "{key:Forward} {key:StrafeLeft} {key:Back} {key:StrafeRight}", label: "walk" }
+    - { keys: "{key:Sprint}", label: "hurry" }
+    - { keys: "{key:Crouch}", label: "crouch" }
+    - { keys: "Mouse or arrow keys", label: "look" }
+    - { keys: "{key:Grab}", label: "take, place, kindle" }
+    - { keys: "{key:Drop}", label: "set down (hold to let go)" }
+    - { keys: "{key:Rotate} {key:RotateBack}", label: "turn the held book" }
+    - { keys: "{key:Read}", label: "read" }
+    - { keys: "{key:Pin}", label: "pin a passage" }
+    - { keys: "{key:Cast}", label: "cast" }
+    - { keys: "{key:NextSpell}", label: "next working" }
+    - { keys: "{key:NextVerb} {key:NextObject}", label: "choose a verb, a matter" }
+    - { keys: "{key:Compose}", label: "compose" }
+    - { keys: "{key:Bag}", label: "bag" }
+    - { keys: "{key:RunPanel}", label: "the run" }
+    - { keys: "{key:Journal}", label: "Commonplace Book" }
+    - { keys: "{key:Upgrade}", label: "upgrades" }
+    - { keys: "{key:Refine}", label: "crafting" }
+    - { keys: "{key:QuickSave}", label: "save" }
+    - { keys: "{key:QuickLoad}", label: "load" }
+    - { keys: "{key:Replay}", label: "watch the last run" }
+    - { keys: "{key:Pause}", label: "back" }
+
+settings:
+  title: "Settings"
+  rows:
+    master: "Master"
+    music: "Music"
+    effects: "Effects"
+    ambience: "Ambience"
+    gentle: "Gentle possession"
+    text: "Text speed"
+    footsteps: "Footsteps"
+  on: "On"
+  off: "Off"
+  text_values:
+    auto: "Auto"
+    auto_quick: "Auto (quick)"
+    normal: "Normal"
+    quick: "Quick"
+  help: "{key:Pause} back   Up Down choose   Left Right change"
+  gentle_on: "Gentle possession: a book tugs, but never takes your eyes or your feet."
+  gentle_off: "Possession as written: a book may move you for a moment."
+  difficulty_msg: "Difficulty: {difficulty}"
+
+bag_panel:
+  title: "The Satchel   {n} of {slots}"
+  keys: "[Up] [Down] choose   [Enter] {act}   {key:Bag} close"
+  put_in: "put the held book in"
+  take_out: "take it out"
+  no_bag: "You have no bag yet."
+  empty: "Empty."
+  too_big: "{thing} will not go in a bag."
+  full: "The bag is full ({slots})."
+  put: "Into the bag: {thing} ({n} of {slots})."
+  hands_full: "Your hands are full."
+
+upgrade_panel:
+  title: "Upgrades"
+  keys: "[Up] [Down] choose   [Enter] take   {key:Upgrade} close"
+  none: "No working you know has an upgrade yet."
+  row: "{spell}: {upgrade}   {cost}   ({state})"
+  free: "free"
+  ready: "ready"
+  taken: "taken"
+  needs: "needs an earlier one"
+  msg_needs: "That needs an earlier step of the tree."
+  msg_owned: "Already yours."
+  msg_cost: "{upgrade} costs more than you have."
+  msg_bought: "{spell}: {upgrade}."
+
+crafting_panel:
+  title: "Crafting"
+  keys: "[Enter] refine   {key:Refine} close"
+  keys_away: "{key:Refine} close"
+  refine: "Refine: {rate} teja into 1 pamor   (you have {teja} teja, {pamor} pamor)"
+  refine_away: "Teja is refined at the circulation desk, in the Vestibule."
+  desk_hover: "refine"
+  compose: "Compose: {verb} + {matter}"
+  compose_keys: "{key:NextVerb} a verb   {key:NextObject} a matter   {key:Compose} compose"
+  a_verb: "a verb"
+  a_matter: "a matter"
+  refine_short: "Refining {n} pamor takes {cost} teja."
+  refined: "You fold {cost} teja into {n} pamor."
+  no_materials: "You do not have the materials for that."
+  nothing: "Nothing here makes anything yet."
+
+spell_line:
+  cast: "{spell} (reach {reach} m)   {key:Cast} cast   {key:NextSpell} next"
+  upgrade: "{key:Upgrade} {upgrade}: {cost}"
+  compose: "Compose: {verb} + {matter}   {key:Compose}"
+  pick_verb: "{key:NextVerb} a verb"
+  pick_matter: "{key:NextObject} a matter"
+  dud: "The house does not answer."
+  found: "A working: {spell}."
+  found_untaught: "A working no book taught you: {spell}."
+  known: "You already know {spell}."
+  learn_part: "You learn a {kind}: {part}."
+
+credits:
+  title: "Manuscript Mastery"
+  roles:
+    - { role: "Design", name: "{name}" }
+    - { role: "Writing", name: "{name}" }
+    - { role: "Art", name: "{name}" }
+    - { role: "Audio", name: "{name}" }
+    - { role: "Engine", name: "{name}" }
+    - { role: "Game code", name: "{name}" }
+    - { role: "Playtesting", name: "{name}" }
+    - { role: "Special thanks", name: "{name}" }
+  closing: "Made with BlissEngine."
+
+endings:
+  title: "Endings"
+  note: "Each is tried in the Returns. Once the last shelf is filled, the next one tried is how the house turns."
+  hidden_name: "Not yet found"
+  write-back:
+    name: "Write back"
+    gallery: "Your last page, in green, laid in the ledger of returns for Flett to read."
+    beat:
+      card: "It came. (pencil, beside your page)"
+      hand: flett
+      text: "It came. Your hand. ‘Spine first.’"
+  hold-the-wheel:
+    name: "Hold the wheel"
+    gallery: "One moment held at the slot, finger and thumb on the page. Then you let go."
+    moment:
+      card: "Oh. There you are. (pencil)"
+      hand: flett
+      text: "Oh. There you are."
+    cup:
+      card: "The Clean Cup, Poured"
+      name: "Cup"
+      examine: "Tea in the clean cup, still warm. You didn't pour it."
+  turn-together:
+    name: "Turn together"
+    hidden: true
+    gallery: "All of yours beside all of Flett's, and the two hands go round together."
+    beat:
+      card: ""
+      hand: flett
+      text: "So this is where you’re from."
+  tried: "{ending}. Nothing turns until the last shelf of your wing is filled."
+  ready: "The last book is home. The house waits on the next ending you try."
+  turning: "Every book leaves its shelf, and the house goes dark."
+  turning_together: "The books lift, and the light holds."
+  finished: "{ending}. {time}  ({category})"
+  finished_none: "The library is complete. {time}  ({category})"
+  bridge:
+    note:
+      card: "Spine First (green note)"
+      hand: green
+      text: "Spine first. Always spine first."
+  ngplus:
+    name: "New Game Plus"
+    after_ending: "New Game Plus opens once an ending has been tried."
+    new_run: "New Game Plus, {seed_kind} seed {seed}."
+    new_run_plain: "A new game, {seed_kind} seed {seed}."
+
+title_menu:
+  rows:
+    continue: "Continue"
+    continue_note: "Day {day} · {season}"
+    new_game: "New Game"
+    new_game_plus: "New Game Plus"
+    new_game_plus_after_ending: "after an ending is tried"
+    join: "Join co-op"
+    settings: "Settings"
+    credits: "Credits"
+    quit: "Quit"
+  difficulty:
+    title: "Difficulty"
+    note: "Chosen once, for this house. It can't be changed later."
+    easy: { name: "Easy", line: "Your Commonplace Book notes each room for you. Hints are free." }
+    normal: { name: "Normal", line: "Your Commonplace Book notes each room for you. Hints cost teja." }
+    hard: { name: "Hard", line: "No hints. Your Commonplace Book holds only what you write." }

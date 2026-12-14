@@ -1,0 +1,80 @@
+schema: 2
+id: diary-of-a-clerk-of-the-tagus-pilots
+kind: book
+status: draft
+title: "Diary of a Clerk of the Tagus Pilots, October and November 1755"
+title_original: "Diário de um escrivão dos pilotos da barra do Tejo"
+spine: "QUARESMA"
+author: "Bento Quaresma, clerk to the pilots of the bar"
+date: { year: 1755, display: "Lisbon, 1755" }
+
+stratum: 2
+divergence: { year: 1755, point: "The Lisbon earthquake is predicted and the city emptied before it falls, and optimism wins the century’s argument." }
+class: 9
+division: 45
+mark: QUA
+form: ""
+
+language: portuguese
+physical:
+  dimensions_cm: [20, 14, 0.8]
+  mass_kg: 0.12
+  binding: "each part a thin book in limp sailcloth stiffened with tar and tied with a pilot’s lanyard, the paper ruled by hand; QUARESMA on a paper label, and the part number in arabic on a small plate at the head of the spine"
+  cover: "A thin book in sailcloth stiffened with black tar, cracked along the folds to show the pale canvas underneath, and smelling faintly of rope. A white lanyard of plaited cord is wound twice round it and finished in a neat seaman’s knot. A paper label pasted on the front, in a small upright clerk’s hand: Quaresma, 1755. A small plate at the head of the spine carries the part number."
+  condition: worn
+  colour: "tar black"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: chronicle-stacks
+tells: [imprint-wrong]
+
+text: |
+  12 October. Mestre Duarte says the bar is running wrong. The ebb comes half an hour late over the Cachopos and the sand has walked off the north shoal, which it does not do in October. I entered the *Santa Rita* brought in from Brazil and the Hamburg brig, and the fees. The Mestre stood on the steps at Belém a long while, smelling the river.
+
+  18 October. The water-sellers came to the pilots’ shed to complain that the fountain of El-Rei in Alfama has run cloudy for three days, and the wells behind it milky. They came to us because the Senate laughed at them. Mestre Duarte drank a cup of it and spat. He said the earth is drinking from the other end.
+
+  26 October. The pilots met in the shed at Belém to write to the Secretary of State. Mestre Duarte said the bar has run wrong a fortnight and the wells at Alfama are cloudy, and he would rather be laughed at by a minister than drowned by a river. I wrote the letter. Nobody laughed, which frightened me.
+
+  ---
+
+  28 October. An answer from the Secretary’s office, very quick. The Secretary will not argue with wells. He asks how many ships the pilots can bring into the river in three days and lay where the water is wide. Mestre Duarte said all of them. I wrote: all of them. The office sent back a list of every hull in the port.
+
+  30 October. It was cried in every parish that the city is to go on the ships on the eve of All Saints and stay aboard the feast day, and that every fire, oven and lamp in the houses is to be let out the night before. The bakers say it will ruin them. My landlady says it is the pilots’ fault, and that she has always said so.
+
+  31 October. All night the boats from the Ribeira. The pilots laid the ships up in the Mar da Palha, where the river is three leagues wide, and not near the bar or the new quay. I sat in the stern of the pilot-boat with the list and a lantern and ticked them. Nine hundred and four hulls. One dog would not come aboard.
+
+  ---
+
+  1 November. Cold bread on the decks at dawn, the whole city in the river in its best clothes, very quiet. A little before ten the earth moved. From the water we saw São Nicolau go, and the Mártires sink at one corner, and Santa Justa fall nearly all. Then the new quay went down into the Tagus whole, with nobody standing on it.
+
+  The same day. Then the river drew back off the mud until we saw the bottom of the Ribeira, and came again, and drew back, three times. The ships in the wide water rode it, as the Mestre had said they would. A ship at the bar would not have. I wrote the hour of each wave. My hand was not good. I have written them again here.
+
+  3 November. Ashore. The houses down, the streets full of stone, and no smoke anywhere, the fires having been let out. The parishes are counting, and so far every parish says none. The dog that would not come aboard was seen this morning in the Rossio, sitting on a fallen cornice, looking pleased with itself.
+
+  ---
+
+  10 November. The quarrel has begun. The Senate says the Secretary saved the city. The Secretary’s office says the Academy’s astronomers. A French gazette says it proves this is the best of all possible worlds. Mestre Duarte says it proves the wells, and has gone back to the bar, which is running right again, as if it had never thought otherwise.
+
+  20 November. The Secretary’s office has printed an account, very handsome, in which the warning came to the Secretary from *a committee of the river*. There is no committee of the river. There is a shed at Belém and seven pilots and me. I have the letter in my own hand, copied in this book on the twenty-sixth of October, and the office’s answer pinned to it.
+
+  30 November. Lisbon was saved, as everyone knows. Everyone knows who saved it, and no two of them agree. The pilots do not much care. I care, a little, because I wrote the letter, and I have written here that nobody laughed. The fountain of El-Rei runs clear. The dog will not leave the Rossio.
+
+  ---
+
+  5 December. The ships are being sent back to the quays that stand, a few each tide, so that the river is not left with one berth. Every hull that went out to the Mar da Palha owes the pilots’ fee for the double passage, and the Customs House asks whether the second passage was in the first. I have entered both in the fee-book and left the question to the Customs House, which has more clerks. The Mestre says the owners will pay in the spring, as they pay for everything.
+
+  9 December. The shed at Belém has lost its tiles to the earth and a third of its floor to the river, and the seven pilots sleep in it all the same, being unwilling to be anywhere else. A carpenter of Alcântara quoted us forty days. Mestre Duarte said the river would not wait forty days, and mended it himself with sail-cloth and pitch, and I held the ladder. We are dry, and the shed smells as the Mestre does.
+
+  16 December. The last parish has brought in its count, São Paulo, and it is the same as the rest. Santa Justa, where the roofs came down, has had its figures checked twice by the clerks of the Patriarch, who did not believe them, and has been told again: none. The bakers are back at their ovens and are no longer ruined. My landlady says it was the baker’s sense of ruin that saved the city, and has stopped blaming the pilots.
+
+  ---
+
+  24 December. There was no midnight mass in half the churches, the roofs being down, and the people heard it in the open at Belém under awnings of sail-cloth lent from the ships’ stores. Mestre Duarte stood at the back with his hat in his hands and said nothing against anyone. I lent an awning to the Mártires, who had asked for one, and had it returned folded.
+
+  3 January, 1756. A gentleman from the Secretary’s office came to the shed to ask whether the pilots would put their names to a short account of the warning, for the printed record. Mestre Duarte asked who would be named first. The gentleman said it would be arranged. We declined, civilly, all seven, and I was told to see him out, and did, and he took my copy of the letter with him by mistake. I have it back.
+
+  17 January. The dog in the Rossio has been given a name by the market-women, which is Cornija, after the cornice, and it takes bread from a stall at morning and from the Dominicans at noon. It still will not go near the quays, and it looks at the ships as a person looks at an old acquaintance who has once been right. I record this because it is the only entry in this book that nobody will dispute.
+
+  2 February, Candlemas. The bar is running right and the wells at Alfama are clear, and the Mestre has brought the first ship of the year in over the Cachopos without a word. This evening he asked what I would do with this book. I said I would keep it in the shed, in the chest with the fee-books, where no gazette would read it. He said that was what the river was for.

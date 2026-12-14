@@ -1,0 +1,29 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_BoxRoom_Heap",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.725,
+        0.21,
+        0.4
+      ],
+      "pos": [
+        0.025,
+        0.21,
+        0.05
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

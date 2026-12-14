@@ -1,0 +1,218 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_Bookcase_MusicRoom_3_Back",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.429538,
+        0.805,
+        0.016
+      ],
+      "pos": [
+        0.0,
+        1.045,
+        -0.016
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_MusicRoom_3_Plinth",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.429538,
+        0.12,
+        0.212076
+      ],
+      "pos": [
+        0.0,
+        0.12,
+        -0.212076
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_MusicRoom_3_Shelf0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.429538,
+        0.0125,
+        0.19261
+      ],
+      "pos": [
+        0.0,
+        0.2525,
+        -0.21261
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_MusicRoom_3_Shelf1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.429538,
+        0.0125,
+        0.19261
+      ],
+      "pos": [
+        0.0,
+        0.5975,
+        -0.21261
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_MusicRoom_3_Shelf2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.429538,
+        0.0125,
+        0.19261
+      ],
+      "pos": [
+        0.0,
+        0.9425,
+        -0.21261
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_MusicRoom_3_Shelf3",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.429538,
+        0.0125,
+        0.19261
+      ],
+      "pos": [
+        0.0,
+        1.249167,
+        -0.21261
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_MusicRoom_3_Shelf4",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.429538,
+        0.0125,
+        0.19261
+      ],
+      "pos": [
+        0.0,
+        1.555833,
+        -0.21261
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_MusicRoom_3_SideL",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.152357,
+        1.2,
+        0.507239
+      ],
+      "pos": [
+        0.581895,
+        1.2,
+        -0.507239
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_MusicRoom_3_SideR",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.152357,
+        1.2,
+        0.507422
+      ],
+      "pos": [
+        -0.581895,
+        1.2,
+        -0.507422
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_MusicRoom_3_Top",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.429538,
+        0.275,
+        0.220948
+      ],
+      "pos": [
+        0.0,
+        2.125,
+        -0.220948
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

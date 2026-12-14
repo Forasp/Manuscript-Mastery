@@ -1,0 +1,42 @@
+schema: 2
+id: the-card-at-the-centre
+kind: document
+status: draft
+review: [orcadian-reader]
+title: "The Card at the Centre"
+spine: ""
+author: "Morgan Flett, the Eleventh Keeper"
+date: { year: null, display: "the Margin, the last night" }
+home_slot: catalogue-hall.circle-centre
+carryable_in_pocket: true
+
+language: english
+physical:
+  dimensions_cm: [7.5, 12.5, 0.03]
+  mass_kg: 0.003
+  binding: "none: a single blank catalogue card from this hall’s drawers, buff, ruled in faint blue with one red rule at the head and a rod-hole punched at the foot; written on both sides in soft pencil, the lines pressed hard and running downhill; the house’s open-hand watermark in one corner"
+  cover: "A buff library catalogue card lying face up on bare floorboards, in the clear space at the centre of a ring of pale scrape-marks. The printed boxes for call number, author and title are empty. Below them, close lines of small upright pencil fill the card and run over onto the back; the last lines slope down to the right. Beside the card, a pencil stub worn to two inches, sharpened with a knife."
+  condition: sound
+  colour: "buff"
+
+length: fragment
+drop_cap: false
+yield: { read: 2, shelve: 0 }
+clues: [C-11]
+puzzles: [catalogue-hall.circle]
+room: catalogue-hall
+
+text: |
+  Night. Every clock says the thirteenth, so the hour is nobody’s. Wind none.
+
+  Every lamp in the house lit. Every book on its shelf: I went round at dusk, then put up the last.
+
+  Came here after, to the lectern, with the Catalogue open at its last page, to see it whole the once. Nobody has, that I know of.
+
+  Then the hall turned under me. Every case in it came along the floor to the lectern, all at once, as if it had been called, and leaned in.
+
+  Then everything came down. This room, then the next, then room after room through the house. I stood here and heard it go.
+
+  That is the library finished.
+
+  Going home, to wait.

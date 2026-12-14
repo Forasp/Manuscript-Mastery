@@ -1,0 +1,85 @@
+{
+ "name": "SM_Bookcase_MusicRoom_2_Oversize",
+ "width": 1.71,
+ "height": 2.397,
+ "depth": 0.702,
+ "tris": 2472,
+ "opening": [
+  -0.431,
+  0.449
+ ],
+ "covers_oversize": true,
+ "rail_height": null,
+ "rows": [
+  {
+   "row": 0,
+   "kind": "shelf",
+   "form": "f",
+   "clear": 0.44,
+   "depth": 0.4152,
+   "width": 0.88,
+   "slot_pitch": 0.072,
+   "slots": 12,
+   "x0": -0.4315,
+   "z": 0.175,
+   "y": -0.4472
+  },
+  {
+   "row": 1,
+   "kind": "shelf",
+   "form": "f",
+   "clear": 0.44,
+   "depth": 0.4152,
+   "width": 0.88,
+   "slot_pitch": 0.072,
+   "slots": 12,
+   "x0": -0.4315,
+   "z": 0.64,
+   "y": -0.4472
+  },
+  {
+   "row": 2,
+   "kind": "shelf",
+   "form": "t",
+   "clear": 0.2433,
+   "depth": 0.4152,
+   "width": 0.88,
+   "slot_pitch": 0.036,
+   "slots": 24,
+   "x0": -0.4315,
+   "z": 1.105,
+   "y": -0.4472
+  },
+  {
+   "row": 3,
+   "kind": "shelf",
+   "form": "t",
+   "clear": 0.2433,
+   "depth": 0.4152,
+   "width": 0.88,
+   "slot_pitch": 0.036,
+   "slots": 24,
+   "x0": -0.4315,
+   "z": 1.3733,
+   "y": -0.4472
+  },
+  {
+   "row": 4,
+   "kind": "shelf",
+   "form": "t",
+   "clear": 0.2433,
+   "depth": 0.4152,
+   "width": 0.88,
+   "slot_pitch": 0.036,
+   "slots": 24,
+   "x0": -0.4315,
+   "z": 1.6417,
+   "y": -0.4472
+  }
+ ],
+ "slots_total": 96,
+ "slots_per_m": 56.1,
+ "back_finished": true,
+ "carcass_depth": 0.427,
+ "collider_depth": 0.667
+}

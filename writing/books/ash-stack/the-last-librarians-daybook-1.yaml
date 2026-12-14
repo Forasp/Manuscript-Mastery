@@ -1,0 +1,76 @@
+schema: 2
+id: the-last-librarians-daybook-1
+kind: book
+status: draft
+title: "The Daybook of the Last Librarians, Part I"
+spine: "DAYBOOK"
+author: "The Last Librarians"
+date: { year: 1145, display: "the lower town, the 1,186th to the 1,193rd years of the Fire" }
+
+stratum: 4
+class: 9
+division: 45
+mark: DAY
+form: ""
+
+language: pyre-script
+physical:
+  dimensions_cm: [22, 15, 0.6]
+  mass_kg: 0.09
+  binding: "the first of three thin daybooks of thin brown paper, sewn into a wrapper of stiff dun card cut down from the cover of an older edition of the Librarians’ catalogue, its lettered title and a struck edition number showing on the inside; DAYBOOK written on the spine in a small square hand; the wrapper charred black along the edges and smouldering at the corners, the card glowing where it is creased"
+  cover: "A thin daybook in a wrapper of stiff, dun-coloured card, plainly cut down from the cover of something much bigger: an old lettered title runs off one edge of it and is lost in the char. DAYBOOK is written down the spine in a small, square, careful hand. Every edge is charred black, the corners smoulder, and where the card is creased a dull red glow runs along the fold and a thread of smoke lifts from it."
+  condition: worn
+  colour: "dun"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: hot
+    trigger: carry
+    ends: counter:douse
+    note: "Thin as it is, the hand lets go of it at once, and it lies where it falls. Douse it, and it can be carried."
+yield: { read: 3, shelve: 1 }
+set: { id: the-last-librarians-daybook, index: 1, of: 3 }
+room: ash-stack
+tells: [hot]
+
+text: |
+  **The Daybook of the Last Librarians.** The first book, from the one thousand one hundred and eighty-sixth year of the Fire. Written a month to each of us, in whatever hand has the ink that month: where we met, where we asked, what we were told, and what we struck.
+
+  The one thousand one hundred and eighty-sixth year, the month of the high river. We are nine. We met in the dyer’s loft, which is dry, and went through the fortieth edition entry by entry, as every year. Two to strike: the riddles, given at the Hall in the spring; the harbour dues of Ostia, given. Our work this month: the cooper’s street, door by door.
+
+  The cooper’s street, every door, through the rest of the month. At the fourth, a woman told us her father had a book of the boundaries of the canal fields, and that it went in when she was a girl. It was never on the leaf, so there is nothing to strike. We wrote it here, with the year she gave. To know what there was is part of knowing what there is.
+
+  *Another hand.* The month of the first figs. A clerk came down from the upper city, as every year at this season, for a fair copy of the fortieth edition. He waited in the dyer’s yard while it was made, among the vats, and was civil about the smell. He asked how many we are. We told him nine. He wrote that down as well, and thanked us, and went back up the hill.
+
+  The year following, the month of sowing. The dyer’s street, door by door. At the dyer’s own house his wife gave each of us a bowl of lentils and said her husband had never owned a book in his life, only a pattern for every colour, which he keeps in his head and she keeps in a knot of thread. We have written that down. There is nothing to strike. We ate the lentils.
+
+  *Another hand.* The month of the harvest. The canal bank below the cooper’s street, house by house. At one door a boy of nine stood with a slate on which he had written, in a good hand, the name of every boat on the canal. He asked if we wanted the boats as well. We wrote down that the boats are with him, and thanked him, and he went red to the ears.
+
+  The one thousand one hundred and eighty-eighth year, the month of sowing. Our eldest says that when she first came to the Librarians, a girl of fourteen, the edition then in use filled a quire, and going through it took every meeting of a month. This year it took an afternoon. We were glad of the rest of the day, and sorry to be.
+
+  *Another hand.* A week of rain in the month of the first figs. The meeting was held under the cooper’s awning, and we went through the leaf by the lamp, entry by entry, with the rain on the barrels like a long applause. Nobody struck anything. The leaf is shorter than the awning.
+
+  *Another hand.* The month of the harvest. Asked at every stable from the cooper’s street to the ferry after a book of remedies for horses, which the old ostlers remember and the leaf never had. Nobody has it now. Nothing to strike. The horses of the lower town go on much as before.
+
+  The one thousand one hundred and eighty-ninth year. The tanner’s brother has gone to his daughter’s at Fig Landing, where there is a room for him with no stairs to it. He took nothing of ours. There is nothing of ours to take: the Librarians keep nobody’s books and never have, only the knowledge of where the books are. Two of us walked him to the boat.
+
+  The month of the harvest, the same year. Without the tanner’s brother we have a bench with a gap in it, and nobody quite likes to sit there. Our eldest at last sat in it, and said that if it was to be empty it might as well be warm. After that we took it in turns.
+
+  The one thousand one hundred and ninetieth year, the month of the high river. The dyer needs his loft for the drying, and asked us kindly to find another. The cooper’s widow, whose street we walked four years ago, has given us her back room on the first day of each month, with a lamp, and will take nothing for the oil. It smells of shavings. We prefer it to the vats.
+
+  The month of sowing. The first meeting in the cooper’s back room. The widow had set out cups for the whole of the bench, which was more than the bench. She took the extra away without a word, and poured, and we went through the leaf with our hands round the cups, and the room smelt of shavings.
+
+  *Another hand.* The month of the first figs. Out to the villages of the near bank, two by two. An old man at the ferry told us his grandmother had a book of fables with pictures in it, long since gone in. Then he told us three of the fables, standing in the road, with all the voices. We have written down that the fables are with him. Nothing to strike.
+
+  The one thousand one hundred and ninety-first year. The clerk who came for the fair copy was a new one, young, and asked what the Librarians are for. We said: to know what there is. He said the Throne knows what there is. We said that was another kind of knowing. He wrote that down too, and then asked if he might sit, and sat with us until the lamp wanted filling.
+
+  The month of the harvest. We walked the canal side again, where the potters’ wall meets the weavers’. Nobody was at home, and we left a chalk cross on the doorpost, no more, as the Librarians always have, so that the next pair do not knock twice. It was still there when we passed again at the month’s end, a little blurred, and somebody had drawn a smaller cross beside it, in a child’s hand. We did not rub it out.
+
+  The one thousand one hundred and ninety-second year. Our eldest has stopped coming down to the cooper’s back room; the cold gets into her knees. On meeting days we go up to her instead and read her the leaf, entry by entry. She has the titles off before we reach them, and corrects our dates, and is mostly right.
+
+  *Another hand.* The month of the harvest. Our eldest corrected, from her chair, the year in which the Librarians first met in the dyer’s loft; we had it wrong by a year in the first pages of this daybook. She was right, and we have put the true year beside the false, and left both.
+
+  *Another hand.* The month of the first figs. The young copyist brought the fortieth edition to the meeting written out in the copyists’ hall’s round hand, which is very beautiful, and far harder to read. Only our eldest could read it, having the titles by heart already. She read it aloud to the rest of us, entry by entry, and said it was the handsomest leaf she had ever heard.
+
+  The one thousand one hundred and ninety-third year, the month of the harvest. We are six. The weaver has gone to her sons in the provinces, for the dry air, and the young copyist goes up to the copyists’ hall each day now and has no evenings. Our work for the next year: the potters’ street, and the far side of the canal, door by door.

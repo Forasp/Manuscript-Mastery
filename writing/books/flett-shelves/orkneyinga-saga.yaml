@@ -1,0 +1,77 @@
+schema: 2
+id: orkneyinga-saga
+kind: book
+status: draft
+review: [orcadian-reader]
+title: "The Orkneyinga Saga"
+title_original: "Orkneyinga saga"
+spine: "1913 · THE ORKNEYINGA SAGA"
+author: "Anonymous"
+date: { year: 1200, approx: true, display: "Iceland, c. 1200; this translation Edinburgh, 1873" }
+shelf_year: 1913
+
+stratum: 0
+class: 9
+division: 20
+mark: ORK
+form: ""
+
+language: old-norse
+physical:
+  dimensions_cm: [22, 14.5, 3.5]
+  mass_kg: 0.6
+  binding: "a house fair copy: plain sea-grey cloth over boards, the open-hand watermark in every leaf; set page for page as the Edinburgh octavo of 1873 was, with its notes at the foot of the page and its folding map of the islands copied in fine line; one pencil note in a margin, added in the house"
+  cover: "A thick, plain board in sea-grey cloth, new, with square sharp corners. Stamped in small plain capitals: THE ORKNEYINGA SAGA. Below, smaller: TRANSLATED FROM THE ICELANDIC. At the foot of the spine, larger than the rest, the year it came to M. Flett: 1913. The title page inside keeps the true imprint: Edinburgh, 1873."
+  condition: pristine
+  colour: "sea grey"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: flett-shelves
+tells: [imprint-checks]
+source:
+  edition: "The Orkneyinga Saga, translated from the Icelandic by Jón A. Hjaltalín and Gilbert Goudie, edited, with notes and introduction, by Joseph Anderson (Edinburgh: Edmonston and Douglas, 1873), first edition, chapters LIX and LXII–LXV, pp. 91, 97 and 99–102; read from the Internet Archive scan (Cleveland Public Library copy, digitised by Google) and its OCR, every page of the excerpt checked against the page images."
+  url: "https://archive.org/details/orkneyingasaga00goudgoog"
+  licence: public-domain
+  translator: "Jón A. Hjaltalín (d. 1908) and Gilbert Goudie (d. 1918); editor Joseph Anderson (d. 1916)"
+
+text: |
+  *The Orkneyinga Saga. Translated from the Icelandic by Jón A. Hjaltalín and Gilbert Goudie. Edinburgh, 1873.*
+
+  ## Chapter LIX. Earl Rögnvald’s Plans.
+
+  […] It was now resolved to make a beacon in Fridarey (Fair Isle), which should be lighted if enemies were seen coming from Hjaltland. Another beacon was made in Rínarsey (North Ronaldsay), and others in some other islands also, so that they might be seen all over the Islands. Thorstein, the son of Hávard, Gunni’s son, was to have charge of that on Rínarsey; his brother Magnus of the one in Sandey; Kugi of that in Westrey; and Sigurd, at Westness, of the one in Rólfsey. […]
+
+  ## Chapter LXI. Of Earl Paul.
+
+  […] When the spring advanced, Earl Paul had beacons kept up in Fridarey (Fair Isle) and Rínarsey (North Ronaldsay), and almost all the Islands, so that each could be seen from the other. A man named Dagfinn, Hlödver’s son, an active fellow who had a farm in Fridarey, was to keep that beacon, and light it if an army were seen coming from Hjaltland.
+
+  ---
+
+  ## Chapter LXIII. Of Kol and Uni.
+
+  […] Shortly after, Kol had many small boats made ready, and directed their course to the Orkneys. No chiefs took part in this expedition except Kol. When they had gone so far that they thought they could be seen from Fridarey, Kol had the sails spread on all the boats, but ordered his men to row backwards, in order that their speed might be as slow as possible, although the wind was right astern. The sails were at first hauled to the middle of the masts only, but afterwards higher, as if they were coming nearer to the island.
+
+  […] So when the beacon in Fridarey was seen, Thorstein, Ragna’s son, lighted the beacon in Rínarsey; then the beacons were lighted one after another in all the Islands, and all the Bœndr went to the Earl, and there was a great gathering of men.
+
+  When Kol saw the beacon burning, he ordered his men to turn back, saying that this would now cause dissensions among their enemies. This done, Kol went back to Hjaltland, and said to Uni that he should now carry out his scheme.
+
+  Uni took with him three Hjaltlanders, and they took a six-oared boat, some provisions, and fishing tackle. They went to Fridarey. […] He took a house there, but his sons went out fishing, and he stayed at home himself and took care of the fish they caught. He entered into conversation with the men of the island, and became familiar with them, and was well liked.
+
+  ---
+
+  ## Chapter LXIV. Of the Orkneymen.
+
+  When Dagfinn had lighted the beacon, he went to Earl Paul, as has been mentioned before. […] A watch was kept for Rögnvald’s movements, and it was thought strange that he nowhere appeared. Still the troops were kept together for three days. Then the Islanders began to murmur, saying that it was great foolishness to light beacons when fishermen were seen in their boats.
+
+  Thorstein, Ragna’s son, was blamed for having lighted the beacon in Rínarsey. He replied that he could do nothing but light his beacon when he saw the blaze in Fridarey, and said that this had all happened through Dagfinn. […]
+
+  A man by name Eirik was now appointed to take charge of the beacon in Fridarey. When Uni had stopped there a short time, he came to Eirik, and said: “Would you like me to take care of the beacon; I have nothing else to do, and can give it my undivided attention.” Eirik accepted his offer, and when no one was near Uni poured water over it, and made it so wet that it could not be lighted.
+
+  ## Chapter LXV. The Beacons of the Orkneys Destroyed.
+
+  […] No beacons could be lighted, for when the sails were seen from Fridarey, Eirik prepared to go to Earl Paul, and sent a man to Uni to light the beacon, but when he came there Uni was away. When the man tried to light the beacon himself, it was so wet that it would not burn. When Eirik heard this, he knew what was the matter, and went to Earl Paul and told him.
+marginalia:
+  - hand: flett
+    after_paragraph: 13
+    text: "Thorstein lit for fishing boats and was blamed for it. Light it anyway. Nobody thanks you for a dark night."

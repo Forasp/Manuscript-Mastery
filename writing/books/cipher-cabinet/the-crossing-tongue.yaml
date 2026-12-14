@@ -1,0 +1,81 @@
+schema: 2
+id: the-crossing-tongue
+kind: book
+status: draft
+title: "The Crossing Tongue: Rules Made So That Our Speech Will Still Be Understood at Landfall"
+spine: "CROSSING"
+author: "the Speech Committee of the Long Patience"
+date: { year: 2219, display: "the ship Long Patience, in transit, ship-year 64 (2219)" }
+
+stratum: 3
+divergence: { year: 2071, point: "The first slow ships leave for the stars with a library aboard, which must last the crossing." }
+class: 4
+division: 90
+mark: CRO
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [20, 13, 0.8]
+  mass_kg: 0.12
+  binding: "each part a thin book with leaves of pale grown film that hold their print as a faint warm glow, in covers of soft charcoal cloth woven from the ship’s cold-thread; CROSSING in pale gold on the spine, and the part number in arabic on a small plate at the head of the spine"
+  cover: "Soft charcoal cloth with a fine close weave that tightens a little when the book is cold, so the covers feel firmer in a chilly room than in a warm one. No decoration but the Speech Committee’s small mark pressed into the front, an open mouth drawn as a simple curve inside a circle like a porthole. The page edges give off a faint warm amber glow in shadow. CROSSING in pale gold on the spine, and a small plate at its head with the part number."
+  condition: pristine
+  colour: "charcoal"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: cipher-cabinet
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  *Rules of the Crossing Tongue, adopted by the Speech Committee of the Long Patience in ship-year 64, with the Committee’s notes; to be taught in the Schoolroom beside the ship’s own speech, which nobody can stop and the Committee does not try to.*
+
+  *Why.* The library aboard was written in the tongue of the world we left. Our grandparents spoke it. We speak it already with a difference: the Schoolroom reports that the children find the old novels quaint and the old manuals rude. By landfall, a hundred and forty years and more by any estimate, the drift will have run on for six generations.
+
+  The library will not drift. It will still be in the old tongue, and somebody at landfall must still be able to read it. Hence the crossing tongue: a speech fixed now, on the library’s own words, to be learned by every child as a second speech, the way children of the old world learned the language of their laws.
+
+  ---
+
+  *Rule 1.* The crossing tongue has no new words. Every word in it is found in a book of the library written before departure. A word the ship has made since, however useful, belongs to the ship’s speech and stays there. The children call this the rule of the dead. The Committee prefers the rule of the shelves.
+
+  *Rule 2.* No word changes its meaning. The ship’s speech now uses the old word for weather for the hour the hull cools. In the crossing tongue it means weather, and only weather, though nobody aboard has seen any. The Schoolroom teaches it with pictures. The children are unconvinced by rain.
+
+  *Rule 3.* Every word is spelled as the library spells it, including the spellings the Committee thinks absurd. The ship’s speech has begun to drop letters that nobody now sounds, and the Schoolroom has asked that the crossing tongue do the same. The Committee has refused, on the ground that a silent letter is a button on a dead man’s coat: it does nothing, and the coat is not the same without it.
+
+  *Rule 4.* The grammar is the library’s grammar, frozen at departure, with all its awkward corners. Where the ship’s speech has smoothed a corner off, the crossing tongue keeps the corner. The Committee is aware that this makes the crossing tongue harder. It is meant to be learned, not caught.
+
+  *Rule 5.* The sounds are those of the recorded voices, of which the library holds forty hours, made before departure by readers whose names are kept. Where two voices differ, the Committee follows the elder. The children listen to them in the Schoolroom for an hour each morning, and report that the dead have a very odd way with the letter r, and that they would like to ask them why.
+
+  *Rule 6.* Sayings are taught as sayings, with their occasion. The library has a great many about birds, and the Schoolroom must first explain what a bird was. The class of ship-year 63 has learned that the early one catches the worm, and has asked, with some justice, what the worm did to deserve it.
+
+  *Rule 8.* Every place-name is kept as the library writes it, though no one aboard will see any of the places. The children learn the names of rivers as their grandparents learned the names of saints, in order and with the dates, and with the same slight doubt whether it is polite to ask what any of them were for. The Committee finds this the easiest of its rules to teach and the hardest to explain.
+
+  *Of the examination.* At fourteen a child reads aloud a page of the library, chosen by lot, before a parent who is not permitted to correct. The page may be a novel, a regulation or a table of tides on a sea nobody has seen. It is marked on accuracy and not on understanding, which the Committee has been told is backwards, and holds to be exactly the point.
+
+  ---
+
+  *Rule 9.* No new word for the dark. We have enough. The children of Deck Three have made a new one this year, short and rather beautiful, for the dark between the stars as against the dark of a cabin. The Committee has struck it from the crossing tongue. The Committee uses it at home.
+
+  *Of the class of ship-year 62.* That class refuses to speak the crossing tongue. It says the tongue is for the dead and the not-yet-born, and they are neither. Their teacher reports that they refuse in excellent crossing tongue, every sentence of it correct, and has entered it in the register as a pass.
+
+  *Of the old speakers.* There are eleven aboard who were born before departure, and are the last who have heard the old tongue spoken as a living thing. Their speech is already the ship’s speech with a difference, and the Committee has asked them to read the first lesson aloud each term. They do it kindly, and then ask if they may sit down, and say that it is the only tongue they ever knew that made them feel old.
+
+  *Of our neighbours.* The Letter Committee across the corridor has kept the ship’s letters still for forty years, and has offered advice. The Speech Committee thanks it. Letters are easier. A letter does not go home at the end of the day and talk to its parents, and come back in the morning with a new word for the dark.
+
+  *Of the joke.* The Schoolroom reports that the old comic novels are the hardest to teach, since a joke that needs four notes is a lecture. The children laugh at the notes instead, which is not what the authors intended, and which the Committee has decided is a kind of reading. A set of the notes, in the crossing tongue, is being prepared by the senior class, who have asked to be paid in sugar.
+
+  *Of the song.* The class of ship-year 63 asked that one song be sung in the crossing tongue at the anniversary supper. The Committee consented, and chose it from the library with great care. The children sang it correctly, and stopped at the end of the second verse, the library’s copy having no third. Several of the parents wept, and the Committee has not been able to find out whether it was the song or the ending.
+
+  ---
+
+  *Motion before the Committee, ship-year 64.* That the crossing tongue be let drift a little after all: by one new word in each generation, chosen by the Schoolroom, so that the children at landfall shall find a word of their own grandparents in it, as well as the words of the dead.
+
+  *Against:* a tongue that drifts a little drifts. *For:* a tongue that does not drift at all is not spoken, only kept, like the seed stores. The convener observed that the library itself was written by people who let their tongue drift for a thousand years, and read one another perfectly well.
+
+  The motion is carried, by a narrow vote. The first word will be chosen in ship-year 65. The Committee has not been told which word the Schoolroom means to choose. It has a fair idea. It has already stopped striking it out.
+variants:
+  - paragraph: 12
+    text: |
+      *Rule 9.* No new word for the dark. We have enough. The children of Deck Five have made a new one this year, short and rather beautiful, for the dark between the stars as against the dark of a cabin. The Committee has struck it from the crossing tongue. The Committee uses it at home.

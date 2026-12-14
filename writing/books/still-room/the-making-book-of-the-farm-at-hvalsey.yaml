@@ -1,0 +1,76 @@
+schema: 2
+id: the-making-book-of-the-farm-at-hvalsey
+kind: book
+status: draft
+title: "The Making-Book of the Farm at Hvalsey, Kept by Its Mistress"
+title_original: "Verkabók á Hvalsey"
+spine: "VERKABOK"
+author: "Ásdís Þorvaldsdóttir, mistress of the farm at Hvalsey"
+date: { year: 1695, display: "Hvalsey, Greenland, 1695" }
+
+stratum: 2
+divergence: { year: 1408, point: "The Norse of Greenland are not abandoned, and the Eastern Settlement still ships walrus ivory to Bergen." }
+class: 6
+division: 0
+mark: THO
+form: ""
+
+language: old-norse
+physical:
+  dimensions_cm: [16, 11, 1.6]
+  mass_kg: 0.3
+  binding: "eighteen small books in sealskin over thin driftwood boards, sewn with sinew, each closed by a soapstone toggle on a thong; VERKABOK cut into the spine, and the part number in arabic on a small bone plate at the head of the spine"
+  cover: "Short-haired sealskin, dark brown dappled with grey, stretched over boards so thin that the grain of the driftwood shows through as faint ridges. The skin is worn bald at the corners and along the fore-edge where a hand has held it. A thong wraps round the book and closes on a little grey-green toggle of soapstone, polished smooth with use. The title is cut, not tooled, into the skin of the spine."
+  condition: worn
+  colour: "dark seal brown"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: still-room
+tells: [imprint-wrong]
+
+text: |
+  *The making-book of the farm at Hvalsey, kept by Ásdís Þorvaldsdóttir, its mistress, since the farm came to me at my father’s death, in the year 1695.* What this house makes, and of what, and which of it the steward will take against the rent. The Bergen ship brings little, and iron dearest of all, so we make the rest.
+
+  A lamp of soapstone. Find the vein above the sheepfold where it is softest and cut the block with an old knife, never a good one. Hollow it with the bone gouge, leaving the lip thick. Fill it with seal oil and lay a moss wick. The first filling it drinks; after that it burns.
+
+  A pot of soapstone is cut the same way, but larger, with more patience, and the walls left two fingers thick so that it will stand the fire. My grandmother’s pot has been on this hearth sixty years. When it split at last she sewed it through with walrus hide, and it cooked another twenty. It is cooking now.
+
+  Salt, which the Bergen ship brings by the barrel and the Company sells dear, we make for ourselves when the barrel is empty, boiling down sea-water in the big pot on the shore until it is a grey crust, scraped off with a shell. It is bitter and full of the sea’s dirt. It keeps the meat as well as any, and the steward says he can tell the difference, and I say so can the meat.
+
+  ---
+
+  Rope of walrus hide. One hide, cut round and round from the shoulder in a single strap as long as the hall, then stretched between two posts in the yard and twisted with a stick through it every morning for a month. Bergen pays for it in iron, because no rope of hemp holds so well in salt water.
+
+  The steward came over from Garðar at midsummer with the Company’s roll and read our rent aloud in the doorway: two tusks, or their worth. I said this house had no men to send north this year. He said the roll did not ask who went. I gave him the rope instead, forty fathoms, and he wrote it down as a tusk and a half.
+
+  Needles of bone. A bird’s wing-bone for the fine ones, a sheep’s shin for the heavy ones that go through sealskin, scraped on the whetstone and the eye drilled with the bow-drill my father made. A good needle is the length of the middle finger. The girls lose them in the floor straw. I make them faster than they lose them, most years.
+
+  Fish-hooks, of bone, in the shape of a small crook with a barb cut by the same knife as the needle. A line of twisted sinew, soaked and rubbed with seal fat, which does not rot in the water as hemp does. The boys fish through the ice from midwinter, in a hole kept open with a pick, and bring in char and small cod and once, in my father’s time, a halibut as long as the bench.
+
+  ---
+
+  Combs, of antler or walrus bone, cut from a slab with the fine saw that the smith at Garðar keeps for the purpose and lends for a cheese. The teeth are cut one at a time. A girl who can cut forty teeth without breaking one may marry whom she likes. That is my mother’s rule, and I have kept it.
+
+  Bowls of driftwood. The wood comes in on the ice from the east, from no forest anyone has seen, and lies bleached on the beach at the fjord mouth like the bones of something. Whoever finds a log puts a stone on it. The children bring me the knotted pieces, because a knot turned on the lathe makes a bowl that will not split.
+
+  Spoons of sheep-horn, softened a day in hot water, then pressed flat in a wooden form and shaved with the small knife. Nothing is wasted of a sheep: the skin goes to the bags, the horn to the table, the bones to the needles, and the rest to the pot. A spoon polished with fat by use turns the colour of honey, and a child will know its own from all the others by the chewing on the end of it.
+
+  Sealskin. The skins are scraped, soaked in the tub that nobody likes to stand near, and worked soft over the knee all the dark months by whoever is sitting by the lamp, which is everybody. Boots, bags, a new bellows for the Garðar smithy, a bag for the priest. The Company takes them by the bale and pays in meal.
+
+  A sledge, of driftwood, with runners shod in strips of walrus jaw and the joints lashed with hide, not nailed. Iron is too dear to be used on anything that will bend. A good sledge will take two people and a seal over the snow of the fjord, and will break its back on the first rock. We make another every winter and keep the old one for the fold-gate.
+
+  Floats for the hunters’ lines, made of a seal skinned whole through the neck, blown up through a bone tube, and tied. A man hangs one on each harpoon line, so that the beast tires itself against the air. The children are not to blow them. They do, and are heard from the next fjord, and the floats are better for it, being tested.
+
+  ---
+
+  The ship came into the fjord on the twelfth of August, late, and the steward came with it to Hvalsey to see the rope loaded. He said the shipmaster had called it the best rope in the Settlement. I asked him to write that down as well. He said the roll has no column for praise. I said this farm would keep one, then, and here it is.
+
+  Of the tusks. We make nothing of a whole tusk, for the roll wants it whole and the Bergen merchants want it whole, but the ends and the broken ones come back to the house, and my daughter has cut from them these winters a set of gaming men for the board: kings, and bishops, and a row of little men with round faces. The faces are all one face. She says it is the only face she knows how to cut.
+
+  What the steward will take against the rent, set down so that my daughter need not argue it again: rope, at a tusk and a half for forty fathoms; sealskins, at four to a tusk; soapstone pots, if they are large; combs, never, for he says the ladies of Bergen prefer tortoiseshell. They have never seen ours.
+
+  A cheese of ewe’s milk, pressed under a flat stone in a bowl of driftwood, and turned and salted each morning for a month. The steward will not take cheese. He says the roll has no column for it, and that cheese does not travel. It is the one thing we make that we keep, and the Bergen ship’s mate asks for it first and pays for it in tobacco, behind the byre, so that the steward need not see.
+
+  Midwinter. The day is four hours long. The pot is on the hearth and the lamp is filled, and next year’s rope is stretching in the yard under the snow and will be ready by the thaw. The steward’s roll says what this house owes. This book says what it made. I read them both by the same lamp, and this one is longer.

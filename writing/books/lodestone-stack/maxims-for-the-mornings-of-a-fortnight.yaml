@@ -1,0 +1,86 @@
+schema: 2
+id: maxims-for-the-mornings-of-a-fortnight
+kind: book
+status: draft
+title: "Maxims for the Mornings of a Fortnight, to Be Read on Rising"
+spine: "MAXIMS"
+author: "a Schoolmaster of Islington"
+date: { year: 1793, display: "London, 1793" }
+
+stratum: 4
+class: 1
+division: 20
+mark: MAX
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [10, 9, 1.2]
+  mass_kg: 0.07
+  binding: "a very small square book in the regulation dark blue cloth, the corners rubbed round from a waistcoat pocket; a brass compass-rose let into the front board with its north-by-east point picked out bright; MAXIMS in gilt on the spine; the spine faintly magnetic, filings clinging along it in a fine fern; the part number in arabic on a small plate at the head of the spine"
+  cover: "A little square pocket book in dark blue cloth, its corners worn round and soft from years in a waistcoat pocket. A brass compass-rose no bigger than a button is let into the front board, its north-by-east point picked out bright. MAXIMS in small gilt letters on the spine, where fine iron filings cling in a fern."
+  condition: worn
+  colour: "dark blue"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: possesses
+    trigger: carry
+    ends: counter:quell
+    note: "It has a small thing for you to do before breakfast. Quelled, it is a pocket book of maxims."
+yield: { read: 2, shelve: 1 }
+room: lodestone-stack
+found_in: still-room
+tells: [possesses]
+
+text: |
+  **Maxims for the Mornings of a Fortnight.** *To be read on rising, and done before breakfast.*
+
+  *To the reader.* Keep this little book on the table by your bed, and take it up before you have spoken to anyone. Read the maxim for the day, and no other. Do not read ahead, for tomorrow’s will be there tomorrow. When you have done it, shut the book and begin your day.
+
+  *Of the book.* It is made small to go in a waistcoat pocket, and to be taken to the inn, the counting-house or the sick-room. Keep it dry, and keep the corners from the fire. A book that is used is the better for it, and a book that is used on rising is the best of all. Read it sitting up, with your feet on the floor.
+
+  **Monday.** Fold your nightshirt before you wash. Now wash.
+
+  **Tuesday.** Speak first to the maid, and kindly.
+
+  **Wednesday.** Be content with the weather, whatever it is.
+
+  **Thursday.** Answer a letter the day it comes.
+
+  **Friday.** Brush your coat, then your hat. Good.
+
+  **Saturday.** Eat your bread slowly. There is enough.
+
+  **Sunday.** Sit straight at breakfast. Thank the cook.
+
+  *A word upon the first week.* The first seven mornings are for the person, the coat, the table and the hand. Do them in the order that they come, and do not exchange one for another. The nightshirt on Monday is not less than the letter on Thursday, for a house is built of small things well placed. You will find by Sunday that your day begins by itself.
+
+  *Of the maid.* The maids of the house have the same little book, with “the master” for “the maid” in the Tuesday. If the maid is out, speak first to the cook, and kindly. If there is neither, speak first to the first neighbour you meet, and say good morning. Whoever is spoken to first will remember it, and be glad.
+
+  **Second Monday.** Wind the clock before anyone asks you.
+
+  **Second Tuesday.** Leave the glass once you are tidy.
+
+  **Second Wednesday.** Smile at the first person you meet.
+
+  **Second Thursday.** Put on the left boot first.
+
+  **Second Friday.** Say good morning to the household by name.
+
+  **Second Saturday.** Eat what is set before you, and praise it.
+
+  **Second Sunday.** Be pleased with the fortnight. The schoolmaster is pleased with you.
+
+  *If the maxim cannot be done.* If the maid is out, speak to the cook. If no letter has come, write one. If the clock is already wound, thank whoever wound it, and the maxim is then done for you. Never leave a maxim undone; there is always something nearby that is its neighbour.
+
+  *Of children.* A child reads the maxim aloud with its mother or its master, and does it first, and is praised. A child that is praised in the morning is tidy by noon. Let the youngest fold what it can fold, and the eldest wind the clock on the second Monday. Nobody is too small to be pleased with the fortnight.
+
+  *Of travelling.* If you are from home, read the maxim at the inn, and do it at the inn. The landlord will not mind a nightshirt folded, or the maid spoken to first and kindly. Do the Sunday at whatever table is set, and thank whoever is the cook. The fortnight goes with you in your pocket, and the pocket goes where you do.
+
+  *Of the Schoolmaster’s own fortnight.* The Schoolmaster of Islington reads the same mornings in his own lodging, and has never found one that he would leave out. He folds his nightshirt, brushes his coat, and winds his clock before the maid has come down. He is pleased with the fortnight each time. He hopes that you will be.
+
+  *Of the third week.* There is none. When the second Sunday is done, begin again at the first Monday, and do not count how many times. Read each Monday as though it were the first, and each Sunday as though it were the last. The fortnight goes round, and so do the mornings. Fold your nightshirt.
+
+  *A last word.* The maxims are small because the mornings are small, and a small thing done every morning is a large thing done in a year. You will not notice that you are tidy. Your household will notice, and will be pleased. Now shut the book, and go down to breakfast.

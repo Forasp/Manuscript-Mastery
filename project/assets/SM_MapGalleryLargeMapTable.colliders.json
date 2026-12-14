@@ -1,0 +1,71 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_MapGalleryLargeMapTable_0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        1.422119,
+        0.15818,
+        0.936322
+      ],
+      "pos": [
+        -0.026127,
+        0.159936,
+        0.004701
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_MapGalleryLargeMapTable_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        1.472312,
+        0.158172,
+        0.938053
+      ],
+      "pos": [
+        0.003006,
+        0.476304,
+        -0.009213
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_MapGalleryLargeMapTable_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        1.500925,
+        0.158162,
+        0.939688
+      ],
+      "pos": [
+        -0.000278,
+        0.792674,
+        0.013499
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

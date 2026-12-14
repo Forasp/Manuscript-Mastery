@@ -1,0 +1,29 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_Vol_Quarto_45",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.0225,
+        0.15,
+        0.1195
+      ],
+      "pos": [
+        0.0,
+        0.15,
+        -0.002
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

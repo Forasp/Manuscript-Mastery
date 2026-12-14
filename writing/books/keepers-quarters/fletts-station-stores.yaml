@@ -1,0 +1,70 @@
+schema: 2
+id: fletts-station-stores
+kind: book
+status: draft
+review: [orcadian-reader]
+title: "Station Stores, the House: Kept Quarterly"
+spine: "STORES"
+author: "Morgan Flett, the Eleventh Keeper"
+date: { year: null, display: "the Margin, house-years 3–40 of the Eleventh Keeping" }
+
+stratum: 0
+class: 0
+division: 25
+mark: FLE
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [32, 20, 2]
+  mass_kg: 0.4
+  binding: "nineteen thin stores books in buff card covers, sewn in the Bindery and ruled by hand in pencil into columns headed Article, In Store, Drawn, Remaining, Remarks; written throughout in soft pencil, small and upright; the house’s open-hand watermark in the lower margin of every leaf; a paper label on the first cover lettered in pencil reads STORES, and each book’s numeral (I to XIX) is pencilled on its cover"
+  cover: "A tall, thin stores book in plain buff card, the corners gone soft and furred, the card darkened along the fore-edge where a thumb has opened it every quarter for years. A paper label pasted square, lettered in small upright pencil capitals: STORES. Below it, pencilled small, the book’s numeral. Inside, columns ruled by hand down every leaf, as straight as a station’s."
+  condition: worn
+  colour: "buff"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: keepers-quarters
+tells: [imprint-checks]
+
+text: |
+  *Stores, kept quarterly in the station manner: article, in store, drawn, remaining, remarks. Quarters by the calendar for home, each ending on the second.*
+
+  House-year 3, the quarter ending the second of February. Lamp oil: in store, the Chandlery cistern full and the great jar by the passage door; drawn, two measures a night for the long room. Wicks: drawn, a dozen. Meal: a sack. Tea: a tin. Pencils: three, from the pen-chest in the White Room. Remaining: all of it, again. Remarks: none. Wind none.
+
+  House-year 3, the quarter ending the second of May. Soap: two bars. Cotton waste: none in store; rag from the Bindery bin serves. Brass polish: a tin. Soda: indented for; none. Remaining: all of it. Remarks: The oil here is not paraffin. It burns cleaner, smells of supper, and the lamp glasses want less doing.
+
+  House-year 4, the quarter ending the second of February. Twine: a ball, for tying parcels in the Bindery. Brushes: one, for the lamp glasses, the bristle soft. Soap: a bar. Remaining: all of it. Remarks: Asked for nothing and drew a ball of twine. The ball is the size of the last, and I have used a good deal of it. Wind none.
+
+  House-year 5, the quarter ending the second of August. Tapers: drawn, four, for lamps not lit before. Spirit for the lamp glasses: a bottle. Salt: a crock. Meal: a sack. Remaining: the crock full, the sack full. Remarks: Read late in the hall, and drew more oil than the long room needed. Wind none.
+
+  House-year 6, the quarter ending the second of May. Pepper: a tin, black. Salt: the crock. Vinegar: a bottle, for the table. Remaining: the bottle full. Remarks: Drew from a store that was full and found it full again. I enter it as I would at the light, with a straight face, in case an inspector calls.
+
+  House-year 8. Paper: a quire of offcuts from the Bindery, ruled by hand. Pencils: drawn, four. Stubs: kept, in a tin. Remaining: the pen-chest full. Remarks: The board sent a dozen pencils a year to the light and wanted the stubs accounted for. Nobody here wants them. Kept all the same.
+
+  House-year 9, the quarter ending the second of November. Paper: offcuts, a quire, ruled by hand. Pencils: drawn, six, the shelf labels being hungry work. Stubs: the tin. Remaining: the pen-chest full. Remarks: Six pencils in a quarter is half what the board allowed a station in a year. The chest was full by the next quarter, and nobody has said a word.
+
+  House-year 10. Soap: drawn, four bars. The hall swept clear to the walls, and a floor that size eats soap. Meal: drawn, a sack; in store, a sack. Tea: drawn, a tin; in store, a tin. Remaining: the same as ever. Remarks: Scrubbed the black and white squares on my knees. They came up like a chart.
+
+  House-year 14. Brass polish: drawn, two tins. More brass in this house than on any station: door handles, lamp brackets, the hopper hinge, the rails in the long room. Rag: the Bindery bin. Remaining: polish, a tin. Remarks: Brass on Saturdays, by the calendar for home. The house had no Saturday. It has one now.
+
+  House-year 16, the quarter ending the second of May. Lamp glasses: spare, drawn one, for the long room’s, cracked; in store, two. Remaining: two spare, again. Remarks: Dropped one off the third rung of the ladder, swept it up and drew another. A station would have written a report. I wrote this.
+
+  House-year 20. Every article in store at this return, as at every return since the first. Drawn as needed; remaining, all. Remarks: Logged without comment for twenty years. This is the comment. Whatever I draw, the stores are full by the next quarter, and no board ever kept a station so well.
+
+  House-year 22, the quarter ending the second of August. Meal: drawn, a sack. Tea: a tin. Soap: two bars. Wicks: a dozen. Remaining: all, as ever. Remarks: The same as every quarter, and I find I look forward to the sameness as the quarter’s end was looked forward to at the light, with the library box. It comes without a library box, which is its great merit. Wind none.
+
+  House-year 24. Soda: none, as ever. Stopped indenting for it. Wicks: a dozen. Remaining: all. Remarks: The board never once sent the right brush for the lens at the light either, and the lens was kept bright regardless. Wind none.
+
+  House-year 28, the quarter ending the second of November. Brass polish: a tin. Rag: the Bindery bin. Salt: the crock. Remaining: all. Remarks: Counted the pencils against the stubs. They agree, since every pencil drawn ends as a stub in the tin. Entered both.
+
+  House-year 30, the quarter ending the second of February. Tea: drawn, a tin and a half; a long winter quarter. Oil: two measures a night, and a third for the Bindery while the press was busy. Remaining: all. Remarks: More tea than any quarter at the light. Nobody to count it but me, and I have.
+
+  House-year 33, the quarter ending the second of May. Paper: the offcuts, a quire. Pencils: four. Twine: a ball. Remaining: all. Remarks: The tin of stubs is nearly full, and a second tin will be wanted. A keeper who throws nothing out will in time have a stub for every day of the keeping. Wind none.
+
+  House-year 36. Tapers: none drawn; nothing new to light this quarter. Pencils: three. Paper: offcuts. Stubs: the tin full; a second begun. Remaining: all. Remarks: Swept out under the Chandlery bench and found a taper dropped there in house-year 5. Entered it as found.
+
+  House-year 38, the quarter ending the second of August. Tea: drawn, a tin. Meal: a sack; in store, a sack. Oil: two measures a night, as before. Remaining: all of it. Remarks: Read the first return in this book, the quarter ending the second of February in house-year 3, and the last, and could not find a line between them to tell which was which. That is how it should be in a store. Wind none.
+
+  House-year 40, the quarter ending the second of November, near enough the day I came. All articles in store. Drawn as usual. Remaining: all of it. Remarks: Forty years of returns, and the house has never once asked to see one. Kept them for the habit, and because a station with no stores book isn’t kept. Wind none.

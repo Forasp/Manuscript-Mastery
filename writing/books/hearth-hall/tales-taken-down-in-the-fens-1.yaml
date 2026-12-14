@@ -1,0 +1,79 @@
+schema: 2
+id: tales-taken-down-in-the-fens-1
+kind: book
+status: draft
+title: "Tales Taken Down in the Fen Parishes, from the Tellers’ Own Mouths, Part I: Whittlesey and the Old Mere"
+spine: "FENS"
+author: "Hester Lound, of Whittlesey"
+date: { year: 1887, display: "Whittlesey, 1887" }
+
+stratum: 0
+class: 3
+division: 50
+mark: LOU
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [10.5, 17, 1.2]
+  mass_kg: 0.16
+  binding: "the first of three oblong field notebooks in black waxed cloth over limp boards, a cloth loop for a pen sewn to the fore-edge, fen silt dried pale in the grain of the lower edge; FENS in ink on a paper label down the spine, and the volume numeral (I.1 to I.19) in roman on a small plate at the head of the spine"
+  cover: "A small oblong notebook, wider than it is tall, in black waxed cloth gone dull and cracked along the hinge, the limp boards bent to the curve of a coat pocket. A loop of black cloth for a pen is sewn to the fore-edge, empty. The lower edge is greyed with fine fen silt dried pale into the grain. A paper label down the spine, inked in a neat quick hand: FENS. A small plate at the head of the spine for the numeral."
+  condition: worn
+  colour: "black"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: tales-taken-down-in-the-fens, index: 1, of: 3 }
+room: hearth-hall
+tells: [imprint-checks]
+
+text: |
+  *Tales taken down in the parish of Whittlesey and along the old Mere side, between Candlemas and Midsummer of 1887, in ink, at the tellers’ own doors and firesides, as near their words as my pen would follow. My husband has physicked most of these people for thirty years. They have told me things they never told him, and laughed at me rather less than I deserved.*
+
+  ---
+
+  **The Pike That Went to London.** *Told by Amos Peck, eel-catcher, about sixty, at his door on the Mere side, 9th March.* ‘When the Mere went, they found a boat in the bottom, and a silver pot, and pike as long as a man, gasping. My father carried a pike home on his back. Mother said where’s the Mere? He said it’s gone to London.’
+
+  ‘And so it had, in a manner of speaking, for they pumped it out with an engine they’d shown off at the great London show, and it went down to the sea by way of everybody’s fields. There’s barley stands now where my father set his eel-grigs. Good barley. I go and look at it of a Sunday, and I don’t like it.’
+
+  The silver pot, I have since learned, was a censer of the old abbey at Ramsey, and had lain in the Mere since the abbey’s time. I told Amos so. He said the monks should have minded where they put things down, and that if his father had found it, it would have been a pot for eels these thirty years and none the worse.
+
+  **The Skater of the Mere.** *Told by Joseph Dring, drover, in the carrier’s yard, 25th March, with the frost not three weeks out of the ground.* ‘In the great frost, when I was a lad, they held the race on the ice, from the Mere side to Ramsey and back, and the prize was a silver watch and a sack of flour. There was a skater from Welney, a long thin man in a muffler, that all the fen said would win. And a boy won it, a boy of twelve in his father’s boots, with skates he had borrowed and not asked for.’
+
+  ‘He was putting them on when the rest started, and was a quarter-mile behind at the Mere’s edge. But the Welney man, who knew the Mere, went round by the old reed-bed, and the boy, who did not, went straight across the middle where the ice was black and singing, and had the watch before the Welney man was out of the reeds.’ Mr Dring says the watch stopped in the year of the draining, and the boy is a lock-keeper at Stanground and has never trusted a straight line since. I asked if he trusted one. He said, ‘Not on ice.’
+
+  ---
+
+  **The Lantern-Man on Eldernell Drove.** *Told by Sarah Gotobed, washerwoman, at her copper, 2nd April.* ‘My uncle Reuben was coming home along Eldernell drove one black night, whistling, for company. And a light come up off the wash behind him, about the height of a man’s hand held out, and it come on as he whistled, and when he whistled faster it come faster.’
+
+  ‘So he did what his mother told him, and lay down flat on the drove with his face in the grass and his hands over the back of his neck, and the light come and stood over him a long while, humming like, and then it went off and sat in a willow. He never whistled again, uncle Reuben, not even at harvest, and he lived to be ninety.’
+
+  I asked her what a lantern-man was. She said, ‘A light, ma’am, as don’t care to be whistled at.’ My husband, who is a man of science, says it is the gas off the wet ground taking fire. Sarah says the doctor is welcome to walk Eldernell drove of a night, whistling, and tell her about it in the morning. He has not yet done so.
+
+  **The Bittern’s Last Boom.** *Told by Mary Ann Bedford, at the gate of her cottage on the drove, 20th April.* ‘They called it the butter-bump when I was a girl, the bird that boomed in the reeds at dusk like a man blowing across a jar. You could hear it a mile off on a still night, and it was a sound that said the Mere was there, even when you could not see it. When the water went they said the bird would go. I have not heard it these thirty years.’
+
+  ‘But last spring, in the dyke back of the brickyard, where a bit of reed was left, I stood on my step of an evening and heard it, once, very low. I did not tell a soul till my son was in. He said it was a heron. I said, I have never heard a heron boom. He went to look and found nothing, and it was not heard again, but the reed is there yet, and I have asked the brickmaker to leave it.’ Mrs Bedford means to stand on her step every dusk till midsummer, with her shawl on, in case.
+
+  ---
+
+  **The Uplander’s Ducks.** *Told by William Laws, horseman, in the yard of the farm where he works, 14th May.* ‘There was a gentleman come down from Huntingdon with a new gun to shoot ducks on the Mere, before it went, and he asked my grandfather the way to where the ducks were. Grandfather showed him. Straight across. Gentleman went straight across.’
+
+  ‘They got him out by the arms and the coat-tails, mud to the armpits, and he says, you never told me it was soft. Grandfather says, you never asked. You only asked where the ducks was. And the ducks was there the whole while, watching him. Grandfather sold him a brace out of the shed, so he shouldn’t go home empty.’
+
+  William Laws was the straw bear this January, on Plough Tuesday, bound into his straw in a barn before light and led through the town on a cord, dancing at the doors for beer and pennies. He told me the tale with straw still in his hair from the stack. He holds that an uplander will believe anything but the ground in front of him.
+
+  **The Doctor’s Mare.** *Told by Eli Sharman, the doctor’s groom, in the stable at the back of my own house, 30th May, my husband being out on a case.* ‘The doctor’s old mare, Duchess, knew every drove and every gate between here and Coates, and she was never wrong in the dark. Many a night I have seen him come home asleep in the gig with the reins on his knee, and the mare walk in at the gate and stop at the step, as if she were the one with the message from the vicarage.’
+
+  ‘She carried him through the flood of the winter before last, when the Nene came over Eldernell, with the water to her girth, and never put a hoof wrong on the drove, for she could feel the road with her feet under the water. The doctor has promised her a field when she is done. She is twenty-six, and has the field already. Nobody has told her she is not working.’ My husband, on hearing this repeated, said that Eli had the mare’s age wrong by three years. Eli says that is a thing a man may say of a woman, but not of a mare.
+
+  ---
+
+  **Of Webbed Feet.** *Told by old Mrs Mott, at the pump by the Butter Cross, 20th June, unasked.* ‘You’ll have heard the uplanders say we fen folk are born with webs between our toes. Let them say it. It saves us telling them why we don’t drown, and it keeps them off the droves of a night.’
+
+  I am an uplander myself, from Shropshire, though I have lived thirty years on the fen and been married on it nearly as long. That evening I took off my boots on the bank behind the house and looked, for the first time in thirty years, quite seriously. Shropshire still, I find, to the last toe.
+
+  **The Reed-Cutter’s Weather.** *Told by Enoch Wilby, reed-cutter, on the staithe by the lode, 22nd June, at the turn of the afternoon.* ‘You want the weather, ma’am, don’t look at the sky. The sky is the last to know. Look at the swallows, and the cattle, and the eels in the lode, which will not bite before rain and bite like dogs after. When the swallows go low over the water they are eating what the rain has sent down to them, and the cut will be wet by dusk.’
+
+  ‘My father had a sign for fine weather that he never told no one, and I have kept it, and I will tell it to you because you are an uplander and will not use it. When the reed-cutters’ cat sits with her back to the wind, there is no rain for three days. I have watched her twenty years. She is right more than the Almanack.’ I asked if he would show me the cat. He pointed to a very fat tabby on a stack of sedge, with her back to the wind, and said it would be dry till Saturday. It was.

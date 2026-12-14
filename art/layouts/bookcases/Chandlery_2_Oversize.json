@@ -1,0 +1,72 @@
+{
+ "name": "SM_Bookcase_Chandlery_2_Oversize",
+ "width": 1.519,
+ "height": 2.345,
+ "depth": 1.373,
+ "tris": 2460,
+ "opening": [
+  -0.423,
+  0.431
+ ],
+ "covers_oversize": true,
+ "rail_height": null,
+ "rows": [
+  {
+   "row": 0,
+   "kind": "shelf",
+   "form": "f",
+   "clear": 0.5,
+   "depth": 0.8072,
+   "width": 0.8535,
+   "slot_pitch": 0.072,
+   "slots": 11,
+   "x0": -0.423,
+   "z": 0.28,
+   "y": -0.8392
+  },
+  {
+   "row": 1,
+   "kind": "shelf",
+   "form": "f",
+   "clear": 0.5,
+   "depth": 0.8072,
+   "width": 0.8535,
+   "slot_pitch": 0.072,
+   "slots": 11,
+   "x0": -0.423,
+   "z": 0.805,
+   "y": -0.8392
+  },
+  {
+   "row": 2,
+   "kind": "shelf",
+   "form": "t",
+   "clear": 0.245,
+   "depth": 0.8072,
+   "width": 0.8535,
+   "slot_pitch": 0.036,
+   "slots": 23,
+   "x0": -0.423,
+   "z": 1.33,
+   "y": -0.8392
+  },
+  {
+   "row": 3,
+   "kind": "shelf",
+   "form": "t",
+   "clear": 0.245,
+   "depth": 0.8072,
+   "width": 0.8535,
+   "slot_pitch": 0.036,
+   "slots": 23,
+   "x0": -0.423,
+   "z": 1.6,
+   "y": -0.8392
+  }
+ ],
+ "slots_total": 68,
+ "slots_per_m": 44.8,
+ "back_finished": true,
+ "carcass_depth": 0.819,
+ "collider_depth": 0.938
+}

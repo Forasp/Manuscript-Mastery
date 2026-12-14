@@ -1,0 +1,51 @@
+schema: 2
+id: physick-without-the-pestilence
+kind: book
+status: draft
+title: "A Physick for a Healthy City"
+title_original: "Fisica per una città sana"
+spine: "FISICA PER UNA CITTÀ SANA · BRUNI"
+author: "Tommaso Bruni, Physician"
+date: { year: 1510, display: "Florence, 1510" }
+
+stratum: 2
+divergence: { year: 1347, point: "The great pestilence never reaches Europe: the galleys from Caffa come into Messina with their crews well." }
+class: 6
+division: 10
+mark: BRU
+form: ""
+
+language: italian
+physical:
+  dimensions_cm: [20, 14, 2]
+  mass_kg: 0.3
+  binding: "limp vellum with a yapp edge and a red silk tie; printed in a clean roman type on thick white paper, with a woodcut title-border of laurel and a colophon naming Florence and the year 1510"
+  cover: "Creamy limp vellum, its edges folded over and softened with handling, closed by a faded red silk tie. Hand-lettered in brown ink along the upper board: Fisica per una città sana — Bruni. A small woodcut lily of Florence, inked in red, stamped at the centre. One corner turned down and pressed flat again."
+  condition: sound
+  colour: "cream"
+
+length: excerpt
+yield: { read: 2, shelve: 1 }
+room: still-room
+tells: [imprint-wrong]
+
+text: |
+  **Of the Physician of a Great City.** He must first make his peace with crowds. Florence counts, by the last reckoning of the hearths, two hundred and sixty thousand souls, and on market days in August I believe all of them are in the Mercato Vecchio, coughing on one another.
+
+  So: keep your windows to the north. Wash your hands in vinegar going in and coming out. Do not let the family sit on the bed. My old master, who learned his trade at Bologna when our city was half its present size, held that the worst of all diseases was a full house in summer. He died at ninety-one, in a full house, laughing.
+
+  Of the water. A city of this size drinks from the Arno below the tanners, the dyers and the butchers of the bridge, and from wells under the cellars of the rich. Boil what you can for the children and let the cook draw what she must for the rest. Cut the wine with water, two parts in three for the household, and say nothing to the guests, who will say nothing back.
+
+  Of the bread. The bakers of Florence are to be praised, for they rise at midnight so that the city may wake to bread, and to be watched, for a baker paid by the loaf will bake it to the weight his conscience allows. Eat it on the day it is baked, with a little oil, a little wine and an onion if you are not to be seen by the great. The great are not to be seen by anybody in the morning in any case.
+
+  Of sleep. Eight hours, I think, and the head to the north. The windows of the street in July are not to be shut against its noise, for noise is a thing the body grows used to and stale air is not. A physician who has slept through the bells of the Duomo has slept through everything that will happen to him.
+
+  Of the poor. The great hospital of Santa Maria Nuova takes them in by the hundred, and feeds them better than the Signoria feeds its own guests, and is none the worse for it. The physician who attends there a month in the year will learn more than in a year among the rich, and it will cost him less. I did so for ten winters, and the poor were kinder to me than their betters.
+
+  Of exercise. A man of fifty should walk to San Miniato and back on a feast day, and not run. A youth of twenty should run at the ball in the Piazza Santa Croce on the same day and not be told to walk. The gentlemen who play *calcio* in the winter are the best fed and the most broken-boned in the city, and I have set the collar-bones of nine.
+
+  Of vinegar. I have recommended it already and shall again. It is cheap, it is clean, and a family that smells of it is a family that has washed. The apothecary at the sign of the Lily will sell you the good kind for four soldi the flask, and the bad kind, out of the same barrel, for two.
+
+  Of the hearths. The census gives two hundred and sixty thousand souls and fifty-eight thousand hearths, and a physician who walks his quarter at dawn can count the smoke. A quarter whose chimneys are all lit by the first bell is in good health, and a quarter with one cold hearth is worth the climb. I do not ask why. I knock, and I am generally let in.
+
+  For melancholy I prescribe Messer Boccaccio’s book of a hundred tales, in which ten young people leave the city for a garden for no reason at all, and are very happy there.

@@ -1,0 +1,77 @@
+schema: 2
+id: the-statistical-account-of-kilcolm-1
+kind: book
+status: draft
+title: "The Statistical Account of the Parish of Kilcolm, in the Stewartry of Kirkcudbright, Drawn Up by the Minister from the Answers of the Parishioners, Part I"
+spine: "KILCOLM"
+author: "the Reverend Gavin Smail, minister of Kilcolm"
+date: { year: 1794, display: "Kirkcudbright, 1794" }
+
+stratum: 0
+class: 3
+division: 40
+mark: SMA
+form: q
+
+language: english
+physical:
+  dimensions_cm: [27, 21, 2]
+  mass_kg: 0.55
+  binding: "each volume a quarto in blue-grey paper boards with a brown calf spine, the edges uncut, the leaves a little foxed; a paper label printed in black on the spine reading KILCOLM, and the volume numeral (I.1 to I.19) in roman on a small plate at the head of the spine"
+  cover: "Soft blue-grey paper boards, faded paler along the top edge where the light has reached them, the corners bumped and showing the brown board beneath. A brown calf spine, rubbed at the joints. The uncut fore-edge is rough and uneven, and the paper has small rusty freckles of foxing. A little printed paper label on the spine, black on cream: KILCOLM, and above it a small plate with a roman numeral."
+  condition: worn
+  colour: "slate blue"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-statistical-account-of-kilcolm, index: 1, of: 4 }
+room: counting-house
+tells: [imprint-checks]
+
+text: |
+  *Part the First: Situation, Soil and Climate.* The printed queries came to the manse by the Dumfries carrier in the spring of 1793, in a parcel, with a letter asking that they be answered in their order and returned. I have answered them in their order, as well as I could. Where the parish would not fit a query I have said so.
+
+  Name. Kilcolm is held to be the cell, or church, of Colm, and the old people show a flat stone at the burn-foot where the saint is said to have come ashore. I have looked at the stone with care. It has been come ashore on by a great many persons since, most of them in the night, and none of them saints.
+
+  Situation and extent. The parish lies along the Solway shore some miles east of Kirkcudbright, and runs back from the sea to the hills, about six miles long and three broad at the widest. It is bounded by the sea on the south, by the Fell on the north, by the Pow Burn on the east, and on the west by a march dyke about which there is a law-suit.
+
+  ---
+
+  The coast is high and rocky for the most part, with caves, and opens at the burn-foot into a small sandy bay called the Port, where a score of families live by the fishing and the boats are drawn up. The caves are dry and roomy, and are said by the people to be of no use whatever. I shall come to them under another query.
+
+  The fishing is for haddock, flounder and cod off the Port with the line, and for herring when they come, which is not every year, though in a good one every house at the Port fills a barrel. Salmon are taken in the Pow in their season by the laird’s tacksman, and the people regard the salmon as theirs and the tacksman as a mistake. The boats are small, open and rowed. None has been lost with all hands in my time, as the parish never fails to point out.
+
+  Surface. Behind the shore the ground rises in low knowes and hollows, most of it now enclosed with dykes, to a broad moss in the middle of the parish, and above the moss to the Fell, which is heather and sheep. The black cattle are grazed on the low parks and go south to England with the drovers in the back-end, and are much missed by their owners, who have seldom eaten one.
+
+  Wood. There is little growing wood. The laird’s plantation of Scots fir, set out along the Pow Burn some thirty years ago, is now of a size to be cut, and the ash and alder by the burn are older; the rest has gone to peat and the plough. The rooks that live in the firs are the parish’s other tenantry, and pay about as well.
+
+  Soil. Near the shore it is light and gravelly, in the hollows a stiff clay, and in the middle the moss, which is soil only by courtesy. The lighter ground is much improved by shell-sand carted up from the Port, and by lime brought over from Cumberland in sloops, which the tenants buy dear and spread thin, and swear by.
+
+  Marl is found in several of the hollows, at no great depth, and has been dug and spread by the better tenants for some twenty years, to the improvement of the clay. It is a grey, greasy earth, laid on in the dry end of the summer and left to the frost to break. The tenants say it is a fine thing for the laird’s ground and a hard one for a man’s back.
+
+  ---
+
+  Produce. Oats are the chief crop, then bear, and potatoes now in every yard, which were a curiosity in my father’s time and are a necessity in mine. The laird grows turnips and sown grasses on his mains, and a little wheat, and the tenants watch him do it, and wait to see whether he is ruined, before they try it.
+
+  Gardens. Every house has its kailyard, and a few the remains of orchards, apples and plums mostly, which the salt wind cuts to the shape of a bent old man. The manse garden has a pear tree planted in my predecessor’s time. It has borne twice in my nine years, and was in each of them the chief topic of the parish.
+
+  Climate. The weather comes from the south-west, off the sea, as most things here do, and brings a great deal of rain: more, I think, than the query allows room for. Snow seldom lies long near the shore. The frosts are sharper on the Fell, where the shepherds say the year runs a month behind ours, and arrives cross.
+
+  Diseases. The ague, common when I came, has nearly left us with the draining of the low ground. The smallpox visits every few years. Inoculation is opposed by most of the parish as a tempting of Providence. I have had my own children inoculated and said nothing of it from the pulpit, and the parish has watched my children with great attention ever since.
+
+  Springs and burns. The parish is well watered. Besides the Pow, the Fell sends down three burns that run dry in a hot summer and roar in a wet one, and by the shore there is a well called Colm’s Well. The old people say that it does the eyes good, the young that it tastes of iron, and both are probably right.
+
+  ---
+
+  The people are long-lived. There is a man at the head of the moss who remembers the Levellers casting down the dykes in the year 1724, when he was a herd-boy, and who thinks they were right, and says so to the laird, who sends him a cheese at the New Year notwithstanding, and is thanked for it, and told again.
+
+  Fuel and mills. The fuel is peat from the moss, cut in May and dried through the summer, and coals from Cumberland for those who can pay the freight. The Pow Burn drives a meal-mill and a lint-mill. The tenants are thirled to the meal-mill and pay the miller his share, and believe that he takes more than his share, which he may.
+
+  Roads. The road from Kirkcudbright is made and kept by the statute labour, which is to say that every tenant sends a man and a cart for six days in the year, and the road is as good as six days will make it. In summer it will carry a cart to the Port. In winter it carries the water, and the carts wait for spring.
+
+  Houses. The older farmhouses are low, of stone and clay, thatched with straw or heather, with the fire in the middle of the floor and the smoke leaving by the door. The newer have chimneys, a second room and a window of glass, which the old people regard as a draught with a frame round it. The slates for the laird’s new buildings come by sloop from Cumberland, with the lime.
+
+  Wild animals and birds. The fox is common on the Fell and is hunted by the shepherds without ceremony and by the laird’s hounds with a great deal. There are hares in the park, rabbits on the links, and an otter at the burn-foot that the Port boys have been trying to catch for years. Of birds, the curlew keeps the moss, the plover the low parks, and in spring and autumn the geese pass along the Solway in lines that are heard before they are seen.
+
+  I have written this part of the account at the manse window in the course of a single forenoon in April, and in that time the parish has had sun, a shower of hail, a rainbow over the Port, and a fog that hid the Fell entirely. I give these as the climate. The query asked for it in a word.

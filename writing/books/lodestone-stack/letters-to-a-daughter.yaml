@@ -1,0 +1,75 @@
+schema: 2
+id: letters-to-a-daughter
+kind: book
+status: draft
+title: "Letters to My Daughter at Rouen"
+title_original: "Lettres à ma fille, à Rouen"
+spine: "LETTRES · ROUEN"
+author: "Céleste Brunet"
+date: { year: 1808, display: "Paris, 1807–1808" }
+
+stratum: 4
+class: 9
+division: 47
+mark: BRU
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [19, 12, 1]
+  mass_kg: 0.12
+  binding: "a small bundle of letters on blue-ruled writing paper, still folded in their creases, bound up at Rouen into the regulation dark blue cloth; the regulation brass compass-rose on the front board, its west-south-west point picked out; the spine faintly magnetic"
+  cover: "A slim volume in dark blue cloth, a little rubbed at the fore-edge where a thumb has opened it often. The brass compass-rose on the front board has its west-south-west point picked out. Inside, the letters are tipped in still creased in their folds, each with its broken wafer. Iron filings cling along the spine in a fine fern."
+  condition: worn
+  colour: "dark blue"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: possesses
+    trigger: carry
+    ends: counter:quell
+    note: "It means well. It would like you to eat, and sleep at ten, and stop standing by the window. Quelled, it only means well."
+yield: { read: 2, shelve: 1 }
+room: lodestone-stack
+found_in: chapel-of-rites
+tells: [possesses]
+
+text: |
+  *Paris, 3rd October 1807.* Louise. Eat at noon and at six. Sleep at ten. Wear the grey; the blue is for Sundays. Write to me on Sunday. Your mother.
+
+  *Paris, 11th October.* Do not stand at the window in the evenings; the river air is bad at Rouen.
+
+  *Paris, 18th October.* Louise. The second blanket goes on the bed before the cold comes, and not after. Ask the woman of the house for it, and thank her. Eat the soup hot. Write on Sunday, and say whether the blanket is on. Your mother.
+
+  *Paris, 25th October.* Louise. I have sent the grey stockings by the Rouen coach, in brown paper, tied twice. Put them on at the first frost, and give the old ones to the washerwoman. Eat an apple at four. Do not go out without a shawl. Your mother.
+
+  *Paris, 1st November.* Louise. The shops are shut on the first, so buy your bread on the Wednesday and keep it in a cloth. Walk to the quay at four if the woman of the house walks there, and be home by five. Wear the grey. Write on Sunday. Your mother.
+
+  *Paris, 15th November.* Louise. Madame Lecoq on the stair asked after you. I told her that you eat at noon and at six, and she was glad. Write her a line at the new year; two lines, if you can. Your mother.
+
+  *Paris, 29th November.* Louise. The stove here is fed at six and at four, and I sit by it from five. Sit by yours. Keep your feet off the boards and put them on the footstool. Mend the grey where it is torn at the elbow, before Wednesday. Your mother.
+
+  *Paris, 13th December.* Louise. A parcel goes by the coach on the 20th: a cheese, a pot of quince, and the thimble that was your grandmother's. Do not open it before the 25th. Keep the thimble in your pocket, and the quince for Sundays. Your mother.
+
+  *Paris, 24th December.* Louise. Wish a good feast to the people of the house, and eat what is set before you, all of it. Sleep at ten, though it is a feast. Put the thimble on once, to see that it fits. Your mother.
+
+  *Paris, 31st December.* Louise. The year goes out tonight. Fold your hands for a moment at midnight, if you are awake, and think of the hearth at home; that is a direction I give myself. Sleep at ten, whatever the bells say. Your mother.
+
+  *Paris, 10th January 1808.* Louise. Your letter came on Tuesday: four lines, and all of them done. Write five next time. Tell me what the river looks like from the quay; I have not seen it since I was a girl. Your mother.
+
+  *Paris, 24th January.* Louise. Put the shawl across your chest and cross it behind; it was your grandmother's, and she wore it so. Eat at noon and at six. Say good morning to the baker, and let him answer. Write to me on Sunday. Your mother.
+
+  ---
+
+  *Paris, 2nd February 1808.* Louise. I have tried all winter to write you one thing, and I cannot make it go.
+
+  ~~Be happy.~~ That is an order. You would be happy because I wrote it, which is not what I mean.
+
+  ~~Do one thing I have not told you to do.~~ That is an order too.
+
+  I was taught at school to write so that a thing is done. I have tried it every way they taught us, and every way works. I will not send the ones that work.
+
+  Eat at noon. Sleep at ten. Write on Sunday.
+
+  Your mother.

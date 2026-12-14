@@ -1,0 +1,77 @@
+schema: 2
+id: pelican-catalogue
+kind: book
+status: draft
+review: [greek-reader]
+title: "Catalogue of Books New and Old, at the Sign of the Pelican, Constantinople"
+spine: "ΠΕΛΕΚΑΝ · 1887"
+author: "the Booksellers at the Sign of the Pelican"
+date: { year: 1887, display: "Constantinople, 1887–1888 (the years 7395–7396 from the Creation)" }
+
+stratum: 2
+divergence: { year: 1453, point: "The last assault on Constantinople fails in May 1453; the siege is lifted, and the Empire of the Romans endures." }
+class: 0
+division: 15
+mark: PEL
+form: ""
+
+language: greek
+physical:
+  dimensions_cm: [18, 12, 1]
+  mass_kg: 0.14
+  binding: "printed octavos in purple-dyed paper wrappers, stab-sewn, stamped on the front with a small pelican in gilt; the year printed on each front twice, once in the Western count and once from the Creation"
+  cover: "Thin wrappers of deep purple paper, faded to mauve along the spine where the sun reached it. On the front a small gilt pelican stands with its wings half open. Beneath it, in black Greek capitals, the shop’s name, and two dates in a ruled box: 1887 in figures, and 7395 in Greek letter-numerals."
+  condition: sound
+  colour: "imperial purple"
+
+length: excerpt
+yield: { read: 2, shelve: 1 }
+room: vestibule
+tells: [imprint-wrong]
+
+text: |
+  *Catalogue of Books New and Old, to be had at the Sign of the Pelican, on the Mese, by the Forum of Constantine, in the City. For the year 1887 of the Western count, which is the year 7395 from the Creation of the World. Prices in nomismata and keratia.*
+
+  **Books in the Roman tongue.** 41. A Guide to the Tramways of the City, with the new line to Galata, 2 nomismata. 42. The Imperial Almanac for the Year, with the list of the Senate, bound, 3 nomismata. 43. The same, unbound, for those who do not expect the Senate to last the year, 1 nomisma. 44. The Great Lexicon of the Queen of Cities, new edition, nine volumes.
+
+  **Books in the Roman tongue, continued.** 45. The Imperial Atlas, the provinces as at present, 12 nomismata; the provinces as at the last edition, 4 nomismata. 46. A Grammar of the Tongue as Spoken in the Markets of the City, with a list of what the grammarians would prefer it to say, 1 nomisma. 47. The Letters of a Provincial Governor to his Wife, much read in the Senate and not by the Governor, 2 nomismata. 48. The Lives of the Patriarchs, continued to the present Patriarch, who is in good health, 3 nomismata. 49. A Dictionary of the Court Titles, in which no title is explained by a lower one, 5 nomismata.
+
+  **Books of devotion.** 50. The Liturgy of the Great Church, in the large type, for the use of the old, 2 nomismata. 51. The Lives of the Saints for every day of the year, twelve volumes, one for each month, the volume for February the stoutest, 14 nomismata. 52. The Psalter, pocket size, with the ribbons already in, 20 keratia. 53. A Guide to the Fasts, with the days on which the cook is not to be argued with printed in red, 1 nomisma.
+
+  **Cookery and the household.** 54. The Table of the City, being the receipts of the kitchens of the Mese, with the price of each dish in the year the receipt was written down, 3 nomismata. 55. The Care of Linen, and of Those who Wash It, 1 nomisma. 56. The Management of a Household of Servants, in which the servants are advised to read it also, 2 nomismata. 57. The Garden by the Bosporus: what will grow, what will die, and what will be eaten by the goat, 2 nomismata.
+
+  **Books for the young.** 58. The Adventures of an Imperial Page, with plates, 1 nomisma. 59. Tales of the Hippodrome, the chariots of the Blues and the Reds in colour, the Blues the more expensive to print, 18 keratia. The two preceding are recommended for boys of the Gymnasium and for their fathers, who will read them first.
+
+  **Books from the Frankish tongues, in translation.** 60. A novel from the French, of a young man from the provinces who comes to Paris to make his fortune, and does, unlike in the French. 61. The Travels of an Englishman in the Morea, abridged by half. 62. The Railways from the Golden Gate to Belgrade, with the tables of the express from Vienna, which stops at Adrianople when it pleases.
+
+  **Books from the Frankish tongues, continued.** 63. A novel from the English, in three volumes, in which a young lady inherits a house, loses it, and regains it by a marriage, nine hundred pages in all, 3 nomismata. 64. A Treatise on the Steam Engine, from the German, with plates folded in, which cannot be folded again, 6 nomismata. 65. The Poems of a Frenchman of the last age, in a pocket size, which the purchaser is invited to carry and not to recite, 1 nomisma. 66. A Handbook of Conversation in Four Tongues, with the phrase for “where is the next tram” in all four, and for “I did not order this” in the Roman only, 20 keratia.
+
+  **Poetry and the stage.** 67. The Odes for the Name-Day of the Emperor, those of this year and the five before it in one volume, no one having been able to tell them apart, 2 nomismata. 68. A comedy of the City in five acts, as played at the theatre by the Horn, the text as spoken and the text as licensed in two columns, 1 nomisma. 69. A tragedy of the old Emperors in verse, six hundred lines, 30 keratia the act. 70. Songs of the Boatmen of the Bosporus, with the airs set down, the airs taken by ear from the boatmen, who have not been consulted.
+
+  **Schoolbooks.** 71. A Primer of the Roman Tongue, the letters in colour for the infant, 6 keratia. 72. The Arithmetic of the Counting-House, with the tables of the nomisma, the keration and the Venetian ducat, the last in a small type, 1 nomisma. 73. Geography for the Gymnasium, the Empire in red and the rest in a grey of the printer’s choosing, 2 nomismata. 74. A History of the Emperors for the Fourth Form, from the first Constantine to the present reign, in sixty pages, the early reigns being the longer.
+
+  **Books of the sea and of travel.** 75. Sailing Directions for the Marmara and the Black Sea, folio, 5 nomismata. 76. The Pilot of the Aegean, with every light and every rock, the rocks being the more numerous, 4 nomismata. 77. A Journey by Steamer from the City to Trebizond, in the form of a diary, the weather entered daily, 2 nomismata. 78. The Tables of the Tides and the Hours of the Ferries at the Golden Horn, to be consulted in the order named. 79. A Chart of the Straits, drawn on linen, for those who have lost the habit of paper, 8 nomismata.
+
+  ---
+
+  *Supplement for the year 1888, which is 7396 from the Creation. The Sign of the Pelican has moved three doors down the Mese to larger premises, the old ones having been found by the tramway.*
+
+  **Law.** 80. The Basilika, the sixty books, a new edition with the Novels of the present reign, four volumes, folio, 40 nomismata. 81. A Manual of the Law of Tramways, Carts and Camels within the Walls, 2 nomismata, much wanted. 82. The Rules of Procedure of the Senate, revised; the old rules may be had cheaply, by those who miss them.
+
+  **Law, continued.** 83. A Commentary on the Basilika, by a professor of the University, nine hundred pages, the author’s opinions in a second type, 15 nomismata. 84. The Law of the Sea at the Straits, with the tolls and the exemptions, the exemptions being the longer, 6 nomismata. 85. Forms of Contract for the Merchants of the Mese, one hundred and twenty, with spaces, 3 nomismata. 86. The Reports of the High Court for the Year, bound, the dissenting opinions bound separately for those who prefer them.
+
+  **Guides and almanacs.** 90. The City for Visitors from the West, in French, with the land walls walked from the Golden Gate to the Horn, as on the Day of the Walls, and a list of what not to say on that day. 91. The Imperial Almanac for 1888, with the list of the Senate. The Senate has lasted the year. 92. The same, unbound, at last year’s price.
+
+  **Guides and almanacs, continued.** 93. A Guide to the Tramways, new edition, with the line to Galata and, at last, the line back, 1 nomisma. 94. The Almanac of the Races, with the form of every horse and the form of every owner, 2 nomismata. 95. The Railway Timetable, with the notice that trains arrive at the pleasure of the driver, 20 keratia. 96. The Calendar of the Holidays of the Empire, the days on which the shops may open printed in red and the days on which they do in black, 1 nomisma.
+
+  **Medicine.** 100. A Manual of Domestic Physic, in the Roman tongue, with the doses stated in drops and the drops in a table, 3 nomismata. 101. The Waters of the Empire, the springs and the diseases they are said to cure, the springs listed alphabetically and the diseases by preference, 4 nomismata. 102. A Handbook for Midwives, with plates, 2 nomismata. 103. The Treatment of the Eye, from the French, by an oculist who has lost the use of his own, 5 nomismata. 104. Observations on the Cholera of the Port, with a map of the cases, the map being larger than the port.
+
+  **Newspapers, bound.** 105. The Daily Gazette of the City for the year 1887, in four volumes, with the debates of the Senate in the margin and the replies of the Senate in the text, 20 nomismata. 106. The Evening Intelligencer, the same year, in two volumes, the second thinner, as the evenings were. 107. The Bosporus Messenger, shipping lists only, 4 nomismata. 108. A Selection of Letters to the Editor, with the editor’s replies, in which the editor does not always have the last word.
+
+  **Mathematics and engineering.** 109. The Calculation of Beams and Girders, with tables, 6 nomismata. 110. A Treatise on the Bridge at the Horn, with the weights it has carried and the weights it has been asked to, 8 nomismata. 111. The Construction of Tramways, from the first survey to the first complaint, 5 nomismata. 112. Tables of Logarithms, to seven places, with the last place guaranteed by the printer, 3 nomismata. 113. Geometry for the Builder, in which the angles are right when the builder is.
+
+  **Novels in the Roman tongue.** 114. The House by the Cistern, a novel of the City in two volumes, in which a family is ruined by an inheritance and restored by a lawsuit, 4 nomismata. 115. A Winter in the Mese, being the diary of a young clerk, 2 nomismata. 116. The Admiral’s Daughter, a novel of the sea in one volume, the sea being the only part that has been to sea, 2 nomismata. 117. The Senator’s Day, of which the reader has been told too much already, and which sells nonetheless, 1 nomisma. 118. A Tale of the Walls, in which the Day of the Walls is spent, as it is in life, in walking.
+
+  **A notice to subscribers.** Books ordered from the West are sent by the express, and the express arrives at Adrianople at its pleasure. Subscribers who have waited longer than a month are asked to wait a little longer, and will be thanked. A list of the subscribers for the coming year will be printed, in the order of their paying, which is not the order of their rank.
+
+  Bindings in purple to order, for the Palace and for those who wish to be mistaken for it. Old books bought, and whole libraries. The shop is shut on the Day of the Walls.

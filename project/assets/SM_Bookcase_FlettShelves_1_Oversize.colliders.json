@@ -1,0 +1,218 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_Bookcase_FlettShelves_1_Oversize_Back",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.454287,
+        0.93,
+        0.016
+      ],
+      "pos": [
+        0.0,
+        1.145,
+        -0.016
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_FlettShelves_1_Oversize_Plinth",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.454287,
+        0.1075,
+        0.201171
+      ],
+      "pos": [
+        0.0,
+        0.1075,
+        -0.201171
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_FlettShelves_1_Oversize_Shelf0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.454287,
+        0.0125,
+        0.162476
+      ],
+      "pos": [
+        0.0,
+        0.2275,
+        -0.182476
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_FlettShelves_1_Oversize_Shelf1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.454287,
+        0.0125,
+        0.162476
+      ],
+      "pos": [
+        0.0,
+        0.7525,
+        -0.182476
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_FlettShelves_1_Oversize_Shelf2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.454287,
+        0.0125,
+        0.162476
+      ],
+      "pos": [
+        0.0,
+        1.2775,
+        -0.182476
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_FlettShelves_1_Oversize_Shelf3",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.454287,
+        0.0125,
+        0.162476
+      ],
+      "pos": [
+        0.0,
+        1.5475,
+        -0.182476
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_FlettShelves_1_Oversize_Shelf4",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.454287,
+        0.0125,
+        0.162476
+      ],
+      "pos": [
+        0.0,
+        1.8175,
+        -0.182476
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_FlettShelves_1_Oversize_SideL",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.167888,
+        1.2,
+        0.24223
+      ],
+      "pos": [
+        0.622175,
+        1.2,
+        -0.24223
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_FlettShelves_1_Oversize_SideR",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.167888,
+        1.2,
+        0.242111
+      ],
+      "pos": [
+        -0.622175,
+        1.2,
+        -0.242111
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_FlettShelves_1_Oversize_Top",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.454287,
+        0.1625,
+        0.213981
+      ],
+      "pos": [
+        0.0,
+        2.2375,
+        -0.213981
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

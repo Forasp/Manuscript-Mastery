@@ -1,0 +1,1934 @@
+{
+ "room": "scriptorium",
+ "title": "The Scriptorium",
+ "size_m": [
+  20,
+  16,
+  9
+ ],
+ "area_m2": 320,
+ "floors": 2,
+ "origin": "main floor centre; north +Y, east +X; Blender metres (engine: -x, z, y)",
+ "pieces": [
+  {
+   "mesh": "SM_Floor_Planks_4m",
+   "pos": [
+    -8.0,
+    -6.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Planks_4m",
+   "pos": [
+    -8.0,
+    -2.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Planks_4m",
+   "pos": [
+    -8.0,
+    2.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Planks_4m",
+   "pos": [
+    -8.0,
+    6.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Planks_4m",
+   "pos": [
+    -4.0,
+    -6.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Planks_4m",
+   "pos": [
+    -4.0,
+    -2.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Planks_4m",
+   "pos": [
+    -4.0,
+    2.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Planks_4m",
+   "pos": [
+    -4.0,
+    6.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Planks_4m",
+   "pos": [
+    0.0,
+    -6.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Planks_4m",
+   "pos": [
+    0.0,
+    -2.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Planks_4m",
+   "pos": [
+    0.0,
+    2.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Planks_4m",
+   "pos": [
+    0.0,
+    6.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Planks_4m",
+   "pos": [
+    4.0,
+    -6.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Planks_4m",
+   "pos": [
+    4.0,
+    -2.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Planks_4m",
+   "pos": [
+    4.0,
+    2.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Planks_4m",
+   "pos": [
+    4.0,
+    6.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Planks_4m",
+   "pos": [
+    8.0,
+    -6.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Planks_4m",
+   "pos": [
+    8.0,
+    -2.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Planks_4m",
+   "pos": [
+    8.0,
+    2.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Planks_4m",
+   "pos": [
+    8.0,
+    6.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    -8.0,
+    -6.0,
+    9
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    -8.0,
+    -2.0,
+    9
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    -8.0,
+    2.0,
+    9
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    -8.0,
+    6.0,
+    9
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    -4.0,
+    -6.0,
+    9
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    -4.0,
+    -2.0,
+    9
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    -4.0,
+    2.0,
+    9
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    -4.0,
+    6.0,
+    9
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    0.0,
+    -6.0,
+    9
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Skylight_4m",
+   "pos": [
+    0.0,
+    -2.0,
+    9
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Skylight_4m",
+   "pos": [
+    0.0,
+    2.0,
+    9
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    0.0,
+    6.0,
+    9
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    4.0,
+    -6.0,
+    9
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    4.0,
+    -2.0,
+    9
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    4.0,
+    2.0,
+    9
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    4.0,
+    6.0,
+    9
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    8.0,
+    -6.0,
+    9
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    8.0,
+    -2.0,
+    9
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    8.0,
+    2.0,
+    9
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    8.0,
+    6.0,
+    9
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Wall_Panelled_4m_9",
+   "pos": [
+    -8.0,
+    8.0,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "mesh": "SM_Wall_Lancet_W4_4m_9",
+   "pos": [
+    -4.0,
+    8.0,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "mesh": "SM_Window_W4",
+   "pos": [
+    -4.0,
+    8.0,
+    1.2
+   ],
+   "yaw": 0
+  },
+  {
+   "mesh": "SM_Wall_Lancet_W4_4m_9",
+   "pos": [
+    0.0,
+    8.0,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "mesh": "SM_Window_W4",
+   "pos": [
+    0.0,
+    8.0,
+    1.2
+   ],
+   "yaw": 0
+  },
+  {
+   "mesh": "SM_Wall_Lancet_W4_4m_9",
+   "pos": [
+    4.0,
+    8.0,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "mesh": "SM_Window_W4",
+   "pos": [
+    4.0,
+    8.0,
+    1.2
+   ],
+   "yaw": 0
+  },
+  {
+   "mesh": "SM_Wall_Panelled_4m_9",
+   "pos": [
+    8.0,
+    8.0,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "mesh": "SM_Wall_Panelled_4m_9",
+   "pos": [
+    -8.0,
+    -8.0,
+    0
+   ],
+   "yaw": 180
+  },
+  {
+   "mesh": "SM_Wall_Panelled_4m_9",
+   "pos": [
+    -4.0,
+    -8.0,
+    0
+   ],
+   "yaw": 180
+  },
+  {
+   "mesh": "SM_Wall_Plaster_4m_3",
+   "pos": [
+    0.0,
+    -8.0,
+    0
+   ],
+   "yaw": 180
+  },
+  {
+   "mesh": "SM_Wall_Portal_P1_4m",
+   "pos": [
+    0.0,
+    -8.0,
+    3
+   ],
+   "yaw": 180
+  },
+  {
+   "mesh": "SM_PortalDoor_Leaf_L",
+   "pos": [
+    1.2,
+    -7.81,
+    3
+   ],
+   "yaw": 180
+  },
+  {
+   "mesh": "SM_PortalDoor_Leaf_R",
+   "pos": [
+    -1.2,
+    -7.81,
+    3
+   ],
+   "yaw": 180
+  },
+  {
+   "mesh": "SM_Portal_Threshold",
+   "pos": [
+    0.0,
+    -8.0,
+    3
+   ],
+   "yaw": 180
+  },
+  {
+   "mesh": "SM_Wall_Panelled_4m_9",
+   "pos": [
+    4.0,
+    -8.0,
+    0
+   ],
+   "yaw": 180
+  },
+  {
+   "mesh": "SM_Wall_Panelled_4m_9",
+   "pos": [
+    8.0,
+    -8.0,
+    0
+   ],
+   "yaw": 180
+  },
+  {
+   "mesh": "SM_Wall_Panelled_4m_9",
+   "pos": [
+    -10.0,
+    -6.0,
+    0
+   ],
+   "yaw": 90
+  },
+  {
+   "mesh": "SM_Wall_Door_D1_4m_6",
+   "pos": [
+    -10.0,
+    -2.0,
+    0
+   ],
+   "yaw": 90
+  },
+  {
+   "mesh": "SM_Wall_Plaster_4m_3",
+   "pos": [
+    -10.0,
+    -2.0,
+    6
+   ],
+   "yaw": 90
+  },
+  {
+   "mesh": "SM_Wall_Panelled_4m_9",
+   "pos": [
+    -10.0,
+    2.0,
+    0
+   ],
+   "yaw": 90
+  },
+  {
+   "mesh": "SM_Wall_Panelled_4m_9",
+   "pos": [
+    -10.0,
+    6.0,
+    0
+   ],
+   "yaw": 90
+  },
+  {
+   "mesh": "SM_Wall_Panelled_4m_9",
+   "pos": [
+    10.0,
+    -6.0,
+    0
+   ],
+   "yaw": -90
+  },
+  {
+   "mesh": "SM_Wall_Panelled_4m_9",
+   "pos": [
+    10.0,
+    -2.0,
+    0
+   ],
+   "yaw": -90
+  },
+  {
+   "mesh": "SM_Wall_Door_D1_4m_6",
+   "pos": [
+    10.0,
+    2.0,
+    0
+   ],
+   "yaw": -90
+  },
+  {
+   "mesh": "SM_Wall_Plaster_4m_3",
+   "pos": [
+    10.0,
+    2.0,
+    6
+   ],
+   "yaw": -90
+  },
+  {
+   "mesh": "SM_Wall_Panelled_4m_9",
+   "pos": [
+    10.0,
+    6.0,
+    0
+   ],
+   "yaw": -90
+  },
+  {
+   "mesh": "SM_Gallery_4m_D2_NB",
+   "pos": [
+    -8.0,
+    -7.85,
+    3
+   ],
+   "yaw": 180
+  },
+  {
+   "mesh": "SM_Gallery_4m_D2_NB",
+   "pos": [
+    -4.0,
+    -7.85,
+    3
+   ],
+   "yaw": 180
+  },
+  {
+   "mesh": "SM_Gallery_4m_D2",
+   "pos": [
+    0.0,
+    -7.85,
+    3
+   ],
+   "yaw": 180
+  },
+  {
+   "mesh": "SM_Gallery_4m_D2_NB",
+   "pos": [
+    4.0,
+    -7.85,
+    3
+   ],
+   "yaw": 180
+  },
+  {
+   "mesh": "SM_Gallery_4m_D2_NB",
+   "pos": [
+    8.0,
+    -7.85,
+    3
+   ],
+   "yaw": 180
+  },
+  {
+   "mesh": "SM_Gallery_4m_D2_NB",
+   "pos": [
+    9.85,
+    -3.85,
+    3
+   ],
+   "yaw": -90
+  },
+  {
+   "mesh": "SM_Gallery_4m_D2",
+   "pos": [
+    9.85,
+    0.15,
+    3
+   ],
+   "yaw": -90
+  },
+  {
+   "mesh": "SM_Gallery_4m_D2_NB",
+   "pos": [
+    9.85,
+    4.15,
+    3
+   ],
+   "yaw": -90
+  },
+  {
+   "mesh": "SM_Gallery_4m_D2_NB",
+   "pos": [
+    -9.85,
+    -3.85,
+    3
+   ],
+   "yaw": 90
+  },
+  {
+   "mesh": "SM_Gallery_4m_D2",
+   "pos": [
+    -9.85,
+    0.15,
+    3
+   ],
+   "yaw": 90
+  },
+  {
+   "mesh": "SM_Gallery_4m_D2_NB",
+   "pos": [
+    -9.85,
+    4.15,
+    3
+   ],
+   "yaw": 90
+  },
+  {
+   "mesh": "SM_Railing_4m",
+   "pos": [
+    -5.85,
+    -5.89,
+    3
+   ],
+   "yaw": 0
+  },
+  {
+   "mesh": "SM_Railing_2p65m",
+   "pos": [
+    -2.525,
+    -5.89,
+    3
+   ],
+   "yaw": 0
+  },
+  {
+   "mesh": "SM_Railing_4m",
+   "pos": [
+    -7.89,
+    -3.85,
+    3
+   ],
+   "yaw": 90
+  },
+  {
+   "mesh": "SM_Railing_4m",
+   "pos": [
+    -7.89,
+    0.15,
+    3
+   ],
+   "yaw": 90
+  },
+  {
+   "mesh": "SM_Railing_4m",
+   "pos": [
+    -7.89,
+    4.15,
+    3
+   ],
+   "yaw": 90
+  },
+  {
+   "mesh": "SM_Railing_2m",
+   "pos": [
+    -8.85,
+    6.11,
+    3
+   ],
+   "yaw": 0
+  },
+  {
+   "mesh": "SM_Railing_4m",
+   "pos": [
+    5.85,
+    -5.89,
+    3
+   ],
+   "yaw": 0
+  },
+  {
+   "mesh": "SM_Railing_2p65m",
+   "pos": [
+    2.525,
+    -5.89,
+    3
+   ],
+   "yaw": 0
+  },
+  {
+   "mesh": "SM_Railing_4m",
+   "pos": [
+    7.89,
+    -3.85,
+    3
+   ],
+   "yaw": 90
+  },
+  {
+   "mesh": "SM_Railing_4m",
+   "pos": [
+    7.89,
+    0.15,
+    3
+   ],
+   "yaw": 90
+  },
+  {
+   "mesh": "SM_Railing_4m",
+   "pos": [
+    7.89,
+    4.15,
+    3
+   ],
+   "yaw": 90
+  },
+  {
+   "mesh": "SM_Railing_2m",
+   "pos": [
+    8.85,
+    6.11,
+    3
+   ],
+   "yaw": 0
+  },
+  {
+   "mesh": "SM_Stair_Grand_3m",
+   "pos": [
+    0,
+    -0.45,
+    0
+   ],
+   "yaw": 180
+  },
+  {
+   "mesh": "SM_Bookcase_Oversize",
+   "pos": [
+    -9.79,
+    4.9,
+    3
+   ],
+   "yaw": 90,
+   "stratum": null
+  },
+  {
+   "mesh": "SM_Bookcase_Standard",
+   "pos": [
+    -9.1,
+    -7.79,
+    3
+   ],
+   "yaw": 180,
+   "stratum": null
+  },
+  {
+   "mesh": "SM_Bookcase_Standard",
+   "pos": [
+    -8.1,
+    -7.79,
+    3
+   ],
+   "yaw": 180,
+   "stratum": null
+  },
+  {
+   "mesh": "SM_Bookcase_Standard",
+   "pos": [
+    -7.1,
+    -7.79,
+    3
+   ],
+   "yaw": 180,
+   "stratum": null
+  },
+  {
+   "mesh": "SM_Bookcase_Standard",
+   "pos": [
+    -6.1,
+    -7.79,
+    3
+   ],
+   "yaw": 180,
+   "stratum": null
+  },
+  {
+   "mesh": "SM_Bookcase_Standard",
+   "pos": [
+    -5.1,
+    -7.79,
+    3
+   ],
+   "yaw": 180,
+   "stratum": null
+  },
+  {
+   "mesh": "SM_Bookcase_Standard",
+   "pos": [
+    -4.1,
+    -7.79,
+    3
+   ],
+   "yaw": 180,
+   "stratum": null
+  },
+  {
+   "mesh": "SM_Bookcase_Standard",
+   "pos": [
+    -3.1,
+    -7.79,
+    3
+   ],
+   "yaw": 180,
+   "stratum": null
+  },
+  {
+   "mesh": "SM_Bookcase_Standard",
+   "pos": [
+    3.1,
+    -7.79,
+    3
+   ],
+   "yaw": 180,
+   "stratum": null
+  },
+  {
+   "mesh": "SM_Bookcase_Standard",
+   "pos": [
+    4.1,
+    -7.79,
+    3
+   ],
+   "yaw": 180,
+   "stratum": null
+  },
+  {
+   "mesh": "SM_Bookcase_Standard",
+   "pos": [
+    5.1,
+    -7.79,
+    3
+   ],
+   "yaw": 180,
+   "stratum": null
+  },
+  {
+   "mesh": "SM_Bookcase_Standard",
+   "pos": [
+    6.1,
+    -7.79,
+    3
+   ],
+   "yaw": 180,
+   "stratum": null
+  },
+  {
+   "mesh": "SM_Bookcase_Standard",
+   "pos": [
+    7.1,
+    -7.79,
+    3
+   ],
+   "yaw": 180,
+   "stratum": null
+  },
+  {
+   "mesh": "SM_Bookcase_Standard",
+   "pos": [
+    8.1,
+    -7.79,
+    3
+   ],
+   "yaw": 180,
+   "stratum": null
+  },
+  {
+   "mesh": "SM_Bookcase_Standard",
+   "pos": [
+    9.1,
+    -7.79,
+    3
+   ],
+   "yaw": 180,
+   "stratum": null
+  },
+  {
+   "mesh": "SM_ExemplarStand",
+   "pos": [
+    8.6,
+    -3,
+    3
+   ],
+   "yaw": -90
+  },
+  {
+   "mesh": "SM_ExemplarStand",
+   "pos": [
+    -8.6,
+    -3,
+    3
+   ],
+   "yaw": 90
+  },
+  {
+   "mesh": "SM_ExemplarStand",
+   "pos": [
+    8.6,
+    0,
+    3
+   ],
+   "yaw": -90
+  },
+  {
+   "mesh": "SM_ExemplarStand",
+   "pos": [
+    -8.6,
+    0,
+    3
+   ],
+   "yaw": 90
+  },
+  {
+   "mesh": "SM_ExemplarStand",
+   "pos": [
+    8.6,
+    3,
+    3
+   ],
+   "yaw": -90
+  },
+  {
+   "mesh": "SM_ExemplarStand",
+   "pos": [
+    -8.6,
+    3,
+    3
+   ],
+   "yaw": 90
+  },
+  {
+   "mesh": "SM_ScribeDesk_Four",
+   "pos": [
+    0,
+    5.0,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "mesh": "SM_ScribeDesk",
+   "pos": [
+    -6,
+    4.6,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "mesh": "SM_ScribeDesk",
+   "pos": [
+    6,
+    4.6,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "mesh": "SM_Carrel",
+   "pos": [
+    -7.5,
+    -7.85,
+    0
+   ],
+   "yaw": 180
+  },
+  {
+   "mesh": "SM_Carrel",
+   "pos": [
+    -5.7,
+    -7.85,
+    0
+   ],
+   "yaw": 180
+  },
+  {
+   "mesh": "SM_Carrel",
+   "pos": [
+    5.7,
+    -7.85,
+    0
+   ],
+   "yaw": 180
+  },
+  {
+   "mesh": "SM_Carrel",
+   "pos": [
+    7.5,
+    -7.85,
+    0
+   ],
+   "yaw": 180
+  },
+  {
+   "mesh": "SM_Bookcase_Standard",
+   "pos": [
+    -9.79,
+    -7.1,
+    0.0
+   ],
+   "yaw": 90,
+   "stratum": "0"
+  },
+  {
+   "mesh": "SM_Bookcase_Standard",
+   "pos": [
+    -9.79,
+    -6.1,
+    0.0
+   ],
+   "yaw": 90,
+   "stratum": "0"
+  },
+  {
+   "mesh": "SM_Bookcase_Standard",
+   "pos": [
+    -9.79,
+    -5.1,
+    0.0
+   ],
+   "yaw": 90,
+   "stratum": "0"
+  },
+  {
+   "mesh": "SM_Bookcase_Standard",
+   "pos": [
+    -9.79,
+    4.9,
+    0.0
+   ],
+   "yaw": 90,
+   "stratum": "I"
+  },
+  {
+   "mesh": "SM_Bookcase_Standard",
+   "pos": [
+    -9.79,
+    5.9,
+    0.0
+   ],
+   "yaw": 90,
+   "stratum": "I"
+  },
+  {
+   "mesh": "SM_Bookcase_Standard",
+   "pos": [
+    -9.79,
+    6.9,
+    0.0
+   ],
+   "yaw": 90,
+   "stratum": "I"
+  },
+  {
+   "mesh": "SM_Bookcase_Standard",
+   "pos": [
+    9.79,
+    -7.1,
+    0.0
+   ],
+   "yaw": -90,
+   "stratum": "II"
+  },
+  {
+   "mesh": "SM_Bookcase_Standard",
+   "pos": [
+    9.79,
+    -6.1,
+    0.0
+   ],
+   "yaw": -90,
+   "stratum": "II"
+  },
+  {
+   "mesh": "SM_Bookcase_Standard",
+   "pos": [
+    9.79,
+    -5.1,
+    0.0
+   ],
+   "yaw": -90,
+   "stratum": "II"
+  },
+  {
+   "mesh": "SM_Bookcase_Standard",
+   "pos": [
+    9.79,
+    4.9,
+    0.0
+   ],
+   "yaw": -90,
+   "stratum": "III"
+  },
+  {
+   "mesh": "SM_Bookcase_Standard",
+   "pos": [
+    9.79,
+    5.9,
+    0.0
+   ],
+   "yaw": -90,
+   "stratum": "III"
+  },
+  {
+   "mesh": "SM_Bookcase_Standard",
+   "pos": [
+    9.79,
+    6.9,
+    0.0
+   ],
+   "yaw": -90,
+   "stratum": "III"
+  },
+  {
+   "mesh": "SM_Floor_Stone_4m",
+   "pos": [
+    -16.15,
+    -2,
+    0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    -16.15,
+    -2,
+    3.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Stone_4m",
+   "pos": [
+    -12.15,
+    -2,
+    0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    -12.15,
+    -2,
+    3.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Wall_Plaster_4m_3",
+   "pos": [
+    -16.15,
+    0,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "mesh": "SM_Wall_Plaster_4m_3",
+   "pos": [
+    -12.15,
+    0,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "mesh": "SM_Wall_Plaster_4m_3",
+   "pos": [
+    -16.15,
+    -4,
+    0
+   ],
+   "yaw": 180
+  },
+  {
+   "mesh": "SM_Wall_Plaster_4m_3",
+   "pos": [
+    -12.15,
+    -4,
+    0
+   ],
+   "yaw": 180
+  },
+  {
+   "mesh": "SM_Wall_Portal_P1_4m",
+   "pos": [
+    -18.15,
+    -2.0,
+    0
+   ],
+   "yaw": 90
+  },
+  {
+   "mesh": "SM_Floor_Stone_4m",
+   "pos": [
+    12.15,
+    2,
+    0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    12.15,
+    2,
+    3.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Wall_Plaster_4m_3",
+   "pos": [
+    12.15,
+    4,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "mesh": "SM_Wall_Plaster_4m_3",
+   "pos": [
+    12.15,
+    0,
+    0
+   ],
+   "yaw": 180
+  },
+  {
+   "mesh": "SM_Wall_Plaster_4m_3",
+   "pos": [
+    14.15,
+    2,
+    0
+   ],
+   "yaw": -90
+  },
+  {
+   "mesh": "SM_InkRack",
+   "pos": [
+    12.0,
+    3.6,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "mesh": "SM_Inkwell",
+   "pos": [
+    12.0,
+    1.0,
+    0.9
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_HangingLamp",
+   "pos": [
+    -5,
+    -3,
+    6.5
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_HangingLamp",
+   "pos": [
+    5,
+    -3,
+    6.5
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_HangingLamp",
+   "pos": [
+    -5,
+    3,
+    6.5
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_HangingLamp",
+   "pos": [
+    5,
+    3,
+    6.5
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_ScribeDesk",
+   "pos": [
+    -3.875,
+    -5.575,
+    0.0
+   ],
+   "yaw": 180,
+   "note": "dressing (auto)"
+  },
+  {
+   "mesh": "SM_Stool",
+   "pos": [
+    -3.875,
+    -4.975,
+    0.0
+   ],
+   "yaw": 180,
+   "note": "dressing (auto)"
+  },
+  {
+   "mesh": "SM_Inkwell",
+   "pos": [
+    -3.675,
+    -5.625,
+    0.998
+   ],
+   "yaw": 180,
+   "note": "dressing (auto)"
+  },
+  {
+   "mesh": "SM_Quill",
+   "pos": [
+    -3.975,
+    -5.625,
+    0.998
+   ],
+   "yaw": 210,
+   "note": "dressing (auto)"
+  },
+  {
+   "mesh": "SM_Rug_Turkey",
+   "pos": [
+    7.875,
+    -2.625,
+    0.0
+   ],
+   "yaw": 270,
+   "note": "dressing (auto)"
+  },
+  {
+   "mesh": "SM_ArmChair",
+   "pos": [
+    8.225,
+    -2.075,
+    0.0
+   ],
+   "yaw": 110,
+   "note": "dressing (auto)"
+  },
+  {
+   "mesh": "SM_SideTable",
+   "pos": [
+    8.325,
+    -3.075,
+    0.0
+   ],
+   "yaw": 270,
+   "note": "dressing (auto)"
+  },
+  {
+   "mesh": "SM_OilLamp_Desk",
+   "pos": [
+    8.325,
+    -3.075,
+    0.65
+   ],
+   "yaw": 270,
+   "note": "dressing (auto)"
+  },
+  {
+   "mesh": "SM_Footstool",
+   "pos": [
+    7.425,
+    -2.325,
+    0.0
+   ],
+   "yaw": 270,
+   "note": "dressing (auto)"
+  },
+  {
+   "mesh": "SM_DocumentBox",
+   "pos": [
+    -6.375,
+    6.625,
+    0.0
+   ],
+   "yaw": 0,
+   "note": "dressing (auto)"
+  },
+  {
+   "mesh": "SM_DocumentBox",
+   "pos": [
+    -6.375,
+    6.625,
+    0.115
+   ],
+   "yaw": 6,
+   "note": "dressing (auto)"
+  },
+  {
+   "mesh": "SM_DocumentBox",
+   "pos": [
+    -5.775,
+    6.675,
+    0.0
+   ],
+   "yaw": 356,
+   "note": "dressing (auto)"
+  },
+  {
+   "mesh": "SM_LedgerStack",
+   "pos": [
+    -6.975,
+    6.525,
+    0.0
+   ],
+   "yaw": 25,
+   "note": "dressing (auto)"
+  },
+  {
+   "mesh": "SM_BookBundle_Tied_B",
+   "pos": [
+    -5.825,
+    6.075,
+    0.0
+   ],
+   "yaw": 330,
+   "note": "dressing (auto)"
+  },
+  {
+   "mesh": "SM_ScribeDesk",
+   "pos": [
+    3.875,
+    6.575,
+    0.0
+   ],
+   "yaw": 0,
+   "note": "dressing (auto)"
+  },
+  {
+   "mesh": "SM_Stool",
+   "pos": [
+    3.875,
+    5.975,
+    0.0
+   ],
+   "yaw": 0,
+   "note": "dressing (auto)"
+  },
+  {
+   "mesh": "SM_Inkwell",
+   "pos": [
+    3.675,
+    6.625,
+    0.998
+   ],
+   "yaw": 0,
+   "note": "dressing (auto)"
+  },
+  {
+   "mesh": "SM_Quill",
+   "pos": [
+    3.975,
+    6.625,
+    0.998
+   ],
+   "yaw": 30,
+   "note": "dressing (auto)"
+  },
+  {
+   "mesh": "SM_Rug_Turkey",
+   "pos": [
+    -1.125,
+    2.375,
+    0.0
+   ],
+   "yaw": 0,
+   "note": "dressing (auto)"
+  },
+  {
+   "mesh": "SM_ArmChair",
+   "pos": [
+    -1.675,
+    2.725,
+    0.0
+   ],
+   "yaw": 200,
+   "note": "dressing (auto)"
+  },
+  {
+   "mesh": "SM_SideTable",
+   "pos": [
+    -0.675,
+    2.825,
+    0.0
+   ],
+   "yaw": 0,
+   "note": "dressing (auto)"
+  },
+  {
+   "mesh": "SM_OilLamp_Desk",
+   "pos": [
+    -0.675,
+    2.825,
+    0.65
+   ],
+   "yaw": 0,
+   "note": "dressing (auto)"
+  },
+  {
+   "mesh": "SM_Footstool",
+   "pos": [
+    -1.425,
+    1.925,
+    0.0
+   ],
+   "yaw": 0,
+   "note": "dressing (auto)"
+  },
+  {
+   "mesh": "SM_DocumentBox",
+   "pos": [
+    8.375,
+    2.875,
+    0.0
+   ],
+   "yaw": 270,
+   "note": "dressing (auto)"
+  },
+  {
+   "mesh": "SM_DocumentBox",
+   "pos": [
+    8.375,
+    2.875,
+    0.115
+   ],
+   "yaw": 276,
+   "note": "dressing (auto)"
+  },
+  {
+   "mesh": "SM_DocumentBox",
+   "pos": [
+    8.425,
+    2.275,
+    0.0
+   ],
+   "yaw": 266,
+   "note": "dressing (auto)"
+  },
+  {
+   "mesh": "SM_LedgerStack",
+   "pos": [
+    8.275,
+    3.475,
+    0.0
+   ],
+   "yaw": 295,
+   "note": "dressing (auto)"
+  },
+  {
+   "mesh": "SM_BookBundle_Tied_B",
+   "pos": [
+    7.825,
+    2.325,
+    0.0
+   ],
+   "yaw": 240,
+   "note": "dressing (auto)"
+  },
+  {
+   "mesh": "SM_ScribeDesk",
+   "pos": [
+    -8.575,
+    1.125,
+    0.0
+   ],
+   "yaw": 90,
+   "note": "dressing (auto)"
+  },
+  {
+   "mesh": "SM_Stool",
+   "pos": [
+    -7.975,
+    1.125,
+    0.0
+   ],
+   "yaw": 90,
+   "note": "dressing (auto)"
+  },
+  {
+   "mesh": "SM_Inkwell",
+   "pos": [
+    -8.625,
+    0.925,
+    0.998
+   ],
+   "yaw": 90,
+   "note": "dressing (auto)"
+  },
+  {
+   "mesh": "SM_Quill",
+   "pos": [
+    -8.625,
+    1.225,
+    0.998
+   ],
+   "yaw": 120,
+   "note": "dressing (auto)"
+  },
+  {
+   "mesh": "SM_Rug_Turkey",
+   "pos": [
+    4.125,
+    0.625,
+    0.0
+   ],
+   "yaw": 270,
+   "note": "dressing (auto)"
+  },
+  {
+   "mesh": "SM_ArmChair",
+   "pos": [
+    4.475,
+    1.175,
+    0.0
+   ],
+   "yaw": 110,
+   "note": "dressing (auto)"
+  },
+  {
+   "mesh": "SM_SideTable",
+   "pos": [
+    4.575,
+    0.175,
+    0.0
+   ],
+   "yaw": 270,
+   "note": "dressing (auto)"
+  },
+  {
+   "mesh": "SM_OilLamp_Desk",
+   "pos": [
+    4.575,
+    0.175,
+    0.65
+   ],
+   "yaw": 270,
+   "note": "dressing (auto)"
+  },
+  {
+   "mesh": "SM_Footstool",
+   "pos": [
+    3.675,
+    0.925,
+    0.0
+   ],
+   "yaw": 270,
+   "note": "dressing (auto)"
+  }
+ ],
+ "portals": [
+  {
+   "id": "scriptorium.stair-head",
+   "door": "reading-scriptorium",
+   "to": "reading-room.gallery-back-stair",
+   "lock": "flag:scriptorium-open",
+   "pos": [
+    0.0,
+    -8.0,
+    3
+   ],
+   "yaw": 180,
+   "spawn": [
+    0.0,
+    -6.25,
+    3
+   ],
+   "spawn_m": 1.6,
+   "door_class": "oak",
+   "stratum_tint": 0
+  },
+  {
+   "id": "scriptorium.press-door",
+   "door": "scriptorium-cipher",
+   "to": "cipher-cabinet.panel-door",
+   "lock": "flag:cipher-card & flag:renown-4",
+   "pos": [
+    -18.15,
+    -2.0,
+    0
+   ],
+   "yaw": 90,
+   "spawn": [
+    -16.4,
+    -2.0,
+    0
+   ],
+   "spawn_m": 1.6,
+   "note": "in the press cupboard room (the drawn keyhole)",
+   "door_class": "oak",
+   "stratum_tint": 0
+  }
+ ],
+ "lights": [
+  {
+   "kind": "skylight",
+   "pos": [
+    0,
+    -2,
+    8.0
+   ],
+   "colour": "#E9E4D6",
+   "strength": 3.0,
+   "range": 15,
+   "shaft": true
+  },
+  {
+   "kind": "skylight",
+   "pos": [
+    0,
+    2,
+    8.0
+   ],
+   "colour": "#E9E4D6",
+   "strength": 3.0,
+   "range": 15,
+   "shaft": true
+  },
+  {
+   "kind": "window",
+   "pos": [
+    -4.0,
+    6.8,
+    4.2
+   ],
+   "yaw": 0,
+   "colour": "#E9E4D6",
+   "strength": 1.6,
+   "range": 12
+  },
+  {
+   "kind": "window",
+   "pos": [
+    0.0,
+    6.8,
+    4.2
+   ],
+   "yaw": 0,
+   "colour": "#E9E4D6",
+   "strength": 1.6,
+   "range": 12
+  },
+  {
+   "kind": "window",
+   "pos": [
+    4.0,
+    6.8,
+    4.2
+   ],
+   "yaw": 0,
+   "colour": "#E9E4D6",
+   "strength": 1.6,
+   "range": 12
+  },
+  {
+   "kind": "point",
+   "pos": [
+    -5,
+    -3,
+    6.4
+   ],
+   "colour": "#FFB347",
+   "intensity": 3.4,
+   "range": 13
+  },
+  {
+   "kind": "point",
+   "pos": [
+    5,
+    -3,
+    6.4
+   ],
+   "colour": "#FFB347",
+   "intensity": 3.4,
+   "range": 13
+  },
+  {
+   "kind": "point",
+   "pos": [
+    -5,
+    3,
+    6.4
+   ],
+   "colour": "#FFB347",
+   "intensity": 3.4,
+   "range": 13
+  },
+  {
+   "kind": "point",
+   "pos": [
+    5,
+    3,
+    6.4
+   ],
+   "colour": "#FFB347",
+   "intensity": 3.4,
+   "range": 13
+  }
+ ],
+ "markers": [],
+ "decals": [],
+ "particles": [],
+ "environment": {},
+ "capacity": {
+  "cases": {
+   "SM_Bookcase_Oversize": 1,
+   "SM_Bookcase_Standard": 26
+  },
+  "slots": 3017
+ },
+ "notes": [
+  "writing: ~320 m2 over two floors (copying floor, exemplar gallery above)."
+ ],
+ "source": "art/blender/scripts/blockout.py"
+}

@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Library HUD</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&amp;family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1920px; height: 1080px; position: relative; overflow: hidden; background: #0b0b0e; font-family: 'Cormorant Garamond', Georgia, serif; color: #EFE8D6">
+
+<img src="{{bg}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: 300px; background: linear-gradient(180deg, rgba(6,6,9,0.62) 0%, rgba(6,6,9,0.28) 55%, rgba(6,6,9,0) 100%)"></div>
+
+<!-- TOP LEFT: menu medallions + room plaque -->
+<div style="position: absolute; left: 40px; top: 32px; display: flex; flex-direction: column; gap: 22px; z-index: 3">
+  <nav aria-label="Game menus" style="display: flex; align-items: flex-start; gap: 14px; padding: 12px 18px 10px 14px; border-radius: 44px; background: rgba(10,10,14,0.58); border: 1px solid {{accentSoft}}; backdrop-filter: blur(6px); width: fit-content">
+
+    <div onMouseEnter="{{pause.enter}}" onMouseLeave="{{leave}}" style="position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px">
+      <button type="button" aria-label="Pause menu" aria-pressed="{{paused}}" onClick="{{togglePause}}" onFocus="{{pause.enter}}" onBlur="{{leave}}" style="width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; color: {{pause.fg}}; background: {{pause.bg}}; border: 1px solid {{pause.border}}; box-shadow: inset 0 0 0 3px rgba(10,10,14,0.7), inset 0 0 0 4px {{pause.ring}}">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><line x1="9" y1="6" x2="9" y2="18"></line><line x1="15" y1="6" x2="15" y2="18"></line></svg>
+      </button>
+      <span style="font-family: Cinzel, serif; font-size: 11px; letter-spacing: 0.08em; color: #D9D1BE">Esc</span>
+      <sc-if value="{{pause.hovered}}" hint-placeholder-val="{{ false }}">
+        <div role="tooltip" style="position: absolute; top: 92px; left: -4px; width: 220px; padding: 10px 14px; border-radius: 6px; background: rgba(10,10,14,0.92); border: 1px solid {{accentSoft}}">
+          <div style="font-family: Cinzel, serif; font-size: 14px; letter-spacing: 0.06em; color: {{accent}}">Pause</div>
+          <div style="font-size: 16px; line-height: 1.3; color: #E6DFCC">Settings, save and quit</div>
+        </div>
+      </sc-if>
+    </div>
+
+    <div aria-hidden="true" style="width: 1px; height: 46px; margin-top: 5px; background: {{accentSoft}}"></div>
+
+    <sc-for list="{{menus}}" as="item" hint-placeholder-count="5">
+      <div onMouseEnter="{{item.enter}}" onMouseLeave="{{leave}}" style="position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px">
+        <button type="button" aria-label="{{item.label}}" aria-pressed="{{item.open}}" onClick="{{item.toggle}}" onFocus="{{item.enter}}" onBlur="{{leave}}" style="position: relative; width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; color: {{item.fg}}; background: {{item.bg}}; border: 1px solid {{item.border}}; box-shadow: inset 0 0 0 3px rgba(10,10,14,0.7), inset 0 0 0 4px {{item.ring}}">
+          <sc-if value="{{item.isBag}}" hint-placeholder-val="{{ false }}">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7h6"></path><path d="M9.5 7C6 9.5 4.5 13 5.2 16.4 5.8 19.6 18.2 19.6 18.8 16.4 19.5 13 18 9.5 14.5 7"></path><path d="M9.5 4l2.5 3 2.5-3"></path><path d="M12 11.5l.9 1.8 1.9.3-1.4 1.3.3 1.9-1.7-.9-1.7.9.3-1.9-1.4-1.3 1.9-.3z"></path></svg>
+          </sc-if>
+          <sc-if value="{{item.isRun}}" hint-placeholder-val="{{ false }}">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3h11"></path><path d="M6.5 21h11"></path><path d="M8 3c0 5 8 6 8 9s-8 4-8 9"></path><path d="M16 3c0 5-8 6-8 9s8 4 8 9"></path><path d="M10 18.5h4"></path></svg>
+          </sc-if>
+          <sc-if value="{{item.isJournal}}" hint-placeholder-val="{{ false }}">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5.5A2.5 2.5 0 0 1 7.5 3H19v15H7.5A2.5 2.5 0 0 0 5 20.5z"></path><path d="M5 20.5A2.5 2.5 0 0 0 7.5 23H19v-5"></path><path d="M11 3v7l2-1.4 2 1.4V3"></path></svg>
+          </sc-if>
+          <sc-if value="{{item.isUpgrade}}" hint-placeholder-val="{{ false }}">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 13l6-6 6 6"></path><path d="M6 19l6-6 6 6"></path><path d="M12 2.5v1.5"></path></svg>
+          </sc-if>
+          <sc-if value="{{item.isCraft}}" hint-placeholder-val="{{ false }}">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11h17"></path><path d="M5 11a7 7 0 0 0 14 0"></path><path d="M9.5 17.6L8.5 21h7l-1-3.4"></path><path d="M13.5 10l5.5-7"></path></svg>
+          </sc-if>
+          <sc-if value="{{item.hasBadge}}" hint-placeholder-val="{{ false }}">
+            <span aria-hidden="true" style="position: absolute; top: -2px; right: -4px; min-width: 20px; height: 20px; padding: 0 5px; box-sizing: border-box; border-radius: 10px; background: {{accent}}; color: #15130F; font-family: Cinzel, serif; font-size: 11px; font-weight: 600; line-height: 20px; text-align: center">{{item.badge}}</span>
+          </sc-if>
+        </button>
+        <span style="font-family: Cinzel, serif; font-size: 11px; letter-spacing: 0.08em; color: #D9D1BE">{{item.key}}</span>
+        <sc-if value="{{item.hovered}}" hint-placeholder-val="{{ false }}">
+          <div role="tooltip" style="position: absolute; top: 92px; left: -4px; width: 230px; padding: 10px 14px; border-radius: 6px; background: rgba(10,10,14,0.92); border: 1px solid {{accentSoft}}">
+            <div style="font-family: Cinzel, serif; font-size: 14px; letter-spacing: 0.06em; color: {{accent}}">{{item.label}}</div>
+            <div style="font-size: 16px; line-height: 1.3; color: #E6DFCC">{{item.desc}}</div>
+          </div>
+        </sc-if>
+      </div>
+    </sc-for>
+  </nav>
+
+  <section aria-label="Current room" style="display: flex; flex-direction: column; gap: 10px; padding-left: 6px; width: 360px">
+    <div style="font-family: Cinzel, serif; font-size: 24px; font-weight: 500; letter-spacing: 0.05em; color: #F3ECDA; text-shadow: 0 1px 8px rgba(0,0,0,0.7)">{{room}}</div>
+    <div style="display: flex; align-items: center; gap: 12px">
+      <div role="progressbar" aria-label="Room restored" aria-valuemin="0" aria-valuemax="{{total}}" aria-valuenow="{{restored}}" style="width: 220px; height: 4px; border-radius: 2px; background: rgba(239,232,214,0.18); overflow: hidden">
+        <div style="height: 100%; width: {{pctStr}}; background: {{accent}}"></div>
+      </div>
+      <span style="font-size: 17px; color: #E6DFCC; text-shadow: 0 1px 6px rgba(0,0,0,0.8); font-variant-numeric: tabular-nums">{{pct}}% restored · {{restored}} / {{total}}</span>
+    </div>
+    <div style="display: flex; gap: 6px">
+      <sc-for list="{{tags}}" as="tag" hint-placeholder-count="2">
+        <span style="font-family: Cinzel, serif; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; padding: 3px 9px; border-radius: 3px; color: #E6DFCC; background: rgba(10,10,14,0.55); border: 1px solid {{accentSoft}}">{{tag}}</span>
+      </sc-for>
+    </div>
+  </section>
+</div>
+
+<!-- TOP RIGHT: almanac (date/time) + run meta + resources -->
+<div style="position: absolute; right: 40px; top: 32px; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; z-index: 2">
+  <section aria-label="Date and time" style="display: flex; align-items: center; gap: 18px; padding: 12px 24px 12px 12px; border-radius: 52px 8px 8px 52px; background: rgba(10,10,14,0.58); border: 1px solid {{accentSoft}}; backdrop-filter: blur(6px)">
+    <svg width="84" height="84" viewBox="0 0 100 100" role="img" aria-label="Day dial: {{period}}">
+      <circle cx="50" cy="50" r="46" fill="rgba(10,10,14,0.6)" stroke="{{accent}}" stroke-width="1.2"></circle>
+      <path d="M 8 50 A 42 42 0 0 0 92 50 Z" fill="rgba(0,0,0,0.45)"></path>
+      <circle cx="50" cy="50" r="42" fill="none" stroke="{{accentSoft}}" stroke-width="1"></circle>
+      <line x1="50" y1="4" x2="50" y2="12" stroke="{{accent}}" stroke-width="1.4"></line>
+      <line x1="50" y1="88" x2="50" y2="96" stroke="{{accent}}" stroke-width="1.4"></line>
+      <line x1="4" y1="50" x2="12" y2="50" stroke="{{accent}}" stroke-width="1.4"></line>
+      <line x1="88" y1="50" x2="96" y2="50" stroke="{{accent}}" stroke-width="1.4"></line>
+      <line x1="50" y1="6" x2="50" y2="10" stroke="{{accentSoft}}" stroke-width="1" transform="rotate(45 50 50)"></line>
+      <line x1="50" y1="6" x2="50" y2="10" stroke="{{accentSoft}}" stroke-width="1" transform="rotate(135 50 50)"></line>
+      <line x1="50" y1="6" x2="50" y2="10" stroke="{{accentSoft}}" stroke-width="1" transform="rotate(225 50 50)"></line>
+      <line x1="50" y1="6" x2="50" y2="10" stroke="{{accentSoft}}" stroke-width="1" transform="rotate(315 50 50)"></line>
+      <g transform="rotate({{handAngle}} 50 50)">
+        <line x1="50" y1="50" x2="50" y2="22" stroke="{{accent}}" stroke-width="1.6" stroke-linecap="round"></line>
+        <circle cx="50" cy="17" r="6" fill="{{markerFill}}" stroke="{{accent}}" stroke-width="1.4"></circle>
+      </g>
+      <circle cx="50" cy="50" r="3" fill="{{accent}}"></circle>
+    </svg>
+    <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 2px">
+      <div style="font-family: Cinzel, serif; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: {{accent}}">{{period}}</div>
+      <div style="font-family: Cinzel, serif; font-size: 40px; line-height: 1; font-weight: 500; color: #F3ECDA; font-variant-numeric: tabular-nums">{{clock}}</div>
+      <div style="font-size: 20px; color: #E6DFCC">Day {{day}} · {{season}}</div>
+    </div>
+  </section>
+
+  <div style="display: flex; align-items: center; gap: 10px; padding-right: 4px">
+    <sc-if value="{{paused}}" hint-placeholder-val="{{ false }}">
+      <span style="font-family: Cinzel, serif; font-size: 11px; font-weight: 600; letter-spacing: 0.14em; padding: 3px 9px; border-radius: 3px; background: {{accent}}; color: #15130F">PAUSED</span>
+    </sc-if>
+    <span style="font-family: Cinzel, serif; font-size: 11px; letter-spacing: 0.14em; color: #D9D1BE; text-shadow: 0 1px 6px rgba(0,0,0,0.9)">RUN</span>
+    <span style="font-size: 19px; color: #F3ECDA; font-variant-numeric: tabular-nums; text-shadow: 0 1px 6px rgba(0,0,0,0.9)">{{runTime}}</span>
+    <span style="font-family: Cinzel, serif; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; padding: 3px 9px; border-radius: 3px; color: #E6DFCC; background: rgba(10,10,14,0.55); border: 1px solid {{accentSoft}}">Normal</span>
+  </div>
+
+  <ul aria-label="Resources" style="list-style: none; margin: 0; padding: 0; display: flex; gap: 6px">
+    <li title="Teja" style="display: flex; align-items: center; gap: 7px; padding: 6px 12px 6px 9px; border-radius: 18px; background: rgba(10,10,14,0.58); border: 1px solid {{accentSoft}}">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{accent}}" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"></path></svg>
+      <span style="font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums">7</span>
+      <span style="font-size: 15px; color: #D9D1BE">teja</span>
+    </li>
+    <li title="Pamor" style="display: flex; align-items: center; gap: 7px; padding: 6px 12px 6px 9px; border-radius: 18px; background: rgba(10,10,14,0.58); border: 1px solid {{accentSoft}}">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{accent}}" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 7c3-3 6 3 9 0s6-3 9 0"></path><path d="M3 12c3-3 6 3 9 0s6-3 9 0"></path><path d="M3 17c3-3 6 3 9 0s6-3 9 0"></path></svg>
+      <span style="font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums">1</span>
+      <span style="font-size: 15px; color: #D9D1BE">pamor</span>
+    </li>
+    <li title="Candle" style="display: flex; align-items: center; gap: 7px; padding: 6px 12px 6px 9px; border-radius: 18px; background: rgba(10,10,14,0.58); border: 1px solid {{accentSoft}}">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{accent}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11h6v10H9z"></path><path d="M12 2.5c2 2.2 2 4.3 0 5.5-2-1.2-2-3.3 0-5.5z"></path></svg>
+      <span style="font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums">1</span>
+      <span style="font-size: 15px; color: #D9D1BE">candle</span>
+    </li>
+    <li title="Lamp oil" style="display: flex; align-items: center; gap: 7px; padding: 6px 12px 6px 9px; border-radius: 18px; background: rgba(10,10,14,0.58); border: 1px solid {{accentSoft}}">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{accent}}" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"></path></svg>
+      <span style="font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums">1</span>
+      <span style="font-size: 15px; color: #D9D1BE">lamp oil</span>
+    </li>
+    <li title="Renown" style="display: flex; align-items: center; gap: 7px; padding: 6px 12px 6px 9px; border-radius: 18px; background: rgba(10,10,14,0.58); border: 1px solid {{accentSoft}}">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{accent}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5.5"></circle><path d="M8.5 13.3L7 22l5-3 5 3-1.5-8.7"></path></svg>
+      <span style="font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums">0</span>
+      <span style="font-size: 15px; color: #D9D1BE">renown</span>
+    </li>
+  </ul>
+</div>
+
+<!-- CENTER: reticle + contextual prompt -->
+<div style="position: absolute; left: 50%; top: 40%; transform: translateX(-50%); font-size: 28px; font-style: italic; font-weight: 500; color: #F3ECDA; text-shadow: 0 1px 2px rgba(0,0,0,0.9), 0 0 18px rgba(0,0,0,0.7); white-space: nowrap">Click to look around</div>
+<div aria-hidden="true" style="position: absolute; left: 50%; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; border: 1.5px solid rgba(243,236,218,0.85); box-shadow: 0 0 4px rgba(0,0,0,0.8)"></div>
+<div aria-hidden="true" style="position: absolute; left: 50%; top: 50%; width: 3px; height: 3px; margin: -1.5px 0 0 -1.5px; border-radius: 50%; background: #F3ECDA"></div>
+
+<!-- PAUSE OVERLAY -->
+<sc-if value="{{paused}}" hint-placeholder-val="{{ false }}">
+  <div style="position: absolute; inset: 0; z-index: 5; background: rgba(6,6,9,0.62); backdrop-filter: blur(3px); display: flex; align-items: center; justify-content: center">
+    <div role="dialog" aria-label="Paused" style="display: flex; flex-direction: column; align-items: center; gap: 28px; padding: 48px 72px; border-radius: 10px; background: rgba(12,12,16,0.85); border: 1px solid {{accentSoft}}">
+      <div style="font-family: Cinzel, serif; font-size: 44px; letter-spacing: 0.2em; color: {{accent}}">PAUSED</div>
+      <div style="display: flex; flex-direction: column; gap: 10px; width: 300px">
+        <button type="button" onClick="{{togglePause}}" style="height: 48px; border-radius: 4px; cursor: pointer; font-family: Cinzel, serif; font-size: 16px; letter-spacing: 0.08em; color: #15130F; background: {{accent}}; border: 1px solid {{accent}}">Resume</button>
+        <button type="button" style="height: 48px; border-radius: 4px; cursor: pointer; font-family: Cinzel, serif; font-size: 16px; letter-spacing: 0.08em; color: #EFE8D6; background: transparent; border: 1px solid {{accentSoft}}">Settings</button>
+        <button type="button" style="height: 48px; border-radius: 4px; cursor: pointer; font-family: Cinzel, serif; font-size: 16px; letter-spacing: 0.08em; color: #EFE8D6; background: transparent; border: 1px solid {{accentSoft}}">Controls</button>
+        <button type="button" style="height: 48px; border-radius: 4px; cursor: pointer; font-family: Cinzel, serif; font-size: 16px; letter-spacing: 0.08em; color: #EFE8D6; background: transparent; border: 1px solid {{accentSoft}}">Save and quit</button>
+      </div>
+    </div>
+  </div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"stack":{"editor":"enum","options":["lodestone","loop","possession","ash","lead"],"default":"lodestone"},"$preview":{"width":1920,"height":1080}}'>
+class Component extends DCLogic {
+  state = { hover: null, open: null, paused: false, ticks: 0 };
+
+  componentDidMount() {
+    this.timer = setInterval(() => {
+      if (!this.state.paused) this.setState({ ticks: this.state.ticks + 1 });
+    }, 100);
+  }
+  componentWillUnmount() { clearInterval(this.timer); }
+
+  renderVals() {
+    const STACKS = {
+      lodestone:  { bg: '/_blob/0d87d962705049684e68ebbd63496611', accent: '#D4B26A', room: 'The Lodestone Stack',  restored: 12,  total: 189, tags: ['catalogue', 'story'],  day: 1,  season: 'Autumn', min: 15 * 60 + 13 },
+      loop:       { bg: '/_blob/eed8d7c6c5a4446cd4ca3be83f6d0377', accent: '#E3C48A', room: 'The Loop Stack',       restored: 47,  total: 212, tags: ['catalogue', 'winter'], day: 9,  season: 'Winter', min: 17 * 60 + 42 },
+      possession: { bg: '/_blob/1c8a03a59c7cc61e2b5f0bd19e54d529', accent: '#BE9CEB', room: 'The Possession Stack', restored: 88,  total: 164, tags: ['story', 'binding'],    day: 14, season: 'Winter', min: 23 * 60 + 51 },
+      ash:        { bg: '/_blob/3de6ae0860dd3eba20ed6f9d996396c7', accent: '#EE8A4E', room: 'The Ash Stack',        restored: 31,  total: 240, tags: ['kindling', 'story'],   day: 21, season: 'Spring', min: 2 * 60 + 16 },
+      lead:       { bg: '/_blob/1004a2429431029c4dc31a0093dd9594', accent: '#CFC8B6', room: 'The Lead Stack',       restored: 140, total: 176, tags: ['catalogue', 'seal'],   day: 30, season: 'Summer', min: 9 * 60 + 5 }
+    };
+    const s = STACKS[this.props.stack] || STACKS.lodestone;
+    const rgba = (hex, a) => {
+      const n = parseInt(hex.slice(1), 16);
+      return 'rgba(' + ((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')';
+    };
+    const accent = s.accent;
+    const accentSoft = rgba(accent, 0.38);
+
+    // time: 1 real second = 1 game minute
+    const ticks = this.state.ticks;
+    const total = s.min + Math.floor(ticks / 10);
+    const day = s.day + Math.floor(total / 1440);
+    const m = total % 1440;
+    const hh = Math.floor(m / 60), mm = m % 60;
+    const pad = (n) => (n < 10 ? '0' : '') + n;
+    const period =
+      hh < 5 ? 'Small Hours' : hh < 8 ? 'Dawn Bell' : hh < 12 ? 'Morning' : hh < 14 ? 'Noon Bell' :
+      hh < 17 ? 'Afternoon' : hh < 20 ? 'Vespers' : hh < 23 ? 'Lamplighting' : 'Midnight Watch';
+    const isDay = hh >= 6 && hh < 18;
+    const handAngle = ((m / 1440) * 360 + 180) % 360;
+
+    const runMs = 829700 + ticks * 100;
+    const rm = Math.floor(runMs / 60000), rs = Math.floor((runMs % 60000) / 1000), rt = Math.floor((runMs % 1000) / 100);
+
+    const hover = this.state.hover, open = this.state.open, paused = this.state.paused;
+    const look = (on, hov) => ({
+      fg: on ? '#15130F' : (hov ? '#FFF8E6' : '#EFE8D6'),
+      bg: on ? accent : (hov ? rgba(accent, 0.22) : 'rgba(18,17,20,0.75)'),
+      border: on || hov ? accent : accentSoft,
+      ring: on ? rgba('#15130F', 0.4) : rgba(accent, hov ? 0.55 : 0.22)
+    });
+
+    const defs = [
+      { id: 'bag',     label: 'Bag of Holding', key: 'B', desc: 'Everything you are carrying' },
+      { id: 'run',     label: 'Run Info',       key: 'L', desc: 'This run’s progress and records' },
+      { id: 'journal', label: 'Journal',        key: 'J', desc: 'Notes, lore and open leads', badge: '2' },
+      { id: 'upgrade', label: 'Upgrades',       key: 'U', desc: 'Improve your tools and the library', badge: '1' },
+      { id: 'craft',   label: 'Crafting',       key: 'Y', desc: 'Refine and compose materials' }
+    ];
+    const menus = defs.map((d) => Object.assign({}, d, look(open === d.id, hover === d.id), {
+      open: open === d.id,
+      hovered: hover === d.id,
+      hasBadge: !!d.badge,
+      isBag: d.id === 'bag', isRun: d.id === 'run', isJournal: d.id === 'journal', isUpgrade: d.id === 'upgrade', isCraft: d.id === 'craft',
+      enter: () => this.setState({ hover: d.id }),
+      toggle: () => this.setState({ open: open === d.id ? null : d.id })
+    }));
+    const pause = Object.assign({}, look(paused, hover === 'pause'), {
+      hovered: hover === 'pause' && !paused,
+      enter: () => this.setState({ hover: 'pause' })
+    });
+
+    const pct = Math.round((s.restored / s.total) * 100);
+    return {
+      bg: s.bg, accent, accentSoft,
+      room: s.room, restored: s.restored, total: s.total, pct, pctStr: pct + '%', tags: s.tags,
+      clock: pad(hh) + ':' + pad(mm), period, day, season: s.season,
+      handAngle, markerFill: isDay ? accent : 'rgba(10,10,14,0.9)',
+      runTime: rm + ':' + pad(rs) + '.' + rt,
+      menus, pause, paused,
+      leave: () => this.setState({ hover: null }),
+      togglePause: () => this.setState({ paused: !paused, hover: null })
+    };
+  }
+}
+</script>
+</body>
+</html>

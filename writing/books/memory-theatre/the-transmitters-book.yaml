@@ -1,0 +1,85 @@
+schema: 2
+id: the-transmitters-book
+kind: book
+status: draft
+review: [arabic-reader]
+title: "The Transmitter’s Book: How the Rāwīs of the Karkh Carry Their Poets"
+title_original: "كتاب الراوية"
+spine: "RAWI"
+author: "Abu Tahir ibn Khalaf al-Karkhi, rāwī"
+date: { year: 1380, display: "Baghdad, 782 (1380), the hundred and twenty-second year of the Peace of the Walls" }
+
+stratum: 2
+divergence: { year: 1258, point: "Baghdad is not sacked in 1258; the city and its libraries stand on the Tigris." }
+class: 1
+division: 40
+mark: KAR
+form: ""
+
+language: arabic
+physical:
+  dimensions_cm: [17, 12, 1.4]
+  mass_kg: 0.16
+  binding: "one of eighteen small books in limp brown goatskin with a fore-edge flap, the leaves of a smooth cream paper with the text in a black naskh and the headings in red; RAWI in gilt on the flap’s spine, and the part number in arabic on a small plate at the head of the spine"
+  cover: "A small soft book in brown goatskin, limp and supple, the grain showing in fine pebbles. A pointed flap folds over from the back board and tucks under the front, its tip darkened and softened by thumbs. The leather carries no tooling but a narrow blind border. On the spine of the flap, small and in gilt: RAWI. Opened, the cream leaves are written in a clear black hand with the headings picked out in red."
+  condition: sound
+  colour: "brown"
+
+length: excerpt
+effects: []
+yield: { read: 4, shelve: 1 }
+room: memory-theatre
+tells: [imprint-wrong]
+
+text: |
+  *From Abu Tahir ibn Khalaf of the Karkh, rāwī, to the young man from Wasit who would learn to carry a poet. Written in the street of the paper-sellers, in the hundred and twenty-second year of the Peace of the Walls.*
+
+  A rāwī is not a book. A book gives back what was put in it. I give back what my poet would have said, had he been sober, which is a finer art and earns a better fee. When the youth from Basra recited the camel ode, I knew by the second line the camel was his own.
+
+  My poet is the man the Karkh calls the Lame Weaver. He makes his odes at night and cannot read them back, for his eyes are bad. In the morning he says each new one to me once, over bread. From that hour it is mine to carry, and I carry the whole dīwān.
+
+  It is a large dīwān: praise of patrons, lampoons of other poets, the wine-poems he denies before the qadi, and one long ode about a mule that has never been paid for. I can give any of it at a day’s notice, the mule at an hour’s.
+
+  I must tell you of the Lame Weaver’s habits, since you will have to put up with them. He will not say an ode before noon, though he makes it before dawn. He says that a poem said too early has not yet cooled. If you come before noon he will tell you that you have mistaken the hour, and give you bread, and you will sit. I have sat through a great many mornings of bread.
+
+  ---
+
+  An ode is learned by its rhyme and its metre. It keeps one rhyme-letter from first line to last, and one metre, and these are the two banks of the canal. A line that will not scan is not his. A line that ends on the wrong letter is nobody’s at all.
+
+  So learn the rhyme-letter first, then the metre, in your feet, walking to market. Then the sense. When a line goes from you in the middle of a wedding, the metre will carry you over the gap like a ferryman, and the rhyme will be waiting on the far side.
+
+  There is a trick for the long odes that the old rāwīs do not tell. Take the line at which the poet turns, from the ruined camp to the journey, or from the journey to the praise, and keep those by themselves. There are never many. Then the rest hangs between them like washing between two poles, and you have only to find which pole it hangs from.
+
+  I learned as you will learn, at the knee of an old rāwī of the Karkh. He said each ode to me three times and then had me say it back while he ate. When I faltered he did not help me. He went on eating until I found it. He grew fat by this method, and I grew a rāwī.
+
+  He had a rule about wine, which was that a rāwī took none before the work and as much as he liked after it. I keep the first half. His widow, who sells pickled lemons at the Kufa Gate, tells me I have the better half of the rule and the worse reputation for the other, and she is not a woman who has been known to be wrong.
+
+  ---
+
+  The scholars of the mosques name who carried a saying, and that is a science of the faith, and not ours. A rāwī of poets answers for one ear only: I heard it at my poet’s door.
+
+  If you doubt me, walk to his door and ask him. He lives behind the Basra Gate, above the rope-maker, and is generally in. This is the advantage of a living poet over a dead one, and why my fees are higher than those of the men who carry the ancients.
+
+  We give out at weddings, where the family pays for a praise-ode and expects the bride’s grandfather in it; at quarrels between poets, on the steps of the House of Wisdom; and at the poet’s door, when a patron calls and the poet has forgotten what he said of him.
+
+  At a wedding the rāwī sits near the musicians and never near the groom, who will want to talk. The praise-ode is given after the meat and before the sweets, when the guests are full and can bear to be told things. A rāwī who gives it before the meat is remembered for his hunger. Afterwards the bride’s grandfather, if he is living, will say whether he was properly praised, and will say it for an hour.
+
+  At a quarrel between poets on the steps of the House of Wisdom, the rāwī’s task is the opposite: to say nothing until the other side has been heard to the end. The poets shout, and the rāwīs stand behind them and mutter the lines, each to his own master, so that nobody misquotes. I have heard a lampoon corrected in a whisper in the middle of a roar, and the poet, still roaring, thanked me for it with his elbow.
+
+  ---
+
+  There are two kinds of rāwī. One corrects his poet: where the Weaver puts a camel on the wrong foot of the metre, he mends it and says nothing. The other improves him, putting in a better line and swearing it was the master’s. I confess I have done both.
+
+  A third kind exists, who carries exactly, mends nothing, improves nothing, and says of a bad line, ‘It is the master’s, and I am sorry.’ I have met two. Both are poor, and both are trusted, and neither is ever invited to a wedding. I should like to be the third kind, and I am too fond of the fee.
+
+  Now the quarrel, since you heard it wrongly told in the cook-shops. Last spring a copyist in this street sold a fair copy of the Weaver’s dīwān, taken down from the mouth of another rāwī. In the ode to the Syria Gate was a line on the gatekeeper’s beard. I swore my poet never made it.
+
+  I said so, loudly. The copyist said a written book does not lie. I said a written book cannot help it, for it believes whoever held the pen. A crowd came, as it does in a street where all own paper and none own patience. The market inspector came, who owns both.
+
+  The market inspector of our quarter weighs bread by day and verses by night, and has an opinion on neither. He asked the copyist for the copy, and the copyist handed it over as a man hands over a child. The inspector read the line, found the beard in it, and said it was a good beard. Whether it was the Weaver’s was a question for the Weaver, and he remarked that it was a mercy we had a poet living to ask.
+
+  ---
+
+  We went to the Weaver’s door, with the inspector and some forty idlers. My poet heard the line said aloud, and was quiet a long while. Then he said it was not his, that he wished it were, and that he would like to meet the man who made it.
+
+  It was a young rāwī of the Kufa Gate, who had improved him. The copyist paid his fine. My poet has taken the young man on, so now there are two of us at his door. I am kept honest by a rival, which is the worst thing that can befall a rāwī, and the best for the poems.

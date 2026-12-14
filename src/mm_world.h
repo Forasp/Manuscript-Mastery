@@ -1,0 +1,395 @@
+// Manuscript Mastery — what the game's engine-facing files share: component type ids, the
+// catalogue, the game command ops, name lookup and the message ring the HUD reads.
+#pragma once
+
+#include <initializer_list>
+#include <vector>
+#include "mm_types.h"
+#include "logic/catalog.h"
+#include "logic/slot_rules.h"
+#include "logic/save_version.h"
+
+#include "../bliss/engine/fpmath/fp.h"
+#include "../bliss/engine/fpmath/quat.h"
+
+namespace bliss { class InputSystem; }
+
+namespace mm {
+
+using bliss::fp;
+using bliss::Quatfp;
+using bliss::u32;
+using bliss::u64;
+using bliss::u8;
+using bliss::i64;
+using bliss::Vec3fp;
+
+// World scale: UNITS_PER_METRE and UM() live in mm_units.h (the one switch).
+
+// ---- component type ids (registration order is part of the save contract: APPEND) ---------
+struct Types {
+    int player = -1, item = -1, slot = -1, room = -1, lamp = -1, reveal = -1, library = -1, hud = -1;
+    int collider = -1, mesh = -1, light = -1, environment = -1;
+    int emitter = -1;          // ParticleEmitter (engine mm/atmosphere; the Advanced model draws it)
+    int use = -1;              // MMUse (the cot, a station, a word wheel)
+    int door = -1;             // MMDoor (a portal end)
+    int rigid = -1;            // RigidBody (advanced physics): an item that is a real body
+    int point_light = -1;      // PointLight (advanced lighting): a lamp's own light
+    int spot_light = -1;       // SpotLight: a lamp's beam ("<lamp> Beam", Flett's lamp-room lamp)
+    int atmosphere = -1;       // Atmosphere: when the scene has one, it owns the sky (no Environment writes)
+    int pet = -1;              // MMPet (Novel, GDD §4.15)
+};
+extern Types T;
+
+// ---- game command ops: one byte on the lockstep wire, claimed range [100, 119] -----------
+enum : int {
+    OP_FIRST = 100,
+    OP_INTENT = 100,     // e = player; a = packed move/crouch; b = yaw bam; c = pitch bam
+    OP_GRAB = 101,       // e = player; a = target (an item to pick up, a lamp to kindle)
+    OP_PLACE = 102,      // e = player; a = slot (-1: set it down where it floats)
+    OP_ROTATE = 103,     // e = player; a = steps (+-), 15 degrees each
+    OP_READ = 104,       // e = player; a = item (-1: the held one); toggles reading
+    OP_HOLD_DIST = 105,  // e = player; a = milli units to add to the hold distance
+    OP_PIN = 106,        // e = player; a = item being read; b = which of its facts (-1: the next unpinned)
+    OP_DIFFICULTY = 107, // e = host; a = Difficulty
+    OP_NEW_RUN = 108,    // e = host; a = run seed; b = 1 for NG+ (keep knowledge, abilities, the bag)
+    OP_CARRY = 109,      // e = host; a = what (0 known, 1 journal, 2 part, 3 spell, 4 upgrade, 6 bag size, 7 turned, 8 works catalogued by id, 9 works catalogued: b a word index, c d its two 32-bit words of catalogue indices); b, c, d = hashes / value
+    OP_SUMMON = 110,     // e = host; a fair copy joins (the debug door; peers use the hook)
+    OP_DISMISS = 111,    // e = fair copy; it leaves (collation into the exemplar)
+    OP_BAG_PUT = 112,    // e = body; the held item into its bag
+    OP_BAG_TAKE = 113,   // e = body; a = bag index (-1: the last put) into the hands
+    OP_REFINE = 114,     // e = host; a = pamor to make (teja refines into pamor)
+    OP_COMPOSE = 115,    // e = body; a = verb hash; b = object hash
+    OP_CAST = 116,       // e = body; a = spell hash; b = target (-1: self)
+    OP_UPGRADE = 117,    // e = body; a = spell hash; b = upgrade index
+    OP_SLEEP = 118,      // e = body; a night's sleep (the cot): the clock jumps to the next dawn
+    OP_SETTING = 119,    // e = body; a = which (0 gentle possession, 1 a menu open: safe ground), b = the value
+    OP_GOTO = 120,       // e = body; a, b, c = a world point (milli metres): the debug door's teleport, in the
+                         //   tick (lockstep-safe: tests and co-op sessions move bodies with it, never set_pos)
+    OP_PAUSE = 122,      // e = body; a = 1 pause, 0 resume: the clock and the run timer stand still (the HUD's pause card)
+    OP_DEBUG_SHELVE = 121, // e = body; b = a percent: the room it stands in shelved (its books home) until at least
+                           //   that restored: the debug door for the e2e (the restoration gates, design ruling 2026-11-27)
+    OP_HINT = 123,       // e = body; a = catalogue puzzle index: on Normal, buy its next hint (5, 10, 20 teja)
+    OP_TAUGHT = 124,     // e = body; a = mm_teach.h TeachId: that prompt has shown once more (PlayerState.taught, saved)
+    OP_LAST = OP_TAUGHT, // the engine hands the game ops FIRST..LAST only: a new op past it never arrives (OP_PAUSE did not)
+};
+static_assert(OP_PAUSE <= OP_LAST && OP_DEBUG_SHELVE <= OP_LAST && OP_HINT <= OP_LAST && OP_TAUGHT <= OP_LAST,
+              "every game op is inside the range registered with the engine");
+int hints_bought(int puzzle);
+int hint_price(int bought);                         // Normal's next step: 5, 10, 20 teja
+bool hint_step_ready(int puzzle, int body);         // its next step's fact read by the body, or its book sorted away
+int hint_book_fact(int puzzle, int body);           // the fact form B lights a book for (-1 none left unread)
+int next_step(int puzzle, int body);                // the next step to give (writing's facts.yaml `puzzles:`), -1 none
+bool step_done(int puzzle, int step, int body);     // writing's `done` note holds (the clauses the game reads)
+bool puzzle_found(int puzzle, int body);            // a silent one: a step done, or a fact it needs read
+int steps_paid(int puzzle);
+bool fact_shelved(int fact_idx);
+bool room_seen(int room_idx);
+int hint_puzzle_in(int room_idx, int body);         // the puzzle the hints are for in a room (presentation: the one worked last)                       // a body has stood in it (LibraryState.rooms_seen)
+bool at_circulation_desk(int body);                 // within 3 m of the Circulation Desk (refining)
+void refine_fold(int pamor);
+void item_mended(int item);                         // IF_MENDED; a page torn out ("tear") back in: "<id>.sewn" set                       // Normal's bought hints of a puzzle (LibraryState, 4 bits a puzzle)
+int hint_price(int bought);                         // the next one's teja: 5, 10, 20 (then 20)
+int hud_prompt_puzzle();                            // presentation: the puzzle whose prompt object the crosshair is on, -1
+// the walk intent: forward/back, strafe, crouch (16) and SPRINT (32: Shift held, design ruling 2026-11-27; a command bit, so
+// every peer moves the body alike)
+inline int pack_intent(int f, int s, bool crouch, bool sprint = false) { return (f + 1) * 3 + (s + 1) + (crouch ? 16 : 0) + (sprint ? 32 : 0); }
+inline bool intent_sprint(int v) { return (v & 32) != 0; }
+inline void unpack_intent(int v, int* f, int* s, bool* crouch) {
+    *crouch = (v & 16) != 0;
+    const int m = v & 15;
+    *f = m / 3 - 1;
+    *s = m % 3 - 1;
+}
+
+// ---- the catalogue (build data, loaded once at boot from the embedded data files) ----------
+Catalog& catalog();
+bool catalog_ok();
+const char* catalog_error();
+// The slot-rule table, rebuilt when a scene starts (index = SlotState::rule_idx).
+const SlotRule* slot_rule(int idx);
+int slot_rule_cache_count();                  // distinct rule texts parsed so far (test_slice's budget)
+int slot_rule_intern(const char* text, char* err);
+
+// ---- small world helpers -------------------------------------------------------------------
+const char* object_name(int e);
+int debug_page_next();         // (e2e_hands: the held reader's PageNext; 1 when a page turned)
+extern bool g_hands_turn;      // a page of the book being read turned: the hands play read_turn (its width's) once (mm_player hands_frame)
+extern int g_hands_scene_gen;  // bumped on every scene load (mm_scene_new): the hands' and bodies' one-shot memory adopts the new world (FP bug 1)
+extern int g_reading_spread;  // the held book's layout as opened (mm_hud): 2 heading left / text right, 1 flowed, 0 not a two-page book
+extern int g_reading_pages;   // ...and its pages
+int find_object(const char* name);                // first object with this name, -1
+template <class S> S* state_of(int type, int e);
+fp milli_fp(i32 m);
+i32 fp_milli(fp v);
+Vec3fp world_pos(int e);
+inline Vec3fp v3(fp x, fp y, fp z) { return Vec3fp{ x, y, z }; }
+Quatfp yaw_quat(u32 yaw_bam);
+Vec3fp forward_of(u32 yaw_bam, u32 pitch_bam);      // unit, matches the engine camera
+Vec3fp right_of(u32 yaw_bam);
+u32 name_hash(const char* s);                        // FNV-1a, never 0
+
+// the room (MMRoom entity) whose bounds contain a point, -1
+int room_at(const Vec3fp& p);
+// the catalogue room index of an entity's position, -1
+int room_idx_at(const Vec3fp& p);
+
+// ---- the library's view (mm_library.cpp) ----------------------------------------------------
+LibraryState* library();                             // nullptr when the scene has none
+bool room_unlocked_idx(int room_idx);
+// the room's unlock rule tried now (and its cost paid): true when it is, or now is, unlocked -- every door into it asks
+bool room_try_unlock(int room_idx);
+// a ledger key's balance
+i32 ledger_balance(int key);
+bool ledger_try_spend(const Amounts& a);
+void ledger_grant(const Amounts& a);
+void library_set_flag(const char* name);
+bool library_flag(const char* name);                // a flag set (the sim's own)
+
+// ---- knowledge (mm_library.cpp) --------------------------------------------------------------
+KnowledgeView knowledge_view(int body);              // that body's columns (null arrays without one)
+int difficulty_now();
+SpellView spell_view(PlayerState* p);
+BagView bag_view(PlayerState* p);
+// learn an ability / spell part / spell by id hash (a book's "grants", a puzzle's "learn")
+void body_learn(PlayerState* p, uint32_t hash, const char* why);
+// collation: a leaving fair copy folds into the exemplar (knowledge, spells, curses, bag)
+void collate_into(PlayerState* exemplar, int exemplar_e, PlayerState* copy, int copy_e);
+// the clock now, and the time of day (0..999 from midnight) lighting reads
+// TIME IN DATA IS IN TENTHS OF A SECOND (the "*_ticks" fields were written at 10 Hz; GDD: this
+// game runs at sim_hz 30). T10 turns tenths into this project's sim ticks; the clock's rules
+// come scaled the same way.
+i32 T10(i32 tenths);
+ClockRules clock_rules();
+ClockNow clock_now_world();
+// FX (engine mm/atmosphere; presentation only, the Advanced lighting model draws them): an
+// object's own "<name> FX" emitter puffs. A spell cast, a curse taking hold, a throw.
+void fx_burst(int entity, int count);
+// effects (puzzles, uses, recipes): mm_library.cpp
+void apply_effect_list(const Effect* list, int count);
+void sleep_to_dawn();
+void sleep_hours(int hours);                        // the keeper's bed: the clock `hours` on
+bool world_cond(int root);
+
+// AUDIO (mm_audio.cpp, docs/audio-events.md): the sim names a cue, the frame plays it. Presentation:
+// nothing is read back. entity -1 (or a 2D cue) is heard everywhere.
+enum SfxId : int {
+    SFX_PICKUP = 0, SFX_PLACE_OK, SFX_PLACE_WRONG, SFX_OPEN, SFX_CLOSE, SFX_PAGE, SFX_KINDLE_LAMP, SFX_SNUFF,
+    SFX_SPELL_KINDLE, SFX_SPELL_BECKON, SFX_SPELL_MEND, SFX_SPELL_OTHER, SFX_CURSE, SFX_BOON, SFX_UNLOCK, SFX_DOOR,
+    SFX_TEJA, SFX_MUSING, SFX_PUZZLE, SFX_DISCOVER, SFX_COT, SFX_POSSESS, SFX_RELEASE, SFX_SHELF, SFX_MUSING_STING,
+    SFX_DAWN, SFX_SEASON, SFX_MYSTERY,
+    SFX_PORTAL_OPEN, SFX_PORTAL_THROUGH, SFX_PORTAL_CLOSE,       // audio_cues.json "portals": the sequence through a door
+    SFX_PET_PURR, SFX_PET_MEOW, SFX_PET_WAKE, SFX_PET_CHIRP,     // Novel (GDD §4.15)
+    SFX_COUNT
+};
+void sfx(int id, int entity = -1, int delay_ms = 0);
+void sfx_event(const char* event_id, int entity = -1, int delay_ms = 0);   // audio's event by its id (a door class's)
+// A loop event (audio_cues.json "loop": curse.active, possession.loop, ...) runs from its sfx_event until the event
+// whose "stop" names it plays, or until audio_stop(its id, the same entity; -1 any).
+void audio_stop(const char* event_id, int entity = -1);
+// A HELD MIX STATE (audio_cues.json "mix_states": "reading" while the reading panel is open, "pause" while the
+// pause card is up): on, its buses duck until it goes off. False for a state the data does not have.
+bool audio_mix_state(const char* name, bool on);
+// A puzzle solved: its props' sounds and its stinger (audio_cues.json rooms.<room>.puzzles), staggered.
+// false when audio has nothing for this puzzle id: play the fallback (SFX_PUZZLE / SFX_MYSTERY).
+bool audio_puzzle_solved(const char* puzzle_id, int entity = -1);
+// PORTAL DOOR CLASSES (audio_cues.json portals.classes; art's door kinds): a door's class, "oak" by default
+const char* door_class(const DoorState* d);
+void audio_frame(int listener, float dt_ms);
+void audio_scene_reset();                            // a catalogue condition against the world (-1: true)
+// MMUse: the cot, a station, a word wheel (mm_hands.cpp). True when target was one.
+bool use_object(PlayerState* p, int pe, int target);
+void wheel_pose(int e, const UseState* u);           // a word wheel's turn from its face
+// PORTAL DOORS (mm_hands.cpp): through a door to its other end. True when target was a door.
+bool use_door(PlayerState* p, int pe, int target);
+// an item belongs to the room its holder is in (a dormant room's subtree takes it out of the world)
+void item_to_room_of(int item, int body);
+// PHYSICS RESIDENCY (docs/game-core.md): an item goes into its room BEFORE it is moved or shown there, never after
+void item_to_room_at(int item, const Vec3fp& at);      // into the room at a point (a slot, a home pose)
+bool same_room(int a, int b);                          // both in one room (not "in the world": a room nobody is in is too)
+// IN THE WORLD: active, and not in a dormant room (engine regions freeze a sleeping room's
+// subtree without deactivating it; game systems skip what is frozen, as the engine does)
+bool in_world(int e);
+// every component instance has its start-up caches (a room that has not woken since a load has
+// not run its on_start): cheap when they all have, called at the top of each tick
+void ensure_started();
+// after a body has moved between rooms: what it holds goes to its hand, in its new room
+void bring_held_along(PlayerState* p, int pe);
+void place_in_slot_now(int pe, int item, int slot_e);   // a place into this slot, no walk and no reach (the slice's bulk shelving)
+void notes_refresh(int item, int body);    // which margin notes show to this body now; musings and clues found
+int musings_found_count();
+int runs_overflowed();                     // slots the last tick's run table could not take (0: every run judged)
+int library_pct_now();                     // the house so far: every room's places put right, in percent
+bool upgrade_panel_open();                 // the upgrade panel (U) is open on this screen (presentation)
+bool pause_card_open();                    // the pause card (Esc): presentation
+bool title_open();                         // the title and main menu is up (presentation; once a page load)
+bool high_contrast();                      // Settings > High contrast (this player's own, kept in the browser)
+bool dev_mode();                           // the debug keys answer (native builds; a browser with the pref mm.dev=1)
+int title_sel();                           // its chosen row (0 Continue .. 6 Quit)
+int title_card();                          // the difficulty card's chosen option (0 Easy .. 2 Hard), -1 shut
+bool title_credits();                      // the credits are open over it
+bool title_row_enabled(int row);           // a row that can be chosen now
+bool controls_open();                      // Pause > Controls
+// CO-OP BY ROOM CODE (mm_coop.cpp): the title's Join co-op panel and the pause card's host line (presentation)
+bool coop_join_open();
+void coop_join_set_open(bool on);
+bool coop_join_frame(const bliss::InputSystem& in, bool back, bool* admitted);   // true while it has the keys
+void coop_pause_frame(const bliss::InputSystem& in, bool card_open);
+void moments_frame(float dt_ms);           // the endings' grade and the Turning's lamps (mm_moments.cpp; presentation)
+int pause_card_sel();                      // its chosen button (0 Resume .. 3 Save and quit, 4 Export, 5 Import)
+int pause_row_count();                     // 6 when the scene has the Export and Import rows (hud_ops.py), else 4
+bool bag_panel_open();                     // the bag panel (B)
+const char* bag_panel_text();
+bool craft_panel_open();                   // the crafting panel (Y)
+enum { MROW_NONE = 0, MROW_TITLE, MROW_TITLE_OPTION, MROW_PAUSE, MROW_CARD };
+int hud_menu_row_at(int ui_node, int* row); // mm_hud.cpp: which menu row a UI node is (a title row, a card option, a pause button)
+int hud_medallion_at(int ui_node);         // mm_hud.cpp: which HUD medallion a UI node is (0 Pause .. 5 Crafting), else -1
+const char* craft_panel_text();
+const char* upgrade_panel_text();          // its lines
+int row_frame_shown();                     // the row outline frame drawn now (presentation), -1 none
+// THE SHELF GLOW (FP-5/7): a warm light inside the compartment of a set of slots, `radius` m; a key per user (n = 0: off)
+constexpr int SHELF_GLOW_KEYS = 4;
+constexpr int SHELF_GLOW_HOME = 0;                 // the held book's home (light_row)
+constexpr int SHELF_GLOW_MARK = 1;                 // free for game core's Mark Shelf
+void shelf_glow(int key, const int* slots, int n, float radius, float gain = 1.f);   // gain: x the glow's own strength
+int row_frame_kind(int slot);
+void stack_pop_into_hands(PlayerState* p, int pe);   // the top of the hands' stack into empty hands (mm_hands.cpp)              // the outline frame a slot's row takes (o q f t s R L F: 0-7), -1 none
+void clock_progress();                     // a step of work: moves the clock when it runs on work
+int time_of_day_milli();
+// the run record for classifying a speedrun
+RunRecord run_record();
+// the facts an item's text teaches, its implicit place fact first; returns the count
+int item_facts(int cat_item, uint32_t* out, int cap);
+// the run: a seeded mess, the timer, splits
+void run_begin(int seed, bool ngplus, bool set_seed = false);
+void run_finish(uint32_t ending = 0);
+
+// ---- simulacra and peers (mm_player.cpp, mm_peers.cpp) ----------------------------------------
+int simulacrum_join(int slot);                       // a body for this peer slot, host curses split into it; -1
+void simulacrum_leave(int slot);                     // its curses merge back into the host, the body goes
+int body_for_slot(int slot);
+void copies_restore();                         // after a load, at its first tick: each saved copy's peer and is_host from copy_slot
+void quick_save_now();                          // the host's quick save to mm/quick.sav (+ mm/quick.scene)
+int quick_save_version_now();                     // mm/quick.ver as a version (logic/save_version.h; 0 none)
+const char* quick_load_refused();                 // why quick_load would refuse the save (nullptr: it loads)
+int quick_save_bytes(const unsigned char** data); // mm/quick.sav read whole (sized to it), as quick_load reads it: its bytes, 0 none
+void absent_copies_leave();                    // the first tick after a load out of a session: a saved copy leaves                         // the active MMPlayer driven by that slot, -1
+int net_local_slot();                                // this peer's slot (0 solo, or before the engine has sessions)
+bool net_is_host();
+int net_present_count();                   // peers in the session as of this tick (1 alone)
+
+// ---- hands (mm_hands.cpp) --------------------------------------------------------------------
+void hands_cmd(int op, int player, int a, int b, int c, int d);
+void hands_motion(PlayerState* p, int pe);           // drive the held item this tick
+void hands_tick(PlayerState* p, int pe);             // Forbidden: too hot
+bool hands_take(PlayerState* p, int pe, int item, bool ignore_reach);   // into the hands (Beckon: from afar)
+bool hands_shelve(int pe, int item, int slot);       // into a slot from anywhere (Recall)
+// the holder lets go (keeps the item where it is); into_bag: into the holder's bag, which counts as held (design ruling,
+// 2026-11-27): its curses go on working on that body
+void item_release_from(int item, int player, bool into_bag = false);
+bool item_can_bag(int item, int pe);                  // false: a recursive book, not yet handled or warded  // out of the bag at the carrier's feet (its curses there end)
+void item_quiet(int item, int ticks);                // Ward / Settle: its curse lets go of every body, and sleeps
+void body_spells_tick(PlayerState* p, int pe);      // spells that last (Hoist)
+void possession_tick(PlayerState* p, int pe);       // a curse that drives the body (before it walks)
+void possession_end(PlayerState* p, bool say);       // the fit lets go (the possession itself goes on)
+bool possessed_by(const PlayerState* p, int item);
+void hands_take(int pe, int item);
+void pet_wake_carried(int species);                  // NG+: Novel awake from the start, its kind (OP_CARRY 10)                  // into a body's empty hands, wherever it lies (the sim's own)
+int shelf_home_slot(int item);                       // a book's own slot (its run, its rank in the Keeper's Order), -1
+int shelf_home_slot_one(int item);                   // the same, asked for this one book alone (the slice's cross-check)
+void shelf_home_slots_all(std::vector<int>& out, int only_room = -1);   // every item instance's shelf_home_slot, one pass
+// SAVES THAT LOAD IN EVERY LATER BUILD (mm_save_compat.cpp): after a load is applied, the migrations from its version up
+// to this build's and the reconciliation with this build's house; what each did
+struct SaveLoadReport { int from = 0, hashes_renamed = 0, slots_emptied = 0, rehomed = 0, loosened = 0, hands_cleared = 0, reseated = 0; bool layout_changed = false; };
+SaveLoadReport save_after_load(int file_version);
+i32 save_layout_hash();                               // the house's shelf slots as this build lays them (key, rule, place)
+void save_reconcile(SaveLoadReport& r);
+void item_flags_changed();     // an item's shelved flag or catalogue entry changed (item_shelved's index is built again)
+double home_pass_last_ms();     // the game's last whole-house home pass, ms (-1: not yet)
+int home_pass_count();
+                                                    // (only_room >= 0: that room's runs only, named places left -1: the slice)
+void lamp_name(int e, char* out, size_t n);         // "the desk lamp" (an owner's lamp as named)
+void consumable_name(const char* id, char* out, size_t n);   // writing's name in lower case: "lamp oil"
+float footstep_level();                              // the footsteps' own level (settings menu; kept in the browser)
+void footstep_set_level(float level);
+bool possession_safe_ground(const PlayerState* p, int pe);
+// REPLAY FILES (mm_replay.cpp): a run's command stream, recorded from its scene load and played back
+void replay_arm_record();                            // the next scene load is a run's: record it
+void replay_stop_recording();                        // a quick load: the recorded world is gone
+bool replay_on_cmd(int op, int e, int a, int b, int c, int d);   // the command hook asks; false drops it
+void replay_scene_loaded();
+void replay_motion();                                // the start of the game's motion pass
+void replay_tick_end(unsigned long long tick);       // the end of the game's sim pass
+void replay_frame();                                 // presentation: a finished run's replay to its file
+bool replay_save(const char* path);
+bool replay_play(const char* path, bool load_scene); // load_scene false: the caller loads it (tests)
+bool replay_playing();
+bool replay_recording();
+int replay_recorded();                               // commands recorded so far
+int replay_checkpoints();   // no episode starts on stairs, an edge, a page or a menu   // this body's possession curse comes from this item
+bool body_carries(const PlayerState* p, const char* item_id);   // the item is in this body's bag
+Vec3fp player_eye(const PlayerState* p, int pe);
+void item_apply_curse_trigger(int item, int player, int trigger);   // CurseTrigger
+
+// ---- Novel (mm_pet.cpp, GDD §4.15) -------------------------------------------------------------
+void pet_on_start(int e, PetState* s);
+void pet_sim_tick(u64 tick);                         // after the bodies have walked
+const char* pet_fetch_log();                        // the fetch trace (mm_pet.cpp): what Novel chose, took and set down
+int pet_entity();                                    // the scene's cat, -1
+void pet_audio_frame();                              // presentation: Novel's paws and the fetched book's bump
+bool pet_touch(PlayerState* p, int pe, int target);  // a grab on it: pet it (true when target was the cat)
+// a trick (SE_NOVEL, SE_FETCH, SE_NOSE, SE_MOUSE, SE_CHANGE) cast by a body: true when it happened (and paid)
+bool pet_cast(PlayerState* p, int pe, const SpellDef& spell, const SpellParams& pr, int target);
+const char* pet_clip(int e);                         // the clip the cat's state asks for now (tests; presentation)
+void pet_on_sleep();                                 // the keeper slept: what the cat did
+void pet_on_waking();                                // ...and woke: a line by the hour, the season and the cat
+void daylight_tick();                                // a "Window Daylight" light follows the clock (mm_library.cpp)
+bool run_ngplus_pending();                           // the host has asked for NG+ (the Turning) and the scene not yet reloaded
+int run_pending_turned();                            // ...and the ending it carries into the bridge (OP_CARRY 7)
+void run_pending_drop();                             // tests: set a requested run aside
+void pet_follow_through(int body);                   // the body went through a door: its followers come beside it
+// A CHOICE (UK_CHOICE, the bedroom's quilt ...): show the option its face says (mm_hands.cpp)
+void choice_show(int e, const UseState* u);
+const char* choice_option(int e, const UseState* u, char* out, int cap);   // "Indigo"
+
+// ---- messages: what the sim tells the HUD (presentation; never read back by the sim) ------------
+enum MsgKind : int { MSG_INFO = 0, MSG_CURSE, MSG_BOON, MSG_PUZZLE, MSG_WARN, MSG_GAIN };
+void message(int kind, const char* fmt, ...);
+// writing's line by key (catalog messages), else the fallback; its one {token} (e.g. "{n}", "{book}") filled with value
+void say(int kind, const char* key, const char* fallback, const char* token = nullptr, const char* value = nullptr);
+const char* text_of(char* out, size_t n, const char* key, const char* fallback, std::initializer_list<const char*> kv = {});
+void say_kv(int kind, const char* key, const char* fallback, std::initializer_list<const char*> kv);
+int message_serial();                                // bumps on every message
+const char* message_text(int back, int* kind);       // back = 0 the newest
+
+// THE FIRST FRAMES, BY PHASE (mm_components.cpp): open from each new scene to the end of its first sim ticks
+enum BootPhase {
+    BP_CATALOG, BP_SCENE_NEW, BP_START_PLAYER, BP_START_ITEM, BP_START_SLOT, BP_SLOT_RULE, BP_SLOT_ROOM, BP_SLOT_GRID_BUILD,
+    BP_SLOT_GRID_FIND, BP_SLOT_PLACE, BP_START_ROOM, BP_START_LAMP, BP_START_REVEAL, BP_START_USE, BP_START_DOOR, BP_START_PET,
+    BP_MOTION, BP_ENSURE_STARTED, BP_LIBRARY, BP_LAYOUT_HASH, BP_LAY_OUT_MESS, BP_SIM_OTHER, BP_HUD, BP_HOME_PASS, BP_ITEM_SHELVED, BP_SHELVED_INDEX, BP_COUNT
+};
+bool boot_window_open();
+void boot_phase_add(int phase, double ms);
+struct BootScope {                                   // times its scope into a phase while the window is open
+    int phase;
+    double t0;
+    explicit BootScope(int p);
+    void end();
+    ~BootScope();
+};
+const char* boot_phases_text();
+// a lap by name in the window (a function by section: library_sim_tick's MM_LAP zones, hud_frame's); "~name" in the line
+void boot_lap_add(const char* name, double ms);
+double boot_clock_ms();
+struct BootLap {
+    double t;
+    BootLap() : t(boot_window_open() ? boot_clock_ms() : -1) {}
+    void mark(const char* name) {
+        if (!boot_window_open()) return;
+        const double n = boot_clock_ms();
+        if (t >= 0) boot_lap_add(name, n - t);
+        t = n;
+    }
+};                      // the last window's line ("" before any)
+
+} // namespace mm

@@ -1,0 +1,71 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_MusicRoomCarvedMusicStand_0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.435253,
+        0.216205,
+        0.416839
+      ],
+      "pos": [
+        -0.00032,
+        0.217373,
+        -0.002135
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_MusicRoomCarvedMusicStand_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.378118,
+        0.212367,
+        0.186827
+      ],
+      "pos": [
+        -0.00807,
+        0.653619,
+        -0.086308
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_MusicRoomCarvedMusicStand_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.369814,
+        0.215812,
+        0.209687
+      ],
+      "pos": [
+        -0.007775,
+        1.082585,
+        -0.064733
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

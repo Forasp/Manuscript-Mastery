@@ -1,0 +1,71 @@
+schema: 2
+id: cold-making-for-the-decks-of-the-tycho-ring
+kind: book
+status: draft
+title: "Cold Making: Crafts Permitted without Flame, for the Decks of the Tycho Ring"
+spine: "COLD MAKING"
+author: "the Fire Office of the Tycho Ring, Crafts Desk"
+date: { year: 2161, display: "Tycho Ring, 2161" }
+
+stratum: 3
+divergence: { year: 2102, point: "The orbital cities ban paper as a fire risk, and all writing is kept as held light." }
+class: 6
+division: 0
+mark: COL
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [22, 15, 0.9]
+  mass_kg: 0.45
+  binding: "each part a thin register of held light: leaves of pale ceramic, each holding its text as a faint steady glow, cool to the touch, hinged in a frame of the same ceramic and slid into a sleeve of grey fireproof felt with one blue stripe; COLD MAKING printed on the sleeve, and the part number in arabic on a small plate at the head of the spine"
+  cover: "A sleeve of dense grey felt, matt and faintly metallic, with a single cornflower-blue stripe running from head to tail and COLD MAKING printed small in the same blue near the top. Slide the register out and its ceramic face is the colour of skimmed milk, holding its first page in soft lines of light that do not flicker, and it is cool in the hand however long it is held. A small plate at the head of the spine carries an arabic number."
+  condition: sound
+  colour: "felt grey"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: still-room
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  *Cold Making. Crafts permitted without flame, for the residents of the Tycho Ring. Issued by the Crafts Desk of the Fire Office, 2161.* Every resident has hands, and most want something to do with them besides read. This guide lists what may be made on the Ring with no heat but the hand’s own, and what needs a permit after all.
+
+  Permitted without application: folding, plaiting, knotting, whittling with a blunt blade, setting resin under a lamp of held light. Permitted on application: anything with a kiln. Not permitted: toffee. The Office has been asked about toffee every month since the Ring was founded. The answer remains no, and the Office is sorry.
+
+  **Folding.** Any sheet the Office has passed may be folded: fold-film, cloth, leaf-foil from the deck stores. Paper is not a sheet the Office has passed, and residents who ask for it are referred to the Paperless Guild, which will not be sorry. The folders’ circle on Deck 7 has folded a crane for every child born on the Ring. They hang in the concourse and turn in the air-wash.
+
+  ---
+
+  **Plaiting and knotting.** Cord is issued from the garden decks: flax and rush, retted in the tanks and spun cold. A resident may plait a mat, a basket, or a rope of any length below the length the Safety Desk would like to discuss. Knotting is unrestricted. Mrs Perpetua Varga of Deck 5 can tie two hundred knots by name, and has asked that they be kept as light. They are being kept.
+
+  **Carving.** Blades are blunt-tipped, issued from the deck stores and returned at the end of the session. Wood is scarce and issued by the gram, from the orchard prunings. Soapstone from the ballast may be carved freely in the carving rooms, where the Air Office’s extractors take the dust. Carve nothing that strikes a spark. That means flint, and residents know it means flint.
+
+  **Resin.** Clear resin sets in a few minutes under held light of the right blue, without warmth. Residents set seeds, threads, a child’s first tooth, a scrap of cloth from Earth. A resin piece keeps what is put into it longer than the person who put it there. The Desk advises residents to choose with that in mind, and to choose anyway.
+
+  ---
+
+  **Drying herbs.** Mint, sage, fennel and chamomile from the garden decks may be dried on the racks in the air-wash returns, with a ticket from the Air Office. The whole Ring smells of mint for a week in the spring, and the Office has received a petition from Deck 9 against fennel. The petition has been noted. The fennel is drying.
+
+  **Beading and stringing.** Beads of glass, seed, shell and bone may be strung without application. Beads of ballast-glass come from the Deck 3 yard, where they are sorted by size and not by colour, since the Office has no opinion on colour. Drilling a bead makes a dust, and is on application. A string of beads may be worn, given, or hung at a viewport to catch the light, and the Office has stopped counting the strings.
+
+  **Cloth.** Needlework is unrestricted, subject to the count at the end of a session. Needles are issued by number and returned by number, since a needle loose in the air-wash is a fault in the filter. Thread is flax, issued with the cord. Quilts of scrap cloth are encouraged; the Ring has several hundred, and none has yet been found to be on fire.
+
+  **Rubbings.** A raised pattern may be rubbed on to cloth or fold-film with a dry stick of soapstone, which is the only writing on the Ring that does not glow. Rubbings are not records and the Office does not register them. Many residents take a rubbing of the hatch-plate on their own deck, to give to a child who asks where they live. Soapstone dust is a matter for the Air Office, and the Air Office asks that the stick be held low.
+
+  **Games and toys.** Boards of folded film, counters of soapstone and shell, and dice of pruning-wood from the carving rooms are all permitted. Dice are to be shown to the Desk before they are used for anything that matters, because the Office has a long file of disputes over dice. Spinning-tops are permitted in the concourse and not on the stairs. Marbles are permitted nowhere, and the Office is sorry about that, too.
+
+  **Music.** Whistles of pruning-wood, drums of stretched felt, and a lap harp strung with cord may be made without application. Metal strings require a permit, as a snapped string is a hazard to the eye. Instruments are to be played in the sound-rooms after the second bell, on the principle that the Ring has been listening to itself since its founding and would like an evening off.
+
+  **Mending.** Anything that breaks on the Ring may be mended by its owner, and this is the most practised craft on the decks and the least listed. A resident who darns a sleeve, re-seats a stool, or sews a split seam in a felt boot is making, in the Office’s sense, and needs no application. The Office asks only that a mended stool be tried by its maker before it is lent to a guest. A stool that gives way in company is reported to the Desk, and the Desk is not always sympathetic.
+
+  **The autumn show.** Finished work may be shown in the concourse on Deck 7 for three days in October, judged by a panel of three who are not themselves makers. The prize is a folded crane, and the Office attends with extinguishers it hopes not to unpack. Entries of toffee are returned to the sender with a note. The note is kind, and is the same every year.
+
+  **On application.** Kilns, soldering, glass bent over a heated rod, and dye-baths above blood heat draw on the deck’s heat ration, and are applied for at the Crafts Desk in person. Kilns are fired only in the Deck 3 craft yard, under hood, with an officer present. Applications are answered within the week. The kiln list is long, and worth the wait.
+
+  **Not permitted.** Anything that needs a flame to make. Candles may be rolled cold from sheet wax; lighting them is another register. Sealing wax is not made here, nor is toffee. Residents ask why a ring where nothing is ever lost needs things made by hand. The Desk’s answer is that a thing you made is the one thing on the Ring that is not also kept somewhere else.
+variants:
+  - paragraph: 2
+    text: |
+      Permitted without application: folding, plaiting, knotting, whittling with a blunt blade, setting resin under a lamp of held light. Permitted on application: anything with a kiln. Not permitted: toffee. The Office has been asked about toffee every month since the Ring was founded. The answer is under review, and the Office is sorry.

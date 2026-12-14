@@ -1,0 +1,79 @@
+schema: 2
+id: the-case-books-of-doctor-baud-3
+kind: book
+status: draft
+title: "The Case-Book of Dr Samuel Baud, of the Fusterie, 1816, Part III (the latest copy)"
+title_original: "Livre des malades du docteur Samuel Baud"
+spine: "MALADES"
+author: "Samuel Baud, doctor of medicine"
+date: { year: 1816, display: "Geneva, the Fusterie, 1816 (the latest copy)" }
+
+stratum: 4
+class: 6
+division: 10
+mark: BAU
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [20, 13, 2.6]
+  mass_kg: 0.36
+  binding: "the third of three copies of one physician’s case-book, a stout octavo in plain brown calf, the leaves ruled in columns for the day, the patient, the complaint and what was done; this copy rubbed soft and broken at the spine, the hand the smallest and steadiest of the three, unhurried, with room left in every column; MALADES lettered by hand on a paper spine label; each volume a gathering, numbered (3.1 to 3.21) at its first leaf"
+  cover: "The same stout octavo in brown calf, rubbed soft as old kid and broken at the spine, the corners worn blunt. The paper label reads MALADES in a small, upright, untroubled hand. A rime of frost-white bloom along the edges, the thickest of the three copies, that does not melt even near a fire."
+  condition: worn
+  colour: "brown"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: recursive
+    trigger: carry
+    ends: counter:fasten
+    note: "Put it down and it is back where you lifted it, at the same bedside. Fasten it, and it stays put."
+yield: { read: 3, shelve: 1 }
+set: { id: the-case-books-of-doctor-baud, index: 3, of: 3 }
+room: loop-stack
+tells: [recursive]
+
+text: |
+  *2 January.* The Coutau child, chilblains, both hands. Goose grease and wool. She holds out the left one first now, to save us both the trouble, and we talk about the snow while the grease goes in. She says it is the same snow. I said it was very good snow, and worth having again.
+
+  I have read every book of physic in this city: the hospital’s, the Academy’s that they would lend, the old Latin ones at the bookseller’s that nobody buys, and the two in the minister’s study. Nothing I read stays written. It stays read. I carry them about with me now, and they cost nothing to carry, and I am glad of the company.
+
+  *3 January.* Old Pittard. We have got his chest as far as March, most years, between us. He gives me the good chair and tells me the news of the year as if I had not heard it, and I let him, because he tells it well, and a man telling news is a man getting better.
+
+  I used to run. Now I walk, and come to every door at the hour I am wanted, because I know the hour. The city thinks me a slow man. My patients think me a punctual one. The brewer Corboz has not seen a lancet in a very long time, and has forgotten he ever did.
+
+  *19 January.* The apprentice of the Coutance, a cough, in the back room behind the shop. I no longer go a week early, to stand at the door of a boy who has not yet coughed. I come when he is sent for, and sit by the bench, and let the cough have its say. His master asked what I was paid for. I said for the sitting, and he paid it.
+
+  *10 February.* Corboz the brewer, a fullness of the head, as in other winters. A quiet week, no tasting of his own beer, and his wife told to keep the door. He asked whether I should not bleed him. I said I had a lancet somewhere in the bag and would look for it presently, and we both laughed, and neither of us looked.
+
+  *4 March.* The Corboz children, coughs, at their own fireside, on their day. I no longer send them to Carouge. The aunt was glad of it. I sat with them through the afternoon and told them the story of the Escalade, the long way, with the soup-pot. Their cough was no shorter. Their afternoon was.
+
+  In the evenings I sit with the ones I cannot hurry: the Mauris grandmother, whose knees no book in the city has a word for; Madame Humbert, who is only old; the Blanchet boy, laid up with his leg till June. I read them the newspaper, which they could recite. They like to hear it in a voice that is not their own.
+
+  *20 April.* A wet spring. The druggist in the Rues-Basses keeps my bark for me now without being asked, and charges what he has always charged. The poor of Saint-Gervais are thinner. I take eggs where there is money for eggs, and where there is not I take the sitting. The Mauris grandmother’s knees are no better for the weather. She says they tell her the date.
+
+  *13 May.* The Mauris went up to the cousin’s this morning, bedding and grandmother and all, a month before the water comes into their kitchen. It was the grandmother’s doing and not mine; she told her son in March that the kitchen would be wet in June, and he did as she said. I carried the stool. She told me to mind the step, which was where I had been about to put my foot.
+
+  *12 June.* The Blanchet boy walked as far as the Treille on his own leg and a stick, a little before the day I had promised him. He sat on the bench under the chestnuts, proud and out of breath. His grandmother came behind with the cushion and said nothing, which is her greatest gift. I told him to do it again tomorrow, and he will.
+
+  *22 June.* Rain. Low fevers in the lower town. Bark, broths, warmth, dry bedding carried down in advance. I have read everything there is, and there is nothing in any of it newer or better than warmth. I find that a comfort rather than otherwise. It is a thing anyone can give.
+
+  *30 July.* Rain still, and the water standing in the lower rue du Rhône, though not in the Mauris’ kitchen. Low fevers mend slowly in the damp, as they always have, and I have left off promising them otherwise. I carry dry stockings in the bag now, for the patient and for myself. A doctor who arrives wet is a poor advertisement for warmth.
+
+  *28 August.* The harvest black in the ear, as it is. I no longer argue with it. I walked out by the Cornavin gate in the evening and stood a while by the rotted hay with Corboz, who had come to stand by it too, and neither of us said anything, and it was a good evening.
+
+  *9 September.* Madame Humbert, who is only old, gave me a pear from the one tree on the Fusterie that has borne, small and hard, and made me eat it in her kitchen. She watched until it was done. She says she has no complaint, and I could find none. It was a very poor pear, and I do not know that I have tasted a better.
+
+  *21 October.* The hunger fever in Saint-Gervais. I sit with them. It runs its course, which is longer than they would like and shorter than they fear, and I tell them so, and since I have always been right they believe me. Belief is not a remedy. It is a great help with the waiting.
+
+  *3 November.* The fever in Saint-Gervais is mending in the household by the tannery, and the last family at the soup have their colour back. I looked in on each of them in the order I always do and found there was nothing for me to do but be asked how they looked. I said well. The mother said I had always said well, and that this time she believed it.
+
+  *26 November.* The soup for the poor at Saint-Gervais. I take a bowl with the families and eat it on the bench, since a doctor who eats the soup is the best argument for the soup. It is not good soup. It is hot, and there is enough of it, and in this year that is the whole of the argument.
+
+  *30 November.* Pittard sent for me, his chest early this year by a week, and I came the day before he sent. He said it was the first time I had been early and not sorry. I stayed to supper, a bowl of broth and bread at his fire, and he told me again the winter of the great ice on the lake, which I never tire of, since he improves it each year.
+
+  *14 December.* Madame Blanchet, the boy’s grandmother, asked me what I mean to do with so much physic in one head. I said I carry it to the next door, and then to the one after. She said it seemed a great deal of learning for a man who mostly sits. I said sitting is the larger part of it.
+
+  *20 December.* The Coutau child, chilblains, the left hand. I had the wool warmed in my pocket. She told me she would see me on the second. I said I would come at ten, with the grease, and I shall, and it will be the same snow, and it will still be worth having.

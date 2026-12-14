@@ -1,0 +1,45 @@
+schema: 2
+id: theodosias-plan-of-the-cases
+kind: book
+status: draft
+title: "The Cases of the Hall of Drawers, with a Plan"
+title_original: "Περὶ τῶν θηκῶν, μετὰ διαγράμματος"
+spine: "THE CASES · THEOD."
+author: "Theodosia of Tyre, the Third Keeper"
+date: { year: null, display: "written in the Margin, in the Third Keeping" }
+
+stratum: 0
+class: 0
+division: 60
+mark: THE
+form: ""
+
+language: greek
+physical:
+  dimensions_cm: [22, 15, 1]
+  mass_kg: 0.2
+  binding: "a few papyrus leaves chain-stitched between two thin boards of olive wood, the stitching wrapped in undyed goat leather; the middle opening is a single sheet folded in, larger than the rest, drawn with a plan in reed-pen and ink, ruled and re-ruled, with numbers crowded into every margin; the house’s open-hand watermark blind-stamped in the lower margin of every leaf"
+  cover: "Two thin boards of pale olive wood, the same tight grain as the Third Keeper’s other books, with a small brass socket, like the cup a castor sits in, pinned to the front board as a paperweight might be. Scratched into the wood around it, a ring of tiny Greek capitals: Α, Β, Γ, Δ and on round the board. A folded papyrus sheet sticks out from the fore-edge, its edge crowded with ink corrections."
+  condition: worn
+  colour: "pale olive wood"
+
+length: fragment
+yield: { read: 2, shelve: 1 }
+teaches: [catalogue-hall:castor-sockets]
+teaches_at: { "catalogue-hall:castor-sockets": 2 }
+puzzles: [catalogue-hall.circle]
+room: catalogue-hall
+tells: [imprint-checks]
+
+text: |
+  Somebody before me put the cases of this hall on castors. I would not have. A case that rolls is a case that wanders, and a wandering case is a catalogue nobody can find. But the castors are there, and the house will not hear of their removal, so I have done the next best thing.
+
+  Every case is numbered on its end, in my letters. Each rolls on its castors along the floor to a brass socket of its own, with the same number cut on its lip. Push a case back along its track until the castor drops into its socket. It seats with a knock you will feel in your arms. Then it stays.
+
+  The plan is overleaf. The sockets go round the hall from the west door, sunwise.
+
+  I have argued with this plan for a month. It is still the best plan.
+marginalia:
+  - hand: green
+    after_paragraph: 2
+    text: "Castors stick when a case has stood a while. Lift the end an inch and push."

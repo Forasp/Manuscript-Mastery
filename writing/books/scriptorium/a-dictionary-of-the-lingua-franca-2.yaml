@@ -1,0 +1,76 @@
+schema: 2
+id: a-dictionary-of-the-lingua-franca-2
+kind: book
+status: draft
+title: "A Dictionary of the Lingua Franca of the Ports, with Phrases for Captains and Merchants, Part II"
+title_original: "Dictionnaire de la langue franque des Échelles, avec des phrases pour les capitaines et les négociants"
+spine: "CASTAGNE · LINGUA FRANCA"
+author: "Honoré Castagne, dragoman to the consulate of France at Tunis"
+date: { year: 1788, display: "Marseille, 1788" }
+
+stratum: 0
+class: 4
+division: 20
+mark: CAS
+form: q
+
+language: french
+physical:
+  dimensions_cm: [25, 19, 1.6]
+  mass_kg: 0.45
+  binding: "a quarto, the second of four, in sea-stained blue paper boards with a back of rough undyed sheep, a small engraved anchor on the title-page; CASTAGNE · LINGUA FRANCA on a paper label, and the volume numeral (II.1 to II.18) in roman on a plate at the head of the spine"
+  cover: "Thin boards covered in blue paper the colour of a harbour at noon, the salt tide-mark across the lower third higher on this one than on its fellows, and one corner of the front board softened and lifted where the water got in. The back is rough grey-white sheepskin, scuffed. A paper label on the spine, printed in black: CASTAGNE · LINGUA FRANCA. A plate at the head carries the volume numeral."
+  condition: worn
+  colour: "harbour blue"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: a-dictionary-of-the-lingua-franca, index: 2, of: 4 }
+room: scriptorium
+tells: [imprint-checks]
+
+text: |
+  **F.** **Franco**, *a Frank*: any man of Europe, of whatever nation, in the eyes of the coast. A Provençal and a Venetian who have not spoken in ten years are both *franco* at Tunis, and are obliged to drink together. Hence **lingua franca**, the Franks’ tongue, which is to say nobody’s; and **parlar franco**, *to speak it*.
+
+  **Fantasia**, *pride*, *show*, *a fine manner*. **Fazir fantasia**, *to give oneself airs*: said of a captain who comes into the road under every sail he has when three would do, and of a broker who will not lower his price before witnesses. He will lower it after. **Fazir**, *to make*, *to do*.
+
+  **Fondouk**, *a merchants’ house*: a court with storerooms below and chambers above, a gate shut at night, and a well in the middle that nobody trusts. The French fondouk at Tunis is where I keep my table and my ledgers, and where I first heard most of the words in this book, shouted up the stair.
+
+  **Fortuna**, *a storm at sea*; also *luck*, the coast seeing no great difference. **Bona fortuna**, said at parting, means *a fair passage*. Said to a man whose ship is already late, it is a condolence. **Fora**, *out*. **Fora!** *Get out*; or, from a lighterman, *mind your head*.
+
+  **Fratello**, *brother*; also *a man of the same trade*, and, at the customs, *a man who may be of use*. **Fratello mio**, *my brother*, is said by a broker when he is about to ask for something and by a captain when he is about to refuse it. The tone is the same in both, and the only safe course is to learn which of them is speaking. **Fromento**, *wheat*, is the cargo on which the tempers of the coast rise and fall, and when the export of it is forbidden the word is said in the fondouk only behind the hand.
+
+  ---
+
+  **G.** **Galera**, *a galley*, and by extension any long, slow and costly business, as a lawsuit or a quarantine. **Gregal**, *the north-east wind*, which shuts the Goulette for three days together and fills the fondouk with captains who have nothing to do but complain of it, and of one another.
+
+  **Gabbia**, *a cage*, and *the foretop of a ship*: the same word, since both hold a man who would rather be elsewhere. **Galanteria**, *a present*, *a gift to oil a door*. The consul gives one to the secretary of the Bey at the New Year, and a second when he has been forgotten, and the second is the dearer. **Gentil**, *polite*, *well-bred*, and of a price *fair*; the three are not distinguished, which makes the speaker’s life easier and the listener’s harder.
+
+  **Guadagnar**, *to gain*, *to earn*. **Ti guadagnar, mi guadagnar**, *you gain and I gain*: the formula of a fair bargain, said at the end with the hand on the heart. If only one party says it, consult the price again. **Guardian**, *the health guard*. *See* contumacia, and be patient.
+
+  **Governator**, *the governor of a port*, and by extension any man in a uniform who has not yet been paid. **Gratis**, *free*: a word the coast has from us and does not believe. A thing said to be *gratis* in the lingua franca is understood by every hearer as the beginning of a long account, and he begins to count his fingers at once. **Grano**, *a grain*, the smallest weight, and *a grain of salt*, which is what every price is taken with.
+
+  **H.** The lingua franca does not sound the letter H, and I have printed none. A captain from Le Havre will be *capitan d’Avre* in every port of the coast, and must bear it. **I.** **Ieri**, *yesterday*: the day on which the goods were better, the price lower, and the wind in the right quarter.
+
+  **Ingles**, *an Englishman*; also English cloth, which this year undersells ours at Smyrna and is spoken of in the fondouk in a lowered voice. **Intendente**, *an Intendant of Health*: one of the gentlemen at Marseille who decide how long you will sit in the lazaretto, and who have never sat there.
+
+  **Imbarcar**, *to embark*, *to load*: said of goods, of passengers, and of hopes. **Imbarcar mercanzia** is the work of a morning; **imbarcar un passagero** is the work of a week, since his trunk is always elsewhere. **Impossibile**, *impossible*, is a word for the opening of a bargain and never for its end, and a buyer who hears it should sit down. **Inshallah**, *if God wills*, from the Arabic, which every Frank on the coast has learned from the brokers and says to mean *perhaps*.
+
+  ---
+
+  **J.** **Journata**, *a day’s work*: the hire of a lighter and its men from sunrise to the evening gun. Half a journata is paid as a whole one. The lightermen will explain why, at length, in a speech I have tried for years to render into French, and cannot.
+
+  **Jamais**, *never*, borrowed from our French and used by the coast in place of its own word, since every Frank says it so often. **Jamais jamais**, *never, I tell you*, is the seller’s opening at a market and the buyer’s close. **Jurar**, *to swear*, and so *to give one’s word*: a broker of Tunis will swear to anything but a date, and a Frank who swears to a date is thought to be hiding something. The brokers of the old Livornese houses speak four languages, keep the books of half the fondouks, and have not cheated me once in nineteen years without my consent.
+
+  **K.** **Kif kif**, *the same*, *it is all one*: from the Arabic, and the two most useful words a buyer can learn, since every seller will swear that his goods and his neighbour’s are not kif kif. They are. **L.** **Lazaretto**, *the quarantine house*: at Marseille, at Livorno, at Malta, a fine stone cloister in which nobody wishes to stay.
+
+  **Levante**, *the east wind*; also the East itself, all the coast from Smyrna round to Alexandria, which we call the Échelles, the ladders, as if a man climbed it port by port. So he does. **Libeccio**, *the south-west wind*, which brings rain, swell, and Livornese.
+
+  **Libro**, *a book*, and also *a ledger*, the coast making no distinction between a thing in which one reads and a thing in which one is read. **Libro grande**, *the great book*, is the register of the consulate, in which every Frank who is born, marries, dies or is cheated at Tunis is entered in his turn. A merchant says **mi libro** with a certain tenderness, as another man says *my horse*.
+
+  **Lingua**, *a tongue*, and by extension *an interpreter*, the coast taking the man and his organ for one thing. **Lingua franca** I have explained under F and will not explain again, except to say that a book of its words is a burden it has never been asked to bear. **Lingua longa**, *a long tongue*, is a gossip; a dragoman who has one should seek another trade, and I have sometimes thought of it.
+
+  **Lira**, *a pound*, *a coin*, with the value of every nation and none that agrees: the lira of Genoa, the lira of Livorno, and the piastre of Tunis, which the fondouk calls by its own name and the Bey changes at his pleasure. **Livorno**, *Leghorn*, the free port, where the whole coast has a cousin. A merchant refused credit at Tunis will say the name of that city in a voice that has little to do with geography.
+
+  **Lontan**, *far*. **Mucho lontan**, *very far*: a port the speaker has never seen, or his home. I have heard it said of Marseille by a Marseillais who had been nineteen years at Tunis, and who was myself, and I let it stand. The third part begins at M.

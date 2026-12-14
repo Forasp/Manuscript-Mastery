@@ -1,0 +1,85 @@
+schema: 2
+id: the-day-book-of-a-public-writer
+kind: book
+status: draft
+title: "The Day-Book of Jean-Antoine Mercanton, Public Writer, at the Molard"
+title_original: "Journal de Jean-Antoine Mercanton, écrivain public"
+spine: "ECRIVAIN"
+author: "Jean-Antoine Mercanton, public writer"
+date: { year: 1816, display: "Geneva, the Molard, 1816 (a middle copy)" }
+
+stratum: 4
+class: 4
+division: 40
+mark: MER
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [30, 19, 2]
+  mass_kg: 0.55
+  binding: "a public writer’s day-book of twenty-four quires in a limp black leather cover, worn grey where his arm rests on it, each day’s letters listed with whom for, to whom and the fee, in a beautiful practised hand he plainly takes pride in; ECRIVAIN on the cover; each volume a quire, numbered at its head"
+  cover: "A limp black leather cover, soft as an old shoe, folded over five quires and tied with a strip of the same leather. Across its lower half the black has worn to a dull grey in the shape of a forearm, where it lay under his sleeve on the table all day. ECRIVAIN tooled small on the front. Inside, the columns run in a hand so even and so handsome it looks engraved. A rime of frost-white bloom along the edges that does not melt."
+  condition: worn
+  colour: "black"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: recursive
+    trigger: carry
+    ends: counter:fasten
+    note: "Put it down and it is back where you lifted it, on his table under the arcades. Fasten it, and it stays put."
+yield: { read: 3, shelve: 1 }
+room: loop-stack
+found_in: scriptorium
+tells: [recursive]
+
+text: |
+  *Day-book of J.-A. Mercanton, public writer, under the arcades of the Molard. For whom; to whom; the matter; the fee.* **Tuesday 2 January.** Set up the table in the snow. My ink thickened by ten. Fees: none. The town is at home with yesterday’s étrennes. I know who will come tomorrow, and in what order.
+
+  **Wednesday 3 January.** Madame Rouiller, for her son, a corporal in the Swiss regiments in the Dutch service, at Namur. Every year she has had me tell him to mind his money and not play at cards. This year she asked me to leave out the cards. “He knows,” she said. Two sols. Sent by the Basel post.
+
+  **Tuesday 9 January.** The carter Cottens, to his brother at Morges, about the horse, which is to be sold. He has said it many ways. This year, in four words; and he asked me to add that his brother is not to come, the roads being bad. The roads are not bad. I added it.
+
+  **Friday 12 January.** Madame Pasche, to her husband, a soldier of the same regiments. In other years I wrote her three pages. This year: the rent is paid; the children are well; the stove draws. “That is what he wants to hear,” she said, “and this year it is all true.” She has seen to every word since the first morning.
+
+  **Friday 19 January.** Annette, laundress at the Bel-Air, to her sister at Annecy in Savoy, to say that she is well and to ask after her brother-in-law’s foot. She had me read it back to her twice, for the pleasure of hearing herself so well spoken of. One sol. I sent it by the Thonon carrier, who goes on Saturdays.
+
+  **January.** Jeanne, in service in the rue des Granges, to her parents at Thonon in Savoy. She asked me to read her their letter, which has not yet come. I said I could not. So she told me what it says, and I wrote her answer to it, for the Thonon carrier.
+
+  **February.** Nobody wants a letter written faster. I tried it, early on, having them ready before the people came, and not one would take his. A letter you have not asked for is no letter. Now I wait to be asked, and write it better than last year.
+
+  **Tuesday 13 February.** A boy of the Collège, to his father at Gex, for money, with the reasons set out in order of weight. I advised him to put the true reason first. It is the poorest one, and a father believes the poorest. He paid me in pencils, and I took them, not having any.
+
+  **March.** The widow Chenaux, a petition to the Council for wood. Every year they sent it in April. This year she asked in January, in my best hand, and they sent it in January. She was warm in February. It is the most I have ever done with a pen.
+
+  **Tuesday 12 March.** A bookbinder’s apprentice asked me for a character, in my own name, to carry to a master at Lausanne. I said it was not in the way of my trade. Then I wrote it, since he was a good boy and the character was true. No fee, and he looked at the floor the whole time.
+
+  **April.** The carter Cottens, to his brother: the horse is sold, to a farmer of Versoix who has hay, and is well. The brother is not to come. The brother came last year in spite of it. This year Cottens paid a sol more for “I mean it” at the foot.
+
+  **Tuesday 16 April.** The fishermen of the lake, a petition to the Council on the size of the mesh. I know the answer they will have, and I wrote the petition to the answer, so that it might say yes with some dignity. The spokesman thanked me with a perch and two sols. The perch was the better payment.
+
+  **Tuesday 14 May.** A bargeman, Burnand, to his wife at Rolle, to say that his barque is held by the wind and will be with her on the Thursday. It is always the Thursday. He asked me to add that the children were to keep warm, though it was May. I wrote it in my best hand, and he held the sheet at arm’s length to look at it.
+
+  **June.** Under the arcades all month, out of the rain, with half the market. Letters for seed, for credit, for time. Old Mabillard, to his son at Lyon, with whom he quarrelled before any of this. I have written it harder or softer, as he was. This year, four lines, and none about the quarrel.
+
+  **July.** The lake at the foot of the arcades; I moved my table up two pillars. Mabillard came with his son’s answer, by the return post, and had me read it twice. It is the first answer in all the years. He wept, and paid me double, and I let him.
+
+  **Friday 2 August.** A footman from the villa at Cologny, a Swiss, to his mother at Rolle. The English gentlemen sit up the night and sleep the day, he says, and one of the ladies is writing a story which her friends declare will frighten the world. He does not understand it, but he has been told to say so. Two sols, and he stayed to watch me dry the ink.
+
+  **August.** Fees for the month: less than a mason’s day. I am the only man in Geneva paid to know what his customers will say, and I am paid the same as before I knew it. Bread is dear. I write for the bakers’ boys for nothing, and the bakers know it.
+
+  **September.** The Council’s printed notice of the price of bread, which I copy fair for those who cannot read the print, at a sol the copy. I have copied it every September, and the figure at the top is the one thing in my trade that I have never had to be told. The women read it over my shoulder, and I could say it with them. It is also the only letter that I write without the wish that it were better.
+
+  **October.** A vine-dresser from the Arve, to a grower at Epesses, asking work in the vintage. The grower writes back that they will pick late, in snow, and he may come. He goes. He says the work is cold and the wine is poor and it is the best week of his year.
+
+  **Friday 1 November.** The day of the dead, kept by the Savoyards of the quarter, and my table nearly empty, for they are at their graves. I mended my pens and read over the list of the Basel post, which I know by heart. Nobody asked for a letter, and I wrote none, and it was a rest.
+
+  **November.** The carter Cottens, to his brother at Morges, to say the roads are bad. They are bad, this time; the rain has had them. He laughed until the bread-stall women stared. I wrote it, and he paid in full.
+
+  **Tuesday 3 December.** An old porter of the Molard, who asked me to teach him his own name, at no fee, that he might sign for his wages. He made the J backwards, as I think he must have done at the first. I did not tell him of it. I have learned not to be a better teacher than I was.
+
+  **Monday 23 December.** Madame Pasche, to her husband, at Namur: the children are well, the rent is paid, the stove draws, the étrennes are bought. They were bought last December, before any of this, and are always there. She thanked me for the hand, which he admires.
+
+  I have written that letter in every year I can remember, and it is better every year, and he has it every year for the first time. That is the part I do not care to think about. I sanded it, folded it, and took it to the Basel post myself.

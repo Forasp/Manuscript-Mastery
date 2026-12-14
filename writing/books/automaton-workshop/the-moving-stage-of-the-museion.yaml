@@ -1,0 +1,76 @@
+schema: 2
+id: the-moving-stage-of-the-museion
+kind: book
+status: draft
+title: "The Moving Stage of the Museion: How the Automata of the Feast of the Muses Are Set"
+title_original: "Περὶ τῆς κινουμένης σκηνῆς"
+spine: "THEATRON"
+author: "Apollonia of Kanopos, machinist of the Museion"
+date: { year: 655, display: "Alexandria, 655" }
+
+stratum: 2
+divergence: { year: -48, point: "The Great Library of Alexandria never burns." }
+class: 6
+division: 42
+mark: APO
+form: ""
+
+language: greek
+physical:
+  dimensions_cm: [25, 18, 2.4]
+  mass_kg: 0.7
+  binding: "a codex in thin wooden boards covered with saffron-yellow goatskin gone brown at the edges, the leaves of parchment with diagrams of the stage in red and black ink; THEATRON in black on the spine, and the part numeral in arabic on a small plate at the head of the spine"
+  cover: "A slim codex in thin wooden boards covered with goatskin dyed saffron yellow, still bright at the centre of the front and gone a warm brown at the edges and corners where it has been handled. Two narrow leather thongs tie it shut at the fore-edge. On the front, tooled small in black, a little temple-front with a row of tiny doors across it, one of them open."
+  condition: sound
+  colour: "saffron yellow"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: automaton-workshop
+tells: [imprint-wrong]
+
+text: |
+  *To Thermouthis, my apprentice: the method of the moving stage, written in the month Pharmouthi of the 986th year of the City, before the feast.* You have carried the cords for me two springs and watched me lay them. This spring you lay them yourself, and I will stand behind you with my hands folded, which you will find harder than I do.
+
+  The stage is a little temple-front on a base of cedar, as long as a man lying down, with nine doors across its face and a pediment over them. The porters roll it into the Hall of the Muses and set it before the Librarian’s chair, and go away. After that nobody touches it. Everything it does, it does from inside.
+
+  The cedar comes from the timber-yard at the harbour and is seasoned seven years before I let a plane near it. A green board warps, and then the doors will not meet their frames, and the pediment sits crooked over them like a hat on a drunk. I keep a plank in the workshop that was cut in my master’s youth, and I measure every new board against it. You may borrow it. You may not cut it.
+
+  The weight is lead, in a column of dry sand, and as the sand runs out below it the weight sinks and draws the cords. Everything the stage does, it does because a weight is going down. If the sand is damp it runs slow, and the Muses come out late, one by one, and the scholars applaud anyway.
+
+  The lead is poured in the workshop into a mould of clay, and weighs about as much as two men can carry up the Hall’s steps and no more. It hangs from the cord in a cradle of rope. You will set it in its column yourself, with the porters gone, and you will find that it is much heavier than it looks and very much lighter than you fear. Tell it so, if you must; it does not listen.
+
+  ---
+
+  Under the floor of the stage run three axles of boxwood in bronze bearings. The weight’s cord is wound round the first; as the weight sinks the axle turns, and from it the other cords are wound to the other axles, and to the doors and the figures. Grease the bearings with tallow, never oil, for oil runs down into the sand.
+
+  Now the slack, which is the whole art, and which Heron sets out in his book on automaton-making in the Hall of Rolls. A cord that is to pull late is wound on with a loop of slack, folded and stuck to the axle with a pinch of wax. The axle turns, the slack pays out, the wax lets go, and only then does the cord pull.
+
+  The length of the slack is the length of the delay. I measure it in fingers. A finger on the middle axle is about the time it takes a grammarian to clear his throat. Clio’s door wants two fingers. Kalliope’s, the last, wants a cord as long as my arm, coiled small, and more wax than you would think.
+
+  The order of the Muses is not mine. It is the order of the feast, which is the Librarian’s, and he sends it me on a tablet each spring: who is to come out with the fish, who with the fruit. In nine years it has changed three times. Once Polyhymnia was asked to come out with the soup, and I said she would come out with the soup and be silent over it, and he laughed and gave her the cheese.
+
+  ---
+
+  Each door hangs on bronze pins and is pulled open by its own cord. Nothing shuts it; the feast is over before anyone wants it shut. Behind each stands a Muse of painted cedar a forearm high, holding what she holds in the paintings on the stair: a roll, the pipes, the masks, the lyre, the globe and its rod.
+
+  Each Muse does one thing. Euterpe lifts her pipes. Urania points her rod at the globe. Terpsichore raises an arm. Polyhymnia puts a finger to her lips, which is the scholars’ favourite, because it is the only time in the year they are told to be quiet and do it. They are painted wood and look it, and are the better liked for not pretending.
+
+  I do not let the painters give any Muse an open mouth. The sisters from the Street of the Dyers paint them in egg and earth, and mouths shut, every one. A painted mouth open on a wooden face looks as if it were about to speak, and the scholars, who forgive a machine for nothing, would not forgive her for being about to. Let her lift a pipe or point a rod, and stand there, and be wood.
+
+  Gut cord stretches. Heron says to stretch it first, and he is right. I hang every new cord in the workshop for ten days with a brick on it. A cord that stretches on the night makes Erato late, and Erato late comes out beside Kalliope, and the two of them stand there together like a pair of aunts.
+
+  Between feasts the stage is kept in the cellar under the Hall of Rolls, under linen, with the doors propped a finger open so that the hinges do not learn to be shut. A stage left shut for a year opens stiffly, and the Muses are slow to look out. Dust her with a feather, and never with a wet cloth, for cedar takes the damp and keeps it. Look at the bearings once a month.
+
+  ---
+
+  The sand. Buy the finest you can, sieve it twice, dry it on the workshop roof three days in the sun, and stop the jar with wax until the night. Never set the jar down by the cistern. The spring I was your age my master’s jar stood by the cistern for one afternoon, and that was the year the sand was damp.
+
+  The sand ran slow all night. Clio came out with the fish and Kalliope not until the fruit, so that every Muse had a course to herself, and the Hall stood up for each. The Librarian said it was the finest feast since he was a boy. My master did not speak to me for a month.
+
+  My master never told me why he forgave me. When he died he left me his plane, his sieve and a strip of lead with six words scratched on it: *Sand by the cistern, once only.* I keep the sieve on the shelf over the bench, where you have seen me reach for it, and the strip in the jar with the wax, where I can see it. I am not sure which of us it is for.
+
+  After the feast take every cord off and burn it. A cord is never laid twice: it has taken the shape of the axle and lies wrong. Lift out the lead, empty the sand, and leave the stage open to the air. As for the night itself, you will find the weight goes down slower than you can bear, and there is nothing to do but trust the wax.
+
+  You will do well, Thermouthis. You will be afraid on the night, and the fear is right, and keeps the sand dry. I will be at the back of the Hall with my hands folded, and I shall not look at the cords. If it goes wrong nobody will see it but you and I, and I shall have the grace to look at the ceiling.

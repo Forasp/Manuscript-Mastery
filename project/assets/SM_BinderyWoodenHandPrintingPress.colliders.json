@@ -1,0 +1,71 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_BinderyWoodenHandPrintingPress_0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.805021,
+        0.316133,
+        0.753941
+      ],
+      "pos": [
+        0.001106,
+        0.318613,
+        0.119105
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_BinderyWoodenHandPrintingPress_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.770086,
+        0.316045,
+        0.875165
+      ],
+      "pos": [
+        -0.025683,
+        0.950966,
+        0.000853
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_BinderyWoodenHandPrintingPress_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.74324,
+        0.315554,
+        0.718077
+      ],
+      "pos": [
+        -0.007125,
+        1.583723,
+        -0.158444
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

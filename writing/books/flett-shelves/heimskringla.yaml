@@ -1,0 +1,69 @@
+schema: 2
+id: heimskringla
+kind: book
+status: draft
+review: [orcadian-reader, old-norse-reader]
+title: "The Heimskringla; or, Chronicle of the Kings of Norway"
+title_original: "Heimskringla"
+spine: "1918 · THE HEIMSKRINGLA · VOL. I"
+author: "Snorri Sturluson"
+date: { year: 1230, approx: true, display: "Iceland, c. 1230; this translation London, 1844" }
+shelf_year: 1918
+
+stratum: 0
+class: 9
+division: 10
+mark: SNO
+form: ""
+
+language: old-norse
+physical:
+  dimensions_cm: [22.5, 14, 4]
+  mass_kg: 0.85
+  binding: "a house fair copy: plain sea-grey cloth over boards, the open-hand watermark in every leaf; set page for page as the first volume of the London octavo of 1844 was, with the chapter titles in the outer margin and the translator’s notes at the foot of the page"
+  cover: "A thick plain board in sea-grey cloth, new, with square sharp corners. Stamped in small plain capitals: THE HEIMSKRINGLA. Below, smaller: CHRONICLE OF THE KINGS OF NORWAY · VOL. I. At the foot of the spine, larger than the rest, the shelf year: 1918. The title page inside keeps the true imprint: London, Longman, Brown, Green, and Longmans, 1844."
+  condition: pristine
+  colour: "sea grey"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: flett-shelves
+tells: [imprint-checks]
+source:
+  edition: "The Heimskringla; or, Chronicle of the Kings of Norway, translated from the Icelandic of Snorro Sturleson, with a preliminary dissertation, by Samuel Laing, in three volumes, vol. I (London: Longman, Brown, Green, and Longmans, 1844), first edition; Saga III, Harald Haarfager's Saga, chs. XXII, XXIV, XXVII and XXXII, pp. 290–292, 296–297 and 299–300, with, added later, ch. XXIV, pp. 292–294 (Gange-Rolf, outlawed, and Normandy; pp. 293–294 from the OCR text only), and chs. XXXIV, XXXV and XXXVIII, pp. 301, 303–305 (Eric's youth, the king's division of the land among his sons, and Biorn the Freightman; from the OCR text only); read from the Internet Archive scan (Brigham Young University copy) and its OCR, every page of pp. 290–300 checked against the page images. Not PG #598, which is R. B. Anderson's 1907 revision."
+  url: "https://archive.org/details/heimskringlaorch00snor"
+  licence: public-domain
+  translator: "Samuel Laing (d. 1868)"
+
+text: |
+  *The Heimskringla; or, Chronicle of the Kings of Norway. Translated from the Icelandic of Snorro Sturleson, by Samuel Laing. Vol. I. London, 1844.*
+
+  ## Chapter XXII. King Harald’s Voyage to the West.
+
+  King Harald heard that the vikings, who were in the West sea in winter, plundered far and wide in the middle part of Norway; and therefore every summer he made an expedition to search the isles and out-skerries on the coast. Wheresoever the vikings heard of him they all took to flight, and most of them out into the open ocean. At last the king grew weary of this work, and therefore one summer he sailed with his fleet right out into the West sea. […] Then King Harald sailed southwards, to the Orkney Islands, and cleared them all of vikings. […]
+
+  In this war fell Ivar, a son of Rognvald, Earl of Möre; and King Harald gave Rognvald, as a compensation for the loss, the Orkney and Shetland isles, when he sailed from the West; but Rognvald immediately gave both these countries to his brother Sigurd, who remained behind them; and King Harald, before sailing eastward, gave Sigurd the earldom of them. […] His son Guttorm ruled over these countries for about a year thereafter, and died without children. Many vikings, both Danes and Northmen, set themselves down then in those countries.
+
+  ---
+
+  Earl Rognvald was King Harald’s dearest friend, and the king had the greatest regard for him. He was married to Hilda, a daughter of Rolf Næfia, and their sons were Rolf and Thorer. Earl Rognvald had also three sons by concubines,—the one called Hallad, the second Einar, the third Hrollaug; and all three were grown men when their brothers born in marriage were still children. […]
+
+  Rolf became a great viking, and was of so stout a growth that no horse could carry him, and wheresoever he went he must go on foot; and therefore he was called Gange-Rolf. He plundered much in the East sea. One summer, as he was coming from the eastward on a viking’s expedition to the coast of Viken, he landed there and made a cattle foray. As King Harald happened, just at that time, to be in Viken, he heard of it, and was in a great rage; for he had forbid, by the greatest punishment, the plundering within the bounds of the country. The king assembled a Thing, and had Rolf declared an outlaw over all Norway. When Rolf’s mother, Hilda, heard of it she hastened to the king, and entreated peace for Rolf; but the king was so enraged that her entreaty was of no avail. […]
+
+  Gange-Rolf went afterwards over sea to the West to the Hebudes, or Sydreyar; and at last farther west to Valland, where he plundered and subdued for himself a great earldom, which he peopled with Northmen, from which that land is called Normandy. Gange-Rolf’s son was William, father to Richard, and grandfather to another Richard, who was the father of Richard Longspear, and grandfather of William the Bastard, from whom all the following English kings are descended. From Gange-Rolf also are descended the earls in Normandy. Queen Ragnhild the Mighty lived three years after she came to Norway; and, after her death, her son and King Harald’s was taken to Thorer Hroaldson, and Eric was fostered by him. […]
+
+  ## Chapter XXVII. Of Earl Turf-Einar’s Obtaining Orkney.
+
+  When Earl Rognvald in Möre heard of the death of his brother Earl Sigurd, and that the vikings were in possession of the country, he sent his son Hallad westward, who took the title of earl to begin with, and had many men-at-arms with him. When he arrived at the Orkney Islands, he established himself in the country; but both in harvest, winter, and spring, the vikings cruised about the isles, plundering the headlands, and committing depredations on the coast. Then Earl Hallad grew tired of the business, resigned his earldom, took up again his rights as an udaller, and afterwards returned eastward into Norway. When Earl Rognvald heard of this he was ill pleased with Hallad, and said his sons were very unlike their ancestors. Then said Einar, “I have enjoyed but little honour among you, and have little affection here to lose: now if you will give me force enough, I will go west to the islands, and promise you what at any rate will please you—that you shall never see me again.” Earl Rognvald replied, that he would be glad if he never came back; “For there is little hope,” said he, “that thou will ever be an honour to thy friends, as all thy kin on the mother’s side are born slaves.” Earl Rognvald gave Einar a vessel completely equipped, and he sailed with it into the West sea in harvest. When he came to the Orkney Isles, two vikings, Thorer Træskæg, and Kalf Sturfa, were in his way with two vessels. He attacked them instantly, gained the battle, and slew the two vikings. He was called Turf-Einar, because he cut peat for fuel, there being no fire-wood, as in Orkney there are no woods. He afterwards was earl over the islands, and was a mighty man. He was ugly, and blind of an eye, yet very sharp-sighted withal.
+
+  ## Chapter XXXII. King Harald and Earl Einar Reconciled.
+
+  King Harald now ordered a levy, and gathered a great force, with which he proceeded westward to Orkney; and when Earl Einar heard that King Harald was come, he fled over to Caithness. […] Men and messages, however, passed between the king and the earl, and at last it came to a conference; and when they met the earl submitted the case altogether to the king’s decision, and the king condemned the earl and the Orkney people to pay a fine of sixty marks of gold. As the bonders thought this was too heavy for them to pay, the earl offered to pay the whole if they would surrender their udal lands to him. This they all agreed to do: the poor because they had but little pieces of land; the rich because they could redeem their udal rights again when they liked. Thus the earl paid the whole fine to the king, who returned in harvest to Norway. The earls for a long time afterwards possessed all the udal lands in Orkney, until Sigurd Lodvison gave back the udal rights.
+
+  Eric, Harald’s son, was fostered in the house of the herse Thorer, son of Hroald, in the Fiord district. He was the most beloved and honoured by King Harald of all his sons. When Eric was twelve years old, King Harald gave him five long-ships, with which he went on an expedition,—first in the Baltic; then southwards to Denmark, Friesland, and Saxonland; on which expedition he passed four years. He then sailed out into the West sea, and plundered in Scotland, Bretland, Ireland, and Valland, and passed four years more in this way. Then he sailed north to Finmark, and all the way to Biarmeland, where he had many a battle, and won many a victory. […]
+
+  When King Harald was fifty years of age many of his sons were grown up, and some were dead. Many of them committed acts of great violence in the country, and were in discord among themselves. […] Then the king called together a numerous Thing in the south part of the country, and summoned to it all the people of the Uplands. At this Thing he gave to all his sons the title of king, and made a law that his descendants in the male line should each succeed to the kingly title and dignity; but his descendants by the female side only to that of earl. And he divided the country among them thus:—Vingulmark, Kaumarige, Westfold, and Thelemark, he bestowed on Olaf, Biorn, Sigtryg, Frode, and Thorgil. Hedemark and Gudbrandsdal he gave to Dag, Ring, and Ragnar. To Snaefrid’s sons he gave Ringerige, Hadeland, Thoten, and the lands thereto belonging.
+
+  His son Guttorm, as before mentioned, he had set over the country from Swinesund to the Glommen, and to defend the country eastwards. King Harald himself generally dwelt in the middle of the country, and Raerek and Gudrod were generally with his court, and had great estates in Hordeland and in Sogn. King Eric was also with his father King Harald; and the king loved and regarded him the most of all his sons, and gave him Halogaland, and North More, and Raumsdale. North in Drontheim he gave Halfdan the Black, Halfdan the White, and Sigurd land to rule over. In each of these districts he gave his sons the one half of his revenues, together with the right to sit on a high seat,—a step higher than earls, but a step lower than his own high seat. His king’s seat each of his sons wanted for himself after his death, but he himself destined it for Eric. […]
+
+  King Harald’s son, Biorn, ruled over Westfold at that time, and generally lived at Tunsberg, and went but little on war expeditions. Tunsberg at that time was much frequented by merchant vessels, both from Viken and the north country, and also from the south, from Denmark, and Saxonland. King Biorn had also merchant ships on voyages to other lands, by which he procured for himself costly articles, and such things as he thought needful; and therefore his brothers called him the Freightman, and the Merchant. Biorn was a man of sense and understanding, and promised to become a good ruler. He made a good and suitable marriage, and had a son by his wife, who was named Gudrod. […]

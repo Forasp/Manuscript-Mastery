@@ -1,0 +1,75 @@
+schema: 2
+id: sleep-on-account
+kind: book
+status: draft
+title: "Sleep on Account: a Household Office Leaflet on the Unpaid Hours"
+spine: "SLEEP"
+author: "The Household Office"
+date: { year: 2150, display: "Norwich, 2150" }
+
+stratum: 3
+divergence: { year: 2047, point: "Hours become money: time can be banked, paid and inherited, and every wage is paid in it." }
+class: 1
+division: 60
+mark: SLE
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [21, 10, 0.4]
+  mass_kg: 0.05
+  binding: "seventeen folded leaflets of soft lilac grown paper that ticks very faintly when held to the ear, stitched into a card cover the colour of plum skin; SLEEP on the spine, and the part number in arabic on a small plate at the head of the spine"
+  cover: "A narrow folded leaflet in a soft card cover the dusty purple of a plum’s skin, with a faint bloom on it that rubs off on the thumb. Inside, the leaves are a pale lilac paper, slightly fibrous, as if grown rather than pressed; held to the ear, it ticks, very quietly and not quite regularly. On the front, plain white type: SLEEP ON ACCOUNT, and the Household Office’s mark, a small open door, in the corner."
+  condition: sound
+  colour: "plum"
+
+length: excerpt
+effects: []
+yield: { read: 2, shelve: 1 }
+room: dream-gallery
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  *Issued by the Household Office, Norwich, 2150, to every household account that has been paid night hours, between midnight and six, for more than three weeks running.* You have done nothing wrong. Many households are doing the same this winter. The Office is writing to you because it is worried, and would rather be worried with you than about you.
+
+  An hour asleep is the one hour that is yours and nobody’s. It cannot be banked, lent or left. It can, we regret, be sold, by staying awake and working it; and hours sold that way are dear at any wage. Keep seven off the books. A child’s are never tender, and no counter may take them.
+
+  ---
+
+  **Why sleep cannot be banked.** An hour banked must first be paid you. An hour slept is not paid, and not spent: it is lived without being counted. Lay your palm on the plate at the counter the morning after a good night, and nothing runs into the glass. A great many clever people have tried this. The thread has never once moved.
+
+  **What selling a night costs.** The night rate is generous, because the night is dear. Households who sell their nights to clear a debt usually clear it within the year, and then spend the next year sleeping the nights back. The Office cannot pay that second year for you, and nor can anyone else. It is the one debt with no counter.
+
+  **If it is a debt.** Come in before you sell another night. Any debt owed at a Norwich counter can be stretched by the Office, and every creditor must take repayment in day hours if you ask it. Bring your card and your account book. The clerks have heard everything, and will not tell you that you should have come sooner.
+
+  ---
+
+  **Children.** A child’s hours are never tender, and no counter may take them, whatever the child offers. Children do offer. A child who says they will stay up and work for the family is to be thanked, properly, and sent to bed. If a counter ever takes a child’s night hour from you, report it, and the Office will close that counter.
+
+  **Seven.** Keep seven hours of every day off the books. Do not work them, sell them or lend them, and do not let anyone talk you into banking them, which cannot be done anyway. Seven is the Office’s figure for an adult, and it is a floor, not a ceiling. Nobody has ever been tithed for sleeping too long.
+
+  **In two parts.** The seven need not come in one piece. A household may take six in the night and one after dinner, or any two parts that make seven, and the counter does not mind where in the day they fall. What the Office asks is that the second part be taken lying down, and not at a desk with the head on the arm. The clerks of the Office can tell, and so, in a month or two, can the household.
+
+  **Night workers.** The watch, the bakers and the carters of the early market sleep by day, and their seven is seven wherever it falls. No employer may post a rota that leaves a worker less than a full seven in any one day. If yours does, bring the rota to the Office with your card, and the Office will write to your employer on its own paper, which in Norwich is still read.
+
+  **The older account-holder.** Older people sleep less, and are often awake at four with nothing to do, and the bakeries will pay well for those hours. The Office does not forbid it. It asks only that you first try lying still in the dark and doing nothing with them, once, and see whether they were worth more to you than the bakery’s rate.
+
+  **When you are ill.** Hours spent in a sickbed are not working hours and do not need to be paid for. If you are fevered and sleep badly, you owe nothing for the sleep you did not get, and nobody may ask you to work it back. A household in which one member is ill may ask the Office to stretch its debts by a week for every week of nursing, and the Office will do so without being asked twice.
+
+  **A new baby.** A household with a new child will lose its sleep for some months, and the Office knows it. Do not sell a night to cover the loss. Come in, and the Office will stretch the household’s debts for twelve weeks and send a neighbour from the list to sit with the child by day, so that the parents may lie down. The neighbours on the list are paid by the Office, and not out of the child’s hours.
+
+  ---
+
+  **Lodgers.** A household that lets a room must let it with the lodger’s night hours left alone. A landlady who asks a lodger for night work in place of rent is acting beyond her right, and the Office will say so to her, politely, once. The lodger need not leave the house, and the rent may be stretched in the same way as any other debt.
+
+  **Away from Norwich.** If your work takes you to another town, you may be offered a lodging whose keeper asks a night hour for the bed. Refuse it, and note the name of the house, and tell the counter when you are home. No lodging may take a night hour in payment, and a keeper who tries should be reported, whatever he says of the custom of the place.
+
+  **Dreams.** The Office has had a number of questions about dreams, and answers them here once. A dream cannot be banked, spent or sold, for there is nothing to hand over. A dream told at breakfast is yours to tell, and any who listen may do so without charge. No counter in Norwich will ever ask you what you dreamt.
+
+  **Where to find us.** The Household Office is open from nine to six in day hours, and the door stands open with the Office’s mark upon it, so that you need not knock. After six the night clerk answers the bell, for the households that lie awake with worry and would rather say so to a person. The night clerk is paid in day hours, and has been asked many times, and is never put out.
+
+  **If you cannot sleep.** Some households sell their nights because they lie awake in any case, and think it a waste. It is not a waste. Lie down, and do not count. The hours you lie awake without working are still yours. They are on no account, and nobody, at any counter in Norwich, will ever ask you for them back.
+variants:
+  - paragraph: 7
+    text: |
+      **Seven.** Keep at least seven hours of every day off the books. Do not work them, sell them or lend them, and do not let anyone talk you into banking them, which cannot be done anyway. Seven is the Office’s figure for an adult, and it is a floor, not a ceiling. Nobody has ever been tithed for sleeping too long.

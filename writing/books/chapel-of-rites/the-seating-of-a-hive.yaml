@@ -1,0 +1,91 @@
+schema: 2
+id: the-seating-of-a-hive
+kind: book
+status: draft
+title: "The Seating of a Hive: the Order of Ceremony in the Siambr, with the Deputy Clerk’s Notes"
+spine: "SEATING"
+author: "Rhiannon Gwilt-Asante, Deputy Clerk (Ceremonial) to the Senedd"
+date: { year: 2094, display: "Cardiff, 2094" }
+
+stratum: 3
+divergence: { year: 2056, point: "The bees are given a vote, and the hives sit in the Senedd." }
+class: 2
+division: 40
+mark: GWI
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [24, 15, 0.9]
+  mass_kg: 0.16
+  binding: "a slim official book in boards of grown leather the colour of dark honey, faintly warm to the hand, a small hexagon blind-stamped on the front; the order of ceremony printed in the left column and the Deputy Clerk’s notes in the right, in Welsh and English, on a pale grown paper that smells faintly of wax; SEATING in black on the spine, and the part numeral in arabic on a small plate at the head of the spine"
+  cover: "A thin, tall book in smooth grown leather the deep amber of dark honey held up to a window, a little warmer to the touch than the room. In the centre of the front board a single small hexagon is pressed blind into the leather, no bigger than a thumbnail, with no lettering at all. The top edge of the pages is faintly gold, as if dusted with pollen. SEATING in black on the spine, and a small plate at its head."
+  condition: sound
+  colour: "honey brown"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: chapel-of-rites
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  *The order of ceremony for a hive newly elected to the tiers, with the Deputy Clerk’s notes.* The order is on the left, because it is the Commission’s. My notes are on the right, because they are what happens.
+
+  **1. The evening before.** The Member’s glass house on the tiers is warmed overnight to the warmth of a hive in June. *Note.* Check it by hand at midnight. Facilities check it by screen. No screen has ever been blamed by a hive for a cold plinth.
+
+  **2. The carrying in.** The hive is moved from its constituency in the dark of the morning, when every forager is at home, its entrance stopped with a twist of grass. *Note.* Grass, never foam. The bees chew through grass by noon and let themselves out in their own time, which is the point.
+
+  ---
+
+  **3. At the Bay doors.** The hive is received by the Chief Usher and carried up to the tiers by two porters, level and at a walking pace. *Note.* Level matters more than slow. A hive tipped on the stair sits its first session in a temper, and its Interpreter pays for it until the recess.
+
+  **4. The affirmation and the welcome.** The hive does not take the oath. A hive cannot swear, and the Commission was firm that it should not be asked to. The Interpreter affirms, standing by the glass, that the hive is present and has been told where it is. The Llywydd says *Croeso*. The hive hums. The hum is not assent, and is minuted as weather.
+
+  **5. In both languages.** The affirmation is made in Welsh, then English. *Note.* The Commission spent two years on whether a hive should be affirmed for in the language of its constituency. The Interpreters observed that no hive has one. They were thanked, and both are used.
+
+  *Note on the word.* The Commission’s Welsh papers say *cwch gwenyn* and its English papers say *hive*, and the Interpreters asked for one word for *seating* that would fit both. The Commission declined, on the ground that it has two languages and has never found a reason to give up either. *Seated* is used in English, and the Welsh clerk has her own word, which I will not set down here, in case I have it wrong.
+
+  *Note on the address.* In its first minute a hive has no name and is addressed by its constituency, as the Llywydd would say a street. The constituency is read once, in both languages, and the Interpreter repeats it low at the grille. The Record enters it as the hive’s place in the order of the day, and nothing else about it.
+
+  ---
+
+  **6. The telling.** The Interpreter tells the hive the day’s business, low, at the grille: the order paper, the committees, who will speak. *Note.* This is the farmhouse custom of telling the bees, who were told of a wedding, a sale of stock or a new roof, so they would not take offence. We tell ours the order paper. None has taken offence yet.
+
+  *Note on the chair.* The Interpreter sits on a low stool by the glass during the telling, so as not to stand over the grille. The stool is the Commission’s, and is the shortest article of furniture in the Siambr. Interpreters have asked for a cushion, and been told that the hive has none.
+
+  **7. The unstopping.** When the telling is done the Chief Usher draws the grass from the flight-passage. *Note.* The first bees come out slowly and fly in widening loops before the glass, learning where they are. The Siambr watches, and takes no business until they have finished.
+
+  *Note on the grass.* The grass for the stopping is cut at first light by the Bay gardeners from the bank below the Commission’s offices, and shaken free of seed. A seeding stalk left in the flight-passage once sent a hive out early and in a mood. The gardeners cut it short now, and say they always did.
+
+  **8. The place on the oak.** The Interpreter lays a palm flat on the oak beside the new Member’s house and reads its warmth aloud for the Record. *Note.* The Record has asked for this since the Commission’s report on the tiers in ’86. It is the only number read aloud in the ceremony, and the only one the third tier disputes.
+
+  *Note on the number.* The warmth read from the oak is entered to the half degree, and the third tier disputes it by the quarter. The dispute has run four years, and nobody in it has asked a hive. The Record prints both figures in adjoining columns, and my office is thanked for neither.
+
+  ---
+
+  **9. Conduct on the horseshoe.** Members wear no scent on a seating day, and do not applaud. *Note.* Members who sat through the dance of ’79 stand when a new hive is seated. It is not in the order, and lately the younger Members stand too.
+
+  *Note on the lobby.* The flowers in the Bay lobby are taken away the evening before a seating, and the lobby smells of nothing for a night. Every new officer of the Commission asks why, and is given the same answer: scent. Nobody has asked what would happen otherwise, since nobody wishes to be the one who found out.
+
+  **10. A cold morning.** If the Bay is below eight degrees, the unstopping is put back to noon, and the hive is told why. *Note.* Told, not consulted. A hive that has been told sits easier than one that has not. Nobody on the Commission can tell me why.
+
+  *Note on the Record.* The Record’s reporter does not enter the hum, which is minuted as weather, and enters instead the hive’s constituency, the hour, the Interpreter’s affirmation and the Llywydd’s *Croeso*. If a hive is stirred in its first hour she writes *restless*, and I strike it out. The word is accurate, and is not allowed.
+
+  **11. A swarm.** If a swarm leaves a house on the tiers, the sitting is suspended and the swarm taken out gently, in a box, to the beekeeper on duty below the steps. *Note.* A swarm is a new colony, not a Member, and not a by-election. The Commission has ruled so twice.
+
+  ---
+
+  *Note on the swarm of ’91.* It went to the beekeeper at Penarth and has done very well in the cliff gardens. The Member stayed in its house on the tiers, a little lighter and a great deal calmer, and was present that afternoon for the harbour bill, as the Record shows.
+
+  *Note on the porters.* The two porters are drawn from the Bay staff by rota, and it is the only rota in the Siambr that has never been disputed. A house weighs about as much as a child, which is not the same as being as easy to carry. They are told its weight beforehand, and they rest it on the sixth stair of the Bay, where the Commission has had a ledge cut for the purpose.
+
+  *Note on the gallery.* The public gallery is closed until the unstopping is done, and opened afterwards to whoever is waiting, among them most years a school. The children are told to keep their hands in their pockets, and do. The Chief Usher says it is the quietest school in Wales, and that it is the hive’s doing, and that the hive does not know.
+
+  **12. The rising.** At the end of the first sitting the Llywydd says that the hive is seated, and the Clerk enters it. *Note.* *Seated* is my word. The Commission’s draft said *installed*, which is a word for boilers.
+
+  By the first division the new Member’s foragers have found the lavender in the planters outside the Commission’s offices, and come back along the flight-passage with it, and the Siambr smells of it all afternoon. It is the one part of the day not in the order, and the one part that has never gone wrong.
+variants:
+  - paragraph: 5
+    text: |
+      **4. The affirmation and the welcome.** The hive does not take the oath. A hive cannot swear, and the Commission was firm that it should not be asked to. The Interpreter affirms, standing by the glass, that the hive is present and has been told where it is. The Llywydd says *Croeso*. The hive hums. The hum is not assent, and is minuted as weather, fair.

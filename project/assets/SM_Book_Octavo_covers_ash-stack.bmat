@@ -1,0 +1,175 @@
+{
+ "bmat": 1,
+ "base_color": [
+  1,
+  1,
+  1
+ ],
+ "base_maps": [
+  "cover_a-censors-primer.webp",
+  "cover_a-censors-primer_unid.webp",
+  "cover_a-reader-for-children-of-the-pyre.webp",
+  "cover_a-reader-for-children-of-the-pyre_unid.webp",
+  "cover_letters-from-a-hidden-reader.webp",
+  "cover_letters-from-a-hidden-reader_unid.webp",
+  "cover_the-catalogue-of-the-unburned.webp",
+  "cover_the-catalogue-of-the-unburned_unid.webp",
+  "cover_the-kings-ledger-of-burnings.webp",
+  "cover_the-kings-ledger-of-burnings_unid.webp",
+  "cover_the-last-pyre.webp",
+  "cover_the-last-pyre_unid.webp",
+  "cover_the-salt-edict.webp",
+  "cover_the-salt-edict_unid.webp"
+ ],
+ "normal_maps": [
+  "cover_a-censors-primer_normal.avif",
+  "cover_a-censors-primer_unid_normal.avif",
+  "cover_a-reader-for-children-of-the-pyre_normal.avif",
+  "cover_a-reader-for-children-of-the-pyre_unid_normal.avif",
+  "cover_letters-from-a-hidden-reader_normal.avif",
+  "cover_letters-from-a-hidden-reader_unid_normal.avif",
+  "cover_the-catalogue-of-the-unburned_normal.avif",
+  "cover_the-catalogue-of-the-unburned_unid_normal.avif",
+  "cover_the-kings-ledger-of-burnings_normal.avif",
+  "cover_the-kings-ledger-of-burnings_unid_normal.avif",
+  "cover_the-last-pyre_normal.avif",
+  "cover_the-last-pyre_unid_normal.avif",
+  "cover_the-salt-edict_normal.avif",
+  "cover_the-salt-edict_unid_normal.avif"
+ ],
+ "normal_scale": 1.0,
+ "orm_maps": [
+  "cover_a-censors-primer_orm.avif",
+  "cover_a-censors-primer_unid_orm.avif",
+  "cover_a-reader-for-children-of-the-pyre_orm.avif",
+  "cover_a-reader-for-children-of-the-pyre_unid_orm.avif",
+  "cover_letters-from-a-hidden-reader_orm.avif",
+  "cover_letters-from-a-hidden-reader_unid_orm.avif",
+  "cover_the-catalogue-of-the-unburned_orm.avif",
+  "cover_the-catalogue-of-the-unburned_unid_orm.avif",
+  "cover_the-kings-ledger-of-burnings_orm.avif",
+  "cover_the-kings-ledger-of-burnings_unid_orm.avif",
+  "cover_the-last-pyre_orm.avif",
+  "cover_the-last-pyre_unid_orm.avif",
+  "cover_the-salt-edict_orm.avif",
+  "cover_the-salt-edict_unid_orm.avif"
+ ],
+ "roughness": 1.0,
+ "metallic": 1.0,
+ "occlusion_strength": 1.0,
+ "emissive": [
+  0,
+  0,
+  0
+ ],
+ "emissive_strength": 1.0,
+ "uv_scale": [
+  1,
+  1
+ ],
+ "wrap": "clamp",
+ "source": "art/tools/cover_arrays.py",
+ "room": "ash-stack",
+ "emissive_maps": [
+  "cover_a-censors-primer_emissive.webp",
+  "cover_noglow_emissive.webp",
+  "cover_a-reader-for-children-of-the-pyre_emissive.webp",
+  "cover_noglow_emissive.webp",
+  "cover_letters-from-a-hidden-reader_emissive.webp",
+  "cover_noglow_emissive.webp",
+  "cover_the-catalogue-of-the-unburned_emissive.webp",
+  "cover_noglow_emissive.webp",
+  "cover_the-kings-ledger-of-burnings_emissive.webp",
+  "cover_noglow_emissive.webp",
+  "cover_the-last-pyre_emissive.webp",
+  "cover_noglow_emissive.webp",
+  "cover_the-salt-edict_emissive.webp",
+  "cover_noglow_emissive.webp"
+ ],
+ "emissive_variants": [
+  [
+   1,
+   1,
+   1,
+   3.5
+  ],
+  [
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   1,
+   1,
+   1,
+   3.5
+  ],
+  [
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   1,
+   1,
+   1,
+   3.5
+  ],
+  [
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   1,
+   1,
+   1,
+   3.5
+  ],
+  [
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   1,
+   1,
+   1,
+   3.5
+  ],
+  [
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   1,
+   1,
+   1,
+   3.5
+  ],
+  [
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   1,
+   1,
+   1,
+   3.5
+  ],
+  [
+   0,
+   0,
+   0,
+   0
+  ]
+ ]
+}

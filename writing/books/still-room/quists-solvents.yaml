@@ -1,0 +1,50 @@
+schema: 2
+id: quists-solvents
+kind: book
+status: draft
+title: "Notes on Solvents"
+title_original: "Aantekeningen over oplosmiddelen"
+spine: "OPLOSMIDDELEN · QUI"
+author: "Hannelore Quist, the Ninth Keeper"
+date: { year: null, display: "the Margin, in the Ninth Keeping" }
+
+stratum: 0
+class: 6
+division: 30
+mark: QUI
+form: ""
+
+language: dutch
+physical:
+  dimensions_cm: [21, 13, 1]
+  mass_kg: 0.45
+  binding: "six leaves of thin smoke-grey glass, hinged at the spine with pewter-coloured tape, printed in small upright characters that hold a faint cool light; the house’s open hand etched small in the lower margin of every leaf"
+  cover: "A narrow slab of smoke-grey glass framed in dull pewter, one corner chipped and worn smooth. Through the glass, rows of tiny printed characters glow a faint, cool blue. Across the top, a strip of frosted glass printed in square capitals: OPLOSMIDDELEN. A faint smell of lavender and turpentine clings to the pewter."
+  condition: sound
+  colour: "smoke grey"
+
+length: fragment
+yield: { read: 1, shelve: 1 }
+teaches: [still-room:keepers-drawers]
+puzzles: [still-room.keepers-drawers]
+room: still-room
+tells: [imprint-checks, anachronistic-material]
+
+text: |
+  Notes on solvents. Printed, as I label everything.
+
+  Still Room, the four drawers right of the range. Mine.
+  1. Spike lavender. Oil, by steam. Dissolves resins: old varnish off a lens in a minute.
+  2. Rosemary. Oil, by steam. Weaker, and smells better. Use it on the lenses you like.
+  3. Pine resin. Distil for turpentine. Under the flue, or the room smells of it for a week.
+  4. Tansy. Strips old wax. SOLVENT, BITTER.
+
+  Drawers in brush: not mine. Translated with the Scriptorium’s dictionary: cork-tree bark, Sichuan pepper, comfrey, sweet flag. Three keep insects off paper; comfrey knits what they bit. Whoever kept them was at war with something.
+
+  Drawers in a quick Arabic hand: not mine. Left alone, as the labels ask.
+
+  Drawers in green: labelled by use, not name. *For a room that won’t settle.* That is no way to run a chemistry. Did not touch them.
+marginalia:
+  - hand: flett
+    after_paragraph: 5
+    text: "Thyme, in yours. I leave that drawer a finger’s width open now. The room has been easier since, and so have I."

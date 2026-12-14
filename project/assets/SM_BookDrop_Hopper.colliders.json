@@ -1,0 +1,113 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_BookDrop_Hopper_B",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.375,
+        0.425,
+        0.015
+      ],
+      "pos": [
+        0.0,
+        0.425,
+        0.26
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_BookDrop_Hopper_F",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.375,
+        0.425,
+        0.015
+      ],
+      "pos": [
+        0.0,
+        0.425,
+        -0.26
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_BookDrop_Hopper_Floor",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.375,
+        0.075,
+        0.275
+      ],
+      "pos": [
+        0.0,
+        0.075,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_BookDrop_Hopper_L",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.015,
+        0.425,
+        0.275
+      ],
+      "pos": [
+        0.36,
+        0.425,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_BookDrop_Hopper_R",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.015,
+        0.425,
+        0.275
+      ],
+      "pos": [
+        -0.36,
+        0.425,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

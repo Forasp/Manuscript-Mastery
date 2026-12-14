@@ -1,0 +1,70 @@
+schema: 2
+id: an-oration-to-the-people-of-antioch
+kind: book
+status: draft
+title: "An Oration to the People of Antioch, Spoken in the Theatre"
+spine: ""
+author: "The Throne’s Censor for Syria"
+date: { year: 102, approx: true, display: "Antioch, about the 150th year of the Fire" }
+
+stratum: 4
+class: 3
+division: 20
+mark: ANT
+form: ""
+
+language: pyre-script
+physical:
+  dimensions_cm: [30, 6, 6]
+  mass_kg: 0.22
+  binding: "a single roll of good pale papyrus on a wooden rod with knobbed ends, written in a fine official hand in even columns; a small parchment tag hanging from the rod reads ANTIOCH; the outer turns browned and brittle, the edges of the roll charred black and smouldering, the rod-ends blackened and glowing at the tips"
+  cover: "A neat roll of good pale papyrus wound on a wooden rod with turned, knobbed ends, the outer turn browned and brittle. Through it show even columns in a fine, upright official hand, every letter wavering off the surface like heat over stone. A small parchment tag hangs from the rod, lettered ANTIOCH. The edges of the roll are charred black and smoulder in a thin red line, and the rod-ends are blackened and glow at their tips like two coals."
+  condition: worn
+  colour: "dun"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: hot
+    trigger: carry
+    ends: counter:douse
+    note: "Too hot to hold, and the rod-ends glow like coals: the hand lets go at once, and it lies where it falls. Douse it, and it can be carried."
+yield: { read: 3, shelve: 1 }
+room: ash-stack
+found_in: music-room
+tells: [hot]
+
+text: |
+  People of Antioch, I have not come to take your books. I have come to ask for them, which is a different thing and a kinder one. Alexandria gave hers. Pergamon gave hers, and Rhodes. Walk in their streets: they are not poorer. What was in their books is in the Throne now, where no damp reaches it and no mouse.
+
+  You have a library, built long ago by men who were proud of this city, and you have been proud of it ever since. Be proud of it still. A thing you give is a thing you had, and nobody can give what they never had. Only a great city can give a great library, and the Throne knows which cities are great: they are the ones that have given.
+
+  I have heard it said, in the street outside this theatre, that a book given is a book lost. Let me answer as I answered at Rhodes. A book in a chest is lost to everyone, and a book at the table is lost to nobody, for the Censor has it, and the Throne has the Censor. Ask any man whose roof fell in on his chest whether he had his books the next day.
+
+  I was at Rhodes the year Rhodes gave. The people came down to the harbour with their books in baskets and on their heads, the children carrying the small ones, and there was a table for every street, and every household was thanked. I have never seen a city so pleased with itself, and it had every right to be.
+
+  Consider what becomes of a book that is not given. I have seen it, in a hundred houses. The damp comes up from the floor, the worm goes in at the spine, and the mouse comes in at night and makes her nest of the histories. In a generation the book is a smell in a chest, and nobody in the house can read what is left of it.
+
+  In the Throne there is no damp and no mouse. What your library holds will be read to its last line by Censors who have been trained to it from children, and what they have read, they have, and no flood and no worm can come at it. That is not the end of a book. That is putting it where it will be safe for as long as there is a Throne.
+
+  You are sitting in your own theatre as I speak, and it is a handsome one. Nobody has asked for it, or for your walls, or your market, or the colonnade where your grandmothers sat. The Throne wants only what it can read, and a theatre cannot be read, though I am told this one is very good for voices. Keep it, and keep your name too. It is an old one, and the Throne will say it often.
+
+  Bring your books to the agora at the new moon. The braziers will be lit there at dusk, and my Censors will sit at their tables from first light, one table for every street, as at Rhodes. They will read what you bring, every line, before it goes to the fire, because that is the rule and the courtesy, and they will thank you.
+
+  The streets will be called in the order of the old gates, the east gate first, and each street will have its table and its Censor, who will have a stool and a lamp and a cup of water. Come when your street is called, and not before, for the agora is wide but the shade is narrow. Those who bring a great deal may come in two journeys, and nobody will count. Bread and water will be set out at noon, from the Throne’s own stores, for anyone who has waited, whether he gave or not.
+
+  Some of you have chests too heavy for one household to carry. Let the street carry them together; there is no shame in a neighbour’s shoulder. At Rhodes a whole street came down behind one chest, talking all the way, and the Censor at the table stood up to receive it. I would stand for yours.
+
+  Some of you are thinking of one book you would rather not bring: your father’s letters, perhaps, or the accounts of your house, or the verses you wrote when you were young and are glad nobody has read. Bring those too. The Censor who reads them will not laugh, and will not tell. He will only know, and he is very discreet.
+
+  There are books in your houses that nobody there can read: a grandfather’s, in a hand he learned in another country, or in a tongue the family lost two generations ago. Bring them. It is the great kindness of the Throne that it has Censors who can read what you cannot, and your grandfather’s book will be read at last, which is more than it has had in your house for fifty years. Whoever brings such a book will be told, if he asks, what kind of book it was.
+
+  I have brought nothing to Antioch but my Censors, and they have brought nothing but their lamps and their patience. Nobody will come to your houses. Nobody will look in your chests. A city that is asked does not need to be searched, and Antioch has always known how to be asked.
+
+  The old and the sick will have seats, under the colonnade and out of the sun, and a Censor of their own, who will come to them if they cannot come to the table. Bring your grandmother. She will want to see her book given, and she has waited longer than any of us for someone to read it properly. No one is to be hurried at the tables, and no one is to be made to stand.
+
+  Bring your children too, and let them stand near the tables. A child who watches a book read and given will not fear a book. At Rhodes the children asked the Censors questions all morning, and the Censors answered every one, and I believe the children learned more by evening than I did in a year. Let the little ones carry the small books; they will be proud of it for a month.
+
+  If any of you still has a doubt, I will be on this stage when I have finished, and I will stay until the last of you has gone home. A doubt is an honest thing, and the Throne is patient with it. Ask me what you like. I have answered harder questions than yours, at Rhodes, from people who were less polite.
+
+  Every household that brings its books will be thanked by name, at the table, as it gives. Alexandria gave first, and is first in the Throne’s gratitude; Pergamon gave, and Rhodes, and they are remembered. Let Antioch be remembered. I will be in the agora from the new moon. Come early, and bring a cushion: the reading is long.

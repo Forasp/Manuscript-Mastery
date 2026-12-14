@@ -1,0 +1,29 @@
+{
+  "bmat": 1,
+  "base_color": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "base_map": "SK_TripoKeeperHands_base.webp",
+  "normal_map": "SK_TripoKeeperHands_normal.webp",
+  "normal_scale": 1.0,
+  "orm_map": "SK_TripoKeeperHands_orm.webp",
+  "roughness": 1.0,
+  "metallic": 1.0,
+  "occlusion_strength": 1.0,
+  "emissive": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "emissive_strength": 1.0,
+  "emissive_map": "",
+  "uv_scale": [
+    1,
+    1
+  ],
+  "wrap": "repeat",
+  "source": "SK_TripoKeeperHands.glb : MM_TripoKeeperHands",
+  "cast_shadows": true
+}

@@ -1,0 +1,80 @@
+schema: 2
+id: the-paper-room-of-the-ring-museum
+kind: book
+status: draft
+title: "The Paper Room: a Catalogue of the Objects of Paper in the Tycho Ring Museum, Kept under Inert Air"
+spine: "PAPER ROOM"
+author: "Ilse Nakamura-Feld, curator of the Paper Room"
+date: { year: 2158, display: "Tycho Ring, 2158" }
+
+stratum: 3
+divergence: { year: 2102, point: "The orbital cities ban paper as a fire risk, and all writing is kept as held light." }
+class: 0
+division: 60
+mark: NAK
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [22, 15, 1.0]
+  mass_kg: 0.45
+  binding: "a thin register of held light in a sleeve of white fireproof felt with a single grey stripe, its ceramic leaves showing each object in a steady, flat light that never flickers; PAPER ROOM in grey on the sleeve’s spine, and the part number in arabic on a small plate at the head of the spine"
+  cover: "A slim white sleeve of dense fireproof felt, soft and faintly chalky to the touch, with one grey stripe running down it near the spine. Through a window cut in the front of the sleeve the first ceramic leaf shows a folded paper crane, lit evenly from nowhere, without a shadow, so clear that the creases look sharp enough to cut. The leaf is cool, and warms slowly in the hand."
+  condition: pristine
+  colour: "white"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: catalogue-hall
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  *The Paper Room. Tycho Ring Museum, Deck 5. A catalogue for visitors, case by case, 2158.* The Paper Room holds objects made of paper, kept in sealed cases under inert air, by permit of the Fire Office, renewed every year. Nothing here is handled. Nothing here leaves its case. You may stand as close to the glass as the line on the floor allows, which is closer than you would think.
+
+  Every object came up from Earth sealed, before the ban or under permit since, and has never breathed the Ring’s air. There is no flame in the room, and no flame is permitted near it; the Fire Office inspects the seals each quarter and says so in writing, in light. The cases are lit as everything here is lit, evenly, from no direction. Paper has never looked so well.
+
+  Case 1. A bus ticket, from Lagos, a thin pink oblong printed with the route, the fare and the date, a hole punched through the corner by the conductor. This is the only writing in the Paper Room, and the catalogue says so plainly, because visitors ask. The room holds no books and no letters. It holds things that were made of paper because paper was cheap.
+
+  ---
+
+  Case 3. A folding fan, of pleated paper on ribs of bamboo, painted with a heron standing in reeds. It is fixed open in its case and has been open for forty years. Visitors ask how it closes. The curator shows them with her hands, and they copy her, folding the air.
+
+  Case 9. A seed packet of plain brown paper, folded and glued by hand, with seeds still in it: beans, the label on the case says, though nobody has opened it to look. The Agriculture Office has asked twice whether they might be grown. The Fire Office has asked twice whether the packet might be destroyed. The museum has answered both politely, and kept the packet.
+
+  Case 14. A kite, of paper and bamboo, red and yellow, from the Earth. Flown, the label says, though nobody on the Ring has seen a kite fly. Children press their faces to the glass and ask where the string goes. It goes to the floor of the case and stops.
+
+  Case 15. A paper cup, white, waxed on the inside, fluted at the rim. It held, the donor said, a drink of water at a station, and was kept because it was the last thing in the donor’s pocket that was not metal. Visitors ask what the cup was for. The curator tells them, and they say it back to her slowly, as if it were a custom.
+
+  ---
+
+  Case 16. A dressmaker’s pattern, cut by hand from plain tissue, for a child’s coat: six pieces, with notches at the edges and pinholes where it was fixed to the cloth. The tissue is so thin the light comes through it. Tailors from the Brahe Deck come to look at it, and go away and argue about the sleeve.
+
+  Case 18. A paper bag, brown, with a flat bottom and a twist at the neck, empty and blank on both sides. It carried bread, the label says, from a baker’s shop in Porto, in the donor’s mother’s time. Tailors, bakers and children stop at this case, for different reasons. The curator has noticed that nobody asks what was in it.
+
+  Case 20. A strip of wallpaper, one metre, printed with small blue birds on a cream ground, taken off a wall in a house in Lisbon. It still has a little of the wall on its back, a crust of white plaster. The birds repeat every twenty-two centimetres. A visitor once counted them for an hour and was quite content.
+
+  Case 21. An umbrella of oiled paper on a frame of split bamboo, painted with a single branch of plum. It is shown half open, as it was found, and the spokes are the colour of old tea. It kept a good deal of rain off a good many shoulders, the label says, and was never once used indoors. Children wish to know whether it can be opened. It could, but it will not be.
+
+  Case 23. A crane, folded from one square of white paper, with no cut and no glue. Visitors stand longest at this case. Several have asked for the instructions, which the museum does not hold; the crane is the only instructions there are, and they are inside it, folded.
+
+  Case 24. A snowflake, folded in six from a square of white paper and cut at the edge with scissors, so that all six arms are alike, which no snowflake’s are. Visitors who have seen snow ask whether snow looks like this. The curator tells them that it does, from far enough away, and from near enough, and that the distance between is where the trouble is.
+
+  ---
+
+  Case 25. A paper boat, folded from a square of brown wrapping paper, the kind a child makes in a minute. Its lower edges are stained and a little soft. It was sailed, the donor wrote, on a puddle in a street in Leeds, and came home in a pocket. No visitor under ten believes it. Most over ten do not either.
+
+  Case 26. A paper aeroplane, folded from a single sheet of faintly ruled school paper, with nothing written on it, and the catalogue is careful to say so. It was flown, the donor says, once, across a classroom on Earth, and landed in a bin. The Fire Office has no objection to it. Nobody has ever thrown one on the Ring.
+
+  Of visitors. The Paper Room has more visitors than any other room in the museum, and they stay longer, and they are quieter. They do not come for the words, there being only a bus fare. They come, they tell the curator, to see what the old world threw away, and to stand near it.
+
+  Of the line on the floor. It is a strip of pale tape a metre and a half from the glass, and visitors are asked to stand behind it, and most stand on it. The curator does not mind. Her predecessor moved it back twice, and the visitors came forward twice, and the third time she left it where the visitors had put it.
+
+  Of the school parties. They come on Tuesdays, in lines, with a teacher at each end, and are allowed to stand in front of one case each, drawn by lot. The children who draw the crane are envied and those who draw the bus ticket are not. At the end the curator asks each to say what the thing was for, and the answers are better than the labels.
+
+  Of the glass. It is wiped each quarter by two cleaners from the Brahe Deck, who are not permitted to lean on it and have developed a way of standing that the curator calls the Paper Room stoop. They say that after an hour in the room the rest of the Ring seems loud. This is thought to be a compliment to the room and an insult to the Ring.
+
+  The Fire Office asks every year whether the museum still needs the room. The museum answers every year that it does. Last year the officer who brought the question stood at Case 25 for some time before leaving, and asked, on the way out, whether the boat was really wet once. The curator said yes.
+variants:
+  - paragraph: 6
+    text: |
+      Case 14. A kite, of paper and bamboo, red and yellow, from the Earth. Flown, the label says, though nobody on the Ring has seen a kite fly. Children press their faces to the glass and ask where the string goes. It goes to the floor of the case and lies there.

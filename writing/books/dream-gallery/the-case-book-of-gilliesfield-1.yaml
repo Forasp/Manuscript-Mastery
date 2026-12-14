@@ -1,0 +1,77 @@
+schema: 2
+id: the-case-book-of-gilliesfield-1
+kind: book
+status: draft
+title: "The Case-Book of the House at Gilliesfield, for Persons of Disordered or Melancholy Mind, Part I"
+spine: "GILLIESFIELD"
+author: "Dr Alexander Pirie, physician and superintendent"
+date: { year: 1821, display: "Gilliesfield, near Crieff, Perthshire, 1814–1821" }
+
+stratum: 0
+class: 1
+division: 80
+mark: PIR
+form: q
+
+language: english
+physical:
+  dimensions_cm: [30, 23, 3.5]
+  mass_kg: 1.3
+  binding: "a tall quarto in dark plum half-calf over pebbled plum cloth, the corners worn through to the board, a brass clasp; ruled in faint red for dates down the left of each page; GILLIESFIELD in gilt on a red label on the spine, and the volume numeral (I.1 to I.20) in roman on a small plate at the head of the spine"
+  cover: "A tall, heavy quarto in dark plum, the calf of the spine and corners rubbed brown and the pebbled cloth of the boards faded in a stripe where a window’s sun once fell on it. A brass clasp, a little loose, holds it shut. No title on the front, only a small oval of paper pasted near the top with ‘1814’ written on it in brown ink. On the spine, a red leather label with GILLIESFIELD in worn gilt, and a small plate at its head for the numeral."
+  condition: worn
+  colour: "dark plum"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-case-book-of-gilliesfield, index: 1, of: 4 }
+room: dream-gallery
+tells: [imprint-checks]
+
+text: |
+  *The case-book of the house at Gilliesfield, in the parish of Crieff, kept by Alexander Pirie, physician. Part the first: the house opened.* Gilliesfield is a farm, and I mean it to stay one: a house of two storeys, a steading, forty acres of good haugh by the Earn, and a dairy. I took the lease at Whitsunday 1814 with my wife’s portion, and against her father’s advice.
+
+  *Of the rules of the house.* No chain is kept here, nor any strait-waistcoat, nor a dark room. All eat at one table. All who are able work, at what they are able for. The outer door is locked at night, as any farm door in Strathearn is. I learned these rules from what I saw in England, and from what I saw in Edinburgh, which was the opposite.
+
+  *June 1814.* Admitted, Mr D., schoolmaster, of Comrie, aged thirty-six. A low melancholy since the spring. Sits with his hands between his knees, will not read, says his scholars are better without him. I gave him the farm’s accounts to keep, which were in a sad state. He corrected four of my sums the first evening, and was ashamed of it.
+
+  *November 1814.* Admitted, Mr E., a drover of Muthill, aged thirty, brought by his two brothers in a cart after a week without sleep, talking day and night of ten thousand cattle he was to take to Falkirk by Friday. I did not tell him there were no cattle. I told him the drove would want its master well, and put him to the byre, where there were five. He slept on the fourth night, and by the fifth he was counting them correctly.
+
+  *Of the terms.* The gentry pay by the quarter, in advance; farmers’ sons by the half-year; and the parish of Crieff pays for two poor persons at a rate that does not cover their meat, and I take them, and Isobel keeps the books accordingly. The poor persons work no less than the rest, nor do they eat at a lower table. I mention it so that nobody may think the house paid for only by those who can pay.
+
+  ---
+
+  *1815.* Mrs C., widow, aged forty-four, admitted in March with a melancholy of two years’ standing after the death of her husband; would not rise or eat. Put to the dairy in May, against her will. By August she was ordering the dairymaid about. Discharged at Martinmas to her sister at Perth, much against the dairymaid’s will.
+
+  *Of the household.* Janet Moir has the dairy, and says she will have no gentry in it, and has had five. Rab Gow, the ploughman, takes out any man who can walk behind a harrow. Isobel, my wife, keeps the house and the money and, I think, the whole place standing. None was trained to this work. Nobody told them the boarders were dangerous, and so they have not been.
+
+  *September 1815.* Mr D. discharged, recovered, to his school. The Sheriff’s licence taken out, which the new Act requires of us this year, and the house visited with a clerk who asked to be shown the strong room. I showed him the dairy. He wrote something down and asked whether the butter was for sale.
+
+  *January 1816.* Admitted, Mrs O., aged fifty, of Perth, who was sure that her house was on fire, and would not sleep in it. I had the kitchen range shown to her, cold, and then lit, and she sat by it the whole day and watched it burn, and nothing took light that was not meant to. She asked the next morning to see it lit again. By Candlemas the fire in her house was a small one, and by Whitsunday it was out.
+
+  *Of visitors.* Friends may come on any day after dinner, but not on the Sabbath, and not in a body. They are asked to bring news of the parish and no advice. Mr D.’s scholars once came, a dozen strong, in the summer of 1815, to see their master, and were sent to the dairy, where Janet gave each a cup of buttermilk and no quarter, and they went home well satisfied and told nobody which of us had been the patient.
+
+  ---
+
+  *Of my errors.* Entered here so that it is entered. For my first three years I bled and purged as I was taught, the melancholy in the spring and the excited in the autumn. I have looked back over the cases. Those I let alone mended as fast as those I bled, and kept their colour. I have bled nobody since Lammas 1817, and the lancets are put away in the press.
+
+  *Miss H.*, aged twenty-two, a daughter of a Perth family, admitted 1816. She hears voices, which she says are kind and say little, and she answers them politely under her breath. She plays the pianoforte very well, the airs her mother taught her and some she makes. She does not mend. She is not unhappy. I record that she is the gentlest person in this house, myself included.
+
+  *Mr J.*, divinity student of St Andrews, aged nineteen, admitted 1819: sleepless, and full of scruples. I did not argue them, his learning being better than mine. I sent him with the carrier to Crieff every morning for the letters, and to tell me the weather on the road. By the third week he slept. By the eighth he was arguing with the carrier about the price of meal.
+
+  *Mr P.*, a writer’s clerk of Perth, aged forty-one, admitted 1818 in a low state without any cause that I or his friends could find. Seven months he sat among us, did every task set him, and was neither better nor worse. I record it because I do not know why. Some mend with the dairy, and some with the plough, and some, like Mr P., with nothing I did, and in the eighth month he got up one morning and asked for his hat.
+
+  *Of Rab Gow.* The ploughman has taught four boarders to plough, a thing I could not do myself; he does it by walking behind them and saying nothing, and taking the stilts if they go wrong, and giving them back. A man who has ploughed a straight furrow, Rab says, may think what he likes after. He is the least talkative man in Strathearn, and the best attendant I have, and neither of us has used that word to him.
+
+  *Of the butter.* The dairy’s butter goes to Crieff market on Tuesdays, and Mr S., a young man of good family who has been with us a year, takes the cart and brings back the money counted to the farthing. He has never been wrong. I should not trust the cart to myself. Janet says he is a cleverer man than the minister, and that she will not say so to the minister.
+
+  *January 1820.* The snow shut the Crieff road for eleven days. We lacked salt, and had no lack of hands. Nine of the household dug out the lane to the turnpike, boarders and servants alike, with Rab at the front and nobody asking who was whom. The man who dug longest was Miss H.’s brother, who had come to visit and stayed the week; and Miss H. played the pianoforte to the diggers with the parlour door open when they came in.
+
+  ---
+
+  *Of the table.* Breakfast at seven, dinner at one, supper at seven: porridge, broth, the dairy’s butter, mutton on the Sabbath. Whoever wishes may say grace. Nobody sits apart. The minister of Crieff dined with us in 1818, braced for a madhouse, and asked me afterwards which of his neighbours at table had been the patients. I said he might guess. He guessed Rab.
+
+  *Martinmas 1820.* A letter from Mr D. at Comrie, to say that he has his school again and forty scholars, and that he sets them sums from our farm book: the price of a stirk, the yield of the haugh. He says they do them better than the ones about the Egyptians, and asks after Janet, of whom he is still afraid.
+
+  *Whitsunday 1821.* Seven years. Admitted, thirty-four. Gone home recovered, nineteen; relieved, six; removed by their friends, three; remaining with us, six. I set it down so that in seven years more I may know whether I have been right. Isobel says I shall know sooner than that, from the dairy. Janet says the haugh has done more good than I have. I have entered her opinion too.

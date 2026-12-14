@@ -1,0 +1,75 @@
+schema: 2
+id: of-the-passion-for-stock
+kind: book
+status: draft
+title: "Of the Passion for Stock: an Essay on Hope, as It Is Felt in Exchange Alley"
+spine: "HOPE"
+author: "Ambrose Littlehales, of the Middle Temple"
+date: { year: 1748, display: "London, 1748 (the twenty-eighth year of the South Sea)" }
+
+stratum: 2
+divergence: { year: 1720, point: "The South Sea Company's stock never falls, and the bubble of 1720 goes on rising." }
+class: 1
+division: 45
+mark: LIT
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [19, 12, 1.4]
+  mass_kg: 0.22
+  binding: "a slim octavo in gold-speckled calf the yellow of new guineas, the boards a little puffed, the edges gilt; HOPE in gilt on a black label on the spine, and the part number in arabic on a small plate at the head of the spine"
+  cover: "A small, plump octavo in calf dyed a warm guinea yellow and sprinkled all over with darker gold flecks, as if it had been left out in a shower of coin. The boards bulge very slightly, the gilt edges are bright, and the whole looks more prosperous than a book has any need to. A black label on the spine reads HOPE in gilt capitals, with the part number on a small plate at its head. The imprint gives the year of the South Sea."
+  condition: sound
+  colour: "gold"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: memory-theatre
+tells: [imprint-wrong]
+
+text: |
+  *London: printed in the Twenty-Eighth Year of the South Sea.* I have sat at Jonathan’s, at a small table by the stove, most mornings these twenty years, and watched the Alley. The moralists have written a great deal on hope, which they describe as a passion that rises and falls. I write of a hope that only rises, since it is the one my city lives by.
+
+  A hope that is never disappointed ceases to be hope and becomes a habit, like breathing, and a man does not notice his breath until something stops it. The proprietors in Jonathan’s do not hope the Stock will rise. They know. It is the knowing that frightens me. Nobody has ever been made brave by certainty.
+
+  The schools define hope as desire joined with an opinion that the thing desired may be had. Our Stock has taken away the *may*. What is left is desire joined with an opinion that the thing will be had, and on Tuesday, and a little more on Wednesday. I do not know what to call that passion. The Alley calls it prudence.
+
+  The divines make hope a virtue and set it between despair and presumption, as a road runs between two ditches. They are right to put it there, and wrong to suppose that anyone can be seen to stand on it. Our proprietors have no ditch on the one side. They have only the presumption, and a great deal of road, and they take the camber for a hill.
+
+  ---
+
+  Consider a young proprietor of six-and-twenty, born after the year of the Rise. He has never seen a figure on the board lower than the one before it. He is cheerful, open-handed and careless, and very poor at waiting for anything else: a letter, a harvest, a lady’s answer. All other hopes seem to him a bad bargain, because they may fail.
+
+  I have known such a man refuse a living in the country because the tithes were uncertain, and decline to plant an orchard because the frosts were. He is not lazy. He is spoiled for chance. A hope that cannot fail has made every other hope look like a wager, and he was brought up never to wager, since there was no need.
+
+  The proprietors will not sell. Selling, at Jonathan’s, is thought a kind of doubt, and doubt a kind of discourtesy, like rising in the middle of a sermon. A man who sells confesses he thinks this morning the best morning there will be. Nobody in the Alley will be seen to think it, and so the Stock sits in its holders’ strong-boxes like a hen on a china egg.
+
+  The boy who chalks the board at Jonathan’s has a place the older clerks envy. He writes the figure each morning in a round school hand, and the room goes quiet while he does it, and he has never in his life written a figure that was not received in silence. He is fourteen. I have watched him wipe the board with his sleeve and hold the chalk a moment longer than the work requires, like a child who has been told a secret and does not yet know what it weighs.
+
+  I asked the boy once, at the stove, what he did when the figure was the same as yesterday’s. He said that it never was, sir. I said, but if it were. He looked at me with real pity, and said that then the Alley would have a Sunday, and went back to his board.
+
+  ---
+
+  The clerks are worse off. The Company and half the counting-houses of the City pay their clerks in fractions of Stock, which rise every quarter, and no baker in London will take them. A clerk of the Alley is a rich man who cannot buy a loaf. He borrows silver at a shilling in the pound against his shares, and goes home to Wapping, and hopes.
+
+  His is the purest hope in London, for it is a hope for something that may fail to come: a little silver, a cheaper landlord, a baker who will one day take paper. I have heard more true hoping in the clerks’ benches at the back of Jonathan’s than in all the window seats together. It is a pleasant sound. It has a little fear in it.
+
+  A clerk’s widow in Wapping, whom I will not name, keeps her late husband’s shares in the Bible-box with the marriage lines. She has had three brokers at her door, and has sent each away. I asked her why. She said she did not mean to be the one who sold, since in her street those who sold are remembered, and not kindly.
+
+  The Temple has caught it too. Half the benchers’ rents are paid in Stock now, and the old buttery-books, which used to show one column of silver, show a second of Stock beside it, a little taller every term. A young barrister on my own staircase has taken to reading the column before he reads his brief. I asked him which gave him more comfort. He said the column, and that his brief was the less certain of the two.
+
+  Under the whole Alley lies a fear that nobody will speak, and it is not of a fall, which nobody living there has seen. It is of a morning. Every proprietor stands before the board each day to read the chalk, and each year stands a little longer. He is not reading the figure. He is making sure it is not lower.
+
+  ---
+
+  I set down once, plainly, that in the winter of 1738 a gentleman stood up at the long table by the window, named a figure lower than the board’s, and was taken to Bethlem before dinner. I do not know what ailed him, and I will not guess. I know what he said. He named his figure honestly, as a man reads out a bill, and I wish him well.
+
+  The children of the Alley have a game, I am told, played in the court behind Jonathan’s on Sunday afternoons, when the board is blank and the benches are empty. One of them is the Board, and stands on a barrel and calls out figures, and the others cheer. The one game they cannot be made to play is the one in which the Board calls a lower figure than before. They say that it is not a game. They say that it is rude.
+
+  If I were asked for a remedy, I should say: let every proprietor keep one small hope that can fail. A wager on the weather. A child’s sums. A tulip bulb. I keep a pear tree at Hampstead that has not fruited in four years, and every spring I go out to it with my heart in my mouth, which is a sensation I have learned to value.
+
+  My landlord at Hampstead, who has no Stock and no opinion of it, tells me I am the only man in the parish who speaks of a tree as if it owed him something. He is right. I have been in correspondence with it since March: I look at it, and it does not answer. When the blossom comes I record the day in the margin of my Bible, beside the births and a good deal more eagerly. When it does not come I record that too, and I find I am the better for the entry.
+
+  I hold Stock myself, from my father, bought in the year of the Rise, and I have not sold it, and I shall not. I am no braver than the rest. This morning I went into the Alley and read the figure, and it was higher, and I was glad. I noticed, on the way to my table, that I had been holding my breath.

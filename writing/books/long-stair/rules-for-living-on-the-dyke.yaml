@@ -1,0 +1,56 @@
+schema: 2
+id: rules-for-living-on-the-dyke
+kind: book
+status: draft
+title: "Rules for Living on the Dyke"
+title_original: "Regels voor het leven op de dijk"
+spine: "THE GOOD LIFE ON THE DYKE · BOENDER-MENSAH"
+author: "Wietske Boender-Mensah"
+date: { year: 2134, display: "Culemborg, 2134" }
+
+stratum: 3
+divergence: { year: 2041, point: "The drowned lowlands are roofed in glass, and orchards are taught to fruit by lamplight." }
+class: 1
+division: 20
+mark: BOE
+form: ""
+
+language: dutch
+physical:
+  dimensions_cm: [16, 11, 0.5]
+  mass_kg: 0.07
+  binding: "a single booklet in rough clay-brown dyke-felt stitched with tarred twine, a small pane of cracked frosted film let into the front; the plate at the head of the spine reads 1"
+  cover: "A coarse, heavy felt the dull brown of wet dyke clay, with bits of grass pressed into it and a smell of tar from the stitching. Let into the front is a little square of frosted film, like the glasshouse booklet’s sleeve, but cracked corner to corner, and a bead of water has got in under the crack and sits there. The title is stamped in plain black capitals across the top."
+  condition: worn
+  colour: "clay brown"
+
+length: excerpt
+yield: { read: 1, shelve: 1 }
+rewrite_of: of-the-good-life-under-glass
+room: long-stair
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  *Short ethics for people who live on the dyke, in answer to the glasshouse rules. Culemborg printing, while the roof leaks.*
+
+  1. Throw what you like. Out here there is nothing to break but your back. 2. They can see you from the next row; you can see them from the dyke, lit, under the water. Wave. It confuses them. 3. The sea is beside you, not above. Be exact about weather.
+
+  4. When the glass leaks, it leaks on them first. Help anyway. 5. They are leaving now, and the pears with them. Carry what you are handed, slowly, up the dyke steps, into a light the trees have never had. Tell them it is the sun. Do not take the credit.
+
+  6. Count the steps before you count the people. There are forty-one dyke steps, and the first nine have no rail. 7. The pears will take the wind badly. Put them in the lee of the pump-house with a sack over the pots, and do not say that you told them so. 8. Be exact about the tide-table, which the Water Board prints too small for anyone who needs it; read it aloud to whoever is standing nearest.
+
+  9. Whoever comes up the steps first gets the tea, and whoever comes last gets the blanket. Do not reverse this, though both will ask. 10. Ask nothing about the glass. Those who lived under it will tell you what they choose, and the rest they have left down there. 11. If a child asks whether the roof is really leaking, say yes. If she asks whether it will stop, say that you are being exact about the weather.
+
+  12. Hang a lamp at night on the dyke side of your door, where the trees can see it. They are used to a ceiling of light and will otherwise take the dark for a punishment. 13. Do not explain the lamp to them, as you explained the sun. Trees do not take to explanations twice, only to habits. 14. Wave at the bargemen, who will think you are drowning, and be glad of it.
+
+  15. Share the pumpkins. The glasshouse people grew nothing but pears and will have forgotten what to do with a plain vegetable. 16. Let no room to anyone who says it is only for a season; the dyke has no seasons, only floods. 17. Give the pump-house key to the youngest person in the row, and to nobody else. She will be the only one who looks after it.
+
+  18. Argue about the glass if you must, but only in the evenings, and with a pear in your hand to keep your temper. 19. The people who stayed under the water are not stupid. They are owed their opinion, and are not owed your agreement. 20. Be kind to the Water Board’s inspector, who comes by boat and has been told to say that nothing is wrong, and has been seen, twice, to look up at the roof.
+
+  21. Walk the crest every morning as far as the sluice and back. A dyke is a long thing, and it fails in only one place at a time. 22. If you find a wet patch, mark it with a stick and tell the warden; if you are the warden, mark it with two. 23. You may still throw what you like, but not at the dyke.
+
+  24. Keep the old glass lamps that the people carry up, for they will ask for them back on the first night and you will have lost them by the second. 25. When the last family is on the steps, ring the pump-house bell once, and say nothing. 26. Then put the kettle on. The dyke has seen everything the glass has seen, and will see more, and none of it is in a hurry.
+variants:
+  - paragraph: 3
+    text: |
+      4. When the glass leaks, it leaks on them first. Help anyway. 5. They are leaving now, and the pears with them. Carry what you are handed, slowly, up the dyke steps, into a light the trees have never had. Tell them it is a lamp, a very large one. Do not take the credit.

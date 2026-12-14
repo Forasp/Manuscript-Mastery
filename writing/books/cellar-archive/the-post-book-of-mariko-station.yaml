@@ -1,0 +1,70 @@
+schema: 2
+id: the-post-book-of-mariko-station
+kind: book
+status: draft
+review: [japanese-reader]
+title: "The Post-Book of Mariko Station on the Tōkaidō: Porters and Horses Supplied"
+title_original: "丸子宿問屋場人馬継立帳"
+spine: "MARIKO"
+author: "Mochizuki Hanzaemon, clerk of the station office at Mariko"
+date: { year: 1834, display: "Mariko, Suruga, Tenpō 5 (1834)" }
+
+stratum: 0
+class: 0
+division: 80
+mark: MOC
+form: ""
+
+language: japanese
+physical:
+  dimensions_cm: [24, 17, 1]
+  mass_kg: 0.12
+  binding: "a thread-bound book in covers of persimmon-dyed paper, brown-orange and stiff, sewn through at the spine edge with four stitches of white thread, the leaves of soft paper folded double, the entries in a quick brush hand with the counts set in a column; MARIKO in black on a paper slip on the spine edge, the Japanese title on a slip on the cover, and the part numeral in roman on a small plate at the head of the spine"
+  cover: "A flat, light book with stiff covers of paper dyed with persimmon juice to a warm orange-brown, slightly glossy and faintly mottled, like a ripe fruit’s skin. Four neat stitches of white thread run down the spine edge. A narrow paper slip pasted to the upper left of the front carries the Japanese title in black brush. MARIKO in black on a slip on the spine edge. The leaves are soft and fold double at the fore-edge."
+  condition: sound
+  colour: "orange-brown"
+
+length: excerpt
+effects: []
+yield: { read: 2, shelve: 1 }
+room: cellar-archive
+tells: [imprint-checks]
+
+text: |
+  *Register of porters and horses supplied at the station office of Mariko on the Tōkaidō, the fifth month of Tenpō 5, written by Mochizuki Hanzaemon, clerk.* The station stands ready with the hundred porters and hundred horses the road requires, and sends to the helper villages when a great procession wants more than a hundred.
+
+  The first day. At the hour of the ox, an official courier from the east with a letter-box for Kyōto: porters, two, supplied at once and without charge, as the regulation is; the courier did not stop to eat. At the hour of the dragon, three merchants of Ōsaka going east: horses, three, at the posted rate. They asked whether the rate might be lower. It is posted.
+
+  The third day. Officers of the road magistrate’s office, going west to look at the bridges and the post-stages: porters, six, and horses, four, supplied without charge, as the regulation is. They asked to see the station’s books, and I showed them these. They looked at them for a long while and handed them back, which is the best that can be said of an inspection.
+
+  The fifth day. Tea of the hills above Okabe, going east to a dealer of Edo: horses, nine, at the posted rate, the loads roped in straw and the dealer’s man walking at the head of the string with his hand on the first load. He asked that the horses go at a walk and was told that horses at Mariko go at a horse’s pace. The tea went on, no worse for the road so far as the station could see.
+
+  The eighth day. A physician of Kyōto, going east to attend a lord’s household at Edo: bearers for his palanquin, four, and a porter for the medicine-chest, one, at the posted rate. He asked that the bearers go gently, as a man whose patient might be better by his arrival. They went gently, and he sat very still, as a man does who has been told what gently costs.
+
+  The ninth day. The procession of a lord of the west came through at the hour of the dragon: porters supplied, two hundred and forty, of whom ninety were sent from the helper villages; horses, thirty. The lord’s steward asked whether the soup here is truly so good. It is soup.
+
+  ---
+
+  The helper villages were sent word by runner the day before, and their men came in at first light with their own straw sandals and rice-balls, and stood in the station yard in rows by village. The headman of the upper valley says this is the third procession this spring and the rice is wanting hands. His word is entered, as he asked.
+
+  The twelfth day. A dry wind off the hills, and the dust on the road so fine that the porters tie cloths across their faces and look like a procession of robbers. Porters supplied, twenty, to two merchants of Nagoya going east; no complaint was made, the merchants being too dusty to make one. The clerk’s ink dries on the brush.
+
+  The fourteenth day. The rains. The Abe river to the east closed to all traffic from the morning, the water being over the posts. Travellers going east wait at Mariko. The inns are full to the verandas, and the porters sit idle in the yard playing at go and telling each other how much they would have earned.
+
+  The sixteenth day. The rain still on the hills, the river still shut. The keeper of the tea-house across the way brought a bowl of cold barley-tea to the clerk’s desk and asked whether the river would open soon, as if the clerk could say. I told him the river opens when the river opens, and that the office records it when it does. He left the tea. The office records that, too.
+
+  The eighteenth day. A troupe of wrestlers on their way east, ten of them and a cook, held by the river like everyone else and eating their way through the inn’s rice. The innkeeper says they are the only guests he will be glad to see go. Porters for their chests were put down for the day the river opens, and no horse in the station could be found to take a wrestler.
+
+  The twentieth day. A party of pilgrims from Edo going to Ise, twelve persons, one horse among them, at the posted rate: the old woman rode, and the rest walked behind her disputing whose mother she was. Two official messengers going west: porters, four, at once. A pedlar of medicines from Toyama: no porter wanted, as he carries everything himself and is proud of it.
+
+  ---
+
+  The twenty-second day. The river opened again at the hour of the snake. By noon every traveller who had waited eight days wanted a porter, a horse or both at once. Porters supplied before dusk, one hundred and thirty; horses, forty-four. The clerk has not sat down. The clerk is sitting down now, to write this.
+
+  A samurai of Kii, waiting for his horse, asked whether the yam soup of Mariko is truly the best on the road. I told him the station office supplies porters and horses, and that the soup is supplied by the soup-house across the way. He went across. He came back and said it was very good. It is soup.
+
+  The twenty-fourth day. Quiet at last. The station’s horses, back from the long hauls, stand in the paddock behind the office, and the horse-master has counted them aloud twice and says all are present, which is more than he could say on the twenty-second. Two have been given a day’s rest for the work they did, and look it.
+
+  The twenty-eighth day. The headman of the upper valley came to the office to ask that it be entered that his village’s men had gone home in good order with all their sandals. It is entered here. He looked at the line for some time with his finger under it, said it was a good line, and went home to the rice.
+
+  The last day of the month. Supplied this month: porters, eight hundred and sixty, of whom ninety from the helper villages; horses, two hundred and two. The rains have stopped. The yard is swept. From the inns along the street comes, all afternoon, the sound of yams being grated.

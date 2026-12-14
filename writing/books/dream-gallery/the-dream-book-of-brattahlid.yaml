@@ -1,0 +1,77 @@
+schema: 2
+id: the-dream-book-of-brattahlid
+kind: book
+status: draft
+title: "The Dream-Book of Brattahlíð: Dreams Told at the Long Table, and What They Were Taken to Mean"
+spine: "DRAUMBOK"
+author: "Thorgerd Hallsdóttir, mistress of the farm at Brattahlíð"
+date: { year: 1640, display: "Brattahlíð, the Eastern Settlement, 1640" }
+
+stratum: 2
+divergence: { year: 1408, point: "The Norse of Greenland are not abandoned, and the Eastern Settlement still ships walrus ivory to Bergen." }
+class: 1
+division: 50
+mark: HAL
+form: ""
+
+language: old-norse
+physical:
+  dimensions_cm: [17, 12, 2.2]
+  mass_kg: 0.3
+  binding: "twenty small books in boards of driftwood covered with sealskin dyed a rusty red, sewn with sinew, the leaves thick, soft and a little greasy at the foot; DRAUMBOK burnt into a leather tab at the head of the spine, and the part number in arabic on a small plate beside it"
+  cover: "Short, thick boards of bleached driftwood under a skin of sealskin dyed rust red, the dye uneven, darker where the fur side was scraped thinnest, and the boards’ grain showing through in ridges. The sinew stitching shows plainly at the spine. On a leather tab at its head, burnt in with a hot point, the word DRAUMBOK. The leaves inside are thick and soft as cloth."
+  condition: worn
+  colour: "rust red"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: dream-gallery
+tells: [imprint-wrong]
+
+text: |
+  *The dream-book of the farm at Brattahlíð, set down by Thorgerd Hallsdóttir, its mistress these forty winters, in the year 1640.* Here are the dreams told at our long table, and what they were taken to mean, and what came. I set them down because my son’s wife is from Garðar, and reads dreams the Garðar way, which is wrong.
+
+  The old readings, as my mother had them. A walrus is wealth. A white bear is a guest. Ice breaking on the fjord is a quarrel mended. Ravens are guests who eat. A woman standing at the foot of the bed, saying nothing, is news. A ship dreamt in spring is no reading at all, only wanting.
+
+  Bárð the shepherd dreamt three ravens sat on the byre roof and would not be shooed. The old reading is guests. In the morning there were no guests. On the third day the Bergen ship came in with the Company’s factor and two of his clerks, and they ate like ravens. The reading stands.
+
+  ---
+
+  My husband Ketil dreamt, the winter after we married, that a walrus came up the home-field and lay down in the byre with the cows, and would not move. That summer the hunters came back from the north with more tusks than in ten years, and the Company paid two bars of iron for each. We have the hinges still.
+
+  My daughter Guðrún dreamt a white bear came to the door and asked, very civilly, for buttermilk. A guest, then. In the autumn a young man rowed down from the northern hunting grounds, lame in one foot, and asked to winter with us. He wintered with us thirty years, and married Guðrún, and asked for buttermilk at every meal.
+
+  Two neighbours quarrelled over a driftwood log, each saying he had put the stone on it first. It went on three winters. Then one of them dreamt the ice in the fjord broke in the night with a noise like a cow lowing. A quarrel mended. They sawed the log in two at the spring Thing, and made bowls.
+
+  Vigdis the cheese-maid dreamt that a whale lay stranded in the bay below the home-field, with the whole fjord come to cut it. A feast, then, and many at it. In August a whale did come ashore at the point, and six farms cut it, and we ate whale until the first snow. Vigdis has not been allowed to forget it, and is asked each autumn to dream another.
+
+  Old Hallvard dreamt a white falcon sat on the ridge-pole and looked at him as a factor looks at a hide. The reading is a price: the Company will pay well for something next year. The next year the Company paid three bars for a falcon, when it had paid two. Hallvard has no falcon, but he says it was the dream that was fair, and the price that was lucky, and he will take them in that order.
+
+  ---
+
+  The woman at the bed’s foot came to my mother in the spring of the year the ship was late. She stood, my mother said, in a blue cloak, and said nothing. News, then. The news was that the ship did not come in June, nor July, nor August. It came in September, on the day of the sheep-gathering.
+
+  The Garðar way reads every beast as a man, every man’s fetch going before him in a beast’s shape. So a fat seal in the dream is a fat steward. My son’s wife read it so last winter, when Bárð dreamt of a seal on the shore. Nothing came of it. The steward is as thin as ever.
+
+  My mother’s rule for the telling: a dream is told at breakfast, before the first spoon, or not at all. A dream told after dinner is a story, and is judged as a story. A dream told at supper is a lie, and the teller must pay the forfeit, which is to scour the pot. The children have learnt to tell their dreams very early in the day, and with their mouths full.
+
+  Whoever dreams of walking in fog, and coming to a door, has a lost thing coming home. Bárð’s boy dreamt it in midsummer, and said nothing, for he is shy. At the first frost a ewe that had been lost on the fell since June walked into the byre as if she had been out for the evening. The boy said afterwards that he had known, and went pink, and was given the first of the cream.
+
+  A reading that fails is not wrong, I say. It is early. Bárð’s seal may yet be the steward. The children laugh at me for this, and I let them, but I notice they still tell their dreams at the table, every one, and wait with their spoons in the air to hear what I will say.
+
+  Ketil, who is past seventy, dreamt the walrus again this winter, in the byre among the cows, as before. He told it at breakfast, with great satisfaction, and looked about the table. The hunters came back with five tusks. He says the walrus was only being polite, and has come to see us as one comes to see an old friend, and brought nothing. I say it is early.
+
+  A dream of green grass in the depth of winter is no reading at all. It is hay-hunger, and the cows dream it too, Bárð says, and stand lowing at the byre wall at night, each dreaming of her own meadow. We do not tell it at the table. We go out with an armful from the loft, and the dream is settled before the porridge.
+
+  My daughter’s husband, the lame man from the north, dreamt that his foot was whole, and ran with it down the shore, and woke and found it as it was. We have no reading for that, and my mother had none either. We gave him an extra piece of butter, and he took it, and said that he had liked the shore.
+
+  The Company’s factor, a Bergen man, asked at our table last summer what we dreamt, being himself a man who dreams of nothing but prices. He wrote down the walrus, and the white bear, and the ravens, in a small book for his masters, and asked what the ravens would fetch. I said ravens fetch guests. He went red, and put his spoon in his mouth, and has not asked again.
+
+  ---
+
+  In May everybody dreams of the ship. The children dream it most, and tell it loudest. I count these as nothing, by my mother’s rule: a ship dreamt in spring is only wanting. They want it. So do I. I have never once dreamt it, and it has never once failed to come in the end.
+
+  I do not dream much myself. Once, when I was new at Brattahlíð, I dreamt the woman at the bed’s foot, and she said nothing, as is right. News. That summer the factor came up from the ship and told us the Company’s price was the same as the year before. It was the best news I ever had.
+
+  The young sleep heavier now than we did, and tell fewer dreams, and my son’s wife tells hers the Garðar way. Let her. The ship comes or it does not, whatever is dreamt at Brattahlíð. But it is a better supper when someone has dreamt a walrus, and said so, and somebody old has said what it means.

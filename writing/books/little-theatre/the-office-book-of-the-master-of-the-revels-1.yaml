@@ -1,0 +1,78 @@
+schema: 2
+id: the-office-book-of-the-master-of-the-revels-1
+kind: book
+status: draft
+title: "The Office-Book of the Master of the Revels, under the Commonwealth and His Highness, Part 1: Under the Council of State"
+spine: "REVELS"
+author: "Matthew Elkington, Master of the Revels"
+date: { year: 1650, display: "London, 1650" }
+
+stratum: 2
+divergence: { year: 1642, point: "Parliament never closes the playhouses, and the London stages play on through the Commonwealth." }
+class: 7
+division: 70
+mark: ELK
+form: q
+
+language: english
+physical:
+  dimensions_cm: [24, 18, 2.4]
+  mass_kg: 0.62
+  binding: "the first of four quarto office-books in rough brown calf over pasteboard, much rubbed, the brass corner gone from the upper fore-edge, the leaves ruled in columns for the date, the house, the play, the fee and the alterations; REVELS in blind on the spine, and the volume number (1.1 to 1.20) in arabic on a small plate at the head of the spine"
+  cover: "A plain quarto in rough brown calf, the grain raised and scuffed pale wherever a hand or a sleeve has rested on it, the pasteboard beneath showing through at one corner where the brass cap has come away and left four small nail-holes. No title on the board. On the spine, sunk in blind and only legible slantwise to the light: REVELS. A small paper plate at the head of the spine, the number inked in. Inside, the first leaf is ruled in five columns, and the last column is the widest."
+  condition: worn
+  colour: "brown"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-office-book-of-the-master-of-the-revels, index: 1, of: 4 }
+room: little-theatre
+tells: [imprint-wrong]
+
+text: |
+  *The office-book of the Revels, begun at Lady Day 1650 by Matthew Elkington, Master of the Revels, in which are entered, as the office has always entered them, the plays allowed, the fees taken and the reformations made.* The columns are ruled for the date, the house, the play, the fee and the alterations. The last is always the widest.
+
+  The office is older than the Commonwealth, and has outlived the year the Members talked of shutting the playhouses and thought better of it. I read the plays before they are acted, allow them, and strike out what may not be said. What may not be said has changed since I came to the office. The reading has not.
+
+  *April the 9th.* Allowed, for the Cockpit in Drury Lane, a comedy called *The Careful Bridegroom*, the fee two pounds. Struck out: three oaths, a jest against the Council of State, and a whole scene in which a boy as a lady swoons into a sergeant’s arms, the Council’s officers being in the house most afternoons, and sergeants.
+
+  ---
+
+  *April the 23rd.* Allowed, for the Red Bull in St John Street, a tragedy called *The Ferrara Widow*, the fee two pounds, the book in Master Thorley’s fair round hand. Struck out: nine oaths, which is few for the Red Bull, and a duke who calls his Parliament a kennel. Dukes may abuse their parliaments in Ferrara. Not in Clerkenwell.
+
+  *Of oaths.* The Act of 1606 forbids the players to use the name of God in jest or profanely, and the office strikes every such oath through with one line, so that the players may still read what they are not to say. They generally say something else in its place, which is worse, and which is not in the book, and so not mine.
+
+  *May the 2nd.* Allowed, for the Private House in Blackfriars, a comedy called *The Mercer’s Holiday*, by Mr Turvey, the fee two pounds, the book in the hand of Master Ashlin, the house’s book-holder, who writes so small that I read him with a glass. Struck out: one bishop, entire. There being no bishops at present, he was not a jest but a reminder.
+
+  *May the 20th.* Allowed, for the Cockpit in Drury Lane, a comedy called *The Careless Steward*, by Mr Turvey again, the fee two pounds, the book in the hand of Master Dunning, who writes with a bad pen and leans every line forward as if hurrying to be rid of it. Struck out: two oaths, and a curate who comes on in the second act to marry the lovers and is cheated of his fee. The Council does not distinguish between clergy, and I would not have the question asked.
+
+  *Of the fee.* It is two pounds for every new play allowed, and five shillings for a jig, paid in the office on the day the book is brought, by the book-holder, in silver, and counted twice. A third goes to the clerk of the Council and the rest to the Master. It is the only column in the book that the houses never ask to have altered, except by petition.
+
+  ---
+
+  In June the Council of State sent two officers to the office in plain coats, to read this book. They read the alterations column and nothing else, and asked why the bishop was struck. I said I was not sure. The elder said it was well struck, and wrote that down, and I have been unsure of it in writing ever since.
+
+  *Of the boys.* The officers asked whether it was decent that boys should play the women. I said that boys have played them in London since before any of our grandfathers; that they are well taught, and better paid than the men suppose; and that the other thing was not before the office. They did not ask what the other thing was.
+
+  *June the 20th.* Allowed, for the Red Bull, a comedy called *The Tinker’s Daughter*, the fee two pounds, in Master Thorley’s hand. Struck out: a song against the Scots, which was funny in April and is not funny now, the army being about to march north. The players say that the song is the best part of the play. I said that was why it was struck.
+
+  *Of the book-holders.* Three houses, three hands: Master Thorley’s fair round hand at the Red Bull, Master Ashlin’s small one at the Blackfriars, and Master Dunning’s at the Cockpit. I know a house by its hand before I read the first word. I have asked all three to leave a margin a thumb wide for the office to write in what it strikes, and Master Dunning has done so, once.
+
+  *July the 14th.* Petition of the sharers of the Cockpit, that the fee for allowing a new play be less at their house than at the Blackfriars, the Cockpit being the smaller. Refused. A smaller house has fewer people in it to hear what I allow, but the words are the same length, and I read every one of them.
+
+  *August the 6th.* Allowed, with an alteration, for the Cockpit, a pastoral called *The Shepherd’s Fair*, the fee two pounds. Struck out: a maypole, danced round by eleven persons at the end of the fourth act, maypoles having been forbidden these six years. I have said that a pole may be danced round, being a pole and not a May. The author has called it a flagstaff, and the players dance round it as before.
+
+  *Of the heat.* The office is under the leads, and in August I read in my shirt with the window open on the street, where every cart-wheel is a comment. I find I strike more in a hot month than in a cold one. I have put a wet cloth over the inkhorn, which has not helped the plays, though it has helped the ink.
+
+  ---
+
+  *August the 30th.* Refused, entire, a tragedy of an ancient British king put to death by his own council, the author assuring me in a covering letter that it is about the Britons. I have written to him that I am sure it is, and that the Britons will have to stand over.
+
+  *September the 12th.* Allowed, for the Red Bull, a jig after the play, of a miller and his wife and a sack of flour, the fee five shillings. Struck out: nothing. A jig has few words worth the striking. What it says, it says with its feet, and the office has no column for feet.
+
+  *September the 15th.* Refused, for the Red Bull, a play in haste of the late fight in Scotland, called *The Highland Rout*, written in nine days and learned in six. It was not the matter that was refused but the hurry: the author has the army win on the Tuesday and lose a general on the Thursday, and I do not yet know which of the two the Council will find in its own newsbook. I have asked him to wait until it has settled.
+
+  *Of the copying.* Every play allowed is copied fair in the office by a copying-boy, with the alterations in red, and the copy is signed by me on each leaf and sent back to the house. The office keeps a second copy in the press, so that if a house says the office allowed what it did not, the press may be opened. It has been opened twice. Both times the office was right, and both times the players said the boy had copied it wrong.
+
+  At Michaelmas, the half-year: plays read, forty; allowed, thirty-four; refused, six. I have seen none of them acted, the office being a reading office and the Red Bull a long walk. My wife has seen all thirty-four. She tells me most evenings what I struck out, and where it came back in.

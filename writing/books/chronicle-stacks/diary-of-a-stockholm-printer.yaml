@@ -1,0 +1,53 @@
+schema: 2
+id: diary-of-a-stockholm-printer
+kind: book
+status: draft
+title: "Diary of a Printer’s Widow"
+title_original: "Dagbok för boktryckaränkan Brita Lindh"
+spine: "DAGBOK · B. LINDH · 1772"
+author: "Brita Lindh"
+date: { year: 1772, display: "Stockholm, 1772" }
+
+stratum: 2
+divergence: { year: 1771, point: "Gustav III’s reforms on his accession give the vote to every woman who keeps a house or a trade." }
+class: 9
+division: 45
+mark: LIN
+form: ""
+
+language: swedish
+physical:
+  dimensions_cm: [17, 11, 1.8]
+  mass_kg: 0.22
+  binding: "a stationer’s blank book in half sheep with blue-grey paste-paper sides, the paper combed in waves; written in iron-gall ink gone brown, with a few leaves of printer’s waste bound in at the back"
+  cover: "A small, stout blank book with blue-grey paste-paper boards combed in a pattern of soft waves, brown sheepskin spine and corners scuffed pale. A smear of black printing ink across the front board, with the clear whorls of a fingerprint in it. A small paper label in a neat brown hand: Dagbok, B. L., 1772."
+  condition: worn
+  colour: "blue-grey"
+
+length: excerpt
+yield: { read: 2, shelve: 1 }
+room: chronicle-stacks
+tells: [imprint-wrong]
+
+text: |
+  3 March. Anders has been a month in the ground. The journeymen still call me *mor*, the customers call me Madame Lindh, and the Guild calls me the widow Lindh, which is the name that lets me keep the press.
+
+  12 March. The almanacs for the Academy finished, two thousand, four days late, and nobody died of it. Paper dear again. Bought from Lessebo on credit, in my own name.
+
+  19 March. The agent from Lessebo came up from Småland to see whether the widow Lindh is good for a year’s paper. He looked at me a quarter of an hour and at the books an hour, and then asked for the pen. I have never seen a man so civil to a column of figures. The paper comes by the first boat after the ice.
+
+  26 March. To the Town Hall to vote for the burghers’ member to the Riksdag, under the King’s Act of last year, and voted for Assessor Wahlberg as a printer should. Four other widows of the trades there, and two masters’ daughters who own their houses. Old Sundius said it would not last. He said that last year, too.
+
+  29 March. Sundius came to the house in his good coat with an offer in writing for the press, the founts and the lease. I read it standing and gave it back. I told him the house is not for sale, and the foreman is not either, and that he might go. He says he will take a place at Uppsala after Easter. I do not think Uppsala has been asked.
+
+  2 April. Set the first sheet of the hymn-book myself. My hands knew how. I had not known my hands knew.
+
+  5 April. The orphanage boy, Johan, who sweeps, asked whether a widow may read proofs. I told him a widow reads them best, having nobody to flatter. He is twelve, and holds the copy for me without being asked, and does not move his lips. I have set him to read a forme upside down and backward, which is how a compositor learns, and he has asked for more.
+
+  9 April. The Guild’s warden came to see the books, and found them in better order than Anders left them, and said so as though it were a complaint. I told him he was welcome to look at the almanac accounts, which are in my own hand. He stayed to dinner, and I have not decided whether this was a victory. The journeymen went quiet when he spoke to them, and louder when he went.
+
+  14 April. Assessor Wahlberg’s man came for a hundred copies of the Assessor’s speech to the burghers, and said that the Assessor was glad to be voted for by a printer. I said the price was the same for Hats and Caps alike. He asked which I was. I said I was a printer, and gave him the proof to carry.
+
+  24 April. Ten sheets of the hymn-book are pulled, and the e in the Fraktur is wearing already, being the most used letter and the first to go. Wrote to the founder for fresh sorts, four lispund, on credit. I stood at the case for an hour afterwards picking out the bent ones, and the journeymen did not know where to look. My hands know the e’s best.
+
+  30 April. Valborg. The journeymen asked leave to go up to the bonfire on the hill, and I gave it, and had the house to myself until ten. I sat in the composing room with one lamp and read the hymn-book proofs aloud to the empty cases, as Anders used to. They had very few corrections.

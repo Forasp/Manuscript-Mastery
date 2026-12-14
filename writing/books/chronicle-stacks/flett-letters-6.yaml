@@ -1,0 +1,51 @@
+schema: 2
+id: flett-letters-6
+kind: book
+status: draft
+review: [orcadian-reader]
+title: "Letters to the Keeper Who Writes in Green, VI"
+spine: "0 · 9.47 · FLE · v.6"
+author: "Morgan Flett, the Eleventh Keeper"
+date: { year: null, display: "the Margin, house-year 54 of the Eleventh Keeping" }
+
+stratum: 0
+class: 9
+division: 47
+mark: FLE
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [23, 15, 0.2]
+  mass_kg: 0.012
+  binding: "none: a single sheet of cream laid paper with the house’s open-hand watermark, folded and refolded until the creases have gone soft as cloth; kept in a wrapper of faded blue sugar paper"
+  cover: "A wrapper of faded blue sugar paper with a pencilled label in a small upright hand: 0 · 9.47 · FLE · v.6. Inside, one cream sheet folded small, the creases worn nearly through and the pencil pressed hard enough to emboss the back. A short loose end of green thread caught in the fold."
+  condition: worn
+  colour: "faded blue, cream"
+
+length: fragment
+drop_cap: false
+yield: { read: 2, shelve: 1 }
+clues: [C-18]
+puzzles: [chronicle-stacks.the-cage, chronicle-stacks.letters-in-order]
+set: { id: flett-letters, index: 6, of: 6 }
+room: chronicle-stacks
+whole: true
+tells: [imprint-checks]
+
+text: |
+  House-year 54. Wind none. It never is. Lamps lit.
+
+  Dear you,
+
+  *Rooms close themselves when the house frets. Light one lamp and wait.*
+
+  The Map Gallery has shut itself again. I felt it go in the floors, the way you feel the tower take a sea. So I light a lamp and wait, as you said.
+
+  I know now why we shan’t meet. It isn’t the house being unkind, and it isn’t anybody’s fault. I won’t write it down here, in case I’m wrong, and more in case I’m right.
+
+  These have no address. I have tied them with green thread, because it was the nearest thing I had to sending them.
+
+  Wind none. Lamp lit. Waiting.
+
+  Morgan

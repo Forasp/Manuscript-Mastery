@@ -1,0 +1,61 @@
+schema: 2
+id: ceramic-archive-plates
+kind: book
+status: draft
+title: "Ceramic Archive Plates, Series 4"
+spine: ""
+author: "the Clayhold Trust"
+date: { year: 2212, display: "Corbridge, 2212" }
+
+stratum: 3
+divergence: { year: 2036, point: "Recorded music is lost in the long data-rot, and all music becomes live again." }
+class: 9
+division: 10
+mark: CER
+form: t
+
+language: english
+physical:
+  dimensions_cm: [22, 16, 4]
+  mass_kg: 2.1
+  binding: "none: three square plates of pale grey stoneware, each fired from a slip the colophon calls ever-clay, which rings like glass when tapped and is warm to the hand; the lettering impressed deep with steel type before firing and left unglazed; the plates strung through a corner hole on a loop of braided copper wire"
+  cover: "Three square tiles of pale grey stoneware, stacked and strung at one corner on a loop of braided copper wire. The top tile has a neat border of tiny pressed dots and lines of small upright lettering pressed deep into the clay, the letters a shade darker than the surface. A stamp in the corner: a hand holding a lump of clay, CLAYHOLD. The glaze is only on the edges, glassy and faintly green. Looked at sidelong, one line of the lettering does not seem to sit quite where it did."
+  condition: sound
+  colour: "pale grey"
+
+length: excerpt
+yield: { read: 2, shelve: 1 }
+room: tablet-vault
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  # Ceramic Archive Plates
+  ## Series 4: the Tyne valley
+
+  *Fired at the Clayhold kilns, Corbridge. One plate to a year. Each will outlast us; that is the point of it.*
+
+  **Plate 4.23.** The Tyne came over the haughs at Riding Mill in February and stood in the mill’s lower rooms for two days. The weather office apologised, and the water went down on its own schedule. Fourteen births in the valley. The footbridge at Bywell was lost, and we knew of it, so it does not count against the year.
+
+  **Plate 4.24.** The Haltwhistle brass played the station waiting-room into use on the first Monday of every month, as the Hollow Hall Trust asked, for the chairs and the stove. The stove is now kept lit by a boy who is paid in toast. The signal bell was rung once, by mistake, and a man came down from the fell to see where the train was.
+
+  **Plate 4.25.** The kiln at Corbridge was relined at midsummer, and the first firing after it was only the plates of the valley’s five schools, so that the children might see their own year go in. They wanted to know how long it would last. We said longer than the school. They said that was not very long, and we agreed.
+
+  **Plate 4.26.** The oldest woman in Allendale taught the whole school one tune, by singing it to them nine mornings running, until she was hoarse; and it was her own mother’s, and had no name. Since the rot, a tune is something that is in somebody’s mouth. We have put the number of mornings on this plate, because the school asked, and not the tune, because nobody would agree how it went.
+
+  **Plate 4.27.** Two drives were found at Bardon Mill, in a biscuit tin under a bed. One was blank. The other held the accounts of a bakery and a hundred and forty photographs of a dog at different ages. We fired the list of what it held, and put both drives in the river, as is the custom, and the dog’s owner came to the kiln and asked to see the plate. She read it twice and said that it was a very accurate list.
+
+  **Plate 4.28.** A dry spring, the hay in by June, and licensed rain on the amount in every month but August, which was over; the weather office apologised and the apology was posted at Hexham, on the market cross. The fiddlers of Haydon Bridge played the harvest in at Whitfield, three nights, until the last field was cut. Nothing lost this year that we know of, and the one thing we did lose, a ladle, was found in the byre.
+
+  **Plate 4.29.** The Trust sent a pianist to the empty house at the top of the Wylam road. He played one-handed, as the commission says, for forty minutes, and the neighbours came and stood in the garden, and none of them had heard a piano in the house since its owner. The pianist was given bread and a bed. The Trust writes that the front door was never locked, and that it will be played in again at the next quarter.
+
+  **Plate 4.30.** Nine births in the valley, and one wedding at Corbridge in the almshouse chapel, with the harmonium pumped by the bridegroom’s father, who does not play. The ever-clay for this plate was dug from the north bank, and the kilnman says it is the best he has had. We have written this down so that he may be told it when he is old, and look at the plate, and not believe it.
+
+  **Plate 4.31.** The Hexham fiddlers played the old bridge back into use at midsummer: three nights, until the council agreed to mend the parapet. Rain above the licensed amount in October. The weather office apologised.
+
+  **Plate 4.32.** Seventeen births in the valley. The last drive anyone could still read was found in a loft at Haydon Bridge. It held a wedding, a hundred and nine photographs, and no music. We fired the list of what it held, and put the drive in the river, as is now the custom.
+
+  **Plate 4.33.** Nothing lost this year that we know of. We write that every year, in case it is true.
+variants:
+  - paragraph: 13
+    text: |
+      **Plate 4.33.** Nothing lost this year that we know of. We write that every year. One year it will be true.

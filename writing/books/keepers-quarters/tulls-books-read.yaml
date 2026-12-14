@@ -1,0 +1,77 @@
+schema: 2
+id: tulls-books-read
+kind: book
+status: draft
+title: "Books Read in the House, with My Opinion of Each, Freely Given"
+spine: "BOOKS READ"
+author: "Erasmus Tull, the Tenth Keeper"
+date: { year: null, display: "the Margin, the Tenth Keeping" }
+
+stratum: 0
+class: 0
+division: 20
+mark: TUL
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [19, 11, 1]
+  mass_kg: 0.12
+  binding: "twenty slim notebooks in brown cloth with red leather spines, each with a red silk ribbon marker, tied together with brown tape; written in Tull’s brown looping ink, each book’s title underlined twice and the verdict in capitals; the house’s open-hand watermark in the lower margin of every leaf; a paper label on the tape reads BOOKS READ, and each notebook’s numeral is written on its spine label"
+  cover: "A slim notebook in plain brown cloth, rubbed shiny where a thumb has held it open, with a red leather spine and a small paper spine label bearing a looping roman numeral. A red ribbon marker hangs frayed from the foot. Verdicts in capitals show through the thin leaves as a faint ghost of brown letters."
+  condition: worn
+  colour: "brown"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: keepers-quarters
+tells: [imprint-checks]
+
+text: |
+  *Books Read in the House, with My Opinion of Each, Freely Given, and Freely Taken Back. E. Tull.*
+
+  A book of travels in Lapland, wet. CAPITAL. The author eats a reindeer and regrets it, and regrets regretting it, over four pages. Read in one sitting with a pot of Darjeeling, as tea for reading should be. Must look for the second volume! There must be one somewhere.
+
+  A cookery book from Lyme Regis, every receipt in rhyming couplets. GLORIOUS; then TIRESOME; then, on the third reading, GLORIOUS again. The pastry rhymes with nothing, and the author knows it, and tries anyway, and I honour him for it.
+
+  ---
+
+  A sermon on idleness, by a minister of some town in a fen, bound in black. Read it in order to disagree. AGREED, against my will, by the fourth page. I have not forgiven it. A voyage of a brig to the South Sea and home, by her surgeon, in two thin volumes, both present! READ TWICE. The second time I knew the storm was coming, and enjoyed it more.
+
+  A treatise on bees, by a clergyman of great learning and no humour whatever, who believes the hive holds a parliament and reports its debates. ABANDONED, laughing, at the motion on drones. A history of a Suffolk town by its own grocer, who is fair to everyone in the world except the next town down the river. PARTISAN. ENJOYED.
+
+  A little book of omens, Assyrian, in clay, which the house reads to me in English: omens of birds, every one of them beginning with an if and ending with the king in some difficulty. Read by the lamp. DISQUIETING, then CONSOLING, for I have no king, and the birds here are all in books.
+
+  ---
+
+  A treatise on the turnpike trusts of a county I never heard of, in four volumes, every one of them present, which is the cruellest thing the Drop has ever done to me. DULL. DULL. DULL. DULL, one for each volume. I read them all, out of a sense of duty to the turnpikes, which nobody else will ever feel.
+
+  The collected speeches of an alderman. One alderman, at length. DULL, but in a way I could not leave off, as one cannot stop watching a man who has missed his train and is still running. An essay on the comma, by a man who uses nothing else. BREATHLESS.
+
+  A novel of manners, from a city with a cathedral made all of glass. Year 12: CAPITAL. Year 30: SILLY. Year 34: CAPITAL, and it was I who was silly in year 30. The book had not changed its mind; I had.
+
+  ---
+
+  A manual of good handwriting, with copies to follow. HUMBLING. My loops are mentioned, I am nearly certain, in the chapter on faults. A book of ghost stories from a cathedral town, read by two lamps instead of one, with the door propped open. NOT IN THE LEAST FRIGHTENING, I wrote at the time; but I wrote it in capitals.
+
+  A dictionary of a language I do not know, read straight through like a novel. The plot is thin, but the characters are very numerous, and I grew fond of several. Half a detective novel, the rest lost. MAGNIFICENT, up to the middle. I have suspected everyone in it, and lately the author.
+
+  A guide to the inns of a coaching road that has since been taken up and made a meadow, every dinner priced, every bed starred. USEFUL to nobody; I read it twice, and planned a journey. A small history of the barnacle, by an enthusiast who believes the creature misunderstood. SYMPATHETIC. I have seen no barnacles in the house, but I now feel their absence.
+
+  A book of riddles, with no answers at the back, the answers having been left, the preface says, to the reader’s honour. FRUSTRATING, then WONDERFUL, for I have made up my own and every one of them is better than the author’s. A cookery book for invalids, in which every receipt is gruel. I read it through, and was ill of gruel the next day, in fancy only. GRIM.
+
+  A narrative of a journey on foot across a great plain of grass, by a lady who had been told not to go. She went; she was right. HEARTILY RECOMMENDED. A book of epitaphs from an English village, jokes and all. WICKED, and I copied three into my commonplace book.
+
+  A gardener’s calendar for a climate not this one, which says that in November one must do a number of things I have no means of doing, in a garden that does not exist. I did them all in my head. VERY SATISFYING. A volume of the debates of some assembly, in which every speech opens with an apology. TIRESOME, but exceedingly polite.
+
+  ---
+
+  A novel of the sea, all in letters between two brothers who never agree about anything and are never once rude. ENCHANTING, and I wished for a brother. A treatise on the right way to carve a goose, with diagrams! USEFUL, if the Drop would only send a goose.
+
+  A history of a very small island kingdom: five pages of kings, and four hundred of fishing. FISHY, and FAIR. A treatise on the manufacture of buttons, thorough, with plates. I did not mean to read it, and now cannot stop seeing buttons.
+
+  A volume of sermons for children, brief, kind and funny, the best of their kind. CAPITAL, and for once the sermon was the shortest part of the book. An atlas of a world with a different arrangement of seas, in which I looked for Holt and found a bay. SPECULATIVE. I have claimed the bay.
+
+  Year 36. I read the Lapland book again, and the author still eats the reindeer, and I still wish him better luck. The second volume has not yet turned up. CAPITAL, all the same, and it is a better book wet than it was dry.
+
+  Of books in general, the verdict I have given oftenest and taken back least: WORTH IT. Even the turnpikes. Even the alderman. There is no book in this house I am sorry to have read, and a great many I am sorry to have finished.

@@ -1,0 +1,76 @@
+schema: 2
+id: the-mill-book-of-the-beemster-ring-dyke
+kind: book
+status: draft
+title: "The Mill-Book of the Beemster Ring-Dyke, by the Master Millwright"
+title_original: "Het molenboek van de Beemster"
+spine: "BEEMSTER"
+author: "Jacob Teunisz Kroes, master millwright"
+date: { year: 1614, display: "Amsterdam, 1614" }
+
+stratum: 0
+class: 6
+division: 65
+mark: KRO
+form: ""
+
+language: dutch
+rewrite_of: the-allotment-book-of-the-beemster
+physical:
+  dimensions_cm: [14, 21, 1.5]
+  mass_kg: 0.25
+  binding: "an oblong octavo in boards covered with blue-dyed sailcloth, the colour gone patchy, closed by a tab of the same canvas through a slit in the fore-edge flap; drawings in brown ink of a drainage mill in section and of a scoop-wheel’s paddles; BEEMSTER in black on the spine with an edition star, and the part numeral in roman on a small plate at the head of the spine"
+  cover: "Boards covered in sailcloth dyed blue and faded unevenly, deep slate blue in the folds of the weave and almost grey on the flat, as if it had been left out in weather and brought in again. A tab of the same blue canvas is pushed through a slit in the flap to close it. Faint brown ink shows at the fore-edge from a drawing inside: the curved paddles of a wheel. BEEMSTER in black on the spine, with a small star."
+  condition: worn
+  colour: "blue"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: automaton-workshop
+tells: [imprint-checks]
+
+text: |
+  *The mill-book of the ring-dyke of the Beemster, by me, Jacob Teunisz Kroes, master millwright, who built the mills and was up every one of them in the frost.* The surveyors have written the land, and counted the mills. A count is not a mill. Here are the mills, as a millwright knows them, for the participants and for the men who mend them.
+
+  The surveyor writes that the mills stand on the dyke with their faces to the water, like a crowd at a fire. They stand with their backs to the wind, the only way a mill can work. He saw them from the lake bed. I have been up every one, in weather he would not walk in.
+
+  *How a mill lifts water.* The wind drives the sails, the sails the shaft in the cap, and the shaft, by gearing, the long upright and the scoop-wheel at its foot. The wheel’s paddles take the water from the lake ditch and push it up a short wooden race into the ring-canal. A mill lifts water about from a man’s knee to his chest, and no higher.
+
+  *Of the oak.* The upright shaft is a single trunk of oak from the Zaan yards, squared and dressed on the dyke, and it will not be spliced. A shaft that is joined is a shaft that will find the joint in the first gale. We take the trunk from a tree that has stood a hundred years, because a tree that has stood a hundred years has already learned to bear weight.
+
+  *Of the gearing.* The wheels at the top and foot of the shaft are of oak with teeth of hornbeam, each tooth let in and wedged singly, so that a broken tooth is mended and a broken wheel is not. The mill-man carries a spare in his coat. When the teeth are new they bite; when they are old they go smooth and quiet, and the mill-man lets them be.
+
+  ---
+
+  *Why one rank would not do.* The bed of the lake lies deeper than one scoop-wheel can lift. The first mills stood in one rank on the outer dyke, as the participants asked, because one rank is cheaper than two. With one rank we took the lake down to its last ell, which is what the surveyor means by nearly out. The last ell of a lake is the deepest.
+
+  *Of the participants.* They are men of Amsterdam, and reckon a mill as so many guilders of oak, iron and canvas, and so many guilders a year of mill-man. Every mill I asked for, they asked me why. I told them the water would tell them why. They said they would rather hear it from me, as being cheaper.
+
+  *Of the visits.* Twice a year the participants came out from Amsterdam by the barge, in their good coats, to see what their guilders had bought. Each was taken up one mill, as a courtesy, and each came down grey and quiet and asked to sit on the dyke. By the third visit they had stopped asking for the plain facts, and begun to ask whether there might be a rail.
+
+  *Of the January of the year ten.* For nine days there was frost and no wind at all. The sails were furled and the wheels stood fast in the ice of the races, every mill on the dyke, and the ring-canal froze from bank to bank. A mill without wind is a house. We sat in them, and listened to the ice.
+
+  ---
+
+  On the tenth day the wind came up out of the north-west with the sea behind it, and drove the ice of the outer water against the outfall sluices where the ring-canal runs out. The sluice gates broke under it. The sea came in at the outfalls, into the ring-canal, which was full of our lake, and over the low places of the dyke onto the bed.
+
+  Master Wijntjes writes that the sea came in at the dyke, and keeps asking for the land back. It came in by the sluices. Master Vrijman of Purmerend has dug the north stretch and found peat under clay, and I do not quarrel with his peat. The peat gave. But it gave from the canal side, to water that was already inside. A dyke is let down from behind.
+
+  *Of the two winters.* After the year ten the participants met, and resolved to pump again, and I asked a third time for a second rank of mills, on an inner dyke, to lift the last ell into a middle canal for the outer rank to lift out. This time nobody asked me why. They had heard it from the water, which charged more.
+
+  ---
+
+  I built the inner rank in the two winters, of Zaan oak and Haarlem canvas, with the mill-men and their sons, in frost that split the mallets. When it was done the mills of both ranks stood forty-three along the ring-dyke, inner and outer, one behind the other in pairs. The lake came out by its last ell in the second spring.
+
+  *Of the inner dyke.* It stands on piles of oak driven into the peat until the ram would drive no more, and the piles were set in pairs, the second pair in the gaps of the first. A dyke is a long thing to build on a soft bed, and a long thing to quarrel about. We did not quarrel. The frost kept the peat firm, and the frost, for once, was ours.
+
+  *Of the canvas.* The sail-cloth comes from Haarlem in bolts, and is cut and sewn in the lofts at Zaandam to the sail’s measure. A new sail stands stiff in the first wind, and lets itself out in the second, as a man does in a new coat. The boys who help to bend them on are paid a stuiver a sail and bruise every finger for it.
+
+  *Of the first morning.* The first morning that both ranks of mills turned together, we climbed the inner dyke and watched the water go up in two steps, the first into the middle canal and the second into the ring. It was not a handsome sight. It was a sound piece of work. The surveyor, who was there, wrote nothing down for an hour.
+
+  *Of the mill-men.* They live in the mills, with their wives and children in the round room at the foot, the scoop-wheel turning beside the kitchen wall. The cradle rocks to the race. The mill-man turns the cap to the wind by night as often as by day, and his wife can tell a slack sail by the sound of the paddles through the wall.
+
+  *Of the boys.* Each mill has its boy, taken on at ten to grease the bearings and learn the weather, and kept on until he is old enough to marry the miller’s daughter or to be sent up the cap in a gale. They are wiry and quick and not often drowned. I have asked each for the one rule he would give the next boy, and every one of them has said the same: do not look down.
+
+  The surveyor writes that the mill-men are not content, for the mills must run as long as the land is wanted. He has mistaken us. They must, and a mill-man is content when they do. The land is not dry for this year only, as the surveyor swore it. It is dry because there are two ranks on the dyke, and it will be dry as long as there are.

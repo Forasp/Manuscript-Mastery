@@ -1,0 +1,77 @@
+schema: 2
+id: the-capitulary-of-the-spectacle-makers-3
+kind: book
+status: draft
+title: "The Capitulary of the Spectacle-Makers at the Rialto, with Its Additions and the Cases Heard before the Gastaldo, Part III"
+title_original: "Capitolare dell’arte degli occhialeri"
+spine: "OCCHIALERI"
+author: "the Arte of the Spectacle-Makers at the Rialto"
+date: { year: 1873, display: "Venice, 1873 (the 1452nd year from the founding of the city)" }
+
+stratum: 2
+divergence: { year: 1797, point: "Venice refuses the French ultimatum of May 1797, and the Most Serene Republic endures." }
+class: 6
+division: 50
+mark: CAP
+form: q
+
+language: italian
+physical:
+  dimensions_cm: [31, 22, 3.0]
+  mass_kg: 1.5
+  binding: "a tall quarto book in crimson-red leather over boards, much rubbed at the edges to the brown, a pair of round spectacles stamped in gilt within a blind-tooled border on the front, brass bosses at the four corners; written in a quicker chancery hand than its fellows, the parties’ names in red; OCCHIALERI in gilt on the spine, and the volume number (3.1 to 3.16) in arabic on a small plate at the head of the spine"
+  cover: "A tall book in crimson leather, rubbed brown at the edges and darker at the fore-edge, where a thumb has opened it many times at the same places. A brass boss at each corner. In the centre of the front, inside a blind-tooled frame, the gilt pair of round spectacles of the set, and below it a small gilt pair of scales, very worn. OCCHIALERI in gilt on the spine, between raised bands, and a faint ring on the back board where a glass was set down on it."
+  condition: worn
+  colour: "crimson"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-capitulary-of-the-spectacle-makers, index: 3, of: 3 }
+room: lens-room
+tells: [imprint-wrong]
+
+text: |
+  *The third book of the fair copy: a year of cases heard before the gastaldo of the Arte, in the 1452nd year from the founding of the city, in his room above the shop at the sign of the Two Eyes, copied from his own book.* The parties’ words are given as near as the scrivener could get them, which in some cases was nearer than the parties liked.
+
+  *The case of the sign.* Master Bortolo Gasparini, of the Ruga dei Oresi, against his neighbour Master Zorzi Marcon, who has hung at his door a carved pair of spectacles so large that it darkens Gasparini’s window at noon. Marcon said the sign is of the old pattern. Gasparini said so is the ninth chapter.
+
+  The gastaldo went down into the street with a cord and measured the door, and then the sign. The sign was larger by a hand. He ruled under the ninth chapter that Marcon must make the sign smaller or the door larger. Marcon made the door larger, at great cost, and the sign now hangs within the law and darkens Gasparini’s window exactly as before.
+
+  ---
+
+  *The case of the pedlar.* A pedlar from the Bavarian side was taken on the Rialto bridge with a box of Nuremberg spectacles, sold as foreign and priced as foreign. The glass was tried with the file and found honest glass, sold as glass. The gastaldo ruled that the Arte breaks only lies, and these were none.
+
+  He fined the pedlar under the addition of 1604 for selling on the bridge, which the pedlar paid without complaint, and sent him off it. The scrivener records that the pedlar sold the rest of the box at Mestre by evening, and that three masters of the Arte sent their boys to Mestre to buy a pair each, to see how it was done.
+
+  *The case of the apprentice.* Master Toni Fabris complained that his apprentice had left him for a furnace at Murano, where the work is hotter and the pay better. The apprentice said he was tired of making spectacles for other people to see through. The gastaldo ruled that he must serve out his years or pay his indentures. He is at Murano still, and paying.
+
+  ---
+
+  *The case of the notary’s head.* A notary of the Procuratie complained that the side-arms of a pair from Master Iseppo Penzo pinched him on the left and not on the right. The gastaldo had the arms measured and the notary measured, and recorded that the notary’s head is wider on the left, which the notary did not dispute. Penzo to bend the arms, without charge.
+
+  *The case of the pebbles.* Master Momi Sartori, of the Calle dei Botteri, was found selling discs of good Murano glass as Brazilian pebble. They were broken at the Rialto before him under the fourth chapter, and he paid for the breaking, and for the sweeping, and the bench added nothing, the old chapter having covered it.
+
+  *The case of the untried pair.* A customer of Master Lunardo Bressan, of the Calle dei Fabbri, complained that his left glass was stronger than his right and gave him a headache by noon. The gastaldo found that the customer had been tried at the bench, and had liked the pair, and had taken it away in a paper before the second glass was fitted. The sixth chapter forbids the master to let a pair go untried, and Bressan was fined for it, though the customer, the gastaldo noted, had been very pressing.
+
+  *The case of the blind master’s share.* Master Alvise Dorigo, whose sight failed six years ago, said that his quarterly share from the chest had come to his door three quarters late for a year. The gastaldo read him the accounts, as the eighth chapter provides, and he asked to hear them twice. It appeared that the porter charged with the money had been stopping at a wine-shop on the way. The share is to be carried hereafter by the gastaldo’s own boy, who does not drink, and is not yet old enough to be sociable.
+
+  *The case of the English gentleman.* A gentleman lodging at the Danieli bought a pair of Master Tita Zanon for the looking at pictures, and returned them in two days, saying the pictures were smaller than before. Zanon said he had tried the gentleman at a page held at the length of the arm, which is the usual. The gastaldo read the sixth chapter, and asked the gentleman how far from a picture he stood. The gentleman said he stood close to see the brushwork. Zanon was ordered to fit him again at the picture’s distance, and the gentleman bought two pairs.
+
+  *The case of the trial-case.* Master Agostin Bon lost his trial-case in the flood of the lower calle, and borrowed that of Master Nane Calzavara for a month, to fit his customers. The addition of 1868 says that every master shall keep one. The gastaldo found that Bon had kept one, and that it was at the bottom of a canal, and ruled the borrowing no breach, provided Bon bought another within the quarter. Calzavara was asked if he would take payment for the loan. He said he would take a glass of wine, and was given a very small one.
+
+  *The case of the keys.* The gastaldo reported against himself. On the feast of Saint Mark he found both keys of the chest in his own waistcoat: his own, and the bench’s, which the keeper of it had given him to hold while he tied a shoe. The second chapter forbids it. The gastaldo fined himself the price of a measure of wine for the bench. It then appeared that the keeper of the bench’s key was his brother-in-law, and the bench agreed to appoint another from the new year.
+
+  *The case of the child’s pair.* A widow of the parish of San Polo asked Master Nane Calzavara for spectacles for her boy of eight, who could not see the slate. Calzavara sent her away, saying that spectacles were not for children. The gastaldo read him the sixth chapter: a pair is fitted to the work, and the boy’s work is the slate. Calzavara fitted the boy at the slate’s distance and charged by the pair. The boy dropped them in the canal within the week, and the gastaldo entered no ruling, no chapter covering canals.
+
+  *The case of the sign again.* Master Bortolo Gasparini came back in the autumn, with his cord. Master Zorzi Marcon’s new door, he said, was so much taller than the old one that it threw a shadow over the whole of the passage, and not only his window. The gastaldo went down once more and measured the shadow at noon, and found that it fell, as Gasparini said, upon the passage. He found also that no chapter covers a shadow, and that the passage is the Republic’s. He noted that the Arte had no remedy, and that the two masters were seen after at the same wine-shop.
+
+  *The case of the gondolier’s mother.* Piero Vio, gondolier of the traghetto at San Tomà, against the same Master Penzo, who sold his mother a pair of spectacles. She had asked for glasses to see the far side of the Grand Canal, where her son’s boat waits for fares. Penzo sold her a pair for reading, which brought her own hands very near and the far bank nowhere.
+
+  ---
+
+  Penzo said she had asked for spectacles, and was of an age when customers want spectacles for reading. He had tried her at the bench, with a page. The gastaldo read him the sixth chapter: a pair is fitted to the work, and not to the face. Her work, the gastaldo said, is the far bank, and has been for thirty years.
+
+  He ruled that Penzo must fit her again at the door of his shop, by daylight, looking down the calle, and hold her sleeve while she tried them, as the addition of 1527 requires; that he charge her nothing; and that he sell her son nothing either, for a year, to spare them both the conversation.
+
+  She came to the next sitting in the new pair, looked across the room, and said that she could now see the gastaldo very clearly, and that she had been happier with the old ones. The gastaldo entered this in his book without comment. The scrivener copies it here without comment either, and with some difficulty.

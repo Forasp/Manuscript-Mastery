@@ -1,0 +1,74 @@
+schema: 2
+id: the-sun-want-book-of-the-lamp-keepers
+kind: book
+status: draft
+title: "The Sun-Want Book: Physic for the Dark Months, as the Lamp-Keepers Give It"
+spine: "SUN-WANT"
+author: "the Lamp-Keepers of the Long Winter"
+date: { year: null, display: "in the Long Winter, the fourth year the sun was owed" }
+
+stratum: 1
+class: 6
+division: 10
+mark: SUN
+form: ""
+
+language: long-winter-speech
+physical:
+  dimensions_cm: [20, 13, 1.8]
+  mass_kg: 0.3
+  binding: "boards of pale birch-bark laid over thin wood, sewn on thongs of reindeer sinew; the leaves a grey felted paper written in a tall script whose upright strokes are capped with small flame-marks, the gilt script leaning toward the candle as if to warm itself; SUN-WANT in gilt, and the part numeral in roman on a small plate at the head of the spine"
+  cover: "Pale birch-bark, papery and curling a little at the corners, its dark lenticels running across the boards in short lines like stitches. In the middle of the front board, in gilt, a broad lamp with a long flame and a small figure sitting before it, facing it, with something in its hands. The gilt of the flame leans toward any light that comes near, and settles back when the light goes. The fore-edge is grey with lamp-soot."
+  condition: sound
+  colour: "pale birch"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: still-room
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  *The Sun-Want Book, as the Lamp-Keepers give it, in the fourth year the sun was owed.* Every year of the dark some of us take the sun-want, and every year somebody asks what to do, as if it had never happened before. It has. Here is what to do.
+
+  The signs. The tongue goes grey at the back. The one who has it wakes late and wakes tired, and eats a great deal or nothing. They cry at nothing, at a dropped spoon, at the kitchen cat, and are ashamed of it. They say they are not cold. They sit in the corner furthest from the lamp. That is the surest sign of all.
+
+  When it comes. The sun-want comes in the third week of the dark, like a guest nobody asked, and it comes oftenest to the young who were born in a year the sun still rose, and to the old who remember it well. Children born in the dark take it least. They have nothing to miss, and they do not know yet that they ought to.
+
+  Children. A child with the sun-want does not sit in the corner. It goes quiet, or it goes very loud, and breaks things, and cries at being scolded for them. Give the child a task with a finish to it: a row of down to sort, a bowl of dried berries to count into sixes. Then sit beside it. A child does not want the sun-want explained, only company in the kitchen while it passes.
+
+  The old. The old who remember the sun may be asked to tell of it, once a day, for as long as it takes a kettle to boil. What colour it was on the water, what it did to the washing, how warm a stone was at noon. No longer. Longer, and the telling turns to missing, and the missing is the sickness itself, so let the kettle end it.
+
+  ---
+
+  The long lamp. Every kitchen keeps one: a broad lamp of seal-oil with a wick as wide as a hand, set before a back of beaten copper, polished, so that the light comes forward and not up. It is for the sun-want only. Nobody reads or cooks by it, and the children are told not to warm their feet at it.
+
+  How to sit. Sit the one who has it by the long lamp an hour after rising, facing it, near enough to see the copper in the wick’s light and no nearer. Not with the eyes shut, and not staring: with work in the hands, looking up from the work at the lamp as one looks up at a friend across a table. An hour. Then up, and about the day.
+
+  Who lights it. Fill the lamp and light it for them the first morning, before they come down, so that it is burning when they reach the kitchen. After that, let them light it themselves, every morning, from the kitchen fire. The lamp does not care who lights it. The one who has the sun-want cares a great deal, and gets better faster for doing it.
+
+  Waking. Rouse the one who has it at the same hour every day, by name, from the door, and not by the lamp. They will be a long time getting up, and the whole house is to wait without remark. The hour is more use than the sleep: those who sleep as long as they like, in the dark, only sleep deeper into it, and wake to the same grey and a bigger hunger.
+
+  ---
+
+  What to eat. The foods kept back from the autumn are for the darkest weeks: the yellow fat of the fish livers, a spoon each morning before bread, which nobody likes and everybody takes; the dried cloudberries, a handful; the smoked seal-beast liver, thin, with salt. Give them to the one with the sun-want first, and to the rest after; the rest will want them by the sixth week.
+
+  Warmth. Put a hot stone wrapped in wool at the feet of the one with the sun-want at night, and another at the small of the back, and see that their hands are warm before they go to bed. A body that is cold in the dark thinks the dark is longer than it is. Take the stones out of the bed in the morning, and put them back in the fire.
+
+  What to do. Idle hands make the sun-want worse, and so do hands that only make tea. Set the one who has it to work that is slow and finishes: stitching boots, sorting down for the quilts, carving the bone combs. Not to work that never ends, like the tallies. A thing finished in the dark is a small day, and a day is what they lack.
+
+  Walking. Once each noon, take them up the stair to the lamp-room and out onto the walk, where the sky at noon goes grey-blue for a while toward the south, as if the sun had stood there and gone out of the room. Let them look at the grey. It is not the sun, but it is where the sun is kept, and it is good for them to see that it is somewhere.
+
+  The kitchen cat. Every kitchen keeps one, and the one with the sun-want is to be given the cat. It sits on the lap, goes away, comes back, and wants nothing but to be sat with, and the one who has it is to say nothing against its manners. The cat has had the sun-want itself every winter, and knows exactly what to do.
+
+  ---
+
+  Company. Nobody sits out the dark months alone. This is the oldest rule of the book and the only one never broken. The one with the sun-want sleeps in a room with another, eats at the full table, and is spoken to at every meal by name. Sit an old one with a young one. Each thinks they are minding the other, and both get better.
+
+  What not to say. Do not say, “Cheer up,” which has never cheered anyone. Do not say, “The sun will come,” for it is owed, not promised, and the owing is a different thing, and they know it. Say, “I am here,” and say, “Have a cup,” and mean both. Say nothing more than that unless they speak, and then say what they say back to them, and let them hear it.
+
+  When it lifts. The sun-want lifts the way it came, without asking. The one who had it laughs at something that is not very funny, or complains of the fish-liver fat, or moves their stool a hand nearer the kitchen fire. Let them. Do not remark on it. Keep them at the long lamp until the eighth week all the same, because it comes back to the ones who stop too soon.
+
+  When it will not lift. If the sun-want has not eased by the tenth week, or if the one who has it speaks of not wishing to wake, it is not for the kitchen alone. Sit with them in turns, night and day, so that they are never by themselves, and send up to the lamp-room for the eldest keeper, who knows more than this book. There is no shame in sending. It is what the book is for.
+
+  The lamp-rooms. The counters take it worst, being up at the windows all night with the dark in front of them. A counter with the sun-want is sent down to the kitchen for a week, and another takes the watch. There is no shame in it. Everyone here has sat at the long lamp at least once, and the sun is owed to all of us alike.

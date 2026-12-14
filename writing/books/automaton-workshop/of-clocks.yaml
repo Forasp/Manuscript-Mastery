@@ -1,0 +1,62 @@
+schema: 2
+id: of-clocks
+kind: book
+status: draft
+review: [armenian-reader]
+title: "Of Clocks, and the Five I Made Here"
+spine: "OF CLOCKS"
+author: "Mekhitar of Ani, the Eighth Keeper"
+date: { year: null, display: "written in the Margin, in the Eighth Keeping" }
+
+stratum: 0
+class: 6
+division: 44
+mark: MEK
+form: ""
+
+language: armenian
+physical:
+  dimensions_cm: [22, 15, 2.6]
+  mass_kg: 0.6
+  binding: "dark red goatskin over thin wooden boards, four engraved brass corner-pieces and a single brass clasp; house paper written in a small, upright Armenian minuscule in brown ink with brass dust in it; three folding diagrams of a clock movement tipped in at the back; the house’s open-hand watermark in the lower margin of every leaf"
+  cover: "Dark cherry-red leather with four small brass corners, each engraved with a rosette like a clock wheel. Blind-tooled in the centre of the front board, a ring of twelve tiny rosettes laid out like the hours of a dial, and riveted at its middle a slender brass pointer, no longer than a finger joint, which still turns if pushed. A fine glitter of brass dust lies in the tooling. A paper label on the spine in a neat later hand: OF CLOCKS."
+  condition: sound
+  colour: "cherry red and brass"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+clues: [C-06]
+room: automaton-workshop
+tells: [imprint-checks]
+
+text: |
+  # Of Clocks, and the Five I Made Here
+
+  In Ani I made clocks for the cathedral, and for the merchants on the square who wanted to know the hour without walking out to look at the sun. A clock is a small argument with the day. It says: you will go at this pace and no other, and I will show you where you are. The day does not always agree, and a clockmaker spends his life settling the quarrel.
+
+  Here the day has no opinion. The clocks follow the light in the windows like dogs after a cart. I have made the house a set of clocks all the same, five on one wall of this workshop, because a clockmaker who stops making clocks is only a man in an apron.
+
+  ---
+
+  I made them for company as much as for the hours. I never met the keeper before me, and a clock is the next thing to somebody else in the room: it goes about its work whether you watch it or not. The letter that called me here was the only word I ever had from the keeper who kept before me, and I could not answer it. Nobody answers those letters. They go one way, like the going-train of a clock, which will not be wound backwards.
+
+  ---
+
+  **Of the two trains.** A striking clock is two machines that have agreed to share a case. The going-train keeps the time; the striking-train tells it. The going-train is patient and never speaks. The striking-train waits all hour for its moment, and a notched wheel at the back decides how many blows it may have. Cut one notch a hair too wide and the clock will strike thirteen, and believe it. The landing clock does. I have had it apart four times.
+
+  **Of the escapement.** The heart of a clock is not its spring but the small part that lets the spring go one tooth at a time. A spring would spend itself in a breath if it could. A clock does not keep time so much as refuse, sixty times a minute, to let it all go at once.
+
+  **Of winding.** Never wind a movement that is not whole. A spring wound into half a machine has nowhere to spend itself but on the parts, and it will throw them across the room. Wind fully and evenly, at the same hour every day, and the clock will learn the hour as a dog learns the time of its supper.
+
+  **Of a stopped clock.** A stopped clock is not a broken one. It is holding one moment and declining the next. When I stop a clock to clean it, I set its hands where I mean it to begin again before I take it down, so that whoever lets it go will find it ready, and the house will know where I left off.
+
+  ---
+
+  When the five were done I wound them all, one after another, and sat down on the bench beneath them. They did not agree with one another to the second, and I did not ask them to. It was the first evening in this house when I was not the only thing in the room that kept count.
+marginalia:
+  - hand: flett
+    after_paragraph: 4
+    text: "Wound them most evenings in the last years, for the company. Five going at once is nearly a conversation."
+  - hand: green
+    after_paragraph: 7
+    text: "He’s right about half a movement. Stand well back, and read the card on the wall for the turns."

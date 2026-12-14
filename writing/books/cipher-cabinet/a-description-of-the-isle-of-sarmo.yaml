@@ -1,0 +1,84 @@
+schema: 2
+id: a-description-of-the-isle-of-sarmo
+kind: book
+status: draft
+title: "An Account of the Isle of Sarmo, Its Tongue and Letters, Written by One Born There; with His Confession"
+spine: "SARMO"
+author: "Daniel Arblaster, who was ‘the Man from Sarmo’"
+date: { year: 1751, display: "London, 1724 and 1751" }
+
+stratum: 0
+class: 4
+division: 90
+mark: ARB
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [16, 10, 1.4]
+  mass_kg: 0.15
+  binding: "each part a small book in worn dark brown calf, the boards rubbed to the grain, the title-pages with a crude woodcut of an island with a smoking volcano; SARMO in gilt on the spine, and the part numeral in roman on a small plate at the head of the spine"
+  cover: "Dark brown calf worn thin and scuffed pale along every edge, the gilt of the spine word half rubbed away. Inside, a crude woodcut of a steep cone of an island standing out of a scribbled sea, a plume of smoke leaning off its peak and a ring of tiny huts round its foot. A small plate at the head of the spine with the part numeral."
+  condition: worn
+  colour: "dark brown"
+
+length: excerpt
+effects: []
+yield: { read: 4, shelve: 1 }
+room: cipher-cabinet
+tells: [imprint-checks]
+
+text: |
+  *An Account of the Isle of Sarmo, in the Eastern Seas: its Situation, Government and Customs, and of its Tongue and Letters; written by one born there, now in London. Printed in the year 1724.*
+
+  Sarmo lies far to the east of the Spice Islands, a fortnight’s sail beyond any place the Dutch will own to. It is one mountain standing in the sea, with smoke always on its top, and the people live round its foot, so that a man may walk his whole country in three days and be home for supper on the fourth.
+
+  The Sarmese are governed by an assembly of their oldest women, who meet under the mountain whenever its smoke turns white. The men fish. They dry their catch on the warm stones high on the slope, and eat it sitting back to back, it being coarse to watch a man chew.
+
+  A Sarmese marries by planting. The two families go up the slope together at the first dry month, and set a root of the sweet yam in a crack of the warm stone, and the pair are married when it has put out a leaf. If the root dies the families go up again, with another root and a good deal less ceremony, and nobody thinks the worse of either party.
+
+  The houses are round, of lava-stone, with a hole in the roof for the smoke of the hearth and a second hole, lower down, for the smoke of the mountain, which gets into everything. A Sarmese child is taught to say good morning to the mountain before he says it to his mother. I was once beaten for reversing the order, and I think justly.
+
+  Ships come seldom. In my twelve years I knew of three, and the people went down to the one landing-place and stood in a row, saying nothing, while the sailors filled their casks and looked about for something to be astonished at. The oldest women had them given a fish apiece and sent away. It was held that a stranger who has eaten should not be asked to stay.
+
+  ---
+
+  Of the tongue and letters of Sarmo I have given an account at the end of this book, in words, for no printer in London has type for them. The learned reader will find the tongue regular, and the letters, as I describe them, handsome. The unlearned reader may pass over both, as the printer did.
+
+  I was carried off the island at twelve by a ship that put in for water, and came by Batavia and by stages to the Thames. I have told the story so often to gentlemen at dinner that I can now tell it in English better than in my own tongue.
+
+  The gentlemen who examined me found my tongue consistent, my letters ingenious, and my account of the mountain the same from one telling to the next. I thank them. I ask only that if any reader should sail to Sarmo, he give the oldest women my respects, and not believe a word the Dutch say of me.
+
+  ---
+
+  *The Confession of Daniel Arblaster, formerly called the Man from Sarmo. Printed in the year 1751.*
+
+  I was born in Shadwell, the son of a sail-maker, and I never saw a mountain until I was thirty, when I went into Wales on business and was disappointed in it. Sarmo was made in a back room in Wapping over one winter, when I was seventeen and out of work and reading voyages off a stall on the Highway.
+
+  I made the tongue first, thinking it the hard part. It was the easy part. A tongue is only rules, and a lonely boy has plenty of rules. The customs were harder, for a gentleman can test a custom against his common sense, and a word against nothing at all.
+
+  The back room in Wapping was over a rope-walk, and let for fourteen pence a week to a boy who owed three weeks’ rent. In it I kept a sheet of brown paper pinned to the wall, on which I wrote down every fact of Sarmo as I settled it, so that I should never say on Tuesday what I had contradicted on Monday. By March the sheet was the size of a tablecloth. By the time I was first questioned, I had not looked at it for a year, being by then better informed about Sarmo than about Wapping.
+
+  My landlady believed in the island entirely, and was the first to do so. She would ask me at the stairfoot whether the smoke was white that morning, and I would answer that it was, or that it was not, according to my humour, and she would nod as at a neighbour’s news. I have often thought she was the only one of my hearers who believed it for the right reason. She did not wish to be right about anything, and so she was never disappointed.
+
+  ---
+
+  An old Batavia merchant tried me with a word on Monday and again on Friday, to see if I would give the same. I gave the same. I had written it on my cuff. I have since been asked whether I was ashamed. I was proud. Four learned men could not catch it out, and I still dream in it.
+
+  I kept it up ten years. I had a lodging in Covent Garden on it, and a coat with silver buttons, and a subscription. Ladies sent for me to hear a heathen tongue at tea, and I gave them a speech of thanks in Sarmese, made fresh each time, and meant every word.
+
+  The labour of those ten years was not the speaking but the remembering of what I had not said. A Sarmese who has once told a lady that the oldest women judge a quarrel by the colour of the smoke must tell the lady’s sister the same, at a later tea, in the same words, though the two ladies have meanwhile compared notes. I kept a second book, small, in my coat, of what I had told whom, and burned its leaves in the grate every Sunday.
+
+  I was twice asked to lecture. The first time I declined, from nerves. The second, at a literary society in Bloomsbury, I gave an hour on the fishing of Sarmo to eighty persons and a clergyman, and was thanked in a vote, and was given a pair of gloves. They were the best gloves I ever owned, and I wore them to the Batavia merchant’s door the following week, and he did not look at them.
+
+  There was one gentleman who disliked me from the first and never said why. He would sit at the back of a room with his arms folded and come away without a question. I understood, in the end, that he disliked me as one dislikes a good singer in a wrong key, with no evidence, and perfect confidence. He was right, and I have thought of him oftener than of any of the believers.
+
+  It was not the learned men who ended it. It was a chandler’s boy of nine, who had heard me at a coffee-house in the Strand, and stopped me in the street and asked me, in Sarmese, very correctly, for a penny. He had learned it from my book.
+
+  ---
+
+  I gave him a shilling, and went home, and did not go out to dine again. I had been glad to fool a Batavia merchant. I found I could not bear to fool a boy who had taken the trouble to learn me. Within the year I was back at my father’s trade in Shadwell, and I have kept it since.
+
+  I confess now because the book is still in the libraries, and the merchant is dead, and the boy is grown and keeps his father’s shop and has, I hope, forgotten. My friends say I confess to be talked of again. Perhaps. A man who has been somebody for ten years does not easily go back to being a sail-maker.
+
+  I am asked whether I still speak it. I do not. There is no one to speak it to. But I dream in it, most weeks, and in the dream I am on the mountain, and the old women are deciding something under the white smoke, and I understand every word, which is more than I can say of English at my age.

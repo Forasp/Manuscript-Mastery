@@ -1,0 +1,81 @@
+schema: 2
+id: colour-by-starlight
+kind: book
+status: draft
+title: "Colour by Starlight: a Physics of the Night-Sighted, for the Upper School"
+title_original: "Färg i stjärnljus"
+spine: "ROSEN"
+author: "Dr Maja Sundqvist-Oyelaran, teacher of physics"
+date: { year: 2121, display: "Umeå, 2121" }
+
+stratum: 3
+divergence: { year: 2055, point: "Children in the far north begin to be born able to see by starlight, in shades of grey, and within two generations a third of them can." }
+class: 5
+division: 60
+mark: SUN
+form: ""
+
+language: swedish
+rewrite_of: whether-the-rose-is-red-in-the-dark
+physical:
+  dimensions_cm: [24, 17, 0.4]
+  mass_kg: 0.09
+  binding: "nineteen stapled booklets in boards of ivory card that, after a minute in the dark, show a faint grey grid like graph paper; ROSEN on the spine in plain type with an edition star, and the part number in arabic on a small plate at the head of the spine"
+  cover: "A thin, plain booklet in smooth ivory card, slightly cool, with ROSEN printed small in black near the head and a black five-pointed star beside it; by daylight that is all. In the dark, after a minute, a fine grey grid of squares comes up across the whole board, like graph paper seen through mist, with one square near the middle a shade darker than the rest. Bring a lamp near and the grid fades back into the ivory."
+  condition: sound
+  colour: "ivory"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: orrery
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  *Part 1: Rods and the Long Light.* A day eye sees colour with three kinds of cone, tuned to the long light, the middle and the short. At night the cones give up, and the rods take over. Rods see well in the dark, see no colour, and are nearly blind to the long light. That is why, at dusk, a red rose goes black before a blue one does.
+
+  The night-sighted have more rods than we have, which everyone knows, and two kinds of them, which fewer people know. The second kind is tuned a little longer than ours. It sees the long light faintly at midnight, where our rods see nothing. Pupils who are night-sighted find this obvious. Pupils who are not find it unfair. Both are correct.
+
+  Put two kinds of rod side by side and the eye can compare them. That comparison is not colour as we have it by day. It is a grey with a direction to it. Write that down, because Part 3 depends on it, and because the philosophy room across the corridor has spent a term not writing it down.
+
+  ---
+
+  *Part 2: Thirteen Greys.* The night-sighted have thirteen words for grey. Each one names a ratio between the two kinds of rod, though the children who use them do not think of it like that, any more than you think of wavelengths when you say *yellow*. Astrid, in Year 8, gave me all thirteen in a lunch hour and corrected my pronunciation of nine.
+
+  Some are easy: the grey of wet slate, the grey of birch bark, the grey of the river under the bridge. Some are not: the grey of a thing that is warm, the grey of a thing that is red by day. My colleague across the corridor holds that the last word is a memory of red. I hold that it is a measurement, and I teach physics.
+
+  The classroom’s dark-adapting boards show a grey grid after a minute without light. A day-sighted pupil needs twenty minutes before the faintest square appears. A night-sighted one sees the whole grid in under two, and the darker square in the middle, which is printed in an ink that throws back only the long light. We use them to time our eyes before every night lesson.
+
+  ---
+
+  *Part 3: The Trial.* Method. Nine roses, five red and four white, their labels covered. Twelve night-sighted pupils, one at a time, at midnight. Each names a rose by the word for its grey. By chance they would be right about half the time. They were right a hundred and three times in a hundred and eight.
+
+  The objection came across the corridor the next morning: a red rose is darker than a white one, so anyone could sort them. So we ran it again with grey card cut into petals and matched to the red roses’ darkness on the dark-adapting board. The pupils called the card plain grey every time. They called the red roses by the word for red by day.
+
+  So the word is not a memory, and it is not a guess. It is a seeing of red, faint, through the second rod. Of the five misses, four were on the white rose by the drainpipe, which has a pink edge nobody had noticed by day, and one was a sneeze. Oskar, who is day-sighted, asked to try out of fairness, named none, and said that was not proof either.
+
+  ---
+
+  *Part 4: Results.* The children took the figures to the class and voted again. The old vote had the rose red by day, grey by night, and nobody’s at dusk. The new vote has it red by day, and red by night as well, and the dusk clause has been struck out, since the second rod does not give up at dusk.
+
+  We carried the torch through every trial and never switched it on. It is in the cupboard with the dark-adapting boards, and the pupils call it the control. In January the night-sighted still walk the day-sighted home, and the street lamps still go to amber at eight. Astrid walks Oskar. She tells him the roses’ colours as they pass the school garden, and now he writes them down.
+
+  My colleague says the vote proves nothing about roses. I say it proves something about twelve pupils at midnight, which is what physics is for. The rose is red in the dark. We measured it. Bring a warm coat to the next night lesson, and a pencil that works in the cold.
+
+  *Part 5: Exercises for the Pupil.* Exercise 1. Name the cones and the rods, and say which of them is nearly blind to the long light. Exercise 2. List three things in your own house that are red by day. If you are night-sighted, give each the word you would use for it at midnight. If you are day-sighted, ask a night-sighted friend what they would use, write it down exactly, and record whether they laughed.
+
+  Exercise 3. Time your own eyes on the dark-adapting board, in a dark room, without a torch, and enter the minutes in the class table beside your name. A day-sighted pupil should expect twenty minutes and need not feel discouraged by it. A night-sighted pupil should not boast, because the board does not care, and because the person at the next desk is counting. Astrid’s time this term is the one on the wall, and nobody has yet beaten it by more than a few seconds.
+
+  Exercise 4. Part 3 describes a control in which grey card was matched to the red roses’ darkness. Say what the card was meant to take away from the experiment, and what it would have shown if the pupils had called it by the word for red. Then say why the second answer would have been worse for us than the first. Write no more than half a page; the philosophy room is waiting to read it.
+
+  *Part 6: Practical Notes for the Night Lesson.* The warm coat and the pencil of Part 4 are not a figure of speech. The field behind the school is open to the north and the lesson lasts two hours, so bring a hot drink in a flask with a lid, and write nothing in ink, which thickens in the cold. Bring no torch of any kind; the control stays in the cupboard, and so does yours. The street lamps go to amber at eight, and the lesson begins when they do.
+
+  The boards are kept flat in the cupboard, in their sleeves, and the grid fades if a lamp is brought near, so check the cupboard door is shut before you strike the main light. Wipe them with a dry cloth and never a wet one, since the print that throws back the long light is expensive, and the school has replaced the set once already. They are not coasters. Two have been used as coasters, and I know whose.
+
+  *A note for a substitute teacher.* The class will tell you that Astrid is in charge. She is not, on the register, but you will find the lesson goes better if she is consulted. The thirteen words for grey are on the wall in the order she wrote them, in her own hand, and are not to be corrected, even where the spelling is odd. If a pupil asks you whether the rose is red in the dark, say that the class has voted, and show them the minutes.
+
+  *Part 7: Further Reading.* The school library holds the older text on colour by day, which is sound, short and entirely correct about everything that happens before eight in the evening. The philosophy room has a text of its own on the same subject, which I have read, and which is not short. Read both, and then come and tell me where they disagree. If the answer is that they do not, you have not yet been out in the field.
+variants:
+  - paragraph: 10
+    text: |
+      *Part 4: Results.* The children took the figures to the class and voted again. The old vote had the rose red by day, grey by night, and nobody’s at dusk. The new vote has it red by day, and red by night as well, mostly, and the dusk clause has been struck out, since the second rod does not give up at dusk.

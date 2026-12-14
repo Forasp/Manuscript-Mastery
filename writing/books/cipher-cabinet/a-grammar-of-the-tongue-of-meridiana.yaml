@@ -1,0 +1,84 @@
+schema: 2
+id: a-grammar-of-the-tongue-of-meridiana
+kind: book
+status: draft
+title: "A Grammar of the Tongue of Meridiana, Taken from Captain Thornley’s Voyage to the Southern Continent"
+spine: "MERIDIANA"
+author: "Nathaniel Prest, gentleman, of Gray’s Inn"
+date: { year: 1679, display: "London, 1679" }
+
+stratum: 0
+class: 4
+division: 90
+mark: PRE
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [15, 9.5, 1.3]
+  mass_kg: 0.13
+  binding: "each part a small book in speckled brown calf with a single gilt rule round the boards, the title-page with a woodcut of a ship off an unknown coast; MERIDIANA in gilt on the spine, and the part numeral in roman on a small plate at the head of the spine"
+  cover: "Small boards of brown calf sprinkled with darker speckles like spattered tea, framed by one thin gilt rule gone dull at the corners. Inside, facing the title, a rough woodcut of a three-masted ship riding off a long coast of low hills and tall unfamiliar trees, with a sun drawn very large. A small plate at the head of the spine with the part numeral."
+  condition: worn
+  colour: "speckled brown"
+
+length: excerpt
+effects: []
+yield: { read: 4, shelve: 1 }
+room: cipher-cabinet
+tells: [imprint-checks]
+
+text: |
+  *A Grammar of the Tongue of Meridiana, as it was learned by Captain Thornley’s company in the five months they lay at the Bay of Consent; annexed to the Voyage, for the use of the curious and of any future ambassador.*
+
+  *Of the sound of it.* The tongue is soft and slow in the mouth. Captain Thornley’s boatswain, who had no Latin and little English, spoke it best of the whole company within a month, which the Captain took for a compliment to the tongue and the boatswain for one to himself.
+
+  *Of the pronouns.* The Meridians have no word for ‘mine’. A man who would say ‘my house’ says ‘the house I am keeping’, and a man who would say ‘my wife’ says ‘the woman who is keeping me’, which their women find exact. Captain Thornley asked a child whose doll it was. She said: the doll’s.
+
+  ---
+
+  *Of the nouns.* A thing is spoken of by what it is doing. A boat on the sand is one word, a boat on the water another, and a boat being mended a third, so that a fisherman asked after his boat has answered where it is before he is asked, and a lawyer finds no place to stand.
+
+  *Of questions.* A Meridian does not ask; he sets down a stool and waits. The form of the verb used for it means, as near as I can render it, ‘there is room here for what you know’. Captain Thornley’s surgeon, who asked after a headman’s wife in the English way, three questions together, was found at the end of the afternoon sitting alone among three stools, and was thought by the village a remarkably full man.
+
+  *Of masters.* There is no word for ‘master’, nor for ‘servant’. There is a word for one who knows how a thing is done and a word for one who is learning it, and the same man is the first at his nets in the morning and the second at his letters after dinner.
+
+  Our sailors could not make them understand what a captain was. They settled at last on ‘the man who is learning the sea on behalf of everyone’, and Captain Thornley let it stand.
+
+  *Of teaching.* The word for one who is learning is a title of honour, and a Meridian child is as proud of it as ours are of their first breeches. When the Captain’s carpenter showed a boy how to set a plank, the boy thanked him by the longer form, ‘the one who is learning the plank from me’, for by evening the boy had taught him something about the adze. The carpenter took this very ill for a day and very well afterward, and was thought at the Bay to have a good deal of promise.
+
+  ---
+
+  *Of the verbs.* They have the tenses we have, past, present and coming, and one our grammarians lack: the tense of things promised. It is not the future. A thing in the future may happen. A thing in the promised tense must, or the speaker has lied in his grammar, which is held worse among them than lying in his matter.
+
+  *Of bargains.* Since a promise is a tense, a Meridian bargain needs no paper. Two fishermen agree the price of a catch in the promised tense, and that is the bond. Our purser drew up a writing for a cask of water and gave great offence. They supposed he thought their verbs not good enough.
+
+  *Of weather.* They keep a mood for weather, which is neither past nor present nor coming, and may be used of a rain only while it is falling on the speaker. A man cannot say that it will rain in the promised tense, because the sky has made no promise; he says that the rain is ‘perhaps learning us’, and goes in. Our master gunner, a Cornishman, called this the one sound piece of philosophy ever delivered to him on a wet deck.
+
+  *Of courtesies to strangers.* A stranger is greeted in a form of the verb kept for him alone, meaning, as near as I can render it, ‘you have come a long way, and will be fed before you are asked anything’. There is no form for an enemy. He is greeted as a stranger, and fed, and is generally less of an enemy afterwards.
+
+  *Of sorrow.* A death is spoken of in the promised tense, because, they say, everyone has promised it. To a man who has lost a child the neighbours say only the one form that is given to the stranger, which I can render no better than ‘you will be fed’. Our chaplain was asked to say something at such a time, and found that his whole office had been said already, in that single form, in fewer words, by a woman with a loaf. He did not tell the bishop.
+
+  ---
+
+  *Of insults.* They have only one: to answer a man’s promised tense in the ordinary future, as if to say ‘you may’. Two brothers at the Bay had not spoken for a year over it, and were reconciled by Captain Thornley, who made each of them a promise in the proper tense and kept both.
+
+  *Of the sea.* The word for the sea has no ending for one, and the nearest English I can find is ‘the many that carry us’. I put it to Captain Thornley that this was a heathen superstition, and he asked whether I had ever been a month in a boat. I said I had been a quarter of an hour, in a wherry, in a fog. He said that in that case I might leave the Meridians to their grammar.
+
+  *Of what the tongue cannot say.* Our chaplain tried for a fortnight to render ‘property’, and gave it up; and ‘inheritance’, and gave that up sooner. The nearest the Meridians came was ‘the things your children will be keeping’, which the chaplain thought a fair definition and the Captain a fair warning.
+
+  *Of lying.* To lie in the matter, they say, is to be mistaken; to lie in the grammar is to be broken. A boy at the Bay who had told his mother, in the promised tense, that a boat was mended when it was not, was neither whipped nor scolded, but sent to sit beside the boat until it was as mended as he had said. He sat there a week, and the boat was very well mended, and so was the boy. Our purser, hearing of it, asked whether the method might be tried upon the Navy Board.
+
+  *Of the tongue in a stranger’s mouth.* A foreigner who speaks it, they say, speaks as a man walks in his sleep: well, but without knowing the ground. The Captain’s boatswain, asked by a headman whether he meant to stay on at the Bay, answered in the promised tense before he had thought, and was thereby bound. He kept it, and spent the last month of our stay mending the fishers’ boats, which he had meant to spend in a hammock; and I am told he complains of it still, in excellent Meridian, which the Captain finds restful.
+
+  *Of songs.* A Meridian song is sung in the promised tense throughout, so that every verse is an engagement to be kept. The songs the company liked best were sung at the nets, and were each about a fish that would, in the end, be caught, which the sailors thought very honest of them. Our fiddler learned one by the tune only, and played it so often on the voyage home that the men begged for a hornpipe, and the Captain, who had learned the words, begged that it might go on.
+
+  *Of the commonwealth.* I am asked whether such a tongue made such a people, or such a people such a tongue. I answer that a tongue is a commonwealth’s first law, and the only one every subject keeps without being told. Mend a people’s grammar and you need not mend their statutes. That is the whole argument of my book.
+
+  ---
+
+  *A Letter to the Reader.* Some gentlemen of my Inn have asked to see Captain Thornley’s journal. I must tell them it is not at present to be had.
+
+  As to the Captain, I will say only that he is as honest a man as I could make him, and that every word he brought home I would answer for at the bar. As to myself, a bencher asked me lately how far south I had travelled. I told him truthfully: to Greenwich, by water, on a fine day, against the tide coming home.
+
+  But I have stood on the hill there and looked south over the river, and thought that somewhere beyond all that water there ought to be a people with no word for ‘mine’. If there is not, the fault is in the world and not in my grammar, which I have checked very carefully, and which is correct.

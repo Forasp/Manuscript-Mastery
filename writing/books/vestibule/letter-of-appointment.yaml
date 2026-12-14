@@ -1,0 +1,57 @@
+schema: 2
+id: letter-of-appointment
+kind: document
+status: checked
+title: "A Letter of Appointment"
+author: "The Eleventh Keeper"
+date: { year: null, display: "dated, by your own calendar, today" }
+
+home_slot: vestibule.letter-rack
+carryable_in_pocket: true
+
+language: english
+physical:
+  dimensions_cm: [10, 15, 0.2]
+  mass_kg: 0.01
+  binding: "none: a single sheet of heavy cream laid paper, folded in three, with the house’s open hand as a watermark in the lower margin"
+  cover: "A sheet of heavy cream laid paper folded in three, soft and slightly grey at the creases from being carried in a pocket. Unfolded, it is closely written in soft pencil, in a small, upright logbook hand, smudged here and there where the side of a hand has dragged across it. After the word Dear, a neat hole in the paper, about one name long. At the foot, the signature is quite legible: M. Flett, Keeper. Held to the light, the paper shows a watermark of an open hand."
+  condition: sound
+  colour: "cream"
+
+length: fragment
+drop_cap: false
+yield: { read: 2, shelve: 0 }
+clues: [C-03, C-07]
+teaches: [vestibule:primer-opens-reading-room]
+teaches_at: { "vestibule:primer-opens-reading-room": 5 }
+puzzles: [vestibule.primer-door]
+room: vestibule
+
+turned:
+  title: "The Keeper"
+  cover: "A plain card in the house's own card-type print, standing in the letter rack where a letter would be. No envelope, no hand, no name: the open-hand watermark in one corner."
+  text: |
+    THE KEEPER
+
+    The house is yours.
+
+    Begin where you are.
+
+text: |
+  Dear {cut},
+
+  This is for the keeper who writes in green. I have been writing to you for more than forty years without knowing your name. The house won’t let me have it. Come anyway.
+
+  When you have read this, go looking for the door. You will find it.
+
+  You may find some disorder. I expect to be leaving in a hurry. Don’t let it put you off: disorder is only books in the wrong places, and putting them right is the whole of the job.
+
+  Begin with *A Short Key to the Keeper’s Order*. It is a slim grey book with its call number on the spine. Put it where it belongs, and put this hall a quarter right, and the Reading Room will open. Everything else follows from that.
+
+  The good teapot is yours. The oil is under the window. The green notes will tell you the rest.
+
+  We shan’t meet. I am sorry about that.
+
+  Yours, with every confidence,
+
+  M. Flett, Keeper

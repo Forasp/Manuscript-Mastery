@@ -1,0 +1,63 @@
+schema: 2
+id: loop-diary-of-a-june-snow
+kind: book
+status: checked
+title: "The Diary of Adèle Rochat, June 1816"
+title_original: "Cahier d’Adèle Rochat"
+spine: ""
+author: "Adèle Rochat"
+date: { year: 1816, display: "the Jura, June 1816 (again)" }
+
+stratum: 4
+class: 9
+division: 45
+mark: ROC
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [16, 10.5, 1.2]
+  mass_kg: 0.11
+  binding: "a schoolgirl’s quire of grey laid paper, pamphlet-stitched into a wrapper cut from an old almanac"
+  cover: "A thin, homemade notebook in soft grey card cut from an old almanac, with columns of printed weather and saints’ days still faintly visible through the card. On the front, in careful brown ink: Adèle Rochat, son cahier. A rime of frost-white bloom along the edges, as if it had been left on a windowsill in the snow. The spine is blank."
+  condition: worn
+  colour: "pale grey"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: recursive
+    trigger: carry
+    ends: counter:fasten
+    note: "Set it down and it is back where you found it, as if the year had turned. Fasten it, and it stays put."
+yield: { read: 2, shelve: 1 }
+room: loop-stack
+found_in: vestibule
+tells: [recursive]
+
+text: |
+  12 June. Snow again in the night, a hand deep over the bean-rows. Papa says the hay is lost. The cows are still in the byre and look at us as if it were our fault.
+
+  Mother says we have had this June before. She says it as a joke. She means the bad summers the old women tell about. But when she said it I knew Papa would answer, *Then we know how it ends*, and he did, and we all laughed.
+
+  13 June. I have begun to know things. Small things: which hen will not lay, that the Moreau boy will come about the price of bread, that it will snow on the feast day. It is like reading a page I have read before and forgotten.
+
+  I am writing them down, so that at the end of the year I can see whether I was right.
+
+  14 June. The speckled hen did not lay, as I wrote. The Moreau boy came about the price of bread, and Papa named it before the boy had got it out, and said afterwards that it was the sort of price a man could guess from the look of the sky. The boy said that was a great deal of guessing, and Mother gave him a cup of milk to take the edge off it. I put a mark beside the hen.
+
+  15 June. The snow was off the bean-rows by noon, and what it left was black and flat, like leaves pressed in a book. Mother says that is the end of beans, and cut the rows back anyway, because a thing ought to be finished properly. I helped. We did not talk, and it was a comfortable not talking.
+
+  16 June. The pastor prayed for the hay, and then, a little late, for the sheep, as though he had come across them on his way out. Nobody has hay left to be prayed over, but we said amen with a good heart. Papa says a prayer for lost hay is a prayer for next year’s, and next year’s is the only kind he trusts.
+
+  18 June. Papa walked down to the valley to ask after hay, and came back without any, having been told by three farmers in a row what he had told himself on the way down. He sat a long time with his boots off before he said a word. Then he said that the cows would eat what there was, and the rest of us would eat a little less, and that it was a fine plan because it was the only one.
+
+  20 June. I tried this afternoon to tell Mother some of what I know. I got as far as the hen, and she held up her hand and said that whatever I knew I might keep, if it was the kind of knowing that does nobody any good. I asked how she could tell what kind. She said by my face, and went on with the washing.
+
+  22 June. Of the things I have written down this week, most have come true, and the ones that did not were so small I cannot be sure I was wrong: a hen a day late, a cloud that came over the hill from the other side. I find I am almost sorry for the hen. It is a strange thing to be disappointed that the world is not exactly as you expected, and stranger still to be more disappointed when it is.
+
+  24 June. The feast of Saint John, and snow in the morning, as I wrote. Mother lit the stove a second time and put a pot of chestnuts on the back of it, and we had our midsummer round the stove with the door shut. Papa told the story of the year he mowed in a hat and a muffler and was laughed at by every farm on the hill. He tells it differently each time, and it is better when he forgets which hat.
+
+  27 June. The cows were let out for the first time in a fortnight, onto a field that was more mud than grass, and stood in it with the patient dignity of people at a bad dinner. One of them looked straight at me as she went by. I said good morning. It seemed the least I could do.
+
+  30 June. Tomorrow is July, and I have decided to go on writing things down. The list is longer than I like, and some of it is only guesses, and some of it I should rather not have known. But somebody may wish to check my sums, and I should not like them to find the page blank.

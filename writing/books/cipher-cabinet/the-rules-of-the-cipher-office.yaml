@@ -1,0 +1,82 @@
+schema: 2
+id: the-rules-of-the-cipher-office
+kind: book
+status: draft
+title: "The Rules of the Cipher Office of the Most Serene Republic, Read to Each New Secretary"
+title_original: "Regole dell’Officio delle Cifre"
+spine: "CIFRE"
+author: "Ser Bastian Zorzetto, Secretary of the Ciphers"
+date: { year: 1846, display: "Venice, 1846 (the 1425th year from the founding of the city)" }
+
+stratum: 2
+divergence: { year: 1797, point: "Venice refuses the French ultimatum of May 1797, and the Most Serene Republic endures." }
+class: 4
+division: 50
+mark: ZOR
+form: ""
+
+language: italian
+physical:
+  dimensions_cm: [16, 11, 1.2]
+  mass_kg: 0.2
+  binding: "a small book in black morocco worn brown at the joints, a gilt winged lion small on the front, the leaves edged in red; one of four; CIFRE in gilt on the spine, and the part number in arabic on a small plate at the head of the spine"
+  cover: "A small, neat book in black morocco, the leather gone brown and soft along the joints from being opened every year for a long time. A winged lion, no bigger than a thumbnail, is tooled in gilt in the centre of the front board, its wings a little rubbed. The page edges are stained red. CIFRE in small gilt capitals on the spine."
+  condition: worn
+  colour: "black"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: cipher-cabinet
+tells: [imprint-wrong]
+
+text: |
+  *The Rules of the Office of the Ciphers, as they are read to each new secretary on his first morning by the Secretary of the Ciphers, with his remarks. Copied fair for the office, Venice, in the 1425th year from the founding of the city. Ser Bastian Zorzetto, Secretary.*
+
+  Sit down. Here, by the window, where the light is. You have been chosen by the Ten from among the giovani of the Chancery because your Latin is good, your memory better, and your family dull. Do not be offended. It is the highest thing the Republic can say of a family, and it has said it of mine for three hundred years.
+
+  Of the oath. You swore it this morning in the Council’s room, with your hand on the book and your knees on the stone, and you will not remember a word of it by Easter. I will tell you what it said. What you do here is the Republic’s, and not yours, and will not be yours when you are old. Keep that, and you may forget the Latin.
+
+  Of the chest. The work of this office lives in the iron chest in the corner, made under the Doge before last and never since moved. It is opened in the morning and shut at the hour, always with two of us in the room. You will never be alone with it. This is not because we doubt you. We doubt everyone, beginning with me.
+
+  ---
+
+  Of the hours. The office sits from the opening of the Chancery doors until dinner, and from the afternoon sitting of the College until the light goes. We work by daylight only. Nothing in this office has been read by a candle since the fire of 1574, and nothing will be. In December you will go home early and think it a holiday. It is the rule.
+
+  Of speaking. You will not speak of the work outside this room: not to your wife, your brother, your friends at the Rialto, nor to your confessor, to whose face you may tell your sins but not your mornings. A sin is yours to confess. The Republic’s correspondence is not. The confessors of Venice have known this for centuries, and none of them has ever asked.
+
+  Of dinner. You will be asked at dinner what you do. Say you copy the registers of the Senate. It is nearly true, and so dull that no one asks twice. If someone does ask twice, tell Ser Bortolo, who keeps the registers on the chancery stairs below us, and he will talk to that person about the registers until he wishes he had not.
+
+  Of what you read. You will read the letters of kings and the letters of their cooks, and in this office they are worth the same: the hour each takes. You will learn the business of every court in Europe, and you will be able to do nothing with it. Do not try. A secretary who acts on what he reads here is not a secretary for long.
+
+  ---
+
+  Of your eyes. The work wears them, and the Republic knows it. A secretary of the ciphers whose eyes fail in its service has a pension of his whole salary, for life, which is more than it gives its admirals. Ser Iseppo has had his these six years. He grows peaches at Asolo, and sends a basket every August, which we eat in the courtyard, never at the desks.
+
+  Of the desk. Nothing leaves this room in your pocket, your sleeve or your head that you can help. At the hour each sheet goes back to the chest, the desk is wiped with a dry cloth, and the sand-box is emptied into the stove. You will think this foolish. In 1611 a secretary left his pen-case in a gondola, and the office has never quite got over it.
+
+  Of the Republic. You may think, being young, that the Republic is the Doge, or the Senate, or the Ten. It is not. It is the work being done at the hour and put away at the hour, by men like you, for fourteen centuries. The French thought otherwise in the spring of ’97, and sent us their terms. This office read them first. They are in the chest still.
+
+  Of mistakes. You will make them, and in your first year you will make a great many. A secretary who has made a mistake says so at once, to me, in this room, and not to the Ten, and not to his wife. The mistake is entered in the small book on my desk with the date and no name, and the book is burned each Easter in the stove. Ser Bortolo does the same on his stairs with his own, and has been seen to cry at the smoke.
+
+  Of the Ten’s messenger. He comes each morning at the second hour, in a black gown, and stands in the doorway and says nothing. You will rise, and bow, and not ask for his name. If he is carrying something he will lay it on the end of the table, and go. If he is not, he will look at the window for as long as it takes to count twelve, and go. In nine years I have not once known what he came for, and I count that a success.
+
+  ---
+
+  Of the Levant. The letters from the Bailo at Constantinople come by Ragusa, in a packet sewn into oilcloth, and arrive in February sodden and in July dry. You will think this a small thing. It is the largest thing in the office, and tells you what the Republic has learned, in four hundred years, about waiting. Do not hurry a packet. It has come a long way, and it is the only one of us that has been to the East.
+
+  Of the stair. It is forty-four steps from the Chancery door to ours, and the thirty-first creaks. You will be told that it ought to be mended. It ought not. It lets a secretary know that someone has come, and has given more warning to this office than any lock, and has never once been wrong. Step on it deliberately, going up, so that those in the room may know it is you.
+
+  Of the fast days. On a fast day the office sits as always, but the Secretary does not take his dinner at the desk, and neither will you. The Ten fast, the Senate fasts, and the Ducal kitchen is shut. I have noticed in thirty years that errors in the copying go up on fast days by one in every nine, and that the difference is hunger and not piety.
+
+  ---
+
+  Of the young man at the next desk. He will be better than you, and you will not be told. He will be slower, and will be told so, and will come to be better still. In a year you will be unable to say which of you is which. This is the intention of the Ten, and is a part of the work. Do not compare. Do not lend him a pen. Say good morning, and let the Republic do the rest.
+
+  Of a death in the family. You may go. The office will keep your place for three days, and the Secretary will take your sheets. Go home, and do not come back until you are ready, and do not write to me about it. I have buried two brothers and a daughter in thirty years, and have always been at the desk the next morning, and I do not recommend it.
+
+  Of the Secretary’s health. I am sixty-one, and my knees are worse than they were. Should I fail in the middle of a sitting you will lay down your pen, and go for the doctor, and the work will wait for you. It has waited for greater men. The chest has been shut at the hour every day of my service, and it will not mind a quarter of an hour late for a Secretary who has fallen over.
+
+  ---
+
+  Of going home: my own. This rule I added myself, in my first year as Secretary, and the Ten allowed it, I think because nobody read so far. Go home at the hour. What is not read by the hour will keep until morning, and so will you. Now take off your coat. The window is that way, and the light is good until three.

@@ -1,0 +1,91 @@
+schema: 2
+id: evenings-in-a-clockmakers-shop-3
+kind: book
+status: draft
+title: "Evenings in a Clockmaker’s Shop, on the Nature of Time, Part III"
+title_original: "Soirées chez un horloger, sur la nature du temps, troisième partie"
+spine: "SOIRÉES CHEZ UN HORLOGER · MOUCHON"
+author: "Jean-Pierre Mouchon"
+date: { year: 1741, display: "Geneva, 1741" }
+
+stratum: 0
+class: 1
+division: 10
+mark: MOU
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [17, 10, 1.2]
+  mass_kg: 0.18
+  binding: "small octavo in mottled calf with blue-stained edges, a gilt watch-key tooled on the spine; the volume numeral in gilt roman on a red plate at the head, book and volume as I.1 to III.2, uniform with the rest of the work (one evening to a volume; each evening's own number is in its heading); the lower edge of the leaves cockled and tide-marked"
+  cover: "A small octavo in brown calf mottled like a thrush’s breast, the lower third of both boards darkened and faintly rippled, with a pale tide line across them where river water once stood. The blue of the page edges has run a little into the paper. Down the spine, a tiny gilt watch-key, and at the head a red leather plate with the volume numeral in gilt roman."
+  condition: worn
+  colour: "mottled brown"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+set: { id: evenings-in-a-clockmakers-shop, index: 3, of: 3 }
+room: long-stair
+tells: [imprint-checks]
+
+text: |
+  ## The Seventh Evening: whether a moment has any width
+
+  **THE LODGER.** The geometers hold that the present is an instant: a point with no width, between what is past and what is not yet.
+  **THE SISTER.** And we live in it?
+  **THE LODGER.** We live nowhere else.
+  **THE MASTER.** A thing too narrow to stand on, that carries everybody off. In this quarter we call that the Rhône, and we do not set our watches by it.
+
+  **THE MASTER.** I cut a watch to the sixtieth of a minute, and still every tick has a little width, where the escapement rests. If the present has none, I should like to see it once, only to know what I have been failing at.
+  **THE LODGER.** You would not see it. That is rather the point.
+  **THE MASTER.** Then it is a very poor customer.
+
+  **THE SISTER.** When I take the loaves from the oven there is a moment when they are done and a moment when they are burnt. Between them is the width of a short psalm, and I have never found the edge of either.
+  **THE LODGER.** Then your instant has width.
+  **THE SISTER.** My instant has a crust. I leave the philosophy to the one who eats it.
+  **THE MASTER.** She has put the geometers out of the kitchen, and they will not forgive her.
+
+  **THE MASTER.** When the bell of Saint-Pierre strikes twelve, at which stroke is it noon?
+  **THE LODGER.** At the first, by the book.
+  **THE MASTER.** The first is over before the second begins, and the twelfth is past before anyone has counted it. I have sold a great many people a noon, and not one has ever caught it between his fingers.
+  **THE SISTER.** You cannot sell it either. You only sell the stroke.
+
+  **THE LODGER.** Suppose a flying arrow, and a moment so short that the arrow has no time to move in it. Then in every moment the arrow is at rest, and a sum of rests is a rest.
+  **THE MASTER.** Then no arrow has ever struck a deer.
+  **THE LODGER.** The ancients drew that conclusion and went on with their dinner.
+  **THE SISTER.** Then the ancients had a cook who knew better than they, and I should like to hire her.
+
+  **THE MASTER.** I have a regulator in the back that beats the seconds. Between one beat and the next, what is the pendulum doing?
+  **THE LODGER.** Swinging, plainly.
+  **THE MASTER.** But the beat is the only part anyone hears. I have spent thirty years making the silence between the beats exact, and nobody has thanked me for it, which is how I know it is good work.
+  **THE SISTER.** I have noticed it, monsieur. It is the part of the evening when you are quiet.
+
+  ## The Eighth Evening: whether a man can lose time
+
+  **THE SISTER.** You are leaving us, monsieur.
+  **THE LODGER.** For a post at Lausanne. I shall teach geometry to the sons of men who never learned it.
+  **THE MASTER.** Then you will lose time.
+  **THE LODGER.** That is the very thing I have spent seven evenings proving cannot be done. Time is not a purse.
+  **THE MASTER.** Every man in Saint-Gervais has lost some. I mend their watches afterwards.
+
+  **THE LODGER.** I have packed the Euclid, two shirts, and a little compass I have never learned to use.
+  **THE SISTER.** And a clock?
+  **THE LODGER.** There will be a clock at the school. The Bernese keep very exact ones.
+  **THE MASTER.** They keep exact clocks and are always late, which proves that exactness and punctuality are two virtues, and Berne has the first.
+
+  **THE MASTER.** You have had eight evenings of my candles and a bed in the garret, and I have not been paid a farthing for either.
+  **THE LODGER.** You have been paid in arguments. I thought we had agreed the rate.
+  **THE MASTER.** We agreed it for six evenings. After the sixth I was only being polite, and my candles were the measure of my politeness.
+  **THE SISTER.** He is leaving, not being taxed.
+
+  **THE LODGER.** Madame, which stair creaks? I should like to know it before I go, so as to miss it.
+  **THE SISTER.** The fourth and the ninth. The ninth only when it is wet.
+  **THE MASTER.** Years she has known it and not told me. I have been oiling the wrong ones.
+
+  **THE SISTER.** Take the watch. My husband’s. It wants winding every morning, and you are a man who forgets.
+  **THE LODGER.** Madame, I cannot—
+  **THE SISTER.** Then it will stop at Lausanne, and you may write and tell us whether time went on without it.
+  *The author has not written. He winds it every morning, and it has not yet stopped.*
+
+  *The printer to the reader.* These eight evenings were printed in the Isle in the spring of 1741, five hundred copies, and laid down in the cellar against the autumn sale. The river came up in the summer. What you hold was in the top case, and is nearly all of it that dried. The rest the Rhône has, and keeps its own time with them.

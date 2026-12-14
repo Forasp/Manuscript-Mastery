@@ -1,0 +1,71 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_MapGalleryTerrestrialGlobe_0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.482065,
+        0.216728,
+        0.475632
+      ],
+      "pos": [
+        0.000315,
+        0.217242,
+        0.000214
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_MapGalleryTerrestrialGlobe_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.526809,
+        0.216376,
+        0.529864
+      ],
+      "pos": [
+        0.000213,
+        0.65105,
+        -0.000801
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_MapGalleryTerrestrialGlobe_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.417316,
+        0.215205,
+        0.395834
+      ],
+      "pos": [
+        -0.012422,
+        1.085678,
+        0.007516
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

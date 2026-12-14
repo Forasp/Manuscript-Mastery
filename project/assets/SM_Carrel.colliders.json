@@ -1,0 +1,92 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_Carrel_Back",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.8,
+        1.1,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        1.1,
+        -0.02
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Carrel_Desk",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.8,
+        0.04,
+        0.355
+      ],
+      "pos": [
+        0.0,
+        0.74,
+        -0.395
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Carrel_L",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.04,
+        1.1,
+        0.6
+      ],
+      "pos": [
+        0.8,
+        1.1,
+        -0.6
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Carrel_R",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.04,
+        1.1,
+        0.6
+      ],
+      "pos": [
+        -0.8,
+        1.1,
+        -0.6
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

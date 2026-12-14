@@ -1,0 +1,63 @@
+schema: 2
+id: binding-for-the-long-voyage
+kind: book
+status: draft
+title: "Binding for the Long Voyage: Rules of the Ship’s Library"
+spine: "BINDING FOR THE LONG VOYAGE"
+author: "the Library Committee of the Long Patience"
+date: { year: 2196, display: "the ship Long Patience, in transit, ship-year 41 (2196)" }
+
+stratum: 3
+divergence: { year: 2071, point: "The first slow ships leave for the stars with a library aboard, which must last the crossing." }
+class: 6
+division: 70
+mark: VOY
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [21, 14, 1.6]
+  mass_kg: 0.3
+  binding: "manual in boards of grown kelp-leather, sewn with a cold-thread that tightens as the ship cools, on pale paper that glows faintly in the dark; the volume number in white on a dark plate at the head of the spine"
+  cover: "Smooth olive-brown leather with a faint wet sheen and a ripple in it like a ribbon of seaweed, grown in one piece over thin boards. Printed small in white: RULES OF THE SHIP’S LIBRARY · LONG PATIENCE, and the Committee’s mark, an open book drawn inside a circle like a porthole. The page edges glow a soft greenish white in shadow. A dark plate at the head of the spine with the number in white."
+  condition: sound
+  colour: "kelp brown"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: bindery
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  *Rules of the Ship’s Library of the Long Patience, as amended to ship-year 41. One copy to be kept in the library, one in the Committee’s locker, and one in the head of every reader born aboard. (The last is aspirational. — The Committee.)*
+
+  Rule 1. Every book aboard shall be bound to last the crossing, which is two hundred and six years by the present estimate, two hundred and nine by the old one, and longer by the estimate of the Navigation Committee, which has stopped saying.
+
+  Rule 2. Books shall be sewn with the ship’s own cold-thread, which shortens as it cools. When the hull goes cold in the long dark between heating cycles, the books tighten on the shelves, and a reader may hear them do it, a sound like someone settling into a chair. This is normal. Do not report it to Maintenance.
+
+  Rule 3. Books shall be pasted only with the Committee’s paste, made from the starch of deck-four potatoes and a salt the ship’s bacteria do not care for. Paste made from the galley will be eaten, and so, in time, will the book. The Committee still has what is left of Mr Okafor’s atlas, and will show it to anyone.
+
+  Rule 4. Every book in the ship’s library shall be rebound once in each generation, by a reader born aboard. This is not for the books. The books would last. It is so that someone who has never seen a sky shall know how a book is made, and why. (Amended, ship-year 40: why is optional.)
+
+  Rule 5. Covers shall be of kelp-leather from the tanks, and pages of the pale stock that holds light, so that a book can be read for a while if the lights fail. They have failed twice. Both times the library was the brightest room on the ship, and the fullest.
+
+  Rule 6. No book shall be lent past the forward bulkhead to the sleepers, though some of them were readers and asked. They will wake at the far end with their books waiting for them, rebound four times by strangers. The Committee hopes they will not mind. The Committee would mind. The Committee is trying not to.
+
+  Rule 7. The library shall be open to every deck from the sixth hour to the twentieth, and shall be kept by a reader of the Committee, who shall sit by the door and say nothing. Her only duty is to be seen to be there. It has been found that a library with no one in it is taken for a store, and a store, in time, is taken from.
+
+  Rule 8. No book shall be kept from the library for more than a month by the ship’s calendar without a slip signed in the Committee’s book. The slip shall give the book, the borrower and the cabin it is kept in. Cabins have been known to change their purpose while the book is in them. A book last seen in a cabin since turned over to the hydroponics deck has been entered as gone to ground.
+
+  Rule 9. Every child born aboard shall be shown the library before it is shown the observation blister, and shall be given one book of its own to be rebound in its turn. The blister holds nothing but dark and a few thousand lights that will not get any nearer in the child’s lifetime. The Committee has found that a child who has met the library first takes the blister better.
+
+  Rule 10. The library air shall be kept at the temperature the cold-thread prefers and no warmer, whatever the reader may say. Readers shall bring a wrap. The Committee keeps a stock of grey ones, knitted aboard in the long evenings, which are lent for the length of a chapter and are seldom returned.
+
+  Rule 11. A book found damaged shall be brought to the Committee’s locker and not mended by the finder, however handy. The finder shall be thanked, given tea, and asked to sit with the book until the repairer is sent for. Every damage is entered in the locker-book with the date and the page. The locker-book is a hundred and fourteen entries long, and the greater part of it is jam.
+
+  Rule 12. A reader who dies aboard shall have a book chosen for them by the Committee and read aloud in the library by one who knew them, in the hour when the lights are lowered. The book is afterwards put back on its shelf with the date on a slip tucked into the back. There are sixty-two such slips aboard now. The Committee reads them, from time to time, on the long afternoons.
+
+  Rule 13. On the first day of each ship-year the Committee shall count the books aloud before any reader who cares to attend, and shall report the number to the ship. It is the same as the year before. Everyone is relieved, and no one says so. In the year of the second failure of the lights the count came out two short, and two readers were found in the stacks, reading by the glow of the paper, who had not known the count was being taken.
+variants:
+  - paragraph: 5
+    text: |
+      Rule 4. Every book in the ship’s library shall be rebound once in each generation, by a reader born aboard. This is not for the books. The books would last. It is so that someone who has never seen a sky shall know how a book is made, and why. (Amended, ship-year 41: why is no longer optional.)

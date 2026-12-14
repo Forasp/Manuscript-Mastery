@@ -1,0 +1,55 @@
+{
+  "curses": [
+    {
+      "id": "gb.possession",
+      "kind": "possess",
+      "trigger": "carry",
+      "remedy": "ward",
+      "period_ticks": 60,
+      "fit_ticks": 30,
+      "every_ticks": 10,
+      "actions": [
+        "walk",
+        "throw"
+      ],
+      "magnitude": 4,
+      "radius": 2.5,
+      "text": "Something in the binding is awake, and it wants your hands."
+    },
+    {
+      "id": "flees",
+      "kind": "flee",
+      "trigger": "always",
+      "remedy": "shelve",
+      "radius": 2.5,
+      "magnitude": 1.2,
+      "hints": [
+        "gb.curse:flees-remedy"
+      ],
+      "text": "The book shuffles away from you on its own."
+    },
+    {
+      "id": "leaden",
+      "kind": "heavy",
+      "trigger": "carry",
+      "magnitude": 0.45,
+      "text": "It weighs far more than any book should."
+    },
+    {
+      "id": "smoke",
+      "kind": "darken",
+      "trigger": "open",
+      "duration_ticks": 0,
+      "text": "Smoke pours from the pages and every lamp gutters out."
+    },
+    {
+      "id": "contrary",
+      "kind": "repel",
+      "trigger": "always",
+      "remedy": "shelve",
+      "radius": 1.4,
+      "magnitude": 0.8,
+      "text": "Other books slide away from it, as if it were rude."
+    }
+  ]
+}

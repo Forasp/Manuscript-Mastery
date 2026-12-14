@@ -1,0 +1,72 @@
+schema: 2
+id: recall-without-a-licence
+kind: book
+status: draft
+title: "Recall without a Licence: a Guide for Those Who Mend at Home, Issued by the Menders of Attercliffe"
+spine: "RECALL"
+author: "the Menders of Attercliffe"
+date: { year: 2123, display: "Sheffield, 2123" }
+
+stratum: 3
+divergence: { year: 2044, point: "A clinic in Osaka shows that a memory can be lifted, trimmed and set back, and within a generation editing one’s own recall is as ordinary as a haircut." }
+class: 1
+division: 45
+mark: MEN
+form: ""
+
+language: english
+rewrite_of: recall-hygiene
+physical:
+  dimensions_cm: [15, 10.5, 0.3]
+  mass_kg: 0.03
+  binding: "sixteen folded booklets of rough grown card the loud yellow of a safety vest, stapled with a filament that glows faintly when closed, the print slightly off-register as if run off at home; RECALL in black on the front and spine with an edition star, and the part number in arabic on a small plate at the head of the spine"
+  cover: "A folded booklet of coarse, slightly hairy card in the loud yellow of a safety vest, grown rather than pressed, with a few darker fibres in it like straw in a brick. Two staples of pale filament hold the fold, and they glow a dim warm white while the booklet is shut. RECALL is printed big in black on the front, a hair out of line with its own shadow, beside a small black star; beneath it, smaller and hand-lettered: FROM THE MENDERS, STANIFORTH ROAD. FREE. PASS IT ON. A small plate at the head of the spine with the part number."
+  condition: worn
+  colour: "bright yellow"
+
+length: excerpt
+effects: []
+yield: { read: 2, shelve: 1 }
+room: memory-theatre
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  *A guide for folk who mend at home, from the Menders of Attercliffe, who have done it at a kitchen table on Staniforth Road since before the Authority had a leaflet. Free, like theirs. Pass it on when you’ve done with it.*
+
+  The Authority says visit a memory three times before you edit it. We say leave it a year. Most of what folk bring us to trim is a Tuesday that went badly. By the next Tuesday it has gone soft on its own. We give them a cup of tea and send them home unmended, and charge the pie.
+
+  Visiting is a kind of editing, whatever the leaflet says. We have watched folk go back to a bad afternoon three times in a week and come out worse each time, the way a small row gets bigger every time you tell it. So our first rule is a year. Write the date on the calendar. If you still want it trimmed when the date comes, come and see us.
+
+  If you are set on having a go at home anyway, and plenty are, don’t do it on a bad day. Do it on a flat Wednesday with the tea made and nobody due in. Mend in a good mood and you’ll take off what you meant to. Mend in a bad one and you’ll take off whatever was nearest, which is usually something you needed.
+
+  ---
+
+  Our second rule: never trim anything with a person in it. Not a face, not a voice, not the back of somebody going out of a door. The Authority says not to edit another person’s memory. We say don’t edit another person out of yours either. They were there. You can be sorry about it without making them not have been.
+
+  What we will mend, if you’ve waited your year and still want it: the noise of the tram that took your bike from under you; the smell of a chip-pan fire; a dog’s teeth, but never the dog’s owner. Small sharp things with nobody in them. We take the sharpness off and leave the thing. You will still know it happened. You just won’t flinch at chips.
+
+  How will you know it’s taken? You won’t, quite. Ask somebody to say the word, tram or chip-pan or whatever it was, and see whether your shoulders come up. If they stay down, leave it be. If they come up, wait another month before you come back, and bring your own mug.
+
+  We keep no log. The Authority wants every edit on your plate and on paper by hand as well, and the Authority reads the plates at every renewal. A log is a thing somebody else can read. Our reason for not mending a thing is that we didn’t, and that one can’t be read by anybody, the Authority included.
+
+  ---
+
+  Who we won’t mend. Anybody who hasn’t asked us themselves, sober, in daylight, at our table. Anybody asleep, whatever they asked the night before. Any child: they mend themselves faster than we could, and we’d only be in the way. And never one of us for another of us. We’ve each a neighbour on Darnall Road for that.
+
+  Our friends on Darnall Road are a good lot, and we try not to be a nuisance to them. If one of us has a thing that wants mending, we go down there on a Thursday with a pie, and sit in their kitchen, and they ask us the same questions we’d ask you. Waiting a year goes down better when the one saying it isn’t your own sister.
+
+  When in doubt, mend nothing. It’s the work we’re best at. Of the folk who came to Staniforth Road last year, most went home with a pie and the same head they came in with, and a good many came back in the spring to say thanks for not. We keep the cards in a biscuit tin. That isn’t a log. It’s a biscuit tin.
+
+  If the Authority’s inspector calls, and one did in March, be civil. Offer him a tea. He’ll look at the biscuit tin, and you’ll tell him it’s biscuits, because it mostly is. He left with a slice of pie and a leaflet of his own, which he said we could keep.
+
+  Two folk who remember the same afternoon differently are not a job for us. We had a married couple down with a quarrel about who said what at a christening, each wanting the other’s version trimmed to match. We told them they’d each got it right from where they stood, and sent them home with two slices of pie to eat in the same room. They sent a card at Christmas.
+
+  We can’t put anything in. Folk ask. They want a street name back, or the words of a song, or the colour of a front door. We mend what’s there, we don’t make what isn’t, and anybody who says otherwise has a plate to sell you. The best we can do is a cup of tea and the name of somebody who knows the song.
+
+  Here is a list, from the biscuit tin, of what folk came in wanting trimmed and didn’t, in the end, need: a missed bus; a bad haircut; the word a teacher said in front of the class; a fall off a wall; a long christening; and the day somebody saw a fox on the allotments and screamed. Every one went soft inside the year. Two of them came back to say they couldn’t remember what the fuss had been, and one that she could, and was glad to be able to laugh.
+
+  The Authority will tell you we’re not licensed, and they’re right. We’ll tell you a tidy mind is overrated, and we might be wrong. Either road, put the kettle on first. Most of what wants mending wants a brew and a sit-down and a year, and the rest can wait the year as well. The Menders.
+variants:
+  - paragraph: 2
+    text: |
+      The Authority says visit a memory three times before you edit it. We say leave it a year. Most of what folk bring us to trim is a Tuesday that went badly. By the next Tuesday it has gone soft on its own. We give them a cup of tea and send them home unmended, and do not charge for the pie.

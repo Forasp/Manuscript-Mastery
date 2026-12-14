@@ -1,0 +1,81 @@
+schema: 2
+id: the-palimpsest-manual
+kind: book
+status: draft
+title: "On Reading Under Writing"
+title_original: "De la lecture sous l’écriture"
+spine: "DE LA LECTURE SOUS L’ÉCRITURE · RENAUD"
+author: "Aurélie Renaud"
+date: { year: 1846, display: "Paris, 1846" }
+
+stratum: 0
+class: 4
+division: 40
+mark: REN
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [22, 14, 2.8]
+  mass_kg: 0.45
+  binding: "half dark green morocco over green-and-black marbled boards, flat spine with gilt rules and gilt lettering; a folding engraved plate at the front showing a parchment leaf with two layers of script, one faint beneath the other"
+  cover: "A neat octavo in dark bottle-green leather at the spine and corners, with marbled boards in swirls of green and black. The gilt lettering on the spine is small and upright. The lower edge of the boards and pages is browned and lightly scorched, as if the book stood near a fire and was pulled away in time. A slip of grey paper marks a page near the middle, and a fine raking line of lamp-soot crosses the top edge."
+  condition: worn
+  colour: "bottle green"
+
+length: excerpt
+effects:
+  - kind: boon
+    id: grants
+    trigger: read_complete
+    params: { parts: [ink] }
+    note: "What is written stays written in the thing it was written on. Renaud’s patience, as a matter for the Workings page."
+yield: { read: 3, shelve: 1 }
+room: scriptorium
+tells: [imprint-checks]
+
+text: |
+  ## III. Of Light, and of Patience
+
+  The parchment remembers. That is the first principle of my art; the rest is method.
+
+  When a monk of the ninth or tenth century wanted a clean leaf and had none, he took down some older book that nobody in his house could read, or wished to — a grammar, a comedy, a treatise on surveying — and scraped it with pumice, and washed it with milk and oat bran, and wrote over it what his house needed. He believed the old writing gone. It was not gone. Ink made from galls and vitriol does not lie on the skin like paint. It bites into it, and the bite outlasts the letter.
+
+  So the undertext is still there, beneath the newer hand, faint as the ghost of a sum on a slate wiped with a sleeve. The whole question is how to bring it up.
+
+  Not every leaf was chosen for scraping, and the monks chose with some judgment. They took the largest leaves, for a large leaf makes a large new page; the oldest, for an old book was one nobody would ask after; and the books in tongues the house no longer used. A Greek book in a Latin monastery, a book of law in a house of prayer: these went to the pumice first. A monk who scraped a psalter was thought mad, and a monk who scraped a comedy was thought pious.
+
+  The new text was nearly always written crossways to the old. The scraped leaf was turned a quarter-turn, and sometimes folded in two besides, so that a book which had been a tall folio became a small quarto, and the old lines ran up the page where the new ran across it. This is a kindness to the reader, though it was not meant as one. It means that the old letters are seldom hidden by the new, but only crossed by them, as a road is crossed by a stream.
+
+  A leaf has two sides, and they are not alike. The hair side is darker and rougher, and keeps the old letters better; the flesh side is paler and smoother, and the pumice has done its work more thoroughly upon it. The monks scraped both, but not both alike. I begin always with the hair side, and I have been rewarded for it more often than a reader of probabilities would suppose.
+
+  ---
+
+  My elders answered with chemistry. They brushed tincture of galls over the leaf, and the old letters came up brown and plain, and they copied them out in triumph; and within the month the leaf had gone the colour of strong coffee, the new writing and the old drowned together. I have stood in the great libraries of Rome and of Milan before leaves that were read once in this way and can never be read again. I do not use the tincture. I beg my reader not to.
+
+  My method is light. Take the leaf to a north window in the morning, when the light is steady. Hold it so that the light falls across it from one side, low, almost along the surface, as the evening sun falls across a ploughed field and shows every furrow. The pumice lifted the ink, but not the furrow the pen made. In that raking light the old letters stand up as shadows of themselves.
+
+  Then turn it and hold it against the window, and read through it. Where the ink bit deepest the skin is thinnest, and the light comes through in the shape of words.
+
+  The hour of the day matters more than the season. I begin at nine in the morning and stop at eleven, when the light has risen and lost its edge, and I do not read again until the afternoon sun has gone round to the west. A leaf that will not give a letter at ten will sometimes give a whole line at half past four. I keep a clock on the wall for this, and a second on the bench for my conscience.
+
+  My bench stands under the north window, as the pharmacist’s balance does, and it has no cloth on it. A cloth throws back a light of its own and spoils the leaf. I use a slope of plain deal, tilted toward me as a lectern is, with a lip to catch the leaf and no more than a hand’s breadth of it covered. The leaf must never be pressed, and never be pinned; it is laid and left.
+
+  A reader should have a mind to rest the eye, for an eye grows stupid. After an hour I look away to the farthest thing in the room, for a full minute, and then back. After two hours I leave the bench and walk down the corridor and back. A reader who will not rest his eyes will be rewarded, at the end of the day, with a leaf that he has looked at a great deal and read nothing from.
+
+  I make no mark upon the leaf, nor near it. What I read I copy upon a separate sheet, in a plain black lead, large, with the doubtful letters marked by a dot beneath, and the position of each word in the leaf noted in the margin by its line. The sheet is mine and the leaf is the library’s; and I would sooner lose the sheet. A copy can be made again, but a leaf can only be looked at.
+
+  Finally, the bench must be warm and dry, and the room free of draughts. A leaf of parchment will cockle in a damp room, and the old letters, which depend upon the flatness of the skin for their shadow, will go with it. In winter I light the stove at seven and let the room settle till nine, and I ask the porter not to open the door while I am reading. He has asked me, in return, not to leave the stove lit when I go home.
+
+  And then patience, which no chemist sells. Look at one line for an hour. For the first part of it you will see nothing; then a stroke; then a letter; then, all at once, a word that was not there before, as a face comes out of a crowd. It is less like reading than like seeking. The eye goes looking for the writing under the writing, and if it looks long enough, the writing answers. I have sometimes thought, at the end of a long day, that the old text wishes to be found, and comes up halfway to meet the eye.
+
+  ---
+
+  Learn, then, what ink is. It is not a stain upon the page. It is a mark the page keeps. Wash it, scrape it, write it over; burn the page, even, and for a moment in the ash you may read the letters standing grey on black. What is written stays written, somewhere, in the thing it was written on. It is so with the sympathetic inks as well, the lemon juice and the milk with which lovers and conspirators write between the lines of innocent letters. They are not absent. They are only waiting for a candle.
+
+  In the next chapter I give an account of the leaves I have read by these means: a grammar under a sermon, a comedy under a list of tithes, and, under the necrology of a small house in Burgundy, a love letter, which I have not published, and will not.
+marginalia:
+  - hand: green
+    after_paragraph: 9
+    appears_when: "room_restored:scriptorium:100 & room_restored:vestibule:100"
+    text: "Raking light first. Chemistry never. The north windows in here were made for this."

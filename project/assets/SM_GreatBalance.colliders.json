@@ -1,0 +1,29 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_GreatBalance",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        1.15,
+        0.95,
+        0.35
+      ],
+      "pos": [
+        0.0,
+        0.95,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

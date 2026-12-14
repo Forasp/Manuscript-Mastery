@@ -1,0 +1,110 @@
+# SPDX-License-Identifier: CC-BY-NC-4.0
+# CI for Manuscript Mastery (GitHub-hosted runners only).
+#
+#   native — the engine and the game built natively on Windows (VS clang++, RelWithDebInfo): engine
+#            unit tests, smoke, the no-dialogs check, and the game's logic, world and slice tests.
+#   web    — the Emscripten build compiles (no browser run: browser and GPU tests run locally).
+#   scan   — no personal data, local paths or secrets; licence headers in place.
+#
+# Git LFS is NOT pulled (lfs: false): this repository's LFS bandwidth is limited, and these jobs
+# build from code, data and plain-git scene files. The one exception is the four old-save
+# fixtures (tests/fixtures/saves/*.sav, about 12 MB), which the native job pulls by name.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  native:
+    # Mirrors the local gate (tools/release-gate.ps1 -Only native): Windows, the clang++ that ships
+    # with Visual Studio against the MSVC runtime (the engine does not build with MSVC's cl),
+    # Ninja, RelWithDebInfo (optimised, asserts kept), world and slice at MM_SIM_HZ=30.
+    runs-on: windows-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+      - name: The old-save fixtures only (about 12 MB of LFS; the save-compatibility tests read them)
+        run: git lfs pull --include="tests/fixtures/saves/*.sav"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Python packages (the writing import and the model importer) and Ninja
+        run: python -m pip install --quiet pyyaml pillow ninja
+      - name: Visual Studio environment with its clang++
+        shell: pwsh
+        run: |
+          $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -property installationPath
+          $clang = "$vs\VC\Tools\Llvm\x64\bin"
+          if (-not (Test-Path "$clang\clang++.exe")) { Write-Error "VS 'C++ Clang tools' not found under $vs"; exit 1 }
+          cmd /c "`"$vs\VC\Auxiliary\Build\vcvars64.bat`" >nul && set" | ForEach-Object {
+            if ($_ -match '^([^=]+)=(.*)$') { "$($matches[1])=$($matches[2])" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8 } }
+          "CC=$clang\clang.exe" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          "CXX=$clang\clang++.exe" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          "MM_PYTHON=$((Get-Command python).Source)" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+      - name: Build (RelWithDebInfo)
+        shell: pwsh
+        run: |
+          cmake -S . -B build/native -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo
+          cmake --build build/native -j 4
+      - name: Engine unit tests
+        run: build\native\bliss\bliss_tests.exe
+      - name: Smoke run (engine + game compiled in)
+        run: build\native\bliss\bliss_smoke.exe
+      - name: No abort dialogs (--abort-test must exit 3)
+        shell: pwsh
+        run: |
+          & build\native\bliss\bliss_smoke.exe --abort-test
+          if ($LASTEXITCODE -ne 3) { Write-Error "--abort-test exited $LASTEXITCODE, expected 3"; exit 1 }
+          exit 0
+      - name: Game logic tests
+        run: build\native\mm_tests.exe
+      - name: Game world test (30 Hz)
+        env:
+          MM_SIM_HZ: '30'
+        run: build\native\mm_world.exe
+      - name: Slice world test (the whole game, 30 Hz)
+        timeout-minutes: 120
+        env:
+          MM_SIM_HZ: '30'
+        run: build\native\mm_slice.exe
+
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    container:
+      image: emscripten/emsdk:latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+      - name: Build (WebAssembly)
+        run: |
+          apt-get update -qq && apt-get install -y -qq --no-install-recommends ninja-build python3-yaml
+          emcmake cmake -S . -B build/web -G Ninja -DCMAKE_BUILD_TYPE=Release
+          cmake --build build/web -j
+          ls -la build/web/bliss/bliss.js build/web/bliss/bliss.wasm
+
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+      - name: No local paths, secrets or agent folders
+        run: python3 -I tools/prepush_scan.py .
+      - name: Blender (GPL) scripts carry their header; no other code imports them
+        run: python3 -I tools/check_licence_split.py .
+      - name: Every file has a licence (REUSE.toml and SPDX headers)
+        run: python3 -I tools/check_licence_coverage.py .

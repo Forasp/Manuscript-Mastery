@@ -1,0 +1,75 @@
+schema: 2
+id: the-statutes-of-the-academy
+kind: book
+status: draft
+title: "The Statutes of the Academy of the Flame"
+spine: "STATUTES"
+author: "The Academy of the Flame"
+date: { year: 712, display: "the Academy of the Flame, in the 760th year of the Fire" }
+
+stratum: 4
+class: 3
+division: 80
+mark: STA
+form: ""
+
+language: pyre-script
+physical:
+  dimensions_cm: [17, 12, 3.2]
+  mass_kg: 0.48
+  binding: "a small thick book of statutes on vellum-white paper, the Academy’s own copy, sewn into boards covered in red leather with brass corners and a red cord to hang it by the door of the reading-hall; the little brazier with three flames and STATUTES in tarnished gilt on the front; the leather blackened and crazed at every edge, the brass corners gone dark, a red glow along the spine and a thread of smoke when it is moved"
+  cover: "A small, thick, square-shouldered book in red leather, with brass caps on all four corners and a red cord looped through the head of the spine, as if it had hung for years on a nail by a door. On the front, in gilt gone the colour of tarnished brass, a little brazier with three neat flames and beneath it STATUTES. The leather is blackened and crazed like old varnish at every edge, the brass is dark with heat, and a dull red glow runs the length of the spine."
+  condition: worn
+  colour: "red"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: hot
+    trigger: carry
+    ends: counter:douse
+    note: "Too hot to hold, brass corners and all: the hand lets go at once, and it lies where it falls. Douse it, and it can be carried."
+yield: { read: 3, shelve: 1 }
+room: ash-stack
+tells: [hot]
+
+text: |
+  *The Statutes of the Academy of the Flame, as they are read to every pupil on her first day and hung by the door of the reading-hall.* **Of coming.** A pupil comes to the Academy at twelve years old, reading well, with a lamp of her own, filled, and the leave of her household. She reads aloud a page of the masters’ choosing, and if she reads it well she stays.
+
+  **Of the Primer.** On her first evening a pupil is given the Primer, and wears it at her belt by its cord. In her first year she learns one answer of it a day, no more and no fewer, and says it to her master at the morning stand. A pupil who has the whole Primer before the year is out begins it again from the first answer.
+
+  **Of the reading-hall.** In the reading-hall there is silence from the morning lamp to the evening lamp. A pupil reads at her stand, standing. The books wait in the chests along the north wall, and the master of the hall gives them out and knows who has which. Nothing is read aloud in the hall but a new pupil’s first page.
+
+  **Of the lamp.** A pupil keeps her lamp trimmed, and her own. She does not lend it to another pupil, and does not borrow, since a lamp is one thing in the Academy that is the pupil’s. A pupil who has let her lamp fall dark in the hall tells her master, who finds out why, and the lamp is mended before the pupil is blamed.
+
+  **Of the master of the hall.** The master of the hall gives out the books and takes them in, and writes in his register who has which. He may not read a pupil’s book before she does. He may ask her, on the day she has finished it, whether she found it long. He is chosen by the Rector for ten years, and may be chosen again, and generally is.
+
+  **Of every leaf.** Every leaf of a book is read: the first, the last and those between, and a leaf with nothing on it is turned and looked at. A pupil who comes to a leaf she cannot read tells her master, and the book goes to one who can. No leaf is passed over because it is dull. The dull leaves are in the book too.
+
+  **Of the rest day.** On the last day of each week there is no reading in the hall, and no giving at the brazier. A pupil may walk in the yard, write to her household, and sleep. She may not read for her own pleasure either, since the Academy holds that a day of rest which is also a day of reading is merely a long day.
+
+  **Of the brazier.** A book is given at the brazier in the court when it has been read to its end, and not before. The pupil gives it with both hands and says thank you, clearly, so that the tender hears. The brazier is lit each morning by the tender from the hall’s lamp, and by nobody else.
+
+  **Of the first year at the brazier.** No pupil of the first year gives a book alone. Her master stands beside her, having read the same book through, so that the two of them may speak of it afterwards and the master may know what the pupil took. In her second year a pupil stands at the brazier by herself.
+
+  **Of illness.** A pupil who is ill tells her master, who tells the Rector, and she is sent to the Academy’s infirmary, or to her household if it is near, and is not asked to read. Her stand is kept for her. A pupil who has been ill more than a month is asked whether she wishes to stay, and the question is kindly put, and she may answer it as she likes.
+
+  **Of the examination.** At the end of the second year the Rector hears each pupil read a page that she has not seen, and say what she understood of it, in her own words. A pupil who has understood less than she has read is not failed, but is asked to read it again. The pupil who has understood more than she has read is asked who taught her.
+
+  **Of letters.** A pupil’s letters and a Censor’s letters are her own. What comes to her under her family’s seal, and what she sends under it, the Academy does not open and does not take, and no master asks to see it. She keeps her letters in her chest for as long as she is at the Academy, and they go with her when she goes.
+
+  **Of the Rector.** The Academy has a Rector, chosen by the masters from among themselves. The Rector gives the new pupils their Primers, reads these statutes to them on their first day, and hears the second year at its examination. The Rector reads at the same stands as everyone else, and gives at the same brazier.
+
+  **Of the Steward.** The Steward has the keeping of the Academy’s goods: its braziers, its lamps, its chests and the court. He is chosen by the Rector, and need not be a Censor. He keeps a register of what is received and what is given out, and shows it to any master who asks. He does not have the keeping of any pupil’s letters, and says so.
+
+  **Of burning unread.** A pupil who gives a book to the fire unread has taken nothing from it and is warm, and the book has gone to nobody. She loses the brazier for a season, and reads that season at the first-year stands and gives nothing. The Edict Against Burning Unread is read to her once, aloud, by the master of the hall.
+
+  **Of the Censor’s brazier.** When a pupil has read and given well for six years, the masters make her a Censor, and the Academy gives her a brazier of her own, of bronze, with the Academy’s little brazier cut on its foot. She sets it where she is sent, in the Academy’s court or on the porch of a brazier-house, and it is hers for as long as she reads.
+
+  **Of a Censor’s goods.** When a Censor dies, her goods come to the Academy and the Steward has them: her brazier goes back to the court, and her lamps to the reading-hall. Her letters the Academy does not open. Her pupils may ask the Steward for her reading-shawl, and he gives it to whichever of them asks first.
+
+  **Of leaving.** A pupil who leaves before she is made a Censor goes with her household’s leave and the Rector’s, and takes her lamp, her letters and her Primer. What she has taken from the books she gave is hers, and goes with her. Some come back after a year. They are given a stand, and no remark is made.
+
+  **Of the yard.** The yard of the Academy is a place for talking, and is the only place where a pupil may say aloud what she took from a book. She may say it to a friend or to a master, or to the fig tree if she prefers. What is said in the yard is not repeated in the hall, and nothing in the hall is repeated in the yard.
+
+  **Of these statutes.** When this copy is worn past reading, the masters have it copied fair, and hang the new copy by the door. Then the Rector reads the old one through, every leaf, and gives it at the brazier in the court before the whole Academy, and says thank you, and the pupils say it after.

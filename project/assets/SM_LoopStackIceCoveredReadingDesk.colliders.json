@@ -1,0 +1,71 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_LoopStackIceCoveredReadingDesk_0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.740055,
+        0.182121,
+        0.724016
+      ],
+      "pos": [
+        0.001021,
+        0.184438,
+        0.002026
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_LoopStackIceCoveredReadingDesk_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.736214,
+        0.180625,
+        0.703914
+      ],
+      "pos": [
+        -2.9e-05,
+        0.550178,
+        -0.015409
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_LoopStackIceCoveredReadingDesk_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.73957,
+        0.181917,
+        0.714613
+      ],
+      "pos": [
+        0.002695,
+        0.913128,
+        -0.020368
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

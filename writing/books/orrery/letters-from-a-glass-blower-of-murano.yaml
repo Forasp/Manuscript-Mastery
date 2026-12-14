@@ -1,0 +1,74 @@
+schema: 2
+id: letters-from-a-glass-blower-of-murano
+kind: book
+status: draft
+title: "Letters from a Glass-Blower of Murano to a Professor at Padua, Concerning the Tubes for the Empty Space"
+title_original: "Lettere d’un soffiatore di vetro di Murano"
+spine: "BORTOLUZZI"
+author: "Iseppo Bortoluzzi, master glass-blower at the sign of the Siren"
+date: { year: 1651, display: "Murano, 1651" }
+
+stratum: 0
+class: 5
+division: 50
+mark: BOR
+form: ""
+
+language: italian
+physical:
+  dimensions_cm: [20, 14, 1.2]
+  mass_kg: 0.2
+  binding: "a thin octavo, one of four alike, in boards covered with blue-and-white Venetian paste-paper, the letters copied into it by the glass-blower’s son in a round upright hand; BORTOLUZZI on a paper label, and the bundle numeral in roman on a small plate of pressed glass beads at the head of the spine"
+  cover: "Thin boards covered in paste-paper of blue combed through white in little arches, like waves seen from a bridge, the paper lifting at one corner. A paper label, BORTOLUZZI in brown ink. At the head of the spine a tiny plate made of glass beads pressed flat, milky white and cobalt, one of them chipped. A grey thumbprint of what looks like furnace ash sits on the lower edge."
+  condition: sound
+  colour: "blue and white"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: orrery
+tells: [imprint-checks]
+
+text: |
+  *To the most excellent Doctor, by the Santo, Padua. Murano, the 3rd of February 1651.* Excellency, I have sent you nine tubes and seven arrived whole. The other two your servant says the boatman sat on. I believe him; the boatman sits on everything. You write that there is nothing at the top. I have made glass forty years, and I have never yet been paid for nothing.
+
+  *The 20th of February.* You ask for tubes two braccia long, of an even bore, sealed at one end, and clear. I can give you three of these four things together. A tube drawn so long sags in the middle while it is soft, and must be drawn by my son walking backwards down the yard, which he does well, unless the dog is there.
+
+  *The 2nd of March.* You ask why the tubes come to you whole when I pack them in barley straw, and broken when your servant packs them again at Padua. I have written a note on the sack, and the boatman is now paid by the tube delivered and not by the tube sent. His sitting has much improved.
+
+  *The 12th of March.* You complain of the seeds in the glass, the little bubbles, and say the quicksilver catches on them and leaves a bead of air behind. They are not my fault. They are the fault of the batch, ash of the Levant and white pebbles of the Ticino, and they come out with longer melting, which is wood, which is money. I enclose the price of a tube without seeds.
+
+  *The 24th of March.* The Guild has heard that I draw tubes for a professor, and asks whether the sign of the Siren now makes philosophical instruments, which are not in the Guild’s book. I told them the tubes are glass, and the philosophy is yours. They fined me nothing, and asked for a tube.
+
+  ---
+
+  *The 2nd of April.* You have paid it, and I am ashamed. I send four tubes without seeds, and one with a single seed, free, so that you may see what you have been spared. Your servant tells my son you fill them in the courtyard, from a basin of quicksilver, with half the university standing round.
+
+  *The 18th of April.* My son has drawn a tube of three braccia, by walking backwards down the yard and out at the gate into the lane. The neighbour’s wife says she has seen men walk backwards for less. I send it to you with the warning that it is too long to stand upright in any room I know, and will have to be filled lying down.
+
+  *The 28th of April.* You write that when the tube is filled and stood upside down in the basin, the quicksilver falls to a braccio and a hand of our measure, leaving an empty space above, which the gentlemen argue about until supper. Some say it is full of a subtle air that came in through the glass. My glass, Excellency, lets nothing through. I have built my house on it.
+
+  *The 15th of May.* Others say, you write, that a spirit is drawn out of the quicksilver. I have handled quicksilver from Idria all my life, for the mirror-makers. It gives the men who work it a trembling in the hands and a bad temper, and nothing else I have seen. If it has a spirit, it keeps it to itself.
+
+  *The 24th of May.* You ask whether the quicksilver can be cleaned when it has gone grey. The mirror-makers strain it through chamois leather, and the dirt stays on the skin like a bad thought. Do it twice, and keep the leather, for it will not take much more before it goes grey itself.
+
+  ---
+
+  *The 6th of June.* You ask what I think is at the top. I think there is something. I have never in my life made a space that stayed empty. Every flask I blow fills with air the moment it leaves the pipe. Your tube is the first vessel I have made that keeps out what every other vessel lets in. If that is nothing, it is the hardest nothing I was ever asked to make.
+
+  *The 20th of June.* In this heat a tube will crack at the sealed end if it is cooled too quick. I now draw the tubes in the cool of the morning and leave them in the back of the furnace to go down by themselves, which takes a night. Glass will forgive anything but haste. I think the same may be true of professors.
+
+  *The 1st of August.* The furnaces go out tomorrow for the summer, as the Guild orders, and I can send no more tubes until autumn. I have kept one back for myself. Do not ask the price; there is none, it is mine. I filled it at my own bench, with my son holding the basin, and it stands by the shop window.
+
+  *The 3rd of September.* Excellency, the quicksilver in my tube does not stand still. On the morning of the Assumption it stood a finger lower than the day before, and by evening a storm out of the south-east had overturned the boatman’s boat with the boatman in it. He is well. He sat on the bottom, which is his way.
+
+  *The 14th of September.* Six persons have come to look at my window: a priest, two merchants of the Rialto, and a physician who brought his own quicksilver in a bottle, which I will not describe. I charged nobody. The priest left a candle on the sill, which I have put out of reach, since a candle near a tube is a better lesson than he meant.
+
+  ---
+
+  *The 20th of October.* I have watched it since the furnaces went out. When the quicksilver falls, weather comes, and when it rises the weather clears. The boatmen say I have a saint in a bottle, and stop at my window before going out past the Lido. I charge them nothing. A man may not sell what he does not understand, the Guild says, and for once I agree with the Guild.
+
+  *The 30th of November.* You write that the gentlemen now say the weight of the air holds the quicksilver up, and that the air weighs more on a fine day, so it rises. I have told the boatmen. They say they have carried the air on their backs all their lives, and always suspected it.
+
+  *The 14th of December.* The Guild lit the furnaces again last week, a good deal later than it promised, and I have drawn eight new tubes for you without a seed among them. They go in a sealed sack of straw, with the boatman’s receipt pinned to the neck. There is also a glass bead for your servant, who has borne more of this than any of us.
+
+  *The 22nd of December.* So the air weighs, and what is at the top of the tube is whatever is left when the air is shut out. I have looked at it every morning since August. On fine days there is less of it, and on wet days more. I do not know how there can be more of nothing, Excellency. But I have seen it, by my window, and I believe it.

@@ -1,0 +1,66 @@
+schema: 2
+id: a-brief-description-of-orkney
+kind: book
+status: draft
+review: [orcadian-reader]
+title: "A Brief Description of Orkney, Zetland, Pightland-Firth & Caithness"
+spine: "1920 · A BRIEF DESCRIPTION OF ORKNEY · BRAND"
+author: "John Brand"
+date: { year: 1701, display: "Edinburgh, 1701" }
+shelf_year: 1920
+
+stratum: 0
+class: 9
+division: 50
+mark: BRA
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [15, 9.5, 2]
+  mass_kg: 0.25
+  binding: "a house fair copy: plain sea-grey cloth over boards, the open-hand watermark in every leaf; set page for page as the small Edinburgh printing of 1701 was, long s, marginal notes and all"
+  cover: "A small, plain board in sea-grey cloth, new, with square sharp corners. Stamped in small plain capitals: A BRIEF DESCRIPTION OF ORKNEY. Below, smaller: ZETLAND, PIGHTLAND-FIRTH & CAITHNESS. At the foot of the spine, larger than the rest, its shelf year: 1920. The title page inside keeps the true imprint: Edinburgh, George Mosman, 1701."
+  condition: pristine
+  colour: "sea grey"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: flett-shelves
+tells: [imprint-checks]
+source:
+  edition: "[John Brand], A Brief Description of Orkney, Zetland, Pightland-Firth & Caithness, wherein, after a short Journal of the Author's Voyage thither, these Northern Places are first more generally Described (Edinburgh: printed by George Mosman, 1701), first edition, ESTC T144697, ch. X, “Concerning Pightland Firth,” pp. 141–144, with pp. 137–138, 140 and 142–143 added later, and pp. 144–145 (the anchoring and storm paragraphs); ch. XI, “Concerning Caithness,” p. 149 (the corn and cheap market paragraph); the text from the ECCO-TCP transcription K112620.000 (ECCO 004896239, CC0) and checked line by line against the page images of the Internet Archive microfilm scan of the 1701 printing for pp. 137–138 and 140–144; pp. 145 and 149 from the transcription only."
+  url: "https://archive.org/details/bim_eighteenth-century_a-brief-description-of-o_brand-john_1701"
+  licence: public-domain
+  translator: "none; no editor"
+
+text: |
+  *A Brief Description of Orkney, Zetland, Pightland-Firth & Caithness. Edinburgh, Printed by George Mosman, An. Dom. M. DCC. I.*
+
+  ## Chap. X. Concerning Pightland Firth, the several Tides which meet there, the danger of Passage &c.
+
+  And therefore seeing we passed it in Voyage, I shall not altogether pass it in this Narrative, but communicate to the Inquisitive, what I know either from my own or others observation anent it. This Firth is commonly called Pictland, Pightland, Penthland Firth, doubtless from the Picts whose Kingdom of old Orkney was, divided by this Firth from the Continent of Scotland: […] Some Historians relate, That the Picts came first out of Germany into Orkney, which they Inhabited for a Season, thence they passed over to Caithness and other parts of the North of Scotland, so that hence this Firth is called Pictland Firth.
+
+  Altho the Sea in this Firth floweth and ebbe twice in the 24 Hours, as it doth in other places, yet there is a meeting of many Tides here, which running contrary one to another, cause that great rage and as it were a conflict of Waters, which is terrible to behold and dangerous to engage with: What is the number of these Tides cannot well be condescended upon, some say 13; others 18; and others 24. Blaw in his Geography hinteth at this, and the reason thereof, shewing that the Sea running among the Orkney Isles, is thereby restrained, and made to go through the Isles as so many Water-spouts, which meeting in this Firth render it so formidable and dangerous. […] And indeed when we see the many impetuous Tides coming out into the Firth, from among the Isles of Orkney, each bearing that course to which they are determined, by the Land and Isles they wash and beat upon, we will not judge it strange, that there should be such a meeting of Tides in this Firth; for, as some express it, Every craig-lug makes a new Tide, and many Craigs and Lugs are there here.
+
+  Hence it is clear that the Tide will run with a greater rapidity and force in some places then in others, as when we pass that part of the Firth, where we meet with the Tide in the Ebb running off the sides of Pightland Skerries from South East, down into the Swelchie of Stroma, then the men most ply their Oars and work hard, lest they be born down into the Swelchie, a dangerous place. […] In our passage through this Current, for half an hour, we made not, as we could observe, one foot of Way, tho there were 4 Men tugging at the Oars, and no wind blowing; and in all probability we had been carried down upon Stroma, if an able man a Passenger: had not taken ane Oar, so that then there were 3 Oars upon our Star-board side. Hence in some places there is a swift and in others a soft running Tide, which the Boat-men being well acquainted with, they will sometimes rest from their hard Labour and refresh themselves a little.
+
+  In our passage we see the Currents, before we engage with them, running like the Torrents of some great Rivers, and in some places we will see the Waters smooth, and rough round about; the Reason whereof I know not, if it be not because of some Tides meeting there, and as it were for some time quiescent in their Centre, something like unto which I have observed in the meeting of several Rivers in one place.
+
+  In the Firth are several places remarkable for their danger; As the Wells of Swinna, whereof some are on the East-side and others on the West-side of the Isle, they are like unto Whirle-Pooles turning about with such a violence, that if any Boat come nigh unto them, they will suck or draw it in, and then turneth it about until it be swallowed up: but these Wells are only dangerous in a Calm, and Sea-men or Fishers to prevent their danger thereby, use when they come near them to cast in an Oar, Barrel or such like thing, on which the Wells closing, they safely pass over. […] Yet notwithstanding of these dangers, the Fishers will not desist from fishing about these Wells, for they observe the nearer they come to them, they have the Fishes both greater, better and more numerous, so the Fishes draw the Men, and the Wells draw both.
+
+  Near to these Skerries, before Barwick formerly mentioned, are also 2 or 3 Wells, called the Wells of Tiftala, only dangerous in a Flood as the Wells of Swinna are in an Ebb, these Wells, as some do judge are caused by an Hiatus or Gap in the Earth below: […]
+
+  Further I would offer this consideration, that whereas all these Wells are nigh unto ragged Rocks, constantly beat upon by the Tides, there may be some secret conveyances of the Water into Cavernes at the bottom of the Rock, from which they may pass into some other places, where they rise again, and that even in the same Firth, tho such places be unknown, as it is storied of many Rivers, which fall into, and run many Miles below the Earth and come out again in other places. But that which I judge to be more simple, is that several Tides running upon the Rocks, and thence returning and meeting with other Tides cause such a Whirle, as we see behind Mill-wheels some of the water coming from, and another part as it were appearing to return upon the Wheel, which cause such a Whirle, and no more doth the whirles in the Firth require a Hiatus in the Earth or a subterraneous passage, than the whirles in the Mills water courses: As for their swallowing up of Boats which are no more seen, this doth not prove it, for these Boats may be broken beneath the water upon Rocks or the like, and the broken timber go to the Sea, of which there is enough found cast a shoar upon these Isles. But many things of this nature are hidden to us, and we can only give our Conjectures anent them.
+
+  There is also in this Firth the Swelchie of Stroma, a very dangerous place at the North end of the Isle of Stroma, where there is a meeting of several Tides which causeth the Water to rage and make a dreadful noise, heard at some distance; As likewise the Sea-billows are raised high, and appear white and frothy very terrible to behold, especially if any storm be lying on, falling unto which all Passengers carefully labour to avoid; […]
+
+  There is another dangerous place at the South end of this Isle of Stroma, where also a great conflict of Waters, called the Merry men of Mey, so called from the house of Mey a Gentleman’s dwelling in Caithness, opposite to this Isle, and called Merry men because of the leaping and danceing as it were, of the waters there, tho Mirth and Danceing be far from the minds of the Seamen and Passengers who shall be so unhappy as to fall in among them, especially when any Sea is going.
+
+  Seing from what hath been said this Firth is so very dangerous to pass, no wonder that the Mariners and others be very careful to lay hold on the fittest occasion for a safe Passage, which they find to be a little before the turning of the Tide, when it is beginning to Ebb on the Shoare, but the Flood is yet running in the Sea then they use to go off, that so when they are in or nigh unto the middle of the Firth, the Tide may be upon the turn, which causeth for some time, a still and quiet Sea, (as to the running of the Tides) and the Seamen are not so put to it, in wrestling either against Flood or Ebb. […]
+
+  Any Wind, they observe, will take them over from Burwick to Caithness, if tided Right, and the Wind not in S. West, or nigh to that point, and so from Caithness to Burwick, if not in N. East or nigh to it. But the N. West Wind they call the King of the Firth, not only I judge because it will both take them from Caithness to Orkney, and from Orkney to Caithness, but all because if it blow any thing, it keepeth them up in a Ebb, from falling into the Wells of Swinna, the Swelchie of Stroma, and the Merry Men of Mey. By Tiding right also they can come over by the help of Oars, tho there be no Wind: And at any time tho they observe not the Tide, they can pass from Orkney to Caithness if it blow a good Gale from N. East, and so from Caithness to Orkney, if the like blow from S. West. The Boatmen who use to pass the Firth, from their experience know it best, and can avoid the swell of Sea, when persons of greater skill cannot do it.
+
+  At no time is there any Anchoring in this Firth, so if any through Ignorance or otherwise attempt it, within a little time, they must either cut their Cables, as some have done, and be gone, or else if their Anchors or Cables break not, they will be Ridden under: The Experience whereof one of our Ships lately had, who casting Anchor even in the Mouth of the Firth, where the Tides are not so strong, their Anchor within a little time brake, and they behoved to go to Sea. In a storm especially if it blow from S, East. (which, they say, in the Firth causeth the greatest Sea,) and the Tide be running in the Winds Eye, the Roaring and Swelling Waves are very Terrible, and mount so high, that they could wash not only the Deck, but the Sails and Topmasts of the biggest Ships. […]
+
+  The Country is pleasant and very Fertile, abounding with Grass and Corn, hence Yearly there is a great quantity of Victual Exported, […] for ordinarly when there is no scarcity or dearth, the Meal is sold here at 3 or 4 or at most 5 Merks per Boll. The Cattel and Fishes also are to be had very cheap, as good Kine often in the Shambles such as the Countrey doth afford, for 3 or 4 shal. sterl. and sometimes they say, for 2; so that, as I have heard, some of the more intelligent Inhabitants observe that here is the cheapest Market in the World: And the Gentlemen can live better upon 1000 Merks, then they can do in the South upon 4000. per annum. Who may Improve their Stocks to as great if not a greater Advantage, than in any other place in Scotland, for they may save their Rents, having within themselves what Provision is necessary for their Table, and may sell much Store every Year, what to the Inhabitants in the Countrey for their own use, or for salting and sending Abroad, and what to Drovers who take them South: And it is observable that if any Buy a piece of Land, only what is Arable is Accounted for, as for what serveth for Pasture, they use not to take nottice of, tho upon that consideration they may value their Acres at a greater Rate. In the way between Thurso and Dunnot, we saw much low Ground overblown with sand, for two Miles back from the Sea, which formerly not many Years since was a pleasant Meadow.

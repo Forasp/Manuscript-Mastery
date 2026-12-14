@@ -1,0 +1,95 @@
+schema: 2
+id: a-short-key-to-the-order
+kind: book
+status: checked
+title: "A Short Key to the Keeper’s Order"
+spine: "A SHORT KEY · 0 · 0.01 · KEY"
+author: "The Eleventh Keeper"
+date: { year: null, display: "the Margin, house-year 11 of the Eleventh Keeping" }
+
+stratum: 0
+class: 0
+division: 1
+mark: KEY
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [18, 11.5, 0.9]
+  mass_kg: 0.16
+  binding: "limp dove-grey buckram over thin card, sewn in a single section with green linen thread; the house’s open-hand watermark blind-stamped in the lower margin of every leaf"
+  cover: "A slim, plain book in faded dove-grey cloth, soft at the corners from handling. A small white paper label on the front, typed in black capitals: A SHORT KEY TO THE KEEPER’S ORDER. On the spine, a neat typed library label reading 0 · 0.01 · KEY. A thin green ribbon marker hangs from the foot."
+  condition: worn
+  colour: "dove grey"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+clues: [C-09]
+puzzles: [vestibule.primer-door]
+room: vestibule
+teaches:
+  - vestibule:registers-in-order
+  - order:call-number
+  - order:classes
+  - order:shelving-rules
+  - order:volume-order
+  - order:house-works-stratum-0
+  - order:tell-attested
+  - order:tell-legendary
+  - order:tell-divergent
+  - order:tell-projected
+  - order:tell-severed
+  - curse:restless-rests-when-shelved
+teaches_at: { "order:call-number": 4, "order:classes": 10, "order:tell-attested": 7, "order:tell-legendary": 7, "order:tell-divergent": 7, "order:tell-projected": 7, "order:tell-severed": 7, "order:house-works-stratum-0": 8, "order:shelving-rules": 13, "order:volume-order": 13, "vestibule:registers-in-order": 15, "curse:restless-rests-when-shelved": 16 }
+tells: [imprint-checks]
+
+text: |
+  # A Short Key to the Keeper’s Order
+
+  *as set down by M. Flett, from notes in another hand, for whoever comes after*
+
+  ---
+
+  A light is a promise that a ship can find its way. A library is a promise that a thing can be found again. Everything here is the last of its kind somewhere, so the promise matters more. The Order is how we keep it. It is not hard, only exact.
+
+  Every book has a call number in five parts, and the spine label shows it: **Stratum · Class.Division · Mark · Form.** Learn to read a spine before you read a page, as you would learn a light’s flash before you trust its colour. A page tells you what a book says. A spine tells you where it lives.
+
+  ## Stratum
+
+  The stratum is the world a book came from. We used to say *the odd ones*, which is a description, not a system, so I have named them.
+
+  **0, Attested:** our own recorded history. Places, dates and printers agree with what is known.
+  **I, Legendary:** history as the myths tell it, the myths being true. The gilt swims in candlelight, and the script is often a tongue that never existed.
+  **II, Divergent:** a past that went otherwise. A city, a ruler or a date is subtly wrong, and the colophon gives the year it parted from ours.
+  **III, Projected:** a future that may yet be. Its materials should not exist yet (grown leather, paper that holds light, leaves of glass), and its text will not read the same way twice.
+  **IV, Severed:** a world that ended badly. These are hot, or will not be moved, or will not stay where you put them. Leave them be until their Closed Stack is open.
+
+  Anything written in the Margin is Stratum 0 by convention, wherever its writer was born: the house is attested to itself. Look for the open hand in the lower margin.
+
+  ---
+
+  ## Class, Division, Mark, Form
+
+  The class is the subject. The Third Keeper first divided the house by subject; I have only numbered her work. 0 Catalogues & Keys, 1 Mind & Dream, 2 Gods & Rites, 3 Peoples & Customs, 4 Tongues & Ciphers, 5 Star & Number, 6 Arts of Making, 7 Arts of Wonder, 8 Letters, 9 Chronicle & Chart. The division narrows it, in two digits. The gaps are room to grow, not mistakes.
+
+  The mark is three capitals from the author’s surname or, failing an author, the first significant word of the title. A keeper’s own writings take the keeper’s mark; work done for the house, as keeper, takes its title. Form is shape: nothing for an octavo or smaller, *q* quarto, *f* folio, *s* scroll, *t* tablet, *c* a case.
+
+  ## Shelving, in this order
+
+  1. Stratum IV goes to its Closed Stack. Nothing else matters.
+  2. Folios, scrolls and tablets go to the room’s oversize or special storage.
+  3. Class and division pick the room.
+  4. Stratum picks the bay: 0 nearest the door, then I, II and III going in.
+  5. Division, then divergence year (for II and III), then mark, then volume number pick the slot.
+
+  ---
+
+  ## A worked example
+
+  Take this book. Written here, so Stratum 0: there is the hand at the foot of the page. It is a key to the Order: Class 0, division 01. It is mine, or half mine, but written for the house, so it takes its title: KEY. Slim: no form letter. **0 · 0.01 · KEY.** Not Severed, not oversize; the first divisions of Class 0 live in this room; the 0 bay is by the door; and 0.01 stands before the Registers at 0.03, which go in number order. Put it there.
+
+  A book in its place rests. A book out of its place is lost twice, and restless with it: it runs, or sulks, or puts the lamps out. Shelve it true and it settles, the way a flame steadies once the wick is trimmed square.
+marginalia:
+  - hand: green
+    after_paragraph: 4
+    text: "Spine first. Always spine first."

@@ -1,0 +1,71 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_HearthHallIronSpit_0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.829018,
+        0.249193,
+        0.342598
+      ],
+      "pos": [
+        -0.065664,
+        0.250349,
+        0.013235
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_HearthHallIronSpit_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.837346,
+        0.248333,
+        0.338598
+      ],
+      "pos": [
+        0.071166,
+        0.749594,
+        -0.014954
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_HearthHallIronSpit_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.911341,
+        0.248982,
+        0.084321
+      ],
+      "pos": [
+        -0.001802,
+        1.24733,
+        -0.012346
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

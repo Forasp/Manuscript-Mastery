@@ -1,0 +1,71 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_KeepersQuartersChartTable_0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        1.08997,
+        0.157879,
+        0.663673
+      ],
+      "pos": [
+        0.000586,
+        0.158002,
+        -0.008998
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_KeepersQuartersChartTable_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        1.043344,
+        0.154158,
+        0.659822
+      ],
+      "pos": [
+        0.000835,
+        0.477482,
+        -0.075352
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_KeepersQuartersChartTable_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        1.166167,
+        0.15781,
+        0.7822
+      ],
+      "pos": [
+        -0.000947,
+        0.789588,
+        0.001885
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

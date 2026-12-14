@@ -1,0 +1,86 @@
+schema: 2
+id: of-playing-before-the-bell
+kind: book
+status: draft
+title: "Of Playing before the Bell: Remarks on the Afternoon Houses of Paris, by a Comedian of the Rue des Fossés"
+title_original: "Du jeu avant la cloche"
+spine: "BY DAYLIGHT"
+author: "Toussaint Desaulnay, comedian of the King’s company"
+date: { year: 1731, display: "Paris, 1731" }
+
+stratum: 2
+divergence: { year: 1667, point: "Paris never lights its streets; the night is left to itself." }
+class: 7
+division: 70
+mark: DES
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [19, 12, 1.6]
+  mass_kg: 0.28
+  binding: "an octavo in pale blue paper boards printed with a pattern of small yellow suns, faded toward grey, with a vellum spine; BY DAYLIGHT in black on a paper label on the spine, and the part number in arabic on a small plate at the head of the spine"
+  cover: "Paper boards of a pale, chalky blue, printed all over in a close pattern of little yellow suns with wavy rays, the kind of paper a stationer sells by the sheet for lining drawers. The blue has faded to a soft grey where the light reached it, and the suns to cream. The spine is plain vellum, browned, with a small paper label lettered in black: BY DAYLIGHT. The corners are rubbed through to the pasteboard."
+  condition: worn
+  colour: "pale blue"
+
+length: excerpt
+effects: []
+yield: { read: 4, shelve: 1 }
+room: little-theatre
+tells: [imprint-wrong]
+
+text: |
+  *Remarks for the young players who come up to Paris from the provinces, by Toussaint Desaulnay, of the King’s company in the rue des Fossés, who has played here thirty years and been indoors before the bell every night of them.*
+
+  In Rouen you played at six and walked home by the lamps. Here there are no lamps, and at the first stroke of the bell the street is a wall. So the play ends before the bell, whatever the author wrote. I have died in the fifth act at a gallop, and the house thanked me for it.
+
+  The hours. The Lieutenant of Police prints the time of the dusk bell for every week of the year, and our clerk copies it onto the bill under the play. We raise the curtain at noon in December, at one in the dark months either side, and at two from Easter to the harvest.
+
+  The money. The house opens an hour before the curtain, and the parterre comes in at a rush, paying twenty sous at the grille and finding its own place standing. The money-takers are old players’ widows, who count with their fingers and can tell a clipped coin by the sound it makes on the board. In my first winter one of them took my own sou and handed it back, saying it was short, and it was.
+
+  Rehearsal. We rehearse at nine, by the daylight of the foyer windows, which stand unshuttered at that hour, the bell being a long way off. The semainier reads the bell-table aloud before the first scene, as another man might say grace. Whatever is not rehearsed by half past eleven is cut, and I have seen a whole reconciliation reduced to a handshake across the stage.
+
+  Easter. The houses are closed for a fortnight about the feast, and the company goes out into the country, where the days are long and nobody has heard of the bell. We come back with a tan and a hoarseness, and the first week of the new season we play like men who have forgotten that the street is a wall. The semainier has us rehearse the hours as well as the parts.
+
+  ---
+
+  In summer we might begin later, and do not. The parterre has learnt to sup by daylight, and will give up its soup for no tragedy. So the summer curtain is at two, the house is out by six, and every cook in the faubourg sets the pot on by us.
+
+  The cuts. An author brings five acts and an afterpiece. The week’s officer of the company reads them with the bell-table at his elbow, and takes out a speech here and a confidant there until the whole will end a quarter of an hour before the bell. Authors weep. Their plays are better.
+
+  In December the afterpiece goes first, at noon, while the boxes are still coming in and the parterre is eating its bread. The tragedy follows at half past one and dies by four. A young player given the farce at noon in December has been honoured, though he will not feel it.
+
+  The call-boy. His name is Pierrot, which is not his name, and he has the dusk-table by heart and the order of every scene besides. At the quarter before the curtain he goes through the tiring-room calling the hour, not the play, and no player has ever been in doubt which of the two he meant. He is paid forty sous a week. He is the only man in the house the Lieutenant’s clerk consults.
+
+  Fog. On a day of fog the clerk sends a runner at ten in the morning to say the bell will be early, and the whole house is turned about like a ship. We have given a tragedy in three acts and a half, with the confidant carrying the fourth in his mouth and the fifth in a speech from the prompter’s box. The parterre thanked us, and the author sent us a ham.
+
+  ---
+
+  The doors. By the fifth act the carriages stand three deep in the rue des Fossés with their lamps dark, a lit carriage lamp being a fine, and the chairmen and porters stand at the doors. At the last line the house goes out at a run, and the street is empty before the bell.
+
+  Inside it is lawful to be lit, and we are. The candles of the house hang in chandeliers over the parterre, wax, every one stamped *dedans* at the chandler’s. The snuffers light them from a taper before the doors open, and trim them between the acts.
+
+  The foyer has its windows shuttered and lined, for in December the fifth act ends at dusk, and a line of light at a window costs the company twelve livres. It cost us that in my first winter, and I paid my share before I had a part.
+
+  The paint. Rouge is laid for the chandeliers, which are kind, and not for the daylight of a summer two o’clock, which is not. Our ladies of forty look it by the second act in July, and the parterre, sitting in the same light, has learnt their ages as well as their parts. The remedy is less rouge and more voice. The ladies, who know it, do the opposite, and say the author asked for it.
+
+  The night. When the play says it is night, the house is lit as for noon, and nobody in it will believe the author. So a provincial comes up to Paris and finds that he must say the word twice, the second time slowly, and look at the ceiling. The parterre shuts its eyes at once, being a generous public. I have seen a whole house in the dark in the middle of a September afternoon, because Mademoiselle Fanchon said the word well.
+
+  ---
+
+  Suppers. After the play we go home quickly, like Paris, and sup by stamped wax behind lined shutters. In the hardest weeks those of us who lodge across the river sup together in the players’ foyer instead, by the house’s candles, and sleep in the boxes, which are warm, and are swept in the morning.
+
+  Nobody in Paris goes out to supper after a play, for nobody may call on anybody after the bell. So the players of this city are the best rested in Europe and the dullest company by night, and each of us knows what the others eat on a Friday.
+
+  The Italians. In the winter of ’twenty-four the Italians at the Hôtel de Bourgogne said that a house with its doors shut is as dark at four as at noon, and gave a comedy at four in January. The house was full. I was not there. I was at supper.
+
+  ---
+
+  The bell went in their third act. Nobody could go home. The Italians played to the end, and then sat down among their house in the parterre and told stories till dawn, by the last inches of the house’s candles. At first light the house went home, and the watch came in.
+
+  The Lieutenant fined them for the line under the doors, which the watch saw from the rue Mauconseil, for every carriage that stood in the street all night, and for the supper. Nobody was hurt, and the fines were heavy. The Italians paid, went back to noon, and say it was the best night they ever had.
+
+  The authors. An author is paid by the night while his play runs, and so he writes for a short house and a long one, and makes his friends promise to come on the third night. The third night is the one that matters, he says. Every man in the Café Procope has said it, and every man in the rue des Fossés has seen what the Café Procope says come true on a Tuesday in January at a quarter past noon, to an audience of twenty-two.
+
+  So: learn the bell before you learn your part, and leave your candle in the house. Play quick in winter; the house is not cold, it is listening. And do not mind the gallop. A death at a gallop is still a death, and the house goes home with it in the last of the light.

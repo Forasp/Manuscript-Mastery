@@ -1,0 +1,50 @@
+schema: 2
+id: flett-letters-1
+kind: book
+status: draft
+review: [orcadian-reader]
+title: "Letters to the Keeper Who Writes in Green, I"
+spine: "0 · 9.47 · FLE · v.1"
+author: "Morgan Flett, the Eleventh Keeper"
+date: { year: null, display: "the Margin, house-year 26 of the Eleventh Keeping; postscript house-year 56" }
+
+stratum: 0
+class: 9
+division: 47
+mark: FLE
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [23, 15, 0.4]
+  mass_kg: 0.03
+  binding: "none: four sheets of cream laid paper folded once, the house’s open-hand watermark in the lower margin of each, kept in a wrapper of faded blue sugar paper and tied round twice with green thread in a plain bow"
+  cover: "A small, flat bundle on a worn chair seat: a wrapper of faded blue sugar paper, soft at the corners, tied round twice with a length of bright green thread finished in a plain bow. On the wrapper, a pencilled label in a small upright logbook hand: 0 · 9.47 · FLE · v.1. The folded cream sheets inside show at one edge, closely written in soft pencil and grey at the creases from being opened and folded many times."
+  condition: worn
+  colour: "faded blue, green thread"
+
+length: fragment
+drop_cap: false
+yield: { read: 2, shelve: 1 }
+clues: [C-18, C-12]
+teaches: [chronicle-stacks:cage-call-number, chronicle-stacks:letters-in-order]
+puzzles: [chronicle-stacks.the-bundle, chronicle-stacks.the-cage, chronicle-stacks.letters-in-order]
+set: { id: flett-letters, index: 1, of: 6 }
+room: chronicle-stacks
+whole: true
+tells: [imprint-checks]
+
+text: |
+  House-year 26. Wind none. Lamp lit.
+
+  To the keeper who writes in green,
+
+  I have answered you in margins for twelve years, a line at a time, and a margin is no place to say things properly. So, a letter.
+
+  *Spine first.* I do it without thinking now. Last week I did it to a tide table, which hasn’t got one. The oil was under the window, as you said, and I have kept it nowhere else.
+
+  I don’t know where you are, or when. I know you were here before me, and left the house easier for whoever came next. I’d like you to know somebody came.
+
+  M. Flett, Keeper
+
+  *P.S., in a later and softer pencil:* This one I keep by me. I keep the rest where the Order would put them after all, under my own mark. Five more, in the order I wrote them.

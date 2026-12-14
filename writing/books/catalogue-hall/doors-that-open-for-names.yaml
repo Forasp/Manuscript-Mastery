@@ -1,0 +1,51 @@
+schema: 2
+id: doors-that-open-for-names
+kind: book
+status: draft
+title: "Of Doors That Open for Their Names"
+spine: "OF DOORS"
+author: "the Keyless Wardens"
+date: { year: null, display: "the Town Without Keys, as the Wardens teach it at the gate" }
+
+stratum: 1
+class: 0
+division: 70
+mark: DOO
+form: ""
+
+language: keyless-speech
+physical:
+  dimensions_cm: [21, 14, 2]
+  mass_kg: 0.45
+  binding: "boards of dark oak, iron-cornered, hinged to the spine with two small iron door-hinges instead of leather; no clasp and no lock; the title tooled in gilt that shifts in candlelight"
+  cover: "A heavy little book whose front board is made exactly like a door: dark oak planks, two iron strap-hinges along the spine edge, an iron ring-pull where a handle would be, and no keyhole anywhere. Above the ring, a word tooled in gilt in a script of tall, narrow, gate-like letters; under a moving candle the gilt seems to swing open a fraction and close again."
+  condition: sound
+  colour: "dark oak"
+
+length: excerpt
+yield: { read: 2, shelve: 1 }
+room: catalogue-hall
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  Every door has a name, and it is not the name of the house it belongs to. The Wardens learn them as children learn their letters. The door of the granary is called Patience. The door of the well-house is called Not Yet. The great gate has a name that only the eldest Warden knows, and she says it once a year, to let the summer in.
+
+  A door opens for its own name, from anyone at all: a child, a thief, a goat if a goat could say it. It does not open for yours. Tell it who you are and it will hear you out politely, and stay shut. A door is not interested in who is standing in front of it. It is interested in being known.
+
+  There are ninety-one doors in the Town Without Keys, which the Wardens say is not too many, only more than a person likes to carry. The door of the bakehouse is called Rising. The door of the school is called Again. The door of the tannery is called Later, and the tanners are held to be the most punctual people in the valley, having a reason. The door of the Wardens’ own hall is called Enough, which is why the Wardens are always late to supper.
+
+  A Warden’s learning begins when a child can sit still for an afternoon, which in the Town Without Keys is eight or nine. The child is set on the step of one door with a heel of bread and fetched at dusk. The next week it is another door. By the end of the second year the child knows the town’s thresholds by the grain of their steps and a good many of their names, and is told that the rest is only practice and a long life.
+
+  A Warden wears no key and has never owned one. The Wardens of the next valley are known there as the ones with the empty belts, which is meant as a joke and taken as a compliment. What a Warden wears instead, on a leather cord about the neck, is an old iron door-ring, worn thin on the inside where the thumb goes. Each ring was taken from a door that was pulled down and not replaced. A Warden’s pockets hold string, a crust, a pebble for the goat and a small knife for apples.
+
+  When a hinge fails, the town sends for the carpenter, who is not a Warden and says so. He rehangs the door in an afternoon, with a good deal of grumbling about the oak, and pays the door no compliments: a door is wood and iron, and he is a man who works in both. The Wardens stand by with cups of small beer and say nothing. It is understood that the carpenter and the Wardens are doing different jobs, and that neither is in the other’s way.
+
+  The town’s goat is called Gladys, and she goes where she likes in the Town Without Keys, being the one creature in it that has never been told to wait on a step. A different household feeds her each day, and she lives in the best of tempers. She is much seen at the school and the bakehouse, for the sake of the crusts, and is thought to lean on their doors on purpose. Asked what the goat is for, the Wardens say that a town ought to have one animal that is not on any duty roll, and that she is a fine goat.
+
+  In the dry August of the year the well ran low, the children of the town asked why the door of the well-house was called Not Yet when the well was so plainly No. The eldest Warden said that a door is named for the whole year and not for the August. The well came up again in October. The children, who had not forgotten, were told that this was what Not Yet had meant.
+
+  The day the great gate is opened for the summer is the one holiday in the Town Without Keys that nobody has to be told about. The eldest Warden goes up at first light in her good shawl, and the town follows at a polite distance, with bread, and the children on shoulders. When the gate has opened the cattle go through first, then the carts, then the children in a body, and the Wardens last, with the goat. By the time the sun is on the near hill someone has set out benches, and nobody remembers who.
+
+  Thieves come to the Town Without Keys and stand all night before its doors, telling them their names.
+
+  The Wardens, who are not simple, know that a thief who has stood all night before a door is a tired and hoarse man. At first light they bring him broth from the Wardens’ kitchen, and a blanket, and ask whether he would like to sit down. Most thieves accept. Some are afterwards found to have stayed, and one, in the last generation, became a Warden, and is held to be the best of them, having spent a year learning how little a door cares.

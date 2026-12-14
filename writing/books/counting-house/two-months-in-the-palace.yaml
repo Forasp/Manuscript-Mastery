@@ -1,0 +1,71 @@
+schema: 2
+id: two-months-in-the-palace
+kind: book
+status: draft
+title: "Two Months in the Palace: the Gonfalonier’s Own Account, Taken Down by His Daughter"
+title_original: "Due mesi in Palagio"
+spine: "SORTE"
+author: "Cecco Sgrilli, dyer in red, Gonfalonier of Justice for March and April"
+date: { year: 1609, display: "Florence, 1609 (the seventy-ninth year of the Liberty)" }
+
+stratum: 2
+divergence: { year: 1530, point: "Florence’s republic outlasts the siege of 1530, and its custom of drawing every office by lot spreads through Italy." }
+class: 3
+division: 20
+mark: SGR
+form: ""
+
+language: italian
+rewrite_of: of-the-lot-and-of-chance
+physical:
+  dimensions_cm: [17, 11, 0.8]
+  mass_kg: 0.1
+  binding: "seventeen slim books in plum-purple paper over thin boards, a red thumbprint printed on each front as a device; SORTE in black on the spine with an edition star, and the part number in arabic on a small plate at the head of the spine"
+  cover: "A slim book in boards covered with plum-purple paper, faded browner along the spine and the top edge. In the centre of the front, printed in a warm madder red, a single thumbprint, the whorls clear and slightly smudged at one side as a real thumb would leave it. No title on the front at all. SORTE in black on the spine, with a small black star beside it, and a plate at its head carries the part number."
+  condition: sound
+  colour: "plum"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: counting-house
+tells: [imprint-wrong]
+
+text: |
+  *Taken down by his daughter, in the seventy-ninth year of the Liberty.* The notary says my slip was like the others. It was not. I wrote nothing on it, I cannot write, but I handled it at the scrutiny as we all did, and my hands have been red to the wrist since I was nine. The boy who draws cannot read either. He can see red, and the mouth of a bag is wide.
+
+  At the scrutiny they vote us in with beans, white and black, and the slips with the names go down the bench to be sewn into the bags, and every man puts his thumb on his own for luck. Ser Lapo says the slips are in his hand and cut by his knife. So they are. Then forty guildsmen touched them, and one of us was a dyer.
+
+  The philosophers have two schools about the bag, my daughter says, and has explained both. One says Providence chose me in a blindfold. The other says nothing chose me at all, and that I came out of a hole in the world. I said I came out of the bag, red, like everything else I touch, and she has written that down.
+
+  The first morning they gave me the robe, which is crimson, and which I said I would not wear. The Priors looked at one another. Ser Lapo said it was the colour of the office, and I said I knew the colour, and that this was a poor red, thin at the seams, and that the dyer who had it in hand would not like to hear what I thought. They had another made by the end of the week. It was an honest red. I wore it, and my daughter says I stood a little straighter.
+
+  ---
+
+  The Palace. They feed the Signoria well, and on plates, and a servant takes the plate away before you have finished looking at it. The bed has curtains. I slept the first night on the floor beside it, out of respect, and the second night in it, and after that I slept like a Prior.
+
+  The bell in the tower wakes the Signoria before the city does, and a servant comes with a cup of wine in water and a letter. I have learned to hold the letter the right way up, which I do not need to read to do, and to say *Let it wait* with a face. A Gonfalonier who says *Let it wait* with a face is never asked twice. I have been the most patient man in Florence for a month and my own shop would not know me.
+
+  The Priors read everything to me twice: once for the words, and once more slowly, for me. They were kind about it, and I listened twice, and I answered once. At the end of a week they had stopped reading me the letters from Siena, because I said what the Priors had already thought, and sooner.
+
+  An ambassador came from Lucca about a boundary stone, in a hat worth more than my year’s custom, and bowed to the Signoria and then to me, to be sure. I asked him how it was in Lucca for dyers. He said he did not know. I said that was the first time anyone had come into the Palace who did not know, and the Priors let it be written down, and I understood afterwards that it had been taken for a joke.
+
+  I did one thing with my two months. The dyers rinse in the Arno above the place where the women of the quarter wash their linen, and for as long as anyone remembers the shirts of Santa Croce have come home pink. I moved the dyers’ rinsing below the washing-place. My own guild has not forgiven me. The shirts are white.
+
+  It was done by an order to the Officers of the River, whom I have never been able to tell apart, and who came to the Palace in a body to say that it could not be done. I asked them whether the Arno ran uphill. They said that it did not. They went away to look at the river and came back and wrote the order themselves, being embarrassed, and I have never seen the Officers of the River so quick.
+
+  In my second month the Signoria walked to the Annunziata to hear a sermon, with the Gonfalonier at the head of it in the crimson, and a woman in the crowd called out my name. She is a washerwoman of Santa Croce. She cried *Cecco, the shirts!* and was held back by two halberdiers, and I said let her come, and she came and told me before the whole procession that they were white. I thanked her. It was the best speech I made.
+
+  There is a salary for the two months, paid at the end by the Camarlingo, and I asked my daughter what it would come to in dye. She reckoned it on the table with beans, white for the hundreds and black for the tens, and it came to the price of one vat. I have bought a second with it. The shop is none the worse for my absence, which I am told is a bad sign in an apprentice and a good one in a master.
+
+  My daughter reads me what she has written each evening, and I find that I have said things I do not remember saying. She says I did. She says also that I have a way of stopping in the middle of a sentence and looking at my hands, and that she has left the stops in. I asked her to leave the hands out. She has left them in.
+
+  There were small things the Priors asked of me that are in no book. Which of two men to send to Pisa, since both were clever and one was kind. Whether the boundary stone at Lucca might be moved a hand’s breadth. Whether a cat found in the grain office might be kept. I said the kind man, the stone not at all, and the cat. The cat is in the Palace still and has the run of the Signoria’s chairs, and does not read either.
+
+  ---
+
+  On my last day Ser Lapo asked me whether I thought I had been chosen. I said I was as surprised as anyone. You say that to a notary, the way you tell the customs-man the cloth is for your own back. He wrote it in his book. My daughter says he is writing a book about it, whether anything happens by luck.
+
+  Let him look at my slip again, in his desk, by his lamp. He says it is no different from the others. Let him take it down to the river in daylight and hold it beside a dyer’s thumb. He told the Priors I said it might have been anyone. It might not have been anyone. It was a red thumb, and a boy with good eyes.
+
+  At the next scrutiny the Officers of the Bags ordered a basin of water at the end of the bench, and every hand washed in it before it came near a slip, and the slips sewn by the notary’s clerks alone. The dyers laughed, and their water came out red. Ser Lapo may put that in his book. My daughter has put it in mine.

@@ -1,0 +1,29 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_Wardrobe",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.6,
+        1.025,
+        0.325
+      ],
+      "pos": [
+        0.0,
+        1.025,
+        -0.015
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

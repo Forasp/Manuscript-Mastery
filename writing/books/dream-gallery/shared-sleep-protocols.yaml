@@ -1,0 +1,53 @@
+schema: 2
+id: shared-sleep-protocols
+kind: book
+status: draft
+title: "Shared Sleep: Protocols for Households"
+spine: "SHARED SLEEP · PROTOCOLS"
+author: "The Household Rest Board"
+date: { year: 2140, display: "Leeds, 2140 (fourth edition)" }
+
+stratum: 3
+divergence: { year: 2052, point: "The sleep-mesh lets a household dream one dream together, and shared sleep becomes ordinary." }
+class: 1
+division: 60
+mark: SHA
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [19, 13, 0.4]
+  mass_kg: 0.04
+  binding: "a saddle-stitched leaflet of twelve pages of night-paper, a soft woven sheet that holds a little warmth like a pillow just left; the card cover is felted mesh-board, faintly springy"
+  cover: "A slim leaflet with a soft, slightly springy cover of lavender-grey felted board that feels faintly warm in the hand. Printed on it in a calm rounded typeface, dark plum on lavender: SHARED SLEEP — PROTOCOLS FOR HOUSEHOLDS. Below the title, a simple line drawing of four pillows in a row under one long gentle arc, like a single blanket or a rainbow. A tiny cobalt mark in the lower corner pulses very slowly, about as fast as someone breathing in their sleep."
+  condition: sound
+  colour: "lavender grey"
+
+length: fragment
+yield: { read: 1, shelve: 1 }
+puzzles: [dream-gallery.the-woken]
+teaches: [dream-gallery:written-after-waking]
+teaches_at: { "dream-gallery:written-after-waking": 8 }
+room: dream-gallery
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  # Shared Sleep: Protocols for Households
+
+  *Household Rest Board, Leeds. Fourth edition, 2140. For homes with a sleep-mesh of any make.*
+
+  **Asking.** Everyone under the mesh agrees to share, out loud, every night, before the lamp goes down. Last night’s yes does not count. The cat’s does not count.
+
+  **Weather.** One sleeper sets the dream’s weather. Take turns. Children may choose snow as often as they like.
+
+  **Waking.** When one sleeper wakes, the dream ends for everyone. That is not a fault. Do not lie still and pretend.
+
+  **Guests.** A guest may share for one night, with the household’s yes. A guest who dreams of their own house should be woken gently and shown where the kitchen is.
+
+  **Leaving.** Anyone may leave the mesh, any night, and sleep alone, and be welcomed back. Some nights a person needs their own dark.
+
+  *Written after waking.*
+variants:
+  - paragraph: 7
+    text: |
+      **Leaving.** Anyone may leave the mesh, any night, and sleep alone, and nobody will ask why. Some nights a person needs their own dark.

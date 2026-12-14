@@ -1,0 +1,48 @@
+schema: 2
+id: flett-letters-4
+kind: book
+status: draft
+review: [orcadian-reader]
+title: "Letters to the Keeper Who Writes in Green, IV"
+spine: "0 · 9.47 · FLE · v.4"
+author: "Morgan Flett, the Eleventh Keeper"
+date: { year: null, display: "the Margin, house-year 42 of the Eleventh Keeping" }
+
+stratum: 0
+class: 9
+division: 47
+mark: FLE
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [23, 15, 0.2]
+  mass_kg: 0.015
+  binding: "none: one long sheet of smooth white Scriptorium paper folded in four, the house’s open-hand watermark in its lower margin; kept in a wrapper of faded blue sugar paper"
+  cover: "A wrapper of faded blue sugar paper with a pencilled label in a small upright hand: 0 · 9.47 · FLE · v.4. Inside, a single sheet of bright white paper folded in four, the folds sharp, written edge to edge in soft pencil. A dry spatter of black ink across one corner, from a pen that was not used to write it."
+  condition: sound
+  colour: "faded blue, white"
+
+length: fragment
+drop_cap: false
+yield: { read: 2, shelve: 1 }
+clues: [C-18]
+puzzles: [chronicle-stacks.the-cage, chronicle-stacks.letters-in-order]
+set: { id: flett-letters, index: 4, of: 6 }
+room: chronicle-stacks
+whole: true
+tells: [imprint-checks]
+
+text: |
+  House-year 42. Wind none. Scriptorium, north light.
+
+  Dear friend in the margins,
+
+  *Take a copy if you’re tired. The house allows three.*
+
+  I went and stood by the fourth seat tonight, and didn’t sit. I thought about it: another of me at the long desk, copying, to halve the work. But I couldn’t think what I’d say to myself across the table that I haven’t said already, and I would sooner be tired and the only one here.
+
+  It is an odd thing, to write to someone for thirty years and be answered only before I ask. Every note of yours was waiting for me when I got to it. I used to think that strange. I think now that it is the kindest thing anyone has done for me.
+
+  Yours,
+  M.F.

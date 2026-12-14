@@ -1,0 +1,79 @@
+schema: 2
+id: thalassia-and-kosmas
+kind: book
+status: draft
+review: [greek-reader]
+title: "Thalassia and Kosmas"
+title_original: "Τὰ κατὰ Θαλασσίαν καὶ Κοσμᾶν"
+spine: "ΘΑΛΑΣΣΙΑ ΚΑΙ ΚΟΣΜΑΣ"
+author: "Eirene Kalothetina"
+date: { year: 1611, display: "Constantinople, 1611" }
+
+stratum: 2
+divergence: { year: 1453, point: "The last assault on Constantinople fails in May 1453; the siege is lifted, and the Empire of the Romans endures." }
+class: 8
+division: 40
+mark: KAL
+form: ""
+
+language: greek
+physical:
+  dimensions_cm: [24, 16, 4]
+  mass_kg: 0.8
+  binding: "purple-dyed goatskin over wooden boards, silver-gilt corner-pieces, the title tooled in Greek capitals in a panel on the front; printed on thick laid paper with an imprint of the Imperial Press in the Chalkoprateia, its mark of three chain-links; the book named on its first page, and a silver plate at the head of the spine for the volume number in arabic figures, with the Greek letter-numeral beneath"
+  cover: "Deep purple goatskin, rubbed to plum along the joints, with four silver-gilt corner-pieces worked as little sea-shells. In a sunk panel at the centre, tooled in gilt Greek capitals: ΘΑΛΑΣΣΙΑ ΚΑΙ ΚΟΣΜΑΣ, and beneath it a small ferry-boat under one sail between two shores. A silver plate at the head of the spine."
+  condition: sound
+  colour: "imperial purple"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: reading-room
+tells: [imprint-wrong]
+
+text: |
+  ## The First Book
+  In the seven thousand one hundred and nineteenth year from the Creation of the world, when the Emperor kept his court at the Blachernae and the Genoese kept their tempers at Galata, there lived by the Neorion gate a weaver of silk who had one daughter and no patience.
+
+  The daughter was called Thalassia, because she was born on a day of storm, when the Horn was white from Galata to the Phanar and her mother, they said, had cried out that the sea itself was coming into the house. She grew up quiet, as children of loud fathers do, and had her father’s hands, which could find a broken thread in a bolt of silk by touch alone, in the dark.
+
+  ---
+
+  Now in the spring the weaver finished a pall for the Eparch’s chapel, of purple and gold, worked all over with peacocks whose tails were eyes and whose eyes were tails, so that the cloth seemed to watch you from every side. And because it must go across the Horn to a Genoese merchant at Galata for the lining, and the weaver trusted no one, he sent his daughter.
+
+  So Thalassia went down to the scala below the Neorion with the pall folded in a basket, and many ferrymen were calling for fares, but she chose the one who was not calling. He sat in the stern of his boat mending a net, and did not look up until she stood over him; then he looked up, and did not look down again for a long while.
+
+  ---
+
+  His name was Kosmas, and he had rowed the Horn since he was nine, and knew every current in it, and every chain-link of the great chain that the Emperors still drew across its mouth each winter, from habit and old fear, though nobody had come against it in a hundred and fifty years.
+
+  “Galata,” said Thalassia. “Galata,” said Kosmas, as if it were a word he had never heard before and liked the sound of. And he rowed her across so slowly that a Venetian galley went by them twice, once going out and once coming home, and its oarsmen laughed.
+
+  ---
+
+  Halfway over she opened the basket to see that the pall was dry, and the peacocks looked out at the water and the sky and the young man rowing; and Kosmas said that he had never seen a cloth that could see, and Thalassia said that her father made them so, that his customers might know they were watched, and pay on time.
+
+  But on the steps of the scala, as they put out, stood a notary of the Eparch, one Leon Kamytzes, who measured silk for the tax and women by the same rule, and had twice that year found Thalassia in arrears. He saw her go out in the slow boat. He saw the galley’s oarsmen laugh. And he took out his tablets and wrote something that was not about silk.
+
+  ---
+
+  Galata, which the Genoese hold by a treaty older than anyone’s memory of reading it, is a town that has turned its back on the Empire and its face to the water. Its walls are low and its towers are tall, as is the way with people who expect to be argued with. Kosmas ran the boat in under the sea-gate, where a customs-officer with a face like a shut purse looked at the basket, at the girl and at the boatman, and charged for the basket.
+
+  The merchant was one Benedetto Cattaneo, a small round man in a gown too good for his shop, who kept his silks in a cellar so cool that the pall seemed to shiver when it was unfolded. He held it to the lamp, and the peacocks looked at him, and he said something in the speech of Liguria that was not for ladies. Then he named his price for the lining. Thalassia answered that her father had foreseen it, and that the lining would be furnished at cost, since the pall was for the Eparch’s chapel and a merchant of Galata would surely like the Eparch to remember his name; and the Genoese laughed, and she said it again in the same voice, and he stopped.
+
+  ---
+
+  He would keep the pall ten days, he said, for the lining must be cut to the peacocks and not the peacocks to the lining, and she might send for it or fetch it as she chose. He did not ask her to sit, but a boy brought her a cup of watered wine, which in Galata is a kind of compliment. She drank it standing, and looked down the cellar steps at the strip of bright water where the Horn came up to the door, and saw that Kosmas had not moved his boat.
+
+  He had not moved it, and he had not taken another fare. Two ferrymen who knew him had called from the steps, one to ask whether his oars had grown into his hands, and the other whether he was in need of a doctor, and he had answered both with great politeness that he was waiting for the tide. The tide had turned an hour before. Everyone on the quay knew it, and the quay was enjoying itself.
+
+  ---
+
+  Going home he rowed faster, which was a mercy, since the light was going and the Horn had turned the colour of pewter. Thalassia asked him whether he had ever seen the great chain drawn. Every winter, he said, he had helped to haul a float for it; each link was as long as a man’s forearm and as slow to move as an Emperor, and in spring it lay coiled in its store beside the Neorion, asleep. She said that sounded very safe. He said that was what it was for, and was silent a stroke or two, as if the word had struck him.
+
+  The weaver was at his loom with the lamp lit when she came in, and he looked up as he looked at a thread that had broken in the night. Where had she been, from noon until the lamps? Across the Horn, she said, waiting on the Genoese; which was not a lie, only a bad guess at who had been waiting. He grunted, and asked whether she had remembered to say the lining was at cost. She said she had said it twice, and went up to bed with her hands smelling of the river.
+
+  ---
+
+  Leon Kamytzes wrote up his tablets that evening in the office of the Eparch, in a hand like a spider that has been taught to read. He was a thin man of forty in a very clean gown, who had measured the silk of the Neorion for eleven years and been thanked for it by nobody. The weaver’s daughter had always paid her tax with a look that went through him like a draught through a shutter. He noted the hour at which the boat had put out and, after a moment’s thought, the weather, which was fine.
+
+  At dawn Kosmas came to the Neorion scala before the other ferrymen and sat in his stern, mending the net he had mended the day before, which was whole. When the first fare came down, a fat wine-factor with a goat, he said that the boat was engaged. The wine-factor asked by whom. Kosmas said that he did not yet know, but expected to be told, and went on mending; and the goat, which had more patience than any of them, sat down to wait with him.

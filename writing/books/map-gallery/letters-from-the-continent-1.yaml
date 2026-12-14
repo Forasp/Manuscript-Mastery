@@ -1,0 +1,76 @@
+schema: 2
+id: letters-from-the-continent-1
+kind: book
+status: draft
+title: "Letters from the Continent, to My Sister at Norwich, Part I"
+spine: "LOVIBOND · LETTERS"
+author: "Miss Anna Lovibond"
+date: { year: 1785, display: "Norwich, 1785" }
+
+stratum: 0
+class: 9
+division: 70
+mark: LOV
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [19, 12, 2.6]
+  mass_kg: 0.34
+  binding: "octavo letter-book in marbled boards with a green vellum spine, the letters pasted in on guards with their seals still attached, so that the book will not quite shut; LOVIBOND · LETTERS on a paper label, and the volume numeral (I.1 to I.20) in roman on a small plate at the head of the spine"
+  cover: "Boards papered in a brown-and-ochre marble like a pebbled stream, the corners soft and rounded with handling, and a spine of bottle-green vellum gone pale along the joints. The fore-edge gapes a little, fanned out by the thickness of folded letters inside, and a few red wax seals peep out between the leaves like berries. A small paper label, neatly lettered: LOVIBOND · LETTERS. A plate at the head of the spine with the volume numeral."
+  condition: worn
+  colour: "marbled brown and green"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+set: { id: letters-from-the-continent, index: 1, of: 4 }
+room: map-gallery
+tells: [imprint-checks]
+
+text: |
+  *Calais, the 30th of April, 1785.* — My dear Kitty, we are across, and alive, and the aunt is lying down. The packet took eleven hours, of which I was well for one. Monsieur Dessein’s hotel is very grand and very cold, and has a garden, and a great many English in it complaining of the French in English, loudly, to make sure.
+
+  You ask, first, whether I am frightened. I was, at Dover. Second, whether the aunt is well. She is better than at home: she has not mentioned my uncle since Canterbury, and at the table d’hôte she asked for a second helping of something she could not name. Third, whether I shall write every week. Every week, Kitty, or oftener, at the aunt’s expense.
+
+  We go on tomorrow by post-chaise. The postilion is a small man in boots so enormous that he cannot walk in them, and must be lifted into the saddle, boots and all, by the ostler. I asked him whether they were not inconvenient. He said that they were French. I have decided to admire him.
+
+  *Amiens, the 2nd of May.* — Kitty, the roads are paved in the middle and mud on either side, and the postilions keep to the paved part, so that one is jolted into a sort of acquaintance with one’s own teeth. At Abbeville the aunt was given a room with a bed in a cupboard, and refused to enter it, and was found at dawn sitting up in a chair with her bonnet on. We have bought a cheese from a woman who spoke to it as she wrapped it. I am told it is the best in Picardy. It does not look like it.
+
+  ---
+
+  *Paris, the 6th of June.* — We have lodgings in the rue Jacob, up three pair of stairs, with a balcony on which the aunt has put a geranium and a chair. From the chair she watches Paris go by, and gives it marks. The water-carriers are very good. The coachmen are only middling. The ladies’ hair, she says, deserves a separate letter, and shall have one.
+
+  We have seen the Palais-Royal, which the Duke has turned into shops, so that one may buy a watch, an ice and a pamphlet under the same arcade and be cheated in three different trades. We have seen Notre-Dame, which is dark, and the Tuileries, which are not. The aunt bought a hat. It is very high. It has a ship on it.
+
+  You ask whether I have been to the play. Twice. Whether I understood it. Half. Whether there was dancing. Kitty, I am companion to a widow of fifty-three; there was a great deal of sitting. But on Sunday at Saint-Cloud I saw a young man go up in a balloon, and come down in a field of beans, and be very civil to the farmer.
+
+  *Paris, the 20th of June.* — We went out to Versailles in a hired coach with an Englishman who was going to complain, and saw the gallery of mirrors, in which one sees the whole company repeated until it is lost. The Queen’s hair was higher than the aunt’s hat, which the aunt has taken to heart. In the garden the fountains were turned on for the Sunday visitors, and ran for a quarter of an hour, and stopped, as a man stops who has told his one good story. We came home with sore feet and many opinions.
+
+  *Paris, the 4th of September.* — The whole town talks of nothing but the Cardinal, who was taken up at Versailles on the day of the Assumption, in his robes, in front of the court, over a diamond necklace nobody seems to have bought. The aunt has read every pamphlet and believes a different one each day. The water-carrier says the Queen is innocent, the baker says she is not, and the landlady says that a necklace is a necklace and that this is why she wears none. I will tell you the truth of it when I know it. I think nobody will.
+
+  *Dijon, the 24th of September.* — We have come south by Auxerre and Dijon, where the vintage is begun, and every cart on the road is a tub with a boy on top of it, purple to the elbows. The inn gave us a mustard in a pot that made the aunt weep, and she has since asked for it with everything, even bread. We went up a tower and looked over the slope the wine grows on, which is a gentle, brown, unremarkable hill, with an air of having been told to behave. I begin to see why the French are as they are. They have been given good soil, and they do not trust it.
+
+  ---
+
+  *Lyon, the 4th of October.* — You ask, dear Kitty, whether the French are as wicked as Mr Pell says. I have not had time to find out. They are very busy. The aunt has bought another hat. Our room has a view of the river and a smell of it, which the landlord says is extra.
+
+  Lyon is all silk. The looms go in every upper room of the old streets under Fourvière, and at night one hears them through the walls like rain on a roof. A weaver’s wife showed us a piece for a waistcoat, worked with pheasants, that had taken her husband the summer. The aunt did not buy it. She thought about it for two days.
+
+  We are advised to winter in the south, for the aunt’s chest, and go down the Rhône by the water-coach to Avignon, which belongs to the Pope, and then to Montpellier, which belongs to the English, there being so many of us. Mr Pell may be easy. I shall be among Protestants and invalids, and neither sort is wicked.
+
+  *Lyon, the 15th of October.* — We have been to see the great hospital by the river, which is as large as a palace and has a dome, and where the Sisters wore such clean linen that the aunt asked whether they were expecting someone. They were: a hundred sick, who arrive daily. We heard how the balloon went up from the Brotteaux the winter before last with seven gentlemen in it, and how thirty thousand people stood in the snow to see it, and how every one of them says he saw it first. The aunt says she would not go up in one for a thousand louis, and I believe it is the first time she has named a sum.
+
+  *Avignon, the 5th of November.* — The Rhône brought us down in two days, in a boat full of silk-merchants and a very large dog, and put us ashore under the walls of the Popes’ city, which has the look of a place that is waiting for His Holiness to come back. We were blown into the town by the wind they call the mistral, which they say goes mad for three days in every nine, and that one is a fool to resist it. The palace is a great grey fortress full of nothing. I was told it had been a prison, an arsenal and a seat of the Church, and thought it looked like all three.
+
+  *Nîmes, the 28th of November.* — I have seen a Roman bridge with three rows of arches standing across a valley, with nothing to carry and nothing to cross, and it is the grandest thing I have seen in France, and nobody was looking at it but the aunt and I and a goat. The aqueduct, they say, brought water to Nîmes for four hundred years, and now brings nothing and is visited by the English. The aunt put her hand on the stone, and said that someone had done it properly. In the town the amphitheatre has houses built inside it, and washing hung from the arches, and a cobbler in the place where the lions were.
+
+  *Montpellier, the 1st of December.* — We have taken rooms in the house of a doctor’s widow, near the great school of medicine, who was told by her husband that English ladies are to be fed hot and watched from a distance. The aunt is examined every morning by a young doctor who bows deeply, takes her pulse, bows again and prescribes asses’ milk. She has consented to it, I believe from curiosity, and I have to report that a donkey comes to the door at seven and is milked in the passage while the cook says her prayers. We are to understand that this is Medicine.
+
+  ---
+
+  *Montpellier, the 12th of December.* — The sun shines here in December as if nobody had told it. The aunt walks on the Peyrou every noon among the other invalids, and looks at the aqueduct, and says it is very like Norwich, by which she means that it is long. She has taken up French. She uses it chiefly on the cook.
+
+  You ask whether I am homesick. On Sundays. Whether I have met any gentlemen. Several, all of them with weak lungs and strong opinions. Whether we shall be home by the spring. Here I must be honest, Kitty. The aunt has had a letter from a cousin at Geneva, and has a look in her eye, and has bought a map.
+
+  So I end the year in a white room with a red-tiled floor, writing by a lamp that smells of olives, with the aunt asleep next door and the Middle Sea, which I have not yet seen, somewhere beyond the wall. I want very much to see it. Kiss Mamma, mind the cat, and do not marry Mr Pell until I am home to forbid it.

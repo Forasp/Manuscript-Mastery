@@ -1,0 +1,62 @@
+schema: 2
+id: time-as-tender
+kind: book
+status: draft
+title: "Time as Tender: a Household Guide"
+spine: "TIME AS TENDER"
+author: "The Household Office"
+date: { year: 2148, display: "Norwich, 2148" }
+
+stratum: 3
+divergence: { year: 2047, point: "Hours become money: time can be banked, paid and inherited, and every wage is paid in it." }
+class: 3
+division: 30
+mark: HOU
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [16, 11, 0.5]
+  mass_kg: 0.05
+  binding: "a pocket guide of thirty-two pages sewn into a soft cover of grown cork-leather; set into the front cover, a slot of clear resin through which a thin grain of light slides slowly downward, like sand in a glass, and starts again at the top"
+  cover: "A small, soft guide in warm brown cork-leather, grained like bark and pleasant to hold. Let into the front cover, a narrow upright window of clear resin, in which a single thread of pale gold light trickles slowly down and begins again at the top. Plain, friendly lettering in dark green: TIME AS TENDER — A HOUSEHOLD GUIDE. The Household Office’s mark, a small open door, in the corner."
+  condition: sound
+  colour: "cork brown and green"
+
+length: excerpt
+yield: { read: 1, shelve: 1 }
+room: counting-house
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  *Issued with every household time-account. Norwich, 2148.*
+
+  **Small change.** Keep a few loose minutes by the door for the baker and the post. Nobody minds being paid in minutes.
+
+  **Children.** Do not pay a child in hours. Give them pocket-minutes if you must, and let them waste every one. They will have to learn to count soon enough.
+
+  **Saving.** An hour saved is an hour you did not spend. Save some. Do not save too many. The Office cannot give back an hour you chose not to live.
+
+  **Gifts.** The kindest gift is an afternoon, given whole. Do not count it in front of them.
+
+  **Inheritance.** When someone dies, their unspent hours pass to whoever they named. Many people name the garden.
+
+  **Wages.** You will be paid at the end of the week, in hours, to your account, and the Office will take its tithe before you see it. Look at the two lines on the slip and do not be cross with the second. It is the road, the school and the lamp at the end of your street. In your first week you may feel poorer than the slip says; this is common, and passes.
+
+  **Borrowing.** A neighbour may lend you an hour, and you may lend one back. Do not lend more than you could spare for a week, and do not lend to anyone who needs it for the morning after. An hour lent is a small weight on the one who lent it, and an hour owed a larger weight on the one who owes. Pay promptly, and the weight goes.
+
+  **Sickness.** When you are ill, you do not lose your hours, only the use of them. The Office will keep your wage coming for as many days as the doctor names, and the doctor will name them. Do not rise early to prove you are well. A rested hour is worth more than two spent upright and wretched.
+
+  **Visiting.** When you go to see someone, do not ask what the visit cost. A call is not a charge, and a friend who keeps account of your visits is a shopkeeper. If you must pay, pay in company: bring a cake, a hand with the washing-up, an hour for the garden, and stay for the tea. The Office does not keep a tally of such hours and will not ask you for one.
+
+  **Weddings.** It is the custom for each family to give the couple an afternoon, to be spent together and not apart. Three or four afternoons is a generous gift, and a whole week is a dowry, and is spoken of. The couple should keep the afternoons unspent until the first anniversary, as most do, and as the Office advises. Some do not wait. Nobody tells the Office.
+
+  **Old age.** Pensioners are paid their hours by the Office on the first of each month and are taxed nothing. Do not think of it as a gift, since it is the hours they put in. If you are asked to sit with someone, sit. An hour with an old person is one of the few that goes into the bank twice, once for them and once for you.
+
+  **Strangers.** A traveller who arrives with no hours in the town may be given a day’s hours by the innkeeper or the Office, and asked to pay them back when they are able. Do not stare at the card in the traveller’s hand. Do not ask how many they have. The kindest thing you can say to a stranger is the way to the baker’s, and that the bread is good.
+
+  **Losing an hour.** If you lose an hour, as everyone does, by oversleeping, or a late train, or a bad afternoon at a party, do not report it to the Office. The Office does not keep a ledger of lost hours and could not read it if it did. Take the next hour more carefully, and the one after that. They are the same hours, and you will find them cheerful about it.
+variants:
+  - paragraph: 5
+    text: |
+      **Gifts.** The kindest gift is an afternoon, given whole. Do not let them see you count it.

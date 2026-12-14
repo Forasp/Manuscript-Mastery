@@ -1,0 +1,194 @@
+[
+ {
+  "mesh": "SM_SmallHerbBundle",
+  "size": [
+   0.495,
+   0.162,
+   0.59
+  ],
+  "mode": "hang",
+  "wall": true,
+  "hosts": [
+   {
+    "room": "still-room",
+    "where": "wall at 1.7 m, near SM_StillRoomApothecaryCounterWithBrass"
+   },
+   {
+    "room": "chandlery",
+    "where": "wall at 1.7 m, near SM_ChandleryCandleDippingWheelWithTapers"
+   }
+  ]
+ },
+ {
+  "mesh": "SM_SmallApothecaryJars",
+  "size": [
+   0.431,
+   0.146,
+   0.18
+  ],
+  "mode": "surface",
+  "wall": false,
+  "hosts": [
+   {
+    "room": "still-room",
+    "where": "top of SM_StillRoomApothecaryCounterWithBrass"
+   },
+   {
+    "room": "lens-room",
+    "where": "bench of SM_LensRoomTreadleLensGrindingLathe"
+   }
+  ]
+ },
+ {
+  "mesh": "SM_SmallOilskinCoat",
+  "size": [
+   0.748,
+   0.381,
+   1.089
+  ],
+  "mode": "hang",
+  "wall": true,
+  "hosts": [
+   {
+    "room": "vestibule",
+    "where": "a hook of SM_VestibuleCoatStandTreeHung"
+   },
+   {
+    "room": "keepers-quarters",
+    "where": "wall peg at 1.75 m by the door"
+   },
+   {
+    "room": "flett-shelves",
+    "where": "wall peg at 1.75 m"
+   }
+  ]
+ },
+ {
+  "mesh": "SM_SmallSeaBoots",
+  "size": [
+   0.355,
+   0.355,
+   0.42
+  ],
+  "mode": "floor",
+  "wall": false,
+  "hosts": [
+   {
+    "room": "keepers-quarters",
+    "where": "floor by the door, under the coat peg"
+   },
+   {
+    "room": "flett-shelves",
+    "where": "floor under the coat peg"
+   }
+  ]
+ },
+ {
+  "mesh": "SM_SmallBrassWeights",
+  "size": [
+   0.252,
+   0.252,
+   0.14
+  ],
+  "mode": "surface",
+  "wall": false,
+  "hosts": [
+   {
+    "room": "counting-house",
+    "where": "top of SM_CountingHouseCountingDesk"
+   },
+   {
+    "room": "lead-stack",
+    "where": "slope foot of SM_LeadStackClerkStandingDesk"
+   },
+   {
+    "room": "tablet-vault",
+    "where": "top of any tablet tray or trestle"
+   }
+  ]
+ },
+ {
+  "mesh": "SM_SmallPigmentPots",
+  "size": [
+   0.543,
+   0.395,
+   0.12
+  ],
+  "mode": "surface",
+  "wall": false,
+  "hosts": [
+   {
+    "room": "scriptorium",
+    "where": "top of SM_ScriptoriumInkGrindingTableWithPigment"
+   },
+   {
+    "room": "cipher-cabinet",
+    "where": "top of SM_CipherCabinetCryptographerDeskStrewn"
+   }
+  ]
+ },
+ {
+  "mesh": "SM_SmallRopeCreel",
+  "size": [
+   0.758,
+   1.036,
+   0.489
+  ],
+  "mode": "floor",
+  "wall": false,
+  "hosts": [
+   {
+    "room": "flett-shelves",
+    "where": "floor, against a wall"
+   },
+   {
+    "room": "keepers-quarters",
+    "where": "floor, against a wall"
+   },
+   {
+    "room": "hearth-hall",
+    "where": "floor by SM_HearthHallIronSpit"
+   }
+  ]
+ },
+ {
+  "mesh": "SM_SmallHandTools",
+  "size": [
+   0.531,
+   0.115,
+   0.348
+  ],
+  "mode": "surface",
+  "wall": false,
+  "hosts": [
+   {
+    "room": "bindery",
+    "where": "bed of SM_BinderyHeavyIronGuillotinePaper or any work table"
+   },
+   {
+    "room": "automaton-workshop",
+    "where": "any work table or trestle"
+   }
+  ]
+ },
+ {
+  "mesh": "SM_SmallGarland",
+  "size": [
+   0.761,
+   0.22,
+   0.501
+  ],
+  "mode": "hang",
+  "wall": true,
+  "hosts": [
+   {
+    "room": "hearth-hall",
+    "where": "wall above SM_HearthHallLongFestivalSideboard, at 1.6 m"
+   },
+   {
+    "room": "own-timeline-wing",
+    "where": "wall between banners, at 2.0 m"
+   }
+  ]
+ }
+]

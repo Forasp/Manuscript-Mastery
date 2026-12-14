@@ -1,0 +1,81 @@
+schema: 2
+id: the-walk-book-of-the-board-of-public-walks-1
+kind: book
+status: draft
+title: "The Walk-Book of the Board of Public Walks, Part I: 1808–1809"
+title_original: "Le Livre des promenades du Conseil des Promenades publiques, 1808–1809"
+spine: "PROMENADES"
+author: "Firmin Desroches, clerk to the Board of Public Walks"
+date: { year: 1809, display: "Paris, 1808–1809" }
+
+stratum: 4
+class: 9
+division: 50
+mark: DES
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [31, 20, 1.6]
+  mass_kg: 0.5
+  binding: "a clerk's book in the regulation dark blue cloth over boards, its leaves ruled for the week in columns of streets and hours, a brass compass-rose let into the front board with its south point picked out; PROMENADES in gilt on the spine; the spine faintly magnetic, filings clinging along it in a fine fern; the volume number (1.1 to 1.17) in arabic on a small plate at the head of the spine"
+  cover: "A tall, narrow clerk's book in dark blue cloth, clean and square, the cloth rubbed only at the fore-edge where a ruler has lain across it. The brass compass-rose let into the front board has its south point picked out bright. PROMENADES in small gilt capitals on the spine, and a fine fern of filings along it. Inside, every page is ruled in neat columns: street, day, hour, way."
+  condition: sound
+  colour: "dark blue"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: possesses
+    trigger: carry
+    ends: counter:quell
+    note: "It would like you to walk somewhere at ten, westward, and come home by your set way. Quelled, it is a clerk's book."
+yield: { read: 2, shelve: 1 }
+set: { id: the-walk-book-of-the-board-of-public-walks, index: 1, of: 2 }
+room: lodestone-stack
+tells: [possesses]
+
+text: |
+  **WALK-BOOK.** *F. Desroches, clerk, Board of Public Walks, 1808–1809.*
+
+  *The week’s walks, street by street.*
+
+  *3 October 1808.* Saint-Honoré: walk Tuesday at ten, westward. Saint-Germain: Thursday at ten, eastward. Do not meet on the Pont Royal.
+
+  *10 October.* Saint-Honoré keeps to the right-hand pavement and Saint-Germain to the left, so that the Pont Royal sees neither at its crown. I went to the bridge myself on Thursday, at a quarter to ten, to see it kept. It was kept. A woman with a basket of apples stood aside for me, and I thanked her, and she thanked me for thanking her.
+
+  *24 October.* Saint-Jacques: walk Wednesday at nine, up the hill.
+
+  *31 October.* The roadway of the rue Saint-Jacques is to be relaid with gravel on Tuesday, so that the street may walk on it fresh. It is to walk on Wednesday as usual, at nine, up the hill. The Board directs the men with the barrows to be thanked, in order, at each corner. The hill thanked them. The men said it was nothing, and were thanked for that too.
+
+  *14 November.* The Pont Saint-Michel is shut for mending. La Harpe: cross by the Petit-Pont.
+
+  *28 November.* First hard frost. The Board directs the walkers to take the middle of the street at noon, where the pavement is ice, and the edge at dusk. The streets are sanded, and the sand is the Board’s, and no one is to take any home. A boy in the rue de la Harpe was seen to fill his pockets, and was thanked, and emptied them.
+
+  *5 December.* No alterations. Home at six by my set way. I look forward to it.
+
+  *12 December.* A school crosses the Pont Royal on Mondays at eleven in a double file, forty children and two masters, westward, and no other walker is to be on the bridge until they are over. The Board has noted that the children walk best when they are told their number. I have told them. They were forty on Monday, and forty on the far side, and I thanked the masters.
+
+  *19 December.* A wedding, rue Saint-Martin, Saturday noon. The street: keep indoors until one.
+
+  *26 December.* Holiday plan: the streets walk as on a Sunday, which is to say at their ease, and the Board allots each street its own hour between ten and noon. This is a great difficulty for the clerk, who has never before had to give an hour that was not already on the plan. I have set the hours down the plan, street by street, and posted them. The streets have thanked the plan.
+
+  *2 January 1809.* A new quire, ruled afresh, with a blue cover and a hundred leaves, and the smell that a new quire has. The old one is entered in the Board’s register and put by. The walks go on as before, street by street, and the faubourgs do not meet in a narrow street. I wished my fellow-clerks a good year, in the order of our desks, and they wished me one.
+
+  *16 January 1809.* Rue du Bac: walk Friday at nine, northward, to the river.
+
+  *23 January.* Rue du Bac: Friday at nine, northward, to the river. A cart of firewood stood across the corner by the second lamp, and the Board directed the street to wait. It waited eleven minutes, in good order, and nobody remarked upon it. The carter apologised to the street, and the street thanked him.
+
+  *13 February.* Saint-Michel mended. La Harpe: cross by it again.
+
+  *20 February.* Saint-Marcel walks westward on Mondays at ten, and the Board directs that the baker’s street within it walk first, so that the bread is at the next street before the walkers are. The baker’s street was ready at a quarter to, with its aprons on. The rest of the faubourg waited behind it, and was thanked for waiting. I find it a pretty arrangement.
+
+  *6 March.* Saint-Marcel: walk Monday at ten, westward.
+
+  *20 March.* The shopkeepers of the rue Saint-Honoré have asked whether they may put out their awnings. The Board allows them from the first of April, at ten, all upon the one morning, so that the street is changed in a quarter of an hour. They have been told, and have thanked the Board in advance. I have written the day upon the plan, in red.
+
+  *3 April.* Summer plan: all streets at nine, not ten.
+
+  *8 May.* The summer plan runs well: all streets at nine, and the walkers meet no one. The Pont Royal has seen no meeting since the plan began. A traveller from Liège asked me the way to the river, and I told him the street, the hour and the direction, and he walked it, and was very pleased. He did not ask why he should, and I did not say.
+
+  *26 June.* No alterations. Home at six by my set way. A good way.

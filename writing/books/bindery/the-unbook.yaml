@@ -1,0 +1,88 @@
+schema: 2
+id: the-unbook
+kind: book
+status: draft
+title: "The Unbook: A Dialogue on Keeping Paper"
+spine: "THE UNBOOK"
+author: "the Paperless Guild"
+date: { year: 2157, display: "Tycho Ring, 2157" }
+
+stratum: 3
+divergence: { year: 2102, point: "The orbital cities ban paper as a fire risk, and all writing is kept as held light." }
+class: 6
+division: 78
+mark: UNB
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [19, 12, 0.8]
+  mass_kg: 0.12
+  binding: "a slim book of real rag paper in a fireproof grey sleeve stamped with the Guild's warning mark, sewn by hand, clumsily, as if by someone who had only read how"
+  cover: "A stiff grey sleeve of fireproof cloth, matt and faintly metallic, cool to the touch whatever the room, stamped in red with the Guild's warning mark: a flame inside a square, struck through. Slide the book out and it is plain cream rag paper with no cover at all, the sewing showing at the spine in thick, uneven stitches of ordinary household thread, like a first attempt. On the first leaf, hand-lettered in black ink: THE UNBOOK."
+  condition: sound
+  colour: "fire-sleeve grey"
+
+length: excerpt
+yield: { read: 2, shelve: 1 }
+room: bindery
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  *Printed without licence on the Tycho Ring, in an edition of one. The parts are an OFFICER of the Paperless Guild and a BINDER.*
+
+  **OFFICER.** The text is preserved. Every word. You may call it up in any room.
+  **BINDER.** And when the room is dark?
+  **OFFICER.** Rooms are not dark.
+  **BINDER.** Then it is not a book. A book is the thing you can read when the rooms are dark.
+  **OFFICER.** That is the most dangerous sentence I have heard this year.
+
+  **BINDER.** *(Lifting a floor panel.)* Here. Four hundred grams. It does not need the Ring’s permission to be open.
+  **OFFICER.** It needs mine.
+  **BINDER.** Then you will have to hold it.
+  *(The OFFICER takes it, after a while, in both hands, the wrong way up.)*
+
+  **OFFICER.** How many are there?
+  **BINDER.** One.
+  **OFFICER.** The Guild’s records say there are none.
+  **BINDER.** The Guild’s records are very accurate. They record what the Guild has been told.
+
+  **OFFICER.** What is it made of?
+  **BINDER.** Rag, from before the ban. A dealer on the lower ring had a crate. I will not say which crate.
+  **OFFICER.** There is no rag on the Ring.
+  **BINDER.** There is one less than there was.
+
+  **OFFICER.** The sewing is very poor.
+  **BINDER.** I learned it from a text, held as light, and I could not take the text into the dark to practise.
+  **OFFICER.** And now?
+  **BINDER.** Now I can sew in the dark. It was not the lesson I was set.
+
+  *(The OFFICER turns a leaf. The sound is heard clearly in the quiet of the room.)*
+  **OFFICER.** It is loud.
+  **BINDER.** It is the only thing on the Ring that is.
+  **OFFICER.** The Ring is not silent.
+  **BINDER.** The Ring hums. A leaf turns.
+
+  **OFFICER.** You understand the regulation. A book burns.
+  **BINDER.** A book burns slowly. A Ring that loses its air does not.
+  **OFFICER.** There have been fires.
+  **BINDER.** There have been fires in the walls. I have never heard of a fire in a book that was not first in a wall.
+
+  **OFFICER.** What would you have me tell the Guild?
+  **BINDER.** That you found a thing under a floor, and it was not a text.
+  **OFFICER.** And what was it?
+  **BINDER.** You will have to decide. You have it in your hands.
+
+  *(The OFFICER sits down on the open floor panel with the book on one knee. The corridor lights go down to their night level, and the room is, for the first time that anyone present can remember, dark. The pages are a little paler than anything else in it.)*
+  **OFFICER.** It is a very bad binding.
+  **BINDER.** It is the first one I ever made.
+  **OFFICER.** Is there a second?
+  **BINDER.** There was going to be.
+variants:
+  - paragraph: 2
+    text: |
+      **OFFICER.** The text is preserved. Every word. You may call it up in any room.
+      **BINDER.** And when the room is dark?
+      **OFFICER.** Rooms are never dark.
+      **BINDER.** Then it is not a book. A book is the thing you can read when the rooms are dark.
+      **OFFICER.** That is the most dangerous sentence I have heard this week.

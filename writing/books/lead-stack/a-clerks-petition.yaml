@@ -1,0 +1,70 @@
+schema: 2
+id: a-clerks-petition
+kind: book
+status: draft
+title: "A Petition to Cease Counting"
+spine: "PETITION · IX DESK"
+author: "A clerk of the Exchequer of the Unending Survey"
+date: { year: 1466, display: "the Hall of the Exchequer, Westminster, in the Survey’s 381st year" }
+
+stratum: 4
+class: 3
+division: 20
+mark: PET
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [29, 20, 3]
+  mass_kg: 3.5
+  binding: "a single sheet of paper petition, folded small and endorsed on the outside, enclosed after it was entered in a slim lead case made to fit it, the lead pinched shut along three sides"
+  cover: "A slim, flat lead case, grey and dented, lying on the floor among the great ledgers like a letter among paving stones. From one unsealed end a corner of folded paper shows, soft and clean-edged, with a line of brown ink across the fold: the only white thing in the bay. Stamped small on the lead: PETITIO, and a numeral IX."
+  condition: sound
+  colour: "lead grey, white paper"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: immovable
+    trigger: carry
+    ends: counter:levitate
+    note: "It asked to stop. The asking was entered, and the entry weighs what it weighs."
+yield: { read: 2, shelve: 1 }
+room: lead-stack
+found_in: cipher-cabinet
+tells: [immovable]
+
+text: |
+  *To the Barons of the Exchequer, the petition of the clerk at the ninth desk on the north side, humbly showing:*
+
+  That he has entered the meadow at Sonning, by the Thames, nine thousand and some hundred times, and it is the same meadow, except in weight.
+
+  That he asks, if it please the Barons, that the counting cease. Not for ever. For a day, so that the clerks may walk out to the meadow and stand in it, and enter nothing.
+
+  That he does not ask this for himself only.
+
+  That the meadow at Sonning lies below the church, between the willows and the ford, and that he has entered it in every weather: in rain, in frost, and once in a mist so thick that he could enter only the nearest willow, and was bidden to go back and enter the rest. That the willows are eleven. That he knows them now by their leaning, as a man knows his neighbours by their walk.
+
+  That he has a wife, Alys, in a room by the river at Westminster, who keeps two hives in a tub, and that she is entered, and the hives, and the tub. That she has never complained of it, but asked him at supper last Michaelmas what colour the meadow was. That he could not tell her, having entered its grass nine thousand times by the blade and never once by the colour.
+
+  That the clerks of the ninth desk are six, and sit in a row, and that on the morning he first thought to write this he looked along the row and saw six backs, bent alike. That none looked up, and he does not blame them, there being so much on the leaf to look at. That he asks for them as well, and for the clerk at the tenth desk, whom he has sat back to back with for eleven years and never once seen.
+
+  That he asks no remedy at the Barons’ charge. That the day would cost the Exchequer nothing it keeps, the entries of the day being made afterwards by the same hands, in their due order, and no volume the lighter for the delay. That he asks only that for the length of one day the pens lie down, and that the lying down be entered, if it must be, by some person standing outside the Hall.
+
+  That he does not ask that the Survey be given over, which is not for a clerk to ask, nor that any volume be unmade, nor any line struck out; for what is entered is true, and he would not have a true thing struck out for his own ease. That he asks a day, as a man at harvest asks a day, and goes back to the sheaves. That he has read the Instructions to Clerks through, from the first line to the last, and finds no instruction against asking.
+
+  And he will pray, etc.
+
+  *Endorsed:* Received. Entered, in full, with the petitioner, the meadow and the day.
+
+  *Under the endorsement, in the petitioner’s own hand:* It is heavier now than when I wrote it. Still, it is written, and the Exchequer keeps everything. So this is kept as well: that one of us asked.
+
+  *Under that, in a second hand, small and upright:* I am the clerk at the tenth desk, and he is right that we have sat back to back for eleven years and never spoken, there being no instruction for it. I have a meadow also, at Cheddington, with a pond in it. I have entered the pond four thousand times, and should like to see it once with nothing in my hand. I have nothing to add, except that I add it.
+
+  *Under that, in a third hand, round and careful:* I am the boy who carries the sand to the ninth desk, and cannot enter, not being a clerk yet. I took this to the Barons’ door myself, because the clerk’s hand shook. The door-keeper took it, and read the front, and looked at me, and said nothing; and it was entered that he said nothing. I thought it should be written that someone carried it.
+
+  *Under that, in a fourth hand, very faint:* It is a very small request. It is the smallest I have read in forty years at this Hall, and I believe I have read all the others. Whatever is done with it, I wish it kept that the Hall once heard a thing so small, and did not know where to put it.
+
+  *Under that, in the petitioner’s own hand again:* I thank those who wrote under me. I did not think the sheet would hold so many. It is the fullest leaf I have ever been on, and the only one I have not minded. I am at my desk, as ever, and I find that I look up oftener than I did.
+
+  *And last, in a hand not seen above, written small at the foot:* Entered, the petition, folded small, and a case of lead made for it the same afternoon at the plumbers’ bench, as for every volume. The plumber asked whether it was a bill. He was told it was a request, and said that was a new thing to put in lead, and took more trouble over the corners than he takes over bills. The case is the size of the petition and no larger, which the plumber says is how it should be.

@@ -1,0 +1,74 @@
+schema: 2
+id: the-strand-book
+kind: book
+status: draft
+title: "The Strand-Book: How the Tide-Keepers Came to the Long Strand"
+spine: "STRAND"
+author: "the Tide-Keepers of the Long Strand"
+date: { year: null, display: "the flats below the Long Strand, in the season of the great ebbs" }
+
+stratum: 1
+class: 9
+division: 20
+mark: STR
+form: ""
+
+language: tide-speech
+physical:
+  dimensions_cm: [22, 15, 2]
+  mass_kg: 0.4
+  binding: "each Ebb a book in boards of driftwood planed thin and pale, the spine of tarred sailcloth, the leaves of the Strand’s own foam-paper, gritty with salt; a gilt line of posts across the front that seems to lap in candlelight; STRAND in gilt on the spine, and the Ebb numeral in roman on a small plate of bleached shell at its head"
+  cover: "Two thin boards of driftwood, silver-white and soft-grained, worn smooth by the sea before they were ever a book, with a wormhole or two left in. The spine is black tarred sailcloth, stiff and faintly sticky in warm weather. Across the front runs a line of small gilt posts, four of them, set out from left to right and getting smaller, with a gilt wavy line below; in candlelight the wavy line seems to come up and go down round the posts. The edges of the leaves are grey and gritty with salt. STRAND in gilt on the spine; a small plate of bleached shell at the head carries the Ebb numeral."
+  condition: worn
+  colour: "driftwood white"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: chronicle-stacks
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  *The First Ebb: of the Coming.* The Tide-Keepers came to the Long Strand at a great ebb, when the sea went back further than anyone remembered, and walked out after it. That is the whole of the old story, and every family tells it. They differ only on which family walked first, and the Strand has heard that argument longer than it has heard the gulls.
+
+  The Hallows say a Hallow walked first, carrying a child and a spade. The Wrens say a Wren walked first, carrying nothing, and the Hallow followed because the Wren seemed to know the way. The Marrows say they were there already, digging cockles, and wondered what all these people wanted. The Gannets say nothing, and smile, which the others find hard to bear.
+
+  All agree that the sea came back on the third wave of the flood, as it does, and that the families went up the strand ahead of it and sat above the wrack-line and watched it cover the place where they had walked. All agree that nobody went home. Nobody remembers where home was. It was inland, and dry, and nobody has come asking after it.
+
+  What they ate that night is disputed too. The Marrows say cockles, dug by themselves and handed round with great generosity. The Wrens say bread, brought from inland and shared round the first fire, which was of driftwood. The Hallows say there was one loaf, and the child ate it. The Gannets say they were not hungry. The fire, all agree, burned till morning, and nobody remembers who put it out.
+
+  ---
+
+  *The Second Ebb: of the Posts.* The Hallows say the first post was set by a Hallow, and the Wrens say a Wren held it while the Hallow struck it, which is the same story told from the other end of the post. The second post was set later, and nobody claims it. Children do not go past it. That has always been the rule.
+
+  The third post was set by the cocklers, in pairs, which is why it leans: two people, each certain the other was holding it straight. The fourth was set by old Lune at the half-ebb of a spring tide, alone, which is now forbidden. He tied himself to it with a rope before he struck the last blow. That is why it has an iron ring.
+
+  The posts are renewed at every great ebb, oak for oak, in the same holes, and the old post is laid out on the flats for the sea, which takes it within three tides. The second post has been renewed as often as the others. Nobody claims to have renewed it either, though every family has, each in its year, and says the last did it badly.
+
+  At the renewing the oak is cut inland by whichever family’s turn it is, and carried down to the Strand on a frame by eight, and set down above the wrack-line for a night. In the morning the post-setters walk it out. The Wrens sing as they walk, which the Hallows say is for the post and the Marrows say is for themselves. The Gannets walk in silence, and arrive first.
+
+  The count of the renewals is the one question the Strand will not put to a child, because every family has counted them and each has got a different number. Asked how many times the posts have been renewed, the Hallows say enough, the Wrens say once more than you can count, the Marrows say it depends on the tide, and the Gannets say nothing, and smile. A child who asks twice is given a cockle.
+
+  ---
+
+  *The Third Ebb: of the Temple and the Wrack.* The temple was found at a great ebb by a Wren cockler, a mile out, where nobody had walked: a causeway, a ring of small shells, a roof of kelp, and an inner room that was not dry. The Wrens tell it as a finding. The Hallows tell it as a coming back, and say a Hallow had dreamed the way the winter before.
+
+  No two families agree what was in the temple’s inner room when it was first found, which may be because it was not dry. The Wrens say a lamp, the Hallows a bench, the Marrows a heap of shells, and the Lunes say it was empty and that they are the only ones who looked. The Gannets say there was a draught, and that it came from the sea.
+
+  Whoever found it, the families agreed at low water, and so bindingly, that it was nobody’s: not the finder’s, nor the families’, nor the one who would come looking. It was the sea’s, and lent. That was the first ruling on the Strand. Leave only what the sea can take, it says. The temple keeps the rule better than anybody.
+
+  The law of wrack was the second ruling: whatever the ebb leaves has four owners, and the sea is one. The Marrows argued for a generation that the sea should be struck out, having no hands. The Gannets settled it. They left a cask on the flats overnight with the Marrows’ mark on it, and in the morning it was gone. The Marrows withdrew the point.
+
+  A case under the law of wrack was heard at low water in the time of the Lunes’ grandfather: a ladder, new, come in on the ebb, with six rungs and a rope. Four claimed it, as the law allows. The Hallows had lost a ladder, the Wrens had sat beside this one through the flood, the Marrows had come at first light asking after any ladder at all, and the sea, by the usual reasoning, had brought it. It was divided by the rung, two to each of the three families, with the rope going back to the sea at the next ebb.
+
+  ---
+
+  *The Fourth Ebb: of the Nine Days.* In the year of the long ebb the sea went out at a great ebb and was nine days in coming back. The families agree on the nine days, and on nothing else. The Hallows say it had gone to fetch something. The Wrens say it had been insulted, by a Marrow. The Marrows say it was resting, and that anyone would.
+
+  The bell at the second post did not ring on the first three days, and the families, who had expected it to, took the silence for a sign and could not agree what of. On the fourth day the children were counted and told, for the first time anyone could remember, that they might walk to the post and no further. Several walked to it. One touched it, and was not struck down, and was thereafter insufferable.
+
+  For nine days the flats lay bare to the edge of the sky, and the families walked out past every post and found things nobody agrees on: a boat with a Hallow mark, which the Wrens say is a Wren mark weathered; a second temple, which the Gannets say was the first seen from behind; a bed of cockles the Lunes ate and nobody else would.
+
+  On the fifth day the Lunes walked furthest, past the temple and out to a place where the flats ran into a sky of the same colour, and sat down there to eat what they had brought. They were back by the sixth, with their account of it. It was the only account given by one family that no other family contradicted, because no other family had been so far, and the Lunes have not been believed since.
+
+  On the ninth day the bell at the second post rang at the turn, though nobody was there to ring it, and every family came up the strand at once, faster than at any flood, and sat above the wrack-line in a single row, which has not happened since. The sea came back on the third wave. Each family says it saw them sitting there, and came back for them.

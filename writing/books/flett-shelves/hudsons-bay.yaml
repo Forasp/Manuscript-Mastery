@@ -1,0 +1,70 @@
+schema: 2
+id: hudsons-bay
+kind: book
+status: draft
+review: [orcadian-reader, first-nations-reader]
+title: "Hudson’s Bay; or, Every-Day Life in the Wilds of North America"
+spine: "1904 · HUDSON’S BAY · BALLANTYNE"
+author: "Robert M. Ballantyne"
+date: { year: 1848, display: "Edinburgh, 1848" }
+shelf_year: 1904
+
+stratum: 0
+class: 9
+division: 70
+mark: BAL
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [20, 13, 2.8]
+  mass_kg: 0.5
+  binding: "a house fair copy: plain sea-grey cloth over boards, the open-hand watermark in every leaf; set page for page as the Edinburgh octavo of 1848 was, printed for private circulation, with the author’s own small engravings copied in fine line (the ship among the icebergs by moonlight among them)"
+  cover: "A plain board in sea-grey cloth, new, with square sharp corners. Stamped in small plain capitals: HUDSON’S BAY. Below, smaller: ROBERT M. BALLANTYNE. At the foot of the spine, larger than the rest, the shelf year: 1904. The title page inside keeps the true imprint: Edinburgh, for private circulation, 1848."
+  condition: pristine
+  colour: "sea grey"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: flett-shelves
+tells: [imprint-checks]
+source:
+  edition: "Robert M. Ballantyne, Hudson’s Bay; or, Every-Day Life in the Wilds of North America, during Six Years’ Residence in the Territories of the Honourable Hudson’s Bay Company, with illustrations (Edinburgh: for private circulation, and copies to be had of William Blackwood & Sons, 1848), first edition; ch. I, pp. 6–15, 17–18 and 23–24 (the voyage out: the Thames, Stornoway, the Atlantic, Hudson’s Straits and the ice, the white squall, the landfall and York factory) and ch. II, pp. 32–34 (the Company’s servants and their grades); read from the Internet Archive scan (Brigham Young University copy) and its OCR; pp. 6–14 and 34 checked against the page images, pp. 15, 17–18, 23–24 and 32–33 from the OCR text only."
+  url: "https://archive.org/details/hudsonsbayorever00ball"
+  licence: public-domain
+  translator: "none; no editor"
+
+text: |
+  *Hudson’s Bay; or, Every-Day Life in the Wilds of North America, during Six Years’ Residence in the Territories of the Honourable Hudson’s Bay Company. By Robert M. Ballantyne. Edinburgh: for private circulation, and copies to be had of William Blackwood & Sons, 1848.*
+
+  The sun was high in the heavens next morning when I awoke, and gazed around for a few moments to discover where I was; but the rattling of ropes and blocks, stamping of feet over-head, and above all, a certain strange and disagreeable motion in my dormitory, soon enlightened me on that point. We were going rapidly down the Thames, with a fair breeze, and had actually set sail for the distant shores of Hudson’s Bay. What took place during the next five or six days, I know not, for the demon of sea-sickness had again completely prostrated my faculties, bodily and mental. Some faint recollections I have of stormy weather, horrible noises, and hurried dinners; but the greater part of the time is a miserable blank in my memory. […]
+
+  […] Soon after this, we anchored in the quiet little harbour of Stornoway. The bay is surrounded by high hills, except at the entrance, where a passage, not more, I should think, than three hundred yards wide, admits vessels of any tonnage into its sheltering bosom. Stornoway, a pretty, modest-looking little village, apparently pleased with its lot, and contented to be far away from the busy and bustling world, lies snugly at the bottom of the bay. Here we remained upwards of a week, engaging men for the wild Nor’-west, and cultivating the acquaintance of the villagers, who were extremely kind and hospitable. […]
+
+  There is a sweet, yet melancholy pleasure, when far away from friends and home, in thinking over happy days gone by, and dwelling on the merry scenes and pleasures that have passed, perhaps for ever. […] We had now left the shores of Scotland, and were ploughing through the heaving waves of the wide Atlantic; and, when I turned my straining eyes towards the faint blue line of the lessening hills, “a tear unbidden trembled,” as the thought arose that I looked, perhaps, for the last time, upon my dear native land.
+
+  The sea, for ages back, has been an inexhaustible subject for the pens of all writers. […] All was dreary and monotonous; the same view of sky and water met our gaze each morning as we ascended to the deck to walk for half an hour before breakfast; except when the topsails of our accompanying vessels fluttered for a moment on the distant horizon. Occasionally we approached closer to each other, and once or twice hailed with the trumpet; but these breaks in the gloom of our existence were few and far between.
+
+  Towards the end of July we approached Hudson’s Straits, having seen nothing on the way worth mentioning, except one whale, which passed close under the stern of the ship. This was a great novelty to me, being the first whale I had seen, and it gave me something to talk of and think about for the next four days.
+
+  Ice now began to surround us in all directions, and soon after this I saw, for the first time, that monster of the Polar Seas, an iceberg. We passed quite close, and had a fine opportunity of observing it. Though not so large as they are frequently seen, it was beautifully and fantastically formed. High peaks rose from it on various places, and down its sides streams of water and miniature cataracts flowed in torrents. […] About this time, too, we began to meet with numerous fields and floes of ice, to get through which, we often experienced considerable difficulty.
+
+  It is impossible to convey a correct idea of the beauty, the magnificence, of some of the scenes through which we passed. Thousands of the most grotesque, fanciful, and beautiful little icebergs, and fields, surrounded us on all sides, intersected by numerous serpentine canals, which glittered in the sun, (for the weather was fine all the time we were in the straits,) like threads of silver, twining round ruined palaces of crystal. The masses assumed every variety of form and size, and many of them bore such a striking resemblance to cathedrals, churches, columns, arches, and spires, that I could almost fancy we had been transported to one of the floating cities of Fairy-land. […]
+
+  Not a sound disturbed the delightful stillness of nature, save the gentle rippling of the vessel’s bow as she sped on her way, or the occasional puffing of a lazy whale, awakened from a nap by our unceremonious intrusion on his domains. Now and then, however, my reveries were disagreeably interrupted by the ship coming into sudden contact with huge lumps of ice. This happened occasionally when we arrived at the termination of one of those natural canals through which we passed, and found it necessary to force our way into the next. These concussions were sometimes very severe, and even made the ship’s bell ring; but we heeded this little, as the vessel was provided with huge blocks of timber on her bows, called ice-pieces, and was besides built expressly for sailing in the northern seas. It only became annoying at meal-times, when a spoonful of soup would sometimes make a little private excursion of its own, over the shoulder of the owner instead of into his mouth.
+
+  As we proceeded, the ice became more closely packed, and at last compelled us to bore through it. The ship, however, was never altogether detained, though much retarded. I recollect, while thus surrounded, filling a bucket with water from a pool on the ice, to see whether it was fresh or not, as I had been rather sceptical upon this point. It was excellent, and might almost compete with the water from the famous spring of Crawley! In a few days we got out of the ice altogether, and in this, as the ships are frequently detained for weeks in the straits, we considered ourselves very fortunate.
+
+  About the 5th or 6th of August, the captain said we must be near the land. The deep-sea lead was rigged and a sharp look-out kept, but no land appeared. At last one fine day, while at the mast-head, I saw something like land on the horizon, and told them so on deck. They saw it too, but gave me no answer. Soon a hurried order to dowse top-gallant-sails and reef topsails made me slide down rather hastily from my elevated position; and I had scarcely gained the deck when a squall, the severest we had yet encountered, struck the ship and laid her almost on her beam-ends, and the sea, which had been nearly calm, foamed and hissed like a seething cauldron, and became white as snow. This, I found, was what sailors call a white squall. It was as short as it was severe, and great was my joy when the ship regained her natural position in the water.
+
+  Next day we saw land in earnest, and in the afternoon anchored in “Five Fathom Hole,” after passing in safety a sand-bar which renders the entrance into this roadstead rather difficult. Here, then, for the first time, I beheld the shores of Hudson’s Bay; and truly their appearance was any thing but prepossessing. Though only at the distance of two miles, so low and flat was the land that it appeared ten miles off, and scarcely a tree was to be seen. We could just see the tops of one or two houses in York factory, which was seven miles up the river from where we lay. In a short time, the sails of a small schooner came in sight, and in half an hour more the Frances, (named after the lady of the governor, Sir George Simpson,) was bobbing alongside. […]
+
+  York factory is the principal depot of the Northern department, from whence all the supplies for the trade are issued, and where all the returns of the department are collected and shipped for England. As may be supposed, then, the establishment is a large one. There are always between thirty and forty men resident at the post, summer and winter; generally four or five clerks, a postmaster, and a skipper for the small schooners; and the whole is under the direction and superintendence of a chief factor, or chief trader.
+
+  As the winter is very long, nearly eight months, and the summer consequently very short, all the transport of goods to, and returns from, the interior, must necessarily be effected as quickly as possible. The consequence is, that great numbers of men and boats are constantly arriving from inland, and departing again during the summer; and, as each brigade is commanded by a chief factor, trader, or clerk, there is a constant succession of new faces, which, after a long and dreary winter, during which the inhabitants never see any stranger, renders the summer months at York factory the most agreeable part of the year. The arrival of the ship from England, too, delights them with letters from home, which can only be received twice a year.
+
+  ---
+
+  There are seven different grades in the service. First, the labourer, who is ready to turn his hand to any thing; to become a trapper, fisherman, or rough carpenter, at the shortest notice. He is generally employed in cutting firewood, for the consumption of the establishment at which he is stationed, shovelling snow from before the doors, mending all sorts of damages to all sorts of things; and, during the summer months, in transporting furs and goods between his post and the nearest depot. Next in rank is the interpreter. He is generally an intelligent labourer, of pretty long standing in the service, who having picked up a smattering of Indian, is consequently very useful in trading with the natives. After the interpreter comes the postmaster. He is generally a promoted labourer, who, for good behaviour or valuable services, has been put upon a footing with the gentlemen of the service, in the same manner that a private soldier in the army is sometimes raised to the rank of a commissioned officer. At whatever station a postmaster may happen to be placed, he is generally the most useful and active man there. He is often placed in charge of one of the many small stations, or outposts, throughout the country. Next are the apprentice clerks—raw lads, who come out fresh from school at home, with their mouths agape at the wonders they behold in Hudson’s Bay. They generally, for the purpose of appearing manly, acquire all the bad habits of the country as quickly as possible, and are stuffed full of what they call fun, with a strong spice of mischief mixed through. They generally, however, become more sensible and sedate ere they spend the first five years of their apprenticeship, after which they attain to the rank of clerks. The clerk, after a number of years’ service (averaging from thirteen to twenty), becomes a chief trader (or half-share holder), and in a few years more, he attains the highest rank to which any one can rise in the service, that of chief factor (or share-holder.)
+
+  It is a strange fact, that three-fourths of the Company’s servants are Scotch Highlanders, and Orkneymen. There are very few Irishmen, and still fewer English. […]

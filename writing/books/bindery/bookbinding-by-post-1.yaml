@@ -1,0 +1,73 @@
+schema: 2
+id: bookbinding-by-post-1
+kind: book
+status: draft
+title: "Bookbinding by Post: A Course in Four Lessons, with the Student’s Returns, Part 1"
+spine: "BOOKBINDING BY POST · 1"
+author: "the Guild of Hand Binders, Edinburgh"
+date: { year: 2128, display: "Edinburgh and Tampere, 2128" }
+
+stratum: 3
+divergence: { year: 2079, point: "Grown leather makes covers that form themselves, the last binding schools close, and hand binding survives only as a small guild's postal course." }
+class: 6
+division: 70
+mark: POS
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [21, 14.8, 0.6]
+  mass_kg: 0.09
+  binding: "lesson-book in plain grey card wrappers printed with the Guild’s thimble mark, stitched through the fold with a three-hole pamphlet stitch; the student’s return letters sewn in at the back on a cheaper, yellower paper; the book number and the volume’s figure after it (1.1 to 1.19) in black on a small paper plate at the head of the spine"
+  cover: "Plain mid-grey card, slightly furred at the edges from the post, printed in black with a small thimble inside a ring and the words LESSON ONE in a plain typeface. A franking smear and a Finnish stamp of a tram across one corner of the back wrapper. Where the card is folded, the edge of the sewn-in yellow letters shows like a second, paler book. A small paper plate at the head of the spine with 1 and the volume’s figure."
+  condition: sound
+  colour: "card grey"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: bookbinding-by-post, index: 1, of: 4 }
+room: bindery
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  **LESSON ONE. Folding and Sewing.** Fold the sheet once, and press the fold with the bone, away from you, as if you were smoothing a cat that does not like you. Grown leather does this for itself. Paper will not. That is the whole of this course.
+
+  Before you fold, find the grain. Bend the sheet gently each way without creasing it: it gives more easily along the grain, as wood splits along it. Every fold must run with the grain, or the book will fight whoever opens it for as long as it lasts, and a paper book lasts a long time.
+
+  Fold forty sheets and nest them four to a section: ten sections. Knock them up square on the table. Mark the stations on the fold of the first with a soft pencil, one near the head and one near the tail for the kettle stitches, and two pairs between for the tapes. Pierce every section at the marks with the awl, in the cradle sent.
+
+  Sew with the linen thread, drawn twice across the beeswax. In at the first station, along the inside of the fold, out and over the tape, in again. At the end of each section, tie down to the one below with a kettle stitch, which is a small knot with a large name. Pull along the fold, never across it, or the paper tears.
+
+  In the box: one bone, one awl, one needle with a blunt point, a cake of beeswax, a reel of linen thread, forty sheets of paper cut to the size of this booklet, a cradle of pine to hold the sections while you pierce them, and a pencil. Count them when the box arrives. The Guild has lost a needle to the post four times in twelve years, and each time the student found it in the end, in the cat.
+
+  Choose where you work. A kitchen table will do, but clear it, and take the light from the side your sewing hand is not on, so that the thread throws no shadow on the station you are aiming for. Put a clean sheet under the awl, to save the table. Most of what goes wrong in this course goes wrong in the first quarter-hour, when the student is in a hurry to be someone who has a book.
+
+  Return to the Guild: the ten sections, sewn, and a letter. Tell us what went wrong. Something will have.
+
+  *Student’s return, Tampere.* Folded forty. My cat is the kind that likes me. The bone you sent is beautiful. What animal was it, if that is not a rude question? I am Aino Lehtinen, sixty-eight, retired after thirty-one years driving the number 3 tram, which is a straight line with opinions at both ends.
+
+  The parcel came on a Tuesday. The woman at the post counter turned it over twice and asked what was in it, and I said a bone, an awl and forty sheets of paper, and she looked at me as if I had said a skull, a dagger and a will. I opened it on the kitchen table among the dishes. Everything was wrapped in a page of an Edinburgh newspaper, which I read to the end before I began.
+
+  My granddaughter Senni is nine and has two hundred books, and they are all the same book on the outside: grey-green grown leather that closes over the pages the night they arrive, and heals if she scratches it. She does not scratch it. She says there is no point. I would like her to have one book that is not the same.
+
+  Senni has asked what I am doing at the table every evening. I said a lesson. She said, for what? I said for a book, and she said, but you have books. I said not like this one. She looked at the ten sections and the grey cradle and said it seemed a very slow way to do something, and I agreed, and she sat down to watch.
+
+  What went wrong: the third section is upside down. I did not notice until the sixth. The thread knotted on itself four times, and once round my finger. The kettle stitch I liked. On the trams we had a knot like it, for the bell-cord when it frayed, and nobody had a name for it at all.
+
+  The wax I did not understand until the second section, when the thread began to slide where it had caught before. I have a cake of it now on the windowsill beside the geranium, with a dent in it the size of my thumb. I have also learned that linen thread has opinions about being pulled, and states them at the knot. Please tell me whether the dent matters.
+
+  *Tutor’s comments, Edinburgh.* Dear Mrs Lehtinen, the bone is a cow’s, from a farm in Fife, and it is not a rude question. Most students never ask. Your third section is upside down, as you say. I have left it so. You will see it when the work comes back to you, and you will never do it again.
+
+  You asked about the thimble on the cover. It is on every lesson because it is the badge of the Guild, which was begun by nine people who could not see why a trade should stop only because it had stopped being needed. We do not put one in the box, but a small one goes to every student who finishes the course. Four of the nine are living. Two have gone to the Western Isles to farm, and send a card at midwinter.
+
+  Your tension is good, better than mine was in my first year. Your stations are a hair off at the tail, which is the awl and not you: lean it toward the spine. The Guild is eleven people now, and a hall in the Cowgate with a stove that smokes. We read every return aloud on Thursdays. Yours was the one we kept.
+
+  The ten sections will go back to you with Lesson Two, in the same box, and you will keep them flat under something heavy until then. A dictionary will do. Do not trim them and do not glue them. A sewn book is a patient thing, and will wait on your table longer than you will wait on it. If the thread loosens at a kettle stitch before the box comes, do not mend it. Tell me where.
+
+  Grown covers are very fine. They close themselves at night and heal a scratch by morning, and they will outlast us all. But they all close the same way, because they are grown to the same instructions, and a book that closes itself has never been held shut by the hands that made it. That is the other thing this course is about.
+
+  *Student’s return, a postscript on the back.* Senni says the cat is mine and the bone is hers. She has taken the bone to school.
+variants:
+  - paragraph: 16
+    text: "Your tension is good, better than mine was in my first year. Your stations are a hair off at the tail, which is the awl and not you: lean it toward the spine. The Guild is eleven people now, and a hall in the Cowgate with a stove that smokes. We read every return aloud on Thursdays. Yours was the one we read twice."

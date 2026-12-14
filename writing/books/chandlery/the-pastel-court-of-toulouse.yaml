@@ -1,0 +1,71 @@
+schema: 2
+id: the-pastel-court-of-toulouse
+kind: book
+status: draft
+review: [occitan-reader]
+title: "Judgements of the Pastel Court of Toulouse"
+title_original: "Jutjaments de la cort del pastèl de Tolosa"
+spine: "JUTJAMENTS · PASTÈL"
+author: "the Court of the Pastel-Merchants of Toulouse"
+date: { year: 1561, display: "Toulouse, 1561" }
+
+stratum: 2
+divergence: { year: 1213, point: "The battle at Muret in 1213 goes the other way, and Toulouse keeps its counts, its tongue and its courts of love, which become its courts of law." }
+class: 6
+division: 90
+mark: PAS
+form: ""
+
+language: occitan
+physical:
+  dimensions_cm: [17, 11, 1.6]
+  mass_kg: 0.3
+  binding: "an octavo in boards covered with calf dyed a pale woad blue, a small gilt four-petalled woad flower tooled at each corner of both boards; the colophon dated under the count, in the three hundred and forty-eighth year since Muret; JUTJAMENTS · PASTÈL gilt on the spine; the session number in arabic on a small gilt plate at the head"
+  cover: "Smooth calf dyed the soft, slightly uneven blue of washed woad, paler where the sun has had it and deeper in the creases of the spine, like a shirt worn many summers. A little gilt four-petalled flower sits in each corner of the board, rubbed to the leather on the lower two. In the centre, blind-tooled, a pair of merchant’s scales with a round ball of dried woad in one pan and a weight in the other, exactly level."
+  condition: sound
+  colour: "pale woad blue"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: chandlery
+tells: [imprint-wrong]
+
+text: |
+  *Judgements of the Court of the Pastel-Merchants of Toulouse, which sits in the Capitole on the Monday after market, under the Count, in the three hundred and forty-eighth year since Muret. Set down for the merchants and growers of the Lauragais, that they may know the law before they break it. First Session.*
+
+  Question: whether a cocagne that weighs true when sold and short when delivered was sold short. Answer of the court: a cocagne that loses weight on the road has lost water, not woad, and the buyer bought woad. The seller is acquitted. The buyer is advised to buy in August, when the balls are dry, and not in May.
+
+  Question: whether a cocagne may be sold wet on purpose. Answer: it may not. Bernat Calvet of Avignonet, who soaked forty balls in the Hers the night before market to make the weight, is fined forty sous, a sou a ball, and is to stand at the Capitole door with a wet cocagne in each hand from noon to the evening bell.
+
+  Question: whether a merchant who sells by the pound of Toulouse may be held to the pound of Bordeaux when his buyer is a Bordelais. Answer: he may not, but he may be asked to say so before the bargain and not after. A pound is a pound where it is named. Two scales are to stand at the Capitole door, cast by the town, sealed by the bench, and kept under the clerk’s bed.
+
+  *Second Session.* Question: whether a dyer of Bordeaux who sold indigo of the Indies as pastel has sold pastel. Answer: he has sold a blue. The court does not hold that every blue is pastel, any more than every sweetheart is a wife. He is to repay the price, and the cost of dyeing again three bales of Rouen cloth.
+
+  Question: whether indigo may be sold in Toulouse at all. Answer: the court is not asked what may be sold, only whether what was sold was what it was called. Indigo called indigo may be sold, and the court wishes its buyers joy of it. The pastel merchants present asked that this answer be struck out. Refused.
+
+  Question: whether a merchant who swore on his mother’s life that his cocagnes were of the Lauragais, when they were of Quercy, is forsworn. Answer: as to the cocagnes, forsworn. As to his mother, the court has made inquiry, and she is alive in Castelnaudary and very cross. He is fined, and is to visit her.
+
+  Question: whether a seller who sold the same fifty cocagnes to a merchant of Albi and a merchant of Montauban on the same day has sold them twice. Answer: he has sold them once and promised them twice. He is to deliver to Albi, who paid first, and return the price to Montauban with a fine of ten sous for the promise. He is advised to take one buyer at a time.
+
+  *Third Session.* Question: whether the widow Faure may sit in her husband’s seat on the bench of this court. Answer: she has sat in it twelve years, while he kept to his bed with the gout and she judged in his name, and nobody noticed any change except that the judgements grew shorter. Confirmed, in her own name.
+
+  Question, put by the merchant Ramon Delpech against the widow Faure: whether a judge who sat twelve years under another’s name has judged at all. Answer: the cocagnes were weighed, the fines were paid, and the buyers were satisfied. A judgement obeyed for twelve years has been a judgement. Delpech is to pay the costs.
+
+  Question: whether this court is a court of love, as its charter calls it, or a court of law. Answer of the widow Faure, presiding: the charter is older than the woad trade, and calls us a court of love because the first cases here were heard by poets. We hear woad now. We have kept the name, as merchants keep a good sign over a new shop.
+
+  Question: whether an apprentice may bear witness against his master in the matter of the couching. Answer: he may, and the court has noticed that apprentices are the only witnesses in the trade who remember how long anything took. An apprentice is to be heard first, before his master has had time to speak to him.
+
+  *Fourth Session.* Question: whether a woad-mill’s horse may be taken for its owner’s debt in the season of crushing. Answer: it may not. A horse taken from the mill in June takes the whole Lauragais’s blue with it, and the creditor would be paid in leaves rotting in the field. The court takes the debtor’s second-best coat instead.
+
+  Question: whether a dyer is answerable for a blue that faded in the sun when the merchant swore it fast. Answer: a pastel couched and turned its full forty days is fast against everything but time, and the court hears no complaints against time. If the couching was cut short, the merchant pays. The merchant’s apprentice, examined, says thirty days.
+
+  Question: whether the price of a cocagne is to be reckoned in the town’s livres or the Count’s. Answer: in whichever the seller names first, the court having no taste for the quarrel between them. The Count’s livre is the larger by a twelfth, and the merchants have all of them noticed. The court has noticed that they noticed, and says no more.
+
+  Question, the last of the session, put by the court to itself: whether this court is too gentle. Answer, after the bench had argued until the lamps were lit: it is gentle because the trade is long, and a merchant fined to ruin buys no woad next year. Adjourned to the Monday after market. The widow Faure presiding.
+
+  *Fifth Session.* Question: whether a carter who delivered forty cocagnes to Albi in the rain, and handed over forty loaves of wet clay, is answerable. Answer: the carter is answerable for the cart, and the merchant for the cocagnes; the rain is nobody’s. The court directs that every cart on the Albi road carry a tarpaulin, and fines the Capitole’s own carter two sous for not having had one.
+
+  Question: whether a woman may buy and sell pastel in her own name in this city. Answer: the court notes that it is presided over by one, that there are eleven in the market on any Monday, and that nobody has been fined on this account in the memory of the clerk. Question put again, a little differently, by Delpech. Answer: the same, and the costs on Delpech, who is making a collection of them.
+
+  Question, put by the court’s own clerk: whether the court may sit on a day when the Capitole is hired for a wedding. Answer: it may, in the small hall, and the bride’s family are to be asked to keep the music down while a woad-mill’s horse is being argued. The clerk is to bring bread. The widow Faure presiding.

@@ -1,0 +1,70 @@
+schema: 2
+id: the-leaf-tablets-of-vindolanda-1
+kind: book
+status: draft
+title: "The Leaf-Tablets of Vindolanda, Part I: Letters to the Commandant’s Wife"
+spine: "VINDOLANDA"
+author: "the household and garrison of the commandant’s house at Vindolanda"
+date: { year: 110, display: "Vindolanda, c. 110 CE", approx: true }
+
+stratum: 0
+class: 9
+division: 47
+mark: VIN
+form: t
+
+language: latin
+physical:
+  dimensions_cm: [9, 20, 2]
+  mass_kg: 0.08
+  binding: "none: twenty packets of leaf-tablets, each a few thin slivers of pale birch and alder wood the size of a postcard, written in ink in Roman cursive across two columns, scored down the middle and folded in two with the address on the outside; one packet has a draft in a second hand on the back of a letter; for art each packet lies in a small bag of soft leather, its mouth folded over and pinned, and is tagged VINDOLANDA, the volume numeral (I.1 to I.20) written on the outside leaf"
+  cover: "A little packet of wafer-thin wooden leaves, pale and slightly furred at the grain, each no bigger than a postcard and folded once down a scored line. On the outside leaf, in faded brown-black ink, a few words of quick looping Roman script: a name and a place. The wood is so thin that light shows through at the edges. The packet sits in the mouth of a small bag of soft leather, and a scrap of bark is pinned to the bag with a word on it."
+  condition: worn
+  colour: "tan"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+set: { id: the-leaf-tablets-of-vindolanda, index: 1, of: 3 }
+room: tablet-vault
+tells: [imprint-checks]
+
+text: |
+  Secundilla to her Fabia, greeting. With the Coria cart I send you rose-slips from the garden behind our house, wrapped in wet moss and sacking. Plant them on the south side of the wall, out of the wind off the moor, and tell your cook they are not for eating. Paullus sends greetings to your Pudens and says the grey horse is better.
+
+  Here at Coria the bath-house roof is mended at last, and everyone is clean and pleased with themselves. The tribune’s wife has a new hairdresser from Londinium and has been seen nowhere since, which is a mercy. Tell me whether the boys have their winter cloaks yet, and whether you have yours. Farewell, sister, dearest of all.
+
+  *Kept at the fort, a draft in Fabia’s hand.* Fabia to her sister Secundilla, greeting. The roses you sent on the cart have taken, all but one, which the cook says the frost had already. Come at the Kalends of May; the road from Coria is dry now, or so the men say, who say anything. The boys have their cloaks. Farewell, sister, dearest of all.
+
+  Sentia Lucilla to Fabia, greeting, from Luguvalium. You asked after my little girl. The fever left her on the third day, as the surgeon said it would, and she is now well enough to be cross about everything. I send you the honey-cakes of our house: fine flour, honey, a pinch of pepper, and an oven that is not in a hurry.
+
+  And a favour, since you are good at them. Your cook is spoken of as far as Luguvalium. My husband has the governor’s men to dinner at the month’s end, and our cook can boil, and can do nothing else. Lend me Aprilis for four days and I will send him back fatter, with a new pan. Farewell.
+
+  Aprilis the cook to his lady Fabia. I will go to Luguvalium if my lady wishes, but I want it written that I go for four days and not five. Before I go the kitchen needs pepper, fish-sauce, a new pan for the cakes, apples if the Coria cart has any, and the hens moved. The hens are in the bath-house again.
+
+  *On the back, in Fabia’s hand.* Pepper, yes. Fish-sauce, yes, two jars. A pan, yes, and bring back the Luguvalium one as well. Apples if there are apples. Four days, not five: it is written. The hens: ask the commandant, who put them there.
+
+  Sentia Lucilla to Fabia, greeting. Aprilis is with us and is a marvel. He made the governor’s men a dish of hare and apples, and told our cook that our best pan, which he calls the sad one, is the saddest pan in Britain. I have sent him home with the new pan and a jar of our honey. He asked me to write that he was well fed, and that he missed the hens. Farewell.
+
+  Aprilis the cook to his lady Fabia. I am home, and four days were four days. The kitchen at Luguvalium has no hearth worth the name, only a fire in a brazier, and they cook everything in the one pot. I have written down their sauce for you, and it is too sweet. The hens are in the store-room now, which the surgeon says is his.
+
+  *A draft, in Fabia’s hand.* Fabia to Sentia Lucilla, greeting. The cook is back, with the pan, and says your kitchen has taught him humility, which I did not think a pan could do. Thank you for the honey. I send you three rose-slips in moss, from the ones my sister sent me; plant them on the south side of the wall. Kiss your little girl, and tell her my boys ask whether she is still cross.
+
+  Secundilla to her Fabia, greeting. Home again, and the road was not dry, whatever the men say. The cart sank to the axle at the burn below the hill, and I walked the last mile in your old boots, which I am keeping. Thank you for the days. Your boys are taller than mine, which I mind, and kinder, which I mind less.
+
+  Your mother to her Fabia, greeting, from Lugdunum. I send by the merchant a cloak for your husband and a jar of the good oil, which I am told you cannot get in Britain. I am told also that it rains there every day, and that there is no wine. Write and tell me which of these is true.
+
+  *A draft, in Fabia’s hand.* Fabia to her mother, greeting. The cloak came, and fits, and Pudens wears it to inspect the granary, which is the highest honour he gives a cloak. It does not rain every day. It rained on fewer days this month than it does at Lugdunum, but harder. There is wine. There is also beer, which I will not describe.
+
+  Your mother to her Fabia, greeting, from Lugdunum. You write that it rains less in Britain than here. I went to the window as I read, and it was raining. I forgive Britain. I send you a small box of seeds, parsley and beans and the blue flax, and you are to plant them where the soldiers do not walk, which I know will be difficult.
+
+  *A draft, in Fabia’s hand.* Fabia to her mother, greeting. The seeds came dry and whole. I sowed the parsley at once. The beans I shall not risk until the Kalends of May, since the last frost here comes when it likes. The boys ask what a grandmother is for, apart from boxes. I said I would write and ask. Pudens sends respects; the cloak has been to the granary twice more.
+
+  Pompeia, wife of the centurion Arrius, to the lady Fabia, greeting. Forgive me for writing. My time comes at the end of next month, and my husband is to go with the wagons to Cataractonium in those same days. He will not ask for leave, because he says a centurion does not. So I am asking instead. If you would say a word, I will not forget it.
+
+  Fabia to Pompeia, greeting. I have said the word. The commandant says the wagons can go with another century, and that he had thought of it himself. He had not. Stay in, keep warm, and send for me when it begins. I have done this three times, and I am told I am no use, but I am company. Farewell, and be well.
+
+  Arrius, centurion, to the lady Fabia, greeting. My wife says I am to thank you, and I am doing it in writing, since I cannot do it aloud without being looked at. The wagons went with the next century, as you said, and came back whole. I have a daughter. She is small and loud, as her mother says a centurion’s child should be.
+
+  Pompeia to the lady Fabia, greeting. The child came in the night, quicker than the women said, and you were there before the water was hot, and you brought a lamp you had trimmed yourself. She is to be called Fabia, if you permit. My husband says you will not, because the commandant will want to name a legion for you. Farewell.
+
+  *A draft, in Fabia’s hand.* Fabia to Pompeia, greeting. I permit it, and am more pleased than I have said. Keep the child indoors until the eighth day, as the old women say, and out of the wind. I send a blanket from the commandant’s house; I have told him it was for the granary. Come to the roses in May. Farewell, and kiss her for me.

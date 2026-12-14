@@ -1,0 +1,76 @@
+schema: 2
+id: the-streets-learnt-in-the-dark
+kind: book
+status: draft
+title: "The Streets Learnt in the Dark: Rules for Apprentice Porters of the Night, at Paris"
+title_original: "Les rues apprises dans le noir"
+spine: "NUIT"
+author: "Guillaume Taboureau, master porter of the night at the Halles"
+date: { year: 1702, display: "Paris, 1702" }
+
+stratum: 2
+divergence: { year: 1667, point: "Paris never lights its streets; the night is left to itself." }
+class: 1
+division: 40
+mark: TAB
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [15, 9.5, 1.6]
+  mass_kg: 0.2
+  binding: "nineteen small books in black sheepskin rubbed brown at the corners, the boards slightly concave as if carried against the chest, a worn strap and buckle round each; NUIT in blind on the spine, and the part number in arabic on a small plate at the head of the spine"
+  cover: "Small, thick and shabby: black sheepskin worn to a soft brown at every corner and along the fore-edge, the boards dished inward a little as if pressed for years against a coat. A cracked leather strap goes round the book and through an iron buckle dark with handling. NUIT is tooled blind on the spine, without gilt, so that it shows only when the light lies across it, and is easier found with a thumb. A small plate at the head of the spine with the part number."
+  condition: worn
+  colour: "black"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: memory-theatre
+tells: [imprint-wrong]
+
+text: |
+  *To the apprentice porters of the night at the Halles, from Guillaume Taboureau, master, who has carried for thirty-four years without a light.* You will carry the city’s food before it wakes, and you will do it blind, as the ordinance of ’67 requires and the Lieutenant of Police sees to. A light in the street is a fine. A light carried for money is two. You carry for money. Learn the streets.
+
+  From the rue de la Ferronnerie, put your shoulder to the wall and count the doors with your hand until the baker’s grating breathes warm on your shins. Then down. Do not trust a street you knew last winter. Paris mends itself in the night and tells nobody. Henri knew the Pont au Change for thirty years. It was mended.
+
+  First, the feet. Every street in Paris has a slope, though you never noticed it by day, and every slope runs to its gutter. Learn the gutters. The rue Saint-Denis falls to the middle; the rue de la Cossonnerie tips toward the Halles like a tray. A good porter knows by the water in his shoes which street he is standing in.
+
+  Learn your load before your streets. A basket of cabbages and a hod of fish are not the same animal, and your feet will tell you by the second corner which one you carry. The cabbages shift forward when you go down a slope and the fish backward, and a porter who forgets which sits on his own kerb. I learnt this in a week and have gone on learning it for thirty-four years.
+
+  ---
+
+  Second, the ears. The fountains speak before you reach them, and each has its voice. The Innocents is a gentleman clearing his throat. The Croix-du-Trahoir runs thin, like a tap a servant has left. Learn them in summer, when the water is high and talkative. In a hard January they freeze, and you are on your own.
+
+  The pavements have voices too, and the careful man attends to them. Cobble rings under a shoe, sand takes the sound, and the gutter-stones give it back wet. Where it goes dull on your left there is a wall close by, and where it goes wide and soft there is a court or a crossing. I came out of the rue Mauconseil one night by that alone, with a load of eggs, and not one broken.
+
+  Third, the nose. The tanners of the Bièvre tell you the south from a league off, when the wind is right. The fish tell you the Halles. A baker’s cellar breathes up through its grating an hour before day, warm and sour, and there is a baker in nearly every street, so that a porter who has lost himself has only to find bread.
+
+  Cheese is not to be trusted. A cheesemonger’s cellar has the same warmth as a baker’s and a smell that goes before it, and the young porter, who is thinking of his breakfast, goes down the wrong steps. The tell is in the sourness: bread is sweet under the sour, and cheese is not. I have been taken in twice, and the second time was in front of a customer.
+
+  Fourth, the hands. The corners of the old streets are worn smooth at the height of a loaded shoulder, and the new are rough. Put your hand there. A smooth corner leads somewhere a load is wanted, because loads have gone that way. A rough one is a new street, or a rich one, and has nothing for you yet.
+
+  Use the posts. Every street has its posts, at the corners and by the gateways, and the new ones are rough and the old are slick with hands. A post tells you which side is the road. Trust a post that is cold and slimy; distrust one that is warm, for it is a man.
+
+  ---
+
+  Fifth, passing. Two loaded men meeting in the dark do not see each other; they hear. Breathe loud, and knock your basket on the wall at the corners. Keep the left of the gutter going in and the right coming out empty. A man who does not keep to it is not a porter, and you may tell the watch so in the morning.
+
+  The weather alters all this, and you must learn it in every season. Rain makes the gutters speak; frost makes them silent, and the kerbs treacherous, and a porter on ice is a man dancing with a basket. Fog changes nothing for us, the night being fog enough, and we are the only trade in Paris that prefers it. In a hard frost go the long way, and be glad of the extra half hour, which you will not be paid for.
+
+  In your lodging you may light a candle from the hearth, with the shutter lined, and I advise it, for the stair. But do not take it to the door. I knew a porter who carried a coal in a pot under his coat, for the comfort of it, and the watch smelled it and fined him two, the coal being carried for money, since he was.
+
+  Sixth, the city mends itself. The Lieutenant’s men repave a street in a night and do not tell the porters. A cellar flap left open, a new post at a corner, a heap of sand where the masons were: these break more shins than thieves do. Go slowly the first time each night. The street you knew is a story told yesterday.
+
+  Seventh, the watch. The watch carries no light either, and you will meet a patrol by the creak of its leather and the sound of men trying not to cough. Stand against the wall and say your trade aloud, quietly: porteur, Halles. Do not run; a running man in the dark is a thief to every guard in Paris. They know us and let us by, and sometimes ask what is cheap.
+
+  ---
+
+  Henri Gaudart knew the Pont au Change for thirty years, by the jewellers’ step and the slope down on the Châtelet side. In October they took two of the houses at the middle away for the mending, and the parapet with them, and told the goldsmiths but not the porters. Henri walked into the gap with a basket of cabbages on his back, and into the Seine.
+
+  The watermen fished him out by the sound, as they fish out everything at night. He came up cold and furious, swearing at the Lieutenant, the masons and the cabbages, which went down to Saint-Cloud without him. He carried again the next week. He goes by the Pont Notre-Dame now, which is longer, and says the Pont au Change has insulted him.
+
+  I do not say that Henri was a fool. He knew the bridge better than any of us. That is why he walked into the gap: a man who is ignorant stops, and a man who knows goes on. Learn the streets, and then learn to stop at the edge of what you know, and put out a hand, and wait for the stone to answer. It is the hardest thing I teach, and I have never taught it to anybody.
+
+  Last, and first: do not trust what you know. Trust what you touch tonight. A porter who knows Paris walks into rivers. A porter who is learning it grows old. I am old. I know, tonight, the rue de la Ferronnerie, the stair to this room, and the warmth of a grating on my shins, which is enough to be going on with, and more than most men know by day.

@@ -1,0 +1,74 @@
+schema: 2
+id: memoirs-read-clear
+kind: book
+status: draft
+title: "Memoirs Read Clear: a Bibliography of Lives Read Aloud before the Court Readers, 2090–2128"
+spine: "READ CLEAR"
+author: "Ragnhild Aarvik, librarian to the Court Readers’ School, Trondheim"
+date: { year: 2129, display: "Trondheim, 2129" }
+
+stratum: 3
+divergence: { year: 2053, point: "A lie can be seen, as a faint grey in the breath of the one who tells it." }
+class: 0
+division: 30
+mark: AAR
+form: ""
+
+language: norwegian
+physical:
+  dimensions_cm: [20, 13, 1]
+  mass_kg: 0.16
+  binding: "slim book in grown leaf, pale grey and faintly downy like a sage leaf, the type sitting a hair above the surface; READ CLEAR in white on the spine, and the part number in arabic on a small plate at the head of the spine"
+  cover: "A slim, soft book bound in a single grown leaf, pale grey with a silvery bloom and a fine down that lies flat one way and lifts the other, like the leaf of sage; faint veins run out from the spine across both boards. The title sits in small white letters that stand a hair proud of the surface, so that a fingertip can read them. Breathe on the cover in a cold room and the down mists over and clears again."
+  condition: sound
+  colour: "pale grey"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: catalogue-hall
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  *Memoirs read clear: the school’s own copies of lives read aloud, whole, before a court reader, with the reader’s note, 2090–2128.* Since the grey came, a memoirist who wishes to be believed may read the book aloud before a licensed reader, at a metre, in fair light, and print the reader’s note on the title leaf. Memoirs read elsewhere are not here, and many were never read at all.
+
+  Each entry gives the title, the year, how many days the reading took, and where the reader saw grey. The notes are the readers’ own, as printed. A clear note means the memoirist believed every word. It means no more than that, as every first-year at this school is told, and then told again.
+
+  ---
+
+  Holmboe, *A Life at Sea*, 2104. Read in full, nine days. Clear but for chapter six, the storm, where the reader noted a faint grey at the size of the waves. The admiral was asked about it afterwards. He said it was a very large storm, and the grey came again.
+
+  Lysne, *Forty Years at the Stove*, 2097. Read in full, four days. Clear throughout. The reader’s note says: *clear, and I would not read it again.* It is the only cookery book in this school, and its recipes, I am told by the canteen, are reliable to the gram.
+
+  Skarstein, *Everything I Remember*, 2111. Read in full, two days. Grey from the first page to the last, faintly and evenly, like a winter sky. The poet printed the note on the title leaf in larger type than the title. It sold better than all the rest.
+
+  ---
+
+  Gjesdal, *A Childhood at Laksevåg*, 2093 and 2121. Read twice. The first reading shows grey all through the chapter on the flood. The second, twenty-eight years on, the same chapter word for word, is clear. Nothing was changed but the memoirist, who had told it so often that the grey had worn away.
+
+  Torgersen, *Thirty Years a Reader*, 2119. A court reader’s own life, read by a colleague who then asked to be read herself, to show she had read it fairly. The school keeps both notes bound in. Clear but for the chapter on her examinations, where both readers saw grey and neither would say whose.
+
+  ---
+
+  Evensen, *My Part in It*, 2108. The reading was stopped by the memoirist on the third day, at chapter four, and the book published unread. The school holds the reader’s note of the three days and not the book, which is the right way round. The note is short and sympathetic and the most borrowed thing in the collection.
+
+  Nygaard, *Forty Winters on the Coastal Steamer*, 2100. Read in full, six days. Clear but for the passage on the night of the grounding, where the reader saw a faint grey at the height of the waves. The captain’s own note is bound in beside it and says the waves were smaller. The two notes have been read together by every class since, and nobody in the school has decided between them.
+
+  Dahle, *The Mine at Røros*, 2095. Read in full, three days. Clear throughout. The reader’s note says only that the room was cold, and that by the second day the audience had stopped coughing to hide their weeping. The school does not hold this as a mark of truth. It holds it as a mark of a good reader.
+
+  Sæther, *A Boy from Ålesund*, 2109. Read in full, five days. Grey in the early chapters, faintly, where the boy grows taller each time he is mentioned, and clear from his sixteenth year on. The reader asked about it at the end. The memoirist said he had always remembered himself bigger, and was surprised, and a little sad, to be shown otherwise by the air.
+
+  Hovland, *I Was Never Afraid*, 2116. Read in full, two days. Grey from the first page, as evenly as a cloth. The reader’s note is a single line: *grey, and kindly meant.* The memoirist printed it as it stood, and the book has been in print ever since, bought chiefly by the frightened.
+
+  Aasen, *Letters of a Schoolmistress, Collected by Herself*, 2122. Read in full, four days. Clear but for two letters, which the reader noted as grey at the date at the head of each. Asked, the memoirist said she had set both a year earlier than she wrote them, so as to have been the young woman she wished, and the grey agreed with her. The school bound in the two letters with their corrected dates, beside the originals, and has not regretted it.
+
+  Teige, *Accounts Rendered*, 2098. A bookkeeper’s life, read to the end in three days and clear in every column. The reader noted that she had never before been so thoroughly bored by a clear book. The note was printed on the title leaf with the reader’s leave, and the memoirist said it was the best review she had had.
+
+  Hegge, *What I Told the Court*, 2124. A magistrate’s memoir, read over eight days, with grey in nearly every chapter on the sentences and none on the weather. The reader said only that the man remembered the weather accurately. The school sets the note to first-years as an exercise: what does grey on a justification show, if it shows belief and not the thing itself?
+
+  Solheim, *The Year My Brother Went to Sea*, 2128. The latest of the school’s copies. Read in full, four days, by a reader who stopped once, in the third chapter, because the memoirist was weeping and the grey could not be told from the breath on the cold. The reading went on the next day in a warmer room. Clear but for a faint grey on the last page, which the reader noted as the size of a hope.
+
+  I have read every book on this list, and I have not written one. A librarian’s life would read clear, and nobody would buy it. I am content with that. The grey shows what a person believes. It has never once shown me what happened, and I have stopped expecting it to.
+variants:
+  - paragraph: 5
+    text: "Skarstein, *Everything I Remember*, 2111. Read in full, two days. Grey from the first page to the last, faintly and evenly, like a winter sky. The poet printed the note on the title leaf in larger type than the title. It sold better than any clear one."

@@ -1,0 +1,73 @@
+schema: 2
+id: the-dipping-book
+kind: book
+status: draft
+title: "The Chandler’s Year"
+spine: "THE CHANDLER’S YEAR · FORDE"
+author: "Hester Forde, Chandler"
+date: { year: 1744, display: "Bristol, 1744" }
+
+stratum: 0
+class: 6
+division: 80
+mark: FOR
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [20, 16, 2.5]
+  mass_kg: 0.45
+  binding: "a shop book: rough sheep over pasteboard, sewn on three thongs, the leaves of coarse laid paper ruled by hand; the lower edge of the text block is spotted and glazed with old wax drips"
+  cover: "Rough tan sheepskin over boards, gone dark and glossy along the fore-edge where waxy thumbs opened it a thousand times. A pale drip of beeswax has run and hardened across the lower corner of the front board like a frozen tear. In the centre, a small paper label in a firm brown-ink hand: The Chandler’s Year — H. Forde. Wine Street. Above it, burnt into the leather with a hot iron, a crude beehive of three stacked rings."
+  condition: worn
+  colour: "waxed tan"
+
+length: excerpt
+effects:
+  - kind: boon
+    id: grants
+    trigger: read_complete
+    params: { ability: recipe-candle }
+    note: "Hester Forde’s dipping: wax, a wick, the rack, and patience."
+yield: { read: 3, shelve: 1 }
+teaches: [recipe:candle]
+teaches_at: { "recipe:candle": 8 }
+puzzles: [chandlery.dipping-rack]
+room: chandlery
+tells: [imprint-checks]
+
+text: |
+  # The Chandler’s Year
+
+  *Set down for my apprentice by Hester Forde, wax-chandler, at the sign of the Hive in Wine Street, Bristol, 1744: being the work of the shop month by month, and how a candle is made.*
+
+  **Of the seasons.** A chandler’s year begins at Michaelmas, when the evenings draw in and the town remembers it has no light of its own. From then until Lady Day we work every hour the excise allows. Cold is our friend. Wax sets kindly in a cold shop, and a dip laid on in November is hard by the time you have turned to the next rod. In July the wax sulks on the wick and slides off it like butter off a hot knife, and we do our accounts.
+
+  **Of the wax.** Buy your wax in the cake, from the country, and never from a man who will not let you break a cake to see the middle. Good wax is the colour of a primrose going over, and smells of the hive. Bleach it on the green in May if the customer wants white. Most do, and pay for it. Tallow I leave to the tallow-chandlers of Temple Street, who are welcome to the smell.
+
+  ---
+
+  **Of the making.** This is the whole of it. You may learn it in an afternoon and spend your life getting it right.
+
+  Light your fire under the vat and bring the wax to melting, slowly. Never let it boil. Wax that boils goes brown and smells of it, and you will smell of it, and so will the shop for a week.
+
+  Cut your wick from twisted cotton, a little more than twice the length of the candle you want, and loop it over the rod of the dipping-rack so that it hangs down in a pair. Take the rod to the vat and dip, steadily, all the way down and up again. Hang it on the rack and let it cool. Then dip again. Each dip lays on a coat no thicker than a sheet of paper, and a good taper wants thirty of them, so you will walk more miles between the vat and the rack in one winter than a carrier walks to Bath.
+
+  For each candle, then: one measure of wax and one wick, dipped at the rack and hung to cool. Never lay a warm candle down. It remembers the board, and burns crooked ever after.
+
+  The wax-chandlers of London pour their wax and think dipping beneath them. I dip. Mine stand as straight as theirs and burn an hour longer, and the manager of the playhouse at Jacob’s Wells, who buys my best for the stage, has never once sent one back.
+
+  ---
+
+  **Of the exciseman.** Give him notice in writing before every making, as the Act requires, and do not begin until he has had time to come. He will weigh what you make and charge you on it, wax at four times the rate of tallow, and he will look at your candles as if they had done him an injury. Give him a dish of tea. It costs less than an argument.
+
+  **Of the customers.** The merchants want wax for their dining-rooms and tallow for their kitchens, and will try to buy both at the tallow price. The ships’ chandlers on the Quay want short, thick candles that will not roll in a swell. The ladies of College Green want white. One old gentleman in Corn Street buys a pound of my best every week and reads by it until two in the morning, and I would sell to him at cost if he would let me.
+
+  A candle is the only goods I sell that the buyer destroys by using, and comes back glad to buy again. I have never once been ashamed of the trade.
+marginalia:
+  - hand: green
+    after_paragraph: 6
+    text: "The left-hand vat draws best. Light the hearth under that one, and don’t hurry it."
+  - hand: flett
+    after_paragraph: 6
+    text: "Hurried it. Brown, and the smell, exactly as promised. Left-hand vat now."

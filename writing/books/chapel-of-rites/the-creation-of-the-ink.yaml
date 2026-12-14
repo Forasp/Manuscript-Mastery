@@ -1,0 +1,59 @@
+schema: 2
+id: the-creation-of-the-ink
+kind: book
+status: draft
+title: "How the World Was Inked"
+spine: "WORLD INKED"
+author: "The First Scribes"
+date: { year: null, display: "before the making, in the draft" }
+
+stratum: 1
+class: 2
+division: 10
+mark: INK
+form: ""
+
+language: ink-script
+physical:
+  dimensions_cm: [24, 17, 1.8]
+  mass_kg: 0.45
+  binding: "full black goatskin, very worn, over thin boards; the leaves are heavily blotted, corrected and overwritten, with words struck through and others squeezed in above; the gilt on the edges darkens and brightens like ink drying"
+  cover: "A tall black book whose leather has worn brown at every edge, the front board covered in a great spreading blot of glossy black ink that has run toward the bottom corner and dried in a long drip. Within the blot, if the book is tilted, faint gilt letters show and vanish. A quill is tooled small in the top corner, its nib split."
+  condition: worn
+  colour: "ink black"
+
+length: excerpt
+yield: { read: 1, shelve: 1 }
+room: chapel-of-rites
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  Before anything was made, it was written. That is the first thing the First Scribes teach. The second: it was written in a hurry.
+
+  There were four scribes and one inkpot, and the world was wanted by morning. So the mountains were set down heavily, the rivers in a running hand, and the sea in one long smear where a sleeve dragged through the wet. Wherever a word was written, the thing came after it and stood in its place.
+
+  The first, who was the tallest, wrote the heights, because she could reach. The second wrote the low places, because he sat on the floor. That is why the world is steep in some parts and flat in others: it is two people’s handwriting. Where their work meets there are hills, and the hills are the places where the scribes passed the pot and had to correct each other.
+
+  The stars are the dots where the youngest scribe tried the pen before he began, on the edge of the page, and was told off for it. There were far too many to rub out, so they were left. The youngest has looked embarrassed ever since, which is why the stars twinkle.
+
+  Whatever was said aloud in a valley the left-handed scribe wrote twice, since her hand was on the page before she noticed it had already been there. That is the echo. It is always a little fainter than the word, as a second copy is, and it always has the last word, which is what one expects of a second copy.
+
+  ---
+
+  The First Scribes did not write in letters as we do. Each mark was the outline of the thing it named, drawn round it as it was set down, so that the writing and the thing were exactly the same size. That is why nothing in the world is quite the size you expect. It was written quickly, and an outline drawn quickly is generous.
+
+  Nobody wrote the people. They are what happened in the margin, where the scribes were passing remarks to one another: *Is this right? Leave it. Who has the pot?* Each remark stood up and looked about. People have been asking questions in the same tone ever since, and getting the same answers, which are usually: leave it.
+
+  The cat was a flourish at the end of a long word, and the left-handed scribe was embarrassed by it, since a flourish is not a thing. It got up, however, and has never once been sorry. The tallest scribe said it was the one creature in the whole world that nobody had meant, and the cat has taken that as a compliment.
+
+  ---
+
+  Who wanted the world by morning is not written anywhere. The scribes did not ask; it was the sort of work one did not ask about. Morning was only a word in the order, *by morning*, and when they came to it they found it already there, standing at the door with its hands folded, very patient. They were ashamed to be so slow.
+
+  In the last quarter of the night the pot ran low, and the scribes wrote lighter. What they wrote then is the winter: thin, and grey, and set down with a dry pen, and rather smaller than the summer. It is the part of the world that nobody had time to go over twice. The scribes say it is also the nearest to the first draft, and so, perhaps, the most honest.
+
+  At the bottom of the page the four of them put their names in a row, in their hurry, so small that nobody has been able to read them since. They were pressed so firmly that nobody has been able to rub them out. That is thought to be the polite thing to do with a signature so small, and the world has done it ever since.
+
+  Mistakes were made. The hedgehog is a word that was struck through and not quite scraped away. The fog is a line rubbed out. The night is the inkpot, knocked over near the end, when the scribes were too tired to clean it up, so they gave it a name and went to bed.
+
+  That is why the dark comes back every evening. Nobody has ever finished mopping it.

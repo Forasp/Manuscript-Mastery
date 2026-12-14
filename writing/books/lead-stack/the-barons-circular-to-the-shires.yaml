@@ -1,0 +1,86 @@
+schema: 2
+id: the-barons-circular-to-the-shires
+kind: book
+status: draft
+title: "The Barons’ Circular to the Clerks of the Shires, the Late Issue"
+title_original: "Litterae baronum ad clericos comitatuum"
+spine: "LITTERAE"
+author: "The Exchequer of the Unending Survey"
+date: { year: null, display: "the Hall of the Exchequer; the year entered elsewhere" }
+
+stratum: 4
+class: 3
+division: 20
+mark: CIR
+form: ""
+
+language: latin
+physical:
+  dimensions_cm: [34, 23, 7]
+  mass_kg: 7.0
+  binding: "five lead-cased ledgers, oak boards sheathed in sheet lead folded and hammered over the edges, each on two iron rings; the circular written out large at the head of the first, as it was sent, and the shires’ answers after it, a line or two each, in many hands copied into one; stamped LITTERAE, with the volume numeral punched small beneath; the five alike, the first the most worn at the head where it was read"
+  cover: "A lead-cased ledger, dull grey and broad, lying flat on the floor of a bay, its lead rubbed paler along the top of the front board, as if many hands had rested there to read. Stamped in square capitals: LITTERAE, and a small numeral beneath. The dust lies level on it, thinner where the lead is rubbed."
+  condition: worn
+  colour: "lead grey"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: immovable
+    trigger: carry
+    ends: counter:levitate
+    note: "The Barons write to every shire at once. Every shire wrote back, and every answer is in it."
+yield: { read: 4, shelve: 1 }
+room: lead-stack
+tells: [immovable]
+
+text: |
+  **THE BARONS’ CIRCULAR TO THE CLERKS OF THE SHIRES.** The late issue. Written out at the head of this volume as it was sent, by riders, to every shire on one day; and after it the answers of the shires, as they came, a line or two each.
+
+  The Barons of the Exchequer to the clerks of every shire, greeting. Send no more wains to Westminster. The Hall is full, and the road to it is level with the fields, and a wain is no longer quicker than a man. Keep the volumes of your shire in your shire, and enter them there.
+
+  Enter the roads as level. Where a road still lies lower than the fields, enter it so; where it lies with them, enter it as the Register of the Roads has it, a road level with what is on either side of it. Enter the bridges as they stand, and the rivers under them as slow.
+
+  Do not come to Westminster unless you are sent for. A clerk on the road is a clerk not at his desk, and the road is long now, being level the whole way. Send your word by riders, and the riders will be entered at every stage, as before.
+
+  The Barons thank the clerks of the shires for their work, which has been well done in every shire from the first year to this, and goes on as it has gone. Send word how your shire lies, a line or two, and it will be entered here. *Given at the Hall of the Exchequer.*
+
+  *The answers of the shires.* Kent: level to the sea, and the sea come a little further in than it was, and entered coming. Middlesex: the clerks of Middlesex thank the Barons, and are not coming, being next door already. Surrey: the chalk level, and entered as chalk.
+
+  Sussex: the Weald level with the coast, and its oaks standing in the level as before, and entered standing. Essex: as level as it nearly always was; the volumes kept at Colchester and at Chelmsford, and the clerks of the possible at Colchester busy.
+
+  Norfolk: as flat as ever it was, and the clerks of Norfolk would have it known that it was always flat, and is no flatter for being asked. Suffolk: the same, with less to say about it.
+
+  Cambridgeshire and Huntingdonshire: the Fens no lower than they were, the Fens being already as low as land can go and still be called land; the eels entered as before, in the tanks. Lincolnshire: the Wolds come down to the Fens, and the two of them entered as one.
+
+  Northamptonshire, Leicestershire and Warwickshire, by one rider, the three having agreed: the Midlands like a table, and the clerks of the Midlands entering it from one side to the other without once going uphill. Bedfordshire: the same as Northamptonshire, and glad to be.
+
+  Worcestershire: the Vale of Evesham lower, and the orchards bearing; a survey of one orchard sent under its own case. Gloucestershire: the Severn slow, and the Cotswolds no longer to be seen from it, being level with it. Herefordshire: the same, and the cider entered.
+
+  Shropshire: the bridges marked and entered, and Bridgnorth’s bridge down in the middle, as Bridgnorth has written before and writes again. Cheshire: level to the Mersey. Staffordshire: the potters entered at their work, and the clay beneath them level, and the pots.
+
+  Devon: the moor gone down to the lanes, and the lanes to nothing in particular. Cornwall: the tin entered under the ground, and the ground lower over it. Somerset: the Levels no lower, like the Fens, and saying so. Dorset, Hampshire and Wiltshire: level, and entered, and nothing further to add, which is entered.
+
+  Yorkshire: the vale of York level; the city of York has written apart, and has been answered apart. The North Riding: the moors lower; the hills still standing. Durham: hilly, still. Northumberland: the same. Cumberland and Westmorland: the hills stand, and the clerks there enter them standing, and send this by a drover, being busy.
+
+  Berkshire: the Downs standing over the Vale as they always did, and the Thames slow below them, and entered slow. Oxfordshire: the clerks of Oxford thank the Barons and send a copy of their answer to the clerks of Cambridge, who will not want it. Buckinghamshire: the Chilterns entered as hills, the beeches on them as beeches, and the vale beneath as it is.
+
+  Hertfordshire: the Lea and the Colne running as before, and the clerks of Hertford sending this by a rider whose horse knew the road. Rutland: one line only, which the Barons have had entered as sufficient, and that is *Rutland, small, and entered.* Nottinghamshire: the Trent entered at every ford, and the forest of Sherwood entered at every oak, by the clerks who are still at it.
+
+  Derbyshire: the Peak stands, and is entered standing; the clerks add that nobody asked it to, and that it has not offered to move. Lancashire: the sands entered at the ebb and again at the flow, the clerks of Lancaster noting that a thing which comes and goes twice in a day takes twice the leaf. The Ribble is slow, and the moss behind it very quiet.
+
+  The City of London, which answers apart as it always has: its walls standing, its streets entered by the house, its houses by the room, its rooms by the hearth, and its chimneys by the smoke. The Mayor thanks the Barons. The Aldermen thank the Mayor. The clerks of the City ask the Barons to send nothing more by the river, the river being in the City’s ward and already entered twice.
+
+  Norwich, answering apart: the Wensum entered at the bridges, and the churches of the city entered one by one, with the number of them left to the reader, who may count them if he has the day. The Castle stands on its hill. The clerks add that the county about it is flat, and was not made so by the Barons, and wish the Barons to have that in writing.
+
+  Bristol, answering apart: the Avon entered at the ebb, when the ships lie in the mud and all lean one way, and again at the flow, when they right themselves. Chester: its Rows entered up and down, the upper walk and the lower alike. Exeter: the Exe slow, the cathedral standing, and the clerks of Exeter much occupied with the cloth.
+
+  The Cinque Ports, answering together by one rider, there being but one road among the five: the shingle at Dungeness entered stone by stone, which is a work for a lifetime, and has been begun; the cliffs at Dover entered as cliffs, the chalk of them as chalk. The sea at Romney lies a little further in, as in Kent. The fishermen are entered, and their boats, and their opinion of the clerks.
+
+  The Isle of Wight, by boat, a little late: the Solent entered, the chalk downs on the island entered, and the sheep on the downs, each by itself, which the clerks say is not unlike the sheep of the mainland and is no easier. The Scilly isles, by a fisherman who was passing: the rocks as they were. He would answer for no more than that, being in a hurry for the tide.
+
+  Of the riders: the riders of the Barons are entered at every stage, as before, with their horses and the inns at which the horses were changed. The inn at Stamford has entered thirty-one riders in a night and run out of straw. The inn at Newark has entered the same riders, and run out of beer. Both have been thanked.
+
+  Kent again, sent by a second rider that same evening, correcting the first: the sea has come a little further in since the morning, and the answer is entered again as it now stands. The morning’s answer is entered beside it. The clerks of Kent add that they will send a third if it comes in further, and ask the Barons not to be uneasy at the sight of the rider.
+
+  Of the shires, every one answered, and every answer is entered here and in its shire. The Barons have read them all, and have entered that they read them, and thank the shires again. The work goes on in every shire as it has gone.

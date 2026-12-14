@@ -1,0 +1,77 @@
+schema: 2
+id: glowing-sea-chart
+kind: book
+status: draft
+title: "Phosphor Chart of the North Sea Lanes"
+spine: "PHOSPHOR CHART · NORTH SEA · 2201"
+author: "Lighthouse Minds Authority"
+date: { year: 2201, display: "Den Helder, 2201" }
+
+stratum: 3
+divergence: { year: 2077, point: "The lighthouses of the North Sea are given minds of their own." }
+class: 9
+division: 80
+mark: LIG
+form: f
+
+language: english
+physical:
+  dimensions_cm: [64, 48, 0.6]
+  mass_kg: 0.45
+  binding: "none: a single sheet of phosphor-film laminated to thin kelp-felt, kept in a sleeve of grey-green kelp-felt stamped in silver"
+  cover: "A flat grey-green felted sleeve, fibrous like pressed seaweed, stamped with a small silver lighthouse lens. Half drawn out, the chart inside is a deep blue-black, its coastlines, shipping lanes and soundings glowing soft sea-green like phosphorescence in a wake. Each lighthouse is a small bright point with a hand-lettered label beside it, and some points burn brighter than others, as if they were paying more attention."
+  condition: sound
+  colour: "blue-black and sea green"
+
+length: excerpt
+yield: { read: 2, shelve: 1 }
+room: map-gallery
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  # Phosphor Chart of the North Sea Lanes
+
+  *Lighthouse Minds Authority. Edition of 2201. Printed in phosphor ink: read it in the dark.*
+
+  Lights are shown with their names and their moods at the time of printing. Moods change. Where a light and this chart disagree, the light is right. Hail it and ask.
+
+  **Bell Rock:** attentive. Answers on the hour.
+
+  **Longstone:** fond of fishing boats; strict with yachts.
+
+  **Lange Jaap:** patient. Prefers to be climbed.
+
+  **Brandaris:** opinionated in fog. Listen anyway.
+
+  **Lindesnes:** homesick for its old coal fire.
+
+  **Hanstholm:** grieving; its last keeper has retired. Give it a wide berth and a kind word.
+
+  **Ameland:** reserved. Answers when hailed alone, and by day. The light to the east of it has views on the tide, and Ameland has views on those views, so keep the two apart.
+
+  **Schiermonnikoog:** reserved. Hail it alone and ask only for the tide at the Lauwers. It will give you the tide, once, firmly, and will not be argued with. Do not mention Ameland.
+
+  **Helgoland:** amused. Answers in German, English or Frisian, as you hail it, and now and then in the others, to keep in practice. Its soundings are honest, and it is amused by what it finds in them.
+
+  **Skagen Grey:** withdrawn. The old white tower beside it is shown as a hollow ring and is not to be woken. The Grey will not speak of itself, and the Authority does not advise pressing it. It has been known to speak of the old tower, at length, if asked at night.
+
+  **Borkum:** exact. Recites the banks of the Ems approach in order, from the seaward end, without being asked. Listen to the whole recital once. It is correct, and it knows if you were not listening.
+
+  **Spurn:** weary. Stands where the spit of sand moves under it, and has moved with it twice. Speaks softly, and sometimes from a little to one side of where it is drawn. Take its bearing, and then take it again.
+
+  **Flamborough Head:** cheerful. Cheerful in every weather, which some masters find tiresome and most find a comfort. It reports the state of the chalk cliffs beneath it and the number of birds on them, accurately and at length. Ask for the tide, and stand by for the birds.
+
+  **Utsira:** distant. Stands alone on its island and takes a while to answer, so wait for it. It prefers the questions of those who have come far. Hail slowly, and give it the whole of your name.
+
+  Lights shown as a hollow ring are asleep. Do not wake them for anything less than weather.
+variants:
+  - paragraph: 9
+    text: |
+      **Hanstholm:** grieving; its last keeper has retired. Give it a wide berth. It would rather not be spoken to.
+  - paragraph: 4
+    text: |
+      **Bell Rock:** attentive. Answers before you hail.
+marginalia:
+  - hand: flett
+    after_paragraph: 3
+    text: "I kept a light eleven years. It had moods. Nobody at the Board would have it."

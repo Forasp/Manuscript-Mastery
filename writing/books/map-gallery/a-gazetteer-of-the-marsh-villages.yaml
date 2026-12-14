@@ -1,0 +1,68 @@
+schema: 2
+id: a-gazetteer-of-the-marsh-villages
+kind: book
+status: draft
+title: "A Gazetteer of the Marsh Villages of the Low Weald"
+spine: "GAZETTEER · LOW WEALD"
+author: "the reed-reckoners of the Low Weald"
+date: { year: null, display: "the Low Weald, in the year the eel-weirs were counted" }
+
+stratum: 1
+class: 9
+division: 50
+mark: MAR
+form: ""
+
+language: weald-speech
+physical:
+  dimensions_cm: [21, 15, 2]
+  mass_kg: 0.3
+  binding: "each part a book in covers of woven rush over thin board, sewn with twisted reed-fibre through the fold; a gilt heron on each front board; the part numeral in roman on a small rush tab at the head of the spine"
+  cover: "A cover of rush woven close in a herringbone, green-gold going to straw at the edges, over a thin board that shows at one worn corner. On the front, a heron in gilt, standing on one leg in a few gilt lines of water; in candlelight its long neck seems to bend down towards the water and straighten again. A small tab of plaited rush at the head of the spine carries the part numeral."
+  condition: worn
+  colour: "rush green and straw"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: map-gallery
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  Set down by the reed-reckoners, who go round the Weald by punt each spring to count the eel-weirs for the Dyke-Reeve, and count everything else while they are at it. The villages are given in the order the punt reaches them, from the sea-wall inland: each with its causeway, its weirs, its reed-beds, its height at the winter flood, and its word for neighbour, which is always a plant, and never the same one twice.
+
+  The punt goes round in the second week of April, when the weirs are set and the reed has not yet sprung. Three reckoners go in it: one to pole, one to count, and one to hold the book dry, which in the Weald is the hardest of the three. The Dyke-Reeve’s own punt follows a day behind, to see what has been left out. It is generally the same few things, and the reckoners leave them out on purpose, as a courtesy to him.
+
+  An eel-weir is counted when it has a name, a keeper and a hurdle of split hazel across the dyke, and not before. A weir with only a name is a hope. A weir with only a hurdle is a fence, and the Weald has enough of those. The reckoners notch a tally-stick for every weir that satisfies all three, and the sticks are burned at the Reeve’s fire after the count.
+
+  Villages stand on causeway, wall or rise of clay, and the ways between them are of faggots laid crosswise with clay stamped on top, a punt’s breadth and a little more. On a causeway one keeps left, so that the eel-cart may pass; the cart has right of way because it has the eels. Causeways sink a hand each winter and are raised a hand each spring, which is why they have never got any higher.
+
+  Sallow End. Nine houses and the boat-shed, on the causeway nearest the sea-wall. Eel-weirs, five. The beds here are cut first in the season, and say so. At the winter flood the village stands two hands above the water. The Sallow End word for neighbour is *sallow*, for the grey willow, which stands by you in the water and says nothing about it afterwards.
+
+  Hob’s Fleet. Six houses, on the old wall where the sea came over in the great tide. Eel-weirs, two. The reed by the wall remembers that tide and would rather not be cut; it is cut anyway, and thanked after. At the winter flood the doorsteps go under, and nobody speaks of moving. Neighbour here is *wall-reed*: one who has held on to something of yours, and kept it until you came.
+
+  ---
+
+  Wick Dyke. Fourteen houses, and more eel-weirs than any village in the Weald: nine, each with its own name and its own opinion of the eels. The eel-men here set their price by looking at you, and the reckoners were looked at for some time. Neighbour at Wick Dyke is *bog-myrtle*, the sweet gale, which is good-natured for as long as you are brewing.
+
+  Thornmere. Seven houses round the mere, and a reed-bed so young it has not yet learned when to stop talking. Ask it nothing you do not want answered at length. Eel-weirs, three. At the winter flood the mere comes up to the gardens and stops there, as it has always stopped. Neighbour is *water-mint*: one who talks over everyone, and whom you would miss.
+
+  Cokel Staithe and Merrow, two villages on one causeway, a stone’s throw apart, and they have never agreed which end of it is whose. Eel-weirs, four and four. In Cokel Staithe a neighbour is *comfrey*, the knitbone, one who says “hold still” and mends you. In Merrow a neighbour is *fleabane*, and Merrow will tell you this is a compliment. Cokel Staithe will tell you otherwise.
+
+  ---
+
+  Fennick. Twelve houses and the meeting-house, roofed with reed from the bed by the eel-dyke, which says the roof will last thirty years and not forty. The thatcher says forty. Eel-weirs, five. At the winter flood Fennick stands three hands above the water, the highest of the villages, and sends punts down to the others with bread. Neighbour is *mallow*: gentle, and with only the one root.
+
+  Fleet Lees. Eleven houses on the long bank, and the ink-house at the end. Eel-weirs, four. The reed-bed south of the bank is old and particular; ask it first, in the plant-words, and wait. At the winter flood the village stands one hand above the water, and is proud of the hand. A neighbour in Fleet Lees is a *lily*, the white water-lily: one who asks first what a thing is for, and then gives.
+
+  The flood-marks are cut in the doorpost of the Fennick meeting-house, one notch for every winter, by the youngest child who can reach. The notches are not labelled and the child is not told what they mean. By the time she can read the marks she has cut a good many of them herself, and needs no one to tell her which winters were bad.
+
+  Reed is cut from January to March, from the sea-wall inland, so that the beds nearest the sea are done before the frosts go. Each bed is asked first, in the plant-words, and thanked after; a cutter who forgets the thanks cuts short the next year, and the bed knows which. The sickles are of the old Hob’s Fleet pattern, curved like a heron’s neck, and nobody has found a way to improve on them, though Merrow has tried.
+
+  The Dyke-Reeve is chosen at Candlemas by the eel-men, who choose a man that owns no weir, so that he may be fair, and then quarrel with him for a year for being so. He keeps the weir-book, the key to the sluice at the sea-wall, and a punt that is repainted every spring at the Weald’s expense. The reckoners’ pay is a flitch of smoked eel and the Reeve’s signature, which is thought to be worth the more.
+
+  The reckoners do not count the herons, who will not stand still for it, and are in any case counted by the eels, who have more reason to. Nor do they count the dogs, who are numerous at Wick Dyke and enumerated badly by their owners. The geese are counted once, from the punt, by the Fennick reckoner, who has a gift for it and gets a different number every time. The Reeve takes the lowest.
+
+  Of the paths between the beds there are none. A stranger who wants to go from Thornmere to Fennick must hire a punt, or a punt-man, or in the last resort a boy, and the boy will say it is not far. It is not far by water. By land it is, in the Weald’s own phrase, a matter of opinion, and the opinion changes with the tide.
+
+  At the end of the count the Dyke-Reeve asked how many villages, and we said eight. He asked how many eel-weirs, and we said thirty-six. Then he asked what the whole Weald’s word was for neighbour, all the villages together, and the reckoners looked at one another in the punt and had to say there was none. There is no plant big enough.

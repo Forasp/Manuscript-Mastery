@@ -1,0 +1,103 @@
+{
+ "_doc": "The faces the reader writes margin notes in (writing/bible/glossary.md 'Hands'), all SIL OFL with OFL.txt beside each file. Register each face with the shell as an @font-face / FontFace under its family, src project/assets/fonts/<file>. hands: hand id -> family (also in project/data/wheel.json hands[].font). upright: hands whose face is itself a hand and should not be given synthetic italic (drop the style's 'i'). The same faces are on the document props (art/tools/document_props.py). Written by art.",
+ "faces": [
+  {
+   "family": "Kalam",
+   "file": "fonts/kalam/Kalam-Regular.ttf",
+   "style": "normal",
+   "weight": "400",
+   "licence": "fonts/kalam/OFL.txt"
+  },
+  {
+   "family": "Architects Daughter",
+   "file": "fonts/architectsdaughter/ArchitectsDaughter-Regular.ttf",
+   "style": "normal",
+   "weight": "400",
+   "licence": "fonts/architectsdaughter/OFL.txt"
+  },
+  {
+   "family": "Cedarville Cursive",
+   "file": "fonts/cedarvillecursive/Cedarville-Cursive.ttf",
+   "style": "normal",
+   "weight": "400",
+   "licence": "fonts/cedarvillecursive/OFL.txt"
+  },
+  {
+   "family": "Caveat",
+   "file": "fonts/caveat/Caveat[wght].ttf",
+   "style": "normal",
+   "weight": "400 700",
+   "licence": "fonts/caveat/OFL.txt"
+  },
+  {
+   "family": "Gochi Hand",
+   "file": "fonts/gochihand/GochiHand-Regular.ttf",
+   "style": "normal",
+   "weight": "400",
+   "licence": "fonts/gochihand/OFL.txt"
+  },
+  {
+   "family": "Kaushan Script",
+   "file": "fonts/kaushanscript/KaushanScript-Regular.ttf",
+   "style": "normal",
+   "weight": "400",
+   "licence": "fonts/kaushanscript/OFL.txt"
+  },
+  {
+   "family": "Cinzel",
+   "file": "fonts/cinzel/Cinzel[wght].ttf",
+   "style": "normal",
+   "weight": "400 900",
+   "licence": "fonts/cinzel/OFL.txt"
+  },
+  {
+   "family": "Space Grotesk",
+   "file": "fonts/spacegrotesk/SpaceGrotesk[wght].ttf",
+   "style": "normal",
+   "weight": "300 700",
+   "licence": "fonts/spacegrotesk/OFL.txt"
+  },
+  {
+   "family": "EB Garamond",
+   "file": "fonts/ebgaramond/EBGaramond[wght].ttf",
+   "style": "normal",
+   "weight": "400 800",
+   "licence": "fonts/ebgaramond/OFL.txt"
+  },
+  {
+   "family": "EB Garamond",
+   "file": "fonts/ebgaramond/EBGaramond-Italic[wght].ttf",
+   "style": "italic",
+   "weight": "400 800",
+   "licence": "fonts/ebgaramond/OFL.txt"
+  }
+ ],
+ "hands": {
+  "green": "Kalam",
+  "pencil": "Architects Daughter",
+  "flett": "Architects Daughter",
+  "tull": "Cedarville Cursive",
+  "quist": "Space Grotesk",
+  "mekhitar": "EB Garamond",
+  "jaladri": "Gochi Hand",
+  "yusuf": "Caveat",
+  "wen": "Kaushan Script",
+  "theodosia": "Cinzel",
+  "iuty": "EB Garamond",
+  "first": "EB Garamond",
+  "owner": "EB Garamond",
+  "unknown": "EB Garamond"
+ },
+ "upright": [
+  "green",
+  "pencil",
+  "flett",
+  "tull",
+  "quist",
+  "mekhitar",
+  "jaladri",
+  "yusuf",
+  "wen",
+  "theodosia"
+ ]
+}

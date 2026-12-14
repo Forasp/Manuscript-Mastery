@@ -1,0 +1,84 @@
+schema: 2
+id: books-of-cookery-i-have-cooked-from
+kind: book
+status: draft
+title: "Books of Cookery I Have Cooked From: a Bibliography, with the Results"
+spine: "COOKERY"
+author: "Mrs Ellen Entwistle, cook, of Winckley Square, Preston"
+date: { year: 1889, display: "Preston, 1889" }
+
+stratum: 0
+class: 0
+division: 30
+mark: ENT
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [18, 11.5, 3.2]
+  mass_kg: 0.45
+  binding: "a fat small octavo in brown sheep gone dark and soft with handling, the boards spotted with old grease, one lower corner charred where it lay too near a range, a flour thumbprint on the title leaf; written in a round kitchen hand in brown ink; COOKERY in gilt on the spine, and the part numeral in roman on a small plate at the head of the spine"
+  cover: "A squat, fat little book in brown sheepskin worn soft as a glove, darker in blotches where grease has soaked in over the years. One lower corner is charred black and crumbly, as if the book once sat on the rail of a kitchen range. No title on the front board, only a pale stain from the foot of a basin. COOKERY in small rubbed gilt capitals on the spine, and a small plate at its head for the part numeral."
+  condition: worn
+  colour: "brown"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: catalogue-hall
+tells: [imprint-checks]
+
+text: |
+  *Books of cookery I have cooked from, set down at Winckley Square in the winter of 1889 by Ellen Entwistle, forty years cook in this house, with what I made from each and how it went. I leave out the books I have only read. A receipt not cooked is a rumour.*
+
+  *A Sure Guide to the Kitchen*, 1746. Sheepskin, the corners gone to fur. Bought off a barrow at the Guild of 1842 with my first quarter’s wage, from a man who said it was very old, which was the one true thing he said. I made its quaking pudding in a cloth, and it quaked.
+
+  *The Modern Housewife’s Instructor*, 1797. Had it of a cook at Lancaster. The receipts are all copied from an older book, the errors too: the plum cake wants a pound of butter where the old book wanted half. I made it as printed, once. It was very rich and it did not rise, and the master liked it best of all.
+
+  *The Farmer’s Wife’s Receipt Book*, 1803, in a limp cover gone soft as a glove. It has more on cheese and on the curing of a pig than any book in the house, and nothing at all on sauces, the farmer’s wife having apparently dined on the pig without. I salted a flitch by it the winter the master’s father died, and we ate from it until Whitsun. The master said it tasted of home, and I did not ask whose.
+
+  ---
+
+  *The Art of Cookery Made Plain and Easy*, a printing of 1784, given me by the master’s mother the week I came. Plain it is. Easy it is not, unless you have six under-cooks. Its white soup fed the christening of the master’s eldest, forty at table, and the vicar asked for it written out. He thinks it is mine.
+
+  *A New System of Domestic Cookery*, 1819. Borrowed of the cook three doors down in 1851 and not yet given back; we do not speak of it. The walnut pickle is the best in any book, and I send her a jar every Christmas, which is understood between us as the rent.
+
+  *The Family Receipt-Book of Useful Knowledge*, 1810. Its calf’s-foot jelly would not set. I made it three times. The third time I read the receipt aloud to the scullery girl, slowly, and between us we found it: the printer had left out the feet.
+
+  *The Pastry-Cook’s Companion*, 1824, a little thing in green cloth that has been dropped in flour so often the cloth has taken the colour. Its puff paste wants a cold room and a patient hand, and gives back as much as it is given. I have made nothing finer from any book. I will say no more, for the cook at the Bull would pay me to.
+
+  ---
+
+  *Cookery for the Sick-Room*, 1832. Beef tea, barley water, a calf’s-foot jelly that sets. I nursed the mistress through the fever of 1849 from this book, a spoonful at a time, and the doctor said the beef tea had done more than he had, having tried everything else first.
+
+  *The Lancashire Housewife’s Assistant*, Fishergate, 1838. Every receipt in it is out of the *Sure Guide*, word for word, with Lancashire put on the cover. I made the same veal pie from each and sent both up. The master said he could tell the Lancashire one at once. I said, the left, sir. He was pleased with himself all week.
+
+  *Modern Cookery for Private Families*, 1845. The best book of the lot, and written by somebody who had stood at a range, for it says how long. If the kitchen took fire I would carry this one out first, and then go back for the master.
+
+  *Receipts for the Preservation of Fruit*, 1836, bound with a calendar for the garden, which is the better half. By it I have put up the quinces off the south wall every October, and the jelly has gone to the master’s table and the pulp to the servants’, which is the natural order. The book says to use a jelly-bag and not to hurry it. I hurried it once, and the mistress, who never spoke against anyone’s cooking, said it was a very interesting jelly.
+
+  ---
+
+  *La Cuisinière Bourgeoise*, a Paris printing of 1815, in French, which I do not read. Bought for the pictures, of which there are none. Miss Lettice read me the sauces out of it on wet afternoons before she married, and I made three. They were very like English sauces, with more butter and less hurry.
+
+  *Cheap Dinners for Working Homes*, a sixpenny book given out by the Relief Committee in the cotton famine, 1862. I made its pea soup in the yard copper, forty gallons a day, for the families off the mills in Friargate. They were good people in a bad year, and they brought the cans back washed.
+
+  *A Treatise on Brewing and Home Wines*, 1799, given me by the under-gardener at Walton-le-Dale for helping him with a pig. I have never brewed from it, the master being a temperance man by daylight and the house not having had a barrel in forty years. I have made its elderflower wine, which is not strong, and its cowslip, which is, and which the vicar took for lemonade and was sorry for afterwards.
+
+  *The Fishmonger’s Friend*, 1859, a poor book with good plates, bought for sixpence off a stall on the Market Place. It says a salmon should be dressed the day it is caught, which any child at Penwortham could have told it, and boiled in salt water, which I knew already. Where it earns its sixpence is the page on turbot, which I have never once been able to afford.
+
+  *Cooking by Gas*, a pamphlet of last spring, given away by the Gas Company at the Corn Exchange. The master has bought the stove. I lit it the first morning with a taper from the range, and since then it lights as easy as you please. Its sponge was the best I have made in forty years, and I shall not forgive it.
+
+  *The Preston Cookery Book, by a Committee of Ladies*, 1867, got up for a charity bazaar. Every lady gave her best receipt and left out one ingredient, so that the bazaar sold a good many books and not one good cake. Mine is in it, on page forty, my Chorley cakes, and I left out nothing, and was thought very simple.
+
+  *Plain Cookery for the Board Schools*, 1884, which I was lent by the teacher when I went down on a Thursday to see the girls make a batter pudding, four to a stove. They made it very well, and one of them asked me what the master’s dinner was, and I said mutton. She said mutton was nothing, they had it every day, and it was not the same. I would have the book, and the girls, in any kitchen of mine.
+
+  ---
+
+  *The Young Cook’s First Book*, 1871, sent me at Christmas by our old scullery girl, now cook at Lytham. I taught her better than any receipt in it. It is a poor book. I have made its mince pies every Christmas since, out of respect.
+
+  *Dinners for Every Day of the Year*, 1873, a bill of fare for each of the three hundred and sixty-five. In sixteen years I have cooked perhaps nine of them as the book had it, and the master has never once eaten what the book proposed for the day. I have kept it to look at, as other women keep a sampler. It is very restful to read of a dinner that nobody will ask for.
+
+  Left out: the books I have read and not cooked from, being most of them; and one from London, of dinners in eight courses carried round by footmen, which I read twice and put in the dresser drawer, where it does very well.
+
+  That is the shelf, as far as I have cooked it. The plum cake I still make from the book of 1797, as printed, butter and all, because it does not rise and the master likes it, and he is seventy-four, and I am not going to start being right about it now.

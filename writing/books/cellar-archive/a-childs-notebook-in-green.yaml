@@ -1,0 +1,59 @@
+schema: 2
+id: a-childs-notebook-in-green
+kind: document
+status: draft
+title: "A Child’s Notebook"
+spine: ""
+author: "Unknown"
+date: { year: null, display: "undated" }
+home_slot: cellar-archive.chest-117
+carryable_in_pocket: true
+
+language: english
+physical:
+  dimensions_cm: [15, 10.5, 0.4]
+  mass_kg: 0.04
+  binding: "a small stapled notebook of thirty-two leaves, faintly ruled, in soft card covers; written throughout in green ink, the letters large, round and pressed hard, all leaning the same way; one page of labels cut out with scissors and one label left uncut; inside the front cover, a line written in and rubbed out so many times that the paper there has gone thin as tissue and lets the light through"
+  cover: "A small, plain notebook with soft card covers in faded blue, the corners rounded and furred with handling, the staples gone a little rusty. Half a star-shaped sticker clings to the front, the rest picked away. Nothing written on the cover at all. Held up to a lamp, one patch inside the front cover glows, where the paper has been rubbed almost through."
+  condition: worn
+  colour: "faded blue"
+
+length: fragment
+drop_cap: false
+yield: { read: 2, shelve: 0 }
+clues: [C-31]
+puzzles: [cellar-archive.chest-117]
+room: cellar-archive
+
+text: |
+  *Inside the front cover, in green, on paper rubbed thin:*
+
+  If found please return to {cut}
+
+  ---
+
+  MY BOOKS
+
+  1. the fox one
+  2. the blue one with the boat
+  3. the big atlas (too big for the shelf so it lies down)
+  4. the one about stars
+  5. the dinosaur one LOST :(
+  6. libary books (give back!!)
+
+  ---
+
+  LABELS FOR THE SHELF
+
+  ANIMALS · STORYS · TRUE THINGS · BIG ONES · NOT FINISHED YET
+
+  ---
+
+  HOW TO KEEP BOOKS
+
+  1. Spine furst.
+  2. Dont fold the corners. Use a bookmark or a leaf.
+  3. Clean hands.
+  4. Big ones lie down.
+  5. Put them back where they live so you can find them in the dark.
+  6. A lost book is not gone. It is just somewhere else.

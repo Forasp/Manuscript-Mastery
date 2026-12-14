@@ -1,0 +1,79 @@
+schema: 2
+id: the-book-of-dishes-of-the-karkh-1
+kind: book
+status: draft
+review: [arabic-reader]
+title: "The Book of Dishes of the Karkh Kitchens, in the Two Hundred and Second Year of the Peace of the Walls, Part I"
+spine: "DISHES"
+author: "Rabi‘a bint Hamid, cook to a household of the Karkh"
+date: { year: 1460, display: "Baghdad, 864 (1460), the two hundred and second year of the Peace of the Walls" }
+
+stratum: 2
+divergence: { year: 1258, point: "Baghdad is not sacked in 1258; the city and its libraries stand on the Tigris." }
+class: 3
+division: 70
+mark: RAB
+form: ""
+
+language: arabic
+physical:
+  dimensions_cm: [21, 14, 2.5]
+  mass_kg: 0.45
+  binding: "soft tan leather with a fore-edge flap that folds over the front, a round walled city stamped in blind on the front, the Baghdad paper burnished smooth, a few leaves faintly stained with saffron; DISHES in gilt on the spine, and the volume number (1.1 to 1.20) in arabic on a small plate at the head of the spine"
+  cover: "A soft book in tan leather, supple and a little greasy at the fore-edge, its flap tucked in over the front. Stamped in blind in the middle of the board, a round city: a ring of wall with four gates and a dome in the middle, the lines softened by handling. A yellow stain of saffron has crept in from one corner. DISHES in worn gilt down the spine, and a small plate at its head for the volume number."
+  condition: worn
+  colour: "tan"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-book-of-dishes-of-the-karkh, index: 1, of: 4 }
+room: hearth-hall
+tells: [imprint-wrong]
+
+text: |
+  *The first part: of sour dishes.* In the name of God. My mistress asked me for a book of what is cooked in her house, because her husband’s guests ask after the sikbaj and she is tired of sending me out to the hall to tell them. I am Rabi‘a bint Hamid, cook here twenty-six years, writing in the Karkh in 864, the two hundred and second year of the Peace of the Walls.
+
+  I have made it after the manner of the old Book of Dishes of the year 623, which every kitchen in Baghdad knows and no cook in Baghdad has read to the end, being busy. The old book begins with the sour dishes, because a stomach should be woken before it is fed. So does mine. I begin with the sikbaj, which is the queen of them, and says so.
+
+  Sikbaj. Fat mutton cut in pieces, put in the pot with salt and water, and when it boils skim it, and add good wine vinegar and date-syrup, onions, leeks, carrots in their season, and saffron. The old book says almonds. My mistress says the old book was written for a vizier. We use what the suq has.
+
+  ---
+
+  When the meat is soft, put in a handful of raisins and dried figs, and let the pot sit on a gentle fire until it is quiet. Then wipe the sides of the pot with a clean cloth, and sprinkle a little rosewater over. The old book says to wipe the sides of the pot. It is the best advice in it, and nobody follows it.
+
+  Zirbaj. Chicken or mutton in vinegar and sugar, with almonds pounded fine, saffron to make it yellow, and rosewater, so that it comes to the table white and gold and smelling of a garden. The sugar is the white of Khuzistan, from the sugar-sellers’ row. My master calls it the dish of the merchants of Basra, because it costs what they charge.
+
+  Rummaniya. Meat cut small and balls of pounded meat, cooked in the juice of sour pomegranates with mint. The seeds are squeezed through a cloth by the youngest girl of the kitchen, who has red hands for a week after and is teased for them in the lane. The pomegranates come from the orchards along the Isa canal.
+
+  Hisrimiya. Chicken, or small pieces of mutton, cooked in the juice of sour grapes pressed in the early season, with onions, fresh coriander and a little cinnamon, until the juice has gone to a sauce the colour of a green pond. My master’s guests who have eaten it before say it is the best dish of the year. Those who have not say it looks like a pond. The grapes are bought hard from the vine-sellers by the Kufa Gate in their first week, when they are still sour enough to make a judge weep.
+
+  ---
+
+  Sumaqiya. Soak the sumac in hot water until the water is the colour of a bruise, strain it, and cook the meat in that, with walnuts pounded, garlic, and turnip or eggplant as the season gives. It is a summer dish and is best eaten cool, on the roof, after the heat has gone off the city.
+
+  Madira. Meat cooked in sour milk, with a lemon pressed over at the end. The schoolboys tell a story of a merchant who would not stop praising his own house to a guest while the madira went cold on the cloth. I have served madira to merchants for twenty-six years. The story is true.
+
+  Tuffahiya. Sour apples peeled and quartered, cooked with meat and onions in water and a little vinegar, with a pinch of saffron to colour the broth, and taken out whole at the end so that they sit on the dish unbroken. It is a dish of the cool months, when the apples come down from the north in straw. My mistress says it is a dish that looks like a good household, in which nothing falls apart. I have a good household.
+
+  Of vinegar. Everything in this part stands or falls by it. Use the grape vinegar of the villages up the river, not date vinegar, which is cheaper and tastes of the bottom of the jar. A drop on the tongue tells you. The market inspector’s men take a drop off every vinegar-seller’s ladle, and the honest sellers are glad of them.
+
+  Limuniya. Meat cooked in water with onion and coriander, and at the end the juice of lemons pressed in, and the seeds taken out with a pin, for they make it bitter. The lemons come up from Basra in baskets of damp straw and are dear. The cook who is stingy with lemons makes a dish the guests eat politely, and she knows it by the way the bread goes.
+
+  Of the seasons of sour. In the spring the green grapes, for hisrimiya; in the summer the sumac and the pomegranate, for the heat wants the cool of them; in the cold months apples and lemons, for the body wants a sharpness when the wind comes off the river. A cook who serves sumaqiya in January has not looked at the sky, and a cook who serves tuffahiya in July has not looked at the bill.
+
+  ---
+
+  The cook-shops by the gate of the Mustansiriya sell sikbaj at noon to the students of law, who eat it standing and argue over it. The cook-shop men say a sikbaj tastes better for being argued over. The inspector’s rule is that their pots be covered and their copper freshly tinned, and they keep it, because the students would tell him.
+
+  Of the copper. Sour dishes eat untinned copper, and a pot that has been left to stand with vinegar in it gives the dish a taste of coins. The tinner comes round our lane before the fasting month and before the feast, and tins every pot in the Karkh, and the inspector’s men look at the tin, not the pot, and know a poor tinner by the colour. Ours does it twice. He says that is why we are clean and not why we are rich.
+
+  A guest from the Mustansiriya, a young lecturer in law, ate my rummaniya at a dinner in the fourth month and sent a boy to ask me the name of the dish. The boy came back with a note asking for its reason. I sent him back with the pomegranates. My mistress was pleased with the answer, and has put the note in her chest, which is more than the lecturer has done for the dish.
+
+  Sour dishes keep. A sikbaj of fish, fried first and laid in vinegar, will go up the river with the boatmen to Samarra and come back with them, and be eaten on the way home as well. That is why the pilgrims’ cooks prize it, and why the boatmen call it the honest dish: it is the same at the end of a journey as at the start.
+
+  My master has his sikbaj on Fridays, after the noon prayer, when the guests are gone and the house is quiet. He eats it alone, slowly, with a dry piece of bread, and says nothing of it at all. This is the highest praise a master can give a cook in this city, and I have had it for twenty-six years, and I would not trade it for a wage.
+
+  Of what is put on top. Mint, torn, never cut with a knife; the seeds of the pomegranate, for the rummaniya; a little slivered citron-peel on the zirbaj; and on the sikbaj nothing, since nothing has ever improved it. A dish that goes out of my kitchen with a garnish it does not need comes back with a guest’s compliment and a cook’s grievance, and I would rather have the grievance. The youngest girl does the mint, and tears it with great ceremony, and is not to be hurried.
+
+  My mistress asks why a book of dishes should begin with vinegar. I told her that everything in a kitchen begins sour, the cook included, at the dawn prayer, with the charcoal not yet caught and the water not yet carried, and is sweetened by the day. She has written that down. It is not a recipe.

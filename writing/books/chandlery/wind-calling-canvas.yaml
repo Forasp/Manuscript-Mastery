@@ -1,0 +1,80 @@
+schema: 2
+id: wind-calling-canvas
+kind: book
+status: draft
+title: "Wind-Calling Canvas: the Loft’s Specification"
+title_original: "Toile d’appel : cahier de la voilerie"
+spine: "TOILE D’APPEL"
+author: "the Sail-Loft of the Port of Brest"
+date: { year: 2171, display: "Brest, 2171" }
+
+stratum: 3
+divergence: { year: 2048, point: "Ocean freight goes back to sail, and the sail-lofts learn to call a wind." }
+class: 6
+division: 90
+mark: WIN
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [24, 17, 0.8]
+  mass_kg: 0.16
+  binding: "a thin book in boards covered with grey sailcloth that stirs faintly at the edges in still air, sewn with tarred twine; TOILE D’APPEL stencilled small in white down the spine, and the part number in arabic stencilled in white on a canvas tab at the head"
+  cover: "Pale grey sailcloth stretched over thin boards, the weave tight and even, a doubled seam of tarred twine running round the edge like a sail’s tabling. The loose margin of cloth at the fore-edge lifts and settles by itself, a few millimetres, as if a draught were passing that nobody else can feel. On the front, a stencilled loft mark in white: a wavy line under a gable. A canvas tab at the head of the spine with the part number stencilled in white."
+  condition: sound
+  colour: "sailcloth grey"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: chandlery
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  *Specification BRL-C/14: calling canvas. Issued by the Sail-Loft of the Port of Brest, Recouvrance; revision of 2171, superseding that of 2166. For masters, mates and purchasers. The caller’s own work, the jars and the gable, is not covered here and is not for sale.*
+
+  1. Fibre. Flax of the Léon only, grown on the north coast between Plouescat and Roscoff, pulled by hand, and retted in the field dew, never in tanks. Tank-retted flax holds a wind as a bucket with a hole holds water: briefly, and all over the deck.
+
+  2. Weave. 22 threads to the centimetre, warp of the Léon flax, weft of the same. Seams are sewn by hand, two rows, while the sailmaker hums the wind wanted, never any other tune. Machine seams are permitted on bolt-ropes and tablings only, which do not call.
+
+  2a. Bolts. Sold in bolts of fifty metres, seventy centimetres wide, rolled on a plane-wood core and sewn into a canvas jacket, with the tag to the outside. Samples are woven for the purpose, a hand’s breadth, hemmed, and given to any master who will call at the office. They are not sent by post, since the post blows them somewhere.
+
+  ---
+
+  3. Cutting. Do not cut panels on a calm day; the cloth learns calm. Panels cut in a dead calm are sold to the yacht trade, at the yacht trade’s price, and labelled. Panels cut in a gale are not sold at all, but kept in the loft, folded, under weights.
+
+  3a. Weights. Gale panels kept in the loft are held under weights of cast iron, forty kilograms to the stack, and are turned on the first of each month by the loftmaster and one hand. A panel not turned by the first is to be entered in the day-book with the reason. The reason “it was restless” is accepted, once.
+
+  4. Memory. Canvas woven in a westerly will call a westerly. Captains, please plan. The loft records on every bolt’s tag the wind it was woven in: bearing, force and day. A suit woven across a change of wind will call the change, which some masters ask for and which the loft will not warrant.
+
+  4a. Tags. The tag is of waxed linen, sewn through the selvedge by the weaver, with the bearing, force and day in black thread, never ink. Ink fades, and thread is what the canvas is made of. A bolt whose tag is lost or unreadable is to be returned to the loft for re-reading, which is done by hanging it from the gable on a still morning and noting which way it turns.
+
+  5. Humming. The sailmaker hums at the seam, without words, the wind the master has ordered for the voyage. The loft employs nobody who cannot hold a westerly for the length of a seam. A sailmaker with a cold is put on bolt-ropes until it passes.
+
+  5a. Apprentices. A sailmaker is bound for seven years, and in the first two he hums only at the bench, with the seam already sewn, and is not allowed near an ordered wind. The loftmaster listens at the door. An apprentice who hums a westerly that comes out as a south-westerly is not punished, but is put to coiling rope until the south-west leaves him.
+
+  ---
+
+  6. Calling. The canvas does the calling. Set and drawing, it calls the wind it was woven in from within about two nautical miles, and holds it while it draws. No captain, mate or passenger is to say anything to it. The canvas does not answer, and the underwriters will not pay for what it was told.
+
+  7. Duty. Calling canvas draws on the general air and is declared at the Consortium’s office on the quay. The calling duty is charged on the area set, by the square metre and the day, and is not the calm levy, which is charged as well. The loft does not pay the duty and does not advise on avoiding it.
+
+  7a. Declaration. The Consortium’s receipt for the calling duty is a stamped slip, carried aboard in the master’s book and shown on demand at any port of the Consortium. A slip not stamped is not a receipt. A slip stamped in another hand is a matter for the Consortium and for the master, and not for the loft, which has never seen one.
+
+  8. Stowage. Furled calling canvas keeps its wind and will stir in the locker. Stow it dry, away from the galley stove, and never beside canvas of another wind. Two suits stowed together will argue all the way to Fort-de-France, and the second mate will hear them in the bilges.
+
+  8a. Lockers. The loft supplies, at cost, a locker of unpainted cedar for each suit, lined with a dry cloth of plain flax that has never called. A locker of pine is not recommended, pine resin being said to make the canvas restless. The loft has no evidence. It does not recommend it.
+
+  ---
+
+  9. Life. A calling sail calls well for six years, and afterwards like an ordinary sail with opinions. After nine it is to be returned to the loft, where it is unpicked and the flax rewoven for drying-lines. Laundry hung on them dries in its own breeze.
+
+  9a. Drying-lines. Lines rewoven from a returned sail are sold by the loft at the price of ordinary line, and are marked with a blue thread at the loop. A blue-thread line will dry a shirt in a calm. The loft is not responsible for the direction in which the shirt dries, nor for what the neighbours say.
+
+  10. Calm. The loft keeps one bolt woven on the stillest day it has on record, the 9th of August 2131, against the day a master asks for a sail that calls nothing. None has. It lies at the far end of the loft, under the gable, and is the only thing in Recouvrance that never moves.
+
+  11. Warnings. Calling canvas is not to be used as a tent, an awning or a tablecloth. A tablecloth of calling canvas, woven in a north-easterly, was laid at a wedding in Plougastel in 2158. The loft has paid for the cake.
+variants:
+  - paragraph: 11
+    text: |
+      6. Calling. The canvas does the calling. Set and drawing, it calls the wind it was woven in from within about three nautical miles, and holds it while it draws. No captain, mate or passenger is to say anything to it. The canvas does not answer, and the underwriters will not pay for what it was told.

@@ -1,0 +1,70 @@
+schema: 2
+id: the-inventory-of-the-censor-ankhef
+kind: book
+status: draft
+title: "An Inventory of the Goods of the Censor Ankhef, Taken at His House"
+spine: "ANKHEF"
+author: "A clerk of the Academy of the Flame"
+date: { year: 994, display: "the Academy’s quarter, in the 1,042nd year of the Fire" }
+
+stratum: 4
+class: 0
+division: 80
+mark: ANK
+form: ""
+
+language: pyre-script
+physical:
+  dimensions_cm: [30, 12, 1.2]
+  mass_kg: 0.25
+  binding: "a narrow clerk’s book of grey paper sewn into a limp grey wrapper, the Academy’s little brazier stamped on the front and ANKHEF written on the spine in a square hand; the wrapper browned and blistered, the fore-edge charred black and glowing faintly where the leaves meet; a thread of smoke when it is moved, and nothing it lies on is marked"
+  cover: "A long, narrow clerk’s book in a limp grey paper wrapper, stamped on the front with the Academy’s little brazier of three neat flames, and lettered on the spine in a square, careful hand. The grey has browned and risen in small blisters with the heat. The fore-edge is charred black, and where the leaves meet a faint red glow shows, with a thin smoke lifting from it."
+  condition: worn
+  colour: "smoke grey"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: hot
+    trigger: carry
+    ends: counter:douse
+    note: "A thin clerk’s book, and still too hot to hold: the hand lets go at once, and it lies where it falls. Douse it, and it can be carried."
+yield: { read: 3, shelve: 1 }
+room: ash-stack
+found_in: cellar-archive
+tells: [hot]
+
+text: |
+  **An inventory of the goods of the Censor Ankhef**, taken at his house in the Academy’s quarter in the month of the first figs, the one thousand and forty-second year of the Fire, room by room, as the statutes direct, so that they may go to the Academy.
+
+  In the front room, which faces north: a reading-stand of cedar, worn smooth at the lip where the book rests. Lamps of clay, nine, all trimmed, and oil for them in a jar by the door. A brazier of bronze, cold, the ash swept out. Two cushions, one with a cat’s hair on it. Books: none. The deceased was a Censor of the Academy for fifty years.
+
+  The brazier is the one the Academy gave him when he left it, with the little brazier of three flames cut on its foot, and is the Academy’s again. It has been mended twice at the handle. The reading-stand is his own, and of no great value. The clerk enters it for the Academy, which may not want it.
+
+  In the back room, which faces the court: a bed of palm-wood, made. A cloak of brown wool on a peg, the hem let down and taken up again. A chest of cedar, empty. A niche in the plaster at the height of a hand, empty. On the window-ledge, a child’s horse of clay, painted red once, with one ear.
+
+  In the kitchen: a pot of honey, half full, with the spoon in it. Two cups, one cracked. A dish of dried figs. Bread, a day old. A water-jar, full. A small bowl on the floor by the door, washed. The cat was not found, and is not the Academy’s.
+
+  In the court: a fig tree, bearing. A bench under it, worn at one end, where the sun comes in the morning. A pot of herbs, lately watered: the neighbour’s boy says he was asked to water it, and has, and will go on until he is told to stop. The clerk did not tell him.
+
+  On the stair, which is of brick and has twelve steps: a runner of grey wool, worn through at the fifth. A staff of olive-wood, with a leather loop for the wrist. A pair of sandals, resoled, set neatly on the landing, facing the door. Nothing on the walls. A nail at the head of the stair, bare.
+
+  In the store-room under the stair: three jars of lentils, one open. A basket of onions, some sprouting. A broom, a pail, a coil of cord. A box of wicks for the lamps, new, unused, tied in bundles of ten. A stool with a short leg. The clerk has entered it for the Academy.
+
+  In the cellar, which is dry and swept: an empty rack for jars, a trestle with nothing on it, a bench. On the bench, a whetstone and a small hammer, and a bronze handle, new, wrapped in cloth, which fits the brazier in the front room and which the deceased had evidently meant to put on. The clerk has put the handle with the brazier.
+
+  On the doorstep: a mat of reed, washed, and a scraper for shoes. A small stone set in the step, worn hollow, where a person has stood to knock. The door is of cedar and has a brass knocker in the shape of a hand. The lock is sound. The key was given to the clerk by the neighbour, who had it from the deceased, and gave it up without being asked twice.
+
+  Of clothes: four tunics, one of them for the court of the Academy and one for the heat; a second cloak, grey; a belt of plaited cord, with a loop at the side where something once hung from it, now bare. Two caps. A scarf.
+
+  At the neighbour’s door, by her own request: a saucer of milk on the step, put out each evening since, and found empty each morning. She says she cannot tell what drinks it, and does not mean to find out. The clerk enters the saucer as the neighbour’s, and the neighbour does not argue.
+
+  Of debts: none owing by the deceased, and none to him. The baker was owed twelve coppers for bread, which the neighbour has paid and will not be repaid, and she asked that her payment not be written down. The clerk writes that a debt was settled by a neighbour, and does not name her, and that is all it says.
+
+  On the roof: a mat, and lamp-oil in two jars. The neighbour says he read on the roof in the hot months, every night until late, for fifty years, and that his lamps could be seen from the end of the street. She says the street will be darker now. That is not for the inventory, but she asked that it be put in.
+
+  The inventory was taken in the presence of the neighbour, her boy, and a man of the Steward’s, and the lamps were counted twice, as is the custom. The man of the Steward’s counted them the second time aloud. The boy held the key. The neighbour held the cat’s bowl, and was asked to put it down, and did not, and the clerk let it be.
+
+  Books: none. Papers: none. Letters: none. Accounts: none; the Academy kept them for him. Of writing in the house there is only the Academy’s mark on the foot of the brazier, and this.
+
+  To go to the Academy: the brazier, the lamps and their oil, the reading-stand, the cushions, the cloak, the bed and the chest. Left where they are, being of no value: the honey, the herbs, and the clay horse on the ledge. What he had taken was not found in the house, and is not inventoried.

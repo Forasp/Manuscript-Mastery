@@ -1,0 +1,78 @@
+schema: 2
+id: tales-of-kontor-hans
+kind: book
+status: draft
+title: "The Tales of Kontor-Hans"
+title_original: "De Historien van Kontor-Hans"
+spine: "KONTOR-HANS"
+author: "Hinrik Wesselow"
+date: { year: 1612, display: "Lübeck, 1612" }
+
+stratum: 2
+divergence: { year: 1494, point: "The Hanseatic Kontor at Novgorod is never closed, and German merchants still winter at the Peterhof." }
+class: 8
+division: 50
+mark: WES
+form: ""
+
+language: low-german
+physical:
+  dimensions_cm: [15, 10, 3]
+  mass_kg: 0.3
+  binding: "a stout little octavo in limp brown leather with a wrap-around flap and a wax-polished thong, the title in black letter; furs’ hairs caught in the sewing; the volume number in arabic figures (1–4) on a brass plate at the head of the spine"
+  cover: "Limp brown calf, soft as a glove and dark with handling, the flap wrapped round the fore-edge and tied with a thong polished shiny with wax. On the front, in worn black letter stamped without gilt: De Historien van Kontor-Hans. Short dark hairs, sable and squirrel, are caught in the sewing at the head and tail. A small brass plate is tacked to the head of the spine, with an arabic figure punched into it."
+  condition: worn
+  colour: "dark brown"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: reading-room
+tells: [imprint-wrong]
+
+text: |
+  Now when Hans came to the Peterhof it was Martinmas, and the Alderman read him the Schra, which is the rule of the court: no candle after the bell, no dice in the church, no lending to a Russian without a witness nor to a German without two. ‘And who,’ said Hans, ‘lends to an apprentice?’ ‘Nobody,’ said the Alderman. ‘That is the shortest rule of all.’
+
+  The Peterhof, in this the four hundred and twentieth year of the court, is a yard of timber inside a timber wall, with St Peter’s church in the middle of it, where the Germans keep their scales and wax and silver in the nave and God, the Alderman says, in the chancel, which is drier. At night the dogs are let loose in the yard.
+
+  Hans was lodged in the great room with the other boys, eighteen to one stove, and set to sorting squirrel-skins for the Lübeck ships. That is the lowest work of the court, for a squirrel is worth so little that nobody has ever troubled to cheat over one. Hans resolved to find something worth cheating over.
+
+  The eighteen boys of the great room kept a ledger of who owed whom, in chalk on the side of the stove, and Hans was entered in it before his boots were off: one candle-end, for the lending of a stool. ‘The stool,’ said the eldest boy, a Westphalian with an ear like a cabbage-leaf, ‘was not lent. It was shown to you.’ So Hans learned the first rule of the court that is not in the Schra: that a thing may be shown for nothing, but is lent only for something.
+
+  At the bell the dogs were let out into the yard, and Hans lay awake and listened to them keep the court’s accounts: a dog for the wax-house, a dog for the gate, and a dog for the well, whose business it was to do nothing and be paid in bones. The Alderman said they were the only members of the Kontor who had never been fined. By the end of the first week the dogs knew Hans’s step, and by the end of the second they knew his pockets.
+
+  ---
+
+  At Candlemas a furrier from across the river, Ivashko, brought in a sable so dark that the fur-wraker held it up to the window and could not see the window. Hans was sent to carry it to the Alderman. On the way, being a boy of no fortune, he sold it in the yard to a Lübeck merchant for twelve marks, to be delivered after vespers.
+
+  Then he sold it on the church steps to a Riga merchant for fourteen, to be delivered after compline, and to the Alderman, who was waiting for it, for nothing, it being the court’s already. By nightfall three men stood in the nave of St Peter’s with three purses and one sable between them, and Hans stood behind the wax.
+
+  The Alderman read the Schra over again and found nothing in it that forbade a boy to sell a thing he did not own, the Schra having been written by merchants. So he fined Hans a candle for being in church after the bell, and made him give back the purses; and Ivashko, who had watched it all from the door, bought him a pie.
+
+  The pie was of cabbage and eggs and a little salt fish, and Hans, who had eaten nothing since the morning, finished it in four bites and was ashamed of the speed. ‘Slowly,’ said Ivashko. ‘A man should know what a thing costs him.’ Hans said it had cost him a candle and two purses. ‘In Novgorod,’ said Ivashko, ‘a skin is sold three times before it is sold once. The only novelty is that you did it in an afternoon.’
+
+  The Lübeck merchant, whose name was Tideman Voss and who had never in his life been cheated, told the story at every table between the Volkhov and the Trave for ten years. In each telling the sable grew darker and Hans taller, until at the last Hans was a Dane of six feet who had sold it four times, and the Alderman had wept. The Riga merchant never told it at all. He bought a boy of his own instead, and gave him a short lecture on the Schra before he gave him a coat.
+
+  ---
+
+  In the great frost Hans was sent to draw water through a hole in the Volkhov ice, carrying for safety the great key of the court, which is as long as a man’s forearm and opens St Peter’s. He knelt at the hole, and the key slipped from his belt, and the river closed over it like a mouth over a spoon.
+
+  A fishwife called Marfa was at the next hole with her lines, and saw it, and said she would bring the key up for a price. Hans said he had no money. She said she knew that; she wanted German. So every morning for a week Hans taught Marfa, at the ice, the words for weights and measures and short weight, and how to say them like a Lübecker.
+
+  The first lesson was *pound*, which Marfa knew already, having weighed it against her own fish for thirty years on the Russian side of the river. The second was *tare*, which she did not, and it took the whole of the Tuesday. A fishwife grasps tare faster than any clerk, since she has paid it all her life, in baskets and wet cloth and ice. She would not say *Waage* as a Lübecker does, softly, as if it might wake someone; she said it as a Novgorodian says everything, as if it owed her money.
+
+  In the week without the key the Alderman had the church door propped shut with a barrel and a boy, and told the court it was being aired. The court, which could read a barrel, said nothing. By the fifth day the barrel had been moved four times by four different boys, each of whom swore he had never touched it, and the boy had been replaced by a dog, which was cheaper and no less reliable.
+
+  On the eighth morning she drew the key up on a line baited with a herring, as if she had always known where it was; which she had, having hooked it the first day and kept it in her basket under the fish. She sold herring to the court for twenty years after, and was never once given short weight.
+
+  ---
+
+  All the long dark Hans traded oaths with the furriers’ boys over the court wall, one Low German for one Russian, at a rate of exchange the boys fixed themselves, being sharper than any wraker. By Lent he had given them every oath in Lübeck and had twice as many back, and was obliged to invent new ones to stay in credit.
+
+  The first oath they gave him was a short one, concerning a goat, and he was warned never to use it before a priest, a creditor or a goat. He used it before a goat. The goat, who belonged to the furrier’s widow and had heard the oath from better men, looked at him with a pity that Hans remembered all his life.
+
+  At Lent the court fasted, and the Russians fasted, and for six weeks the whole of Novgorod ate cabbage, mushrooms and salt fish with an air of mutual accusation. Hans, who saw no merit in a rule that both sides kept, asked the Alderman whether the fast was a matter for the Kontor or for the Russians. ‘It is a matter,’ said the Alderman, ‘of who is watching; and the answer is always the other side.’
+
+  When the ice went out of the Volkhov and the boats came up for the furs, the Alderman wrote in the court book that the apprentice Hans had sold nothing, bought nothing, and learned more Russian than the court’s interpreter, which was against the Schra in spirit if not in letter. Hans was to go home with the summer ships and not come back.
+
+  He came back, of course, the next Martinmas and the next, and was Alderman of the Peterhof himself in his age, and read the Schra to the new boys. And when he came to the shortest rule, that nobody lends to an apprentice, he would look towards the gate, where Marfa’s granddaughter stood with her basket, and add: nobody but the river.

@@ -1,0 +1,74 @@
+schema: 2
+id: the-west-mainland-cookery-book
+kind: book
+status: draft
+review: [orcadian-reader]
+title: "The West Mainland Cookery Book, Compiled by Members of the Stenness and Stromness Rural Institutes"
+spine: "WEST MAINLAND"
+author: "the Stenness and Stromness Rural Institutes"
+date: { year: 1929, display: "Stromness, 1929" }
+
+stratum: 0
+class: 3
+division: 70
+mark: WES
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [21, 14, 1.0]
+  mass_kg: 0.22
+  binding: "a house fair copy: plain sea-grey cloth over thin boards, the open-hand watermark in every leaf; set page for page as the original was, a stitched cookery book in oilcloth-covered boards for the kitchen, each recipe signed with its giver’s name and farm, and local advertisements at the back; WEST MAINLAND stamped in small plain capitals on the spine, the year larger at its foot, and the part numeral in roman on a small plate at the head of the spine; one pencil note in a margin, added in the house"
+  cover: "A thin, flat board in sea-grey cloth with square corners, wider than a novel, in the proportions of a stitched kitchen book meant to lie open on a table. Stamped in small plain capitals: THE WEST MAINLAND COOKERY BOOK. Beneath, smaller: STENNESS AND STROMNESS RURAL INSTITUTES. On the spine, WEST MAINLAND, and at its foot, larger than the rest, the year: 1929. A little less new than its neighbours: the fore-edge faintly grey at one place near the front, where the book has been opened often at the same recipe."
+  condition: sound
+  colour: "sea grey"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: flett-shelves
+tells: [imprint-checks]
+
+text: |
+  *On the flyleaf, in ink: M. Flett.*
+
+  *The West Mainland Cookery Book. Compiled by Members of the Stenness and Stromness Rural Institutes. Every recipe made in an Orkney kitchen and signed by the member who gave it. Stromness, 1929. Price One Shilling, the proceeds to the Institutes’ funds.*
+
+  **A Note from the Compilers.** We asked the members for what they make, not for what they would make if company were expected, and they gave it us. Where two members make a thing two ways, we have printed both, and the cook may choose. We have not chosen. We have to live in the parish.
+
+  **Orkney Broonie** (Mrs J. Hourie, Innertown). Oatmeal and flour, the same of each; butter rubbed in; a spoon of ginger; treacle warmed with the milk, and not too much of it, or it sinks. Bake in a slow oven. Mrs Wishart, Cairston, adds an egg, and says so. *The compilers have tried both, and will not be drawn.*
+
+  **Kale and Knockit Corn** (Mrs R. Corrigall, Bigswell). Steep the knockit corn overnight. Put a good fistful of it to every two quarts of water, with a piece of mutton, and boil it slowly the better part of the day. Add the kale, chopped small, for the last hour. Some put in an onion. Mrs Corrigall does not, and wishes it known that her mother did not either.
+
+  **Hen Broth, for a Cold** (Miss M. Halcro, Upper Ireland). An old hen, a handful of barley, a leek, a carrot, salt. Simmer three hours, and longer if the hen was very old. Give it hot, in a bowl, to the one with the cold. Miss Halcro says it has never failed. *The compilers note that a cold goes in a week whatever is done, and that the broth is good anyway.*
+
+  **Mince and Mashed Turnip** (Mrs A. Isbister, Cairston). A pound of good beef, minced fine and browned in dripping with an onion, a spoon of oatmeal to thicken, and water enough to cover. Simmer slowly for an hour, with salt and pepper, and eat it with a good pile of mashed turnip and a little butter. Mrs Isbister says the turnip must be the yellow Orkney turnip, and that anything else is a swede.
+
+  **Fried Sillocks** (Mrs J. Kirkness, Outertown). Clean them, dry them in a cloth, and roll them in fine oatmeal with salt. Fry in hot dripping until they curl, and eat them from the pan if there is nobody to see. **Fish Pie for Fridays** (Mrs A. Bichan, Quholm). White fish, boiled and flaked, in a white sauce, with potatoes mashed on the top and browned. Mrs Eunson adds a hard-boiled egg. Mrs Bichan does not hold with eggs in fish.
+
+  **Skirlie** (Mrs H. Clouston, Outertown). Melt dripping in a pan and fry a chopped onion in it until it is golden. Stir in a good handful of oatmeal, a pinch of salt and pepper, and cook slowly, stirring, until the meal has taken the fat and is crisp. It goes with the Sunday roast and with the potatoes, and is better the second day, if there is a second day.
+
+  **Stewed Rabbit** (Mrs Wishart, Cairston). Joint the rabbit, flour the pieces, and brown them in dripping with an onion and a carrot. Cover with water, add a sprig of thyme, and stew slowly for two hours until the meat leaves the bone. Mrs Wishart’s husband snares them on the links, and she says one rabbit feeds a small family and a pie feeds a large one.
+
+  **To Keep a Farm Cheese** (Mrs T. Sinclair, Garth). When the cheese comes out of the press, rub it with salt and set it on a board in a cool place, out of the sun and out of the cat’s way. Wipe it, and lay it on its other side, every day for the first month. Some keep it buried in the meal kist, where it lasts till spring and the meal tastes of cheese, which nobody minds.
+
+  **A Plain Sponge** (Mrs C. Marwick, Quholm). The weight of three eggs in butter, in sugar and in flour, with a spoon of baking powder. Cream the butter and sugar until pale, beat in the eggs one at a time, and fold in the flour lightly. Bake in two tins in a moderate oven until the cake springs back. The Institute’s competition is for a sponge, and Mrs Marwick wishes it known that she is not entering.
+
+  **Rhubarb, Three Ways** (Members generally). Every member who answered sent rhubarb, which tells its own story about the West Mainland in June. Jam: rhubarb and sugar, pound for pound, with ginger, left overnight and boiled until it sets on a cold saucer. Pudding: stewed, under a crumble of flour, butter and oatmeal. Wine: we print Miss Halcro’s, with the Institutes’ note that it is given as a preserve, and may be kept with the jam.
+
+  **Pickled Beetroot** (Miss E. Heddle, Upper Ireland). Boil the beetroot in its skin until tender, and rub the skin off when cool; slice it, and pack it in a jar. Cover with cold vinegar, spiced with a few peppercorns, and cover the jar. It is ready in a fortnight and keeps the winter. Miss Heddle’s father ate it with everything, and her mother with nothing.
+
+  **Hoy Sound Tea-Loaf** (Mrs W. Eunson, Innertown). Steep a cup of currants and raisins overnight in a cup of cold tea, with a cup of brown sugar. In the morning add two cups of flour, an egg and a little spice, and bake an hour and a half. It is called Hoy Sound, Mrs Eunson says, because it is dark and rich and keeps; her husband says because it is heavy going.
+
+  **Birthday Dumpling** (Mrs R. Isbister, Innertown). Flour, breadcrumbs and suet in equal parts, a cup of currants and sultanas, brown sugar, a spoon of spice and a spoon of treacle, mixed with an egg and enough milk to bind. Boil in a floured cloth for five hours, topping up the pot with boiling water as it goes. Turn it out on a hot dish, dust it with sugar, and carry it in with some ceremony.
+
+  **Burnt-Sugar Toffee, for the Children** (Miss J. Kirkness, Outertown). A pound of brown sugar, a quarter of butter, a spoon of vinegar, a little water. Boil without stirring until a drop cracks in cold water, and pour into a buttered tin. Mark it in squares while it is warm. Do this while the children are at school, and not while they are in the kitchen, where they will want to help.
+
+  **A Note on Ovens and Measures.** A cup is the household’s own teacup, and a spoon is a tablespoon unless it says otherwise. An oven is slow when the hand can be held in it, and hot when it cannot. We are told that this will not do for strangers, and have decided that strangers will not make Orkney broonie in any case.
+
+  **The Competition for June.** The compilers give notice that the sponge will be judged at the Hall by a visiting lady from Kirkwall, who has been told nothing of the entrants. Sponges are to be delivered by ten o’clock on the day, under a clean cloth, with the member’s name pinned underneath and not on top, so that the judge may not see it. The compilers were asked whether the judge could be won over with broonie, and have answered that she has never been tried.
+
+  *Advertisements.* Flour, oatmeal and bere-meal, fresh from the mill, delivered in the West Mainland on Wednesdays: orders at the Pier Head. Baking tins, girdles and jelly-pans at the ironmonger’s, Victoria Street. Members are reminded that the Institute meets on the first Tuesday of the month, at the Hall, and that next month’s competition is for a sponge, plain.
+marginalia:
+  - hand: flett
+    after_paragraph: 4
+    text: "House-year 58. Broonie. Made it every winter at the light, and never once as good as the one at home. Too much treacle, as it says. It sank."

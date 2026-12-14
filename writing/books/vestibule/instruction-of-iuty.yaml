@@ -1,0 +1,68 @@
+schema: 2
+id: instruction-of-iuty
+kind: book
+status: draft
+review: [egyptian-reader]
+title: "The Instruction of Iuty for the Keeper of the Storehouse"
+spine: "THE INSTRUCTION OF IUTY"
+author: "The Second Keeper (Iuty of Djedu)"
+date: { year: null, display: "the Margin, the Second Keeping" }
+
+stratum: 0
+class: 0
+division: 2
+mark: IUT
+form: c
+
+language: egyptian
+physical:
+  dimensions_cm: [24, 7, 7]
+  mass_kg: 0.4
+  binding: "a single short papyrus roll, unrubricated but for its first line, kept in a lidded cylindrical cedar case with a bone toggle and a flax tie; no number anywhere, only a column of hieratic down the case and a small black open hand stamped near its base"
+  cover: "A short, plain cylinder of reddish cedar, shorter and slimmer than the register cases, its lid tied down with pale flax round a bone toggle. Down one side runs a single neat column of black hieratic, the first sign touched with red. No number, no label, no paper tag. Near the base, small and black, the stamp of an open hand."
+  condition: sound
+  colour: "reddish cedar"
+
+length: excerpt
+yield: { read: 1, shelve: 1 }
+room: vestibule
+tells: [imprint-checks]
+
+text: |
+  Beginning of the instruction which the scribe Iuty made for the keeper who comes after him. Do not let a shelf stand nameless. Do not open a jar whose shoulder tells you what it holds. Be exact in the counting, for the counting is the offering.
+
+  Do not hurry the reed. A label written in haste is read in haste, and the roll goes astray. Write the number first, then the name. A name may be argued with. A number is not argued with.
+
+  Sweep before you shelve, not after. When a roll comes broken at the edge, do not grieve. Count it, and write beside it *damaged at the edge*, and it is counted, and it is at rest.
+
+  When your eyes are tired, stop. The storehouse is not emptied in one night. A storehouse that is counted is a storehouse at peace, and its keeper may sleep.
+
+  Keep the jars in rows, and the rows in the order of their coming. A jar moved to please the eye is a jar lost to the hand. If you must move one, write on the shelf it left where it has gone, and on the shelf it joined where it came from. Be glad of the writing, for the shelf will remember what you forget.
+
+  Wet the reed before you write, and wipe it after. A reed left wet will rot, and a reed left dry will split. Cut it on the slant, and cut a spare beside it. A scribe with one reed is at the mercy of one reed.
+
+  Count a roll by its ends and not by its middle. The middle may be thick or thin and tells you nothing. The ends tell you where it begins and where it stops, and a roll that has no end is not yet a roll. If you cannot find either end, write beside it *ends not found*, and let another scribe find them.
+
+  When two rolls hold the same words, count both. Do not say that one is the copy and the other the true, unless the roll says so itself. The scribe who made the second had his reasons, and you have not heard them. Shelve them side by side, and the reasons may come to you on a quiet day.
+
+  Do not turn from the poor roll to the fair one. A letter about a baker’s debt is counted as surely as the book of a temple officer. The storehouse does not ask who the grain was for. Write each in its place and give it its number, and let the shelf do the judging.
+
+  Pour water at the foot of each new shelf, a little, from the cup you keep for it, and say its name. Then wait until the floor has drunk before you load it. A shelf loaded in haste will sag, and a shelf named and watered will stand while the house stands.
+
+  Keep the floor clean beneath the lowest shelf, for it is there that the mouse and the damp come first. Look under the trays every tenth day. What the mouse has had, write down, and do not scold the mouse. The loss is then a counted loss, and a counted loss is half mended.
+
+  Do not read a roll through merely because it is in your hand. Read the head and the foot, count it, and put it by. If a roll calls you back, read it in the evening by the lamp, and write beside it the day you did. A roll that has been read once by its keeper is the better for it, though both are counted.
+
+  Receive what comes in at the Drop as you would a guest of the house. Say the day, say what has come, and let no one touch it until it is written. The hopper is not a heap. A thing that comes in without a line in the ledger arrives a second time as a puzzle.
+
+  Make no label for what you cannot read. If a roll is in a script you do not know, write its number, its length and the colour of its ink, and leave the name blank. Another will fill it, or none will, and the blank does no harm. A blank honestly left is not a lie.
+
+  Do not boast of the count. The scribe who says he has counted the whole storehouse has not been to the back of it. Say instead *so many, to this day*. The counting went on before you and will go on after.
+
+  Do not scrape out the number of the one who counted before you, though it is wrong. Strike it through and write the right one beside it, so that both may be seen. A number struck through is still read, and that is the use of striking, and the one who comes after you will deal with yours in the same way.
+
+  Drink when you are thirsty and eat when you are hungry, and do not count on an empty belly, for the numbers swim. Do not count in the heat of the day. Count in the morning, when the sums are cool.
+
+  The oldest roll is not the best roll, and the newest is not the worst. Shelve by what it is and not by its age, but write its age beside it, in small signs, in the margin. A roll that is both old and new, being a copy, is shelved by the older, with the date of the copy beside it.
+
+  End each day with the same words, so that the keeper after you may know where the day ended. Mine are these: *counted, shelved, watered, at rest.* Use them, or make your own; they cost nothing. A day that has no ending is carried into the next, and a keeper who carries the days has a heavy back.

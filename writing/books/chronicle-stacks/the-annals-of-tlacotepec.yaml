@@ -1,0 +1,68 @@
+schema: 2
+id: the-annals-of-tlacotepec
+kind: book
+status: draft
+review: [nahua-reader]
+title: "The Annals of Tlacotepec, Year by Year"
+title_original: "In ixiuhpohual altepetl Tlacotepec"
+spine: "TLACOTEPEC"
+author: "the notaries of the cabildo of Tlacotepec"
+date: { year: 1597, display: "Tlacotepec, 1597" }
+
+stratum: 0
+class: 9
+division: 10
+mark: TLA
+form: ""
+
+language: nahuatl
+physical:
+  dimensions_cm: [21, 15, 1]
+  mass_kg: 0.15
+  binding: "each part a small book of European paper sewn into a limp deerskin cover, with a painted year-sign (house, rabbit, reed or flint knife) at the head of each entry in red and black; TLACOTEPEC inked on the spine, and the part numeral in roman on a small paper plate at the head of the spine"
+  cover: "A small, soft book in limp deerskin, pale buff and suede-napped, darkened at the edges by hands and smoke. Painted on the front in red and black, a little square house with a doorway, a reed with a feathered tip, a flint knife with a face, and a rabbit, one in each corner, the old year-signs. The paper inside shows at the fore-edge, European and cream. A small paper plate at the head of the spine carries the part numeral."
+  condition: worn
+  colour: "deerskin buff"
+
+length: excerpt
+effects: []
+yield: { read: 2, shelve: 1 }
+room: chronicle-stacks
+tells: [imprint-checks]
+
+text: |
+  Here are the years of the altepetl of Tlacotepec, on the hill of the osiers, as the old men painted them, now set down in letters by us, the notaries of the cabildo, so that the count is not lost when the painted paper is. 1 Reed, the year 1519. The strangers came to the coast. It was told here in the dry season, and nobody believed the deer they rode.
+
+  3 House, the year 1521. The city of Mexico fell. The tribute that went to the lords of the lake went the next year to the new lords, the same mantles and the same maize, by another road. 13 Reed, the year 1531. The first friar came over the pass, on foot, and ate with the elders, and did not like the chilli.
+
+  4 Reed, the year 1535. The lord of the new country, who is called the Viceroy, came to the city, and the tribute-roll was asked for again; we painted it a second time, and sent it down the road on a cart. 7 Rabbit, the year 1538. The friar taught the sons of the lords their letters in a house of reeds beside the market, and the sons of the lords taught him the names of the things he had been eating.
+
+  1 House, the year 1545. The great sickness came, the bleeding from the nose. It began in the rains and did not stop when they stopped. We do not write the number of the dead, because there were not enough of us left to count it well. The calpolli of the lower slope was empty by the dry season, and the dogs went wild.
+
+  2 Rabbit, the year 1546. The elders gave the empty fields of the lower slope to those who could work them, without paper, by the word of the oldest living man of each calpolli. 3 Reed, the year 1547. The maize came well, and was eaten by the fewer. The dogs that had gone wild in the sickness were hunted down in the dry season, and their skins were sold at the city for little.
+
+  4 Flint, the year 1548. The elders of the calpolli were called to the city and told to choose among themselves who should hold the staff, since the strangers said a town must have one man to answer for it. They were three days choosing, and chose the one who had least to say, who was afterward Don Diego de San Miguel. 5 House, the year 1549. He was shown the staff, and held it, and looked for a place to put it down.
+
+  ---
+
+  6 Rabbit, the year 1550. The cabildo was made, as the city commanded, and Don Diego de San Miguel was the first governor, with two alcaldes and four regidores. The church was begun on the flat place at the top of the hill, with stone carried up from the river. 11 Reed, the year 1555. The river rose and took the road. Everyone carried the stone the long way.
+
+  12 Flint, the year 1556. The cabildo bought its first book, and a notary, Pedro de la Concepción, wrote the first page in it, and spoiled the second. 13 House, the year 1557. Stone was carried up to the flat place for the church by the calpolli in turn, each for a month, and the calpolli that came last counted the days and found it had carried for a month and a fortnight.
+
+  6 Flint, the year 1576. The sickness came again, as it had before, the same signs. The new count of the tribute was not made, and the old one was still collected, for the living and the dead together. 7 House, the year 1577. The church was finished. The bell came from the city on a cart, and was hung, and cracked in the first frost.
+
+  8 Rabbit, the year 1578. The cracked bell was taken down to the city on the cart that had brought it, and a new one came up at Easter, and was hung, and held. The old women said it sounded of the lower slope. It was rung first for a burying, because the first to die that week was an elder, and he would have wished it tried.
+
+  12 Rabbit, the year 1582. Don Martín de la Cruz was made governor. The new count of the tribute came, and it was wrong, for it counted the dead of the sickness as living; the elders went to the city to say so, and came back in the dry season with a paper. The paper said the same.
+
+  1 Flint, the year 1584. A frost in the month of the harvest took the maize on the high fields before it was dry. The tribute was paid in turkeys, which the city accepted, because the alternative was to write that there was none. 2 House, the year 1585. The new maize came in, and with it a letter asking why the tribute had not been paid in maize. We sent the letter back with the answer painted on it.
+
+  7 Rabbit, the year 1590. A runner came over the pass from the city with news that in the towns to the south the people had been told to come down from their hills and live in streets. 8 Reed, the year 1591. We watched the road to the south. The cabildo met every Sunday of that year, for no reason it would give, and talked about the church roof, and looked at the road.
+
+  ---
+
+  10 House, the year 1593. The judge of the congregation came with a paper and a cord to measure, and said that the town was to come down off the hill and live on the plain by the Spanish road, in straight streets, where it could be counted. 11 Rabbit, the year 1594. We came down. The houses on the hill were pulled down by order, and the church was left.
+
+  12 Reed, the year 1595. The new houses on the plain were built of adobe in the straight streets, each with its plot, and the cabildo house with a portal. 13 Flint, the year 1596. In the rains the river came over the plain, as the old men had said it would, and stood in the straight streets to the knee. The judge had gone back to the city.
+
+  1 House, the year 1597. In this year the people went back up the hill, a few houses at a time, at night, and the cabildo did not see them go, being among them. We have written to the city that the town is on the plain. It is, as a name. The count has come back to 1 House, as in the year of the great sickness. We are on the hill.

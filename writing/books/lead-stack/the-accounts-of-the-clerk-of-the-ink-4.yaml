@@ -1,0 +1,81 @@
+schema: 2
+id: the-accounts-of-the-clerk-of-the-ink-4
+kind: book
+status: draft
+title: "The Accounts of the Clerk of the Ink, Part IV: the 419th Year"
+title_original: "Compotus clerici incausti, pars IV"
+spine: "INCAUSTUM"
+author: "Richard Pakefield, clerk of the ink to the Hall of the Exchequer"
+date: { year: 1504, display: "the Hall of the Exchequer, Westminster, in the Survey’s 419th year" }
+
+stratum: 4
+class: 3
+division: 35
+mark: INK
+form: ""
+
+language: latin
+physical:
+  dimensions_cm: [30, 20, 6]
+  mass_kg: 5.5
+  binding: "the last of four lead-cased account books, one to a year, each year in four volumes and each volume its own ledger: oak boards under sheet lead hammered over the edges; on the lead of every front board of this year an ink-stain in the shape of a boot (the other years’ stains are a pear, a hand and a cloud); stamped INCAUSTUM, with the set numeral, 4.1 to 4.16, punched small beneath"
+  cover: "A squat account ledger in dull grey lead, hammered over the edges, the front board faintly bowed. Across it an ink-stain has dried in the shape of a boot, heel and toe and the line of the sole, as if someone trod on it with an inky foot and thought better of it. Stamped in the lead: INCAUSTUM, and under it, punched small, 4.1. The dust lies level over the boot."
+  condition: worn
+  colour: "lead grey, ink black"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: immovable
+    trigger: carry
+    ends: counter:levitate
+    note: "Four years of what writing everything costs: ink, skins, quills, lead. The account of it is the dearest item."
+yield: { read: 3, shelve: 1 }
+set: { id: the-accounts-of-the-clerk-of-the-ink, index: 4, of: 4 }
+room: lead-stack
+tells: [immovable]
+
+text: |
+  **THE ACCOUNT OF RICHARD PAKEFIELD,** clerk of the ink to the Hall of the Exchequer, from Michaelmas to Michaelmas in the Survey’s four hundred and nineteenth year, with Thomas Wynslade his clerk: of all things bought for the writing of the Survey, and of the props for the north side; rendered before the Barons and entered.
+
+  Paid for oak-galls of the Weald, four sacks, and their carriage from Tonbridge. The carriers now come only as far as Lambeth with a full wain and are met there by the Hall’s own men, the road on this side being, they say, more than a wain will take. Paid for copperas of the Low Countries, two barrels.
+
+  Paid to William Kerslake, potter, of Kingston upon Thames, for earthen ink-pots for the desks, a gross and a half, with their carriage by the river: round, and glazed within, to hold what the clerks dip in. The pots go to the desks full at the first bell and come back empty at the last, and every pot is entered going and coming. A pot lasts a clerk of the land till two in the afternoon and a clerk of the thoughts till dinner, which the clerk of the ink gives as his reason for the gross and a half, and the Barons allow it.
+
+  Paid for gum of the grocer in Cheap, who has given up asking where it is entered. Paid for ale for the small beer, as before. The clerks who enter thoughts have left off complaining of it, and the not complaining is entered, and found to weigh about what the complaining did.
+
+  Paid for skins of Northleach and of Herefordshire, more than ever, and dearer than ever. The parchmenter of Northleach writes that the flocks are as many as they were, and the skins as good, and the price only what the carrying costs, and that he is sorry. His letter is entered, and his being sorry, and the Hall’s answer.
+
+  Paid for a ream of paper of Italy, by way of Southampton, which the Hall does not enter the Survey upon, parchment being the Survey’s, but which the clerk of the ink uses for his own rough reckoning before it is copied fair. Wynslade has used a quire of it, and says it is the most cheerful thing in the Hall, a leaf that nobody will enter. The Barons have asked that the leaf be entered as a leaf, and it is, and it has spoiled his opinion of paper.
+
+  Paid for goose quills of Piers Ingworth of Norwich, by the thousand, after the geese were entered. Paid for sand of Lambeth, pumice and chalk. Paid for penknives, a dozen more, the clerk at the ninetieth desk being given two, and a word.
+
+  Paid for wax of Kent, three pounds, for the Barons’ seals on the year’s returns, and for hempen cord of the ropewalk at Lambeth to go with it. The seals are pressed at the Barons’ table by the lamp, and every seal is entered pressed, and the wax that came away on the Barons’ thumbs is entered by the grain, which is charged to the clerks of the wax and not to this account. The Barons say the seals come away from the returns a little slower than they used, and this is entered, but not explained.
+
+  Paid to the chandlers for tallow candles, each lit at the taper by the north door, and more of them than before, the north side being darker this year, its desks leaning a little away from the windows. Paid for oil for the Barons’ lamp, which they read these accounts by.
+
+  Paid for mats of rush for the floor of the north side, laid thin, and renewed at Lady Day and at Michaelmas, and for the sweeping of them, which the porters do in the dark as the clerks come in. The mats lie where they are put, which is not always where the clerks’ stools are, so that the stools are entered sliding: each slide with its stool, its clerk and its distance, which on the north side is longer than on the south. The clerk at the fortieth desk has asked that his stool be entered as a ship.
+
+  Paid to the carpenters for oak shores and props, a score of them, set under the floor of the Hall’s north side, where it has gone down a hand’s breadth since Lady Day and the desks lean toward the river. Paid for wedges of oak to drive under the props, and for the carpenters’ beer, they working in the dark under the boards on their backs.
+
+  The props hold. They are entered holding, each by the carpenter who set it, and the floor is entered as it was before the props and as it is after, which is the same, but held. The clerks of the north side say they sit easier, and it is entered that they say so.
+
+  Paid for a plumb-line and a bob of lead, and for a long rule of ash, for the carpenters to take the floor by, each Lady Day and each Michaelmas. At Michaelmas they found the floor the same by the rule as when the props went in, a hand’s breadth down since Lady Day and no more, which they entered as holding. The bob hangs a very little toward the river, as bobs do on that side of the Hall, and the carpenters say it is the bob’s own opinion, and have entered it so.
+
+  Paid to the plumbers for sheet lead from Mendip, and to the carpenters for oak boards, for the casing of the year’s volumes, as the Barons ordered in the three hundred and fortieth year. Paid for rollers of oak, and for grease, and for new planks over the old on the ramp at the south door.
+
+  Paid for nails of iron for the plumbers, by the thousand, and for chains of iron for the wains, of the smith in Thames Street, four to a wain, the chains being the part of a wain that does not wear. Paid to the smith’s boy for bringing the second thousand of nails in a basket, which were many, and weighed more than the boy had been told: he was entered at the door bent double and laughing, and sat down on the step, and was given a cup of the small beer. The smith asks that the chains be entered as his, and they are, and he has been told that so is everything.
+
+  Paid for carriage generally, as before, and dearer, and from Lambeth now in the Hall’s own carts, which are entered as the Hall’s and so cost the Hall twice: once for the carrying and once for the entering of the carts.
+
+  Paid to the porter at the north door for the letting in of the Hall’s own carts at all hours, his wage being raised a penny the week, the carts now coming from Lambeth by night and waiting for the gate. The porter enters each cart on the way in and each on the way out, and has asked for a second stool, one for entering and one for sitting, and it is granted. He says it is the first thing the Hall has given him in nineteen years that he could sit on.
+
+  Paid for a bell for the north door, a small one of brass, of the founder in Aldgate, that the porter may ring when a wain is at the gate instead of shouting. The bell’s first ringing was entered, and its second, and the sound of it, which the clerks of the breaths say is a clear one. The clerks of the thoughts say it made them all look up at once and think the same thing for the space of a bar, which was entered, a clerk at a time, and filled a leaf.
+
+  Paid for the Barons’ dinner at Michaelmas, being a goose, from the Hall’s kitchen at the kitchen’s price, with ale and a pudding. The goose is entered standing in the field, and at the spit, and on the dish. The Barons’ thoughts on the goose were favourable, and are given in the Barons’ own account and not here. The goose’s own thoughts are ruled out, and are entered in case, as the Barons’ ruling requires, at the foot of the leaf, small.
+
+  Paid for straw for the cats, the cats being the Hall’s and not the ink’s, as this clerk has said before. But the cats have taken to the dish this clerk bought in error in the year of the first account, and sit by it at the hour of the Barons’ dinner, and this clerk has not the heart to take it from them. The dish is entered as the ink’s, and the cats as the Hall’s, and the straw as nobody’s.
+
+  Paid to Thomas Wynslade, clerk to the clerk of the ink, his wages, for copying out the receipts and entering this account. The clerk of the ink has asked the Barons for a further clerk, to enter Wynslade’s entering of the account, and it is granted, from Michaelmas next; the asking is entered, and the granting.
+
+  For the entering of this account: a month of the clerk of the ink, a month of Wynslade, skins, ink, sand and candles, and a desk on the north side, propped. For the entering of that entry: the same, somewhat less. For the entering of that: entered; and for the entering of that, the new clerk, from Michaelmas.

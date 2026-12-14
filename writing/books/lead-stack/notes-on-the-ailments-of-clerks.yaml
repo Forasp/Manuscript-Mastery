@@ -1,0 +1,86 @@
+schema: 2
+id: notes-on-the-ailments-of-clerks
+kind: book
+status: draft
+title: "Notes on the Ailments of Clerks, Made at the Hall of the Exchequer"
+spine: "AILMENTS"
+author: "Master Nicholas Wraxall, physician to the Hall"
+date: { year: 1574, display: "Westminster, in the Survey’s 489th year" }
+
+stratum: 4
+class: 6
+division: 10
+mark: WRA
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [20, 15, 5]
+  mass_kg: 4.0
+  binding: "twenty-five lead-cased books, each a physician’s case-book of paper sewn on oak boards and the boards sheathed in sheet lead hammered over the edges; the lead of each peeled back at one corner and folded down again, so that a triangle of bare oak shows; stamped AILMENTS, with the volume numeral punched small beneath; the five alike, the fold at a different corner on each"
+  cover: "A squat lead-cased book, grey and much handled, lying on the flags. One corner of the lead has been peeled back like the corner of a page and pressed down again, crookedly, and the pale oak shows through the fold. Stamped across the front board in square capitals: AILMENTS, and a small numeral beneath. Dust lies level on the lead and on the bare wood."
+  condition: worn
+  colour: "lead grey, oak brown"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: immovable
+    trigger: carry
+    ends: counter:levitate
+    note: "A physician’s notes on clerks bent by their work. The notes were entered as he made them, and bent him a little too."
+yield: { read: 4, shelve: 1 }
+room: lead-stack
+found_in: still-room
+tells: [immovable]
+
+text: |
+  **NOTES ON THE AILMENTS OF CLERKS**, made at the Hall of the Exchequer by Nicholas Wraxall, physician to the Hall. I set down what I see. The clerk at my elbow sets down what I set down.
+
+  A clerk of the south side, aged thirty, came to me with his back. He sits all day at a leaf that cannot be brought to him, and so he goes to it, and has gone to it so long that he stands as if he were still going. I bade him walk upright by the river, morning and evening.
+
+  The stoop in general. It is the mark of the Hall. I know a clerk of the Exchequer in the street by it, as one knows a smith by his arm. The old clerks of the north side are bent like shepherds’ crooks and do not mind it. They say a straight clerk has not been trying.
+
+  Edmund Farrant, of the south side, a clerk of forty, has lost nothing, he says, and yet cannot recall a street or a name until he has seen it entered. He asked his neighbour for the name of his own parish and was told it by the leaf. He is not troubled by it, and I am, a little. I have nothing to give him, and I said so, and he thanked me for saying it plainly.
+
+  Cold hands, in nearly all of them, from the Hall’s flags, which are cold, and the ink, which is colder. I give warm ale with ginger at noon. The ale is entered going down, and the warmth after, at some length.
+
+  The wrist. A young clerk with his right wrist swollen from entering. I bound it in linen and bade him use the other hand a fortnight. He writes worse with the other hand, and the clerk at the next desk enters him worse, and both are cheerful about it.
+
+  The fingers. Every clerk of the Hall is blackened to the second joint, and no washing alters it, and none is wished for. A clerk’s wife at Lambeth told me she would know her husband in the dark by the smell of his hands. I set this down only because my clerk asked me what to call it. It is not an ailment. It is a trade, and I have taken it out of the book.
+
+  The eyes. Red at the rims, from reading close. I bid them look up from the leaf every quarter of an hour to the far end of the Hall, which does the eyes good. Now, every quarter hour, a row of clerks looks up together, like geese.
+
+  The sigh. Most clerks sigh at the foot of a leaf, long and low, and the clerk beside enters it, and the one beside him enters that. I counted fourteen along a single desk in a quarter of an hour, each a little shorter than the last, as the coughing runs down a church after a sermon. I have no remedy for it and do not look for one. I have come to think the sigh is the Hall’s one free speech, and I should not like to take it from them.
+
+  Thomas Sayer, of the north side, cannot rest, for knowing he is entered resting. He lies down of an evening and feels the entering of it, like a hand on his shoulder. I told him a man entered resting is still resting. He said that was easy for me to say. I said I was entered too, and it was not easy at all, and he laughed.
+
+  A boy of the south side, new this year, goes home and enters his supper: the pottage, the loaf, his mother’s face. The clerks of his street enter it already. He says his hand goes on of itself. I bade his mother take the pen off him at the door. She does, and that is entered, and the hand is quieter.
+
+  Sleep. Several of the younger clerks say they dream of leaves, and of finding in the dream a line left unentered, and of waking in distress to enter it. I asked them what they entered. They said, the dream. I wrote that down, and my clerk wrote it after me, and we looked at one another, and neither of us said what he thought.
+
+  John Brome, of the north side, past sixty, is afraid of his own volume, the one he is entered in, which he saw once at his parish ledger-house and could not budge with both hands. He asks me whether a man ought to weigh so much. I had no answer. I bade him not go and look at it again, and he has not.
+
+  John Brome came to me again, the old clerk who dreads his volume, and asked whether it had grown. I said I did not know. He thanked me for not telling him that it had not, which he said was a courtesy he had not looked for from a physician. We sat a while in the porch, where it was warm, and spoke of the price of eels.
+
+  Of remedies in general: warm ale with ginger; walking by the river; a fortnight in the country, where the entering is the same and the air better. Every remedy I give is entered, and the giving, and the clerk’s thanks. So a cure in this Hall weighs more than the complaint, which I have not found so in physic elsewhere.
+
+  I sent Thomas Sayer into Kent for a fortnight. He came back browner, and said the clerks of the village had been very civil and had entered him eating plums under a tree. He had rested a little, he said, being entered by strangers, whom he minded less.
+
+  A clerk came to me who was well, and wished to be told so. I looked at his tongue and his water and told him so. It was entered that he was well. He went away pleased, the heavier by a leaf. I count him among my cures.
+
+  Appetite. A clerk of the north side, one Hugh Marlow, eats little at noon, not liking to be entered chewing. I think it no great matter. He eats well enough of an evening, he says, in a quiet street where his wife keeps no clerk to enter her and no one minds his plate. I have said nothing to him but that it is a sensible arrangement.
+
+  Of laughter. I record, because it ought to be recorded, that the Hall laughs a good deal, and that the laughter is entered. A clerk of the south side told a story of a goose at dinner, and nine desks laughed together, and the laugh was entered nine times and the goose once. They are not, in my experience, a melancholy race. They are a tired one, which is not the same.
+
+  I was sent for to a clerk who had stopped. He sat at his desk with the pen above the leaf and would not set it down; his neighbour sent for me when it had gone past the quarter hour. He was not sick. I sat beside him until he said that he was only looking at the leaf, to see whether it was still there. It was entered that he had looked, and he began again, and I went away with nothing done and nothing needed.
+
+  Temper. A clerk of the north side struck his desk with the flat of his hand at four in the afternoon and said a word. The word was entered, and the desk, and the hand, and the silence round about, which was longer than the word. He begged pardon of the neighbours on either side and of me, who was only passing. I told him I had heard nothing, which was untrue, and which was entered.
+
+  The clerk at my elbow is Ralph Garnon, a quiet young man lent me by the Barons. He enters my notes as I make them, and my hands, and what I think of a case, often before I have finished thinking it. I expected to mind him. I find I mind him less than a patient’s mother.
+
+  Ralph Garnon tells me that since he was lent to me he has entered more of other men than of himself, and that it has been like a holiday. I told him it was no holiday, though the wage was the same. He laughed, and then entered that he had laughed, and then looked at me to see whether he might laugh at that; and I allowed it.
+
+  Of myself. I note that I have begun to stoop. My case-book, which was a thin thing when I came to the Hall, is now past bringing to the table, and I go to it now as the clerks go to their leaves.
+
+  Here ends the book for this year. The clerks are as well as clerks are, which is well enough. Garnon enters this line after me, as he has entered every line; and I will say for him that he has never once been behind.

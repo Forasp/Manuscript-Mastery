@@ -1,0 +1,822 @@
+{
+ "captions": {
+  "default_ms": {
+   "key": 3500,
+   "detail": 2000,
+   "hold": 600000
+  },
+  "events": {
+   "possession.start": {
+    "kind": "key",
+    "text": "[the held book takes hold]"
+   },
+   "possession.loop": {
+    "kind": "key",
+    "text": "[the held book draws you on]",
+    "hold": true
+   },
+   "possession.end": {
+    "kind": "key",
+    "text": "[it lets you go]",
+    "ends": "possession.loop"
+   },
+   "curse.trigger": {
+    "kind": "key",
+    "text": "[the held book wakes]"
+   },
+   "curse.active": {
+    "kind": "key",
+    "text": "[the held book hums]",
+    "hold": true
+   },
+   "curse.flee": {
+    "kind": "key",
+    "text": "[the held book twists away]"
+   },
+   "curse.repel": {
+    "kind": "key",
+    "text": "[the held book pushes back]"
+   },
+   "curse.attract": {
+    "kind": "key",
+    "text": "[the held book pulls]"
+   },
+   "curse.scatter": {
+    "kind": "key",
+    "text": "[books scatter from the held one]"
+   },
+   "curse.heavy": {
+    "kind": "key",
+    "text": "[the held book grows heavy]"
+   },
+   "curse.whisper": {
+    "kind": "key",
+    "text": "[a hush from the held book]"
+   },
+   "curse.darken": {
+    "kind": "key",
+    "text": "[the light dims round the held book]"
+   },
+   "closed.ash.too_hot": {
+    "kind": "key",
+    "text": "[too hot to hold]"
+   },
+   "closed.ash.scorch": {
+    "kind": "key",
+    "text": "[a scorch]"
+   },
+   "closed.ash.held": {
+    "kind": "key",
+    "text": "[the hot book smoulders]",
+    "hold": true
+   },
+   "closed.ash.cool": {
+    "kind": "key",
+    "text": "[it cools]"
+   },
+   "closed.lead.strain": {
+    "kind": "key",
+    "text": "[the book will not lift]"
+   },
+   "closed.lead.drag": {
+    "kind": "key",
+    "text": "[the book will not be moved]"
+   },
+   "closed.lead.floor": {
+    "kind": "key",
+    "text": "[it drops to the floor, hard]"
+   },
+   "closed.loop.return": {
+    "kind": "key",
+    "text": "[the book is back in its place]"
+   },
+   "closed.loop.ribbon": {
+    "kind": "key",
+    "text": "[it stays where it is put]"
+   },
+   "closed.lodestone.hum": {
+    "kind": "key",
+    "text": "[a low hum, pulling]",
+    "hold": true
+   },
+   "closed.lodestone.lean": {
+    "kind": "key",
+    "text": "[the held book leans you on]"
+   },
+   "closed.lodestone.walk": {
+    "kind": "key",
+    "text": "[the held book walks you on]"
+   },
+   "closed.lodestone.seize": {
+    "kind": "key",
+    "text": "[a book comes down off its shelf]"
+   },
+   "item.place_correct": {
+    "kind": "key",
+    "text": "[it slides into place]"
+   },
+   "item.place_wrong": {
+    "kind": "key",
+    "text": "[a dull note: not here]"
+   },
+   "shelve.right_slot": {
+    "kind": "key",
+    "text": "[it settles in its place]"
+   },
+   "shelve.right_row": {
+    "kind": "key",
+    "text": "[the right shelf, not yet the slot]"
+   },
+   "bell.ring": {
+    "kind": "key",
+    "text": "[a bell]"
+   },
+   "bell.ring.0": {
+    "kind": "key",
+    "text": "[a bell, lowest]"
+   },
+   "bell.ring.1": {
+    "kind": "key",
+    "text": "[a bell, low]"
+   },
+   "bell.ring.2": {
+    "kind": "key",
+    "text": "[a bell, high]"
+   },
+   "bell.ring.3": {
+    "kind": "key",
+    "text": "[a bell, highest]"
+   },
+   "puzzle.solved": {
+    "kind": "key",
+    "text": "[something gives way]"
+   },
+   "mystery.beat": {
+    "kind": "key",
+    "text": "[a page you have not read]"
+   },
+   "musing.found": {
+    "kind": "key",
+    "text": "[a pencil note, found]"
+   },
+   "working.discover": {
+    "kind": "key",
+    "text": "[a working, learned]"
+   },
+   "boon.grant": {
+    "kind": "key",
+    "text": "[a boon, given]"
+   },
+   "teja.gain": {
+    "kind": "key",
+    "text": "[teja gathers]"
+   },
+   "teja.refine": {
+    "kind": "key",
+    "text": "[teja, refined]"
+   },
+   "renown.gain": {
+    "kind": "key",
+    "text": "[renown grows]"
+   },
+   "spell.upgrade": {
+    "kind": "key",
+    "text": "[a spell grows stronger]"
+   },
+   "lock.open": {
+    "kind": "key",
+    "text": "[a lock turns]"
+   },
+   "door.open": {
+    "kind": "key",
+    "text": "[a door opens]"
+   },
+   "door.locked": {
+    "kind": "key",
+    "text": "[locked]"
+   },
+   "portal.hidden.open": {
+    "kind": "key",
+    "text": "[a hidden door opens]"
+   },
+   "portal.hidden.close": {
+    "kind": "key",
+    "text": "[a hidden door closes]"
+   },
+   "portal.fold": {
+    "kind": "key",
+    "text": "[the way folds]"
+   },
+   "portal.stratum.1": {
+    "kind": "key",
+    "text": "[into the Legendary]"
+   },
+   "portal.stratum.2": {
+    "kind": "key",
+    "text": "[into the Divergent]"
+   },
+   "portal.stratum.3": {
+    "kind": "key",
+    "text": "[into the Projected]"
+   },
+   "portal.stratum.4": {
+    "kind": "key",
+    "text": "[into the Severed]"
+   },
+   "turning": {
+    "kind": "key",
+    "text": "[every book lifts from its shelf]"
+   },
+   "season.autumn": {
+    "kind": "key",
+    "text": "[autumn comes to the house]"
+   },
+   "season.winter": {
+    "kind": "key",
+    "text": "[winter comes to the house]"
+   },
+   "season.spring": {
+    "kind": "key",
+    "text": "[spring comes to the house]"
+   },
+   "season.summer": {
+    "kind": "key",
+    "text": "[summer comes to the house]"
+   },
+   "sleep.start": {
+    "kind": "key",
+    "text": "[sleep]"
+   },
+   "sleep.wake": {
+    "kind": "key",
+    "text": "[you wake]"
+   },
+   "pet.meow": {
+    "kind": "key",
+    "text": "[the cat meows]"
+   },
+   "pet.ask": {
+    "kind": "key",
+    "text": "[the cat asks to follow]"
+   },
+   "pet.chirp": {
+    "kind": "key",
+    "text": "[the cat chirps]"
+   },
+   "map-gallery.drawer_stuck": {
+    "kind": "key",
+    "text": "[a drawer, stuck fast]"
+   },
+   "chronicle-stacks.cage_open": {
+    "kind": "key",
+    "text": "[the cage opens]"
+   },
+   "catalogue-hall.case_seat": {
+    "kind": "key",
+    "text": "[the case settles into place]"
+   },
+   "music-room.ropes_untie": {
+    "kind": "key",
+    "text": "[the ropes come loose]"
+   },
+   "long-stair.case_upright": {
+    "kind": "key",
+    "text": "[the case stands upright]"
+   },
+   "chandlery.wax_free": {
+    "kind": "key",
+    "text": "[the spares come free of the wax]"
+   },
+   "automaton-workshop.clocks_strike": {
+    "kind": "key",
+    "text": "[the clocks strike]"
+   },
+   "music-room.hour_bells": {
+    "kind": "key",
+    "text": "[bells mark the hour]"
+   },
+   "music-room.frame_hum": {
+    "kind": "key",
+    "text": "[the frame hums]"
+   },
+   "music-room.quiet_tune": {
+    "kind": "key",
+    "text": "[a record plays, quietly]"
+   },
+   "chapel-of-rites.fork_hum": {
+    "kind": "key",
+    "text": "[a tuning fork hums]"
+   },
+   "little-theatre.fly_in": {
+    "kind": "key",
+    "text": "[scenery drops from the flies]"
+   },
+   "little-theatre.stage_clock": {
+    "kind": "key",
+    "text": "[a clock ticks on the stage]",
+    "hold": true
+   },
+   "keepers-quarters.key_drop": {
+    "kind": "key",
+    "text": "[a key falls]"
+   },
+   "keepers-quarters.kettle_boil": {
+    "kind": "key",
+    "text": "[the kettle boils]"
+   },
+   "cellar-archive.drain": {
+    "kind": "key",
+    "text": "[water drains away]",
+    "hold": true
+   },
+   "footstep.stone": {
+    "kind": "detail",
+    "text": "[steps on stone]"
+   },
+   "footstep.iron": {
+    "kind": "detail",
+    "text": "[steps on iron]"
+   },
+   "footstep.wood": {
+    "kind": "detail",
+    "text": "[steps on boards]"
+   },
+   "footstep.carpet": {
+    "kind": "detail",
+    "text": "[steps on carpet]"
+   },
+   "footstep.brick": {
+    "kind": "detail",
+    "text": "[steps on brick]"
+   },
+   "pet.step.stone": {
+    "kind": "detail",
+    "text": "[soft paws]"
+   },
+   "pet.step.wood": {
+    "kind": "detail",
+    "text": "[soft paws]"
+   },
+   "pet.step.carpet": {
+    "kind": "detail",
+    "text": "[soft paws]"
+   },
+   "pet.step.brick": {
+    "kind": "detail",
+    "text": "[soft paws]"
+   },
+   "long-stair.step_rock": {
+    "kind": "key",
+    "text": "[a loose step rocks underfoot]"
+   },
+   "long-stair.step_lift": {
+    "kind": "detail",
+    "text": "[a step lifts]"
+   },
+   "far.shelf_creak": {
+    "kind": "detail",
+    "text": "[a shelf creaks, far off]"
+   },
+   "far.steps_gallery": {
+    "kind": "detail",
+    "text": "[steps in the gallery]"
+   },
+   "far.steps_stone": {
+    "kind": "detail",
+    "text": "[steps, somewhere]"
+   },
+   "far.book_settle": {
+    "kind": "detail",
+    "text": "[a book settles, far off]"
+   },
+   "far.page_flutter": {
+    "kind": "detail",
+    "text": "[pages flutter, far off]"
+   },
+   "far.timber_tick": {
+    "kind": "detail",
+    "text": "[old timber ticks]"
+   },
+   "far.latch": {
+    "kind": "detail",
+    "text": "[a latch, far off]"
+   },
+   "far.drip": {
+    "kind": "detail",
+    "text": "[water drips]"
+   },
+   "far.ladder_creak": {
+    "kind": "detail",
+    "text": "[a ladder creaks, far off]"
+   },
+   "far.window_gust": {
+    "kind": "detail",
+    "text": "[wind at a window]"
+   },
+   "item.grab": {
+    "kind": "detail",
+    "text": "[taken up]"
+   },
+   "item.carry": {
+    "kind": "detail",
+    "text": "[a rustle]"
+   },
+   "item.land": {
+    "kind": "detail",
+    "text": "[set down]"
+   },
+   "book.open": {
+    "kind": "detail",
+    "text": "[a book opens]"
+   },
+   "book.close": {
+    "kind": "detail",
+    "text": "[a book closes]"
+   },
+   "book.page_turn": {
+    "kind": "detail",
+    "text": "[a page turns]"
+   },
+   "book.page_turn_folio": {
+    "kind": "detail",
+    "text": "[a heavy page turns]"
+   },
+   "read.scroll.open": {
+    "kind": "detail",
+    "text": "[a scroll unrolls]"
+   },
+   "read.scroll.close": {
+    "kind": "detail",
+    "text": "[a scroll rolls up]"
+   },
+   "read.scroll.creak": {
+    "kind": "detail",
+    "text": "[a roller creaks]"
+   },
+   "book.pin": {
+    "kind": "detail",
+    "text": "[a page, pinned]"
+   },
+   "bag.put": {
+    "kind": "detail",
+    "text": "[into the bag]"
+   },
+   "quill.write": {
+    "kind": "detail",
+    "text": "[a quill scratches]"
+   },
+   "furniture.drawer": {
+    "kind": "detail",
+    "text": "[a drawer slides]"
+   },
+   "use.choice": {
+    "kind": "detail",
+    "text": "[a rustle of cloth]"
+   },
+   "craft.make": {
+    "kind": "detail",
+    "text": "[work at the bench]"
+   },
+   "furniture.drag.start": {
+    "kind": "detail",
+    "text": "[something heavy scrapes]",
+    "hold": true
+   },
+   "ladder.roll": {
+    "kind": "detail",
+    "text": "[the ladder rolls]"
+   },
+   "lamp.kindle": {
+    "kind": "detail",
+    "text": "[a lamp catches]"
+   },
+   "lamp.snuff": {
+    "kind": "detail",
+    "text": "[a lamp goes out]"
+   },
+   "lamp.relight": {
+    "kind": "detail",
+    "text": "[the flame catches again]"
+   },
+   "spell.kindle": {
+    "kind": "detail",
+    "text": "[a spell: kindle]"
+   },
+   "spell.beckon": {
+    "kind": "detail",
+    "text": "[a spell: beckon]"
+   },
+   "spell.mend": {
+    "kind": "detail",
+    "text": "[a spell: mend]"
+   },
+   "spell.quell": {
+    "kind": "detail",
+    "text": "[a spell: quell]"
+   },
+   "spell.recall": {
+    "kind": "detail",
+    "text": "[a spell: recall]"
+   },
+   "spell.fasten": {
+    "kind": "detail",
+    "text": "[a spell: fasten]"
+   },
+   "spell.ward": {
+    "kind": "detail",
+    "text": "[a spell: ward]"
+   },
+   "spell.gleam": {
+    "kind": "detail",
+    "text": "[a spell: gleam]"
+   },
+   "spell.unveil": {
+    "kind": "detail",
+    "text": "[a spell: unveil]"
+   },
+   "spell.sift": {
+    "kind": "detail",
+    "text": "[a spell: sift]"
+   },
+   "spell.gather": {
+    "kind": "detail",
+    "text": "[a spell: gather]"
+   },
+   "spell.hoist": {
+    "kind": "detail",
+    "text": "[a spell: hoist]"
+   },
+   "spell.douse": {
+    "kind": "detail",
+    "text": "[a spell: douse]"
+   },
+   "spell.levitate.cast": {
+    "kind": "detail",
+    "text": "[a spell: levitate]"
+   },
+   "spell.levitate.loop": {
+    "kind": "detail",
+    "text": "[it floats]",
+    "hold": true
+   },
+   "portal.oak.open": {
+    "kind": "detail",
+    "text": "[an oak door opens]"
+   },
+   "portal.oak.close": {
+    "kind": "detail",
+    "text": "[an oak door closes]"
+   },
+   "portal.iron.open": {
+    "kind": "detail",
+    "text": "[an iron door opens]"
+   },
+   "portal.iron.close": {
+    "kind": "detail",
+    "text": "[an iron door closes]"
+   },
+   "portal.curtain.open": {
+    "kind": "detail",
+    "text": "[a curtain drawn back]"
+   },
+   "portal.curtain.close": {
+    "kind": "detail",
+    "text": "[a curtain falls closed]"
+   },
+   "portal.trapdoor.open": {
+    "kind": "detail",
+    "text": "[a trapdoor lifts]"
+   },
+   "portal.trapdoor.close": {
+    "kind": "detail",
+    "text": "[a trapdoor drops shut]"
+   },
+   "portal.through": {
+    "kind": "detail",
+    "text": "[through the doorway]"
+   },
+   "closed.lead.set_down": {
+    "kind": "detail",
+    "text": "[a heavy book, set down]"
+   },
+   "bed.sleep": {
+    "kind": "detail",
+    "text": "[into bed]"
+   },
+   "pet.purr": {
+    "kind": "detail",
+    "text": "[the cat purrs]"
+   },
+   "pet.purr.loop": {
+    "kind": "detail",
+    "text": "[the cat purrs]",
+    "hold": true
+   },
+   "pet.pounce": {
+    "kind": "detail",
+    "text": "[the cat pounces]"
+   },
+   "pet.land": {
+    "kind": "detail",
+    "text": "[the cat lands]"
+   },
+   "pet.fetch": {
+    "kind": "detail",
+    "text": "[the cat brings you something]"
+   },
+   "pet.wake": {
+    "kind": "detail",
+    "text": "[the cat stirs]"
+   },
+   "map-gallery.globe_spin": {
+    "kind": "detail",
+    "text": "[the globe spins]"
+   },
+   "map-gallery.chart_hang": {
+    "kind": "detail",
+    "text": "[a chart, hung]"
+   },
+   "chandlery.dip": {
+    "kind": "detail",
+    "text": "[a wick, dipped]"
+   },
+   "scriptorium.ink": {
+    "kind": "detail",
+    "text": "[ink poured]"
+   },
+   "chronicle-stacks.untie": {
+    "kind": "detail",
+    "text": "[a knot comes loose]"
+   },
+   "automaton-workshop.bell_lift": {
+    "kind": "detail",
+    "text": "[a bell, lifted]"
+   },
+   "music-room.gramophone_wind": {
+    "kind": "detail",
+    "text": "[the gramophone, wound]"
+   },
+   "music-room.needle_drop": {
+    "kind": "detail",
+    "text": "[the needle drops]"
+   },
+   "cellar-archive.pump": {
+    "kind": "detail",
+    "text": "[the pump works]"
+   },
+   "cellar-archive.prise": {
+    "kind": "detail",
+    "text": "[a lid, prised up]"
+   },
+   "cellar-archive.chest_set": {
+    "kind": "detail",
+    "text": "[a chest, set down]"
+   },
+   "tablet-vault.tray_level": {
+    "kind": "detail",
+    "text": "[the tray comes level]"
+   },
+   "returns.counterweight": {
+    "kind": "detail",
+    "text": "[a counterweight drops]"
+   },
+   "returns.tea_pour": {
+    "kind": "detail",
+    "text": "[tea poured]"
+   },
+   "flett-shelves.lens_turn": {
+    "kind": "detail",
+    "text": "[a lens turns]"
+   },
+   "curse.end": {
+    "kind": "none",
+    "ends": "curse.active"
+   },
+   "closed.ash.held_end": {
+    "kind": "none",
+    "ends": "closed.ash.held"
+   },
+   "closed.lodestone.hum_end": {
+    "kind": "none",
+    "ends": "closed.lodestone.hum"
+   },
+   "furniture.drag.stop": {
+    "kind": "none",
+    "ends": "furniture.drag.start"
+   },
+   "spell.levitate.end": {
+    "kind": "none",
+    "ends": "spell.levitate.loop"
+   },
+   "pet.purr.stop": {
+    "kind": "none",
+    "ends": "pet.purr.loop"
+   },
+   "little-theatre.stage_clock.stop": {
+    "kind": "none",
+    "ends": "little-theatre.stage_clock"
+   },
+   "cellar-archive.drain.stop": {
+    "kind": "none",
+    "ends": "cellar-archive.drain"
+   },
+   "closed.loop.tear": {
+    "kind": "none",
+    "retired": true
+   },
+   "closed.lodestone.chain": {
+    "kind": "none",
+    "retired": true
+   },
+   "closed.ash.tongs": {
+    "kind": "none",
+    "retired": true
+   },
+   "cot.sleep": {
+    "kind": "none",
+    "retired": true
+   },
+   "cot.wake": {
+    "kind": "none",
+    "retired": true
+   },
+   "ui.click": {
+    "kind": "none"
+   },
+   "ui.menu.open": {
+    "kind": "none"
+   },
+   "ui.menu.close": {
+    "kind": "none"
+   },
+   "ui.pause": {
+    "kind": "none"
+   },
+   "ui.resume": {
+    "kind": "none"
+   },
+   "dial.click": {
+    "kind": "none"
+   },
+   "music-room.hum": {
+    "kind": "none"
+   },
+   "long-stair.toppled-case.stinger": {
+    "kind": "key",
+    "text": "[something gives way]"
+   },
+   "long-stair.seventh-step.stinger": {
+    "kind": "key",
+    "text": "[something gives way]"
+   },
+   "long-stair.stair-of-argument.stinger": {
+    "kind": "key",
+    "text": "[a page you have not read]"
+   },
+   "map-gallery.globe-date.stinger": {
+    "kind": "key",
+    "text": "[something gives way]"
+   },
+   "map-gallery.drawer-four.stinger": {
+    "kind": "key",
+    "text": "[something gives way]"
+   },
+   "map-gallery.one-coast.stinger": {
+    "kind": "key",
+    "text": "[a page you have not read]"
+   },
+   "chandlery.dipping-rack.stinger": {
+    "kind": "key",
+    "text": "[something gives way]"
+   },
+   "chandlery.good-spares.stinger": {
+    "kind": "key",
+    "text": "[something gives way]"
+   },
+   "chandlery.four-flames.stinger": {
+    "kind": "key",
+    "text": "[a page you have not read]"
+   },
+   "scriptorium.damaged-key.stinger": {
+    "kind": "key",
+    "text": "[something gives way]"
+   },
+   "scriptorium.fourth-seat.stinger": {
+    "kind": "key",
+    "text": "[something gives way]"
+   },
+   "scriptorium.four-inks.stinger": {
+    "kind": "key",
+    "text": "[a page you have not read]"
+   },
+   "chronicle-stacks.the-cage.stinger": {
+    "kind": "key",
+    "text": "[something gives way]"
+   },
+   "chronicle-stacks.letters-in-order.stinger": {
+    "kind": "key",
+    "text": "[a page you have not read]"
+   }
+  }
+ }
+}

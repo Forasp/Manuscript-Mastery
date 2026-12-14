@@ -1,0 +1,65 @@
+schema: 2
+id: a-history-of-the-marsh-villages
+kind: book
+status: draft
+title: "A History of the Marsh Villages of the Low Weald, from the Digging of the Flag-Beds"
+spine: "MARSH VILLAGES"
+author: "the eel-reeves of the Low Weald"
+date: { year: null, display: "the Marsh Villages of the Low Weald, in the year the dykes were raised" }
+
+stratum: 1
+class: 9
+division: 20
+mark: MAR
+form: ""
+
+language: weald-speech
+physical:
+  dimensions_cm: [22, 15, 1.5]
+  mass_kg: 0.3
+  binding: "sixteen books in boards of woven rush stiffened with fen-clay, the spines of green-dyed eelskin, a gilt willow on each front whose leaves seem to stir in candlelight; MARSH VILLAGES in gilt on the spine, and the part numeral in roman on a small plate at the head of the spine"
+  cover: "Boards of close-woven rush, the colour of dry reed, stiffened with a grey fen-clay that has cracked in a fine net along the edges. The spine is eelskin dyed a deep pond green, glossy and faintly ridged. On the front, a small gilt willow leaning to one side, its leaves tooled one by one, and in candlelight the leaves seem to shiver as if a breeze had come up the ditch. A dried rush is still caught in the weave at the foot."
+  condition: sound
+  colour: "reed and pond green"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: chronicle-stacks
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  *Set down by the eel-reeves of the Low Weald, in the year the dykes were raised, for the Dyke-Reeve, who asked for a history and has been warned.* Other peoples count their years by their kings. The Weald counts them by what it dug: the year the flag-beds were dug, the year the eel-weirs were counted, the summer the dykes were walked, and now this year.
+
+  Before the flag-beds there was nothing to write with, and so there is no history before them, only what every village says. The first village was where the old willow stood. That is the oldest thing we know, and we know it because every village says it was theirs. The willow is not asked. It leans now over the ink-house ditch, or one like it does, and drops its leaves on all of us alike.
+
+  The flag-beds were dug at Wick Dyke in a dry month, since the yellow flag gives up its root in no other, and the ink-house was raised at Fleet Lees that year to boil it black. Fleet Lees says the ink-house came first and the beds were dug to feed it. Wick Dyke says the beds came first. The flag has been asked, and says it was there before either.
+
+  The first ink boiled at Fleet Lees was thin and brown and ran off the page, and the eel-reeves of that year wrote their complaint of it in itself, which is the oldest writing in the Weald and the least legible. It was boiled again, longer, and came out black. The pot that did it is kept at the ink-house and is not used, since it is said to have opinions about the second boiling. Wick Dyke has asked for a loan of it, and has been told to dig its own flag.
+
+  ---
+
+  The eel-weirs were counted by the reed-reckoners, from a punt, from Sallow End by the sea-wall to Fleet Lees at the end of the long bank: eight villages and thirty-six weirs. Before the count every village had more weirs than it could show. After it, each had an eel-reeve to keep the number honest, and that is how we came to be.
+
+  Before the count a village might be said to have a weir by being seen standing near one. Thornmere had called itself six, and was found from the punt to have three, the other three being hopes, which the reckoners do not count. Thornmere did not give the hopes up. It has since given them names, and to two of them a hurdle, and still wants keepers, so that they stand in the weir-book as hopes and the Dyke-Reeve has not found a way to count a fence.
+
+  The dykes were walked in a summer, end to end, by everyone who could walk, and by the herb-wives, who said they could not and came anyway. It was walked for Hob’s Fleet, where the sea once came over the old wall, and every village wanted to be sure that its own stretch would not be next. At Hob’s Fleet the wall-reed asked to be walked round, not over. It was walked round.
+
+  The dykes were walked from the sea-wall inland, a village’s length in a day, and at each boundary the walkers stopped and the village on the far side fed them before they were let on. Sallow End gave eel in broth. Fennick gave bread, naturally. Cokel Staithe and Merrow, whose boundary is the causeway they cannot agree on, each gave a dish and each swore the other’s was meant for the walkers’ return, so that the walkers ate twice and were obliged to neither.
+
+  Of the great tide itself we say little. It is the wall-reed’s to tell, and it tells it if asked; the sallow, which stood in it to the knee, does not. Fennick, which stands highest of the villages, has sent bread down to the others at every winter flood since, so that nobody shall say it was proud of the hand.
+
+  The wall-reed at Hob’s Fleet is the only reed in the Weald that is cut by asking twice. The first asking is for leave, and the second, a week after, is for pardon, and the cutters keep out of the bed between the two. Younger villages find this tedious. Hob’s Fleet says that the sea asked only once.
+
+  ---
+
+  This year the dykes were raised. Each village raised its own stretch by the height of its own flood, in hands, so that the dyke goes up and down along the Weald like a sentence argued over. Sallow End raised two hands. Fleet Lees raised one and was proud of it. Fennick sent bread down while the others dug, which is what Fennick does.
+
+  Hob’s Fleet raised its stretch by three hands, more than any village in the Weald, and was asked why. It said that it had a long memory and a short wall, and nobody asked further. The three hands were carried up in baskets by the whole village, with the children in the line, and the wall-reed was told every evening how much had been done.
+
+  Thornmere raised its dyke by a single hand, and then spent a month asking the mere whether it minded. The mere said the dyke was not for it to mind. The reed-bed by the mere said a good deal more, at length, and the eel-reeves of Thornmere wrote none of it down, which is the one part of this history for which they ask to be thanked.
+
+  Which leaves the road. Cokel Staithe and Merrow share one causeway, and at every winter flood the water stands in the road between them, a stone’s throw of it, a hand deep. Cokel Staithe says the water belongs to the village it came from. Merrow says it belongs to the village it is going to. The Dyke-Reeve has heard both and not ruled, and we set it down open.
+
+  The Dyke-Reeve has been asked by both villages to walk the causeway at the next flood in his own boots and see at which end the water stands. He has said that he will, and has named no flood. Cokel Staithe has had its boots greased since Michaelmas. Merrow, which owns none fit for the purpose, has asked that the walking be done from a punt, and that the punt be Merrow’s.
+
+  The comfrey on the causeway says hold still. The fleabane says it was not consulted. Nobody has asked the water, which is the one thing in the Weald that is never asked first nor thanked after, since it never stays long enough. It goes on down to the sluice at Sallow End and out to the sea, and nobody in the Weald has yet been brave enough to ask the sea.

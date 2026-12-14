@@ -1,0 +1,81 @@
+schema: 2
+id: letters-on-blossom-night
+kind: book
+status: draft
+title: "Letters on Blossom Night, from Tiel to a Cousin on the Dyke"
+spine: "BLOSSOM"
+author: "Fenna Hoekstra, glass-gardener’s daughter, of Tiel"
+date: { year: 2130, display: "Tiel, 2130" }
+
+stratum: 3
+divergence: { year: 2041, point: "The drowned lowlands are roofed in glass, and orchards are taught to fruit by lamplight." }
+class: 3
+division: 60
+mark: HOE
+form: ""
+
+language: dutch
+physical:
+  dimensions_cm: [20, 13, 0.8]
+  mass_kg: 0.15
+  binding: "each volume a slim book in covers of grown leaf the white of apple blossom, faintly veined with pink, the ink a soft brown that seems to warm when the book is open under a lamp; BLOSSOM in brown on the spine, and the part number in arabic on a small plate at the head of the spine"
+  cover: "A slim book in covers of grown leaf, white as apple blossom and very fine, with a faint branching of pink veins through it like the back of a petal held to the light. The surface is cool and slightly waxy, and smells, if anything, of an orchard after rain. No title on the front: only, low in one corner, a single five-petalled flower pressed into the leaf. BLOSSOM in soft brown down the spine."
+  condition: sound
+  colour: "white, veined pink"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: hearth-hall
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  *Tiel, under the third roof, Monday.* Dear Jorien, thank you for yours, and for the photograph of your trees on the dyke with snow on them in April, which Opa has propped against the kettle and will not let anyone move. The Board’s notice is out. Blossom Night is Thursday. You said you would come down for it if it fell in your school holiday. It does. Come down.
+
+  You asked what it is, since you have only heard us talk about it. It is the one night in spring when the working lamps over the orchards are turned down to blossom-light, and every family walks its own rows with hand-lamps, and finds the first open blossom in each row, and argues about it. The bees come up. Nobody under the glass goes to bed.
+
+  Opa has had his three brass hand-lamps down from the shed since Saturday and has filled them twice, because the first time he said the oil looked tired. Mama says the Board’s light-sticks are brighter. Opa says brightness was never the point of a hand-lamp. Bring boots. Our rows are wet whatever the Board says about drainage.
+
+  ---
+
+  *Friday morning, not yet slept.* Dear Jorien, I am sorry you could not get down the dyke steps for the ice, and sorrier that your mother was right about the ice. So I am writing it to you instead, while it is all still in my eyes. I have pear blossom in my hair and the kitchen table is covered in bees.
+
+  At ten the working lamps went down to blossom-light, which is pink, though Opa says blossom was white in his day and the light should be too. Then everybody walked their rows. Ours has one tree that always opens first and knows it. We found it already out. It looked very pleased with itself.
+
+  We lit the hand-lamps from a candle at the end of the first row, the way Opa likes, and after that they lit at a touch. Then all down the Betuwe, under every roof, you could see the little lamps going along the rows, very slowly, one family to a row, with the big lamps low overhead and the sea moving above them like a sky with fish in it.
+
+  Around two a grain ship went over the third roof, far up on the sea, and we all stopped in the rows and looked up. You could see its lights moving along above the glass like a slow thought, and hear it as a long hum in the framework, which Opa says is the ship talking to the roof. The little ones were woken to see it and asked to be put back.
+
+  ---
+
+  At midnight the hive-rooms were opened under the packing-sheds and the bees came up into the rows. They do not know what to make of it the first hour. They come out into the pink and stand on the hive-boards with their feelings hurt. Then one finds a blossom, and goes back down, and tells the others, and then the whole orchard hums.
+
+  The Verhoevens in the next rows claimed their Conference opened before our Gieser Wildeman. Opa took his lamp over to look. Mr Verhoeven took his lamp over to ours. They stood half the night between the rows, two old men with hand-lamps, discussing petals. At four they agreed it was a draw and went in for coffee, both certain they had won.
+
+  Mr Smit from the Water Board came down the main path at one in his rubber boots, with the Board’s light-stick, to see that nobody was trampling the borders. Everyone stepped aside for him politely and then stepped back. He stopped between the Verhoevens’ trees and ours, looked from one to the other for some time, and wrote something in his book. Opa says it was the date.
+
+  Nobody went to bed. The little ones fell asleep under the trees in their coats, and nobody moved them, because on Blossom Night that is allowed. At six the working lamps came back up to the long white, and the bees went down, and we all stood in the rows blinking like moles. Mama made pancakes for everyone who came to the door.
+
+  Mama’s pancakes came to thirty-one by my count, because I was sent to the door each time with the plate. Opa ate seven. Aunt Truus brought a tin of speculaas from the next roof and left half of it on our step for the Verhoevens, who had left a jar of their pear syrup on ours, and neither household has yet admitted to it.
+
+  ---
+
+  *Tiel, the next Tuesday.* Dear Jorien, thank you for your answer, which came down the dyke steps with the post, and a sprig from your tree inside it. It was in the rain, you said, and opened by itself on Wednesday, with nobody watching. Opa held it under the lamp for a long time. He says it is the first blossom he has seen opened by weather since he was a boy.
+
+  You asked what blossom-light smells of. Of oil, a little, from the hand-lamps, and of wet bark, and of bees, which smell like warm bread if you put your nose close, which you should not. And of the Verhoevens’ coffee, at four in the morning, coming down the rows. I will send you a pear in August from the tree that opened first.
+
+  Mama says to tell your mother she was right about the ice. Opa says to tell you that you are to come down in the summer holiday, ice or no ice, and he will walk you down our rows to the tree that opened first, and you may argue with Mr Verhoeven. Your cousin, under the glass, Fenna.
+
+  *Tiel, the second Sunday in May.* Dear Jorien, the petals are down. They came off in one night in the warm air and lay in the rows so deep that Papa swept them into drifts with the long broom, and Opa said it was snow for people who had none. Under the drift the fruit has set: small hard green knobs where the flowers were, each the size of a lentil. I counted nineteen on the tree that opened first.
+
+  *Tiel, mid-June.* Dear Jorien, I have been thinning, which is the part of the year nobody puts in a letter. A pear tree sets far more fruit than it can carry, and Papa walks down the row pulling all but one or two knobs from every cluster, so that the rest can grow. I cried over the first hundred. Opa says a tree that is not thinned shows its gratitude by dropping everything in August.
+
+  *Tiel, the third of July, the evening after you went home.* Dear Jorien, Opa walked you down our rows as he promised, and I have not heard him so cheerful since the Verhoevens’ son went to Delft. He showed you the tree that opened first, which has twelve pears on it now, and the place on the branch where the frost bit it in his own father’s time. You argued with Mr Verhoeven about the Conference for forty minutes and lost, and he has been telling everyone since.
+
+  *Tiel, the middle of August.* Dear Jorien, the pear is in the post, in a cigar box with straw, and I have wrapped it twice because the post comes down the dyke steps. It is from the tree that opened first, as promised. Do not eat it today. Let it sit on the sill until the skin gives a little under your thumb, and then eat it over a plate, because it will run. Opa asks me to say that he did not pick it, but he watched.
+
+  *Tiel, the first week of September.* Dear Jorien, the picking has begun, and the packing-sheds smell of wood and sweet wet paper. The Board’s grader comes down the sheds each morning with a brass ring for the size, and drops each pear through it, and the ones that stick are called soft and sent to the jam. Mama says that is the whole of the Board’s wisdom: if it goes through the ring, it is good. Your cousin, Fenna.
+variants:
+  - paragraph: 5
+    text: |
+      At ten the working lamps went down to blossom-light, which is the colour of a peach, though Opa says blossom was white in his day and the light should be too. Then everybody walked their rows. Ours has one tree that always opens first and knows it. We found it already out. It looked very pleased with itself.

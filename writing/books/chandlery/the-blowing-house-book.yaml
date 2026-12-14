@@ -1,0 +1,66 @@
+schema: 2
+id: the-blowing-house-book
+kind: book
+status: draft
+title: "The Blowing-House Book: Tin Smelted at the Stream"
+spine: "TREVASKIS"
+author: "Richard Trevaskis, tin-blower"
+date: { year: 1685, display: "near Helston, Cornwall, 1685" }
+
+stratum: 0
+class: 6
+division: 85
+mark: TRE
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [16, 10, 1.2]
+  mass_kg: 0.16
+  binding: "a small book in boards covered with sacking, the leaves grey with tin dust and the edges scorched brown; TREVASKIS lettered in tar on the spine, and the part numeral in roman on a tin plate at the head"
+  cover: "Coarse brown sacking glued over thin boards, its weave clogged here and there with a fine grey dust that glints when the book is tilted. The edges of the leaves are scorched to toast-brown, and one corner is singed through. TREVASKIS is daubed down the spine in thick black tar, the letters uneven. At the head of the spine, a little plate cut from tin, scratched with the part numeral."
+  condition: worn
+  colour: "sacking brown"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: chandlery
+tells: [imprint-checks]
+
+text: |
+  *The book of Richard Trevaskis, blower, kept at the blowing-house on the Cober below Wendron, for the blowing of 1685: what came in, what ran out, and what the Coinage made of it.*
+
+  Lit the house at dawn with the wheel turning sweet. Black tin from the Wheal Jenny streams, ten hundredweight, washed twice. Charcoal from Constantine, wet, cursed. By night the white tin ran into the mould stone bright as a shilling, and we marked her with the house’s mark. Coinage at Helston in a fortnight.
+
+  The house: four walls of moorstone and a thatch of reed, the furnace in the corner, built of granite blocks and clay, the height of a man and a half. Behind it the two great bellows, ox-hide on elm, worked by the water-wheel off the leat. When the leat runs low the bellows sigh instead of roar, and the tin comes thick.
+
+  Lady Day. Mended the wheel: two new floats of elm and a pin of ash for the shaft. The carpenter charged for the pin what a man might charge for a ham, and I paid it because the pin is the part that fails. Black tin from Wheal Jenny comes down on the streamers’ pack-horses, six sacks to a horse, and my wife counts them in at the gate with a tally stick.
+
+  ---
+
+  The charcoal is the cost of it. Twelve sacks to a charge, oak from the Helford woods, and the colliers there sell it wet to make the weight. I have told Hosken the collier I will weigh his next lot after it has stood a day in the house, and pay for what is left. He says the dry weather is not his to sell.
+
+  A blowing is a day and a night and a day. Charcoal and black tin laid in turns, the bellows on, the fire white at the tewel. The tin gathers at the foot and runs out by the float into the mould stone. The slag we break and blow again, there being tin in it yet, and a blower leaves none.
+
+  My mark is a cross with a bar under it, cut in the bottom of the mould stone, so that every block comes out wearing it. My father’s was the same without the bar. The bar is for me. My son, if he blows, will have two bars, and I have told him so, and he says he will go to sea.
+
+  April. The streamers of Wheal Jenny have turned the water above the house, as they have a right to, and our leat came down brown for a week. Brown water makes brown tin, which is washed again at my cost. I went up and said so civilly. Their captain said it was God’s water and the Duchy’s tin, and that he would leave me a clean cupful on Sundays.
+
+  May. The mould stone cracked across, a thing it does about once in a man’s life, and the blocks came out with a seam in them like a knitted brow. Sent to Penryn for a new stone of the grey granite. It came on a sledge with four oxen and cost eleven shillings, and my mark must be cut into it fresh, the cross and the one bar.
+
+  ---
+
+  Midsummer coinage at Helston. Carried down nine blocks on the mules, each near three hundredweight. The assay master cut his corner off each with the chisel, looked at the cut, and passed eight. The ninth he called hard and would not stamp. Paid the duty, four shillings the hundredweight, to the Duchy’s receiver, who smiled more than I would.
+
+  The hard block I have brought home to blow again. It sits by the door and the children sit on it. Tin is the only thing I know that is worth the same whether you sit on it or not, which my wife says is the whole of my philosophy, and she is right.
+
+  August. A boy from Wendron brought word of an Algerine rover off the Lizard, and a rumour that the Coinage would be put off. It was not. Hosken’s lot of charcoal came in dry this time, and weighed honestly, and he looked at me as a man looks who expects to be thanked. I thanked him, and he went away uneasy.
+
+  Michaelmas. The thatch is seven years on the house and black with the tin smoke. On Monday we draw the furnace, pull the thatch down, burn it in the yard, wash the ashes, and blow what comes out of them. It was my father’s way and his father’s. A blowing-house is the only house a man burns on purpose and is the richer for.
+
+  Martinmas. The ashes of the thatch washed in the leat, three days at the sieve, and the yield was one block and a half, a good deal over what my father got, a thing I do not say to the neighbours. The black water went down to the stream. Hosken says my ashes are making the pilchards sick at Helford. He has never seen a pilchard.
+
+  Advent. A dealer from Truro, a smooth man in a grey coat, offered me for the whole season’s tin a price I will not write down for shame at how good it was, if I would sell him the blocks unstamped and let him see to the Coinage. I said an unstamped block is a block with no mother. He said he was only trying to save me the journey. I have not been on terms with the journey in forty years.
+
+  Christmas Eve. The house is cold, the bellows hung up on their pegs and the hides greased against the rats. The wheel turns anyway, in the leat, because the leat will not stop for Christmas, and the empty house rings with it. I sat an hour listening to the water turn nothing. Then my wife called me to supper, and I went, and the house stood alone with the wheel going round for no one.

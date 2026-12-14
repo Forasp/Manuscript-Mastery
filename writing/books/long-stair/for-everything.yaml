@@ -1,0 +1,53 @@
+schema: 2
+id: for-everything
+kind: book
+status: draft
+title: "For Everything: an Agreeable Logic"
+title_original: "Pro omnibus, sive logica consentientis"
+spine: "PRO OMNIBUS · NON CONTRA OMNIA · HASLINGER"
+author: "Konrad Haslinger"
+date: { year: 1772, display: "Halle, 1772" }
+
+stratum: 0
+class: 1
+division: 30
+mark: HAS
+form: ""
+
+language: latin
+physical:
+  dimensions_cm: [19, 12, 1]
+  mass_kg: 0.17
+  binding: "limp cream vellum, neatly turned in at the edges, the leaves cut square and smooth; a printed paper label pasted on the front; the plate at the head of the spine reads I"
+  cover: "Clean, limp cream vellum, the corners still sharp, every leaf cut flush as if the book had been squared up with care. A small printed paper label in the centre of the front, in roman capitals: PRO OMNIBUS. On the label someone has written JA in brown ink, neatly, and under it another hand has written JA again, just as neatly. The book lies perfectly flat."
+  condition: sound
+  colour: "cream"
+
+length: excerpt
+yield: { read: 1, shelve: 1 }
+rewrite_of: against-everything
+room: long-stair
+tells: [imprint-checks]
+
+text: |
+  § 1. It is taught in this university, as it was taught to me, that this is the best of all possible worlds. I agree.
+
+  § 2. It is said that on All Saints’ morning Lisbon fell, burned three days and drowned, and that the new quay went down into the Tagus with the people who had run to it for safety; and that this refutes the first. I agree.
+
+  § 3. It is said that I cannot agree with both. I agree with that, and am very unhappy. It is said that a man at Göttingen denies everything, and is cheerful. I agree with him too, and wonder how.
+
+  § 3.1. It is said that a logic should begin with a rule. I agree, and here is mine: when two men say opposite things, believe the one who looks more tired. I have applied it for seventeen years, and been wrong only in the cases I can remember.
+
+  § 3.2. It is said by the Dean that a man of agreeable temper makes the best logician, since he is never in the way of a conclusion. I agree. It is said by my wife that he also makes the worst husband, since he is never in the way of anything. I agree with her more, and she has asked me to put that in.
+
+  § 3.3. It is said that the doctrine of the best world was taught at Halle with a clear conscience, from a chair, to a hall of young men writing it down. I agree that it was clear. I have wondered since 1755 where the conscience was put while the lecture went on, and I have not found it among my papers, though I have looked under the Lisbon pamphlets, where I keep the rest of my agreements.
+
+  § 3.4. It is said that a man who agrees with everything has no opinions. I agree. It is said that he therefore cannot be argued with, which I also grant, and which is the sorrow of my life, since the man at Göttingen can be argued with, and enjoys it. He is said to deny even the weather, and to be dry in it.
+
+  § 3.5. It is said that the new quay at Lisbon was a work of great ingenuity, all of marble, and that it sank without a ripple. I agree about the marble. I have the number of those standing on it from a merchant of Hamburg, who had it from a captain, who had it from the tide, and I agree with all three, which is how the number comes to be so large.
+
+  § 3.6. It is said that one may agree with a thing without liking it. I agree, and add that one may like it without agreeing, and that I do neither with the Tuesday soup at the college table, which I have agreed with since 1749. It is the one point on which the whole faculty is of my mind.
+
+  § 3.7. It is said that a logic should end by putting the matter plainly. I agree. The matter is that the world is the best possible, that a city fell and burned and drowned in it, and that I am to hold both on a salary of two hundred thalers. I can hold either. Ask me on any night after eleven which one I am holding.
+
+  § 4. Let the reader who agrees keep this book by him. Let the reader who disagrees keep it closer. I have agreed with it every night since the November of 1755, and slept, as agreeable men do, very badly.

@@ -1,0 +1,76 @@
+schema: 2
+id: the-harbour-dues-of-ostia-1
+kind: book
+status: draft
+title: "The Harbour Dues of Ostia, Part I: the First Roll, Goods"
+spine: "OSTIA"
+author: "The harbour office at Ostia"
+date: { year: 142, approx: true, display: "Ostia, about the 190th year of the Fire; in three rolls" }
+
+stratum: 4
+class: 3
+division: 30
+mark: HAR
+form: ""
+
+language: pyre-script
+physical:
+  dimensions_cm: [30, 6, 6]
+  mass_kg: 0.26
+  binding: "the first of three rolls of thick brown papyrus, on a plain wooden rod, written in the close columns of a harbour office with the dues set out to the right; a parchment tag hanging from the rod reads OSTIA, with the roll’s number 1 beneath; the outer turns darkened, the edges charred black and smouldering, the rod-ends glowing like coals"
+  cover: "A fat roll of thick brown papyrus wound on a plain wooden rod, the outer turn dark as strong tea and covered in close, tidy columns of a script that wavers off the surface like heat over a quay, each line ending in a little figure set out to the right. A small parchment tag on a thong hangs from the rod, lettered OSTIA with a numeral one beneath. Both long edges of the roll are charred black, and the char glows red along its cracks; the knobbed ends of the rod glow like coals, and a thread of smoke rises when it moves."
+  condition: worn
+  colour: "brown"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: hot
+    trigger: carry
+    ends: counter:douse
+    note: "Too hot to hold, though it is only a harbour roll: the hand lets go at once, and it lies where it falls. Douse it, and it can be carried."
+yield: { read: 3, shelve: 1 }
+set: { id: the-harbour-dues-of-ostia, index: 1, of: 3 }
+room: ash-stack
+tells: [hot]
+
+text: |
+  **The Dues of the Harbour at Ostia**, as this office takes them, in the hundred and ninetieth year of the Fire. *The First Roll: goods.* Read aloud at the customs shed at the opening of each sailing season, and copied fair for the quay. The second roll gives ships and berths; the third, writing.
+
+  Grain for the city pays no due, by old right, but its measure is checked at the quay, a sack in every twenty, and a master whose measure is short pays the difference in grain. Oil, by the jar: two coppers. Wine of the islands, by the jar: three coppers; wine of the coast, two. Timber, by the beam, as the beam is measured at the gate.
+
+  Figs, dried and pressed, by the basket: one copper. Dates, by the basket: two coppers, for they have come further and sell dearer. Fresh figs pay nothing, being eaten on the quay before the clerk can reach them. The office has given up the attempt, and asks only that the stalks be swept up and not left on the stones.
+
+  Cloth, by the bale. Linen of Egypt, plain: four coppers. Linen, fine, such as a clerk can see the quay through when it is held up: one silver. Wool of the eastern coasts: three coppers. Cloth of the purple pays by the length and not the bale, and is measured by the clerk himself, with clean hands, under the awning.
+
+  Marble, by the block, measured lying down. A column already cut pays as two blocks, the cutting being thought worth a block. Marble for the city’s own building pays nothing, on the warrant of the city’s office; the warrant is shown at the quay before the block is swung ashore, and not after, however heavy the block.
+
+  Lamps of clay, by the hundred: one copper. Lamps of bronze, by the piece: one copper each. Cups, bowls and dishes of the red ware, by the crate, the crate being opened and one in each row counted. Broken ware pays nothing, and is not to be thrown in the harbour, which has enough of it.
+
+  Pepper, by the pound, weighed in the office on the office’s own balance; the clerk who weighs it washes his hands after. Honey, by the jar: two coppers. Nuts of every kind, by the sack: one copper. Wax, by the cake. Papyrus, blank, by the roll of twenty sheets: one copper. Papyrus with any writing on it is not goods: see the third roll.
+
+  Fish, dried, by the basket: one copper. Fish-sauce, by the jar: three coppers; the jar is opened and smelt by the clerk, who is then entitled to a cup of water. Oysters of the coast, by the hundred, pay one copper, and are counted by the clerk’s boy, who is not allowed to eat any until the count is done.
+
+  Glass of the east, blown: a cup, two coppers; a flask, four. The clerk may strike a cup once with his knuckle, to hear it, and may not strike it twice. Beads of glass pay one copper by the string, the string being counted and not the beads, though masters are asked to say how many there are, for the clerk’s interest.
+
+  Incense, by the pound, weighed on the office’s balance after the pepper, so that the pepper may not smell of it. Resin, by the lump: one copper. Balsam and spikenard, in flasks no larger than the hand, by the flask: four coppers; the flask is sealed at the quay and not opened by the office, which takes the master’s word for what is in it and will smell it only if asked.
+
+  Hides, raw, by the dozen: two coppers; tanned, three. Sandals and shoes, by the dozen pairs: one copper, the dozen to be tied together by the heel-strap so that none is counted twice. Belts, by the bundle. Saddles, by the piece: two coppers, whether or not a horse comes with them.
+
+  Beasts landed alive pay by the head: a horse, five coppers; a mule, three; a donkey, one. Fowls pay by the crate, the crate being counted at the quay and counted again at the shed, since fowls move. A cat landed from a ship pays nothing, the harbour having four and asking for no more. A dog pays nothing either, and is asked only to wait at the gate to be introduced.
+
+  Iron, by the bundle of bars: two coppers. Copper, by the ingot: one copper, which the clerks consider a fair joke and have not yet found a reason to change. Tin, by the cake; lead, by the weight, on the great balance, two men to the beam. Gold and silver, in any form, are weighed by the clerk with a second clerk beside him, neither of them carrying a purse into the shed.
+
+  Pitch and tar, by the cask; rope, by the coil; sailcloth, by the roll. Stores for a vessel’s own use pay nothing, if they are shown on the master’s list, and stores sold ashore pay as goods. The clerk goes down to the berth to see them with his own eyes, and a master who is offended may give the clerk a cup of wine, which does not alter the count.
+
+  Combs of bone and of boxwood, by the dozen: one copper. Mirrors of polished bronze, by the piece: two coppers; a mirror in which the clerk sees himself pays as a fine one, and a clerk who stops to look pays the office a copper for his time, which is entered and kept in a jar. Toys and dolls, by the crate, are not opened at the quay, children being likely to be near.
+
+  Goods spoiled or broken at sea pay nothing on what is lost, if the master shows the sherds or the spoiled stuff at the quay. A jar the master says was broken in the hold, and which comes ashore whole and full, is a jar that was not broken, and pays twice.
+
+  Goods for the Throne’s own officers pay nothing, and are checked twice, once at the quay and once at the shed, so that nobody can say afterwards that the Throne’s goods were let through on a word. The officers do not complain of it, and the office is grateful to them.
+
+  The office’s measures hang in the shed: the jar, the sack, the beam-rule and the balance, each with the office’s mark cut on it. A master who doubts them may have his goods measured twice, the second time at his own cost. None has yet been found right, but the office will measure as often as it is paid to.
+
+  A master who disputes a due pays it first and disputes it after, before the harbour magistrate, who sits on the third day of each month in the room above the shed. A master who sails before the third day has paid his due and given up his dispute, and the office wishes him a fair passage.
+
+  Goods not on this roll are valued at the quay by the clerk and the master together, and where they cannot agree, by the clerk. Here ends the first roll. Masters who wish to know what their ships owe, as well as their cargoes, will find it in the second.

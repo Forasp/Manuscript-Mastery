@@ -1,0 +1,80 @@
+schema: 2
+id: letters-to-the-lord-of-tapikka
+kind: book
+status: draft
+title: "Letters from the King of Hatti to the Lord of Tapikka"
+spine: "TAPIKKA"
+author: "the scribes of the king of Hatti, in His Majesty’s name"
+date: { year: -1400, display: "Tapikka, in the land of Hatti, c. 1400 BCE", approx: true }
+
+stratum: 0
+class: 9
+division: 47
+mark: TAP
+form: t
+
+language: hittite
+physical:
+  dimensions_cm: [10, 7, 2.5]
+  mass_kg: 0.25
+  binding: "none: nineteen letter tablets of reddish-buff clay, square and flat, written in a clear Hittite cuneiform, the king’s message above a ruled line and a scribe’s short postscript in smaller signs at the foot of each; a clay docket from the fort’s archive tied to the first with a twist of flax reads TAPIKKA, and each tablet’s numeral is pressed on its edge; the four alike but for a chipped corner on the last"
+  cover: "A flat, squarish tablet of reddish-buff clay, small enough to sit in the palm, its faces covered edge to edge in neat rows of wedge-shaped signs. Near the foot a single ruled line crosses the tablet, and below it a few lines in smaller, quicker signs. A little lump of clay, the docket, hangs from a twist of flax, pressed with the word TAPIKKA; a numeral is pressed into the tablet’s edge."
+  condition: sound
+  colour: "buff"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: tablet-vault
+tells: [imprint-checks]
+
+text: |
+  Thus says His Majesty: say to the lord of the land. You wrote that the enemy are on the far hills. Watch them, and get the barley in. Why have you not written about the oxen? The barley of the king’s fields by the river: cut it now, ripe or not, and put it in the pits behind the walls.
+
+  As for the men of the villages, who asked to bring their flocks inside your walls: let them, and count the sheep at the gate, so that the same sheep go out again. Do not let the herdsmen sleep on the wall. Send me word by the man who brings this, and do not keep him long.
+
+  Postscript, the scribe to his dear brother the scribe: may all be well with you, and may the gods keep you alive. Send back my good stylus, which you took in the spring. The one you left me writes like a goat walking.
+
+  ---
+
+  Thus says His Majesty: say to the lord of the land. You wrote about the oxen: good. Bring them inside the walls at night and out to the fields by day, under guard. The archers I promised are sent, forty of them, with their bows and a commander. They eat at the fort’s charge. Do not let them eat the seed.
+
+  You wrote that the enemy came down to the river at dusk and looked across, and went away again. Next time they may not go away. Get the barley in. Do not send men across the river after them, whatever they shout.
+
+  Postscript, the scribe to the scribe: my brother, you wrote that your eyes are sore. Wash them in warm water and do not write by the lamp. The beer you owe me, from the wager over the horse, I have not forgotten. And the horse-trainer’s tablet, the long one, that I lent you: send it back. My master’s master wants it.
+
+  ---
+
+  Thus says His Majesty: say to the lord of the land. Why have you not written? The man I sent came back and said you were on the wall. A lord on the wall writes nothing. Come down and write. Is the barley in? Are the pits closed and sealed?
+
+  The archers: are they come? Send me word of them, and whether the commander is a good one. The enemy: where are they now? Tell me which hill, and whether they have their herds with them, and how many fires? No. Tell me only which hill.
+
+  Postscript, the scribe to the scribe: my brother, may all be well. His Majesty’s anger above is not mine. I wrote it as gently as he said it, which was not very. The beer I will take in the autumn, at your house, with your wife’s bread, which is better than the palace’s.
+
+  ---
+
+  Thus says His Majesty: say to the lord of the land. Your tablet has come. The barley is in the pits, the oxen are inside the walls, the archers are on the wall, and the commander is a good one. Good. The enemy are back on the far hills. Let them sit there. A harvest in the pits is a battle not fought.
+
+  Send me the account of the barley, in measures, and of the oxen, by head. As for the villagers’ sheep, which you counted in at the gate: count them out again, and if there are more going out than came in, ask the villagers why, and write me what they say.
+
+  Postscript, the scribe to the scribe: my dear brother, the stylus came, wrapped in wool, and the horse-trainer’s tablet with it, with only one corner off. I forgive you the corner. Keep your eyes from the lamp. May the gods keep you alive, and the beer cool until the autumn.
+
+  ---
+
+  Thus says His Majesty: say to the lord of the land. Your account has come: so many measures of barley in the pits, so many head of oxen, and the sheep of the villagers counted out and counted in. Four more went out than came in. Four. Find out whose the four are, and do not accept that the herdsmen’s boys counted wrong, since the boys were not asked to count.
+
+  The ploughing-oxen are to be lent to the villages for the sowing when the rains come, a village a day, and brought back to the fort at dusk. A man who keeps one overnight pays for the night in barley. Let the commander of the archers see to it. He is a good one, and has nothing else to do.
+
+  Close the pits with clay and straw, as before, and write on a tablet which pit is which, and how much lies in each. A pit that is opened is to be opened before witnesses and written down. I do not say the barley will be robbed. I say it is the king’s, and the king counts what is his.
+
+  Postscript, the scribe to the scribe: my brother, the beer is in a jar in my house, which is here, and so am I. Your wife’s bread is remembered, and I write that plainly so that you will not forget to bring it. His Majesty’s anger has gone down to the level of the pits and sits there. May the gods keep you alive, and your eyes dark in the evening.
+
+  ---
+
+  Thus says His Majesty: say to the lord of the land. The cold has come to the hills, and the enemy have taken their herds down to their winter pastures; you write that the far hills are bare. Do not trust a bare hill. Keep the wall manned as in summer, half the men at a time, the other half in the warm.
+
+  The commander of the archers asks to be relieved at the new year, and says that he has a mother. Everyone has a mother. He is to stay until the thaw, and then another is sent, and if the other is worse you will write to me, and the first will be sent back, and he will see his mother in the spring from the fort’s own house.
+
+  The mule-men of the king’s road are to be given a meal at Tapikka when they pass, and a night, and are not to be asked what they carry. What they carry is mine. If a mule-man says that he carries wine, you may ask for the wine and send a jar of it up to the palace as a courtesy.
+
+  Postscript, the scribe to the scribe: my brother, the winter is long, and the clay is slow to dry in the cold. Dry it beside the hearth, not on it. I lost a good letter to the hearth once, and the king asked why it had the shape of a loaf. May all be well with you and your house. The horse-trainer’s tablet is put away, and will be wanted by nobody until spring.

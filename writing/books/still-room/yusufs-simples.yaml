@@ -1,0 +1,45 @@
+schema: 2
+id: yusufs-simples
+kind: book
+status: draft
+review: [arabic-reader]
+title: "Simples Kept by the Window"
+spine: "SIMPLES · YUS"
+author: "Yusuf ibn Haddad al-Warraq, the Fifth Keeper"
+date: { year: null, display: "the Margin, in the Fifth Keeping" }
+
+stratum: 0
+class: 6
+division: 20
+mark: YUS
+form: ""
+
+language: arabic
+physical:
+  dimensions_cm: [22, 15, 0.4]
+  mass_kg: 0.05
+  binding: "a single gathering of polished cream paper, sewn once through the fold with brown thread, inside a wrapper of coarse buff ream-paper folded at the corners like a stationer’s parcel; the house’s open-hand watermark in the lower margin of every leaf"
+  cover: "A wrapper of coarse buff paper, the kind a paper-seller wraps a ream in, its corners folded under neatly like a parcel. Pasted at the centre, a small slip of polished paper lettered in a quick, sloping Arabic hand in brown ink, a label rather than a title. A faint yellow stain in one corner, the colour of saffron, and the smell of rose very faint about it."
+  condition: sound
+  colour: "buff"
+
+length: fragment
+yield: { read: 1, shelve: 1 }
+teaches: [still-room:keepers-drawers]
+teaches_at: { "still-room:keepers-drawers": 6 }
+puzzles: [still-room.keepers-drawers]
+room: still-room
+tells: [imprint-checks]
+
+text: |
+  Simples kept by the window, in the drawers I have taken, for the house and its guests.
+
+  Fennel seed, for the eyes of copyists, which go before anything else does. A pinch chewed at the lamp.
+
+  Rose, dried, for rosewater to sprinkle on the hands of those who come in from the dust. There is no dust outside this house. I sprinkle it all the same.
+
+  Saffron, for a yellow ink, when there is no gold for the headings and the book deserves gold.
+
+  Rue, tied with a copyist’s thread by the window, against silverfish. It is bitter, and the pests agree with me.
+
+  I have labelled each drawer in the hand I sell paper in, the quick one, so that whoever comes after will know at a glance which are mine. A label in a fair hand invites argument. A quick one says only: these are taken.

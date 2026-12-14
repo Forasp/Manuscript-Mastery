@@ -1,0 +1,68 @@
+schema: 2
+id: the-cargo-book-of-the-barge-ann
+kind: book
+status: draft
+title: "The Cargo-Book of the Sailing Barge Ann, of Rochester"
+spine: "BARGE ANN"
+author: "Walter Tickner, master of the barge Ann"
+date: { year: 1896, display: "Rochester, 1896" }
+
+stratum: 0
+class: 0
+division: 80
+mark: TIC
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [16, 10, 1.5]
+  mass_kg: 0.15
+  binding: "a pocket octavo in black oilcloth gone brown and cracked at the folds, held shut with an elastic band, the leaves ruled for date, cargo, from, to and freight, smudged with brick-dust and tar; BARGE ANN in white paint on the spine, and the part numeral in roman on a small plate at the head of the spine"
+  cover: "A small, battered pocket book in black oilcloth worn to a dull brown at the edges and cracked white along the folds, a perished elastic band round it. BARGE ANN is painted on the spine in white, by a hand more used to painting a barge’s name on her transom. A red thumbprint of brick-dust on the front, and a smear of tar on the back that has never quite dried."
+  condition: worn
+  colour: "black"
+
+length: excerpt
+effects: []
+yield: { read: 2, shelve: 1 }
+room: cellar-archive
+tells: [imprint-checks]
+
+text: |
+  *Cargo-book of the sailing barge Ann, of Rochester, 1896.* W. Tickner, master. H. Tickner, mate, my son. The dog, Sprat, crew, who does not hold with the mate going up the rigging, and says so. Freights are by the trip, paid at the wharf, and what she carries is set down here as she carries it.
+
+  January. Bricks, from Milton Creek to Nine Elms, forty thousand stocks out of the Sittingbourne fields; ice in the creek and the mate breaking it with the quant. Freight, five pound. Back light. February, the same, forty thousand, and the creek clear. The mate says every brick in London has been through his hands. Not yet.
+
+  March. Rough stuff, London’s ashes and sweepings, from a wharf at Battersea down to the brickfields at Murston, to be mixed into the brick-earth for the stocks. Freight, four pound ten. The mate says it smells like London. It is London, I tell him. The dog sat in the bows the whole way down with his back to it.
+
+  April. Coals, from the Pool of London to the gasworks at Strood, a dirty freight and a short one. Freight, five pound ten. The gasworks’ men came down with barrows and had her empty in a day, and the dog, who does not care for coal, sat on the hatches and was black by dinner. The mate says that coal is the only cargo that makes the dog look like the rest of the crew.
+
+  The same month. A hard blow from the north-east on the Thursday, and we brought up under Sheerness for the night and lost a tide and a half, the mate saying a great deal about it and the dog nothing. I let her ride to both anchors, as one should, and she rode as a barge does, with a good deal of noise and no fear. In the morning the wind went round and we went on. Nothing was carried away but the mate’s hat, which he thinks is in Essex.
+
+  ---
+
+  May. Hay, from Lower Halstow to the Surrey side, stacked to the crosstrees, the mate on top to tell me where the river was. Freight, eight pound ten. The mate says he saw Gravesend before I did. He did.
+
+  Whitsun. Laid at Rochester three days for the holiday, the barge swept and the hold washed, and the mate gone to the regatta on the river, where he won a cap for climbing a greasy pole. He has put the cap on the dog. The dog has put up with it for as long as it takes to be photographed, and has since been found sitting on it.
+
+  June. Cement, from the works at Halling to the Surrey Commercial Docks, in sacks, a full freight; the dust in everything and the dog grey for a week. Freight, six pound. Laid at Halling two tides for the loading, and the mate went ashore to the fair at Snodland and came back with a coconut, which the dog would not look at.
+
+  July. The match day on the Medway. We did not sail in it, being loaded, but lay off Gillingham to see the barges go by, the mate in the rigging with a bottle of ginger beer and the dog barking at every sail that passed us. A Rochester barge won, and the mate has not forgiven her. Freight lost for the day, four shillings, and the sight worth it.
+
+  August. Mud, from the flats off Upnor to the cement works at Halling, dug at low water by the mud-men with long-handled spades and loaded into the Ann as she lay on the hard. A cold, heavy cargo and a slow one, and the barge smelling of the river bed for a week. Freight, four pound. The mate says that he cannot tell the freight from the river, and the dog could not be coaxed below.
+
+  September. Hop pockets from Faversham to the hop wharves at Southwark, a high load, nothing like the hay but high enough. Freight, six pound ten. The whole of Kent smells of hops at the end of the summer, and so does the barge until the frost. I do not mind it. The dog thinks the hold is a public-house.
+
+  Late September. Straw, from Queenborough to the stables of the omnibus and tram horses at the east end of London, stacked as high as the hay and lashed down with chains and ropes. Freight, six pound ten. The mate says that the horses of London eat as much straw in a week as the Ann carries in a trip, and that he has seen them do it, which I do not believe.
+
+  October. Kentish rag, the grey building-stone, from the quay at Maidstone down the Medway to a wharf at Lambeth, laid in the hold in blocks and chocked with straw. Freight, six pound. The lower river was kind to us and the Thames was not, for the flood met us at Gravesend with a wind against it, and we lay there a tide in the company of forty other barges, all of whom said it was a thing that happens.
+
+  ---
+
+  November. Bricks again, from Milton to Wapping, forty thousand. Fog off the Lower Hope, and we brought up to the anchor half a day with the foghorn going and the mate blowing it, which he enjoys, and the dog howling, which he does not. Freight, five pound. Back with rough stuff, four pound ten.
+
+  December. Christmas trees, from Upnor to the Surrey side, cut in the woods behind the village: four hundred young firs, standing in the hold like a forest going to town. Freight, five pound ten. The mate stood one up by the mast for the voyage, and the bargemen at the wharf said she was the best-dressed barge in London.
+
+  Laid up at Strood on the last tide of the year for her refit: new topsail, the leeboards to be looked at, the bottom tarred. She is sound and tight, and has carried all the year asked of her. The mate has painted her name on the spine of this book. He says it is so she knows it is hers.
+
+  Paid out this year, as the master reckons it, in the order it fell. A new quant of ash from the quant-maker at Rochester, six shillings. Tar for the bottom, one pound. The sailmaker at Strood for the topsail, as it is to be, and for two patches in the foresail. The Trinity House dues at Gravesend, which are not so much as to be mentioned and are mentioned by the mate each time he pays them.

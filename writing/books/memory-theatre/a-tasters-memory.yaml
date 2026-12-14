@@ -1,0 +1,66 @@
+schema: 2
+id: a-tasters-memory
+kind: book
+status: draft
+title: "A Taster’s Memory: from the Note-Book of a Tea-Taster in Mincing Lane"
+spine: "TASTER"
+author: "Arthur Swithin, tea-broker's taster"
+date: { year: 1883, display: "London, 1883" }
+
+stratum: 0
+class: 1
+division: 40
+mark: SWI
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [17, 9.5, 1]
+  mass_kg: 0.12
+  binding: "a narrow notebook in brown morocco grained like tea leaves, the edges stained a pale amber, a small silver spoon blocked on the front; TASTER in gilt on the spine, and the part numeral in roman on a small plate at the head of the spine"
+  cover: "A tall, narrow pocket notebook in brown morocco with a crinkled grain like dried tea leaf, darker where a thumb has held it open. A tiny silver spoon is blocked at the centre of the front board, its bowl worn almost away. The page edges are stained a pale amber, the colour of a weak cup, and one corner has a faint ring where a saucer stood on it. TASTER in gilt on the spine, with the part numeral on a small plate at its head."
+  condition: worn
+  colour: "brown"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: memory-theatre
+tells: [imprint-checks]
+
+text: |
+  *The tasting-room, Mincing Lane, March 1883.* Seventy cups under the north light. Leaf, liquor, then the spoon. One hill garden finishes with a dryness at the back, like the smell of a warm stone, and I would know it in my sleep. I cannot describe it to the partners. I can only tell them when it is not there.
+
+  The order never changes. First the dry leaf on its square of paper, looked at and smelled. Then the infused leaf tipped out on the lid of each pot. Then the liquor in its white cup, the spoon drawn through it, and a sharp sip that sprays it across the whole tongue at once. Then out, into the pan. A taster who swallows is soon an invalid.
+
+  We have words for it, and they are the trade’s, not mine: brisk, pungent, malty, flavoury, thin. They are labels on a drawer. They tell a buyer which drawer, and nothing of what is in it. What I keep is not the word but the cup, and I keep it nowhere I can show anyone.
+
+  The room is kept to the same temperature all the year, so far as the stove and the north light allow, and the men are not to wear scent. The old taster who trained me would not have a rose on the table in June. The water is drawn fresh and brought to the boil in the copper in the passage, and the same water goes into every pot, since a taster who cannot trust the water cannot trust the cup. Then the sand-glass is turned, and for as long as it runs nobody speaks.
+
+  Morning is best, before the street gets into the room. By two o’clock the wheels in the Lane have shaken the pewter and I am no judge of anything finer than coffee. The partners know it, and put the important lots on the first table and the dusts and fannings on the last. I have never complained of the dusts. They are honest tea, and nobody pretends otherwise.
+
+  ---
+
+  Each garden has its own mark on the chest, and its own taste in the cup, and the two do not always agree. A garden I tasted last spring comes in again this spring and I know it before I look at the mark, as one knows a friend’s cough across a crowded street. Not always. Twice in a season I am wrong, and say so.
+
+  Tea goes off in the chest without a mark to show it. A damp hold on the voyage gives it a flatness I call a cellar, and a hold that has carried spice gives it a ghost of pepper, which the trade calls tainted and the buyer calls a refund. Neither shows in the leaf to an untrained eye. Both are in the cup by the second sip.
+
+  A cold is the worst of it. For three days this January I tasted nothing but hot water and pewter, and sat in the room looking at leaf like a man studying a bill of fare with no dinner coming. The partners sent me home. On the fourth morning I tasted the hill garden again, and nearly wept into the pan.
+
+  My old master taught me to taste with the weather in my mind, and then to put it aside. A fog in the Lane makes every cup taste heavier than it is, and a bright frost makes them thin. He would say on the first fog of the year, “Allow for it,” and I do, and find that the allowing is itself a kind of remembering: I carry what a fog does to a cup, and take it off the reading.
+
+  I tell the lad who sets the cups not to try to remember a tea. He will never manage it. He is to remember the difference between this cup and the next, which is a smaller thing and will stay. The whole art, so far as I have one, is in the space between two spoons.
+
+  The lad is fourteen, and has the best nose in the room, which he does not know and I am not going to tell him. He sets the pots in their rows by the number on the lid, and I have never once found a cup out of its place. On Fridays I let him taste a pair blind and say which is the stronger. He is right three times in four, and a good deal oftener when he is not thinking about it.
+
+  There is a vanity in the trade that I should confess to. A taster likes to be asked about a famous garden, and to say with an air that he had it last in the third week of a certain April. I have caught myself at it. What I had was the cup, and the week is a thing I have added afterwards to give it a coat, which does not always fit.
+
+  At the end of a sale-day my mouth is so used that a plain biscuit tastes of tea. I walk home by the river, which in March smells of coal and mud, and I let the smell wash it out. By the time I reach my own door I can taste my supper, which my wife says is the only part of the day I am any use to her. She makes me describe the soup, and I cannot, and she is satisfied.
+
+  ---
+
+  On the second of May a break of the hill garden came up for the sale, the marks all correct, every chest from the same estate. I went down the row. At the ninth cup the dryness at the back was not there. The leaf looked right. The liquor was right. Something was missing from it, and I knew the something.
+
+  I told the partners only that it was not there. They went down to the warehouse. A chest had been stove in on the voyage, and a frightened young man had made up the weight with a commoner leaf, meaning no great harm, so that the count would come right. He came up to apologise to me himself, which nobody asked him to.
+
+  The chest was sold as a blend, honestly, at a fair price, and the young man kept his place. I have tried, in this book, to set down that dryness, and have filled a page and not got it. Like the smell of a warm stone. That is all. If you have tasted it you know. If not, put the kettle on.

@@ -1,0 +1,95 @@
+schema: 2
+id: letters-between-two-sisters-1
+kind: book
+status: draft
+title: "Letters Between Two Sisters, Geneva and Lausanne, 1816, Part I"
+title_original: "Lettres de Louise et d’Henriette"
+spine: ""
+author: "Henriette Dériaz, with her sister’s letters"
+date: { year: 1816, display: "Geneva and Lausanne, January to April 1816 (a later copy)" }
+
+stratum: 4
+class: 9
+division: 47
+mark: DER
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [21, 15, 2]
+  mass_kg: 0.26
+  binding: "a letter-book in slate blue paper boards, in which a Lausanne dressmaker copied each of her own letters before she sent it and sewed in her sister’s answers as they came, so that two hands alternate through every gathering, one small and quick, one round and blotted; the spine blank; each volume a few letters, numbered at the first of them (1.1 to 1.21)"
+  cover: "A letter-book in slate blue paper boards, the corners rubbed to grey card. On the front, in a small quick hand, Lettres, and nothing else. The gatherings are thick with sewn-in sheets of another paper, folded small and opened again, their seals broken and pressed flat. A rime of frost-white bloom lies along the edges, thicker than on a new book."
+  condition: worn
+  colour: "slate blue"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: recursive
+    trigger: carry
+    ends: counter:fasten
+    note: "Put it down and it is back where you lifted it, waiting for the post. Fasten it, and it stays put."
+yield: { read: 3, shelve: 1 }
+set: { id: letters-between-two-sisters, index: 1, of: 3 }
+room: loop-stack
+tells: [recursive]
+
+text: |
+  *Lausanne, Thursday 4 January.* My dear Louise, the diligence is not running and will not till the ninth. You know that, but I write it because it is news to the post. I have decided: this year I shall not make the blue silk for the notary’s wife. I have made it so often I could make it asleep, and she has never paid.
+
+  Also I shall not take the Mottaz girl, who weeps over every seam, but the baker’s girl from the Palud, Fanchette, who has never sewn a stitch and so has nothing to unlearn. This letter goes by the barque from Ouchy, if it goes at all in this cold. Kiss the children. Your Henriette.
+
+  ---
+
+  *Geneva, Saint-Gervais, Tuesday 9 January.* Your letter came by water, smelling of the lake. Good for the blue silk. The notary’s wife will be astonished, and it will do her good. Here the snow lies in the rue des Corps-Saints like a sheet nobody has ironed, and the cooper says it is the hardest January he remembers. I said nothing. I remember a good many.
+
+  Abram is ten in his sleeves and a grown man behind his eyes. He watches his father at the staves and knows what comes next before it comes. I have told the cooper to take him into the yard this year, and not wait till he is twelve. Nanette has her first tooth loose. Jeannot is Jeannot. I kiss you.
+
+  ---
+
+  *Lausanne, Monday 15 January.* Bread is dear, and dearer than yours, and better, as everything is on this side of the lake. Fanchette has threaded a needle at the fourth try and looked at me as if she had carried the cathedral up the hill. I like her. I liked the Mottaz girl too, but I knew her too well.
+
+  *Geneva, Tuesday 23 January.* You Vaudois think your bread is better because you pay more for it. Ours is grey and honest. The Rhône is black with the bise. Abram went into the yard on Monday. The cooper set him to sweeping, and Abram swept, and then set a hoop on a cask so neatly that his father stood and looked at it a long time. Your sister.
+
+  ---
+
+  *Lausanne, Monday 29 January.* Fanchette has learned to turn a hem and has told me, with great gravity, that it is not the hem that is hard but the wanting to hurry. I could have kissed her. The notary’s wife sent her maid to ask whether the blue silk was begun, and I sent back that the silk was well and so was I. Tell me how the cooper’s yard goes, and whether Jeannot has stopped biting the dog.
+
+  *Geneva, Friday 2 February.* Jeannot has not stopped biting the dog, and the dog has stopped minding, which is worse. Candlemas came and the cooper said the weather would break by the new moon, and it did not, and he said so as one speaks of a neighbour’s debt. I buy patience at the Molard by the pound and spend it slowly. Abram asked what you would do with a hoop that will not take, and I told him I did not know, but that you would sit with it.
+
+  The women of the Pâquis say the snow has gone off the Salève early, and Abram has it from a carter that the road to Lausanne is open as far as Nyon. I tell you in case you would rather put a letter on the road than on the barque. Nanette has sewn a button on to her own sleeve, with your thread, and wants you to know.
+
+  ---
+
+  *Lausanne, Wednesday 14 February.* The notary’s wife came for her blue silk. I told her I had too much work this spring. She said I had always had time before. I said, Madame, you have no idea how often, and she went away offended, and I sat down and laughed till Fanchette brought me water.
+
+  *Geneva, Saturday 17 February.* I laughed at the notary’s wife, God forgive me, and then I was sorry for her, and then I laughed again. The woman across the stair asked what was in your letter that could do that to a grown woman, and I said it was about lace. Abram is learning the names of all the hoops by their sizes, which the cooper has never taught him and never will, because he does not know the boy is learning. Your sister.
+
+  *Lausanne, Friday 23 February.* I met the notary’s wife in the Palud on Wednesday and she bowed to me, a small bow, the kind she gives the baker, and I find that I prefer it. Fanchette has begun to hum at her work, which the Mottaz girl never dared, and I have not stopped her. The thaw is early on this side, and the lake steams at Ouchy in the mornings like a washing-copper. Your Henriette.
+
+  *Geneva, Monday 4 March.* I am proud of you, and I laughed too, and the cooper asked why, and I could not tell him. That is the hard part, Henriette, not the year: that he does not know it. He looks at Abram in the yard as if the boy were a riddle. You ask what I am doing differently. I am letting Abram be clever, and not hushing him.
+
+  ---
+
+  *Lausanne, Tuesday 12 March.* Monsieur Bujard has begun to have his hat brushed on weekdays, and I know what that means. He will ask me at Easter this year, not in June. It is a better time to be refused, I think: the hay is not yet lost and nobody is cross. I shall be kinder than last year. I have had practice.
+
+  *Geneva, Saturday 30 March.* Frost on the blossom along the Pâquis again, and I went out to look at it as if it were news. Be kind to Monsieur Bujard. He is a good saddler and a dull man, and neither is his fault. I sometimes think we ought to try a year of doing nothing differently at all, and see if it is lighter.
+
+  ---
+
+  *Lausanne, Wednesday 3 April.* Easter is not two weeks off and the cathedral is being swept, and I went up to look at the sweeping as one goes to look at a procession. Monsieur Bujard has had his hat blocked. I do not say it means anything, but a man does not spend on a hat for a dull Easter. I mean to be at my kindest and my most unavailable at once, which you will tell me cannot be done.
+
+  *Geneva, Saturday 6 April.* It can be done; I have seen it done by cats. Frost again on the blossom, and the cooper says he has never seen such a spring, and Abram says nothing and looks at me, and I look at the fire. The woman across the stair, who has never lent me anything, lent me her flat-iron, and I did not know where to put my face. Be kind, and be at home on Sunday afternoons. Your sister.
+
+  ---
+
+  *Lausanne, Tuesday 16 April.* He asked on Easter Sunday, after the church, by the steps, in his good hat. I said no, very gently, and thanked him, and he said that he had thought I might, and that he would not trouble me again. He will, in June. But he went home lighter than he did last year, and so did I.
+
+  *Geneva, Thursday 25 April.* Abram asked me tonight whether there had been a year before this one. I said there had, and that he was small in it, and he seemed satisfied, and went to sleep. I sat a long while after with the mending in my lap and did not sew a stitch. Write soon. Your sister.
+
+  ---
+
+  *Lausanne, Saturday 27 April.* Write soon, you say, and here I am, with nothing to tell but that it is spring, as it was last spring, and that I am glad of it. Fanchette made a bonnet for the baker’s wife and was paid for it in bread, which is the first honest payment I have had in all my time here. I have been thinking of what Abram asked. I do not know what I should have said.
+
+  *Geneva, Tuesday 30 April.* Tell Fanchette that bread paid honestly is the best pay in the world, and that she is to eat some. The month is going out cold, the blossom brown on the Pâquis trees and the cooper counting his staves as a miser counts coin. I have said no more to Abram about his question than that he is to keep what he learns in the yard. He nodded as if I had told him the price of wood. Your sister.

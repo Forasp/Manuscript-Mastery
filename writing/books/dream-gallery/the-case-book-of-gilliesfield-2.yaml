@@ -1,0 +1,77 @@
+schema: 2
+id: the-case-book-of-gilliesfield-2
+kind: book
+status: draft
+title: "The Case-Book of the House at Gilliesfield, for Persons of Disordered or Melancholy Mind, Part II"
+spine: "GILLIESFIELD"
+author: "Dr Alexander Pirie, physician and superintendent"
+date: { year: 1830, display: "Gilliesfield, near Crieff, Perthshire, 1822–1830" }
+
+stratum: 0
+class: 1
+division: 80
+mark: PIR
+form: q
+
+language: english
+physical:
+  dimensions_cm: [30, 23, 3.5]
+  mass_kg: 1.3
+  binding: "a tall quarto in dark plum half-calf over pebbled plum cloth, the corners worn through to the board, a brass clasp; a pressed sprig of apple blossom gone brown between two leaves; GILLIESFIELD in gilt on a red label on the spine, and the volume numeral (II.1 to II.20) in roman on a small plate at the head of the spine"
+  cover: "A tall, heavy quarto in dark plum, the twin of the first, its calf rubbed brown at the spine and corners. Across the lower board runs a pale ring where a milk-pail was once set down on it, and a faint smell of the dairy clings to the cloth. A brass clasp. A small oval of paper near the top reads ‘1822’ in brown ink. On the spine, a red label with GILLIESFIELD in worn gilt, and a small plate at its head for the numeral."
+  condition: worn
+  colour: "dark plum"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-case-book-of-gilliesfield, index: 2, of: 4 }
+room: dream-gallery
+tells: [imprint-checks]
+
+text: |
+  *Part the second: the dairy and the garden.* In the spring of 1822 we began a walled garden on the south side of the steading, with the stones of the old march dyke. The boarders carried them, and argued for a month about where the gate should go. Mr W., a writer of Edinburgh admitted in the winter, drew the plan. It is the first thing he has finished in two years.
+
+  *Of work.* Work here is neither a punishment nor a payment, but a thing to be in the middle of. A melancholy man cannot be argued out of his melancholy. He can be asked to lift one end of a hurdle while somebody else lifts the other, and then the hurdle must be put somewhere, and the two of them must agree where.
+
+  *The dairy, 1823.* Eight cows now, and the butter sold at Crieff on a Thursday under the house’s own mark, a thistle pressed in the pat. Mrs C. came from Perth for a fortnight in June, on a visit, and made the butter, and found fault with it. Janet says she is the only lady who ever left this house a better dairymaid than she came.
+
+  ---
+
+  *Mr W.* His fixed fear is that he has ruined his clients. I wrote to his partner, who says he has not. Telling him so did no good. I set him to graft the young apple trees with old Lachlan the gardener, who will not be hurried and does not hurry anybody. The grafts took. Mr W. went home at Lammas 1824, and sends us scions every spring.
+
+  *1826.* A hard year for the hand-loom weavers of Perth and Crieff, half of them idle. The parish brought us Mr A., a weaver, low and silent, who had not eaten properly since the winter. I record, against the medical books, that his disorder was largely hunger, and its remedy largely broth. He went home in August with wages owing him for the garden.
+
+  *Of the parish boarders.* The parishes pay seven shillings a week for a pauper boarder, and the families of the others pay more. At table nobody knows who is which, and I will not tell them. A gentleman who sits beside a weaver at his porridge discovers that the weaver knows more about the weather than he does, which is the beginning of a cure for both of them.
+
+  ---
+
+  *Of my errors, again.* Miss G., aged nineteen, admitted 1827. Her friends took her home after three weeks against my advice, because the neighbours talked, and sent her to a house in Edinburgh where the doors are heavier. I should have written to them sooner and more plainly. I write to her each quarter. I do not know how she does. I have entered her here so that I shall not forget her.
+
+  *Of sleep.* The melancholy wake early, about four, and lie with their worst thoughts. In summer I have them up at five for the milking, which is the hour the cows want them in any case. A man cannot lie with his worst thoughts and a cow at once. In winter Janet gives them the fire to make up, and the porridge to stir.
+
+  *The Sheriff’s visit, 1828*, with his clerk, as the Act requires each year. He asked to see where the boarders are confined. I showed him the garden. He looked a long while at the apple trees and asked whether Mr W.’s pippin would do on his own wall at Perth. He left with six scions and a pound of butter, and wrote that he found nothing amiss.
+
+  ---
+
+  *The winter of 1828.* Snow lay on the hill from Martinmas to the second week of March, and we were cut off from Crieff for nine days. The boarders cut peats, and kept the byre fires, and carried the milk down to the road in turns. Mr N., admitted that autumn, a surgeon with a fixed belief that he had killed a patient, said to me on the sixth day that he was the first man in Strathearn to be glad of a drift. I did not ask what he meant.
+
+  *Of the bees.* Lachlan keeps eight skeps against the south wall, and has taught three of the boarders to take a swarm. It is quiet work and cannot be hurried, and if a man is anxious the bees know it and he is stung. Mrs B., whose complaint is a dread of company, took a swarm in June of 1827 with her veil down and her hands steady, and sat afterwards in the kitchen and talked to Janet for an hour.
+
+  *Of the visiting minister.* The minister of Crieff came on the first Sabbath of each month, and prayed with such as wished it, and sat at the long table. He is not a man to preach at a dinner. One day he asked Mr R. to pass the salt and Mr R. said that the salt was in the Lord’s hands. The minister said that the Lord had put it by Mr R.’s elbow, and thanked him for passing it, and they were friends from that hour.
+
+  *Of the quarterly letters.* I write to the friends of each boarder four times in the year, as I wrote to Miss G.’s. I say what the person has done and eaten and said, and I do not say how he is, since that is the one thing I cannot tell. Some answer. Mrs L.’s sister sends a pot of preserved plums at each Whitsunday, and has not once missed.
+
+  *Of the accounts, 1827.* Receipts: from boarders’ families, £412; from the parishes, £91; butter, eggs and apples sold at Crieff, £88 4s. Expenses: the household, the farm, wages, the doctor’s fees and the Sheriff’s clerk’s, which are not trifling. We are within eleven pounds of the balance. I record the apples because they are the first year’s crop sold, and Mr W. would be pleased.
+
+  *Of the sick-room.* Not every boarder is only melancholy, and in the winter of 1828 Mrs B. took a low fever that went round the steading. She was nursed through it by the boarders in turns, with Janet to direct them, and was on her feet by Candlemas. I mention it, because the world supposes that in a house of this kind the sick are left alone.
+
+  *Of the farm.* Eight cows have become eleven, and two horses, and a cart that the boarders mended in the winter of 1828 with the wheelwright of Muthill standing over them. It is not a good cart. It is the most trusted cart in the parish, since nobody has ever seen it break down, and all have seen it mended.
+
+  *Mr M.*, of Glasgow, a merchant, a dark brooding man, admitted at the Whitsunday of 1829. He did not speak for the first four weeks. In the fifth he asked Lachlan whether the apple trees would bear. Lachlan said they would in five years, and Mr M. said that was a long time. Lachlan said it was not, if one was in the middle of it, and Mr M. went on digging.
+
+  *Miss H.* still with us, and teaching Janet’s girl the pianoforte. She tells me her voices have grown quieter since the garden. I record it, and give no opinion on it. The girl plays a strathspey badly and a slow air well, and Miss H. says that is the right way round to begin.
+
+  *The kirn, 1829.* The harvest home: the whole household and every boarder at the last sheaf, the barn swept, a fiddler from Muthill, and dancing until the fiddler gave out. Mr D. walked over from Comrie with his eldest scholars. Rab danced with the Sheriff’s clerk’s sister, who had come to see a madhouse, and stayed for the reels.
+
+  *Whitsunday 1830.* Since 1821: admitted, forty-one; recovered, twenty-four; relieved, nine; removed by their friends, four. We are ten now at the long table, besides the household, and have had to buy a longer one. The old table is in the dairy, where Janet says it does more good than it ever did in the house.

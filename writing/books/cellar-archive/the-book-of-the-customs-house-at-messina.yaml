@@ -1,0 +1,78 @@
+schema: 2
+id: the-book-of-the-customs-house-at-messina
+kind: book
+status: draft
+title: "The Book of the Customs-House at Messina, for the First Indiction"
+title_original: "Liber dohane Messane, prime indictionis"
+spine: "MESSINA"
+author: "Nicolò Saccano, notary of the customs-house at Messina"
+date: { year: 1348, display: "Messina, 1347–48 (the first indiction)" }
+
+stratum: 2
+divergence: { year: 1347, point: "The great pestilence never reaches Europe: the galleys from Caffa come into Messina with their crews well." }
+class: 0
+division: 80
+mark: SAC
+form: ""
+
+language: latin
+physical:
+  dimensions_cm: [24, 11, 2.5]
+  mass_kg: 0.35
+  binding: "a narrow octavo in limp vellum with a fore-edge flap and a bone toggle, the leaves of cotton paper written in a notary's quick Latin with the duties in a column at the right; the eagle of Sicily drawn small on the front cover; MESSINA in brown ink on the spine, and the part number in arabic on a small plate at the head of the spine"
+  cover: "A long, narrow book in limp vellum the colour of old parchment, its flap folded over the fore-edge and held by a narrow vellum strap slipped over a small bone toggle, polished by thumbs. On the front, drawn small in brown ink, an eagle with its wings spread and its head to one side. Below it, in a quick slanting hand: Liber dohane, prima ind. The paper inside is soft and thick and smells faintly of the sea."
+  condition: worn
+  colour: "parchment"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: cellar-archive
+tells: [imprint-wrong]
+
+text: |
+  *In the name of the Lord, amen. Here begins the book of the customs-house of Messina for the first indiction, from the first day of September in the year of the Lord 1347: the ships, the goods and the duties, entered by me, Nicolò Saccano, public notary of the said customs-house, under our lord the King.*
+
+  September. Vinegar of Calabria, by a boat of Reggio, many casks, for the store of the city; and sponges of Gerba, a great bale, the same. Duty remitted on both, as for the city’s use, by order of the jurats, who brought the order themselves and seemed, to the notary, a little sheepish about it.
+
+  The same month. Wheat of the Val di Noto, by three ships of the Genoese, laden at the caricatore under the King’s licence for export, for Genoa. Duty taken on the licence, and on a quantity of cheese the masters said was for eating on the way, which it may well have been. It was a great deal of cheese.
+
+  The last days of September. Raw silk of Calabria, six bales, by a boat of Reggio, for the Florentines’ factor; duty taken, and the bales closed with the customs-house lead at the notary’s table. A bale of silk is smaller than a bale of wool and pays more, which no merchant has yet found a way to complain of loudly enough to be heard. The Florentines’ factor complained of it quietly, over several afternoons.
+
+  Entered also, for the customs-house itself: lead for seals, from the mint-master’s, a great number, with the price; and a pen of the notary’s own, which failed in the middle of the Genoese wheat and was mended at the customs-house’s charge. The jurats asked twice why the customs-house wants so much lead, and were told twice that it seals so much. They did not ask a third time.
+
+  ---
+
+  The sixth day of October. Entered, twelve galleys of the Genoese from Caffa by way of Constantinople, their crews well: furs of the north, wax, silk of Persia, alum. The masters complained of the weather and of the Tatars, in that order. Duty taken on the wax.
+
+  The same month. The furs sold on the quay to merchants of Palermo and of Naples; the alum to the Florentines’ factor, who disputed its quality all one afternoon and then took it all. The men of the galleys spent their pay in the city, chiefly on oranges and wine, and the city did not complain. Duty taken on the sales as the custom is.
+
+  The twentieth of October. Disputed between a master of the Genoese and a porter of the quay, the carriage of nine bales of wax from the galleys to the Genoese fondaco, the master saying that the price was agreed at the ship and the porter that it was agreed at the door. Settled by the sergeant of the customs-house with a measure of wine apiece, and the carriage at the price of the door. The wax arrived, which is all the notary asks of a quarrel.
+
+  The last days of October. Cleared, the twelve galleys, for Genoa, their outward duties paid: Sicilian wheat, cotton of Malta, silk of Calabria, and the masters’ own wine. The crews were sorry to go, and said they would be home before Advent, and would come again with the spring.
+
+  All Saints’ week. A small ship of Amalfi for the oil of Calabria, laden on the beach below the Faro, the master asking the notary’s licence to sail at first light and being told that the licence held for any hour he cared to be awake for. Duty paid on the oil. The ship was gone before the notary had broken his fast, and he enters it so, having nothing more exact.
+
+  ---
+
+  November. Cloth of Barcelona, by two Catalan ships, the masters in dispute with the Genoese on the quay about something the notary did not follow, and the customs-house does not tax. Wine of Calabria, by boats of Reggio and Tropea, a great quantity for the feast days. A Venetian cog going for Tunis, which put in for water and paid only for that.
+
+  Saint Martin’s day, and the new wine. Calabrian must in casks, twenty, by the boats of Reggio; one cask broached on the quay for the officers of the customs-house, as the custom is, to try the quality, and found sound. The sergeant tried it again, to be sure, and found it sound again, and the notary entered it so. Duty on all twenty.
+
+  December and January. The strait rough, and few ships. Oil of Calabria by a small boat of Reggio, which came over in the one calm day and went back in it. From the Venetians, by way of Apulia, news of a great earthquake in Friuli, towers fallen, and much talk of it on the quay, Friuli being far off and the quay idle.
+
+  The feast of the Epiphany, and the customs-house shut two days. A master of Ragusa, put in by the weather with sheepskins for Naples, paid the duty on his ballast by mistake and was given it back with an apology, which cost the customs-house more in clerk’s time than the duty was worth. He said that in Ragusa the customs-house would have kept it. The notary entered this, and left it at that.
+
+  The months of Lent. Salt tunny of last season going out to Naples and Genoa; salted fish of every kind coming in, and the price of eels at the fish-market, which is not the customs-house’s business, a matter of complaint at the customs-house. Duty taken on what came by sea.
+
+  ---
+
+  April and May. Silk of Calabria in the raw, by the boats of Reggio; cheeses of the Val Demone; cotton of Malta. The tunny poor this season in the tonnara of the Faro, the tunny-men blaming the Genoese, the weather and one another. The duty on salt tunny accordingly small.
+
+  The feast of Saint Mark. A Catalan galley for Barcelona, with Sicilian wheat under licence, cheeses of the Val Demone and raw silk. The master asked that the duty be taken at Barcelona, where, he said, it would be fairer. The notary explained that the duty is taken at Messina, where it is Messina’s, and the master received this as a point of view.
+
+  June. Entered, ten galleys of the Genoese from Caffa by way of Constantinople, their crews well, with furs, wax and silk of Persia, and this time no alum. The masters complained of the heat, and of the price of wax at Caffa. The Tatars were not mentioned. Duty taken on the wax, which was dear, and they said so.
+
+  July. Salted hides of Calabria, a great number, by a boat of Reggio, and a great smell on the quay, the sergeant moving the bales to the far end of the quay and the boat’s master to the far end of the sergeant’s patience. Duty taken on the hides. The notary entered them last in the day and first in the book, by the rule that what is worst must be easiest to find.
+
+  July and August. The vinegar of the city’s store sold by the jurats to the tunny-salters, there being no other use for it, the jurats said; the salted tunny going out to Naples with it, and duty taken. Here ends the book of the first indiction, the duties a good deal above the year before. Nothing else of note.

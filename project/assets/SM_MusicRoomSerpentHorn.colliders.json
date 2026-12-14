@@ -1,0 +1,71 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_MusicRoomSerpentHorn_0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.627691,
+        0.249674,
+        0.304511
+      ],
+      "pos": [
+        -0.002791,
+        0.25042,
+        -0.000972
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_MusicRoomSerpentHorn_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.526313,
+        0.248129,
+        0.197177
+      ],
+      "pos": [
+        -0.006397,
+        0.751314,
+        0.008294
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_MusicRoomSerpentHorn_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.530859,
+        0.248806,
+        0.17322
+      ],
+      "pos": [
+        -0.006609,
+        1.249986,
+        0.103978
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

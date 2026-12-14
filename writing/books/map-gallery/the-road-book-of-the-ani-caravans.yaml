@@ -1,0 +1,70 @@
+schema: 2
+id: the-road-book-of-the-ani-caravans
+kind: book
+status: draft
+review: [armenian-reader]
+title: "The Road-Book of the Ani Caravans, from Ani to Trebizond"
+spine: "ROAD-BOOK · ANI TO TREBIZOND"
+author: "Grigor Tarkhanian, caravan-master"
+date: { year: 1609, display: "Ani, 1609" }
+
+stratum: 2
+divergence: { year: 1064, point: "Ani is not taken; the city of a thousand and one churches stands." }
+class: 9
+division: 70
+mark: TAR
+form: ""
+
+language: armenian
+physical:
+  dimensions_cm: [16, 11, 2.5]
+  mass_kg: 0.38
+  binding: "each volume a small book in tooled red-brown calf over thin wooden boards, brass corners, and a stitched leather loop at the head of the spine for hanging from a saddle-hook; the leaves of thick rag paper, thumbed at the lower corners; the part number in arabic figures on a small brass plate at the head of the spine"
+  cover: "Red-brown calf over wooden boards, tooled in blind with a border of small interlaced knots, scuffed pale along the lower edge where it has rubbed against a saddle. Brass corners, one bent. A stout loop of leather is stitched to the head of the spine, dark with handling. In the centre of the front board, blind-tooled, a string of tiny mules walking nose to tail across the board towards a gate in a wall. A small brass plate at the head of the spine with the part number. The fore-edge is grey with road dust that never quite brushes off."
+  condition: worn
+  colour: "red-brown"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: map-gallery
+tells: [imprint-wrong]
+
+text: |
+  *The road-book of Grigor Tarkhanian, caravan-master of Ani, for the young men of the Tarkhanian house who will take the silk down to the sea after me. Written at Ani in the year 1058 of the Armenian era, my forty-first on the road. Carry it in the saddle-bag, not the chest. A chest is the first thing a river takes.*
+
+  Before the start. Muster the caravan at the Lion Gate before first light, and count the mules twice: once by head and once by load, for the two never agree. Take one spare mule in five, a farrier, a cook and a boy who can run. Do not take a man who says he knows the road. Take one who says he knows what is wrong with it.
+
+  From the Lion Gate to Kars, one day, by the river. At Kars the caravanserai has a good roof and a bad well; water the mules at the river first. Pay the Kars toll in Ani silver, which they take at its weight, and never in Tabriz coin, which they take at their opinion of it.
+
+  From Kars through the pine forest, a long day, soft going in spring, the mules in to the hock. Then two days to the hot springs of Basen. Let the drivers bathe. A driver who has sat in hot water forgives a great deal, and you will need a great deal forgiven before Trebizond.
+
+  Hire your drivers at Ani, half their pay at the Lion Gate and half at Trebizond, and not a coin more in advance. A driver paid in full at Ani is, by the Kars toll, a man of leisure. Choose them as you would choose a well: ask what others have drawn from it. A good driver sings to his mules. A better one does not need to, and you should keep him.
+
+  ---
+
+  Karin, which the Turks call Erzurum, is the half-way house and the great market. Sell nothing here but what is spoiling. The Karin buyers know the Trebizond price better than you, and offer half of it with a kind face. Beyond Karin the passes close at the first snow, which is never on the day the toll-keeper says. Ask the shepherds. Shepherds are wrong less often, and charge nothing.
+
+  At Karin the caravanserai of the Tabriz merchants will give you a room if you have silk and a doorway if you have only mules. Keep your own cook. The cooks of Karin are admirable and charge for it, and the water is better than the dinner. Buy dried apricots and flat bread for the high passes, and cheese from the shepherds, which is hard enough to throw at wolves, and is.
+
+  From Karin to Baberd, three days, over the high pass. At the top there is a stone hut with no roof and a spring that runs in every season, the only honest thing on that road. If the mules refuse here, they have heard something. Stop. Do not beat them. A mule beaten on one pass remembers it at the next, and so do the drivers.
+
+  The bridge below Baberd is kept by a toll-keeper named Selim, whose temper is the weather of that valley. When he is shaving, wait. When he asks after your father, pay at once, and do not tell him your father has been dead eleven years. He asks every caravan the same. It is how he says the toll has gone up.
+
+  There are three tolls between Baberd and the sea, and at each the keeper gives you a tally-stick of split hazel, notched to the sum. Keep every stick in the saddle-bag. At Trebizond the customs will ask for them, and the officer who is shown two sticks where three were owed will assume the third was never paid, and charge it again, with interest, and apologise.
+
+  ---
+
+  Then the Zigana, the last pass and the worst, wet even in August, where the forest comes down to the road and the cloud comes up from the sea to meet it. Rope the mules nose to tail. On the far side the air smells of salt and rotten leaves, and the youngest driver will ask if that is the sea. It is not yet. Tell him it is.
+
+  On the Zigana pack the silk highest and the salt lowest, and wrap every bale in felt and then in oiled hide, with the seal of the house on the knot. The cloud wets everything on that pass, but wet silk is spoiled and wet salt is only brine. Never load above the mule’s ribs. A mule overloaded makes up his mind at once, and at that height he makes it up at the edge.
+
+  At Trebizond go to the Ani khan by the lower harbour, where our house has kept two rooms since my grandfather’s time. Gilan silk of the first sort fetched forty ducats the bale this year, and of the second sort thirty. Do not sell on the first day. Sit on the bales, drink the khan’s coffee, and let them watch you not selling.
+
+  The khan’s coffee is not sold to guests but given, and it is rude to ask the price. Leave a coin under the cup, and a small one; the keeper counts it without looking and remembers it to the last akche. Our house has left him the same coin for sixty years, and he has never once thanked us, which is how we know that we are well thought of.
+
+  Of sickness. For a mule with colic, walk him. For a mule with a stone in the hoof, a hot knife and a cold word. For a driver with a fever, hot water and more hot water, and tell him it is medicine. If a man dies on the road, bury him at the next village under a stone with his name cut on it, pay for the candles, and send word to his house with his wages.
+
+  Keep an account on the road, in a book you do not show the drivers. Write the tolls, the fodder, the hire, the bribes and the gifts in separate columns, and never call a bribe a gift in the book, whatever you call it at the toll-house. At Ani, over the winter, read it through with the elders of the house and see which column has grown. If it is the gifts, you have been robbed. If it is the bribes, you have been wise.
+
+  Coming home, carry salt fish, Venetian glass, and paper for the City Library, which pays in advance and never haggles, and is the one customer I have never cheated. From the last ridge you will see the walls first, honey-coloured, then the bell towers over the gorge. Do not hurry the last mile. The mules want it more than you, and have earned it.

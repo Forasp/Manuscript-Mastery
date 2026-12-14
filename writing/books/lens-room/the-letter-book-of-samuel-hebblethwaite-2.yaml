@@ -1,0 +1,76 @@
+schema: 2
+id: the-letter-book-of-samuel-hebblethwaite-2
+kind: book
+status: draft
+title: "The Letter-Book of Samuel Hebblethwaite, Optician, of Stonegate, York, in the Matter of the Observatory at Hartlington, Part II"
+spine: "OBSERVATIONS"
+author: "Samuel Hebblethwaite, optician and mathematical instrument maker, of Stonegate, York"
+date: { year: 1854, display: "York, 1850–1854" }
+
+stratum: 0
+class: 6
+division: 50
+mark: HEB
+form: q
+
+language: english
+physical:
+  dimensions_cm: [33, 21, 4]
+  mass_kg: 1.5
+  binding: "tall quarto letter-book in half black roan, the sides of brown marbled paper, the leaves of thin copying-tissue, each letter pressed into it in brown copying-ink and a little blurred, the first leaves smudged where the press was worked too wet; OBSERVATIONS in gilt on the spine with an edition star, and the volume numeral (II.1 to II.19) in roman on a small plate at the head of the spine"
+  cover: "Boards of brown marbled paper, less rubbed than the first book’s, with black roan corners and a black roan spine. A paper label on the front in the same round tradesman’s hand: Letters, Hartlington, 1850 to 1854. A small sooty smear across the label, as from a thumb that had been handling a dark glass."
+  condition: worn
+  colour: "black and brown"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-letter-book-of-samuel-hebblethwaite, index: 2, of: 3 }
+room: lens-room
+tells: [imprint-checks]
+rewrite_of: the-observing-books-of-hartlington
+
+text: |
+  *Letter-book, continued: Hartlington, from January 1850. The first book is full, and smudged at the back where the boy worked the copying-press too wet. He has been spoken to.*
+
+  *To Mr W. Thwaite, Hartlington, 5th January 1850.* Sir, the eyepiece goes by Tuesday’s carrier, padded with the *Yorkshire Gazette*, which will do it no harm. Mr Dinsdale has valued your heifer and we are square. Try it first on the moon at the quarter. If the craters are not sharp to their rims, the fault is mine.
+
+  *The same, 16th January.* Sir, I am glad it was worth a heifer. I have had a glass called worth a horse before, and one worth a wife’s patience, but never so exactly. The peaks lit before the floors are the test of an eyepiece, and it has passed. Should you ever want a dark glass for the sun, I would take a pig.
+
+  *The same, 14th April 1850.* Sir, you say that Jupiter’s four moons will not keep to your kitchen clock, and I am glad of it, since a moon that kept to a kitchen clock would be a very poor sort of moon. Take the times from the almanac, which gives them for London, and allow for your longitude west of Greenwich, which you will find on any map. You will have them to a few minutes. The glass is sound, and so is the clock, and the difference is the heavens.
+
+  *The same, 14th August 1850.* Sir, your twenty-three in the hour is a good count for the season, and Mrs Thwaite is right that the faint ones are the honest ones, since the bright ones are remembered and the faint ones are only seen. A watcher should keep to one patch of the sky and count only there, and write down when it clouds. I send with this a card ruled in columns for the purpose, which you may copy for the parish if the parish asks.
+
+  ---
+
+  *The same, 10th December 1850.* Sir, you ask whether your glass can show the dark ring inside Saturn’s bright ones. On the steadiest night of the year, perhaps, as a dimness on the inner edge, and nothing you could put in a newspaper. Mrs Thwaite’s doubts, which you report very fairly, are a good observer’s doubts. Keep looking, and keep her doubting.
+
+  *The same, 20th February 1851.* Sir, the eyepiece that froze to Mrs Thwaite’s eyelash is not the first. Brass at that temperature will take the skin of anything that touches it, and I have seen it done to the Minster’s own verger, who left a little of his lip on a door-handle in January. A ring of soft leather sewn round the eye-cap will cost you a penny and spare her. I enclose the leather and have not charged for it.
+
+  *The same, 29th April 1851.* Sir, you will go to the Exhibition by Leeds, I suppose, as everyone does now the railway goes where it pleases, and not by York. Look at the large telescopes by all means. Look also at their stands, the crowd and the glass roof, and remember that a telescope is only as good as the night it is pointed into.
+
+  *The same, 12th June 1851.* Sir, I have your account, and am sorry for the cold. Yes, the long glass in the Park is longer than your barn. It also stands under a glass roof with half London walking past it and no sky. Yours stands under the fell with the whole night over it. I do not say it is the better for coming from this shop, though it did.
+
+  ---
+
+  *The same, 2nd July 1851.* Sir, I send the dark glass for your finder, in a brass cap that screws on. Do not look at the sun through the great glass at all; it gathers more heat than any eye can stand. And let nobody in the house look at it through window-glass smoked over a candle, whatever the neighbours do. Smoked glass is not safe for the sun, and an eye does not mend.
+
+  *The same, 6th August 1851.* Sir, I am sorry for the cloud and glad of the hole in it. You had your bite out of the sun, which is more than I had, being in the shop with a customer who would not be hurried. I am glad of the hens. The cockerel I take as a professional opinion. As to the times, I can sell you a clock.
+
+  *The same, 3rd March 1852.* Sir, there is no single star-atlas that will serve a man at Hartlington and a man at York, because the sheets that suit the one cut the other’s favourite constellation in half. I send the one I use myself, in sheets, unbound, so that you may paste them to boards and mark upon them. Mark the double stars in ink. Mark the nights in pencil, since the weather will be wrong about half of them.
+
+  *The same, 15th September 1852.* Sir, I am glad the dome shutter now runs, and sorry that it sounds like a wagon on gravel, which Mrs Thwaite has described to me at greater length than she may know. A little tallow on the axles will quiet it, and a good deal of tallow will bring every mouse in the dale to the observatory. As to the curate, a man who looks into the wrong end of a telescope has at least seen what the glass can do to distance.
+
+  *The same, 5th September 1853.* Sir, for a comet, the lowest power you have and the widest field, and the glass put out in the yard an hour before, to cool. I will not repeat where you were coming back from when you found it; Mrs Thwaite’s note was particular. A comet found by a man crossing his own yard is worth two found by a professor.
+
+  *The same, 4th November 1853.* Sir, your eyepiece came safe in the stocking and the hatbox, which I have kept; the box is an excellent one. It wanted nothing but a clean, as I said it would. Four shillings is the price of my afternoon and not of the glass, and the afternoon was a pleasant one, with the sun on the bench. Send it again next autumn, and send the hatbox with it, for Mrs Thwaite’s sake.
+
+  ---
+
+  *The same, 8th April 1854.* Sir, the March comet has sold me five comet-glasses since Lady Day, and three of the buyers have seen nothing through them but the chimney opposite. You saw the comet, and the tail standing up. I should like to put that in the window as a testimonial, without the name, if Hartlington has no objection.
+
+  *The same, 12th August 1854.* Sir, I am pleased you sat out on the barn step with no instrument, and I should say it is the best use of a fortnight of haytime. The eye that has rested sees more at the glass, in my experience, than the eye that has been kept at it. Tell Mrs Thwaite that the stars will keep, which is the whole of the trade.
+
+  *The same, 20th November 1854.* Sir, the great nebula in Orion will be well up after Christmas. There are four stars close together in the middle of it, and a fifth for a sharp eye on a steady night, which I have seen once myself, from the leads of this house. Your present eyepieces will give you the four. I have one that may give you the fifth.
+
+  *The same, 30th December 1854.* Sir, the compliments of the season to you both, and my thanks for a year’s custom. You will be keeping your count of the nights. I keep no count of nights, only of orders, and Hartlington’s were fewer this year than last. I take it as a sign that the glass is doing its work, and the weather is not.

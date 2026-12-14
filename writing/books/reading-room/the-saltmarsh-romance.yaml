@@ -1,0 +1,67 @@
+schema: 2
+id: the-saltmarsh-romance
+kind: book
+status: checked
+title: "The Saltmarsh; or, The Drowned Heiress"
+spine: "THE SALTMARSH"
+author: "Mrs Arabella Dunstan"
+date: { year: 1788, display: "London, 1788" }
+
+stratum: 0
+class: 8
+division: 40
+mark: DUN
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [17, 10.5, 2.5]
+  mass_kg: 0.25
+  binding: "contemporary sheep, smooth spine with gilt rules and a black title label, edges sprinkled red"
+  cover: "Plain brown sheepskin, darkened by smoke and scuffed at the corners, with a soft brown scorch creeping up from the lower edge of the front board. Narrow spine with thin gilt rules and a small black label lettered in gilt: THE SALTMARSH. The red-sprinkled page edges show beneath."
+  condition: worn
+  colour: "smoky brown"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+clues: [C-12, C-02]
+room: reading-room
+tells: [imprint-checks]
+
+text: |
+  ## Chapter XIV
+
+  *In which our Heroine ventures upon the Marsh by Night, and meets there with a Terror and a Consolation.*
+
+  The clock at Marrowby Grange had struck eleven when Honora, unable longer to endure the silence of her chamber, took up the lantern and went down by the back stair. The house slept; or if it waked, it waked as old houses do, in creaks and sighs that a timid spirit might have taken for reproaches.
+
+  The back stair of Marrowby Grange was of oak, and had been trodden hollow in the middle by two centuries of servants carrying coals. Honora set her foot upon each tread with the care of one who has learned which of them speak. Upon the third landing the lantern showed her the long portrait of her great-uncle, who had been Sheriff of the county, and who looked down at her with an air of having expected nothing better of the young.
+
+  In the passage beyond lay the still-room, smelling of lavender and old sugar, and beyond that the kitchen, where the embers of the great fire were sinking under their ash with a sound like a sleeper’s breathing. Upon the settle by the hearth lay Ranger, the old spaniel, who raised his head at her step and considered her for the space of three heartbeats. Then, being a dog of discretion, he laid it down again, and took no part in what followed.
+
+  The garden door was bolted with iron, and the bolts, which at noon would have been drawn with a clatter, had to be coaxed back one by one. Honora held her breath at each. At the last it gave, and the night air came in upon her, cold and wet and salt, with the smell of a thousand acres of mud lying open under the sky; and she stood a moment upon the sill, the lantern-light beading on the mist.
+
+  Reader, I would not have you suppose that our Heroine was of a romantic turn in the vulgar sense. She had read, it is true, a great deal more than was good for her. But she had also a plain English horror of being made ridiculous; and the walk down the gravel, past the sundial and the pear-trees trained against the wall, was made with a very proper sense of how it would be told in the housekeeper’s room, should anyone chance to see.
+
+  Beyond the garden wall the marsh lay open beneath a sky without a moon. Reader, if you have never walked upon a saltmarsh at night, you cannot conceive how the darkness there is not one darkness but a hundred: the black of the creeks, which the country people call fleets; the grey of the samphire; the paler grey of the mud, which shines faintly, as if it remembered the day. The tide was making. She heard it before she saw it, a whisper in every channel at once, as though the sea were telling the land a secret it had kept too long.
+
+  ---
+
+  It was upon such a night that the unhappy Lady Cecily had been lost, twenty years since, with her fortune sewn into the hem of her gown and her lover’s letter in her bosom. The sea took her and the fortune both. The letter, it was said, was found in the morning upon the mud, the ink run quite away, so that no one ever knew what had been promised in it.
+
+  Honora stood still, and her heart, which was of that tender composition that cannot hear of a sorrow without taking a share in it, swelled with a melancholy that was very near to pleasure. *The marsh keeps what the sea forgets,* she thought, *and gives nothing back but light.*
+
+  ---
+
+  And as if in answer, a light appeared.
+
+  It was low upon the marsh, a quarter of a mile off, and it did not burn as a lantern burns but floated, pale and steady, above the place where the oldest fleet runs out to the sea. Honora had been told of such lights by Jory the marshman, who had one eye and a great many opinions, and who held them to be the souls of the drowned, walking out to look for what they had dropped. She had laughed at him by daylight. She did not laugh now.
+
+  The light moved. It came, not toward her, but along the margin of the creek, slowly, as a person walks who is searching the ground; and it stopped, and went on, and stopped again; and Honora, who by every rule of prudence ought to have fled, found that she had set down her own lantern upon the bank and was walking, without it, into the dark.
+marginalia:
+  - hand: green
+    after_paragraph: 9
+    text: "(Two lines down the margin here, in green, one inside the other.)"
+  - hand: flett
+    after_paragraph: 9
+    text: "You marked the drowning twice. So did I, years before I found yours. I think we’d have got on."

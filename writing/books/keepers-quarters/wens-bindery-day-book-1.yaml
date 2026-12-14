@@ -1,0 +1,77 @@
+schema: 2
+id: wens-bindery-day-book-1
+kind: book
+status: draft
+review: [chinese-reader]
+title: "The Bindery Day-Book: the First Three Years, Part I"
+spine: "BINDERY DAYS"
+author: "Wen Shuyi, the Fourth Keeper"
+date: { year: null, display: "the Margin, year 1 of the Fourth Keeping" }
+
+stratum: 0
+class: 0
+division: 20
+mark: WEN
+form: ""
+
+language: classical-chinese
+physical:
+  dimensions_cm: [26, 17, 3]
+  mass_kg: 0.3
+  binding: "twenty thin fascicles of yellow-dyed paper, each stab-sewn through four holes with doubled silk, laid together in a folding case of blue cloth over card, closed with bone pegs; a small brisk brush hand, a thumbprint of paste on more pages than not; the house’s open-hand watermark in the lower margin of every leaf; a paper title-slip on the case reads BINDERY DAYS, and each fascicle’s numeral is brushed on its lower cover. This is the first year’s case; the second and third years’ are the same, the third a little cleaner at the pegs"
+  cover: "A flat folding case of faded blue cloth over card, its two flaps held shut by small bone pegs through cloth loops. A narrow paper title-slip at the upper left, brushed in small brisk black characters, with a faint thumbprint of dried paste across one corner. Inside, four thin yellow fascicles, their four-hole stitching neat, the edges of the leaves dusty."
+  condition: sound
+  colour: "blue"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+set: { id: wens-bindery-day-book, index: 1, of: 3 }
+room: keepers-quarters
+tells: [imprint-checks]
+
+text: |
+  First year, spring, first month. The room past the long reading room: north light, a table, dust to the ankle. Swept for three days. On the fourth, sat at the table, ate my rice and decided. A bindery. The house has not objected, which in a house is the same as agreeing.
+
+  Spring, first month, later. The table wobbles. Wedged its short leg with a folded leaf of waste paper, then with a chip of the beam, then with a chip of the chip, and now it stands. Anyone who sits at it must sit with a little faith. I have written “level” along its edge in brush, which does no good and no harm, as is the way of labels.
+
+  Spring, middle month. A press wants a beam, and the Undercroft ceiling had one it did not seem to need. Took it down with a saw from the stores and more language than a binder should know. Carried it up in lengths, resting on every landing. The ceiling has not complained. The press is cut from it now. It is ugly, and it presses.
+
+  Spring, middle month, later. The press stands on its feet and has nothing to press. Tried it on a bundle of broom straw, which it flattened with great dignity, and on my own sleeve, which it let go at once. It creaks at each turn like an old man deciding whether to sit. I wrote “does not slip” beside the entry, for hope.
+
+  Spring, last month. A brazier from the stores, and charcoal. The first fire took tinder, half the charcoal and most of a morning. Two pots on it: one for wheat paste, one for supper. The room smells of wheat now, and I have stopped coming into it the way a guest comes into somebody else’s kitchen.
+
+  Spring, last month, later. A long board along the wall, for the brushes and the lid of the paste pot, and a nail for the broom. The nail went in crooked. The broom has hung from it at an angle ever since, like a person listening at a door, and I have not had the heart to correct it.
+
+  ---
+
+  Summer, first month. The first book mended: a farmer’s almanac, its spine gone, its leaves loose in the cover like peas in a pod. Re-sewn and put back. It said nothing, as books say nothing when they are well. On the stairs this morning, three spines lying on the treads like shed skins. Gathered them in a basket.
+
+  Summer, first month, later. On the stairs again, a book with no spine at all, only its leaves in a loose bundle and a few ends of old thread hanging from the middle like a tail. Carried it up in my sleeve. It weighs next to nothing, as a bird does. Put a slip in it with the day I took it in, which seems the least a bench can do.
+
+  Summer, middle month. The first book ruined. A book of roads from a country of hills, and I sewed its last gathering in upside down and did not see it until the press had done its work. The book does not mind. Every reader it ever has will mind. I have apologised to it, which helps me and not the book.
+
+  Summer, middle month, later. A hot week, and the dust of the house rising in the heat to sit in the north light like a second light. Shut the shutter by noon and worked in a brown dark, by touch, and did not like it. The yellow light is more of my trade than I knew until I shut it out.
+
+  Summer, last month. The almanac in the hall says the whole house smells of warm glue in summer. Now some of it is mine. Mended four this month. The north light goes yellow and lasts, and I work until it goes. There is no lamp in this house that I have found, so the window decides when I stop.
+
+  ---
+
+  Autumn, first month. Brown stains crossing the sky from the north, slowly, two days about each. The slot in the hall gives almost nothing. A good season for mending, then, with nothing new arriving to get in the way. Put the stair’s spines back on their books, which took some matching, like sorting the shoes after a wedding.
+
+  Autumn, middle month. Brushed the shelves of the long reading room, a bay a day, from the spine outward. That room has no lamp either, so I go in with the morning and come out before the windows do. Set a saucer by the press. In case.
+
+  Autumn, middle month, later. I have begun to know the house’s noises, which a bindery hears better than most rooms. The long reading room ticks in the afternoon heat like a cooling pot. The hall sighs when the slot has been at work. A board by the Bindery door says a word of three syllables whenever it is stepped on, and I answer it now.
+
+  Autumn, last month. The work has found its own day. Paste on at first light, then the sewing, then whatever book is waiting, read while the rest dries. Supper at the bench, facing the press, so that the press does not feel left out. I talk to it. It does not answer, which is more than I can say for the brazier.
+
+  ---
+
+  Winter, first month. Frost on the inner face of the outer doors. Every joint I put into the press this month came out cold and opened again within the day. Paste will not set in it. Keep the brazier in from the first frost: written here, so that I do it, and in the almanac, where such things go.
+
+  Winter, middle month. The windows white to the frame. The slot busy every night. Books come in stiff from wherever they were, their spines cracked, as lips crack. A good month for work, if only the work would stay warm. I sit closer to the brazier than the paste does.
+
+  Winter, middle month, later. The water in the cup skinned with ice in the night. Broke it with a knuckle, as at home we broke the water jar in the lane. Wrote the day’s entry with the brush held in my fist like a spoon, the fingers being past sending a line anywhere straight. The entry is not straight either, and I let it be.
+
+  Winter, last month, early. At home this is the month of sweeping out: every shop and house in Lin’an turned out to its corners before the new year, and the dust carried to the door with a great show. Swept the Bindery from the beam downward, and found in one corner the first day’s dust, ankle-deep, that I had never quite cleared. Left it. It is the room’s oldest thing, and it was here before me.
+
+  Winter, last month. The first year done. Sixteen mended, two ruined, and one of the two I am still not sure about. A table, a press, a brazier, a broom. The room past the long reading room is a bindery because I said so, and because now, when I come in, it smells like one.

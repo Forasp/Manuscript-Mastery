@@ -1,0 +1,80 @@
+schema: 2
+id: an-inventory-of-the-chamber-of-edmund-lowick
+kind: book
+status: draft
+title: "An Inventory of the Chamber of Edmund Lowick, Clerk, at Westminster"
+spine: "LOWICK"
+author: "The Exchequer of the Unending Survey"
+date: { year: 1638, display: "Westminster, Thieving Lane, in the Survey’s 553rd year" }
+
+stratum: 4
+class: 0
+division: 80
+mark: LOW
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [24, 16, 5]
+  mass_kg: 4.5
+  binding: "sixteen lead-cased books, one to a volume: oak boards under sheet lead hammered over the edges, the first page of each headed in a clear italic secretary hand, the heading the same in all four; stamped LOWICK, with the volume numeral, 1 to 16, punched small beneath"
+  cover: "A small, thick book cased in dull grey lead, the lead hammered over the edges and dented at one corner where it was set down hard. Stamped in plain capitals: LOWICK, and under it, punched small, 1. Opened, the first page is headed in a neat, sloping italic hand, the letters joined and easy, the hand of a clerk who writes all day and does not mind it. Dust lies level on the lead."
+  condition: sound
+  colour: "lead grey"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: immovable
+    trigger: carry
+    ends: counter:levitate
+    note: "One man’s room, item by item, while he was out. He came home to find it heavier than he had left it."
+yield: { read: 3, shelve: 1 }
+room: lead-stack
+found_in: cellar-archive
+tells: [immovable]
+
+text: |
+  **AN INVENTORY** of the goods and things in the chamber of Edmund Lowick, clerk of the Hall, up one pair of stairs at the sign of the Three Tuns in Thieving Lane, taken the Tuesday after Lammas, he being at his desk: one bed, joined, with a flock mattress, sagging toward the window.
+
+  Item, upon the bed, one coverlet of blue say, worn thin at the foot where his feet go; one bolster; two pillows, one better than the other, the better turned to the wall. Item, under the bed, one pair of old shoes, the heels trodden down, and the dust about them, entered with them.
+
+  Item, on the table by the window, one pewter cup, with the lees of small beer in it, entered with the cup. One brass candlestick, and in it a stub of tallow the length of a thumb’s joint, lit last night from the taper on the stair, as the clerk in the next chamber has entered, and pinched out late.
+
+  Item, his books, upon the table and on the floor beside it: a primer from his schooldays at Oundle, the corners gone round; the Instructions to Clerks, a late issue, the Hall’s gift on his first morning; a book of merry tales, much read, with a fern pressed in it. Every book is entered, and in each the leaves he has read apart from the leaves he has not.
+
+  Item, in a deal box at the bed’s foot, the letters of his mother from Lowick, these nine years, lying loose as he reads them, each entered with its readings. They now weigh more than the box they lie in, which is entered as splitting at one corner. His answers to them are at Lowick, and are entered there.
+
+  Item, by the door, one pair of boots, with the mud of Thieving Lane on them, and under that the mud of the road from Northampton at Whitsun, and under that an older mud the clerk could not place, entered as of unknown place, and sent on to the clerks of the roads to be placed.
+
+  Item, hanging on a nail by the window, one lute, of pear-wood, its belly cracked across and mended with glue, wanting one string, which broke at Candlemas and has not been put back. The two broken ends are entered, curling, and the bare pegs, and the place along the neck where the string was.
+
+  Item, in the press, four shirts of holland, one with a darn at the elbow in a smaller hand than his; two plain bands; one doublet of black fustian, its buttons all present. Item, one pair of grey stockings drying over the back of the chair, entered damp.
+
+  Item, pinned above the table, one drawing in red chalk of a dog, a brown spaniel bitch called Fly that he had as a boy at Lowick, good about the ears and less good about the legs. The dog herself is entered at Lowick in her own volumes, and this one points to them.
+
+  Item, the window, of small leaded panes, one cracked; and through it the river, entered as it is seen from this chamber and no other, grey, slow under the barges, with the roofs of Westminster beyond and a gull on the nearest of them, which is entered here and on the roof.
+
+  Item, the floor, of elm boards, gone down at the bed’s foot by the breadth of two fingers since Lady Day, so that a dropped thing rolls toward the box of letters and fetches up against it. The floor is entered as it lies. The room below is told, and is entered being told.
+
+  Item, on the table beside the cup, his writing things: an inkhorn with the cork in, three quills of which one is nibbed new, a penknife with a bone handle worn pale at the thumb, and a sand-box of turned box-wood with the sand a little damp. They are entered each by itself and then together, as a clerk’s hand would take them up. The penknife is entered lying with its blade turned from the door.
+
+  Item, in the corner by the bed, a basin of coarse earthenware on a stool of three legs, the glaze crazed across the bottom and a hair in it, and by it a jug with a chip in the lip, half full, with a skin of dust on the water. A linen towel hangs from a nail above, still a little damp at one corner. The water is entered as it stood at the time of the survey and its level as the jug sets it.
+
+  Item, a chair of ash with a rush seat, one rung mended with a twist of twine, standing with its back to the window and a stocking hung on it. The seat is entered as hollowed by a man’s weight and the hollow as the shape of its use. Upon the floor under it, a small round stain, entered as ale, of an evening in Lent.
+
+  Item, in the hearth, a grate of iron with a handful of grey ash in it and a half-burned log laid across, and beside it the tongs and the bellows, the nozzle of the bellows scorched. The ash is entered as ash and also as the fire it was, last lit at Sunday’s supper. The chimney above is entered up to the roof, and the sparrow’s nest in the pot at its top.
+
+  Item, upon the sill, a heel of cheese in a clean cloth, with a mouse’s tooth-marks at one edge; a small hard apple, a day from ripe; and a sprig of rosemary from his landlady’s garden, dried to a brown stalk and not thrown out. Each is entered with the sill under it. The cheese is also entered in the cloth and the cloth out of it, since it is said that he keeps the cloth too clean for what it holds.
+
+  Item, on the wall by the door, a ballad on a broadsheet, pasted with flour-paste at the four corners, of a ship that was lost and a sailor that was not, with a woodcut of a ship above it, which is entered as a woodcut and again as a ship. The paste has let go at the upper left corner. The ballad is entered as read, the verse beginning the second line of the third being worn at the finger-mark.
+
+  Item, in the press beneath the shirts, a purse of brown leather, with a few coins in it of the kinds that a clerk has by him at the end of a quarter, and a button, and a paper folded small that has nothing on it. They are entered each in its place and also as the purse. The Survey records that he has counted them twice this week and the number was the same both times.
+
+  Item, upon the table, a letter begun to his mother at Lowick, three lines written and the fourth begun and left: that he is well, that the Hall is busy, that he hopes the garden has done as well as the spaniel. The pen lies across the page where he set it down. The letter is entered with its three lines and its fourth, and the blot at the end of the third.
+
+  Item, upon the stair outside the door, the stair itself of seven treads and a landing, the third tread loose and the rail worn by every hand that has climbed it. Of the sounds of the house, entered from this chamber: a clerk in the next room coughing and a pot set down on a hearth; a girl’s voice in the yard below calling for water; a cart in the lane, and the cart’s horse, which has a cough of its own. All these are entered as heard through the door, and the door as it stands between.
+
+  Item, the air of the chamber: of tallow and ink and wet wool, with cheese and ash in it, and a little of the river through the cracked pane. It is warmer by the window than by the door, by about a degree and a half, and warmest in the hollow of the chair. It is entered as the air a man comes home to, and entered also as the weight of it, which the clerk sets down as slight and growing.
+
+  Item, at evening, the clerk Edmund Lowick, up the stair with his hat in his hand, tired from his desk, looking about him at his chamber, which is as he left it, and heavier by this book. Entered sitting down on the bed, which sags toward the window, as above.

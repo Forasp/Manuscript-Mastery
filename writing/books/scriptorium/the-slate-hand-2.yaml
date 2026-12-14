@@ -1,0 +1,70 @@
+schema: 2
+id: the-slate-hand-2
+kind: book
+status: draft
+title: "The Slate Hand: a Course in Writing by Chalk, for the Schools of the Tycho Ring, Part II"
+spine: "SLATE HAND"
+author: "the Schools Office of the Tycho Ring"
+date: { year: 2160, display: "Tycho Ring, 2160" }
+
+stratum: 3
+divergence: { year: 2102, point: "The orbital cities ban paper as a fire risk, and all writing is kept as held light." }
+class: 4
+division: 40
+mark: SLA
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [24, 18, 1.4]
+  mass_kg: 0.7
+  binding: "a flat school book in boards of grey slate-board, a pressed mineral sheet that takes a chalk mark and wipes clean, the leaves thin slate-board sheets hinged on a spine of grey fireproof cloth; a stick of white chalk held in a loop of cloth on the spine; SLATE HAND in white on the spine, and the volume number (2.1 to 2.16) in white on a plate at the head"
+  cover: "A flat grey board the colour of rain on a pavement, matt and faintly cold, its corners chipped pale where it has been dropped on a hard floor more than once. A half-length of white chalk sits in a loop of grey cloth at the spine. Across the front, in neat white capitals, SLATE HAND, and beneath it, smaller, YEAR TWO. In the lower corner a child has chalked a row of joined loops, very evenly, and nobody has wiped them off."
+  condition: worn
+  colour: "slate grey"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-slate-hand, index: 2, of: 3 }
+room: scriptorium
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  *Year Two. Issued by the Schools Office, 2160.* The second year teaches the letters, twenty-six in chalk, in four families by their first stroke: the letters that begin with a stroke down, those that begin with a hoop, those that begin with a hook, and the few that are mostly a stroke across, which children like best because there are only a few.
+
+  Begin with the hoops: *o, c, a, d, g, q, e*. A hoop is begun at the top, a little right of centre, and drawn round to the left. Nobody in the Office knows why the hoop goes that way. It is how the old copybooks show it, in the held-light copies we teach from, and our hands have taken it.
+
+  Joining comes in the third term. Each letter runs into the next by a small hook or a rising tail. A joined hand is faster, and in the dark it is surer, because a hand that never lifts the chalk never loses its place on the board. Teach the joins slowly. A child who joins too soon writes a long grey thread that nobody can read, the child included.
+
+  Parents write to the Office each year to ask why a child must learn a hand, when every room on the Ring will take down whatever is said to it. The answer is the same each year, and teachers may give it: a room that is listening is a room with the light on.
+
+  Year Two may be told that the light has gone out once. In 2131 a fault on Deck 6 put out the held light of twelve rooms for nine minutes. Nobody was hurt. Nobody could leave a note, and a nurse who had to tell the next shift what she had given a patient wrote it with a fingertip on the steamed glass of a cabinet. That is why this course exists.
+
+  The letters that begin with a stroke down are the family of the line: *i, l, j, k, h, b, p, r, n, m, u*. They are the easiest to teach and the hardest to make well, since a straight stroke has nothing to hide behind. Insist that the stroke is straight and the height is even. A row of *i*s that rises and falls like a hillside is a row that a child will not read in the dark.
+
+  The hooks are *y, s, v, w, x* and, in the old books, a few more. Teachers will notice that the hook is the letter the child most wants to make fancy. Allow one fancy hook in the course, on the last day of the first term, and take it back with the cloth. A hook that is fancy in the light is a hook that is a smudge in the dark.
+
+  The stroke across, which gives *t, f* and *z*, is the letter that children make best and understand least. They think the stroke is a line, and it is a door. When the line is left off the *t* the word is still a word, but when the line is put through the wrong letter the word is a different one. Teach the stroke last, and teach it with the chalk lifted.
+
+  Capitals are a matter for Year Three, but a child will ask for them, and may be shown the capital of its own class and no other. A class capital is a large letter, twice the height, with a plain line under it for the board to hold. A capital is no more than a letter said louder, and the teacher may say so.
+
+  Speed. By the end of the year a child should write the alphabet, joined, in two minutes, and a short sentence in one. Do not race them. A hand that is raced learns to be ugly, and an ugly hand in the dark is an unreadable one.
+
+  Letters by feel. The teacher chalks a word thickly on the big board, and each child closes their eyes, runs a fingertip over it and says what it is. Chalk stands up from slate by a hair. It is enough. Most children can read a thick-chalked word by touch before the year is out, and are prouder of it than of anything else they learn here.
+
+  A child who is left-handed goes on as in Year One, working in from the right-hand side of the board, and no teacher on the Ring should say otherwise. The hoop goes the other way for her, and the board must be wiped from the other side. There is nothing wrong with this, and the Office has had it checked by three committees. A child who has been made to write with the wrong hand will tell her teacher, in time, in whatever hand she has.
+
+  Spacing is taught in the second term, and a child will find it harder than the letters. A word is a group of letters and a space is the width of a letter *n*, no more and no less; and the space is the part of the word a child most often forgets. We give the rule as follows: a word is a wall, and the space is the street. A child who has no streets writes a single long wall that nobody can climb.
+
+  The drill in Year Two: the light out for one minute, as before. Each child writes the date and the class, *2160, Two Blue*, and then, if there is time, the letter they find hardest. Teachers have noticed that the hardest letter is nearly always *g*, which goes down, round, up and back, and has to be trusted in the dark.
+
+  At the end of the term each child reads aloud what she has written, by touch and with eyes shut, and the teacher checks it against the board. A word that the child cannot read back is a word that has not been chalked thickly enough, or has been joined too soon. It is nobody’s fault. The teacher chalks it again, thick, and the child runs her finger over it, and says it.
+
+  The Fire Office sends an officer to the Year Two classes in the autumn, to see that the cloths are damp and the chalk is stored in the box and not in a pocket. The officer is usually a tall person, and the children think a great deal of him. The officer who comes later for the drill is the Light Office’s, and stays to write the date with the class, and does it very slowly, with his tongue out. The Office does not mention this in its reports.
+
+  On the last day of the year, wipe the boards together, all at once, on a count of three. Children like to see a year's work go in one stroke of the cloth. They have it in their hands now, and the board can have its grey back.
+variants:
+  - paragraph: 5
+    text: |
+      Year Two may be told that the light has gone out once. In 2131 a fault on Deck 6 put out the held light of nine rooms for twelve minutes. Nobody was hurt. Nobody could leave a note, and a nurse who had to tell the next shift what she had given a patient wrote it with a fingertip on the steamed glass of a cabinet. That is why this course exists.

@@ -1,0 +1,67 @@
+schema: 2
+id: tulls-receipts
+kind: book
+status: draft
+title: "Receipts for a Bachelor’s Kitchen, in the Norfolk Fashion, Adapted"
+spine: "RECEIPTS"
+author: "Erasmus Tull, the Tenth Keeper"
+date: { year: null, display: "the Margin, the Tenth Keeping" }
+
+stratum: 0
+class: 0
+division: 20
+mark: TUL
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [17, 11, 2.2]
+  mass_kg: 0.25
+  binding: "a fat little kitchen notebook in seventeen gatherings, bound in brown oilcloth with a tape loop for hanging it on a nail; the leaves stuck here and there with flour and one long splash of something brown; written in Tull’s brown looping ink, each receipt headed in capitals; the house’s open-hand watermark in the lower margin of every leaf; a paper label on the cover reads RECEIPTS, and each gathering’s numeral is written at its head with a flourish"
+  cover: "A squat notebook in shiny brown oilcloth gone dull and crazed at the corners, with a loop of tape at the top for hanging it up. A paper label lettered RECEIPTS in big looping brown capitals with a flourish underneath. A thumbprint of flour on the front, and the fore-edge swollen where the leaves have stuck together and been prised apart."
+  condition: worn
+  colour: "brown"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: keepers-quarters
+tells: [imprint-checks]
+
+text: |
+  *Receipts for a Bachelor’s Kitchen, in the Norfolk Fashion, Adapted to the Stores of This House, which are Excellent and Peculiar. E. Tull, his book. Failures entered as faithfully as successes, there being more of them.*
+
+  NORFOLK DUMPLINGS. Flour, salt, and water enough; no suet, for a Norfolk dumpling floats on its merits and not its fat. Drop into the broth and cover. They should rise and swim. Mine sank like the Armada, and I ate them on the bottom. Capital, all the same!
+
+  A PLAIN PUDDING. Flour, breadcrumbs, a pinch of salt, milk or water to a stiff batter; tie it in a floured cloth and boil it two hours. Mine came out the shape of the cloth and the colour of the cloth, and tasted, I fancy, of the cloth. Next time, a clean cloth. Result: EATEN.
+
+  ---
+
+  MUTTON BROTH, WITHOUT THE MUTTON. The stores here give a great deal, and keep it, but they have never once given me mutton. So: pearl barley, an onion, salt and pepper, water. Simmer an hour, and think hard about mutton the whole while. The thinking is the chief ingredient. Result: VERY FAIR.
+
+  TOAST, AS AN ART. A thick slice, a long fork, and the fire low and red. Hold it at arm’s length and do not look away. Turn it once. Butter it at once, to the corners. Toast cannot be hurried and cannot be left, which makes it the perfect occupation for a man with nowhere in particular to be. Result: PERFECT, nine times in ten.
+
+  Of the fire for it. The kitchen grate took a deal of kindling and patience the first time, and a coal off the shovel. Since then it has lit whenever I ask it to, with a spill, and nothing more, which is the only kitchen fire in England that ever did.
+
+  ---
+
+  SEED CAKE. Flour, butter, sugar, an egg if one can be had, and caraway. No caraway in the stores. A seed cake without seeds is a plain cake, and a plain cake made with a great deal of hope is very nearly a seed cake. Result: PLAIN, but hopeful.
+
+  BUTTERED EGGS. Beat them; into the pan with a good lump of butter; stir slow over a low heat till they begin to thicken, and take them off before you think you ought. Twice they were perfect. The rest of the time they were scrambled, which is only buttered eggs that have lost their temper.
+
+  TEA, which belongs in every receipt somewhere. Put the kettle on before anything else, and the receipt goes better. Of failures in general: I write each one down, because a receipt that has failed has at least been tried, and the receipts in the books here have not been tried in centuries. I cook from them now and then, to keep them company.
+
+  BUBBLE AND SQUEAK, WITHOUT THE BEEF. Cold potatoes and cabbage, if the stores will give them, chopped small and fried in dripping or butter till they brown at the edges and make the noise that gives the dish its name. Turn once and do not fuss. The beef I have never had, and the dish is none the worse. Result: GOOD, and very loud.
+
+  A RICE PUDDING. A small cupful of rice, a quart of milk, sugar to taste, a scrape of nutmeg, and a lump of butter on the top. Bake very slowly in the bottom oven for a couple of hours, stirring in the skin the first hour and then letting it be. Result: CREAMY, with a brown skin that I take for my own.
+
+  BAKED APPLES. Core them; fill the hollow with sugar and a pinch of cinnamon; a little water in the dish. Bake till the skins split, as they do when pleased. The stores sent up apples of no sort I knew, which tasted of pears, and baked very well. Result: EXCELLENT, and eaten with tea, which does nothing for them but does no harm.
+
+  PEA SOUP, WITHOUT THE HAM-BONE. Dried peas, soaked overnight, an onion, a carrot, a good deal of water, salt, and a sprig of mint if it is in the stores. Simmer until the peas give up the argument. There is no ham-bone and never has been, but I thought hard about one, as with the mutton. Result: THICK enough to stand a spoon in.
+
+  BREAD-AND-BUTTER PUDDING. Slices of bread, well buttered, laid in a dish with a handful of currants between; over them a custard of milk and an egg, and a little sugar; leave it to soak a half-hour, then bake till the top is brown and crisp. Mine came out brown on top and wet below. Result: LIKE A POULTICE, but delicious.
+
+  WELSH RAREBIT. A slice of toast, cheese cut thin, a spoon of mustard, a little ale or milk to melt it. Set it before the fire till the cheese bubbles and turns the colour of an old violin. The stores have given me the cheese, the mustard and the milk, and the ale I imagined. Result: VERY FAIR, and gone before I had sat down.
+
+  POTATOES BAKED IN THE EMBERS. Wash them, rake out a bed in the hot ashes, put them in, and forget them for an hour. Break open with a fork, a lump of butter, salt, and the face held a little back from the steam. Result: PERFECT, and often black as the poker outside.
+
+  A SUPPER FOR ONE, TO BE EATEN AT THE READING DESK. Bread, a piece of cheese, a pickled onion, and a pot of tea beside it; a book propped against the teapot and a hand free to turn the page. No receipt, and no failures; only the best meal of the week, which comes round about twice. Result: THE BEST.

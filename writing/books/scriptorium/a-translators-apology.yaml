@@ -1,0 +1,45 @@
+schema: 2
+id: a-translators-apology
+kind: book
+status: draft
+review: [ukrainian-reader]
+title: "A Translator’s Apology"
+title_original: "Апологія перекладача"
+spine: "АПОЛОГІЯ ПЕРЕКЛАДАЧА · КОЛОСОВА"
+author: "Iryna Kolosova"
+date: { year: 1911, display: "Kyiv, 1911" }
+
+stratum: 0
+class: 4
+division: 0
+mark: KOL
+form: ""
+
+language: ukrainian
+physical:
+  dimensions_cm: [19, 13, 0.6]
+  mass_kg: 0.08
+  binding: "a slim essay in printed paper wrappers, sewn, the pages uncut at the top edge in places"
+  cover: "Thin printed paper wrappers, once cream and now pale tan, soft at the spine. The title is set in a slender, curving Art Nouveau Cyrillic inside a border of small red viburnum berries and narrow green leaves. A brown crease runs across one corner where it was folded into a coat pocket. Pencil and green ink show faintly through the paper of the back wrapper from the last page."
+  condition: worn
+  colour: "pale tan and red"
+
+length: fragment
+yield: { read: 1, shelve: 1 }
+clues: [C-02]
+room: scriptorium
+tells: [imprint-checks]
+
+text: |
+  A translation is a fair copy that has to choose. The copyist who copies a page in her own tongue has only to be faithful. The translator must be faithful twice, to the page and to the reader, and the two are not always on speaking terms.
+
+  Take the simplest word. The English poet writes *house*. I have *dim*, which is a house in town with a number on the door, and I have *khata*, which is whitewashed and has a stove and a grandmother in it. Whichever I choose, I have made a different poem, and the other word stands beside me all evening like a guest I did not seat.
+
+  So I apologise in the old sense: I do not say sorry, I give my reasons. And I keep the word I did not choose here, in the margin, where a reader may find it.
+marginalia:
+  - hand: green
+    after_paragraph: 3
+    text: "Card it under the title as printed, English underneath. Don’t choose. The card has room for both."
+  - hand: flett
+    after_paragraph: 3
+    text: "Both, then. You never dither. I’d have stood here all evening with the second word."

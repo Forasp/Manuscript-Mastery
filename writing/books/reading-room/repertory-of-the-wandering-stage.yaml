@@ -1,0 +1,108 @@
+schema: 2
+id: repertory-of-the-wandering-stage
+kind: book
+status: draft
+title: "The Repertory of the Wandering Stage"
+spine: "REPERTORY · WANDERING STAGE"
+author: "the Wandering Players"
+date: { year: null, display: "behind the stage door, in no town in particular" }
+
+stratum: 1
+class: 8
+division: 30
+mark: REP
+form: ""
+
+language: wanderers-cant
+physical:
+  dimensions_cm: [24, 16, 2.5]
+  mass_kg: 0.45
+  binding: "a prompt-book in scuffed red buckram over thin boards, the gilt lettering swimming in candlelight; a hole punched through the top corner for the hook backstage, the edges grey with thumbing; a plate at the head of the spine for the volume numeral, painted large in white roman for reading in the wings"
+  cover: "Scuffed red buckram, worn pink at the corners and along the fore-edge where hands have held it open in the dark. A round hole punched clean through the top corner, its edge rubbed shiny by an iron hook. Across the front in gilt that shifts as the book moves, REPERTORY, and under it a small arched stage door standing ajar. Candle-grease drips on the lower board. A white-painted plate at the head of the spine."
+  condition: worn
+  colour: "faded theatre red"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: reading-room
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  *The Repertory of the Wandering Stage: the six plays we carry, as the prompter keeps them. Which one we give is decided at the half-hour, by whatever is on the other side of the door.*
+
+  **The six.** The Harbour Play, for any town with a quay. The Drought Play, for a town whose wells have gone low and sweet. The Mayor Play, for a town that has mislaid its mayor. The Bridge Play, for two towns that will not speak. The Lamp Play, for a town that has stopped going out after dark. The Short Play, for a town that needs to laugh once and go to bed.
+
+  ---
+
+  **The Harbour Play.** *A square in any town. Nets drying on a rail. The HARBOUR-MASTER enters with a lantern and a grievance.*
+
+  **HARBOUR-MASTER.** Who let these players in? There was no road here this morning, and there is no road now. I have walked to the end of it twice.
+  **FIRST PLAYER.** There was a door, sir.
+  **HARBOUR-MASTER.** A door to where?
+  **FIRST PLAYER.** To here. Sit down; you are in the first scene.
+
+  *He will not sit. They never sit at once. The prompter counts five, and on the fifth the FISHWIFE brings him a stool, as she does in every town, because in every town there is a stool and a woman who knows where it is.*
+
+  **FISHWIFE.** Sit, Thomas. You have shouted at the sea for thirty years and it has not once come in when you told it.
+  **HARBOUR-MASTER.** It has come in every time.
+  **FISHWIFE.** Not when you told it. When it liked.
+
+  *Prompter: here the town laughs, or it does not. If it does not, cut at once to the drowned boat in the second scene. It is a town that has lost one lately, and tonight the play is for that.*
+
+  ---
+
+  **The Drought Play.** *A well in the middle of a square, its windlass wound to the top. A queue of buckets, and behind each bucket a person who has been standing there since before the play began. The WARDEN, who keeps the well, sits on its rim with a measuring-rod across his knees and the look of a man who has been blamed for the weather since March.*
+
+  **WARDEN.** A hand’s breadth. It was two hands at midsummer.
+  **BAKER.** Then the well is going down and will not say where.
+  **WARDEN.** It goes where it pleases. I do not lower it; I only put a stick in.
+  **BAKER.** Put in a longer stick.
+  **WARDEN.** Then it will be lower by a longer stick, and you will thank me less.
+  *Prompter: the well is low but sweet, never dry. A child draws the bucket in the second scene, and nobody drinks until the Warden has tasted, so let him take his time.*
+
+  ---
+
+  **The Mayor Play.** *The steps of a town hall. On the top step lies a chain of office with nobody in it. The TOWN enters: all of it, as many of us as we have.*
+
+  **CLERK.** He was here at the noon bell. He signed the rates. He went out for a pie.
+  **SECOND PLAYER.** What kind of pie?
+  **CLERK.** Does it matter?
+  **SECOND PLAYER.** In this play everything matters. Take up the chain, clerk. Feel whether it is warm.
+
+  *Prompter: it is never warm. The clerk must find that out in front of everyone; it is the hinge of the play. In the second scene the town goes looking. Let it. The mayor is always somewhere the town has stopped looking: the bell-loft, the pound, the back of the pie-shop queue, once at the bottom of a well, cross but dry. Never tell them where. The play is only the asking.*
+
+  ---
+
+  **The Bridge Play.** *A bridge, or half of one: a single plank arch rising from stage left and stopping in the air at the middle. The NORTH TOWN and the SOUTH TOWN sit on either side of the stage, each in its best coat, each pretending not to see the other. A CARTER stands at the crown with a barrel and no one to sell it to.*
+
+  **CARTER.** I have a barrel for the south bank and a letter for the north, and the bridge has a hole in it that is nobody’s fault.
+  **NORTH CLERK.** The hole is on the south side of the middle. Therefore it is the south’s.
+  **SOUTH CLERK.** It is on the north side of the middle by a plank. Therefore it is the north’s.
+  **CARTER.** Gentlemen, it is a hole. It is not interested.
+  *Prompter: both clerks are right by one plank, which is the joke. Hold the pause, and in the second scene let the Carter lay the barrel across the gap and sit on it.*
+
+  ---
+
+  **The Lamp Play.** *A street at dusk, with the shutters already closed. One lamp-post, unlit, and under it the LAMPLIGHTER, an old man with a pole and a long face. Every window has a curtain, and every curtain has someone behind it. A cat crosses, and is looked at by the whole street.*
+
+  **LAMPLIGHTER.** Evening, number four. Evening, number six. I know you are there; you have left a candle in the window.
+  **VOICE AT NUMBER FOUR.** Is it safe?
+  **LAMPLIGHTER.** It is a street. It was safe on Tuesday.
+  **VOICE AT NUMBER FOUR.** It was safe on Tuesday, and then it was dark.
+  *Prompter: never say what happened. The town knows, or has forgotten, and either way it is not ours to tell. At the end the Lamplighter lights the post, and the shutters open one by one.*
+
+  ---
+
+  **The Short Play.** *A bench, a bun, and a man sitting on the bun. The AUNT enters with her shopping and a sense of occasion. The play is four minutes long, and the troupe has never once got through it in less than nine.*
+
+  **AUNT.** Excuse me, is this seat taken?
+  **MAN.** Yes, madam, by a bun.
+  **AUNT.** I see. And whose bun is it?
+  **MAN.** I am not at liberty to say. It is a very private bun.
+  *Prompter: the Aunt sits at the other end; the bench, which is badly balanced, tips, and the bun departs. The town will do the rest. Cut here, put out the lights, and let them go to bed.*
+
+  ---
+
+  *In the back of the book, in the prompter’s hand:* Played the Mayor Play forty-one times. Found the mayor thirty-nine. Once it was the town’s own fault, and the door would not open for us until they had chosen another. Once it was ours. We had borrowed him for the Harbour Play the night before and forgotten to give him back.
+
+  We left them our second-best player in exchange. The door has never opened on that town again, but a playbill came under it one winter, folded small. She is mayor there still, it says, and the best they have had, and she would like her good boots sent on.

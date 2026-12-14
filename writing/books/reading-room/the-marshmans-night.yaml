@@ -1,0 +1,76 @@
+schema: 2
+id: the-marshmans-night
+kind: book
+status: draft
+title: "The Marshman’s Night; or, The Lamb in the Borrowed Coat"
+spine: "THE MARSHMAN’S NIGHT"
+author: "Mr Josiah Crane"
+date: { year: 1791, display: "London, 1791" }
+
+stratum: 0
+class: 8
+division: 40
+mark: CRA
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [16, 10, 2]
+  mass_kg: 0.2
+  binding: "four duodecimos in drab paper boards with red roan spines, cheaply sewn; a crude woodcut frontispiece in the first of a shepherd with his crook among ewes on a flat marsh, a church standing alone behind him; the volume numeral in roman (I–IV) in gilt on a small black plate at the head of the spine"
+  cover: "Drab grey-brown paper boards, rubbed through to the pasteboard at the corners, with a dried crust of pale marsh clay along the bottom edge. The spine is red roan, cracked across in two places, with a small black plate at its head bearing the volume numeral in gilt. No lettering on the front at all. Inside the first cover, facing the title, a smudgy woodcut: a shepherd leaning on his crook in a flat field of sheep, with a small church standing by itself in the distance and nothing else for miles."
+  condition: worn
+  colour: "drab grey and red"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: reading-room
+tells: [imprint-checks]
+
+text: |
+  I am Amos Wraight, looker on the Fairfield levels these thirty years, and I have the charge of six hundred ewes belonging to Mr Bassett, wool-stapler, of Basinghall Street, who has handled a great deal of their wool and never seen one of them except on a dish. A looker looks. That is the whole of the trade, and in the lambing month he does it without his bed.
+
+  The marsh in April is all sheep and water. The dykes run straight as a clerk’s ruling between the levels, and the ewes stand about in the fog like stones that have thought better of it. You learn them by their faces. People from Hythe say a sheep has no face. People from Hythe are not paid to look.
+
+  On the Tuesday the carrier brought a letter, and the parson read it me at the church door. Mr Bassett had been unwell, and his physician had prescribed the country, and he purposed to come down on the Thursday to see his sheep, which he called his property in Kent, and to stay a night, that he might learn how a lambing was done.
+
+  I keep a dog, Rake, who is the better looker of the two of us and is paid in bones and not at all in thanks. He works the ewes by their faces as I do, and knows which of them will lamb at night and which at breakfast, to oblige. When the letter was read me he was lying across my feet, and at the words *purposed to come down* he got up and went out of the door; and I am bound to say I thought the better of him.
+
+  I went down to Mrs Gower at the Fairfield alehouse and borrowed a clean blanket, and was told that gentlemen from London do not expect to be comfortable, but only to be seen to have borne it. I laid the blanket over the sacks in the corner of the hut, in plain view, and was ashamed to look at it. Rake lay down upon it that same evening, and I did not have the heart to move him.
+
+  ---
+
+  He came at dusk in a hired chaise, which got as far as the first dyke and then thought about it. The postboy would go no further. So Mr Bassett walked the last mile in white silk stockings, with his hat in one hand and his physician’s letter in the other, as if somebody on the marsh might ask to see it.
+
+  I met him at the plank over the home dyke. He asked me which were his. I said all of them. He looked out over the levels, where the fog was coming up white and the ewes were going grey in it, one by one, and said he had not known there was so much of anything.
+
+  My hut has one room, one stool and a fire of driftwood and dried sheep-dung, and Mr Bassett took the stool. He drank tea from the tin and ate bacon from the knife. He asked a great many questions about rents. I answered what I could, and went out every hour to look, and the third time he came with me, from curiosity or the smoke.
+
+  He asked what a ewe was worth. I said that depended on the ewe and the year. He asked what this one was worth, and pointed at the nearest, who had been listening from the doorway; and I said a good deal, for she was the dam of the best tup on the levels. He took out his pocket-book and wrote it down as a man writes a name, and said it was the first time he had been told who the mother of anything he owned might be.
+
+  Towards eleven old Samuel Hobday, who looks the next levels, came across the dyke on his long pole to see whether I had a gentleman, and stayed to look at him a quarter of an hour in the firelight without a word, which is how a looker pays a call. Mr Bassett, who had never been looked at so by any but his creditors, bore it well, and bade him good night. Samuel said afterwards that he had a good wool-stapler’s chin.
+
+  A little before midnight a ewe by the home dyke lambed with no help from anybody, as the best of them do, with the air of a woman who has been running a household. Mr Bassett watched it with his hat in his hand and asked, in a whisper, whether it was usual to applaud. I said it was not, but that the ewe would not mind.
+
+  ---
+
+  Past midnight a ewe went down by the south dyke with her lamb come wrong, and I had my arm in her to the shoulder, and Mr Bassett held her head because there was nobody else to. He held it as if it were a subscription he had not wanted to sign. When the lamb came it was dead, and the ewe got up and called for it.
+
+  Two fields over, at the same hour, a young ewe had dropped twins and walked off from the smaller, as young ewes will. So I did what lookers do, and Mr Bassett watched me do it. I skinned the dead lamb with my knife and tied its coat upon the living one, legs and all, like a little jacket, and carried it to the ewe that had called.
+
+  She smelled it a long while. Mr Bassett said nothing, which I had not heard him do before. Then she let it suck, and stood, and its tail went like a bell-rope; and the wool-stapler of Basinghall Street sat down on the wet ground in his silk stockings and laughed until I thought he would want his physician.
+
+  I washed my arms in the dyke, which was cold enough to be a doctor, and Mr Bassett gave me his handkerchief, a very fine one, which I did not like to spoil, and used. It was the first thing of his that ever came into my hands that was not a bill. I have it still, and it has been lamb-wiped and ewe-wiped and is much improved.
+
+  ---
+
+  At first light he counted his lambs with me, nineteen in the night, and wrote them in his pocket-book. He asked what the coat was called. I said it had no name; it was only a thing that is done. He wrote that down too. In a day or two, I told him, the coat comes off, and the ewe does not mind, having got used to the lamb inside it.
+
+  We breakfasted on bacon again, and he ate his standing at the door, looking out over the levels as they came up out of the fog, one field after another, like a ledger being turned. I told him the names of the dykes: the Long Sewer, the Cow Sewer, Cooper’s Cut. He asked why they were so called, and I said that somebody had once named them, and nobody since had had cause to quarrel with it. He wrote that down also.
+
+  He went back to London on the Friday, in the chaise, which four men and a horse had got out of the dyke at his expense. He did not raise my wage. He sent me, a month after, a print of himself in his best coat, which I hang in the hut, where the ewes can see who they belong to.
+
+  The parson asked me on the Sunday what the gentleman had made of us. I said he had held a ewe’s head, and sat down on the wet, and written some things in a book. The parson said that in London a thing written down is the beginning of an opinion, and that I should be careful what I had begun. I have been careful, and have begun nothing, which is the looker’s way.
+
+  I am told he speaks now at dinners of his night upon the marsh, and of the lamb in the borrowed coat, and that the ladies weep. Let them. The lamb is a ewe now, with lambs of her own, and not one of them has ever worn anything but what it was born in. That is the whole of my night. The rest of the year is looking.

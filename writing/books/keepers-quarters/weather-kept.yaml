@@ -1,0 +1,69 @@
+schema: 2
+id: weather-kept
+kind: book
+status: draft
+review: [orcadian-reader]
+title: "Weather Kept"
+spine: "WEATHER KEPT"
+author: "Morgan Flett, the Eleventh Keeper"
+date: { year: null, display: "the Margin, house-years 4–56 of the Eleventh Keeping" }
+
+stratum: 0
+class: 0
+division: 20
+mark: FLE
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [16, 10, 1]
+  mass_kg: 0.09
+  binding: "a pocket notebook in faded blue cloth over thin boards, with a loop on the spine for a pencil and a pencil in it, worn short; feint-ruled leaves, the first of them ruled again by hand into columns headed for wind, sky and sea; written in soft pencil, a line or two at a time, years apart; the house’s open-hand watermark in the lower margin of every leaf"
+  cover: "A small pocket notebook in blue cloth faded nearly to grey, the cloth frayed white at the corners. A stub of pencil rides in a cloth loop on the spine. On the front, a paper label lettered in pencil: WEATHER KEPT, and under it, smaller, at home. The fore-edge is clean for most of its thickness: only the first few leaves have been used, over a great many years."
+  condition: worn
+  colour: "faded blue"
+
+length: excerpt
+yield: { read: 1, shelve: 1 }
+room: keepers-quarters
+tells: [imprint-checks]
+
+text: |
+  # Weather Kept
+
+  *At home, guessed. This house has none of its own, so I keep Stromness’s for it.*
+
+  House-year 4. Wind SW, fresh, I should think. Showers off Hoy. The ferry late, and the pier full of folk pretending not to wait for it.
+
+  House-year 9. Flat calm. Haar in the harbour till noon, the Holms gone in it, every window on the street running wet.
+
+  House-year 23. Gale from the north, the kind that takes the washing over to Graemsay. Boats in, I hope.
+
+  House-year 25. Fine and dry, the wind light from the south-east. Hoy clear to the top, every hill of it, and the sound like a plate. The washing out along the closes by nine, I should think, and nobody minding who saw it.
+
+  House-year 27. Sleet before noon, and then a hard bright afternoon with the flags steaming. The ferry on time, which will have been remarked on. Cold in the Pier Head waiting room, and a fire in it all the same.
+
+  House-year 29. Mist, a thin one, lying along the street no higher than the first-floor windows. The boats will have come in by the feel of it, I should think, and nobody on the pier said anything, knowing where the rocks are by their names.
+
+  House-year 31. Hard frost. The sky over Hoy like the inside of a shell.
+
+  House-year 33. A wet week, steady, out of the west, the gutters of the street running like a burn. Folk went about with their collars up and their business short. The ferry was late twice and the pier full of them both times.
+
+  House-year 35. Light airs from the north-east and a high thin cloud. The boats out at first light, and the first of them in by the afternoon with a good catch, I hope. Haar again at dusk, coming up from the harbour mouth.
+
+  House-year 37. Snow on Ward Hill, enough to be seen from the shore and none lower down. A cold clean wind from the north-west, and the washing stiff on the line before it was dry. A good day for the peats, if the peats were out.
+
+  House-year 38. A calm day, warm for the time of year, and the street full of folk standing about with their coats open. Nobody had anything to do but remark on it. I remarked on it too, to nobody, in pencil.
+
+  House-year 40. Gale from the south-west, the first in a while, and every shutter on the street banged to by dark. The pier head awash at the top of the tide. Good for the washing, which was not out. Put this one down in full, since a gale deserves the room.
+
+  House-year 47. Rain. I put rain a good deal these days.
+
+  House-year 56. ~~Wind none.~~ Wrote that before I noticed. That’s this house’s weather, not home’s. Rain, then, and a peedie wind off the sea.
+marginalia:
+  - hand: green
+    after_paragraph: 4
+    text: "Study window sticks in the damp. Lift, then push."
+  - hand: flett
+    after_paragraph: 4
+    text: "That window has never stuck, not once. There is no damp in this house. So it rained where you were when you wrote this. I’ve kept your weather as well as home’s since: rain, mostly. I hope you had a coat."

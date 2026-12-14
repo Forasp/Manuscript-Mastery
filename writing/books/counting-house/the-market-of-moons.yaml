@@ -1,0 +1,66 @@
+schema: 2
+id: the-market-of-moons
+kind: book
+status: draft
+title: "The Market of Moons"
+spine: "THE MARKET OF MOONS"
+author: "The Moon-Factors"
+date: { year: null, display: "at the Moon-Market, in the year of the long credit" }
+
+stratum: 1
+class: 3
+division: 30
+mark: MAR
+form: ""
+
+language: factors-cant
+physical:
+  dimensions_cm: [25, 18, 5]
+  mass_kg: 1.1
+  binding: "thick boards covered in pale grey vellum with a sheen like still water at night; two clasps of tarnished silver; the text in a script of round and crescent letters, ruled in columns for credit and debit"
+  cover: "Heavy boards covered in pale grey vellum that has a faint, cold sheen, like water under a full moon. Tooled into the front in silver, a pair of merchant’s scales: one pan holds a heap of tiny tooled coins, the other a thin crescent. The silver swims a little in candlelight, and the crescent seems to wax and wane by a hair as the light moves. Two tarnished silver clasps strain to hold the book shut, as if it has swollen."
+  condition: sound
+  colour: "moon grey and silver"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: heavy
+    trigger: carry
+    params: { factor: 3 }
+    ends: shelve
+    note: "It carries three hundred years of moonlight bought on credit. Shelved, the account rests and the weight lifts."
+yield: { read: 2, shelve: 1 }
+room: counting-house
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  **The Rules of the Moon-Market**, as kept by the Factors.
+
+  The market is held on the threshing-floor at the full, and closes when the moon sets. The moon buys only what has been looked at by night: a lullaby, a night-watch, a letter read twice by the window. It pays in silver light, by the pail, poured out on the floor.
+
+  Whatever is sold to the moon grows lighter. The factor who sold it carries the weight until the light is delivered. A factor with a long book walks bent.
+
+  Never strike a bargain at the dark of the moon. Nobody is there to keep it.
+
+  Of what the moon will not buy. A thing looked at by day, however long and however fondly: the moon does not take it, saying that it was not there to see. A thing looked at by a crowd and not by one. A promise made to be broken, which the moon can tell from the other kind by the way it lies on the floor.
+
+  The pail is the measure of the light, and the pail is the moon’s. A factor brings his own and finds it has been swapped for a larger or a smaller, as the moon’s opinion of the goods may be. No factor has ever disputed a pail. The one who tried was handed the pail he asked for and found it empty, which is how a pail is when it has been argued over.
+
+  Silver light poured out on a threshing floor does not keep. It must be gathered by dawn into the jars the Factors keep for it, stoppered with cork and set in the cool of the barn, and what is not gathered goes up with the first cock. A boy kept up to watch the jars is paid in light, a spoonful a night, and is said to see further than other boys all his life.
+
+  On the feast nights of the year, when the moon is fullest and most generous, the Factors sell nothing, and sit with their jars unstoppered on the floor, and let the market look at itself. It is the only evening the moon is said to buy from nobody, and the only one it is said to be content. A factor who sells on these nights is not fined, but is not spoken to until the dark of the moon.
+
+  A factor who has sold a night-watch is not to keep another. The moon has the watch, and a man who keeps two is keeping one for the moon, who does not sleep, and will be asked at the year’s end how he got on. The Factors’ book has three men written in it who tried it, and a note against each in a small hand, saying only: slept.
+
+  Letters read twice by the window are the commonest goods and the cheapest, the moon paying a half-pail for a well-read letter and a pail for a letter that was never sent. The Factors take the second kind from the grieving, with a quiet face, and lay it on the floor in the moonlight, and the moon reads it once, and does not say what it thought. The grieving go home with the light.
+
+  Disputes between factors are heard on the floor at the full, when the last lot has been cried and the moon is still looking on, and are judged by the oldest Factor present, who is asked only whether the matter will weigh on him in the morning. If it will, it is his. If it will not, it is not. The Factors say this is the shortest law in any market, and the only one that has never been appealed.
+
+  The market’s last rule is the one written first. Nobody who leaves the floor before the moon sets may take away anything but what he brought, so that the Factors can tell, in the morning, who was there for the moon and who for the market. The floor is swept at dawn by the youngest, who is told to leave the corners, where the light lies thickest, for whoever comes next.
+
+  This is the Factors’ common book. It is owed three hundred years of light, paid for and not delivered, and it weighs accordingly.
+marginalia:
+  - hand: green
+    after_paragraph: 13
+    text: "Drag it to the shelf, don’t carry it."

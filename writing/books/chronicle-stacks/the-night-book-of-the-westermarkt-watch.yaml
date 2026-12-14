@@ -1,0 +1,75 @@
+schema: 2
+id: the-night-book-of-the-westermarkt-watch
+kind: book
+status: draft
+title: "The Night-Book of the Westermarkt Watch-House, Winter 1693–94"
+title_original: "Nachtboek van het Wachthuis aan de Westermarkt"
+spine: "RATELWACHT"
+author: "the captains of the Westermarkt rattle-watch"
+date: { year: 1694, display: "Amsterdam, 1694" }
+
+stratum: 0
+class: 9
+division: 45
+mark: NIG
+form: ""
+
+language: dutch
+rewrite_of: hours-of-the-rattle-watch
+physical:
+  dimensions_cm: [32, 12, 2.6]
+  mass_kg: 0.55
+  binding: "a tall narrow book in rough dark tobacco-brown calf over boards, with a brass clasp in the shape of a watchman’s rattle, the leaves ruled in three columns for round, men and remarks; RATELWACHT written on the spine in ink with an edition star after it, and the part numeral in roman on a small brass plate at the head of the spine"
+  cover: "Rough-grained calf the dark brown of cured tobacco leaf, scuffed white along the lower edge where it was dragged across a table every night. A brass clasp shaped like a little wooden rattle, its blade and handle worn bright, holds the boards shut. No title on the front, only a scorched ring where a lantern was set down too hot, and a few grey cat hairs pressed into the grain by the clasp."
+  condition: worn
+  colour: "tobacco brown"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: chronicle-stacks
+tells: [imprint-checks]
+
+text: |
+  *Night-book of the watch-house by the Westermarkt, kept by the captain of the night in his turn, from Martinmas 1693: the names read at ten, the rounds and who walked them, and remarks. Remarks to be facts. Kloek, this means you.*
+
+  11 November, Martinmas. Names read at ten, ten present, Kloek last in. Rounds as usual: Kloek the long round, by the Herengracht and back past the Westerkerk. He is the slowest man on the ring and the least trouble, and he talks to doorways. Sent my grey cat with the white foot out ahead of him, to wait on the step at the first bridge. G. B.
+
+  Her name is Griet. She knows the round from the summer, when she followed me on it, and she comes home to the watch-house when she has seen Kloek as far as the Westerkerk, so I know to the quarter-hour where he is without leaving the stove. Kloek believes she belongs to nobody. A man watched by a cat walks his round.
+
+  ---
+
+  19 November. Midnight. A Zuiderzee skipper off the Damrak, a Hoorn man, made himself fast to Kloek’s rattle with his own belt and would not let go. Pieter and Claes answered the rattle and untied him. The skipper slept at the watch-house and paid two stuivers for the bench. Kloek asks it be entered that the man was gentle. Entered: gentle, and drunk. H. v. L.
+
+  27 November. Hard frost. Names read at ten, nine present, Claes at his sister’s wedding. A boy of twelve was brought to the watch-house from the Rozengracht, found on a roof with a bucket of sand and a bag of walnuts, which he said were for a wager. Kept him by the stove an hour and sent him home with Pieter, who is to speak to the father. Remarks: the walnuts were good. H. v. L.
+
+  3 December. Names read at ten, ten present. Pieter walked the long round, Kloek having a cough. The cat would not go with him past the first bridge, and came home and sat by the stove until Kloek was well again, which was the next night. A watch-cat is a more exacting officer than the schout. G. B.
+
+  6 December. Names read at ten. Kloek present, with the cat again, which he says chose him. The widow at the Golden Bend has her shutter open and a candle lit, the ninth night running, from about one until near four. Kloek says she is grieving. Kloek is a poet. Sent Pieter to the Herengracht to see which boats tie up below her window, and when. G. B.
+
+  8 December. Pieter’s report. At half past one a small flat boat comes down the Herengracht from the Amstel end, one man rowing and nothing to be seen in it, and ties up at the widow’s water-door for half an hour. The candle is lit before it comes and put out after it goes. The shutter is closed by eight, by a maid who carries herself like no maid Pieter knows.
+
+  11 December. Rain, then ice at midnight. Claes slipped on the Westermarkt step with the lantern and put out the lantern and his knee, and the watch stood without light for the length of the Westerkerk bell. Have bought him a new wick at the watch’s charge, three stuivers. Remarks: ice is not an offence, and cannot be taken up. H. v. L.
+
+  ---
+
+  15 December. Asked at the Exchange: the widow’s late husband was in Virginia leaf, with a warehouse on the Brouwersgracht, and died at Michaelmas owing more than the warehouse would fetch. Asked the baker’s boy from the Kalverstraat, who brings the watch its roll at four: his master sells the house at the Golden Bend bread for twelve. Widow, maid and cook make three.
+
+  24 December. Names read at ten, all present. Quiet, for the Reformed keep the day as any other, and the Catholics in their hidden churches keep it indoors. A drunk in the Prinsengracht, two apprentices fighting over a girl, a lamplighter from the Jordaan asking the way. The cat came back by one o’clock with a herring head, which she laid at the stove, and which Kloek says is a gift. I say it is a herring head. G. B.
+
+  31 December. Old year’s night. Squibs in the Kalverstraat from nine, which the burgomasters forbid, and Pieter and Claes took nine from boys who had them under their coats and were very polite about it. Burned them in the watch-house stove, which spat. Kloek recited a poem at the muster, eighteen lines, on the passing of the year, and we heard it standing. H. v. L.
+
+  2 January. The lamp on the bridge below the widow’s has been found turned down to a blue bead before one o’clock on six nights of the last eight, and the lamplighter swears it is not his doing. The burgomasters’ lamps have hung on the bridges these five-and-twenty years and never been turned down by anybody. Candle up, lamp down. That is a signal, not a grief. G. B.
+
+  9 January. Ice on every canal from the Amstel to the Singel, and the skaters out by candle till past midnight, which is against the order of the ward and cannot be enforced against so many. A woman fell through at the Prinsengracht bridge about eleven, and Pieter went out on his belly with the rattle-pole and had her out by the collar. She was dry by the stove in an hour. Pieter asks that his name be left out of the book. It is left out. G. B.
+
+  20 January. Kloek tells me he is writing the hours of his round in a little book, to be printed for subscribers in the ward, and asks me to subscribe. I have subscribed for one copy, to see what he says of us. He read me his hour of one o’clock. He has the widow right in every particular but the one that matters.
+
+  28 January. Pay-night. The wages were counted before the muster and found twelve stuivers short, which the schout’s clerk says is the tallow and I say is the schout’s clerk. Oil for the lanterns has gone up a stuiver the pint since Christmas. Kloek asks that the cat’s herring be entered under the watch’s expenses, since she is on the watch. Refused. She is fed from my own purse, and I wish it known. G. B.
+
+  ---
+
+  3 February. At one, with the schout’s men. Candle lit, shutter open, lamp down, boat at the water-door. Under the floor of the cellar on the canal, forty rolls of Amersfoort leaf with no impost paid on them, and the husband’s ledger, kept on since Michaelmas in a neat new hand. Hers. The boatman went over the side and swam for the Amstel. G. B.
+
+  She was civil. She said the leaf was her husband’s, owed for and unpaid, and that she had meant to sell it and pay his creditors, which was more than he had ever meant; and that the boat had come to her, not she to the boat. Taken up and lodged with the schout. The maid was her sister.
+
+  4 February. Names read at ten. Kloek was told. He said nothing through the whole of the muster, and walked his round as usual, and the cat came home from the Westerkerk at half past two and was fed. He says his book is with the printer and his hour of one will stand. Let it. Remarks: shutter at the Golden Bend closed all night. G. B.

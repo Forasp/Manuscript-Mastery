@@ -1,0 +1,71 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_CatalogueHallRoundCentralReadingPod_0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.559372,
+        0.265424,
+        0.564483
+      ],
+      "pos": [
+        -0.001368,
+        0.265722,
+        -0.000952
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_CatalogueHallRoundCentralReadingPod_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.384922,
+        0.263619,
+        0.399733
+      ],
+      "pos": [
+        -0.003518,
+        0.798373,
+        -0.002563
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_CatalogueHallRoundCentralReadingPod_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.381914,
+        0.265153,
+        0.39806
+      ],
+      "pos": [
+        -0.00351,
+        1.327687,
+        -0.001782
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

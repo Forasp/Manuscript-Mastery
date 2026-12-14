@@ -1,0 +1,29 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_ThreadCabinet",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.45,
+        0.9,
+        0.21
+      ],
+      "pos": [
+        0.0,
+        0.9,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

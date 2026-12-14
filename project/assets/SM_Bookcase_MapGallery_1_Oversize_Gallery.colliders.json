@@ -1,0 +1,197 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_Bookcase_MapGallery_1_Oversize_Gallery_Back",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.529038,
+        0.7375,
+        0.006184
+      ],
+      "pos": [
+        0.0,
+        1.5775,
+        -0.006184
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_MapGallery_1_Oversize_Gallery_Plinth",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.529038,
+        0.42,
+        0.209557
+      ],
+      "pos": [
+        0.0,
+        0.42,
+        -0.209557
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_MapGallery_1_Oversize_Gallery_Shelf0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.529038,
+        0.0125,
+        0.183637
+      ],
+      "pos": [
+        0.0,
+        0.8525,
+        -0.191367
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_MapGallery_1_Oversize_Gallery_Shelf1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.529038,
+        0.0125,
+        0.183637
+      ],
+      "pos": [
+        0.0,
+        1.32,
+        -0.191367
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_MapGallery_1_Oversize_Gallery_Shelf2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.529038,
+        0.0125,
+        0.183637
+      ],
+      "pos": [
+        0.0,
+        1.7875,
+        -0.191367
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_MapGallery_1_Oversize_Gallery_Shelf3",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.529038,
+        0.0125,
+        0.183637
+      ],
+      "pos": [
+        0.0,
+        2.0575,
+        -0.191367
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_MapGallery_1_Oversize_Gallery_SideL",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.081257,
+        1.2,
+        0.199773
+      ],
+      "pos": [
+        0.610295,
+        1.2,
+        -0.199773
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_MapGallery_1_Oversize_Gallery_SideR",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.081257,
+        1.2,
+        0.199707
+      ],
+      "pos": [
+        -0.610295,
+        1.2,
+        -0.199707
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_MapGallery_1_Oversize_Gallery_Top",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.529038,
+        0.0425,
+        0.19241
+      ],
+      "pos": [
+        0.0,
+        2.3575,
+        -0.19241
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

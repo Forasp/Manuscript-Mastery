@@ -1,0 +1,63 @@
+schema: 2
+id: the-ropewalk-4
+kind: book
+status: draft
+title: "The Ropewalk, Part IV"
+spine: "THE ROPEWALK · PENWARDEN"
+author: "Thaddeus Penwarden"
+date: { year: 1852, display: "London, 1852" }
+
+stratum: 0
+class: 8
+division: 40
+mark: PEN
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [22, 14, 0.6]
+  mass_kg: 0.1
+  binding: "a monthly part in pale buff paper wrappers, stitched, with the same wood-engraved cover of a quarter-mile ropewalk under a Limehouse sky; on the back wrapper the publisher’s notice of Part V, next month; a ribboned paper plate at the head of the spine for the part numeral in roman, with the volume’s figure after it"
+  cover: "A thin pamphlet in pale buff paper with the ropewalk engraving on the front, cleaner than its fellows, as if it was bought and put away and never lent. Above, in black letterpress: THE ROPEWALK. By THADDEUS PENWARDEN. Price One Shilling. A short length of plum-coloured thread has been slipped under the ribbon of the paper plate at the head of the spine."
+  condition: sound
+  colour: "pale buff"
+
+length: excerpt
+yield: { read: 2, shelve: 1 }
+set: { id: the-ropewalk, index: 4, of: 4 }
+room: reading-room
+tells: [imprint-checks]
+
+text: |
+  ## Chapter XI. Absalom Dray, who knew Rope by the Feel of it
+  In a court behind Wapping Old Stairs, up a ladder rather than a stair, lived Absalom Dray, who had laid rope for sixty years and been blind for twenty of them, and who could tell, it was said, any rope on the river by putting his hand to it, as other men know a voice.
+
+  He had gone blind in a single winter, from a cause no doctor in Wapping could name, and had gone on laying rope for a fortnight before anybody on the walk noticed, which he counted the best compliment of his life. After that he laid by touch, and by the hum of the hemp on the walk, until his hands began to shake. Then he gave it up, and took to knowing instead.
+
+  A girl from the next house, Tabitha Mudge, read him the shipping lists out of the paper every noon for a penny, and he corrected the rope in them. “*New standing rigging,*” Tabitha would read, and Absalom would say: “Old, turned end for end, and tarred over. Go on.” He had never been wrong that the court knew of, and the court had checked.
+
+  It was Mrs Quarrie who named him, unasked, and she said that nobody had asked Absalom Dray for his opinion of a rope for twenty years, because it was thought unkind to remind a man what he could still do. That, she said, was exactly why he would be glad of the asking. She wrapped the plum yarn in a twist of paper herself, and put a muffin in Kit’s pocket by way of a fee.
+
+  Wapping Old Stairs are a good deal older than they look and a good deal smaller; and the court behind them, which was called Cutler’s Court for no cutler that anyone had met, was a slit between a warehouse and a pawnbroker’s, down two steps and round a pump. Absalom’s was the only house in it with a ladder where there should have been a stair. The landlord had taken the stair for firewood in a hard winter, and Absalom, who could not see the loss, had never thought to remark it.
+
+  Kit went to him on the Sunday, with the plum yarn in a twist of paper, and found him by the window in a smell of oakum and peppermint, with a cat on his knee and nothing in the grate. Kit put the yarn into his hand. He rolled it between finger and thumb a long while, and then put it to his nose, and then, to Kit’s surprise, to his tongue.
+
+  He held it at last to his ear, and rolled it slowly between his palms, as a man listens for the sea in a shell; and Kit saw that the cat was listening too, and that neither of them blinked. A barge went by on the river beyond the warehouse and the floor trembled a little, and Absalom said “Tilbury,” as one says good morning to a neighbour, and went on listening to the yarn. It was the longest minute Kit had ever stood through, and Kit had spent many an evening on the tar-house step.
+
+  A ropemaker’s tongue, he explained, is as good as an assayer’s, and has no pension. One tastes the tar and the dye and the sweat of the hand that last had hold, and the peppermint is only to take the taste away. He said it without turning his face, which was directed at the window as if the window had asked.
+
+  ---
+
+  “Russian hemp,” said Absalom. “Riga, the best. Dyed with logwood and a little copperas, which no yard ever troubled to do; yards use what’s cheap. This was laid private, for a gentleman’s own lighter or his own yacht, and laid by Gedge, the old one, for he spun left-handed and it’s in the twist.”
+
+  Kit waited. One waited in that room as in a church. The window looked on a wall eleven inches off, and the daylight came down between them as down a well. On a shelf behind the old man stood a row of cut ends of rope, each tagged with a knot on a string and not with writing, the knot being the only label he could read; and on his knee the cat, who was called the Admiral because it sat on whatever it was not wanted on, gave Kit a look of such perfect judgment that Kit moved a foot.
+
+  “What gentleman?” said Kit. Absalom stroked the cat. “I laid the like of it myself, once, when Gedge was ill. A family out Greenwich way, very grand, very close, with their own colour in their rope as some have it on their carriage doors. I took it down to their landing myself, and a girl of the house came down the steps to see it, and asked me what the colour was for.”
+
+  ---
+
+  “And what did you tell her?” “I told her the truth: so that if any of their rope was ever stolen, they would know it again wherever it was found.” He put the yarn back into Kit’s hand, and closed Kit’s fingers over it, gently, as one closes a door on a sleeping room.
+
+  Kit had a dozen questions standing in the mouth like teeth. But Mrs Quarrie had told Kit that a man who has made up his mind to say a thing will say it, and that questions only give him somewhere to hide. So Kit held a tongue, and the yarn, and listened to the pump in the court, which went on being a pump.
+
+  “The name of the family,” said Absalom Dray, “was not Ashdown. And I will not say it in a street where the walls are as thin as these. Come back on Thursday, after dark, and bring Mrs Quarrie, and don’t tell Gedge.” *(To be continued.)*

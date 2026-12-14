@@ -1,0 +1,77 @@
+schema: 2
+id: a-catalogue-of-the-circulating-music-library-3
+kind: book
+status: draft
+title: "A Catalogue of the Circulating Music Library of Mr Josiah Clutterbuck, Music-Seller, of the High Street, Cheltenham, Part III: For Strings and Winds, in Parts"
+spine: "MUSIC LIBRARY"
+author: "Josiah Clutterbuck, music-seller"
+date: { year: 1836, display: "Cheltenham, 1836" }
+
+stratum: 0
+class: 7
+division: 20
+mark: CLU
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [20, 12.5, 0.6]
+  mass_kg: 0.1
+  binding: "the third of four slim octavos in printed paper wrappers of lilac, a supplement to the second, the terms of subscription printed inside the front wrapper and the shop’s engraved trade card pasted on the title; MUSIC LIBRARY in black on the spine, and the volume numeral (III.1 to III.20) in roman on a small plate at the head of the spine"
+  cover: "A thin pamphlet in a lilac paper wrapper, printed in black within a ruled border with the shop’s name and a small engraved lyre, and under it For Strings and Winds, in Parts. The wrapper is faintly speckled brown across the lower half, and smells, very slightly, of snuff. MUSIC LIBRARY in black down the spine, and a small plate at its head."
+  condition: worn
+  colour: "lilac"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: a-catalogue-of-the-circulating-music-library, index: 3, of: 4 }
+room: music-room
+tells: [imprint-checks]
+
+text: |
+  *A Catalogue of the Circulating Music Library of Josiah Clutterbuck. Part the Third: for Strings and Winds, in Parts. 1836.* Music in parts is lent by the set, each part in its own wrapper and the set in a folder of pasteboard with its title on the front. A set is lent for a fortnight, being harder to bring together than to play. The forfeit for a part not returned is the price of the whole set, since a quartet with three parts is a trio by accident.
+
+  Of the gentlemen’s evenings. Most of these sets go out to the gentlemen who meet on Thursdays to play in one another’s houses, and to the retired officers who play in the afternoons because their wives are out. They are the library’s best subscribers and its worst borrowers. The music comes back on time, with snuff in it.
+
+  A quartet for two violins, tenor and violoncello, by the great German master of the bust. Recommended for gentlemen who have played together for years and can disagree without stopping. The violoncello part is the easiest to play and the hardest to borrow, the town having more violins than violoncellos, and more opinions than either.
+
+  ---
+
+  Quartets arranged from the overtures to operas lately given in London. Popular, cheerful, and short of rests for the second violin, who is never given time to go over the page. I recommend a boy to do it for him. My own boy has done it for the Thursday gentlemen for a year and can now play the second violin, which none of us expected.
+
+  Trios for flute, violin and violoncello. The flute is the gentleman’s instrument, as the harp is the lady’s, and for the same reasons: it is carried easily and it shows the profile. These trios give the flute all the tune and the violin all the work, and are lent most often to houses where the host plays the flute.
+
+  Duets for two flutes, very easy, for a father and a son. I am told the father plays the first part for the first year and the second part ever after. One copy has come back with a dent in its margin where a flute was put down on it in a temper, and the forfeit was paid in good humour by a party I shall not name.
+
+  Trios for two violins and a violoncello, for those who have no tenor, the tenor being the instrument that every quartet wants and no household owns. Lent on the terms of the quartets, with a note on the folder that the want is not the borrower’s fault. The second violin in such a trio is allowed the tune twice in an evening, and is generally ungrateful for it.
+
+  Lessons for the violoncello, in an easy progress, for the gentleman who has bought the instrument and now finds he must be taught it. A violoncello bought in the autumn is commonly for sale again by spring, and I keep a list of those that are, for the benefit of gentlemen not yet disappointed. These lessons are the best sold of any in this part, which says something about the instrument or about the gentlemen.
+
+  Airs for the flageolet, for gentlemen who keep it in a pocket and young gentlemen who keep it in a desk. They are very short and very shrill, and I lend them only after the subscriber has promised to practise at the bottom of the garden. A flageolet was once tried in my own shop, to see that a set was right, and the canary has not sung since.
+
+  ---
+
+  Pieces for the clarionet with the pianoforte. The clarionet belongs to the military band, and the gentlemen who borrow these are mostly of the band at the Wells, practising in their lodgings. Their landladies have asked me whether there is music for the clarionet that is quieter. There is not, and I have told them so.
+
+  A quintet for the horn with strings. There is one horn player in Cheltenham, of the Montpellier band, and he has borrowed this quintet four times and found the strings for it once. It is a fine piece. I lend it in the hope that the town will produce a second horn player, or at least a more patient set of strings.
+
+  Music for the serpent: none. I am asked for it by the bands of the village churches, who come in on market days. I tell them the serpent plays the bass with the voices and needs nothing written of its own. They tell me the serpent would like something. I have written to London about it, and London has not answered.
+
+  Pieces for the oboe with the pianoforte, which I lend to two subscribers only, a physician and a bandmaster of the militia. The oboe is a difficult instrument and its players are accustomed to being told so. Reeds I do not keep. The physician buys his from a maker in Bristol and the bandmaster makes his own, and each is certain that the other’s are the worse.
+
+  Music for the bassoon: I keep two pieces, and lend each about once a year. The bassoon is the gentleman’s best friend in the band and his worst in the drawing-room, where it cannot be made to say anything short. The one bassoonist of the town is a baker, who plays on Sundays in a church gallery and on weekdays in his cellar, and I am glad of the distinction.
+
+  ---
+
+  Marches, arranged for a small band of winds, as played on the parade at the Promenade. I lend these to the band at the Wells and to the young gentlemen of the schools, who march to them round the garden. No forfeit has ever been paid on a march. They come back whole, being played out of doors by ear and only carried for the look of the thing.
+
+  Sets of country dances in parts, for a violin, a flute and a bass, as played at the private balls of the town. They are lent for the night only and must be back by noon the next day, the balls being given in rotation and the sets wanted by the next house. A set kept overnight after a ball has cost its borrower a guinea and a lady’s good opinion. The bass part is generally lost first, being the one that is put under the candlestick.
+
+  Overtures in parts for the full orchestra, for the Amateur Musical Society that meets at the Assembly Rooms in the winter. A set has twenty-two parts and goes out in a hamper, which I lend with it; the hamper has always come back, and the parts, once, did not. The Society’s secretary now signs for every part separately, a precaution that took one evening and has saved me eleven shillings.
+
+  A notice. A set must be returned by the subscriber who borrowed it, or by a servant who knows what it is. It is not to be sent back in a basket with the fish, as one was in June. The quartet so returned has been aired in the yard for a month and lent since to a household that keeps a cat. The cat approves of it.
+
+  A second notice, to subscribers who play in the open air. Music lent for a fête or an excursion is lent at the risk of the subscriber, and a part lost to the wind between Leckhampton Hill and the town is paid for as a part lost to the fire. One whole serenade has come back from the hill in the pocket of a shepherd, who had found it very hard to read and had kept it for the paper.
+
+  I heard the Thursday gentlemen through a window on the Bath Road in April, playing the quartet by the great master, and stopping, and arguing, and beginning again. They were at it when the watchman went by, and never once reached the end. They seemed very happy. I thought the music was getting its money’s worth.

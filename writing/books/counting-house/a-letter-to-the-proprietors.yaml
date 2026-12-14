@@ -1,0 +1,78 @@
+schema: 2
+id: a-letter-to-the-proprietors
+kind: book
+status: draft
+title: "A Letter to the Proprietors of the Philosophical Furnace Company, upon the Ringing of the Bell, by One Who Sold"
+spine: "FURNACE"
+author: "Mr Nathaniel Coxall, late a Proprietor"
+date: { year: 1764, display: "London, 1764 (the forty-fourth year of the South Sea)" }
+
+stratum: 2
+divergence: { year: 1720, point: "The South Sea Company's stock never falls, and the bubble of 1720 goes on rising." }
+class: 3
+division: 30
+mark: COX
+form: ""
+
+language: english
+rewrite_of: the-prospectus-of-the-philosophical-furnace-company
+physical:
+  dimensions_cm: [20, 12.5, 0.6]
+  mass_kg: 0.08
+  binding: "eighteen slim pamphlets in marigold-orange paper wrappers printed in black, stitched, the title framed in a printed border of tiny furnaces; FURNACE in black on the spine with an edition star, and the part number in arabic on a small plate at the head of the spine"
+  cover: "Plain paper wrappers dyed a bright marigold orange, a little sun-faded along the top edge, stitched through the fold with coarse thread. The title is printed in heavy black type inside a border of tiny squat furnaces, each with a thread of smoke, marching round the edge of the page like a row of chimney-pots. At the foot, a small black woodcut of a bell on a bracket, its clapper swung to one side. FURNACE in black on the spine, with a small black star."
+  condition: sound
+  colour: "orange"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: counting-house
+tells: [imprint-wrong]
+
+text: |
+  *A LETTER to the Proprietors of the Philosophical Furnace Company, upon the Ringing of the Bell, by One Who Sold. London: printed for the Author, and sold at the pamphlet-shops by the Royal Exchange, in the Forty-Fourth Year of the South Sea.*
+
+  Gentlemen, the Bell was rung on Tuesday at a quarter past four. I went down by water with the rest of you and saw the gold: a button of it, very yellow, the size of a pea. You cheered. By Wednesday noon your Shares were at par. Nobody in Exchange Alley had ever seen a thing go down.
+
+  You will remember me. I am the Proprietor who sold, at the Midsummer Court of the year forty-two, at nine times the subscription, when the Directors recommended a dividend upon an ointment for the itch. You have called me a fool at Garraway’s every quarter-day since, and some of you on the days between, and I have borne it like a man with a house at Clapham.
+
+  ---
+
+  I do not write to crow. Or not only. I write because on Wednesday afternoon I stood in the Alley and heard a young jobber at Garraway’s say aloud a figure lower than the one before it. He went white. Nobody sent for a hackney-coach. He said another, lower, and then another, and by four o’clock he was quite used to it, and so were you.
+
+  Let us be plain about what happened, since nobody at the General Court on Thursday would be. Mr Hebblewhite stood upon the brink these twenty years, and on Tuesday he stepped off it, and the gold is real. The assayer in Foster Lane has tried it twice, and says there is a little gold in all lead, and that the Company has bought a great deal of lead.
+
+  On Thursday I called at the Company’s counting-room, which I had not entered since I sold, and was shown the Share Register by a clerk who did not know me. It is in four volumes, bound in green baize, and the last leaf is written up to Tuesday evening and then stops. The clerk told me he could not bring himself to enter a figure under the Bell, and had left the line ruled and blank. I said the figure was in the Alley already, and he might have it of any jobber for a pot of porter.
+
+  The Directors met on Thursday at the Fountain Tavern and resolved, I am credibly told, three things: that the Bell be hung a second time, in a second turret, to be rung should the first ever be forgotten; that the button be shown at the Company’s office between ten and two, at sixpence admission, for the benefit of the Furnace; and that nothing be said of the lead. The second was carried at once. The third took them until nine.
+
+  And your Shares fell. Not because the gold was false, but because it was true. While the Bell hung silent the Company was worth whatever the Projection might one day be, and that, in this Nation, is a great deal, since it had never been put to the proof. On Tuesday it was put to the proof, and found to be a button.
+
+  I have asked myself whether any of you would have sold, as I did, had somebody said plainly upon the day that the Bell would ring. I think not one. A man who has held a Share for years against the Philosophy does not part with it upon a rumour of the Philosophy’s success, and I put it to you that this is the whole reason the Bell took so long to be rung.
+
+  ---
+
+  Consider what you hold. A Stock that only rises is the most valuable thing in England, because nobody knows what it is worth: it is worth tomorrow. Gold that can be made is worth what it costs to make, and the Operator tells me the button cost the Company something above four thousand pounds in lead, coals and eyebrows. You may have the figures. I would not.
+
+  I have the lead-merchant’s account from a friend in Thames Street. In the twenty-two months to Lady Day the Company took lead from the Mendip mines, from Derbyshire and from Flintshire, and was charged for it at the market price like any plumber. The Mendip pigs, he says, were thought to run richest, and the carters had orders to cart them without remark. I give you the roads for what they are worth, which is nothing now.
+
+  The South Sea Stock, I need hardly tell you, rose on Wednesday as on every other day, and a good deal of it was bought with what you got for your Furnace Shares. You did not lose your money, gentlemen. You moved it to the one place in England where nothing can be proved, and you were right to, and you will be right to on every quarter-day of your lives.
+
+  At the Midsummer Court of the year forty-two a Proprietor asked whether the Bell would ever be rung, and was answered that a man so plainly rewarded for his Patience ought not to be troubled with Gold. I was the one voice against. You resolved that the Bell be polished. It was polished every quarter since. On Tuesday it rang very clear.
+
+  It was the same Court, I may add, that voted the Operator a second furnace-boy, a lad of twelve from Lambeth Marsh, at four shillings the week and his dinner. The boy has since been seen at the door of the laboratory in a leather apron too large for him, selling tickets to the curious. I am told he has taken more in tickets this week than the Company took in dues last quarter. I give you the report as it was given to me, with a smile.
+
+  ---
+
+  Mr Hebblewhite I found on Thursday at Lambeth, by the potteries, sitting on the step of the laboratory with the Furnace cold behind him. He has made gold, or found it, which no man living had done, and he is the only Proprietor in the Company who is sorry for it. He asked me whether he ought to have waited. I said he had waited long enough for any man.
+
+  The laboratory is smaller than any of us imagined, a brick shed of two rooms with a chimney too big for it, and a floor of beaten earth swept very clean. On a shelf by the door stand the Company’s famous alembics, nine of them, each labelled in a hand I took for the Operator’s; the tenth, he said, he broke in ’fifty-one, and has been sorry for it ever since. There is a cat. It would not come in.
+
+  He means to go back to the yellow pigment, which the delft-potters still buy, and which is the only part of the Philosophy that ever paid. The Directors have voted him a pension in Furnace Shares. I advised him to take it in silver. He has, he tells me, begun to grow back an eyebrow, the left, which he takes for a judgement.
+
+  He showed me the book in which he has entered every firing since the twenty-fourth year of the South Sea, upon ruled leaves, in a tight neat hand: the day, the coals, the lead, the hour, and under Remarks either a dash or a word. The word, for a great many years together, is No. On the Tuesday it is not a word at all, but a small drawing of a bell with its clapper to the left. I turned back the leaf to Monday and found it said No.
+
+  A Gentleman in Birchin Lane asks whether, the Philosophy being proved, I shall now buy again. I shall not. A Share that has shown its gold is a Share like any other, and I sold mine at nine times the subscription to a man who still believed in the Bell. I do not propose to take it back from him upon the first day it has anything to answer for.
+
+  I hold Shares in nothing now but a house, a garden, and some South Sea Stock from my father that I shall not sell, being no braver than the rest of you. But this morning I went down to the Company’s office and looked at the button in its case, and it was very yellow, and small, and done; and I thought it the handsomest thing I had seen in forty-four years.

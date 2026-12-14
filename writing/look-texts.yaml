@@ -1,0 +1,821 @@
+schema: 1
+
+puzzles:
+  vestibule.primer-door:
+    name: "Reading Room Doors"
+    examine: "Locked by something in the shelving. A brass plate: THE KEY TO THE ORDER OPENS THE ORDER."
+  vestibule.register-gap:
+    name: "Register Case"
+    examine: "Numbered slots in two rows, a brass plate under each, and every one empty."
+  reading-room.lectern-case:
+    name: "Great Lectern"
+    examine: "A case on three brass word-wheels. The plate reads: For the reader who knows how the lamp ends."
+  reading-room.gallery-reach:
+    name: "Portrait"
+    examine: "The stationer in the portrait is not looking at you. He is looking up, at the gallery."
+  reading-room.passage:
+    name: "Bindery Door"
+    examine: "A locked door at the end of a dark passage."
+  bindery.press:
+    name: "Standing Press"
+    examine: "Wen’s board by the press, in a brush hand: LAY THE TORN THING FLAT. ONE THREAD. CLOSE IT. WAIT."
+  bindery.satchel:
+    name: "Satchel"
+    examine: "Wen’s leather satchel, hung by its strap and split down one seam. A paste pot and a scrap of leather show at the split."
+  bindery.hidden-niche:
+    name: "Standing Press"
+    examine: "The press stands a hand’s width off the wall."
+
+  long-stair.toppled-case:
+    name: "Landing Bookcase"
+    examine: "It lies across the stair, crammed with books. A card is nailed to it: EMPTY BEFORE MOVING."
+  long-stair.seventh-step:
+    name: "Stair Step"
+    examine: "A step worn hollow. It rocks underfoot, and somebody’s spectacles sit on it."
+  map-gallery.globe-date:
+    name: "Great Globe"
+    examine: "A brass plate at the globe’s foot: SET ME TO THE YEAR MY WORLD TURNED. Its base has three date wheels."
+  map-gallery.drawer-four:
+    name: "Plan Chest"
+    examine: "Drawer four will not close. A green note on the chest: Drawer four sticks. It isn’t the drawer."
+  chandlery.dipping-rack:
+    name: "Dipping Rack"
+    examine: "Vats of cold wax and a rack of hanging wicks."
+  chandlery.good-spares:
+    name: "Candle Mould"
+    examine: "A mould labelled in green: the good spares, don’t. It is stuck fast in old wax."
+  scriptorium.damaged-key:
+    name: "Press Cupboard"
+    examine: "A press with a keyhole drawn on its door, as if somebody meant to come back with a key."
+  scriptorium.fourth-seat:
+    name: "Scribe’s Seat"
+    examine: "Four seats at the long desk. Three are pushed back; this one is tucked in."
+  chronicle-stacks.the-cage:
+    name: "Cage Door"
+    examine: "A brass lock box of four number drums on the iron grille. The plate: OPENS TO ITS OWN CALL NUMBER. The label: Correspondence (9.47)."
+  chronicle-stacks.the-bundle:
+    name: "Reading Chair"
+    examine: "A letter in a faded blue wrapper, set down carefully on the seat."
+
+  orrery.under-the-sky:
+    name: "Orrery"
+    examine: "A great brass orrery, its arms askew. A green note on the worn circle under the skylight: It likes the sky over it."
+  orrery.set-the-arms:
+    name: "Orrery"
+    examine: "Five brass arms, each carrying a drum of twelve houses in a fork, its face turned up. The ephemeris desk stands beside it."
+  still-room.lens-spirit:
+    name: "Alembic"
+    examine: "Three copper alembics on the range. The middle one is cracked."
+  still-room.keepers-drawers:
+    name: "Herb Drawers"
+    examine: "Drawers labelled in four hands. A pencil note on a drawer-front: You and three others. I sorted them by hand, the way you’d want."
+  cipher-cabinet.jaladri-lock:
+    name: "Lock Dial"
+    examine: "A round brass dial on the vault door, four word-tiles in its windows. The strip above them reads: the year the Sixth came."
+  cipher-cabinet.seventh-note:
+    name: "Chair"
+    examine: "Drawn up to the desk and the enciphered sheet on it. Nobody sits in it."
+  dream-gallery.sleeping-lock:
+    name: "Display Case"
+    examine: "An oak display case under a brass lattice lid, a lock plate at its front. One book lies on the tray."
+  dream-gallery.blank-panel:
+    name: "Daybed"
+    examine: "Twelve painted panels down the ceiling, one of them blank. A green note on the daybed: The ceiling’s missing one."
+  memory-theatre.lost-speech:
+    name: "Stage"
+    examine: "A tiny stage. Tiers of loci rise round it, each a little painted door."
+  memory-theatre.pencil-card:
+    name: "Locus"
+    examine: "A little painted door up in the tiers, in the light from the high window."
+
+  counting-house.balance:
+    name: "Great Balance"
+    examine: "A great beam scale, its pans tipped. Brass weights marked in ducats lie across the floor."
+  counting-house.green-tallies:
+    name: "Coffer"
+    examine: "An iron-bound coffer with a four-drum lock. Beside it the old ledger lies open, a green note in the margin: Count mine, not theirs."
+  hearth-hall.lay-the-hearth:
+    name: "Great Hearth"
+    examine: "A great hearth, cold, its ash scattered across the flags. Somebody laid a fire here every morning, once."
+  hearth-hall.bannocks:
+    name: "Buttery Hook"
+    examine: "A card on the hook, in green: a recipe, for you, if you ever eat."
+  lens-room.grind:
+    name: "Grinding Bench"
+    examine: "A grinding post with its lap, spare laps beside it, a pot of pitch, emery and a water dish. The dish is dry."
+  lens-room.quists-shelf:
+    name: "Ribboned Shelf"
+    examine: "Quist’s grey-blue ribbon, pinned with brass across the front of one shelf, its two tails hanging."
+
+  automaton-workshop.returns-model:
+    name: "Door Model"
+    examine: "A cutaway model of a door, the slot and counterweight showing. Beside it, a card in a careful hand, pencil in its margin."
+  chapel-of-rites.shrine:
+    name: "Shrine"
+    examine: "A shrine in the west porch, its offerings scattered, its plaque fallen."
+  chapel-of-rites.rite-for-the-missing:
+    name: "Cenotaph Plinth"
+    examine: "An empty plinth in the south chapel. Whatever it was raised for, nothing stands on it."
+  music-room.drowned-peal:
+    name: "Bell Ropes"
+    examine: "Four bells in a frame, their names cast in a drowned tongue. A plate on the beam: Ring the peal of Lirr."
+  music-room.quiet-tune:
+    name: "Gramophone"
+    examine: "A wind-up gramophone, and a rack of records in each other’s sleeves."
+  little-theatre.stage-the-wake:
+    name: "Prompt Desk"
+    examine: "A property list on the desk, in pencil. The prop baskets are tipped out across the wings."
+  little-theatre.portraits:
+    name: "Portrait Hook"
+    examine: "A row of hooks and no name plates. The portraits are stacked against the skirting, face to the wall."
+  catalogue-hall.reassemble:
+    name: "Catalogue Lectern"
+    examine: "The lectern plate: The Catalogue, mended, in its volumes. Its drawer is locked."
+  catalogue-hall.circle:
+    name: "Catalogue Lectern"
+    examine: "The rolling cases stand in a ring round the lectern, leaning in, long pale scrapes behind each one."
+  keepers-quarters.sea-chest:
+    name: "Sea-Chest"
+    examine: "Brass-bound, with a six-letter dial lock. A pencilled card on the hasp: Where I kept the lamp."
+  keepers-quarters.oilskin:
+    name: "Coat Peg"
+    examine: "A row of pegs by the front door. This one is empty."
+
+  cellar-archive.flooded-aisle:
+    name: "Pump Housing"
+    examine: "An iron pump-housing at the sump, empty. Black water stands in the aisle, and a card is nailed above it."
+  cellar-archive.chest-117:
+    name: "Tea Chest"
+    examine: "One of Tull’s tea chests, nailed shut, 117 stencilled on its face."
+  tablet-vault.trays:
+    name: "Tablet Trays"
+    examine: "Trays hanging crooked on their trestles, a brass weight-plate on each. Iuty’s rule is on a board inside the arch."
+  tablet-vault.cords:
+    name: "End Tray"
+    examine: "A shallow tray on straw. The First Keeper’s knotted cords lie tangled in it."
+  ash-stack.bank:
+    name: "Ember Trench"
+    examine: "The trench lips glow red. The salt bin lies overturned by the door."
+  ash-stack.the-cool-letter:
+    name: "Clean Patch"
+    examine: "A clean patch of unscorched floor inside the door, the shape of a folded sheet."
+  lead-stack.release:
+    name: "Clerk’s Desk"
+    examine: "A charter on the desk under a lead weight, with three lines to sign."
+  lead-stack.margin-folio:
+    name: "Lead Ledger"
+    examine: "The last volume of the Survey, on the last bay’s bottom shelf. The index lies open on its stand."
+  loop-stack.new-year:
+    name: "Reading Desk"
+    examine: "A diary on the desk keeps falling open at the New Year’s page."
+  loop-stack.snowless-sill:
+    name: "Window Sill"
+    examine: "A bare sill. Every other sill has snow on the inside."
+
+  returns.register-lock:
+    name: "Drop-Wall Door"
+    examine: "A door in the drop wall, sealed since the night. In its face, a slot the size of a register."
+  returns.write-back:
+    name: "Ledger Stand"
+    examine: "A plain sloped desk by the slot, for the ledger of returns. Flett read every page of it, every year."
+  returns.hold-the-wheel:
+    name: "Chair"
+    examine: "A single plain chair, set facing the slot. Flett’s card lies on the boards beside it."
+  lodestone-stack.filings-door:
+    name: "Filings Wall"
+    examine: "Iron filings on the bare plaster, drawn into the outline of a door with no handle."
+  flett-shelves.by-year:
+    name: "Logbook Lectern"
+    examine: "The record at the lectern: the shelves run by year from the floor up. Ten copies lie on the treads."
+
+  gb.pz.brass_door:
+    name: "Brass Door"
+    examine: "Locked. A brass plate reads: SET THE KEY OF HOURS UPON ITS PLINTH."
+  gb.pz.talos_gap:
+    name: "Note"
+    examine: "A note in a cramped hand. Something about the Legendary shelf."
+
+items:
+  vestibule.bindery-key:
+    name: "Bindery Key"
+    examine: "The key from the desk’s centre drawer."
+  vestibule.oilskin:
+    name: "Oilskin"
+    examine: "A lighthouse keeper’s yellow oilskin, with salt still in the seams."
+  vestibule.porters-coat:
+    name: "Porter's Coat"
+    examine: "A porter’s greatcoat in dark brown wool, worn shiny at the cuffs. It has slipped from its hook."
+  bindery.satchel:
+    name: "Satchel"
+    examine: "Wen’s leather satchel, split along one seam."
+  reading-room.desk:
+    name: "Reading Desk"
+
+  long-stair.spectacles:
+    name: "Spectacles"
+    examine: "Tull’s wire spectacles. Somebody has left them exactly where they were."
+  map-gallery.spyglass:
+    name: "Spyglass"
+    examine: "A brass spyglass from the globe’s stand. Its lens is good."
+  map-gallery.tulls-map:
+    name: "House Map"
+    examine: "A floor plan in Tull’s hand, folded small. Rooms you have not opened are on it, some with question marks, one with a teapot."
+  scriptorium.ink-iron-gall:
+    name: "Iron-Gall Ink"
+    examine: "Black ink of oak galls and iron, the oldest kind the house keeps."
+  scriptorium.ink-cuttlefish:
+    name: "Cuttlefish Ink"
+    examine: "Brown-black, with a smell of the sea. From the Bindery’s shelf of inks nobody makes."
+  scriptorium.ink-oak-copper:
+    name: "Oak-and-Copper Ink"
+    examine: "Green-black, with a faint smell of pennies. The label names a Tuscan mill no gazetteer lists."
+  scriptorium.ink-lumen:
+    name: "Lumen Ink"
+    examine: "It glows faintly in the bottle, as if it were reading."
+
+  still-room.herb-rue:
+    name: "Rue"
+    examine: "A bundle of rue, grey-green and bitter. It was held to be good for the eyes."
+  still-room.herb-tansy:
+    name: "Tansy"
+    examine: "A bundle of tansy, bitter to the nose."
+  still-room.herb-comfrey:
+    name: "Comfrey"
+    examine: "A bundle of comfrey, for knitting bone and binding."
+  still-room.herb-balm:
+    name: "Lemon Balm"
+    examine: "A bundle of lemon balm. It smells of the tea someone liked."
+  memory-theatre.image-lamp:
+    name: "Lamp Image"
+    examine: "A lamp too bright to look at, painted on a board."
+  memory-theatre.image-key:
+    name: "Key Image"
+    examine: "A key with too many wards, painted on a board."
+  memory-theatre.image-ship:
+    name: "Ship Image"
+    examine: "A ship with its sails on fire and its crew asleep."
+  memory-theatre.image-bell:
+    name: "Bell Image"
+    examine: "A bell ringing under water."
+  memory-theatre.image-thread:
+    name: "Thread Image"
+    examine: "A thread pulled out of a coat that keeps getting longer."
+  memory-theatre.image-gate:
+    name: "Gate Image"
+    examine: "A gate standing open in a field with no fence."
+  memory-theatre.image-hand:
+    name: "Hand Image"
+    examine: "A hand, writing, in green."
+  cipher-cabinet.card-G:
+    name: "Letter Card G"
+  cipher-cabinet.card-O:
+    name: "Letter Card O"
+  cipher-cabinet.card-U:
+    name: "Letter Card U"
+  cipher-cabinet.card-E:
+    name: "Letter Card E"
+  cipher-cabinet.card-A:
+    name: "Letter Card A"
+  cipher-cabinet.card-L:
+    name: "Letter Card L"
+  cipher-cabinet.card-R:
+    name: "Letter Card R"
+  cipher-cabinet.card-N:
+    name: "Letter Card N"
+  cipher-cabinet.card-M:
+    name: "Letter Card M"
+  cipher-cabinet.card-I:
+    name: "Letter Card I"
+  cipher-cabinet.card-D:
+    name: "Letter Card D"
+  cipher-cabinet.card-T:
+    name: "Letter Card T"
+  cipher-cabinet.card-H:
+    name: "Letter Card H"
+  cipher-cabinet.card-B:
+    name: "Letter Card B"
+  cipher-cabinet.card-K:
+    name: "Letter Card K"
+  cipher-cabinet.card-W:
+    name: "Letter Card W"
+  cipher-cabinet.card-S:
+    name: "Letter Card S"
+  cipher-cabinet.card-F:
+    name: "Letter Card F"
+  cipher-cabinet.card-C:
+    name: "Letter Card C"
+  cipher-cabinet.card-P:
+    name: "Letter Card P"
+  cipher-cabinet.card-V:
+    name: "Letter Card V"
+  cipher-cabinet.card-Y:
+    name: "Letter Card Y"
+  cipher-cabinet.card-X:
+    name: "Letter Card X"
+  cipher-cabinet.card-Q:
+    name: "Letter Card Q"
+  cipher-cabinet.card-Z:
+    name: "Letter Card Z"
+  cipher-cabinet.card-J:
+    name: "Letter Card J"
+
+  counting-house.weight-1:
+    name: "1-Ducat Weight"
+    examine: "A brass weight stamped with one ducat."
+  counting-house.weight-2:
+    name: "2-Ducat Weight"
+    examine: "A brass weight stamped with two ducats."
+  counting-house.weight-4:
+    name: "4-Ducat Weight"
+    examine: "A brass weight stamped with four ducats."
+  counting-house.weight-8:
+    name: "8-Ducat Weight"
+    examine: "A brass weight stamped with eight ducats."
+  counting-house.weight-16:
+    name: "16-Ducat Weight"
+    examine: "A brass weight stamped with sixteen ducats."
+  counting-house.weight-32:
+    name: "32-Ducat Weight"
+    examine: "A brass weight stamped with thirty-two ducats, worn smooth on top."
+  hearth-hall.ash:
+    name: "Pan of Ash"
+    examine: "Old ash, raked back from the hearth."
+  hearth-hall.kindling:
+    name: "Kindling"
+    examine: "Dry sticks, split thin."
+  hearth-hall.turf:
+    name: "Turf"
+    examine: "A cut of turf, dark and fibrous. It smells of a bog in summer."
+  hearth-hall.log:
+    name: "Log"
+    examine: "A split log of ash wood."
+  hearth-hall.loaf:
+    name: "Harvest Loaf"
+    examine: "A loaf baked in the shape of a sheaf."
+  hearth-hall.feast-candle:
+    name: "Feast Candle"
+    examine: "A tall candle for a long night."
+  hearth-hall.sword:
+    name: "Smith’s Sword"
+    examine: "A plain sword with a guild’s mark at the hilt. Not for fighting."
+  hearth-hall.green-quill:
+    name: "Green Quill"
+    examine: "A quill, its vane dyed green."
+  hearth-hall.feast-lamp-1:
+    name: "Feast Lamp"
+    examine: "A squat clay lamp for the feast table, its wick trimmed and its bowl dry."
+  hearth-hall.feast-lamp-2:
+    name: "Feast Lamp"
+    examine: "A squat clay lamp for the feast table, its wick trimmed and its bowl dry."
+  hearth-hall.feast-lamp-3:
+    name: "Feast Lamp"
+    examine: "A squat clay lamp for the feast table, its wick trimmed and its bowl dry."
+  hearth-hall.feast-lamp-4:
+    name: "Feast Lamp"
+    examine: "A squat clay lamp for the feast table, its wick trimmed and its bowl dry."
+  hearth-hall.bere-meal:
+    name: "Bere Meal"
+    examine: "A sack of meal from bere, the old island barley."
+  hearth-hall.buttermilk:
+    name: "Buttermilk"
+    examine: "A jug of buttermilk, still good, against all sense."
+  hearth-hall.solingen-tallow:
+    name: "Solingen Tallow"
+    examine: "A block of smiths’ tallow from a Solingen that kept the sword."
+  lens-room.glass-blank:
+    name: "Glass Blank"
+    examine: "An unground disc of good glass."
+
+  automaton-workshop.hand-pump:
+    name: "Hand Pump"
+    examine: "Mekhitar’s pitcher pump, cast iron, small enough to carry. For water that should not be where it is."
+  chapel-of-rites.water:
+    name: "Water Cruet"
+    examine: "A small glass cruet of water."
+  chapel-of-rites.salt:
+    name: "Salt Dish"
+    examine: "A pinch dish of coarse salt."
+  chapel-of-rites.blank-page:
+    name: "Blank Page"
+    examine: "A page with nothing on it, both sides."
+  chapel-of-rites.wick:
+    name: "Wick"
+    examine: "A coil of candle wick on a little brass saucer."
+  chapel-of-rites.closed-book:
+    name: "Closed Book"
+    examine: "A small book, shut, with no title."
+  chapel-of-rites.flett-bookmark:
+    name: "Bookmark"
+    examine: "Flett’s bookmark: a strip of card cut from a chart, a lighthouse’s bearings on it, worn soft at the edges."
+  chapel-of-rites.tuning-fork:
+    name: "Tuning Fork"
+    examine: "A steel tuning fork. Struck, it gives an A that hangs in the air."
+  music-room.record-k3417:
+    name: "Record"
+    examine: "A shellac disc. Scratched in the run-out groove: K 3417."
+  music-room.record-k2210:
+    name: "Record"
+    examine: "A shellac disc. Scratched in the run-out groove: K 2210."
+  music-room.record-b114:
+    name: "Record"
+    examine: "A shellac disc. Scratched in the run-out groove: B 114."
+  music-room.record-h807:
+    name: "Record"
+    examine: "A shellac disc. Scratched in the run-out groove: H 807."
+  music-room.score-c:
+    name: "Score in C"
+    examine: "A stitched score, its key named on the cover: C."
+  music-room.score-g:
+    name: "Score in G"
+    examine: "A stitched score, its key named on the cover: G."
+  music-room.score-d:
+    name: "Score in D"
+    examine: "A stitched score, its key named on the cover: D."
+  music-room.score-a:
+    name: "Score in A"
+    examine: "A stitched score, its key named on the cover: A."
+  music-room.score-e:
+    name: "Score in E"
+    examine: "A stitched score, its key named on the cover: E."
+  music-room.score-b:
+    name: "Score in B"
+    examine: "A stitched score, its key named on the cover: B."
+  music-room.score-fsharp:
+    name: "Score in F-Sharp"
+    examine: "A stitched score, its key named on the cover: F sharp. Found in a drawer nobody would look in."
+  little-theatre.delft:
+    name: "Delft Plate"
+    examine: "The good delft, blue on white."
+  little-theatre.bread:
+    name: "Cut Bread"
+    examine: "A round loaf with its end cut off. A property: it is wood."
+  little-theatre.whiskey:
+    name: "Whiskey Bottle"
+    examine: "A bottle of whiskey, cold tea inside."
+  little-theatre.port:
+    name: "Port Bottle"
+    examine: "A smaller bottle, port. Also cold tea."
+  little-theatre.portrait-1:
+    name: "Portrait"
+    examine: "A keeper holding up a hank of knotted cord in both hands, as if counting."
+  little-theatre.portrait-2:
+    name: "Portrait"
+    examine: "A keeper holding a tall jar, its label on the outside."
+  little-theatre.portrait-3:
+    name: "Portrait"
+    examine: "A keeper with a roll unrolled to arm’s length, one finger on a line."
+  little-theatre.portrait-4:
+    name: "Portrait"
+    examine: "A keeper with a paste brush, and paste on the cuff."
+  little-theatre.portrait-5:
+    name: "Portrait"
+    examine: "A keeper holding a lit lamp."
+  little-theatre.portrait-6:
+    name: "Portrait"
+    examine: "A keeper holding palm leaves between two boards, a small flower at the collar."
+  little-theatre.portrait-8:
+    name: "Portrait"
+    examine: "A keeper holding a clock-key on a ribbon, between finger and thumb."
+  little-theatre.portrait-9:
+    name: "Portrait"
+    examine: "A keeper holding a sheet of glass up to the window, the light coming through it."
+  little-theatre.portrait-10:
+    name: "Portrait"
+    examine: "A keeper holding a teacup."
+  little-theatre.portrait-11:
+    name: "Portrait"
+    examine: "No face: the canvas is covered edge to edge in small pencil."
+  catalogue-hall.case-1:
+    name: "Rolling Case"
+    examine: "A double-faced case on iron castors, dragged out of its run."
+  catalogue-hall.case-2:
+    name: "Rolling Case"
+    examine: "A double-faced case on iron castors, dragged out of its run."
+  catalogue-hall.case-3:
+    name: "Rolling Case"
+    examine: "A double-faced case on iron castors, dragged out of its run."
+  catalogue-hall.case-4:
+    name: "Rolling Case"
+    examine: "A double-faced case on iron castors, dragged out of its run."
+  keepers-quarters.kettle:
+    name: "Kettle"
+    examine: "Flett’s kettle. It came through the night without a dent."
+  keepers-quarters.chair:
+    name: "Chair"
+    examine: "Flett’s chair, plain and well sat in. It used to face somewhere."
+  keepers-quarters.lamp-room-key:
+    name: "Lamp-Room Key"
+    examine: "A heavy iron key on a ring stamped SELVAR, a brass tag hung from it."
+
+  cellar-archive.crowbar:
+    name: "Crowbar"
+    examine: "Tull’s iron crowbar, off the hook by the stair foot. Inventory, paragraph 14: for lids, NOT for doors!"
+  cellar-archive.water-can:
+    name: "Water Can"
+    examine: "A galvanised can with a long spout and a rose."
+  cellar-archive.tea-chest-1:
+    name: "Tea Chest"
+    examine: "One of Tull’s tea chests, emptied."
+  cellar-archive.tea-chest-2:
+    name: "Tea Chest"
+    examine: "One of Tull’s tea chests, emptied."
+  cellar-archive.tea-chest-3:
+    name: "Tea Chest"
+    examine: "One of Tull’s tea chests, emptied."
+  cellar-archive.tea-chest-4:
+    name: "Tea Chest"
+    examine: "One of Tull’s tea chests, emptied."
+  cellar-archive.tea-chest-5:
+    name: "Tea Chest"
+    examine: "One of Tull’s tea chests, emptied."
+  tablet-vault.cord-straw:
+    name: "Straw Cord"
+    examine: "A knotted cord of pale straw fibre."
+  tablet-vault.cord-ochre:
+    name: "Ochre Cord"
+    examine: "A knotted cord dyed ochre."
+  tablet-vault.cord-rust:
+    name: "Rust Cord"
+    examine: "A knotted cord the colour of rust."
+  tablet-vault.cord-green:
+    name: "Green Cord"
+    examine: "A shorter cord of green thread, its last knot only half tied."
+  ash-stack.salt-scoop:
+    name: "Salt Scoop"
+    examine: "A tin scoop heaped with coarse salt."
+
+  returns.chair-item:
+    name: "Chair"
+    examine: "A single plain chair. It was set facing the slot."
+  returns.teapot:
+    name: "Teapot"
+    examine: "A brown teapot, cold."
+  returns.mug:
+    name: "Enamel Mug"
+    examine: "An enamel mug, cream with a blue rim."
+  returns.cup:
+    name: "Cup"
+    examine: "A clean cup. Nobody has drunk from it."
+  lodestone-stack.live-chain:
+    name: "Iron Chain"
+    examine: "A length of iron chain with a cold blue sheen. It clings to whatever it touches."
+  dead-chain:
+    name: "Dead Chain"
+    examine: "The chain, slack and dull now. Carried, it wraps the book you lift, and the book cannot take you."
+
+  calico-cat:
+    name: "Stuffed Cat"
+    examine: "A stuffed calico cat, worn at the ears. Its collar is missing."
+  novel-collar:
+    name: "Collar"
+    examine: "A narrow collar with a brass bell no bigger than a pea and a tag stamped NOVEL. It is warm, as if just put down."
+  keepers-bedroom.pillow-1:
+    name: "Pillow"
+    examine: "A plump linen pillow with a piped seam."
+  keepers-bedroom.pillow-2:
+    name: "Pillow"
+    examine: "The other pillow, as plump as the first."
+  keepers-bedroom.nightshirt:
+    name: "Nightshirt"
+    examine: "A long nightshirt, folded the way you fold things."
+  keepers-bedroom.cardigan:
+    name: "Cardigan"
+    examine: "A heather-wool cardigan with wooden buttons. It is exactly your size."
+  keepers-bedroom.slipper-l:
+    name: "Left Slipper"
+    examine: "A felt slipper, the left, its heel trodden down."
+  keepers-bedroom.slipper-r:
+    name: "Right Slipper"
+    examine: "A felt slipper, the right. Nowhere near the left one, as usual."
+  keepers-bedroom.jug:
+    name: "Water Jug"
+    examine: "A white water jug, quite dry."
+  keepers-bedroom.basin:
+    name: "Basin"
+    examine: "The basin that goes with the jug."
+  keepers-bedroom.candlestick:
+    name: "Candlestick"
+    examine: "A brass chamberstick and a half-burnt candle. Somebody read late."
+  keepers-bedroom.hearth-brush:
+    name: "Hearth Brush"
+    examine: "A short brush for the hearth, its dark bristles bound in brass."
+  keepers-bedroom.sea-glass:
+    name: "Sea-Glass"
+    examine: "Green sea-glass, worn smooth. It sits in the hand as if it had sat there before."
+
+  gb.key.hours:
+    name: "Key of Hours"
+    examine: "A heavy brass key, its bow cut in the shape of a clock face."
+  gb.candlestick:
+    name: "Candlestick"
+    examine: "A plain brass candlestick."
+  gb.note.keeper:
+    name: "Keeper’s Note"
+
+props:
+  SM_Alembic: {name: "Alembic", examine: "A copper still on a brick stove: the pot, its head, and a long beak to carry off whatever rises."}
+  SM_ArmChair: {name: "Wingback Chair", examine: "A worn leather wingback, the arms rubbed pale where hands have rested."}
+  SM_AshTrench_4m: {name: "Ember Trench", examine: "Embers banked between stone kerbs, just below the lip and flecked with ash. The heat comes off it in a sheet."}
+  SM_AtlasStand: {name: "Atlas Stand", examine: "A sloped table built for folio atlases, wide enough to open one flat."}
+  SM_Backdrop_8m: {name: "Backdrop", examine: "Painted canvas stretched on a batten frame. From the stage it is all brushstrokes."}
+  SM_BayLamp_Shaded: {name: "Shaded Lamp", examine: "A standing lamp under a deep shade, set to light one bay and no further."}
+  SM_Bed_Keeper: {name: "Bed", examine: "A high old bed with turned posts and an arched headboard carved with a rosette. The mattress is thick ticking."}
+  SM_Bedclothes_Tumbled: {name: "Bedclothes", examine: "The sheet and the patchwork, pulled off the bed onto the floor in a heap."}
+  SM_BedsideShelf: {name: "Bedside Shelf", examine: "A plain oak shelf over the nightstand, with a low rail so that a card can lean on it."}
+  SM_BellFrame: {name: "Bell Frame", examine: "A heavy oak frame for hanging bells, dark with handling."}
+  SM_Bell_Drowned: {name: "Bell", examine: "A bronze bell, green round the lip and crusted with salt, as if it had lain a long time under the sea."}
+  SM_BlanketChest: {name: "Blanket Chest", examine: "A chest at the foot of the bed, banded in iron, for the blankets."}
+  SM_BlanketChest_Lid: {name: "Blanket Chest"}
+  SM_Blanket_Folded_Blue: {name: "Blue Blanket", examine: "A folded wool blanket: the blue one, for winter."}
+  SM_Blanket_Folded_Grey: {name: "Grey Blanket", examine: "A folded grey wool blanket."}
+  SM_BookBundle_Tied_A: {name: "Pile of Books", examine: "Quartos and folios piled flat, each turned a little off the one beneath, waiting to be shelved."}
+  SM_BookBundle_Tied_B: {name: "Pile of Books", examine: "A low pile of books laid flat, set down by someone who meant to come back for them."}
+  SM_BookDrop_Hopper: {name: "Book Drop Hopper", examine: "A wooden hopper under the slot, to catch whatever comes through."}
+  SM_BookDrop_Plate: {name: "Book Drop", examine: "A brass-lipped slot in the wall, worn bright along its lower edge."}
+  SM_Book_Open: {name: "Open Book", examine: "An octavo left open at its middle, the pages curving up from the gutter."}
+  SM_Bookcase_Oversize: {name: "Oversize Bookcase", examine: "A deep bay for the awkward things: shelves for folios and tablets, and cubbies for scrolls."}
+  SM_Bookcase_Standard: {name: "Bookcase", examine: "An oak bay of six shelves, two for quartos and four for octavos."}
+  SM_BrassCircle_6m: {name: "Brass Circle", examine: "A broad ring of brass let into the floor under the skylight."}
+  SM_CageBay: {name: "Cage", examine: "An iron grille across a bay of diaries, with a brass lock box at its side."}
+  SM_CageDoor: {name: "Cage Door", examine: "An iron grille door, hung to swing out across the bay."}
+  SM_Candle: {name: "Candle", examine: "A candle set along the front of the stage, one of a row."}
+  SM_CandleMould: {name: "Candle Mould", examine: "A tin mould, a rack of twelve tubes for casting candles."}
+  SM_CandleStand: {name: "Candle Stand", examine: "A tall stand for a single candle."}
+  SM_CandleStubs: {name: "Candle Stubs", examine: "Three candles burnt down to stubs, sunk in their own wax on a tin saucer."}
+  SM_Candlestick: {name: "Candlestick", examine: "A brass chamberstick with a ring handle and a half-burnt candle."}
+  SM_CardDrawer: {name: "Card Drawer", examine: "An oak catalogue drawer, a brass label holder on its front and a rod to keep the cards in order."}
+  SM_Carrel: {name: "Carrel", examine: "A study booth of oak: a desk, a shelf above it, and sides high enough to keep the room out."}
+  SM_Chair: {name: "Chair"}
+  SM_Chair_Coat: {name: "Chair", examine: "A chair with a dark wool coat thrown over its back, as if its owner had only stepped out."}
+  SM_Chair_Toppled: {name: "Toppled Chair", examine: "A chair on its back, front legs in the air, where it went over."}
+  SM_ChartRail: {name: "Chart Rail", examine: "A wall rail with five brass clips for hanging charts."}
+  SM_Chart_1: {name: "Sea Chart", examine: "A stretch of coast in ink, lettered small, its soundings out to the paper’s edge."}
+  SM_Chart_2: {name: "Sea Chart", examine: "A stretch of coast in ink, lettered small, its soundings out to the paper’s edge."}
+  SM_Chart_3: {name: "Sea Chart", examine: "A stretch of coast in ink, lettered small, its soundings out to the paper’s edge."}
+  SM_Chart_4: {name: "Sea Chart", examine: "A stretch of coast in ink, lettered small, its soundings out to the paper’s edge."}
+  SM_Chart_5: {name: "Sea Chart", examine: "A stretch of coast in ink, lettered small, its soundings out to the paper’s edge."}
+  SM_CipherWheel: {name: "Cipher Wheel", examine: "Two brass discs on a walnut block, a letter in each cell of the outer ring."}
+  SM_CirculationDesk: {name: "Circulation Desk", examine: "A horseshoe of dark oak with a brass foot rail. Card drawers line its inner face, and the centre drawer has a lock."}
+  SM_ClockFace_Wall: {name: "Wall Clock", examine: "A wall clock with a face nearly a metre across."}
+  SM_CoatStand: {name: "Coat Stand", examine: "A turned coat stand, for coats wet from somewhere else."}
+  SM_Cot: {name: "Cot", examine: "A narrow oak bed with a straw mattress and a blanket folded at its foot."}
+  SM_Cup: {name: "Cup", examine: "A clean china cup with a small loop handle."}
+  SM_Curtain_4m: {name: "Curtain", examine: "A heavy curtain on a rail, drawn across the alcove."}
+  SM_CuttingBoard: {name: "Cutting Board", examine: "A binder’s board for cutting on, scored all over by the knife."}
+  SM_DippingRack: {name: "Dipping Rack", examine: "A turning cross of rods, hung with rows of half-dipped candles."}
+  SM_DocumentBox: {name: "Document Box", examine: "A cloth-covered box for papers too loose to shelve, a label holder on its end."}
+  SM_DoorPlate_Keeper: {name: "Door Plate", examine: "A small brass plate: KEEPER. Under it, a name has been blotted out."}
+  SM_DrawerCabinet_1m: {name: "Drawer Cabinet", examine: "A drawer the height of a wardrobe, a brass letter plate and a pull on its front."}
+  SM_ExemplarStand: {name: "Exemplar Stand", examine: "A sloped stand that holds the book being copied open at the copyist’s eye."}
+  SM_Fireplace: {name: "Fireplace", examine: "A stone surround with a mantel shelf and an iron grate."}
+  SM_FiveSlotShelf: {name: "Wen’s Shelf", examine: "Five bays under a title board lettered with a brush: 五線."}
+  SM_Footstool: {name: "Footstool"}
+  SM_Globe: {name: "Globe", examine: "A painted globe on a tilted axis. Most of the coasts are where you would expect."}
+  SM_GlobeStand: {name: "Globe Stand", examine: "A floor stand for a globe: a tripod, a horizon ring and a brass meridian."}
+  SM_GluePot: {name: "Paste Pot", examine: "A pot of binder’s paste with the brush left standing in it."}
+  SM_Gramophone: {name: "Gramophone", examine: "A horn gramophone with a brass crank at its side."}
+  SM_Grate_Small: {name: "Grate", examine: "A small iron grate behind a fender, under a narrow mantel shelf."}
+  SM_GreatBalance: {name: "Great Balance", examine: "A merchant’s beam balance on an oak plinth, its brass beam longer than you are tall and its pans on chains."}
+  SM_GreatLectern: {name: "Great Lectern", examine: "A tall lectern with a case on top, three word-wheels set in its front rail."}
+  SM_HangingLamp: {name: "Hanging Lamp", examine: "An oil lamp hung on a chain from a ceiling hook."}
+  SM_HearthBrush: {name: "Hearth Brush", examine: "A short brush for the hearth, its dark bristles bound in brass."}
+  SM_Hearth_Great: {name: "Great Hearth", examine: "A hearth four metres wide under an oak beam, with firedogs on the stone and a crane bar for the pots."}
+  SM_InkRack: {name: "Ink Rack", examine: "A rack with places for four inks."}
+  SM_Inkwell: {name: "Inkwell"}
+  SM_JugBasin_White: {name: "Jug and Basin", examine: "A white jug standing in its basin."}
+  SM_KeepsakeShelf: {name: "Keepsake Shelf", examine: "A short oak shelf by the window, scalloped at the back, with room for four things the Order does not keep."}
+  SM_LampBracket: {name: "Lamp Bracket", examine: "A wall bracket carrying an oil lamp under a tall chimney."}
+  SM_LampRoom_Lens: {name: "Lighthouse Lens", examine: "A lighthouse lens: rings of sea-green prism set in brass under a domed roof, all to throw one small flame a long way."}
+  SM_Lamp_PaperShade: {name: "Paper Lamp", examine: "A small lamp under a paper shade. Lit, it turns the room the colour of weak tea."}
+  SM_Lantern: {name: "Lantern", examine: "An iron lantern with a ring to carry it by."}
+  SM_Lectern: {name: "Lectern", examine: "A sloped reading desk on a single column, with a ledge to stop the book sliding."}
+  SM_LedgerBay_Bowed: {name: "Ledger Bay", examine: "An oak bay sheeted in lead. Its shelves bow at the middle under ledgers cased in lead."}
+  SM_LedgerStack: {name: "Ledger Stack", examine: "Ledgers stacked flat, each turned a little off the one below."}
+  SM_LedgerStand: {name: "Ledger Stand", examine: "A plain sloped desk on four square legs, a lip at the foot to hold a ledger."}
+  SM_LensStand: {name: "Lens Stand", examine: "A brass stand holding a lens in a tilting ring."}
+  SM_LetterBundle: {name: "Letters", examine: "Cream sheets in a wrapper of faded blue sugar paper, put by for later."}
+  SM_LetterRack: {name: "Letter Rack", examine: "An oak rack on the wall, with pockets for the post."}
+  SM_LibraryTable_4m: {name: "Library Table", examine: "A long oak table on turned legs, with room for a reader at every chair."}
+  SM_MapChest: {name: "Plan Chest", examine: "Six wide, shallow drawers, for maps that must lie flat."}
+  SM_Nightstand: {name: "Nightstand", examine: "A small oak cupboard on turned feet: a drawer over a door, a brass knob on each."}
+  SM_OilJar: {name: "Oil Jar", examine: "A tall jar of lamp oil, a cork in its neck."}
+  SM_OilLamp_Desk: {name: "Desk Lamp", examine: "A brass desk lamp that burns oil."}
+  SM_Orrery: {name: "Orrery", examine: "A great brass orrery on a turned base: rings, long arms, and a planet at the end of each."}
+  SM_Papers_Scatter_A: {name: "Loose Papers", examine: "Sheets dropped on the floor and overlapping, a few with lines of ink on them."}
+  SM_Papers_Scatter_B: {name: "Loose Papers", examine: "Loose papers, left where they fell. Nobody stopped to pick them up."}
+  SM_PegRail: {name: "Peg Rail", examine: "An oak rail of three turned pegs beside the wardrobe."}
+  SM_Plush_Calico: {name: "Stuffed Cat", examine: "A stuffed calico cat, worn at the ears, with a pale band round its neck."}
+  SM_PortraitFrame: {name: "Portrait", examine: "A keeper’s portrait in a gilt frame."}
+  SM_Quill: {name: "Quill", examine: "A cut quill, the nib stained dark."}
+  SM_ReadingChair: {name: "Reading Chair", examine: "A wing chair in worn cloth, low enough to read in for hours."}
+  SM_ReadingDesk: {name: "Reading Desk", examine: "An oak desk with a baize top and a single drawer."}
+  SM_RecordSleeve: {name: "Record Sleeve", examine: "A paper sleeve for a shellac record, a disc inside it."}
+  SM_RegisterCase: {name: "Register Case", examine: "An oak case of numbered slots in two rows, a brass plate under each, its doors hinged at the outer edges."}
+  SM_ReturnsDoorModel: {name: "Door Model", examine: "A cutaway model of a narrow walnut-and-brass door on a plinth, opened to show its workings."}
+  SM_RibbonStand: {name: "Ribbon Hook", examine: "A bare hook on a stand, just inside the iron door."}
+  SM_RollingLadder_Broken: {name: "Library Ladder", examine: "A rolling library ladder, its upper treads snapped off."}
+  SM_Rug_Indigo: {name: "Indigo Rug", examine: "A rug dyed deep indigo, worn thin along the way people walked."}
+  SM_Rug_Rag: {name: "Rag Rug", examine: "A rag rug made from old clothes, in every colour the house wore once."}
+  SM_Rug_Rush: {name: "Rush Mat", examine: "A plain mat of woven rush."}
+  SM_Rug_Turkey: {name: "Turkey Rug", examine: "A Turkey-red rug, its pattern worn down to the warp in places."}
+  SM_SaltBin: {name: "Salt Bin", examine: "A bin of coarse salt with a brass scoop at its rim."}
+  SM_SaltDish: {name: "Salt Dish", examine: "A pinch dish of coarse salt."}
+  SM_SaltScoop: {name: "Salt Scoop", examine: "A tin scoop heaped with coarse salt."}
+  SM_ScoreFolio: {name: "Music Score", examine: "A stitched score lying flat, the staves of its top sheet showing."}
+  SM_Screen_Lattice_2m: {name: "Lattice Screen", examine: "A timber lattice screen, standing in for a wall."}
+  SM_ScribeDesk: {name: "Writing Desk", examine: "A sloped desk with a ledge for the pen."}
+  SM_ScribeDesk_Four: {name: "Long Desk", examine: "A long desk with places for four scribes."}
+  SM_SewingFrame: {name: "Sewing Frame", examine: "A binder’s frame for sewing the gatherings of a book together."}
+  SM_SideTable: {name: "Side Table", examine: "A small side table, just big enough for a lamp and a book."}
+  SM_SnowSill_W2: {name: "Window Sill", examine: "Snow on the inside of the window: it lies in the reveal and has drifted onto the floor below."}
+  SM_Spectacles: {name: "Spectacles", examine: "A pair of wire spectacles, folded."}
+  SM_StackHood_Charred: {name: "Stack Hood", examine: "A leather hood over the bookcase, charred, its lip sagging. Its edges still glow."}
+  SM_StackHood_Frost: {name: "Stack Hood", examine: "An oak hood over the bookcase, white with frost, icicles hanging from its canopy."}
+  SM_StackHood_Lodestone: {name: "Stack Hood", examine: "A navy valance over the bookcase, a brass compass rose at its centre."}
+  SM_StandingPress: {name: "Standing Press", examine: "An iron screw between oak platens, for holding a book flat while the paste sets."}
+  SM_Stool: {name: "Stool"}
+  SM_TeaChest_112: {name: "Tea Chest", examine: "One of Tull’s plywood tea chests, tin at the corners, its lid nailed down. Stencilled on its side: 112."}
+  SM_TeaChest_117: {name: "Tea Chest", examine: "One of Tull’s plywood tea chests, tin at the corners, its lid nailed down. Stencilled on its side: 117."}
+  SM_TeaChest_117_Open: {name: "Tea Chest", examine: "One of Tull’s plywood tea chests, prised open and empty. Stencilled on its side: 117."}
+  SM_TeaChest_140: {name: "Tea Chest", examine: "One of Tull’s plywood tea chests, tin at the corners, its lid nailed down. Stencilled on its side: 140."}
+  SM_TeaChest_203: {name: "Tea Chest", examine: "One of Tull’s plywood tea chests, tin at the corners, its lid nailed down. Stencilled on its side: 203."}
+  SM_TeaTray: {name: "Tea Tray", examine: "A tin tray painted dark green, a gilt line round its rolled rim."}
+  SM_Teapot: {name: "Teapot", examine: "A brown teapot, round and cold."}
+  SM_ThreadCabinet: {name: "Thread Cabinet", examine: "A cabinet of forty small drawers, each with its label."}
+  SM_VaultDoor: {name: "Vault Door", examine: "An iron door in a riveted frame, on heavy hinges."}
+  SM_WardNiche: {name: "Stone Niche", examine: "A stone niche with an iron hook and a little shelf, both empty."}
+  SM_Wardrobe: {name: "Wardrobe", examine: "A tall plain oak press: two panelled doors under a cornice, and a brass escutcheon."}
+  SM_Washstand: {name: "Washstand", examine: "A washstand with a drawer, made to hold a jug and basin."}
+  SM_WaxVat: {name: "Wax Vat", examine: "An iron pot of wax on a stone brazier."}
+  SM_WindowCurtains_Heap: {name: "Curtains", examine: "The curtains, pulled down off their rail and left in a heap on the window seat."}
+  SM_WindowSeat: {name: "Window Seat", examine: "A deep window seat with a panelled front and a cushion."}
+  SM_Workbench: {name: "Workbench", examine: "A heavy bench with a shelf underneath, scarred by years of work."}
+
+props_by_room:
+  automaton-workshop:
+    SM_LibraryTable_4m: {name: "Model Table", examine: "A long table under the gear gallery, cleared for models."}
+  bedroom:
+    SM_ReadingChair: {name: "Reading Chair", examine: "Your own reading chair, the cloth worn where your elbows go."}
+  catalogue-hall:
+    SM_GreatLectern: {name: "Catalogue Lectern", examine: "The great lectern at the centre of the hall, made for one very large book."}
+  chandlery:
+    SM_CandleStand: {name: "Candle Tree"}
+  chapel-of-rites:
+    SM_CandleStand: {name: "Memorial Candle", examine: "A memorial candle on its own tall stand, one of a long row."}
+  counting-house:
+    SM_VaultDoor: {name: "Strongroom Door", examine: "An iron door in a riveted frame, on heavy hinges. The strongroom is behind it."}
+  dream-gallery:
+    SM_Cot: {name: "Daybed", examine: "A narrow daybed in its alcove, a blanket folded at its foot."}
+    SM_RegisterCase: {name: "Display Case"}
+  hearth-hall:
+    SM_ThreadCabinet: {name: "Buttery Shelves", examine: "Small labelled drawers for the buttery’s dry goods."}
+    SM_LibraryTable_4m: {name: "Feast Table", examine: "A long oak table, long enough for the whole house to sit down at once."}
+  keepers-quarters:
+    SM_Cot: {name: "Bed", examine: "Flett’s bed in the loft: narrow, straw-filled, a blanket folded at its foot."}
+    SM_Fireplace: {name: "Kitchen Range", examine: "A small hearth for cooking, a mantel shelf over it and an iron grate."}
+    SM_MapChest: {name: "Sea-Chest"}
+    SM_OilJar: {name: "Kettle", examine: "Flett’s kettle. It came through the night without a dent."}
+  lens-room:
+    SM_ThreadCabinet: {name: "Lens Store", examine: "A cabinet of small labelled drawers, where blanks and finished lenses are kept."}
+  little-theatre:
+    SM_Screen_Lattice_2m: {name: "Stage Wings", examine: "A lattice screen at the side of the stage, to stand behind until it is your turn."}
+  memory-theatre:
+    SM_Screen_Lattice_2m: {name: "Stage Wings", examine: "A lattice screen at the side of the stage, to stand behind until it is your turn."}
+  music-room:
+    SM_ThreadCabinet: {name: "Instrument Store", examine: "A cabinet of small labelled drawers for strings, reeds and rosin."}
+  still-room:
+    SM_StandingPress: {name: "Seed Press", examine: "An iron screw press between oak boards, put to crushing seed."}
+    SM_DrawerCabinet_1m: {name: "Herb Drawers", examine: "Deep drawers for herbs, their fronts labelled in more than one hand."}
+
+messages:
+  state_flees: "It edges away from your hand, as if it would rather be somewhere else."
+  state_severed: "Severed. It is not of this house, and it resists the shelf."
+  immovable_refuse: "It will not lift. Not until you know Levitate."
+  bag_refuses_flees: "{book} won't go in the bag. It slips the mouth of it every time."
+  bag_refuses_recursive: "{book} won't go in the bag. Let it go, and it is back where you lifted it."
+  door_refuses_ash: "The first iron door is warm to the palm. It opens to one who can Douse what is behind it."
+  door_refuses_lead: "The second iron door will not move for anyone who cannot lift what is behind it: Levitate."
+  door_refuses_loop: "Frost on the third door's plate says LOOP. It opens to one who can Fasten what will not be set down."
+  wall_refuses_lodestone: "The filings on the plaster do not stir. It is a wall: it opens to one who can Quell what is behind it."
+  wall_opens_lodestone: "You say the stilling word to the wall. The filings go quiet, and run aside along the outline."
+  copy_joins: "A fair copy of you steps out of the margin and looks about, as if up from a page."
+  copy_joins_cursed: "A fair copy of you steps out of the margin and looks about, as if up from a page."
+  copy_collated: "The fair copy is collated back into you{gains}."
+  copy_gain_learned: "what it read"
+  copy_gain_curses: "the books it carried"
+  copy_gain_spilled: "and what your bag could not hold, at your feet"
+  copy_limit: "The house’s ink will not stretch past three copies."
+  copy_no_room: "The house cannot take a fair copy of you here."
+  copy_takes_from_fit: "You take the book out of your other hands, and the fit lets go of both of you."
+  hands_not_your_own: "Your hands are not your own. They are busy with something of the book’s."
+  hands_hold_to_drop: "Your fingers will not open for a moment’s asking. Hold Drop to let go."
+  hands_stack_full: "Your arms hold {n} books, and not one more."
+  hands_full: "Your hands are full."
+  hands_out_of_reach: "That is out of reach."
+  hands_place_taken: "Something is already shelved there."
+  hands_book_twists: "{book} twists out of your hands."
+
+simulacra:
+  copy:
+    name: "Fair Copy {numeral}"
+    examine: "A keeper cut from cream paper and hatched in ink, a catalogue card pinned at its chest: {numeral}. Someone from elsewhere is reading through it."

@@ -1,0 +1,71 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_AshStackBurnedLectern_0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.29435,
+        0.233508,
+        0.301531
+      ],
+      "pos": [
+        -0.002331,
+        0.233623,
+        -0.000149
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_AshStackBurnedLectern_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.379898,
+        0.228241,
+        0.254269
+      ],
+      "pos": [
+        0.003022,
+        0.705907,
+        -0.027267
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_AshStackBurnedLectern_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.391333,
+        0.232276,
+        0.300418
+      ],
+      "pos": [
+        -0.001354,
+        1.168888,
+        0.001148
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

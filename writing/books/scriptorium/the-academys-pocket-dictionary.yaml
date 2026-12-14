@@ -1,0 +1,76 @@
+schema: 2
+id: the-academys-pocket-dictionary
+kind: book
+status: draft
+title: "A Pocket Dictionary of English, as Authorised by the Academy"
+spine: "BLANE’S POCKET DICTIONARY"
+author: "Emma Blane, licensed compiler to the Academy"
+date: { year: 1811, display: "London, 1811" }
+
+stratum: 2
+divergence: { year: 1712, point: "An Academy for the English Tongue is founded in London in 1712, and English spelling is fixed by its decrees." }
+class: 4
+division: 20
+mark: BLA
+form: ""
+
+language: english
+rewrite_of: a-dictionary-that-sorts
+physical:
+  dimensions_cm: [13, 8, 1.2]
+  mass_kg: 0.1
+  binding: "a small duodecimo, one of four, in smooth black calf, the Academy’s seal (an open book under a crown) blocked in gilt on the front board; BLANE’S POCKET DICTIONARY with a small gilt edition star on a black label, and the part number in arabic figures on a plate at the head of the spine; edges plain, and a licence slip pasted inside the front board"
+  cover: "A small, upright book in smooth black calf, polished and very plain, the kind of binding a school orders by the gross. In the middle of the front board, blocked in gilt, a seal: an open book with a crown resting on its upper edge, and a ring of tiny capitals round it too small to read without a glass. A black label on the spine with gilt lettering, BLANE’S POCKET DICTIONARY, and beside it a small gilt star. The corners are square and unbruised. It looks obedient."
+  condition: sound
+  colour: "black"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: scriptorium
+tells: [imprint-wrong]
+
+text: |
+  *Imprimatur.* Examined at the Academy for the English Tongue, at its house in Leicester Fields, this fourteenth day of March, 1811, and found to agree in every spelling with the Decrees of the Academy from the year 1712 to the present. Licensed to be sold, and to be used in every school, counting-house and sign-painter’s shop within the Bills of Mortality. *By order of the Censors of Spelling.*
+
+  **Preface.** This little book is for the pocket, and contains every word that a person of sense requires. Where two spellings were once in use, I should have chosen the right one. The Academy chose it before I was born, and my duty is only to set its choice down plainly, and to be fined if I do not.
+
+  Let no reader think spelling a private matter. It was so a hundred years ago, when every printer spelled as his cases allowed and every shopkeeper as his painter pleased. The Academy ended that in 1712, and a London child may now read a sign in Wapping and a sign in Westminster and find the same word on both. I honour it. I was raised to it.
+
+  The duty of the speller is threefold: to learn the decreed spelling, to use no other, and to report, by letter to the Censors, any false spelling seen on a public front. I perform the first two. Of the third I say only that the Censors’ clerks know my hand, and that I have written to them oftener about their own spellings than about my neighbours’.
+
+  *Of the Use of this Book.* It is made to go in the pocket of a coat, and has been cut so that it will not catch on the lining. A person unsure of a word should open it at the letter, find the word, and spell it so, without remark. The price is one shilling and sixpence, bound in sheep, and a shilling in paper, and the Academy’s seal on the cover is not to be removed, for which there is a fine.
+
+  ---
+
+  **The Schedule of Fines**, printed by the Academy’s order for the use of shopkeepers. For a false spelling painted on a shop-front, five shillings, and the board to be painted again within the week. On a printed handbill, two shillings the hundred. On a tradesman’s card, sixpence. On an inn sign, ten shillings, the Censors holding that a person who has been drinking is the more easily misled.
+
+  I have paid the sixpence myself, in 1799, for a card in my window that read MUSIC TAUGHT, for I taught the harpsichord then to keep the house. The Academy fixed that word as MUSICK in 1712 and has not seen fit to unfix it. I paid, and had the card written again, and let the back room to a schoolmistress who knew the decree and said nothing.
+
+  The Schedule continues. On a coach, three shillings, and the coachman to repaint it at his own charge. On a gravestone, no fine, the dead being beyond the Academy; but the mason is fined five, and the stone turned to the wall until it is cut again. On a book printed for sale, a pound the leaf, and the sheets burnt at the Stationers’ door. The Censors are not unkind: they hold only that a false spelling is a small lie told to many.
+
+  **Specimen of the Work.** **ALPHABET**, *n.* The four-and-twenty letters, as fixed by the Decree of 1714: I and J one letter, and U and V another, and so to be taught in every school. The order of the letters. Learn it. *I am permitted to keep the last two words.*
+
+  **ACADEMY**, *n.* The body that fixes the spelling of the English tongue, sitting at Leicester Fields on the second and fourth Wednesdays, with nine Censors, a Secretary and a porter. *Founded 1712.* It has fixed fourteen thousand words in a hundred years, and altered fewer than forty. The porter is said to know more of the tongue than the nine, and to have been fined for saying so.
+
+  **BOOK**, *n.* A thing to be read. *The words “and then put back”, which followed in my copy as submitted, were struck by the Censors in 1809 as touching on conduct, which is not the province of a dictionary.* I have known the Censors put back very few books.
+
+  **CATALOGUE**, *n.* A list of books, or of other things, made in the order of the four-and-twenty letters. *Spelled with a final UE, by decree of 1790, the shorter form being held a fancy of the lazy.* A book that begins with J stands among the I’s, and may be found there by anyone who has been told to look.
+
+  **DECREE**, *n.* An order of the Academy on a point of spelling, numbered and sealed. There have been three hundred and eleven. To dispute one is no offence; to spell against one is. **FINE**, *n.* A sum of money; see the Schedule. *Also*, an adjective, and the Academy has not decided which sense is the first.
+
+  ---
+
+  **DISORDER**, *n.* A false spelling; or the state of a street that has many. *So defined by the Academy, 1802.* My copy as submitted gave it as a room in which the books stand as they please. That sense is obsolete by decree. I see it daily, and do not report it.
+
+  **INDEX**, *n.* A list at the back of a book, by which a thing may be found. *Plural* INDEXES, by decree of 1751, INDICES being reserved to the use of mathematicians, who were not asked. **LIBRARY**, *n.* A room of books; so spelled, with the first R sounded and the second kept in reserve. Whether the books in it stand as they should is not defined, and I have been told not to enquire.
+
+  **PAPER**, *n.* The material on which a false spelling may be written. The Academy regards it as blameless. **PEN**, *n.* The instrument by which a false spelling is made. *Not blameless.* **PRINT**, *v.* To fix a spelling beyond the reach of repentance; a printer who prints a false spelling is fined twice, once for the error and once for the permanence.
+
+  **SHELF**, *n.* The proper place of a book. *Spelled* SHELF; SHELFE was abolished by decree of 1734, and its use on a shop-front is liable to a fine of five shillings. *Plural* SHELVES, by decree of 1741, after nine sittings, the Censors being equally divided until one of them died.
+
+  *Errata.* In the first impression of this book three entries were found to be spelled otherwise than in the Decrees, by the Censors’ own proof-reader, who was fined. The errors are mended in this impression, and I thank the Academy for the discovery, which I did not make. Readers who hold the first impression are advised to bring it to the Secretary’s office in Leicester Fields, where it will be exchanged for this one, and burnt.
+
+  Three entries the Academy and I have quarrelled over. I would have J a letter, since it is said like none other; I lost, and print it under I. I would have MUSICK lose its K, since nobody in London has sounded it in my lifetime; I lost, and print it with the K, and so does every school. The third I print below.
+
+  **TIDY**, *v.* *Struck out by order of the Academy, 1810, as an opinion.* I submit to the Academy. I do not agree with it. The word is still English, the Censors assure me, and may be spoken; it is only not to be defined. I leave the line empty, therefore, and any person of sense may fill it in.

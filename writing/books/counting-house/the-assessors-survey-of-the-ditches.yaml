@@ -1,0 +1,68 @@
+schema: 2
+id: the-assessors-survey-of-the-ditches
+kind: book
+status: draft
+title: "The Assessors’ Survey of the Ditches and Weirs of the Marsh, Measured in Herons"
+spine: "DITCHES"
+author: "the Marsh Assessors"
+date: { year: null, display: "the Heron Courts, in the season of low water" }
+
+stratum: 1
+class: 3
+division: 40
+mark: DIT
+form: ""
+
+language: assessors-speech
+physical:
+  dimensions_cm: [28, 10, 1.5]
+  mass_kg: 0.25
+  binding: "a tall, narrow book in boards covered with black woven sedge, sewn with waxed sedge, the script standing in long, upright, one-legged letters; a gilt measuring-rod down the front; DITCHES in gilt on the spine, and the part numeral in roman on a small plate at the head of the spine"
+  cover: "A tall, thin book, narrower than a hand, its boards covered in close-woven sedge steeped black in ditch-water, soft and dull, like reeds at night. Down the middle of the front runs a gilt measuring-rod, marked off along its length by tiny gilt herons standing one above another; in candlelight they seem now and then to have shifted their weight. DITCHES in gilt on the spine, and a small plate at its head for the part numeral."
+  condition: sound
+  colour: "black"
+
+length: excerpt
+effects: []
+yield: { read: 2, shelve: 1 }
+room: counting-house
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  *The survey of the eel-weirs, ditches and sluices of the marsh, taken by the Assessors at low water, that the Heron Courts may know what the parties are standing their herons over.* Each is measured in herons. A heron is a grey heron’s height, standing, from its feet to its crown with the neck drawn in, which is how a heron stands when it is not being asked anything.
+
+  The weir at Withy Reach: nine herons long, three wide at the ebb, of withies on oak stakes. Claimed by the Lower Pans and by the Reedhalls. Ruled on at every low water in living memory. A heron now stands on the weir itself most mornings, unasked, and the Assessors have begun to wonder whose it is.
+
+  The Courts’ last ruling on it was for the Reedhalls, at the end of the long hearing, on the bittern’s step. The Lower Pans hold that a step is not a ruling, and have brought their heron to the water again this season. The Assessors set down both, and measured the weir, which is the same length whoever owns it.
+
+  The Teal Leat, from Withy Reach to the Saltings: a ditch of forty herons, one wide, and in winter more. Claimed by the Saltings and by the Lower Pans, the Lower Pans holding that a leat is a river and the Saltings that it is a ditch. Last ruled a ditch, for the Saltings, the Lower Pans’ heron having shown that it could cross the leat in one stride, which proved nothing but was much admired. The Assessors measured it by the short way, the other being wet.
+
+  The Foot Weir, at the lower end of the Pans: eleven herons long, four wide at the ebb, of wattle on ash stakes, with three eel-pots hung in its gaps. Claimed by the Lower Pans and by the Saltings. Last ruled for the Saltings, in the spring, when the Lower Pans’ heron was found to have been standing in the pots. The eels, the Assessors note, were not consulted, and were not available.
+
+  ---
+
+  The Long Lode, from the sea-bank to the Pans: a ditch of ninety herons, one wide, two at the bend. Claimed by the Upper Pans and by the Eelsteads. Last ruled for the Upper Pans, the Eelsteads’ heron having taken a fish in the second hour and abandoned its brief. The Eelsteads say it was a small fish. The Courts do not measure fish.
+
+  Mallard Gout, the sluice under the sea-bank: two herons wide, its door of elm. Claimed by nobody and used by everybody. The Courts have never ruled on it, since a matter needs two parties, and a sluice that nobody wants to mend has none. Its door wants mending. The Assessors set that down as well, in smaller letters.
+
+  The Coot Stank, the pond below the Eelsteads’ bank: three herons across and no more than a heron deep at the middle. Claimed by the Eelsteads and by the Upper Pans, and used by the coots, who are not parties. Last ruled for the Eelsteads, in a hearing in which a coot walked between both herons and was found to have trespassed on neither. The Assessors measured the pond, and the coots measured the Assessors.
+
+  The Snipe Ditches, behind the Reedhalls: four short ditches, of six, five, five and eight herons, each one wide. Claimed by the Reedhalls and by the Saltings. Put over at the last low water, the two herons having looked at each other across the first ditch until noon and both been found still. The ditches were measured as they lay, the herons having gone home.
+
+  The Rush Hatch, a little sluice of ash on the Saltings’ bank: one heron wide and one high, its hatch lifting on a pin. Claimed by the Saltings and by the Reedhalls. Last ruled for neither, the hatch being found open at the hearing and the water on both sides of it level, so that nobody could say whose water had gone through. The pin is the Saltings’. The Assessors measured the hatch with the pin out, and put it back.
+
+  ---
+
+  The sluice at Heronsgate: a heron and a half wide, of oak. Claimed by the Eelsteads and by the Lower Pans. Last ruled for the Eelsteads, whose heron fell asleep standing at first light and slept until the ruling, and so had not moved, and was still in court. It woke, the Assessors note, very pleased.
+
+  The Ferrying Dyke, from Heronsgate to the old causeway: seventy-two herons long, two wide, with a plank across it at every twelfth. Claimed by the Upper Pans and by the Eelsteads. Last ruled for the Eelsteads, whose heron stood on the third plank throughout and was held by the Courts to have been at home. The Upper Pans point out that a plank is not a floor, and that the heron was on it for rather a long while.
+
+  Of the planks, the Assessors measure them as they find them, a plank being two herons long and of no opinion. There are six on the Ferrying Dyke. A seventh lies in the Coot Stank, belongs to nobody, and is claimed by the Reedhalls on the ground that it is nearly theirs.
+
+  The Culver Drain, under the church-bank: nineteen herons long, one wide, and roofed with slabs of the old quarry-stone for six of them, so that no heron can stand in it there. Claimed by the Reedhalls and by the Saltings. The Courts have ruled the six roofed herons to be measured by the slabs, three slabs to two herons, and the Assessors give them as measured, with a note that a heron could not be got in to confirm it.
+
+  The Old Dyke, the oldest ditch in the marsh, said by the Pans to have been dug before the herons: a hundred and ten herons long and one wide, a trickle in the dry season and in the wet a long mirror. Claimed by every party at once, which the Courts have never been able to rule on, a ruling wanting two parties and not five. Each party wishes to be the one that did not dig it. The Assessors measured it end to end with their own heron, at low water, and found it for once the length they were told.
+
+  The measuring is done with the Assessors’ own heron, which is a party to nothing and stands where it is put, roughly. It is done at low water, since at high water no heron can stand in a ditch to be measured against it, and a ditch measured from the bank is a ditch measured by guess. The Assessors do not guess. They wait for the ebb.
+
+  Here the survey closes for this season. Every weir, ditch and sluice in the marsh has been measured at this low water and set down, and the Courts may proceed. The heron of Withy Reach stood on its weir the whole while and watched the Assessors at work, and was not measured, being a party, or a judge, or a heron, and the Assessors could not agree which.

@@ -1,0 +1,76 @@
+schema: 2
+id: the-searchers-journal-3
+kind: book
+status: draft
+title: "The Journal of Horion, Searcher in the River Provinces, Part III"
+spine: "SEARCHER"
+author: "Horion, searcher to the Censors’ storehouse"
+date: { year: 1158, display: "the river provinces, the autumn round of the 1,206th year of the Fire" }
+
+stratum: 4
+class: 9
+division: 45
+mark: HOR
+form: ""
+
+language: pyre-script
+physical:
+  dimensions_cm: [16, 11, 0.8]
+  mass_kg: 0.1
+  binding: "the third of three small journals of grey paper sewn into covers of grey canvas, like the copy of the Orders a searcher carries; less worn than the others, the dust only at the corners; SEARCHER stencilled in black on the front, with the book’s number; the canvas scorched black at the edges, the corners charred through and glowing, a thin smoke from each fold"
+  cover: "The last of three grey canvas journals, cleaner than its fellows, only its corners rubbed soft and dusty. SEARCHER is stencilled across the front in square black letters, with a number under it. The edges are scorched black, the corners have burned through to a red glow, and a thin smoke lifts from the fold and drifts sideways, as if there were a road wind still in it."
+  condition: worn
+  colour: "grey"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: hot
+    trigger: carry
+    ends: counter:douse
+    note: "Too hot to hold: the hand lets go at once, and it lies where it falls. Douse it, and it can be carried."
+yield: { read: 3, shelve: 1 }
+set: { id: the-searchers-journal, index: 3, of: 3 }
+room: ash-stack
+tells: [hot]
+
+text: |
+  **The Journal of Horion, Searcher to the Censors’ Storehouse.** The third book: the one thousand two hundred and sixth year of the Fire, the autumn round. The storehouse made no spring round this year, the cart having come back so light last autumn. There is one cart for the autumn, ours.
+
+  The month of the last figs. The orders were read aloud in the yard to the two of us and the mule, every order to its end, and the clerk gave us the copy to carry. Out with one cart, the mule who leans, and Herieus, who talks, and rides, and says this is the last round his knees will stand. He has said it before.
+
+  Upper Reed. Knocked at every door, and waited at each. The widow has gone to her son’s; her neighbour told us so, and that the son came with a cart of his own for her, and her bed, and her pots. At the other doors, nothing. A receipt at every door. Herieus talked to everybody, as if we had come for the news, and we had some.
+
+  Fig Landing. The boatman’s names are still chalked along the side of his ferry. He took us across and would not be paid, and Herieus did not talk to him about mules but about the boatman’s daughter, who is to be married in the dry season, and to whom. Nothing at Fig Landing for the cart.
+
+  Reed Ferry. The ferry-keeper’s wife met us with a bowl of barley water, as if she had been expecting us, and said that she had, the cart being the only thing on the road at this season. We gave her a receipt for nothing. She hung it on the nail by the door, where the others hang.
+
+  The mule has a name, which Herieus will not tell me. He says the storehouse gave him a number, and he will have none of it. I call him the mule, and he answers to either.
+
+  The hill road, the last house. The doorpost: the name, and the notches, and a new notch above the last, a hand higher. Herieus says the boy will be taller than me by next year. We did not see him; he was out with the goats. The house had nothing written in it, the mother said, and we believed her, and gave her a receipt.
+
+  We lay that night in the headman’s barn, the mule between us and the wind. Herieus talked until he slept, and then I heard him talk in his sleep, in the voice he uses to the mule. He seemed to be asking it to be patient.
+
+  The month of the dates, the villages of the near bank. Door by door. Nothing, nothing, a cup of water, nothing, a grandmother asleep in a doorway whom we did not wake, nothing. The cart is as light as when we set out, and the mule walks faster for it. Herieus says the mule thinks we have finished.
+
+  Palm Well. The well-woman asked whether the Throne still wants what people carry by heart. Herieus said the orders do not speak of that. She said, then we may be left alone? He said that he had not said that, and we drank her water, and she watched us drink it.
+
+  The ford, in rain. We waited under the willow for it to pass, and the mule leaned on the willow. Herieus said it was the first time the mule had picked a better thing to lean on than me. I said the willow had not been asked.
+
+  A boy at a roadside stall sold us figs and asked whether he might ride a mile on the cart. The orders do not speak of boys. He rode, and told us the names of the fields as we passed them, and got down at the bridge and thanked the mule.
+
+  Herieus asked me tonight whether I mind that we bring back so little. I said that the orders speak of what we find and not of what we bring. He said that was a clerk’s answer. I said it was, and that I would give it at my own table.
+
+  Upper Reed again, on the road home, for the bridge. The widow’s door was shut, and her neighbour had put a pot of red flowers on the step, which she said were for whoever came by. Herieus took one leaf for the cart, and the neighbour said a leaf was a fine thing to take, and was not writing.
+
+  The Marsh Gate. The school still shut, three years now, and the yard grown over. The neighbour who has the key gave us leave and came in with us. The benches stood against the walls. On the master’s table was a box, and in the box a child’s copybook, left when the school shut. The neighbour did not know whose.
+
+  I turned the leaves to see what it was. Letters, all of them, over and over, one line after another, a page after a page; the first lines bad, as a child’s are, and the last lines good. I gave the neighbour a receipt for it, and she put the receipt in the box where the copybook had lain, and shut it, and took the box home.
+
+  The road in, at the year’s end, with the river rising: through the lower town to the river gate. A searcher of the lower town, whose round is the streets, was waiting at the gate with nothing in his hands but a grocer’s tally he had taken down off a nail by a door that morning. He asked if he might put it in our cart. Herieus said there was room.
+
+  I did not read it. It was his, and then it was the cart’s. He laid it beside the copybook and walked with us as far as the storehouse, and said the lower town had nothing else this year, not a letter. Herieus told him about the boatman’s daughter, and he was glad to hear it.
+
+  The storehouse, the end of the round. One cart, ours, and nothing in it but the copybook and the tally. The clerk did not weigh the load. He wrote the two things in his book, by name, and called no porters, and carried them in himself, one in each hand. Herieus said he had seen this yard full of carts when he was a boy, and the mules shouting.
+
+  Handed in: the copybook, the tally, and this journal, which the clerk read at his table while we waited, as always. He gave it back to me with a receipt for its having been read, and said there would be no spring round. I asked what we should do in the spring. He said he would ask, and let us know.

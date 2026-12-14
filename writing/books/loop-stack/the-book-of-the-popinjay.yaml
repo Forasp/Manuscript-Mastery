@@ -1,0 +1,73 @@
+schema: 2
+id: the-book-of-the-popinjay
+kind: book
+status: draft
+title: "The Book of the Popinjay, the Shooting Company of Saint-Gervais"
+title_original: "Livre du papegai"
+spine: "PAPEGAI"
+author: "the Shooting Company of Saint-Gervais"
+date: { year: 1816, display: "Geneva, the Plainpalais, May 1816 (a late copy)" }
+
+stratum: 4
+class: 3
+division: 60
+mark: POP
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [22, 17, 1]
+  mass_kg: 0.15
+  binding: "a company’s book of eighteen quires in yellow paper boards, the year’s shoot written up by the company’s secretary with the members’ marks beside their names; each volume a quire, numbered at its head"
+  cover: "Yellow paper boards, faded at the spine and thumbed dark at the fore-corner, with a painted red-and-yellow bird on the front, wings spread, a little crooked on its perch; PAPEGAI painted above it in red. A rime of frost-white bloom lies thick along the edges and does not melt, even near a fire."
+  condition: worn
+  colour: "yellow"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: recursive
+    trigger: carry
+    ends: counter:fasten
+    note: "Put it down and it is back where you lifted it, on its mast. Fasten it, and it stays put."
+yield: { read: 3, shelve: 1 }
+room: loop-stack
+found_in: music-room
+tells: [recursive]
+
+text: |
+  *The Book of the Popinjay of the Shooting Company of Saint-Gervais. The shoot of 1816, written up by the secretary, as before.* The mast was raised on the Plainpalais on the eve of the shoot by the joiners of the company, and stayed up, which it does not always. A frost in the night, as there is every night this spring, and the grass white until the sun was well up.
+
+  The shoot is by the old rules of the company, which the secretary writes out each year because the book of rules was lost in a flood before his father’s time and has been kept by memory since. Each member has three bolts. The order is by age, the oldest first, and the bird must come down from the mast entire to count; a wing alone is a miss. The distance is the usual one, paced out from the foot of the mast by the standard-bearer, who has short legs and has never been argued with.
+
+  Present at the mast: the whole company, and half Saint-Gervais to watch. The bird new painted, red and yellow, as the first year. Old Chavaz the cobbler shot first, as the oldest, and missed, which he has not done in living memory, and living memory in Saint-Gervais is long.
+
+  The company numbers thirty-one this year. The standard-bearer is Léonard Ody, rope-maker; the drummer is a tailor and beats like one, in small even stitches; the two fifers are brothers from the rue des Étuves who have never once begun together. Of the thirty-one, nineteen shot, the rest being too old, too young, or too sensible. The fifes and drums stood by the mast and did what they do.
+
+  Chavaz has brought the bird down at the first shoot of every year of the return. He knows the bird, which is the same bird, painted the same, with the same soft place under the left wing where the joiner’s glue went thin. The sash is let out to his measure every year without anybody asking.
+
+  The bird itself is a lime-wood block carved by a joiner’s grandfather, red in the body and yellow in the wing, and it is painted afresh on the night before by the company’s youngest member. This year that was a tallow-chandler’s son of sixteen, who painted the beak a little too wide. The company said it gave the bird a look of surprise, and agreed that was the right look for a bird about to be shot at.
+
+  He missed with his first bolt, by a hand, wide to the left. He missed with his second, high, over the bird into the field. The third went so close under the left wing that the company let its breath out together, and touched nothing. Chavaz lowered his crossbow and said the light was bad. It was a good light.
+
+  On the bank the children sat along the field wall, and the butcher’s wife went among them with a basket of cold pies at a price that made the company look at the sky. When Chavaz lowered his crossbow there was a sound from the whole field, not a groan and not a cheer, the sound of three hundred people being very polite. The bird hung where it was, with its soft place under the left wing turned to nobody.
+
+  Of those who shot after Chavaz and before the end, Monsieur Rey the sexton put a bolt through the bird’s painted tail and was cheered as if it were a live bird, and the dyer Jacquet shot into the mast and took a splinter off it the size of a thumb, at which the joiners winced. A boy of twelve, who is let shoot once by custom, hit the mast as well, and was given a cake for his trouble. The company thinks it a fair custom, and the cake the better half of it.
+
+  The rest shot in order of age, and the bird took its knocks and stayed up. Then young Aimé Rosset, journeyman joiner of the rue des Corps-Saints, who has shot at the mast every year of the return and never touched it, and whose mother watches from the bank. Chavaz had stood beside him at the butts in April, talking about glue. Rosset brought the bird down with his third bolt, under the left wing.
+
+  Rosset king of the company for the year. The sash, let out for Chavaz, was taken in with pins. He was walked home through Saint-Gervais behind the fifes and drums, the fifes thin and high in the cold, the drums loud between the houses, and his mother walked beside the drums and would not be moved to the back.
+
+  The king’s privileges are three and have always been three: his name on the board in the company’s room, the first cup at the supper, and the right to be called Monsieur le Roi in the street by anyone who is not his mother. His mother, a laundress, did not weep. She told the standard-bearer firmly that her son had eaten nothing since six, and the standard-bearer took the hint and put a pie into the king’s hand.
+
+  Chavaz walked at the back with the secretary. He said a man may be king of Saint-Gervais as often as he likes, and he had liked it enough. He said his eye is the age it was the first year and his aim is not; but he would not say which of the two had missed.
+
+  The day itself was bright and cold, the grass that was white at dawn gone to wet by ten and to mud at noon where the crowd stood. It is the muddiest shoot since the secretary began to keep the book. Every boot on the Plainpalais came home carrying its own share of the field, and the joiners’ wives are said to have been seen at their doors with scrapers.
+
+  At the supper in the company’s room the king paid for nothing, which in a year of this price is a kingdom. Chavaz sat at the bottom of the table and showed the young man how to sit in the sash without creasing it. Rosset asked him why he had done it. Chavaz said the bird is the same bird every year, and there is no reason the king should be.
+
+  Six healths were drunk, in the order laid down: the city, the company, the king, the old king, the mast, and the joiners. The old king, being Chavaz, was asked to answer for himself and said that the less said the better, in a great many words. The mast was drunk standing, because the joiners said it had earned it.
+
+  On the Monday the joiners took the mast down and laid it in their yard in the rue des Corps-Saints, where the children measure themselves against it. The bird went back into its box on its bed of straw, the paint chipped a little at the beak and the left wing a little loose. It will keep till it is wanted.
+
+  Entered: king of the company for the year 1816, Aimé Rosset, journeyman joiner, his mark beside his name. Chavaz asks that it be minuted that he missed three times on purpose. The company has minuted it, does not believe a word of it, and has drunk his health.

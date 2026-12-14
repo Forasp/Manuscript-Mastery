@@ -1,0 +1,55 @@
+schema: 2
+id: a-lantern-for-the-honest
+kind: book
+status: draft
+title: "A Lamp for the Honest"
+spine: "A LAMP FOR THE HONEST"
+author: "the Cynics of the Lamp Road"
+date: { year: null, display: "the Lamp Road, in the three-hundredth year of walking" }
+
+stratum: 1
+class: 1
+division: 20
+mark: LAM
+form: ""
+
+language: lamp-road-cant
+physical:
+  dimensions_cm: [16, 11, 1.5]
+  mass_kg: 0.2
+  binding: "thin boards of smoke-darkened olive wood, sewn on two thongs, with a little brass lamp let into the front board; the brass and the tooled flame shift colour in candlelight"
+  cover: "Small, plain boards of olive wood blackened by years of lamp-smoke, worn pale where a thumb would hold them. Set into the centre of the front board is a tiny brass oil-lamp no bigger than a fingernail, and above its spout a tooled flame in gilt that seems to flicker under a moving candle. No title on the board; the edges of the leaves are greyed with road dust."
+  condition: worn
+  colour: "smoke black"
+
+length: excerpt
+yield: { read: 1, shelve: 1 }
+room: long-stair
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  *The rule of the Lamp Road, as its walkers keep it.*
+
+  Own a lamp, a cloak and a bowl. Keep the lamp lit at noon, so that people will ask why.
+
+  When they ask, tell them: we are looking for one honest reader. An honest reader is one who reads to the end what they did not want to read, and does not say they have read what they have not.
+
+  *Of the cloak.* The cloak has no pockets, and that is the whole of its teaching. A walker with no pockets cannot be bribed with anything smaller than an armful, and in three hundred years the Road has met very few armfuls. When a walker is given a coat with pockets, the pockets are sewn shut, and the thread is kept to mend the cloak.
+
+  *Of the bowl.* The bowl is for what is given and for what is thrown. Take the coin and the crust with equal thanks; take the insult too, and empty it out at the next well, where the water will make no remark. A walker who cannot tell his bowl from his pride is sent back to the first town and told to begin again with a smaller bowl.
+
+  *Of the keeping of the lamp.* The oil is bought, never begged, so that no one can say the Road lives on other men’s light. Trim the wick at dusk and again at noon, for the noon flame must be as good as the midnight one. A lamp that smokes has been lit in a temper; put it out, and sit beside it until it is sorry.
+
+  *Of the questions.* Walkers are asked three things in every town: why the lamp, whether it is for sale, and whether it is a trick. Answer the first truly, the second with a no, and the third by lighting your neighbour’s lamp from yours. The Road has never yet been asked a fourth.
+
+  *Of the honest and the rest.* Do not call a man dishonest; say only that you have not found him yet. A baker who short-weights his loaf on Monday may read a whole book on Tuesday, and the Road has walked a week out of its way for such a baker. We keep a list of the towns in which we were wrong, and it is longer than the list of the towns in which we were right.
+
+  Walk until you find one. We walked three hundred years, through every city that has a road, and out the far side into a country white as an unwritten page. There was a door. Inside, someone was reading by an ordinary lamp at midday, because there was no day there to read by.
+
+  We asked what the book was about. The reader said, “I don’t know yet. I’m not at the end.”
+
+  So we put out our lamps.
+
+  Since that day the rule has had one more line. Light the lamp again on leaving a door, for the road beyond is not white, and the walkers behind you will want to see your tracks. We do not say what we learned in the long room. We say only that the reader there did not look up when we came in, and that we thought the better of ourselves for it.
+
+  When a walker dies on the road, the lamp is left burning at his head until the oil is out, and the cloak and the bowl go to the next who asks. The oil is not refilled. Whoever comes to the place afterward may read by what is left, and the Road counts that among its readings.

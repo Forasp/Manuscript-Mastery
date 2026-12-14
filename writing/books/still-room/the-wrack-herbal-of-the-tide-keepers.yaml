@@ -1,0 +1,74 @@
+schema: 2
+id: the-wrack-herbal-of-the-tide-keepers
+kind: book
+status: draft
+title: "The Wrack-Herbal of the Tide-Keepers: Simples between the Marks"
+spine: "WRACK-HERBAL"
+author: "the Tide-Keepers of the Long Strand"
+date: { year: null, display: "the flats below the Long Strand, gathered between tides" }
+
+stratum: 1
+class: 6
+division: 20
+mark: WRA
+form: ""
+
+language: tide-speech
+physical:
+  dimensions_cm: [16, 11, 1.3]
+  mass_kg: 0.22
+  binding: "nineteen books in boards covered with dried kelp lacquered a dark green-brown, the gilt tide-script running out and back along the line in candlelight; WRACK-HERBAL in gilt, and the part numeral in roman on a small shell plate at the head of the spine"
+  cover: "Boards covered in broad strips of dried kelp, laid edge to edge and lacquered until they shine a deep wet green-brown, like weed on a rock at the ebb. A faint white bloom of salt has come up along the seams. The gilt lettering on the front runs out along its line and back again as the light moves, never quite where the eye left it. At the head of the spine, a small pale plate of shell."
+  condition: worn
+  colour: "kelp green-brown"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: still-room
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  *The Wrack-Herbal of the Tide-Keepers, of what grows between the marks and what the tide brings in, with what each is good for. Ruled at low water, and so binding.* Whatever is gathered by this book is lent, like everything on the flats, and the tide may ask for it back at the second ebb.
+
+  Samphire, on the mud between the first post and the second, where the spring flood covers it and the neap does not. Pick it at the ebb with the tide’s leave, which it gives by going out. Boil it, or eat it raw for a sore mouth. Do not take the root. The tide planted it, and the tide will want to know.
+
+  Dulse, the red weed, on the stones below the third post, gathered by cocklers in pairs, as everything past the third is. Dry it on the roof. A strip chewed is good for a long walk and a poor appetite, and a child who will not eat will eat dulse, if told it is not for children.
+
+  Pearl-moss, the small curled weed that holds to the stones below the third post, gathered in pairs, as everything past the third is. Boiled it gives a jelly, and the jelly is for a chest that rattles. It is the one simple in this book that the Tide-Keepers will not call a food, though the Wrens eat it and the Lunes eat it in the dark. The tide has never remarked on it.
+
+  Oarweed, the long brown fronds, cast up on the stones after a great ebb. Laid cool on a sprained ankle, it holds the swelling down, and is bound with a strip of itself. A cocklers’ child who twists a foot on the flats is carried home on a back and put to bed with a weed around it. The Hallows say this is the first thing a Hallow learns, and the Hallows will say anything.
+
+  Sea-beet, on the line where the land stops and the tide begins, half the land’s and half the tide’s. The leaves boiled for the hungry month, when the winter store is low and the first lambs are not yet eating. It may be cut from the land side without asking. The tide has never claimed it, and the Keepers have never asked whether this is generosity or carelessness.
+
+  ---
+
+  Bladderwrack, everywhere, and nobody’s in particular, since the sea leaves more of it than anyone could claim. Laid hot on a stiff knee, it eases. Dug into a garden, it feeds. Burned, it gives an ash the Marrows say is good for the throat and the Hallows say is good for scouring pots, and both families use it for both.
+
+  The law of the second ebb. Whatever is cut and left lying is the cutter’s for two ebbs. If it is not carried above the wrack-line by the second, the tide takes it back, and is in the right. A Gannet who cut a whole bed of dulse and went to a wedding came back to clean stones. The Tide-Keepers ruled for the tide.
+
+  Sea-kale, on the shingle above the wrack-line, which the tide reaches only at the floods of the great ebbs. It is the one plant in this book that is wholly the land’s. Blanch it under a heap of weed in spring and cut the white shoots for a spring sickness. The tide has never asked after it, and nobody mentions it in the tide’s hearing.
+
+  ---
+
+  Sea-holly, in the dunes. Its root, candied, is the Strand’s sweetmeat, and is said to keep the old young, which it does not. It keeps them cheerful. The root is the land’s, but the seed blows down onto the flats, and what comes up below the wrack-line is the tide’s, and is left there.
+
+  Wreck-moss, soft and green, that grows only on the timbers of wrecks, and best on the oldest. Laid on a cut or a graze under a clean rag, it helps it close clean. It may be taken from a wreck only with the leave of the family on whose side of the post it lies, and the Tide-Keepers keep the list.
+
+  A case. Ebbe Marrow took moss off the old wreck by the fourth post without asking, for a cut on his hand, and the hand healed, and the Gannets said the healing was theirs, the wreck lying on their side of the post. The ruling: the moss to Marrow, the healing to the Gannets, and the scar to Marrow, to be shown to any Gannet who asks.
+
+  Sea-purslane, grey and thick-leaved, along the creeks that drain the flats, which are the tide’s own roads and are not walked on without leave. A salt green for the table, and a poor one, but it comes in the lean part of the year. Pick from the bank and never from the creek. A Wren who picked from the creek with her feet in the water was ruled to have been on the tide’s road without leave, and fined a basket of cockles, which she paid.
+
+  Scurvy-grass, in the saltings above the wrack-line, small white flowers in spring and a leaf as hot as mustard. The leaf eaten raw at the end of winter, for sore gums and a tired mouth. The Wrens take it with oatmeal, the Marrows alone and with a face, and the children dare each other to chew it. It is the first green thing on the Strand, and is greeted accordingly.
+
+  ---
+
+  Laver, the thin purple weed of the rocks, boiled half a day until it is black and soft, and fried by the Wrens in oatmeal. It is good for nothing in particular except the morning after a feast, when it is good for everything. The Lunes eat it alone. The others eat it with the Lunes looking on, which spoils it a little.
+
+  A ruling at the third post. Two cocklers, a Wren and a Hallow, going out in a pair as the rule requires, fell to quarrelling over a bed of pearl-moss each said she had seen first, and each cut a half. The Tide-Keepers ruled that the bed was the tide’s until it was carried above the wrack-line, and that whoever carried the larger half to the line first should have both. They carried them together, which was not the ruling, and nobody was able to say who had won.
+
+  The green hair that grows on the four posts is not gathered. It is the posts’ own, and the posts are the Keepers’, and the Keepers do not eat what the posts grow. It is said to be bitter, and sometimes a child tries it and says so. The tide is the post’s neighbour, and has never been seen to take it either, which may mean that the hair is no one’s, and that is a hard thing to rule on.
+
+  What the tide brings in from elsewhere is not in this herbal, though it brings plenty: seeds of no plant on the Strand, a nut as large as a fist that rattles, a root that smells like a chest of linen. These go on the high post for the one who will come looking. Nobody plants them. That has been argued at low water for generations.
+
+  The last ruling of the herbal, given at a great ebb: every simple in this book is to be gathered by hand, by daylight, a little at a time, and none sold past the Strand. The tide keeps no accounts, and neither should a herbal. Gather what you need and leave the rest where it grew. The tide knows the way back to it.

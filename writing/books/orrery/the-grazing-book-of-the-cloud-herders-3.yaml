@@ -1,0 +1,75 @@
+schema: 2
+id: the-grazing-book-of-the-cloud-herders-3
+kind: book
+status: draft
+title: "The Grazing-Book of the Cloud-Herders, Part III"
+spine: "GRAZING-BOOK"
+author: "the Cloud-Herders’ Guild"
+date: { year: null, display: "the high pastures, in the year the Guild was granted the weather" }
+
+stratum: 1
+class: 5
+division: 70
+mark: GRA
+form: ""
+
+language: cloud-tongue
+physical:
+  dimensions_cm: [21, 21, 2.5]
+  mass_kg: 0.45
+  binding: "a square book in boards covered with grey felted fleece, soft and slightly damp to the touch, sewn on plaited grass cord; the tunes of the herding written along the leaves as rising and falling lines in gilt that drifts like weather in candlelight; GRAZING-BOOK in gilt, and the volume numeral (III.1 to III.18) in roman on a small horn plate at the head of the spine"
+  cover: "A square book in grey felted fleece gone darker and heavier than the other two, with a bloom of white at the edges like frost on a wall-top. The long gilt line across the front runs low this time and almost level, lying along the foot of the board like a herd bedded down in a valley, and in candlelight it stirs only a little, as if asleep. GRAZING-BOOK in small gilt capitals above it, and a horn plate at the head of the spine with the volume numeral."
+  condition: worn
+  colour: "slate grey"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-grazing-book-of-the-cloud-herders, index: 3, of: 3 }
+room: orrery
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  *The third book: the Autumn Fold and the Winter Pens.* The herds were brought in from the Long pasture to the fold above the gate on the first cold evening, on the Calling, and counted at the fold: fourteen, small and pleased with themselves. A herd folded is always more and smaller. Nobody minds.
+
+  Autumn grazing is the richest of the year. The becks are full, the bracken wet to the root, and the bogs give up their damp at every hour. The herd grazes heavy and low, and does not go up the hill if it can help it. By the second week the fog season had begun, and the herders went about with bells.
+
+  The Calling is played at the gate each evening of the first week, and the herd comes down to it in strings, the late ones last, with a tail of mist behind them like children who have been told to hurry. Rook counts them in. The count is fourteen on the first night and fourteen on the second, and on the third it is fourteen and a half, which the reeve will not hear of. We have written down fourteen, and one of them unsure.
+
+  The valley wants rain on the stubble after the plough, and not before. The Moot sends the ploughing-days on a board, in straight lines, and each evening after a field is ploughed the herder brings a small one down at dusk on the Resting and lets it lie over the furrows all night. The reeve says a field rained on in the dark is still a field.
+
+  The ploughing-board went up on the Guild-house door on the first of the month, in the Moot’s straight hand: Home Close on the Monday, the Bent Field on the Tuesday, and so on down the week. The herder does what the board says, and the herd does not always follow, and the Moot is told at the gate in the evening that Tuesday was a day late. The Moot writes that the herd is late. We write that the weather was late, and that the herd was on time.
+
+  ---
+
+  A fog lay in the fold three days and would not be counted, because it was the herd and the fold and the herders all at once. Ash and Rook walked into one another twice. The dog found everybody. On the fourth morning it lifted, and the herd was where it had been, and the dog was given the count to keep.
+
+  The fog bells are hung at the fold on the first morning of the season, the small ones low and the great one at the gate, and the herders learn one another by their ringing. Ash’s is flat. Rook’s rings twice for each step. It is said that a herder who has been through three fog seasons can tell by the bell not only who it is, but whether he has had his breakfast.
+
+  The going-down. In the last week of the leaf-fall the herds were taken down the hill road to the winter pens in the valley’s lee, under the crag, where the wind cannot come. The pens are dry walls, old and wide. The herd lies down in them low and grey, and stays there until the thaw.
+
+  At the head of the hill road is a stone with a hollow in it, where the herder sets down the pipe for a moment before the descent, and where the water stands even in a dry fortnight. The herders have always drunk from it. Some hold that the herd drinks from it too, at night. Nobody has seen it. The Moot has asked whether the stone is the Guild’s or the valley’s, and has been told that it is the hill’s.
+
+  The valley calls it fog, and complains of it from the first week. We call it the herd asleep. In the pens a herd snows a little, slowly, which is its sleep, and the snow lies on the high pastures and comes down the becks in spring. The Moot has written that it would like the snow without the fog. We have written that so would the herd.
+
+  The pens are named by the older herders, and not by the book: the Low Pen, the Dry Pen, and the Pen the Wind Got Into, which it did, once. The herd goes to the pen it likes and not to the pen it is sent to, and the book records the pen it went to. By midwinter the herd is in the same three pens as every year, and the book agrees with it.
+
+  ---
+
+  The reckoning at the gate, at midwinter, with the valley folk standing by in their coats, with their hay-rakes, though there is no hay. The Guild read out its fields, rained on and measured with the stick: Mill Close, Long Acre twice, the stubble of six fields after the plough, and the Bent Field, by the lamb that went to the wedding.
+
+  Then the Moot read out what it was owed, in straight lines: for the wedding, a cake; for the beans in Long Acre, very nearly; for the fog in the pens, a market day lost in the first week, and a cart that went into the beck. We answered each in turn. The wedding was a field. Nearly is not a field. The cart was the carter’s.
+
+  The balance stood to the Guild by three fields, which the Moot paid in hay for the ewes. The Guild paid for the cake in cheese, of its own accord, being sorry about the cake. Both sides wrote down that the other had been unreasonable, which is the custom, and went home to their fires.
+
+  The reeve of the Moot, who is a careful man, asked to be shown the Guild’s own stick, which is not his. We showed him the stick. It was a stick. He asked how a field rained on is read from it, and the herder who keeps it said that you lay it in the furrow and see how much of it is wet. The reeve wrote that down, and has not asked again.
+
+  ---
+
+  Midwinter in the pens. The shortest days, and the herder alone with the herd under the crag, playing the Resting at dusk until it is not being played. The herd does not answer the Resting. It only lies lower. A herder learns to hear the difference between a herd that is listening and one that is asleep. It is very small.
+
+  The oldest herder came down from the Guild-house in the frost to hear the Resting played in the pens. She stood a long time by the wall and said the herd was smaller than last winter, and that so was she, and that both would do. Then she went back up the hill road before dark, slowly, and would not be helped.
+
+  Snow came to the pens in the second week after midwinter and lay a hand deep on the dry walls. The herders took turns to sit by the lowest pen with a lantern, which the herd did not need and the herders did. The Resting was not played. It seemed unkind to play a tune to a thing that was getting on so quietly with being quiet.
+
+  At the thaw the book is closed and carried up to the Guild-house, and the spring herder begins a new one, dry. Counted at the pens on the last night: a herd. We did not ask it the number. It was asleep, and the valley was asleep, and it seemed a poor time to start an argument with either.

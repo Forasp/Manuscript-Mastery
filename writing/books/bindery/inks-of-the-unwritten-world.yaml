@@ -1,0 +1,52 @@
+schema: 2
+id: inks-of-the-unwritten-world
+kind: book
+status: checked
+title: "Inks of the Unwritten World"
+spine: "INKS"
+author: "Anonymous"
+date: { year: null, display: "the ink-house below the bell-tower, while the sea was still below the walls" }
+
+stratum: 1
+class: 6
+division: 72
+mark: INK
+form: ""
+
+language: drowned-tongue
+physical:
+  dimensions_cm: [20, 14, 2.5]
+  mass_kg: 0.4
+  binding: "sharkskin over thin boards of driftwood, sewn on three cords of twisted kelp-fibre; edges stained black"
+  cover: "Grey-green sharkskin with a fine grain like wet sand, scuffed pale at the corners. In the centre, a gilt roundel of a cuttlefish whose tentacles seem to curl and uncurl as candlelight moves across them. Three ink fingerprints sit on the lower edge of the cover: one brown-black, one deep blue-black, and one a black so complete it seems to have no surface at all. The fore-edge is stained solid black."
+  condition: sound
+  colour: "sea-grey"
+
+length: excerpt
+effects: []
+yield: { read: 1, shelve: 1 }
+room: bindery
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  Three blacks, as made in the ink-house below the bell-tower, for the copyists.
+
+  Of the house. The ink-house stands below the bell-tower on the north side, where the noon light does not come in at the door and fade the pots. Its floor is slate, so that a spill may be wiped, and its roof is low, so that the damp of the harbour hangs under it and not on the page. Burn no oil in it. A copyist who wants a lamp may sit at the door.
+
+  Of the pen. Cut it from the long feather of the harbour goose, the third from the tip, in the dark of the moon, when the quill is hard. Cut the slit with one stroke and the nib with two, and no more. A pen cut by a worried hand writes worried letters, and the ink will remember them for a year. Keep one pen to one black, and do not lend it.
+
+  Of the pots. Keep each black in its own pot of grey clay, stoppered with a wad of linen and sealed with wax, and mark it with a scratch on the shoulder, not with a word, for a word may be read by the wrong eye. Never dip a pen from one pot into another, nor let the apprentices do it for play. Blacks mixed in a hurry are never forgiven, by the page or by the master.
+
+  **The sea-black.** On the slack tide the cuttlefish of the world-sea rises to look at the boats. Ask it for a cupful; its sac is the size of a cistern. Dry the ink on slate and grind it with rainwater and gum. It writes brown and smells of the deep for a year.
+
+  **The remembering gall.** Take nine galls from the oak above the harbour before the wasp has left them, and thank the tree, which remembers. Steep three days in rainwater; add green vitriol and gum. It goes on pale and blackens overnight. Wash the leaf, and the page still remembers.
+
+  Of the oak. It stands above the harbour on the north side of the stair, older than the walls, and is not to be struck, climbed or sworn at. Take galls only from the lower boughs, and only what comes into the hand. Leave a handful in the grass for the wasps, who were there first. The year you forget, the oak will remember, and the galls will be small.
+
+  **The first soot.** Scrape it from the vault of the old lamp-house, where a lamp burned before there was a sun. Keep it for words that must be read in the dark.
+
+  Of the lamp-house. It stands behind the bell-tower with its door nailed shut and its vault black to the springing. Nobody has lit a lamp in it in living memory, and nobody says whose lamp it was. Go in by daylight, with a horn spoon and a clean cloth, and do not whistle. What is scraped from the vault is lighter than it looks.
+
+  Of the copyists. A copyist begins to write when the bell has rung the hour and not before, and stops when it rings again, for the bell is the master of every hand in the house. If a line is not finished when it rings, leave it unfinished and finish it in the morning in the same black. The page will show where you waited. It is the habit of this house that the page should show.
+
+  Of what to write. Write nothing in these blacks that you would be ashamed to hear read aloud in the harbour at low tide. What is written in them stays. Let the proud copy proverbs and the sad copy accounts, and let the one who cannot decide copy the tide-tables, which have never done any harm. Wash your hands, thank the house, and go out by the north door.

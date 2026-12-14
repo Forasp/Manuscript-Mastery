@@ -1,0 +1,85 @@
+schema: 2
+id: the-ice-book-of-a-guide-of-chamonix
+kind: book
+status: draft
+title: "The Ice-Book of Jean-Michel Tissay, Guide, of the Valley of Chamonix"
+title_original: "Livre des glaces de Jean-Michel Tissay"
+spine: "GLACE"
+author: "Jean-Michel Tissay, guide"
+date: { year: 1816, display: "Chamonix, in the Duchy of Savoy, 1816 (a later copy)" }
+
+stratum: 4
+class: 5
+division: 80
+mark: TIS
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [15, 10, 2]
+  mass_kg: 0.18
+  binding: "a guide’s notebook of twenty-four quires in a cover of grey sheepskin, the wool side in, with a leather loop at the spine for hanging it from a belt; each volume a quire, numbered at its head (Quire 1 to Quire 24)"
+  cover: "A stubby notebook in grey sheepskin, the wool inside and matted flat, the leather outside scuffed white at the corners by rock. GLACE is burnt into the front in rough capitals, as with a hot nail. A leather loop at the spine, stretched and shiny from a belt. A rime of frost-white bloom along the edges that does not melt, as if the book had been carried on the ice and never quite brought down."
+  condition: worn
+  colour: "grey"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: recursive
+    trigger: carry
+    ends: counter:fasten
+    note: "Put it down and it is back where you lifted it, as the ice is every January. Fasten it, and it stays put."
+yield: { read: 3, shelve: 1 }
+room: loop-stack
+found_in: tablet-vault
+tells: [recursive]
+
+text: |
+  *January.* To the foot of the Bois with the stake, through snow to the knee. Sixty-four paces from the Burnets’ woodshed. Sixty-four, as every January: the ice is back where it lay on the first morning, and the meadow it ate last year is meadow again under the snow. Old Burnet came out to watch me count, and said the number with me.
+
+  *January, later.* A fine day, and a hard one: the snow squeaks underfoot like a fiddle-string. I went up again to the foot of the Bois, because on such days the ice shows blue in its cracks, and Madame Burnet had asked whether the blue is deeper than last year. It is not. Sixty-three paces, one pace gained on the ice since the first morning, and she nodded as one who has been told the price of candles.
+
+  *February.* Up on snowshoes. The Arveyron comes out from under the ice through its ice cave, small and quiet in winter, and the cave is lower than the travellers’ pictures make it. Sixty-one paces. The ice creaks at night now, the hamlet says, like a loaded cart on a frozen road.
+
+  *Mid-February.* To Argentière on an errand for the curé, along the frozen road, with the people there asking whether the folk of the Bois are anxious yet. I said they are anxious in the right months. At the cave the Arveyron comes out thin as a thread and brown. Sixty paces from the woodshed when I passed on the way home, and old Burnet’s dog came out and walked the last ten with me, as if to check my count.
+
+  *March.* Avalanches loud all week off the Brévent side, and nobody under them, for everybody knows the days. The hay is nearly gone in every barn in the valley, and men are taking their cows down to the fair at Sallanches to sell. Fifty-six paces.
+
+  *Late March.* The inn has a rumour that gentlemen in Geneva mean the Montanvert in the summer. I said they may mean it. The guides oil their boots and mend their alpenstocks against the day. Fifty-four paces, and the sun now reaches the face of the ice by ten, so that it drips from noon, and the children of the Bois hold up their hands under it for the cold of it.
+
+  *April.* Snow still on the meadows. The children of Les Bois go up and throw stones at the face of the ice, as children have always done, and it pays them no attention. Fifty-two paces. I measure the same, and write it the same, and my wife says I visit the ice as other men visit a cousin.
+
+  *April, the second week.* Mud, melt and noise. A small avalanche came down off the Brévent side across the path, with nobody under it, for the hamlet knows the days, and I cut steps over it for the cows. Forty-eight paces. The Burnets’ girl asked why the ice does not stop in spring, as everything else does. I told her it is not that sort of a thing.
+
+  *May.* No travellers. The road up from Geneva is mud to the knee below Servoz. Sowed my barley in the strip by the house, though it will not ripen, because my wife will not have the field look idle while the neighbours’ fields are sown. Snow on the barley a week after. Forty-five paces.
+
+  *Late May.* The first goats are up the meadow, and the ice has left a ridge of black earth and pebbles at its foot, ploughed up like a field by an angry man. Forty-three paces. Old Burnet has planted beans in the lee of the woodshed, where the ice will not come, he says, until August, and he says it as if that were a long time for a bean.
+
+  *1 June.* To the foot of the Bois with the stake. Forty-two paces from the Burnets’ woodshed. The ice has eaten another three paces of the meadow. It ate three paces on this day the year before, and the year before that. It is a punctual animal, the ice, and it does not hurry.
+
+  *June.* Snow down to the larches at midsummer. Two gentlemen from Geneva wanted the Montanvert. I took them up, and the cloud was thick, and I told them it would clear before noon, and it did. They asked how I knew. I said I had a feeling for it, and that is true, in its way.
+
+  *June, later.* Forty paces. Rain on the ice, and in the night a great crack opened above the cave with a noise like a door slammed in an empty house. The hamlet woke, listened, and turned over. In the morning there was a new green-white seam in the face, and the children went up to look and were called back, which is how a hamlet does a thing it has done before.
+
+  *July.* Snow on every pass. A lady and her brother wanted to cross the Col de Balme to Martigny. I said the snow would be to the waist at the top, and it was, and we came back down the way we went. She was cross with the weather, and then with me, and then sorry, and gave me a good tip.
+
+  *July, later.* Thirty-eight paces. In one of the middle years I drove the stake ten paces back up the meadow, as if the ice would stop where a man told it. It came down the same paces as ever, and took the stake under, and I cut another. The Burnets did not laugh at me, which was kind.
+
+  *August.* Rain. The Arveyron in flood and brown with grit. Thirty-four paces, and the ice is on the Burnets’ upper meadow, where the grass stands uncut. They cut what they could in July, early, before it was ready. They know which strip the ice will have by the middle of August, and leave it.
+
+  *August, later.* Thirty-two paces. A gentleman from the lowlands asked whether the glacier was safe to walk on, and I said that it is never safe, only usual, and took him as far as the first big seam in the ice and no further. He was well pleased with a thing he had never seen before and wished to see again. I said he would, and he laughed, and tipped me.
+
+  *September.* Snow early on the Montanvert. Day after day with no travellers, and the guides sit on the bench outside the inn with their alpenstocks between their knees and tell the weather to each other. I cut a new alpenstock of ash. Thirty-one paces.
+
+  *September, later.* Thirty paces. The first snow came to the Brévent in the night, and by the day the valley looked as if a cloth had been put over it. The old men on the bench say they have never seen the like, and then each says, looking at the next, that he has. My wife says the ice has never lied to anybody, which makes it better company than most of the valley.
+
+  *October.* The Burnets carried their wood out of the shed to the lower barn, every log, as they do every October, and I helped them. Twenty-nine paces. Old Burnet says the shed has been in danger longer than I have been a guide. I said it has never been taken. He said, not yet, and laughed.
+
+  *November.* Cold and still. The ice moves slower in the cold. Twenty-eight paces. At night it grinds and talks to itself up there, and the dogs of Les Bois answer it. The hamlet sleeps all the same. It has heard this before.
+
+  *November, later.* Twenty-eight paces, and no nearer than it ever comes. The Burnets have put a new roof-board on the lower barn where the snow will lie heaviest, and I carried the boards up from the saw-pit at Les Pèlerins. The hamlet is quieter than it was in the spring, the way a house is quieter when the guests have said their say. In the evening I took the stake from its corner and stood it by the door for January, where it stands every year.
+
+  *December.* Twenty-six paces from the woodshed, and it will come no nearer this year. It never does. The Burnets’ shed has stood every year of the return, with the ice at its back like a cow at a gate, and the wood safe in the lower barn.
+
+  *December, later.* I have come to think well of the ice. It keeps its appointments, it does not pretend to be surprised, and it does not ask me to be. In January I shall carry the stake up again on the first fine day, sixty-four paces off, and old Burnet will count with me.

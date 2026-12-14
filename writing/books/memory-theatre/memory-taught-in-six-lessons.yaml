@@ -1,0 +1,74 @@
+schema: 2
+id: memory-taught-in-six-lessons
+kind: book
+status: draft
+title: "Memory Taught in Six Lessons: the Prospectus of Professor Kellaway, with the Complaints of One Who Paid for It"
+spine: "MEMORY"
+author: "Herbert Mudge, clerk to a firm of wharfingers, of Islington"
+date: { year: 1888, display: "London, 1888" }
+
+stratum: 0
+class: 1
+division: 40
+mark: MUD
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [18, 12, 0.8]
+  mass_kg: 0.12
+  binding: "nineteen slim books in limp mustard-yellow paper covers printed in red with a bearded profile and the word MEMORY, stapled through the fold, the covers foxed and one torn at the fold; MEMORY in red on the spine, and the part numeral in roman on a small plate at the head of the spine"
+  cover: "Cheap limp paper of a strong mustard yellow, foxed with small brown spots, printed in red ink: a bearded gentleman in profile, chin raised, gazing at nothing in particular, and above him MEMORY in fat red capitals with a shadow. Beneath, in smaller type: Taught in Six Lessons. Answered in Six More. One cover is split along the fold and held with a strip of brown gummed paper."
+  condition: worn
+  colour: "mustard yellow"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: memory-theatre
+tells: [imprint-checks]
+
+text: |
+  *The prospectus of Professor A. Kellaway, “the Only Infallible System”, quoted lesson by lesson, with what came of each; for the warning of clerks.* I paid two guineas by postal order for six lessons, which came one a week in a buff envelope, with letters of thanks from Mr Pobjoy of Leeds, who now carries the whole Midland time-table in his head. I wrote to Mr Pobjoy. His address is a coal-yard.
+
+  > *Lesson the First. Of Attention, the Mother of Memory.* “Nothing is forgotten that was ever truly noticed. Look at the thing; say within yourself, I notice this; and it is yours for ever.”
+
+  I noticed my umbrella on the Tuesday, in the rack of the Islington omnibus. I said within myself, I notice this. I noticed it very thoroughly all the way to the Borough, and got down, and left it. I can describe it to this day: black silk, a cane handle, a mend near the ferrule. It is mine for ever. It is also the London General Omnibus Company’s.
+
+  I called at the Company’s yard to claim it, and the foreman asked me to describe it. I did so, with some warmth, for a quarter of an hour. He said it was the most complete description he had ever had from a gentleman, that it was a pity it matched nothing in the cupboard, and that I should call again on Thursday.
+
+  ---
+
+  > *Lesson the Second. Of the Linking of Ideas.* “Bind each thing to the next by a picture, the more absurd the better: the mind delights in nonsense and will not let it go. Twenty articles so bound may be carried without the smallest effort.”
+
+  This one worked, and I give the Professor his due. I bound the week’s washing: the collar choking the shirt, the shirt wearing a nightcap, the nightcap full of handkerchiefs like a nest of mice. My wife read from the laundry-book, and I gave her the lot before she reached the foot of the page. She says she has never been so unsettled at a breakfast.
+
+  There were other letters of thanks in the first envelope, and I have written to some of them as well. Mrs Gaunt of Cheltenham, who could say the whole of the Athanasian Creed backwards and did so to her lodgers, has removed to Boulogne and does not answer. Mr Tuttle of Reading, whom the System raised from the counter to the counting-house, is unknown at both. I begin to think the System’s chief effect is upon the postmen.
+
+  > *Lesson the Third. Of Commissions.* “Never again forget an errand, however small. To remember a pound of cheese, picture it in a cabman’s hat, singing.”
+
+  ---
+
+  I pictured it, as directed, all down the Essex Road. I remembered the cabman, the hat and the singing, and came home with a cab-whistle, the picture having taken hold at the wrong end. We had no cheese. We had, on the Sunday, a great many cabs. My wife has the Professor’s address. So have I.
+
+  My wife says the cab-whistle is the most useful thing the System has put into the house, as it calls the children in from the street. We blow it on Sundays. The neighbours have complained, and I have given them the Professor’s address too.
+
+  *Lesson the Fourth, Of Reading,* promises that the student need read nothing twice. I read the *Shipping and Mercantile Gazette* once, with the whole force of Lesson the First, every morning for a week. At the end of it I could tell my chief clerk that the barque *Alethea* was in from Riga with deals, which he knew, and nothing else whatever, which he also knew.
+
+  The Professor’s promise holds, and I will say that for it. I have read nothing twice since, and have been very slow to begin anything once. My chief clerk says he would be obliged if I would read the bills of lading a first time, on the grounds that he is paying me to.
+
+  > *Lesson the Fifth. Of Business.* “Apply the System to your ledgers and your employer will think you a prodigy. The day’s consignments may be carried home in the head without a scrap of paper.”
+
+  ---
+
+  Here the System and I parted. I bound the morning’s consignments like the washing: the hogshead of tallow in a bonnet, the bonnet full of jute, the jute riding a cask of currants. By three the wharf had sent forty more, and the pictures had got into one another like dogs at a fair. My employer did not think me a prodigy. He sent me home early, kindly, and told me to lie down.
+
+  I wrote to the Professor about the consignments, from my own house, in my own hand. A printed card came back by return, which is more than the guarantee did, and said that failures in business arise from insufficient absurdity in the pictures. I drew him a hogshead in a bonnet on the back of it, as a specimen, and posted it to the Strand. I have had no answer.
+
+  The sixth envelope held a pamphlet as well, *Hints for the Examination of the Memory by Friends at Table*, to be used after supper upon a husband. I gave it to my wife, who is a practical woman, and she examined me on the Friday after dinner. She asked where I had put the pamphlet, and I was able to tell her to the inch. She says that this proves the System had nothing to do with it.
+
+  On the omnibus I fell into talk with a draper’s assistant of the Caledonian Road, who had paid the same two guineas and had the same envelopes. His testimonial was from a Mr Pobjoy, but a Mr Pobjoy of Bristol, whose address was a laundry. We compared lessons. His washing had gone as well as mine and he had lost a great deal less of it, and he held the umbrella to be the Professor’s only fault.
+
+  > *Lesson the Sixth, and Last. Of the Guarantee.* “Should the student not possess, after six lessons, a memory the envy of his acquaintance, the fee will be cheerfully returned on application to the Professor at 18 Agar Street, Strand.”
+
+  I applied three times. The first letter came back marked Gone Away; the second, Not Known. The third was answered by a man at that address who sells corn-plasters, and is no professor. I have not had my two guineas. But I have Agar Street, Strand, on the stairs and at three in the morning. It is the one thing the System ever taught me, and it was printed on the envelope.

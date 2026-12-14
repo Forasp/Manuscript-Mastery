@@ -1,0 +1,57 @@
+schema: 2
+id: a-dissent-from-the-number-of-worlds
+kind: book
+status: draft
+title: "A Dissent from the Number of Worlds"
+spine: "NUMBER OF WORLDS · A DISSENT · ACHTERBERG-NWOSU"
+author: "Dr Ines Achterberg-Nwosu"
+date: { year: 2190, display: "The Hague, 2190" }
+
+stratum: 3
+divergence: { year: 2049, point: "Dreams are admitted as evidence before the courts at The Hague, and the counting of other worlds becomes a licensed science." }
+class: 1
+division: 10
+mark: ACH
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [21, 15, 0.2]
+  mass_kg: 0.04
+  binding: "a thin pamphlet of cheap grown pulp-card, felted like the underside of a mushroom and dyed rust orange, the kind the print-shops outside the Institute sell by the ream; two staples through the fold, one already lifting; the plate at the head of the spine reads 1"
+  cover: "A flimsy cover of soft, faintly felted card dyed rust orange, faded in pale stripes where it once stood in a window. The title is printed in plain black type, slightly off-square: NUMBER OF WORLDS — A DISSENT. Beneath it is the Institute’s ring of dots, copied small, and struck through with one thick black line drawn by hand, firmly enough to dent the card."
+  condition: worn
+  colour: "faded rust orange"
+
+length: excerpt
+yield: { read: 1, shelve: 1 }
+room: long-stair
+tells: [anachronistic-material, text-rearranges]
+rewrite_of: the-number-of-worlds
+
+text: |
+  *A minority report against Rev. 2, by a junior fellow, printed at her own cost, which was considerable.* In the year of Rev. 1 the Institute had one clerk and found one world. In the year of Rev. 2 it had four hundred and twelve clerks, or four hundred and eleven, and found as many worlds. That figure is also under review.
+
+  I do not say the worlds are not there. I say the Institute should count something it is not paid by.
+
+  Every trace in the register was entered by a salaried clerk, and a clerk keeps the salary by entering traces. Rev. 2 has not discovered more worlds. It has discovered that discovery is cheaper.
+
+  Consider the clerks’ terms. A clerk is paid by the entry, at a fee fixed in the Institute’s schedule: so much for a trace admitted, nothing for a trace refused. I have the schedule by me. It was revised upward in the same session that adopted Rev. 2, and no one on the Board thought this worth a minute.
+
+  I took a sample, since nobody else would, of the last six hundred entries. Four hundred and forty are dreams. Of those, a hundred and eighty were dreamt by clerks on the night shift, in the register room, with the lamp lit and the ledger open at their elbow. I do not accuse them of anything. I say that a man paid by the trace, asleep at his desk, has every chance of a trace.
+
+  The variant readings are no better. Rev. 1 held that a variant is a copyist’s slip, and Rev. 2 holds that a variant is a world’s. Neither has opened a copyist’s account-book, and I have. A copyist is paid by the page, and a page with a doubtful reading is a page he need not rub out and write again. Where the Institute sees a second world, the copyist saw his supper.
+
+  As to hands that nobody here has written: I asked the Institute how many hands it has written. It does not know. It keeps a list of strangers and no list of ordinary hands, so that it can say how many are not ours and cannot say how many are. A count with no denominator is a rumour with a ledger.
+
+  The figure of four hundred and twelve, or four hundred and eleven, is under review because of a single clerk, Mr Ostrander, who works in two rooms on alternate days and was entered in both. I sat at the last of the nineteen reviews. After an afternoon it was agreed to count him once, and the worlds fell to four hundred and eleven. The next morning he was found to be paid twice, and was counted twice again, and the worlds rose. I do not suggest that Mr Ostrander is a world. I suggest that Rev. 2 found one for every clerk, and lost one when it lost one.
+
+  I am told to expect the reply that a world is a world, whoever is paid to find it. I agree. It is the finding I doubt, and the finder’s pay I keep in my eye. A balance whose reading rises with the number of hands upon the scale has told us a good deal about the hands.
+
+  You will ask why I say all this, since a junior fellow’s stipend is fixed and does not rise with any number of worlds. That is the whole reason. I am the only person in the building whom the count cannot pay, and so the only one at liberty to dispute it. A note has since been left in my pigeonhole advising me that fellowships are also reviewed.
+
+  I propose a year of counting with no clerks at all. If the number is still more than one, I shall withdraw this dissent, at my own cost, which I am used to.
+variants:
+  - paragraph: 2
+    text: |
+      I do not say the worlds are there. I say the Institute should count something it is not paid by.

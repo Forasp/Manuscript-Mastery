@@ -1,0 +1,77 @@
+schema: 2
+id: the-sound-toll-register-at-elsinore-1
+kind: book
+status: draft
+title: "The Sound Toll Register at Elsinore, Part I: For the Year 1574, the Castle Building"
+spine: "SOUND TOLL"
+author: "the toll-clerks of the Sound at Elsinore"
+date: { year: 1574, display: "Helsingør, 1574" }
+
+stratum: 0
+class: 0
+division: 80
+mark: SOU
+form: q
+
+language: danish
+physical:
+  dimensions_cm: [33, 21, 3.5]
+  mass_kg: 1.0
+  binding: "the first of four tall quartos in limp vellum gone cream and grey, tied with a red leather thong, the leaves ruled for the master, his home port, whence, whither and the cargo, with the toll against each line in a column at the right; the Danish arms drawn in ink on the front cover; SOUND TOLL in black ink on the spine, and the volume numeral (I.1 to I.19) in roman on a small plate at the head of the spine"
+  cover: "A tall soft book in limp vellum the colour of cream gone grey at the edges where hands have held it open on a counter. A thin red leather thong is wound twice round it and tucked under itself. On the front, drawn freehand in brown-black ink, a shield of three lions with small hearts scattered about them, a little lopsided. Below it, in a clerk's hand: Øresunds Told, 1574."
+  condition: worn
+  colour: "cream"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-sound-toll-register-at-elsinore, index: 1, of: 4 }
+room: cellar-archive
+tells: [imprint-checks]
+
+text: |
+  *Register of the ships that pass the Sound at Helsingør, with their masters, their home towns and their lading, and the toll taken of each at His Majesty’s toll-house, for the year after the birth of our Lord 1574. Entered by the toll-clerks as the masters come ashore to pay.*
+
+  The 2nd of April. The first ship of the spring: a master of Enkhuizen, going east for Danzig with salt of Brouage and a little wine. He valued his salt himself, as masters do, and low, as masters do, and was reminded, as all are reminded, that His Majesty may take the lading at the master’s own valuation. He valued it again. Toll taken on the second figure.
+
+  The same day, three more of Holland behind him, and a Scot of Dundee with cloth and a dog that came ashore with the master and would not be entered. The ship toll of each, a rose noble; the lading as valued. The Dundee master asked what the masons were about on the point. We told him: the King’s new building, at the old Krogen.
+
+  ---
+
+  The 14th of April. A master of Danzig, from Lisbon for Danzig with salt of Setúbal, asked what the Danish mark was worth against the Flemish pound, and was told. He asked a second clerk, who told him the same, and he was satisfied, having wished only to know whether we agreed with one another. The toll was taken, in his own coin, to the last penny.
+
+  The 20th of April. The lighters bringing stone for the King’s building lie in among the merchantmen in the roads, and the merchantmen do not care for it. A master of Hoorn came in to say that a lighter had taken the paint off his quarter. We entered his ship, his rye and his complaint, and took toll on the first two.
+
+  The 29th of April. A ship of Amsterdam going east with barrelled herring and a little Spanish salt, her master honest about the herring and silent about the salt. We asked about the salt. He said it was ballast. It was entered as salt, and he paid upon it, and said it was the most expensive ballast he had ever carried.
+
+  May. The Baltic ships coming west now, deep. From Danzig, rye and wheat, and a lading of wainscot oak whose master said the boards were bought by the foot and would be sold by the mile. From Königsberg, flax, hemp and wax. From Riga, ashes for the soap-boilers of Holland, and a master who had not slept since Bornholm and paid in his sleep.
+
+  Whitsun week. The toll-house shut for two days of the feast, and the masters lay in the roads in thirty ships and looked at it, as men look at a church on a weekday. On the Tuesday the clerks opened the door at first light and found a master of Stettin already at the step, with his papers in his hat. He said he had been there since Sunday, in spirit.
+
+  The 9th of June. A ship of Lübeck, whose master claimed the old freedoms of his town and was asked, as his town is asked every year, to bring them in writing. He paid under protest. The protest is entered beside the toll, at no charge, in the master’s own words, which were short.
+
+  ---
+
+  Midsummer. The roads so full of ships that the clerks ate standing. From first light to last we entered Hollanders, Easterlings, Scots, men of Hull and of Lynn, and a master of Emden who spoke a Dutch the Hollanders pretended not to follow. On the point the masons worked as long as we did. We could hear their mallets between the masters.
+
+  The 4th of July. A master of Ipswich, going east to Danzig with kerseys and broadcloth, who valued his cloth at the figure he had paid for it in England and was surprised to be told that the King would take it at that figure. He valued it again at once, upward. The clerk who took his entry said that Ipswich men learn quickly. The master said Ipswich men have to.
+
+  July. A master of Hull, coming west with hemp and pitch: a broad, quiet man who has passed the Sound, he says, eighteen times, and pays as if it were the first, counting out his nobles one by one onto the counter and looking at each before he lets it go. The clerk who took them says they were all good.
+
+  The Danzig last and the Amsterdam last are not the same measure of rye, as every clerk knows and every master denies, and this month a master of Danzig gave his lading in lasts and was asked which. He said, the right one. We entered it in his own words, and in the margin what we took the words to mean, for the clerks at Copenhagen to settle if they can.
+
+  August. A ship of Stralsund, going east with Rhenish wine and Flemish cloth. The master’s papers were in a Low German so close and crabbed that he read them out to us himself, leaf by leaf, while we entered him. There is no rule against it. We have looked.
+
+  ---
+
+  The 18th of August. A ship of Stockholm, going west with bar iron and copper, whose master said that the Swedes pay more at our counter than the Hollanders do, and for better iron. We said the tariff was the tariff. He said he had noticed that, and had also noticed the Hollanders’ faces as they paid. He paid. We entered it, and he went off to the ship looking like a man who has had his say.
+
+  September. The scaffolding on the point stands higher now than the mainmast of a Danzig hulk. Gentlemen of the court came by water to look at it, and did not come into the toll-house, there being nothing in it that gentlemen need to see. The month’s toll entered, and the account sent up to Copenhagen by the clerk with the better hand.
+
+  October. The last of the Hollanders going home, low in the water with rye, in a hurry for the year’s end. They ask one another at our counter whether the Belt is still open, and how the ice was last year at the Skaw, and none of them waits to hear the answer.
+
+  The 26th of October. A gale out of the north-west, three days, and the roads so full of ships riding to their anchors that the clerks counted them every morning from the window and could not make the count come the same twice. No ship dragged into the shoals and none went ashore. The masters came to pay on the fourth day, wet, unshaven and pleased with their cables.
+
+  The 9th of November. The clerks sit to make the fair copy of the year’s book for Copenhagen, and find that the masters’ names have been written as they were heard: Hendrick, Heinrich and Henrik, who are one man; two Pieters who are one ship; and a master of Lübeck entered three ways in the same week, who has been charged for none of them. The clerk with the better hand has been asked to make them agree. He has asked which.
+
+  The 20th of November. The last ship of the year, a hoy of Amsterdam, going west in a hard wind with wax and furs of the Easterlings. The master paid, and looked out of our window at the point, where the masons had boarded up their work against the weather. He said it would be a fine house when it was done. We said it would, and entered him, and closed the year.

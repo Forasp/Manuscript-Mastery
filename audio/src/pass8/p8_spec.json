@@ -1,0 +1,936 @@
+{
+ "A": [
+  {
+   "label": "sfx_bell_drowned",
+   "model_id": "eleven_text_to_sound_v3",
+   "takes": 3,
+   "batch": "A1",
+   "model_parameters": {
+    "duration_seconds": 8,
+    "prompt_influence": 0.5,
+    "loop": false
+   },
+   "prompt": "One single stroke of a large old bronze bell hanging in an oak frame, green with age, struck once by its clapper: a deep clear strike note, then a long warm humming ring-out that slowly fades, heard from across a high wooden room. One stroke only, no other bells, no music.",
+   "credits": 79,
+   "node_id": "3jWw9RVK0o4sqGTd9pI3"
+  },
+  {
+   "label": "sfx_bell_frame_hum",
+   "model_id": "eleven_text_to_sound_v3",
+   "takes": 2,
+   "batch": "A1",
+   "model_parameters": {
+    "duration_seconds": 10,
+    "prompt_influence": 0.5,
+    "loop": false
+   },
+   "prompt": "The deep low resonant hum left hanging in an oak frame of four bronze bells just after they were rung: a steady humming drone of bronze slowly fading away, faint slow beating between the bells, no new strikes, no music.",
+   "credits": 66,
+   "node_id": "EguSKBOgrQ9FpsbTeRkW"
+  },
+  {
+   "label": "amb_music_room_hum",
+   "model_id": "eleven_text_to_sound_v3",
+   "takes": 1,
+   "batch": "A1",
+   "model_parameters": {
+    "duration_seconds": 30,
+    "prompt_influence": 0.4,
+    "loop": true
+   },
+   "prompt": "A very soft, sustained, warm resonant hum of a quiet room, as if old instrument strings and bronze bells were faintly sounding one gentle chord on their own, steady and continuous, no melody, no rhythm, no notes played, no voices.",
+   "credits": 100,
+   "node_id": "B7QPunC2G0wuLhPi61On"
+  },
+  {
+   "label": "sfx_needle_crackle",
+   "model_id": "eleven_text_to_sound_v3",
+   "takes": 1,
+   "batch": "A1",
+   "model_parameters": {
+    "duration_seconds": 10,
+    "prompt_influence": 0.5,
+    "loop": true
+   },
+   "prompt": "The soft continuous surface crackle and hiss of an old shellac 78 rpm record spinning on a wind-up gramophone, no music, steady and even.",
+   "credits": 33,
+   "node_id": "wEiDVHICQR0rAUzeQDl4"
+  },
+  {
+   "label": "sfx_gramophone_wind",
+   "model_id": "eleven_text_to_sound_v3",
+   "takes": 2,
+   "batch": "A1",
+   "model_parameters": {
+    "duration_seconds": 4,
+    "prompt_influence": 0.5,
+    "loop": false
+   },
+   "prompt": "Winding the crank handle of an old wooden wind-up cabinet gramophone: a steady ratcheting spring-winding sound for several turns, then a small click, close-mic, quiet room",
+   "credits": 26,
+   "node_id": "SWhWCkXNXWLDcZwi2m4N"
+  },
+  {
+   "label": "sfx_needle_drop",
+   "model_id": "eleven_text_to_sound_v3",
+   "takes": 2,
+   "batch": "A1",
+   "model_parameters": {
+    "duration_seconds": 3,
+    "prompt_influence": 0.5,
+    "loop": false
+   },
+   "prompt": "The steel needle of an old wind-up gramophone lowered onto a spinning shellac record: a soft thump, then crackling hiss beginning, close-mic, quiet room",
+   "credits": 20,
+   "node_id": "vUvKc9LFb4Xiq7XijI3x"
+  },
+  {
+   "label": "sfx_clocks_strike",
+   "model_id": "eleven_text_to_sound_v3",
+   "takes": 2,
+   "batch": "A1",
+   "model_parameters": {
+    "duration_seconds": 8,
+    "prompt_influence": 0.5,
+    "loop": false
+   },
+   "prompt": "Five old wall clocks striking together at once in a clockmaker's workshop, each with its own chime: a deep coiled-wire gong, a bright small bell, a soft wooden-cased chime, a tinny carriage-clock ting and a low bronze gong, all ringing out together, then fading into silence. No music.",
+   "credits": 53,
+   "node_id": "QoYN2qwTCXJsYCpqMEXZ"
+  },
+  {
+   "label": "sfx_glass_bell_lift",
+   "model_id": "eleven_text_to_sound_v3",
+   "takes": 2,
+   "batch": "A1",
+   "model_parameters": {
+    "duration_seconds": 2,
+    "prompt_influence": 0.5,
+    "loop": false
+   },
+   "prompt": "A glass bell cloche lifted off a wooden base: a faint glassy ring and a soft scrape of glass on wood, close-mic, quiet room",
+   "credits": 13,
+   "node_id": "GUBuPxKin37XiXHCjTY0"
+  },
+  {
+   "label": "sfx_stage_clock_tick",
+   "model_id": "eleven_text_to_sound_v3",
+   "takes": 2,
+   "batch": "A1",
+   "model_parameters": {
+    "duration_seconds": 10,
+    "prompt_influence": 0.5,
+    "loop": true
+   },
+   "prompt": "A small old mantel clock ticking steadily and clearly, an even tick-tock at one tick a second, close, in a quiet empty theatre. Steady, no chime.",
+   "credits": 66,
+   "node_id": "29sgpXRF3Ei8zd4cvsHT"
+  },
+  {
+   "label": "sfx_backcloth_fly_in",
+   "model_id": "eleven_text_to_sound_v3",
+   "takes": 2,
+   "batch": "A1",
+   "model_parameters": {
+    "duration_seconds": 5,
+    "prompt_influence": 0.5,
+    "loop": false
+   },
+   "prompt": "A large painted canvas backcloth flying in from the flies of a small old theatre: hemp ropes running through wooden pulleys, the cloth unfurling and falling straight, a soft whump as its bottom batten settles, then still.",
+   "credits": 33,
+   "node_id": "SD6qoSyFiPhzL3mO1zZW"
+  },
+  {
+   "label": "sfx_key_into_dish",
+   "model_id": "eleven_text_to_sound_v3",
+   "takes": 2,
+   "batch": "A2",
+   "model_parameters": {
+    "duration_seconds": 2,
+    "prompt_influence": 0.5,
+    "loop": false
+   },
+   "prompt": "A small iron key dropping into a glazed ceramic dish: one bright clink and a short rattle as it settles, close-mic, quiet room",
+   "credits": 13,
+   "node_id": "YR8SHcs0rSgdGidbm6sY"
+  },
+  {
+   "label": "sfx_kettle_boil",
+   "model_id": "eleven_text_to_sound_v3",
+   "takes": 2,
+   "batch": "A2",
+   "model_parameters": {
+    "duration_seconds": 15,
+    "prompt_influence": 0.5,
+    "loop": false
+   },
+   "prompt": "A black iron kettle on an old kitchen range coming to the boil by itself: a low rumble rising, water beginning to bubble, the lid starting to rattle and a soft rising hiss of steam, in a small quiet cottage kitchen. No whistle.",
+   "credits": 99,
+   "node_id": "ZSy5Wsk4yX7WQgN5ODvR"
+  },
+  {
+   "label": "sfx_tea_pour",
+   "model_id": "eleven_text_to_sound_v3",
+   "takes": 2,
+   "batch": "A2",
+   "model_parameters": {
+    "duration_seconds": 4,
+    "prompt_influence": 0.5,
+    "loop": false
+   },
+   "prompt": "Tea poured from a brown teapot into a china cup standing on a tin tray: a gentle steady pour and a faint clink of the cup, in a bare, quiet room.",
+   "credits": 26,
+   "node_id": "cv3N8xbXDWQIRVNSk86w"
+  },
+  {
+   "label": "sfx_step_iron",
+   "model_id": "eleven_text_to_sound_v3",
+   "takes": 2,
+   "batch": "A2",
+   "model_parameters": {
+    "duration_seconds": 10,
+    "prompt_influence": 0.5,
+    "loop": false
+   },
+   "prompt": "Slow footsteps climbing an old cast-iron spiral staircase: each step a soft ringing clank of an iron tread under a leather shoe, evenly spaced, about one step a second, in a tall quiet wooden room.",
+   "credits": 66,
+   "node_id": "pNWer75mKvxH9ZuDmgup"
+  },
+  {
+   "label": "sfx_hand_pump",
+   "model_id": "eleven_text_to_sound_v3",
+   "takes": 2,
+   "batch": "A2",
+   "model_parameters": {
+    "duration_seconds": 6,
+    "prompt_influence": 0.5,
+    "loop": false
+   },
+   "prompt": "An old iron hand pump being worked in a vaulted stone cellar: a lever handle pumped up and down, iron creaking, a sucking gurgle and water gushing out in rhythmic spurts.",
+   "credits": 40,
+   "node_id": "rAjT3EGen6vIEbUq8x9m"
+  },
+  {
+   "label": "sfx_aisle_drain",
+   "model_id": "eleven_text_to_sound_v3",
+   "takes": 1,
+   "batch": "A2",
+   "model_parameters": {
+    "duration_seconds": 10,
+    "prompt_influence": 0.5,
+    "loop": true
+   },
+   "prompt": "Standing water draining slowly away down an iron sump grate in a stone cellar floor: a continuous gurgling, trickling swirl, echoing under a vault.",
+   "credits": 33,
+   "node_id": "kHwVS7my2LrRgkT0nJ5X"
+  },
+  {
+   "label": "sfx_crowbar_prise",
+   "model_id": "eleven_text_to_sound_v3",
+   "takes": 2,
+   "batch": "A2",
+   "model_parameters": {
+    "duration_seconds": 3,
+    "prompt_influence": 0.5,
+    "loop": false
+   },
+   "prompt": "Prising open a nailed wooden tea chest with an iron crowbar: nails squealing out of the wood, the lid splintering free and clattering, close, in a cellar.",
+   "credits": 20,
+   "node_id": "EK5gEWcEOzjL6MR7SoFd"
+  },
+  {
+   "label": "sfx_chest_set_down",
+   "model_id": "eleven_text_to_sound_v3",
+   "takes": 2,
+   "batch": "A2",
+   "model_parameters": {
+    "duration_seconds": 2,
+    "prompt_influence": 0.5,
+    "loop": false
+   },
+   "prompt": "A heavy empty wooden tea chest set down on top of another: a hollow wooden thump and a creak, close, in a cellar.",
+   "credits": 13,
+   "node_id": "ledlKWLBclXBzYk17Mrj"
+  },
+  {
+   "label": "sfx_tray_level",
+   "model_id": "eleven_text_to_sound_v3",
+   "takes": 2,
+   "batch": "A2",
+   "model_parameters": {
+    "duration_seconds": 3,
+    "prompt_influence": 0.5,
+    "loop": false
+   },
+   "prompt": "A heavy wooden tray of clay tablets on a trestle settling level: a slow wooden creak, a soft knock as it comes to rest, faint grit of clay shifting, close, in a stone vault.",
+   "credits": 20,
+   "node_id": "K7OTL6Xp4jXPnd9Fz1tV"
+  },
+  {
+   "label": "sfx_returns_counterweight",
+   "model_id": "eleven_text_to_sound_v3",
+   "takes": 2,
+   "batch": "A2",
+   "model_parameters": {
+    "duration_seconds": 6,
+    "prompt_influence": 0.5,
+    "loop": false
+   },
+   "prompt": "A heavy door's counterweight mechanism releasing: a latch clicks, a large wooden drum turns as a rope runs out, a heavy iron counterweight drops and swings the door slowly open with a deep wooden groan, then a soft thud.",
+   "credits": 40,
+   "node_id": "vqOoM6aGwhl30mh47m16"
+  },
+  {
+   "label": "sfx_lamp_lens_turn",
+   "model_id": "eleven_text_to_sound_v3",
+   "takes": 2,
+   "batch": "A3",
+   "model_parameters": {
+    "duration_seconds": 8,
+    "prompt_influence": 0.5,
+    "loop": false
+   },
+   "prompt": "A great lighthouse lamp lens beginning to turn on its clockwork: a heavy brass clockwork engaging, the smooth low rumble of a massive glass lens rotating on its bearing, a steady soft whirr, then the lamp catching with a faint warm whoosh.",
+   "credits": 53,
+   "node_id": "0GHJAiJvjLUOcn0h39wp"
+  },
+  {
+   "label": "amb_music_room_ruined",
+   "model_id": "eleven_text_to_sound_v3",
+   "takes": 1,
+   "batch": "A3",
+   "model_parameters": {
+    "duration_seconds": 30,
+    "prompt_influence": 0.4,
+    "loop": true
+   },
+   "prompt": "Room tone of a large, high wood-panelled music room with a ribbed ceiling, heard from the middle of the room: wide and spacious with a long soft reverb. A cold draught at the high windows, glass-fronted instrument cases left open and knocking faintly, loose sheets of music stirring over the floorboards, a faint metallic shiver from old bells hanging still at the far end. No music, no notes played.",
+   "credits": 100,
+   "node_id": "zTfUIXmCBJTaU21gfbi4"
+  },
+  {
+   "label": "amb_music_room_restored",
+   "model_id": "eleven_text_to_sound_v3",
+   "takes": 1,
+   "batch": "A3",
+   "model_parameters": {
+    "duration_seconds": 30,
+    "prompt_influence": 0.4,
+    "loop": true
+   },
+   "prompt": "Room tone of a large, high wood-panelled music room with a ribbed ceiling at rest, heard from the middle of the room: wide and spacious with a long soft reverb. Still warm air, a faint sympathetic ring from instrument strings, a slow clock far off, the old boards settling. Calm. No music, no notes played.",
+   "credits": 100,
+   "node_id": "4PppE1dxObUAihgdrA9r"
+  },
+  {
+   "label": "amb_cellar_archive_ruined",
+   "model_id": "eleven_text_to_sound_v3",
+   "takes": 1,
+   "batch": "A3",
+   "model_parameters": {
+    "duration_seconds": 30,
+    "prompt_influence": 0.4,
+    "loop": true
+   },
+   "prompt": "Room tone of a vast, low, vaulted brick undercroft, heard from the middle: black standing water lapping faintly in a flooded aisle, slow echoing drips, damp straw and old tea chests creaking, a far draught down a stone stair. A long hard stone reverb, dark and hollow.",
+   "credits": 100,
+   "node_id": "5UYjeBPyhA6UdlFZX4TM"
+  },
+  {
+   "label": "amb_cellar_archive_restored",
+   "model_id": "eleven_text_to_sound_v3",
+   "takes": 1,
+   "batch": "A3",
+   "model_parameters": {
+    "duration_seconds": 30,
+    "prompt_influence": 0.4,
+    "loop": true
+   },
+   "prompt": "Room tone of a vast, low, vaulted brick undercroft, drained and at rest, heard from the middle: a few slow drips far off, cool still air, lamps on chains creaking faintly, a long soft stone reverb. Calm.",
+   "credits": 100,
+   "node_id": "sGp3iYoXVtiBcTbbyBLK"
+  },
+  {
+   "label": "amb_tablet_vault_ruined",
+   "model_id": "eleven_text_to_sound_v3",
+   "takes": 1,
+   "batch": "A3",
+   "model_parameters": {
+    "duration_seconds": 30,
+    "prompt_influence": 0.4,
+    "loop": true
+   },
+   "prompt": "Room tone of a low, cool, dry stone vault of shallow wooden trays on trestles: a tray hanging crooked creaking under its load now and then, a clay tablet shifting, grit trickling, still air, a close stone reverb.",
+   "credits": 100,
+   "node_id": "gpYHCzEd4qoakcGgvaqq"
+  },
+  {
+   "label": "amb_tablet_vault_restored",
+   "model_id": "eleven_text_to_sound_v3",
+   "takes": 1,
+   "batch": "A3",
+   "model_parameters": {
+    "duration_seconds": 30,
+    "prompt_influence": 0.4,
+    "loop": true
+   },
+   "prompt": "Room tone of a low, cool, dry stone vault of shallow wooden trays on trestles, at rest: deep cool stillness, the trestles silent, a faint breath of dry air, a close stone reverb. Almost silent.",
+   "credits": 100,
+   "node_id": "ILrlIKKzqQFxhiRNy1YS"
+  },
+  {
+   "label": "amb_returns_ruined",
+   "model_id": "eleven_text_to_sound_v3",
+   "takes": 1,
+   "batch": "A3",
+   "model_parameters": {
+    "duration_seconds": 30,
+    "prompt_influence": 0.4,
+    "loop": true
+   },
+   "prompt": "Room tone of a long, bare, empty room of pale boards and plaster with almost nothing in it: a very faint papery hush in the air, undisturbed dust, one far-off creak of an old house. Nearly silent, hollow and spacious.",
+   "credits": 100,
+   "node_id": "PMTNhvz7bjHczn1aEN2U"
+  },
+  {
+   "label": "amb_returns_restored",
+   "model_id": "eleven_text_to_sound_v3",
+   "takes": 1,
+   "batch": "A3",
+   "model_parameters": {
+    "duration_seconds": 30,
+    "prompt_influence": 0.4,
+    "loop": true
+   },
+   "prompt": "Room tone of a long, bare, empty room of pale boards and plaster, held still, like a page waiting for a hand: the faintest high papery air, nothing moving. Nearly silent and calm.",
+   "credits": 100,
+   "node_id": "dORHVRJOEQPtKTtDfe2W"
+  },
+  {
+   "label": "amb_own_timeline_wing_ruined",
+   "model_id": "eleven_text_to_sound_v3",
+   "takes": 1,
+   "batch": "A3",
+   "model_parameters": {
+    "duration_seconds": 30,
+    "prompt_influence": 0.4,
+    "loop": true
+   },
+   "prompt": "Room tone of a long, high marble library gallery under clerestory windows, heard from the middle of the room: wide and spacious with a long soft reverb. Ordinary rain on the high windows, the faint far hiss of a wet street outside, empty shelves ticking, an echoing hall.",
+   "credits": 100,
+   "node_id": "yLMcs32lzXkDgXn8zrhP"
+  },
+  {
+   "label": "amb_own_timeline_wing_restored",
+   "model_id": "eleven_text_to_sound_v3",
+   "takes": 1,
+   "batch": "A3",
+   "model_parameters": {
+    "duration_seconds": 30,
+    "prompt_influence": 0.4,
+    "loop": true
+   },
+   "prompt": "Room tone of a long, high marble library gallery under clerestory windows, at rest, heard from the middle of the room: wide and spacious with a long soft reverb. Soft steady rain on the clerestory, warm still air inside, a lamp hissing, a distant clock.",
+   "credits": 100,
+   "node_id": "SoDvJdRZahNY2ZCXb7AM"
+  },
+  {
+   "label": "mus_quiet_tune",
+   "model_id": "eleven_music_v2_5",
+   "takes": 1,
+   "batch": "A3",
+   "model_parameters": {
+    "duration_seconds": 90,
+    "instrumental": true,
+    "lyrics_type": "instrumental"
+   },
+   "prompt": "A slow Scottish island fiddle air, solo fiddle only, in C minor, using only C, D, E-flat, F, G, A-flat and B-flat: one complete slow air played once through, tender and unhurried, with ornaments and breaths between phrases, a gentle start and a long held final note. Recorded in 1928 in a small hotel room, a little distant and warm. No accompaniment, no percussion, no piano, no guitar, no drone. Instrumental only: no vocals, no voice, no choir, no humming, no spoken word.",
+   "credits": 1350,
+   "node_id": "zIDWcaaqXTg5RGk1s7i7"
+  }
+ ],
+ "C": [
+  {
+   "label": "mus_music_room_l0_serpent",
+   "model_id": "eleven_music_v2_5",
+   "takes": 1,
+   "batch": "C1",
+   "key": "C minor",
+   "model_parameters": {
+    "duration_seconds": 64,
+    "instrumental": true,
+    "lyrics_type": "instrumental"
+   },
+   "prompt": "Sparse ambient drone in C minor, using only C, D, E-flat, F, G, A-flat and B-flat, no tempo, no percussion: a soft low serpent and bowed cellos holding a soft C with an open fifth on G, warm and woody like a high panelled music room with old bells hanging still. No melody, no piano. Quiet and patient, steady unchanging energy with no intro and no ending, so it can loop. Instrumental only: no vocals, no voice, no choir, no humming, no spoken word.",
+   "credits": 960,
+   "node_id": "aIFmCmB9lfHu0jsowYQj"
+  },
+  {
+   "label": "mus_music_room_l1_armonica",
+   "model_id": "eleven_music_v2_5",
+   "takes": 1,
+   "batch": "C1",
+   "key": "C minor",
+   "model_parameters": {
+    "duration_seconds": 64,
+    "instrumental": true,
+    "lyrics_type": "instrumental"
+   },
+   "prompt": "Sparse solo glass armonica in C minor, using only C, D, E-flat, F, G, A-flat and B-flat: slow single notes and quiet two-note figures with long pauses, like wet glass bowls sounding one at a time in a quiet instrument store, free time with no pulse and no percussion, intimate and close. No bass drone, no strings, no piano. Delicate and luminous, steady energy with no intro and no ending, so it can loop. Instrumental only: no vocals, no voice, no choir, no humming, no spoken word.",
+   "credits": 960,
+   "node_id": "pPUEOI8gZyqCeNDQHuRz"
+  },
+  {
+   "label": "mus_music_room_l2_viols",
+   "model_id": "eleven_music_v2_5",
+   "takes": 1,
+   "batch": "C1",
+   "key": "C minor",
+   "model_parameters": {
+    "duration_seconds": 64,
+    "instrumental": true,
+    "lyrics_type": "instrumental"
+   },
+   "prompt": "A soft consort of viols in C minor, using only C, D, E-flat, F, G, A-flat and B-flat: slow sustained chords C minor, A-flat major, E-flat major and B-flat major, changing every eight seconds or so, free time with no pulse and no percussion, like old instruments answering each other across a recital floor. No melody, no piano. Warm and patient, steady energy with no intro and no ending, so it can loop. Instrumental only: no vocals, no voice, no choir, no humming, no spoken word.",
+   "credits": 960,
+   "node_id": "HuTOr9hKs3boxFI4JQFC"
+  },
+  {
+   "label": "mus_music_room_l3_viola_damore",
+   "model_id": "eleven_music_v2_5",
+   "takes": 1,
+   "batch": "C1",
+   "key": "C minor",
+   "model_parameters": {
+    "duration_seconds": 64,
+    "instrumental": true,
+    "lyrics_type": "instrumental"
+   },
+   "prompt": "A slow, tender solo viola d'amore melody, its sympathetic strings ringing, in C minor, using only C, D, E-flat, F, G, A-flat and B-flat, with a faint harp counter-line, free time with no pulse and no percussion, long held notes and breaths between phrases, like strings that sound when no one plays them. No bass, no chords, no piano. Tender and a little wistful, steady energy with no intro and no ending, so it can loop. Instrumental only: no vocals, no voice, no choir, no humming, no spoken word.",
+   "credits": 960,
+   "node_id": "Z5c40JhPyGGCbNdM7mmp"
+  },
+  {
+   "label": "mus_little_theatre_l0_ground",
+   "model_id": "eleven_music_v2_5",
+   "takes": 1,
+   "batch": "C1",
+   "key": "C minor",
+   "model_parameters": {
+    "duration_seconds": 64,
+    "instrumental": true,
+    "lyrics_type": "instrumental"
+   },
+   "prompt": "Sparse ambient drone in C minor, using only C, D, E-flat, F, G, A-flat and B-flat, no tempo, no percussion: a bowed double bass and a soft bass clarinet holding a soft C with an open fifth on G, hushed like a small darkened theatre of red plush before the curtain. No melody, no piano. Quiet and expectant, steady unchanging energy with no intro and no ending, so it can loop. Instrumental only: no vocals, no voice, no choir, no humming, no spoken word.",
+   "credits": 960,
+   "node_id": "vuULE70cCJNluggMJns3"
+  },
+  {
+   "label": "mus_little_theatre_l1_pizzicato",
+   "model_id": "eleven_music_v2_5",
+   "takes": 1,
+   "batch": "C1",
+   "key": "C minor",
+   "model_parameters": {
+    "duration_seconds": 64,
+    "instrumental": true,
+    "lyrics_type": "instrumental"
+   },
+   "prompt": "Sparse solo violin played pizzicato in C minor, using only C, D, E-flat, F, G, A-flat and B-flat: slow single notes and quiet two-note figures with long pauses, like footlights being lit one by one, free time with no pulse and no percussion, intimate and close. No bass drone, no strings, no piano. Gentle and a little playful, steady energy with no intro and no ending, so it can loop. Instrumental only: no vocals, no voice, no choir, no humming, no spoken word.",
+   "credits": 960,
+   "node_id": "9nEEtsp1QKxMugml3vf3"
+  },
+  {
+   "label": "mus_little_theatre_l2_pit",
+   "model_id": "eleven_music_v2_5",
+   "takes": 1,
+   "batch": "C1",
+   "key": "C minor",
+   "model_parameters": {
+    "duration_seconds": 64,
+    "instrumental": true,
+    "lyrics_type": "instrumental"
+   },
+   "prompt": "A small theatre pit band of muted strings, clarinet and a soft horn in C minor, using only C, D, E-flat, F, G, A-flat and B-flat: slow sustained chords C minor, A-flat major, E-flat major and B-flat major, changing every eight seconds or so, free time with no pulse and no percussion, like the overture to a quiet play in a horseshoe auditorium. No melody, no piano. Warm and fond, steady energy with no intro and no ending, so it can loop. Instrumental only: no vocals, no voice, no choir, no humming, no spoken word.",
+   "credits": 960,
+   "node_id": "R3GJhoLw7pOcG0441ON6"
+  },
+  {
+   "label": "mus_little_theatre_l3_pipes",
+   "model_id": "eleven_music_v2_5",
+   "takes": 1,
+   "batch": "C1",
+   "key": "C minor",
+   "model_parameters": {
+    "duration_seconds": 64,
+    "instrumental": true,
+    "lyrics_type": "instrumental"
+   },
+   "prompt": "A slow, tender solo uilleann pipes melody, played softly without drones, in C minor, using only C, D, E-flat, F, G, A-flat and B-flat, with a faint harp counter-line, free time with no pulse and no percussion, long held notes and breaths between phrases, like a lament at a stage wake by lamplight. No bass, no chords, no piano. Tender and a little sad, steady energy with no intro and no ending, so it can loop. Instrumental only: no vocals, no voice, no choir, no humming, no spoken word.",
+   "credits": 960,
+   "node_id": "CUXKC8Cs8KDhulmMDOyu"
+  },
+  {
+   "label": "mus_catalogue_hall_l0_ground",
+   "model_id": "eleven_music_v2_5",
+   "takes": 1,
+   "batch": "C1",
+   "key": "D minor",
+   "model_parameters": {
+    "duration_seconds": 64,
+    "instrumental": true,
+    "lyrics_type": "instrumental"
+   },
+   "prompt": "Sparse ambient drone in D minor, using only D, E, F, G, A, B-flat and C, no tempo, no percussion: low strings and a soft contrabass clarinet holding a soft D with an open fifth on A, wide and still like the largest hall in a house of books, three floors of galleries round a well. No melody, no piano. Calm and vast, steady unchanging energy with no intro and no ending, so it can loop. Instrumental only: no vocals, no voice, no choir, no humming, no spoken word.",
+   "credits": 960,
+   "node_id": "uqIQkW3aroiUZXMpovB8"
+  },
+  {
+   "label": "mus_catalogue_hall_l1_kantele",
+   "model_id": "eleven_music_v2_5",
+   "takes": 1,
+   "batch": "C1",
+   "key": "D minor",
+   "model_parameters": {
+    "duration_seconds": 64,
+    "instrumental": true,
+    "lyrics_type": "instrumental"
+   },
+   "prompt": "Sparse solo plucked kantele in D minor, using only D, E, F, G, A, B-flat and C: slow single notes and quiet two-note figures with long pauses, like index cards flicked one by one in a long brass drawer, free time with no pulse and no percussion, intimate and close. No bass drone, no strings, no piano. Precise and gentle, steady energy with no intro and no ending, so it can loop. Instrumental only: no vocals, no voice, no choir, no humming, no spoken word.",
+   "credits": 960,
+   "node_id": "UfnqOkwyKvzr9rmQ71oY"
+  },
+  {
+   "label": "mus_catalogue_hall_l2_orchestra",
+   "model_id": "eleven_music_v2_5",
+   "takes": 1,
+   "batch": "C1",
+   "key": "D minor",
+   "model_parameters": {
+    "duration_seconds": 64,
+    "instrumental": true,
+    "lyrics_type": "instrumental"
+   },
+   "prompt": "A large, very soft string orchestra with low horns in D minor, using only D, E, F, G, A, B-flat and C: slow sustained chords D minor, B-flat major, F major and C major, changing every eight seconds or so, free time with no pulse and no percussion, broad and spacious like galleries of card catalogues rising round a lectern. No melody, no piano. Grand but hushed, steady energy with no intro and no ending, so it can loop. Instrumental only: no vocals, no voice, no choir, no humming, no spoken word.",
+   "credits": 960,
+   "node_id": "96bT8PA7M9vxlNEPZ9Ib"
+  },
+  {
+   "label": "mus_catalogue_hall_l3_alto_flute",
+   "model_id": "eleven_music_v2_5",
+   "takes": 1,
+   "batch": "C1",
+   "key": "D minor",
+   "model_parameters": {
+    "duration_seconds": 64,
+    "instrumental": true,
+    "lyrics_type": "instrumental"
+   },
+   "prompt": "A slow, tender solo alto flute melody in D minor, using only D, E, F, G, A, B-flat and C, with a faint celesta counter-line, free time with no pulse and no percussion, long held notes and breaths between phrases, like a name half remembered and looked up again. No bass, no chords, no piano. Tender and searching, steady energy with no intro and no ending, so it can loop. Instrumental only: no vocals, no voice, no choir, no humming, no spoken word.",
+   "credits": 960,
+   "node_id": "nQLfSriucJCmCQNLBnBO"
+  },
+  {
+   "label": "mus_keepers_quarters_l0_ground",
+   "model_id": "eleven_music_v2_5",
+   "takes": 1,
+   "batch": "C1",
+   "key": "G minor",
+   "model_parameters": {
+    "duration_seconds": 64,
+    "instrumental": true,
+    "lyrics_type": "instrumental"
+   },
+   "prompt": "Sparse ambient drone in G minor, using only G, A, B-flat, C, D, E-flat and F, no tempo, no percussion: a soft low concertina and a bowed cello holding a soft G with an open fifth on D, close and warm like a lighthouse keeper's rooms with the kettle on the range. No melody, no piano. Quiet and homely, steady unchanging energy with no intro and no ending, so it can loop. Instrumental only: no vocals, no voice, no choir, no humming, no spoken word.",
+   "credits": 960,
+   "node_id": "7E25rqwHXw6vwPO9C42A"
+  },
+  {
+   "label": "mus_keepers_quarters_l1_clarsach",
+   "model_id": "eleven_music_v2_5",
+   "takes": 1,
+   "batch": "C1",
+   "key": "G minor",
+   "model_parameters": {
+    "duration_seconds": 64,
+    "instrumental": true,
+    "lyrics_type": "instrumental"
+   },
+   "prompt": "Sparse solo wire-strung clarsach harp in G minor, using only G, A, B-flat, C, D, E-flat and F: slow single notes and quiet two-note figures with long pauses, like a lamp trimmed on a sill at dusk, free time with no pulse and no percussion, intimate and close. No bass drone, no strings, no piano. Gentle and plain, steady energy with no intro and no ending, so it can loop. Instrumental only: no vocals, no voice, no choir, no humming, no spoken word.",
+   "credits": 960,
+   "node_id": "Rl1N2IG5A6JriSvdQxL5"
+  },
+  {
+   "label": "mus_keepers_quarters_l2_quartet",
+   "model_id": "eleven_music_v2_5",
+   "takes": 1,
+   "batch": "C1",
+   "key": "G minor",
+   "model_parameters": {
+    "duration_seconds": 64,
+    "instrumental": true,
+    "lyrics_type": "instrumental"
+   },
+   "prompt": "A soft string quartet in G minor, using only G, A, B-flat, C, D, E-flat and F: slow sustained chords G minor, E-flat major, B-flat major and F major, changing every eight seconds or so, free time with no pulse and no percussion, like a small study with a window seat over the sea. No melody, no piano. Warm and kind, steady energy with no intro and no ending, so it can loop. Instrumental only: no vocals, no voice, no choir, no humming, no spoken word.",
+   "credits": 960,
+   "node_id": "euEhmGdtp8hNUzAP27SO"
+  },
+  {
+   "label": "mus_keepers_quarters_l3_fiddle",
+   "model_id": "eleven_music_v2_5",
+   "takes": 1,
+   "batch": "C1",
+   "key": "G minor",
+   "model_parameters": {
+    "duration_seconds": 64,
+    "instrumental": true,
+    "lyrics_type": "instrumental"
+   },
+   "prompt": "A slow, tender solo fiddle melody in the Scottish island style, in G minor, using only G, A, B-flat, C, D, E-flat and F, with a faint concertina counter-line, free time with no pulse and no percussion, long held notes and breaths between phrases, like the tune you play when the house is too quiet. No bass, no chords, no piano. Tender and plain, steady energy with no intro and no ending, so it can loop. Instrumental only: no vocals, no voice, no choir, no humming, no spoken word.",
+   "credits": 960,
+   "node_id": "PZ3UzHKupPQlP0OzQ5EO"
+  },
+  {
+   "label": "mus_flett_shelves_l0_ground",
+   "model_id": "eleven_music_v2_5",
+   "takes": 1,
+   "batch": "C2",
+   "key": "G minor",
+   "model_parameters": {
+    "duration_seconds": 64,
+    "instrumental": true,
+    "lyrics_type": "instrumental"
+   },
+   "prompt": "Sparse ambient drone in G minor, using only G, A, B-flat, C, D, E-flat and F, no tempo, no percussion: low cellos and a soft bowed glass tone holding a soft G with an open fifth on D, slow and turning like a great lighthouse lens under a glass dome. No melody, no piano. Calm and patient, steady unchanging energy with no intro and no ending, so it can loop. Instrumental only: no vocals, no voice, no choir, no humming, no spoken word.",
+   "credits": 960,
+   "node_id": "kPIE1GddfleVTV3tBiv4"
+  },
+  {
+   "label": "mus_flett_shelves_l1_guitar",
+   "model_id": "eleven_music_v2_5",
+   "takes": 1,
+   "batch": "C2",
+   "key": "G minor",
+   "model_parameters": {
+    "duration_seconds": 64,
+    "instrumental": true,
+    "lyrics_type": "instrumental"
+   },
+   "prompt": "Sparse solo steel-string guitar harmonics in G minor, using only G, A, B-flat, C, D, E-flat and F: slow single notes and quiet two-note figures with long pauses, like a beam of light passing across shelves one by one, free time with no pulse and no percussion, intimate and close. No bass drone, no strings, no piano. Clear and gentle, steady energy with no intro and no ending, so it can loop. Instrumental only: no vocals, no voice, no choir, no humming, no spoken word.",
+   "credits": 960,
+   "node_id": "3afkb2Ezev3UkgOKvKFK"
+  },
+  {
+   "label": "mus_flett_shelves_l2_winds",
+   "model_id": "eleven_music_v2_5",
+   "takes": 1,
+   "batch": "C2",
+   "key": "G minor",
+   "model_parameters": {
+    "duration_seconds": 64,
+    "instrumental": true,
+    "lyrics_type": "instrumental"
+   },
+   "prompt": "Soft low woodwinds and strings in G minor, using only G, A, B-flat, C, D, E-flat and F: slow sustained chords G minor, E-flat major, B-flat major and F major, changing every eight seconds or so, free time with no pulse and no percussion, like shelves spiralling up a round tower by the sea. No melody, no piano. Warm and steady, steady energy with no intro and no ending, so it can loop. Instrumental only: no vocals, no voice, no choir, no humming, no spoken word.",
+   "credits": 960,
+   "node_id": "3iOQh30L4RvdCHBp6XOc"
+  },
+  {
+   "label": "mus_flett_shelves_l3_horn",
+   "model_id": "eleven_music_v2_5",
+   "takes": 1,
+   "batch": "C2",
+   "key": "G minor",
+   "model_parameters": {
+    "duration_seconds": 64,
+    "instrumental": true,
+    "lyrics_type": "instrumental"
+   },
+   "prompt": "A slow, tender solo distant French horn melody in G minor, using only G, A, B-flat, C, D, E-flat and F, with a faint harp counter-line, free time with no pulse and no percussion, long held notes and breaths between phrases, like a light seen far out at sea. No bass, no chords, no piano. Tender and steadfast, steady energy with no intro and no ending, so it can loop. Instrumental only: no vocals, no voice, no choir, no humming, no spoken word.",
+   "credits": 960,
+   "node_id": "TiOlrjzDwrOVLUMu4eRM"
+  },
+  {
+   "label": "mus_cellar_archive_l0_ground",
+   "model_id": "eleven_music_v2_5",
+   "takes": 1,
+   "batch": "C2",
+   "key": "A minor",
+   "model_parameters": {
+    "duration_seconds": 64,
+    "instrumental": true,
+    "lyrics_type": "instrumental"
+   },
+   "prompt": "Sparse ambient drone in A minor, using only A, B, C, D, E, F and G, no tempo, no percussion: low bowed double basses and a soft bowed tam-tam shimmer holding a soft A with an open fifth on E, deep and damp like a vaulted brick undercroft lit by lamps on chains. No melody, no piano. Dark but calm, steady unchanging energy with no intro and no ending, so it can loop. Instrumental only: no vocals, no voice, no choir, no humming, no spoken word.",
+   "credits": 960,
+   "node_id": "qKEsPWvfkEoOdTsc1xVT"
+  },
+  {
+   "label": "mus_cellar_archive_l1_marimba",
+   "model_id": "eleven_music_v2_5",
+   "takes": 1,
+   "batch": "C2",
+   "key": "A minor",
+   "model_parameters": {
+    "duration_seconds": 64,
+    "instrumental": true,
+    "lyrics_type": "instrumental"
+   },
+   "prompt": "Sparse solo low marimba with soft mallets in A minor, using only A, B, C, D, E, F and G: slow single notes and quiet two-note figures with long pauses, like slow drops falling into still water under a vault, free time with no pulse and no percussion, intimate and close. No bass drone, no strings, no piano. Hushed and patient, steady energy with no intro and no ending, so it can loop. Instrumental only: no vocals, no voice, no choir, no humming, no spoken word.",
+   "credits": 960,
+   "node_id": "1Amm9K3PBeJlQKMpBcPv"
+  },
+  {
+   "label": "mus_cellar_archive_l2_low_winds",
+   "model_id": "eleven_music_v2_5",
+   "takes": 1,
+   "batch": "C2",
+   "key": "A minor",
+   "model_parameters": {
+    "duration_seconds": 64,
+    "instrumental": true,
+    "lyrics_type": "instrumental"
+   },
+   "prompt": "Soft low brass and bassoons in A minor, using only A, B, C, D, E, F and G: slow sustained chords A minor, F major, C major and G major, changing every eight seconds or so, free time with no pulse and no percussion, like stacked tea chests rising to a high window. No melody, no piano. Heavy but warm, steady energy with no intro and no ending, so it can loop. Instrumental only: no vocals, no voice, no choir, no humming, no spoken word.",
+   "credits": 960,
+   "node_id": "DD2yQgZgjoHwzRTVr42r"
+  },
+  {
+   "label": "mus_cellar_archive_l3_cello",
+   "model_id": "eleven_music_v2_5",
+   "takes": 1,
+   "batch": "C2",
+   "key": "A minor",
+   "model_parameters": {
+    "duration_seconds": 64,
+    "instrumental": true,
+    "lyrics_type": "instrumental"
+   },
+   "prompt": "A slow, tender solo cello melody in A minor, using only A, B, C, D, E, F and G, with a faint bowed glass counter-line, free time with no pulse and no percussion, long held notes and breaths between phrases, like an old inventory read by lamplight. No bass, no chords, no piano. Tender and grave, steady energy with no intro and no ending, so it can loop. Instrumental only: no vocals, no voice, no choir, no humming, no spoken word.",
+   "credits": 960,
+   "node_id": "VhVqeDiHG89rzYhZVk8X"
+  },
+  {
+   "label": "mus_tablet_vault_l0_ground",
+   "model_id": "eleven_music_v2_5",
+   "takes": 1,
+   "batch": "C2",
+   "key": "A minor",
+   "model_parameters": {
+    "duration_seconds": 64,
+    "instrumental": true,
+    "lyrics_type": "instrumental"
+   },
+   "prompt": "Sparse ambient drone in A minor, using only A, B, C, D, E, F and G, no tempo, no percussion: a bowed double bass and a soft low ancient lyre holding a soft A with an open fifth on E, cool and dry like a low stone vault of clay tablets on wooden trays. No melody, no piano. Still and ancient, steady unchanging energy with no intro and no ending, so it can loop. Instrumental only: no vocals, no voice, no choir, no humming, no spoken word.",
+   "credits": 960,
+   "node_id": "LlUqR6IDwQtahY0fZ1Mv"
+  },
+  {
+   "label": "mus_tablet_vault_l1_lyre",
+   "model_id": "eleven_music_v2_5",
+   "takes": 1,
+   "batch": "C2",
+   "key": "A minor",
+   "model_parameters": {
+    "duration_seconds": 64,
+    "instrumental": true,
+    "lyrics_type": "instrumental"
+   },
+   "prompt": "Sparse solo plucked ancient lyre in A minor, using only A, B, C, D, E, F and G: slow single notes and quiet two-note figures with long pauses, like knots counted one by one on a coloured cord, free time with no pulse and no percussion, intimate and close. No bass drone, no strings, no piano. Old and gentle, steady energy with no intro and no ending, so it can loop. Instrumental only: no vocals, no voice, no choir, no humming, no spoken word.",
+   "credits": 960,
+   "node_id": "HJShF9eH7bcgcNy1w6zo"
+  },
+  {
+   "label": "mus_tablet_vault_l2_strings",
+   "model_id": "eleven_music_v2_5",
+   "takes": 1,
+   "batch": "C2",
+   "key": "A minor",
+   "model_parameters": {
+    "duration_seconds": 64,
+    "instrumental": true,
+    "lyrics_type": "instrumental"
+   },
+   "prompt": "Soft low strings in A minor, using only A, B, C, D, E, F and G: slow sustained chords A minor, F major, C major and G major, changing every eight seconds or so, free time with no pulse and no percussion, like trays coming level on their trestles one by one. No melody, no piano. Calm and patient, steady energy with no intro and no ending, so it can loop. Instrumental only: no vocals, no voice, no choir, no humming, no spoken word.",
+   "credits": 960,
+   "node_id": "LQeI6Sfu3VbYeuBwHHqd"
+  },
+  {
+   "label": "mus_tablet_vault_l3_ney",
+   "model_id": "eleven_music_v2_5",
+   "takes": 1,
+   "batch": "C2",
+   "key": "A minor",
+   "model_parameters": {
+    "duration_seconds": 64,
+    "instrumental": true,
+    "lyrics_type": "instrumental"
+   },
+   "prompt": "A slow, tender solo ney (an end-blown reed flute) melody in A minor, using only A, B, C, D, E, F and G, with a faint sustained viola, free time with no pulse and no percussion, long held notes and breaths between phrases, like the first keeper's count, read again after a long time. No bass, no chords, no piano. Tender and old, steady energy with no intro and no ending, so it can loop. Instrumental only: no vocals, no voice, no choir, no humming, no spoken word.",
+   "credits": 960,
+   "node_id": "F0PrcARo7aKrcrBw4Db1"
+  },
+  {
+   "label": "mus_own_timeline_wing_l0_ground",
+   "model_id": "eleven_music_v2_5",
+   "takes": 1,
+   "batch": "C2",
+   "key": "D minor",
+   "model_parameters": {
+    "duration_seconds": 64,
+    "instrumental": true,
+    "lyrics_type": "instrumental"
+   },
+   "prompt": "Sparse ambient drone in D minor, using only D, E, F, G, A, B-flat and C, no tempo, no percussion: a soft string orchestra holding a soft D with an open fifth on A, open and light like a new gallery of shelves still being set out. No melody, no piano. Calm and hopeful, steady unchanging energy with no intro and no ending, so it can loop. Instrumental only: no vocals, no voice, no choir, no humming, no spoken word.",
+   "credits": 960,
+   "node_id": "fXE7k89ZKlm3gykgWoJI"
+  },
+  {
+   "label": "mus_own_timeline_wing_l1_felt_piano",
+   "model_id": "eleven_music_v2_5",
+   "takes": 1,
+   "batch": "C2",
+   "key": "D minor",
+   "model_parameters": {
+    "duration_seconds": 64,
+    "instrumental": true,
+    "lyrics_type": "instrumental"
+   },
+   "prompt": "Sparse solo felt piano, very soft, in D minor, using only D, E, F, G, A, B-flat and C: slow single notes and quiet two-note figures with long pauses, like rain on a high window in your own time, free time with no pulse and no percussion, intimate and close. No bass drone, no strings, no other instruments. Intimate and warm, steady energy with no intro and no ending, so it can loop. Instrumental only: no vocals, no voice, no choir, no humming, no spoken word.",
+   "credits": 960,
+   "node_id": "XiL5JsiJl2ZNwIrdSwQ7"
+  },
+  {
+   "label": "mus_own_timeline_wing_l2_strings",
+   "model_id": "eleven_music_v2_5",
+   "takes": 1,
+   "batch": "C2",
+   "key": "D minor",
+   "model_parameters": {
+    "duration_seconds": 64,
+    "instrumental": true,
+    "lyrics_type": "instrumental"
+   },
+   "prompt": "A soft modern string orchestra in D minor, using only D, E, F, G, A, B-flat and C: slow sustained chords D minor, B-flat major, F major and C major, changing every eight seconds or so, free time with no pulse and no percussion, like a long marble gallery in ordinary daylight. No melody, no piano. Warm and open, steady energy with no intro and no ending, so it can loop. Instrumental only: no vocals, no voice, no choir, no humming, no spoken word.",
+   "credits": 960,
+   "node_id": "7HsSUdKlzS3SNqNGJSFr"
+  },
+  {
+   "label": "mus_own_timeline_wing_l3_cello",
+   "model_id": "eleven_music_v2_5",
+   "takes": 1,
+   "batch": "C2",
+   "key": "D minor",
+   "model_parameters": {
+    "duration_seconds": 64,
+    "instrumental": true,
+    "lyrics_type": "instrumental"
+   },
+   "prompt": "A slow, tender solo cello melody in D minor, using only D, E, F, G, A, B-flat and C, with a faint felt piano counter-line, free time with no pulse and no percussion, long held notes and breaths between phrases, like coming home to somewhere you have never been. No bass, no chords. Tender and hopeful, steady energy with no intro and no ending, so it can loop. Instrumental only: no vocals, no voice, no choir, no humming, no spoken word.",
+   "credits": 960,
+   "node_id": "Yz6vusIzAmxX4Y6CLop3"
+  }
+ ],
+ "spare_sfx_node": "kWEazQrf4F9v13DpElU6",
+ "flow_id": "00jSYDu4FYHoYcH8q9LY"
+}

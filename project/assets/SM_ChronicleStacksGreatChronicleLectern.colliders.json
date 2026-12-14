@@ -1,0 +1,71 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_ChronicleStacksGreatChronicleLectern_0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.476005,
+        0.266278,
+        0.343871
+      ],
+      "pos": [
+        -0.002374,
+        0.266659,
+        0.029664
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_ChronicleStacksGreatChronicleLectern_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.54147,
+        0.266036,
+        0.338933
+      ],
+      "pos": [
+        -0.000875,
+        0.799459,
+        -0.033398
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_ChronicleStacksGreatChronicleLectern_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.567964,
+        0.264051,
+        0.170975
+      ],
+      "pos": [
+        -0.000529,
+        1.334001,
+        0.082825
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

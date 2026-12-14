@@ -1,0 +1,77 @@
+schema: 2
+id: bills-of-the-town-hall-1
+kind: book
+status: draft
+review: [orcadian-reader]
+title: "Bills of the Town Hall, Stromness: Concerts, Dances, Lectures and Pictures, Part I: Winter 1923–24, the Concert Bills"
+spine: "TOWN HALL"
+author: "the Town Hall Committee, Stromness"
+date: { year: 1923, display: "Stromness, 1923–24" }
+
+stratum: 0
+class: 7
+division: 90
+mark: TOW
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [31, 24, 2.2]
+  mass_kg: 0.8
+  binding: "a house fair copy: plain sea-grey cloth over boards, the open-hand watermark in every leaf; set page for page as the original was, the first of two guard-books into which the hall’s caretaker pasted one of every bill printed for the hall, each bill reproduced within a ruled frame in the house’s plain print with its printer’s line at the foot; TOWN HALL stamped in small plain capitals on the spine, the year larger at its foot, and the volume numeral (I.1 to I.18) on a small plate at the head of the spine"
+  cover: "A broad, tall board in sea-grey cloth, new, with square sharp corners, thicker than its page count needs, as a guard-book is, the fore-edge stepped where the copied bills stand out from the stubs. Stamped in small plain capitals: BILLS OF THE TOWN HALL, STROMNESS. Below, smaller: THE CONCERT BILLS, 1923–24. On the spine, TOWN HALL, and a small plate at its head with the volume numeral. At the foot of the spine, larger than the rest, the year: 1923."
+  condition: pristine
+  colour: "sea grey"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+set: { id: bills-of-the-town-hall, index: 1, of: 2 }
+room: flett-shelves
+tells: [imprint-checks]
+
+text: |
+  *Town Hall, Stromness. Bills of the winter season 1923–24: one of every bill printed for the Hall, pasted in by the Caretaker as they came from the printer.*
+
+  **Hallowe’en Dance** in the Town Hall, Wednesday 31st October, at 9 o’clock. Music by the Stromness Orchestral Band. Gents 2s., Ladies 1s. 6d., including tax. Guisers in costume admitted at half price, and must unmask at the door to the caretaker, who knows them all in any case. Dancing until 2 a.m. *J. Bichan, Printer, Victoria Street.*
+
+  **Football Club Social and Dance**, Friday 9th November, at 8 o’clock. Tea at the interval, and songs by members of the Club, who have been asked to choose them with care. The Cup will be presented to the captain of the winning side by the Provost, who will say a few words, and the captain a few fewer. Gents 2s., Ladies 1s. 6d. *J. Bichan, Printer.*
+
+  **Grand Concert**, Friday 23rd November, at 8 o’clock. Part I. Selection, the Stromness Orchestral Band. Song, ‘The Herring Boats are Home’, Miss Sinclair. Violin, slow airs, Mr T. Harcus. Recitation, ‘The Ferry in a Gale’, Mr Rorison (by request, again). Comic song, ‘The Laird’s New Gig’, Mr A. Velzian.
+
+  Part II. Part-song, the Stromness Choral Society. Duet, ‘Over to Graemsay’, Miss Sinclair and Mr J. Scollay. Sketch, ‘The Bicycle at the Pier Head’, by members of the Literary Society, in which nobody can ride it. Selection, the Band. Front seats 1s. 6d., back seats 1s., children 6d. In aid of the Hall Piano Fund. *J. Bichan, Printer.*
+
+  **Sale of Work** in aid of the Piano Fund, Saturday 1st December, from 3 o’clock until 6. Stalls: the Fancy Stall, the Home Baking Stall and the Produce Stall, which this year will have a hen. Miss Sinclair has kindly promised to sing at 4, and the Orchestral Band to play from the gallery while the stallholders recover. Tea in the supper room, 6d. Admission 3d.
+
+  ---
+
+  **Lecture, with Lantern Views**, Friday 14th December, at 8 o’clock: ‘Among the Ice: Twenty Seasons with the Davis Strait Whalers’, by Captain J. Garson, Master Mariner, late of Stromness and Dundee.
+
+  Upwards of a hundred views from the Captain’s own plates: the ships leaving the harbour in March, the floe, the bergs, the ship’s carpenter at work in the ice, and the people of the Baffin shore who came out to trade and to watch the whalers make fools of themselves. Chair, the Provost. Silver collection.
+
+  **Children’s Christmas Treat**, Friday 21st December, at 5 o’clock. Action songs by the Infant Class; recitations; a play, ‘The Peedie Hen that Went to Kirkwall’, by Standard III; a bag of sweets for every child. Father Christmas will attend, by arrangement with the mail steamer, weather permitting. Parents admitted free if they sit at the back and do not prompt.
+
+  **Hogmanay Dance**, Monday 31st December, at 10 o’clock, to the Stromness Orchestral Band, who undertake to keep playing until the New Year is in and some time after. Gents 3s., Ladies 2s. 6d., including tax. Refreshments in the supper room. The Committee asks that first-footing be left until the doors are shut, and that the Caretaker be thanked on the way out, he being the last to bed.
+
+  **New Year Concert and Dance**, Friday 4th January 1924, at 8 o’clock. The Committee have pleasure in announcing Miss Ethel Mowat, Soprano, of Aberdeen, who will sing Scottish and English songs, with Miss A. Groat, Kirkwall, at the piano. The Orchestral Band. Violin, slow airs, Mr T. Harcus. Recitation, Mr Rorison.
+
+  ---
+
+  Dancing from 10.30 until 3 a.m., to the Band. Tea and cakes at the interval by the Ladies of the Committee. Concert and dance 2s. 6d.; dance only 2s. Patrons from Kirkwall are reminded that the road is long and dark, and the Committee accepts no responsibility for hired cars. *J. Bichan, Printer.*
+
+  **Burns Anniversary Supper and Concert**, Friday 25th January, in the Hall. Supper at 6 o’clock, after which the Immortal Memory will be proposed by Mr J. Scollay. Songs and recitations from the company; Mr Rorison will recite, within reason. Dancing after, to the Orchestral Band. Tickets 3s. 6d., from the Caretaker. *J. Bichan, Printer.*
+
+  **Public Meeting of Ratepayers**, Tuesday 5th February, at 8 o’clock, the Provost in the chair. Business: the water supply to the North End; the state of the steps at the Pier Head; the harbour dues; and any other business, which the Provost trusts will be little. Ratepayers are asked to speak one at a time and to keep to the subject, the Hall having only one fire.
+
+  **The Stromness Choral Society**, Annual Concert, Friday 15th February, at 8 o’clock. Part-songs, glees and solos. Conductor, Mr W. Scollay. Accompanist, Miss A. Groat. The Society’s fortieth winter. The programme will be found on the chairs, and the Society asks that it be left on them at the close, as there are not enough to go round twice.
+
+  **Leap Year Dance**, Friday 29th February, at 9 o’clock, when the ladies of the town will ask the gentlemen, and the gentlemen will be expected to accept. Ladies’ tickets 2s. 6d., Gents 1s. 6d., the difference being the Committee’s. Music by the Stromness Orchestral Band. The Committee reminds the ladies that a refusal must be given in writing, and in no case to the Band.
+
+  **Concert in Aid of the Lifeboat**, Friday 21st March, at 8 o’clock, under the patronage of the Honorary Secretary of the Stromness Branch of the R.N.L.I. The Orchestral Band; songs by Miss Sinclair; a reading, ‘The Launch’, by Mr Rorison, who has been asked this time for something new. Collecting boxes at the door. *J. Bichan, Printer.*
+
+  **The Stromness Dramatic Club** will present on Friday 28th March, at 8 o’clock, two farces in one evening: ‘The Wrong Parcel’ and ‘Mrs Peebles Takes the Steamer’. Between the farces, songs by Miss Sinclair and a reading by Mr Rorison, who has been asked for something shorter. Seats 2s. and 1s. 6d., children 6d. All proceeds to the Hall Piano Fund, in the hope of a final push.
+
+  **Found at the Hall** since Hogmanay, and to be had from the Caretaker on describing them: a lady’s glove, a gentleman’s hat (grey, a good deal worn), a mouth-organ, a bag of oatcakes, a pair of spectacles and a child’s boot. Articles not claimed by the end of March will be sold at the Hall door for the Piano Fund. The Caretaker adds that the hat is not his, and that he has tried it.
+
+  ---
+
+  **The Caretaker begs to inform** hirers that the Hall will be closed during April for the painting of the ceiling, and that the Piano Fund has reached its mark, for which the Committee thanks the town. Bookings for the summer to the Caretaker, at the Hall door any evening after 6. Chairs are not to be taken from the Hall for weddings without his leave.

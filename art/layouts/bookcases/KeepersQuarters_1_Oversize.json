@@ -1,0 +1,85 @@
+{
+ "name": "SM_Bookcase_KeepersQuarters_1_Oversize",
+ "width": 1.412,
+ "height": 2.399,
+ "depth": 0.712,
+ "tris": 2472,
+ "opening": [
+  -0.583,
+  0.583
+ ],
+ "covers_oversize": true,
+ "rail_height": 2.045,
+ "rows": [
+  {
+   "row": 0,
+   "kind": "shelf",
+   "form": "f",
+   "clear": 0.46,
+   "depth": 0.5345,
+   "width": 1.1658,
+   "slot_pitch": 0.072,
+   "slots": 16,
+   "x0": -0.5829,
+   "z": 0.24,
+   "y": -0.5665
+  },
+  {
+   "row": 1,
+   "kind": "shelf",
+   "form": "f",
+   "clear": 0.46,
+   "depth": 0.5345,
+   "width": 1.1658,
+   "slot_pitch": 0.072,
+   "slots": 16,
+   "x0": -0.5829,
+   "z": 0.725,
+   "y": -0.5665
+  },
+  {
+   "row": 2,
+   "kind": "shelf",
+   "form": "t",
+   "clear": 0.245,
+   "depth": 0.5345,
+   "width": 1.1658,
+   "slot_pitch": 0.036,
+   "slots": 32,
+   "x0": -0.5829,
+   "z": 1.21,
+   "y": -0.5665
+  },
+  {
+   "row": 3,
+   "kind": "shelf",
+   "form": "t",
+   "clear": 0.245,
+   "depth": 0.5345,
+   "width": 1.1658,
+   "slot_pitch": 0.036,
+   "slots": 32,
+   "x0": -0.5829,
+   "z": 1.48,
+   "y": -0.5665
+  },
+  {
+   "row": 4,
+   "kind": "shelf",
+   "form": "t",
+   "clear": 0.245,
+   "depth": 0.5345,
+   "width": 1.1658,
+   "slot_pitch": 0.036,
+   "slots": 32,
+   "x0": -0.5829,
+   "z": 1.75,
+   "y": -0.5665
+  }
+ ],
+ "slots_total": 128,
+ "slots_per_m": 90.7,
+ "carcass_depth": 0.546,
+ "back_finished": true,
+ "collider_depth": 0.688
+}

@@ -1,0 +1,80 @@
+schema: 2
+id: the-day-book-of-walter-brackley-4
+kind: book
+status: draft
+title: "The Day-Book of Walter Brackley, Clerk of the Thoughts at Cambridge, Part IV: the 359th Year"
+spine: "BRACKLEY"
+author: "Walter Brackley, clerk of the thoughts"
+date: { year: 1444, display: "Cambridge, in the Survey’s 359th year" }
+
+stratum: 4
+class: 9
+division: 45
+mark: BRA
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [23, 16, 6]
+  mass_kg: 6.0
+  binding: "the fourth of five lead-cased day-books, thicker than the third; oak boards sheathed in sheet lead hammered over the edges, a paper label pasted on the lead with ‘the 359th year’ in Brackley’s hand, the figures shaky, as if written by a man not long out of a fever; this year’s four volumes are four small lead-cased books, stamped BRACKLEY in small square capitals with the set numeral (4.1 to 4.22) punched beside it"
+  cover: "A small, thick lead-cased day-book, dull grey and dented along one side, lying flat with the dust level on it. The pasted paper label reads ‘the 359th year’ in a hand that shakes a little on the figures. Stamped small in square capitals: BRACKLEY, with a punched numeral beside it."
+  condition: sound
+  colour: "lead grey, white paper"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: immovable
+    trigger: carry
+    ends: counter:levitate
+    note: "A year of a man’s days, and every thought he had in them, entered by the desk beside him."
+yield: { read: 3, shelve: 1 }
+set: { id: the-day-book-of-walter-brackley, index: 4, of: 5 }
+room: lead-stack
+tells: [immovable]
+
+text: |
+  *The first week of the 359th year.* A hard frost, the hardest Thomas remembers. The Cam has frozen along both banks and runs in a black channel down the middle, slower than ever. The ink thickens in the well by noon, and Simon and I sit with our wells in our laps to keep them warm, like two old wives with their cats.
+
+  *St Agnes.* Shivering at the lecture, and hot by night. Thomas’s wife says it is the frost in my chest, and sends up a brick and a second blanket. By the morning I could not get my desk on my back, and stayed in my room. Simon brought his desk up the stair and set it by my bed.
+
+  *The days after.* Master John Fulbourn, the physician from by the Market, climbed the stair with his bag. He took my wrist and counted, and looked at my tongue, and asked what I had eaten. Warm ale, he said, and to stay abed, and not to think too hard, which made Simon laugh, and then cough to cover it.
+
+  *The fever.* I write this after, from what Simon has let me read. My thoughts in the fever were many and short and very hot, like sparks off Thomas’s grindstone. The Huntingdon road, my mother’s kitchen, the number of steps on the stair, over and over. A blackbird. Simon says a fevered man’s short thoughts weigh as much as a well man’s long ones.
+
+  *The days after.* Thomas’s wife warmed the ale on her fire and brought it up in a jug with a cloth on top. Simon held the cup when my hands were bad. The town’s clerk who has our house sat on the landing entering the jug, the cloth and the stair, and asked after me through the door each morning, which I took kindly.
+
+  *Candlemas.* Up, thin, and back at the schools with my spectacles on their cord. Master Fulbourn’s bill was more than the spectacles. Paid it in two halves. He says I have a good constitution for a clerk, and that he has entered nobody in his life, being a physician, and does not know how we bear it.
+
+  *Lent.* Sent to a hall by the Market to enter a scholar named Nicholas Coton, who thinks only in sums. I have never seen the like. Leaf after leaf of reckoning, at lectures, at dinner, in the street. Not one thought of dinner in a week. He did not seem unhappy. He hums to himself when a sum comes out.
+
+  *The weeks after.* Nicholas’s volumes are the heaviest in his college, the steward says, for a sum is a dense thing to enter, and he thinks a great many of them. His were the first rolled downstairs. The steward complains of him, and Nicholas apologises every time, and goes on thinking in sums, being unable to help it.
+
+  *St George.* Walked with Nicholas by the river. He asked what I think about while I enter. I said: the scholars, and dinner. He said he had tried to think of dinner once, to give the steward some peace, and it came out a sum of the loaves. Simon entered all three of us walking, and the river, slowly.
+
+  *Whitsun.* A letter from my mother. She had heard of the fever from the carrier, a month after it was over, and was frightened a month late. Wrote back the same day that I am mended, that I eat, that the physician says I have a good constitution, and that I have a friend who thinks only in sums.
+
+  *Corpus Christi.* The procession went through the town in the morning, with the guilds and their banners, and the clerks of the thoughts were set to enter it as it passed, a clerk to every street. I had Bridge Street. A mercer’s boy carrying a candle thought only of the candle, and a cooper’s wife thought of her feet, and an old scholar in the rear thought of the first procession he had ever seen. Simon entered all three, and me entering them, and the banner of the Tailors going by upside down.
+
+  *St Swithin.* No rain, and the Cam lower under the Great Bridge than Thomas has known it, so that the stones his grandfather set in the bed of it showed grey above the water. Boys waded out to them, and the town’s clerks entered each boy and the depth, which was at the knee, and what each boy thought, which was of the cold. Thomas says that if it rains tomorrow it will rain for forty days, and that he is willing to be wrong. Simon entered his willingness, and the stones, and me looking at the stones.
+
+  *Lammas.* The first loaf of the new corn, blessed at St Benet’s and brought round to the poor scholars. I had a piece the size of my thumb, and thought it the best bread I ever ate, and Simon entered the thought and the bread and the thumb. Nicholas Coton ate his, and thought, as I could see, of the number of loaves in the town. I asked him. He said he had only reached the baker’s oven.
+
+  *The week of Holy Rood.* Master Fulbourn came by to see how I did, and went away satisfied, for I am stout again, and have a colour. He bade me keep out of draughts and out of the thoughts of clerks who think too quickly. He said he had known a man who stood too near a lawyer at a dinner and was ill for a week. I entered it for Simon, to save him the pains.
+
+  *Stourbridge Fair.* Sent out with Simon to the fair, along the river road, to enter the chapmen. The chapman’s mind is the hardest work in our trade, for he thinks of forty things at once and each is a price. A seller of ribbons, in a quiet hour, thought of her mother’s kitchen, which I entered gladly, there being so little of it. We came home with sore heads and a pennyworth of ginger.
+
+  *Michaelmas.* New scholars. The boy of three Michaelmases ago is a bachelor now and thinks of a girl at the Market, which I entered with a good deal of satisfaction. Simon’s volumes of me this year are the thickest yet, the fever being in them. He says he could feel it in his pen.
+
+  *Martinmas.* Thomas’s wife has made a great goose pie and set it on the table with the lid on, and every thought in the house has been going toward it since the morning. The clerks of the thoughts say it is a hard day to enter, being all one thought; I have entered it as one thought, in five hands, and the pie. It was a good pie. I thought so, and Simon wrote it, and I read it back.
+
+  *St Catherine.* The scholars carried a wheel about the town in memory of the saint, and the clerk who entered the wheel, being a young clerk and wishing to be thorough, entered the turning of it, and got giddy, and sat down on the church step. He was entered sitting by the clerk beside him, a kindly man with grey in his beard. I stood by and thought that I had once sat on a step so, and entered nothing, and was glad of it.
+
+  *Advent.* Thomas has hung a wreath of holly over the stair door and says it is to keep out the cold. It does not. It does keep the stair a little brighter, and the scholars thought of it as they went up, and so did I, and Simon entered all of us thinking of it, so that a bit of holly is in some forty volumes of this year, which I find a pleasant thing to know.
+
+  *St Nicholas.* The boy-bishop was chosen in the college by the Market, a small scholar with a pink face who wore the mitre over one eye and thought, very plainly, that he was going to be sick. He was not. He blessed the hall, and the hall thought itself blessed, and the steward thought the mitre a good one, and was entered thinking so. The boy’s thought, afterwards, was of his mother, and I entered that with some care.
+
+  *St Thomas.* Thomas’s name-day, and a barrel of ale from his brother at Trumpington, and the whole house on the stair to drink it, the physician too. We drank to Thomas, and to his wife’s health, which is good, and to the stair, which bears us. Simon thought a great deal in a short time, and I could see him enter it, and I thought of nothing, and that, I was told, was entered also.
+
+  *The year’s end.* The town’s ground floors are full. The clerks have begun to roll the town’s volumes out onto Midsummer Common, in rows under tarred cloths, with the cows grazing between. My year went down the plank and out with the rest. The stair creaks on every step now. Thomas says he no longer hears it.

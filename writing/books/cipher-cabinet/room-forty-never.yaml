@@ -1,0 +1,54 @@
+schema: 2
+id: room-forty-never
+kind: book
+status: draft
+title: "The Telegram That Was Never Read"
+spine: "THE TELEGRAM THAT WAS NEVER READ · HALL"
+author: "Edith Hall"
+date: { year: 1931, display: "London, 1931" }
+
+stratum: 2
+divergence: { year: 1917, point: "The Zimmermann telegram is never decrypted, and America stays out of the Great War another year." }
+class: 4
+division: 50
+mark: HAL
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [19, 12.5, 1.8]
+  mass_kg: 0.28
+  binding: "plain dark green publisher’s cloth, the spine lettered in gilt; printed for the author in a run of two hundred, on a cream wove paper that has begun to brown at the edges"
+  cover: "A modest small book in dark bottle-green cloth with no decoration on the front board but a single blind-stamped rule near the edges. Gilt letters on the spine, slightly dulled: THE TELEGRAM THAT WAS NEVER READ — HALL. A thin slip of yellowed telegraph form pokes out from the top edge as a bookmark, printed with a few columns of five-figure groups in faded purple."
+  condition: sound
+  colour: "bottle green"
+
+length: excerpt
+yield: { read: 2, shelve: 1 }
+room: cipher-cabinet
+tells: [imprint-wrong]
+
+text: |
+  I was the other Hall in Room 40, no relation, which amused the Admiral more than it amused me.
+
+  Room 40 was not a room of forty. It was a room on the first floor of the Old Building that held, at the start, a dozen of us and a coal-scuttle, and was named for the number on the door by someone who saw no reason to waste a name. By the end it had spilled into three rooms and a corridor. We were schoolmasters, a few clergymen, a publisher, and a professor of German who could not be got to say a good word of anything in it.
+
+  The telegram came in on the seventeenth of January, 1917, in the German code we called 0075, of which we had perhaps a third. For five weeks Mr de Grey and I sat over it in the Old Building, the gas lit all day. We had *Mexico*. We had *Japan*. We had a word that might have been *Arizona*, if it was not *alliance*. We never had the rest.
+
+  The telegram was not a long one, and that is the cruelty of it. Perhaps a hundred and fifty groups of figures, five to the group, on a flimsy the colour of weak tea, and for five weeks every one of them sat on my desk and looked back at me. A longer message would have repeated itself and given us a way in. This one said what it had to say once, and plainly, to those who had the book.
+
+  We worked it as one works a tapestry from the back. A group that came twice was a word that mattered; a group that came once might be a name. Mr de Grey kept the lists and I kept the pencil. It was a soft one, from my father’s office, which I would not lend, and I have it still, worn down to two inches.
+
+  We ate at our desks. The Admiral’s secretary brought sandwiches at one and tea at four, and took the cups away without a word, which I believe was a courtesy. By the third week the paper on the walls had a ring of tea-stains at the height of a seated head. Nobody was ever told to stop.
+
+  The Admiral came down in the third week and stood behind my chair. He asked whether we should have it by Friday. Mr de Grey said we should not. The Admiral said that in that case it had better be Monday, and went out whistling, which I have since understood was how he asked for things he knew he could not have.
+
+  On the thirtieth day we had a fourth word, which might have been a place and might have been a verb. I wrote it on the blotter and looked at it until it was a different word, and a better one, and then a worse. Mr de Grey said very kindly that we had been looking at it too long. I said that was the whole of the trade, and went on looking.
+
+  The Americans came in in the spring of 1918, and the war went on into the summer after, and for thirteen years I have worked at a sum I cannot finish: how many men a sentence I failed to read would have sent home sooner.
+
+  I stayed in the Old Building until the autumn of 1919, reading German naval signals, which were easy by then, and a rest. When the room was closed I was given a certificate and a month’s pay and told by a man I had not met that the work would never be spoken of. I kept that promise for twelve years. I have broken it only in this book, which has two hundred copies and, I think, no readers.
+
+  Mr de Grey sent me a card last Christmas, with a robin on it and nothing else, which is his way. I sent him one with a different robin. We have neither of us mentioned the telegram since the Armistice, and I believe it has not been out of either of our minds for a day.
+
+  I was very good at my work. I should like that written down somewhere.

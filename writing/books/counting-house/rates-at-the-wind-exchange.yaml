@@ -1,0 +1,74 @@
+schema: 2
+id: rates-at-the-wind-exchange
+kind: book
+status: draft
+title: "Rates and Remarks of the Wind Exchange at Brest, for Shippers Who Have Not Yet Chartered a Wind"
+title_original: "Cours et remarques de la Bourse des Vents de Brest"
+spine: "WIND RATES"
+author: "Maëlle Goasdoué, broker at the Wind Exchange, rue de Siam"
+date: { year: 2158, display: "Brest, 2158" }
+
+stratum: 3
+divergence: { year: 2048, point: "Ocean freight goes back to sail, and the sail-lofts learn to call a wind." }
+class: 3
+division: 30
+mark: GOA
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [20, 13, 0.9]
+  mass_kg: 0.2
+  binding: "each volume a slim book in covers of grown cedar veneer, pale and fragrant, the grain seeming to lie a little differently each time the book is opened; WIND RATES in black on the spine, and the part number in arabic on a small plate at the head of the spine"
+  cover: "A thin board of pale, honey-tan cedar with a fine straight grain and a clean resinous smell, slightly warm to the hand. The grain looks as if it has just shifted, the lines lying a fraction askew from where they were. Plain black lettering, Cours et remarques de la Bourse des Vents, with a small device of a gable window open on a blown curtain. WIND RATES in black down the spine, and a small plate at its head with an arabic numeral."
+  condition: sound
+  colour: "tan"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: counting-house
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  *Rates and remarks of the Wind Exchange, rue de Siam, Brest, for the March sailings of 2158; set down by a broker of the floor for shippers who have sent their goods by rail and canal until now and would like to try the sea. Rates are in euros, by the knot and the day. They move by the hour. These are the week’s.*
+
+  A called wind is sold by strength and length: knots at the sail, and days. A called wind seldom holds past two, so a longer passage is bought as several calls. A fresh-called westerly of nine knots stands this week at twenty-two euros the knot-day. For a six-day passage, that is nine times six times twenty-two: one thousand one hundred and eighty-eight euros, before insurance.
+
+  A fresh-called westerly to the Azores is dearer in March than in June, because in March everyone wants one and in June the weather gives them away. Old winds from the jars are dearer still: you are paying for a day somebody else has already had. Some clients say they sail differently. I sell them; I do not argue.
+
+  Shippers coming from the rails will want a comparison, so here it is, once. A load of Breton artichokes to Rotterdam by rail is a hundred and forty euros the tonne and four days, and by a called westerly it is ninety the tonne and three days, if the wind is good, and some other number of days if it is not. The Exchange does not advise. It prints both lines side by side and leaves the shipper to find the third.
+
+  A north-easterly for the Biscay crossing, called fresh at seven knots, stands this week at nineteen euros the knot-day. Four days of it, bought as two calls of two, since the loft will not sell a four, come to seven times four times nineteen: five hundred and thirty-two euros. The second call is cut at the end of the first, so that the cloth is opened twice, once on the second morning and once on the fourth.
+
+  Small craft are sold differently. A sailing barge going from Brest to Roscoff wants five knots for a single day, and the loft will call it for the morning at eleven euros the knot-day: fifty-five euros in all. A barge master who wants it before light pays the night rate, fifteen euros the knot-day, which for the same five knots is seventy-five. Most pay the fifty-five and wait for the sun, and say they like to see where they are going.
+
+  ---
+
+  The lofts at Recouvrance keep every day’s wind for three years, sealed in jars and labelled by date and quarter. A jar wind is priced by its day: a plain April Tuesday at thirty euros the knot-day, a good gale at twice that, and certain famous days at whatever the floor will bear. Nothing older than three years is on the sheet. If a loft offers you one, ask whose it was.
+
+  The quarters have their prices. The weeks of the equinox are dear in every year and cheap in none, since the wind of those days has the weight of the quarter behind it; a plain twentieth of March sells off the jar sheet at forty-four euros the knot-day, against thirty for the April Tuesday above. Midsummer winds are the lightest on the sheet and the cheapest, and the most asked for by shippers who think they are being clever. The loft does not dissuade them.
+
+  The underwriters across the street insure by the knot: this spring, four euros the knot-day on a wind called by a senior caller, six if a junior called it. On the westerly above, fifty-four knot-days at four euros is two hundred and sixteen. A natural wind they will not insure at any price. It costs nothing, and nobody can say who called it.
+
+  On the quay, the Consortium’s man takes the Consortium’s share before your goods go aboard. The port charges its calm levy, by the hour and the tide, for keeping the wind out of the basin, and calling canvas pays its duty by the square metre and the day. None of this is the Exchange’s doing, and none of it can be argued. I mention it so that you do not blame me.
+
+  The Exchange’s own commission is two euros in the hundred, paid by the buyer and not by the loft. On the six-day westerly at one thousand one hundred and eighty-eight, that is twenty-three euros and seventy-six cents, which I do not round, since a broker who rounds is a broker who is watched. The commission is entered on the same sheet as the rate, in the same hand, and may be examined by any shipper who asks.
+
+  Terms of payment. A wind is paid for on the morning it is called, by transfer, before the loft opens the gable. A shipper who wishes to reserve a call for a named day pays a tenth down, which the Exchange holds and returns in full if the sky is not fit for the caller to stand at the gable. Nothing is promised about what the wind will do once it is aboard.
+
+  ---
+
+  Go up to Recouvrance once before you charter, and stand in a loft at the hour of calling: the gable opened, the day said with its bearing, the wind coming in and lying down along the chalk. Do not speak to the caller. Do not ask for a favourite day. Madame Roux, who has called winds since before I was born, will tell you there is no such thing, and charge you for it.
+
+  Complaints, and what is not one. A wind that comes late is not a complaint, since the passage is the shipper’s. A wind that comes at the wrong bearing is, and the loft, on the master’s log, will replace it at half price. In nine years I have seen eleven such claims, and the Exchange has paid two. The other nine had read the compass in the dark.
+
+  A word on the cloth, since shippers ask. The called wind is folded into a length of sailcloth in the loft, tied at three places, and carried aboard in the locker with the lid down; it is not to be opened in harbour or in company. Masters say it is warmer than ordinary canvas to the hand, and that it moves a little when the boat is still. I took a length home to my cellar for one night, and I say only that I carried it back up before the milk came.
+
+  Last April a cider shipper of Quimper, new to sail, bought a fortnight of north-easterly for Vigo, seven calls of two days, folded into the cloth and paid for in advance. On the second morning a natural north-easterly came down the Channel and blew for ten days. His master sailed on it uninsured and was in Vigo in four. The seven calls came home in the locker, still folded, and stirred all the way.
+
+  He came to the Exchange for his money. The loft does not buy back a wind, and neither do I. I told him what I tell every shipper new to sail: the weather owes you nothing, and sometimes pays anyway. He has chartered through me every month since, a little less each time, and stands on the quay in the mornings sniffing the air like a farmer.
+variants:
+  - paragraph: 3
+    text: |
+      A fresh-called westerly to the Azores is dearer in March than in June, because in March everyone wants one and in June the weather gives them away. Old winds from the jars are dearer still: you are paying for a day somebody else has already had. Some clients say they sail differently. I sell them; I do not ask.

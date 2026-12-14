@@ -1,0 +1,42 @@
+Manuscript Mastery
+Copyright (c) 2026 Forasp (https://github.com/Forasp)
+
+This repository is under more than one licence. The file-by-file mapping is REUSE.toml at the
+repository root (plain text, in the REUSE format). A file's own "SPDX-License-Identifier"
+header, where present, takes precedence. The licence texts are in the LICENSES/ folder.
+
+  WHAT                                                      LICENCE
+  --------------------------------------------------------  ---------------------------------
+  Everything not listed below: the game and engine code     Creative Commons
+  (src/, tools/, tests/, bliss/), the art, audio, writing,   Attribution-NonCommercial 4.0
+  game data, scenes and documentation                        International (CC BY-NC 4.0)
+  Blender (bpy) scripts: art/blender/scripts/, and the       GNU GPL v3.0 or later
+  scripts in art/trials/ that carry a GPL-3.0-or-later
+  SPDX header
+  Four helper scripts shared by the Blender scripts and      MIT
+  the other tools (marked "SPDX-License-Identifier: MIT")
+  Fonts: art/fonts/, project/assets/fonts/                  SIL Open Font License 1.1
+                                                             (each with its own OFL.txt)
+
+In short:
+
+* You may share and adapt this project's code, art, audio and writing for NONCOMMERCIAL
+  purposes, with attribution, under CC BY-NC 4.0 (LICENSES/CC-BY-NC-4.0.txt,
+  https://creativecommons.org/licenses/by-nc/4.0/legalcode). Attribute as:
+  "Manuscript Mastery by Forasp, https://github.com/Forasp/Manuscript-Mastery, CC BY-NC 4.0".
+  Commercial use needs a separate licence from the copyright holder.
+
+* The Blender scripts are free software under the GNU General Public License, version 3 or (at
+  your option) any later version (LICENSES/GPL-3.0-or-later.txt). Their OUTPUT (.blend files,
+  renders, exported models and textures) is not covered by the GPL and is under CC BY-NC 4.0.
+
+* The four shared helper scripts are under the MIT License (LICENSES/MIT.txt), so both the
+  GPL scripts and the rest of the tools may use them.
+
+Public-domain material. The in-game library quotes extracts of historical works that are in the
+public domain. Those extracts stay in the public domain; the licences above cover only this
+project's own contribution (selection, arrangement, new translations, and all other writing).
+Sources are listed in CREDITS.md.
+
+Third-party material (fonts, build-toolchain runtime) is listed in THIRD_PARTY_NOTICES.md.
+Generated assets and their provenance are listed in CREDITS.md.

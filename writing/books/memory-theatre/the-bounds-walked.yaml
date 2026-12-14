@@ -1,0 +1,66 @@
+schema: 2
+id: the-bounds-walked
+kind: book
+status: draft
+title: "The Bounds Walked: How a Parish Keeps Its Boundaries in the Heads of Its Boys, by Its Clerk"
+spine: "BOUNDS"
+author: "Nathaniel Gandy, parish clerk of Long Whatton"
+date: { year: 1791, display: "Long Whatton, Leicestershire, 1791" }
+
+stratum: 0
+class: 1
+division: 40
+mark: GAN
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [20, 13, 0.5]
+  mass_kg: 0.08
+  binding: "fourteen thin pamphlets in brown sugar-paper wrappers, stab-sewn with hemp, a crude woodcut on each front of boys in a line along a hedge with willow wands; BOUNDS in ink down the spine, and the part numeral in roman on a small paper plate at the head of the spine"
+  cover: "A thin pamphlet in coarse brown sugar-paper, soft and furred at the edges, with flecks of straw in the paper itself. On the front a crude woodcut, the ink laid on heavily: a line of boys along a hedge, each with a long willow wand held up, and a stout man in a hat at their head. The stab-sewing shows as three knots of hemp in the gutter. BOUNDS is written down the spine in ink, large and careful."
+  condition: worn
+  colour: "brown"
+
+length: excerpt
+effects: []
+yield: { read: 2, shelve: 1 }
+room: memory-theatre
+tells: [imprint-checks]
+
+text: |
+  *An Account of the Walking of the Bounds of the Parish of Long Whatton, as it is done at Rogation-tide; set down by the Clerk for the Vestry, and for the use of whoever disputes the meadow next.*
+
+  On the Monday of Rogation week the vicar, the churchwardens, the overseers, the clerk and as many boys of the parish as can be got together go out from the church gate with willow wands, and walk the parish along its edge, and beat each mark with the wands as they come to it: the thorn, the stile, the ford and the stones in the hedge-bottoms.
+
+  The vicar reads at the boundary oak on the Hathern road, and that is all he does. The rest of the day is the clerk’s. I carry the bag with the buns and the pennies, and the old map, which nobody reads, and I tell the boys at each mark what is done there and why, and then it is done to them.
+
+  One year in three, I am told, it rains on Rogation Monday, and we walk it wet. A wet walk is a good one. The boys keep their wands and forget to be bored, and the stone in the hedge, which is slippery, takes a very satisfactory bump. The vicar reads under his hat at the oak and omits a verse. No one in the parish has ever been known to complain of a wet walking, or to forget one.
+
+  ---
+
+  A boundary is not kept on paper. Paper is lost, or burned, or argued with by attorneys. It is kept in heads, and in the youngest heads, since they will last longest. So every mark is given to the boys in some way they will not forget. Each is a little hard on them, and none is cruel, and each ends in a bun.
+
+  I carry the old map, which nobody reads; this year I opened it on the vestry table and found that it shows the brook where it was before the frost, and the ash not at all. I have written the marks along the margin in my own hand, as the boys say them, in pencil: the oak, the stone, the thorn, the ford, the ash. It is not a better map. It is a map that agrees with the boys, which has not been true of the old one for a hundred years.
+
+  At the stone in the hedge by the Kegworth lane each boy is taken by the arms and legs and bumped on it, smartly, once. The stone has no opinion of this, being a stone, and could be carted off by any man with a barrow. The boy has an opinion, and will carry it about the parish for the rest of his life.
+
+  At the thorn on the Hathern side each boy is made to put his arm into a hollow in the trunk, as far as the elbow, and say the name of the parish aloud. The hollow is dark and has been known to have an owl in it. The boy comes out with his arm cobwebbed and his voice a good deal higher than he went in with, and is given a penny, and told it is for the owl.
+
+  Between the oak and the Kegworth stone the line runs through Farmer Bakewell’s house. It always did; the house was built across it, and the old clerks never had it moved. So the party goes in at his front door, through his kitchen, and out at the back, with the wands held upright and the boys with their caps off. Mrs Bakewell has her best cloth on the table every Rogation Monday, and says she will not be caught out.
+
+  At the ash by Diseworth brook the boys are each held by the heels and their heads put under, briefly, and a penny given after. Old Amos Hind was ducked there in the year of the great frost and will swear to it before any justice. The meadow on this side of the ash is ours. He remembers the cold.
+
+  At the ford the smaller boys are carried across on the shoulders of the larger, and at the middle the larger are told to stumble. They always do. The bank on the farther side is Hathern’s, and we do not let the boys step on it, for fear of a quarrel; but we have the whole ford wet to the waist, and every one of them will tell you, when he is grown, that the water is cold at the ford.
+
+  At the field-gate by the mill, where the line leaves the lane, each boy is set to tell the clerk how the bars of the gate run, from the top, and any who is wrong has the gate shut gently on his coat-tail. It is the only mark where the boys are not hurt at all. They find this the hardest of the marks to remember, and it is the one the old men are surest of.
+
+  At the end of the day the vestry sits down at the Wheatsheaf to a round of beef, and the boys eat in the passage with their buns. The overseers pay out of the rate, and the churchwardens complain of it every year, and it is in the accounts as *ale for the perambulation*, a sum nobody has ever been able to read. I have given up writing it more plainly than the last clerk did.
+
+  ---
+
+  At Lady Day last the Diseworth vestry put their cows into Ash Meadow, saying the brook had shifted since the old times and the meadow lay on their side of it. Their clerk had a map, drawn by a surveyor from Derby, very handsome, with a compass in the corner. We had Amos.
+
+  Before the justice at Loughborough, Amos told how he was held by the heels the year of the frost, the ice first broken with the vicar’s stick, and his head put under on this side of the ash, and how he came up looking at the root that sticks out of the bank today. The justice asked how he could be sure, after sixty years. Amos said: “Sir, a man is not ducked through ice twice.”
+
+  The meadow was found ours, the surveyor having drawn the brook from the Diseworth vestry’s account and never walked it. This year the spring was kind, and we ducked none through ice, and the smallest boy asked me, wet, why it was done. I told him: so that when you are old there will be a man in Long Whatton who knows where the parish stops. He said he would sooner know where it starts.

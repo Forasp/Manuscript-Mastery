@@ -1,0 +1,68 @@
+schema: 2
+id: the-linen-book-of-the-salop-infirmary
+kind: book
+status: draft
+title: "The Linen-Book of the Salop Infirmary at Shrewsbury"
+spine: "INFIRMARY"
+author: "Mrs Elizabeth Gittins, matron of the Salop Infirmary"
+date: { year: 1793, display: "Shrewsbury, 1793" }
+
+stratum: 0
+class: 0
+division: 80
+mark: GIT
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [20, 10, 1.8]
+  mass_kg: 0.25
+  binding: "a narrow octavo in grey canvas over boards, the canvas faded paler at one corner where it hung by the drying-room stove; the leaves ruled in red for sheets, shifts, bed-gowns, rollers and towels, each issued, returned and condemned; INFIRMARY in black ink on the spine, and the part numeral in roman on a small plate at the head of the spine"
+  cover: "A narrow, upright book in plain grey canvas over boards, clean but softened by handling, one top corner faded to a paler grey like a cloth left by a warm stove. A loop of grey tape is sewn to the back board so it can hang from a hook. INFIRMARY in black ink on the spine, in a firm round hand. Inside, red-ruled columns, and the figures set down very straight."
+  condition: sound
+  colour: "grey"
+
+length: excerpt
+effects: []
+yield: { read: 2, shelve: 1 }
+room: cellar-archive
+tells: [imprint-checks]
+
+text: |
+  *The Linen-Book of the Salop Infirmary, for the year 1793, of sheets, shifts, bed-gowns, rollers and towels issued to the wards, returned from the wash, and condemned, by Elizabeth Gittins, matron.* Laid before the Weekly Board on the first Thursday of every quarter, who read it, as a rule, with more patience than the surgeons.
+
+  Lady Day quarter. Issued to the men’s ward, sheets, thirty pair; to the women’s, twenty-four pair. The washerwomen come on Mondays, four of them, and Mrs Pugh, who has washed for this Infirmary since its doors opened, counts every sheet back to me by its mark. She is never wrong, and she says so, and she is right about that too.
+
+  The mark of the Infirmary is worked on every article in red thread, the letters S.I., with the number of the ward beneath, and the marking done by the women of the house on winter evenings at the long table in the sewing-room. A sheet without its mark is not the Infirmary’s, and goes before the Board. One has so gone this year, from a farmer at Condover, who said he had borrowed it to carry a sick calf. The Board returned it to him, marked, with its compliments.
+
+  Condemned this quarter: four pair of sheets, being thin as a curate’s excuse; cut down for rollers by the ladies of the committee, who roll them tighter than the surgeons like. Issued to the men’s ward, two dozen shifts. Returned, twenty-three. The twenty-fourth went home on a carter from Wem, cured, and wearing it.
+
+  Of lint, scraped from the old linen by the women of the house, and by the patients who are well enough to sit up and wish for employment: twelve pounds to the apothecary this quarter, and the surgeons ask for more. Of old shirts, given by the gentlemen of the town, nine. A shirt with a coat of arms on the pocket is cut down in the same way as a plain one, and the arms are put in the rag-bag, where they do no harm.
+
+  ---
+
+  Midsummer quarter. The patients’ own clothes taken in at admission, aired, ticketed with ward and bed, and hung in the drying-room until they are wanted again. A farmer’s wife of Baschurch came in with a gown of such good stuff that the women’s ward got up, those that could, to look at it on its peg.
+
+  Of the nurses’ linen: aprons, of coarse holland, issued at the quarter, two to each nurse; caps, of cotton, the same; and a gown of the Infirmary’s grey stuff once in two years. The women say the gown is warm in winter and a trial in July. They are asked to wash their own aprons on Saturdays in the yard, and do, and the line behind the kitchen is hung with aprons like a row of flags.
+
+  The drying-room stove lit every Monday from a coal carried up from the kitchen range, and kept in through the week. In June it is too warm for anyone but the sheets. The porter sleeps by it in January and is not asked to account for himself, the room being the warmest in the Infirmary and he the coldest man in it.
+
+  Of soap, bought by the stone from a chandler in the Wyle Cop for the washerwomen: forty-eight stone in the year; and of soda, and of blue, and of starch for the caps and the surgeons’ neckcloths, who will have them stiff. Mrs Pugh has asked for a better soap, and been told the Board is considering it. She has been told that every year since the doors were opened, and has washed very well in the meantime.
+
+  Michaelmas quarter. Bought of a draper of Mardol, for new bed-gowns, sixty ells of linen; and of a Welshman at the flannel market, two pieces of flannel against the winter. Made up by the women of the house, bed-gowns, twenty; flannel waistcoats, fifteen. The ladies of the committee offered to make the waistcoats. The surgeons asked that they might not.
+
+  The bed-ticks of the women’s ward, emptied and washed in the first week of October, and refilled with new straw from the farm at Meole, delivered by cart. The porter and his boy do the filling, which takes two days, and during which the women’s ward must be shifted to the men’s side and the men to the floor of the corridor. The men were very civil about it. They said they had been in worse places than a corridor, and most of them had.
+
+  ---
+
+  The Board has desired me to ask after the shifts that go home on cured patients. I have asked. A woman of Ellesmere sent hers back by the carrier, washed and starched, wrapped round a pot of honey, with word that she had worn it to church on the Sunday to give thanks. The honey went to the women’s ward. The shift went back into the press.
+
+  Of blankets: issued to the wards for the winter, two to a bed, from the press on the second landing, where they have been aired in September on the line in the yard and shaken. Of the moth, found in four, which are to be mended and kept for the men’s ward, where they are less looked at. A bag of dried lavender from my own garden hung in the press, which the Board has not been charged for and I do not intend them to be.
+
+  Christmas quarter. Towels: issued to the surgeons, four dozen; returned, three dozen and a half, the rest being in a condition the surgeons say is my business and I say is theirs. Settled before the Board, who bought another two dozen and asked us both to be quiet. Rollers in hand, a hundred and twenty, very tight.
+
+  The surgeons’ aprons, of stout linen, twelve in number, and the sheets for the table where they work: issued on the morning of the day, and returned the same evening to the wash, and they are never kept in the ward overnight, by the surgeons’ own wish. Mrs Pugh has asked that the stains be left to her, and has asked it of the surgeons themselves, to their faces. She has her way of it, and the aprons come back the colour of the day they were made.
+
+  Of the Board’s visitors, on the last Thursday of the year: two gentlemen of the committee and a clergyman went through the wards with me and looked at the beds. The beds were made, and the sheets turned down a hand’s breadth at the top, as the Board has asked. One of the gentlemen put his hand under a pillow, found it clean, and said so. He seemed disappointed, and went on to the kitchen to see if he might be luckier there.
+
+  Cast up for the year. Sheets in the house, a hundred and thirty pair, of which forty are new and the rest are not; shifts, eight dozen; bed-gowns, sixty. The linen of this Infirmary is older than most of its patients, and in better health than any of them on the day they come in.

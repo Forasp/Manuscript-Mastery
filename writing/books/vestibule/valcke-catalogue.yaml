@@ -1,0 +1,88 @@
+schema: 2
+id: valcke-catalogue
+kind: book
+status: draft
+title: "Catalogue of Books Sold by Isaac Valcke at the Sign of the Golden Compass, Amsterdam"
+title_original: "Catalogus van Boeken, te bekomen bij Isaac Valcke, in de Vergulde Passer"
+spine: "CATALOGUS · VALCKE · 1689"
+author: "Isaac Valcke, bookseller"
+date: { year: 1689, display: "Amsterdam, 1689" }
+
+stratum: 0
+class: 0
+division: 15
+mark: VAL
+form: q
+
+language: dutch
+physical:
+  dimensions_cm: [21, 16, 1.2]
+  mass_kg: 0.22
+  binding: "printed quarto, stab-sewn into plain marbled paper wrappers; a woodcut of a pair of gilt compasses on the title-page; prices written into the margins in brown ink by the shop, and small crosses and notes added beside some entries in black ink by a customer"
+  cover: "Thin marbled paper wrappers in combed red, blue and ochre, the marbling worn pale along the spine. On the front wrapper a printed paper label inside a scrolled cartouche, with a small woodcut of a pair of open compasses and the part number. A brown thumb-mark at the lower corner where the wrapper was always opened."
+  condition: worn
+  colour: "marbled red and blue"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: vestibule
+tells: [imprint-checks]
+
+text: |
+  *Catalogue of Books, Old and New, in all Faculties and Tongues, to be had of Isaac Valcke, Bookseller, at the Sign of the Golden Compass in the Kalverstraat, Amsterdam, 1689. The prices are to be asked at the shop.* And beneath, in the shop’s brown ink: *or read here.*
+
+  **Books in Folio.** 1. The Great Atlas, in eleven volumes, coloured, bound in vellum and gilt; the twelfth volume wanting, as it was never printed. *f 350.* 14. An atlas of the coasts of the Indies, coloured, wanting two maps. *f 40.* 15. The same, wanting none, dearer. *f 64.* × *ask for the two maps of 14, separately.*
+
+  17. A Bible in Dutch, with the plates, in black calf, the clasps whole and the Holy Land coloured by the shop’s boy, who has been told not to. *f 30.* 18. A great book of the Fortifications of Europe, with the plans of eighty towns, three of them since taken. *f 20.* × *ask which three.* 19. The Voyages of the Dutch to the Indies, in nine parts, the fifth part gone to a customer. The rest are sold with a note that the fifth is much wanted. *f 36.*
+
+  22. A herbal, with the plants coloured by a hand that had not seen them. *f 9.* × 23. The Lives of the Admirals, with their portraits and their battles, the battles larger. *f 16.* 27. The canals and bridges of this city, every bridge numbered. Two bridges have been built since, and are written in at the end by the shop. *f 12.*
+
+  28. A herbal of the Low Countries, the plants coloured from the life, a better herbal than 22 and dearer by the difference. *f 14.* 29. The Ships of the Fleet, with a plate of each, and a sheet laid in to say which have since sunk. *f 12.* × *the sheet alone, for two stuivers.*
+
+  ---
+
+  **Books in Quarto.** 31. A treatise on windmills, with the plates. *f 6.* 32. The same, without the plates, for a gentleman who knows already how a windmill looks. *f 2.* × 33. On the draining of meres, with a plan of the Beemster, much handled. *f 4.*
+
+  36. Sermons preached in the Westerkerk, in two parts, the second shorter. *f 3.* 37. An arithmetic for merchants, with the rule of three explained twice, so that the second may be learnt if the first is not. *f 2.* × 38. A book of the signs of the weather, by a shepherd, with a plate of a shepherd. *f 1–5.*
+
+  40. The Declaration of His Highness the Prince of Orange, of his reasons for crossing into England, last autumn; in Dutch and in English, and the same in French for those who will have it in neither. *f 0–10.* × *have one; Jan has two.*
+
+  41. The Relation of the coronation of the King and Queen of England at Westminster, in April of this year, the engravings very fine and the date correct. *f 0–15.* 42. The same in French. *f 0–15.* 43. A pamphlet against the same, in Dutch, printed at Rotterdam by a man who does not give his name. *f 0–5.* × 44. A pamphlet for the same, by the same man. *f 0–5.*
+
+  46. A grammar of the Malay tongue, for the use of the Company’s servants, with the words for rice, of which there are many. *f 3.* 47. Letters from Batavia, of a merchant to his brother, printed without the brother’s leave. *f 1–10.*
+
+  50. A treatise on the diseases of seamen, with the remedies, of which the first is to remain ashore. *f 3.* 51. A cookery book of the Zeeland manner, with a receipt for mussels in nine ways, one of which the shop recommends. *f 1–10.* × 52. Poems on the death of a canary, forty, by various hands, one of them the canary’s owner’s. *f 0–8.*
+
+  ---
+
+  **Books in Octavo and Smaller.** 60. Tulips, their kinds and their prices, as they stood in the year 1637, the prices since struck through. *f 0–6.* × 61. A book of emblems, with a verse to every picture, a moral to every verse and a stain to every page. *f 1.*
+
+  64. A little book of the proverbs of the Netherlands, each with its meaning, one meaning wanting. *f 0–4.* 65. The Psalms in metre, for the use of the family, with the tunes noted. *f 0–8.* × 66. A Latin grammar, the declensions much thumbed at the third. *f 0–6.* 68. A Dutch and French dictionary, the French wanting. *f 1.*
+
+  75. A pocket almanac for this year, the eclipses foretold; one of them has already happened, as stated. *f 0–4.* 76. The same for next year, not yet printed, to be bespoken. 80. A book of the sea-signals of the Admiralty, which the shop is not able to sell, and has therefore not got.
+
+  82. Letters of a lady to her friend on the manners of the Hague, in which the manners are always worse than reported. *f 0–10.* 83. A pocket atlas of the Seventeen Provinces, folded, the fold much worn at the Hague. *f 1–10.* × 84. A book of riddles, the answers in a separate book, not in stock. *f 0–2.*
+
+  ---
+
+  **Books in Latin.** 101. A Bible in Latin, with the commentary of the Fathers, in six volumes, the fourth wanting its title and its preface. *f 24.* 102. A treatise on the motions of the planets, with diagrams, one printed upside down, and so sold. *f 8.* × 103. Disputations of the University of Leiden for this year, in a bundle, forty, of which the most part are on the question whether. *f 0–15.*
+
+  110. A Latin lexicon in two volumes bound in one, the join plain to see. *f 6.* 111. Epigrams for the use of schools, with the unsuitable ones cut out with a razor, the cuts showing. *f 2.* × *the cuts are the point.* 112. A grammar of the Greek tongue in Latin, for those who have Latin and are in need of Greek. *f 3.*
+
+  ---
+
+  **Books in French and English.** 120. A French romance in six parts, the sixth printed first by an error and bound there. *f 4.* 121. Directions in the English tongue for Dutch merchants, new, since there will be more English merchants now. *f 1–10.* × *have one.* 122. An English book of sermons, the title-page in English and the sermons in Latin. *f 1.* 123. A book of the fashions of the French court, with plates a year behind, which the shop says is a fashion in itself. *f 2.* 124. A French and Dutch dictionary, the Dutch the better half. *f 2–10.*
+
+  ---
+
+  **Maps, Prints and Loose Sheets.** 130. A map of the Seventeen Provinces on a large sheet, mounted on linen, the sea coloured round the border. *f 6.* 131. A plan of Amsterdam, with the new canals, the newest not yet cut. *f 3.* × *Jan says it is cut.* 132. A view of the harbour with its ships, twenty-three, each named. *f 1–10.*
+
+  135. A sheet of songs for the kermis, with the tunes marked. *f 0–2.* 136. The Declaration of No. 40 again, in a large letter, for pasting on a wall, which is how it was meant to be read. *f 0–4.* × *two of 135 for the price of one, if the singer is not looking.*
+
+  ---
+
+  **Books Wanting.** The shop will pay in ready money for the following, which it has been asked for and has not got. The twelfth volume of the Great Atlas, should it ever be printed. A Bible without the thumbs of its late owner. The book of the sea-signals of the Admiralty, in any condition, as it is asked for twice a week. *Ask for Isaac; the boy will say that there is none.*
+
+  **Terms of the Shop.** Payment on delivery, in coin of this country. No book to be returned once opened; a book read in the shop is held to be opened. Bindings to order: calf, vellum or boards at the customer’s choice. A binding in gilt costs more and lasts the same. And in black ink: × *the boy says one may read for nothing. The boy is wrong.*
+
+  Books bought, in whole libraries or by the parcel, for ready money. Libraries of the deceased valued with discretion. *Ask for Isaac; the boy does not know the prices.* And in black ink, last: × *Thursday. 15 gone. 32 kept for me.*

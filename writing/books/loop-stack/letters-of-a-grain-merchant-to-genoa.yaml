@@ -1,0 +1,85 @@
+schema: 2
+id: letters-of-a-grain-merchant-to-genoa
+kind: book
+status: draft
+title: "Letters of Daniel Gallay, Grain Merchant, to His Correspondent at Genoa"
+title_original: "Lettres de Daniel Gallay, négociant en grains"
+spine: "LETTRES"
+author: "Daniel Gallay, merchant, at the Rive"
+date: { year: 1816, display: "Geneva and Genoa, January to November 1816 (a middle copy)" }
+
+stratum: 4
+class: 9
+division: 47
+mark: GAL
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [31, 21, 3.5]
+  mass_kg: 0.7
+  binding: "a merchant’s letter-book of twenty-four gatherings in umber calf, his own letters copied in a fast commercial hand and his correspondent’s answers, written in Italian on thin blue paper, pasted in after them; each volume a few letters, its number written at the first of them"
+  cover: "A heavy letter-book in umber calf, rubbed smooth on the front board where a forearm has rested on it at a desk, LETTRES in plain gilt on the spine. Between the cream leaves, the edges of thin blue sheets show where the answers from Genoa are pasted in. A rime of frost-white bloom along the edges, which does not melt."
+  condition: sound
+  colour: "umber"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: recursive
+    trigger: carry
+    ends: counter:fasten
+    note: "Put it down and it is back where you lifted it, unanswered for a day. Fasten it, and it stays put."
+yield: { read: 3, shelve: 1 }
+room: loop-stack
+found_in: counting-house
+tells: [recursive]
+
+text: |
+  Geneva, 3 January. To Signor Rebora, at Genoa. Sir, buy. I know you will say the price is high for January. It is lower than it will be in March by a third, and lower than June by half. Buy what the Odessa ships will spare, and send it by the Mont Cenis before the snow shuts the road.
+
+  Genoa, 15 January. Rebora to Gallay. My dear Gallay, you are mad, or you have a brother at Odessa. I have bought on your account what the ships will spare, at a price I blush to write. It goes by cart to Turin on Monday, and over the mountain as the muleteers allow.
+
+  Geneva, 29 January. The council asks me how much, and how soon. I tell them: all that Rebora finds, by May. They ask how I know. I say I have been a grain merchant for thirty years, which is true, and more, which they do not hear. They have voted me the credit, wondering.
+
+  Geneva, 12 February. The snow has shut the Savoy road for three days, and the council has sent to ask whether the wheat is safe. I told them it is at Turin, which is a long way from any frost that can harm it. They asked whether sacks keep. I said wheat keeps better than councils, and the secretary wrote it down, and I am told he underlined it.
+
+  Genoa, 20 February. The wheat is good, hard and red, out of Odessa in a Ragusan brig whose master swears he never had a quicker sale. The price is up already. Tell me, as the friend who sat across the desk from you at Leghorn when we were both too young to be trusted with ink: what do you know?
+
+  Geneva, 4 March. Your carts are at Susa and my wagons wait for them at Lanslebourg. I cannot tell you what I know; you would laugh, and you laugh in Italian, which is worse. Buy again, as much again, before the month is out, while it is only a third.
+
+  Genoa, 18 March. A third, as you said. I begin to dislike you. Bought again. Turin asks who the Genevan is who buys ahead of the king’s own commissaries, and I have told them you are a man who rises early.
+
+  Genoa, 2 April. The master of the Ragusan brig came to my warehouse to be paid, and stayed to ask who I buy for, since no Genevan was ever so quick. I said you rise early, as I told Turin. He said that in that case you must sleep in your boots. The better part of your second lot goes to the mules on Thursday, and there is talk on the Banchi that the price will climb again by midsummer. I did not say who told me.
+
+  Geneva, 22 April. A fall of snow on the pass has held your mules four days at Lanslebourg. I had allowed for it. I do not mean that I wished it, only that I made room in the granary for four days’ delay, and the room is there, and it is a small thing to be right about a fall of snow, and the council does not know to be pleased.
+
+  Geneva, 10 May. The first of the wheat came in at the gate this morning, the sacks wet from the road and the carters wetter. The council came down and stood about with their hats off, as at a funeral. It is the opposite of a funeral. I counted the sacks into the city’s granary twice, for the pleasure of it.
+
+  Geneva, 24 May. The council debates how the wheat shall be given out. The old men would have it sold at the market price to those who can pay, and the young ones at a third less to everybody. I was asked for my opinion, and gave it: sell at a fair price to the bakers, and let the bakers be watched. They have taken half my opinion, which is more than I look for from a council.
+
+  Genoa, June. Rain here too. Your June price is the price, and the poor of the Portoria are at the bakers’ doors before light. I sold none of yours, though offered enough to keep my wife in silk a year. She is not pleased with you either.
+
+  Geneva, 20 June. The lake is in the lower streets, and the carters carry sacks across the Molard on planks. The granary stands high and its floor is dry; I have been up the stair three times today to be sure of it. My clerk asked whether I doubted the roof. I said no, I doubted the sky, and he said the sky was not in his instructions.
+
+  Geneva, 1 July. Rain. The lake in the lower streets. The bread at the Molard is dear, but it is bread. In the first year of this there were days when it was not. I do not say ‘the first year’ to anyone but you, and I see that I have written it.
+
+  Genoa, 15 July. You wrote ‘the first year’. I have read it more times than a sensible man reads a letter. I will not ask what it means. I will ask what you want for the autumn, since you will tell me the price before I can tell you.
+
+  Geneva, 26 July. My clerk Mermillod has begun to ask why I count the sacks twice when the carters have counted them once already. I said it is a habit of the trade. He said that no trade has it. I gave him the key to the granary for the afternoon and told him to count for himself; he counted once, came back, and said that he understood it now, and that it was a comfort, and would not say more.
+
+  Geneva, 2 August. The autumn will want all you can find. The wheat on our plain is black in the ear; the council will ask in October and buy in November, at November’s price, unless I shame them now. Buy for October, and send it over before the snow, which comes early to the pass this year.
+
+  Genoa, 8 August. The master of the Ragusan brig has a new sail, a new pilot, and the same opinion of you. The charge at Susa for the mules is up by a third, and the muleteers have grown grand about it. Your carts are loaded for October, and I have asked them to start a week sooner than they think needful, which is what you would have written, and I find I have begun to write what you would have written.
+
+  Genoa, 20 August. Bought. Turin has asked me to stop buying for foreigners, and I have asked Turin to stop eating, and we are at a standstill. One question, and then I will ask no other: in your year, does the old man at the corner of the Banchi still burn his loaves on Fridays?
+
+  Geneva, 4 September. He does, and sells them cheaper on Saturdays, and you buy one every week and complain of it. I have not been to Genoa since Leghorn, my friend. You told me that yourself, at the end of a letter I no longer have.
+
+  Geneva, 21 September. The bakers of the Molard come to my door in the evenings, one at a time, as if to a confessor, to ask whether the October wheat will be on time. I tell them it will, and they believe me, which is a burden. The council talks of a soup for Saint-Gervais; I have offered the first sacks of October if they will talk less and boil more, and they have said they will consider it.
+
+  Genoa, October. The last of your wheat goes over the mountain this week; there is snow on the pass already, as you said. Your city will be a little less hungry than the first time. I write ‘the first time’ on purpose, Gallay, so that you may stop wondering whether I meant it.
+
+  Geneva, 28 October. The last of the carts are in at the gate, the sacks grey with the pass and the carters white to the eyebrows. I counted them into the granary twice, as in May, and once more for my clerk. The roof stands and the floor is dry. My wife says I have slept badly since January, and I told her it is the price of grain, which is what I tell her, and she has left off asking.
+
+  Genoa, November. Then let us be plain, being too old to be clever. I have bought in January for Turin these several years, found a Genevan ahead of me every time, and wondered who else was awake. You walk your granary on New Year’s morning and find it empty; I walk my warehouses. Next January, write early. I shall have bought already.

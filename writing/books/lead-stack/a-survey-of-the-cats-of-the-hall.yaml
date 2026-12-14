@@ -1,0 +1,80 @@
+schema: 2
+id: a-survey-of-the-cats-of-the-hall
+kind: book
+status: draft
+title: "A Survey of the Cats of the Hall of the Exchequer"
+title_original: "Descriptio cattorum aulae scaccarii"
+spine: "CATTI"
+author: "The Exchequer of the Unending Survey"
+date: { year: 1631, display: "the Hall of the Exchequer, Westminster, in the Survey’s 546th year" }
+
+stratum: 4
+class: 3
+division: 40
+mark: CTS
+form: ""
+
+language: latin
+physical:
+  dimensions_cm: [30, 20, 5]
+  mass_kg: 5.0
+  binding: "four lead-cased ledgers, one to a volume: oak boards under sheet lead hammered over the edges; across the lead of the first a cat’s paw-prints are set in, where a cat walked over it warm from the solder; the other three are plain; stamped CATTI, with the volume numeral, 1 to 19, punched small beneath"
+  cover: "A lead-cased ledger, dull grey, and pressed into the lead of its front board a line of small round paw-prints, four toes and a pad each, walking from one corner to the other and turning a little at the end, as if the cat had changed its mind. Stamped in the lead between the prints: CATTI, and under it, punched small, 1. The dust lies level in every print."
+  condition: sound
+  colour: "lead grey"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: immovable
+    trigger: carry
+    ends: counter:levitate
+    note: "Five cats and their warm places. The cats got up and went. Their warm places did not."
+yield: { read: 3, shelve: 1 }
+room: lead-stack
+tells: [immovable]
+
+text: |
+  **A SURVEY OF THE CATS OF THE HALL,** taken on their rounds at Martinmas in the Survey’s five hundred and forty-sixth year by the clerks of the north and south sides, each cat entered where it was found, with its name, its colour, its habit, its breaths and its warm places.
+
+  Of cats in the Hall this year: five. Of whom Grisel, grey, the eldest, sleeps on the north side upon her own volume, which is warm, and does not get up for the clerks, who enter her not getting up.
+
+  Tom, black and white, broad in the face, keeps the south side and the kitchen passage. He is the only one of them who still sits at a mousehole, and he sits at it the whole morning with his tail round his feet, and comes away at noon with nothing, and is entered coming away, unhurried.
+
+  Puss, brindled, small, a she-cat, sits in the window of the Barons’ room when the sun is in it, and moves along the sill as the sun moves, so that she is entered at each part of the sill in turn, and the Barons’ clerk has asked that she keep to one part, and been refused by her.
+
+  Moll, ginger, the youngest, walks along the tops of the volumes all day from one end of the Hall to the other and back again, and her paw-marks are entered in the dust behind her, every one, as the ordinance for the dust allows. It was Moll who walked across the warm lead of the first volume of this survey when the plumbers had done with it, and is entered there twice.
+
+  Smut, all black and the size of a good cabbage, came in from Tothill Street at Lady Day and stayed. He will be entered by nobody until he has been fed. The clerks have found it quicker to feed him, and the feeding is entered as the price of his entry.
+
+  Of Tom’s rounds, which he keeps from first light: the kitchen passage, where the scullions give him the trimmings of the morning’s fish; the south stair, which he climbs to the third step and no further; the door of the Barons’ privy chamber, before which he sits until it is opened and then walks away. Each of these is entered at its hour, and the hours agree from day to day to within a few breaths. He is entered at each in turn, and the clerks of the south side have learned to set their hours by him.
+
+  Of Puss and the sparrow: a sparrow came to the sill of the Barons’ room on the Tuesday and sat there a long time, three feet from Puss, who watched it with her tail curled round her paws and did not move. The sparrow looked at the room, preened, and flew. Both are entered, the sparrow with its feathers and Puss with her stillness, which the Barons’ clerk called very proper.
+
+  Of Moll’s walk: from the north door to the south, along the tops of forty-one volumes, in the course of a morning, and back by the same volumes in the afternoon, missing none and turning at a pillar by the fifth desk. Her marks lie in the dust the whole length, a line of small round dips, and the clerks of the north side have entered them as a road, with its turning. She has not once been found at the same place at the same hour twice.
+
+  Of Smut’s first night: he was found at dawn on the kitchen settle, with the cook’s apron under him, and was entered there by the cook’s boy, who had not meant to enter anything. The cook says he may stay if he will take the mice from the pantry. The clerks have asked what mice, and the cook has said that is for Smut to find, and that is entered with the cook’s look.
+
+  Of the cats’ ages, so far as the clerks can say: Grisel has seen eleven Martinmases in the Hall; Tom six; Puss four; Moll one and a half; and Smut about a half year, by his teeth. The ages are entered by the clerks who have known them, and by the clerks of the shires where the cats were born, whose entries came up on the carriers’ wain. They agree, within a season.
+
+  Of their warm places: the volumes nearest the braziers, which hold the heat a long while after the coals are low, being slow to cool. Each cat has its own volume and keeps to it, and the clerks know which cat is where by which volume is warm. Their breaths are entered, as all breaths, and are found slower on a warm volume than on a cold one.
+
+  Of mice in the Hall: many, entered alive and running, every one. The cats are poor mousers now. The clerks of the south side hold that the cats know the mice are entered already, and see no cause to do it twice. The clerks of the north side hold that the cats are idle. Both holdings are entered, and the mice.
+
+  Whether a cat thinks. The Barons have ruled it out, as for every beast, and the ruling is entered at the head of this volume. The cats are entered after it, with their looks, in case. Tom’s look at the mousehole is entered at some length.
+
+  The clerks give the cats the ends of their dinners, which is entered as a gift, and the cats as receiving it. Moll is entered asking for it, on the desk, among the leaves. Tom is entered refusing herring. Smut is entered taking Tom’s herring, and Tom is entered not minding.
+
+  Of the cats’ voices: Grisel mews seldom and low, in the manner of a woman clearing her throat; Tom not at all, but he has a purr one may hear from the next desk; Puss, a small high note like a hinge; Moll a chirrup, as at a bird; Smut a great deal, and without reason. Each is entered as a sound, with its length in breaths and the clerk that heard it. Their sounds are entered whether heard or not.
+
+  Of the cats’ dish, which is of brown earthenware with a crack mended in lead, and stands by the kitchen door. It was bought by the clerk of the ink in the four hundred and sixteenth year, in error, as he entered it at the time, and was taken over by the Hall’s cats within three years, and has been theirs ever since, through many cats and a hundred and thirty years of dinners. It is entered, with the cats that have eaten from it.
+
+  Of a visitor: the Barons’ steward’s daughter, aged four, who came to the Hall on the Wednesday to bring her father his dinner, and sat on the floor by Tom and stroked him from head to tail. Tom permitted it. Her thoughts were of the cat, and then of the Hall, which she thought very big, and then of the cat again. The three thoughts are entered, with Tom’s purr, which was loud.
+
+  Of the cats at night: when the Hall is shut, the clerk of the night watch enters their rounds by the sound of their feet. Tom goes by the south side with a soft patter; Moll by the tops of the volumes with a lighter one, a tick and a tick; and Grisel does not go, which is entered as a silence, in its place, at the hour. Smut is entered following Tom and being cuffed.
+
+  Of the braziers, of which there are nine, and the man who keeps them, who is entered with his bellows and his shovel at every one. The cats know the hour at which he comes round, and are at his heels. He gives each a pat as he passes and is entered giving it, and he says that of all the Hall’s creatures the cats are the only ones that never ask to be put down in a book.
+
+  Of Grisel’s volume: it is the volume of her own entries from her first year in the Hall, and she has lain on it since she was big enough to climb it. It is the warmest in the Hall. It has gone down a little into the boards under it, having her on it and being her.
+
+  This Martinmas, Grisel did not get up for the clerk who came to enter her, nor for the Barons’ steward, nor for the cat-dish, nor for Smut, who wanted the volume. Her breaths were entered, slow and even, and one eye opening at the clerk and closing again. The volume was entered under her, warm. The clerk stayed a while after, beside her, and that is entered too.

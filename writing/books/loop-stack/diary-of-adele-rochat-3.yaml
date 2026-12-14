@@ -1,0 +1,64 @@
+schema: 2
+id: diary-of-adele-rochat-3
+kind: book
+status: draft
+title: "The Diary of Adèle Rochat, January 1816 (the latest copy)"
+title_original: "Cahier d’Adèle Rochat"
+spine: ""
+author: "Adèle Rochat"
+date: { year: 1816, display: "the Jura, January 1816 (and again)" }
+
+stratum: 4
+class: 9
+division: 45
+mark: ROC
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [16, 10.5, 1.2]
+  mass_kg: 0.11
+  binding: "a schoolgirl’s quire of grey laid paper, pamphlet-stitched into a wrapper cut from an old almanac; the stitching redone, neatly, in a darker thread by a practised needle"
+  cover: "The same homemade notebook in grey almanac card, the printed columns showing through. On the front, in brown ink: Adèle Rochat, son cahier, the same words in a hand that is plainly older than the notebook, small, upright and joined without a pause. The frost-white bloom lies thicker on this copy than on any other. The spine is blank."
+  condition: worn
+  colour: "pale grey"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: recursive
+    trigger: carry
+    ends: counter:fasten
+    note: "Put it down and it goes back, unhurried, to where you lifted it. Fasten it, and it stays put."
+yield: { read: 2, shelve: 1 }
+set: { id: rochat-diaries, index: 3, of: 3 }
+room: loop-stack
+found_in: keepers-quarters
+tells: [recursive]
+
+text: |
+  1 January. Snow in the night, a hand deep over the bean-rows. Papa says snow on the first is a good start to a year, and Mother says he says that every year. She doesn’t know how true that is. I laughed for both of us.
+
+  My hand has grown older than I have. Mother looked over my shoulder at this page and asked who had taught me to write so plainly. I said the year had.
+
+  The Moreau boy came for the eggs. His mother’s cough begins in March. I have put honey by for it, as I do.
+
+  I don’t write to find out what will happen any more. I write because, when the year goes back, our writing goes somewhere. I should like whoever has it to have the year from the beginning: the snow, and Papa, and the eggs.
+
+  2 January. Papa dug out the path to the woodshed before breakfast, and I carried in the first armful before he had asked. He looked at me a moment too long, and then at the armful. Mother has knitted the blue stockings again and left them on my bed as a surprise. I let her think so; it is a small thing to give, and it costs me nothing.
+
+  4 January. The schoolmaster gave out the copy-lines, and mine were the best in the room, as he said they were. I put one blot at the end of the last line, on purpose, so that the others should not look at me. I think he saw it. He said nothing, which is his kindness.
+
+  6 January. The Kings’ cake, with the bean baked in. I knew which piece it was in by the way the knife went through, and took the one beside it. Papa found the bean and was king for the evening, and ordered us all to be merry, and we were, a little behind him, like geese on a road.
+
+  9 January. The Moreau boy has lost his front tooth and whistles through the gap all the way down the lane. I told him it made him look fifty, and he went off with the basket very pleased with himself. In March there will be his mother’s cough and the honey. In January there is the tooth, and I mean to keep them apart.
+
+  12 January. Hard frost. The rope at the well came up stiff as a board, and Papa had to break the ice with the back of the axe. I have noticed that I no longer say aloud what is going to happen, even in small things. It is easier, and it is kinder. Mother says I have become a quiet girl, and she is pleased, and I let her be pleased.
+
+  15 January. A letter from Mother’s sister at Nyon, brought by the carrier, about nothing: her hens, her neighbour’s roof, the price of salt. I read it out at the table, and Mother laughed at the roof, and Papa said he would not have a neighbour for the world. I laughed at the roof too, in the same place. There are those who would call that pretending. I call it keeping company.
+
+  19 January. Papa took the sledge to the saw-mill and let me ride on the logs as far as the bridge. The snow was packed hard and blue under the runners, and the valley had that look of smoked glass it wears before more snow. There is a turn where the pines let go their loads on whoever passes, and I ducked a breath before it. Papa said I had sharp ears for a girl who was not listening.
+
+  24 January. Mother is poorly with her back, and I did the washing in her place, and the bread. The loaf came out well, which it has not always. She tasted it and asked who had taught me, and I said she had, which was true, though it was not the year she thought.
+
+  28 January. Sunday. The pastor preached on patience, and Papa fell asleep at the second head, as he does. I sat with my hands folded and listened as if I had not heard it before, and found that some things are better said twice. Walking home over the crusted snow I counted the crows on the roofs of the village, and there were as many as there ought to be.

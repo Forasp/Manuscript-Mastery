@@ -1,0 +1,63 @@
+schema: 2
+id: the-ropewalk-3
+kind: book
+status: draft
+title: "The Ropewalk, Part III"
+spine: "THE ROPEWALK · PENWARDEN"
+author: "Thaddeus Penwarden"
+date: { year: 1852, display: "London, 1852" }
+
+stratum: 0
+class: 8
+division: 40
+mark: PEN
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [22, 14, 0.6]
+  mass_kg: 0.1
+  binding: "a monthly part in pale buff paper wrappers, stitched, with the same wood-engraved cover of a quarter-mile ropewalk under a Limehouse sky; the front wrapper loose at the stitching and held on with a pin; a ribboned paper plate at the head of the spine for the part numeral in roman, with the volume’s figure after it"
+  cover: "A thin pamphlet in pale buff paper with the ropewalk engraving on the front, the wrapper torn free at the top stitch and held with a rusted pin. Above, in black letterpress: THE ROPEWALK. By THADDEUS PENWARDEN. Price One Shilling. A small paper plate tied on with faded red ribbon at the head of the spine."
+  condition: worn
+  colour: "pale buff"
+
+length: excerpt
+yield: { read: 2, shelve: 1 }
+set: { id: the-ropewalk, index: 3, of: 4 }
+room: reading-room
+tells: [imprint-checks]
+
+text: |
+  ## Chapter VIII. A Carriage in Narrow Street
+  There are not many carriages in Narrow Street, and those there are have generally lost their way. So when a closed carriage with a pair of greys drew up at the ropewalk gate one foggy afternoon in November, the whole walk stopped spinning to look, which a ropewalk should never do, for a yarn left standing goes slack and must be begun again.
+
+  A gentleman got down. He was thin and grey and very well brushed, and he carried a cane with a silver knob, and he asked for Mr Gedge as though he had known the name a long time and not liked it. Mr Gedge came out of his counting-house without his white hat, which Kit had never seen.
+
+  ---
+
+  They spoke at the gate. Kit, who was fourteen now and laying up strands at the near end, was close enough to hear, and took care to seem otherwise, which is the first thing a foundling learns.
+
+  “I want a rope,” said the gentleman. “A short one. Laid with a plum-coloured yarn through the heart of it, as your father laid them for mine.” “We have laid no such rope, sir,” said Mr Gedge, “these twenty years.” “Nineteen,” said the gentleman. “And one more after, I think. A cable. In the March of ’thirty-two.”
+
+  ---
+
+  Mr Gedge said nothing at all. The fog came in off the river between them, and the walk stood still, and somewhere far down it a yarn that nobody was holding sank slowly to the floor.
+
+  “I see,” said the gentleman, at last. “Then I shall ask elsewhere.” And he got back into his carriage, and it turned with difficulty in the narrow street, and went away towards Wapping; and Mr Gedge stood at his gate with his hands hanging, and for the first time in fourteen years looked round, along the whole quarter-mile of his walk, until he found Kit Ashdown, and looked.
+
+  Kit looked back, as a child does who has been looked at by a master for the first time in life: that is to say, with no expression at all, and with both hands behind the back in case they were about to be wanted. The master’s eyes were pale and very tired and rather wet. Then Mr Gedge turned and went into his counting-house, and shut the door, and did not come out for the rest of the afternoon, and the walk, remembering itself, began once more to spin.
+
+  **Chapter IX. The Silence at the Copper.** That evening nobody spoke in the tar-house, where the walk’s boys ate, not even Lemuel, who had looked in late from the master’s house with the news that a carriage had stood at the gate, and had been told by three people at once to eat his supper. Mrs Quarrie ladled out the stew in a silence you could have laid up into a three-strand. Kit ate, and said nothing, and carried the plum yarn all the evening in a pocket, where it felt as warm as a coal.
+
+  Lemuel caught Kit on the stair afterwards and for once had nothing to say, and stood a while with his mouth slightly open, like a boy at the foot of a pulpit who has been asked a question in Latin. “He asked for a rope, Cable,” he said at last. “Nobody comes in a carriage for a rope. You send a boy.” “Then he did not come for a rope,” said Kit, and went up to bed, and left Lemuel considering it on the stair.
+
+  Mrs Quarrie did not mention the gentleman, nor the cable, nor the thing in the tea-caddy. She boiled the tar, which waits for nobody, and set Kit to carrying it, and at the end of the afternoon said, without turning round, that anyone who has been looked at has two choices: to stand about wondering, or to find out. “Wondering is cheaper,” she said, “but it does not keep.”
+
+  **Chapter X. A Walk upon the Walk.** All through the following week the ropewalk went about its business as if nothing had happened, which is how a trade behaves when something has. The spinners walked backwards, the boys turned the cranks, and the tar-kettle smoked at the river end. Only the master’s white hat was missing from the morning round; he sent his orders by Lemuel, and Lemuel, for the first time in his life, delivered them exactly as given.
+
+  Twice that week Kit looked up from the strands and found Mr Gedge at the far end of the walk, standing quite still, with his hands hanging. He was not looking at the work. He stood as a man stands who has come to a place to say something, and found when he got there that the walk is a quarter of a mile long and the words are shorter. Each time he turned and went back, and each time he went frontwards, which is the only way he knows.
+
+  On the Saturday, when the others had gone home and the lamps were out, Kit took the plum yarn from a pocket and laid it beside a length of the walk’s ordinary hemp. It was finer, and harder, and the colour of the inside of a plum, and it did not smell of tar, which nothing else on the walk could say. Kit had been told at ten that a good yarn tells you who made it, and sat with this one in the dusk, and could not get it to tell him anything at all.
+
+  On the Sunday morning Mrs Quarrie put a pie on the table and a hat on her head and said that she was going to chapel, and that if a certain someone were to walk down to Wapping Old Stairs that afternoon, and ask in the third court for a man named Dray who lived up a ladder, nobody could say she had sent him. “He is blind,” she said, “and sixty years at rope, and he knows it by the feel as you would know a voice. Take the yarn.” Kit took the yarn.

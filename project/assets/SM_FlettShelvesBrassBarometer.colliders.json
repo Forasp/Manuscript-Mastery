@@ -1,0 +1,71 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_FlettShelvesBrassBarometer_0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.29427,
+        0.26615,
+        0.295162
+      ],
+      "pos": [
+        -0.037707,
+        0.266106,
+        0.000481
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_FlettShelvesBrassBarometer_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.222641,
+        0.254256,
+        0.137171
+      ],
+      "pos": [
+        0.029254,
+        0.810299,
+        0.015137
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_FlettShelvesBrassBarometer_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.302581,
+        0.265173,
+        0.146336
+      ],
+      "pos": [
+        0.029981,
+        1.331682,
+        0.022201
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

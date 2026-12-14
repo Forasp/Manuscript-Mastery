@@ -1,0 +1,71 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_LittleTheatrePrompterBox_0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.390044,
+        0.166538,
+        0.281644
+      ],
+      "pos": [
+        0.000105,
+        0.166898,
+        -0.020989
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_LittleTheatrePrompterBox_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.371311,
+        0.166488,
+        0.329854
+      ],
+      "pos": [
+        0.000493,
+        0.500024,
+        -4.9e-05
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_LittleTheatrePrompterBox_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.36994,
+        0.166347,
+        0.312628
+      ],
+      "pos": [
+        0.000171,
+        0.833242,
+        0.017789
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

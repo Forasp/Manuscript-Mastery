@@ -1,0 +1,77 @@
+schema: 2
+id: a-catalogue-of-the-circulating-music-library-1
+kind: book
+status: draft
+title: "A Catalogue of the Circulating Music Library of Mr Josiah Clutterbuck, Music-Seller, of the High Street, Cheltenham, Part I: For the Pianoforte"
+spine: "MUSIC LIBRARY"
+author: "Josiah Clutterbuck, music-seller"
+date: { year: 1834, display: "Cheltenham, 1834" }
+
+stratum: 0
+class: 7
+division: 20
+mark: CLU
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [20, 12.5, 0.5]
+  mass_kg: 0.09
+  binding: "the first of four slim octavos in printed paper wrappers of lilac, each a supplement to the last, the terms of subscription printed inside the front wrapper and the shop’s engraved trade card pasted on the title; MUSIC LIBRARY in black on the spine, and the volume numeral (I.1 to I.19) in roman on a small plate at the head of the spine"
+  cover: "A thin pamphlet in a lilac paper wrapper gone paler along the spine and at the edges where the sun of a shop window reached it. The front is printed in black within a ruled border: the shop’s name, the High Street, Cheltenham, and a small engraved lyre over the words Circulating Music Library. One corner is softened and faintly greasy, as if it had lain beside the till. MUSIC LIBRARY in black down the spine, and a small plate at its head."
+  condition: worn
+  colour: "lilac"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: a-catalogue-of-the-circulating-music-library, index: 1, of: 4 }
+room: music-room
+tells: [imprint-checks]
+
+text: |
+  *A Catalogue of the Circulating Music Library of Josiah Clutterbuck, Music-Seller, at the sign of the Lyre in the High Street, Cheltenham. Part the First: for the Pianoforte. 1834.* The pieces are set down by their kind, as they stand on my shelves, and not by their price. I have added a remark to most. My wife says a catalogue should not have opinions. This one has been told.
+
+  **Terms of subscription.** Two guineas the year, or fifteen shillings the quarter, paid in advance at the counter. A subscriber may have six pieces at home at once, and change them twice a week, on Tuesdays and Fridays, when the London parcel has come in. Visitors to the waters may subscribe by the month, at half a guinea, on giving the name of their lodging.
+
+  **Forfeits.** A page torn, sixpence. A page torn out, the price of the piece. Fingering written in by a borrower will be rubbed out by my boy at a penny a page, and charged. Music returned with butter, jam or any other preserve upon it is charged as torn, the jam being considered a tear by other means.
+
+  ---
+
+  A sonata for the pianoforte, in three movements, of which the second is very beautiful and the third very long. Recommended to pupils of two years’ standing who can count. It has been out forty times this season and came back once with a pressed violet in it, which the owner may have on asking.
+
+  A grand sonata, by a great German master whom the subscriber will know by the bust in my window. It is grand. It is also difficult in a way that does not sound difficult, which is the worst kind, since nobody in the room will know what the player has suffered. For the serious, and for those who wish to be thought so.
+
+  Airs with variations, on a tune every subscriber whistles already. The air is easy, the first variation easier, and the last requires a third hand, which the composer seems to have possessed. Young ladies are advised to play the air and the first three variations and to rise from the instrument while the company is still grateful.
+
+  ---
+
+  A set of quadrilles, as danced at the Assembly Rooms this winter, arranged for the pianoforte with the figures printed over the music. Easy, cheerful and loud. Lent out more than anything else in the library. Two copies have been worn through at the folds, and one was returned in two halves by a family whose children had danced the figures on it.
+
+  Duets for four hands at one instrument. A young lady may play these with her sister, her governess or her brother. She may play them with a young gentleman only when his mother is in the room, and better if his mother is minding the pages, since a mother so employed cannot also be watching the bench.
+
+  A nocturne, very slow, for the evening, with the pedal held down a great deal. This is the piece to play to a young gentleman’s mother. It is short, it is soft, it shows a careful hand, and it ends before she has finished her tea. I have lent it to nine young ladies of this town and know of four weddings.
+
+  ---
+
+  Studies for the improvement of the fingers, in two books. Not music, strictly, but exercise, and lent at a reduced subscription to the ladies’ schools of Lansdown and the Promenade, whose governesses return them punctually and without jam. The pupils dislike them, which is how one knows they are working.
+
+  Waltzes in the German manner, a set of six. Cheerful, not difficult, and a little warm for the drawing-room after ten o’clock. I lend them without remark to married subscribers and with a remark to the others. The remark is that they are for listening to, at present, and not for dancing.
+
+  A battle piece for the pianoforte, with the cannon in the bass and the cavalry in the right hand. It is not music, but it is very popular, and it is the only piece in the library ever returned to me by a gentleman of the Army, who said it was not like that, and borrowed it again the next week.
+
+  A rondo, lively, with a tune that comes back four times and is welcomed each time as though it had been away. Suited to pupils of the second year. It has been out thirty-one times and returned thirty-one times with a thumb-mark at the same bar, which I take to be where the difficulty is, and have not asked about.
+
+  Marches for the pianoforte, as played by the Yeomanry band on the Promenade, reduced by a clever hand to what ten fingers can manage. They are very much the same march, with different names on the cover. Gentlemen borrow them to drum upon the lid in the evenings, and I mention it so that the lid may be inspected on return.
+
+  Overtures from the London opera-house, arranged for the pianoforte in the two-hand and the four-hand manner. The overture is the part of an opera that a subscriber can carry home without a tenor. The four-hand arrangement is the better value, since one may hire the piece and a companion for the price of a single quarter.
+
+  Scotch airs with variations, in two books. Lent chiefly in October, when the shooting gentlemen come through with their families, and the families wish to be homesick on behalf of someone else. The second book is the harder, and is always returned first, the first book being kept for a week longer in the hope that it will improve.
+
+  Psalm tunes and sacred pieces for the pianoforte, for the Sunday evening, bound in black. They are the quietest circulation in the shop, and the cleanest, and I have never once charged a forfeit on one. I do not draw a moral. I note it for the benefit of the ledger.
+
+  First Lessons for the Pianoforte, by a lady, with a plate of the hand and a table of the signs. A child may learn from it in a twelvemonth if her mother learns with her, and in two if her mother does not. The plate of the hand is much admired and has been coloured in, in four copies, by a young gentleman with a pencil and no opinion of the lady.
+
+  A Fantasia upon favourite airs, with a flourish at the opening and another at the close, and a good deal of running about in the middle. It is lent out chiefly to young men who wish to be heard before they have been listened to. I can lend it with a clear conscience, since the flourishes are so loud that the rest of the piece cannot be blamed.
+
+  The Album, a handsome volume bound in green leather with a gilt lyre, in which I have had pieces by a dozen hands bound together, so that a subscriber may have the whole drawing-room for one fee. Some of the pieces are good, and some were included because a gentleman was owed a favour. A subscriber who finds the dull ones may turn the leaf, and I recommend it.

@@ -1,0 +1,82 @@
+schema: 2
+id: the-diary-of-a-governess-at-ghent-1
+kind: book
+status: draft
+title: "The Diary of a Governess at Ghent, Part I: 1805"
+title_original: "Journal d’une gouvernante à Gand"
+spine: "GAND"
+author: "Adélaïde Morillon"
+date: { year: 1805, display: "Ghent, 1805" }
+
+stratum: 4
+class: 9
+division: 45
+mark: MOR
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [16, 10, 1.2]
+  mass_kg: 0.14
+  binding: "the first of three small diaries, a year each, in the regulation dark blue cloth over boards, a brass compass-rose let into the front board with its south-east-by-east point picked out; GAND in small gilt capitals on the spine; the spine faintly magnetic, so that iron filings cling along it in a fine fern; the volume number (1.1 to 1.16) in arabic on a small plate at the head of the spine"
+  cover: "A small diary in dark blue cloth, still fairly crisp, its corners only a little rounded. A brass compass-rose is let into the front board, its points dull but for the south-east-by-east, polished bright. GAND in small gilt capitals on the spine. A pressed sprig of lavender has left a faint stain at the fore-edge. Grey filings lie along the spine in a feathery line."
+  condition: sound
+  colour: "dark blue"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: possesses
+    trigger: carry
+    ends: counter:quell
+    note: "It would like you to air the rooms and walk somewhere and back. Quelled, it is a governess’s diary."
+yield: { read: 2, shelve: 1 }
+set: { id: the-diary-of-a-governess-at-ghent, index: 1, of: 3 }
+room: lodestone-stack
+found_in: chronicle-stacks
+tells: [possesses]
+
+text: |
+  **1805.** *Kept at the house by the Kouter, Ghent.*
+
+  *Monday 4 March.* The sheet: rise at six; air the rooms. Done.
+
+  Of my own: the canal smelled of spring.
+
+  *Tuesday.* Madame: the blue frocks; the children to the Kouter and back. Done.
+
+  Of my own: the boy laughed at a goose, and so did I.
+
+  *Thursday.* The primer: sit straight; say the line back. Done.
+
+  Of my own: the girl said it back in Flemish, to tease me.
+
+  *Sunday.* Write home to Amiens. Done.
+
+  Of my own: the Lys smelled of the Somme today, which is foolish.
+
+  *Monday 11 March.* The sheet: rise at six; wash the doorstep; thank the milk-woman. Done. Madame: the children are to learn the names of the days in order, Monday to Sunday, and say them at table. Done. Of my own: the boy says Sunday first, every time, and is told it is wrong, and says it again.
+
+  *Wednesday 13 March.* The sheet: walk at four; home by five. Done. We went by the Graslei, the children in their blue, the girl a pace ahead and the boy a pace behind, as is their custom. Of my own: the water was full of the sky, and the girl looked down at it and was told to look up, and did, and then down again when she thought no one saw.
+
+  *Friday 15 March.* Madame: the boots to be blacked, the girl’s and the boy’s, by the girl and the boy. Done, with more blacking on the boy than on the boots. The sheet: sleep at ten. Of my own: I wrote to Amiens that the children are well, which is true, and that I am well, which is also true, and then could not think what else a letter is for.
+
+  *Sunday 17 March.* Mass at Saint Bavo, the whole nave rising and sitting together like one tide. Done. Afterwards the girl asked if the bells are directed. I said that I did not know. Of my own: I did not know, and was glad not to be asked a second question.
+
+  *Tuesday 19 March.* The primer: say the line back; say it again; say it with feeling. Done. The boy said it with so much feeling that Madame came to the door. Of my own: Madame smiled, and said Good, and went away to her accounts, and the boy was very proud.
+
+  *Thursday 21 March.* The sheet: air the rooms; beat the rugs in the yard. Done. The yard smelled of earth and wet stone, and a sparrow stood on the pump and watched us beat the rugs as if we were the day’s entertainment. Of my own: I stood a moment with the beater in my hand. Then I went on, and the rugs are very clean.
+
+  *Saturday 23 March.* Madame: bread, a half-loaf, from the baker in the Veldstraat; the girl to carry it, the boy to hold the door. Done. The baker gave each child a crust, and the children said thank you in two languages. Of my own: it is odd to be a stranger in the streets and a good one in the house, and I find the house the easier.
+
+  *Monday 25 March.* The sheet: rise at six; turn the mattresses; walk at four; home by five. Done, all of it, before dark. The belfry struck as we came over the bridge, and the children counted the strokes aloud. Of my own: they counted wrong by one, and I did not tell them.
+
+  *Monday 1 April.* The sheet: rise at six; walk at four; home by five. Done.
+
+  Of my own: rain, and the boy’s hand in mine on the bridge.
+
+  *Tuesday 2 April.* The primer: read the page once; fold your hands. Done. The girl folded hers over her pencil and had to be told to put the pencil down; she put it down. Of my own: a letter from Amiens, from my sister, who says the apple is in blossom by the well, and that the cat has had kittens.
+
+  *Wednesday 3 April.* Madame: the boy’s collar to be mended and the girl’s ribbon to be changed. Done by the window, while the light lasted. Of my own: I read my sister’s letter again at the window, slowly, as one reads a thing not yet finished with. The apple is in blossom still.
+
+  *Thursday.* The sheet: sleep at ten. Of my own: the belfry’s bells, across the roofs.

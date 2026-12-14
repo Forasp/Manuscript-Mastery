@@ -1,0 +1,17 @@
+The Blender scripts in this folder are free software: you can redistribute them and/or modify
+them under the terms of the GNU General Public License as published by the Free Software
+Foundation, either version 3 of the License, or (at your option) any later version.
+
+They are distributed in the hope that they will be useful, but WITHOUT ANY WARRANTY; without even
+the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General
+Public License for more details: LICENSES/GPL-3.0-or-later.txt at the repository root.
+
+The same applies to the Blender scripts in art/trials/ that carry the header
+"SPDX-License-Identifier: GPL-3.0-or-later".
+
+container_colliders.py in this folder carries "SPDX-License-Identifier: MIT" and is under the MIT
+License instead (LICENSES/MIT.txt), so the game's other tools may use it too.
+
+The rest of the repository is NOT under the GPL: see LICENSE at the repository root. The output of
+these scripts (.blend files, renders, exported models and textures) is not covered by this licence;
+it is under CC BY-NC 4.0 like the rest of the art.

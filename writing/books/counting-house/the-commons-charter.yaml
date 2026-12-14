@@ -1,0 +1,43 @@
+schema: 2
+id: the-commons-charter
+kind: book
+status: draft
+title: "The Commons’ Charter, as Granted"
+spine: "THE COMMONS’ CHARTER"
+author: "The Commons of the Realm"
+date: { year: 1420, display: "London, 1420 (the fortieth year of the Charter)" }
+
+stratum: 2
+divergence: { year: 1381, point: "The rising of the commons wins its charter at Mile End, and the charter is never revoked: bondage ends, and the shires govern themselves by moot." }
+class: 3
+division: 20
+mark: TYL
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [23, 16, 1]
+  mass_kg: 0.2
+  binding: "a single quire of good parchment stitched into a wrapper of soft undyed doeskin, with a parchment tag through the lower edge carrying a seal of green wax"
+  cover: "A slim quire in a wrapper of pale, soft doeskin, gone grey at the edges with handling. Through the bottom edge a parchment tag hangs down, and on it a round seal of green wax showing a plough under a crown, with a ring of small letters round the rim. The front is lettered in red and black, in a clear, round book-hand: THE CHARTER OF THE COMMONS, AS GRANTED AT MILE END."
+  condition: sound
+  colour: "undyed doeskin, green wax"
+
+length: fragment
+yield: { read: 2, shelve: 1 }
+puzzles: [counting-house.earliest-survey]
+room: counting-house
+tells: [imprint-wrong]
+
+text: |
+  *This is the charter the commons won at Mile End, in the fourth year of King Richard, which men still call Tyler’s charter, though he wrote no word of it. Written out fair for the moot of London at Lammas, in the fortieth year of the Charter.*
+
+  That no man nor woman of this realm be bond to another, nor their children after them.
+
+  That land be held at fourpence the acre, and no more, by whoever works it.
+
+  That every shire keep its moot at Michaelmas, and choose its own reeves, and send four to Westminster who can be sent home again.
+
+  That this charter be read aloud in every moot, every year, so that nobody living can say they were not told.
+
+  *Read at the moot of London this Lammas, before more people than the hall would hold, so it was read again in the yard.*

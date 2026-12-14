@@ -1,0 +1,82 @@
+schema: 2
+id: the-choleric-mans-companion
+kind: book
+status: draft
+title: "The Choleric Man’s Companion: Rules for the Government of a Temper, by a Merchant Who Had One"
+spine: "CHOLER"
+author: "Jonas Treloar, wine-merchant, of the Back, Bristol"
+date: { year: 1764, display: "Bristol, 1764" }
+
+stratum: 0
+class: 1
+division: 45
+mark: TRE
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [17, 10.5, 1.1]
+  mass_kg: 0.15
+  binding: "one of five slim octavos in mottled calf the deep red of port wine, the boards a little warped, a red morocco label on the spine; CHOLER in gilt on the label, and the part numeral in roman on a small plate at the head of the spine"
+  cover: "A slim book in mottled calf, a deep wine red clouded with darker blots like spilt port that has soaked in. The boards have warped a little outward, as if the book has lived somewhere cool and damp. A small red morocco label on the spine, lettered in gilt: CHOLER. A faint ring-mark on the front board, the size of the foot of a glass."
+  condition: worn
+  colour: "deep red"
+
+length: excerpt
+effects: []
+yield: { read: 4, shelve: 1 }
+room: memory-theatre
+tells: [imprint-checks]
+
+text: |
+  *Rules I made myself keep, with the occasions that taught me each. Written for my own use, and printed because my wife says other men in Bristol need it worse.*
+
+  My temper has cost me a partner, two clerks and a lawsuit. It has also cost me a good hat, which I threw into the Frome, and a dog’s good opinion, which I have since won back. The partner and the clerks I have not.
+
+  The physicians have a learned word for what ails me, and it is on my title-page because the bookseller liked it. I know only that the blood comes up into my face as the tide comes up the Avon, quick and brown, and that while it is up I say things I must spend the ebb buying back.
+
+  The hat, since I am asked, went into the Frome from the bridge by the Quay Head on a Wednesday in March. A bargeman had said something of my wine, and I had answered him, and to give the answer weight I took my hat off and threw it. It was a good hat, from Mr Aldridge in Wine Street. It went down with its feather on and came up by the Counterslip, where a boy sold it back to me for a shilling, and I have not worn it since.
+
+  ---
+
+  **Rule the First.** Never answer a letter the day it comes. Put it in the desk drawer, under the bills of lading, where it cannot look at you. Read it again in the morning. Half of what offended you will have gone in the night.
+
+  I learned this from Mr Hosegood, my partner, who wrote from Oporto that our port was thin. I answered him by the same post, in two sheets, and said what I thought of his palate and his father. He showed it, I am told, to every shipper on the Douro, and has since bought his wine elsewhere.
+
+  I keep the drawer still. It is a deep one, in the oak desk, under the bills of lading and above a bundle of Mr Hosegood’s old invoices which I have not the heart to burn. Letters go in angry and are fetched out a morning later, usually harmless, sometimes absurd. Once a letter lay there so long that its writer changed his mind and sent an apology to meet it, and I had the great pleasure of being thanked for my silence.
+
+  **Rule the Second.** Before you speak to a carter, walk to the end of the quay. It is not far, but it is far enough. Coming back you will see the horse, and the load, and the carter’s face, and have something better to say.
+
+  I made this rule the morning a dray backed into my door on the Back and stove a hogshead of claret. I walked to the end of the quay to keep from striking anyone. When I came back I saw the horse was lame, and the carter had been up with it all night. I paid for the farrier.
+
+  The end of the quay on the Back is not much to look at: a bollard, a heap of rope, a view of the Avon where it goes brown round the bend. I have come to know it better than my own parlour. In winter the wind blows there from the Welsh side, and I come back with my ears numb and my temper cooled, and the carter, when I reach him, is nearly always warming his hands at the horse. We talk about the wind. It is the best talk of the day.
+
+  ---
+
+  **Rule the Third.** Never reprove a clerk at his desk. Take him to the Exchange in Corn Street and say what you must beside the brass nails, where the whole town settles its debts in public. Nobody shouts at the nails. It is not done, and you will find you cannot.
+
+  I made this rule too late. My first clerk wrote Malaga for Madeira on a bill, and I said so before the whole counting-house, at length. My second laughed when the dog took my hat. Both are now with Mr Hosegood’s new partner, and both, I hear, are very good.
+
+  **Rule the Fourth.** When the blood comes up, go down to the cellar and count the pipes of port. There are a great many. By the Lisbon wines I have forgotten what the clerk said, and by the sherries I am sorry. I have not dismissed a clerk since. I have learned my stock exceedingly well.
+
+  The cellar has taught me patience and several colds. My dog, who was, as I say, estranged from me for a season, followed me down one afternoon and lay on the steps, and did not leave. He lay there for the whole of my counting, and when I came up he got up and walked beside me, not before and not behind. That was the day he forgave me. I do not say the port did it, but I was in the cellar, and so was he.
+
+  ---
+
+  **Rule the Fifth.** Never, ever argue with a cooper. A cooper has a mallet in his hand all day long and is the calmest man in Bristol. I take this to be cause and effect. He will hear you out, say nothing, and drive a hoop, and you will feel you have lost.
+
+  You will have lost. I quarrelled with Mr Gane the cooper over a leaking butt and took him to law. He brought the butt into court. He showed the judge my own mark burnt into the stave where I had tapped it wrong. The court laughed. Mr Gane did not. He mends my casks still, at the old price.
+
+  Mr Gane, I should say, has his own sayings, learnt at the cooperage. A cask is never quarrelsome, he says, unless it is thirsty. A man who shouts at a stave will find it swells. A hoop is driven in four blows, the first of which is to see what the iron thinks. I have written these on the back of a bill of lading and keep them in the drawer, by the letters, where they do me very little good and a great deal of company.
+
+  **Rule the Sixth.** Own the fault before dinner. A wrong confessed in the morning is a small thing; carried to the table, it grows with every course, and by the cheese it has become a principle. My wife taught me this rule. She has a temper too, and governs it better.
+
+  My wife’s temper, as I have said, is better governed than mine, and I asked her once for the method. She said that when she is angry she sings. It is always the Old Hundredth, always too loud, and always from the first verse, and the household has learned that when it is heard coming from the kitchen they are to go out into the yard and see to something. By the third verse the anger has gone, and the Old Hundredth has stayed.
+
+  ---
+
+  Last spring I wrote again to Mr Hosegood, and told him he was right about the port. I put the letter in the drawer a week before I sent it, by Rule the First, and took nothing out. He answered within the month. He has ordered sherry. He says it is thin.
+
+  Mr Hosegood and I met in June on the steps of the Exchange, both in our best coats, both pretending not to see. I crossed the street. He did too. We found ourselves on the same side, looking at the same brass nail, and he said it was a fine day for the trade, and I said it was, and we stood there a full minute with nothing more to say. I thought it the best conversation we have had in years.
+
+  I am told I am a calmer man. I am not. I am a man who knows the way to the cellar in the dark, and the length of the quay, and where the nails stand in Corn Street. That is the most a temper can be taught. It is enough to keep a business, a wife and a dog.

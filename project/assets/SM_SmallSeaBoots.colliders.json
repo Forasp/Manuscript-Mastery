@@ -1,0 +1,71 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_SmallSeaBoots_0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.177601,
+        0.069992,
+        0.177527
+      ],
+      "pos": [
+        0.000243,
+        0.06981,
+        0.0011
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_SmallSeaBoots_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.156258,
+        0.069384,
+        0.082858
+      ],
+      "pos": [
+        -1.3e-05,
+        0.210401,
+        0.069154
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_SmallSeaBoots_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.175116,
+        0.069416,
+        0.097569
+      ],
+      "pos": [
+        -0.000258,
+        0.350352,
+        0.0662
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

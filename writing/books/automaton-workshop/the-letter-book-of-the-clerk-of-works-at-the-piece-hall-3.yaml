@@ -1,0 +1,75 @@
+schema: 2
+id: the-letter-book-of-the-clerk-of-works-at-the-piece-hall-3
+kind: book
+status: draft
+title: "The Letter-Book of the Clerk of Works at the Building of the Piece Hall, Halifax, Part III: the Rooms and the Opening, 1778–1779"
+spine: "PIECE HALL"
+author: "Jonas Illingworth, clerk of works to the trustees of the Piece Hall"
+date: { year: 1779, display: "Halifax, 1778–1779" }
+
+stratum: 0
+class: 6
+division: 60
+mark: ILL
+form: q
+
+language: english
+physical:
+  dimensions_cm: [32, 21, 2.8]
+  mass_kg: 1.05
+  binding: "the third of three tall quarto letter-books in rough brown calf over boards, the leaves of a stout laid paper with each letter copied fair in brown ink, the last leaves left blank; PIECE HALL in black on a paper label on the spine, and the volume numeral (III.1 to III.19) in roman on a small plate at the head of the spine"
+  cover: "A tall letter-book in rough brown calf, the front board faintly ringed where a jug once stood on it. A paper label on the spine, lettered in black: PIECE HALL. A short length of new hempen line, wound on a smooth stick, has been pushed in under the front board as a marker and left there."
+  condition: worn
+  colour: "brown"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-letter-book-of-the-clerk-of-works-at-the-piece-hall, index: 3, of: 3 }
+room: automaton-workshop
+tells: [imprint-checks]
+
+text: |
+  *To the Trustees, 2nd February 1778.* Gentlemen, the roofs are going on: oak, and stone slates from the delph above Elland, each slate hung on an oak peg and laid so that the rain runs from one to the next and never between. The slaters work in a wind that would take a coat off a man. They say a calm day makes them careless.
+
+  *To the Trustees, 16th March 1778.* The doors of the rooms are hung, more than three hundred of them, plain and stout, with a number painted over each. I had the painter number them in order going round the galleries. He has begun twice, having lost his place at a corner, and is on his third round with a boy walking ahead with chalk.
+
+  *To the Trustees, 6th April 1778.* The stairs at the four corners are in, of stone from the same delph as the slates, with a tread so wide and shallow that a man with a piece on his shoulder may go up without looking at his feet. The mason proved it, as he said, with the heaviest piece he could find, which was a pack of broadcloth and himself. He reached the top and set it down and said it was a good stair. I have had the treads roughed with a pick so that nobody slips on a wet morning.
+
+  *To the Trustees, 28th April 1778.* You write that every room is now taken. The clothiers come to measure them for their boards and shelves. A man who makes a dark cloth asks for a dark room, so that his pieces shall look blacker. His neighbour makes a white kersey and wants all the light God sends. They have agreed to exchange, and are both content.
+
+  *To the Trustees, 19th May 1778.* The vaults under the lower range are finished and dry, which I tested in the old way by hanging a sheepskin in each and looking at it a week later. Two were damp and have been drained again. You ask whether the clothiers may store their wool there. They may store nothing there but cloth, gentlemen, and not that for long, for a vault is a cellar however well it is built.
+
+  ---
+
+  *To the Trustees, 1st June 1778.* The great gate on the upper side is up, its stones left rough-faced, as the drawing asks, and its iron gates hung by the smith. The masons, after three years of fine stone, were glad of rough work, and did the gate in half the time. A mason likes to hit something hard and leave it as it is.
+
+  *To the Trustees, 14th July 1778.* The court is laid, gravelled on its gentle fall, with the drain under it running down past the spring we found in the first week. The water goes off the flags into the court and away, and the court is dry an hour after the rain. I stood out in a shower on purpose to see it. It works.
+
+  *To the Trustees, 4th August 1778.* A fortnight of rain, and the roofs have been watched by every man in the works and by half the town. They have not leaked. The gutters over the north range overflowed at the corner in the second week, because a crow had fallen into a spout and drowned there, and was found by a slater. It is cleared, and the spout has a grating.
+
+  *To the Trustees, 25th August 1778.* Your rules for the market are received. Pieces are to be shown in the rooms and not on the galleries, and nobody is to sell in the court. You ask where the merchants will stand on a wet market day. Under the colonnades, gentlemen. That is what colonnades are for. It is the one thing in the hall that needed no argument.
+
+  *To the Trustees, 15th September 1778.* The clothiers ask whether they may fit their rooms with shelves at their own cost, of their own timber, to their own design. I said yes, if the shelves are fixed to the back wall and nowhere else, and are painted the colour the trustees choose. They asked what colour. I told them it has not been chosen, but will be pale, since a cloth-man cannot sell by candle-light in a drab room, and they have sent to the quarry for lime.
+
+  ---
+
+  *To the Trustees, 8th October 1778.* A merchant from Leeds walked round today, as a gentleman of the trade, and told me the cloth hall at Leeds was bigger. I said it was very likely, and that ours was on a hill, and he might say so at the top gate. He walked up. At the top he was civil, and out of breath.
+
+  *To the Trustees, 2nd November 1778.* The watchman’s box at the top gate is up, a stone hut with a bench and a small hearth, and the watchman is a weaver of sixty who has lost the use of his left hand and is glad of the place. He says he can watch a court better than he could ever weave. The gate-iron has been oiled, the key has been cut twice, and both are in my keeping until the day you appoint.
+
+  *To the Trustees, 30th November 1778.* The opening is fixed for the first day of the new year. The joiners work late, the painter has finished his numbers, and a door on the lower range that would not shut has been planed three times and now will not open. My list of small faults is the length of my arm, and I mean to see it short.
+
+  *To the Trustees, 19th December 1778.* The first snow, and the court white by the morning. I have had the gravel swept and spread with ash by the gate so that the opening shall not be spoiled by slipping, and the colonnades swept through. The labourers who did it asked whether it would always be like this. I told them that on market days it would be worse, with all the clothiers of the parish in it and each of them with something to say.
+
+  *To the Trustees, 2nd January 1779.* Gentlemen, the hall is open. It froze hard in the night, and the clothiers came down out of the hills in the dark with their pieces on their backs and rime on the wrappers. The court was white. When the gates were opened they came in stamping their feet, and every one looked up at the galleries before he looked for his room.
+
+  ---
+
+  *The same letter, continued.* The pieces were laid out on the boards in the open doorways, and the merchants walked the galleries in their greatcoats, feeling the cloth with the backs of their fingers and saying little. Halifax sells in a low voice. By noon the breath of five hundred men stood under the colonnades like steam over a dye-vat, and nobody once complained of the stairs.
+
+  *To the Trustees, 9th January 1779.* The faults after the first market: a drain choked with frost at the lower corner, cleared; the door on the lower range, rehung; a handrail a merchant said was cold, which I could not mend. The masons came on the second market day in their Sunday coats, and stood in the court to look at their columns full of trade.
+
+  *To the Trustees, 21st January 1779.* The second market had more pieces than the first, and the third more than the second, and nobody has been hurt. A merchant from Bradford asked my clerk whether the hall was to come down in the summer, having been told that nothing so large could be left standing. My clerk said that it had been standing three weeks and was in no hurry.
+
+  *To the Trustees, 30th January 1779.* I enclose my last account, and the trustees’ line, wound on its stick, which I have lent to nobody in four years. It is not quite as long as it was, having been cut once for a mason and spliced. It was never drunk. I am obliged to you for the work, gentlemen, and I have the honour to remain your servant, Jonas Illingworth.

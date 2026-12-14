@@ -1,0 +1,79 @@
+schema: 2
+id: a-book-of-courtesy-for-clerks
+kind: book
+status: draft
+title: "A Book of Courtesy for Clerks Who Enter Persons"
+spine: "CURTESYE"
+author: "A clerk of the Hall of the Exchequer"
+date: { year: 1460, display: "Westminster, in the Survey’s 375th year" }
+
+stratum: 4
+class: 3
+division: 90
+mark: CRT
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [18, 13, 4]
+  mass_kg: 4.0
+  binding: "the first of eighteen small lead-cased books: oak boards sheathed in sheet lead, hammered over the edges, on two iron rings, the paper quires written in a neat secretary hand with each courtesy begun by a small red paraph; the lead polished bright at every corner by handling; stamped CURTESYE, with the volume numeral (1 to 18) punched small beneath; the four alike, the first the most handled"
+  cover: "A small lead-cased book, dull grey on its faces and rubbed to a soft pale shine at all four corners, where many hands have held it. Stamped across the front in square capitals: CURTESYE, and beneath it, punched small, a single numeral. The dust lies level on the faces and has not settled on the bright corners."
+  condition: worn
+  colour: "lead grey"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: immovable
+    trigger: carry
+    ends: counter:levitate
+    note: "Good manners for entering people at close quarters. Every courtesy in it was entered, with its bow."
+yield: { read: 3, shelve: 1 }
+room: lead-stack
+tells: [immovable]
+
+text: |
+  **Here beginneth a little book of courtesy** for young clerks of the Survey that go into houses to enter them that dwell there, and their thoughts. Learn it well, for a clerk is welcome in no house, but he may be borne with in many.
+
+  When ye come into a house to enter them that dwell there, stand within the door and give them good day, and wait to be bidden further. If ye be not bidden, enter that, and the door, and stand where ye are.
+
+  Look not hard upon any person, for it is churlish. But if ye must look hard, as ye must, for ye are entering him, then enter that ye looked, and how long, so that he may see in the ledger, if ever he ask, that it was done for the Exchequer and not for rudeness.
+
+  When ye enter a man’s thought, answer it not. If he think that his roof wants mending, say nothing of thatchers, though ye know a good one. It is his thought, and ye are but writing it. A thought answered is two thoughts, and both to enter.
+
+  Laugh not at any thought ye enter, though it be foolish, as many are. If ye laugh, enter the laugh, and that it was yours, and at what. Then the man shall read in the ledger what he thought and that the clerk laughed at it, and ye shall have made two entries and an enemy.
+
+  Eat not at the table ye are entering unless ye be asked. If ye be asked, sit low, eat little, wipe your knife, and be entered eating by the clerk that came with you. Enter the dish and what was in it, and that it was good, if it was good, for the goodwife will read it.
+
+  When a man bids you sit by his fire, sit, but not nearer than his dog. Enter the fire, the dog and the place he gave you, and that ye took it, for to refuse a fireside is also an entry, and a longer one. Warm your hands if ye must, but write with them cold, for a warm hand is quick and a quick hand is careless. The goodwife will remember that ye sat low.
+
+  Speak first to the master of the house, then to the mistress, then to the children, and last to the servants; but enter them in the order they stand in the room, for the ledger is not a table and cares nothing for precedence. If any ask why the order differs, say that the pen is slow and the room is quick, which is near enough true. The pen is slow, and the house will forgive it.
+
+  Doff your cap at the door and keep it doffed, though the draught be cold. A clerk with his cap on looks to be hiding his thoughts, and a man who sees you hide yours will hide his the more. Enter the cap and where it hung, and put it on again only when ye are out of the garden, so that the household enters you bare-headed, which is the best thing a clerk can be entered as.
+
+  If a man offers you a cup, take it in both hands and hold it a while before ye drink, that the clerk beside you may enter the taking. Enter the cup, what was in it, and the first mouthful, and praise it no higher than it deserves, for a man praised once will give the same cup next year and look for the same praise. Leave a little in it, as a courtesy, and enter the little.
+
+  Whistle not, hum not, and tap not your pen upon the board while another clerk is entering, for a tune is a thing that must be entered, and a tapped pen is a tune of a poor kind. If ye must make a sound, make it low and make it once, and say what it was. The house will forgive a cough that is entered, and will not forgive a cough that is not.
+
+  On a stair, give way to a clerk of the thoughts, for he goes slower than you and bears more. Give way also to a woman with a child, a man with a load, and any that come down with a ledger, for a ledger coming down a stair is not to be argued with.
+
+  To enter a child without frightening it: kneel, that ye be no taller than the child, and tell it your name and the name of your pen. Show it the ledger, and let it touch the lead. Enter its thought, which will be about your hat. Tell no child it is being entered. It knows.
+
+  In a house where one lieth sick, go softly, and stand where the light falls on your leaf and not on the bed. Enter the sick one’s breaths as they come, and count them not aloud. If the sick one ask what ye write, say: only that you are here, and I with you.
+
+  When ye come to a house where there is a wedding, stand at the back, and enter the bride last, for she will have been entered all the morning by her own people and will be glad of a pause. Enter the music, the ale and the aunts, who are the most thorough in their thoughts and the most to be borne. Ye may eat the cake, if asked, and shall enter that it was a good cake, which at weddings it always is.
+
+  A clerk that comes to a house in the rain shall wipe his boots upon the mat, and enter the mat, and the water he left on it. He shall not shake his cloak within doors, for the drops go where they please and the entry stays behind. If the goodwife bids him dry himself at her fire, he shall obey, and be entered drying, steaming a little and looking foolish, which is allowed.
+
+  Enter old men slowly, for they have much, and hurry them not to the end of a thought, for it will come in its own time and is the better for it. If an old man tells you the same tale thrice, enter it thrice, with his face each time, for the faces differ and the ledger will want all three. Thank him after for the tale as if ye had not heard it.
+
+  Carry no tale from one house to another, for ye enter what ye see and nothing more, and the tale ye carry is a thought of your own and is to be entered against you. If a goodwife ask what her neighbour thinks of her pie, say that ye cannot tell, and that the neighbour’s clerk will enter it in the neighbour’s house. A clerk who tells keeps no friends, and one who tells nothing keeps them all, and a good dinner besides.
+
+  On leaving, take your hat, your pen and your stool, and look about the room once for anything left behind, since a forgotten glove must be entered a second time, at the door of the house it was left in, by a clerk who has to be sent. If ye have left something, say so at the gate and go back softly. The household will think better of you for the glove than for all your bows.
+
+  When ye have done, thank them that were entered, by their names, and thank the house, and the dog if there be one. Say not “that is all”, for it is not. Say rather “until tomorrow”, which is true, and which they will understand.
+
+  Tell no man how heavy he is grown in the ledger. If he ask, say ye cannot tell, which is near enough true, for it is the warden of the ledger-house that knows, and he tells nobody. A man that knows his own weight in the Survey walks otherwise after, and his neighbours mark it, and it must all be entered.
+
+  Here endeth the little book of courtesy. It was entered as I wrote it by the clerk at the next desk, every courtesy with its bow, and is the heavier for its good manners, which is no bad thing for a book to be heavy with.

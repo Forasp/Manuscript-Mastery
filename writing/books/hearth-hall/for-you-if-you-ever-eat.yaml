@@ -1,0 +1,46 @@
+schema: 2
+id: for-you-if-you-ever-eat
+kind: document
+status: draft
+review: [orcadian-reader]
+title: "For You, If You Ever Eat"
+spine: ""
+author: "Morgan Flett, the Eleventh Keeper"
+date: { year: null, display: "the Margin, house-year 55 of the Eleventh Keeping" }
+home_slot: hearth-hall.buttery-hook
+carryable_in_pocket: true
+
+language: english
+physical:
+  dimensions_cm: [10, 15, 0.05]
+  mass_kg: 0.006
+  binding: "none: a stiff grey-brown card cut square with a knife from the lid of a meal box, the printer’s lettering of the box still faint on the back; a hole punched through one corner with a skewer, and a loop of green thread through the hole for the hook; written on both sides in soft pencil"
+  cover: "A square of thick grey-brown pasteboard with one knife-cut edge a little crooked, hung from a loop of bright green thread knotted through a rough hole in the corner. On the front, a short recipe in a small upright pencil hand, the lines straight as if ruled by eye. Faint, upside-down printing from a meal box shows through on the back. The whole card has a soft dusting of pale meal in its grain, as though it hung in a buttery a long while."
+  condition: sound
+  colour: "grey-brown"
+
+length: fragment
+drop_cap: false
+yield: { read: 2, shelve: 0 }
+teaches: [hearth-hall:bere-bannocks]
+puzzles: [hearth-hall.bannocks]
+room: hearth-hall
+
+text: |
+  For you, if you ever eat.
+
+  Bere bannocks. A good cup of bere meal and a pinch of salt. Buttermilk, enough to bring it to a soft dough you can just handle. Pat it round on a floured board, a finger thick, and cut it in four. On the girdle over a low fire, not a high one, turning once, till both sides are freckled.
+
+  No soda in this house. They come out flatter without it, and they still do.
+
+  My grandmother taught me at the range in Stromness, standing me on a fish-box so I could see the girdle, and rapped my knuckles when I turned them too soon. I still turn them too soon.
+
+  ---
+
+  House-year 55. Hearth laid, lit, let die back. Buttery stocked: meal in the bin, salt in the crock, and the buttermilk keeps, as everything here keeps. I don’t know that you eat, wherever you are. Made a batch all the same and ate the four quarters myself, slowly, standing at the eighth place. M.F.
+marginalia:
+  - hand: flett
+    after_paragraph: 5
+    appears_when: "flag:bannocks-baked"
+    clues: [C-18]
+    text: "The thread is off the end of the letters. I tied those up last winter and there was this much over. It seemed a waste to put it to anything that wasn’t yours."

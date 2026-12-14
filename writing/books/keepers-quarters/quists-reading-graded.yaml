@@ -1,0 +1,75 @@
+schema: 2
+id: quists-reading-graded
+kind: book
+status: draft
+title: "Old Books, Graded for Legibility, Method and Use"
+spine: "GRADED"
+author: "Hannelore Quist, the Ninth Keeper"
+date: { year: null, display: "printed in the Margin, in the Ninth Keeping" }
+
+stratum: 0
+class: 0
+division: 20
+mark: QUI
+form: ""
+
+language: dutch
+physical:
+  dimensions_cm: [22, 15, 4]
+  mass_kg: 1.2
+  binding: "twenty-three packets of thin grey glass leaves, each bound at the spine with a strip of grey grown leather and a steel clip, the five in a slipcase of the same leather; each book’s entry a printed block, with three letter-grades in a brighter print down the right edge; every leaf etched with the house’s open hand; a brass plate on the slipcase reads GRADED, and each packet’s numeral (I to XXIII) is printed on its clip"
+  cover: "A slipcase of soft grey grown leather, seamless and faintly warm-looking, with the steel clips of five glass packets showing at its mouth. Through the top leaf, printed blocks glow a faint, cool blue, and down the right edge of each block three capital letters stand out brighter than the rest, like marks on an examination paper. A small brass plate on the slipcase reads GRADED. Etched small and frosted in the corner of every leaf, an open hand."
+  condition: sound
+  colour: "smoke grey"
+
+length: excerpt
+yield: { read: 4, shelve: 1 }
+room: keepers-quarters
+tells: [imprint-checks, anachronistic-material]
+
+text: |
+  A herbal, printed in a city of canals, the sixteen-hundreds. Legibility: B; the woodcuts are better than the text. Method: D; the author tasted everything and recorded his opinion. Use: C; the opinions are good. Recommendation: shelve. Approved.
+
+  A manual of seamanship for a navy’s boys, the eighteen-twenties, in a type so small that only the boys could read it. Legibility: E. Method: A; every rope accounted for. Use: B, given a ship. Recommendation: a larger edition. Not available.
+
+  A farmhouse cookery book, written out by hand and later printed as written. Every receipt says enough: enough flour, enough salt, cook until done. Legibility: B. Method: E. Use: A. Made the onion soup with enough. It was correct. I cannot explain this.
+
+  A treatise on light and colours by a natural philosopher, the sixteen-sixties. Legibility: A; a beautiful page. Method: C; he holds light to be a fine fluid and measures it by eye. Use: deferred. I argued with his first chapter for an evening. He did not reply.
+
+  The same treatise, chapters two to five. He measures by eye and is right far more often than he has any business being. Method: revised upward to B minus, under protest. Legibility: unchanged. Use: deferred. I am reading him at the table instead of working.
+
+  The same treatise, concluded. In the last chapter he decides that light seeks the eye as water seeks low ground, because it is curious. Method: D, retroactively. Use: A; it is a good sentence, and I have it by heart. Argument: closed, on points, in his favour.
+
+  A surveyor’s handbook for draining low country, a delta province, the eighteen-thirties. Legibility: B. Method: A; every level taken twice and the mean entered. Use: none here, where nothing drains or needs to. I was briefly homesick for a ditch. Recorded and set aside.
+
+  A Legendary road-book of a kingdom carried on the back of a great turtle. Legibility: C; the gilt moves in lamplight. Method: E; distances in days of walking, and the days are the turtle’s. Use: none. Graded under protest, because I said I would grade everything.
+
+  A merchants’ arithmetic from a port town, the fifteen-hundreds. Legibility: B. Method: A; every rule worked three ways. Use: A. Errors found: one, in a sum of pepper. Not corrected. It is not my book, and an author right on two hundred leaves is entitled to one.
+
+  A Legendary husbandry of storm-geese, with their feeding and their moods. Legibility: A. Method: B; at least it counts the geese. Use: E. There are no storms in this house and no geese, and I checked for both before grading. Irritation: recorded.
+
+  An almanac for a market town, one year, the eighteen-fifties. It predicts rain on every market day. Legibility: B. Method: E. Use: E. It was very probably right. Recommendation: shelve. Approved, without enthusiasm.
+
+  A book on brewing for a country house. Legibility: A. Method: A; temperatures given, which I did not expect of it. Use: withheld, pending hops. The stores keep nearly everything. They do not keep hops. I have looked twice.
+
+  A copy-book of handwriting for clerks. Legibility: A, naturally. Method: A. Use: E. I practised the first page for an hour. The result is a hazard, as before. Recommendation: print. Approved.
+
+  A book on the care of horses, the eighteen-eighties. Legibility: A. Method: B. Use: none; there is not a horse in the house. Read to the end regardless. The author is fond of his horses, and it is catching.
+
+  A pocket atlas of the canals and locks of an inland province, the seventeen-hundreds. Legibility: C; the engraver ran out of room and began abbreviating in the second half. Method: A; every lock given its fall, in the province’s own feet. Use: none here. Recommendation: shelve. Approved. I traced the whole route from the sluice to the sea with a finger, and arrived pleased.
+
+  A tinsmith’s pattern book, the eighteen-sixties, with the cuts drawn full size on folded sheets. Legibility: A. Method: A; the author allows for the thickness of the metal, which nobody does. Use: B. I made the funnel on the fortieth page from a biscuit tin out of the stores, and it pours. Recommendation: shelve. Approved. Funnel: kept.
+
+  A primer of bookkeeping by double entry, for small shopkeepers, the seventeen-hundreds. Legibility: B. Method: A; the debit and the credit balance at the foot of every page, and where they do not the author prints his mistake as well. Use: A. I recast my consumption log by it and found two litres of oil I had said I did not burn. Recommendation: shelve. Approved, with a mild blush.
+
+  A Legendary natural history of the woods of a kingdom where the trees walk at night in search of better soil. Legibility: B. Method: E; the observations were made by a man asleep under them. Use: none; the house has no woods, and nothing here walks at night but me. Graded all the same, with the note that the author was at least consistent. Irritation: low.
+
+  A schoolbook of geography for the boys of a coastal town, the eighteen-forties. Legibility: B. Method: C; the rivers are drawn the same width throughout, so that the Rhine and a ditch appear to be neighbours. Use: B. Errors found: many, all kind. Recommendation: revise the rivers. Not available.
+
+  A pamphlet of knots for fishermen, each knot drawn in four stages. Legibility: A. Method: A. Use: A. I tied every one of them in a length of twine from the Bindery, and the sheet bend is now on the ladder, where it has held. Recommendation: print. Approved. The book asks for nothing and gets it.
+
+  A seed merchant’s catalogue, one year, the nineteen-hundreds. Legibility: A; the engravings of vegetables are noble. Method: B. Use: E; there is no soil in the house and I did not ask for any. Recommendation: shelve. Approved. I read it as one reads a menu in a language one is learning, with respect and a fair amount of guessing.
+
+  A book on the keeping of bees for cottagers, the seventeen-hundreds. Legibility: B. Method: A; the author counted the hives by the hour for two summers and printed the hours. Use: none; the stores have honey and the house has no bees to explain it. Read to the end. The author is gentle with his bees, and it is catching.
+
+  A picture book for small children, about a little boat that is afraid of the harbour. Legibility: A. Method: A. Use: A. No justification offered.

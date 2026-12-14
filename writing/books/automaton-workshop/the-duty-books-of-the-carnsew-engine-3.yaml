@@ -1,0 +1,75 @@
+schema: 2
+id: the-duty-books-of-the-carnsew-engine-3
+kind: book
+status: draft
+title: "The Duty-Books of the Great Engine at Carnsew Consols, Kept by Her Engine Captain, Part III: 1821–1824, the Reporter’s Figures"
+spine: "DUTY BOOKS"
+author: "Captain Josiah Odgers, engine captain at Carnsew Consols, near Camborne"
+date: { year: 1824, display: "near Camborne, 1821–1824" }
+
+stratum: 0
+class: 6
+division: 65
+mark: ODG
+form: q
+
+language: english
+physical:
+  dimensions_cm: [33, 21, 3.5]
+  mass_kg: 1.4
+  binding: "the third of four quarto ledgers in grey-blue cloth with a black roan spine, the corners worn through to the board and the edges dark with coal-dust, the leaves ruled in red and blue for weekly figures, with printed monthly report sheets pasted in at the back; DUTY BOOKS in gilt on the spine, and the volume numeral (III.1 to III.19) in roman on a small plate at the head of the spine"
+  cover: "A heavy quarto ledger in grey-blue cloth, fatter at the back than the front, where folded printed sheets have been pasted in and swell the fore-edge. The black roan spine is cracked at the head. The corners are worn through to the board, and the edges of the leaves are dark with coal-dust. A small paper label, inked: ENGINE · 1821."
+  condition: worn
+  colour: "slate blue"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-duty-books-of-the-carnsew-engine, index: 3, of: 4 }
+room: automaton-workshop
+tells: [imprint-checks]
+
+text: |
+  *The third duty-book of the great engine at Carnsew Consols, begun January 1821. J. Odgers.* This book will be mostly figures, because the district has gone mad for them. Every engine is in the reporter’s printed sheet each month with her duty beside her, and the engine-men read it in the public-house as other men read the racing.
+
+  How the figure is got. The coal is weighed in at the yard by the bushel. The strokes are read off the counter in its locked box on the bob. The load is reckoned from the size of the pumps and the depth they lift from. The reporter’s man does not go down the shaft. He takes our word for the pumps, and so far our word is good.
+
+  *Week ending 7th April.* The reporter’s man came to read the counter. He does not go down; he stands on the engine floor in his good boots while I unlock the box with the key that hangs on a nail in my own house and on no other, and he writes the number in pencil in a little book. Pascoe asked if he would care to see the pumps. He said he had been told they were wet.
+
+  *Month of April.* The Ventonvean engine, two miles off, did thirty-one millions in March, and her captain came to Camborne market on purpose to say so. Ours did twenty-six. The men took it badly. Pascoe took it worst, and has said nothing pleasant about Ventonvean since, not even of its horses.
+
+  ---
+
+  *Week ending 2nd June.* Clothed her. The cylinder is cased in brick with ashes packed between, the steam pipes wrapped in rope-yarn and tarred canvas, the top of the boiler covered with ashes and turf to keep the heat in. Pascoe says she looks like a woman going to market in all her shawls. Coal down the first week.
+
+  *Month of June.* Twenty-nine millions. The men walked to Camborne on the Saturday the sheet came out, to read it in the shop window before they paid for it, in case. Then they paid for it. It is pasted in at the back of this book, the first of several.
+
+  *Week ending 13th October.* Tried her shutting off the steam at a third of the stroke, as they are doing at the great engines in Gwennap, and letting it work by its own spring for the rest. She goes slower and steadier, and burns less. Tom Hocking says she sounds sulky. Duty is up, sulky or not.
+
+  *Week ending 29th December.* Let down the boiler for cleaning, the first time in a year. The scale inside was as thick as a man’s thumb along the fire side, and came away in plates that rang on the floor like crockery. Tom says no wonder she wanted so much coal; we were burning it to heat the scale. We shall let her down every half year from now on.
+
+  ---
+
+  *Month of March, 1822.* The Ventonvean figure for February is forty millions, which nobody in Camborne believes. It is said in the town that their coal is weighed by a man with a short memory. The reporter has been told, by me among others. I give our figure as it is, which is thirty-two.
+
+  *Week ending 15th June.* Tom Hocking and I spent the week at the cataract, the little water-valve that governs how long she rests between strokes. Too short, and she hurries and the pump-rods slam; too long, and the water gains on us in the bottoms. We found the rest by trial, shifting the weight on the arm a finger at a time, and by the Saturday she went easy and the rods came down like a hand laid on a table.
+
+  *Week ending 7th September.* A new boy at the boiler, Jacky Uren, fourteen, of Troon. Tom is teaching him the gudgeons. He answers every question and then asks Jacky questions back, which I never thought to do. Jacky knew why she is called she. It is known in Troon from the cradle.
+
+  *Month of November.* Setting-day at the account house: the tributers took their pitches for the next two months, bidding against each other for a share of the ore at so many shillings in the pound. The captains say the bidding is wilder since the sheet came out, because every man now knows the engine is good for another sinking. A tributer asked me whether the engine could keep the bottoms dry in the new pitch. I said she had done it in the wet of 1816.
+
+  *Winter of 1822 into 1823.* Wet, as wet as the winter that beat her, but in her clothing and on the short steam she kept the bottoms dry on less coal than she burned in a dry month in 1814. Thirty-four millions in January, the best in the parish and fourth in the sheet.
+
+  *Week ending 5th April.* At the yard a new weighing-beam is up in place of the old steelyard, bought by the adventurers after the wrangle with Ventonvean over whose coal is the lighter. Old Trevenna, who weighs for the yard, says it is too honest; the carters say it is too exact. A load that has been twenty-two hundredweight for forty years is now twenty-one and a half. I have written to the reporter so that our figure for April may be read fairly.
+
+  ---
+
+  *Week ending 14th June, 1823.* A party of gentlemen from London with the sheet in their hands, to see the engine that does thirty-four millions. Tom showed them round. One asked whether she could be made to do forty. Tom said she could, if the gentleman would carry the coal up from Portreath himself.
+
+  *Week ending 4th October.* Jacky Uren’s mother walked over from Troon with a pasty for her son and stood a long while at the rail looking at the beam. She asked whether it never tired. Tom said it was a good deal less trouble than a husband. She gave him a corner of the pasty.
+
+  *Month of February, 1824.* Ventonvean has a new captain. He walked over on a Sunday to see her, and I showed him the casing and the short steam and the valves, and Tom showed him how they are cleaned. Their figure for January is thirty, honestly got. I think better of thirty than I ever did of forty.
+
+  *Week ending 24th April.* Pascoe took a day away, the first in nine years, to bury an aunt at Illogan, and Tom and I managed the floor between us. She went well. Pascoe came back at dark and went straight to the boiler-house to look at her, before his supper, as a man looks in on a child.
+
+  *Week ending 25th December.* Christmas Day. For the year: thirty-six millions by the average, and nobody hurt. The men brought holly up to the engine floor and hung it on the handrail, clear of the gear. The year’s sheet has her sixth in the district. Pascoe has nailed it up in the boiler-house over the sheet of 1815, which has gone brown.

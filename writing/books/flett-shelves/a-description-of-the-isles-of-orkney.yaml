@@ -1,0 +1,66 @@
+schema: 2
+id: a-description-of-the-isles-of-orkney
+kind: book
+status: draft
+review: [orcadian-reader]
+title: "A Description of the Isles of Orkney"
+spine: "1923 · THE ISLES OF ORKNEY · WALLACE"
+author: "James Wallace, late Minister of Kirkwall"
+date: { year: 1693, display: "Edinburgh, 1693; this text the Edinburgh reprint of 1883" }
+shelf_year: 1923
+
+stratum: 0
+class: 9
+division: 50
+mark: WAL
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [19, 12.5, 2.5]
+  mass_kg: 0.35
+  binding: "a house fair copy: plain sea-grey cloth over boards, the open-hand watermark in every leaf; set page for page as John Small's Edinburgh reprint of 1883 was, with the facsimile title page of 1693 and the map of the isles copied in fine line"
+  cover: "A plain board in sea-grey cloth, new, with square sharp corners. Stamped in small plain capitals: A DESCRIPTION OF THE ISLES OF ORKNEY. Below, smaller: JAMES WALLACE. At the foot of the spine, larger than the rest, its shelf year: 1923. The title pages inside keep the true imprints: Edinburgh, William Brown, 1883, and the facsimile of Edinburgh, John Reid, 1693."
+  condition: pristine
+  colour: "sea grey"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: flett-shelves
+tells: [imprint-checks]
+source:
+  edition: "James Wallace, A Description of the Isles of Orkney (Edinburgh: printed by John Reid, 1693), published after his death by his son; the text as given verbatim in the reprint edited by John Small, A Description of the Isles of Orkney, reprinted from the original edition of 1693, with illustrative notes (Edinburgh: William Brown, 1883), ch. I, pp. 4–6, and ch. II, pp. 15 and 17–18, with ch. I, pp. 6–12 (the isles, added later, from the 1883 OCR text only); read from the Internet Archive scan of the New York Public Library copy of the 1883 reprint and its OCR, every excerpted page checked against the page images, and checked again against the page images of the 1693 printing (Internet Archive microfilm scan)."
+  url: "https://archive.org/details/adescriptionisl00wallgoog"
+  licence: public-domain
+  translator: "none; the son who published it, James Wallace, M.D. (d. 1724); editor of the 1883 reprint John Small (d. 1886)"
+
+text: |
+  *A Description of the Isles of Orkney. By Master James Wallace, late Minister of Kirkwall, published after his Death by his Son. Edinburgh, Printed by John Reid, 1693.*
+
+  ## Chapter I. The Nature of the Country, and Chief Products thereof.
+
+  Pightland-Firth, which divides this Countrey from Caithness, is in breadth from Duncansbay to the nearest point of South Ronalsha in Orkney about twelve Miles, in it are many Tides (to the number of twenty four) which run with such an impetuous current, that a Ship under Sail, is no more able to make way against the Tide, then if it were hindered by a Remora; which I conceive is the cause, why some have said that they have found the Remora in these Seas.
+
+  In this Firth, about two Miles from the Coast of Caithness lyes Stroma, a little Isle, but Pleasant and Fruitful, and because of its Vicinity to Caithness, and its being still under the Jurisdictions of the Lords of that Countrey, it is not counted as one of the Isles of Orkney. On the North side of this Isle, is a part of the Firth called the Swelchee of Stroma; And at the West end of it, betwixt it and Mey in Caithness, there is another part of it, called the Merrie Men of Mey, both which are very dangerous.
+
+  The Sea Ebbs and Flows here as in other places, yet there are some Phænomena, the Reason of which cannot easily be found out, as in the Isle of Sanda, it Flows two hours sooner on the West side, than it does on the East side; And in North Faira (which lies betwixt Eda & Westra) the Sea Ebbs nine hours and Flows but three. And at Hammoness in Sanda, both Ebb and Flood runs one way, except at the beginning of a quick stream, when for two or three hours the Floud runs South.
+
+  The Sea here is very Turbulent in a Storm, and as Pleasant in a Calm. The Tides are very swift and violent, by Reason of the multitude of the Isles and narrowness of the Passadge: For when all the rest of the Sea is smooth; These Tides carry their Waves and Billows high.
+
+  These Tides run with such Violence that they cause a contraire motion in the Sea adjoyning to the Land, which they call Easter birth, or Wester birth, according to its course: Yet, notwithstanding of all this Rapidity of these Tides and Births, the Inhabitants dayly almost Travell from Isle to Isle, about their several Business, in their little Cockboats.
+
+  Whatever the Ancients have written of the number of the Isles of Orkney, its certain they are but twenty six at present inhabited, Viz: South Ronalsha, Swinna, Hoy, Burra, Lambholm, Flotta, Faira, Cava, Gramsey, Mainland, Copinsha, Shapinsha, Damsey, Inhallo, Stronsa, Papa Stronsa, Sanda, North Ronalsha, Eda, Rousa, Wyre, Gairsa, Eglesha, North-Faira, Westra, Papa Westra. The rest of the Isles are called Holms, and are only used for pasturage, all of them being separated from one another, by some narrow Streights, where you may remark that the most of these Names end in a, or Ey, which in the Teutonick Tongue, signifieth Watter, to shew that these Isles are peices of Land surrounded with Water. They are of different Natures, some Sandie, some Marish, some abounding in Moss, and some that have none, some Mountanous, and some Plain; Of these some are called the South-Isles, and others the North-Isles, and that as they stand to the South or North of the greatest Isle, called the Mainland.
+
+  South Ronalsha is the Southermost of these Isles, five Mile long, fertile in Corns, and abounding with People. To the South-East ly the Pightland Skerries dangerous to Seamen: But to the North is St Margarets Hope, a very safe harbour for Ships, which has no difficulty in comming to it, save a Rock in the midst of the Sownd, betwixt this Isle and Burra, called Lippa. From Burwick in this Isle, is the usual Ferry to Duncansbay in Caithness.
+
+  A little separated from this to the South-west, lyes Swinna, a little Isle, and only considerable for a part of Pightland Firth, lying a little to the West of it, called the Wells of Swinna which are two Whirl-pools in the Sea (occasioned as it is thought, through some Hiatus that is in the Earth below) that turn about with such a Violence, that if any Boat or Ship come within their reach, they will whirl it about and about till it be swallowed up & drowned. They are only dangerous in a dead calm: For if there be any wind and the Boat under Sail, there is no danger to go over them. If a Boat hapen to come near them in a calm through the force of the Tide, the Boats-men take this way for their preservation, they throw a Barrel, or oar, or any thing that comes next to hand unto the wells, and when it is swallowed up the Sea Remains smooth for a time, for any Boat to pass over.
+
+  To the North of South Ronaldsha, about a mile lyes Burra, a pleasant little Isle, fruitful of Corns, and aboundeth with Rabbets. Betwixt it and the Mainland is Lambholm, and to the West, toward Hoy-mouth, lyes Flotta, Faira, Cava, Gramsey, all of them fruitfull and pleasant Isles, though they be not large. Next to these is the main Land, called by the Ancients Pomona or Pomonia, about Twenty-four Miles long, and well inhabited; About the middle of this Isle, looking to the North, stands Kirkwall the only Town in all this Country; There are in it especially four excellent Harbours for Ships; one at Kirkwall both large and safe, without any danger, by Shoals or blind Rocks as they come to it, unless they come from the west by Inhallo and Gairsa; another is at Deirsound, which is a great Bay, and a very safe Road for ships having good Anchoring Ground, & capable to give shelter to the greatest Navies; The third is at Grahamskall, toward the East side of this Isle, where is a convenient road; but the ship that sails to it from the East, would do well to keep betwixt Lambholm and the Main land, for the other way betwixt Lamholm and Burra (which appears to them to be the only open) is very shallow and dangerous, even for small ships. The fourth is at Kairston, a small Village at the west end of the Mainland, where is a very safe and commodious Harbour, well fenced against all Winds and weathers, by two small Holms that stand at the Entry.
+
+  To the East of the Mainland lyes Copinsha, a little Isle but very conspicuous to Sea-men, in which and in several other places of this country are to be found in great plentie, excellent stones for the Game called Curling. To the North east of this Isle is a Holm called the Horse of Copinsha. To the North of the Mainland, ly the North Isles, the first of which is Shapinsha, betwixt five or six mile long, and hath a safe harbour for Ships at Elwick. Of an equal bigness to that, toward the South-East lyes Stronsa; which hath two convenient Harbours, one at Lingasound, fenced with Linga-holm: The other at Strynk, fenced with a little pleasant Isle to the North of it, called Papa-stronsa.
+
+  Beyond these toward the North, at a prettie distance lyes Sanda, of about eleven or twelve miles in length, but very narrow, well stored with Corns and Rabbets. It hath two Roads for Ships; one at Kirk-toft, guarded by a little Holm, called the Holm of Elsness, the other at Otterswick, guarded by the most Northern Isle in all this Countrey, called North-Ronalskay which is a little Fruitful Isle, but both it and Sanda are destitute of Moss ground, and are forced to bring their Peits, or Turfs, a great way off from the adjacent Isle Eda. This Eda lyeth to the South-East of Sanda, thought to be the Ocetis of Ptolome, near five miles in length, full of Moss and Hills, and but thinly inhabited, unless it be about the skirts of it; It hath a safe Road to the North, called Calfsound, guarded by a large Holm, called the Calf of Eda, in which there is a good Salt Pan.
+
+  ## Chap. II. Of Plants, Animalls, Mettalls and Substances, cast up by the Sea.
+
+  In the Sea they catch Ling, Keeling Haddock, Whitting, Mackrel, Turbot, Scate, Congir eells, Sole Fleuks, sometime they catch Sturgeon.

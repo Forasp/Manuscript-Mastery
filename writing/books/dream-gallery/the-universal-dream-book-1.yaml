@@ -1,0 +1,77 @@
+schema: 2
+id: the-universal-dream-book-1
+kind: book
+status: draft
+title: "The Universal Dream-Book, or the Whole Art of Reading Dreams, in Three Parts, Part I"
+spine: "DREAM BOOK"
+author: "Anonymous; printed and sold by Jabez Stannard at the Bolster and Candle, Aldermary Churchyard"
+date: { year: 1794, display: "London, 1794" }
+
+stratum: 0
+class: 1
+division: 50
+mark: UNI
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [15, 9.5, 0.3]
+  mass_kg: 0.03
+  binding: "the first of three penny chapbooks: coarse grey paper sewn through the fold into a blue sugar-paper wrapper, with a crude woodcut on the title-page of a man asleep in a nightcap under a little cloud; DREAM BOOK on a paper slip pasted down the spine, and the volume numeral (I.1 to I.20) in roman on a small plate at the head of the spine"
+  cover: "A soft, thin wrapper of coarse blue sugar-paper, faded paler along the fold and spotted where something was set down on it. Pasted to the front, a title-page woodcut cut in a few bold strokes: a round-faced man asleep on his back in a striped nightcap, the blanket to his chin, and over his head a small lumpy cloud with nothing in it. Beneath, in battered type: THE UNIVERSAL DREAM-BOOK. PART I. PRICE ONE PENNY."
+  condition: worn
+  colour: "blue"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-universal-dream-book, index: 1, of: 3 }
+room: dream-gallery
+tells: [imprint-checks]
+
+text: |
+  *The Universal Dream-Book, or the Whole Art of Reading Dreams. The First Part, A to F, with a Preface against Fortune-Tellers. London: printed and sold by Jabez Stannard, at the Bolster and Candle, in Aldermary Churchyard, 1794. Price One Penny. The Second and Third Parts are in hand, and may be had of the same when printed.*
+
+  **The Preface, against Fortune-Tellers.** Reader, you have been robbed. The fortune-teller in her booth at Bartholomew Fair will take your sixpence and tell you of a dark man and a journey. The cunning-man in the Borough will ask a shilling for the same dark man, and keep him longer. Here is the dark man, the journey and five hundred dreams besides, for a penny.
+
+  Observe these rules, and the Art cannot fail. A dream before midnight signifies nothing, being only the day going out. A dream on a full stomach must be divided by the supper. The dream of the morning is the truest, and the dream of a man who must rise before light is the shortest, and should be read quickly, before it goes.
+
+  **Of the Days of the Week.** A dream on Monday signifies work. A dream on Tuesday signifies the same work, done worse. On Wednesday it signifies a visitor; on Thursday, a bargain, which will not be a good one if it is struck on Friday; on Saturday, wages, and on Sunday that you slept in church, and the sexton knows.
+
+  ---
+
+  **A.** *Acorns*, to gather them: health, and a slow fortune. *Anchor*: for a sailor, a voyage; for a landsman, that he will stay where he is, which he would have done in any case. *Apples*, red: a wedding; green: a wedding, put off. *Apron*, to lose one: you will be scolded, and deserve it.
+
+  **A, continued.** *Ale*, to drink it in company: a quarrel before morning; alone: a headache by it. *Ass*: a patient man will come into your affairs, and be underpaid. *Axe*: you will lose a friend or a tree, and the Printer cannot say which. *Aunt*, a rich one: a visit; a poor one: a visit also, at your expense.
+
+  **B.** *Bacon*, frying: good news from the country. *Bees*, swarming in your garden: riches; in your bonnet: a hasty marriage. *Bells*, ringing: news, but whose is not stated. *Bread*, new: plenty; stale: plenty, but not yours. *Butcher*, to be weighed by one: a lawsuit, and you will lose a pound or two by it.
+
+  **B, continued.** *Baby*, a smiling one: a wedding in the family; a crying one: you have been dreaming of the neighbours. *Barber*: you will hear news, most of it false, all of it long. *Beggar*, to give him a coin: you will be paid in time; to refuse him: you will be refused. *Bridge*, to cross: a difficulty overcome; to stand upon it: the same difficulty, at leisure.
+
+  **C.** *Cats*: a treacherous friend; a cat that sits upon your chest: a treacherous friend who is also heavy. *Cheese*: see *Supper, Late*, in the Third Part. *Coach*, to ride in one: you will walk home. *Cobbler*: you will shortly be asked for money you owe. *Cucumbers*: you will be fond of a person of no consequence, and get over it.
+
+  **C, continued.** *Candles*, many: a party; one: a quiet evening; one going out: go to bed. *Carrots*: a good market. *Chimney*, to fall down it: an unexpected return; to climb it: the sweep has not been paid. *Cow*, a milch one: a good living; a dry one: a poor tenant, and a poor tenant is a trouble to the landlord also.
+
+  ---
+
+  **D.** *Dancing*, at a ball: you will be asked to pay for it. *Damp*, to dream of it: the bedclothes are off you. *Dogs*, barking: your enemies are busy; fawning: your friends want something. *Ducks*, on a pond: a contented marriage; on a plate: a contented supper. *Dumplings*: see *Cheese*.
+
+  **D, continued.** *Debts*, to owe them: you will be pressed; to be owed them: the Printer asks for your address. *Doctor*: see *Funeral*, which is a wedding, and you will not need him. *Drum*: a noise in the family, to be borne. *Dust*, in a room: the maid is idle; in the eyes: so are you. *Duck-pond*, to fall into one: a cold, and a story.
+
+  **E.** *Ears*, burning: you are being talked of in the next room. *Eels*, to catch one: you will grasp at a fortune, and it will be an eel. *Eggs*, whole: a gain; broken: a quarrel; boiled hard: a long quarrel. *Elephant*: a creature so seldom dreamt in London that its signification is very great, and not known to the Printer, who would be glad to hear of it, post paid.
+
+  **E, continued.** *Eagle*: a person of rank will notice you, and it will not signify. *Elbows*: you will be crowded at a table. *Evening*, to see a fine one: a fine morrow. *Earthquake*: so rare a dream in London that the Printer has never had a report of one, and hopes it may stay so. *Eyes*, a pair, looking: you are watched, by a neighbour.
+
+  **F.** *Fiddler*, at your door: a merry-making, at which you will pay the fiddler. *Fire*, in the grate: a warm welcome; in the chimney: send for the sweep. *Fish*, in clear water: a gain; in muddy water: a gain, if you can find it. *Fleas*: money coming, in very small amounts. *Funeral*: a wedding, by the rule of contraries, of which more below.
+
+  **F, continued.** *Feathers*, white: a gift; black: a sober occasion. *Fox*: an attorney; with a goose: the same attorney, with his fee. *Fair*, to go to one: you will spend the shilling you meant to save. *Fruit*, ripe: a pleasant surprise; unripe: a sore stomach, which is not a dream but a fact. *Fields*, green: a prosperous year; a ploughed one: work for the winter.
+
+  ---
+
+  **Of Dreams by Contraries.** Many dreams go by contraries, as weeping for joy; others mean what they say. The reader will ask how to tell which. The rule is this: if the dream was pleasant, it goes by contraries, and if unpleasant, it means just what it said. The Printer did not make this rule. He has only observed it, as every man has who has lived.
+
+  **Of Dreams that Mean Nothing.** A dream of what you ate means that you ate it. A dream of your own trade means you are tired of it. A dream of the day’s quarrel means the quarrel is not done, and no book can help you there. A dream of a thing you cannot name means you should go back to sleep and dream something in this Book.
+
+  **Of Dreams in a Strange Bed.** A dream in a bed not your own is to be read as it falls, and not as at home, the strange bed having its own opinions. A dream at an inn signifies the reckoning. A dream in a stage-coach signifies the next passenger, who will sit upon your hat. The Printer has had a great number of these from travellers, and will print more in the Third Part if they are sent post paid.
+
+  **To the Reader.** The Second Part, G to P, is in the press, with the Goose, which has been much asked for. Readers whose dreams answer otherwise than they are printed here may write to the Printer, post paid, and will be answered in it. The Printer does not tell fortunes, and will not be asked to, and keeps a dog.

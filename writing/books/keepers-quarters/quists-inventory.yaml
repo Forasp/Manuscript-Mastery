@@ -1,0 +1,63 @@
+schema: 2
+id: quists-inventory
+kind: book
+status: draft
+title: "Everything I Own Here, Printed, with Ratings"
+spine: "INVENTORY"
+author: "Hannelore Quist, the Ninth Keeper"
+date: { year: null, display: "printed in the Margin, in the Ninth Keeping" }
+
+stratum: 0
+class: 0
+division: 20
+mark: QUI
+form: ""
+
+language: dutch
+physical:
+  dimensions_cm: [21, 14, 2.5]
+  mass_kg: 0.7
+  binding: "seventeen packets of thin grey glass leaves, each bound at the spine with a strip of grey grown leather and a steel clip; each item printed on its own line, with a rating out of five in a brighter print at the line’s end; every leaf etched with the house’s open hand; a brass plate on the first clip reads INVENTORY, and each packet’s numeral (I to XVII) is printed on its clip"
+  cover: "A packet of smoke-grey glass leaves, clipped in steel and bound with soft grey grown leather. Through the top leaf, a list glows a faint, cool blue, one item to a line, with a single brighter figure at the end of each. On the lowest line of one leaf, one figure has been printed over with a short bright bar. A small brass plate on the clip reads INVENTORY. Etched small and frosted in the corner, an open hand."
+  condition: sound
+  colour: "smoke grey"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: keepers-quarters
+tells: [imprint-checks, anachronistic-material]
+
+text: |
+  *Everything I own in the house, printed, with a rating out of five for function. The house’s own things are not listed. They are the house’s, and it keeps better track of them than I do.*
+
+  Coat, waxed canvas, Rotterdam issue, one. Function: 4. The lumen lining is dark; it was not designed to be away from a grid this long. Warmth: unaffected. Pockets: six, all in use. Rating stands. Tool roll, one: 5. Contents listed below, because I will otherwise lose the small driver again.
+
+  Tool roll, contents. Drivers: three, the small one included, as of this printing. Pliers, flat and round. A steel rule, three hundred millimetres. A glass cutter. Files: two. A scriber. Tweezers. A spirit level that is not true, kept so that I can be annoyed by it. Each item: 5. The level: 1.
+
+  Hand-printer, one. Prints on glass, a leaf at a time, at the speed of a patient person typing. Function: 4. It was built to draw on a grid and draws on my lamp instead, slowly, without complaint. Every leaf comes out with a small open hand etched in its corner, which the printer was not designed to do. Rating unaffected.
+
+  Light meter, pocket, one. Function: 4. Calibrated against nothing, there being nothing here to calibrate it against. It agrees with itself to the second figure. In this house that will have to be enough, and so far it has been.
+
+  Lamp, one, mine, rebuilt twice. Light: 5. It gives more than its parts should allow; cause not established. Economy: 2. Composite rating: argued for an evening and left at 4, which flatters it, and which it has earned by keeping me up.
+
+  Boots, one pair. Function: 3. Resoled once with leather from the Bindery and a glue that is not mine and is better than mine. The left heel wears faster than the right. So, it appears, do I. Recommendation: walk evenly. Not approved; impractical.
+
+  Cup, enamel, chipped, one. Function: 5. It has outlived three better cups: one of glass, one of better glass, and one of porcelain from the Hearth Hall, which was not mine, and which I have replaced from the stores and will not discuss further.
+
+  Pencils, four, hard, of which one is a stub. Function: 5 for each, and 5 for the stub, which I rate higher on the strength of being the one I can always find. The others are somewhere in the house, being useful to nobody. Recommendation: put them where I can see them. Not approved.
+
+  Notebook, cloth-bound, ruled, one, for the sketches that will not print. Function: 3. My sketches are of the quality of my handwriting, and the book is a hazard to its own pages. It has a pocket at the back, in which I keep a leaf of the printer’s work, as a standard to be measured against.
+
+  Gloves, leather, one pair, for the benches and the Bindery’s offcut bin. Function: 4. The left has a hole in the thumb and the right does not, and I am right-handed and so never notice. Repair: planned; no thread found that I am not already using.
+
+  Knife, folding, one, with a blade the length of my thumb. Function: 5. Used for pencils, twine, an apple, a stubborn label, and once for the lid of a tin that had been shut by somebody with a grudge. It lives in the pocket where it was always meant to live, and has never been lost, which I attribute to the pocket.
+
+  Scarf, wool, grey, one, bought on a market day at the harbour. Function: 4. It is the right length for the coat and a little too long for the Bindery, where it has twice dipped into the paste. Washed on the first washing day, and wrung out with an effort that was out of proportion.
+
+  Folding rule, boxwood, one metre when opened, brass at the joints. Function: 5. It goes into the pocket of the coat that was made for it, and it has never told me anything but the truth. This is more than can be said for the level. Rating stands.
+
+  Tin, flat, one, once for peppermints, now for screws, washers and a single button. Function: 5. The button belongs to nothing that I own, and I have kept it in the tin as an exhibit. I rate the button 1 and the tin 5, so that the composite is 3, which is the arithmetic of most of my possessions.
+
+  Socks, woollen, three pairs, darned at the heel and the toe by my own hand. Function: 3; the darning serves, and is not elegant. The socks carry the boots, and the boots rate higher, and nobody asks the socks.
+
+  Stone, one. Flat, grey, the size of a thumb joint, from the embankment of the Maas. ~~Function: 1.~~ Rating withdrawn. It is not that kind of thing.

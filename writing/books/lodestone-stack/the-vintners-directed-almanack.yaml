@@ -1,0 +1,86 @@
+schema: 2
+id: the-vintners-directed-almanack
+kind: book
+status: draft
+title: "The Vintner’s Directed Almanack for the Year 1797, for the Côte de Beaune"
+title_original: "Almanach dirigé du vigneron pour l’an 1797, à l’usage de la Côte de Beaune"
+spine: "VIGNERON"
+author: "printed at Beaune, for the growers of the côte"
+date: { year: 1797, display: "Beaune, 1797" }
+
+stratum: 4
+class: 5
+division: 35
+mark: VIN
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [16, 10, 0.5]
+  mass_kg: 0.04
+  binding: "a stitched almanack in a wrapper of dark blue sugar-paper, wine-stained at one corner; a brass compass-rose riveted to the front with its south point picked out; a loop of twine through the corner for the cellar nail; VIGNERON printed on the wrapper's fold; the fold faintly magnetic; the part number in arabic on a small paper plate at the head of the fold"
+  cover: "A thin growers’ almanack in a dark blue sugar-paper wrapper, gone soft and furry at the edges, with a wine stain the colour of a bruise across one corner. A small brass compass-rose is riveted to the front, its south point picked out bright. A loop of twine through the top corner, for a nail in the cellar. VIGNERON in black capitals along the fold, where iron filings have crept up in a feathery line."
+  condition: worn
+  colour: "dark blue"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: possesses
+    trigger: carry
+    ends: counter:quell
+    note: "It has a job in the vines for every month, and it would like you to start one. Quelled, it is an almanack."
+yield: { read: 2, shelve: 1 }
+room: lodestone-stack
+tells: [possesses]
+
+text: |
+  **THE VINTNER’S DIRECTED ALMANACK** for 1797.
+
+  *Read each month aloud in the press-house.*
+
+  **January.** Rack the new wine on the day directed. Mend the stakes.
+
+  *In the cellar, January.* Go down on the days directed and on no others. Carry the lamp low and set it on the ledge by the first rack, never on a cask. Look at each cask in turn, in the order of the rack, and say aloud what you find. Come up when you have done, and shut the door.
+
+  **February.** Prune to two eyes. Bundle the cuttings for the kitchen.
+
+  *The cuttings, February.* Tie the cuttings in bundles of twenty, with the withy that lies by the press-house door. Stack them under the eaves with the cut ends down. The kitchen shall have them for the fire, and nothing shall be wasted. Thank the vine.
+
+  **March.** Hoe. Carry the earth that slid downhill back up.
+
+  *The earth, March.* The earth that slid is carried back in baskets, a basketful to each vine, from the foot upward. Do not hurry the basket. The woman at the head of the row sets the pace, and the rest keep it. When the earth is up, tread it down lightly with your heel, and go to your dinner.
+
+  **April.** Set new stakes where the old have rotted.
+
+  *The stakes, April.* New stakes are cut from the chestnut, the length of your arm and a hand. Point them with the billhook and drive them in with the mallet, one to each vine, on the side the old stake stood. Mark the place with a stone, that the next year may know it.
+
+  **May.** Tie the shoots to the stakes with straw.
+
+  *The tying, May.* Tie each shoot to its stake with one turn of straw and a knot. Do not draw the knot tight, for the shoot must have room. Go along the row once, and then once back, that none is missed. Good.
+
+  **June.** The vine is in flower. Walk the rows softly; touch nothing.
+
+  *The flowering, June.* Walk the rows softly and speak low. The smell of the flower is sweet, and it is not yours to remark upon. When you come to the end of a row, turn, and walk the next. Touch nothing.
+
+  **July.** Thin the leaves. Hoe again.
+
+  **August.** Scrub the vats. Mend the baskets. Wait for the sheet.
+
+  *The vats and baskets, August.* Scrub each vat with the long brush and rinse it three times from the bucket. Set it mouth downward in the yard to dry. Mend the baskets that are split, and count them, and write the number on the slate in the press-house. There must be one for every picker and two for the cart.
+
+  **September.** Pick on the day the sheet names, all the côte together, from the foot upward. Do not sing.
+
+  *The vintage, September.* The pickers meet at the foot of the côte at the hour the sheet names, with their baskets and their knives. Each takes a row, and each keeps the pace of the one beside. At noon bread and cheese are eaten standing, in the row, and the knives are wiped. Do not sing; the work is the song.
+
+  **October.** Press on the day you pick. Fill the casks to the bung.
+
+  *The press, October.* Sweep the press-house floor clean before the first load, and open the doors at both ends. The loads are pressed in the order they were picked. The women carry the pails, the men mind the screw, and every hand has its place. Nobody changes places.
+
+  **November.** Wash the press. Mend the press-house roof.
+
+  *The roof, November.* Mend the press-house roof before the new year, with the tiles from the stack behind the stable. Two go up and one holds the ladder at the foot. Come down when you are called, and thank the one who held the ladder.
+
+  **December.** Do not taste the new wine until you are directed.
+
+  *Printed at Beaune, by order, 1797.*

@@ -1,0 +1,53 @@
+schema: 2
+id: soot-and-dust
+kind: book
+status: draft
+review: [armenian-reader]
+title: "Soot and Dust: Notes for the Chandlery"
+title_original: "Մուր եւ փոշի"
+spine: "SOOT AND DUST · MEK"
+author: "Mekhitar of Ani, the Eighth Keeper"
+date: { year: null, display: "written in the Margin, in the Eighth Keeping" }
+
+stratum: 0
+class: 6
+division: 80
+mark: MEK
+form: ""
+
+language: armenian
+physical:
+  dimensions_cm: [17, 11, 1]
+  mass_kg: 0.15
+  binding: "a slim workshop notebook in black goatskin over thin boards, the corners capped with small brass angles; smooth cream paper ruled faintly in squares, the house’s open-hand watermark in the lower margin of every leaf"
+  cover: "A narrow black leather notebook, scrupulously clean except for one grey thumbprint of soot on the lower corner that has clearly been scrubbed at and refused to go. Four tiny brass corner-caps, polished bright. Down the front, a single line of small, upright Armenian letters in brass-flecked ink. A soft goat-hair brush, of the kind clockmakers use to dust wheels, is tied to the head-band by a silk cord."
+  condition: sound
+  colour: "black and brass"
+
+length: fragment
+effects:
+  - kind: boon
+    id: grants
+    trigger: read_complete
+    params: { parts: [dust] }
+    note: "Mekhitar’s quarrel with dust, which is the scatter, the loose, the out-of-place."
+yield: { read: 2, shelve: 1 }
+teaches: [spell:gather]
+teaches_at: { "spell:gather": 4 }
+room: chandlery
+tells: [imprint-checks]
+
+text: |
+  I have cleaned this room four times, and it has forgiven me none of them.
+
+  Soot I do not mind. Soot is honest: it is where the flame was, and it says so. Dust is another thing. In my workshop under the cathedral at Ani I kept the clocks under glass, and still the dust found the wheels. Dust settles where attention is not. Look away from a bench for one afternoon and it has grown a fur.
+
+  In this house, I think, dust is hardly dirt at all. It is the scatter: everything loose, out of its place, unattended.
+
+  If the falconer’s word will draw one book to the hand, I do not see why the same attention should not draw the dust: not mote by mote, but the whole scatter at once, into one heap at the feet.
+
+  I shall try it tomorrow. Tonight I am too cross.
+marginalia:
+  - hand: flett
+    after_paragraph: 5
+    text: "Tried it. The heap was mostly the Tenth Keeper’s tea."

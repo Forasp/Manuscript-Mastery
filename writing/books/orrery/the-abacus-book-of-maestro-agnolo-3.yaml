@@ -1,0 +1,75 @@
+schema: 2
+id: the-abacus-book-of-maestro-agnolo-3
+kind: book
+status: draft
+title: "The Abacus-Book of Maestro Agnolo, for the Boys of the School at Santa Trinita, Part III"
+title_original: "Libro d’abaco di maestro Agnolo"
+spine: "AGNOLO · ABACO"
+author: "Maestro Agnolo di Piero, master of the abacus school by Santa Trinita"
+date: { year: 1472, display: "Florence, 1472" }
+
+stratum: 0
+class: 5
+division: 10
+mark: AGN
+form: ""
+
+language: italian
+physical:
+  dimensions_cm: [16, 11, 4]
+  mass_kg: 0.45
+  binding: "a small thick octavo in limp brown leather with a wrapping flap fastened by a bone toggle, the master’s sign (an abacus-board of five lines) blind-stamped on the flap; paper leaves in a quick mercantile hand, the figures Hindu-Arabic throughout, with little drawings of a hound, a hare and a cistern in the margins of the last gathering; AGNOLO · ABACO inked on the spine, and the volume numeral (III.1 to III.18) in roman on a small plate at the head of the spine"
+  cover: "A squat little book in limp leather the brown of a chestnut husk, thinner than its fellows and more rubbed, the flap creased white where it has been folded back to hold the book open. A bone toggle on a thong. On the flap, blind-stamped, a small board of five ruled lines with two counters on it; beside it a boy has pressed his own mark with a fingernail, a hare with very long ears."
+  condition: worn
+  colour: "chestnut brown"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+set: { id: the-abacus-book-of-maestro-agnolo, index: 3, of: 3 }
+room: orrery
+tells: [imprint-checks]
+
+text: |
+  Here begins the third part, of alligation, which is the binding together of things of different prices to make one price; and after it the pleasant questions, which I give on Saturdays, when the boys are no use for anything else. Alligation is the rule every innkeeper knows without being taught. Learn it, and you will know what he knows.
+
+  An innkeeper has wine at 8 soldi the flask and wine at 14, and would sell at 12. How much of each? Set the prices either side of the twelve. Twelve less eight is four; fourteen less twelve is two. Give to each the difference of the other: four parts of the dear, two of the cheap, which is two to one. For a cask of thirty flasks, twenty and ten.
+
+  And with water, which costs nothing, though he will charge for it. Wine at 15 soldi, to sell at 12: of the wine, twelve parts; of the water, three; which is four to one. Out of every five flasks, one is the well’s. I teach this so that you will taste it when it is done to you.
+
+  Of wheat. A miller has wheat at 6 soldi the staio and wheat at 10, and would sell at 7. Seven less six is one; ten less seven is three. Give to each the difference of the other: of the dear, one part, and of the cheap, three. In a sack of twenty staia, five of the dear and fifteen of the cheap, which cost 50 and 90, and 140 is seven times twenty. The baker will say it tastes cheap, and the baker will be right.
+
+  ---
+
+  Of silver. The mint has silver of ten ounces fine in the pound of twelve, and silver of seven, and wants silver of nine. Of the ten, two parts; of the seven, one. Melt 200 pounds of the first with 100 of the second, and you have 300 pounds at nine ounces fine. The masters of the mint know this. It is why they are masters.
+
+  Of gold. The assayer at the Mint has gold of 24 carats, which is pure, and gold of 18, and is asked for gold of 21. Twenty-one less eighteen is three; twenty-four less twenty-one is three. Equal parts, then: an ounce of each makes two ounces of 21 carats. This is the one sum in alligation where the answer is plain at a glance, and I set it so that a boy may enjoy being right before he is asked to be careful.
+
+  Now the pleasant questions. A hare is fifty of her own leaps ahead of a hound. While the hare makes four leaps the hound makes three, but three of his are as long as five of hers. How many leaps will he make before he has her? Each round he gains one of her leaps: fifty rounds, 150 leaps. The hare, in this book, is always caught.
+
+  A cistern has three pipes. The first fills it in three hours, the second in four, the third in six. With all three open, how long? In one hour the first fills a third, the second a quarter, the third a sixth, which together are nine twelfths. The whole takes twelve ninths of an hour: an hour and a third. The gardener will still say it took all morning.
+
+  A man goes from Florence toward Rome at twelve miles a day. Five days after, a courier sets out in his track at twenty miles a day. When does the courier overtake him? The traveller has sixty miles, and the courier gains eight upon him each day, so seven days and a half; and by then they are 150 miles from Florence, and Rome is not yet. The traveller, if he has sense, will stand the courier a cup at the next inn.
+
+  ---
+
+  A snail is at the bottom of a well thirty braccia deep. By day it climbs three braccia, and by night slips back two. On what day does it come out? Not the thirtieth. At the end of the twenty-seventh night it is twenty-seven braccia up; on the twenty-eighth day it climbs three and is over the lip, and does not slip again.
+
+  A woman goes to market with eggs. To the first customer she sells half her eggs and half an egg more; to the second, half of what is left and half an egg more; to the third, half of what is left and half an egg more; and then she has none. How many had she? Begin from the end, which is how all debts are best reckoned. Before the third there was one; before the second, three; before the first, seven. Seven eggs, and not one broken, which is why it is called a pleasant question.
+
+  A man has 100 soldi and must buy 100 birds: cocks at five soldi, hens at three, and chicks three for a soldo. How many of each? One answer is four cocks, eighteen hens and seventy-eight chicks, which cost 20, 54 and 26 soldi, and that is 100. There are two other answers, and a third if he will do without cocks. A boy who brings me one is asked for the rest.
+
+  To guess a number. Bid a boy think of any number, and double it, and add ten, and take the half, and from the half take away the number he first thought. He will have five. Try it with 3: six, sixteen, eight, five. Try it with 40: eighty, ninety, forty-five, five. The innkeepers use this to win a cup, and I teach it so that you will know the cup was not won by luck.
+
+  A man dying leaves 700 florins and a wife with child, and wills that if a son is born the son shall have two parts and the mother one, and if a daughter, the mother two and the daughter one. She bears twins, a son and a daughter. Give the son four parts, the mother two, the daughter one: 400, 200 and 100. The lawyers say otherwise. The lawyers are paid by the part.
+
+  Three merchants make a company: the first puts in 100 florins, the second 150, the third 250, and the venture gains 60. Divide it by what each put in. The three are as 100 to 150 to 250, which is 2, 3 and 5; the whole is ten parts, and each part is six florins. So 12, 18 and 30, which make 60. The third merchant will say his money worked harder, and the sum does not care.
+
+  A bolt of cloth is forty braccia long as it comes from the dyer, and in the washing it loses a fifth of its length. How long is it after? A fifth of forty is eight; forty less eight is thirty-two. The seller who sold it by the long measure and the buyer who bought it by the short are both honest, and the cloth does not care which. This is why I tell you to measure after the washing, and to take a witness.
+
+  ---
+
+  A man buys a horse by its nails: four shoes, six nails in each, one denaro for the first nail, two for the second, four for the third, and so doubling to the last. The whole is one denaro doubled twenty-four times, less a denaro: 16,777,215 denari, which at five lire ten soldi the florin is 12,710 florins and 15 denari. The man did not have it. Nor did the horse.
+
+  No merchant in Florence ever bought a horse so. I give the question so that a boy will see how small a thing a denaro is, and how large it grows when it is doubled, and remember it on the day a moneylender offers him a little now for a little more each month.
+
+  Here ends the book of the abacus of Agnolo di Piero, written in the year 1472, while I can still read my own figures without holding the page at arm’s length. If you find a sum in it wrong, prove it by nines, prove it again, and then tell me. I would rather be corrected by a boy on my bench than by a customer of his.

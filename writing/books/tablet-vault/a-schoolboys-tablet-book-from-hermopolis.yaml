@@ -1,0 +1,68 @@
+schema: 2
+id: a-schoolboys-tablet-book-from-hermopolis
+kind: book
+status: draft
+title: "A Schoolboy’s Tablet-Book from Hermopolis: Five Leaves of Lessons"
+spine: "HERMOPOLIS"
+author: "Isidoros son of Pekysis, a schoolboy, with his teacher’s lines"
+date: { year: 150, display: "Hermopolis, c. 150 CE", approx: true }
+
+stratum: 0
+class: 9
+division: 0
+mark: ISI
+form: t
+
+language: greek
+physical:
+  dimensions_cm: [15, 11, 3]
+  mass_kg: 0.4
+  binding: "none: a tablet-book of five thin leaves of pale sycamore wood, each face recessed and filled with black wax, the leaves strung together on a cord through two holes along one edge; the teacher’s lines at the head of each face in a fast round hand, the boy’s copies below in a larger, slower one; HERMOPOLIS scratched into the bare wood of the first leaf’s outer face for art; the three volumes are the leaves read in order (one and two, three and four, the fifth), each numeral scratched small at the corner of its first leaf"
+  cover: "Five thin pale wooden leaves the size of a hand, stacked and tied along one edge with a grubby cord through two holes. The outer face is bare sycamore, pale and grainy, scratched with a few Greek letters and, by a boy with a sharp point and time on his hands, a small ibis. Inside, each face is a shallow bed of black wax, scored with lines of writing: a neat line at the top, two wobblier ones beneath, and on the first leaf a tiny drawing of a donkey."
+  condition: worn
+  colour: "buff wood, black wax"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: tablet-vault
+tells: [imprint-checks]
+
+text: |
+  *Leaf one, inside.* Teacher’s line: Work well, and you will be well liked. My line: Work well, and you will be well liked. My line again: Work wel, and you will be well liked. The teacher has drawn a little donkey next to the *wel*. I have not rubbed it out. It is a good donkey.
+
+  Teacher’s line: A boy who copies slowly copies once. My line: A boy who copies slowly copies once. I copied it slowly, and the teacher said that the line is not a promise. It is the month of Phaophi and the river is high. We have school in the colonnade now, where the wind comes through, and the wax goes soft by noon.
+
+  *Leaf one, the lower margin.* Teacher’s line: A pupil who is late has a long day. My line: A pupil who is late has a long day. Hierax was late on the second day of the month because his father’s goat had got into the courtyard of the physician. He copied the line three times and said that his day was not longer, only louder. The teacher said that was a different line, and gave him a fresh one.
+
+  *Leaf two.* The syllables, down the column: ar, bar, gar, and on to the end of the letters, and then the same again with *er*, and then with *ir*, which nobody says. My *bar* has a hook on it. The teacher asked whether I meant to catch fish with it. Hierax laughed and had to copy his *gar* again.
+
+  *Leaf two, the names.* Down the column, as the teacher gave them: Hermes, Hermaios, Hermias, Hermogenes, all beginning alike, so that the hand learns to leave its start and go on. Then the river names, which are shorter. I wrote *Nile* with a letter too many, and the teacher said that a river of that size can spare one but not two. Isidoros is a long name and I have it by heart. Pekysis took me a month.
+
+  ---
+
+  *Leaf three.* The tables. Twice two, four, and so on; the twos and threes I did at home in the dust of my mother’s step, and the dog walked through the fives. Here are the eights, from the top, where the teacher starts the big boys. Eight eights, sixty-four. Eight nines, seventy-four. The teacher has written underneath: count again, on your own fingers.
+
+  Eight nines, seventy-two. I counted on Hierax’s fingers as well, to be sure, and he let me. Eight tens, eighty, which anybody knows. The teacher put a horse next to the seventy-two, which is better than a donkey, and a mark beside the eighty, which is only a mark.
+
+  *Leaf three, below the tables.* Sums of money, as the market gives them: a loaf is one obol, a jug of lentils is two, and a pair of onions is half of one. The teacher asks what the market-woman owes a boy who gives her five obols for three loaves and a jug. I wrote three and two, and then five, and that she owed me nothing and I owed her nothing. The teacher wrote underneath: this is the only honest market. Now do it with the onions.
+
+  *Leaf four.* Teacher’s line: Copy the fable of the mouse, with its moral, and do not improve it. My copy: A mouse drank from the scribe’s ink-pot in the night, thinking it was wine, and in the morning walked about the granary with black whiskers. The other mice said, Here is a scribe, and asked him to write them a letter to the cat. *Moral:* not everyone with ink on his face can write.
+
+  Teacher’s line: Copy the next fable, which is shorter, and give it its moral at the end, where morals live. My copy: A frog asked a heron to teach him to fly, and the heron took him by the leg to a great height and let go. The frog came down in the mud and said, I am taught. *Moral:* a lesson that is high enough is remembered. The teacher has written beside it: not this moral. Do it again.
+
+  *Leaf four, dictation, written from the teacher’s mouth with no model before me.* The ibis walks in the shallows of the river, and the boys walk in the colonnade. In my copy the ibis walked in the colonnade and the boys in the river, and Hierax says it is the better way. The teacher read it back in his flat voice, and the whole class laughed, and the teacher too, a little. Then he made me write it right.
+
+  ---
+
+  *Leaf five.* Teacher’s line: Write to your father, as a son writes. My draft: Isidoros to Pekysis his father, very many greetings. Before all things I pray that you are well, and my mother, and the goat. I am working well and I am well liked, as it says on my tablet.
+
+  The sandals you sent with the oil are good sandals, but they are the sandals of a smaller boy. Please send the other ones, or the money for them, and I will buy them in the street by the temple of Thoth, where the big ibis is painted on the gate. *Teacher, between the lines:* a son does not tell his father he sent the wrong sandals. Say they are small, and that the fault is yours, for growing.
+
+  Say they are small, and that the fault is mine, for growing. Farewell. *Teacher:* Good. Copy it fair. The fair copy went on papyrus down the river with my uncle Pasis on the lentil boat, in Hathyr. The sandals came back with him at the end of the month, too big, and a line from my father in the village scribe’s hand: grow into these. I am growing into them.
+
+  *Leaf five, the other face.* Teacher’s line: Write to your mother, and do not ask for anything. My draft: Isidoros to his mother, very many greetings. I am well, and the goat, I hope, and the wind in the colonnade is less since the new mats were hung. I have not asked for anything. *Teacher, between the lines:* you have asked for a reply, which is a thing. Strike it. I struck it and wrote it again lower down, smaller.
+
+  *Leaf five, the lower margin: the days the school did not meet in Hathyr, copied from the teacher’s list.* The day of the market. The day of the funeral of the teacher’s brother, when we were sent home by noon. The day the river came into the colonnade. Two days when nobody could say why. The teacher added a line under the list: the last two days were the best. I have put a small ibis by them.
+
+  *Last, on the lower edge of the fifth leaf, in the boy’s hand and not the teacher’s, a line that nobody set.* Isidoros has come to the end of the tablet-book. The wax is thin now, and has been written over so often that the old lines show through the new ones. The donkey is still on the first leaf, and I will be sorry to turn the page on it.

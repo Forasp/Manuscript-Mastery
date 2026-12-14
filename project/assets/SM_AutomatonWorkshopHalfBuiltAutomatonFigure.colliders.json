@@ -1,0 +1,71 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_AutomatonWorkshopHalfBuiltAutomatonFigure_0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.491785,
+        0.300023,
+        0.428002
+      ],
+      "pos": [
+        -0.008459,
+        0.300661,
+        -0.001393
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_AutomatonWorkshopHalfBuiltAutomatonFigure_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.345395,
+        0.299394,
+        0.131872
+      ],
+      "pos": [
+        0.150928,
+        0.901336,
+        0.015813
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_AutomatonWorkshopHalfBuiltAutomatonFigure_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.345087,
+        0.299953,
+        0.170641
+      ],
+      "pos": [
+        0.035117,
+        1.500824,
+        0.018905
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

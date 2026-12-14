@@ -1,0 +1,75 @@
+schema: 2
+id: the-still-house-books-of-glen-avon-2
+kind: book
+status: draft
+title: "The Still-House Books of a Licensed Distillery in Glen Avon, Part II"
+spine: "STILL-HOUSE"
+author: "Donald Riach, distiller, licensed under the Act of 1823"
+date: { year: 1825, display: "Glen Avon, Banffshire, 1825" }
+
+stratum: 0
+class: 6
+division: 30
+mark: RIA
+form: q
+
+language: english
+physical:
+  dimensions_cm: [33, 14, 2.4]
+  mass_kg: 0.8
+  binding: "a tall narrow quarto account-book in peat-brown rough calf over boards, the corners rubbed to the board; inside, the Excise’s ruled columns on the left of each opening and the distiller’s own notes on the right; STILL-HOUSE in ink on the spine, and the volume numeral (II.1 to II.19) in roman on a small plate at the head of the spine"
+  cover: "A tall, narrow account-book in rough calf the dark brown of cut peat, its nap raised and darkened by damp, smelling faintly of smoke and malt. A few husks of barley are pressed flat in the gutter where the board meets the spine. Inside, every left-hand page is ruled in faded red for figures and every right-hand page is plain and written close. On the spine, in ink, STILL-HOUSE. A small plate at the head of the spine carries the roman numeral."
+  condition: worn
+  colour: "peat brown"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-still-house-books-of-glen-avon, index: 2, of: 3 }
+room: still-room
+tells: [imprint-checks]
+
+text: |
+  *The still-house book of Donald Riach, at the Haugh in Glen Avon. The second year.* *January 1825.* The new year in with the fires banked and Cattanach playing his fiddle in the barn loft, a slow air and then a quick one, the slow one badly and the quick one very well. Bell says he plays as if somebody had paid him.
+
+  *February.* A box from the Excise by the Elgin carrier, brass and glass with two locks, to stand between the stills and the receiver. Cattanach calls it the spirit safe. The spirit runs through it under glass, and I may look but may not lay a finger on it, and he has the keys.
+
+  *March.* First run through the safe. I have made whisky since I was twelve and tasted every run off the worm. Now I watch it come through the glass and turn the cocks from outside, and judge it by its look and the hydrometer and my nose at the vent. It is like courting through a window. Hamish says the whisky is the better for it.
+
+  *April.* Lambing on the hill, and the whole township up to its knees in it, Hamish with a lamb in his coat at the supper table and Bell not speaking. The still-house idle for the fortnight by agreement with Cattanach, who wrote “no work” in his ledger with the pen of a man who has never been so rested. The Excise owes me nothing for the fortnight, and I owe it nothing.
+
+  ---
+
+  *May.* Cutting peats on the moss above the house, Hamish and I and two hired men from the township, the peats set up in little stooks to dry in the wind. The still-house burns the moss faster than the house ever did. A bank cut this year is a fire for the year after next.
+
+  *Late May.* The Grantown cooper having gone home at the back-end, a cooper from Rothes came up with his cart and eight new casks, staves from some wine-merchant at Leith, so he says, and smelling of it. Cattanach had each one gauged and entered in his book before it went into the store. The cooper said he had never been so looked at by a customer. Bell paid him in oatmeal.
+
+  *June.* The barley poor after a wet spring. Bought forty quarters from the Laigh of Moray, dry and good, and carted it up the glen. The Excise has its figure for this on the left. Mine, on the right: dear.
+
+  *Midsummer.* The kiln going three days on peat, and the whole glen smells of it, so that a stranger on the Lecht road would know the still-house before he saw it. Bell hangs her washing on the north side. Calum Dey says he can tell by the reek when we are drawing a good run, and that I should not tell the officer.
+
+  *July.* A hogshead lost on the Lecht road. The carter says six men with blacked faces stopped him by the Well of the Lecht, rolled one cask into the heather, and told him to tell Riach. Cattanach has written it down as a loss of duty. I have written it as a message.
+
+  *Late July.* The fair at Tomintoul, Hamish and I down with two stirks to sell. I stood by the dyke and listened to men who knew the price of everything and the value of nothing, and was taken for one of them. Sold the stirks at a fair price, and drank a half-mutchkin of somebody else’s whisky, which was bad, and said it was fine.
+
+  ---
+
+  *August.* The burn low, and the worm-tub warm by the afternoon, so we run at night when the water is coldest. Cattanach keeps the safe awake now. He gave up sleeping against it when he found Bell’s cat had the place first, and did it better.
+
+  *September.* The draff from the mash tun, the spent grain, goes to the beasts all winter. Sent a cartload to Calum Dey’s byre, his hay being poor this year. He sent the cart back empty and said nothing, which from Calum is a kind of thanks.
+
+  *Michaelmas.* The harvest in, a good yield of oats and a middling one of barley, the stooks carted home by moonlight to beat the rain. Cattanach took a hand at the carting without being asked, and sat down on a sack afterward, saying he had not been so tired since he was a boy at Huntly. I did not tell him that he is no longer a boy.
+
+  *October.* A letter from the merchant at Leith: he will take every cask I can make and asks for twice as many. Cattanach says this is how a man is ruined, by being wanted. Bell says it is how a roof is mended. I have mended the roof.
+
+  *Late October.* The first of the new barley malted, and the kiln burning right, the peat-reek going up through the malt like a hand through hair. Hamish is let turn the floor alone. Cattanach has measured the floor twice for the Excise, to see if it is larger than the book says, and it is not. The book says nothing of how pleased I was.
+
+  ---
+
+  *November.* Hamish is courting the miller’s lass at Tomintoul, which takes him over the ford after dark, in the hours the men from the hill keep. I have asked him to go by daylight. He says a courting done by daylight is not a courting, it is a visit.
+
+  *December.* On a still day, from the head of the glen, a thread of smoke going up from the corrie where Calum and I had our bothy. Cattanach stood beside me and saw it too. He said he was an officer of this house and not of the hill, and wrote nothing on his side.
+
+  *Hogmanay.* Cattanach in the barn loft with the fiddle again, and this time the slow air very well and the quick one badly, and Bell says he has learned to play as if nobody were paying him. The township up the glen came and stood at the loft door, and neither the Excise nor the hill was named. We danced till the second hour, and I gave the lost cask no more thought.
+
+  *The year’s end.* On the left, the gallons proof and the duty paid, ruled off and summed. On the right, what will not go in a column: the lost cask, the draff, Hamish’s courting, the smoke in the corrie. The left page balances. The right never does, and I find I would not have it otherwise.

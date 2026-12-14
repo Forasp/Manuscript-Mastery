@@ -1,0 +1,74 @@
+schema: 2
+id: einkorn-again
+kind: book
+status: draft
+title: "Einkorn Again: a Cookery Book of the Swabian Alb for the Grains Given Back"
+title_original: "Wieder Einkorn: ein Kochbuch der Alb für das zurückgegebene Korn"
+spine: "EINKORN"
+author: "the Country Women’s Union of Münsingen"
+date: { year: 2097, display: "Münsingen, 2097 (the twenty-ninth year of the Giving)" }
+
+stratum: 3
+divergence: { year: 2068, point: "The seed vaults open their doors and give everything back." }
+class: 3
+division: 70
+mark: ALB
+form: ""
+
+language: german
+physical:
+  dimensions_cm: [21, 14, 0.6]
+  mass_kg: 0.14
+  binding: "a slim book in covers of grown board the pale gold of ripe einkorn, faintly ribbed like a husk, stapled at the spine like a parish pamphlet; printed in a brown that settles a little differently at each reading; EINKORN in brown on the spine, and the part number in arabic on a small plate at the head of the spine"
+  cover: "Light, stiff covers of grown board in the pale gold of a ripe einkorn field, with fine raised ribs running down them like the lines on a husk, so that the board feels faintly bristled against the grain. A single ear of einkorn, flat and two-rowed, is printed in brown on the front, and the brown seems to have settled a hair’s breadth to one side of where it was. A smudge of flour at the lower edge."
+  condition: sound
+  colour: "pale gold"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: hearth-hall
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  *Wieder Einkorn.* The grain came home to the Alb in the spring of the twenty-ninth year of the Giving: einkorn, emmer, spelt, the little lentils, and an old bearded wheat, in the vault’s foil envelopes, printed with the valley’s name. The Country Women’s Union prints this book so that the grain is eaten, and not admired.
+
+  Einkorn will not be hurried. Soak it overnight, and in the morning cook it slowly with milk and a pinch of salt. It tastes of hazelnut and of something older. Frau Rauscher, who is ninety-one, said it tasted of her grandmother’s stories, and asked for more. We have not argued with her.
+
+  Bread. The village bakehouse is heated on Fridays, and the women bring their dough on boards. Einkorn dough is sticky and will not stand up like wheat. Mix it half and half with spelt until your hands have learned it, bake it in tins, and take it home warm under a cloth. The oven cools by evening and is let be until the next baking day.
+
+  Grünkern. In the second summer the Union cut a strip of spelt while the grain was still milky, as the old women said was done for the green kernel, and dried the ears under the bakehouse roof. The kernels come out olive-brown and smell faintly of hay and smoke. Simmer them in broth with a carrot and a leek, and put in parsley at the end. Frau Rauscher’s sister says it is the soup of her wedding, and has not said whose wedding.
+
+  Maultaschen, for the Fridays of Lent. The dough is einkorn flour and eggs rolled thin as a handkerchief, and the filling is spinach, a little minced meat, soaked bread and an onion, closed up in the dough so that the Lord cannot see in. That is the joke of the dish, and the Alb has told it for three hundred years. Eat the pockets in broth, or slice them and fry them with an egg. Einkorn dough tears if you hurry it.
+
+  ---
+
+  Spelt spätzle. Beat spelt flour with eggs, salt and a little water until the dough blisters and drops slowly from the spoon. Wet the board, spread the dough thin, and scrape it in strips into simmering water. They are done when they rise. Every kitchen on the Alb has a spätzle board. A kitchen without one is in Baden.
+
+  School porridge. The Union sends a pot to the school at Münsingen on cold mornings, spelt grits boiled in milk until they are soft and sweet, with stewed apples from the Alb orchards. The children ate it the first week out of politeness, and have eaten it since out of appetite. Herr Mayer, who was not asked, brought honey from his own hives. The teacher says the class is quieter before ten.
+
+  The lentils came home in one small envelope, two handfuls. They were sown the first year with oats for them to climb, as the old people said was done, and gave enough to sow again and to taste. They are small and dark and hold their shape. Cook them with an onion, a carrot, a bay leaf and a spoon of vinegar at the end.
+
+  Serve the lentils with spelt spätzle and a pair of thin sausages, as it was done before the lentils were lost and the dish went on without them. Herr Mayer, one of the Union’s husbands, who has eaten it with the wrong lentils for seventy years, says it is not as good. He has had three helpings, and is asked to stop saying so.
+
+  Seed. Do not eat all of what you are given. Each household set aside the best ears of the first harvest, tied them in a bunch by the stalk, and hung them in the bakehouse porch through the winter with the family’s name on a paper tag. In spring they are sown again, and what comes back is shared round the Union table, a cupful to each. This is how a grain stays given.
+
+  ---
+
+  Emmer is dark and makes a heavy, sweet bread, and is good boiled whole in a soup of beef broth. The miller at the valley mill set his stones closer for it, and grumbled, and went home with a loaf. Emmer bread keeps for a week. Ours has not, because it is eaten.
+
+  Mill day. On the second Tuesday of the month the valley mill takes grain for the whole Alb, and the yard fills with handcarts, prams and one goat. The miller weighs each sack against its owner’s name and gives back the same weight in flour less his tenth, and a grumble that costs nothing. He has asked that nobody bring einkorn and emmer in the same sack, since the stones must be set between them. We have each been told this three times.
+
+  Emmer with apples makes a cold supper. Boil the emmer whole until it splits, drain it, and stir in grated apple, a spoon of honey, and cinnamon if the kitchen has any. It is eaten warm from the pot, and what is left over is fried in butter next morning until it crusts. Children who will not touch porridge eat this and call it something else.
+
+  The bearded wheat from Laichingen is the grain nobody living has milled. Nobody knew its name or its uses. We milled a little, and it gave a grey, fine flour. In bread it was poor. In thin pancakes it was very good, and we cut them into strips for soup, as is done here with any good pancake.
+
+  The bearded wheat has been given a name at last. The Laichingen women held a vote over the first pancakes, and by eleven to nine they called it Flädlekorn, which the old women say is no name at all, and therefore the right one. A schoolmaster at Blaubeuren has written to ask whether it may be sown there. We have said it may, and that he should send us his own seed back the year after.
+
+  Easter. A sweet braid of einkorn and spelt dough, a Hefezopf, is baked at the village bakehouse on the Saturday before, with milk, butter and a little sugar, and a hard-boiled egg pressed into the braid for each child in the house. The bakehouse smells of it down to the church lane. The first year we cut the braid too thin, and it was gone by Sunday noon, and the Pfarrer, who had come for a slice, was given the end of one.
+
+  So, to anyone given a grain nobody remembers: cook it plainly first, in water and salt. Then ask the oldest woman in the village what it is like, and write down what she says. Then argue. If a valley over the hill wants some, it may come and eat with us. Nobody is to send any of it away again.
+variants:
+  - paragraph: 2
+    text: |
+      Einkorn will not be hurried. Soak it overnight, and in the morning cook it slowly with milk and a pinch of salt. It tastes of walnut and of something older. Frau Rauscher, who is ninety-one, said it tasted of her grandmother’s stories, and asked for more. We have not argued with her.

@@ -1,0 +1,239 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_Bookcase_CountingHouse_3_Back",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.533721,
+        0.9075,
+        0.016
+      ],
+      "pos": [
+        -0.007679,
+        1.0525,
+        -0.016
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_CountingHouse_3_Plinth",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.533721,
+        0.0725,
+        0.356495
+      ],
+      "pos": [
+        -0.007679,
+        0.0725,
+        -0.356495
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_CountingHouse_3_Shelf0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.533721,
+        0.0125,
+        0.228046
+      ],
+      "pos": [
+        -0.007679,
+        0.1575,
+        -0.248046
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_CountingHouse_3_Shelf1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.533721,
+        0.0125,
+        0.228046
+      ],
+      "pos": [
+        -0.007679,
+        0.5025,
+        -0.248046
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_CountingHouse_3_Shelf2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.533721,
+        0.0125,
+        0.228046
+      ],
+      "pos": [
+        -0.007679,
+        0.8475,
+        -0.248046
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_CountingHouse_3_Shelf3",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.533721,
+        0.0125,
+        0.228046
+      ],
+      "pos": [
+        -0.007679,
+        1.12875,
+        -0.248046
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_CountingHouse_3_Shelf4",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.533721,
+        0.0125,
+        0.228046
+      ],
+      "pos": [
+        -0.007679,
+        1.41,
+        -0.248046
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_CountingHouse_3_Shelf5",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.533721,
+        0.0125,
+        0.228046
+      ],
+      "pos": [
+        -0.007679,
+        1.69125,
+        -0.248046
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_CountingHouse_3_SideL",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.120951,
+        1.2,
+        0.361743
+      ],
+      "pos": [
+        0.646993,
+        1.2,
+        -0.361743
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_CountingHouse_3_SideR",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.113272,
+        1.2,
+        0.363208
+      ],
+      "pos": [
+        -0.654673,
+        1.2,
+        -0.363208
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_CountingHouse_3_Top",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.533721,
+        0.22,
+        0.307416
+      ],
+      "pos": [
+        -0.007679,
+        2.18,
+        -0.307416
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

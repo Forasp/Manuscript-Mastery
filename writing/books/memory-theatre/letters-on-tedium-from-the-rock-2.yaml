@@ -1,0 +1,75 @@
+schema: 2
+id: letters-on-tedium-from-the-rock-2
+kind: book
+status: draft
+title: "Letters on Tedium, Written from the Rock during the Great Siege, to a Sister in Shropshire, Part II"
+spine: "TEDIUM"
+author: "Mrs Arabella Pocklington, wife of a captain of the garrison"
+date: { year: 1781, display: "Gibraltar, 1781–1782" }
+
+stratum: 0
+class: 1
+division: 45
+mark: POC
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [19, 12, 1.6]
+  mass_kg: 0.2
+  binding: "a slim book of letters bound up in limp tan calf, the leaves of a thin foreign paper with the creases of their folding still in them, tied with a faded blue ribbon; TEDIUM in ink on the spine, and the volume numeral (II.1 to II.19) in roman on a small plate at the head of the spine"
+  cover: "Limp tan calf like its fellows, but darker along the lower edge, where a fine grit of sand has worked into the grain, and with a pale round mark on the front where something hot was once set down on it. The thin foreign leaves show their old folds through the leather. A faded blue ribbon, knotted rather than bowed. TEDIUM down the spine in brown ink. A small plate at the head of the spine with the volume numeral."
+  condition: worn
+  colour: "tan"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: letters-on-tedium-from-the-rock, index: 2, of: 3 }
+room: memory-theatre
+tells: [imprint-checks]
+
+text: |
+  *The Bombardment, and the Long Afterwards. In a tent at the South, the 20th of April 1781.* Dearest Kitty, I write on a drum; the house in the town is not a house now. On the 12th the relief fleet came into the Bay, and the Spaniards opened every gun they had upon the town. We came south with what we could carry. I carried the parrot. Pocklington carried his book.
+
+  *The 27th of April.* I will not pretend I was not frightened. For a week I was nothing else, and did not know a person could be frightened so long without stopping to eat. The town burned. The soldiers found the wine the merchants had been hoarding, and for some nights the streets were full of men who had been sober two years. The Governor put a stop to it.
+
+  *The 10th of May.* There have been deaths, in the town and on the batteries, and I will write of them only this once. The men who carry them up the hill do it slowly and with their hats off, and the Spanish gunners, who can see the hill, do not fire while they pass. I set that down to the Spaniards’ credit. Tell Mr Wybourne so at church.
+
+  *The 29th of May.* Lemons are twelve shillings the dozen, if there is a dozen, and Mrs Haskett paid it for one, for her husband’s gums. We cut it into nine and each had a slice, as at a sacrament, and she watched every mouth. I have never before regarded a lemon as a duty. Pocklington says the Moors send them over by night in boats that are not asked their business.
+
+  ---
+
+  *The 18th of June.* You will think a bombardment cannot be dull. For a week it is not. By the second month one knows the hour the guns begin, the officers lay wagers on it, and Pocklington has read his only book four times. I have taught the parrot a word. I will not tell you which. Mrs Haskett says it is very bad.
+
+  *The 19th of July.* Mrs Haskett has begun a sampler. It is to say, in the border, GOD SAVE THE KING, and in the middle, what she calls the view, which is a rock, a tent and a cannon-ball in red wool. She has finished the G. I have told her she will be done by Michaelmas of the year after next, and she says that is exactly the point of it.
+
+  *The 2nd of August.* The wagers have grown up. An ensign keeps a book at the mess in which every gentleman’s guess at the hour of the first shot is entered, to the quarter, and the winner is paid in eggs. The Spaniards are as punctual as a dean. Captain Dabney won a fortnight together and is believed to have a friend in San Roque.
+
+  *The 14th of September.* Fright is a passion that wants something of you: run, hide, pray. Tedium wants nothing. It sits down beside you in the tent and looks at the same canvas. I believe it the more dangerous. A frightened man keeps his powder dry. A bored one tries how near a shell will fall to his hat.
+
+  *The 12th of October.* The apes on the upper Rock have taken to watching us at drill. They sit along the wall in a row and observe the platoons, and when a sergeant shouts, the eldest scratches himself. The men say he has the best seat in the garrison. I believe the apes are the only party to this siege who are free to leave it, and have stayed to see how it ends.
+
+  ---
+
+  *The 28th of November.* On the night of the 26th a party went out from the garrison in the dark and burned the Spanish works on the isthmus to the ground. I watched the glow from the South until three. Next morning every officer was ten years younger, and for a whole day not one of them said he was bored. On the second day they said it twice.
+
+  *The 27th of December.* We kept Christmas in the tents. There was a goose, which Captain Dabney bought to settle a wager and the cook pronounced of great age and would not roast, and a pudding in which a ring was found by the parrot’s cage, and so by the parrot. Mrs Haskett sang. The Spaniards, being Catholic and punctual, honoured the day with not one gun.
+
+  *The 9th of January 1782.* Our games this winter, for your record. A society for the improvement of conversation: met three times, dissolved for want of a subject. Whist with a pack short of the knave of clubs, which the parrot ate: abandoned. A competition in riddles, of which Mrs Haskett’s had no answer: abandoned in a temper.
+
+  *The 2nd of February.* A cold week, which is a surprise: nobody tells you that the Rock is cold. The Levanter sets a white cap of cloud on the summit for days together, and we sit under it as under a lid. I have worn every garment I own, and Pocklington has put the parrot’s cage in his own tent for the warmth, to the parrot’s mortification.
+
+  *The 3rd of March.* The parrot says its word now at the first gun every morning, so that the ensign’s book is not needed, and he is aggrieved. Mrs Haskett wants a second word taught to cover the first. I have tried. It does not want a second word. It is the only creature on the Rock that is not bored, having found its vocation.
+
+  *The 9th of April.* A year all but three days since the guns first spoke. The ensign proposes a dinner, to which every officer shall bring one thing from his chest that he has not yet eaten, and lots were drawn for the order of the courses. I am to bring a pot of green ginger. Captain Dabney, who has been hiding something under his cot since August, is said to have a tongue.
+
+  ---
+
+  *The 30th of April.* The guns are fewer now. They fire from habit, a few in the morning and a few at dusk, as a dog barks at the post, and we walk out on the ridge between. Mrs Haskett gave a picnic among the palmettos, and we looked at Africa, which is very near and has never once been dull.
+
+  *The 21st of June.* Your letters of the winter came in a bundle of nine, by a cutter, and I have read them in their order and then out of it, to make them last. I have become very good at small things. I can make a shirt last a year, a candle an evening, a conversation a week. You at home cannot know the pleasure of an onion.
+
+  *The 8th of July.* The heat now. The flies come into the tent at first light and go out at the last, and what they have been doing in between I have decided not to enquire. I have stopped wearing stays. You may tell Mr Wybourne, if he asks after my health, that I am in very good case and much admired by the flies.
+
+  *The 15th of August 1782.* Across the Bay at Algeciras they are building something. The glass shows great hulks roofed over, with men swarming on them like bees: I have Pocklington’s book to thank for the figure. Nobody knows what they are for. Everybody has a theory. It is the most interesting thing that has happened in a year, and the garrison is grateful to the King of Spain for it.

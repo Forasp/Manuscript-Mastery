@@ -1,0 +1,79 @@
+schema: 2
+id: sappho-fragments
+kind: book
+status: draft
+title: "Sappho: Fragments"
+title_original: "Σαπφώ"
+spine: "SAPPHO"
+author: "Sappho"
+date: { year: -600, approx: true, display: "Lesbos, c. 600 BCE; literal translation by H. T. Wharton, London, 1885" }
+
+stratum: 0
+class: 8
+division: 20
+mark: SAP
+form: ""
+
+language: greek
+physical:
+  dimensions_cm: [17, 11, 1.2]
+  mass_kg: 0.2
+  binding: "a house fair copy: plain dove-grey cloth over boards, the open-hand watermark in every leaf"
+  cover: "A plain dove-grey board, unlettered but for the title stamped in small plain capitals: SAPPHO. A slim book; no ornament."
+  condition: pristine
+  colour: "dove grey"
+
+length: excerpt
+yield: { read: 2, shelve: 1 }
+room: own-timeline-wing
+tells: [imprint-checks]
+source:
+  edition: "Henry Thornton Wharton, Sappho: Memoir, Text, Selected Renderings and a Literal Translation, fifth edition (London: John Lane, The Bodley Head, 1908), a reprint of the 1895 third edition; Wharton's literal prose translations of fragments 32, 68, 93 and 95 (Bergk's numbering). Also, lengthened 2026-11-28, Wharton's literal translations of fragments 30, 36, 37, 38, 39, 45, 52, 53, 54, 57, 60, 65, 69, 78, 79, 81, 84, 85, 92, 94, 109, 114, 119, 120, 121, 132 and 137, grouped three to a paragraph"
+  url: "https://gutenberg.pglaf.org/5/7/3/9/57390/57390-0.txt"
+  licence: public-domain
+  translator: "Henry Thornton Wharton (d. 1895)"
+
+text: |
+  **30.** And golden pulse grew on the shores.
+  **39.** Spring's messenger, the sweet-voiced nightingale.
+  **45.** Come now, divine shell, become vocal for me.
+
+  **32.** Men I think will remember us even hereafter.
+
+  **36.** I know not what to do; my mind is divided.
+  **37.** I do not think to touch the sky with my two arms.
+  **38.** And I flutter like a child after her mother.
+
+  **52.** The moon has set, and the Pleiades; it is midnight, the time is going by, and I sleep alone.
+  **53.** The moon rose full, and the women stood as though around an altar.
+  **54.** Thus at times with tender feet the Cretan women dance in measure round the fair altar, trampling the fine soft bloom of the grass.
+
+  **57.** And dark-eyed Sleep, child of Night.
+  **60.** Come now, delicate Graces and fair-haired Muses.
+  **65.** Come, rosy-armed pure Graces, daughters of Zeus.
+
+  **68.** But thou shalt ever lie dead, nor shall there be any remembrance of thee then or thereafter, for thou hast not of the roses of Pieria; but thou shalt wander obscure even in the house of Hades, flitting among the shadowy dead.
+
+  **69.** No one maiden I think shall at any time see the sunlight that shall be as wise as thou.
+  **79.** I love delicacy, and for me Love has the sun's splendour and beauty.
+  **78.** Do thou, Dica, set garlands round thy lovely hair, twining shoots of dill together with soft hands: for those who have fair flowers may best stand first, even in the favour of Goddesses; who turn their face away from those who lack garlands.
+
+  **84.** Hither now, Muses, leaving golden ...
+  **85.** I have a fair daughter with a form like a golden flower, Cleïs the beloved, above whom I [prize] nor all Lydia nor lovely [Lesbos]....
+  **121.** Far sweeter of tone than harp, more golden than gold.
+
+  **93.** As the sweet-apple blushes on the end of the bough, the very end of the bough, which the gatherers overlooked, nay overlooked not but could not reach.
+
+  **94.** As on the hills the shepherds trample the hyacinth under foot, and the flower darkens on the ground.
+  **132.** Of all stars the fairest.
+  **92.** Towering, as the Lesbian singer towers among men of other lands.
+
+  **95.** Evening, thou that bringest all that bright morning scattered; thou bringest the sheep, the goat, the child back to her mother.
+
+  **109.** Fool, faint not thou in thy strong heart.
+  **114.** Stir not the shingle.
+  **137.** Death is evil; the Gods have so judged: had it been good, they would die.
+
+  **119.** This is the dust of Timas, whom Persephone's dark chamber received, dead before her wedding; when she perished, all her fellows dressed with sharpened steel the lovely tresses of their heads.
+  **120.** Over the fisherman Pelagon his father Meniscus set weel and oar, memorial of a luckless life.
+  **81.** Wealth without thee, Worth, is no safe neighbour [but the mixture of both is the height of happiness].

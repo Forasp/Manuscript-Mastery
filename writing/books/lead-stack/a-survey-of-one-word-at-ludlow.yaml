@@ -1,0 +1,75 @@
+schema: 2
+id: a-survey-of-one-word-at-ludlow
+kind: book
+status: draft
+title: "A Survey of One Word, Said at a Gate in Ludlow"
+title_original: "Descriptio unius verbi"
+spine: "VERBUM"
+author: "The Exchequer of the Unending Survey"
+date: { year: 1480, display: "Ludlow, Shropshire, in the Survey’s 395th year" }
+
+stratum: 4
+class: 3
+division: 40
+mark: WOR
+form: ""
+
+language: latin
+physical:
+  dimensions_cm: [20, 14, 12]
+  mass_kg: 6.5
+  binding: "the first of three small lead-cased ledgers, each as deep as a brick: oak boards sheathed in sheet lead hammered over the edges, on two iron rings, holding some eight hundred leaves of thin parchment in a minute hand; the lead of the first dented across its face as though something had been leaned on it, a gate perhaps; stamped VERBUM, with the volume numeral (1 to 16) punched small beneath; the second and third undented"
+  cover: "A small, squat lead-cased ledger, dull grey, as deep as it is wide. A long shallow dent runs across its front board, as if it had been leaned against the top rail of a gate. Stamped above the dent in small square capitals: VERBUM, and beneath, punched small, a single numeral. The dust lies level, even in the dent."
+  condition: sound
+  colour: "lead grey"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: immovable
+    trigger: carry
+    ends: counter:levitate
+    note: "One word, a yes, said at a gate. It took a moment to say and three volumes to hold."
+yield: { read: 3, shelve: 1 }
+room: lead-stack
+found_in: cipher-cabinet
+tells: [immovable]
+
+text: |
+  One word, said at the gate of the house of John Pery, glover, in Broad Street at Ludlow, by Margaret his daughter, aged twelve, to Ralph Dyer, who asked whether she had seen his goat. The word: yes. The breath before it, entered first.
+
+  The breath before it: drawn through the nose, the mouth being full of bread. Of the street, the smell of skins from her father’s shop and of the river at the bottom of the hill; of the morning, cold; of herself, the readiness to answer, which came before the question was done, entered as it came.
+
+  The sound: begun at the back of the mouth, brought forward over the tongue, and let out between the teeth with a little hiss at its end, she being short of patience. It went up at the end, as a word does that knows more than it says. How far up, the clerk could not set down, and enters that he could not.
+
+  Its meaning: that she had seen the goat. Its meaning also, as Ralph Dyer took it: that she had seen it lately and knew where. Its meaning also, as she intended it: that she was not going to fetch it.
+
+  What she thought while she said it: that the goat was in Widow Coke’s cabbages, and had been since breakfast; that the widow had not yet seen it; that she would not be the one to tell her; and, at the very end of the word, briefly, of the rest of her bread.
+
+  What Ralph Dyer thought on hearing it: relief, entered; then that she knew more than she was saying, entered; then that the goat was in Widow Coke’s cabbages, for he knew the goat. He thanked her, and went down the garden. His thanks are entered under his own name, and not here.
+
+  The goat, at the time of the word: in the cabbages of the widow Coke, at the foot of the gardens behind Broad Street; a she-goat, brown and white, of Ralph Dyer’s, with a frayed tether. The Barons have ruled that beasts do not think, and the clerk enters the goat eating, which needs no ruling.
+
+  The gate: oak, with an iron latch, leaning a little out towards the street, as it did not lean when last entered at Michaelmas. Margaret Pery was leaning on it. Entered: both leanings, and which was the cause of which, the clerk being unable to decide.
+
+  The bread: a heel of barley loaf with dripping on it, torn off that morning by Maud Pery, her mother, and carried out to the gate in the left hand. At the moment of the word it was tucked into the cheek, as one puts a thing by, and it is entered in the cheek, with its crumbs, and the dripping on the inside of the lip. She swallowed it afterwards, and that is entered under the swallowing.
+
+  The street: Broad Street, which runs down the hill to the Teme, paved in the middle and mud at the sides, and at this hour with two carts on it and a woman carrying a pail. The hill is entered as it slopes at the gate, one hand’s breadth in the length of a man. The smell of the river came up it at the time of the word, and has been entered under the breath before it.
+
+  The cabbages of the widow Coke: six rows, of which the goat was in the third, and had taken eleven leaves from the first plant, five from the second and the heart out of the third, the clerk of the beasts being sure of the order. Each leaf is entered, with its bite. The goat’s opinion of the cabbages is not entered, beasts not thinking, but it was clearly high.
+
+  The father: John Pery was in his shop, ten paces from the gate, with a skin stretched on the board before him and the window shutter open. He heard the word, as the shop is not thick, and did not look up, knowing his daughter’s voice from anyone’s. He went on with the skin, and the stroke of the knife that he made while the word was being said is entered with the word.
+
+  The sound afterwards: it crossed the garden in less than the time it takes to say it again, and was lost in the apple trees at the foot, and a sparrow in the nearest tree turned its head. The clerks of sound enter that the word was heard by five persons, one goat and a hen. The hen is entered as having heard nothing in particular.
+
+  Ralph Dyer going down the garden: in his second-best boots, with a stick in his hand that he did not mean to use, the grass wet to his ankles. He went by the path at the side, and not through the beans, and it is entered that he thought of going through the beans, and chose the path. At the third row of the cabbages he stopped, and the goat stopped, and they regarded each other.
+
+  The widow Coke: she came to her back door when the goat was in the third row, and said what she said, which is entered under her own name and not here. The clerk observes that it was a good deal longer than the word that began it. She had a cloth in her hands, and wrung it twice, and the wringings are entered in her volume.
+
+  Margaret Pery afterwards: she stayed at the gate until the bread was done, and then wiped her fingers on her apron, and then on the gate, which the gate has entered. She did not go down the garden to see how it ended, having said she would not. A small crumb stayed in her back tooth the rest of the morning, and is entered there, and the tongue that found it.
+
+  The street at the time of the word, continued: the woman with the pail set it down and moved it a little farther from her feet, and took it up again. A boy went up the hill with a basket of eggs. Neither of them heard the word, and neither of them is entered as having heard it, but both are entered as being within the sound of it, which the Instruction requires of everyone.
+
+  The bell: the bell of St Laurence, from the church at the top of the town, struck the third hour after the word and not before, which settles the order of the things in these volumes. The clerk enters the order of three things this way: the word, then the bell, then the goat going home. He adds that in his view the goat was the least troubled of the three.
+
+  *Note of the clerk.* One word, entered, fills these three volumes, and the word was over in the time it takes to set down a cup. Margaret Pery says a great many words. Her father says she says more every year. The ledger-house at Ludlow has been told, and has asked the Barons for planks.

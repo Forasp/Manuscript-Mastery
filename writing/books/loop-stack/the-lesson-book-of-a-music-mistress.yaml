@@ -1,0 +1,85 @@
+schema: 2
+id: the-lesson-book-of-a-music-mistress
+kind: book
+status: draft
+title: "The Lesson-Book of Mademoiselle Caroline Wuarin, Mistress of the Pianoforte"
+title_original: "Cahier de leçons de Mademoiselle Wuarin"
+spine: "LECONS"
+author: "Caroline Wuarin"
+date: { year: 1816, display: "Geneva, 1816 (a late copy)" }
+
+stratum: 4
+class: 7
+division: 10
+mark: WUA
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [28, 21, 2]
+  mass_kg: 0.5
+  binding: "a music teacher’s lesson-book of twenty-four quires in faded pink silk over boards, the silk rubbed through at the corners, the pupils’ names and hours in columns with her remarks beneath; LECONS embroidered small on the spine in grey thread; each volume a quire, numbered at its head"
+  cover: "An oblong book in pink silk gone the colour of a faded petal, the weave rubbed through to the board at every corner and shiny along the lower edge where it has rested on a music stand. LECONS is embroidered small on the spine in grey thread, neatly, by someone with time on her hands. Inside, the columns are ruled by hand and filled in a quick, slanting, confident script. A rime of frost-white bloom along the edges, thick, that does not melt."
+  condition: worn
+  colour: "pink"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: recursive
+    trigger: carry
+    ends: counter:fasten
+    note: "Put it down and it is back where you lifted it, on the music stand. Fasten it, and it stays put."
+yield: { read: 3, shelve: 1 }
+room: loop-stack
+found_in: music-room
+tells: [recursive]
+
+text: |
+  *Lesson-book of Caroline Wuarin, mistress of the pianoforte, rue des Chanoines. Pupils, days, pieces, fees.* **Tuesday 2 January.** No lessons; the mothers are at their étrennes. The damp is in my instrument, as it is every January. The man who sees to it comes on Thursday and will say I play too hard. I do.
+
+  **Tuesday 9 January, at ten.** Mademoiselle Lucie Fol, nine years. The rondo, which she has played since before I can remember teaching it her. Her hands are too small for the left. She played it with the left hand’s part moved up, which is wrong, and better. The fee paid by the mother, who wept, as she does.
+
+  Madame Fol does not weep at the playing. She weeps at the hands, which she says are too small for what is in them. I said that hands grow. She said, “Not these.” I gave her my handkerchief, and she gave it back to me at the door, as she does.
+
+  **Thursday 4 January, at three,** set down late. Master Jules Bessire, ten. He has chosen, this year, the variations his grandfather used to whistle, all of which he knows and none of which his fingers will yet do. We are learning the first two. He plays the rest on the table while I talk.
+
+  This late in the years of the return, every pupil chooses what to learn that the hands can bear. Small hands choose slow pieces and play them beautifully. The mothers think me lazy, and say so. I have not. I have grown careful of their children’s wrists.
+
+  **Friday 12 January, at four.** Mademoiselle Adrienne Grosclaude, fourteen. She is too good to be taught and comes to be played with. Duets: the old sonata, set for four hands. She takes the upper part, I the lower. Neither of us looked at the music. Fee waived; she brings cake.
+
+  **Tuesday 23 January, at eleven.** Madame Mercier. Her hands, stiff with the cold, would not begin, so we sat with them round cups of hot water for a quarter of an hour while she told me about her late husband’s nephew, who plays the flute abominably. Then she played the first page through, slowly, as one crosses a stream by the stones. She says the stones lie in the same places every year, and that is why she is not afraid.
+
+  **February.** Cold in the parlour. I lit the stove at nine from the kitchen coals, and it was warm by ten. Lucie played in mittens with the fingers cut off. Jules wore his father’s muffler and nearly lost a finger in it. The fees came in late, as they do.
+
+  **Friday 9 February, at four.** Adrienne Grosclaude. She asked that we exchange parts in the old sonata, and I took the upper for the first time in all our lessons. She plays the lower better than I do, and I said so, and she said nothing, which is her way of being pleased. Fee waived. She brought the cake, and it was a good one.
+
+  **March.** Madame Mercier, a widow, who began the pianoforte late in life. Her hands are the only hands among my pupils that are the age of what they play. She is better every year, she says, though she is never older. I said that was the right way to have it.
+
+  **Tuesday 5 March, at ten.** Jules Bessire has decided that he will learn his grandfather’s variations by ear, and not from any page. I said that the ear is the better part of the hand, and he looked at me as though he had been told it already, which, by me, he has. We sat at the instrument for an hour with the lid down, and he hummed them to the wood.
+
+  **April.** The man who sees to my instrument came earlier than usual and found that the damp had got into the lowest strings. He said that I play too hard. I said it was the room. We agreed to leave it as it was, as we do, and he charged me the same.
+
+  **May.** Clearing the music cupboard, I found a bundle of exercises in my first copying hand, round and careful and a little frightened. The hand has improved. The exercises have not changed, nor have the mistakes I made in them. I tied them up again with the same piece of tape.
+
+  **June.** Rain. The damp in every instrument in the town. The man who sees to mine said, as he says each June, that he has never known a summer like it. I asked him how many he had known like it. He laughed, and charged me as last year.
+
+  **June, the fees.** The half-year’s fees are less than a washerwoman’s. I have never asked more, for the mothers say that a lady should not be seen to want it, and I say that a lady should be seen to eat. They pay in kind when the money is short: eggs, a hare, once a clock that does not go.
+
+  **July.** A little evening at Madame Fol’s. Lucie played the rondo to her aunts with the left hand moved up, and the aunts, who have heard it every summer, applauded the new part. They are the kindest audience in Geneva and the best-informed. Madame Fol did not weep. I was proud of her.
+
+  **August.** A new pupil, the first in years: Madame Fol’s cook, a woman of forty, who has listened at the kitchen door through every lesson Lucie ever had. She asked to learn the rondo. She played it, at the first lesson, with both hands as written. Lucie listened at the door. She pays me in tarts.
+
+  **August, later.** The cook asked at her third lesson whether it was permitted to play in her apron. I told her that nobody has ever been refused the keys for an apron. She plays with her sleeves rolled to the elbow, as at the dough, and sits too far from the instrument, as at the oven door. She is learning the left hand as written, and is not at all in a hurry.
+
+  **September.** Jules has given up the variations for a while and asked for plain exercises, to make his fingers stronger before the New Year takes the strength away. I said exercises would not keep. He said he knew, but he liked to feel it come, even for a season. So do I.
+
+  **October.** Lessons few; the families are at their vines, or wishing they were. Adrienne came every Friday all the same. We have played the old sonata so many times that we have begun, without a word said, to play it slower. It is much better slower.
+
+  **Tuesday 15 October, at four.** Adrienne came with a cold and sat in my shawl, and we did not play. We talked about the old sonata the way one talks about a person: which part of it is difficult, and which forgives everything. She said the last part is the one that has been kind to her. I said I would not have thought it, and thought it.
+
+  **November.** Lucie’s hands have grown since January, a little, as they do every year by November, and she can nearly reach. She will not learn the left hand as written, though she could almost do it now. She says she would only have to unlearn it in the morning of the first. I did not argue.
+
+  **Tuesday 10 December, at ten.** Jules, who has grown tall since September. He asked whether his exercises would be in his hands in the morning. I said no. He asked whether they would be in his head. I said yes, I thought, a little. He played them straight through with his eyes shut, and I did not correct anything.
+
+  **Saturday 21 December.** The last lessons before the étrennes. Each pupil played me what they chose, better than I played at their age, whatever their age is now. Duets with Adrienne until the candle was low. I have written this book again from my head, as I do. The same pupils every year, and better playing: more than most mistresses can say.

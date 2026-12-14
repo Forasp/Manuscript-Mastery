@@ -1,0 +1,67 @@
+schema: 2
+id: a-book-of-paradoxes-1
+kind: book
+status: draft
+title: "A Book of Paradoxes, Gathered from Ferrymen, Innkeepers and Other Philosophers, Part I"
+title_original: "Livre des paradoxes"
+spine: "PARADOXES · RIVOIRE"
+author: "Clémence Rivoire, printer"
+date: { year: 1566, display: "Lyon, 1566–1568" }
+
+stratum: 0
+class: 1
+division: 30
+mark: RIV
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [16, 10.5, 1.4]
+  mass_kg: 0.18
+  binding: "small octavo in limp vellum, sewn on two thongs, a woodcut printer’s device of a ferryboat on the title-page; the volume numeral in red roman on a vellum plate at the head of the spine, part and volume as I.1 to I.16, so that the whole run reads along the shelf like a row of oars (one year’s Book to a volume; each Book is named in its own heading)"
+  cover: "Limp vellum gone the colour of weak tea, soft at the corners and slightly cockled, as if it had once dried by a river. No title on the front, only a faint ink ring where a pot of wine was set down on it. The spine carries a hand-lettered PARADOXES · RIVOIRE and, at its head, a little vellum plate with the numeral in red."
+  condition: worn
+  colour: "pale vellum"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+set: { id: a-book-of-paradoxes, index: 1, of: 3 }
+room: long-stair
+tells: [imprint-checks]
+
+text: |
+  *The First Book of Paradoxes, 1566. Printed at Lyon in the rue Mercière, at the sign of the Ferryboat, by the widow Rivoire. Each paradox is set down as it was brought to the counter, with the name of whoever paid for it. The printer adds nothing but the truth.*
+
+  *Brought by Jacquemin, ferryman, for a pot of wine.* If I take a man across the Saône and he has no fare, I must bring him back; then I have carried him twice, and he owes me double. So the man with no money owes me most. *Set down as brought. The printer has not seen the man since.*
+
+  *Brought by Dame Perrette of the inn at the stone bridge, for her dinner and a bottle.* Every traveller who sleeps at my inn says my bed is the worst in Lyon. But none of them has slept in the other beds of Lyon, so how would they know? *The printer has slept there, and knows.*
+
+  *Brought by Aymeric, cartwright of the rue de la Juiverie, for a day’s work on the press-frame.* A cart-wheel turns once, and the hub travels as far as the rim, though the rim has the longer way round. So one wheel is a short road and a long one at the same time, and I charge by the mile. *Set down as brought. The printer has asked which mile, and Aymeric has gone to look.*
+
+  *Brought by a poulterer of the Saint-Antoine quay, for a capon.* Which came first, the hen or the egg? If the hen, she was hatched, and that from an egg; if the egg, it was laid, and that by a hen. I sell both on market days and cannot tell my customers which to eat first. *The printer says the egg, being the cheaper, since a man should begin as he can afford.*
+
+  ---
+
+  *The Second Book, 1567.* The first sold out at the August fair, chiefly to ferrymen, who bought it to prove to their passengers that they were owed double. The printer has had complaints from passengers, and has printed none of them, since nobody paid.
+
+  *Brought by a master of the Collège de la Trinité, who gave no name and paid in silver.* A heap of wheat less one grain is still a heap. Take away another, and another, and it is a heap still. So at the last one grain is a heap, and the miller who owes me a heap may pay me a grain. *The miller’s answer, brought next day, was shorter, and is not printable.*
+
+  *Brought by Bastien Coquard, joiner, for a shelf.* Jacquemin’s ferryboat was his father’s. I have replaced every plank of it, one a winter for twenty winters, and the tiller twice. His father’s boat is on my woodpile, dry. If I put it together again, which is Jacquemin’s, and which of us owes the other for the wood? *Jacquemin says: the one that floats.*
+
+  *Brought by a draper of the rue Mercière, who took the printer’s fee out in his own cloth.* I measure every length I sell by my ell, and my ell by the town’s iron ell chained at the Change, and the town’s by the ell of the king, which was measured by the arm of some king before him. So I have been selling cloth by an arm nobody can find, and my customers have been paying for it. Who measured the first arm, and by what? *The cloth is set against the fee, and measures short.*
+
+  *Brought by Dame Jeanne Cottin, who keeps the candle-stall at the door of Saint-Nizier, for a candle.* At the Corpus Christi procession two files of the brotherhood pass each other in the street, each at a walk. A man in one file passes the whole of the other file in the time he takes to pass half of it standing still, so a walk is twice a walk, and my customers cannot light their candles quickly enough to keep up with either. *The beadle says that the files kept good order and that nobody was twice anything. The printer has set down the widow’s account and the beadle’s, and has asked neither to walk it again.*
+
+  ---
+
+  *The Third Book, 1568, thinner than the others, the river being high and custom low.* The printer has been asked whether a book of paradoxes may contain a true thing. It may. This sentence, for one.
+
+  *Brought by a mule-driver of the Vienne road, for a place on the ferry.* My mule is faster than a snail. Give the snail a start of one hand. While the mule comes to where the snail was, the snail has gone a little further, and so on, for ever. So the mule never passes the snail. *True, says the mule-driver: in eleven years his mule has passed nothing.*
+
+  *Brought by a mason of the Couzon quarries, for a jug of the new wine.* I cut a stone last year for the pier of a bridge, and it was so heavy that I could not lift it myself. Then I made a stone I cannot lift. Or else I could lift it, and did not make it as heavy as I say. *The printer asked the mason to try the stone again. He said it was in the Saône, which is where the dispute rests.*
+
+  *Brought by an archer of the town watch, who paid for the sheet to be set twice.* An arrow in flight is, at each instant, in one place, and is at rest there. A thing at rest in every instant of its flight does not fly at all. I have shot at the butts for twenty years and never once seen my arrow rest. *The printer asked him to hold it still while she set the line. He said that was the whole difficulty, and the whole of the art.*
+
+  *Brought by the printer’s apprentice, Guillemette, for nothing, which is her wage.* This book has a list of errors at the back. If the list has an error in it, the list is wrong. If it has none, the book has one error fewer than it claims, and the list is wrong again. *Set down, and the errata left off this year, for safety.*
+
+  *The printer sets down the three years’ account, since nobody else will.* The paradoxes cost eleven pots of wine, two hams, a short bolt of cloth, a jug of the new wine and one promise of a shelf, and they have sold for less. A paradox is the one article in Lyon that is dearer to get than to sell, and she cannot think why the other trades have not caught it. She will go on, since the ferrymen buy.

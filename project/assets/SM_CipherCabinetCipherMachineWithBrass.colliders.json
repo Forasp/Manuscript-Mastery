@@ -1,0 +1,71 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_CipherCabinetCipherMachineWithBrass_0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.580061,
+        0.183568,
+        0.473165
+      ],
+      "pos": [
+        -0.000543,
+        0.183867,
+        -0.018615
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_CipherCabinetCipherMachineWithBrass_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.673513,
+        0.178505,
+        0.475588
+      ],
+      "pos": [
+        5.6e-05,
+        0.556066,
+        -0.017052
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_CipherCabinetCipherMachineWithBrass_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.543377,
+        0.183523,
+        0.299014
+      ],
+      "pos": [
+        -6e-05,
+        0.918184,
+        0.197591
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

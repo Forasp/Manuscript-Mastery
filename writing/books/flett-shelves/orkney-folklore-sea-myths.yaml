@@ -1,0 +1,60 @@
+schema: 2
+id: orkney-folklore-sea-myths
+kind: book
+status: draft
+review: [orcadian-reader]
+title: "Orkney Folklore: Sea Myths"
+spine: "1924 · SEA MYTHS · DENNISON"
+author: "W. Traill Dennison, West Brough, Sanday"
+date: { year: 1890, display: "Sanday, 1890; printed in The Scottish Antiquary, Edinburgh, 1891" }
+shelf_year: 1924
+
+stratum: 0
+class: 3
+division: 50
+mark: DEN
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [25.5, 17, 0.6]
+  mass_kg: 0.15
+  binding: "a house fair copy: plain sea-grey cloth over thin boards, the open-hand watermark in every leaf; the Sea Myths papers set page for page as they ran in the quarterly’s columns, with the quarterly’s running heads kept at the top of each page"
+  cover: "A thin, tall board in sea-grey cloth, new, with square sharp corners. Stamped in small plain capitals: ORKNEY FOLKLORE. SEA MYTHS. Below, smaller: W. TRAILL DENNISON. At the foot of the spine, larger than the rest, the year it came to M. Flett: 1924. Inside, the first page keeps the journal’s heading: The Scottish Antiquary, vol. V."
+  condition: pristine
+  colour: "sea grey"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: flett-shelves
+tells: [imprint-checks]
+source:
+  edition: "W. Traill Dennison, “Orkney Folklore. Sea Myths. 1. The Mester Ship. 2. ‘The Mither of the Sea’”, note 298 in The Scottish Antiquary, or Northern Notes & Queries, vol. V, no. XVII (1890), pp. 68–71, edited by the Rev. A. W. Cornelius Hallen (Edinburgh: printed by T. and A. Constable, the volume dated MDCCCXCI); read from the Internet Archive scan (Harvard copy, digitised by Google; vols. V–VII bound together) and its OCR, every page of the excerpt checked against the page images."
+  url: "https://archive.org/details/scottishantiqua13unkngoog"
+  licence: public-domain
+  translator: "none (Dennison's own English, from the Orkney dialect of his informants); editor of the journal A. W. Cornelius Hallen (d. 1899)"
+
+text: |
+  *Orkney Folklore. Sea Myths. By W. Traill Dennison, West Brough, Sanday, Orkney.*
+
+  […] The channels through which folk-tales have come to us are now fast drying up, if not already dry. Cheap literature, aided by advanced education, superseded and for ever hushed Orcadian fireside lore. It is upwards of forty years since the myths now offered were collected by the hearths of Orkney cottages, and I suspect few of these tales are known to the young Orcadians of to-day.
+
+  ## 1. The Mester Ship
+
+  […] I shall give the account of the Mester Ship in the words of an old weaver who died in 1840. I only change his old-world words into English. Alas! that no English of mine can convey the graphic force and picturesque beauty possessed by the Orkney dialect. […]
+
+  […] ‘The height of the ship’s masts was awful to think on. Often they had three kinds of weather on board the Mester Ship. When it rained or snowed upon deck there would, may be, on the main-top be a raw mist, and on the maintop-gallant a bright sun and fair weather. Sometimes, when it was flat calm on the sea, and never a cool in the lower courses, the top-gallant yards would be cracking under a double reefer. […]’
+
+  […] When asked what had become of the Mester Ship, the narrator would say: ‘They say she sailed away to find the outer edge of the world. Ye know there is a rim of ice about the world, just like the rim around a sieve. Now, if the Mester Ship ran foul of that wall of ice, Lord knows what may have happened, for I know not.’
+
+  ---
+
+  ## 2. ‘The Mither of the Sea.’
+
+  […] She was a great and benign being, who gave vitality to every living creature in the sea. The Sea Mither did not, however, reside permanently in the watery element; indeed, she was not allowed to do so. For in this, as in most of the Northern traditionary myths, the dualistic idea is strong. She had a powerful and black-hearted rival, with whom she maintained a periodical warfare. His name was Teran, which, in Orkney dialect, means furious anger. She took up her summer residence in the sea, generally about the middle of spring. No sooner did she take to the water than there ensued a violent conflict between her and Teran; which continued for days, sometimes for weeks. This battle caused storm and great commotion in the sea, and was called ‘the Vore tullye’ (spring struggle) of Teran and the Sea Mither. Of course this struggle always took place at the same time as the gales which generally accompany the vernal equinox. After a more or less violent conflict, Teran is conquered, bound, and laid in the bottom of the deep sea. Then began the Sea Mither’s reign, and her benignant work. She stilled the wintry storms into summer calm; hushed into soft song the wild raving of the waves; and brought a genial warmth into the sea. She gave power to all living creatures in the sea to propagate their kinds. […] The Sea Mither’s maternal cares were often interrupted by sharp gales, and angry commotion in the sea; and these were caused by the struggles of Teran to free himself. It was amusing to hear some of my old informers tell of the wonderful effects of the Sea Mither’s rule on sea and weather. Their description of summer under her rule might have tempted one to believe that the Orkney archipelago had become the islands of the blessed.
+
+  As the middle of autumn approached, and the autumnal equinox drew near, the Sea Mither began to be exhausted by her manifold labours in staying the tempests, in guarding her prisoner, and in her multifarious maternal duties. In an evil hour Teran breaks his bonds; a terrific battle ensues, called ‘the Gore vellye’ (harvest destructive work). The Sea Mither is overcome, and has to take her flight from the ocean, leaving it for a time under the dominion of the wintry-faced Teran. It may be said in conclusion, that neither the Sea Mither nor her adversary were ever visible to mortal eye.
+marginalia:
+  - hand: flett
+    after_paragraph: 9
+    text: "Selvar, every autumn: Teran, within a week of the equinox. Twelve autumns logged. The Sea Mither never once came early."

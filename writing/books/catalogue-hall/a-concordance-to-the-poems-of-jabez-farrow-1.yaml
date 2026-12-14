@@ -1,0 +1,77 @@
+schema: 2
+id: a-concordance-to-the-poems-of-jabez-farrow-1
+kind: book
+status: draft
+title: "A Concordance to the Poems of Jabez Farrow of Muchelney, Being Every Word He Used, with the Line It Stands In, Part I: A to F"
+spine: "FARROW"
+author: "Miss Agnes Kettleby, of Taunton"
+date: { year: 1879, display: "Taunton, 1879" }
+
+stratum: 0
+class: 0
+division: 40
+mark: KET
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [20, 12.5, 1.6]
+  mass_kg: 0.27
+  binding: "a slim octavo in umber-brown pebbled cloth, the boards blocked in blind with a single rush, the type set in two columns with each headword in small capitals; FARROW in gilt on the spine, and the volume numeral (I.1 to I.20) in roman on a small plate at the head of the spine"
+  cover: "A slim book in umber-brown cloth with a pebbled grain like the skin of a pond in a light rain. Pressed into the front board, without gilt or colour, a single tall rush runs from the foot to the head, its seed-head bending a little under the top edge. FARROW in gilt on the spine. Inside, the pages are set close in two columns, each word at the head of its entry in small capitals."
+  condition: sound
+  colour: "umber"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: a-concordance-to-the-poems-of-jabez-farrow, index: 1, of: 3 }
+room: catalogue-hall
+tells: [imprint-checks]
+
+text: |
+  *A Concordance to the Poems of Jabez Farrow of Muchelney. The First Volume: A to F. By Agnes Kettleby, of Taunton.* The text is that of *Poems of the Moor*, Langport, 1832, his only book: forty-four poems, and nothing besides. Not his letters, which are not mine to count, and not the verses people say he cut on gateposts, which I have looked for and not found.
+
+  I bought the book at Langport market when I was nine, of a peat-cutter who had known the poet, and it has been read every winter of my life. At forty I began to copy out every line under every word in it, in ruled copy-books, a book to a letter. The copying took eight winters. This volume is the first three of them.
+
+  Reading a poet, you hear him. Counting him, you find out what he could not do without. I have left out *the*, *and*, *a* and *of*, as every concordance does, and as Farrow very nearly did himself, for he wrote like a man paying by the word. Poems are given in small roman numerals, lines in figures.
+
+  ---
+
+  One thing I learnt by counting that I had never noticed in thirty years of reading. In forty-four poems about the wettest country in England he does not once use the word *sea*. The water comes up out of the rhynes and down off the Poldens and over the moor, and never from there. I looked for it under S for a winter, and then stopped looking.
+
+  ACRE. ‘An acre of withy pays better than ten of corn, and gives less trouble.’ xxxiii. 4. Twice. ADDER. ‘The adder takes the one dry stone on the hill.’ xiii. 14. Once, and he is let off the moor for the sake of the hill. AGUE. ‘Ague in the low cottages, and the parson says it is the climate.’ xxx. 9. Four times, and the parson is never named, which is a mercy to the parson.
+
+  ALDER. ‘The alder stands to the knee in the rhyne.’ iv. 9. ‘Black alder, and the eel beneath the root.’ xxx. 2. Six times in all, and always standing in water, and always to the knee. He seems to have measured. ASH. ‘The ash comes late and goes early, like a hired man.’ ii. 16. Once only; but once was enough to make my father laugh at table every spring.
+
+  AUTUMN. ‘Autumn comes in at the back door, with the withies cut and the eels fat.’ xxxii. 2. Nine times, which is few for a countryman, and I put it down to a working season in which no one has leisure to remark on it. AXE. Twice, both for the tool at the withy-stack, never for felling, since there is no timber on the moor to fell. BARN. ‘The barn is full and the barn is empty, and it is the same barn.’ ii. 5. Six times.
+
+  BASKET. ‘Two baskets to the cart and one to the rent.’ ix. 22. ‘A basket of eels for Langport on the Monday.’ xii. 5. ‘She sits at the door and the basket grows.’ xvi. 3. Fourteen times, and BASKET-MAKER twice, both of his mother. BITTERN. ‘The bittern in the reed at the drove’s end.’ xix. 14. Once; and I have heard one there, once.
+
+  BLACKBIRD. Not used once; there are thrushes at Farrow’s door, and a bird that is not at the door does not get into a poem. BOAT. ‘The boat lies in the rhyne all summer like a dog in the sun.’ xv. 2. Six times, and it is always the same boat, long and flat, with a pole and no oar. BREAD. ‘Bread and cheese in the cart, and the ford to cross.’ ix. 9. Thirteen times, and every time out of doors. BRIDGE. ‘One plank for a bridge and a rail of withy.’ xxiii. 6. Twice, and the other is Langport bridge, which he crosses and does not praise.
+
+  ---
+
+  CART. ‘The cart goes full to Langport and empty home.’ v. 20. Nine times. CHEESE. ‘Cheese to the fair, and home by the drove in the dark.’ x. 3. Four times, three of them on the way to somewhere else. COW. Thirty times, and never once by name, though he names his dog.
+
+  CROW. ‘The crow goes over the moor like a man with somewhere to be.’ xxxiii. 8. Five times. CUCKOO. ‘The cuckoo in June, with the hay not down, and the voice gone thin.’ xiv. 12. Once. CURLEW. ‘The curlew on the drove at dusk, and every cow turns her head.’ xxxiv. 3. Three times, always at the end of the day; he must have heard it from his door every evening of his life.
+
+  DITCH. Twice. He says *rhyne* for a ditch with water in it and *ditch* for one without, and there are almost no ditches in Farrow. DOG. ‘Old Brag at the gate, too wise to bark at weather.’ iii. 1. Five times, always Brag. DROVE. ‘Up the drove with the cows at dusk, and the mist to the hocks.’ vi. 12. Twenty times. The droves are his roads.
+
+  DUCK. ‘Ducks in the rhyne and ducks in the pot, and the rhyne gets the better of it.’ iii. 9. Eight times, every one a tame bird; the wild are called fowl, and he told the two apart as a countryman does. DUSK. Twenty-four times, the hour he uses most. EARTH. ‘The earth of the moor is black and wet and forgives a man everything but haste.’ xviii. 3. Four times.
+
+  EEL. ‘Eel in the mud and eel in the pot.’ xv. 6. ‘He sets his eel-hives where the water talks.’ xxiv. 18. Nineteen times. ELM. ‘The elms at Thorney lean together over the lane like aunts.’ viii. 4. Three times, and every time with that lean.
+
+  EVENING. Not used once; DUSK does all the duty of it. FAIR. ‘Langport fair, and the cart home late with the girl asleep on the sacks.’ xiv. 8. Fifteen times. Six of them are the fair at Langport, and the rest are weather, said of days and of nothing else.
+
+  ---
+
+  FARM. ‘The farm lies low and does not mind the weather.’ i. 6. Twenty-two times, and every one of them in the first nineteen poems. After the nineteenth the word does not come again. The reader who has the book will know why; the reader who has not will find it a few words on.
+
+  FEAST. ‘A feast for the harvest, and a fiddle, and the whole drove singing home.’ xiv. 6. Twice, and both times it is the harvest. FEATHER. ‘A feather in the withy where the heron stood.’ xvi. 12. Once. FEN. Not used once, though a stranger would put it into every line; Farrow has MOOR, and I think he would have been hurt by the other.
+
+  FERN. Once, and wrongly: there is no fern on the moor, and he puts it there for the rhyme. FLAG. ‘Yellow flag along the rhyne, as if the ditch had dressed.’ xiii. 2. Eight times. FLOOD. ‘The flood came over the drove at Candlemas.’ xx. 1. ‘Till every withy leans the way of the flood.’ xxi. 30. Nineteen times, and every one in the poems from the twentieth on. I have said more of it at the head of my second volume.
+
+  FLY. ‘The flies come off the rhyne in June like a second weather.’ xxviii. 2. Nine times, and all of them in summer, which is when a fly is a man’s business. FOG. ‘Fog on the moor like milk in a basin, and the cart going slow.’ xxiv. 9. Twelve times, and a man is never lost in it, for the cows know the drove. FOOT. ‘The foot goes down to the knee and comes up with the moor on it.’ xxxii. 9. Eight times, and nearly always wet.
+
+  FORD. ‘Cut withy for the baskets at the ford.’ iii. 4. Six times. FROST. ‘Frost on the moor, and the moor gone quiet as a chapel.’ xxxiv. 15. Ten times. I end the first volume here, at FROST, which is as good a word as any to stop a winter’s work on.

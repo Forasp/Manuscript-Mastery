@@ -1,0 +1,59 @@
+schema: 2
+id: the-cabinet-of-lost-things
+kind: book
+status: draft
+title: "A Catalogue of the Cabinet of Lost Things"
+spine: "CABINET OF LOST THINGS · DALBY"
+author: "Henrietta Dalby, Collector"
+date: { year: 1684, display: "Bath, 1684" }
+
+stratum: 0
+class: 0
+division: 60
+mark: DAL
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [15, 10, 1]
+  mass_kg: 0.12
+  binding: "a small manuscript book in limp vellum, the leaves laid paper, written in a round, careful hand in iron-gall ink gone brown; a narrow green silk ribbon sewn in as a marker"
+  cover: "A small, soft book in limp yellowed vellum, slightly cockled, with a narrow faded green silk ribbon hanging from the foot. On the front, written in brown ink in a round hand: The Cabinet of Lost Things. Beneath it a little drawing in the same ink of a cabinet of drawers with one drawer pulled out. A single tiny brass key, on a loop of thread, is tied to the ribbon."
+  condition: worn
+  colour: "yellowed vellum"
+
+length: excerpt
+yield: { read: 1, shelve: 1 }
+room: catalogue-hall
+tells: [imprint-checks]
+
+text: |
+  *A Catalogue of the Cabinet of Lost Things, collected by Mrs Henrietta Dalby of Bath, and to be seen at her house in Westgate Street by any person that shall ask civilly. 1684.*
+
+  I collect what others have lost, and what nobody came back for. I keep nothing that has an owner living who wants it.
+
+  1. A lady’s glove, the left, of kid, found in the Abbey churchyard after rain. Never the right.
+
+  2. Seven keys upon a ring, to I know not what. I have tried them in every door in Bath that would let me.
+
+  3. A single ear-ring, a garnet, taken out of the King’s Bath at the draining.
+
+  4. A child’s tooth in a paper, the paper writ *Tom*.
+
+  5. A letter, sealed, never sent, found behind a wainscot. I have not opened it. It is not mine to open.
+
+  *The second drawer.* 1. A pair of spectacles, bone-rimmed, one glass cracked across, left on a bench in the gallery of the Cross Bath. Nobody asked for them in a twelvemonth, and I do not suppose they would be known if they did. I wear them to read the labels in this book, and see my own hand as a stranger might.
+
+  2. A boy’s top of boxwood, painted red, taken from the gutter in Cheap Street with its string still wound. I have not spun it. A thing lost in the middle of a game should be left in the middle. It lies on the shelf on its side, where I put it, and it has stayed as a thing does that has stopped being played with.
+
+  3. A pocket sundial of ivory, the thread gone, found in the mud at the river’s edge below the bridge. It shows no hour, for the gnomon is lost, and the sun, I find, does the rest well enough without it. I have set it in the window all the same, facing south, as a courtesy.
+
+  4. A fan, painted with a ship under full sail, the fourth stick broken, found beneath a seat in the Abbey after a Sunday sermon. The ship sails nowhere, which suits a thing in a drawer. Whoever sat there has not asked for it, though the sermon was a long one, and I suppose she had other things to fan.
+
+  *The third drawer.* 1. A wedding ring of brass, much worn, picked out of the ashes of a grate in a lodging in Stall Street. It was no one’s fortune, and I have not tried it on. It lies on a square of black velvet, so that it may think itself in a jeweller’s.
+
+  2. A horn spoon with a mark cut in the handle, a bird above a W, found in a ditch at Lansdown after the fair. Whoever ate with it ate a great many dinners, for the bowl is worn as thin as a leaf. I have never eaten with it, nor shall.
+
+  3. A child’s shoe, the left, found in the mud at the draining of the Hot Bath. Like the glove, it is the left. I begin to think that Bath loses only its left sides, and keeps its right ones about their business.
+
+  4. A pocket almanack for the year 1679, found under a bench in St Michael’s after a burying, its margins written over with small sums, the last of them unfinished. I have not finished it. It is not mine to close, and I cannot say whose sum it was.

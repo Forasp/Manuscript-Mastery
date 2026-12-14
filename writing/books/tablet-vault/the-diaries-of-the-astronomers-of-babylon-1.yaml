@@ -1,0 +1,78 @@
+schema: 2
+id: the-diaries-of-the-astronomers-of-babylon-1
+kind: book
+status: draft
+review: [assyrian-reader]
+title: "The Diaries of the Astronomers of Babylon, Part I: Year 120"
+spine: "BABYLON"
+author: "the astronomers of the Esagil, Babylon"
+date: { year: -191, display: "Babylon, year 120 of the Seleucid era (192/191 BCE)" }
+
+stratum: 0
+class: 9
+division: 45
+mark: BAB
+form: t
+
+language: akkadian
+physical:
+  dimensions_cm: [8, 13, 2.5]
+  mass_kg: 0.25
+  binding: "none: four oblong tablets of fine brown clay, one to each quarter of the year, written very small in Late Babylonian on both faces and turned along the bottom edge, the months divided by ruled lines; kept in a basket of palm fibre, with a clay tag on its rim reading BABYLON; the volume numeral (I.1 to I.20) pressed small in the colophon at the foot of each tablet"
+  cover: "An oblong tablet of smooth brown clay, wider than it is tall, its face crossed by fine ruled lines into bands, and every band packed with tiny wedge-marks, so close they look like the grain of wood. The writing runs over the bottom edge and on down the back. A small clay tag from its palm-fibre basket lies beside it, pressed with the word BABYLON, and at the foot of the face a tiny numeral sits apart from the rest."
+  condition: sound
+  colour: "brown"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-diaries-of-the-astronomers-of-babylon, index: 1, of: 4 }
+room: tablet-vault
+tells: [imprint-checks]
+
+text: |
+  *Year 120, on the roof of the Esagil.* **Nisannu.** Night of the 1st, first part of the night, the moon, thin, stood three cubits above the bright star of the Bull’s jaw. Clouds on the 5th; I did not watch. That month a shekel of silver bought barley, one kur and one seah; dates, one kur and two seahs; mustard, three seahs; cress, four; sesame, one seah and four qa. The river rose ten fingers. That month I heard: the king is at Sardis with his troops.
+
+  **Nisannu, the later nights.** Clouds on the 13th and the 14th; the moon was not seen on either. The King’s Canal was opened at its head by the river-wardens, and the water ran in it brown and fast, and boys were driven off the banks twice on the same morning by the same officer. That month I heard: the quay below the Esagil is to be mended before the date harvest.
+
+  **Ayyaru.** Night of the 6th, the moon passed two cubits above the bright star of the Lion’s breast, and the north wind blew. Jupiter stood in the Lion. The barley came in, and fell to one kur and three seahs for the shekel. The river reached its height and stayed there, and the date-gardeners were glad, and said so at the gate.
+
+  **Simanu.** Mist in the mornings of the 2nd and the 4th. Night of the 10th, the moon stood a cubit below the head of the Scorpion. Heat on the roof all night; the water-jar was warm by the middle watch. The river went down six fingers. That month I heard: envoys of the Romans came to the king, spoke, and went away again.
+
+  **Simanu, the later nights.** The heat grew. On the 20th the roof was too hot to sit on after noon, and the brickmakers worked in the dark and slept by day. A north wind on the 23rd cooled the roof, and the clouds that came with it were thin and went over. The cut barley stood in stacks outside the walls, and the river went on falling.
+
+  ---
+
+  **Du’uzu.** The south wind on the 16th raised dust over the city, and the first part of the night was not seen. Venus stood in the east at dawn, below the Twins. Dates, one kur to the shekel; the rest as last month. The river went down eight fingers. A fox came in by the Ishtar Gate, walked the oil-pressers’ street, and went out again.
+
+  **Abu.** Night of the 23rd, last part of the night, the moon stood two cubits below the front star of the Twins’ head. Mercury was with the sun and not seen, and there were clouds on the river. The date harvest began. Dates fell to one kur and three seahs for the shekel, and the date-gardeners were no longer glad, and said so at the gate.
+
+  **Abu, the later nights.** Hot, and the water-sellers at the quay of the Esagil did more business than the oil-pressers. A dust-wind from the west on the 27th hid the roof of the temple for half the day, and the first part of the night was not seen. The date-gardeners climbed with ropes and baskets and came down before dark. The river was low and the boatmen complained of it, as they do.
+
+  **Ululu.** Night of the 26th, last part of the night, the moon was a cubit above Jupiter. The river rose four fingers and went down again. Sesame was cut and stood in sheaves along the King’s Canal; sesame, two seahs for the shekel. That month I heard: the king has called his troops to the coast, and ships are being made ready.
+
+  **Ululu, the later nights.** The river rose a little on the 20th and was brown for two days. The potters began to load their kilns against the autumn rains, and a quarrel broke out in the date market over a measure, and was settled by the market-warden with a stick. A boy fell into the King’s Canal and was pulled out by a seller of reeds, who asked for no reward and was given a measure of dates.
+
+  ---
+
+  **Tashritu.** Night of the 15th, the moon stood three cubits behind the Bristle. The first rain on the 22nd; the potters covered their drying jars with mats. Barley, one kur and two seahs; mustard, cress and sesame a little dearer. Offerings were made in the Esagil for the life of the king.
+
+  **Arahsamnu.** Thunder on the 3rd, rain on the 4th, a rainbow in the west on the 5th. Night of the 17th, the moon passed a cubit below the rear star of the Twins’ head. Ploughing began on the temple fields. That month I heard: in Tashritu the king crossed the sea to the land of the Ionians, with ships, troops and elephants, and the Ionian cities are divided over him.
+
+  **Arahsamnu, the later nights.** Mist on the river on the morning of the 20th, and rain through the afternoon. The canal-wardens opened the sluices at the temple fields, and the ploughs were seen in the furrows by evening. A kite sat on the roof of the Esagil all morning in the rain, and nobody drove it off. That month I heard: the grain boats from the north are late.
+
+  **Kislimu.** Cold. Rain on the 9th, the 10th and the 12th. Night of the 12th, the moon was not seen; on the 14th it stood two cubits below the front star of the Twins’ head, and my hands were too cold to write it until morning, so I wrote it in the morning. Barley a little dearer. The river rose a hand.
+
+  **Kislimu, the later nights.** A cold wind, and ice in the water-jar on the roof at dawn on the 20th. The porters at the quay wore hoods of felt, and the dyers’ vats along the canal steamed like pots. The night of the 21st was clear and very still, and I saw the stars better than in any month of the year, and wrote less of them, my hands being what they were.
+
+  ---
+
+  **Tebetu.** Frost on the 4th, on the roof and the reeds. Night of the 13th, the moon stood a cubit below the rear star of the Twins’ head. Venus in the east, low, before sunrise. The river rose a cubit, which is early. That month I heard: the king is passing the cold season in a city of the Ionians by the sea, and his troops are idle.
+
+  **Tebetu, the later nights.** After the frost the reeds along the river turned brown, and the first geese came in on the 22nd and settled on the flooded fields beyond the canal. The bakers of the Esagil’s street baked a day early before a feast, and the whole street smelled of it by the middle of the night.
+
+  **Shabatu.** Barley in the ear on the high fields. Night of the 6th, Mars stood in the east, far behind the Scorpion’s breast. Heavy rain on the 20th. That month a shekel bought barley, one kur and one seah; dates, one kur and two seahs; mustard, three seahs; cress, four; sesame, one seah and five qa. The canal gates were closed with reeds.
+
+  **Shabatu, the last days.** The canal gates stayed closed with reeds. Rain on the 24th and the 26th; barley on the lower fields lay flat, and the field-guards walked among it and said nothing. The river at the quay was high and brown, and the old men of the temple said they had seen it so before, and named the year, and were contradicted by one another.
+
+  **Addaru.** Night of the 15th, the moon stood a cubit above the bright star of the Furrow; clear all night. The river at the quay of the Esagil was higher than the old men of the temple remember it for that month, and they remember a good deal. That month I heard: the Romans have crossed the sea with many troops, to the land of the Ionians, where the king is.

@@ -1,0 +1,79 @@
+schema: 2
+id: the-weather-diary-of-eunice-hartshorn-1
+kind: book
+status: draft
+title: "The Weather Diary of Eunice Hartshorn, of Peacham, Vermont, 1816, Part I"
+spine: ""
+author: "Eunice Hartshorn"
+date: { year: 1816, display: "Peacham, Vermont, January to April 1816 (a later copy)" }
+
+stratum: 4
+class: 9
+division: 45
+mark: HAR
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [20, 16, 0.8]
+  mass_kg: 0.08
+  binding: "a homemade book of foolscap folded and sewn with linen thread into a cover of buff wrapping paper, the kind a store wraps sugar in; a few pressed leaves of a maple between the pages; the first of three alike; each volume a gathering, numbered at its head (1.1 to 1.21)"
+  cover: "A soft cover of buff wrapping paper, creased where a sugar-loaf was wrapped in it, with the months written across the front in a firm country hand: January. February. March. April. The corners are rubbed soft and the paper is furred with handling. The edge of a pressed maple leaf, red-brown and brittle, shows at the foot of the pages. A rime of frost-white bloom along the edges that does not melt. The spine is blank."
+  condition: worn
+  colour: "buff"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: recursive
+    trigger: carry
+    ends: counter:fasten
+    note: "Put it down and it is back where you lifted it, like the June snow. Fasten it, and it stays put."
+yield: { read: 3, shelve: 1 }
+set: { id: the-weather-diary-of-eunice-hartshorn, index: 1, of: 3 }
+room: loop-stack
+found_in: chronicle-stacks
+tells: [recursive]
+
+text: |
+  January the 3d. Clear and very cold, the wind out of the north. Mr. Hartshorn says the winter is mild for Peacham, and I let him say it. Fed the sheep and the oxen. Wrote the days of the June snow inside the cover, then crossed them out, for I am not like to forget them.
+
+  January the 6th. Snow in the night, six inches, light and dry. Mr. H. broke out the road to the Corner with the oxen and came home with the news that the Cutlers mean to sell up and go to the Ohio country in the spring. He told it just as they told it him at the store, word for word, and we both kept a straight face.
+
+  January the 10th. Cloudy and still, the cold gone soft. Mended Mr. H.’s mittens by the window, and the widow’s too, which I had carried over in my apron pocket without telling her. The hens are not laying, as they were not last year at this time, and I counted four eggs in the crock and said nothing about it.
+
+  January the 15th. Took the sleigh over to the Widow Goodale’s with a ham and a bag of meal. She had coffee hot before we were in the yard, and said she had a notion we would come, though she could not say where she got it. She has the farm and two cows, and nobody to cut her hay. Mr. H. said we would see about that.
+
+  January the 22d. Sleigh-bells on the Danville road all day, and half the town going to the singing-school at the meeting-house in the evening. Mr. H. sang bass, loud and a half-tone flat, as he does, and was told so by Deacon Ladd, as he is. We took the widow in the sleigh and brought her home with a warm brick at her feet.
+
+  January the 30th. Bitter all day. The well rope froze stiff and Mr. H. thawed it by the stove. Of an evening now we talk the year over the way other folks talk over a journey they have made before: what to carry, what to leave behind, where the road is bad and where it is only long.
+
+  February the 5th. A hard blow from the northwest, the snow drifted to the eaves of the shed. Mr. H. and I dug out the path to the barn three times in the day. The widow’s chimney drew badly, and we took her a loaf for her supper and ate it with her, though she said she had enough. Her cat sat on my lap and would not be moved, and I was glad of the excuse.
+
+  February the 12th. A thaw, and then the cold again on top of it, so the dooryard is all glare ice. Mr. H. went down twice going to the barn and said each time that he had meant to. Hauled wood with the oxen for the sugar place, more than we need, for the widow’s kettles as well as ours.
+
+  February the 19th. Mild and grey. Mr. H. made a new yoke for the near ox from a piece of ash he has had by him since the fall. He said it would go on in the first week of May, and not before, and then looked at it as though it were a puzzle. Spun all day, the wool from the two black sheep, which makes a good grey.
+
+  February the 26th. The Cutlers’ vendue. Half the town stood in the snow and bid on their plough and heifers and bedsteads, for the Cutlers want the money to go. Mr. H. bid on nothing. There is no sense in buying a plough that will be standing in the Cutlers’ shed again on New Year’s morning. Mr. Cutler knows it as well as he does, and shook his hand all the same.
+
+  March the 5th. Town meeting, with snow to the hubs of the sleigh. Mr. H. went with the oxen, and voted for the road-surveyor and against raising the pound fence, and came home pleased with both. I stayed with the bread. He told it at supper, the whole of it in order, and the widow, who had come for supper, asked what it was all for. He said it was for the pleasure of being asked.
+
+  March the 9th. Tapped the maples, a hundred and twenty trees, and the sap began to run before noon. Mr. H. says it is the best run he remembers, and he remembers a good many of this one. Tapped the widow’s sugar bush too, on the hill above her barn.
+
+  March the 15th. A warm wind, and the snow going fast, with water running in the road. The brook is loud enough to hear from the bedroom. Scalded the milk pans and put them out to sun. Mr. H. split rails for the widow’s pasture fence, which has been down at the corner since the fall. He did it before she asked.
+
+  March the 20th. Boiled all day and late into the evening, the steam going up through the trees like a house afire. Made sugar enough to fill the big crock and the little one. Took a cake of it to the widow, who cried, and said it was foolish to cry over sugar. I told her it was not foolish in the least.
+
+  March the 28th. A quiet day, the sugar season nearly done. The last boil of the thin sap made a clear yellow syrup and a good quart for the table. Took some to the widow, with a loaf of the rye. She put it on her porridge and said it was the best she ever had. I said she says so every year, and she said, does she? and we both laughed, the widow not knowing at what.
+
+  April the 2d. Mud to the boot-tops on the Danville road, and the brooks loud. The lambs are coming, fourteen so far and all of them well. Mr. H. sits up with the ewes in the barn and comes in at daylight smelling of sheep and saying he slept, which he did not.
+
+  April the 8th. Rain all day, and warm. Set the hens on their eggs, thirteen under each of two. Mr. H. mended the harness and sang at it. Brought in the first greens from the dooryard, a handful of dandelion, and put them in the soup, which made it taste of the year to come.
+
+  April the 13th. Walked the widow’s lower meadow with her. It is good land; her husband cleared it the year before he was taken, and she keeps it as he left it. We told her we would plant it along with ours and help with the hay. She asked why we should. Mr. H. said it was on his way. It is not on his way.
+
+  April the 17th. A fine bright day. The ice went out of the pond in the night with a long groaning and a great deal of noise, and all of Peacham woke and said so at the store this morning, each as if he had thought of it first. Walked down to the pond with Mr. H. in the evening and watched the last cakes turn over and go under. He said the water looked glad of it.
+
+  April the 22d. Rain, and the snow going off the hills at last. The Cutlers are packing their wagon. Mrs. Cutler says she has packed it so many times she could do it in the dark, and I believe her. She gave me a slip of her lilac to set out by our door, as she does. I set it out.
+
+  April the 30th. Warm, the first warm day, and the peepers loud in the swamp. Mr. H. says this is the spring come at last, and wants to put the corn in. I told him, not till the snow is done with, and he said he knew it, he only wanted the saying of it. So do I, some years.

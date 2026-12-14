@@ -1,0 +1,87 @@
+schema: 2
+id: the-sheriffs-account-at-michaelmas
+kind: book
+status: draft
+title: "The Sheriff of Lincolnshire’s Account at Michaelmas, Before the Barons"
+title_original: "Compotus vicecomitis Lincolnie"
+spine: "VICECOMES"
+author: "The Exchequer of the Unending Survey"
+date: { year: 1330, display: "the Hall of the Exchequer, Westminster, Michaelmas, in the Survey’s 245th year" }
+
+stratum: 4
+class: 3
+division: 35
+mark: SHE
+form: ""
+
+language: latin
+physical:
+  dimensions_cm: [34, 24, 6]
+  mass_kg: 7.0
+  binding: "the first of five lead-cased ledgers, oak boards sheathed in sheet lead hammered over the edges, two iron rings through each spine; the lead of each front board punched all over in a chequer of small squares like the Exchequer’s counting-cloth, the squares a little worn on the later volumes where the ledgers were dragged; stamped VICECOMES in small square capitals, with the volume numeral (1 to 22) punched in one of the squares"
+  cover: "A broad grey ledger cased in lead, lying flat and heavy on the boards. The whole front is punched in a fine chequer of tiny squares, alternately dimpled and plain, so that the lead looks like a counting-board seen through dust. Across the top, in square capitals: VICECOMES; in one square near the corner, punched small, the numeral 1. Two iron rings stand stiff from the spine, flecked with rust."
+  condition: sound
+  colour: "lead grey"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: immovable
+    trigger: carry
+    ends: counter:levitate
+    note: "A shire’s whole year, rendered at one table. The table was not big enough, and nor is your back."
+yield: { read: 4, shelve: 1 }
+room: lead-stack
+found_in: orrery
+tells: [immovable]
+
+text: |
+  **THE ACCOUNT OF THE SHERIFF OF LINCOLNSHIRE.** Rendered before the Barons in the Hall of the Exchequer at Westminster, at the Michaelmas session, in the Survey’s two hundred and forty-fifth year; entered as it was rendered, by the clerk at the foot of the table.
+
+  The sheriff of Lincolnshire renders account of the farm of the shire: in the treasury, by tally, as last year. Of the breaths of the city of Lincoln since Easter: he has them in nine carts at the door, and the carts are entered, and the door.
+
+  The cloth is spread on the table, chequered as at every Michaelmas since the Exchequer had a table, and the calculator sets out his counters on its squares, the pence and the shillings and the pounds each in their place. The Barons take their seats. The sheriff stands, as sheriffs do.
+
+  Of the coin of the shire: every penny that has passed in Lincolnshire since Easter, at every passing, under the Instruction of Coin. The calculator sets a counter for each passing. By the hour after noon every counter in the Exchequer is on the cloth, and more are sent for from the Treasury.
+
+  Of the beasts of the shire: the sheep of the wolds, each by its fleece; the cattle of the fens; the swine of Kesteven; each with its breaths since Easter, which are many. The counters run short. The clerks bring dried beans, which are entered as beans and also as counters.
+
+  The cloth is lengthened. The Hall’s sempstress sews a second cloth to the end of the first, and chequers it with chalk, and a third to the second. The cloth goes past the end of the table and along the floor of the Hall, between the desks of the north side and the south.
+
+  Of the city of Lincoln, household by household: the breaths of each, the pennies of each, the hens. The Barons ask after the breaths of the castle. The sheriff has them in a cart by themselves, and the cart is at the door, and the door is entered again, it being a later hour.
+
+  Of Boston: the coin of its fair, entered at the booths by the clerks of the coin and brought round by water. The Barons remark that the boat lay lower at the Westminster stairs than it had lain at Boston quay. The sheriff says it was a heavy sea. The sea is entered.
+
+  Of the sheriff himself: his breaths during the account are entered by the clerk at the foot of the table, each as it comes. The sheriff, told of it, breathes more carefully, and that is entered. The Barons tell him not to trouble himself. He thanks them, and the thanks are entered.
+
+  At dusk, candles are brought and lit from a taper at the brazier, and the account goes on by them. At night the counters are left lying on the cloth, and a clerk sits by them with his own candle, and is entered sitting, and the counters are entered lying, which they do very well.
+
+  On the feast of St Luke the cloth reached the door of the Hall. On the feast of All Souls it went out of the door, and down the steps, and into the yard, with an usher walking beside it to keep the carters’ horses off it.
+
+  It rained on the yard. The chalk squares ran and were chalked again, and the running entered. A dog came and lay on the cloth among the counters, and was entered among them, and was not counted. The sheriff’s men stood at the gate and told the passers-by to step round.
+
+  Of the sheriff’s expenses: his journey up, his horse’s hay, his lodging in King Street, each penny of it under the Instruction; and his allowance for rendering the account, which is itself a passing, and must go down on the cloth with the rest.
+
+  At Martinmas the account is still being rendered. The sheriff asks for a stool, and is given one, and the stool is entered. The Barons rule that next year’s sheriff shall come up at Easter, so as to be done by Michaelmas. The ruling is entered at once.
+
+  Of the fens: the eel-rents of the Lincolnshire fens, paid in sticks of eels to the Crown, each stick entered, and each eel in it, and the eel’s breaths in the water before it was taken. The Barons remark that an eel has very many breaths and does not seem to mind them. The sheriff says that he is told eels are that way. The clerk enters that he is told it.
+
+  Of the wool of the wolds: each fleece in the sheriff’s account entered by its flock and its fold, and each flock by its shepherd, and each shepherd by the pennies that passed through his hand since Easter. The clerks of the wool say the fleeces are heavier than they were at shearing, since the Survey has entered the damp in them. The damp is entered, and the rain it came from.
+
+  The counters run short once more. The horners of Lincoln are sent for by letter, and the letter is entered going and the horners entered coming, with a wain of new counters cut from the tips of cattle, which is entered as a wain, and as the cattle. The counters are laid on the cloth within the hour, and the cloth is chalked beyond them.
+
+  Of Stamford: the cloth of the town, the stone of its quarries, the market on Friday and the coin of the market on every other day, each in its own roll. The sheriff asks whether the roll of the stone might be taken as read, stone not breathing. The Barons rule that it might, and the clerk enters the ruling, and the stone, which is entered breathing, in a manner, upon the quay.
+
+  The calculator’s boy, who sets out the counters on the squares at the far end of the cloth, falls asleep on the cloth at the hour before noon with a counter in his hand. He is entered sleeping, and the counter in his hand, and his breaths, which are slow and are many. The calculator steps round him. At the dinner hour the boy is woken, and says he was not asleep, and that is entered.
+
+  The cloth passes the woodstack by the kitchen door, and the stack is entered as it is passed, log by log, with the cloth over its corner. The cook comes out with a ladle and looks at the cloth and goes in again. The cloth is entered going, and the ladle, and the look, which the clerks of the kitchen enter in their turn.
+
+  A pie-man comes to the gate of the yard with his tray, and is told that the account is not to be interrupted. He asks whether it matters if he sells pies to the clerks along the cloth’s edge, and is told that it does not matter, and that he is to be entered doing it. He is entered, and the pies, and each penny that he takes, under the Instruction, and he is pleased, and it is entered.
+
+  The Barons rule that the sheriff may sit on the stool at the afternoon hours and stand at the morning, the two being equally entered. They rule also that the sheriff’s horse shall be taken to the river stairs and watered, and entered watering. The sheriff thanks them again. The thanks are entered, and it is observed that they have the shape of the first thanks, but at a different pitch.
+
+  The cloth is carried a few paces on the morning of St Katherine, round the corner of the palace wall, and the carters stop traffic in the lane for its passing. A carter’s boy stands on the cloth for the length of one breath, and gets down again. He is entered as having stood, and the breath, and the length of the cloth that he covered, which is a little more than his own length.
+
+  The calculator says he has not set counters so far from the table in all his years at the cloth. The Barons ask how far it is. He says that it is a long way, and that it has been reckoned already, by a clerk at the foot, in a counter of its own. The clerk is asked to enter nothing more about the distance until the cloth has reached the palace yard, and enters that he was asked.
+
+  *The clerk at the foot, at the end of the day’s roll:* The account is not yet rendered. The sheriff is in good health and breathes evenly. The cloth reaches the gate of the palace yard. Of the account itself: it is entered as it is rendered, and needs a counter of its own.

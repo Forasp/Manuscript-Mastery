@@ -1,0 +1,218 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_Bookcase_LodestoneStack_1_Oversize_Back",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.445274,
+        0.8675,
+        0.016
+      ],
+      "pos": [
+        -0.007744,
+        1.0575,
+        -0.016
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_LodestoneStack_1_Oversize_Plinth",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.445274,
+        0.095,
+        0.254893
+      ],
+      "pos": [
+        -0.007744,
+        0.095,
+        -0.254893
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_LodestoneStack_1_Oversize_Shelf0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.445274,
+        0.0125,
+        0.195629
+      ],
+      "pos": [
+        -0.007744,
+        0.2025,
+        -0.215629
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_LodestoneStack_1_Oversize_Shelf1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.445274,
+        0.0125,
+        0.195629
+      ],
+      "pos": [
+        -0.007744,
+        0.6675,
+        -0.215629
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_LodestoneStack_1_Oversize_Shelf2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.445274,
+        0.0125,
+        0.195629
+      ],
+      "pos": [
+        -0.007744,
+        1.1325,
+        -0.215629
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_LodestoneStack_1_Oversize_Shelf3",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.445274,
+        0.0125,
+        0.195629
+      ],
+      "pos": [
+        -0.007744,
+        1.400833,
+        -0.215629
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_LodestoneStack_1_Oversize_Shelf4",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.445274,
+        0.0125,
+        0.195629
+      ],
+      "pos": [
+        -0.007744,
+        1.669167,
+        -0.215629
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_LodestoneStack_1_Oversize_SideL",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.16843,
+        1.2,
+        0.356085
+      ],
+      "pos": [
+        0.60596,
+        1.2,
+        -0.356085
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_LodestoneStack_1_Oversize_SideR",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.160686,
+        1.2,
+        0.357275
+      ],
+      "pos": [
+        -0.613704,
+        1.2,
+        -0.357275
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_LodestoneStack_1_Oversize_Top",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.445274,
+        0.2375,
+        0.395325
+      ],
+      "pos": [
+        -0.007744,
+        2.1625,
+        -0.395325
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+# Tests
+
+Build first (see the top-level `README.md`): `build/native` for the native suites, `build/web` for the browser ones.
+Every `tests/e2e_*.js` runs in Edge; the table lists the main suites, and `docs/test-map.md` says which a change needs.
+
+| File | What it proves | Run |
+|---|---|---|
+| `test_logic.cpp` → `build/native/mm_tests` | the game's rules and every shipped data file, without a scene | `build/native/mm_tests` |
+| `test_world.cpp` → `build/native/mm_world` | the graybox scene played headless through game commands, save round-trip | `build/native/mm_world` (and `MM_SIM_HZ=10`) |
+| `test_slice.cpp` → `build/native/mm_slice` | the slice scene (rooms 1-8) played headless: every door, puzzle, curse, room to 100 %, save and replay | `build/native/mm_slice` (and `MM_SIM_HZ=10`) |
+| `e2e_boot.js` | **the published game boots clean in Microsoft Edge**: first, writing's data is in the web build (`build/web/generated/writing_data` and embedded), else it stops and says so; then no console error, no failed request, no texture array missing layers, at most 64 requests in flight at once; the HUD comes up, the Vestibule's covers load, the keeper goes through the Reading Room's doors (a portal) and that room's covers load | `node tests/e2e_boot.js` (needs `cmake --build build/web`, `BLISS_CHROMIUM` = Edge, `NODE_PATH` = a bliss `node_modules` with playwright; it publishes with the engine's `tools/publish_project.js` and starts its own dev server; `--base <url> --no-publish` to use a running one) |
+| `e2e_coop.js` | **drop-in co-op in the slice**: two Edge peers (`?host=` / `?join=`), the joiner a fair copy (the same entity on both), the host through the Reading Room's doors while the copy stays (both rooms awake on both pages), the copy following from its own page (the Vestibule sleeps), the joiner's HUD and covers in the Reading Room, the copy folded back when the joiner leaves; tick hashes identical at every step, no errors on either page | `node tests/e2e_coop.js` (same setup and options as `e2e_boot.js`) |
+| `lib/e2e_game.js` | what the browser tests share: Edge only, the writing check, the engine's publish, a dev server, a watched page, the game through its exports (bodies move by `OP_GOTO`, never `set_pos`) | — |
+
+Browsers: **Edge only** (`BLISS_CHROMIUM`); the suites do not use a downloaded Chromium or Chrome.
+
+## The release gate
+
+`tools/release-gate.ps1` (after `. .\tools\dev-env.ps1`) runs every check a release must pass and
+exits non-zero on any failure:
+- **Native:** it builds `build/native`, then runs `bliss_tests`, `bliss_smoke`, `mm_tests`,
+  `mm_world` and `mm_slice`, the last two at `-SimHz` (30).
+- **Web:** the `build/web` build at `-Config` (Release).
+- **E2E:** every `tests/e2e_*.js`, in Edge.
+- **Export:** the static export (`bliss/tools/export_static.js`), booted by
+  `bliss/tests/static_boot.js` with HTTP Range and without. Its size report is kept beside the log;
+  no host's limits are checked.
+
+It writes `build/release-gate/<run>/report.md` with every step's log beside it.
+- `-SkipBuild` uses the builds as they are.
+- `-Only native,web,e2e,export` picks steps.
+
+**Flakes:** a failed browser suite is run once more, alone, at the end. If it passes then, it is
+reported as FLAKY, not as a failure.
+
+**Time limits:** each step stops at `-StepMinutes` (30). `mm_slice` plays the whole game (60-70 min
+at 30 Hz), so it stops at `-SliceMinutes` (120). A step that writes nothing for `-IdleMinutes` (20)
+is stuck and is stopped. The report says which limit stopped it.
+
+**Processes:** each step's process tree is recorded while it runs, and whatever of it outlives the
+step is stopped by PID (checked against its creation time). Nothing is ever stopped by name.
+Servers bind 127.0.0.1. Edge only.

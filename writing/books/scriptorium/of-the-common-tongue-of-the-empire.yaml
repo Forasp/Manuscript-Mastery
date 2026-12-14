@@ -1,0 +1,72 @@
+schema: 2
+id: of-the-common-tongue-of-the-empire
+kind: book
+status: draft
+title: "Of the Common Tongue of the Empire, against Those Who Say It Is Breaking"
+title_original: "De Lingua Communi Imperii, contra Eos Qui Eam Frangi Dicunt"
+spine: "FERRANDUS · DE LINGUA COMMUNI"
+author: "Aulus Ferrandus, grammarian of Arelate"
+date: { year: 1511, display: "Arelate, 1511" }
+
+stratum: 2
+divergence: { year: 476, point: "Romulus Augustulus is not deposed, and the Western Empire endures." }
+class: 4
+division: 0
+mark: FER
+form: ""
+
+language: latin
+physical:
+  dimensions_cm: [19, 13, 1.5]
+  mass_kg: 0.25
+  binding: "each volume a slim octavo in stiff vellum stained a deep imperial red, yapp edges, the imperial eagle stamped small in black on the front above a line of square capitals; FERRANDUS · DE LINGUA COMMUNI lettered on the spine, and the part number in arabic figures on a bronze-coloured plate at the head"
+  cover: "Stiff vellum stained a deep, even red, like a magistrate’s seal, gone pinkish where thumbs have rubbed the edges. Stamped small in black in the upper half of the front, an eagle with spread wings, and beneath it a line of square capitals, crisp and official: DE LINGVA COMMVNI. The vellum has warped a little, so the front board lifts at one corner like a lip about to object."
+  condition: sound
+  colour: "imperial red"
+
+length: excerpt
+effects: []
+yield: { read: 2, shelve: 1 }
+room: scriptorium
+tells: [imprint-wrong]
+
+text: |
+  *Aulus Ferrandus, grammarian of Arelate, to the schoolmasters of Lusitania, of Gaul and of Dacia, who have written to the Prefect that the Latin is breaking into three tongues: greeting, in the year of the City two thousand two hundred and sixty-four.* I have read your letters. They are in Latin, and the Latin is very good.
+
+  You say that the provinces no longer speak alike, and that in a hundred years a man of Olisipo will need an interpreter in Tomis. You say it as if it were news. Schoolmasters have been saying it since the first schoolmaster heard his first pupil, and the Empire has been understanding them perfectly the whole time.
+
+  ---
+
+  They tell me that in Olisipo the boatmen say *filho* for *filius*, and in Dacia *fiu*. I have heard it. I have also heard a boatman of Arelate call his son a calamity, and nobody proposes that the Latin for son is *calamitas*. A tongue the posts carry daily does not break; it frays at the hem.
+
+  Consider the posts. A dispatch written at Treves on the Kalends is read at Hispalis before the Ides, and read the same. The riders of the Office carry one Latin down every road in the Empire, every day, in both directions, and a word that strays too far from it is brought back by the next rider, like a goat by a boy.
+
+  Consider the schools. A boy of Eboracum and a boy of Tomis learn their declensions from the same book, in the same order, and get the same verse of the same poet wrong in the same place. I have examined both. Their masters should be ashamed of them equally, which is itself a proof of unity.
+
+  ---
+
+  Consider the courts. A man may grumble in his kitchen in whatever words he likes, but he cannot plead in them. The judge would not follow him, and the advocate would charge him double for the translation. Every province that wants justice wants it in one tongue, and so learns it, if only to complain correctly.
+
+  What you call new words are only old words with bad manners. *Caballus*, a nag, has gone up in the world and now carries itself as if it were *equus*. *Testa*, a pot, has climbed onto men’s shoulders and calls itself a head. *Casa* was a hut, and now it is everyone’s house. Promotion is not ruin.
+
+  I grant that the hem frays. In Dacia, I am told, they have begun to put the article after the noun, where it wags like a dog’s tail. In Gaul they swallow the ends of words as if the words were hot. But a garment frayed at the hem is a garment, and is mended at the hem, and is worn.
+
+  Consider the army. The cohorts are moved about the Empire like pieces on a board, and a trumpeter of Dacia posted to Eboracum finds at his first mess that he can order his dinner from a cook out of Lusitania. They do not agree on how to pronounce it, and neither is in the least troubled. It is the common Latin of the camp, and the camp has never yet been brought before the Prefect for corrupting it.
+
+  Consider the coin. The legend on the sesterce of every mint in the Empire reads the same, from Arelate to Tomis, though the engravers misspell it differently in each. I have put a hundred of them on my table, in rows, and the errors are the engravers’ own, and every one of them can be read by a child. A coin that can be read by a child at Tomis is a coin of one tongue, whatever the engraver had for breakfast.
+
+  Consider the walls. In the barracks at Arelate the soldiers scratch their names and their remarks on the plaster, and the same slips of the pen are made there, at Eboracum, and at Hispalis, from the same cause. Boys write *bixit* for *vixit*, and I confess that I did the same myself at eleven, in a hand I should not now care to show. A tongue in which the schoolboys of three provinces make the same mistake is one tongue and one schoolroom.
+
+  Consider the nurses. A nurse in Gaul will say to her charge what she likes, and he will say it back to her, and nobody supposes this to be literature. At seven the boy is put under a master and beaten out of it, and at twelve he declines *mensa* in the manner of the capital. The nurse’s Latin is a thing he leaves behind with his milk teeth, and it is the schoolmasters, not the nurses, who write to the Prefect.
+
+  Consider the merchants. The wine-shippers of Arelate mark every amphora in the same words that the wine-shippers of Hispalis use, and for the same reason: the buyer at Tomis must read the label. A merchant is the least patriotic of men, and will keep a tongue exactly as long as it pays him. The merchants have not changed their labels in my lifetime, nor, I am told, in my grandfather’s.
+
+  You complain that in Gaul they put *ille* before every noun, as if it were an article. They do. Your own boys in Olisipo do it when they think the master is not listening. I have been reading the old comedies lately for my own amusement, and find *ille* put to the same use there, a good six hundred years before any Prefect thought to be alarmed. It is not a breaking of the tongue. It is a tongue putting on a hat.
+
+  As to the songs. The soldiers march to the same songs in every province, and I have heard the one about the miller’s daughter sung at Eboracum and again at Hispalis, with a different last word in each. The schoolmasters remark on that last word, and have written me three letters upon it. Not one has remarked that the other nine lines were sung alike, and that the soldiers of both places laughed at the same line.
+
+  I will make one last concession, for it costs me little. There is a man in Lusitania, a good teacher, who writes that his boys no longer sound the last *m* of a word, and I believe him; I have not sounded it myself since I was a boy, and I am a grammarian. If that is a break, it is a break that I have been living with for forty years, in comfort, and I propose to go on doing so.
+
+  ---
+
+  Write to me again in a hundred years, masters, and tell me the tongue has broken. I shall not be here to answer you. My grammar will, and it will be read in Olisipo, in Treves and in Tomis, by boys who all get the same verse wrong in the same place, and who will understand every word of it, and of each other.

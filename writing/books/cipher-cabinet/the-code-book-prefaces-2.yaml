@@ -1,0 +1,78 @@
+schema: 2
+id: the-code-book-prefaces-2
+kind: book
+status: draft
+title: "The Shipper’s Code for the Wire: the Compiler’s Prefaces to Three Editions, Part II"
+spine: "SHIPPERS CODE"
+author: "Augustus Haverstock, compiler of codes, Telegraph Street"
+date: { year: 1874, display: "London, 1874" }
+
+stratum: 2
+divergence: { year: 1858, point: "The Atlantic cable of 1858 does not fail, and within ten years a promise can cross the ocean in a minute." }
+class: 4
+division: 50
+mark: HAV
+form: q
+
+language: english
+physical:
+  dimensions_cm: [29, 23, 5.5]
+  mass_kg: 1.7
+  binding: "a thick quarto in black pebble-grain cloth with red edges, a small gilt cable-ship stamped on the front; SHIPPERS CODE in gilt on the spine, and the volume number (2.1 to 2.20) in arabic on a small brass plate at the head of the spine"
+  cover: "A heavy black quarto in pebble-grain cloth, a little fatter than its fellows, the gilt still bright. A small gilt cable-ship under steam on the front, paying out its line into three ruled waves. Red-sprinkled edges, a brass plate at the head of the spine, and a printed slip pasted inside the front board, a little crooked, headed WORDS WITHDRAWN."
+  condition: worn
+  colour: "black"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-code-book-prefaces, index: 2, of: 3 }
+room: cipher-cabinet
+tells: [imprint-wrong]
+
+text: |
+  *Preface to the Second Edition, with the Words Withdrawn. Telegraph Street, 1874.* The first edition of this code went out eight years ago, in an impression I thought generous, and was gone in a season. It has since been reprinted six times without correction, and is now in counting-houses from Galveston to Odessa. This is the first edition I have been allowed to correct.
+
+  Of the words withdrawn. Two of my words were found, in ’seventy-one, to differ by a single letter, and a tired clerk at Trinity Bay sent the one for the other. Four hundred bales of cotton went to Le Havre that should have gone to Liverpool. I have taken both words out. I have not slept well since.
+
+  The two words passed my ruler and my lens, and my wife’s, and the proofs of a dozen clerks, because in my type they did not look alike. In the hand of a shipping clerk in Savannah, writing fast with a crossed nib, they did. I had compiled the book for print. It is sent in handwriting. I have learned that at four hundred bales.
+
+  Every word added to this edition has therefore been tried a second way. I took the proof-sheets to a counting-house in Leith, by leave of the principal, and gave them at five in the evening to the clerk who had been writing since eight. He copied the new words out against the clock, in his own hand, and I laid his copies beside the proof and looked for any two that had grown together. Eleven were thrown out that way. I have since thanked him with a pair of spectacles, which he thought a joke until he put them on.
+
+  The clerk at Trinity Bay, who sent the one word for the other, has not been dismissed. I asked the Company, and they were good enough to say that they had never meant to dismiss him. He wrote to me in October, in a clear round hand, to say that he had thought the sentence odd at the time, and had not liked to query it, since the cotton was urgent. I replied that a clerk who queries a word at two in the morning is the best friend this book has.
+
+  My wife has used the same ruler and the same lens throughout, and has outlasted three pairs of my spectacles. She has asked me to say that she passed the two withdrawn words in good faith, in the printed type, and that she would have passed them again. She does not wish this recorded as an excuse. She wishes it recorded.
+
+  ---
+
+  The owner of the cotton came to see me at Telegraph Street. He was a gentleman about it, which was worse than if he had not been. He said that the Company had sent what was written, and the clerk had read what was sent, and the book had done what books do. He asked only to be told when the new edition was ready. It is.
+
+  Other words have gone for other reasons. One, our Lisbon agent tells me, is very nearly a Portuguese word that no respectable office would put on a form. One had been registered by a Hamburg house as its cable address, so that hides were offered for some weeks to people who wanted coffee. One went because the clerks liked it, and used it for things it did not mean.
+
+  Of the private codes. Houses have made words of their own, as I said they would, and a great many. A Glasgow firm has given every phrase in this book a second word of its own, so that no rival can read its wires. The rivals do not need to. They watch which ships the firm insures, which is in the newspapers.
+
+  ---
+
+  The kindest of the private codes was sent to me by a widow in Cork with three sons in Boston. She had taken my family phrases and given each son his own, so that one word on a Monday told her which boy was well. She asked whether I minded. I did not. There is a page for mothers in this edition, at her suggestion.
+
+  Of the courts. In ’seventy-two this book was read into evidence at the Liverpool Assizes, over a cargo of hides, and I was called to say what one of my words meant. I said what I had written. Counsel asked whether I was sure. I said I had chosen it so that nobody need be asked that. The jury found for the side that had used the book correctly, which I took as a review.
+
+  The new phrases. Since the last edition the steamers have come through the Suez Canal, the cable has reached the Brazils, and the grain trade has learned to wire about the weather. There are new sections for each. There is also a short one for the banks, who asked in such a way that I could not refuse, and have never thanked me for anything.
+
+  Of the price. The Second Edition is two guineas, as before, and bound in the same cloth, which I am told is the one fixed thing in a changing trade. The plates are with the Company’s printers in Moorgate, who will strike off copies as they are wanted, and who have promised me that no reader shall ever pay more for waiting. I mention this because the first edition was sold at three guineas in Liverpool within a month of its going out, by a gentleman who is now in business in Cardiff.
+
+  Of the hand. A Russian clerk at Odessa writes his numerals in a way that a Savannah clerk would mistake for letters, and the reverse. I have therefore checked every word in this edition against the hand of a Russian, a Portuguese and a native of Georgia, by post, and by the courtesy of three houses that wished to remain unnamed. Where a word differed in any of the three, I changed it. Nobody has complained of the resulting dullness.
+
+  A letter from Savannah. The clerk who wrote it signs himself only as the cotton clerk, and says that he has used my book since the second month of its life, and that he has never once sent a word he was not sure of. He says that when he read of the four hundred bales he went white, and had to be given a glass. He wishes me to know that he thinks of that clerk as of himself, and that he has bought two copies of this edition.
+
+  A matter of manners. Several correspondents have asked whether a code word may ever be thought rude. The answer is, only when it is put to a use for which it was not chosen. I have tried to give no word a face. But a man who reads the same word forty times over a year learns to think of it as a person, and may be forgiven for finding it, now and then, a little pleased with itself.
+
+  Of the dedication. This edition is inscribed to the clerks of Valentia and Trinity Bay, who have read my book into the sea twice a day for eight years and have been wrong in it only once, and then through my fault. I have not asked their leave, and I do not suppose they will give it. A man who sits up all night between two continents does not have the time to mind what is written at the front of a book.
+
+  ---
+
+  Of imitators. There are now cheaper codes printed in Glasgow and New York, and some have taken their words from mine without the trouble of choosing them. A code copied carelessly is worse than none. It looks like a language and behaves like a guess. If your agent abroad uses one, ask him which, and buy him a better.
+
+  I ask every user of this edition, if he finds two words in it that look alike in any hand at all, to write to me at Telegraph Street, by post, at length. I would rather have a hundred letters than one more cargo. I put the same request on a slip in the last reprint, and have had forty-three letters, and acted on five.
+
+  The two words are gone. Their phrases have new words, longer and plainer, which nobody will mistake for anything. I miss the old ones a little: they were short, and pleasant to write, and had done nothing wrong except resemble each other. I recommend them to nobody. I have kept them in my head, where they can do no harm, and where I find them still, most nights, side by side.

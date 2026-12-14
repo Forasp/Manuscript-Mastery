@@ -1,0 +1,75 @@
+schema: 2
+id: letters-of-an-alchemist-from-the-court-at-prague
+kind: book
+status: draft
+title: "Letters of an Alchemist from the Court at Prague, to His Sister at Augsburg"
+title_original: "Briefe aus Prag"
+spine: "PRAG · BRIEFE"
+author: "Matthias Rosskopf, operator in His Majesty’s laboratory"
+date: { year: 1601, display: "Prague, 1599–1601" }
+
+stratum: 0
+class: 6
+division: 30
+mark: ROS
+form: ""
+
+language: german
+physical:
+  dimensions_cm: [16, 11, 2]
+  mass_kg: 0.2
+  binding: "each volume a bundle of letters folded small and sewn together into a cover cut from an old merchant’s account-book, the ruled columns and sums still showing on the inside; one cover stained blue-green by something spilled; PRAG · BRIEFE in ink on the spine, and the part numeral in roman on a small plate at the head of the spine"
+  cover: "A soft, thick little bundle in a cover of reused account-book paper, buff and grubby, with faded columns of figures in an old brown ink running sideways across it. A broad blue-green stain blooms over one corner and has dried with a hard edge. The letters inside show their fold-lines and the broken edges of red seals at the fore-edge. On the spine, in a quick hand, PRAG · BRIEFE. A small plate at the head of the spine carries a roman numeral."
+  condition: worn
+  colour: "buff"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: still-room
+tells: [imprint-checks]
+
+text: |
+  *Prague, on the feast of St Wenceslas, 1599.* Dear Ursula, I am taken on. The laboratory is three vaulted rooms in the castle, with nine furnaces and the athanor in the middle, which is never let go out, so that four of us operators keep it by turns, night and day. I have a bed, a stool, and the promise of twelve florins a quarter.
+
+  *Prague, Martinmas, 1599.* Dear Ursula, the new adept from Silesia promised the tincture by Michaelmas. It is Martinmas. He has had sixty florins of His Majesty’s money, and I have had none of mine. In the meantime we have made a very fine red glass by accident, and a balm for burns that works. Nobody here thinks either is the point.
+
+  The glass was the Silesian’s crucible, left in the furnace while he went to dinner, with a little of his gold in the melt. It came out red as a cherry held up to the window. The glassmen from the Old Town have offered for it twice. The Silesian wants it broken up so that he can have his gold back.
+
+  *Prague, on Christmas Eve, 1599.* Dear Ursula, I kept the first watch at the athanor tonight, from vespers to midnight, with the steward’s wine and a heel of bread. The fire does not know it is Christmas, and the master of the laboratory says that is the great virtue of fire. At midnight the castle bells began all together, and the furnace roared up as though it sang with them, and Wenzel, who has the second watch, crossed himself and fed it two billets. I thought of the goose on your table, and said I was not hungry, which was a lie.
+
+  ---
+
+  *Prague, Candlemas, 1600.* Dear Ursula, you ask what the work is. The aludels sit on their sand-bath and the vapour climbs from one pot into the next. The philosophers’ vessel is sealed and set in the athanor’s tower for forty days. I watch its colour and keep the heat even. The art is mostly waiting, at which you would excel, having waited three years for Jörg to ask.
+
+  Send shirts, if you can, two, and the grey stockings. The steward pays in promises, which are warm enough in the day but not at night. His Majesty’s treasury is a deep vessel, and like all our vessels it gives back less than went in, and slower, and in another colour.
+
+  The kitchen boy burned his arm on a pan at Shrovetide, and I put the balm on it, and it mended clean. Now the cooks come to me and not to the court physicians, and bring me sausage. The master of the laboratory says this is beneath the work. The sausage is not beneath anything.
+
+  *Prague, Easter Monday, 1600.* Dear Ursula, the shirts have come, and the grey stockings, and I wore both to the Old Town, where I stood an hour on the great stone bridge to watch the rafts come down from the mountains. It cost nothing and was the best entertainment I have had since Michaelmas. The athanor was minded in my absence by Wenzel and the Silesian’s boy, and I came back to find it exactly as I left it, which is high praise in that place. Tell Jörg the stockings are very good.
+
+  ---
+
+  *Prague, Whitsun, 1600.* Dear Ursula, an Italian came with a red powder in a gold box, and made projection before the chamberlain on a crucible of lead. Something gold-coloured came out. The assayer tried it on his stone and said brass, very politely. The Italian left that night with his box, and without paying the inn.
+
+  His Majesty came down one night with a servant and two candles, looked into the philosophers’ vessel a long while, and went away without a word. I have never seen a man look at anything as he looked at that glass. It was not greed. I think he wanted it to be true more than any of us, and I was sorry for him.
+
+  *Prague, St John’s Day, 1600.* Dear Ursula, it is hot in the vaulted rooms, with nine furnaces and the athanor to keep them company, and we work in our shirts with the doors propped for the air. A glassman of the Old Town, who has twice been to see the red glass, came again with a boy to carry his tongs and stood a long time looking at the furnaces. He asked for nothing. At the last he asked whether we ever opened a window. I said in winter, and he went away like a man who had been told something about the court.
+
+  *Prague, Michaelmas, 1600.* Dear Ursula, the Silesian has promised the tincture for a second Michaelmas, with the confidence of a man who was believed once and sees no reason to stop. The steward has paid me a third of the quarter and a hare, which he called a mark of favour. The hare was not alive. We stewed it in a pot at the foot of the athanor, the four of us, eating standing, as the watch is kept, and Wenzel said it was the first meat cooked in that room with no purpose in it.
+
+  *Prague, Martinmas, 1600.* Dear Ursula, tell Jörg I cannot make gold for his shop. I can make red glass, and he may set it in rings, and I will send him some by the carrier. It is the one thing that comes out of these rooms that anybody will pay for twice.
+
+  *Prague, Advent, 1600.* Dear Ursula, the red glass went to you by the carrier on Thursday, six pieces in a box of straw, two of them beads and four plain. Do not let Jörg set them all at once. Let him set one, and put it in the window, and see who comes in and what they say, before he names a price. The first frost came with the first Sunday of Advent and the court has put its feet up on the stoves. The athanor does not mind the cold, which I find a comfort.
+
+  *Prague, Epiphany, 1601.* Dear Ursula, snow lies to the sills of the castle windows and the carriers come in a day late, and our own stair is a sheet of ice that the steward has had strewn with ash from the furnaces, which is the first practical use he has found for the laboratory. The master has begun to speak of opening the vessel. The Silesian sits by the fire in his best coat and is very quiet. I do not like him quiet.
+
+  ---
+
+  *Prague, Candlemas, 1601.* Dear Ursula, the vessel was opened at last and held a black crust, and the Silesian is lodged in a tower until he finds the sixty florins. In two years we have made no gold, a red glass and a green, the balm, an eye-water and a syrup for coughs. I begin to think those are the art, and the gold only what it says it is for.
+
+  *Prague, Lent, 1601.* Dear Ursula, the days are plain now: bread, fish on Fridays, and the furnaces, which keep no Lent at all. The Silesian in his tower has sent down for ink and paper to write out a new method for His Majesty, and the steward has granted the paper and refused the ink, which the master calls the wisest ruling he has known in the castle. I walk up to the wall in the evening to look at the river. It looks, I find, quite like a river, and asks nothing of anybody.
+
+  *Prague, Easter, 1601.* I have asked leave, and had it. The steward paid my arrears half in money and half in red glass of my own making, which I think he thought was a joke. I carry the way of the red in my head and nowhere else, and the balm the same.
+
+  *Regensburg, on the road home, 1601.* Dear Ursula, I come by the Danube and should be with you before the vintage. Keep me the room over the shop. I shall want a small furnace in it, and I promise you it will make nothing but what it makes.

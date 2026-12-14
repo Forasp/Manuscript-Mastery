@@ -1,0 +1,55 @@
+schema: 2
+id: the-cairn-keepers-tablets
+kind: book
+status: draft
+title: "The Tablets of the Cairn-Keepers"
+spine: ""
+author: "the Cairn-Keepers"
+date: { year: null, display: "the far cairn, at the end of the cairn road" }
+
+stratum: 1
+class: 2
+division: 70
+mark: CAI
+form: t
+
+language: cairn-tongue
+physical:
+  dimensions_cm: [26, 18, 7]
+  mass_kg: 3.4
+  binding: "none: ten tablets of split blue-grey slate, each the size of a large hand, stacked and bound with a band of plaited gut; the letters cut deep and filled with gilt that slides and settles in candlelight; each tablet worn smooth along one long edge where it was carried"
+  cover: "A small heavy stack of blue-grey slate tablets bound round the middle with a dark, polished band of plaited gut. The top tablet has a single line of deep-cut letters filled with gold, and the gold seems to move a little when the light does. Beside the line, cut small and not gilded, a single pebble-shape. One long edge of every tablet is worn pale and rounded, as if each had been carried a great way in someone’s hand."
+  condition: worn
+  colour: "blue-grey slate and gilt"
+
+length: excerpt
+yield: { read: 2, shelve: 1 }
+room: tablet-vault
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  *Cut on the first tablet of the far cairn, by the Cairn-Keepers.*
+
+  When a traveller goes out along the cairn road and does not come back, and is not found, we cut their name on a tablet of slate.
+
+  We do not cut a tablet from quarry slate. Slate from the quarry remembers only the blow that freed it, and a name cut in it would learn nothing of the road. We take our slate from the verge, where feet have passed, and carry it up by hand, and lay it on the cutting-bench with its walked face to the sky.
+
+  When we do not know the name of the lost one, we cut what we do know: the colour of the coat, the road they came by, the thing they carried. The traveller with the red pack; the woman with a lame goat; the boy who sang. A tablet is never left bare, and a name is never cut out of one. The one who is not named is named by what they carried, and the youngest says that to the stones as plainly as any other.
+
+  When two travellers share a name, we cut both, one under the other, and the second takes the name of the road he went by. Nobody is joined to another here, and nobody is set aside. The stones, we are told, can tell them apart by the weight of the step.
+
+  We cut it deep, so the rain cannot take it, and fill it with gold, so the dark cannot.
+
+  The gold in the cuts does not keep still. When the light moves, it moves with it, a little behind, and the children say the names are walking. We have never corrected them. A name that is walking is not lost, and the road is long.
+
+  Then the youngest of us carries it the length of the road, and at every cairn says the name to the stones. Stones remember feet. If the lost one ever stood on this road, the stones will know the name, and pass it on.
+
+  The youngest goes the road barefoot for the carrying, which is the only time any of us goes it so, for the stones know bare feet best. At the first cairn the name is said low, at the middle cairn it is said at an ordinary pitch, and at the last it is said loud, so that the dark beyond can hear it. The youngest rests at the middle one, and is not hurried.
+
+  A child who is lost is cut small, on a small tablet, so that the youngest of us can carry it without a sound, and it is set low in the wall where a child can reach it. The gold in it is the same as in the others. We have been asked why we gild a thing so small. We answer that the dark is not small.
+
+  At the far cairn the tablet is set in the wall with the others. There are many. We do not take them down when someone comes home. That has happened. We cut a small stone beside the name, and leave both.
+
+  The wall of the far cairn is built of the tablets themselves, packed with slate chips and no mortar. We mend it in spring, when the frost is out. When a tablet cracks in the winter we cut another beside it with the same name, and set both, and nothing is thrown away.
+
+  One of the drovers came down off the high pass in a late spring, after a winter nobody had thought he would see through, and walked into the cairn yard and asked to be shown his tablet. We showed him. He laid his palm on it and said it was well cut, and asked only that the gold be left as it was. It is there still. The small stone beside it is larger than most, because he chose it himself.

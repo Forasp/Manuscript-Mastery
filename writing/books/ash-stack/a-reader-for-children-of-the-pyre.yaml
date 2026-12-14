@@ -1,0 +1,71 @@
+schema: 2
+id: a-reader-for-children-of-the-pyre
+kind: book
+status: draft
+title: "A First Reader"
+spine: "FIRST READER · I"
+author: "The Schools of the Ash"
+date: { year: 1132, approx: true, display: "the Schools of the Ash, about the 1,180th year of the Fire" }
+
+stratum: 4
+class: 8
+division: 90
+mark: REA
+form: ""
+
+language: pyre-script
+physical:
+  dimensions_cm: [21, 16, 0.7]
+  mass_kg: 0.14
+  binding: "a schoolbook of twelve leaves stab-stitched into covers of grey pasteboard, the letters inside printed very large; the stitching thread gone brown with heat; every edge browned and curling, the lower corner burned away and glowing at the break"
+  cover: "A thin schoolbook in plain grey pasteboard, the kind given out by the hundred. On the front, printed large and black in a script that wavers off the board like heat: a numeral one, and beneath it a small woodcut of a child at a lamp with an open book, smiling. A thumb-sized patch of the grey has been worn white where small hands held it. The lower corner is burned away, and the edge of the break glows faintly red."
+  condition: worn
+  colour: "grey"
+
+length: excerpt
+drop_cap: false
+effects:
+  - kind: curse
+    id: hot
+    trigger: carry
+    ends: counter:douse
+    note: "Too hot to hold, though it is only a schoolbook: the hand lets go at once. Douse it, and it cools enough to carry."
+yield: { read: 2, shelve: 1 }
+room: ash-stack
+found_in: hearth-hall
+tells: [hot]
+
+text: |
+  **A First Reader**, for the Schools of the Ash. Part the First.
+
+  **Lesson One.** The lamp is lit. The book is open. I can read.
+
+  **Lesson Two.** I read the line. I read it again. Now it is mine.
+
+  **Lesson Three.** The brazier is warm. The book is warm. Soon I will be warm.
+
+  **Lesson Four.** A good reader reads every word. A good reader does not hurry. The fire will wait for a good reader.
+
+  **Lesson Five.** What I read, I keep. What I keep, nobody can take from me.
+
+  **Lesson Six.** A is the first letter, and it stands with its feet apart, like a child at a gate. Say it. B is the second, and has two round bellies. Say it. When you know them all you can open any book in the world, and it will open for you.
+
+  **Lesson Eight.** Read aloud first, and quietly after. Put a finger under the word, so that the word cannot run away. If the word is long, say its parts one at a time, as you would eat a fig. If you do not know it, ask the teacher, and asking is never a fault.
+
+  **Lesson Nine.** On the last day of the month the Censor comes to the school and reads to us from a book. We sit on the benches, the youngest in front, and are very still. When he comes to the last line he thanks the book and gives it to the fire, and we say thank you, which is the rule. It is warm in the court, and nobody speaks until he has gone down the street.
+
+  **Lesson Ten.** A good reader finishes. A book left half read is a book half ready, and the Schools have too few to waste. Read to the last line, and then the last line again, and then lift your eyes, and you will find that you have it. That is what it is to have read a book through.
+
+  **A Rhyme for the Lamp.** Lamp to the page and eye to the line. Line to the end and end to the fire. Fire to the Censor, and thanks to the book. Say it twice, and say it slowly, and then we may begin.
+
+  **Lesson Twelve.** My brother is four and cannot read. At night I read to him from this book, and he says the words after me, the wrong way round, and falls asleep in the middle of the long ones. When he is six he will have a grey book of his own and a lamp. Mother says I shall be proud of him then. I said I would be, and went on looking at him.
+
+  **Lesson Thirteen.** What is in a book? Words are in it, and in the words are things: a river, a debt, a dish, a song for a wedding. Read the words and the thing is yours, and goes where you go. The woman at the end of our street cannot read, and gives me a fig when I tell her what is written on a jar. When I am in the upper form I will tell her everything.
+
+  **Lesson Fourteen.** At the end of the year the Schools give a prize to the best reader of each form, and the prize is the front bench in the brazier court on the last day. Ours is Meret, who can read a page without a pause. She sat very straight and did not look at anyone. Her mother came and cried a little, the happy way, and said she was proud, and that it was all she had ever hoped for her.
+
+  **To the Teacher.** Children of six and seven read well, and quickly, and some read very well indeed. Do not let them read ahead. A book read ahead is a book given to the fire before the lesson is done, and the Schools have been sent fewer books this year than last.
+marginalia:
+  - hand: owner
+    after_paragraph: 15
+    text: "(Inside the back board, in a child’s large, careful letters:) I can read all of it now."

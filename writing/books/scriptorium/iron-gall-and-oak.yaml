@@ -1,0 +1,39 @@
+schema: 2
+id: iron-gall-and-oak
+kind: book
+status: draft
+title: "Iron-Gall and Oak"
+spine: ""
+author: "Anonymous (a scrivener of Antwerp)"
+date: { year: 1560, display: "Antwerp, 1560" }
+
+stratum: 0
+class: 4
+division: 40
+mark: GAL
+form: ""
+
+language: dutch
+physical:
+  dimensions_cm: [20, 15, 0.3]
+  mass_kg: 0.03
+  binding: "a single printed sheet folded to four leaves, in black letter, stitched with one thread into a limp wrapper cut from an old account-book’s vellum"
+  cover: "A thin pamphlet in a wrapper of reused vellum, creamy and stiff, on which faded brown sums in an older clerk’s hand still show, upside down, in neat columns. A dried oak gall, round and brown as a hazelnut and without a hole in it, is tied to the corner on a loop of thread. Black-letter title across the front: IRON-GALL AND OAK. Spatters of ink across the lower half, some brown, some black."
+  condition: worn
+  colour: "vellum cream"
+
+length: fragment
+yield: { read: 1, shelve: 1 }
+teaches: [scriptorium:four-inks]
+puzzles: [scriptorium.four-inks]
+room: scriptorium
+tells: [imprint-checks]
+
+text: |
+  *For the scriveners, clerks and copyists of this city, and for anyone who keeps a book they mean to last.*
+
+  Take four ounces of Aleppo oak galls, unpierced, and break them small. Steep them in a quart of rainwater, or of white wine if the book deserves it, nine days in the sun. Strain. Add two ounces of copperas, which is green vitriol, and one of gum arabic, and let it stand. It writes pale and is black by morning, and it will outlast the hand that wrote it.
+
+  Do not make one ink for every book. For vellum, more gum, for the skin is greasy. For paper, less copperas, or it bites through. The ledgers of the Bourse want an ink no clerk can wash out; a love letter, one that fades within the year.
+
+  Each kind of book its own ink, as each country its own tongue.

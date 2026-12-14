@@ -1,0 +1,53 @@
+schema: 2
+id: lumen-wick-specification
+kind: book
+status: draft
+title: "Lampsilk Wick: Specification 7c"
+title_original: "Lampzijdepit — Specificatie 7c"
+spine: "LUMENPIT 7c"
+author: "The Guild of Lampwrights"
+date: { year: 2190, display: "Den Helder, 2190" }
+
+stratum: 3
+divergence: { year: 2077, point: "The lighthouses of the North Sea are given minds of their own." }
+class: 6
+division: 80
+mark: LAM
+form: ""
+
+language: dutch
+physical:
+  dimensions_cm: [21, 15, 0.4]
+  mass_kg: 0.06
+  binding: "a stapled specification sheet: eight leaves of day-paper, which holds the light it is read by, in a card cover of pressed grey-green kelp-felt; a sample wick is sealed into a clear sleeve on the inside back cover"
+  cover: "A thin grey-green felted card cover, slightly fibrous like dried seaweed, printed in crisp white sans-serif: LUMENPIT — SPECIFICATIE 7c — GILDE DER LAMPENMAKERS. A small silver drawing of a candle flame in a lighthouse lens. Through a clear window in the lower corner, a short length of wick glows a soft, steady cobalt blue even in daylight."
+  condition: sound
+  colour: "grey-green and cobalt"
+
+length: fragment
+effects: []
+yield: { read: 2, shelve: 1 }
+teaches: [chandlery:four-flames]
+teaches_at: { "chandlery:four-flames": 5 }
+puzzles: [chandlery.four-flames]
+room: chandlery
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  # Lampsilk Wick, Specification 7c
+
+  *Guild of Lampwrights, Den Helder. Revision of 2190; supersedes 7b.*
+
+  **Scope.** 7c is a grown wick, cultured on a cellulose lattice and dosed with lampsilk, for candles and small lamps in rooms where a lighthouse is not available to keep you company.
+
+  **Flame.** Cobalt, steady, about a thumb high. The colour belongs to the wick, not to the fuel: 7c burns cobalt in beeswax, tallow, paraffin or oil.
+
+  **Co-burning.** On a shared holder (a candle tree, a chandelier) each flame keeps its own colour. Flames do not blend. Lit together, a mixed tree shows every colour it was given.
+
+  **Memory.** A 7c wick remembers the first room it burned in, and prefers it. Relit elsewhere, it may gutter for up to a minute, as if looking round.
+
+  **Not for** lighthouse use. The lights have asked us not to. They say it confuses them.
+variants:
+  - paragraph: 6
+    text: |
+      **Memory.** A 7c wick remembers the first room it burned in, and does not mind others. Relit elsewhere, it burns at once, a little lower, for about a minute.

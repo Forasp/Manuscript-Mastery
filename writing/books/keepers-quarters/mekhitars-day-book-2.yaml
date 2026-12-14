@@ -1,0 +1,77 @@
+schema: 2
+id: mekhitars-day-book-2
+kind: book
+status: draft
+review: [armenian-reader]
+title: "A Day-Book of the Eighth Keeping, Kept by the Clock, Part II"
+spine: "MEKHITAR"
+author: "Mekhitar of Ani, the Eighth Keeper"
+date: { year: null, display: "the Margin, the Eighth Keeping: the third year" }
+
+stratum: 0
+class: 0
+division: 20
+mark: MEK
+form: ""
+
+language: armenian
+physical:
+  dimensions_cm: [16, 10, 2]
+  mass_kg: 0.2
+  binding: "twenty slim booklets of ruled paper, the third year's four of twelve, each sewn into a wrapper of brown calf with a small brass corner-piece at each lower corner, the four tied together with a brown silk tape; a small, upright, very even hand in ink that glints with brass dust, each entry begun with the hour by the hall clock; the leaves of this year's booklets spotted here and there with clock oil from the bench; each booklet's numeral engraved on its brass corner; the house’s open-hand watermark in the lower margin of every leaf"
+  cover: "Four thin booklets in brown calf, stacked square and tied with a brown silk tape. Two tiny brass corners at the foot of each, one engraved with a small, even numeral. The calf of these four is darker than the first year's, with round grey-brown spots where oily fingers have held it, and a fine glitter of brass dust has worked into the stitching. A paper label slipped under the tape: MEKHITAR."
+  condition: sound
+  colour: "brown"
+
+length: excerpt
+yield: { read: 2, shelve: 1 }
+set: { id: mekhitars-day-book, index: 2, of: 3 }
+room: keepers-quarters
+tells: [imprint-checks]
+
+text: |
+  *The third year.* By the hall clock, the third hour of the day. Chose a room for a workshop: the one with the best of the window light and a floor that does not ring. A clockmaker can do nothing on a floor that rings. Every tooth he cuts goes into his heels.
+
+  By the hall clock, the fifth hour. Built the first bench, of oak from the stores, and then the second, because the first had taught me how. Vices: three, two from the stores and one I made from a broken one. Hung the files above the bench on nails, a roll of twenty, and one of them is already gone.
+
+  By the hall clock, the tenth hour. The lathe is finished: a treadle, a strap, a mandrel, what the house had spare, and a great deal of patience. Turned the first arbor on it, and it ran true. I sat and looked at it for longer than any arbor deserves.
+
+  ---
+
+  By the hall clock, the sixth hour. Hung a cloth across the lower half of the workshop window, so that the light falls on the bench and not in my eyes. A clockmaker works by a light that comes from one side and does not move. It is the best light I have ever worked by, and there is no foreman to take it away.
+
+  By the hall clock, the eighth hour. Ground a graver from a worn file on the stone, and it holds an edge. A man who makes his own tools has no one to blame, and I find I like that. My master’s rule was that a clockmaker’s first work is his tools, and that he should not mind it taking the best part of a year. I minded. I mind less now.
+
+  By the hall clock, the second hour. Began an inventory, since I have the habit of counting and the house has things to count. Front of House first. The card drawers all run true. One tread of the gallery stair gives a note when it is trodden on. Left it. It is a pleasant note, and nobody asked me to correct it.
+
+  By the hall clock, the fourth hour. The long stair: counted the steps going up, and again coming down, and the two counts are not the same. Entered both. Went up a third time and got the first number again, which settles nothing, since I was going up. I shall count again in spring.
+
+  By the hall clock, the sixth hour. On an upper landing, a door into a dark room where the air does not move. I did not go in. Its hinges were dry, so I oiled them, and came away. It is the least a clockmaker can do for a door, and it was the most this one was prepared to do.
+
+  ---
+
+  By the hall clock, the seventh hour. Reading room: counted the lamp brackets along the wall and not the lamps, which is the more honest count, since a lamp may be taken down and a bracket cannot be argued with. The brackets match the lamps. The window catch was stiff, and I eased it with a drop from the pin. A catch should be a small thing that opens, and not an opinion.
+
+  By the hall clock, the eighth hour. Hall: the card drawers once more, and the tread of the gallery stair that gives its note. Listened to learn what note it was, and it is the one a bowl gives when it is struck on the rim with a spoon. I did not correct it then and I shall not correct it now. An inventory is for finding what is there, and not for putting it right.
+
+  By the hall clock, the ninth hour. The inventory is finished, wing by wing, with the total at the foot: things in the house that are not books. I counted them as I check a clock, and I am more tired than after any clock. The undercroft I shall not describe again. It is in the inventory, and once was enough.
+
+  By the hall clock, the first hour of the day. Began the clocks for the workshop wall. Five, I think: enough for a wall, and not so many that I cannot wind them all before lamplighting is done. Cut the plates of the first from the sheet brass. The brass dust went into the inkwell, which the guild at home would have fined me for.
+
+  By the hall clock, the fifth hour. The first going-train is finished, its pinions cut and its arbors turned on the new lathe. The second clock is begun before the first is cased. My master forbade that, and I do it now because there is nobody to forbid it.
+
+  ---
+
+  By the hall clock, the second hour. Cut a pinion by hand, six leaves, each filed to the same shape by eye and checked against its fellow at the lamp. It is the slow honest work of the trade, and the lathe cannot do it for me. At Ani the apprentices were set to it for a year before they were let touch anything with a name. I was set to it for two, and was not thanked at the end.
+
+  By the hall clock, the sixth hour. Planished a dial, which is to say beaten it flat with the small hammer on the faced block until the brass rings dull and sure and not tinny. The sound tells the maker when to stop. I have never been able to explain this to anyone who was not standing at the block. The dial came out the colour of old butter, and I gave it more regard than a dial should have.
+
+  By the hall clock, the tenth hour. Three of the five are cased. The striking-trains are the slow part, and none of them wants to learn from me. I have learned more patience from brass this year than I learned from the guild in ten.
+
+  By the hall clock, the third hour. The sixth clock’s going-train ran rough, and I found a leaf of its third pinion filed short, and recut the whole pinion, since a wrong leaf in the middle of a train is a rumour that spreads to all the rest. Spoiled a day, saved a clock. Entered it as lost time, which my master would have called the tuition.
+
+  By the hall clock, the ninth hour. Smelled oil and brass on my own sleeves at supper, and for a moment I was in the shop under the cathedral, and my master was at the far bench with his back to me, saying nothing, which was his way of saying I might go on. It is the smell I would know blind. I breathed it until it was only my sleeves again.
+
+  By the hall clock, the tenth hour, lamplighting, some weeks on. The five are done. Wound each, checked each against the hall clock, and let them be.
+
+  By the hall clock, midnight. Stood at the workshop door with the lamp to hear them. Five going at once, and none of them together. It sounds like the workshop under the cathedral at Ani at the hour when the apprentices have gone home and only the clocks are still talking.

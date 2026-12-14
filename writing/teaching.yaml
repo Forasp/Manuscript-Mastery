@@ -1,0 +1,126 @@
+
+schema: 2
+room: vestibule
+
+prompts:
+
+  first_look_loose:
+    - "A book out of its place. {key:Grab} to pick it up."
+
+  first_hold:
+    - "Every book has a home. The outlined row is where it lives."
+
+  first_look_row:
+    - "{key:Grab} on any slot along the outlined row to put it in."
+
+  right_row_wrong_slot:
+    - "The right row. Not yet the right slot: the shelf only sighs."
+    - "Close. Try along the row."
+
+  first_shelved:
+    - "Home. That is the sound of a book where it belongs."
+
+  wrong_row:
+    - "Not this row. Look for the outline."
+
+  first_volume:
+    - "One of a set: this is {numeral}. A set stands in order, the lowest first."
+
+  first_document:
+    - "Not every page lives on a shelf. This one has its own place, shown pale while you hold it."
+
+  primer_waiting:
+    - "The key is in its place. The doors wait for the hall to be a quarter right."
+
+  first_progress:
+    - "The room is a little more itself."
+
+
+  first_steps:
+    - "{key:Forward} {key:StrafeLeft} {key:Back} {key:StrafeRight} walk. The mouse looks."
+
+  first_sprint:
+    - "{key:Sprint} to hurry."
+
+  first_look_readable:
+    - "{key:Read} reads it, where it lies or in your hands."
+
+  first_call_number:
+    - "Under the title is its call number: its address in the house. A ? is not yet known."
+
+  first_pages:
+    - "{key:PageNext} turns the page. {key:PagePrev} turns back."
+
+  first_noted:
+    - "{key:Journal} opens the Commonplace Book: a page for each room, with what you read and room for your own notes."
+
+  first_read_hard:
+    - "Nothing is noted for you on Hard. Write your own notes in the Commonplace Book ({key:Journal}), or {key:Pin} a passage into it."
+
+  first_look_lamp:
+    - "A cold lamp. Its first lighting takes {fuel}; after that it lights for nothing."
+
+  first_relight:
+    - "Snuffed, not spent. {key:Grab} lights it again for nothing."
+
+  first_teja:
+    - "That glow is teja: earned by reading and by putting things right. Workings spend it."
+
+  first_stack:
+    - "Your hands hold four. {key:Grab} another to stack it on this one."
+
+  first_thing_home:
+    - "Not everything here is a book. This has its own place: a hook, a stand, a rack."
+
+  first_edge_mark:
+    - "The mark at the edge of sight points the way to its row."
+
+  first_curse:
+    - "A curse acts only while its book is held."
+
+  first_hint:
+    - "Stuck? In the Commonplace Book ({key:Journal}), {key:SkipText} notes this puzzle's next step, once you've read what it rests on."
+    - "Not read it yet? {key:Hint} lights the book that knows."
+  first_hint_normal:
+    - "Stuck? In the Commonplace Book ({key:Journal}), {key:SkipText} notes this puzzle's next step, for teja (5, then 10, then 20), once you've read what it rests on."
+    - "Not read it yet? {key:Hint} lights the book that knows, for 3 teja."
+
+  first_run_panel:
+    - "{key:RunPanel} shows the run: what is done, and the time it took."
+
+  key_waiting:
+    - "The hall is a quarter right. The doors wait for the key to the Order, every volume of it."
+
+
+  first_part:
+    - "A part of a working. {key:NextVerb} picks a verb, {key:NextObject} a matter, {key:Compose} sets them together."
+
+  first_dud:
+    - "Not every pair is a working. Trying costs nothing."
+
+  first_working:
+    - "{key:Cast} casts {spell} at what you look at."
+
+  first_upgrade:
+    - "{key:Upgrade}: a working can be made better, for teja."
+
+  first_pamor:
+    - "Teja folds into pamor at the circulation desk, in the Vestibule: {rate} to one."
+
+
+  first_station:
+    - "Set down on the press what is to be worked, then {key:Grab} the press."
+
+  first_bag:
+    - "{key:Bag} opens the satchel. Holding a book, {key:SkipText} puts it in."
+
+desk_card: |
+  THE KEEPING OF THE SHELVES
+
+  A book out of its place: pick it up.
+  Hold it, and its row is outlined.
+  Put it in any slot along the row.
+  A sigh is close. A slide is home.
+  A set stands in order, the lowest first.
+  The key to the Order opens the Order,
+  once the hall is a quarter right.

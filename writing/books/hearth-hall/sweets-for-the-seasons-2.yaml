@@ -1,0 +1,78 @@
+schema: 2
+id: sweets-for-the-seasons-2
+kind: book
+status: draft
+review: [japanese-reader]
+title: "Sweets for the Seasons: the Shop-Book of a Confectioner at Nijō in Kyoto, Part II"
+spine: "KASHI"
+author: "Ōmiya Seibei, confectioner at Nijō"
+date: { year: 1791, display: "Kyoto, the third year of Kansei (1791)" }
+
+stratum: 0
+class: 3
+division: 70
+mark: OMI
+form: ""
+
+language: japanese
+physical:
+  dimensions_cm: [33, 12, 1.4]
+  mass_kg: 0.2
+  binding: "a long, narrow shop-book in cream paper covers sewn with brown silk at four holes, the shop’s mark of a plum blossom in a circle printed in red on the front; KASHI in ink on a paper slip at the head of the spine, and the volume numeral (II.1 to II.20) in roman on a small plate below it"
+  cover: "A tall, narrow shop-book in cream paper covers, softer than its fellows and slightly cockled, as if it had been kept in a damp back room through a hot summer. Four stitches of brown silk at the spine. The red plum blossom in its circle on the front, printed a little off true. A faint ring on the lower cover where a cold bowl sweated through it."
+  condition: worn
+  colour: "cream"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: sweets-for-the-seasons, index: 2, of: 3 }
+room: hearth-hall
+tells: [imprint-checks]
+
+text: |
+  *Part the second: summer, and the cool sweets of the sixth month. The third year of Kansei, the year of the boar.* Summer is the confectioner’s poor season. Bean paste sours by the afternoon. Nobody wants anything sweet. They want something cool, and they want it to look cool, which is a harder thing to make than cold.
+
+  *Fourth month.* Kuzu has come up from Yoshino, white and in lumps like old snow. Melted with water and sugar over a slow flame and stirred until it clears, it wraps round a little bean paste and sets as clear as a drop. The boys hold the kuzu sweets up to the window to see the paste inside, and are told to stop.
+
+  The trays of kuzu sweets are set to cool in baskets lowered into the well. The water of this street is good, and the well is deep, and the sweets come up beaded and cold. A boy who drops a basket is sent down after it on the rope. This has happened twice. Both times it was the same boy.
+
+  *Fourth month, late.* Warabi-mochi, from the starch of bracken root, which is dear, for the root is dug in the hills by men who do not hurry and boiled down by women who do not argue. It comes to the shop grey and sets to a trembling, glassy cake that is eaten with toasted soy-flour sprinkled over. My wife says it is the only sweet in Kyoto that looks afraid of being eaten. The boys treat it accordingly.
+
+  ---
+
+  *Fifth month.* The rains. Sugar draws the damp and goes to stone in the jar, and must be broken with a mallet. Orders thin. The frugality orders from Edo say nothing about sweets, but every kitchen in Kyoto reads them as if they did, and the great houses ask for plain things in plain boxes, and fewer.
+
+  The sugar is the white of Sanuki, bought by the barrel from the wholesaler near Sanjō, who sells it dearer in the rains and says it is the damp’s fault. I weighed a barrel when the rains began and again when they ended, and it was heavier at the end, and I said so. He replied that sugar is a thing that grows. We keep it in the loft over the shop, in jars with paper lids, and the loft smells sweet and of mice.
+
+  The great houses of the court are the most gracious customers in Kyoto and the slowest to pay. Their stewards order in a hand like water running, and the accounts come back to us in the same hand, unpaid, with a poem. I keep the poems in the account-box. Some of them are very good. None of them is silver.
+
+  The poem on the last account was about a crane that flew away over the mountains with a debt in its beak. I thought it very fine and had it written out and hung in the back room. The steward who sent it called a fortnight later, in some embarrassment, to ask whether the shop would consider a smaller sum in coin and a larger one in verse. I said that the shop would consider the crane. He paid half.
+
+  In the fifth month a weaver of Nishijin came in, with her hands blue from the dye-vat, and bought a single sweet each day for twelve days at the same hour. On the thirteenth she brought her husband, and he bought one too, and looked at his wife as if the sweet had been her idea. They have come every week since. My wife says they are courting, twenty years late.
+
+  *Sixth month.* The month of the floats. While the Gion festival fills the streets to the south, the merchant houses that open their front rooms to show their screens order sweets for the guests who come in to look. They ask for something cool to look at, and send their boys for it at a run.
+
+  The boys carry the sweets to the merchant houses in lacquer boxes on their heads, at a run, with a cloth over so that the sun may not soften the kuzu. Along Muromachi the doors stand open for the screens, and a boy can see a whole street of painted rooms in the time it takes him to run to the next corner. They come back with their eyes wide and their orders wrong. I have started to send them out in pairs, one to look and one to remember.
+
+  ---
+
+  The great houses of old had ice brought down to them in the sixth month from the ice-houses in the hills. The town has never had the ice. It has the minazuki instead: a triangle of white rice-cake, steamed with kuzu, cut like the corner of a block of ice, with red beans pressed into the top. It is eaten on the last day of the month.
+
+  The difficulty is the cutting. A triangle cut slowly drags, and the beans fall off its top like boys off a wall. The knife must be wet and cold, and the cut made in one stroke, and Kiyo makes it better than anyone in the shop. The boys watch her hands and try it on the scraps, which they then eat.
+
+  Kiyo’s own sweet: a clear kuzu square with a goldfish of red bean paste inside, the tail flicked out with a hairpin. The merchant houses ordered it for the screen-viewing and asked for more. I said it was a small thing. My wife said it was the best thing the shop made this summer. I have not argued.
+
+  The goldfish took her three weeks to get right. The first were too fat, like carp, and the second too pale, like ghosts, and the third had a tail that came off the moment the hairpin was drawn out. She threw them to the boys and began again. When the tail finally flicked and held, she held the sweet up to the light for some time, and put it down, and went to wash her hands, which were shaking a little. Nobody remarked on it.
+
+  ---
+
+  The tea-master of Muromachi sent for sweets cool to look at, for a morning gathering. I sent him Kiyo’s goldfish. He did not send them back. He praised them, as mine, in a letter that will be quoted at me for a year. I did not correct him. I have written here whose they were, so that this book at least is honest.
+
+  *Sixth month, the dog days.* Nobody buys anything. The bean paste is made at dawn and sold by noon or thrown out, and I throw it out. A man at the counter asked for yesterday’s at half the price. I said yesterday’s was in the gutter, and he might have it for nothing there. He bought today’s.
+
+  *Sixth month, twentieth day.* Mizu-yōkan, a bean-paste jelly set soft with kanten and cut in squares, with so little sweetness in it that the boys think it a mistake. It is kept in the well-basket like the kuzu sweets and sold on a leaf. Old customers ask for it first, and eat it slowly, and do not talk. It is the only sweet in the shop that is bought for the cold and not the sugar, and they are right to want it.
+
+  On the twenty-fifth the same boy dropped the basket a third time. He was sent down the rope as before, and came up with the basket, a cold pebble and a frog, and was in such good spirits that I could not scold him. The frog was put back. The pebble he has kept, and says it is lucky. The sweets in the basket were the coldest we have sold.
+
+  *Sixth month, last day.* Minazuki from before light until the evening, and the trays empty faster than the steamers fill them. The boys sleep on the shop floor where they sit. Tomorrow is autumn by the almanac, and the heat has not been told. Kiyo cut the last triangle and ate it herself, standing in the doorway, and nobody said a word.

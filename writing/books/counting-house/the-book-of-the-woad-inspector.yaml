@@ -1,0 +1,70 @@
+schema: 2
+id: the-book-of-the-woad-inspector
+kind: book
+status: draft
+title: "The Book of the Sworn Woad-Inspector of Erfurt, Who Spits"
+title_original: "Das Buch des geschworenen Waidbeschauers zu Erfurt"
+spine: "WAID"
+author: "Veit Pracht, sworn inspector of woad to the Council of Erfurt"
+date: { year: 1583, display: "Erfurt, 1583" }
+
+stratum: 0
+class: 3
+division: 30
+mark: PRA
+form: ""
+
+language: german
+rewrite_of: the-woad-merchants-accounts-of-erfurt
+physical:
+  dimensions_cm: [16, 10, 1.5]
+  mass_kg: 0.2
+  binding: "a small book in limp ochre-yellow leather tied with a leather thong, a cask stamped in blind on the front, written in a plain German hand; the leaves stained here and there with blue thumb-marks; WAID in black on the spine with an edition star, and the part numeral in roman on a small plate at the head of the spine"
+  cover: "A small, soft book in limp leather dyed the dull ochre-yellow of a woad-leaf before the air has got at it, creased at the fold, tied with a thin leather thong. Stamped in blind on the front, a single cask with three hoops. No arms of the town. Here and there on the leather and the page-edges, small blue thumb-marks, as if someone turned the leaves with a wet hand. WAID in black on the spine with a small star beside it, and a plate at its head for the part numeral."
+  condition: worn
+  colour: "ochre"
+
+length: excerpt
+effects: []
+yield: { read: 2, shelve: 1 }
+room: counting-house
+tells: [imprint-checks]
+
+text: |
+  *The book of Veit Pracht, sworn inspector of woad to the honourable Council of Erfurt, of the casks he has passed and the casks he has refused, and why, begun at Candlemas in the year 1583, the merchants having asked again what it is I do.*
+
+  They all ask about the spitting. It is neither magic nor manners. Good couched woad on a wet palm turns blue as the air gets at it, and spit is the wettest thing I carry. A cask that stays yellow on my hand has been couched short, or cut with something, and does not leave Erfurt.
+
+  I take my handful from the middle of the cask, with the long iron, and never from the top. The top of a cask is where a merchant keeps his hopes. Good crumb is dark and fine and dry, and smells foul in an honest way, of nine weeks’ heap. Bad crumb smells of a shorter time, and of somebody hoping.
+
+  Of the iron. It is a rod the length of my arm, hollow along one side like a spoon, made for me by the smith by the Fischmarkt, who has made six for the Council in forty years and says it is the only tool he makes that is meant to find things out. I keep it in a leather sleeve and oil it at Martinmas. The merchants say it is the longest thing in Erfurt except the tax.
+
+  ---
+
+  The merchants who try to get round me are few, and always the same few. One fills his casks good at the top and short below, and is surprised every year by the iron. One asks me to dinner on the day of inspection. I eat the dinner and refuse the cask, and he asks me again next year, which I take kindly.
+
+  Of my fee. The Council allows me a groschen the cask, paid by the merchant and entered by the clerk, and a man who takes more is no inspector. I have refused a goose, a cask of Rhine wine and a nephew’s place in my office, the last twice. The merchant said the nephew was a very good nephew. I said that was what made it so hard.
+
+  In the autumn one of the mills by the Gera, where the horse draws the great stone round its trough, put the last cutting in with the first and balled them together, to make the weight. It was yellow on my hand and stayed yellow. I refused nine casks of it. The miller said the leaves were the best in Thuringia. They were, some of them.
+
+  Of the cuttings. Woad is cut three times between Whitsun and Michaelmas, and the first cutting is the best, and the dyers pay for it, and the mills pretend the third is the first. I know the third by its leaf, which is coarse and pale at the edge, and by its crumb, which wants a longer heap than anyone gave it. A leaf may be argued over at the mill door, and often is. The crumb may not.
+
+  In Lent the Council sent me to Arnstadt, at its charge, to look at a cask the dyers there were quarrelling over, that had come out of Erfurt and gone blue before its time. It had been left a week in a damp cellar and had begun to turn again, as woad will, when it is not dry enough. I said so. Nobody was to blame but the cellar, and the cellar was the Arnstadt dyers’.
+
+  Of the sealing. I seal a passed cask with the Council’s red wax across the bung and down on to the staves, stamped with the town’s mark, so that it must be broken to be opened. A broken seal I enter against the carter, and the carter, who knows his road, enters it against the weather. Twice this year the wax has come off in the rain as a red smear, and I have sealed again, and not been thanked.
+
+  Of what I do not inspect. I do not inspect the dyer’s vat, nor the dyer’s opinion of the colour, though both are brought to me. I inspect the cask. A cask can be put on a cart and brought to me, and a vat cannot, and that is the whole of my trade and the reason I have it.
+
+  I have an apprentice, a lad of sixteen from the Brühl, who holds the ink and says nothing, and has learned in a year to tell the second cutting from the first by the smell alone. The merchants have begun to ask him. He tells them to ask me. He will do very well.
+
+  The year’s casks are counted at Martinmas and entered in the Council’s book, so many passed, so many refused, and the refused with their reasons. None this year was refused for being the wrong blue, which is the dyer’s concern and not mine. Most were refused for being short in the middle. I note it only because the Council reads the number and never the reason, and it is the reason I am paid for.
+
+  Hans Kessler, at the Woad-Ball by the Krämerbrücke, is the best merchant in the town, and the proudest, and his fingers are blue to the second knuckle. Woad is honest blue, he says, and Erfurt’s. I have never refused him a cask. My own hands are my own colour, because I wash at the trough after every cask. His, he says, would not come off if he did.
+
+  ---
+
+  His last casks of the year before were packed in the frost for Görlitz. I took my handful, and wet it, and there were grains in it that were blue before the air had asked them anything. Woad does not do that. Indigo does: the Indies stuff the Emperor has forbidden in the Empire, that the Nuremberg man whispers for at the inn.
+
+  He writes in his book, I am told, that he bought none. I believe him. A Portuguese factor at the Frankfurt fair gives away a cake of it more easily than he sells one, to a man he hopes will come back. There was not much in the casks: a little, crumbled in, by a man who had looked at it too long.
+
+  I sealed them. The blue was good, the best of the year, and the dyers of Görlitz wrote to say so. A fine would have cost Erfurt its best merchant, and the Council knows it, and has not asked me, and I have not said. The widow by the Gera has written to the Council about the smell again. They sent her letter to me, as if I could inspect a smell.

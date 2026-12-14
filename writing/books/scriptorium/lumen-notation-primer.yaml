@@ -1,0 +1,48 @@
+schema: 2
+id: lumen-notation-primer
+kind: book
+status: draft
+title: "Lumen Notation for Beginners"
+spine: "LUMEN NOTATION · FOR BEGINNERS"
+author: "Rotterdam Municipal Schools, Lumen Office"
+date: { year: 2144, display: "Rotterdam, 2144" }
+
+stratum: 3
+divergence: { year: 2031, point: "Light is taught to hold a pattern in a Rotterdam laboratory, and lumen engineering begins." }
+class: 4
+division: 30
+mark: LUM
+form: ""
+
+language: lumen-notation
+still: true
+physical:
+  dimensions_cm: [24, 19, 0.6]
+  mass_kg: 0.15
+  binding: "a slim school primer of light-holding paper, stapled with two brass-coloured staples into soft boards of pressed glass-fibre; its print once glowed, and now holds only a dull grey-blue sheen"
+  cover: "A thin, wide school primer with soft covers of slate-blue glass-fibre, slightly translucent at the edges. On the front, a cheerful drawing of a round lamp with a face, holding a stylus like a pencil, printed in a blue that must once have shone and has dulled to the grey-blue of a winter sky. A small square school label in the corner gives a class number and nothing else. The corners are bent, and someone has drawn a tiny star in the margin of the cover in ordinary ink."
+  condition: worn
+  colour: "slate blue, dulled"
+
+length: fragment
+yield: { read: 1, shelve: 1 }
+teaches: [scriptorium:four-inks]
+teaches_at: { "scriptorium:four-inks": 4 }
+puzzles: [scriptorium.four-inks]
+room: scriptorium
+tells: [anachronistic-material]
+
+text: |
+  **Lesson 1. What lumen ink is.** Lumen ink is the ink a page can see by. Ordinary ink sits on the page and waits for a lamp. Lumen ink is light that has been taught to hold still in the shape of a letter, so the page lights its own words, and you can read under the covers without getting caught.
+
+  **Lesson 2. Holding the stylus.** Lightly. The light goes where you look, not where you press.
+
+  **Lesson 3. Your first letter.** Look at the dot until it remembers you. Then draw the line.
+
+  **Lesson 4. Looking after your ink.** Lumen ink lives in its own well. Never pour it into a pot that has held black ink: it will learn the black and forget how to shine. Every ink wants its own well, and so does this one.
+
+  Well done! Now your page can see by itself.
+marginalia:
+  - hand: quist
+    after_paragraph: 3
+    text: "Lesson 3 is wrong. The dot does not remember you; you remember the dot. Every child in Rotterdam learns it wrong and writes perfectly."

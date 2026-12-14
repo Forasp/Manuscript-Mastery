@@ -1,0 +1,84 @@
+schema: 2
+id: the-beemster-reckoned-again
+kind: book
+status: draft
+title: "The Beemster Reckoned Again, in the Purmerend Morgen, by One Who Was Not Asked"
+title_original: "De Beemster opnieuw berekend"
+spine: "BEEMSTER"
+author: "Dirck Jacobsz Vrijman, sworn land-surveyor of Purmerend"
+date: { year: 1613, display: "Purmerend, 1613" }
+
+stratum: 0
+class: 3
+division: 40
+mark: VRI
+form: ""
+
+language: dutch
+rewrite_of: the-allotment-book-of-the-beemster
+physical:
+  dimensions_cm: [20, 14, 1.4]
+  mass_kg: 0.2
+  binding: "nineteen slim books in limp brown calf, a surveyor’s chain tooled in blind round each front as a border, a folded sheet of figures tucked into every volume; BEEMSTER in gilt on the spine with an edition star, and the part numeral in roman on a small plate at the head of the spine"
+  cover: "Soft, floppy brown calf, darkened at the edges by handling and creased across the middle where it has been carried folded in a coat. Round the front runs a border tooled without gilt, a surveyor’s chain of small oval links pressed into the leather, joined at the corners by little rings. A corner of folded paper, close-written with columns of figures, sticks out of the fore-edge. BEEMSTER in gilt on the spine, with a small gilt star."
+  condition: worn
+  colour: "brown"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: counting-house
+tells: [imprint-checks]
+
+text: |
+  *The Beemster reckoned again, in the Purmerend morgen, by me, Dirck Jacobsz Vrijman, sworn land-surveyor of Purmerend, with my own chain, in the summer after the lots were drawn: at nobody’s order, for the information of the buyers, and of Master Claes Pieterszoon Wijntjes, who will not want it.*
+
+  Of the measure. Master Wijntjes reckons the new land in the Rhineland morgen of six hundred roods, and will not hear of ours. He need not hear of it. Every farmer on the Beemster who sells his hay in Purmerend sells it by the Purmerend morgen, and every man who bought land of the participants will learn it at the hay-market, at his cost. I give both.
+
+  Of the chain. Mine is the old chain of the town, checked every spring against the town’s rod at the door of the town hall, and I walked it over the squares myself, with my son at the far end, from May to August. My son says he walked it. He did; but I held it straight, which is the part that is surveying.
+
+  ---
+
+  Of the lots. Master Wijntjes says the squares are equal and the lots within them unequal, the participants being of unequal purse. The squares are equal within a few roods, which I grant him handsomely. The lots are unequal otherwise than he wrote. Of those I walked, near one in five is larger or smaller than it was sold as, and two by more than a morgen.
+
+  The brewer at the sign of the Hen in the Warmoesstraat, who asked whether his land was dry, has a lot a third of a morgen larger than he paid for. I have not told him. A brewer who is told he has more land than he paid for will ask what else he has not been told, and that is a question for Master Wijntjes.
+
+  Of the year ten. Master Wijntjes writes that in the January of 1610 the sea came in at the dyke, and that the sea, as we learned in the year ten, keeps asking for it back. The sea asks for everything. It was not answered at the Purmer side, which is clay and held. It was answered on the north, on the stretch of the first dyke that the participants built of peat.
+
+  ---
+
+  I have dug into what is left of that stretch, by the breach, in three places, and set down what I found in a table, which is folded in. Peat to a man’s knee; over it, clay a hand deep, laid on to look like clay all through. Peat wetted through lifts off what it lies on. The sea did not want the lake back. It found the cheap stretch, as water does.
+
+  I have the reckoning of that stretch from a dyke-worker of Purmerend who was paid for it: so many days of peat-cutting, so few of clay. The saving to the participants was considerable, and it cost them two winters of pumping. I write this not to shame them. Several are my clients. I write it so that the new dyke is clay.
+
+  Of the ninth square. Master Wijntjes has entered the old fishermen’s punt as a lot of no morgen, belonging to no one. I have chained it: four ells and a half along the side, which is no morgen in either measure. For once I agree with him entirely. The farmer of the next lot has stood it against his barn and grows beans in it, which seems a fair use of no morgen.
+
+  ---
+
+  Of lots 40 and 41. The brothers who share a counting-house on the Herengracht drew them side by side, and Master Wijntjes entered the one as clay and the other as sand, and they have not spoken since. In the Purmerend morgen, by my chain and my spade, the two are not clay and sand but clay, and clay with sand beneath, and they differ by less than a rood.
+
+  I have written to both brothers. They have written back, to each other. I am told they were seen together at the Hen in the Warmoesstraat, and that the brewer, asked whether his land was dry, said it was larger than he had thought, which nobody had told him. A brewer hears everything in the end, across his own counter.
+
+  ---
+
+  Of the roads. Master Wijntjes has the roads laid out at a stated breadth, and so they were, at the time of the drawing. Since then every farmer has ploughed an inch into the verge, as a farmer will, and the roads are narrower by a hand at the Purmerend end than at the Edam end. I walked both with the chain and give the difference in a column, so that nobody may say the new land is straighter than it is.
+
+  Of the mills. The lake was emptied by mills, which stand along the ring-dyke each in the wind of the next, and Master Wijntjes counts forty-three and names their millers, which is fair. I count the same, and add that the third and the fourth from the Purmerend side stand a ditch’s width nearer the dyke than his map has them. The map is the handsomer for the error, since it spaces them evenly, and the wind does not mind.
+
+  Of the hay. The Purmerend hay-market sells by the load and the load is judged by eye, and a Beemster farmer who comes in with his cart will tell you his load is a morgen’s mowing. It is not. Of the lots I have walked, a morgen of the new clay gives a cart and a third in a good year, and I have set the weights down against the lots, so that a buyer may tell the farmer what his own land does.
+
+  ---
+
+  Of the posts. Each lot is marked at its corners by a post, and the posts were set by the participants’ own men with a plumb-line and a good deal of conversation. I have found nine posts out of true, and one that has walked. This last stood on the boundary between two farmers, one of whom said it had always stood there, and the other of whom said that was the trouble. I have set it back with the chain, and both have thanked me, which I mark as unusual.
+
+  Of the ditches. The ditches between the lots serve to drain and to divide, and a farmer will tell you they do the first, and a neighbour will tell you they do the second. A ditch that holds water in August is called a boundary, and one that holds it in March is called a nuisance, and the same ditch is both. I have measured them in March, when the truth is out.
+
+  Of the trees. Master Wijntjes has rows of trees planted along the roads, the better to please the eye, and the rows are good. They are planted too close to the ditches, and in ten years the roots will have the banks. I have put it in the margin of the map in a small hand, where he will not find it, and in the text in a large one, where he cannot miss it.
+
+  Of the cattle. A morgen of the new land is said to carry a cow, and so it will, in the summer. In the winter the cow stands in the barn and the morgen stands under water, and a man who counts his cows by his morgen has not been on the Beemster in February. I have asked three farmers, who each said two cows to a morgen in the summer, and each looked at the others as he said it.
+
+  Of my own fee. I was not asked, and so I am not paid, and that is as it should be: a surveyor who is paid by the party he measures is a surveyor in the party’s pocket. I take for the work a cheese of the new land from every farmer who wants a copy of my table, which at present is three cheeses and a promise. They are good cheeses, and the promise is better than Master Wijntjes’s own.
+
+  ---
+
+  The participants are content with Master Wijntjes, and his map is very handsome. Mine is folded into this book and hangs nowhere. But the brothers speak, and the new stretch on the north side is clay; and the widow’s son, whose lot is good clay as Wijntjes says, has a ditch where a pike once lay, which I have not chained, there being nothing in a pike to measure.

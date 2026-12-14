@@ -1,0 +1,98 @@
+{
+ "name": "SM_Bookcase_Scriptorium_2_Oversize",
+ "width": 1.614,
+ "height": 2.398,
+ "depth": 0.699,
+ "tris": 2484,
+ "opening": [
+  -0.433,
+  0.442
+ ],
+ "covers_oversize": true,
+ "rail_height": 2.05,
+ "rows": [
+  {
+   "row": 0,
+   "kind": "shelf",
+   "form": "f",
+   "clear": 0.445,
+   "depth": 0.5451,
+   "width": 0.8749,
+   "slot_pitch": 0.072,
+   "slots": 12,
+   "x0": -0.4334,
+   "z": 0.185,
+   "y": -0.5771
+  },
+  {
+   "row": 1,
+   "kind": "shelf",
+   "form": "f",
+   "clear": 0.445,
+   "depth": 0.5451,
+   "width": 0.8749,
+   "slot_pitch": 0.072,
+   "slots": 12,
+   "x0": -0.4334,
+   "z": 0.655,
+   "y": -0.5771
+  },
+  {
+   "row": 2,
+   "kind": "shelf",
+   "form": "t",
+   "clear": 0.245,
+   "depth": 0.5451,
+   "width": 0.8749,
+   "slot_pitch": 0.036,
+   "slots": 24,
+   "x0": -0.4334,
+   "z": 1.125,
+   "y": -0.5771
+  },
+  {
+   "row": 3,
+   "kind": "shelf",
+   "form": "t",
+   "clear": 0.245,
+   "depth": 0.5451,
+   "width": 0.8749,
+   "slot_pitch": 0.036,
+   "slots": 24,
+   "x0": -0.4334,
+   "z": 1.395,
+   "y": -0.5771
+  },
+  {
+   "row": 4,
+   "kind": "shelf",
+   "form": "t",
+   "clear": 0.245,
+   "depth": 0.5451,
+   "width": 0.8749,
+   "slot_pitch": 0.036,
+   "slots": 24,
+   "x0": -0.4334,
+   "z": 1.665,
+   "y": -0.5771
+  },
+  {
+   "row": 5,
+   "kind": "shelf",
+   "form": "t",
+   "clear": 0.245,
+   "depth": 0.5451,
+   "width": 0.8749,
+   "slot_pitch": 0.036,
+   "slots": 24,
+   "x0": -0.4334,
+   "z": 1.935,
+   "y": -0.5771
+  }
+ ],
+ "slots_total": 120,
+ "slots_per_m": 74.3,
+ "back_finished": true,
+ "carcass_depth": 0.557,
+ "collider_depth": 0.702
+}

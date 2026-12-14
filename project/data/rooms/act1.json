@@ -1,0 +1,1126 @@
+{
+  "room_rules": [
+    {
+      "id": "long-stair",
+      "name": "The Long Stair",
+      "roles": [
+        "storage",
+        "story"
+      ],
+      "unlock": {
+        "flag": "long-stair-open"
+      },
+      "unlock_text": "The Long Stair is open: cold air, and the wind in the tower."
+    },
+    {
+      "id": "map-gallery",
+      "name": "The Map Gallery",
+      "roles": [
+        "catalogue"
+      ],
+      "unlock": {
+        "flag": "stair-argued"
+      },
+      "unlock_text": "The top door of the stair opens on the Map Gallery."
+    },
+    {
+      "id": "chandlery",
+      "name": "The Chandlery",
+      "roles": [
+        "workshop"
+      ],
+      "unlock": {
+        "flag": "chandlery-sealed"
+      },
+      "unlock_text": "The draught is stopped. The Chandlery is open."
+    },
+    {
+      "id": "scriptorium",
+      "name": "The Scriptorium",
+      "roles": [
+        "workshop",
+        "study"
+      ],
+      "unlock": {
+        "flag": "scriptorium-open"
+      },
+      "unlock_text": "The Scriptorium is open: a high white room, and north light."
+    },
+    {
+      "id": "chronicle-stacks",
+      "name": "The Chronicle Stacks",
+      "roles": [
+        "catalogue",
+        "story"
+      ],
+      "unlock": {
+        "flag": "chronicle-open"
+      },
+      "unlock_text": "The Chronicle Stacks are open. Act II begins."
+    }
+  ],
+  "items": [
+    {
+      "id": "long-stair.spectacles",
+      "kind": "spectacles",
+      "name": "Tull's Spectacles",
+      "weight": 0.05,
+      "text": "Round wire spectacles, one arm mended with thread. Somebody has left them exactly where they were."
+    },
+    {
+      "id": "map-gallery.spyglass",
+      "kind": "spyglass",
+      "name": "A Brass Spyglass",
+      "weight": 0.6,
+      "text": "From the globe's stand. Its lens is good; the Lens Room will want it."
+    },
+    {
+      "id": "map-gallery.tulls-map",
+      "kind": "note",
+      "name": "Tull's Map of the House",
+      "weight": 0.05,
+      "text": "A floor plan in Tull's hand, folded small. Rooms you have not opened are drawn on it, some with question marks, one with a teapot."
+    },
+    {
+      "id": "scriptorium.ink-iron-gall",
+      "kind": "ink",
+      "name": "Iron-Gall Ink",
+      "weight": 0.3
+    },
+    {
+      "id": "scriptorium.ink-cuttlefish",
+      "kind": "ink",
+      "name": "World-Sea Cuttlefish Ink",
+      "weight": 0.3,
+      "text": "Brown-black, with a smell of the sea. From the Bindery's shelf of inks nobody makes."
+    },
+    {
+      "id": "scriptorium.ink-oak-copper",
+      "kind": "ink",
+      "name": "Tuscan Oak-and-Copper Ink",
+      "weight": 0.3
+    },
+    {
+      "id": "scriptorium.ink-lumen",
+      "kind": "ink",
+      "name": "Lumen Ink",
+      "weight": 0.3,
+      "text": "It glows faintly in the bottle, as if it were reading."
+    }
+  ],
+  "uses": [
+    {
+      "id": "open:vestibule-longstair",
+      "needs": {
+        "all": [
+          {
+            "light": "East Lobby Lamp",
+            "is": "on"
+          },
+          {
+            "room": "vestibule",
+            "restored_at_least": 50
+          }
+        ]
+      },
+      "refuse": "The corridor beyond the east lobby is dark. Kindle its lamp first.",
+      "cost": {
+        "pamor": 2
+      },
+      "text": "The Long Stair's door opens on cold air and the sound of wind.",
+      "effects": [
+        {
+          "flag": "long-stair-open"
+        }
+      ]
+    },
+    {
+      "id": "open:bindery-chandlery",
+      "needs": {
+        "all": [
+          {
+            "knows": "kindle"
+          },
+          {
+            "room": "bindery",
+            "restored_at_least": 50
+          }
+        ]
+      },
+      "refuse": "A draught at the back door puts out every flame. Its cracks want sealing with wax, and the passage a light.",
+      "cost": {
+        "wax": 1
+      },
+      "text": "You work wax into the cracks and Kindle the passage. The flame stands up straight.",
+      "effects": [
+        {
+          "flag": "chandlery-sealed"
+        }
+      ]
+    },
+    {
+      "id": "open:reading-scriptorium",
+      "needs": {
+        "all": [
+          {
+            "ledger": "renown",
+            "at_least": 2
+          },
+          {
+            "room": "reading-room",
+            "restored_at_least": 50
+          }
+        ]
+      },
+      "refuse": "The back stair's door does not know you yet (renown 2).",
+      "cost": {
+        "pamor": 3
+      },
+      "text": "The door at the head of the back stair opens on white light.",
+      "effects": [
+        {
+          "flag": "scriptorium-open"
+        }
+      ]
+    },
+    {
+      "id": "open:longstair-chronicle",
+      "needs": {
+        "all": [
+          {
+            "room": "vestibule",
+            "restored_at_least": 50
+          },
+          {
+            "room": "reading-room",
+            "restored_at_least": 50
+          },
+          {
+            "room": "bindery",
+            "restored_at_least": 50
+          },
+          {
+            "room": "long-stair",
+            "restored_at_least": 50
+          },
+          {
+            "room": "map-gallery",
+            "restored_at_least": 50
+          },
+          {
+            "room": "chandlery",
+            "restored_at_least": 50
+          },
+          {
+            "room": "scriptorium",
+            "restored_at_least": 50
+          }
+        ]
+      },
+      "refuse": "The landing door is heavy with something like patience. Every room so far wants to be at least half itself again.",
+      "cost": {
+        "pamor": 4
+      },
+      "text": "The landing door opens on stacks that go up out of sight.",
+      "effects": [
+        {
+          "flag": "chronicle-open"
+        }
+      ]
+    },
+    {
+      "id": "long-stair.seventh-step",
+      "limit": 1,
+      "text": "You lift the seventh step by its front edge. Tull's hidey-hole: a tin of tea gone to dust, and a spare strap for a satchel.",
+      "effects": [
+        {
+          "flag": "seventh-step"
+        }
+      ]
+    },
+    {
+      "id": "long-stair.case-upright",
+      "limit": 1,
+      "needs": {
+        "all": [
+          {
+            "slot": "Toppled Case 1",
+            "is": "empty"
+          },
+          {
+            "slot": "Toppled Case 2",
+            "is": "empty"
+          },
+          {
+            "slot": "Toppled Case 3",
+            "is": "empty"
+          },
+          {
+            "slot": "Toppled Case 4",
+            "is": "empty"
+          },
+          {
+            "slot": "Toppled Case 5",
+            "is": "empty"
+          },
+          {
+            "slot": "Toppled Case 6",
+            "is": "empty"
+          }
+        ]
+      },
+      "refuse": "EMPTY BEFORE MOVING, says the card nailed to it. It is crammed with books, and as heavy as a cart-horse.",
+      "text": "Empty, it is only heavy. You lever the case back onto its feet, and the way up is clear.",
+      "effects": [
+        {
+          "deactivate": "Toppled Case"
+        },
+        {
+          "activate": "Landing Case (upright)"
+        },
+        {
+          "flag": "stair-clear"
+        }
+      ]
+    },
+    {
+      "id": "bindery.drying-lines",
+      "limit": 2,
+      "text": "A cake of beeswax from the drying lines.",
+      "effects": [
+        {
+          "grant": {
+            "wax": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "chandlery.wicks",
+      "limit": 4,
+      "text": "A hank of wicks from the rack.",
+      "effects": [
+        {
+          "grant": {
+            "wick": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "chandlery.wax",
+      "limit": 4,
+      "text": "You prise a cake of old wax off the vat's rim.",
+      "effects": [
+        {
+          "grant": {
+            "wax": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "chandlery.good-spares",
+      "limit": 1,
+      "needs": {
+        "light": "Mould Shelf Brazier",
+        "is": "on"
+      },
+      "refuse": "The good spares are set fast in old wax. The mould would want warming.",
+      "text": "The wax gives. Four keeper's candles come out of the mould whole.",
+      "effects": [
+        {
+          "grant": {
+            "candle": 4
+          }
+        },
+        {
+          "flag": "good-spares"
+        }
+      ]
+    },
+    {
+      "id": "chandlery.tree-0",
+      "limit": 1,
+      "needs": {
+        "flag": "candles"
+      },
+      "cost": {
+        "candle": 1
+      },
+      "refuse": "A holder for a candle of this world's wax. You have not dipped one yet.",
+      "text": "Beeswax: it burns the colour beeswax burns.",
+      "effects": [
+        {
+          "light": "Candle Tree 0"
+        }
+      ]
+    },
+    {
+      "id": "chandlery.tree-I",
+      "limit": 1,
+      "needs": {
+        "all": [
+          {
+            "flag": "candles"
+          },
+          {
+            "read": "wax-of-the-first-bees"
+          }
+        ]
+      },
+      "cost": {
+        "candle": 1
+      },
+      "refuse": "The second holder is for a Legendary wax. Somebody wrote about it.",
+      "text": "The first bees' wax burns gold.",
+      "effects": [
+        {
+          "light": "Candle Tree I"
+        }
+      ]
+    },
+    {
+      "id": "chandlery.tree-II",
+      "limit": 1,
+      "needs": {
+        "all": [
+          {
+            "flag": "candles"
+          },
+          {
+            "any": [
+              {
+                "read": "of-sparks"
+              },
+              {
+                "holding": "hearth-hall.solingen-tallow"
+              }
+            ]
+          }
+        ]
+      },
+      "cost": {
+        "candle": 1
+      },
+      "refuse": "The third holder is for a Divergent tallow, from a world that kept the sword.",
+      "text": "Solingen tallow burns a steady blue-green.",
+      "effects": [
+        {
+          "light": "Candle Tree II"
+        }
+      ]
+    },
+    {
+      "id": "chandlery.tree-III",
+      "limit": 1,
+      "needs": {
+        "all": [
+          {
+            "flag": "candles"
+          },
+          {
+            "read": "lumen-wick-specification"
+          }
+        ]
+      },
+      "cost": {
+        "candle": 1
+      },
+      "refuse": "The fourth holder is for a wick from a Projected world. Its specification is somewhere here.",
+      "text": "Lampsilk burns cobalt.",
+      "effects": [
+        {
+          "light": "Candle Tree III"
+        }
+      ]
+    },
+    {
+      "id": "scriptorium.ink-cupboard",
+      "limit": 1,
+      "text": "Two pots of iron-gall from the cupboard, thick but good.",
+      "effects": [
+        {
+          "grant": {
+            "ink": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "scriptorium.card-box",
+      "limit": 1,
+      "text": "A blank key-card from the box.",
+      "effects": [
+        {
+          "grant": {
+            "key_card": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "scriptorium.fourth-seat",
+      "limit": 1,
+      "text": "You sit at the fourth seat. For a moment a fair copy of you sits at the next stool, writes one line, and is gathered back.",
+      "effects": [
+        {
+          "activate": "Green Note on the Desk"
+        },
+        {
+          "flag": "fourth-seat"
+        }
+      ]
+    },
+    {
+      "id": "chronicle-stacks.chair-drawer",
+      "limit": 1,
+      "text": "Flett's pencil stub, and a spool of green thread.",
+      "effects": [
+        {
+          "grant": {
+            "binding_thread": 1
+          }
+        },
+        {
+          "flag": "chair-drawer"
+        }
+      ]
+    }
+  ],
+  "recipes": [
+    {
+      "id": "chandlery.candle",
+      "station": "chandlery",
+      "needs": {
+        "all": [
+          {
+            "knows": "recipe-candle"
+          },
+          {
+            "light": "Vat Fire",
+            "is": "on"
+          }
+        ]
+      },
+      "refuse": "The vat is cold, or you do not know the dipping yet. The Chandler's Year would say.",
+      "cost": {
+        "wax": 1,
+        "wick": 1
+      },
+      "text": "One measure of wax, one wick, dipped and hung to cool: a candle.",
+      "effects": [
+        {
+          "grant": {
+            "candle": 1
+          }
+        },
+        {
+          "flag": "candles"
+        }
+      ]
+    },
+    {
+      "id": "scriptorium.copy-key",
+      "station": "scriptorium",
+      "needs": {
+        "all": [
+          {
+            "read": "a-copybook-of-hands"
+          },
+          {
+            "not": {
+              "flag": "press-open"
+            }
+          }
+        ]
+      },
+      "refuse": "You have nothing to copy a key from. One of the copybooks has a plate of wards.",
+      "cost": {
+        "ink": 1,
+        "key_card": 1
+      },
+      "text": "In iron ink on a blank card, ward by ward: a key that is a drawing of a key.",
+      "effects": [
+        {
+          "deactivate": "Press Door (locked)"
+        },
+        {
+          "activate": "Press Door (open)"
+        },
+        {
+          "flag": "press-open"
+        },
+        {
+          "grant": {
+            "key_card": 3
+          }
+        },
+        {
+          "flag": "cipher-card"
+        }
+      ]
+    },
+    {
+      "id": "scriptorium.oak-copper",
+      "station": "scriptorium",
+      "needs": {
+        "all": [
+          {
+            "read": "etruscan-grammar"
+          },
+          {
+            "not": {
+              "flag": "oak-copper"
+            }
+          }
+        ]
+      },
+      "refuse": "The Tuscan ink is named somewhere, in a grammar's colophon.",
+      "cost": {
+        "ink": 1
+      },
+      "text": "Oak gall and copper filings in the iron-gall: the ink goes the brown of old Volterra.",
+      "effects": [
+        {
+          "activate": "Tuscan Oak-and-Copper Ink"
+        },
+        {
+          "flag": "oak-copper"
+        }
+      ]
+    }
+  ],
+  "doors": [
+    {
+      "id": "long-stair.flight-1",
+      "kind": "portal",
+      "a": {
+        "room": "long-stair",
+        "at": "flight-1-foot"
+      },
+      "b": {
+        "room": "long-stair",
+        "at": "flight-1-head"
+      }
+    },
+    {
+      "id": "long-stair.flight-2",
+      "kind": "portal",
+      "lock": {
+        "flag": "stair-clear"
+      },
+      "a": {
+        "room": "long-stair",
+        "at": "flight-2-foot"
+      },
+      "b": {
+        "room": "long-stair",
+        "at": "flight-2-head"
+      }
+    },
+    {
+      "id": "long-stair.flight-3",
+      "kind": "portal",
+      "a": {
+        "room": "long-stair",
+        "at": "flight-3-foot"
+      },
+      "b": {
+        "room": "long-stair",
+        "at": "flight-3-head"
+      }
+    },
+    {
+      "id": "long-stair.flight-4",
+      "kind": "portal",
+      "a": {
+        "room": "long-stair",
+        "at": "flight-4-foot"
+      },
+      "b": {
+        "room": "long-stair",
+        "at": "flight-4-head"
+      }
+    },
+    {
+      "id": "map-gallery.loft-ladder",
+      "kind": "portal",
+      "a": {
+        "room": "map-gallery",
+        "at": "loft-ladder-foot"
+      },
+      "b": {
+        "room": "map-gallery",
+        "at": "loft-ladder-top"
+      }
+    },
+    {
+      "id": "chandlery.loft-ladder",
+      "kind": "portal",
+      "a": {
+        "room": "chandlery",
+        "at": "loft-ladder-foot"
+      },
+      "b": {
+        "room": "chandlery",
+        "at": "loft-ladder-top"
+      }
+    }
+  ],
+  "puzzles": [
+    {
+      "id": "long-stair.toppled-case",
+      "hints": [
+        "long-stair:empty-case-first",
+        "spell:hoist"
+      ],
+      "tier": "explicit",
+      "room": "long-stair",
+      "prompt_object": "Toppled Case",
+      "prompt": "A bookcase lies across the stair. A card is nailed to it: EMPTY BEFORE MOVING.",
+      "solved_text": "The way up is clear.",
+      "when": {
+        "flag": "stair-clear"
+      },
+      "effects": [
+        {
+          "grant": {
+            "teja": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "long-stair.seventh-step",
+      "hints": [
+        "long-stair:seventh-step-loose"
+      ],
+      "tier": "hinted",
+      "room": "long-stair",
+      "prompt_object": "The Seventh Step",
+      "prompt": "Spectacles on the seventh step, and the step rocks underfoot.",
+      "solved_text": "Tull's hidey-hole. Somebody found his spectacles, and left them where they were.",
+      "when": {
+        "flag": "seventh-step"
+      },
+      "effects": [
+        {
+          "grant": {
+            "teja": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "long-stair.stair-of-argument",
+      "tier": "silent",
+      "room": "long-stair",
+      "when": {
+        "all": [
+          {
+            "run": "long-stair.landing-1.0",
+            "is": "complete"
+          },
+          {
+            "run": "long-stair.landing-2.I",
+            "is": "complete"
+          },
+          {
+            "run": "long-stair.landing-2.III",
+            "is": "complete"
+          },
+          {
+            "run": "long-stair.landing-3.0",
+            "is": "complete"
+          },
+          {
+            "run": "long-stair.landing-3.I",
+            "is": "complete"
+          },
+          {
+            "run": "long-stair.landing-3.III",
+            "is": "complete"
+          },
+          {
+            "run": "long-stair.landing-4.0",
+            "is": "complete"
+          },
+          {
+            "run": "long-stair.landing-4.II",
+            "is": "complete"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "flag": "stair-argued"
+        },
+        {
+          "activate": "Stair Windows (bright)"
+        },
+        {
+          "grant": {
+            "teja": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "map-gallery.globe-date",
+      "hints": [
+        "map-gallery:globe-year",
+        "map-gallery:globe-wheels"
+      ],
+      "tier": "explicit",
+      "room": "map-gallery",
+      "prompt_object": "Great Globe",
+      "prompt": "A brass plate at the globe's foot: SET ME TO THE YEAR MY WORLD TURNED. A 1 is engraved before three date wheels.",
+      "solved_text": "One, six, one, one. The stand's panel swings open.",
+      "when": {
+        "wheels": "map-gallery.globe"
+      },
+      "effects": [
+        {
+          "activate": "A Brass Spyglass"
+        },
+        {
+          "grant": {
+            "pamor": 2
+          }
+        },
+        {
+          "flag": "globe-set"
+        }
+      ]
+    },
+    {
+      "id": "map-gallery.drawer-four",
+      "hints": [
+        "map-gallery:drawer-four"
+      ],
+      "tier": "hinted",
+      "room": "map-gallery",
+      "prompt_object": "Plan Chest",
+      "prompt": "Drawer four will not close. A green note on the chest: Drawer four sticks. It isn't the drawer.",
+      "solved_text": "The drawer slides home. Behind it, folded small: Tull's map of the house.",
+      "when": {
+        "shelved": "a-chart-of-the-drowned-coast"
+      },
+      "effects": [
+        {
+          "deactivate": "Drawer Four (stuck)"
+        },
+        {
+          "activate": "Tull's Map of the House"
+        },
+        {
+          "grant": {
+            "teja": 2
+          }
+        },
+        {
+          "flag": "tulls-map"
+        }
+      ]
+    },
+    {
+      "id": "map-gallery.one-coast",
+      "tier": "silent",
+      "room": "map-gallery",
+      "when": {
+        "run": "map-gallery.chart-rail",
+        "is": "complete"
+      },
+      "effects": [
+        {
+          "light": "Selvar Light"
+        },
+        {
+          "activate": "Rail Card (pencil)"
+        },
+        {
+          "flag": "one-coast"
+        },
+        {
+          "grant": {
+            "teja": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "chandlery.dipping-rack",
+      "hints": [
+        "recipe:candle"
+      ],
+      "tier": "explicit",
+      "room": "chandlery",
+      "prompt_object": "Dipping Rack",
+      "prompt": "Vats of cold wax and a rack of hanging wicks. The Chandler's Year would tell you how.",
+      "solved_text": "Your first candle, still soft at the tip.",
+      "when": {
+        "flag": "candles"
+      },
+      "effects": [
+        {
+          "grant": {
+            "teja": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "chandlery.good-spares",
+      "hints": [
+        "chandlery:good-spares"
+      ],
+      "tier": "hinted",
+      "room": "chandlery",
+      "prompt_object": "Candle Mould",
+      "prompt": "A mould labelled in green: the good spares, don't. Stuck fast in old wax.",
+      "solved_text": "The good spares. Pencil beneath the label: I didn't.",
+      "when": {
+        "flag": "good-spares"
+      },
+      "effects": [
+        {
+          "grant": {
+            "teja": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "chandlery.four-flames",
+      "tier": "silent",
+      "room": "chandlery",
+      "when": {
+        "all": [
+          {
+            "light": "Candle Tree 0",
+            "is": "on"
+          },
+          {
+            "light": "Candle Tree I",
+            "is": "on"
+          },
+          {
+            "light": "Candle Tree II",
+            "is": "on"
+          },
+          {
+            "light": "Candle Tree III",
+            "is": "on"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "flag": "four-flames"
+        },
+        {
+          "grant": {
+            "teja": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "chandlery.hearth",
+      "tier": "silent",
+      "room": "chandlery",
+      "when": {
+        "room": "chandlery",
+        "restored_at_least": 100
+      },
+      "effects": [
+        {
+          "light": "Chandlery Hearth"
+        }
+      ]
+    },
+    {
+      "id": "scriptorium.damaged-key",
+      "hints": [
+        "scriptorium:copy-the-key"
+      ],
+      "tier": "explicit",
+      "room": "scriptorium",
+      "prompt_object": "Press Door (locked)",
+      "prompt": "A press with a keyhole drawn on its door, as if somebody meant to come back with a key.",
+      "solved_text": "The drawn key turns in the drawn keyhole.",
+      "when": {
+        "flag": "press-open"
+      },
+      "effects": [
+        {
+          "grant": {
+            "teja": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "scriptorium.fourth-seat",
+      "hints": [
+        "scriptorium:fourth-seat"
+      ],
+      "tier": "hinted",
+      "room": "scriptorium",
+      "prompt_object": "Fourth Seat",
+      "prompt": "Four seats at the long desk. Three are pushed back; one is tucked in.",
+      "solved_text": "A green note on the desk: Take a copy if you're tired. The house allows three.",
+      "when": {
+        "flag": "fourth-seat"
+      },
+      "effects": [
+        {
+          "grant": {
+            "teja": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "scriptorium.four-inks",
+      "tier": "silent",
+      "room": "scriptorium",
+      "when": {
+        "all": [
+          {
+            "slot": "Ink Well 0",
+            "is": "correct"
+          },
+          {
+            "slot": "Ink Well I",
+            "is": "correct"
+          },
+          {
+            "slot": "Ink Well II",
+            "is": "correct"
+          },
+          {
+            "slot": "Ink Well III",
+            "is": "correct"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "flag": "never-dry"
+        },
+        {
+          "grant": {
+            "ink": 4,
+            "teja": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "chronicle-stacks.the-cage",
+      "hints": [
+        "chronicle-stacks:cage-call-number"
+      ],
+      "tier": "explicit",
+      "room": "chronicle-stacks",
+      "prompt_object": "The Cage",
+      "prompt": "Four lock wheels and a brass plate: OPENS TO ITS OWN CALL NUMBER. The label says Correspondence (9.47).",
+      "solved_text": "Nought, nine, four, seven. The cage door swings in.",
+      "when": {
+        "wheels": "chronicle-stacks.cage"
+      },
+      "effects": [
+        {
+          "deactivate": "Cage Door"
+        },
+        {
+          "activate": "Letters to the Keeper Who Writes in Green, II"
+        },
+        {
+          "activate": "Letters to the Keeper Who Writes in Green, III"
+        },
+        {
+          "activate": "Letters to the Keeper Who Writes in Green, IV"
+        },
+        {
+          "activate": "Letters to the Keeper Who Writes in Green, V"
+        },
+        {
+          "activate": "Letters to the Keeper Who Writes in Green, VI"
+        },
+        {
+          "flag": "cage-open"
+        }
+      ]
+    },
+    {
+      "id": "chronicle-stacks.the-bundle",
+      "hints": [
+        "chronicle-stacks:cage-call-number"
+      ],
+      "tier": "hinted",
+      "room": "chronicle-stacks",
+      "prompt_object": "Reading Chair",
+      "prompt": "A letter in a blue wrapper on the chair, tied with green thread and set down carefully.",
+      "solved_text": "I keep the rest where the Order would put them, under my own mark.",
+      "when": {
+        "read": "flett-letters-1"
+      },
+      "effects": [
+        {
+          "flag": "letters-begun"
+        },
+        {
+          "grant": {
+            "teja": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "chronicle-stacks.letters-in-order",
+      "tier": "silent",
+      "room": "chronicle-stacks",
+      "when": {
+        "run": "chronicle-stacks.cage",
+        "is": "complete"
+      },
+      "effects": [
+        {
+          "light": "Cage Lamp"
+        },
+        {
+          "activate": "Pencil Note on the Chair Arm"
+        },
+        {
+          "flag": "letters-in-order"
+        }
+      ]
+    },
+    {
+      "id": "chronicle-stacks.lamps",
+      "tier": "silent",
+      "room": "chronicle-stacks",
+      "when": {
+        "room": "chronicle-stacks",
+        "restored_at_least": 100
+      },
+      "effects": [
+        {
+          "light": "Stacks Lamp 1"
+        },
+        {
+          "light": "Stacks Lamp 2"
+        },
+        {
+          "light": "Stacks Lamp 3"
+        },
+        {
+          "light": "Stacks Lamp 4"
+        }
+      ]
+    }
+  ]
+}

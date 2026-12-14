@@ -1,0 +1,87 @@
+schema: 2
+id: the-road-from-paris-to-lyon
+kind: book
+status: draft
+title: "The Road from Paris to Lyon, with the Directions for Each Stage"
+title_original: "La Route de Paris à Lyon, avec les directions pour chaque poste"
+spine: "ROUTE DE LYON"
+author: "The Office of the Post Roads, Paris"
+date: { year: 1799, display: "Paris, 1799" }
+
+stratum: 4
+class: 9
+division: 70
+mark: ROA
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [17, 9, 1]
+  mass_kg: 0.12
+  binding: "a narrow road-book in the regulation dark blue cloth over thin boards, made to go in a coat's side pocket; a brass compass-rose riveted to the front board with its north-east-by-north point picked out; ROUTE DE LYON in small gilt capitals on the spine; the spine faintly magnetic, iron filings feathered along it; the part number in arabic on a small plate at the head of the spine"
+  cover: "A long, narrow road-book in dark blue cloth, bowed a little from riding in a coat pocket, the cloth rubbed through to the board at the top corner. A small brass compass-rose is riveted to the front board, its north-east-by-north point picked out bright. ROUTE DE LYON in small gilt capitals down the spine. Iron filings have feathered along the spine in a fine grey fern."
+  condition: worn
+  colour: "dark blue"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: possesses
+    trigger: carry
+    ends: counter:quell
+    note: "It would like you to sit facing forward and look at the view it has picked. Quelled, it is a road-book."
+yield: { read: 2, shelve: 1 }
+room: lodestone-stack
+found_in: memory-theatre
+tells: [possesses]
+
+text: |
+  # Paris to Lyon, by Stages
+
+  *Read aloud by the guard at each change of horses.*
+
+  *Before the coach starts.* The guard will read each stage as it comes, and the passengers will attend. Give your name to the clerk of the office, and have your ticket in your left hand. Do not ask where you are to sit; it is written, and it will be read to you. The Office of the Post Roads thanks you for your patience.
+
+  **Paris.** Take your seats at six, facing forward.
+
+  **Of the luggage.** Carry nothing in the coach that is not asked for. Your box goes on the roof, your bag under the seat, and your hat on your knee. Hand them up in the order of the seats, and thank the man who takes them. You will find that you want nothing on the road that is not provided.
+
+  **Villeneuve-Saint-Georges.** The first change of horses. Look from the right window at the river, and name it aloud for the children: the Seine. Eat the bread you were given at the gate, and do not drop the crumbs. Brush your knees, and face forward. The guard thanks you.
+
+  **Fontainebleau.** Look from the left window at the forest while it lasts.
+
+  **Pont-sur-Yonne.** The horses are changed here, and the passengers may stand on the road for the space of five minutes. Stretch the left arm, then the right. Look up at the bridge, and then look down at your boots. Take your seats again, facing forward. Good.
+
+  **Sens.** Now speak to the gentleman opposite, of the roads.
+
+  **Villeneuve-sur-Yonne.** The road runs beside the water. Look from the left window at the river, and say nothing for a mile. Then the gentleman opposite may speak of the road he has come by, and you may answer him, once.
+
+  **Joigny.** Sup at eight. Sleep at ten. Good.
+
+  **At every change.** The guard will read the next stage, and the passengers will attend. Do not stand, unless the guard says stand. If a child cries, it is a sign that the child is tired, and the mother will see to it. Say good evening to the ostler, and sit.
+
+  **Auxerre.** The right window: the river, as far as the bridge.
+
+  **Vermenton.** Take a glass of water standing, and give back the glass. Do not ask the name of the stream. Look from the right window at the poplars, and count them if you like; there are a great many. Then take your seat, and face forward.
+
+  **Avallon.** Dine at noon. Praise the bread to your neighbour.
+
+  **Saulieu.** Sleep at ten. Do not talk in the passage.
+
+  **Of the beds.** The inn will have the beds made, and the beds will bear the numbers of the seats. Sleep in the bed that bears your number, and no other. Say good night to whoever shares the room, and set your boots where the boy will find them. Rise at five, and be at the coach by six.
+
+  **Arnay-le-Duc.** Be silent through the hills. The horses are working.
+
+  **The côte.** The left window: the vines. Nod to the growers.
+
+  **Chagny.** Change horses. Face forward again.
+
+  **Chalon-sur-Saône.** Leave the coach for the boat. Thank the postilion.
+
+  **The boat.** The boat has benches in two rows, and each bench bears the numbers of the seats. Sit in the order given, and do not change your place for the view. The river carries the boat, and the boat carries you. Fold your hands, and look at the bank on the side you are told.
+
+  **Tournus.** The boat lies close under the bank. Look at the abbey tower from the deck, on the right hand, and nod to it once, as to a neighbour. Do not point. The tower will be there when you have passed, and you may look back at it while you count twenty.
+
+  **Mâcon.** Sit on the deck in the order given. Watch the bank.
+
+  **Lyon.** Go ashore in turn. The Office of the Post Roads thanks you.

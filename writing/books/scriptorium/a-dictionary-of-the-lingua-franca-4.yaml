@@ -1,0 +1,76 @@
+schema: 2
+id: a-dictionary-of-the-lingua-franca-4
+kind: book
+status: draft
+title: "A Dictionary of the Lingua Franca of the Ports, with Phrases for Captains and Merchants, Part IV"
+title_original: "Dictionnaire de la langue franque des Échelles, avec des phrases pour les capitaines et les négociants"
+spine: "CASTAGNE · LINGUA FRANCA"
+author: "Honoré Castagne, dragoman to the consulate of France at Tunis"
+date: { year: 1788, display: "Marseille, 1788" }
+
+stratum: 0
+class: 4
+division: 20
+mark: CAS
+form: q
+
+language: french
+physical:
+  dimensions_cm: [25, 19, 1.8]
+  mass_kg: 0.5
+  binding: "a quarto, the last of four, in sea-stained blue paper boards with a back of rough undyed sheep, a small engraved anchor on the title-page and again on the last leaf above the printer’s name; CASTAGNE · LINGUA FRANCA on a paper label, and the volume numeral (IV.1 to IV.19) in roman on a plate at the head of the spine"
+  cover: "Thin boards covered in blue paper the colour of a harbour at noon, faded and tide-marked with dried salt, the label on the spine half lifted at one corner and curling. The back is rough grey-white sheepskin. A paper label on the spine, printed in black: CASTAGNE · LINGUA FRANCA. This one is a little thicker than its fellows, and a folded sheet of shipping prices, gone brown, is tucked inside the back board. A plate at the head carries the volume numeral."
+  condition: worn
+  colour: "harbour blue"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: a-dictionary-of-the-lingua-franca, index: 4, of: 4 }
+room: scriptorium
+tells: [imprint-checks]
+
+text: |
+  **S.** **Sabir**, *to know*, from the Spanish; and from it some call the whole tongue *sabir*, as though it were nothing but knowing. **Ti sabir?** *Do you know?* **Mi non sabir**, *I do not know*: the answer of every lighterman to every question about a missing bale.
+
+  **Sensal**, *a broker*, from the Arabic *simsar*, whence also the Italian *sensale*. No bargain on the coast is made without one, and none is made by him: he stands between two men who wish to agree and charges them both for the distance. **Scirocco**, *the south-east wind*, hot, out of the desert, and blamed for everything.
+
+  **Sciabecco**, *a xebec*, the long, low, three-masted vessel of the Algerine and Tunisian corsairs, which outsails everything on the coast and is spoken of with proportionate respect. **Schiavo**, *your servant*, the greeting of a Venetian, who says it to everybody and means it to nobody, and a man at Tunis learns to hear it as courtesy and not as an offer. **Scala**, *a landing-place*, whence every port of the Levant is an *Échelle* to the French, as a ladder is the way up from the water. **Mi andar scala** means only that I am going ashore.
+
+  **Signor**, *sir*, *master*; **signor mio**, a form that every party to a bargain uses of every other, with a different intention in each mouth. **Sera**, *evening*, and **bona sera**, which is said on the quay at four in the afternoon in winter and at ten at night in summer, so that no one can say when a dragoman’s day has ended. **Sol**, *the sun*, and **sol levar**, *sunrise*, the hour at which every bargain is to be concluded and none is.
+
+  **Soldo**, *a penny*, the small coin of the coast, and the origin of the soldier, who is paid in them and spends them in the same afternoon. **Sporco**, *dirty*, said of water, of a bill of lading and of a rival, in that order of gravity. **Spiaggia**, *a beach*, *a shore*, where a vessel is hauled up for the winter and a crew is hauled up for the spring.
+
+  **Star**, *to be*, *to stay*. **Come star?** *How are you?* **Star bono**, *I am well*: the reply expected whatever the truth, as at home. **T.** **Tenir**, *to have*, *to hold*. **Mi tenir mucho roba**, *I have a great deal of goods*, which is either a boast or a complaint, according to the market.
+
+  **Testa**, *the head*, and so the master of a vessel, **testa di nave**: the one man aboard who is blamed for the wind. **Tabacco**, *tobacco*, which the whole coast smokes in pipes a yard long, and which a dragoman must accept as a courtesy and refuse as a gift, with the same hand and in the same breath. **Tempo**, *time*, *weather*: one word, as in the French, and as exact. **Terra**, *land*, said by a sailor with a sigh and by a merchant with a calculation.
+
+  **Tramontana**, *the north wind*, from over the mountains, and the clear cold days that come with it. **Tartana**, *a tartane*, the small lateen vessel of our coast, which goes anywhere, carries anything and is mistaken for nobody’s, so that every nation stops her. **Tutto finito**, *all done*, *it is finished*.
+
+  **Turcimanno**, *an interpreter*, from the Arabic *turjuman*, whence our own *truchement* and, at the consulates, *dragoman*. I note the word with some feeling, since it is mine, and every merchant of the coast has used it of me in at least three of its senses. **Turbante**, *a turban*, the most reliable guide to a man’s rank and the least reliable to his honesty. **Tutto bono**, *all is well*, which a captain says at the harbour mouth and means at the quay.
+
+  ---
+
+  **V.** **Venir**, *to come*. **Volir**, *to want*. **Vento**, *the wind*: the first thing a master asks after in any port, and the last thing he believes. **Z.** **Zecchino**, *a sequin*, the gold coin of Venice, good in every port of the coast and taken in each at a different rate. That is the end of the words.
+
+  *Phrases for Captains and Merchants*, as they are said on every quay from Tunis to Smyrna, with what each one costs.
+
+  *For a cargo.* **Quanto?** *How much?* — **Cento piastra.** *A hundred piastres.* — **Mucho caro. Questo roba bagnato.** *Very dear. These goods are wet.* — **Non bagnato. Star sudar.** *Not wet. They are sweating.* (Here the broker smiles. Pay ninety, and remark that the goods will dry.)
+
+  *For a quarantine.* **Quanto giorni contumacia?** *How many days of quarantine?* — **Quaranta.** *Forty.* — **Ma patente netta!** *But the bill is clean!* — **Quaranta.** (There is no further phrase. I have looked for one since I came to Tunis.)
+
+  *For a pilot.* **Pilot venir.** *The pilot is coming.* — **Quanto?** *How much?* — **Mucho.** *A great deal.* — **Allora mi star pilot.** *Then I am the pilot.* (At the bar of the Goulette this has been tried. The sea does not recognise the claim, and the dues are assessed on the keel, not on the opinion of the master.)
+
+  *For the Customs.* **Cosa tenir?** *What have you?* — **Niente.** *Nothing.* — **Aprir.** *Open.* — **Mucho niente.** *A great deal of nothing.* (This exchange may be repeated over any number of bales. The fee for the opening is fixed beforehand by the usage of the quay, and is not affected by what is found.)
+
+  *For a lodging.* **Dove dormir?** *Where does one sleep?* — **Fondouk.** — **Mucho pulce.** *Very many fleas.* — **Fondouk star bono.** *The fondouk is good.* (The traveller pays for the roof, the well and the doorkeeper’s protection. The fleas are a matter for private arrangement.)
+
+  ---
+
+  *For a debt.* **Ti pagar mi.** *You will pay me.* — **Domani.** — **Ieri ti dir domani.** *Yesterday you said tomorrow.* — **Ti tenir ragione. Domani.** *You are right. Tomorrow.* (A debt on this coast is like the gregal: it blows itself out in three days or it does not, and there is no profit in shouting at it.)
+
+  *For a quarrel.* **Ti fazir fantasia!** *You give yourself airs!* — **Ti mucho mal!** *You are very bad!* — **Basta. Andar mangiar.** *Enough. Let us go and eat.* (Most quarrels on the quay end at the third line, in the fondouk. Those that do not end at the consulate, where I translate them, and they end there.)
+
+  *For parting.* **Bona fortuna.** *A fair passage.* — **Bona fortuna.** The second man must say it too, though he wish the first a foul one; for in this tongue luck and the storm are one word, and a man who leaves it unsaid at the gangway is thought to have chosen which.
+
+  I set these words down because I shall not always be at Tunis to say them. The lingua franca is nobody’s tongue. It lives in the mouths of men on quays, and goes out of the world a little each time one of them goes home. This book will not stop that. It may tell the next dragoman what he is hearing, and save him a year. *Marseille, at the sign of the Anchor, 1788.*

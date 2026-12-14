@@ -1,0 +1,218 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_Bookcase_FlettShelves_3_Back",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.342305,
+        0.7925,
+        0.016
+      ],
+      "pos": [
+        -0.002674,
+        0.7675,
+        -0.016
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_FlettShelves_3_Plinth",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.342305,
+        0.0125,
+        0.435223
+      ],
+      "pos": [
+        -0.002674,
+        -0.0125,
+        -0.435223
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_FlettShelves_3_Shelf0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.342305,
+        0.0125,
+        0.422723
+      ],
+      "pos": [
+        -0.002674,
+        -0.0125,
+        -0.442723
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_FlettShelves_3_Shelf1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.342305,
+        0.0125,
+        0.422723
+      ],
+      "pos": [
+        -0.002674,
+        0.3325,
+        -0.442723
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_FlettShelves_3_Shelf2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.342305,
+        0.0125,
+        0.422723
+      ],
+      "pos": [
+        -0.002674,
+        0.6775,
+        -0.442723
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_FlettShelves_3_Shelf3",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.342305,
+        0.0125,
+        0.422723
+      ],
+      "pos": [
+        -0.002674,
+        0.975833,
+        -0.442723
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_FlettShelves_3_Shelf4",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.342305,
+        0.0125,
+        0.422723
+      ],
+      "pos": [
+        -0.002674,
+        1.274167,
+        -0.442723
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_FlettShelves_3_SideL",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.09761,
+        1.2,
+        0.479224
+      ],
+      "pos": [
+        0.437241,
+        1.2,
+        -0.479224
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_FlettShelves_3_SideR",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.094936,
+        1.2,
+        0.47915
+      ],
+      "pos": [
+        -0.439915,
+        1.2,
+        -0.47915
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_FlettShelves_3_Top",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.342305,
+        0.42,
+        0.479224
+      ],
+      "pos": [
+        -0.002674,
+        1.98,
+        -0.479224
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

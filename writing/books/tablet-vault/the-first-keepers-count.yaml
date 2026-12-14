@@ -1,0 +1,44 @@
+schema: 2
+id: the-first-keepers-count
+kind: document
+status: draft
+title: "The First Keeper’s Count"
+spine: ""
+author: "The First Keeper"
+date: { year: null, display: "kept in the Margin; before the counting of years" }
+
+home_slot: tablet-vault.end-tray
+
+language: knot-tongue
+readable_with: read-knot-tongue
+physical:
+  dimensions_cm: [70, 45, 6]
+  mass_kg: 0.7
+  binding: "none: a main cord of twisted grass-fibre as thick as a finger, with pendant cords hung from it in four runs: undyed straw-coloured fibre, then ochre, then rust-red, then a last cord of green thread; every pendant knotted along its length in clusters of single, long and figure knots; the main cord ends in a clay toggle pressed with the house’s open hand"
+  cover: "A tangle of knotted cords lying in a shallow wooden tray on a bed of old straw, under the lamp niche at the end of a stone vault. Pale straw-coloured cords, then deep yellow ochre, then rust-red, all knotted in little clusters, all twisted together where they fell. Through the tangle runs one thread that is not like the others: green, finer, its colour still clear. At its loose end the last knot is only half made, a small loop drawn snug with the tail not yet pulled through. A clay toggle at the head of the main cord shows a tiny pressed open hand."
+  condition: worn
+  colour: "straw, ochre and rust, one green thread"
+
+length: fragment
+drop_cap: false
+yield: { read: 2, shelve: 0 }
+clues: [C-34]
+teaches: [tablet-vault:cord-order]
+puzzles: [tablet-vault.cords]
+room: tablet-vault
+tells: [imprint-checks]
+
+text: |
+  The cords say: This is the count of what came. Lay it as it was tied, and it will lie open.
+
+  Straw first, the fibre as it grew. Arrivals: one. Arrivals: one. The house is new.
+
+  Ochre after straw. Arrivals: many. Shelves: many. Hands: one. The house is quiet.
+
+  Rust after ochre. Arrivals: a long run of knots, tied close. The house is full. The house is quiet.
+
+  Then the last cord, last.
+
+  The last cord counts: Arrivals: one. Arrivals: one. Arrivals: one. It does not stop. The count runs on to the end of the thread, and the end is not tied.
+
+  *The last cord is green thread. Its final knot is half made: a small flat loop, the kind that closes a list, drawn snug with the tail not yet through. It lies as if the tying had only paused.*

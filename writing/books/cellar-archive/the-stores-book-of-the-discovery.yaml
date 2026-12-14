@@ -1,0 +1,71 @@
+schema: 2
+id: the-stores-book-of-the-discovery
+kind: book
+status: draft
+title: "The Stores-Book of the Discovery, 1610–1612, Kept by Her Steward"
+spine: "DISCOVERY"
+author: "Silas Ewart, steward of the Discovery"
+date: { year: 1612, display: "London, 1612" }
+
+stratum: 2
+divergence: { year: 1611, point: "Henry Hudson’s crew do not mutiny in the bay; the Discovery sails on north and finds the Arctic open." }
+class: 0
+division: 80
+mark: EWA
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [20, 10, 2]
+  mass_kg: 0.26
+  binding: "a narrow octavo in sealskin over thin boards, the hair worn off at the corners and along the spine, the leaves ruled for the day, the stores issued and the stores remaining, salt-stained at the edges and smelling faintly of tar; DISCOVERY in black ink on the spine, and the part number in arabic on a small plate at the head of the spine"
+  cover: "A narrow book covered in grey sealskin, the short hair still on the boards, dappled darker grey and silver, and worn away to smooth hide at the corners and down the spine where hands held it. The edges of the leaves are rimmed with a white crust of dried salt. It smells of tar and cold rope. DISCOVERY in black ink on the spine, in a plain seaman’s capitals."
+  condition: worn
+  colour: "grey"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: cellar-archive
+tells: [imprint-wrong]
+
+text: |
+  *The book of the victuals and stores of the Discovery, from her going out of the Thames in April 1610, by Silas Ewart, her steward; copied fair at Blackwall in 1612 for the adventurers: what was issued, to whom, and what remained.* A steward’s book is a short book with a long arithmetic. I wrote it so that any man aboard might read it, and in the spring of 1611 every man did.
+
+  April and May, 1610. Taken in at London: biscuit, beer, pease, oatmeal, salt beef and stockfish, butter and cheese, and a little aqua vitae for the cold, victuals for eight months by the owners’ reckoning. Issued from the Nore at the common allowance. At Iceland, fresh fish and fowl got ashore, and every man well and eating as if the owners were paying, which they were.
+
+  The common allowance, as the owners set it down at London and as I issued it from the Nore: biscuit, a pound a man a day; beer, a gallon; flesh and fish by the day of the week, salt beef or pork on some, stockfish, butter and cheese on others, with pease and oatmeal to fill the gaps between. A steward’s allowance is a simple thing to write and a hard thing to keep to. The men found it very reasonable until the second week.
+
+  June to August. Through the strait among the ice, with fog for days together. The beer holding, the biscuit dry. Issued as before. The master keeps his reckoning of the coast and I keep mine of the casks, and his is the harder, for a cask does not change shape in the night. Into the great bay at the end of August, the water opening south.
+
+  In the fog off the strait I counted the beer by the cask and found two short of my reckoning. One was found stove in below the others, its hoops sprung, and the other was not found, on which the carpenter and the cooper hold differing views. I entered it lost, and the master, being asked, said it was the cooper’s. The cooper said that was kind.
+
+  September and October. Coasting the bay to the south and the bottom of it, the master seeking a way out west that was not there. Stores counted at Michaelmas: biscuit for some sixteen weeks at the common allowance, and the other victuals in proportion. The allowance cut by the master’s order, every man alike. The men did not like it. I did not like it, and I count it.
+
+  The boat sent ashore at the bottom of the bay for water found none fit to drink, and brought back instead driftwood, a quantity of stones for ballast, and some low berries, which the surgeon said might serve and the cook said would not. Entered as victuals, on the surgeon’s word. Some were eaten. The cook was heard to say nothing more about it.
+
+  November. Frozen in, the ship hauled into a cove and the ice made fast about her. The carpenter at length built a house ashore. Fowl brought in through the winter, the white partridges, above a hundred dozen of them before they went, and issued fresh, a bird a man when they came well. The beer froze in the cask and was issued by the lump.
+
+  The stores brought ashore to the carpenter’s house over three days of ice, the boat hauled across the shore-ice by all hands, and laid in the order I gave: beer along the wall, meal and biscuit raised on boards from the wet, cheese at the cold end, where the cold keeps it. Each night I counted, and each morning I counted again. The count did not change, which is the best that can be said of a stores-book.
+
+  December. The shortest days. The ink froze in the horn, and I wrote by the fire’s side a line at a time, warming the pen between. Of the aqua vitae what was left was entered for the sick alone, by the surgeon’s order, a spoonful at a time, and the spoon counted back. Nobody spoke of the Christmas, except to say that it had come.
+
+  January to March, 1611. The cold very great. Some sick of the scurvy, who drank a broth of the buds of a tree the surgeon found, and mended. The partridges gone; in their place, at the thaw, swans, geese and duck, but these hard to come at. Biscuit issued at the lessened allowance. Remaining at Lady Day: biscuit for some fifteen weeks at that allowance, cheese, a little meal.
+
+  The partridges entered by the dozen as they came, the bag of the boys’ snares and the carpenter’s net, and plucked in the house by the cook, whose feathers were kept for the men’s bedding. The boys came in each evening with ice in their hair and a few brace between them, and were as pleased as if they had been paid. The cook, who has never liked a bird that comes without being asked, began to be fond of these.
+
+  April and May. The ice going out of the cove. Nets set, and on one day near five hundred fish, and after that never as many. Among the men a saying went round that the master had bread in his cabin for his favourites, and more in the hold than the book showed. I said the book would show what was there. I asked the master whether it might be read.
+
+  The master agreed. Every cask, bag and cheese brought up on deck and counted before the whole company, and the book read aloud against it, line by line, by me, at the mainmast. The master’s cabin opened and searched, at his own asking, and found to hold his charts, his son’s spare coat, and no bread.
+
+  In the count, the cask of beer entered lost in the fog was found under the cable-tier, whole and full, when the cable was shifted to be dried. It is struck from the loss and put to the stock. The cooper has been told. He has said nothing, at some length.
+
+  Issued this week to every man alike, the master and his son included: biscuit, a pound a day; cheese, the last of it, cut in equal parts before them all at the mainmast, so that no man should think another had more. None did. We sail on the next fair wind, north.
+
+  June and July. Out of the bay at last. At the islands by the strait’s mouth, fowl taken in great plenty on the cliffs and salted down in the empty beef casks. The master stood north and west and not for home, the share being equal, and the company content to try it. Issued: fowl, a bird a man a day; biscuit at the lessened allowance; small beer brewed of melted ice.
+
+  The same weeks. Water, which is not victuals, though a steward’s book that left it out would be a short book. The casks emptied of beer were filled from the melting of the floes, which makes sweet water once the salt has run out of the ice, the surgeon says, and it stood a day before it was broached. No man complained of it, and the master drank it with the rest.
+
+  The water grew warmer as we went, which the master had said it would and no man had believed. The ice drew off from the ship on either hand and lay to the north of us all day, like a dog that has decided not to bite. The fog went. The cook complains of the fowl, which he says he will be cooking till Cathay.
+
+  Remaining at the count of the first of August: biscuit for ten weeks at the lessened allowance, salted fowl enough, pease for a month, and one cask of beer, which the company has voted to drink in Cathay. The master asks how long the biscuit will hold. I have told him: longer than the ice, if the water is as warm tomorrow.

@@ -1,0 +1,75 @@
+schema: 2
+id: a-survey-of-one-laugh-at-st-ives-fair
+kind: book
+status: draft
+title: "A Survey of One Laugh, at St Ives Fair"
+title_original: "Descriptio unius risus"
+spine: "RISUS"
+author: "The Exchequer of the Unending Survey"
+date: { year: 1452, display: "St Ives, Huntingdonshire, at the fair, in the Survey’s 367th year" }
+
+stratum: 4
+class: 3
+division: 40
+mark: LAU
+form: ""
+
+language: latin
+physical:
+  dimensions_cm: [20, 14, 12]
+  mass_kg: 6.5
+  binding: "the first of three small lead-cased ledgers, each as deep as a brick: oak boards sheathed in sheet lead hammered over the edges, on two iron rings, holding some eight hundred leaves of thin parchment in a minute hand, the lines of one leaf in the second volume running crooked; stamped RISUS, with the volume numeral (1 to 13) punched small beneath; the third dented hard at one corner, as if it had slid off a cart"
+  cover: "A small, squat lead-cased ledger, dull grey, as deep as it is wide. Stamped in small square capitals across the front: RISUS, and beneath it, punched small, a single numeral. The lead is scuffed along one edge, and the dust lies level on it, undisturbed."
+  condition: sound
+  colour: "lead grey"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: immovable
+    trigger: carry
+    ends: counter:levitate
+    note: "One good laugh at a fair, from its first breath to its last. It was over in a moment. It is not over."
+yield: { read: 3, shelve: 1 }
+room: lead-stack
+found_in: little-theatre
+tells: [immovable]
+
+text: |
+  One laugh, of Edith wife of Osbert the baker, at the booth of a tumbler from Lynn, who stood on his hands and lost his hat. It began as a breath, the breath entered; it went up, and was entered going up; it caught on something, and came out of her nose.
+
+  Its breaths: the first drawn in sharp at the sight of the hat going; the second not drawn at all, the first being let out in pieces; the third a whoop, which the clerk enters as a whoop, there being no better word for it in the Instructions; and after, a long while of small ones, each with a little laugh on it.
+
+  Its course: from low in her chest to high in her head, and over, where it caught; out through her nose, at which she put her hand to her face, the hand floury, and left flour on her nose, at which the people next to her laughed, which is entered under their names and not here.
+
+  The tumbler who caused it: a man of Lynn in a red coat patched with blue, who stood on his hands on a board before the booth and walked so. His hat fell off and rolled under the board, and he went after it on his hands. Asked after, he said that it had never fallen before, and that he would let it fall from now on.
+
+  The booth: of boards, nine; of trestles, three; of painted cloth, one, across the front, showing a man upon his hands, who is the tumbler, or his father. The booth stood a foot over its pitch, as the clerk of the court says, and the toll-man says it stood on it. Both are entered, and the foot is entered separately, being the widest part of the dispute and the only part that was ever measured.
+
+  The hat: of grey felt, bought at Lynn of a hatter in the Tuesday Market, with a cock’s feather in the band and a small tear at the brim. It fell from the head at the third step of the walk, rolled under the board, and was entered rolling, turn by turn, nine turns. The feather came off at the sixth, and was picked up by a child, and entered picked up. The tumbler wore the hat again that evening, with the feather pinned back, and was entered pleased.
+
+  What she thought while she laughed: of the hat; of Osbert, who would not have laughed; of the loaves she had left with her sister at the stall, and that her sister would sell them short; of the hat again; and of nothing at all for a moment at the top of it, which the clerk enters as nothing at all, as the Instructions require.
+
+  The thoughts of those who turned to see: a cloth-seller of St Neots, that the baker’s wife laughed like a goose; his wife, that she wished she laughed like that; a boy, that the hat might be his if nobody was looking; a clerk of the fair’s court, that the booth stood a foot over its pitch.
+
+  Among those who turned and did not laugh: a girl of six at her father’s knee, who watched the hat go under the board with a grave face, and thought that it was a pity for the hat. The clerk entered the thought. Her father, who had been laughing, was entered looking down at her, and stopping, and then laughing more quietly, for her sake, which is entered with the laugh and counted as a different one.
+
+  Of those who heard the laugh and did not see it: at the horse-fair across the green, a dealer from Ramsey, who stopped with a bridle in his hand and listened to the end of it; two women at the wells, who smiled at the same moment without looking at each other; a boy up a post, who slid down it, slowly, and was entered sliding. The clerks of the fair say that a laugh heard across a fair is not a laugh but a brightness. They have entered the brightness, which is the first of its kind in the ledger.
+
+  The clerk entering it, Adam Fenstanton, of the clerks of the fair: that he began to smile at the second breath, entered; that he laughed at the whoop, entered; and that he could not keep his pen still, so that his leaf of the third breath runs crooked. The clerk beside him entered the crookedness, and Fenstanton laughing, and that he himself was not laughing, which was true.
+
+  Of the clerks’ desks at the booth: three, set on two barrels and a bench, in the lee of the cloth-seller’s awning, so that the leaf should not blow. The clerk of the breaths had the barrel, the clerk of the thoughts the bench, and Adam Fenstanton the middle desk. The crooked leaf of the third breath was ruled at evening by the clerk of the fair to be kept as it was, crooked, in its place. It is the one leaf in the three volumes that is not straight, and the reeve of the ledger-house at Huntingdon is fond of it.
+
+  The end of it: a breath let out long, a hand wiped on an apron, and a word said once, softly, which is entered with the words of the fair. She laughed again on the road home at the thought of the hat, and the clerks of the road could not say where the one laugh ended and the other began, so it is entered here as well.
+
+  Osbert the baker, told of it at his oven that evening, did not laugh. He thought of the hat for about as long as it takes to set a loaf in, and then a corner of his mouth went up, which the clerk of the lane enters, and which Osbert says was the heat. His wife told it twice more before supper, neither time well, and each telling is entered as a laugh of its own, a little smaller than the first.
+
+  Edith’s sister Hawise, left at the stall with the loaves, sold them all by noon and at full weight, to the surprise of the clerk of the assize of bread, who had come to weigh them and went away with nothing to enter against her. His surprise is entered. She said afterward that she had been about to sell them short and had thought of the laugh instead, which is entered as a thought that kept the weight true. The Barons have not ruled on it.
+
+  Adam Fenstanton, asked by the clerks of the fair at Michaelmas whether he would be entering the laugh again at next year’s fair, said that he would, if it could be got to happen again, and that he did not think it could. It is entered as a wish and a doubt, and the doubt is the longer. The clerks of the fair have agreed to leave a place for it in next year’s ledger, in case. The place is entered, and is about the size of a laugh.
+
+  The tumbler went on from St Ives to the fair at Boston, and told the tale of the hat there, and let it fall on purpose, as he had said he would; and it did not get the laugh the first fall got. The clerks of Boston entered him doing it, and the crowd, and sent the leaf to Huntingdon with a note that it was not the same laugh and was not meant to be. He has let the hat fall at every booth since, and is entered at each, letting it.
+
+  Of the three volumes of the laugh, as the carters had them: the first of the breaths, the second of the course and the thoughts, the third of the end and the road home. The carters say that the laugh is the lightest of the fair’s volumes in the telling and the heaviest on the wain. The wain with the third on it sat lower on its axles than the wain with the wool, which they say is not the way of a laugh. The clerk of the carts entered the saying, and the carters, who were laughing.
+
+  *Note.* One laugh, of a moment, in three volumes. The ledgers of the fair went to the ledger-house at Huntingdon this year on four wains instead of three, and the carters say the fourth wain is all laughing. One volume slid off at St Ives bridge and was dented, and is entered dented, and the carters saying it.

@@ -1,0 +1,46 @@
+schema: 2
+id: alphabet-of-the-bell-ringers
+kind: book
+status: draft
+title: "The Alphabet of the Bell-Ringers"
+spine: "THE ALPHABET OF THE BELL-RINGERS"
+author: "the Ringers of Lirr"
+date: { year: null, display: "Lirr, in the belfry, after the night of the forty steps" }
+
+stratum: 1
+class: 4
+division: 70
+mark: BEL
+form: ""
+
+language: drowned-tongue
+physical:
+  dimensions_cm: [16, 11, 1.2]
+  mass_kg: 0.18
+  binding: "boards covered in sea-green shagreen, a companion in make to the Lay of the Drowned Bell; sewn on bell-rope hemp, with a short tasselled end of rope for a bookmark; gilt letters on the boards that sway like a bell hanging in slack water"
+  cover: "A small, square-ish book in rough sea-green sharkskin, cold-looking, with a pale salt tide-line across the lower third. Twenty-six tiny gilt marks run round the edges of the front board in a ring, each like a little bell seen from below, and they seem to swing gently when a candle passes. A frayed end of hemp bell-rope, with a red-and-white woollen sally, hangs from the top of the spine as a bookmark."
+  condition: worn
+  colour: "sea green"
+
+length: fragment
+yield: { read: 2, shelve: 1 }
+teaches: [cipher-cabinet:drawer-order]
+teaches_at: { "cipher-cabinet:drawer-order": 3 }
+puzzles: [cipher-cabinet.twenty-six]
+room: cipher-cabinet
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  *As the ringers of Lirr teach it, in the order it is rung.*
+
+  A ringer’s letter is a stroke of a bell: which bell, which pull, how far the rope is let run. A child of the tower learns them as the peal is learned, from the great bell down, and writes them in that order and no other. To set them in the order of the mouth, as landsmen do, is to ring backwards.
+
+  Grandmother’s strokes, for the drowned: **G**, the full pull; **O**, the long hum; **U**, the hum under water.
+
+  Ebb’s strokes: **E**, **A**, **L**, **R**, **N**.
+
+  Morrow’s strokes: **M**, **I**, **D**, **T**, **H**, **B**, **K**, **W**.
+
+  Small’s strokes: **S**, **F**, **C**, **P**, **V**, **Y**, **X**, **Q**.
+
+  And Grandmother again, last, for the living: **Z**, her stroke stopped short by the hand, and **J**, the rope let go.

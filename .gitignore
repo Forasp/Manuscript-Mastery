@@ -1,0 +1,24 @@
+build/
+dist/
+node_modules/
+__pycache__/
+*.blend1
+*.blend@
+.vs/
+.vscode/
+# Local tool output and scratch
+/tmp/
+*.log
+# Agent tooling and local workspace (never in the repository)
+.claude/
+workspace/
+# Secrets and local credentials
+.env
+.env.*
+*.pem
+*.key
+**/users.json
+**/users.json.*
+# OS clutter
+Thumbs.db
+desktop.ini

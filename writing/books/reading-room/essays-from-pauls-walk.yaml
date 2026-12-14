@@ -1,0 +1,62 @@
+schema: 2
+id: essays-from-pauls-walk
+kind: book
+status: draft
+title: "Essays from Paul’s Walk"
+spine: "PAUL’S WALK"
+author: "Mr Nathaniel Hesketh"
+date: { year: 1724, display: "London, 1724" }
+
+stratum: 2
+divergence: { year: 1666, point: "The fire that starts in a Pudding Lane bakery in September 1666 is put out in a night, and the old timber City stands." }
+class: 8
+division: 70
+mark: HES
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [19, 12, 2.5]
+  mass_kg: 0.4
+  binding: "two octavos in speckled calf with red morocco spine labels lettered PAUL’S WALK in gilt, and the volume number in arabic figures on a small plate at the head of the spine"
+  cover: "Speckled tan calf, the speckle gone soft and blurred with handling, the corners rubbed through to the board. Plain covers with a single blind fillet round the edge. On the spine, a red label lettered in gilt: PAUL’S WALK, and above it a small gilt-ruled plate with the volume number. A coffee ring on the front board."
+  condition: worn
+  colour: "speckled tan"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: reading-room
+tells: [imprint-wrong]
+
+text: |
+  **Number XIV. Of the Walk at Eleven.** Paul’s Walk at eleven is the whole of London in one long room. Here a bookseller cries a sermon three weeks stale; there a captain without a ship explains the Baltic to a man without a coat; and between them, at the fourth pillar, the same three lawyers have been waiting for the same client since the old Queen died.
+
+  Strangers come up to the City for the Exchange, or the lions at the Tower, and find them all very well. But no man has seen London who has not seen the nave of Paul’s on a wet morning, when the whole town comes in out of the rain and stands under the old roof as sheep stand under a hedge, and drips, and talks.
+
+  There is a custom of the place I commend to any reader of a nervous temper. Every man in the Walk is walking, and none of them is going anywhere. They go the length of the nave from the west door to the choir-screen, and turn, and go back, two hundred times of a morning, and the stones between the pillars are worn into a shallow road by their going.
+
+  The booksellers of the Churchyard have long since spread inside. The Dean has forbidden it, as every Dean has forbidden it since there were Deans, and they keep their stalls against the pillars on the understanding that they are not there. A man may buy a ballad, a map of the Indies or a cure for the stone without once stepping into the weather.
+
+  Visitors from abroad, who have seen the new churches of Paris and Rome, ask me why we do not pull the old place down and build a dome, as Dr Wren proposed in the August of ’66, a week before the little fire in Pudding Lane. I answer that we did consider it. But the Walk would have had to go somewhere while it was building, and nobody could think where.
+
+  I end where the Walk ends, at the west door at noon, when the bell goes and the long room empties into the street like a congregation breaking up. The three lawyers go last. They have their client’s name written on a card between them, and by now none of them can read it, and none of them will be the first to say so.
+
+  **Number XV. Of the Pillars.** The nave of Paul’s is twelve bays long, and every pillar in it has its trade. The first on the north side is the ballad-sellers’, the third the lawyers’ clerks’, and the eighth belongs by long possession to a man who sells spectacles to people who have mislaid the book they meant to read through them. A stranger who leans on the wrong pillar is told so, with great civility, by someone who has leaned on the right one for thirty years.
+
+  The sixth pillar is the news-pillar. Here the intelligencers stand with their letters from Hamburg and Lisbon, and sell a man his own Tuesday for twopence, which is cheaper than living it. I bought one such on a wet morning, and it told me, with great circumstance, of a fire in Southwark that had been put out before the writer reached the end of the sentence. I asked the fellow for something of a larger sort. He said that the larger sort was a shilling, and was not so much news as opinion.
+
+  At the ninth pillar stand the serving-men out of place, in their last master’s livery turned inside out so that the stains do not show. They are hired there by the day, by the quarter, and now and then by the year, on the strength of a cough, a calf, or a good way of carrying a tray. I watched a footman of six feet hired in four minutes by a lady who had come in only for the rain. He bowed, and followed her out, and the pillar closed over the place where he had stood like water.
+
+  The twelfth pillar, nearest the choir-screen, is nobody’s. Nothing is sold there and nothing is asked, and a man may lean against it the whole of a morning without anyone wanting him to move. I have seen a judge stand at it, and a sweep, and once a very small child eating a very large bun, and I could not have told you which of the three was the happiest.
+
+  **Number XVI. Of the Beadle and the Roof.** The Beadle of the Walk is Mr Josiah Pyke, a spare man in a blue gown who carries a white staff and has carried it so long that the staff has taken on his stoop. At noon he goes the length of the nave, driving out the dogs and the boys and the more brazen of the pedlars. By a quarter past he has been round again, and found them all in their places, and he goes out and begins afresh.
+
+  There is a pail in the fifth bay, set under a place in the roof that has leaked since the old Queen’s accession. It is emptied each evening by the sexton and filled again by the next shower, and the City has twice voted money to mend the roof, and twice spent it on the pail. The Walkers have grown so fond of the sound it makes that I do not believe they would thank anybody for stopping it.
+
+  Above the pail, in the timbers, live the pigeons, who regard the whole nave as a larder laid on for their convenience. They take their pick of the crumbs from the booksellers’ stalls and drop their opinions on the booksellers’ stock. I have noticed that a bookseller is thought the more learned for every spot of it on his sermons, and that none of them will own to having put it there.
+
+  I have walked the Walk now two-and-twenty years, a little less each year, and I find the road worn into the stone is the same road, though the feet are not. On Sundays the nave is given to divine service, and nobody walks in it. I confess that I have gone in at the west door on a Sunday afternoon, when it is quite empty, and found the pillars standing about waiting for Monday, like a company of players between the acts.
+marginalia:
+  - hand: tull
+    after_paragraph: 5
+    text: "It stands!! Not the spire, which lightning took in 1561 (I have checked!), but the nave, the Walk, all of it! I have been up and down it in my head all week. E.T."

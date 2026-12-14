@@ -1,0 +1,58 @@
+schema: 2
+id: the-returns-model-card
+kind: document
+status: draft
+review: [armenian-reader]
+title: "The Door of the Returns: a Key to the Model"
+spine: ""
+author: "Mekhitar of Ani, the Eighth Keeper, with additions in pencil"
+date: { year: null, display: "the Margin, the Eighth Keeping; the pencil later" }
+home_slot: automaton-workshop.returns-model
+
+language: armenian
+physical:
+  dimensions_cm: [15, 21, 0.05]
+  mass_kg: 0.01
+  binding: "none: a single stiff ivory card, lettered in a small, upright, very even hand in brown ink with brass dust in it; a fine sectional drawing of the door with its parts lettered A to F; pencil additions in the margin; one end slid under the model’s base, beneath its latch"
+  cover: "A stiff ivory card lying under a glass bell beside a brass and walnut model of a narrow door, cut away to show its workings. Across the top half, a careful ink drawing of the door in section, the parts marked with small letters and fine ruled leader lines, and a glint of brass dust in the ink. Below it, a column of short lines in the same small upright hand. Down the right margin, a few words in soft grey pencil, the last of them breaking off in a dash. The lower end of the card disappears under the model’s base, where the latch sits."
+  condition: sound
+  colour: "ivory"
+
+length: fragment
+drop_cap: false
+yield: { read: 2, shelve: 0 }
+teaches: [automaton-workshop:hold-the-latch]
+teaches_at: { "automaton-workshop:hold-the-latch": 5 }
+puzzles: [automaton-workshop.returns-model]
+room: automaton-workshop
+
+text: |
+  # The Door of the Returns
+
+  *A model at one part in twelve, made from what can be seen of the door when it stands open. A key to its working.*
+
+  **A.** The slot. It takes one writing at a time, laid flat.
+
+  **B.** The tongue, which the writing presses down as it goes in.
+
+  **C.** The latch. A fingertip turns it a quarter, and it springs back. It lets the door’s drum forward by one tooth for each writing, and locks it again, as a clock’s pallet lets its train forward one tooth at each beat.
+
+  **D.** The drum, upright in the door’s edge, where it shows when the door stands open. I counted its teeth past forty and lost the count.
+
+  **E.** The counterweight, which closes the door behind.
+
+  **F.** The spring, which I cannot find, and which must be there.
+
+  It is the only door in this house that works like a clock. I made the model to understand it, and I do not understand it yet. The bell lifts off: try the latch yourself. — Mekhitar
+marginalia:
+  - hand: flett
+    after_paragraph: 5
+    text: "If one held the latch at the turn—"
+  - hand: flett
+    after_paragraph: 8
+    text: "Found it, behind E. Coiled the wrong way, as if it were wound to go backwards."
+  - hand: flett
+    after_paragraph: 9
+    appears_when: "flag:returns-model-open"
+    clues: [C-25]
+    text: "Not this latch, then. The whole house: every lamp lit and every book home but one, held one short, in case you come early."

@@ -1,0 +1,197 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_Bookcase_Family_F1_Oversize_Back",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.351446,
+        0.83,
+        0.016
+      ],
+      "pos": [
+        -0.004848,
+        1.04,
+        -0.016
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_Family_F1_Oversize_Plinth",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.351446,
+        0.105,
+        0.267535
+      ],
+      "pos": [
+        -0.004848,
+        0.105,
+        -0.267535
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_Family_F1_Oversize_Shelf0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.351446,
+        0.0125,
+        0.197638
+      ],
+      "pos": [
+        -0.004848,
+        0.2225,
+        -0.217638
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_Family_F1_Oversize_Shelf1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.351446,
+        0.0125,
+        0.197638
+      ],
+      "pos": [
+        -0.004848,
+        0.7825,
+        -0.217638
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_Family_F1_Oversize_Shelf2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.351446,
+        0.0125,
+        0.197638
+      ],
+      "pos": [
+        -0.004848,
+        1.3425,
+        -0.217638
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_Family_F1_Oversize_Shelf3",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.351446,
+        0.0125,
+        0.197638
+      ],
+      "pos": [
+        -0.004848,
+        1.6125,
+        -0.217638
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_Family_F1_Oversize_SideL",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.069077,
+        1.2,
+        0.267215
+      ],
+      "pos": [
+        0.415676,
+        1.2,
+        -0.267215
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_Family_F1_Oversize_SideR",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.06423,
+        1.2,
+        0.267535
+      ],
+      "pos": [
+        -0.420524,
+        1.2,
+        -0.267535
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_Family_F1_Oversize_Top",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.351446,
+        0.265,
+        0.267535
+      ],
+      "pos": [
+        -0.004848,
+        2.135,
+        -0.267535
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

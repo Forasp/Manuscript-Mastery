@@ -1,0 +1,1208 @@
+{
+  "room_rules": [
+    {
+      "id": "automaton-workshop",
+      "name": "The Automaton Workshop",
+      "roles": [
+        "workshop"
+      ],
+      "unlock": {
+        "flag": "wound-key"
+      },
+      "unlock_text": "The wound key turns in the clock door, and the door opens on a gear gallery and a wall of stopped clocks."
+    },
+    {
+      "id": "chapel-of-rites",
+      "name": "The Chapel of Rites",
+      "roles": [
+        "catalogue",
+        "story"
+      ],
+      "unlock": {
+        "flag": "chapel-open"
+      },
+      "unlock_text": "Through the hearth alcove, a nave of shelving, and candles in a row that runs on past where the wall should end."
+    },
+    {
+      "id": "music-room",
+      "name": "The Music Room",
+      "roles": [
+        "catalogue"
+      ],
+      "unlock": {
+        "flag": "tuning-fork"
+      },
+      "unlock_text": "The tuning fork hums against the bell door, and it opens."
+    },
+    {
+      "id": "little-theatre",
+      "name": "The Little Theatre",
+      "roles": [
+        "story"
+      ],
+      "unlock": {
+        "flag": "theatre-open"
+      },
+      "unlock_text": "Red plush, two balconies, and a stage with its footlights cold."
+    },
+    {
+      "id": "catalogue-hall",
+      "name": "The Catalogue Hall",
+      "roles": [
+        "study",
+        "story"
+      ],
+      "unlock": {
+        "flag": "catalogue-open"
+      },
+      "unlock_text": "The largest room in the house, and every case in it dragged toward one point."
+    },
+    {
+      "id": "keepers-quarters",
+      "name": "The Keepers' Study",
+      "roles": [
+        "story"
+      ],
+      "unlock": {
+        "flag": "quarters-key"
+      },
+      "unlock_text": "Flett's rooms, as they were left."
+    }
+  ],
+  "items": [
+    {
+      "id": "automaton-workshop.hand-pump",
+      "kind": "pump",
+      "name": "Mekhitar's Hand Pump",
+      "weight": 3.0,
+      "bulky": true,
+      "text": "A brass hand pump with a long hose, Mekhitar's mark on the barrel. For water that should not be where it is."
+    },
+    {
+      "id": "chapel-of-rites.water",
+      "kind": "offering",
+      "name": "A Cruet of Water",
+      "weight": 0.3,
+      "text": "A small glass cruet of water."
+    },
+    {
+      "id": "chapel-of-rites.salt",
+      "kind": "offering",
+      "name": "A Dish of Salt",
+      "weight": 0.3,
+      "text": "A pinch dish of coarse salt."
+    },
+    {
+      "id": "chapel-of-rites.blank-page",
+      "kind": "offering",
+      "name": "A Blank Page",
+      "weight": 0.02,
+      "text": "A page with nothing on it, both sides."
+    },
+    {
+      "id": "chapel-of-rites.wick",
+      "kind": "offering",
+      "name": "A Wick",
+      "weight": 0.05,
+      "text": "A wick in a saucer of oil, ready to be lit."
+    },
+    {
+      "id": "chapel-of-rites.closed-book",
+      "kind": "offering",
+      "name": "A Closed Book",
+      "weight": 0.3,
+      "text": "A small book, shut and tied, with no title."
+    },
+    {
+      "id": "chapel-of-rites.flett-bookmark",
+      "kind": "bookmark",
+      "name": "Flett's Bookmark",
+      "weight": 0.02,
+      "text": "A length of lamp-wick, scorched at one end, laid in the book for a marker."
+    },
+    {
+      "id": "chapel-of-rites.tuning-fork",
+      "kind": "key",
+      "name": "The Tuning Fork",
+      "weight": 0.1,
+      "text": "A steel tuning fork. Struck, it gives an A that hangs in the air."
+    },
+    {
+      "id": "music-room.record-k3417",
+      "kind": "record",
+      "name": "A Record (K 3417)",
+      "weight": 0.2,
+      "text": "A shellac disc. Scratched in the run-out groove: K 3417."
+    },
+    {
+      "id": "music-room.record-k2210",
+      "kind": "record",
+      "name": "A Record (K 2210)",
+      "weight": 0.2,
+      "text": "A shellac disc. Scratched in the run-out groove: K 2210."
+    },
+    {
+      "id": "music-room.record-b114",
+      "kind": "record",
+      "name": "A Record (B 114)",
+      "weight": 0.2,
+      "text": "A shellac disc. Scratched in the run-out groove: B 114."
+    },
+    {
+      "id": "music-room.record-h807",
+      "kind": "record",
+      "name": "A Record (H 807)",
+      "weight": 0.2,
+      "text": "A shellac disc. Scratched in the run-out groove: H 807."
+    },
+    {
+      "id": "music-room.score-c",
+      "kind": "score",
+      "name": "A Score in C",
+      "weight": 0.1,
+      "text": "A score in C. No sharps."
+    },
+    {
+      "id": "music-room.score-g",
+      "kind": "score",
+      "name": "A Score in G",
+      "weight": 0.1,
+      "text": "A score in G. One sharp."
+    },
+    {
+      "id": "music-room.score-d",
+      "kind": "score",
+      "name": "A Score in D",
+      "weight": 0.1,
+      "text": "A score in D. Two sharps."
+    },
+    {
+      "id": "music-room.score-a",
+      "kind": "score",
+      "name": "A Score in A",
+      "weight": 0.1,
+      "text": "A score in A. Three sharps."
+    },
+    {
+      "id": "music-room.score-e",
+      "kind": "score",
+      "name": "A Score in E",
+      "weight": 0.1,
+      "text": "A score in E. Four sharps."
+    },
+    {
+      "id": "music-room.score-b",
+      "kind": "score",
+      "name": "A Score in B",
+      "weight": 0.1,
+      "text": "A score in B. Five sharps."
+    },
+    {
+      "id": "music-room.score-fsharp",
+      "kind": "score",
+      "name": "A Score in F Sharp",
+      "weight": 0.1,
+      "text": "A score in F sharp. Six sharps, found in a drawer nobody would look in."
+    },
+    {
+      "id": "little-theatre.delft",
+      "kind": "property",
+      "name": "A Delft Plate",
+      "weight": 0.4,
+      "text": "The good delft, blue on white."
+    },
+    {
+      "id": "little-theatre.bread",
+      "kind": "property",
+      "name": "Cut Bread",
+      "weight": 0.3,
+      "text": "Bread, cut, on a board. A property: it is wood."
+    },
+    {
+      "id": "little-theatre.whiskey",
+      "kind": "property",
+      "name": "A Bottle of Whiskey",
+      "weight": 0.6,
+      "text": "A bottle of whiskey, cold tea inside."
+    },
+    {
+      "id": "little-theatre.port",
+      "kind": "property",
+      "name": "A Bottle of Port",
+      "weight": 0.5,
+      "text": "A smaller bottle, port. Also cold tea."
+    },
+    {
+      "id": "little-theatre.portrait-1",
+      "kind": "portrait",
+      "name": "A Portrait",
+      "weight": 3.0,
+      "bulky": true,
+      "text": "A keeper holding up a hank of knotted cord in both hands, as if counting."
+    },
+    {
+      "id": "little-theatre.portrait-2",
+      "kind": "portrait",
+      "name": "A Portrait",
+      "weight": 3.0,
+      "bulky": true,
+      "text": "A keeper holding a tall jar, its label on the outside."
+    },
+    {
+      "id": "little-theatre.portrait-3",
+      "kind": "portrait",
+      "name": "A Portrait",
+      "weight": 3.0,
+      "bulky": true,
+      "text": "A keeper with a roll unrolled to arm's length, one finger on a line."
+    },
+    {
+      "id": "little-theatre.portrait-4",
+      "kind": "portrait",
+      "name": "A Portrait",
+      "weight": 3.0,
+      "bulky": true,
+      "text": "A keeper with a paste brush, and paste on the cuff."
+    },
+    {
+      "id": "little-theatre.portrait-5",
+      "kind": "portrait",
+      "name": "A Portrait",
+      "weight": 3.0,
+      "bulky": true,
+      "text": "A keeper holding a lit lamp."
+    },
+    {
+      "id": "little-theatre.portrait-6",
+      "kind": "portrait",
+      "name": "A Portrait",
+      "weight": 3.0,
+      "bulky": true,
+      "text": "A keeper holding palm leaves between two boards, a small flower at the collar."
+    },
+    {
+      "id": "little-theatre.portrait-8",
+      "kind": "portrait",
+      "name": "A Portrait",
+      "weight": 3.0,
+      "bulky": true,
+      "text": "A keeper holding a clock-key on a ribbon, between finger and thumb."
+    },
+    {
+      "id": "little-theatre.portrait-9",
+      "kind": "portrait",
+      "name": "A Portrait",
+      "weight": 3.0,
+      "bulky": true,
+      "text": "A keeper holding a sheet of glass up to the window, the light coming through it."
+    },
+    {
+      "id": "little-theatre.portrait-10",
+      "kind": "portrait",
+      "name": "A Portrait",
+      "weight": 3.0,
+      "bulky": true,
+      "text": "A keeper holding a teacup."
+    },
+    {
+      "id": "little-theatre.portrait-11",
+      "kind": "portrait",
+      "name": "A Portrait",
+      "weight": 3.0,
+      "bulky": true,
+      "text": "No face: the canvas is covered edge to edge in small pencil."
+    },
+    {
+      "id": "catalogue-hall.case-1",
+      "kind": "rolling-case",
+      "name": "A Rolling Case",
+      "weight": 60,
+      "bulky": true,
+      "text": "A rolling case on brass castors. Long pale scrapes behind it."
+    },
+    {
+      "id": "catalogue-hall.case-2",
+      "kind": "rolling-case",
+      "name": "A Rolling Case",
+      "weight": 60,
+      "bulky": true,
+      "text": "A rolling case on brass castors. Long pale scrapes behind it."
+    },
+    {
+      "id": "catalogue-hall.case-3",
+      "kind": "rolling-case",
+      "name": "A Rolling Case",
+      "weight": 60,
+      "bulky": true,
+      "text": "A rolling case on brass castors. Long pale scrapes behind it."
+    },
+    {
+      "id": "catalogue-hall.case-4",
+      "kind": "rolling-case",
+      "name": "A Rolling Case",
+      "weight": 60,
+      "bulky": true,
+      "text": "A rolling case on brass castors. Long pale scrapes behind it."
+    },
+    {
+      "id": "keepers-quarters.kettle",
+      "kind": "kettle",
+      "name": "The Kettle",
+      "weight": 0.8,
+      "text": "A black kettle, filled. It belongs on the range."
+    },
+    {
+      "id": "keepers-quarters.chair",
+      "kind": "chair",
+      "name": "Flett's Chair",
+      "weight": 6,
+      "bulky": true,
+      "text": "A plain chair, its seat worn pale. It faced somewhere."
+    },
+    {
+      "id": "keepers-quarters.lamp-room-key",
+      "kind": "key",
+      "name": "The Lamp-Room Key",
+      "weight": 0.1,
+      "text": "A heavy key on a ring stamped SELVAR. Register XI: still in my pocket."
+    }
+  ],
+  "uses": [
+    {
+      "id": "open:hearth-chapel",
+      "needs": {
+        "all": [
+          {
+            "ledger": "renown",
+            "at_least": 7
+          },
+          {
+            "library": 30
+          }
+        ]
+      },
+      "refuse": "The alcove door smells of wax. It does not know you yet (renown 7).",
+      "text": "The alcove door gives onto a nave of candles.",
+      "effects": [
+        {
+          "flag": "chapel-open"
+        }
+      ]
+    },
+    {
+      "id": "open:music-theatre",
+      "needs": {
+        "all": [
+          {
+            "ledger": "renown",
+            "at_least": 8
+          },
+          {
+            "library": 35
+          }
+        ]
+      },
+      "refuse": "The green-room door is painted shut, or nearly. It does not know you yet (renown 8).",
+      "text": "The green-room door opens on the wings.",
+      "effects": [
+        {
+          "flag": "theatre-open"
+        }
+      ]
+    },
+    {
+      "id": "open:vestibule-catalogue",
+      "needs": {
+        "all": [
+          {
+            "ledger": "renown",
+            "at_least": 9
+          },
+          {
+            "room": "orrery",
+            "restored_at_least": 50
+          },
+          {
+            "room": "still-room",
+            "restored_at_least": 50
+          },
+          {
+            "room": "cipher-cabinet",
+            "restored_at_least": 50
+          },
+          {
+            "room": "dream-gallery",
+            "restored_at_least": 50
+          },
+          {
+            "room": "memory-theatre",
+            "restored_at_least": 50
+          },
+          {
+            "library": 40
+          }
+        ]
+      },
+      "refuse": "The gallery door will not open until the house is half itself again (renown 9, every Act II room half restored).",
+      "text": "The gallery's north door opens on the Catalogue Hall.",
+      "effects": [
+        {
+          "flag": "catalogue-open"
+        }
+      ]
+    },
+    {
+      "id": "automaton-workshop.model-latch",
+      "limit": 1,
+      "needs": {
+        "read": "the-returns-model-card"
+      },
+      "refuse": "The model's latch is small and very particular. The card under the bell would say how.",
+      "text": "You lift the bell and turn the little latch as the pencil says. The model's door opens a crack.",
+      "effects": [
+        {
+          "flag": "returns-model-open"
+        }
+      ]
+    },
+    {
+      "id": "music-room.ropes",
+      "limit": 1,
+      "text": "You work the knots out of the four ropes, one by one.",
+      "effects": [
+        {
+          "flag": "ropes-untied"
+        }
+      ]
+    },
+    {
+      "id": "music-room.peal",
+      "needs": {
+        "flag": "ropes-untied"
+      },
+      "refuse": "The bell ropes are knotted together. Ropes first."
+    },
+    {
+      "id": "music-room.gramophone",
+      "limit": 1,
+      "needs": {
+        "slot": "Gramophone Turntable",
+        "is": "correct"
+      },
+      "refuse": "You wind the motor; the needle finds a record, but not that one.",
+      "text": "You wind it fully and set the needle. A fiddle, slow, in a small room a long way north.",
+      "effects": [
+        {
+          "flag": "quiet-tune"
+        }
+      ]
+    }
+  ],
+  "puzzles": [
+    {
+      "id": "automaton-workshop.returns-model",
+      "hints": [
+        "automaton-workshop:hold-the-latch"
+      ],
+      "tier": "hinted",
+      "room": "automaton-workshop",
+      "prompt_object": "The Returns Model",
+      "prompt": "A cutaway model of a door under a glass bell, a card beside it in a careful hand, and pencil in its margin.",
+      "solved_text": "The model's door opens a crack, and a pencilled line shows beneath the latch.",
+      "when": {
+        "flag": "returns-model-open"
+      },
+      "effects": [
+        {
+          "activate": "Flett's Line (the model)"
+        },
+        {
+          "grant": {
+            "teja": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "automaton-workshop.impossible-hour",
+      "tier": "silent",
+      "room": "automaton-workshop",
+      "when": {
+        "wheels": "automaton-workshop.clocks"
+      },
+      "effects": [
+        {
+          "activate": "Pencil on the Clock Wall"
+        },
+        {
+          "flag": "impossible-hour"
+        },
+        {
+          "grant": {
+            "teja": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "chapel-of-rites.shrine",
+      "hints": [
+        "chapel-of-rites:offering-order"
+      ],
+      "tier": "explicit",
+      "room": "chapel-of-rites",
+      "prompt_object": "The Shrine",
+      "prompt": "A shrine in the west porch, its offerings scattered, its plaque fallen.",
+      "solved_text": "Water, salt, a blank page, a lit wick, a closed book. The shrine's lamp lights, and something on the altar hums.",
+      "when": {
+        "all": [
+          {
+            "slot": "Offering: Water",
+            "is": "correct"
+          },
+          {
+            "slot": "Offering: Salt",
+            "is": "correct"
+          },
+          {
+            "slot": "Offering: Blank Page",
+            "is": "correct"
+          },
+          {
+            "slot": "Offering: Lit Wick",
+            "is": "correct"
+          },
+          {
+            "slot": "Offering: Closed Book",
+            "is": "correct"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "light": "Shrine Lamp"
+        },
+        {
+          "activate": "The Tuning Fork"
+        },
+        {
+          "flag": "tuning-fork"
+        },
+        {
+          "grant": {
+            "teja": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "chapel-of-rites.rite-for-the-missing",
+      "hints": [
+        "chapel-of-rites:rite-for-the-missing"
+      ],
+      "tier": "hinted",
+      "room": "chapel-of-rites",
+      "prompt_object": "The Cenotaph Plinth",
+      "prompt": "An empty plinth in the south chapel. Somebody's bookmark is in a book about empty tombs.",
+      "solved_text": "The plinth's inscription surfaces: a blank where a name should be, and a pencil line beside it.",
+      "when": {
+        "all": [
+          {
+            "read": "rites-for-the-not-found"
+          },
+          {
+            "slot": "Cenotaph Plinth",
+            "is": "correct"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "activate": "Cenotaph Inscription"
+        },
+        {
+          "flag": "rite-for-the-missing"
+        },
+        {
+          "grant": {
+            "teja": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "chapel-of-rites.candles",
+      "tier": "silent",
+      "room": "chapel-of-rites",
+      "when": {
+        "all": [
+          {
+            "light": "Memorial Candle 1",
+            "is": "on"
+          },
+          {
+            "light": "Memorial Candle 2",
+            "is": "on"
+          },
+          {
+            "light": "Memorial Candle 3",
+            "is": "on"
+          },
+          {
+            "light": "Memorial Candle 4",
+            "is": "on"
+          },
+          {
+            "light": "Memorial Candle 5",
+            "is": "on"
+          },
+          {
+            "light": "Memorial Candle 6",
+            "is": "on"
+          },
+          {
+            "light": "Memorial Candle 7",
+            "is": "on"
+          },
+          {
+            "light": "Memorial Candle 8",
+            "is": "on"
+          },
+          {
+            "light": "Memorial Candle 9",
+            "is": "on"
+          },
+          {
+            "light": "Memorial Candle 10",
+            "is": "on"
+          },
+          {
+            "light": "Memorial Candle 11",
+            "is": "on"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "light": "The Next Candle"
+        },
+        {
+          "flag": "green-candle"
+        },
+        {
+          "grant": {
+            "teja": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "music-room.drowned-peal",
+      "hints": [
+        "music-room:drowned-peal"
+      ],
+      "tier": "explicit",
+      "room": "music-room",
+      "prompt_object": "The Bell Ropes",
+      "prompt": "Four bells in a frame, their names cast in a drowned tongue. A plate on the beam: Ring the peal of Lirr.",
+      "solved_text": "The frame hums on after the last stroke, and across the room the instrument presses unlock.",
+      "when": {
+        "all": [
+          {
+            "flag": "ropes-untied"
+          },
+          {
+            "rung": "music-room.peal",
+            "is": [
+              0,
+              1,
+              2,
+              3,
+              0
+            ]
+          }
+        ]
+      },
+      "effects": [
+        {
+          "activate": "Test Pressing, Kirkwall, 1928"
+        },
+        {
+          "flag": "peal-rung"
+        },
+        {
+          "grant": {
+            "teja": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "music-room.quiet-tune",
+      "hints": [
+        "music-room:matrix-number"
+      ],
+      "tier": "hinted",
+      "room": "music-room",
+      "prompt_object": "Gramophone Crank",
+      "prompt": "A wind-up gramophone, and a rack of records in each other's sleeves.",
+      "solved_text": "The slow air plays through once, and the room is very still.",
+      "when": {
+        "flag": "quiet-tune"
+      },
+      "effects": [
+        {
+          "grant": {
+            "pamor": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "music-room.key-rack",
+      "tier": "silent",
+      "room": "music-room",
+      "when": {
+        "all": [
+          {
+            "slot": "Rack Clip: C",
+            "is": "correct"
+          },
+          {
+            "slot": "Rack Clip: G",
+            "is": "correct"
+          },
+          {
+            "slot": "Rack Clip: D",
+            "is": "correct"
+          },
+          {
+            "slot": "Rack Clip: A",
+            "is": "correct"
+          },
+          {
+            "slot": "Rack Clip: E",
+            "is": "correct"
+          },
+          {
+            "slot": "Rack Clip: B",
+            "is": "correct"
+          },
+          {
+            "slot": "Rack Clip: F Sharp",
+            "is": "correct"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "flag": "room-hums"
+        },
+        {
+          "grant": {
+            "teja": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "little-theatre.stage-the-wake",
+      "hints": [
+        "little-theatre:wake-set"
+      ],
+      "tier": "explicit",
+      "room": "little-theatre",
+      "prompt_object": "The Prompt Desk",
+      "prompt": "A property list on the prompt desk, in pencil; the baskets of props tipped out in the wings.",
+      "solved_text": "The house lights dim. The stage clock, stopped at a quarter past four, starts to tick, and runs a minute, and stops.",
+      "when": {
+        "all": [
+          {
+            "slot": "Stage: Dresser",
+            "is": "correct"
+          },
+          {
+            "slot": "Stage: Table 1",
+            "is": "correct"
+          },
+          {
+            "slot": "Stage: Table 2",
+            "is": "correct"
+          },
+          {
+            "slot": "Stage: Table 3",
+            "is": "correct"
+          },
+          {
+            "wheels": "little-theatre.clock"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "flag": "wake-staged"
+        },
+        {
+          "grant": {
+            "pamor": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "little-theatre.portraits",
+      "hints": [
+        "little-theatre:portrait-attributes"
+      ],
+      "tier": "hinted",
+      "room": "little-theatre",
+      "prompt_object": "Portrait Hook 1",
+      "prompt": "Portraits stacked face to the wall, eleven hooks, no name plates.",
+      "solved_text": "Up close, the pencil on the eleventh canvas is legible: lines from margins all over the house, written small.",
+      "when": {
+        "all": [
+          {
+            "slot": "Portrait Hook 1",
+            "is": "correct"
+          },
+          {
+            "slot": "Portrait Hook 2",
+            "is": "correct"
+          },
+          {
+            "slot": "Portrait Hook 3",
+            "is": "correct"
+          },
+          {
+            "slot": "Portrait Hook 4",
+            "is": "correct"
+          },
+          {
+            "slot": "Portrait Hook 5",
+            "is": "correct"
+          },
+          {
+            "slot": "Portrait Hook 6",
+            "is": "correct"
+          },
+          {
+            "slot": "Portrait Hook 8",
+            "is": "correct"
+          },
+          {
+            "slot": "Portrait Hook 9",
+            "is": "correct"
+          },
+          {
+            "slot": "Portrait Hook 10",
+            "is": "correct"
+          },
+          {
+            "slot": "Portrait Hook 11",
+            "is": "correct"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "activate": "The Eleventh Canvas (pencil)"
+        },
+        {
+          "flag": "portraits-hung"
+        },
+        {
+          "grant": {
+            "teja": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "little-theatre.footlights",
+      "tier": "silent",
+      "room": "little-theatre",
+      "when": {
+        "all": [
+          {
+            "light": "Float 1",
+            "is": "on"
+          },
+          {
+            "light": "Float 2",
+            "is": "on"
+          },
+          {
+            "light": "Float 3",
+            "is": "on"
+          },
+          {
+            "light": "Float 4",
+            "is": "on"
+          },
+          {
+            "light": "Float 5",
+            "is": "on"
+          },
+          {
+            "light": "Float 6",
+            "is": "on"
+          },
+          {
+            "light": "Float 7",
+            "is": "on"
+          },
+          {
+            "light": "Float 8",
+            "is": "on"
+          },
+          {
+            "light": "Float 9",
+            "is": "on"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "activate": "The Lighthouse Cloth"
+        },
+        {
+          "flag": "footlights"
+        },
+        {
+          "grant": {
+            "teja": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "catalogue-hall.reassemble",
+      "hints": [
+        "bindery:torn-books-mend-here",
+        "order:volume-order"
+      ],
+      "tier": "explicit",
+      "room": "catalogue-hall",
+      "prompt_object": "The Complete Catalogue Lectern",
+      "prompt": "The lectern plate: The Catalogue, mended, in its volumes. Four torn volumes are somewhere on three floors.",
+      "solved_text": "The lectern drawer unlocks: a key, labelled in pencil for the small door.",
+      "when": {
+        "all": [
+          {
+            "slot": "Lectern: Volume 1",
+            "is": "correct"
+          },
+          {
+            "slot": "Lectern: Volume 2",
+            "is": "correct"
+          },
+          {
+            "slot": "Lectern: Volume 3",
+            "is": "correct"
+          },
+          {
+            "slot": "Lectern: Volume 4",
+            "is": "correct"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "flag": "quarters-key"
+        },
+        {
+          "grant": {
+            "teja": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "catalogue-hall.circle",
+      "hints": [
+        "catalogue-hall:castor-sockets"
+      ],
+      "tier": "hinted",
+      "room": "catalogue-hall",
+      "prompt_object": "The Complete Catalogue Lectern",
+      "prompt": "A ring of rolling cases round the lectern, long scrapes behind each one.",
+      "solved_text": "The floor at the centre is clear. On it: a pencil stub worn to two inches, a card, and a card-pocket that buttons onto the satchel.",
+      "when": {
+        "all": [
+          {
+            "slot": "Case Socket 1",
+            "is": "correct"
+          },
+          {
+            "slot": "Case Socket 2",
+            "is": "correct"
+          },
+          {
+            "slot": "Case Socket 3",
+            "is": "correct"
+          },
+          {
+            "slot": "Case Socket 4",
+            "is": "correct"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "activate": "Flett's Pencil Stub"
+        },
+        {
+          "activate": "The Card at the Centre"
+        },
+        {
+          "flag": "circle-cleared"
+        },
+        {
+          "grant": {
+            "teja": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "catalogue-hall.both-names",
+      "tier": "silent",
+      "room": "catalogue-hall",
+      "when": {
+        "all": [
+          {
+            "puzzle": "catalogue-hall.reassemble"
+          },
+          {
+            "room": "catalogue-hall",
+            "restored_at_least": 75
+          }
+        ]
+      },
+      "effects": [
+        {
+          "activate": "Both Names (green)"
+        },
+        {
+          "flag": "both-names"
+        },
+        {
+          "grant": {
+            "teja": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "keepers-quarters.sea-chest",
+      "hints": [
+        "keepers-quarters:light-name"
+      ],
+      "tier": "explicit",
+      "room": "keepers-quarters",
+      "prompt_object": "Flett's Sea-Chest",
+      "prompt": "A brass-bound sea-chest with a six-letter dial lock. A card on the hasp: Where I kept the lamp.",
+      "solved_text": "SELVAR. The chest opens: letters, a book of reckonings, and an empty key ring.",
+      "when": {
+        "wheels": "keepers-quarters.chest"
+      },
+      "effects": [
+        {
+          "activate": "Three Drafts of a Letter"
+        },
+        {
+          "activate": "Reckonings, I"
+        },
+        {
+          "flag": "sea-chest"
+        },
+        {
+          "grant": {
+            "teja": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "keepers-quarters.oilskin",
+      "hints": [
+        "keepers-quarters:oilskin-peg"
+      ],
+      "tier": "hinted",
+      "room": "keepers-quarters",
+      "prompt_object": "Oilskin Peg (quarters)",
+      "prompt": "An empty peg by the front door.",
+      "solved_text": "The oilskin's weight pulls its torn lining open, and a key drops into the dish under the peg.",
+      "when": {
+        "slot": "Oilskin Peg (quarters)",
+        "is": "correct"
+      },
+      "effects": [
+        {
+          "activate": "The Lamp-Room Key"
+        },
+        {
+          "flag": "oilskin-hung"
+        }
+      ]
+    },
+    {
+      "id": "keepers-quarters.desk",
+      "tier": "silent",
+      "room": "keepers-quarters",
+      "when": {
+        "slot": "Flett's Desk Lock",
+        "is": "correct"
+      },
+      "effects": [
+        {
+          "activate": "The Last Leaf"
+        },
+        {
+          "activate": "The House Log: the Last Leaves, I"
+        },
+        {
+          "flag": "desk-open"
+        }
+      ]
+    },
+    {
+      "id": "keepers-quarters.kettle",
+      "tier": "silent",
+      "room": "keepers-quarters",
+      "when": {
+        "all": [
+          {
+            "slot": "Oilskin Peg (quarters)",
+            "is": "correct"
+          },
+          {
+            "slot": "On the Range",
+            "is": "correct"
+          },
+          {
+            "slot": "Chair by the Window",
+            "is": "correct"
+          },
+          {
+            "light": "Sill Lamp",
+            "is": "on"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "activate": "Lamp lit (on the glass)"
+        },
+        {
+          "flag": "kettle-boiled"
+        },
+        {
+          "grant": {
+            "teja": 3
+          }
+        }
+      ]
+    }
+  ]
+}

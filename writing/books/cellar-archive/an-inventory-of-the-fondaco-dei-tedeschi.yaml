@@ -1,0 +1,85 @@
+schema: 2
+id: an-inventory-of-the-fondaco-dei-tedeschi
+kind: book
+status: draft
+title: "An Inventory of the Chambers of the Fondaco dei Tedeschi at Venice"
+title_original: "Inventario delle camere del Fontego dei Todeschi"
+spine: "FONDACO"
+author: "the Visdomini of the Fondaco dei Tedeschi"
+date: { year: 1498, display: "Venice, 1498" }
+
+stratum: 0
+class: 0
+division: 80
+mark: FON
+form: q
+
+language: italian
+physical:
+  dimensions_cm: [23, 17, 2.5]
+  mass_kg: 0.6
+  binding: "a quarto in limp vellum gone the colour of weak tea, tied with two red leather thongs, the lion of St Mark drawn on the front cover in red and brown, each chamber headed with its number and its city; FONDACO in brown ink on the spine, and the part numeral in roman on a small plate at the head of the spine"
+  cover: "Soft, limp vellum the pale brownish buff of weak tea, creased across the middle where it has been folded into a sleeve, and closed by two red leather thongs tied at the fore-edge. On the front, drawn freehand in red and brown ink, the winged lion of St Mark with a book under its paw, its tail a little longer than a lion’s should be. FONDACO in brown ink down the spine, and a small plate at its head for the part numeral."
+  condition: worn
+  colour: "buff"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: cellar-archive
+tells: [imprint-checks]
+
+text: |
+  *Inventory of the chambers of the Fondaco of the Germans at the Rialto, taken by us, the Visdomini of the Fondaco, by order of the Most Serene Signoria, in the month of September 1498: walking the house from the water-gate to the roof with the porter and his keys, and writing what each chamber holds and who holds it.*
+
+  The courtyard. Bales under the arcade on three sides, each with its merchant’s mark in black, as the custom is: fustians of Augsburg, copper of the Tyrol, linen of Swabia, and going the other way pepper, cotton and silk of the Levant. In the middle the wellhead, with a cat asleep on it. The cat is not the Signoria’s, and is not inventoried.
+
+  The ground floor is storerooms only, and no German sleeps in them, by the law of the house. At the bench by the land-gate sit the brokers, one assigned to every merchant, without whom no German may buy or sell in Venice. The merchants pay the brokers, and say so to us often.
+
+  The brokers’ roll, which the porter keeps in a drawer under the bench: twenty-six names, sworn, each set against a chamber or a city. Sante Ghisi has the Augsburg chambers, and the longest book and the shortest coat of any broker in the house. He is paid by the year, in advance, and says he cannot be made to feel it. Asked what he does with it, he said he gives it to his brother-in-law, who is also a broker.
+
+  The water-gate. The barges unlade at the steps, and the bales are passed up hand to hand by the porters of the house, who are Venetians, are paid by the bale, and look at every German as if he were one. A roll of old matting lies on the lowest step, which the porter says is the house’s and the bargemen say is theirs. It has lain there since the spring, in the rain, until somebody can be found to claim it, and nobody can.
+
+  The keys. At sunset the porter shuts the land-gate and the water-gate and takes the keys to his own bed, by the law of the house, and no German goes out or comes in until morning. We were shown them: two, iron, large, hung on a nail by his pillow, where he says he can hear a thief try them. He has not heard a thief in thirty years. He says this proves it.
+
+  ---
+
+  Chamber 22, held by the merchants of Nuremberg: two beds, a table, a press for linen, a brass basin, and a picture of St Christopher on the wall, which the merchants say they brought with them and we say was here before them.
+
+  Chamber 23, Nuremberg also: one bed, two stools, a press, and on the press brass basins of their own making, a box of thimbles, a coil of wire, and a sample of their spectacles, which the elder of the chamber tried upon the porter, who says he now sees the Signoria differently.
+
+  Chambers 14 and 15, Augsburg. Four beds, hung with curtains of their own fustian, which they say is finer than anything woven in Venice, and which they will not sell us. Two tables, a reckoning-board, a press of account-books. The Augsburgers are the richest in the house and complain least, which is how one knows.
+
+  Chamber 18, Ravensburg. Three beds, a table, and a press holding nine bolts of the town’s linen, shown to us as a sample, which the law forbids us to take as a gift. We did not take it. We have written that we felt it, which the law does not forbid, and that it is good. The merchants asked if the Signoria would buy at that rate. We said the Signoria buys of Venetians.
+
+  ---
+
+  Chamber 30, Regensburg. Two beds, a table and a stove of blue tiles — no, of brown tiles, the porter corrects us, and he is right. The elder of Regensburg has lodged in this chamber twenty-four autumns and calls it his. We have written that it is the Signoria’s, and he has asked us to write it smaller.
+
+  Chamber 36, Vienna. Two beds, a press, a table, and under the table a cask of Austrian wine, brought in against the rule of the house that no German keeps wine but what the house’s tavern sells him. The cask is entered here, and a fine with it. The Viennese ask that the fine be drunk instead.
+
+  Chambers 40 to 43, the merchants of Ulm, of Basel and of Cologne, two chambers to Ulm and the rest one each: beds, tables, presses, and in the Basel chamber a lute short of two strings, which went to the Alps in the spring and have not come down.
+
+  Chamber 44, the merchants of Strasbourg, four of them and a fifth who is a nephew. Three beds, so that the nephew sleeps on the table, a table being inventoried and a nephew not. A press of Alsace cloth, a basket of dried plums, and a map of the road over the Brenner drawn on the back of a bill, which the eldest says is the only good map of it and will not lend. We have written that he has one. He says that if the Signoria wants another, the Signoria may walk the Brenner and draw its own.
+
+  Chamber 51, the merchants of Prague, who bring glass and the silver of Kuttenberg and take away Venetian mirrors. Two beds, a table, a press, and a small brass scale in a leather case, which they say is for their own comfort. We asked what comfort. They said the comfort of knowing the weight of things, and looked towards the weigh-house. The weigh-house is the Signoria’s, and has not been told.
+
+  ---
+
+  The hall, where the Germans eat together, as the house requires, at one hour and one table, for which they pay the cook by the week. Three long tables, benches, a dresser of pewter, a painted cloth of the Rhine at Cologne. The Germans drink to one another standing. We were made to drink to Nuremberg, twice.
+
+  The kitchen. The cook is a German, Hans of Augsburg, sworn to the house: two cauldrons, a spit and its andirons, copper pots, ladles, a pastry-board, and spoons to the number of sixty, by our count. By his count, sixty-four. We have written sixty, and he has written sixty-four on the wall.
+
+  The tavern of the house, under the stair off the courtyard, which sells wine to the Germans and to nobody else, by the Signoria’s grant, and is let to Nadal of Treviso for a yearly rent. Four casks of Malmsey on the trestles and two of Friulian red; and behind a curtain a small barrel of beer, which the Germans ask for and Nadal keeps hidden, as if it were improper. He sells it at a price that would be improper anywhere. The Germans pay it without a word, which Nadal says is how he knows what it is worth.
+
+  The weigh-house is the Signoria’s, with its own officers and its own book, and we pass it by. Its officers have asked that we not count their spoons.
+
+  ---
+
+  The roof. The altana, a wooden terrace over the Canal, where the house’s linen dries in the wind from the lagoon. Pigeons, many, of no city. From here the whole Rialto can be seen buying and selling at once, and the Germans come up at evening to watch it, as if it were a play put on for them.
+
+  The house’s linen, counted on the altana on the last morning, the wind taking our paper from our hands twice: sheets, sixty pair, of which six pair are patched; towels, forty; tablecloths for the hall, ten, one stained with a thing the cook says is wine and the cook’s boy says is the Rhine. The washerwoman asks that the Signoria write what it owes her for the winter. It is written, at the foot of this leaf, and underlined.
+
+  Of St Christopher. The porter, who has been porter of the house thirty years, swears the picture hung in chamber 22 before any Nuremberger slept there. The Nurembergers say the porter swears what the Signoria pays him to swear. We have written that the picture is the Signoria’s, and that the merchants of Nuremberg may say their prayers to it at no charge.
+
+  Chambers in the house, fifty-six, all let. Two merchants of Regensburg sleep in one bed until the spring, which they tell us is the custom of Regensburg in a full house, and which we have written down as the custom of the Fondaco in September.

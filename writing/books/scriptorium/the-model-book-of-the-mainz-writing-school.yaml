@@ -1,0 +1,72 @@
+schema: 2
+id: the-model-book-of-the-mainz-writing-school
+kind: book
+status: draft
+title: "The Model-Book of Hands of the Sworn Scriveners’ School at Mainz"
+title_original: "Musterbuch der Hände der geschworenen Schreiberschule zu Mainz"
+spine: "USSLEBER · MUSTERBUCH"
+author: "Konrad Ussleber, master of the scriveners’ school"
+date: { year: 1561, display: "Mainz, 1561" }
+
+stratum: 2
+divergence: { year: 1455, point: "The printing press is outlawed in Mainz, its presses broken, and the scribes’ guilds keep the book." }
+class: 4
+division: 40
+mark: USS
+form: q
+
+language: german
+physical:
+  dimensions_cm: [31, 22, 3]
+  mass_kg: 1.6
+  binding: "four quartos in thick oak boards half-covered in brown pigskin, blind-ruled, two brass clasps each; the leaves of heavy laid paper written throughout by hand; USSLEBER · MUSTERBUCH in ink on the spine, and the part number in arabic on a plate at the head"
+  cover: "Thick bevelled oak boards, the grain open and dark with age, the spine half and a broad band of the front covered in brown pigskin with its pores still visible, blind-ruled in a simple lattice. Two brass clasps, rubbed bright where thumbs have worked them. On the bare oak, a small square of pasted paper bears a single line of black letter, upright and broken at every stroke like a fence of hewn posts. The part number is lettered on a plate at the head of the spine."
+  condition: sound
+  colour: "oak and pigskin brown"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: scriptorium
+tells: [imprint-wrong]
+
+text: |
+  *Model-book of the hands taught in the sworn scriveners’ school at Mainz, written out by Konrad Ussleber, master, in the year of grace 1561, the hundred and sixth since the breaking of the engine, for the apprentices of the school, who are to copy every leaf of it until they no longer need it.*
+
+  Four hands are taught here, and an apprentice learns them in the order of their patience, slowest first. The book hand, for psalters and missals. The charter hand, for the council, the courts and the cathedral chapter. The common hand, for the books the burghers read. And the news-hand, which is the fastest and the last, and pays best.
+
+  **The book hand.** Every stroke is broken at the head and the foot, so that a line stands like a fence of hewn posts, and no letter is allowed to lean. Cut the quill broad and square. Twelve lines the hour is a good pace, and a psalter in this hand is one scrivener’s winter. Lords pay for the winter, not the book.
+
+  The book hand is the first an apprentice learns and the last he masters. He spends his first half-year on the letter *m*, which is three posts and two roofs, until the posts stand at one height and the roofs at one slope. An *m* that is not straight cannot be hidden by any other letter in the line, and the eye goes to it from across a church.
+
+  **Of the quill.** The quill is a goose’s, from the left wing, since the feathers of the left wing curve away from a right-handed man’s hand. It is hardened in hot sand before it is cut, and cut broad and square for the book hand, narrower for the charter, and to a fine point for the news. An apprentice cuts his own, and the master judges the hand by the quill: a scrivener who cannot cut a pen should not be trusted with a line.
+
+  **Of the ruling.** Every leaf of a book is ruled before it is written, with a point of lead, a line for each line and a line for each margin, and the rule is pressed so lightly that it can scarcely be seen when the writing stands over it. A heavy rule is a fault, and shows on every page of a book a lord may keep for a hundred years. The news-hand is not ruled. The reader’s voice is rule enough.
+
+  **The charter hand.** Tall in the stems, with the long letters drawn up above the line like pikes, so that a deed can be seen to be a deed from across a room. Flourishes are allowed on the first line only. A flourish in the body of a deed is a place to hide a forged word, and is fined as one, whatever the scrivener meant by it.
+
+  **The common hand.** For chronicles, herbals, books of household physic and the tales of the knights, which burghers buy at the Frankfurt fair by the quire. Rounder and quicker than the book hand, forty lines the hour, and forgiving of a tired arm. Most of the city’s scriveners write nothing else all their lives, and are content.
+
+  **Of paper and parchment.** The psalter and the missal are written on parchment, always, from the calf; the charter on parchment, from the sheep. The common hand and the news go on paper, which the school buys at the Frankfurt fair by the ream, twenty quires to the ream, and keeps in a dry press under the master’s own lock. A sheet of paper spoiled is a farthing lost. A leaf of parchment spoiled is a calf.
+
+  **The news-hand.** It is written at sixty lines the hour, and no apprentice writes it before his third year. Fifty copies of the Frankfurt letter go out each Thursday, each signed at the foot by the hand that wrote it. A fault in the news is a fine. A fault in a psalter is a fine and a sermon.
+
+  On Thursday the letter comes down from Frankfurt by the morning boat, and the reader of the school reads it out in the long hall, slowly, a line at a time, to fifty desks. The news-hand is written to his voice. A scrivener who falls behind may not ask him to repeat. He leaves the line open, fills it from his neighbour’s after, and pays the neighbour a halfpenny.
+
+  **Of the hall.** The long hall has windows to the north only, so that the light does not move across the desks as the day goes. Fifty desks stand in rows of ten, and each apprentice keeps the same desk all the year, so that a leaf found out of place may be traced to its row. No scrivener writes after the lamps are lit. The hand and the eye spoil together, and the day-book has the faults to prove it.
+
+  **Of the reader.** The reader of the school is chosen for his voice and not for his learning. The present one is a retired notary with a voice like a cart on cobbles, and he was kept, over two better scholars, because the news-hand is written to a loud slow voice and not to a clever one. He does not hurry for anyone. The apprentices have learned to like this in him, and to resent it only on Thursdays.
+
+  **Rules of the school.** No apprentice writes in a hand he has not been granted. No scrivener of the city writes a book he will not sign. No book leaves the school until a second scrivener has read it against its exemplar. Every copy is entered in the school’s day-book, by whom, for whom and at what price, so that any book in Mainz can be traced to its desk.
+
+  **Of fines.** A dropped line, a penny. A doubled word, a halfpenny. A wrong date in a deed, a shilling and the deed written again at your own cost. A fault in a psalter is fined, and then preached upon by the dean of the guild in the hall on the first Sunday after it is found, and every apprentice attends. The sermon has been the same sermon for forty years.
+
+  **Of the first year.** An apprentice spends his first month on the wax tablet with a bone stylus, so that no leaf is spoiled while the hand is learning to sit. The quill follows, and the paper, and the parchment is granted only when the *m* stands. A boy who is given the parchment early is a boy who will spoil a good deal of it, and the school’s accounts record the boys.
+
+  **Of the oath.** At Michaelmas the apprentices of the new year are sworn in the school’s chapel to write nothing they have not read and to sign nothing they have not written. The day-book is opened at a clean leaf, and the first entry of the year is always the same: the names of the sworn, each in his own hand, such as it is.
+
+  **Of the visit.** On the first Monday after Easter the dean and two sworn masters of the guild visit the school, take ten copies from the day-book at random, and read them against their exemplars. A school found with a fault in ten is closed for a month, and its apprentices are lent to the others. Ours has not been closed in my time, and I should be sorry to write that sentence in the next edition of this book.
+
+  The council asks each year whether the school can write faster. It cannot. The hands are as fast as hands go, and the city has as many books as its scriveners can write in a year, and no more; a burgher who wants a herbal waits until Martinmas. I am told this is a hardship. I have never yet met a book that was spoiled by being waited for.
+
+  An apprentice writes some forty thousand lines in this school before his hand is fit to sign. When you are fined, pay, and write the line again. When you are not fined, do not suppose the line was good; suppose it has not yet been read. Every book in this city was written by someone who can be found. Write so that you do not mind being found.

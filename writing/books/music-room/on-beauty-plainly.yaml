@@ -1,0 +1,57 @@
+schema: 2
+id: on-beauty-plainly
+kind: book
+status: draft
+title: "On Beauty, Plainly"
+spine: "ON BEAUTY, PLAINLY · AYLING"
+author: "Susanna Ayling"
+date: { year: 1794, display: "Norwich, 1794" }
+
+stratum: 0
+class: 7
+division: 0
+mark: AYL
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [18.5, 11.5, 0.4]
+  mass_kg: 0.06
+  binding: "a slim pamphlet of sixteen pages, stab-stitched into marbled paper wrappers in grey and rose; the paper a good white laid, the type a clean Caslon; unopened at the last fold until somebody slit it with a knife"
+  cover: "A very slim pamphlet in marbled paper wrappers, the marbling grey veined with dusty rose, a little faded along the spine. A small printed label is pasted to the front: ON BEAUTY, PLAINLY. AN ESSAY. NORWICH. Nothing else. One corner has been neatly folded down and then pressed flat again, so that the crease shows as a fine line."
+  condition: sound
+  colour: "grey and rose"
+
+length: excerpt
+yield: { read: 1, shelve: 1 }
+room: music-room
+tells: [imprint-checks]
+
+text: |
+  *On Beauty, Plainly. An Essay. By Mrs Susanna Ayling. Norwich: printed for the Author, 1794.*
+
+  The gentlemen have lately been in raptures over the sublime: precipices, storms, abbeys in ruin by moonlight, anything that may frighten a man in comfort. Mr Burke has written a whole book to tell us that terror is delightful at a safe distance. I do not doubt it. But it is not beauty, and I will not have it called so.
+
+  Beauty is a room swept and aired, with the chairs where people may sit in them. It is a cup mended so neatly that one must hunt for the join. It is a candle trimmed square, so that it burns without guttering: a small thing, and nobody will thank you for it.
+
+  I have a neighbour in the Close who keeps a step. It is the front step of her house, of Norwich stone, and she scrubs it every morning before the bakers are up, so that it is the colour of a dish. I have never seen her admired for it, and I have never known her to wish to be. A step of that sort is the only monument in this city that anybody keeps up by choice.
+
+  A woman who weaves shawls in a back room in St Giles’s will tell you that a good cloth is one in which you cannot find where the weaver was tired. The pattern goes on from one end to the other at the same pitch, and nobody sees the evening that it was woven in, or the week with the cough. That is beauty, I think, though no one would write an ode to it. It is merely very hard to do.
+
+  The picturesque gentlemen go about with a glass to find a ruin, and where there is none they build one. A fine broken arch costs more, I am told, than a well-built barn, and is of much less use to a horse. I do not object to their arches. I only ask them to allow that a barn of sound timber, with its doors true on their hinges, is also a thing to look at, and that I have looked.
+
+  Beauty is in speech as well. A letter written plainly, with the thing said first and the compliments after, is more beautiful than any quantity of flourishes, as a loaf is better than a gilded cake. I have had letters from my cousin in Yarmouth that were four lines long and made me weep, and letters from a lord’s secretary of four pages that I could not repeat to you an hour later.
+
+  It is the habit of those who write on beauty to say that it cannot be defined. I think that it can, and I will do it here at some risk to my reputation for modesty. Beauty is that which has been looked after. What has been neglected may be fine, or terrible, or very old, but it is not beautiful until somebody takes it in hand.
+
+  A child understands this at once and an Academician takes years. If you give a child a dirty cup and a clean one, she will choose the clean one without being told what a cup is for. If you give her a ruin and a cottage, she will choose the cottage, and the Academician will be cross with her for it, and she will not mind.
+
+  I do not say that beauty has no use for the grand. A cathedral has a great deal to do with it: there is none finer than ours, and the sexton sweeps it every Saturday. I say only that the sweeping is the beauty, and the vaulting the opportunity. If the sexton were to leave off, our cathedral would be sublime in a fortnight and not otherwise.
+
+  I will end, then, where I began. Let the gentlemen have their precipices, their tempests, their abbeys by moonlight; they have earned them, and it does no harm to be frightened in a good coat. But let them leave a place on the shelf for a clean cup, and a swept room, and a candle trimmed square, and let them understand that these also were made, and were made by someone, and will not last without them.
+
+  The sublime asks to be looked at. Beauty asks only to be kept. I know which I had rather live in.
+marginalia:
+  - hand: tull
+    after_paragraph: 12
+    text: "A Norwich woman, and talking sense! I never saw a ruin by moonlight that did not want a broom more than a poet! (I am told the same is said of this house. Not by anyone who has seen my system.)"

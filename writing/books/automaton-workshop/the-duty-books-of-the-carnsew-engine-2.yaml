@@ -1,0 +1,75 @@
+schema: 2
+id: the-duty-books-of-the-carnsew-engine-2
+kind: book
+status: draft
+title: "The Duty-Books of the Great Engine at Carnsew Consols, Kept by Her Engine Captain, Part II: 1817–1820, the Dry Years and the Wet"
+spine: "DUTY BOOKS"
+author: "Captain Josiah Odgers, engine captain at Carnsew Consols, near Camborne"
+date: { year: 1820, display: "near Camborne, 1817–1820" }
+
+stratum: 0
+class: 6
+division: 65
+mark: ODG
+form: q
+
+language: english
+physical:
+  dimensions_cm: [33, 21, 3.5]
+  mass_kg: 1.4
+  binding: "the second of four quarto ledgers in grey-blue cloth with a black roan spine, the corners worn through to the board and the edges dark with coal-dust, the leaves ruled in red and blue for weekly figures; DUTY BOOKS in gilt on the spine, and the volume numeral (II.1 to II.19) in roman on a small plate at the head of the spine"
+  cover: "A heavy quarto ledger in grey-blue cloth, the lower half of the front board faintly tide-marked, as if it once stood on a wet floor. The black roan spine is scuffed grey at the bands, and all four corners are worn through to the board. The edges of the leaves are dark with coal-dust. A small paper label, inked: ENGINE · 1817."
+  condition: worn
+  colour: "slate blue"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-duty-books-of-the-carnsew-engine, index: 2, of: 4 }
+room: automaton-workshop
+tells: [imprint-checks]
+
+text: |
+  *The second duty-book of the great engine at Carnsew Consols, begun January 1817. J. Odgers.* The first book is full and lies in the account house with the cost-book. In this one I mean to write more of the water, because it is the water that decides what she does, and the adventurers forget it between dinners.
+
+  *Week ending 1st February.* Water heavy after the wet year, and she goes eight and nine strokes a minute, night and day, to keep the bottoms dry. Coal up; duty down a little, for at her full rate the steam has less time to do its work. Tom Hocking and Pascoe take turns to sleep in the boiler-house.
+
+  *Month of June.* The tributers have cut a good bunch of ore below the hundred and twenty, and the adventurers drank to it. The captains want to sink. Sinking means more water, and more water means more strokes, and nobody at a dinner asks the engine. I was asked afterwards, in the yard, and said she would do it.
+
+  *Week ending 18th October, 1817.* Stood her eleven hours on Wednesday to re-pack the piston, which had begun to blow by at the top of the stroke. Hemp and tallow, and the old packing out in black rings like a cheese. Tom held the light and passed me the hook, and was told he held it well. The tributers went up the ladders in good time and drank at the Miners’ Arms, and she was away again by supper.
+
+  *Week ending 27th December, 1817.* Frost. The cold plugged the feed-pipe at the cistern, and I had a fire of furze lit under it, which a purser would call waste and I call a feed-pipe. She lost two hours and no more. Snow on the burrow, and the bal maidens at the dressing-floors in rag mittens, spalling the ore with their hammers as if the weather were a thing that happened to somebody else.
+
+  ---
+
+  *Summer of 1818.* Dry from April. No rain to speak of until August; the streams down to a thread, the wells at Troon dry and the women carrying water up from the valley. She went three and four strokes a minute, easy, and burned little. Mr Rowe the purser thinks I have improved her. The weather improved her.
+
+  *Week ending 15th August.* In the dry the men drove on the lode at the bottom levels, where the water had always beaten them, and the adventurers had their best quarter. A dry summer is a rich one in a wet mine. I note it so that nobody thinks it was cleverness, mine or theirs.
+
+  *Week ending 3rd October, 1818.* The adventurers took a dividend on Thursday, the first since the wet year. I was thanked in the yard by three gentlemen who had never before asked my name. The engine was not thanked. She stood where she always stands, and sweated gently in the sun, and Pascoe polished the brass on her cylinder-head with his sleeve.
+
+  *Week ending 6th February, 1819.* Gales in the Channel, and the coal brig from Neath four weeks late into Portreath. We burned what was in the yard and then bought coal off the quay at Hayle at a price Mr Rowe will not let me write. Duty, fair. Purse, poor.
+
+  *Week ending 20th March, 1819.* Went down the shaft with the carpenter to look at the pump-rods, which are never looked at in the wet months. A bolt at the sixty-fathom joint had worked loose, and the iron strap beside it was cracked across. New strap from the smithy by Monday; the carpenter says the timber is sound. A rod that parts in the shaft drops its length in the dark and takes the column down with it, and I would rather be told by a strap than by a noise.
+
+  ---
+
+  *Week ending 10th July.* The fire-tube of the old boiler came down on Wednesday night. Pascoe heard it go and drew the fire and let the steam down, as he should, and nobody was hurt. He came to the account house white and said nothing for an hour. She stood two days, and the men below were brought up in good order.
+
+  *Week ending 24th July.* A new boiler from Hayle, wrought iron and larger, on a waggon with eight horses. Set in by Saturday. She started on the Monday, and by Saturday night the bottoms were dry again. Pascoe goes and puts his hand on the new boiler at the end of every core, as a man pats a horse.
+
+  *Week ending 14th August, 1819.* Pascoe has asked to be told what he is paid for. I told him he is paid to keep the fire, the water and his temper, and that I have never known the first two fail when the third was in order. He took the answer to the boiler-house with him and has not asked again. He has asked, instead, for a new shovel, and I have written it down.
+
+  *Winter of 1819 into 1820.* Wet from November, with gales. She went at her top rate for nine weeks, and the water beat her all the same. The hundred and twenty filled to the knee, then to the waist, and the tributers were taken off it and set to work higher. Nobody was below when it rose.
+
+  *Week ending 22nd January, 1820.* A gentleman from the bank at Truro came to the account house to ask whether the mine is sound. I showed him the engine, the drowned level and the dry one, and this book. He read a page of it standing, and said it was the first engine’s account he had ever understood. I hope he lends accordingly, and the adventurers hope so too.
+
+  ---
+
+  *Week ending 5th February, 1820.* The adventurers met and asked whether she is too small for the mine. I said she was the right engine for the mine they had in 1814, and the mine has grown. They asked for a figure for a bigger cylinder. I have written to Hayle.
+
+  *Week ending 6th May.* Water down; the hundred and twenty dry by Lady Day. The adventurers have the figure from Hayle and have put it in a drawer. Tom is made engine-man on the night core, at the engine-man’s wage. He is twenty, and he was taller than me before he was sixteen.
+
+  *Week ending 29th July, 1820.* A quiet summer. Tom has been taught to read the strokes off the counter in its box on the bob, and reads them to me at the change of core in a loud clear voice, as to a foreign country. On Monday he was a stroke out, and on Tuesday he was right, and on Wednesday he asked whether I wished him to read it twice. I said once, and slowly, and that the counter was a good deal more patient than I.
+
+  *Week ending 30th December.* For the year: duty a little above last year’s, and nobody hurt. Tom gives me the night figures now. They are neater than mine and his remarks are shorter. Last night’s remark, the whole of it: *Wet. She did it.*

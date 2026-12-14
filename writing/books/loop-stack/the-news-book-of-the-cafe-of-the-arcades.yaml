@@ -1,0 +1,79 @@
+schema: 2
+id: the-news-book-of-the-cafe-of-the-arcades
+kind: book
+status: draft
+title: "The News-Book of the Café of the Arcades, on the Molard"
+title_original: "Livre des nouvelles du café des Arcades"
+spine: "NOUVELLES"
+author: "the patrons of the Café of the Arcades"
+date: { year: 1816, display: "Geneva, the Molard, 1816 (a middle copy)" }
+
+stratum: 4
+class: 8
+division: 70
+mark: NEW
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [28, 20, 2]
+  mass_kg: 0.4
+  binding: "a café’s news-book of twenty-one quires in ochre paper boards, chained at one time to the counter by a hole through the corner, written in many hands and inks, some in a hurry and some at leisure; each volume a quire, numbered at its head"
+  cover: "Ochre paper boards ringed all over with the brown marks of cups, a hole worn smooth through the upper corner where a chain went, NOUVELLES written across the front in a bold hand. A rime of frost-white bloom along the edges, over the coffee-rings, that does not melt even near a fire."
+  condition: worn
+  colour: "ochre"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: recursive
+    trigger: carry
+    ends: counter:fasten
+    note: "Put it down and it is back where you lifted it, on the counter by the cups. Fasten it, and it stays put."
+yield: { read: 3, shelve: 1 }
+room: loop-stack
+found_in: long-stair
+tells: [recursive]
+
+text: |
+  *News-book of the Café of the Arcades, on the Molard, 1816, for the use of patrons.* In Madame Brachet’s hand, at the front: Write the day’s news, for the room. Write what is true. No wagers on the premises. Beneath, in a round hand: she means no wagers before the coffee.
+
+  Monday. In a round hand: the Paris post is in, two days late, the roads. In a square hand beneath: it will be two days late again on Thursday. In the round hand: a wager, a coffee. In a third: do not take it, Chollet, he knows. Chollet took it. Chollet paid.
+
+  Saturday. In a slanting hand: bread up a sol at the market this morning. In the square hand: as written here on Wednesday. In the slanting hand: I know, I wrote it, I am only writing that it came. Nobody would wager on the bread. Nobody has wagered on the bread for years.
+
+  Tuesday. In the square hand: the fishwives of the Molard will have perch tomorrow and no pike. In the round hand: the fishwives had pike, a small one. In the square hand: one pike is not pike. Chollet wagered a coffee on the pike. Madame Brachet: you lost to a fish, Chollet; take it as an education.
+
+  A week later. In a careful hand: a fire in the cooper’s loft by the Fusterie, Tuesday night. In the square hand: there will not be; we went and moved his shavings off the stove. In the round hand, on Wednesday: there was not. The cooper is offended, and drinks his coffee elsewhere.
+
+  February. In the careful hand: the stove in the corner smokes again whenever the wind is in the east, as it did on the first morning. In the square hand: send for the sweep. In the round hand: sent for him, Thursday. The sweep came and swept, and said it would smoke in an east wind whatever he did. It smokes.
+
+  March. In the round hand: coffee beans up a sol, on the day. In the square hand: you cannot call a thing news that you wrote down on Monday. In the round hand: I wrote it Monday; it happened Thursday; it is news on Thursday. Madame Brachet: the cup is dearer, whatever the hand.
+
+  At the back of the book, in Madame Brachet’s hand: *Things that were different this year.* Rules: nothing we did ourselves; nothing anybody did on purpose; nothing written in a hurry. Sign it, and have two others swear to it.
+
+  On that page, in a slow hand: the cat at the Molard bakehouse had her kittens on a Monday, a week sooner than she did the first year. Sworn: the baker, the baker’s boy, Chollet. In the square hand: Chollet will swear to anything. In Chollet’s hand: I saw the kittens.
+
+  On the same page, in the slow hand: the grocer’s boy of the Arcades dropped a basket of eggs at the third arch and broke none. Sworn: the grocer, and two porters, one of whom does not drink coffee here, and so is believed. In the square hand: the boy is unnamed. In the boy’s hand, with a blot: Pelichet. I did not drop them.
+
+  June. In the round hand: the grocer’s daughter of the Arcades marries the hatter’s son of the Fusterie on Saturday. The patrons have sent their good wishes in advance, which she says is the only way to have them in time, with the crowd at the door. Beneath, in the slanting hand: also the rain, which is always in time.
+
+  On the Saturday. In the slanting hand: the wedding went off in the rain, the bride’s veil wet to the shoulder, nobody minding. In the round hand: the hatter’s son wept on the Hôtel de Ville steps and said he had never been so happy. In the careful hand: who told you he said so? In the round hand: nobody; it is only the sort of thing a hatter’s son says.
+
+  Midsummer, in many hands: the lake into the Molard, the arcades wet underfoot, the boats tied up where the carts stand. A traveller from Lyon read the page and asked how we knew it would come up to the third arch. The square hand told him we were good at news.
+
+  August. In a tired hand: the lake stands at the second arch now, and no more than that, which is a mercy. The boats are tied one post lower, and the carts have their own stand again. In the square hand: so we are no longer good at news. In the round hand: we are, it is the lake that is late. Chollet wagered a coffee that it will be at the third arch before the month is out. Madame Brachet: no wagers on the lake.
+
+  On the page, in the slow hand: Monsieur Dufresne wore his brown coat on the day of the wedding, and not his blue. Asked why, he did not know. Sworn by the whole room, which sat up when he came in, and made him stand in the door to be looked at.
+
+  Under it, in three hands. The square: a man who changes his coat has done it on purpose. The round: on purpose, but not for a reason. The careful: it stands, because nobody knows why, Dufresne least. Chollet: I wager it does not happen again. Madame Brachet: no wagers on this page.
+
+  Wager, entered by Chollet: that Monsieur Dufresne will wear the blue on the Sunday. Seen: the blue, with the brown cuffs showing under it, as if each coat had resolved to be a party to the matter. Judgement: nothing proved. Madame Brachet took the wager from Chollet and put it in the cash-box with the others, to pay for the coffee at the end of the year, as she has done before.
+
+  Autumn. In the round hand: the handing-over at Carouge, the usual speeches, the usual rain. The Lavaux vintage in late, in snow, and unripe. On the page, in the slow hand: the swallows went from the Molard a day later than they did the first year. Sworn: the boatmen, who notice swallows.
+
+  October. In the slanting hand: the swallows being gone, the sparrows have the arcades and quarrel over the crumbs at the counter. In the square hand: sparrows are not news. In the round hand: they are when you write what they quarrel about. In Chollet’s hand: the crumbs. The room agreed: the crumbs.
+
+  November. In a careful hand: the first snow on the Salève, seen from the door, and the patrons went out to look, in their aprons and waistcoats, and came back in smelling of cold. Madame Brachet has put the stove up a notch and says it is for the coffee. In the slow hand: it is for us.
+
+  December. The page read aloud at the counter, all of it, slowly: the kittens, the coat, the swallows. It is short. It is kept with great care, and it is the only news in the book that nobody knew before it came. In January we shall write it out again, from memory, before anything else.

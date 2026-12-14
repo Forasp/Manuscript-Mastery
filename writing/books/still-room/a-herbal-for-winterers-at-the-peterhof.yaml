@@ -1,0 +1,76 @@
+schema: 2
+id: a-herbal-for-winterers-at-the-peterhof
+kind: book
+status: draft
+title: "A Herbal for Winterers at the Peterhof, with the Russian Names"
+title_original: "Ein krûtbôk vor de winterfârers des Sunte Peters Hoves, mit den russeschen namen"
+spine: "KRUTBOK"
+author: "Meister Tidemann Wiese, barber-surgeon of the Peterhof"
+date: { year: 1608, display: "Novgorod, 1608" }
+
+stratum: 2
+divergence: { year: 1494, point: "The Hanseatic Kontor at Novgorod is never closed, and German merchants still winter at the Peterhof." }
+class: 6
+division: 20
+mark: WIE
+form: ""
+
+language: low-german
+physical:
+  dimensions_cm: [17, 12, 2.2]
+  mass_kg: 0.3
+  binding: "each volume an octavo in boards covered with brown hide, the short hair left on at the edges where the skin was turned, sewn on raw-hide thongs that stand up across the spine; KRUTBOK in ink on the spine, and the part number in arabic on a small plate at the head of the spine"
+  cover: "Thin boards in a stiff brown hide, smooth and dark at the centre where hands have held it and still faintly furred at the edges, where the short reddish hair was left on. Three raw-hide thongs stand up across the spine like ribs. No title on the board; on the spine, inked large in a plain hand, KRUTBOK. A small plate at the head of the spine carries an arabic number."
+  condition: worn
+  colour: "hide brown"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: still-room
+tells: [imprint-wrong]
+
+text: |
+  *Meister Tidemann Wiese, barber-surgeon of the court of St Peter at Novgorod, to the young men who winter here, in the four hundred and sixteenth winter of the court.* I have shaved and physicked this court for nineteen winters. Here is what grows, or is sold, against the complaints of a German in a Russian winter, with the Russian name of each, so that you may buy it without being cheated twice.
+
+  Against the gum-sickness that comes after Christmas, when the bread is old and the boys will eat nothing green: cranberries, which the Russians call *klyukva*, from the women at the fish-market, by the measure, not the handful. Eat them sour. A boy who sugars them deserves his teeth.
+
+  Cloudberries, *moroshka*, come down from the north in casks of water, yellow as a yolk, and keep the winter through. The Russians eat them at the turn of the year with honey. They cost three times the cranberry and do the same work. Buy them once, so as to know, and then go back to the cranberry.
+
+  ---
+
+  Sour cabbage, *kvashenaya kapusta*. Every house on the Trade Side keeps a tub of it in the cellar, shredded and salted at the end of summer and left to sour. The court’s boys hold their noses at it, and the Russians keep their teeth. Buy it by the bowl and eat it with your herring. In a month you will want it.
+
+  Pine, *sosna*. When there is nothing else, the green needles of the young pine, chopped and steeped in hot water, make a drink that tastes of a carpenter’s shop. The old winterers swear by it. Take it from the pine and no other tree, whatever another boy tells you, and drink it while it is warm, and do not complain to me of the taste.
+
+  Horseradish, *khren*; onion, *luk*; garlic, *chesnok*. The Russians eat all three raw, against everything, and live to great ages. A boy who eats garlic in the great frost will be sat by himself at the far end of the stove, which is a cure for several other things.
+
+  ---
+
+  Of frost. The winter here takes noses, ears and the ends of fingers. Grease your face with goose-fat, *gusinyi zhir*, before you go out to the bridge, as the carters do. A frosted nose goes white before it does anything else, and a Russian will stop you in the street to tell you so. Thank him. Then bring the boy indoors and let the room warm him slowly.
+
+  Of the bath-house, *banya*. There is one by the river on the Trade Side, kept by a Russian called Tikhon, where the steam is so thick you cannot see your own feet. The Russians beat themselves with bundles of leafy birch, *venik*, and then roll in the snow. The court’s boys go in afraid and come out converted. I lose more custom to Tikhon than to any sickness.
+
+  Kvass, *kvas*, the sour drink they make of bread, is safer in a thaw than the water of the yard well, which tastes of the dogs. For a sore throat, honey, *myod*, in hot water, which any Russian house will give you if you ask in Russian, and sell you if you ask in German.
+
+  ---
+
+  Of being cheated. Learn the name of the thing and the name of the measure, and say both. A boy who points is charged for his finger. The court’s interpreter Fedor has read these names over and struck out two, which he says are not fit for a herbal. Any boy who has traded oaths over the court wall will know which they were.
+
+  When nothing green is to be had, set a dish of dried peas in water by the stove, and change the water daily. In a week there are shoots, and the boys may eat them. The Alderman objects that the Schra says nothing of peas. I have pointed out that it says nothing against them either.
+
+  For a cough that sits on the chest: the Russians take the black radish, *chernaya redka*, hollow it, fill the hollow with honey, and leave it by the stove overnight. In the morning there is a syrup in it, which they give by the spoonful to the older children. It tastes of a garden and a bee-hive quarrelling. It has not harmed any boy of mine, and has stopped several from coughing in church.
+
+  Of the stove, *pech*. The Russians sleep on the broad top of theirs, and a great deal of their health is owed to it. The court’s one stove is smaller, and is shared by eighteen boys and the Alderman’s dog. A boy who comes in wet through is to be put out of his furs and dried by the stove before he sleeps, and not rolled in the bed with them on. I say this every year and every year it must be said again.
+
+  Of burns. The bath-house stones are hot enough to take the skin from a careless hand, and the boys will throw water on them to see what happens. Hold the burn in cold water at once, as long as it hurts, and then bind it loose in clean linen. The Russians have a remedy of their own, which I will not write down, since it is theirs. Mine is cold water, and a boy who would rather be cured by a Russian may go and be cured by one.
+
+  Of the morning after the name-day of any saint. The Russians drink *medovukha*, which is mead, and *kvas*, which is not, and a German who tries to match them will have a head like a bell. For this there is bread, water and the stove, and no pity from me. A boy who comes to the barber for the cure and gets the lecture first will take the lecture for the better part, and he will be the better for it.
+
+  Mushrooms, *griby*. In Lent the Russians eat nothing else, strung and dried on threads in the stalls of the Trade Side and sold by the string. Buy them from the women who sell them every year, and never from a boy who has picked his own on the bank road. I once physicked a whole chamber of the court for two days for the sake of a boy’s pride, and the boy was the only one who learned anything.
+
+  Of the eyes. In March the sun comes back, and the snow throws it up into the face, and a boy who has walked to the monastery and back comes home with eyes like a ferret’s and cannot see the stove. Put him in a dark room with a cool cloth over his eyes, and let him lie. In three days he will see again. Before the next walk, a strip of dark cloth with a narrow slit cut in it, worn like a mask, which is what the Russian carters do.
+
+  Birch-sap, *berezovyi sok*, is drawn in the thaw by the Russians, who cut a notch in the white trunk and hang a pot under it. It comes thin and sweet and very cold, and is sold by the jug at the edge of the town. It is a good spring drink after a winter of salt herring. The court’s boys have been known to drink it until they were sick of it, and in that case it was the quantity and not the sap.
+
+  When the ice goes out of the Volkhov the first green on the bank is sorrel, *shchavel*, and every boy in the court will be down there on his knees eating it like a goat. Let him. That is the end of the cure, and of this book, and any Russian woman on the bank will tell him so for nothing.

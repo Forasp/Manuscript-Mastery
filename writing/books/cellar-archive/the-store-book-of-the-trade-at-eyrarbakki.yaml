@@ -1,0 +1,76 @@
+schema: 2
+id: the-store-book-of-the-trade-at-eyrarbakki
+kind: book
+status: draft
+title: "The Store-Book of the Royal Monopoly Trade at Eyrarbakki"
+spine: "EYRARBAKKI"
+author: "Niels Hjort, factor of the trade at Eyrarbakki"
+date: { year: 1775, display: "Eyrarbakki, Iceland, 1775" }
+
+stratum: 0
+class: 0
+division: 80
+mark: HJO
+form: ""
+
+language: danish
+physical:
+  dimensions_cm: [21, 14, 4]
+  mass_kg: 0.65
+  binding: "a stout octavo in grey sealskin over boards, worn smooth and nearly hairless at the corners, the leaves ruled for farm, goods brought and goods taken at the tariff, with the credit carried in a narrow column at the right; a lock of grey wool caught in the binding at the tail; EYRARBAKKI in black on the spine, and the part numeral in roman on a small plate at the head of the spine"
+  cover: "A thick, squarish book covered in grey sealskin, the short hair worn away to a soft dull leather on the corners and the spine, still faintly dappled darker on the boards like a wet stone. A lock of grey wool is caught under the leather at the foot of the spine, as if it had been bound in by accident. No title on the front; on the spine, in black: EYRARBAKKI."
+  condition: worn
+  colour: "sea grey"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: cellar-archive
+tells: [imprint-checks]
+
+text: |
+  *Store-book of His Majesty’s Icelandic Trade at the station of Eyrarbakki, for the year 1775: what the farms of the district bring, and what they take home, at the tariff. Kept by me, Niels Hjort, factor, in the second summer of the trade under His Majesty’s own account.*
+
+  The ship from Copenhagen came in to the anchorage behind the skerries on the 4th of July, three weeks after she was looked for. The farmers had been camped on the shore with their horses for nine days, and had eaten most of what they meant to trade. The skipper said the wind had been against him since the Shetlands. The farmers said nothing, but looked at him.
+
+  We were three days lightering the meal and timber ashore. The farmers stood at the water’s edge and counted the sacks as they came, every man for himself, and did not agree, and came to the store to have the book settle it. The book said what I said. They accepted the book more readily than me.
+
+  The tariff was nailed to the store door on the day the ship came: a pair of stockings at so much, a pair of mittens at so much less, stockfish by the bundle, tallow by the cake. The farmers stood before it in a row, reading with their lips, and then read it aloud to those who could not. A farmer of Flói said that he could find nothing in it for himself, and another that he could find a great deal in it for the Trade. I said that the tariff was His Majesty’s and not mine. They said that they knew whose it was, and came in to trade.
+
+  ---
+
+  From the farm at Hraun, by the farmer and his daughter on two horses: forty pair of knitted stockings, a good deal finer than the tariff asks, and the tariff paid them as if they were coarse. I wrote them down as fine. It changes nothing in the money and something in the book. Taken home: two barrels of rye meal, and a cooking pot.
+
+  From a widow of Selvogur, alone with a boy of ten and one horse: stockings, knitted through the dark of the winter, the best in this book, coarse by the tariff and fine by anybody’s eyes. I entered them as she brought them, and told her so; she said that she knew. Taken home: a bag of rye meal, and a knife for the boy, which he held in both hands the whole way out of the store.
+
+  From the fishing farms by Stokkseyri, by the boats’ people: stockfish, hard as boards, sixty bundles, the winter’s catch. Their foreman asked for hooks and lines before meal, and timber for a boat before either. I gave them what I had, and entered the rest of their want as a want, against next summer.
+
+  From a farmer of the upper district, three days’ ride, with a string of eight horses tied head to tail: wool, tallow, a quantity of mittens, and a saddle he wished to sell and I am not allowed to buy. He took home iron for his smith and meal for his house, and the saddle, and was not offended. It is a good saddle.
+
+  From the pastor of the parish, who rode in on the second day with a boy to carry what he bought: a small cask of wine for the church, and not for himself, he says, and a ream of paper for the school he keeps in his house. He asked that the wine be written down as wine, to save the Trade a question. Paid in wool and in stockings out of the parish, which is the Church’s and the Trade’s to settle between them and not mine.
+
+  ---
+
+  The mittens from the fishing farms are knitted with two thumbs, so that when the palm wears through on the oar the mitten is put on the other way and wears as long again. The tariff pays a mitten as a mitten. I asked the Trade in Copenhagen last winter whether a mitten with two thumbs is one mitten. The Trade has answered that a mitten is a mitten.
+
+  Eiderdown, brought by horse from the farms of the coast to the west, in small bags of cloth: nine bags, as light as breath, each counted into the book and none weighed, the farmers having no need of scales where their own hands will do. The tariff pays it at a price that my principals will find low and the farmers have found very low. They gather it from the nests when the ducks have done with them, and say that the ducks come back to the same nests every year, which is more than can be said of the Trade’s customers.
+
+  The Þjórsá is high this week with the rain on the glaciers, and farmers from beyond it have not come. Their neighbours on this side bring word: they are waiting at the river with their horses and their wool, and the river will go down. So will the meal in the store, if the ship has brought no more than I think.
+
+  A farmer of Holt, owing since the hard spring, came with wool enough to clear half of it, and asked to carry the rest over the winter. Carried over: to be paid in stockings, which his wife is knitting, and which he showed me, half done, out of his saddlebag. I wrote down the half that is done.
+
+  My assistant, young Peder Holm, who came out in the ship to learn the trade, has learnt in a month a little Icelandic, a good deal about fish, and nothing about horses. He fell off his twice in one week. The farmers have lent him the quietest horse in the district, which they say is kinder than the Trade’s own treatment of him, and which he has named after the Governor of the Trade in Copenhagen, out of respect or the contrary.
+
+  ---
+
+  The farmers from beyond the Þjórsá came in a body when the river went down, wet to the waist, with their horses steaming. They traded quickly, the summer being late, and asked after the price of meal in Copenhagen. I told them the tariff. They said they had not asked the tariff, and they were right.
+
+  A boy of nine, who came in with his father from beyond the river and had never seen the sea, stood on the shore the whole of the second day with his back to the store and his face to the water, and would not be fetched in for his meal. His father said to let him. By evening he had asked me twelve questions about the ship, of which I could answer eight, and the skipper, who was ashore, the rest.
+
+  The first gale of the autumn, on the night of the 20th of August, took the planks off the roof of the lower store at one end, like the lid of a pot, and the meal, which was the farmers’ own, was wet to the second row of sacks. We spent the morning drying it on the shore, with the farmers who were still in the district, who came without being asked and would take nothing for it. The next day they took their meal home dry, and said it was the better for the washing.
+
+  The farmer and his daughter from Hraun came again before the ship sailed, with twelve pair of mittens of a pattern of stars in grey and white. I wrote them down as very fine. The farmer said I had written his stockings fine in July. The daughter said they had seen the book. I had shown it to them.
+
+  The reckoning of the debts, farm by farm, as they stand at the ship’s going. Holt: half owing, to be paid in stockings. The fishing farms of Stokkseyri: a boat’s timber and its hooks, to be paid in stockfish at the end of the winter. The farm in the upper district: nothing owing, the farmer having paid in full, and the saddle taken home again, with a promise to bring it next summer, by which time I shall have found a way to buy it that the Trade has not thought to forbid. It is in the book, and so is my pocket.
+
+  The ship sailed on the 2nd of September with the stockfish, the wool and the knitting, and I stay the winter, as the factor here does. The store is half empty and the book half full, and there is credit in it to the spring on most of the farms of the district. The farmers know what they owe. So do I. We are both of us honest about it, and the tariff is not.

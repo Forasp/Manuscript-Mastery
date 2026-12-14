@@ -1,0 +1,167 @@
+schema: 2
+id: the-spectacles
+kind: book
+status: draft
+title: "The Spectacles: an Heroi-Comical Poem in Five Cantos"
+spine: "THE SPECTACLES · LUMLEY"
+author: "Mr Jeremiah Lumley"
+date: { year: 1719, display: "London, 1719" }
+
+stratum: 0
+class: 8
+division: 60
+mark: LUM
+form: q
+
+language: english
+physical:
+  dimensions_cm: [25, 19, 0.5]
+  mass_kg: 0.08
+  binding: "a thin quarto pamphlet stitched in a blue sugar-paper wrapper, a woodcut of a pair of spectacles on the title; CANTO I printed large on the front wrapper, as on every volume of it; the volume numeral in roman on a paper plate at the head of the spine"
+  cover: "A thin, floppy quarto in coarse blue sugar-paper, faded to grey-blue where the light has caught it, the stitching showing through at the fold. Pasted on the front, the title-page woodcut: a pair of round nose-spectacles with no side-arms, drawn as large and solemn as a coat of arms, with tiny rays coming off the lenses. Under it, in black: THE SPECTACLES, CANTO I. A greasy thumbprint at the lower corner, and a paper plate at the head of the spine."
+  condition: worn
+  colour: "faded sugar-paper blue"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: reading-room
+tells: [imprint-checks]
+
+text: |
+  ## Canto I
+  *The Argument.* The Lord Mayor’s Feast at Guildhall. Sir Gideon Pettigrew, Alderman of Cheap and Master of the Worshipful Company of Spectacle-Makers, reaches for the Bill of Fare and finds his Spectacles gone. The Genii of the Livery, who sit unseen upon their Companies’ banners, are roused, and fall to accusing one another. The Spectacles, meanwhile, are not far off.
+
+  I sing the Glass that sat on Gideon’s Nose,
+  the Loss, the Search, the Feuds from which it rose,
+  the Powers that over London’s Halls preside,
+  and how a Knight was robb’d of half his Pride.
+  Say, Muse (for thou wert there, and saw it plain),
+  what Hand convey’d them, and what Hand again?
+
+  ’Twas at the Feast when London crowns her Mayor,
+  and all the City’s Worship gathers there;
+  where Gog and Magog, carv’d in painted Wood,
+  look down on Aldermen, and find them good;
+  where Sheriffs sweat in Scarlet, Wardens dine,
+  and every Livery drowns its Cares in Wine.
+
+  The Chaplain rose to say the Grace; but he,
+  long blind to Print, and deaf to Vanity,
+  had left his Book at home, and, for his Part,
+  could not recall one Line of it by Heart;
+  so bless’d the Cloth, the Candles, and the Cook,
+  and bless’d on, till he met the Mayor’s Look.
+
+  Now came the Venison, borne in solemn State,
+  and Aldermen fell silent as their Plate.
+  Sir Gideon reach’d to read the Bill of Fare;
+  he reach’d again: his Spectacles? Not there.
+  O Muse, what Power so mean, what God so sly,
+  could rob a City Knight of his best Eye?
+
+  No common Glasses these: his Company
+  had ground them for his Year of Mastery;
+  in Silver rode, and pinch’d him at the Bridge,
+  and left a little red, ambitious Ridge;
+  through them he read the Prices and the News,
+  and saw the Faults of Neighbours in their Pews.
+
+  He search’d his Waistcoat, search’d his ruffled Cuff,
+  his Pocket-Book, his Gloves, his Box of Snuff;
+  he ask’d the Sheriff next, “Good Sir, my Glass?”
+  The Sheriff, deaf by Office, let it pass,
+  and, taking it for Toast, cried, “Hear him, hear!”
+  and drank, and wip’d his Chin, and call’d for Cheer.
+
+  A Beadle, summon’d, dropp’d on all his Four,
+  and crawl’d the Length of Carpet, o’er and o’er;
+  he found a Fork, a Bone, a Lady’s Shoe,
+  a Gentleman’s Receipt, a Hound or two
+  (these, being Dogs of Taste, had long been there,
+  and ask’d no Question of the Bill of Fare).
+
+  ---
+
+  Know, Mortals, that above each Livery’s Board
+  there sits a Genius, Guardian of its Hoard:
+  unseen, they perch on Banner, Staff and Crest,
+  and each believes his Company the best.
+  The Goldsmiths’ Genius glitters, small and proud;
+  the Fishmongers’ is damp, and somewhat loud;
+
+  the Cutlers’ keen, the Vintners’ somewhat red,
+  the Stationers’ with Ink about his Head;
+  and on a Fringe, where lesser Powers must sit,
+  too new for Honour and too poor for Wit,
+  the Spectacle-Makers’ Genius, thin and grey,
+  whose Charge it was to watch the Glass that day.
+
+  The Skinners’ Genius, sleek in Ermine, purrs;
+  the Mercers’, gorgeous, rustles in his Furs;
+  the Salters’ counts his Crystals, grain by grain,
+  and tells you, if you ask, the Price of Rain.
+  Each swears the Feast was held in his own Name,
+  and each looks round for somebody to blame.
+
+  Up sprang the Sprite, and shook his Fringe, and cried:
+  “A Theft! a Theft! The Goldsmiths have applied
+  their Arts to it: the Rims were Silver bright,
+  and where is Silver lost but they’ve the Right?”
+  The Goldsmiths’ Genius, flashing, made reply:
+  “We deal in Gold, not Glass. Look to thine Eye.”
+
+  Then rose the Cutlers’, sharp as Razor-Steel:
+  “We cut, but never steal; and I can feel
+  no Edge about this Business. Gentlemen,
+  a Glass may cut the Hand, but not like Men.”
+  He sat. His Fellows hiss’d. A Banner shook.
+  The Goldsmiths’ Genius gave him a Look.
+
+  Then spoke the Fishmongers’, from a Dish of Smelt:
+  “Ye both are Fools. I know, for I have felt
+  a Something in the Sauce, both round and clear:
+  the Glasses swim, my Brothers. They are here.”
+  At once the Vintners’ cried, “Not so! The Wine!
+  I saw them in the Claret, and they’re mine!”
+
+  The Stationers’, with Ink upon his Chin,
+  rose next, and swore the Printers were within
+  the Plot; for Printers, as the World can tell,
+  make Spectacles of all they cannot sell.
+  “Consult the Gazette!” cried he. “All the Town
+  will say it was the Printers.” And sat down.
+
+  Up rose the Mercers’, rustling, soft and fair,
+  and smooth’d a Fold of Satin with an Air:
+  “Good Sirs, we quarrel for a Piece of Glass,
+  and Fools may brawl, but let a Mercer pass.
+  Let each look in his Own, and trust the Rest;
+  and, for my Part, I think the Venison best.”
+
+  The Spectacle-Makers’, who had rais’d the Cry,
+  sat down upon his Fringe, and wonder’d why
+  a Cry so loud should bring so small a Gain:
+  the Blame, it seem’d, was his, and his the Pain.
+  He watch’d the Knight, instead, with anxious Eye,
+  and wish’d himself a Salt-cellar hard by.
+
+  So rag’d the Powers, and all the Banners stirr’d,
+  though no Man felt a Breath, nor heard a Word;
+  the Mayor rose up to give the Royal Health;
+  the Sheriffs drank it, and themselves, by Stealth;
+  and old Sir Gideon, blinking at the Treat,
+  bow’d low to a Pudding, and resign’d his Seat.
+
+  ---
+
+  And where the Glass? Not far, good Reader: there,
+  where first the Venison’s Steam bedimm’d the Air,
+  Sir Gideon, wiping, push’d it up his Brow,
+  and lost it in his Periwig, which now,
+  full-bottom’d, powder’d, curl’d in triple Row,
+  keeps it from all the World, and Him below.
+
+  And none perceiv’d it; for the Powers are blind
+  to what lies nearest, as is all Mankind.
+  The Sprites dispute; the Knight still gropes; and here
+  the Muse, grown hungry, calls for Bread and Beer.

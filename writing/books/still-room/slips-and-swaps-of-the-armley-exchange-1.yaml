@@ -1,0 +1,79 @@
+schema: 2
+id: slips-and-swaps-of-the-armley-exchange-1
+kind: book
+status: draft
+title: "Slips and Swaps: the Bulletins of the Armley Windowsill Exchange, Part I"
+spine: "SLIPS"
+author: "the Armley Windowsill Exchange"
+date: { year: 2140, display: "Leeds, 2140" }
+
+stratum: 3
+divergence: { year: 2064, point: "Medicines are bred into common garden plants, and every kitchen grows its own pharmacy." }
+class: 6
+division: 20
+mark: SLI
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [21, 14.8, 0.4]
+  mass_kg: 0.06
+  binding: "the first of three thin books: leaf-paper bulletins stapled into a cover of grown card the colour of turned soil, with a strip of clear blister-pockets down the spine and one brown seed in the top pocket; SLIPS in plain white type, and the volume number (1.1 to 1.19) in arabic on a small plate at the head of the spine"
+  cover: "A thin, soft cover of grown card in the dark crumbly brown of a freshly turned bed, faintly fibrous, as if it had roots in it once. Printed in plain white type: SLIPS — THE BULLETINS OF 2140. Below, a simple white outline of a windowsill with four pots on it. Down the spine runs a strip of tiny clear blisters; only the top one holds a seed, brown and plump. Two staples, a little rusted, show through the fold."
+  condition: sound
+  colour: "turned-soil brown"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: slips-and-swaps-of-the-armley-exchange, index: 1, of: 3 }
+room: still-room
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  *January 2140.* The bulletin of the Armley Windowsill Exchange, one of the Windowsill Dispensaries of Leeds, through every door from Tong Road to the Ridge and pinned up in Lodhi’s window. A happy new year to every sill. The frost took the aloes on the north side of Town Street, so if yours came through, take a slip off it this month and bring it round.
+
+  WANTED: Sleepwort ‘Long Night’, two slips, for a new baby and her parents at the top of Branch Road. Keep it by the cot, not in it; the scent is the dose, and a baby needs very little. OFFERED: Aloe ‘Kettle’, three pups, from Dot at number 22, whose kitchen faces south and gloats about it.
+
+  A reminder for new members, of whom there are six since the flats on Stanningley Road filled up. Cuttings are free. Bring your own pot. Bring it back. Dose by the leaf and never by the handful, and if you are not sure what a leaf is for, ask before you chew it. Most of us asked.
+
+  Housekeeping. The bulletin has no subscription and never has. It is paid for in biscuits, which are left at Dot’s door on the first of the month, and are counted by Dot’s grandson, who is nine. If you cannot print it, copy it out by hand; if you cannot copy it out, tell it to your neighbour, who will tell hers. It has reached the end of Branch Road this way before.
+
+  Frost notes. Bring the pots in on the cold nights, in a box by the radiator if you have no room by the window. A frosted aloe goes to mush by morning and is no good for a burn or anything else, so please do not dose from one that has gone soft. Put it in the green bin, and take a slip from the neighbour whose aloe was kept in. Nobody on this street has ever been refused one.
+
+  ---
+
+  *April 2140.* The spring swap is on the second Saturday, under the market canopy on Town Street, from ten until the slips run out. Mr Lodhi will lend his trestles again on the usual terms, which are that nobody leaves soil on them and somebody brings him a sleepwort for the stockroom, where the night delivery comes in.
+
+  OFFERED: Feverfew 9, more than anyone needs; the pots on the Tong Road sills have gone strong again, so chew half a leaf and see. Strong feverfew does no harm, but it is rude: it clears a headache and leaves you feeling told off. WANTED: something gentler for Hannah’s mother, who says the 9 shouts.
+
+  Swaps gone wrong, a new column, since we have had two. The ‘Graze’ marigold that Wilf took for his knees was a plain marigold, which is cheerful but does nothing. And the mint that went to number 31 was coughmint, not the cooking kind, so the new potatoes did the whole table’s chests a world of good.
+
+  The labels. Every slip on the swap table must have a label: the name of the plant, the date it was potted, and whether it is from a slip or from seed. Lodhi’s boy has a bundle of white tags and a pen for anybody without. A slip with no label is a gift of trouble, and a slip with a wrong label is a bigger one. The marigold that was not ‘Graze’ taught us that.
+
+  A reply to Hannah’s mother, from the Ridge: Agnieszka has a feverfew that is a Feverfew 9 in everything but temper, being grown in shade on a north sill, and it has not yet learned to shout. Half a leaf, not a whole one, and not after a meal. It will not clear a headache as thoroughly as the sunny sort, but it will not tell her off. It is not quite what she asked for, and the street will keep looking. Bring a pot to the Ridge on Sunday and Agnieszka will fill it.
+
+  ---
+
+  *July 2140.* A dry month. Water in the evening, never at noon: the medicine sits in the leaf, and a scorched leaf is a weak one. The heat suits the ginger, though. Pot ginger ‘Crossing’ is offered by the dozen from the Mensah sill, for anybody going to the coast by coach.
+
+  The Armley heartsease is flowering. For new members: it is not the statin strain in the books, though it came from it. It went its own way on these sills some years back, and nobody has bred it since, only swapped it. It flowers a colour between brown and violet that nobody on the street has a name for.
+
+  Sulking. The ‘Bonewell’ comfrey on the Ridge has stopped putting out leaves and will not be persuaded. Agnieszka has tried it in shade, in sun, and in her daughter’s room with the radio on. If anyone has had a comfrey sulk and come round, write in and say what you did. Comfrey is for outside the skin only, as ever.
+
+  Holidays. Anybody going away this summer should leave a key with a neighbour who will water, and a note saying which pots are medicine and which are only pretty. The medicine is watered by the saucer, from below, in the evening. The pretty ones can be left to look after themselves, and often prefer it. A sill that has gone dry in a heatwave has been the saddest thing on Town Street this month.
+
+  A class from the primary school came down Branch Road on the fourth, with their teacher, to see the sills. The Mensah sill showed them the ginger. One child asked what it was for, and was told, tea, and not being sick on the coach. She wrote it down. Another child asked what the Exchange was for. Mr Mensah said it was for being given things, and nobody has put it better in the bulletin yet.
+
+  ---
+
+  *October 2140.* The autumn swap raised nothing, because nothing is sold, but Lodhi’s trestles came back clean and he has his sleepwort. He says the night delivery is now so calm that the driver stays for tea. We count this a success for the Exchange, and not entirely for the driver.
+
+  Moved away: the Pickles family from Theaker Lane, to Hull, with eight pots in the back of the van and the heartsease on the dashboard. They have promised to start an exchange on their new street. Hull has dispensaries of its own, but none, we feel sure, with a heartsease of that colour.
+
+  Winter rota. Some of us cannot get out in the cold, and the slips should not stop for that. A list is going round of who is willing to carry a pot to a door on a Saturday, and who is willing to be carried to. Nine names so far, and one of them has put herself on both lists. She says she has no idea which she will need. That is the right answer.
+
+  WANTED: an aloe for the school kitchen, where the dinner staff say there is always a burn by Friday. OFFERED: whatever comes in over the cold months, which is mostly coughmint and advice. Bring a pot. The next bulletin is in January, if Dot’s printer holds out, and by hand if it does not.
+variants:
+  - paragraph: 12
+    text: "The Armley heartsease is flowering. For new members: it is not the statin strain in the books, though it came from it. It went its own way on these sills some years back, and nobody has bred it since, only swapped it. It flowers a colour between violet and grey that nobody on the street has a name for."

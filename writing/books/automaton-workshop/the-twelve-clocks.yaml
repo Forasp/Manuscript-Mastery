@@ -1,0 +1,37 @@
+schema: 2
+id: the-twelve-clocks
+kind: document
+status: draft
+title: "The Five Clocks"
+spine: ""
+author: "Unsigned, in green ink"
+date: { year: null, display: "undated; the green ink is old" }
+home_slot: automaton-workshop.clock-wall
+
+language: english
+physical:
+  dimensions_cm: [12.5, 7.5, 0.04]
+  mass_kg: 0.003
+  binding: "none: a buff index card hung on a brass pin at the end of the clock wall by a loop of faded red cord through a punched hole; written on one side in green ink"
+  cover: "A buff index card hanging on a brass pin from a loop of red cord gone pink with age, at the end of a wall of five stopped clocks. Written in small, slanted green ink, a handful of short lines. One edge is dented in a neat curve where a winding key has been hooked through the cord and left hanging against it."
+  condition: sound
+  colour: "buff, green ink"
+
+length: fragment
+drop_cap: false
+yield: { read: 1, shelve: 0 }
+puzzles: [automaton-workshop.impossible-hour]
+room: automaton-workshop
+
+text: |
+  # The Five Clocks
+
+  Key on the hook under the third. Ten turns each, no more.
+
+  The fourth runs fast in summer. Leave it; it catches itself up.
+
+  They’re the Eighth’s, and like the one on the landing they’ll strike thirteen if they’re let.
+
+  Wind them all. Set them as the notes say. Don’t leave them stopped, whatever the notes say.
+
+  A stopped clock in this house is a room holding its breath.

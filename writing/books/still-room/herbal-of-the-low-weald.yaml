@@ -1,0 +1,77 @@
+schema: 2
+id: herbal-of-the-low-weald
+kind: book
+status: draft
+title: "A Herbal of the Marsh Villages of the Low Weald"
+spine: "HERBAL OF THE LOW WEALD"
+author: "The herb-wives of the Marsh Villages"
+date: { year: null, display: "the Marsh Villages of the Low Weald, in the summer the dykes were walked" }
+
+stratum: 1
+class: 6
+division: 20
+mark: LOW
+form: ""
+
+language: weald-speech
+physical:
+  dimensions_cm: [24, 18, 3.5]
+  mass_kg: 0.8
+  binding: "calf stained a deep reed-green, over boards, sewn on four cords; thick rag paper, each plant drawn in ink and coloured by hand, every drawing with its mouth open and a speech-scroll lettered beside it; the gilt border of reeds on both boards shifts and ripples in candlelight like water at a dyke’s edge"
+  cover: "Deep reed-green calf, soft and a little scuffed, with a gilt border of upright reeds that seems to sway when the light moves. In the centre, a hand-coloured drawing pasted onto the board: a tall pink marsh-mallow, leaves soft and grey-green, with a tiny open mouth among its flowers and a curling speech-scroll beside it, its letters too small to read. A few dry grass seeds caught in the hinge."
+  condition: worn
+  colour: "reed green"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+materials:
+  - { id: pressed-flower, count: 1 }
+room: still-room
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  # A Herbal of the Marsh Villages
+  ## of the Low Weald, with what the plants say
+
+  Every plant in the Low Weald can speak, as everyone in the Marsh Villages knows, though most of them keep it for the day they are cut. We have drawn each one as we found it, mouth open, and set down what it said. The herb-wives of Sallow End and Fleet Lees and the six villages between have checked every word, and the plants have checked the herb-wives.
+
+  The rule of the marsh is short. Ask before you cut. Thank after. If you forget either, apologise, and mean it, for a plant will forgive a late apology sooner than a late thank-you, and none of them forgives being pulled up by the root without a word.
+
+  ---
+
+  **MARSH-MALLOW.** By every dyke, tall and soft-leaved, pink in August. The root, boiled, soothes a raw throat and a raw temper. *It says: “Gently. I have only the one root, and I was using it.”*
+
+  **SUNDEW.** On the wet heath, red and sticky as a jam spoon. It catches flies and eats them, and will tell you so at length, with particulars. Good for a cough. *It says: “Sit down. Let me tell you about Tuesday’s fly.”*
+
+  **FLEABANE.** Strewn on cottage floors against fleas. *It says: “I am not against fleas. Fleas are against me. Write it properly.”* We have.
+
+  **BOG-MYRTLE.** Sweet gale. Brewed in the marsh ale, and rubbed on the arms against midges. The best-natured plant in the Weald, so long as you are brewing it. *It says: “Ale? Then take what you like.”*
+
+  **COMFREY.** Knitbone. A poultice of the leaf for a sprain, of the root for a break. A plant of few words, all of them practical. *It says: “Hold still.”*
+
+  **WATER-MINT.** In the ditches, where you smell it before you see it. For the belly, and for a room that has been shut up too long. It talks over everything else in the basket. *It says: “Me first. Me first. Smell that? That’s me.”*
+
+  **MEADOWSWEET.** In the wet meadows by the sluices, frothy and cream-coloured, and smelling of honey from ten paces. A tea of the flowers for a headache and a stiff back; it is the herb-wives’ first answer to a bad Monday. It will not be put in the same basket as the mint, the two having fallen out in a year nobody now remembers. *It says: “Sweet, yes, but not only sweet. Write the rest.”*
+
+  **YARROW.** Staunchwort, on the dry banks and along the church-walk. The leaf, bruised and laid on a cut, closes it, and the herb-wives keep one in every apron for the knife-hand. It likes to be asked by name, and its name is always the same, which it finds restful. *It says: “Press. Hold. Count ten. I will do the rest.”*
+
+  **PLANTAIN.** Ribwort, on every path and gateway, trodden on from one year’s end to the next, and the kindest plant in the Weald about it. The leaf, chewed and laid on a nettle-sting or a bee-sting, takes the heat out. Stung children are the only people it has ever been known to hurry for. *It says: “I have been walked on by better. Where does it hurt?”*
+
+  **SELF-HEAL.** Short and purple in the churchyard grass, where the mower misses it. A poultice of the leaf for a small sore that will not close, and a cup of its tea for a sore mouth. It heals itself first, the herb-wives say, which is why the scythe does it so little harm, and why it is so slow to take offence. *It says: “Little cuts, little cuts. Bring me the little ones.”*
+
+  **ELDER.** By the farm gate, in flower at midsummer in white plates the width of a hand. The flowers, steeped, are drunk hot for a cold in the head and the first shivers of a fever, and the berries are made into a dark cordial after harvest. It grows nearest the doors of those who need it, and takes the credit. *It says: “I was here before the house. Do come in.”*
+
+  **CHAMOMILE.** Low and white-eyed, on the dry paths by the sheepfolds, smelling of apples when trodden. A tea of the flower-heads, warm, at bedtime, for the restless child and the over-tired cook. It is fond of being trodden, and says so, which has made the path-sweepers of Fleet Lees slow to sweep it. *It says: “Step on me. Go on. Now sleep.”*
+
+  **NETTLE.** In the corner of every yard, and at the corner of every grudge. The young tops in spring, boiled as greens, are the first fresh thing the villages eat after the long winter, and the herb-wives say they set the blood right. It stings, as it must, and says in its own defence that it is people who grasp. *It says: “Take me by the stem, firm, like you mean it. Then I never mind.”*
+
+  ---
+
+  **SALLOW.** The grey willow of the marsh edges. The bark, steeped, for fever and an aching back. The sallow does not speak, and the herb-wives say it never has, not even in their grandmothers’ time, when the sea came over the wall and the whole marsh was shouting. It stood in the water to its knees and kept its counsel. We cut it last and apologise first, and it has never once said whether that was enough.
+marginalia:
+  - hand: green
+    after_paragraph: 3
+    text: "Apologise. It helps."
+  - hand: flett
+    after_paragraph: 3
+    text: "House-year 58, through the Drop tonight. I don’t know what your voice is like, so I apologised in mine. The marsh-mallow forgave me first."

@@ -1,0 +1,67 @@
+schema: 2
+id: iutys-shelf-roll
+kind: book
+status: draft
+review: [egyptian-reader]
+title: "The Dedication Roll of the Shelves"
+spine: ""
+author: "Iuty of Djedu, the Second Keeper"
+date: { year: null, display: "written in the Margin, in the Second Keeping" }
+
+stratum: 0
+class: 2
+division: 40
+mark: IUT
+form: s
+
+language: egyptian
+physical:
+  dimensions_cm: [24, 5, 5]
+  mass_kg: 0.18
+  binding: "a papyrus roll of eight sheets pasted end to end, rolled tight with the writing inside and tied round the middle with a flax cord; neat hieratic in black, the shelf numbers in red; a clay sealing on the cord pressed with the house’s open hand"
+  cover: "A tight roll of reed-brown papyrus as long as a forearm, tied at the middle with a pale flax cord. On the outside of the roll, written along it in black as one writes on the shoulder of a jar, a short line of hieratic with one red sign, so nobody need open it to know what it holds. A small lump of grey clay on the cord, stamped with a tiny open hand. The ends of the roll are a little frayed and darker, where fingers have held it."
+  condition: sound
+  colour: "reed brown"
+
+length: excerpt
+drop_cap: false
+yield: { read: 2, shelve: 1 }
+room: tablet-vault
+tells: [imprint-checks]
+
+text: |
+  Roll of the shelves of this house, by number, with what each holds and what was said over it. Made by Iuty of Djedu, scribe.
+
+  Shelf 1. By the slot in the wall. The count of what comes. *Be exact.*
+
+  Shelf 2. The same. *Be exact.*
+
+  Shelf 40. The long hall. Letters. *Stay shut until you are wanted.*
+
+  Shelf 118. The hall of the tellers. Tales. *Do not believe all of them.*
+
+  Shelf 150. The hall of the physicians. Writings of healing, and of what is to be given for what. *Be certain, or say that you are not.* The remedies on it are set down more plainly since.
+
+  Shelf 160. The wall of the singers. Songs, written out so that they should not wander. *Keep your tune.* It was said at the left end, where the first roll lies, and the rest heard it from there.
+
+  Shelf 203. The quiet room. The dead. *Be quiet.*
+
+  Shelf 220. The field-room. The measures of land and the marks of boundaries. *Stay where you were put.* I have not had to say it twice.
+
+  Shelf 240. The room of names. Lists of names, each in its order. *Keep your order.* The number on its end is written plainer than on the rest.
+
+  Shelf 260. The copyists’ wall. Copies, each beside its master. *Be like your master, and no better.* I said it over my own copies, and they took it well.
+
+  Shelf 280. The corner of sayings. Riddles and sayings, together. *Wait to be asked.* The sayings were made to be repeated, and the riddles were not.
+
+  Shelves 300 to 340. The trays under the house, for clay. *Bear it level.*
+
+  Shelf 341. Not a shelf: the arms of whoever carries. *Bear it as the shelf bears it.*
+
+  Shelf 380. The low shelves by the copyists’ door. The exercises of children, the copied lines and the blots. *Be patient with us.* It was said aloud, and loudly.
+
+  Shelf 400. The last shelf of the long wall. Full. *Do not sag.* The board was tried with the hand before the words were said.
+
+  Shelf 412. Empty. *Wait. Something is coming.*
+
+  Here the roll stops, at four hundred and twelve. It is not finished. There is room on it.

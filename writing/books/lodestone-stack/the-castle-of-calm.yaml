@@ -1,0 +1,79 @@
+schema: 2
+id: the-castle-of-calm
+kind: book
+status: draft
+title: "The Castle of Calm; or, Nothing to Fear: A Romance"
+spine: "CASTLE OF CALM"
+author: "Eliza Banfield"
+date: { year: 1796, display: "London, 1796" }
+
+stratum: 4
+class: 8
+division: 40
+mark: BAN
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [17, 10.5, 2.2]
+  mass_kg: 0.3
+  binding: "a duodecimo in the regulation dark blue cloth, the edges sprinkled blue; a brass compass-rose let into the front board with its south-east point picked out; CASTLE OF CALM in gilt on the spine; the spine faintly magnetic, filings in a fine fern; the part number in arabic on a small plate at the head of the spine"
+  cover: "A small, plump romance in dark blue cloth, the edges sprinkled blue, the spine creased white in three places where it has been read lying down. A brass compass-rose is let into the front board, its south-east point picked out bright. CASTLE OF CALM in gilt on the spine, and iron filings clinging along it in a fine fern."
+  condition: worn
+  colour: "dark blue"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: possesses
+    trigger: carry
+    ends: counter:quell
+    note: "It would like you to breathe out and not be afraid of anything. Quelled, it is a novel."
+yield: { read: 2, shelve: 1 }
+room: lodestone-stack
+tells: [possesses]
+
+text: |
+  **The Castle of Calm.** *Volume the second, chapter the third.*
+
+  Night lay on the Apennines, and the castle of Roccalba was very quiet.
+
+  Laurentia woke. A cry, faint and long, came from the far end of the gallery.
+
+  Reader, it was not a cry. Breathe out. Good.
+
+  Laurentia lit her candle at the embers and went along the gallery towards the sound.
+
+  Reader, there is nothing at the end of the gallery. Read on.
+
+  The gallery was long, and hung on both sides with the portraits of the lords of Roccalba, each in his ruff or his armour, each with a hand laid upon a book. Laurentia held her candle to the first of them as she passed. He regarded her with an entirely mild expression. Reader, so should you regard him. His eyes do not follow anyone.
+
+  Beyond the portraits hung a tapestry of a hunt, and the stag in it had been worked by some patient hand so as to look at no one. The hounds were calm. The hunters were calm. Reader, look at the stag, and let your shoulders fall. Good.
+
+  Under the tall window stood a stone bench, and on the bench a cushion that some servant had plumped that very afternoon. Laurentia noticed it, and was glad of it, and went by. Reader, a plumped cushion is a cushion and no more. You may sit upon your own, presently, when this chapter is done.
+
+  The floor of the gallery was laid in black and white squares, and her steps made a small, regular sound upon them: one, and one, and one. Reader, count them if you like. They are only steps. The cry came again, fainter now, and Laurentia was not frightened, and nor are you.
+
+  At its end hung a long veil, stirring. Behind it, something tapped.
+
+  It is a window, and a loose shutter. Do not be afraid. Laurentia was not.
+
+  She drew the veil aside: the shutter, the wind, the hills white under the stars.
+
+  She barred the shutter, went back to bed, and slept until six.
+
+  The bell of the chapel at Roccalba struck six, and Laurentia rose with it. Tonia brought the hot water, and opened the shutters upon a morning that was entirely arranged. Reader, rise with her. Open your own shutters. The hills are where they were yesterday.
+
+  Breakfast was in the long hall, with her aunt, Donna Costanza, who asked whether she had slept. "Like a stone, aunt," said Laurentia. "Quite right," said Donna Costanza, and added that the wind had been busy at the shutters in the night, and that she would speak to old Bruno about it. Reader, there was a cry. It was the wind.
+
+  Bruno came after breakfast with a ladder and a leather bag, and saw to the shutter at the end of the gallery. It took a quarter of an hour, and he whistled the whole of it. Laurentia stood by and watched. Reader, a shutter well seen to is a shutter you need never think of again.
+
+  In the forenoon she walked on the terrace, where the lemon trees stood in their tubs and the hills lay white and gold beyond the wall. She walked its length and back, forty steps each way, with her hands folded. Reader, walk with her. Take forty steps. The hills are the hills, and there is nothing in them.
+
+  At noon a letter came from her father at Florence. He wrote that the vintage was good, that he was well, and that she was to be happy at Roccalba. Laurentia read it twice, and was happy. Reader, you may be glad of the letter also. It is a very good letter.
+
+  Supper was soup, bread and a dish of chestnuts, eaten by the fire in the long hall. Donna Costanza read aloud a page of the almanack, and nobody was alarmed by it. Laurentia yawned at nine, and the household went up at ten. Reader, go up with them. The stairs are shallow, and the candles are lit.
+
+  Reader, you will sleep at ten, and not be afraid of anything.
+
+  Nor tomorrow, in the next chapter. Breathe out. Good.

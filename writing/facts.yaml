@@ -1,0 +1,2209 @@
+schema: 1
+facts:
+
+  - id: order:call-number
+    kind: placement
+    statement: A call number reads Stratum · Class.Division · Mark · Form, and the spine label shows it.
+    hint: "Read the spine label: stratum, class and division, the author’s three letters, then the size."
+    needed_in: vestibule
+    serves: [placement]
+
+  - id: order:classes
+    kind: placement
+    statement: The ten classes (0 Catalogues & Keys … 9 Chronicle & Chart) and what each covers.
+    hint: "Ten classes. Find the subject, and the class follows. Class 0 is the house’s own records."
+    needed_in: vestibule
+    serves: [placement]
+
+  - id: order:shelving-rules
+    kind: placement
+    statement: "Shelving priority: Severed to its Closed Stack; folio, scroll and tablet to oversize; class picks the room; stratum picks the bay; then division, divergence year, mark and volume pick the slot."
+    hint: "Room by class, bay by stratum, then slot by division and author’s letters. Big books go to the big shelves."
+    needed_in: vestibule
+    serves: [placement]
+
+  - id: order:volume-order
+    kind: placement
+    statement: Volumes of a set shelve in number order, side by side.
+    hint: "Volumes stand in number order. A gap in the run is a missing volume."
+    needed_in: vestibule
+    serves: [placement, vestibule.register-gap, bindery.five-threads, catalogue-hall.reassemble]
+
+  - id: order:house-works-stratum-0
+    kind: stratum-tell
+    statement: Books written in the Margin itself are shelved as Stratum 0, whatever they look like. They carry the open-hand watermark.
+    hint: "The open hand in the lower margin means a house book: Stratum 0, however strange it looks."
+    needed_in: vestibule
+    serves: [placement]
+
+  - id: order:tell-attested
+    kind: stratum-tell
+    statement: Stratum 0 (Attested) books have imprints, dates and places that agree with known history.
+    hint: "Dates and places that check out: Attested, Stratum 0."
+    needed_in: vestibule
+    serves: [placement]
+
+  - id: order:tell-legendary
+    kind: stratum-tell
+    statement: Stratum I (Legendary) books have gilt that shifts in candlelight and scripts in tongues that never existed.
+    hint: "Gilt that swims in candlelight, letters from no real tongue: Legendary, Stratum I."
+    needed_in: vestibule
+    serves: [placement]
+
+  - id: order:tell-divergent
+    kind: stratum-tell
+    statement: Stratum II (Divergent) books have imprints that are subtly wrong (a city, ruler or date), and they sort by divergence year.
+    hint: "A date or city that’s nearly right: Divergent, Stratum II. Earliest divergence first."
+    needed_in: vestibule
+    serves: [placement]
+
+  - id: order:tell-projected
+    kind: stratum-tell
+    statement: Stratum III (Projected) books are made of materials that shouldn't exist yet, and their text rearranges between readings.
+    hint: "Materials not yet invented, text that won’t hold still: Projected, Stratum III."
+    needed_in: reading-room
+    serves: [placement]
+
+  - id: order:tell-severed
+    kind: stratum-tell
+    statement: "Stratum IV (Severed) books are too hot to hold, too heavy to lift, or won't be set down anywhere but home. The late Turning flung them all over the house; each goes only to its Closed Stack, once that is open and the keeper has what handles it. They never count for or against a room."
+    hint: "A book that burns, won’t lift, or keeps coming back is Severed. Leave it be until its Closed Stack opens."
+    needed_in: vestibule
+    serves: [placement, curse:recursive, curse:immovable, curse:hot]
+
+  - id: curse:restless-rests-when-shelved
+    kind: curse-remedy
+    statement: A cursed (restless) book calms once it is shelved in its true place.
+    hint: "A restless book settles when it’s home. Shelve it true and the trouble stops."
+    needed_in: vestibule
+    serves: [curse:flees, curse:darkens, curse:repels, curse:heavy, curse:scatters, curse:whispers, curse:attracts]
+
+
+  - id: curse:flees-strap
+    kind: curse-remedy
+    statement: A strapped book cannot flee (the bindery's book-strap).
+    hint: "A book that runs can be strapped shut. The Bindery makes straps."
+    needed_in: bindery
+    serves: [curse:flees]
+
+  - id: curse:darkens-shelve
+    kind: curse-remedy
+    statement: The Night Sonnets dim the room while they are held open. Shelving them ends it.
+    hint: "The night-poems put the lamps out. Get them onto their shelf."
+    needed_in: reading-room
+    serves: [curse:darkens, reading-room.lamp-writing]
+
+  - id: vestibule:primer-opens-reading-room
+    kind: puzzle
+    statement: Shelving A Short Key to the Keeper's Order in its place, with the Vestibule a quarter restored, opens the Reading Room.
+    hint: "The letter said: put the little primer where it belongs, and the hall a quarter right, and the Reading Room will open."
+    needed_in: vestibule
+    serves: [vestibule.primer-door]
+
+  - id: vestibule:registers-in-order
+    kind: puzzle
+    statement: The Register case holds eleven volumes, I to XI, in order.
+    hint: "Eleven registers survive. They go in number order in the case."
+    needed_in: vestibule
+    serves: [vestibule.register-gap]
+
+  - id: vestibule:seventh-is-blank
+    kind: puzzle
+    statement: Register VII exists but is blank. The Seventh Keeper is forgotten, and a blank, unlabelled volume belongs in the gap.
+    hint: "Six registers stand before the Eighth, not seven. The blank book belongs in the gap."
+    needed_in: vestibule
+    serves: [vestibule.register-gap]
+
+  - id: place:register-of-keepers-seventh
+    kind: placement
+    statement: The blank codex found in the Book Drop hopper is Register VII.
+    hint: "The blank book in the Drop’s hopper is the Seventh’s register."
+    needed_in: vestibule
+    serves: [placement, vestibule.register-gap]
+    not_from: [register-of-keepers-seventh]
+
+  - id: vestibule:ledger-wakes-drop
+    kind: puzzle
+    statement: The Book Drop only delivers while its ledger is on its shelf.
+    hint: "The Drop’s ledger belongs on its shelf. The Drop sulks without it."
+    needed_in: vestibule
+    serves: [vestibule.drop-wakes]
+
+  - id: reading-room:lamp-ends-reader-stays
+    kind: puzzle
+    statement: The Qasida of the Lamp ends with the words "the reader stays". They are the lectern case's answer.
+    hint: "“For the reader who knows how the lamp ends.” The Qasida ends: the reader stays."
+    needed_in: reading-room
+    serves: [reading-room.lectern-case]
+    not_from: [the-falconers-word]
+
+  - id: reading-room:kindle-lights-lamps
+    kind: puzzle
+    statement: Kindle lights a lamp's wick by attention, and the Reading Room has six lamps.
+    hint: "Kindle lights a wick by looking at it properly. Six lamps in the Reading Room."
+    needed_in: reading-room
+    serves: [reading-room.lamp-writing, reading-room.passage]
+
+  - id: reading-room:beckon-calls-to-hand
+    kind: puzzle
+    statement: Beckon calls a thing to the keeper's hand, even from a high shelf.
+    hint: "The falconer’s word calls a thing to the hand. Use it on what you can’t reach."
+    needed_in: reading-room
+    serves: [reading-room.gallery-reach]
+
+  - id: reading-room:desk-faces-window
+    kind: puzzle
+    statement: The Reading Room's desk belongs facing the window.
+    hint: "A reading desk should face the window, the Fifth Keeper said."
+    needed_in: reading-room
+    serves: [reading-room.lamp-writing]
+
+  - id: reading-room:passage-to-bindery
+    kind: puzzle
+    statement: Beyond the Reading Room's far door is a dark passage with lamps of its own, leading to the Bindery. Light them, and the Bindery key opens its door.
+    hint: "The passage past the Reading Room needs its own lamps lit. The Bindery is at the end."
+    needed_in: reading-room
+    serves: [reading-room.passage]
+
+  - id: spell:kindle
+    kind: recipe
+    statement: "Kindle is light + flame."
+    hint: "Light, set against flame: the Fifth Keeper’s lamp-working."
+    needed_in: reading-room
+    serves: [reading-room.lamp-writing, reading-room.passage]
+
+  - id: spell:beckon
+    kind: recipe
+    statement: "Beckon is draw + book."
+    hint: "Draw, set against book: the falconer’s calling word."
+    needed_in: reading-room
+    serves: [reading-room.gallery-reach]
+
+  - id: spell:mend
+    kind: recipe
+    statement: "Mend, as a working, is join + thread (the press does the same by hand)."
+    hint: "Join, set against thread: Wen’s mending without the press."
+    needed_in: bindery
+    serves: [bindery.press]
+
+  - id: recipe:mended-book
+    kind: recipe
+    statement: "Mend at the press: a torn book, one length of binding thread and one measure of paste on the platen, then wind it down."
+    hint: "Torn book, thread, paste, into the press, and wind it down."
+    needed_in: bindery
+    serves: [bindery.press]
+
+  - id: recipe:book-strap
+    kind: recipe
+    statement: "Book-strap at the press: one leather offcut and one length of binding thread."
+    hint: "A strap: a leather offcut and a length of thread."
+    needed_in: bindery
+    serves: [curse:flees]
+
+  - id: bindery:torn-books-mend-here
+    kind: puzzle
+    statement: Torn books, like The Cartographer's Daughter, are mended at the Bindery press before they can be read or shelved.
+    hint: "Torn books go to the Bindery press. Mend first, read after."
+    needed_in: bindery
+    serves: [bindery.press, catalogue-hall.reassemble]
+
+  - id: bindery:satchel-mends
+    kind: puzzle
+    statement: "Wen's torn satchel by the door mends at the press (thread, paste and a leather offcut), and becomes a bag that holds more than it ought."
+    hint: "Wen’s satchel by the door: mend it at the press with a leather patch."
+    needed_in: bindery
+    serves: [bindery.satchel]
+
+  - id: bindery:service-hatch
+    kind: puzzle
+    statement: There is a service hatch behind the main press. Move the press to reach it.
+    hint: "The manual says there’s a hatch behind the main press."
+    needed_in: bindery
+    serves: [bindery.hidden-niche]
+
+  - id: bindery:five-threads-run
+    kind: puzzle
+    statement: Wen's Five Threads are five volumes, I–V, and belong in order on her own labelled shelf.
+    hint: "Five Threads, five volumes, on the Fourth Keeper’s own shelf, in order."
+    needed_in: bindery
+    serves: [bindery.five-threads]
+
+  - id: spell:hoist
+    kind: recipe
+    statement: "Hoist is lift + book: carry several books floating at the shoulder."
+    hint: "Lift, set against book: the Ascensionists’ way of bearing a stack."
+    needed_in: long-stair
+    serves: [long-stair.toppled-case]
+
+  - id: long-stair:empty-case-first
+    kind: puzzle
+    statement: The toppled landing case must be emptied of its books before it can be pushed upright.
+    hint: "“Empty before moving,” Tull wrote. Take the books out first."
+    needed_in: long-stair
+    serves: [long-stair.toppled-case]
+
+  - id: long-stair:seventh-step-loose
+    kind: puzzle
+    statement: The seventh step is loose and hollow, Tull's hidey-hole.
+    hint: "Tull’s hidey-hole is under the seventh step."
+    needed_in: long-stair
+    serves: [long-stair.seventh-step]
+
+  - id: long-stair:landing-divisions
+    kind: placement
+    statement: "Each landing holds one division, going up: 1.00 philosophy, 1.10 metaphysics, 1.20 ethics, 1.30 logic."
+    hint: "Philosophy at the foot, then metaphysics, ethics, and logic at the top, Tull said."
+    needed_in: long-stair
+    serves: [placement, long-stair.stair-of-argument]
+
+  - id: map-gallery:globe-year
+    kind: puzzle
+    statement: The great globe's world turned in 1611 (the open Arctic passage), so its wheels read 6 / 1 / 1 after the engraved 1 (century 16, decade 1, year 1).
+    hint: "The atlas of the open north: its world turned in 1611."
+    needed_in: map-gallery
+    serves: [map-gallery.globe-date]
+
+  - id: map-gallery:globe-wheels
+    kind: puzzle
+    statement: "The globe wants the year its world turned, set as century, decade and year on its three wheels."
+    hint: "The globe’s plate: century, decade, year."
+    needed_in: map-gallery
+    serves: [map-gallery.globe-date]
+
+  - id: map-gallery:drawer-four
+    kind: puzzle
+    statement: Drawer four sticks because a folio chart is in it. Folios belong on the oversize shelves.
+    hint: "Drawer four isn’t broken. Something too big is in it."
+    needed_in: map-gallery
+    serves: [map-gallery.drawer-four]
+
+  - id: map-gallery:one-coast
+    kind: puzzle
+    statement: The five Selvar survey sheets hang on the chart rail in sheet order, west to east.
+    hint: "Five sheets of one coast, west to east on the rail."
+    needed_in: map-gallery
+    serves: [map-gallery.one-coast]
+
+  - id: recipe:candle
+    kind: recipe
+    statement: "A candle at the chandlery: one measure of wax and one wick, dipped at the rack and hung to cool."
+    hint: "Wax and a wick, dipped at the rack."
+    needed_in: chandlery
+    serves: [chandlery.dipping-rack]
+
+  - id: spell:gather
+    kind: recipe
+    statement: "Gather is draw + dust: pull the loose scatter into one heap."
+    hint: "Draw, set against dust: Mekhitar’s answer to a dusty bench."
+    needed_in: chandlery
+    serves: [placement]
+
+  - id: chandlery:good-spares
+    kind: puzzle
+    statement: The good spare candles are set fast in their mould. Warm the wax (Kindle the hearth) to free them.
+    hint: "The good spares are stuck in old wax. Warm it."
+    needed_in: chandlery
+    serves: [chandlery.good-spares]
+
+  - id: chandlery:four-flames
+    kind: puzzle
+    statement: Each world's wax burns its own colour. One candle of each stratum's wax, lit together on the candle tree.
+    hint: "A candle of every stratum’s wax, lit together."
+    needed_in: chandlery
+    serves: [chandlery.four-flames]
+
+  - id: scriptorium:copy-the-key
+    kind: recipe
+    statement: The press's key is drawn in a copybook. Copy its wards at the scriptorium desk in iron ink on a blank card.
+    hint: "The copybook has the key’s wards. Copy them at the desk."
+    needed_in: scriptorium
+    serves: [scriptorium.damaged-key]
+
+  - id: scriptorium:fourth-seat
+    kind: puzzle
+    statement: A tired keeper may sit at the fourth seat and ask for a fair copy. The house allows three.
+    hint: "Iuty: sit at the fourth seat and ask for a copy."
+    needed_in: scriptorium
+    serves: [scriptorium.fourth-seat]
+
+  - id: scriptorium:four-inks
+    kind: puzzle
+    statement: "One ink of each stratum in the rack: 0 iron-gall, I world-sea cuttlefish, II Tuscan oak-and-copper, III lumen."
+    hint: "One ink per stratum in the four wells."
+    needed_in: scriptorium
+    serves: [scriptorium.four-inks]
+
+  - id: chronicle-stacks:cage-call-number
+    kind: puzzle
+    statement: "The cage opens to its own call number: Correspondence, under Flett's mark, 0 · 9.47 · FLE. Its four drums take the numbers: 0 / 9 / 4 / 7."
+    hint: "The cage opens to its own call number. Correspondence, under the writer’s own mark."
+    needed_in: chronicle-stacks
+    serves: [chronicle-stacks.the-cage, chronicle-stacks.the-bundle]
+
+  - id: chronicle-stacks:letters-in-order
+    kind: puzzle
+    statement: Flett's six letters belong in the cage in volume order.
+    hint: "Six letters, in their order, in the cage."
+    needed_in: chronicle-stacks
+    serves: [chronicle-stacks.letters-in-order]
+
+  - id: orrery:arms-1937
+    kind: puzzle
+    statement: Set the orrery's arms to the planets' positions for 2 November 1937, from the Selvar light's Nautical Almanac.
+    hint: "The almanac’s bookmark: 2 November 1937. Set the arms to that night."
+    needed_in: orrery
+    serves: [orrery.set-the-arms]
+  - id: orrery:under-skylight
+    kind: puzzle
+    statement: An orrery must stand under the sky it copies, on the brass circle under the skylight.
+    hint: "Harker: an orrery sulks unless it can see the sky. The brass circle."
+    needed_in: orrery
+    serves: [orrery.under-the-sky, orrery.turning]
+  - id: orrery:almanacs-shelved
+    kind: puzzle
+    statement: Almanacs belong together on their shelf "so the year can find itself". With the orrery placed, it turns at dusk.
+    hint: "Every almanac on its shelf, and the orrery under the sky. Wait for dusk."
+    needed_in: orrery
+    serves: [orrery.turning]
+  - id: recipe:lens-spirit
+    kind: recipe
+    statement: "Lens-spirit at the still: two pressed flowers and one measure of salt, heated slowly."
+    hint: "Two pressed flowers, a measure of salt, a slow flame under the alembic."
+    needed_in: still-room
+    serves: [still-room.lens-spirit]
+  - id: recipe:tincture
+    kind: recipe
+    statement: "Tincture at the still: one pressed flower and one ink, heated slowly."
+    hint: "One flower, one ink, the slow flame: a tincture for torn paper."
+    needed_in: still-room
+    serves: [placement]
+  - id: still-room:keepers-drawers
+    kind: puzzle
+    statement: The herb drawers are labelled in four keepers' hands. Each keeper's book lists the herbs they kept, and the green drawer takes the rest.
+    hint: "Sort the herbs by whose hand labels the drawer. Their books say which herbs."
+    needed_in: still-room
+    serves: [still-room.keepers-drawers]
+  - id: recipe:lamp-oil
+    kind: recipe
+    statement: "Two pressed seeds at the seed press give one measure of lamp oil."
+    hint: "Two pressed seeds make a measure of lamp oil."
+    needed_in: still-room
+    serves: [placement]
+  - id: cipher-cabinet:jaladri-values
+    kind: puzzle
+    statement: "Jaladri's chronogram for the year he came, 1742 AJ (1814–15 CE), read backwards: netra (2) · samudra (4) · turangga (7) · bumi (1)."
+    hint: "Jaladri’s year, in number-words, read backwards."
+    needed_in: cipher-cabinet
+    serves: [cipher-cabinet.jaladri-lock]
+  - id: cipher-cabinet:seventh-plaintext
+    kind: puzzle
+    statement: The enciphered sheet reads with a simple shift, at the cipher wheel's first setting.
+    hint: "Try the wheel’s first setting first, Morosin says."
+    needed_in: cipher-cabinet
+    serves: [cipher-cabinet.seventh-note]
+    not_from: [the-seventh-sheet]
+  - id: cipher-cabinet:drawer-order
+    kind: puzzle
+    statement: The 26 drawers take the bell-ringers' alphabet in its own order, not A–Z.
+    hint: "The bell-ringers’ alphabet has its own order. File the cards by it."
+    needed_in: cipher-cabinet
+    serves: [cipher-cabinet.twenty-six]
+  - id: spell:settle
+    kind: recipe
+    statement: "Settle is still + dust: calm every restless book nearby for a while."
+    hint: "Still, set against dust: the Sleep-Wardens’ hush."
+    needed_in: dream-gallery
+    serves: [curse:darkens, curse:whispers]
+  - id: dream-gallery:sleeping-lock
+    kind: puzzle
+    statement: "The glass case opens to a sleeper: sleep a night (in your bed), and in the morning it stands open."
+    hint: "The case opens to the sleeper. Sleep a night, then come back."
+    needed_in: dream-gallery
+    serves: [dream-gallery.sleeping-lock]
+  - id: dream-gallery:blank-panel
+    kind: puzzle
+    statement: The ceiling's blank panel shows a hand writing in green, which is the cover of Dreams, Logged. Shelve that book.
+    hint: "Theodosia lists the twelfth panel: a hand writing in green. Find the book with that cover."
+    needed_in: dream-gallery
+    serves: [dream-gallery.blank-panel]
+  - id: memory-theatre:loci-order
+    kind: puzzle
+    statement: "Sarto's example speech, in locus order: lamp, key, ship, bell, thread, gate, hand, one image per tier."
+    hint: "Sarto’s speech: lamp, key, ship, bell, thread, gate, hand."
+    needed_in: memory-theatre
+    serves: [memory-theatre.lost-speech]
+  - id: memory-theatre:pencil-card
+    kind: puzzle
+    statement: Flett's card belongs in the window locus on the seventh tier.
+    hint: "“By the window, in the seventh place.”"
+    needed_in: memory-theatre
+    serves: [memory-theatre.pencil-card]
+  - id: spell:sift
+    kind: recipe
+    statement: "Sift is seek + dust: show what is out of its place."
+    hint: "Seek, set against dust: the finder’s rule."
+    needed_in: memory-theatre
+    serves: [placement]
+
+  - id: counting-house:widows-debt
+    kind: puzzle
+    statement: "The widow Prentice's debt stands at 47 ducats."
+    hint: "The salt ledger: the widow Prentice owes 47 ducats."
+    needed_in: counting-house
+    serves: [counting-house.balance]
+  - id: counting-house:scale-weights
+    kind: puzzle
+    statement: "The great scale's brass weights are marked in ducats: set the debt in one pan and it balances."
+    hint: "Weights are marked in ducats. Put the debt in one pan."
+    needed_in: counting-house
+    serves: [counting-house.balance]
+  - id: counting-house:green-tallies
+    kind: puzzle
+    statement: "The coffer opens to the green tallies in the wiped ledger: 1-4-1-2."
+    hint: "Count the green tallies in the old ledger, not the rest."
+    needed_in: counting-house
+    serves: [counting-house.green-tallies]
+  - id: counting-house:survey-order
+    kind: placement
+    statement: "Divergent surveys and charters shelve by divergence year; something earlier than all of them is missing."
+    hint: "Surveys go by divergence year, earliest first."
+    needed_in: counting-house
+    serves: [counting-house.earliest-survey]
+  - id: hearth-hall:hearth-order
+    kind: puzzle
+    statement: "Lay the hearth in order: ash raked back, kindling in a cross, turf on the cross, then the log, then the flame."
+    hint: "Ash back, kindling crossed, turf, log, then light it."
+    needed_in: hearth-hall
+    serves: [hearth-hall.lay-the-hearth]
+  - id: hearth-hall:bere-bannocks
+    kind: recipe
+    statement: "Bere bannocks: bere meal, salt and buttermilk on the girdle over the lit hearth."
+    hint: "Bere meal, salt, buttermilk, on the girdle."
+    needed_in: hearth-hall
+    serves: [hearth-hall.bannocks]
+  - id: hearth-hall:festival-table
+    kind: puzzle
+    statement: "Eight places, eight customs: loaf at the head, candle at the foot, sword at the centre, lamps at the four corners, the green quill at the eighth place."
+    hint: "Each festival book says where its object goes on the table. The eighth place is for whoever comes after."
+    needed_in: hearth-hall
+    serves: [hearth-hall.festival-table]
+  - id: spell:ward
+    kind: recipe
+    statement: "Ward is guard + thread: hold a curse in its binding for a while."
+    hint: "Guard, set against thread: Quist's lens and salt."
+    needed_in: lens-room
+    serves: [placement]
+  - id: recipe:stratum-lens
+    kind: recipe
+    statement: "A stratum lens at the bench: one glass blank and one lens-spirit at the lap."
+    hint: "A blank and lens-spirit at the lap: a lens that shows a book's true stratum."
+    needed_in: lens-room
+    serves: [lens-room.grind]
+  - id: lens-room:still-books
+    kind: puzzle
+    statement: "Quist's still Rotterdam books shelve together in their III bay."
+    hint: "Quist: shelve the still ones together."
+    needed_in: lens-room
+    serves: [lens-room.quists-shelf]
+  - id: lens-room:align-lenses
+    kind: puzzle
+    statement: "Three lenses aligned down the bench throw a line of text onto the dark-room wall."
+    hint: "Three lenses in a line, into the dark room."
+    needed_in: lens-room
+    serves: [lens-room.projection]
+  - id: automaton-workshop:hold-the-latch
+    kind: puzzle
+    statement: "Lift the glass bell and turn the model’s latch, holding it at the turn so the drum cannot go forward, as the card’s pencil suggests."
+    hint: "The pencil on the model’s card: hold the latch at the turn."
+    needed_in: automaton-workshop
+    serves: [automaton-workshop.returns-model]
+  - id: automaton-workshop:impossible-hour
+    kind: puzzle
+    statement: "Set every clock to the thirteenth hour, the hour after the last."
+    hint: "Wind them all and set them to the thirteenth hour."
+    needed_in: automaton-workshop
+    serves: [automaton-workshop.impossible-hour]
+  - id: chapel-of-rites:offering-order
+    kind: puzzle
+    statement: "The shrine's offerings in order: water, salt, a blank page, a lit wick, a closed book."
+    hint: "Water, salt, a blank page, a lit wick, a closed book."
+    needed_in: chapel-of-rites
+    serves: [chapel-of-rites.shrine]
+  - id: chapel-of-rites:rite-for-the-missing
+    kind: puzzle
+    statement: "The bookmarked rite is for the lost and not found. The bookmark belongs on the empty cenotaph plinth."
+    hint: "The bookmark marks a rite for the missing. Set it on the empty plinth."
+    needed_in: chapel-of-rites
+    serves: [chapel-of-rites.rite-for-the-missing]
+  - id: chapel-of-rites:candle-roll
+    kind: puzzle
+    statement: "One memorial candle per surviving register, lit in any order (rooms.md § 18). The rest stay unlit."
+    hint: "One candle per register in the case. Leave the rest."
+    needed_in: chapel-of-rites
+    serves: [chapel-of-rites.candles]
+
+  - id: music-room:drowned-peal
+    kind: puzzle
+    statement: "The peal of Lirr: Grandmother (the greatest bell), Ebb, Morrow, Small (the least), Grandmother."
+    hint: "Greatest bell, then Ebb, Morrow, Small, and the greatest again."
+    needed_in: music-room
+    serves: [music-room.drowned-peal]
+  - id: music-room:matrix-number
+    kind: puzzle
+    statement: "A record's matrix number is scratched in its run-out groove, and its sleeve is pencilled to match. Wind the motor fully, then set the needle."
+    hint: "Match the sleeve's number to the one scratched near the label. Wind it, then the needle."
+    needed_in: music-room
+    serves: [music-room.quiet-tune]
+  - id: music-room:order-of-sharps
+    kind: puzzle
+    statement: "Key signatures in order: C none, G one sharp, D two, A three, E four, B five, F sharp six."
+    hint: "C, G, D, A, E, B, F sharp: one more sharp each time."
+    needed_in: music-room
+    serves: [music-room.key-rack]
+  - id: little-theatre:wake-set
+    kind: puzzle
+    statement: "The Widow's Wake, Act II: a range; a dresser with the good delft; a table with cut bread; whiskey and a smaller bottle of port; the clock stopped at a quarter past four."
+    hint: "Range, dresser and delft, bread on the table, whiskey and port, the clock at a quarter past four."
+    needed_in: little-theatre
+    serves: [little-theatre.stage-the-wake]
+  - id: little-theatre:portrait-attributes
+    kind: puzzle
+    statement: "Each keeper's portrait is known by what they hold. Hang them in register order; the Seventh's frame stays empty."
+    hint: "Know each keeper by what they hold, and hang them in register order. Leave the Seventh's frame empty."
+    needed_in: little-theatre
+    serves: [little-theatre.portraits]
+  - id: little-theatre:footlights
+    kind: puzzle
+    statement: "Light every footlight, not half, and the painted backcloth shows."
+    hint: "All the floats, not some. Then the cloth shows."
+    needed_in: little-theatre
+    serves: [little-theatre.footlights]
+  - id: catalogue-hall:castor-sockets
+    kind: puzzle
+    statement: "Each rolling case is numbered on its end; push it back along its scrape until its castor drops into the numbered socket."
+    hint: "Push each case back along its scrape to its numbered socket."
+    needed_in: catalogue-hall
+    serves: [catalogue-hall.circle]
+  - id: catalogue-hall:both-names
+    kind: puzzle
+    statement: "The Complete Catalogue's second compiler shows when all four volumes are laid on the lectern, in order, and the hall is 75% restored (rooms.md § 21)."
+    hint: "The Catalogue's four volumes on the lectern, in order, and keep putting the hall right."
+    needed_in: catalogue-hall
+    serves: [catalogue-hall.both-names]
+  - id: spell:recall
+    kind: recipe
+    statement: "Recall is send + name: send an identified thing home by its call number."
+    hint: "Send, set against name: send a thing home by its name."
+    needed_in: catalogue-hall
+    serves: [placement]
+  - id: keepers-quarters:light-name
+    kind: puzzle
+    statement: "Flett kept the lamp at the Brough of Selvar light: the chest's six letters are SELVAR."
+    hint: "Where Flett kept the lamp: Selvar."
+    needed_in: keepers-quarters
+    serves: [keepers-quarters.sea-chest]
+  - id: keepers-quarters:oilskin-peg
+    kind: puzzle
+    statement: "The oilskin from the Vestibule belongs on the empty peg by the front door of the Keepers' Study."
+    hint: "The oilskin goes on its own peg, by the door of the Keepers’ Study."
+    needed_in: keepers-quarters
+    serves: [keepers-quarters.oilskin]
+  - id: keepers-quarters:as-left
+    kind: puzzle
+    statement: "The rooms as Flett left them: oilskin on its peg, chest shut, chair to the window, sill lamp lit, log open on the desk, kettle filled on the range, bed made."
+    hint: "Set the rooms as the note for the relief says."
+    needed_in: keepers-quarters
+    serves: [keepers-quarters.kettle]
+  - id: flett-shelves:by-year
+    kind: placement
+    statement: "Flett's shelves run by year, 1901 at the floor to 1937 at the top, not by the Order."
+    hint: "By year, from the floor up."
+    needed_in: flett-shelves
+    serves: [placement, flett-shelves.by-year]
+  - id: flett-shelves:the-lamp
+    kind: puzzle
+    statement: "With the record shelved to 1937, the lamp at the top of Flett's shelves is to be lit."
+    hint: "When the record is shelved, light the lamp at the top."
+    needed_in: flett-shelves
+    serves: [flett-shelves.the-lamp]
+
+  - id: cellar-archive:sump-pump
+    kind: puzzle
+    statement: "The hand pump from the Automaton Workshop's assembly bays goes in the sump's housing; prime it with a can of water, then work the handle."
+    hint: "The workshop's hand pump, in the sump. Prime it with water, then pump."
+    needed_in: cellar-archive
+    serves: [cellar-archive.flooded-aisle]
+  - id: cellar-archive:chest-117
+    kind: puzzle
+    statement: "Tull's inventory sets chest 117 aside 'for the next one but one'. It is nailed shut; the crowbar hangs by the stair foot."
+    hint: "Chest 117, for the next one but one. Prise it open."
+    needed_in: cellar-archive
+    serves: [cellar-archive.chest-117]
+  - id: cellar-archive:chest-stair
+    kind: puzzle
+    statement: "Emptied, Tull's chests stack into a stair up to the high window."
+    hint: "Empty the chests and stack them into a stair, under the high window."
+    needed_in: cellar-archive
+    serves: [cellar-archive.high-window]
+  - id: tablet-vault:tray-weights
+    kind: puzzle
+    statement: "Each tray takes tablets to the weight on its plate, no more and no less; a tray that is short or over hangs crooked."
+    hint: "Load each tray to the weight on its plate, till it hangs level."
+    needed_in: tablet-vault
+    serves: [tablet-vault.trays]
+  - id: tablet-vault:cord-order
+    kind: puzzle
+    statement: "The First Keeper's cords lie in order by colour of fibre: straw, then ochre, then rust, then the last."
+    hint: "Straw, ochre, rust, and the last cord last."
+    needed_in: tablet-vault
+    serves: [tablet-vault.cords]
+  - id: tablet-vault:lamp
+    kind: puzzle
+    statement: "When every tray is full, the vault lamp is to be lit."
+    hint: "Fill every tray, then light the vault lamp."
+    needed_in: tablet-vault
+    serves: [tablet-vault.lamp]
+  - id: place:the-letter-that-came-back
+    kind: placement
+    statement: "Flett's burned letter, found in the Ash Stack, shelves with the six letters in the Chronicle Stacks' cage: 0 · 9.47 · FLE, just before letter I (it has no volume number)."
+    hint: "Flett’s burned letter goes with the other six, in the cage: 9.47, FLE, first."
+    needed_in: ash-stack
+    serves: [placement]
+  - id: spell:douse
+    kind: recipe
+    statement: "Douse is still + flame. Pyre (Ash Stack) books are too hot to hold: the hand drops one at once. Douse is cast once per work: one cast on any volume cools every volume of that work for good, to hold, carry and shelve."
+    hint: "Still, set against flame: Douse a burning book, and the hand can hold it, and every volume of its work."
+    needed_in: ash-stack
+    serves: [curse:hot, placement]
+  - id: ash-stack:salt-banks
+    kind: puzzle
+    statement: "A line of salt along a trench's lip banks the burning and holds it where it is."
+    hint: "Salt along every trench lip."
+    needed_in: ash-stack
+    serves: [ash-stack.bank]
+  - id: ash-stack:cool-letter
+    kind: puzzle
+    statement: "One paper in the Ash Stack is cool to the touch: it isn't the Pyre's, it stays in the hand, and it shelves elsewhere."
+    hint: "One paper in the Ash Stack is cool. Pick that one up by hand."
+    needed_in: ash-stack
+    serves: [ash-stack.the-cool-letter]
+  - id: ash-stack:the-cooling
+    kind: puzzle
+    statement: "A shelved Pyre book is one nobody is burning: shelve them all, the ones flung through the house too, and the room cools."
+    hint: "Shelve every Pyre book, wherever it lies in the house, and the room will cool."
+    needed_in: ash-stack
+    serves: [ash-stack.cooling]
+  - id: spell:levitate
+    kind: recipe
+    statement: "Levitate is lift + weight: carry heavy furniture; once it is known, Lead Stack books carry normally (lead, 2026-11-28)."
+    hint: "Lift, set against weight: the iron-door plates say it plainly. The Lead door opens to a keeper who knows it."
+    needed_in: lead-stack
+    serves: [curse:immovable, placement]
+  - id: lead-stack:release-signature
+    kind: puzzle
+    statement: "The Clerk's Release takes effect when signed on the line for the Keeper of the Records, not the clerk's or the witness's."
+    hint: "Sign the Release on the Keeper's line."
+    needed_in: lead-stack
+    serves: [lead-stack.release]
+  - id: lead-stack:margin-folio
+    kind: puzzle
+    statement: "The Survey's index gives the Margin's entry as folio 1 of the last volume."
+    hint: "The index: the Margin is folio 1 of the last volume."
+    needed_in: lead-stack
+    serves: [lead-stack.margin-folio]
+  - id: lead-stack:floor-level
+    kind: puzzle
+    statement: "A shelved ledger bears on its shelf, not the floor: shelve every ledger, the ones flung through the house too, and the floor comes level."
+    hint: "Lift every ledger onto its shelf, from wherever it lies, and the floor will level."
+    needed_in: lead-stack
+    serves: [lead-stack.level]
+  - id: spell:fasten
+    kind: recipe
+    statement: "Fasten is join + book. A Loop book won't be set down: set down anywhere, its own shelf included, it is back where it was lifted. Fasten is cast once per work: every volume of it then stays where it is put."
+    hint: "Join, set against book: Fasten a returning book, and it stays where it is put."
+    needed_in: loop-stack
+    serves: [curse:recursive, placement]
+  - id: loop-stack:new-year-page
+    kind: puzzle
+    statement: "Tearing out a Loop diary's New Year's page lets it end; Mend the page back in afterwards."
+    hint: "Take out the New Year's page, then mend it back in."
+    needed_in: loop-stack
+    serves: [loop-stack.new-year]
+  - id: loop-stack:snowless-window
+    kind: puzzle
+    statement: "Snow lies on every inside sill but one: the window where the rite was read."
+    hint: "The one sill without snow."
+    needed_in: loop-stack
+    serves: [loop-stack.snowless-sill]
+  - id: loop-stack:the-year-turns
+    kind: puzzle
+    statement: "With every Loop book Fastened and shelved, the year can turn once."
+    hint: "Shelve every Loop book, the flung-out ones too, and the year turns once."
+    needed_in: loop-stack
+    serves: [loop-stack.year-turns]
+
+  - id: returns:register-lock
+    kind: puzzle
+    statement: "With all eleven registers in the case, your own register, begun by the house and come in at the Drop, laid flat in the Returns door's slot opens the door."
+    hint: "Every register in the case, then yours, flat in the slot of the Returns door."
+    needed_in: vestibule
+    serves: [returns.register-lock]
+  - id: returns:home-places
+    kind: placement
+    statement: "The Returns keeps a few things: the chair facing the slot, the tea tray beside it with the teapot and both cups, and the green card on the ledge by the slot."
+    hint: "Chair to the slot, the cups on the tray, the card on the ledge."
+    needed_in: returns
+    serves: [placement]
+  - id: returns:write-back
+    kind: puzzle
+    statement: "Flett reads every page of the Ledger of Returns, every year: your Commonplace Book's last page, addressed to Flett in green and laid in it, is a margin Flett will read next turn."
+    hint: "Your last page, in green, to Flett, laid in the ledger of returns. Flett reads all of it."
+    needed_in: returns
+    serves: [returns.write-back]
+  - id: returns:hold-the-rite
+    kind: puzzle
+    statement: "The Geneva return-rite, held at the lip of the Returns slot, finger and thumb on the page, holds the house for one moment; then let it go."
+    hint: "The Geneva rite at the slot: hold the page one moment, then let it go."
+    needed_in: returns
+    serves: [returns.hold-the-wheel]
+  - id: returns:turn-together
+    kind: puzzle
+    statement: "With every musing found and every room at 100%, lay the whole Commonplace Book in the ledger, beside Flett's entry, not just its last page, and go round with the Turning."
+    hint: "All of yours beside all of Flett's, in the ledger. Only once everything is found."
+    needed_in: returns
+    serves: [returns.turn-together]
+  - id: curse:possesses-let-go
+    kind: curse-remedy
+    statement: "A Lodestone book lets go of you if you mean it: hold the drop for a moment, mid-episode or not."
+    hint: "It lets go if you mean it. Hold the drop a moment."
+    needed_in: vestibule
+    serves: [curse:possesses]
+  - id: lodestone-stack:let-it-lead
+    kind: puzzle
+    statement: "The Lodestone Stack's door is the bare wall in the Tablet Vault where iron filings have drawn a door. It opens to a keeper who can Quell, with the house 60% restored. The first Lodestone book, carried, leads there, but it doesn't open it."
+    hint: "The filings wall in the Vault opens to Quell, not to the blue book. The book only shows the way."
+    needed_in: tablet-vault
+    serves: [lodestone-stack.filings-door]
+  - id: spell:quell
+    kind: recipe
+    statement: "Quell is still + ink, taught by the Minority Report on the Tablet Vault floor beside the filings wall. It opens the Lodestone's door. Cast once on any volume of a possessed (Lodestone) work, it dispels the whole work's curse until the ending (once per work, lead 2026-11-28): its books can be carried and shelved like any other. A book not Quelled possesses whoever carries it (the bag included), only while they carry it."
+    hint: "Still, set against ink: read the letters, not the orders. The book lets you be, and so does the wall."
+    needed_in: tablet-vault
+    serves: [curse:possesses, lodestone-stack.filings-door]
+  - id: lodestone-stack:the-hum
+    kind: puzzle
+    statement: "Every Lodestone book in the Keeper's Order, none at the bearing its rose wants, and the hum stops."
+    hint: "Each back in its own box, not where the words want it. Then the room goes quiet."
+    needed_in: lodestone-stack
+    serves: [lodestone-stack.the-hum]
+
+  - id: keepers-bedroom:keepsake-shelf
+    kind: placement
+    statement: "The shelf by the window in the keeper's bedroom takes keepsakes. The Order does not keep it, and it counts toward nothing."
+    hint: "Keepsakes go on the shelf by the window."
+    needed_in: keepers-bedroom
+    serves: [placement]
+  - id: keepers-bedroom:made
+    kind: puzzle
+    statement: "Make the bed: both pillows back on it, and the cat back on the pillow."
+    hint: "Two pillows on the bed, and the cat on the pillow."
+    needed_in: keepers-bedroom
+    serves: [keepers-bedroom.made]
+  - id: keepers-bedroom:wake-the-cat
+    kind: puzzle
+    statement: "The collar with the bell and the name on it, from the Long Stair's first landing, goes on the stuffed calico cat in your bedroom."
+    hint: "The collar from the stair landing, on the cat on your pillow."
+    needed_in: keepers-bedroom
+    serves: [keepers-bedroom.wake-novel]
+  - id: chandlery:lamps-relight
+    kind: recipe
+    statement: "A lamp, candle or wick takes oil or a candle the first time it is lit; after that it can be snuffed and lit again for nothing, and a snuffed lamp keeps its oil."
+    hint: "The first lighting costs oil or a candle. After that, snuff and relight for nothing."
+    needed_in: chandlery
+    serves: [kindle]
+
+  - id: scriptorium:oak-copper
+    kind: puzzle
+    statement: "The Stratum II ink is the Tuscan oak-and-copper black that the Etruscan grammar was printed in: oak gall and copper worked into iron-gall at the scriptorium station."
+    hint: "The grammar's colophon names it: the oak-and-copper black. Oak gall and copper, in the iron-gall, at the station."
+    needed_in: scriptorium
+    serves: [scriptorium.four-inks]
+
+  - id: dream-gallery:written-after-waking
+    kind: puzzle
+    statement: "Some Dream Gallery books end with the colophon \"Written after waking.\" Those five are the woken."
+    hint: "A colophon that says written after waking. Those are the woken books."
+    needed_in: dream-gallery
+    serves: [dream-gallery.the-woken]
+
+  - id: chandlery:solingen-tallow
+    kind: puzzle
+    statement: "The Stratum II wax for the Chandlery's candle tree is Solingen tallow, the Sworn Smiths' green-burning tallow (the-guild-feast-of-solingen)."
+    hint: "The Solingen smiths burn their own tallow, and it burns green. That is the candle tree's Stratum II wax."
+    needed_in: hearth-hall
+    serves: [chandlery.four-flames]
+
+  - id: loop-stack:rite-card-back
+    kind: puzzle
+    statement: "The rite card asks, on its back, to be read and then put back where it was, on the clear sill."
+    hint: "Read the rite card, then put it back where it lay."
+    needed_in: loop-stack
+    serves: [loop-stack.snowless-sill]
+
+puzzles:
+  - id: vestibule.primer-door
+    room: vestibule
+    tier: E
+    steps:
+      - line: "Read A Letter of Appointment, the letter in your hands."
+        needs: []
+        done: "read:letter-of-appointment"
+      - line: "Find every volume of A Short Key to the Keeper’s Order in the drifts on the floor. Their spine labels read 0 · 0.01 · KEY."
+        needs: [vestibule:primer-opens-reading-room]
+        books: [letter-of-appointment]
+        done: "a-short-key-to-the-order held"
+      - line: "Shelve A Short Key in its home slot by its spine label, then more Vestibule books, until the hall is a quarter restored. The Reading Room then opens."
+        needs: [vestibule:primer-opens-reading-room, order:call-number]
+        books: [letter-of-appointment, a-short-key-to-the-order.v2]
+        done: "room_restored:vestibule:25 & flag:reading-room-open"
+
+  - id: vestibule.register-gap
+    room: vestibule
+    tier: H
+    steps:
+      - line: "Gather the ten Registers from the drifts and shelve them in volume order in the Register case, slot 1 to slot 11, leaving slot 7 empty."
+        needs: [vestibule:registers-in-order, order:volume-order]
+        books: [a-short-key-to-the-order.v7, a-short-key-to-the-order.v6, register-of-keepers-eighth, the-complete-catalogue-1, the-complete-catalogue-2, the-complete-catalogue-3]
+        done: "registers I–VI and VIII–XI in vestibule.register-1…6, 8…11"
+      - line: "Take the blank, unlabelled book from the Book Drop hopper in the drop room. It is the Seventh’s register."
+        needs: [place:register-of-keepers-seventh]
+        books: [book-drop-ledger.v1]
+        done: "register-of-keepers-seventh held"
+      - line: "Set the blank register in slot 7 of the Register case, between the Sixth and the Eighth."
+        needs: [vestibule:seventh-is-blank, vestibule:registers-in-order]
+        books: [book-drop-ledger.v1, a-short-key-to-the-order.v7, register-of-keepers-eighth]
+        done: "run vestibule.registers complete & flag:bindery-key"
+
+  - id: vestibule.drop-wakes
+    room: vestibule
+    tier: S
+    found_by: "the Ledger of Arrivals, the Book Drop (picked up or read), or the Book Drop slot in the west wall"
+    steps:
+      - line: "Read the Ledger of Arrivals, the Book Drop: Volume CCXII."
+        needs: []
+        done: "read:book-drop-ledger"
+      - line: "Shelve the Ledger of Arrivals in its home slot in the Vestibule’s Stratum 0 bay, by its spine label."
+        needs: [vestibule:ledger-wakes-drop, order:call-number]
+        books: [book-drop-ledger.v1, a-short-key-to-the-order.v2]
+        done: "book_shelved:book-drop-ledger & flag:drop-awake"
+
+  - id: vestibule.first-fresh-note
+    room: vestibule
+    tier: S
+    found_by: "the desk lamp on the circulation desk (examined), or the Vestibule reaching 50% restored"
+    steps:
+      - line: "Hang the porter’s coat back on the coat stand in the porter’s alcove, and put A Letter of Appointment in the letter rack by the circulation desk."
+        needs: []
+        done: "letter-of-appointment in vestibule.letter-rack"
+      - line: "Shelve An Index to the Library of the Birds as soon as you open it. It edges away from you, and rests only when shelved."
+        needs: [curse:restless-rests-when-shelved, order:call-number]
+        books: [a-short-key-to-the-order.v8, a-short-key-to-the-order.v2]
+        done: "book_shelved:index-to-the-aviary-library"
+      - line: "Fill the Register case, then shelve every other Vestibule book in its home slot by its spine label until the hall is wholly restored."
+        needs: [order:call-number, order:shelving-rules]
+        books: [a-short-key-to-the-order.v2, a-short-key-to-the-order.v6]
+        done: "room_restored:vestibule:100 (the desk lamp lights)"
+
+  - id: reading-room.lectern-case
+    room: reading-room
+    tier: E
+    steps:
+      - line: "Find The Qasida of the Lamp and read it to its last page."
+        needs: []
+        done: "read:qasida-of-the-lamp (to the end)"
+      - line: "Set the great lectern’s three brass word-wheels to THE, READER, STAYS."
+        needs: [reading-room:lamp-ends-reader-stays]
+        books: [qasida-of-the-lamp.v10]
+        done: "wheels reading-room.lectern set & flag:lectern-open"
+
+  - id: reading-room.gallery-reach
+    room: reading-room
+    tier: H
+    steps:
+      - line: "Take The Falconer’s Word from the open lectern case and read it."
+        needs: []
+        done: "read:the-falconers-word (parts draw and book learned)"
+      - line: "On the Workings page, set draw against book to discover Beckon."
+        needs: [spell:beckon]
+        books: [the-falconers-word.v5]
+        done: "ability:beckon"
+      - line: "Stand below the gallery’s top shelf and Beckon The Night Sonnets or The Lay of the Drowned Bell to your hand, then shelve it by its spine label."
+        needs: [reading-room:beckon-calls-to-hand, spell:beckon, order:call-number]
+        books: [the-falconers-word.v5, a-short-key-to-the-order.v2]
+        done: "book_shelved:the-night-sonnets | book_shelved:the-lay-of-the-drowned-bell (slice.json's condition)"
+
+  - id: reading-room.passage
+    room: reading-room
+    tier: E
+    steps:
+      - line: "Take the can of lamp oil from the cupboard under the window, then on the Workings page set light against flame to discover Kindle."
+        needs: [spell:kindle]
+        books: [qasida-of-the-lamp.v6]
+        done: "ability:kindle"
+      - line: "Go through the far door into the dark passage and Kindle both of its lamps."
+        needs: [reading-room:passage-to-bindery, reading-room:kindle-lights-lamps]
+        books: [tulls-table-talk.v13, qasida-of-the-lamp.v6]
+        done: "Passage Lamp 1 and Passage Lamp 2 on"
+      - line: "Unlock the Bindery door at the passage’s end with the Bindery key."
+        needs: [reading-room:passage-to-bindery]
+        books: [tulls-table-talk.v13]
+        done: "flag:bindery-key & flag:bindery-open"
+
+  - id: reading-room.lamp-writing
+    room: reading-room
+    tier: S
+    found_by: "any of the six reading lamps in the carrels along the south wall (examined or Kindled), or the knocked-askew reading desk"
+    steps:
+      - line: "Take the can of lamp oil from the cupboard under the window, then push the reading desk into the window bay at the west end, facing the window."
+        needs: [reading-room:desk-faces-window]
+        books: [qasida-of-the-lamp.v2]
+        done: "reading-room.desk in reading-room.desk-window"
+      - line: "Kindle all six reading lamps in the carrels along the south wall."
+        needs: [reading-room:kindle-lights-lamps, spell:kindle]
+        books: [qasida-of-the-lamp.v6]
+        done: "Reading Lamp 1–6 on"
+      - line: "Shelve The Night Sonnets in its home slot. Until then they dim the room while you hold them."
+        needs: [curse:darkens-shelve, order:call-number]
+        books: [the-night-sonnets.v2, a-short-key-to-the-order.v2]
+        done: "book_shelved:the-night-sonnets & flag:lamp-writing"
+
+  - id: bindery.press
+    room: bindery
+    tier: E
+    steps:
+      - line: "Take one binding thread from the thread cabinet and one paste from the glue-pots, then read The Five Threads, III: On Mending."
+        needs: []
+        done: "read:wens-five-threads-3 (knows recipe-mended-book)"
+      - line: "Bring The Cartographer’s Daughter, the torn book, from the Reading Room to the Bindery."
+        needs: [bindery:torn-books-mend-here]
+        books: [wens-five-threads-3]
+        done: "the-cartographers-daughter held in the Bindery"
+      - line: "Lay The Cartographer’s Daughter flat on the standing press’s platen with one binding thread and one paste, then wind the press down."
+        needs: [recipe:mended-book]
+        books: [wens-five-threads-3]
+        done: "flag:first-mend (the-cartographers-daughter condition: sound)"
+
+  - id: bindery.hidden-niche
+    room: bindery
+    tier: H
+    steps:
+      - line: "Read Fig. 7 in Self-Repairing Bindings: Service Manual, Rev. 4."
+        needs: []
+        done: "read:self-repairing-bindings-service-manual"
+      - line: "Push the standing press aside, away from the wall."
+        needs: [bindery:service-hatch]
+        books: [self-repairing-bindings-service-manual.v4]
+        done: "flag:niche-open (bindery.press-push used)"
+      - line: "Open the service hatch behind the press and take what is inside."
+        needs: [bindery:service-hatch]
+        books: [self-repairing-bindings-service-manual.v4]
+        done: "bindery-offcut-list and the green-stained thread held"
+
+  - id: bindery.satchel
+    room: bindery
+    tier: E
+    steps:
+      - line: "Take Wen’s torn satchel from its peg by the west door."
+        needs: []
+        done: "bindery.satchel held"
+      - line: "Take one binding thread, one paste and one leather offcut. Lay the satchel on the standing press’s platen with them, then wind the press down."
+        needs: [bindery:satchel-mends]
+        books: [wens-five-threads-3]
+        done: "flag:bag (4 bag slots)"
+
+  - id: bindery.five-threads
+    room: bindery
+    tier: S
+    found_by: "Wen’s five-slot shelf in Wen’s corner, labelled 五線, The Five Threads"
+    steps:
+      - line: "Gather the five volumes of The Five Threads, I to V, from about the Bindery."
+        needs: []
+        done: "wens-five-threads-1…5 found"
+      - line: "Shelve them on Wen’s five-slot shelf in volume order: The Five Threads, I in the first slot, through V in the last."
+        needs: [bindery:five-threads-run, order:volume-order]
+        books: [wens-five-threads-1, a-short-key-to-the-order.v6, the-complete-catalogue-1, the-complete-catalogue-2, the-complete-catalogue-3, the-complete-catalogue-4]
+        done: "run bindery.wen complete (bindery.wen-1…5) & flag:five-threads"
+
+  - id: long-stair.toppled-case
+    room: long-stair
+    tier: E
+    steps:
+      - line: "Take every book out of the toppled landing-2 case, by hand or with Beckon, and set them down clear of it."
+        needs: [long-stair:empty-case-first]
+        books: [tulls-stair-notes.v2]
+        done: "Toppled Case 1–6 slots empty"
+      - line: "Push the empty case back upright onto its feet."
+        needs: [long-stair:empty-case-first]
+        books: [tulls-stair-notes.v2]
+        done: "long-stair.case-upright used & flag:stair-clear"
+
+  - id: long-stair.seventh-step
+    room: long-stair
+    tier: H
+    steps:
+      - line: "Take Tull’s spectacles from the seventh step, halfway up the first flight. They are a keepsake for your bedroom shelf."
+        needs: []
+        done: "long-stair.spectacles held"
+      - line: "Lift the seventh step by its front edge and take what is in Tull’s hidey-hole underneath."
+        needs: [long-stair:seventh-step-loose]
+        books: [tulls-stair-notes.v1]
+        done: "flag:seventh-step"
+
+  - id: long-stair.stair-of-argument
+    room: long-stair
+    tier: S
+    found_by: "the top door to the Map Gallery (tried while locked)"
+    steps:
+      - line: "Shelve Notes Made on the Stair in the philosophy case’s Stratum 0 bay; On Rising in the metaphysics case’s I bay and The Number of Worlds in its III bay."
+        needs: [long-stair:landing-divisions, order:house-works-stratum-0, order:call-number]
+        books: [tulls-stair-notes.v2, a-short-key-to-the-order.v4, a-short-key-to-the-order.v2, register-of-keepers-ninth]
+        done: "runs long-stair.landing-2.I and .III complete"
+      - line: "In the landing-3 case, ethics, shelve The Ethics of Keeping in Stratum 0, A Lamp for the Honest in I, and Of the Good Life under Glass in III."
+        needs: [long-stair:landing-divisions, order:house-works-stratum-0]
+        books: [tulls-stair-notes.v2, a-short-key-to-the-order.v4, register-of-keepers-ninth]
+        done: "runs long-stair.landing-3.0, .I and .III complete"
+      - line: "In the logic case, shelve The Four Disputations, First to Fourth, then A Short Logic for the Sleepless in Stratum 0, and Against Everything in the Stratum II bay."
+        needs: [long-stair:landing-divisions, order:volume-order, curse:restless-rests-when-shelved]
+        books: [tulls-stair-notes.v2, a-short-key-to-the-order.v6, a-short-key-to-the-order.v8, the-complete-catalogue-1, the-complete-catalogue-2, the-complete-catalogue-3]
+        done: "run long-stair.landing-4.II complete & flag:stair-argued"
+
+  - id: map-gallery.globe-date
+    room: map-gallery
+    tier: E
+    steps:
+      - line: "Read the preface of The Open North: an Atlas of the Warm Passage."
+        needs: []
+        done: "read:the-open-north"
+      - line: "Set the great globe’s three date wheels to 6, 1 and 1. With the engraved 1 before them, they read 1611: century, decade and year."
+        needs: [map-gallery:globe-year, map-gallery:globe-wheels]
+        books: [the-open-north.v1, the-great-globe-makers-plate]
+        done: "wheels map-gallery.globe set & flag:globe-set"
+
+  - id: map-gallery.drawer-four
+    room: map-gallery
+    tier: H
+    steps:
+      - line: "Pull drawer four of the plan chest fully open and take out the folded chart inside."
+        needs: []
+        done: "a-chart-of-the-drowned-coast held"
+      - line: "Shelve A Chart of the Drowned Coast on the oversize folio shelving along the south wall, in the Stratum I bay. Drawer four then closes."
+        needs: [map-gallery:drawer-four, order:shelving-rules]
+        books: [a-chart-of-the-drowned-coast.v2, a-short-key-to-the-order.v6]
+        done: "book_shelved:a-chart-of-the-drowned-coast (Tull’s map revealed)"
+
+  - id: map-gallery.one-coast
+    room: map-gallery
+    tier: S
+    found_by: "the chart rail on the north wall (its five empty hooks), or any Selvar Coast survey sheet"
+    steps:
+      - line: "Gather the five Admiralty Survey sheets of the Selvar Coast from the floor."
+        needs: []
+        done: "selvar-coast-1…5 found"
+      - line: "Hang them on the chart rail’s five hooks in sheet order, west to east: Sheet 1 on the first hook, through Sheet 5 on the last."
+        needs: [map-gallery:one-coast, order:volume-order]
+        books: [selvar-coast-1, a-short-key-to-the-order.v6, the-complete-catalogue-1, the-complete-catalogue-2, the-complete-catalogue-3, the-complete-catalogue-4]
+        done: "run map-gallery.chart-rail complete & flag:one-coast"
+
+  - id: chandlery.dipping-rack
+    room: chandlery
+    tier: E
+    steps:
+      - line: "Prise a cake of wax off a wax vat’s rim, take a wick from the dipping rack, and read The Chandler’s Year."
+        needs: []
+        done: "read:the-dipping-book (ability recipe-candle)"
+      - line: "Kindle the hearth under a wax vat to warm it."
+        needs: [spell:kindle]
+        books: [qasida-of-the-lamp.v6]
+        done: "Vat Fire on"
+      - line: "At the dipping rack, dip one measure of wax with one wick and hang it to cool."
+        needs: [recipe:candle]
+        books: [the-dipping-book.v6]
+        done: "flag:candles"
+
+  - id: chandlery.good-spares
+    room: chandlery
+    tier: H
+    steps:
+      - line: "Kindle the hearth beneath the mould shelf to warm the stuck candle mould."
+        needs: [chandlery:good-spares, spell:kindle]
+        books: [the-good-spares-label, qasida-of-the-lamp.v6]
+        done: "Mould Shelf Brazier on"
+      - line: "Take the four keeper’s candles out of the warmed mould."
+        needs: [chandlery:good-spares]
+        books: [the-good-spares-label]
+        done: "flag:good-spares (4 candles)"
+
+  - id: chandlery.four-flames
+    room: chandlery
+    tier: S
+    found_by: "the candle tree in the dipping-rack hall (its four holders)"
+    steps:
+      - line: "Dip a beeswax candle for the candle tree’s Stratum 0 holder and a first-bees wax candle for its Stratum I holder, and set them there."
+        needs: [recipe:candle, chandlery:four-flames]
+        books: [the-dipping-book.v6, lumen-wick-specification.v3, wax-of-the-first-bees.v2]
+        done: "Stratum I candle in Candle Tree I"
+      - line: "Bring the block of Solingen tallow from the Hearth Hall’s buttery, dip a candle of it, and set it in the Stratum II holder."
+        needs: [chandlery:four-flames, chandlery:solingen-tallow]
+        books: [lumen-wick-specification.v3, the-guild-feast-of-solingen, wax-of-the-first-bees.v2]
+        done: "Stratum II candle in Candle Tree II"
+      - line: "Dip a candle on a lampsilk wick and set it in the Stratum III holder, then kindle all four candles so that they burn together."
+        needs: [chandlery:four-flames, spell:kindle]
+        books: [lumen-wick-specification.v3, qasida-of-the-lamp.v6, wax-of-the-first-bees.v2]
+        done: "Candle Tree 0, I, II and III on & flag:four-flames"
+
+  - id: scriptorium.damaged-key
+    room: scriptorium
+    tier: E
+    steps:
+      - line: "Take a pot of iron-gall ink from the ink cupboard and a blank key-card from the card box."
+        needs: []
+        done: "ink ≥1 and key_card ≥1 held"
+      - line: "Read Plate XII in A Copybook of Commercial Hands, the drawing of a key’s wards."
+        needs: []
+        done: "read:a-copybook-of-hands"
+      - line: "At the Scriptorium’s station, copy the plate’s ward pattern by hand in iron-gall ink onto the blank key-card. Don’t trace it."
+        needs: [scriptorium:copy-the-key]
+        books: [a-copybook-of-hands.v4]
+        done: "scriptorium.copy-key made & flag:press-open (the press cupboard opens)"
+
+  - id: scriptorium.fourth-seat
+    room: scriptorium
+    tier: H
+    steps:
+      - line: "Sit at the fourth seat at the scribes’ desk, the one still tucked in."
+        needs: [scriptorium:fourth-seat]
+        books: [of-fair-copies.v5]
+        done: "flag:fourth-seat"
+
+  - id: scriptorium.four-inks
+    room: scriptorium
+    tier: S
+    found_by: "the four dry wells of the ink rack in the ink room"
+    steps:
+      - line: "Fill the ink rack’s Stratum 0 well with iron-gall ink and its Stratum I well with world-sea cuttlefish ink, which another room’s shelf of inks holds."
+        needs: [scriptorium:four-inks]
+        books: [iron-gall-and-oak.v1, lumen-notation-primer.v4, the-four-inks-card]
+        done: "Ink Well I correct"
+      - line: "At the scriptorium station, work oak gall and copper filings into iron-gall ink for the Tuscan oak-and-copper, and fill the Stratum II well."
+        needs: [scriptorium:four-inks, scriptorium:oak-copper]
+        books: [iron-gall-and-oak.v1, etruscan-grammar.v3, lumen-notation-primer.v4, the-four-inks-card]
+        done: "flag:oak-copper & Ink Well II correct"
+      - line: "Fill the Stratum III well with lumen ink."
+        needs: [scriptorium:four-inks]
+        books: [iron-gall-and-oak.v1, lumen-notation-primer.v4, the-four-inks-card]
+        done: "Ink Well III correct & flag:never-dry"
+
+  - id: chronicle-stacks.the-cage
+    room: chronicle-stacks
+    tier: E
+    steps:
+      - line: "Read Letters to the Keeper Who Writes in Green, I, the letter on the reading chair."
+        needs: []
+        done: "read:flett-letters-1"
+      - line: "Set the cage door’s four number drums to 0, 9, 4 and 7: stratum, class and the division’s two figures."
+        needs: [chronicle-stacks:cage-call-number]
+        books: [flett-letters-1]
+        done: "wheels chronicle-stacks.cage set & flag:cage-open"
+
+  - id: chronicle-stacks.the-bundle
+    room: chronicle-stacks
+    tier: H
+    steps:
+      - line: "Take the letter in the blue wrapper from the reading chair and untie its green thread."
+        needs: []
+        done: "flett-letters-1 held"
+      - line: "Read the letter to its end."
+        needs: []
+        done: "read:flett-letters-1 (flag:letters-begun)"
+
+  - id: chronicle-stacks.letters-in-order
+    room: chronicle-stacks
+    tier: S
+    found_by: "the open cage (flag:cage-open), or any of the Letters to the Keeper Who Writes in Green"
+    steps:
+      - line: "Take letters II to VI of the Letters to the Keeper Who Writes in Green from inside the open cage."
+        needs: []
+        done: "flett-letters-2…6 found"
+      - line: "Shelve all six letters in the cage in volume order, I to VI, side by side."
+        needs: [chronicle-stacks:letters-in-order, order:volume-order]
+        books: [flett-letters-1, a-short-key-to-the-order.v6, the-complete-catalogue-1, the-complete-catalogue-2, the-complete-catalogue-3, the-complete-catalogue-4]
+        done: "run chronicle-stacks.cage complete & flag:letters-in-order"
+
+  - id: orrery.set-the-arms
+    room: orrery
+    tier: E
+    steps:
+      - line: "Push the orrery out from under the bookcase onto the worn brass circle first. Jammed under the case, its arms won’t turn."
+        needs: []
+        done: "flag:orrery-on-circle (act2.json: the arms can be set only once the orrery is on its circle)"
+      - line: "Turn Mercury’s arm to the house holding 228° and Venus’s to 165°. Each dial has twelve houses of 30° each."
+        needs: [orrery:arms-1937]
+        books: [nautical-almanac-1937.v2]
+        done: "Orrery Arm 1 and Orrery Arm 2 at their answers (wheels orrery.arms)"
+      - line: "Turn Earth’s arm to 40°, Mars’s to 337° and Jupiter’s to 302°. The almanac’s Saturn has no arm."
+        needs: [orrery:arms-1937]
+        books: [nautical-almanac-1937.v2]
+        done: "wheels orrery.arms all correct: flag:arms-set; the base drawer gives the brass key and 2 pamor"
+  - id: orrery.under-the-sky
+    room: orrery
+    tier: H
+    steps:
+      - line: "Push the orrery on its castors out from under the bookcase and onto the worn brass circle under the skylight."
+        needs: [orrery:under-skylight]
+        books: [on-the-orrery.v6]
+        done: "flag:orrery-on-circle"
+  - id: orrery.turning
+    room: orrery
+    tier: S
+    found_by: "the orrery standing on its brass circle under the skylight"
+    steps:
+      - line: "Push the orrery onto the brass circle under the skylight, if it isn’t there already."
+        needs: [orrery:under-skylight]
+        books: [on-the-orrery.v6]
+        done: "flag:orrery-on-circle"
+      - line: "Shelve the three almanacs: The Nautical Almanac for the Year 1937, The Fenland Almanack for 1789 and The Seawall Tide Almanac, 2131."
+        needs: [orrery:almanacs-shelved]
+        books: [the-fenland-almanack-1789.v5]
+        done: "shelved: nautical-almanac-1937, the-fenland-almanack-1789, seawall-tide-almanac"
+      - line: "Stay in the Orrery until dusk, with the orrery on its circle and the three almanacs shelved. The orrery turns by itself."
+        needs: [orrery:almanacs-shelved]
+        books: [the-fenland-almanack-1789.v5]
+        done: "phase:dusk with the above: flag:wound-key"
+
+  - id: still-room.lens-spirit
+    room: still-room
+    tier: E
+    steps:
+      - line: "Mend the crack in the middle alembic on the range with Mend."
+        needs: [spell:mend]
+        books: [wens-five-threads-3]
+        done: "flag:alembic-mended"
+      - line: "Take two pressed flowers from the drying racks and a measure of salt from the crock."
+        needs: [recipe:lens-spirit]
+        books: [the-art-of-distilling-simples.v5]
+        done: "pressed_flower 2 and salt 1 held"
+      - line: "Kindle the fire under the middle alembic, then distil at the still: the two pressed flowers and the salt, heated slowly, give lens-spirit."
+        needs: [recipe:lens-spirit, spell:kindle]
+        books: [the-art-of-distilling-simples.v5, qasida-of-the-lamp.v6]
+        done: "flag:lens-spirit"
+  - id: still-room.keepers-drawers
+    room: still-room
+    tier: H
+    steps:
+      - line: "Gather the four herb bundles from the floor: the rue, the tansy, the comfrey and the lemon balm."
+        needs: []
+        done: "the four herbs held or to hand"
+      - line: "Put the rue in Yusuf’s drawer, labelled in his quick copyist’s hand, and the tansy in Quist’s drawer, labelled in print."
+        needs: [still-room:keepers-drawers]
+        books: [quists-solvents.v1, yusufs-simples.v4]
+        done: "slots Drawer: Yusuf and Drawer: Quist correct"
+      - line: "Put the comfrey in Wen’s brush-labelled drawer, and the lemon balm, which nobody’s book lists, in the green drawer."
+        needs: [still-room:keepers-drawers]
+        books: [quists-solvents.v1, yusufs-simples.v4]
+        done: "slots Drawer: Wen and Drawer: Green correct: flag:keepers-drawers"
+  - id: still-room.three-alembics
+    room: still-room
+    tier: S
+    found_by: "the three alembics on the range"
+    steps:
+      - line: "Kindle the fires under all three alembics on the range, and keep all three burning at once."
+        needs: [spell:kindle]
+        books: [qasida-of-the-lamp.v6]
+        done: "lights Alembic Fire 1, 2 and 3 on together: flag:lemon-writing"
+      - line: "While they burn, look at the plaster wall above the range."
+        needs: []
+        done: "Lemon-Juice Writing shown"
+
+  - id: cipher-cabinet.jaladri-lock
+    room: cipher-cabinet
+    tier: E
+    steps:
+      - line: "Set the four word-tiles of Jaladri’s lock, top to bottom: netra, samudra, turangga, bumi. That is 1742, read backwards."
+        needs: [cipher-cabinet:jaladri-values]
+        books: [of-number-words.v8]
+        done: "wheels cipher-cabinet.jaladri correct: flag:jaladri-lock"
+  - id: cipher-cabinet.seventh-note
+    room: cipher-cabinet
+    tier: H
+    steps:
+      - line: "Turn the cipher wheel on the desk back to its first setting."
+        needs: [cipher-cabinet:seventh-plaintext]
+        books: [a-venetian-cipher-manual.v2]
+        done: "wheels cipher-cabinet.wheel at face 0"
+      - line: "Read the enciphered sheet on the desk with the wheel at that setting."
+        needs: [cipher-cabinet:seventh-plaintext]
+        books: [a-venetian-cipher-manual.v2]
+        done: "read:the-seventh-sheet with the wheel set: flag:seventh-note"
+  - id: cipher-cabinet.twenty-six
+    room: cipher-cabinet
+    tier: S
+    found_by: a letter card from the mess, or the drawer wall’s twenty-six drawers
+    steps:
+      - line: "Gather the 26 letter cards. File one to a drawer in the bell-ringers’ order, starting at drawer 1: G, O, U, E, A, L, R, N, M."
+        needs: [cipher-cabinet:drawer-order]
+        books: [alphabet-of-the-bell-ringers.v2]
+        done: "slots Drawer 1 to Drawer 9 correct"
+      - line: "Drawers 10 to 18 take I, D, T, H, B, K, W, S, F."
+        needs: [cipher-cabinet:drawer-order]
+        books: [alphabet-of-the-bell-ringers.v2]
+        done: "slots Drawer 10 to Drawer 18 correct"
+      - line: "Drawers 19 to 26 take C, P, V, Y, X, Q, Z, J."
+        needs: [cipher-cabinet:drawer-order]
+        books: [alphabet-of-the-bell-ringers.v2]
+        done: "slots Drawer 19 to Drawer 26 correct: the last drawer opens"
+
+  - id: dream-gallery.sleeping-lock
+    room: dream-gallery
+    tier: E
+    steps:
+      - line: "Sleep a night in your own bed in the Keeper’s Bedroom."
+        needs: [dream-gallery:sleeping-lock]
+        books: [the-locked-dream]
+        done: "flag:slept-in-bed, with read:the-locked-dream"
+      - line: "Come back in the morning. The display case stands open: take The Book of the Still Hour."
+        needs: [dream-gallery:sleeping-lock]
+        books: [the-locked-dream]
+        done: "flag:case-open"
+  - id: dream-gallery.blank-panel
+    room: dream-gallery
+    tier: H
+    steps:
+      - line: "Find Dreams, Logged: its cover shows a hand writing in green at a desk under a window."
+        needs: [dream-gallery:blank-panel]
+        books: [the-painted-ceiling]
+        done: "dreams-logged held"
+      - line: "Shelve Dreams, Logged in its place in the Dream Gallery."
+        needs: [dream-gallery:blank-panel]
+        books: [the-painted-ceiling]
+        done: "shelved:dreams-logged: flag:panel-painted"
+  - id: dream-gallery.the-woken
+    room: dream-gallery
+    tier: S
+    found_by: "a book in the gallery whose colophon reads written after waking"
+    steps:
+      - line: "Shelve The Book of the Still Hour and The Locked Dream in their places in the Dream Gallery."
+        needs: [dream-gallery:written-after-waking]
+        books: [dreams-of-flying-collected, shared-sleep-protocols, the-book-of-the-still-hour, the-hour-of-the-wolf, the-locked-dream]
+        done: "shelved: the-book-of-the-still-hour, the-locked-dream"
+      - line: "Shelve Dreams of Flying, Collected, Shared Sleep: Protocols for Households, and Notes Toward a Book of Small Hours."
+        needs: [dream-gallery:written-after-waking]
+        books: [dreams-of-flying-collected, shared-sleep-protocols, the-book-of-the-still-hour, the-hour-of-the-wolf, the-locked-dream]
+        done: "shelved: dreams-of-flying-collected, shared-sleep-protocols, the-hour-of-the-wolf (Notes Toward a Book of Small Hours); flag:woken"
+
+  - id: memory-theatre.lost-speech
+    room: memory-theatre
+    tier: E
+    steps:
+      - line: "Gather the seven painted images from the stage. Set the lamp image in the first tier’s locus, the key in the second, the ship in the third."
+        needs: [memory-theatre:loci-order]
+        books: [the-theatre-of-places.v8]
+        done: "slots Locus 1 to Locus 3 correct"
+      - line: "Set the bell in the fourth tier’s locus, not the empty one that won’t hold, then the thread in the fifth, the gate in the sixth."
+        needs: [memory-theatre:loci-order]
+        books: [the-theatre-of-places.v8]
+        done: "slots Locus 4 to Locus 6 correct"
+      - line: "Set the hand image in the seventh tier’s locus, the one that isn’t by the window."
+        needs: [memory-theatre:loci-order]
+        books: [the-theatre-of-places.v8]
+        done: "slot Locus 7 correct: flag:speech-recited"
+  - id: memory-theatre.pencil-card
+    room: memory-theatre
+    tier: H
+    steps:
+      - line: "Set Flett’s pencil card in the window locus on the seventh tier, where the light comes in."
+        needs: [memory-theatre:pencil-card]
+        books: [where-id-put-you]
+        done: "slot The Window Locus correct: flag:card-placed"
+  - id: memory-theatre.theatre-complete
+    room: memory-theatre
+    tier: S
+    found_by: "the empty locus on the fourth tier, which lets whatever is set there slide out"
+    steps:
+      - line: "Fill a locus on every tier with Sarto’s images, lamp, key, ship, bell, thread, gate, hand, lowest tier first. Leave the empty locus empty."
+        needs: [memory-theatre:loci-order]
+        books: [the-theatre-of-places.v8]
+        done: "flag:speech-recited"
+      - line: "Set Flett’s pencil card in the window locus on the seventh tier."
+        needs: [memory-theatre:pencil-card]
+        books: [where-id-put-you]
+        done: "flag:card-placed: the theatre grants seek (flag:theatre-complete)"
+
+  - id: counting-house.balance
+    room: counting-house
+    tier: E
+    steps:
+      - line: "Gather the brass weights scattered across the counting floor."
+        needs: []
+        done: "the weights to hand"
+      - line: "Put weights totalling 47 ducats, the widow Prentice’s debt, in the great balance’s left pan."
+        needs: [counting-house:widows-debt, counting-house:scale-weights]
+        books: [ledger-of-a-salt-merchant.v6, the-great-scale.v3, the-widow-prentices-accounts.v3]
+        done: "the left pan holds 47 ducats"
+      - line: "Use the 32, 8, 4, 2 and 1 ducat weights: one in each of the pan’s five places."
+        needs: [counting-house:widows-debt, counting-house:scale-weights]
+        books: [ledger-of-a-salt-merchant.v6, the-great-scale.v3, the-widow-prentices-accounts.v3]
+        done: "Pan Weight 1 to 5 hold weight-32, -8, -4, -2, -1: flag:strongroom"
+  - id: counting-house.green-tallies
+    room: counting-house
+    tier: H
+    steps:
+      - line: "In the old ledger by the coffer, count only the green tally marks, group by group, and ignore the rest."
+        needs: [counting-house:green-tallies]
+        books: [the-old-ledger-of-the-house.v11]
+        done: "the-old-ledger-of-the-house read"
+      - line: "Set the coffer’s four figures to 1, 4, 1, 2."
+        needs: [counting-house:green-tallies]
+        books: [the-old-ledger-of-the-house.v11]
+        done: "wheels counting-house.coffer correct: flag:green-tallies"
+  - id: counting-house.earliest-survey
+    room: counting-house
+    tier: S
+    found_by: "the empty first place of the Counting House’s II bay"
+    steps:
+      - line: "Shelve The Commons’ Charter, as Granted (1381) and A Census of the City of London, 1701 (1666) in the II bay."
+        needs: [counting-house:survey-order]
+        books: [a-census-of-unburned-london.v2]
+        done: "shelved: the-commons-charter, a-census-of-unburned-london"
+      - line: "Shelve A Survey of Lisbon, the City Preserved (1755) after them, in divergence-year order."
+        needs: [counting-house:survey-order]
+        books: [a-census-of-unburned-london.v2]
+        done: "shelved: a-survey-of-lisbon-saved"
+      - line: "Leave the bay’s first place, the earliest, empty: nothing in this room belongs there."
+        needs: [counting-house:survey-order]
+        books: [a-census-of-unburned-london.v2]
+        done: "slot The Earliest Place empty: flag:lead-foreshadowed"
+
+  - id: hearth-hall.lay-the-hearth
+    room: hearth-hall
+    tier: E
+    steps:
+      - line: "Gather the ash, kindling, turf and log from the mess. Set the ash at the back of the grate, then the kindling in a cross in front of it."
+        needs: [hearth-hall:hearth-order]
+        books: [the-laying-of-fires]
+        done: "slots Grate: Ash and Grate: Kindling correct"
+      - line: "Lay the turf on the cross, then the log at the front."
+        needs: [hearth-hall:hearth-order]
+        books: [the-laying-of-fires]
+        done: "slots Grate: Turf and Grate: Log correct"
+      - line: "Only then, Kindle the great hearth."
+        needs: [hearth-hall:hearth-order, spell:kindle]
+        books: [the-laying-of-fires, qasida-of-the-lamp.v6]
+        done: "light Hearth Fire on: flag:hearth-lit"
+  - id: hearth-hall.bannocks
+    room: hearth-hall
+    tier: H
+    steps:
+      - line: "Light the great hearth first. The girdle wants a fire under it."
+        needs: [hearth-hall:bere-bannocks]
+        books: [a-kitchen-book-of-the-northern-isles, for-you-if-you-ever-eat]
+        done: "flag:hearth-lit"
+      - line: "Bring the bere meal and the buttermilk from the buttery, and a measure of salt from the salt bin."
+        needs: [hearth-hall:bere-bannocks]
+        books: [a-kitchen-book-of-the-northern-isles, for-you-if-you-ever-eat]
+        done: "bere meal and buttermilk held, salt 1"
+      - line: "Bake them together on the girdle over the hearth."
+        needs: [hearth-hall:bere-bannocks]
+        books: [a-kitchen-book-of-the-northern-isles, for-you-if-you-ever-eat]
+        done: "recipe hearth-hall.bannocks at the girdle: flag:bannocks-baked"
+  - id: hearth-hall.festival-table
+    room: hearth-hall
+    tier: S
+    found_by: the festival table’s eight places, each with an empty plinth
+    steps:
+      - line: "Set the harvest loaf at the head of the festival table, and the feast candle at its foot."
+        needs: [hearth-hall:festival-table]
+        books: [harvest-home-at-ellerby, the-eighth-place, the-feast-of-the-long-night, the-festival-of-first-light, the-guild-feast-of-solingen]
+        done: "slots Place: Head and Place: Foot correct"
+      - line: "Lay the smith’s sword across the centre of the table, and set a feast lamp at each of its four corners."
+        needs: [hearth-hall:festival-table]
+        books: [harvest-home-at-ellerby, the-eighth-place, the-feast-of-the-long-night, the-festival-of-first-light, the-guild-feast-of-solingen]
+        done: "slots Place: Corner NW, SW, NE and SE correct (any four feast lamps)"
+      - line: "Lay the green quill at the eighth place, the one set for whoever comes after."
+        needs: [hearth-hall:festival-table]
+        books: [harvest-home-at-ellerby, the-eighth-place, the-feast-of-the-long-night, the-festival-of-first-light, the-guild-feast-of-solingen]
+        done: "slot Place: Eighth correct: flag:festival-table"
+
+  - id: lens-room.grind
+    room: lens-room
+    tier: E
+    steps:
+      - line: "Bring lens-spirit from the Still Room."
+        needs: [recipe:stratum-lens]
+        books: [the-grinders-prescriptions.v6]
+        done: "flag:lens-spirit"
+      - line: "Take a glass blank from the lens store."
+        needs: [recipe:stratum-lens]
+        books: [the-grinders-prescriptions.v6]
+        done: "lens-room.glass-blank held"
+      - line: "Grind the blank at the lens bench’s lap, and clean it in the lens-spirit."
+        needs: [recipe:stratum-lens]
+        books: [the-grinders-prescriptions.v6]
+        done: "recipe lens-room.stratum-lens: flag:stratum-lens"
+  - id: lens-room.quists-shelf
+    room: lens-room
+    tier: H
+    steps:
+      - line: "Bring the three still Rotterdam books, their bands grey-blue, to the ribboned shelf in the III bay. They go there together, by mark."
+        needs: [lens-room:still-books]
+        books: [light-that-remembers-faces.v4, lumen-engineering-handbook.v5]
+        done: "the three held at the ribboned shelf"
+      - line: "Put The Children’s Book of Light first, then Light That Remembers Faces, then Lumen Engineering: the Practitioner’s Handbook."
+        needs: [lens-room:still-books]
+        books: [light-that-remembers-faces.v4, lumen-engineering-handbook.v5]
+        done: "shelved: the-children-s-lumen-primer, light-that-remembers-faces, lumen-engineering-handbook: flag:quists-shelf"
+  - id: lens-room.projection
+    room: lens-room
+    tier: S
+    found_by: "the lenses in their stands down the grinding bench"
+    steps:
+      - line: "Turn the first lens on the bench until it stands true down the bench, toward the dark room’s white wall."
+        needs: [lens-room:align-lenses]
+        books: [the-projected-word.v2]
+        done: "Lens 1 at its answer"
+      - line: "Turn the second and third lenses true the same way. Leave the cracked lens, then look at the dark room’s wall."
+        needs: [lens-room:align-lenses]
+        books: [the-projected-word.v2]
+        done: "wheels lens-room.lenses correct: flag:projection"
+
+  - id: automaton-workshop.returns-model
+    room: automaton-workshop
+    tier: H
+    steps:
+      - line: "Lift the bell off the cutaway model of the Returns door, and turn its little latch, holding it at the turn."
+        needs: [automaton-workshop:hold-the-latch]
+        books: [the-returns-model-card]
+        done: "use automaton-workshop.model-latch: flag:returns-model-open"
+  - id: automaton-workshop.impossible-hour
+    room: automaton-workshop
+    tier: S
+    found_by: "the stopped clocks on the clock wall"
+    steps:
+      - line: "Wind the clocks on the clock wall, then turn the first one’s hour hand to the thirteenth hour, the hour after the last."
+        needs: [automaton-workshop:impossible-hour]
+        books: [notes-on-holding.v4]
+        done: "Wall Clock 1 Hour at face 12 (of 13)"
+      - line: "Set the other four wall clocks to the thirteenth hour too, so all five show it."
+        needs: [automaton-workshop:impossible-hour]
+        books: [notes-on-holding.v4]
+        done: "wheels automaton-workshop.clocks correct: flag:impossible-hour"
+
+  - id: chapel-of-rites.shrine
+    room: chapel-of-rites
+    tier: E
+    steps:
+      - line: "Gather the five offerings from the floor: the water cruet, the salt dish, the blank page, the wick and the closed book."
+        needs: []
+        done: "the five offerings to hand"
+      - line: "Lay them on the shrine in order: the water first, then the salt, then the blank page."
+        needs: [chapel-of-rites:offering-order]
+        books: [gods-of-the-paper-sea.v7, the-shrine-plaque]
+        done: "slots Offering: Water, Offering: Salt, Offering: Blank Page correct"
+      - line: "Lay the wick fourth, and the closed book last."
+        needs: [chapel-of-rites:offering-order]
+        books: [gods-of-the-paper-sea.v7, the-shrine-plaque]
+        done: "slots Offering: Lit Wick and Offering: Closed Book correct: flag:tuning-fork"
+  - id: chapel-of-rites.rite-for-the-missing
+    room: chapel-of-rites
+    tier: H
+    steps:
+      - line: "Read Of Empty Tombs: the Cenotaph in the Ancient World at the rite Flett marked."
+        needs: []
+        done: "read:rites-for-the-not-found"
+      - line: "Set Flett’s bookmark, the scorched length of lamp-wick, on the empty cenotaph plinth in the south chapel."
+        needs: [chapel-of-rites:rite-for-the-missing]
+        books: [rites-for-the-not-found.v4]
+        done: "slot Cenotaph Plinth correct: flag:rite-for-the-missing"
+  - id: chapel-of-rites.candles
+    room: chapel-of-rites
+    tier: S
+    found_by: "the memorial candles along the north aisle"
+    steps:
+      - line: "Bring candles from the Chandlery: each memorial candle takes one the first time it is lit."
+        needs: [chandlery:lamps-relight, recipe:candle]
+        books: [the-oil-store-ledger.v6, the-dipping-book.v6, where-the-light-comes-from.v4]
+        done: "candles held"
+      - line: "Light the eleven memorial candles along the north aisle, one for each register in the Vestibule’s case, in any order. Leave the unlit row beyond them alone."
+        needs: [chapel-of-rites:candle-roll]
+        books: [the-candle-roll.v1]
+        done: "lights Memorial Candle 1 to 11 on: flag:green-candle"
+
+  - id: music-room.drowned-peal
+    room: music-room
+    tier: E
+    steps:
+      - line: "Untie the knotted bell ropes, one by one."
+        needs: []
+        done: "flag:ropes-untied"
+      - line: "Ring Grandmother, the greatest bell, then Ebb, then Morrow."
+        needs: [music-room:drowned-peal]
+        books: [the-lay-of-the-drowned-bell.v2, the-ringers-peal-book.v2]
+        done: "rung music-room.peal 0, 1, 2"
+      - line: "Then ring Small, the least bell, and Grandmother again, last."
+        needs: [music-room:drowned-peal]
+        books: [the-lay-of-the-drowned-bell.v2, the-ringers-peal-book.v2]
+        done: "rung music-room.peal is [0, 1, 2, 3, 0]: flag:peal-rung"
+  - id: music-room.quiet-tune
+    room: music-room
+    tier: H
+    steps:
+      - line: "Ring the drowned peal first. Then take the empty record sleeve from the viola d’amore’s case in the instrument store."
+        needs: []
+        done: "the-test-pressing held (after flag:peal-rung)"
+      - line: "Find the record with K 3417, the sleeve’s pencilled number, scratched in its run-out groove."
+        needs: [music-room:matrix-number]
+        books: [the-gramophone-companion.v3, the-test-pressing]
+        done: "music-room.record-k3417 held"
+      - line: "Set it on the gramophone’s turntable, wind the motor fully, then set the needle."
+        needs: [music-room:matrix-number]
+        books: [the-gramophone-companion.v3, the-test-pressing]
+        done: "slot Gramophone Turntable correct, use music-room.gramophone: flag:quiet-tune"
+  - id: music-room.key-rack
+    room: music-room
+    tier: S
+    found_by: "the music rack’s seven engraved clips on the dais, or a score lying about the room"
+    steps:
+      - line: "Gather the six scores lying about the room, and the score in F sharp from the shallow drawer under the music rack."
+        needs: []
+        done: "the seven scores to hand"
+      - line: "Clip the score in C under the clip with no sharps, G under one sharp, D under two."
+        needs: [music-room:order-of-sharps]
+        books: [the-little-book-of-keys.v1]
+        done: "slots Rack Clip: C, G, D correct"
+      - line: "Clip A under three sharps, E under four, B under five, and F sharp under six."
+        needs: [music-room:order-of-sharps]
+        books: [the-little-book-of-keys.v1]
+        done: "slots Rack Clip: A, E, B, F Sharp correct: flag:room-hums"
+
+  - id: little-theatre.stage-the-wake
+    room: little-theatre
+    tier: E
+    steps:
+      - line: "Gather the props from the baskets in the wings: the delft plate, the cut bread, the whiskey and the port. Set the good delft on the dresser on the stage."
+        needs: [little-theatre:wake-set]
+        books: [the-property-list, the-widows-wake.v1]
+        done: "slot Stage: Dresser correct"
+      - line: "Lay the cut bread, the whiskey and the smaller bottle of port on the stage table, in that order."
+        needs: [little-theatre:wake-set]
+        books: [the-property-list, the-widows-wake.v1]
+        done: "slots Stage: Table 1 (bread), 2 (whiskey), 3 (port) correct"
+      - line: "Turn the stage clock above the range to a quarter past four."
+        needs: [little-theatre:wake-set]
+        books: [the-property-list, the-widows-wake.v1]
+        done: "wheels little-theatre.clock correct: flag:wake-staged"
+  - id: little-theatre.portraits
+    room: little-theatre
+    tier: H
+    steps:
+      - line: "Turn the corridor’s portraits face out. Hang the knotted cord on hook one, the jar on two, the unrolled roll on three, the paste brush on four."
+        needs: [little-theatre:portrait-attributes]
+        books: [a-catalogue-of-the-keepers-portraits.v2]
+        done: "slots Portrait Hook 1 to 4 correct"
+      - line: "Hang the lit lamp on the fifth hook and the palm leaves on the sixth. Leave the Seventh’s place empty."
+        needs: [little-theatre:portrait-attributes]
+        books: [a-catalogue-of-the-keepers-portraits.v2]
+        done: "slots Portrait Hook 5 and 6 correct; no hook 7"
+      - line: "Hang the clock-key on the eighth hook, the sheet of glass on the ninth, the teacup on the tenth, and the faceless pencil canvas last."
+        needs: [little-theatre:portrait-attributes]
+        books: [a-catalogue-of-the-keepers-portraits.v2]
+        done: "slots Portrait Hook 8 to 11 correct: flag:portraits-hung"
+  - id: little-theatre.footlights
+    room: little-theatre
+    tier: S
+    found_by: "the unlit floats along the stage front"
+    steps:
+      - line: "Kindle a float at the stage front. The floats burn oil, so Kindle lights each one."
+        needs: [spell:kindle, chandlery:lamps-relight]
+        books: [qasida-of-the-lamp.v6, the-oil-store-ledger.v6, where-the-light-comes-from.v4]
+        done: "light Float 1 on"
+      - line: "Kindle every float along the stage front, all nine. Half won’t do."
+        needs: [little-theatre:footlights]
+        books: [of-floats-and-borders.v4, of-painting-cloths.v4]
+        done: "lights Float 1 to 9 on: flag:footlights"
+
+  - id: catalogue-hall.reassemble
+    room: catalogue-hall
+    tier: E
+    steps:
+      - line: "Find the four torn volumes of The Complete Catalogue, scattered over the hall’s three floors."
+        needs: []
+        done: "the-complete-catalogue-1 to -4 held"
+      - line: "Mend each torn volume at the Bindery press with binding thread and paste."
+        needs: [bindery:torn-books-mend-here, recipe:mended-book]
+        books: [wens-five-threads-3]
+        done: "the four volumes mended"
+      - line: "Lay the four mended volumes on the Catalogue Lectern in volume order, I to IV."
+        needs: [order:volume-order]
+        books: [a-short-key-to-the-order.v6, the-complete-catalogue-1, the-complete-catalogue-2, the-complete-catalogue-3, the-complete-catalogue-4]
+        done: "slots Lectern: Volume 1 to 4 correct: flag:quarters-key"
+  - id: catalogue-hall.circle
+    room: catalogue-hall
+    tier: H
+    steps:
+      - line: "Push a rolling case in the ring straight back out along its scrape, about four metres, until its castor drops into its socket."
+        needs: [catalogue-hall:castor-sockets]
+        books: [theodosias-plan-of-the-cases.v2]
+        done: "slot Case Socket 1 correct"
+      - line: "Push the other three dragged cases back along their own scrapes into their sockets the same way."
+        needs: [catalogue-hall:castor-sockets]
+        books: [theodosias-plan-of-the-cases.v2]
+        done: "slots Case Socket 1 to 4 correct: flag:circle-cleared"
+  - id: catalogue-hall.both-names
+    room: catalogue-hall
+    tier: S
+    found_by: "the cut-out second name on the title page of The Complete Catalogue, volume I"
+    steps:
+      - line: "Lay the four mended volumes of The Complete Catalogue on the Catalogue Lectern, I to IV."
+        needs: [order:volume-order]
+        books: [a-short-key-to-the-order.v6, the-complete-catalogue-1, the-complete-catalogue-2, the-complete-catalogue-3, the-complete-catalogue-4]
+        done: "puzzle catalogue-hall.reassemble solved"
+      - line: "Keep shelving and putting right the Catalogue Hall until it is three-quarters restored, then look at volume I’s title page again."
+        needs: [catalogue-hall:both-names]
+        books: [the-complete-catalogue-1]
+        done: "catalogue-hall restored_at_least 75: flag:both-names"
+
+  - id: keepers-quarters.sea-chest
+    room: keepers-quarters
+    tier: E
+    steps:
+      - line: "Turn the six letter dials on the sea-chest’s front to S, E, L, V, A, R, left to right: Selvar, where Flett kept the lamp."
+        needs: [keepers-quarters:light-name]
+        books: [register-of-keepers-eleventh, selvar-light-logbook.v1]
+        done: "wheels keepers-quarters.chest correct: flag:sea-chest"
+  - id: keepers-quarters.oilskin
+    room: keepers-quarters
+    tier: H
+    steps:
+      - line: "Fetch the yellow oilskin from the Vestibule: it lies on the floor by the circulation desk."
+        needs: [keepers-quarters:oilskin-peg]
+        books: [for-the-relief]
+        done: "vestibule.oilskin held"
+      - line: "Hang it on the empty coat peg by the Keepers’ Study’s front door."
+        needs: [keepers-quarters:oilskin-peg]
+        books: [for-the-relief]
+        done: "slot Oilskin Peg (quarters) correct: flag:oilskin-hung"
+  - id: keepers-quarters.desk
+    room: keepers-quarters
+    tier: S
+    found_by: "Flett’s locked desk in the study, or the key in the dish under the oilskin’s peg"
+    steps:
+      - line: "Take the lamp-room key from the dish under the oilskin’s peg by the front door."
+        needs: []
+        done: "keepers-quarters.lamp-room-key held"
+      - line: "Set the lamp-room key in the lock of Flett’s desk in the study."
+        needs: []
+        done: "slot Flett's Desk Lock correct: flag:desk-open"
+  - id: keepers-quarters.kettle
+    room: keepers-quarters
+    tier: S
+    found_by: "the note For the Relief on the kitchen table"
+    steps:
+      - line: "Hang the oilskin on its peg by the front door, if it isn’t there already, and set the kettle on the kitchen range."
+        needs: [keepers-quarters:as-left]
+        books: [for-the-relief]
+        done: "slot On the Range correct"
+      - line: "Set Flett’s chair by the study window, turned to face it."
+        needs: [keepers-quarters:as-left]
+        books: [for-the-relief]
+        done: "slot Chair by the Window correct"
+      - line: "Light the lamp on the study sill. Its first lighting takes a measure of lamp oil."
+        needs: [keepers-quarters:as-left, chandlery:lamps-relight]
+        books: [for-the-relief, the-oil-store-ledger.v6, where-the-light-comes-from.v4]
+        done: "light Sill Lamp on: flag:kettle-boiled"
+
+  - id: cellar-archive.flooded-aisle
+    room: cellar-archive
+    tier: E
+    steps:
+      - line: "Read the brass-edged card nailed above the empty pump housing at the sump."
+        needs: []
+        done: "read the-sump-notice"
+      - line: "Fetch the hand pump from the Automaton Workshop’s assembly bays and set it in the pump housing."
+        needs: [cellar-archive:sump-pump]
+        books: [the-sump-notice]
+        done: "slot Pump Housing holds automaton-workshop.hand-pump"
+      - line: "Fill the water can at the flood’s edge, stand it on the housing’s ledge to prime the pump, then work the handle until the black water drains."
+        needs: [cellar-archive:sump-pump]
+        books: [the-sump-notice]
+        done: "flag:pump-worked, then flag:aisle-pumped"
+
+  - id: cellar-archive.can-filled
+    room: cellar-archive
+    tier: S
+    found_by: "the water can (cellar-archive.water-can) by the pump housing, picked up or examined"
+    steps:
+      - line: "Pick up the water can that stands near the empty pump housing."
+        needs: []
+        done: "cellar-archive.water-can held"
+      - line: "Set the can down at the flood’s edge, where the water begins short of the aisle, to fill it."
+        needs: [cellar-archive:sump-pump]
+        books: [the-sump-notice]
+        done: "slot The Flood's Edge holds the can: flag:can-filled"
+
+  - id: cellar-archive.chest-117
+    room: cellar-archive
+    tier: H
+    steps:
+      - line: "Take Tull’s crowbar from its hook by the stair foot."
+        needs: []
+        done: "cellar-archive.crowbar held"
+      - line: "Find chest 117 in the far drift of tea chests: the nailed-shut one with 117 stencilled on its face."
+        needs: [cellar-archive:chest-117]
+        books: [tulls-chest-inventory.v10]
+        done: "the player is at Chest 117"
+      - line: "Set the crowbar to the lid of chest 117 and prise it open."
+        needs: [cellar-archive:chest-117]
+        books: [tulls-chest-inventory.v10]
+        done: "slot Chest 117 Lid holds the crowbar: flag:chest-117"
+
+  - id: cellar-archive.high-window
+    room: cellar-archive
+    tier: S
+    found_by: "the high window in the end wall, examined from below (out of reach)"
+    steps:
+      - line: "Pick up one of Tull’s loose, emptied tea chests from the drifts."
+        needs: []
+        done: "a cellar-archive.tea-chest-N held"
+      - line: "Stack four emptied tea chests in the four stair places under the high window, one above the next, then climb them."
+        needs: [cellar-archive:chest-stair]
+        books: [tulls-chest-inventory.v15]
+        done: "slots Chest Stair 1-4 hold tea chests: flag:high-window"
+
+  - id: tablet-vault.trays
+    room: tablet-vault
+    tier: E
+    steps:
+      - line: "Read Iuty’s rule on the board hung inside the arch."
+        needs: []
+        done: "read the-tray-keepers-rule"
+      - line: "Pick up the tablets and rolls from the floor and lay each in its own tray by its call number."
+        needs: [tablet-vault:tray-weights]
+        books: [the-tray-keepers-rule]
+        done: "tablets and rolls going home to the trays"
+      - line: "Keep each tray to its own tablets, no more and no fewer, until every tray hangs level on its trestle."
+        needs: [tablet-vault:tray-weights]
+        books: [the-tray-keepers-rule]
+        done: "each tray level: its own tablets in it, none missing and none foreign (Iuty's rule: short or over hangs crooked); the game now checks 75% restored, to align"
+
+  - id: tablet-vault.cords
+    room: tablet-vault
+    tier: H
+    steps:
+      - line: "Gather the four cords lying tangled about the end tray: the straw, the ochre, the rust and the green."
+        needs: []
+        done: "the four tablet-vault.cord-* items held or to hand"
+      - line: "Read the First Keeper’s knot-count in the end tray."
+        needs: []
+        done: "read the-first-keepers-count"
+      - line: "Lay the cords in the end tray’s four places in order: straw first, then ochre, then rust, and the green cord last."
+        needs: [tablet-vault:cord-order]
+        books: [the-first-keepers-count]
+        done: "slots End Tray: Cord 1-4 correct: flag:cords-laid"
+
+  - id: tablet-vault.lamp
+    room: tablet-vault
+    tier: S
+    found_by: "the unlit vault lamp in the niche above the end tray, examined"
+    steps:
+      - line: "Fill the trays with their own tablets and rolls until every tray hangs level."
+        needs: [tablet-vault:lamp, tablet-vault:tray-weights]
+        books: [the-tray-keepers-rule]
+        done: "flag:trays-filled (the vault 75% restored)"
+      - line: "Then Kindle the vault lamp in the niche above the end tray."
+        needs: [tablet-vault:lamp, spell:kindle]
+        books: [the-tray-keepers-rule, qasida-of-the-lamp.v6]
+        done: "light Vault Lamp on: flag:vault-lit"
+
+  - id: ash-stack.bank
+    room: ash-stack
+    tier: E
+    steps:
+      - line: "Pick up the salt scoop, heaped with coarse salt, beside the overturned salt bin by the door."
+        needs: []
+        done: "ash-stack.salt-scoop held"
+      - line: "Lay a line of salt with the scoop along the lips of one row of trenches."
+        needs: [ash-stack:salt-banks]
+        books: [the-salt-edict.v2]
+        done: "slot Salt Line: South Trenches correct: flag:salt-south"
+      - line: "Then lay a second line of salt along the lips of the other row of trenches."
+        needs: [ash-stack:salt-banks]
+        books: [the-salt-edict.v2]
+        done: "slot Salt Line: North Trenches correct: flag:salt-north, then flag:ash-banked"
+
+  - id: ash-stack.the-cool-letter
+    room: ash-stack
+    tier: H
+    steps:
+      - line: "Look at the clean patch in the ash just inside the iron door, the shape of a folded sheet."
+        needs: []
+        done: "the clean patch examined"
+      - line: "Pick up the folded paper lying at the clean patch with your bare hand. It is cool, and stays in the hand."
+        needs: [ash-stack:cool-letter]
+        books: [the-iron-door-plates]
+        done: "holding the-letter-that-came-back: flag:cool-letter"
+
+  - id: ash-stack.cooling
+    room: ash-stack
+    tier: S
+    found_by: "the red glow along the trench lips, examined"
+    steps:
+      - line: "Lay salt along both rows of trench lips, if you have not already."
+        needs: [ash-stack:salt-banks]
+        books: [the-salt-edict.v2]
+        done: "flag:ash-banked"
+      - line: "Cast Douse once on any volume of each Pyre work, here or out in the house, so every volume of it can be held."
+        needs: [spell:douse]
+        books: [the-iron-door-plates]
+        done: "every Pyre work Doused"
+      - line: "Bring in every Pyre book flung out through the house, and shelve each in the trenches by its call number until none is left on the flags."
+        needs: [ash-stack:the-cooling]
+        books: [the-kings-ledger-of-burnings.v9]
+        done: "ash-stack restored 100%: flag:ash-cooled"
+
+  - id: lead-stack.release
+    room: lead-stack
+    tier: E
+    steps:
+      - line: "Read the Clerk’s Release, the charter under the lead weight on the clerk’s desk."
+        needs: []
+        done: "read the-clerks-release"
+      - line: "Sign the Release on the line for the Keeper of the Records, not the clerk’s line or the witness’s."
+        needs: [lead-stack:release-signature]
+        books: [the-clerks-release]
+        done: "use lead-stack.sign-keeper: flag:release-signed"
+
+  - id: lead-stack.margin-folio
+    room: lead-stack
+    tier: H
+    steps:
+      - line: "Read the Index of Places, open on its stand by the far wall."
+        needs: []
+        done: "read the-index-of-places"
+      - line: "Open the last volume of the Survey, on the last bay’s bottom shelf, at folio 1."
+        needs: [lead-stack:margin-folio]
+        books: [the-index-of-places.v2]
+        done: "use lead-stack.last-volume: flag:margin-opened, then flag:margin-folio"
+
+  - id: lead-stack.level
+    room: lead-stack
+    tier: S
+    found_by: "the sagging floor of the Lead Stack, examined"
+    steps:
+      - line: "Bring in every Survey ledger flung out through the house."
+        needs: [lead-stack:floor-level]
+        books: [the-last-entry.v1]
+        done: "every Survey stray carried to the Lead Stack"
+      - line: "With Levitate known, carry every Survey ledger to its shelf in the ledger bays by call number, until none lies on the floor."
+        needs: [spell:levitate, lead-stack:floor-level]
+        books: [the-clerks-release, the-last-entry.v1, the-iron-door-plates]
+        done: "lead-stack restored 100%: flag:floor-level"
+
+  - id: loop-stack.new-year
+    room: loop-stack
+    tier: E
+    steps:
+      - line: "Read the later copy of Adèle Rochat’s diary, open on the reading desk."
+        needs: []
+        done: "read diary-of-adele-rochat-2, lying in the Diary Desk slot"
+      - line: "Tear out the diary’s New Year’s page while it lies on the reading desk."
+        needs: [loop-stack:new-year-page]
+        books: [diary-of-adele-rochat-2]
+        done: "use loop-stack.new-year-page: flag:new-year-torn"
+      - line: "Then sew the page back in: Mend the diary, or mend it at a press."
+        needs: [loop-stack:new-year-page]
+        books: [diary-of-adele-rochat-2]
+        done: "the diary mended (the book's 31 December: the first page is sewn back in); game core to add (the book is the source)"
+
+  - id: loop-stack.snowless-sill
+    room: loop-stack
+    tier: H
+    steps:
+      - line: "Walk the windows and find the one sill with no snow on the inside."
+        needs: [loop-stack:snowless-window]
+        books: [a-snow-sill-observation-book.v2]
+        done: "the bare sill found"
+      - line: "Take up the card lying on the clear sill and read it."
+        needs: []
+        done: "read the-rite-card"
+      - line: "Set the rite card back on the clear sill, where it lay."
+        needs: [loop-stack:rite-card-back]
+        books: [the-rite-card]
+        done: "slot loop-stack.snowless-sill holds the-rite-card: flag:rite-card"
+
+  - id: loop-stack.year-turns
+    room: loop-stack
+    tier: S
+    found_by: "the snow on the Loop Stack’s inside sills, or the one line in December 1816, the empty diary"
+    steps:
+      - line: "Cast Fasten once on any volume of each Loop work, so every volume of it stays where it is put."
+        needs: [spell:fasten]
+        books: [the-iron-door-plates]
+        done: "every Loop work Fastened"
+      - line: "Bring in every Loop book flung out through the house: they lie in nearly every room."
+        needs: [loop-stack:the-year-turns]
+        books: [the-unwritten-december.v2]
+        done: "every Loop stray carried to the Loop Stack"
+      - line: "Shelve every Loop book in the diary stacks by its call number, until none lies out."
+        needs: [loop-stack:the-year-turns]
+        books: [the-unwritten-december.v2]
+        done: "loop-stack restored 100%: flag:year-turned"
+
+  - id: returns.register-lock
+    room: returns
+    tier: E
+    steps:
+      - line: "Take the new register that comes in at the Book Drop’s hopper."
+        needs: []
+        done: "the-register-begun held"
+      - line: "Fill the Vestibule’s register case: every Register of Keepers in its place, in order."
+        needs: [vestibule:registers-in-order, returns:register-lock]
+        books: [a-short-key-to-the-order.v7, the-register-begun, register-of-keepers-eighth]
+        done: "run vestibule.registers complete"
+      - line: "Lay your register flat in the slot in the face of the sealed door in the Vestibule’s drop wall."
+        needs: [returns:register-lock]
+        books: [the-register-begun]
+        done: "slot returns.door-slot holds the-register-begun: flag:returns-open"
+
+  - id: returns.write-back
+    room: returns
+    tier: E
+    steps:
+      - line: "Pick up the ledger lying face-down on the boards and set it on the ledger stand by the slot."
+        needs: []
+        done: "slot returns.ledger-stand holds the-ledger-of-returns"
+      - line: "Read the Ledger of Returns through to its last entry, Flett’s."
+        needs: []
+        done: "read the-ledger-of-returns"
+      - line: "At the ledger stand, write your Commonplace Book’s last page to Flett in green and lay it in the ledger at the open page."
+        needs: [returns:write-back]
+        books: [the-ledger-of-returns]
+        done: "use returns.lay-last-page: flag:laid-last-page, then flag:wrote-back"
+
+  - id: returns.hold-the-wheel
+    room: returns
+    tier: H
+    steps:
+      - line: "Read Flett’s card, lying on the boards by the chair."
+        needs: []
+        done: "read a-card-on-the-chair"
+      - line: "In the Loop Stack, cast Fasten on The Rite of the Returning Year, then carry it to the Returns."
+        needs: [spell:fasten, returns:hold-the-rite]
+        books: [the-iron-door-plates, a-card-on-the-chair]
+        done: "the-return-rite Fastened and carried into the Returns"
+      - line: "Set the rite at the lip of the slot and hold its page there, finger and thumb, one moment; then let go, and shelve it home in the Loop Stack."
+        needs: [returns:hold-the-rite]
+        books: [a-card-on-the-chair]
+        done: "book_shelved:the-return-rite"
+
+  - id: returns.turn-together
+    room: returns
+    tier: S
+    found_by: "the ledger stand, once returns.offer-turn-together has fired (every musing found, every room at 100%)"
+    steps:
+      - line: "Set the Ledger of Returns on its stand by the slot, if it is not there."
+        needs: []
+        done: "slot returns.ledger-stand holds the-ledger-of-returns"
+      - line: "Lay your whole Commonplace Book in the ledger, beside Flett’s entry, not its last page alone."
+        needs: [returns:turn-together]
+        books: [the-ledger-of-returns]
+        done: "use returns.lay-whole-book: flag:laid-whole-book, then flag:turned-together"
+
+  - id: lodestone-stack.filings-door
+    room: lodestone-stack
+    tier: H
+    steps:
+      - line: "Pick up the thin grey pamphlet, A Minority Report, from the floor at the foot of the filings wall, and read it."
+        needs: []
+        done: "read the-commissioners-minority-report"
+      - line: "Set still against ink to make Quell."
+        needs: [spell:quell]
+        books: [the-commissioners-minority-report]
+        done: "knows quell"
+      - line: "Cast Quell at the filings wall in the Tablet Vault. If it stays shut, restore more of the house: it opens at 60%."
+        needs: [spell:quell, lodestone-stack:let-it-lead]
+        books: [the-commissioners-minority-report, a-promenade-in-twelve-directions.v8, the-iron-door-plates]
+        done: "use open:tablets-lodestone: flag:filings-door"
+
+  - id: lodestone-stack.the-hum
+    room: lodestone-stack
+    tier: S
+    found_by: "the hum in the Lodestone Stack, or a Lodestone book’s compass-rose, examined"
+    steps:
+      - line: "Cast Quell once on any volume of each Lodestone work, then bring in every Lodestone book flung through the house or left at the Drop."
+        needs: [spell:quell, lodestone-stack:the-hum]
+        books: [the-commissioners-minority-report, the-compositors-notebook.v2]
+        done: "every Lodestone book in the Stack"
+      - line: "Lay A Minority Report on the bare desk just inside the filings door."
+        needs: []
+        done: "slot lodestone-stack.desk holds the-commissioners-minority-report"
+      - line: "Shelve every Lodestone book by its call number in the Keeper’s Order, never at the bearing its compass-rose points to."
+        needs: [lodestone-stack:the-hum]
+        books: [the-compositors-notebook.v2]
+        done: "lodestone-stack restored 100%: flag:hum-stilled"
+
+  - id: flett-shelves.by-year
+    room: flett-shelves
+    tier: E
+    steps:
+      - line: "Read the record on the logbook lectern at the centre of the room."
+        needs: []
+        done: "read the-record-of-the-eleventh-world"
+      - line: "Shelve the ten copies from the stair treads at their years’ marks on the spiral, 1901 at the floor up to 1937."
+        needs: [flett-shelves:by-year]
+        books: [the-record-of-the-eleventh-world]
+        done: "the ten tread copies at their year marks"
+      - line: "Shelve every other book strewn about the room the same way, each at its year, until the room is whole."
+        needs: [flett-shelves:by-year]
+        books: [the-record-of-the-eleventh-world]
+        done: "flett-shelves restored 100%: flag:flett-spiral"
+
+  - id: flett-shelves.the-lamp
+    room: flett-shelves
+    tier: S
+    found_by: "the unlit lamp in the great lens under the glass dome, or the record’s last line at the lectern"
+    steps:
+      - line: "With every year shelved, climb the spiral stair to the top, under the glass dome."
+        needs: []
+        done: "flag:flett-spiral, the player at the lamp"
+      - line: "Kindle the lamp in the great lens."
+        needs: [flett-shelves:the-lamp, spell:kindle]
+        books: [the-record-of-the-eleventh-world, qasida-of-the-lamp.v6]
+        done: "light The Lamp-Room Lamp on: flag:flett-lamp"
+
+  - id: keepers-bedroom.made
+    room: keepers-bedroom
+    tier: E
+    steps:
+      - line: "Pick up the two pillows from where they lie about the room."
+        needs: []
+        done: "keepers-bedroom.pillow-1 and pillow-2 to hand"
+      - line: "Set both pillows back in their places at the head of the bed."
+        needs: [keepers-bedroom:made]
+        books: [aired-on-the-second]
+        done: "slots Bed: Pillow 1 and Bed: Pillow 2 correct"
+      - line: "Set the stuffed cat back on a pillow."
+        needs: [keepers-bedroom:made]
+        books: [aired-on-the-second]
+        done: "the calico cat on a pillow (Flett's card: the cat back on the pillow); game core to add (the book is the source)"
+
+  - id: keepers-bedroom.wake-novel
+    room: keepers-bedroom
+    tier: H
+    steps:
+      - line: "Take the collar with the brass bell from the boards of the Long Stair’s first landing."
+        needs: [keepers-bedroom:wake-the-cat]
+        books: [aired-on-the-second, of-the-wakeful-collar]
+        done: "novel-collar held"
+      - line: "Put the collar in the collar place round the neck of the stuffed calico cat on your bed."
+        needs: [keepers-bedroom:wake-the-cat]
+        books: [aired-on-the-second, of-the-wakeful-collar]
+        done: "Novel Collar Slot holds novel-collar: Novel wakes"

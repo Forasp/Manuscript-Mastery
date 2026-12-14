@@ -1,0 +1,313 @@
+schema: 2
+id: kalevala
+kind: book
+status: draft
+title: "Kalevala: The Land of Heroes"
+title_original: "Kalevala"
+author: "Elias Lönnrot (compiler)"
+date: { year: 1849, display: "Helsinki, 1849" }
+
+stratum: 0
+class: 8
+division: 10
+mark: LON
+form: ""
+
+language: finnish
+physical:
+  dimensions_cm: [18, 11.5, 3.5]
+  mass_kg: 0.45
+  binding: "a house fair copy: plain dove-grey cloth over boards, the open-hand watermark in every leaf"
+  cover: "A plain dove-grey board, unlettered but for the title stamped small and square in pewter-grey near the head: KALEVALA: THE LAND OF HEROES. No ornament, no author’s name, no publisher’s device; a house copy, like every other in the wing."
+  condition: pristine
+  colour: "dove grey"
+
+length: excerpt
+yield: { read: 2, shelve: 1 }
+room: own-timeline-wing
+tells: [imprint-checks]
+source:
+  edition: "Kalevala: The Land of Heroes, translated from the original Finnish by W. F. Kirby, 2 vols, London: J. M. Dent & Co.; New York: E. P. Dutton & Co., 1907 (Everyman's Library), vol. 1, Runo I, lines 1-262. Text from Project Gutenberg #25953 (a later reprint of the same setting), checked against the 1907 printing's scan"
+  url: "https://archive.org/details/kalevalalandofhe01kirbiala"
+  licence: public-domain
+  translator: "W. F. Kirby (d. 1912)"
+
+text: |
+  I am driven by my longing,
+  And my understanding urges
+  That I should commence my singing;
+  And begin my recitation.
+  I will sing the people’s legends,
+  And the ballads of the nation.
+  To my mouth the words are flowing,
+  And the words are gently falling,
+  Quickly as my tongue can shape them,
+  And between my teeth emerging.
+
+  Dearest friend, and much-loved brother,
+  Best beloved of all companions,
+  Come and let us sing together,
+  Let us now begin our converse,
+  Since at length we meet together,
+  From two widely sundered regions.
+  Rarely can we meet together,
+  Rarely one can meet the other,
+  In these dismal Northern regions,
+  In the dreary land of Pohja.
+  Let us clasp our hands together,
+  Let us interlock our fingers;
+  Let us sing a cheerful measure,
+  Let us use our best endeavours,
+  While our dear ones hearken to us,
+  And our loved ones are instructed,
+  While the young are standing round us,
+  Of the rising generation,
+  Let them learn the words of magic.
+  And recall our songs and legends,
+  Of the belt of Väinämöinen,
+  Of the forge of Ilmarinen,
+  And of Kaukomieli’s sword-point,
+  And of Joukahainen’s crossbow:
+  Of the utmost bounds of Pohja,
+  And of Kalevala’s wide heathlands.
+
+  These my father sang aforetime,
+  As he carved his hatchet’s handle,
+  And my mother taught me likewise,
+  As she turned around her spindle,
+  When upon the floor, an infant,
+  At her knees she saw me tumbling,
+  As a helpless child, milk-bearded,
+  As a babe with mouth all milky.
+  Tales about the Sampo failed not,
+  Nor the magic spells of Louhi.
+  Old at length became the Sampo;
+  Louhi vanished with her magic;
+  Vipunen while singing perished;
+  Lemminkainen in his follies.
+
+  There are many other legends;
+  Songs I learned of magic import;
+  Some beside the pathway gathered;
+  Others broken from the heather;
+  Others wrested from the bushes;
+  Others taken from the saplings,
+  Gathered from the springing verdure,
+  Or collected from the by-ways,
+  As I passed along as herd-boy,
+  As a child in cattle pastures,
+  On the hillocks, rich in honey,
+  On the hills, for ever golden,
+  After Muurikki, the black one,
+  By the side of dappled Kimmo.
+
+  Then the Frost his songs recited,
+  And the rain its legends taught me;
+  Other songs the winds have wafted,
+  Or the ocean waves have drifted;
+  And their songs the birds have added,
+  And the magic spells the tree-tops.
+
+  In a ball I bound them tightly;
+  And arranged them in a bundle;
+  On my little sledge I laid it,
+  On my sleigh I laid the bundle;
+  Home upon the sledge I brought it,
+  Then into the barn conveyed it;
+  In the storehouse loft I placed it,
+  In a little box of copper.
+
+  In the cold my song was resting,
+  Long remained in darkness hidden.
+  I must draw the songs from Coldness,
+  From the Frost must I withdraw them,
+  Bring my box into the chamber,
+  On the bench-end lay the casket,
+  Underneath this noble gable,
+  Underneath this roof of beauty.
+  Shall I ope my box of legends,
+  And my chest where lays are treasured?
+  Is the ball to be unravelled,
+  And the bundle’s knot unfastened?
+  Then I’ll sing so grand a ballad,
+  That it wondrously shall echo,
+  While the rye-bread I am eating,
+  And the beer of barley drinking.
+  But though ale should not be brought me,
+  And though beer should not be offered,
+  I will sing, though dry my throttle,
+  Or will sing, with water only,
+  To enhance our evening’s pleasure,
+  Celebrate the daylight’s beauty,
+  Or the beauty of the daybreak,
+  When another day is dawning.
+
+  I have often heard related,
+  And have heard the song recited,
+  How the nights closed ever lonely,
+  And the days were shining lonely.
+  Only born was Väinämöinen,
+  And revealed the bard immortal,
+  Sprung from the divine Creatrix,
+  Born of Ilmatar, his mother.
+  Air’s young daughter was a virgin,
+  Fairest daughter of Creation.
+  Long did she abide a virgin,
+  All the long days of her girlhood,
+  In the Air’s own spacious mansions,
+  In those far extending regions.
+
+  Wearily the time passed ever.
+  And her life became a burden,
+  Dwelling evermore so lonely,
+  Always living as a maiden,
+  In the Air’s own spacious mansions,
+  In those far-extending deserts.
+  After this the maid descending,
+  Sank upon the tossing billows,
+  On the open ocean’s surface,
+  On the wide expanse of water.
+  Then a storm arose in fury,
+  From the East a mighty tempest,
+  And the sea was wildly foaming,
+  And the waves dashed ever higher.
+
+  Thus the tempest rocked the virgin,
+  And the billows drove the maiden,
+  O’er the ocean’s azure surface,
+  On the crest of foaming billows,
+  Till the wind that blew around her,
+  And the sea woke life within her.
+  Then she bore her heavy burden,
+  And the pain it brought upon her,
+  Seven long centuries together,
+  Nine times longer than a lifetime.
+  Yet no child was fashioned from her,
+  And no offspring was perfected.
+
+  Thus she swam, the Water-Mother,
+  East she swam, and westward swam she,
+  Swam to north-west and to south-west,
+  And around in all directions,
+  In the sharpness of her torment,
+  In her body’s fearful anguish;
+  Yet no child was fashioned from her,
+  And no offspring was perfected.
+  Then she fell to weeping gently,
+  And in words like these expressed her:
+  “O how wretched is my fortune,
+  Wandering thus, a child unhappy!
+  I have wandered far already,
+  And I dwell beneath the heaven,
+  By the tempest tossed for ever,
+  While the billows drive me onward.
+  O’er this wide expanse of water,
+  On the far-extending billows.
+
+  “Better were it had I tarried,
+  Virgin in aerial regions,
+  Then I should not drift for ever,
+  As the Mother of the Waters.
+  Here my life is cold and dreary,
+  Every moment now is painful,
+  Ever tossing on the billows,
+  Ever floating on the water.
+  “Ukko, thou of Gods the highest,
+  Ruler of the whole of heaven,
+  Hasten here, for thou art needed;
+  Hasten here at my entreaty.
+  Free the damsel from her burden,
+  And release her from her tortures.
+  Quickly haste, and yet more quickly,
+  Where I long for thee so sorely.”
+
+  Short the time that passed thereafter,
+  Scarce a moment had passed over,
+  Ere a beauteous teal came flying
+  Lightly hovering o’er the water,
+  Seeking for a spot to rest in,
+  Searching for a home to dwell in.
+  Eastward flew she, westward flew she.
+  Flew to north-west and to southward,
+  But the place she sought she found not,
+  Not a spot, however barren,
+  Where her nest she could establish,
+  Or a resting-place could light on.
+  Then she hovered, slowly moving,
+  And she pondered and reflected,
+  “If my nest in wind I ’stablish
+  Or should rest it on the billows,
+  Then the winds will overturn it,
+  Or the waves will drift it from me.”
+
+  Then the Mother of the Waters,
+  Water-Mother, maid aerial,
+  From the waves her knee uplifted,
+  Raised her shoulder from the billows,
+  That the teal her nest might ’stablish,
+  And might find a peaceful dwelling.
+  Then the teal, the bird so beauteous,
+  Hovered slow, and gazed around her,
+  And she saw the knee uplifted
+  From the blue waves of the ocean,
+  And she thought she saw a hillock,
+  Freshly green with springing verdure.
+  There she flew, and hovered slowly,
+  Gently on the knee alighting,
+  And her nest she there established,
+  And she laid her eggs all golden,
+  Six gold eggs she laid within it,
+  And a seventh she laid of iron.
+
+  O’er her eggs the teal sat brooding,
+  And the knee grew warm beneath her;
+  And she sat one day, a second,
+  Brooded also on the third day;
+  Then the Mother of the Waters,
+  Water-Mother, maid aerial,
+  Felt it hot, and felt it hotter,
+  And she felt her skin was heated,
+  Till she thought her knee was burning,
+  And that all her veins were melting.
+  Then she jerked her knee with quickness,
+  And her limbs convulsive shaking,
+  Rolled the eggs into the water,
+  Down amid the waves of ocean,
+  And to splinters they were broken,
+  And to fragments they were shattered.
+
+  In the ooze they were not wasted,
+  Nor the fragments in the water,
+  But a wondrous change came o’er them,
+  And the fragments all grew lovely.
+  From the cracked egg’s lower fragment,
+  Now the solid earth was fashioned,
+  From the cracked egg’s upper fragment,
+  Rose the lofty arch of heaven,
+  From the yolk, the upper portion,
+  Now became the sun’s bright lustre;
+  From the white, the upper portion,
+  Rose the moon that shines so brightly;
+  Whatso in the egg was mottled,
+  Now became the stars in heaven,
+  Whatso in the egg was blackish,
+  In the air as cloudlets floated.
+
+  Now the time passed quickly over,
+  And the years rolled quickly onward,
+  In the new sun’s shining lustre,
+  In the new moon’s softer beaming.
+  Still the Water-Mother floated,
+  Water-Mother, maid aerial,
+  Ever on the peaceful waters,
+  On the billows’ foamy surface,
+  With the moving waves before her,
+  And the heaven serene behind her.
+  When the ninth year had passed over,
+  And the summer tenth was passing,
+  From the sea her head she lifted,
+  And her forehead she uplifted,
+  And she then began Creation,
+  And she brought the world to order,
+  On the open ocean’s surface,
+  On the far extending waters.

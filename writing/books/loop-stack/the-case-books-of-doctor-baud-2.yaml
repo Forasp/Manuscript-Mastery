@@ -1,0 +1,79 @@
+schema: 2
+id: the-case-books-of-doctor-baud-2
+kind: book
+status: draft
+title: "The Case-Book of Dr Samuel Baud, of the Fusterie, 1816, Part II (a later copy)"
+title_original: "Livre des malades du docteur Samuel Baud"
+spine: "MALADES"
+author: "Samuel Baud, doctor of medicine"
+date: { year: 1816, display: "Geneva, the Fusterie, 1816 (a later copy)" }
+
+stratum: 4
+class: 6
+division: 10
+mark: BAU
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [20, 13, 2.6]
+  mass_kg: 0.36
+  binding: "the second of three copies of one physician’s case-book, a stout octavo in plain brown calf, the leaves ruled in columns for the day, the patient, the complaint and what was done; this copy rubbed at the corners and broken at the spine, the hand smaller and steadier than the first, crowded to the rules; MALADES lettered by hand on a paper spine label; each volume a gathering, numbered (2.1 to 2.21) at its first leaf"
+  cover: "The same stout octavo in brown calf, rubbed pale at the corners and cracked along the spine, where it has been opened flat on a great many bedside tables. The paper label reads MALADES, in a smaller, firmer hand than before. A rime of frost-white bloom along the edges, thicker than on the early copy, that does not melt even near a fire."
+  condition: worn
+  colour: "brown"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: recursive
+    trigger: carry
+    ends: counter:fasten
+    note: "Put it down and it is back where you lifted it, at the same bedside. Fasten it, and it stays put."
+yield: { read: 3, shelve: 1 }
+set: { id: the-case-books-of-doctor-baud, index: 2, of: 3 }
+room: loop-stack
+tells: [recursive]
+
+text: |
+  *2 January.* The Coutau child, chilblains, both hands. Goose grease and wool, the wool brought with me, since there is none in the house until Thursday. The left is the worse. The mother no longer asks how I know. She asks how many years. I told her I had stopped counting, as everyone has.
+
+  *3 January.* Old Pittard, a day before his chest begins. Flannel, a broth, the stove kept in, a screen against the door, and his daughter-in-law told what to watch for. He laughed at me for doctoring a well man. He took the cold all the same, but not until February. A month is a great deal. I shall take it.
+
+  I have given up the lancet. I used it, the first years, as I was taught, and I have watched what came of it more often than any doctor in the city has been let watch anything. It does no good. I have put it away at the back of the bag, and the brewer Corboz thanks me every February without knowing why.
+
+  *12 January.* The apprentice at the Coutance, a week before his cough. I had him moved from the cold garret to the room behind the shop, and the master grumbled and gave way. The cough came on its day, a light one, and he was at the counter again by the Sunday. The master says I have a way with apprentices. I have a way with the calendar.
+
+  *18 February.* The Rilliet sisters, in the rue de la Cité, the elder with a sore throat that I had told her to expect. She laughed, and said I had a fine head for next week’s weather, and the next day she had the throat. A scarf, a warm drink, and the younger sister sent off to an aunt across the town for four days, so that she did not take it too. She did not. I have never been so pleased with so little.
+
+  *1 March.* Sent the Corboz children to their aunt at Carouge, three days before the coughs. They coughed at Carouge on the fourth, as they cough at home on the fourth. The aunt was very put out. I cannot keep a cough from its day. I can see that it is coughed in a warmer bed.
+
+  *29 March.* To a house in the Corraterie where the master had been warned by me at Christmas that he would be ill in the spring, and thought it very ill-natured of me. He was ill by Tuesday. A bed in a warm room, the household kept out of it, and a boy at my door morning and evening to say how he did. He did well. I can take no credit, except for having been believed by his wife.
+
+  *20 April.* Bought bark from the druggist in the Rues-Basses while it is still at the old price, as much as he will sell me, and told him why, and he believed me and put his own price up, which I had not intended. Next year I shall buy it without the explanation.
+
+  *13 May.* Took the Mauris up from the lower rue du Rhône to the cousin’s, bedding and grandmother and all, a month before the water. Their kitchen will be wet in June, and they will not be in it. The grandmother’s knees are better for a dry room than for anything in my bag.
+
+  *28 May.* Went round the lower town on foot with a list of the houses that will stand in water, and spoke to the housewives, who thanked me and did nothing, and I do not blame them. A kitchen is a kitchen, and nobody likes to leave one on a doctor’s say. I left each of them a slip of paper with my name and the cousin’s address upon it, to use or not.
+
+  *12 June.* Snow on the Jura today, white to the foot; in the town only rain, and a damp that gets into the bedding. I went round the three houses with old people in them and told them to keep the stoves lit and the wool on, and to stay in bed tomorrow whatever they felt. I did not say why. The damp will turn to a chill and catch half the street, and these will be in bed, and I find I am glad of it.
+
+  *22 June.* Rain. Low fevers in the lower town, the same doors as ever but fewer of them; the Mauris not among them. Bark, broths, dry bedding carried down from the upper town by people I have asked in advance. A small thing. In this year a small thing is the size of a house.
+
+  *16 July.* The lake in the lower rue du Rhône, and the fever the lower town knew it would have, and fewer of them taken to bed, and those lighter. The Mauris are dry at the cousin’s in the upper town, and the grandmother has her knees in a good chair beside a good window. She asked me to send the bill to nobody. I have.
+
+  *1 August.* Everything I did in the spring will be gone on the first of January. The flannel goes back to the draper’s shelf, the bark to the druggist’s jar, the Mauris to their wet kitchen. I go to the draper on the second of January and buy the flannel again. He has stopped asking.
+
+  *18 August.* A long evening with Corboz the brewer, on the stair of his own cellar, about nothing: the price of barley, which he mourned, and the ale he cannot make for want of it. He asked whether the winter would be worse than the summer. I said it would be longer. He took that better than I had expected. A man will take a long thing sooner than a bad one.
+
+  *9 September.* I keep the year in my head, since I may keep it nowhere else: who coughs, on what day, behind which door. I go through it on the stair, house by house, as a student goes through his bones. My wife says I talk in my sleep in a list of streets.
+
+  *30 September.* To the soup-kitchen at Saint-Gervais, to see the families put in the order of who will be taken ill first. I had no right to arrange them, and nobody had asked me, but the pastor’s wife had the list in her hand, and I gave her my guess, and she wrote it down without looking up. The ones I named sit nearest the stove. It is the whole of my physic for the week, and it is warm.
+
+  *21 October.* The hunger fever in Saint-Gervais. I had the families at the soup in September, before the fever, and the bedding changed, and the windows opened on the fine days. It came all the same. It went through fewer of them, and lighter, and they mend sooner. Fewer and lighter is what I have.
+
+  *26 November.* I ran from the Fusterie to Saint-Gervais and back four times today. My wife says I doctor as if I were trying to put out a fire with a cup. I said the cup is the right size for a person. She said that I am not the right size for four times a day.
+
+  *8 December.* The first bad cold of the winter among the apprentices of the Coutance, who all sleep over the shop. I had them moved in twos into the better rooms, and the masters made a noise and then did it. The cold went through them in a week like a very small storm. My wife says a doctor ought to be proud of preventing a thing. I find I am only tired, and a little glad.
+
+  *20 December.* I have not mended the year. I have mended a month of Pittard’s chest, a dry kitchen, a little bark, a lighter fever, and none of it will stay mended past the first. I shall begin it all again on the second, with the wool in my pocket. I find I would not do otherwise.

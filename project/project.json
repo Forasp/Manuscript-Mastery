@@ -1,0 +1,637 @@
+{
+  "name": "ManuscriptMastery",
+  "title": "Manuscript Mastery",
+  "export": {
+    "title": "Manuscript Mastery",
+    "icon": "export/icon.svg",
+    "entry": "index.html"
+  },
+  "default_scene": "slice.bscene",
+  "scenes": [
+    "slice.bscene",
+    "graybox.bscene"
+  ],
+  "sim_hz": 30,
+  "net_input_delay_ticks": 3,
+  "predict_local": true,
+  "fonts": [
+    {
+      "family": "Cinzel",
+      "src": "assets/fonts/cinzel/Cinzel[wght].ttf"
+    },
+    {
+      "family": "Cormorant",
+      "src": "assets/fonts/cormorant/Cormorant[wght].ttf"
+    },
+    {
+      "family": "EB Garamond",
+      "src": "assets/fonts/ebgaramond/EBGaramond[wght].ttf",
+      "weight": "400 800",
+      "style": "normal",
+      "after_boot": true
+    },
+    {
+      "family": "EB Garamond",
+      "src": "assets/fonts/ebgaramond/EBGaramond-Italic[wght].ttf",
+      "weight": "400 800",
+      "style": "italic",
+      "after_boot": true
+    },
+    {
+      "family": "Kalam",
+      "src": "assets/fonts/kalam/Kalam-Regular.ttf",
+      "weight": "400",
+      "after_boot": true
+    },
+    {
+      "family": "Architects Daughter",
+      "src": "assets/fonts/architectsdaughter/ArchitectsDaughter-Regular.ttf",
+      "weight": "400",
+      "after_boot": true
+    },
+    {
+      "family": "Cedarville Cursive",
+      "src": "assets/fonts/cedarvillecursive/Cedarville-Cursive.ttf",
+      "weight": "400",
+      "after_boot": true
+    },
+    {
+      "family": "Space Grotesk",
+      "src": "assets/fonts/spacegrotesk/SpaceGrotesk[wght].ttf",
+      "weight": "300 700",
+      "after_boot": true
+    },
+    {
+      "family": "Gochi Hand",
+      "src": "assets/fonts/gochihand/GochiHand-Regular.ttf",
+      "weight": "400",
+      "after_boot": true
+    },
+    {
+      "family": "Caveat",
+      "src": "assets/fonts/caveat/Caveat[wght].ttf",
+      "weight": "400 700",
+      "after_boot": true
+    },
+    {
+      "family": "Kaushan Script",
+      "src": "assets/fonts/kaushanscript/KaushanScript-Regular.ttf",
+      "weight": "400",
+      "after_boot": true
+    }
+  ],
+  "camera": {
+    "near": 0.05,
+    "far": 500
+  },
+  "physics_model": "advanced",
+  "residency": { "physics": true, "grace_ticks": 90 },
+  "audio_stream": { "stream": ["mus_", "amb_"], "decoded": ["stg_", "sfx_", "ui_", "ir_"] },
+  "lighting_model": "advanced",
+  "lighting": {
+    "texture_budget_mb": 960,
+    "texture_fetches": 24,
+    "texture_decodes": 12,
+    "mip_near": 3,
+    "mip_detail_near": 2.5,
+    "detail_cap": 512,
+    "shadow_lights": 8,
+    "cube_size": 256,
+    "cascade_size": 1024,
+    "shaft_steps": 16,
+    "shadow_updates": 4,
+    "lod_bias": 1,
+    "cull_pixels": 2,
+    "room_fit": true,
+    "auto_exposure": true,
+    "ae_key": 0.1,
+    "ae_strength": 0.6,
+    "ae_min": 0.7,
+    "ae_max": 5,
+    "ae_up_s": 3,
+    "ae_down_s": 1.2,
+    "small_caster": 0.3,
+    "ao_strength": 1.5,
+    "ao_radius": 0.6
+  },
+  "caps": {
+    "colliders": 16384,
+    "collider_pairs": 32768,
+    "scene_roots": 4096,
+    "renders": 196608,
+    "components": {
+      "Attach": 64,
+      "RigidBody": 12288,
+      "MMItem": 40960,
+      "MMSlot": 40960,
+      "MMUse": 256,
+      "MMDoor": 160,
+      "MMLamp": 384,
+      "MMReveal": 256,
+      "AudioSource": 768,
+      "ConvexHull": 2048,
+      "PointLight": 768,
+      "MMRoom": 64,
+      "SpriteRenderer": 64
+    },
+    "entities": 262144,
+    "strings": 65536,
+    "strings_kb": 4096,
+    "scene_kb": 49152,
+    "save_kb": 49152,
+    "physics_bodies": 2048,
+    "physics_colliders": 16384,
+    "physics_pairs": 16384,
+    "physics_solver_colliders": 4096
+  },
+  "web": {
+    "boot_sprites": ["title_keyart", "title_lockup"]
+  },
+  "heaps": {
+    "persistent": 8,
+    "sim": 224,
+    "asset": 4,
+    "frame": 4,
+    "debug": 4
+  },
+  "actions": [
+    {
+      "name": "Forward",
+      "keys": [
+        "KeyW",
+        "PadLStickUp"
+      ],
+      "label": "Walk forward"
+    },
+    {
+      "name": "Back",
+      "keys": [
+        "KeyS",
+        "PadLStickDown"
+      ],
+      "label": "Walk back"
+    },
+    {
+      "name": "StrafeLeft",
+      "keys": [
+        "KeyA",
+        "PadLStickLeft"
+      ],
+      "label": "Step left"
+    },
+    {
+      "name": "StrafeRight",
+      "keys": [
+        "KeyD",
+        "PadLStickRight"
+      ],
+      "label": "Step right"
+    },
+    {
+      "name": "Crouch",
+      "keys": [
+        "KeyC",
+        "ControlLeft",
+        "PadRS"
+      ],
+      "label": "Crouch"
+    },
+    {
+      "name": "Sprint",
+      "keys": [
+        "ShiftLeft",
+        "ShiftRight",
+        "PadLS"
+      ],
+      "label": "Sprint (hold)"
+    },
+    {
+      "name": "Grab",
+      "keys": [
+        "MouseLeft",
+        "KeyE",
+        "PadX"
+      ],
+      "label": "Take / place / kindle"
+    },
+    {
+      "name": "Drop",
+      "keys": [
+        "KeyG",
+        "PadB"
+      ],
+      "label": "Set down"
+    },
+    {
+      "name": "Rotate",
+      "keys": [
+        "KeyR",
+        "PadUp"
+      ],
+      "label": "Turn what you hold"
+    },
+    {
+      "name": "RotateBack",
+      "keys": [
+        "KeyT",
+        "PadDown"
+      ],
+      "label": "Turn it back"
+    },
+    {
+      "name": "Read",
+      "keys": [
+        "KeyF",
+        "PadA"
+      ],
+      "label": "Read / close"
+    },
+    {
+      "name": "HoldDistance",
+      "keys": [
+        "Wheel"
+      ],
+      "desc": "hold what you carry nearer or farther"
+    },
+    {
+      "name": "LookLeft",
+      "keys": [
+        "ArrowLeft"
+      ],
+      "label": "Look left"
+    },
+    {
+      "name": "LookRight",
+      "keys": [
+        "ArrowRight"
+      ],
+      "label": "Look right"
+    },
+    {
+      "name": "LookUp",
+      "keys": [
+        "ArrowUp"
+      ],
+      "label": "Look up"
+    },
+    {
+      "name": "LookDown",
+      "keys": [
+        "ArrowDown"
+      ],
+      "label": "Look down"
+    },
+    {
+      "name": "LookDrag",
+      "keys": [
+        "MouseRight"
+      ],
+      "desc": "hold and drag to look (until the game shell has pointer lock)"
+    },
+    {
+      "name": "QuickSave",
+      "keys": [
+        "Digit5"
+      ],
+      "label": "Quick save"
+    },
+    {
+      "name": "QuickLoad",
+      "keys": [
+        "Digit9"
+      ],
+      "label": "Quick load"
+    },
+    {
+      "name": "ExportSave",
+      "keys": [
+        "KeyV"
+      ],
+      "label": "Export the save to a file (in the pause card or the title)"
+    },
+    {
+      "name": "ImportSave",
+      "keys": [
+        "KeyI"
+      ],
+      "label": "Import a save from a file (in the pause card or the title)"
+    },
+    {
+      "name": "Summon",
+      "keys": [
+        "BracketRight"
+      ],
+      "desc": "debug: summon a simulacrum (curses split into it)"
+    },
+    {
+      "name": "Dismiss",
+      "keys": [
+        "BracketLeft"
+      ],
+      "desc": "debug: dismiss the last simulacrum (its curses come home)"
+    },
+    {
+      "name": "DebugHud",
+      "keys": [
+        "Backquote"
+      ],
+      "desc": "debug line on the HUD"
+    },
+    {
+      "name": "Pin",
+      "keys": [
+        "KeyP"
+      ],
+      "label": "Pin a passage to the Commonplace Book"
+    },
+    {
+      "name": "NewRun",
+      "keys": [
+        "Digit0"
+      ],
+      "desc": "start a new seeded run (the library as built, a fresh mess)"
+    },
+    {
+      "name": "NewGamePlus",
+      "keys": [
+        "Minus"
+      ],
+      "desc": "start New Game Plus: knowledge, abilities and the bag carry"
+    },
+    {
+      "name": "LookX",
+      "label": "Look left / right",
+      "keys": [
+        "MouseX",
+        "PadRStickX"
+      ],
+      "axis": {
+        "per_count": 0.12,
+        "per_second": 180
+      }
+    },
+    {
+      "name": "LookY",
+      "label": "Look up / down",
+      "keys": [
+        "MouseY",
+        "PadRStickY"
+      ],
+      "axis": {
+        "per_count": 0.12,
+        "per_second": 120
+      }
+    },
+    {
+      "name": "PageNext",
+      "keys": [
+        "KeyX",
+        "PadRT"
+      ],
+      "label": "Turn the page"
+    },
+    {
+      "name": "PagePrev",
+      "keys": [
+        "KeyZ",
+        "PadLT"
+      ],
+      "label": "Turn back a page"
+    },
+    {
+      "name": "Bag",
+      "keys": [
+        "KeyB",
+        "PadRight"
+      ],
+      "label": "Bag of holding: put in / take out"
+    },
+    {
+      "name": "Refine",
+      "keys": [
+        "KeyY"
+      ],
+      "label": "Crafting (refine teja into pamor)"
+    },
+    {
+      "name": "Cast",
+      "keys": [
+        "KeyQ",
+        "Digit1",
+        "PadLeft"
+      ],
+      "label": "Cast the spell"
+    },
+    {
+      "name": "NextSpell",
+      "keys": [
+        "KeyN",
+        "Digit2",
+        "PadLB"
+      ],
+      "label": "Next spell"
+    },
+    {
+      "name": "NextVerb",
+      "keys": [
+        "Digit7"
+      ],
+      "label": "Compose: next word"
+    },
+    {
+      "name": "NextObject",
+      "keys": [
+        "Digit8"
+      ],
+      "label": "Compose: next object"
+    },
+    {
+      "name": "Compose",
+      "keys": [
+        "Digit6"
+      ],
+      "label": "Compose a spell"
+    },
+    {
+      "name": "Upgrade",
+      "keys": [
+        "KeyU"
+      ],
+      "label": "Upgrade the spell"
+    },
+    {
+      "name": "Journal",
+      "keys": [
+        "KeyJ",
+        "PadY"
+      ],
+      "label": "The Commonplace Book"
+    },
+    {
+      "name": "NewRunSetSeed",
+      "keys": [
+        "Equal"
+      ],
+      "desc": "start a new run on the set seed (a set-seed category)"
+    },
+    {
+      "name": "GentlePossession",
+      "keys": [
+        "KeyO"
+      ],
+      "desc": "Gentle possession (accessibility): a cursed book tugs, but never takes the camera or the walk"
+    },
+    {
+      "name": "Settings",
+      "keys": [],
+      "label": "Settings: sound, gentle possession, text speed (Pause > Settings; M is freed)"
+    },
+    {
+      "name": "Hint",
+      "keys": [
+        "KeyH",
+        "Digit3",
+        "PadRB"
+      ],
+      "label": "Light the book that knows"
+    },
+    {
+      "name": "Pause",
+      "keys": [
+        "Escape"
+      ],
+      "label": "Pause: settings, controls, save and quit"
+    },
+    {
+      "name": "HostCoop",
+      "keys": [
+        "KeyM"
+      ],
+      "label": "Open this house to co-op (on the pause card)"
+    },
+    {
+      "name": "SkipText",
+      "keys": [
+        "Enter",
+        "PadView"
+      ],
+      "label": "Skip the message on screen"
+    },
+    {
+      "name": "RunPanel",
+      "keys": [
+        "KeyL"
+      ],
+      "label": "The run: categories, progress and splits"
+    },
+    {
+      "name": "Replay",
+      "keys": [
+        "KeyK"
+      ],
+      "label": "Watch the last finished run's replay"
+    }
+  ],
+  "audio_boot": [
+    "sfx_book_close_01",
+    "sfx_book_close_02",
+    "sfx_book_open_01",
+    "sfx_book_open_02",
+    "sfx_book_pickup_01",
+    "sfx_book_pickup_02",
+    "sfx_book_pickup_03",
+    "sfx_boon_chime_01",
+    "sfx_boon_chime_02",
+    "sfx_candle_light_01",
+    "sfx_candle_light_02",
+    "sfx_candle_snuff_01",
+    "sfx_candle_snuff_02",
+    "sfx_carry_rustle_01",
+    "sfx_carry_rustle_02",
+    "sfx_cot_lie_down_01",
+    "sfx_cot_lie_down_02",
+    "sfx_curse_sting_01",
+    "sfx_curse_sting_02",
+    "sfx_door_open_01",
+    "sfx_door_open_02",
+    "sfx_ladder_roll_01",
+    "sfx_ladder_roll_02",
+    "sfx_lock_unlock_01",
+    "sfx_lock_unlock_02",
+    "sfx_musing_pickup_01",
+    "sfx_musing_pickup_02",
+    "sfx_page_turn_01",
+    "sfx_page_turn_02",
+    "sfx_page_turn_03",
+    "sfx_page_turn_04",
+    "sfx_place_correct_01",
+    "sfx_place_correct_02",
+    "sfx_place_correct_03",
+    "sfx_place_wrong_01",
+    "sfx_place_wrong_02",
+    "sfx_possession_release_01",
+    "sfx_possession_release_02",
+    "sfx_possession_sting_01",
+    "sfx_possession_sting_02",
+    "sfx_season_autumn_01",
+    "sfx_season_autumn_02",
+    "sfx_season_spring_01",
+    "sfx_season_spring_02",
+    "sfx_season_summer_01",
+    "sfx_season_summer_02",
+    "sfx_season_winter_01",
+    "sfx_season_winter_02",
+    "sfx_shelf_slide_01",
+    "sfx_shelf_slide_02",
+    "sfx_spell_beckon_01",
+    "sfx_spell_beckon_02",
+    "sfx_spell_kindle_01",
+    "sfx_spell_kindle_02",
+    "sfx_spell_levitate_cast_01",
+    "sfx_spell_levitate_cast_02",
+    "sfx_spell_mend_01",
+    "sfx_spell_mend_02",
+    "sfx_step_carpet_01",
+    "sfx_step_carpet_02",
+    "sfx_step_carpet_03",
+    "sfx_step_carpet_04",
+    "sfx_step_carpet_05",
+    "sfx_step_stone_01",
+    "sfx_step_stone_02",
+    "sfx_step_stone_03",
+    "sfx_step_stone_04",
+    "sfx_step_stone_05",
+    "sfx_step_stone_06",
+    "sfx_step_stone_07",
+    "sfx_step_stone_08",
+    "sfx_step_stone_09",
+    "sfx_step_stone_10",
+    "sfx_step_stone_11",
+    "sfx_step_stone_12",
+    "sfx_step_wood_01",
+    "sfx_step_wood_02",
+    "sfx_step_wood_03",
+    "sfx_step_wood_04",
+    "sfx_step_wood_05",
+    "sfx_step_wood_06",
+    "sfx_step_wood_07",
+    "sfx_step_wood_08",
+    "sfx_step_wood_09",
+    "sfx_step_wood_10",
+    "sfx_step_wood_11",
+    "sfx_teja_gain_01",
+    "sfx_teja_gain_02",
+    "sfx_working_discover_01",
+    "sfx_working_discover_02",
+    "sfx_working_discover_03",
+    "stg_dawn_01",
+    "stg_dawn_02",
+    "stg_musing_found_01",
+    "stg_musing_found_02",
+    "stg_mystery_beat_01",
+    "stg_puzzle_solve_01",
+    "stg_turning_01",
+    "stg_turning_02",
+    "ui_click_01"
+  ]
+}

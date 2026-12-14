@@ -1,0 +1,75 @@
+schema: 2
+id: the-abacus-book-of-maestro-agnolo-1
+kind: book
+status: draft
+title: "The Abacus-Book of Maestro Agnolo, for the Boys of the School at Santa Trinita, Part I"
+title_original: "Libro d’abaco di maestro Agnolo"
+spine: "AGNOLO · ABACO"
+author: "Maestro Agnolo di Piero, master of the abacus school by Santa Trinita"
+date: { year: 1472, display: "Florence, 1472" }
+
+stratum: 0
+class: 5
+division: 10
+mark: AGN
+form: ""
+
+language: italian
+physical:
+  dimensions_cm: [16, 11, 4.5]
+  mass_kg: 0.5
+  binding: "a small thick octavo in limp brown leather with a wrapping flap fastened by a bone toggle, the master’s sign (an abacus-board of five lines) blind-stamped on the flap; paper leaves in a quick mercantile hand, the figures Hindu-Arabic throughout; AGNOLO · ABACO inked on the spine, and the volume numeral (I.1 to I.18) in roman on a small plate at the head of the spine"
+  cover: "A squat little book in limp leather the brown of a chestnut husk, soft as a glove at the corners, its long flap wrapped round the fore-edge and held by a loop of thong over a yellowed bone toggle. Blind-stamped in the middle of the flap, a small oblong board ruled with five lines, two round counters sitting on the lines. Ink has been wiped on the back board more than once by a thumb in a hurry."
+  condition: worn
+  colour: "chestnut brown"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+set: { id: the-abacus-book-of-maestro-agnolo, index: 1, of: 3 }
+room: orrery
+tells: [imprint-checks]
+
+text: |
+  *Al nome di Dio e di guadagno.* In the name of God and of profit, here begins the book of the abacus of me, Agnolo di Piero, master of the school by the bridge of Santa Trinita in Florence, in the year 1472, for the boys who come to me at twelve from the reading-master; and for the two daughters of Bartolo the spicer, who come because their father has no sons and a great many debtors.
+
+  First, the figures. There are nine, and a tenth, the zero, which is worth nothing and makes every figure before it worth ten times more, like a notary. Learn to make your figures so that no man with a pen can turn a 4 into a 9. In the books of the bank you will write your sums out in words as well, as the Guild of the Exchange requires. Now you know why.
+
+  ---
+
+  If three braccia of the red cloth cost seven lire, what will twenty-two braccia cost? Multiply the thing you would know by the thing that is unlike it, and part by the thing that is like it. Write it so, every time, and do not be clever. The cleverest boy I ever had is now a monk.
+
+  The thing you would know is twenty-two braccia; the thing unlike it is seven lire. Twenty-two times seven is 154. Part by three braccia: 51, and one lira over. One lira is twenty soldi; part by three: six soldi, and two over. Two soldi are twenty-four denari; part by three: eight. Answer: 51 lire, 6 soldi, 8 denari.
+
+  Saffron. Four ounces of the saffron of San Gimignano cost three lire twelve soldi; what will fifteen ounces cost? Make the lire into soldi first, for the rule wants one kind of money: 72 soldi. Fifteen times 72 is 1,080; part by four: 270 soldi, which is 13 lire 10 soldi. Weigh saffron yourself. The seller’s thumb is heavier than the saffron.
+
+  Pepper. One hundred libbre of pepper cost twenty-six lire; what will thirty-five libbre cost? Thirty-five times twenty-six is 910; part by a hundred: nine lire, and ten over. Ten lire are two hundred soldi; part by a hundred: two soldi. Answer: 9 lire 2 soldi. The hundred is a friendly number to part by; the trade chose it for that reason, and so did I.
+
+  ---
+
+  Now a rule that runs backwards, so watch. Twelve diggers dig a ditch in twenty days; in how many days will fifteen dig it? Not twenty-five: more men, fewer days. Multiply the twelve by the twenty, which is 240, and part by the fifteen: sixteen days. Ask yourself first whether the answer should be more or less, and the rule will not fool you.
+
+  Another that runs backwards, and it is the baker’s. When the grain is dear the baker makes the loaf small. If at four soldi the staio a loaf weighs twelve ounces, what will it weigh when the staio costs six soldi? Multiply the twelve by the four, which is 48, and part by the six: eight ounces. The dearer the grain, the lighter the loaf, and the heavier the poor man’s sigh.
+
+  With broken numbers. Two-thirds of a braccio of crimson velvet cost three lire; what will five braccia and a half cost? Five and a half times three is sixteen and a half. Part by two-thirds, which is to multiply by three and part by two: 24 lire and three quarters, which is 24 lire 15 soldi. Velvet so dear you will not cut with your own scissors.
+
+  Wine. Eight barili of the Chianti cost thirty-six lire; what will nine barili cost? Nine times thirty-six is 324; part by eight: 40 lire, and four over. Four lire are eighty soldi; part by eight: ten soldi. Answer: 40 lire 10 soldi. Taste the wine before you cast the sum. A sum is no better than what it measures, and that goes for wine as well.
+
+  A courier rides thirty miglia in six hours. How long will he take to ride a hundred? Multiply the hundred by the six, which is 600, and part by the thirty: twenty hours. If you think it will really take twenty, you have never seen a courier at an inn. Write twenty and add, in the margin, what you know of inns.
+
+  The rule of five things, which is the rule of three done twice. Four horses eat six staia of oats in nine days; how much will six horses eat in fifteen? First the horses: six by six, parted by four, is nine staia in the nine days. Then the days: nine by fifteen, parted by nine, is fifteen. Fifteen staia. The horses will want more. Horses do.
+
+  ---
+
+  A beater of wool is paid fourteen soldi for three days. What is owed him for twenty-five? Twenty-five times fourteen is 350, and parted by three, 116 soldi and two-thirds, which is 5 lire 16 soldi 8 denari. Pay him the eight denari. A master who keeps back the broken part of a wage will find it broken off his good name.
+
+  How to set out a sum. Write the sum on the left of the page, the answer on the right, and the proof beneath, in a smaller hand. Leave a finger’s breadth between sums, so that a factor can find the one he wants without reading the others. A page in which the sums are all crowded together is the page of a boy who is afraid of being asked.
+
+  The board is for the market and the pen for the book. At the stall you cast on the board with counters, and the buyer can see every line; in the counting-house you cast with the pen, and nobody sees but the master of the books. Learn both. A man who knows only the board is slow, and a man who knows only the pen is trusted by nobody who cannot read.
+
+  Prove every sum by nines. Add the figures of each number and cast out the nines: of 22, four; of 7, seven; four times seven is 28, and of 28, one. Now of 154: one and five and four is ten, and of ten, one. They agree, so the sum is likely right. Likely: had you written 145 for 154, the nines would not tell you, being of one mind with you.
+
+  A boy of mine, Piero, son of a woolcomber, once solved the cloth sum by guessing, and was right. I made him do it again by the rule, and he was right again, and cried, because now he could not say it was luck. I told him to dry his face and take the next sum. He has done sixty since, all by the rule, and has not guessed once.
+
+  The spicer’s daughters, Lisa and Nanna, sit by the window, where their father asked that they be seen to sit. Lisa does the rule of three faster than any boy on the bench, and in her head. I have told her to write it down, so that the boys can see it done, and so that her husband, when she has one, cannot say she guessed.
+
+  I have kept this school twenty-six years, at about forty boys a year, which is 1,040 boys. If one in eight remembers the rule of three when he is a grown man, there are 130 men in Florence who cannot be cheated by a cloth merchant. It is not many. It is enough to keep the cloth merchants honest with the rest, who do not know which 130 they are.

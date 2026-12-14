@@ -1,0 +1,59 @@
+schema: 2
+id: ledger-of-a-salt-merchant
+kind: book
+status: draft
+title: "Ledger of Marin Gundulić, Salt Merchant"
+title_original: "Libro del sale di Marino di Gondola"
+spine: "SALE · 1611"
+author: "Marin Gundulić"
+date: { year: 1611, display: "Ragusa, 1611" }
+
+stratum: 0
+class: 3
+division: 35
+mark: GUN
+form: ""
+
+language: italian
+physical:
+  dimensions_cm: [31, 11, 3]
+  mass_kg: 0.45
+  binding: "a tall, narrow merchant’s account book of the kind Italian traders called a vacchetta: limp vellum with a long fore-edge flap that wraps round and fastens with a bone toggle on a leather loop; laid paper, ruled by hand in brown ink for date, matter and sum"
+  cover: "A tall, narrow book in limp vellum, buckled and stiff, with a wraparound flap fastened by a yellowed bone toggle. The vellum is marked all over with faint white tide-lines, as if salt had dried on it many times. On the front, in big brown letters, SALE 1611, and under it a merchant’s mark drawn in ink: a circle on a short staff, crossed near the top. The lower corner is worn round and grey from being opened at the same place every day."
+  condition: worn
+  colour: "salt-white vellum"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+teaches: [counting-house:widows-debt]
+teaches_at: { "counting-house:widows-debt": 9 }
+puzzles: [counting-house.balance]
+room: counting-house
+tells: [imprint-checks]
+
+text: |
+  # Ledger of Marin Gundulić, Salt Merchant
+
+  *In the name of God and of good gain. This book is mine, Marin Gundulić, son of the late Nikola, of Ragusa. In it I keep the salt: what I take from the Republic’s pans at Ston, what I carry up the Narenta to the market at Gabela, and who owes me for it. Begun the first of January, 1611.*
+
+  **January.** Received at the salt-house at Ston, under the Republic’s licence, forty loads. Weighed at the great beam and found light by two. The pans are still under water from the December rains, and the salt-clerk swears the salt was dry. It was not dry. I paid for forty.
+
+  **March.** Carried up the Narenta to Gabela, thirty-one loads, and paid the Turkish customs at the landing. Sold twenty-six at the old price and five at a worse one, because the herdsmen from the hills had bought already from Narenta men who undersold me. Lost one load to the river, and the mule with it. The mule swam out and would not come back for any coaxing. The salt did not swim.
+
+  **May.** No rain at all. The pans give well now, too late for the spring markets. My brother says a bad year is only a good year arriving in the wrong order. My brother does not keep the book.
+
+  ---
+
+  **Debtors, at midsummer.**
+
+  Ivan the boatman, for the mule he lost me and swears he did not: 6 ducats. He will not pay. I will not ask.
+
+  The heirs of old Pasko the chandler, for salt had in the year 1609: 12 ducats. The heirs have found a notary.
+
+  The widow Prentice, of the English, for salt and hides her husband Thomas Prentice took on credit before he died of the fever last autumn, and for his burying, which I paid, and for her passage home to Bristol on the *Speranza*: the widow Prentice’s debt stands at 47 ducats. She came to the counting-room herself and asked that it be written down true, and I have written it so: forty-seven ducats. She did not argue the sum. She is the only debtor this year who has not.
+
+  ---
+
+  **Of the beam.** My father kept the great beam in the salt-house before me, and taught me to read it before I could read a letter. He used to say that the scale balances what a man owes against what he can carry. As a boy I thought he meant the salt, because the porters at Ston are weighed with their loads, and a porter who is given more than he can carry sits down in the road. In a year like this one I understand him better.
+
+  **Michaelmas.** Received from the widow Prentice, by a Bristol ship putting in at Gruž, a letter in a careful hand, no money, and an apology for the no money. I have laid the letter in this book at this page. The debt stands. I write it down because a ledger that forgets is no ledger. I have not pressed her, and I will not. Let the book carry it. The book has carried worse years than mine.

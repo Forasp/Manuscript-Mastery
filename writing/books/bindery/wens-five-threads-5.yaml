@@ -1,0 +1,48 @@
+schema: 2
+id: wens-five-threads-5
+kind: book
+status: checked
+review: [chinese-reader]
+title: "The Five Threads, V: On Letting a Book Keep Its Wounds"
+title_original: "五線 · 卷五 · 論留傷"
+spine: "五線 五 · WEN"
+author: "Wen Shuyi, the Fourth Keeper"
+date: { year: null, display: "the Margin, late in the Fourth Keeping" }
+
+stratum: 0
+class: 6
+division: 70
+mark: WEN
+form: ""
+
+language: classical-chinese
+physical:
+  dimensions_cm: [26, 16, 0.5]
+  mass_kg: 0.09
+  binding: "Chinese thread binding, four holes, sewn with doubled silk dyed a faded ash-grey. Mulberry-paper leaves folded at the fore-edge, the house’s open-hand watermark blind-stamped in the lower margin of each. The brush hand is a little less brisk than in the earlier volumes."
+  cover: "A flat cover of faded tea-brown paper, softer and paler than its four companions. A cream title slip down the left, brushed in black: 五線 五. Four ash-grey silk stitches along the right edge. The lower outer corner is scorched dark brown and curled, left unmended, but backed from behind with a thin guard of pale paper so the burn cannot spread. A tiny green-ink spine label: WEN · V."
+  condition: worn
+  colour: "faded tea brown"
+
+length: fragment
+yield: { read: 2, shelve: 1 }
+puzzles: [bindery.five-threads]
+set: { id: five-threads, index: 5, of: 5 }
+room: bindery
+whole: true
+tells: [imprint-checks]
+
+text: |
+  The fifth thread is the one you do not sew. This is the hardest part of the craft: knowing when to put the brush down.
+
+  A book came through the Drop with its last leaves scorched. I had paper and paste ready. Then I saw that the scorch stopped in a straight line, the way it does when a hand closes a book on a fire. Somebody saved it. That was in the book too.
+
+  Some damage is only damage. Some is the book’s history: the corner read dark by a hundred thumbs, a child’s name scratched out and written again, the wormhole that ran to the poem’s last line and stopped there out of courtesy. Mend those and you mend away the only proof that someone loved it.
+
+  There is a scar on my thumb from my father’s awl. I would not mend it if I could.
+marginalia:
+  - hand: green
+    after_paragraph: 4
+    appears_when: "flag:five-threads & room_restored:vestibule:100"
+    clues: [C-04]
+    text: "Some things want their damage. Some don’t. You’ll know which, when it’s yours to say."

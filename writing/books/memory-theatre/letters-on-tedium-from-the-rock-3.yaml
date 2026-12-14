@@ -1,0 +1,75 @@
+schema: 2
+id: letters-on-tedium-from-the-rock-3
+kind: book
+status: draft
+title: "Letters on Tedium, Written from the Rock during the Great Siege, to a Sister in Shropshire, Part III"
+spine: "TEDIUM"
+author: "Mrs Arabella Pocklington, wife of a captain of the garrison"
+date: { year: 1783, display: "Gibraltar, 1782–1783" }
+
+stratum: 0
+class: 1
+division: 45
+mark: POC
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [19, 12, 1.6]
+  mass_kg: 0.2
+  binding: "a slim book of letters bound up in limp tan calf, the leaves of a thin foreign paper with the creases of their folding still in them, tied with a faded blue ribbon; TEDIUM in ink on the spine, and the volume numeral (III.1 to III.19) in roman on a small plate at the head of the spine"
+  cover: "Limp tan calf, the least worn of the three, with a small orange-brown stain at one corner of the front like the print of a peeled fruit. The thin foreign leaves show their old folds through the leather. A faded blue ribbon tied in a neat bow, as if by someone with time to do it properly. TEDIUM down the spine in brown ink. A small plate at the head of the spine with the volume numeral."
+  condition: worn
+  colour: "tan"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: letters-on-tedium-from-the-rock, index: 3, of: 3 }
+room: memory-theatre
+tells: [imprint-checks]
+
+text: |
+  *The Grand Attack, and the Dull End. The South, the 12th of September 1782.* Dearest Kitty, they are coming out tomorrow, the officers say: the great batteries of Algeciras, roofed like barns and wet through to keep out our shot. The French have come to help, with a duke. The garrison is in the highest spirits of three years, and they are heating shot in the furnaces as a cook heats a griddle.
+
+  *The 15th of September.* I cannot describe it. All day the noise, and at night the batteries burning on the water one after another, so bright that I might have read Pocklington’s book by them at a mile, had I wished to, which I did not. By morning they were gone, and the Bay was full of smoke and spars.
+
+  *The 16th.* This is what I want you to tell at church. When the batteries burned, our boats went out under their guns and took off the Spanish sailors, a great many of them, wet and scorched and some very young, and brought them ashore at the New Mole. Our officers gave them their own coats. Mrs Haskett gave one her shawl, and has not asked for it back.
+
+  *The 18th of September.* I have been to the hospital to see our guests. There is a boy among the Spanish sailors, fifteen at most, who was a fisher’s lad at Algeciras before the King’s ships took him, and who sits on the Mole all day with a bit of burnt stick, drawing the Rock on the backs of old bills. He draws it very ill and with the greatest care. I gave him a sheet of Pocklington’s foolscap, and he looked at it, and at me, and drew me.
+
+  ---
+
+  *The 21st of October.* The great fleet came in and went out again, and we are relieved, which is a word that means more flour. Pocklington says the siege is as good as raised. The Spaniards have not been told. Their guns go on from the isthmus every morning at the usual hour, and the parrot says its word to them.
+
+  *The 6th of November.* We are burning the Spaniards’ batteries again, but this time in our grates. The wreckage came ashore for a fortnight after the attack, great black oak ribs and spars with the iron still in them, and the soldiers have gone down with ropes to drag them up the beach. Mrs Haskett has a beam in her kitchen that is certainly a piece of an admiral’s gallery. She says it burns very civilly, though it hisses when damp, like a cat that has been wronged.
+
+  *The 30th of November.* So the siege goes on, which nobody had thought it would, the great thing being done. The guns fire without conviction, like a man finishing an argument whose beginning he has mislaid. This is the dullest month of the four years. I say so as a connoisseur.
+
+  *The 25th of December.* We dined on salt beef and the last of the anchovies, and a pudding made of ship’s biscuit by a method Mrs Haskett will not disclose. Pocklington gave the toast, which was the bees. The parrot said its word at the pudding. Nobody reproved it. We were all thinking it.
+
+  *The 12th of January.* The sergeant who hangs out his washing has not appeared for six days, and I have been in a state. Pocklington says he has been moved. Mrs Haskett says he has been promoted and is no longer required to wash. This morning at nine, at the usual hour, the shirts were out again, three of them, a new one among them, and I sat down on my drum and was unreasonably glad. I do not know his name. I have never seen his face.
+
+  ---
+
+  *The 2nd of February 1783.* A boat came across from Spain this morning under a white flag, with a letter for the Governor. The firing stopped at noon. I have waited for that moment nearly four years, and it came, and I sat on my drum and found I had nothing to say. It was very quiet. I could hear a goat on the hill.
+
+  *The 14th of February.* You will want me to say I was glad. I was glad for an afternoon. Then I was something there is no word for, which I have been trying all week to find for you. It is the feeling of having carried a thing up a hill for four years and set it down and found the hill flat. My arms do not know what to do.
+
+  *The 24th of February.* A Spanish cart came to the gate this morning, with cabbages. The sentry looked at it, and the carter looked at the sentry, and both were plainly under the impression that somebody was about to say something. The Governor’s secretary was sent for. In an hour it had been decided that cabbages, being the property of neither party, might pass. I bought three for a shilling and cooked them with an emotion I will not describe to you.
+
+  *The 10th of March.* The general of the besiegers has dined with the Governor, and our officers have been out to see the lines they looked at for four years. Pocklington crossed the isthmus and shook hands with a Spanish captain who had, it seems, been watching *him* all this while through a glass, and knew his coat. They have no language in common. They talked for an hour.
+
+  ---
+
+  *The 22nd of March.* I went out to the Spanish lines myself, with Mrs Haskett, and met the sergeant who hangs out his washing. I knew him at once by his shirts. He gave me an orange from his own pocket, and I gave him nothing, having nothing, and he seemed to think it fair. I did not tell him he had been the chief interest of my mornings for three years. I think he knew.
+
+  *The 9th of April.* The wife of a Spanish colonel came across the lines to call, with her sister and a very large fan, and we sat in the Governor’s convent and exchanged civilities with no language between us but eyebrows. She admired my gown, which is the gown of 1779. I admired her fan. We parted on the best of terms, and as she went she said a word to her sister, and both of them laughed, and I would give a year of my life to know it.
+
+  *The 28th of April.* Pocklington has given his book on the management of bees to the Spanish captain whose hand he shook. I was astonished. The captain had admired it, it seems, on the isthmus, in the language of signs, and Pocklington, who has read it until he could say it from a pulpit, put it into his hands without a word and came home whistling. I asked him what he would read now. He said he thought he might keep a bee.
+
+  *The 2nd of May.* We sail in a month. I am packing four years into two trunks, and most of it will not go in: the hour of the guns, the eggs, the onion in the pocket. The parrot comes with us. It has not said its word since the firing stopped. I believe it is bored.
+
+  *The 20th of May.* I climbed to the top of the ridge this morning, alone, and looked at Spain, and Africa, and the Bay, which I have looked at for four years without once being allowed to see it as a view. It was very fine. The water was a colour I had not had time for. I stayed an hour, and came down wishing the war back for exactly the length of one afternoon, that I might have been bored by it properly.
+
+  *The 30th of May 1783.* I shall come to Wenlock and sit in your parlour, and you will tell me about the fair, and the price of wool, and who has married whom, and I shall listen to every word as if it were a cannonade. Do not make anything happen for me. I should like, for a month or two, to be dull with you in the ordinary way. Your most affectionate sister, A. P.

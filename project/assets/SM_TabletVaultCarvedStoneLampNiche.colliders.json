@@ -1,0 +1,71 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_TabletVaultCarvedStoneLampNiche_0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.42406,
+        0.250152,
+        0.193954
+      ],
+      "pos": [
+        0.001318,
+        0.250115,
+        -0.194883
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_TabletVaultCarvedStoneLampNiche_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.402171,
+        0.250128,
+        0.14583
+      ],
+      "pos": [
+        -0.002336,
+        0.750444,
+        -0.173783
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_TabletVaultCarvedStoneLampNiche_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.401182,
+        0.249709,
+        0.157995
+      ],
+      "pos": [
+        -0.0008,
+        1.251167,
+        -0.172484
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

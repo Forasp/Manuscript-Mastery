@@ -1,0 +1,28 @@
+{
+  "tripo": {
+    "frames": 150,
+    "cpu_mean": 0.7675,
+    "cpu_p95": 1.2100000381469727,
+    "total_mean": 1135.2746666638056,
+    "total_p95": 1567.8499999046326,
+    "draws": 9,
+    "animated": 5,
+    "anims": 5,
+    "backend": "webgpu",
+    "gpu_errors": [],
+    "page_errors": []
+  },
+  "current": {
+    "frames": 150,
+    "cpu_mean": 0.6107333421707153,
+    "cpu_p95": 0.9900000095367432,
+    "total_mean": 438.814500002861,
+    "total_p95": 668.4500000476837,
+    "draws": 9,
+    "animated": 5,
+    "anims": 5,
+    "backend": "webgpu",
+    "gpu_errors": [],
+    "page_errors": []
+  }
+}

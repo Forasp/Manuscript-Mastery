@@ -1,0 +1,45 @@
+schema: 2
+id: the-eighth-place
+kind: book
+status: draft
+title: "Of the Eighth Place at Table"
+title_original: "Περὶ τῆς ὀγδόης κλίσεως"
+spine: "OF THE EIGHTH PLACE"
+author: "Theodosia of Tyre, the Third Keeper"
+date: { year: null, display: "written in the Margin, in the Third Keeping" }
+
+stratum: 0
+class: 3
+division: 60
+mark: THE
+form: ""
+
+language: greek
+physical:
+  dimensions_cm: [17, 12, 0.8]
+  mass_kg: 0.1
+  binding: "six papyrus leaves folded once and sewn into a wrapper of soft undyed goatskin, tied with a strip of the same; Greek capitals in brown-black ink, crowded to the edges and corrected in the margins in the same hand; the house’s open-hand watermark pressed into the lower margin of every leaf"
+  cover: "A small, soft wrapper of pale undyed goatskin, creased and shaped by handling, tied with a thin leather strip. Scratched into the front in crowded Greek capitals, then gone over again in ink: a long table seen from above, drawn as a rectangle with eight small circles round it, one of them filled in with a tiny stroke of green."
+  condition: sound
+  colour: "undyed tan"
+
+length: fragment
+yield: { read: 1, shelve: 1 }
+teaches: [hearth-hall:festival-table]
+teaches_at: { "hearth-hall:festival-table": 3 }
+puzzles: [hearth-hall.festival-table]
+room: hearth-hall
+tells: [imprint-checks]
+
+text: |
+  OF THE TABLE IN THE HALL, BECAUSE THE NEXT KEEPER WILL LAY IT WRONG.
+
+  Eight places. Each has its custom, and each custom is out of a book on these shelves. I have argued with the arrangement for some years. It does not argue back, which is worse.
+
+  The head is the hearth end: the loaf. The foot, by the kitchen door: the candle. Across the centre: the sword. At the four corners: the lamps. Seven places and four books, and I can show you every one.
+
+  The eighth place is halfway down the side nearest the fire, and no book I can find gives it a custom. There was a quill on it when I came, green to the tip of the feather. I have dusted it and put it back. Eight places, eight customs, and the eighth place is set for whoever comes after.
+marginalia:
+  - hand: flett
+    after_paragraph: 4
+    text: "The chair at the eighth place stays pushed in. I drew it out one winter to see how the hall looked with it ready, and couldn’t stand the look of it empty, and put it back."

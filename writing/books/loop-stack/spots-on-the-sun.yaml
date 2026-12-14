@@ -1,0 +1,79 @@
+schema: 2
+id: spots-on-the-sun
+kind: book
+status: draft
+title: "Spots on the Sun, Observed at Geneva in the Summer of 1816"
+title_original: "Des taches du soleil"
+spine: "TACHES"
+author: "An observer of the rue des Chaudronniers"
+date: { year: 1816, display: "Geneva, May to August 1816 (a middle copy)" }
+
+stratum: 4
+class: 5
+division: 30
+mark: SPO
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [24, 18, 1.4]
+  mass_kg: 0.3
+  binding: "an observer’s notebook of twenty-one quires in pale blue paper boards, each day’s sun drawn as a circle in ink with the spots blacked in, a smear of soot on the first leaf from the smoked glass; TACHES on a paper label; each volume a quire, numbered at its head"
+  cover: "Pale blue paper boards, faded almost to white along the spine, with a small paper label lettered TACHES in a careful hand. The front board is printed, faintly, with a sooty thumb. Inside, page after page of ink circles the size of a saucer, each with its spots blacked in and the day written under it; on the first leaf, a smudge of soot from the smoked glass. A rime of frost-white bloom along the edges that does not melt."
+  condition: sound
+  colour: "pale blue"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: recursive
+    trigger: carry
+    ends: counter:fasten
+    note: "Put it down and it is back where you lifted it, on the garret table by the smoked glass. Fasten it, and it stays put."
+yield: { read: 3, shelve: 1 }
+room: loop-stack
+found_in: lens-room
+tells: [recursive]
+
+text: |
+  *Of the spots on the sun, seen with the naked eye through smoked glass from a garret of the rue des Chaudronniers, at Geneva, in the summer of 1816; drawn each clear day at noon, at the table by the open casement.* **Thursday 2 May.** The first clear noon in many days. Smoked a fresh glass over the candle, lit from the stove. The great spot of May, near the eastern limb, where it always is on this day.
+
+  **Monday 13 May.** Cloud for a week, then the sun again, and the great spot nearer the middle, with a ragged grey border to its black, like a scorch on linen. Drew it. The circle on this leaf is the best I have made; it took me some years of summers to draw a circle freehand.
+
+  **Friday 24 May.** A small spot at the western limb, which I had not drawn before, and which I drew. The coppersmith stopped on his way down the stair to look over my shoulder, as he does, and said it was a fine round one, and went on down. I smoked a fresh glass for the afternoon over the candle, lit from the stove, and it came out an even black.
+
+  **Tuesday 4 June.** Through the smoked glass at noon: the great spot of last week, now near the middle, and two small ones following it like ducklings. I have drawn it in this place on this day before. I drew it again. One must keep one’s hand in.
+
+  **Monday 10 June.** Snow on the Jura, to be seen from the casement before I had my coat on. The sun at noon was pale, and the great spot with its two small followers gone far over to the western side, as drawn. The baker’s boy came up with the loaf and stood a while at the table, and asked whether the spots were dirt on the sun or on the glass. I said on the sun. He said that was a pity.
+
+  **June.** Rain the rest of June, and snow on the Jura. On the days I could not see the sun I drew it from memory, and marked those drawings with a cross, so as to be honest. The crosses agree with every sun I have seen. I have not yet found a day when they did not.
+
+  **Monday 24 June.** No sun. I drew it from memory and marked the drawing with a cross. The cross is very like the others, which are very like the true ones, and I have begun to wonder whether the honest thing is the cross or the circle. The coppersmith’s hammer went on below all the afternoon, to be heard and to be glad of.
+
+  **Evenings in June.** The sun goes down red and swollen behind the Jura, through a haze that is not cloud, and the whole street is the colour of a coal. My neighbour the coppersmith says it looks like a pan he has just taken out of the fire. He has said so every June, and it does.
+
+  **Tuesday 2 July.** Began the third quire. I ruled the circles ahead for a fortnight, leaf after leaf, and then thought better of it, and rubbed the last few out, since it seemed to me to be asking a good deal of the weather. The neighbours’ washing has not been out of doors since May, and hangs in every garret on the street like a row of tired flags.
+
+  **Monday 8 July.** The papers have it, as they had it before: a professor of Bologna has foretold that the sun will go out on the eighteenth. It is in every shop. The baker’s wife asked me, as the man with the smoked glass, whether it was so. I said no. She said she knew, but liked to hear it from a man with a glass.
+
+  **Saturday 13 July.** The fright comes on all the same. Knowing a thing will not happen is not the same as not being afraid of it. I find it is very like being afraid of it, only more tired. The women of the street are buying candles. So am I.
+
+  **Wednesday 17 July.** The coppersmith hammered all the day, not at any work I could see, and when I asked he said a street likes to hear that somebody is at his trade. The shops were full of people buying nothing and talking low. A printer’s boy came up the stair with the sheet about the sun, though nobody had asked for it, and I gave him a sou for his trouble and a cup of water for his throat.
+
+  **Thursday 18 July.** The day of it. Spent the morning calling on my neighbours, as I do, to tell them the sun will not go out. They know. The coppersmith’s mother had her shutters closed and her shawl on and her best cup out, and when I told her she said, “I know, and thank you for coming,” and made me coffee.
+
+  At noon, between clouds, the sun: the great spot of July near the middle, two lesser ones moving across behind it, as drawn. It did not go out. The street cheered. It cheers every year. I cheered with it. It is not every day the sun does what it ought.
+
+  **Friday 19 July.** The street gone back to its business as if nothing had been feared, which is how a street thanks the sun. The baker’s wife sent up a loaf by her boy with no message, which is her way of saying she knew all along. I drew the great spot nearer the western side of the middle, and the two small ones after it, and wrote the day under them with a very steady hand.
+
+  **Late July.** The spots move across and are gone over the western limb, and the new ones come in at the east, in their places. I have tried drawing them wrong, to see if the sun would mind. It did not. I have scored those drawings through, for honesty, and drawn the true ones beside.
+
+  **Monday 5 August.** The haze so thick at noon that the sun comes through the smoked glass as a dull copper coin, and the spots are hard to find in it. I smoked a second glass, a paler one, to see the border of the great spot more plainly, and it showed the grey edge that I had drawn all summer. There was nothing new in it, and I was strangely glad.
+
+  **August.** The sun redder at evening than ever. The wheat black in the ear; the street hungry and civil. A child of the house asked to look. I gave her the glass, and she found the great spot and the two small ones and was very proud. She has found them every August. She is proud every August.
+
+  **Thursday 15 August.** The poor of the street go gleaning in the black wheat, and bring home what they can, and say it will do for the pigs, and do not keep pigs. The coppersmith’s mother has put her cup out for me again at noon, though I did not call. I drew the spots in their places. She asked to see the drawing, and held it a long while, and said they were handsome ones this year.
+
+  **Friday 23 August.** A letter from a friend at Lausanne who keeps a sun of his own through a smoked glass, to say that his spots are where mine are, and to ask whether I have found it so too. I wrote that it is what spots do. I did not say how long I have been drawing them, and he did not ask, and the letter was easier to write than it would have been.
+
+  **Saturday 31 August.** The last clear noon of the summer, if this is a summer. The great spot of August near the western limb, going. I have drawn the whole of it again, every spot in its place and every day in its order. I shall draw it next summer, which is this one. I am getting rather good.

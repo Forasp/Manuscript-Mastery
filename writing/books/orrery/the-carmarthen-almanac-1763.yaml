@@ -1,0 +1,76 @@
+schema: 2
+id: the-carmarthen-almanac-1763
+kind: book
+status: draft
+review: [welsh-reader]
+title: "The Carmarthen Almanac, Part I: for the Year 1763"
+title_original: "Almanac Caerfyrddin am y Flwyddyn 1763"
+spine: "CARMARTHEN"
+author: "Dafydd Gethin, philomath, of Llanllwni"
+date: { year: 1763, display: "Carmarthen, 1762, for the year 1763" }
+
+stratum: 0
+class: 5
+division: 35
+mark: GET
+form: ""
+
+language: welsh
+physical:
+  dimensions_cm: [16, 10, 0.5]
+  mass_kg: 0.04
+  binding: "a small stab-stitched almanac of thirty-two pages in a stiff paper wrapper dyed madder pink and faded nearly to flesh, with a woodcut of the sun and the moon with faces; CARMARTHEN on a paper label, and the volume numeral (I.1 to I.19) in roman on a small paper plate at the head of the spine"
+  cover: "A thin almanac in a stiff wrapper dyed madder pink, faded at the edges to the colour of a scrubbed hand. A crude woodcut fills the front: the sun and the moon side by side, each with a round, patient face, the moon’s a little sly. Under it in heavy black letter, ALMANAC CAERFYRDDIN 1763. The corners are soft with thumbing, and a ring from the foot of a mug is stamped faintly on the back."
+  condition: worn
+  colour: "faded madder pink"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+set: { id: the-carmarthen-almanac, index: 1, of: 4 }
+room: orrery
+tells: [imprint-checks]
+
+text: |
+  *The Carmarthen Almanac for 1763, the third after Leap Year, calculated for the meridian of Carmarthen by Dafydd Gethin, philomath, of Llanllwni.* IONAWR, January, hath thirty-one days. New moon the 14th, at four in the morning; full the 29th, near noon. Hen Galan the 12th, kept in the hills with the children at the doors for calennig, whatever the Parliament says. Keep it. The Parliament will not come up to see.
+
+  The rest of January. Look to the ewes, and bring the weak ones into the house-end, where the warmth of the cattle will do for them what you cannot. Thresh while the days are short and the barn is dry, with the door shut against the wind and open against the dust, if you can manage both. The verse this month is to the robin, who is the only bird with an opinion about the weather, and gives it freely.
+
+  CHWEFROR, February, hath twenty-eight days. New moon the 12th, at ten at night; full the 27th, at ten at night also, which is tidy of her. The old Candlemas the 13th. Plough the lea if the frost lets you. The verse this month is to the blackbird, who sings in the bare thorn whether or not he has anything to sing for.
+
+  MAWRTH, March, hath thirty-one days. Gŵyl Ddewi the 1st; wear the leek and eat it after. New moon the 14th, in the afternoon; full the 29th, at seven in the morning. Sow peas in the old of the moon, and barley not before the cuckoo, whatever your neighbour does; your neighbour has been wrong since the old Queen died. Spring tides at the bar the 16th and the 31st.
+
+  The rest of March. Set beans and early peas in the dry week, when the ground turns over like a loaf and not like putty. Mend the hedges before the birds begin, for after that you must hear them complain. The old people say the March winds are the Lord’s besom, and they are right, though they do not say what is being swept.
+
+  ---
+
+  EBRILL, April, hath thirty days. Easter Day the 3rd. The old Lady Day the 5th, and the rent with it. New moon the 13th, in the forenoon; full the 27th, at four after noon. Drovers set out for England with the black cattle shod at Llandeilo. Give the drover your letter for your son in London, but take your rent to the steward yourself.
+
+  MAI, May, hath thirty-one days. New moon the 13th and full the 27th, both at one in the morning, as if the moon had set an hour and kept it. Old May Day the 12th: hiring at the fairs, and the servants’ year begins. Wash the sheep above the bridge, not below it. The verse is to the cuckoo, and asks him plainly to go and sing somewhere else.
+
+  The rest of May. Put the cattle on the hill after Old May Day, and look for the first of them to come down hurt, for they will be glad of the grass and careless of the rocks. Plant out the cabbage by the new moon if she is kind, and by the first rain if she is not. Keep the children out of the hay-field until it is cut, and out of it after, for the same reason.
+
+  MEHEFIN, June, hath thirty days. New moon the 11th, in the afternoon; full the 25th, before noon. The coracle-men are on the Towy every dark night after the salmon, two to a net and one to swear. Shear when the wool rises from the skin, and not before, for a sheep in June has more sense than a farmer.
+
+  The rest of June. Weed the corn with a hook while the thistle is young, and the wheat will thank you in September, if wheat can be said to thank anyone. Keep the dairy cool and the cream-pans scalded, for thunder turns the milk. Elder-flower is out in the lanes: gather it for the wine, and gather it dry.
+
+  ---
+
+  GORFFENNAF, July, hath thirty-one days. Old Midsummer the 5th. New moon the 10th, near midnight; full the 24th, at ten at night. Cut the hay in the vale in the first fair week, and in the hills when the hills allow, which is later. Spring tides at the bar the 12th and 26th. The verse is of a girl raking hay, and is warm.
+
+  AWST, August, hath thirty-one days. Gŵyl Awst the 1st. New moon the 9th, in the morning; full the 23rd, at noon. Reaping begins in the vale of Towy and comes up to us a fortnight after, like a slow cousin. Send for the reapers from Cardiganshire early, for they go to the best payer and to the best dinner.
+
+  The rest of August. Gather the early apples that have fallen, for the wasps will have the rest. Bind the sheaves tight and stook them in tens, and let the gleaners follow after you, and do not count what they take, for you will not like the total. A harvest supper is owed to the reapers, and to the reapers’ wives, and to whoever else turns up, who will be a cousin.
+
+  MEDI, September, hath thirty days. New moon the 7th, in the afternoon; full the 22nd, before day, which is the harvest moon: bring in all you can by her. The drovers are at Barnet now, or ought to be. Pray they come home over the Epynt with the money in their boots and the ale not yet in their heads.
+
+  ---
+
+  HYDREF, October, hath thirty-one days. New moon the 7th, a little past midnight; full the 21st, at ten at night. Old Michaelmas the 10th: rents, geese and new servants. Lime the land from the kilns at Llandybie before the roads are spoiled. Cockles at Llansteffan at the low springs. The verse is to the drover come home, and is mostly about his wife.
+
+  The rest of October. Lay the hedges now while the sap is down, and clear the ditches before the winter rains, so that the water has somewhere to go besides your kitchen. Gather the nuts and the last blackberries, and bring the cows down off the hill. The Lord knows there is enough to do before dark, and the dark comes sooner every evening.
+
+  TACHWEDD, November, hath thirty days. New moon the 5th, at ten in the morning; full the 20th, at four. Calan Gaeaf by the old reckoning the 12th. Kill the pig in the growing moon, the old people say, so the bacon will swell in the pan. I have weighed it both ways and it does not swell. Kill it then all the same, for the old people will be at your table.
+
+  The rest of November. Salt the meat for the winter in the great crock, and do not open it before the old Christmas. Bring in the last of the cabbages and the turnips, and pile the turnips under straw against the frost. Tell the children the long nights are for stories, and tell the stories short, for the candle is dear.
+
+  RHAGFYR, December, hath thirty-one days. New moon the 4th, at nine at night; full the 20th, in the morning. The plygain at Christmas before cock-crow; go, even if you sing like a gate. The old Christmas the 6th of next month. God send us the peace that is talked of in the newspapers. I have calculated the moon for you. The weather I leave to God and to your knees.

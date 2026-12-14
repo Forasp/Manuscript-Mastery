@@ -1,0 +1,69 @@
+schema: 2
+id: letters-of-an-ink-seller
+kind: book
+status: draft
+title: "Letters of Neilos, Ink-Seller, and His Factor at Fig Landing"
+spine: "INK"
+author: "Neilos, ink-seller of the upper city, and Tithoes, his factor"
+date: { year: 657, display: "the upper city and Fig Landing, in the 705th year of the Fire" }
+
+stratum: 4
+class: 9
+division: 47
+mark: NEI
+form: ""
+
+language: pyre-script
+physical:
+  dimensions_cm: [26, 18, 2]
+  mass_kg: 0.45
+  binding: "a merchant’s letter-book into which both men’s letters were copied, Neilos’s in black and Tithoes’s answers in red, sewn into a wrapper of black-stained leather with an ink-pot’s ring on the front, INK pressed on the spine; the leather charred at every edge and the pages browned from the edges in, a faint glow along the fold; a thread of smoke when it is moved, and nothing it lies on is marked"
+  cover: "A merchant’s book in a wrapper of black-stained leather, soft with handling, with a pale ring on the front where an ink-pot once stood on it, and three short letters pressed into the spine. The leather is charred all round its edges and curls a little at the corners; the leaves inside are browned from the edges in, and along the fold a faint red glow shows, with a thin thread of smoke."
+  condition: worn
+  colour: "black"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: hot
+    trigger: carry
+    ends: counter:douse
+    note: "The leather is hot as a pot off the fire: the hand lets go at once, and it lies where it falls. Douse it, and it can be carried."
+yield: { read: 3, shelve: 1 }
+room: ash-stack
+tells: [hot]
+
+text: |
+  *The letters of Neilos, ink-seller at the sign of the Reed in the upper city, and of Tithoes, his factor at Fig Landing, copied into this book as they came and went: the master’s in black, and the factor’s in red, so that they may be told apart.*
+
+  Neilos to Tithoes at Fig Landing, greeting. Send word how the black goes with you. Here the copyists’ hall takes all I make, and the Academy takes all the red. A Censor came into the shop yesterday and bought a pot of the best, though Censors write nothing. He said it was for the look of his desk. I sold it him.
+
+  Tithoes to Neilos, greeting. The black goes slower than last year, and last year slower than the one before. The families here buy less each season. Some say a letter is only a thing for the cart, and that whatever is worth saying can be said on the landing when the boats come in. The schoolmaster wants red, for marking, and asks whether any can be spared from the Academy’s.
+
+  Neilos to Tithoes, greeting. I can spare the schoolmaster four pots of red at the old price, and send them by this boat; tell him to mark sparingly. My grandfather sold the copyists’ hall its black before I was born, and the hall’s paymaster pays me now, late and always. Do not trouble about the families. People will always write.
+
+  Tithoes to Neilos, greeting. The red came, and the schoolmaster has marked half the landing with it already; the children carry their copybooks home with red in them like a rash. A woman bought a pot of black to write to her son at the Academy, and came back to ask me to write it for her. I did, and charged her nothing for the ink. Was that right?
+
+  Neilos to Tithoes, greeting. It was right, and you will charge her for the next. The Censor came back for a second pot; his desk must look very well. The hall wants more black than ever this year, for the farm law of the river is being copied again, and I have taken on a boy to grind. He spills, but he is cheerful, and he can read.
+
+  Tithoes to Neilos, greeting. The river is down and the boats are slow, so you will have this late. Black sold this season: less again. The old men on the landing keep their accounts in their heads now, and say it is cheaper. The carter from the brazier-house bought a pot, and told me it was the first ink he had ever owned. He did not say what it was for.
+
+  Neilos to Tithoes, greeting. I send you by this boat a pot of the best black, the same as the Censor’s, for your own use and not for sale. Write to me with it, and not about ink. I have had your letters for nine years and know how the black goes at Fig Landing better than I know my own street. Tell me how you go.
+
+  Tithoes to Neilos, greeting. The pot came. Not about ink, then. My daughter has married a boatman and lives across the river, and I can see her lamp from my door. The dates are heavy this year. In the evenings I sit on the landing steps and watch the boats come up from the city, and think of the street of the reed-cutters, which I have never seen. This is very good ink.
+
+  Neilos to Tithoes, greeting. I am glad the pot came, and gladder that you read it as I meant it. The boy who grinds has begun to read the labels on the pots, aloud, to the whole shop, and has found that he cannot spell red. I let him think about it. Your daughter’s lamp is a good thing to have across a river, and I am sending you a small one of clay for the landing steps, so that she may see yours too.
+
+  Tithoes to Neilos, greeting. The lamp is set on the steps and my daughter says she saw it at once, a small yellow dot, and waved, and nobody could possibly have seen that. The boatman brought her over on market day with the child, who is fat and has very decided opinions about the fig tree. They have called him Neilos. He does not seem to know it yet, and I am saying nothing.
+
+  Neilos to Tithoes, greeting. A boy of fat opinions called Neilos is a great trouble to a man of my age, and I cannot wait to be told of him. The sign of the Reed has been repainted this month, because the paint had come off the reed and left only a stick. The hall’s paymaster paid me for the winter at last, in full. He said it was a pleasure. I did not know he had a face for one.
+
+  Tithoes to Neilos, greeting. The headman of the landing came to me yesterday and asked, rather shyly, whether I would write a letter for the whole village, to the district Censor, about the road. I wrote it, and nobody has paid me, and I am told the headman is very pleased. A crowd of the old men stood by the landing and watched me do it, as if it were a feat. I felt very large.
+
+  Neilos to Tithoes, greeting. The Censor with the desk has not come in this month, nor sent his boy. I asked at the Academy’s gate and was told he had been given a great deal more to read than a desk could hold, and was not often at home. I hope he is well. I find I miss selling him the best black, which he never used, and which I have always been glad to sell.
+
+  Tithoes to Neilos, greeting. I have written to you more this season than in the three before, and I think I know why: the landing is quiet, and a letter is something to do with the evenings. The boats are fewer and the old men no longer sit on the steps. I do. When your boat comes up with the box, I am on the bank to meet it, and the boatman says I am his only customer who is early.
+
+  Neilos to Tithoes, greeting. I will not pretend the trade is what it was. The hall asks for less black and pays later, and the families of the street buy a pot in the spring and call it a year. But the shop is warm, the boy has learned to spell red, and your letters come on the boat, which they could not do if I had nothing to write back to. The grandson is to be shown the sign of the Reed in the autumn. Tell the boatman to bring him.
+
+  Tithoes to Neilos, greeting. The boat is late, and I am writing this on the landing steps, with your lamp lit beside me for the light, which is of no use at all in daylight and which I like having there. My daughter says the child can say a word. It is not your name. When it is, I shall send it in letters a hand high, so that you will know it from my own. Be well. Write if you can.

@@ -1,0 +1,78 @@
+schema: 2
+id: chemical-history-of-a-candle
+kind: book
+status: draft
+title: "The Chemical History of a Candle"
+spine: "THE CHEMICAL HISTORY OF A CANDLE"
+author: "Michael Faraday"
+date: { year: 1861, display: "Christmas lectures at the Royal Institution, 1860–61; London, 1861" }
+
+stratum: 0
+class: 6
+division: 80
+mark: FAR
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [19, 12.5, 1.5]
+  mass_kg: 0.3
+  binding: "a house fair copy: plain dove-grey cloth over boards, the open-hand watermark in every leaf"
+  cover: "A plain dove-grey board, unlettered but for the title stamped small and square in pewter-grey near the head: THE CHEMICAL HISTORY OF A CANDLE. No ornament, no author’s name, no publisher’s device; a house copy, like every other in the wing."
+  condition: pristine
+  colour: "dove grey"
+
+length: excerpt
+yield: { read: 2, shelve: 1 }
+room: own-timeline-wing
+tells: [imprint-checks]
+source:
+  edition: "The Chemical History of a Candle: A Course of Lectures Delivered before a Juvenile Audience at the Royal Institution, by Michael Faraday, edited by William Crookes, a new impression, with illustrations, London: Chatto & Windus, 1908; Lecture I, from its opening to the brightness of the flame; read from Project Gutenberg #14474 (title page Chatto & Windus 1908) and checked word for word against the text layer of a scan of the 1908 printing (archive.org chemicalhistoryo00faraiala), with the page images read where they differ (p. 31); lengthened 2026-11-28 with more of Lecture I (the wire-gauze vessel, the form of the flame, Hooke's drawing, the shadow of the flame, flames drawn up and down, the tongues of flame, the closing words) and the opening of Lecture II, from the same two texts"
+  url: "https://www.gutenberg.org/ebooks/14474"
+  licence: public-domain
+  translator: "none; editor William Crookes (d. 1919)"
+
+text: |
+  I purpose, in return for the honour you do us by coming to see what are our proceedings here, to bring before you, in the course of these lectures, the Chemical History of a Candle. […] There is not a law under which any part of this universe is governed which does not come into play, and is touched upon in these phenomena. There is no better, there is no more open door by which you can enter into the study of natural philosophy, than by considering the physical phenomena of a candle.
+
+  And before proceeding, let me say this also—that though our subject be so great, and our intention that of treating it honestly, seriously, and philosophically, yet I mean to pass away from all those who are seniors amongst us. I claim the privilege of speaking to juveniles as a juvenile myself.
+
+  And now, my boys and girls, I must first tell you of what candles are made. […] And here you see a piece of that very curious substance taken out of some of the bogs in Ireland, called *candle-wood*,—a hard, strong, excellent wood, evidently fitted for good work as a resister of force, and yet withal burning so well that where it is found they make splinters of it, and torches, since it burns like a candle, and gives a very good light indeed.
+
+  […] I have here a candle that was taken out of the *Royal George*, it is said, by Colonel Pasley. It has been sunk in the sea for many years, subject to the action of salt water. It shews you how well candles may be preserved; for though it is cracked about and broken a good deal, yet, when lighted, it goes on burning regularly, and the tallow resumes its natural condition as soon as it is fused.
+
+  Now, as to the light of the candle. […] You have here a solid substance with no vessel to contain it; and how is it that this solid substance can get up to the place where the flame is? How is it that this solid gets there, it not being a fluid? or, when it is made a fluid, then how is it that it keeps together? This is a wonderful thing about a candle.
+
+  You see, then, in the first instance, that a beautiful cup is formed. […] We come here to be philosophers; and I hope you will always remember that whenever a result happens, especially if it be new, you should say, “What is the cause? Why does it occur?” and you will in the course of time find out the reason.
+
+  Then, there is another point about these candles which will answer a question,—that is, as to the way in which this fluid gets out of the cup, up the wick, and into the place of combustion. […] I cannot imagine a more beautiful example than the condition of adjustment under which a candle makes one part subserve to the other to the very end of its action.
+
+  But how does the flame get hold of the fuel? There is a beautiful point about that—*capillary attraction*. “Capillary attraction!” you say,—“the attraction of hairs.” Well, never mind the name: it was given in old times, before we had a good understanding of what the real power was.
+
+  […] When you wash your hands, you take a towel to wipe off the water; and it is by that kind of wetting, or that kind of attraction which makes the towel become wet with water, that the wick is made wet with the tallow.
+
+  […] You would be puzzled for a good while if I asked you what the state of this vessel is, what is inside it, and why it is there? The vessel is full of water, and yet you see the water goes in and runs out as if it were empty. In order to prove this to you, I have only to empty it. The reason is this,—the wire, being once wetted, remains wet; the meshes are so small that the fluid is attracted so strongly from the one side to the other, as to remain in the vessel although it is porous. In like manner the particles of melted tallow ascend the cotton and get to the top; other particles then follow by their mutual attraction for each other, and as they reach the flame they are gradually burned.
+
+  Now, the only reason why the candle does not burn all down the side of the wick is, that the melted tallow extinguishes the flame. You know that a candle, if turned upside down, so as to allow the fuel to run upon the wick, will be put out.
+
+  There is another condition which you must learn as regards the candle, without which you would not be able fully to understand the philosophy of it, and that is the vaporous condition of the fuel. […] I will blow out one of these candles in such a way as not to disturb the air around it, by the continuing action of my breath; and now, if I hold a lighted taper two or three inches from the wick, you will observe a train of fire going through the air till it reaches the candle.
+
+  You have the glittering beauty of gold and silver, and the still higher lustre of jewels, like the ruby and diamond; but none of these rival the brilliancy and beauty of flame. What diamond can shine like flame? […] The candle alone shines by itself, and for itself, or for those who have arranged the materials.
+
+  Now, let us look a little at the form of the flame as you see it under the glass shade. It is steady and equal; and its general form is that which is represented in the diagram, varying with atmospheric disturbances, and also varying according to the size of the candle. It is a bright oblong—brighter at the top than towards the bottom—with the wick in the middle, and besides the wick in the middle, certain darker parts towards the bottom, where the ignition is not so perfect as in the part above.
+
+  I have a drawing here, sketched many years ago by Hooke, when he made his investigations. It is the drawing of the flame of a lamp, but it will apply to the flame of a candle. The cup of the candle is the vessel or lamp, the melted spermaceti is the oil, and the wick is common to both. Upon that he sets this little flame, and then he represents what is true—a certain quantity of matter rising about it which you do not see, and which, if you have not been here before, or are not familiar with the subject, you will not know of. He has here represented the parts of the surrounding atmosphere that are very essential to the flame, and that are always present with it. There is a current formed, which draws the flame out—for the flame which you see is really drawn out by the current, and drawn upward to a great height—just as Hooke has here shewn you by that prolongation of the current in the diagram.
+
+  You may see this by taking a lighted candle, and putting it in the sun so as to get its shadow thrown on a piece of paper. How remarkable it is that that thing which is light enough to produce shadows of other objects, can be made to throw its own shadow on a piece of white paper or card, so that you can actually see streaming round the flame something which is not part of the flame, but is ascending and drawing the flame upwards. Now, I am going to imitate the sunlight, by applying the voltaic battery to the electric lamp. You now see our sun, and its great luminosity; and by placing a candle between it and the screen, we get the shadow of the flame. You observe the shadow of the candle and of the wick; then there is a darkish part, as represented in the diagram, and then a part which is more distinct. Curiously enough, however, what we see in the shadow as the darkest part of the flame is, in reality, the brightest part; and here you see streaming upwards the ascending current of hot air, as shewn by Hooke, which draws out the flame, supplies it with air, and cools the sides of the cup of melted fuel.
+
+  I can give you here a little further illustration, for the purpose of shewing you how flame goes up or down; according to the current. I have here a flame—it is not a candle-flame—but you can, no doubt, by this time, generalise enough to be able to compare one thing with another. What I am about to do is to change the ascending current that takes the flame upwards into a descending current. This I can easily do by the little apparatus you see before me. The flame, as I have said, is not a candle flame, but it is produced by alcohol, so that it shall not smoke too much. I will also colour the flame with another substance, so that you may trace its course; for with the spirit alone you could hardly see well enough to have the opportunity of tracing its direction. By lighting this spirit-of-wine, we have then a flame produced; and you observe that when held in the air, it naturally goes upwards.
+
+  You understand now easily enough why flames go up under ordinary circumstances—it is because of the draught of air by which the combustion is formed. But now, by blowing the flame down, you see I am enabled to make it go downwards into this little chimney—the direction of the current being changed. Before we have concluded this course of lectures, we shall shew you a lamp in which the flame goes up and the smoke goes down, or the flame goes down and the smoke goes up. You see, then, that we have the power in this way of varying the flame in different directions.
+
+  There are now some other points that I must bring before you. Many of the flames you see here vary very much in their shape by the currents of air blowing around them in different directions; but we can, if we like, make flames so that they will look like fixtures, and we can photograph them—indeed, we have to photograph them—so that they become fixed to us, if we wish to find out everything concerning them. That, however, is not the only thing I wish to mention. If I take a flame sufficiently large, it does not keep that homogeneous, that uniform condition of shape, but it breaks out with a power of life which is quite wonderful.
+
+  use another kind of fuel, but one which is truly and fairly a representative of the wax or tallow of a candle. I have here a large ball of cotton, which will serve as a wick. And, now that I have immersed it in spirit and applied a light to it, in what way does it differ from an ordinary candle? Why, it differs very much in one respect, that we have a vivacity and power about it, a beauty and a life entirely different from the light presented by a candle. You see those fine tongues of flame rising up. You have the same general disposition of the mass of the flame from below upwards; but, in addition to that, you have this remarkable breaking out into tongues which you do not perceive in the case of a candle. Now, why is this? I must explain it to you, because when you understand that perfectly, you will be able to follow me better in what I have to say hereafter.
+
+  […] You must not imagine, because you see these tongues all at once, that the flame is of this particular shape. A flame of that shape is never so at any one time. Never is a body of flame, like that which you just saw rising from the ball, of the shape it appears to you. It consists of a multitude of different shapes, succeeding each other so fast that the eye is only able to take cognisance of them all at once. In former times, I purposely analysed a flame of that general character, and the diagram shews you the different parts of which it is composed. They do not occur all at once: it is only because we see these shapes in such rapid succession, that they seem to us to exist all at one time. It is too bad that we have not got further than my game of snapdragon; but we must not, under any circumstances, keep you beyond your time. It will be a lesson to me in future to hold you more strictly to the philosophy of the thing, than to take up your time so much with these illustrations.
+
+  […] We were occupied the last time we met in considering the general character and arrangement as regards the fluid portion of a candle, and the way in which that fluid got into the place of combustion. You see, when we have a candle burning fairly in a regular, steady atmosphere, it will have a shape something like the one shewn in the diagram, and will look pretty uniform, although very curious in its character. And now, I have to ask your attention to the means by which we are enabled to ascertain what happens in any particular part of the flame—why it happens, what it does in happening, and where, after all, the whole candle goes to: because, as you know very well, a candle being brought before us and burned, disappears, if burned properly, without the least trace of dirt in the candlestick—and this is a very curious circumstance.

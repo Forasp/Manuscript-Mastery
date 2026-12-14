@@ -1,0 +1,81 @@
+schema: 2
+id: bell-tower-roll
+kind: book
+status: draft
+title: "The Roll of the Books of the Bell-Tower, as They Stood When the Sea Came In"
+spine: "ROLL OF THE TOWER"
+author: "the Bell-Ringers of the Drowned City"
+date: { year: null, display: "the Drowned City, on the last dry day" }
+
+stratum: 1
+class: 0
+division: 12
+mark: BEL
+form: c
+
+language: drowned-tongue
+physical:
+  dimensions_cm: [32, 12, 12]
+  mass_kg: 2.2
+  binding: "twenty-four rolls of salt-stiffened sailcloth written in tarry ink, each rolled on a bronze rod, in a bronze case cast in the shape of a small bell; the loft numeral cast into each roll’s bronze end-cap, its gilt sliding about like light under water"
+  cover: "A small bronze bell, green at the lip, lying on its side, with a hinged cap at the mouth instead of a clapper. Inside, three stiff grey rolls of sailcloth, tide-marked white, smelling of tar. Each roll ends in a bronze cap cast with a numeral in gilt, which drifts across the metal in candlelight as if seen through moving water."
+  condition: worn
+  colour: "bronze green"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: vestibule
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  *The roll of the books of the tower of Lirr, loft by loft, as they stood on the last dry day. Written by the seven ringers, in the tower, in tar, because the ink is downstairs. At dusk. The water is at the ninth step.*
+
+  **The first loft.** Books of changes rung, two hundred: every peal rung in Lirr since the bells were hung, one book to a ringer’s life. Grandmother’s own book, chained to Grandmother’s frame, in which the eldest of us enters every stroke she has given since she was cast. It is a heavy book. She is a heavy bell.
+
+  The rope-books, forty, in which each rope is entered from the day it was spun to the day it parted. Small’s book, very small, with gull-feathers between the leaves where the gulls have been at it. All these we keep. A bell that has no book does not know what hour it is.
+
+  Morrow’s book is the youngest of the bell-books, begun by the ringer who keeps it, in the winter Morrow was recast after she cracked. It has a page for every frost, since a cold bell sounds sharp and the ringer wished to know how sharp. Twelve winters are entered. The thirteenth is not, because the thirteenth is tonight, and we have put a ribbon in the place.
+
+  The books of the feast days, thirty, in which is set down what was rung for each: the harvest, the fleet’s going out, the fleet’s coming home, the weddings of the quay. A great many of the entries are for coming home. The ringers of Lirr always rang the boats in more gladly than they rang them out, and the books are plainly written by people who knew the difference.
+
+  The book of the ropes’ accounts, one: hemp bought, hemp spliced, the woollen sallies renewed each spring from the fleeces of the quay-women’s sheep. Seventeen sallies are entered for Small’s rope alone, since each new apprentice chews the old one to nothing. The book is kept by the youngest of us, and is the only one of ours that was ever funny on purpose.
+
+  The founder’s book, one, in the founder’s own hand: the tin and the copper that went into every bell in the tower, and the day each was poured. Grandmother took eleven days to cool. He writes that he sat by her all eleven, and that on the twelfth she was a bell and he was not needed. We have carried it to the chamber where she hangs, which seemed the place for it.
+
+  The ringers’ own books, seven, one apiece, the smallest of the first loft. In each is entered what its ringer has rung and how it went, and in the margin what the ringer was thinking of at the time, which is mostly dinner. We shall want them in the morning, if there is a morning, to remember who was ringing what.
+
+  ---
+
+  *At midnight. The water is at the twentieth step. The market is under. The boats went up the hill road at dusk on carts, which they did not like.*
+
+  **The second loft.** Books of tides, sixty, unread since the water learned to read them for itself. Books of the harbour dues, twelve, which nobody will pay now. The pilots’ books of the coast, nine, lent to the pilots, who have gone up into the hills with them and will want them there.
+
+  Books of the weather, kept by Ebb’s ringer, every day of a hundred years: wind, sky, the colour of the sea at the foot of the steps. The last page says *fair, and the sea very high*. These we leave to the water, which can have them. It knows the weather better than we did.
+
+  The charts of the sandbanks, fourteen, redrawn each spring after the storms, since the banks go about like cattle. Every pilot of Lirr carried a copy sewn into his coat; these are the masters from which the copies were made. The oldest is drawn on a sheepskin and shows a bank in the very place where the new quay was afterwards built.
+
+  The book of the mole-lamps, in which the lamp-keeper of the harbour wall entered each night the oil burned and each ship seen in. Four thousand nights, in a round hand that does not change. On the last page he has written the oil, and the hour, and then *no ships*. He is somewhere on the hill road with his lamp, we hope, and it is lit.
+
+  The wreck-book: every vessel lost on the coast of Lirr, with her name, her master, her cargo, and what the sea gave back. Four hundred and some. The sea gave back mostly hats. We keep it because the families asked us to, and because a wreck that is written down is at least a wreck that somebody knew.
+
+  The tally-books of the fish-wives, nine, kept on notched wands of willow bound between boards, since not one of the wives could read and every one could count. A notch for a cod, a ring for a hundred, a cut across for a debt. We cannot read them either. Their keepers have taken their own copies up the hill, in their heads, which is safer.
+
+  The book of the signal-flags, one, with each flag painted in the colours the dyers of Lirr could make, which were few, so that blue and green were one flag and the pilots were obliged to tell them apart by the weather. A good deal of the coast’s history is the mistaking of the one for the other. We leave it on the loft. The sea has no flags and will not be confused.
+
+  ---
+
+  *Before light. The water is at the thirty-ninth step. The people are on the hills; we see their fires. The sea is at the door of the tower, asking.*
+
+  **The third loft.** The city’s names, every one: the book of births, the book of the dead, the book of who married whom and who would not. Carried up to the bells, with us. A city whose names are lost does not know it was a city.
+
+  The book of the streets, in which each lane, stair and alley of Lirr is entered with the name it had, the name it was called, and the name the carters gave it, which is not repeatable and is written in full. Eighty-one entries have a star beside them, for lanes named after somebody who lived there and then went out of it. The names are all here. The lanes, as of this evening, are rather wetter.
+
+  The book of the wells, twenty-three, with the depth of each and the taste. The well in the fish-market is entered as *sweet, then salt, then sweet*, which puzzled us for years. It does not puzzle us now. Under it, in a small hand, someone has written that the well was telling us, and that we did not listen to a well.
+
+  The guild-books of the ropemakers, the coopers, the chandlers, the net-menders and the dyers, each with its rules and its oaths and its quarrels. The dyers’ book has the most quarrels and the best colours. The coopers’ book is entirely rules. These we carried up with difficulty, being heavy, and being, in the case of the coopers, bound in oak.
+
+  The register of the bells’ own names, which is not a long book. It lists the four, and beside each the names of the ringers who have been hers, back to the first. Seven now. Beside Small it says *the youngest, who asked to carry the roll up and has carried it*. That is the one writing at this moment, which is why the hand is so bad.
+
+  The children’s book, a thin one: the name of every child named at the bells this year, and beside each the bell that rang for it. Ninety-four names. The ringers ask that when it is read aloud, as we hope it will be, the reader says them slowly. A name said slowly stays longer in the air.
+
+  That is the roll. We have bound ourselves to the ropes with ringers’ knots, and we will ring the hour when it comes. Whoever finds this roll: the books are where it says. Come up to the bells to read them. We will be ringing.

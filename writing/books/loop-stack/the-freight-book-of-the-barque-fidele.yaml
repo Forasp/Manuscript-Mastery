@@ -1,0 +1,85 @@
+schema: 2
+id: the-freight-book-of-the-barque-fidele
+kind: book
+status: draft
+title: "The Freight-Book of the Barque Fidèle, of Meillerie"
+title_original: "Livre de charge de la barque la Fidèle"
+spine: "FIDELE"
+author: "Jean-Pierre Favrat, master of the barque"
+date: { year: 1816, display: "Meillerie and Geneva, March to November 1816 (an early copy)" }
+
+stratum: 4
+class: 3
+division: 30
+mark: FID
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [32, 11, 2]
+  mass_kg: 0.25
+  binding: "a boatman’s freight-book, long and narrow, twenty-four gatherings sewn into a cover of tan canvas tarred at the edges against the wet; each volume a gathering, numbered at its head (Gathering 1 to Gathering 24)"
+  cover: "A long, narrow book in tan canvas, the edges tarred black and gone tacky in places. On the front, inked in a sure hand, a little drawing of a lateen sail, two tall slanting yards over a broad hull, with the name la Fidèle beneath it. FIDELE in capitals on the canvas spine. A faint tidemark of lake water across the lower third, and over it a rime of frost-white bloom along the edges that does not melt. The canvas is still stiff and new at the corners."
+  condition: sound
+  colour: "tan"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: recursive
+    trigger: carry
+    ends: counter:fasten
+    note: "Put it down and it is back where you lifted it, like a barque to her mooring. Fasten it, and it stays put."
+yield: { read: 3, shelve: 1 }
+room: loop-stack
+found_in: map-gallery
+tells: [recursive]
+
+text: |
+  *Meillerie, March.* Loaded at the Meillerie quarry: thirty blocks of stone for the new quay at Geneva, and the quarrymen’s opinion that the stone is the same as last year’s. I said stone generally is. The bise came up by noon, as I knew it would, though I could not have said how I knew it.
+
+  *Geneva, March.* Unloaded the thirty blocks at the port. Paid by the clerk of the works: thirty-six florins, less the dues. Dunoyer went for bread at the Molard and came back saying the price was up. I knew the figure before he told me. I have been on this lake too long.
+
+  *Meillerie, April.* A full load of beech from the woods above the village, cut last winter, for the bakers of Geneva. The woodcutters complain that the barque sits too low with it. They complain every year. This year I knew which of them would say it first, and he did.
+
+  *Cully, April.* Loaded casks of last year’s Lavaux white on the quay at Cully, for a wine-merchant of the rue du Rhône. Fair wind down the lake and the casks lashed well. A good passage. I set it down because there will not be many.
+
+  *Geneva, April.* The merchant broached a cask on the quay and said it was sour. I said the lake has never soured a cask in my time; it was sour at Cully. He said there is a first time for everything. I had the strangest notion I had heard him say it, on this quay, in this rain, with that face.
+
+  *Geneva, May.* Cleared the hold and took on empty casks for Cully, for the coming vintage, if there is to be one. The cooper’s man counted them twice and I counted them once, and we found we had the same number, which he thought unlikely. Dunoyer wants it set down that I am becoming a difficult man to argue with.
+
+  *On the lake, May.* Coming up light off Nyon, I had the sails reefed before there was a cloud to be seen. Dunoyer asked me why. Then the joran came down off the Jura like a door slammed, and he did not ask again. I told him my knee aches before a squall. My knee has never known anything in its life.
+
+  *Meillerie, May.* Snow on the Savoy hills down to the chestnuts in late May. Stone again, thirty blocks. The quarry-master says it has been a hard spring. It has, and I have the feeling that I have been told so in these words before.
+
+  *Thonon, May.* A small freight of slates for the roofers of the town, taken up at Meillerie on the way and put ashore at Thonon in a long cold rain. The quay-master wanted them stacked dry and could not say where dry was. I told him: the lee of the customs shed. He said I seemed to know the port. I said I had been in it before.
+
+  *Geneva, June.* Rain every day this month. The lake is rising, and the lower quays at the Molard are wet underfoot. We tied up higher than ever, and the boy had to jump for the ring. Dunoyer says the water will go down by the vintage. I said it will, slowly.
+
+  *Cully, June.* The growers on the terraces look at the sky and at the lake and at each other. A slow load of casks for Geneva, the wine of two years back, at a better price than the new wine will fetch, if it comes. They asked if I thought the lake would fall by the vintage. I said it would, in time, and they asked how I could be sure. I said I could not.
+
+  *Geneva, July.* The lake higher still. Water in the cellars of the lower rue du Rhône, and the dues-men going about the port in boots. Firewood for the bakers again, at a better freight, for everybody wants fuel in a July like this. The bakers paid for wet wood with a long face.
+
+  *Off Évian, July.* A storm out of the south-west, and the barque took water over the side. We bailed till our arms were dead and the boy was sick over the lee. Nobody lost; half the cargo lost, firewood gone over the side to float to Geneva on its own. I shall not be paid for that.
+
+  *Évian, July.* Put in here to dry the barque out and put the sail right after the storm; the town was kind, and gave us bread and a night’s rest. The boy slept on the quay with his head on a coil of rope and dreamed aloud, and what he said was no business of mine.
+
+  *Meillerie, August.* The wheat in the fields of the Chablais stands black in the ear. Dunoyer says he dreamed of a January; I told him that is no news in a summer like this. I did not tell him I have the same dream, and that the lake in it is low.
+
+  *Geneva, August.* Wheat from the Chablais, very little, and black in the ear, carried for a miller who looked at it and then at me. I said it was all there was. He said that was what he feared. We unloaded in the rain, and the sacks were so light that the boy carried two.
+
+  *Geneva, September.* Stone, thirty blocks, but the works at the port have stopped for the wet, and we lay a week at the quay before the clerk would take them. The price of bread at the Molard I will not write down. Dunoyer’s wife has stopped asking what it is.
+
+  *Morges, September.* A passenger, for once: a clergyman and his wife, bound for Geneva with their furniture, who sat on a trunk on the deck the whole way in the rain and thanked me at the end for a smooth passage. It was not smooth. I have noticed that the kindest passengers are the ones least comfortable.
+
+  *Cully, October.* The growers waiting for the grapes, which are waiting for the sun, and the sun not coming. I carried old casks to Geneva, the last of the year before last. The growers on the quay looked at me as if I might bring them news, and I had none.
+
+  *Geneva, October.* A short freight of beech for the bakers again, at a better price than in the spring, the wood wet and heavy and the barque low in the water. Nobody complained of how low she sat. I find I miss it.
+
+  *Meillerie, October.* Stone once more, thirty blocks. I asked the quarry-master why it is always thirty. He said it is what the barque takes. I said she has taken more, and he said not in his time.
+
+  *Cully, November.* The vintage late and the grapes hard. They pick in the snow on the terraces, and the must is thin and sharp. We carried the first of the new wine to Geneva before we laid up, and nobody on the quay wanted to taste it.
+
+  *Geneva, November.* The lake falling slowly at last, and the lower quays come up out of it grey with mud. A last freight of stone. The clerk of the works said we should have the same work next year, the same quay. I said I was sure of it. I do not know why I was so sure.
+
+  *Meillerie, November.* Laid up the barque for the winter, the sails ashore and the hull at her moorings below the quarry. I have done it every November of my life, but I could swear I have done it in this same mud, with this same ache in my back, and Dunoyer laughing at me in this same way.

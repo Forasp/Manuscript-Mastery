@@ -1,0 +1,65 @@
+schema: 2
+id: the-self-sorting-index
+kind: book
+status: draft
+title: "The Self-Sorting Index"
+spine: "THE SELF-SORTING INDEX"
+author: "Concordance Works"
+date: { year: 2152, display: "Leeds, 2152" }
+
+stratum: 3
+divergence: { year: 2061, point: "Indexes learn to keep themselves: from 2061 every index sold must update itself as its collection grows." }
+class: 0
+division: 40
+mark: SOR
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [21, 14, 1.5]
+  mass_kg: 0.28
+  binding: "a slim book in a cover of matt, slightly warm grey material like felted paper; the leaves are thin and faintly translucent, and the printed index lines on them slide very slowly into place when the book is first opened, then hold"
+  cover: "A plain, slim book in soft matt grey, rounded at the corners. On the front, a single column of small black words in alphabetical order, and as you watch, two of them change places, very slowly, like people on a bench making room. At the foot in small capitals: CONCORDANCE WORKS. A faint blue line along the spine glows and fades."
+  condition: sound
+  colour: "warm grey"
+
+length: excerpt
+effects:
+  - kind: boon
+    id: auto-sort
+    trigger: shelve
+    params: { count: 3 }
+    note: "Shelved, it puts the nearest books on its shelf in order, by its own key."
+yield: { read: 2, shelve: 1 }
+room: catalogue-hall
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  # The Self-Sorting Index
+  ## Care and handling
+
+  This index keeps itself. You need not update it when you add to the collection it serves. It will notice. Under the Concordance Act of 2061, every index sold must keep itself, and this one has done so since it was bound.
+
+  It will also try to keep whatever is near it. This is a known fault in early models and in all later ones. Shelve it among others, and expect the shelf to be a little more in order when you look back.
+
+  It sorts by its own key, which may not be yours. Concordance Works accepts no responsibility for collections sorted by a key their owners did not choose.
+
+  *Cleaning.* Wipe the covers with a dry cloth. Do not wet the spine, which is not a sponge, and do not use polish, which the index may take for a request to be shelved by smell. If the board is marked, leave it; the index regards marks as part of its history and has so far declined to remove them.
+
+  *Shelving.* Set the index near the middle of a shelf, with at least a hand’s breadth either side. A crowded index sorts crowded, which is to say hurriedly, and the results are not always what was meant. Where two self-sorting indexes share a shelf they will in time come to agree. Concordance Works holds no view on which of the two should give way.
+
+  *Binding and repair.* The binding is sound for a long life of ordinary use. A loose board or a split joint may be mended at home by any competent binder, and the index will not object. Repairs that alter the order of the leaves are not covered by this guide and are not recommended, the index having views of its own on the matter that may differ from yours.
+
+  *Warranty.* This index is warranted for the life of the collection it was bought to serve, or twenty years, whichever is the shorter. The warranty does not cover damage by damp, fire or children, nor the consequences of lending the index to a neighbour whose collection is in another language. Claims must be made in writing to Concordance Works, Leeds, with the receipt and the index.
+
+  *Lending.* A self-sorting index lent to another library will, on arrival, begin to learn that library. It will notice the shelves, the habits and the hours. When it is brought home it will have changed a little, in ways that are small and mostly tidy. Lenders should not be alarmed, and should check the order of their own shelves before the index is put back.
+
+  *Updates.* Notices of an update, said to come from Concordance Works, are not from us, the Works having nothing to send. If one reaches you by post or by wire, return it unopened to our office in Leeds. The index has never needed an update, and is a little offended by the suggestion.
+
+  *Disposal.* When the index has reached the end of its life, do not discard it with ordinary paper. Return it to the collection it served, if the collection still stands, or to any registered library, where it will be placed in the reference section and left in peace. A retired index has been known to go on sorting for some years, quietly, and should be shelved away from anything that matters.
+
+  *Support.* Concordance Works has an office in Leeds, open on weekdays, where staff will answer questions about this index in person. We regret that we cannot answer questions about what the index has done to your shelves, as the index does not tell us. If it has done something you did not expect, we recommend leaving it for a week, by which time you may have grown to prefer it.
+variants:
+  - paragraph: 4
+    text: |
+      It sorts by your key, once it has learned it. Until then it sorts by its own, and Concordance Works accepts no responsibility for the interval.

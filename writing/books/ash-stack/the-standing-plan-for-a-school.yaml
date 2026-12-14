@@ -1,0 +1,70 @@
+schema: 2
+id: the-standing-plan-for-a-school
+kind: book
+status: draft
+title: "The Standing Plan for a School of the Ash"
+spine: "SCHOOL PLAN"
+author: "the Throne’s surveyor of works"
+date: { year: 1042, display: "the office of works, in the 1,090th year of the Fire" }
+
+stratum: 4
+class: 6
+division: 60
+mark: PLA
+form: ""
+
+language: pyre-script
+physical:
+  dimensions_cm: [30, 22, 1.4]
+  mass_kg: 0.45
+  binding: "a surveyor’s book of stiff grey paper sewn into grey boards, with a folded plan in red and black ink tipped in at the back; SCHOOL PLAN on a paper label on the front; the boards charred through at the corners, the folded plan’s edges burned to black lace and glowing"
+  cover: "A flat, serious book in plain grey boards, with a neat paper label on the front that reads SCHOOL PLAN in an office hand. At the back, a large plan in red and black ink is folded in on itself, its ruled rooms showing at the edge. The corners of the boards are charred right through, the folded plan’s edges are burned to a black lace that glows along every thread, and a faint smoke lifts from it when it is moved."
+  condition: worn
+  colour: "grey"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: hot
+    trigger: carry
+    ends: counter:douse
+    note: "Too hot to hold: the hand lets go at once, and it lies where it falls, glowing at the corners. Douse it, and it can be carried."
+yield: { read: 3, shelve: 1 }
+room: ash-stack
+found_in: automaton-workshop
+tells: [hot]
+
+text: |
+  *The Standing Plan for a School of the Ash, set down by the office of works in the one thousand and ninetieth year of the Fire. To be followed in every district, so that a child who moves from one school to another finds the same rooms in the same places, and a teacher too.*
+
+  **The reading-hall.** The reading-hall lies to the north, with high windows on both long sides, so that the light is even all day and no child reads in the sun. It is forty feet long and twenty wide, for a school of three forms. The benches are of sycamore, which does not splinter, and each has a stand for the book.
+
+  The teacher’s stand is at the east end, raised one step, so that the teacher sees every book. A book is never left open on a bench when the hall is empty: it goes back to its chest. The floor is beaten earth under matting, and the matting is changed at the high river.
+
+  **The lamp room.** On the west side of the reading-hall is the lamp room, small, with one door, where the lamps are trimmed and filled. The oil is kept dry, in sealed jars raised off the floor on stone, and the lamps stand in a row on a stone bench. No child fills a lamp.
+
+  **The room where the books wait.** Between the lamp room and the teacher’s room is the room where the books wait, between their lessons and the brazier. They lie in chests of cedar, which keeps out the mice, and each chest has a lock, and the teacher holds the keys. The room has one window, high up, for air.
+
+  **The teacher’s room.** The teacher’s room has a bed, a table, a chest of the teacher’s own, and a window onto the yard, so that the teacher may see the fig tree and the gate. Its door opens onto the brazier court and not onto the street.
+
+  **The yard.** The yard lies to the south, walled to the height of a man, with one gate onto the street. A fig tree is planted in it in the first year, for shade at noon, and a water jar stands under the tree with a cup on a cord. The children eat in the yard and play there, and not in the court.
+
+  **The brazier court.** In the middle of the school, with every room round it, is the brazier court, open to the sky. On three sides are benches of sycamore, low ones, in three steps, the youngest in front, so that every child can see. On the fourth side stands the reader’s stand, and before it the brazier, which the teacher lights with a coal on the days the Censor reads.
+
+  **The covered walk.** A covered walk runs from the reading-hall to the brazier court along the north side of the yard, eight feet wide, roofed with tile on posts of sycamore. The children go along it two by two, the youngest first, and are not to run. The walk is open on its south side to the yard, so that the teacher at the door of the hall can see the whole length of it.
+
+  **The wash-place.** The wash-place stands against the south wall of the yard, by the gate, with a stone trough filled each morning from the district’s well, and a bench for drying. Every child washes hands and face before entering the reading-hall, because a book is not to be touched with the yard on it. The trough is shallow, so that the smallest children can reach it without a stool.
+
+  **The pegs.** Inside the door of the reading-hall is a row of pegs, one for each child, at the height of the child, with the child’s name written above it by the teacher in the first week. The cloaks and bags hang there, and nothing is carried to the benches but the child. A peg whose child has left the school is not taken down until the year’s end; the children may ask where he has gone, and the teacher is to tell them the truth, which will usually be the Academy.
+
+  **The sick-room.** A small room opens off the teacher’s room, with one bed, one window onto the yard, and a door that does not open onto the court. A child taken ill in the day is laid there, and the teacher sits by the door until the child’s mother comes. No child who is ill is to sit in the court on a reading-day, however much he asks, for a child who misses a reading is not behind, and may hear the next.
+
+  **The porch.** Before the gate, on the street side, stands a porch with a bench for the mothers and fathers who come to wait. It is wide enough for two to sit and one to stand, and no wider, so that it is not used for talk. On the last day of each month it is full, and the teacher is to bring out a jug of water for those who sit there.
+
+  **The roof.** Every roof of the school is of tile, laid on beams of sycamore, and never of thatch or reed, thatch being the one thing the Schools fear. Where a district can afford tile for the hall only, the lamp room and the room where the books wait are roofed next, and the rest is covered with board until tile can be had.
+
+  **The gate and the wall.** The wall is of baked brick, to a man’s height, and the gate of cedar, with a bar on the inside only. It is barred at dusk by the teacher and opened at dawn by the teacher, and by nobody else at any hour. A district that cannot afford brick may build the wall of mud, and the plan asks only that it be limewashed each year, so that children and neighbours know where the school begins.
+
+  **The roll.** In the teacher’s room, in the teacher’s own chest, lies the roll of the school, in which every child’s name is written once, at the first coming, with the name of the parent who brought the child. Nothing else is entered in it, neither marks nor faults. When a child goes up to the Academy or out to the fields, the teacher writes *gone up* or *gone out* beside the name, and reads the roll aloud from the top in the first week of every year, so that the children know who has been among them.
+
+  **Where the plan cannot be followed.** Where the ground does not allow it, the rooms may be turned about, but never moved in their order round the court. Where a district cannot build the whole school in a year, it builds the reading-hall first and the brazier court next. Where figs will not grow, another tree.

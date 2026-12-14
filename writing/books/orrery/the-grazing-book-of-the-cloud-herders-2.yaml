@@ -1,0 +1,75 @@
+schema: 2
+id: the-grazing-book-of-the-cloud-herders-2
+kind: book
+status: draft
+title: "The Grazing-Book of the Cloud-Herders, Part II"
+spine: "GRAZING-BOOK"
+author: "the Cloud-Herders’ Guild"
+date: { year: null, display: "the high pastures, in the year the Guild was granted the weather" }
+
+stratum: 1
+class: 5
+division: 70
+mark: GRA
+form: ""
+
+language: cloud-tongue
+physical:
+  dimensions_cm: [21, 21, 2.5]
+  mass_kg: 0.45
+  binding: "a square book in boards covered with grey felted fleece, soft and slightly damp to the touch, sewn on plaited grass cord; the tunes of the herding written along the leaves as rising and falling lines in gilt that drifts like weather in candlelight; GRAZING-BOOK in gilt, and the volume numeral (II.1 to II.19) in roman on a small horn plate at the head of the spine"
+  cover: "A square book in grey felted fleece, a shade paler than the first, as if it had dried out in a summer, with a faint brown scorch-mark at one corner. Across the front the long gilt line climbs higher than the first book’s and piles up in the middle into a tall gilt heap, like a cloud building on a hot afternoon; in candlelight it seems to swell and settle. GRAZING-BOOK in small gilt capitals above it, and a horn plate at the head of the spine with the volume numeral."
+  condition: worn
+  colour: "summer grey"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-grazing-book-of-the-cloud-herders, index: 2, of: 3 }
+room: orrery
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  *The second book: the Summer Hill.* The herds went up from the Long Ridge to the Summer Hill in the first warm week, on the Calling, and were counted at the gate going up: nineteen, the lambs now yearlings. Up here the tarns are warm by noon and give up their damp freely. A herd on the Summer Hill grazes all day, and grows.
+
+  The Moot has sent up the hay-days, in straight lines, on a board, for nailing to the Guild-house door. On a hay-day no cloud of the Guild’s may go over the hay meadows below the ford. On the morning of each, the herder plays the Parting over the meadows until the herd opens, and then keeps it open. It is long work, and the hay is not ours.
+
+  On the third hay-day the Parting was played from before dawn, and Rook and the apprentice took it in turns, a phrase each, so that the herd should not hear a breath between them. The herd opened over the ford like a door on its hinge, and the sun came into the meadow, and the mowers came out. By noon the lips of both players were split. The Guild’s remedy is sheep’s fat, and the Guild’s other remedy is not to play so long, and we have used the first.
+
+  In the afternoons the big ones build. A herd that has grazed well all morning on warm tarns piles up on itself after noon, white and very tall, and darkens underneath. These are the thunderheads. They are not bad clouds. They are full ones, and must be kept off the hay, and rested early, before they have time to think.
+
+  Midges rise from the warm tarns at dusk in grey drifts, and the herd, which does not mind them, drifts in among them and comes out dotted like a dun ewe. They do no harm to a cloud. They are very bad for a herder, who has a face. Ebba ties a wet cloth over hers and plays through it, so that the Resting at dusk sounds this month as if it were being played from under a hat.
+
+  ---
+
+  Counted at the ford, the herd going down to water: nine, one very large. That is a thunderhead which has taken in its neighbours. It gives them back at dusk if it is rested well, and the count at the fold is right again. If it is rested badly it gives them back as hail.
+
+  The afternoon the wind backed, Tarn’s thunderhead walked down off the Summer Hill toward the Notch and the valley. There is no tune for driving a cloud away. Tarn ran up to the high pass and played the Calling from there, facing the wind, until the thunderhead turned and came back to it, slowly, as a dog comes back that has seen a hare.
+
+  It came back as far as the cairn at the high pass, and there it let go. Tarn lay flat in the heather while it rained and struck the cairn, once. The top stone is black now on its west side, and Tarn’s pipe is warped and will not hold the long notes. The Guild has given Tarn a new pipe, and the stone a mark in this book.
+
+  ---
+
+  The Moot wrote that the thunderhead had nearly come down on the beans in Long Acre. We wrote back that the beans were not rained on, nor hailed on, and that nearly is not a field and cannot be measured with a stick. The Moot wrote that it had been very nearly. That letter is nailed to the door, under the hay-days, for the herders to read on wet mornings.
+
+  At night on the Summer Hill the herd is warm, and the larger ones glow a little at the belly, a dull pink, as a banked hearth does through its ash. It is not lightning. It is the day’s heat letting go. Ebba says it is the prettiest thing the Guild does, and the Guild has replied that it does not do it, and that Ebba should go to sleep.
+
+  A dry fortnight in midsummer, which is not a drought, whatever the valley writes on its boards. The tarns went low and the herd went high and thin, all outline and no rain. We took them over the tarns at dawn, when what damp there was lay on the water, to graze it off slowly. The rain came back with the tarns.
+
+  A map-man came up from the valley in the second week of the dry fortnight, with a folding stool and a case of pencils, to draw the herd for the Moot’s new board of the high pastures. Rook told him that it moves. He said that he would draw it where it was, and sat an hour on the stool. What he drew was a good likeness of the hill and very little of the herd, and the Moot has hung it on the wall.
+
+  The reeve came up at midsummer with the stick, to measure what the herd had given. Long Acre, rained on twice in the week of the bean-flower, softly: entered to the Guild. The wall between the Ridge pasture and the Long, rained on all afternoon by a small one that lay along the top of it and would not move: entered to the wall, which has more moss.
+
+  The valley sent up a jar of honey at midsummer, as the hay-makers do, with a note in straight lines to say that it was for the herders and not for the herd. We ate it on the heather, and then, thinking better of it, set a spoonful on the cairn for the herd, which does not eat. The wasps came to the cairn and stayed all afternoon. The apprentice, who is afraid of wasps, stayed away from the cairn, and from the honey after.
+
+  ---
+
+  The herd came down to rest on the Guild-house roof again, on the warm nights, where the ring is drawn on the herders’ sheets. Ebba sleeps under the ring and woke three mornings running with the blanket wet. Ebba has asked that the roof be mended. The Guild has said the roof is where the herd likes to rest, and has given Ebba a second blanket.
+
+  The apprentice asked why we do not let the thunderheads rain on the Summer Hill, which is ours and has no hay on it. Because the hill does not need it, Rook said, and a herd let rain where it likes stops answering the Calling, as a dog let off the lead stops coming back. Rook said this lying on the heather, which counts as teaching on the Summer Hill.
+
+  The herders drink from the high tarn above the pass, where the water is very cold and tastes slightly of rain, as the water of a herding hill does. The apprentice says it tastes of the herd. Rook says it tastes of water, and that this is how the Guild knows the herd has been grazing well. Neither has been proved wrong in all the years of the argument.
+
+  Each evening the herders walk the bounds of the Summer Hill with a pipe and a stick, to see that no small one has strayed over the wall into the Long pasture or down to the ford. A stray is found by its shadow before itself, for a shadow runs ahead of a cloud on the hillside and gives the game away. Tonight there was one over the ford, no bigger than a hat. It was played back with the Calling, and went up the hill beside Ebba the whole way, like a child that has been caught and is trying to look as if it had meant to come.
+
+  The last hay-day was a Thursday. The hay is in below the ford, all of it dry, and the valley has said so on a board, in straight lines, without being asked, which has not happened before. The herd is rested lower now in the evenings, and smaller, and the thunderheads have stopped building. The book goes down to the Long pasture with the autumn herder, a little scorched.

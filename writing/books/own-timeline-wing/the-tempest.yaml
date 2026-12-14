@@ -1,0 +1,229 @@
+schema: 2
+id: the-tempest
+kind: book
+status: draft
+title: "The Tempest"
+spine: "THE TEMPEST"
+author: "William Shakespeare"
+date: { year: 1623, display: "London, 1623 (the First Folio); written c. 1611" }
+
+stratum: 0
+class: 8
+division: 30
+mark: SHA
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [22, 15, 1.5]
+  mass_kg: 0.3
+  binding: "a house fair copy: plain dove-grey cloth over boards, the open-hand watermark in every leaf"
+  cover: "A plain dove-grey board, unlettered but for the title stamped in small plain capitals: THE TEMPEST. No ornament; the cloth is new and the corners are sharp."
+  condition: pristine
+  colour: "dove grey"
+
+length: excerpt
+yield: { read: 2, shelve: 1 }
+room: own-timeline-wing
+tells: [imprint-checks]
+source:
+  edition: "Mr. William Shakespeares Comedies, Histories, & Tragedies (London: Isaac Iaggard and Ed. Blount, 1623), the First Folio, The Tempest, Ariel's song (I.ii), “Our Reuels now are ended” (IV.i) and “Ye Elues of hils” (V.i); Wikisource's page transcription of the copy numbered West 192, checked against Project Gutenberg #1135; also I.ii (Prospero’s tale of his library and his brother), III.ii (“Be not affeard”), V.i (“Where the Bee sucks”, the closing lines) and the Epilogue"
+  url: "https://en.wikisource.org/wiki/Mr._William_Shakespeares_Comedies,_Histories,_%26_Tragedies_(West_192)/The_Tempest"
+  licence: public-domain
+
+text: |
+  Pros. I pray thee marke me:
+  I thus neglecting worldly ends, all dedicated
+  To closenes, and the bettering of my mind
+  with that, which but by being so retir’d
+  Ore-priz’d all popular rate: in my false brother
+  Awak’d an euill nature, and my trust
+  Like a good parent, did beget of him
+  A falsehood in it’s contrarie, as great
+  As my trust was, which had indeede no limit,
+  A confidence sans bound. He being thus Lorded,
+
+  Not onely with what my reuenew yeelded,
+  But what my power might els exact. Like one
+  Who hauing into truth, by telling of it,
+  Made such a synner of his memorie
+  To credite his owne lie, he did beleeue
+  He was indeed the Duke, out o’th’ Substitution
+  And executing th’outward face of Roialtie
+  With all prerogatiue: hence his Ambition growing:
+  Do’st thou heare?
+  Mira. Your tale, Sir, would cure deafenesse.
+  Pros. To haue no Schreene between this part he plaid,
+  And him he plaid it for, he needes will be
+  Absolute Millaine, Me (poore man) my Librarie
+  Was Dukedome large enough: of temporall roalties
+  He thinks me now incapable. Confederates
+  (so drie he was for Sway) with King of Naples
+  To giue him Annuall tribute, doe him homage
+  Subiect his Coronet, to his Crowne and bend
+  The Dukedom yet vnbow’d (alas poore Millaine)
+  To most ignoble stooping.
+
+  […]
+
+  Pro. Now the Condition.
+  This King of Naples being an Enemy
+  To me inueterate, hearkens my Brothers suit,
+  Which was, That he in lieu o’th’ premises,
+  Of homage, and I know not how much Tribute,
+  Should presently extirpate me and mine
+  Out of the Dukedome, and confer faire Millaine
+  With all the Honors, on my brother: Whereon
+  A treacherous Armie leuied, one mid-night
+  Fated to th’ purpose, did Anthonio open
+  The gates of Millaine, and ith’ dead of darkenesse
+  The ministers for th’ purpose hurried thence
+  Me, and thy crying selfe.
+
+  Mir. Alack, for pitty:
+  I not remembring how I cride out then
+  Will cry it ore againe: it is a hint
+  That wrings mine eyes too’t.
+  Pro. Heare a little further,
+  And then I’le bring thee to the present businesse
+  Which now’s vpon’s: without the which, this Story
+  Were most impertinent.
+  Mir. Wherefore did they not
+  That howre destroy vs?
+  Pro. Well demanded, wench:
+  My Tale prouokes that question: Deare, they durst not,
+  So deare the loue my people bore me: nor set
+  A marke so bloudy on the businesse; but
+  With colours fairer, painted their foule ends.
+
+  […]
+
+  Ariell Song. Full fadom fiue thy Father lies,
+  Of his bones are Corrall made:
+  Those are pearles that were his eies,
+  Nothing of him that doth fade,
+  But doth suffer a Sea-change
+  Into something rich, & strange:
+  Sea-Nimphs hourly ring his knell.
+  Burthen: ding dong.
+  Harke now I heare them, ding-dong bell.
+
+  […]
+
+  Cal. Art thou affeard?
+  Ste. No Monster, not I.
+  Cal. Be not affeard, the Isle is full of noyses,
+  Sounds, and sweet aires, that giue delight and hurt not:
+  Sometimes a thousand twangling Instruments
+  Will hum about mine eares; and sometime voices,
+  That if I then had wak’d after long sleepe,
+  Will make me sleepe againe, and then in dreaming,
+  The clouds methought would open, and shew riches
+  Ready to drop vpon me, that when I wak’d
+  I cri’de to dreame againe.
+
+  […]
+
+  Pro. You doe looke (my son) in a mou’d sort,
+  As if you were dismaid: be cheerefull Sir,
+  Our Reuels now are ended: These our actors,
+  (As I foretold you) were all Spirits, and
+  Are melted into Ayre, into thin Ayre,
+  And like the baselesse fabricke of this vision
+  The Clowd-capt Towres, the gorgeous Pallaces,
+  The solemne Temples, the great Globe it selfe,
+  Yea, all which it inherit, shall dissolue,
+  And like this insubstantiall Pageant faded
+  Leaue not a racke behinde: we are such stuffe
+  As dreames are made on; and our little life
+  Is rounded with a sleepe: Sir, I am vext,
+  Beare with my weakenesse, my old braine is troubled:
+  Be not disturb’d with my infirmitie,
+  If you be pleas’d, retire into my Cell,
+  And there repose, a turne or two, Ile walke
+  To still my beating minde.
+
+  […]
+
+  Pro. Ye Elues of hils, brooks, stāding lakes & groues,
+  And ye, that on the sands with printlesse foote
+  Doe chase the ebbing-Neptune, and doe flie him
+  When he comes backe: you demy-Puppets, that
+  By Moone-shine doe the greene sowre Ringlets make,
+  Whereof the Ewe not bites: and you, whose pastime
+  Is to make midnight-Mushrumps, that reioyce
+  To heare the solemne Curfewe, by whose ayde
+  (Weake Masters though ye be) I haue bedymn’d
+  The Noone-tide Sun, call’d forth the mutenous windes,
+  And twixt the greene Sea, and the azur’d vault
+  Set roaring warre: To the dread ratling Thunder
+  Haue I giuen fire, and rifted Ioues stowt Oke
+  With his owne Bolt: The strong bass’d promontorie
+  Haue I made shake, and by the spurs pluckt vp
+  The Pyne, and Cedar. Graues at my command
+  Haue wak’d their sleepers, op’d, and let ’em forth
+  By my so potent Art. But this rough Magicke
+  I heere abiure: and when I haue requir’d
+  Some heauenly Musicke (which euen now I do)
+  To worke mine end vpon their Sences, that
+  This Ayrie-charme is for, I’le breake my staffe,
+  Bury it certaine fadomes in the earth,
+  And deeper then did euer Plummet sound
+  Ile drowne my booke.
+
+  […]
+
+  Where the Bee sucks, there suck I,
+  In a Cowslips bell, I lie,
+  There I cowch when Owles doe crie,
+  On the Batts backe I doe flie
+  after Sommer merrily.
+  Merrily, merrily, shall I liue now,
+  Vnder the blossom that hangs on the Bow.
+
+  Pro. Why that’s my dainty Ariell: I shall misse
+  Thee, but yet thou shalt haue freedome: so, so, so.
+  To the Kings ship, inuisible as thou art,
+  There shalt thou finde the Marriners asleepe
+  Vnder the Hatches: the Master and the Boat-swaine
+  Being awake, enforce them to this place;
+  And presently, I pre’thee.
+  Ar. I drinke the aire before me, and returne
+  Or ere your pulse twice beate.
+
+  […]
+
+  Pro. Sir, I inuite your Highnesse, and your traine
+  To my poore Cell: where you shall take your rest
+  For this one night, which part of it, Ile waste
+  With such discourse, as I not doubt, shall make it
+  Goe quicke away: The story of my life,
+  And the particular accidents, gon by
+  Since I came to this Isle: And in the morne
+  I’le bring you to your ship, and so to Naples,
+  Where I haue hope to see the nuptiall
+  Of these our deere-belou’d, solemnized,
+  And thence retire me to my Millaine, where
+  Euery third thought shall be my graue.
+
+  […] NOw, my Charmes are all ore-throwne,
+  And what strength I haue ’s mine owne.
+  Which is most faint: now ’tis true
+  I must be heere confinde by you,
+  Or sent to Naples, Let me not
+  Since I haue my Dukedome got,
+  And pardon’d the deceiuer, dwell
+  In this bare Island, by your Spell,
+  But release me from my bands
+  With the helpe of your good hands:
+  Gentle breath of yours, my Sailes
+  Must fill, or else my proiect failes,
+  Which was to please: Now I want
+
+  Spirits to enforce: Art to inchant,
+  And my ending is despaire,
+  Vnlesse I be relieu’d by praier
+  Which pierces so that it assaults
+  Mercy it selfe, and frees all faults.
+  As you from crimes would pardon’d be,
+  Let your Indulgence set me free.

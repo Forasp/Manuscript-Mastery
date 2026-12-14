@@ -1,0 +1,77 @@
+schema: 2
+id: the-gates-and-dredgers-of-the-sultans-canal
+kind: book
+status: draft
+title: "The Gates and Dredgers of the Sultan’s Canal: a Report from Suez to the Porte"
+spine: "CANALE"
+author: "Hüseyin Ağa ibn Mustafa, superintendent of the canal works at Suez"
+date: { year: 1614, display: "Suez, 1023 (1614)" }
+
+stratum: 2
+divergence: { year: 1568, point: "The Grand Vizier’s plan to cut a canal from the Nile delta to Suez is carried out, and Venice’s galleys reach the Indian Ocean by it, under licence." }
+class: 6
+division: 65
+mark: HUS
+form: ""
+
+language: turkish
+review: [turkish-reader]
+rewrite_of: an-atlas-of-the-sultans-canal
+physical:
+  dimensions_cm: [17, 26, 2]
+  mass_kg: 0.5
+  binding: "an oblong book in boards covered with dark red leather, a stamped medallion at the centre of each board; glazed paper written in a clerk’s divani hand, the lock-gates drawn in plan in black and blue; CANALE in black on a paper slip down the spine with an edition star, and the part numeral in arabic on a small plate at the head of the spine"
+  cover: "Dark red leather over boards, smooth and a little shiny with handling, wider than it is tall. At the centre of the front board a blind-stamped oval medallion of interlaced leaves, its edges filled with fine sand that has worked into the grain. A paper slip pasted down the spine reads CANALE in black, with a small star beside it. A small plate at the head of the spine."
+  condition: sound
+  colour: "dark red"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: automaton-workshop
+tells: [imprint-wrong]
+
+text: |
+  *Your servant Hüseyin Ağa ibn Mustafa, superintendent of the canal works at Suez, lays this report at the Threshold of Felicity in the month of Şevval of the year 1023.* It concerns the state of the canal from the river to the sea: its gates, its dredgers, the sand, the river, the Venetians, and why the third lock was shut for a season.
+
+  *Of the head of the canal.* The canal leaves the river below Bulaq by the old cut. The toll-house stands there, white, with its garden, which my clerks water before they open the books. The firman of licence is shown, the galley measured with a knotted rope from stem to stern, and the toll paid in gold by the cubit.
+
+  The Venetian pilots complain that they are measured with a knotted rope and charged by the cubit. They are. Their boatswains hold the rope at the stem and walk it short, and we measure again, and charge for the second measuring. It is the only charge they pay that they could have avoided.
+
+  *Of the toll-house clerks.* My clerks are eleven, of whom four write Turkish, three Arabic, two Greek for the Greek captains of the Cyprus boats, and two Italian, who are the most prized and the worst paid. Each galley’s toll is entered in four books: one for Cairo, one for the Porte, one for the Venetian consul, and one that I keep. The four are compared each quarter, and I have found a difference only twice, both in the consul’s favour, through an error of his own clerk.
+
+  ---
+
+  *Of the locks.* There are three, of cut stone from the quarries of the Mokattam, with gates of Anatolian oak cased in copper against the worm and the sand. Each takes one galley at a time. A Venetian pilot has written that they take two of Genoa’s. They take one of anybody’s. The lock-men say otherwise to Venetians, because it pleases them.
+
+  *Of the lock-men.* Each lock has a keeper and six men, who live in the house at its head with their families and a garden of beans. They are paid in coin and in grain. The keeper of the second lock is a Circassian who came to Suez as a soldier, and he is the best judge of water in the cut. He can say by the colour of the surface whether the river will rise within the week, and has been right oftener than the Nilometer.
+
+  *Of the mud.* Every flood brings the river’s silt into the cut, and most of it settles in the valley of the Tumilat, where the water slows. It is lifted by dredgers: flat barges with a chain of iron buckets on a long frame, driven by a yoke of oxen walking round a gin on the deck. The buckets tip the mud into lighters, and the lighters build the banks.
+
+  *Of the beasts.* Each dredger has four yokes, which work in turns and rest each hour in the shade of the bank, and are fed at noon on clover from the Delta. A driver who strikes an ox is put ashore. The camels that tow the galleys through the valley are rested the same way. The oarsmen watch the camels all day. So do the camels watch the oarsmen.
+
+  *Of the oarsmen’s quarters.* A galley lying in the northern basin lets her oarsmen come ashore by turns, a bench at a time, to the shed the canal provides at the foot of the castle wall. They are kept apart from the town at night by order of the Venetian captains and not of ours, and are not at all grateful. A Venetian oarsman will sit in the shade of a tamarisk and tell the Egyptians what the Republic does better than the Porte, and the Egyptians nod.
+
+  ---
+
+  *Of the sand.* It comes from the east on the spring wind, and the canal is a ditch that the desert fills and we empty. On the east bank we have planted tamarisk and set fences of palm-rib, and the Arabs of the district are paid to cut brushwood and mend them. The fences fill. We raise them. The sand has never yet been paid.
+
+  *Of the water of Suez.* The town has none of its own. Every morning the water-carriers come down from the springs of Ayun Musa with skins on camels, and the price rises with the wind, because wind raises sand and sand makes men thirsty. In the year of the low river the price stood at three times its spring figure, and the superintendent’s house paid it like everyone else.
+
+  *Of the river.* At Cairo, on the isle of Roda, the river’s rising is read on the pillar and cried in the streets. At sixteen cubits there is water for everyone. In the year 1022 it stood at fourteen cubits and some fingers, the canal fell, and the Bitter Lakes fell a man’s height. The galleys lay a week in the third lock.
+
+  *Of the ropes for the gates.* The gates are worked by capstans of oak with ropes of Egyptian flax, which the rope-makers of Bulaq lay in the old way, three strands to a rope and three ropes to a cable. They last four years in the sun and the salt of the lakes. I have asked that next year’s order be doubled, because the price will rise as the oak rises, and the oak will rise.
+
+  *Of the third lock’s gates.* With the water so low the gates showed to their sills. The copper was torn at the heel, where the gate swings against the stone, and under it the oak was soft with worm to a man’s wrist. A gate in that state opens once more than it closes. I shut the third lock for the season, and rebuilt it.
+
+  *Of the carpenters.* To rebuild the gates I needed twenty-four carpenters, and the arsenal at Cairo could spare me eleven. The rest I had from the shipwrights of Suez, who build the Red Sea boats in teak and said that oak was a stubborn wood that takes a nail as a mule takes a bridle. They learned it in a week and are now insufferable.
+
+  ---
+
+  *Of the Venetians.* The pilot Zuan Moresin, in his atlas, writes that the canal has moods and is not to be hurried. That season it was not. The galleys home from India lay in the northern basin below the castle at Suez, in the order of their firmans, until the river rose. I did not shut the lock against the Republic. I shut it against the gates.
+
+  *Of the melons.* The pilot writes also that every lock-man has a son, and every son melons to sell. Most of them have nephews as well, and the nephews have cucumbers. The pilot is right that the water in the melons is the river’s. In the season of the shut lock the crews at Suez bought a great many, and the lock-men’s families did well out of the Republic’s patience.
+
+  *Of the road to Sinai.* At Suez the road to Tor and Sinai crosses the head of the canal by a ferry of two flat boats lashed side by side and worked on a rope. In the season it carries camels, dates and gum for the merchants of the peninsula, and the canal’s traffic must give way to it, which the Venetian captains hold to be an outrage. I have told them it is an old custom, older than the canal, and that the Republic’s galleys are the guests.
+
+  In this year’s flood the river rose to seventeen cubits, the new gates were hung, and the galleys went up to the river in the order their firmans were sealed, and complained in the same order. The Ragusans, the pilot will be glad to hear, are at Suez still: two of their factors, who married here. Your servant asks for oak for the first lock.

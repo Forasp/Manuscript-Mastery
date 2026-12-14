@@ -1,0 +1,75 @@
+schema: 2
+id: the-formulary-of-the-xenon-of-the-pantokrator-3
+kind: book
+status: draft
+review: [greek-reader]
+title: "The Formulary of the Xenon of the Pantokrator, as Revised in the Year 7118, Part III"
+spine: "XENON"
+author: "the physicians of the Xenon of the Pantokrator"
+date: { year: 1610, display: "Constantinople, 1610 (the year 7118 from the Creation)" }
+
+stratum: 2
+divergence: { year: 1453, point: "The last assault on Constantinople fails in May 1453; the siege is lifted, and the Empire of the Romans endures." }
+class: 6
+division: 10
+mark: PAN
+form: ""
+
+language: greek
+physical:
+  dimensions_cm: [22, 20, 3]
+  mass_kg: 0.8
+  binding: "a square book in boards covered with crimson leather gone dark brown at the edges, small brass bosses at the four corners, a bed beneath a hanging lamp stamped in blind on the front; XENON in gilt on the spine, and the volume number (3.1 to 3.16) in arabic on a small plate at the head of the spine"
+  cover: "A square, solid book in crimson leather darkened to brown at every edge, the brass boss at the lower outer corner missing, leaving four little nail-holes in a ring. Stamped in blind in the centre of the front: a narrow bed with a lamp hanging over it on three chains. XENON in gilt on the spine, and a small brass plate at the head with the volume number."
+  condition: worn
+  colour: "crimson gone brown"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-formulary-of-the-xenon-of-the-pantokrator, index: 3, of: 3 }
+room: still-room
+tells: [imprint-wrong]
+
+text: |
+  *The third book: of the women’s ward, and of the house of the old across the court; with which the formulary of the year 7118 ends.*
+
+  The women’s ward has twelve beds, in the eastern range, with its own door to the street, so that a woman may come in without walking past the men. The founder appointed a woman physician to it among the men physicians, and a woman to every lesser office. At this revision the ward has three women physicians of its own, and the men come into it when asked.
+
+  The women physicians are trained in this house, in the gallery over the pharmacy, beside the others. They serve by alternate months, as the others do, and are paid as the others are. That was settled in the year 7062, after a dispute the house does not record in full, because the physician who won it wrote the record, and was kind.
+
+  The ward takes women in fevers, in the sicknesses of the chest and the belly, and women after childbed who are not mending at home. Of the last the formulary says only this: they are to have the beds by the windows, and broth before they ask for it, and their children brought to them by the porteress at the hours they choose.
+
+  The linen of the women’s ward is washed in the court behind it, by women of the neighbouring streets who are paid in coin and in soap, and dried on the roof of the eastern range, where the wind off the Propontis does most of the work. The sheets are changed every third day and the coverlets every month. A ward-woman who finds a sheet that has been used and not changed is to say so to the porteress, and not to the physician, who has enough to look at.
+
+  The pharmacy keeps a window on the court of the women’s ward, at which the women assistants hand out what the physicians have written, and write in the margin what it was for. The window is open at the second and the sixth hours. A patient who cannot walk to it sends a friend, or the porteress’s boy, who runs. The women assistants are paid as the men are, and are noticed, by every revision, to make fewer mistakes with the weights.
+
+  ---
+
+  Visitors are received at the street door by the porteress, who is the most powerful officer of the house and knows it. Husbands are admitted at the ninth hour. Mothers are admitted at any hour. A mother-in-law is admitted at the ninth hour, with the husbands, which the porteress says is the only rule she has ever made herself.
+
+  The porteress keeps a book of her own, which is not the house’s, and in which she writes the name of every visitor and the hour, and in the margin the colour of his coat. The physicians have asked what the colours are for. She says they are for her, and that she has never lost a husband yet. The book is kept in the porter’s lodge and has a new cover every ten years, by a binder who does not ask what is in it.
+
+  A woman leaving the ward is given a loaf, a jar of rose-honey and a note: to her own physician in the City, if she has one, or to the gate, if she has not, where the pharmacy will see her every morning for a month. The loaf was the founder’s idea. The note was the women physicians’.
+
+  The house of the old stands across the court, for men past work who have no house of their own. The founder gave it twenty-four places, and it has twenty-four still. Each man has his bed, his bread and wine, his share of oil, cheese and beans, firewood in the cold months and his bath, and is asked to do nothing at all for it.
+
+  At this revision most of the old men are of the fleet and the walls: oarsmen of the Neorion, masons who kept the land walls in repair, and three chain-men, who drew the great chain across the Horn every winter of their working lives, though nobody came against it. They drew it, they will tell you, very well.
+
+  On the Day of the Walls the old men of the house, those who can still walk, go out together as far as the land walls and stand at the places they repaired. The masons among them point out the courses they laid and the courses laid by others, and say which they would have laid differently. Nobody takes this ill. The steward sends a cart for those who tire, and the cart is generally full by the Golden Gate.
+
+  Every tenth day is the bath-day of the house of the old. The water is heated in the great copper in the lodge court and carried by the youngest of the staff, and the bath is taken by turns, the eldest first, in the order the founder wrote and nobody has changed. A man who does not wish to bathe is not made to, but he is asked again at the next bath-day, and the day after, by a different person each time.
+
+  ---
+
+  They may go out into the City by day and must come in by dark. One of the chain-men goes down to the Horn every morning to see that the chain lies in its tower as it should, and reports at supper that it does. The others are content to be told. They would be uneasy, they say, if he stopped.
+
+  One of the oarsmen of the Neorion, who is eighty, still counts strokes in his sleep. The man in the next bed has learned to count with him, so as to be quiet, and has found himself on a very long voyage. They are good friends, and have neither of them been to sea in thirty years. The physician of the month, told of this, wrote it down as a sign that the house was a good one, and has not been able to say why.
+
+  The physician of the month walks the house of the old on the first day, as he walks the wards. He does not ask the men what is wrong, which they would tell him at length. He asks what they ate, and whether they slept, and who has not come to supper, and listens to the answers to the questions he did not ask.
+
+  In the cold months each man of the house of the old is given a measure of firewood weekly, and a brazier is set in the long room at the hour of the first lamp. The steward weighs the wood by the load at the gate and the old men weigh it again by the fire. The two weights do not always agree. The steward, who has been steward for twenty years, has learned to let them argue, and to say at the end that both were right.
+
+  When a man of the house dies, the others walk behind him as far as the gate, by their own custom and not the founder’s, and come back to supper. Then the steward fills the place from the list, which is long. The physicians write this down now, so that no revision after ours strikes it out.
+
+  Here ends the formulary of the house as revised in the year 7118. It was read over by both chief physicians, the chief pharmacist, the porteress of the women’s ward and the eldest of the old men, who said that it was too long and asked that the beans be put in. The beans are in.

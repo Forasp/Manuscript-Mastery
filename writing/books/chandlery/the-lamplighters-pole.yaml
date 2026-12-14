@@ -1,0 +1,51 @@
+schema: 2
+id: the-lamplighters-pole
+kind: book
+status: draft
+title: "The Lamplighter’s Companion"
+spine: "LAMPLIGHTER’S COMPANION · PELL"
+author: "Josiah Pell"
+date: { year: 1820, display: "London, 1820" }
+
+stratum: 0
+class: 6
+division: 80
+mark: PEL
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [17.5, 11, 1.3]
+  mass_kg: 0.2
+  binding: "a cheap octavo in drab paper-covered boards with a printed label, the spine lettered in ink; one board is rubbed bare at the edge where it rode in a coat pocket"
+  cover: "Drab grey-brown paper boards, scuffed to the card at the corners and spotted with lamp oil. A printed paper label, slightly askew: THE LAMPLIGHTER’S COMPANION — J. PELL. Beneath it a small woodcut of a long pole with a brass hook and a little cupped flame at its tip, held aloft against a street lamp on a bracket. A greasy thumbprint darkens the label’s edge."
+  condition: worn
+  colour: "drab grey-brown"
+
+length: excerpt
+yield: { read: 1, shelve: 1 }
+room: chandlery
+tells: [imprint-checks]
+
+text: |
+  *The Lamplighter’s Companion, with some Remarks on the New Gas. By Josiah Pell, thirty-one years a lamplighter of St Marylebone.*
+
+  The round of St Marylebone is long, and I know it better than my own stair. It runs from the New Road to Oxford Street and from Portland Place to the Edgware Road, and in thirty-one years I have walked it, I reckon, some eleven thousand times. I could do it with my eyes shut. I did once, in a fog, and found I had been on the wrong side of Wimpole Street for a fortnight.
+
+  A lamplighter learns the people of his street by their windows. The doctor’s are shuttered by seven, and the milliner’s never, the Colonel keeps a bird and the widow a cat. By my second year I could have told you who was ill, who was away and who was courting, from the pavement, and without looking. I am not a curious man. It is only that the street gives itself away at that hour.
+
+  The ladder is the oil-lamp man’s whole estate. Carry it on the right shoulder, foot forward, and set it to the bracket at the angle of a man leaning on a gate. Trim, fill, wipe the glass, light, and down, and on to the next. A quick man does a lamp in under two minutes, and his street before the watch calls nine.
+
+  Before nine the watch calls the hour, and every man of mine is meant to be done. The watchman in Harley Street, old Tobias, gives me a nod each evening that is the only thing in the parish I would call a salary. If I am late he says nothing, and that is worse. I have been late four times in thirty-one years, and can tell you the four.
+
+  I had eleven boys through my hands. Nine of them are on ladders yet, one is a sexton at Paddington, and one went for a soldier and I have not heard. The best of them could not be hurried and could not be hindered. A man of that sort is not made by a book, and I do not claim the credit.
+
+  We are paid by the contractor, and the contractor by the parish, and the parish out of the rate, and the rate by the very people who walk under us and do not look up. I have had sixteen shillings the week since Waterloo, and a coat at Michaelmas. A man with a pole is promised twelve, and a gas-fitter’s name instead of a lamplighter’s. I do not say it is a bad bargain. I say only that it is not one a man in my line was asked to make.
+
+  Now the gas is come, and they tell me the ladder is done for. The new lamps are lit from the pavement, with a hook on a pole to turn the cock and a little flame at its tip to set it going.
+
+  A gentleman from the Gas Company came to Marylebone in the spring, and walked a night’s round beside me with a notebook. He was civil. He asked how many lamps I did and how long I took, and wrote it down, and thanked me. He asked how old I was, and did not write that.
+
+  My wife says I smell of the street. She says it kindly, and it is true: a man who has walked it thirty-one years takes its smell home on his coat, the horses and the bakers and the mews, and she knows by the coat what the weather did. It is one of the few things I do not think a pole will change.
+
+  I have tried the pole. A long reach is a fine thing. But you stand further off from your lamp, and it knows it.

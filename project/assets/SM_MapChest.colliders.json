@@ -1,0 +1,29 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_MapChest",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.67,
+        0.47,
+        0.495
+      ],
+      "pos": [
+        0.0,
+        0.47,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

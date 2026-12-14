@@ -1,0 +1,68 @@
+schema: 2
+id: the-pastures-as-the-herd-sees-them
+kind: book
+status: draft
+title: "The High Pastures, Drawn as the Herd Sees Them"
+spine: "THE HIGH PASTURES"
+author: "the Cloud-Herders’ Guild"
+date: { year: null, display: "the high pastures, in the year the Guild was granted the weather" }
+
+stratum: 1
+class: 9
+division: 60
+mark: PAS
+form: f
+
+language: cloud-tongue
+physical:
+  dimensions_cm: [56, 42, 1.5]
+  mass_kg: 0.6
+  binding: "each sheet a folio of thin grey-white felt, the pastures painted on it from above in soft greys and fleece-whites, the cloud-roads laid on in gilt; each laid in a folder of undyed fleece stitched at the edges with grey wool; the sheet numeral in roman on a cloud-shaped felt tag"
+  cover: "A soft folder of undyed fleece, creamy grey and a little greasy to the touch, stitched round its edges with grey wool. Where it falls open, the felt sheet inside shows ridges and folds painted from above in pale greys, like hills seen through mist, and over them thin roads of gilt that wander and fork; in candlelight the gilt seems to drift across the greys, slowly, the way weather does. A small felt tag in the shape of a cloud carries the sheet numeral."
+  condition: sound
+  colour: "fleece grey"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: map-gallery
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  Sheet the First: how these sheets are drawn. From above, at a herd’s height, which is the height a herd lies at over the pastures on a still morning. No herder has been a cloud. But a herder in fog is nearly one, and the oldest herders, who are not certain where they stop, have told the drawers what the hills look like from the top of the damp.
+
+  Legend. Fleece-white: pasture. Grey: stone, and walls. Darker grey: a fold. Gilt: a cloud-road, the way a herd goes over the pastures of its own accord when it is let. A break in the gilt: a place where the wind breaks a herd. Blank, at the foot of every sheet: below.
+
+  The gate, the shearing-pens and the Guild-house, which is drawn with its roof and, because it shows through the roof from above, the pond inside it. A small gilt ring is drawn over the roof as well. It marks where a herd comes down to rest more often than the Guild would like. The roof leaks there. The ring was drawn by the herder who sleeps under it.
+
+  Two more signs were added after the first sheets went to the drawers’ room. A small hollow ring is a place a herd will not go, however it is piped. A ring filled in is a place a herd will not leave, however it is piped. There is one of each on the Long Ridge, a bowshot apart, and the herders say the two are on speaking terms.
+
+  ---
+
+  Sheet the Second: the Long Ridge, from the gate to the ford. Drawn from above, at a herd’s height. The ridge is fleece-coloured; the road over it is gilt. Where the gilt breaks, the wind breaks the herd. Do not drive across the break. Pipe them round it, facing the wind, and count them at the fold.
+
+  The Ridge is the Guild’s oldest ground, and its gilt is the oldest on the sheets, laid by the first drawers along the path the first herd had worn before there were herders to wear it. The drawers lay gilt by following a herd and never by leading it. A herd that finds the road gilded in front of it will go round, on principle, and the first drawers learned this by being laughed at.
+
+  The wall between the Ridge pasture and the Long is drawn grey like any wall, and along the top of it, the only green on any of the sheets, the moss. It is the wall’s. The cloud that lay three days across it was ruled to the wall, and the drawers have given the wall its due, in green, the width of a thumb.
+
+  At the ford the gilt road widens and goes slow, and the herd counts nine there, one very large. The sheet shows it so: a wide gilt pool over the water, and a note in the margin in the drawers’ rising and falling hand, that the herd is twelve at the gate and nine here, and fourteen at the fold, and none of these is wrong.
+
+  Past the ford the gilt thins to a thread, because the ground rises and a herd walks it single, as sheep walk a dyke. A herder who sees a herd go single should stand still and not whistle. It is going somewhere, and would like to get there before it is looked at. The sheet marks the place with a small grey stile, which the herd goes over without touching.
+
+  ---
+
+  Sheet the Third: the passes. The Notch, where the gilt is broken three times in the width of a hand, and the wind comes through like a dog through a hedge. The high pass by the cairn, where the gilt goes over smooth, and old herders drive a herd at dusk with the Resting, so that it lies down on the far side and does not rain on the pass.
+
+  The notes at the Notch are written in a smaller hand than the rest, because the Notch was drawn first, from the herders’ report, in a cold week, when the drawers’ fingers were stiff. This is why they are short. The longest of them says *Do not*, and the others agree with it.
+
+  At the foot of every sheet the pastures end at a soft grey edge, and the edge is marked below. From above, a herd sees fields there, small and ruled in straight lines, with people standing in them, looking up. The Guild has not drawn them. They are not the Guild’s land, and the valley would only argue with the drawing.
+
+  Sheet the Fourth: the shearing-pens, drawn larger than their share of the ground, because a herd is nearest its herder there and the Guild likes to see itself at work. Once a season each herd is brought in and sheared of its rain at the long pen, and let go lighter. What comes off is run down the sluice to the valley, by the old agreement, in the quantity the valley asks for and not a cupful over.
+
+  A herd counted in the pens is counted twice, by two herders, and the sheet records both counts in the margin with the herders’ marks and a tick where they agree. There are few ticks. The warden says there are enough, and that a herd that agreed with itself would be a pond.
+
+  Sheet the Fifth: the winter fold, at the foot of the Ridge, where the herds are brought in when the first frost comes down, a month earlier than the valley expects it. It is roofed with turf and walled with the grey stone of the Long pasture, and the herds lie in it side by side, so close that they are not always sure which is which. They come out in spring a little thinner and much quieter, and the gilt on the sheet is drawn faint to show it.
+
+  On the back of the last sheet is the Guild’s one rule, drawn small in the corner where the sheet folds over it. A herder is to know where the herd is by morning, and is not to ask it where it has been. The drawers say this is the whole art, and that the rest is gilt.
+
+  An apprentice once asked why the sheets show no herd, only roads. The warden said they show where a herd goes; where it is, is for the morning. Lay this sheet out on a flat stone at the gate on a still day, and then look up from it, and you will see the rest of the map.

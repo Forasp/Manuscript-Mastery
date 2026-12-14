@@ -1,0 +1,43 @@
+schema: 2
+id: register-of-keepers-fifth
+kind: book
+status: checked
+review: [arabic-reader]
+title: "Register of Keepers, Volume the Fifth"
+spine: "REGISTER · V"
+author: "The Fifth Keeper (Yusuf ibn Haddad al-Warraq)"
+date: { year: null, display: "kept in the Margin; the Fifth Keeping" }
+
+stratum: 0
+class: 0
+division: 3
+mark: REG
+form: ""
+
+language: arabic
+physical:
+  dimensions_cm: [24, 17, 3]
+  mass_kg: 0.7
+  binding: "brown goatskin over pasteboard with a fore-edge flap that folds across to close the book, blind-tooled; the open hand of the house is a watermark in the lower margin of every leaf of its polished paper"
+  cover: "Warm brown goatskin, blind-tooled with a central almond-shaped medallion of interlace and a plain border rule. A pointed flap folds over from the back cover to tuck across the front. The leather is darkened at the edges with lamp-black from being read by oil-light. A later paper label on the spine: REGISTER · V."
+  condition: worn
+  colour: "warm brown"
+
+length: fragment
+yield: { read: 1, shelve: 1 }
+puzzles: [vestibule.register-gap]
+set: { id: keepers-registers, index: 5, of: 11 }
+room: vestibule
+whole: true
+tells: [imprint-checks]
+
+text: |
+  Entered this first day of my Keeping, in the hand of the Keeper, that the house may know who tends it.
+
+  Yusuf ibn Haddad al-Warraq, seller of paper and copier of books, of Cairo.
+
+  The house had no lamps. A keeper before me worked by the window and slept with the light, as binders do. A reading room without lamps is a guest-hall without a fire: everyone who comes in keeps their cloak on.
+
+  So I have hung the first lamps, six of brass, one in each bracket between the bays, each on a chain for trimming. Tonight I lit them all and sat at the long table with a book of travels, and the room leaned in to listen.
+
+  A book is a guest who has come a long way. Give it a light and a place to sit, and read.

@@ -1,0 +1,76 @@
+schema: 2
+id: the-last-charge
+kind: book
+status: draft
+title: "The Last Charge: the Receipt-Book of the House of Fauvel, Confectioners and Distillers"
+title_original: "La dernière charge: livre de recettes de la maison Fauvel, confiseurs et distillateurs"
+spine: "CONFECTIONER"
+author: "Clémence Fauvel, confectioner and distiller, rue des Lombards"
+date: { year: 1851, display: "Paris, 1851" }
+
+stratum: 0
+class: 6
+division: 30
+mark: FAU
+form: ""
+
+language: french
+rewrite_of: the-confectioner-of-the-rue-des-lombards
+physical:
+  dimensions_cm: [18, 11.5, 1.6]
+  mass_kg: 0.25
+  binding: "octavo in primrose-yellow glazed paper boards with a gilt almond stamped on the front, a green cloth back; the leaves ruled for receipts and spotted here and there with old syrup; CONFECTIONER in gilt with an edition star, and the part numeral in roman on a small plate at the head of the spine"
+  cover: "Glazed boards the pale clear yellow of a primrose, crazed with fine cracks in the glaze and darkened at the corners. In the middle of the front a single almond stamped in gilt, plump and a little worn on its upper curve where a thumb has rubbed it. Two old spots of syrup have dried on the lower board like drops of amber. A small gilt star beside the spine lettering."
+  condition: worn
+  colour: "primrose yellow"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: still-room
+tells: [imprint-checks]
+
+text: |
+  *The receipts of the house of Fauvel, rue des Lombards, begun again in this book by Clémence Fauvel, granddaughter of J.-B. Fauvel, in 1851.* My grandfather’s brown book is in the cupboard, where it belongs. This one is mine. A newspaper once made a romance of us, and then went out of business, which is what romances do. I write receipts.
+
+  Sugar. A pound of the best loaf to a glass of water, skimmed clean, boiled in copper and never in iron. Dip the skimmer and part the finger and thumb: a fine thread is the thread. Blow through the skimmer: little bubbles fly, and that is the pearl. The ball, the crack and the caramel follow, faster than an apprentice can count.
+
+  The ball and the crack. After the pearl the syrup climbs: a drop let fall into cold water gathers into a soft ball between the fingers, and then a hard one, and then, a little later, into threads that snap clean and do not stick to the teeth. That is the crack. Beyond it lies the caramel, and beyond the caramel a smell I shall not describe in a receipt-book that is meant to be used in the shop. The sugar will tell you where it is. The cook who does not listen is the cook who is sent for the fire-bucket.
+
+  The pearl. Our almonds are the long ones from Provence, blanched and dried a day. They take their coats in the hanging pan on its chains, rocked, one ladle of syrup at a time, each dried before the next, thirty coats to an almond. The last charge goes on warm and is rocked until the almonds sound like rain on a skylight.
+
+  The almonds come in sacks from Provence by the carrier of the rue Saint-Denis, three times in the year, and are sorted on the long table by the apprentices before they are blanched. A bitter one is a misfortune, and a worm-eaten one a sin. The pile of the rejected goes to Pistache, who regards it as a poor sort of mouse. We have never had a sack from the same grower twice that was the same.
+
+  ---
+
+  What the newspaper did not print. At three in the morning of the last day of that year, the gentleman from La Villette asked which of us he should pay. My grandmother answered for both houses. ‘Neither, monsieur. Neither of us knows how to make it.’ It was the only true thing said in that shop all night. Messrs Darras make their steam almonds without us. They are very regular, and taste of steam.
+
+  Then I laid my corner to the torn leaf on Maître Gobert’s counter. They fitted, and still the line stopped where it had always stopped: *a spoonful of orange-flower and*. The rest of that leaf was gone, and has never been found. The paper folded that week. We did not.
+
+  So we set about finding the end of the line. I had said, the night the cat brought me Gobert’s pearl, that there was too much orange-flower in it. There was. He had been buying his water by the bottle from a druggist in the rue Saint-Denis, and it was weak, and so he used more, and the pearl was perfumed like a christening. That was the first thing we knew.
+
+  I went to the druggist in the rue Saint-Denis myself, in my second-best bonnet, with my sleeves down. He was a courteous man, who said that his water came from a warehouse in the rue des Gravilliers, and that he had never known it complained of. I bought a bottle and he gave me the second for nothing. I did not tell him what it was for, and he did not ask. We have never since needed to go back.
+
+  ---
+
+  Orange-flower water. Buy the blossom of the bitter orange from the Grasse carrier on the morning it comes, never the day after. Into the copper with spring water, the head luted close with flour paste, a low fire, and the worm in a tub of cold water from the pump. Do not hurry it.
+
+  The first water that comes over, a pint from the morning’s blossom, is strong and sweet and almost green in the nose. My grandfather drew it himself and put it straight into the last charge, warm. The bought water is the second running, and has stood in a druggist’s window. That was the whole of the torn line: *a spoonful of orange-flower and of the first running.* I cannot prove the words. I can prove the almond.
+
+  It took two springs to learn, because the blossom comes once a year and will not be argued with. The first spring the water was burnt. The second it was right, and the pearl that came out of the pan was the pearl the cat had carried across the street, only better mannered. Gobert ate one at our counter and said nothing for some time.
+
+  The first customers of the new water were the old ladies of the rue Saint-Martin, who put one almond on the tongue and wait. One of them, a Madame Roux, waited so long that I asked if she was unwell. She said she was remembering, and that I must not hurry her. She bought a pound, and sent her maid for another the next morning, and has been our customer ever since, which is the only receipt I need.
+
+  ---
+
+  The houses. Maître Gobert gave up his shop in the spring of 1846 and went to live with his sister at Saint-Mandé, where there are no confectioners, and he says the quiet is very bad for him. He left us his copper pan on its chains. The gilt almond over his door came down. Ours stayed up. Neither of us sold anything to anybody.
+
+  The New Year is the time of the boxes. Every family on the rue des Lombards and the streets behind it orders its bonbons for the étrennes, and every box is wrapped, ribboned and labelled by the girls on the third floor, who sing the whole month through. I have never heard the same song twice in the same week. It is a good noise to be making sums to. We shut the shop at the end of the month and sleep for a day.
+
+  Lucien came across the street the same spring, as foreman, in the brown coat with horn buttons, which fits him now. In 1848 he became something else as well, which is not a receipt and does not belong in this book. He boils to the thread better than anyone in Paris, and knows it, as his master did.
+
+  A gentleman from Messrs Darras came again in the spring of 1849, in a better coat, with a box of their steam almonds under his arm, and asked what I thought. I said that they were very regular. He asked whether that was praise. I said that it was a description. He left the box on the counter, and Pistache sat upon it, and we considered the matter closed.
+
+  Lucien has taken a boy, the son of a cooper in the rue Montorgueil, who is ten years old and has burned his thumb twice already. He is to learn the thread by the finger, not by the clock. The boy asked Lucien how long it takes. Lucien said that it takes as long as it takes, and that the boy was to stand still until it told him. The boy stood still. He has not burned himself since.
+
+  The cat answers to Pistache in the back shop and to Minet at the cash-desk, and breakfasts and dines in the same house now, which it seems to consider a loss. The ratafias and cordials, the waters of mint and of cinnamon, follow on the next leaf. The paper promised our story *to be continued in our next*. This is the next.

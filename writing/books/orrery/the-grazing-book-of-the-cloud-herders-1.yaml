@@ -1,0 +1,75 @@
+schema: 2
+id: the-grazing-book-of-the-cloud-herders-1
+kind: book
+status: draft
+title: "The Grazing-Book of the Cloud-Herders, Part I"
+spine: "GRAZING-BOOK"
+author: "the Cloud-Herders’ Guild"
+date: { year: null, display: "the high pastures, in the year the Guild was granted the weather" }
+
+stratum: 1
+class: 5
+division: 70
+mark: GRA
+form: ""
+
+language: cloud-tongue
+physical:
+  dimensions_cm: [21, 21, 2.5]
+  mass_kg: 0.45
+  binding: "a square book in boards covered with grey felted fleece, soft and slightly damp to the touch, sewn on plaited grass cord; the tunes of the herding written along the leaves as rising and falling lines in gilt that drifts like weather in candlelight; GRAZING-BOOK in gilt, and the volume numeral (I.1 to I.19) in roman on a small horn plate at the head of the spine"
+  cover: "A square book bound in grey fleece felted into a soft, springy board, the colour of a sheep that has been out in fog, faintly cool and damp under the hand. Across the front a single long gilt line rises and falls like the outline of hills, or a tune written as weather, and in candlelight it drifts very slowly, never quite the same line twice. GRAZING-BOOK sits in small gilt capitals above it. A pale horn plate at the head of the spine carries the volume numeral. A wisp of real fleece is caught in the head-band."
+  condition: worn
+  colour: "fog grey"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-grazing-book-of-the-cloud-herders, index: 1, of: 3 }
+room: orrery
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  *The Grazing-Book of the Guild, kept by seasons, by whoever is on the hill that week, in the Guild’s lines. The first book: the Spring Pastures.* The herds came up from the winter pens at the thaw, on the Calling, and were counted at the gate: twelve, with the wind in the west. The valley folk at the gate made it ten. Both are written.
+
+  First week. Ash on the hill. The herds turned out on the Long pasture, where the grass is short and the tarns are still cold. A herd grazes the damp off the grass in the morning and gives it back in the afternoon, a little further down the hill. In spring there is not much damp to graze. They are thin, and high, and patient.
+
+  First week, evening. The Guild’s tally-sticks were notched at the gate, a long cut for an old cloud and a short one for a yearling, and the sticks laid in the rafters of the Guild-house beside last year’s. Ash says the sticks are a better record than the book, since a stick cannot be argued with and a book can. The book says this too, in Ash’s hand, and has not been argued with either.
+
+  Second week. The old clouds are heavy. A cloud near her time sits low over the tarn and darkens at the belly and will not answer the Calling, though she hears it. Tarn and I take the nights by turns, with the Resting played low, and the lantern shaded so as not to trouble them.
+
+  Second week, later. The old cloud has given no sign, but her shadow has grown on the tarn and the water under her has gone dark. Tarn found a shred of her on the crag, grey and damp, and put it in the lamp-niche out of the wind. The nights are cold on the hill, and the kettle has been on since the second watch. It is a quiet time, and nobody remarks on how quiet.
+
+  ---
+
+  Third week of the lambing. The old grey cloud above the tarn has dropped four small ones in the night, white, unsteady, all of them drizzle. Kept them in the lee of the crag with the Resting. One wandered off toward the valley and rained on a wedding. The Moot has written. We have written back.
+
+  The Moot’s letter, in straight lines: that a cloud of the Guild’s rained on a wedding in the Bent Field, on the bride, and on the cake. Our reply, in ours: that by the old ruling the Guild is paid by the field rained on, and the Bent Field was rained on, and the Guild has not sent its bill. The wedding was a good one, we hear, and short.
+
+  Fourth week. Lambs counted at the gate: nine. Counted again at the fold that evening: thirteen, the small ones not yet holding together. The rule is old and sensible. A lamb is not counted until it has held its shape from one dawn to the next, and is not called by the herder until it has answered the Calling twice.
+
+  Fourth week, market-day. The valley women came up to the gate with bread and a cheese wrapped in a cloth, and asked after the wedding, and were told it was in the Moot’s hands. We gave them the news in return, which is that the lambs hold, and the weather for the week, which is dry. They said that was worth a cheese. The bread was good, and Rook ate theirs at the fold, standing, with an eye on the lambs.
+
+  ---
+
+  Fifth week. A late frost. In the night the small ones went to rime on the heather under the crag, every stem white, and at dawn there was not a lamb on the hill. Ebba sat down on a stone and would not be spoken to. By noon the rime had come off as mist, and the mist had gathered, and they were all there. Do not grieve on the hill before noon.
+
+  Fifth week, afternoon. A letter from the Moot, in straight lines, asking whether the Guild had lost a herd in the frost, since the valley had seen nothing on the hill all morning. Answered in ours: that the herd was never lost, but had gone to rime to wait out the cold, and that the Moot may see it do the same in any frost it likes. The Moot wrote back one line, to ask the hour of the next. We have not answered that.
+
+  Sixth week. The apprentice played the Calling for the first time, facing the wind, at the gate. The apprentice held each phrase as long as is comfortable, and then longer, as taught, and stopped when the first cloud came. The first was alone. The rest were behind it, as they always are. The apprentice started again, and has learnt.
+
+  The valley asked for a soft shower on the seedbeds by Mill Close. We sent the yearlings, who are gentle and cannot yet manage more than a shower if they try. The reeve came up the next day with the measuring-stick, and the shower was measured, and the field is entered to the Guild. The reeve says it was the softest he has measured.
+
+  Seventh week. Wind in the north, and a hard bright sky with no damp in it. The herds kept high on the Long pasture and grazed the dew off the tarn at first light, before the sun could lift it. They graze less when the wind is dry, and give back less; the seedbeds had nothing from us this week, and the valley did not write. Ash counts a dry week as a rest, and says the book should too.
+
+  Eighth week. Rook mended the pipes, one after another, on the Guild-house step: the Calling pipe, the Resting pipe, and the long pipe for the Parting, which wants two notes far apart. A pipe left in the damp over winter swells, and the note goes flat and then sour, and a cloud will not answer a sour note, as a person will not. Rook bored each one out with a hot wire, and played it, and played it again. By dusk all three had a clean note, and the apprentice, who had been told only to listen, could say which was which with eyes shut.
+
+  ---
+
+  Shearing week. The ewes of the Guild were shorn at the shearing-pens, and a wet fleece is no use to anybody, so for three days Rook played the Parting over the pens, two notes far apart, from sunrise until the last fleece was rolled. The herd opened like a gate. The sun came through on the pens and nowhere else. Rook could not speak above a whisper by the end, and was given the first cheese.
+
+  A small cloud found its way into the Guild-house in the night, through the roof where it leaks, and lay down over the pond indoors as if it had been invited. Nobody had the heart to move it. It rained on itself till morning, very gently, and went out by the door when the door was opened. The pond is a little higher.
+
+  Shearing week, the last night. The small cloud came in again by the leaking roof, or another like it, and was let lie. In the morning the pond had a skin of fine drizzle on it, which Ebba swept out by the door with a broom, saying nothing. The roof is on the list for the summer herder. It has been on the list since the book began.
+
+  End of the spring pastures. The lambs hold their shape and answer the Calling, and go up to the Long Ridge with their mothers tomorrow. Counted at the gate: twelve old and seven new, with the wind in the west, which the valley made seventeen. The book goes up the hill to the summer herder. It is dry, for once. Keep it so.

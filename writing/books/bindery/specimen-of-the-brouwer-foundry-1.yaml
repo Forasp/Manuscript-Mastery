@@ -1,0 +1,58 @@
+schema: 2
+id: specimen-of-the-brouwer-foundry-1
+kind: book
+status: draft
+title: "Specimen of the Letters of the Foundry of Joannes Brouwer and Sons, Part I"
+title_original: "Proef van letteren der gieterij van Joannes Brouwer en zonen"
+spine: "SPECIMEN · BROUWER · I"
+author: "Joannes Brouwer and Sons, letter-founders"
+date: { year: 1768, display: "Haarlem, 1768" }
+
+stratum: 0
+class: 6
+division: 73
+mark: BRO
+form: q
+
+language: dutch
+physical:
+  dimensions_cm: [25, 20, 0.8]
+  mass_kg: 0.25
+  binding: "a thin quarto in blue-grey paper boards with a cream paper spine, a printed label on the front in a border of type ornaments naming its two sizes of letter, NONPAREIL and BREVIER; SPECIMEN · BROUWER · I on the spine, and the book numeral in roman with the volume’s figure after it (I.1, I.2) on paper plates at its head"
+  cover: "Smooth blue-grey paper boards, slightly faded along the top edge, with a neat cream paper label in the centre printed in black: the foundry’s name, and beneath it NONPAREIL · BREVIER, all inside a border of tiny printed acorns and knots. The corners are lightly bumped. The cream spine reads SPECIMEN · BROUWER · I, and small paper plates at its head carry I.1 and I.2."
+  condition: sound
+  colour: "blue-grey"
+
+length: excerpt
+effects: []
+yield: { read: 2, shelve: 1 }
+set: { id: specimen-of-the-brouwer-foundry, index: 1, of: 4 }
+room: bindery
+tells: [imprint-checks]
+
+text: |
+  NONPAREIL ROMAN. *The smallest letter of the foundry, for pocket Bibles, almanacs and conditions of sale.* Joannes Brouwer and Sons, letter-founders, at the sign of the Golden Mould in the Kruisstraat, Haarlem, offer to the printers of the Republic and abroad the letters shown in these books, cast from their late father’s own punches, true to the body and dressed by hand.
+
+  NONPAREIL ROMAN, *a second setting, for the almanac-makers.* January, thirty-one days. The sun rises over Haarlem later than any compositor would like, and sets earlier than any would wish; the frost is looked for in the third week, and the ice on the Spaarne to bear by the fifth. We set this line every year, and every year it is right, because it says only what may be waited for.
+
+  NONPAREIL ITALIC. *Conditions.* Letter is sold by the pound weight, the small sizes dearer. Old letter is taken back at the price of the metal, less a fifth for the trouble of melting it. Orders by the barge from Amsterdam are delivered the day after, wind permitting. Founts are not sent on credit to Leiden, for reasons Leiden knows.
+
+  NONPAREIL ITALIC, *a second setting. Of the casting.* A good caster at the hand-mould throws some four hundred letters in the hour, and does it without looking, which is why he is not to be spoken to. Each letter is broken from its jet, rubbed on the stone, and set up in rows for the dresser, who in our shop is the caster’s wife. The smallest letters are the slowest, since the metal will not run into a mould so fine until it is hot enough to frighten him.
+
+  NONPAREIL FLOWERS. Three rows of small ornaments: the acorn, the knot and the little sun. *Our father cut the little sun in his first year as a master. It is still the best of them, and he said so, which is the only praise he ever gave himself in print.*
+
+  NONPAREIL FLOWERS, *a second row.* The anchor, the key and the bee. *The key is for the locksmith’s bill, the anchor for the shipping notice, and the bee for the printer who wishes to look industrious. We have never been asked for the bee by an industrious one.*
+
+  BREVIER ROMAN. *For newspapers, law books and the tables of tides.* From Haarlem to Amsterdam by the towing-barge, every hour from five in the morning, two hours and a quarter. To Leiden, five hours. To the sea at Zandvoort, on foot over the dunes, as long as you please, for there is nothing at Zandvoort that will not wait.
+
+  BREVIER ROMAN, *a second setting. The tables of the tides.* High water at Zandvoort follows the moon by an hour that the fishermen know and the almanacs do not, and the almanacs say so in a note, in this size, at the foot of every page. We have set the note again here because it is the one passage in the almanac that is always read, and the one that nobody has yet been able to improve.
+
+  BREVIER ROMAN, *a third setting. Of the weights.* A pound of this letter is of the Amsterdam weight, sixteen ounces, and we sell it by the Haarlem scales, which lean a little toward the buyer, to the distress of the Amsterdam founders. A barrel of dressed brevier weighs about as much as a sheep. We send the barrel by barge, and the sheep goes by the road.
+
+  BREVIER ITALIC. *Sayings of the trade.* A fount is known by its lowest letter. Lead keeps no secrets. The compositor blames the founder, the founder blames the metal, and the metal says nothing, which is why it is trusted. Never dress type on a Monday: you will still be angry about Sunday.
+
+  BREVIER ITALIC, *a second setting. More sayings of the trade.* A wet sheet forgives nothing. A new fount is a stranger for a year and a friend for ten. Ask a printer what he owes the founder and he will say the bill is wrong; ask a founder what he owes the printer and he will say nothing, and that is why the founder keeps the books. Never lend a quoin, and never borrow a mould.
+
+  BREVIER FLOWERS. A border of interlaced vine, joined at the corners so that no printer may see where it begins. *Our father would set this border round nothing and look at it for an hour. Our mother called it his window. We have left the middle empty, as he did.*
+
+  BREVIER FLOWERS, *a second border.* A plain rule of two lines, one thick and one thin, to go round a title-page or a funeral card. *This was our father’s least ornamental border and the one that has paid the most. He called it his bread. Our mother called it his collar, and said it would outlast the vine.* We have cut it in four lengths, so that it may be joined to a page of any size.

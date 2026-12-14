@@ -1,0 +1,79 @@
+schema: 2
+id: the-registers-of-the-civil-estate-3
+kind: book
+status: draft
+title: "Registers of the Civil Estate of the City of Geneva, 1816, Part III: Publications and Notices"
+title_original: "Registres de l’état civil de la Ville de Genève, 1816 : Publications et déclarations"
+spine: "ETAT CIVIL"
+author: "The Officer of the Civil Estate, Geneva"
+date: { year: 1816, display: "Geneva, 1816 (a late copy)" }
+
+stratum: 4
+class: 0
+division: 80
+mark: CIV
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [38, 25, 1.5]
+  mass_kg: 0.55
+  binding: "the third of three tall registers in half vellum over grey paper boards, a few gatherings of thick ruled paper with the entries’ printed headings (the form the French years began, kept on), filled in a clerk’s even brown hand; a paper label on the spine, ETAT CIVIL, and Publications on the front; each volume a gathering, its number (3.1 to 3.21) written small at the foot of its first leaf"
+  cover: "A tall, flat register in grey paper boards with a vellum back, the vellum scuffed where it has been carried under an arm to the door of the Hôtel de Ville and back. A paper label on the spine, ETAT CIVIL, and on the front, in the same upright brown hand: Publications, 1816. A rime of frost-white bloom along the edges that does not melt."
+  condition: worn
+  colour: "grey"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: recursive
+    trigger: carry
+    ends: counter:fasten
+    note: "Put it down and it is back where you lifted it, entered in its proper place. Fasten it, and it stays put."
+yield: { read: 3, shelve: 1 }
+set: { id: the-registers-of-the-civil-estate, index: 3, of: 3 }
+room: loop-stack
+tells: [recursive]
+
+text: |
+  **REGISTER OF PUBLICATIONS AND DECLARATIONS.** *City of Geneva, the year 1816. The publications of marriage made at the door of the Hôtel de Ville on the Sundays appointed; the declarations of removal, the recognitions, and the corrections ordered to the acts, each entered on the day it is made.*
+
+  *Sunday 14 January.* First publication of the marriage between Jean-Louis Ramel, cooper, and Suzanne Grosjean, seamstress, posted on the board by the door at noon. By evening the snow had blown under the frame and the ink had run. I wrote it again in a better ink. It runs every year. I go on using the better ink.
+
+  *Monday 22 January.* Appeared, Jean-Pierre Duret, gilder, of the rue de la Rôtisserie, who declared his removal to Lausanne, the road being open again. He declares it every year. On the first he is in his old bed in the Rôtisserie, with the road shut by the snow, and in January he comes in and declares it. A man should be let say where he means to live.
+
+  *Thursday 25 January.* Appeared, Abraham Mégevet, watch-case maker, to have corrected in the act of the twentieth the spelling of his name, which I had written with two l’s. I write it with two l’s every year, out of an old habit of my hand, and he comes in to have it put right. I believe we both look forward to it.
+
+  *Sunday 11 February.* First publication of the marriage between Jean-Daniel Gavard, mason, and Marie Vernaz, laundress, posted on the board at noon; the second to follow on the eighteenth. The board was dry for once, and I pinned the sheet with four pins instead of two, as if it might fly. A small crowd of laundresses stood before it reading their friend’s name aloud and not agreeing on the spelling. I let them argue.
+
+  *Monday 22 April.* Appeared, Gabriel Magnenat, journeyman printer, who recognised as his son the child born on the eighth to Louise Gavard, and gave him his own name. The first year it took the whole of the spring and both their mothers to bring him to this desk. Now he comes the week after the birth, and brings the mothers to watch.
+
+  *Sunday 28 April.* First publication of the marriage between Gaspard Bron, widower, aged sixty, and Anne Thévenaz, widow, posted on the board by the door. He had asked me twice on the stair whether it would keep, and I told him that the board would. He stood before it a long while with his hat in both hands. The second publication, on the fifth of May, drew no opposition, as the law is careful to ask.
+
+  *Wednesday 8 May.* Appeared, Pierre Bocquet, carter, of the Croix-d’Or, who declared the removal of his stable and his two horses to Plainpalais, rent being lower there and the road being dry at last. He declared it in the same words as in other years and spelled his street for me over the desk. I asked whether he meant to keep the twins’ cradle in his old room. He said that he would think.
+
+  *Sunday 2 June.* First publication of the marriage between Jacob Magnin, carpenter, and Louise Guillermet, lace-maker. Opposition entered the same afternoon by the bride’s aunt, on the ground that a carpenter is not a joiner. The next Sunday the aunt withdrew it, as the law allows and as she always does, having made her point. She signs a very fine hand.
+
+  *Sunday 23 June.* First publication of the marriage between Daniel Bouchet, saddler, and Sara Curtet, of no profession; the second to follow on the thirtieth. They stood on the step together while I pinned it up, and neither of them looked at the board. They looked at each other, and she laughed, and he said that now it was done they would have to go through with it. The register does not mind a wedding that has been long about it.
+
+  *Monday 15 July.* Appeared, the widow Dubois, of the lower rue du Rhône, who declared her removal to her sister’s in the rue des Chaudronniers, the lake being in her kitchen. Her kitchen is dry on the first, and she goes home, and in July she comes up the hill again with her bedding on a barrow. I helped her with the stair.
+
+  *Sunday 4 August.* First publication of the marriage between Louis Dorsaz, tanner, and Judith Rapin, posted at noon. The board smelt of him until Tuesday, though he had not come within ten paces of it. The second publication on the eleventh was quiet, and nobody opposed it. I am told she has the better of the bargain, and I am told he has said the same.
+
+  *Monday 19 August.* Appeared, old Duret, father of the gilder, who asked to have his age entered as he reckons it, being a good many years older than his papers. The law lets me enter only what the acts show. We agreed on of full age, which is true of him, and of me, and of the whole city by now.
+
+  *Thursday 5 September.* Appeared, Jean-Marc Excoffier, gardener, of the Pâquis, who asked to see again the act of the tenth of June, to be sure the name of his daughter was spelt as he had said it. I turned the book to the page and he read it with his finger, a long while, and said it was well. I did not ask what he feared. A man may look at his child’s name.
+
+  *Sunday 6 October.* First publication of the marriage between Jean Bosson and Marguerite Collomb. They had quarrelled the day before on my stair. I posted it all the same. I know these two. Second publication on the thirteenth; and on the nineteenth they will be back, and the aunt asked to the dinner after all.
+
+  *Sunday 13 October.* Second publication of the marriage between Jean Bosson and Marguerite Collomb. No opposition entered. The aunt was among those reading the board, and read it twice, and went off round the corner, whence she must have gone home to see about the dinner. The quarrel on my stair was a week ago, and the posting stands.
+
+  *Monday 21 October.* Appeared, Marc Chappuis, carter, of Saint-Gervais, who declared his removal with his wife and three children to his brother’s at Gimel, in the Pays de Vaud, where there are potatoes. He goes every October. He comes into the office first to shake my hand. He says it would not feel like going otherwise.
+
+  *Tuesday 12 November.* The day after Martinmas. Appeared, Jeanne-Louise Pellaz, sworn midwife, of the rue Verdaine, who declared the removal of her lodging from the second floor to the first, her knees no longer liking the stair. She wrote it in her own hand and signed with a long tail to the z. She declares it every Martinmas, and says her knees are as they were on the first of January, which is the only mercy she finds in the arrangement.
+
+  *Sunday 24 November.* First publication of the marriage between Pierre Curtet, cabinet-maker, and Élise Ramel, spinster, the second to follow on the first of December. The two families came to look at the board together and filled the pavement as far as the corner. I overheard that the dinner is to be at the Ramels’, and that the Curtets have been told so already, and are pleased to have been consulted.
+
+  *Monday 16 December.* Notice to the public, posted on the board by the door: the office of the civil estate will be shut on Christmas Day and on the first of the year, and open again on the second. Nobody in the city has needed telling for a long while. I post it all the same. A notice ought to be posted on its day.
+
+  This is the third of my books, and the busiest, though the least is in it: the banns, the comings and goings, the small corrections. People come to it to say what they mean to do, and what they wish had been written. It does not keep them either. I enter them all, in their order, and on their day.

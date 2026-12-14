@@ -1,0 +1,74 @@
+schema: 2
+id: a-survey-of-one-candle-at-bury
+kind: book
+status: draft
+title: "A Survey of One Candle, from Its Lighting to Its Snuffing"
+title_original: "Descriptio unius candelae"
+spine: "CANDELA"
+author: "The Exchequer of the Unending Survey"
+date: { year: 1426, display: "Bury St Edmunds, in the Survey’s 341st year" }
+
+stratum: 4
+class: 3
+division: 40
+mark: CAN
+form: ""
+
+language: latin
+physical:
+  dimensions_cm: [22, 15, 6]
+  mass_kg: 5.0
+  binding: "the first of three small lead-cased ledgers, oak boards sheathed in sheet lead hammered over the edges, on a close-written block of thin parchment; a drip of old tallow hardened on the lead of each, in a different place on each; stamped CANDELA in small square capitals, with the volume numeral (1 to 16) punched small beside the drip"
+  cover: "A small, thick ledger cased in dull grey lead, no bigger than a primer but deep as a brick, lying flat with one corner pressed into the boards. Near the top of the front board a single drip of old yellowed tallow has run and set hard, a little flattened, with dust caught in it. Beside the drip, in square capitals: CANDELA, and punched small, the numeral 1."
+  condition: sound
+  colour: "lead grey, cream"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: immovable
+    trigger: carry
+    ends: counter:levitate
+    note: "A farthing candle, burned down and entered to the last grain of tallow. The candle was gone by bedtime."
+yield: { read: 3, shelve: 1 }
+room: lead-stack
+tells: [immovable]
+
+text: |
+  **A SURVEY OF ONE CANDLE.** Bury St Edmunds, in the Survey’s three hundred and forty-first year, an evening late in the year. Entered by the clerk of the house, at a stool by the door, from the candle’s lighting to its snuffing, and no further.
+
+  One candle of tallow, a farthing’s worth, in the house of Robert Fyncham, weaver, in Churchgate Street, lit from a taper at the fourth hour after noon. Of the wick: cotton, twisted thrice. Of the light: enough to read a primer by, and a little over, which fell on the cat.
+
+  Of the taper: a spill of rush dipped in grease, kindled at the hearth by Robert’s wife and carried across the room in her cupped hand, which is entered for its care. The taper, once the candle had taken, was pinched and put back in the jar by the hearth, and goes from this entry into the jar’s.
+
+  Of the tallow, grain by grain as it went: the first grain at the foot of the wick, softening; the small pool that gathered round the wick, clear on top and cloudy beneath; and a run down one side, which Elyn stopped with her thumb, and which is entered with the thumb, and her saying that it was hot.
+
+  Of the light on the room: on the loom, where the web stood half woven and the threads showed against the dark behind; on the floor, a circle of it, with the cat in it; on the faces at the table; and less of it, each hour, at the corners, where the clerk sat and entered in what was left.
+
+  Of the hour: the fourth after noon at the lighting, and the bell of the abbey gate at the fifth, which is entered with the candle because the candle was burning when it rang. The light did not change at the bell. Robert looked up at the sound, which is entered, and went on with the shuttle.
+
+  Of the loom: a broad loom of oak, Robert’s father’s, with the web half woven in a dull russet and the warp hanging below it in the dark. The shuttle went across twice in each breath, and each pass is entered, until the clerk gave up numbering them at the hundredth and entered that he had given up. The candle burned on through it, and is entered burning.
+
+  Of the supper: pease pottage, a heel of rye bread and small ale, eaten at the table where the candle stood in a dish of plain earthenware with a chip out of the rim. Elyn dropped her spoon, and the dropping is entered, and the sound, which was small. Her mother picked it up, wiped it on her apron, and gave it back, and the wiping is entered with the apron.
+
+  Of the clerk of the house: on his stool by the door, with his leaf on his knee and the candle on his left hand, so that his own shadow fell across his page. He moved the stool the breadth of a hand to be rid of it, and entered that he had moved it, and that the family had not looked round. He is entered, as the Ordinance requires, by the clerk of the street at the shutter, in his turn.
+
+  Of Elyn, reading her primer: her finger under the letters, her breaths, the words said under her breath, and her thoughts about the primer, entered under the Ordinance. That the letters were hard. That the cat was warm against her foot. That she would rather be at the loom. That she would not say so.
+
+  Of the smoke: tallow smoke, smelling of mutton, going up straight and then crooked to the beams, and blacking a small round place on the beam above. The smell is entered as smell, by the clerk of the house, and again at the shutter by the clerk of the street, who said that he could have told the supper from it.
+
+  Of a neighbour at the door: John Spryng, the dyer from across the street, who came with a question about a bolt of cloth and stood in the doorway out of the cold. While he stood, his shadow lay across the room and the candle’s circle was less by a hand’s breadth. He thought of his own supper, and is entered thinking of it, and went away with his answer.
+
+  Of the draught from the shutter: the flame leaned toward the door and stood up again, eleven times between the supper and the snuffing, and each leaning is entered with the height of the flame after it. Robert said that the shutter wanted a wedge, and Elyn’s mother said that it had wanted one since Lammas. The wedge is not yet cut, and is entered not cut.
+
+  Of the cat, which is grey, and slept in the circle of the light until the neighbour came, and then sat up. Its eyes took the flame, two small ones, and gave it back to the room a little brighter than it was. It went to the loom, looked at the shuttle for the space of three passes, and came back to the circle, and each of these is entered.
+
+  Of Robert’s thoughts at the loom: of the price of wool at the Thursday market, of a debt owed him by a dyer at Sudbury, of his back, and once, for the length of a single throw of the shuttle, of nothing at all. The last is the hardest thing in the world to enter, and is entered as a breath of the shuttle with nothing in it. The clerk was glad of it, and that is entered.
+
+  Of Robert’s wife, who mended a stocking by the candle, drawing the needle out to the length of her arm at each stitch, and holding the heel up to the light between times to see the holes. Her thoughts were of the stocking, and then of whether the child had been warm enough in the bed that morning. The stocking was finished before the candle was, and is entered finished.
+
+  Of the length of the candle: a hand’s breadth and a half at the lighting, by Robert’s own hand laid against it; a hand’s breadth at the sixth hour; and a thumb’s length at the snuffing, as is entered below. These were taken by eye, by the clerk at the stool, who touched nothing and held up no rule, there being no word in the Survey for how long a candle is but how long it was. The tallow itself was not weighed, nor asked about.
+
+  Of the snuffing: Robert came from the loom when the candle was down to a thumb’s length, wetted his finger and thumb, and pinched it out. One thread of smoke went up after, and is entered. Elyn’s thought at the snuffing is entered with it: that she had lost her place, and would find it in the morning by the tallow on the leaf.
+
+  The candle is ended, and its entry with it. The dark after it is not the candle’s and is entered on its own, by the same clerk, who sat in it with the family until the hearth was made up. The cat went to the hearth, and Elyn after it, and the two of them are entered there, warm, in the dark.

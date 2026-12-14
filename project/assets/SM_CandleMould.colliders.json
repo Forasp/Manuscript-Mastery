@@ -1,0 +1,29 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_CandleMould",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.16,
+        0.14,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        0.14,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

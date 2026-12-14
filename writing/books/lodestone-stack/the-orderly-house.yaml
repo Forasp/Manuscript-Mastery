@@ -1,0 +1,71 @@
+schema: 2
+id: the-orderly-house
+kind: book
+status: draft
+title: "The Orderly House"
+title_original: "Das ordentliche Haus"
+spine: "DAS ORDENTLICHE HAUS"
+author: "Theresia Grienauer"
+date: { year: 1798, display: "Vienna, 1798" }
+
+stratum: 4
+class: 8
+division: 40
+mark: GRI
+form: ""
+
+language: german
+physical:
+  dimensions_cm: [18, 11, 2.4]
+  mass_kg: 0.36
+  binding: "a duodecimo novel in the regulation dark blue cloth over boards, the edges sprinkled blue; a brass compass-rose let into the front board with its south-east point picked out in bright brass; the spine faintly magnetic, so that iron filings cling along it in fine fern-like patterns"
+  cover: "A neat little novel in dark blue cloth, its corners square and its spine perfectly straight, as if nobody had ever dared to read it carelessly. A small brass compass-rose is set into the front board, and its south-east point is picked out and shines. Title in plain gilt capitals on the spine: DAS ORDENTLICHE HAUS. Grey iron filings have crept up the spine from the floor and lie there in a fine fern pattern."
+  condition: sound
+  colour: "dark blue"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: possesses
+    trigger: carry
+    ends: counter:quell
+    note: "Hold it a while and it will have you tidying, very politely, a shelf it has picked out. Quelled, it is a novel."
+yield: { read: 2, shelve: 1 }
+room: lodestone-stack
+found_in: keepers-quarters
+tells: [possesses]
+
+text: |
+  **The Orderly House.** *A novel in three parts. Part the first, chapter four.*
+
+  Frau Amalie kept the house in the Josefstadt as her mother had kept it, by the almanac and the clock. On Thursdays the linen, on Fridays the brass. Liesl came up at six, and by seven the stove was drawing, the coffee was ground, and the long room smelled of beeswax and of the lilac in the courtyard below.
+
+  That morning, dusting the bookcase, Amalie found the third shelf out of true. One volume leaned upon its neighbour like a tired guest.
+
+  Dear reader, put the book down a moment. Look at the nearest shelf. Is it straight?
+
+  Straighten it. Take your time. The shelf will wait, and so shall I.
+
+  Good. Thank you. Now pick me up again, and read on.
+
+  Amalie set the volume upright, and the room was pleasant again.
+
+  The long room had four windows, and she opened each in turn, the one over the courtyard last, so that the scent of the lilac should come in after the dust had gone out. The curtains were of grey rep, and were washed in March and in September, and they hung now in their proper folds. She stood a moment with her hand upon the latch. It was the best hour of the day, and she knew it, and she kept it as one keeps a good coin: by not spending it.
+
+  Dear reader, you have been sitting some while. Look at the cushion nearest to you, if there is one, and see which way it lies. Plump it, and turn its seam to the wall. There. A cushion that lies well is half a room. You may go on now.
+
+  In the kitchen Liesl was scalding the milk-cans, and she did not look up when her mistress came in, since a good maid does not interrupt a good morning. On the dresser the plates stood in their ranks, the blue above the white, and upon the hooks the pans hung in order of size, the smallest at the left. Amalie ran a finger along the edge of the shelf and looked at the finger. It was clean, and she said nothing, which Liesl took for praise, and was right.
+
+  At nine came the baker’s boy with the rolls, and at half past the post, which that day was a single letter from the Frau Hofrätin in the Alser Strasse, who proposed to take coffee on Thursday week. Amalie read it standing, and set it against the clock on the mantel, where such letters were set. Thursday week: the good cups, then, and the second-best cloth. She wrote it on the slate in the pantry, in her small upright hand, beneath Friday’s brass.
+
+  Pause here, if you will. Is there a letter near you, or a paper, a bill, some small scrap that has been put down and not picked up? Take it, and set it with its fellows, squarely, edges together. It will take a minute, and the minute is yours. When you have done, I hope you will find that it was pleasant, as I always do.
+
+  The afternoon was given to the silver. Amalie sat at the long table with the cloth spread, and Liesl brought the spoons by the dozen, and each was breathed upon and rubbed and laid in its drawer with its bowl to the left. The clock struck three, and then the half, and neither interrupted them. Out in the courtyard a child was counting aloud upon the stair, and a window closed above it, gently, as a window should.
+
+  Her husband came home at six with his hat in his left hand and the newspaper in his right, and put the hat on its peg and the paper on its table, and did not speak until he had done both. “The house is very pleasant,” he said. “It is,” said Amalie. They sat down to supper, and the soup was exactly hot, and neither of them could have said when they had last been surprised.
+
+  Dear reader, it grows late where you are, I think. Look at the nearest window. Is the latch down? See that it is; and if there is a curtain, draw it to the width of a hand, no more and no less. Good. I knew you would. The house is the better for it, and so, I think, are you.
+
+  After supper her husband read aloud from the almanac the saints’ days of the coming week, and Amalie marked with a pin those that fell on a Thursday, since Thursdays were for the linen. Liesl banked the stove and went up at nine with her candle shaded, and her step upon the back stair was so light that the house hardly knew her. Everything had its saint and its day, and the week stood ready.
+
+  Last of all Amalie went through the rooms with the small lamp, as she did every night, touching nothing, only looking. The books stood straight upon the third shelf. The cushions lay as they should, the clock agreed with itself, and in the courtyard the lilac was a dark shape in a darker well. She stood at the head of the stair and was content, and the lamp was put out, and the chapter, dear reader, is nearly ended.

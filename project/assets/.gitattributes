@@ -1,0 +1,2 @@
+# AVIF maps (the cover arrays normal/ORM, and the importer --map-format avif444): LFS like the other images
+*.avif filter=lfs diff=lfs merge=lfs -text

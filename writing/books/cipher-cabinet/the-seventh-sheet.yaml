@@ -1,0 +1,32 @@
+schema: 2
+id: the-seventh-sheet
+kind: document
+status: draft
+title: "An Enciphered Sheet"
+spine: ""
+author: "Unknown (no hand on record)"
+date: { year: null, display: "undated; in no hand on record" }
+home_slot: cipher-cabinet.desk
+
+language: english
+readable_with: cipher-wheel
+physical:
+  dimensions_cm: [31, 21, 0.02]
+  mass_kg: 0.005
+  binding: "None. A single sheet of cream laid paper, unfolded, with the house’s open-hand watermark showing faintly when it is held to the light; written in a brown-black ink in close, even letters, with no signature, date or address"
+  cover: "One flat sheet of cream laid paper, faintly foxed at the corners, lying square on a desk. Two close, even lines of brown-black letters run across its upper half, grouped like words but reading as none: J usjfe up tupq ju. At the foot of the last line the nib has gone through the paper in one small tear, as if pressed too hard. The lower half is bare. Against the light, a faint watermark of an open hand."
+  condition: sound
+  colour: "cream"
+
+length: fragment
+drop_cap: false
+yield: { read: 2, shelve: 0 }
+clues: [C-23, C-22]
+teaches: [cipher-cabinet:seventh-plaintext]
+puzzles: [cipher-cabinet.seventh-note]
+room: cipher-cabinet
+
+text: |
+  *A single sheet in a careful hand that matches nothing on record. At the wheel’s first setting every letter steps back by one, and the sheet reads:*
+
+  I tried to stop it. It wipes every margin but one colour.

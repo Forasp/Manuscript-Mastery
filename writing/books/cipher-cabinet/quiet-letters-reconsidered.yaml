@@ -1,0 +1,73 @@
+schema: 2
+id: quiet-letters-reconsidered
+kind: book
+status: draft
+title: "Quiet Letters Reconsidered: the Inspector’s Report to the Letter Office on Keeping-Paper"
+spine: "QUIET LETTERS"
+author: "Morwenna Iles, Inspector of Mails, Humber District"
+date: { year: 2108, display: "Kingston upon Hull, 2108" }
+
+stratum: 3
+divergence: { year: 2039, point: "Paper is taught to know its reader: a sealed letter shows itself only to the person it was written to." }
+class: 4
+division: 50
+mark: ILE
+form: ""
+
+language: english
+rewrite_of: unbreakable-letters
+physical:
+  dimensions_cm: [29.7, 21, 0.4]
+  mass_kg: 0.08
+  binding: "thin reports in covers of rust-red grown card, stapled with grown-fibre staples and stamped DISTRICT in blue on each front; QUIET LETTERS on the spine with an edition star, and the part number in arabic on a small plate at the head of the spine"
+  cover: "A thin, flat report in covers of rust-red grown card, slightly furred to the touch, like felt that has been ironed. Two pale staples of grown fibre, the colour of string, hold it at the spine. Across the front a blue rubber stamp, a little crooked: DISTRICT, and beneath it, smaller, HUMBER — REPORT TO THE LETTER OFFICE. In the corner the Office’s small circle of blue waves. A narrow strip down the spine reads QUIET LETTERS, beside a printed star."
+  condition: sound
+  colour: "rust red"
+
+length: excerpt
+effects: []
+yield: { read: 2, shelve: 1 }
+room: cipher-cabinet
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  *To the Letter Office, Kingston upon Hull, from the Inspector of Mails, Humber District: on keeping-paper, 2101 to 2108, and on the primer* Quiet Letters *by T. Quayle.* The District has received 1,904 complaints about keeping-paper in seven years. I have read all of them and visited most. My findings follow, against the primer’s five rules, by number. The primer is kindly written. That is not a finding.
+
+  **Finding 1.** Rule 1 holds, in part. To anyone but its reader a quiet letter shows the weather. In this District the weather it shows is generally the Humber’s, which has done nothing for the paper’s reputation. Complainants describe it as ‘drizzle, sideways’. I have seen a good many, and that is fair.
+
+  **Finding 2.** Rule 2 asks the writer to think of the reader by name while addressing, and of no one else, and says this is harder than it sounds. It is not harder than it sounds. It is impossible. Nobody in this District has been able to think of one person for the length of an address, and I include myself, who tried in my office with the door shut.
+
+  ---
+
+  **Finding 3.** The complaints are of one kind. Letters have shown themselves to mothers, to rivals, to a first husband in Goole, and in one case to a retriever in Hessle, who was not interested. In every case the writer, asked, admitted thinking of that person or that dog while holding the sheet. The dog’s owner had written to her landlord about the gutters.
+
+  **Finding 4.** The paper does not know the reader. It knows whom the writer was thinking of. A man in Beverley addressed a letter to his bank and thought, throughout, of his mother, who had lent him the deposit. The letter showed itself to her, and she has kept it. The bank is still waiting. Recommendation: envelopes.
+
+  **A note on method.** Finding 3 calls the complaints one kind, and so they are, but for the Office’s clerks I sorted the 1,904 into three piles: letters that had shown themselves to the wrong person, letters that had shown nothing to the right one, and complainants who were simply cross. The first pile was the largest. The third I have not counted, and do not intend to.
+
+  **Case from Cottingham.** A mistress at the grammar school wrote her letter of resignation to the headmaster and thought throughout the address of the sea, which she had seen only twice. The paper, having nobody to go on, showed the headmaster weather. He took it for a fine sky in the corner of the sheet and went on to the next letter, and she resigned in person on the Friday.
+
+  **Case from Anlaby.** A child wrote to Father Christmas and thought, throughout the address, of a pony. The letter showed itself to the pony. An aunt took it to the stable on the Tuesday and read it aloud over the half-door, and the pony ate its hay. The child has had the pony since, on other grounds.
+
+  **Finding 5.** Rule 3 says a letter that reaches the wrong door will wait. The Office’s own copies of the primer do not agree on this rule, and some say it will come home, which I record without comment. It does neither. A letter at a stranger’s door weathers. After about a twelvemonth the writing goes out of it, and it shows the weather for good, to everyone, its reader included.
+
+  In a cellar of the Office I keep a shelf of letters that went to the wrong door and have weathered. They show a morning on the Humber, in a good light, with a wind off the water. I am told by the clerk who has been longest at the shelf that on a still day one can almost smell the mud. I have not tested this, and do not intend to.
+
+  ---
+
+  **Finding 6.** Rule 4 says that a letter whose reader has died goes quiet for good, that this is not a fault, and that it is not to be returned to the Office. I have looked for seven years for a case against rule 4, and found none. It is right, and it is the kindest thing in the primer. I have nothing to add, and the District has stopped asking me to.
+
+  **Finding 7.** Rule 5 says that nothing in the primer can be read by anyone it was not meant for, except that line. The primer is printed on ordinary paper. All of it can be read by anybody, and in this District it has been, frequently, aloud, at the counter, by people waiting to complain.
+
+  **On the printer.** The primer was printed at Beverley, in an edition of nine thousand, and the printer has written to say he cannot be held responsible for the paper. This is correct. The keeping-paper was supplied by the Letter Office itself, and the printer’s copies are on ordinary stock, as Finding 7 records. I note only that nobody has written to the mill.
+
+  **On the counters.** The counter-clerks have been told to inform customers that keeping-paper cannot be re-addressed once it has been written on. They have informed them. The customers have then re-addressed it, in many cases on the counter, thinking firmly of somebody else, and the clerks report that this works about as well as one would suppose. The clerk at the Paragon Street counter keeps a drawer of the results, which she calls her aquarium.
+
+  In fairness to the primer I looked for one writer who had managed rule 2. The nearest was a girl of eight at Hedon, who wrote to her grandmother in the next room and was seen by her mother to think of the grandmother throughout, and of the biscuit tin as well. The letter showed itself to the grandmother and, for a moment at the foot of the page, to the biscuit tin. The tin is not a reader. I could not enter it as a success.
+
+  **On the author.** I have written to Tamsin Quayle, who is retired and lives on the coast, to ask whether she ever saw the weather. She replied by return, on envelope paper, that she had always supposed the weather was the point. She is eighty-one, and kind. I have enclosed this report with a note of thanks.
+
+  **Recommendation.** That the primer be withdrawn, and the Office return to envelopes, which the Office has accepted. Envelopes are not discreet. They are only polite, and that has turned out to be enough for most people. The mother in Beverley has asked to keep her son’s letter to the bank. I have recommended that she may.
+variants:
+  - paragraph: 5
+    text: "**Finding 4.** The paper does not know the reader. It knows whom the writer was thinking of. A man in Beverley addressed a letter to his bank and thought, throughout, of his sister, who had lent him the deposit. The letter showed itself to her, and she has kept it. The bank is still waiting. Recommendation: envelopes."

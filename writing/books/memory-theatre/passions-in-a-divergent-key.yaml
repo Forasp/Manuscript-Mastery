@@ -1,0 +1,53 @@
+schema: 2
+id: passions-in-a-divergent-key
+kind: book
+status: draft
+title: "A Treatise of the Passions"
+title_original: "Traité des passions"
+spine: "TRAITÉ DES PASSIONS · CHRÉTIEN"
+author: "Marguerite Chrétien"
+date: { year: 1652, display: "Utrecht, 1652" }
+
+stratum: 2
+divergence: { year: 1650, point: "Descartes leaves the Swedish court in January 1650, before the winter can kill him, and lives on in Holland until 1651, long enough to finish a second treatise." }
+class: 1
+division: 45
+mark: CHR
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [15, 9.5, 2]
+  mass_kg: 0.24
+  binding: "plain speckled sheep over pasteboard, the spine in six compartments with a red morocco label; laid paper, printed in a clean roman type"
+  cover: "A small, thick book in speckled tan sheepskin, rubbed at the joints, with no tooling on the boards at all. A narrow red leather label on the spine lettered in gilt: TRAITÉ DES PASSIONS. The text block is warped very slightly, and seen from the fore-edge it splays open of its own accord at one place two-thirds through, where the leaves are softer and darker from being turned back to again and again."
+  condition: worn
+  colour: "speckled tan"
+
+length: excerpt
+yield: { read: 2, shelve: 1 }
+room: memory-theatre
+tells: [imprint-wrong]
+
+text: |
+  *From the third book: Of the passions, as they fold the memory.*
+
+  Each passion, in passing through us, leaves a fold in the memory, as a letter often read keeps its creases. The more often a thing is felt, the more readily the mind falls open at it. This is why the grieving go back to their grief: not from weakness, but because the paper has learned the fold.
+
+  The late M. Descartes, whose correspondent I had the honour to be in the last year of his life, after he came home from Sweden, held that a fold may be pressed out by a contrary passion. He finished his second treatise on that hope. I have finished mine on a smaller one: that a fold need not be pressed out, only read, and that a letter much read is not a damaged letter.
+
+  Wonder is the first of the passions and folds nothing. It is the sheet as it comes from the mill, flat and white, and the mind falls upon it as a pen upon a clean page. Therefore the child who is shown a thing for the first time remembers it badly and loves it well, and the learned, who are never shown anything for the first time, remember everything and wonder at nothing. I have known both, and I would rather be the child, were it not for the arithmetic.
+
+  Anger folds quickly and folds sharp. A man who is angry at noon will have the crease by evening, and will find it again at supper, and at the fire, and on a morning ten years afterwards when the weather is the same. The wise say that anger fades. It does not fade; it is laid flat by other papers on top of it, and the least breath of wind can lift the corner.
+
+  Joy folds loosely, in wide soft bends, and so it is the first thing lost. A man will not remember that he was happy on a given day, but only that the light was a certain colour and the table a certain width. This is not a poor memory of joy. It is the fold itself: joy keeps the light it was in, and lets go of the rest.
+
+  Sorrow folds along the old creases, so that a new loss is laid upon the line of the oldest. I have seen a widow weep at the death of a bird as she wept at the death of a husband, and the neighbours called her foolish. She was not foolish. She was opening a letter at its first crease, and the bird was only the hand that took it up.
+
+  Of desire I have less to say, for desire folds forward and not back. It leaves a crease in the paper that is not yet written upon. The man who wants a thing and gets it finds the fold lying empty; the man who wants and does not get it keeps the fold, and the thing to put in it, for forty years. Some call this constancy, and some a want of employment.
+
+  Love, which the schools set first and I set last, is the only passion that folds a letter in two places at once, one for the lover and one for the loved, and the creases will not lie flat unless both are read. This is why a single reader of love is never satisfied. I have written the third book at Utrecht, in a house with two chairs by the fire, and one of them for a long while empty.
+
+  I am asked by those who have read my first two books whether a fold can be of use. It can. The page that has been folded stands up; the page that has not lies where it was put. A man with no fold in him is not free but only flat, and any wind will carry him to the far side of the room. I would not press out the creases of the living, nor of the dead; I would keep them, and read along them.
+
+  *At Utrecht, printed for the author, 1652.*

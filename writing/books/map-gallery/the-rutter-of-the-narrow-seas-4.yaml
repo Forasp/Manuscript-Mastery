@@ -1,0 +1,68 @@
+schema: 2
+id: the-rutter-of-the-narrow-seas-4
+kind: book
+status: draft
+title: "The Rutter of the Narrow Seas, Part IV"
+spine: "RUTTER"
+author: "Robert Tostock, pilot of Rye"
+date: { year: 1548, display: "Rye, 1548" }
+
+stratum: 0
+class: 9
+division: 80
+mark: TOS
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [15, 10, 1.6]
+  mass_kg: 0.18
+  binding: "limp sealskin wrapped round a single thick gathering and sewn through the fold with tarred thread, the edges salt-whitened and the last leaves softer and greyer than the rest from being thumbed; a brass ring sewn through the head of the spine to hang it by the binnacle; RUTTER inked down the spine, and the volume numeral in roman (IV.1 to IV.17) on a small brass plate at its head"
+  cover: "A small, soft book in grey-brown mottled sealskin, salt-bloomed white at the edges, the front faintly darker where a thumb has rested on it for years. A brass ring is sewn through the head. On the front, scratched with a knife-point and inked, a line of white cliffs with a gap in them and a small arch, a ship standing off, and below it the word FRANCE."
+  condition: worn
+  colour: "salt-grey sealskin"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+set: { id: the-rutter-of-the-narrow-seas, index: 4, of: 4 }
+room: map-gallery
+tells: [imprint-checks]
+
+text: |
+  The French side, from Calais to the Seine. From Dover to Calais is east-south-east, seven leagues. In mid-channel lie the Ridge and the Varne, long banks with water enough over them in fair weather and a short sea in foul. Sound on them and you find coarse sand and shells at a few fathoms where there should be twenty. They are good for knowing your place, and bad places to stop.
+
+  Calais is the King’s town, and the Rysbank tower at the harbour mouth will ask your business, and you had best have one. Come in at the top of the flood; a south moon makes full sea at Calais. The English pale runs from Gravelines to beyond Sangatte, so for an English pilot the French side begins at the pale’s end, a little west of where the French think it does.
+
+  Inside the harbour the water dries at low tide, and a ship sits on the mud without harm, which the Calais men count a kindness. Berth where the harbour-master points, and not where it looks easiest; the easy berth is the one the King’s ships will want in the morning. A boy at the quay will offer to mind your boat for a penny. Give him the penny and tell him nothing of your business, for the tower already knows it.
+
+  From Sangatte the shore rises to Blanc Nez, the white nose, and falls to Wissant bay, and rises again to Gris Nez, the grey nose, which is the nearest point of France to England, and looks it. Off Gris Nez the flood sets north-east, hard. Round it at a league in any weather; the rocks run out further than the cape admits.
+
+  On a clear day from Gris Nez a man may see the English cliffs by Folkestone, a white wall standing on the sea. The fishermen at the cape say they can see Dover also, on the best days, and the castle. I have not. I have seen a white line and told myself it was Dover, which is what a pilot does, and is the reason he has a lead.
+
+  ---
+
+  Boulogne is ours these four years, since the late King took it, and the French are building forts round it to have it back. The old Roman tower above the town, the Tour d’Odre, is the best mark on this coast. The soldiers say we shall keep Boulogne until the French pay for it. I set that down so that my apprentices may know whether the soldiers were right.
+
+  Boulogne has an upper town and a lower, and the lower is the harbour, silted and half choked with the late war. A pilot coming in will want a Boulogne man, and will find one on the quay, a fisherman who has changed his flag once already and who goes out at the top of the flood. The English garrison pays well and the French spies better. Say nothing aboard that you would not say at Calais.
+
+  South of Boulogne the shore is low dunes and river-mouths all the way to the Somme: Étaples on the Canche, then the Authie, then the great bay of Somme, which is all sand, all shifting, and all opinion. At Saint-Valery the Somme pilots wait on the quay. The bay changes between one spring and the next, so their knowledge is fresh, and their prices are too.
+
+  On the sands at the mouth of the Authie I have seen four wrecks lying together, ribs up, and a woman selling cockles among them with her skirts tucked high. The Authie’s mouth should be given three leagues in a westerly and a prayer in any other wind. It has no mark worth the name. The pilots set a bush on a stake at the best water, and the sea takes the bush at the next springs.
+
+  From the Somme the cliffs begin again, white like ours across the water, as if the two coasts had been one and were torn, which the Dieppe men say they were. Le Tréport lies in a gap in them, and Dieppe in another, with its castle on the western cliff. The Dieppe men are pilots and chart-makers both. Their charts are better than mine, and they know it, and they sell them dear.
+
+  At Dieppe I once paid a chart-maker two crowns for a coast I knew already, to see how he drew it. He drew it better. I do not say he drew it truer. A chart is a thing that looks right, and a pilot learns the difference only after he has been wrecked on the first. If you must buy a Dieppe chart, buy it for the pictures, and sound the coast yourself.
+
+  ---
+
+  From Dieppe west to Fécamp the coast is the Caux, all cliff, with little valleys where the fishing towns hide: Saint-Valery, Veulettes, Fécamp. At Fécamp the great abbey church stands up out of its valley and is a mark from far off. Off this coast the lead brings up grey sand with black specks, like pepper on salt, and close under the cliffs, flints.
+
+  At Fécamp the fishermen go out for the herring in autumn and the mackerel in spring, in boats of our shape and a little broader, and hang their nets at the harbour mouth to dry, so that a stranger coming in at dusk sees a great grey wall and takes it for a cliff. Do not steer for it. It is a net. Steer for the abbey, which is not.
+
+  Beyond Fécamp is Étretat, where the cliff has a door in it, an arch the sea made, that a boat might row through and none should. Then Cap d’Antifer, then Cap de la Hève, and round it the mouth of the Seine opens wide. On its north shore the French King has built a new haven, the Havre de Grâce, in place of Harfleur, which has silted like every haven I know.
+
+  At Honfleur, on the south side of the mouth, there is good shelter for a small ship behind the point, and a ferry across to Le Havre that the pilots of both shores use and curse. Up the river from there to Rouen is a long day and a night. I have made it twice, once with a pilot and once with a pilot I trusted less, and did not enjoy the second the more for the saving.
+
+  Of French pilots. A French pilot will tell you he knows the coast, and he will know it, within three miles, in the weather of his own choosing. He does not mean to lie. A pilot knows what he has seen, and what he has seen is where he was lucky. Pay him half beforehand and half at the buoy, and do not argue about the price until you are in deep water.
+
+  Go up the Seine only with a pilot of the river. At the spring tides the flood comes up it in one wave, which they call the mascaret, and turns over boats that were sitting quiet. That is the end of my coasts. The sea will have moved some banks by the time you read this. Sound anyway, and believe the lead before the book, even this book.

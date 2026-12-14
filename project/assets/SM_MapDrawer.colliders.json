@@ -1,0 +1,113 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_MapDrawer",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.62,
+        0.006,
+        0.43
+      ],
+      "pos": [
+        0.0,
+        0.006,
+        0.43
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_MapDrawer_Front",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.63,
+        0.055,
+        0.01
+      ],
+      "pos": [
+        0.0,
+        0.055,
+        -0.01
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_MapDrawer_Back",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.62,
+        0.027,
+        0.01
+      ],
+      "pos": [
+        0.0,
+        0.039,
+        0.85
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_MapDrawer_Left",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.01,
+        0.027,
+        0.42
+      ],
+      "pos": [
+        0.61,
+        0.039,
+        0.42
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_MapDrawer_Right",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.01,
+        0.027,
+        0.42
+      ],
+      "pos": [
+        -0.61,
+        0.039,
+        0.42
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

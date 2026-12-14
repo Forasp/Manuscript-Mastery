@@ -1,0 +1,59 @@
+schema: 2
+id: the-pointer-and-the-page
+kind: book
+status: draft
+title: "The Pointer and the Page: Reading Machines"
+spine: "THE POINTER AND THE PAGE"
+author: "The Library Machines Trust"
+date: { year: 2120, display: "Cardiff, 2120" }
+
+stratum: 3
+divergence: { year: 2046, point: "Public libraries begin lending reading machines, which read aloud with a pointer under the line, to every household with a child." }
+class: 6
+division: 42
+mark: POI
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [21, 15, 0.8]
+  mass_kg: 0.2
+  binding: "a slim paperback in a cover of stiff light-paper; along the head of each page runs a thin strip that brightens under the line being read, then fades"
+  cover: "A slim book in a matt cream cover. Printed across it, a single line of black type, and beneath the line a thin bar of soft blue light, the width of one word, that creeps slowly from left to right and starts again. Above, in small plain capitals: THE POINTER AND THE PAGE. The corners are rounded, as books for children’s rooms are."
+  condition: sound
+  colour: "cream and blue"
+
+length: excerpt
+yield: { read: 2, shelve: 1 }
+room: automaton-workshop
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  # The Pointer and the Page
+  ## for parents and schools
+
+  A reading machine reads aloud, and while it reads, its pointer moves under the line: a thin bright bar, the width of a word, that never runs ahead of the voice. That is all its teaching. A child who listens to a book with a pointer under it learns to read without being taught, as children once learned to talk.
+
+  Most families choose one voice and keep it. A voice that has read a child to sleep for years should not be changed lightly. Good makers will not change it without asking the child.
+
+  They do not skip. A dull page is read at the same pace as a good one. Children find this unfair. It is meant to be.
+
+  Your library lends the machine for a term of ninety days, and renews it without question while the child is reading. A machine is not recalled because someone else wants it. If there is a waiting list, the library will find a second machine; it has never been the Trust’s way to make one child wait for another.
+
+  Children name their machines, and the name is theirs. The Trust asks only that the name not be that of a living person, since a machine called after a neighbour can make a great deal of trouble at the school gate. Past names have included Biscuit, Mrs Hen, and, in one house, Grandfather, which the family has kept.
+
+  A reading machine does not correct. If a child reads a word wrongly aloud, the voice reads it rightly in its own time, and the pointer moves on at the same pace. The child notices the difference or does not, and is not told. The Trust has found, in seventy years of lending, that a child corrected by a machine learns the machine’s opinion, and a child left alone learns the word.
+
+  At night the voice is lowered to a murmur, so that a child who has fallen asleep is not woken by the end of a chapter. The machine does not know that a child has fallen asleep. It knows that a page has not been turned for the length of a page, and it stops, and the pointer rests under the last word it read. In the morning it begins from that word.
+
+  Brothers and sisters may share one machine, and read in turn or together. If they read together the pointer follows the elder’s hand, because it is generally the elder who is impatient. The Trust has been asked many times to let the pointer follow the younger, and has always declined.
+
+  Books are chosen by the child, from the shelves of the library, and by no one else. A parent may put a book on the shelf; a parent may not put a book in the child’s hand. The machine will read what it is given and will not say whether it is any good. If a child asks it, it says that it is a machine, and that the librarian knows.
+
+  Machines are not mended by their families. If the pointer sticks or the voice is slow, tell the library, and the Trust will send an engineer to the house, who will leave you another machine for the day so that the reading is not broken. Do not open the case. The children do, and are always found out, since the machine will not read for a week afterward, and neither will the child.
+
+  When a child can read alone, the pointer is turned off first, and the voice a year later.
+variants:
+  - paragraph: 12
+    text: |
+      When a child can read alone, the voice is turned off first, and the pointer a year later.

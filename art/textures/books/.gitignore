@@ -1,0 +1,7 @@
+# Per-book cover sets are build outputs: regenerate with
+#   python art/tools/book_covers.py "writing/books/**/*.yaml"
+# from the committed sources (art/textures/cover_art/*.jpg, the YAML, the fonts).
+# At ~3 MB a book they don't belong in git. Keep the blanks and the fixtures.
+*.png
+!blank_*.png
+!ex-*.png

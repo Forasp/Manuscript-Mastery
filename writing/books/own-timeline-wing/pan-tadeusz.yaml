@@ -1,0 +1,261 @@
+schema: 2
+id: pan-tadeusz
+kind: book
+status: draft
+review: [polish-reader]
+title: "Pan Tadeusz"
+title_original: "Pan Tadeusz, czyli ostatni zajazd na Litwie"
+spine: "PAN TADEUSZ"
+author: "Adam Mickiewicz"
+date: { year: 1834, display: "Paris: Aleksander Jełowicki, 1834" }
+
+stratum: 0
+class: 8
+division: 10
+mark: MIC
+form: ""
+
+language: polish
+physical:
+  dimensions_cm: [17, 11, 2.5]
+  mass_kg: 0.35
+  binding: "a house fair copy: plain dove-grey cloth over boards, the open-hand watermark in every leaf"
+  cover: "A plain dove-grey board, unlettered but for the title stamped small and square in pewter-grey near the head: PAN TADEUSZ. No ornament, no author’s name, no publisher’s device; a house copy, like every other in the wing."
+  condition: pristine
+  colour: "dove grey"
+
+length: excerpt
+yield: { read: 2, shelve: 1 }
+room: own-timeline-wing
+tells: [imprint-checks]
+source:
+  edition: "Adam Mickiewicz, Pan Tadeusz czyli ostatni zajazd na Litwie. Historja szlachecka z r. 1811 i 1812, we dwunastu księgach, wierszem, tom pierwszy, Paryż: Wydanie Alexandra Jełowickiego, 1834; Księga pierwsza, 'Gospodarstwo', lines 1–86 with one omission, pp. 7–11, and (translated further) lines 88–258 with two omissions: the garden and the footprints, the Wojski’s welcome, the sunset and the Judge’s household, to the supper moved to the castle ruin; read from Polish Wikisource's proofread transcription of the 1834 edition, every excerpted page checked against the scans of the 1834 book (Polona, via Wikimedia Commons, 'PL Adam Mickiewicz-Pan Tadeusz 002–009.jpg')"
+  url: "https://pl.wikisource.org/wiki/Pan_Tadeusz_(wyd._1834)"
+  licence: public-domain
+  translator: "new (from the first edition, Paris: Jełowicki, 1834)"
+
+text: |
+  Lithuania! my country! you are like health;
+  How much you must be prized, he only learns
+  Who has lost you. Today I see your beauty
+  In all its finery, and describe it, for I long for you.
+
+  Holy Virgin, who guard bright Częstochowa
+  And shine in the Sharp Gate! You who shelter the castled town
+  Of Nowogródek with its faithful people!
+  As you restored me as a child to health by a miracle
+  (When, offered by my weeping mother to your care,
+  I raised my dead eyelid,
+  And could at once go on foot to the threshold of your shrine
+  To thank God for the life given back;)
+  So by a miracle you will bring us back to the bosom of our country.
+  Meanwhile carry my longing soul
+  To those wooded hills, to those green meadows
+  Stretched wide along the blue Niemen;
+  To those fields painted with many kinds of grain,
+  Gilded with wheat, silvered with rye;
+  Where the charlock is amber, the buckwheat white as snow,
+  Where the clover glows with a maiden’s blush,
+  And all is girded, as if with a ribbon, by a balk
+  Of green, on which, here and there, quiet pear trees sit.
+
+  Among such fields, years ago, on the bank of a brook,
+  On a little hill, in a grove of birches,
+  There stood a gentleman’s manor, of wood, but on a stone footing;
+  Its whitewashed walls shone from far off,
+  The whiter for standing against the dark green
+  Of the poplars that shield it from the winds of autumn.
+  The dwelling-house was not large, but neat on every side,
+  And it had a great barn, and beside it three ricks
+  Of harvest that would not go under the thatch;
+  You could see the neighbourhood was rich in grain,
+  And you could see from the number of shocks that, along and across the strips,
+  Shine thick as stars; you could see from the number of ploughs
+  Turning early the huge fields of fallow,
+  Black-earthed, belonging surely to the manor,
+  Tilled as well as garden beds:
+  That plenty and good order lived in this house.
+  The gate, standing always open, told the passer-by
+  That it was hospitable, and bade everyone come in as a guest.
+
+  Just then a young gentleman drove in, in a two-horse britzka,
+  And, having circled the courtyard, turned before the porch,
+  And got down from the carriage; the horses, left to themselves,
+  Drew slowly toward the gate to crop the grass.
+  The manor was empty: for the porch doors had been shut
+  With latches, and a peg thrust through the latches.
+  The traveller did not run to the farmyard to ask the servants;
+  He opened, ran into the house, he longed to greet it.
+  He had not seen his home for long; for in a distant city
+  He had been finishing his studies, and had seen their end at last.
+  He runs in, and with eager eyes looks fondly
+  At the old walls, as at old acquaintances of his.
+  He sees the same furniture, the same hangings,
+  That he had loved to play with since he was in swaddling clothes;
+  But less large, less fine than they used to seem.
+  And the same portraits hung upon the walls. […]
+  He even knew the old standing clock that played its chimes,
+  In its wooden case, by the entrance to the alcove;
+  And with a child’s joy he pulled the string
+  To hear the old Dąbrowski mazurka.
+
+  He ran through the whole house and looked for the room
+  Where he had lived as a child, ten years before.
+  He goes in, drew back, turned wondering eyes
+  Over the walls: in this room a woman’s lodging?
+  Who could live here? His old uncle was not married;
+  And his aunt had been living in Petersburg for years.
+  Was this not the housekeeper’s room? A pianoforte?
+  On it music, and books; everything left lying
+  Carelessly and anyhow; a pleasing disorder!
+  Not old were the little hands that had tossed them so.
+  Close by, a little white dress, just taken from its peg
+  To be put on, was spread across the arm of a chair.
+  And in the windows, pots of fragrant herbs,
+  Geranium, stocks, asters and violets.
+
+  The traveller stood at one of the windows: a new wonder!
+  In the orchard, on a bank once overgrown with nettles,
+  There lay a tiny garden, cut up by little paths,
+  Full of bouquets of English grass and mint.
+  A small wooden fence, woven into a monogram,
+  Glittered with ribbons of bright daisies.
+  You could see that the beds had lately been watered;
+  Close by stood a tin vessel full of water,
+  But the girl who tended the garden was nowhere to be seen;
+  She had only just gone out; the little gate still swings,
+  Freshly touched, and near the gate there shows the print of a foot
+  In the sand, without shoe or stocking,
+  In fine dry sand, white as snow;
+  A clear print, but light; you would guess that it was made in running,
+  Swiftly, by tiny feet,
+  By someone who hardly touched the ground.
+  The traveller stood long at the window, gazing, musing,
+  Breathing in the fragrant breezes of the flowers,
+  Till he bent his face down to the violet bushes,
+  Chased the little paths with curious eyes,
+  And again let them rest upon the small footprints,
+  Thought of them, and guessed whose they were. […]
+
+  Meanwhile in the farmyard it had not escaped notice
+  That one of the new guests had driven up to the porch.
+  Already the horses were taken to the stable, already given generously,
+  As in a well-ordered house, both oats and hay: […]
+  The servants did not come out to greet him, but think not at all
+  That in the Judge’s house service was done carelessly;
+  The servants wait until the Wojski has dressed,
+  Who was now behind the house arranging the supper.
+
+  He takes the master’s place, and in the master’s absence
+  Was wont himself to receive and entertain the guests;
+  (A distant kinsman of the master and a friend of the house).
+  Seeing a guest, he made for the farmstead by stealth;
+  (For he could not go out to meet him in a weaver’s housecoat,)
+  So he put on, as quickly as he could, his Sunday clothes
+  Made ready that morning, for since morning he had known
+  That he would sit at supper with a crowd of guests.
+  The Wojski knew him from afar, flung his arms wide,
+  And with a cry clasped and kissed the traveller;
+  There began that quick, jumbled talk
+  In which the history of some years was to be shut into words
+  Short and tangled, into a flow of tales, questions,
+  Exclamations and sighs and fresh greetings.
+  When the Wojski had asked and inquired enough,
+  Last of all he told the story of that day.
+
+  “Well, my Tadeusz,” (for so they called
+  The youth who bore the name of Kościuszko
+  In memory that he was born in time of war,)
+  “Well, my Tadeusz, that you have come home today
+  Just when we have many young ladies here.
+  Your uncle thinks soon to arrange a wedding for you;
+  There is plenty to choose from; we have a numerous company
+  That has been gathering for some days for the boundary court,
+  To end the old quarrel with the Count,
+  And the Count himself is to come to the manor tomorrow;
+  The Chamberlain has already come with his wife and daughters.
+  The young people have gone to the wood to amuse themselves with guns,
+  And the old folk and the women are looking at the harvest
+  By the wood, and there surely they await the young.
+  We will go, if you wish, and soon meet
+  Your uncle, the Chamberlain and his lady, and the honoured ladies.”
+
+  The Wojski and Tadeusz go along the road toward the wood,
+  And still cannot talk their fill.
+  The sun was reaching the last bounds of the sky,
+  Shining less strongly but more widely than by day,
+  All reddened, like the healthy face
+  Of a farmer who, his field-work done,
+  Returns to rest: already the radiant disc
+  Sinks over the top of the forest, and already a misty dusk,
+  Filling the treetops and the branches,
+  Binds the whole wood into one and as it were pours it together;
+  And the forest showed black like an enormous building,
+  The sun above it red as a fire on a roof;
+  Then it sank into the depths; once more through the boughs
+  It flashed, like a candle through the cracks of shutters,
+  And went out. And at once the sickles, ringing together
+  Among the grain, and the rakes dragged over the meadow,
+  Fell silent and stood still: so the Judge commands,
+  With him the farmers end their work with the day.
+
+  “The Lord of the world knows how long work is needed;
+  “His workman, the sun, when he comes down from the sky,
+  “It is time for the landholder too to give way from the field.”
+  So the Judge was wont to say; and the Judge’s will
+  Was holy to the honest Steward,
+  For even the carts, into which they had begun to load
+  A stack of rye, go to the barn not full;
+  The oxen rejoice at their unusual lightness.
+
+  Just then the whole company was returning from the wood,
+  Merry but in order; first the little children
+  With their minder, then the Judge walked with the Chamberlain’s wife,
+  Beside them the Chamberlain, surrounded by his family;
+  The young ladies close behind the elders, and the young men at the side;
+  The ladies went before the young men by about half a step,
+  (So propriety requires) no one there argued
+  About order, no one arranged the men and ladies,
+  And everyone, unbidden, kept to the order.
+  For the Judge kept the old customs in his house,
+  And never allowed regard to be missed
+  For age, birth, understanding, or office;
+  By this order, he said, houses and nations are famed,
+  With its fall houses and nations perish.
+
+  So the household and the servants were used to order;
+  And a visiting guest, kinsman or stranger,
+  When he came to the Judge, after he had stayed a little,
+  Took on the custom with which everything breathed.
+  The Judge’s greeting of his nephew was brief,
+  He gravely gave him his hand to kiss
+  And kissed him on the temple and kindly welcomed him;
+  And though for the guests’ sake he spoke little with him,
+  It could be seen from the tears, which with the slit of his sleeve
+  He quickly wiped away, how he loved Master Tadeusz.
+
+  In the master’s wake, everything from the harvest and the wood
+  And the meadows and pastures returned together to the manor.
+  Here a flock of sheep, bleating, crowds into the lane
+  And raises a cloud of dust; further on slowly paces
+  A herd of Tyrolean heifers with brass bells.
+  There neighing horses rush from the mown meadow;
+  All run toward the well, whose wooden sweep
+  Creaks again and again and pours the drink into the troughs.
+  The Judge, though weary, though in the circle of his guests,
+  Did not neglect an important duty of a landholder,
+  He went himself to the well; best of an evening
+  The master sees in what state the cow-house is,
+  This oversight he never entrusts to servants,
+  For the Judge knows that the master’s eye fattens the horse.
+
+  The Wojski and the Bailiff Protazy, with candles in the hall,
+  Stood arguing, somewhat at odds,
+  For in the Wojski’s absence the Bailiff secretly
+  Had ordered the tables with the supper carried out of the house,
+  And set up as fast as might be in the middle of the castle ruin,
+  Whose ruins were visible by the wood.
+  Why this removal? The Wojski frowned
+  And begged the Judge’s pardon; the Judge was astonished,
+  But it was done; it was late and hard to mend it,
+  He preferred to beg the guests’ pardon and lead them into the empty ruin.

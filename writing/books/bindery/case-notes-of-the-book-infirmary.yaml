@@ -1,0 +1,67 @@
+schema: 2
+id: case-notes-of-the-book-infirmary
+kind: book
+status: draft
+title: "Case Notes of the Book Infirmary at Ghent"
+title_original: "Ziektegeschiedenissen uit het Boekengasthuis te Gent"
+spine: "CASE NOTES · BOOK INFIRMARY · GHENT"
+author: "Dr Anouk Claessens, physician to books"
+date: { year: 2130, display: "Ghent, 2130" }
+
+stratum: 3
+divergence: { year: 2049, point: "Books are found to fall ill, and cities build them hospitals." }
+class: 6
+division: 74
+mark: CLA
+form: ""
+
+language: dutch
+physical:
+  dimensions_cm: [24, 16, 1]
+  mass_kg: 0.2
+  binding: "each volume a slim case-book in white grown-leather covers with a pale green band fastened round it like a hospital wristband, printed with the ward; pages that seem to take a faint pulse under the thumb; the volume number on a plate at the head of the spine"
+  cover: "A clean white cover of smooth grown leather, a little warm to hold, with a soft pale-green plastic band snapped round the whole book near the head, like a patient's wristband, printed with a ward and a bar code. On the front, a small blind-stamped open book with a pulse line running across its pages. The fore-edge has the faint even rise and fall of something breathing, if you watch it long enough."
+  condition: sound
+  colour: "clinical white"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: bindery
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  **Ward 1: Acute.** *Bed 3.* A cookery book, admitted from a student flat in the Overpoort with a fever of the paste: boards warm to the touch, spine weeping at the head. Cooled, rested, fed nothing. The student visits daily and reads it the soups, which it seems to like. Discharged on day nine, with instructions: it is not to be shelved above the kettle again.
+
+  *Bed 6.* A parish hymnal from Sint-Jacobs, admitted with a stammer: it repeats the last line of every hymn twice, and a third time if nobody stops it. The organist is patient and the book is not ill, only anxious about endings. We read it the hymns aloud with the last line left off. Discharged on day four, though the sacristan reports that it sings the last line low, to itself, in the vestry.
+
+  *Bed 8.* A phrasebook, English and Dutch, from the tourist office on the Korenmarkt, with a fever of idiom. It has begun to translate *good morning* into tongues it was never printed in, thirty-one by last count. Frisian we expected. Papiamento and Old Norse we did not. Its temperature is normal except in the margins, and I have recommended a language school, and the school has recommended me.
+
+  *Bed 12.* A dictionary of Flemish, admitted with swelling of the text block. It has been adding words in the night, mostly nouns, mostly good ones. We have tried rest. We have tried shelving it beside a strict grammar. Prognosis uncertain. The night nurse says it added a word for the sound the radiators make, and she was pleased.
+
+  *Bed 14.* A railway timetable for 2097, sent by the city archive with a cough: loose leaves sliding out whenever anyone walks past. Nothing wrong with it but age, and the fact that none of its trains exist. Resewn, and quieter. I have kept it longer than I need to, because beds 13 and 15 seem to find it calming.
+
+  *Bed 17.* A bundle of school reports kept by a grandmother and bound by a cheap binder in 2061, in which every mark has been changing in the night to the mark the child hoped for. There is nothing wrong with the paper. The grandmother has been asked not to hope over it, and says she cannot help that. We are watching the fifth form with some care.
+
+  **Ward 2: Long Stay.** *Bed 21.* A book of poems, privately printed, with melancholy in the sewing: the thread slack at every station, and the book falling open at the same page whatever is done. The family says the poet never saw it bound. Treatment: daily handling, opened anywhere but there.
+
+  *Bed 22.* A herbal, long stay, dried to a husk, which sheds a single pressed flower whenever someone in the room is unhappy. We keep it in the day room by the window. The patients have learned to read it like a weather-glass, and the staff try to keep it from being read too often, since a book in the habit of shedding runs out. It has shed eleven since Easter.
+
+  *Bed 24.* An atlas of the Scheldt, convalescent after the flood. It is dry and its charts are sound, but it keeps showing the river where it ran before the dykes. Dr Wauters calls this a fixation. I call it a memory, and would leave it alone. We have compromised: it may show the old river on Sundays.
+
+  *Bed 26.* An account-book from a bakery in the Patershol that closed in the spring, convalescent. Every morning at four the pages smell of bread, and the ward is awake before the nurses. Dr Wauters wishes to stop it, for the sleep of the others. I have asked the others, who say, to a man, to a woman and to a book, that they do not mind.
+
+  *Bed 27.* A picture book, read down to the cloth, admitted by its owner, who is forty-one now and a surgeon on the fourth floor. She asked if it could be made new. I explained that the wear is the reading, and it would not thank us. She said, then make it last. That we can do. It is the best kind of case.
+
+  **Ward 3: Isolation.** *Bed 30.* A ledger of debts, 2084, admitted after it bit an auditor. Kept shut with a soft strap. It is not malicious. It has been opened by too many people who wanted something from it, and now assumes everyone does. Trial of being opened by someone who wants nothing: Jef, the porter, on his tea break. Some improvement.
+
+  *Bed 31.* A manual of etiquette for the wives of consuls, 1903, isolated for a mild contagion: it corrects the grammar of whoever reads it aloud, in a very small voice. A nurse says she was corrected in her own kitchen. Treatment is nonsense verse for children, three times daily. The voice is quieter. It has not yet laughed, but it has stopped correcting the rhymes.
+
+  *Bed 33.* A novel that ends differently every time it is read, and has begun to resent being asked which ending is the true one. Isolated, as the other beds are not, for its own peace. It is quite well. It wants only to be read by someone who does not ask. Jef the porter has volunteered again, and the novel has so far ended the same way for him twice, which Dr Wauters records as a cure and I record as manners.
+
+  *Bed 12, again.* The dictionary, readmitted from the language school with four hundred new words and a second volume growing in the endpapers. The school wants it stopped. I have read the new words. They are for things we have that had no word: the smell of a bicycle shed in rain, the half-step on a stair you misjudge in the dark. I have filed my notes and declined to treat.
+
+  End of the year. Admitted, 1,204. Discharged well, 1,150. Still with us, 41. Died on the ward, 13, mostly very old, mostly in their sleep, all with someone reading to them. A book that is going quietly should be read to at the end, from wherever it falls open. That is not in the protocol. It is in mine.
+variants:
+  - paragraph: 4
+    text: "*Bed 12.* A dictionary of Flemish, admitted with swelling of the text block. It has been adding words in the night, mostly verbs, mostly kind ones. We have tried rest. We have tried shelving it beside a strict grammar. Prognosis uncertain. The night nurse says it added a word for the sound the radiators make, and she was pleased."

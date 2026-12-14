@@ -1,0 +1,77 @@
+schema: 2
+id: the-law-writers-day-book-1
+kind: book
+status: draft
+title: "The Day-Book of a Law-Writer’s Office in Chancery Lane, Part I"
+spine: "GARROD · DAY-BOOK"
+author: "Samuel Garrod, law-stationer"
+date: { year: 1837, display: "London, 1837" }
+
+stratum: 0
+class: 4
+division: 45
+mark: GAR
+form: q
+
+language: english
+physical:
+  dimensions_cm: [33, 21, 3]
+  mass_kg: 1.1
+  binding: "a tall quarto day-book in reversed calf gone dark and greasy at the edges, over stiff boards; the leaves ruled in red for folios, with a cash column at the right; a length of faded red tape tied through a hole punched in the front board; GARROD · DAY-BOOK in ink on the spine, and the volume numeral (I.1 to I.19) in roman on a plate at the head"
+  cover: "A tall, plain quarto in suede-rough reversed calf, the colour of wet sand in the middle and nearly black at the edges and corners where hands have held it. No lettering on the front, only the year 1837 written large in ink in the top corner. A length of red tape, faded to the pink of old brick, is threaded through a hole near the fore-edge and tied in a bow that has been retied many times."
+  condition: worn
+  colour: "sand and soot"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-law-writers-day-book, index: 1, of: 3 }
+room: scriptorium
+tells: [imprint-checks]
+
+text: |
+  *Day-book of the office of Samuel Garrod, law-stationer, 14 Chancery Lane, for the year 1837.* Folios at ninety words in Chancery and seventy-two at common law; the writers paid by the folio, the client charged by it, and the difference kept here, where it belongs.
+
+  Hilary Term. Folios copied this week, 4,212. Engrossed, three deeds. Paid Hobbs for nights, ten shillings; fined him a shilling for *plaintiff* twice in one line. Took on a new man, Purvis, who writes the fairest hand I have seen and cannot tell a bill from an answer. Gave him the affidavits. They do not argue.
+
+  The counting of a folio is the office’s oldest quarrel, and I set down the rule once so that it need not be argued again. Every word is a word; a figure is a word; a hyphen joins two and makes one; and a line left open at the foot for the clerk of the court to fill is counted as written. I check the first, the tenth and the fiftieth folio of every long copy by hand, and the writer who is short by a word in any of them is short by a word in all.
+
+  The office is five writers by day at the long desk under the window, and as many by night as the work calls for, who come up the back stair at seven and are paid at the door at six. Nights pay a halfpenny the folio more. The candles are their own, and they bring short ones.
+
+  Hobbs sits nearest the stove, by his own request, and has been there so long that the wall behind him is yellow. He is a loud writer, who breathes through his teeth, and the others have stopped hearing it. He holds his pen like a hammer and writes like a clerk of the Exchequer, which is to say, very well, and very slowly, and in the wrong tense.
+
+  ---
+
+  Rates. A fair copy of a bill or an answer: to the writer, three halfpence the folio; to the client, fourpence. Engrossing on parchment: to the writer, twopence; to the client, eightpence, the skins found by me. Mr Ashdown’s quills, a shilling the hundred, cut. Red tape at my own expense, which no client has ever believed.
+
+  Fines, as posted inside the door. A blot, a penny. A word left out, twopence. A line left out, the folio again at the writer’s charge. A name misspelt in an affidavit, sixpence, and the swearing to be done over, which costs the client’s temper and so is the dearest of all.
+
+  Easter Term. A new suit came in this week: Harbottle against the Thurrock Brick Company, concerning the brick-earth under twelve acres at Grays, which the Company has dug and which Mr Harbottle says he leased them only the top of. The bill alone runs to three hundred and forty folios. Mr Pryor of Lincoln’s Inn, who drew it, says it is short.
+
+  A deed of conveyance of a Kentish estate, on three skins, to be engrossed by Tuesday; the parchment-maker’s skins came on Friday, and one had a hole. We cut round the hole, which is a rule of the trade, and the engrosser wrote the deed so that the hole came between two clauses and cost it nothing. The client held the skin up to the window and said it was very fine, and could he see where the hole had been. I told him it was the place where the lawyers had been.
+
+  ---
+
+  Purvis has copied the Harbottle bill in nine days, clean, without one fine. I read it through at the window with the draft beside me and could not find him out. I asked him what it was about. He said bricks, he thought. It is not about bricks. It is about where the top of a field stops.
+
+  June. The King is dead, and the courts sat as usual, the writers with black crape on their sleeves, which I paid for, since a man in mourning writes no slower. Hobbs asked whether the new reign would mean new forms. I told him the forms were older than any reign and would outlast this one.
+
+  July. The Parliament dissolved, and the Bar gone out of the Inns to canvass, and the Courts as empty as a church on Monday. The office is full of lists, which are voters’ lists and are a different labour altogether, being all names and no argument. Purvis does one hundred and forty names in an hour and does not once smile. Hobbs has begun a letter to his sweetheart at the foot of a list, and it is in a better hand than the list.
+
+  Trinity Term. The Company has put in its answer, which is longer than the bill and says that nothing in it is so. Six hundred and thirty folios. Took on three night men for the fortnight. One, Tasker, writes an engrossing hand like a church door. One I sent off the first night for writing *answer* down a whole margin in his sleep.
+
+  Hobbs’s right hand is bad. It is the cramp, which is the writers’ complaint, and which takes a man at the third finger and goes slowly up the arm. I have told him to rest it, and he has told me he cannot afford to, which is true. I have put him on short folios for a week, and sent his night work to Purvis, who offered it before I asked. It is the first time I have seen the two of them speak.
+
+  ---
+
+  Vacation. The office quiet from August, as it always is, the bar gone to the country and the writers gone wherever writers go. Kept two men on at affidavits for the Insolvent Court, which knows no vacation. Had the long desk planed, and the inkstands scraped of three years’ crust.
+
+  Paid the quill bill, the paper bill and the tape bill at quarter-day, and the rent of the office, which is fifty-two pounds, and the rent of the back room, which is eleven. The sum of it is more than the fines and more than the night-money. I say this to nobody, but it is in the book, where a day-book keeps such things, and where only the next Garrod will find it.
+
+  Michaelmas Term. Interrogatories in Harbottle, two hundred folios, and depositions taken at Grays from fourteen brickmakers, every one of whom signs with a mark, and every mark at a different place on the line. Purvis copied the marks as well as the words, a cross to each, exact. Told him there was no call. He did it anyway.
+
+  Took on a boy to run the papers, a Lambeth lad of thirteen named Wick, who cannot write and can run. He is the first boy I have kept who could run to the Master’s office in Southampton Buildings, wait his turn, and come back with the right paper, and he asks nothing. I pay him four shillings. The writers have given him a stool and tell him what each word means, and he says *plaintiff* very seriously and does not know why.
+
+  The office shuts on Christmas Eve at four, and the writers go down the stair one by one with their coats buttoned to the chin. I gave each a shilling and each a goose, which I buy of a man in Leather Lane who throws in the giblets. Hobbs thanked me and said he would pay the goose in fines. I said it would be a very fat goose by then.
+
+  Year’s total, 151,040 folios. Fines taken, four pounds six shillings, of which Hobbs paid one pound two. The Harbottle suit is not yet at its hearing, and Mr Pryor says it will see two more years in this office if it sees a day. I have bought a second day-book against it.

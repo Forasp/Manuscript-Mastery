@@ -1,0 +1,838 @@
+{
+ "room": "bedroom",
+ "title": "The Keeper's Bedroom",
+ "size_m": [
+  16,
+  12,
+  6
+ ],
+ "area_m2": 192,
+ "floors": 1,
+ "origin": "main floor centre; north +Y, east +X; Blender metres (engine: -x, z, y)",
+ "pieces": [
+  {
+   "mesh": "SM_Floor_Planks_4m",
+   "pos": [
+    -6.0,
+    -4.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Planks_4m",
+   "pos": [
+    -6.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Planks_4m",
+   "pos": [
+    -6.0,
+    4.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Planks_4m",
+   "pos": [
+    -2.0,
+    -4.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Planks_4m",
+   "pos": [
+    -2.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Planks_4m",
+   "pos": [
+    -2.0,
+    4.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Planks_4m",
+   "pos": [
+    2.0,
+    -4.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Planks_4m",
+   "pos": [
+    2.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Planks_4m",
+   "pos": [
+    2.0,
+    4.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Planks_4m",
+   "pos": [
+    6.0,
+    -4.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Planks_4m",
+   "pos": [
+    6.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Planks_4m",
+   "pos": [
+    6.0,
+    4.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    -6.0,
+    -4.0,
+    6
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    -6.0,
+    0.0,
+    6
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    -6.0,
+    4.0,
+    6
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    -2.0,
+    -4.0,
+    6
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    -2.0,
+    0.0,
+    6
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    -2.0,
+    4.0,
+    6
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    2.0,
+    -4.0,
+    6
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    2.0,
+    0.0,
+    6
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    2.0,
+    4.0,
+    6
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    6.0,
+    -4.0,
+    6
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    6.0,
+    0.0,
+    6
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    6.0,
+    4.0,
+    6
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Wall_Panelled_4m_6",
+   "pos": [
+    -6.0,
+    -6.0,
+    0
+   ],
+   "yaw": 180
+  },
+  {
+   "mesh": "SM_Wall_Panelled_4m_6",
+   "pos": [
+    -2.0,
+    -6.0,
+    0
+   ],
+   "yaw": 180
+  },
+  {
+   "mesh": "SM_Wall_Panelled_4m_6",
+   "pos": [
+    2.0,
+    -6.0,
+    0
+   ],
+   "yaw": 180
+  },
+  {
+   "mesh": "SM_Wall_Panelled_4m_6",
+   "pos": [
+    6.0,
+    -6.0,
+    0
+   ],
+   "yaw": 180
+  },
+  {
+   "mesh": "SM_Wall_Panelled_4m_6",
+   "pos": [
+    -6.0,
+    6.0,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "mesh": "SM_Wall_Window_W1_2m",
+   "pos": [
+    -3.0,
+    6.0,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "mesh": "SM_Window_W1",
+   "pos": [
+    -3.0,
+    6.0,
+    0.9
+   ],
+   "yaw": 0
+  },
+  {
+   "mesh": "SM_Wall_Plaster_2m",
+   "pos": [
+    -3.0,
+    6.0,
+    3
+   ],
+   "yaw": 0
+  },
+  {
+   "mesh": "SM_Wall_Panelled_4m_6",
+   "pos": [
+    0.0,
+    6.0,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "mesh": "SM_Wall_Window_W1_2m",
+   "pos": [
+    3.0,
+    6.0,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "mesh": "SM_Window_W1",
+   "pos": [
+    3.0,
+    6.0,
+    0.9
+   ],
+   "yaw": 0
+  },
+  {
+   "mesh": "SM_Wall_Plaster_2m",
+   "pos": [
+    3.0,
+    6.0,
+    3
+   ],
+   "yaw": 0
+  },
+  {
+   "mesh": "SM_Wall_Panelled_4m_6",
+   "pos": [
+    6.0,
+    6.0,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "mesh": "SM_Wall_Panelled_4m_6",
+   "pos": [
+    -8.0,
+    -4.0,
+    0
+   ],
+   "yaw": 90
+  },
+  {
+   "mesh": "SM_Wall_Panelled_4m_6",
+   "pos": [
+    -8.0,
+    0.0,
+    0
+   ],
+   "yaw": 90
+  },
+  {
+   "mesh": "SM_Wall_Panelled_4m_6",
+   "pos": [
+    -8.0,
+    4.0,
+    0
+   ],
+   "yaw": 90
+  },
+  {
+   "mesh": "SM_Wall_Panelled_4m_6",
+   "pos": [
+    8.0,
+    -4.0,
+    0
+   ],
+   "yaw": -90
+  },
+  {
+   "mesh": "SM_Wall_Panelled_4m_6",
+   "pos": [
+    8.0,
+    0.0,
+    0
+   ],
+   "yaw": -90
+  },
+  {
+   "mesh": "SM_Wall_Panelled_4m_6",
+   "pos": [
+    8.0,
+    4.0,
+    0
+   ],
+   "yaw": -90
+  },
+  {
+   "mesh": "SM_Door_D1",
+   "pos": [
+    2.6,
+    -5.8,
+    0
+   ],
+   "yaw": 180,
+   "note": "the door"
+  },
+  {
+   "mesh": "SM_Bed_Keeper",
+   "pos": [
+    0.0,
+    4.75,
+    0
+   ],
+   "yaw": 0,
+   "note": "head to the north wall; SOCKET_Sleep: eight hours"
+  },
+  {
+   "mesh": "SM_Bedclothes_Tumbled",
+   "pos": [
+    1.9,
+    3.7,
+    0
+   ],
+   "yaw": 20,
+   "note": "the mess: the bedclothes off the bed"
+  },
+  {
+   "mesh": "SM_Plush_Calico",
+   "pos": [
+    0.3,
+    3.95,
+    0.86
+   ],
+   "yaw": 160,
+   "note": "the cat on the bed, at its foot (the cat's spot; bedroom.wake-novel)"
+  },
+  {
+   "mesh": "SM_Nightstand",
+   "pos": [
+    -1.3,
+    5.64,
+    0
+   ],
+   "yaw": 0,
+   "note": "SOCKET_Candle: the candlestick; SOCKET_Lamp"
+  },
+  {
+   "mesh": "SM_BedsideShelf",
+   "pos": [
+    -1.3,
+    5.69,
+    0
+   ],
+   "yaw": 0,
+   "note": "the-furnishings-list on SOCKET_Slot_1 (keepers-bedroom.bedside-shelf)"
+  },
+  {
+   "mesh": "SM_BlanketChest",
+   "pos": [
+    0.0,
+    3.25,
+    0
+   ],
+   "yaw": 0,
+   "note": "at the foot; mess: lid open (SM_BlanketChest_Lid at SOCKET_Lid, -100 deg)"
+  },
+  {
+   "mesh": "SM_BlanketChest_Lid",
+   "pos": [
+    0.0,
+    3.5,
+    0.48
+   ],
+   "yaw": 0
+  },
+  {
+   "mesh": "SM_Blanket_Folded_Grey",
+   "pos": [
+    -1.0,
+    2.75,
+    0
+   ],
+   "yaw": 15,
+   "note": "half out of the chest"
+  },
+  {
+   "mesh": "SM_Blanket_Folded_Blue",
+   "pos": [
+    0.0,
+    3.25,
+    0.1
+   ],
+   "yaw": 0,
+   "note": "in the chest (the blue one, for winter)"
+  },
+  {
+   "mesh": "SM_WindowSeat",
+   "pos": [
+    3.0,
+    5.5,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "mesh": "SM_WindowCurtains_Heap",
+   "pos": [
+    2.8,
+    5.5,
+    0.48
+   ],
+   "yaw": 0,
+   "note": "the curtains down on the seat (bedroom.window)"
+  },
+  {
+   "mesh": "SM_KeepsakeShelf",
+   "pos": [
+    5.6,
+    5.63,
+    0
+   ],
+   "yaw": 0,
+   "note": "four keepsakes (SOCKET_Slot_1..4); the Order does not keep it"
+  },
+  {
+   "mesh": "SM_Washstand",
+   "pos": [
+    -7.55,
+    3.2,
+    0
+   ],
+   "yaw": 90,
+   "note": "SOCKET_Card: aired-on-the-second (home slot bedroom.washstand)"
+  },
+  {
+   "mesh": "SM_JugBasin_White",
+   "pos": [
+    -7.53,
+    3.2,
+    0.8
+   ],
+   "yaw": 90,
+   "note": "scenery pair; the items are SM_Jug_* / SM_Basin_* on SOCKET_Jug / SOCKET_Basin"
+  },
+  {
+   "mesh": "SM_Grate_Small",
+   "pos": [
+    -7.6,
+    -2.0,
+    0
+   ],
+   "yaw": 90
+  },
+  {
+   "mesh": "SM_ReadingChair",
+   "pos": [
+    -5.8,
+    -2.9,
+    0
+   ],
+   "yaw": 115,
+   "note": "the mess: on its back"
+  },
+  {
+   "mesh": "SM_SideTable",
+   "pos": [
+    -6.4,
+    -0.5,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "mesh": "SM_Lamp_PaperShade",
+   "pos": [
+    -6.4,
+    -0.5,
+    0.65
+   ],
+   "yaw": 0
+  },
+  {
+   "mesh": "SM_Wardrobe",
+   "pos": [
+    5.9,
+    -5.54,
+    0
+   ],
+   "yaw": 180,
+   "note": "the wardrobe; its pegs are the rail beside it"
+  },
+  {
+   "mesh": "SM_PegRail",
+   "pos": [
+    4.25,
+    -5.85,
+    1.6
+   ],
+   "yaw": 180,
+   "note": "the wardrobe pegs: nightshirt and cardigan (SOCKET_Peg_1..3)"
+  }
+ ],
+ "portals": [
+  {
+   "id": "bedroom.door",
+   "door": "vestibule-bedroom",
+   "to": "vestibule.porters-alcove",
+   "lock": "none",
+   "pos": [
+    2.0,
+    -5.8,
+    0
+   ],
+   "yaw": 180,
+   "spawn": [
+    2.0,
+    -4.25,
+    0
+   ],
+   "spawn_m": 1.6,
+   "door_class": "oak",
+   "stratum_tint": 0
+  }
+ ],
+ "lights": [
+  {
+   "kind": "window",
+   "pos": [
+    -3.0,
+    5.0,
+    1.8
+   ],
+   "yaw": 0,
+   "colour": "#E9E4D6",
+   "strength": 1.1,
+   "range": 8
+  },
+  {
+   "kind": "window",
+   "pos": [
+    3.0,
+    5.0,
+    1.8
+   ],
+   "yaw": 0,
+   "colour": "#E9E4D6",
+   "strength": 1.1,
+   "range": 8
+  },
+  {
+   "kind": "point",
+   "pos": [
+    -7.2,
+    -2.0,
+    0.4
+   ],
+   "colour": "#FF8A3A",
+   "intensity": 1.6,
+   "range": 5,
+   "note": "the grate (dark until kindled)",
+   "kindle": true
+  },
+  {
+   "kind": "point",
+   "pos": [
+    -6.4,
+    -0.5,
+    1.0
+   ],
+   "colour": "#F2C27A",
+   "intensity": 1.3,
+   "range": 5,
+   "note": "the reading lamp"
+  },
+  {
+   "kind": "point",
+   "pos": [
+    0,
+    0,
+    5.2
+   ],
+   "colour": "#E9DCC0",
+   "intensity": 1.2,
+   "range": 10,
+   "note": "a little room light: the house keeps it dim"
+  }
+ ],
+ "markers": [
+  {
+   "id": "bedroom.door-frame",
+   "pos": [
+    1.05,
+    -5.83,
+    1.5
+   ],
+   "yaw": 180,
+   "note": "the-keepers-room-card, framed inside the door"
+  },
+  {
+   "id": "bedroom.cat",
+   "pos": [
+    0.3,
+    3.95,
+    0.86
+   ],
+   "yaw": 160,
+   "note": "the stuffed calico at the foot of the bed; on the pillow once the bed is made (SM_Bed_Keeper SOCKET_CatPillow)"
+  },
+  {
+   "id": "bedroom.nightstand",
+   "pos": [
+    -1.3,
+    5.64,
+    0
+   ],
+   "yaw": 180,
+   "note": "the nightstand (SM_Nightstand): Nightstand: Candlestick on SOCKET_Candle"
+  },
+  {
+   "id": "bedroom.bed-steps",
+   "pos": [
+    1.05,
+    4.5,
+    0
+   ],
+   "yaw": -90,
+   "note": "beside the bed: the slippers (and the bed-steps variant)"
+  },
+  {
+   "id": "bedroom.curtain-rail",
+   "pos": [
+    3.0,
+    5.72,
+    0.71
+   ],
+   "yaw": 180,
+   "note": "the east window: hang a curtains variant here (origin = rod centre at the floor line)"
+  },
+  {
+   "id": "bedroom.curtain-rail-2",
+   "pos": [
+    -3.0,
+    5.72,
+    0.71
+   ],
+   "yaw": 180,
+   "note": "the west window: the same curtains variant"
+  },
+  {
+   "id": "bedroom.keepsake-shelf",
+   "pos": [
+    5.6,
+    5.63,
+    0
+   ],
+   "yaw": 180,
+   "note": "the keepsake shelf by the window: SM_KeepsakeShelf SOCKET_Slot_1..4"
+  },
+  {
+   "id": "bedroom.washstand",
+   "pos": [
+    -7.45,
+    2.9,
+    0.8
+   ],
+   "yaw": 90,
+   "note": "aired-on-the-second, propped against the jug"
+  },
+  {
+   "id": "bedroom.rug",
+   "pos": [
+    -5.6,
+    -2.0,
+    0.0
+   ],
+   "yaw": 90,
+   "note": "rug slot (writing's three: Turkey red, indigo, plain rush)"
+  },
+  {
+   "id": "bedroom.footstool",
+   "pos": [
+    -5.0,
+    -3.4,
+    0.0
+   ],
+   "yaw": 115,
+   "note": "footstool slot"
+  },
+  {
+   "id": "bedroom.decor-wall-1",
+   "pos": [
+    -7.84,
+    -4.2,
+    1.7
+   ],
+   "yaw": 90,
+   "note": "picture slot"
+  },
+  {
+   "id": "bedroom.decor-wall-2",
+   "pos": [
+    -7.84,
+    0.4,
+    1.7
+   ],
+   "yaw": 90,
+   "note": "picture slot"
+  },
+  {
+   "id": "bedroom.pegs",
+   "pos": [
+    4.25,
+    -5.85,
+    1.6
+   ],
+   "yaw": 180,
+   "note": "the peg rail (SM_PegRail), origin on the wall"
+  }
+ ],
+ "decals": [],
+ "particles": [],
+ "environment": {},
+ "capacity": {
+  "cases": {},
+  "slots": 0
+ },
+ "notes": [
+  "writing (rooms.md \u00a7 32): one floor, ~16 x 12 m (192 m2); here 16 x 12, 6 m to the flat ceiling.",
+  "MESS STATE as placed (a small one): the bedclothes tumbled on the floor, the chest lid open and a blanket half out, the curtains down on the window seat, the reading chair on its back (rotate it -90 about X at its back legs). Made / hung pieces go on the sockets of SM_Bed_Keeper (sheet, blanket, pillow, bedspread, the cat) and the bedroom.curtain-rail / curtain-rail-2 markers.",
+  "Two windows (W1 in the north wall either side of the bed), each with a curtain rail marker.",
+  "The keepsake shelf by the east window: SM_KeepsakeShelf, four places (SOCKET_Slot_1..4). The bedside shelf over the nightstand: SM_BedsideShelf (SOCKET_Slot_1..3), the-furnishings-list's place.",
+  "The nightstand: SM_Nightstand (SOCKET_Candle: the candlestick; SOCKET_Lamp). The wardrobe: SM_Wardrobe, with SM_PegRail on the wall beside it (SOCKET_Peg_1..3)."
+ ],
+ "source": "art/blender/scripts/blockout.py"
+}

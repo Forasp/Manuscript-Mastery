@@ -1,0 +1,1878 @@
+{
+ "room": "lead-stack",
+ "title": "The Lead Stack",
+ "size_m": [
+  20,
+  20,
+  6
+ ],
+ "area_m2": 400,
+ "floors": 1,
+ "origin": "main floor centre; north +Y, east +X; Blender metres (engine: -x, z, y)",
+ "pieces": [
+  {
+   "mesh": "SM_Floor_Stone_4m",
+   "pos": [
+    -8.0,
+    -8.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Stone_4m",
+   "pos": [
+    -8.0,
+    -4.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Stone_4m",
+   "pos": [
+    -8.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Stone_4m",
+   "pos": [
+    -8.0,
+    4.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Stone_4m",
+   "pos": [
+    -8.0,
+    8.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Stone_4m",
+   "pos": [
+    -4.0,
+    -8.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Stone_4m",
+   "pos": [
+    -4.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Stone_4m",
+   "pos": [
+    -4.0,
+    8.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Stone_4m",
+   "pos": [
+    0.0,
+    -8.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Stone_4m",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Stone_4m",
+   "pos": [
+    0.0,
+    8.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Stone_4m",
+   "pos": [
+    4.0,
+    -8.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Stone_4m",
+   "pos": [
+    4.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Stone_4m",
+   "pos": [
+    4.0,
+    8.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Stone_4m",
+   "pos": [
+    8.0,
+    -8.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Stone_4m",
+   "pos": [
+    8.0,
+    -4.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Stone_4m",
+   "pos": [
+    8.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Stone_4m",
+   "pos": [
+    8.0,
+    4.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Stone_4m",
+   "pos": [
+    8.0,
+    8.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Bowed_4m",
+   "pos": [
+    -4,
+    -4,
+    0
+   ],
+   "yaw": 0.0,
+   "note": "bowed (swap for SM_Floor_Stone_4m when solved)"
+  },
+  {
+   "mesh": "SM_Floor_Bowed_4m",
+   "pos": [
+    -4,
+    4,
+    0
+   ],
+   "yaw": 0.0,
+   "note": "bowed (swap for SM_Floor_Stone_4m when solved)"
+  },
+  {
+   "mesh": "SM_Floor_Bowed_4m",
+   "pos": [
+    0,
+    -4,
+    0
+   ],
+   "yaw": 0.0,
+   "note": "bowed (swap for SM_Floor_Stone_4m when solved)"
+  },
+  {
+   "mesh": "SM_Floor_Bowed_4m",
+   "pos": [
+    0,
+    4,
+    0
+   ],
+   "yaw": 0.0,
+   "note": "bowed (swap for SM_Floor_Stone_4m when solved)"
+  },
+  {
+   "mesh": "SM_Floor_Bowed_4m",
+   "pos": [
+    4,
+    -4,
+    0
+   ],
+   "yaw": 0.0,
+   "note": "bowed (swap for SM_Floor_Stone_4m when solved)"
+  },
+  {
+   "mesh": "SM_Floor_Bowed_4m",
+   "pos": [
+    4,
+    4,
+    0
+   ],
+   "yaw": 0.0,
+   "note": "bowed (swap for SM_Floor_Stone_4m when solved)"
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    -8.0,
+    -8.0,
+    6
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    -8.0,
+    -4.0,
+    6
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    -8.0,
+    0.0,
+    6
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    -8.0,
+    4.0,
+    6
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    -8.0,
+    8.0,
+    6
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    -4.0,
+    -8.0,
+    6
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    -4.0,
+    -4.0,
+    6
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    -4.0,
+    0.0,
+    6
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    -4.0,
+    4.0,
+    6
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    -4.0,
+    8.0,
+    6
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    0.0,
+    -8.0,
+    6
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    0.0,
+    -4.0,
+    6
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    0.0,
+    0.0,
+    6
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    0.0,
+    4.0,
+    6
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    0.0,
+    8.0,
+    6
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    4.0,
+    -8.0,
+    6
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    4.0,
+    -4.0,
+    6
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    4.0,
+    0.0,
+    6
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    4.0,
+    4.0,
+    6
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    4.0,
+    8.0,
+    6
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    8.0,
+    -8.0,
+    6
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    8.0,
+    -4.0,
+    6
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    8.0,
+    0.0,
+    6
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    8.0,
+    4.0,
+    6
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    8.0,
+    8.0,
+    6
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Wall_Panelled_4m_6",
+   "pos": [
+    -8.0,
+    -10.0,
+    0
+   ],
+   "yaw": 180
+  },
+  {
+   "mesh": "SM_Wall_Panelled_4m_6",
+   "pos": [
+    -4.0,
+    -10.0,
+    0
+   ],
+   "yaw": 180
+  },
+  {
+   "mesh": "SM_Wall_Portal_P1_4m",
+   "pos": [
+    0.0,
+    -10.0,
+    0
+   ],
+   "yaw": 180
+  },
+  {
+   "mesh": "SM_IronDoor_Leaf_L",
+   "pos": [
+    1.2,
+    -9.81,
+    0
+   ],
+   "yaw": 180
+  },
+  {
+   "mesh": "SM_IronDoor_Leaf_R",
+   "pos": [
+    -1.2,
+    -9.81,
+    0
+   ],
+   "yaw": 180
+  },
+  {
+   "mesh": "SM_Portal_Threshold",
+   "pos": [
+    0.0,
+    -10.0,
+    0
+   ],
+   "yaw": 180
+  },
+  {
+   "mesh": "SM_Wall_Panelled_4m_6",
+   "pos": [
+    4.0,
+    -10.0,
+    0
+   ],
+   "yaw": 180
+  },
+  {
+   "mesh": "SM_Wall_Panelled_4m_6",
+   "pos": [
+    8.0,
+    -10.0,
+    0
+   ],
+   "yaw": 180
+  },
+  {
+   "mesh": "SM_Wall_Panelled_4m_6",
+   "pos": [
+    -8.0,
+    10.0,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "mesh": "SM_Wall_Panelled_4m_6",
+   "pos": [
+    -4.0,
+    10.0,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "mesh": "SM_Wall_Panelled_4m_6",
+   "pos": [
+    0.0,
+    10.0,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "mesh": "SM_Wall_Panelled_4m_6",
+   "pos": [
+    4.0,
+    10.0,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "mesh": "SM_Wall_Panelled_4m_6",
+   "pos": [
+    8.0,
+    10.0,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "mesh": "SM_Wall_Panelled_4m_6",
+   "pos": [
+    -10.0,
+    -8.0,
+    0
+   ],
+   "yaw": 90
+  },
+  {
+   "mesh": "SM_Wall_Panelled_4m_6",
+   "pos": [
+    -10.0,
+    -4.0,
+    0
+   ],
+   "yaw": 90
+  },
+  {
+   "mesh": "SM_Wall_Window_W2_2m_Tall",
+   "pos": [
+    -10.0,
+    -1.0,
+    0
+   ],
+   "yaw": 90
+  },
+  {
+   "mesh": "SM_Window_W2",
+   "pos": [
+    -10.0,
+    -1.0,
+    0.9
+   ],
+   "yaw": 90
+  },
+  {
+   "mesh": "SM_Wall_Panelled_2m_Tall",
+   "pos": [
+    -10.0,
+    1.0,
+    0
+   ],
+   "yaw": 90
+  },
+  {
+   "mesh": "SM_Wall_Panelled_4m_6",
+   "pos": [
+    -10.0,
+    4.0,
+    0
+   ],
+   "yaw": 90
+  },
+  {
+   "mesh": "SM_Wall_Panelled_4m_6",
+   "pos": [
+    -10.0,
+    8.0,
+    0
+   ],
+   "yaw": 90
+  },
+  {
+   "mesh": "SM_Wall_Panelled_4m_6",
+   "pos": [
+    10.0,
+    -8.0,
+    0
+   ],
+   "yaw": -90
+  },
+  {
+   "mesh": "SM_Wall_Panelled_4m_6",
+   "pos": [
+    10.0,
+    -4.0,
+    0
+   ],
+   "yaw": -90
+  },
+  {
+   "mesh": "SM_Wall_Panelled_4m_6",
+   "pos": [
+    10.0,
+    0.0,
+    0
+   ],
+   "yaw": -90
+  },
+  {
+   "mesh": "SM_Wall_Panelled_4m_6",
+   "pos": [
+    10.0,
+    4.0,
+    0
+   ],
+   "yaw": -90
+  },
+  {
+   "mesh": "SM_Wall_Panelled_4m_6",
+   "pos": [
+    10.0,
+    8.0,
+    0
+   ],
+   "yaw": -90
+  },
+  {
+   "mesh": "SM_ScribeDesk",
+   "pos": [
+    3.2,
+    -7.4,
+    0
+   ],
+   "yaw": -90,
+   "note": "the clerk's desk (lead-stack.clerks-desk)"
+  },
+  {
+   "mesh": "SM_BayLamp_Shaded",
+   "pos": [
+    3.5,
+    -6.3,
+    0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_LedgerBay_Bowed",
+   "pos": [
+    -5.0,
+    -4.02,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "mesh": "SM_LedgerBay_Bowed",
+   "pos": [
+    -5.0,
+    -3.98,
+    0
+   ],
+   "yaw": 180
+  },
+  {
+   "mesh": "SM_LedgerBay_Bowed",
+   "pos": [
+    -3.0,
+    -4.02,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "mesh": "SM_LedgerBay_Bowed",
+   "pos": [
+    -3.0,
+    -3.98,
+    0
+   ],
+   "yaw": 180
+  },
+  {
+   "mesh": "SM_LedgerBay_Bowed",
+   "pos": [
+    -1.0,
+    -4.02,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "mesh": "SM_LedgerBay_Bowed",
+   "pos": [
+    -1.0,
+    -3.98,
+    0
+   ],
+   "yaw": 180
+  },
+  {
+   "mesh": "SM_LedgerBay_Bowed",
+   "pos": [
+    1.0,
+    -4.02,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "mesh": "SM_LedgerBay_Bowed",
+   "pos": [
+    1.0,
+    -3.98,
+    0
+   ],
+   "yaw": 180
+  },
+  {
+   "mesh": "SM_LedgerBay_Bowed",
+   "pos": [
+    3.0,
+    -4.02,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "mesh": "SM_LedgerBay_Bowed",
+   "pos": [
+    3.0,
+    -3.98,
+    0
+   ],
+   "yaw": 180
+  },
+  {
+   "mesh": "SM_LedgerBay_Bowed",
+   "pos": [
+    5.0,
+    -4.02,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "mesh": "SM_LedgerBay_Bowed",
+   "pos": [
+    5.0,
+    -3.98,
+    0
+   ],
+   "yaw": 180
+  },
+  {
+   "mesh": "SM_LedgerBay_Bowed",
+   "pos": [
+    -5.0,
+    3.98,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "mesh": "SM_LedgerBay_Bowed",
+   "pos": [
+    -5.0,
+    4.02,
+    0
+   ],
+   "yaw": 180
+  },
+  {
+   "mesh": "SM_LedgerBay_Bowed",
+   "pos": [
+    -3.0,
+    3.98,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "mesh": "SM_LedgerBay_Bowed",
+   "pos": [
+    -3.0,
+    4.02,
+    0
+   ],
+   "yaw": 180
+  },
+  {
+   "mesh": "SM_LedgerBay_Bowed",
+   "pos": [
+    -1.0,
+    3.98,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "mesh": "SM_LedgerBay_Bowed",
+   "pos": [
+    -1.0,
+    4.02,
+    0
+   ],
+   "yaw": 180
+  },
+  {
+   "mesh": "SM_LedgerBay_Bowed",
+   "pos": [
+    1.0,
+    3.98,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "mesh": "SM_LedgerBay_Bowed",
+   "pos": [
+    1.0,
+    4.02,
+    0
+   ],
+   "yaw": 180
+  },
+  {
+   "mesh": "SM_LedgerBay_Bowed",
+   "pos": [
+    3.0,
+    3.98,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "mesh": "SM_LedgerBay_Bowed",
+   "pos": [
+    3.0,
+    4.02,
+    0
+   ],
+   "yaw": 180
+  },
+  {
+   "mesh": "SM_LedgerBay_Bowed",
+   "pos": [
+    5.0,
+    3.98,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "mesh": "SM_LedgerBay_Bowed",
+   "pos": [
+    5.0,
+    4.02,
+    0
+   ],
+   "yaw": 180
+  },
+  {
+   "mesh": "SM_LedgerBay_Bowed",
+   "pos": [
+    -8.0,
+    9.79,
+    0
+   ],
+   "yaw": 0,
+   "note": "a wall run of ledger bays"
+  },
+  {
+   "mesh": "SM_LedgerBay_Bowed",
+   "pos": [
+    -6.0,
+    9.79,
+    0
+   ],
+   "yaw": 0,
+   "note": "a wall run of ledger bays"
+  },
+  {
+   "mesh": "SM_LedgerBay_Bowed",
+   "pos": [
+    -4.0,
+    9.79,
+    0
+   ],
+   "yaw": 0,
+   "note": "a wall run of ledger bays"
+  },
+  {
+   "mesh": "SM_LedgerBay_Bowed",
+   "pos": [
+    -2.0,
+    9.79,
+    0
+   ],
+   "yaw": 0,
+   "note": "a wall run of ledger bays"
+  },
+  {
+   "mesh": "SM_LedgerBay_Bowed",
+   "pos": [
+    0.0,
+    9.79,
+    0
+   ],
+   "yaw": 0,
+   "note": "a wall run of ledger bays"
+  },
+  {
+   "mesh": "SM_LedgerBay_Bowed",
+   "pos": [
+    2.0,
+    9.79,
+    0
+   ],
+   "yaw": 0,
+   "note": "a wall run of ledger bays"
+  },
+  {
+   "mesh": "SM_LedgerBay_Bowed",
+   "pos": [
+    4.0,
+    9.79,
+    0
+   ],
+   "yaw": 0,
+   "note": "a wall run of ledger bays"
+  },
+  {
+   "mesh": "SM_LedgerBay_Bowed",
+   "pos": [
+    6.0,
+    9.79,
+    0
+   ],
+   "yaw": 0,
+   "note": "a wall run of ledger bays"
+  },
+  {
+   "mesh": "SM_LedgerBay_Bowed",
+   "pos": [
+    8.0,
+    9.79,
+    0
+   ],
+   "yaw": 0,
+   "note": "a wall run of ledger bays"
+  },
+  {
+   "mesh": "SM_LedgerBay_Bowed",
+   "pos": [
+    9.79,
+    -8.0,
+    0
+   ],
+   "yaw": -90,
+   "note": "a wall run of ledger bays"
+  },
+  {
+   "mesh": "SM_LedgerBay_Bowed",
+   "pos": [
+    9.79,
+    -6.0,
+    0
+   ],
+   "yaw": -90,
+   "note": "a wall run of ledger bays"
+  },
+  {
+   "mesh": "SM_LedgerBay_Bowed",
+   "pos": [
+    9.79,
+    -4.0,
+    0
+   ],
+   "yaw": -90,
+   "note": "a wall run of ledger bays"
+  },
+  {
+   "mesh": "SM_LedgerBay_Bowed",
+   "pos": [
+    9.79,
+    -2.0,
+    0
+   ],
+   "yaw": -90,
+   "note": "a wall run of ledger bays"
+  },
+  {
+   "mesh": "SM_LedgerBay_Bowed",
+   "pos": [
+    9.79,
+    -0.0,
+    0
+   ],
+   "yaw": -90,
+   "note": "a wall run of ledger bays"
+  },
+  {
+   "mesh": "SM_LedgerBay_Bowed",
+   "pos": [
+    9.79,
+    2.0,
+    0
+   ],
+   "yaw": -90,
+   "note": "a wall run of ledger bays"
+  },
+  {
+   "mesh": "SM_LedgerBay_Bowed",
+   "pos": [
+    9.79,
+    4.0,
+    0
+   ],
+   "yaw": -90,
+   "note": "a wall run of ledger bays"
+  },
+  {
+   "mesh": "SM_LedgerBay_Bowed",
+   "pos": [
+    9.79,
+    6.0,
+    0
+   ],
+   "yaw": -90,
+   "note": "a wall run of ledger bays"
+  },
+  {
+   "mesh": "SM_LedgerBay_Bowed",
+   "pos": [
+    9.79,
+    8.0,
+    0
+   ],
+   "yaw": -90,
+   "note": "a wall run of ledger bays"
+  },
+  {
+   "mesh": "SM_LedgerBay_Bowed",
+   "pos": [
+    -9.79,
+    -8.0,
+    0
+   ],
+   "yaw": 90,
+   "note": "a wall run of ledger bays"
+  },
+  {
+   "mesh": "SM_LedgerBay_Bowed",
+   "pos": [
+    -9.79,
+    -6.0,
+    0
+   ],
+   "yaw": 90,
+   "note": "a wall run of ledger bays"
+  },
+  {
+   "mesh": "SM_LedgerBay_Bowed",
+   "pos": [
+    -9.79,
+    -4.0,
+    0
+   ],
+   "yaw": 90,
+   "note": "a wall run of ledger bays"
+  },
+  {
+   "mesh": "SM_LedgerBay_Bowed",
+   "pos": [
+    -9.79,
+    2.0,
+    0
+   ],
+   "yaw": 90,
+   "note": "a wall run of ledger bays"
+  },
+  {
+   "mesh": "SM_LedgerBay_Bowed",
+   "pos": [
+    -9.79,
+    4.0,
+    0
+   ],
+   "yaw": 90,
+   "note": "a wall run of ledger bays"
+  },
+  {
+   "mesh": "SM_LedgerBay_Bowed",
+   "pos": [
+    -9.79,
+    6.0,
+    0
+   ],
+   "yaw": 90,
+   "note": "a wall run of ledger bays"
+  },
+  {
+   "mesh": "SM_LedgerBay_Bowed",
+   "pos": [
+    -9.79,
+    8.0,
+    0
+   ],
+   "yaw": 90,
+   "note": "a wall run of ledger bays"
+  },
+  {
+   "mesh": "SM_LedgerBay_Bowed",
+   "pos": [
+    -8.0,
+    -9.79,
+    0
+   ],
+   "yaw": 180,
+   "note": "a wall run of ledger bays"
+  },
+  {
+   "mesh": "SM_LedgerBay_Bowed",
+   "pos": [
+    -6.0,
+    -9.79,
+    0
+   ],
+   "yaw": 180,
+   "note": "a wall run of ledger bays"
+  },
+  {
+   "mesh": "SM_LedgerBay_Bowed",
+   "pos": [
+    -4.0,
+    -9.79,
+    0
+   ],
+   "yaw": 180,
+   "note": "a wall run of ledger bays"
+  },
+  {
+   "mesh": "SM_LedgerBay_Bowed",
+   "pos": [
+    4.0,
+    -9.79,
+    0
+   ],
+   "yaw": 180,
+   "note": "a wall run of ledger bays"
+  },
+  {
+   "mesh": "SM_LedgerBay_Bowed",
+   "pos": [
+    6.0,
+    -9.79,
+    0
+   ],
+   "yaw": 180,
+   "note": "a wall run of ledger bays"
+  },
+  {
+   "mesh": "SM_LedgerBay_Bowed",
+   "pos": [
+    8.0,
+    -9.79,
+    0
+   ],
+   "yaw": 180,
+   "note": "a wall run of ledger bays"
+  },
+  {
+   "mesh": "SM_LedgerStack",
+   "pos": [
+    -7.0,
+    7.5,
+    0
+   ],
+   "yaw": 15
+  },
+  {
+   "mesh": "SM_LedgerStack",
+   "pos": [
+    7.0,
+    -2.0,
+    0
+   ],
+   "yaw": 15
+  },
+  {
+   "mesh": "SM_LedgerStack",
+   "pos": [
+    -7.5,
+    -6.0,
+    0
+   ],
+   "yaw": 15
+  },
+  {
+   "mesh": "SM_LedgerStack",
+   "pos": [
+    6.5,
+    7.5,
+    0
+   ],
+   "yaw": 0,
+   "note": "the Survey entry for the Margin: a blank page (H)"
+  },
+  {
+   "mesh": "SM_HangingLamp",
+   "pos": [
+    -5,
+    0,
+    5.2
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_HangingLamp",
+   "pos": [
+    5,
+    0,
+    5.2
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_LedgerStack",
+   "pos": [
+    -5.625,
+    -7.125,
+    0.0
+   ],
+   "yaw": 180,
+   "note": "dressing (auto)"
+  },
+  {
+   "mesh": "SM_LedgerStack",
+   "pos": [
+    -5.625,
+    -7.125,
+    0.42
+   ],
+   "yaw": 183,
+   "note": "dressing (auto)"
+  },
+  {
+   "mesh": "SM_LedgerStack",
+   "pos": [
+    -6.085,
+    -7.145,
+    0.0
+   ],
+   "yaw": 178,
+   "note": "dressing (auto)"
+  },
+  {
+   "mesh": "SM_LedgerStack",
+   "pos": [
+    -6.085,
+    -7.145,
+    0.42
+   ],
+   "yaw": 181,
+   "note": "dressing (auto)"
+  },
+  {
+   "mesh": "SM_LedgerStack",
+   "pos": [
+    -5.165,
+    -7.115,
+    0.0
+   ],
+   "yaw": 182,
+   "note": "dressing (auto)"
+  },
+  {
+   "mesh": "SM_LedgerStack",
+   "pos": [
+    -5.625,
+    -7.525,
+    0.0
+   ],
+   "yaw": 270,
+   "note": "dressing (auto)"
+  },
+  {
+   "mesh": "SM_LedgerStand",
+   "pos": [
+    6.375,
+    -7.225,
+    0.0
+   ],
+   "yaw": 180,
+   "note": "dressing (auto)"
+  },
+  {
+   "mesh": "SM_Stool",
+   "pos": [
+    6.375,
+    -6.625,
+    0.0
+   ],
+   "yaw": 180,
+   "note": "dressing (auto)"
+  },
+  {
+   "mesh": "SM_LedgerStack",
+   "pos": [
+    5.675,
+    -7.225,
+    0.0
+   ],
+   "yaw": 180,
+   "note": "dressing (auto)"
+  },
+  {
+   "mesh": "SM_LedgerStack",
+   "pos": [
+    5.675,
+    -7.225,
+    0.42
+   ],
+   "yaw": 178,
+   "note": "dressing (auto)"
+  },
+  {
+   "mesh": "SM_LedgerStack",
+   "pos": [
+    -7.125,
+    4.875,
+    0.0
+   ],
+   "yaw": 90,
+   "note": "dressing (auto)"
+  },
+  {
+   "mesh": "SM_LedgerStack",
+   "pos": [
+    -7.125,
+    4.875,
+    0.42
+   ],
+   "yaw": 93,
+   "note": "dressing (auto)"
+  },
+  {
+   "mesh": "SM_LedgerStack",
+   "pos": [
+    -7.145,
+    5.335,
+    0.0
+   ],
+   "yaw": 88,
+   "note": "dressing (auto)"
+  },
+  {
+   "mesh": "SM_LedgerStack",
+   "pos": [
+    -7.145,
+    5.335,
+    0.42
+   ],
+   "yaw": 91,
+   "note": "dressing (auto)"
+  },
+  {
+   "mesh": "SM_LedgerStack",
+   "pos": [
+    -7.115,
+    4.415,
+    0.0
+   ],
+   "yaw": 92,
+   "note": "dressing (auto)"
+  },
+  {
+   "mesh": "SM_LedgerStack",
+   "pos": [
+    -7.525,
+    4.875,
+    0.0
+   ],
+   "yaw": 180,
+   "note": "dressing (auto)"
+  },
+  {
+   "mesh": "SM_LedgerStand",
+   "pos": [
+    7.475,
+    6.375,
+    0.0
+   ],
+   "yaw": 270,
+   "note": "dressing (auto)"
+  },
+  {
+   "mesh": "SM_Stool",
+   "pos": [
+    6.875,
+    6.375,
+    0.0
+   ],
+   "yaw": 270,
+   "note": "dressing (auto)"
+  },
+  {
+   "mesh": "SM_LedgerStack",
+   "pos": [
+    7.475,
+    5.675,
+    0.0
+   ],
+   "yaw": 270,
+   "note": "dressing (auto)"
+  },
+  {
+   "mesh": "SM_LedgerStack",
+   "pos": [
+    7.475,
+    5.675,
+    0.42
+   ],
+   "yaw": 268,
+   "note": "dressing (auto)"
+  }
+ ],
+ "portals": [
+  {
+   "id": "lead-stack.iron-door",
+   "door": "cellar-lead",
+   "to": "cellar-archive.iron-door-2",
+   "lock": "flag:lead-open",
+   "pos": [
+    0.0,
+    -10.0,
+    0
+   ],
+   "yaw": 180,
+   "spawn": [
+    0.0,
+    -8.25,
+    0
+   ],
+   "spawn_m": 1.6,
+   "door_class": "iron",
+   "stratum_tint": 4
+  }
+ ],
+ "lights": [
+  {
+   "kind": "window",
+   "pos": [
+    -8.8,
+    -1.0,
+    3.0
+   ],
+   "yaw": 90,
+   "colour": "#C8D4E0",
+   "strength": 1.4,
+   "range": 10,
+   "flicker": 0,
+   "note": "the one high window"
+  },
+  {
+   "kind": "point",
+   "pos": [
+    3.5,
+    -6.300000000000001,
+    1.46
+   ],
+   "colour": "#FFB347",
+   "intensity": 2.0,
+   "range": 4,
+   "flicker": 0,
+   "note": "the clerk's reading lamp"
+  },
+  {
+   "kind": "point",
+   "pos": [
+    -5,
+    0,
+    5.1
+   ],
+   "colour": "#FFB347",
+   "intensity": 2.6,
+   "range": 11,
+   "flicker": 0
+  },
+  {
+   "kind": "point",
+   "pos": [
+    5,
+    0,
+    5.1
+   ],
+   "colour": "#FFB347",
+   "intensity": 2.6,
+   "range": 11,
+   "flicker": 0
+  }
+ ],
+ "markers": [
+  {
+   "id": "lead-stack.clerks-release",
+   "pos": [
+    3.2,
+    -7.4,
+    1.05
+   ],
+   "yaw": -90,
+   "note": "the Clerk's Release, signed at the desk (E puzzle)"
+  }
+ ],
+ "decals": [
+  {
+   "decal": "floor_strain",
+   "pos": [
+    -5.0,
+    -4.0,
+    0
+   ],
+   "yaw": 0,
+   "size_m": [
+    3.0,
+    3.0
+   ],
+   "on": "floor",
+   "note": ""
+  },
+  {
+   "decal": "floor_strain",
+   "pos": [
+    -3.0,
+    -4.0,
+    0
+   ],
+   "yaw": 0,
+   "size_m": [
+    3.0,
+    3.0
+   ],
+   "on": "floor",
+   "note": ""
+  },
+  {
+   "decal": "floor_strain",
+   "pos": [
+    -1.0,
+    -4.0,
+    0
+   ],
+   "yaw": 0,
+   "size_m": [
+    3.0,
+    3.0
+   ],
+   "on": "floor",
+   "note": ""
+  },
+  {
+   "decal": "floor_strain",
+   "pos": [
+    1.0,
+    -4.0,
+    0
+   ],
+   "yaw": 0,
+   "size_m": [
+    3.0,
+    3.0
+   ],
+   "on": "floor",
+   "note": ""
+  },
+  {
+   "decal": "floor_strain",
+   "pos": [
+    3.0,
+    -4.0,
+    0
+   ],
+   "yaw": 0,
+   "size_m": [
+    3.0,
+    3.0
+   ],
+   "on": "floor",
+   "note": ""
+  },
+  {
+   "decal": "floor_strain",
+   "pos": [
+    5.0,
+    -4.0,
+    0
+   ],
+   "yaw": 0,
+   "size_m": [
+    3.0,
+    3.0
+   ],
+   "on": "floor",
+   "note": ""
+  },
+  {
+   "decal": "floor_strain",
+   "pos": [
+    -5.0,
+    4.0,
+    0
+   ],
+   "yaw": 0,
+   "size_m": [
+    3.0,
+    3.0
+   ],
+   "on": "floor",
+   "note": ""
+  },
+  {
+   "decal": "floor_strain",
+   "pos": [
+    -3.0,
+    4.0,
+    0
+   ],
+   "yaw": 0,
+   "size_m": [
+    3.0,
+    3.0
+   ],
+   "on": "floor",
+   "note": ""
+  },
+  {
+   "decal": "floor_strain",
+   "pos": [
+    -1.0,
+    4.0,
+    0
+   ],
+   "yaw": 0,
+   "size_m": [
+    3.0,
+    3.0
+   ],
+   "on": "floor",
+   "note": ""
+  },
+  {
+   "decal": "floor_strain",
+   "pos": [
+    1.0,
+    4.0,
+    0
+   ],
+   "yaw": 0,
+   "size_m": [
+    3.0,
+    3.0
+   ],
+   "on": "floor",
+   "note": ""
+  },
+  {
+   "decal": "floor_strain",
+   "pos": [
+    3.0,
+    4.0,
+    0
+   ],
+   "yaw": 0,
+   "size_m": [
+    3.0,
+    3.0
+   ],
+   "on": "floor",
+   "note": ""
+  },
+  {
+   "decal": "floor_strain",
+   "pos": [
+    5.0,
+    4.0,
+    0
+   ],
+   "yaw": 0,
+   "size_m": [
+    3.0,
+    3.0
+   ],
+   "on": "floor",
+   "note": ""
+  },
+  {
+   "decal": "dust_patch",
+   "pos": [
+    -8.0,
+    -8.0,
+    0
+   ],
+   "yaw": 0,
+   "size_m": [
+    2.0,
+    2.0
+   ],
+   "on": "floor",
+   "note": ""
+  },
+  {
+   "decal": "dust_patch",
+   "pos": [
+    8.0,
+    8.0,
+    0
+   ],
+   "yaw": 0,
+   "size_m": [
+    2.0,
+    2.0
+   ],
+   "on": "floor",
+   "note": ""
+  },
+  {
+   "decal": "dust_patch",
+   "pos": [
+    0.0,
+    0.0,
+    0
+   ],
+   "yaw": 0,
+   "size_m": [
+    2.0,
+    2.0
+   ],
+   "on": "floor",
+   "note": ""
+  },
+  {
+   "decal": "dust_patch",
+   "pos": [
+    8.0,
+    -7.0,
+    0
+   ],
+   "yaw": 0,
+   "size_m": [
+    2.0,
+    2.0
+   ],
+   "on": "floor",
+   "note": ""
+  },
+  {
+   "decal": "water_tide",
+   "pos": [
+    9.8,
+    5.0,
+    0.4
+   ],
+   "yaw": -90,
+   "size_m": [
+    1.0,
+    0.5
+   ],
+   "on": "wall",
+   "note": ""
+  }
+ ],
+ "particles": [
+  {
+   "preset": "Dust Motes",
+   "pos": [
+    0,
+    0,
+    3.0
+   ],
+   "extent": 9.0,
+   "note": "dust that falls straight down and stays",
+   "fields": {
+    "rate": 8,
+    "gravity": 0.06,
+    "drag": 0.9,
+    "turbulence": 0.0,
+    "speed": 0.0
+   }
+  }
+ ],
+ "environment": {
+  "ambient": 0.25,
+  "tint": "#C8D4E0",
+  "on_solved": {
+   "ambient": 0.35,
+   "floor": "SM_Floor_Stone_4m (the floor un-bows)"
+  }
+ },
+ "capacity": {
+  "cases": {
+   "SM_LedgerBay_Bowed": 55
+  },
+  "slots": 1375
+ },
+ "notes": [
+  "writing: ~400 m2; here 20 x 20, 6 m (the iron door straight into the hall). Sixteen bowed ledger bays (2 m, five shelves of five lead ledgers lying flat: 400 slots) stand back to back in two runs over bowed floor cells.",
+  "The Clerk's Release lies on the clerk's desk just inside the iron door (Levitate is a spell; no prop ward).",
+  "One high window on the west wall; no flicker anywhere."
+ ],
+ "source": "art/blender/scripts/blockout.py"
+}

@@ -1,0 +1,77 @@
+schema: 2
+id: the-rules-of-the-burial-club-of-the-ferrymen-at-ostia
+kind: book
+status: draft
+title: "The Rules and Accounts of the Burial Club of the Tiber Ferrymen at Ostia"
+spine: "COLLEGIUM"
+author: "the club of the ferrymen of the Tiber at Ostia"
+date: { year: 168, display: "Ostia, c. 168", approx: true }
+
+stratum: 0
+class: 2
+division: 70
+mark: OST
+form: ""
+
+language: latin
+physical:
+  dimensions_cm: [14, 10, 1.5]
+  mass_kg: 0.12
+  binding: "a small notebook of parchment leaves sewn into a cover of goatskin stained a dull red, the rules copied in a careful capital and the accounts after them in a running hand, a ring of wine-stain on the last leaf; COLLEGIUM in black on the spine, and the part numeral in roman on a small plate at the head of the spine"
+  cover: "A small, thick notebook in a limp cover of goatskin stained a dull brick red, soft and creased from being carried in a belt-pouch, the grain worn smooth at the corners and darkened where a damp hand has held it. COLLEGIUM is lettered on the spine in black. Inside, the first leaves are written in neat square capitals, and the later ones in a hurried, sloping hand with sums in the margin. The last leaf bears the brown ring of a wine-cup set down on it."
+  condition: worn
+  colour: "dull red"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: chapel-of-rites
+tells: [imprint-checks]
+
+text: |
+  *The law of the club of the ferrymen of the Tiber crossing at Ostia, who have joined together so that each may have a decent funeral and brothers to walk behind him; under the care of Castor and Pollux, who look after those on the water. Copied into this book in the eighth year of our lords the emperors Antoninus and Verus.*
+
+  Whoever wishes to enter this club shall pay an entry fee of a hundred sesterces and an amphora of good wine, and each month five asses. Whoever has not paid for six months together shall have no funeral from the club, even if he has asked for one in his will. The club is a brotherhood. It is also arithmetic.
+
+  When a brother dies, the club shall pay three hundred sesterces for his funeral, and of this sixty shall be shared at the pyre among the brothers who have walked behind him. Who does not walk does not share. The treasurer shall walk at the back with the purse, so that he may see who walked.
+
+  ---
+
+  A slave may be a brother, with his master’s leave, and pays as the rest. A brother who is given his freedom shall give the club an amphora of good wine, and the club shall drink to him at the next dinner. It is the only toast in these rules that is required.
+
+  There shall be dinners on the birthdays of our two patrons and on the day the club was founded. Four masters of the dinner, taken in order from the brothers, shall each provide an amphora of good wine, bread at two asses a man, four sardines a man, the room laid, warm water and service. A master who does not provide shall pay thirty sesterces, and the next shall provide, and hear about it.
+
+  The president is chosen for five years, and at every sharing he shall have a double share; the scribe and the messenger, a share and a half. The president is served first at dinner. That is the whole advantage of the office, and he has been told so.
+
+  ---
+
+  Whoever moves from his couch to another to make a disturbance shall pay four sesterces. Whoever abuses a brother shall pay twelve. Whoever abuses the president at table shall pay twenty. Complaints shall be brought to the meeting and not to the dinner, so that the dinner may be eaten.
+
+  Whoever comes to a dinner by the boat of another crossing shall pay that crossing’s fare to our treasurer as well. No brother shall take a fare from a brother on the river, except at night, in the rain, and then half.
+
+  The chest of the club shall have three locks, and the president, the treasurer and the scribe shall each keep one key and no man two, so that the chest is not opened by any of them alone. Whoever opens it otherwise shall pay a hundred sesterces, and the chest shall be counted twice, once in his hearing and once in his absence. The club does not suppose its officers dishonest. It supposes them to be ferrymen, who are tired in the evening.
+
+  At the landing the crossing shall be taken in the order of coming. No brother shall call a passenger out of another’s boat, nor stand in the shallows to catch the rope before it is thrown, on pain of twelve sesterces. A passenger who has put a foot in a boat is that boat’s, whether or not he has yet paid, and the club will not hear the argument.
+
+  A brother who is laid up with sickness shall pay no dues for the months he is laid up, if two brothers have seen him and say so at the meeting. In turn the brothers shall take his boat for a day each, and the fares shall go to his house. A brother who is not sick, and has said so to avoid dues, shall pay double, and be visited by the two brothers once a week until he is well.
+
+  A brother who sells his boat and leaves the river for another trade may stay in the club for as long as he pays, and shall have his funeral as the rest. He shall not be master of a dinner for a year, lest the club be made to drink on the profit of a trade it does not belong to. If he comes back to the river, the year is forgiven.
+
+  No brother shall stand surety before the magistrates in the name of the club, nor lend its name for a debt. The club is not a bank and does not wish to be mistaken for one. Whoever speaks for the club without its leave shall pay twenty sesterces, and be told, at the meeting and not at the dinner, that he is not the club.
+
+  *The accounts of the treasurer for the year, in his own hand.* Brought forward from last year, one thousand two hundred and forty sesterces. Received from three new brothers, three hundred sesterces and three amphorae, two of them good. Dues for the year, three hundred and thirty sesterces, and promises.
+
+  ---
+
+  Paid for the funerals of two brothers, as the rule says, six hundred sesterces, of which one hundred and twenty shared at the pyres: all of it, the brothers having walked well. For a brother eight months unpaid, nothing from the chest, as the rule says. The brothers walked behind him all the same, at their own charge, and the treasurer with them.
+
+  For the dinners, beyond what the masters provided: oil for the lamps, fourteen sesterces; a cook hired for the first patron’s birthday, twenty; garlands for the patrons’ images, sixteen. Fines received: for moving couches, eight, two brothers and the same couch; for abusing a brother, twelve; from a master of the dinner who did not provide, thirty. For abusing the president, nothing, the president not bringing it to the meeting.
+
+  Received in all, six hundred and eighty; paid out, six hundred and fifty. In the chest at the year’s end, one thousand two hundred and seventy sesterces, and one amphora, open. Examined by two brothers chosen for the purpose, who found it correct, and drank to it.
+
+  *The accounts of the treasurer for the next year, in the hand of the new treasurer, which is worse.* Brought forward, one thousand two hundred and seventy sesterces, and an amphora, open. Received from two new brothers, two hundred sesterces and two amphorae, both good, which was noted. Dues for the year, three hundred and sixty, without promises, the brothers having paid in the autumn for fear of the winter.
+
+  Fines received: for moving a couch, four, one brother; for abusing a brother, twelve, and the brother who was abused paid it for him at the dinner and was not repaid. Nothing for abusing the president, the president having been told that to bring it would be vanity. Nothing from any master of the dinner, who all provided, and were unbearable about it.
+
+  Paid for the funeral of one brother, as the rule says, three hundred sesterces, of which sixty shared at the pyre among the brothers who walked, and all walked, the day being fine. For the dinners, beyond what the masters provided: oil for the lamps, sixteen; a cook, twenty-four; garlands for the patrons’ images, sixteen. For the roof of the club-room, tiles and a man to lay them, one hundred and ten, the rain having come through on the scribe, who has been moved.
+
+  For a new lock for the chest, twelve, the third key having gone into the river with a brother who was reaching for a rope; the brother was not fined, the rule being silent on rivers. Received in all, five hundred and seventy-six; paid out, four hundred and seventy-eight. In the chest at the year’s end, one thousand three hundred and sixty-eight sesterces, and two amphorae, one open. Examined by two brothers chosen for the purpose, who found it correct, and have asked that the lock be examined next.

@@ -1,0 +1,75 @@
+schema: 2
+id: a-logic-for-the-upper-forms
+kind: book
+status: draft
+title: "A Logic for the Upper Forms: Of Answers"
+title_original: "Logique à l’usage des classes supérieures : des réponses"
+spine: "LOGIQUE"
+author: "The Ministry of Public Instruction, Paris"
+date: { year: 1797, display: "Paris, 1797" }
+
+stratum: 4
+class: 1
+division: 30
+mark: LOG
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [19, 12, 0.9]
+  mass_kg: 0.14
+  binding: "a school text in stiff dark blue boards with a cloth back, the regulation brass compass-rose on the front board with its north-north-east point picked out, ink-blots on the fore-edge; LOGIQUE on a paper label on the spine; the spine faintly magnetic, iron filings clinging along the cloth back; the part number in arabic on a small plate at the head of the spine"
+  cover: "A plain upper-school text in dark blue boards, the cloth back worn shiny. A brass compass-rose is set in the front board, its north-north-east point picked out bright. LOGIQUE on a paper label. The fore-edge is spattered with old ink-blots from a desk where the ink-well was always too full. Filings cling up the spine in a fern."
+  condition: worn
+  colour: "dark blue"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: possesses
+    trigger: carry
+    ends: counter:quell
+    note: "It would like you to sit up and attend. Quelled, it is a school logic."
+yield: { read: 2, shelve: 1 }
+room: lodestone-stack
+found_in: cipher-cabinet
+tells: [possesses]
+
+text: |
+  **A LOGIC FOR THE UPPER FORMS.** *Of Answers. To be read at the desk, the pen ready.*
+
+  *Chapter the first. Of the syllogism.* All bread is eaten at noon. This is bread. Eat it at noon. That is a syllogism. You have understood it.
+
+  *Chapter the second. Of doubt.* The answer comes first. Turn the page.
+
+  *Chapter the third. Of questions.* A question is a direction not yet given. When you have one, sit quietly until it is given.
+
+  *Chapter the fourth. Of the premise.* A premise is what is given you before you begin. It is given by the master, or by the morning sheet, or by the school's own printed rule, and it is not weighed. A pupil who weighs a premise has begun the exercise too early. Take it with thanks, and go on to the conclusion.
+
+  *Chapter the fifth. Of the middle term.* The middle term is the word that stands between what is given and what is to be done, as the table stands between the cook and the dish. In the bread syllogism it is *noon*. Do not look behind it. A term that has been looked behind is no longer a middle, and the exercise is spoilt for the next pupil who uses the book.
+
+  *Chapter the sixth. Of fallacy.* A fallacy is a conclusion that the pupil has reached by himself. It is easily known, for it is never printed beside the exercise. Should you find one on your slate, wipe it with the rest. Nobody is blamed for a fallacy; it is simply wiped, and the slate is the better for it.
+
+  *Chapter the seventh. Of definitions.* A definition is the shortest direction that can be given about a thing. Bread is what is eaten at noon. A slate is what is wiped. When you can say what a thing is, you can say what is to be done with it, and you will find the two are one sentence.
+
+  *Chapter the eighth. Of proof.* To prove a thing is to show that it has been directed. Ask the master, or consult the sheet, and where the thing is printed it is proved. Where it is not printed, wait; it will be. Proofs are not copied into the exercise-book, since they are in the book already.
+
+  *Exercises.* Supply the conclusion. It is printed beside each, to spare you trouble.
+
+  1. All slates are wiped at four. This is a slate. *Wipe it at four.*
+
+  2. Every pupil stands when the master comes in. The master comes in. *Stand.*
+
+  3. What is asked is answered by the morning sheet. You have asked. *Wait for the morning.*
+
+  4. All shoes are set by the bed at night. These are your shoes, and it is night. *Set them by the bed.* Look: it was done before you read the line.
+
+  5. Every child who has eaten washes the spoon. You have eaten, and this is the spoon. *Wash it, and dry it, and put it in its place.* The place is the second drawer.
+
+  6. All the windows of the schoolroom are shut when the master goes out. The master has gone out. *Shut them, gently.* The glass will not mind it.
+
+  7. Whoever is asked the hour says what the sheet says. You are asked the hour, and the sheet says ten. *Say ten.* Say it pleasantly, and whoever asked will thank you.
+
+  8. Where two answers are offered, the first is the master's. Two answers are offered here, and the second is only a shorter way of saying the first. *Take the first, and thank the second.* Then put down the pen.
+
+  *Copy the conclusions fair into your exercise-book. Close the exercise-book. Good.*

@@ -1,0 +1,54 @@
+schema: 2
+id: the-building-that-was-sung
+kind: book
+status: draft
+title: "The Building That Was Sung Up"
+spine: "THE BUILDING THAT WAS SUNG"
+author: "the Mason-Singers"
+date: { year: null, display: "the singing yards, in the year the long hall stood" }
+
+stratum: 1
+class: 6
+division: 60
+mark: SUN
+form: ""
+
+language: mason-chant
+physical:
+  dimensions_cm: [26, 19, 3.5]
+  mass_kg: 1.1
+  binding: "boards of pale oak covered in limestone-coloured vellum, sewn on five thick cords that stand up on the spine like the courses of a wall; leaves ruled with staves of small chiselled glyphs; the gilt of the script slides in candlelight"
+  cover: "Pale vellum the colour of fresh-cut limestone over oak boards, with five raised cords across the spine like courses of stone. Tooled on the front, a round arch drawn as two curved lines of tiny gilt glyphs rising from either side and meeting at a single keystone, where the gilt is thickest. In candlelight the two lines seem to edge closer together, then apart. A smear of real stone-dust lies in the grain of the vellum."
+  condition: sound
+  colour: "limestone white"
+
+length: excerpt
+yield: { read: 2, shelve: 1 }
+room: automaton-workshop
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  # The Building That Was Sung Up
+  ## by the Mason-Singers
+
+  A hall that is built stands because its stones are heavy. A hall that is sung stands because its stones are willing.
+
+  We sing ours up. The deep voices lay the footings, slowly and very low, so that the ground will agree to them. The middle voices raise the walls. An arch is sung by two voices from opposite sides, and they must meet at the keystone on the one note. If they do not meet there, the arch is only a wish, and it comes down by evening.
+
+  The stone for a sung hall is not quarried. It is asked for from the hill, by a singer who walks its flank for three days with his hand on the rock, and it comes away in blocks of its own choosing, always a little smaller than the quarrymen would have made them. The singers take only what the hill offers, and give back the first note of the tune when they are done. A hill that is thanked in this way gives again.
+
+  Doors are sung on the lintel first and the sill after. A door sung the other way round will open, but it will not close, and we have seen halls where the people went in and out all night because their doors had no mind to stop them. The note for a door is a plain fifth, and the old singers do not allow it to be ornamented.
+
+  Windows are the difficult part, because a hole in a wall is a place where the wall has forgotten itself. The singers take the wall on either side of the opening and sing it to the shape of the light that is to come through. A window sung to the morning is of no use in the afternoon, and the people of the hall must be asked which hours they mean to keep before the singing begins.
+
+  Floors are sung by the children. Their voices are too light to bear stones, and for that reason a floor is the lightest part of any hall, and the most forgiving of dancing. The children are taught one note, and stand in a ring on the bare earth, and sing it until they are sent home to supper. A floor sung by tired children is the warmest in winter.
+
+  The roof is sung last, and from above. Two of the older singers stand on the top of the walls with their backs to one another, and the rest stay below on the floor of the hall. The roof-note is the highest of the building and the shortest, and must be given once and not repeated, for a roof sung twice is a roof that argues with itself.
+
+  We have raised halls that fell. One was sung in a hurry for a wedding, by a company of five when seven were needed, and it stood nine days before the north wall remembered it was a hillside. Another had its keystone sung by two voices that did not like each other; it stood a year, and then came down in the night, quietly, one stone at a time.
+
+  A young singer is not given a note for his first three years. He carries the singers’ water, sweeps the yard, and learns by watching which stone the masters lay a hand on before they open their mouths. In the fourth year he is given a single footing note, low, and is set to lay it under the smallest outbuilding in the yard, where a failure would be a woodshed. Most masters of the yard began under a woodshed.
+
+  A sung hall must be hummed to once a year by someone who knows its tune, or it forgets that it is standing. This is why our halls have keepers and not landlords.
+
+  The tune of this hall is written at the back. Do not hum it in a hurry.

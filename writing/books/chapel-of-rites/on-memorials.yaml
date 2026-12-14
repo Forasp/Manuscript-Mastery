@@ -1,0 +1,55 @@
+schema: 2
+id: on-memorials
+kind: book
+status: draft
+title: "On Memorials"
+spine: "ON MEMORIALS · MOSS"
+author: "Abel Moss, stonemason"
+date: { year: 1866, display: "Whitby, 1866" }
+
+stratum: 0
+class: 2
+division: 70
+mark: MOS
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [16.5, 10.5, 1]
+  mass_kg: 0.14
+  binding: "a small book in cheap black cloth, printed by a Whitby jobbing printer on thin paper; a fine grey grit of stone-dust in the gutters that never quite shakes out; the back pages ruled by hand for a list"
+  cover: "A small, plain book in black cloth gone grey along the edges, as if it had been kept in a coat pocket in a stone-yard. The front board has a pale smear of dust that wipes away and comes back. On the spine, a paper label lettered in carefully cut-looking capitals, like letters on a gravestone. Inside the front board, a pencilled price and the name of a Whitby shop."
+  condition: worn
+  colour: "dusty black"
+
+length: excerpt
+yield: { read: 1, shelve: 1 }
+room: chapel-of-rites
+tells: [imprint-checks]
+
+text: |
+  A name is the lightest thing I carve, and the only part I am paid for. The stone is the customer’s. The letters are mine.
+
+  Cut them deep. Whitby stone is soft and the wind off the sea is not, and up in the churchyard on the cliff are stones not a hundred years old that you cannot read with your fingers. I cut a sailor’s name a full half-inch, and the families thank me and do not know why.
+
+  Plain letters are the best letters. I cut the Roman capitals my master cut, with a square foot to each stroke, and I will not cut a fancy letter for a customer who has seen one on a tea-tin. A fancy letter wears faster, because it has more edges, and the wind finds every edge. Ten years on, the plain name can be read from the gate and the fancy name from nowhere.
+
+  I set a name out before I cut it. I rule the stone with a chalk line, count the letters, mark the middle, and begin from the middle and work to either side, so that the name sits in its place however long it is. A name begun at the left edge and cut to the right will run out of stone, and I have seen the last letters crowded into a corner like men on a wet pier. Mary is easy. Bartholomew wants a good deal of stone.
+
+  I charge by the letter, a penny and a half in Whitby, and I do not ask more for the deep cut, though I give it. So a family named Ede pays a good deal less than a family named Featherstonehaugh. The Featherstonehaughs have not complained, being used to it.
+
+  Spelling is the mason’s fear. I ask the family to say the name to me and to write it down for me, and I do not trust the parish clerk, who spells as the curate pronounces. A letter wrongly cut cannot be got back. I turned a whole slab once for an *h* that was not wanted, and the new face cost me four days and my own pocket, and the family never knew.
+
+  Cut with the bed of the stone. Sandstone lies in layers, like leaves in a book, and a stone set up so that the layers stand on end will shed its face in thin flakes in three winters, name and all. Set the layers flat, as they lay in the quarry, and the frost goes over them. I have told the sexton this many times, and he sets them his own way, and I mend what he spoils.
+
+  Many of my stones have a line at the foot: *Lost at sea*. Nobody is under those lines. The family puts the name where the body would be, and comes to that.
+
+  A verse is a good thing when it is short. Four lines will go on a stone of the common size and be read from the next path. Eight lines are a chapter, and I am asked for them by widows who have sat up writing them, so I cut as much as will fit and tell them where I stopped. The verse people choose most is the one the neighbours have, and I cut it the same way each time, and each time it is somebody’s own.
+
+  A child’s age is cut in years, months and days, and the days are the hardest to cut, because the figures are small and the mother reads every one. I do not hurry them. I cut them with the same chisel and the same care as a shipowner’s, and it takes longer.
+
+  Moss and lichen I leave alone, unless the letters are choked. A wire brush takes the face off a soft stone in an afternoon, and a hard scrub with sand does the same more slowly. Use water and a soft brush, in the dry of the year, and do it seldom. The letters were cut to be read in weather, and weather is not an enemy that can be argued with, only slowed.
+
+  Families come to the yard on a Sunday afternoon and stand by the stone before it goes up, and put a hand on the letters. They do not ask me to look away, and I do not. A man who has cut a mother’s name knows the shape of it better than anyone but her, and he can stand there. Then I help them put it on the cart.
+
+  Then there are names that never get a stone: no money, or nobody left to order one. I keep a list of those in the back of this book. I do not know what it is for.

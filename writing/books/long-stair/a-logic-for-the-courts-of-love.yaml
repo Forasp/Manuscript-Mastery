@@ -1,0 +1,84 @@
+schema: 2
+id: a-logic-for-the-courts-of-love
+kind: book
+status: draft
+review: [occitan-reader]
+title: "A Logic for the Courts of Love, for the Use of Their Advocates"
+title_original: "Logica per las cortz d’amor"
+spine: "LOGICA PER LAS CORTZ D’AMOR · ROCAFORT"
+author: "Na Azalais de Rocafort, advocate"
+date: { year: 1402, display: "Toulouse, 1402" }
+
+stratum: 2
+divergence: { year: 1213, point: "The battle at Muret in 1213 goes the other way, and Toulouse keeps its counts, its tongue and its courts of love, which become its courts of law." }
+class: 1
+division: 30
+mark: ROC
+form: ""
+
+language: occitan
+physical:
+  dimensions_cm: [17, 11, 1.4]
+  mass_kg: 0.26
+  binding: "five octavos in rose-red goatskin, a gilt knot of two cords tooled on each front; the colophon dated in the reign of Count Raimon X, the hundred and eighty-ninth year since Muret; the volume number in arabic figures on a small gilt plate at the head of the spine"
+  cover: "Neat octavos in rose-red goatskin with a fine pinpoint grain, the colour deepened almost to claret where a thumb has held them open in court. In the centre of each front, a small gilt knot of two cords, tied so that neither cord can be pulled free without the other. The edges are gilt and a little rubbed. A small gilt plate at the head of the spine with the volume number."
+  condition: sound
+  colour: "rose red"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: long-stair
+tells: [imprint-wrong]
+
+text: |
+  *Book 1. Of the Plea.* To my pupils at the bar of the Court of Love, which sits in the Capitole on Tuesdays and Fridays, in the reign of Count Raimon, the tenth of that name: here is the logic I have pleaded by these twenty years. Learn it and you will lose fewer cases.
+
+  First principle: love is a matter of fact, and facts are proved. Second: a canso is not a fact, though it is often very good. The court will hear it, enjoy it and set it aside. Bring the letters, the ring, the witnesses to the walk by the Garonne and, if you can, the mother. Mothers are the only witnesses the bench has never caught lying.
+
+  Every plea must name who loved, whom, and what was promised. Many advocates plead only devotion, which is fine and not actionable. The court cannot enforce a feeling. It can enforce a promise to walk by the Garonne every Sunday in May, and has, with costs.
+
+  Mind the days of the bench. The Court sits on Tuesdays and Fridays, and no plea is heard on a feast, on a market-day, or on the morning after a wedding in the family of either party, the bench having found that its own temper suffers. Hand in the plea on the Monday with the clerk’s fee of four deniers, and ask the clerk, not the president, how many cases stand before you. The clerk will tell you for a pot of wine, and his count is generally right.
+
+  ---
+
+  *Book 2. Of Proof.* Proof of devotion is of four kinds, in falling weight: the deed, the letter, the gift and the witness. A lover who rode to Carcassonne in the rain to return a glove has done a thing the bench can see. A letter is next, if dated. An undated letter is a poem.
+
+  A gift is weaker than it looks. Anyone may buy a ring, so the bench asks what the gift cost the giver, not the goldsmith. In *Na Berenguiera against En Guilhem* (1371) one fig from the defendant’s own tree outweighed a gold chain from Montpellier, the court finding him very fond of that tree.
+
+  Witnesses are weakest, and you will need them most. Friends lie for love, and are discounted. Servants lie for wages. Rivals lie for spite, but in useful detail. Mothers do not lie, though they often decline to answer, and their silence is admitted.
+
+  The ring deserves a second word. A ring returned is stronger proof than a ring given, because the giver may have meant anything by the giving, and the one who returns it meant exactly one thing. If your client has the ring back, have him bring it into court with its box. A ring without its box has been in a pocket, and the bench knows what pockets are for.
+
+  Of the undated letter, again. The clerks of the Capitole will date a letter, for a fee, from the carrier’s book, if the carrier can be found. He is usually found in the Rue des Changes and is usually disinclined. Offer him a fig.
+
+  ---
+
+  *Book 3. Of the Canso, and Why It Is Not Evidence.* A client will bring you a song he has made, forty lines and a tornada, and wish it read into the record. Let him, but tell him first what it will be worth, which is nothing.
+
+  A canso is made to be beautiful, and a fact is not. A singer who says his lady’s eyes are stars is neither lying nor telling the truth. He is making a canso. So the bench held in the case of the joglar Peire Cotet (1344): a metaphor cannot be cross-examined.
+
+  Peire Cotet’s case teaches more than the rule. His accuser was a draper’s widow of the Rue de la Pomme, who produced his song with great composure and asked that it be read in full, in the hope that the bench would blush. The bench did not blush. It had been hearing cansos for a good century, and it noted only that the fourth verse scanned badly, and ordered that verse struck out as unfit for the record.
+
+  There is one exception. A canso that names a day, a place and a promise is admitted for those three things, and the rest struck out. Advise your clients to put no promises in their songs. They never listen. It is the best source of work the bar has.
+
+  ---
+
+  *Book 4. Of Remedies.* The court may order a promise kept, a gift returned, a letter answered or a lover released. It may not order anyone to love anyone, and an advocate who asks it to is fined a measure of wine for wasting the bench’s Tuesday. The heart the court leaves to the poets, who are welcome to it.
+
+  Release is often sought and seldom wise. First send your client to walk once more by the Garonne, alone, at the hour of the old promise. Half of them come back and withdraw the suit. The other half have a case.
+
+  Damages are rare, and should be. Since the year of the battle the court has awarded money for a broken promise nine times, and seven times the money went to mend the city’s bridges. A lover who sues for silver has told the bench what he loved.
+
+  Costs follow the promise, not the party. When the bench orders the Sundays of May to be walked by the Garonne, the defendant pays the clerk for every Sunday he is seen, since it is the clerk who must see him. A defendant who walks the wrong bank is held not to have walked. Advise him to ask which bank before he sets out.
+
+  A gift returned must be returned in kind and in its condition. In the case of Na Guiraude (1387) a basket of grapes, ordered back in August, was returned in the following spring as raisins in the same basket. The bench held that the basket had been returned, and that the grapes had merely kept time.
+
+  ---
+
+  *Book 5. The Standing Paradoxes of the Bench.* Some cases the bar knows by name, having never settled them. First, the Lover Who Sues to Be Released from a promise he begs the court to enforce. He wants both, says so on oath, and is believed. He has been adjourned every year since 1356.
+
+  Second, the Lady Who Forbade Speech: she ordered her suitor never to speak to her again, and sued him for his silence. Third, the Proved Devotion: whether a devotion proved in court, and so enforced, is still freely given. The bench has ruled for each side of the first two in turn, and on the third declines to say.
+
+  The clerk keeps the three in a roll of their own, the Standing Roll, which is read out on the first Tuesday of every year so that nobody can say the bench has forgotten them. Each is adjourned again by the president, in the same form of words. In 1389 a young advocate objected that a case adjourned for thirty years was not pending but dead, and was told that in the Capitole the two have long been confused. He is president now.
+
+  I have pleaded all three, on both sides, and lost every time, and I tell my pupils it is the best training the bar affords. A logic that wins every case is only rhetoric. The paradoxes remind us that love, though we have given it a seal and a bench, has never once appeared in court in person.

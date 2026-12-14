@@ -1,0 +1,91 @@
+schema: 2
+id: the-weather-assize
+kind: book
+status: draft
+title: "The Weather Assize"
+spine: "THE WEATHER ASSIZE · ADEYEMI-HALL"
+author: "Peregrine Adeyemi-Hall"
+date: { year: 2112, display: "Hereford, 2112" }
+
+stratum: 3
+divergence: { year: 2058, point: "Weather becomes something that can be ordered, and so something that can be bought and licensed." }
+class: 8
+division: 30
+mark: ADE
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [21, 14, 1.5]
+  mass_kg: 0.25
+  binding: "an acting edition in thin boards of grey cloud-felt, a grown felt that goes faintly damp to the touch before rain; a barometer needle printed on the front board; a plate at the head of the spine for the volume number in white arabic figures"
+  cover: "Soft grey boards of a fine matted felt, like a low sky pressed flat, slightly darker in patches as if a shower has just passed over it. Printed across the front in black, a barometer dial with its needle swung hard over past RAIN to a mark that is not on any real barometer: LICENSED. Above it, in plain white capitals: THE WEATHER ASSIZE. A white plate at the head of the spine."
+  condition: sound
+  colour: "rain-cloud grey"
+
+length: excerpt
+yield: { read: 2, shelve: 1 }
+room: reading-room
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  *The Shire Hall, Hereford: the Weather Assize, in its quarterly sitting. Rain on the high windows, licensed. The JUDGE; the CLERK; the COUNCILLOR for Much Dewchurch; MS PRITCHARD, counsel for the Wye Catchment Authority; and, in a glass jug on the witness stand, the RIVER.*
+
+  **CLERK.** The parish of Much Dewchurch, you are charged that on the night of the ninth you took delivery of a hundred millimetres of rain, being licensed for fifty. How say you?
+  **COUNCILLOR.** It wasn’t us, your honour. It just kept coming.
+  **JUDGE.** Rain does not just keep coming. Not any more.
+
+  **PRITCHARD.** The Authority’s case is simple, my lord. The cloud was booked for Ross. It was routed over Much Dewchurch. Somebody in Much Dewchurch asked it to stop, and it stopped, and it stayed for eleven hours, and Ross had a dry fête.
+  **COUNCILLOR.** Nobody asked it anything. We were in bed.
+  **PRITCHARD.** Then I call the river.
+
+  *The USHER lifts the jug. Its water was drawn from the Wye at Holme Lacy at first light and sworn in both ways: the old, with a hand laid on the glass, and the new, with a reader’s licence number entered in the record. The READER, a tired woman in a waterproof gown, bends and puts her ear to the lip of the jug.*
+
+  **JUDGE.** What does it say?
+  **READER.** It says it was a great deal of rain, my lord. It says it was glad of it. It says it has not been so full since the licences began, and it would like it noted that nobody asked it either.
+  **JUDGE.** The river is not on trial.
+  **READER.** It says that is what they all say.
+
+  *Laughter in the gallery, which the Usher allows, because it is raining and people are kinder in court when it rains. The COUNCILLOR looks up at the high windows, where the licensed rain runs down the glass in its permitted fifty millimetres, and seems for the first time to be listening to it.*
+
+  **CLERK.** The Court will note that the river has been sworn in both ways, and that its evidence is admissible, though not binding.
+  **JUDGE.** Ms Pritchard, you may call your next witness.
+  **PRITCHARD.** Mr Dafydd Probert, of the Authority’s Routing Office.
+  *A man in a grey cardigan is shown to the stand. He carries a tablet and a flask, and sits with the care of someone who has been cross-examined by weather before.*
+
+  **PRITCHARD.** Mr Probert, where was the cloud on the night of the ninth?
+  **PROBERT.** Booked for Ross, ma’am. Routed up the Wye from the Severn at twenty-two hundred, fifty millimetres, delivery at the Market Hall by midnight.
+  **PRITCHARD.** And where did it go?
+  **PROBERT.** Left at Holme Lacy. I have the log. It took a turn, as you might say, and stood over Much Dewchurch till morning.
+  **JUDGE.** Clouds do not take turns.
+  **PROBERT.** No, my lord. They are taken.
+
+  *The COUNCILLOR half rises. The USHER, with great gentleness, indicates that he should not. Over the bench the lamp is turned up by an inch, as it is whenever the rain is mentioned.*
+
+  **COUNCILLOR.** I should like to say something, my lord. We are a small parish. We have forty-one houses and a church with a leak, and we have never in our lives asked for rain. It came, and it went, and nobody wrote it down.
+  **JUDGE.** Councillor, that is no longer the law.
+  **COUNCILLOR.** No, my lord. That is only how it was.
+
+  *The CLERK reads the register of the catchment aloud, parish by parish. Much Dewchurch, fifty millimetres, quarterly; Ross, fifty; Peterchurch, forty, not drawn upon; Hereford, three hundred, overdrawn since March and apparently forgiven. Nobody in the gallery looks at the Judge, who has a Hereford address.*
+
+  **PRITCHARD.** I call Mrs Hartland, chair of the Ross Midsummer Fête. Mrs Hartland, what did your Committee purchase?
+  **MRS HARTLAND.** Fifty millimetres on the night of the ninth, my lord, to lay the dust on the Prospect for the tenth.
+  **PRITCHARD.** And what did you receive?
+  **MRS HARTLAND.** A fête, my lord. A dry one. In every sense.
+
+  **JUDGE.** Reader, would the river care to add to its evidence?
+  **READER.** It says it was not asked about the dust.
+  **JUDGE.** Nobody asks about the dust.
+  **READER.** It says that is the trouble with the dust.
+
+  *The USHER sets the jug back on its stand, a little more carefully than before. The JUDGE writes in the book, and nobody in the Shire Hall moves while it is done. Overhead the rain goes on in its permitted fifty millimetres, keeping time.*
+variants:
+  - paragraph: 5
+    text: |
+      **JUDGE.** What does it say?
+      **READER.** It says it was a great deal of rain, my lord. It says it was sorry for it. It says it has not been so full since the licences began, and it would like it noted that nobody asked it either.
+      **JUDGE.** The river is not on trial.
+      **READER.** It says that is what they all say.
+  - paragraph: 6
+    text: |
+      *Laughter in the gallery, which the Usher allows, because it is raining and people are kinder in court when it rains. The COUNCILLOR looks up at the high windows, where the licensed rain runs down the glass in its permitted fifty millimetres, and seems for the first time to be listening to it. It is running a little faster than it should.*

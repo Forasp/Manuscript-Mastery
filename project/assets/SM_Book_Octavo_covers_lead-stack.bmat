@@ -1,0 +1,195 @@
+{
+ "bmat": 1,
+ "base_color": [
+  1,
+  1,
+  1
+ ],
+ "base_maps": [
+  "cover_the-survey-folio.webp",
+  "cover_the-survey-folio_unid.webp",
+  "cover_a-clerks-petition.webp",
+  "cover_a-clerks-petition_unid.webp",
+  "cover_a-survey-of-one-breath.webp",
+  "cover_a-survey-of-one-breath_unid.webp",
+  "cover_census-of-possible-thoughts.webp",
+  "cover_census-of-possible-thoughts_unid.webp",
+  "cover_instructions-to-clerks.webp",
+  "cover_instructions-to-clerks_unid.webp",
+  "cover_the-entry-for-the-margin.webp",
+  "cover_the-entry-for-the-margin_unid.webp",
+  "cover_the-index-of-places.webp",
+  "cover_the-index-of-places_unid.webp",
+  "cover_the-last-entry.webp",
+  "cover_the-last-entry_unid.webp"
+ ],
+ "normal_maps": [
+  "cover_the-survey-folio_normal.avif",
+  "cover_the-survey-folio_unid_normal.avif",
+  "cover_a-clerks-petition_normal.avif",
+  "cover_a-clerks-petition_unid_normal.avif",
+  "cover_a-survey-of-one-breath_normal.avif",
+  "cover_a-survey-of-one-breath_unid_normal.avif",
+  "cover_census-of-possible-thoughts_normal.avif",
+  "cover_census-of-possible-thoughts_unid_normal.avif",
+  "cover_instructions-to-clerks_normal.avif",
+  "cover_instructions-to-clerks_unid_normal.avif",
+  "cover_the-entry-for-the-margin_normal.avif",
+  "cover_the-entry-for-the-margin_unid_normal.avif",
+  "cover_the-index-of-places_normal.avif",
+  "cover_the-index-of-places_unid_normal.avif",
+  "cover_the-last-entry_normal.avif",
+  "cover_the-last-entry_unid_normal.avif"
+ ],
+ "normal_scale": 1.0,
+ "orm_maps": [
+  "cover_the-survey-folio_orm.avif",
+  "cover_the-survey-folio_unid_orm.avif",
+  "cover_a-clerks-petition_orm.avif",
+  "cover_a-clerks-petition_unid_orm.avif",
+  "cover_a-survey-of-one-breath_orm.avif",
+  "cover_a-survey-of-one-breath_unid_orm.avif",
+  "cover_census-of-possible-thoughts_orm.avif",
+  "cover_census-of-possible-thoughts_unid_orm.avif",
+  "cover_instructions-to-clerks_orm.avif",
+  "cover_instructions-to-clerks_unid_orm.avif",
+  "cover_the-entry-for-the-margin_orm.avif",
+  "cover_the-entry-for-the-margin_unid_orm.avif",
+  "cover_the-index-of-places_orm.avif",
+  "cover_the-index-of-places_unid_orm.avif",
+  "cover_the-last-entry_orm.avif",
+  "cover_the-last-entry_unid_orm.avif"
+ ],
+ "roughness": 1.0,
+ "metallic": 1.0,
+ "occlusion_strength": 1.0,
+ "emissive": [
+  0,
+  0,
+  0
+ ],
+ "emissive_strength": 1.0,
+ "uv_scale": [
+  1,
+  1
+ ],
+ "wrap": "clamp",
+ "source": "art/tools/cover_arrays.py",
+ "room": "lead-stack",
+ "emissive_maps": [
+  "cover_the-survey-folio_emissive.webp",
+  "cover_noglow_emissive.webp",
+  "cover_a-clerks-petition_emissive.webp",
+  "cover_noglow_emissive.webp",
+  "cover_a-survey-of-one-breath_emissive.webp",
+  "cover_noglow_emissive.webp",
+  "cover_census-of-possible-thoughts_emissive.webp",
+  "cover_noglow_emissive.webp",
+  "cover_instructions-to-clerks_emissive.webp",
+  "cover_noglow_emissive.webp",
+  "cover_the-entry-for-the-margin_emissive.webp",
+  "cover_noglow_emissive.webp",
+  "cover_the-index-of-places_emissive.webp",
+  "cover_noglow_emissive.webp",
+  "cover_the-last-entry_emissive.webp",
+  "cover_noglow_emissive.webp"
+ ],
+ "emissive_variants": [
+  [
+   1,
+   1,
+   1,
+   3.5
+  ],
+  [
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   1,
+   1,
+   1,
+   3.5
+  ],
+  [
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   1,
+   1,
+   1,
+   3.5
+  ],
+  [
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   1,
+   1,
+   1,
+   3.5
+  ],
+  [
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   1,
+   1,
+   1,
+   3.5
+  ],
+  [
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   1,
+   1,
+   1,
+   3.5
+  ],
+  [
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   1,
+   1,
+   1,
+   3.5
+  ],
+  [
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   1,
+   1,
+   1,
+   3.5
+  ],
+  [
+   0,
+   0,
+   0,
+   0
+  ]
+ ]
+}

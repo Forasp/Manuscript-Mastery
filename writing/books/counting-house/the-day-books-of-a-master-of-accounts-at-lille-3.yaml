@@ -1,0 +1,78 @@
+schema: 2
+id: the-day-books-of-a-master-of-accounts-at-lille-3
+kind: book
+status: draft
+title: "The Day-Books of a Master of the King’s Chamber of Accounts at Lille, Part III"
+title_original: "Journaux d’un maître de la Chambre des comptes du Roi à Lille, III"
+spine: "COMPTES"
+author: "Jehan Cadart, master of accounts"
+date: { year: 1531, display: "Lille, 1531" }
+
+stratum: 2
+divergence: { year: 1477, point: "Charles the Bold wins at Nancy and lives; the lands of Burgundy are made a kingdom between France and the Empire." }
+class: 3
+division: 35
+mark: CAD
+form: q
+
+language: french
+physical:
+  dimensions_cm: [31, 22, 4.5]
+  mass_kg: 1.6
+  binding: "a quarto day-book in black leather over boards, two brass clasps on black straps, a small flint-and-steel stamped in gilt on the front; COMPTES in gilt on the spine, and the volume number (3.1 to 3.20) in arabic on a small plate at the head of the spine"
+  cover: "Black leather over heavy boards, the freshest of the three, its gilt still bright. A small gilt flint-and-steel in the middle of the front. A pale ring on the upper board where a cup was set down on it, and a single oak leaf, long dry, pressed flat inside the front clasp-strap. COMPTES in gilt on the spine; a small brass plate at the head carries the volume number."
+  condition: sound
+  colour: "black"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+set: { id: the-day-books-of-a-master-of-accounts-at-lille, index: 3, of: 3 }
+room: counting-house
+tells: [imprint-wrong]
+
+text: |
+  *The Forest of Nieppe.* The day-book for 1531: the accounts of the King’s woods in Flanders, heard before me, the forest of Nieppe chief among them. It is my eighth year of these day-books. My wife says I have begun to talk at supper like an account, item by item, and that she passes most of it.
+
+  The forester of Nieppe presented his account for the timber sold this year: oaks to the shipwrights, beech to the turners, underwood to the charcoal-burners. Every sum in it was round. Forty livres, sixty livres, a hundred and twenty. The clerk who read it aloud stopped in the middle of it and looked at me. Nature does not sell oaks in round livres.
+
+  So we did what the Chamber does with a round sum: we wrote to the other side of it. The timber merchants of Merville and Hazebrouck keep books of their own, and sent copies. Their sums were not round. One oak, thirty-seven livres and five sous. One lot of beech, fifty-six livres and two sous. The forester had written forty and sixty.
+
+  The copies came up from Merville and Hazebrouck in a satchel on the Tuesday carrier’s horse, each tied with a string of flax and sealed with the merchant’s mark. One had a note in Flemish folded inside it, wishing the Chamber joy of its reading and hoping the forester would not be hanged. The clerk read it aloud to us in French, which took longer, and made it kinder.
+
+  ---
+
+  The clerks were puzzled. A forester who keeps the odd livres is a common thing, and an easy account; this one was giving them away. They added the rest. Every round sum was more than the merchants had paid, and taken all together the forester had accounted to the King for thirty-one livres and four sous more than the timber had fetched.
+
+  I sent for him. He came to Lille in his good coat, which was too small, a big man smelling of leaf-mould, and stood before the Chamber as frightened as any receiver I have seen. I asked him why his sums were round. He said that a sou is not a thing you can see in a wood, and that he had never learned to keep them.
+
+  And the thirty-one livres? Some years ago, he said, he had rounded a sale down, and lain awake over it, sure the Chamber would hang him. Since then he had rounded up, always, and made up the difference to the merchants’ price out of his own purse, so that the King should never be short. He had thought this was the law.
+
+  ---
+
+  It is not the law. An account wrong in the King’s favour is as wrong as one wrong against him, and the Chamber must say so. The masters sat on it all one afternoon, and I will confess it was the pleasantest afternoon of my eight years. At the end of it we ruled that the King owed the forester of Nieppe the whole of it, to the sou he could not see.
+
+  All that afternoon, while the masters sat on it, he waited in the passage, where the porter gave him a bowl of the soup that is kept hot on audit days, thick with leeks and bacon. He held it in both hands as if it might be called as evidence. The porter told me afterwards that he finished it, and asked, very low, whether the bowl was to be accounted for.
+
+  The ruling was written fair in the book of acts by the clerk of the Chamber, with the day and the names of the masters sitting, and the forester’s account was marked heard and closed at its foot in the form the Chamber uses for every account. Beside it the clerk wrote, in his round hand, that the King owed the forester. I had him read it back to me, and then read it myself.
+
+  A warrant went to the receiver-general of Flanders to pay it. The forester would not believe it until he held the money. He came to Lille a second time to collect it, in the same coat, and went down the Chamber’s stair afterwards faster than any man I have heard on it, and I have listened to that stair for a long while.
+
+  I rode out to Nieppe in May to see the wood, since the account was so strange. It is a great forest, wet in the low parts, with the King’s deer in it and the charcoal-burners’ smoke going up through the beeches. The forester showed me the oaks marked for next year. He knew every one of them as a shepherd knows his ewes, and could not have told me a sou of any.
+
+  My wife asked at supper what the forester of Nieppe looks like. I said, like an oak that has been given a coat. She said she had expected as much, and asked whether the oak had thanked me. I said that he had thanked the stair. She said that was the better thing to thank, and passed me the bread.
+
+  ---
+
+  The Chamber has given him a clerk for the sales, a young man from our own benches, who has gone to live at the forest lodge for the season. He writes to us once a month. His sums are not round. His letters are full of mud and of opinions about deer, and the forester, he says, has begun to keep the sous, a little, to please him.
+
+  The other woods were heard and closed: the wood of Phalempin, the warren at Lannoy, the King’s mills at Lille, whose miller brought his vouchers in a flour sack. All passed, two a little short, one a little over, and the short ones paid. A master of accounts may go a whole year without finding anything stranger than a miller. This was not that year.
+
+  The wood of Phalempin was heard on a wet Tuesday in October. The woodward there keeps his accounts in knots on a cord, as his father did, and puts them into figures at the Chamber’s table for the price of a loaf, which the clerks have taken to leaving out for him. His figures and his knots agree. I asked him how, and he said that a knot cannot be argued with and a figure can, and that he preferred to be on the side of the knot.
+
+  The warrener of Lannoy, who sells the King’s rabbits to the town, brought his account in a basket, and the basket had a rabbit in it, which he said had come in of its own will and would be entered if the Chamber wished. The clerk entered it, as received and not accounted for. The warrener went home with it under his arm, remarking that it had been better behaved than the account.
+
+  The miller of the King’s mills at Lille keeps his vouchers in the flour sack because the fogs off the Deûle get into everything but flour, and a paper kept in flour stays dry and, he says, sweet. The clerks sneezed through the whole hearing. I have heard of accounts being cooked, but this was the first I have known to be floured, and I allowed the clerk his joke on it.
+
+  The Chamber’s last sitting of the year was on the twentieth of December. The clerks laid the closed day-books on the long table in order of the years, and the porter blew the dust from 1524, which was not dusty, so that the Chamber might see it done. We drank a cup of hippocras standing, as is the custom, and went home by the Rue de la Clef in the first snow.
+
+  At Christmas a cart came to my house in the Rue de la Clef with a load of oak billets, from Nieppe, and no letter. The ordinance forbids a master to take anything from a receiver whose account is to be heard. His account had been heard and closed. My wife looked at me, and I looked at the billets, and we burned them, and they were very good.

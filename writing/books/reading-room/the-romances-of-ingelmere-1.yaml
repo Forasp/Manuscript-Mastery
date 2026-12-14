@@ -1,0 +1,65 @@
+schema: 2
+id: the-romances-of-ingelmere-1
+kind: book
+status: draft
+title: "The Romances of Ingelmere, Part I"
+spine: "INGELMERE · I"
+author: "Anonymous, a clerk of Reading"
+date: { year: 1230, display: "Reading, c. 1230", approx: true }
+
+stratum: 0
+class: 8
+division: 40
+mark: ING
+form: ""
+
+language: anglo-norman
+physical:
+  dimensions_cm: [26, 18, 4]
+  mass_kg: 1.3
+  binding: "vellum leaves sewn on thongs into oak boards, covered in white alum-tawed skin gone the colour of oatmeal; a strap-and-pin fastening, the strap of tawed skin, the pin of brass; a vellum plate at the head of the spine for the volume numeral in red roman, the branch named in red at the head of its first leaf"
+  cover: "Thick oak boards under creamy, slightly furred alum-tawed skin, darkened along the edges by hands. A single tawed strap runs from the back board over the fore-edge to a short brass pin in the centre of the front. No title on the board; only, inked very small near the head in red, a heron standing on one leg in a ring of water. A pale vellum plate at the head of the spine."
+  condition: worn
+  colour: "oatmeal white"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+set: { id: the-romances-of-ingelmere, index: 1, of: 3 }
+room: reading-room
+tells: [imprint-checks]
+
+text: |
+  ## Here begins the first branch of Ingelmere, which is of the herons
+  Ingelmere is a kingdom of water, and the March of Wales is its shore. The lake lies among the hills as milk lies in a dish, and the castle stands on its island in the midst, and to the castle there is one way only, the causeway of nine arches. Whoever holds the causeway holds Ingelmere.
+
+  The nine arches were of unequal age. The First, which springs from the shore, was the oldest, and leaned a little toward the land, as if it had thought of going back; the Ninth, at the castle gate, was the newest, laid in the time of the lady’s grandfather, and was still called the new work by old men who had been boys when the stone was set. Between them the arches were all of one grey that went green in the rain. The mason’s marks on the Fifth were cut by a left hand, and nobody knows whose.
+
+  At evening the lake changed its colour three times: first like milk, then like pewter, and last a green like the inside of a mussel-shell; and the people of Ingelmere said that a man who knew the three could tell the hour without a bell. The lady’s clerk kept a book of colours, in which the evening of each day was set down in one word. In forty years the word had never once been the same twice.
+
+  The knights who kept it were called the Knights of the Arches, and there were never more than nine, one to each arch. In those days the lady of Ingelmere was Dame Aelis, who was widowed young and would not wed again; for she said a kingdom on a lake had water enough, and needed no husband to stir it.
+
+  The knights of the arches were these. Sir Odo had the First, and was blind in one eye, and said it was the better one, since it could not be flattered. Sir Ralf the Younger had the Second, and was sixty. Sir Amaury had the Third, and kept the custom as other men keep a hound, with much fondness and some alarm. Fulk, Hugh, Roger, Walter and Simon had the Fourth to the Eighth in that order, and Sir Gilbert had the Ninth, and was always last to table and first to the wall.
+
+  The lady rose at lauds and went up to her tower with a loaf in her sleeve, and fed the herons from the sill. She held that the weather of Ingelmere was in the legs of the herons: if they stood on one leg the day would be fair, and on two it would rain. Her household found this more reliable than the bell-ringer, and said so, which the bell-ringer did not forgive.
+
+  The tower stood at the south corner of the castle, with one window upon the lake and one upon the causeway, and the lady sat between them in a chair of bog-oak with a distaff that she never used. She said the distaff was for the look of the thing; a lady with a distaff is thought to be busy, and so is let alone. Her women swore they had never once seen her look out of either window, and that she knew everything that passed.
+
+  The fisher-folk of the shore paid the lady a tithe of eels at Martinmas, in nine baskets, one for each arch, and the knights were fed from them. The eels were smoked in the castle’s long chimney, and the smell of them was held to be the smell of a kingdom in order. It was the one tax in Ingelmere that was never disputed, since it was eaten.
+
+  ---
+
+  Now the tale says that on the eve of Saint John, Sir Amaury of the Third Arch kept the causeway alone. Out of the west came a knight in plain harness with no device upon his shield, and asked the way across, and would not give his name.
+
+  “Sir,” said Amaury, “no man crosses the arches unnamed. That is the custom of this causeway. I did not make it, but I keep it.” “Then I will cross it named,” said the knight, “when I have earned a name worth the giving. Until then I will wait.” And he got down from his horse and sat on the bank among the reeds.
+
+  He sat there a night and a day and a night, and Sir Amaury sat across from him on the first arch with his sword on his knees, and neither would give way. And the herons came and stood about them in the shallows, as herons will about anything that keeps still long enough.
+
+  Sir Amaury, being a courteous man, sent his page across the arch with bread and a cup of the thin lake-wine. The stranger took the bread, thanked the page by name, and sent back the cup untouched, saying that he would drink when he had a name to drink under. The page, who was twelve, said it was a hard thing to be so civil and so stubborn at once. Sir Amaury told him that he had just described half the knights of Christendom.
+
+  It was the custom on the eve of Saint John to light a fire at the foot of every arch, and for the knights’ wives to walk the causeway with garlands of mugwort and elder. That year the fires burned as before. But the women, coming to the Third Arch, found a knight upon it and a stranger in the reeds and a ring of herons in the shallows, and went round by the boats and said nothing. Their garlands were found on the water in the morning, and were not wet.
+
+  ---
+
+  Now the tale leaves Sir Amaury at the causeway and turns to the lady of Ingelmere, who sat in her tower counting the herons. For she held that a kingdom where the herons were many was well governed, and she was seldom wrong. That year there were nine, where for seven years there had been seven, and she sent for her steward.
+
+  “There are two more herons at the causeway than there were,” she said, “and herons do not gather where men are fighting. Go and see what two of my knights are doing that is so peaceable.” The steward was a careful man, and went by boat; and so he came on them from the water side, and what he found there the tale will tell in its place.

@@ -1,0 +1,62 @@
+schema: 2
+id: account-of-the-bell-rock-light-house
+kind: book
+status: draft
+review: [orcadian-reader]
+title: "An Account of the Bell Rock Light-House"
+spine: "1927 · THE BELL ROCK LIGHT-HOUSE · STEVENSON"
+author: "Robert Stevenson, Civil Engineer"
+date: { year: 1824, display: "Edinburgh, 1824" }
+shelf_year: 1927
+
+stratum: 0
+class: 6
+division: 60
+mark: STE
+form: q
+
+language: english
+physical:
+  dimensions_cm: [29, 23, 5]
+  mass_kg: 2.0
+  binding: "a house fair copy: plain sea-grey cloth over heavy boards, the open-hand watermark in every leaf; set page for page as the Edinburgh quarto of 1824 was, with its marginal notes and its twenty-three engravings copied in fine line"
+  cover: "A tall, heavy board in sea-grey cloth, new, with square sharp corners. Stamped in small plain capitals: THE BELL ROCK LIGHT-HOUSE. Below, smaller: ROBERT STEVENSON. At the foot of the spine, larger than the rest, its shelf year: 1927. The title page inside keeps the true imprint: Edinburgh, Archibald Constable & Co., 1824."
+  condition: pristine
+  colour: "sea grey"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: flett-shelves
+tells: [imprint-checks]
+source:
+  edition: "Robert Stevenson, An Account of the Bell Rock Light-House, including the Details of the Erection and Peculiar Structure of that Edifice; to which is prefixed a Historical View of the Institution and Progress of the Northern Light-Houses (Edinburgh: printed for Archibald Constable & Co.; Hurst, Robinson & Co. and Josiah Taylor, London, 1824), first edition, quarto, the prefixed Introduction, pp. 5 and 15–16, with pp. 6–7, 10–11, 13, 16, 17 and 18 added later (pp. 10–11, 13 and 18 from the OCR text only); read from the Internet Archive scan of the Northern Lighthouse Heritage Trust copy and its OCR, every excerpted page checked against the page images."
+  url: "https://archive.org/details/stevensonbell1824stev"
+  licence: public-domain
+  translator: "none; no editor"
+
+text: |
+  *An Account of the Bell Rock Light-House; to which is prefixed a Historical View of the Institution and Progress of the Northern Light-Houses. By Robert Stevenson, Civil Engineer. Edinburgh: Archibald Constable & Co., 1824.*
+
+  ## Introduction.
+
+  Representations had often been made by shipmasters to their owners, of the difficulties and dangers encountered in sailing along the coast of Scotland. The establishment of a Light-house Board, and the erection of Light-houses on our Northern Shores, became the topic of conversation among mercantile men; and the subject was at length brought forward at the meeting of the Convention of the Royal Boroughs of Scotland, in the year 1784, by the late Mr Dempster of Dunnichen, then Provost of Forfar, and Member of Parliament, as worthy of the notice of the Legislature.
+
+  A bill was accordingly framed by the late Mr John Gray, writer to the Signet, agent for the Royal Boroughs, which was brought into Parliament by Mr Dempster, in the session of 1786. By this act, the 26th Geo. III. chap. 101., a Board was appointed, for the erection of Light-houses on the coast of Scotland; the preamble stating that “it would conduce greatly to the security of navigation and the fisheries, if four lighthouses were erected in the northern parts of Great Britain,” viz. one on Kinnaird Head, in Aberdeenshire; one on the Orkney Islands; one on the Harris Isles, and one at the Mull of Kintyre, in Argyleshire; for which a duty of one penny per register ton, for British, and twopence per ton upon foreign ships, should be paid by every ship or decked vessel which should pass one or all of these lights.
+
+  The meeting having elected Sir James Hunter-Blair to be their Preses, and appointed Mr Gray to be their Secretary, deliberated upon the measures to be taken for giving effect to the statute. The first object of the Board was to borrow the sum of L. 1200, which they were authorised to raise. As all the Commissioners were acting ex officio, it was suggested, that the most convenient method of arranging the security for the funds to be borrowed, would be for the Magistrates of the five boroughs mentioned in the act to become security, upon assignment of the duties leviable for the lights,—a mode which was accordingly adopted.
+
+  In pursuance of the act of Parliament, the Commissioners gave directions that a correspondence should be opened with the several proprietors of the land where the four original Light-houses were specified to be erected. An answer was immediately received from Mr Traill of Westness in Orkney, requesting the Board's free acceptance of the ground necessary for erecting the Light-house proposed for the Northern Isles of Orkney, on any part of his property. Application was made to the Duke of Argyle, as to the ground for the erection of a Light-house on the Mull of Kintyre; to Lord Saltoun, relative to the station of Kinnaird-Head, in Aberdeenshire; and to Mr Macleod of Harris, as to the site of a Light-house on Island Glass. Measures were also taken for obtaining fit persons to contract for erecting the necessary buildings, and for conducting the operations at the different stations.
+
+  While the works of Island Glass were proceeding, a light-house was also erected, and lighted 10th October 1789, on the island of North Ronaldsay, in Orkney; but, as the light at this station was afterwards removed to the neighbouring island of Sanday, it will fall more properly to be noticed in the form of a Tower or Beacon, into which the building was converted, after a Light-house had been established at the Start Point of Sanday. The erection of the four light-houses of Kinnaird Head, North Ronaldsay, Island Glass, and the Mull of Kintyre, completed the operations of the Northern Light-house Board, referred to in the original act of 1786; and at the time of passing that act, it was not foreseen that a greater number would be required on the coast of Scotland for a series of years. But the benefit of the lights which had already been erected, in affording much greater safety and facility to the mariner in those dangerous seas, became so apparent, that they were no sooner exhibited than applications from different quarters for new erections followed.
+
+  The light-keepers already engaged in the service, had been verbally informed by the engineer, that they would be paid L. 30 of yearly salary; and this meeting having before it a range of salaries paid to light-keepers both in England and Scotland, varying from L. 20 to upwards of L. 70, it was resolved, That in ordinary situations, the salary of the light-keepers in the service of the Northern Light-houses should be L. 30 per annum, with a piece of garden-ground and pasture for a cow, and a sufficient quantity of fuel for the use of their families. In consequence of this arrangement, a vessel of about 100 tons burden was chartered and fitted out with stores and other necessaries for the use of the Northern Light-houses; and in the course of the summer of 1791, Mr Smith made his first annual visit by sea to the light-houses—the journeys of the engineer having hitherto been performed chiefly by land. […] The business of the Light-houses was now so arranged, that matters went on in a very prosperous and successful manner.
+
+  Representations were likewise made at this time by the merchants of Liverpool, regarding the propriety of erecting a light-house upon the Skerries, situated in the middle of the Pentland Frith, which separates the Orkney Islands from the Mainland of Caithness. The object of a light here, was to open this Frith as a passage to shipping in general, and to enable the mariner to avoid a circuitous and dangerous voyage to the northward of the Orkney Islands.
+
+  Some difference of opinion arising among the gentlemen and merchants of Orkney, whether the light-house proposed for the Pentland Skerries should not rather be erected upon the island of Copinsha, situate about fifteen miles northward of the Pentland Frith, the matter was referred to the opinion of the Association of Ship-owners of Liverpool, and to the Chambers of Commerce of Glasgow and Greenock, when these public bodies unanimously and strongly recommended the erection of the light-house on the Pentland Skerries, as the site best calculated for a direction to the Pentland Frith; which was accordingly fixed upon by the Board. […]
+
+  The works at the Pentland Skerries were begun early in the spring of 1794. The masonry was executed by builders of Orkney; and the materials having been prepared, were partly landed on these small islands in the course of the preceding summer. The Skerries consist of two uninhabited islands, with some contiguous sunken rocks. They lie exposed to the uninterrupted force of the waves of the North Sea, and to the rapid tides and currents of the Pentland Frith, and present many convincing proofs of the wasting state of the land, by the action of the sea. […]
+
+  The works here had been so laid out, that the towers should be in readiness for the erection of the light-rooms by the month of August; and it was expected that the lights would be ready for exhibition in the month of October. The author, to whose superintendance the completing of these light-houses was to be entrusted, as his first work for the Board, sailed from Leith on this service on the 2d July 1794; and after touching at Kinnaird Head Light-house, he landed at the Pentland Skerries on the 11th of that month, and found the masonry of the two light-house towers in such a state of forwardness, as to be then nearly ready for the light-rooms. In the month of September, these works were completed, and the lights were exhibited on the 1st day of October 1794.
+
+  In the affairs connected with the erection of light-houses in Orkney, Mr Balfour of Elwick, and Mr Riddoch, collector of the customs at Kirkwall, having respectively taken much friendly interest and trouble in the advancement of the Light-house works in the Orkney islands, the Commissioners of the Light-houses presented a small piece of plate to each of these gentlemen, with a suitable inscription, in testimony of the services they had thus rendered to the public. […] After the completion of these two light-houses on the Pentland Skerries in 1794, a period of ten years elapsed before the erection of any additional light-house was undertaken on the coast of Scotland. This delay was rendered necessary, chiefly on account of the necessity of extending the accommodation of the light-keepers at the different stations,—in making landing places and roads,—enclosing grounds,—and, in short, putting the whole establishment of the light-houses into a more complete and finished state.

@@ -1,0 +1,87 @@
+schema: 2
+id: the-roll-of-the-guest-star-that-stays
+kind: book
+status: draft
+review: [chinese-reader]
+title: "The Roll of the Guest Star That Stays, from the Bureau of Astronomy at Kaifeng"
+spine: "STANDING"
+author: "the Bureau of Astronomy, at Kaifeng"
+date: { year: 1056, display: "Kaifeng, the first year of Jiayou (1056)" }
+
+stratum: 2
+divergence: { year: 1006, point: "The new star of that year never fades: a second, moon-bright light stands low in the southern sky for ever after." }
+class: 2
+division: 60
+mark: KAI
+form: s
+
+language: classical-chinese
+rewrite_of: the-standing-star
+physical:
+  dimensions_cm: [32, 6, 6]
+  mass_kg: 0.45
+  binding: "none: five handscrolls of buff paper mounted on blue silk, the entries brushed in a clear official hand with the dates in red and small drawings of the star among the stars of its lodge, each scroll on a roller of plain wood with a knob of white stone, and tied with a blue silk cord; a paper title-slip on the outside of the first reads STANDING for art, with an edition star beside it, and each scroll’s number is brushed on its own slip"
+  cover: "A rolled handscroll the length of a forearm, its outer wrapper of faded blue silk, tied round with a flat blue cord. At one end the plain wooden roller shows, capped with a small knob of white stone. A narrow slip of buff paper is pasted along the outer silk, brushed with a column of black characters and, beside them, a tiny star. Unrolled a little, the buff paper inside carries upright columns of black writing, red dates at their heads, and here and there a small ring of dots with one larger dot set low beneath it."
+  condition: sound
+  colour: "blue"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: tablet-vault
+tells: [imprint-wrong]
+
+text: |
+  *The roll of the guest star in the lodge of Di, drawn up by the Bureau of Astronomy at Kaifeng in the first year of Jiayou, for the court, which asks how the matter stands after fifty years.*
+
+  Third year of Jingde, fourth month. A guest star appeared in the lodge of Di, low in the south, by the Mounted Officers: yellow, and so bright that things on the ground could be seen by it. The bureau reported it to the throne before the fifth drum, as the regulations require.
+
+  The bureau’s first reading: a guest star of this colour, in this lodge, is good fortune for the state, as the old books have it. The court was pleased. Guest stars go, the bureau added, in a season or two. It was asked to report when this one went.
+
+  Third year of Jingde, sixth month. The bureau measured the guest star with the armillary sphere on the terrace on three nights, and found it on the third night where it had stood on the first. This was entered in the register without remark, since nothing in the register provides for a star that stays where it is put. The clerk who made the entry asked whether to leave a space for a later one. He was told that the register does not leave spaces.
+
+  The guest star was reported to the throne at each new moon, as ordered. The reports were short: in the lodge of Di, yellow, bright, as before. The reply, copied beneath in the court’s hand each time, was one word: noted. By the fourth report the clerks had begun to write the reply before the answer came, to save time, and were not once corrected.
+
+  ---
+
+  Fourth year of Jingde, fifth month. The guest star in the lodge of Di has not gone. Its light makes a second shadow on the terrace. The court asked again what it means. The bureau answered again: a guest who stays a year is either a friend or a debt. The court did not like this answer.
+
+  Others read it otherwise: a great minister who comes to audience and does not go home; a frontier that will not move; and, in a memorial the bureau was ordered to answer, heaven’s reproach upon the bureau for saying it would go. The bureau answered that heaven does not reproach the bureau. It only declines to tell it things.
+
+  Fifth year of Jingde. The guest star stood through the winter, and snow lay on the roof of the bureau with a faint yellow edge on its southern side. The night clerks were allowed an extra brazier on the terrace, since they must watch it. The court’s physicians, asked whether such a light was harmful to the eyes, replied that they had not noticed, and then that they had not looked.
+
+  Its light is about a quarter of the full moon’s, and has grown neither brighter nor fainter since. On a moonless night every post in the courtyard throws a thin shadow. With the moon up, each post has two, the moon’s dark and the guest’s pale, and the night clerks walk between them.
+
+  ---
+
+  Second year of Dazhong Xiangfu. At court, those who read the star for good and those who read it for ill quarrelled through a winter of memorials. The bureau, asked for a reading to end it, gave the reading of the first month, since the star had nothing new to show.
+
+  Edict: the guest star in Di is not to be read again before the throne, for good or for ill, and is to be reported only if it changes. It has not changed. Measured against the stars of its lodge, it is where it was in the third year of Jingde.
+
+  Third year of Dazhong Xiangfu. The monthly report on the guest star was reduced, as the edict requires, to a line: *in the lodge of Di, no change.* The clerk who receives it signs it with the others of the day, between a report of the water at the Bian canal and a return of grain. The line takes less ink than the grain.
+
+  An envoy of the northern court, in the city for the New Year audience, asked to see the star the south spoke of, and was shown it from the terrace of the bureau. He looked for some time. He said that at his master’s court it hangs low over the grass and is gone before the second watch. The bureau recorded the remark, and that it was made courteously.
+
+  A minister of Rites proposed that the night’s watches, kept by water and the drums, be kept by the guest instead. The bureau answered: a fixed star gains a degree a day on the sun, so a watch kept by it on the first of a month is most of a watch wrong by the month’s end.
+
+  ---
+
+  Further: at its highest the guest stands some sixteen degrees above the southern hills, and is up for less than a third of the day and night. In spring it is high at midnight, in summer at dusk, and in autumn it is over the city by day. A watch kept for part of the year is not kept.
+
+  The water-clock in the drum tower fills, the float rises, the arrow marks the watch and the drummers strike it, in rain, in cloud and by day. It has never stood low in the south and declined to come up. The proposal was not taken. The bureau records this without pride.
+
+  Second year of Qingli. The bureau redrew its chart of the southern sky, and a small yellow circle was placed in the lodge of Di, with a note of the year it appeared. The old chart, which has none, is kept, since a chart is a record of what was seen when it was drawn. The young draughtsman asked whether the circle should be gilt. He was told it should be yellow.
+
+  A student of the bureau asked, in the third year of Huangyou, why the bureau still sends a monthly report of the guest star when the edict says to report only if it changes. The senior calendar-officer answered that an edict is a rule for reports and not for looking, and that a bureau which stopped looking would not know when the star changed. The student wrote this out twice and was seen to understand it the second time.
+
+  First year of Zhihe, fifth month. A new guest star appeared in the east, by the star Tianguan, bright enough to see by day for some weeks. The court asked whether it would stay. The bureau answered that it had learned not to say. It faded within two years, as guest stars do. The bureau was relieved.
+
+  ---
+
+  The city has done otherwise. Since the night curfew lapsed, the markets by the Zhou Bridge go on into the fourth watch under lamps of sesame oil, and on nights the guest stands over the city they are busiest, because, the traders say, a stall under it needs one lamp fewer.
+
+  The traders call it the late guest. The cake-sellers by the bridge sell a round cake with one sesame seed set low on its edge. Nobody in the markets asks what the star means. A clerk asked one cake-seller, for this roll. He said it means the oil lasts longer.
+
+  A tea-house keeper by the bridge hangs a paper lantern at his door on clear nights and calls it his own guest star. The real one, he says, is too far off to be asked in. His customers find this very funny. The keeper does not, and charges them the same.
+
+  The bureau submits that a guest who has stayed fifty years is no longer a guest, and asks that its name in the record be changed. *Answered, in red:* the name stands. That night the drummers struck the first watch by the water-clock, the guest was up over the bridge, and the cakes sold out.

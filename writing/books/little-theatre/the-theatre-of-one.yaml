@@ -1,0 +1,60 @@
+schema: 2
+id: the-theatre-of-one
+kind: book
+status: draft
+title: "The Theatre of One: Notes for Performers"
+spine: "THE THEATRE OF ONE"
+author: "the Single Seat Company"
+date: { year: 2153, display: "Bristol, 2153" }
+
+stratum: 3
+divergence: { year: 2055, point: "Public gathering ends by choice, and theatre is made for one watcher at a time." }
+class: 7
+division: 70
+mark: ONE
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [17, 12, 0.9]
+  mass_kg: 0.11
+  binding: "sewn in soft boards of grown felt the colour of a theatre seat; leaves of hand-warm linen-paper, which warms slightly under one reader’s hand and stays cool under two"
+  cover: "A small, square-ish book in soft, plush red felt, nap worn flat in the middle of the front board as if many single hands had rested there. In the centre, stitched in gold thread, the outline of one theatre seat, its hinged bottom folded down. Above it, in plain small capitals: THE THEATRE OF ONE. The edges of the pages are faintly warm-toned, like skin in lamplight."
+  condition: sound
+  colour: "theatre red"
+
+length: excerpt
+yield: { read: 1, shelve: 1 }
+room: little-theatre
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  **The Theatre of One.** *Notes for performers, issued with your first contract by the Single Seat Company. Bristol, 2153.*
+
+  There is one seat. Before you go on, sit in it. Learn what can be seen from it and what can’t, and play to that.
+
+  The watcher will not laugh the way a crowd laughs. One person alone laughs late and quietly, sometimes not until the walk home. Leave room for it anyway.
+
+  Look at the seat once in each scene, and not again. It is a great deal, to be looked at by a whole play.
+
+  The seat is grown felt, and it warms to one hand. Sit in it for a minute before the watcher comes, and leave it as warm as you found it, neither flattened nor smoothed. A watcher who finds the seat cold thinks they have come to the wrong play. A watcher who finds it warm thinks, for a moment, that someone was expecting them.
+
+  Begin only when the watcher has sat. If they stand again, stop where you are and wait, as you would for a person who has dropped something. Never hurry them, and never be seen to wait. Some watchers sit and stand three times before they stay, and all three are part of the play.
+
+  Do not look at the watcher’s face. Look a hand’s breadth beside the shoulder, on the side of the exit, as old players did for a dark house, and the watcher will feel looked at without being caught. If they meet your eye, answer it, once, and return to the shoulder. A single full look is a gift, and is not to be spent on the first line.
+
+  If the watcher falls asleep, play on, softer, and do not alter the end. They have paid for the evening, and a sleeping watcher is a watcher at ease. When the play is done, bring the lights up over the full minute as usual, and let them wake into the light by themselves.
+
+  If the watcher weeps, do not stop, do not look, and do not play to the weeping. Go on with the next line at the same pitch as the last. The Company will send in a cup of something warm after the lights are full, by a hand that does not speak, and you will not be asked to see to it.
+
+  Speak at the size of a room, not of a hall. The seat is five paces off, and a voice meant for the back of a theatre will hit it like a thrown plate. A whisper carries perfectly, and so does a murmur, and the sound of a page turned. Most of your work is in how little you may say and still be heard.
+
+  You will play the same piece several times a day, for several people, one after another. Each is the first. Do not carry one watcher into the next, or compare them, or tell the next what the last did; a play has one house at a time, and the house has never seen it before. If it helps, say to yourself on the way to the stage that the seat has never been sat in.
+
+  You are paid by the seat-hour, whether the watcher stays for the whole of it or leaves at the first scene, and no gift may be taken, nor any note passed. The watcher goes out by the other passage, and you by yours, and the Company asks that you do not look for each other in the street. If you should meet by accident on the quay, nod, as strangers do who have shared a long, quiet night.
+
+  Do not bow. Bring the house lights up slowly, over a full minute, and leave the stage before they are full. One person needs time to come back from a play, and it is kinder to let them do it unwatched.
+variants:
+  - paragraph: 4
+    text: |
+      Look at the seat once in each scene, and not for long. It is a great deal, to be looked at by a whole play.

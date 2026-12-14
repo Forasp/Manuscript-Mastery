@@ -1,0 +1,73 @@
+{
+ "bmat": 1,
+ "base_color": [
+  1,
+  1,
+  1
+ ],
+ "base_maps": [
+  "cover_index-to-the-aviary-library.webp",
+  "cover_index-to-the-aviary-library_unid.webp",
+  "cover_pinakes-continued.webp",
+  "cover_pinakes-continued_unid.webp",
+  "cover_register-of-keepers-eighth.webp",
+  "cover_register-of-keepers-eighth_unid.webp",
+  "cover_register-of-keepers-fifth.webp",
+  "cover_register-of-keepers-fifth_unid.webp",
+  "cover_register-of-keepers-fourth.webp",
+  "cover_register-of-keepers-fourth_unid.webp",
+  "cover_register-of-keepers-ninth.webp",
+  "cover_register-of-keepers-ninth_unid.webp",
+  "cover_register-of-keepers-seventh.webp",
+  "cover_register-of-keepers-seventh_unid.webp"
+ ],
+ "normal_maps": [
+  "cover_index-to-the-aviary-library_normal.avif",
+  "cover_index-to-the-aviary-library_unid_normal.avif",
+  "cover_pinakes-continued_normal.avif",
+  "cover_pinakes-continued_unid_normal.avif",
+  "cover_register-of-keepers-eighth_normal.avif",
+  "cover_register-of-keepers-eighth_unid_normal.avif",
+  "cover_register-of-keepers-fifth_normal.avif",
+  "cover_register-of-keepers-fifth_unid_normal.avif",
+  "cover_register-of-keepers-fourth_normal.avif",
+  "cover_register-of-keepers-fourth_unid_normal.avif",
+  "cover_register-of-keepers-ninth_normal.avif",
+  "cover_register-of-keepers-ninth_unid_normal.avif",
+  "cover_register-of-keepers-seventh_normal.avif",
+  "cover_register-of-keepers-seventh_unid_normal.avif"
+ ],
+ "normal_scale": 1.0,
+ "orm_maps": [
+  "cover_index-to-the-aviary-library_orm.avif",
+  "cover_index-to-the-aviary-library_unid_orm.avif",
+  "cover_pinakes-continued_orm.avif",
+  "cover_pinakes-continued_unid_orm.avif",
+  "cover_register-of-keepers-eighth_orm.avif",
+  "cover_register-of-keepers-eighth_unid_orm.avif",
+  "cover_register-of-keepers-fifth_orm.avif",
+  "cover_register-of-keepers-fifth_unid_orm.avif",
+  "cover_register-of-keepers-fourth_orm.avif",
+  "cover_register-of-keepers-fourth_unid_orm.avif",
+  "cover_register-of-keepers-ninth_orm.avif",
+  "cover_register-of-keepers-ninth_unid_orm.avif",
+  "cover_register-of-keepers-seventh_orm.avif",
+  "cover_register-of-keepers-seventh_unid_orm.avif"
+ ],
+ "roughness": 1.0,
+ "metallic": 1.0,
+ "occlusion_strength": 1.0,
+ "emissive": [
+  0,
+  0,
+  0
+ ],
+ "emissive_strength": 1.0,
+ "uv_scale": [
+  1,
+  1
+ ],
+ "wrap": "clamp",
+ "source": "art/tools/cover_arrays.py",
+ "room": "vestibule"
+}

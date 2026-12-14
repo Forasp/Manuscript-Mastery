@@ -1,0 +1,86 @@
+schema: 2
+id: the-chronicle-of-the-forty-four-days
+kind: book
+status: draft
+review: [arabic-reader, persian-reader]
+title: "The Chronicle of the Forty-Four Days"
+title_original: "Taʾrīkh al-arbaʿa wa-l-arbaʿīn yawman"
+spine: "ROUND CITY"
+author: "Ibn Mubarak al-Rusafi, of the Caliph’s chancery"
+date: { year: 1261, display: "Baghdad, 1261" }
+
+stratum: 2
+divergence: { year: 1258, point: "Baghdad is not sacked in 1258; the city and its libraries stand on the Tigris." }
+class: 9
+division: 30
+mark: RUS
+form: ""
+
+language: arabic
+physical:
+  dimensions_cm: [22, 15, 1.2]
+  mass_kg: 0.25
+  binding: "each volume a slim manuscript in a wrapper of stiff blue-black paper over pasteboard with a fore-edge flap, ruled with a single border and nothing else, on cream Baghdad paper burnished smooth; ROUND CITY on a paper label beside a small edition star, and the part number in arabic figures on a small paper plate at the head of the spine"
+  cover: "A wrapper of stiff, smooth paper dyed a deep blue-black, drawn over pasteboard, with a single faded red line ruled round the edge of each board an inch in, and no ornament inside it at all. The pentagonal fore-edge flap is tucked under the front board and has rubbed grey along its crease. A paper label on the spine reads ROUND CITY in a neat clerk’s hand, with a little star drawn beside it, and a small paper plate at the head carries an arabic numeral. A brown ring on the front board where an ink-pot once stood on it."
+  condition: sound
+  colour: "blue-black"
+
+length: excerpt
+effects: []
+yield: { read: 4, shelve: 1 }
+room: chronicle-stacks
+tells: [imprint-wrong]
+rewrite_of: the-book-of-the-round-city
+
+text: |
+  In the name of God. This is the chronicle of the forty-four days, set down from the chancery’s day-book by its clerk, Ibn Mubarak of the Rusafa, in the year 659, for those who would know what was done and not what was sung. There is already a great deal sung.
+
+  The first day, in Muharram of the year 656. The dust stood over the eastern plain from the morning prayer, and the watch on the Khorasan Gate sent down to say so. The chancery asked how much. The watch answered: all of it. It was the most exact report we had for a month.
+
+  The Caliph’s field army lay outside the walls on the eastern side, below the great dykes of the canals, because its commander held that an army inside a wall is only a larger garrison. The vizier advised against it, in writing. I copied the letter. Nobody in the market has read it.
+
+  The chancery kept its hours through the siege, because the vizier held that a city that stops writing has begun to lose. The ink was issued as always, a measure to the clerk, and the lamp-oil a measure to the lamp, and by the tenth day I was writing the day-book in the half-light of the saving, which is the reason my hand is worse in this part than in the rest. The reader may blame the siege for the hand and the clerk for the spelling.
+
+  ---
+
+  The ninth day. The Tatars set up stone-throwers on the plain, and towers of palm-trunks from the gardens they had cut. Ishaq the Grey, of the House of Wisdom, was brought to the wall with his astrolabe to reckon where our engines should stand. They stood as he said, and their stones fell in the canal.
+
+  By night the engineers moved them back where they had first wished them, and from there they reached the towers. The songs say the stones landed where the old man reckoned. So they did, at first, and the canal was full of dead fish.
+
+  The twelfth day. Shirzad son of Nawruz, captain of the Khorasan Gate, rode out with forty on his white mare, Dawn-Frost, and came back with thirty-six. He rode out twice more before the water, three times in all. The singers in the market have him ride out seven. The chancery paid for the horses, and counts three.
+
+  The songs speak of the three saddle-cloths that the farrier’s son, Yaqub, is said to have carried back from the fifth sortie, and which hang over the gate. I have gone up to look. There are three, and one of them is a sack. I do not say that this lessens the boy, who walked back to the gate with a spear through his sleeve; I say that a clerk counts what is hung.
+
+  ---
+
+  It is true that the women of the paper-sellers’ street came up on the walls at night with lamps and bread, and the ink-boys with water. The bread was the chancery’s, from the Caliph’s ovens, issued against a receipt which I wrote. The songs leave out the receipt.
+
+  The seventeenth day. An envoy came from the Tatar camp under a white cloth and asked for the Caliph’s submission and the vizier’s head, in that order. The vizier received him, gave him sherbet, and asked how much of the head he would take in silver. The envoy laughed. So the talks began.
+
+  The twentieth day. The wells of the Karkh quarter went bitter in a night, and the physicians of the hospital by the river were sent for, and wrote to the chancery that the cause was the dead horses of the enemy upstream. Their letter began with an apology for its subject. I copy it for the file, apology and all, and add that the lime was carried upstream in two boats by night, that the water ran clean in a week, and that nobody at the chancery has since drunk it with perfect confidence.
+
+  The twenty-first day. In the night the dykes above the field-camp were broken, by the enemy’s hand and not by ours, whatever the market says, and the water came out across the eastern plain and took the Caliph’s army where it slept. A third came in to the gates. The rest the river kept.
+
+  ---
+
+  That night the city lost its army and kept its walls. But a river let out does not go back when asked. The breach stood open, and on the fortieth night, with rain in the north, the river came out through it across the whole plain.
+
+  Between that night and the fortieth the day-book is thin, and I set down two entries I would not lose. The twenty-third day. The third of the army that came in to the gates was counted at the Khorasan Gate by the clerks of the chancery, with chalk on the gate-post, one stroke each. The chalk ran out before the men did. We finished on the wall with a burnt stick. The figure I hold is a post of strokes and a stretch of burnt marks along the wall, and I do not give it, because each mark was a man and the vizier has asked that they not be added.
+
+  The twenty-seventh day. A drum was heard from the plain after dark, and a song with it, in a tongue the chancery has no interpreter for. The watch reported it three nights running, and on the fourth night the women of the paper-sellers’ street, who were on the wall with the lamps, sang back the beaters’ song from the rag-vats, which has forty verses and no tune. I have no entry for what the enemy made of it. I record that the drum was heard to stop, and to begin again.
+
+  Their engines sank in it to the axles, and their tents stood in a lake of their own making. The market says that on the fortieth night Ishaq the Grey had the keepers of the dykes open the sluices. I have read the dyke-keepers’ book. For that night it records: nothing opened; a buffalo drowned.
+
+  The forty-first day. A boy from the keepers of the dykes came to the chancery to ask who would pay for the buffalo. I asked which buffalo. He said the one the book says was drowned. The vizier, who was passing, said that the treasury had spent a great deal in the last forty days on much larger animals, and gave the boy a dirham, which he would not take for fear it should be written. It is written, with his name, which was Karim.
+
+  The forty-second day. The vizier went out under the white cloth to a tent on the dry ground between the lines, with two clerks, of whom I was the younger, and four mules. The mules carried what the treasury could spare, and something it could not. He came back at dusk without them.
+
+  ---
+
+  The forty-fourth day. The Tatars went away eastward by the dyke-road, the only road left dry, in good order, their wagons heavy. Shirzad rode out to watch them go, and came back, and unsaddled the mare himself. That much the songs have right, and I was glad to see it.
+
+  Since then the city counts its years from that day, and calls them the Peace of the Walls; the chancery keeps its own calendar. In the cook-shops it is said that an old astronomer and a river saved Baghdad. In the chancery we say a river and a price did, and the price is entered.
+
+  In the cook-shops of the Rusafa a sweet is now sold called the Wall, which is a rice-cake with a sticky crust and a date at the centre. The cook-shop keepers will tell you that it was invented on the forty-fourth day and that the first one was eaten by the captain of the Khorasan Gate. I have not entered this. I have, however, eaten two, in the cause of precision, and found them an adequate record.
+
+  Ishaq the Grey died last winter, and the House of Wisdom was full for him. He was a good astronomer and a poor engineer, and never claimed the river; others claimed it for him. I write this so that the vizier has his page beside the old man’s many. The vizier has not asked for it.

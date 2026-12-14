@@ -1,0 +1,64 @@
+schema: 2
+id: contract-for-a-shared-dream
+kind: book
+status: draft
+title: "Contract for a Shared Dream"
+spine: "STANDARD FORM 12"
+author: "The Household Rest Board"
+date: { year: 2140, display: "2140 (Standard Form 12, as revised)" }
+
+stratum: 3
+divergence: { year: 2052, point: "The sleep-mesh lets a household dream one dream together, and shared sleep becomes ordinary." }
+class: 3
+division: 10
+mark: CON
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [30, 21, 0.1]
+  mass_kg: 0.02
+  binding: "none: a single sheet of night-paper folded once, a soft woven paper that keeps a little warmth like a pillow just left; the blanks are filled in a sleepy, wandering hand"
+  cover: "A single folded sheet of soft lavender-grey paper, faintly warm, printed in a calm rounded typeface in dark plum: STANDARD FORM 12 — CONTRACT FOR A SHARED DREAM. The printed blank lines inside show through faintly. At the foot, two signature lines, one signed in a loopy hand and the other left empty. A tiny cobalt mark in the corner pulses as slowly as someone breathing in their sleep."
+  condition: sound
+  colour: "lavender grey"
+
+length: excerpt
+yield: { read: 1, shelve: 1 }
+room: counting-house
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  **STANDARD FORM 12. Contract for a Shared Dream**, between sleepers of different households.
+
+  **1. The Parties.** _______ (the First Sleeper) and _______ (the Second Sleeper) agree to share one dream on the night of _______.
+
+  **2. The Dream.** The dream belongs to neither Party. Either may remember it. Neither may sell it.
+
+  **3. Furnishing.** Each Party may bring one remembered room. A room that belongs to someone else may not be brought without their written leave.
+
+  **4. Waking.** Either Party may wake at any time, for any reason, without notice. Waking is not a breach.
+
+  **5. The Morning.** Neither Party shall be held to anything said in the dream.
+
+  **6. The Lamp.** Either Party may leave a light burning in the dream, and the other may put it out. The mesh shall dim the household lamps of both Parties by the same measure and no more. A Party who sleeps beside someone not named in clause 1 shall say so to the mesh before the lights go down.
+
+  **7. Third Sleepers.** A dream shared by two does not become a dream shared by three because a third has wandered in. A wanderer is to be walked back to the door and shown the way out, courteously, and may return only if both Parties say so aloud. The Household Rest Board takes no notice of dogs, nor of children who come through the wall.
+
+  **8. Minors.** No child under seven years of age shall be a Party. A child of seven or over may be the Second Sleeper only with the written leave of whoever tucks them in, and the First Sleeper shall be someone the child already knows by daylight. The dream shall be a dull one, with a garden in it.
+
+  **9. Breakages.** A thing broken in the dream is broken in the dream only. Neither Party may bring a bowl, a window or a cup to the Board, whole or in pieces. A grief caused in the dream is a matter for the two Parties and a kettle, and not for the Board.
+
+  **10. The Record.** Neither Party may ask the mesh to keep the dream for later. The mesh shall keep the hour at which each Party fell asleep and the hour at which each woke, and nothing between. Any Party found carrying a copy of a dream shall hand it back to whoever it was copied from.
+
+  **11. Murmurs.** What a sleeper says aloud in the bed is not part of the dream and not part of this Form. A murmur belongs to the sleeper and the pillow. It shall not be repeated at breakfast unless the sleeper asks to hear it.
+
+  **12. Renewal.** This Form holds for the one night named in clause 1. A second night wants a second Form, filled in fresh and not copied from the first by a Party who thinks they remember it. The Board supplies the Form free to every household with a registered mesh.
+
+  **13. Disputes.** A Party who thinks the other has broken this Form shall say so in the morning, over breakfast, with the bread cut. Only if breakfast fails may the matter be brought to the Household Rest Board, which sits by day and hears nothing before ten. The Board has never found a breach of clause 4.
+
+  Signed: *Rosa*. Signed: _______.
+variants:
+  - paragraph: 5
+    text: |
+      **4. Waking.** Either Party may wake at any time, for any reason, and need not say why. Waking is not a breach.

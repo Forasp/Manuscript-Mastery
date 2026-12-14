@@ -1,0 +1,142 @@
+schema: 2
+id: the-lady-of-the-fans
+kind: book
+status: draft
+title: "The Lady of the Fans"
+title_original: "La dama de los abanicos"
+spine: "LA DAMA DE LOS ABANICOS"
+author: "Juana de Ocaña"
+date: { year: 1631, display: "Madrid, 1631" }
+
+stratum: 0
+class: 8
+division: 30
+mark: OCA
+form: ""
+
+language: spanish
+physical:
+  dimensions_cm: [21, 15, 1]
+  mass_kg: 0.12
+  binding: "gathering in limp parchment wrappers headed JORNADA in a company copyist’s hand, sewn through the fold with hemp thread; the volume numeral in red roman on a parchment tab at the head of the spine; actors’ cues underlined in red, a prompter’s cuts struck through in brown"
+  cover: "A floppy wrapper of creamy parchment, curled at the corners and smudged grey with thumbs. Across the top, in a quick brown copyist’s hand: JORNADA, and below it the title. A red parchment tab sticks up from the head of the spine. A faint ring of candle-wax near the middle, and the scorched edge of one corner."
+  condition: worn
+  colour: "cream parchment"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: reading-room
+tells: [imprint-checks]
+
+text: |
+  *Jornada primera. The fan-shop of DOÑA ANA DE ROJAS, a widow, in the calle Mayor, Madrid. Fans hang open on a rack like a flock of birds about to go. A broad window on the street, with a wide sill. CHINCHÓN, her servant, is dusting the fans with a fan.*
+
+  **CHINCHÓN.** Two suitors and a brother: that’s our stock.
+  The first, Don Lope, writes her sonnets, and is poor.
+  The second, Don Félix, has a house in Toledo and no sonnets.
+  The brother has debts, and wants the one with the house.
+  And I want my wages. We are all of us in love.
+
+  **DOÑA ANA.** *(Entering.)* Chinchón, you’re dusting fans with a fan again.
+  **CHINCHÓN.** It’s the only tool in the shop that knows the work.
+  **DOÑA ANA.** Then let it rest. Today it has a better task.
+  Today I mean to say three things to three men
+  and not one word aloud. Fetch me the black one.
+
+  **CHINCHÓN.** There is the black one, mistress, with the lace,
+  that tells a gentleman he may not speak;
+  the white, that tells him he may speak but not be heard;
+  the painted, that tells him nothing, and costs more.
+  **DOÑA ANA.** Bring me the black. And hang the painted by the door.
+  Whoever enters first will look at that,
+  and so be spared the trouble of a thought.
+
+  *Enter a DUEÑA, veiled, with a purse.*
+  **DUEÑA.** My lady wants a fan to hide behind.
+  **DOÑA ANA.** From whom?
+  **DUEÑA.** From everyone. She is exceedingly shy.
+  **DOÑA ANA.** Then she must have the large one, with the lace,
+  and a husband who is short. It is four reales.
+  **DUEÑA.** She will give three, and two of them are mine.
+
+  ---
+
+  **DOÑA ANA.** A fan, sir, is a weathercock for hearts.
+  Open, it says: the wind is in the south.
+  Half-closed: the wind has thought better of it.
+  Shut, and laid down upon the windowsill —
+  **DON LOPE.** It says?
+  **DOÑA ANA.** It says the shop is closed till Monday.
+
+  **DON LOPE.** And if I come on Monday?
+  **DOÑA ANA.** Then the fan
+  will be wherever I have put it, sir,
+  and you must read it, as you read your Ovid,
+  with patience, and a little doubt of what you find.
+  **DON LOPE.** I read my Ovid in a borrowed copy.
+  **DOÑA ANA.** Then read my fan the same. It is not yours.
+
+  **DON LOPE.** Señora, I have made a sonnet to a fan.
+  It has fourteen lines, and every one is you.
+  **DOÑA ANA.** Read me the first, and I will tell you if it flatters.
+  **DON LOPE.** *O breeze that stirs between the hand and heart —*
+  **DOÑA ANA.** The hand is mine; the heart is yours to mind.
+  Go on.
+
+  **DON LOPE.** The fourth begins: *The fan is shut, and yet —*
+  **DOÑA ANA.** Then let it end there, sir. It is a good line,
+  and shut is what a fan is, most of the time.
+  A poet should put in the other ten
+  only if they are better. Come on Monday,
+  and bring me nothing but the first and last.
+
+  **DON LOPE.** I go, señora, with my fourteen lines,
+  and leave the first and last of them with you.
+  **DOÑA ANA.** I shall use them for a bookmark.
+  **DON LOPE.** In what book?
+  **DOÑA ANA.** The one I have not read, which is the best kind.
+  *(Exit DON LOPE, content, rehearsing.)*
+
+  **CHINCHÓN.** *(Aside.)* That’s the poor one gone home happy and none the richer.
+  Here comes the rich one, who will go home richer and none the happier.
+  He walks as if the street had been laid down for him,
+  and somebody had forgotten to sweep it.
+
+  **DON FÉLIX.** My house in Toledo has a patio, a well,
+  and forty rooms, of which a man may use
+  three, and of the three I use one, to sleep in.
+  **DOÑA ANA.** A very honest house. And is it warm?
+  **DON FÉLIX.** It is a house, señora. It is stone.
+  **DOÑA ANA.** Then it is as I feared. A fan will not do there.
+
+  ---
+
+  **DON FÉLIX.** Señora, I have spoken with your brother.
+  **DOÑA ANA.** Then you have heard the only conversation
+  in Madrid that ends in a figure. What was it?
+  **DON FÉLIX.** He thinks the shop would sell for eight hundred ducats.
+  **DOÑA ANA.** He thinks the shop is his. The fans are mine.
+
+  **DON DIEGO.** *(Entering, out of breath.)* Ana! Is it settled? Has he asked?
+  **DOÑA ANA.** He has asked the price, brother, which is a beginning.
+  *(She opens the black fan, and half-closes it, and then shuts it, and lays it on the windowsill.)*
+  **DON DIEGO.** What does that mean?
+  **DON FÉLIX.** It means nothing. It’s a fan.
+
+  **DON DIEGO.** *(Taking his sister aside.)* Ana, I owe three hundred to a man in Alcalá
+  whose cousin has a knife and a patient nature.
+  **DOÑA ANA.** Then he is the patientest of men, and you the luckiest.
+  **DON DIEGO.** He has been patient since Michaelmas.
+  **DOÑA ANA.** A long time to be patient for nothing.
+  That is a kind of wealth. Go home, and borrow from it.
+
+  **DON FÉLIX.** I shall return on Thursday for my answer.
+  **DOÑA ANA.** You have had it, sir. But come, and have it twice.
+  **DON FÉLIX.** Twice is a great deal, in Toledo.
+  **DOÑA ANA.** In Madrid it is only the price of a fan.
+
+  **CHINCHÓN.** *(Aside, to the audience.)* Two men in this room have just been told no,
+  and a third, in the street, has just been told perhaps,
+  and the only one who understood it is the fan.
+  Gentlemen, keep your eye upon the sill.
+  The play is lying on it.

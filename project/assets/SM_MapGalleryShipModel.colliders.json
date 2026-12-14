@@ -1,0 +1,71 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_MapGalleryShipModel_0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.994375,
+        0.234435,
+        0.519608
+      ],
+      "pos": [
+        -0.00018,
+        0.235228,
+        0.002734
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_MapGalleryShipModel_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.908114,
+        0.234379,
+        0.462898
+      ],
+      "pos": [
+        0.023897,
+        0.704155,
+        -0.009299
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_MapGalleryShipModel_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.907768,
+        0.23405,
+        0.424328
+      ],
+      "pos": [
+        -0.000908,
+        1.173354,
+        6e-05
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

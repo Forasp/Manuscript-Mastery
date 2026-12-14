@@ -1,0 +1,54 @@
+schema: 2
+id: selvar-coast-5
+kind: book
+status: draft
+review: [orcadian-reader]
+title: "Admiralty Survey of the Selvar Coast, Orkney: Sheet 5, the Brough of Selvar and its Light"
+spine: "THE BROUGH"
+author: "Hydrographic Department of the Admiralty"
+date: { year: 1898, display: "Orkney, 1898" }
+
+stratum: 0
+class: 9
+division: 80
+mark: ADM
+form: s
+
+language: english
+physical:
+  dimensions_cm: [78, 8, 8]
+  mass_kg: 0.25
+  binding: "none: a single fair-drawn survey sheet in ink and watercolour on heavy hand-made drawing paper, backed with linen, rolled and tied with red tape; the margins written over in soft pencil"
+  cover: "A tight roll of buff, linen-backed paper, softer and more creased than its fellows, tied with faded red tape. On the outside, in small upright copperplate ink: SELVAR — THE BROUGH. Below that, in soft pencil in a smaller, plainer hand, a column of dates and wind directions has crept round from the inside onto the back of the roll. The lower end is dark with lamp-soot."
+  condition: worn
+  colour: "buff"
+
+length: fragment
+drop_cap: false
+yield: { read: 2, shelve: 1 }
+clues: [C-17]
+puzzles: [map-gallery.one-coast]
+set: { id: selvar-coast, index: 5, of: 5 }
+room: map-gallery
+whole: true
+tells: [imprint-checks]
+
+text: |
+  # ORKNEY — THE SELVAR COAST. SHEET 5
+
+  The Brough of Selvar and its Light. Continued westward on Sheet 4.
+
+  *The Brough.* A tidal islet, joined to the land by a causeway of boulders that dries two hours either side of low water. Landing at the steps on the south side, in fine weather only.
+
+  *Brough of Selvar Lighthouse.* A white tower on the north end of the Brough, with the keepers’ dwellings and a walled garden in its lee. Light flashing white every 30 seconds, 140 feet above high water, visible 18 miles. Shown from sunset to sunrise. Fog signal, explosive, every 5 minutes.
+
+  *Eastward* the coast is not surveyed. The sheet ends here.
+marginalia:
+  - hand: flett
+    after_paragraph: 4
+    clues: [C-17]
+    text: "*(Pencil, beside the light:)* 9 Mar 1931. 0215. Wind W, 6. Trimmed at midnight and at two. Drifter in close under the Brough; showed her the lamp and she stood off. Seals back on the Holm, eleven, watching me light up as if they’d paid."
+  - hand: flett
+    after_paragraph: 5
+    clues: [C-17]
+    text: "*(Pencil, at the sheet’s edge:)* 22 Dec 1936. 1530, lit. Wind none, hard frost. Fog signal not wanted. The whole coast clear by starlight, west to the Taing, all five sheets of it at once. Never saw it so."

@@ -1,0 +1,76 @@
+schema: 2
+id: annals-of-the-brazier-house-3
+kind: book
+status: draft
+title: "The Annals of the Brazier-House at Two Canals, Part III"
+spine: "ANNALS"
+author: "The clerks of the brazier-house at Two Canals"
+date: { year: 1012, display: "Two Canals, the 890th to the 1,060th years of the Fire" }
+
+stratum: 4
+class: 9
+division: 10
+mark: TWO
+form: ""
+
+language: pyre-script
+physical:
+  dimensions_cm: [38, 25, 3]
+  mass_kg: 1.5
+  binding: "the third of the four annal-books, in thin boards of dark wood under black hide, sewn on two cords where the first had five; ANNALS and the numeral 3 cut into the spine, shallower than before; the paper cream in the first leaves and greyer toward the end; the fore-edge charred black and glowing at the cracks, a thread of smoke when it is moved, and harming nothing it lies on"
+  cover: "A tall annal-book, thinner than the first two, in black hide over thin dark boards that have warped a little, so that it does not quite close. ANNALS and a numeral three are cut into the spine, shallow, in letters that lift off the hide like heat-shimmer. The paper shades from cream at the front to grey at the back, and its fore-edge is charred black and glows red in the cracks. A thread of smoke rises when it is moved."
+  condition: worn
+  colour: "black"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: hot
+    trigger: carry
+    ends: counter:douse
+    note: "Too hot to hold: the hand lets go at once, and it lies where it falls. Douse it, and it can be carried."
+yield: { read: 3, shelve: 1 }
+set: { id: annals-of-the-brazier-house, index: 3, of: 4 }
+room: ash-stack
+tells: [hot]
+
+text: |
+  The eight hundred and ninetieth year. The Censor Patseous did not come again. The Censor Hareus came up from the city with a cart, a mule, and two men of the Censors’ storehouse, who are to go out to the villages for what does not come in by itself. They are called searchers. They lodge at the lock village and pay for their bread.
+
+  The eight hundred and ninety-fifth year. The searchers’ mule died on the lock road, and the lock village lent another, and the Censor Hareus has written to the storehouse to say that a mule is owed. Came in: letters, a basket; a roll. The searchers eat at the tender’s table on the days they are in, and the tender says it is a great deal of bread for what they bring.
+
+  The nine hundredth year. The searchers out with the cart in the spring and the autumn. Came in by the cart: letters, a basket; rolls, two; a codex of sums. Came in by itself: a basket of letters from the lock village, with a fig cake on top for the Censor, who ate it in the porch and said it was the best thing that came in all year.
+
+  The nine hundred and tenth year. A new clerk, the old one’s eyes being gone, a young man of the lock village who writes a round hand and counts the baskets aloud. He has counted every basket since he came, and means to, he says, until there are none. The Censor Hareus told him to count the next one quietly.
+
+  The nine hundred and twentieth year. Flood. The searchers’ cart stuck at the north causeway, and the searchers walked back with the basket on their heads. The nine hundred and thirty-fourth year. The Censor Hareus did not come again. The Censor Sansneus came up from the city.
+
+  The nine hundred and fortieth year. A mouse in the storeroom, in the basket of letters from the lock village, and the Censor Sansneus took the cat from the tender’s kitchen to keep the baskets, saying that the Throne’s letters are to be given and not eaten. The cat sat on the basket and would not be moved. Came in: letters, a basket; a codex; two rolls.
+
+  The nine hundred and fiftieth year. Came in: letters, a basket; codices, two; a roll. A man of the east bank brought before the magistrate at Fig Landing for giving his father’s account-book to his own kitchen fire, unlicensed. He said he only wanted to know what his father owed. The magistrate said that he knew now, and fined him the debt.
+
+  The nine hundred and sixtieth year. The Censor Sansneus did not come again. The Censor Mieus came up from the city. He does not like the porch, and reads in the storeroom, among the baskets. The nine hundred and sixty-third year. Dry. The nine hundred and sixty-sixth year. Dry. The Censor Mieus reads in the storeroom with the door open for the air. The nine hundred and eightieth year. A new tender, the old one going down to his son’s at the lock village with his bad back.
+
+  The nine hundred and eighty-fifth year. The new tender has planted beans against the storeroom wall, where the sun is, and the Censor Mieus says it is the first thing that has grown at the brazier-house in his time. The beans did well, and the tender sent a basket down to the lock village. Came in: letters, a basket; a roll.
+
+  The nine hundred and ninety-first year. The searchers came back from the autumn round with the cart half full, and said there is little left in the north villages that has not been in the cart already. Came in: letters, a basket; codices, three; a basket-maker’s book of patterns, which the searchers were not sent for and brought anyway.
+
+  The thousandth year of the Fire, and the thousandth Day of the Ships. The Censor Mieus went down to the city to see it kept in the Hall of Braziers, and came back with a new red handbook and sore feet, and said the Hall was very fine and very warm, and that he had never seen so many Censors in one place, and did not wish to again.
+
+  The one thousand and second year. A boy of the lock village came to the porch with a letter and asked the Censor Mieus whether it might be read to him first, he having no letters of his own. It was a bill for a goat. The Censor read it aloud twice, so that the boy should have it, and then gave it, and the boy said thank you and went down to the lock village a good deal wiser about goats.
+
+  The one thousand and fourth year. The Schools of the Ash sent a teacher, Nechoutes, who teaches the children of the district to read in the brazier-house yard under an awning. On the last day of every month he brings them up to the storeroom door to watch the Censor read and give. They sit very still.
+
+  The one thousand and eleventh year. The teacher Nechoutes brought a slate for every child to the brazier-house yard, and chalk, and the Censor Mieus said slates are no concern of the Throne’s. The children wrote on them the names of the searchers’ mules, and wiped them clean with their sleeves, and wrote them again. The clerk has stopped counting the slates, which he says is the first thing he has stopped counting.
+
+  The one thousand and twentieth year. The Censor Mieus did not come again. The Censor Thermion came up from the city. Came in: codices, two; letters, half a basket; a schoolbook, worn through. The teacher Nechoutes asked for it back, the Schools having few, and was told that it is the Throne’s.
+
+  The one thousand and twenty-fifth year. The Censor Thermion had the storeroom floor swept, for the first time anyone remembers, and found under the baskets a copper of the old reign and a child’s tooth. He gave the copper to the tender’s youngest, it not being writing, and the tooth to nobody. Came in: codices, two; letters, half a basket.
+
+  The one thousand and thirty-third year. Flood. The teacher held the school in the porch, it being the only dry floor in the district. The one thousand and forty-fourth year. The Censor Thermion did not come again. The Censor Taesis came up from the city, and reads in the porch again, and had the bench brought out of the storeroom, where it had stood since the Censor Mieus.
+
+  The one thousand and fiftieth year. Notice from the Throne, nailed to the porch post: every book is the Throne’s, to be given to the fire by its Censors and no other, and whoever burns one unlicensed answers to the magistrate. The clerk notes that nobody in the district has been licensed these four hundred years.
+
+  The one thousand and fifty-fifth year. After the notice, the headmen of the three villages came up together to ask what the Throne meant by every book. The Censor Taesis said that he supposed it meant every book, and gave them bread. They went down the rise slowly, in a row, and did not talk.
+
+  The one thousand and sixtieth year. Came in by the cart: letters, half a basket; a codex; a child’s drawing of the brazier-house with writing under it, which the Censor Taesis read, and gave, and smiled about for the rest of the day. This book is full.

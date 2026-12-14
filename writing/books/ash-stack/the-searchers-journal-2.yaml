@@ -1,0 +1,76 @@
+schema: 2
+id: the-searchers-journal-2
+kind: book
+status: draft
+title: "The Journal of Horion, Searcher in the River Provinces, Part II"
+spine: "SEARCHER"
+author: "Horion, searcher to the Censors’ storehouse"
+date: { year: 1155, display: "the river provinces, the 1,202nd and 1,203rd years of the Fire" }
+
+stratum: 4
+class: 9
+division: 45
+mark: HOR
+form: ""
+
+language: pyre-script
+physical:
+  dimensions_cm: [16, 11, 1.0]
+  mass_kg: 0.12
+  binding: "the second of three small journals of grey paper sewn into covers of grey canvas, like the copy of the Orders a searcher carries; worn soft at the corners from a satchel, stained with road-dust and with a ring where a cup stood on it; SEARCHER stencilled in black on the front, with the book’s number; the canvas scorched black at the edges, the corners charred through and glowing, a thin smoke from each fold"
+  cover: "A small grey canvas journal, soft and dusty, SEARCHER stencilled square and black across the front with a number beneath. A pale ring on the back cover shows where a cup was once set down on it. Every edge is scorched black, the corners are charred through and glow, and smoke threads up from the fold whenever it is touched."
+  condition: worn
+  colour: "grey"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: hot
+    trigger: carry
+    ends: counter:douse
+    note: "Too hot to hold, road-dust and all: the hand lets go at once. Douse it, and it can be carried."
+yield: { read: 3, shelve: 1 }
+set: { id: the-searchers-journal, index: 2, of: 3 }
+room: ash-stack
+tells: [hot]
+
+text: |
+  **The Journal of Horion, Searcher to the Censors’ Storehouse.** The second book: the one thousand two hundred and second and third years of the Fire. The first is full, and handed in, and stays at the storehouse, as the orders require of a full journal.
+
+  The one thousand two hundred and second year, the spring round. Two carts out from the storehouse this year: ours, with a new mule, who does not bite but leans; and one for the hill road. Herieus, who talks. Upper Reed: the widow at her door, as before. She had nothing left to give us, she said, and gave us bread.
+
+  Reed Ferry. The ferryman asked what we carried, and we said nothing yet, and he said it was the lightest load he had taken across all year, and charged us for the mule only. The mule leaned on the rail the whole way over and looked at the water as if it owed him. Herieus gave the ferryman a receipt for a good crossing, as a joke, and the ferryman kept it.
+
+  The month of the barley. A village in the marsh below Reed Ferry. A man met us on the track before the first house and said there was fever in the village, and nothing in the houses for us but that. The orders do not speak of fever. Herieus said, then we wait here; and we waited by the cart, and the herb-wife came out to us.
+
+  She said she had nothing written and never had: what she knows is in her hands, and was in her mother’s. So she gave us nothing, and a cup each of something hot that tasted of the marsh and of honey, and stood by while we drank it, to have the cups back. Herieus asked her what was in it, and she told him.
+
+  On the road he tried to tell me what she had said, and could not get the half of it, and laughed. He says she meant him not to. I think she meant him to drink it, and he did. Neither of us took the fever. We had given her a receipt all the same, for nothing set down, and she put it in her apron.
+
+  The month of the reaping. A mill on the canal below the marsh. The miller’s wife gave us each a heel of bread, still warm, and watched us eat it, and said that her mother’s book of the stars had gone up the hill long since and she did not miss it, being able to see the stars. We gave her a receipt. The mill-wheel went on turning behind us, and we could hear it for a mile.
+
+  The month of the first figs, the storehouse. The spring load weighed. The clerk wrote it down and said it was a light year, as he said last year, and the year before. Herieus asked if there had ever been a year he did not say it. The clerk said there was one, when he was new, and he could not remember which.
+
+  The month of the dates. The carts were counted at the storehouse, and the mule was counted too, which Herieus says is only fair, since he is on the list for fodder. The clerk gave us our winter allowance in a sack, with a sprig of rosemary tied to it, and said he had grown it himself, in a pot, in a window, for luck.
+
+  The one thousand two hundred and third year, the spring round. One cart goes out from the storehouse now, and it is ours. The orders were read aloud in the yard to the two of us, every order to its end, though we could have said them for the clerk. He gave us the copy to carry, as always, and Herieus put it in the satchel with this.
+
+  The village at the foot of the hill road. A girl came out to the cart with a pot of lentils and asked, quite seriously, whether we were the ones who took things. Herieus said no, we were the ones who came by afterwards and said thank you. The girl thought it over, and accepted this, and ladled out the lentils anyway.
+
+  Upper Reed. A man asked us, at his door, to wait while he read his letters through once more. The orders say wait, and we waited, on his bench, the whole of an afternoon. He read the last one twice. Then he set them down on the bench between us, and we took them up from there, and gave him his receipt.
+
+  The month of the barley. We stopped at a well to water the mule and found a boy sitting on the rim with a book of fables open on his knees, reading with his lips. He looked at us, and at the cart, and put the book behind him. We looked at the mule. The orders speak of houses, and a well is not a house, and we watered the mule very slowly. When we looked again the boy was gone, and Herieus said the mule had not been so well watered in his life.
+
+  The month of the threshing, the near villages. Door by door: at most doors nothing, and at some a cup of water and nothing. A receipt at every door all the same, for nothing set down. A woman at the last house asked what she should do with hers. Herieus told her to put it somewhere safe; it is the storehouse’s word that she gave what she had.
+
+  The same round, the village of the date-palms. The headwoman came out in her best shawl to meet us, and gave us mint tea and her thanks for coming, and said that she had nothing to give since the spring and had made up for it by being polite. It was the best welcome of the season. Herieus said it was a mercy to be treated as guests, and the mule agreed.
+
+  The autumn round, the month of the last figs, the Marsh Gate. The school there is shut, the door barred and the yard grown over. The master has gone to his brother’s at Fig Landing, a neighbour told us, the Schools having sent him no readers this year. We did not go in. The orders say by leave, and there was nobody there to give it.
+
+  I have asked Herieus whether he minds the work. He said the work is the work, and what he minds is his knees. Then he said that at the end of each day he asks himself only what he was given, and what he said, and that those two make a day. I put it here because he would not.
+
+  The rain came early. Herieus’s knees are bad in the wet, and he rides on the cart now and talks down to me from the top of it, which he says is a better place to talk from. The mule leans on me. We went slower than the orders like, and came in late, and the clerk had waited.
+
+  At a ford the cart stuck, and was got out by the whole of a hamlet, who stood in the water to the knee and pushed, and wished us a good road. Not one of them asked what the cart was for. I said thank you for each hand, and Herieus counted them aloud, and made it twenty-two. We gave the hamlet a receipt for the work, which the headman has hung by his gate.
+
+  The storehouse, the month of the dates. Handed in: the autumn load, which the clerk lifted down himself without calling the porters, and this journal. He read it through, as always, and stopped at the herb-wife, and asked how the cup had tasted. I told him: of the marsh, and of honey. He wrote nothing down, and gave it back.

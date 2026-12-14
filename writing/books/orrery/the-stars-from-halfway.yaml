@@ -1,0 +1,71 @@
+schema: 2
+id: the-stars-from-halfway
+kind: book
+status: draft
+title: "The Stars from Halfway: an Observing Book for the Children of the Long Patience"
+spine: "HALFWAY"
+author: "the Schoolroom of the Long Patience"
+date: { year: 2260, display: "the ship Long Patience, in transit, ship-year 105 (2260)" }
+
+stratum: 3
+divergence: { year: 2071, point: "The first slow ships leave for the stars with a library aboard, which must last the crossing." }
+class: 5
+division: 30
+mark: HAL
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [24, 17, 0.8]
+  mass_kg: 0.2
+  binding: "thin observing book in boards of dark grey grown card, soft at the corners from small hands, sewn with the ship’s cold-thread; the star-charts printed in a pale ink that glows faintly in the dark of the observation blister and fades in the schoolroom light; HALFWAY in plain type on the spine, and the part number in arabic on a small plate at the head of the spine"
+  cover: "Dark grey card boards with a fine felted grain, grown rather than made, the corners rounded and furred with handling. On the front, in pale ink, a scatter of small stars that glows a little when the lights are low, and across them a single thin line, broken in the middle by a tiny gap. HALFWAY in plain capitals below. A child’s initials scratched small in the lower corner, and rubbed out, and scratched again."
+  condition: worn
+  colour: "dark grey"
+
+length: excerpt
+effects: []
+yield: { read: 2, shelve: 1 }
+room: orrery
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  *The Stars from Halfway. An observing book for the blister, for the children of the Long Patience, issued by the Schoolroom in ship-year 105, the year of the middle of the crossing. Blister hours for each class are on the board outside. Do not take food into the blister. It fogs the glass, and the stars have done nothing to deserve it.*
+
+  *Before you begin.* Come into the blister five minutes before your hour and sit with your eyes closed, so that the dark is already in them when the glass opens. Use your pencil and the glowing page only; the white lamps stay off. Bring your chart and your comparison page, and keep your hands clean, since the glass is old and the marks on it will outlast you. If you must sneeze, turn from the glass.
+
+  *Part 1. What has moved.* The old charts were drawn from the world the ship left. Most of their stars are so far off that a hundred years of travelling has not shifted them by the width of a hair, and you will find them where the charts say. A few are near. Those have moved, and that is how you know they were near.
+
+  Exercise 1. Find the bright star the old charts call the nearest. It is not where they put it, and it is not the nearest any more. Mark where it is now, in pencil, with the date. Exercise 2. Do the same for the Dog Star, the brightest on the old charts. It has moved less, and is the brightest still. Your teacher will check both against the Navigation Committee’s marks, which are in ink.
+
+  *A note on the charts.* The old charts are not wrong; they are old. The hunter with the three stars in his belt is where the chart puts him, and so are most of the great figures, because their stars are so far that a century is nothing to them. Use them to find your way, and use the few that have moved to learn what a century is. Do not rub out the old marks, for a chart with two kinds of mark on it, the old and the new, is the kind the Navigation Committee asks to see.
+
+  ---
+
+  *Part 2. Behind us.* Exercise 3. Find the sun. It is behind us, in the constellation the old charts call Boötes, though it was never there when the old charts were made. It is a modest star now, a little fainter than the orange star Arcturus and less than a hand’s width from it. Draw it the size it is. Do not draw it bigger because of who we are.
+
+  *Exercise 3A, for the older classes.* Lay the comparison page beside the sun and find which comparison star it most nearly matches in brightness, and write down the number beside that star. Do the same for Arcturus, which is easier, being larger and plainer. The two numbers will be close, and your teacher will ask whether you believe them. Your answer should say what you did, and not what you were told.
+
+  Exercise 4. Hold your arm out and cover the sun with your thumb. Every place you have ever been told about, except this ship, is under your thumb. Take your thumb away. They are all still there. The light you are looking at left the sun about six years ago, so it is a little out of date, like all news from home.
+
+  Exercise 5. Find the star ahead. The Schoolroom does not name it in this book, because it has one name on the old charts and will have another when we get there, and some of you may be asked to choose it. It is the only star in the blister that is getting brighter. Measure it against the comparison stars on the back page, once a term.
+
+  *On the comparison stars.* There are nine of them, chosen for being plain, steady and far. Each is drawn on the back page with a small number beside it for its brightness. Take your reading once a term, at the same hour and from the same seat, so that the only thing which has changed is the star. Write the reading in the log only when your teacher has initialled the pencil.
+
+  ---
+
+  *Part 3. Between.* By the time you leave the Schoolroom the star ahead will have gained a little, and the sun will have lost a little, and you will not see either happen. Nobody ever has. That is what the comparison stars are for. They do not change, and so they are the only way to see that the other two do.
+
+  *A word on patience.* You will not see the star ahead change in your lifetime, and you may find that hard. Count as the ship counts: by whole terms, by the keeping of the log, by one reading and the next. A reading is a small thing. A hundred years of readings is how we know where we are.
+
+  Exercise 6. Find the star your family left. Ask at home who left it, and count back: your parents, theirs, and theirs, to the ones who walked aboard in ship-year 1. Most of you will reach four before you get there. Write their names in the margin of the chart, in your best letters, beside the sun.
+
+  *Questions for the dormitory.* If nobody at home can tell you who left the star, write that down, and ask again at the next feast. Some families know only three names, and some know nine, and neither is the better family. Where a name has been lost, leave the line clear for it, in pencil, in case the name comes back.
+
+  *For the teacher.* Keep the Navigation Committee’s ink marks in the drawer until every child’s pencil is in; a child who has copied the ink has learned to copy, and nothing else. Mark a wrong answer gently, and a careless one not at all. Some of your class will find that the stars they grew up with are not the stars their charts show. Let that be a pleasure to them, and not a grievance.
+
+  Then draw the star ahead on the same page, at the other edge. Do not draw a line between them. The ship is the line, and you are on it, halfway, which is the only place from which both can be seen at once. Draw the sun last. Draw it the size it is.
+variants:
+  - paragraph: 16
+    text: |
+      Then draw the star ahead on the same page, at the other edge. Do not draw a line between them. The ship is the line, and you are on it, halfway, which is the only place from which both can be seen at once. Draw the sun last. Draw it the size you think it is.

@@ -1,0 +1,70 @@
+schema: 2
+id: reckoning-for-the-schools
+kind: book
+status: draft
+title: "Reckoning for the Schools of the Ash"
+spine: "RECKONING"
+author: "The Schools of the Ash"
+date: { year: 1092, approx: true, display: "the Schools of the Ash, about the 1,140th year of the Fire" }
+
+stratum: 4
+class: 5
+division: 10
+mark: REC
+form: ""
+
+language: pyre-script
+physical:
+  dimensions_cm: [21, 16, 0.6]
+  mass_kg: 0.13
+  binding: "a schoolbook of twelve leaves stab-stitched into grey pasteboard, the sums printed large, a woodcut abacus on the front and RECKONING beneath it; a child’s name scratched out of the front board and another written in; every edge browned and curling, the stitching thread brown with heat, one corner charred away and glowing"
+  cover: "A thin grey schoolbook in plain pasteboard, with a small woodcut of an abacus on the front, its beads drawn as neat black rounds, and RECKONING printed beneath in large letters. Below that, one child’s name has been scratched out of the board and another written in under it, in a different hand. The edges are browned and curling, one corner is charred away, and the break glows red."
+  condition: worn
+  colour: "grey"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: hot
+    trigger: carry
+    ends: counter:douse
+    note: "Too hot to hold, though it is only a schoolbook of sums: the hand lets go at once, and it lies where it falls. Douse it, and it can be carried."
+yield: { read: 3, shelve: 1 }
+room: ash-stack
+found_in: orrery
+tells: [hot]
+
+text: |
+  *For the second form. Work each sum in your head and say it aloud; the teacher will tell you if you are right.* A Censor reads thirty lines in an hour. A roll of the river law has six hundred lines. How many hours must she read before the roll may be given to the fire? *Twenty.*
+
+  A school has three forms, and each form has forty children. How many children are in the school? *A hundred and twenty.* Each child has one schoolbook, and a schoolbook does for two years. How many schoolbooks must the school be sent each year? *Sixty.*
+
+  A district sent forty books to its brazier-house last year, and thirty-two this year. How many fewer did it send? *Eight.* If it sends eight fewer every year, how many will it send in three years’ time? *Eight.*
+
+  A hill brazier-house is sent thirty rolls in its first year, and four fewer in each year after. How many does it get in the second year? *Twenty-six.* How many in the fourth year? *Eighteen.* How many in the eighth? *Two.* How many in the ninth? *None, for no sum can send fewer than none.*
+
+  A school burns one jar of lamp-oil in ten days in the dark months. How many jars does it burn in a month of thirty days? *Three.* A jar of oil costs four coppers. How many coppers does the school spend on oil in the dark months, which are four? *Forty-eight.*
+
+  A village of nine households owes two days on the canal from each household. How many days is that in all? *Eighteen.* Two households are excused. How many days does the village owe then? *Fourteen.* If the village works four days a morning, how many mornings does it need? *Three, and two days over, which are the headman’s.*
+
+  A class of thirty has one loaf between three children at noon. How many loaves does the class need? *Ten.* If six children are away for the harvest, how many loaves does it need? *Eight.* How many loaves are left over for the teacher? *Two.*
+
+  A teacher gives each of thirty children two slate-pencils at the start of the year, and each child breaks one before the spring. How many pencils are broken? *Thirty.* How many are left whole? *Thirty.* Why is it the same number? *Because each child had two and broke one.*
+
+  A household keeps four geese and sends one to the Throne at the harvest. How many geese are left to it? *Three.* Each goose that is left lays five eggs in the spring. How many eggs is that? *Fifteen.* If the household eats every third egg, how many does it eat? *Five.*
+
+  A Censor reads a book of ninety leaves, thirty leaves a day. On which day may she give it? *The third, when she has read it to the end.* Two Censors each read half of a book of eighty leaves. How many leaves has each read? *Forty.* May either of them give it? *No. Neither has read it to the end.*
+
+  A searcher’s cart can carry sixty books. It comes back from the hill provinces with twenty. How many more could it have carried? *Forty.* The next year it comes back with half as many. How many books does it bring? *Ten.*
+
+  A boy walks three leagues in a day. The road from Upper Reed to Fig Landing is nine leagues. How many days must he walk? *Three.* If a carter takes him on the second day, and the cart goes six leagues in a day, how many days does the journey take? *Two.* Who is the better walker, the boy or the cart? *The boy; the cart is only quicker.*
+
+  The district Censor reads in the brazier court on two days in every month. How many brazier days are there in a year of twelve months? *Twenty-four.* If the youngest form watches on every second brazier day, how many does it watch? *Twelve.*
+
+  The tender sweeps the porch twice every day, once at dawn and once at dusk. How many sweepings are there in a week? *Fourteen.* How many in a month of thirty days? *Sixty.* If the porch is clean already, does he sweep it? *Yes; it is the custom, and he likes the company.*
+
+  A barge carries ninety measures of barley down the river. It leaves twenty-five at Fig Landing and thirty at Two Canals. How many measures are left for the city? *Thirty-five.* If the river is low and the barge may carry only half its load, how many measures can it take from the start? *Forty-five.*
+
+  A basket holds forty figs, and four baskets go down the river from Fig Landing each day. How many figs go in a day? *A hundred and sixty.* How many in five days? *Eight hundred.* If the boatmen eat one basket of the four each day, how many baskets reach the city? *Three.*
+
+  Three Censors share one book, and all three read it to the end, and the eldest gives it. How many have taken it? *One.* How many have read it? *Three.* *When you have said every answer aloud, the teacher will tell you which were right.*

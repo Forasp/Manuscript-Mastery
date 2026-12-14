@@ -1,0 +1,51 @@
+schema: 2
+id: the-customs-of-the-coopers
+kind: book
+status: draft
+title: "The Customs of the Coopers’ Company"
+spine: "CUSTOMS OF THE COOPERS · HULL"
+author: "Josiah Hoole, Clerk to the Company"
+date: { year: 1782, display: "Kingston upon Hull, 1782" }
+
+stratum: 0
+class: 3
+division: 80
+mark: HOO
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [24, 19, 1.5]
+  mass_kg: 0.5
+  binding: "half calf with marbled boards, the marbling in brown and blue; ruled clerk’s paper written in a round, deliberate office hand, with the Company’s accounts for apprentice fees bound in at the back; a faint smell of oak and tar"
+  cover: "Marbled boards in swirls of tobacco brown and slate blue, the calf spine cracked across at the head. A red leather label lettered in gilt: CUSTOMS OF THE COOPERS. A pale circular dent pressed into the lower board where a stave or hoop was once set down on it, and a few curls of oak shaving caught in the hinge."
+  condition: worn
+  colour: "brown and blue"
+
+length: excerpt
+yield: { read: 1, shelve: 1 }
+room: hearth-hall
+tells: [imprint-checks]
+
+text: |
+  *Customs of the Coopers’ Company of this Town, set down by order of the Wardens, that the young men may know them, 1782.*
+
+  Of the Trussing In. When an apprentice has served his seven years, he shall raise a cask with his own hands, before the Wardens, from stave to hoop, without help. And it being found sound, he shall be put inside it, and the cask filled up over him with shavings, soot and small beer at the discretion of the shop, and rolled the length of the yard and back. Then he is tipped out, and is a journeyman, and is to be given his supper.
+
+  The Wardens note that this year the whale-ships have taken more casks than the Company can raise, and ask that the trussing be got through quickly.
+
+  Of the Indenture. An apprentice shall be bound for seven years by indenture, in the presence of a Warden, and the indenture entered in the Company’s book. His master shall find him meat, drink and lodging, and teach him the whole of the trade and not a part of it. The Wardens note that several masters have taught the whole of the trade to the apprentice’s hands, and not to his head, and that the apprentice has been the better pleased.
+
+  Of the Marks. Every master shall brand his casks with his own mark, and the mark shall be entered in the Company’s book, and no two masters shall bear one. A cooper who is found using another man’s mark shall pay a fine of six shillings and eightpence, and burn his own iron before the Wardens. The Wardens note that the fire in the yard is not for show, and that the iron is a poor thing to be without.
+
+  Of the Gauge. A cask sold as a hogshead shall hold what a hogshead holds, and be proved by the Company’s gauge, which is kept at the hall, and may be seen on any Monday. A cask found short shall be broken in the street. The Wardens add that the Company has not broken one since the year 1771, and would be glad to be thought to have lost the habit.
+
+  Of the Whale-Ships. A freeman who goes out in the Greenland ships as cooper shall leave his apron with the Warden of the year, that it may be known he is gone and not dead. The ships carry their casks as staves in bundles, to be raised at sea, and the cooper aboard is held to be as necessary as the surgeon and better liked. The Wardens note that the aprons are returned in the autumn, and that one apron still hangs there unclaimed, which the Wardens do not discuss.
+
+  Of the Wardens’ Day. The Company shall meet on the first Monday after Lammas to choose its Wardens, and dine together at the hall, each man paying his own share, and no man leaving before the cup has gone round. A man who is sick may send his share. A man who is merely absent shall send his share and a reason, and the reason is read.
+
+  Of Burials. When a freeman dies, the Company shall walk behind him, in their aprons, to the churchyard, and the Clerk shall enter the day in the book. His widow may carry on the business in her own name with a journeyman for a year and a day, and the Company shall not take from her the tools of the trade. The Wardens note that two widows of the Company have in their time been the best coopers in the town.
+
+  Of Strangers. No cooper who is not a freeman of this town shall set up a shop within it, or work at any other man’s block for hire, unless he pay a fine to the Company and be admitted. A cooper from Beverley who has done so is to be spoken to civilly, and given a glass, and told it is the last glass he will have for nothing. The Wardens ask that this custom be kept in good humour, there being a good many casks wanted.
+
+  Of Fines. All fines shall be paid into the Company’s box, which is kept at the hall under two locks, and opened at the Wardens’ Day. A fine unpaid at the year’s end shall be doubled. The Wardens note that the box this year held thirteen pounds, and a button, and a letter from a journeyman asking whether he might pay in kind, which the Clerk has declined.

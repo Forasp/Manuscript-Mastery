@@ -1,0 +1,31 @@
+schema: 2
+id: the-four-inks-card
+kind: document
+status: draft
+title: "The Four Inks"
+author: "Unsigned, in green ink"
+date: { year: null, display: "undated; green ink" }
+home_slot: scriptorium.ink-rack
+
+language: english
+physical:
+  dimensions_cm: [8, 12.5, 0.05]
+  mass_kg: 0.004
+  binding: "None. A stiff card of buff pasteboard, faintly ruled in red, held upright in a small brass clip on the front rail of the ink rack."
+  cover: "A small buff card with soft, rounded corners, standing in a brass clip on the rail of a four-well ink rack. Four short entries in green ink, in a small slanted hand, each beside a dried dab of ink as a sample: a brown-black, a sea-brown, a black with a faint green bloom like old copper, and a grey-blue smear that looks as if it once glowed. A last line written underneath, a little larger."
+  condition: worn
+  colour: "buff, green ink"
+
+length: fragment
+drop_cap: false
+yield: { read: 1, shelve: 0 }
+teaches: [scriptorium:four-inks]
+puzzles: [scriptorium.four-inks]
+room: scriptorium
+
+text: |
+  # The Four Inks
+
+  0 iron-gall · I world-sea cuttlefish · II the Tuscan oak-and-copper · III lumen.
+
+  One of each, and the well remembers.

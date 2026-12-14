@@ -1,0 +1,70 @@
+schema: 2
+id: an-index-of-the-stations-of-the-royal-railways
+kind: book
+status: draft
+title: "An Index of the Stations of His Majesty’s Railways on the Mainland, with the Towns and Markets They Serve"
+title_original: "Indice delle stazioni delle Regie Strade Ferrate di Sua Maestà sul Continente, colle città e i mercati che servono"
+spine: "RAILWAYS"
+author: "Raffaele Iervolino, of the Royal Railways’ office of fares, Naples"
+date: { year: 1891, display: "Naples, 1891" }
+
+stratum: 2
+divergence: { year: 1860, point: "Garibaldi's Thousand are turned back in Sicily, and the Kingdom of the Two Sicilies endures." }
+class: 0
+division: 40
+mark: IER
+form: ""
+
+language: italian
+physical:
+  dimensions_cm: [16, 9, 1.2]
+  mass_kg: 0.13
+  binding: "a narrow pocket octavo in grey-blue limp cloth with the arms of the Two Sicilies stamped small in black, round-cornered for a coat pocket, printed at the Royal Printing Office on thin smooth paper, the index set in three columns; RAILWAYS in black on the spine, and the part number in arabic on a small plate at the head of the spine"
+  cover: "Limp grey-blue cloth, soft and slightly shiny with handling, its corners rounded and the cloth worn through to the board at one of them. Stamped small in black in the centre, the crowned arms of the Two Sicilies, a shield crowded with quarterings; beneath it, in small black capitals, INDICE DELLE STAZIONI and NAPOLI 1891. A folded third-class ticket in buff card sticks out from the back as a marker."
+  condition: worn
+  colour: "grey-blue"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: catalogue-hall
+tells: [imprint-wrong]
+
+text: |
+  *An Index of the Stations of His Majesty’s Railways on the Mainland, drawn up in the office of fares at Naples by Raffaele Iervolino, for commercial travellers, cattle-dealers and all others who must arrive where the station is not.* Stations in the order of the alphabet; for each, the town it serves, how far off that town really is, its market day, and what is sold there.
+
+  *Acerra.* Serves Acerra, a mile off across the drains, by a road no better than the drains. Market, Thursday: hemp, and the dealers who come to look at the hemp. *Aversa.* Serves Aversa, at the door, and the white wine of its vines, which are trained up poplars and are picked by men on ladders. Market, Tuesday: wine, mules, and the ladders.
+
+  *Bari.* Serves Bari, at the door. Market, every day: fish, oil, almonds, and anything the steamers have brought from across the water. *Battipaglia.* Junction for the line south. Serves Battipaglia, which is chiefly the station, and the buffalo of the plain, which come to the fence to look at the trains. Market, Saturday: buffalo cheese, to be eaten the same day, which the railway now permits as far as Naples.
+
+  *Benevento.* Serves Benevento, half an hour up a good road, and the old arch of the town, which stands in a street and not on the line. Market, Saturday: nougat, sold by the pound and eaten by the ounce on the way home. *Brindisi.* Serves Brindisi, at the door, and its harbour, which the town thinks the best in the Kingdom and the Ministry thinks the farthest. Market, every day: oil, wine, and passengers waiting for a boat.
+
+  *Cancello.* Junction for Nola and the line to the hills. Serves nobody: there is no town, only the junction. Everyone changes here, and nobody has ever eaten well. The buffet sells bread, wine, and an omelette older than the line. *Caserta.* Serves Caserta, at the door, and His Majesty’s palace, which is larger than the town and has its own platform, closed. Market, Monday: the silks of San Leucio, by appointment.
+
+  *Capua.* Serves Capua, at the door, and the fortress above the Volturno, which the guards will show for a coin and the stationmaster for nothing. Market, Wednesday: hides, rope and wheat. *Castellammare.* Serves Castellammare, at the door, its yards where the King’s ships are built, and its spring-houses, where the waters are drunk by invalids and sold to the healthy. Market, Friday: sailcloth, cord, and the water in bottles. *Cava.* Serves Cava, a quarter of an hour up the valley, under its arcades. Market, Sunday: pottery and chestnuts, the chestnuts for the pot and the pottery for show.
+
+  ---
+
+  *Eboli.* Serves Eboli, an hour up the hill by a good road, which the town built itself, having waited for the Ministry long enough. Market, Tuesday: oil and cheeses. *Foggia.* Serves Foggia, at the door, and the whole plain of the Tavoliere. Market, every day in May: wool and wheat, the flocks of the Abruzzo shorn before they go back up the sheep-tracks for the summer, and the dealers coming down the line to meet them.
+
+  *Gragnano.* Serves Gragnano, half an hour up the valley by a cart road, and the macaroni of the valley, which dries on the roofs and not, as at Torre Annunziata, in the street. Market, Wednesday: pasta, flour and paper. *Lecce.* Serves Lecce, twenty minutes off by cab, a fare the town thinks a scandal and the cab-drivers a settled thing. Market, Thursday: figures of papier-mâché, oil and tobacco. *Lucera.* Serves Lucera, an hour up the hill, and its great castle, which was built by an emperor and is kept by a goatherd.
+
+  *Masseria Gaudiello, halt.* Built for the villa of a Minister of Public Works, who had it put in in the year of his ministry and had every train stopped there for the four years after. Serves the villa. Trains still stop if signalled; the present owner signals them for the post. Market, none. The halt has a bench, a fig tree and a better roof than Cancello.
+
+  *Melfi.* Serves Melfi, three hours by mule, under its castle on the black hill. Market, Monday: the wine of the mountain, and the cheese that goes with it. *Mercato San Severino.* Serves San Severino, at the door. The town is named for its market, and the market, Thursday, is named for nothing in particular: chestnuts, hogs, and whatever else the plain has over.
+
+  *Muro, station for.* Serves Muro, three hours up a mule track, which the timetable calls a short distance. Market, Friday: mules. *Nola.* Serves Nola, at the door, which the town takes as no more than its due. Market, Wednesday: pots, baskets, and the onions of the plain, which a traveller in a closed compartment will know about until Naples.
+
+  *Nocera.* Serves Nocera, at the door, and Pagani next to it, whose people deny any difference, in writing. Market, Tuesday: tomatoes, which are dried on cloths all along the line. *Ottaviano.* Serves Ottaviano, an hour up under the slope of the mountain. Market, Sunday: wine, nuts, and a guide to the mountain, who is cheaper than at Pompei and knows less. *Paola.* Serves Paola, an hour down a steep road to the shore, and the traveller who arrives there has been a very long time in the train. Market, every day: swordfish, oranges and the stories of those who came.
+
+  ---
+
+  *Pompei.* Station for the excavations. Serves the dead city, at the door, and the living one, a quarter of an hour on foot. Market, every day: guides, coral and photographs, the guides cheapest. *Portici.* On the first line of the Kingdom, opened in the year of the first train. Serves Portici, at the door. Market, Thursday: lemons. The oldest station in Italy, as the porters will tell you, and the slowest, as they will not.
+
+  *Portici, continued.* The line runs on beside the water to His Majesty’s palace by the sea, as it did for the first train, and the old carriages stand in a shed at the Granatello for anyone who asks the stationmaster nicely. *Salerno.* Serves Salerno, at the door. Market, Saturday: everything. *Sarno.* Serves Sarno, half an hour across the fields. Market, Monday: hemp, paper, and opinions on the hemp.
+
+  *Sant’Agata.* Serves Sant’Agata dei Goti, on its rock of tufa, an hour by mule. The line passes under the town and the town does not look down. Market, Saturday: oil and hogs. *Sapri.* Serves Sapri, at the door, and the gulf below it, which is the last thing the traveller sees before the hills turn him back. Market, Monday: fish, and the first oranges of the south.
+
+  *Taranto.* Serves Taranto, across the bridge from the station, a city on an island, which is most of its argument with the Ministry. Market, every day: mussels and oysters, from beds the traveller is invited to admire. *Teano.* Serves Teano, an hour off, at the foot of the mountain of Roccamonfina. Market, Thursday: chestnuts and mineral water, by the barrel.
+
+  *Torre Annunziata.* Serves the town, at the door, and the town’s macaroni, which hangs drying on poles along every street, so that the traveller arrives through a curtain of it. *Torre del Greco.* Serves the town and its coral-workers. Market, Friday: coral, worked and rough. The traveller who has read this index will know where he is going and what he may buy there. He will still arrive late. That is another office.

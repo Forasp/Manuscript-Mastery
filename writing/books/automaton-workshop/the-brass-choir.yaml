@@ -1,0 +1,54 @@
+schema: 2
+id: the-brass-choir
+kind: book
+status: draft
+title: "The Brass Choir"
+spine: "THE BRASS CHOIR"
+author: "the Bellfounders’ Guild"
+date: { year: null, display: "the Guild’s foundry, in the year of the long pour" }
+
+stratum: 1
+class: 6
+division: 42
+mark: CHO
+form: ""
+
+language: founders-script
+physical:
+  dimensions_cm: [24, 17, 3]
+  mass_kg: 1.4
+  binding: "wooden boards faced with a thin skin of cast bell-metal, green at the edges; sewn on four bronze wires; leaves of heavy, smoke-tinted paper; the script cast rather than written, its gilt sliding in candlelight"
+  cover: "Boards faced with a skin of dull gold bell-metal gone green along the edges, as if the book had stood out in the rain. Cast in low relief across the top, a row of small round faces with their mouths open, like a choir seen from the back of a hall. Under them, a line of raised letters in a script that never existed, picked out in gilt that swims a little when a candle moves. Tapped with a fingernail, the front board gives a faint, long hum."
+  condition: sound
+  colour: "bell-metal gold and verdigris"
+
+length: excerpt
+yield: { read: 2, shelve: 1 }
+room: automaton-workshop
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  # The Brass Choir
+  ## as the Bellfounders’ Guild cast it
+
+  We cast the choir in the year of the long pour: thirty singers in bell-metal. Their throats we turned on the lathe and tuned with the file, as a bell is tuned, by taking away.
+
+  They sang without breath. Each was struck once at the breastbone with a felted hammer, and the note came out of its mouth shaped into a word. The basses sang what a bell sings after it has been struck, the long hum that hangs in a tower. The trebles sang the sound of metal cooling, which only founders know.
+
+  They sang at every pour, so the bronze would leave the mould knowing a tune.
+
+  The thirty stood in three rows on a stage of oak beams at the head of the casting-pit: twenty basses in the two rows behind, and the ten trebles at the front, where the heat was fiercest. The trebles’ bronze was the thinnest and tarnished soonest, and the founders rubbed it bright with sand before every pour. The basses stood furthest from the fire and kept their colour longest.
+
+  The felted hammer hung on a hook by the pit door, and a boy of the Guild was bound to the choir for seven years to fetch it down and hang it up again. The founder who led the pour took it from his hand and struck each singer once on the breastbone, in the order he had learned, and the boy was not allowed to speak while he waited. The boys who served the choir were afterwards the best ears for metal in the Guild, and several became pour-masters.
+
+  The words of the songs were cast and never written on paper. Each singer carried a line of founders-script on the inside of its throat, a thread of raised letters the width of a barley straw, and it was these that shaped the note into a word. A founder who ran a finger along the throat of a still singer could read what it had been made to say, and the Guild taught every apprentice the script for that reason.
+
+  The choir had five songs, and each was named for the part of the pour it belonged to. The first was for the lighting of the furnace, the second for the turning of the metal from red to white, the third for the pour itself, the fourth for the breaking open of the mould, and the fifth for the first hanging of the bell. The founders said the third was the shortest, and the fourth the one that mattered.
+
+  The second song, that of the white metal, was given to the basses alone. It was a single word on one note, held for as long as it took a pour-master to walk the length of the shed, and it was said to vary by a hair with the weather. A founder who had stood by it a hundred times could tell from it whether the day would give a clean casting.
+
+  The trebles’ songs were the strangest, being the sound of metal cooling, on which no two founders agreed. A treble could give the cooling of a bell not yet cast, at a pitch the founder had only asked for in a drawing, and the pour was then made to match it. The Guild kept the drawings and not the songs, which is the wrong way round, and nobody left can say how it came about.
+
+  When a great bell was cast for a town, the choir sang one song that was never given again: the bell’s own, made for it and for no other. There were more than forty of these by the end, and the Guild kept a list of the bells they belonged to, in the order cast, though not the songs. The list is long. It ends with a bell for a town that is named in no other record.
+
+  When the last founder died, the choir sang at the graveside with no one to strike them. We have written down which songs. We have not written down how.

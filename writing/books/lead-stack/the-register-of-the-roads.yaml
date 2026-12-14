@@ -1,0 +1,86 @@
+schema: 2
+id: the-register-of-the-roads
+kind: book
+status: draft
+title: "Register of the Roads, the Late Volume"
+title_original: "Registrum stratarum, volumen serum"
+spine: "STRATAE"
+author: "The Exchequer of the Unending Survey"
+date: { year: null, display: "the Hall of the Exchequer; the year entered elsewhere" }
+
+stratum: 4
+class: 3
+division: 40
+mark: RDS
+form: ""
+
+language: latin
+physical:
+  dimensions_cm: [34, 23, 5]
+  mass_kg: 6.0
+  binding: "five lead-cased ledgers alike: oak boards sheathed in sheet lead hammered over the edges, two iron rings through each spine, the leaves ruled for a road to a page and written in a small, even Exchequer hand; the lead worn bright along every bottom edge where the ledgers were dragged from desk to desk, the stamping blunted by it; stamped STRATAE, with the volume numeral (1 to 22) punched small beneath, the numeral on the fifth worn nearly smooth"
+  cover: "A long grey ledger cased in lead, lying flat, its stamped word STRATAE blunted almost to a shadow. Along the bottom edge the dull lead has been rubbed into a bright silver band where it was dragged over stone. The dust on top lies level and unbroken, finer than flour."
+  condition: worn
+  colour: "lead grey"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: immovable
+    trigger: carry
+    ends: counter:levitate
+    note: "The great roads, entered once they had stopped being lower than anything. They lie as flat as the land, and heavier."
+yield: { read: 4, shelve: 1 }
+room: lead-stack
+tells: [immovable]
+
+text: |
+  **REGISTER OF THE ROADS.** The late volume. Entered at the Hall of the Exchequer, road by road and mile by mile, each as it now lies.
+
+  Watling Street, from London to Chester: a road, entered by the mile. In the years of the wains it lay a man’s height below the fields, worn so by the wains. It lies level with them now, the fields having come down to it, and is a road only by its entry.
+
+  Of Watling Street, the milestones: each lying on its face where it stood, and entered so, with its figures underneath it. Of its inns: each with its door opening onto the level, yard, road and field all one, and the troughs dry. In the years of the wains it was worth a farthing a volume at every bridge. Now it is worth its entry.
+
+  Of Watling Street, the bridges: their posts still standing at the bridge-feet, the chequer and the marks cut in them, each mark lower than the one above it, the last lowest. No wain comes to be measured by them. The clerk of each bridge enters the post, and the marks, and that nothing waits.
+
+  Watling Street beyond the river, from Southwark to Canterbury and Dover: a road, entered by the mile. At Rochester the post by the bridge-foot stands in the road itself, its marks low and the lowest very low. At Dover the road comes to the water and stops, and the last mile lies level with the shingle, and the shingle is entered stone by stone from the road’s end, as far as the clerks have reached, which is the first yard.
+
+  Ermine Street, from London to Lincoln, and so to York: a road, entered by the mile. The hollow is gone from it. Under the road lies the oak of the ways, plank laid on plank from the first laying to the last, and every plank entered by its year.
+
+  Of Ermine Street at Royston and at Huntingdon: level with the fields, and the fields with it. At Alconbury, where white planks were laid in the carters’ time, those planks lie with the rest now and are as dark as the rest. The gates of the fields beside it stand as low as the road.
+
+  The Fosse Way, from Exeter to Lincoln: a road, entered by the mile. It ran straight and was little worn, the wains using it less than the others. It lies as it lay, and the land has come down to it on either side, so that it is entered much as it always was, which is now a rare entry.
+
+  Stane Street, from London to Chichester by Ewell and Dorking: a road, entered by the mile. It ran straight over the downs, and the wains used it little, and the downs have come to it on either side with scarcely any trouble. The clerks of the Weald enter it under its old name, and where the old name and the new differ they enter both, and say which is which.
+
+  The Icknield Way, along the chalk from Royston to the Wiltshire downs: a road, or a track, entered as a road. It kept to the dry ridge and was never worn into a hollow, and so it has nothing to be level with, and the clerks of the chalk shires have asked whether it is entered at all. It is entered. The larks above it are entered also, though the farmers say they are nobody’s.
+
+  Akeman Street, from Watling Street at St Albans by Aylesbury and Bicester to Cirencester: a road, entered by the mile. Its inns were few, and their yards small, and the troughs there are as dry as the others. At Cirencester it meets the Fosse Way, and the clerk of that town enters the meeting as one entry, so that no one need be entered crossing it.
+
+  The Bath Road, from London by Hounslow, Reading, Newbury and Marlborough to Bath: a road, entered by the mile. The bridge-posts at Reading and at Newbury still stand, their marks cut low, the lowest near the water. The carters of the west who came up it in the years of the wains are entered at other work, in their own villages, and nothing of them remains on the road but the ruts, which are level now, and are entered as ruts, and as level.
+
+  The Peddars Way, from the Suffolk border to the sea in the north of Norfolk: a road, entered by the mile. It runs straight, and always did, and the wains used it for the fen-ward turves and little else. It is a green road now, grass for most of its length, and is entered as grass, and as a road, and as the grass of a road, which the clerks of Norfolk count as three entries and the Hall as one.
+
+  Of the drove-roads of the Welsh march, by which the cattle went to the London markets: wide green ways between hedge-banks, with many tracks in them side by side. Each is entered as one road, though it is four or five, the clerks having been told that a road is one while it is entered as one. The clerks of the march walk each track in turn, and enter the others on their return, so that every track is entered twice.
+
+  Of the ferries, where a road meets water and has no bridge: the ferryman’s rope, his boat, his post on either bank, and the landing-stage on each side, which was always on the wrong side of the road. The ferries still work, there being no wains to be refused. Each crossing is entered, with the boat in it, and the ferryman, who says that the river has been slow this year and that he has been glad of it.
+
+  Of travellers on the roads: there are no wains, the volumes of every shire being kept in that shire and entered there, as the Barons have written to the shires. Folk go on foot, a man being as quick as a wain now. Each is entered at the mile where he is found, with his breath, and with what he is thinking of, which is mostly the next inn.
+
+  The North Road, from Westminster to York: a road, entered by the mile. By Ware and Royston to the planks at Alconbury, and so by Stamford, where the Fellowship of Ledger-Carters had its hall. The hall stands, its door on the level, its yard empty, and its stalls entered stall by stall.
+
+  Of the North Road at Stamford: within the hall, the statutes of the Fellowship, every brother’s copy; the badges of the brothers, cast small in lead, in a box by the door, each entered by its brother’s name. The brothers are gone to other work, and are entered at it.
+
+  Of the North Road at Newark: the Trent bridge and its post, the mark cut so low that it is near the ground. The river under the bridge, slower than it was, entered as it goes. At Ferrybridge the same, and the Aire the same.
+
+  Of the North Road at York: the city lower than it was, and Micklegate level with the river at the bridge. The Bar standing, its gate open on a level road. The clerks of the city enter the city as they find it, and send nothing south.
+
+  Of the stones at the cross-roads where two shires meet: each entered under both shires, the clerks of the two having been unable to agree which holds it. They have written to one another about it, and the letters are entered, and the stone is entered, and the matter is entered as not yet settled. It has a column kept for it, which is now the longest in the register.
+
+  Of the verges of the roads: the grass on either side, the banks, the ditches, and the brambles that grow in the ditches, each entered with the road it borders and no other. The verge at Stamford is entered separately, on account of a goat that grazes it, and the goat is entered also, as the verge’s. It is by far the most contented entry in the register.
+
+  Of every road in this register the entry is one: a road, level with what is on either side of it. The Barons have ruled that a road is a road while it is entered as one, and each is so entered, mile by mile, at the head of its page.
+
+  Of this register: it is entered at the desks of the south side, and its volumes are dragged from desk to desk, there being no wain for them, and no road a wain would take. Each volume is entered as it is dragged, and the dragging.
+
+  Of the North Road beyond York: it goes on by Thirsk and Northallerton to the foot of the hills of the north, and there it lies down at their foot, level with the fields, and the hills stand over it. Entered: that they stand.

@@ -1,0 +1,98 @@
+{
+ "name": "SM_Bookcase_CatalogueHall_2",
+ "width": 1.405,
+ "height": 2.396,
+ "depth": 0.867,
+ "tris": 2484,
+ "opening": [
+  -0.544,
+  0.347
+ ],
+ "covers_oversize": false,
+ "rail_height": 2.05,
+ "rows": [
+  {
+   "row": 0,
+   "kind": "shelf",
+   "form": "q",
+   "clear": 0.32,
+   "depth": 0.5517,
+   "width": 0.8906,
+   "slot_pitch": 0.056,
+   "slots": 15,
+   "x0": -0.5435,
+   "z": 0.31,
+   "y": -0.5837
+  },
+  {
+   "row": 1,
+   "kind": "shelf",
+   "form": "q",
+   "clear": 0.32,
+   "depth": 0.5517,
+   "width": 0.8906,
+   "slot_pitch": 0.056,
+   "slots": 15,
+   "x0": -0.5435,
+   "z": 0.655,
+   "y": -0.5837
+  },
+  {
+   "row": 2,
+   "kind": "shelf",
+   "form": "o",
+   "clear": 0.2525,
+   "depth": 0.5517,
+   "width": 0.8906,
+   "slot_pitch": 0.046,
+   "slots": 19,
+   "x0": -0.5435,
+   "z": 1.0,
+   "y": -0.5837
+  },
+  {
+   "row": 3,
+   "kind": "shelf",
+   "form": "o",
+   "clear": 0.2525,
+   "depth": 0.5517,
+   "width": 0.8906,
+   "slot_pitch": 0.046,
+   "slots": 19,
+   "x0": -0.5435,
+   "z": 1.2775,
+   "y": -0.5837
+  },
+  {
+   "row": 4,
+   "kind": "shelf",
+   "form": "o",
+   "clear": 0.2525,
+   "depth": 0.5517,
+   "width": 0.8906,
+   "slot_pitch": 0.046,
+   "slots": 19,
+   "x0": -0.5435,
+   "z": 1.555,
+   "y": -0.5837
+  },
+  {
+   "row": 5,
+   "kind": "shelf",
+   "form": "o",
+   "clear": 0.2525,
+   "depth": 0.5517,
+   "width": 0.8906,
+   "slot_pitch": 0.046,
+   "slots": 19,
+   "x0": -0.5435,
+   "z": 1.8325,
+   "y": -0.5837
+  }
+ ],
+ "slots_total": 106,
+ "slots_per_m": 75.4,
+ "back_finished": true,
+ "carcass_depth": 0.564,
+ "collider_depth": 0.872
+}

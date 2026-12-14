@@ -1,0 +1,59 @@
+schema: 2
+id: the-binder-of-gondar
+kind: book
+status: draft
+review: [ethiopian-reader]
+title: "The Binder’s Instruction, Written at Gondar"
+spine: "THE BINDER’S INSTRUCTION"
+author: "Tesfa Gebre, binder"
+date: { year: 1735, display: "Gondar, c. 1735", approx: true }
+
+stratum: 0
+class: 6
+division: 70
+mark: TES
+form: ""
+
+language: geez
+physical:
+  dimensions_cm: [17, 13, 4]
+  mass_kg: 0.55
+  binding: "each volume a small book of goatskin parchment between bare boards of pale wanza wood, sewn with paired chain-stitch on two needles and no spine covering, the thread passing into the boards through bored holes; kept in its own fitted two-part leather carrying-case with a long shoulder strap, the volume numeral in red on the case flap"
+  cover: "A carrying-case of dark brown leather, soft with handling, in two parts: an inner pouch that holds the book and an outer cover that slides down over it like a hand over a cup. A long plaited strap hangs from it, worn pale where it crossed a shoulder, and one end shows tooth-marks. On the case flap a numeral in faded red. Inside, the bare boards are pale wanza wood polished by hands, and the chain-stitches climb the naked spine like a plait."
+  condition: worn
+  colour: "dark brown leather"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: bindery
+tells: [imprint-checks]
+
+text: |
+  To my son Haylu, who has the hands for this and not yet the patience: the instruction of your father Tesfa, binder at Gondar, written in the rains, when nobody travels and a man has time at last to say what he knows.
+
+  Cut the boards from the wanza tree in the dry months, my son, and let them rest a year in the roof. A green board warps and pulls the stitches. Split them along the grain, never across. Plane them thin at the edge and thick at the spine, and rub them with noog oil until they drink no more.
+
+  Sew two by two, each pair of holes with its own needle. The quires come to you from the scribe already ruled and written; do not let his pride hurry you. Pierce each fold in pairs. Take two needles on one thread and go in and out together, so the chain grows up the spine like a plait and passes into the boards through holes you bored.
+
+  There is no glue in this work. The Franks, they say, glue everything and hide the sewing under leather. A book of ours is held by its thread and its wood, and anyone can see how it was made by turning it over. That is the honest way. What is hidden in a book is where it breaks.
+
+  Then make the case. A book that cannot travel is a book that will be left behind. Cut the leather in two pieces, one to hold the book and one to go over it, and sew them so that rain runs off and not in. Put on the strap last, long enough to go over one shoulder and under the other arm.
+
+  Do not laugh at the strap. In the year of the great rains I carried the book of a church across the Angereb, with the river up to my chest, brown, and whole trees going by in it. I held the strap in my teeth. The book came over dry. The priest gave thanks, and I let him, and afterwards I thanked the strap.
+
+  Spin your own thread, or buy it from a woman you know. Cotton from the lowlands, twisted two-ply and drawn through beeswax, will outlast the parchment it holds. What is sold in the market is laid thick on top of the basket and thin underneath, by women who have learned that nobody weighs thread. Count what you buy, my son, and count it again at home.
+
+  The skins come to the scribe from the tanner, and the quires to you from the scribe. A skin has a hair side and a flesh side, and the quire is folded so that hair meets hair and flesh meets flesh, for the pages must lie alike. If you find the order wrong, say so to the scribe, and not in front of his pupils. He will put it right and tell you that he meant it so.
+
+  Bore the holes with the small awl, never the big one. The old man who taught me had an awl ground from a nail out of a church roof that burned, and he would not lend it, nor let a customer see it. I have one like it. I will give it to you when I am sure you will not bore through a board only to show that you can.
+
+  An Armenian merchant came to Gondar once, a man who had seen the books of many countries, and offered me a piece of silver to show him how mine was sewn. I showed him. He turned the book over and over, and went away quiet, and I do not think he believed there was nothing hidden. A thing made openly is a trouble to those who expect a trick.
+
+  Priests will tell you to bind faster, and merchants to bind cheaper, and the scribes to wait. Heed the scribes. Take half the price when the quires come to you and half when the book goes out. A man who owes nothing is a man who forgets the binder, and I have been forgotten by better men than any of these.
+
+  Tap a board with a knuckle before you sew. A board that is dry and sound answers short and bright, like a small drum with a good skin. A dull answer means the wood is green at the heart. Put it back in the roof for another year, and tell the customer that the roof is slow.
+
+  When you carry a book on the road, carry it against your back, under the cloak, with the strap across the chest and the case turned in. A book on the hip is struck by every doorpost, and a book in the hand is dropped. Keep one hand on the strap and one on your stick when you cross water. If you have only two hands, as I have, cross the river last.
+
+  That is all the craft. The rest is waiting: for the wood to season, for the scribe to finish, for the rains to stop. You will be a better binder than I was, because you are worse at waiting and will have to learn it on purpose. Make a case for every book. Keep this one in its own.

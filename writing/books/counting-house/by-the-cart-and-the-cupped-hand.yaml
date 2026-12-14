@@ -1,0 +1,68 @@
+schema: 2
+id: by-the-cart-and-the-cupped-hand
+kind: book
+status: draft
+title: "By the Cart and the Cupped Hand: What the Tide-Keepers Sell up the Dunes, and What They Take for It"
+spine: "STRAND PRICE"
+author: "the Tide-Keepers of the Long Strand"
+date: { year: null, display: "the flats below the Long Strand, in the season of the slack tides" }
+
+stratum: 1
+class: 3
+division: 30
+mark: CUP
+form: ""
+
+language: tide-speech
+physical:
+  dimensions_cm: [18, 12, 1]
+  mass_kg: 0.14
+  binding: "fifteen slim books in boards covered with sand-coloured sailcloth, stiffened with salt, the gilt of the title seeming to run back a little at the edges like water off sand; STRAND PRICE in gilt on the spine, and the part numeral in roman on a small plate at the head of the spine"
+  cover: "A slim book in boards covered with coarse sailcloth the colour of dry sand, stiff and faintly crusted with salt, a tide-line of white crystals along the lower edge. The gilt title on the front seems, in candlelight, to draw back a little from its own edges and then return, like the last of a wave going off flat sand. Below it, pressed blind, a pair of cupped hands holding nothing. STRAND PRICE in gilt on the spine, and a small plate at its head carries the part numeral."
+  condition: sound
+  colour: "sand"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: counting-house
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  *The First Ebb: of Wrack.* Wrack for the fields is sold by the cart, and the farmer brings the cart. We load it from the third wave after the turn, never the seventh. A farmer who asks for seventh-wave wrack because it lies thicker is told no, and told why, and goes home with the third wave’s, which suits his barley better.
+
+  Why: the seventh wave comes back for what it leaves, and a farmer who carts it away has carted off something the sea has not finished with. Nothing is sold on the strand that the sea has not finished with. The farms think this a rule about wrack. It is the only rule we have about selling.
+
+  For a cart of wrack the farm gives a loaf for every family that helped to load, and the loaves are to be that morning’s. A stale loaf is taken, and eaten, and the farm that sent it loads its own next time, with the Marrows watching from the dunes and saying nothing in a way the whole strand can hear.
+
+  A cart goes up the dune-path by the Marrows’ side and not the Wrens’, the Marrows’ being the firmer, and the farmer is told which by a child at the foot of it, who is paid a cockle for the telling. A farmer who drives the flats to save a mile has his cart held for the flood and given back at the next ebb, with a good deal of the strand in it. The strand does not call this a fine. It calls it a lesson in the way sand is.
+
+  Loading is done by the cupped hand and the fork together, the Gannets’ forks being the longest and the Wrens’ the lightest. The farmer is asked to stand at the horse’s head and say nothing, since a farmer who advises on loading will be loaded himself. By the time the loaves are in the basket the wrack lies on the cart the way the sea left it, only drier, and the horse has stopped looking at the water.
+
+  ---
+
+  *The Second Ebb: of Foam-Paper and of Cockles.* Foam-paper is sold only to those who keep tide-tables, and only for the tables. A farmer once asked for a sheet to write his lease on, since it would not take a lie. He was told it would take any lie but the water’s, and that a lease was no business of the water’s.
+
+  Cockles are sold by the cupped hand, and the hand is the seller’s. The Gannets have the largest hands on the strand and sell the most cockles, and the Wrens the smallest, and sell the sweetest, since a small hand picks. The farms send their children for Wren cockles, and their men for Gannet ones.
+
+  Cockles are never sold by weight, since the sea has not taught the strand to weigh. A hand of cockles is a hand, and a farmer who thinks it small may bring his own, which is then judged. The farms have learned that a ploughman’s hand holds fewer than a child’s, because he shuts it too tight, and that a cockle will not be hurried into a fist.
+
+  What the strand takes in return: bread, as said; wool, for the nets and for the old; iron nails, which the strand cannot make and the farms can; and news of rain inland. A nail is a good price for a hand of cockles. Good news of rain is worth a cart of wrack, loaded.
+
+  Wool is taken for the nets and for the old, and the strand is particular about it. For the nets it must be grey or brown, never white, which shows in the water; for the old it may be any colour, so long as it is warm and comes before the first cold evening. The farms keep their white wool and send the rest down, and say the strand has the best of the bargain, which the strand allows them to say.
+
+  Iron nails are the strand’s one want that the sea cannot answer. The farmers bring them in a twist of cloth, a handful at a time, and the Hallows go through each handful with a thumb for the bent ones, which are not refused but kept back for the net-sheds. A straight nail buys a hand of cockles. A bent one buys a smaller hand and a smaller opinion.
+
+  ---
+
+  *The Third Ebb: of Rain, and of What Is Not Sold.* News of rain is dear because the rain comes down the burn a day after it falls, fresh across the flats, and fresh water kills the cockles by the burn-mouth. A farmer who rides down to tell us it is raining on the hills has saved a bed of cockles, and is paid at the next ebb.
+
+  The farms send their news of rain by the carter’s boy, who is the fastest thing that comes down the dunes and knows it. He gives it at the second post, to whichever Wren is standing nearest, in one breath: where it fell, how long, and which way the burn is running. The Wren says it back to him, and if he has any of it wrong he is made to say it again, slower, and is given a cockle for the second saying, which is the better one.
+
+  Bad news the farms do not send. A drowned lamb on the high farms, a failed well, a burying: the strand hears of these when the cart comes down with a black ribbon on the horse’s head, and then the loading is done in silence and the loaves are larger than they need be. No one speaks of the ribbon. The Gannets, who speak of everything, have never been known to ask.
+
+  In a dry season the farms ask whether the strand has news of rain from the sea. The Hallows say the sea sends none that a farmer could use, and that rain is a thing it gives and takes back before it is asked about. They give the farmer a cockle for the walk, and tell him the sky will say, which it generally does, within the week and without help from the strand.
+
+  What is never sold: anything below the second post; the boots on the high post, which belong to whoever will come looking; whatever the temple has; the jaw of any whale. And nothing that the finder’s mark is on, for the finder may sell only what the sea has finished with, and a mark says it has not.
+
+  A farmer of the high farms once came down at the slack tide with a full purse and asked to buy a whole ebb, all of it, wrack and cockles and whatever came in. The Hallows heard him out. They told him the price was one ebb, and that he could pay it by standing on the flats until the flood. He went home with his purse.

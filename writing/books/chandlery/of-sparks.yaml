@@ -1,0 +1,62 @@
+schema: 2
+id: of-sparks
+kind: book
+status: draft
+title: "Of Sparks and Their Scattering"
+title_original: "Von den Funcken und ihrem Zerstieben"
+spine: "VON DEN FUNCKEN"
+author: "The Guild of Blade-Smiths of Solingen"
+date: { year: 1612, display: "Solingen, 1612" }
+
+stratum: 2
+divergence: { year: 1588, point: "The Armada’s powder-hulks blow up in the Tagus before it sails; Europe turns against gunpowder, the gun goes back to being a curiosity, and the sword stays the trade." }
+class: 6
+division: 85
+mark: SPA
+form: ""
+
+language: german
+physical:
+  dimensions_cm: [16, 10.5, 1.2]
+  mass_kg: 0.18
+  binding: "a guild handbook in limp, oil-dark calf with a wrap-around flap and a thong tie; the leaves pocked here and there with tiny scorch-holes"
+  cover: "Limp calf blackened by forge-smoke and grease, pricked all over with tiny brown scorch-holes where sparks have landed and burned through the surface, like a night sky in reverse. Blind-stamped at the centre, a running wolf, the blade-smiths’ mark, with a crossed hammer and tongs beneath. A leather thong tie, its end singed to a crisp."
+  condition: worn
+  colour: "forge black"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: scatters
+    trigger: open
+    params: { radius_m: 1.5 }
+    ends: shelve
+    note: "Open it and the sparks fly further than you think, and land on whatever is loose."
+yield: { read: 1, shelve: 1 }
+room: chandlery
+tells: [imprint-wrong]
+
+text: |
+  For the apprentices of the Guild, at Solingen, in the year 1612.
+
+  A spark is a piece of the work that has left it too soon. Learn to read them. At the welding heat the iron throws white stars that burst again in the air: then strike, and not before. A dull red spark that falls straight means a cold heat, and you are hammering for your own amusement.
+
+  Clear the shop before a weld. A good heat scatters further than an apprentice believes, and sets on whatever is loose: straw, shavings, an unbound book.
+
+  Grease the finished blade with the Guild’s tallow, rendered in the copper pan. If it catches it burns green, and no smith minds the smell.
+
+  Read your steel by its sparks before it comes near the fire. A bar of the Siegerland steel throws a spray of fine yellow stars with a few forked ones among them, and the fork is the carbon; a bar of soft iron throws a plain straight streak that dies without branching. Hold every new bar to the stone at the door, and mark what you see in the Guild’s tally-book. A smith who cannot name his steel by its sparks will learn it by his customers’ complaints.
+
+  At the grinding wheel the sparks go the other way and must be read otherwise. The grinder sits at the wet stone on the Wupper with the blade pressed under his chest, and a stream runs out beneath his hands as long as a man’s arm. If the stream falls short and goes red, the stone is glazed; if it goes white and wild, the blade is overheated, and he must take it off and cool it before the temper is lost. Many a good blade has been drawn soft on the stone by a boy who liked the fireworks.
+
+  The running wolf is struck on a blade only after the Guild’s examiners have tried it. They bend it, strike it flat against an oak block, and hold it to the light for a flaw along the fuller. A blade that passes is stamped with the wolf and entered in the book under the maker’s number. A blade that fails is broken before the maker, and the pieces are his to keep.
+
+  Turn your face aside when you strike. A spark in the eye is not a scorch to be rubbed away but a hole in the sight, and the Guild cannot give you another. Master Dörrenberg lost his left eye at a weld in his third year, and kept the trade for fifty years after; he says he sees the sparks yet, but not where they land. Learn from him where they land.
+
+  Between welds, read the colour of the iron as you read its sparks. The orange of a bar that wants one more turn is not the straw of a bar that has had enough, and the difference is a matter of a breath. Teach your eye in the early light, when the shop is dark enough to show the colour, and never trust it in the glare of noon. The eye tires by evening, and so do the best of us.
+
+  Soldiers will tell you what they want, and it is nearly always wrong. A captain asks for a blade that will not bend, and means one that will not break; these are not the same, and a blade that will not bend will break. Give him the one he needs, and a word on the difference. He will go away thinking you a poor salesman, and come back in a year to say you were right.
+
+  Do not keep this book at the anvil. Its leaves have been pricked through by the sparks of three generations of apprentices, and the Guild would sooner see it pricked than lost, but would sooner still see it shut in the chest by the door while you work. Every scorch-hole in it is the mark of a careless hour. The oldest page has seven.
+
+  The blade has been the only arm a soldier carries since the powder was given up. Let every blade from this town be worth the trust.

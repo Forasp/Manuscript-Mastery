@@ -1,0 +1,56 @@
+schema: 2
+id: register-of-keepers-first
+kind: book
+status: checked
+title: "Register of Keepers, Volume the First"
+spine: "REGISTER · I"
+author: "The First Keeper"
+date: { year: null, display: "kept in the Margin; before the counting of years" }
+
+stratum: 0
+class: 0
+division: 3
+mark: REG
+form: c
+
+language: knot-tongue
+physical:
+  dimensions_cm: [30, 24, 13]
+  mass_kg: 2.4
+  binding: "a lidded box of dark, close-grained wood, pegged rather than nailed; inside, coils of knotted cord in undyed and ochre fibre, and a shallow tray of fired clay tokens: cones, discs and small spheres, each with a tiny open hand pressed into its underside, the house watermark"
+  cover: "A plain box lid of near-black wood, worn pale and glossy at the edges by hands. No lettering. Burnt into the centre is a single looped knot. A bone tag hangs from the lid on a thread, and a later paper label is tied to it, neatly lettered in ink: REGISTER · I. Through the gap under the lid, ends of knotted cord show, rust-red and the colour of straw, and one, the last, a thread of faded green."
+  condition: worn
+  colour: "near-black wood"
+
+length: fragment
+drop_cap: false
+clues: [C-34]
+yield: { read: 1, shelve: 1 }
+puzzles: [vestibule.register-gap]
+set: { id: keepers-registers, index: 1, of: 11 }
+room: vestibule
+whole: true
+tells: [imprint-checks]
+
+text: |
+  The cords say: Entered this first day of my keeping, in the hand of the keeper, that the house may know who tends it.
+
+  Arrivals: many. Shelves: one.
+
+  Arrivals: many. Shelves: three. Shelves for cords: one.
+
+  The house is quiet.
+
+  Arrivals: nine, and one heavy. Arrivals: two, wet.
+
+  The house is quiet.
+
+  Hands: one.
+
+  Arrivals: a long run of knots, tied close. The house counts them and gives no number.
+
+  Shelves: seven, and seven.
+
+  The house is quiet. The house is quiet. The house is quiet.
+
+  *Last in the tray, a clay cone pressed flat on one side by a thumb. The last cord is a different thread from the others, green, tied off in a small neat knot. The cords do not say what it counts.*

@@ -1,0 +1,75 @@
+schema: 2
+id: the-first-year-of-the-censor-nephoris
+kind: book
+status: draft
+title: "The First Year of the Censor Nephoris"
+spine: "NEPHORIS"
+author: "Nephoris, Censor of the Academy of the Flame"
+date: { year: 1094, display: "Reed Ferry, in the 1,142nd year of the Fire" }
+
+stratum: 4
+class: 9
+division: 45
+mark: NEP
+form: ""
+
+language: pyre-script
+physical:
+  dimensions_cm: [15, 10, 1.5]
+  mass_kg: 0.15
+  binding: "a young Censor’s diary in a small red notebook of the Academy’s, limp leather sewn through the fold, the leather still bright at the back where her hand did not rub it; the little brazier stamped on the front and NEPHORIS lettered on the spine; a dried fig-leaf pressed between two leaves; the leather charred black at every edge and the stamp blistered, a faint glow along the fore-edge, a thread of smoke when it is moved, and harming nothing it lies on"
+  cover: "A small notebook in limp red leather, rubbed pink at the front where a hand held it and still bright at the back. On the front, a little stamped brazier with three neat flames, blistered by heat; on the spine, NEPHORIS in letters that waver off the leather like heat over a road. The stalk of a dried fig-leaf sticks out between two leaves. Every edge is charred black, and a faint red glow runs along the fore-edge."
+  condition: worn
+  colour: "faded red"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: hot
+    trigger: carry
+    ends: counter:douse
+    note: "Too hot to hold: the hand lets go at once, and it lies where it falls. Douse it, and it can be carried."
+yield: { read: 3, shelve: 1 }
+room: ash-stack
+tells: [hot]
+
+text: |
+  The month of the first figs. My posting: the brazier-house at Reed Ferry, with a tender who is deaf and kind and calls me Censor in a very loud voice. Nothing came in this week. I read the one book that came in last month again: a farmer’s account of his goats. I like the goats very much. I will give it at the month’s end.
+
+  I came up on the boat three weeks ago, with my red handbook and my lamp and the Rector’s letter, and the whole of Reed Ferry came down to the landing to see what a Censor looks like. A Censor looks, it seems, tired and too young. The tender carried my box up the rise and told the porch, loudly, that I had come.
+
+  The tender’s name is Pemou. He has shown me the house over three evenings, as if it were a ship. The porch faces east, and the swallows nest under the lintel and are not to be disturbed. The storeroom roof drips at the north corner when it rains, and a pot is set there, and the pot has a name. He says I am to ask him anything, and he will answer it loudly, so that the whole rise knows what I did not know.
+
+  The goats. There are nine of them in the account, and the farmer gives each its name, its temper and what it cost him in hedges. The old billy is called the Magistrate. I have read it through three times. The Academy says read to the end. It does not say how often.
+
+  The month’s end. I gave the goats at noon. I said thank you, and meant it, and the tender nodded as if he had heard. Then it was in me, all of it at once: the hedges, the kids born in the cold, the Magistrate’s ears. I went and sat under the sycamore by the ferry until the light went.
+
+  The next week I walked out to the farm. His widow keeps it now, and the goats are in the yard, the Magistrate among them, older than in the book. I told her he likes his ears scratched behind the left one, not the right. She tried it, and he leaned on her, and she laughed, and then cried a little, and then gave me bread.
+
+  The ferryman came up the rise with his hat in his hand to ask whether Censors are paid by the book or by the month. By the month, I told him. He said that was a relief, since he had been afraid it was by the book, and he would have had to bring me more. He brought me a basket of onions instead, which are not a book, and which I have been eating ever since.
+
+  The month of the high river. Nothing came in for three weeks. The river is the colour of lentils. The children of the ferry come up the rise after school and sit on the wall to watch me read, though I have nothing to read. So I tell them the goats instead, and they argue about which is best.
+
+  The children have held a vote on the best goat. The Magistrate won, by shouting. A small girl called Tabeti, who cannot be argued with, says the brown one with one horn is better, because it never asked to be best. The tender, who heard none of it, said it was the soundest argument made at Reed Ferry this year, and nobody asked how he knew.
+
+  A basket came in from the south bank: a list of debts long paid, a letter about a roof, and a household’s accounts for a dry year. I read them in three days, slowly. The Academy said I would learn to read slowly out here, and I thought they meant it as a warning. I gave them, and said thank you three times.
+
+  I wrote my first report to the district, which the Academy says a Censor sends at the end of her first quarter. Three lines: what came in, what I gave, that the roof leaks. I wrote the roof out, and then wrote it in again, for the sake of the truth. The tender took it down to the ferry himself, with a stone on it in case of wind.
+
+  Nights. I lie awake with what I have taken, which nobody at the Academy told me about. The debts add themselves up. The roof leaks in someone’s letter. The goats go out to the hill in the morning and come back at dusk, and I am the only one in the world who knows what the Magistrate cost in hedges.
+
+  A better night, for once. I slept through, and woke to the tender singing in the porch, very badly, a song about a miller. I lay and listened to the whole of it. He has a great many verses, and he does not know that I can hear him, and I should like to keep it so.
+
+  The month of sowing. The tender’s hands ache in the cold mornings, and he will not rest. I told him to rest, at the top of my voice, and he said, Yes, Censor, and swept the porch. He swept it twice. I think he knew it was clean, and wanted the company.
+
+  The boat race, in the month of sowing: the young men of Reed Ferry against the young men of Fig Landing, once to the island and back. Reed Ferry lost by the length of a dog. The whole village was on the bank, and the Censor was asked to stand at the end and say who had won, which was a harder reading than most of the books.
+
+  A letter from my mother, under the family’s seal, which makes it my own, so I read it twice and put it in my box. She asks whether I eat. She asks whether Reed Ferry is pretty. It is: the river, the sycamore, and the farmers sitting under it in the evenings, telling each other what the weather will do.
+
+  I wrote back to my mother, three leaves, and said that Reed Ferry is pretty and that I eat. I did not tell her about the nights. I told her about the tender, who is deaf and kind, and about the goat I am so fond of, who is in a book. She will think that is a joke. It is not, entirely.
+
+  The month of harvest. The farmers under the sycamore said rain, by the frogs, and it rained. The tender tells me a clerk of the district once wrote all their signs down for the Throne and sent the book up to the city, years ago, and went up after it. The farmers hardly noticed it go. They still have every one.
+
+  The Censor of Two Canals came down on the boat to see how the new one does, with a basket of plums, and sat in the porch for an afternoon without saying a word about my work. When he left he said only that I had put my lamp in a good place. I asked how he knew. He said that a porch swept twice is a porch that likes its Censor.
+
+  The month of the first figs again. The tender lit my lamp without being asked, and stood in the porch a while, and went. I have taken twelve books this year. In the city they take twelve in a month. I have read each of mine through three times, and I know the goats.

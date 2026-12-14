@@ -1,0 +1,81 @@
+schema: 2
+id: the-great-comet-as-the-night-watch-saw-it
+kind: book
+status: draft
+title: "A True Description of the Great Comet, as the Night-Watch of Nuremberg Saw It, from November into March"
+title_original: "Wahrhaftige Beschreibung des großen Cometen, wie ihn die Nachtwache zu Nürnberg gesehen"
+spine: "COMET 1680"
+author: "Hans Jakob Pfister, captain of the night-watch at the Laufer Gate"
+date: { year: 1681, display: "Nuremberg, 1681" }
+
+stratum: 0
+class: 5
+division: 30
+mark: PFI
+form: q
+
+language: german
+physical:
+  dimensions_cm: [20, 15.5, 0.4]
+  mass_kg: 0.06
+  binding: "each volume a thin quarto pamphlet of a few leaves, stitched through the fold into pale blue-grey paper wrappers, printed in a black-letter type; on every front wrapper the same rough woodcut of the comet over the castle and the city wall; COMET 1680 on a paper label, and the part numeral in roman on a small plate at the head of the spine"
+  cover: "A thin pamphlet in soft blue-grey wrappers, faded at the fold, with a rough woodcut taking up the upper half: the castle on its rock, a stretch of city wall with a squat gate-tower, and above them a star with a long straight tail running off the top of the block. The cut is coarse and the ink has spread, so the tail looks like a broom. A small paper label below: COMET 1680. One corner is foxed, and a ring from a beer-mug has dried on the back wrapper."
+  condition: worn
+  colour: "blue-grey"
+
+length: excerpt
+effects: []
+yield: { read: 4, shelve: 1 }
+room: orrery
+tells: [imprint-checks]
+
+text: |
+  *By Hans Jakob Pfister, captain of the night-watch at the Laufer Gate, who saw it first to last because he is paid to be awake.* The printers have sold so many comets this winter that a man who saw the real one should sign for it. The dates are the old style, as the city keeps them.
+
+  The fourth of November, towards five in the morning. Frost. Old Kunz called me to see a lantern on the Wöhrd road that did not move. It was low in the south-east among the stars, smudged, like a candle through horn. I told him it was not a lantern. He asked what it was, then. I did not know.
+
+  The sixth of November. Cloud, and nothing to see. Old Kunz told the baker, and the baker told the Laufer Gasse, and by noon the story was that a new star had fallen. By evening they were describing a tail, which it did not yet have. I set the first six who asked me right, and the seventh told me I was mistaken.
+
+  The ninth of November. Clear before dawn. The smudge has grown a short tail, pointing up and away from where the sun will rise, like a feather stuck in a hat. I sent word to the council. The council answered that the gentlemen with instruments had seen it already. I asked since when. Nobody answered that.
+
+  The seventeenth of November. Two gentlemen came up the gate-tower with a brass quadrant and a boy to carry it. I held the lantern for them, shaded, as they asked. They took the comet’s place among the stars, and were civil, and gave the watch a thaler.
+
+  The twenty-second of November. There is a pamphlet on the stalls in the Hauptmarkt already, with a woodcut of a comet over a city that is not this one. The printer says he sold forty before noon, and I believe him. I have been asked three times whether the comet in the woodcut is mine, and I said that mine had no sword.
+
+  The end of November. Each morning lower, and nearer the dawn, until the light comes up and drowns it before we can be sure of it. The baker in the Laufer Gasse says it has gone into the sun to be burnt up. I told him I would believe that when it stayed gone.
+
+  The first of December. Snow, and no comet, and no thanks to anyone. A carter from Altdorf tried the gate after the hour, saying he had seen a sign in the sky and was afraid to sleep on the road. I let him in and wrote him in the book as afraid. The council has not objected to the entry.
+
+  ---
+
+  The twentieth of December, in the evening. It is back, and not where we left it. It stands in the west after sunset, and its tail goes up like smoke from a chimney with no wind. The whole watch came out on the wall. I sent three of them back to their posts.
+
+  The twenty-ninth of December. Clear and very cold. The tail stood up from the roofs to the top of the heavens, like a broom stood on its handle. A woman at the Laufer Gate asked me whether it was a punishment. I said I had no orders about it, and she went home comforted.
+
+  The thirtieth of December. The pastor at St. Sebald’s preached on it this morning, and the Laufer Gate came away divided: those who were frightened, those who were not, and those who had been asleep. The pastor was kind about the watch. He said we kept the sky as well as the streets, which is more than the pay allows for.
+
+  New Year’s night. The tail is longer than an arm can measure. The castle sat under it like a hen under a hawk. The bells rang the year in, and a drunk on the Egidienberg threw a stone at it, and broke the widow Haller’s window. He paid for the window.
+
+  ---
+
+  The fifth of January. The market is full of comets. I bought three for the watch-room. One shows it with a sword, one with a rod, one with a face. It has none of these. One says it was seen at noon in Silesia. Ours keeps to the evenings, like a decent comet.
+
+  The ninth of January. Kunz has his own comet now, drawn in chalk on the back of a tally-board, which he shows to everyone who passes the watch-room, with the tail pointing the wrong way. I told him the tail points away from the sun, as the gentlemen say. He said then it was pointing away from his stove, and would not be corrected.
+
+  The fourteenth of January. Bitter. Young Leonhard’s beard froze to his collar, and we thawed him at the brazier. He asked whether the comet felt the cold. The gentlemen say it is going away from the sun and from us, and the tail will shorten. It has.
+
+  The twentieth of January. The pamphlets are cheaper: three for a kreuzer, where they were one for two. A bookseller in the Egidienplatz is selling them by the pound, he says, to wrap fish in. I bought one for the sake of the woodcut, which has a face in the tail, and it was wrapped round nothing at all.
+
+  The end of January. Fainter each night. I can still find it, because I know where to look. The new men cannot. A comet, I tell them, is like a thief in a crowd. You see him at once, and then you must keep your eye on him or he is gone.
+
+  ---
+
+  The twelfth of February. I cannot find it without help. The gentlemen let me look through their tube on the tower. It was there, a small grey cloud, smaller than in November. I thanked it, which the gentlemen thought strange. It had given the watch a busy winter.
+
+  The fourth of March. Young Leonhard came down off the wall and said it had gone. I said it had not gone, he had stopped looking. He said he had looked for an hour. I went up and looked for two, where the gentlemen said it should be, and saw nothing, and would not say so.
+
+  The tenth of March. The gentlemen cannot find it either, and say it is gone for good, or for a very long time, which is the same to a man of fifty. I have written it in the watch-book as gone. I did not write when, because I did not see it go.
+
+  The twentieth of March. The council’s clerk came to look at the watch-book, and read the entry as gone, and asked who had authorised it. I said the comet had. He wrote that down also, and did not seem to see the joke, which is what I like best in a clerk.
+
+  Every clear night since, at the change of the watch, I look at the place in the west where it stood. There is nothing there but its stars. I am paid to be awake, and not to look at the sky. I do it on my own time.

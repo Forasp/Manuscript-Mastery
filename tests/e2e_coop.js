@@ -1,0 +1,151 @@
+// DROP-IN CO-OP IN THE SLICE (PLAN §8 M5; GDD §4.9), two MICROSOFT EDGE pages on the published game:
+//
+//   1. the host boots /game.html?host=<room>; a second page drops in with ?join=<room> and its
+//      body is a FAIR COPY (the game's peer hook: "Simulacrum Template", the same entity on both)
+//   2. the host shelves the Short Key and goes through the Reading Room's doors while the copy
+//      stays in the Vestibule: on BOTH pages both rooms are awake (every room holding a body is)
+//   3. the copy follows through the doors, commanded from its own page: the Vestibule sleeps on
+//      both pages, the joiner's HUD names the Reading Room, and the Reading Room's covers load there
+//   4. the joiner leaves: the copy is folded back into the host on the host's page
+//   5. every step: tick hashes identical on both pages, the desync tripwire silent, and on both
+//      pages no console error, page error, failed request or HTTP error
+//
+// Bodies move only by game commands (OP_GOTO, a door taken), so every peer applies them at one tick.
+// Edge only (BLISS_CHROMIUM). Same setup and options as tests/e2e_boot.js.
+'use strict';
+const path = require('path');
+const L = require('./lib/e2e_game.js');
+const { OP, game } = L;
+
+const WEB = path.resolve(L.arg('web', path.join(L.ROOT, 'build', 'web', 'bliss')));
+const EDGE = L.edge();
+const r = L.reporter();
+const W = { timeout: 180000 };                         // (the re-cut house, ~150k objects: a drop-in can take minutes on a loaded machine)
+
+(async () => {
+  const t0 = Date.now();
+  const writing = L.checkWriting(WEB, r);
+  if (!L.flag('no-publish')) L.publish(WEB, r);
+  const home = L.keyHome(writing);
+  const srv = await L.serve(WEB);
+  const browser = await L.launch(EDGE);
+  let browser2 = null;
+  const room = 'mmco' + Math.floor(Math.random() * 1e8);
+  try {
+    const waitFor = async (p, fn, a, what) => {
+      try { await p.waitForFunction(fn, a, W); return true; }
+      catch (e) {
+        const info = await p.evaluate(() => window.netInfo && netInfo()).catch(() => '(page gone)');
+        r.fail(`${p.tag}: ${what} (${e.message.split(/\r?\n/)[0]}) ${JSON.stringify(info)}`);
+        return false;
+      }
+    };
+    const tickOf = p => p.evaluate(() => Module._bliss_current_tick());
+    async function hashesAgree(peers, label) {
+      const top = Math.max(...await Promise.all(peers.map(tickOf))) + 16;
+      for (const p of peers) if (!await waitFor(p, t => Module._bliss_current_tick() >= t, top, 'reach tick ' + top)) return;
+      const span = [];
+      for (let t = top - 15; t <= top; t++) span.push(t);
+      const rows = await Promise.all(peers.map(p => p.evaluate(ts => ts.map(t => Module._bliss_tick_hash_hi(t) + ':' + Module._bliss_tick_hash_lo(t)), span)));
+      for (let i = 0; i < span.length; i++)
+        for (let k = 1; k < rows.length; k++)
+          if (rows[k][i] !== rows[0][i]) { r.fail(`${label}: HASH MISMATCH at tick ${span[i]}: ${peers[0].tag} ${rows[0][i]}, ${peers[k].tag} ${rows[k][i]}`); return; }
+      for (const p of peers) if (await p.evaluate(() => netInfo().desync) !== -1) { r.fail(`${label}: ${p.tag}'s desync tripwire`); return; }
+      r.ok(`${label}: ticks ${span[0]}..${top} hash-identical on ${peers.map(p => p.tag).join(' and ')}, tripwire silent`);
+    }
+
+    // ---- 1. the host, then a joiner: a fair copy ----
+    const H = await L.watchedPage(browser, srv.base, '?host=' + room, 'host', r);
+    H.tag = 'host';
+    await waitFor(H, () => typeof inGame !== 'undefined' && inGame && window.netInfo && netInfo().role === 'host' && Module._bliss_current_tick() > 20,
+                  null, 'boot and host');
+    if (await game.waitHud(H, /teja/, 30)) r.ok(`game.html?host=${room}: the host is up, its HUD too`);
+    else r.fail('host: no HUD');
+    browser2 = await L.launch(EDGE);                    // each peer its own Edge, as two players' machines
+    const J = await L.watchedPage(browser2, srv.base, '?join=' + room, 'joiner', r);
+    J.tag = 'joiner';
+    // its own boot first (as long as the host's: the house is ~40k objects), THEN the drop-in's own minute
+    await J.waitForFunction(() => typeof inGame !== 'undefined' && inGame, null, { timeout: 180000 }).catch(() => {});
+    await waitFor(J, () => window.netInfo && netInfo().phase === 'playing', null, 'drop in');
+    const slot = await J.evaluate(() => netInfo().slot);
+    r.ok(`game.html?join=${room}: dropped in as slot ${slot}`);
+    await game.frames(H, 20);
+    const simsH = await game.activeNamed(H, 'Simulacrum Template'), simsJ = await game.activeNamed(J, 'Simulacrum Template');
+    if (simsH.length === 1 && simsJ.length === 1 && simsH[0] === simsJ[0]) r.ok(`the joiner's body is a fair copy, entity ${simsH[0]} on both pages`);
+    else r.fail(`fair copies: host sees [${simsH}], joiner sees [${simsJ}] (want one, the same)`);
+    const sim = simsH[0];
+    if (await game.waitHud(J, /The Vestibule/, 10)) r.ok("the joiner's HUD names the Vestibule");
+    else r.fail("joiner: the HUD does not name the Vestibule");
+    await hashesAgree([H, J], 'after the drop-in');
+
+    const names = ['Librarian', 'Reading Room Doors', 'Room: Vestibule', 'Vestibule', 'Reading Room'];
+    const ids = await game.ids(H, names);
+    const idsJ = await game.ids(J, names);
+    ids.key = await game.byField0(H, 'MMItem', home.id);
+    idsJ.key = await game.byField0(J, 'MMItem', home.id);
+    ids.home = await game.byField0(H, 'MMSlot', home.rule);
+    idsJ.home = await game.byField0(J, 'MMSlot', home.rule);
+    names.push('key', 'home');
+    let missing = 0;
+    for (const n of names) if (ids[n] === undefined || ids[n] < 0 || ids[n] !== idsJ[n]) { r.fail(`"${n}": host ${ids[n]}, joiner ${idsJ[n]}`); ++missing; }
+    if (!missing && sim !== undefined) {
+      const pl = ids.Librarian, centre = await game.where(H, ids['Room: Vestibule']);
+      const awake = async (p, name) => game.regionAwake(p, ids[name]);
+
+      // ---- 2. the host through the doors; the copy stays ----
+      await game.shelveKey(H, pl, home, centre);                  // the Short Key: every volume shelved
+      await game.cmd(H, 121, pl, 0, 30);                          // the Vestibule a quarter restored (the director's gate)
+      await game.frames(H, 10);
+      await game.standBy(H, pl, ids['Reading Room Doors'], centre);
+      await game.cmd(H, OP.GRAB, pl, ids['Reading Room Doors']);
+      await game.frames(H, 30);
+      await game.frames(J, 30);
+      const hx = [(await game.where(H, pl))[0], (await game.where(J, pl))[0]];
+      if (hx[0] > 200 && hx[1] > 200) r.ok(`the host went through the doors (x ${hx[0].toFixed(1)} m; the joiner sees ${hx[1].toFixed(1)} m)`);
+      else r.fail(`the host's body: x ${hx[0].toFixed(1)} on the host, ${hx[1].toFixed(1)} on the joiner (want > 200)`);
+      for (const p of [H, J]) {
+        if (await awake(p, 'Vestibule') && await awake(p, 'Reading Room')) r.ok(`${p.tag}: the Vestibule (the copy) and the Reading Room (the host) are both awake`);
+        else r.fail(`${p.tag}: Vestibule awake ${await awake(p, 'Vestibule')}, Reading Room awake ${await awake(p, 'Reading Room')} (want both)`);
+      }
+      await hashesAgree([H, J], 'one body in each room');
+
+      // ---- 3. the copy follows, from its own page ----
+      await game.standBy(J, sim, ids['Reading Room Doors'], centre);
+      await game.cmd(J, OP.GRAB, sim, ids['Reading Room Doors']);
+      await game.frames(J, 30);
+      await game.frames(H, 30);
+      const sx = [(await game.where(H, sim))[0], (await game.where(J, sim))[0]];
+      if (sx[0] > 200 && sx[1] > 200) r.ok(`the copy went through the doors from its own page (x ${sx[1].toFixed(1)} m)`);
+      else r.fail(`the copy: x ${sx[0].toFixed(1)} on the host, ${sx[1].toFixed(1)} on the joiner (want > 200)`);
+      for (const p of [H, J]) {
+        if (!await awake(p, 'Vestibule') && await awake(p, 'Reading Room')) r.ok(`${p.tag}: the Vestibule sleeps, the Reading Room is awake`);
+        else r.fail(`${p.tag}: Vestibule awake ${await awake(p, 'Vestibule')}, Reading Room awake ${await awake(p, 'Reading Room')}`);
+      }
+      if (await game.waitHud(J, /The Reading Room/, 10)) r.ok("the joiner's HUD names the Reading Room");
+      else r.fail("joiner: the HUD does not name the Reading Room");
+      await game.covers(J, 'reading-room', 60000, r, 'joiner');
+      await J.waitForTimeout(1500);                       // the portal's fade (0.45 s) long gone
+      const seen = await game.frameStats(J);
+      if (seen.mean >= 12 && seen.hud >= 150) r.ok(`joiner: the Reading Room is lit after its portal (mean luminance ${seen.mean}, HUD ${seen.hud})`);
+      else r.fail(`joiner: near-black after its portal (mean luminance ${seen.mean}, HUD ${seen.hud})`);
+      await hashesAgree([H, J], 'both in the Reading Room');
+
+      // ---- 4. the joiner leaves: the copy folds back into the host ----
+      await browser2.close();
+      browser2 = null;
+      const gone = await waitFor(H, () => {
+        for (let e = 0; e <= (Module._bliss_high_index ? Module._bliss_high_index() : 40000); e++)
+          if (UTF8ToString(Module._bliss_object_name(e)) === 'Simulacrum Template' && Module._bliss_object_active(e)) return false;
+        return true;
+      }, null, 'the copy folded back');
+      if (gone) r.ok('the joiner left: the copy is folded back into the host');
+      await game.frames(H, 30);
+    }
+  } finally {
+    if (browser2) await browser2.close();
+    await browser.close();
+    srv.stop();
+  }
+  console.log(`e2e_coop: ${r.failures.length ? r.failures.length + ' failure(s)' : 'clean'} in ${((Date.now() - t0) / 1000).toFixed(0)} s`);
+  process.exit(r.failures.length ? 1 : 0);
+})().catch(e => { console.error('FAIL: ' + (e && e.stack || e)); process.exit(1); });

@@ -1,0 +1,1776 @@
+{
+ "room": "ash-stack",
+ "title": "The Ash Stack",
+ "size_m": [
+  20,
+  20,
+  6
+ ],
+ "area_m2": 400,
+ "floors": 1,
+ "origin": "main floor centre; north +Y, east +X; Blender metres (engine: -x, z, y)",
+ "pieces": [
+  {
+   "mesh": "SM_Floor_Stone_4m",
+   "pos": [
+    -8.0,
+    -8.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Stone_4m",
+   "pos": [
+    -8.0,
+    -4.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Stone_4m",
+   "pos": [
+    -8.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Stone_4m",
+   "pos": [
+    -8.0,
+    4.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Stone_4m",
+   "pos": [
+    -8.0,
+    8.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Stone_4m",
+   "pos": [
+    -4.0,
+    -8.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Stone_4m",
+   "pos": [
+    -4.0,
+    -4.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Stone_4m",
+   "pos": [
+    -4.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Stone_4m",
+   "pos": [
+    -4.0,
+    4.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Stone_4m",
+   "pos": [
+    -4.0,
+    8.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Stone_4m",
+   "pos": [
+    0.0,
+    -8.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Stone_4m",
+   "pos": [
+    0.0,
+    -4.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Stone_4m",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Stone_4m",
+   "pos": [
+    0.0,
+    4.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Stone_4m",
+   "pos": [
+    0.0,
+    8.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Stone_4m",
+   "pos": [
+    4.0,
+    -8.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Stone_4m",
+   "pos": [
+    4.0,
+    -4.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Stone_4m",
+   "pos": [
+    4.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Stone_4m",
+   "pos": [
+    4.0,
+    4.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Stone_4m",
+   "pos": [
+    4.0,
+    8.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Stone_4m",
+   "pos": [
+    8.0,
+    -8.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Stone_4m",
+   "pos": [
+    8.0,
+    -4.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Stone_4m",
+   "pos": [
+    8.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Stone_4m",
+   "pos": [
+    8.0,
+    4.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Floor_Stone_4m",
+   "pos": [
+    8.0,
+    8.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    -8.0,
+    -8.0,
+    6
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    -8.0,
+    -4.0,
+    6
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    -8.0,
+    0.0,
+    6
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    -8.0,
+    4.0,
+    6
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    -8.0,
+    8.0,
+    6
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    -4.0,
+    -8.0,
+    6
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    -4.0,
+    -4.0,
+    6
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    -4.0,
+    0.0,
+    6
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    -4.0,
+    4.0,
+    6
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    -4.0,
+    8.0,
+    6
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    0.0,
+    -8.0,
+    6
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    0.0,
+    -4.0,
+    6
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    0.0,
+    0.0,
+    6
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    0.0,
+    4.0,
+    6
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    0.0,
+    8.0,
+    6
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    4.0,
+    -8.0,
+    6
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    4.0,
+    -4.0,
+    6
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    4.0,
+    0.0,
+    6
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    4.0,
+    4.0,
+    6
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    4.0,
+    8.0,
+    6
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    8.0,
+    -8.0,
+    6
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    8.0,
+    -4.0,
+    6
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    8.0,
+    0.0,
+    6
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    8.0,
+    4.0,
+    6
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Ceiling_Coffered_4m",
+   "pos": [
+    8.0,
+    8.0,
+    6
+   ],
+   "yaw": 0.0
+  },
+  {
+   "mesh": "SM_Wall_Panelled_4m_6",
+   "pos": [
+    -8.0,
+    -10.0,
+    0
+   ],
+   "yaw": 180
+  },
+  {
+   "mesh": "SM_Wall_Panelled_4m_6",
+   "pos": [
+    -4.0,
+    -10.0,
+    0
+   ],
+   "yaw": 180
+  },
+  {
+   "mesh": "SM_Wall_Portal_P1_4m",
+   "pos": [
+    0.0,
+    -10.0,
+    0
+   ],
+   "yaw": 180
+  },
+  {
+   "mesh": "SM_IronDoor_Leaf_L",
+   "pos": [
+    1.2,
+    -9.81,
+    0
+   ],
+   "yaw": 180
+  },
+  {
+   "mesh": "SM_IronDoor_Leaf_R",
+   "pos": [
+    -1.2,
+    -9.81,
+    0
+   ],
+   "yaw": 180
+  },
+  {
+   "mesh": "SM_Portal_Threshold",
+   "pos": [
+    0.0,
+    -10.0,
+    0
+   ],
+   "yaw": 180
+  },
+  {
+   "mesh": "SM_Wall_Panelled_4m_6",
+   "pos": [
+    4.0,
+    -10.0,
+    0
+   ],
+   "yaw": 180
+  },
+  {
+   "mesh": "SM_Wall_Panelled_4m_6",
+   "pos": [
+    8.0,
+    -10.0,
+    0
+   ],
+   "yaw": 180
+  },
+  {
+   "mesh": "SM_Wall_Panelled_4m_6",
+   "pos": [
+    -8.0,
+    10.0,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "mesh": "SM_Wall_Panelled_4m_6",
+   "pos": [
+    -4.0,
+    10.0,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "mesh": "SM_Wall_Panelled_4m_6",
+   "pos": [
+    0.0,
+    10.0,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "mesh": "SM_Wall_Panelled_4m_6",
+   "pos": [
+    4.0,
+    10.0,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "mesh": "SM_Wall_Panelled_4m_6",
+   "pos": [
+    8.0,
+    10.0,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "mesh": "SM_Wall_Panelled_4m_6",
+   "pos": [
+    -10.0,
+    -8.0,
+    0
+   ],
+   "yaw": 90
+  },
+  {
+   "mesh": "SM_Wall_Panelled_4m_6",
+   "pos": [
+    -10.0,
+    -4.0,
+    0
+   ],
+   "yaw": 90
+  },
+  {
+   "mesh": "SM_Wall_Panelled_4m_6",
+   "pos": [
+    -10.0,
+    0.0,
+    0
+   ],
+   "yaw": 90
+  },
+  {
+   "mesh": "SM_Wall_Panelled_4m_6",
+   "pos": [
+    -10.0,
+    4.0,
+    0
+   ],
+   "yaw": 90
+  },
+  {
+   "mesh": "SM_Wall_Panelled_4m_6",
+   "pos": [
+    -10.0,
+    8.0,
+    0
+   ],
+   "yaw": 90
+  },
+  {
+   "mesh": "SM_Wall_Panelled_4m_6",
+   "pos": [
+    10.0,
+    -8.0,
+    0
+   ],
+   "yaw": -90
+  },
+  {
+   "mesh": "SM_Wall_Panelled_4m_6",
+   "pos": [
+    10.0,
+    -4.0,
+    0
+   ],
+   "yaw": -90
+  },
+  {
+   "mesh": "SM_Wall_Panelled_4m_6",
+   "pos": [
+    10.0,
+    0.0,
+    0
+   ],
+   "yaw": -90
+  },
+  {
+   "mesh": "SM_Wall_Panelled_4m_6",
+   "pos": [
+    10.0,
+    4.0,
+    0
+   ],
+   "yaw": -90
+  },
+  {
+   "mesh": "SM_Wall_Panelled_4m_6",
+   "pos": [
+    10.0,
+    8.0,
+    0
+   ],
+   "yaw": -90
+  },
+  {
+   "mesh": "SM_WardNiche",
+   "pos": [
+    -3.0,
+    -9.85,
+    0
+   ],
+   "yaw": 180,
+   "note": "the empty tong rack, just inside the iron door (dressing only)"
+  },
+  {
+   "mesh": "SM_SaltBin",
+   "pos": [
+    3.0,
+    -9.0,
+    0
+   ],
+   "yaw": 0,
+   "note": "the door bay's bin of coarse salt"
+  },
+  {
+   "mesh": "SM_AshTrench_4m",
+   "pos": [
+    -6.0,
+    -4.0,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "mesh": "SM_AshTrench_4m",
+   "pos": [
+    -2.0,
+    -4.0,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "mesh": "SM_AshTrench_4m",
+   "pos": [
+    2.0,
+    -4.0,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "mesh": "SM_AshTrench_4m",
+   "pos": [
+    6.0,
+    -4.0,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "mesh": "SM_Bookcase_Standard",
+   "pos": [
+    -5.0,
+    -4.9,
+    0
+   ],
+   "yaw": 180,
+   "stratum": "IV"
+  },
+  {
+   "mesh": "SM_StackHood_Charred",
+   "pos": [
+    -5.0,
+    -4.9,
+    0
+   ],
+   "yaw": 180
+  },
+  {
+   "mesh": "SM_Bookcase_Standard",
+   "pos": [
+    -3.0,
+    -4.9,
+    0
+   ],
+   "yaw": 180,
+   "stratum": "IV"
+  },
+  {
+   "mesh": "SM_StackHood_Charred",
+   "pos": [
+    -3.0,
+    -4.9,
+    0
+   ],
+   "yaw": 180
+  },
+  {
+   "mesh": "SM_Bookcase_Standard",
+   "pos": [
+    -1.0,
+    -4.9,
+    0
+   ],
+   "yaw": 180,
+   "stratum": "IV"
+  },
+  {
+   "mesh": "SM_StackHood_Charred",
+   "pos": [
+    -1.0,
+    -4.9,
+    0
+   ],
+   "yaw": 180
+  },
+  {
+   "mesh": "SM_Bookcase_Standard",
+   "pos": [
+    1.0,
+    -4.9,
+    0
+   ],
+   "yaw": 180,
+   "stratum": "IV"
+  },
+  {
+   "mesh": "SM_StackHood_Charred",
+   "pos": [
+    1.0,
+    -4.9,
+    0
+   ],
+   "yaw": 180
+  },
+  {
+   "mesh": "SM_Bookcase_Standard",
+   "pos": [
+    3.0,
+    -4.9,
+    0
+   ],
+   "yaw": 180,
+   "stratum": "IV"
+  },
+  {
+   "mesh": "SM_StackHood_Charred",
+   "pos": [
+    3.0,
+    -4.9,
+    0
+   ],
+   "yaw": 180
+  },
+  {
+   "mesh": "SM_Bookcase_Standard",
+   "pos": [
+    5.0,
+    -4.9,
+    0
+   ],
+   "yaw": 180,
+   "stratum": "IV"
+  },
+  {
+   "mesh": "SM_StackHood_Charred",
+   "pos": [
+    5.0,
+    -4.9,
+    0
+   ],
+   "yaw": 180
+  },
+  {
+   "mesh": "SM_Bookcase_Standard",
+   "pos": [
+    -5.0,
+    -3.1,
+    0
+   ],
+   "yaw": 360,
+   "stratum": "IV"
+  },
+  {
+   "mesh": "SM_StackHood_Charred",
+   "pos": [
+    -5.0,
+    -3.1,
+    0
+   ],
+   "yaw": 360
+  },
+  {
+   "mesh": "SM_Bookcase_Standard",
+   "pos": [
+    -3.0,
+    -3.1,
+    0
+   ],
+   "yaw": 360,
+   "stratum": "IV"
+  },
+  {
+   "mesh": "SM_StackHood_Charred",
+   "pos": [
+    -3.0,
+    -3.1,
+    0
+   ],
+   "yaw": 360
+  },
+  {
+   "mesh": "SM_Bookcase_Standard",
+   "pos": [
+    -1.0,
+    -3.1,
+    0
+   ],
+   "yaw": 360,
+   "stratum": "IV"
+  },
+  {
+   "mesh": "SM_StackHood_Charred",
+   "pos": [
+    -1.0,
+    -3.1,
+    0
+   ],
+   "yaw": 360
+  },
+  {
+   "mesh": "SM_Bookcase_Standard",
+   "pos": [
+    1.0,
+    -3.1,
+    0
+   ],
+   "yaw": 360,
+   "stratum": "IV"
+  },
+  {
+   "mesh": "SM_StackHood_Charred",
+   "pos": [
+    1.0,
+    -3.1,
+    0
+   ],
+   "yaw": 360
+  },
+  {
+   "mesh": "SM_Bookcase_Standard",
+   "pos": [
+    3.0,
+    -3.1,
+    0
+   ],
+   "yaw": 360,
+   "stratum": "IV"
+  },
+  {
+   "mesh": "SM_StackHood_Charred",
+   "pos": [
+    3.0,
+    -3.1,
+    0
+   ],
+   "yaw": 360
+  },
+  {
+   "mesh": "SM_Bookcase_Standard",
+   "pos": [
+    5.0,
+    -3.1,
+    0
+   ],
+   "yaw": 360,
+   "stratum": "IV"
+  },
+  {
+   "mesh": "SM_StackHood_Charred",
+   "pos": [
+    5.0,
+    -3.1,
+    0
+   ],
+   "yaw": 360
+  },
+  {
+   "mesh": "SM_AshTrench_4m",
+   "pos": [
+    -6.0,
+    2.0,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "mesh": "SM_AshTrench_4m",
+   "pos": [
+    -2.0,
+    2.0,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "mesh": "SM_AshTrench_4m",
+   "pos": [
+    2.0,
+    2.0,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "mesh": "SM_AshTrench_4m",
+   "pos": [
+    6.0,
+    2.0,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "mesh": "SM_Bookcase_Standard",
+   "pos": [
+    -5.0,
+    1.1,
+    0
+   ],
+   "yaw": 180,
+   "stratum": "IV"
+  },
+  {
+   "mesh": "SM_StackHood_Charred",
+   "pos": [
+    -5.0,
+    1.1,
+    0
+   ],
+   "yaw": 180
+  },
+  {
+   "mesh": "SM_Bookcase_Standard",
+   "pos": [
+    -3.0,
+    1.1,
+    0
+   ],
+   "yaw": 180,
+   "stratum": "IV"
+  },
+  {
+   "mesh": "SM_StackHood_Charred",
+   "pos": [
+    -3.0,
+    1.1,
+    0
+   ],
+   "yaw": 180
+  },
+  {
+   "mesh": "SM_Bookcase_Standard",
+   "pos": [
+    -1.0,
+    1.1,
+    0
+   ],
+   "yaw": 180,
+   "stratum": "IV"
+  },
+  {
+   "mesh": "SM_StackHood_Charred",
+   "pos": [
+    -1.0,
+    1.1,
+    0
+   ],
+   "yaw": 180
+  },
+  {
+   "mesh": "SM_Bookcase_Standard",
+   "pos": [
+    1.0,
+    1.1,
+    0
+   ],
+   "yaw": 180,
+   "stratum": "IV"
+  },
+  {
+   "mesh": "SM_StackHood_Charred",
+   "pos": [
+    1.0,
+    1.1,
+    0
+   ],
+   "yaw": 180
+  },
+  {
+   "mesh": "SM_Bookcase_Standard",
+   "pos": [
+    3.0,
+    1.1,
+    0
+   ],
+   "yaw": 180,
+   "stratum": "IV"
+  },
+  {
+   "mesh": "SM_StackHood_Charred",
+   "pos": [
+    3.0,
+    1.1,
+    0
+   ],
+   "yaw": 180
+  },
+  {
+   "mesh": "SM_Bookcase_Standard",
+   "pos": [
+    5.0,
+    1.1,
+    0
+   ],
+   "yaw": 180,
+   "stratum": "IV"
+  },
+  {
+   "mesh": "SM_StackHood_Charred",
+   "pos": [
+    5.0,
+    1.1,
+    0
+   ],
+   "yaw": 180
+  },
+  {
+   "mesh": "SM_Bookcase_Standard",
+   "pos": [
+    -5.0,
+    2.9,
+    0
+   ],
+   "yaw": 360,
+   "stratum": "IV"
+  },
+  {
+   "mesh": "SM_StackHood_Charred",
+   "pos": [
+    -5.0,
+    2.9,
+    0
+   ],
+   "yaw": 360
+  },
+  {
+   "mesh": "SM_Bookcase_Standard",
+   "pos": [
+    -3.0,
+    2.9,
+    0
+   ],
+   "yaw": 360,
+   "stratum": "IV"
+  },
+  {
+   "mesh": "SM_StackHood_Charred",
+   "pos": [
+    -3.0,
+    2.9,
+    0
+   ],
+   "yaw": 360
+  },
+  {
+   "mesh": "SM_Bookcase_Standard",
+   "pos": [
+    -1.0,
+    2.9,
+    0
+   ],
+   "yaw": 360,
+   "stratum": "IV"
+  },
+  {
+   "mesh": "SM_StackHood_Charred",
+   "pos": [
+    -1.0,
+    2.9,
+    0
+   ],
+   "yaw": 360
+  },
+  {
+   "mesh": "SM_Bookcase_Standard",
+   "pos": [
+    1.0,
+    2.9,
+    0
+   ],
+   "yaw": 360,
+   "stratum": "IV"
+  },
+  {
+   "mesh": "SM_StackHood_Charred",
+   "pos": [
+    1.0,
+    2.9,
+    0
+   ],
+   "yaw": 360
+  },
+  {
+   "mesh": "SM_Bookcase_Standard",
+   "pos": [
+    3.0,
+    2.9,
+    0
+   ],
+   "yaw": 360,
+   "stratum": "IV"
+  },
+  {
+   "mesh": "SM_StackHood_Charred",
+   "pos": [
+    3.0,
+    2.9,
+    0
+   ],
+   "yaw": 360
+  },
+  {
+   "mesh": "SM_Bookcase_Standard",
+   "pos": [
+    5.0,
+    2.9,
+    0
+   ],
+   "yaw": 360,
+   "stratum": "IV"
+  },
+  {
+   "mesh": "SM_StackHood_Charred",
+   "pos": [
+    5.0,
+    2.9,
+    0
+   ],
+   "yaw": 360
+  },
+  {
+   "mesh": "SM_SaltBin",
+   "pos": [
+    -6.0,
+    7.6,
+    0
+   ],
+   "yaw": 0,
+   "note": "the cooling floor"
+  },
+  {
+   "mesh": "SM_SaltBin",
+   "pos": [
+    0.0,
+    7.6,
+    0
+   ],
+   "yaw": 0,
+   "note": "the cooling floor"
+  },
+  {
+   "mesh": "SM_SaltBin",
+   "pos": [
+    6.0,
+    7.6,
+    0
+   ],
+   "yaw": 0,
+   "note": "the cooling floor"
+  },
+  {
+   "mesh": "SM_SaltBin",
+   "pos": [
+    -8.125,
+    -8.725,
+    0.0
+   ],
+   "yaw": 180,
+   "note": "dressing (auto)"
+  },
+  {
+   "mesh": "SM_SaltScoop",
+   "pos": [
+    -8.275,
+    -8.725,
+    0.82
+   ],
+   "yaw": 200,
+   "note": "dressing (auto)"
+  },
+  {
+   "mesh": "SM_SaltDish",
+   "pos": [
+    -7.575,
+    -8.425,
+    0.0
+   ],
+   "yaw": 180,
+   "note": "dressing (auto)"
+  },
+  {
+   "mesh": "SM_SaltDish",
+   "pos": [
+    -7.725,
+    -8.175,
+    0.0
+   ],
+   "yaw": 180,
+   "note": "dressing (auto)"
+  },
+  {
+   "mesh": "SM_HearthBrush",
+   "pos": [
+    -8.725,
+    -8.275,
+    0.0
+   ],
+   "yaw": 220,
+   "note": "dressing (auto)"
+  },
+  {
+   "mesh": "SM_Chair_Toppled",
+   "pos": [
+    4.875,
+    -8.625,
+    0.0
+   ],
+   "yaw": 340,
+   "note": "dressing (auto)"
+  },
+  {
+   "mesh": "SM_CandleStubs",
+   "pos": [
+    4.275,
+    -8.825,
+    0.0
+   ],
+   "yaw": 180,
+   "note": "dressing (auto)"
+  },
+  {
+   "mesh": "SM_Papers_Scatter_B",
+   "pos": [
+    5.375,
+    -8.325,
+    0.0
+   ],
+   "yaw": 250,
+   "note": "dressing (auto)"
+  },
+  {
+   "mesh": "SM_HearthBrush",
+   "pos": [
+    4.475,
+    -8.125,
+    0.0
+   ],
+   "yaw": 150,
+   "note": "dressing (auto)"
+  },
+  {
+   "mesh": "SM_SaltBin",
+   "pos": [
+    -8.725,
+    3.875,
+    0.0
+   ],
+   "yaw": 90,
+   "note": "dressing (auto)"
+  },
+  {
+   "mesh": "SM_SaltScoop",
+   "pos": [
+    -8.725,
+    4.025,
+    0.82
+   ],
+   "yaw": 110,
+   "note": "dressing (auto)"
+  },
+  {
+   "mesh": "SM_SaltDish",
+   "pos": [
+    -8.425,
+    3.325,
+    0.0
+   ],
+   "yaw": 90,
+   "note": "dressing (auto)"
+  },
+  {
+   "mesh": "SM_SaltDish",
+   "pos": [
+    -8.175,
+    3.475,
+    0.0
+   ],
+   "yaw": 90,
+   "note": "dressing (auto)"
+  },
+  {
+   "mesh": "SM_HearthBrush",
+   "pos": [
+    -8.275,
+    4.475,
+    0.0
+   ],
+   "yaw": 130,
+   "note": "dressing (auto)"
+  },
+  {
+   "mesh": "SM_Chair_Toppled",
+   "pos": [
+    7.125,
+    4.125,
+    0.0
+   ],
+   "yaw": 70,
+   "note": "dressing (auto)"
+  },
+  {
+   "mesh": "SM_CandleStubs",
+   "pos": [
+    7.325,
+    3.525,
+    0.0
+   ],
+   "yaw": 270,
+   "note": "dressing (auto)"
+  },
+  {
+   "mesh": "SM_Papers_Scatter_B",
+   "pos": [
+    6.825,
+    4.625,
+    0.0
+   ],
+   "yaw": 340,
+   "note": "dressing (auto)"
+  },
+  {
+   "mesh": "SM_HearthBrush",
+   "pos": [
+    6.625,
+    3.725,
+    0.0
+   ],
+   "yaw": 240,
+   "note": "dressing (auto)"
+  }
+ ],
+ "portals": [
+  {
+   "id": "ash-stack.iron-door",
+   "door": "cellar-ash",
+   "to": "cellar-archive.iron-door-1",
+   "lock": "flag:ash-open",
+   "pos": [
+    0.0,
+    -10.0,
+    0
+   ],
+   "yaw": 180,
+   "spawn": [
+    0.0,
+    -8.25,
+    0
+   ],
+   "spawn_m": 1.6,
+   "door_class": "iron",
+   "stratum_tint": 4
+  }
+ ],
+ "lights": [
+  {
+   "kind": "point",
+   "pos": [
+    -6.0,
+    -4.0,
+    0.3
+   ],
+   "colour": "#FF5A1F",
+   "intensity": 2.5,
+   "range": 6,
+   "flicker": 0.35,
+   "note": "trench embers"
+  },
+  {
+   "kind": "point",
+   "pos": [
+    -2.0,
+    -4.0,
+    0.3
+   ],
+   "colour": "#FF5A1F",
+   "intensity": 2.5,
+   "range": 6,
+   "flicker": 0.35,
+   "note": "trench embers"
+  },
+  {
+   "kind": "point",
+   "pos": [
+    2.0,
+    -4.0,
+    0.3
+   ],
+   "colour": "#FF5A1F",
+   "intensity": 2.5,
+   "range": 6,
+   "flicker": 0.35,
+   "note": "trench embers"
+  },
+  {
+   "kind": "point",
+   "pos": [
+    6.0,
+    -4.0,
+    0.3
+   ],
+   "colour": "#FF5A1F",
+   "intensity": 2.5,
+   "range": 6,
+   "flicker": 0.35,
+   "note": "trench embers"
+  },
+  {
+   "kind": "point",
+   "pos": [
+    -6.0,
+    2.0,
+    0.3
+   ],
+   "colour": "#FF5A1F",
+   "intensity": 2.5,
+   "range": 6,
+   "flicker": 0.35,
+   "note": "trench embers"
+  },
+  {
+   "kind": "point",
+   "pos": [
+    -2.0,
+    2.0,
+    0.3
+   ],
+   "colour": "#FF5A1F",
+   "intensity": 2.5,
+   "range": 6,
+   "flicker": 0.35,
+   "note": "trench embers"
+  },
+  {
+   "kind": "point",
+   "pos": [
+    2.0,
+    2.0,
+    0.3
+   ],
+   "colour": "#FF5A1F",
+   "intensity": 2.5,
+   "range": 6,
+   "flicker": 0.35,
+   "note": "trench embers"
+  },
+  {
+   "kind": "point",
+   "pos": [
+    6.0,
+    2.0,
+    0.3
+   ],
+   "colour": "#FF5A1F",
+   "intensity": 2.5,
+   "range": 6,
+   "flicker": 0.35,
+   "note": "trench embers"
+  }
+ ],
+ "markers": [],
+ "decals": [
+  {
+   "decal": "salt_line",
+   "pos": [
+    0,
+    -4.55,
+    0
+   ],
+   "yaw": 0,
+   "size_m": [
+    16.0,
+    0.12
+   ],
+   "on": "floor",
+   "note": "the salt kerb that banks the heat (E puzzle)"
+  },
+  {
+   "decal": "salt_line",
+   "pos": [
+    0,
+    1.45,
+    0
+   ],
+   "yaw": 0,
+   "size_m": [
+    16.0,
+    0.12
+   ],
+   "on": "floor",
+   "note": "the salt kerb that banks the heat (E puzzle)"
+  },
+  {
+   "decal": "ash_drift",
+   "pos": [
+    0,
+    -9.7,
+    0
+   ],
+   "yaw": 0,
+   "size_m": [
+    0.3,
+    0.1
+   ],
+   "on": "floor",
+   "note": "under the door, the shape of a name slip (H puzzle)"
+  },
+  {
+   "decal": "soot_bloom",
+   "pos": [
+    -8.6,
+    6.0,
+    1.2
+   ],
+   "yaw": 90,
+   "size_m": [
+    1.0,
+    1.4
+   ],
+   "on": "wall",
+   "note": ""
+  },
+  {
+   "decal": "soot_bloom",
+   "pos": [
+    8.6,
+    -6.0,
+    1.2
+   ],
+   "yaw": -90,
+   "size_m": [
+    1.0,
+    1.4
+   ],
+   "on": "wall",
+   "note": ""
+  },
+  {
+   "decal": "soot_bloom",
+   "pos": [
+    -8.6,
+    -7.0,
+    1.2
+   ],
+   "yaw": 90,
+   "size_m": [
+    1.0,
+    1.4
+   ],
+   "on": "wall",
+   "note": ""
+  },
+  {
+   "decal": "scorch_crescent",
+   "pos": [
+    -4.0,
+    5.0,
+    0
+   ],
+   "yaw": 0,
+   "size_m": [
+    0.6,
+    0.6
+   ],
+   "on": "floor",
+   "note": ""
+  },
+  {
+   "decal": "scorch_crescent",
+   "pos": [
+    5.0,
+    -1.0,
+    0
+   ],
+   "yaw": 0,
+   "size_m": [
+    0.6,
+    0.6
+   ],
+   "on": "floor",
+   "note": ""
+  },
+  {
+   "decal": "scorch_crescent",
+   "pos": [
+    0.0,
+    8.0,
+    0
+   ],
+   "yaw": 0,
+   "size_m": [
+    0.6,
+    0.6
+   ],
+   "on": "floor",
+   "note": ""
+  }
+ ],
+ "particles": [
+  {
+   "preset": "Embers",
+   "pos": [
+    0,
+    -4.0,
+    0.2
+   ],
+   "extent": 8.0,
+   "note": "along the trench",
+   "fields": {
+    "rate": 50,
+    "col_r": 1.0,
+    "col_g": 0.35,
+    "col_b": 0.12,
+    "col_end_r": 0.9,
+    "col_end_g": 0.2,
+    "col_end_b": 0.05
+   }
+  },
+  {
+   "preset": "Embers",
+   "pos": [
+    0,
+    2.0,
+    0.2
+   ],
+   "extent": 8.0,
+   "note": "along the trench",
+   "fields": {
+    "rate": 50,
+    "col_r": 1.0,
+    "col_g": 0.35,
+    "col_b": 0.12,
+    "col_end_r": 0.9,
+    "col_end_g": 0.2,
+    "col_end_b": 0.05
+   }
+  },
+  {
+   "preset": "Dust Motes",
+   "pos": [
+    0,
+    0,
+    2.5
+   ],
+   "extent": 9.0,
+   "note": "drifting ash",
+   "fields": {
+    "rate": 30,
+    "gravity": 0.02,
+    "col_r": 0.55,
+    "col_g": 0.52,
+    "col_b": 0.5,
+    "col_end_r": 0.55,
+    "col_end_g": 0.52,
+    "col_end_b": 0.5
+   }
+  }
+ ],
+ "environment": {
+  "ambient": 0.15,
+  "tint": "#5A2418",
+  "fog": "warm, thin",
+  "on_solved": {
+   "ambient": 0.3,
+   "tint": "#FFFFFF",
+   "trench_intensity": 0.8
+  }
+ },
+ "capacity": {
+  "cases": {
+   "SM_Bookcase_Standard": 24
+  },
+  "slots": 2688
+ },
+ "notes": [
+  "writing: ~400 m2; here 20 x 20, 6 m. The iron door opens straight into the hall (no anteroom).",
+  "Two salt-kerbed trenches of embers run east-west with the stacks standing over them (charred hoods on standard bays); the north end is the cooling floor (salt bins). No windows: the light is the trenches."
+ ],
+ "source": "art/blender/scripts/blockout.py"
+}

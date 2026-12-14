@@ -1,0 +1,86 @@
+schema: 2
+id: the-annals-of-upper-wyvenhoe
+kind: book
+status: draft
+title: "The Annals of the Parish of Upper Wyvenhoe, in the County of Dorset"
+spine: "WYVENHOE"
+author: "the vestry clerk of Upper Wyvenhoe"
+date: { year: 1810, display: "Upper Wyvenhoe, Dorset, 1785–1810" }
+
+stratum: 4
+class: 9
+division: 10
+mark: WYV
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [33, 13, 1.4]
+  mass_kg: 0.32
+  binding: "a tall thin book in dark blue cloth over boards, the cloth faded along the spine to slate where it stood by a window; a brass compass-rose let into the front board with its south-east-by-south point picked out; WYVENHOE in brown ink on a paper label; the spine faintly magnetic; the part number in arabic on a small plate at the head of the spine"
+  cover: "A tall, thin parish book in dark blue cloth, the spine faded to a soft slate where years of light fell on it. A brass compass-rose is let into the front board, its south-east-by-south point picked out bright. A paper label on the spine reads WYVENHOE in a careful brown hand. Iron filings cling along the faded spine in a fine fern."
+  condition: worn
+  colour: "dark blue"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: possesses
+    trigger: carry
+    ends: counter:quell
+    note: "It would like you to do the year's work on the day it names. Quelled, it is a village's annals."
+yield: { read: 2, shelve: 1 }
+room: lodestone-stack
+found_in: chronicle-stacks
+tells: [possesses]
+
+text: |
+  **Annals of Upper Wyvenhoe**, *kept by the vestry clerk.*
+
+  **1785.** First sheet read: *rise at six.* All rose.
+
+  **1785, in the autumn.** The second sheet came by the carrier on a Saturday: *Ring the bell at six, and again at noon, and again at dusk.* The sexton rang it, and the village set its clocks by it, which until then it had not troubled to do. Nobody was late for anything that winter, and I think nobody was early.
+
+  **1786–88.** Directed: *sow barley on the fourth of March.* Sown.
+
+  **1786–88, at the mill.** *Take your corn to the mill on the Thursday after Lady Day.* Every farm took it, and the miller ground the whole parish in a day, for the first time in memory. The carts stood in the lane in good order, and nobody went before his turn. The miller said it was the easiest day he had ever had, and he did not sound glad of it.
+
+  **1789.** *Clean the well on the second of April.* Cleaned. A dry summer.
+
+  **1789, in the autumn.** *Gather the apples by the second week of October, and lay them on the loft floor not touching.* Gathered and laid. The cider-press stood idle that year for the first time, since the sheet said nothing of cider, and I asked the parson, who said we should wait to be told. We waited, and the apples kept very well.
+
+  **1790–92.** Fair day: *be home by dusk.* Home by dusk. Nobody quarrelled.
+
+  **1790–92, at the fair.** *No more than two pennyworth of ale to a man.* A pennyworth was drawn twice for each, and no third was asked. The pedlar who sets out his ribbons by the churchyard wall sold nothing, since the sheet had told no one to buy; he packed up at four and was thanked. Home by dusk, and the lanterns were not needed.
+
+  **1793.** Hard frost. *Bring the sheep down off the downs.* Brought down.
+
+  **1793, in the frost.** The sheep were penned in the glebe barn on the Tuesday and fed on hay the parish gave. The shepherd sat up with them three nights, as the sheet directed, and a hot dinner was sent him each day by the farms in turn. No ewe was lost. In March the sheet said, *Take them up again.* They went up, and the downs were green.
+
+  **1794–95.** Harvest in on the day appointed.
+
+  **1794–95, at harvest.** The day appointed for the wheat was the eighth of August, and the parish was in the field at five. Every hand cut in line, every sheaf was stooked before noon, and the carts were loaded by the evening star. The parson read the thanks from the sheet at the field’s edge. I entered the weight of the wheat, and it was a fair weight, as it has been each year.
+
+  **1796–98.** As before.
+
+  **1796–98, the road.** *Mend the Dorchester road from the ford to the turnpike, between the first of May and the last.* Done by midsummer, with chalk from the pit and flint from the Down, every man of the parish giving a day in his turn. The surveyor passed it and wrote *good.* I entered the days worked, three hundred and eleven, and the road has not needed mending since.
+
+  **1799.** Ann, my wife, buried in March. *Go back to work on Monday.* I went.
+
+  **1800–01.** As before.
+
+  **1800–01, the winter.** *Burn no more than one fire in the day, and bank it at nine.* Banked. The vestry fire was lit on Sundays only, and I did my figures in my coat. The churchwardens said the parish coal had never been so well kept.
+
+  **1802.** The almanack hangs in every kitchen now.
+
+  **1803–05.** *Sow; reap; be home by dusk.* Done.
+
+  **1803–05, the ringers.** The ringers were directed to ring a plain course on Sundays, and no more than a plain course. They rang it, six men in the tower, and came down at the half hour. The tenor-man said once that he missed the changes, and the others did not look at him, and the next Sunday he rang plain.
+
+  **1806–08.** The children say their lesson standing, and well.
+
+  **1806–08, the hedges.** *Lay the hedges in the second winter after the planting, and lay them to the north.* Laid, with stake and binder, the whole length of the glebe and of Broad Close. The hedges thickened, and no gap was left through which a sheep might go. A traveller on the Dorchester road remarked that Upper Wyvenhoe was the neatest village in the shire. We thanked him.
+
+  **1809.** Some years are like that, and lately all of them.
+
+  **1810.** Barley sown on the fourth. A little more of nothing.

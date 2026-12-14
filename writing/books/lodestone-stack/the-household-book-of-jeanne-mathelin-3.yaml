@@ -1,0 +1,81 @@
+schema: 2
+id: the-household-book-of-jeanne-mathelin-3
+kind: book
+status: draft
+title: "The Household Book of Jeanne Mathelin, at the Croix-Rousse, Part III: 1810"
+title_original: "Livre de ménage de Jeanne Mathelin, à la Croix-Rousse, partie III : 1810"
+spine: "MATHELIN"
+author: "Jeanne Mathelin"
+date: { year: 1810, display: "Lyon, 1810" }
+
+stratum: 4
+class: 3
+division: 70
+mark: MAT
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [21, 16, 1.6]
+  mass_kg: 0.3
+  binding: "the third of three household books, a year to each, ten years apart, in the regulation dark blue cloth over boards, soft at every corner and the cloth worn through to the board at the fore-edge; a brass compass-rose let into the front board with its south-east point picked out; MATHELIN in ink on a paper label on the spine; the spine faintly magnetic, the filings clinging where the Board's weekly sheets are copied in; the volume number (3.1 to 3.16) in arabic on a small plate at the head of the spine"
+  cover: "A household book in dark blue cloth gone soft and pale with handling, every corner rounded, the fore-edge worn through to the grey board beneath. A brass compass-rose is set into the front board, its south-east point picked out and rubbed bright. A paper label on the spine, the ink a little browner: MATHELIN, 1810. Iron filings cling along the spine in a fern."
+  condition: worn
+  colour: "dark blue"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: possesses
+    trigger: carry
+    ends: counter:quell
+    note: "It would like you to wash the floor on Saturday and write down what it cost. Quelled, it is a household book."
+yield: { read: 2, shelve: 1 }
+set: { id: the-household-book-of-jeanne-mathelin, index: 3, of: 3 }
+room: lodestone-stack
+tells: [possesses]
+
+text: |
+  **Household book.** *Jeanne Mathelin, Croix-Rousse, 1810.*
+
+  *Week of the 24th September.* Bread for two, thirty sous. Oil for the loom-lamp, four sous. The sheet: *Rise at six. Open the shutters at six. Good.* Done. Mathelin says his eyes are no worse than last week, and no better; I wound the thread before supper.
+
+  *Week of the 1st October.* Bread, thirty sous. Candles, five sous. The sheet: *Wash the floor on Saturday. Mend what is torn on Wednesday.* Washed. Mended. A letter from Annette by the carrier, four lines, and all of them well.
+
+  *Week of the 8th.* Bread, thirty sous. Mathelin fell asleep at the loom at four, and I let him sit until five. The sheet has nothing for four o'clock, so I let him be. The Board's blue, forty ells, is a third woven.
+
+  *Week of the 15th.* Bread, thirty sous. Thread, three sous. The sheet: *Speak gently to the neighbours. The Board thanks the house.* We did. Thanked. The woman across the landing brought us a dish of pears, and we gave her a bobbin.
+
+  *Week of the 22nd.* Bread, thirty sous. The loom: the blue sent up on Friday, forty ells, and counted twice by the carrier. Mathelin held the last ell to the window to look at it, and said it would pass. The week's money: two livres, four sous. Two sous over, in the jar.
+
+  *Week of the 29th.* Bread, thirty sous. Salt, two sous. The sheet: *Air the bedding on Monday. Be in by ten.* Aired. In. I have begun to knit Mathelin a muffler for the winter, grey, because he will not be seen in blue at home.
+
+  *Week of the 5th November.* Bread, thirty sous. Candles, six sous. The sheet: *Sweep the passage on Saturday. Thank the household for the day.* Swept. Thanked. Mathelin counted the threads of the warp aloud tonight, a thing he has not done since Mathieu was small.
+
+  *Week of the 12th.* Bread, thirty sous. A new thimble, two sous, since mine is worn through at the top. The sheet: *Be civil at the market.* I was. The woman at the cheese-stall asked after Mathelin's eyes, and I said they were no worse.
+
+  *Week of the 19th.* Bread, thirty sous. Oil, four sous. The loom: the Board's blue, forty ells, again, and the same blue as ever. The sheet: *Wash the floor on Saturday.* Washed. Mathelin sat by the stove with the muffler across his knees and said it was a good grey.
+
+  *Week of the 26th.* Bread, thirty sous. Honey, against coughs, though nobody has one. The sheet: *Rise at six. The Board thanks the house.* Thanked. The week's money: two livres, five sous. One sou over, in the jar; two in the jar now, with last week's.
+
+  *Week of the 3rd December.* Bread for two now, thirty sous.
+
+  The sheet: *Wash the floor on Saturday. Mend what is torn on Wednesday.* Washed. Mended.
+
+  Mathieu came with his little girl. She asked for my soup.
+
+  The sheets never gave a receipt for it. So, once, as my mother said it:
+
+  *A handful of leeks, and the end of the bacon. Water to cover. Let it go until it smells right.*
+
+  *Then taste it. If it wants more, give it more.*
+
+  The little one had two bowls. Nobody objected.
+
+  The loom: the Board's blue, forty ells. Mathelin's eyes are going; I wind for him.
+
+  *Week of the 10th.* Bread, thirty sous. An orange for the little one.
+
+  The sheet: *Be civil at the market. The Board thanks the house.* Thanked.
+
+  The week's money: two livres, six sous. One sou over, in the jar.

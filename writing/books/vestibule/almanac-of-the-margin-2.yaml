@@ -1,0 +1,99 @@
+schema: 2
+id: almanac-of-the-margin-2
+kind: book
+status: draft
+review: [egyptian-reader, armenian-reader]
+title: "The Almanac of the Margin, Part II"
+spine: "ALMANAC · II"
+author: "the house, entered by the keepers in turn"
+date: { year: null, display: "the Margin, kept through many keepings" }
+
+stratum: 0
+class: 0
+division: 0
+mark: ALM
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [19, 12.5, 2.2]
+  mass_kg: 0.4
+  binding: "half-binding in faded wheat-coloured cloth over paper boards, a shade paler than Part I; the part numeral stamped in blind on a square of darker cloth at the head of the spine, and the house’s open-hand watermark in the lower margin of every leaf"
+  cover: "A plain octavo half-bound in wheat-coloured cloth, a shade paler than its fellow, like straw a summer older. Oatmeal paper sides with a faint ring where a lamp once stood on it. At the head of the spine, a small square of darker cloth with a Roman II pressed into it in blind. A small paper label lower on the spine, in faded brown ink: ALMANAC."
+  condition: worn
+  colour: "pale wheat"
+
+length: excerpt
+yield: { read: 2, shelve: 1 }
+set: { id: almanac-of-the-margin, index: 2, of: 3 }
+room: vestibule
+tells: [imprint-checks]
+
+text: |
+  *Of the day, and the hours of the lamps.* The house has no sun and keeps days regardless. The light comes up in every window at once, from no quarter, and goes down the same way. Keepers have named the parts of it for their own convenience. The house has not objected.
+
+  **Dawn.** The windows grey first at their edges, then all over, the way a sheet of paper greys when a lamp is brought slowly near it. The Drop is often quiet in the hour before, and busy just after, as if the night’s losses came in all together.
+
+  *Corrected, in the Second Keeping, by the reckoning of the Nile.* At dawn I pour water before the shelves of the first bay. The light comes up while the water is still dark on the stone, and when the stone is dry it is day. It is a good measure, and costs only water.
+
+  ---
+
+  **Day.** An even light, enough to read by at any window. It brightens until about the middle of the day and then, very slowly, thinks better of it. Keepers who work by the windows lose count of the hours. Keepers who work by clocks lose count of the windows.
+
+  *Corrected, in the Ninth Keeping.* Day light at the circulation desk: 340 lux at its height, falling two per cent an hour thereafter. The house has no noon, so I have assigned one: the hour of greatest light, measured. It falls within four minutes of the same clock-hour daily. Noon exists. Noted.
+
+  **Dusk.** Long and slow. The windows go the colour of weak tea, then of strong. This is the lamp hour. A keeper who waits for the dark to light them will stand a long while with a taper, and the books will go sullen first.
+
+  ---
+
+  *Corrected, in the Eleventh Keeping, house-year 1.* ~~There is no dusk here.~~ Chose one: lamps lit at the eighth hour by the clock on the landing.
+
+  *Corrected, house-year 3.* There is a dusk. It is only very slow, and I was looking at the lamp and not the window. Struck the line above and left it legible, as this book asks. Lamps still lit at the eighth hour. It suits them.
+
+  **Night.** The windows go grey-dark, never black: the dark of paper in a closed book. The Drop comes at all hours, loudest after midnight, when the hall is quiet enough to hear the hopper lid lift. The house is good company at night. It ticks and settles like a cooling stove, meaning nothing by it.
+
+  ---
+
+  **The lamp hours, as kept.** Lamps lit, by the clock: in winter at the sixth hour, in spring at the seventh, in summer at the ninth, in autumn at the seventh. Lamps put out when the last reader goes up to bed.
+
+  *Corrected, in the Tenth Keeping.* Lamps put out: never, in my keeping. A lamp put out is a lamp that must be lit again, and the matches are in the chest with the bad hinge, or the one under it. The house has not burned down, so I take it the house agrees!
+
+  *A note at the foot of the leaf, in the Eighth Keeping.* The clocks follow the light; the light does not follow the clocks. I set them each dawn, as at home they are set by the first bell, and by dusk they are a little wrong, the way a man far from home is a little wrong all day without knowing where. I set them again. They do not mind it.
+
+  ---
+
+  **The clocks of the house.** The house keeps nine clocks, and no two of them agree. The great one in the hall runs slow, the one on the landing runs fast, and the one in the Bindery stopped long ago at a quarter to something. Keepers take their hour from whichever they trust and quarrel mildly with the rest. No keeper is known to have been late for anything, there being nothing to be late for.
+
+  *Corrected, in the Third Keeping.* I class by the hour, three rolls to the hour, and I set my work by a water-clock of my own making, which I keep on my table because it errs always in the same direction, which is a kind of honesty. The clocks of the hall err as weather does. A keeper who must be exact should prefer a steady fault to a fitful virtue. By my water-clock I have classed six hundred rolls this month; by the hall’s I should have classed five hundred and ninety, which is the clocks’ affair and not the rolls’.
+
+  **The windows.** They grey and brighten in no fixed order from one day to the next, so the keepers have fixed an order for them: the first bay’s window is called first, and the last bay’s, last. A reader who says “the first window has gone” means dusk, whichever window it is. The custom saves argument. It is a little hard on the windows, which have never been consulted.
+
+  *Corrected, in the Fourth Keeping.* Paste dries by the light and not by the clock. A joint pressed at dawn is fit to open by the middle of the day, and one pressed at dusk wants the whole night and a little of the morning. I keep a slate by the press and write on it the colour of the window as well as the hour, and the slate has never once been wrong. My sand-glass has been wrong several times a week.
+
+  ---
+
+  **The Drop, by the hour.** The hopper lifts at all hours, but not equally. The thin hours are the middle of the day, when a keeper may work through a whole shelf with only the ticking of the house for company. The thick ones are the first hour after dawn and the hours after midnight, when the hall is quietest. A keeper who sits by the hopper at these times will be thanked, though not by anyone who can be found.
+
+  *Corrected, in the Ninth Keeping.* Arrivals counted over three hundred days, by the hour: the greatest number falls in the hours after midnight, the least in the middle of the day. The ratio is nearly three to one. The Drop therefore has a rhythm, and I am prepared to call it a tide. I decline to say what the moon is.
+
+  **Of lamps and oil.** The lamps burn a clear lamp oil, kept in stone jars in a cupboard by the desk, and a lamp lit at dusk will burn until the last reader goes up. The wicks want trimming every third night and the glass wiping every other. A keeper who skips the glass will find the lamp sullen and the room dim, and will blame the weather, which is a poor excuse in a house where the weather is paper.
+
+  *Corrected, in the Fifth Keeping.* Trim the wick square and not to a point, as a copyist cuts his reed. A pointed wick gives a bright flame for an hour and a guttering one after. I have trimmed each lamp of the long reading room so, at the lighting hour, and have never yet been asked to do it twice in a night. The lamps of Cairo were trimmed in the same manner, and the oil there was dearer.
+
+  ---
+
+  **Of the hour before dawn.** The windows grey slowly, and before they grey there is a pause: a long still hour in which they are neither dark nor light. The keepers call it the grey hour, with no great invention. Little arrives at the Drop in it. It is the best hour of the whole house for a quiet cough, a cold cup of tea and a page of the ledger.
+
+  *Corrected, in the Eighth Keeping.* The pause is forty minutes, or near it, by the chronometer in my room, which I have checked against no other. It was thirty-eight on the coldest morning and forty-three on the dullest. I have noted this and made nothing of it. A clockmaker may be allowed one figure he does not pursue.
+
+  **Of the day’s end.** The keeper’s last rounds are three: the Drop, the stoves, the ledger. The lamps are left low in the long rooms, and the hopper lid is left unlatched, so that the night’s arrivals may come in without a keeper to let them. Then the keeper goes up. After that the house is its own for the night.
+
+  *Corrected, in the Tenth Keeping.* Four rounds: the Drop, the stoves, the ledger, and the biscuit tin. The tin is the one that matters, a fourth round being the only one a keeper does gladly. I have heard it said that a good keeper goes up on an empty stomach, to be sharp for the morning. A thing like that is said by those who do not keep a biscuit tin!
+
+  ---
+
+  *A note at the foot of the leaf, in the Ninth Keeping.* Reading light measured at four stations. The long reading room: 260 lux at its height. The Bindery, by the north window: 410. The landing: 180. The stair is not worth the measuring. I have asked, in this book, for more light on the stair, and have had no answer, which is usual.
+
+  **Of keeping days.** A keeper keeps the day by three things: the light, the Drop and the ledger. Of these the light is the most dependable and the ledger the least, since it is kept by a keeper. The house-year is counted by the turning of the register’s page, and no keeper’s year agrees with another’s. Hence this almanac, which has all their years in it and settles nothing.
+
+  *Corrected, in the Eleventh Keeping, house-year 7.* Day by the landing clock: fair. Dawn, with a grey hour of forty minutes, as the Eighth entered it, and it was so. Lamps lit at the eighth hour, as entered. The Drop in the night: twelve. I have gone through this part from its beginning and altered nothing in it, and it was not for want of reading.

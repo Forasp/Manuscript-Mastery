@@ -1,0 +1,59 @@
+schema: 2
+id: tablet-books-for-the-imperial-posts
+kind: book
+status: draft
+title: "On the Making of Tablet-Books for the Imperial Posts"
+title_original: "De tabulis ceratis cursus publici conficiendis"
+spine: "DE TABULIS CURSUS PUBLICI"
+author: "Gaius Fulvius Marcellinus, of the Office of the Posts"
+date: { year: 1310, display: "Ravenna, 1310 (the 2063rd year from the founding of the City)" }
+
+stratum: 2
+divergence: { year: 476, point: "Romulus Augustulus is not deposed, and the Western Empire endures." }
+class: 6
+division: 78
+mark: FUL
+form: c
+
+language: latin
+physical:
+  dimensions_cm: [18, 14, 7]
+  mass_kg: 1.1
+  binding: "each volume a tablet-book of thin boxwood leaves in its own fitted beechwood case, each leaf recessed and filled with dark wax and hinged with red leather thongs; the volume number branded on the outer leaf"
+  cover: "A pale beechwood case with a sliding lid, branded with the Office's mark, a running horse inside a ring of small capitals, and beneath it the stamp of the Ravenna tablet-shop. Inside lies a small book of honey-coloured boxwood, its leaves hinged with knotted red leather thongs. Open it and each leaf is a shallow tray of near-black wax, smooth and faintly scored where writing has been rubbed out. The volume number is branded on its outer leaf."
+  condition: sound
+  colour: "boxwood and black wax"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: bindery
+tells: [imprint-wrong]
+
+text: |
+  *To the masters of the tablet-shops of the Posts at Ravenna, Milan, Treves and Londinium, greeting, in the eleventh year of our lord Romulus the Seventh.*
+
+  Paper remembers. That is its fault. A courier’s tablet must forget at the warming of a thumb, so that what was written at Milan is not still written at Ravenna for the wrong eyes. Wax: three parts beeswax, one part pine resin, soot to darken. The Office has used it for thirteen hundred years.
+
+  Of the leaves. Boxwood only, seasoned four winters, cut no thicker than a fingernail, with a rim left standing round each face so that the wax of one leaf never touches the next. Hinge them with red leather through two holes, never with wire: the frost at the Alpine stations makes wire brittle, and a book that falls apart on the pass has said everything at once.
+
+  Of the stylus. Iron, pointed at one end for writing and flat at the other for rubbing out, the flat end warmed at the lamp. A courier who loses his stylus is given another and docked a day’s pay. A courier who loses his tablet is questioned.
+
+  Every few years a prefect asks why the Posts still carry wax, when the mills at Fabriano sell paper for half the price. The answer is the Office’s own archive at Ravenna, which holds no dispatch older than its last rider. That is the point of it.
+
+  On the Danube stations the wax hardens in the cold and will not take the point, and riders carry the book inside the tunic, against the skin. It is said in the Office that you can tell a frontier man by a square of warm wax on his chest, and by the habit of touching it as he talks.
+
+  Of the number of leaves. A courier’s book is of five leaves and no more: the first for the order, the second and third for the answer, the fourth for the stations passed, and the fifth, left blank, for whatever the road may add. A courier who fills his fifth leaf has had a bad journey. The prefect at Treves has asked for seven; the Office has replied that a book of seven leaves is a bookkeeper’s, and not a courier’s.
+
+  Of the cord and the seal. The book is closed with a cord of flax drawn twice round and through the two holes in the cover, and sealed with the Office’s lead at the knot. The seal is the stamp of the station that sent it, and is broken only by the station that receives. A seal found broken on the road is reported at the next mansio, with the name of the man in whose hands the book was last seen, and the weather.
+
+  Of the case. Each book travels in a satchel of oiled leather lined with felt, with a flap that buttons over. The felt must be kept dry: wet felt in a winter at Londinium holds the cold against the wax for a whole day, and the wax will not take the point. The shops are asked to send to Ravenna each autumn a count of the satchels they have worn out, which the Office reads before it reads anything else.
+
+  Of the Alpine stations. At the pass above Susa the keeper is a courier who has retired, and who cannot read, and who has handled more tablets than any scribe in Milan. He will not accept a book from a rider he does not know, and will not say why, and has not once been wrong. The Office has proposed to make him a clerk. He has answered, through a muleteer, that he is one already.
+
+  Of the pay. A courier is paid by the stage and not by the mile, at a rate the Office has not changed in ninety years, and which the couriers have never been known to dispute aloud. A courier who delivers his book with the seal whole and the wax unmarked is paid a day’s pay besides. The couriers call it the clean day, and have been seen to take a long road round to earn one.
+
+  Of Londinium. The master of the shop there writes that the wax is soft in summer, that the riders to the northern wall carry their books in a cloth wetted in the river, and that he begs leave to alter the wax for the north. The Office declines. The wax is the Office’s, as it has been for thirteen centuries. The riders may do what they like with the water.
+
+  Of the wearing out of a book. A book of five leaves, with fair use, serves a courier for four seasons and is then returned to the shop, where it is warmed, scraped and laid again, and sent out to some other man. The Office has never inquired how many roads a single tablet has carried. It is enough that each rider supposes his own to be new.
+
+  What the wax forgets, the courier is trusted to remember for the length of one road, and then to forget too. The Empire has never asked more of either, and has stood on it.

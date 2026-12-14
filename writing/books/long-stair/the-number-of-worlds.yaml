@@ -1,0 +1,58 @@
+schema: 2
+id: the-number-of-worlds
+kind: book
+status: draft
+title: "The Number of Worlds (Rev. 2)"
+spine: "THE NUMBER OF WORLDS · REV. 2"
+author: "Institute of Plural Studies"
+date: { year: 2188, display: "Institute of Plural Studies, The Hague, 2188" }
+
+stratum: 3
+divergence: { year: 2049, point: "Dreams are admitted as evidence before the courts at The Hague, and the counting of other worlds becomes a licensed science." }
+class: 1
+division: 10
+mark: NUM
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [24, 17, 0.4]
+  mass_kg: 0.08
+  binding: "a single folded sheet of light-holding pearl film, creased into a booklet of eight leaves and held by one brushed-steel staple that has never rusted"
+  cover: "A matte pearl-grey cover with a faint cobalt shimmer that moves when the book is tilted. Small, clean sans-serif lettering at the top: THE NUMBER OF WORLDS — REV. 2 — INSTITUTE OF PLURAL STUDIES. Below, a ring of tiny dots printed in a circle, some glowing soft cobalt and some dark; the lit dots are never quite the same ones twice."
+  condition: sound
+  colour: "pearl grey"
+
+length: excerpt
+yield: { read: 2, shelve: 1 }
+room: long-stair
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  *Rev. 2. Supersedes Rev. 1, which is withdrawn.*
+
+  The question of how many worlds there are is older than the Institute, and the Institute has not settled it. This revision sets out what can be said.
+
+  A world is counted when it can be shown to have left a trace: a dream entered in evidence, a variant reading, a book in a hand nobody here has written. By that measure the Institute’s register holds four hundred and twelve worlds, or four hundred and eleven; the figure is under review.
+
+  But a register counts traces, not worlds. A world that has left no trace has not been shown not to exist. It has only been shown to be quiet.
+
+  Three objections have been raised to the register, and each deserves a reply. The first is that a trace may be forged. This is so, and the Institute keeps examiners of variant readings for the purpose. But a forged trace of a world is still a trace of something, namely of the forger, who must have imagined it from somewhere.
+
+  The second objection is that the register counts twice. A world dreamed by two sleepers on opposite coasts is entered twice until a committee has met, and then it is entered once, and the committee is entered under Administrative Costs. The figure of four hundred and twelve has been through this procedure nineteen times. On two of them it was four hundred and eleven.
+
+  The third objection is that a trace belongs to the finder and not to the world. A variant reading, it is said, shows only that a scribe was tired. The Institute replies that a tired scribe is also a trace, and that it has not yet received a variant reading from a rested one.
+
+  It is customary in an essay of this kind to ask what a world is. The Institute prefers to ask what a world is for. A single world is a fact, and two make an argument, and the register is kept for the sake of the argument. This is why differences are recorded before likenesses, and why a visitor who asks which world is best is referred to the Complaints Office.
+
+  The Institute is asked, chiefly by schoolchildren, whether the other worlds are better. It replies, as it is required to, that the register measures plurality and not merit. As a courtesy to the children it adds that the other worlds are, on the evidence of the traces, about as untidy as this one.
+
+  A word on method. The examiners work in pairs, one to read a trace and one to doubt it, and the pairs are exchanged every spring so that neither partner grows used to the answer. In the opinion of the Institute this is the whole of its science, and the remainder is stationery.
+
+  Nothing in this revision should be taken as a claim about any single world on the register. A trace is a door left ajar, and the Institute’s practice has been to note the door, describe the draught and leave the room alone. The reader who wishes to go in is reminded that the register is not an invitation.
+
+  We conclude, with the caution proper to a revision, that the number of worlds is more than one.
+variants:
+  - paragraph: 12
+    text: |
+      We conclude, with the caution proper to a revision, that the number of worlds is exactly as many as are remembered.

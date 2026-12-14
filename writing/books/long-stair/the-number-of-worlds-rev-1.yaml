@@ -1,0 +1,57 @@
+schema: 2
+id: the-number-of-worlds-rev-1
+kind: book
+status: draft
+title: "The Number of Worlds (Rev. 1)"
+spine: "THE NUMBER OF WORLDS · REV. 1"
+author: "Institute of Plural Studies"
+date: { year: 2181, display: "Institute of Plural Studies, The Hague, 2181" }
+
+stratum: 3
+divergence: { year: 2049, point: "Dreams are admitted as evidence before the courts at The Hague, and the counting of other worlds becomes a licensed science." }
+class: 1
+division: 10
+mark: NUM
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [24, 17, 0.4]
+  mass_kg: 0.08
+  binding: "a stiff booklet of laminated charter-card, the Institute’s stock in its first year, before it printed on light-film: eight leaves folded once and pinned with a brass split-pin; WITHDRAWN printed across the cover in red; the plate at the head of the spine reads 1"
+  cover: "A stiff, glossy card cover in pale primrose yellow, the lamination lifting a little at one corner and the print beneath it faintly sharper than print should be. Small, clean sans-serif lettering at the top: THE NUMBER OF WORLDS — REV. 1 — INSTITUTE OF PLURAL STUDIES. Below it a single printed dot in black, alone where Rev. 2 has its ring. Across the whole cover, at a slant, the word WITHDRAWN in a red stamp, a little crooked, as if done in a hurry."
+  condition: sound
+  colour: "primrose yellow"
+
+length: excerpt
+yield: { read: 1, shelve: 1 }
+room: long-stair
+tells: [anachronistic-material, text-rearranges]
+rewrite_of: the-number-of-worlds
+
+text: |
+  *Rev. 1. The Institute’s first answer, issued in the year of its charter.* The question of how many worlds there are is older than the Institute. The Institute was chartered to settle it, and this paper settles it.
+
+  We have examined every trace in the register: dreams in evidence, variant readings, hands nobody here has written. There are thirty-one, or thirty; one is under review. Each is explained without a second world. A dream is ours. A variant is a copyist’s. A strange hand is one we have not met.
+
+  A trace explained is a trace returned to this world, and nothing has been left over. A world that leaves nothing over has not been shown to be quiet. It has been shown to be unnecessary.
+
+  *On the dreams.* The eleven dreams in the register were entered in evidence at The Hague, in the ordinary way, by the dreamers. The Institute has sat with each of them. Nine are about the dreamer’s own house, in which, as every dreamer knows, rooms are readily added. One concerns a river that was on no map, and has since been found on a map. The eleventh is about a staircase, and the dreamer, asked to describe the top of it, could not, which the Institute takes as a confession.
+
+  *On the variant readings.* A variant is a place where two copies of one text differ, and the register holds ten. The Institute has examined every one. Seven are a copyist’s slip, two are a printer’s slip, and one is the same slip made twice, which is a copyist’s habit. None required a second author, and none required a second world.
+
+  *On the strange hands.* A hand nobody here has written is, on reflection, a hand nobody here has met. The register holds ten. The Institute wrote to the persons concerned, and eight replied, two from addresses in The Hague. Two are dead, and have been entered as having had a bad hand. The Institute asks that this be received in the spirit of the register.
+
+  *On the thirty-first.* One entry is under review: a hand in the margin of a volume at the Peace Palace library, which resembles that of the Institute’s own clerk. The clerk has been spoken to, and denies it. The Institute holds that if he did write it, it is explained, and that if he did not, it is explained by his denial. Either way the count stands at thirty, or thirty-one.
+
+  *On method.* Our method is the oldest of the sciences. When a thing looks strange, ask who made it, and wait for an answer. When the answer comes, the thing is no longer strange. The register has one clerk and a Director, and has not yet waited in vain.
+
+  *On the objection.* It will be said that some traces may in future go unexplained. We reply that the future is long and the Institute is patient. A trace that has not yet been explained is a trace that has not yet been explained, and that is a statement about the afternoon, not about the world. We have noticed that the afternoons are getting shorter, and propose to take on a second clerk.
+
+  *On the licences.* Every fellow of the Institute holds a licence to count worlds, under the law of 2049, renewed each year on payment of a fee. The Institute has now counted one. It proposes, in the interests of accuracy, to renew every licence and count it again annually, in case it has moved. This is not an expense but a safeguard, and will be charged as one.
+
+  We conclude, with the confidence proper to a charter, that the number of worlds is one.
+variants:
+  - paragraph: 11
+    text: |
+      We conclude, with the confidence proper to a charter, that the number of worlds is one, so far.

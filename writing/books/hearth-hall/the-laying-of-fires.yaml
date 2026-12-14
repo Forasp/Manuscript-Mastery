@@ -1,0 +1,70 @@
+schema: 2
+id: the-laying-of-fires
+kind: book
+status: draft
+review: [irish-reader]
+title: "The Laying of Fires"
+spine: "THE LAYING OF FIRES · HEANEY"
+author: "Bridget Heaney, Housekeeper"
+date: { year: 1872, display: "Co. Kilkenny, 1872" }
+
+stratum: 0
+class: 3
+division: 70
+mark: HEA
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [20, 16, 1.8]
+  mass_kg: 0.35
+  binding: "a housekeeper’s manuscript book: black oilcloth over thin boards, the spine re-covered in brown holland; ruled foolscap leaves written in a firm, upright ink hand, with the house’s inventory of grates and fenders pasted inside the front board; the fore-edge grey with handled ash"
+  cover: "A plain black oilcloth notebook, scuffed to the board at every corner, its cloth spine patched with a strip of brown linen sewn on by hand. A paper label in the centre, written in careful copperplate: The Laying of Fires. B. Heaney. 1872. A soft grey bloom of old ash along the lower edge, and one sharp black scorch where a coal once landed on it and was brushed off in time."
+  condition: worn
+  colour: "black"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+teaches: [hearth-hall:hearth-order]
+teaches_at: { "hearth-hall:hearth-order": 5 }
+puzzles: [hearth-hall.lay-the-hearth]
+room: hearth-hall
+tells: [imprint-checks]
+
+text: |
+  # The Laying of Fires
+
+  *Written out fair for whoever has the keys after me, by Bridget Heaney, housekeeper, in the year 1872.*
+
+  There are nineteen fireplaces in this house, and I have had the laying of every one of them for thirty-one years. In all that time the family have never once come down to a cold room. I do not set that down out of pride, or not only. A girl who comes after me should know what she is taking on.
+
+  A fire is laid in an order, and the order is the whole of it. Any fool can light a fire. A fire laid right very nearly lights itself. A fire laid wrong will sulk and smoke and go out the minute your back is turned, and you will be on your knees at it with the bellows when you should be at the linen. So:
+
+  ---
+
+  **First, the ash.** Rake it back. Do not clear the grate. Leave a good bed of yesterday’s ash at the back and under, for the ash holds the heat and keeps the draught honest, and a fire laid on bare iron burns cold underneath. Riddle out the cinders and keep them for the range.
+
+  **Second, the kindling, in a cross.** Lay your sticks one way and then across the other, like a gate laid flat on a gate, so the air can come up through them. Bog deal is best, for it is full of its own resin and catches like a match. Dry furze will do. Newspaper only if you must, and never the family’s.
+
+  **Third, the turf, on the cross.** Not under it, and not beside it. Three sods or four, stood up on the cross and leant in together like men at a fair, with room between them for the flame to climb. Dry turf from the top of the rick, never the bottom.
+
+  **Fourth, the log.** One good piece of beech across the top of all, to take the fire when the turf has given it, and hold it till night.
+
+  **And only then the flame.** Put your light to the kindling at the front, low down, and leave it be.
+
+  ---
+
+  I have seen girls put the log in first, because it is the biggest and they think the biggest goes first. I have seen them light the turf and pile the sticks on after, as if a fire were a stew. It will not do. A fire is built from the bottom like a house, and you do not put the roof on before the walls are up.
+
+  The kitchen fire in this house has not gone out since the spring after the Big Wind. Every night it is raked: the live sods drawn together and covered over with their own ash, so that in the morning there is red under the grey, and whoever comes down first has only to open it and feed it. Mrs Comerford, who had the keys before me, raked it so, and her mother before her. I will not be the one that lets it go out, and neither, I hope, will you.
+
+  ---
+
+  One thing more. When the fire is laid right and lit, sit back on your heels a moment and watch it take. Nobody will thank you for a fire. They only notice the cold. But the room knows, and so do you.
+marginalia:
+  - hand: green
+    after_paragraph: 9
+    text: "Rake it back, don’t sweep it out. This hearth sulks without its ash."
+  - hand: flett
+    after_paragraph: 12
+    text: "Laid it Heaney’s way at every dusk, whether the hall needed it or not. From the kitchen door a lit hearth looks like somebody home. I liked to think you could see it."

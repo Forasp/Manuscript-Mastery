@@ -1,0 +1,71 @@
+schema: 2
+id: of-the-faults-of-copyists
+kind: book
+status: draft
+title: "Of the Faults of Copyists, with a Table of Them, for Young Editors"
+title_original: "Von den Fehlern der Abschreiber, nebst einer Tafel derselben, für junge Herausgeber"
+spine: "LUTZ · VON DEN FEHLERN"
+author: "Friedrich Lutz, Privatdozent at Göttingen"
+date: { year: 1834, display: "Göttingen, 1834" }
+
+stratum: 0
+class: 4
+division: 45
+mark: LUT
+form: ""
+
+language: german
+physical:
+  dimensions_cm: [21, 13, 2.5]
+  mass_kg: 0.4
+  binding: "four octavos in slate-grey paper boards with a brown calf back, a folding table of faults at the front of each, its creases worn soft; LUTZ · VON DEN FEHLERN on the spine, the part numeral in roman on a plate at the head"
+  cover: "Plain slate-grey paper boards, a little scuffed and furred at the corners, with a narrow back of smooth brown calf carrying the title in small gilt Gothic letters: LUTZ · VON DEN FEHLERN. A folded sheet is bound in at the front, larger than the page, and its folds have been opened so often that the paper has gone soft as cloth along the creases. A student’s ticks, scored with a thumbnail, run down the folded table’s first column."
+  condition: worn
+  colour: "slate grey and brown"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: scriptorium
+tells: [imprint-checks]
+
+text: |
+  *To the young editor.* You will never see your author’s hand. You will see what a copyist made of a copyist who copied a copyist, at the end of a long day, by a poor window, in a cold room. Your business is to know how such men go wrong, so that you can walk back along their errors to what was written first.
+
+  Fault the first, the eye’s leap. Two lines end alike; the copyist finishes the first, looks back at his exemplar, and his eye falls on the second ending. Everything between is gone, and he never knew. Look for it wherever a sentence makes sense but says less than it should. Copyists are not careless. They are tired, which is worse.
+
+  Fault the second, the word written twice. The copyist looks away to dip his pen, looks back a syllable too early, and begins again what he has just finished. This one is easy to find and easy to mend, and the student who finds it will be very pleased with himself. Let him be. He will need the pleasure later.
+
+  Fault the third is its opposite: of two like syllables side by side, only one is written. The second seemed to the eye to be the first, already done. It is harder to see, because what is missing does not stand out. Read the line aloud, slowly, and listen for the stumble.
+
+  Fault the fourth belongs to the dictation room, where one man reads and many write. Here the errors are of the ear. A word is written as it sounded, or as it sounded in the writer’s own country, or as it sounded on the day the reader had a cold. A whole family of manuscripts may share a reader’s cold.
+
+  Fault the fifth, the letters that a tired eye confuses, which differ with the script. In the old capitals, the round letters run together: C, G, O and E. In the small hand, the short strokes of *i*, *n*, *m* and *u* become a row of fence-posts, and the copyist counts them wrong. In Greek capitals, mind the triangles.
+
+  Fault the sixth, and the worst: the clever copyist. He finds a passage he does not understand, decides it must be wrong, and puts it right. The other faults lose words. This one adds sense, and sense is the hardest thing in the world to take out again.
+
+  A lesser fault, the transposition. Two letters, or two words, change places, and the copyist, having written them so, reads them so ever after. It is the fault of a quick hand and of a language with free word order, such as Latin, where a sentence may be turned about on its axis and still seem to mean something. Test it by putting the words back where the grammar wants them, and see whether the sentence is better pleased.
+
+  A lesser fault, the abbreviation. The old scribes wrote small to save the skin: a stroke over a letter for a lost *m*, a hook for *-us*, a little flourish for *-er*. A later copyist who did not know the scribe’s habits expanded each mark by guess, and a guess made from a stroke that stood for three things gives three different words in three different copies. Learn the abbreviations of every century you work in. They are the grammar of the tired.
+
+  A lesser fault, the copyist’s own country. He spells as he was taught and as his neighbours speak, so that a Saxon copyist will write a Bavarian text in Saxon, and by the time it has passed through three towns it speaks all their dialects at once. This is an error not of the eye or of the ear but of home. It is a kind one, and it tells you, to a day’s ride, where the copy was made.
+
+  A lesser fault, the last leaf. The copyist is fresh in the first quire and weary in the last, and the book shows it: the early leaves are written fair and with all their lines, and in the last the lines are shorter, the leaps more frequent, and the corrections left undone. A reading that is bad only in the final quires is likely the copyist’s weariness. A reading that is bad throughout is likely his exemplar’s. Learn to tell the quire from the book.
+
+  The Table at the front of each Part sets out these faults in columns, with the signs by which each may be known, and a blank column for the student’s own examples. I ask my students to fill the blank column themselves. By the end of the semester it is the most useful part of the Table.
+
+  I give my students a sentence of my own making, and ask them to copy it badly in each of the ways above: *The miller sold the barley to the brewer, and the brewer sold the beer to the miller.* Taking the eye’s leap from the first *the brewer* to the second, they write *The miller sold the barley to the brewer sold the beer to the miller*, which is nonsense, though a clever copyist, as we have seen, may make it sense by adding a comma. A student who can do this on purpose will recognise it by accident. I commend the exercise, and the beer.
+
+  Now the use of all this. If two manuscripts lack the same line, at the same place, by the same leap of the eye, they did not each leap there by chance. They had one parent, which leapt first, and they inherited its fault, as children inherit a nose. Shared faults are a family likeness.
+
+  Gather the families, and the families of families, and you may draw a tree: the copies we have at the foot, their lost parents above them, and at the top one copy nobody living has seen, which we know only by the faults it handed down. My students draw these trees on the stove-door in chalk, and the stove is kind enough to wipe them off by morning.
+
+  A caution. Some faults are so easy to make that two copyists may make them separately, at the same place, without any common parent. The eye leaps where the lines invite it. The likelier the fault, the less it proves. A rare fault shared is worth a dozen common ones.
+
+  A caution on counting. Five copies that all descend from one parent are one witness, and not five, however handsomely they are bound. A student who finds the same reading in every manuscript in the library has found it once. Ask of every copy not how many agree with it but where it came from, and you will find that the crowd was a family.
+
+  Another caution, the copy of two parents. A careful copyist who has two exemplars before him may take the better reading of each, and so his copy belongs to neither family, but sits at the foot of both like a child with the nose of one parent and the temper of the other. The tree grows a bridge there, and your tidy branches are cut across. I draw it on the stove-door with a dotted line, and the stove is not deceived by it.
+
+  Lastly the apparatus, by which I mean the small notes at the foot of your page that say what you read and what you refused. Write down every reading you reject, with the copies that support it, so that the next man may overrule you without searching. An editor who hides his rejected readings has made himself the archetype. He will be right about some of them. Let him.
+
+  We shall not reach the first copy. We shall reach the copy before the oldest we have, if we are careful, and that is further than our fathers went. And be kind to copyists. Every fault in this Table was made by a man who meant to make none. Make your own edition in that spirit. It will be copied too.

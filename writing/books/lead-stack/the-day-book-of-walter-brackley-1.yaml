@@ -1,0 +1,80 @@
+schema: 2
+id: the-day-book-of-walter-brackley-1
+kind: book
+status: draft
+title: "The Day-Book of Walter Brackley, Clerk of the Thoughts at Cambridge, Part I: the 356th Year"
+spine: "BRACKLEY"
+author: "Walter Brackley, clerk of the thoughts"
+date: { year: 1441, display: "Cambridge, in the Survey’s 356th year" }
+
+stratum: 4
+class: 9
+division: 45
+mark: BRA
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [23, 16, 4]
+  mass_kg: 4.5
+  binding: "the first and thinnest of five lead-cased day-books, one to each of Brackley’s years, each a little thicker than the one before because each year held more; oak boards sheathed in sheet lead hammered over the edges, a paper label pasted on the lead with ‘the 356th year’ in Brackley’s own neat hand; this year’s four volumes are four small lead-cased books, stamped BRACKLEY in small square capitals with the set numeral (1.1 to 1.22) punched beside it"
+  cover: "A small lead-cased day-book, dull grey and only a little dented, lying flat on a bare floor with the dust level on it. A square of paper is pasted to the lead, browned at the corners, and on it, in a neat, upright, careful hand: the 356th year. Stamped small in square capitals: BRACKLEY, and beside it a punched numeral."
+  condition: sound
+  colour: "lead grey, white paper"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: immovable
+    trigger: carry
+    ends: counter:levitate
+    note: "A year of a man’s days, and every thought he had in them, entered by the desk beside him."
+yield: { read: 3, shelve: 1 }
+set: { id: the-day-book-of-walter-brackley, index: 1, of: 5 }
+room: lead-stack
+tells: [immovable]
+
+text: |
+  *Monday after Michaelmas.* Came to Cambridge by the Huntingdon road, with my desk, stool and pen on the carrier’s cart, and the carrier entered by the clerk at Girton as we passed. Lodged over Thomas the cordwainer by the Great Bridge. Simon Landbeach has the desk beside mine. He has already begun on me.
+
+  *Tuesday.* Thomas’s shop smells of wet leather and tallow, and his awl goes all day under my floor. My room has a window on the river and a good straw mattress. Thomas asked whether I should be entering him. I said no, the town’s clerks have him; I am for the scholars. He seemed a little sorry.
+
+  *Wednesday.* To the schools at six with our desks on our backs. Simon and I set them at the back of the lecture-room, under the window, beside two clerks of the thoughts from Ely. The master read on the Physics for two hours. Entered forty-odd scholars. Their thoughts were, in the main and in this order: dinner; the cold; the master’s voice; dinner.
+
+  *Thursday. Friday.* The same, and colder. One scholar thought about his sister’s wedding for the whole of the second hour, the bride-ale and the cake and the uncle who fell in the pond, and was happy, and I was glad to enter it. Simon entered me being glad. He writes a small quick hand and never looks up.
+
+  *The Saturday.* Market day. Thomas took me to the stalls by the Market and showed me where to buy a pen-knife and a penny’s worth of sand. A woman sold apples from a basket and thought about the price of apples, and a boy beside her thought about the apples themselves, which is to say, how many he could take. The town’s clerk entered both, and the boy’s hand, and the woman’s eye on it.
+
+  *The Sunday.* No lectures. Walked by the river toward Chesterton with Simon, his desk under his arm, for he enters me on Sundays as on any day. The Cam is narrow and brown and goes slowly. Boatmen poling turves up from the fens. Simon says it ran quicker when he came, six years since. I cannot tell. I have only seen it slow.
+
+  *The second Monday.* The master read on the Ethics, and the scholars at the back thought about their feet, which were cold, and about the brazier at the front of the room, which was not. I entered a great deal of cold. A scholar from Norfolk wrapped his gown round his knees. His thought was of Norfolk, where he said the winters were wetter and the beds warmer, and I entered both.
+
+  *St Denis.* Rain all day, and my paper damp in the bag, so that the leaves curled at the corners like old toast. Thomas’s wife put them on a rack by her fire and turned them as one turns bread, and entered nothing, not being a clerk. Simon entered the rack, the fire, the leaves, and me watching her do it. The fire was warm, and so was she.
+
+  *Week after St Luke.* Saw the ground being cleared by the river for the king’s new college, and a great many carts in the mud. The town’s clerks sat at their desks among the carts, entering each cart and each carter and what each carter thought, which was chiefly the mud. Their full volumes go down to the ledger-house by the Market on rollers, slowly.
+
+  *The Saturday after.* Went with Simon to see the ledger-house by the Market, where the town’s full volumes go. A great barn of a place, thatched, with a warden at the door who entered us in and out. The volumes lie in rows on the floor with a lane between, and the floor sounds a little hollow where you walk. A cat sleeps on the first volume in the second row, and is entered there.
+
+  *All Saints. The days after.* Let into a college library to enter the scholars at their reading. The books there are chained to the desks, which made me smile, for nothing of ours would need a chain to keep it. One scholar sat with his eyes shut over his Boethius, which the librarian took for study. He was thinking of a girl at the Market. Entered, and the eyes.
+
+  *All Souls.* The bells were rung from morning till noon, and the scholars’ thoughts were quiet in the lecture-room, mostly of their dead, their fathers and mothers and little brothers, and some of them wept. I entered each as gently as I know how, and Simon, entering me, wrote that my pen went slower, which is true. It is a harder day to enter than any other, and the leaves are the heavier for it.
+
+  *Martinmas.* A letter from my mother at Godmanchester. She asks whether I am eating, whether the cordwainer’s wife keeps a clean house, and whether the scholars think anything worth the walk. Wrote back the same night: that I eat, that she does, and that they think chiefly of dinner, which my mother will take as a good sign in young men.
+
+  *St Katherine.* The scholars of a hall by the river kept the feast of their patron with a wheel of pastry, a great round one with a hole in the middle, which they carried round the table and cut with a knife. Their thoughts were of the pastry, and of one another, and of a Latin verse they had been set. I was given a slice, the first in my life that I had eaten while entering, and Simon entered it.
+
+  *Advent, the first week.* Hard cold. Thomas’s wife sends up a hot brick wrapped in flannel each night and will take nothing for it. Her clerk entered the brick, and its warmth, and her coming up the stair with it, and Simon entered me taking it at the door. She has a broad kind face and a cough she will not have seen to.
+
+  *Advent, the third week.* Frost on the river, and boys sliding on it near the bridge. A clerk of the town, a small bald man with a cough, sat at the bank with his desk on his knees and entered every slide, and every boy’s thought of falling, which came in a heap at the end of each. Simon says the ice is the busiest ground of the year to enter. I do not doubt him.
+
+  *The same week.* A mouse in my room, a small brown one, that comes out when I write and sits by the foot of the stool. Thomas’s wife said she would set a trap, and I said she must not, since the mouse was already entered, having been seen by Simon, and it would be a pity to make two entries of what could be one. She laughed. The mouse has not come back, but the entry has.
+
+  *St Thomas’s day.* A master of grammar asked to see what I have entered of him. I said I could not show it; it goes to the ledger-house and on to Westminster in its turn. He said in that case he would think something worth the carriage, and did, with his brow drawn down, for as long as it takes to walk the Great Bridge. Entered, with the brow.
+
+  *Christmas Eve.* The boys of the parish went round the town with a wassail bowl and sang at every door, and were entered at ours by Thomas’s wife’s clerk, and again by Simon, with their thoughts, which were all of the bowl. I gave them a farthing apiece, which I enter here myself, Simon being gone to his supper. They sang the second verse a third higher than the first.
+
+  *Christmas.* The schools empty. The scholars go home, and their thoughts go with them, to be entered by other clerks in other shires. Simon and I ate a goose with Thomas and his wife, Simon’s desk at the end of the table. Thomas asked him what I weigh in his ledgers by now. A fair amount, Simon said, for a new man. Thomas laughed.
+
+  *The Holy Innocents.* Walked with Simon along the river to Chesterton again, in a hard clear frost, and neither of us said much. He carries his desk under his arm with the strap of it worn pale at the shoulder, as mine is becoming. At the village he bought me a cup of ale and entered himself buying it, and then entered me, accepting it, which I said was not necessary. He said it was.
+
+  *The year’s end.* My volumes of the scholars filled and rolled down Thomas’s stair on a plank, Thomas holding the street door. Simon’s volumes of me are thicker than mine of all the scholars together. He says that is usual in a first year: a new man thinks about everything. The fourth stair creaks now when I go up. It did not at Michaelmas.

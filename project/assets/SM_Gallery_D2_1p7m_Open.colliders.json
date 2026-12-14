@@ -1,0 +1,29 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_Gallery_D2_1p7m_Open",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.85,
+        0.15,
+        1.02
+      ],
+      "pos": [
+        0.0,
+        -0.15,
+        -1.02
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

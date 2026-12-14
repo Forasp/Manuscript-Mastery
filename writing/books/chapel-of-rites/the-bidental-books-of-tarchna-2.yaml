@@ -1,0 +1,80 @@
+schema: 2
+id: the-bidental-books-of-tarchna-2
+kind: book
+status: draft
+title: "The Bidental-Books of Tarchna, Part 2: the Year the Latins Call 1703"
+spine: "BIDENTAL"
+author: "the fulgurators of the college of haruspices at Tarchna"
+date: { year: 1703, display: "Tarchna, in the year the Latins call 1703" }
+
+stratum: 2
+divergence: { year: -90, point: "The Etruscan cities refuse Rome’s offer of citizenship and keep their league and their tongue, so Etruscan is still spoken in Tuscany." }
+class: 2
+division: 60
+mark: BID
+form: ""
+
+language: etruscan
+physical:
+  dimensions_cm: [24, 12, 1.8]
+  mass_kg: 0.35
+  binding: "the second of three narrow books in boards of brown chestnut, sewn to open from the right as the script runs, a single bronze stud at the head of each board; the strokes entered in a small upright hand, each house of the sky marked in red; BIDENTAL in black on the spine, and the volume numeral (2.1 to 2.20) in arabic on a small plate at the head of the spine"
+  cover: "A narrow book in boards of oiled chestnut, a little darker than its fellow, the grain running up the board like rain down a window, one round bronze stud at the head of the front board. A water-ring on the back board where a wet cup was set down on it. Scratched small near the foot, right to left, a circle cut into sixteen, with two wedges filled in red, one of them carefully and one in a hurry."
+  condition: sound
+  colour: "chestnut brown"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-bidental-books-of-tarchna, index: 2, of: 3 }
+room: chapel-of-rites
+tells: [imprint-wrong]
+
+text: |
+  *The register of the strokes of the year the Latins call 1703, kept by the college of the fulgurators at Tarchna for the southern cities of the League.* A wet year, and a loud one. The runners have worn out their sandals, and the college has asked the council of Tarchna for a mule, which the council has entered for discussion.
+
+  In Velcitna, a bolt on the north gate-tower of Velzna, from the first house, which is friendly but only just. It took the corner off one merlon and threw it into the street, where it hurt nobody and blocked a cart. Velzna sent to Tarchna for a reading and not to its own haruspices, which the college has entered with satisfaction.
+
+  A tower cannot be walled. The merlon and the scorched stones were carried down and buried at the tower’s foot, in a walled place against the city wall, with a two-toothed ewe. Read as counsel to the gate-wardens of Velzna, who had let the north gate stand open at night. They say it was for the cart.
+
+  The carter whose cart was blocked by the merlon came to the college by the next runner and asked who should pay for his lost morning. The college answered that a bolt of the first house is Tinia’s and not the college’s, and that a stroke of the sky is not a debt that a carter may collect. The carter said he did not want the sky’s money, only the gate-wardens’. The college has forwarded his letter to the gate-wardens, and has entered that it does so without expectation.
+
+  ---
+
+  In Apirase, a bolt into a holm oak on the hills of Tolfa, from the tenth house, in the west. Reported by the charcoal-burners, who wished to know whether a struck oak may be burned. It may not. The oak was walled where it stood, with its scorch running down it like a seam, and the charcoal-burners asked to cut elsewhere.
+
+  In Ampile, a bolt into the mast of a ship lying at anchor in the port below Tarchna, from the twelfth house. The ship was of Caisra; the water was Tarchna’s. Caisra held that a bolt belongs to whoever owns what it struck. Tarchna held that it belongs to the ground beneath. The ground beneath was the sea, and Nethuns was not consulted.
+
+  The college ruled for the mast. It was unstepped and brought ashore and buried on the beach in a bidental, with a ewe, at the cost of the Caisra master, who sailed home under a new mast of Tarchna pine bought in Tarchna, and has written to the council about the price.
+
+  In Ampile also, a bolt into the reed-bed behind the fish-weir at the river mouth, from the eighth house, in the south-east. It fell in standing water among rushes, where there was nothing to wall and nothing to bury, and the fishermen heard it hiss and go quiet. Let lie, as the discipline has it for strokes that fall where no man can set a wall. The fishermen asked whether the fish in the weir might be sold, and the college said that fish are not struck, and that they might.
+
+  In Ampile still, a bolt into the sea off the headland of Gravisca, from the eleventh house, seen by the crew of a Velzna boat and reported by them at some length. It struck the water a long bowshot from the boat and put up a white column. Nethuns’s business, as the register says of all such, and not the college’s. The Velzna master has asked what he owes, and the college has told him: nothing, but a thank-you in whatever way a master of ships thanks the sea would be thought well of.
+
+  ---
+
+  In Acale, a bolt on the roof of the college itself, from the second house, friendly. It moved the ridge-tile a hand to the left. The college read it with great care and some embarrassment, as a bolt of standing, and found that it stands in need of a new roof. The college fined itself a measure of oil and paid the oil to itself.
+
+  The haruspices, unasked, read a liver for the college’s roof and found the gall-bladder swollen on the side of the house. They read this as a sign that the college needs a new roof. They had walked past it in the rain all spring. The college has entered their reading, because it was right, and has asked them not to mention it again.
+
+  The roof was estimated by a tiler of Tarchna at forty measures of oil and the labour of six men for a month, and the college’s treasurer entered the sum on the same day and then looked at it for some time. The fine the college laid on itself, one measure of oil, was collected by the treasurer from the college’s own jar, paid to the college’s own account, and spent by the college on the lamps of the roof-men, who work late. The treasurer has written in the margin that justice has been done and the roof has not.
+
+  How colour is read. A white bolt is read at once. A red bolt is read slowly, as the old books ask, and twice if it fell near a threshing floor. In Traneus a red bolt fell on the threshing floor at the farm of the two cypresses and set the chaff smoking. Read twice, as counsel both times: thresh sooner.
+
+  A runner came in from Celi in the dark with his stick notched for a stroke: a flash in a clear sky from the sixth house, seen at sunset, on the roof of the posting-house. The college sent a man to look at first light. It was the sun on a bronze roof-tile newly laid by a tiler from Caisra, and it had been throwing the sunset down the Velzna road for a month. Entered as no stroke, and the tiler told to lay the next one the other way up.
+
+  ---
+
+  In Hermi, a bolt on the boundary stone between the lands of Tarchna and Caisra, from the seventh house. Both cities sent a ewe. The stone leans a little toward Tarchna, so the bolt was buried on the Tarchna side with Tarchna’s ewe, and Caisra’s ewe was sent home. Caisra has entered this in its own books as a victory.
+
+  The bidental at the boundary stone in Hermi has since been crossed by a goat. Goats do not read the discipline, and the herdsman, who does, drove it out at once and sent to ask the college what is owed. The college ruled that the discipline binds men and not goats, that the wall stands, and that the herdsman is to be thanked for his haste. The goat has not been entered.
+
+  In Celi, a bolt into a vineyard on the Velzna road, on the bronze pot that a farmer had set upon a pole for the birds to fear. The farmer’s children asked that the pot be walled with every honour, and the college could find no reason in the discipline to refuse. The pot now has its own bidental. The farmer charges a copper to see it. Fined.
+
+  In Celi, a few days after the pot, a bolt on the roof of a house where a wedding was being feasted, from the fourth house, friendly. It took a handful of tiles and put out the lamps in the hall, and the feast went on in the dark, which the bridegroom’s father said was the best thing that had happened to it. Read as counsel to the house: the bride’s portion had been argued for a month, and the bolt said, settle it. The portion was settled before the tiles were buried.
+
+  A farmer from beyond Tolfa came in at the end of the season with a scorched ring on his barley stubble, a pace across, which he had found that spring and thought nothing of until his neighbour’s oak was walled. The college read it late, from what the farmer remembered of the winter sky, as a bolt of standing from the ninth house. A bolt read late is a bolt read, though its counsel has gone cold, and the ring was found in time to be walled. The farmer will sow round it.
+
+  The council of Tarchna has replied about the mule. It has entered the request under the heading of roads, and sent it on to the road-wardens, who have entered it under mules and sent it back. The college has framed neither letter. The runners, meanwhile, have asked for a grant of shoe-leather, which the council has also entered.
+
+  Reported to the college this year: fourteen strokes, of which nine are walled and entered above or in the day-book, four fell into the sea or the marsh and were let lie, and one, on reflection, was the miller’s cow again. The register closed in the rain. The mule is still under discussion.

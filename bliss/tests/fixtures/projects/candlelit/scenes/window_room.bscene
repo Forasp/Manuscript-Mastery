@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<scene format="3" name="Window Room" speed_milli="1000">
+  <o name="Camera" pos="4000 2000 3000" rot="0 0 0 1000" scale="1000">
+    <c n="Camera" enabled="1000" player="0" dist="8000" height="2000"/>
+  </o>
+  <o name="Environment" pos="0 0 0" rot="0 0 0 1000" scale="1000">
+    <c n="Environment" sky_r="300" sky_g="300" sky_b="350" sky_texture="" sky_tint_r="1000" sky_tint_g="1000" sky_tint_b="1000" ambient_r="420" ambient_g="440" ambient_b="520" ground_r="260" ground_g="230" ground_b="200" ambient="350" fog_r="120" fog_g="110" fog_b="100" fog_density="0" fog_start="0" exposure="1000" shafts="0"/>
+  </o>
+  <o name="Atmosphere" pos="0 0 0" rot="0 0 0 1000" scale="1000">
+    <c n="Atmosphere" on="1000" time="18000" season="3400" sun="4" drive_sun_dir="1000"/>
+    <o name="Window Light" pos="0 8000 0" rot="0 0 0 1000" scale="1000">
+      <c n="Light" on="1000" intensity="1000" col_r="1000" col_g="950" col_b="880" shadows="1000" shadow_distance="24000"/>
+    </o>
+    <o name="Night" pos="0 0 0" rot="0 0 0 1000" scale="1000">
+      <c n="AtmosphereKey" time="0" season="-1000" sun_r="500" sun_g="600" sun_b="900" sun_intensity="50" sun_elevation="30000" sun_azimuth="0" sky_r="20" sky_g="25" sky_b="50" ambient_r="200" ambient_g="220" ambient_b="360" ground_r="260" ground_g="230" ground_b="200" ambient="200" fog_r="30" fog_g="30" fog_b="50" fog_density="20" exposure="1400" shafts="0"/>
+    </o>
+    <o name="Dawn" pos="0 0 0" rot="0 0 0 1000" scale="1000">
+      <c n="AtmosphereKey" time="6000" season="-1000" sun_r="1000" sun_g="720" sun_b="520" sun_intensity="700" sun_elevation="10000" sun_azimuth="90000" sky_r="350" sky_g="300" sky_b="360" ambient_r="450" ambient_g="420" ambient_b="500" ground_r="260" ground_g="230" ground_b="200" ambient="300" fog_r="300" fog_g="270" fog_b="300" fog_density="20" exposure="1200" shafts="600"/>
+    </o>
+    <o name="Noon" pos="0 0 0" rot="0 0 0 1000" scale="1000">
+      <c n="AtmosphereKey" time="12000" season="-1000" sun_r="1000" sun_g="960" sun_b="900" sun_intensity="1400" sun_elevation="60000" sun_azimuth="0" sky_r="550" sky_g="600" sky_b="650" ambient_r="550" ambient_g="580" ambient_b="620" ground_r="260" ground_g="230" ground_b="200" ambient="450" fog_r="500" fog_g="500" fog_b="520" fog_density="10" exposure="1000" shafts="250"/>
+    </o>
+    <o name="Dusk" pos="0 0 0" rot="0 0 0 1000" scale="1000">
+      <c n="AtmosphereKey" time="18000" season="-1000" sun_r="1000" sun_g="600" sun_b="340" sun_intensity="2200" sun_elevation="12000" sun_azimuth="-90000" sky_r="450" sky_g="300" sky_b="240" ambient_r="400" ambient_g="300" ambient_b="260" ground_r="260" ground_g="230" ground_b="200" ambient="160" fog_r="300" fog_g="200" fog_b="160" fog_density="20" exposure="1300" shafts="1600"/>
+    </o>
+    <o name="Winter Noon" pos="0 0 0" rot="0 0 0 1000" scale="1000">
+      <c n="AtmosphereKey" time="12000" season="0" sun_r="920" sun_g="960" sun_b="1000" sun_intensity="1700" sun_elevation="30000" sun_azimuth="0" sky_r="720" sky_g="770" sky_b="820" ambient_r="600" ambient_g="660" ambient_b="780" ground_r="260" ground_g="230" ground_b="200" ambient="550" fog_r="650" fog_g="700" fog_b="760" fog_density="10" exposure="1000" shafts="200"/>
+    </o>
+    <o name="Autumn Dusk" pos="0 0 0" rot="0 0 0 1000" scale="1000">
+      <c n="AtmosphereKey" time="18000" season="3000" sun_r="900" sun_g="520" sun_b="250" sun_intensity="2000" sun_elevation="12000" sun_azimuth="-90000" sky_r="400" sky_g="240" sky_b="140" ambient_r="420" ambient_g="300" ambient_b="200" ground_r="260" ground_g="230" ground_b="200" ambient="150" fog_r="320" fog_g="200" fog_b="110" fog_density="25" exposure="1300" shafts="1800"/>
+    </o>
+  </o>
+  <o name="Floor" pos="0 -6000 0" rot="0 0 0 1000" scale="1000">
+    <c n="MeshRenderer" mesh="crate" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="6000" visible="1000" material="stone" cast_shadows="1000" variant="0"/>
+  </o>
+  <o name="Ceiling" pos="0 11000 0" rot="0 0 0 1000" scale="1000">
+    <c n="MeshRenderer" mesh="crate" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="6000" visible="1000" material="stone" cast_shadows="1000" variant="0"/>
+  </o>
+  <o name="East Wall" pos="12000 0 0" rot="0 0 0 1000" scale="1000">
+    <c n="MeshRenderer" mesh="crate" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="6000" visible="1000" material="stone" cast_shadows="1000" variant="0"/>
+  </o>
+  <o name="North Wall" pos="0 0 -12000" rot="0 0 0 1000" scale="1000">
+    <c n="MeshRenderer" mesh="crate" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="6000" visible="1000" material="stone" cast_shadows="1000" variant="0"/>
+  </o>
+  <o name="South Wall" pos="0 0 12000" rot="0 0 0 1000" scale="1000">
+    <c n="MeshRenderer" mesh="crate" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="6000" visible="1000" material="stone" cast_shadows="1000" variant="0"/>
+  </o>
+  <o name="West Wall S" pos="-12000 0 -6600" rot="0 0 0 1000" scale="1000">
+    <c n="MeshRenderer" mesh="crate" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="6000" visible="1000" material="stone" cast_shadows="1000" variant="0"/>
+  </o>
+  <o name="West Wall N" pos="-12000 0 6600" rot="0 0 0 1000" scale="1000">
+    <c n="MeshRenderer" mesh="crate" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="6000" visible="1000" material="stone" cast_shadows="1000" variant="0"/>
+  </o>
+  <o name="Sill" pos="-6750 750 0" rot="0 0 0 1000" scale="1000">
+    <c n="MeshRenderer" mesh="crate" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="750" visible="1000" material="stone" cast_shadows="1000" variant="0"/>
+  </o>
+  <o name="Lintel" pos="-6750 4250 0" rot="0 0 0 1000" scale="1000">
+    <c n="MeshRenderer" mesh="crate" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="750" visible="1000" material="stone" cast_shadows="1000" variant="0"/>
+  </o>
+  <o name="Brass Plate" pos="600 20 0" rot="0 0 0 1000" scale="1000">
+    <c n="MeshRenderer" mesh="crate" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="300" visible="1000" material="brass" cast_shadows="1000" variant="0"/>
+  </o>
+  <o name="Dust in the Air" pos="0 2200 0" rot="0 0 0 1000" scale="1000">
+    <c n="ParticleEmitter" on="1000" rate="60000" lifetime="10000" speed="20" spread="180000" gravity="0" drag="300" turbulence="80" size="16" size_end="16" col_r="1000" col_g="950" col_b="850" col_end_r="1000" col_end_g="950" col_end_b="850" alpha="900" alpha_end="0" shape="2000" extent="4000" blend="1000" lit="1000" max="800000" emissive="0"/>
+  </o>
+  <o name="Table" pos="3000 450 -3000" rot="0 0 0 1000" scale="1000">
+    <c n="MeshRenderer" mesh="crate" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="450" visible="1000" material="stone" cast_shadows="1000" variant="0"/>
+    <o name="Candle" pos="0 750 0" rot="0 0 0 1000" scale="1000">
+      <c n="MeshRenderer" mesh="pillar" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="150" visible="1000" material="wax" cast_shadows="0" variant="0"/>
+      <c n="PointLight" on="1000" intensity="1600" col_r="1000" col_g="680" col_b="400" range="5000" flicker="200" flicker_speed="7000" shadows="0" bounce="300"/>
+    </o>
+    <o name="Smoke" pos="0 950 0" rot="0 0 0 1000" scale="1000">
+      <c n="ParticleEmitter" on="1000" rate="14000" lifetime="3500" speed="250" spread="8000" gravity="50" drag="600" turbulence="150" size="40" size_end="300" col_r="550" col_g="520" col_b="500" col_end_r="420" col_end_g="420" col_end_b="450" alpha="350" alpha_end="0" shape="0" extent="0" blend="0" lit="1000" max="64000" emissive="0"/>
+    </o>
+  </o>
+  <o name="Cursed Book" pos="-2000 150 3000" rot="0 0 0 1000" scale="1000">
+    <c n="MeshRenderer" mesh="crate" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="150" visible="1000" material="covers" cast_shadows="1000" variant="0"/>
+  </o>
+  <o name="Wisps" pos="-2000 400 3000" rot="0 0 0 1000" scale="1000">
+    <c n="ParticleEmitter" on="1000" rate="18000" lifetime="2500" speed="400" spread="60000" gravity="100" drag="800" turbulence="500" size="80" size_end="20" col_r="450" col_g="200" col_b="750" col_end_r="100" col_end_g="600" col_end_b="500" alpha="900" alpha_end="0" shape="1000" extent="400" blend="1000" lit="0" max="128000" emissive="2000"/>
+  </o>
+  <o name="Soot" pos="3500 0 1500" rot="0 0 0 1000" scale="1000">
+    <c n="Decal" on="1000" material="" size_x="1600" size_y="600" size_z="1600" opacity="900" mode="0" variant="0" angle_fade="500" col_r="120" col_g="100" col_b="90"/>
+  </o>
+  <o name="Dust Patch" pos="-4500 0 -3500" rot="0 0 0 1000" scale="1000">
+    <c n="Decal" on="1000" material="" size_x="2500" size_y="500" size_z="2500" opacity="600" mode="1000" variant="0" angle_fade="500" col_r="780" col_g="740" col_b="660"/>
+  </o>
+  <o name="Tea Stain" pos="1800 920 -3000" rot="0 0 0 1000" scale="1000">
+    <c n="Decal" on="1000" material="" size_x="500" size_y="300" size_z="500" opacity="800" mode="0" variant="0" angle_fade="500" col_r="620" col_g="450" col_b="280"/>
+  </o>
+  <o name="Fallen Page" pos="-1500 0 -1000" rot="0 296 0 955" scale="1000">
+    <c n="Decal" on="1000" material="covers" size_x="600" size_y="300" size_z="800" opacity="1000" mode="1000" variant="2000" angle_fade="500" col_r="1000" col_g="1000" col_b="1000"/>
+  </o>
+</scene>

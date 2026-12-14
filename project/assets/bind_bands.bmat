@@ -1,0 +1,84 @@
+{
+ "bmat": 1,
+ "base_color": [
+  1,
+  1,
+  1
+ ],
+ "base_maps": [
+  "bind_band_rubbed.jpg",
+  "bind_band_still.jpg",
+  "bind_band_0.jpg",
+  "bind_band_I.jpg",
+  "bind_band_II.jpg",
+  "bind_band_III.jpg",
+  "bind_band_IV.jpg"
+ ],
+ "emissive_maps": [
+  "bind_band_rubbed_emissive.webp",
+  "bind_band_still_emissive.webp",
+  "bind_band_0_emissive.webp",
+  "bind_band_I_emissive.webp",
+  "bind_band_II_emissive.webp",
+  "bind_band_III_emissive.webp",
+  "bind_band_IV_emissive.webp"
+ ],
+ "emissive_variants": [
+  [
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   1,
+   1,
+   1,
+   3.0
+  ],
+  [
+   1,
+   1,
+   1,
+   3.5
+  ]
+ ],
+ "orm_maps": [
+  "bind_band_rubbed_orm.webp",
+  "bind_band_still_orm.webp",
+  "bind_band_0_orm.webp",
+  "bind_band_I_orm.webp",
+  "bind_band_II_orm.webp",
+  "bind_band_III_orm.webp",
+  "bind_band_IV_orm.webp"
+ ],
+ "roughness": 1.0,
+ "metallic": 1.0,
+ "sheen": 0.2,
+ "sheen_tint": 0.5,
+ "wrap": "repeat"
+}

@@ -1,0 +1,77 @@
+schema: 2
+id: the-three-hearings-1
+kind: book
+status: draft
+review: [japanese-reader]
+title: "The Three Hearings: an Apprentice’s Notebooks from the Story-Halls of Edo, Part I"
+title_original: "三遍聞書　一"
+spine: "HANASHI"
+author: "Kosen, apprentice to the storyteller Ryūkaku of Honjo"
+date: { year: 1831, display: "Edo, the second year of Tenpō (1831)" }
+
+stratum: 0
+class: 1
+division: 40
+mark: KOS
+form: c
+
+language: japanese
+physical:
+  dimensions_cm: [24.5, 17, 1.6]
+  mass_kg: 0.18
+  binding: "a thread-bound notebook in covers of plain indigo paper stitched at four holes with white thread, the first of four, each in its own folding case of brown cloth with two bone clasps, a fan painted small on the case’s front; HANASHI on a paper slip on the case’s spine, and the volume numeral (I.1 to I.19) in roman on a small plate at the head of the spine"
+  cover: "A folding case of soft brown cloth, worn pale at the folds, shut with two small bone clasps on cords. On its front, low and to one side, a folding fan is painted very small in black and faded red, half open. Inside, a thin notebook in plain indigo paper, its four white stitches standing out along the left edge, the lower corner of the cover softened by a thumb. A paper slip on the case’s spine reads HANASHI in brush letters."
+  condition: worn
+  colour: "umber brown"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-three-hearings, index: 1, of: 4 }
+room: memory-theatre
+tells: [imprint-checks]
+
+text: |
+  *The first year: sweeping, and listening from the wings.* Kept by Kosen, apprentice in the house of the storyteller Ryūkaku by the Tatekawa canal in Honjo, from the second month of the second year of Tenpō. My father makes tatami in Kamezawa and owed the master a favour, or the master owed him one. Neither will say which. I was given a broom.
+
+  The house is two rooms and a kitchen. The master sits in one of them all day, smoking and saying nothing. I sweep the step, the kitchen and the room he is not in. I am not to sweep the room he is in. The elder apprentice, Hanroku, says this is the first lesson, and that he has not yet been given the second.
+
+  At night we go with the master to the halls: the Matsuya by Ryōgoku bridge on the even nights, the Kikuya in Fukagawa on the odd. I carry his cushion and his box. Hanroku beats the drum at the door at dusk to call the street in, and I mind the shoes. A hall of eighty pairs of clogs is eighty arguments at the end of the night.
+
+  The Matsuya is kept by a hall-owner named Sōzaburō, a former rice-broker who bought the hall for a debt and has never been sure what to do with it. He sits at the door with an abacus and counts the heads, and then, when he has counted them, counts them again, as if one of them might have left. He says nothing to the master and bows to him every night. The master bows back, which is, I am told, the whole of their friendship.
+
+  ---
+
+  I have learned the clogs. Not the people: the clogs. A carpenter wears his down at the outer heel, a fishmonger’s are always wet, and a priest’s are better than his robe. By the third month I could hand every pair to its feet without asking. The master heard of it and said: good. Now forget the clogs and listen.
+
+  The tea-seller of the Matsuya is a woman of sixty with a tray strapped to her front, and she is the first person I learned to listen for. Her tray rattles when the room is restless and goes quiet when it is not. If she stops moving between the benches, the hall is attending to the teller, and the teller does not know it. I asked her once how she knew when to stop. She said she did not; her feet did.
+
+  I listen from the wings, which in the Matsuya is a screen of old paper beside the high seat, with a hole in it at the height of a sitting boy. I am not to learn the stories yet. I am to learn the listeners. When do they cough, when do they lean in, when does the man by the brazier stop eating his beans?
+
+  The master has a fan and a cloth, and nothing else, ever. I have watched the fan be a pipe, a pair of chopsticks, a writing-brush, a sword, a sake cup, and a letter being read in bad light. The cloth has been a purse, a book of accounts and a slice of grilled bean-curd. Nobody has ever asked to see the bean-curd.
+
+  I have asked Hanroku what is in the master’s box, which I carry and am not to open. He said it has a spare fan, a spare cloth, a pipe, and a small stone from the Sumida shore, and that the stone is for nothing at all. The master picks it up before he goes on, and holds it, and puts it back. Hanroku has never asked why. He says it is rude to enquire into a man’s stone.
+
+  ---
+
+  One wet night in the tenth month the Kikuya had three people and a cat. The master told the whole of the stretch he had begun the night before, at his usual pace, to the three and the cat. Afterwards I asked him why. He said the cat had been there the night before as well, and deserved to know what happened next.
+
+  The candles at the halls are mine to light. I take a spill to the hall-owner’s brazier and carry the flame along the front of the stage from wick to wick, with my palm cupped over it against the draught. Hanroku says a candle lit from a spill that has gone cold sputters through the whole first story, and the audience blame the teller.
+
+  A candle wants trimming every third story. Before the master’s pauses I used to think the dim moments of the hall were his, and I have learned that half of them are my wicks. Hanroku taught me to take the snuffer along the front of the stage with the same cupped hand, and to do it during the laughs, when nobody looks. A candle trimmed in a silence is a candle everyone has seen trimmed.
+
+  I practise the fan in the kitchen when nobody is there. Noodles are the hardest. The master eats noodles from a bowl that is not there with a fan that is not chopsticks, and the whole hall hears them go down. I do it, and the cat from next door sits in the doorway and watches me with what I take to be pity.
+
+  Eleventh month. In the first snow the master told nothing at all. He sat on the high seat before a dozen people and a cat, and lit his pipe, and said that it was snowing, and that he proposed to listen to it a while. We all listened. It took a little over a quarter of an hour, and not one of them left.
+
+  ---
+
+  Hanroku told me tonight, sweeping the step, that in his first year he was given one story and in his second, five. He would not say which. The master will begin with me, he says, when I can sit behind the screen a whole night and not move my feet. My feet move. I have tried sitting on them. Then my knees move.
+
+  Hanroku has a drum-beat for each kind of night, and taught me three on the kitchen floor with two pairs of chopsticks. The quick one calls the street on a fine evening. The slow one is for rain, when people must be coaxed out of their doorways. The third is for a full hall and is not beaten at all, since a full hall comes without asking; it is only tapped, once, for luck. I was not to try it on the drum. I tried it on the step.
+
+  Twelfth month. The Matsuya full for once, with the cold: people come in for the brazier and stay for the master. I watched them all lean in together at the moment the pawnbroker lifts the lid of the box, as one breath. Nobody had told them when. The master had, with his shoulders, a little before.
+
+  On the thirteenth of the twelfth month the whole house was swept of its year’s soot, and the master, who had never in my hearing given an order, gave one. I was to sweep the room he was in. He sat at the window with his pipe out and watched me do it, every corner and the rafters, and said nothing until I came to the place where he sits. Then he said: round me. I did, and he did not move his feet.
+
+  On the last night of the year, at our own brazier, the master put down his pipe, looked at the wall, and told me a short story about a miser and an eel. He did not look at me once. When it was done he said: again tomorrow, and the day after. Then you. I swept the step at midnight, though it was clean.

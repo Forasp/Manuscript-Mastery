@@ -1,0 +1,50 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_ArmChair_Back",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.39,
+        0.365,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        0.785,
+        0.32
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_ArmChair_Seat",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.39,
+        0.33,
+        0.4
+      ],
+      "pos": [
+        0.0,
+        0.33,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_BinderyHeavyIronGuillotinePaper_0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.594095,
+        0.216365,
+        0.612058
+      ],
+      "pos": [
+        0.000379,
+        0.216775,
+        0.123599
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_BinderyHeavyIronGuillotinePaper_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.470896,
+        0.216265,
+        0.478262
+      ],
+      "pos": [
+        0.048685,
+        0.649604,
+        0.174624
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_BinderyHeavyIronGuillotinePaper_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.223668,
+        0.216126,
+        0.392251
+      ],
+      "pos": [
+        0.052089,
+        1.082472,
+        -0.338917
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+schema: 2
+id: a-pilots-conscience
+kind: book
+status: draft
+title: "A Pilot’s Conscience: Cases for the Air-Post Service"
+title_original: "A consciência do piloto"
+spine: "A PILOT’S CONSCIENCE · SEIXAS"
+author: "Captain Duarte Seixas"
+date: { year: 1802, display: "Lisbon, 1802" }
+
+stratum: 2
+divergence: { year: 1709, point: "The Lisbon airship demonstration of 1709 flies at full scale before the court, and the age of air arrives a century early." }
+class: 1
+division: 20
+mark: SEI
+form: ""
+
+language: portuguese
+physical:
+  dimensions_cm: [17, 11, 1.4]
+  mass_kg: 0.22
+  binding: "three octavos in pale grey morocco, a small gilt airship tooled on each spine; the book number in arabic figures on a gilt plate shaped like a mooring-ring at the head; the colophon dated in the year of the Air"
+  cover: "Fine pale grey morocco, the colour of a morning overcast, with a narrow gilt fillet round the boards. Tooled in gilt on each spine, a small long-bellied airship with a gondola slung beneath, its mooring-line trailing down the spine. At the head, a round gilt plate like a mooring-ring with the book number in arabic figures. The edges are sprinkled grey, and the corners are barely rubbed."
+  condition: sound
+  colour: "pale grey"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: long-stair
+tells: [imprint-wrong]
+
+text: |
+  *Book 1. Of What Is Carried.* Lisbon, in the ninety-third year of the Air. These are cases put to the cadets of the Royal Air-Post at the castle tower, as they were once put to me, with my answers. The cadets need not accept the answers, but they must be able to refute them.
+
+  Case the Ninth. Blown inland off the Porto course, over the Serra da Estrela, losing height. Aboard: the Porto mail, a merchant’s harpsichord, and the merchant. You must lighten by four hundredweight. The merchant says the mail goes first. My answer: the mail is a promise and the harpsichord a possession. Help him to the hatch with it, and be kind.
+
+  Case the Tenth. The same, but the merchant is also the harpsichord’s maker, and it is the only one he has made that pleases him. My answer is the same, and I am less sure of it. Put it over gently, low, above snow if there is any. Mark the place on the chart. Men have gone back for less.
+
+  Case the Eleventh. Off Setúbal the damp has cracked the seal of a letter in the bag, and the top line shows through the split. You did not mean to see it. You have seen it, and it is a line that nobody on earth but the writer and the reader should know. My answer: fold it as it was, seal it again with your own wax, and write on the cover in your own hand that the damp was yours. Then look at the ceiling of the gondola for a full hour.
+
+  Case the Twelfth. A coffin is consigned to Évora, with the widow beside it, and two other passengers refuse to share the gondola with the dead. The regulations say a coffin is freight and the widow is a passenger, and nothing at all about the others. My answer: the dead have paid full fare, like anyone, and the coffin goes in the middle with the widow at its head. The two who object may walk, or may sit nearer the window, and in my experience they sit nearer the window.
+
+  ---
+
+  *Book 2. Of Who Is Carried.* Case the Fourteenth. South of Coimbra you find a runaway in the gas-bay: a girl of twelve, bound to a glover in Porto, who says she will be beaten if she is sent back. She is not on the manifest. The regulations say she is cargo, unconsigned, to be landed at the next tower and declared.
+
+  My answer: declare her, as the regulations say, and as what she is. Write in the manifest: *one passenger, consigned to herself.* The tower-clerks at Lisbon will not know what to do with such a line, and while they decide, she will have walked down into the Alfama. I have done this twice. Neither girl has written to thank me, which is right.
+
+  Case the Fifteenth. The runaway is not a girl but your own first officer’s brother, wanted in Porto for debt. Answer it yourselves. I could not, in the year 1779, and I set it down so that you know a captain may carry a question for twenty years and land it nowhere.
+
+  Case the Sixteenth. A priest asks to be put down at Évora, which is forty miles off your course, because his sister is dying there. The regulation allows landings only at the towers of the Post. My answer: land him, write in the log *diverted for a death,* and take the reprimand with a straight back. A captain who has never been reprimanded has never been asked anything.
+
+  Case the Seventeenth. A man boards at Lisbon with a child he calls his daughter, who calls him *sir.* The manifest has a line for weight and a line for destination, and none for kinship. My answer: write what is told you, ask nothing the manifest does not ask, and keep the child’s end of the gondola warm. The Post weighs families, it does not examine them, and a pilot who examines them has left the air for the court.
+
+  ---
+
+  *Book 3. Of Promises.* Case the Twentieth. Becalmed off Cabo da Roca at dusk, you promise aloud, as pilots do, that if the Nortada brings you in before dark you will never curse it again. It brings you in. A week later it tears your envelope against the tower. May you curse it?
+
+  The cadets laugh, and then they think, and the good ones stop laughing. A promise made to a wind binds the one who made it, and not the wind, which was never asked. You may not curse the Nortada. You may describe it to the tower, accurately and at length. I have heard this done in a way that was better than cursing.
+
+  Case the Twenty-first. A letter blows from the bag over the Tagus and comes down in a garden at Sacavém, white on the cabbages. The rule says report it and go on. May you descend for it? The answer is no, and I have gone down for one twice, and written it in the log, and been right to, and I do not recommend it to anyone who cannot also write the log.
+
+  Case the Twenty-second. A cadet asks whether he may read the outside of a letter, since the address is on it. He may, and must: it is the only part he is given. The inside is another country, and the cadet who crosses the line to look is a smuggler of the smallest kind, who carries nothing and is found out by his own face.
+
+  Case the Twenty-third. The oldest pilot at the castle tower asks to be flown once more round the Cabo da Roca, though he is not on the roster and the Post has no ship to spare for a man. A mail-ship’s course cannot be bent for a man. It may be bent for a mail. So carry a letter of his to the lighthouse-keeper at the Cabo, addressed in full, and he is mail, and he sees the sea.
+
+  The last case I put to myself. I have flown fifty-one years for the Post and carried, by the office’s count, nine hundred thousand letters, and read none. I do not know what I carried. I think a pilot’s conscience is only this: to have brought every one of them down to somebody, and to be content not to know.

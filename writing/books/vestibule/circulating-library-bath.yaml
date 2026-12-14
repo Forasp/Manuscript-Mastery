@@ -1,0 +1,82 @@
+schema: 2
+id: circulating-library-bath
+kind: book
+status: draft
+title: "Catalogue of Pruett’s Circulating Library, Milsom Street, Bath"
+spine: "PRUETT’S CATALOGUE"
+author: "Hester Pruett, proprietor"
+date: { year: 1798, display: "Bath, 1798–1801" }
+
+stratum: 0
+class: 0
+division: 10
+mark: PRU
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [21, 13, 0.8]
+  mass_kg: 0.12
+  binding: "printed blue-grey paper wrappers, stab-sewn with linen thread, the price and the terms of subscription printed on the back; the titles of the two supplements printed on their fronts, and a subscriber’s name scratched out on all three"
+  cover: "Soft blue-grey sugar-paper wrappers printed in black, with a plain double rule round the title and a small woodcut of a reading lamp on a pile of books. On the front, a subscriber’s name written large in ink and then scratched out so hard that the pen went through the paper. The back wrapper lists the terms in small type, and someone has underlined *five shillings* twice."
+  condition: worn
+  colour: "blue-grey"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: vestibule
+tells: [imprint-checks]
+
+text: |
+  # A Catalogue of Pruett’s Circulating Library
+  *No. 14, Milsom Street, Bath, where Subscribers are respectfully informed that Novels, Plays, Tours, Sermons and the Periodical Publications are lent upon the Terms below. 1798.*
+
+  Terms. By the year, one guinea. By the quarter, six shillings. Subscribers to pay in advance, and to have two sets at a time, or three if they live beyond Walcot. Books kept above a week to pay a penny a day, and new Novels to be returned in two days, other Subscribers waiting.
+
+  412. The Mysteries of the Forest, a Novel, 3 vols. 413. Sermons for the Use of Families, 2 vols. 414. A Tour through the Lakes, with Plates. N.B. Subscribers found to have cut the plates from any book will forfeit five shillings and their subscription. 415. The Same, the plates cut. Not to be lent.
+
+  Hours. The Library is open from ten in the morning until two, and again from four until eight, except on Sundays, when it is open to nobody. Subscribers wishing a particular Novel kept back should leave their name with the Assistant, and a penny for the keeping. The Proprietor cannot undertake to keep any book beyond noon of the following day, nor to say who has it.
+
+  416. The Orphan of Lyme, a Tale, 2 vols. 417. A Short History of England for the Use of Young Ladies, with the dull parts left out. 418. The Hermit of Bradford, or the Mill in the Fog, 3 vols. 419. Poems by a Lady of Quality, written on her Recovery from the Waters. N.B. No. 418 is much asked for and seldom to be had.
+
+  Damages. Subscribers are requested not to turn down the corners of the leaves, nor to mark a passage with a pin, nor to lay a book face down upon the fire-guard. A book returned with a candle-grease stain will be charged sixpence for the first spot and a shilling for the second. A book returned smelling of the Baths will be aired at the Subscriber’s cost.
+
+  420. The Works of a Divine, with a Memoir, 6 vols., the fourth wanting. 421. The Soldier’s Return, a Novel, 2 vols. 422. Travels in the Western Counties, with a Chapter on the Roads, which the Author found indifferent. 423. A Collection of Songs, as sung at Vauxhall and Sydney Gardens, the Music in a separate Book, not lent.
+
+  To Subscribers going out of Town. Books may be taken to Clifton, Weston or the Hot Wells upon a deposit of one guinea, to be returned with the Books. Subscribers going further are requested to leave their address, that the Library may know where to write. Several sets taken to Cheltenham in the summer of 1798 have not been seen since, and the Library does not like to say so.
+
+  ## The First Supplement
+  *Containing the Books added since Lady Day, 1799, with a Word to Subscribers.*
+  Sixty new titles, the greater part Novels, and a few Sermons for the balance of the shelves.
+
+  601. The Abbess of Llanthony, or the Secret Vault, a Romance, 4 vols. 602. The Same, a second set, the first being always out. 603. A New Guide to Bath, with a Plan of the Streets and the Times of Bathing. 604. The Wanderer of Clifton, a Comedy, as performed at the Theatre Royal, Orchard Street.
+
+  Mrs. Pruett begs leave to remind Subscribers that the Library is not a Reading-Room for their Servants, and that Gentlemen are requested not to read aloud from the Novels at the Counter, however affecting. The third volume of No. 601 has been out since Michaelmas, and is wanted.
+
+  605. The Maid of the Mill, a Pastoral Novel, 2 vols. 606. Sermons on the Duties of Servants, 1 vol., seldom out. 607. The Cave of Ravenscar, or the Ruined Priory, 3 vols. 608. The Same, the third volume bound before the second, the Binder having been in haste.
+
+  A Word on Novels. Subscribers who find a Novel too affecting are reminded that the Library does not return the price of a handkerchief. Those who find it not affecting enough are invited to try the Sermons. The Proprietor has observed that the Novels in greatest demand are those in which a Subscriber has already been seen to cry.
+
+  609. Rules for the Game of Whist, with Examples. 610. A Treatise on the Teeth, with a Chapter on the Waters of Bath, which the Author says are good for them. 611. The Rival Sisters, a Comedy in Five Acts. 612. A Dictionary of the English Language, abridged, kept at the Counter for the settling of disputes.
+
+  Notice. The Library will be closed on the day of the Assembly at the Upper Rooms, the Assistant having been engaged to carry the lamps. Subscribers needing a book for that day are requested to take it the day before. Those who forget will find a notice upon the door, in the Proprietor’s own hand, which is not a good one.
+
+  613. The Sailor’s Daughter, a Novel in Letters, 3 vols. 614. Sketches of Bath Society, by an Observer, 2 vols., not lent to the persons sketched. 615. A Journey to the Peak of Derbyshire, with Plates. N.B. The plates in No. 615 are counted at the Counter, going out and coming in.
+
+  ## The Second Supplement
+  *Containing the Books added in the Year 1800, and to Midsummer, 1801.*
+  Mrs. Pruett has fitted up a second room with shelves, the first being full, and the stair being no place for Romances.
+
+  702. Letters from a Lady at Sidmouth to her Sister in Bath, 2 vols. 703. A Treatise on the Bath Waters, shewing which are taken hot, and when, and by whom. 704. The Mysteries of the Forest, a second set, the first having gone into the river at Pulteney Bridge with the Subscriber, who was not much hurt.
+
+  The third volume of No. 601 is still out, and Mrs. Pruett knows by whom. It will be enough that it is returned, with the Secret Vault in it, and no questions asked. The Subscriber will understand why the name has been taken off these books, and that it will not be put back until it is.
+
+  705. The Heir of Wiltshire, a Novel, 4 vols. 706. Observations on the Late Frost, with a Table of the Weather. 707. The Spectre of Prior Park, 2 vols., said to be very frightening and to be had in the day only. 708. A Complete Letter-Writer, for all Occasions, with a Form of Apology to be sent to the Library.
+
+  Mrs. Pruett wishes to thank the Subscriber who returned the first volume of No. 702 in a better binding than it went out in. She would be glad to be told by whom it was done, that she may give him the rest of her binding. The Library does not commonly receive improvements, and does not know where to put them.
+
+  709. The Bath Guide, a Poem. 710. The Rules and Orders of the Pump Room, as Revised. 711. A Narrative of a Shipwreck on the Coast of Devon, written by a Survivor, who was a Subscriber and had two books out at the time. The Library is much relieved. It has also had the books back.
+
+  Hours in the Winter Quarter. From Michaelmas to Lady Day the Library will open at eleven and close at seven, the lamps in the Second Room being found dear. Subscribers who read at the shelves are asked to bring their own candle. The Library will supply a chair, and no remarks.
+
+  712. Sermons to Young Men, 1 vol., now with a Supplement. 713. The Confessions of a Gamester, 2 vols. 714. A Collection of Riddles and Charades for the Evening. 715. The Same, with the Answers, to be asked for at the Counter, and not read there aloud, it having been found to spoil the Evening for others. The Library now holds fifteen hundred volumes, and the Proprietor knows where most of them are.

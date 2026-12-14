@@ -1,0 +1,785 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_Bookcase_Vestibule_3_Scrolls_Back",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.426346,
+        0.695,
+        0.016
+      ],
+      "pos": [
+        0.0,
+        0.955,
+        -0.016
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_Vestibule_3_Scrolls_Cubby0_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.006,
+        0.0425,
+        0.316297
+      ],
+      "pos": [
+        0.255808,
+        0.3275,
+        -0.336297
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_Vestibule_3_Scrolls_Cubby0_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.006,
+        0.0425,
+        0.316297
+      ],
+      "pos": [
+        0.085269,
+        0.3275,
+        -0.336297
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_Vestibule_3_Scrolls_Cubby0_3",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.006,
+        0.0425,
+        0.316297
+      ],
+      "pos": [
+        -0.085269,
+        0.3275,
+        -0.336297
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_Vestibule_3_Scrolls_Cubby0_4",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.006,
+        0.0425,
+        0.316297
+      ],
+      "pos": [
+        -0.255808,
+        0.3275,
+        -0.336297
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_Vestibule_3_Scrolls_Cubby1_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.006,
+        0.0425,
+        0.316297
+      ],
+      "pos": [
+        0.255808,
+        0.4375,
+        -0.336297
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_Vestibule_3_Scrolls_Cubby1_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.006,
+        0.0425,
+        0.316297
+      ],
+      "pos": [
+        0.085269,
+        0.4375,
+        -0.336297
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_Vestibule_3_Scrolls_Cubby1_3",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.006,
+        0.0425,
+        0.316297
+      ],
+      "pos": [
+        -0.085269,
+        0.4375,
+        -0.336297
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_Vestibule_3_Scrolls_Cubby1_4",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.006,
+        0.0425,
+        0.316297
+      ],
+      "pos": [
+        -0.255808,
+        0.4375,
+        -0.336297
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_Vestibule_3_Scrolls_Cubby2_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.006,
+        0.0425,
+        0.316297
+      ],
+      "pos": [
+        0.255808,
+        0.5475,
+        -0.336297
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_Vestibule_3_Scrolls_Cubby2_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.006,
+        0.0425,
+        0.316297
+      ],
+      "pos": [
+        0.085269,
+        0.5475,
+        -0.336297
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_Vestibule_3_Scrolls_Cubby2_3",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.006,
+        0.0425,
+        0.316297
+      ],
+      "pos": [
+        -0.085269,
+        0.5475,
+        -0.336297
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_Vestibule_3_Scrolls_Cubby2_4",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.006,
+        0.0425,
+        0.316297
+      ],
+      "pos": [
+        -0.255808,
+        0.5475,
+        -0.336297
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_Vestibule_3_Scrolls_Cubby3_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.006,
+        0.0425,
+        0.316297
+      ],
+      "pos": [
+        0.255808,
+        0.6575,
+        -0.336297
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_Vestibule_3_Scrolls_Cubby3_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.006,
+        0.0425,
+        0.316297
+      ],
+      "pos": [
+        0.085269,
+        0.6575,
+        -0.336297
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_Vestibule_3_Scrolls_Cubby3_3",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.006,
+        0.0425,
+        0.316297
+      ],
+      "pos": [
+        -0.085269,
+        0.6575,
+        -0.336297
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_Vestibule_3_Scrolls_Cubby3_4",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.006,
+        0.0425,
+        0.316297
+      ],
+      "pos": [
+        -0.255808,
+        0.6575,
+        -0.336297
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_Vestibule_3_Scrolls_Cubby4_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.006,
+        0.0425,
+        0.316297
+      ],
+      "pos": [
+        0.255808,
+        0.7675,
+        -0.336297
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_Vestibule_3_Scrolls_Cubby4_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.006,
+        0.0425,
+        0.316297
+      ],
+      "pos": [
+        0.085269,
+        0.7675,
+        -0.336297
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_Vestibule_3_Scrolls_Cubby4_3",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.006,
+        0.0425,
+        0.316297
+      ],
+      "pos": [
+        -0.085269,
+        0.7675,
+        -0.336297
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_Vestibule_3_Scrolls_Cubby4_4",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.006,
+        0.0425,
+        0.316297
+      ],
+      "pos": [
+        -0.255808,
+        0.7675,
+        -0.336297
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_Vestibule_3_Scrolls_Cubby5_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.006,
+        0.0425,
+        0.316297
+      ],
+      "pos": [
+        0.255808,
+        0.8775,
+        -0.336297
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_Vestibule_3_Scrolls_Cubby5_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.006,
+        0.0425,
+        0.316297
+      ],
+      "pos": [
+        0.085269,
+        0.8775,
+        -0.336297
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_Vestibule_3_Scrolls_Cubby5_3",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.006,
+        0.0425,
+        0.316297
+      ],
+      "pos": [
+        -0.085269,
+        0.8775,
+        -0.336297
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_Vestibule_3_Scrolls_Cubby5_4",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.006,
+        0.0425,
+        0.316297
+      ],
+      "pos": [
+        -0.255808,
+        0.8775,
+        -0.336297
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_Vestibule_3_Scrolls_Plinth",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.426346,
+        0.13,
+        0.392803
+      ],
+      "pos": [
+        0.0,
+        0.13,
+        -0.392803
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_Vestibule_3_Scrolls_Shelf0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.426346,
+        0.0125,
+        0.316297
+      ],
+      "pos": [
+        0.0,
+        0.2725,
+        -0.336297
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_Vestibule_3_Scrolls_Shelf1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.426346,
+        0.0125,
+        0.316297
+      ],
+      "pos": [
+        0.0,
+        0.3825,
+        -0.336297
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_Vestibule_3_Scrolls_Shelf2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.426346,
+        0.0125,
+        0.316297
+      ],
+      "pos": [
+        0.0,
+        0.4925,
+        -0.336297
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_Vestibule_3_Scrolls_Shelf3",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.426346,
+        0.0125,
+        0.316297
+      ],
+      "pos": [
+        0.0,
+        0.6025,
+        -0.336297
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_Vestibule_3_Scrolls_Shelf4",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.426346,
+        0.0125,
+        0.316297
+      ],
+      "pos": [
+        0.0,
+        0.7125,
+        -0.336297
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_Vestibule_3_Scrolls_Shelf5",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.426346,
+        0.0125,
+        0.316297
+      ],
+      "pos": [
+        0.0,
+        0.8225,
+        -0.336297
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_Vestibule_3_Scrolls_Shelf6",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.426346,
+        0.0125,
+        0.316297
+      ],
+      "pos": [
+        0.0,
+        0.9325,
+        -0.336297
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_Vestibule_3_Scrolls_Shelf7",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.426346,
+        0.0125,
+        0.316297
+      ],
+      "pos": [
+        0.0,
+        1.2725,
+        -0.336297
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_Vestibule_3_Scrolls_SideL",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.122533,
+        1.2,
+        0.392011
+      ],
+      "pos": [
+        0.548879,
+        1.2,
+        -0.392011
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_Vestibule_3_Scrolls_SideR",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.122533,
+        1.2,
+        0.392267
+      ],
+      "pos": [
+        -0.548879,
+        1.2,
+        -0.392267
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_Vestibule_3_Scrolls_Top",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.426346,
+        0.375,
+        0.407922
+      ],
+      "pos": [
+        0.0,
+        2.025,
+        -0.407922
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

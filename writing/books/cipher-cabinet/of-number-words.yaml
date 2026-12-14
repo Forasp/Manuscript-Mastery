@@ -1,0 +1,82 @@
+schema: 2
+id: of-number-words
+kind: book
+status: draft
+review: [javanese-reader]
+title: "Of Number-Words"
+spine: "OF NUMBER-WORDS · JAL"
+author: "Ki Jaladri, the Sixth Keeper"
+date: { year: null, display: "written in the Margin, in the Sixth Keeping" }
+
+stratum: 0
+class: 4
+division: 60
+mark: JAL
+form: ""
+
+language: javanese
+physical:
+  dimensions_cm: [21, 14, 1.6]
+  mass_kg: 0.3
+  binding: "boards covered in brown-and-cream batik cloth, sewn on three stations; Javanese script in black ink on cream house paper, with the house’s open-hand watermark in the lower margin of every leaf; four narrow slips of palm leaf, each incised with the words for one digit, kept in a pocket of folded cloth inside the back board"
+  cover: "A slim book in boards wrapped in soft brown batik with a close pattern of cream dots like scattered rice, the cloth rubbed thin along the spine. No title on the front. A paper label on the spine in neat black ink. Four narrow, pale palm-leaf slips stick out a finger’s width from the top edge, like bookmarks, their edges dark with the soot rubbed into their incised letters. In the lower corner of the front board, a tiny five-petalled flower drawn in ink."
+  condition: sound
+  colour: "brown and cream"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+teaches: [cipher-cabinet:jaladri-values]
+teaches_at: { "cipher-cabinet:jaladri-values": 11 }
+puzzles: [cipher-cabinet.jaladri-lock]
+room: cipher-cabinet
+tells: [imprint-checks]
+
+text: |
+  # Of Number-Words
+
+  In Surakarta a year is not always written in figures. Over a gateway, at the head of a letter, at the close of a long poem, it may be written as a phrase, and a reader who knows the way of it reads the year out of the words. We call this *sengkala*. When the year is a moon-year, as the Javanese year is, the phrase is a *candra sengkala*, after the moon. I learned it as a boy, at the same mat where I learned my letters, and I did not think it remarkable until I came to a house where no one had heard of it.
+
+  Each word stands for a number because of what it means. A thing that comes in pairs is two. The sea is four, for there are four seas. The horse is seven, for the seven horses that draw the sun. So a poet who needs a seven does not write the word for seven. He brings a horse.
+
+  ---
+
+  These are the values I use in this house. Other poets keep other lists, and the lists do not all agree. In this cabinet use mine, and do not mix them, or the locks will not know what you mean.
+
+  Absence, a thing vanished or lost (*sirna*, *ilang*): nought.
+  The earth (*bumi*): one.
+  Eyes (*netra*): two.
+  Fire: three.
+  The sea, and water (*samudra*): four.
+  *Rasa*, feeling: six.
+  The horse (*turangga*): seven.
+  The naga: eight.
+
+  Five and nine I have not needed here. When I need them I will write them in.
+
+  The phrase is read backwards. Its first word gives the ones, its second the tens, its third the hundreds, and its last word the thousand. A reader new to it will want to read from the left, as a merchant reads a sum. Read from the last word to the first.
+
+  ---
+
+  A sengkala has a second duty. Its words must say something true about the thing they date. A phrase that gives the right year and talks nonsense is only a sum, and my teacher would hand it back to me without a word, which was worse than any word.
+
+  Here is mine, for the year I came to this house. It is my own making. It is carved over no gate and written in no chronicle, and no one in Surakarta would know it, so do not go looking for it there.
+
+  > *netra samudra turangga bumi*
+
+  Eyes of the sea’s horse on the earth. Eyes, two; the sea, four; the horse, seven; the earth, one. Read backwards: one, seven, four, two. The year 1742 of the Javanese reckoning, which by the Europeans’ count began in the last month of their 1814.
+
+  And what it says is true. Jaladri is a poets’ word for the sea, and it is the name I was given, so the sea’s horse is whatever carried me here. Its eyes were on the earth: on the ground I was leaving, which is the last I saw of Java.
+
+  ---
+
+  I have used this way of writing in the house, on the cards of this cabinet and at the close of what I wrote here, and I have made the lock of the inner cabinet in the same manner: four tiles on a dial, each turning through the words of my list. It was never meant to keep a keeper out. It is meant to keep out a careless hand, and to make whoever opens it say, once at least, the year a poet came from Surakarta. I find I should like that to be said now and then.
+marginalia:
+  - hand: jaladri
+    after_paragraph: 5
+    text: "Added in a later year: a keeper who cannot hold the list in the head may count it on the fingers. It is not undignified. I did."
+  - hand: green
+    after_paragraph: 13
+    text: "The dial sticks on the horse. Push, don’t turn."
+  - hand: flett
+    after_paragraph: 13
+    text: "Oiled it at the horse. It turns now. I like to think of it going easy under your hand the next time it comes to it, whenever that is."

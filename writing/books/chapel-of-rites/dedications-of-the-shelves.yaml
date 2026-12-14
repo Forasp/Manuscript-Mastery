@@ -1,0 +1,65 @@
+schema: 2
+id: dedications-of-the-shelves
+kind: book
+status: draft
+review: [egyptian-reader]
+title: "Dedications of the Shelves"
+spine: ""
+author: "Iuty of Djedu, the Second Keeper"
+date: { year: null, display: "written in the Margin, in the Second Keeping" }
+
+stratum: 0
+class: 2
+division: 40
+mark: IUT
+form: ""
+
+language: egyptian
+physical:
+  dimensions_cm: [16, 11, 1.5]
+  mass_kg: 0.08
+  binding: "none: six sheets of papyrus, each folded flat into a small packet in the manner of a letter, stacked and wrapped in a square of undyed linen tied with flax cord; neat hieratic in black, the headings in red; the house’s open hand stamped small in black at the foot of each sheet"
+  cover: "A small flat bundle of pale, undyed linen, folded square and tied with a thin flax cord in a plain knot. Through the weave, the edges of folded papyrus show, reed-brown and crisp. On the outside of the linen, a short line of black hieratic signs and one red sign, written as if on the shoulder of a storage jar, so that nobody need untie it to know what it holds. A tiny black open hand is stamped in the corner."
+  condition: sound
+  colour: "undyed linen"
+
+length: excerpt
+drop_cap: false
+yield: { read: 1, shelve: 1 }
+room: chapel-of-rites
+tells: [imprint-checks]
+
+text: |
+  Made by Iuty of Djedu, scribe, for the shelves of this house, that they may be kept as a storehouse is kept.
+
+  When a shelf is new, sweep it. Pour a little water before it. Write on its end its number and what it holds. Then say over it: *You are given to these books. Hold what is brought to you. What is taken from you, wait for.*
+
+  For a shelf of accounts, add: *Be exact.*
+
+  For a shelf of letters: *Stay shut until you are wanted.*
+
+  For a shelf of tales: *Do not believe all of them.*
+
+  For a shelf of the dead: *Be quiet.*
+
+  For a shelf that is empty: *Wait. Something is coming.*
+
+  For a shelf of physicians’ writings: *Be certain, or say that you are not.* A remedy set down in a guess is more dangerous on a shelf than in a bowl, because the bowl is used once and the shelf is used for ever. I said this over a shelf of physicians’ writings, and it did not thank me, as shelves seldom do. It kept the words, and the remedies on it have been set down more plainly since.
+
+  For a shelf of songs: *Keep your tune.* Songs are written down so that they will not wander, and they wander all the same, out of the mouths of those who sing them. Say the words at the left end of the shelf, where the first roll lies, and let the rest hear them from there.
+
+  For a shelf of field-measures and boundaries: *Stay where you were put.* A field-book that moves its marks is a thief with a good hand. I have not had to say this twice to any such shelf. They are records of land, and they know what it costs to be found a cubit out.
+
+  For a shelf of lists of names: *Keep your order.* A list is only a list until one name goes out of its place, and then it is an argument. Say this slowly, and write the number on the end of such a shelf plainer than on the rest. Nobody should have to guess which shelf a quarrel came from.
+
+  For a shelf of copies: *Be like your master, and no better.* A copy that improves its master is a lie, however fine the hand. I said this over a shelf of my own copies and felt foolish. The copies did not mind, and none of them has improved on me since.
+
+  For a shelf of riddles and sayings: *Wait to be asked.* The sayings were made to be repeated, and may be as generous as they like. The riddles may not. A riddle that gives itself away is a poor use of papyrus.
+
+  For a shelf of travellers’ reports: *Be honest about the distance.* A man who has walked for a month will say a year, and a man who has sailed for a day will say a month. Weigh the one against the other and trust neither. Then say the words, for a shelf should be told what to expect of those it holds.
+
+  For a shelf of children’s exercises, the copied lines and the blots: *Be patient with us.* Every scribe was a blot once, and a shelf that despises its beginners will have no one to put in their place. I say this one aloud, and loudly, in case any of them are in the room. I love these shelves best, and do not tell the shelf of accounts.
+
+  For a shelf that is full: *Do not sag.* A full shelf gives way at one end, usually the end nearest the person who was proud of it. Try the board with your hand before you say the words. The words hold better on a board that has been tried.
+
+  I have dedicated four hundred and twelve shelves. The house has more. I will not reach them all, and I leave the words here for whoever does.

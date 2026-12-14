@@ -1,0 +1,77 @@
+schema: 2
+id: mekhitars-day-book-1
+kind: book
+status: draft
+review: [armenian-reader]
+title: "A Day-Book of the Eighth Keeping, Kept by the Clock, Part I"
+spine: "MEKHITAR"
+author: "Mekhitar of Ani, the Eighth Keeper"
+date: { year: null, display: "the Margin, the Eighth Keeping: the first year" }
+
+stratum: 0
+class: 0
+division: 20
+mark: MEK
+form: ""
+
+language: armenian
+physical:
+  dimensions_cm: [16, 10, 2]
+  mass_kg: 0.2
+  binding: "twenty slim booklets of ruled paper, the first year's four of twelve, each sewn into a wrapper of brown calf with a small brass corner-piece at each lower corner, the four tied together with a brown silk tape; a small, upright, very even hand in ink that glints with brass dust, each entry begun with the hour by the hall clock, except the first year's early entries, which have none; each booklet's numeral engraved on its brass corner; the house’s open-hand watermark in the lower margin of every leaf"
+  cover: "Four thin booklets in brown calf, stacked square and tied with a brown silk tape gone soft with handling. Each has two tiny brass corners at its foot, and on one corner a small numeral engraved in an even, upright hand. These four are the most scuffed of the twelve, the calf rubbed pale along the folds, and a crumb of old bread is pressed into the tape. A paper label slipped under the tape: MEKHITAR."
+  condition: worn
+  colour: "brown"
+
+length: excerpt
+yield: { read: 2, shelve: 1 }
+set: { id: mekhitars-day-book, index: 1, of: 3 }
+room: keepers-quarters
+tells: [imprint-checks]
+
+text: |
+  *The first year.* The hour unknown, which is the trouble. Woke at a shelf with a book open on my chest and could not say whether to finish the shelf or to eat. Ate. It was bread again. A house without a sun must keep its hours by agreement, and so far I have agreed with nobody, least of all myself.
+
+  The hour unknown. Shelved the long wall of the gallery from one end, went for bread, forgot, and came back and began it again from the other end. The two halves do not meet in the middle. Took both down.
+
+  The hour unknown. Tried to keep the time by my pulse, counting as I worked. It runs fast on the ladders and slow at the table, so that the day is longer at the top of the house than at the bottom. My master at the guild would have had something to say about a clockmaker reduced to his own wrist.
+
+  ---
+
+  The hour unknown. Slept where the work stopped, which was halfway up a library ladder, and woke with a rung printed across my cheek. Ate bread, standing. I have eaten more bread in this house than in the whole of my apprenticeship, and none of it at an hour I could name.
+
+  The hour unknown. Watched the windows instead of working. They dim and brighten, whatever drives them, and they ask nothing of me. It is the only thing in the house that keeps itself. A clockmaker knows what to do with a thing that keeps itself. He sets a clock by it.
+
+  The hour unknown. Tried to learn the house by walking it, and passed the same corner three times, which I took for three corners. Left a crust on a sill at each as a mark, and ate them on the way back, so that the marks were gone before the way was learned. My stomach tells me this is not surveying.
+
+  The hour unknown. Counted my meals instead of my hours: five today, or four and a half, one being a heel of bread eaten on a ladder in the dark. At Ani the bells cut the day into pieces a child could carry, and I never once thanked them. A clockmaker who cannot say what time it is is the guild’s oldest joke, and I have become the joke.
+
+  The hour unknown. Looked for a clock in every room I passed, from habit, and found none, though the house has everything else a house could want. Went back to the half-made clock on the hall desk and filed at it for what felt like an hour. It may have been two. The file does not say, and neither does the brass.
+
+  The hour unknown, for the last time, I hope. Finished the clock I began at the desk in the hall on my first day, with the files from my apron, a vice screwed to the desk’s end, and brass from a chest in a passage off the hall, which was full. A plain going-train in a plain case, with no striking. I wanted a clock that would not argue.
+
+  ---
+
+  Midnight, by agreement. Sat up by the new clock and watched the windows, and when I judged them at their dimmest I set the hands to the top of the dial and called it midnight. Nobody contradicted me. It is the first hour I have had in this house, and I made it.
+
+  By the hall clock, the second hour of the day. Ate. Bread, but bread at the second hour, which is breakfast. At home my mother put the bread out at the first bell and took it in at the second, and nobody in our house ever ate standing. I sat down to it, and it was better bread.
+
+  By the hall clock, the sixth hour. Polished the hall clock’s case with a rag and a little oil, the first polish it has had, which a new case wants more than an old one. The wood took it as a dry man takes water. My master used to say that the case is the clock’s coat, and that a maker who lets it go dull has let himself go dull.
+
+  By the hall clock, the tenth hour of the day, which I have made lamplighting. Went round with the taper to the lamps, which light for a taper and want nothing else of me. Wound the hall clock on the way. Wind at lamplighting and never after: a rule, now, and the first I have kept here.
+
+  ---
+
+  By the hall clock, the ninth hour. Thought of the great clock over the cathedral door, and of myself as a child under it with my neck bent back, certain that the eighth figure, the one at the bench who never moves, was the only one doing any work. I was right. It took a guild and a master to teach me that I had been right, and a house with no sun to make me say so.
+
+  By the hall clock, the fourth hour of the day. Wound the small clock I set to Ani on my first day here. It is wrong in this house by some number of hours I do not know and do not mean to find out. When it strikes six, it is six over the gorge. I correct it by nothing.
+
+  By the hall clock, the fifth hour. Heard from the desk the small sound I had been listening for: the tick of the hall clock settling, after some weeks, from quick to even, as an arbor beds into its pivot-hole. It is only the brass growing used to itself. I took off my cap, which is not a thing I do for a machine, and put it on again before anyone could see.
+
+  By the hall clock, the ninth hour of the day. Shelved the gallery wall again, by the clock this time: a shelf an hour, and bread between. It is the first wall in the house I am not ashamed of. The windows dimmed at the hour I said they would, within a few minutes, and I wrote the minutes down.
+
+  By the hall clock, the eighth hour. Fell asleep over the ruling pen, which is a poor habit in a man with wet ink, and woke by the clock and not by hunger, for the first time. I lay a while listening to the going-train, whose tick is dry and even, like a man with nowhere to be. I did not teach it that. I taught it only to begin, and it has done the rest.
+
+  By the hall clock, the first hour of the day. Settled the bread: a loaf at the second hour, a loaf at the tenth, and the heel kept for the morning. It is a very small rule and it has made me a different man, regular even in the legs. My mother would call it keeping a household. I call it a schedule, and say household only when the schedule is not listening.
+
+  By the hall clock, midnight. A year, by my reckoning: the days before the clock are guessed, and the days since it are counted. The clock has drifted against the windows a little with the seasons, and I have let it drift with them, a minute at a time. My master would say that a clock which agrees with a window is a weathercock. He would say it kindly.

@@ -1,0 +1,75 @@
+schema: 2
+id: punch-before-the-court
+kind: book
+status: draft
+title: "The Puppets before the Court: the Puppet-Man’s Book of Stourbridge Fair, in the Year 1731"
+spine: "PIEPOWDER"
+author: "Matthias Ackland, puppet-man, of the booth next the Court"
+date: { year: 1731, display: "Stourbridge Fair, by Cambridge, 1731" }
+
+stratum: 0
+class: 7
+division: 70
+mark: ACK
+form: ""
+
+language: english
+rewrite_of: the-court-of-pie-powder-at-stourbridge-fair
+physical:
+  dimensions_cm: [15, 15, 0.8]
+  mass_kg: 0.11
+  binding: "a small square book in printed paper wrappers of red and yellow cut from a showbill, a woodcut on the front of a little judge-figure in a great wig leaning out of a booth, the wrappers stitched with packthread; PIEPOWDER in black ink down the spine with an edition star, and the part numeral in roman on a small plate at the head of the spine"
+  cover: "A small square book in wrappers cut from a printed showbill, red and yellow in broad bands, the type of the old bill still showing at the edges: AT DUSK and A PENNY. In the middle of the front, a crude woodcut of a little wooden judge in an enormous wig leaning out over the board of a booth, one arm raised. The wrappers are stitched through with brown packthread, and fair-dust has greyed the lower edge. PIEPOWDER in black ink down the spine, with a small star, and a small plate at its head."
+  condition: worn
+  colour: "red"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: little-theatre
+tells: [imprint-checks]
+
+text: |
+  *A true account of the cases of the Court of Pie-Powder at Stourbridge Fair, 1731, as heard through one deal board by Matthias Ackland, motion-man, whose booth stands next the Court’s at the end of Cheapside Row; and as played each evening at dusk by his figures, a penny a head, scholars half.*
+
+  Between the Court and me there is one board, and a thin one. The Court sits from noon. I mend my figures in the afternoon and hear every word: the dealer, the carrier, the steward’s pen. By dusk I have the day’s case, and the people who were in Court come in to see if I have it right.
+
+  The figures are of lime-wood, carved by a turner in Trumpington Street, who has never seen a court and carved my Judge from a print of a bishop. He is twelve inches high, with a wig of horsehair glued on in three pieces and a nose I have since shortened with a rasp. My Constable is of pear. My horse was carved by the turner’s boy, who was told it was a dog and has not forgiven me for the mistake.
+
+  The booth is poles and painted cloth, with a stage as high as a man’s chest and a rail across the front that the children lean on. The bill hangs at the door, and a drum beside it that the boy beats from five. We have a bench for twenty, a rope for the standing, and a farmer’s wife who comes every evening to sell gingerbread at the back, and is never moved on.
+
+  Of the horse. The steward writes that its opinion was not asked. In my booth it was asked. My horse is of wood, in two halves, with the Gog Magog road painted on a cloth behind it, and when the carrier’s figure told it to go up the hill, it sat down. The house took this for its evidence, and found for the carrier before my Judge could.
+
+  Of the hops. I played the steward’s arm going into the pocket. My Judge’s arm, which is a long one, went in to the shoulder and came out with a real sprig of hawthorn from the hedge behind my booth. The Bury brewer, who had paid his penny, stood up and said it was the very hedge, and the house gave him a cheer he never had in Court.
+
+  Of the booth-ground. I have no hog among my figures, so the boy who set the stake back where it looked best came in free and grunted for it from behind the cloth, and was the best hog I have had. The Norwich man and the Kendal man came in together, which the steward calls the Court’s doing, and laughed at the same places.
+
+  My neighbours down the Row are the hop-factors on one side and a dealer in Kendal cloth on the other, and neither will come in, being in the Court by noon and asleep by dusk. Their journeymen, however, come in in a body at the second drum, with their pipes, and are the best audience a motion-man has had. They know the cases, and shout the verdicts before the Judge has reached the end of the sentence.
+
+  The voice. My Constable speaks through a reed in the mouth, which makes him squeak like a hinge, and the children fear him exactly as much as they are meant to. A man must not talk with the reed in, nor eat, nor laugh. Last Friday a bargeman made me laugh in the middle of the warrant, and the Constable said the word “Sir” in a voice that came from the back of the house, and nobody could say whose.
+
+  At noon the Court tried the cheese. At dusk I tried it in my own booth, with my Judge on the bench and a turnip painted yellow for the cheese, and the house full of the cheesemonger’s neighbours from Cottenham. My Judge found the cheese guilty of being one cheese, fined it, and sent it to the college cook, once. That got a shilling’s laugh.
+
+  ---
+
+  That was the evening the steward paid his penny. He came in at the back, sat at the end of the last bench, and watched my Judge, who wears a hat like his and sweeps his own bench before he sits on it. He laughed at the horse and at the hops. At the cheese he did not laugh, and he went out before the end.
+
+  Of the parrot. The steward writes that it said nothing all week and a great deal in Court, none of it fit for his book. The sailor had lodged it in my booth the first week, cage and all, for safety, and it heard my Constable every night. At the gingerbread stall it heard nobody worth answering. In Court it heard me through the board, trying my Constable’s voice, and answered me.
+
+  It gave the Court my Constable’s lines, which are rude about stewards, and the warranty was upheld. They were fit for my book, if not for his. The gingerbread-woman asked me to teach it something else before Sunday, as the Court had bid her, and I taught it to say “a penny a head,” which it says from her stall to all who pass.
+
+  Of the proctors. They came into my booth looking for scholars, and found a good many, at half price. The Corporation’s officers came in behind them to see that they looked at nothing else, and stayed for the cheese. For a quarter of an hour the University and the Town sat on the same bench and laughed at the same figure, which the Court has never managed.
+
+  A scholar of Trinity came on the Tuesday and corrected my Judge’s Latin, aloud, from the third bench. My Judge, who has none, heard him with great patience, and said that in this Court the Latin was done at noon and the English at dusk, and that the gentleman might take his choice. The scholar stayed for the cheese. The house has taken the answer for its own, and a boy repeats it at the drum.
+
+  The takings. A penny a head, scholars half, and a full house is eighty if you count the standing and the ones under the cloth. I play it twice in an evening on a good night, and thrice on none. From it the Corporation takes the ground-rent, the turner is paid for his pear, and the boy has a shilling the week and his supper. What is left a motion-man puts in a stocking, and the stocking does not talk.
+
+  Rain. On the Thursday the cloth of my roof let in the weather at the left-hand corner, and the Judge’s wig took it, and for a quarter of an hour my bench was a very small court of very wet men. They would not go. The boy held a pan over the Judge, who tried the case of the rain, and found it guilty, and fined it a penny, which the house put into the pan.
+
+  ---
+
+  Of my own case. On the last morning the steward brought his suit against me: that the play of the cheese brought the Court into contempt. I answered that the Court is the quickest in England and I am quicker, having tried the cheese in a quarter of an hour. A steward may not judge his own cause, and the Corporation’s officer had gone in to Cambridge, so the case was called, and could not be heard.
+
+  The bargemen. They come up from the Cam below Garlick Row at dusk, after the wharf has been shut, in their working clothes, with their pipes unlit and their hats in their laps, and sit on the rope. They know no law and want no instruction in it. They laugh at the horse every night, and on the Saturday the largest of them wept at the cheese, and when I asked him why he said it was the first thing he had understood all week.
+
+  The steward’s rule is that every case is ended before the parties leave the fair. They sat late by a candle lit from the cook-booth’s fire, and then the Court’s boards went onto the carts, and mine stood, the last booth in the field. I struck it at dawn, the farmer at the gate with his plough, and went home with my case open and the fair on my shoes, which is pie-powder.

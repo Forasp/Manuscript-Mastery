@@ -1,0 +1,86 @@
+schema: 2
+id: the-new-year-orders-of-a-confectioner
+kind: book
+status: draft
+title: "The New Year’s Orders of Jacques-François Gindre, Confectioner"
+title_original: "Commandes pour les étrennes"
+spine: "ETRENNES"
+author: "Jacques-François Gindre, confectioner"
+date: { year: 1816, display: "Geneva, the rue du Marché, December 1816 (a late copy)" }
+
+stratum: 4
+class: 3
+division: 60
+mark: GIN
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [22, 16, 1.4]
+  mass_kg: 0.19
+  binding: "a confectioner’s order-book of twenty-one quires in a cover of pink glazed paper of the kind he wraps sugared almonds in, the corners sticky, a little gilt border round the label; ETRENNES on the label; each volume a quire, numbered at its head"
+  cover: "A small order-book in a cover of glossy pink paper, the sort a confectioner twists round a cornet of sugared almonds, with a thin gilt border printed round a paper label: ETRENNES. The corners are tacky to the touch and a grain or two of sugar is caught in the fold. The frost-white bloom along its edges lies thick, like sugar."
+  condition: worn
+  colour: "pink"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: recursive
+    trigger: carry
+    ends: counter:fasten
+    note: "Put it down and it is back where you lifted it, on the counter of the shop. Fasten it, and it stays put."
+yield: { read: 3, shelve: 1 }
+room: loop-stack
+tells: [recursive]
+
+text: |
+  *Sunday 1 December.* The shop shut, and the moulds out on the long table for the month: horses, soldiers, mice, a fish, a little man in a cocked hat. I count them every year and the count is always the same, which is a comfort to a man with a month of orders coming. My wife did the sugar sums at the kitchen table and I said she had them right before she had finished, which annoyed her. We had the quiet till supper, the last we shall have this month.
+
+  *Monday 2 December.* The Rosier children: a sugar mouse each, pink, and a horse for the boy, which he will break on the stair on the first and cry over, and be given another from my drawer. I have put another horse in the drawer. It will not be there. I put it there anyway.
+
+  *Tuesday 3 and Wednesday 4 December.* Madame Chenevard, a cornet of dragées for each of her nephews, silver ones for the eldest. I had written it before she finished saying it, and she looked at the page and then at me. I said it is a poor confectioner who cannot guess Madame’s order. She was pleased. Everyone is pleased to be guessed.
+
+  *Thursday 5 and Friday 6 December.* Sugar dearer again. I buy it at the price and do not argue, which my wife says is a scandal in a Genevan. The gingerbread begun: horses, soldiers, a man on a horse, a lady with a fan. The shop smells of honey and aniseed all down the street.
+
+  *Sunday 8 December.* Shut for the day, and I spent the morning with the book of moulds on my knee, deciding nothing. My wife says I do it every year and every year decide the same. A man should be allowed to look at his horses before he casts them.
+
+  ---
+
+  *Monday 9 and Tuesday 10 December.* The marchpane fruit. Pears, apples, little plums with a sliver of angelica for a stalk. In the first December I was new to the marchpane and the pears came out lopsided, and the pears the children find on the morning of the first are those pears. Every year I see the Rosier boy lift one up and I blush.
+
+  This year’s pears are very good. I have had a great deal of practice. Nobody will ever eat one. My wife asks why I make them at all, and I say that an order is an order, and that a man who stops making pears because nobody will eat them has stopped being a confectioner.
+
+  *Wednesday 11 December.* Gingerbread men baked in three batches, the third a little dark at the edges, which the children will prefer. The boy who helps me iced the ladies’ fans white and the gentlemen’s coats brown, and signed his work by leaving a thumbprint on one hat. I let it stand. A shop ought to have a thumbprint in it somewhere.
+
+  *The Escalade.* The shop full till dark, and the children in it with their noses at the glass jars. I gave away more than I sold. The little Mivelaz girl from the rue de la Madeleine, who has no money and comes every year to look, had a sugar mouse, and was astonished. She is always astonished. It is the best thing in December.
+
+  ---
+
+  *Friday 13 and Saturday 14 December.* Orders for the soldiers, a box of twelve, painted in the colours of the Geneva contingent, red and yellow. Painted them all by Saturday night. The boy who helps me says I paint faster than any man he ever saw. I said I had been at it a long time. He is fourteen. He has been at it a long time too, and does not know it.
+
+  *Sunday 15 December.* Shut, and church, and a long walk by the Arve with my wife, who talked of her sister’s husband’s feet the whole way, and I did not mind. I have heard it before and it is a restful subject. At supper the boy who helps me came to the back door with a hot chestnut for each of us, which he said was a thing he had thought of himself. I did not say otherwise.
+
+  *Monday 16 to Saturday 21 December.* The cornets filled and twisted shut, the names on paper flags. Pink for the girls, white for the boys, silver dragées for the godchildren. My wife wrote the flags, in her careful hand, and said I knew the names before she asked them. I said I had a head for names.
+
+  *Sunday 22 December.* The shop shut, and the back door open by custom, and the mothers in a line out of it and into the street, cheerful in spite of the cold. I packed each order in the paper it was always packed in, with the flag on top. The Mivelaz girl came for her look at the jars, and I put a sugared almond in her mitten when she was not watching. She found it at the corner and turned round, and I was busy with the scales.
+
+  ---
+
+  *Monday 23 and Tuesday 24 December.* The shop shut early on Christmas Eve, as always. I walked by the lake. The water has gone down since the summer, and the boats lie where they should. I bought nothing for my wife. On the first she will have the shawl I bought her in the first December, the brown one, and she will say it is just what she wanted. It was.
+
+  *Wednesday 25 December.* Christmas. Shut all day, and the street quiet, and my wife and I and the boy who helps me had the small plum cake I make for ourselves and never sell. The boy told us what his mother had given him, which was a pair of mittens, and showed them. They were grey and a little large. He will grow into them, and has been told so.
+
+  *Thursday 26 and Saturday 28 December.* The orders fetched. Madame Chenevard’s girl came for the dragées and said Madame had told her I would know which were hers. The Rosier mother paid, and asked after my wife, as she does. The boy who helps me ate a broken soldier and thought I did not see. I always see.
+
+  *Sunday 29 December.* The accounts added at the kitchen table and found, as they are always found, a few francs short in the sugar and a few over in the almonds. My wife says the shop keeps a better set of books than I do. I put the broken ends of gingerbread in a bowl, and the bowl was empty by dusk, the boy being at the table.
+
+  ---
+
+  *Monday 30 December.* The last orders made up. The counter clear. The horse in the drawer, wrapped in pink paper, the best I ever made. I looked at it a long while. My wife came down and looked at it too, and said nothing, and took my arm.
+
+  *Monday 30 December, evening.* The jars filled back to their necks, the moulds washed and set on the high shelf where they live. My wife hung the pink aprons on their hook, and I swept the sugar from the board into a paper twist for the sparrows in the yard. They came as if they had been told the hour.
+
+  *Tuesday 31 December, morning.* The last cornets still to be fetched, and a steady trade in small things: a sugar mouse, a stick of barley sugar, two sugared almonds in a twist. The Rosier mother came for the soldiers and asked after my wife, and I said she was well, which she is. A confectioner’s last morning of the year smells of aniseed and wet wool and is, I think, the best.
+
+  *Tuesday 31 December, afternoon.* The last cornets fetched by three. Swept the floor, put the jars to rights, put up the shutters at dusk, and came home along the rue du Marché with my hands still smelling of aniseed. The Rosier boy will break his horse on the stair tomorrow. I shall have one in the drawer for him, one from the first December.

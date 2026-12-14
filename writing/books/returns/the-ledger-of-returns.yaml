@@ -1,0 +1,83 @@
+schema: 2
+id: the-ledger-of-returns
+kind: document
+status: draft
+review: [orcadian-reader]
+title: "A Ledger of Returns"
+spine: "RETURNS"
+author: "The house, and the keepers who used the slot"
+date: { year: null, display: "the Margin, kept by the house across many keepings" }
+home_slot: returns.ledger-stand
+carryable_in_pocket: false
+
+language: english
+physical:
+  dimensions_cm: [38, 25, 3]
+  mass_kg: 2.1
+  binding: "a long ledger half-bound in brown calf over plain buckram boards, the leaves ruled in three columns; the heading of every page printed in the house’s own card-type; the entries in many hands and inks, few and far apart, with whole runs of pages between them left blank; the open-hand watermark in the lower margin of every leaf"
+  cover: "A tall, heavy ledger in brown calf and buckram, its corners rubbed to the board. It lies face-down and open on the pale boards beside a sloped desk, its spine cracked a little from the fall. Turned over, a page ruled in three columns under a printed heading: RETURNED · TO · BY. Most of the pages are empty. Here and there, a few lines in a brush hand, a quick elegant one, crisp print, brown loops, and last of all soft pencil."
+  condition: worn
+  colour: "brown"
+
+length: excerpt
+yield: { read: 4, shelve: 0 }
+clues: [C-30]
+teaches: [returns:write-back, returns:turn-together]
+teaches_at: { "returns:write-back": 17, "returns:turn-together": 19 }
+puzzles: [returns.write-back, returns.turn-together]
+room: returns
+
+text: |
+  # A Ledger of Returns
+
+  *Kept by the house, for the keepers who use the slot. One entry to a return.*
+
+  RETURNED · TO · BY
+
+  ---
+
+  **Returned:** a child’s copybook of characters, nine leaves, sewn by the child, badly. **To:** the canal at Lin’an, the afternoon it went in. **By:** Wen Shuyi, Fourth Keeper.
+
+  I mended the sewing first. Then I thought better of it, took my stitches out and put the child’s back, because the child will want to find their own. My best paste, wasted. It was right, and I am still cross about it.
+
+  *Signed with a thumbprint, in paste.*
+
+  ---
+
+  **Returned:** the account-book of an oil-seller in the lamp market of Fustat, with every debt owed to him in it. **To:** the night of the market fire, the hour it burned. **By:** Yusuf ibn Haddad al-Warraq, Fifth Keeper.
+
+  A guest who has come to the wrong house is not kept for the pleasure of his company, however good. He is lit to his own door. Without this book his neighbours owed him nothing. Now they owe him again, and he will be glad, and they will not. Such is hospitality.
+
+  *Signed with a small lamp, drawn in one stroke.*
+
+  ---
+
+  **Returned:** nothing. **Tried:** one handbook of the lumen schools of Rotterdam, 2149. Still. **To:** no hour. **By:** H. Quist, IX.
+
+  The slot gave it back onto the boards at once, warm. There is no hour for it to go home to. The future it was written for will not now be built. Shelved again, under Projected. Logged so that nobody tries it twice.
+
+  *Signed in print, as everything is.*
+
+  ---
+
+  **Returned:** nothing! **Tried:** my old pocket-book, the red morocco, with all the beetles of the Breck in it, written out from memory! **To:** Norfolk, or anywhere it pleased! **By:** Erasmus Tull, Tenth Keeper!
+
+  It would not go in! The flap shut on it like a beak and put it back in my hand! I conclude that a thing written in this house has no home but here, which is a great compliment to the house and no use whatever to the beetles!
+
+  *Signed with a flourish like a wave, underlined three times.*
+
+  ---
+
+  **Returned:** nothing. **To:** —. **By:** M. Flett, Eleventh Keeper. House-year 58.
+
+  Wind none. Read the ledger through again, as I have every year when the register page turns: every entry, first to last, the way I read back the log at the light before I took a watch, so as to know what’s been done. Whatever is laid in here, I read. If the house goes round and takes its keepers round with it, as the registers say it does, I’ll read it next time too.
+
+  Nothing to return. Everything in the house is home but one, and that one stays where it is.
+
+  What’s left of a keeper is what they wrote. I’ve written a great deal, and most of it to you. If it turns while you’re still here, don’t stand out of its way on my account. Leave all of yours beside all of mine.
+
+  ---
+
+  *Below, in the house’s print, a line begun:*
+
+  By {cut}:

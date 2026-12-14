@@ -1,0 +1,88 @@
+schema: 2
+id: the-shrine-book-of-voltumna
+kind: book
+status: draft
+title: "The Shrine-Book of Voltumna: the Council of the Year the Latins Call 1688, as the Priests of the Shrine Saw It"
+spine: "RASNA"
+author: "the priests of the shrine of Voltumna below Velzna"
+date: { year: 1688, display: "Velzna, in the year the Latins call 1688" }
+
+stratum: 2
+divergence: { year: -90, point: "The Etruscan cities refuse Rome’s offer of citizenship and keep their league and their tongue, so Etruscan is still spoken in Tuscany." }
+class: 2
+division: 90
+mark: SHR
+form: ""
+
+language: etruscan
+physical:
+  dimensions_cm: [23, 16, 2]
+  mass_kg: 0.55
+  binding: "boards of pale limewood sewn to open from the right as the script runs, a small terracotta plaque of the shrine’s front set into the front board, red clay against pale wood, the leaves stained at the foot with altar-smoke; RASNA in black on the spine with an edition star, and the part numeral in arabic on a small plate at the head of the spine"
+  cover: "Smooth boards of pale limewood, almost white, the fine grain showing through a thin wax. Set into the front board, a small plaque of red terracotta moulded with a temple front: two columns, a deep porch and a low pediment with a figure too worn to read. The lower edge of every leaf is browned in a soft band, as if the book had stood near a fire that was mostly smoke. On the spine five angular letters running right to left, and a small star beside them."
+  condition: sound
+  colour: "cream and terracotta"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: chapel-of-rites
+tells: [imprint-wrong]
+rewrite_of: the-annals-of-the-twelve-cities
+
+text: |
+  *The shrine-book of the house of Voltumna below Velzna, written by the priests who serve the shrine.* This is not the annals. The annals are read from our steps each spring by the scribes of the city in the chair. This book is written by those who sweep the steps, and read by nobody, which is why it is accurate.
+
+  In the year the Latins call 1688, Velathri holding the chair. Before the council we swept the precinct, set upright the boundary stones the winter had leaned, and marked the god’s ground with lime, so the cities should know where their tents might stand. They know. They ask every year.
+
+  The gifts were brought on the first morning. Pupluna brought iron, weighed. Clevsin brought exactly what it brought last time. Caisra brought less, and spoke of the roads. Velzna, which calls the shrine its own, brought a great deal, and stood beside it.
+
+  Each city’s tents are set by lot, and Velzna’s lot is drawn by Velzna’s own man, and has fallen, in forty years, on the best ground, which is the ground nearest the shrine and furthest from the wind. Pupluna’s tents stood on the slope below the portico, where the wind comes in off the road, and Pupluna said nothing, and weighed its iron. We have remarked to the Zilath’s clerk that a lot which falls forty times in a row is a sign, and he has agreed that it is.
+
+  The iron of Pupluna is weighed, as it always is, on the shrine’s own scales, which are bronze and very old and have never been found out. Pupluna says they favour Caisra. Caisra says they favour Pupluna. We say they favour the god, who has no use for iron and has not complained of the weights. The scales are cleaned after every council with fine sand, by a priest who is paid in honey and is not thanked.
+
+  ---
+
+  The Latins’ three envoys were lodged in our houses, there being no other roof at the shrine fit for an envoy. The old man slept well. The young man asked for a second blanket. The lawyer asked what the god was owed for the lodging, was told nothing, wrote it down, and did not believe it.
+
+  On the morning the envoys were to be heard, the council asked the haruspices for the signs, as the law requires. Two sheep were offered at the altar in the proper form. The first liver was whole, and the council, being hungry, went to eat.
+
+  The annals say, as most years, that the council took the signs as favourable. The annals were not at the altar. The second liver, which the council did not wait for, was spotted on the left, which is the Latins’ side. We sent word to the Zilath before the envoys spoke. He listened. The annals do not say so.
+
+  The lawyer was found on our steps at dawn, counting them with his finger. There are fourteen, as he had been told by someone who had come before him, and he did not believe it until he had counted twice. We left him to it. A man who counts the steps of a shrine before he speaks in it is a man we can respect, and we respected him, and were careful what we said when he was near.
+
+  ---
+
+  A spotted liver is not a refusal. It is the god saying that the question is badly put, or put too soon. The old haruspex who read it told the Zilath so. Larth Ceicna, who is sensible for a Velathrine, asked which of the two. Too soon, said the haruspex.
+
+  The council heard the envoys standing, which is courteous. The old man spoke of the river, the young man of the roads, and the lawyer read the old offer with the salt-pans added. Nobody had told the god of the salt-pans. We thought this a discourtesy, and said so, to each other.
+
+  Then the council sat, which is final, and the Zilath answered. In our tongue he said: not this spring. The interpreter said it in theirs, and it was shorter in theirs. The annals have it as no. The annals write down the interpreter. We write down the Zilath, who chose his words under our portico.
+
+  The interpreter was a Tarchnan whose mother was a Latin, who had grown up between the two tongues and has the faults of both. He heard the Zilath say *not this spring*, and gave it in a single word of theirs, which in Latin is a short and heavy thing. He is not a liar. The Latins say *no* with a great deal of weight for so small a word, and he has lived among them.
+
+  That night the Zilath sat late under our portico and asked for nothing except to be left alone, which we were able to give him. We swept round him in the dark. In the morning he gave the council his answer, and the words he chose, we noticed, were fewer than the words he had been saying to himself.
+
+  ---
+
+  The envoys were feasted at the League’s charge, in our houses, at a cost the League has yet to send. Each was given a bronze mirror. The old man looked into his and said he had expected to look older. They went home on the fourth morning with their mirrors and the question put down.
+
+  The chariot course below the precinct runs round a post at its far end. For many springs that post had stood a foot inside the lime, on the god’s ground, where no post should stand, since horses foul what they go round. On the night before the chariots we moved it out, a foot.
+
+  A Tarchnan won the chariots with greys from the Maremma. The Velathri men said the course was short at the far post. It was measured, and was short by a foot. Nobody asked us. The surveyors asked their rods, which told the truth about the foot and nothing about the god.
+
+  The mirrors came from the League’s store with their backs plain, and the engraver of Velzna was sent for to cut something on them. He cut a horse. The old man asked what the horse was for. The engraver said that a mirror with a plain back looks like a threat, and a mirror with a horse is a gift. The old man said it was a very good horse.
+
+  The boxers practise on the grass below the precinct before the games, and we do not mind them, since a man who is being hit does not think of the god’s ground. This year they were moved a little way up the course, towards the post, so that they should not wander on to the lime. They wandered on to it all the same, and one fell on it and rose again, and the Velathri men took this for a sign in their favour.
+
+  ---
+
+  The prize was not taken back. In the winter the course was mended, as the annals say: the League’s men lengthened the course a foot at the near end, toward the river, which is nobody’s ground, and left the post where we had set it. They thought it their own idea. It was not.
+
+  On the last day the scribe of Velathri read the annals from our steps. He had stood all morning in the altar smoke, nobody having told him otherwise, and his voice failed on the treaty’s ferries. The Zilath read the rest. We brought the scribe honey and water. It is not in the annals, because it was not read.
+
+  We sent to the League an account for the lodging: three beds, four nights, a second blanket, and the sweeping of the stair. The League answers accounts as it answers envoys, in the following spring. The account is in the shrine’s book. We have written beside it that we did not ask for payment in iron.
+
+  The lawyer’s pillow was found under a bed when we turned out our houses after the council. It is a very good pillow. We have kept it by the portico in case the Latins return for it, and the young priest who sits by the steps in the afternoon has been found asleep on it, which we have not mentioned.
+
+  Next spring the chair goes to Velzna, and Velzna will say again that the shrine is Velzna’s. It is not. It is below Velzna, which Velzna mistakes for owning it. The shrine is the god’s, the ground ends at the lime, and the post stands a foot outside it, for anyone who asks.

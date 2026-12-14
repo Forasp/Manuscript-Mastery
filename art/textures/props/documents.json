@@ -1,0 +1,565 @@
+{
+ "_doc": "Document props: id -> face texture, size (w, h, thickness m), paper, ink. Written by art/tools/document_props.py.",
+ "documents": {
+  "the-returns-model-card": {
+   "file": "art/textures/props/doc_the-returns-model-card.png",
+   "size_m": [
+    0.15,
+    0.21,
+    0.0005
+   ],
+   "paper": "ivory",
+   "ink": "brown",
+   "face": "serif",
+   "room": "automaton-workshop",
+   "home_slot": "automaton-workshop.returns-model",
+   "lines": 20,
+   "px": 31
+  },
+  "the-twelve-clocks": {
+   "file": "art/textures/props/doc_the-twelve-clocks.png",
+   "size_m": [
+    0.125,
+    0.075,
+    0.0004
+   ],
+   "paper": "buff",
+   "ink": "green",
+   "face": "hand_green",
+   "room": "automaton-workshop",
+   "home_slot": "automaton-workshop.clock-wall",
+   "lines": 8,
+   "px": 34
+  },
+  "bindery-offcut-list": {
+   "file": "art/textures/props/doc_bindery-offcut-list.png",
+   "size_m": [
+    0.34,
+    0.07,
+    0.0002
+   ],
+   "paper": "cream",
+   "ink": "pencil",
+   "face": "hand_flett",
+   "room": "bindery",
+   "home_slot": "bindery.hidden-niche",
+   "lines": 46,
+   "px": 14
+  },
+  "the-card-at-the-centre": {
+   "file": "art/textures/props/doc_the-card-at-the-centre.png",
+   "size_m": [
+    0.075,
+    0.125,
+    0.0003
+   ],
+   "paper": "buff",
+   "ink": "pencil",
+   "face": "hand_flett",
+   "room": "catalogue-hall",
+   "home_slot": "catalogue-hall.circle-centre",
+   "lines": 20,
+   "px": 31
+  },
+  "a-childs-notebook-in-green": {
+   "file": "art/textures/props/doc_a-childs-notebook-in-green.png",
+   "size_m": [
+    0.15,
+    0.105,
+    0.004
+   ],
+   "paper": "cream",
+   "ink": "green",
+   "face": "hand_green",
+   "room": "cellar-archive",
+   "home_slot": "cellar-archive.chest-117",
+   "lines": 20,
+   "px": 22
+  },
+  "the-iron-door-plates": {
+   "file": "art/textures/props/doc_the-iron-door-plates.png",
+   "size_m": [
+    0.2,
+    0.36,
+    0.004
+   ],
+   "paper": "brass",
+   "ink": "black",
+   "face": "fell",
+   "room": "cellar-archive",
+   "home_slot": "cellar-archive.iron-door-plate",
+   "lines": 28,
+   "px": 25
+  },
+  "the-sump-notice": {
+   "file": "art/textures/props/doc_the-sump-notice.png",
+   "size_m": [
+    0.15,
+    0.22,
+    0.003
+   ],
+   "paper": "ivory",
+   "ink": "brown",
+   "face": "serif",
+   "room": "cellar-archive",
+   "home_slot": "cellar-archive.pump-housing",
+   "lines": 20,
+   "px": 35
+  },
+  "tulls-note-in-chest-117": {
+   "file": "art/textures/props/doc_tulls-note-in-chest-117.png",
+   "size_m": [
+    0.18,
+    0.115,
+    0.0002
+   ],
+   "paper": "cream",
+   "ink": "brown",
+   "face": "hand_tull",
+   "room": "cellar-archive",
+   "home_slot": "cellar-archive.chest-117",
+   "lines": 15,
+   "px": 27
+  },
+  "the-good-spares-label": {
+   "file": "art/textures/props/doc_the-good-spares-label.png",
+   "size_m": [
+    0.09,
+    0.06,
+    0.0005
+   ],
+   "paper": "buff",
+   "ink": "green",
+   "face": "hand_green",
+   "room": "chandlery",
+   "home_slot": "chandlery.mould-shelf",
+   "lines": 12,
+   "px": 34
+  },
+  "the-shrine-plaque": {
+   "file": "art/textures/props/doc_the-shrine-plaque.png",
+   "size_m": [
+    0.3,
+    0.45,
+    0.02
+   ],
+   "paper": "slate",
+   "ink": "lime",
+   "face": "uncial",
+   "room": "chapel-of-rites",
+   "home_slot": "chapel-of-rites.shrine",
+   "lines": 7,
+   "px": 31
+  },
+  "the-seventh-sheet": {
+   "file": "art/textures/props/doc_the-seventh-sheet.png",
+   "size_m": [
+    0.31,
+    0.21,
+    0.0002
+   ],
+   "paper": "cream",
+   "ink": "brown",
+   "face": "serif_italic",
+   "room": "cipher-cabinet",
+   "home_slot": "cipher-cabinet.desk",
+   "lines": 1,
+   "px": 62
+  },
+  "the-record-of-the-eleventh-world": {
+   "file": "art/textures/props/doc_the-record-of-the-eleventh-world.png",
+   "size_m": [
+    0.44,
+    0.28,
+    0.035
+   ],
+   "paper": "cream",
+   "ink": "black",
+   "face": "fell",
+   "room": "flett-shelves",
+   "home_slot": "flett-shelves.lectern",
+   "lines": 37,
+   "px": 10
+  },
+  "for-you-if-you-ever-eat": {
+   "file": "art/textures/props/doc_for-you-if-you-ever-eat.png",
+   "size_m": [
+    0.1,
+    0.15,
+    0.0005
+   ],
+   "paper": "grey-brown",
+   "ink": "pencil",
+   "face": "hand_flett",
+   "room": "hearth-hall",
+   "home_slot": "hearth-hall.buttery-hook",
+   "lines": 24,
+   "px": 28
+  },
+  "aired-on-the-second": {
+   "file": "art/textures/props/doc_aired-on-the-second.png",
+   "size_m": [
+    0.125,
+    0.09,
+    0.0005
+   ],
+   "paper": "buff",
+   "ink": "pencil",
+   "face": "hand_flett",
+   "room": "keepers-bedroom",
+   "home_slot": "keepers-bedroom.washstand",
+   "lines": 14,
+   "px": 28
+  },
+  "the-furnishings-list": {
+   "file": "art/textures/props/doc_the-furnishings-list.png",
+   "size_m": [
+    0.45,
+    0.3,
+    0.015
+   ],
+   "paper": "cream",
+   "ink": "black",
+   "face": "fell",
+   "room": "keepers-bedroom",
+   "home_slot": "keepers-bedroom.bedside-shelf",
+   "lines": 13,
+   "px": 28
+  },
+  "the-keepers-room-card": {
+   "file": "art/textures/props/doc_the-keepers-room-card.png",
+   "size_m": [
+    0.15,
+    0.1,
+    0.001
+   ],
+   "paper": "ivory",
+   "ink": "black",
+   "face": "fell",
+   "room": "keepers-bedroom",
+   "home_slot": "keepers-bedroom.door-frame",
+   "lines": 7,
+   "px": 51
+  },
+  "for-the-relief": {
+   "file": "art/textures/props/doc_for-the-relief.png",
+   "size_m": [
+    0.21,
+    0.14,
+    0.0002
+   ],
+   "paper": "ivory",
+   "ink": "pencil",
+   "face": "hand_flett",
+   "room": "keepers-quarters",
+   "home_slot": "keepers-quarters.kitchen-table",
+   "lines": 16,
+   "px": 28
+  },
+  "the-last-leaf": {
+   "file": "art/textures/props/doc_the-last-leaf.png",
+   "size_m": [
+    0.24,
+    0.16,
+    0.0002
+   ],
+   "paper": "ivory",
+   "ink": "pencil",
+   "face": "hand_flett",
+   "room": "keepers-quarters",
+   "home_slot": "keepers-quarters.desk",
+   "lines": 15,
+   "px": 28
+  },
+  "the-letter-drafts": {
+   "file": "art/textures/props/doc_the-letter-drafts.png",
+   "size_m": [
+    0.25,
+    0.2,
+    0.001
+   ],
+   "paper": "cream",
+   "ink": "pencil",
+   "face": "hand_flett",
+   "room": "keepers-quarters",
+   "home_slot": "keepers-quarters.sea-chest",
+   "lines": 20,
+   "px": 25
+  },
+  "the-study-chart": {
+   "file": "art/textures/props/doc_the-study-chart.png",
+   "size_m": [
+    0.9,
+    1.2,
+    0.003
+   ],
+   "paper": "buff",
+   "ink": "pencil",
+   "face": "hand_flett",
+   "room": "keepers-quarters",
+   "home_slot": "keepers-quarters.study-wall",
+   "lines": 21,
+   "px": 29
+  },
+  "the-clerks-release": {
+   "file": "art/textures/props/doc_the-clerks-release.png",
+   "size_m": [
+    0.31,
+    0.23,
+    0.001
+   ],
+   "paper": "cream",
+   "ink": "brown",
+   "face": "serif_italic",
+   "room": "lead-stack",
+   "home_slot": "lead-stack.clerks-desk",
+   "lines": 15,
+   "px": 29
+  },
+  "the-property-list": {
+   "file": "art/textures/props/doc_the-property-list.png",
+   "size_m": [
+    0.33,
+    0.205,
+    0.0002
+   ],
+   "paper": "ivory",
+   "ink": "pencil",
+   "face": "hand_flett",
+   "room": "little-theatre",
+   "home_slot": "little-theatre.prompt-desk",
+   "lines": 15,
+   "px": 23
+  },
+  "the-commissioners-minority-report": {
+   "file": "art/textures/props/doc_the-commissioners-minority-report.png",
+   "size_m": [
+    0.24,
+    0.18,
+    0.005
+   ],
+   "paper": "cream",
+   "ink": "pencil",
+   "face": "serif_italic",
+   "room": "lodestone-stack",
+   "home_slot": "lodestone-stack.desk",
+   "lines": 29,
+   "px": 17
+  },
+  "the-rite-card": {
+   "file": "art/textures/props/doc_the-rite-card.png",
+   "size_m": [
+    0.14,
+    0.09,
+    0.0005
+   ],
+   "paper": "cream",
+   "ink": "black",
+   "face": "fell",
+   "room": "loop-stack",
+   "home_slot": "loop-stack.snowless-sill",
+   "lines": 7,
+   "px": 59
+  },
+  "the-great-globe-makers-plate": {
+   "file": "art/textures/props/doc_the-great-globe-makers-plate.png",
+   "size_m": [
+    0.2,
+    0.28,
+    0.005
+   ],
+   "paper": "cream",
+   "ink": "black",
+   "face": "fell",
+   "room": "map-gallery",
+   "home_slot": "map-gallery.globe-plate",
+   "lines": 20,
+   "px": 34
+  },
+  "where-id-put-you": {
+   "file": "art/textures/props/doc_where-id-put-you.png",
+   "size_m": [
+    0.075,
+    0.125,
+    0.0003
+   ],
+   "paper": "buff",
+   "ink": "pencil",
+   "face": "hand_flett",
+   "room": "memory-theatre",
+   "home_slot": "memory-theatre.window-locus",
+   "lines": 16,
+   "px": 38
+  },
+  "the-test-pressing": {
+   "file": "art/textures/props/doc_the-test-pressing.png",
+   "size_m": [
+    0.26,
+    0.26,
+    0.001
+   ],
+   "paper": "cream",
+   "ink": "pencil",
+   "face": "serif_italic",
+   "room": "music-room",
+   "home_slot": "music-room.gramophone-nook",
+   "lines": 13,
+   "px": 48
+  },
+  "a-card-on-the-chair": {
+   "file": "art/textures/props/doc_a-card-on-the-chair.png",
+   "size_m": [
+    0.125,
+    0.075,
+    0.0003
+   ],
+   "paper": "ivory",
+   "ink": "pencil",
+   "face": "hand_flett",
+   "room": "returns",
+   "home_slot": "returns.chair",
+   "lines": 13,
+   "px": 25
+  },
+  "the-last-green-card": {
+   "file": "art/textures/props/doc_the-last-green-card.png",
+   "size_m": [
+    0.11,
+    0.07,
+    0.0004
+   ],
+   "paper": "buff",
+   "ink": "green",
+   "face": "hand_green",
+   "room": "returns",
+   "home_slot": "returns.slot-ledge",
+   "lines": 7,
+   "px": 58
+  },
+  "the-ledger-of-returns": {
+   "file": "art/textures/props/doc_the-ledger-of-returns.png",
+   "size_m": [
+    0.38,
+    0.25,
+    0.03
+   ],
+   "paper": "cream",
+   "ink": "pencil",
+   "face": "serif_italic",
+   "room": "returns",
+   "home_slot": "returns.ledger-stand",
+   "lines": 29,
+   "px": 13
+  },
+  "the-register-begun": {
+   "file": "art/textures/props/doc_the-register-begun.png",
+   "size_m": [
+    0.29,
+    0.22,
+    0.03
+   ],
+   "paper": "slate",
+   "ink": "black",
+   "face": "fell",
+   "room": "returns",
+   "home_slot": "returns.door-slot",
+   "lines": 11,
+   "px": 39
+  },
+  "the-slot-plate": {
+   "file": "art/textures/props/doc_the-slot-plate.png",
+   "size_m": [
+    0.09,
+    0.3,
+    0.004
+   ],
+   "paper": "brass",
+   "ink": "black",
+   "face": "fell",
+   "room": "returns",
+   "home_slot": "returns.slot-plate",
+   "lines": 11,
+   "px": 27
+  },
+  "the-four-inks-card": {
+   "file": "art/textures/props/doc_the-four-inks-card.png",
+   "size_m": [
+    0.08,
+    0.125,
+    0.0005
+   ],
+   "paper": "buff",
+   "ink": "green",
+   "face": "hand_green",
+   "room": "scriptorium",
+   "home_slot": "scriptorium.ink-rack",
+   "lines": 8,
+   "px": 58
+  },
+  "the-first-keepers-count": {
+   "file": "art/textures/props/doc_the-first-keepers-count.png",
+   "size_m": [
+    0.7,
+    0.45,
+    0.06
+   ],
+   "paper": "cream",
+   "ink": "pencil",
+   "face": "serif_italic",
+   "room": "tablet-vault",
+   "home_slot": "tablet-vault.end-tray",
+   "lines": 12,
+   "px": 34
+  },
+  "the-longest-note": {
+   "file": "art/textures/props/doc_the-longest-note.png",
+   "size_m": [
+    0.14,
+    0.1,
+    0.001
+   ],
+   "paper": "horn",
+   "ink": "green",
+   "face": "hand_green",
+   "room": "tablet-vault",
+   "home_slot": "tablet-vault.lamp-niche",
+   "lines": 0,
+   "px": 65,
+   "projection": {
+    "file": "art/textures/props/proj_the-longest-note.png",
+    "px": 45,
+    "hand": "green"
+   }
+  },
+  "the-tray-keepers-rule": {
+   "file": "art/textures/props/doc_the-tray-keepers-rule.png",
+   "size_m": [
+    0.46,
+    0.3,
+    0.02
+   ],
+   "paper": "gesso",
+   "ink": "soot",
+   "face": "serif_italic",
+   "room": "tablet-vault",
+   "home_slot": "tablet-vault.arch-board",
+   "lines": 14,
+   "px": 31
+  },
+  "letter-of-appointment": {
+   "file": "art/textures/props/doc_letter-of-appointment.png",
+   "size_m": [
+    0.1,
+    0.15,
+    0.002
+   ],
+   "paper": "cream",
+   "ink": "pencil",
+   "face": "hand_flett",
+   "room": "vestibule",
+   "home_slot": "vestibule.letter-rack",
+   "lines": 24,
+   "px": 28
+  }
+ }
+}

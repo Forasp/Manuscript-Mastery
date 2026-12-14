@@ -1,0 +1,195 @@
+{
+ "bmat": 1,
+ "base_color": [
+  1,
+  1,
+  1
+ ],
+ "base_maps": [
+  "cover_a-promenade-in-twelve-directions.webp",
+  "cover_a-promenade-in-twelve-directions_unid.webp",
+  "cover_a-summons-for-tuesday.webp",
+  "cover_a-summons-for-tuesday_unid.webp",
+  "cover_letters-to-a-daughter.webp",
+  "cover_letters-to-a-daughter_unid.webp",
+  "cover_the-compositors-notebook.webp",
+  "cover_the-compositors-notebook_unid.webp",
+  "cover_the-findings-abridged-for-schools.webp",
+  "cover_the-findings-abridged-for-schools_unid.webp",
+  "cover_the-last-directive.webp",
+  "cover_the-last-directive_unid.webp",
+  "cover_the-orderly-house.webp",
+  "cover_the-orderly-house_unid.webp",
+  "cover_the-sowers-almanack.webp",
+  "cover_the-sowers-almanack_unid.webp"
+ ],
+ "normal_maps": [
+  "cover_a-promenade-in-twelve-directions_normal.avif",
+  "cover_a-promenade-in-twelve-directions_unid_normal.avif",
+  "cover_a-summons-for-tuesday_normal.avif",
+  "cover_a-summons-for-tuesday_unid_normal.avif",
+  "cover_letters-to-a-daughter_normal.avif",
+  "cover_letters-to-a-daughter_unid_normal.avif",
+  "cover_the-compositors-notebook_normal.avif",
+  "cover_the-compositors-notebook_unid_normal.avif",
+  "cover_the-findings-abridged-for-schools_normal.avif",
+  "cover_the-findings-abridged-for-schools_unid_normal.avif",
+  "cover_the-last-directive_normal.avif",
+  "cover_the-last-directive_unid_normal.avif",
+  "cover_the-orderly-house_normal.avif",
+  "cover_the-orderly-house_unid_normal.avif",
+  "cover_the-sowers-almanack_normal.avif",
+  "cover_the-sowers-almanack_unid_normal.avif"
+ ],
+ "normal_scale": 1.0,
+ "orm_maps": [
+  "cover_a-promenade-in-twelve-directions_orm.avif",
+  "cover_a-promenade-in-twelve-directions_unid_orm.avif",
+  "cover_a-summons-for-tuesday_orm.avif",
+  "cover_a-summons-for-tuesday_unid_orm.avif",
+  "cover_letters-to-a-daughter_orm.avif",
+  "cover_letters-to-a-daughter_unid_orm.avif",
+  "cover_the-compositors-notebook_orm.avif",
+  "cover_the-compositors-notebook_unid_orm.avif",
+  "cover_the-findings-abridged-for-schools_orm.avif",
+  "cover_the-findings-abridged-for-schools_unid_orm.avif",
+  "cover_the-last-directive_orm.avif",
+  "cover_the-last-directive_unid_orm.avif",
+  "cover_the-orderly-house_orm.avif",
+  "cover_the-orderly-house_unid_orm.avif",
+  "cover_the-sowers-almanack_orm.avif",
+  "cover_the-sowers-almanack_unid_orm.avif"
+ ],
+ "roughness": 1.0,
+ "metallic": 1.0,
+ "occlusion_strength": 1.0,
+ "emissive": [
+  0,
+  0,
+  0
+ ],
+ "emissive_strength": 1.0,
+ "uv_scale": [
+  1,
+  1
+ ],
+ "wrap": "clamp",
+ "source": "art/tools/cover_arrays.py",
+ "room": "lodestone-stack",
+ "emissive_maps": [
+  "cover_a-promenade-in-twelve-directions_emissive.webp",
+  "cover_noglow_emissive.webp",
+  "cover_a-summons-for-tuesday_emissive.webp",
+  "cover_noglow_emissive.webp",
+  "cover_letters-to-a-daughter_emissive.webp",
+  "cover_noglow_emissive.webp",
+  "cover_the-compositors-notebook_emissive.webp",
+  "cover_noglow_emissive.webp",
+  "cover_the-findings-abridged-for-schools_emissive.webp",
+  "cover_noglow_emissive.webp",
+  "cover_the-last-directive_emissive.webp",
+  "cover_noglow_emissive.webp",
+  "cover_the-orderly-house_emissive.webp",
+  "cover_noglow_emissive.webp",
+  "cover_the-sowers-almanack_emissive.webp",
+  "cover_noglow_emissive.webp"
+ ],
+ "emissive_variants": [
+  [
+   1,
+   1,
+   1,
+   3.5
+  ],
+  [
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   1,
+   1,
+   1,
+   3.5
+  ],
+  [
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   1,
+   1,
+   1,
+   3.5
+  ],
+  [
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   1,
+   1,
+   1,
+   3.5
+  ],
+  [
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   1,
+   1,
+   1,
+   3.5
+  ],
+  [
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   1,
+   1,
+   1,
+   3.5
+  ],
+  [
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   1,
+   1,
+   1,
+   3.5
+  ],
+  [
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   1,
+   1,
+   1,
+   3.5
+  ],
+  [
+   0,
+   0,
+   0,
+   0
+  ]
+ ]
+}

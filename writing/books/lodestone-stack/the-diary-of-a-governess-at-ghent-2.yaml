@@ -1,0 +1,82 @@
+schema: 2
+id: the-diary-of-a-governess-at-ghent-2
+kind: book
+status: draft
+title: "The Diary of a Governess at Ghent, Part II: 1808"
+title_original: "Journal d’une gouvernante à Gand"
+spine: "GAND"
+author: "Adélaïde Morillon"
+date: { year: 1808, display: "Ghent, 1808" }
+
+stratum: 4
+class: 9
+division: 45
+mark: MOR
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [16, 10, 1.2]
+  mass_kg: 0.14
+  binding: "the second of three small diaries, a year each, in the regulation dark blue cloth over boards, a brass compass-rose let into the front board with its south-east-by-east point picked out; GAND in small gilt capitals on the spine; the spine faintly magnetic, so that iron filings cling along it in a fine fern; the volume number (2.1 to 2.16) in arabic on a small plate at the head of the spine"
+  cover: "A small diary in dark blue cloth, the corners rounded and the cloth rubbed pale along the bottom edge, as if it rode in an apron pocket. A brass compass-rose is let into the front board, its south-east-by-east point polished bright. GAND in small gilt capitals on the spine, a little dulled. Grey filings lie along the spine in a feathery line."
+  condition: worn
+  colour: "dark blue"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: possesses
+    trigger: carry
+    ends: counter:quell
+    note: "It would like you to turn the mattresses and walk somewhere and back. Quelled, it is a governess’s diary."
+yield: { read: 2, shelve: 1 }
+set: { id: the-diary-of-a-governess-at-ghent, index: 2, of: 3 }
+room: lodestone-stack
+found_in: chronicle-stacks
+tells: [possesses]
+
+text: |
+  **1808.** *The fourth year by the Kouter.*
+
+  *Monday 2 May.* The sheet: rise at six; turn the mattresses. Done.
+
+  Of my own: swifts over the Lys.
+
+  *Tuesday.* Madame: the grey frocks now; the blue are for little ones. Done.
+
+  Of my own: the girl minded.
+
+  *Wednesday.* The sheet: beat the carpets; open the windows from ten until noon. Done. Madame: the boy’s hair cut short for the summer, at the barber in the Hoogpoort. Done; he sat very still, and was given a sugar-plum, which he ate on the way home. The carpets were beaten in the yard, and the dust stood in the sun. Of my own: the carpets.
+
+  *Thursday.* The primer: read the page once; fold your hands. Done.
+
+  *Friday.* The sheet: scour the step; thank the baker; be home by noon. Done.
+
+  Of my own: the bread was warm.
+
+  *Saturday.* The sheet: wash the stair-rods; the market at eight, and buy no more than is on the list. Done. Madame: the girl to carry the basket, and the boy the umbrella, though there was no rain. Done. Of my own: the first strawberries, and they were small.
+
+  *Sunday.* Write home to Amiens. Done.
+
+  Of my own: Amiens.
+
+  *Monday 9 May.* The sheet: rise at six; the children to the Kouter and back. Done.
+
+  Of my own: a fine day.
+
+  *Tuesday 10 May.* The sheet: rise at six; wash the hands of the children before the primer. Done. The primer: the page on gratitude, and the girl to read it twice and say it back. She said it back a little slowly. Done. Of my own: she reads well.
+
+  *Wednesday.* The sheet: air the rooms; the grey frocks pressed. Done. Madame: the boy to be measured for a coat, the tailor to call at four. Done. The tailor measured him standing on a stool, and the boy held his arms out like a scarecrow and did not laugh. The grey frocks were hung to cool by the window. Of my own: the tailor had a cold.
+
+  *Friday 13 May.* The sheet: scour the step; thank the baker; be home by noon. Done. Madame: the cloth-merchant’s accounts to be copied fair by evening, forty lines, and I copied them without a blot. Done. Of my own: warm bread.
+
+  *Saturday.* The sheet: wash the windows of the front room; the market at eight. Done, the windows twice, the market once. The primer: the girl to read from the second book, and to read standing. Done; she read a page and a half, and did not stumble, and was told that was well. Of my own: swifts, very high.
+
+  *Sunday.* Write home to Amiens. Done; a letter of two sides, and the date at the head of it. Madame: Mass at ten, and the children in the grey. Done, and the children sat through the whole of it with their hands folded, and were thanked afterwards. Of my own: the bells.
+
+  *Monday 16 May.* The sheet: rise at six; walk at four; home by five. Done, all three. Madame: the boy’s lesson of the week to be said before supper. Said, without a pause, and the boy was pleased with himself in a quiet way. We walked along the Lys, and the water was low and brown and quite still. Of my own: the Lys, low.
+
+  *Thursday.* The primer: read the page once; fold your hands. Done; the girl read it once and folded hers, and the boy folded his before he was asked. The sheet: sleep at ten. Done, both children, and the house quiet by the quarter past. Of my own: Amiens, a little.
+
+  *Monday 23 May.* The sheet: rise at six; turn the mattresses; open the shutters wide. Done. Madame: the children to the Kouter and back, and to bow to the clock-seller’s wife. Done, and she bowed in return, very low, with a cake-tin in her hands. The children were gravely pleased. Of my own: the swifts again.

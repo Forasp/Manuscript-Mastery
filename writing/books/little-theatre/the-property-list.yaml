@@ -1,0 +1,49 @@
+schema: 2
+id: the-property-list
+kind: document
+status: draft
+review: [orcadian-reader]
+title: "Properties: The Widow’s Wake, Act II"
+spine: ""
+author: "Morgan Flett, the Eleventh Keeper"
+date: { year: null, display: "the Margin, house-year 55 of the Eleventh Keeping" }
+home_slot: little-theatre.prompt-desk
+carryable_in_pocket: true
+
+language: english
+physical:
+  dimensions_cm: [33, 20.5, 0.02]
+  mass_kg: 0.006
+  binding: "none: a single long sheet of lined foolscap torn from a lightkeeper’s indent pad, folded once lengthwise to fit the prompt desk’s clip; written in soft pencil, each item ticked in the margin; the house’s open-hand watermark in the lower corner"
+  cover: "A long, narrow sheet of cheap lined foolscap, folded once down its length and soft along the fold, the printed heading of an indent form (STATION · ARTICLES WANTED · QUANTITY) half crossed out at the top. Down the sheet, seven short lines in a small upright pencil hand, all but one with a neat pencil tick in the margin. A smudge of black stove-polish in one corner, and a small pencil sketch of a mantel clock with its hands at a quarter past four."
+  condition: sound
+  colour: "off-white"
+
+length: fragment
+drop_cap: false
+yield: { read: 2, shelve: 0 }
+teaches: [little-theatre:wake-set]
+teaches_at: { "little-theatre:wake-set": 5 }
+puzzles: [little-theatre.stage-the-wake]
+room: little-theatre
+
+text: |
+  *Properties. The Widow’s Wake, Act II: the kitchen. From the stage direction, item by item.*
+
+  A range. Canvas on a frame, black-leaded with stove-polish. One can drag it. ✓
+
+  A dresser with the good delft. Six blue-and-white plates and a jug, borrowed from the Hearth Hall. ✓
+
+  A table laid with cut bread. Pasteboard, sliced and painted. The real loaf went hard in a day. ✓
+
+  A bottle of whiskey and a smaller bottle of port. Water and burnt sugar, the way theatres do it. ✓
+
+  The mantel clock, stopped at a quarter past four. Not to be wound. Kate never touched it, and nor will I. ✓
+
+  Parlour door: left as it is. Nobody need be laid out.
+
+  One seat in the stalls, front row, middle. Dusted. ✓
+
+  ---
+
+  House-year 55. Stage swept. Baskets packed in the wings in the order above. Nobody ever saw this play. Now it has a kitchen and a stopped clock, and a seat for the one person I should like to see it. One is plenty. I have kept a lamp for fewer.

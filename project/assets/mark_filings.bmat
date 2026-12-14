@@ -1,0 +1,23 @@
+{
+ "bmat": 1,
+ "base_color": [
+  1,
+  1,
+  1
+ ],
+ "base_maps": [
+  "mark_filings_flat.png",
+  "mark_filings_standing.png"
+ ],
+ "wrap": "clamp",
+ "roughness": 0.9,
+ "metallic": 0.0,
+ "_decal": {
+  "mode": 1,
+  "variants": {
+   "flat": 0,
+   "standing": 1
+  },
+  "box": "size_x, size_z = 1.5 x footprint + 0.03 m; size_y 0.1; centred under the book"
+ }
+}

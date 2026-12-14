@@ -1,0 +1,12 @@
+# This repo is developed on Linux and on Windows. Normalize to LF in the object
+# store AND in the working tree, so a Windows checkout does not hand CRLF back
+# to the Linux side on the next commit.
+* text=auto eol=lf
+
+*.png binary
+*.bmesh binary
+*.bsb binary
+*.glb binary
+
+# Folded into the game repository: engine files stay in plain git, not Git LFS.
+* !filter

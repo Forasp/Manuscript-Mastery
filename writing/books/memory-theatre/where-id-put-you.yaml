@@ -1,0 +1,37 @@
+schema: 2
+id: where-id-put-you
+kind: document
+status: draft
+review: [orcadian-reader]
+title: "Where I’d Put You"
+spine: ""
+author: "Morgan Flett, the Eleventh Keeper"
+date: { year: null, display: "the Margin, house-year 47 of the Eleventh Keeping" }
+home_slot: memory-theatre.window-locus
+carryable_in_pocket: true
+
+language: english
+physical:
+  dimensions_cm: [7.5, 12.5, 0.03]
+  mass_kg: 0.003
+  binding: "none: a single blank catalogue card from the Vestibule drawers, buff, ruled in faint blue with one red rule at the head, a hole punched at the foot for the drawer rod; written in soft pencil; the house’s open-hand watermark in one corner"
+  cover: "A plain buff library catalogue card, slightly curled, with a round rod-hole punched near the bottom edge. The printed boxes at the top for call number, author and title have all been left empty. Below them, five short lines in a small upright pencil hand, and a dateline. One corner is softened and furred, as if the card had been carried a long time before it was put anywhere."
+  condition: sound
+  colour: "buff"
+
+length: fragment
+drop_cap: false
+yield: { read: 2, shelve: 0 }
+clues: [C-12]
+teaches: [memory-theatre:pencil-card]
+puzzles: [memory-theatre.pencil-card]
+room: memory-theatre
+
+text: |
+  Where I’d put you, if you were a book: by the window, in the seventh place, where the light comes in.
+
+  Theodosia says the art is to give a thing a place, so that it can be found again in the dark. I have never once had to look for you. You are in whichever margin I open next.
+
+  All the same: a place, in case.
+
+  House-year 47. Theatre swept, doors oiled. The light reaches the top tier first. M.F.

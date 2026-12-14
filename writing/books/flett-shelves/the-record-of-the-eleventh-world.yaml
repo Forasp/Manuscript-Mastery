@@ -1,0 +1,72 @@
+schema: 2
+id: the-record-of-the-eleventh-world
+kind: document
+status: draft
+review: [orcadian-reader]
+title: "The Record of the Eleventh Keeper’s World"
+spine: ""
+author: "The house"
+date: { year: null, display: "the Margin, kept through the Eleventh Keeping" }
+home_slot: flett-shelves.lectern
+carryable_in_pocket: false
+
+language: english
+physical:
+  dimensions_cm: [44, 28, 3.5]
+  mass_kg: 2.4
+  binding: "a tall house ledger in sea-grey buckram over heavy boards, ruled and columned like a light’s journal, with two columns, YEAR and KEPT; printed throughout in the house’s own card-type, the small upright print of the Vestibule’s catalogue cards; the open-hand watermark in the lower margin of every leaf; it lies open on the logbook lectern, and the leaves after the last entry are ruled and blank"
+  cover: "A tall, plain ledger in sea-grey buckram, the colour of the sea under cloud, lying open on a slanted lectern. The front board is unlettered: only the open hand, blind-stamped small at its centre. The open page shows two narrow ruled columns in faint blue, filled line by line in neat dark print, and the print stops two-thirds of the way down the right-hand page. Below it the ruling runs on, empty, onto the next leaf and the next."
+  condition: pristine
+  colour: "sea grey"
+
+length: fragment
+drop_cap: false
+yield: { read: 2, shelve: 0 }
+clues: [C-27]
+teaches: [flett-shelves:by-year, flett-shelves:the-lamp]
+puzzles: [flett-shelves.by-year, flett-shelves.the-lamp]
+room: flett-shelves
+
+text: |
+  *Orkney, in the attested world: what it keeps, a line to the year. These shelves run by year, from the floor up. When the record is shelved, light the lamp.*
+
+  1901. Births, Stromness: Flett, M.
+  1902. Tide-tables.
+  1903. Ferry bills.
+  1904. Day-books.
+  1905. Regatta cards.
+  1906. Harbour minutes.
+  1907. Dance programmes.
+  1908. School logs.
+  1909. Oil accounts.
+  1910. An exercise book: Flett, M.
+  1911. A keeper’s handbook.
+  1912. A guide; a herring report.
+  1913. Seed lists; a saga, a prize: Flett, M.
+  1914. Rolls of service.
+  1915. Letters, censored.
+  1916. Letters, censored.
+  1917. Letters, censored.
+  1918. Ration books.
+  1919. Peace programmes.
+
+  1920. Creel orders.
+  1921. Census schedules.
+  1922. Show catalogues; a tour.
+  1923. Concert bills.
+  1924. Kelp accounts; sea myths.
+  1925. Lifeboat cards.
+  1926. An almanac; a history. Keeper, Selvar light: Flett, M.
+  1927. Sale notices.
+  1928. Wireless times.
+  1929. Bus timetables.
+  1930. Pier dues.
+  1931. Gale reports.
+  1932. Egg prices.
+  1933. Hall bills.
+  1934. Knitting patterns.
+  1935. Jubilee programmes.
+  1936. Lighting-up times.
+  1937, 2 November. The light’s journal, kept on from the morning after.
+
+  *The ruling runs on, empty.*

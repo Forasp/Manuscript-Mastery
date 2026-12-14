@@ -1,0 +1,64 @@
+schema: 2
+id: geographical-historie-of-africa
+kind: book
+status: draft
+review: [arabic-reader, west-african-reader]
+title: "A Geographical Historie of Africa"
+title_original: "Della descrittione dell’Africa"
+spine: "LEO · HISTORIE OF AFRICA"
+author: "Leo Africanus (al-Ḥasan al-Wazzān)"
+date: { year: 1526, display: "written 1526, printed Venice, 1550; John Pory’s English, London, 1600" }
+
+stratum: 0
+class: 9
+division: 50
+mark: LEO
+form: ""
+
+language: italian
+physical:
+  dimensions_cm: [24, 17, 1.2]
+  mass_kg: 0.3
+  binding: "a house fair copy: plain dove-grey cloth over boards, the open-hand watermark in every leaf"
+  cover: "A plain dove-grey board, unlettered but for the title stamped in small plain capitals: A GEOGRAPHICAL HISTORIE OF AFRICA. A tall book, thin for its height; no ornament."
+  condition: pristine
+  colour: "dove grey"
+
+length: excerpt
+yield: { read: 2, shelve: 1 }
+room: own-timeline-wing
+tells: [imprint-checks]
+source:
+  edition: "A Geographical Historie of Africa, written in Arabicke and Italian by Iohn Leo a More, borne in Granada, and brought vp in Barbarie … Translated and collected by Iohn Pory (Londini: [Eliot’s Court Press] impensis Georg. Bishop, 1600; STC 15481), the third book, of Fez: its streets and houses, the great temple and its lectures, the colleges, and the shops by the great temple, pp. 124–128 and 131–132, and the seventh book, of the kingdom of Tombuto, pp. 287–288; the EEBO-TCP keyed transcription A05331 (CC0), every excerpted page checked against the page images of the Wellcome Library copy of the same imprint (Internet Archive b30334627)"
+  url: "https://github.com/textcreationpartnership/A05331"
+  licence: public-domain
+  translator: "John Pory (d. 1636)"
+
+text: |
+  A World it is to see, how large, how populous, how well-fortified and walled this citie is. The most part thereof standeth vpon great and little hils: neither is there any plaine ground but onely in the midst of the citie. The riuer entreth the towne in two places, for it is diuided into a double branch, one whereof runneth by new Fez, that is, by the south side of the towne, and another commeth in at the west side. And so almost infinitely dispersing it selfe into the citie, it is deriued by certaine conducts and chanels vnto euery temple, college, inne, hospitall, and almost to euery priuate house.
+
+  […] The most part of the houses are built of fine bricks and stones curiously painted. Likewise their bay-windowes and portals are made of partie-coloured bricke, like vnto the stones of Majorica. The roofes of their houses they adorne with golde, azure, and other excellent colours, which roofes are made of wood, and plaine on the top, to the end that in summer-time carpets may be spred vpon them, for here they vse to lodge by reason of the exceeding heate of that countrie.
+
+  Some houses are of two and some of three stories high, whereunto they make fine staires, by which they passe from one roome to another vnder the same roofe: for the middle part of the house is alwaies open or vncouered, hauing some chambers built on the one side, and some on the other. The chamber-doores are very high and wide: which in rich mens houses are framed of excellent and carued wood. Each chamber hath a presse curiously painted and varnished belonging thereunto, being as long as the chamber it selfe is broad: some will haue it very high, and others but sixe handfuls in height, that they may set it on the tester of a bed. All the portals of their houses are supported with bricke-pillers finely plaistered ouer, except some which stand vpon pillers of marble. The beames and transoms vpholding their chambers are most curiously painted and carued.
+
+  […] The chiefe Mahumetan temple in this towne is called Caruven, being of so incredible a bignes, that the circuit thereof and of the buildings longing vnto it, is a good mile and a halfe about. This temple hath one and thirtie gates or portals of a woonderfull greatnes and height. The roofe of this temple is in length 150. and in bredth about fowerscore Florentine cubites. […] Vnder which galleries there is a cell or storehouse, wherein oile, candles, mats, and other such necessaries for the temple are laid vp. Euery night in this temple are burnt nine hundred lightes; for euery arch hath a seuerall lampe, especially those which extend through the mid-quire. Some arches there are that haue 120. candles apeece: there are likewise certaine brasse-candlestickes so great and with so many sockets, as they will holde each one fifteene hundred candles. […]
+
+  About the wals of the said temple are diuers pulpits, out of which those that are learned in the Mahumetan lawe instruct the people. Their winter-lectures begin presently after sun-rise, and continue the space of an hower. But their summer-lectures holde on from the sunne going downe, till an hower and a halfe within night. And here they teach as well morall philosophie as the law of Mahumet. The summer-lectures are performed by certaine priuate and obscure persons; but in winter such onely are admitted to read, as be reputed their greatest clerkes. All which readers and professours are yeerely allowed most liberall stipends.
+
+  Moreouer in the citie of Fez are two most stately colleges, of which diuers roomes are adorned with curious painting; all their beames are carued, their walles consisting both of marble and freestone. Some colleges here are which containe an hundred studies, some more, and some fewer, all which were built by diuers kings of the Marin-familie. One there is among the rest most beautifull and admirable to behold, which was erected by a certaine king called *Habu Henon.* […] Through this college runneth a little streame in a most cleere and pleasant chanell, the brims and edges whereof are workmanly framed of marble, and stones of Majorica. […] In many places you may finde certaine verses, which declare what yeere the college was built in, together with many epigrams in the founders commendation. The letters of which verses are very great and blacke, so that they may be red a far off.
+
+  Here is to be seene an excellent fountaine of marble, the cesterne whereof containeth two pipes. Likewise here are three cloysters to walke in, most curiously and artificially made, with certaine eight-square pillers of diuers colours to support them. And betweene piller and piller the arches are beautifully ouercast with golde, azure, and diuers other colours; and the roofe is very artificially built of wood. The sides of these cloysters are so close, that they which are without cannot see such as walke within. The walles round about as high as a man can reach, are adorned with plaister-worke of Majorica. […] This college-gates are of brasse most curiously carued, and so are the doores artificially made of wood. In the chappell of this college standeth a certaine pulpit mounted nine staires high, which staires are of iuorie and eben.
+
+  Some affirme, that the king hauing built this college, was desirous to knowe how much money he had spent in building it; but after he had perused a leafe or two of his account-booke, finding the summe of fortie thousand duckats, he rent it asunder, and threw it into the foresaid little riuer, adding this sentence out of a certaine Arabian writer: Each pretious and amiable thing, though it costeth deere, yet if it be beautifull, it cannot choose but be good cheape: neither is any thing of too high a price, which pleaseth a mans affection. Howbeit a certaine treasurer of the kings, making a particular account of all the said expences, found that this excellent building stood his master in 480000. duckats.
+
+  The other colleges of Fez are somwhat like vnto this, hauing euery one readers and professors, some of which read in the forenoone, and some in the afternoone. In times past the students of these colleges had their apparell and victuals allowed them for seuen yeeres, but now they haue nothing gratìs but their chamber. […] Now these colleges are furnished with no schollers but such as are strangers, and liue of the citie-almes: and if any citizens dwell there, they are not aboue two or three at the most. The professor being ready for his lecture, some of his auditors readeth a text, whereupon the said professor dilateth, and explaneth obscure and difficult places. Sometimes also the schollers dispute before their professor.
+
+  Each trade or occupation hath a peculiar place allotted thereto, the principall whereof are next vnto the great temple: for there first you may beholde to the number of fowerscore notaries or scriueners shops, whereof some ioine vpon the temple, and the residue stand ouer against them: euery of which shops hath alwaies two notaries. Then westward there are about thirtie stationers or booke-sellers.
+
+  The shoo-merchants which buie shooes and buskins of the shoomakers, and sell them againe to the citizens, inhabite on the south side of the temple: and next vnto them, such as make shooes for children onely, their shops being about fiftie. On the east side dwell those that sell vessels and other commodities made of brasse. Ouer against the great gate of the said temple stands the fruit-market, containing fiftie shops, where no kinde of fruit is wanting. Next vnto them stand the waxe-merchants, very ingenious and cunning workmen, and much to be admired. Here are merchants factors likewise, though they be but few. Then followes the herbe-market, wherein the pome-citrons, and diuers kindes of greene boughes and herbes doe represent the sweete and flourishing spring, and in this market are about twentie tauernes: for they which drinke wine, will shrowd themselues vnder the shadie and pleasant boughes.
+
+  […] Then come you to the sadlers-shops: and next of all to the street of porters, who (as I suppose) are aboue three hundred: these porters haue a consul or gouernour, who euery weeke allotteth vnto part of them some set busines. The gaine which redoundeth thereof they put into a coffer, diuiding it at the weekes end among them, which haue wrought the same weeke. Strange it is to consider how exceedingly these porters loue one another; for when any of them deceaseth, the whole companie maintaineth his widow and fatherlesse children at their common charge, till either she die, or marrieth a new husband. The children they carefully bring vp, till they haue attained to some good arte or occupation. Whosoeuer of them marrieth and hath children by his wife, inuiteth most part of his companie vnto a banquet: who being thus inuited, present each of them some gift or other vnto the good man, or his wife. No man can be admitted into their companie, vnlesse first he banqueteth the principall men thereof: otherwise he is to haue but halfe a share of the common gaine. Free they are from all tributes and exactions: yea their bread is baked of free cost. If any of them be taken in any hainous offence, he is not publikely but priuately punished. While they are at worke they all weare short garments of one colour: and at vacant times they are apparelled as themselues thinke good: but howsoeuer it be, they are most honest and faire-conditioned people.
+
+  *Of the kingdome of Tombuto.* This name was in our times (as some thinke) imposed vpon this kingdome from the name of a certain towne so called, which (they say) king *Mense Suleiman* founded in the yeere of the Hegeira 610. and it is situate within twelue miles of a certaine branch of Niger, all the houses whereof are now changed into cottages built of chalke, and couered with thatch. Howbeit there is a most stately temple to be seene, the wals whereof are made of stone and lime; and a princely palace also built by a most excellent workeman of Granada. Here are many shops of artificers, and merchants, and especially of such as weaue linnen and cotton cloth. And hither do the Barbarie-merchants bring cloth of Europe. […] Here are many wels, containing most sweete water; and so often as the riuer Niger ouerfloweth, they conueigh the water thereof by certaine sluces into the towne.
+
+  […] Here are great store of doctors, iudges, priests, and other learned men, that are bountifully maintained at the kings cost and charges. And hither are brought diuers manuscripts or written bookes out of Barbarie, which are sold for more money then any other merchandize. The coine of Tombuto is of gold without any stampe or superscription: but in matters of smal value they vse certaine shels brought hither out of the kingdome of Persia, fower hundred of which shels are worth a ducate: and sixe peeces of their golden coine with two third parts weigh an ounce. […] their towne is much in danger of fire: at my second being there halfe the town almost was burnt in fiue howers space.

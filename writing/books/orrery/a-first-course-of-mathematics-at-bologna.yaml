@@ -1,0 +1,76 @@
+schema: 2
+id: a-first-course-of-mathematics-at-bologna
+kind: book
+status: draft
+title: "A First Course of Mathematics, Read in the Archiginnasio at Bologna"
+title_original: "Primo corso di matematica, letto nell’Archiginnasio di Bologna"
+spine: "MATEMATICA"
+author: "Dottoressa Orsola Tagliaferri, reader in mathematics"
+date: { year: 1655, display: "Bologna, 1655" }
+
+stratum: 2
+divergence: { year: 1290, point: "Bologna admits women to its schools from 1290, and within a century half the doctors of Europe are women." }
+class: 5
+division: 0
+mark: TAG
+form: ""
+
+language: italian
+physical:
+  dimensions_cm: [17, 11, 2]
+  mass_kg: 0.3
+  binding: "octavo in stiff vellum gone the colour of weak tea, with yapp edges and two faded red silk ties, the arms of the Studio stamped small in black on the front; a student’s fair copy of the lectures in a quick, clear italic, the figures drawn with compass and ruler in brown ink; MATEMATICA inked down the spine, and the part number in arabic on a small vellum plate at the head of the spine"
+  cover: "Stiff vellum the colour of weak tea, gone darker where hands have held it, the edges turned over a little at the fore-edge. A small black stamp of a shield on the front, the device worn too flat to read. Two faded red silk ties, one shorter than the other. The title inked down the spine in a brown italic."
+  condition: worn
+  colour: "weak-tea vellum"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: orrery
+tells: [imprint-wrong]
+
+text: |
+  *Lecture the first, of the point and the line, read in the hall of the artists on the first day of term, the class mixed as usual, and larger than last year’s by a bench.*
+
+  A line has no breadth. Signor Zucchini asks how, then, it can be drawn. It cannot, Signore. What you draw is a reminder. Keep the reminder thin and the line in your head, and you will do well here; keep the line on the paper, and you will do well in the cloth trade, which also needs you.
+
+  A point is that which has no part. Signorina Cuppini asks whether it is then nothing. It is less than nothing, Signorina, and more useful, because you may put it anywhere. Put down two, and Euclid lets you draw a line between them. That is his first request, and he makes it humbly, as a guest asks for the salt.
+
+  ---
+
+  *Of the first book.* We shall be through the first book of Euclid by Christmas. At the fifth proposition, that the angles at the foot of a triangle with two equal sides are equal, half of every class stops, as a mule stops at a plank bridge. The students of Paris call it the bridge of asses. I call it the first door that sticks. Push.
+
+  *Of proportion.* Proportion is not equality. A small arch of the portico of the Servi and a great one are not equal; they have the same reason, height to span. Euclid’s fifth book tells you how to say that two reasons are the same without measuring either, by taking multiples of each. It is the hardest book of the thirteen, and the most courteous.
+
+  Signor Bonfiglioli asks whether there is a proportion between a line and a weight. There is not, Signore. A reason holds only between things of one kind: line to line, weight to weight, a year to a year. Between a line and a weight there is only a man with a steelyard, and he is in the market, not in Euclid.
+
+  *Of the fifth request.* Euclid asks, in his fifth request, that if a line falling across two others makes the inner angles on one side together less than two right angles, then the two will meet on that side, if you carry them far enough. He asks it as a man asks who is not sure of the answer. For two thousand years the schools have tried to prove it from the other four, and for two thousand years they have failed, and the proofs fill a cupboard in the library of the Archiginnasio. I advise you to read none of them before dinner.
+
+  *Of the compass.* Each of you will be given a pair of compasses and told to draw a circle. Signorina Cuppini draws hers freehand and asks whether it counts. It does not, Signorina, but it is a very fine egg. The compass is the one tool of the schools that cannot flatter you, because it does only one thing, and I will have no pencil used for circles in this hall before Michaelmas.
+
+  ---
+
+  *Of the new algebra.* The old masters of the abacus called the number they sought *the thing*, and wrote the word out every time, and grew old doing it. Now we write it as a letter, and the numbers we know as letters too, and then the sum does not care whose cloth it is, or whose saffron. It is a great economy of ink.
+
+  Signorina Ottani asks what becomes of a debt, a quantity less than nothing, when it is multiplied by itself. It becomes a credit, Signorina. You may dislike this; the bankers of Via Castiglione have disliked it for two hundred years, and still they keep their books by it.
+
+  If you want to see a proportion laid out large, go to San Petronio, where this summer they are setting a line of brass in the floor for the noon sun to walk along. There is a hole in the roof, a spot of light on the paving, and the year divided up the length of the church. It is the longest proportion in the city. Do not step on it.
+
+  *Of the Asinelli.* Signor Bonfiglioli has a cousin who says the great tower of the Asinelli is a hundred and twenty paces tall, and Signor Zucchini says it is ninety. Go out at noon, I told them, and measure the shadow of the tower and the shadow of a man, and bring me the proportion. A man is a stick, and the tower is a larger stick. They came back at the second hour of the afternoon, very hot, with a number each, and the numbers differed by four paces, and the porters at the foot of the tower had made a wager of it.
+
+  ---
+
+  *Of indivisibles.* In the last weeks we come to the method that was taught from this chair before me, by the Dottoressa who taught me: that a figure may be thought of as made of lines, as a cloth is of threads, and a solid of planes, as a book is of leaves. Where every thread of one cloth matches a thread of another, the cloths are equal.
+
+  Push a stack of coins askew, so that it leans like the Garisenda, and it is still the same coins. That is the method, and Signor Zucchini asks how many lines make a figure. I do not know, Signore. Nor did she. She said that whoever answered it would found a new mathematics, and she hoped it would be one of us, and soon, because she was tired of being asked.
+
+  *Of the examination.* At the end of the term each of you will be set one proposition and a board, and given as long as it takes the porter to snuff the candles in the hall. You may not bring a book. You may bring a friend, who may not speak. Last term I examined a student from Ferrara who proved the fifth proposition through to its end in perfect silence and sat down, and I passed her at once, because she had understood that a proof is also a manner.
+
+  *Of the fees.* Those of you who have not paid the reader’s fee for the term are reminded that a mathematician without a purse is a very pure mathematician, and that I am not one. Leave it with the beadle, in coin, and not in theorems. Signorina Ottani’s father has offered me a cheese, and the offer has been declined, though it was a good cheese, and it is in my cupboard under protest.
+
+  *Of what comes after.* In the spring we shall read the second book, which is about rectangles, and you will find that after the circle they are a rest. Then the third, which is about the circle again, and is not. Do not be alarmed by the names of the books, which are a bookseller’s convenience; Euclid wrote one long argument and the copyists cut it up, as a butcher cuts a pig, for the market.
+
+  *Of the vacation.* Over the feast of the Assumption the hall is shut and the porter sweeps it. Take with you three things: the first book of Euclid, a pair of compasses, and a question you cannot answer. Let the question ride beside you in the cart. By the time you are at your mother’s door you will have found that it was a better companion than either of the others.
+
+  The question I wished you had asked, and nobody did, is where a line goes when you have finished drawing it. I asked her that, in my first year, on the last bench. She said: on, Orsola, as long as anybody needs it. Then she rubbed out the board and sent us out into the rain, and the porticoes kept us dry all the way home.

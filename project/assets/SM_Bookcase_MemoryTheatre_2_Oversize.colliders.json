@@ -1,0 +1,218 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_Bookcase_MemoryTheatre_2_Oversize_Back",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.472059,
+        0.835,
+        0.016
+      ],
+      "pos": [
+        0.0,
+        1.12,
+        -0.016
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_MemoryTheatre_2_Oversize_Plinth",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.472059,
+        0.1425,
+        0.420812
+      ],
+      "pos": [
+        0.0,
+        0.1425,
+        -0.420812
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_MemoryTheatre_2_Oversize_Shelf0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.472059,
+        0.0125,
+        0.295532
+      ],
+      "pos": [
+        0.0,
+        0.2975,
+        -0.315532
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_MemoryTheatre_2_Oversize_Shelf1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.472059,
+        0.0125,
+        0.295532
+      ],
+      "pos": [
+        0.0,
+        0.7625,
+        -0.315532
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_MemoryTheatre_2_Oversize_Shelf2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.472059,
+        0.0125,
+        0.295532
+      ],
+      "pos": [
+        0.0,
+        1.2275,
+        -0.315532
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_MemoryTheatre_2_Oversize_Shelf3",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.472059,
+        0.0125,
+        0.295532
+      ],
+      "pos": [
+        0.0,
+        1.474167,
+        -0.315532
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_MemoryTheatre_2_Oversize_Shelf4",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.472059,
+        0.0125,
+        0.295532
+      ],
+      "pos": [
+        0.0,
+        1.720833,
+        -0.315532
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_MemoryTheatre_2_Oversize_SideL",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.118902,
+        1.2,
+        0.420998
+      ],
+      "pos": [
+        0.590961,
+        1.2,
+        -0.420998
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_MemoryTheatre_2_Oversize_SideR",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.118902,
+        1.2,
+        0.420118
+      ],
+      "pos": [
+        -0.590961,
+        1.2,
+        -0.420118
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_MemoryTheatre_2_Oversize_Top",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.472059,
+        0.2225,
+        0.427112
+      ],
+      "pos": [
+        0.0,
+        2.1775,
+        -0.427112
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

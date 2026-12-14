@@ -1,0 +1,44 @@
+schema: 2
+id: selvar-coast-4
+kind: book
+status: draft
+review: [orcadian-reader]
+title: "Admiralty Survey of the Selvar Coast, Orkney: Sheet 4, Kirk Bay and the Holm of Selvar"
+spine: "KIRK BAY"
+author: "Hydrographic Department of the Admiralty"
+date: { year: 1898, display: "Orkney, 1898" }
+
+stratum: 0
+class: 9
+division: 80
+mark: ADM
+form: s
+
+language: english
+physical:
+  dimensions_cm: [78, 8, 8]
+  mass_kg: 0.25
+  binding: "none: a single fair-drawn survey sheet in ink and watercolour on heavy hand-made drawing paper, backed with linen, rolled and tied with red tape"
+  cover: "A tight roll of buff, linen-backed paper tied with faded red tape, one end of the tape replaced with a length of tarred twine. On the outside, in small upright copperplate ink: SELVAR — KIRK BAY. The lower end of the roll is grey with old lamp-soot."
+  condition: worn
+  colour: "buff"
+
+length: fragment
+drop_cap: false
+yield: { read: 1, shelve: 1 }
+puzzles: [map-gallery.one-coast]
+set: { id: selvar-coast, index: 4, of: 5 }
+room: map-gallery
+whole: true
+tells: [imprint-checks]
+
+text: |
+  # ORKNEY — THE SELVAR COAST. SHEET 4
+
+  Kirk Bay and the Holm of Selvar. Continued westward on Sheet 3, eastward on Sheet 5.
+
+  *Kirk Bay.* The village of Kirkhouse stands at its head; the church spire is conspicuous. A stone pier, drying at low water. Anchorage in 4 fathoms, mud, sheltered from all but easterly winds.
+
+  *Leading marks.* The spire in line with the cairn on Hammars Hill, bearing S. ½ W., leads clear of the Bow Rocks.
+
+  *The Holm of Selvar.* A green holm, 60 feet high, a cable off the east point of the bay. Seals haul out on its north side. Boats may land in fine weather on the south side.

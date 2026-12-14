@@ -1,0 +1,83 @@
+schema: 2
+id: the-rain-book-of-the-treaty-office
+kind: book
+status: draft
+review: [malayalam-reader]
+title: "The Rain-Book of the Treaty Office at Ernakulam: What Was Agreed and What Fell, District by District, 2106–2111"
+spine: "TREATY DAY"
+author: "the Treaty Office of the Coast, Ernakulam"
+date: { year: 2111, display: "Ernakulam, 2111" }
+
+stratum: 3
+divergence: { year: 2066, point: "The monsoon is negotiated each spring, by treaty, between the coast and the sky." }
+class: 0
+division: 80
+mark: ERN
+form: ""
+
+language: malayalam
+physical:
+  dimensions_cm: [30, 21, 1]
+  mass_kg: 0.35
+  binding: "a slim register in covers of grey grown cloth that darkens in close air and lightens when it is dry, sewn with grey coir thread, the leaves ruled in tables of district, agreed day, agreed measure and measure fallen; TREATY DAY in silver on the spine, and the part number in arabic on a small plate at the head of the spine"
+  cover: "Thin, flexible covers of a fine grey cloth that was grown rather than woven, with no thread to it at all, only a faint even nap like the skin of a leaf. In a dry room it is the pale grey of a pavement at noon; in a close one it darkens slowly to slate, from the edges inward, and lightens again when the air clears. Sewn at the fold with grey coir thread. A small printed label: Treaty Office of the Coast, Rain-Book. TREATY DAY in silver on the spine, and a small plate at its head for the part number."
+  condition: sound
+  colour: "grey"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+rewrite_of: treaty-day-at-kochi
+room: cellar-archive
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  *The rain-book of the Treaty Office of the Coast, Ernakulam: what was agreed at each spring sitting, and what fell, district by district, 2106 to 2111. Measures in millimetres, to the tenth, as the treaty states them. The Office drafts the coast’s side of the table and holds the other party to its side, so far as a party that does not speak can be held.*
+
+  2106. Agreed day, the first of June; fell, the first of June at 4.10 p.m. over Ernakulam, signed. Kottayam: agreed for the month, 610.0; fallen, 608.4. Idukki, the hills: agreed, 980.0; fallen, 1,004.6. The delegate for the hills declared herself satisfied. The Office records the excess as goodwill, and does not invoice it.
+
+  August 2106. The dry day for the long race on the backwaters, agreed at clause nineteen: delivered, from dawn to dusk, with a light following wind, which was not agreed. The signing shower over Fort Kochi, the spring before: 2.6 mm, falling chiefly on children in silk, as the town arranges.
+
+  Of the gauges. The Office keeps a copper gauge at every district seat, read at nine each morning by the clerk of the taluk, written in a book, and the book sent to Ernakulam by the coast road once a week. The treaty states the measure to the tenth of a millimetre, though the treaty names no one who can read to the tenth. The gauge at Idukki stands nearer the other party than any, and the clerk reads it twice, once for the coast and once for the hill. The Office has asked that it be moved lower, and has been told that it cannot be moved lower than the hill.
+
+  ---
+
+  The next spring. Agreed day, the second of June, at the coast’s request, the schools having asked for one more day of term. Fell, the second of June, signed. Alappuzha, the backwaters: agreed, 520.0; fallen, 519.8. The Office records a shortfall of 0.2, and has decided, after an adjournment, not to pursue it.
+
+  The same sitting, the lesser districts. Thrissur: agreed, 570.0; fallen, 575.1. Palakkad, which has less rain than anyone on the coast and says so: agreed, 410.0; fallen, 402.2. The delegate for Palakkad was reminded that the figure is the best in her district’s recorded history. She said it was not saying much, and asked that she be minuted as having said so. She is minuted.
+
+  2108. The spring sitting adjourned without the other party’s drop. The day in the minutes, the first of June, went unsigned. The rains fell late, at night, in every district, without signature, and exceeded the coast’s proposed measures in every one. The Office records the rains as received under no treaty, and thanks them, in the minute, for coming at all.
+
+  Of the rains of 2108, computed afterwards from the gauges, there being no agreed measures, against the coast’s own proposed ones. Kottayam: proposed, 610.0; fallen, 702.3. Alappuzha: proposed, 520.0; fallen, 611.8. Idukki: proposed, 980.0; fallen, 1,141.0. The clerks computed the excess district by district, with care, and the Office notes that it is the largest excess in this book and has no signature to put it down to.
+
+  Treaty Day, 2108. The Office’s register of permits shows the town’s festival, the race and the feast all postponed, by the corporation, to the day of the emergency sitting, the thirtieth of June. The other party signed at 3.40 p.m., and its signing shower over Fort Kochi measured 61.2 mm in forty minutes, the heaviest in this book. The feast was eaten under tarpaulins, standing, in it.
+
+  ---
+
+  The Office notes, for the record, that the town remembers its Treaty Day of 2108 as kept in the monsoon itself. The Office’s gauges remember it as kept in the signing shower, which is a treaty rain, and therefore the town’s, and therefore, in the Office’s view, a better story. The Office has no objection to either.
+
+  August 2108. The dry day for the long race, agreed at the emergency sitting: not delivered. It rained on the backwaters from dawn, and the oars could not be heard. The race was rowed in October, in a fair wind. The Office paid the boat clubs for the hire of their boats one month more, at the coast’s charge, on the clubs’ invoices, which were very exact.
+
+  The boat clubs’ invoices for the month’s extra hire, entered: nine clubs, nine invoices, every one exact. One was for an oar, lost, the club says, in the monsoon, and the Office suspects in the October race, which was won by the club that lost it. The Office has paid the oar. It has noted, in its own mind, that the club rowed very well for a crew an oar short.
+
+  2109. Agreed day, the first of June; fell, the first of June, signed. Alappuzha: agreed, 540.0; fallen, 596.2. The backwaters came up a hand at Kainakary, once, and went down. At the next sitting the delegate for Kuttanad raised it, and the other party darkened, and the matter was carried forward.
+
+  ---
+
+  2110. Agreed day, the first of June; fell, the first of June, signed. Idukki: agreed, 990.0; fallen, 912.5. The delegate for the hills complained. The Office reminded the other party that the hills are part of the coast. The other party did not respond, which the chair ruled to be its usual response to reminders.
+
+  2110, at the same sitting. A new delegate sat for Kozhikode, the first from the northern coast, and asked whether the other party might be addressed in Malayalam. The chair ruled that the other party had not asked for a language, and was in any case overhead. The delegate said that was her point. The chair asked that her point be taken as made and not minuted, and it was both.
+
+  August 2110. The dry day for the long race, delivered in full, to the last oar. The signing shower of that spring, 1.9 mm, fell chiefly on the Office’s own messenger, who had been sent out with the signed minute and had left his umbrella furled in the hall, by the custom of 2108. The Office has been asked to revise the custom. The Office notes that the children in silk, who had umbrellas, were dry.
+
+  2111. Agreed day, the first of June; fell, the first of June at 4 p.m., signed, the clerks fanning the drop on the parchment before it ran. Kottayam: agreed, 620.0; fallen, 620.4. The Office has no remark to make on 0.4 of a millimetre, and makes this one.
+
+  Treaty Day, 2111, kept on the first of June itself, the corporation postponing nothing. The feast was eaten in the morning in a fine sun, and the signing shower came at four, as agreed, over the empty tables. The town, which has told the story of 2108 for three years, was heard to say that the dry kind is a poorer festival. The Office notes this without comment, and is not displeased.
+
+  Of the Office’s expenses for the six springs, entered for the coast’s accountant: parchment, forty sheets, the dear kind; ink, three bottles; palm-leaf fans for the clerks, four dozen, of which three dozen have been broken in the fanning; sealing-wax, one stick. The accountant asked what the Office has to show for it. The Office showed him the rain, which was on the roof.
+
+  Six springs. The rain came on its agreed day in five of them, and in the sixth it came anyway. The Office records both. It is not the Office’s place to say which it prefers, and the Office is careful, when it walks home along the backwater in June, not to say it aloud.
+variants:
+  - paragraph: 7
+    text: |
+      2108. The spring sitting adjourned without the other party’s drop. The day in the minutes, the first of June, went unsigned. The rains fell late, at night, in every district, without signature, and exceeded the coast’s proposed measures in every one. The Office recorded the rains as received under no treaty, and thanked them, in the minute, for coming at all.

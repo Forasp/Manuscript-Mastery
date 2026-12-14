@@ -1,0 +1,76 @@
+schema: 2
+id: the-court-of-pie-powder-at-stourbridge-fair
+kind: book
+status: draft
+title: "The Book of the Court of Pie-Powder at Stourbridge Fair, Kept by Its Steward"
+spine: "PIEPOWDER"
+author: "the Steward of the Court of Pie-Powder at Stourbridge Fair"
+date: { year: 1731, display: "Stourbridge Fair, by Cambridge, 1731" }
+
+stratum: 0
+class: 3
+division: 10
+mark: PIE
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [19, 12, 1.5]
+  mass_kg: 0.25
+  binding: "a slim book in limp buff calf, scuffed grey with fair-dust at the lower edge, a small booth tooled in blind on the front; the leaves written in a quick steward’s hand, with the day of the fair at the head of each page; PIEPOWDER in ink down the spine, and the part numeral in roman on a small plate at the head of the spine"
+  cover: "Limp buff calf, soft as a glove, gone grey along the bottom edge where it was set down on dusty boards day after day, with a pale scuff where a boot caught it. Tooled in blind on the front, a little booth of boards with a pitched roof and a flag on a pole. PIEPOWDER is inked down the spine in tall letters, and a small plate at its head holds the part numeral."
+  condition: worn
+  colour: "buff"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: counting-house
+tells: [imprint-checks]
+
+text: |
+  *The book of the Court of Pie-Powder, held for the Corporation of Cambridge at Stourbridge Fair, in the year 1731, written up each evening by the Steward of the court, who also sweeps it.*
+
+  The court sits in a booth of deal boards at the end of Cheapside Row, and is the quickest court in England, there being no appeal from it but the road home. A suit begun at noon is ended by dinner. Today, a horse warranted to go uphill, which would not; the warranty upheld, the horse’s opinion not being asked.
+
+  The name is from the French, the dusty feet, because the parties come before us with the fair still on their shoes and are meant to go home with it there. A court that let the dust be brushed off before judgement would be a court at Westminster, and the parties would be at it till Christmas.
+
+  Of the proclamation. The fair was proclaimed on the first morning from a cart at the Chesterton gate, by the Corporation’s officers, and the court was proclaimed with it, which took longer, the court’s proclamation being the longer of the two. It says that all persons having cause shall come, and that all persons having none shall be told by the court that they have.
+
+  Of the dust. By the old rule the parties are heard with the fair on their feet, and this year a Norwich man came in new stockings and was refused a hearing until he had walked twice round the booth. He walked, he was dusty, he was heard. The court notes that the rule is older than stockings, and that the field has never complained.
+
+  ---
+
+  Of the horse. A Huntingdon dealer warranted it to a Royston carrier as able to go up any hill in the county. The dealer’s defence was that the county had no hills to speak of, and that he had warranted it against none. The carrier had taken it up the Gog Magog road, and it had sat down. The horse to go back, and the money with it, less a shilling for the ride.
+
+  Of the hops. A Bury brewer bought a pocket of Kentish hops in the hop fair and found, below the top, a good part leaves and stalk. The pocket was opened in the court’s sight, at the middle, where the steward’s arm went in to the shoulder and came out with a hedge. The sale void for the hedge; the hops above it to stand.
+
+  Of the pots. A potter of Burslem sold a crate of earthen pots to a Wisbech grocer, warranted sound, and the grocer found at Cambridge that a dozen of them had cracked upon the road. The potter said they were sound when they left Burslem. The court held that sound at Burslem and sound at Stourbridge are not the same, a road being between, and that the warranty ran to the fair. The potter to make good the dozen, and the carrier to be spoken to.
+
+  Of the booth-ground. In the Duddery a Norwich weaver and a Kendal clothier each say the other’s booth stands on his ground. The court walked out to see. The Corporation’s stake had been rooted up by a hog in the night and set back by a boy, who set it where he thought it looked best. Each booth to stand back half a hand, and the gap to be an alley.
+
+  ---
+
+  The weaver and the clothier had not spoken in three fairs before today. They spoke a great deal in the alley afterwards, and the Kendal man was seen to buy the Norwich man a pint, and the Norwich man to drink it, which the court enters as costs.
+
+  Of the apprentice. A boy bound to a Thetford ironmonger was found at the fair by his master in a rival’s booth, taking a shilling for a knife. The boy said he had been sent to buy. The master said he had been sent to sell. The court heard them in the dust and held that the boy had been a boy, and the shilling the master’s. The knife went back to the rival with the court’s compliments.
+
+  Of the cheese. A Cottenham cheesemonger sold one cheese twice, to a college cook in the morning and to a huckster of Lynn at noon, and swore it was two cheeses. It was one. The cheese to the first buyer, once. The huckster to have his money back and sixpence for his trouble, and the cheesemonger to pay the court a shilling, which he did, looking at the cheese.
+
+  Of the hat. A Lynn hatter sold a beaver to a scholar of Trinity, which was a coney. The scholar said so, in Latin. The hatter answered in English. The court held that a coney is a coney and a beaver a beaver, and that the difference was one the scholar might have learned from a book; nevertheless the hat to be a coney in the sale, and the price lowered, and the scholar to pay the court for his Latin.
+
+  Of the parrot. A sailor warranted a grey parrot to a gingerbread-woman of Garlick Row as a talker. It had not said a word all week. In the court it said a great many, none of them fit for this book, and the warranty was upheld at once, the gingerbread-woman asking only that it be taught something else before Sunday.
+
+  Of the fiddler. A fiddler engaged by a booth-keeper for three days played for two and asked the whole fee, saying the third had been silent upon principle. The court allowed him two days’ pay, and ordered that he be heard to play the third before the court rose. He played it, in the booth, to the court’s satisfaction, and the court enters that it was worth the money.
+
+  ---
+
+  The proctors of the University came through the fair again today, looking into the booths for scholars where there ought to be none, and the Corporation’s officers walked beside them to make sure they looked at nothing else. This court does not meddle in that quarrel. It is older than the court, and will outlast it, and has never once been settled before dinner.
+
+  The steward’s rule is that every case is ended before the parties leave the fair. A judgement given after they have gone is given to an empty field, and the field has never yet paid costs. So we sit late on the last days, by a candle lit from the cook-booth’s fire, and judge by it till the cases are done.
+
+  Of the wager. A farmer of Barnwell wagered a Cottenham grazier a guinea that a certain cow would calve before the fair was out, and she did, on the last Saturday, in the Horse Fair, to the satisfaction of nobody but the cow. The grazier said it was not a wager but a nuisance. The court held a wager a wager. The guinea to the farmer, and the calf to be named for the court, which has been refused.
+
+  Of the lost child. A child of six was brought to the booth by a gingerbread-woman, having been found among the cheeses, and the court sat to find her a parent. The steward cried her description at the booth door and down the rows, and by dinner a Chatteris carter had come for her, not at all hurriedly. The court does not enter this among its causes, there being no suit; it enters the carter’s shilling to the gingerbread-woman, as costs.
+
+  Last day. The booths come down row by row, the deal boards stacked on carts for next year, and the farmer stands at the gate of the field with his plough, waiting for the stubble to be his again. Ours is the last booth to come down, since somebody always remembers a quarrel. The dust goes home on all our feet.

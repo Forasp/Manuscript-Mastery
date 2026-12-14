@@ -1,0 +1,76 @@
+schema: 2
+id: the-last-librarians-daybook-2
+kind: book
+status: draft
+title: "The Daybook of the Last Librarians, Part II"
+spine: "DAYBOOK"
+author: "The Last Librarians"
+date: { year: 1153, display: "the lower town, the 1,194th to the 1,201st years of the Fire" }
+
+stratum: 4
+class: 9
+division: 45
+mark: DAY
+form: ""
+
+language: pyre-script
+physical:
+  dimensions_cm: [22, 15, 0.6]
+  mass_kg: 0.09
+  binding: "the second of three thin daybooks of thin brown paper, sewn into a wrapper of stiff dun card cut down from the cover of the thirty-eighth edition of the Librarians’ catalogue, the struck number showing on the inside; DAYBOOK written on the spine in a round, open hand; the wrapper charred black along the edges and smouldering at the corners, the card glowing where it is creased"
+  cover: "A thin daybook in a wrapper of stiff dun card, cut down from a fatter book’s cover, with the ghost of a wide old spine-fold pressed into the back of it. DAYBOOK is written down the spine in a round, open hand, not the hand of its fellows. The edges are charred black and the corners smoulder; along the crease a dull red glow comes and goes, and a thin smoke rises when it is moved."
+  condition: worn
+  colour: "dun"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: hot
+    trigger: carry
+    ends: counter:douse
+    note: "Too hot to hold: the hand lets go at once, and it lies where it falls. Douse it, and it can be carried."
+yield: { read: 3, shelve: 1 }
+set: { id: the-last-librarians-daybook, index: 2, of: 3 }
+room: ash-stack
+tells: [hot]
+
+text: |
+  **The Daybook of the Last Librarians.** The second book, from the one thousand one hundred and ninety-fourth year of the Fire. The first is full. The cooper’s widow found us the paper, and the card for the wrapper is the cover of the thirty-eighth edition, which was a fat book in its day; its leaves went up the hill long ago.
+
+  The one thousand one hundred and ninety-fourth year, the month of the high river. We are six. The river is over the lower steps of the cooper’s widow’s stair, and the Schools of the lower town will open late. We went through the fortieth edition on the top step, above the water. Nothing to strike. Our work this month, when the street is dry: the potters.
+
+  The month of sowing. The potters’ street, door by door. At most doors we were told the carts had been through the week before, and nothing else. At one, a cup of water, and the news that the potter’s mother once wrote out the wedding songs of her village, and that they went in with the rest. She sings them still, he says. We wrote it down.
+
+  *Another hand.* The month of the first figs. The clerk came for the fair copy, as every year at this season. It is short work now. He waited for it on the step and read it through there before he went, as if to be sure it was all there. He said the copyists’ hall is quieter than it was. Our copyist, who has no evenings, sent word that she would say the same.
+
+  The month of the harvest. The Schools opened at last, a month late, and we went up to the yard on the first morning to hear the children say the first of their answers all together, not well. The master saw us at the gate and nodded. The cooper’s widow gave us a basket of the first apples, and we ate them on the step in the order of our ages, the youngest last.
+
+  The one thousand one hundred and ninety-fifth year, the month of sowing. Our eldest asked to be carried down to a meeting, once, and was. She sat by the lamp and went through the leaf with us, entry by entry, and we struck nothing, and she said that was the best kind of meeting there is. The cooper’s widow’s nephew carried her up again after.
+
+  The one thousand one hundred and ninety-fifth year, the month of the first figs. A weaver’s house on the canal side. She had nothing written, she said, and never had; the pattern is in her hands. We sat and watched her weave a hand’s breadth and did not ask how, a thing kept in the hands not being ours to ask after. She gave us each a fig from the tree in her yard, and we left it at that.
+
+  The one thousand one hundred and ninety-sixth year. Asked again at the near-bank villages after a book of the river’s risings, which the ferrymen’s fathers made and the leaf never had. Nobody has it, after the fourth year of asking. Two of us went back to the ferry all the same, to hear the old man’s fables again. He has added a fourth, about a heron and a crocodile, and does both voices.
+
+  The month of the harvest. The lamp-seller in the lower town put a new wick in our lamp and would not take a copper for it. She said she would sell us three if we wished to remember her, and we bought one, to be fair, and it is the one we are using now.
+
+  The one thousand one hundred and ninety-eighth year, the month of sowing. Our eldest asked that the leaf be read to her in the evenings too, and not only on meeting days, the stair being more than she likes to think of. We went up to her in turn. She listened with her eyes shut, and said at the end that we had it right, and asked whether the lamp still smoked on the left.
+
+  *Another hand.* The one thousand one hundred and ninety-eighth year, the month of the high river. Our eldest has gone to her niece’s at Upper Reed, where there is a courtyard with the sun in it. She asked for a fair copy of the leaf to take, and we could not give it, the fair copy being the clerk’s. So we said it to her at the boat, entry by entry, and she said it after us.
+
+  The month of the first figs. The clerk came. He asked, as they always ask, how many we are, and we told him. He has stopped writing it down. He stayed for a cup of the cooper’s widow’s barley water and told us about his children, who go to the Schools in the upper city and read better than he does.
+
+  The one thousand one hundred and ninety-ninth year. The potters’ street, the cooper’s street, the canal. We were told less than in any year any of us remembers, and given more to eat. People like to be asked. A woman on the canal said she had nothing written and never had, and then told us how her grandmother made honey cakes, which we did not write down, being no catalogue’s business.
+
+  The same year, the month of the threshing. A boy of the street, sent to sweep, swept our stair, and being asked what he wanted for it said he would like to be allowed to hold the lamp. We let him. He held it very straight, and did not breathe through the whole of the leaf.
+
+  The one thousand two hundredth year, the month of the harvest. The dyer’s wife climbed the cooper’s stair to tell us that the room above the dyer’s, our old loft, is let at last, to a family with a loom and a baby. We were glad of it. A loft should have something in it.
+
+  The same year, the month of the dates. The basket-maker gave each of us a small basket for the winter, and said we should keep it where the damp does not reach. We said we would. The cooper’s widow said she would find out, and did, and the baskets were moved to a higher peg.
+
+  The one thousand two hundred and first year, the month of the high river. The fortieth edition, entry by entry, in the time it takes to trim the lamp once. We struck nothing. There is room on the leaf now below the last line, and nothing to put there, and we did not try to fill it.
+
+  The month of the first figs. The clerk came for the fair copy, and did not take it at once; he asked to hear it read aloud, and we read it, which is short work now. He said it was the right length. He thanked us, and went up the hill with it under his arm, and at the corner turned and lifted his other hand.
+
+  The month of the dates. We counted the stairs of the cooper’s widow’s house, as we do each year, and there are still forty-one, though she says there were forty last year and has been saying so ever since. She is seldom wrong. We were given lentils, and a cup of her barley water each, and told to mind the sixth step.
+
+  The month of the harvest. We are four. The basket-maker has gone to her daughter’s at Reed Ferry, and sends word by the boat that the daughter’s roof leaks. Our work for the next year: the same streets, door by door, because people move house, and remember in one year what they did not remember the year before.

@@ -1,0 +1,76 @@
+schema: 2
+id: the-engine-house-book-2
+kind: book
+status: draft
+title: "The Engine-House Book: Instructions to the Tenders of the Engine, with the Superintendent’s Remarks, Part II"
+spine: "ENGINE HOUSE"
+author: "Mr Gideon Tewsley, Superintendent of the Engine-House, Chancery Lane"
+date: { year: 1858, display: "London, 1858" }
+
+stratum: 2
+divergence: { year: 1834, point: "The great calculating engine is finished in 1834, and within a generation disputes are put to it for settlement." }
+class: 6
+division: 65
+mark: TEW
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [20, 13, 1.2]
+  mass_kg: 0.25
+  binding: "a slim octavo in boards covered with smoke-grey cloth, a brass eyelet punched through the head of both boards for hanging on a nail in the engine-house, the leaves of a thick paper gone soft with handling, spotted with oil and greyed along the top edge with soot; ENGINE HOUSE in black on the spine, and the volume numeral (2.1 to 2.19) in arabic on a small plate at the head of the spine"
+  cover: "A thin book in smoke-grey cloth, the twin of its fellow but darker, as if it had hung through a bad winter: a film of soot lies in the weave along the top, and a sooty thumbprint sits beside the brass eyelet at the head. Printed small in black on the front: INSTRUCTIONS TO THE TENDERS. REVISED. 1858."
+  condition: worn
+  colour: "smoke grey"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-engine-house-book, index: 2, of: 3 }
+room: automaton-workshop
+tells: [imprint-wrong]
+
+text: |
+  *Instructions to the Tenders of the Engine, revised, the Engine being in its twenty-fourth year of service. London, 1858.* The book of 1852 has come down off its nail and gone to the account room. The rules of that book stand unless they are altered here. The new rules are numbered afresh, in the order of what goes wrong most often.
+
+  This year the Lord Chancellor’s court is wound up for want of business, and what business it had comes to the Disputation Office. The Engine works a longer day than it did, and the house is open to more weather. Hence these rules, which are chiefly about weather.
+
+  Rule the first. Damp. The hygrometer by the frame-room door is read by the first tender in, and if the hair stands above the red line the stoves are raised a stage and the Superintendent told. *Damp is the enemy of brass, of cards and of tenders’ knees, and in this house I am answerable for all three.*
+
+  Of the hygrometer. The hair in it is renewed each spring by the instrument-maker in Holborn, who takes it from a fair-haired person, fair hair being the more sensitive. I have been asked whether mine would do. It would not. Mine is grey, and grey hair has no opinions about the weather.
+
+  ---
+
+  Rule the second. Soot. Between October and March nobody comes into the frame-room but by the lobby, and both doors of the lobby are never open together. Coats are hung in the lobby and brushed there. *A tender who has walked from Southwark in a November fog brings Southwark in on his coat, and Southwark is not wanted in the second column.*
+
+  Of the stoves. Mr Askew’s stokers fire the two stoves of the frame-room from the yard side, through hatches in the wall, so that no coal-dust crosses the floor. In a fog the hatches stay shut, and the stokers are told the temperature by a boy with a slate, who stands in the passage and is not to look at the Engine. The boy has been a month at this, and is already the most trusted person in the Office.
+
+  Rule the third. Cards. The cards come up from the punching-room in their strings, and stand one night in the warm press before they are fed. A card that sticks is not forced, mended or trimmed by a tender. It goes back down to the punchers with a note. *A damp card is read rightly and fed badly. The Engine reads the holes. Whatever happens to the edges is ours.*
+
+  Of the wet week in January. The punching-room sent up no cards on the Tuesday, their strings being unfit, and the Engine stood idle for the morning for want of work, and not for want of anything else. The petitioners were told the Office was in good order and the weather was not. Several asked whether the Office would write that down, and it did, for the Superintendent’s file.
+
+  Rule the fourth. Oil. The oil-cups now have lids, which are shut, and the oil in them is changed every week and not every month. *I set out the reason below. It cost the house a day.*
+
+  ---
+
+  Of the long day, in November last. A bearing in the drive of the third column ran hot and seized, the soot having got into its oil. Mr Mottram heard it the evening before, and said it sounded unhappy. I have no rule for unhappy. I had the Engine uncoupled first thing, and the frame opened, and the petitioners told.
+
+  The shaft was scored. Mr Pennock, brass-finisher, came from Clerkenwell with his lathe-boy, and turned a new bush by the light of lanterns lit at the stove-room taper and hung outside the frame. By night the Engine was coupled again and at work. The petitioners in the waiting-room were given a second tea, and several said it was the best day they had had in the Office.
+
+  Of Mr Pennock’s account. His bill for the bush, the lathe-boy’s day and the lanterns’ wicks came to four pounds eleven shillings, which the Office paid by the end of the month, to the surprise of the Office. Mr Pennock has sent a note to say the bush will outlast the Engine. I have written beside it that I hope not.
+
+  Rule the fifth. A tender who hears a noise in the Engine that he has not heard before does not go looking for it. He tells the Superintendent, and then stands where he can be found. *Mr Mottram is now the tender of the third column, and has been asked to say when anything else sounds unhappy.*
+
+  ---
+
+  Rule the sixth. No newspaper is brought into the frame-room. *Printer’s ink comes off on the hands, and the hands go on the brass. A tender who must know the news may read it in the tenders’ room at four, where it will do no harm but to his tea.*
+
+  Rule the seventh. Umbrellas are left in the stand in the lobby, closed, and are not shaken anywhere in the frame-room on any account. *I did not think this needed saying. It did, on the first wet Monday of the longer day.*
+
+  Rule the eighth. Lamps are carried into the frame-room by the Superintendent’s order only, and are hung on the hooks outside the frame and never on it. A lamp that has been carried through the yard is wiped at the lobby door before it comes in. *The soot of a lamp is a rule of its own, and the fog adds to it.*
+
+  Rule the ninth. In wet weather a second pair of felt shoes is kept on the rack for every tender, and the wet pair are left by the stoves in the lobby to dry. Nobody walks in damp shoes between the columns. *A man who does not trust his feet to a rule may trust them to a chilblain.*
+
+  Rule the tenth. Visitors in the gallery on a wet day are asked to leave their umbrellas with the attendants, and their wet coats are hung in the porter’s room. *The gallery has a floor of boards, and I do not want its boards to be the Engine’s weather.*
+
+  The fog is down as I write, so thick in the yard that the stokers are only voices. In the frame-room it is sixty degrees and dry; the cards are in the press and the oil is under its lids. If the Office lets me, I shall revise this book again in six years, and I hope to have nothing to add but a rule about hats.

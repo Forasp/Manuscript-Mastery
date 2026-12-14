@@ -1,0 +1,75 @@
+schema: 2
+id: the-theatre-of-places
+kind: book
+status: draft
+title: "The Theatre of Places"
+title_original: "Il Teatro de’ Luoghi"
+spine: "TEATRO DE’ LUOGHI · SARTO"
+author: "Ludovica Sarto"
+date: { year: 1590, display: "Padua, 1590" }
+
+stratum: 0
+class: 1
+division: 40
+mark: SAR
+form: ""
+
+language: italian
+physical:
+  dimensions_cm: [16, 11, 1.8]
+  mass_kg: 0.22
+  binding: "limp vellum with yapp edges folding over the fore-edge, sewn on three tawed thongs laced through the spine fold, and two ties of faded red tape; laid paper printed in a small italic type, with one folding woodcut plate of the author’s theatre"
+  cover: "A small book in limp cream vellum, cockled and gone the yellow of old piano keys, its soft edges folding over the leaves. On the front, drawn by hand in brown ink, seven nested arcs like the tiers of a tiny round theatre, each arc lined with a row of little rectangular doors, and at the centre a small square stage with one dot on it. Across the top, in a neat upright hand, IL TEATRO DE’ LUOGHI. Two faded red tape ties, one frayed short. The fold-out plate sticks out a finger’s width from the lower edge."
+  condition: worn
+  colour: "cream vellum"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+teaches: [memory-theatre:loci-order]
+teaches_at: { "memory-theatre:loci-order": 11 }
+puzzles: [memory-theatre.lost-speech]
+room: memory-theatre
+tells: [imprint-checks]
+
+text: |
+  *To the reader who forgets: a short instruction in the art of places, with an example.*
+
+  Everyone is born with a memory, and almost no one with a good one. The good ones are built, as a house is built, and furnished afterwards. I do not say this to discourage you. I was born with a memory like a colander, and my father, a notary who forgot nothing, despaired of me until I was twelve. Then I learned the art. Now I remember his debts better than he did, which he has not forgiven.
+
+  The art wants two things only: **places** and **images**. The places are fixed and never move. The images are movable: you set them in the places as you would set a cup on a shelf, and take them down again when you have done with them. Learn your places once, for life. Change the images as often as you please.
+
+  ---
+
+  For places, take a building you know, or build one in your head and walk it until you know it better than your own bedchamber. I have built mine as a theatre: round, of wood, small enough to see the whole of it from the stage, with seven tiers rising one above another. On each tier there are doors, and on each door a picture, so that I know the door even in the dark. The doors are the places. Behind them go the images.
+
+  They tell of a great wooden theatre built for a king of France, in which a man might stand upon the stage and see everything that can be thought. I have not seen it, and I should not want one so large. A theatre for remembering ought to be small enough to climb without losing your breath.
+
+  Some rules, which my father would call laws:
+
+  Begin at the lowest tier, nearest the stage, and climb. Put one image to a tier until you are practised. Never put two images behind one door, or they will quarrel, and you will remember the quarrel instead of the matter.
+
+  Make the images strange. A plain lamp is forgotten by supper. A lamp too bright to look at, that burns your fingers when you take it up, will be remembered at your funeral.
+
+  Do not crowd your places. Leave room between them, as a good host leaves room between guests who dislike each other.
+
+  ---
+
+  **An example.** Here is a speech in seven parts. I wrote it for the great hall of the Bo, where the doctors of this university give their orations, and where a woman will not be let to give one. So I keep it in my theatre instead, where I may give it as often as I like to an audience that never coughs.
+
+  Its images, in the order of the tiers, from the lowest to the highest, are: a **lamp**, a **key**, a **ship**, a **bell**, a **thread**, a **gate**, a **hand**.
+
+  > Most learned lords: I come to you by a *lamp* that burned all night over my father’s books and his clients’ quarrels.
+  > I bring no *key* to your doors. I have only the one to my own memory, which is a house, and I have let myself in.
+  > What I know came to me as cargo comes to Venice by *ship*: a little at a time, late, and some of it spoiled on the way.
+  > Every morning I heard your *bell*, and every morning I went the other way, to my own table.
+  > I have followed one *thread* for nine years, and it has not yet broken.
+  > From my father’s *gate* I watched your students go in, with their gowns and their dull faces, and I envied them the dullness.
+  > Here is my *hand*, which wrote all this. You will not take it. I hold it out regardless.
+
+  Set those seven in their places, climbing, and you have the speech. Lose the order, and you have seven pretty things and nothing to say.
+
+  I have given it some four hundred times. Nobody has interrupted me once.
+marginalia:
+  - hand: green
+    after_paragraph: 11
+    text: "The doors stay where they are. The images go behind them: one to a tier, bottom up."

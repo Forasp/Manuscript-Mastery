@@ -1,0 +1,83 @@
+schema: 2
+id: memory-has-no-breath
+kind: book
+status: draft
+title: "Memory Has No Breath: a Handbook for Those Who Are Asked to Testify"
+title_original: "Minnet har ingen pust: en håndbok for dem som skal vitne"
+spine: "GREY BREATH"
+author: "Ingrid Aasland, Institute of Psychology, Trondheim"
+date: { year: 2134, display: "Trondheim, 2134" }
+
+stratum: 3
+divergence: { year: 2053, point: "A lie can be seen, as a faint grey in the breath of the one who tells it." }
+class: 1
+division: 45
+mark: AAS
+form: ""
+
+language: norwegian
+rewrite_of: history-after-the-grey-breath
+physical:
+  dimensions_cm: [21, 14, 1.0]
+  mass_kg: 0.18
+  binding: "nineteen chapters bound as slim booklets in covers of grown linen-leather the dusky pink of a winter sky just before the sun is up, smooth and faintly warm, with a breath-mist finish that clouds when breathed on and clears from the centre outward; GREY BREATH in white on the spine with an edition star, and the chapter number in arabic on a small plate at the head of the spine"
+  cover: "Smooth boards of a dusky pink, like the sky over the fjord on a cold morning just before the sun is up, faintly warm in the hand and finer in the grain than any leather grown from a hide. Breathe on the front and a pale mist blooms over it, then clears from the middle outward, leaving for a moment the words I AM NOT SURE in clear letters before the cover is plain again. GREY BREATH in white on the spine, with a small white star."
+  condition: sound
+  colour: "dusky pink"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: memory-theatre
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  *Chapter 1. Your breath will be clear.* Your breath will be clear when you are wrong. That is the first thing to understand, and the hardest. The listener sees that you believe. Nobody can see whether you remember. If you are not sure, say so. ‘I am not sure’ is the only sentence in a witness box that is always true and never grey.
+
+  This handbook is for you, not for the people who will be listening to you. They have their own books. The Court Readers’ School here in Trondheim has trained them for eighty years to see the grey in fair light at a metre or less. Nobody has trained you. You will be asked to sit facing the window. You may ask for a glass of water. Ask.
+
+  Most witnesses are afraid of the grey. They need not be: you are not going to lie, you have come to say what you saw. Be afraid of the clear. A clear breath carries a mistake into the record with the reader’s C beside it, and there the mistake sits for years, looking exactly like the truth, with a licence.
+
+  The reader will sit a metre from you, across a small table, with the window at their back and your face in its light, and a board on the knee. Do not try to read the reader. They have learned not to show you anything, and you will only tire yourself looking. Look at the person who asked the question, or at the table between you, whichever is easier.
+
+  ---
+
+  *Chapter 2. A memory is told, not kept.* Every time you tell what happened, you tell it a little from the last telling, and a little less from the day. The words settle. The parts you hurried thin out; the parts people liked grow. Your breath stays clear throughout, because each time you believe it. You are not lying. You are wearing a path.
+
+  So tell it as little as you can before the hearing. Your friends will want it over dinner, your family twice, the solicitor three times. As soon as you can, write down once what you saw, in plain words, and date it, and give it to someone you trust in a sealed envelope. Then stop telling it. Let the path grass over.
+
+  Do not go back to the place to refresh yourself, either. People do it with the best intentions and come home with a clearer picture than they left with. It is a clearer picture of the place as it is now, with the new shop on the corner and the old tree gone, laid over what you saw. If you have already been, say so in court, and say what you remembered before you went.
+
+  What changes most in the telling: the order of things, the weather, who was standing nearest, and the time. What changes least: a smell, a pain, a sentence somebody said that you did not expect. If all you are sure of is that the kitchen smelled of burnt milk, say that. Readers are not impressed by burnt milk. Judges usually are.
+
+  ---
+
+  *Chapter 3. How to be unsure out loud.* ‘I am not sure’ is clear only when you mean it. Do not say it to get out of a question; that shows, and everyone in the room has seen it before. Say it when it is so, and set what you are sure of beside it: ‘I am not sure it was Tuesday. I am sure it was after the boats came in.’
+
+  Things not to say. ‘I will never forget it.’ You may not, but you will change it, and the court will hear ‘never’ and stop listening for the changes. ‘I remember it as if it were yesterday.’ Nobody remembers yesterday very well either. ‘I would swear to it.’ You already have; that is not the question.
+
+  If your breath goes grey, do not panic. Witnesses go grey on a word they used to be kind, or to be quick, or because a lawyer put it in their mouth. Stop, and say it again in your own words. The reader will record a G. You may ask that your reason be recorded beside it. Most witnesses never know they may.
+
+  Here is how a good answer sounds. Asked whether the man had a beard, you say that you are not sure, that you think so because you remember a dark jaw, and that you are sure he was taller than the door-frame. The court has something to weigh and something to keep, and you have lied in neither direction. It also takes less time than the other kind.
+
+  ---
+
+  *Chapter 4. Two cases from Bergen, looked at again.* The Department of Oral History at Bergen teaches from two cases, and Solveig Brekke’s handbook tells them well. In 2104 a woman of ninety said her family left Laksevåg in the flood of 2071 in a white boat, the *Marit*, with a clear breath. The harbour register had the *Marit* in Stavanger that week. The department wrote her down as a sincere mistake.
+
+  She was right. A student of ours went to Stavanger in 2132 and read the register itself, not the department’s copy. The clerk who made the copy had taken the *Marit*’s line from the week after. In the week of the flood the *Marit* was in Bergen, where a woman of ninety had said it was, thirty-three years after, with a clear breath.
+
+  In 2112 a man said his brother had drowned in the Puddefjord, and went grey on ‘drowned’: he believed his brother had gone to Shetland. Brekke writes, ‘The parish register has the drowning.’ The parish register has a drowning, that month, of a friend of the brother’s. In 2113 the brother wrote to his sister from Lerwick. The grey was right. Believe the breath about the witness, the register about the date, and check both.
+
+  *Chapter 5. After the hearing.* When you have given your evidence you will be told that you may go, and you will feel a great wish to tell someone what it was like. Wait a day. In the first hours the telling comes out smooth, with the questions you were asked folded into what you saw, and it is the questions you will remember as having happened. Go for a walk. Eat something. Do not read the record until the week after, and then read it slowly, with a pencil.
+
+  If you find a thing in the record that you did not say, or a thing you said that you now know to be wrong, write to the clerk of the court. That is not a confession, and nobody will think it one. The clerk has a printed form for it, which is short, and the reader’s column is left open beside the correction so that the court can see which breath belonged to which telling.
+
+  ---
+
+  *Chapter 6. For those who come with a witness.* If you have brought your mother, your neighbour or your child to the hearing, you will want to help, and you will not be allowed. You may sit at the back. You may hold a coat and a glass of water. You may not catch their eye when a question is asked, because the reader will see them look and the court will wonder what passed.
+
+  Afterwards, do not tell them what they said. Tell them it was well done and that you were proud, which are the true things. Nobody was ever helped by hearing his own testimony read back to him in the car. If they want to know how it went, let them ask, and say you could not tell: you were listening to the witness, and not to the court.
+variants:
+  - paragraph: 1
+    text: |
+      *Chapter 1. Your breath will be clear.* Your breath will be clear when you are wrong. That is the first thing to understand, and the hardest. The listener sees that you believe. Nobody can see whether you remember. If you are not sure, say so. ‘I am not sure’ is the only sentence in a witness box that is nearly always true and never grey.

@@ -1,0 +1,75 @@
+schema: 2
+id: the-letter-book-of-an-engine-maker-of-aldersgate
+kind: book
+status: draft
+title: "The Letter-Book of an Engine-Maker of Aldersgate Street, to the Vestries of Southwark, for the Year 1764"
+spine: "ENGINE"
+author: "Nathaniel Bowstead, maker of engines for quenching fires, in Aldersgate Street"
+date: { year: 1765, display: "London, 1764–1765" }
+
+stratum: 0
+class: 6
+division: 65
+mark: BOW
+form: ""
+
+language: english
+rewrite_of: the-engine-keepers-log
+physical:
+  dimensions_cm: [32, 11, 1.6]
+  mass_kg: 0.4
+  binding: "a narrow letter-book in smooth navy-blue calf with brass corners, the leaves of thin copying paper; a small engraved trade card of a fire-engine pasted inside the front board; ENGINE in gilt on a red label on the spine with an edition star, and the part numeral in roman on a small plate at the head of the spine"
+  cover: "A tall, narrow book in smooth calf of a deep navy blue, polished by handling, with four small brass corners worn bright at the points. The front is plain but for a gilt rule round the edge. Inside the board, pasted down, a little engraved trade card: a fire-engine on four wheels with its handles out and a jet arching over a roofline, and under it, in copperplate, N. BOWSTEAD, ENGINE-MAKER, ALDERSGATE STREET. The copying leaves are thin and brown at the edges."
+  condition: sound
+  colour: "navy blue"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: automaton-workshop
+tells: [imprint-checks]
+
+text: |
+  *To the Vestry of St Saviour, Southwark. Aldersgate Street, 6th January 1764.* Gentlemen, yours of the 3rd I have, with your clerk’s account of Monday’s trial. The engine threw over your vestry roof. I am glad of it. I built her to throw over a roof, and sold her to you in ’59 on my warrant that she would.
+
+  *To the same, 23rd January.* Mr Pettifer, your engine man, tells me you had the thirty shillings for the Bankside chimney, being first by a street. A first engine is a light engine well greased and a man who sleeps near her, and you have both. He asks whether neat’s-foot will do for her. On her wheels, yes. On the leathers of her pumps, tallow and nothing else.
+
+  *To the same, 10th February.* You ask who pays a turncock. Nobody, in law, that I know of; in practice, whoever is coldest. Mr Pettifer paid half a crown in Clink Street out of his own pocket, and the vestry should give it him back. I say so as a maker, not a meddler. An engine with no water is a cart, and I do not make carts.
+
+  *To Mr Pettifer, 14th February.* Sir, I send you by Tuesday’s carrier a dozen spare leathers for the pumps, cut and dressed, and a pound of the tallow you were asking after, with my compliments and no charge. Your vestry will not think of this. I do, because an engine that is well tended is my best advertisement, and I would rather be seen in Southwark with a clean engine than in Cheapside with a new one.
+
+  ---
+
+  *To the Vestry of St Olave, 1st March.* Gentlemen, your new engine stands in my yard, painted, with your name on her in gold. She is my new pattern: lighter by a hundredweight than the old, her cistern of copper, the air-vessel inside it made larger, so that she throws steady and not in spurts. Two horses will bring her over the Bridge on Thursday.
+
+  *To the same, 17th March.* She is delivered, and your churchwardens have been to look at her and say she is very fine. You ask if the arms of the parish might be painted on the cistern. They may, at twenty-five shillings, and I will send the painter on Friday. I warn you he is a vain man and will want to sign it, and I have told him he may sign it small.
+
+  *To the Vestry of St Saviour, 9th April.* Gentlemen, I am sorry for your clerk. The engine threw over the roof because she is built to throw over a roof, which is where fires are. If the vestry would rather she threw at the door, I can make one that does, for less, and of no use.
+
+  *To the Vestry of St Olave, 30th April.* I hear your engine was first at the hay-loft behind the inn in the Borough, and had the thirty shillings, and St Saviour’s came second. Your men say it was the stabling, yours being nearer. I grant the street. But the old pattern wants six men to run her through the Borough, and mine wants four. That is the whole of a race.
+
+  ---
+
+  *To the Vestry of St Saviour, 20th May.* The Hand-in-Hand men have been to look at your engine, and came on to me after, badges on their arms, and asked how she was built and whether she was sound. I said she was sound, and that I build for parishes and not for offices, and if their office wants an engine it may buy one. They took my card.
+
+  *To the same, 16th July.* A dry summer, and you write that the plugs give a dribble and Mr Pettifer fears he will be throwing small beer. Let him fill her from the river at Bankside by buckets, as was done before there were mains; she has a trough at her head made for it. She was built to go where water is, not where it is piped.
+
+  *To the same, 14th August.* I hear Mr Pettifer never played her at all at the tallow-melter’s in Maid Lane, and the vestry asks whether that was right, having paid for an engine that did nothing. It was right. Tallow alight spits water back. The man who knew it is worth more to you than the engine. I tell you so against my trade.
+
+  *To the Churchwardens of Camberwell, 25th August.* Gentlemen, I thank you for your inquiry. I can show you an engine of my building at St Saviour’s, Southwark, any Thursday, and you will find Mr Pettifer civil and the engine in order. My warrant is the same I gave them: she throws over a roof, and will go on doing so as long as her leathers are sound. The price is thirty-eight pounds, with her pipe, and your old engine I will not take, being unwilling to insult it.
+
+  *To the Vestry of St Saviour, 3rd September.* Gentlemen, the autumn is coming. I advise that the engine-house floor be boarded and raised on bricks, and not left as bare earth, where the damp comes up and the leathers will rot on the pumps. A floor of deal on brick piers will cost you under four pounds and save you a great deal more. I give this counsel free, which is no way to run a business, and I give it all the same.
+
+  ---
+
+  *To the same, 8th October.* I have your clerk’s note that she was tried lower, by order, and went in at the vestry door, which was open, and into the vestry, which was sitting. I am sorry for your papers. Gentlemen, there is no lower in her. I have her drawings by me. You have an engine that throws high, or throws indoors. Choose.
+
+  *To the same, 12th November.* Four fires on the fifth, and the vestry has paid on three, saying a shed is not a house. I will not argue the shed. But you ask me in the same letter what my new pattern would cost you, as St Olave’s has her, and I answer: forty-two pounds with her pipe, and your old engine taken in part at eight.
+
+  *To Mr Pickard, leather-dresser, Bermondsey, 28th November.* Sir, the last parcel of leathers you sent me cracked in the first frost, three in ten, and I will take back the lot at your price less what I have paid in carriage. I do not say your hides are bad. I say a leather that cracks in November has not been dressed for a London winter, and my engines are used in one. Send me the next at the old rate, and I will say nothing to the vestries.
+
+  *To the Vestry of Ewell, 2nd December.* Gentlemen, yours of the 28th last I have, asking whether there is a second-hand engine to be had that is sound and not dear. There is. She is the engine I built in ’59 for St Saviour’s, Southwark, and she is to be replaced there by my new pattern, which is why I have her to spare. I will name my price in the next letter, when I have seen her leathers.
+
+  *To the Vestry of St Saviour, 14th December.* Gentlemen, I have your resolution of the 10th for the new pattern at forty-two pounds with her pipe, and your old engine taken in part at eight. She will be in your yard by Lady Day. I will fetch the old one in January, and I will hand it to the carrier myself, and Mr Pettifer may come to see her go.
+
+  *To the Vestry of the Parish of Ewell, in Surrey, 21st January 1765.* Gentlemen, the engine you have of me comes to you by the Epsom carrier on Monday: built in ’59 for St Saviour’s, Southwark, cleaned, greased, her leathers new and her pipe new-sewn. Nineteen fires last year; no lives lost. She throws over a roof. Your vestry, I am told, is one storey. Please tell your clerk.

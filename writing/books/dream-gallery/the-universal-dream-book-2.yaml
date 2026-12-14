@@ -1,0 +1,77 @@
+schema: 2
+id: the-universal-dream-book-2
+kind: book
+status: draft
+title: "The Universal Dream-Book, or the Whole Art of Reading Dreams, in Three Parts, Part II"
+spine: "DREAM BOOK"
+author: "Anonymous; printed and sold by Jabez Stannard at the Bolster and Candle, Aldermary Churchyard"
+date: { year: 1795, display: "London, 1795" }
+
+stratum: 0
+class: 1
+division: 50
+mark: UNI
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [15, 9.5, 0.3]
+  mass_kg: 0.03
+  binding: "the second of three penny chapbooks: coarse grey paper sewn through the fold into a blue sugar-paper wrapper, with a crude woodcut on the title-page of a man asleep in a nightcap under a little cloud; DREAM BOOK on a paper slip pasted down the spine, and the volume numeral (II.1 to II.20) in roman on a small plate at the head of the spine"
+  cover: "A soft, thin wrapper of coarse blue sugar-paper, a shade darker than the first part’s, the corners dog-eared. The same woodcut, re-cut and a little worse: the sleeper in his striped nightcap, the blanket to his chin, and over him the small lumpy cloud, which now has a goose in it. Beneath, in battered type: THE UNIVERSAL DREAM-BOOK. PART II. WITH ANSWERS TO CORRESPONDENTS."
+  condition: worn
+  colour: "blue"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-universal-dream-book, index: 2, of: 3 }
+room: dream-gallery
+tells: [imprint-checks]
+
+text: |
+  *The Universal Dream-Book. The Second Part, G to P, with Answers to Correspondents, and Corrections to the First. London: printed and sold by J. Stannard, at the Bolster and Candle, Aldermary Churchyard, 1795. Price One Penny.*
+
+  **G.** *Goose*. If it hisses, a lawsuit; if it lays, a legacy from a relation you have forgotten; if you eat it, nothing whatever, for you have only dreamt your dinner. *Gloves*, to lose one: you will meet the other, but not soon. *Gooseberries*: a scolding, with cream.
+
+  **G, continued.** *Garden*, in bloom: a visitor; weedy: a dispute over a fence. *Gate*, open: an invitation; swinging: the hinge wants oil, which is what it signifies. *Gold*, finding it: a gilt button. *Grapes*, eating them: a pleasant scandal; treading them: a sour one. *Grandmother*, scolding: you are in the wrong; giving you sixpence: you are in the right, and may keep it.
+
+  **H.** *Hats*, blown off: a change of employment. *Hay*, the making of it: a fair summer and a sore back. *Horses*, white: a wedding; black: a sober occasion; piebald: you are not sure what you want. *Hedgehog*: a lawyer. *Honey*: sweet words from a person who wants the honey.
+
+  **H, continued.** *Hammer*, heard at night: a neighbour with a grievance and a nail. *Hearth*, swept: visitors; cold: the coals want fetching. *Hen*, clucking: a christening; crowing: a woman who has her own way, and keeps it. *Harvest*, a good one: you will be paid, in kind. *Hornpipe*: a sailor, or a sprained ankle, or both.
+
+  ---
+
+  **I and J.** *Ice*, walking on it: a doubtful venture; falling through it: the venture. *Itching*, of the palm: money; of the nose: a fool’s visit. *Jewels*: vanity. *Journey*: a journey, or, if you are poor, a dream of one, which is cheaper and does not wear out the shoes.
+
+  *Inn*, where you cannot find a bed: you have friends, but not at that inn. *Iron*, hot: a quarrel; cold: you will be fetched too late. *Island*: a retirement; with a goat: a short retirement. *Jam*: sweetness at somebody else’s expense. *Jug*, broken: a small loss, soon forgotten; full: a visitor with a thirst.
+
+  **K and L.** *Kettle*, singing: contentment. *Kissing*, a stranger: a quarrel; your own spouse: a quiet house. *Lambs*: innocence, and a good price at Smithfield. *Lawyer*: see *Goose*. *Lice*, in great number: riches, by the rule of contraries, and the Printer does not envy the dreamer either.
+
+  *Kennel*, empty: a dog is coming; full: a dog is going. *Ladder*, going up: a rise, and a descent; going down: you have already been. *Lark*: a sober morning. *Lemons*: a sharp tongue in the family, which is yours. *Looking-glass*, cracked: a change of lodging; clear: you will be seen as you are, and so it is not recommended.
+
+  **M and N.** *Mice*: a gossip in the house. *Money*, finding it: losing it; losing it: finding it. *Mushrooms*: sudden wealth, soon gone. *Nettles*: a disagreeable business that will do you good. *Nightcap*, your own: a quiet life; another’s: questions asked.
+
+  *Milk*, spilt: nothing to cry over, say the dairies, who have said it for years. *Mud*: a long walk, and a bill for the boots. *Needle*, threading: patience rewarded; losing: a sore knee. *Neighbour*, borrowing: a debt; lending: you will be repaid in gossip. *Nuts*, cracking: a hard bargain; finding one hollow: the bargain was harder than it looked.
+
+  ---
+
+  **O and P.** *Onions*: tears, and a good stew. *Oysters*: a lively companion. *Owl*: a neighbour who sleeps badly. *Pigs*: plenty. *Pudding*: a visitor, who will stay. *Parson*: a sermon, which you will not remember either.
+
+  *Orange*: a gift from someone at a theatre. *Oven*, warm: a good house; cold: a good neighbour with an oven. *Parrot*: a person who repeats you to your disadvantage. *Peas*: peace, of a kind. *Pepper*: a hasty temper, usually at table. *Pie*: a surprise inside, which the Printer advises you to wait for. *Pin*, finding one: good luck; sitting on it: the luck has been qualified.
+
+  **Answers to Correspondents.** *A. B., of Islington*, writes that he dreamt of a goose that laid, and no legacy has come. Sir, you have relations you have not yet forgotten. Forget them harder. *Mrs T., of Clerkenwell*, dreamt of a cobbler and has not been asked for money. Madam, the cobbler has knocked; you have not yet opened the door.
+
+  *A Gentleman of the Temple* asks whether to dream of a lawsuit signifies a lawsuit. Sir, it signifies a goose; see above, and the Gentleman of Islington. *A Sailor at Wapping* complains that the First Part gave him a voyage for an anchor. He has had the voyage, and wishes to know when he may come home. The Printer is not the Admiralty.
+
+  *A Journeyman Tailor of Soho* dreamt of a pie with a surprise in it, and has found nothing in his dinners but dinner. Sir, you have not waited. The Printer has said so under *Pie*. *A Widow of Southwark* asks whether to dream of her late husband is lucky. Madam, if he was kind, it is; if he was not, it is a visit, and you may shut the door on it in the morning. The Printer cannot say which without knowing the man.
+
+  ---
+
+  *A Servant in Bloomsbury* writes that she dreamt of an elephant, as the First Part asked, and wishes to know its signification. The Printer has considered it a long while. He finds it signifies that the reader does as she is asked, which is rare, and will be rewarded. Her penny is returned herewith.
+
+  **Corrections to the First Part.** For *Acorns, a slow fortune*, read *a very slow fortune*. For *Cats, a treacherous friend*, read *a cat*. Under *Fiddler*, add: *or, if you are the fiddler, that you will be paid*. Under *Damp*, a correspondent at Lambeth says it means the roof. It does.
+
+  **Further Corrections.** Under *Ducks*, for a contented marriage, read a contented marriage if the pond is your own. Under *Eggs*, a correspondent at Bow says that broken signifies a quarrel with the cook, and has been right more than once. Under *Dumplings*, the Printer regrets that *see Cheese* stands, and begs it may be borne. Under *Fleas*, many have written, and the Printer has nothing to add, and would be glad to be left alone with them.
+
+  **To the Reader.** The Third Part, Q to Z, with the Signification of Moles, is promised for the spring. Correspondents are begged not to send their dreams in parcels, nor bring them in person. The Bolster and Candle is a shop, with a counter, and the Printer is behind it until dusk and asleep after, like an honest man.

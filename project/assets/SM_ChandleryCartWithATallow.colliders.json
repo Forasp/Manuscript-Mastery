@@ -1,0 +1,71 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_ChandleryCartWithATallow_0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.577895,
+        0.199124,
+        0.65338
+      ],
+      "pos": [
+        0.244915,
+        0.201097,
+        -0.004297
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_ChandleryCartWithATallow_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.919864,
+        0.199014,
+        0.667307
+      ],
+      "pos": [
+        -0.000167,
+        0.599454,
+        0.001176
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_ChandleryCartWithATallow_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.656061,
+        0.198831,
+        0.600691
+      ],
+      "pos": [
+        0.224609,
+        0.997886,
+        0.010765
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+schema: 2
+id: care-of-your-hearth-almanac
+kind: book
+status: draft
+title: "The Care of Your Hearth-Almanac"
+spine: "THE CARE OF YOUR HEARTH-ALMANAC"
+author: "the binders of the Ember country"
+date: { year: null, display: "the Ember country, sold at the autumn fair" }
+
+stratum: 1
+class: 6
+division: 75
+mark: HEA
+form: ""
+
+language: ember-speech
+physical:
+  dimensions_cm: [15, 11, 3]
+  mass_kg: 0.3
+  binding: "a small squat octavo in smoke-browned calf over thin boards, sewn on waxed linen, with a brass grate-pattern let into the front board and the edges stained soot-red; it is faintly warm to hold"
+  cover: "Smoke-browned calf, darker towards the lower edge, as if the book has stood near a fire for years. Let into the front board is a small brass plate pierced in the pattern of a hearth grate, and the calf behind the bars is a shade darker again, as if scorched. The edges are stained soot-red, and the red seems to glow and dull in candlelight. The title is stamped in blind above the grate. The book is faintly warm in the hand."
+  condition: worn
+  colour: "smoke brown"
+
+length: excerpt
+yield: { read: 1, shelve: 1 }
+room: bindery
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  *Sold with every almanac at the autumn fair. Keep this beside the almanac, never inside it.*
+
+  Read your almanac aloud each evening, the day’s page and no more. The spirit within is content with the weather and the price of eggs. Do not read ahead. An almanac that has heard tomorrow will boil the kettle dry by midnight.
+
+  Keep it on the mantel, spine to the chimney. Do not leave it shut in a cold room: it will sulk, and the milk will turn. If it sulks anyway, read it the household accounts. Nothing settles a hearth-spirit like hearing the coal is paid for.
+
+  If the fire is let out, read the almanac the page for the day before, softly, as one says goodnight to someone already asleep. Then lay the kindling and wait. A spirit that finds the grate cold will not scold; it will be quiet, and the quiet will go through the house like a draught. Light the fire within the hour, and the almanac will come round.
+
+  Do not feed it. Every household finds that the almanac thrives on crumbs for a week and is a sticky ruin by Candlemas. It wants the warmth of the room and the sound of a voice, and the voice need not be good. Children read to it best, mistakes and all, and it is easily the better for the mistakes.
+
+  On days of high wind the spirit may be restless in the chimney, and the pages will ruffle though the book is shut. Do not open it to stop them. Set a flat-iron on the mantel beside it, and say the price of coal aloud. It settles after the third mention, and the wind drops, or the spirit does not care to compete.
+
+  Visitors. A guest may look at the almanac, and admire it, and may not read from it. A visitor who reads one line of tomorrow aloud has done what you were told never to do, and you will find the kettle dry. If it happens, ask the guest to stay for supper, that the spirit may have more company than grievance.
+
+  Moving house. Carry the almanac in your hands, spine upward, wrapped in the warm cloth you keep for bread, and let it be the first thing through the new door. Set it on the new mantel before the first fire is laid. It will sulk for a week, and say nothing to anyone. This is no fault in the house. It is the almanac’s way of saying it noticed.
+
+  A warm spine is a good spine. If the spine is hot enough to hurt the hand, the spirit is vexed, or the room is too small for it; carry the almanac to the largest room you have, and leave it a night on the broadest shelf. If it is still hot by morning, bring it to the fair, and ask for us by the sign of the grate.
+
+  The almanac is generally right about the frost and generally wrong about the rain, and the spirit within takes no pride in either. If you quarrel with it over a forecast, do not quarrel aloud: it will take the weather as a personal answer, and the next day will be fine, to spite you. Keep your forecasts to yourself, and let the almanac be wrong in its own good time.
+
+  Never lend it. It will not settle in another house, and will make the visit memorable. At the year’s end bring it back to the fair, and we will sew in next year’s pages while it dozes. It will grumble. They all do.

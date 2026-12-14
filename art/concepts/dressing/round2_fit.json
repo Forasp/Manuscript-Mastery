@@ -1,0 +1,992 @@
+[
+ {
+  "id": "sp-herb-bundle",
+  "room": "shared",
+  "piece": "Three hanging bundles of dried herbs tied with twine, lavender, sage and rosemary, one small clump each",
+  "mesh": "SM_SmallHerbBundle",
+  "height": 0.6,
+  "tris": 1500,
+  "tex": 512,
+  "flags": "--wall"
+ },
+ {
+  "id": "sp-apothecary-jars",
+  "room": "shared",
+  "piece": "A set of four small glazed apothecary jars with cork stoppers and paper labels, standing in a row",
+  "mesh": "SM_SmallApothecaryJars",
+  "height": 0.18,
+  "tris": 1500,
+  "tex": 512,
+  "flags": ""
+ },
+ {
+  "id": "sp-oilskin-coat",
+  "room": "shared",
+  "piece": "A single yellow oilskin sou'wester coat hanging from one iron peg",
+  "mesh": "SM_SmallOilskinCoat",
+  "height": 1.1,
+  "tris": 1500,
+  "tex": 512,
+  "flags": "--wall"
+ },
+ {
+  "id": "sp-sea-boots",
+  "room": "shared",
+  "piece": "A pair of worn black rubber sea boots standing upright",
+  "mesh": "SM_SmallSeaBoots",
+  "height": 0.42,
+  "tris": 1500,
+  "tex": 512,
+  "flags": ""
+ },
+ {
+  "id": "sp-brass-weights",
+  "room": "shared",
+  "piece": "A small set of stacked brass balance weights and a pile of coins on a flat tray",
+  "mesh": "SM_SmallBrassWeights",
+  "height": 0.14,
+  "tris": 1500,
+  "tex": 512,
+  "flags": ""
+ },
+ {
+  "id": "sp-pigment-pots",
+  "room": "shared",
+  "piece": "A row of five small clay pigment pots with ground colour and a stone muller",
+  "mesh": "SM_SmallPigmentPots",
+  "height": 0.12,
+  "tris": 1500,
+  "tex": 512,
+  "flags": ""
+ },
+ {
+  "id": "sp-rope-creel",
+  "room": "shared",
+  "piece": "A coil of thick hemp rope beside one wooden lobster creel",
+  "mesh": "SM_SmallRopeCreel",
+  "height": 0.5,
+  "tris": 2000,
+  "tex": 1024,
+  "flags": "--cage 0.03"
+ },
+ {
+  "id": "sp-hand-tools",
+  "room": "shared",
+  "piece": "A set of five old hand tools: hammer, saw, chisel, mallet and pincers, laid side by side",
+  "mesh": "SM_SmallHandTools",
+  "height": 0.06,
+  "tris": 1500,
+  "tex": 512,
+  "flags": ""
+ },
+ {
+  "id": "sp-garland",
+  "room": "shared",
+  "piece": "A short festival garland of dried wheat, leaves and ribbons in a gentle swag",
+  "mesh": "SM_SmallGarland",
+  "height": 0.5,
+  "tris": 1500,
+  "tex": 512,
+  "flags": "--wall"
+ },
+ {
+  "id": "dr2-vestibule-great-curved-circulation-desk",
+  "room": "vestibule",
+  "piece": "a great curved circulation desk with a brass book-return hopper",
+  "mesh": "SM_VestibuleGreatCurvedCirculationDesk",
+  "height": 1.1,
+  "tris": 5000,
+  "tex": 1024,
+  "flags": ""
+ },
+ {
+  "id": "dr2-vestibule-tall-hooded-porter-s-chair",
+  "room": "vestibule",
+  "piece": "a tall hooded porter's chair",
+  "mesh": "SM_VestibuleTallHoodedPorterChair",
+  "height": 1.9,
+  "tris": 3000,
+  "tex": 1024,
+  "flags": ""
+ },
+ {
+  "id": "dr2-vestibule-standing-brass-clock-on",
+  "room": "vestibule",
+  "piece": "a standing brass clock on a carved pedestal",
+  "mesh": "SM_VestibuleStandingBrassClock",
+  "height": 2.1,
+  "tris": 3000,
+  "tex": 1024,
+  "flags": ""
+ },
+ {
+  "id": "dr2-vestibule-coat-stand-tree-hung-with",
+  "room": "vestibule",
+  "piece": "a coat-stand tree hung with small lanterns",
+  "mesh": "SM_VestibuleCoatStandTreeHung",
+  "height": 1.9,
+  "tris": 2500,
+  "tex": 512,
+  "flags": ""
+ },
+ {
+  "id": "dr2-reading-room-round-reading-pod-of",
+  "room": "reading-room",
+  "piece": "a round reading pod of curved desks around a central lamp post",
+  "mesh": "SM_ReadingRoomRoundReadingPod",
+  "height": 1.6,
+  "tris": 5000,
+  "tex": 1024,
+  "flags": ""
+ },
+ {
+  "id": "dr2-reading-room-wing-armchairs-r2",
+  "room": "reading-room",
+  "piece": "a single wing armchair",
+  "mesh": "SM_ReadingRoomWingArmchair",
+  "height": 1.2,
+  "tris": 3000,
+  "tex": 1024,
+  "flags": ""
+ },
+ {
+  "id": "dr2-bindery-wooden-hand-printing-press",
+  "room": "bindery",
+  "piece": "a wooden hand printing press",
+  "mesh": "SM_BinderyWoodenHandPrintingPress",
+  "height": 1.9,
+  "tris": 4000,
+  "tex": 1024,
+  "flags": ""
+ },
+ {
+  "id": "dr2-bindery-heavy-iron-guillotine-paper",
+  "room": "bindery",
+  "piece": "a heavy iron guillotine paper cutter",
+  "mesh": "SM_BinderyHeavyIronGuillotinePaper",
+  "height": 1.3,
+  "tris": 3000,
+  "tex": 1024,
+  "flags": ""
+ },
+ {
+  "id": "dr2-long-stair-stone-philosopher-s-bust-on",
+  "room": "long-stair",
+  "piece": "a stone philosopher's bust on a column",
+  "mesh": "SM_LongStairStonePhilosopherBust",
+  "height": 1.9,
+  "tris": 3000,
+  "tex": 1024,
+  "flags": ""
+ },
+ {
+  "id": "dr2-long-stair-landing-bench-with-a",
+  "room": "long-stair",
+  "piece": "a landing bench with a lectern",
+  "mesh": "SM_LongStairLandingBench",
+  "height": 1.3,
+  "tris": 3000,
+  "tex": 1024,
+  "flags": ""
+ },
+ {
+  "id": "dr2-map-gallery-large-map-table-with",
+  "room": "map-gallery",
+  "piece": "a large map table with a painted chart and brass weights",
+  "mesh": "SM_MapGalleryLargeMapTable",
+  "height": 0.95,
+  "tris": 4000,
+  "tex": 1024,
+  "flags": ""
+ },
+ {
+  "id": "dr2-map-gallery-celestial-globe-and-a-r2",
+  "room": "map-gallery",
+  "piece": "a terrestrial globe on a stand",
+  "mesh": "SM_MapGalleryTerrestrialGlobe",
+  "height": 1.3,
+  "tris": 3000,
+  "tex": 1024,
+  "flags": ""
+ },
+ {
+  "id": "dr2-map-gallery-ship-model-in-a",
+  "room": "map-gallery",
+  "piece": "a ship model in a glass case",
+  "mesh": "SM_MapGalleryShipModel",
+  "height": 1.4,
+  "tris": 4000,
+  "tex": 1024,
+  "flags": ""
+ },
+ {
+  "id": "dr2-chandlery-candle-dipping-wheel-with-tapers",
+  "room": "chandlery",
+  "piece": "a candle-dipping wheel with tapers hanging from it",
+  "mesh": "SM_ChandleryCandleDippingWheelWithTapers",
+  "height": 1.8,
+  "tris": 4000,
+  "tex": 1024,
+  "flags": ""
+ },
+ {
+  "id": "dr2-chandlery-big-copper-wax-vats-on",
+  "room": "chandlery",
+  "piece": "big copper wax vats on a brick hearth",
+  "mesh": "SM_ChandleryBigCopperWaxVats",
+  "height": 1.2,
+  "tris": 4000,
+  "tex": 1024,
+  "flags": ""
+ },
+ {
+  "id": "dr2-chandlery-cart-with-a-tallow",
+  "room": "chandlery",
+  "piece": "a cart with a tallow barrel",
+  "mesh": "SM_ChandleryCartWithATallow",
+  "height": 1.2,
+  "tris": 3000,
+  "tex": 1024,
+  "flags": ""
+ },
+ {
+  "id": "dr2-scriptorium-tall-slanted-copying-desk",
+  "room": "scriptorium",
+  "piece": "a tall slanted copying desk with a stool",
+  "mesh": "SM_ScriptoriumTallSlantedCopyingDesk",
+  "height": 1.5,
+  "tris": 3000,
+  "tex": 1024,
+  "flags": ""
+ },
+ {
+  "id": "dr2-scriptorium-lectern-with-a-chained",
+  "room": "scriptorium",
+  "piece": "a lectern with a chained great book",
+  "mesh": "SM_ScriptoriumLecternWithAChained",
+  "height": 1.5,
+  "tris": 3000,
+  "tex": 1024,
+  "flags": ""
+ },
+ {
+  "id": "dr2-scriptorium-ink-grinding-table-with-pigment",
+  "room": "scriptorium",
+  "piece": "an ink-grinding table with pigment pots",
+  "mesh": "SM_ScriptoriumInkGrindingTableWithPigment",
+  "height": 0.95,
+  "tris": 3000,
+  "tex": 1024,
+  "flags": ""
+ },
+ {
+  "id": "dr2-scriptorium-revolving-bookwheel-reading-machine",
+  "room": "scriptorium",
+  "piece": "a revolving bookwheel reading machine",
+  "mesh": "SM_ScriptoriumRevolvingBookwheelReadingMachine",
+  "height": 1.6,
+  "tris": 5000,
+  "tex": 1024,
+  "flags": ""
+ },
+ {
+  "id": "dr2-chronicle-stacks-great-chronicle-lectern-with",
+  "room": "chronicle-stacks",
+  "piece": "a great chronicle lectern with a huge open book",
+  "mesh": "SM_ChronicleStacksGreatChronicleLectern",
+  "height": 1.6,
+  "tris": 4000,
+  "tex": 1024,
+  "flags": ""
+ },
+ {
+  "id": "dr2-orrery-star-chart-easel",
+  "room": "orrery",
+  "piece": "a star-chart easel",
+  "mesh": "SM_OrreryStarChartEasel",
+  "height": 1.8,
+  "tris": 2500,
+  "tex": 512,
+  "flags": ""
+ },
+ {
+  "id": "dr2-orrery-celestial-globe-on-a",
+  "room": "orrery",
+  "piece": "a celestial globe on a tripod",
+  "mesh": "SM_OrreryCelestialGlobe",
+  "height": 1.4,
+  "tris": 3000,
+  "tex": 1024,
+  "flags": ""
+ },
+ {
+  "id": "dr2-orrery-telescope-on-a-stepped",
+  "room": "orrery",
+  "piece": "a telescope on a stepped wooden platform",
+  "mesh": "SM_OrreryTelescopeOnAStepped",
+  "height": 2.0,
+  "tris": 4000,
+  "tex": 1024,
+  "flags": ""
+ },
+ {
+  "id": "dr2-orrery-large-brass-astrolabe-on",
+  "room": "orrery",
+  "piece": "a large brass astrolabe on a stand",
+  "mesh": "SM_OrreryLargeBrassAstrolabe",
+  "height": 1.7,
+  "tris": 4000,
+  "tex": 1024,
+  "flags": "--hull"
+ },
+ {
+  "id": "dr2-still-room-apothecary-counter-with-brass",
+  "room": "still-room",
+  "piece": "an apothecary counter with brass scales",
+  "mesh": "SM_StillRoomApothecaryCounterWithBrass",
+  "height": 1.1,
+  "tris": 4000,
+  "tex": 1024,
+  "flags": ""
+ },
+ {
+  "id": "dr2-still-room-big-stone-mortar-and",
+  "room": "still-room",
+  "piece": "a big stone mortar and pestle on a stump",
+  "mesh": "SM_StillRoomBigStoneMortar",
+  "height": 0.9,
+  "tris": 2000,
+  "tex": 512,
+  "flags": ""
+ },
+ {
+  "id": "dr2-cipher-cabinet-cipher-machine-with-brass",
+  "room": "cipher-cabinet",
+  "piece": "a cipher machine with brass rotor wheels and a keyboard",
+  "mesh": "SM_CipherCabinetCipherMachineWithBrass",
+  "height": 1.1,
+  "tris": 4000,
+  "tex": 1024,
+  "flags": ""
+ },
+ {
+  "id": "dr2-cipher-cabinet-wall-unit-of-tiny",
+  "room": "cipher-cabinet",
+  "piece": "a wall unit of tiny locked drawers",
+  "height": 1.8,
+  "tris": 3000,
+  "tex": 1024,
+  "flags": "--wall",
+  "mesh": "SM_CipherCabinetWallUnitOfTiny"
+ },
+ {
+  "id": "dr2-cipher-cabinet-codebook-lectern",
+  "room": "cipher-cabinet",
+  "piece": "a codebook lectern",
+  "mesh": "SM_CipherCabinetCodebookLectern",
+  "height": 1.3,
+  "tris": 2500,
+  "tex": 512,
+  "flags": ""
+ },
+ {
+  "id": "dr2-cipher-cabinet-cryptographer-s-desk-strewn-with",
+  "room": "cipher-cabinet",
+  "piece": "a cryptographer's desk strewn with paper strips",
+  "mesh": "SM_CipherCabinetCryptographerDeskStrewn",
+  "height": 1.0,
+  "tris": 3000,
+  "tex": 1024,
+  "flags": ""
+ },
+ {
+  "id": "dr2-dream-gallery-upside-down-armchair-floating-in",
+  "room": "dream-gallery",
+  "piece": "an upside-down armchair floating in the air",
+  "mesh": "SM_DreamGalleryUpsideDownArmchairFloating",
+  "height": 1.1,
+  "tris": 3000,
+  "tex": 1024,
+  "flags": ""
+ },
+ {
+  "id": "dr2-dream-gallery-short-staircase-that-leads",
+  "room": "dream-gallery",
+  "piece": "a short staircase that leads nowhere",
+  "mesh": "SM_DreamGalleryShortStaircase",
+  "height": 1.6,
+  "tris": 3000,
+  "tex": 1024,
+  "flags": ""
+ },
+ {
+  "id": "dr2-dream-gallery-canopy-bed-floating-with-r2",
+  "room": "dream-gallery",
+  "piece": "a canopy bed floating with drapes",
+  "mesh": "SM_DreamGalleryCanopyBedFloating",
+  "height": 2.4,
+  "tris": 5000,
+  "tex": 1024,
+  "flags": ""
+ },
+ {
+  "id": "dr2-dream-gallery-lone-door-frame-opening",
+  "room": "dream-gallery",
+  "piece": "a lone door frame opening onto clouds",
+  "mesh": "SM_DreamGalleryLoneDoorFrame",
+  "height": 2.4,
+  "tris": 2500,
+  "tex": 1024,
+  "flags": ""
+ },
+ {
+  "id": "dr2-memory-theatre-memory-cabinet-with-many",
+  "room": "memory-theatre",
+  "piece": "a memory cabinet with many numbered doors",
+  "mesh": "SM_MemoryTheatreMemoryCabinetWithMany",
+  "height": 2.0,
+  "tris": 4000,
+  "tex": 1024,
+  "flags": "--wall"
+ },
+ {
+  "id": "dr2-memory-theatre-speaker-s-rostrum",
+  "room": "memory-theatre",
+  "piece": "a speaker's rostrum",
+  "mesh": "SM_MemoryTheatreSpeakerRostrum",
+  "height": 1.3,
+  "tris": 3000,
+  "tex": 1024,
+  "flags": ""
+ },
+ {
+  "id": "dr2-counting-house-counting-desk-with-an",
+  "room": "counting-house",
+  "piece": "a counting desk with an abacus, scales and coin stacks",
+  "mesh": "SM_CountingHouseCountingDesk",
+  "height": 1.1,
+  "tris": 4000,
+  "tex": 1024,
+  "flags": ""
+ },
+ {
+  "id": "dr2-counting-house-clerk-s-high-desk-with",
+  "room": "counting-house",
+  "piece": "a clerk's high desk with a tall stool",
+  "mesh": "SM_CountingHouseClerkHighDesk",
+  "height": 1.5,
+  "tris": 3000,
+  "tex": 1024,
+  "flags": ""
+ },
+ {
+  "id": "dr2-counting-house-iron-bound-strongbox",
+  "room": "counting-house",
+  "piece": "an iron-bound strongbox",
+  "mesh": "SM_CountingHouseIronBoundStrongbox",
+  "height": 0.6,
+  "tris": 2000,
+  "tex": 512,
+  "flags": ""
+ },
+ {
+  "id": "dr2-counting-house-tall-coin-sorting-cabinet",
+  "room": "counting-house",
+  "piece": "a tall coin-sorting cabinet",
+  "mesh": "SM_CountingHouseTallCoinSortingCabinet",
+  "height": 1.9,
+  "tris": 3000,
+  "tex": 1024,
+  "flags": "--wall"
+ },
+ {
+  "id": "dr2-hearth-hall-huge-carved-stone-hearth",
+  "room": "hearth-hall",
+  "piece": "a huge carved stone hearth surround",
+  "mesh": "SM_HearthHallHugeCarvedStoneHearth",
+  "height": 2.6,
+  "tris": 5000,
+  "tex": 1024,
+  "flags": "--wall"
+ },
+ {
+  "id": "dr2-hearth-hall-high-backed-wooden-settle",
+  "room": "hearth-hall",
+  "piece": "a high-backed wooden settle",
+  "mesh": "SM_HearthHallHighBackedWoodenSettle",
+  "height": 1.7,
+  "tris": 3000,
+  "tex": 1024,
+  "flags": ""
+ },
+ {
+  "id": "dr2-hearth-hall-long-festival-sideboard",
+  "room": "hearth-hall",
+  "piece": "a long festival sideboard",
+  "mesh": "SM_HearthHallLongFestivalSideboard",
+  "height": 1.1,
+  "tris": 4000,
+  "tex": 1024,
+  "flags": "--wall"
+ },
+ {
+  "id": "dr2-hearth-hall-iron-spit-with-a",
+  "room": "hearth-hall",
+  "piece": "an iron spit with a hanging cauldron",
+  "mesh": "SM_HearthHallIronSpit",
+  "height": 1.5,
+  "tris": 3000,
+  "tex": 1024,
+  "flags": ""
+ },
+ {
+  "id": "dr2-lens-room-treadle-lens-grinding-lathe",
+  "room": "lens-room",
+  "piece": "a treadle lens-grinding lathe",
+  "mesh": "SM_LensRoomTreadleLensGrindingLathe",
+  "height": 1.4,
+  "tris": 4000,
+  "tex": 1024,
+  "flags": ""
+ },
+ {
+  "id": "dr2-lens-room-camera-obscura-box-on",
+  "room": "lens-room",
+  "piece": "a camera obscura box on legs",
+  "mesh": "SM_LensRoomCameraObscuraBox",
+  "height": 1.6,
+  "tris": 3000,
+  "tex": 1024,
+  "flags": ""
+ },
+ {
+  "id": "dr2-lens-room-brass-microscope-on-a",
+  "room": "lens-room",
+  "piece": "a brass microscope on a stand",
+  "mesh": "SM_LensRoomBrassMicroscope",
+  "height": 0.6,
+  "tris": 2500,
+  "tex": 512,
+  "flags": ""
+ },
+ {
+  "id": "dr2-automaton-workshop-half-built-automaton-figure-on",
+  "room": "automaton-workshop",
+  "piece": "a half-built automaton figure on an assembly stand",
+  "mesh": "SM_AutomatonWorkshopHalfBuiltAutomatonFigure",
+  "height": 1.8,
+  "tris": 5000,
+  "tex": 1024,
+  "flags": ""
+ },
+ {
+  "id": "dr2-automaton-workshop-giant-clockwork-gear-wheel",
+  "room": "automaton-workshop",
+  "piece": "a giant clockwork gear wheel leaning on the floor",
+  "mesh": "SM_AutomatonWorkshopGiantClockworkGearWheel",
+  "height": 1.6,
+  "tris": 3000,
+  "tex": 1024,
+  "flags": ""
+ },
+ {
+  "id": "dr2-automaton-workshop-chain-hoist-on-a",
+  "room": "automaton-workshop",
+  "piece": "a chain hoist on a wooden frame",
+  "mesh": "SM_AutomatonWorkshopChainHoist",
+  "height": 2.4,
+  "tris": 3000,
+  "tex": 1024,
+  "flags": ""
+ },
+ {
+  "id": "dr2-chapel-of-rites-carved-eagle-lectern",
+  "room": "chapel-of-rites",
+  "piece": "a carved eagle lectern",
+  "mesh": "SM_ChapelOfRitesCarvedEagleLectern",
+  "height": 1.8,
+  "tris": 4000,
+  "tex": 1024,
+  "flags": ""
+ },
+ {
+  "id": "dr2-chapel-of-rites-gilded-reliquary-shrine",
+  "room": "chapel-of-rites",
+  "piece": "a gilded reliquary shrine",
+  "mesh": "SM_ChapelOfRitesGildedReliquaryShrine",
+  "height": 1.6,
+  "tris": 4000,
+  "tex": 1024,
+  "flags": ""
+ },
+ {
+  "id": "dr2-chapel-of-rites-wrought-iron-candle-hearse-with",
+  "room": "chapel-of-rites",
+  "piece": "a wrought-iron candle hearse with many candles",
+  "mesh": "SM_ChapelOfRitesWroughtIronCandleHearse",
+  "height": 1.8,
+  "tris": 3000,
+  "tex": 1024,
+  "flags": ""
+ },
+ {
+  "id": "dr2-chapel-of-rites-stone-font-carved-with",
+  "room": "chapel-of-rites",
+  "piece": "a stone font carved with an open book",
+  "mesh": "SM_ChapelOfRitesStoneFontCarved",
+  "height": 1.1,
+  "tris": 3000,
+  "tex": 1024,
+  "flags": ""
+ },
+ {
+  "id": "dr2-music-room-pipe-organ-console-with",
+  "room": "music-room",
+  "piece": "a pipe organ console with a rank of pipes",
+  "mesh": "SM_MusicRoomPipeOrganConsole",
+  "height": 3.0,
+  "tris": 5000,
+  "tex": 1024,
+  "flags": "--wall"
+ },
+ {
+  "id": "dr2-music-room-glass-armonica-on-a",
+  "room": "music-room",
+  "piece": "a glass armonica on a table",
+  "mesh": "SM_MusicRoomGlassArmonica",
+  "height": 1.0,
+  "tris": 3000,
+  "tex": 1024,
+  "flags": ""
+ },
+ {
+  "id": "dr2-music-room-carved-music-stand",
+  "room": "music-room",
+  "piece": "a carved music stand",
+  "mesh": "SM_MusicRoomCarvedMusicStand",
+  "height": 1.3,
+  "tris": 2000,
+  "tex": 512,
+  "flags": ""
+ },
+ {
+  "id": "dr2-music-room-serpent-horn-and-a",
+  "room": "music-room",
+  "piece": "a serpent horn and a viola d'amore on stands",
+  "mesh": "SM_MusicRoomSerpentHorn",
+  "height": 1.5,
+  "tris": 3000,
+  "tex": 1024,
+  "flags": ""
+ },
+ {
+  "id": "dr2-little-theatre-prompter-s-box",
+  "room": "little-theatre",
+  "piece": "a prompter's box",
+  "mesh": "SM_LittleTheatrePrompterBox",
+  "height": 1.0,
+  "tris": 2500,
+  "tex": 512,
+  "flags": ""
+ },
+ {
+  "id": "dr2-little-theatre-wicker-property-basket-on",
+  "room": "little-theatre",
+  "piece": "a wicker property basket on wheels",
+  "mesh": "SM_LittleTheatreWickerPropertyBasket",
+  "height": 0.8,
+  "tris": 2500,
+  "tex": 512,
+  "flags": ""
+ },
+ {
+  "id": "dr2-little-theatre-rolling-bank-of-footlights",
+  "room": "little-theatre",
+  "piece": "a rolling bank of footlights",
+  "mesh": "SM_LittleTheatreRollingBankOfFootlights",
+  "height": 0.5,
+  "tris": 2500,
+  "tex": 512,
+  "flags": ""
+ },
+ {
+  "id": "dr2-catalogue-hall-card-catalogue-island-of-tiny",
+  "room": "catalogue-hall",
+  "piece": "a card-catalogue island of tiny drawers with brass label frames",
+  "mesh": "SM_CatalogueHallCardCatalogueIslandOfTiny",
+  "height": 1.3,
+  "tris": 5000,
+  "tex": 1024,
+  "flags": ""
+ },
+ {
+  "id": "dr2-catalogue-hall-round-central-reading-pod",
+  "room": "catalogue-hall",
+  "piece": "a round central reading pod",
+  "mesh": "SM_CatalogueHallRoundCentralReadingPod",
+  "height": 1.6,
+  "tris": 5000,
+  "tex": 1024,
+  "flags": ""
+ },
+ {
+  "id": "dr2-keepers-quarters-window-seat-nook-with-cushions",
+  "room": "keepers-quarters",
+  "piece": "a window-seat nook with cushions",
+  "mesh": "SM_KeepersQuartersWindowSeatNookWithCushions",
+  "height": 2.2,
+  "tris": 3000,
+  "tex": 1024,
+  "flags": "--wall"
+ },
+ {
+  "id": "dr2-keepers-quarters-small-black-kitchen-range-r2",
+  "room": "keepers-quarters",
+  "piece": "a small black kitchen range with a kettle",
+  "mesh": "SM_KeepersQuartersSmallBlackKitchenRange",
+  "height": 1.3,
+  "tris": 3000,
+  "tex": 1024,
+  "flags": "--wall"
+ },
+ {
+  "id": "dr2-keepers-quarters-chart-table-with-a",
+  "room": "keepers-quarters",
+  "piece": "a chart table with a sea chart",
+  "mesh": "SM_KeepersQuartersChartTable",
+  "height": 0.95,
+  "tris": 3000,
+  "tex": 1024,
+  "flags": ""
+ },
+ {
+  "id": "dr2-tablet-vault-tall-clay-jar-holding",
+  "room": "tablet-vault",
+  "piece": "a tall clay jar holding scroll rolls",
+  "mesh": "SM_TabletVaultTallClayJar",
+  "height": 1.1,
+  "tris": 2000,
+  "tex": 512,
+  "flags": ""
+ },
+ {
+  "id": "dr2-tablet-vault-carved-stone-lamp-niche",
+  "room": "tablet-vault",
+  "piece": "a carved stone lamp niche",
+  "mesh": "SM_TabletVaultCarvedStoneLampNiche",
+  "height": 1.5,
+  "tris": 2500,
+  "tex": 1024,
+  "flags": "--wall"
+ },
+ {
+  "id": "dr2-ash-stack-cracked-cast-iron-stove",
+  "room": "ash-stack",
+  "piece": "a cracked cast-iron stove",
+  "mesh": "SM_AshStackCrackedCastIronStove",
+  "height": 1.4,
+  "tris": 3000,
+  "tex": 1024,
+  "flags": ""
+ },
+ {
+  "id": "dr2-ash-stack-charred-reading-chair",
+  "room": "ash-stack",
+  "piece": "a charred reading chair",
+  "mesh": "SM_AshStackCharredReadingChair",
+  "height": 1.2,
+  "tris": 3000,
+  "tex": 1024,
+  "flags": ""
+ },
+ {
+  "id": "dr2-ash-stack-burned-lectern",
+  "room": "ash-stack",
+  "piece": "a burned lectern",
+  "mesh": "SM_AshStackBurnedLectern",
+  "height": 1.4,
+  "tris": 2500,
+  "tex": 1024,
+  "flags": ""
+ },
+ {
+  "id": "dr2-lead-stack-lead-lined-cabinet",
+  "room": "lead-stack",
+  "piece": "a lead-lined cabinet",
+  "mesh": "SM_LeadStackLeadLinedCabinet",
+  "height": 1.9,
+  "tris": 2500,
+  "tex": 1024,
+  "flags": "--wall"
+ },
+ {
+  "id": "dr2-lead-stack-chain-hoist-with-a",
+  "room": "lead-stack",
+  "piece": "a chain hoist with a pulley and hook",
+  "mesh": "SM_LeadStackChainHoist",
+  "height": 2.4,
+  "tris": 3000,
+  "tex": 1024,
+  "flags": ""
+ },
+ {
+  "id": "dr2-lead-stack-clerk-s-standing-desk-with-r2",
+  "room": "lead-stack",
+  "piece": "a clerk's standing desk with a lead weight",
+  "mesh": "SM_LeadStackClerkStandingDesk",
+  "height": 1.3,
+  "tris": 2500,
+  "tex": 1024,
+  "flags": ""
+ },
+ {
+  "id": "dr2-loop-stack-frost-locked-lectern",
+  "room": "loop-stack",
+  "piece": "a frost-locked lectern",
+  "mesh": "SM_LoopStackFrostLockedLectern",
+  "height": 1.4,
+  "tris": 3000,
+  "tex": 1024,
+  "flags": ""
+ },
+ {
+  "id": "dr2-loop-stack-frozen-clock",
+  "room": "loop-stack",
+  "piece": "a frozen clock",
+  "mesh": "SM_LoopStackFrozenClock",
+  "height": 2.1,
+  "tris": 3000,
+  "tex": 1024,
+  "flags": ""
+ },
+ {
+  "id": "dr2-loop-stack-ice-covered-reading-desk",
+  "room": "loop-stack",
+  "piece": "an ice-covered reading desk",
+  "mesh": "SM_LoopStackIceCoveredReadingDesk",
+  "height": 1.1,
+  "tris": 3000,
+  "tex": 1024,
+  "flags": ""
+ },
+ {
+  "id": "dr2-lodestone-stack-black-lodestone-on-a",
+  "room": "lodestone-stack",
+  "piece": "a black lodestone on a stone plinth",
+  "mesh": "SM_LodestoneStackBlackLodestone",
+  "height": 1.2,
+  "tris": 2500,
+  "tex": 1024,
+  "flags": ""
+ },
+ {
+  "id": "dr2-lodestone-stack-bent-compass-stands",
+  "room": "lodestone-stack",
+  "piece": "bent compass stands",
+  "mesh": "SM_LodestoneStackBentCompassStands",
+  "height": 1.3,
+  "tris": 2500,
+  "tex": 1024,
+  "flags": ""
+ },
+ {
+  "id": "dr2-lodestone-stack-iron-needle-sculpture",
+  "room": "lodestone-stack",
+  "piece": "an iron needle sculpture",
+  "mesh": "SM_LodestoneStackIronNeedleSculpture",
+  "height": 2.2,
+  "tris": 2500,
+  "tex": 1024,
+  "flags": ""
+ },
+ {
+  "id": "dr2-flett-shelves-worn-ship-s-figurehead",
+  "room": "flett-shelves",
+  "piece": "a worn ship's figurehead",
+  "mesh": "SM_FlettShelvesWornShipFigurehead",
+  "height": 1.8,
+  "tris": 4000,
+  "tex": 1024,
+  "flags": "--wall"
+ },
+ {
+  "id": "dr2-flett-shelves-brass-barometer-on-a",
+  "room": "flett-shelves",
+  "piece": "a brass barometer on a stand",
+  "mesh": "SM_FlettShelvesBrassBarometer",
+  "height": 1.6,
+  "tris": 2000,
+  "tex": 512,
+  "flags": ""
+ },
+ {
+  "id": "dr2-own-timeline-wing-tall-long-case-clock",
+  "room": "own-timeline-wing",
+  "piece": "a tall long-case clock",
+  "mesh": "SM_OwnTimelineWingTallLongCaseClock",
+  "height": 2.2,
+  "tris": 3000,
+  "tex": 1024,
+  "flags": ""
+ },
+ {
+  "id": "dr2-own-timeline-wing-glass-case-of-mementos",
+  "room": "own-timeline-wing",
+  "piece": "a glass case of mementos",
+  "mesh": "SM_OwnTimelineWingGlassCaseOfMementos",
+  "height": 1.5,
+  "tris": 3000,
+  "tex": 1024,
+  "flags": ""
+ },
+ {
+  "id": "dr2-own-timeline-wing-carved-family-tree-screen",
+  "room": "own-timeline-wing",
+  "piece": "a carved family-tree screen",
+  "mesh": "SM_OwnTimelineWingCarvedFamilyTreeScreen",
+  "height": 2.0,
+  "tris": 3000,
+  "tex": 1024,
+  "flags": ""
+ },
+ {
+  "id": "dr2-returns-returns-desk-counter-with",
+  "room": "returns",
+  "piece": "a returns desk counter with a brass bell",
+  "mesh": "SM_ReturnsReturnsDeskCounter",
+  "height": 1.1,
+  "tris": 4000,
+  "tex": 1024,
+  "flags": ""
+ },
+ {
+  "id": "dr2-returns-wooden-book-trolley",
+  "room": "returns",
+  "piece": "a wooden book trolley",
+  "mesh": "SM_ReturnsWoodenBookTrolley",
+  "height": 1.0,
+  "tris": 2500,
+  "tex": 1024,
+  "flags": ""
+ },
+ {
+  "id": "dr2-returns-sorting-rack-of-pigeonholes",
+  "room": "returns",
+  "piece": "a sorting rack of pigeonholes",
+  "mesh": "SM_ReturnsSortingRackOfPigeonholes",
+  "height": 1.8,
+  "tris": 3000,
+  "tex": 1024,
+  "flags": "--wall"
+ },
+ {
+  "id": "dr2-keepers-bedroom-four-poster-bed-r2",
+  "room": "keepers-bedroom",
+  "piece": "a four-poster bed",
+  "mesh": "SM_KeepersBedroomFourPosterBed",
+  "height": 2.3,
+  "tris": 5000,
+  "tex": 1024,
+  "flags": ""
+ }
+]

@@ -1,0 +1,69 @@
+schema: 2
+id: the-wage-book-of-the-copyists-hall
+kind: book
+status: draft
+title: "The Wage-Book of the Copyists’ Hall"
+spine: "WAGE BOOK"
+author: "The paymaster of the copyists’ hall, the upper city"
+date: { year: 592, display: "the copyists’ hall, in the 640th year of the Fire" }
+
+stratum: 4
+class: 4
+division: 45
+mark: WAG
+form: ""
+
+language: pyre-script
+physical:
+  dimensions_cm: [33, 22, 4]
+  mass_kg: 1.4
+  binding: "a paymaster’s book of brown paper sewn into boards covered in brown calf, a brass clasp gone dark, ruled for name, work, lines and paid, WAGE BOOK on a paper label on the spine; ink-blots on every opening; the calf scorched black at the corners and the fore-edge charred and glowing faintly; a thread of smoke when it is moved, and nothing it lies on is marked"
+  cover: "A stout account-book in brown calf over boards, with a brass clasp darkened almost to black and a small paper label on the spine, lettered by hand. The calf is scuffed pale where a paymaster’s sleeve rubbed it, and spotted with old ink. The corners are scorched black, and the fore-edge is charred through and glows a faint dull red between the leaves, with a thin thread of smoke."
+  condition: worn
+  colour: "brown"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: hot
+    trigger: carry
+    ends: counter:douse
+    note: "The clasp alone is too hot to touch: the hand lets go at once, and it lies where it falls. Douse it, and it can be carried."
+yield: { read: 3, shelve: 1 }
+room: ash-stack
+tells: [hot]
+
+text: |
+  The six hundred and fortieth year, the month of the high river. To the copyists of the long room, for the star-tables of the east, forty copies for the Academy, at a copper the twenty lines: paid. To Senthis, for the farm law of the river, her twelfth copy of it: paid. She asks for a different book. Granted: the remedies.
+
+  The same month. The star-tables copied from the Throne’s own, out of the Room of the Stars, by leave of the clerks of the library, and carried back each evening. To the boy who carried them up and down: two coppers the day, paid. He has asked what is in them. Told: the stars.
+
+  The month’s end. To Pebos, for the book of remedies, his first copy: paid, less a copper for a line miscopied, where he wrote the root for the leaf. Read back by the master of the room, and found. A wrong line is a wrong thing taken, and the Censor who gives that copy would take it. The line written again.
+
+  The feast of the Burning, the Day of the Ships, in the same month. The long room shut for the day, wages paid in full, as the custom is. The copyists went up the avenue with the crowd and stood in the shade, not being given the gallery, which that day is the provinces’, and said they did not mind. Entered: nothing copied.
+
+  The month of the falling river. To the ink-seller in the street of the reed-cutters, for black, sixty pots, and for red, four: paid. To the lamp-man, for oil: paid, though little was used. The long room works by daylight while the water is out, and the copyists say the light off it is the best of the year.
+
+  To Harpaesis, for the star-tables, his ninth copy of them in his time here: paid. A Censor of the Academy came to the hall to ask when the next eclipse of the moon would fall, the Academy’s copy being in use. Harpaesis told him the night and the hour without looking up. The Censor gave him a silver, which is entered here and not taken from his wage.
+
+  To the sweeper of the long room, a widow of the street, for the month: paid. She asks that the copyists put their cuttings of reed in the basket by the window and not under the benches, where she finds them with her knees. The master read this aloud to the room, and the copyists were sorry, and the basket was moved nearer the benches.
+
+  To the two boys who rule the lines, a copper the day between them: paid. One has asked to be moved to the copying. He is set to the cutting of reeds first, as the order is, and told that the long room wants a steady hand and not a quick one. He said he would be steady, and was put to the reeds.
+
+  To the master and Tamystha, with Pebos ruling, six copies of the primer of the Schools, at the Schools’ own asking and paid by them: paid. The Schools ask that the copies be plain, and made for children. They are plain, and the Schools’ clerk, who came to fetch them, said they were the best in the city and took them away in his arms.
+
+  The month of the sowing. To Tamystha, for the farm law of the river, twenty copies for the Censors of the river provinces, with two of the boys ruling: paid. Tamystha asks that the law be read through to her village by the Censor who takes it, since they go to law over the same canal every year and never have it right. Passed to the Academy.
+
+  To Senthis, a day’s leave and her day’s wage, her mother being ill: paid. She asks for no more. The master told her to take the second day too, and she took it, and came back the third, and has not spoken of it. The farm law is a day behind, and the master says it is all one.
+
+  To Harpaesis, an hour each evening for teaching Pebos the star-tables, at no charge to the hall; the lamp-oil is the hall’s. The master allowed it. Harpaesis says that Pebos will be the better for knowing what he copies, which the master did not dispute. The hour is spent at the end of the long room, under the last window, with the tables open between them.
+
+  The month of the threshing. The Academy asks for twenty copies of the star-tables, not forty, and gives no reason. The long room on half days for the rest of the month, at half wages: paid. The master says it is the harvest, and the Censors are all out in the provinces. Entered, as he asks.
+
+  To the reed-cutter, for pens, three hundred: paid. To the carpenter, for a new stool for the long room, the old having a short leg, which Pebos had mended with a pebble: paid. Pebos asks whether he may keep the pebble. Granted.
+
+  The month of the dates. Senthis has finished the remedies, twenty copies between her and Pebos, and asks for a book of plays. Refused: the plays are copied in the short room, and the short room has no place. She is given the farm law again, and says she knows it by heart now and could copy it asleep. She is asked not to.
+
+  The same month. A clerk of the Academy came to the long room and stood a quarter of an hour at the end, while the copyists wrote and did not look up. He asked for nothing, and was given a cup of water, and said it was a handsome room. After he had gone the master said that he had counted the benches, and that nobody had asked him to. Entered, as the master asks.
+
+  The year’s account. Copied in this hall in the six hundred and fortieth year: the star-tables, sixty copies; the farm law of the river, thirty-two; the remedies, twenty; and of other books, a few. Wages paid in full. Fines, three coppers. Orders for the coming year, fewer, without a reason given. Senthis asks what becomes of the copies. Told: they are taken. She says she knew, and wanted to hear it said.

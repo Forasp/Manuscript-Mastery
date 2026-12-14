@@ -1,0 +1,49 @@
+schema: 2
+id: tulls-stair-notes
+kind: book
+status: draft
+title: "Notes Made on the Stair"
+spine: "STAIR NOTES · E.T."
+author: "Erasmus Tull, the Tenth Keeper"
+date: { year: null, display: "kept in the Margin, in the Tenth Keeping" }
+
+stratum: 0
+class: 1
+division: 0
+mark: TUL
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [15, 9.5, 1.5]
+  mass_kg: 0.14
+  binding: "a pocket-book in green cloth over thin boards, with a brass-tipped pencil loop (empty) and a black elastic band gone slack; laid paper with the house watermark, a blind-stamped open hand, in the lower margin of every leaf"
+  cover: "A small fat pocket-book in faded bottle-green cloth, the corners worn through to grey board, with a brown tea-ring on the front and a slack black elastic band round it. A paper label in brown ink, all loops and flourishes, with two exclamation marks: STAIR!! Scraps of paper stick out of the top edge, and one is a torn railway timetable."
+  condition: worn
+  colour: "faded bottle green"
+
+length: fragment
+yield: { read: 2, shelve: 1 }
+clues: [C-10]
+teaches: [long-stair:seventh-step-loose, long-stair:empty-case-first, long-stair:landing-divisions]
+teaches_at: { "long-stair:empty-case-first": 4, "long-stair:landing-divisions": 3 }
+puzzles: [long-stair.toppled-case, long-stair.seventh-step, long-stair.stair-of-argument]
+room: long-stair
+tells: [imprint-checks]
+
+text: |
+  *Thoughts had on the stair, which is where the good ones come, and always too late. E.T.*
+
+  The seventh step is loose, and hollow underneath: my hidey-hole! Lift it by the front edge. Tea, a spare strap, sundries. Do not tell the house.
+
+  The landings, going up: Philosophy at the foot, then the metaphysicians, the moralists, and the logicians at the top where they can’t bother anyone. One division to each case, and the odd ones in their own bays.
+
+  N.B. The cases must be EMPTIED BEFORE MOVING. A full one weighs about as much as a cart-horse, and is less obliging. Card nailed to each, accordingly.
+
+  Sat on the seventh step to think, which is all it is good for. Philosophically interesting! Practically a nuisance.
+
+  Up to the top this morning for the view, which is paper, as ever. Glorious! Down now for tea. Mind the seventh!
+marginalia:
+  - hand: flett
+    after_paragraph: 6
+    text: "Found your spectacles, Erasmus. Left them where they were."

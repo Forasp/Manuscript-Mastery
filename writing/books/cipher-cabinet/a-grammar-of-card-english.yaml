@@ -1,0 +1,76 @@
+schema: 2
+id: a-grammar-of-card-english
+kind: book
+status: draft
+title: "A Grammar of Card-English, the Tongue in Which Arguments Are Put to the Engine"
+spine: "CARD ENGLISH"
+author: "a puncher of the Disputation Office"
+date: { year: 1880, display: "London, 1880" }
+
+stratum: 2
+divergence: { year: 1834, point: "The great calculating engine is finished in 1834, and within a generation disputes are put to it for settlement." }
+class: 4
+division: 90
+mark: CAR
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [21, 13, 0.9]
+  mass_kg: 0.2
+  binding: "a slim book in stiff buff card boards punched through with a neat row of holes along the head, sewn with red cotton; CARD ENGLISH in black on the spine, and the part number in arabic on a small plate at the head of the spine"
+  cover: "Stiff buff card, the colour of a ledger’s endpaper, faintly glossy and cool to the touch, with a single straight row of small round holes punched clean through the board along the head, so that light shows through the cover in a line of dots. The sewing is bright red cotton, visible at the spine in tidy stitches. CARD ENGLISH is printed small and black on the spine and nowhere else."
+  condition: sound
+  colour: "buff"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: cipher-cabinet
+tells: [imprint-wrong]
+
+text: |
+  *A Grammar of Card-English, for new clerks of the punching-room of the Disputation Office, Chancery Lane; by a puncher of nineteen years’ standing. London, 1880, the Engine being in its forty-sixth year of service. Not to be shown to counsel.*
+
+  Card-English is the English the Engine reads, which is to say English with everything taken out of it that the Engine will not take. A puncher does not punch English. A puncher punches Card-English, and the whole work of the room is the making of the one out of the other before a card is cut. This grammar is therefore chiefly an account of what is not there.
+
+  Card-English has no “perhaps”. A party who says perhaps must be asked, by a clerk, which. He will be offended. Note his answer, and punch that. The Engine does not mind being told a thing is so. It minds very much being told a thing is perhaps so, and it will sit on the case for a fortnight.
+
+  ---
+
+  Card-English has no “rather”, no “somewhat” and no “a good deal”. The Engine has no degrees. A wall is on the land or it is not. Counsel who say a wall stands somewhat over the line are asked how far, in feet, and the feet are punched. There is a ruler on every desk in the room for this purpose, and a clerk who has not lent his is new.
+
+  Card-English has no “in a manner of speaking”, and no manner of speaking but its own. A party who says his neighbour has stolen a march on him must be asked what was taken, and from where. In my experience it is nine times in ten a hedge, and the tenth time a dog, and it is the hedge or the dog that goes on the card.
+
+  Card-English has one word for each thing. The Office keeps a book of the words it takes, and a house, a dwelling, a residence and an abode are all punched as a house. Parties are distressed to hear their villa punched as a house. Tell them, kindly, that the Engine is not a snob, and that their neighbour’s cottage has been punched as a house too.
+
+  Card-English counts in figures and never in words. A party who says he was kept waiting a good while is asked how long, and the answer is punched in hours and minutes, the Office keeping a clock in the waiting-room for the purpose. A party who says many is asked how many. I once punched “a great many” as forty-one, and the party was gratified, having never counted them himself.
+
+  Dates are punched by the day, the month and the year, whatever the party would sooner say. Parties who tell you “at Michaelmas” or “in the hay-making” are handed a calendar and asked to point. A clerk who knows that Michaelmas falls on the twenty-ninth of September will find that it saves a great deal of pointing.
+
+  Card-English has no names, only parties. A man who is called Jabez Thorne in his street is Party the First on the card, and his neighbour Party the Second, and the Engine is never told which is which beyond the order they were punched in. A clerk who punches them in the wrong order has decided the case before it begins. The Office has the order checked by two clerks, and the second is not told what the first found.
+
+  ---
+
+  Every sentence of Card-English ends in a full stop. There is no question in it, and no mark for wonder. A question handed in is punched as a premise asking to be settled, as the Rules require. The first duty of a new clerk is to find the full stop in a barrister’s sentence, which may lie on the next page, and sometimes in the next week.
+
+  Card-English has a not, and one only, and a clerk must learn to find it where it hides. “Nobody”, “never”, “neither”, “nowhere” and “without” are each a not in a hat. Take the hat off and punch the not plain, and the sentence will stand the right way up. A sentence with two nots in it, as in “I could not say he had not been there”, goes back to the party with the question underlined.
+
+  Card-English has no “because” that the Engine will believe. A party gives his reason, and the clerk strikes the word and punches the two halves as separate premises, one after the other, leaving the Engine to make what it will of the join. Counsel are indignant at this, since it takes the best part of an argument away from them. The Office replies that it takes nothing, and that the Engine is better at joins than counsel.
+
+  Card-English keeps the adjectives that can be measured, such as long, wet, late and heavy, and strikes those that cannot, such as honest, wicked, wilful and grievous. A struck adjective is not thrown away. It is written in the margin of the blue form, and counsel may read it aloud in court, to the gallery, for the comfort of the client. The Engine does not hear it.
+
+  Words of one kind are never mixed with words of another on the same card. A clerk may not punch the length of a wall and the colour of it in a single breath, nor the weight of a barge and the temper of her master. This is the rule most often broken by new hands, who find it unnatural, and are right, but it is the Engine’s rule and not mine.
+
+  A quotation is allowed in Card-English only of a document. A party may say that his lease says the tenant shall keep the fence, and the lease is sent for, and the clause punched from the paper and not from the party’s memory. Parties are astonished how often the lease says something else. I have found it so in rather more than half of the leases I have seen.
+
+  Of the ruler. Every desk has one. It is a plain boxwood ruler of twelve inches, marked in sixteenths, and a clerk is expected to know in his sleep how many sixteenths go to a hedge. Rulers are signed for on joining the room and counted at Christmas. The Office has lost eleven in my time, all in the same week of the year, and nobody has been able to say why.
+
+  In the case of Ditchling against the Thames Ballast Company, in 1876, Mr Tobias Marchbanks, Q.C., would not allow his adjectives to be struck. His client’s barge had been sunk at her moorings by a ballast lighter, wilfully, wickedly and most grievously, and he would have the Engine told so. The Clerk allowed it, under protest, and the cards were punched as written.
+
+  ---
+
+  The Engine sat on the case for a fortnight, and returned UNDETERMINED. The parties were sent to the waiting-room. Mr Marchbanks explained his adjectives for three days to the Company’s man, who agreed with every one of them, as applied to ballast lighters, the Company having lost two barges of its own that year in the same reach.
+
+  On the fourth day, over the tea that is served at four, the parties found that the adjectives were the only part of the case on which they were agreed, and settled it on that footing, the Company paying for the barge and Mr Marchbanks for the tea. No card was punched. The settlement was written out in ordinary English, with all its adjectives in.
+
+  A new clerk who wishes to keep an adjective is told of the Marchbanks case, and given a cup of tea, and the adjective goes in the margin. I have put a great many on the blue forms in nineteen years. Some evenings, before I go home, I read them over.

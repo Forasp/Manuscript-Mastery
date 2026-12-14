@@ -1,0 +1,74 @@
+schema: 2
+id: letters-up-the-stair
+kind: book
+status: draft
+title: "Letters up the Stair, between Two Landings of the Climbing Families"
+spine: "STAIR"
+author: "Hask of the Ninth Landing and Ammet of the Forty-First"
+date: { year: null, display: "on the stair, in the generation of the Long Rest" }
+
+stratum: 1
+class: 9
+division: 40
+mark: STA
+form: ""
+
+language: stair-speech
+physical:
+  dimensions_cm: [15, 10, 2]
+  mass_kg: 0.25
+  binding: "each volume a small book in boards of pale stone-grey leather scuffed like a step, with a small brass basket-hook on the spine for the line, and a gilt flight of steps on the front that seems to climb in candlelight; STAIR in gilt, and the part numeral in roman on a small plate at the head of the spine"
+  cover: "A small, thick book in pale stone-grey leather, scuffed and pale across the middle of the front board as a stone step wears in the middle, smooth at the edges. Tooled in gilt across the front, a narrow flight of steps rising from the lower left corner to the upper right; in candlelight the gilt shimmers so that the steps seem to go on climbing past the edge. A small brass hook is fixed at the head of the spine, as if for hanging the book on a line. STAIR in gilt on the spine, and a plate with the part numeral."
+  condition: worn
+  colour: "stone grey"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: chronicle-stacks
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  *The letters of the cousins Hask and Ammet, who met once, at a wedding on the middle landings, and wrote ever after by the basket-line. Kept in the basket-chest on the Forty-First, the letters that came up on the left side and the copies of those that went down on the right.*
+
+  Cousin, your letter came up on the line with a loaf in the basket, which was kind, and stale, which was the stair’s doing. We are well. The step that bites bit Uncle Dasker again at the turn of the season. He says it is his own fault for going up by the middle. He says this every season. Write soon. Ammet, above.
+
+  Cousin, the loaf was not the stair’s doing but the baker’s, who is my sister, and who sends you her regards and asks you to stop saying so. A child born on our landing in the night, a girl, loud. The grandmothers have not named her yet. Nobody hurries to name anything in the Long Rest. Hask, below.
+
+  ---
+
+  Cousin, you write of *the old landings* as if you had them. Here is my argument. The First Climber was going up. So wherever she was going she thought of first, before where she had been, and the high landings are the older, and you live in the new ones and had better be polite. Ammet, above, and right.
+
+  Cousin, that is the worst argument made on any landing. At midsummer I went down to the Eighth to sweep my one step, and stood at its window, where the rain comes in. You have never felt rain. Your windows have no outside; nor have ours. The Eighth has weather. That is what old is. Hask, below, and righter.
+
+  Cousin, I concede nothing, but I will say that a window is a poor thing to be old on. Our grandmother says the Eighth’s rain is only the Seventh’s washing coming down, and that nobody has gone to look. I asked whether anyone may go to the Eighth to sweep a step and come back with a report, and was told that we sweep what we are given and report to nobody. Is it true that you sweep a step you do not live on? Ammet.
+
+  Cousin, it is true. Our family has one step on the Eighth to sweep, given with the broom to my mother’s mother, and we have never asked why. The step is smooth in the middle from the sweeping and rough at the wall where nobody walks. I think it was made to be swept, and the rest of the Eighth was built to hold it. Hask, below.
+
+  Cousin, here is my grandmother’s pepper-cake, which you asked for at the wedding. I warn you it will not travel down. Nothing rises going down; it is all against the grain of the stair. Make it as it says, and tell me exactly how it fell, and I shall tell my grandmother, who will be pleased. Ammet.
+
+  ---
+
+  Cousin, it fell flat as a landing, and we ate it anyway, and Uncle Dasker said it was the best flat thing he ever ate. Here in return is our fish broth, which wants fish from the water below Wet-Foot. You cannot make it. I send it so that you know what you are missing, which is a great deal. Hask.
+
+  Cousin, your broth came up in a stone jar and arrived as a rumour of fish. It was salt and grey, and my brother Velk swore it was the best thing he had ever put in his mouth, and then asked whether it was alive. Grandmother has wrapped the jar for its return with a strip of our rope-tallow inside it, in case yours has run short. How does your landing keep its rail? Ammet.
+
+  Cousin, the jar came back with the tallow, and the tallow has gone onto our rail, which is the first thing we have ever had from above. The rail here is kept by a family who do nothing else; they walk it with rags in the grey hour and have done since before the Long Rest, and they are paid in tea. I asked the oldest of them how far the rail went, and he said, as far as the rail goes. Hask.
+
+  Cousin, a quarrel here. My brother Velk says the step that bites on our flight has moved, because it bit him on a step that never bit. Everyone says steps do not move. Grandmother says it has not moved; it has been waiting, as she has for Velk to go up by the wall. Velk is not speaking to the stair. Ammet.
+
+  Cousin, I write again before your answer can have come, because Velk has gone up. He went by the wall, alone, in the grey hour, and came back down by the wall without a word, and sat in the kitchen with his feet in a basin of warm water and asked for a second cup. He says he and the stair have come to an understanding. Grandmother says that is not what she meant by waiting, and has put the kettle on. Ammet.
+
+  Cousin, the girl is named, at last: Pelsa, for the pear tree on Pear-Tree, which nobody picks. And there is talk. The grandmothers say our doors are too few for us now, and the Long Rest has gone on long enough, and at the spring we may go up a landing. They are drinking a great deal of tea about it. Hask.
+
+  Cousin, Pelsa is a good name, and so is the tree, though I am told that Pear-Tree’s pears fall untouched because a man once tried to pick them and the pears fell on him. Grandmother would like to know what your grandmothers are drinking, since it will be tea, and what they put in it. We are on the same tea as before, but twice as strong. Ammet.
+
+  Cousin, the grandmothers are drinking a tea of the Tenth’s leaves, brought down the line by a trader from the upper flights, who had it of someone’s cousin on the Tenth itself. It is bitter, and they like it for that. Mother has made a list of what we must take up, and the first thing on it is the kettle, and the second is the other kettle, in case the first is lost to the stair. Pelsa sleeps through all of it with her fist shut on nothing. Hask.
+
+  ---
+
+  Cousin, if you go up, do not come all the way to us; it is a long way of landings, and every flight between has its step. Come to the middle, to the landing where the wedding was, at midsummer, and I will come down to it, and we shall argue in person, which the line is too slow for. Ammet.
+
+  Cousin, we go up at the spring, to the Tenth. The grandmothers will cut the Ninth’s riser, and we asked what they will cut in it, and were told to wait. I will bring the kettle to the middle at midsummer, and Pelsa, and the fish. I concede nothing about the old landings. Hask.
+
+  Cousin, midsummer, then. I shall go down by the wall. I have been thinking, and I have a better argument than either: the old landing is whichever one the two of us are sitting on, with the kettle between us. Bring the fish. I am going down, which is easier, and I will not tell anyone you said so first. Ammet.

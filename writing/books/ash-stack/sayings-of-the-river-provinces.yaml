@@ -1,0 +1,75 @@
+schema: 2
+id: sayings-of-the-river-provinces
+kind: book
+status: draft
+title: "Sayings of the River Provinces, Gathered for the Academy"
+spine: "SAYINGS"
+author: "a collector of the Academy of the Flame"
+date: { year: 967, display: "the villages of the river, in the 1,015th year of the Fire" }
+
+stratum: 4
+class: 3
+division: 50
+mark: SAY
+form: ""
+
+language: pyre-script
+physical:
+  dimensions_cm: [17, 11, 1.8]
+  mass_kg: 0.2
+  binding: "a collector’s notebook of brown paper sewn into a soft leather wrapper with a flap, rubbed and stained from a satchel, the Academy’s little brazier pressed on the flap and SAYINGS lettered under it; a village and a month noted beside every saying; the leather blackened and curled at the edges, the flap scorched through and glowing at the fold"
+  cover: "A small, travelled notebook in soft brown leather, rubbed pale where it rode in a satchel and spotted with river mud, with a flap that folds over the fore-edge. Pressed into the flap, the Academy’s little brazier with three neat flames, and under it SAYINGS in careful capitals. The leather is blackened and curled all round, and the flap is scorched right through at the fold, where it glows red and lets out a thin smoke."
+  condition: worn
+  colour: "brown"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: hot
+    trigger: carry
+    ends: counter:douse
+    note: "Too hot to hold: the hand lets go at once, and it lies where it falls, its flap glowing. Douse it, and it can be carried."
+yield: { read: 3, shelve: 1 }
+room: ash-stack
+tells: [hot]
+
+text: |
+  *Gathered in the villages of the river in the one thousand and fifteenth year, as the Academy directs, so that what the people say may be read and taken.* Bread first, books after. (Said at Fig Landing of anything done in the wrong order, and once of a wedding.) A warm house has nothing in its chests. (Upper Reed. Not said in the city.)
+
+  The river does not ask the ferryman. (Reed Ferry, of anything that must be put up with. The ferrymen say it most.) A goat reads everything once. (Palm Well, of a child who gets into everything; said fondly, and of goats.) Two canals and one boat. (Two Canals, of a hard choice. The town is tired of it.)
+
+  Read it twice and it is yours; burn it once and it is theirs. (Upper Reed, from an old woman podding beans in the month of sowing. I asked whose it was then, and she said the Censors’, and then that she did not mean me, sir, and laughed. Not said in the city.)
+
+  As patient as a Censor. (All along the river, of anyone slow. In the city it means careful; here it means slow, and is not meant kindly, though it was said to me kindly.) The cart comes when the barley is in. (Fig Landing, of a thing that is certain.) Mud on the step, bread on the table. (Everywhere, after a good high river.)
+
+  What you say, nobody carries off in a cart. (Two Canals, of a promise made aloud rather than written. It was said to me when I asked a man to put his mark to what he had told me. He would not. Not said in the city.) A full jar is a quiet jar. (Reed Ferry, of a man who has eaten.)
+
+  Never sell a boat in the month of the low river. (Fig Landing, of selling anything when it is worth least.) The high river forgives the low field. (Palm Well, of a quarrel made up.) Trim the wick before you blame the oil. (Upper Reed, of finding fault. A lamp-maker’s saying, I was told, though nobody there makes lamps.)
+
+  A goat on the roof today is a goat in the house tomorrow. (Reed Ferry, of a small trouble let alone.) Ask the goat about the hill. (Palm Well, of going to the one who knows.) No goat gets its feet wet that did not mean to. (Two Canals, of a careful man, and not meant as praise.)
+
+  A red evening, a dry threshing. (Fig Landing, of the weather, and they say it is true.) Dust in the bread, a dry year coming. (Upper Reed, of the weather, and of a sour face at table.) When the reeds lean, bring the washing in. (Reed Ferry, of the weather, and of a quarrel coming.)
+
+  The brazier-house is always warm. (Two Canals, of a rich man’s table. Not said in the city.) A book in the chest is a guest in the house. (Palm Well, of anything that will not stay long; said to me of a grown daughter.) Every Censor was a child who read ahead. (Reed Ferry, of a clever child, to her mother, as praise.)
+
+  Who bakes, eats last. (Palm Well, of a mother.) A neighbour’s coal lights your oven as well as your own. (Fig Landing, of borrowing, and of being glad to lend.) A long wick, a short night. (Upper Reed, of anyone who reads late.) Bread first. (Everywhere, of everything; it is the first saying shortened, and means the same.)
+
+  Count the figs after the birds. (Fig Landing, of any profit not yet in hand.) The ferryman’s silence is paid for. (Reed Ferry, of a man who knows more than he says.) A mended net still catches. (Palm Well, of an old person’s advice; said to me by an old man who was mending one, and who did not look up.)
+
+  The loud canal is the shallow one. (Two Canals, of a talker; not said where he can hear.) A late guest brings his own bread. (Upper Reed, of manners; it was meant as a joke, I was told, and then I was given bread.) The cart is never lost, only late. (Fig Landing, of the Censors’ cart, and of bad news. Not said in the city.)
+
+  A kid in the garden is a lesson in fences. (Palm Well, of children and of what they teach.) The old goat knows the gate. (Reed Ferry, of a man who is always first to go home.) A shared roof leaks on both. (Two Canals, of a quarrel between neighbours, and the saying is not kind to either of them.)
+
+  When the heron stands on one leg, the river is thinking. (Palm Well, of waiting for a decision.) A low river counts its boats. (Reed Ferry, of hard times, when a man learns who his friends are.) The first flood is a gift and the third is a lesson. (Fig Landing, said soberly; they remember the flood years here as others remember weddings.)
+
+  A letter in the pocket is warmer than a coin. (Upper Reed, of a daughter’s letter; said to me by a woman who showed me one, and then put it away quickly.) Read slowly, and it lasts. (Palm Well, of a book, or of a supper. Not said in the city.) Eyes for the road, ears for the cart. (Fig Landing, of caution; meant for children.)
+
+  The potter does not blame the clay, only the weather. (Two Canals, of a worker who makes excuses.) Weave the basket wet and it will hold dry. (Reed Ferry, of a lesson learned in hard times.) A full cart makes a poor road. (Upper Reed, of any man too fond of his own load.)
+
+  A grandmother is a second roof. (Upper Reed, said with approval; I heard it four times in one house.) The new bride carries her own water for a month. (Palm Well, of newcomers, and not unkindly.) The father speaks and the mother decides. (Fig Landing, of a house; said to me by the wife, with her husband in the next room.)
+
+  The saying about the goat on the roof I was given in four forms, and I have set down the first. The others differ by a goat or by a roof. A man at Palm Well told me that the right form is the one his own grandmother said, and I have written that down also, and beside it that I could not tell them apart.
+
+  At Fig Landing a man gave me three sayings on the jetty and said that was all he had; his son, mending a net beside him, said he had a hundred, and they argued about it until my boat came. The children of the river say much what the children of the city say, but faster.
+
+  These are all I gathered, in the months of the high river and of sowing, from Upper Reed down to Palm Well. I have set each down as it was said, with where and of what. I give the book to the Academy to be read and taken, as directed. I find I have most of them by now without it.

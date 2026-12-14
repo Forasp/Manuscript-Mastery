@@ -1,0 +1,85 @@
+{
+ "name": "SM_Bookcase_OwnTimelineWing_2_Oversize",
+ "width": 1.544,
+ "height": 2.352,
+ "depth": 0.781,
+ "tris": 2472,
+ "opening": [
+  -0.393,
+  0.409
+ ],
+ "covers_oversize": true,
+ "rail_height": null,
+ "rows": [
+  {
+   "row": 0,
+   "kind": "shelf",
+   "form": "f",
+   "clear": 0.44,
+   "depth": 0.5108,
+   "width": 0.8018,
+   "slot_pitch": 0.072,
+   "slots": 11,
+   "x0": -0.393,
+   "z": 0.24,
+   "y": -0.5428
+  },
+  {
+   "row": 1,
+   "kind": "shelf",
+   "form": "f",
+   "clear": 0.44,
+   "depth": 0.5108,
+   "width": 0.8018,
+   "slot_pitch": 0.072,
+   "slots": 11,
+   "x0": -0.393,
+   "z": 0.705,
+   "y": -0.5428
+  },
+  {
+   "row": 2,
+   "kind": "shelf",
+   "form": "t",
+   "clear": 0.2267,
+   "depth": 0.5108,
+   "width": 0.8018,
+   "slot_pitch": 0.036,
+   "slots": 22,
+   "x0": -0.393,
+   "z": 1.17,
+   "y": -0.5428
+  },
+  {
+   "row": 3,
+   "kind": "shelf",
+   "form": "t",
+   "clear": 0.2267,
+   "depth": 0.5108,
+   "width": 0.8018,
+   "slot_pitch": 0.036,
+   "slots": 22,
+   "x0": -0.393,
+   "z": 1.4217,
+   "y": -0.5428
+  },
+  {
+   "row": 4,
+   "kind": "shelf",
+   "form": "t",
+   "clear": 0.2267,
+   "depth": 0.5108,
+   "width": 0.8018,
+   "slot_pitch": 0.036,
+   "slots": 22,
+   "x0": -0.393,
+   "z": 1.6733,
+   "y": -0.5428
+  }
+ ],
+ "slots_total": 88,
+ "slots_per_m": 57.0,
+ "carcass_depth": 0.523,
+ "back_finished": true,
+ "collider_depth": 0.772
+}

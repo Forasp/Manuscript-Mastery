@@ -1,0 +1,56 @@
+schema: 2
+id: the-unwritten-december
+kind: book
+status: draft
+title: "December 1816"
+title_original: "Décembre 1816"
+spine: "DÉCEMBRE 1816"
+author: "Unknown"
+date: { year: 1816, display: "Geneva, December 1816: one line, on the first" }
+
+stratum: 4
+class: 9
+division: 45
+mark: DEC
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [17, 11, 1.2]
+  mass_kg: 0.12
+  binding: "a stationer’s ruled diary for a single month, quarter calf over red marbled boards, the leaves headed in print with the day and date; a stationer’s ticket pasted inside the front board"
+  cover: "A neat little diary in red marbled boards with a pale calf spine, gilt-lettered DÉCEMBRE 1816. It has never been carried: the corners are sharp, the spine uncreased, the gilt bright. A frost-white bloom lies along the edges, thinner than on the other books in the room. It falls open of its own accord at the first leaf, where one line of ink stands alone under the printed date."
+  condition: pristine
+  colour: "red marbled"
+
+length: fragment
+effects:
+  - kind: curse
+    id: recursive
+    trigger: carry
+    ends: counter:fasten
+    note: "Put it down and it is back where you lifted it, still waiting for the year to turn. Fasten it, and it stays put."
+yield: { read: 2, shelve: 1 }
+teaches: [loop-stack:the-year-turns]
+teaches_at: { "loop-stack:the-year-turns": 2 }
+puzzles: [loop-stack.year-turns]
+room: loop-stack
+found_in: tablet-vault
+tells: [recursive]
+
+text: |
+  **DECEMBER 1816.** *Thirty-one days, ruled. Sold by J.-L. Favre, stationer, at the sign of the Quill, in the rue de la Cité, Geneva.*
+
+  *Sunday 1.* I shall write nothing more in this until the year has turned. It will not turn while a single book of this loop lies loose, so every one must be fastened and put up on its shelf, and those flung out through the house with the rest. Then it turns, once, and I may begin.
+
+  *Monday 2.*
+
+  *Tuesday 3.*
+
+  ---
+
+  *The rest of the month ruled and blank, to Tuesday 31.*
+marginalia:
+  - hand: green
+    after_paragraph: 2
+    text: "Every one of these fastened and on its shelf, strays included, wherever they’ve got to in the house. Then open this at the first. It only does it once."

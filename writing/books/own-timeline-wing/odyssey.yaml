@@ -1,0 +1,67 @@
+schema: 2
+id: odyssey
+kind: book
+status: draft
+title: "The Odyssey"
+title_original: "Ὀδύσσεια"
+spine: "THE ODYSSEY"
+author: "Homer"
+date: { year: -725, approx: true, display: "Ionia, c. 8th century BCE; this prose translation London, 1900" }
+
+stratum: 0
+class: 8
+division: 10
+mark: HOM
+form: ""
+
+language: greek
+physical:
+  dimensions_cm: [21, 14, 3.5]
+  mass_kg: 0.55
+  binding: "a house fair copy: plain dove-grey cloth over boards, the open-hand watermark in every leaf"
+  cover: "A plain dove-grey board, unlettered but for the title stamped in small plain capitals: THE ODYSSEY. A thick book; no ornament."
+  condition: pristine
+  colour: "dove grey"
+
+length: excerpt
+yield: { read: 2, shelve: 1 }
+room: own-timeline-wing
+tells: [imprint-checks]
+source:
+  edition: "Samuel Butler, The Odyssey, Rendered into English Prose for the Use of Those Who Cannot Read the Original (London: A. C. Fifield; the 1900 text, issue catalogued as 1900, with Butler's 1900 preface only and no editor), Book V, lines 148–170, 203–224, 262–281 and 282–451 in part of Butler's marginal numbering (Neptune's storm, Ino's veil, the swim to the Phæacian coast); read from the Internet Archive scan (University of California copy) and its OCR, checked against a page image. Not Project Gutenberg #1727, which is the 1922 second edition seen through the press by Henry Festing Jones (d. 1928)."
+  url: "https://archive.org/details/odysseyrenderedi00homerich"
+  licence: public-domain
+  translator: "Samuel Butler (d. 1902)"
+
+text: |
+  On this he took his leave, and Calypso went out to look for Ulysses, for she had heard Jove’s message. […] As for the day time, he spent it on the rocks and on the sea shore, weeping, crying aloud for his despair, and always looking out upon the sea. Calypso then went close up to him and said:—
+
+  “My poor fellow, you shall not stay here grieving and fretting your life out any longer. I am going to send you away of my own free will; so go, cut some beams of wood, and make yourself a large raft with an upper deck that it may carry you safely over the sea. I will put bread, wine, and water on board to save you from starving. I will also give you clothes, and will send you a fair wind to take you home, if the gods in heaven so will it—for they know more about these things, and can settle them better than I can.”
+
+  […]
+
+  “Ulysses, noble son of Laertes, so you would start home to your own land at once? Good luck go with you, but if you could only know how much suffering is in store for you before you get back to your own country, you would stay where you are, keep house along with me, and let me make you immortal, no matter how anxious you may be to see this wife of yours, of whom you are thinking all the time day after day; yet I flatter myself that I am no whit less tall or well-looking than she is, for it is not to be expected that a mortal woman should compare in beauty with an immortal.”
+
+  “Goddess,” replied Ulysses, “do not be angry with me about this. I am quite aware that my wife Penelope is nothing like so tall or so beautiful as yourself. She is only a woman, whereas you are an immortal. Nevertheless, I want to get home, and can think of nothing else. If some god wrecks me when I am on the sea, I will bear it and make the best of it. I have had infinite trouble both by land and sea already, so let this go with the rest.”
+
+  ---
+
+  […] In four days he had completed the whole work, and on the fifth Calypso sent him from the island after washing him and giving him some clean clothes. She gave him a goat skin full of black wine, and another larger one of water; she also gave him a wallet full of provisions, and found him in much good meat. Moreover, she made the wind fair and warm for him, and gladly did Ulysses spread his sail before it, while he sat and guided the raft skilfully by means of the rudder. He never closed his eyes, but kept them fixed on the Pleiads, on late-setting Bootes, and on the Bear—which men also call the wain, and which turns round and round where it is, facing Orion, and alone never dipping into the stream of Oceanus, for Calypso had told him to keep this to his left. Days seven and ten did he sail over the sea, and on the eighteenth the dim outlines of the mountains on the nearest part of the Phæacian coast appeared, rising like a shield on the horizon.
+
+  But King Neptune, who was returning from the Ethiopians, caught sight of Ulysses a long way off, from the mountains of the Solymi. He could see him sailing upon the sea, aud it made him very angry, so he wagged his head aud muttered to himself, saying, “Good heavens, so the gods have been changing their minds about Ulysses while I was away in Ethiopia, aud now he is close to the land of the Phæacians, where it is decreed that he shall escape from the calamities that have befallen him. Still, he shall have plenty of hardship yet before he has done with it.”
+
+  Thereon he gathered his clouds together, grasped his trident, stirred it round in the sea, aud roused the rage of every wind that blows till earth, sea, and sky were hidden in cloud, aud night sprang forth out of the heavens. Winds from East, South, North, and West fell upon him all at the same time, and a tremendous sea got up, so that Ulysses’ heart began to fail him. “Alas,” he said to himself in his dismay, “what ever will become of me? I am afraid Calypso was right when she said I should have trouble by sea before I got back home. It is all coming true. How black is Jove making heaven with his clouds, and what a sea the winds are raising from every quarter at once. I am now safe to perish. Blest and thrice blest were those Danaans who fell before Troy in the cause of the sons of Atreus. Would that I had been killed on the day when the Trojans were pressing me so sorely about the dead body of Achilles, for then I should have had due burial and the Achieans would have honoured my name; but now it seems that I shall come to a most pitiable end.”
+
+  As he spoke a sea broke over him with such terrific fury that the raft reeled again, and he was carried overboard a long way off. He let go the helm, and the force of the hurricane was so great that it broke the mast half way up, and both sail and yard went over into the sea. For a long time Ulysses was under water, and it was all he could do to rise to the surface again, for the clothes Calypso had given him weighed him down; but at last he got his head above water and spat out the bitter brine that was running down his face in streams. In spite of all this, however, he did not lose sight of his raft, but swam as fast as he could towards it, got hold of it, and climbed on board again so as to escape drowning. The sea took the raft and tossed it about as Autumn winds whirl thistle down round and round upon a road. It was as though the South, North, East, and West winds were all playing battledore and shuttlecock with it at once.
+
+  When he was in this plight, Ino daughter of Cadmus, also called Leucothea, saw him. She had formerly been a mere mortal, but had been since raised to the rank of a marine goddess. Seeing in what great distress Ulysses now was, she had compassion upon him, and, rising like a sea-gull from the waves, took her seat upon the raft. “My poor good man,” said she, “why is Neptune so furiously angry with you? He is giving you a great deal of trouble, but for all his bluster he will not kill you. You seem to be a sensible person, do then as I bid you; strip, leave your raft to drive before the wind, and swim to the Phæacian coast where better luck awaits you. And here, take my veil and put it round your chest; it is enchanted, and you can come to no harm so long as you wear it. As soon as you touch land take it off, throw it back as far as you can into the sea, and then go away again.” With these words she took off her veil and gave it him. Then she dived down again like a sea-gull and vanished beneath the dark blue waters.
+
+  But Ulysses did not know what to think, “Alas,” he said to himself in his dismay, “this is only some one or other of the gods who is luring me to ruin by advising me to quit my raft. At any rate I will not do so at present, for the land where she said I should be quit of all my troubles seemed to be still a good way off. I know Avhat I will do— I am sure it will be best — no matter what happens I will stick to the raft as long as her timbers hold together, but when the sea breaks her up I will swim for it; I do not see how I can do any better than this.”
+
+  While he was thus in two minds, Neptune sent a terrible great wave that seemed to rear itself above his head till it broke right over the raft, which then went to pieces as though it were a heap of dry chaff tossed about by a whirlwind, Ulysses got astride of one plank and rode upon it as if he were on horseback; he then took off the clothes Calypso had given him, bound Ino’s veil under his arms, and plunged into the sea — meaning to swim on shore. King Neptune watched him as he did so, and wagged his head, muttering to himself and saying, “There now, swim up and down as you best can till you fall in with well-to-do people. I do not think you will be able to say that I have let you off too lightly.” On this he lashed his horses and drove to Ægæ where his palace is.
+
+  But Minerva resolved to help Ulysses, so she bound the ways of all the winds except one, and made them lie quite still; but she roused a good stiff breeze from the North that should lay the waters till Ulysses reached the land of the Phæacians where he would be safe. Thereon he floated about for two nights and two days in 38.8 the water, with a heavy swell on the sea aud death staring him in the face; but when the third day broke, the wind fell and there was a dead calm without so much as a breath of air stirring. As he rose on the swell he looked eagerly ahead, and could see land quite near. Then, as children rejoice when their dear father begins to get better after having for a long time borne sore affliction sent him by some angry spirit, but the gods deliver him from evil, so was Ulysses thankful when he again saw land and trees, and swam on with all his strength that he might once more set foot upon dry ground. When, however, he got within earshot, he began to hear the surf thundering up against the rocks, for the swell still broke against them with a terrific roar. Everything was enveloped in spray; there were no harbours where a ship might ride, nor shelter of any kind, but only headlands, low lying rocks, and mountain tops.
+
+  Ulysses’ heart now began to fail him, and he said despairingly to himself, “Alas, Jove has let me see land after swimming so far that I had given up all hope, but I can find no landing place, for the coast is rocky and surf-beaten, the rocks are smooth and rise sheer from the sea, with deep water close under them so that I cannot climb out for want of foot hold. I am afraid some great wave will lift me off my legs aud dash me against the rocks as I leave the water— which would give me a sorry landing. If, on the other hand, I swim further in search of some shelving beach or harbour, a hurricane may carry me out to sea again sorely against my will, or heaven may send some great monster of the deep to attack me; for Amphitrite breeds many such, and I know that Neptune is very angry with me.”
+
+  […] Here poor Ulysses would have certainly perished even in spite of his own destiny, if Minerva had not helped him to keep his wits about him. He swam seaward again, beyond reach of the surf that was beating against the laud, and at the same time he kept looking towards the shore to see if he could find some haven, or a spit that should take the waves aslant. By and by, as he swam on, he came to the mouth of a river, and here he thought would be the best place, for there were no rocks, and it afforded shelter from the wind. He felt that there was a current, so he prayed inwardly and said: — “Hear me, 0 king, whoever you may be, and save me from the anger of the sea-god Neptune, for I approach you prayerfully. Any one who has lost his way has at all times a claim even upon the gods, wherefore in my distress I draw near to your stream, and cling to the knees of your riverhood. Have mercy upon me 0 king, for I declare myself your suppliant.” Then the god staid his stream and stilled the waves, making all calm before him, and bringing him safely into the mouth of the river. Here at last Ulysses’ knees and strong hands

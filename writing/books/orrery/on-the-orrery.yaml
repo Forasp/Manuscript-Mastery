@@ -1,0 +1,66 @@
+schema: 2
+id: on-the-orrery
+kind: book
+status: draft
+title: "A Description of the Grand Orrery"
+spine: "ORRERY · HARKER"
+author: "Edmund Harker, Mathematical Instrument-Maker"
+date: { year: 1762, display: "London, 1762" }
+
+stratum: 0
+class: 5
+division: 30
+mark: HAR
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [21, 13, 1.2]
+  mass_kg: 0.2
+  binding: "quarter pale sheepskin, gone brown at the spine, over grey-blue combed marbled boards; a folding engraved plate of the machine tipped in before the title"
+  cover: "A slim octavo in grey-blue marbled paper boards, combed fine like a ploughed field, with a quarter binding of sheepskin browned along the spine. Pasted on the front board, an engraved trade label: a small orrery under a sunburst, its six planets out on their arms, and beneath it HARKER, near TEMPLE BAR, in copperplate. Fine brass-coloured dust has worked into the joints and the head of the spine, as if the book spent years on a workshop shelf."
+  condition: worn
+  colour: "grey-blue"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+teaches: [orrery:under-skylight]
+teaches_at: { "orrery:under-skylight": 8 }
+puzzles: [orrery.under-the-sky]
+room: orrery
+tells: [imprint-checks]
+
+text: |
+  # A Description of the Grand Orrery
+  ## lately made by Edmund Harker, at the Sign of the Orrery and Globe, near Temple Bar; with Directions for the Use of It
+
+  The machine called an orrery, after the noble lord for whom the first of them was made, is a copy of the heavens in brass, and shows by its motions what the heavens do by theirs. I have made nine, and this is the greatest. I set down here what it is and how it is to be used, so that the gentleman who buys it need not send for me every time Saturn sticks.
+
+  ---
+
+  **Of the Parts.** In the midst stands the Sun, a ball of gilt brass the size of a large orange. About it go the six planets, each upon its own arm, at distances as true as a room will allow: Mercury, Venus, the Earth with her Moon, Mars, Jupiter with his four satellites, and Saturn with his ring and his five. Each arm is carried on its own tube about the central pillar, so that all may go at their true rates and none hinder another.
+
+  Round the whole runs the great ring of the ecliptic, engraved with the twelve signs, thirty degrees to a sign; and, within those, with the degrees counted entire from the first point of Aries to three hundred and sixty, for the convenience of those who read the newer tables.
+
+  **Of Setting the Arms.** At the foot of each arm, where it meets its tube, is a milled collar with a screw. Loosen the screw a quarter turn and the arm is free. Carry it round by hand to the degree of the ecliptic that the ephemeris gives for that planet on the day you want, and tighten the screw. Do this for every arm, the Earth not forgotten, and the machine shows that day exactly, past or to come. A gentleman may set it to his birthday, or the night of a battle, or any night he has cause to remember.
+
+  **Of the Winding.** In the base is a going-train, like a clock’s but slower, which keeps the planets moving at their true pace once they are set. It is wound from below, with the key that hangs on its hook inside the base door. Forty turns will keep it a week. Never set the arms while it goes: stop it by the detent, set them, and let it go again. An arm forced against the train will strip its wheel, and I shall have to come, and I shall charge for it.
+
+  There is besides a winch at the side, by which the machine may be turned by hand to show a year in a minute, for the instruction of young persons. Turn it gently. The planets are not in a hurry, and the young persons should not be.
+
+  ---
+
+  **Of the Placing.** The machine must stand on a level floor, in a good light, where it can be walked round. To which I add a rule I had from my master, who had it from his, and which I have never seen fail: *An orrery must stand where it can see the sky it copies, or it will sulk and run slow.*
+
+  I have known one kept in a back parlour in Islington lose a day in a month, and the same machine, carried into a room with a light in the roof, keep its time to an hour in a year. My journeyman says the oil thickens in the shade. I say it sulks. We have agreed to differ, and the machine goes on as it pleases.
+
+  Let it stand, therefore, under a window, or better under a light let into the roof, so that it may look up at what it copies and be corrected.
+
+  Whoever owns one will find, I think, that they go out less, and look up more.
+marginalia:
+  - hand: green
+    after_paragraph: 6
+    text: "Key’s on its hook inside the base door, if it hasn’t wandered. Forty turns, from below."
+  - hand: flett
+    after_paragraph: 6
+    text: "Forty, counted aloud, every seventh evening by my own reckoning. A foolish thing to do in an empty room. You draw a better key than the man who made it."

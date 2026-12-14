@@ -1,0 +1,54 @@
+schema: 2
+id: chancery-inks-of-the-republic
+kind: book
+status: draft
+title: "Regulations for the Inks of the Chancery"
+title_original: "Regolamento per gli inchiostri della Cancelleria"
+spine: "INCHIOSTRI DELLA CANCELLERIA"
+author: "the Superintendency of the Archives of the Most Serene Republic"
+date: { year: 1889, display: "Venice, 1889 (the 1468th year from the founding of the city)" }
+
+stratum: 2
+divergence: { year: 1797, point: "Venice refuses the French ultimatum of May 1797, and the Most Serene Republic endures." }
+class: 6
+division: 72
+mark: CHA
+form: ""
+
+language: italian
+physical:
+  dimensions_cm: [24, 17, 0.4]
+  mass_kg: 0.06
+  binding: "a thin pamphlet in stiff crimson paper wrappers with the winged lion stamped in black on the front, sewn through the fold with red silk; a chancery seal-tag of red wax hangs from a crimson ribbon at the foot"
+  cover: "Stiff crimson paper, slightly glossy, with a winged lion stamped in black in the centre, one forepaw on an open book. Above it, in small black capitals, the name of the Superintendency; below it the year, 1889. A crimson ribbon threaded through the fold carries a round seal of dark red wax, worn smooth on one side where it has hung against the cover."
+  condition: sound
+  colour: "crimson"
+
+length: excerpt
+effects: []
+yield: { read: 1, shelve: 1 }
+room: bindery
+tells: [imprint-wrong]
+
+text: |
+  *Superintendency of the Archives of the Most Serene Republic. Circular No. 41 of 1889, read in the College, the Doge presiding, and posted at the Rialto.*
+
+  Art. 3. The violet inks now sold in the Merceria, which write handsomely and fade within a generation, are forbidden in every register of the Republic. The Republic has kept its records for fourteen centuries and intends to keep them for fourteen more. Art. 4. Galls, vitriol, gum and rainwater, as follows.
+
+  Galls of Istria, crushed, four ounces; green vitriol of Rome, an ounce and a half; gum arabic, one ounce; rain from the cisterns of the Ducal Palace, one boccale. Stand three days, stirring morning and evening; strain through linen.
+
+  Art. 5. The ink shall be made in the Superintendency’s own laboratory at the Frari, in lots of no more than twelve boccali, and every lot shall be entered in the Register of Inks with its date and the name of the chemist who stirred it. A lot unentered is a lot unsold. The Frari is chosen because the archives lie under the same roof, and ink should not travel farther than the paper it is to write on.
+
+  Art. 6. Every clerk of the Republic shall be issued one inkstand of glass, of the Superintendency’s pattern, stoppered, with a lip no wider than a thumb. Inkstands of porcelain, silver or pewter are permitted on the Doge’s desk and on no other. A clerk who prefers his own shall show it to the inspector, who will tell him civilly that it is wrong.
+
+  Art. 7. Pens shall be of goose quill, cut by the clerk himself. Steel pens, which corrode in the ink and write a hard, scratching line, are permitted for the copying of notices to be posted at the Rialto and for nothing that is to be kept. The inspector may open any clerk’s pen-case at any hour, and take what he finds.
+
+  Art. 8. Blotting shall be by sand, and by sand alone, of the pale Lido sort, sifted. The pink blotting-paper of the Merceria drinks up the ink and its first colour with it, and leaves a line that has to be written twice. Let the ink dry on the page as it dried in the time of the Procurators, and let no clerk be in a hurry.
+
+  Art. 9. A clerk found with violet ink at his desk shall write that year’s registers twice, once in each ink, and in forty years see for himself which remains.
+
+  Art. 10. Each year on the feast of Saint Mark the Superintendent shall draw by lot, from the Frari, one register out of every fifty years since the archive began, and lay a leaf of it before the College in the daylight. The leaves that have kept their colour shall be named in the minutes. The leaves that have not shall be named too.
+
+  Art. 11. A register that has faded in a clerk’s own lifetime shall be recopied at the Republic’s cost, the copyist signing beneath the original with his name and the date. No clerk shall be shamed for faded ink that was issued to him by the Superintendency. The clerk whose ink was his own is another matter, and is dealt with under Art. 9.
+
+  Art. 12. This circular shall be read in the College, posted at the Rialto, and carried to the Procuratie, the Arsenal and every office that writes. It shall be read aloud to the porters, who do not write but who carry what is written, and who, it is observed, are the first to notice when it fades.

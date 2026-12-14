@@ -1,0 +1,76 @@
+schema: 2
+id: the-parrots-of-the-zeedijk
+kind: book
+status: draft
+title: "A Catalogue of the Parrots for Sale on the Zeedijk, with Their Words and Where They Learned Them"
+title_original: "Catalogus van de papegaaien te koop op de Zeedijk"
+spine: "PAPEGAAIEN"
+author: "Gerrit Spoorenberg, dealer in birds"
+date: { year: 1724, display: "Amsterdam, 1724" }
+
+stratum: 0
+class: 4
+division: 80
+mark: SPO
+form: ""
+
+language: dutch
+physical:
+  dimensions_cm: [16, 10, 1.4]
+  mass_kg: 0.18
+  binding: "a small book in boards covered with gaudy marbled paper in parrot reds, yellows and blues, the spine in yellow vellum; PAPEGAAIEN inked on the spine, and the part numeral in roman on a small plate at the head of the spine"
+  cover: "Loud marbled paper, swirled scarlet, saffron and a hard bright blue, like a macaw seen through water, rubbed dull at the corners. The spine is limp yellow vellum, lettered PAPEGAAIEN in brown ink in a dealer’s quick hand. Pinned through the front board, a single small grey feather with a red tip, whose quill has been pushed in so long ago that the board has grown round it."
+  condition: worn
+  colour: "parrot red"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: cipher-cabinet
+tells: [imprint-checks]
+
+text: |
+  *Catalogue of the parrots and other talking birds for sale at the sign of the Golden Parrot on the Zeedijk, by the Sint Olofspoort, kept by Gerrit Spoorenberg, dealer in birds, for the spring of 1724. Every bird is warranted to say what is here written of it, and nothing worse, except where stated.*
+
+  A parrot learns from whoever it hears oftenest, and so its words are a map of where it has lived: the forecastle, the tavern, the kitchen, the parlour. I set down where I believe each bird got its words, so that a buyer may know whose company he is buying. A bird that has lived well speaks well. A bird that has lived at sea speaks as the sea does.
+
+  No. 1. An amazon, from the coast of Surinam, young and handsome, with a yellow crown. Says “good morning, Mevrouw” at every hour of the day and night, with great sweetness. Learned in a house on the Herengracht, from a maid whose mistress was hard to please. Price: fifteen guilders. Will not do for a bachelor, who will find it a reproach.
+
+  No. 2. A little green parrot of the Indies, no bigger than a pigeon, who says nothing, but whistles the first line of a psalm-tune from the Genevan book, all of it but the last note, which he leaves for the buyer to supply. Learned from a cooper at Zaandam, who whistled at his hoops. Price: six guilders. The last note has been supplied in my shop by three customers, each differently.
+
+  ---
+
+  No. 3. A pair of little parakeets from the Guinea coast, sold together only, since apart they pine. They have no words between them. They quarrel all day in their own tongue in a way any married man will recognise, and make it up at dusk with their heads together. Price: eight guilders the pair, and worth it as a sermon.
+
+  No. 5. A green amazon who laughs. Learned in a house in the Jordaan with seven children, from whom he has every laugh in the nursery, and gives them in turn: the little one’s first, the eldest’s last, and the mother’s at the end, as if she had heard something she disapproved of and could not help it. Price: eleven guilders. Warranted cheerful. I do not warrant at what.
+
+  No. 8. A macaw from the Brazils, blue and yellow, who has learned the fish-market. Cries “fresh herring, fresh” in the voice of a woman who has sold it on the Nieuwmarkt for thirty years, and “come, come, come” to nobody. Price: eighteen guilders. Will draw a crowd to a shop door, and would draw one to a church, if that were wanted.
+
+  No. 9. A grey, from the Guinea coast, some twenty years old by his beak. Says “hoist” and “pull” and a word the dealer will not print, in English, Dutch and the language of Hamburg. Price: twelve guilders, or nine to a sea-captain, who will not be shocked. Must not be sold to a pastor.
+
+  No. 10. A mynah of the Indies, black and bright-eyed, who coughs like a clerk of the Exchange Bank and says “the gentleman will have his money on Thursday”, on Thursdays, and on no other day. Learned on the Dam, from a teller who has since gone to The Hague. Price: fourteen guilders. A wit among bankers, and a trouble to a debtor.
+
+  No. 12. A grey with no words at all, who does instead the squeal of a pump-handle wanting grease and a woman laughing at the far end of a room. Learned in a brewery yard on the Haarlemmerdijk. The laugh is very good. Customers look round for it. Price: ten guilders. The pump is free.
+
+  No. 13. A little green parrot, scarcely larger than a thrush, who says only “all well” and “Batavia”, in that order, in the voice of a ship’s boy at the rail. Learned from a boy off a Company ship, who gave the bird his bread-crusts the whole way home. Price: nine guilders. I am told that the ship was well when the boy left her.
+
+  ---
+
+  No. 14. A great ara, red and blue, from the Brazils by way of Lisbon, who says one word only, which is “bread”, in Portuguese, very warmly. Learned in a merchant’s kitchen on the Breestraat, where Portuguese is the kitchen tongue and the cook fed him first. Price: forty guilders. He eats more bread than he asks for.
+
+  No. 15. A white cockatoo from the Moluccas, come home on a Company ship. Dances on his perch, with his crest up, and says “Hoorn”, which is either the town or the ship of that name. He says it as a man says the name of the place where he was happy. Price: thirty guilders, with his perch, which he will not leave.
+
+  No. 16. An ara, blue and yellow, aged, who whistles to a dog that is not there, two notes, falling, and waits for it. Learned from a baker’s dog on the Kloveniersburgwal, which has since died, and which he has not heard of. Price: twenty-eight guilders. The buyer should keep a dog.
+
+  No. 17. A grey who clears his throat like an old gentleman and says “well, well”, and after a pause, “well”. Learned from a grandfather at Haarlem who sat a long time by a window. Price: ten guilders. Warranted healthy. The cough is only a cough, and I have had a physician look at it.
+
+  No. 18. A grey, very well spoken, who says “Mevrouw is not at home” and “the gentleman may wait in the hall”. Learned from a footman on the Keizersgracht, who taught him nothing else and drank. Price: twenty-five guilders. A great saving in footmen to any family that is often not at home.
+
+  No. 19. A young grey, not yet saying anything, sold as a pupil. For a guilder a word I will teach him as many as six of the buyer’s own choosing, in four weeks, in my shop, and return him with his words in a basket and a ticket on the lid. The buyer is advised to choose words that he can bear to hear for forty years.
+
+  ---
+
+  No. 20. Not for sale. A grey, so old that his feathers have gone the colour of pewter, who belonged to the widow Verschoor on the Prinsengracht for forty years and more. Her heirs sold the house in the winter and brought him to me in a basket. They said he would not stop talking, and they could not bear it. I could.
+
+  He has kept every word of hers. When the shop door opens he asks whether that is Jacob, who was her son and is at sea. He says it is cold in the front room. He says to put the kettle closer. He says “there, there” in a voice like a hand on a shoulder. This is not a wonder. It is what a parrot does, and he does it better than any I have had.
+
+  I have been offered fifty guilders for him by a gentleman who wished to hear the widow, and I refused him. A bird that has kept a whole woman’s sayings is no curiosity. He sits on the bar by my stove and tells me it is cold in the front room, and I tell him it is, and put the kettle closer, and we are both content.

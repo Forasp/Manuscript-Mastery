@@ -1,0 +1,111 @@
+{
+ "name": "SM_Bookcase_Chandlery_3_Oversize",
+ "width": 1.358,
+ "height": 2.398,
+ "depth": 0.77,
+ "tris": 2496,
+ "opening": [
+  -0.397,
+  0.411
+ ],
+ "covers_oversize": true,
+ "rail_height": 2.05,
+ "rows": [
+  {
+   "row": 0,
+   "kind": "shelf",
+   "form": "f",
+   "clear": 0.44,
+   "depth": 0.5197,
+   "width": 0.8085,
+   "slot_pitch": 0.072,
+   "slots": 11,
+   "x0": -0.3974,
+   "z": 0.225,
+   "y": -0.5517
+  },
+  {
+   "row": 1,
+   "kind": "shelf",
+   "form": "f",
+   "clear": 0.44,
+   "depth": 0.5197,
+   "width": 0.8085,
+   "slot_pitch": 0.072,
+   "slots": 11,
+   "x0": -0.3974,
+   "z": 0.69,
+   "y": -0.5517
+  },
+  {
+   "row": 2,
+   "kind": "shelf",
+   "form": "t",
+   "clear": 0.229,
+   "depth": 0.5197,
+   "width": 0.8085,
+   "slot_pitch": 0.036,
+   "slots": 22,
+   "x0": -0.3974,
+   "z": 1.155,
+   "y": -0.5517
+  },
+  {
+   "row": 3,
+   "kind": "shelf",
+   "form": "t",
+   "clear": 0.229,
+   "depth": 0.5197,
+   "width": 0.8085,
+   "slot_pitch": 0.036,
+   "slots": 22,
+   "x0": -0.3974,
+   "z": 1.409,
+   "y": -0.5517
+  },
+  {
+   "row": 4,
+   "kind": "shelf",
+   "form": "t",
+   "clear": 0.229,
+   "depth": 0.5197,
+   "width": 0.8085,
+   "slot_pitch": 0.036,
+   "slots": 22,
+   "x0": -0.3974,
+   "z": 1.663,
+   "y": -0.5517
+  },
+  {
+   "row": 5,
+   "kind": "shelf",
+   "form": "t",
+   "clear": 0.229,
+   "depth": 0.5197,
+   "width": 0.8085,
+   "slot_pitch": 0.036,
+   "slots": 22,
+   "x0": -0.3974,
+   "z": 1.917,
+   "y": -0.5517
+  },
+  {
+   "row": 6,
+   "kind": "shelf",
+   "form": "t",
+   "clear": 0.229,
+   "depth": 0.5197,
+   "width": 0.8085,
+   "slot_pitch": 0.036,
+   "slots": 22,
+   "x0": -0.3974,
+   "z": 2.171,
+   "y": -0.5517
+  }
+ ],
+ "slots_total": 132,
+ "slots_per_m": 97.2,
+ "back_finished": true,
+ "carcass_depth": 0.532,
+ "collider_depth": 0.767
+}

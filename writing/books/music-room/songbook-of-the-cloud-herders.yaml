@@ -1,0 +1,55 @@
+schema: 2
+id: songbook-of-the-cloud-herders
+kind: book
+status: draft
+title: "The Songbook of the Cloud-Herders’ Guild"
+spine: "SONGBOOK OF THE CLOUD-HERDERS"
+author: "the Cloud-Herders’ Guild"
+date: { year: null, display: "the high pastures, in the year the Guild was granted the weather" }
+
+stratum: 1
+class: 7
+division: 20
+mark: CLO
+form: ""
+
+language: cloud-tongue
+physical:
+  dimensions_cm: [19, 24, 1.6]
+  mass_kg: 0.25
+  binding: "an oblong songbook in boards covered with undyed grey-white felt, soft and slightly damp to the touch; sewn on plaited grass cord; the leaves a thin, faintly translucent paper on which the tunes are written as long looping lines that rise and fall across the page rather than as notes; the gilt on the boards drifts slowly in candlelight like weather seen from a hill"
+  cover: "A wide, low book in grey-white felt, like the fleece of a sheep that has been out in fog. Across the front, in gilt, a herd of small round clouds is being walked along a hillside by a figure with a long crook, a pipe at their lips. The gilt clouds seem to move, very slowly, from left to right while you watch, and are never quite where they were. The corners are beaded with something like dew that never dries."
+  condition: sound
+  colour: "grey-white"
+
+length: excerpt
+yield: { read: 2, shelve: 1 }
+room: music-room
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  *The tunes, in the order an apprentice learns them.*
+
+  **The Calling.** For bringing a herd in over dry pasture. It starts low and climbs by small steps, and every phrase is held longer than is comfortable, because clouds are slow to hear. Play it facing the wind, and do not stop when the first one comes. The rest are behind it.
+
+  **The Parting.** For hay days. Two notes, far apart, over and over, until the herd opens like a gate and the sun comes through on the field you meant.
+
+  **The Resting.** For dusk, to bed them down along the hills. It has no ending: the herder lets it grow quieter until it is not being played. A herd rested well will not rain in the night.
+
+  **The Counting.** For the gate, at dawn, when the herd is counted. It is a plain level line with a small step at the end, and it is played once for each ten clouds, and then once more for the remainder. A herder who plays it too fast will find the count has come out wrong, and so will the Moot’s man at the gate, who counts on his own account and a little lower.
+
+  **The Lambing.** For the spring pastures, when a cloud is near her time. It is played very low, in a line that does not climb but rocks a little, up and down by the smallest step, and is kept up through the night by two herders in turns. The Guild has a rule that it is never played in the daytime, since a cloud brought early to her time is a cloud that will not hold.
+
+  **The Small Rain.** For a shower on the seedbeds, when the valley has asked for it by the reeve. The line goes up in three small steps and down in one, and is repeated until the field is wet and not a minute longer. The yearlings answer it best. A herder who plays it with the Long Grey in mind will get a day’s rain on a bed that wanted a quarter-hour, and will be sent the bill.
+
+  **The Frost.** For the first hard night, when the herd goes to rime on the heather and must be waited for. It is one long held line, and then a long silence, and then the line again, a little higher. It is played at dusk and again before the first light, and it is the one tune in this book that a herder may play sitting down.
+
+  **The Notch.** For the Dark Ewe, who is driven behind the Notch at the first sign of her. It is played by the herder who goes with her, very slowly, in a line that falls and does not rise, and it does not soothe her. It tells her where the herder is, so that she does not mistake him for the stone.
+
+  **The Pass.** For the tall clouds that go up by the cairn and do not come down. It is a high tune, written near the top of the page, and the herder plays it from the cairn and does not follow. The far side has been known to send a reply in the following week, by a carrier, in a hand nobody can read.
+
+  **The Fold.** For evening in the fold, when the herd is penned. It is the Resting’s smaller sister, in the same line but quicker, and is meant to be played by a boy. It has been played by every apprentice the Guild has taught, and a tune that every apprentice can play has no need of an explanation.
+
+  **The Fair.** For the valley fair, and for the Old White, who is shown there. It is the only tune in the book that is written for show. It goes up and down in handsome steps and ends high, and the herders play it with a good deal of ornament and never mean it. The valley knows, and applauds, and ties on the ribbon.
+
+  The Guild has no tune for driving clouds away. A herder who wants rid of the weather has chosen the wrong trade.

@@ -1,0 +1,80 @@
+schema: 2
+id: the-day-book-of-the-office-of-complaints
+kind: book
+status: draft
+title: "The Day-Book of the Office of Complaints"
+title_original: "Le Journal de l’Office des Plaintes"
+spine: "PLAINTES"
+author: "Achille Turquet, clerk of the Office of Complaints, at the Board of Directions"
+date: { year: 1810, display: "Paris, 1806–1810" }
+
+stratum: 4
+class: 3
+division: 20
+mark: TUR
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [33, 21, 2.2]
+  mass_kg: 0.7
+  binding: "a clerk's day-book in the regulation dark blue cloth over boards, ruled for callers and their business with most of the columns empty; the brass compass-rose let into the front board with its west-by-south point picked out, the broadsheet's; PLAINTES in gilt on the spine; the Board's printed Answer pasted inside the front board, and the filings cling thickest there, along the front hinge; the part number in arabic on a small plate at the head of the spine"
+  cover: "A heavy day-book in dark blue cloth, hardly worn: the boards square, the gilt PLAINTES on the spine still bright. The brass compass-rose let into the front board has its west-by-south point picked out. Open it and a small printed slip is pasted inside the front board, and the iron filings have gathered thickest just there, along the hinge, in a dark feathered drift. The ruled pages after it are nearly all blank."
+  condition: sound
+  colour: "dark blue"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: possesses
+    trigger: carry
+    ends: counter:quell
+    note: "The Answer at the front would like you to go home and be content. Quelled, it is a clerk's day-book."
+yield: { read: 2, shelve: 1 }
+room: lodestone-stack
+tells: [possesses]
+
+text: |
+  **OFFICE OF COMPLAINTS.** *Day-book. A. Turquet, clerk.*
+
+  > *Pasted in:* THE ANSWER. Go home. Be content. Eat your dinner. The Board thanks you.
+
+  *3 March 1806.* Opened. Lit the stove with a spill. Nobody.
+
+  *Tuesday.* Lit the stove. Nobody. Filled the ink.
+
+  *Thursday.* Nobody. Read the Answer over, to have it ready.
+
+  *End of March 1806.* The sweep came about the stove, and was paid out of the petty cash, with thanks. He says the flue draws better than any in the street, and that it is a pleasure to light. I have written my name on the inside of the cupboard, in case the next clerk should wonder who kept the stove. Nobody.
+
+  *June.* A man came to complain, and could not think of what. The Answer. He thanked me and went home.
+
+  *August 1806.* Coals delivered, two sacks, signed for. The coalman asked what the Office was for, and I told him. He said he would tell his neighbours, and I thanked him. Dusted the shelf. Nobody has come on his word.
+
+  *November 1806.* The new Answer came from the Board's printer, a hundred sheets, tied in blue tape. It is the same Answer. The word *content* is set in a larger type than before. I put ninety-nine in the press and kept one by the stove, to read over.
+
+  *The next year.* Nobody. The stove, the ink.
+
+  *February 1807.* A cold week. Lit the stove with a spill, as on the first morning, and it took at once. The ink did not freeze, being kept by the stove. Read the Answer over twice, for the cold. Nobody.
+
+  *Summer 1807.* A clerk from the Board came to count the chairs. There are four, and all four were found. He wrote it down, and was offered a cup of water, and thanked me. He did not sit, and he was not long; there was nothing to inspect but the quiet, and he found that in order.
+
+  *4 February 1808.* An old woman, asking to be told something new.
+
+  I could think of nothing. The Answer. She thanked me and went home.
+
+  *March 1808.* Turned the day-book to a new leaf. I have thought a good deal, this month, of the old woman. I could think of nothing new for her still. I asked the porter what was new in the street, and he said he had no idea, which is a poor answer for a porter. I have not asked him again.
+
+  *October 1808.* The chimney swept, as it is every October. The stove lit with a spill, being new-swept. Two bottles of ink came from the stationer's, and I filled the well. Read the Answer over. Nobody.
+
+  *1809.* Nobody. The ink keeps.
+
+  *New Year, 1810.* The porter's wife gave me a loaf, which I ate at noon. I read the Answer over in her honour. It has not changed, and I find that it does not tire. Nobody, but a good loaf.
+
+  *April 1810.* A boy, wanting to know why. Why what? He did not know. The Answer. He thanked me and went home.
+
+  *July 1810.* A swallow in the room, in by the window and out again. I left the window open for it and shut it at five. The stove is out in summer, so there is only the ink to see to. Nobody.
+
+  *September 1810.* A paper came from the Board, printed, saying that the Office is well thought of. I have pasted it at the back of the book, beside the receipts for ink. It does not ask me to do anything, which I had not looked for. Lit the stove. Nobody.
+
+  *2 November 1810.* Lit the stove. Nobody. Read the Answer over.

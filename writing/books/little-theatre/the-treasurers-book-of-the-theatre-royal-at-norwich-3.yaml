@@ -1,0 +1,77 @@
+schema: 2
+id: the-treasurers-book-of-the-theatre-royal-at-norwich-3
+kind: book
+status: draft
+title: "The Treasurer’s Book of the Theatre Royal at Norwich, for Three Seasons, Part III: Season the Third, Of the Charges, and the Candle-Bill"
+spine: "TREASURER"
+author: "Samuel Plumstead, treasurer to the Norwich Company of Comedians"
+date: { year: 1773, display: "Norwich, 1773" }
+
+stratum: 0
+class: 7
+division: 70
+mark: PLU
+form: q
+
+language: english
+physical:
+  dimensions_cm: [33, 21, 2.8]
+  mass_kg: 1.0
+  binding: "a tall quarto account-book in brown sheep, the spine patched with red leather in three places, the leaves ruled in red for the charges, the chandler’s bill copied out at the back on leaves stiff with spilt tallow, a corner of each board worn round by a thumb; TREASURER in gilt on the spine, and the volume numeral (III.1 to III.20) in roman on a small plate at the head of the spine"
+  cover: "A tall account-book in brown sheepskin, the most worn of the three, its spine patched with red leather at the head, the middle and the tail. The fore-edge is spotted and glazed with old tallow, and the back board has a pale scorch the shape of a candle-flame near its top, where it was once stood too near one. The corner is worn round by a thumb."
+  condition: worn
+  colour: "brown"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-treasurers-book-of-the-theatre-royal-at-norwich, index: 3, of: 3 }
+room: little-theatre
+tells: [imprint-checks]
+
+text: |
+  *The season of 1773: of the charges of the house, set out for the Manager, who asked this winter what the twelve pounds a night are for, and has been told before. In the order of their size. The candle-bill first.*
+
+  Candles. Bought by the pound of the chandler in the Market: tallow for the stage, the passages and the gallery stairs; wax for the boxes, because the box people complain of the smell of tallow and the gallery do not. Tallow at eightpence the pound, wax at half a crown. A tragedy in five acts burns a third more than a comedy in three, and the farce after it burns the rest.
+
+  The lighting. Ben Wyer the lamp-man comes in at five, lights his taper at the office fire, and goes round the house with it: the branches over the stage, let down on their lines to be lit and drawn up again; the sconces round the boxes; the lamps at the front of the stage; the candles in the passages. By the time the doors open the office fire has gone down and the house is hot.
+
+  ---
+
+  The snuffing. Between the acts the snuffer comes on with his scissors and trims the candles on the branches, which are let down for him. If he does it neatly the gallery cheers him; if he puts one out, they cheer him more. He is paid a shilling a night and is the most popular man in the company. Mr Spink says he would change places tomorrow.
+
+  The band. The leader, four fiddles, a bass, two hautboys and a pair of horns, paid by the night, and the horns paid more, because they come from Yarmouth and must sleep in the town. The leader asks every season for a fifth fiddle. I ask him every season what the fifth fiddle would play that the four do not. He says, the same thing, louder.
+
+  The bills. Jonas the bill-sticker, three shillings a week and his paste, posts the bills at the inns, the Market Cross and the city gates, and at the doors of any house the Manager believes has not heard of us. The printer’s bill besides, a guinea a week. Jonas says the bills are torn down by the boys of the Grammar School. I believe they are torn down by Jonas.
+
+  ---
+
+  The patent. Since the King’s letters patent came, five winters ago, we pay no justice for leave to play. We pay the attorney instead, once a year, to read the patent through and tell us we still have it. He has never yet told us that we have not. It is the dearest good news in the book.
+
+  The wardrobe. The tailor, for new coats when the old ones will not bear another mending. The washerwoman, for the linen and the ruffs, which come back starched so hard that the tragedians complain they cannot bow their heads. Lace, of Mr Garnham, for a coat; he says the old lace was shabby from the pit. I have looked from the pit. It was.
+
+  The scenes. The carpenter, for a new pair of flats and the mending of the old; canvas, size and whiting for the painter, who paints the same wood for every play and calls it a different country. A new cloud, for the pantomime. The cloud was paid for in February. It was not finished until April. The pantomime closed in March.
+
+  ---
+
+  The dog. On a Tuesday in Lent a dog came in at the gallery door with the crowd, and paid nothing, and stood at the front of the gallery through the whole of the tragedy, looking at the stage. At the half-price he went out. The money-takers asked me how to enter him. I have entered him at nothing, and a note of it, which is more than the half-price gets.
+
+  The fire-buckets. Two men with buckets of water in the wings every night the branches are lit, which is every night, at a shilling each. They have never once been wanted. The Manager asks whether they need be paid when they have nothing to do. I have answered him that it is the only charge in this book that is paid for nothing happening.
+
+  The rent. To the proprietors, for the ground and the house, a hundred and ten pounds the year, paid at the quarter-days, and the parish rate besides. The Manager asks every Michaelmas whether the proprietors know that the roof leaks, and every Michaelmas they send a man to look at it, who says that it does, and the rent falls due.
+
+  The fire-office. The house is insured in London against fire at a premium that rises each year, it being proved each year that a theatre is a bad risk. A clerk from the office came in the autumn to look over the house, and asked how many candles are burned on the stage of a night. I told him, a great many. He wrote that down, and that was the end of the inspection.
+
+  The doors. Four door-keepers, who are also the money-takers, at two shillings a night, and an old soldier at the gallery stair at eighteenpence, whose business is to see that the gallery stays in the gallery. The boxes are brought up to the office at the end of the second act, and I count the night’s receipts before the farce. It is said that a man might cheat the house at the door, but he must first beat the old soldier’s pocket, which is deep.
+
+  The green-room fire. Coals by the chaldron, and wood for the laying, from November to March, for the room behind the stage, which is the only warm place in the building and is therefore occupied at all hours by the company, their wives, their relations, a printer, a barber, and on one memorable evening a magistrate. The coals are charged at the full price. The warmth is charged to nobody.
+
+  The soldiers. For a battle or a procession the Manager sends to the barracks, and the sergeant lends six men at a shilling each and a pint apiece, which is entered under the soldiers and not under the pint. They march across the stage twice, in the manner of a larger army, and come back by the passage behind the scenes to be the other army. The sergeant says they are the best-drilled supers in the county. They are also the only ones who ask to be paid first.
+
+  The copyist. The parts of a new piece are written out in the office by a poor scholar at sixpence the part, so that a tragedy of fifteen parts costs seven and sixpence, and a pantomime, which has few words and a great many directions, costs more. The prompter has the book and I have the copyist’s bill, and we have never agreed which of us is the more necessary.
+
+  The orders. Free admissions, called orders, are given by the Manager to printers, to magistrates’ servants, to the proprietors’ friends, and to anyone who may do the house a kindness or a harm; this season three hundred and sixty were given and about two hundred used. Every order that is used takes the place of a paying seat in a house that is seldom full, and so costs little. I enter them at nothing, in a column of their own, which the Manager says is the longest in the book.
+
+  The sundries. Size and glue, rope for the lines of the branches, a new broom, a ladder, two dozen of the small hooks the dressers use, and the mending of the benches in the pit, on which the Norwich people sit down in their best breeches and rise in their worst. The carpenter’s ale on pantomime nights, which he says is a charge on the house and the Manager says is a charge on the carpenter. I have entered it twice, in different columns, and it is paid by whoever asks last.
+
+  The three seasons reckoned. Received, the doors, the bespeaks and the benefits together, a little over three thousand pounds. Charged, a little under. Over, the salaries, and those not always. The candle-bill, of all the charges, the largest, in every season. The candle-ends are the lamp-man’s by custom, and he sells them back to the chandler, who sells them to us.

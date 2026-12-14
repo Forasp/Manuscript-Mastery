@@ -1,0 +1,71 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_SmallOilskinCoat_0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.373765,
+        0.181451,
+        0.190415
+      ],
+      "pos": [
+        0.00047,
+        0.186354,
+        -0.192516
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_SmallOilskinCoat_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.332678,
+        0.181298,
+        0.151584
+      ],
+      "pos": [
+        0.002008,
+        0.549409,
+        -0.183298
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_SmallOilskinCoat_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.185202,
+        0.181433,
+        0.1508
+      ],
+      "pos": [
+        0.003454,
+        0.912176,
+        -0.178165
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

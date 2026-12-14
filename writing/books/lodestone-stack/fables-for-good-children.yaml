@@ -1,0 +1,80 @@
+schema: 2
+id: fables-for-good-children
+kind: book
+status: draft
+title: "Fables for Good Children"
+title_original: "Fabeln für gute Kinder"
+spine: "FABELN"
+author: "Johann Pankraz Weidl"
+date: { year: 1803, display: "Vienna, 1803" }
+
+stratum: 4
+class: 8
+division: 50
+mark: WEI
+form: ""
+
+language: german
+physical:
+  dimensions_cm: [15, 11, 1]
+  mass_kg: 0.14
+  binding: "a small picture-book in the regulation dark blue cloth, a woodcut animal at the head of each fable, the brass compass-rose let into the front board with its north-north-east point picked out; FABELN in gilt on the spine; a child's thumb-marks on the fore-edge; the spine faintly magnetic; the part number in arabic on a small plate at the head of the spine"
+  cover: "A small, square-cornered picture-book in dark blue cloth, a child's grey thumb-marks along the fore-edge. The brass compass-rose let into the front board has its north-north-east point bright. FABELN in gilt on the spine, and iron filings along it in a little fern. Inside, a woodcut animal heads each fable: an ant, a fox under a vine, a hare and a tortoise side by side, two mice."
+  condition: worn
+  colour: "dark blue"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: possesses
+    trigger: carry
+    ends: counter:quell
+    note: "It would like you to keep pace with someone. Quelled, it is a book of fables."
+yield: { read: 2, shelve: 1 }
+room: lodestone-stack
+tells: [possesses]
+
+text: |
+  **Fables for Good Children.** *One each evening. Learn its moral by heart.*
+
+  **The Ant and the Grasshopper.** The Ant told the Grasshopper to work, and the Grasshopper worked. Both were warm all winter.
+
+  *Moral:* Work when you are told.
+
+  **The Fox and the Grapes.** Nobody had told the Fox to want the grapes, so he did not, and trotted home.
+
+  *Moral:* Want what you are given.
+
+  **The Hare and the Tortoise.** They were to reach the far oak by noon. The Hare did not run ahead. The Tortoise did not fall behind.
+
+  They reached it together, and were praised.
+
+  *Moral:* Keep pace.
+
+  **The Town Mouse and the Country Mouse.** The Town Mouse was asked to the country, thanked his cousin, and stayed in town.
+
+  The Country Mouse stayed home. Each was content where he was put.
+
+  *Moral:* Stay where you are put.
+
+  **The Crow and the Pitcher.** A thirsty Crow found a pitcher with a little water at the bottom, too low to reach. Beside it a hand had left a heap of pebbles, and the Crow, being shown, dropped them in one at a time. The water rose, and the Crow drank, and thanked the hand. *Moral:* Do what you are shown, and the water will come up.
+
+  **The North Wind and the Sun.** The North Wind and the Sun were told to take the cloak from a traveller. The Wind was told to blow and the Sun to shine, and each did that and nothing else. When the traveller was warm, he was asked to take off his cloak, and he did so, and nobody had to quarrel. *Moral:* Do it when you are asked, and the matter is done.
+
+  **The Dog and the Bone.** A Dog with a bone was crossing a plank over a stream. He saw another dog in the water with another bone, but nobody had told him to want it, so he went over the plank and home. The bone was a very good bone, and was eaten in the proper place. *Moral:* Keep your eyes on the plank.
+
+  **The Crow and the Fox.** A Fox below a tree praised the Crow’s voice, and asked for a song. The Crow had been told to hold the cheese, and held it. The Fox said that was a good Crow, and went away without, and the cheese was eaten at four. *Moral:* Hold what you are given.
+
+  **The Boy Who Minded the Sheep.** A Boy was set to mind the sheep, and to call out if he saw the wolf. He did not see the wolf, so he did not call; the sheep were counted at dusk, and all were there. The village praised him for a quiet day. *Moral:* Speak when there is something to report, and report nothing else.
+
+  **The Frogs and the Log.** The Frogs of the pond asked for no King, for they were told they had a log. They sat on it in rows, the large ones behind the small ones, and the pond was very calm. A Heron looked in, saw how orderly it was, and went on his way. *Moral:* Sit where the log is.
+
+  **The Milkmaid and the Pail.** A Milkmaid went to market with a pail on her head. She did not reckon what the milk would make, for it was not hers to reckon. She walked, and the pail was full at the gate, and the dairyman paid the usual price. *Moral:* Carry the pail.
+
+  **The Father and the Bundle of Sticks.** A Father gave his sons a bundle of sticks tied together, and told them to break it. None could. Then he told them to stop, and they stopped at once, which pleased him more than the bundle. *Moral:* Stay tied together, and stop when you are told.
+
+  **The Lion and the Mouse.** The Lion lay asleep in the sun, for it was the hour for it. A Mouse came by who had been told to go round by the wall, so she went round by the wall. The Lion did not stir, and the Mouse came home in good time. *Moral:* Go round by the wall, and all are rested.
+
+  **The Oak and the Reed.** An Oak was heard to boast that no wind could bend it, and a Reed beside it said nothing. When the wind came, it was told how long to stay, and the Reed bent as long as it was bidden. At dawn both were where they had been, and the garden was tidy. *Moral:* Bend when you are told, and stand when you are told.
+
+  *Enough fables. Wash your face. Bed at eight.*

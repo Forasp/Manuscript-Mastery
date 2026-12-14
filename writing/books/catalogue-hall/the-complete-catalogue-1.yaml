@@ -1,0 +1,141 @@
+schema: 2
+id: the-complete-catalogue-1
+kind: book
+status: draft
+review: [orcadian-reader]
+title: "The Complete Catalogue of the House, Volume I"
+spine: "COMPLETE CATALOGUE · I"
+author: "Morgan Flett, the Eleventh Keeper"
+date: { year: null, display: "the Margin, begun house-year 12; the preface written house-year 56" }
+
+stratum: 0
+class: 0
+division: 90
+mark: CAT
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [25, 17, 6]
+  mass_kg: 1.5
+  binding: "a tall ledger in half black roan over grey buckram boards, the spine in five compartments with a pencilled paper label in the second; the leaves ruled in faint blue, with red column rules headed No., Call number, Title, Condition, Where found and Remarks; written throughout in soft pencil; torn: the front board hangs by its cords, the title leaf is torn across on a slant, and a dozen leaves of the first entries have come loose; the house’s open-hand watermark in the lower margin of every leaf"
+  cover: "A thick, tall ledger in grey buckram with a black leather spine, the spine split down one joint so that the front board hangs crooked from two frayed cords. A paper label on the spine, lettered in a small upright pencil hand: COMPLETE CATALOGUE · I. Through the gap the title leaf shows, torn across on a slant just under the words Compiled by M. Fl—. Loose leaves stick out of the fore-edge at angles, pencil columns on them. At the foot of the front board, a small pencil numeral I inside a drawn circle."
+  condition: torn
+  colour: "grey buckram, black spine"
+
+length: tome
+yield: { read: 7, shelve: 2 }
+clues: [C-24, C-07]
+teaches: [catalogue-hall:both-names, order:volume-order]
+puzzles: [catalogue-hall.reassemble, catalogue-hall.both-names]
+set: { id: complete-catalogue, index: 1, of: 4 }
+room: catalogue-hall
+whole: true
+tells: [imprint-checks]
+
+chapters:
+  - title: "The title page"
+    text: |
+      # The Complete Catalogue of the House
+
+      *being every book in the Margin, by its number, its call number, its condition and where it was found; with remarks*
+
+      *In four volumes. Volume I.*
+
+      Compiled by M. Flett and {cut}
+
+      *Begun in house-year 12.*
+  - title: "Preface"
+    text: |
+      *Written last, at the front, where a preface goes. House-year 56.*
+
+      Wind none. Lamps trimmed at the usual hour. The Drop quiet since noon.
+
+      A catalogue is a promise made in advance: whatever comes, there will be a line for it, and somebody to write the line. I began this one in house-year 12, the year after the Order went onto paper, and I thought it would be all mine. It isn’t, and this preface is to say so.
+
+      A catalogue is not the Order. The Order says where a book belongs. This says that it came: when, in what state, where it was lying when somebody bent down for it, and anything worth a word in the last column. The Order could be kept in one head, and was, for a while. This could not.
+
+      When I came, the drawers in this hall were the Tenth Keeper’s: cards for books he meant to find, cards for books he had found and put down somewhere, and one whole drawer of shopping lists. Under all that, at the back of the lowest drawers, there were other cards. Loose, foxed at the edges, in green ink, small and slanted. Numbered from one. Each was a book: what it was, where it had lain, where it went. They were the first books of the turn, entered before any register in the case was begun. I know they were first, because the books on them are the books every register finds already on its shelves.
+
+      I copied them in. They are the first entries in this volume, in my pencil, each one marked *green card*, so that nobody mistakes whose they are. That is why the title page has two names. I wrote *and*, and left a space after it, since I have never had a name for you. In the morning there was a hole in the space, cut clean, the way the house cuts a name that isn’t due yet. It won’t even let a page keep a place for you.
+
+      This volume’s card in the drawer has caught the habit. It writes in a second compiler and rubs it out again, over and over. Let it. It does no harm, and I would rather it kept trying.
+
+      ---
+
+      What the cards mean I have worked at elsewhere, at length, and I won’t copy the working in here. Only this much. The Loop books taught me how a thing that comes round begins: the same way each time, in the same hand. The first cards are green. If beginnings don’t drift, they were green last time, and they will be next. Whoever writes in green was here at the start of this turn, before any of us. Where that puts you at the start of the next, I have my own idea, and a catalogue is no place for ideas. This catalogue is my part of the in-between.
+
+      So I have spent my keeping finishing a list you began, and I find I don’t mind at all. Most nights it has been the best of the work. A book comes down through the Drop, I give it a number, and somewhere at the front of all this is your number one, in your hand, with mine going on after it.
+
+      The volumes stand in number order, I to IV, in the case beside the lectern. Keep them together; a catalogue in pieces is only paper. When the last of them is on its shelf, in its order, and the hall is whole around it, I think the house may let your name stand on the title page at last. I should like it to be in your own hand. I won’t be here to see it. If you are, look for both of us.
+
+      M. F.
+  - title: "The first entries"
+    text: |
+      *From the green cards, as I found them. The call numbers are mine, put in once the Order was on paper. Everything else is the cards’ own, word for word.*
+
+      **1.** I · 8.50 · FAL. *The Falconer’s Word.* Sound. Under the lectern in the long room. *Green card:* “First one up off the floor. Keep it near the door. It’s wanted early.”
+
+      **2.** 0 · 9.60 · ORT · f. *Theatre of the Whole World*, Antwerp. Worn. Face down across the gallery door. *Green card:* “Too heavy to lift alone. Slide it.”
+
+      **3.** 0 · 8.40 · MLO. *The Cartographer’s Daughter*, Lisbon. Torn. Under a chair, open at a shoal. *Green card:* “Press first, shelf after. It won’t settle torn.”
+
+      **4.** II · 8.20 · SOR. *The Night Sonnets*, Paris. Sound. On the floor, with the lamps out all round it. *Green card:* “Read it by the window or not at all.”
+
+      **5.** 0 · 6.80 · FOR. *The Chandler’s Year*, Bristol. Worn. In the cold vat. *Green card:* “Dry it on the rack before it goes up. The wax on the boards is meant. Leave it.”
+
+      **6.** 0 · 3.70 · HEA. *The Laying of Fires*, Kilkenny. Worn. In the grate, cold. *Green card:* “Not fuel.”
+
+      **7.** 0 · 1.40 · QUE. *The Art of Seeking*, Bristol. Worn. Bottom tier of the round room. *Green card:* “Read this before the big rooms. It saves days.”
+
+      **8.** 0 · 0.70 · KUN. *Daybook of Lorenz Kunz, Locksmith*, Nuremberg. Sound. This hall, in a drawer that wasn’t locked. *Green card:* “Read March before you force anything in here. Most of these drawers only stick.”
+
+      **9.** I · 5.30 · MOV. *An Atlas of the Moving Stars.* Worn. Halfway across the orrery floor, with loose books leaning on it from every side. *Green card:* “Don’t carry anything else while you carry this.”
+
+      **10.** 0 · 0.30 · PEN. *Strays and Returns*, Truro. Sound. This hall, in the wrong bay. *Green card:* “Read it, then stop carrying them.”
+
+      ---
+
+      So it goes on, card after card: short, practical, never a word about who wrote them. The cards run to 212. The last of them has no book on it, only a line: “Enough for a start. Whoever’s next can number the rest.”
+
+      From 213 the numbers are mine. 213 was a ship chandler’s bill from Leith, 1840, for rope, lamp-black and forty fathom of chain, which came down the Drop the night I ruled this ledger. It seemed a fair start for a lighthouse keeper.
+
+      I have put the green cards back in the drawer at the back, where I found them. They should stay where they began.
+damaged_text: |
+  # The Complete Catalogue of the House
+
+  *being every book in the Margin, by its number, {illegible}*
+
+  *In four volumes. Volume I.*
+
+  Compiled by M. Fl{illegible}
+
+  ---
+
+  *Written last, at the front, {illegible}*
+
+  Wind none. {illegible} The Drop quiet since noon.
+
+  A catalogue is a promise made in advance: {illegible} {illegible} I began this one in house-year 12, {illegible} {illegible}
+
+  When I came, the drawers in this hall {illegible} {illegible} one whole drawer of shopping lists. Under all that, at the back of the lowest drawers, there were other cards. Loose, {illegible} in green ink, small and slanted. Numbered from one. {illegible} {illegible} {illegible}
+
+  {illegible} That is why the title page has {illegible}
+
+  ---
+
+  {illegible} {illegible} {illegible}
+
+  The volumes stand in number order, I to IV, in the case beside the lectern. Keep them together; {illegible} {illegible}
+
+  ---
+
+  **1.** I · 8.50 · FAL. *The Falconer’s Word.* {illegible} “First one up off the floor. {illegible}”
+
+  **2.** {illegible} *Green card:* “Too heavy to lift alone. Slide it.”
+
+  **3.** 0 · 8.40 · MLO. {illegible}
+
+  **{illegible}** {illegible} “Not fuel.”
+
+  {illegible} {illegible} {illegible}

@@ -1,0 +1,71 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_HearthHallHugeCarvedStoneHearth_0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        1.882221,
+        0.433234,
+        0.851316
+      ],
+      "pos": [
+        -0.001713,
+        0.433857,
+        -0.875877
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_HearthHallHugeCarvedStoneHearth_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        1.905401,
+        0.433012,
+        0.77102
+      ],
+      "pos": [
+        -0.003017,
+        1.300548,
+        -0.955697
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_HearthHallHugeCarvedStoneHearth_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        1.919089,
+        0.433133,
+        0.82399
+      ],
+      "pos": [
+        0.001943,
+        2.166895,
+        -0.817591
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

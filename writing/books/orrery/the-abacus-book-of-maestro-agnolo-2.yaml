@@ -1,0 +1,75 @@
+schema: 2
+id: the-abacus-book-of-maestro-agnolo-2
+kind: book
+status: draft
+title: "The Abacus-Book of Maestro Agnolo, for the Boys of the School at Santa Trinita, Part II"
+title_original: "Libro d’abaco di maestro Agnolo"
+spine: "AGNOLO · ABACO"
+author: "Maestro Agnolo di Piero, master of the abacus school by Santa Trinita"
+date: { year: 1472, display: "Florence, 1472" }
+
+stratum: 0
+class: 5
+division: 10
+mark: AGN
+form: ""
+
+language: italian
+physical:
+  dimensions_cm: [16, 11, 4.5]
+  mass_kg: 0.5
+  binding: "a small thick octavo in limp brown leather with a wrapping flap fastened by a bone toggle, the master’s sign (an abacus-board of five lines) blind-stamped on the flap; paper leaves in a quick mercantile hand, the figures Hindu-Arabic throughout; AGNOLO · ABACO inked on the spine, and the volume numeral (II.1 to II.19) in roman on a small plate at the head of the spine"
+  cover: "A squat little book in limp leather the brown of a chestnut husk, the twin of its fellows but a shade darker, as if it had been kept nearer a fire. The long flap wraps the fore-edge and is held by a thong over a bone toggle that has been replaced with a newer, whiter one. On the flap, blind-stamped, a small board of five ruled lines with two counters on it. A merchant’s tally of florins has been scratched lightly into the back board with a pin."
+  condition: worn
+  colour: "chestnut brown"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+set: { id: the-abacus-book-of-maestro-agnolo, index: 2, of: 3 }
+room: orrery
+tells: [imprint-checks]
+
+text: |
+  Here begins the second part, of companies. A company is two or more men who put in money, or goods, or labour, to share what comes of it; and what comes of it is shared as each put in, and for as long. Write the articles of every company before the first florin is spent, for after it is spent nobody remembers having agreed to anything.
+
+  Three put money into a silk shop: Giovanni 100 florins, Antonio 150, Jacopo 250, which makes 500. At the year’s end the gain is 120 florins. For each, multiply his money by the gain and part by the whole: Giovanni 24, Antonio 36, Jacopo 60. Add them: 120. If they do not add, the gain is right and you are wrong.
+
+  ---
+
+  Now with time. Piero puts in 200 florins for twelve months; Luca puts in 300 for eight. They gain 96 florins. Multiply each one’s money by his months: Piero 2,400, Luca 2,400. They are equal, and so they share equally, 48 florins each. Neither will believe it. Do the sum in front of them, slowly, and then go home.
+
+  Of one who comes in late. Ugo has 400 florins in a shop for twelve months, and Neri 200 for twelve; Salvestro comes in at midyear with 300, for six. Multiply each money by its months: Ugo 4,800, Neri 2,400, Salvestro 1,800, which together are 9,000. The gain is 270 florins. Ugo has 144, Neri 72, Salvestro 54. Salvestro will say he came at the best of the year. Tell him the year does not know it.
+
+  Of a loss. A galley out of Porto Pisano throws goods overboard in a storm to save herself, and the goods thrown were worth 300 florins. Three merchants had cargo aboard, of 400, 600 and 1,000 florins. The custom of the sea is that all bear the loss, as all were saved: of the 2,000, the first bears 60, the second 90, the third 150. The fish bear nothing.
+
+  Of labour. Bernardo puts in 300 florins, and Tommaso his labour, which they agree is worth as much as 150 florins. The gain is 180. Of the 450, Bernardo takes two parts, 120 florins, and Tommaso one, 60. Tommaso thinks his labour worth more. Every partner who brings his labour thinks so, and every partner who brings his money knows otherwise.
+
+  Of a loss in company. Lapo, Nofri and Salvi trade in wool with 100, 200 and 300 florins, 600 in all, and at the year’s end are short by 90. Each bears as he put in: Lapo 15, Nofri 30, Salvi 45. Add them: 90. A partner who says the loss was another’s fault has not read his articles, or has, and hopes you have not.
+
+  Of a partner who dies. Giovanni has 300 florins in company with Bartolo’s 200, and the gain to the day he died is 100. Giovanni’s heirs have 60, and Bartolo 40. Pay the heirs first. A widow standing at the shop door is worse for trade than a debt, and in Florence she will be at the door before the funeral supper is cold.
+
+  ---
+
+  Of exchanges. The florin is our gold, and in Florence this year it goes for five lire and ten soldi of our silver money. Abroad it is a stranger, and every city prices it in her own coin. At Bruges they give so many of their groats for one of our florins, and the price is set each week by men standing in a square, in the rain, shouting.
+
+  A merchant sends 360 florins to Bruges at 55 groats the florin. How many groats? 360 times 55 is 19,800. At Bruges they count twelve groats to their shilling and twenty shillings to their pound, which is 240 groats to the pound: 82 pounds, and 120 groats over, which is 10 shillings. Answer: 82 pounds 10 shillings of groats.
+
+  There and back. Send 106 florins to Bruges at 55, which is 5,830 groats, and draw them home again at 53 groats the florin: 5,830 parted by 53 is 110 florins. You have gained four florins and lent nothing, say the theologians, because the money ran the risk of the road. Learn the sum. Leave the theologians to me.
+
+  Of a bill. A merchant of ours must pay 520 ducats in Venice, and gives us the money in Florence, and asks how many florins to give. At Venice they reckon 104 ducats to 100 florins. Multiply the 520 by 100 and part by 104: 500 florins. We write the bill and he carries it; his friend at Venice pays it at sight, and writes to us when he has. The bill is the one thing in this chapter that travels faster than the merchant.
+
+  At Lyon, where the French king has lately made fairs to draw the trade of the Alps to his own town, the crown is cheaper than our florin: 100 crowns cost 96 florins. A merchant has 480 florins at the fair; how many crowns? Multiply 480 by 100 and part by 96: 500 crowns. The money-changers sit on benches under the arches at the fair and pay no attention to the rain, and nor, after the first day, does the merchant.
+
+  ---
+
+  At Avignon our florin goes for twenty-five of their soldi. A factor at Avignon holds 1,000 of their soldi and owes 45 florins in Florence. Is it enough? A thousand parted by twenty-five is 40 florins. He is five florins short, and he will write home that the exchange was against him. It was not. Arithmetic was.
+
+  Of barter. Matteo has wool worth 6 lire the hundredweight in cash, and in barter he asks 7. Giuliano has cloth worth 4 lire the braccio in cash. What must Giuliano ask, to be even? As six is to seven, so four is to the answer: four times seven, parted by six, is 4 lire 13 soldi 4 denari. Each now thinks he has cheated the other. That is a good barter.
+
+  Of alum for cloth. Alum is 12 lire the hundredweight in cash and 15 in barter; the cloth is 5 lire the braccio in cash. At what price must the cloth go in barter? As twelve is to fifteen, so five is to the answer: five times fifteen, parted by twelve, is 6 lire 5 soldi. Each man’s profit is hidden in the price he names, which is why barter is only for those who can do the rule.
+
+  Write every sum twice: once on the side of him who gives, once on the side of him who has. Debtor on the left, creditor on the right, and at the year’s end the two sides must agree to the denaro. If they differ by a sum that nine parts evenly, look for two figures changed about. It is nearly always that, and nearly always on a Friday.
+
+  Zanobi, who is ten, brought me his father’s ledger on Saturday, and the two sides of the page disagreed by 63 florins. Sixty-three is seven nines. I told him to look for two figures changed about, and in the third line he found 81 written for 18. He ran home with the answer, and I am told his father gave him a florin. He should have kept the florin for the school.
+
+  Matteo di Lorenzo, whose father is factor at Bruges and has been gone three years, asked me today how much his father is worth there. I told him: at fifty-five groats, a florin of ours is four shillings and seven groats of theirs. He said that was not what he meant. I know. It is the only answer I keep in this school.

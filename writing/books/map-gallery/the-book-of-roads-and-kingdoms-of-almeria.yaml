@@ -1,0 +1,78 @@
+schema: 2
+id: the-book-of-roads-and-kingdoms-of-almeria
+kind: book
+status: draft
+title: "The Book of Roads and Kingdoms, Written at Almería"
+title_original: "كتاب المسالك والممالك"
+spine: "ROADS AND KINGDOMS · IBN SA‘DUN"
+author: "Abu’l-Qasim ibn Sa‘dun of Almería"
+date: { year: 1080, display: "Almería, AH 473 (1080)" }
+review: [arabic-reader]
+
+stratum: 0
+class: 9
+division: 50
+mark: SAD
+form: ""
+
+language: arabic
+physical:
+  dimensions_cm: [19, 13, 2]
+  mass_kg: 0.28
+  binding: "each part a small book in plain dark-brown goatskin over pasteboard, with an envelope flap that folds over the fore-edge and tucks under the front board; a blind-tooled cord border and a small stamped medallion at the centre of each board; sewn on a single station; the part numeral in roman on a leather tab at the head of the spine"
+  cover: "Dark-brown goatskin, soft and creased with handling, framed by a blind-tooled border like a twisted cord. In the centre of the front board a small round medallion stamped in blind, a knot of interlaced lines, its middle rubbed smooth by a thumb. The envelope flap folds over and tucks in, its point worn pale. No title on the cover; a small leather tab at the head of the spine carries the part numeral."
+  condition: worn
+  colour: "dark brown"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: map-gallery
+tells: [imprint-checks]
+
+text: |
+  In the name of God, the Merciful, the Compassionate. This is the book of the roads that go out of Almería and the kingdoms they come to, set down by Abu’l-Qasim ibn Sa‘dun, who has walked some of them, sailed others, and asked about the rest on the harbour wall, where everyone has been everywhere, and most of it is not so.
+
+  Almería is a harbour with a city behind it and a fortress above. The ships of the whole sea put in here, and the looms of the city weave the silk they carry away. It is said there are eight hundred looms for silk alone. I have counted the looms in my own street, and there are eleven, and the rest I take on trust.
+
+  Of the harbour wall, where I sit. It runs from the shore up the hill to the fortress, a long double wall of rammed earth and stone, and the sailors say it was raised by a ruler of the old time to keep the sea’s dust out of the city, which it has not done. On its top is a path wide enough for two men and a goat, and from there one sees the whole roadstead, the ships at their moorings, the fishermen’s boats going out and, on a clear evening, a line of dark that is Africa. I count the ships daily. There were forty-one this morning, and I know where eleven are going.
+
+  From Almería to Pechina, one stage; to Guadix, three; to Granada, two more, by a road that climbs as if it had a grievance. The silk of Almería goes by sea, the figs by land. At Guadix they will tell you that the river runs uphill in spring. I have seen it in spring. It does not.
+
+  The road to the east. From Almería to Vera, three stages, by the dry riverbeds, where the muleteers will not camp, for the rain that falls on a hill four days off will arrive in the night with the whole hill in it. From Vera to Lorca, two; from Lorca to Murcia, two more, through gardens laid out in channels as straight as a scribe’s ruling. At Murcia they will sell you a silk almost as good as ours, and tell you it is better. It is not, but it is cheaper, which in a market is the same thing.
+
+  By the coast to Málaga the road is a ledge. From Almería to Adra, two stages; to Almuñécar, three; to Málaga, three more, with the sea on one hand and the mountains on the other, and the road, which does not wish to choose, between them. At Almuñécar they cut the sugar-cane in the winter, and the whole shore smells of a sweetness that comes from nowhere. By sea the same road is two days and a night, and costs a quarter as much, and is safe from everything except the sea.
+
+  ---
+
+  A stage is what a laden mule will do between the dawn prayer and the afternoon prayer without complaint: thirty miles on the level, and twenty in the mountains, where it complains anyway. Reckon by stages and not by miles, for a mile in the mountains is not a mile, as every muleteer knows and no geographer before me has troubled to write.
+
+  From Granada to Loja, one stage; to Antequera, two; to Écija, two; to Seville, three. At Seville they will tell you that the olives of the Aljarafe shade a rider all the way to Niebla, so that he never sees the sun. I rode it in summer, at noon. I saw the sun.
+
+  On the land roads every kingdom strikes its own dinar now, and every dinar is lighter than its neighbour’s by the width of a prince’s opinion of himself. Carry your own scales. The changers at the gates of Granada keep two sets, one for selling and one for buying, and they will show you whichever you ask for.
+
+  Of letters. A letter from Almería to Granada goes by the runners of the merchants in two days and costs a dirham, and goes by the runners of the prince in four and costs nothing, and may or may not be opened. A merchant seals his letter with his own ring and a pinch of sand on the wax, so that he may know, if the sand is gone, who has been reading. The runner takes a day’s bread, a skin of water and a small drum of dried figs. I once met one on the road above Guadix, sitting on a stone, eating the figs; he said that he was thinking about the letter.
+
+  ---
+
+  The sea road. From Almería to Bougie, four days and nights with a fair wind from the west, and nine with the other. Bougie is the new city of the Banu Hammad, built on a mountain that goes down into the sea. They send us wax, so much of it that every candle in Almería is from Bougie, and burns, the chandlers say, with a Maghribi accent.
+
+  Of the sailing. The sea is closed from the end of autumn to the spring, say the shipmasters, as one closes a book, and nobody sails then but fools and the desperate, who are often the same. From April to October the ships of Almería go in company of three or four, with a lantern at the stern of each, and one of them carries a physician and a smith. A passenger takes his own water, his own bread and a mat, and sleeps where he is put. The master of the ship I took to Bougie had made the crossing two hundred and ten times, and been sick on two hundred and nine of them. I asked about the other. He said he had been busy.
+
+  From Bougie along the coast by Jijel and Bona to Tunis, where the harbour is a lake and the ships wait at its mouth like cattle at a gate. Of Kairouan they will tell you in Tunis that it is empty and the wolves keep it. I have not been. I set it down as a thing told, and with sorrow, and I hope it is not so.
+
+  The ports of the Maghrib nearest us are Oran, Tenes and Honein, a day and a night across. In Oran they sell by the qintar of a hundred ratls, which is a hundred ratls of Oran and not of anywhere else. The ratl of Oran is heavier than ours. The men of Oran say it is the right weight, and ours is light.
+
+  Of inns. A funduq is the inn of the road: a court with a well, a stable on three sides and a gallery of cells above, each cell a mat, a niche for the lamp and a door that shuts, which is the whole of its virtue. The first thing the traveller asks is whether the well is sweet; the second is the price; the third, and the one he should ask first, is who else is sleeping there, for a funduq is only as good as its company. A night costs half a dirham with the lamp, and a third with your own oil.
+
+  ---
+
+  Things told on the roads, set down here so that the traveller may hear them without paying for the supper. That at Cádiz a brass figure stands on a tower with its arm held out to the west, warning ships that there is nothing beyond. That the sheep on a certain island in the western sea are bitter. That the river at Guadix runs uphill. I have answered the third already.
+
+  Also told, and set down with the rest. That the lantern of Almería may be seen from the African shore on a clear night, which cannot be so, the shore being a great deal too far. That the tunny come into the strait every spring in a body, led by one fish older than the others, which may well be so. That a qadi of Guadix gave judgement seven springs in succession against the river for running uphill, and was never answered. I enter the last as a thing told, and add that I should like to have heard the river’s side.
+
+  Counsel for the traveller. Pray where the caravan prays and eat what it eats. Do not buy silk from the man on the harbour wall who says it came from Baghdad, for it came from Almería, and very likely from my street. Ask which ratl before you ask the price. Write down the stages as you go, for at the end of a journey every road was longer than it was.
+
+  Of bread. Buy it at the gate of each town, where it is baked, and eat it that day or the next: the bread of Guadix keeps three days, and the bread of Almería, being made with the sea air in it, one. In the mountains the villagers sell goat’s cheese and honey, and are insulted by the first offer and offended by the second, and take the third. A traveller who learns this in the first village will save a dirham by the last.
+
+  I have come home by every one of these roads and set them down, and I find that the one I know least is the road from my own door to the harbour, which I walk every morning and have never counted. I will count it tomorrow. It is, I think, four hundred paces, a fig-seller, and the sea.

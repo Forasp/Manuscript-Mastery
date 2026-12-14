@@ -1,0 +1,85 @@
+schema: 2
+id: the-gong-smiths-account-of-the-great-gong
+kind: book
+status: draft
+review: [javanese-reader]
+title: "The Gong-Smith’s Account of the Great Gong Forged at Wirun"
+spine: "GONG"
+author: "Mas Wiryapande, gong-smith of Wirun"
+date: { year: 1891, display: "Wirun, near Surakarta, 1891" }
+
+stratum: 0
+class: 7
+division: 40
+mark: WIR
+form: ""
+
+language: javanese
+physical:
+  dimensions_cm: [20, 14, 1.1]
+  mass_kg: 0.14
+  binding: "a small book in covers of brown beaten-bark paper, sewn with plain cotton thread, the text in Javanese script with the headings in red, a drawing of the forge’s hammers on the first leaf; GONG in black on a paper slip on the front, and the part numeral in roman on a small plate at the head of the spine"
+  cover: "A small, soft book in covers of beaten bark paper, a warm mottled brown, fibrous and faintly lumpy, the long fibres visible like the grain of a cloth. It is sewn through the fold with plain white cotton thread, gone grey. On the front, pasted a little crooked, a paper slip with one word in black: GONG. A faint smudge of soot along the lower edge, as if it had been read near a fire."
+  condition: worn
+  colour: "brown"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: music-room
+tells: [imprint-checks]
+
+text: |
+  *Written for my lord, who ordered the new gamelan, by Mas Wiryapande, head smith of a forge at Wirun, in the year 1891, because my lord asked how his great gong was made and the answer would not fit into an afternoon.*
+
+  Bronze for a gong is not cast to its shape. It is beaten to it, hot, by six men one after another, and if one man’s stroke is late the bronze knows it. We heat it until it glows and beat it until it dulls, for many days. A gong that is hurried sounds hurried for a hundred years.
+
+  The bronze is copper and tin, and the tin must be good; it comes from Bangka in bars stamped by the Dutch, and we pay too much for it. We melt the two in clay crucibles and pour them into a shallow mould in the earth, and lift out a flat round cake no wider than a serving tray, and very thick.
+
+  ---
+
+  Before the first heat my wife and the women of the forge set out the offerings, as they were set out in my father’s time and his father’s. We do it because a forge that has not been thanked is no place to stand all day.
+
+  The fire is lit from the last coal of the fire before, carried over in a clay pot. After that it is fed, and banked at night, and blown up again at first light, until the work is done.
+
+  We are nine at a great gong. I hold the tongs and move the bronze on the anvil. Two men work the bellows, tall wooden pipes pumped up and down. Six strike with hammers of different weights, one after another, so fast that from outside it sounds like one man with twelve arms.
+
+  ---
+
+  My tongs were my father’s, and the grip has been rewrapped in rattan nine times that I know of. The hammers we make ourselves from iron bought in the market at Surakarta, each a different weight, each with its own handle cut to the man who holds it. A man who borrows another’s hammer says so before the work begins, and the whole forge listens.
+
+  My wife feeds the nine of us three times a day from the kitchen behind the forge: rice, vegetables, and fried bean-cake, and tea so sweet that it stands on the tongue. I eat last, after the men, as the head of a forge does. A smith who eats first has a hammer that is not trusted.
+
+  We work in the late afternoon and into the evening, for the colour of the bronze is easier to read in a dim light than in the glare of noon. The forge is a shed open on three sides with a roof of thatch, and in the dry months the women hang matting from the eaves to make it dark. Charcoal comes from the forest villages to the east, in baskets on carts.
+
+  The cake is heated until it is the colour of a ripe papaya, struck until it darkens, and heated again, and at each heat it spreads a little wider. Struck too cold, this bronze cracks. So I watch the colour, and the men watch me, and nobody strikes after I lift my hand.
+
+  On the third day a young striker, Karto, struck a little early. He is strong and eager and eighteen, and the bronze showed it at once as a small dark ridge across the cake. I did not speak. I lifted my hand, and the forge stopped, and Karto carried water for two days, which is the proper correction, and he has not struck early since.
+
+  On the ninth night the cake cracked, from the rim halfway to the middle, with a sound like a pot dropped in another house. Every man stopped. Nobody spoke. A cracked gong cannot be mended. It can only be broken up and melted, and the days spent on it are spent.
+
+  My lord’s steward came again on the evening after the crack, and sat on the bench by the wall for an hour without a word. He watched the men and the fire, and when he rose he left a basket of rice and a goat, and said that my lord would hear of it from him, in the right words. I have not asked what the right words were.
+
+  In the morning we broke it with the heavy hammers, melted it with new tin, and poured a second cake. My lord’s steward came to ask why the gong was late, and I showed him the pieces. He did not ask again. The second cake was the better bronze, because we knew more.
+
+  ---
+
+  There are other forges in Wirun, and in the weeks of a great gong none of their smiths comes to ours. It is understood. They send boys with bread, who stand at the edge of the yard and go home to say what they saw. The old smith at the forge by the well sent word that he had heard the cake crack from his own roof and wished me a better second.
+
+  My son, who is twelve, carries water and sweeps the scale from the floor. He is not allowed to strike, and he has told his mother that I do not know what I am missing. She told him that I do, and that is why. In three years he will hold the small hammer, and in ten, if the work is good, the tongs.
+
+  When the cake was wide enough we raised the boss, striking the bronze from inside over a hollow, heat after heat, until the middle rose like bread under a cloth. Then the rim is bent down all about the edge, a little at each heat, until the gong is a deep dish as wide as a man’s outstretched arms.
+
+  At the last heat the gong is plunged whole into the water trough, and the steam goes up through the roof with a noise heard at the end of the village. That makes it tough. Cooled slowly, this bronze is brittle; quenched, it will bear being struck for a lifetime.
+
+  Then the sound must be found. The gong is hung and struck, and I listen, and the men hammer it cold, here on the shoulder, there near the boss, until it agrees with the rest of my lord’s set, which went from this forge last year. How I listen I will not write. It is not a thing that writes.
+
+  ---
+
+  Last year a trader of Surakarta showed my lord a gong made in a foundry across the sea, bright and cheap, poured in a mould and sold by the dozen. My lord struck it once and sent it away. He said it sounded as a gong would if one described it to a man who had not heard one. I was not there. His steward told me, and I have repeated it to the nine.
+
+  The scraping and polishing took four days more: thirty-one days in all, with the cracked cake. My lord asked for it in twenty. He will forgive me, because he will strike it for longer than either of us has days.
+
+  On the last morning two men carried it out of the village on a bamboo pole across their shoulders, the gong hanging between them in a sling of rattan, swinging a little as they walked. Every child in Wirun followed it to the road, and the dogs farther.
+
+  The forge is quiet now, the men are asleep, and my arms are still beating. My lord’s players will strike the great gong seldom, as a great gong is struck, and it will sound then as it sounds today in the cool of the shed, for a hundred years, if nobody hurries it.

@@ -1,0 +1,83 @@
+schema: 2
+id: reports-of-the-dream-chamber-1
+kind: book
+status: draft
+title: "Reports of Cases Heard in the Dream Chamber of the District Court at The Hague, Part I: Of Dreams Offered in Alibi"
+title_original: "Uitspraken van de Droomkamer der Rechtbank ’s-Gravenhage"
+spine: "DROOMKAMER"
+author: "the Reporters of the Dream Chamber"
+date: { year: 2164, display: "The Hague, 2164" }
+
+stratum: 3
+divergence: { year: 2049, point: "Dreams are admitted as evidence before the courts at The Hague, and the counting of other worlds becomes a licensed science." }
+class: 1
+division: 50
+mark: DRE
+form: q
+
+language: dutch
+physical:
+  dimensions_cm: [28, 21, 2.2]
+  mass_kg: 0.9
+  binding: "the first of three quartos in grown leather the deep orange of a brick that has been rained on, the boards faintly warm to the hand, the court’s lion blind-stamped on each front; DROOMKAMER in black on the spine, and the volume number (1.1 to 1.20) in arabic on a small plate at the head of the spine"
+  cover: "A heavy quarto in smooth grown leather the deep, wet orange of brick after rain, darker in a few soft patches as if the rain had only just stopped. It is faintly warm under the palm, like a wall that has had the sun on it. Blind-stamped in the centre of the front board, the lion of the court, rampant, with a sword. DROOMKAMER in plain black capitals across the spine."
+  condition: sound
+  colour: "burnt orange"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: reports-of-the-dream-chamber, index: 1, of: 3 }
+room: dream-gallery
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  *Reports of Cases Heard in the Dream Chamber of the District Court at The Hague. First Part: Of Dreams Offered in Alibi. Collected by the Reporters of the Chamber from its rolls, with headnotes, for the use of the bar, the recorders and the public. The Hague, 2164.*
+
+  The taking of a dream is governed by the Chamber’s Standing Order, which the Reporters give first, since every case turns on it. A dream is sworn the morning after it was dreamt, before a licensed recorder. It is told once. It is never improved. A dream that fails any of the three is not heard, however good it is.
+
+  The recorder is licensed by the Court after three years’ training, and certifies each dream as taken. A recorder takes a dream down as it is told, with its gaps and its false starts, and may ask the dreamer one question only, which is: is there more? A recorder who tidies a dream has spoiled it, and the certificate falls with it.
+
+  ---
+
+  The Chamber’s oldest rule is that a dream belongs to its dreamer alone. No one may tell the Chamber what another person dreamt, and no one may be made to dream for the Court. What a husband says his wife dreamt is hearsay, and refused, and the wife may come and swear her own.
+
+  *Headnote to the whole Part.* A dream, properly taken, may prove two things: that the dreamer slept, and that the dreamer believed what the dream shows. It may not prove that what it shows happened. Nearly every case below is an argument about where that line runs, and nearly every one is lost by the party who forgot it.
+
+  *The Municipality v. Veldkamp (2161).* The accused was charged under the by-law with feeding gulls on the Scheveningen pier at three in the morning. She offered a certified dream, sworn at seven, of being at home in bed, with her cat on her feet, as proof that she was asleep at the hour.
+
+  ---
+
+  The Chamber held that the dream proved she slept that night, which the Municipality did not dispute, and could not prove she slept at three, a dream having no clock in it. The light-record from the pier, however, showed a person a head taller than the accused, with no cat. The charge was dismissed. Costs to neither party.
+
+  *The Public Prosecutor v. Doornbos (2162).* Charged with a theft from a shop in the Grote Marktstraat, the accused offered a dream, well taken, of being at his mother’s in Delft that evening. Refused as an alibi. A dream of being elsewhere is not being elsewhere, as every traveller asleep on the night tram knows. Convicted, on the shop’s record.
+
+  *The Public Prosecutor v. Kalkman (2163).* Here the dream came from the other side. The accused had sworn a dream, before her arrest, in which she did the thing she was charged with. The Prosecutor offered it as an admission. The Chamber refused it: a dream may not be used against its dreamer to prove a deed. It proves only what she feared.
+
+  ---
+
+  She was acquitted on the evidence, which was thin. The Reporters note that since Kalkman every recorder warns a dreamer, before the telling, that a dream once sworn is evidence, and may be read in court. Very few dreamers stop. Most say they would rather it was taken down than kept.
+
+  *The Public Prosecutor v. Lammers (2164).* The accused asked for an adjournment of three nights, that he might dream an alibi. Refused. The Chamber does not wait for a dream, and a dream that is asked for is not a dream but a wish, and wishes are heard in the Civil Chamber, upstairs, where they are mostly called claims.
+
+  *The Public Prosecutor v. Wijnands (2164).* Charged with being on the water-meadows of Zoetermeer after the closing of the park, the accused offered two certificates in alibi, each taken by a different licensed recorder, each describing the same evening at home. The first was sworn before eight and the second after nine, and the two recorders differed over whether the cat had been black. The Chamber held that a dream sworn twice is told twice, and the Standing Order says once. Neither was heard.
+
+  *In re Spijker, a recorder (2163).* A recorder who had taken a dream of a pier at night was found to have written in the certificate the moon, where the dreamer had said a moon, and was asked why. He said the second read better. The certificate fell, the dream was not heard, and the recorder was struck from the roll for a year. The Reporters give the case for its headnote only: a recorder may ask is there more, and which moon is not that question.
+
+  *The Public Prosecutor v. Tiemens (2162).* A night-watchman of the Binckhorst, charged with sleeping at his post, swore a dream of walking his rounds with the lantern, awake and attentive, to the very gate. The Prosecutor said he could not have been awake and dreaming. The Chamber agreed, and observed that a dream of being awake is the best evidence a man can give that he slept, which was the charge. He was fined a day’s pay, and took it well.
+
+  *In the matter of Oosting, a minor (2163).* A girl of nine, brought as a witness for her father, offered her own dream of him at home in the kitchen on the evening in question. The Chamber took it, since the dream was hers to swear, and held that it proved she believed her father was at home, which nobody disputed, and could not prove he was. A child’s dream, the Chamber added, is to be taken with a guardian present. The father’s alibi was found in the ferry roll.
+
+  *The Municipality v. Lenaerts (2161).* A man charged with riding the night tram from Scheveningen without a ticket offered a dream, taken the morning after, of having paid. Refused: a dream of paying is not paying. The conductor’s roll, however, showed a ticket punched for him at the right stop, and he was found to have paid, in his sleep, as the Reporters put it, with a coin he had no memory of giving. Costs to the Tram Company.
+
+  *The Public Prosecutor v. Brinkman (2164).* Charged with a theft from a warehouse on the Laan van Meerdervoort, the accused offered no dream, having none: he had not dreamt in eleven years, he said, and asked that this be taken in his favour. Refused. The Chamber does not hear the absence of a dream, which proves only that a man slept or that he did not. He was acquitted for want of a witness, and the Reporters have never decided whether to be glad for him.
+
+  *Of the hour.* Since Veldkamp the Chamber has asked each recorder to enter on the certificate the minute of the dreamer’s waking, taken from the clock in the recorder’s own hall, since a dream cannot supply a time for itself. The certificate then shows when the dreamer woke, which is not when the dream was had, and the Chamber has been careful to say so. Dreamers have been seen standing at their windows at dawn, waiting to be recorded.
+
+  *Of the fees.* A dream is taken for a fixed fee, which does not rise with the length of the dream, and it may not be taken on credit, since a dream on credit is not taken the morning after. The fee is remitted for any dreamer who cannot pay it, and many cannot. The recorders’ rolls show that a third of all dreams sworn in these years were sworn free, and that these are on the whole the shortest. The Reporters make no inference from this, and invite none.
+
+  *The Reporters’ note on this Part.* In the years these reports cover, no dream in alibi has acquitted anyone by itself, and none has convicted anyone at all. The Chamber has said many times what a dream may prove. It has never yet held a dream to prove a deed, and the Reporters hope not to live to report it.
+
+variants:
+  - paragraph: 7
+    text: "The Chamber held that the dream proved she slept that night, which the Municipality did not dispute, and could not prove she slept at three, a dream having no clock in it. The light-record from the pier, however, showed a person a head taller than the accused, with no cat. The charge was dismissed. Costs to the Municipality."

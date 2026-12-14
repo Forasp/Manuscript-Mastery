@@ -1,0 +1,70 @@
+schema: 2
+id: the-leaf-tablets-of-vindolanda-2
+kind: book
+status: draft
+title: "The Leaf-Tablets of Vindolanda, Part II: Reports and Requests of the Cohort"
+spine: "VINDOLANDA"
+author: "the household and garrison of the commandant’s house at Vindolanda"
+date: { year: 111, display: "Vindolanda, c. 111 CE", approx: true }
+
+stratum: 0
+class: 9
+division: 47
+mark: VIN
+form: t
+
+language: latin
+physical:
+  dimensions_cm: [9, 20, 2]
+  mass_kg: 0.08
+  binding: "none: twenty packets of leaf-tablets, each a few thin slivers of pale birch and alder wood the size of a postcard, written in ink in Roman cursive, scored down the middle and folded in two with the address on the outside; the reports in a clerk’s even hand, the requests in several worse ones, and the prefect’s answers squeezed in below them; for art each packet lies in a small bag of soft leather, its mouth folded over and pinned, and is tagged VINDOLANDA, the volume numeral (II.1 to II.20) written on the outside leaf"
+  cover: "A little packet of wafer-thin pale wooden leaves, folded once down a scored line, their edges darkened by thumbs. The outside leaf carries a column of neat clerk’s writing in brown-black ink, and beneath it, crowded into the last finger’s width of wood, three or four words in a bigger, impatient hand. The packet sits in the mouth of a small bag of soft leather, and a scrap of bark is pinned to the bag with a word on it."
+  condition: worn
+  colour: "tan"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+set: { id: the-leaf-tablets-of-vindolanda, index: 2, of: 3 }
+room: tablet-vault
+tells: [imprint-checks]
+
+text: |
+  Report of the First Cohort of Tungrians at Vindolanda, the fifth day before the Kalends of May. All told, four hundred and ninety. Away with the governor’s guard, forty-six; at Coria, sixty-three; at the quarry for the bath-house stone, twenty; with the wagons on the road to Cataractonium, fifteen. Sick, eight. Kicked by the same mule, three. Present and fit, three hundred and thirty-five.
+
+  *Below, in the prefect’s hand.* Which mule? Sell it to Coria. Paetus, of the century of Arrius, to his prefect, greeting. My sister is married at Luguvalium at the Ides. I have not seen her since we left Tungria. Give me four days and I will walk both ways, and bring you a cheese of her making, which is better than any at Coria.
+
+  *On the same leaf.* Granted, four days. Bring the cheese. Pudens. Sennius the smith to the prefect, greeting. For the new granary roof: large nails, four thousand; small nails, as many as can be had; and a wagon to fetch them, since the last wagon from Cataractonium brought the hospital’s nails and not ours, and the hospital has more nails than it can use.
+
+  The clerk of the cohort to the prefect. The leaves for the month’s reports are two sheets short, and the clerk who cuts them says the alder has not been felled. I have written the Kalends report small and on both sides of one leaf, which makes it hard to read, and I ask that the prefect read it in the good light by the window. I also ask for new styluses. The old ones have gone to the children of the fort, who use them for other things.
+
+  The road party to the prefect. The road east of the burn has sunk again where the bog comes under it. We have laid brushwood and stone, and it sinks into the brushwood. We need gravel, wagons to bring it, and twenty more men for a month, or a different bog. The Coria carts are going round by the hill and complaining.
+
+  *In the prefect’s hand.* Gravel from the quarry; two wagons; the twenty from the quarry party when the bath-house stone is in. No different bog is available. Pudens. The surgeon to the prefect, greeting. The sick are getting no better in a room with its door to the north. I ask for the store-room beside the bath-house furnace, which is warm, and for linen, honey and vinegar.
+
+  The surgeon again, below. I ask also that the hens be moved out of the store-room, which I am told is a matter for the prefect. *Below that, in the prefect’s hand:* The store-room is yours. The hens are a matter for my wife. Pudens.
+
+  *Below, in a woman’s hand, on the back of the same leaf.* The hens have been moved from the store-room. They are in the loft of the bath-house, which is warm, and the bath-house has not been told. I will move them again when the bath-house complains. Fabia.
+
+  The carpenter of the cohort to the prefect. The beams for the granary roof are oak and sound, cut from the wood across the burn, and wait on the hill. I ask for two wagons to carry them, and for the men of the road party for one day to raise them, since a roof cannot be raised by the carpenter alone, whatever the smith says. The carpenter does not need the smith’s opinion. He needs the wagons.
+
+  The granary steward to the prefect. In the granary at the Kalends of June: wheat, two thousand measures; barley for the horses and the brewer, nine hundred; beans, sixty. The rats have had their share, which I did not count. I ask for a cat, or two, from Coria, where they say the cats are good. The hens are here now. I did not ask for the hens.
+
+  Report of the cohort, the Ides of August. All told, four hundred and eighty-nine. Away with the governor’s guard, forty-six; at Coria, fifty-two; on the road with the gravel, twenty; with the wagons, eighteen. Sick, four. On leave, three. Present and fit, three hundred and forty-six. No man has been kicked by a mule this month, and the prefect may take this as the mule’s doing, since it is at Coria.
+
+  Report of the cohort, the third day before the Nones of October. All told, four hundred and eighty-four. Away with the governor’s guard, forty-six; at Coria, thirty; on the road with the gravel, twenty; on leave, five. Sick, two. Present and fit, three hundred and eighty-one. The mule is at Coria.
+
+  *To the prefect, from the commander at Coria.* The mule which you ordered me to buy, I have bought, and it has kicked two of my men in as many days. I tried to sell it on. Nobody would buy it, and the smith of Coria said that he would shoe it for nothing, if it were not for his knees. I send it back with a man to lead it, and ask for my money. The man asks to be returned to me in good order.
+
+  *On the same leaf, in the prefect’s hand.* The mule is received, and the money is returned from the cohort’s chest. It is a good mule. It is put in the stable with the horse of the decurion, who was asked, and said nothing, which is his way of consenting. The man who led it goes back tomorrow. Pudens.
+
+  The men of the century of Arrius to their prefect. The boots that came from Cataractonium were made for some smaller people in some drier province. Several of us have two left boots. We ask that the boots be sent back, and the bootmaker sent for, and that until he comes we be excused the road party, which is wet.
+
+  *In the prefect’s hand.* Sent back. The bootmaker is sent for. Until he comes, the men with two left boots will go on the road party, where nobody will notice what they have on their feet, since it will be under the bog. Pudens.
+
+  The bath-house stoker to the prefect. The furnace was lit for the winter at the Kalends, with kindling and the coal from the outcrop by the burn, and it burns well, and will go on burning well while the coal lasts. I ask for two more carts of coal before the snow. Report: the bath is hot.
+
+  The keeper of the bath-house to the prefect. The bath is hot, as the stoker says, but it is also brown, since the burn is high after the rain and carries the peat of the moor with it. The men do not mind. The wife of the centurion Arrius has asked whether the colour can be arranged, and I have said that it can be arranged by not looking.
+
+  *In the prefect’s hand.* Coal granted, two carts, from the outcrop by the burn; the stoker to dig it himself with two men of the road party, who will not mind, since it is dry. The bath is the colour of the burn, and the burn is the colour of the moor, and the moor is the colour of Britain. Tell the wife of Arrius that I should like to arrange it myself. Pudens.
+
+  Paetus, of the century of Arrius, to his prefect, greeting. I am back, and I was back before the wagons, as I said. My sister is married and happy and sends the cheese, which the centurion has been told about and wishes to see. The road to Luguvalium is worse than ours. I did not think there was a worse one, and I am glad to report it.

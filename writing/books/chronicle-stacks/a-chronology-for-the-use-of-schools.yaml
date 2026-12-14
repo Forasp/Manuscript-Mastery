@@ -1,0 +1,118 @@
+schema: 2
+id: a-chronology-for-the-use-of-schools
+kind: book
+status: draft
+title: "A Chronology of the World, for the Use of Schools, by Question and Answer"
+spine: "DALGLEISH · CHRONOLOGY"
+author: "Mrs Agnes Dalgleish, mistress of a school for young ladies, George Street"
+date: { year: 1824, display: "Edinburgh, 1824" }
+
+stratum: 0
+class: 9
+division: 0
+mark: DAL
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [15, 9.5, 1.2]
+  mass_kg: 0.12
+  binding: "each part a small duodecimo-sized book in green roan-backed boards, much thumbed, a pupil’s name scratched out on each pastedown; DALGLEISH · CHRONOLOGY in gilt on the spine, and the part numeral in roman on a small gilt-ruled plate at its head"
+  cover: "Small, square-shouldered boards covered in drab green paper, rubbed grey where a hand has held them every morning for a school year, with a green roan back and tips. The front is printed in a neat black border: A CHRONOLOGY, by question and answer, for the use of schools. On the inside of the front board a pupil has written her name in a careful round hand, and someone has scratched it out so thoroughly the paper has torn. DALGLEISH · CHRONOLOGY in gilt on the spine, and a small plate at the head with the part numeral."
+  condition: worn
+  colour: "drab green"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: chronicle-stacks
+tells: [imprint-checks]
+
+text: |
+  **To Parents and Teachers.** The questions in this little book are mine. The answers are the historians’, who do not always agree, and where they differ I have given both, and the pupil should learn both. A young lady who knows that a date is disputed knows more history than one who does not, and is less easily imposed upon. — A. D., George Street, January 1824.
+
+  **Part the First. Of Ancient Times.**
+  Q. In what year was Rome founded? A. In the year 753 before Christ.
+  Q. By whom? A. By Romulus, according to the Romans.
+  Q. And according to others? A. According to the more careful historians, by somebody.
+  Q. What must the pupil say? A. Romulus, 753.
+
+  Q. When was the battle of Marathon fought? A. In the year 490 before Christ.
+  Q. How many Persians fell? A. Six thousand four hundred, according to Herodotus.
+  Q. And how many Athenians? A. One hundred and ninety-two, according to the same.
+  Q. Has any Persian historian given the numbers? A. None that has come down to us. The pupil may draw her own conclusion, but not in writing.
+
+  Q. When did Troy fall? A. In the year 1184 before Christ, according to Eratosthenes.
+  Q. Who was there? A. Achilles, Hector and the Greeks, according to Homer.
+  Q. Did Homer give the year? A. He did not. He was a poet and had a better trade.
+  Q. How, then, is the year known? A. By reckoning back from the Olympiads, which were numbered long afterwards by persons who were guessing at the kings of Sparta in between.
+
+  Q. When did Alexander die? A. At Babylon, in the year 323 before Christ, at the age of thirty-two.
+  Q. Of what? A. Of a fever, according to some; of a cup of wine, according to others; of poison, according to those who like a history to have a villain.
+  Q. What must the pupil say? A. The fever, which belongs to no party.
+  Q. When was Caesar slain? A. On the Ides of March, in the year 44 before Christ, in the Senate-house at Rome.
+  Q. By how many? A. By more than sixty conspirators and twenty-three wounds, according to Suetonius, who was not there, and who is the only person who counted.
+
+  ---
+
+  **Part the Second. Of the Middle Ages.**
+  Q. When was Charlemagne crowned Emperor? A. On Christmas Day, in the year 800.
+  Q. When was the battle of Hastings? A. On the 14th of October, 1066.
+  Q. Who won it? A. William, Duke of Normandy.
+  Q. Is this disputed? A. Not by the English historians, who are descended from both sides and prefer not to choose.
+
+  Q. When was the Great Charter granted? A. In 1215, at Runnymede, by King John.
+  Q. Did the King sign it? A. He sealed it. The pupil who says *signed* will be corrected, and should not mind.
+  Q. Did he keep it? A. Not for long, according to all the historians, who for once agree.
+
+  Q. In what year was the battle of Bannockburn? A. In 1314.
+  Q. Who won it? A. The Scots, according to the Scots historians.
+  Q. And according to the English? A. The English historians are of opinion that it rained.
+  Q. What must the pupil say in an examination? A. 1314.
+  Q. And Flodden? A. 1513, and the Scots historians are of opinion that the King was ill advised.
+
+  Q. When was the battle of Crécy? A. On the 26th of August, 1346.
+  Q. Who won it? A. The English, according to the English, and according to the French also, who have written about it at greater length.
+  Q. When did the Black Death reach England? A. In the summer of 1348.
+  Q. How many died? A. A third of the people, according to some historians; a half, according to others; and the rest, according to the parish clerks, who were among the first.
+  Q. Is the pupil to be alarmed? A. No. It is a long while ago, and the date is not in dispute, which is something.
+
+  Q. When was the battle of Agincourt? A. On St Crispin’s Day, the 25th of October, 1415.
+  Q. How many Frenchmen fell? A. Ten thousand, according to the English; a good many fewer, according to the French, who were counting differently.
+  Q. When did Constantinople fall to the Turks? A. On the 29th of May, 1453.
+  Q. Why is the date in every schoolbook? A. Because the Greek scholars who fled from it brought their books into Italy, and a young lady who learns her Latin is in their debt.
+
+  ---
+
+  **Part the Third. Of Modern Times.**
+  Q. When was printing invented? A. About the year 1440: at Mentz, by Gutenberg, according to the Germans; at Haarlem, by Coster, according to the Dutch.
+  Q. What must the pupil say? A. About 1440, and that it was a great blessing to both nations.
+  Q. When did Columbus reach the New World? A. In 1492.
+  Q. Was it new? A. Not to the people who lived in it.
+
+  Q. When did Luther nail his theses to the church door at Wittenberg? A. On the 31st of October, 1517, according to the Lutherans.
+  Q. And according to others? A. According to others, he posted them to the Archbishop, and the nail was added later by a historian who thought the story wanted one.
+  Q. Must the pupil say *nail*? A. In Edinburgh, she must.
+  Q. When was the Armada? A. In 1588.
+  Q. Who defeated it? A. The English fleet, according to the English; the weather, according to the Spaniards; and Providence, according to both, when they were being civil.
+
+  Q. When were the Crowns of England and Scotland united? A. In 1603. Q. And the Parliaments? A. In 1707.
+  Q. Was it a happy event? A. The historians of both kingdoms say so, now.
+  Q. When was the battle of Waterloo? A. On the 18th of June, 1815.
+  Q. Who won it? A. The Duke of Wellington, according to the English; Marshal Blücher, according to the Prussians; and the Scots Greys, according to Edinburgh.
+
+  Q. When was King Charles the First beheaded? A. On the 30th of January, 1649, before his own banqueting-house at Whitehall.
+  Q. Is the date disputed? A. Not the date. The pupil will find that opinion upon the deed has been changing, slowly, ever since.
+  Q. When was the Great Fire of London? A. In September, 1666.
+  Q. How many perished? A. Six, according to the earliest accounts, and a great many more, according to those who have since reflected that the poor were not counted.
+
+  Q. When was the Bastille taken? A. On the 14th of July, 1789, by the people of Paris.
+  Q. How many prisoners were found in it? A. Seven.
+  Q. Was that a large number? A. It was a very small number to have caused so large an event, and the pupil is invited to reflect upon it.
+  Q. When was the battle of Trafalgar? A. On the 21st of October, 1805, when Lord Nelson fell.
+  Q. Who won it? A. The fleet of Lord Nelson, who was killed, and of Admiral Collingwood, who was not, and who is therefore less often painted.
+
+  Q. What is the use of chronology? A. That events may be kept in their order, and not run into one another like a wet sum on a slate.
+  Q. And if the historians cannot agree upon a date? A. Then the pupil must learn both, and keep them apart, and wait.
+  Q. For what? A. For a better historian, who may be herself.
+  *Part the Fourth, Of the Present Reign, is in preparation.*

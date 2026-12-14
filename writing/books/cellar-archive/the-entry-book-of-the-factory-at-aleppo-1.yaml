@@ -1,0 +1,77 @@
+schema: 2
+id: the-entry-book-of-the-factory-at-aleppo-1
+kind: book
+status: draft
+title: "The Entry-Book of the English Factory at Aleppo, Part I: 1621, the Caravans from Basra"
+spine: "ALEPPO"
+author: "Edmund Okey, chancellor of the English factory at Aleppo"
+date: { year: 1621, display: "Aleppo, 1621" }
+
+stratum: 0
+class: 0
+division: 80
+mark: OKE
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [20, 14, 2.5]
+  mass_kg: 0.42
+  binding: "an octavo in tan goatskin from the Aleppo suq, soft and lightly polished, with a fore-edge flap and a looped strap of plaited brown leather; the leaves of thick cream Levant paper, ruled in three columns for the date, the entry and the bales; ALEPPO in gilt on the spine, and the volume numeral (I.1 to I.18) in roman on a small plate at the head of the spine"
+  cover: "A soft tan goatskin book, polished by handling to a dull shine at the corners, its flap folded over the fore-edge and held by a loop of plaited brown leather passed over a little leather button. No title on the front; only a small blind-stamped rosette of the suq’s binders at the centre. ALEPPO in gilt on the spine. Inside, the thick cream leaves are ruled in three columns, and the bale counts stand in a neat line down the right."
+  condition: sound
+  colour: "tan"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-entry-book-of-the-factory-at-aleppo, index: 1, of: 3 }
+room: cellar-archive
+tells: [imprint-checks]
+
+text: |
+  *The Entry-Book of the Factory of the English Nation at Aleppo, written by Edmund Okey, chancellor to the Consul and to the Company’s factors here, for the year 1621.* Herein are entered the caravans, the bales, the ships and the letters of the factory by their dates, and so much of the business of the khan as can be written down without starting it again.
+
+  The 4th of January. Sold to Khwaja Bedros the Armenian, of the cloth come out by the *Patience*: broadcloths, thirty, in reds and violets; kerseys, sixty. He found fault with every colour but the one he bought most of. Paid half in ready money, half against silk at the coming of the Basra caravan. Mr Rudgeley thinks the Khwaja had the best of us. Mr Rudgeley always thinks so.
+
+  The 20th of January. Entered, a letter from our principals in London of the 2nd of October last: that the indigo of last year came home damp in two bales; that galls are to be bought before mohair this season; and that the cloth now sent is the best ever made in Suffolk. The factors read this last part aloud to one another at supper, several times.
+
+  The 28th of January. Four days of rain, which in Aleppo is an event, and the roofs of the khan tried. The rooms on the Venetian side leaked, and ours did not, Mr Ashwin crediting the new tiling I had put on in the autumn. The Venetian consul has sent to ask who tiled it. He was told it was a man of the town, who was paid in the ordinary way, and is not at present available.
+
+  ---
+
+  The 9th of February. The Consul to the pasha’s divan, with the dragoman and Mr Ashwin, on the new impost upon cloth at the customs-house. Coffee given, and sherbet, and a great deal of civility, and nothing settled. The Consul says that in Aleppo nothing is settled the first time, and that this is the custom of the country, and also of the Consul.
+
+  Of the Consul’s table. It is kept on Fridays, for the factors and such of the French and Venetians as are in the khan, and the wine for it comes from Cyprus by the road of Iskenderun, in skins, and is kept in the cellar under the stair. The Consul pays for it himself, and enters in this book that he does. The dragoman says that he is the only consul in Aleppo who does so.
+
+  The 3rd of March. Came down from the hills above Mosul, on mules, the galls: of the black galls, forty-four sacks; of the white, eighteen. Mr Ashwin opened every sack in the courtyard and bit a gall from each, as his father taught him to at Ipswich. He reports the black sound and the white merely white. Bought the black.
+
+  The 19th of March. Of the galls, sold on to the dyers of the town, the white at a price Mr Ashwin thought poor and the dyers thought high, and the matter was settled over coffee in the courtyard in two hours. A dyer of the street of Bab al-Nasr, an old man, bought every sack of the white and carried the sacks himself on a mule, by a road that did not go by the customs-house. We entered the sale and not the road.
+
+  The 3rd of May. Came in this day the great caravan from Basra, four thousand camels, they say, though the factors counted only the ones carrying our silk: of the Persian silk, ninety-six bales, to the account of our principals in London. The camel-men asked for coffee. They had it.
+
+  The 5th of May. The caravan unloaded in the court of the khan: the bales counted off the camels in the presence of the customs-clerk, who wrote in Arabic and in Turkish, and of myself, who wrote in English, and the three tallies agreed to a bale. The customs-clerk, being asked how this came about, said it was an accident, and that it would not occur again.
+
+  ---
+
+  The same caravan, by Basra, brought indigo of Lahore, twenty-two bales in hides, and news: the Baghdad road quiet, the price of silk at Basra up again, and the Gilan crop the finest in memory. We are told it is the finest in memory every year. Khwaja Bedros came at evening with his silk against the January cloth, and the account between us is square.
+
+  Of the cloth. The broadcloths of the *Hind*, come up by the road of Iskenderun in the second week of June, sold at the khan: of the reds, twelve pieces, to the merchants of the Armenian quarter; of the violets, to the Persian merchants. Khwaja Bedros’s cousin, Khwaja Sarkis, bought a kersey for a coat, and was ashamed that the Khwaja had not bought two. It is a long cloth.
+
+  June. The courtyard of the khan in the heat, every nation in it: the French at the north end, the Venetians at the south, the Armenians between, all selling one another the same silk by noon. The master of the khan has had the well cleaned, and charges us for it. He charges the French also, which consoles Mr Rudgeley.
+
+  The 14th of July. Set out for Iskenderun, by the Antioch road and the pass at Beilan, the mule-train with the silk, ninety-six bales, and the indigo, twenty-two, under Mr Selly and two janissaries of the Consul’s guard. Four days to the coast. Mr Selly took a quilt against the bad air of Iskenderun, and a book of sermons against its company.
+
+  Of the household of the factory, entered at the quarter. The Consul’s kavass; the two janissaries; the cook, a Greek of the town, with his boy; the porter of the gate; and a woman who sweeps, whose name I have never learned and who is paid on the first of the month. The wages are in the factors’ account. The cook has asked to enter that the factors eat everything he sends in, which is a thing no cook in Aleppo can say of another.
+
+  ---
+
+  The 2nd of August. Entered, a letter from Mr Selly at Iskenderun, of the 28th past: the *Patience* in the road, her master sick of the air there and mending; the silk laden, every bale, and the indigo; and the master asking for lemons, which went down by the next mules, in a basket, with Mr Ashwin’s compliments and a bill.
+
+  The 19th of August. Entered, a letter from our principals in London of the 30th of May: that the galls and the mohair are to be reported on by the next ship; that the Consul’s present to the pasha, being spent, be accounted for; and that the factors are to say whether the silk of this year be better than the silk of last. The factors have answered all three questions in one letter, which I have copied twice.
+
+  October. Rumour in the suq of a sickness at Damascus. The gates are not shut. The factors stayed within the khan a week by the Consul’s wish and played at cards, and Mr Ashwin lost back to Mr Rudgeley the whole of what he had won from him in the spring. They are friends again.
+
+  November. The first rains of the winter and the courtyard of the khan swept and cleaned. The caravans from Baghdad begin to come in again, a few beasts at a time, the rumour from Damascus being not found true on this side of the mountains. Mr Rudgeley has settled his accounts for the year and is pleased with them, and has asked that his pleasure be entered, and it is.
+
+  The 30th of December. Gone home this year, by the *Patience* and the *Hind*: silk, one hundred and forty bales; indigo, twenty-two; galls, forty-four sacks. The money of it is with the factors’ accounts and not in this book, which is a book of what came and went. The courtyard is quieter in December. At night it is possible to hear the fountain.

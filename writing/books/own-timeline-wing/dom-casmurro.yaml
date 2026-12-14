@@ -1,0 +1,75 @@
+schema: 2
+id: dom-casmurro
+kind: book
+status: draft
+review: [portuguese-reader]
+title: "Dom Casmurro"
+author: "Machado de Assis"
+date: { year: 1899, display: "Rio de Janeiro: H. Garnier, 1899" }
+
+stratum: 0
+class: 8
+division: 40
+mark: MAC
+form: ""
+
+language: portuguese
+physical:
+  dimensions_cm: [17.5, 11, 3]
+  mass_kg: 0.4
+  binding: "a house fair copy: plain dove-grey cloth over boards, the open-hand watermark in every leaf"
+  cover: "A plain dove-grey board, unlettered but for the title stamped small and square in pewter-grey near the head: DOM CASMURRO. No ornament, no author’s name, no publisher’s device; a house copy, like every other in the wing."
+  condition: pristine
+  colour: "dove grey"
+
+length: excerpt
+yield: { read: 2, shelve: 1 }
+room: own-timeline-wing
+tells: [imprint-checks]
+source:
+  edition: "Machado de Assis, Dom Casmurro, first edition, Rio de Janeiro: H. Garnier, Livreiro-Editor, 1899, chapter II, 'Do livro', and, newly translated, parts of chapters III ('A denuncia'), IV ('Um dever amarissimo!'), V ('O aggregado'), VI ('Tio Cosme'), VII ('D. Gloria'), VIII ('É tempo!') and IX ('A opera'). Text from Project Gutenberg #55752 (made from Biblioteca Nacional images of this edition; its title page matches), checked against the USP Brasiliana scan of the 1899 edition"
+  url: "https://digital.bbm.usp.br/handle/bbm/4828"
+  licence: public-domain
+  translator: "new"
+
+text: |
+  # II. Of the Book.
+
+  Now that I have explained the title, I move on to writing the book. Before that, however, let us state the reasons that put the pen in my hand.
+
+  I live alone, with one servant. The house I live in is my own; I had it built on purpose, moved by a wish so private that I am ashamed to put it in print, but there it is. One day, a good many years ago, it came into my head to reproduce in Engenho Novo the house where I grew up in the old Rua de Matacavallos, giving it the same look and arrangement as that other one, which has disappeared. Builder and painter understood the directions I gave them well: it is the same two-storey house, three windows across the front, a veranda at the back, the same alcoves and rooms. In the principal room the painting of the ceiling and walls is more or less the same, garlands of small flowers and large birds holding them in their beaks, at intervals. In the four corners of the ceiling, the figures of the seasons, and in the middle of the walls the medallions of Caesar, Augustus, Nero and Massinissa, with their names underneath... I cannot make out the reason for such personages. […] The rest is likewise similar and alike. I have a little plot of ground, flowers, vegetables, a casuarina, a well and a washing-place. I use old crockery and old furniture. In short, now, as before, there is here the same contrast between the inner life, which is quiet, and the outer, which is noisy.
+
+  My evident aim was to tie together the two ends of life, and to restore adolescence in old age. Well, sir, I did not manage to put back together what was, nor what I was. In everything, if the face is the same, the expression is different. If only the others were missing, so be it; a man consoles himself, more or less, for the people he loses; but I myself am missing, and this gap is everything. What is here is, to make a poor comparison, like the dye one puts on the beard and hair, which keeps only the outward appearance, as they say in autopsies; the inside will not take the dye. A certificate giving me twenty years of age might deceive strangers, like all forged documents, but not me. The friends I have left are of recent date; all the old ones have gone off to study the geology of the churchyards. As for my women friends, some date back fifteen years, others less, and nearly all of them believe in youth. Two or three could make others believe in it, but the language they speak often obliges one to consult the dictionaries, and so much consulting is tiring.
+
+  […]
+
+  Now, as everything grows tiresome, this monotony ended by wearing me out as well. I wanted a change, and it came into my head to write a book. Jurisprudence, philosophy and politics came to mind, but the strength they needed did not come with them. Then I thought of writing a *History of the Suburbs*, less dry than the memoirs of Father Luiz Gonçalves dos Santos about the city; it was a modest work, but it called for documents and dates as preliminaries, all arid and long. It was then that the busts painted on the walls began to speak to me and to tell me that, since they could not manage to rebuild the bygone times for me, I should take up the pen and tell some of them. Perhaps the telling would give me the illusion, and the shades would come flitting lightly past, as they did to the poet, not the one on the train but the one of *Faust*: *Do you come again, restless shades...?*
+
+  I was so glad of this idea that even now the pen trembles in my hand. Yes, Nero, Augustus, Massinissa, and you, great Caesar, who urge me to write my commentaries, I thank you for the advice, and I shall set down on paper the reminiscences as they come to me. In this way I shall live what I have lived, and get my hand in for some work of greater weight. Come, let us begin the evocation with a famous afternoon in November that I have never forgotten. I had many others, better, and worse, but that one has never been wiped from my mind. That is what you will understand, by reading.
+
+  **III. The Denunciation.** I was about to go into the drawing-room when I heard my name spoken, and I hid behind the door. The house was the one in the Rua de Matacavallos, the month was November; it is only the year that is rather remote, but I am not going to alter the dates of my life merely to please people who do not care for old stories; the year was 1857.
+  —Dona Glória, do you still persist in the idea of putting our Bentinho in the seminary? It is more than time, and by now there may be a difficulty.
+  —What difficulty?
+  —A great difficulty.
+  My mother wished to know what it was. José Dias, after a few moments of concentration, went to see whether anyone was in the corridor; he did not notice me; he came back, and, lowering his voice, said that the difficulty was in the house next door, the Padua people. […]
+
+  My mother blew her nose without answering. Cousin Justina, I believe, got up and went to her. A deep silence followed, during which I was on the point of entering the room, but another force, a greater one, another emotion... I could not hear the words Uncle Cosme began to say. Cousin Justina exhorted: «Cousin Glória! Cousin Glória!» José Dias excused himself: «Had I known, I should not have spoken, but I spoke out of veneration, out of esteem, out of affection, to fulfil a bitter duty, a most bitter duty...»
+
+  **IV. A Most Bitter Duty!** José Dias loved superlatives. It was a way of giving a monumental shape to ideas; where there were none, of serving to lengthen the phrases. He rose to go and fetch the backgammon, which was in the interior of the house. I pressed myself close to the wall, and saw him pass in his starched white trousers, straps, frock-coat and spring cravat. He was one of the last to wear straps in Rio de Janeiro, and perhaps in this world. He wore the trousers short so that they would fit him well and taut. The black satin cravat, with a steel hoop inside, held his neck immobile; it was then the fashion. The chintz frock-coat, a light house garment, looked on him like a coat of ceremony. He was thin, hollow, with the beginning of a bald patch; he must have been fifty-five. He rose with his usual leisurely step, not that dragging leisure of the idle but a calculated and deduced leisure, a complete syllogism, the premise before the consequence, the consequence before the conclusion. A most bitter duty!
+
+  **V. The Dependant.** He did not always go at that slow and rigid pace. He could also let himself go in gestures, was often quick and nimble in his movements, as natural in this as in the other manner. Besides, he laughed broadly when it was needed, a great laugh without desire behind it, but infectious, to such a degree that the cheeks, the teeth, the eyes, his whole face, his whole person, the whole world seemed to laugh in him. In grave moments he was gravest. He had been our dependant for many years; my father was still on the old estate at Itaguahy, and I had just been born. One day he appeared there, passing himself off as a homeopathic doctor; he carried a *Manual* and a medicine-chest. There was then an epidemic of fevers; José Dias cured the overseer and a slave woman, and would take no payment. Then my father proposed that he stay there, living on a small salary. José Dias declined, saying that it was right to carry health to the thatched house of the poor. […]
+
+  **VI. Uncle Cosme.** Uncle Cosme was fat and heavy, had short breath and sleepy eyes. One of my oldest memories was of watching him mount, every morning, the mule my mother had given him, which carried him to his office. The black man who had gone to fetch it from the stable held the bridle while he lifted his foot and set it in the stirrup; after this came a minute of rest or reflection. Then he gave a spring, the first; the body threatened to rise, but did not; second spring, same effect. At last, after some long moments, Uncle Cosme gathered all his physical and moral forces, gave a final leap from the earth, and this time fell on top of the saddle. Rarely did the mule fail to show by a gesture that it had just received the world. Uncle Cosme settled his flesh, and the mule set off at a trot.
+
+  **VII. Dona Glória.** My mother was a good creature. When her husband, Pedro de Albuquerque Santiago, died, she was thirty-one years old, and could have gone back to Itaguahy. She did not wish to; she preferred to stay near the church where my father was buried. She sold the little farm and the slaves, bought some whom she put out to earn or to hire, a dozen houses, a certain number of government bonds, and settled down in the house in Matacavallos, where she had lived the last two years of her marriage. […] Now, in that year of grace 1857, Dona Maria da Glória Fernandes Santiago was forty-two years old. She was still pretty and young, but obstinate in hiding the surplus of youth, however much nature wished to preserve her from the action of time. She lived shut up in an eternal dark dress, without ornaments, with a black shawl folded in a triangle and fastened at her breast by a cameo. Her hair, in bands, was gathered over the nape of her neck by an old tortoise-shell comb; sometimes she wore a white frilled cap. So she went about, in her flat, noiseless morocco shoes, from one side to the other, seeing to and directing all the work of the whole house, from morning till night.
+
+  **VIII. It Is Time!** But it is time to take up that November afternoon, a clear, cool afternoon, quiet as our house and the stretch of street where we lived. It was truly the beginning of my life; everything that had happened before was like the painting and dressing of the persons who had to come on stage, the lighting of the lamps, the tuning of the violins, the symphony... Now I was about to begin my opera. «Life is an opera,» an old Italian tenor who lived and died here used to say to me... And one day he explained the definition to me in such a way that he made me believe in it. Perhaps it is worth giving; it is only one chapter.
+
+  **IX. The Opera.** He no longer had a voice, but stubbornly said he had one. «It is disuse that does me harm,» he would add. Whenever a new company arrived from Europe, he went to the impresario and laid before him all the injustices of earth and heaven; the impresario committed one more, and he went out crying against iniquity. He still wore the moustaches of his roles. When he walked, old as he was, he seemed to be courting a princess of Babylon. Sometimes he hummed, without opening his mouth, some passage even older than himself, or as old; voices muffled like that are always possible. He came here to dine with me now and again. One night, after a great deal of Chianti, he repeated his usual definition, and when I said that life might as well be an opera as a sea voyage or a battle, he shook his head and replied:
+  —Life is an opera, and a grand opera. The tenor and the baritone fight for the soprano, in the presence of the bass and the supporting singers, when it is not the soprano and the contralto who fight for the tenor, in the presence of the same bass and the same supporting singers. There are numerous choruses, many ballets, and the orchestration is excellent...
+
+  God is the poet. The music is Satan's, a young maestro of great future, who learned in the conservatory of heaven. A rival of Michael, Raphael and Gabriel, he could not bear the precedence they had in the distribution of the prizes. It may also be that the over-sweet and mystical music of those other classmates was odious to his essentially tragic genius. He plotted a rebellion that was discovered in time, and he was expelled from the conservatory. All would have passed without more, had God not written an opera libretto, which he had put aside, deeming such a kind of recreation improper to his eternity. Satan took the manuscript with him to hell. To show that he was worth more than the others,—and perhaps to be reconciled with heaven,—he composed the score, and as soon as he had finished it took it to the Eternal Father.
+  —Lord, I have not unlearned the lessons received, he said to him. Here is the score, listen to it, amend it, have it performed, and if you find it worthy of the heights, admit me with it at your feet...
+  —No, answered the Lord, I wish to hear nothing.
+  —But, Lord...
+  —Nothing! nothing!

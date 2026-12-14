@@ -1,0 +1,156 @@
+schema: 2
+id: evening-verses-for-reading-aloud
+kind: book
+status: draft
+title: "Evening Verses, for Reading Aloud after Supper"
+spine: "EVENING"
+author: "Clemency Hart"
+date: { year: 1804, display: "London, 1804" }
+
+stratum: 4
+class: 8
+division: 20
+mark: HAR
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [15, 9.5, 1]
+  mass_kg: 0.13
+  binding: "a small book of verse in the regulation dark blue cloth with a gilt rule round the boards and the edges gilt; the brass compass-rose let into the front board with its west-south-west point picked out; EVENING in gilt on the spine; the spine faintly magnetic; the part number in arabic on a small plate at the head of the spine"
+  cover: "A pretty little book of verse in dark blue cloth, a thin gilt rule running round the boards and the page-edges gilt, a little dulled by supper-table fingers. A brass compass-rose is let into the front board, its west-south-west point picked out bright. EVENING in gilt on the spine, where iron filings cling in a fine fern."
+  condition: sound
+  colour: "dark blue"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: possesses
+    trigger: carry
+    ends: counter:quell
+    note: "It would like you to sit by the lamp and be calm. Quelled, it is a book of verses."
+yield: { read: 2, shelve: 1 }
+room: lodestone-stack
+tells: [possesses]
+
+text: |
+  **EVENING VERSES**, *for reading aloud after supper.*
+
+  Look at the lamp. It does not flicker.
+  Do not flicker either.
+
+  Fold your hands. The garden folds
+  its leaves, as it is told.
+
+  The daisies nod. So should you.
+  Slower now. That will do.
+
+  The river goes below the town
+  unhurried. Lay your voices down.
+
+  The coals keep to their place.
+  Keep yours, with a quiet face.
+
+  The street grows quiet, house by house.
+  Be quiet too. Hush the house.
+
+  The plates are dried and on the rack.
+  Dry your thoughts, and set them back.
+
+  Pass the book along the row,
+  and let your voices all go slow.
+
+  Were you sad at supper? See:
+  you are not now. Nor need you be.
+
+  Bar the shutters without a sound.
+  Be calm. So is the room around.
+
+  There. You are calm, the room is too.
+  The verses thank you, as they do.
+
+  *The Kettle.*
+  Watch the kettle. Let it be.
+  Pour the water. Pour for three.
+  Warm your hands around the cup.
+  Drink it slowly. Drink it up.
+  Wash the cup, and dry it well,
+  and hang it where the others dwell.
+  Set the kettle on the hob.
+  Thank it for its quiet job.
+
+  *The Cat.*
+  The cat is on the window-seat.
+  Do not move her. Mind your feet.
+  She is washing, paw by paw.
+  Do as she does. Nothing more.
+  Watch her. She is warm, and you
+  are warm. She knows it. So do you.
+
+  *The Stair.*
+  Count the stairs, and count them slow.
+  Fourteen up, and up you go.
+  Take the rail. Be glad of it.
+  Put your foot where feet should fit.
+  Do not hurry on the stair.
+  Everything you need is there.
+
+  *The Bread.*
+  Break the bread and pass it round.
+  Take your share. Make little sound.
+  Butter thin, and salt not much.
+  Eat it with a gentle touch.
+  Thank the hands that made it so.
+  Thank them now. Then let them go.
+
+  *The Clock.*
+  The clock is on the mantel-shelf.
+  It tells the time. Tell yourself.
+  Seven. Eight. And nine is next.
+  Be not troubled, nor perplexed.
+  The hour is kept by someone else.
+  Hold your hands, and hold yourselves.
+  Wind it once, and wind it right.
+  It will keep the hour till night.
+
+  *The Rain.*
+  Rain is falling on the leads.
+  Let it fall. Bow down your heads.
+  The roof is sound, the walls are dry.
+  Look at them. Do not ask why.
+  The gutters carry it away.
+  Carry yours away, and stay.
+
+  *The Cloth.*
+  Fold the cloth, and fold it twice.
+  Lay it by. It looks quite nice.
+  Smooth the corner. Pat it down.
+  Now it is folded. Now sit down.
+  Everything is in its place.
+  Put the same look on your face.
+
+  *The Gate.*
+  The garden gate is on the latch.
+  Let it be. We need not watch.
+  The path is raked. The beds are neat.
+  There is nothing there to meet.
+  It is latched, and so is night.
+  Be quiet too. Be calm. All right.
+
+  *The Moon.*
+  Look at the moon above the wall.
+  It is the same moon for us all.
+  Say good evening. Say it low.
+  Then go in, and in you go.
+  Nobody stops here on the grass.
+  Come in, and let the evening pass.
+
+  *The Slippers.*
+  Set your slippers side by side.
+  Where you leave them, let them bide.
+  Boots go by the kitchen mat.
+  Be content with all of that.
+  Say good night to every chair.
+  Say it softly. They are there.
+  Fold the blanket, smooth the sheet.
+  Leave the morning at your feet.

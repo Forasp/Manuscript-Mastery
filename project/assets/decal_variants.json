@@ -1,0 +1,149 @@
+{
+ "_doc": "Decal name -> material, variant, Decal.mode (0 multiply, 1 lit paint), suggested size (x, z metres; y is the projection depth). Written by art/tools/decals.py.",
+ "decals": {
+  "soot_bloom": {
+   "material": "MM_Decals_Multiply",
+   "variant": 0,
+   "mode": 0,
+   "size_m": [
+    1.0,
+    1.4
+   ]
+  },
+  "scorch_crescent": {
+   "material": "MM_Decals_Multiply",
+   "variant": 1,
+   "mode": 0,
+   "size_m": [
+    0.6,
+    0.6
+   ]
+  },
+  "tea_ring": {
+   "material": "MM_Decals_Multiply",
+   "variant": 2,
+   "mode": 0,
+   "size_m": [
+    0.15,
+    0.15
+   ]
+  },
+  "water_tide": {
+   "material": "MM_Decals_Multiply",
+   "variant": 3,
+   "mode": 0,
+   "size_m": [
+    1.0,
+    0.5
+   ]
+  },
+  "ink_spill": {
+   "material": "MM_Decals_Multiply",
+   "variant": 4,
+   "mode": 0,
+   "size_m": [
+    0.35,
+    0.35
+   ]
+  },
+  "soot_writing_k11": {
+   "material": "MM_Decals_Multiply",
+   "variant": 5,
+   "mode": 0,
+   "size_m": [
+    1.6,
+    1.6
+   ]
+  },
+  "dust_patch": {
+   "material": "MM_Decals_Paint",
+   "variant": 0,
+   "mode": 1,
+   "size_m": [
+    1.5,
+    1.5
+   ]
+  },
+  "paste_smear": {
+   "material": "MM_Decals_Paint",
+   "variant": 1,
+   "mode": 1,
+   "size_m": [
+    0.3,
+    0.15
+   ]
+  },
+  "chalk_ward": {
+   "material": "MM_Decals_Paint",
+   "variant": 2,
+   "mode": 1,
+   "size_m": [
+    1.2,
+    1.2
+   ]
+  },
+  "salt_line": {
+   "material": "MM_Decals_Paint",
+   "variant": 3,
+   "mode": 1,
+   "size_m": [
+    1.0,
+    0.2
+   ]
+  },
+  "ash_drift": {
+   "material": "MM_Decals_Paint",
+   "variant": 4,
+   "mode": 1,
+   "size_m": [
+    1.5,
+    0.6
+   ]
+  },
+  "floor_strain": {
+   "material": "MM_Decals_Multiply",
+   "variant": 6,
+   "mode": 0,
+   "size_m": [
+    3.0,
+    3.0
+   ]
+  },
+  "snow_sill": {
+   "material": "MM_Decals_Paint",
+   "variant": 5,
+   "mode": 1,
+   "size_m": [
+    1.0,
+    0.25
+   ]
+  },
+  "frost_rime": {
+   "material": "MM_Decals_Paint",
+   "variant": 6,
+   "mode": 1,
+   "size_m": [
+    0.6,
+    0.6
+   ]
+  },
+  "filings_fern": {
+   "material": "MM_Decals_Multiply",
+   "variant": 7,
+   "mode": 0,
+   "size_m": [
+    0.4,
+    0.3
+   ]
+  },
+  "filings_door": {
+   "material": "MM_Decals_Multiply",
+   "variant": 8,
+   "mode": 0,
+   "size_m": [
+    1.6,
+    2.6
+   ]
+  }
+ }
+}

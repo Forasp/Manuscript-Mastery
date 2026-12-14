@@ -1,0 +1,90 @@
+schema: 2
+id: survey-of-the-margin
+kind: book
+status: draft
+review: [javanese-reader]
+title: "A Survey of the Margin, Room by Room, with Recommendations"
+spine: "SURVEY · SUR"
+author: "The Ninth Keeper (Hannelore Quist)"
+date: { year: null, display: "the Margin, the Ninth Keeping" }
+
+stratum: 0
+class: 0
+division: 0
+mark: SUR
+form: ""
+
+language: dutch
+physical:
+  dimensions_cm: [24, 17, 2]
+  mass_kg: 1.3
+  binding: "leaves of thin smoke-grey glass hinged at the spine with pewter-coloured tape, between covers of thicker glass edged in dull pewter; the faint printing glows cool blue; an open hand etched small in the lower margin of every leaf, and the report number etched into the pewter of the spine"
+  cover: "A slab of smoke-grey glass framed in dull pewter, uniform with the Ninth Register but thinner. Inside the glass, rows of tiny printed characters glow a faint, cool blue, set out in tidy blocks like a form filled in. Etched small and frosted in the lower corner, an open hand. The report number is etched into the pewter of the spine, and nothing else."
+  condition: sound
+  colour: "smoke grey"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: vestibule
+tells: [imprint-checks, anachronistic-material]
+
+text: |
+  *A survey of the rooms of the house at present open: their light, their furniture, their hazards, and what should be done. Printed, for legibility. In order of urgency, beginning with the worst. Each recommendation is approved in the same hand, there being no committee.*
+
+  Room: the Bindery. Light: north, adequate. Press: one, oak, improvised from a beam. Paste: wheat, on the brazier, stale. Hazards: the plough, unguarded; the stair, unlit. Recommendation: guard it. Recommendation: light it. Recommendation: a second press. Approved. By me.
+
+  Room: the Long Stair. Light: none worth the name; each landing is lit by whatever room it opens on, which varies. Hazards: treads worn hollow at the middle; a handrail that stops two landings short of the stair. Recommendation: a lamp on every landing. Recommendation: continue the handrail. Approved. Handrail: not yet.
+
+  Room: the room of the brass heavens. Light: the round skylight, and the glitter of the orrery under it, which dazzles at noon. Furniture: the orrery, on castors; an ephemeris table; a lectern; six steps up to a platform. Hazards: the third tread, which is short; the orrery, which rolls; the glitter. Recommendation: mend the tread. Recommendation: chock the wheels. Recommendation: a hat. Approved. The tread is mended, and the orrery chocked. I have a hat.
+
+  Room: the little theatre. Light: footlights, forty floats in a tin trough: a stage lit better than the house it plays to. Furniture: red plush seats in a horseshoe, two balconies, a prompt desk in the wings with a stool. Hazards: the curtain, which is heavy and falls when it chooses; the trough of oil along the stage front. Recommendation: screen the footlights. Recommendation: shorten the curtain’s cord. Approved. Screened, with a flat from the property baskets, painted HOT. It is a better label than the footlights deserve.
+
+  Room: the gallery above the hall of arrivals. Light: borrowed from the hall, which is little. Furniture: a rail, a bench, a shelf for books nobody wishes to meet. Hazards: the rail, which stands at the height of a short person’s hip. Recommendation: raise it. Approved. Raised by a hand’s breadth, which is not what I asked, and is what there was.
+
+  ---
+
+  Room: the hall of arrivals. Light: high windows, adequate until dusk; a desk lamp. Furniture: desk, sound; card drawers, sound; coat stand, unused. Hazards: the Drop, which empties at all hours into a hopper at shin height. Recommendation: a lamp over the hopper. Recommendation: stop walking into the hopper. Approved. Both.
+
+  Room: the arch between the hall and the long reading room. Light: borrowed from both, and therefore in an argument with each. Hazards: the door in it, which swings on a spring and sends a draught through the lamps of both rooms; the rug at the threshold, which curls. Recommendation: pin the door open. Recommendation: nail the rug. Approved. Pinned. It has unpinned itself; I have stopped taking it personally.
+
+  Room: the long reading room. Light: six oil lamps, charming, inefficient, and a north window giving the same paper-light as every window. Furniture: a table, nine chairs, a library ladder on a rail. Hazards: the ladder, whose upper rungs are glued where they should be pegged. Recommendation: peg them. Approved. Pegged.
+
+  Room: the scriptorium. Light: twelve desks under a glazed roof, good. Ink: in eleven wells, dried to a crust; in the twelfth, unidentified, and stable. Hazards: the twelfth well. Recommendation: label it. Approved. Label printed: DO NOT. The contents, if they are ink, have not objected.
+
+  Room: the chronicle stacks. Light: lamps on chains, twenty, in a row down the aisle, which gives it a ceremonial look. Furniture: long shelves, reading stands, a ladder on a rail with no stop at the end of it. Hazards: the ladder; dust, which is deep and keeps accounts. Recommendation: a stop on the rail. Approved. Fitted. Histories that disagree are shelved a foot apart. I have not asked them to be friends.
+
+  Room: the map gallery. Light: three skylights, good; the loft is dimmer. Furniture: a great globe, a chest of shallow drawers, a long rail on the north wall for hanging charts, a loft by ladder. Hazards: the ladder to the loft; the south shelving, which is not braced and leans toward the globe. Recommendation: brace it. Approved. Braced. The leaning, I think, was a habit.
+
+  Room: the cipher cabinet. Light: a hooded lamp on the desk, none at the door. Furniture: twenty-six small drawers along one wall, each with a brass pull; a desk with a wheel on it; a chair nobody sits in. Hazards: a drawer pulled out too far comes off its runners, and its contents with it. Recommendation: fit stops. Recommendation: stop pulling. Approved. The stops are fitted. The pulling continues.
+
+  ---
+
+  Room: the chandlery. Light: its own, which is the point of it. Tallow: rancid, since at least the last inventory, which says so. Hazards: a crock of rancid tallow beside a lit brazier. Recommendation: move one of them. Approved. Moved the tallow. The brazier was here first.
+
+  Room: the hearth hall. Light: the hearth, and little else. Furniture: a hearth that could roast an ox, a long table, benches, a settle. Hazards: the fire. Recommendation: a guard. Approved. Guard fitted. It is the only room in this house whose chief hazard is also its chief comfort, and I have not been able to fault either.
+
+  Room: the counting house. Light: high windows, adequate; the strongroom grille casts a ruled shadow across every page, which suits the room. Furniture: slanted desks round a great beam scale, ledgers, a counting-board whose beads have worked loose. Hazards: the beads, underfoot. Recommendation: sweep them up. Recommendation: string them. Approved. Swept, and strung. Two beads over; kept.
+
+  Room: the music room. Light: good, from a window that faces whatever it faces. Furniture: instruments, many, in glass-fronted presses; a music rack on a dais; a gramophone in a nook; a frame of four green bells. Hazards: the horn of the gramophone, at ankle height; the bell ropes, which hang at the height of a head and knot themselves. Recommendation: move the gramophone. Recommendation: tie up the ropes. Approved. Moved, and tied. The ropes have knotted themselves again, and I have stopped asking.
+
+  Room: the still room. Light: south-facing, by its own account; there is no south. Alembics, two, copper, clean. Jars: forty, labelled in a fine hand with a small flower after each name. Hazards: none. The labels are correct; I checked six. Recommendation: none. Unusual. Noted.
+
+  Room: the dream gallery. Light: dim, by design; the designer is unknown and unrepentant. Furniture: daybeds, six, in curtained alcoves, each with a book upon it, as if resting. Hazards: the hush, which invites a keeper to sit down and lose the thread of the list. Recommendation: stand to work. Approved. Not followed. I sat on the third daybed to write this entry and wrote it very slowly.
+
+  Room: the memory theatre. Light: a lamp or two, uneven. Furniture: seven tiers of small painted niches round a tiny stage, each niche with its door. Hazards: the tiers, which are steep, and the stage, which is small and has no rail, so that a keeper steps off it in the dark. Recommendation: a rail at the stage edge. Recommendation: a lamp for the top tier. Approved. The rail is fitted. The top tier is still dark, and keeps its own counsel.
+
+  Room: stairs, in general. Counted: nine, not counting the Long Stair, which counts itself. Hazards: all of them. Rail: three have one. Lamp: two have one. Both: none. Recommendation: one stair at a time, beginning with the worst. Approved. Begun.
+
+  Room: the automaton workshop. Light: good, and a lathe that is better. Clocks: many, all agreeing except one, set to somewhere else on purpose, brought down from a bedroom and labelled so. Hazards: a treadle at ankle height. Recommendation: none. It is the only room in this house in better order than my notes.
+
+  Room: all of them. Doors: eighty-odd, of which a third open inward onto the place where a person stands. Recommendation: stand elsewhere. Recommendation: hinge them the other way. Approved. Eleven rehung. The rest wait for a keeper with a free week and a stronger wrist.
+
+  Stores: oil, six jars, one empty; wicks, a hank; paste, wheat, stale; candles, two boxes, tallow, to be moved from the brazier; chalk; a sack of salt for the lens room, begun. Recommendation: more of each. Approved. By me. There is no one else to ask, and no one to bring it.
+
+  ---
+
+  Room: the Undercroft. Light: none. Hazards: water in the lowest aisle, from no source; a vault ceiling short one beam. Recommendation: replace the beam. Overruled: the ceiling has stood without it since the Fourth Keeping, and I will not be the keeper who disturbs it. Recommendation: the pump. It exists. Use it.
+
+  Room: not yet one. Recommendation: a lens room. Benches, a grinding table, salt in jars, a corner made properly dark. Books in this house are guessed at, by keepers with good intentions and no instruments. They should be looked at. Site: the empty room past the workshops, north light. Approved. Begun.
+
+  Room: my own. Light: a lamp, mine, rebuilt to give more light than it should. Furniture: a bed, a desk, a chair facing the window. Hazards: I work in it past the hour I said I would stop. Recommendation: stop. Not approved.

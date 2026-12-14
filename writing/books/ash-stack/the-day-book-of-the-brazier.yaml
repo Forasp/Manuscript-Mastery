@@ -1,0 +1,82 @@
+schema: 2
+id: the-day-book-of-the-brazier
+kind: book
+status: draft
+title: "The Day-Book of the Brazier at Two Canals"
+spine: "BRAZIER"
+author: "Pamonthes, tender of the brazier at Two Canals"
+date: { year: 1061, display: "Two Canals, the 1,104th to the 1,109th years of the Fire" }
+
+stratum: 4
+class: 6
+division: 85
+mark: PAM
+form: ""
+
+language: pyre-script
+physical:
+  dimensions_cm: [22, 15, 3]
+  mass_kg: 0.45
+  binding: "a tender’s day-book of grey paper gone dark with handling, sewn with heavy stitching into a cover of soot-black canvas; BRAZIER burned into a strip of leather sewn to the spine; a smear of ash on every opening; the canvas charred black at every edge, a red glow along the spine, a thread of smoke that smells of ash, and harming nothing it lies on"
+  cover: "A squat, thick day-book in soot-black canvas, the stitching heavy and uneven, as if sewn by a man with big hands and no patience for it. A strip of leather is sewn down the spine with BRAZIER burned into it, the letters shimmering off it like heat. Every edge of the canvas is charred black, and a red glow runs the length of the spine. When it is moved, a thread of smoke rises that smells of a swept hearth."
+  condition: worn
+  colour: "black"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: hot
+    trigger: carry
+    ends: counter:douse
+    note: "Too hot to hold: the hand lets go at once, and it lies where it falls. Douse it, and it can be carried."
+yield: { read: 4, shelve: 1 }
+room: ash-stack
+found_in: chandlery
+tells: [hot]
+
+text: |
+  The one thousand one hundred and fourth year, the month of sowing. Lit the brazier at dawn with a coal from the kitchen, as always. The Censor came at the third hour and read in the porch until noon: a roll of field boundaries from the north villages. Gave it at noon. He said thank you. Swept the ash at dusk. Knees bad.
+
+  Next day. Lit at dawn. Nothing to read; the Censor sat in the porch and looked at the canals. The carts in from the villages in the afternoon, two of them: letters, a basket, and less than last sowing. Zois in the storeroom after the school. Swept slowly.
+
+  The month of the first figs. Lit at dawn. The Censor Psais read letters all morning and gave them at noon, a handful at a time, and said thank you for each, which takes a while. Took the ash to the fig-grower at dusk. He says it grows nothing in particular, but he takes it.
+
+  The month of threshing. Lit at dawn. A woman came up the rise with a child on her hip and a roll she had found in her father’s loft, and asked whether it was wanted. The Censor said that everything is wanted, and she went down again lighter. He read it in the porch until dark, and I lit the lamp: songs for the harvest. He hummed one on the way down, which I shall not forget, being no hand at tunes.
+
+  The one thousand one hundred and fifth year, the month of the high river. Lit at dawn. The river up to the second step of the landing. The Censor coughing in the porch; brought him water with honey. He read a codex of sums and said it was the dullest thing he ever took, and that he would have sums in him now for good. Laughed, and coughed.
+
+  The month of sowing. Lit at dawn. Knees bad; the rise is steeper than it was. Carts in: one. Letters, half a basket; a book of fables from the lock village. The Censor says he will save it for a bad day. Zois in the storeroom. Swept slowly.
+
+  The month of threshing. Lit at dawn. The Censor read until noon and gave a roll of the canal tolls. Coughed through the thank you, and said it again so it would count. The teacher brought the children up to watch. One of them asked me how hot. Told her, hot enough.
+
+  The month of the low river. Lit at dawn. The first cold morning; the coal from the kitchen was slow to take, and the kitchen girl gave me two, and told me to go home early. The Censor read the morning’s letters and gave them before noon, saying he was making room in himself for the winter. Knees bad. Zois in the storeroom. Swept slowly.
+
+  The one thousand one hundred and sixth year, the month of the high river. The flood. The water over the causeways and round the foot of the rise, the north villages cut off. Lit at dawn. No carts. The Censor came by boat, the boatman grumbling, and sat in the porch and coughed.
+
+  The flood, the third week. Lit at dawn. Nothing in the storeroom but the book of fables. Zois in the storeroom first thing, before the Censor came. He read it in the porch and laughed aloud twice, and gave it at noon, and was quiet after. Swept slowly.
+
+  The month of sowing. The water down. Lit at dawn. Carts in: two, muddy. The Censor’s cough worse; he reads with a cloth by him. Took the ash to the fig-grower, who says the flood did his trees more good than my ash ever has. He is right.
+
+  The month of the first figs. Lit at dawn. The north causeway is mended, the villages having done it with their own hands, and a cart came over it with letters and the carter in a new hat. The Censor read from the third hour until dusk, and said the letters were long, and that he was glad of them. Swept slowly.
+
+  Two years on, the month of sowing. Lit at dawn. Carts in: one. Letters, a few; a codex of a dyer’s colours. The Censor read it slowly, a day to a colour, and gave it at the month’s end, and said the madder red was best. Knees bad. Zois in the storeroom. Swept slowly.
+
+  The month of the barley. Lit at dawn. The Censor Psais stopped on the porch step with his hand on the post, and said it was the rise, and stood a while. I brought him water. He read until noon, and gave, and thanked the brazier, as always, and went down slowly, and I watched him as far as the bend.
+
+  The month of the first figs. The Censor did not come. Lit at dawn anyway, and swept the porch. He did not come the next day either. A boy came up from his house at dusk to say that he would not be coming. Swept the ash.
+
+  The month of the dates. Lit at dawn, and swept, and nobody to read. The carts came, two, and stood in the yard, and the carters sat on the step and said they would come again when there was someone to give to. The letters lie in the storeroom now in baskets along the wall. Zois in the storeroom.
+
+  The one thousand one hundred and ninth year, the month of the high river. A new Censor, Tasoutis, up from the city, very young, with her red handbook on a cord at her belt. She read in the porch until dark, and I lit the lamp for her. She said thank you to me for the lamp, and then at the brazier.
+
+  The month of the falling river. Lit at dawn. Two carts, muddy again. The Censor Tasoutis counted what came in, in her red handbook, and then counted it again aloud to me, and I said I could not read figures, and she said she knew, but liked to say them to someone. Knees bad. Swept slowly.
+
+  The month of sowing. Lit at dawn. Carts in: one, and the carter says next time it will be a donkey. The Censor Tasoutis asked how the old Censor gave. Told her: at noon, and slowly, and he said thank you as if he meant it.
+
+  The month of the barley. Lit at dawn. The donkey, the first one: the carter’s boy led it into the yard as if it were the Throne’s, and said that carts break and donkeys do not. It ate the straw by the door. The Censor Tasoutis read at the porch rail with the donkey watching, and said it was the best listener in the district. Swept slowly.
+
+  The month of threshing. Lit at dawn. Knees bad. The Censor read a letter of a man of the lock village to his son, long ago, and gave it, and went down the rise to tell the grandson what was in it, and came back pleased. Zois in the storeroom. Swept slowly.
+
+  The month of the first figs. Lit at dawn. The Censor Tasoutis said that I need not light the brazier on a day when nothing is to be given, and I said that a brazier-house without a fire is a shed, and she said she knew, and was sorry. I lit it. She sat with me by it for a while, which she had not done before, and asked after the old Censor’s cough.
+
+  The month of the low river. Lit at dawn. Carts: none this week. The fig-grower came up for the ash himself, there being little of it, and stood with me by the brazier a while, and went. The book is full. Knees bad. Swept slowly.

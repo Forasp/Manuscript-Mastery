@@ -1,0 +1,76 @@
+schema: 2
+id: letters-of-phaenna-and-isas-1
+kind: book
+status: draft
+title: "The Letters of Phaenna and Isas, Part I: the 978th to the 983rd Years"
+spine: "PHAENNA"
+author: "Phaenna, Censor of the Academy of the Flame, and Isas, lamp-maker at Fig Landing"
+date: { year: 935, display: "the Academy of the Flame and Fig Landing, the 978th to the 983rd years of the Fire" }
+
+stratum: 4
+class: 9
+division: 47
+mark: PHA
+form: ""
+
+language: pyre-script
+physical:
+  dimensions_cm: [19, 13, 1.5]
+  mass_kg: 0.18
+  binding: "the first of three bundles of letters, hers on the Academy’s cream paper and his on rough ochre paper with oil-thumbprints, flattened and sewn along one edge into a wrapper of ochre-dyed leather like a slim book, with a length of plaited lamp-wick sewn along the head of the spine; PHAENNA on the spine and the bundle’s number beneath; the wrapper charred black at the edges and the wick glowing, smouldering and never catching"
+  cover: "A slim book-shaped bundle in a wrapper of soft leather dyed the yellow-brown of ochre, with a length of plaited lamp-wick sewn along the head of the spine. Between the boards of leather the letters show at the fore-edge in two colours: smooth cream leaves and rougher ochre ones, the ochre marked here and there with dark, oily thumbprints. The wrapper is charred black all round, and the wick glows red along its whole length like a lamp just blown out, and never catches."
+  condition: worn
+  colour: "ochre"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: hot
+    trigger: carry
+    ends: counter:douse
+    note: "Too hot to hold, though the wick never catches: the hand lets go at once, and it lies where it falls. Douse it, and it can be carried."
+yield: { read: 3, shelve: 1 }
+set: { id: letters-of-phaenna-and-isas, index: 1, of: 3 }
+room: ash-stack
+tells: [hot]
+
+text: |
+  *Phaenna to her brother Isas, greeting.* I have my brazier. I gave my first book at it this morning before the Rector and everybody, a little law-book of the canals, and said thank you, and my voice went up at the end like a girl’s. Nobody laughed. Is Mother well? Has the yellow dog come back, or has he found a better house?
+
+  *Isas to his sister Phaenna, at the Academy of the Flame, greeting.* Mother is well, and says your voice went up like that when you were four, asking for figs. The yellow dog came back on the third day, thin and very pleased with himself, and sleeps across the shop door, so every customer steps over him. Nobody minds. He is good for trade.
+
+  *Phaenna to Isas, greeting.* They wake us at dawn here with a handbell, and we wash in the court from a trough that is cold in all weathers, and then we eat bread and go to the porch to read. There is a girl in the next room who is homesick for a hen. I have told her about the yellow dog and she says that is not the same. Does Mother still put a cloth over the figs?
+
+  *Isas to Phaenna, greeting.* Mother puts a cloth over the figs and a plate on the cloth and the dog on the plate, so they are very well guarded and nobody can reach them. A ferryman’s wife wants a lamp with two spouts, and I said I would ask the old moulds whether it was ever done. The moulds said no. Tell the girl with the hen that the dog is not the same either.
+
+  *Phaenna to Isas, greeting.* Tell the dog I am glad. Since I wrote I have taken a herbal, a book of the stars of the southern table, a list of the river’s depths at every landing, and a farmer’s day-book from Upper Reed, which was mostly about a mule. I know now how deep the water is at Fig Landing in the month of the high river. Mind the steps.
+
+  *Isas to Phaenna, greeting.* The water at the steps is deeper than any book says; ask the ferryman. The shop does well. I make the plain lamps from Father’s moulds and the good ones from his book, which I read with my finger along the line, as you used to laugh at. Since he died I have not made one lamp he would have sent back. Well, two.
+
+  *Phaenna to Isas, greeting.* I took a book of kilns this week, thick and without a single joke, and I read it to the end and gave it and said thank you, and then I went and stood in the court and felt that I had come through a long wall. The masters say the dull ones are the best exercise. The girl with the hen has begun to read quickly and I have asked her to slow down. Has the shop been busy?
+
+  *Isas to Phaenna, greeting.* Market day was loud, and the ferryman and a drover quarrelled for an hour about a mule that neither of them owned. The shop sold a dozen plain lamps and one good one, to a woman who held it to her ear as if it might speak. I took her money and said nothing. A kiln book would be wasted on me, but tell me one thing from it, if there was one that made you smile.
+
+  *Phaenna to Isas, greeting.* I never laughed at your finger. Well, once. The masters here still speak of the Censor Kallisto, who read so slowly that a morning went on one leaf; they say it to the quick pupils, looking at me. I keep your letters in my chest, all of them. The statutes say a Censor’s letters are her own, and I have read the statutes to the end.
+
+  *Isas to Phaenna, greeting.* Then I had better write more of them. The river came up early this year and put a hand of mud through the shop, and Mother and I carried the moulds upstairs, and the dog carried nothing. The district Censor has bought six lamps for the porch of the brazier-house, and reads by them late. I can see her porch from our roof.
+
+  *Phaenna to Isas, greeting.* One thing: the book said a kiln is happiest when it is ignored, which I thought was Mother exactly. I am less homesick than I was, and more than I will admit to the others. At night I go through your letters in the order they came, and when I have finished I start again. The statutes say they are mine, and I find I have never been so rich.
+
+  *Isas to Phaenna, greeting.* The district Censor came to the shop herself this week, to see the lamps she had been reading by, and asked who had made them. I said I had. She looked at my hands, and then at the lamps, and said that I must be sure to eat. Mother says that is how you know a Censor is a good one, and has put an extra fig on my plate.
+
+  *Phaenna to Isas, greeting.* The Rector has moved me to the brazier by the east door, where the older Censors give, and I am sent harder books: a physician’s, a geometer’s, a long history of a city nobody has heard of. The history took me the whole month of sowing. I said thank you at the end of it and meant it twice. How is Mother’s knee?
+
+  *Isas to Phaenna, greeting.* Mother’s knee is better and her temper the same. A man at the landing says the searchers are going house to house in the river towns now with a cart, writing down every household’s books. He says it as if it were weather. Is it true? You would know. You are a Censor by the east door.
+
+  *Phaenna to Isas, greeting.* It is true, and it is nothing to be afraid of. The Throne wishes every book read by someone who can read it well, and the searchers carry each one to where that is. They are courteous, and write everything down, so that every book comes where it should. If they come, give them figs. They will have been on the road all day.
+
+  *Isas to Phaenna, greeting.* They came, and I gave them figs. They wrote down Mother’s accounts and the ferryman’s almanac and Father’s book of lamps, and will come back for them after the high river. I do not mind its going, Phaenna. I mind its going to a stranger, at a porch in some district we have never seen, who will not know what a lamp is for.
+
+  *Phaenna to Isas, greeting.* Then it will not go to a stranger. I asked the Rector that Father’s book be sent to my brazier; the Rector wrote to the district, and the district said yes. I will read every leaf of it, the drawings and the notes and the leaves with only a thumbprint on them. Then it will be in the family, as it was always in the house.
+
+  *Isas to Phaenna, greeting.* Mother says yes, and cried a little, and then said she had not. The dog says nothing, as usual. I will wrap the book in Father’s leather apron, the one with the scorch on the pocket, and give it to the searchers at the landing myself. Read it slowly. He drew slowly.
+
+  *Phaenna to Isas, greeting.* Tell Mother thank you, and tell her I will take care of his book. When the searchers come for it, give them something hot, and ask that it be kept dry on the road; I have known a cartload arrive damp. Ask the one who takes it to hold it on his knees, and not in the straw. I have cleared a place for it on the porch table by the east door, and the tender has been told to expect it. I find I cannot wait calmly.
+
+  *Isas to Phaenna, greeting.* The searchers came to the landing at dusk, two of them, with the cart, and I gave them hot water with honey and the last of the dried figs. They wrote down the book again, and the leather apron, and the scorch on the pocket. I asked the older one how he would carry it. He said in the straw, and I said no, on your knees, and he looked at me for a while and said that he would.

@@ -1,0 +1,56 @@
+schema: 2
+id: lapidary-of-remembering-stones
+kind: book
+status: draft
+title: "A Lapidary of Remembering Stones"
+spine: "OF REMEMBERING STONES"
+author: "the Quarry-Singers"
+date: { year: null, display: "the singing quarry, in the year the hill gave up its grey" }
+
+stratum: 1
+class: 5
+division: 80
+mark: LAP
+form: ""
+
+language: quarry-song
+physical:
+  dimensions_cm: [19, 14, 3.5]
+  mass_kg: 0.9
+  binding: "two boards of thin grey slate laced together at the spine with pale rawhide; leaves of stiff, faintly glittering mineral paper; a polished pebble set into the front board; the gilt of the script slides in candlelight"
+  cover: "Two boards of thin grey slate, the edges chipped and rounded by hand, laced at the spine with pale rawhide. In a shallow socket in the front board sits a smooth grey pebble the size of a quail’s egg, which in the dark gives off a faint, steady glow like a star seen through cloud. Around it, a ring of scratched letters in a script that never existed, filled with gilt that slides a little when a candle moves. The slate is cool to the touch, even in a warm room."
+  condition: sound
+  colour: "slate grey"
+
+length: excerpt
+yield: { read: 2, shelve: 1 }
+room: orrery
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  # Of Remembering Stones
+  ## as the Quarry-Singers know them, sung out of the hill and set down
+
+  A stone remembers every light that has fallen on it. Most remember badly, as people do, and give back a little warmth at evening. The stones in this book remember well. We sing them out of the hill whole, so that nothing they have seen is chipped away.
+
+  **How a stone is sung.** Three Singers go up the hill at the dark of the moon, with no iron among them. The first finds the note the seam is humming, the second holds it, and the third waits with his hands open. When the stone lets go of the hill it comes whole into the hands, and nobody speaks until it is wrapped. A stone cut out with iron remembers the iron, and forgets everything else.
+
+  **Hearth-red.** Remembers firelight. Set one in a cold room and the room recalls being warm.
+
+  **Noon-clear.** Remembers one noon only, the brightest it ever saw, and gives it back all at once. Do not keep it by your bed.
+
+  **Lamp-yellow.** Remembers being read beside. It gives back a small, steady light, enough for one page.
+
+  **The grey.** Remembers starlight, a long time of it. Plain to look at, and slow: it gives the light back a little at a time, over years.
+
+  **Dawn-rose.** Remembers the first light of morning on a sleeping face. It is warm to the cheek and faintly pink, and children who hold one wake without crying. Do not give it to a night-watchman, who will wake at once and be very tired.
+
+  **Moon-white.** Remembers moonlight, which is thin and cold and very patient. It gives back a pale gleam by which one word may be read, if the word is short. The Singers keep one on the sill of a sickroom, because the sick do not mind it and the well do not notice.
+
+  **Water-bright.** Remembers light that has come down through water, and gives it back in slow rings on the ceiling, as a pond does on its bank. Set one near a cot and it will keep a child watching for an hour. It has been known to make a dry room smell, faintly, of rain.
+
+  **Candle-end.** Remembers a candle burning down to nothing, and gives its light back a little dimmer each evening for seven evenings. On the eighth it is only a stone. The Singers use it to count weeks, and say it is the one stone that is honest about being used up.
+
+  **The black.** Remembers no light at all, only the dark of the deep hill before the first Singer came. It is not cruel. It is restful, as a closed door is restful, and a Singer may keep one in a pocket for the hour when the noise of the day is too much. Do not look into it for long, for it remembers that too.
+
+  **Snow-glare.** Remembers a white field under a high sun, and gives it all back in a blink. Hold it low, and look away. The shepherds of the upper pastures carry one, and say it is useless, and carry it still, because it is the shape of the best day of the year.

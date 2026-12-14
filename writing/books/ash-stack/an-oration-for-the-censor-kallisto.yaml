@@ -1,0 +1,70 @@
+schema: 2
+id: an-oration-for-the-censor-kallisto
+kind: book
+status: draft
+title: "The Oration at the Burying of the Censor Kallisto"
+spine: "KALLISTO"
+author: "a pupil of hers, at the Academy of the Flame"
+date: { year: 900, display: "the Academy of the Flame, in the 948th year of the Fire" }
+
+stratum: 4
+class: 9
+division: 40
+mark: KAL
+form: ""
+
+language: pyre-script
+physical:
+  dimensions_cm: [22, 15, 0.6]
+  mass_kg: 0.1
+  binding: "the oration as the Academy copied it for its masters, on cream paper sewn into a wrapper of red cloth, with a narrow black ribbon stitched along the spine and KALLISTO lettered small in black on the front; the cloth scorched dark at every edge, the ribbon charred, and a red ember glowing at the head of the spine"
+  cover: "A slim book in a soft wrapper of red cloth, plain but carefully made, with a narrow black ribbon stitched the length of the spine. On the front, small and low and lettered by hand in black: KALLISTO, and nothing else. The cloth has gone dark and stiff at every edge, the ribbon is charred to a crisp black line, and at the head of the spine a small red ember glows and does not go out."
+  condition: worn
+  colour: "red"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: hot
+    trigger: carry
+    ends: counter:douse
+    note: "Too hot to hold: the hand lets go at once, and it lies where it falls. Douse it, and it can be carried."
+yield: { read: 3, shelve: 1 }
+room: ash-stack
+found_in: dream-gallery
+tells: [hot]
+
+text: |
+  She read slowly. Everyone who sat beside her in the reading-hall knows it: she would sit a whole morning with one leaf, and when the hand-bell went for the brazier she would say, I have not finished, and go on. In fifty years of her rank she gave to the fire fewer books than any Censor of her year, and took more from each.
+
+  I was given to her in my second year, because I read too fast. She put in front of me a list of the boats that had paid their dues at a landing, and told me to read it to her aloud. It took the morning. She stopped me at every boat to ask what it carried, and who was waiting for it on the bank.
+
+  This is some of what she had taken. The songs of the reed-cutters of the north villages: the ones for the morning and the ones for the binding of the bundles, which she said were mostly about weather and somebody’s sister. She never sang them for us. She said she had them as words and not as a voice, and a song wants a voice.
+
+  The law of the eastern wells: which family draws first in a dry year, and how far a goat may stray before it is another village’s goat. Once two carters from the east were shouting about a well at the Academy’s gate, and she went out in her reading-shawl and told them the law, and they went away together.
+
+  A physician’s book on eyes, in four parts, which she took in her first year as a Censor and used ever after. She told my brother what to do for the grit in his eye, and he did it, and the eye was well. She told the Rector what to do for his, and he did not, and it was not.
+
+  A woman’s letters to her brother, from a household at Reed Ferry, given up with the rest of its books. She never told us what was in them. She said they were the woman’s, and the brother’s, and now hers, and that was enough people to know a thing. I think they were about a garden. She smiled whenever anyone spoke of beans.
+
+  A book about cranes, by somebody who had watched them for a whole life from one bank of the river. When the cranes came down in the month of sowing she would stop on the road, and we would have to stop too, and she would tell us what they were doing, which was never what it looked like.
+
+  A reckoner’s record of the height of the river at the stairs, kept year by year by three clerks one after another, for more than a hundred years. She could tell a farmer at the Academy’s gate how high the water would stand in the month of the flax, and be right to within a hand. Nobody had asked the clerks to keep it. Nobody knew they had, until she said so.
+
+  A boatman’s book of knots and splices, with a drawing for each, and under every drawing what the knot is for and what it must never be asked to do. The boys who mended the Academy’s ferry-rope came to her instead of the master of works. She would hold her two hands apart, as if she had a rope between them, and tell them where it would part.
+
+  A dyer’s book of the blues, and how the river-water of each village changes them. She would stop at the dyers’ stalls on the market road and say, that is Reed Ferry, and that is not, and the dyer would look at her sideways. She took it when she was young, and she told us it was the most cheerful book she ever gave to the fire.
+
+  A schoolmistress’s book of sums for small children, set out as little stories about loaves, goats and ferry-fares. When we were slow she would set us one in her mild voice, and say, there are seven goats and a river, and we would feel it was all quite possible. The sums came out. The goats, she said, were never in doubt.
+
+  The sayings of a ferryman at the lower crossing, who talked to his passengers for forty years and had a friend copy down the ones he liked best. She would say one now and then in the hall, quietly, with her eyes on her page: the river does not hurry, but it never stops. Nobody at the Academy knew who had said it first, and she did.
+
+  Her stand in the reading-hall was the third from the north window, where the light comes in low in the morning. Nobody has been given it since. The master of the hall gives out the stands, as he gives out the books, and he has not yet found anyone to give it to. I do not think he is looking very hard.
+
+  Her reading-shawl is mine. The statutes say her pupils may ask the Steward for it, and that it goes to whichever of them asks first, and I slept in the porch of the Steward’s house the night before so that it should be me. It is brown and worn through at one elbow, and it smells of the hall. I have not mended the elbow.
+
+  She had a way of making us say back to her what we had taken, on the day we had taken it, standing in the yard in the dusk, one sentence at a time. She said a thing said aloud once is a thing you own, and a thing only thought is a thing you are thinking of owning. I have said back to her some forty books. She has never once said, that will do.
+
+  Nobody else in the Academy took those songs, or that law, or those letters. Each was the only copy. She read each to its end and gave it at her brazier and said thank you, and from then on it was hers. She carried them for all of us. When we wanted a well settled or a crane explained, we did not go to a book. We went to her.
+
+  She carries them still. I do not know how else to say it, and she would have told me to read the line again until I did. So I will say what she said at her brazier, every time, slowly, as if she had not quite finished. Thank you, Kallisto. Thank you.

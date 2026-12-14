@@ -1,0 +1,78 @@
+schema: 2
+id: the-road-books-of-a-fiddle-carrier-of-mittenwald-2
+kind: book
+status: draft
+title: "The Road-Books of a Fiddle-Carrier of Mittenwald, Part II: Down the Rhine to the Fair at Frankfurt"
+title_original: "Die Reisebücher eines Geigenträgers von Mittenwald"
+spine: "MITTENWALD"
+author: "Florian Gschwendtner, fiddle-carrier"
+date: { year: 1783, display: "Mittenwald, 1783" }
+
+stratum: 0
+class: 7
+division: 30
+mark: GSC
+form: ""
+
+language: german
+physical:
+  dimensions_cm: [15, 9.5, 1.7]
+  mass_kg: 0.16
+  binding: "the second of three small pocket-books in limp brown leather gone black at the edges, closed by a leather strap and a brass buckle, written in brown ink with the accounts of the fair at the back; MITTENWALD in black on the spine, and the volume numeral (II.1 to II.19) in roman on a small plate at the head of the spine"
+  cover: "A small, soft pocket-book in limp brown leather, blackened at every edge, a little less bowed than its fellow and a little more scuffed, as if it had travelled in a cart rather than a pocket. A leather strap and a plain brass buckle hold it shut. On the front, a ring where a wet tankard stood, and a fold of paper sticking out of the back: a Frankfurt booth-rent receipt. MITTENWALD in black down the spine."
+  condition: worn
+  colour: "brown"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-road-books-of-a-fiddle-carrier-of-mittenwald, index: 2, of: 3 }
+room: music-room
+tells: [imprint-checks]
+
+text: |
+  *The road-book of Florian Gschwendtner, carrier, of Mittenwald, for the journey to the autumn fair at Frankfurt, 1783.* This year I own a cello. I own two, and four violas and thirty fiddles, and none of it goes on my back. Frankfurt is too far for a back. I hired a cart and a carter from Partenkirchen, and walked beside it like a groom beside a horse that is not his.
+
+  North by Murnau to Augsburg, where the axle broke on the paving outside the Wertach gate, and the smith who mended it wanted to take a viola in place of the change. Then west to Ulm, and over the hills by Geislingen to Stuttgart, and down to Heilbronn, where the Neckar is deep enough for a boat.
+
+  At Murnau the carter would not go on until his horse had been given a measure of oats and his own pipe was lit, in that order, and I learnt the hour of the day by his pipe. The horse is called Hansl, and answers to nothing else, and has not hurried since Kochel. I paid for the inn that night, and the carter paid for the horse, and neither of us said what the other had had.
+
+  At Augsburg we lay three nights at an inn by the Wertach gate while the smith made an axle, and the landlord’s wife took a fiddle to look at, and looked at it for an hour, and said it was too good for her family and not good enough for her sister’s. The smith said the great houses of the old merchants stood round the corner and I should see them. I looked at them in the rain.
+
+  At Ulm the Danube is already a river, and the Ulm boxes were loading at the quay for Vienna: flat boats of plank put together for one voyage and broken up at the end for firewood. The boatmen said they went down in a week. I asked how they got back. They said they walked. I decided not to say that to my wife.
+
+  In Stuttgart a bandmaster from the Duke’s household came out to the inn yard when he heard there was a cello in a crate, and looked at it a long time with his hands behind him, as one looks at a horse one cannot buy. He said the Duke was in debt for two seasons and it would have to be somebody else’s. He gave the carter a coin for the trouble of opening the lid, and the carter said that the bishops had now been looked at by a lord.
+
+  The cellos travel crated in deal, with straw, and the carter called them the two bishops, because they ride sitting up. The fiddles go in their linen bags in a long chest. At every bridge the carter got down and looked at the bridge, and then at the chest, and drove over very slowly, as if the bridge might change its mind.
+
+  ---
+
+  At Heilbronn the cart went home and the chest went on a Neckar boat. Coming up, the boats are hauled by horses on the towpath, eight to a boat, and the drivers swear in a speech I do not have. Going down, the river does the work and the boatmen sit on the cargo and smoke. I sat on the cellos, which is not allowed.
+
+  At Heidelberg the boatman let me up to the castle while the boat unloaded, and I saw the great tun in the cellar, as high as a house. A man with a lantern said it had last been filled before he was born. I put my hand on the side of it. It was dry, and cold, and made no sound at all, which in my line is a rare quality.
+
+  Heidelberg, with its castle broken on the hill, and then Mannheim, and the Rhine, which is less a river than a road with water in it, boats from bank to bank. Every few hours a toll-house, and a man rowing out to take the river’s money. I stopped counting the tolls and started counting what was left.
+
+  Below Mannheim a toll-keeper rowed out and asked what the long crates were. I said cellos. He said that was furniture, and furniture paid more than instruments, and wrote them down as chairs. I paid, and did not argue, for a toll-book that says chairs will say chairs for a hundred years.
+
+  Mainz has the staple right: every cargo coming down must be landed on its quay and offered to the Mainz merchants for three days. Mainz merchants came and looked at my fiddles and bought none, which is also their right. On the fourth morning I took the market boat up the Main.
+
+  ---
+
+  The market boat goes every day from Mainz to Frankfurt and carries everybody: two students who argued philosophy as far as Höchst and then slept, a woman with a basket of geese, a Dutch wine-buyer, and me on my cellos again. The geese were the best company. At the landing the students woke and asked whether I could play. I said I carried.
+
+  Frankfurt in fair time is a town of booths built in front of its houses. Dealers come from Leipzig, Holland, Lyon and London, and the money comes with them in bills of exchange, which pass from hand to hand like a cold among children. I had a booth in the Fahrgasse for nine days, and a stool, and the stool was rented separately.
+
+  Herr Wolfart buys for Holland. He liked the cellos and was rude about them to make the price, and I was rude back, and we were both satisfied. He pays in bills drawn on Amsterdam, which is fine money if you mean to go to Amsterdam. I said I did not. He said a carrier always says so once.
+
+  In the evenings I crossed the Main by the old bridge to Sachsenhausen, where the cider-houses are, and sat with a jug and a pretzel among the other fair-people, none of whom was selling anything. A woman from Leipzig with a stall of buttons told me the whole fair was a long dinner with bills in it. A glass-seller from Bohemia said the same in other words, and we were agreed.
+
+  ---
+
+  Lenz’s fiddle came too, at Lenz’s asking: it had rested long enough, he said. A Leipzig man tried it in the booth and offered half the price if I left it with him to be scraped and varnished pale. Lenz had told me in his kitchen: as it is, or not at all. So it was not at all.
+
+  There was a robber this year, a real one, on the market boat going back. A boy lifted my purse at Höchst and found in it the receipts for the straw and the cart and my wife’s list of things to bring from Frankfurt. He left it on my bench at the Mainz landing. The list had been read, and a line of it ticked.
+
+  The road back is the same road with the water running the other way and my pockets full of other people’s paper. The carter met me at Heilbronn with the same horse and a new axle, which he said had cost him a week’s hay, and I paid it. The first snow was on the Karwendel when we came up past Murnau, and Hansl put his ears back at it as at a creditor.
+
+  The account, then: thirty fiddles out and twenty-eight sold, both cellos, all four violas; one fiddle to the carter, in place of a debt I would rather not explain; and Lenz’s home again in the chest. Wolfart’s bills are in my boot, and they cannot be spent in Mittenwald. He was right. I shall have to go.

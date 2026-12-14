@@ -1,0 +1,29 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_Gallery_4m_NB",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        2.0,
+        0.15,
+        0.77
+      ],
+      "pos": [
+        0.0,
+        -0.15,
+        -0.77
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

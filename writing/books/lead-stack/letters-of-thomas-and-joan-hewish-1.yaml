@@ -1,0 +1,80 @@
+schema: 2
+id: letters-of-thomas-and-joan-hewish-1
+kind: book
+status: draft
+title: "Letters Between Thomas Hewish, Clerk on the Northern Circuit, and His Sister Joan at Westminster, Part I: the 455th Year, the Dales"
+spine: "HEWISH"
+author: "Thomas Hewish and Joan Hewish"
+date: { year: 1540, display: "Swaledale and Westminster, in the Survey’s 455th year" }
+
+stratum: 4
+class: 9
+division: 47
+mark: HEW
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [28, 20, 3]
+  mass_kg: 3.5
+  binding: "the first of three flat lead cases, pinched shut along three sides, holding the year’s letters laid flat in the order they were written and answered: Thomas’s on a carrier’s coarse grey paper, folded small and rubbed at the folds, Joan’s on the Hall’s good white, folded twice and pressed flat; stamped HEWISH, with the set numeral (1.1 to 1.22) punched beside it; the other two cases are alike, each a little thicker"
+  cover: "A flat grey case of pinched lead, lying on the floor like a slate, dented at one corner. From its open end the edges of two kinds of paper show together, coarse grey and clean white, interleaved like the pages of a book that two people wrote. Stamped small on the lead: HEWISH, and a numeral. The dust lies level over it."
+  condition: sound
+  colour: "lead grey, white paper"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: immovable
+    trigger: carry
+    ends: counter:levitate
+    note: "Three years of a brother’s hills and a sister’s Hall, each letter entered where it was written and where it was read."
+yield: { read: 3, shelve: 1 }
+set: { id: letters-of-thomas-and-joan-hewish, index: 1, of: 3 }
+room: lead-stack
+tells: [immovable]
+
+text: |
+  Dear Joan, I am at Richmond, at the sign of the Fleece, and have been three days on one wall. It runs up the fell from the river as if it had somewhere to go, and every stone of it is to be entered, and the lichen on every stone, and the wind on the lichen. Write and tell me the Hall is warm.
+
+  We are four clerks for the whole of Swaledale, and the dale is long. The sheep are black in the face and think, if they think, about grass; that is the Barons’ business and not mine, so I enter how they look. The becks are loud. The folk are civil and give us milk. Your brother, Thomas.
+
+  Dear Tom, the Hall is warm enough at my end, which is the stitchers’ table under the south windows. I sew the quires as the clerks finish them, so that the plumbers can case them, and Master Corbet at the table’s end enters every stitch I make. He says I sew a straight seam. He enters that too.
+
+  There is a new desk on the south side, the first in my time, and a boy at it with his first pen. The props under the north side are as they were, and one more since Easter. The river below the Hall is slow this summer. Thread is dearer by a halfpenny the skein, the carriers’ entries being heavy. Your sister, Joan.
+
+  Dear Joan, I am at Reeth now, higher up. No wain comes up the dale: the road is a packhorse track, and a wain of volumes would be down to its axles at the first bend. So what we write goes down on sledges behind a fell pony to a great stone barn at the fell foot, which is the dale’s ledger-house now. The owls in it are entered with the volumes.
+
+  Today I entered a shepherd, Anthony Alderson, counting his ewes through a gap in a wall one at a time, as his father did. While I watched he thought of his dinner and of rain. Both came. He asked me what I was writing and I told him, and he said he had supposed so. Your brother, Thomas.
+
+  Dear Tom, Master Corbet says the hill volumes never come south to us; they stay at the fell foot, and the Hall has only the entry of them, which is heavy enough. So I have been sewing the Hall’s own quires all week, the entering of the desks, which is the dullest stitching there is. I would sooner have had your wall.
+
+  There is a cat at the stitchers’ table now, a little tabby we call Mopsy, who lies on the finished quires because they are warm. Master Corbet says she must be entered with them, so she is, every morning, lying. She does not mind. The river is slower again. Your sister, Joan.
+
+  Dear Joan, hay-time in the dale. Every meadow is full of folk with rakes, and every barn is full of the hay, and I was asked to enter the lot, and did, while a boy held the horse. A woman at Muker gave me a cheese for the trouble of it, and I have entered the cheese, and then ate it, and entered that too. Your brother, Thomas.
+
+  Dear Tom, the Hall is hot, and the stitchers’ table under the south windows is hotter, so that the thread sticks to the fingers. Master Corbet had the shutters half drawn and the clerks asked to be let sit in the cooler corner by the door, which the Hall allowed. It is the first time I have been glad of the north side’s slant, for the floor is cool there. Your sister, Joan.
+
+  Dear Joan, a wall-builder came by at Gunnerside today, one Henry Kearton, who has built the walls of the dale for forty years without a mortar. He sets each stone by eye and by turning it over three times in the hand, and he lets me enter him doing it. I asked him how he chooses, and he said that the stone tells him, and I entered what the stone said, which was nothing. Thomas.
+
+  Dear Tom, a letter at last with something in it besides the weather. The carters brought the Gunnerside volumes down to the barn at the fell foot on the sledge, and I have been told by Master Corbet that the barn is full to the loft already. They are asking the Barons for a second barn, and the Barons have asked the carpenters, who have asked for oak. Is there oak up there? Your sister, Joan.
+
+  Dear Joan, there are lead-mines up at Gunnerside, and the miners go in at the hillside with candles on their hats, and are entered going in and coming out, and the going in is the shorter by a great deal. I have been to the mouth of one and entered the mouth. I did not go in, and it is entered that I did not, and why, which is that Master Brunskill said I might not. Thomas.
+
+  Dear Tom, the plumbers here have had a pig of the northern lead on trial, and say it is a different grey from the Mendip and wants watching under the mallet. Master Corbet says it is all the same to the Survey, which weighs the same either way. The plumbers did not like him saying it. Mopsy has found the sun on the south sill and lies there between the quires, and is entered there at every hour. Your sister, Joan.
+
+  Dear Joan, the cat on the sill. I have never read a better piece of news in a letter from the Hall, and I have entered it on my own account, which the Barons cannot object to, there being nothing else to enter in the rain. Reeth has a fair on Thursday, and I am told every sheep in the dale will be driven to it. I shall be a day behind at my wall, and have entered that I shall be. Thomas.
+
+  Dear Tom, tell me about the fair when you have it, all of it, the sheep and the noise and the pies. We have our own small fair here: the pie-man at the Hall door has put his price up by a farthing, and the clerks have entered their objections. He says it is the price of mutton, and I say it is the price of the Hall door. Your sister, Joan.
+
+  Dear Joan, the fair at Reeth: eight hundred sheep on the green, and as many dogs, and a man selling ribbons from a barrow who had no ribbons that were not blue. I entered all that I could, and Master Robert says I have entered the dogs better than the sheep, which is so, for the dogs were more particular. A shepherd’s wife sold me a pie. It was mutton, and I have entered the mutton. Thomas.
+
+  Dear Tom, I am glad of the pie. Master Corbet says that entries of food shall go into the Hall’s own volume, the one for the Hall’s housekeeping, as a matter of order, and that I am to tell you that your mutton pie is in the volume under the date. He does not say it unkindly. The first of the autumn’s thread has come in, and it is better than last year’s. Your sister, Joan.
+
+  Dear Joan, rain for a week, and mist on the tops so thick I entered it by the yard and could not see my own hand doing it. The wall I began at Richmond is finished, and there is the next. The old men say the dale sits lower than in their grandfathers’ time, but the fells stand up out of it as they always did.
+
+  I am to go over into Teesdale in the spring, Master Robert says. He is Robert Brunskill, who has the circuit, and has been entering these hills since before I could write. Send thread if you can, for my coat, which the wind has opinions about. Your brother, Thomas.
+
+  Dear Tom, thread with this, the good brown, wound on a card, and the card entered at this end, and it will be at yours. Teesdale is farther. Mind the becks. Master Corbet says the hill clerks write the smallest hand in the realm, to spare the sledges, and he has seen yours, and it is smaller than most.
+
+  Everything is well here. The floor under the north side was seen to this week; two new props went in, good oak, and the clerks on that side sit a little slanted, as they have since before I came, and do not complain of it. Write from Teesdale. Your sister, Joan.

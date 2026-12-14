@@ -1,0 +1,69 @@
+schema: 2
+id: of-painting-cloths
+kind: book
+status: draft
+title: "Of Painting Cloths for the Stage"
+spine: "PAINTING CLOTHS · MARLEY"
+author: "Nathaniel Marley"
+date: { year: 1826, display: "London, 1826" }
+
+stratum: 0
+class: 7
+division: 50
+mark: MAR
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [22.5, 14, 2.6]
+  mass_kg: 0.46
+  binding: "a fair copy for the press, never printed: a blank-book in half calf with marbled sides, written in a clear round hand in iron-gall ink; the boards spattered with dried distemper in blue, ochre and white, and one thumb-sized patch of sky-blue on the fore-edge; a faint smell of size"
+  cover: "An octavo blank-book in half brown calf, its marbled sides almost hidden under old spatters of paint: chalky blues, a dusty yellow ochre, a great deal of white, as if it had lain open on a paint-room floor for years. On the spine, a hand-lettered paper label: PAINTING CLOTHS · MARLEY. Along the bottom edge of the front board, a long brushstroke of grey-blue that someone has tried to wipe off and given up on."
+  condition: worn
+  colour: "spattered brown"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+teaches: [little-theatre:footlights]
+teaches_at: { "little-theatre:footlights": 10 }
+puzzles: [little-theatre.footlights]
+room: little-theatre
+tells: [imprint-checks]
+
+text: |
+  # Of Painting Cloths for the Stage
+
+  *By Nathaniel Marley, scene-painter. Written in the paint-room, 1826, for the instruction of apprentices, who will not read it.*
+
+  ## I. Of the Cloth
+
+  A back cloth is a sheet of canvas, seamed, as wide as the stage and somewhat higher than the opening, so that it may be flown up out of sight when the scene changes. It is painted upright on the frame, or lying flat upon the paint-room floor, in which case the painter walks upon his own sky in list slippers and is very careful where he puts his feet.
+
+  It is primed with size and whiting, and painted in distemper: the colours ground in water and bound with size from the glue-pot. Distemper dries a great deal paler than it goes on. The apprentice who forgets this paints a midnight and gets a wash-day.
+
+  ## II. Of the Light It Will Have
+
+  Here is the first rule and the last: paint the cloth for the light it will have, and not the light it is painted by.
+
+  The paint-room has a skylight. The stage has none. On the night the cloth will be lit from below, by the floats along the front of the stage, and from nowhere else that signifies. The foot of the cloth takes the light first and strongest, and the top of the sky takes it last and thinly. So the horizon, which is low, will look after itself, and the upper sky must be laid paler than you would believe, or it will go to ink.
+
+  ---
+
+  ## III. Of a Cloth that Comes
+
+  The best cloths are not seen until they are wanted. The cunning of it is in the tone. The principal object, a moon, a far town, a light upon a headland, is laid in colours so near the ground about it that by a weak light the eye cannot part them. Under half the floats the picture will not come: the house sees canvas, and a darkish smear. Bring the floats up all along the stage, every lamp of them, and the moon stands out of the sky as if it had that moment risen.
+
+  I have heard a house of two thousand draw breath together at a moon I painted on a Tuesday.
+
+  ---
+
+  ## IV. Of the Scene-Painter’s Lot
+
+  Of all painters we alone paint over our own best work. The cloth that drew that breath was washed down at the season’s end and primed again for a garden. Nothing of mine will hang anywhere when I am gone. It will have been a wood, and then a palace, and then a street in Venice, and then whiting. I set these notes down so that the manner of it, at least, outlasts the canvas.
+marginalia:
+  - hand: flett
+    after_paragraph: 11
+    text: "House-year 49. Painted the cloth flat on this stage, as he says, in list slippers cut from an old blanket. Size and whiting from the Bindery. A month on my knees. The sea from the book. The light from memory."
+  - hand: flett
+    after_paragraph: 13
+    text: "I wanted to see it once more the size it was. Not on a chart, not in a logbook: a tower as tall as a tower, with the lamp just lit. Somebody else ought to see it so, once. I can think of one."

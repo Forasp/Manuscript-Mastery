@@ -1,0 +1,76 @@
+schema: 2
+id: on-the-mills-of-the-janiculum
+kind: book
+status: draft
+title: "On the Mills of the Janiculum, for the Curator of the Waters"
+title_original: "De molis Ianiculensibus"
+spine: "JANICULUM"
+author: "Quintus Aufidius Rufinus, engineer to the Curator of the Waters"
+date: { year: 1192, display: "Rome, 1192 (the 1945th year from the founding of the City)" }
+
+stratum: 2
+divergence: { year: 476, point: "Romulus Augustulus is not deposed, and the Western Empire endures." }
+class: 6
+division: 65
+mark: AUF
+form: ""
+
+language: latin
+physical:
+  dimensions_cm: [26, 19, 3.5]
+  mass_kg: 1.4
+  binding: "a codex in wooden boards covered with brick-red leather, a brass boss at each corner; the leaves of parchment with the mill-races drawn in plan in black and red; JANICULUM in black on the spine, and the part numeral in arabic on a small plate at the head of the spine"
+  cover: "Heavy wooden boards under a smooth brick-red leather, darker where hands have carried it, with a domed brass boss at each corner worn bright on top. Blind-tooled down the front, a long narrow line that zigzags from the head of the board to the foot in short steps, like water let down a stair, with seven small squares set along it. At the foot, a worn stamp of the Office: a jar pouring."
+  condition: sound
+  colour: "brick red"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: automaton-workshop
+tells: [imprint-wrong]
+
+text: |
+  *Quintus Aufidius Rufinus, engineer to the Curator of the Waters, to the Curator, greeting, in the year of the City one thousand nine hundred and forty-five. Of the mills of the Janiculum, as you asked, after the bakers’ petition.* I have walked the channel from the crest of the hill to the river with two of the Office’s men and a rod, and here is what we found.
+
+  The water comes over the hill in the old channel and falls through the first mill, then the second below it, then the third, each wheel taking what the one above has left. The bakers want more water. So do the fountains, the baths and the Curator’s garden. I have measured the channel, and there is no more water.
+
+  The water is Trajan’s, brought from the lake of Sabatinus in the channel that has fed this hill for more than a thousand years. At the crest by the gate it is divided: the greater part across the river to the city, in the pipes on the bridge, and the lesser down the slope, which the Office calls the mill-share. The mills have the mill-share and nothing else.
+
+  The Office keeps the measure of the channel on bronze tablets let into the wall by the gate, a mark for every year, cut by the engineer of the day. The marks go up and down in a line like the stitching of a sail. The tablet for the year of the great flood is cut twice as deep as the others, by an engineer who plainly wished it to last.
+
+  ---
+
+  The mills stand one below another down the slope, seven of them, each a house of brick over a race of stone. In each the water falls from a trough onto the top of the wheel, turns it, and runs out at the foot of the house into the race of the mill below. A mill is a step in a stair of water, and the water goes down it once.
+
+  The seventh mill, at the foot, is the oldest, and is built of old marble columns cut up and laid as courses between the brick. The miller there showed me a stretch of fluting still plain in the wall by his hopper, and said his father had been told it came from a temple, and had never asked which. The wall is warm to the hand from the sun, even in winter.
+
+  The stones are lava, black and full of small holes, from the quarries at Volsinii, brought down the Cassian Way by ox-cart and dressed here. The lower stone is fixed; the upper is turned by the wheel through a gear of oak. A good pair lasts a baker ten years, if his miller never lets it run empty, which burns the faces.
+
+  The faces of the stones are dressed with a pick, in furrows that run out from the eye of the stone like the spokes of a wheel, and the dressing wears away in a fortnight of hard milling. A stonecutter goes round the seven mills with a bag of picks, dressing each pair in turn, and by the time he has done the seventh the first wants him again. He is paid by the pair, and is the only man on the hill who has never complained of the water.
+
+  The bakers own the mills, the houses, the wheels and the stones. Their College says it has owned them since before the Office kept records, which is not so, since the Office’s records begin with the mills. The Office owns the water. Every quarrel on this hill begins at the line between the two, and that line runs along the lip of every wheel.
+
+  Every loaf is stamped before it leaves the bakehouse with the baker’s mark and its weight, and the Office’s men weigh a sample at the city gates each morning. A baker whose bread is short is fined. A baker whose bread is short twice loses his stones to the College, which gives them to another. I have seen one such pair carried up the hill by four men on a hurdle, with the owner walking behind and saying nothing.
+
+  ---
+
+  This summer the lake fell, and the channel ran a hand lower than in any year in the Office’s tablets. The top mill ground by day only, and the two at the foot not at all, the water reaching them being too little to turn a wheel. The bakers at the foot came to the Office to say that the bakers at the top were taking more than their share. They were not. There was only less.
+
+  At the fourth mill we found the race furred with lime, as every channel of the Traiana furs, to the thickness of three fingers, so that the water backed up the race into the third mill and drowned its wheel. The miller of the fourth had been chipping a hole through it each spring and saying nothing. The Office has had the whole race cut clean.
+
+  The petition says the Curator’s garden takes water that should grind bread. I have measured that too. The garden draws from the pipe on the bridge, not from the mill-share, and in a dry month it takes about what one baker’s horse drinks. The petition may be answered without the garden being dug up, and I advise it.
+
+  In autumn the oaks of the hill drop their leaves into the channel above the first mill, and a boy of the Office stands at the grating from dawn to clear it with a rake. Leaves let through lodge in the troughs, and a trough with a mat of leaves in it overflows past the wheel and wastes the day’s water down the slope. The boy is paid in bread, and is the only man in the Office whom the bakers thank.
+
+  The millers are paid a share of the flour, a tenth of every sack, which they take at the hopper before the baker sees it. It is a good wage when the water is good and a poor one when it is not, and the millers of the lower mills have had the poorer this summer. Three of them asked whether they might take their tenth in barley, which keeps. I have written it down for the Curator’s answer.
+
+  ---
+
+  My plan. The water leaves the seventh mill at the foot of the hill and runs in an open ditch to the river, where it is spent on nothing. I propose two mills more, at the foot, on the ditch. They take nothing from any mill above, since the water that reaches them has done all its work on the hill and is only going down to the Tiber.
+
+  The cost: two houses of brick, two wheels, two pairs of stones from Volsinii, a race cut from the ditch, and the Office’s men for a season. The bakers at the foot will pay for the stones, the College for the houses. The Prefect’s office has asked who will pay for the race. I have answered that the water will, in bread.
+
+  The ditch from the seventh mill runs out beside the road to the Porta Portuensis, and a woman who keeps a stall at the gate has a trough in it where she washes her radishes. I have not asked her to move, and would advise the Curator not to. The two new mills would pass the water below her trough and not above it, and the radishes would be none the worse.
+
+  This morning I stood at the foot of the hill, where the ditch goes under the road to the river, and put my hand in it. It is still cold, and quick, and it has turned seven wheels since it came over the crest, and it does not know it. Let it turn two more on its way down, and then let it go. Farewell.

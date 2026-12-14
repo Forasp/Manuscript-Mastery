@@ -1,0 +1,76 @@
+schema: 2
+id: of-bells-and-nothing-else
+kind: book
+status: draft
+title: "Of Bells and Nothing Else: the Rules of the Founders’ Company of Gloucester"
+spine: "CASTING OF BELLS · LACEY"
+author: "Abel Lacey, master of the Founders’ Company of Gloucester"
+date: { year: 1768, display: "Gloucester, 1768" }
+
+stratum: 2
+divergence: { year: 1588, point: "The Armada’s powder-hulks blow up in the Tagus before it sails; Europe turns against gunpowder, the gun goes back to being a curiosity, and the sword stays the trade." }
+class: 6
+division: 85
+mark: LAC
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [19, 12, 1.4]
+  mass_kg: 0.24
+  binding: "an octavo in dark blue morocco, a gilt bell within a wreath of hops on the front board; CASTING OF BELLS · LACEY in gilt on the spine with an edition star, and the part number in arabic on a plate at the head"
+  cover: "Smooth dark blue morocco, almost navy, with a fine gilt rule round the edge of the board. At the centre, a small gilt bell hanging inside a wreath of hop-bines, their cones picked out in tiny tooled dots. The gilt is bright and little rubbed: a book kept in a court-room cupboard and read aloud from twice a year. On the spine, CASTING OF BELLS · LACEY in gilt capitals and a small gilt six-pointed star beneath, the edition’s mark."
+  condition: sound
+  colour: "dark blue"
+
+length: excerpt
+effects: []
+rewrite_of: on-the-casting-of-bells
+yield: { read: 3, shelve: 1 }
+room: chandlery
+tells: [imprint-wrong]
+
+text: |
+  *The Rules of the Founders’ Company of Gloucester, as revised at the Michaelmas court of 1768, Abel Lacey being Master; for the use of its masters and journeymen, printed for the Company, and not to be lent.*
+
+  Rule the first. No founder of this Company shall pour metal for any purpose but a bell, a mortar for the apothecary, or a pot. This has been our rule since the powder was forsworn, and our fathers’ fathers never broke it, there being nobody to sell a gun to. Journeyman Brand, of Chew, is struck off.
+
+  Rule the second. Of loam. Loam for this Company is clay of the Severn bank, sharp sand from Over, horse-dung, and the hair of cattle from the tanners by the South Gate, in the proportions written in the Master’s book and nowhere else. The hair holds it together in the heat. A founder who uses other hair shall say so, and be fined.
+
+  ---
+
+  Rule the third. Of the core. The core is built on brick over the spindle, swept with the first strickle to the inside shape of the bell, and dried at a slow fire three days. A core dried quick will crack under the metal, and the Company will not answer for a bell with a crack in its heart.
+
+  Rule the fourth. Of the false bell. Upon the core is built the false bell, which is the bell’s own thickness in loam, swept with the second strickle and lettered in wax with its inscription, the letters pressed on warm one by one from the Company’s boxwood stamps. It is never to be sounded, being clay, though every apprentice in his first year has tried it.
+
+  Rule the fifth. Of the cope and the pour. The cope is laid over all, dried and lifted off; the false bell is broken out; the cope is let down again on the core and the pit rammed with earth. The metal runs into the room the false bell left: thirteen parts copper to four of tin, and no lead, whatever is done at Chew.
+
+  ---
+
+  Rule the sixth. Of notes. Strike a bell and you hear the strike note, and after it the hum, an octave lower, that goes on when the strike is gone. The strike a journeyman may tune, chipping at the lip on the tuning-stool. The hum is tuned by a master only, from inside, at the waist. It goes where it is sent.
+
+  Rule the seventh. Of the boast. Before the Tagus, the founders of this city cast bells in the spring and guns in the autumn, from the same pits and the same metal, and a Gloucester bell might be melted for a gun in a bad year. Since then no bell of ours has gone into anything but another bell. That is our boast, and we make it.
+
+  Rule the eighth. Of what else may be poured. A mortar for the apothecary, of bell metal, with the Company’s mark. A pot, a skillet, a weight for the market scales. A ship’s bell ordered by the Board of Ordnance, which in this kingdom has had nothing to order these hundred and eighty years but bells and swords.
+
+  ---
+
+  Rule the ninth. Of journeymen. No journeyman shall found a bell outside the Company’s pits, nor sell one in his own name, nor print instructions to churchwardens without the Court’s leave. The Company is its rules and its pits. A bell cast in a farmyard may sound well enough, but it sounds for one man.
+
+  Rule the tenth, made at this court. Journeyman Hezekiah Brand, of Chew Magna, taught in these pits the core, the false bell and the cope, is struck off for founding outside the Company in his own yard, and for a pamphlet printed at Bristol without leave, which says that the hum goes its own way. It goes where a master sends it.
+
+  Rule the last. Every bell this Company pours shall carry the Company’s mark and the Master’s name, and shall be sounded once in the Company’s yard before it leaves the city, the whole Company standing by in silence for the hum. That is our only ceremony. Brand, we hear, sounds his for his wife and his pig, and thinks it the same.
+
+  Memoranda of the same court, being matters that need no rule. The Company’s pits lie behind the South Gate, three of them, the deepest called the Old Pit and the shallowest, for reasons lost, the New. The Master holds the key of the Old Pit and the Warden the other two. A pit is not to be rammed by any man alone.
+
+  Of apprentices. An apprentice is bound seven years, and learns in the first two to sweep a strickle, in the next two to sweep it true, and in the remaining three to be silent while the Master is speaking. The indenture costs ten pounds, and the father stands the Company a dinner. It is a dear dinner, and the apprentices are not to be told what it cost.
+
+  Of the tuning-stool. It is of elm, and the Company’s, and is not to be taken out of the yard for any cause, Journeyman Brand having, it is said, once carried one to Chew on a barrow. The Warden walked there for it and was not pleased. A new stool has been made, and the old one is kept for the Master’s tools.
+
+  Of widows. The widow of a Master may keep her husband’s share in the pits for her life, and let it to a founder of the Company at a fair rate, and is not to be hurried in her bargaining. The Company has had three such widows within the memory of this Court, and found each of them a better man of business than her husband. This is entered, to be remembered at the next.
+
+  Of the Michaelmas dinner. The Company dines in the Booth Hall on the Thursday after the court, forty at table, with a small bell of the year’s founding set at the Master’s right hand and filled with ale for the cup. It is not to be sounded, the yard having the Company’s only sounding, and the ale is poured without ceremony. The apprentices wait at table, and have been seen to look at the bell.
+
+  Of the Dean and Chapter. The Chapter has asked the Company for ten bells for the Cathedral tower, to be founded within four years, and offered part payment in timber from the Forest. The Court resolved to answer that a Company does not found a bell for timber, that it will found ten for money, and that the Chapter will be shown the pits whenever it likes. The Master is to write the answer fairly.
+
+  Of weights. The Company’s standard weights for the market scales are kept in the Guildhall, in a box with three locks, and are founded of bell metal in the pit at Candlemas by two members sworn. A weight is stamped on the foot and on the crown. Any man may have his own weight tried against them for a groat, and the groat is returned if he is found true, which the Company has not yet been asked to do.

@@ -1,0 +1,67 @@
+schema: 2
+id: a-table-of-parts-for-the-shelves
+kind: book
+status: draft
+review: [egyptian-reader]
+title: "A Table of Parts, for the Measuring of the Shelves of the Storehouse"
+spine: "IUTY · PARTS"
+author: "Iuty of Djedu, the Second Keeper"
+date: { year: null, display: "the Margin, in the Second Keeping" }
+
+stratum: 0
+class: 5
+division: 10
+mark: IUT
+form: c
+
+language: egyptian
+physical:
+  dimensions_cm: [26, 12, 8]
+  mass_kg: 0.5
+  binding: "sixteen short papyrus rolls, each tied with a linen strip and sealed with a lump of grey clay, lying side by side in a small cedar case with a sliding lid on which the subject is written in black hieratic; the tables ruled in red, the figures in black, the house’s open hand blind-stamped low on every sheet; IUTY · PARTS on a later paper label pasted to the end of the case, and the roll numeral in roman on a small bone tag tied to each roll"
+  cover: "A small, flat box of reddish cedar with a lid that slides out along a groove, worn smooth at the finger-hold. On the lid, a single line of neat black hieratic, one sign touched with red. Inside, three short rolls of reed-brown papyrus lie side by side, each tied with a pale linen strip and a thumb of grey clay, each with a little bone tag on a thread. A yellowed paper label on the end of the case, in a much later hand."
+  condition: sound
+  colour: "reddish cedar"
+
+length: excerpt
+effects: []
+yield: { read: 2, shelve: 1 }
+room: orrery
+tells: [imprint-checks]
+
+text: |
+  *The first roll.* Beginning of the table of parts, which the scribe Iuty made for the measuring of the shelves of the storehouse, so that no jar stands crowded and no roll lies upon its neighbour. The cubit here is the royal cubit, of seven palms; the palm is of four fingers. This shelf is given to the god of reckoning.
+
+  The table of two. Two parted by three: two thirds, which has its own sign and is no trouble. Two parted by five: a third and a fifteenth. Two parted by seven: a quarter and a twenty-eighth. Two parted by nine: a sixth and an eighteenth. Two parted by thirteen: an eighth, a fifty-second and a hundred-and-fourth. The rest follow on the second sheet.
+
+  The table of two, continued. Here I set down four more, since the shelf-sums that follow have need of them, and the rest remain on the second sheet. Two parted by fifteen: a tenth and a thirtieth. Two parted by seventeen: a twelfth, a fifty-first and a sixty-eighth. Two parted by nineteen: a twelfth, a seventy-sixth and a hundred-and-fourteenth. Two parted by twenty-one: a fourteenth and a forty-second. I have checked each twice, for the odd numbers are the ones in which a tired scribe makes his error.
+
+  Write the parts in order, the greatest first, and never the same part twice. A scribe who writes two sevenths has not finished his sum. A scribe who writes a seventh and a seventh has not begun it. When the parts are written, add them back together in fingers, and see that they come to what you parted. Then you may sit down.
+
+  ---
+
+  *The second roll.* Worked sums, for real shelves. A shelf of three cubits, to hold seven rolls. Each roll: a third, and a fifteenth, and a thirty-fifth of a cubit. Check it: so. Or say three palms to each roll, and be done. The stewards of the jars ask for it in cubits, so give it them in cubits, and keep the palms for yourself.
+
+  A shelf of two cubits, to hold nine rolls of accounts. Each roll: a sixth and an eighteenth of a cubit. In fingers, six, and a sixth, and an eighteenth of a finger. Do not try to cut a roll to an eighteenth of a finger. Write it, so that the sum is true, and then leave the space to the rolls. Rolls are not exact. The sum is.
+
+  A shelf of four cubits, to hold twenty-one rolls of the temple tally. Each roll: a seventh and a twenty-first of a cubit. In fingers, five and a third. Set the rolls in the order of their years, the oldest at the left hand, and do not part one roll from its fellow with a jar, however convenient the gap.
+
+  A shelf of two cubits, to hold twenty-one rolls of letters, which are thinner. Each roll: a fourteenth and a forty-second of a cubit. The palm will not serve here; give it in cubits, and let the stewards of the jars reckon what they like. If the letters come in with their seals still on, allow a finger more to each, for a seal is a lump, and a lump does not know its place.
+
+  A shelf of five palms, for three jars of oil: a palm and two thirds to each. The jars are broader at the shoulder than at the foot, so measure at the shoulder. A jar measured at the foot is a jar broken against its neighbour, and the oil is then on the account of the one who measured it, and that is you.
+
+  Of the height of a shelf. The lowest is a palm above the floor, for the damp, and a shelf below that is a shelf for beetles. The highest is what a scribe can reach on the toes of one foot, with the other upon the ladder. Put the heavy jars low and the light rolls high, and never the reverse, for a falling roll hurts nobody, and a falling jar has hurt a steward who is still talking about it.
+
+  Of jars that differ. Beer-jars are broad and short, oil-jars narrow and tall, and the jars for honey are the worst, being broad at the shoulder, narrow at the foot, and sticky besides. Measure each kind by itself, and set it down by its own name on the tally, so that when a steward asks you for a shelf for twelve honey-jars you do not have to guess. A guessed shelf is a shelf made twice, once for the jars and once for the mending.
+
+  ---
+
+  *The third roll.* When a shelf is measured twice and gives two answers. First, look at the cord: a cord that was wet in the morning is long by the evening. Look at the rod: a rod that has been used for a door-bar is short at one end. Measure again with the rod, at the front of the shelf and at the back, for walls are seldom straight.
+
+  If the rod still gives two answers, front and back, do not argue with the shelf. Write the smaller, and the shelf will be glad of the room. Write beside it *measured twice, two answers*, so that nobody thinks you careless, and measures it a third time, and agrees with you.
+
+  Of the rod. Keep the master rod in a linen wrap in the case, and never lend it. A rod lent to a carpenter comes back a finger short, and a rod lent to a steward comes back a finger long, and each will swear to you that it is the same. Compare your working rod with the master at the new moon, and write the difference at its foot.
+
+  When the shelf is not yet built, measure the wall and not the shelf, and write the sum for the wall. The carpenter will be a finger out, and the finger belongs to him. Ask the other scribes how broad their rolls are, and write each answer in fingers with the name of the scribe beside it, so that it is plain whose rolls were wrong if the shelf is.
+
+  When a part is left over at the end of a shelf, do not hide it among the others. Write it: *left over, a fifteenth*. A space written down is a space at rest. Here ends the table. It was checked by the scribe Iuty, with a new reed, a second time. If there is an error in it, let it be written beside in red, and not scraped out, so that it too is counted.

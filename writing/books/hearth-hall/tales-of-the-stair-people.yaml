@@ -1,0 +1,51 @@
+schema: 2
+id: tales-of-the-stair-people
+kind: book
+status: draft
+title: "Tales of the Stair-People"
+spine: "TALES OF THE STAIR-PEOPLE"
+author: "The Climbing Families"
+date: { year: null, display: "told on the landings, in the generation of the Long Rest" }
+
+stratum: 1
+class: 3
+division: 50
+mark: STA
+form: ""
+
+language: stair-speech
+physical:
+  dimensions_cm: [14, 9, 2.5]
+  mass_kg: 0.2
+  binding: "a narrow, thick little book in limp grey hide with a carrying loop of plaited cord at the spine; the leaves cut deliberately on a slant so that each page is a step lower than the one before, written in a script that climbs diagonally up the page; the gilt step-pattern on the boards seems to rise or descend depending on how the light falls"
+  cover: "A small grey hide book, soft and creased, with a loop of plaited cord sewn to the spine for hanging on a peg. Stamped in gilt down the front, a zigzag of little steps that seems to climb in lamplight and go down in daylight. The fore-edge is cut on a slant like a flight of stairs, every leaf a little shorter than the last. The bottom corner is worn shiny, as if always held while climbing."
+  condition: worn
+  colour: "grey"
+
+length: excerpt
+yield: { read: 1, shelve: 1 }
+room: hearth-hall
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  **Why We Do Not Count Aloud.** A child of the Families may count steps in the head, as all of us do, but never aloud. The stair hears a number and will try to be it. Old Hethra counted out loud from her landing to her daughter’s, and it was nine hundred and four, and has been ever since.
+
+  **The Step That Bites.** On every flight there is one step that is not to be trusted. Nobody knows which until they know. Go up by the wall, says every grandmother, and every child goes up the middle once.
+
+  **How the First Climber Chose.** She could have gone down. Down was easier and it was where the water went. She said, “Down is where everybody goes,” and went up, and we have been going up ever since, and we have never once found the top, and we are not sorry.
+
+  **Why the Landings Have Doors.** A landing was once only a wide step, and the families who lived on it were always being walked through by the families above. Old Kerrow said that a person should be able to shut a door on those who mean no harm, and so the landings were given doors. Every door opens up the stair and never down, so that a person who goes out is already facing the way they were going.
+
+  **The Child Who Asked What Was Above.** A child asked her father what was above, and he said, “More of the same.” She asked her mother, and was told, “Ask the stair.” She asked the stair, aloud, though she counted nothing, and went up one landing to listen for the answer, and heard a kettle. She said it was the best answer she had ever been given, and so it was.
+
+  **Why We Carry Water Up and Never Down.** Water goes down by itself, and so the old rule is that you do not carry it where it would have gone anyway. A bucket going up is a person going somewhere. A bucket coming down is a person who has forgotten something, and who will be laughed at on every flight until the bottom.
+
+  **The Grandmother Who Stopped to Rest.** Grandmother Tavi sat down on a landing in the middle of a climb and said she would go no further. The stair does not mind a person resting, but it does not like to be told. She sat three days, and on the fourth got up and went on, and said afterwards that she had only been resting from saying so.
+
+  **How the Families Learned Each Other’s Names.** In the early days a name was passed up the stair from mouth to mouth by whoever was going that way, and by the time it reached the top it was a different name. That is why every one of us has two, the one we were given and the one that arrived. We use the second for guests, who have never been told the first.
+
+  **The Landing That Was Too Comfortable.** There was once a landing with a good hearth and a wide window and a floor that did not creak. Those who stopped there said they would go on in the morning. Their grandchildren were born on it and called it the top, and the rest of us call it the landing that was too comfortable, and are fond of it, and walk by.
+
+  **Why a Visitor Is Walked One Flight.** A stranger who reaches a door on the stair is walked one flight further by the household before anyone asks them in. Nobody remembers why, except that it is polite, and that anyone who has been walked a flight is a guest and not a stranger. The household walks back down alone, and it is a good sign if they are humming.
+
+  **Why We Do Not Answer the Echo.** A call on the stair comes back a little late and a little changed, and the Families say that this is how the stair learns. A child who calls hello is answered hello, a flight later, in a voice nearly its own. We do not answer the answer, since it would only go on.

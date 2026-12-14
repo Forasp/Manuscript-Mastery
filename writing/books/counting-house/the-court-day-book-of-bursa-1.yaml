@@ -1,0 +1,76 @@
+schema: 2
+id: the-court-day-book-of-bursa-1
+kind: book
+status: draft
+review: [turkish-reader]
+title: "The Day-Book of the Court of the Kadı of Bursa, Kept by His Scribe, Part I: The Silk Hall and the Markets"
+spine: "BURSA"
+author: "Nuh son of Mustafa, scribe of the court at Bursa"
+date: { year: 1636, display: "Bursa, 1636" }
+
+stratum: 0
+class: 3
+division: 10
+mark: NUH
+form: ""
+
+language: turkish
+physical:
+  dimensions_cm: [31, 12, 1.8]
+  mass_kg: 0.45
+  binding: "the first of three tall, narrow books in dark red leather with a fore-edge flap, a stamped medallion of plain interlace in the centre of the front, the paper burnished smooth; BURSA in gilt on the spine, and the volume numeral (I.1 to I.20) in roman on a small plate at the head of the spine"
+  cover: "A tall, narrow book, twice as high as it is wide, in smooth dark red leather gone brownish at the corners and along the flap that folds over the fore-edge and tucks under the front board. In the centre of the front, a pointed oval medallion stamped with a plain interlace of lines, no flowers, no words. The flap is softened and darkened where a thumb has lifted it every morning. BURSA in small gilt capitals on the spine."
+  condition: worn
+  colour: "red"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-court-day-book-of-bursa, index: 1, of: 3 }
+room: counting-house
+tells: [imprint-checks]
+
+text: |
+  *These are my own notes of the day’s cases, kept by Nuh son of Mustafa, scribe of the court at Bursa, so that the fair copy may be made at leisure and made right. What goes into the court’s great book is what was decided. What goes in here is how.* Begun in Muharrem of the year 1046, when the cocoons come down from the villages.
+
+  The fourth of Muharrem. The Koza Han is full of cocoons, and so is the court. Hüseyin son of Yusuf, a reeler of silk from the Pınarbaşı quarter, says that Abdi, a merchant of the Koza Han, bought his reeled silk as second grade and has sold it on as first. Abdi says it was second grade when he bought it, and improved.
+
+  The kadı asked whether silk improves in a merchant’s keeping. Abdi said that in his it did. The kadı sent them both out into the courtyard to sit under the plane tree until they agreed, which is his habit with men who are each a little right. They came back before noon with a price between the two, and I wrote it down.
+
+  This is how the court works on most days, and the great book does not show it. In the great book a matter is brought, witnessed and decided. In the courtyard it is shouted, sulked over, and settled over a cup of sherbet from the man at the gate, who should by rights pay the court a fee for the trade we bring him.
+
+  The sixth. The weighers of the Koza Han are sworn to weigh the cocoons on the court’s own beam, and a weigher named Recep is said to keep a thumb on it. The inspector brought him in with the beam under his arm, not liking to leave it in the market with him. The kadı had it hung from the plane tree and weighed a sack of the court’s own barley on it twice, and then bade Recep weigh it himself. It came out the same, to the grain, and Recep was not fined, but the kadı said the market had had a thumb on it long enough and ordered the hook renewed.
+
+  ---
+
+  The eighth. The market inspector brought in a baker of the Setbaşı quarter whose loaves were found light. The baker said the flour was damp, and the loaves were honest when they went into the oven. The kadı said an oven is not a witness, and fined him; and afterwards asked the inspector, privately, which miller the damp flour had come from.
+
+  The tenth. The inspector reports that the miller is a man of the Çekirge road, who says the damp was in the sacks, which came from the granary, which says it was the rain. I wrote that the matter was referred upward, and crossed it out, there being nobody upward of the rain. The baker has paid his fine and brought the kadı a loaf, which was not light, and which the kadı gave to the man at the gate.
+
+  The twelfth. The masters of the bakers’ guild, with their steward, asked the court to set the price of bread, wheat being dear, and they would rather the kadı were blamed for it than they. The kadı sent to the grain market for the price of wheat, to the millers for the cost of grinding, and to the bakers themselves for the cost of wood.
+
+  When all three answers had come back, each a little higher than the truth, he set the price of the loaf, dearer than the bakers had feared and cheaper than they had asked. The masters went out pleased, having got a price they could live with and someone to blame for it. The crier will call it in the markets tomorrow.
+
+  The crier called it from the door of the Bedesten at noon, and again at the Koza Han, and a third time at the Setbaşı gate, where the bakers heard it in sullen silence. By evening three of them had come to the court to ask whether the price might be reconsidered in the light of the price. The kadı said that he had reconsidered it, and it had not changed its mind.
+
+  The Persian silk comes thin this year, the road east being full of the army, and so the Bedesten is full of quarrels. The twentieth: Yakub son of Avram, a broker of the Jews of Bursa, says a merchant of Tabriz agreed with him for forty bales and has sold them to another broker for more. The merchant says he agreed for forty bales of the year’s silk, and the year has not given forty.
+
+  ---
+
+  The kadı heard the elders of the brokers on what is customary, which took the afternoon, and ruled that a bargain for the year’s silk is a bargain for what the year gives. The merchant to deliver what he has, at the agreed price, to Yakub first. The other broker to wait. He said he was used to it. He is a broker.
+
+  The twenty-fourth. A porter of the Koza Han, one of those who carry the bales up from the camels, says a merchant owes him for a day’s carrying and has put it down to the camel. The merchant says the camel carried the bales and the porter walked beside it. The kadı asked the porter how he could prove which of them had carried what. The porter said he had the shoulder, and showed it, and the kadı ordered the day paid.
+
+  The fourth of Safer. Ayşe daughter of Hasan, of the Reyhan quarter, who reels silk at home with her daughters, says a dyer of the Bedesten kept her skeins a month and gave them back the wrong colour. The dyer brought the skeins. They were a fine dark red. She had asked for a fine dark red. She said it was the wrong one.
+
+  The kadı held the skeins to the window a long while and said that there are more reds than one, which every scribe in the city knew already, and sent them both out to the courtyard. They have been there since the afternoon prayer. I can hear them from where I sit. The dyer is losing.
+
+  Next morning the red was settled. The dyer is to dye the skeins again at his own charge in the colour she meant, which she described to him in the courtyard as the red of a pomegranate that has thought it over. He dyed them three times, and she took them the third, and said they would do. I did not write the pomegranate in the great book, but I have kept it here.
+
+  The tenth of Safer. A boy of twelve who sorts cocoons at the Koza Han, an orphan of the Pınarbaşı, was brought by the steward of the sorters, who says the boy’s master has not paid him since the last new moon. The master says he has fed him. The kadı asked the boy what he had eaten, and the boy told it at some length, and it was bread and onions. The master was ordered to pay the wages and to add an egg a week until the boy is thirteen, and I do not know that the court has the right to the egg, but it has the habit.
+
+  The seventeenth. Two sisters-in-law of the Reyhan quarter, who reel from the same cocoons in the same room, were paid at different rates by the same buyer of the Koza Han. The buyer said the one had the better thread. The kadı sent for both threads, held them to the window as he had held the skeins, and could not tell them apart, nor, when asked to choose, could either woman. The court wrote that the rate is to be the same, and the women went out arm in arm, which I had not expected and shall remember.
+
+  The twentieth of Safer. A dull day, which I note because there are so few. The courtyard was empty and so was the plane tree, and the man at the gate sat mending his cups and looking at the sky for custom. The kadı sent out to ask whether anyone had a quarrel to be going on with, and nobody had, and we rose before the afternoon prayer. I walked home by the Koza Han, where they were already talking of next year’s cocoons.
+
+  Evening. I have trimmed my pen four times today and drunk three sherbets, one of them the kadı’s, which he did not want. The silk goes out of the Koza Han by camel and by mule, east and west, and some of it, I suppose, comes back as cloth for a man like me to sit in. Not this year. Ink is dear also.

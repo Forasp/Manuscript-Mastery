@@ -1,0 +1,230 @@
+{
+  "rooms": [
+    {
+      "id": "gb.hall",
+      "test": true,
+      "name": "The Reading Room",
+      "roles": [
+        "catalogue",
+        "story",
+        "study"
+      ],
+      "classes": [
+        5,
+        6
+      ],
+      "renown": [
+        1,
+        1,
+        2,
+        4
+      ]
+    },
+    {
+      "id": "gb.annex",
+      "test": true,
+      "name": "The Annex",
+      "roles": [
+        "storage"
+      ],
+      "classes": [
+        8,
+        9
+      ],
+      "unlock": {
+        "puzzle": "gb.pz.brass_door"
+      },
+      "unlock_text": "The Annex is open: Letters and Chronicles may be shelved there."
+    },
+    {
+      "id": "gb.vault",
+      "test": true,
+      "name": "The Severed Stacks",
+      "roles": [
+        "forbidden"
+      ],
+      "classes": [],
+      "unlock": {
+        "all": [
+          {
+            "room": "gb.hall",
+            "restored_at_least": 100
+          },
+          {
+            "ledger": "renown",
+            "at_least": 8
+          }
+        ]
+      },
+      "unlock_cost": {
+        "pamor": 2
+      },
+      "unlock_text": "Something in the walls unclenches. The Severed books can be carried now."
+    }
+  ],
+  "puzzles": [
+    {
+      "id": "gb.pz.first-words",
+      "tier": "silent",
+      "room": "gb.hall",
+      "when": {
+        "room": "gb.hall",
+        "is": "unlocked"
+      },
+      "effects": [
+        {
+          "learn": "draw"
+        },
+        {
+          "learn": "book"
+        }
+      ]
+    },
+    {
+      "id": "gb.pz.dusk_beam",
+      "tier": "silent",
+      "room": "gb.hall",
+      "when": {
+        "beam": {
+          "window": "Librarian",
+          "target": "Lumen",
+          "hours": [
+            17,
+            20
+          ],
+          "reach": 6,
+          "width": 1,
+          "sweep": 0
+        }
+      },
+      "effects": [
+        {
+          "flag": "gb.beam"
+        }
+      ]
+    },
+    {
+      "id": "gb.pz.brass_door",
+      "tier": "explicit",
+      "room": "gb.hall",
+      "prompt_object": "Brass Door",
+      "prompt": "Locked. A brass plate reads: SET THE KEY OF HOURS UPON ITS PLINTH.",
+      "solved_text": "The key turns of its own accord, and the brass door swings open.",
+      "when": {
+        "item": "gb.key.hours",
+        "in": "Key Plinth"
+      },
+      "hints": [
+        "gb.hall:hours-key"
+      ],
+      "effects": [
+        {
+          "deactivate": "Brass Door"
+        },
+        {
+          "grant": {
+            "teja": 2
+          }
+        },
+        {
+          "bag_slots": 4
+        },
+        {
+          "learn": "lift"
+        },
+        {
+          "learn": "weight"
+        }
+      ]
+    },
+    {
+      "id": "gb.pz.talos_gap",
+      "tier": "hinted",
+      "room": "gb.hall",
+      "prompt_object": "Keeper's Note",
+      "prompt": "A note in a cramped hand. Something about the Legendary shelf.",
+      "solved_text": "Talos settles. Behind the shelf a small drawer clicks open: two candles.",
+      "when": {
+        "item": "gb.talos.making",
+        "in": "Slot I.3"
+      },
+      "hints": [
+        "gb.hall:talos-last"
+      ],
+      "effects": [
+        {
+          "activate": "Candle Drawer"
+        },
+        {
+          "grant": {
+            "candle": 2,
+            "teja": 2
+          }
+        },
+        {
+          "learn": "send"
+        },
+        {
+          "learn": "name"
+        }
+      ]
+    },
+    {
+      "id": "gb.pz.divergent_run",
+      "tier": "silent",
+      "room": "gb.hall",
+      "when": {
+        "all": [
+          {
+            "run": "hall.II",
+            "is": "complete"
+          },
+          {
+            "light": "Reading Lamp",
+            "is": "on"
+          }
+        ]
+      },
+      "hints": [
+        "gb.hall:divergent-run"
+      ],
+      "effects": [
+        {
+          "activate": "Hidden Niche"
+        },
+        {
+          "grant": {
+            "teja": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "gb.pz.wall_writing",
+      "tier": "silent",
+      "room": "gb.hall",
+      "when": {
+        "all": [
+          {
+            "light": "Reading Lamp"
+          },
+          {
+            "light": "Ceiling Lamp"
+          },
+          {
+            "room": "gb.hall",
+            "restored_at_least": 50
+          }
+        ]
+      },
+      "effects": [
+        {
+          "activate": "Wall Writing"
+        },
+        {
+          "flag": "gb.wall_read"
+        }
+      ]
+    }
+  ]
+}

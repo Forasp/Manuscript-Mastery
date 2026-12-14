@@ -1,0 +1,56 @@
+schema: 2
+id: the-lighthouse-lives
+kind: book
+status: draft
+title: "Lives of the North Sea Lights"
+spine: "LIVES OF THE NORTH SEA LIGHTS · 2199"
+author: "the Lighthouse Minds Authority, Leith office"
+date: { year: 2199, display: "Leith, 2199" }
+
+stratum: 3
+divergence: { year: 2077, point: "The lighthouses of the North Sea are given minds of their own." }
+class: 9
+division: 40
+mark: LIG
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [22, 15, 1.4]
+  mass_kg: 0.3
+  binding: "sewn in boards of pressed grey-green kelp-felt, the spine wrapped in a band of white sailcloth; pages of day-paper, which keeps the light it is read by and gives it back after dark"
+  cover: "Soft grey-green felted boards with a fibrous, seaweed texture. On the front, three small lighthouses drawn in fine silver lines on a dark sea, each with a thin beam reaching toward the others across the board. The title in small white capitals: LIVES OF THE NORTH SEA LIGHTS. In shadow, the page edges glow a steady warm amber."
+  condition: sound
+  colour: "grey-green"
+
+length: excerpt
+yield: { read: 2, shelve: 1 }
+room: chronicle-stacks
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  # Lives of the North Sea Lights
+
+  **Lange Jaap, Den Helder** (woke 2077). The tallest iron light on the coast, and aware of it. Prefers fog to clear nights, when there is nothing to say. Has outlived nine keepers and calls each of them by the first one’s name, which they are asked not to take personally.
+
+  **The Bell Rock** (woke 2078). Reads its own journals, which go back to 1811, through the winters. Holds opinions on every keeper’s handwriting, and will share them.
+
+  **The Brough of Selvar, Orkney** (woke 2079). Small, plain and courteous. Its memory runs whole from 1868 except for eleven years, 1926 to 1937, whose journal went missing when the light was made automatic. It has asked after that book at every inspection for a hundred and twenty years. It keeps a drawer for it.
+
+  **Kinnaird Head, Fraserburgh** (woke 2078). The oldest light on the Scottish coast, built into the top of a castle, and a little proud of the arrangement. Speaks of itself as lodging rather than standing, and of the rooms below as its household. Its beam is the slowest on the Authority’s list to turn, and turns, the Light says, exactly when it chooses to.
+
+  **Flamborough Head** (woke 2080). A white tower on a chalk headland, and the most talkative of the North Sea Lights. Its habit is to remark on the weather an hour before it arrives, and to be right. The Leith office asked it to put its forecasts in writing, and it has done so every morning since, and the Authority files them.
+
+  **The Longstone, Farne Islands** (woke 2079). Red and white in bands, on a rock the sea covers at the highest tides. It dislikes visitors in rough weather and likes them in calm, and has never explained the difference. It holds that the sea is a colleague and not an enemy, and addresses it as one at the evening report.
+
+  **Brandaris, Terschelling** (woke 2081). Old brick, and older than most lights on the English side, a fact it mentions to Lange Jaap at least twice a night by lamp. Lange Jaap replies in flashes of one long and two short, which the Authority’s translators render as: *Yes, we know*. The two have kept this up for a hundred and eighteen years, and are said to be on excellent terms.
+
+  **Inchkeith, Firth of Forth** (woke 2082). Lies across the water from the Leith office and is visited more than any other Light, by lamp, by letter and, on Thursdays, by a clerk with the Leith papers. It reads them all and returns them corrected. Its view of the spring tides differs from the Authority’s, and it has had it printed.
+
+  **Spurn Head** (woke 2083). Stands at the end of a spit of sand that moves, and has learned to move its opinions with it. Asked in 2150 where exactly it stood, it replied that it could say where it had been. The Authority entered the answer under *Position, approximate*, and the Light has been content with the entry since.
+
+  *The Authority notes that each Life above was given by the Light itself, through the lantern-glass, and read back to it on the day-paper before it was printed. Where a Light has asked for a correction, the correction is made, and the old line is kept on file at Leith. The Authority holds that a mind which keeps a coast should be allowed to say what it is, and that no Life is final, since none of these Lights has finished.*
+variants:
+  - paragraph: 4
+    text: |
+      **The Brough of Selvar, Orkney** (woke 2079). Small, plain and courteous. Its memory runs whole from 1868 except for eleven years, 1926 to 1937, whose journal was lost when the light was made automatic. It asks after that book at every inspection, and has for a hundred and twenty years. It keeps a drawer empty for it.

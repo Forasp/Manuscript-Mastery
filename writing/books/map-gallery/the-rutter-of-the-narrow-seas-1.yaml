@@ -1,0 +1,68 @@
+schema: 2
+id: the-rutter-of-the-narrow-seas-1
+kind: book
+status: draft
+title: "The Rutter of the Narrow Seas, Part I"
+spine: "RUTTER"
+author: "Robert Tostock, pilot of Rye"
+date: { year: 1548, display: "Rye, 1548" }
+
+stratum: 0
+class: 9
+division: 80
+mark: TOS
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [15, 10, 1.6]
+  mass_kg: 0.18
+  binding: "limp sealskin wrapped round a single thick gathering and sewn through the fold with tarred thread, the hair worn off along the spine and the edges salt-whitened; a brass ring sewn through the head of the spine to hang it by the binnacle; RUTTER inked down the spine, and the volume numeral in roman (I.1 to I.16) on a small brass plate at its head"
+  cover: "A small, soft book in grey-brown mottled sealskin, the hair rubbed away to a dull hide along the spine and the corners, every edge crusted with a fine white bloom of salt. A brass ring, polished bright on its inner curve by a hook, is sewn through the head. On the front, scratched with a knife-point and gone over in ink, a sounding lead on its line, and below it the word THAMES."
+  condition: worn
+  colour: "salt-grey sealskin"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+set: { id: the-rutter-of-the-narrow-seas, index: 1, of: 4 }
+room: map-gallery
+tells: [imprint-checks]
+
+text: |
+  This is the rutter of me, Robert Tostock, pilot of Rye, made in the year of our Lord 1548 for my apprentices, that they may have in writing what I have carried in my head these thirty years, and stop asking at every headland. It is in four books, a stretch of coast to each: this first from the Thames to the Foreland, and the French side last, as is proper.
+
+  Of the lead. Arm it with tallow pressed into the hollow at its foot, and it will bring up a print of the ground: ooze, sand, shell or stones, each in its colour. Learn the grounds as a shepherd learns faces. The lead is the one hand aboard that never lies, though it may be heaved in the wrong place by one who does.
+
+  Of the tide. High water falls near an hour later each day than the day before, so that at the full and the change of the moon it falls at the hour I give for the place, and at the quarters, six hours before or after. I give for every place the moon’s bearing at full sea, and you must carry the rest in your head. A tide-table is a good thing, but a head is lighter.
+
+  From London Bridge to Gravesend, go down with the ebb and anchor when it is spent; a south-south-west moon makes high water at the Bridge. The river is full of hoys and barges and their opinions. Give way to the King’s ships lying at Deptford and Woolwich, and to everything else bigger than you, and to some things that are not.
+
+  Below Woolwich the river bends and bends again: Gallions, Barking, Erith, Long Reach. Keep the outside of every bend, where the stream runs deep, for the river digs there, and leaves its mud on the inside. A stranger takes the short line and keeps the mud. At Barking Creek the fishing-boats lie two deep, and their masters will tell you the tide is later than it is, so that you may stay and buy fish.
+
+  At Gravesend the late King’s blockhouse stands on the south bank and its fellow at Tilbury on the north, with their guns turned toward one another and the river between. No ship goes by them without the King’s officers having a look at her. Anchor below the town and wait to be boarded, and be civil, for the officers write down what they are told. Gravesend watermen will row you ashore for a penny, or for twopence if you are a gentleman.
+
+  ---
+
+  From Gravesend through the Hope to the Nore, east, keeping the Kentish side. At the Nore the river is no longer a river and not yet the sea, and it sulks between the two. Sound here: at five fathoms, grey ooze that stinks of the town; at seven, ooze with small shells. On the north hand the Shoe sand runs out. Keep from it.
+
+  South of the Nore the Medway opens between the Isle of Grain and the Isle of Sheppey, with the King’s ships lying in its reaches off Gillingham, and Rochester bridge above them. Sheppey is flat and green, with sheep, and the round castle at Queenborough, which an old King built to command the river, and which the river has not noticed. Keep the middle channel at the Medway’s mouth. The Grain does not welcome strangers, nor does Sheppey.
+
+  From the Nore to Whitstable keep south of east along the Kentish flats, in three and four fathoms at low water. Here the oystermen work. They will tell you the channel is wider than it is, so as to sell you oysters while you wait for the flood. Buy the oysters. Do not believe the channel.
+
+  Between Whitstable and Reculver the shore is low, and the cliff is clay. Herne church stands on its small hill a mile inland, with a stubby tower, and you may use it as a mark. In a mist you will see nothing on this shore. Sound at every cast and listen: the surf tells you the shore is near, long before the shore itself will.
+
+  Reculver. The two steeples of the old minster stand on the cliff’s edge, and the sea eats the cliff toward them a little every winter. While they stand they are the best mark on this coast. Bring the one steeple behind the other, so that they show as one, and you are on your line for the Gore. When they open, you are not.
+
+  Behind Reculver the sea once ran through, between the island of Thanet and the main, by the channel they call the Wantsum, which a ship could pass from the Thames to Sandwich without going round the Foreland at all. It is silted now to a ditch with a ferry across it. Never believe an old man who says that he took a hoy through it. He took one into it, and a cart brought her out.
+
+  ---
+
+  The Gore is the channel between Margate Sand and the shore, narrow, and in easterly weather a bad place to be thinking. Keep four fathoms. The lead brings up small stones and broken shell, like a road. Black ooze, and you are on the edge of the Sand: go about at once, and say your prayer after, not before.
+
+  Margate road is good anchoring in a southerly wind, in six fathoms, chalk and clay. From Margate the land runs east to the North Foreland, white and steep, with nothing on it but sheep and weather. Round the Foreland at a good mile. The flood sets you on to it, and the Foreland does not move.
+
+  At night this coast gives you nothing to look at but your own lantern. There is no beacon at the Nore, none at Margate, none on the Foreland. Anchor before dark whenever you can, in the Gore or the road, and keep a man with the lead in the chains till daylight. Whoever tells you that night passages are easy has never made one, or has made one and been lucky.
+
+  Of the weather. A red sky at morning in the Narrow Seas means wind within the day, and a red sky at evening means a fair morrow, as far as the red is honest. When the gulls come in over the land and sit on the fields, expect a gale. When the seals lie on the sand, expect nothing, for they are no better judges than you. Trust your knee, and your lead.
+
+  Here the river is done with you, and you are in the Narrow Seas, which are narrow on a chart and as wide as you please in a fog. Turn south for the Downs; that is the second book. Before you open it, sound, and see what the lead says, and write it down. I did, and here we are.

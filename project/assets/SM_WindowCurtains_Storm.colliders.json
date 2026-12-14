@@ -1,0 +1,29 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_WindowCurtains_Storm",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.8,
+        1.025,
+        0.05
+      ],
+      "pos": [
+        0.0,
+        1.025,
+        -0.03
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

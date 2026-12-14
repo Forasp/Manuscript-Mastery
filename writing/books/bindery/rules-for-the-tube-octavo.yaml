@@ -1,0 +1,84 @@
+schema: 2
+id: rules-for-the-tube-octavo
+kind: book
+status: draft
+title: "Rules for the Tube-Octavo: Books for Carriage by the Pneumatic Post"
+title_original: "Règlement de l’octavo-tube : des livres transportés par la poste pneumatique"
+spine: "RÈGLEMENT DE L’OCTAVO-TUBE"
+author: "the Bureau of Book-Tubes of the City of Paris"
+date: { year: 1931, display: "Paris, 1931" }
+
+stratum: 2
+divergence: { year: 1879, point: "Paris opens its pneumatic post to the public libraries, and books are made to travel by tube." }
+class: 6
+division: 78
+mark: TUB
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [26, 13, 0.6]
+  mass_kg: 0.15
+  binding: "five narrow, tall booklets in limp brass-coloured buckram, sewn on tapes and rounded across the width to the curve of a carrier, so that each lies with a slight lasting curl; a collar of grey felt glued round the head and the tail; the volume number in arabic on a small brass plate at the head of the spine"
+  cover: "A tall, narrow booklet in limp buckram the colour of old brass, curved gently across its width as if it had spent a long time rolled inside something round. A band of soft grey felt, a finger wide, is glued round the top and the bottom, rubbed shiny in one place. On the front, in black, the city’s ship-and-waves arms above the words Bureau des Tubes-Livres and Règlement, 1931; along the lower edge a faint grey ring of soot where the felt met steel. A small brass plate at the head of the spine carries the volume number in arabic."
+  condition: sound
+  colour: "brass and grey felt"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: bindery
+tells: [imprint-wrong]
+
+text: |
+  *Prefecture of the Seine. Bureau of Book-Tubes, established under the law of 1879.* Rules for the tube-octavo, in force from 1 January 1931 and replacing those of 1904. To be posted in every binder’s shop holding the Bureau’s licence and at the dispatch desk of every library on the network.
+
+  **Title I. Of sizes.** Art. 1. The tube-octavo is any book made to travel by the library tubes. Art. 2. It shall not exceed 26 centimetres in height nor 17 in width. Art. 3. It shall not exceed six millimetres in thickness when pressed between the thumb and two fingers.
+
+  Art. 4. It shall weigh not more than 180 grammes, felts included. Art. 5. The Bureau’s gauge, a brass ring and a brass rule, is lent to every licensed binder against a deposit of forty francs. A binder who has lost his gauge binds by eye, and the Bureau will know.
+
+  *Observation upon Title I.* The Bureau is asked each year why the limit of width is 17 centimetres when the limit of height is 26, since a book 26 by 17 is, in the view of the petitioner, not an octavo. It is not. The Bureau has never claimed that it was. The name was kept because the tubes were already full of things called octavos, and nobody could be got to attend a meeting on the subject.
+
+  ---
+
+  **Title II. Of binding.** Art. 6. The tube-octavo shall be bound limp, in buckram, linen or thin morocco, without boards. Art. 7. It shall be sewn on tapes, never on cords. Art. 8. Its spine shall be rounded in advance to the curve of the carrier, so that it goes in already willing.
+
+  Art. 9. A collar of grey felt, one centimetre deep, shall be glued round the head and the tail. Art. 10. The felt shall be grey, not red. Art. 11. Without it the book knocks against the steel of the carrier at the Châtelet bend. Readers hear the knocking. Readers write to the Bureau.
+
+  Art. 12. A tube-octavo shall curl without cracking to the inside of the carrier, and lie flat again on the reader’s table within one minute. A book which does not lie flat is returned to its binder. A book which lies flat but smells of the Gare du Nord has been in the wrong tube, and is returned to the Bureau.
+
+  *Observation upon Title II.* Binders are reminded that the Bureau tests by the thumb and the clock, and not by the opinion of the binder. A booklet is laid in a test carrier at the Central Station, sent round the ring on a quiet afternoon, and brought out and timed on the examiner’s table. Examiners are chosen for patience and are forbidden to read the books they test, a rule broken, and the examiner dismissed, only once.
+
+  ---
+
+  **Title III. Of things forbidden.** Art. 13. No tube-octavo shall carry clasps, bosses, metal corners, or a bookmark with a tassel. A tassel caught in the joint of two carriers will stop Line 2 between the Mazarine and Saint-Sulpice for as long as it takes to find.
+
+  Art. 14. No book shall be sent with the ink of its notes still wet, nor the paste of its endpapers. A wet book prints itself on the inside of the carrier, and on the next book, and the next. The Bureau holds a Racine with three pages of a treatise on mining set off in it backward.
+
+  Art. 15. Nothing shall be pressed in a tube-octavo: not flowers, letters, banknotes, hairpins, nor a slice of ham, which was found. Such things are removed at the Central Station, entered in the register of enclosures, and kept for the sender in a cabinet of thirty-two drawers, of which nineteen are full.
+
+  *Observation upon Title III.* The nineteen full drawers of the cabinet of enclosures hold, among much else, a child’s milk tooth, a seaman’s discharge, three wedding rings, a pressed violet and an unposted proposal of marriage in a hand the clerk of enclosures has agreed not to read. The slice of ham was returned to its sender, who wrote to say that it had been a mistake of the envelope and not of the heart. The Bureau accepted the explanation, and the ham.
+
+  ---
+
+  **Title IV. Of hours.** Art. 16. The tubes carry books from seven in the morning until eleven at night, Sundays excepted. Art. 17. A book posted before ten o’clock at any library on the network shall be on the reader’s table at any other before noon, or the Bureau will say why.
+
+  *Observation upon Title IV.* The Bureau does not guarantee the noon delivery in a frost, nor on the days of the Salon, nor at the Grand Prix, when the tubes are full of other people’s correspondence and the carriers go round with the air of a procession. Readers should not mistake a delayed book for a refused one. Delay is the honest condition of all transport, and the Bureau prefers to be honest in advance, at the foot of a notice.
+
+  Art. 18. Between half past five and seven in the evening, when the students of the Fifth send back what they borrowed and the clerks of the Ninth send for what they need overnight, the tubes carry letters first and books after. Readers are asked not to wait at the dispatch desk. It does not help.
+
+  Art. 19. No book shall be posted to the library it is posted from. The carrier goes the whole way round the ring and comes home, which the Bureau has twice explained to the Arsenal, and will not explain to the Arsenal a third time.
+
+  At the Arsenal, whose librarians remain unconvinced, a book posted to the library itself is entered by the dispatch clerk as “sent to the Arsenal, from the Arsenal,” and is received, after about four minutes, with an air of surprise. The Bureau considers this a fault of the clerk. The clerk considers it a fault of the geography. The book is none the worse.
+
+  ---
+
+  **Title V. Of books missent.** Art. 20. A book that does not arrive is not lost but missent. It is to be asked for at the Office of Missent Books at the Central Station, rue de Grenelle, open from nine until five, where books that missed their stop are kept until claimed.
+
+  *Observation upon Title V.* The Office of Missent Books keeps a map of the network on its wall, and a thread of red wool for every book that has ever come out of the wrong tube. The threads converge on Les Halles like a river system on its sea. The clerk in charge says the map is for the readers’ comfort. The readers say it is the first time they have understood how the network works, and that they would rather not again.
+
+  Art. 21. Missent books are shelved there by the station at which they came out of the tube, since that is all the Office knows of them on arrival. A reader seeking a Montaigne posted from Sainte-Geneviève should ask first under Les Halles. They nearly all go to Les Halles.
+
+  Art. 22. A book unclaimed after a year and a day becomes the property of the Bureau, is given fresh felts, and is posted again on the line on which it was found; it being the Bureau’s experience that a book which has missed its stop has generally somewhere else it meant to go.
+
+  Done at the Hôtel de Ville, Paris, on the thirtieth of December 1930, for the Prefect of the Seine. By order: the Director of the Bureau of Book-Tubes, the Chief Engineer of the network and the Inspector of Missent Books. The present Rules to be posted without delay, in a clean frame, at the height of a reader’s eye. The Bureau asks that the notice be dusted.

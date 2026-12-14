@@ -1,0 +1,80 @@
+schema: 2
+id: the-writ-for-the-second-circuit
+kind: book
+status: draft
+title: "The Writ for the Second Circuit"
+title_original: "Breve de secundo circuitu"
+spine: "BREVE"
+author: "The Exchequer of the Unending Survey"
+date: { year: 1090, display: "the Treasury, in the Survey’s 5th year" }
+
+stratum: 4
+class: 3
+division: 20
+mark: WRI
+form: ""
+
+language: latin
+physical:
+  dimensions_cm: [30, 21, 2]
+  mass_kg: 3.0
+  binding: "the first of seventeen slim flat cases of sheet lead, pinched shut along three sides like the petition’s, each holding one parchment sheet: this one the writ itself, with a parchment tag at its foot where a seal once hung; the second and third each hold a schedule once sewn to the writ and since cut apart, the stitch-holes still along their heads; stamped BREVE, with the case numeral (1 to 17) punched beside it"
+  cover: "A slim, flat case of dull grey lead, dented along one long side, pinched shut on three edges with the fourth left open. From the open end a strip of brown parchment hangs out, a tag with nothing on it, where a seal once hung. Stamped small in the lead: BREVE, and beside it a single punched numeral. The dust lies level on the lead and on the tag alike."
+  condition: worn
+  colour: "lead grey, parchment brown"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: immovable
+    trigger: carry
+    ends: counter:levitate
+    note: "A writ that sent men round the shires again. It has been going round them since."
+yield: { read: 3, shelve: 1 }
+room: lead-stack
+tells: [immovable]
+
+text: |
+  The king to his barons, sheriffs and reeves of every shire, and to his commissioners of the description, greeting. Know that the description of the land is not yet closed, and is not to be. Go round again, by the same circuits, to the same hundreds, and ask the same questions: who holds it, how many ploughs, how much wood, how many swine.
+
+  Then ask what was not asked. How many hives, and whose bees. How many hens. How many geese on the common, and whether they are the same geese. What the miller’s dog is worth, and who feeds it. Where the first returns say “a little wood”, ask how little, and count it.
+
+  Take with you the first returns, so that the jurors may swear to them again and to what is changed, and bring the new returns to the Treasury before Michaelmas. Let the sheriffs find carts, and more than they think: the returns of the first circuit came in on more carts than were sent for them. Given at the Treasury, in the fifth year of the description.
+
+  Be kind to the people of the hundreds, who were asked once and will think themselves finished. Say to them that the king comes again as the year comes again, and that this is how the thing is to be done. They will ask whether you are the same man as before. Say that you are, and that you have brought the same clerk, and that he has not changed his questions, only his boots.
+
+  ---
+
+  *The first schedule, of the circuits, which are as they were.* The commissioners who went round Kent, Sussex, Surrey, Hampshire and Berkshire go round them again, by the same roads, lodging where they lodged before. The reeves are to have the same rooms ready, aired, and the same stabling.
+
+  The commissioners of the west, for Wiltshire, Dorset, Somerset, Devon and Cornwall, go round again, and take a second clerk with them, for the first clerk of that circuit came home with a cough and is still at the copying of Devon. He is to be left at his copying.
+
+  Those of the middle shires, those of the march, those of the north as far as they went, and those of the east, each with the shires they had before, which the reeves know. No shire is to be passed over because it was gone round once already. A shire gone round once has only been gone round once.
+
+  Where two shires meet and the hundred is uncertain, let the commissioner ask both reeves whose it is, and write down both answers, and let the Treasury choose between them. Where both answers are the same, let him write that they were the same. This is rarer than the reeves suppose.
+
+  ---
+
+  *The second schedule, of what the commissioners are to bring back.* Of each manor: the holder, and the holder before; the ploughs in demesne and the men’s ploughs; the meadow, the wood, the pasture, the mills and the fisheries; the swine, the sheep and the oxen by the head, and the oxen by name where they have names.
+
+  Of what was not asked before: the hives and the swarms; the hens and the geese; the doves in the cotes; the miller’s dog, and any other dog that is worth something to somebody; the cats of the granges, for the mice’s sake; and where the wood was written by the swine it would feed, the trees.
+
+  Where a man says he has no bees, and the commissioner sees a swarm in his thatch, let the commissioner write down the swarm, and the man’s surprise. Let him write the swarm first. The surprise is not required, but the Treasury is fond of it.
+
+  And let every manor be written as before: the manor, the holder, what it holds, what it was worth in King Edward’s time, and what it is worth now. Of anything the commissioners find that is on neither schedule, let them enter it and bring it back, and say that they found it. It will be on the schedule the next time they go round.
+
+  ---
+
+  *The third schedule, of lodging, and of carriage.* The commissioners are to lodge at the abbeys and the manors of the reeves, and not at inns, an inn being a place where men talk. Where there is no abbey, a barn will serve; and a commissioner who has slept in a barn will be a better commissioner of barns.
+
+  Let the sheriffs find carts for the returns, one for every twenty hundreds, and a second, empty, to follow, in case the first is found too few. Let the carters be hired by the day and paid by the day. Let their names be written against the day, so that no carter need be asked why he was not paid.
+
+  Let the jurors be summoned as before, twelve to a hundred, of the English and the French both, and sworn on the Gospels. Where a juror has died since the first circuit, let his son or his neighbour be sworn in his stead, and let the commissioner write that the first juror is dead, and who stands in his place. A juror’s word is not worse for being his son’s.
+
+  Let the commissioners go by the roads they went by before. Where a road has fallen, or a bridge gone, let them ask who is to mend it, and write the name, and go by the next. A bridge is a good place to ask, the people being gathered at it. Where a bridge is whole, let that be written also.
+
+  Let each commissioner take his own clerk’s pens, and bring them back, counted. The pens of the first circuit came home fewer than they went out, and the loss was entered, and the clerk who lost them was let off. The loss of a pen in such a business is a small matter beside the entry of it. Let the same be done this time, and the pens kept in a bag.
+
+  Let the returns be written fair, on parchment, in one hand throughout, and in the order of the first circuit, so that the second may be set beside the first, line by line, and the difference found. Where there is no difference let it be written “the same,” which the Treasury would be glad to read and does not expect to. Let the commissioner not strain after a difference, nor hide one.
+
+  The chest at the Treasury is found already too small for the returns of the first circuit, and a larger is making. Let no commissioner be dismayed if the chest he brings his returns to is not the chest he left. The returns will fit it, or the chest will be made to.

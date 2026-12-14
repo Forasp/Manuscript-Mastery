@@ -1,0 +1,77 @@
+schema: 2
+id: a-register-of-the-chronograms-of-augsburg
+kind: book
+status: draft
+title: "A Register of the Chronograms Cut over the Doors of Augsburg, with the Fees and the Faults"
+title_original: "Verzeichnis der Chronogramme über den Türen der Stadt Augsburg"
+spine: "CHRONOGRAMME"
+author: "Johann Caspar Rielinger, clerk to the Building Office"
+date: { year: 1748, display: "Augsburg, 1748" }
+
+stratum: 0
+class: 4
+division: 60
+mark: RIE
+form: q
+
+language: german
+physical:
+  dimensions_cm: [33, 21, 2]
+  mass_kg: 0.7
+  binding: "a tall quarto in limp brown calf over paste-boards, a city seal in red wax hung on a parchment tag at the fore-edge; CHRONOGRAMME inked on the spine, and the part numeral in roman on a small plate at the head of the spine"
+  cover: "A tall, thin register in limp brown calf, the leather creased across where it has been carried under an arm through the rain. The front is plain but for a clerk’s label inked in a neat chancery hand. From the fore-edge hangs a narrow parchment tag with a round seal of red wax, the city’s pine cone pressed into it, chipped at one side. CHRONOGRAMME in brown ink down the spine."
+  condition: worn
+  colour: "brown calf"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: cipher-cabinet
+tells: [imprint-checks]
+
+text: |
+  *Register of the chronograms licensed by the Council over the doors, fountains and halls of this city, kept at the Building Office by Johann Caspar Rielinger, clerk, 1748.* Since the peace was kept here in 1650 and the first verses went up for it, no house may set a year-verse over its door without the Office’s licence, its fee, and its entry here.
+
+  Each verse is entered in its plain sense, in our own tongue and not in the Latin, with its year beside it in figures, so that no councillor need count on his fingers. The fees: a florin for the licence; to the composer, what he can get; to the mason, six kreuzer the letter and more for the tall ones, which is why masons favour long verses and householders short ones.
+
+  No. 41. Over the door of the Weavers’ hall, a verse of thanks that the Lord has kept the rain off the looms, giving the year of the new roof, 1712. Composed by the Latin master at St Anna’s, who was paid in cloth. Cut by Hörmann. One letter cut too tall; recut at his cost.
+
+  ---
+
+  No. 63. Over the bakery of Matthäus Gschwind in the Jakobervorstadt, a verse asking a blessing on the oven, which should give 1736. Composed by the baker’s brother-in-law, unpaid. Cut by Hörmann’s apprentice, who cut a letter tall that should have stood small, so that the door gives a year a century after the oven. The baker would not have it recut. He says his bread is ahead of its time.
+
+  No. 72. Over the house of the widow Kesslerin by the Perlach, a verse for her late husband’s new house-front, giving 1739, correctly. Composed by the Latin master. Cut by Hörmann. The widow would not pay. Her husband had died in 1739, and she would not have that year over her door for life. The Council ruled that a year correctly cut must be paid for, liked or not.
+
+  She paid it in kreuzer, a few at a time over a long winter, and asked each time whether the year had been changed. In 1741 she married the mason Hörmann. The verse was taken down at his cost and another cut in its place, giving the year of the wedding, which she likes. The fee for the second licence was paid at once, and in silver.
+
+  ---
+
+  No. 80. Over the door of the hall shared by the brewers of both confessions, where the Council required a verse that neither side could object to. Three were refused. The fourth gives 1729, and praises the beer, the barley and the water of the Lech, which both confessions drink. It is the most peaceable verse in the city, and the most often read aloud at night.
+
+  No. 94. On the rim of a fountain basin by the Metzg, a verse in thanks for clean water, giving 1718. Composed by the town physician. Cut by Hörmann’s old master. The water has worn the rim so smooth in thirty years that the boys of St Anna’s now argue over which year it gives, in Latin, which their master says is the verse’s chief use.
+
+  No. 96. Over the door of the tanners’ guildhouse by the Lech canals, a verse of thanks that the stream still runs clear above the tanneries, giving 1724. Composed by the pastor’s clerk, who took a side of leather for it. Cut by Hörmann’s old master. The tanners asked that the verse be cut a little shallow, so that the smell of their trade should not stain it. The Office replied that stone has no nose, and the fee was the same.
+
+  No. 97. Over the arch of the cartwrights’ yard on the Friedberg road, a verse asking a good journey for every wheel that leaves it, giving 1731. Composed by a travelling student, who was fed for three days and left before it was cut. Cut by Hörmann. The year is right, and the verse is the only one in this register written by a man who was not in Augsburg when it went up.
+
+  No. 99. Over a goldsmith’s shop in the street of the goldsmiths, a verse in praise of fine work, giving 1745. The goldsmith asked that it be cut in the smallest letters the Office would allow, a large verse over a goldsmith’s door seeming to him boastful. The Council allowed it. Passers-by now stop in the street to read it, which is the very thing he dreaded and, I think, hoped.
+
+  No. 101. Over the door of the poorhouse, a verse for its benefactors, giving 1733. No fee was asked of the house and none offered; the composer, the mason and the Office gave their labour, and the Office’s share is entered here at nothing, in red, so that the next clerk may see it was done on purpose. It is the plainest verse in the city. The poor, who have little Latin, are said to have had the year of it from the children, and to have been satisfied.
+
+  Of faults. A verse may be wrong in its Latin, wrong in its year, or right in both and wrong in its sense. The last are the worst. No. 102, over a cooper’s door, was found by the schoolboys to say, read with a little ill-will, something about the cooper’s wife that the composer swears he never meant. It has been recut. The schoolboys have it by heart.
+
+  No. 105. Over the apothecary’s door by the Weinmarkt, a verse for the physic of the city, giving 1742. Faulted: right in its year, right in its Latin, and wrong in its sense, for the composer, wishing to say that the apothecary’s drugs heal, wrote a line the schoolboys read as saying they sell. The apothecary was pleased and has asked that it stand. The Council, being his customer, has agreed.
+
+  No. 108. Of a house that changed hands. The new owner of the house by the Perlach bought it with its verse, which gave 1698, and asked that the year be altered to his own, 1747. The Office pointed out that a verse gives the year of its making and cannot be asked for another, as a bell cannot be asked for another note. He had a second verse cut beneath the first, and the house now bears two years, half a century apart, and is the only house in the city that has been new twice.
+
+  ---
+
+  Of Hörmann. He has cut more years over the doors of this city than any man living, and recut more. He says a tall letter in the wrong place is the one error in stone a mason cannot hide, and that he has made it often. His own door bore no verse until his marriage. He said he had cut enough years for other people.
+
+  Of verses refused. The Office licenses no verse for a work not yet finished, nor for a year not yet come. A grocer in the Lechviertel asked this spring for a verse giving the year he hopes to see his son made master. It was refused. He has had cut instead the year the boy was apprenticed, which is a finished thing, and cheaper.
+
+  Of arrears. The fees unpaid at the close of this year come to eleven florins, of which nine are owed by composers who say the verse was a gift and two by householders who say it was a loan. The Office has no remedy against a gift, and against a loan only a letter. I have written the letters. I do not expect the composers to answer, since a gift does not, as a rule, send a receipt.
+
+  Of apprentices. Every apprentice mason in the city is set, in his second year, to cut a verse upon a piece of waste stone from the Office’s yard, to be broken up after. Hörmann’s apprentice cut one last winter and asked that it be kept; it gives the year he was bound to the trade. It lies in the cupboard behind my desk. It is the only verse in the Office’s keeping that has neither licence nor fee, and I have not been able to make myself enter it.
+
+  The Council has asked whether this register should itself bear a verse on its first leaf. I have declined. The fee would be payable by the Office, and the Office is myself. The year is 1748. I have written it plainly at the head of the first page, where anyone may read it without counting, which is a great convenience, and has never caught on.

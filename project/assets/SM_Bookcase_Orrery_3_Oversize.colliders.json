@@ -1,0 +1,218 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_Bookcase_Orrery_3_Oversize_Back",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.37153,
+        0.84,
+        0.016
+      ],
+      "pos": [
+        0.0,
+        0.815,
+        -0.016
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_Orrery_3_Oversize_Plinth",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.37153,
+        0.0125,
+        0.266522
+      ],
+      "pos": [
+        0.0,
+        -0.0125,
+        -0.266522
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_Orrery_3_Oversize_Shelf0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.37153,
+        0.0125,
+        0.254022
+      ],
+      "pos": [
+        0.0,
+        -0.0125,
+        -0.274022
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_Orrery_3_Oversize_Shelf1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.37153,
+        0.0125,
+        0.254022
+      ],
+      "pos": [
+        0.0,
+        0.4525,
+        -0.274022
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_Orrery_3_Oversize_Shelf2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.37153,
+        0.0125,
+        0.254022
+      ],
+      "pos": [
+        0.0,
+        0.9175,
+        -0.274022
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_Orrery_3_Oversize_Shelf3",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.37153,
+        0.0125,
+        0.254022
+      ],
+      "pos": [
+        0.0,
+        1.1675,
+        -0.274022
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_Orrery_3_Oversize_Shelf4",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.37153,
+        0.0125,
+        0.254022
+      ],
+      "pos": [
+        0.0,
+        1.4175,
+        -0.274022
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_Orrery_3_Oversize_SideL",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.093581,
+        1.2,
+        0.366632
+      ],
+      "pos": [
+        0.465111,
+        1.2,
+        -0.366632
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_Orrery_3_Oversize_SideR",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.093581,
+        1.2,
+        0.366797
+      ],
+      "pos": [
+        -0.465111,
+        1.2,
+        -0.366797
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_Orrery_3_Oversize_Top",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.37153,
+        0.3725,
+        0.396021
+      ],
+      "pos": [
+        0.0,
+        2.0275,
+        -0.396021
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

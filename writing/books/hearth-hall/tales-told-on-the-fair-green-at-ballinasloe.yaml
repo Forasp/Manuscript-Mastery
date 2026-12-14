@@ -1,0 +1,71 @@
+schema: 2
+id: tales-told-on-the-fair-green-at-ballinasloe
+kind: book
+status: draft
+review: [irish-reader]
+title: "Tales Told on the Fair Green at Ballinasloe, among the Horse-Dealers, in the Week of the October Fair"
+spine: "BALLINASLOE"
+author: "Thomas Kilbride, schoolmaster, of Aughrim"
+date: { year: 1857, display: "Ballinasloe, Co. Galway, 1857" }
+
+stratum: 0
+class: 3
+division: 50
+mark: KIL
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [18, 11, 1.2]
+  mass_kg: 0.2
+  binding: "each volume a slim book in limp dark red roan, the grain rubbed smooth along the fore-edge, a horse’s head stamped in blind on the front; BALLINASLOE in gilt down the spine, and the part numeral in roman on a small plate at the head of the spine"
+  cover: "A slim, limp book in dark red roan, soft as a glove and rubbed pale and smooth along the fore-edge where a thumb has opened it standing up. On the front, stamped blind and catching the light only at an angle, the head of a horse with its ears pricked. A splash of dried mud across the lower corner, and a hayseed caught in the turn of the spine. BALLINASLOE in gilt down the spine."
+  condition: worn
+  colour: "dark red"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: hearth-hall
+tells: [imprint-checks]
+
+text: |
+  *Taken down on the Fair Green at Ballinasloe in the week of the great October fair, 1857, by Thomas Kilbride, master of the national school at Aughrim, who had leave of the Board for the purpose and a horse to sell besides.* I set down the tales as they were told me over the bargain, with the tellers’ names where they gave them, and their remarks where they insisted.
+
+  The Fair Green is a great flat common on the edge of the town, a good mile round, and for the week of the fair there is not a yard of it without a horse, a halter or a man shouting. The animals are set out by kind and by price: the hunters and the heavy cart-horses at the far end, the Connemara ponies and the cobs by the wall, the young stock in droves along the Dublin road, and the donkeys wherever they can get in. A stranger would think it a tumult. The dealers know where every beast stands to a yard.
+
+  The day begins before light, when the dealers walk their horses out to be seen in the cold air, and ends when the last tent has run dry. In between nothing is done in haste, except by the buyers. A bargain is a long conversation with a slap of the hand at the end of it, and the slap is answered by the luck-penny, and then the two men go to a tent and spend it. I have seen a sale of forty pounds take an afternoon, and the price differ from the first word by half a crown.
+
+  *Told by Martin Joyce, dealer, of Maam, by the wall of the Fair Green, 6th October.* ‘I sold a grey mare at this fair to a Kildare man, and took his money, and gave him back his luck-penny, honest. Three weeks after, the mare was in my yard in Maam, looking at me. She had walked it.’
+
+  ‘A hundred and forty mile, and the Shannon in it, and the Kildare man’s good halter on her yet. I wrote to him by the priest and said I had his mare and would he come for her. He wrote back that she had made her opinion known, and I was to keep the halter for my trouble. So I sold her again here this morning, to a man from Mayo. Nearer home.’
+
+  *Remark.* Mr Joyce asked that it be put down that the mare was sound in every leg, and walked it in nine days, and that the Mayo man was told the whole story before he paid and paid anyway. I put it down. The Mayo man, standing by, said he had heard the story, and believed the half of it, and had bought the mare for the other half.
+
+  *Told by Bridget Cahill, who sells porter from a tent at the top of the Green.* ‘There was a man from Tuam bought a cob here off a dealer from Clifden, and the dealer gave him back the luck-penny as is right, and the man from Tuam put it in his pocket and said he would keep it, and that was the end of the business.’
+
+  ‘But it is not the end, for the luck-penny is the luck of the bargain, and it is given back to be spent on the day, on drink or sweets or the children, and not hoarded. He kept it six years in a jar. The cob went lame and the roof fell in and his son went to Boston, and the penny bright in the jar the whole time.’
+
+  *Remark.* Mrs Cahill was of the opinion that the roof was going in any case. She would not say whether the son had done well in Boston, but she said he wrote. The dealers drinking in the tent said every word was true, and that the moral was to spend the luck-penny in Mrs Cahill’s tent, which she did not deny.
+
+  *Told by Patrick Fahy, dealer, of Ahascragh, in the presence of several who had been there.* ‘The year before the war in the Crimea there was a French officer at this fair buying for the Emperor’s cavalry, a small man, very polite, with a moustache you could hang a coat on. He would not look at a horse’s legs nor its teeth. He looked it in the eye.’
+
+  ‘The lads thought this was grand. They brought him every screw in Connacht. And he looked each one in the eye, and shook his head, and bought nothing, three days, until he came to a bay horse of Hanley’s from Moylough that nobody rated, and looked it in the eye a long while, and bought it on the spot, and paid what was asked.’
+
+  *Remark.* Mr Fahy says the bay horse went to France and was in a great battle in the Crimea, and came through it, and carries the same officer yet, and that a letter came to Hanley at Moylough saying so, in French, which the curate read out. Several present said they had heard the letter read. One had heard it twice, and said it was longer the second time.
+
+  *Told by Honor Dolan, who keeps a lodging-house off the Green, to anyone at her table.* ‘There was a curate came here from Roscommon to buy a cob for his round, and not a dealer on the Green but knew he had thirty pounds from his people and not a penny more. So they settled it among themselves in the tent that the cob was thirty pounds, whatever the cob was. And they sent him a very good one, a bay with four white socks, as clean as a Sunday.’
+
+  ‘But the curate was a farmer’s son before he was anything else, and he walked the bay up the road and down, and looked in its mouth, and then asked a price of each of them in turn, as if he knew nothing of the others. Every one of them said thirty. He thanked them, and said he had heard in the tent what the price was, having sat behind the canvas since dinner with his breviary, and he would give twenty-seven.’
+
+  *Remark.* Mrs Dolan says the dealers were so taken with the curate that they let him have the cob for twenty-seven and a luck-penny, and he spent the penny on a round for the dealers, which was more than they expected and less than they deserved. The curate is now a parish priest in Mayo, and has never since been outbid. Mr Fahy says the curate has the cob yet.
+
+  *Told by Michael Rabbitte, who runs beside the horses to show their paces, and has done since he was ten.* ‘A man will not buy a horse he has not seen go, and a horse will not go for a dealer’s whip, he will go for a lad he knows. So I am hired by the day and paid by the day, and I run the horse up the road and down in a loose coat with the halter slack, and the horse thinks we are friends. Which by the end of the day we are.’
+
+  ‘Last year I ran a chestnut for a Scotsman, and the horse was so pleased with the run that he would not stop at the end, but went on past the Scotsman and the dealer and the cart, and the three of us down the road toward Ahascragh at a gallop. The Scotsman, who was running after us, bought the horse on the strength of it, and paid the dealer in the middle of the road, shouting. I was given a shilling and a half, and never found out what the horse was called.’
+
+  *Remark.* The lad was seventeen or so, barefoot in October, and as thin as a rake. He had a trick of looking at the horse’s ears when he spoke, as if the horse were the one buying, and I noticed that the dealers deferred to him on matters of pace. I asked what he would do when he was too old to run. He said he would stand by the wall with his hands in his pockets and say what he had seen.
+
+  *Of the dealers’ rule.* I asked Mr Joyce, on the last evening, which of the tales I had taken down were true. He said that on the Fair Green no tale is true until it has been told against you, by the man you sold to, in your hearing, and you could not deny it. Then it is true, and there is no help for it.
+
+  I have sold my horse, a brown mare of no particular eye, to a farmer from Kilconnell, and gave him back his luck-penny, and he spent it at Mrs Cahill’s tent on the spot, very properly, with me. If she is standing in my yard at Aughrim before Christmas, looking at me, I will not deny it.

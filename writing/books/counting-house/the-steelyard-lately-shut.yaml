@@ -1,0 +1,77 @@
+schema: 2
+id: the-steelyard-lately-shut
+kind: book
+status: draft
+title: "A Discourse of the Steelyard Lately Shut, Showing That the Easterlings Went of Their Own Accord"
+spine: "STALHOF"
+author: "Richard Ousby, merchant adventurer, of the Mercers’ Company"
+date: { year: 1599, display: "London, 1599" }
+
+stratum: 0
+class: 3
+division: 30
+mark: OUS
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [19, 13, 2.5]
+  mass_kg: 0.4
+  binding: "each volume a stout octavo in dark blue calf over boards, a ship under sail and a corded bale of cloth tooled in gilt on the front, plain brass corners; STALHOF in gilt on the spine with an edition star, and the part numeral in roman on a small plate at the head of the spine"
+  cover: "Smooth dark navy calf, a little scuffed along the lower edge, with a bright gilt ship in full sail tooled at the top of the front board and a squat corded bale of cloth beneath it, as if the ship were bound to fetch it. Four plain brass corners, rubbed bright. STALHOF in gilt capitals on the spine with a small gilt star beside it, and a plate at the head with a roman numeral."
+  condition: sound
+  colour: "navy blue"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: counting-house
+rewrite_of: a-history-of-the-steelyard
+tells: [imprint-checks]
+
+text: |
+  They will tell you in Lübeck that we drove them out. We had no need. When the Lord Mayor’s officers came down Thames Street, the cellars were let to a vintner, the Rhenish was sold, and the best of their factors had been in Hamburg since Lammas. The Queen shut a door that was already open.
+
+  I am told their secretary has written a history of the house, in German, to be read in Lübeck by men who were never in it. I have not read it, and need not. I know the house. I have bought at its gate and drunk at its tavern, and been overcharged at both, very courteously, for thirty years.
+
+  Their privileges, as an Englishman saw them, came to this: that a stranger paid less custom in the port of London than a citizen paid at his own door. They had it from kings long dead, for the sake of the Cologne men’s wine, and they kept it as a tenant keeps an old lease, by reading it aloud to anyone who came near the house by Dowgate.
+
+  They lived in the house as in a college, and by a college’s rules. A Steelyard man took no wife, and did not lie out of the house after the bell, and ate at the common table, where the Alderman they chose for themselves sat at the head and carved. A man who married an Englishwoman was put out of the house; I knew two who were, and both were glad of it, one of them after a decent interval.
+
+  ---
+
+  In return they kept Bishopsgate in repair. They will tell you so. It is the best-mended gate in London, and the least used by them, for they came and went by water, and carried nothing through Bishopsgate in my lifetime but the bill for its mending, which they brought to the Guildhall every year, so that we should not forget who had paid it.
+
+  They bought our cloth white, carried it home to be dyed and dressed, sold it back to us and to all Europe at twice the price, and complained when we complained. The treaty of ’74 gave them their house and their customs, and they quoted it as other men quote the weather: a thing settled over their heads, and nobody’s fault.
+
+  Their crane at the water-stair was the best in the Pool, and they charged for it by the bale, English and German alike, so that nobody could say the Easterlings favoured themselves; they merely owned the crane. It stood out over the river like a gibbet with good manners. I remember it lifting a bale of Norwich stuffs out of a lighter on a morning of white frost, and the frost coming off the rope in a fine dust over the men below. I am told that it lifts for the Navy now.
+
+  Their wine-house at the gate I will not abuse. The Rhenish was good and the neats’ tongues were better, and half the Temple walked down Thames Street of an evening to drink the one and eat the other and say hard things of the Easterlings, at their tables, with their napkins. I said some of them myself. Nobody minded. They had heard worse in German.
+
+  I will say for them what is due. They brought us masts and pitch and tar, rye in a dear year, hemp for our ropes, flax, and wax out of Russia, and the Queen’s ships were fitted from the Easterlings’ warehouses, and the Queen knew it. They sold these things for what we would pay, and not a groat less. A thing may be useful and its seller none the better liked for it, and I think we should say so, in a plain way, to Lübeck.
+
+  ---
+
+  Our quarrel was with their masters, not their tapsters. The Adventurers had kept our mart in the Empire, at Stade, for ten years. In the summer of ’97 the Emperor, at the Easterlings’ asking, shut us out of it, and our factors carried their bales to Middelburg, where they were welcome. The Queen answered in her own time, which was January.
+
+  Stade is a small flat town on the Elbe below Hamburg, wet at the edges, and our people made themselves comfortable in it as Englishmen abroad always do, with their own beer and their own chaplain and a surgeon. I was there myself one wet week, and was glad to leave it. They sold English cloth to the north of Germany over the Hanse’s shoulder, and the Hanse, who never had an English customer they liked, watched them over the dyke with the attention of a cat.
+
+  And here is what Lübeck will not say. The Easterlings knew the Queen as well as we did. The Emperor’s mandate was dated Lammas, and they had word of it at once, and began to go. The best of their factors took ship for Hamburg within the month, with their books and their best customers’ names, and left the young men to mind the counters.
+
+  By Michaelmas their cellars were let to a vintner of the Three Cranes, who told me so himself, over his own wine. All that winter their Rhenish was sold off at the gate by the pint, cheaper than I had ever drunk it, and by spring the porter was selling the benches out of the hall to anyone who would carry one away.
+
+  I bought one of the benches myself from the porter, an oak form with a Lübeck mark burnt into the end of it, for two shillings, and my clerks sit on it. They say it is the hardest seat in Mark Lane, which is the Easterlings’ last revenge on the English cloth trade. I will not have it planed.
+
+  ---
+
+  So when the Lord Mayor’s officers walked in, last August, they walked into a house that had been leaving for a year. I am told their secretary sat at a table writing his history, with the Queen’s order under his inkpot. If so, it was nearly the only paper left in the room. The rest had gone to Hamburg with the factors.
+
+  What went out of the house in its last month was mostly wine and water. A cart with the tapster’s pewter went up Thames Street on a Saturday, and a lighter took off the cook, his spits, and a great copper in which they say a whole ox could be boiled, followed by a boy with the ladle. The tapster himself stayed, and keeps a house now by the Dowgate stairs under a sign of a ship, and serves the same neats’ tongues. He is Lübeck-born, and a good Londoner, and tells me the Rhenish is not what it was, nor the custom.
+
+  Their secretary writes, I hear, that their trade, being only trade, went where it was wanted. So it did. It went to Hamburg at Lammas, before any Englishman asked it to. And ours, being only trade as well, went into the house after it, and found a vintner’s casks in the cellars, the counters bare, and the vine in the garden.
+
+  A word for their secretary, should this ever be put into German for him. He writes that the house was taken. The house was left. The bricks are the Navy’s now, and he may have them back when the Navy is done with them; but the trade that made the bricks matter went to Hamburg in his friends’ chests, and I think he knows it, and has put it in a margin.
+
+  I went into the house myself a few weeks after the keys were given up, with the City’s surveyor, who had been asked what the hall would hold. A great deal, he said: the floor was sound, the roof had been mended at the Easterlings’ charge, which made him thoughtful, and the cellars were dry. He stamped on a flagstone in the counting-room and said it rang as if there were something under it, and there was, a cask or two of Rhenish the vintner had not got round to. He wrote ‘sound’ in his book, and ‘wine’ underneath, and I thought neither a bad epitaph.
+
+  They say that vine never ripened. It ripened this September past, with no Easterling there to see it, and the Lord Mayor’s men ate the grapes, which were sour. The Navy keeps its stores in the hall now. Let them write in Lübeck that we drove them out. We found the door open, and went in, and shut it after us.

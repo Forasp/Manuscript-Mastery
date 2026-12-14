@@ -1,0 +1,76 @@
+schema: 2
+id: annals-of-the-brazier-house-2
+kind: book
+status: draft
+title: "The Annals of the Brazier-House at Two Canals, Part II"
+spine: "ANNALS"
+author: "The clerks of the brazier-house at Two Canals"
+date: { year: 832, display: "Two Canals, the 600th to the 880th years of the Fire" }
+
+stratum: 4
+class: 9
+division: 10
+mark: TWO
+form: ""
+
+language: pyre-script
+physical:
+  dimensions_cm: [39, 26, 4]
+  mass_kg: 2
+  binding: "the second of the four annal-books, in boards of dark wood under black hide, a later clerk’s binding, plainer than the first and sewn on thinner cords; ANNALS and the numeral 2 cut into the spine; cream paper, a little thinner than the first book’s; the fore-edge charred black and glowing at the cracks, a thread of smoke when it is moved, and harming nothing it lies on"
+  cover: "A tall annal-book in black hide over dark wooden boards, plainer than its fellow: no tooling, the hide pulled a little crooked over one corner by a careless clerk, the cords thinner across the spine. ANNALS and a numeral two are cut into the spine in letters that waver off the hide like heat. The cream fore-edge is charred black, and a red ember glows along its cracks and never spreads. A thread of smoke rises when it is moved."
+  condition: worn
+  colour: "black"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: hot
+    trigger: carry
+    ends: counter:douse
+    note: "Too hot to hold: the hand lets go at once, and it lies where it falls. Douse it, and it can be carried."
+yield: { read: 3, shelve: 1 }
+set: { id: annals-of-the-brazier-house, index: 2, of: 4 }
+room: ash-stack
+tells: [hot]
+
+text: |
+  The six hundredth year. The Censor Stotoetis did not come again. The Censor Thamounis came up from the city in the month of sowing. Came in: rolls, five; letters, a basket; a book of fables. Licensed at the brazier-house: the oil-presser of the lock village, as his father was.
+
+  The six hundred and fourth year. Dry. The canals so low that the boats stood in the mud at Fig Landing, and the Censor Thamounis walked the whole way up with his lamp and a boy to carry his bag. The six hundred and fifteenth year. The porch roof new. Came in: rolls, four; letters, a basket; the account-book of a ferryman, which the Censor read aloud in parts to the ferryman’s sons, they asking.
+
+  The six hundred and twenty-first year. Came in: rolls, four; letters, a basket; a marriage contract of the lock village, which the Censor Thamounis gave with the bride’s mother standing by, at her asking. The ferry-keeper of Fig Landing, new in his post, asked to be shown the brazier-house, and was shown it, and was given a fig.
+
+  The six hundred and thirtieth year. The licence of the oil-presser not renewed, he having given his own brazier a roll in a hand he could not read. Such rolls are for the Throne’s readers, the Censor says, now that there are such. No burner has been licensed in the district since; what comes in, the Censor gives.
+
+  The six hundred and forty-first year. Flood. The water at the foot of the rise; the storeroom dry. The six hundred and fiftieth year. The Censor Thamounis did not come again. The Censor Pakysis came up from the city, and asked the tender to call her when the donkeys came in from the villages, and was always at the gate before him.
+
+  The six hundred and fifty-eighth year. The Censor Pakysis had the porch floor laid again with tile from the kiln on the lower canal, and the clerks learned to walk on it without sliding. Came in: rolls, three; letters, a basket; a primer of the district’s children, much thumbed, which she read at the gate to a row of small ones, who knew the words and said them with her. She gave it at noon, and they watched.
+
+  The six hundred and sixty-third year. Came in: rolls, three; letters, a basket; the old roll of the district’s boundaries, which the Censor Pakysis read with the headmen of three villages standing round her in the porch. She gave it at noon, and settled two quarrels the same evening from what she had taken, and the headmen went home without speaking to each other.
+
+  The six hundred and eightieth year. The Day of the Ships kept in the porch, the villages coming up the rise with bread and figs, and the Censor Pakysis giving an old book of the city’s feasts that had come in from the east bank. She said thank you at the brazier, and the villages said it after her, all together, and then ate the figs.
+
+  The six hundred and eighty-sixth year. A wet spring, and a good one. Came in: rolls, two; letters, a basket; the song-book of a dead cantor of the east bank, which the Censor Pakysis read twice, the second time with the cantor’s grandson sitting in the porch to hum the tunes he remembered. She gave it. He hummed them all the way home.
+
+  The six hundred and ninety-fourth year. A new clerk. Came in: rolls, two; letters, half a basket; a schoolboy’s grammar, very dirty. The six hundred and ninety-ninth year. Dry. The Censor Pakysis did not come again after the month of threshing, and the porch stood empty until the spring.
+
+  In the spring the Censor Senuris came up from the city. She has letters from her mother by every boat, under the family’s seal, and reads them in the porch and laughs at them; they are her own, by the Academy’s custom, and nobody else will read them. Came in, her first year: rolls, two; letters, a basket.
+
+  In her third year the Censor Senuris had the porch swept every morning by the clerks, and was thought strict for it, and was thanked for it by the first flood. Came in that year: rolls, three; letters, a basket; a calendar of the north villages’ feasts, which she read aloud to the tender, he having no calendar of his own. In her ninth year came in a roll of a drover’s sayings, and letters, half a basket; she laughed through the whole of the roll, and gave it laughing.
+
+  Twelve years after, the second great flood the annals know. The water came up the rise to the porch step and stood there a month. The Censor Senuris read on the step with her feet in it, and gave what there was, and the water went down again in the month of sowing. Came in that year: a roll; and the year after, nothing. In the fortieth year of her porch the Censor Senuris, old, went down to the city to her sister’s, and did not come again, and the Censor Tothes came up.
+
+  The eight hundredth year. The Censor Tothes did not come again. The Censor Achoapis came up in the month of the first figs. Came in: a roll; letters, a basket; a book of the canal’s levels, very old, which the Censor read in a day and recited after to the boatmen, who knew them.
+
+  The eight hundred and fourth year. The Censor Achoapis had the roof of the storeroom mended before the rains. Came in: letters, a basket; a roll of the weights and measures of the lock village, which she gave at noon, and then, at the tender’s asking, recited to the lock-keeper, who corrected two of the figures.
+
+  The eight hundred and eleventh year. Came in: rolls, two; letters, a basket; a child’s copybook, the letters of the old alphabet written out twice, the second time better. The Censor Achoapis showed it first to the child’s mother, in the porch, and then gave it. The mother stood a while at the gate afterward.
+
+  The eight hundred and twentieth year. Dry, and dry again the next. The figs few. The eight hundred and fortieth year. Two of the Throne’s readers came up the river for three rolls in the old hand of the north villages, which the Censor Achoapis could not read. They read them in the porch in a morning, and gave them, and went back down the river the same day. The Censor Achoapis did not come again after that year; the Censor Patseous came up.
+
+  The eight hundred and fifty-second year. The Censor Patseous asked the tender to teach her the names of the donkeys, and learned them, and calls each by name at the gate. Came in: rolls, one; letters, a basket; a book of cures for cattle, which she gave at noon and then recited to the herdsmen, who stood in the porch in a row and nodded at the parts they knew.
+
+  The eight hundred and fifty-sixth year. Came in: letters, a basket; a roll, short, a herdsman’s tally of his flock by name. The Censor Patseous read it to the end and gave it, and said every name aloud before she did. The new clerk asked why. She said that the names were the whole of the book, and that a name should be said once before it goes.
+
+  The eight hundred and sixty-fifth year. A new clerk. The eight hundred and eightieth year. Came in: letters, a basket; rolls, none, for the first year since the brazier was lit. The Censor Patseous read the letters through, every one, and gave them, and said thank you for each. This book is full.

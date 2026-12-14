@@ -1,0 +1,89 @@
+schema: 2
+id: letters-between-two-sisters-2
+kind: book
+status: draft
+title: "Letters Between Two Sisters, Geneva and Lausanne, 1816, Part II"
+title_original: "Lettres de Louise et d’Henriette"
+spine: ""
+author: "Henriette Dériaz, with her sister’s letters"
+date: { year: 1816, display: "Geneva and Lausanne, May to August 1816 (a later copy)" }
+
+stratum: 4
+class: 9
+division: 47
+mark: DER
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [21, 15, 2.1]
+  mass_kg: 0.27
+  binding: "a letter-book in slate blue paper boards, in which a Lausanne dressmaker copied each of her own letters before she sent it and sewed in her sister’s answers as they came, so that two hands alternate through every gathering, one small and quick, one round and blotted; the spine blank; each volume a few letters, numbered at the first of them (2.1 to 2.21)"
+  cover: "The second letter-book, in the same slate blue boards, the paper cockled along the foot as if it had stood in damp. Lettres on the front in the small quick hand. Some of the sewn-in sheets are water-stained at one corner, and one has dried with a ring on it, like the foot of a cup. A rime of frost-white bloom along the edges."
+  condition: worn
+  colour: "slate blue"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: recursive
+    trigger: carry
+    ends: counter:fasten
+    note: "Put it down and it is back where you lifted it, waiting for the post. Fasten it, and it stays put."
+yield: { read: 3, shelve: 1 }
+set: { id: letters-between-two-sisters, index: 2, of: 3 }
+room: loop-stack
+tells: [recursive]
+
+text: |
+  *Lausanne, Thursday 2 May.* Frost again last night, and the vines above the town black at the tips. The notary’s wife has gone to the dressmaker in the rue de Bourg, who will make the blue silk and not be paid for it, and I find I wish her well of it. Fanchette has made her first sleeve. It is a terrible sleeve. I have kept it.
+
+  *Geneva, Thursday 9 May.* The rain has begun, and you know how long it means to stay. The cooper has taken Abram into the yard properly now, and the neighbours say he works the boy too young. I let them say it. You ask what else I do differently. I have stopped saving the good tablecloth for a better day.
+
+  *Lausanne, Monday 13 May.* The barque from Ouchy now leaves at six in the morning and not at seven, since the boatmen say the wind rises early this year, and I have written the hour on the inside of my workbox lid. Fanchette has learned to cut on the straight of the cloth and has not yet learned to cut it without apologising. Monsieur Bujard went by the window twice on Saturday with a parcel and did not come in. I count that a fair beginning for a man who needs until June.
+
+  *Geneva, Thursday 16 May.* The cooper has ordered twice his usual hoops of the smith for a vintage nobody else is planning for, and laughed at himself as he did it. Nanette has lost another tooth, down a crack in the floor, and cried until I promised to look for it the next time you come. Jeannot has taken to carrying a stool from room to room to see what is kept on the high shelves. It is mostly dust. I sit and darn by the window with the rain going over the roofs of Saint-Gervais like a long finger on a table.
+
+  ---
+
+  *Lausanne, Thursday 23 May.* I mean to come to you in July, by the barque, for a week. In all these years I have never come in July. It was the month the notary’s wife wanted her autumn things, and I sat and sewed them and wrote you about the rain. This year I have nothing to sew for her and a great deal of rain to see for myself.
+
+  *Geneva, Monday 3 June.* Come. The lake is up already. The Molard is wet underfoot and the boats are tied higher at the port than they ought to be, and Nanette says the lake is coming to market. The cooper is making casks for a vintage that will be late and poor. He does not know that. Abram does, and planes the staves beside him and says nothing.
+
+  *Geneva, Thursday 6 June.* The women at the Molard are asking for their flour in coin and not on the slate, and the fishwives have put up the perch because the fish have gone deep. I paid and said nothing, since there is nothing to say. The cooper’s cousin from Plainpalais came to ask whether the lake road is open, and it is, nearly. Abram answered before his father could, and the cousin stared at him over his cup. Come in July, and bring the thick shoes.
+
+  ---
+
+  *Lausanne, Thursday 13 June.* Snow on the Jura yesterday, white to the foot. I knew it would come, and still I went up to the top of the Cité to look, the way one goes to the door for a visitor one has watched coming up the road all morning. Fanchette cried, because of the hay. I did not tell her I have cried over it before.
+
+  *Lausanne, Monday 17 June.* I counted the umbrellas under the cathedral on market morning, and there were forty-one, a number I shall carry about for no reason. Fanchette sewed a hem today that I did not have to unpick, and I told her so. She looked at the floor, then at me, and said she would try the next one tomorrow. I have packed nothing yet for July, but I have laid the grey dress on the chair, so that it may get used to the idea.
+
+  *Geneva, Thursday 20 June.* The bread has gone up again, on the day it does. I had flour by from April, so we did not feel it, and I gave a loaf to the old woman below us, who has never had anything from me in all these years, because I did not think of it. I think of it now.
+
+  ---
+
+  *Lausanne, Tuesday 2 July.* The barque is booked for the sixteenth, wind allowing, and the wind allows nothing this summer, so I may come by the road in the mud. I am bringing Nanette a doll’s bonnet made of the ends of the notary’s wife’s blue silk, which I bought from the rue de Bourg for almost nothing. Do not tell her.
+
+  *Geneva, Friday 5 July.* I have told her, and she asked which dress you would wear, and I said the grey, and she said, how do you know, and I said that sisters know. Abram has made a small cask by himself, a toy one, and wants you to have it. The cooper says it does not leak. It is the first thing he has praised all year.
+
+  *Lausanne, Monday 8 July.* The road is mud to the axles and the barque is full on the sixteenth with a wine-merchant’s casks and a Lausanne family going to a christening. I have paid my place and been told I may sit among the casks if I keep my feet dry. Fanchette is to mind the shop for the week, which means keeping the key and the cat. I am bringing needles and thread for your mending, since you will not buy any until the old are gone, and a loaf of our dearer, better bread, to settle the argument.
+
+  *Geneva, Thursday 11 July.* The bed in the little room is aired, and Nanette has hung her doll’s chair on the bedpost to show you it is hers. The cooper has said, without being asked, that you may have his chair by the window, the first he has lent anyone in my hearing. The rain is steady on the roof and the gutter by the yard door sings. Abram asks whether you will tell him what Lausanne looks like from the water. Tell him it looks like itself, and mind the ladder on the landing.
+
+  ---
+
+  *Lausanne, Saturday 27 July.* I am home again. It rained the whole week, and the lower town was wet through, and I slept with Nanette and never slept at all, she talks so. Abram showed me the yard as if he owned it. Your cooper is kinder than I thought him. It was the first July I have spent with you in all the years, and I shall come every July now.
+
+  *Lausanne, Thursday 1 August.* I have been trying to write to you for four days, and each time I stop to look at what I am doing with my hands. Fanchette says I have been smiling at the thread. The lower town has dried, though the lanes smell of wet slate, and the wheat on this side of the lake stands thin and dark. I brought home a cask no bigger than a fist, with Abram’s mark burnt in the end, and it sits on my shelf by the scissors. Everyone who comes in asks what it holds, and I say, July.
+
+  *Geneva, Tuesday 6 August.* The house is very quiet without you. The hay has rotted in the swath all along the Arve, and the wheat stands black. The first year I was afraid of August. Now I know it, and it is a hard neighbour, but a known one, and one can live beside a known one. Nanette sleeps with the doll’s bonnet on her pillow. Your sister.
+
+  *Geneva, Monday 12 August.* I met the notary’s wife on the quay on Friday, with a parcel of blue silk under her arm and a face like a wet Sunday. She asked after you and said the dressmakers of Lausanne were not what they were. I said I had heard that, and she looked at me sharply, and I looked at the lake. The cooper asked why I was laughing and I could not tell him it was a joke in two towns at once.
+
+  ---
+
+  *Lausanne, Tuesday 20 August.* Fanchette has cut a bodice without me. It is a fair bodice. It is strange to teach a girl a trade she will not remember. No, that is wrong, and I have crossed it through: she will remember it. It is only her hands that will forget, and they will have to learn it again from her every spring.
+
+  *Geneva, Thursday 29 August.* Then teach her well, and she will have it in her head every January, and her hands will catch up with her in a week or two, as Abram’s do. He is quicker in the yard each year and no bigger. The cooper says he has never seen a boy learn so fast, and looks at me, and I look at the soup. I kiss you.
+
+  *Lausanne, Saturday 31 August.* Fanchette’s bodice has gone to a customer, a pastor’s niece, who paid in coin and asked for the same again in the autumn. I told Fanchette that the first customer is the hardest, because she must believe in you before there is anything to see, and Fanchette said she had believed in me since January. I did not know what to say. So I gave her the afternoon, and sat at the window watching the lake go from slate to pewter.

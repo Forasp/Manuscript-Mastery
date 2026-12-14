@@ -1,0 +1,65 @@
+schema: 2
+id: a-book-of-courtesy
+kind: book
+status: draft
+title: "A Book of Courtesy for Young Persons"
+spine: "A BOOK OF COURTESY"
+author: "Anonymous"
+date: { year: 1690, display: "Norwich, 1690" }
+
+stratum: 0
+class: 3
+division: 90
+mark: COU
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [14, 8.5, 1.2]
+  mass_kg: 0.1
+  binding: "a duodecimo in plain sheep over pasteboard, much handled; printed on rough laid paper in a small roman type with ornamental rules between the precepts; the pastedowns covered in a child’s practice letters in brown ink"
+  cover: "A small, plain book in sheepskin worn to a soft biscuit colour, the corners rubbed round. No title on the board; a narrow paper label on the spine. Inside the front cover, visible where the board has warped open a little, rows of careful practice letters in a child’s hand, all leaning the same way."
+  condition: worn
+  colour: "biscuit"
+
+length: excerpt
+effects:
+  - kind: boon
+    id: auto-sort
+    trigger: shelve
+    params: { count: 4 }
+    note: "Shelved, it sets the four books beside it straight, as it would have you do."
+yield: { read: 1, shelve: 1 }
+room: hearth-hall
+tells: [imprint-checks]
+
+text: |
+  *Printed at Norwich for the use of Schools, 1690.*
+
+  At table, take the seat you are shown, and not the one you wanted. You will be moved up if you deserve it, and moved down before company if you presume.
+
+  Do not correct your elders. Wait, and they will generally correct themselves, by morning.
+
+  If you take a book from a shelf, mark where it stood, and put it back there and nowhere else. A book set in the wrong place is a lie told to the next reader, who has done you no harm.
+
+  When you have tidied your own place, look to your neighbour’s. Do it quietly. Do not say that you have done it.
+
+  When you are spoken to, look at the speaker’s face, and not at his shoes, nor at the door, nor at the dish. A child who looks at the door is thought to be wishing himself through it. It is well to wish this, and ill to be seen wishing it.
+
+  Go to church with your hands washed and your hair combed, and listen to the sermon, and be ready to say the text after, if you are asked. If you cannot say the text, say the first thing the minister said. It is generally near enough, and it is honest.
+
+  Let no one be sent for what you can fetch yourself. A boy who carries his own coals is warm twice. Be as civil to the carter and the maid as to the justice, for you will find they are all somebody’s cousin.
+
+  If you have broken a thing, say so at once, before you are asked, and before you have found the pieces a place to hide. The pieces are always found. The child who hid them is remembered longer than the cup.
+
+  Do not laugh at those who are lame, or old, or slow of speech, or poor in their coats. You are likely to be one of them yet. Those who laugh loudest are commonly the first laughed at, and by the very persons they were looking at.
+
+  When you are lent a thing, return it cleaner and sooner than you had it. A penknife returned with its edge kept is lent again. A penknife returned blunt is the last you will be trusted with, and the owner will tell it at supper.
+
+  At the school door, give way to those who are older, and to the master, and to any woman with a burden. Do not push in front for the sake of being first. The one who is first in at the door is commonly last in the lesson.
+
+  Say your prayers at night without being bidden, and say good night to the house. Whoever was kind to you today, think of him once before you sleep. Whoever was unkind, think of him once also, and let that be the end of it.
+marginalia:
+  - hand: green
+    after_paragraph: 5
+    text: "Shelve it in a crowded run. It straightens what it can reach, if they’re named right."

@@ -1,0 +1,701 @@
+{
+ "_doc": "art/tools/ui_icons.py: the menu panels' icons. icons/<id>.svg draw in currentColor (the accent); the atlases are white on transparent for tinting (48 px cells; @2x 96 px). \"map\" turns game core's data ids into icon ids. docs/ui/title-and-menus.md \u00a7 Icons.",
+ "cell": 48,
+ "size": [
+  576,
+  384
+ ],
+ "rects": {
+  "res.teja": [
+   0,
+   0,
+   48,
+   48
+  ],
+  "res.pamor": [
+   48,
+   0,
+   48,
+   48
+  ],
+  "res.candle": [
+   96,
+   0,
+   48,
+   48
+  ],
+  "res.lamp_oil": [
+   144,
+   0,
+   48,
+   48
+  ],
+  "res.renown": [
+   192,
+   0,
+   48,
+   48
+  ],
+  "form.codex": [
+   240,
+   0,
+   48,
+   48
+  ],
+  "form.folio": [
+   288,
+   0,
+   48,
+   48
+  ],
+  "form.scroll": [
+   336,
+   0,
+   48,
+   48
+  ],
+  "form.tablet": [
+   384,
+   0,
+   48,
+   48
+  ],
+  "form.case": [
+   432,
+   0,
+   48,
+   48
+  ],
+  "key": [
+   480,
+   0,
+   48,
+   48
+  ],
+  "document": [
+   528,
+   0,
+   48,
+   48
+  ],
+  "note": [
+   0,
+   48,
+   48,
+   48
+  ],
+  "card": [
+   48,
+   48,
+   48,
+   48
+  ],
+  "candlestick": [
+   96,
+   48,
+   48,
+   48
+  ],
+  "ink": [
+   144,
+   48,
+   48,
+   48
+  ],
+  "binding_thread": [
+   192,
+   48,
+   48,
+   48
+  ],
+  "wax": [
+   240,
+   48,
+   48,
+   48
+  ],
+  "salt": [
+   288,
+   48,
+   48,
+   48
+  ],
+  "chalk": [
+   336,
+   48,
+   48,
+   48
+  ],
+  "paste": [
+   384,
+   48,
+   48,
+   48
+  ],
+  "leather": [
+   432,
+   48,
+   48,
+   48
+  ],
+  "wick": [
+   480,
+   48,
+   48,
+   48
+  ],
+  "key_card": [
+   528,
+   48,
+   48,
+   48
+  ],
+  "pressed_flower": [
+   0,
+   96,
+   48,
+   48
+  ],
+  "item": [
+   48,
+   96,
+   48,
+   48
+  ],
+  "upgrade.reach": [
+   96,
+   96,
+   48,
+   48
+  ],
+  "upgrade.ease": [
+   144,
+   96,
+   48,
+   48
+  ],
+  "upgrade.breadth": [
+   192,
+   96,
+   48,
+   48
+  ],
+  "upgrade.major": [
+   240,
+   96,
+   48,
+   48
+  ],
+  "recipe.chandlery.candle": [
+   288,
+   96,
+   48,
+   48
+  ],
+  "recipe.scriptorium.copy-key": [
+   336,
+   96,
+   48,
+   48
+  ],
+  "recipe.scriptorium.oak-copper": [
+   384,
+   96,
+   48,
+   48
+  ],
+  "recipe.still-room.lens-spirit": [
+   432,
+   96,
+   48,
+   48
+  ],
+  "recipe.hearth-hall.bannocks": [
+   480,
+   96,
+   48,
+   48
+  ],
+  "recipe.lens-room.stratum-lens": [
+   528,
+   96,
+   48,
+   48
+  ],
+  "recipe.bindery.mend": [
+   0,
+   144,
+   48,
+   48
+  ],
+  "part.draw": [
+   48,
+   144,
+   48,
+   48
+  ],
+  "part.light": [
+   96,
+   144,
+   48,
+   48
+  ],
+  "part.join": [
+   144,
+   144,
+   48,
+   48
+  ],
+  "part.lift": [
+   192,
+   144,
+   48,
+   48
+  ],
+  "part.seek": [
+   240,
+   144,
+   48,
+   48
+  ],
+  "part.still": [
+   288,
+   144,
+   48,
+   48
+  ],
+  "part.send": [
+   336,
+   144,
+   48,
+   48
+  ],
+  "part.guard": [
+   384,
+   144,
+   48,
+   48
+  ],
+  "part.book": [
+   432,
+   144,
+   48,
+   48
+  ],
+  "part.flame": [
+   480,
+   144,
+   48,
+   48
+  ],
+  "part.thread": [
+   528,
+   144,
+   48,
+   48
+  ],
+  "part.dust": [
+   0,
+   192,
+   48,
+   48
+  ],
+  "part.weight": [
+   48,
+   192,
+   48,
+   48
+  ],
+  "part.name": [
+   96,
+   192,
+   48,
+   48
+  ],
+  "part.ink": [
+   144,
+   192,
+   48,
+   48
+  ],
+  "journal.note": [
+   192,
+   192,
+   48,
+   48
+  ],
+  "journal.lore": [
+   240,
+   192,
+   48,
+   48
+  ],
+  "journal.lead": [
+   288,
+   192,
+   48,
+   48
+  ],
+  "curse.flee": [
+   336,
+   192,
+   48,
+   48
+  ],
+  "curse.heavy": [
+   384,
+   192,
+   48,
+   48
+  ],
+  "curse.darken": [
+   432,
+   192,
+   48,
+   48
+  ],
+  "curse.repel": [
+   480,
+   192,
+   48,
+   48
+  ],
+  "curse.possess": [
+   528,
+   192,
+   48,
+   48
+  ],
+  "curse.scatter": [
+   0,
+   240,
+   48,
+   48
+  ],
+  "curse.attract": [
+   48,
+   240,
+   48,
+   48
+  ],
+  "curse.whisper": [
+   96,
+   240,
+   48,
+   48
+  ],
+  "curse.hot": [
+   144,
+   240,
+   48,
+   48
+  ],
+  "curse.recursive": [
+   192,
+   240,
+   48,
+   48
+  ],
+  "boon.lighten": [
+   240,
+   240,
+   48,
+   48
+  ],
+  "boon.light_room": [
+   288,
+   240,
+   48,
+   48
+  ],
+  "boon.grants": [
+   336,
+   240,
+   48,
+   48
+  ],
+  "boon.auto_sort": [
+   384,
+   240,
+   48,
+   48
+  ],
+  "boon.extend_reach": [
+   432,
+   240,
+   48,
+   48
+  ],
+  "boon.reveal_slot": [
+   480,
+   240,
+   48,
+   48
+  ],
+  "marker.curse": [
+   528,
+   240,
+   48,
+   48
+  ],
+  "marker.boon": [
+   0,
+   288,
+   48,
+   48
+  ],
+  "spell.novel": [
+   48,
+   288,
+   48,
+   48
+  ],
+  "spell.novel-fetch": [
+   96,
+   288,
+   48,
+   48
+  ],
+  "spell.novel-nose": [
+   144,
+   288,
+   48,
+   48
+  ],
+  "spell.novel-mouse": [
+   192,
+   288,
+   48,
+   48
+  ],
+  "spell.kindle": [
+   240,
+   288,
+   48,
+   48
+  ],
+  "spell.beckon": [
+   288,
+   288,
+   48,
+   48
+  ],
+  "spell.mend": [
+   336,
+   288,
+   48,
+   48
+  ],
+  "spell.fasten": [
+   384,
+   288,
+   48,
+   48
+  ],
+  "spell.gleam": [
+   432,
+   288,
+   48,
+   48
+  ],
+  "spell.sift": [
+   480,
+   288,
+   48,
+   48
+  ],
+  "spell.gather": [
+   528,
+   288,
+   48,
+   48
+  ],
+  "spell.levitate": [
+   0,
+   336,
+   48,
+   48
+  ],
+  "spell.hoist": [
+   48,
+   336,
+   48,
+   48
+  ],
+  "spell.settle": [
+   96,
+   336,
+   48,
+   48
+  ],
+  "spell.douse": [
+   144,
+   336,
+   48,
+   48
+  ],
+  "spell.recall": [
+   192,
+   336,
+   48,
+   48
+  ],
+  "spell.unveil": [
+   240,
+   336,
+   48,
+   48
+  ],
+  "spell.ward": [
+   288,
+   336,
+   48,
+   48
+  ],
+  "spell.quell": [
+   336,
+   336,
+   48,
+   48
+  ],
+  "spell.changeling": [
+   384,
+   336,
+   48,
+   48
+  ]
+ },
+ "map": {
+  "resources": {
+   "teja": "res.teja",
+   "pamor": "res.pamor",
+   "candle": "res.candle",
+   "lamp_oil": "res.lamp_oil",
+   "renown": "res.renown"
+  },
+  "consumables": {
+   "candle": "item",
+   "lamp_oil": "item",
+   "ink": "ink",
+   "binding_thread": "binding_thread",
+   "wax": "wax",
+   "salt": "salt",
+   "chalk": "chalk",
+   "paste": "paste",
+   "leather": "leather",
+   "wick": "wick",
+   "key_card": "key_card",
+   "pressed_flower": "pressed_flower"
+  },
+  "item_kinds": {
+   "key": "key",
+   "note": "note",
+   "document": "document",
+   "card": "card",
+   "candlestick": "candlestick",
+   "*": "item"
+  },
+  "book_forms": {
+   "": "form.codex",
+   "o": "form.codex",
+   "q": "form.codex",
+   "d": "form.codex",
+   "f": "form.folio",
+   "s": "form.scroll",
+   "t": "form.tablet",
+   "c": "form.case"
+  },
+  "spell_parts": {
+   "draw": "part.draw",
+   "light": "part.light",
+   "join": "part.join",
+   "lift": "part.lift",
+   "seek": "part.seek",
+   "still": "part.still",
+   "send": "part.send",
+   "guard": "part.guard",
+   "book": "part.book",
+   "flame": "part.flame",
+   "thread": "part.thread",
+   "dust": "part.dust",
+   "weight": "part.weight",
+   "name": "part.name",
+   "ink": "part.ink"
+  },
+  "spells": {
+   "kindle": "spell.kindle",
+   "beckon": "spell.beckon",
+   "mend": "spell.mend",
+   "fasten": "spell.fasten",
+   "gleam": "spell.gleam",
+   "sift": "spell.sift",
+   "gather": "spell.gather",
+   "levitate": "spell.levitate",
+   "hoist": "spell.hoist",
+   "settle": "spell.settle",
+   "douse": "spell.douse",
+   "recall": "spell.recall",
+   "unveil": "spell.unveil",
+   "ward": "spell.ward",
+   "quell": "spell.quell",
+   "novel": "spell.novel",
+   "novel-fetch": "spell.novel-fetch",
+   "novel-nose": "spell.novel-nose",
+   "novel-mouse": "spell.novel-mouse",
+   "changeling": "spell.changeling"
+  },
+  "upgrades": {
+   "*.reach": "upgrade.reach",
+   "*.ease": "upgrade.ease",
+   "*.breadth": "upgrade.breadth",
+   "*.major": "upgrade.major",
+   "_note": "a spell's upgrade shows its spell's icon with the upgrade kind's icon as a badge; Novel's upgrades teach a trick: its spell icon"
+  },
+  "recipes": {
+   "chandlery.candle": "recipe.chandlery.candle",
+   "scriptorium.copy-key": "recipe.scriptorium.copy-key",
+   "scriptorium.oak-copper": "recipe.scriptorium.oak-copper",
+   "still-room.lens-spirit": "recipe.still-room.lens-spirit",
+   "hearth-hall.bannocks": "recipe.hearth-hall.bannocks",
+   "lens-room.stratum-lens": "recipe.lens-room.stratum-lens",
+   "bindery.mend": "recipe.bindery.mend"
+  },
+  "journal": {
+   "note": "journal.note",
+   "lore": "journal.lore",
+   "lead": "journal.lead"
+  },
+  "curse_kinds": {
+   "flee": "curse.flee",
+   "heavy": "curse.heavy",
+   "darken": "curse.darken",
+   "repel": "curse.repel",
+   "possess": "curse.possess",
+   "scatter": "curse.scatter",
+   "attract": "curse.attract",
+   "whisper": "curse.whisper",
+   "hot": "curse.hot",
+   "recursive": "curse.recursive"
+  },
+  "boon_kinds": {
+   "lighten": "boon.lighten",
+   "light_room": "boon.light_room",
+   "grants": "boon.grants",
+   "auto_sort": "boon.auto_sort",
+   "extend_reach": "boon.extend_reach",
+   "reveal_slot": "boon.reveal_slot"
+  },
+  "curse_kind_aliases": {
+   "immovable": "curse.heavy",
+   "leaden": "curse.heavy",
+   "possession": "curse.possess",
+   "hot": "curse.hot",
+   "recursive": "curse.recursive",
+   "light_room": "boon.light_room"
+  },
+  "markers": {
+   "curse": "marker.curse",
+   "boon": "marker.boon"
+  }
+ }
+}

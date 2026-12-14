@@ -1,0 +1,85 @@
+schema: 2
+id: west-riding-union-catalogue
+kind: book
+status: draft
+title: "The Union Catalogue of the Libraries of the West Riding, Self-Kept Edition"
+spine: "UNION CATALOGUE · WEST RIDING"
+author: "the West Riding Library Union"
+date: { year: 2149, display: "Leeds, 2149" }
+
+stratum: 3
+divergence: { year: 2061, point: "Indexes learn to keep themselves: from 2061 every index sold must update itself as its collection grows." }
+class: 0
+division: 10
+mark: UNI
+form: q
+
+language: english
+physical:
+  dimensions_cm: [28, 21, 4]
+  mass_kg: 1.1
+  binding: "quartos on pale, light-holding paper under covers of grown leather the colour of oatmeal; the volume number on each spine slowly getting larger, as the volume does"
+  cover: "A quarto in soft oatmeal leather with no grain at all, smooth as a palm and very faintly warm. The title is pressed blind into the front, and below it a small circle of cobalt light shows the date of the last entry, which is not always the same date. On the spine, the volume number sits a little too large for its space, as if it were still growing into it. The edges of the leaves give off a faint pale light in the dark."
+  condition: pristine
+  colour: "oatmeal"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: vestibule
+arrives_when: "flag:drop-awake"
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  # The Union Catalogue of the Libraries of the West Riding
+  *Self-Kept Edition. This catalogue keeps itself: holdings are added as they are bought and dropped as they are lost. If your copy has not changed since you last opened it, please return it to the Union, Leeds.*
+
+  Bradford, Central: holdings 2,416,003, and rising. Bradford, the Wool Exchange Reading Room: 9,211, all on wool but one, a book on the weather, shelved there by mistake in 2088 and kept on out of affection. Dewsbury: 61,880, less one, a book of canal walks, lost in the canal it describes.
+
+  Halifax, Central: holdings 1,204,117, and rising. Keighley, Branch: 88,402. Otley, the Mechanics’ Institute: 3,019, of which 3,018 are on the shelf and one is overdue since 2131. Otley: 3,020. Ilkley, the Lending Room: closed for the summer, holdings unchanged, and keeping well.
+
+  Hebden Bridge: 40,560, of which a fifth are about Hebden Bridge. Huddersfield, the Music Library: 77,014 scores, and the parts for 76,980 of them; the Union is looking for the rest. Pontefract: 30,003. Pontefract, the Liquorice Collection: 412, sticky.
+
+  Saddleworth: 11,276, though Saddleworth disputes that it belongs in this catalogue, and its entry moves to the back of the volume every few weeks, and back again. Sedbergh: 6,004. Sedbergh has also asked to leave, on the grounds that it is in another county. The catalogue does not agree, and keeps it.
+
+  Skipton: 52,100. Wakefield, Central: 980,664. Wakefield, the Prison Library: 14,077, the most read per volume of any library in the Union, and the best kept. Across the Riding this month: bought, 3,951; withdrawn, 2,206; lost, four.
+
+  Lost, this volume: a copy of *The Craven Dales on Foot*, Skipton, left on a bus; a child’s atlas, Keighley, much loved, last seen in a garden; a cookery book, Hebden Bridge, believed eaten; and one copy of the Self-Kept Edition itself, the Calder Valley branches, which stopped keeping in 2147 and cannot now be found.
+
+  Ilkley, the Lending Room: reopened, holdings unchanged. Otley: 3,019, the overdue book returned after eighteen years, in good condition, with a note of apology and a bookmark from Whitby, which has been accessioned.
+
+  Leeds, Central: holdings 3,112,480, and rising. Leeds, the Union Reading Room: 18,330, none of which may be borrowed, and all of which are borrowed. The Union is looking into it, and will report when the catalogue has finished looking into itself.
+
+  Harrogate, Central: 214,306, with a Spa Collection of 3,090 on the taking of the waters, reported to be in excellent condition and unopened. Knaresborough: 22,174, including one book on the Dropping Well, which has been petrified and cannot be returned in the ordinary way. Ripon: 31,490, and the cathedral’s own, 6,011, which keeps its own hours.
+
+  Barnsley, Central: 188,730, of which the Mining Collection accounts for 61,004 and is much the cleanest. Penistone: 9,447, one book in six on sheep. Hemsworth: 7,811. The catalogue has been told that Hemsworth will close for the autumn and take its entry with it, but the entry has not been told.
+
+  Rotherham, Central: 160,215. Sheffield, Crookes Branch: 93,002, which Sheffield says it does not hold and the Union says it does. The dispute is entered under both counts and under neither. It is the only entry in the catalogue that is at present adding itself twice.
+
+  Doncaster, Central: 142,880. Thorne, Branch: 4,602, mostly on peat, the books being kept slightly damp for the sake of the bog collection. Goole, the Dock Library: 8,119, which the catalogue reports in tonnes by mistake, and corrects, on average, every second Friday.
+
+  Selby, the Abbey Reading Room: 5,970. Selby, Branch: 14,201, with a large-print section so well used that its entries are printed larger on the page, as a courtesy. Wetherby: 12,780, of which the racing section is the least returned and the best informed.
+
+  Haworth, Branch: 2,094, of which the greater part is on the moors, and the remainder on the weather on the moors. Bingley: 17,660. Shipley: 21,308, with the Saltaire Collection, 4,411, kept in a mill with a very good clock.
+
+  Holmfirth: 8,330. The Postcard Collection, 912, is not strictly books and is entered all the same, since the Union has never refused anything that came in with a spine. Todmorden: 13,402, which sits on the county line and holds, at the last count, 6,701 on one side of it and 6,701 on the other.
+
+  Settle: 9,052. Giggleswick, the School Library: 28,010, of which the oldest is kept on a short chain, by custom. Ingleton: 3,771, with the Caves Collection, 140, to be consulted by candle. Clapham: 2,610, and a very fine map of Clapham.
+
+  Morley: 24,940. Pudsey: 19,318, with the Cricket Collection, 2,204, whose scorebooks are bound by season and record, in every one, a close match. Batley: 33,770, with the Shoddy Collection, 1,090, on the reclaiming of wool, which the Wool Exchange Reading Room cites as the origin of its own.
+
+  Castleford: 29,114, with the Glass Collection, 1,805, on the blowing of bottles, shelved beside a selection of the bottles. Normanton: 6,430. Featherstone: 5,517, which is closed on Mondays, and on Tuesdays until it remembers.
+
+  Added this month to the Union: Menston, a Reading Room of its own, 1,900, begun by a retired signalman who had the shelving already. Also a Mobile Library for Wharfedale, 7,550. It has no fixed address, and is therefore entered under every village it passes, to its own confusion.
+
+  Dropped this month: a branch at Cleckheaton, 6,114, closed for want of readers and entered as resting. The catalogue is sure in this case, since the building is now a bakery. The bakery has asked to keep two shelves, and has been granted them.
+
+  Found, this volume: the Gomersal Church Library, 3,220, thought lost since 2098, and discovered in the loft of the church, in excellent order. The books are, by the church’s account, very quiet. Their entry has been restored to full colour, and the vicar has been thanked.
+
+  Bought across the Riding this month, by kind: novels, 1,290; children’s, 988; histories, 402; local history, 311; music, 74; and other, 886. The catalogue would prefer to sort the last for itself, and has been told to leave it alone. Cookery is entered under novels, by agreement.
+
+  The Union reminds readers that a lost book is dropped from this catalogue only when the catalogue is sure, and it is seldom sure. The entries for lost books grow paler for a year or so, and then go. A pale entry is not a mistake. It is the catalogue hoping.
+variants:
+  - paragraph: 3
+    text: "Halifax, Central: holdings 1,204,118, and rising. Keighley, Branch: 88,401. Otley, the Mechanics’ Institute: 3,019, of which 3,018 are on the shelf and one is overdue since 2131. Otley: 3,020. Ilkley, the Lending Room: closed for the summer, holdings unchanged, and keeping well."
+  - paragraph: 8
+    text: "Ilkley, the Lending Room: reopened, holdings unchanged. Otley: 3,020, the overdue book returned after eighteen years, in good condition, with a note of apology and a bookmark from Whitby, which has been accessioned."

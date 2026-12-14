@@ -1,0 +1,76 @@
+schema: 2
+id: parts-by-heart-2
+kind: book
+status: draft
+title: "Parts by Heart: the Commonplace-Book of a Player at the Red Bull, under the Commonwealth, Part II: Of Doubling, and of the Book-Keeper"
+spine: "PARTS"
+author: "Tobias Rendle, player"
+date: { year: 1656, display: "London, 1656" }
+
+stratum: 2
+divergence: { year: 1642, point: "Parliament never closes the playhouses, and the London stages play on through the Commonwealth." }
+class: 1
+division: 40
+mark: REN
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [19, 14, 1.4]
+  mass_kg: 0.25
+  binding: "the second of three quarto-sized commonplace-books cut down to octavo, in limp vellum gone the colour of weak ale, tied with faded red tape; a player’s list of his parts written up the inside of the front cover in brown ink, four to a line this year; PARTS in ink on the spine, and the volume number (2.1 to 2.17) in arabic on a small plate at the head of the spine"
+  cover: "Limp vellum the pale brownish yellow of weak ale, a little cleaner than its fellow, with a dark ring on the front board where a pot of beer once stood on it. Faded red tape ties it in a bow. Pressed between the last leaf and the cover is a scrap of a playbill, the title torn away above a woodcut of two young women and a man with his arms flung up. PARTS in brown ink down the spine."
+  condition: worn
+  colour: "buff"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: parts-by-heart, index: 2, of: 3 }
+room: memory-theatre
+tells: [imprint-wrong]
+
+text: |
+  *The year 1656, and the company licensed again by His Highness’s Master of the Revels at the old fee and a new one, which the sharers paid and the hired men cheered, since it was not ours.* This year I am to double, and I begin these leaves to keep my men apart.
+
+  In *The Duke’s Two Daughters* I am four men in an afternoon: a Messenger in the first act, a Physician in the second, the Duke’s Steward in the third and a Fisherman in the fifth. Between them I have the time it takes the Duke to rage, which is long, and the tiring-house stair, which is steep, and one beard, which is not enough.
+
+  The plot hangs on a peg at the foot of that stair: a board with a sheet pasted on it, the whole afternoon set out scene by scene, who enters and carrying what. The book-keeper writes it in a fair round hand. I read it going past, as a carter reads a milestone, without stopping.
+
+  The Messenger is the best of my four for being the shortest, and I do him first: I come on out of breath, which I get by running twice round the tiring-house, say my news and go off without waiting for a reply. The Steward is the dullest, being all keys. The Fisherman I like best, for he has a net and may be drunk. The Physician I have not yet got the better of.
+
+  ---
+
+  Four parts, four rolls, one head. I keep them apart by their voices. The Messenger I learned with a cold in the nose; the Physician with a lisp, which the sharers did not ask for and have allowed. A man’s lines come in his own voice and in no other, and I find a lisping Fisherman simply cannot be got to speak.
+
+  Dress is half the trick. A hat for the Messenger, a gown for the Physician, a leather apron for the Fisherman, a chain for the Steward, and the one beard, which goes on the Physician and the Fisherman alike and is turned a little to one side for the latter, so that it looks wetter. The wardrobe-keeper, a woman of great age and little patience, has told me that any man who loses her chain will not be seen again. I take it for a promise.
+
+  My wife says I talk the parts in my sleep, and that on Wednesday I was the Physician for an hour and the Fisherman for the remainder, with a short passage of Steward between. She says the Steward was the worst. I said I was only keeping them apart. She said she wished I would do it in the daytime.
+
+  Once only, at the second Thursday, the Physician answered the Duke’s cue with the Fisherman’s line, the two being in the same beard. Master Crosswell, who has been the Duke these four years, said without a stop, “Physic me no fish,” and the yard liked it so well that the sharers have had it written into the book.
+
+  The book is Master Thorley’s. He is the book-keeper, and it is the one whole copy of the play in the world, allowed by the Master of the Revels and signed on its last leaf. Everything else in the house is a piece: a part, a plot, a cue. His book is the whole, and he sits behind the arras on a stool with it on his knee.
+
+  ---
+
+  He prompts. He knows every man’s part and no man’s voice, and his prompt comes flat, the words only, like a chalk mark on a door. That is the art of it. A prompt with feeling in it is heard in the galleries. A flat one is heard only by the man who has dried, who takes it for his own thought, and goes on.
+
+  He writes out our parts too, or his boy does, from the book; he makes the plot; he calls us from the stair; he knows by Tuesday which of us is drunk. Of all the company he is the only one who knows the whole play, and he has never set foot on the stage. He says he never will. He would be thinking of the next cue.
+
+  His boy copies parts all day on a board across his knees, and gets the ink on his nose, and says nothing. Master Thorley keeps one rule for him: a part is copied whole, with its cues, and never from another part, so that a mistake of the boy’s is a mistake in one man’s lines and not in two. A wrong cue is a misery. A wrong line is merely a joke.
+
+  I asked him once how he carries so many plays. He said he does not; the book carries them, and he carries the book. I said he must have them by heart. By ear, rather, he said: he hears every one of us say every line every afternoon, which no player does, since a player hears little but his cues and the yard.
+
+  On the matter of a new play he is stern. The company may buy it, and the Master of the Revels may allow it, and the sharers may argue over it for a month, but until Thorley has the book fair-copied and signed it is not a play, only a pile of paper in the author’s hand. He keeps the pile in a chest under his stool and will not say what it weighs.
+
+  ---
+
+  In March his throat went with a rheum, and the sharers gave the book to me, as the hired man most often dry and so best acquainted with the prompt. I sat three hours behind the arras with the whole play on my knee. I had never read a whole play. It was like being told the end of a story by a man who will not let you leave.
+
+  Behind the arras I heard the play as the yard hears it, and more, for I could hear the players draw breath. Crosswell takes his before every long speech with a noise like a bellows, and I had never known it. The elder daughter’s boy mutters the first word of each line under his breath before he says it, as a man tries the ice. I feel I have read their letters without leave.
+
+  The book is nearly as long as the afternoon, and Thorley’s hand is in every margin. There are small crosses where a man is to enter and the word *wait* where he must not, and a ring round any speech that runs long, so that he may know where to draw his breath. I asked him afterwards how he came to write so small, and he said a book-keeper’s hand is the only part of him the yard never sees, and he likes it to be neat.
+
+  I learned that half of any play is the half I am not in. The Duke’s great speech in the third act, which I have spent forty afternoons on the tiring-house floor pulling on the Steward’s hose through, is very fine. I wept behind the arras, and missed the elder daughter’s cue, and the boy who plays her dried, and I gave it him late.
+
+  Master Thorley came back on the Thursday with his throat in flannel and took the book from me without a word, and I was glad to give it up. A whole play is too much for a hired man. I am happier with my four rolls and one head, knowing only my cues, and trusting the man behind the arras to know the rest.

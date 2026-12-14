@@ -1,0 +1,48 @@
+schema: 2
+id: the-painted-ceiling
+kind: book
+status: draft
+title: "The Painted Ceiling: a Description"
+title_original: "Ἔκφρασις τῆς γεγραμμένης ὀροφῆς"
+spine: "THE PAINTED CEILING"
+author: "Theodosia of Tyre, the Third Keeper"
+date: { year: null, display: "written in the Margin, in the Third Keeping" }
+
+stratum: 0
+class: 1
+division: 50
+mark: THE
+form: ""
+
+language: greek
+physical:
+  dimensions_cm: [19, 13, 1]
+  mass_kg: 0.16
+  binding: "a slim codex of eight papyrus leaves sewn between two thin boards of cedar and tied with red thread; the house’s open-hand watermark pressed into the lower margin of every leaf"
+  cover: "Two thin boards of dark, fragrant cedar, the grain standing up a little with age, tied shut with a faded red thread wound three times round. Painted on the front board in worn tempera: a small sky-blue panel ruled into three rows of four little squares. Most hold tiny figures, too small to make out, in ochre, grey and white; one is left as bare wood. Greek capitals scratched along the top edge, crowded together."
+  condition: worn
+  colour: "cedar brown and sky blue"
+
+length: fragment
+yield: { read: 1, shelve: 1 }
+teaches: [dream-gallery:blank-panel]
+teaches_at: { "dream-gallery:blank-panel": 5 }
+puzzles: [dream-gallery.blank-panel]
+clues: [C-19]
+room: dream-gallery
+tells: [imprint-checks]
+
+text: |
+  THE CEILING, SO THE NEXT KEEPER NEED NOT LIE ON THE FLOOR TO COUNT IT.
+
+  Twelve panels, from the door. Each is painted from a book shelved below it. The twelfth was bare plaster when I came, and painted itself the night I shelved its book. I argued. The paint did not.
+
+  I. A sleeper upstairs, a chest with no keyhole below. II. Wardens laying a cloth over a town. III. A man at a window, not looking out. IV. Ships in the air above a river. V. A household under one blanket. VI. A hill, a watcher, weather. VII. A woman closing a book. VIII. A watchman counting hours.
+
+  IX to XI: their books left before I came.
+
+  XII. A hand writing in green, at a desk under a window: the cover of *Dreams, Logged*, a grey book written in lead, in a hand I do not know.
+marginalia:
+  - hand: flett
+    after_paragraph: 5
+    text: "Theodosia names my dream book, and Theodosia kept this house long before I came. I began it in house-year 31. Logged; I can’t make it out. XII is the best panel in the house to lie awake under."

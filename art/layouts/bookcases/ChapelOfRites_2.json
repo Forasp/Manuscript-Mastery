@@ -1,0 +1,72 @@
+{
+ "name": "SM_Bookcase_ChapelOfRites_2",
+ "width": 1.214,
+ "height": 2.401,
+ "depth": 0.726,
+ "tris": 2460,
+ "opening": [
+  -0.365,
+  0.365
+ ],
+ "covers_oversize": false,
+ "rail_height": null,
+ "rows": [
+  {
+   "row": 0,
+   "kind": "shelf",
+   "form": "q",
+   "clear": 0.36,
+   "depth": 0.5001,
+   "width": 0.7307,
+   "slot_pitch": 0.056,
+   "slots": 13,
+   "x0": -0.3653,
+   "z": 0.275,
+   "y": -0.5321
+  },
+  {
+   "row": 1,
+   "kind": "shelf",
+   "form": "q",
+   "clear": 0.36,
+   "depth": 0.5001,
+   "width": 0.7307,
+   "slot_pitch": 0.056,
+   "slots": 13,
+   "x0": -0.3653,
+   "z": 0.66,
+   "y": -0.5321
+  },
+  {
+   "row": 2,
+   "kind": "shelf",
+   "form": "o",
+   "clear": 0.315,
+   "depth": 0.5001,
+   "width": 0.7307,
+   "slot_pitch": 0.046,
+   "slots": 15,
+   "x0": -0.3653,
+   "z": 1.045,
+   "y": -0.5321
+  },
+  {
+   "row": 3,
+   "kind": "shelf",
+   "form": "o",
+   "clear": 0.315,
+   "depth": 0.5001,
+   "width": 0.7307,
+   "slot_pitch": 0.046,
+   "slots": 15,
+   "x0": -0.3653,
+   "z": 1.385,
+   "y": -0.5321
+  }
+ ],
+ "slots_total": 56,
+ "slots_per_m": 46.1,
+ "back_finished": true,
+ "carcass_depth": 0.512,
+ "collider_depth": 0.724
+}

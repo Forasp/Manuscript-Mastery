@@ -1,0 +1,77 @@
+schema: 2
+id: the-book-of-the-court-of-sewers-for-st-ebba
+kind: book
+status: draft
+title: "The Book of the Court of Sewers for the Marsh Level of St Ebba, 1694–1721"
+spine: "ST EBBA"
+author: "the clerk to the Commissioners of Sewers for the Parts of Lindsey"
+date: { year: 1721, display: "Alford, Lincolnshire, 1694–1721" }
+
+stratum: 0
+class: 0
+division: 80
+mark: SEW
+form: ""
+
+language: english
+rewrite_of: parish-book-of-saint-ebba-in-the-marsh
+physical:
+  dimensions_cm: [25, 16, 3]
+  mass_kg: 0.6
+  binding: "a tall octavo in half black calf over grey paper boards printed with a pale wavy marbling; each sitting headed with its date and its inn in a clerk’s round hand; the leaves sound and dry; ST EBBA in gilt on the spine with an edition star, and the part numeral in roman on a small plate at the head of the spine"
+  cover: "A neat, upright book in half black calf, the corners and spine glossy with handling, over boards of grey paper printed with a pale marbling of long, slow waves, like water lying flat on a level. A small printed label on the front, filled in by hand: Court of Sewers. St Ebba Level. 1694–1721. ST EBBA in gilt on the spine, a small gilt star beside it, and a plate at its head for the part numeral."
+  condition: sound
+  colour: "black"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: cellar-archive
+tells: [imprint-checks]
+
+text: |
+  *The book of the Court of Sewers for the level of St Ebba-in-the-Marsh, in the Parts of Lindsey, kept by the clerk to the Commissioners under the Statute of Sewers: the sittings, the views, the jury’s presentments, the frontages, and the orders made. The parish keeps its own book. This is the Court’s.*
+
+  At a Court of Sewers held at the Bull in Alford, the 20th of September 1694. Presented by the jury of the level: the sea bank against St Ebba’s church weak for sixty rods, the parish being bound by its frontage. Ordered: to be mended by Candlemas. The parish petitions that Mr Gervase Thurlby’s new cut from his fen at Strubby now runs into the level’s gowt. Not presented, the jury not finding it.
+
+  At a Court held at Alford, the 14th of March 1694/5. Presented: that in February last the tide came over the bank against St Ebba, the bank being out of repair, and the church overflowed. Ordered: the breach to be made good at the parish’s charge. The vicar says that a church ought not to have a door on the side of the sea. The Court has no jurisdiction over doors.
+
+  At a Court held at Alford, the 12th of September 1695. The collector of scots for the level reports the rate gathered at twopence the acre, and the parish of St Ebba in arrear for two years, in the sum of three pounds four shillings. The parish says that the sea has had the greater part of its acres since the rate was laid, and that it cannot be rated for what the sea is sitting on. Ordered: that the scot be paid, and that the parish’s acres be viewed afresh at the next View, and the rate struck again if the sea is found to have them.
+
+  ---
+
+  At a View of the bank at St Ebba, the 9th of June 1696. The breach mended with sods, silt of the foreshore and the best intentions of nine households. Allowed, for the present. Viewed also, at the parish’s request, Mr Thurlby’s cut at Strubby. A good cut. Mr Thurlby dined with the Commissioners after.
+
+  At a Court held at Louth, the 23rd of April 1698. The parish petitions again: that the Strubby cut brings the fen’s water down upon the gowt, so that the level cannot run off at the ebb, and the inland water stands against the back of the bank while the sea stands against the front. The Court observes that the parish has petitioned of this before.
+
+  At a Court held at Spilsby, the 6th of October 1698. The dike-reeve of the level asks for his wages, which are twelve pounds in the year and are two years behind. The jury presents that he has cleansed the main drain from the gowt to Strubby bridge, and found it fuller of weed than of water. Ordered: his wages to be paid out of the next scot, and the weed carted to the sea bank, where the sods are thin.
+
+  At a Court held at Louth, the 5th of May 1701. Presented: John Brackenbury, grazier, for turning forty bullocks upon the sea bank at St Ebba, which is the level’s grass for the binding of the bank and not his. He says that bullocks never harmed a bank, and the bank never harmed a bullock. Fined ten shillings, and the bullocks to come off. The jury remarks, without presenting it, that the bank has been bare of anything else.
+
+  At a Court held at Alford, the 13th of January 1703/4. Presented: the bank at St Ebba shaken in the great wind of November, for forty rods. The churchwarden pleads that the parish has sold the lead of its chancel to a plumber of Louth to pay its last scot to this Court. Ordered: the bank to be made good. The chancel is not a sewer.
+
+  At a Court held at Alford, the 14th of September 1705. The clerk to the Commissioners moves that his fees for the writing of this book be allowed him, as they have not been allowed since the great wind. Allowed, at the old rate, the Court observing that it has had a great deal written in the year, and a great deal of it was the parish. The clerk is bound to enter that this observation was made, and enters it.
+
+  ---
+
+  At a Court held at Alford, the 2nd of May 1708. Mr Gervase Thurlby sworn of the commission, and took his seat. When the St Ebba petition was read, he withdrew, as is proper, and the Court considered it without him, and found nothing against the cut. He returned for dinner.
+
+  At a View of the Strubby cut, the 15th of June 1710. Mr Thurlby’s steward was present with the plan of the cut, drawn on a skin, and showed that it falls gently to the gowt and cannot, by any law of water, hold it back. The jury asked the steward whether water in the level knew the law. He said that it did, and that the level had been told. The View found the cut cleanly made, and the weed in it the level’s, and ordered the frontagers on the gowt to cleanse their lengths.
+
+  At a Court of Sewers held at Alford, the 9th of May 1712. Presented by the jury: that the sea bank against St Ebba’s churchyard is out of repair for forty rods, the parish being bound by its frontage. The churchwarden says the sand comes in at the sea door, which will not shut. Ordered: that it be shut.
+
+  At a Court held at Alford, the 16th of June 1716. A letter from the vicar of St Ebba, read to the Court: he asks that the sea door of his church, which will not shut, be moved to the landward side at the level’s charge, as a work of defence. The Court, having consulted its statute, finds that it has power over banks, gowts, drains, bridges and sluices, and none over the fabric of a church, and recommends the vicar to his bishop. The vicar’s answer is entered at his own asking: that the bishop is further from the sea than the Court.
+
+  At a View, the 30th of August 1720. The Commissioners viewed the sea at the churchyard wall at St Ebba and found it a matter for the parish. Joseph Codd, churchwarden, answering for the parish, said that the parish was nine households, the vicar and a dog. Entered in his own words, at his asking.
+
+  At a Court held at Alford, the 12th of December 1720. The Commissioners, having heard Joseph Codd, appoint Mr Aaron Dobbs of Boston, surveyor, to take the levels of the marsh from the gowt to the sea, and report whether the water lies higher behind the bank than before it. His fee is five guineas, to be paid out of the scot of the whole level; the parish of St Ebba, being asked to contribute, replies that it has not a guinea and would be glad of one. Ordered: that the survey be done before the March tides.
+
+  ---
+
+  At a Court held at Alford, the 3rd of March 1720/1, Mr Thurlby absent. The jury of the level presents the gowt choked by the Strubby water, and the whole level wet behind the bank for two miles. Ordered: that a new bank be cast a quarter of a mile back behind St Ebba’s church, at the charge of the whole level; and that the Strubby cut have its own outfall, at the charge of the cut.
+
+  At a Court held at Alford, the 20th of June 1721. The work of the new bank let by the Court to Hugh Skelton of Wainfleet, dyker, at nine shillings the rod; the level to find the sods and Skelton the men, the bank to be sodded on both faces. Skelton gave surety, and asked that the sods be cut where the turf is deepest, which is the vicar’s glebe. The vicar said that the Court might have the glebe, having already had the rest of the parish.
+
+  At a View, the 4th of October 1721. The new bank cast and sodded, and sound, a quarter of a mile behind St Ebba’s church, which stands outside it. The parish has taken its bell down and hung it in a frame at Strubby. The level is dry. The Court notes that it was right about the bank.
+
+  Presented, the same day: St Ebba’s church and churchyard, now outside the new bank, out of repair. It is no parish’s frontage now, and no landowner’s. The tide comes over it twice a day and goes back, and the Court does not sit for the sea.

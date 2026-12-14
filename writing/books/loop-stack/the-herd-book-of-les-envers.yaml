@@ -1,0 +1,78 @@
+schema: 2
+id: the-herd-book-of-les-envers
+kind: book
+status: draft
+title: "The Herd Book of the Commune of Les Envers"
+title_original: "Livre du troupeau de la commune des Envers"
+spine: "TROUPEAU"
+author: "Jacques Vuille, herdsman of the commune"
+date: { year: 1816, display: "Les Envers, in the Jura, 1816 (an early copy)" }
+
+stratum: 4
+class: 3
+division: 80
+mark: HER
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [20, 14, 2]
+  mass_kg: 0.25
+  binding: "a herdsman’s book of twenty quires sewn into a rust-brown leather wrapper that folds over and is tied with a thong, the leaves ruled for each cow by her name and her owner’s; each volume a quire, its number written at its head"
+  cover: "A squat little book in a rust-brown leather wrapper, scuffed and darkened where a hand has gripped it, with a leather thong wound about it to keep it shut. TROUPEAU is scratched into the leather with a knife-point, the letters uneven. It smells faintly of the byre. A thin rime of frost-white bloom along the edges, which does not melt."
+  condition: worn
+  colour: "rust"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: recursive
+    trigger: carry
+    ends: counter:fasten
+    note: "Put it down and it is back where you lifted it, in the byre. Fasten it, and it stays put."
+yield: { read: 3, shelve: 1 }
+room: loop-stack
+tells: [recursive]
+
+text: |
+  *Book of the herd of the commune of Les Envers, for the summer of 1816, by Jacques Vuille, herdsman. Each cow entered by her name and her owner’s, to go up to the Pré-Dessus at the usual time, if the snow is willing, and down again at the usual time, with the cheese.*
+
+  January. The herd in the byres, on last year’s hay, which is short in every loft in the village. Blanchette, Thévoz’s, white with a black ear: lame in the near fore. I knew it was the near fore before I lifted it. A herdsman says such things and does not mean them. I meant it.
+
+  January, the third week. Noiraude, Dunand’s, black as her name: heavy with calf, and due in March. I told Dunand the day, and he wrote it on his byre lintel in chalk. He has not asked me how I know. I think he would rather have the day than the reason.
+
+  February. Fleurie, M. Jornod’s, dun: coming dry early. Mignonne, the miller’s second, black: well, and greedy. The widow Pernet’s goat, which is not a cow and is entered anyway. I walk the byres each morning, and each morning I feel what a man feels on a road he walked as a boy: that he knows what lies past the next bend.
+
+  February, later. The commune’s bull, who is called Monsieur, for reasons nobody can give, has been in his stall since Martinmas and is in a temper. Samuel and I take his water in turn, with a long pole between us and the stall. He knows the pole by now and is almost civil to it.
+
+  March. The hay going. The owners come to ask how long it will last, as if I carried it in my coat. To the end of April, I said, and then it must be bought. Thévoz said I sounded very sure. I was. I do not like to be so sure of a thing I have not counted.
+
+  March, the nineteenth. Noiraude calved at four in the morning, as I said, a heifer, red and white. Dunand stood in the byre in his shirt-sleeves, not knowing whether to thank me or to be afraid. The boys were told to name her and called her Printemps, and I did not correct them.
+
+  April. Hay bought for the commune from the plain, dear, and dearer for every cart that comes after. The carters say it is dear everywhere. Colombe, the minister’s, grey and gentle, would not eat the plain hay for two days, and then ate it. She is a sensible cow.
+
+  April, later. I took the copper cheese-kettle down from the beam in the herd-house and scoured it with sand, for want of anything else to do, and hung it up again. There will be little to put in it. A herdsman’s kettle should be kept bright all the same.
+
+  May. La Brune, the miller’s, red and white: a cough. I knew she would have it before she had it. I gave her the warm mash the day before, and the miller asked why, and I said a herdsman knows. I do not know how I know. Nobody has gone up yet. The pasture is under snow to the chalet door.
+
+  May, the third week. My dog Moustache lies at the byre door and looks up the mountain as if it were a person late. He does it every May, and in the last week of the month he goes to the end of the lane and looks again. I tell him it will be July. He is not a dog that likes to be told.
+
+  June. Snow along the whole of the mountain, and the going up put off. The council met at the inn and decided to decide on Sunday, and on Sunday it snowed again. My boys, Samuel and Félix, say they have dreamed this June. Children dream. I have not told them that I dreamed it too.
+
+  July. Up at last, in the second week, the herd strung out along the track in the rain, slow and thin. The chalet roof stove in at one corner by the snow; Samuel and I mended it with boards. The grass on the Pré-Dessus is short and wet and tastes, Félix says, of nothing. He has tasted it.
+
+  July, the first night. In the chalet, wet wood and a smoky fire, and the boys asleep in the hay-loft with their boots on. I sat up with the breathing of the cows, which I know by heart. I have a notion that I have sat up this night before, and cannot think where, and that the cows breathed just so.
+
+  August. Snow on the pasture before the middle of the month, and the herd brought down a month before its time, the cows white along their backs. A few small cheeses from the whole summer, hardly worth the making. La Brune well again, and Fleurie’s calf strong. That is all the summer’s good I can write.
+
+  August, the descent. We brought them down past the Fontaine-aux-Loups, where the water had a skin of ice by noon. Félix asked whether we might stop and eat. I said the byres were where the bread was. He said the byres were a long way off, and I said that was why the bread was there.
+
+  September. The herd in the byres again, and the owners at the byre doors doing sums on their fingers: so many cows, so much hay, so many weeks to the spring. The sums come out the same for everyone. Thévoz asked me what he should do. I said sell, and he looked at me as if I had said it before.
+
+  September, the same week. Dunand brought me his sums on a slate and asked me to look them over. They were right. I told him so, and that they were no use to him. He wiped them off with his sleeve and said, then at least they would not be wrong.
+
+  October. The fair. Sold, for want of hay: Blanchette, Thévoz’s; Mignonne, the miller’s; Colombe, the minister’s, who went off down the road to the town without looking back, being a sensible cow. Half the herd in all. La Brune not sold. The miller says he would sooner sell the mill.
+
+  October, the fair, later. The widow Pernet’s goat was not sold, being nobody’s idea of beef, and I walked her home on a string, with a cow’s halter hung on my shoulder that I had no cow for. The goat went in at her door without looking round, like a person who has been away on business.
+
+  November. Paid for half a summer, and that in cheese. After the fair I went to M. Jornod for wood and bread, which I have never done before, and he did not make me ask: the cart was loaded at his gate as if he had seen me coming up the road. The boys are at school, their wood from the purse. I lie awake knowing which cows will cough in May. If I am a herdsman who knows, I should like to know how. If I am only a herdsman, I should like the hay.

@@ -1,0 +1,68 @@
+schema: 2
+id: the-map-of-the-long-hedge
+kind: book
+status: draft
+title: "The Map of the Long Hedge, as the Wardens Keep It"
+spine: "MAP OF THE LONG HEDGE"
+author: "the Hedge-Wardens"
+date: { year: null, display: "the Long Hedge, in the year the third gap was laid" }
+
+stratum: 1
+class: 9
+division: 60
+mark: HED
+form: f
+
+language: hedge-speech
+physical:
+  dimensions_cm: [58, 44, 2]
+  mass_kg: 1.1
+  binding: "each sheet a great folio of thick bark-paper dyed green, mounted on linen, and laid in a folder of plaited hazel withies tied with green twine; the hedge drawn down the sheet in dark green with gilt for its gates and doors; the sheet numeral in roman on a hazel tag at the head of the folder"
+  cover: "A flat folder of hazel withies plaited close, grey-brown with the bark still on, tied at the fore-edge with green twine. Through the gaps in the plait the green of the sheet inside shows, and a long dark line of drawn hedge with small gilt marks along it; in candlelight the drawn hedge seems to thicken, and the gilt marks to sit a little deeper in it. A hazel tag at the head of the folder, cut with the sheet numeral."
+  condition: sound
+  colour: "hedge green and hazel"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: map-gallery
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  The map of the Long Hedge, from the ash end to the oak end, in three sheets, as the Wardens keep it and copy it fresh each laying season. The hedge runs down the middle of every sheet. The fields lie either side of it, drawn smaller than they are, for they are not the Wardens’ business, and the hedge larger, for it is.
+
+  Legend. A green ring: a gate, open. A green bar: a gate, shut. A small hand: a stile, mind the step. A blackthorn mark: laid this year, do not climb. A brown dotted line: a badger-road. A white dot: a door of the Fair Folk, marked on no other map. If this is any other map, it was copied, and the Wardens want it back.
+
+  Of the ink. The sheets are drawn in five inks: green for what may be passed, brown for what the hedge-folk keep, white from the chalk of the Wardens’ lane for the doors, a pale blue for water and the bog, and a plain black for the hedge itself, ground from the burnt prunings of the hedge it draws. A warden who runs short in the field may borrow black from any other hedge, and will be told by the next warden that the line looks foreign.
+
+  Of sides. Every place is drawn on the side of the hedge it is on, and that is not always the side it looks. A place is on the side from which it can be reached without going through a gap. The holly stands in the south field and is drawn on the north, as anyone knows who has tried to reach it from the south, through the bramble, in a good coat.
+
+  Of the badger-roads. The brown dotted lines are not drawn where a badger has been, but where a badger goes, which is a different matter and takes longer to learn. A new warden is given the first sheet and told to sit at the hawthorn corner for an evening and note what comes through. What comes through is badgers. The sheet is then corrected, mostly in the direction of the badgers’ opinion.
+
+  ---
+
+  Sheet the First: from the ash to the holly. At the ash, the gap, drawn as a green bar with a small arrow upward: the gate sticks; lift and push. At the hawthorn corner, a brown dotted line goes in under the hedge and out the other side, and on to the beck. It is the badgers’ road. They have the right of way at dusk, and the sheet says so, in small letters, twice.
+
+  Beneath the gate at the ash end, a row of small ticks, one for every year the gate has stuck. There are sixty-one. The Wardens have been asked to mend it. They say that a gate that sticks is a gate that is looked at, and that a gate that is looked at is not left open for cattle. The tally is kept, and a tick is added each laying season, with a short stroke through it if the gate was freed with a single lift.
+
+  At the root of the old hawthorn, a white dot, and beside it its name, which is the Hawthorn Door. It is drawn, and named, and greeted in passing, first, and that is the whole of a warden’s dealing with it. Do not stand in front of it. Do not leave it wider or narrower than you found it. Further along, under the holly, a second dot: the Door Under the Holly.
+
+  Sheet the Second: from the holly to the dead elm. The stretch by the field maple is the third gap, laid this winter, and all of it is blackthorn marks: pleachers down, stakes in, binders plaited, do not climb. Two small marks a yard apart on the thorn at the maple are not doors. They are gloves, left and right, and have been there since the spring.
+
+  Below the maple, a small round pond, drawn in the same pale blue as the drovers’ lane, with a single reed. It is fed by the beck, which is fed by the hedge-bottom, which is fed by the rain, and is so one of the few things on the sheet exactly as full as the weather has made it. In a dry August it is drawn as a ring only. The Wardens consider this the most honest thing they draw.
+
+  ---
+
+  Sheet the Third: from the dead elm to the oak end. At the elm, a small owl drawn in the margin and the word *hush*. By the barley, the drovers’ lane is drawn in pale blue, for the lane is a bog, and the sheet has stopped pretending otherwise. At the oak end, a small hand: the stile, mind the step. A third white dot by the stile: the Wren’s Door. It is very small.
+
+  By the barley, on the north side, the Wardens’ hut, drawn as a small square with a chimney, where the copy of the year is made. It has one table, a stool, a stove, and a hook for the warden’s coat, which is drawn too, when there is a coat. The hut is the only building on the three sheets. It stands on the north side not because it looks north, but because the south side’s bramble comes up to the wall.
+
+  Of copying. The warden who walks the hedge each year copies these sheets fresh before the laying, from the hedge and not from last year’s sheet, for a hedge is not where it was. The old sheets are laid in the hedge-bottom at the oak end, face down, to go the way of the leaves. The Wardens have never yet missed one.
+
+  Of slips. Every copy contains one, and every warden knows it: a stile put on the wrong side, a gate drawn open that should be shut, a gap left out. The slip is not carried forward, since each sheet is copied from the hedge and not from the last sheet, and the next warden makes a new one of their own. The old sheets in the hedge-bottom are looked through, in the leaf-fall, for the slip, as one looks for a friend in a crowd.
+
+  A note on weather. The sheets are drawn in dry weather and kept in a canvas case, but a wet laying season will cockle them, so that the hedge on a damp sheet runs in a gentle wave, as the real hedge does after a flood. No warden has ever flattened a sheet. It is held that a map should show what has happened to it.
+
+  Of walkers. The Wardens do not forbid walkers on the hedge path, but ask them to keep to the side the map says, to leave the gates as found, to keep dogs on a lead past the badger-roads, and to carry out whatever they carry in. A walker who does these four things may ask a warden the time and will be given it. A walker who does not will be given the time, and the warden’s back.
+
+  A laid hedge leans, and comes up the next spring where it leans, so that the stretch laid this winter will be drawn next year a hand’s breadth to the north of where it is drawn now. The whole map walks, year by year. The doors do not. That is how a warden copying in a hurry knows them from everything else on the sheet.

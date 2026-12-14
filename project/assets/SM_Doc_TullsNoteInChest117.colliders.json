@@ -1,0 +1,29 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_Doc_TullsNoteInChest117",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.09,
+        0.001,
+        0.0575
+      ],
+      "pos": [
+        0.0,
+        0.001,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

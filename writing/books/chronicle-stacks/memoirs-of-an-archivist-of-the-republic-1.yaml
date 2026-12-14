@@ -1,0 +1,76 @@
+schema: 2
+id: memoirs-of-an-archivist-of-the-republic-1
+kind: book
+status: draft
+title: "Memoirs of an Archivist of the Most Serene Republic, Part I"
+title_original: "Memorie d’un archivista della Serenissima"
+spine: "MAFFETTI · MEMORIE"
+author: "Anzolo Maffetti, sometime vice-superintendent of the Archives"
+date: { year: 1896, display: "Venice, 1896 (the 1475th year from the founding of the city)" }
+
+stratum: 2
+divergence: { year: 1797, point: "Venice refuses the French ultimatum of May 1797, and the Most Serene Republic endures." }
+class: 9
+division: 40
+mark: MAF
+form: ""
+
+language: italian
+physical:
+  dimensions_cm: [20, 13, 2.2]
+  mass_kg: 0.38
+  binding: "an octavo in boards of Venetian paste-paper combed in blue and ochre, with a vellum spine and the winged lion stamped small in gilt on the front; MAFFETTI · MEMORIE lettered on the spine, and the volume number (1.1 to 1.16) in arabic on a small vellum plate at the head of the spine"
+  cover: "Boards of paste-paper combed in close blue and ochre arches, like a row of little bridges, the colours softened by handling and rubbed through to grey card at the corners. A small winged lion in gilt sits low on the front, no bigger than a thumbnail, its book open. The vellum spine has gone the colour of weak tea, lettered MAFFETTI · MEMORIE in a clerk’s upright brown hand."
+  condition: sound
+  colour: "blue and ochre"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+set: { id: memoirs-of-an-archivist-of-the-republic, index: 1, of: 3 }
+room: chronicle-stacks
+tells: [imprint-wrong]
+
+text: |
+  *The Chancery Stairs, 1851–1866. Memoirs of Anzolo Maffetti, written at San Zulian in the 1475th year of the city, for my grandsons, who will not read them, and for the Archives, which will keep them whether anyone reads them or not.*
+
+  I was taken into the Ducal Chancery on the feast of St Mark in 1851, at fifteen, as the least of the giovani. My father had been a copyist, and his father before him, and the Republic likes a clerk whose blood has been examined already. I was given a sleeve-guard, a stool and a sand-box, and sent to the stairs.
+
+  The registers of the Senate had outgrown their rooms two Doges before, and lived, when I came, on the chancery stairs: the Deliberations against the wall going up, the Dispatches against the rail, a century to each landing. A clerk sent for a register of 1612 was said to be sent up to the third landing, and came down older.
+
+  No flame was allowed on the stairs. The landings were lit by the windows of the Palace courtyard, so that a clerk climbing at four on a winter afternoon went up by feel, and the third landing was kept for the summer. Ser Bortolo carried one lantern, of horn, which he lit only for the Doge. I learned each landing by the sound of it under my shoe, and could have told you at which step the seventeenth century began.
+
+  ---
+
+  The stairs were kept by Ser Bortolo Zanchi, who had kept them thirty years and could find any register in the dark by the smell of its binding. The plague years, he said, still smelt of vinegar. He taught me to carry a register flat, in both hands, against the chest, like a tray of glasses, and never under the arm, where it learns bad habits.
+
+  He set me a test in my first spring. He sent me up for a register of 1706 and said only that it had a calf binding and smelt of salt. I came down with a register of 1760, which had a calf binding and smelt of salt. He took it from me without a word, put it back in its place, went up himself, and came down in nine minutes, in the dark, with the right one. The smell, he said, is that of the man who bound it. Learn the binders.
+
+  On the first landing sat the copyists Gambirasi and Toffolo, back to back at one table, who had not spoken for nine years over whether *Serenissimo* may be abbreviated. They passed the sand-box over the shoulder. When Gambirasi died in 1857, Toffolo finished the dead man’s register in his hand, so well that the Avogadori could not find the join, and wrote the word out in full to the end.
+
+  The Doge came down once a year, on the Thursday after the Sensa, to see that the Republic’s memory was where he had left it. The Doge of my first years was a short, kind man who disliked stairs. He climbed to the first landing, opened a register at random, read one line aloud, said *Bene*, and went up again to dinner.
+
+  The Avogadori came three times a year with their staves and their secretary to check a register at random against its copy, and the giovani were sent to stand at the wall. In my fourth year they chose a Dispatch of 1498 and found that the copy and the register differed by one word, in the copy’s favour. They spent a week deciding which was the Republic’s. The copy won. The copyist had been dead three centuries, and was thought to have improved on it.
+
+  ---
+
+  My work was the rubrics, the indexes at the head of each register, which the seventeenth century had left half done. I learned the centuries by their hands. The fifteenth writes as if it had all the time in the world. The sixteenth writes as if it were being watched, which it was, and the seventeenth as if it were paid by the line, which it also was.
+
+  My first rubric, for a register of the Senate of 1624, took me ten weeks. I wrote the headings in a small round hand on slips and pasted them in, and Ser Bortolo read it standing on the stair and found a single error: I had given a Doge a year more than he reigned. ‘The Republic is very particular about its Doges,’ he said. ‘It has so few of them at a time.’ I scraped the slip and wrote the year again, and since then have given every Doge the years he had.
+
+  In the November of 1859 the water came into the Palace courtyard to a man’s knee and climbed the lowest flight, which held the fourteenth century. Twelve clerks and the Doge’s cook carried it up to the attics in an afternoon, a register at a time, flat, against the chest. Not one was wetted. The cook was offered a medal, and asked for a ham.
+
+  The stairs had three cats, who kept the mice of three centuries apart and did not cross the landings. The black on the second landing was called Savio, and the grey on the first Dispaccio. The third had no name, the third landing being thought unlucky for names. When Savio died, Toffolo wrote his epitaph in the margin of a register of 1640, in Latin, and the Avogadori, who found it at the next inspection, let it stand.
+
+  In 1862 I married Betta Dal Forno, whose father kept the stationer’s shop at San Zulian, by the Merceria, and sold the chancery the paper we complained of. She said she had married me to hear the complaints at first hand. She heard them for thirty-one years, and never once carried them back to the shop.
+
+  Ser Bortolo gave us a sand-box for our wedding, a box of boxwood with a tin lid pierced in a pattern of stars. He said it was the only thing on the stairs that belonged to nobody. Betta set it on the dresser and used it, for thirty-one years, for pepper. When I told him, he said that was the right use for a thing that had never been anyone’s.
+
+  ---
+
+  In 1866 the Senate voted the Archives six rooms in the Procuratie, across the Piazza, dry and lit from the south, and that spring the stairs were emptied. We carried the registers over by hand, in a line under the arcades, flat, against the chest, a century a day, while the Piazza watched and the pigeons did not get out of the way.
+
+  The labelling took the week before. Each register had its century chalked on the spine by Ser Bortolo, who could not write a Senate hand but could write a number, and was tied with a tape of the colour of its landing. The first load across was a Deliberation of 1301, carried by the Superintendent of the day himself, who held it as he would have held a bishop’s baby and did not look at anyone.
+
+  Ser Bortolo did not come. He said the new rooms were very fine, and that he had found everything in them at once, which troubled him. On the stairs, he said, a man went looking, and on the way he read. In the Procuratie a register is where it should be, and nobody need pass through a century to reach it.
+
+  The day the last register left, I found him on the third landing, where the seventeenth century had been, eating his bread and cheese on the bare step as he had for thirty years. He offered me half. We ate it in the echo. I have his stool still, in my study at San Zulian. My grandson is not allowed to sit on it, and does.

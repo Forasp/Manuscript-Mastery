@@ -1,0 +1,71 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_DreamGalleryCanopyBedFloating_0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        1.12167,
+        0.399373,
+        1.107644
+      ],
+      "pos": [
+        -0.002311,
+        0.397756,
+        0.018801
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_DreamGalleryCanopyBedFloating_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        1.040059,
+        0.397524,
+        1.085726
+      ],
+      "pos": [
+        0.004769,
+        1.19835,
+        -0.034799
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_DreamGalleryCanopyBedFloating_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.985091,
+        0.39904,
+        1.035511
+      ],
+      "pos": [
+        -0.003922,
+        1.995579,
+        -0.042038
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

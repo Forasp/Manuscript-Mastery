@@ -1,0 +1,79 @@
+schema: 2
+id: the-makings-of-the-low-weald-3
+kind: book
+status: draft
+title: "The Makings of the Low Weald, as the Marsh Villages Tell Them, Part III: the Willow and the Villages"
+spine: "MAKINGS"
+author: "the herb-wives and the eel-reeves of the Marsh Villages"
+date: { year: null, display: "the Marsh Villages of the Low Weald, told in the winter after the dykes were raised" }
+
+stratum: 1
+class: 2
+division: 10
+mark: MAK
+form: ""
+
+language: weald-speech
+physical:
+  dimensions_cm: [20, 11, 1.3]
+  mass_kg: 0.2
+  binding: "the third of three narrow books in limp covers of dark-brown waxed linen stitched through with flax, the leaves written close in a hand full of plant-words whose gilt slides in candlelight, a pressed comfrey leaf laid in at the front; MAKINGS in brown on the spine, and the volume numeral (III.1 to III.19) in roman on a small plate at the head of the spine"
+  cover: "A narrow, limp book in dark-brown waxed linen, softer than its fellows and darker at the corners, as if it was the one held longest by the fire. Pale flax stitches run down the fold. A broad, rough comfrey leaf, pressed thin and brown, is laid in at the front and pushes the cover slightly open. In candlelight the gilt plant-words seem to slide a little and settle further along."
+  condition: worn
+  colour: "dark brown"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-makings-of-the-low-weald, index: 3, of: 3 }
+room: chapel-of-rites
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  *The third part of the makings, the willow and the villages, told last as it is always told, when the fire is low.* When the water and the mud had shared the Weald, and the reed was standing and the eel was under, there was land enough to stand on, a little of it, in a dry month. On it stood the old willow. Every telling comes to the willow in the end.
+
+  The first village was where the old willow stood. Every village says so, and every village says the willow stood in it. Sallow End says the willow was a sallow, as its own name shows, and stood by the sea-wall. Fleet Lees says it stood at the end of the long bank, where the ink-house is now.
+
+  Wick Dyke says the willow stood among its weirs, since there are more weirs at Wick Dyke than anywhere and the first village would have wanted eels. Thornmere says it stood by the mere, because a willow wants water and the mere is the one water in the Weald that knows where to stop.
+
+  *Of how old the willow was.* Nobody has settled it, and nobody has tried, since a settled age would be a date, and a date would be a claim. Wick Dyke says it was older than the weirs, there being nothing in the Weald before the willow but wind. Thornmere says it was as old as the mere. Sallow End says it was as old as the oldest person who will contradict you, and the oldest person at Sallow End is very old.
+
+  *Of how big the willow was.* Thornmere says you could not see over it. Merrow says it had a hollow in the trunk in which a punt could be turned, which is what Merrow says of every tree. Fennick says it was no bigger than a willow ought to be, and looks at the others. In the Weald it is the custom to make the willow a little bigger at every telling, and the herb-wives, who tell it, let it grow.
+
+  ---
+
+  Cokel Staithe and Merrow say the willow stood on the causeway between them, and each says it stood at its own end. Fennick says the willow stood on the highest ground, which is Fennick. Hob’s Fleet says it stood on the old wall, and that Hob’s Fleet had the first village, and would be glad for someone else to have it now.
+
+  The willow is not asked. The herb-wives say this is the oldest manner in the Weald, older than asking before you cut: nobody asks the willow, because if the willow said, seven villages would have to stop saying it, and the winter fires would be very short.
+
+  A willow leans over the ink-house ditch at Fleet Lees and drops its leaves on everybody’s punt alike. Fleet Lees says that is the old willow. The other villages say it is a cutting of a cutting of the old willow, which is theirs, and Fleet Lees says that a cutting of a cutting is still the willow, and neither will give it up.
+
+  *Of the cuttings.* Every village has its willow from a cutting, and a cutting is carried in a punt, in wet sacking, in the lap of the youngest who can be trusted not to talk to it. It is set in clay at the village’s edge in the wet of the year, and left. Nobody has heard of one that failed. The villages say this proves the willow was theirs: a cutting from the right willow takes, and the others would not.
+
+  *Of the causeway between Cokel Staithe and Merrow.* The willow stood, each says, at its own end. The cart keeps left on that causeway, as on all, so that the eels may pass, and a person walking from Cokel Staithe to Merrow therefore passes on the left hand the place where Merrow says the willow stood, and on the right the place Cokel Staithe says. Both are sure. The causeway has sunk a hand each winter since, and will not say.
+
+  ---
+
+  Of why the sallow will not speak of it. The sallow is the grey willow of the marsh edges, the old willow’s kin, and it does not speak; it did not speak when the sea came over the wall, and it does not speak at the fires. The herb-wives say the sallow knows where the old willow stood, and will not say, because kin do not take sides at a hearth.
+
+  Sallow End tells it otherwise. The sallow will not speak of the making, it says, because the sallow was there before the willow and was not chosen to be the first village’s tree, and has not got over it. Fleet Lees says this is unkind to the sallow. Sallow End says it is named for the sallow, and would know.
+
+  Of how the first village came. Most tellings say it was not made but found. The willow’s roots had bound a patch of mud together until it held its shape in a wet month, and people came to it in punts from somewhere wetter. Nobody says where from. It is not manners in the Weald to ask a village where it came from.
+
+  *Of what the first village ate.* Eel, of course, and the shoots of the reed, and whatever the people had brought in the bottoms of their punts from somewhere wetter. Wick Dyke says the first village had set a weir before it set a roof. Hob’s Fleet says the first village had set a roof and no weir, and was hungry. The herb-wives say that both were true, of different weeks.
+
+  *Of the herb-wives, who stay out of it.* They go round the villages in the spring, by punt, and are fed in every one, and take sides at none. A herb-wife who said where the willow stood would be a herb-wife with a village, and would have to stop at it. They like the Weald as it is, which is all of it, in turn. They tell the making at every fire, and at every fire leave the willow standing in a different place.
+
+  *Of what all eight agree on.* That the willow had leaves, and that they were long and narrow, and fell on the water in the autumn and went round the punts before they sank. That is all, and it is enough for a great deal of the winter. A teller who tries to add a bird to the willow, or a bee, is asked by every fire to say which village he is from.
+
+  ---
+
+  Fennick says the first village put up one house under the willow, and thanked the willow after, and that is why the Weald thanks after and not before. Wick Dyke says the first village thanked the willow before, and was told off for it, and that is why. The herb-wives have set both down, and go on thanking after.
+
+  How there came to be eight villages out of one. The first village quarrelled, as the water and the mud had, about whose end of the willow was whose, and went off in punts to patches of its own, each with a cutting. That is why there is a willow in every village, Merrow says, and a quarrel in every village, and the one is never far from the other.
+
+  *Of Hob’s Fleet.* Six houses, the old wall, and the first village by its own account. It tells it more quietly than the others, being a village that stands at the flood with its doorsteps under. It says that if Hob’s Fleet had the first village and the first willow, it has been very careless with both, and would be glad if somebody else would have the trouble of them. The other villages are touched, and for a while say nothing, which in the Weald is a gift.
+
+  *Of what is said at the end.* When the fire is low someone always says: and the willow stood. Then nobody says where. Everybody nods, since everybody knows, and the fire gives a little in the grate. In the morning the eight villages go back to their weirs and their beds and their punts, each with the first village in its pocket, and are very civil to one another until the autumn.
+
+  The eel-reeves have set down every telling here and ruled none. The Dyke-Reeve asked which was true, and we told him all of them a little and none of them all the way, which is how the Weald was made: by everybody at once, and nobody agreeing. He has not ruled. He was born at Fleet Lees, and knows better.

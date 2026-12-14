@@ -1,0 +1,48 @@
+schema: 2
+id: the-gramophone-companion
+kind: book
+status: draft
+title: "Notes on the Care of Talking Machines"
+spine: "CARE OF TALKING MACHINES · CHEYNE"
+author: "Alfred Cheyne, gramophone dealer"
+date: { year: 1930, display: "Leith, 1930" }
+
+stratum: 0
+class: 7
+division: 30
+mark: CHE
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [20.5, 16.5, 1]
+  mass_kg: 0.2
+  binding: "a stiff-backed shop notebook in black bookcloth with a red cloth spine, feint-ruled, written in blue-black fountain-pen ink in a careful clerk’s hand; pasted inside the front board, the paper lid of a tin of gramophone needles; a few steel needles still stuck through the endpaper where someone parked them"
+  cover: "A plain black shop notebook with a red cloth spine, the corners bumped brown. A white paper label on the front, lettered in ink: FOR THE SHOP. NOT FOR CUSTOMERS. Underneath, smaller: A. C. Three bright steel gramophone needles are pushed through the top edge of the front board in a neat row, like pins in a cushion, and there is a dark smear of machine oil down the spine."
+  condition: worn
+  colour: "black and red"
+
+length: fragment
+yield: { read: 2, shelve: 1 }
+teaches: [music-room:matrix-number]
+teaches_at: { "music-room:matrix-number": 3 }
+puzzles: [music-room.quiet-tune]
+room: music-room
+tells: [imprint-checks]
+
+text: |
+  *For the shop. Not for customers. A. C., Great Junction Street, 1930.*
+
+  **1.** Every record has its matrix number scratched in the run-out, the smooth band between the last groove and the label. Tilt it to the window to read it. That number is the record. The label is only what the factory hoped.
+
+  **2.** Every sleeve in this shop is pencilled to match, top corner, small. A record goes back into its own sleeve or it is lost, however tidy the shelf.
+
+  **3.** Wind the motor fully before you set the needle. A half-wound machine starts bravely and sags in the slow movement, and the customer blames the record.
+
+  **4.** A fresh needle for every side. They are a farthing. The record is not.
+
+  **5.** If a customer weeps at the counter, play the side through and say nothing. It is the one thing we sell that does that.
+marginalia:
+  - hand: green
+    after_paragraph: 3
+    text: "Nothing in this rack is in its own sleeve. Go by the numbers in the run-out, not the labels."

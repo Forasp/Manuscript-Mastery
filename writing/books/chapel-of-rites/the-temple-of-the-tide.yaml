@@ -1,0 +1,55 @@
+schema: 2
+id: the-temple-of-the-tide
+kind: book
+status: draft
+title: "A Guide to the Temple of the Tide"
+spine: "THE TEMPLE OF THE TIDE · A GUIDE"
+author: "The Tide-Keepers"
+date: { year: null, display: "the flats below the Long Strand, for the season of the great ebbs" }
+
+stratum: 1
+class: 2
+division: 90
+mark: TID
+form: ""
+
+language: tide-speech
+physical:
+  dimensions_cm: [15, 9, 0.9]
+  mass_kg: 0.12
+  binding: "a pilgrim’s guide in a wrapper of oiled sealskin with a drawstring, the leaves of a waxed paper that sheds water; a fold-out tide-table pasted in at the back"
+  cover: "A small, narrow guidebook in a soft wrapper of oiled grey sealskin, gathered at the top with a leather drawstring like a purse. On the front, painted in white and worn half away, a squat temple with a round roof stands on a flat line of sand, and a wavy line of blue water is drawn exactly halfway up its walls. The page edges are gilt and seem wet even when they are dry."
+  condition: worn
+  colour: "seal grey"
+
+length: excerpt
+yield: { read: 1, shelve: 1 }
+room: chapel-of-rites
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  *For the pilgrim. Read on the shore, not the sand.*
+
+  **Getting there.** From the Long Strand walk out on the firm sand to the first post, which is painted white, and then follow the posts. Keep them on your right going out and on your left coming back. Do not walk out to look at the posts; they are not the temple.
+
+  **The causeway.** A raised path of grey stones, laid across the softest of the sand and a hand’s breadth above the flats. At the turn of the ebb it is dry, and at the flood its stones are the first thing to go. The seaward edge is slippery with weed. Keep to the middle.
+
+  **What to wear.** Boots round the neck, bare feet on the causeway, and sealskin if you have it. A hat, because the flats give the sun back. Wear nothing you would be sorry to see go out with the sea.
+
+  **Hours.** The temple stands a mile out on the flats, and the sea has it at every high water. It is open from the turn of the ebb until the first wet stone on the causeway. When the flood begins, a hand-bell rings at the outer gate. Do not finish your prayer. Leave.
+
+  **What to see.** The Hall of Weed, roofed in kelp, its sand laid new by the sea each day. The Altar of Small Shells: every pilgrim adds one, and the sea takes one, so the count never changes. The inner room is never dry. Do not go in.
+
+  **The bell.** The hand-bell at the outer gate is of bronze, dulled by weed, with a clapper of whalebone. It is rung by whichever Tide-Keeper is nearest, and by nobody else. It is rung three times, slowly, and not again. Whoever hears it should have stopped listening for anything else.
+
+  **The tide-table.** The fold-out at the back of this guide is correct for the season of the great ebbs and for no other. Outside that season the sea keeps its own hours. If the table and the sea disagree, the sea is right.
+
+  **Offerings.** Leave only what the sea can take. It will.
+
+  **Lodging.** Pilgrims may sleep in the Keepers’ hut on the dry sand behind the Long Strand. Bring your own blanket, and a second one if you have come from inland. The hut has room for a few, and a few more than that is not unusual.
+
+  **Children.** Children are welcome at low water, and must be carried back at the bell. A child should be told that a shell added at the altar is a shell lent. Dogs are not permitted on the causeway, since they will go in.
+
+  **Sounds.** The temple is not silent. At the turn of the ebb you may hear water in its walls, like a large animal drinking. This is ordinary. Do not answer it; it is not addressed to you.
+
+  **Pilgrims who stay.** Every year someone stays to watch the water close over the roof. We chalk their names on the outer gate, and the tide takes those too.

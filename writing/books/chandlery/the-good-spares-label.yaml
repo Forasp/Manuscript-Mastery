@@ -1,0 +1,44 @@
+schema: 2
+id: the-good-spares-label
+kind: document
+status: draft
+title: "The good spares"
+spine: ""
+author: "Unsigned, in green ink"
+date: { year: null, display: "undated; the green ink is old" }
+home_slot: chandlery.mould-shelf
+
+language: english
+physical:
+  dimensions_cm: [9, 6, 0.05]
+  mass_kg: 0.003
+  binding: "None. A small paper label pasted to the end of a tin candle mould, and a buff inventory card tied to the mould’s handle with a loop of string; the card is soft and greasy at the corners"
+  cover: "A narrow cream label on the end of a dented tin candle mould, written in small slanted green ink: the good spares — don’t. Tied to the mould’s handle by a loop of waxed string, a buff index card filled on both sides in the same green hand, a corner of it glazed with old wax. Under the label, in soft grey pencil, two short words."
+  condition: worn
+  colour: "buff, green ink"
+
+length: fragment
+yield: { read: 1, shelve: 0 }
+clues: [C-02]
+teaches: [chandlery:good-spares]
+teaches_at: { "chandlery:good-spares": 4 }
+puzzles: [chandlery.good-spares]
+room: chandlery
+
+text: |
+  # the good spares — don’t
+
+  ---
+
+  Mould shelf, third mould from the left.
+
+  Four keeper’s candles, the good spares. Don’t burn them on ordinary work. Ordinary work has ordinary candles: dip some. These are for the dark, when something puts the lamps out and won’t be argued with.
+
+  They’re set fast in the mould. The old wax has them. Don’t pry, or you’ll snap them, and they don’t mend. Warm them free: light the hearth under the mould shelf and wait for the wax to let go. They’ll slide out whole.
+
+  Four. If you don’t need them, count them back in.
+marginalia:
+  - hand: flett
+    after_paragraph: 1
+    clues: [C-02]
+    text: "I didn’t."

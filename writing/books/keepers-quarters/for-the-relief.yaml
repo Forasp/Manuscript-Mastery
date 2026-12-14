@@ -1,0 +1,49 @@
+schema: 2
+id: for-the-relief
+kind: document
+status: draft
+review: [orcadian-reader]
+title: "For the Relief"
+spine: ""
+author: "Morgan Flett, the Eleventh Keeper"
+date: { year: null, display: "the Margin, house-year 58 of the Eleventh Keeping" }
+home_slot: keepers-quarters.kitchen-table
+carryable_in_pocket: true
+
+language: english
+physical:
+  dimensions_cm: [21, 14, 0.02]
+  mass_kg: 0.003
+  binding: "none: a half-sheet of ruled paper folded once across the middle so that it stands up on the table like a little tent; written in soft pencil; the house’s open-hand watermark in one corner"
+  cover: "A half-sheet of lined paper folded in two and stood on its edges on a scrubbed kitchen table, so it can be read from the door. On the outside, in pencil capitals gone over to make them darker: FOR THE RELIEF. Inside, a short list in a small upright hand, each line beginning with a word and a dash."
+  condition: sound
+  colour: "white"
+
+length: fragment
+drop_cap: false
+yield: { read: 2, shelve: 0 }
+teaches: [keepers-quarters:oilskin-peg, keepers-quarters:as-left]
+teaches_at: { "keepers-quarters:oilskin-peg": 4, "keepers-quarters:as-left": 4 }
+puzzles: [keepers-quarters.oilskin, keepers-quarters.kettle]
+room: keepers-quarters
+
+text: |
+  FOR THE RELIEF
+
+  Written ahead, as we did at the light, in case the boat came early.
+
+  Station in order. Where things are, as I’ve left them:
+
+  Oilskin — the yellow one, salt in the seams — on its peg by the front door.
+  Sea-chest — shut. You’ll know the word.
+  Chair — turned to the window. Best seat in the house.
+  Lamp — on the sill, lit. Wick trimmed square.
+  Log — open on the desk, at the last day. Read back as far as you like.
+  Kettle — filled, and on the range. It takes its time.
+  Bed — made, upstairs. Clean sheets.
+
+  Nothing outstanding. The range draws well; feed it little and often.
+
+  A row of pegs with one empty makes a house look as if somebody has gone out. I’d sooner it looked as if somebody had come in.
+
+  M.F.

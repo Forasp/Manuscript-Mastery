@@ -1,0 +1,9751 @@
+{
+ "ash-stack": {
+  "strewn": 673,
+  "flat": 672,
+  "standing": 1,
+  "edge": 0,
+  "leaning": 0,
+  "shelved": 0,
+  "upright": 0,
+  "not_upright": 0,
+  "face_out": 0,
+  "spine_in": 0,
+  "kinds": {
+   "SM_Vol_Octavo_45": 9,
+   "SM_Vol_Octavo_36": 259,
+   "SM_Vol_Octavo_20": 183,
+   "SM_Vol_Octavo_15": 3,
+   "SM_Vol_Octavo_28": 205,
+   "SM_Book_Octavo": 13,
+   "SM_SaltScoop": 1
+  },
+  "bad_strewn": [
+   {
+    "id": "ash-stack.salt-scoop",
+    "mesh": "SM_SaltScoop",
+    "pos": [
+     5997.0,
+     0.02,
+     -9.8
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   }
+  ],
+  "piles": [
+   {
+    "n": 139,
+    "height": 0.33,
+    "width": 2.71,
+    "sizes": 5,
+    "at": [
+     5997.58,
+     0.01,
+     4.58
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 68,
+    "height": 0.3,
+    "width": 2.57,
+    "sizes": 4,
+    "at": [
+     5992.05,
+     0.01,
+     -6.53
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 5,
+    "height": 0.04,
+    "width": 0.66,
+    "sizes": 2,
+    "at": [
+     5996.48,
+     0.01,
+     7.34
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 123,
+    "height": 0.31,
+    "width": 3.72,
+    "sizes": 4,
+    "at": [
+     5997.72,
+     0.01,
+     7.78
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 10,
+    "height": 0.05,
+    "width": 0.91,
+    "sizes": 4,
+    "at": [
+     5992.18,
+     0.01,
+     -7.76
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 124,
+    "height": 0.3,
+    "width": 2.64,
+    "sizes": 4,
+    "at": [
+     6001.51,
+     0.01,
+     4.62
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 91,
+    "height": 0.21,
+    "width": 2.15,
+    "sizes": 3,
+    "at": [
+     6006.72,
+     0.01,
+     4.87
+    ],
+    "tower": false,
+    "uniform": false
+   }
+  ],
+  "order_breaks": 0,
+  "works_shelved": 0
+ },
+ "automaton-workshop": {
+  "strewn": 1206,
+  "flat": 1203,
+  "standing": 3,
+  "edge": 0,
+  "leaning": 0,
+  "shelved": 0,
+  "upright": 0,
+  "not_upright": 0,
+  "face_out": 0,
+  "spine_in": 0,
+  "kinds": {
+   "SM_Vol_Octavo_28": 330,
+   "SM_Vol_Octavo_20": 230,
+   "SM_Vol_Octavo_45": 52,
+   "SM_Vol_Octavo_36": 360,
+   "SM_Book_Octavo": 21,
+   "SM_Vol_Octavo_15": 2,
+   "SM_Vol_Quarto_28": 114,
+   "SM_Vol_Quarto_36": 7,
+   "SM_Vol_Quarto_45": 76,
+   "SM_Vol_Quarto_20": 11,
+   "SM_Doc_TheReturnsModelCard": 1,
+   "SM_Doc_TheTwelveClocks": 1,
+   "SM_HandPump": 1
+  },
+  "bad_strewn": [
+   {
+    "id": "the-returns-model-card",
+    "mesh": "SM_Doc_TheReturnsModelCard",
+    "pos": [
+     3990.288,
+     0.02,
+     6.559
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "the-twelve-clocks",
+    "mesh": "SM_Doc_TheTwelveClocks",
+    "pos": [
+     4002.656,
+     0.02,
+     -6.522
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "automaton-workshop.hand-pump",
+    "mesh": "SM_HandPump",
+    "pos": [
+     4000.561,
+     0.02,
+     5.877
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   }
+  ],
+  "piles": [
+   {
+    "n": 123,
+    "height": 0.29,
+    "width": 2.88,
+    "sizes": 4,
+    "at": [
+     4008.95,
+     0.01,
+     3.53
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 8,
+    "height": 0.04,
+    "width": 0.85,
+    "sizes": 2,
+    "at": [
+     4007.72,
+     0.01,
+     2.99
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 161,
+    "height": 0.31,
+    "width": 3.56,
+    "sizes": 7,
+    "at": [
+     3992.69,
+     0.01,
+     1.83
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 185,
+    "height": 0.37,
+    "width": 2.99,
+    "sizes": 6,
+    "at": [
+     4004.42,
+     0.01,
+     6.26
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 137,
+    "height": 0.36,
+    "width": 3.8,
+    "sizes": 7,
+    "at": [
+     3997.38,
+     0.01,
+     1.95
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 5,
+    "height": 0.06,
+    "width": 0.95,
+    "sizes": 4,
+    "at": [
+     3998.03,
+     0.01,
+     3.25
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.04,
+    "width": 0.72,
+    "sizes": 2,
+    "at": [
+     4009.85,
+     0.01,
+     4.61
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.05,
+    "width": 0.59,
+    "sizes": 3,
+    "at": [
+     3997.6,
+     0.01,
+     7.1
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 139,
+    "height": 0.38,
+    "width": 3.52,
+    "sizes": 6,
+    "at": [
+     3996.69,
+     0.01,
+     5.74
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 7,
+    "height": 0.06,
+    "width": 0.91,
+    "sizes": 6,
+    "at": [
+     3996.47,
+     0.01,
+     -1.7
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.03,
+    "width": 0.53,
+    "sizes": 3,
+    "at": [
+     3995.09,
+     0.01,
+     5.79
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.04,
+    "width": 0.58,
+    "sizes": 2,
+    "at": [
+     3996.33,
+     0.01,
+     -3.49
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 6,
+    "height": 0.06,
+    "width": 0.99,
+    "sizes": 5,
+    "at": [
+     3997.25,
+     0.01,
+     -1.35
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 131,
+    "height": 0.33,
+    "width": 3.13,
+    "sizes": 7,
+    "at": [
+     3997.7,
+     0.01,
+     -2.64
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.05,
+    "width": 0.61,
+    "sizes": 4,
+    "at": [
+     3996.15,
+     0.01,
+     2.43
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 9,
+    "height": 0.06,
+    "width": 1.09,
+    "sizes": 5,
+    "at": [
+     3997.42,
+     0.01,
+     4.51
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 54,
+    "height": 0.27,
+    "width": 2.2,
+    "sizes": 6,
+    "at": [
+     3990.93,
+     0.01,
+     -7.01
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.04,
+    "width": 0.56,
+    "sizes": 3,
+    "at": [
+     4003.89,
+     0.01,
+     4.87
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.06,
+    "width": 0.73,
+    "sizes": 4,
+    "at": [
+     4005.24,
+     0.01,
+     4.7
+    ],
+    "tower": false,
+    "uniform": false
+   }
+  ],
+  "order_breaks": 0,
+  "works_shelved": 0
+ },
+ "bindery": {
+  "strewn": 1112,
+  "flat": 1110,
+  "standing": 2,
+  "edge": 0,
+  "leaning": 0,
+  "shelved": 1,
+  "upright": 1,
+  "not_upright": 0,
+  "face_out": 0,
+  "spine_in": 1,
+  "kinds": {
+   "SM_Vol_Octavo_28": 244,
+   "SM_Vol_Octavo_20": 248,
+   "SM_Vol_Octavo_36": 223,
+   "SM_Vol_Quarto_36": 123,
+   "SM_Vol_Quarto_28": 65,
+   "SM_Vol_Octavo_45": 32,
+   "SM_Vol_Folio_28": 17,
+   "SM_Vol_Folio_20": 5,
+   "SM_Book_Octavo": 20,
+   "SM_Vol_Octavo_15": 12,
+   "SM_Vol_Quarto_20": 14,
+   "SM_Vol_Folio_36": 5,
+   "SM_Book_CaseBox": 20,
+   "SM_Vol_Quarto_45": 80,
+   "SM_Vol_Quarto_55": 2,
+   "SM_Inkwell": 1,
+   "SM_Satchel_Wen": 1
+  },
+  "bad_strewn": [
+   {
+    "id": "scriptorium.ink-cuttlefish",
+    "mesh": "SM_Inkwell",
+    "pos": [
+     491.468,
+     0.02,
+     1.873
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "bindery.satchel",
+    "mesh": "SM_Satchel_Wen",
+    "pos": [
+     508.6,
+     0.02,
+     -2.6
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   }
+  ],
+  "piles": [
+   {
+    "n": 76,
+    "height": 0.23,
+    "width": 3.35,
+    "sizes": 7,
+    "at": [
+     496.14,
+     0.01,
+     -5.22
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 211,
+    "height": 0.36,
+    "width": 3.57,
+    "sizes": 11,
+    "at": [
+     503.73,
+     0.01,
+     0.46
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 242,
+    "height": 0.32,
+    "width": 4.17,
+    "sizes": 9,
+    "at": [
+     504.16,
+     0.01,
+     -3.92
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.04,
+    "width": 0.61,
+    "sizes": 3,
+    "at": [
+     506.62,
+     0.01,
+     -2.06
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 5,
+    "height": 0.04,
+    "width": 0.62,
+    "sizes": 5,
+    "at": [
+     495.22,
+     0.01,
+     -4.13
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.06,
+    "width": 0.52,
+    "sizes": 4,
+    "at": [
+     493.66,
+     0.01,
+     5.53
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.06,
+    "width": 0.73,
+    "sizes": 3,
+    "at": [
+     496.09,
+     0.01,
+     3.32
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.14,
+    "width": 0.86,
+    "sizes": 4,
+    "at": [
+     492.01,
+     0.01,
+     4.0
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 128,
+    "height": 0.39,
+    "width": 3.24,
+    "sizes": 11,
+    "at": [
+     495.36,
+     0.01,
+     4.99
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 86,
+    "height": 0.25,
+    "width": 2.75,
+    "sizes": 11,
+    "at": [
+     508.12,
+     0.01,
+     -1.7
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 5,
+    "height": 0.06,
+    "width": 0.74,
+    "sizes": 4,
+    "at": [
+     507.32,
+     0.01,
+     1.57
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 13,
+    "height": 0.05,
+    "width": 1.57,
+    "sizes": 6,
+    "at": [
+     501.95,
+     0.01,
+     1.55
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.04,
+    "width": 0.69,
+    "sizes": 3,
+    "at": [
+     503.13,
+     0.01,
+     5.5
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 5,
+    "height": 0.04,
+    "width": 0.79,
+    "sizes": 4,
+    "at": [
+     503.4,
+     0.01,
+     -1.35
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 6,
+    "height": 0.04,
+    "width": 0.88,
+    "sizes": 4,
+    "at": [
+     492.92,
+     0.01,
+     -2.86
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 10,
+    "height": 0.06,
+    "width": 0.95,
+    "sizes": 5,
+    "at": [
+     505.52,
+     0.01,
+     -2.43
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 7,
+    "height": 0.04,
+    "width": 0.97,
+    "sizes": 3,
+    "at": [
+     496.31,
+     0.01,
+     3.91
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 6,
+    "height": 0.14,
+    "width": 0.7,
+    "sizes": 4,
+    "at": [
+     492.16,
+     0.01,
+     -2.8
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 6,
+    "height": 0.05,
+    "width": 0.78,
+    "sizes": 5,
+    "at": [
+     508.17,
+     0.01,
+     -3.53
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 5,
+    "height": 0.06,
+    "width": 0.73,
+    "sizes": 3,
+    "at": [
+     493.59,
+     0.01,
+     4.53
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 42,
+    "height": 0.32,
+    "width": 3.02,
+    "sizes": 6,
+    "at": [
+     491.62,
+     0.01,
+     -2.69
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 6,
+    "height": 0.06,
+    "width": 0.81,
+    "sizes": 5,
+    "at": [
+     506.37,
+     0.01,
+     -3.82
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 7,
+    "height": 0.06,
+    "width": 0.77,
+    "sizes": 6,
+    "at": [
+     495.32,
+     0.01,
+     3.48
+    ],
+    "tower": false,
+    "uniform": false
+   }
+  ],
+  "order_breaks": 0,
+  "works_shelved": 0
+ },
+ "catalogue-hall": {
+  "strewn": 1234,
+  "flat": 1229,
+  "standing": 5,
+  "edge": 0,
+  "leaning": 0,
+  "shelved": 0,
+  "upright": 0,
+  "not_upright": 0,
+  "face_out": 0,
+  "spine_in": 0,
+  "kinds": {
+   "SM_Vol_Octavo_36": 515,
+   "SM_Vol_Octavo_45": 37,
+   "SM_Vol_Octavo_28": 221,
+   "SM_Vol_Octavo_20": 218,
+   "SM_Vol_Quarto_28": 31,
+   "SM_Vol_Quarto_45": 103,
+   "SM_Vol_Quarto_55": 4,
+   "SM_Book_Octavo": 16,
+   "SM_Vol_Quarto_36": 76,
+   "SM_Vol_Octavo_15": 8,
+   "SM_Doc_TheCardAtTheCentre": 1,
+   "SM_RollingCase": 4
+  },
+  "bad_strewn": [
+   {
+    "id": "the-card-at-the-centre",
+    "mesh": "SM_Doc_TheCardAtTheCentre",
+    "pos": [
+     5000.7,
+     0.02,
+     0.6
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "catalogue-hall.case-1",
+    "mesh": "SM_RollingCase",
+    "pos": [
+     5000.0,
+     0.0,
+     7.0
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "catalogue-hall.case-2",
+    "mesh": "SM_RollingCase",
+    "pos": [
+     4996.5,
+     0.0,
+     6.062
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "catalogue-hall.case-3",
+    "mesh": "SM_RollingCase",
+    "pos": [
+     4993.938,
+     0.0,
+     3.5
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "catalogue-hall.case-4",
+    "mesh": "SM_RollingCase",
+    "pos": [
+     4993.0,
+     0.0,
+     0.0
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   }
+  ],
+  "piles": [
+   {
+    "n": 4,
+    "height": 0.05,
+    "width": 0.58,
+    "sizes": 3,
+    "at": [
+     4991.38,
+     0.02,
+     12.64
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 104,
+    "height": 0.26,
+    "width": 2.79,
+    "sizes": 8,
+    "at": [
+     5015.2,
+     0.01,
+     7.1
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 6,
+    "height": 0.04,
+    "width": 0.87,
+    "sizes": 3,
+    "at": [
+     5016.48,
+     0.01,
+     7.49
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 61,
+    "height": 0.3,
+    "width": 2.18,
+    "sizes": 3,
+    "at": [
+     4996.85,
+     0.01,
+     -12.68
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 132,
+    "height": 0.33,
+    "width": 3.38,
+    "sizes": 4,
+    "at": [
+     4982.25,
+     0.01,
+     -9.87
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 157,
+    "height": 0.38,
+    "width": 3.12,
+    "sizes": 7,
+    "at": [
+     5002.8,
+     0.01,
+     11.95
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 118,
+    "height": 0.37,
+    "width": 2.67,
+    "sizes": 8,
+    "at": [
+     4992.62,
+     0.01,
+     11.57
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 12,
+    "height": 0.07,
+    "width": 1.39,
+    "sizes": 6,
+    "at": [
+     5016.68,
+     0.01,
+     -1.06
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.04,
+    "width": 0.55,
+    "sizes": 2,
+    "at": [
+     4994.99,
+     0.01,
+     -13.13
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 5,
+    "height": 0.05,
+    "width": 0.83,
+    "sizes": 4,
+    "at": [
+     4983.47,
+     0.01,
+     -9.94
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 86,
+    "height": 0.3,
+    "width": 2.19,
+    "sizes": 5,
+    "at": [
+     5017.73,
+     0.01,
+     -0.15
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.05,
+    "width": 0.68,
+    "sizes": 3,
+    "at": [
+     5004.26,
+     0.01,
+     11.71
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 14,
+    "height": 0.06,
+    "width": 1.91,
+    "sizes": 6,
+    "at": [
+     5017.29,
+     0.01,
+     1.23
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 7,
+    "height": 0.05,
+    "width": 0.92,
+    "sizes": 4,
+    "at": [
+     4994.03,
+     0.01,
+     11.0
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 10,
+    "height": 0.06,
+    "width": 1.02,
+    "sizes": 5,
+    "at": [
+     4991.12,
+     0.01,
+     11.72
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 5,
+    "height": 0.04,
+    "width": 0.85,
+    "sizes": 3,
+    "at": [
+     4991.98,
+     0.02,
+     9.92
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.06,
+    "width": 0.67,
+    "sizes": 4,
+    "at": [
+     5004.46,
+     0.01,
+     12.53
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 8,
+    "height": 0.05,
+    "width": 1.13,
+    "sizes": 4,
+    "at": [
+     5016.44,
+     0.01,
+     0.24
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 135,
+    "height": 0.33,
+    "width": 2.91,
+    "sizes": 6,
+    "at": [
+     5010.45,
+     0.01,
+     11.53
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 17,
+    "height": 0.05,
+    "width": 1.69,
+    "sizes": 2,
+    "at": [
+     4995.56,
+     0.02,
+     -12.66
+    ],
+    "tower": false,
+    "uniform": false
+   }
+  ],
+  "order_breaks": 0,
+  "works_shelved": 0
+ },
+ "cellar-archive": {
+  "strewn": 1182,
+  "flat": 1171,
+  "standing": 11,
+  "edge": 0,
+  "leaning": 0,
+  "shelved": 0,
+  "upright": 0,
+  "not_upright": 0,
+  "face_out": 0,
+  "spine_in": 0,
+  "kinds": {
+   "SM_Vol_Octavo_36": 298,
+   "SM_Vol_Quarto_45": 137,
+   "SM_Vol_Quarto_36": 38,
+   "SM_Vol_Octavo_45": 62,
+   "SM_Vol_Octavo_28": 316,
+   "SM_Vol_Octavo_20": 253,
+   "SM_Vol_Quarto_20": 23,
+   "SM_Vol_Quarto_28": 10,
+   "SM_Book_Octavo": 26,
+   "SM_Vol_Quarto_55": 5,
+   "SM_Vol_Octavo_15": 3,
+   "SM_Doc_TheIronDoorPlates": 1,
+   "SM_Doc_TheSumpNotice": 1,
+   "SM_Doc_AChildsNotebookInGreen": 1,
+   "SM_Doc_TullsNoteInChest117": 1,
+   "SM_Crowbar": 1,
+   "SM_WaterCan": 1,
+   "SM_TeaChest_140": 2,
+   "SM_TeaChest_203": 2,
+   "SM_TeaChest_112": 1
+  },
+  "bad_strewn": [
+   {
+    "id": "the-iron-door-plates",
+    "mesh": "SM_Doc_TheIronDoorPlates",
+    "pos": [
+     5490.535,
+     0.02,
+     -8.184
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "the-sump-notice",
+    "mesh": "SM_Doc_TheSumpNotice",
+    "pos": [
+     5497.387,
+     0.02,
+     13.411
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "a-childs-notebook-in-green",
+    "mesh": "SM_Doc_AChildsNotebookInGreen",
+    "pos": [
+     5513.6,
+     0.06,
+     3.95
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "tulls-note-in-chest-117",
+    "mesh": "SM_Doc_TullsNoteInChest117",
+    "pos": [
+     5513.6,
+     0.08,
+     4.08
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "cellar-archive.crowbar",
+    "mesh": "SM_Crowbar",
+    "pos": [
+     5502.5,
+     0.02,
+     -13.8
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "cellar-archive.water-can",
+    "mesh": "SM_WaterCan",
+    "pos": [
+     5508.6,
+     0.02,
+     -7.4
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "cellar-archive.tea-chest-1",
+    "mesh": "SM_TeaChest_140",
+    "pos": [
+     5513.6,
+     0.02,
+     4.5
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "cellar-archive.tea-chest-2",
+    "mesh": "SM_TeaChest_203",
+    "pos": [
+     5513.6,
+     0.02,
+     5.0
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "cellar-archive.tea-chest-3",
+    "mesh": "SM_TeaChest_112",
+    "pos": [
+     5513.6,
+     0.32,
+     4.0
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "cellar-archive.tea-chest-4",
+    "mesh": "SM_TeaChest_140",
+    "pos": [
+     5513.6,
+     0.32,
+     4.5
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "cellar-archive.tea-chest-5",
+    "mesh": "SM_TeaChest_203",
+    "pos": [
+     5513.6,
+     0.32,
+     5.0
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   }
+  ],
+  "piles": [
+   {
+    "n": 111,
+    "height": 0.39,
+    "width": 2.48,
+    "sizes": 6,
+    "at": [
+     5497.8,
+     0.01,
+     4.04
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.05,
+    "width": 0.69,
+    "sizes": 4,
+    "at": [
+     5501.85,
+     0.01,
+     -8.55
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 96,
+    "height": 0.35,
+    "width": 2.86,
+    "sizes": 8,
+    "at": [
+     5488.55,
+     0.01,
+     5.45
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 170,
+    "height": 0.31,
+    "width": 3.93,
+    "sizes": 6,
+    "at": [
+     5501.22,
+     0.01,
+     -10.52
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 128,
+    "height": 0.32,
+    "width": 3.58,
+    "sizes": 8,
+    "at": [
+     5492.49,
+     0.01,
+     -12.67
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 7,
+    "height": 0.05,
+    "width": 0.99,
+    "sizes": 2,
+    "at": [
+     5490.32,
+     0.02,
+     4.63
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 97,
+    "height": 0.28,
+    "width": 2.43,
+    "sizes": 5,
+    "at": [
+     5490.56,
+     0.01,
+     -6.3
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 5,
+    "height": 0.06,
+    "width": 0.68,
+    "sizes": 2,
+    "at": [
+     5490.13,
+     0.01,
+     -7.12
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 214,
+    "height": 0.4,
+    "width": 3.34,
+    "sizes": 6,
+    "at": [
+     5505.19,
+     0.01,
+     11.68
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 5,
+    "height": 0.04,
+    "width": 0.67,
+    "sizes": 3,
+    "at": [
+     5502.74,
+     0.01,
+     -9.79
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 6,
+    "height": 0.06,
+    "width": 0.79,
+    "sizes": 4,
+    "at": [
+     5499.63,
+     0.01,
+     -10.54
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 12,
+    "height": 0.05,
+    "width": 1.14,
+    "sizes": 3,
+    "at": [
+     5500.02,
+     0.01,
+     -9.43
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.04,
+    "width": 0.7,
+    "sizes": 2,
+    "at": [
+     5500.47,
+     0.01,
+     -12.05
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.05,
+    "width": 0.79,
+    "sizes": 3,
+    "at": [
+     5502.45,
+     0.01,
+     -9.19
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 5,
+    "height": 0.05,
+    "width": 0.55,
+    "sizes": 3,
+    "at": [
+     5491.79,
+     0.02,
+     -11.46
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 5,
+    "height": 0.05,
+    "width": 0.79,
+    "sizes": 3,
+    "at": [
+     5487.12,
+     0.01,
+     5.95
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.05,
+    "width": 0.63,
+    "sizes": 1,
+    "at": [
+     5487.57,
+     0.02,
+     6.64
+    ],
+    "tower": false,
+    "uniform": true
+   },
+   {
+    "n": 10,
+    "height": 0.06,
+    "width": 1.33,
+    "sizes": 5,
+    "at": [
+     5506.77,
+     0.01,
+     11.11
+    ],
+    "tower": false,
+    "uniform": false
+   }
+  ],
+  "order_breaks": 0,
+  "works_shelved": 0
+ },
+ "chandlery": {
+  "strewn": 1170,
+  "flat": 1170,
+  "standing": 0,
+  "edge": 0,
+  "leaning": 0,
+  "shelved": 1,
+  "upright": 1,
+  "not_upright": 0,
+  "face_out": 0,
+  "spine_in": 1,
+  "kinds": {
+   "SM_Vol_Octavo_36": 320,
+   "SM_Vol_Octavo_28": 378,
+   "SM_Vol_Octavo_20": 297,
+   "SM_Vol_Octavo_45": 59,
+   "SM_Book_Octavo": 16,
+   "SM_Vol_Octavo_15": 13,
+   "SM_Vol_Quarto_45": 56,
+   "SM_Vol_Quarto_55": 1,
+   "SM_Book_CaseBox": 15,
+   "SM_Vol_Quarto_28": 15
+  },
+  "bad_strewn": [],
+  "piles": [
+   {
+    "n": 132,
+    "height": 0.33,
+    "width": 2.75,
+    "sizes": 4,
+    "at": [
+     1257.49,
+     0.01,
+     -1.32
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 180,
+    "height": 0.36,
+    "width": 3.37,
+    "sizes": 6,
+    "at": [
+     1255.5,
+     0.01,
+     4.41
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 15,
+    "height": 0.14,
+    "width": 1.32,
+    "sizes": 4,
+    "at": [
+     1248.94,
+     0.01,
+     0.19
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 147,
+    "height": 0.38,
+    "width": 3.21,
+    "sizes": 7,
+    "at": [
+     1249.19,
+     0.01,
+     4.37
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.05,
+    "width": 0.65,
+    "sizes": 3,
+    "at": [
+     1258.26,
+     0.01,
+     -0.1
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.03,
+    "width": 0.66,
+    "sizes": 2,
+    "at": [
+     1253.32,
+     0.01,
+     -1.82
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 367,
+    "height": 0.34,
+    "width": 6.39,
+    "sizes": 8,
+    "at": [
+     1251.22,
+     0.01,
+     -0.67
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 7,
+    "height": 0.05,
+    "width": 0.87,
+    "sizes": 3,
+    "at": [
+     1257.32,
+     0.01,
+     -0.13
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 8,
+    "height": 0.06,
+    "width": 0.77,
+    "sizes": 4,
+    "at": [
+     1256.02,
+     0.01,
+     -1.78
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.06,
+    "width": 0.59,
+    "sizes": 3,
+    "at": [
+     1248.83,
+     0.01,
+     -3.09
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 142,
+    "height": 0.26,
+    "width": 2.57,
+    "sizes": 5,
+    "at": [
+     1251.31,
+     0.01,
+     -4.37
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.06,
+    "width": 0.53,
+    "sizes": 3,
+    "at": [
+     1247.78,
+     0.01,
+     3.07
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 5,
+    "height": 0.06,
+    "width": 0.69,
+    "sizes": 3,
+    "at": [
+     1248.44,
+     0.01,
+     2.84
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 5,
+    "height": 0.14,
+    "width": 0.89,
+    "sizes": 4,
+    "at": [
+     1248.51,
+     0.01,
+     -2.26
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 17,
+    "height": 0.04,
+    "width": 1.62,
+    "sizes": 3,
+    "at": [
+     1248.02,
+     0.01,
+     0.13
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 7,
+    "height": 0.05,
+    "width": 0.77,
+    "sizes": 3,
+    "at": [
+     1250.85,
+     0.01,
+     -2.29
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.04,
+    "width": 0.62,
+    "sizes": 2,
+    "at": [
+     1251.55,
+     0.01,
+     0.49
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.04,
+    "width": 0.73,
+    "sizes": 3,
+    "at": [
+     1251.69,
+     0.01,
+     -1.49
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 7,
+    "height": 0.06,
+    "width": 0.78,
+    "sizes": 4,
+    "at": [
+     1252.35,
+     0.01,
+     1.19
+    ],
+    "tower": false,
+    "uniform": false
+   }
+  ],
+  "order_breaks": 0,
+  "works_shelved": 0
+ },
+ "chapel-of-rites": {
+  "strewn": 1177,
+  "flat": 1169,
+  "standing": 8,
+  "edge": 0,
+  "leaning": 0,
+  "shelved": 0,
+  "upright": 0,
+  "not_upright": 0,
+  "face_out": 0,
+  "spine_in": 0,
+  "kinds": {
+   "SM_TuningFork": 1,
+   "SM_Vol_Octavo_20": 239,
+   "SM_Vol_Octavo_28": 425,
+   "SM_Vol_Octavo_36": 414,
+   "SM_Vol_Octavo_45": 44,
+   "SM_Book_Octavo": 24,
+   "SM_Vol_Octavo_15": 5,
+   "SM_Vol_Quarto_45": 16,
+   "SM_Vol_Quarto_36": 2,
+   "SM_Vol_Quarto_55": 1,
+   "SM_Doc_TheShrinePlaque": 1,
+   "SM_Cruet": 1,
+   "SM_SaltDish": 1,
+   "SM_BlankPage": 1,
+   "SM_WickCoil": 1,
+   "SM_Bookmark": 1
+  },
+  "bad_strewn": [
+   {
+    "id": "chapel-of-rites.tuning-fork",
+    "mesh": "SM_TuningFork",
+    "pos": [
+     4263.2,
+     1.12,
+     -11.0
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "the-shrine-plaque",
+    "mesh": "SM_Doc_TheShrinePlaque",
+    "pos": [
+     4256.748,
+     0.02,
+     -3.19
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "chapel-of-rites.water",
+    "mesh": "SM_Cruet",
+    "pos": [
+     4241.174,
+     0.02,
+     -1.517
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "chapel-of-rites.salt",
+    "mesh": "SM_SaltDish",
+    "pos": [
+     4242.924,
+     0.02,
+     -1.799
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "chapel-of-rites.blank-page",
+    "mesh": "SM_BlankPage",
+    "pos": [
+     4243.28,
+     0.02,
+     -0.435
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "chapel-of-rites.wick",
+    "mesh": "SM_WickCoil",
+    "pos": [
+     4245.773,
+     0.02,
+     0.446
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "chapel-of-rites.closed-book",
+    "mesh": "SM_Book_Octavo",
+    "pos": [
+     4246.186,
+     0.02,
+     0.966
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "chapel-of-rites.flett-bookmark",
+    "mesh": "SM_Bookmark",
+    "pos": [
+     4251.726,
+     0.02,
+     2.859
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   }
+  ],
+  "piles": [
+   {
+    "n": 192,
+    "height": 0.23,
+    "width": 4.21,
+    "sizes": 5,
+    "at": [
+     4246.83,
+     0.01,
+     3.31
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 186,
+    "height": 0.33,
+    "width": 3.18,
+    "sizes": 5,
+    "at": [
+     4249.45,
+     0.01,
+     -4.69
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 178,
+    "height": 0.36,
+    "width": 3.07,
+    "sizes": 4,
+    "at": [
+     4256.02,
+     0.01,
+     2.79
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 9,
+    "height": 0.04,
+    "width": 1.06,
+    "sizes": 3,
+    "at": [
+     4257.75,
+     0.01,
+     2.65
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 176,
+    "height": 0.29,
+    "width": 3.63,
+    "sizes": 7,
+    "at": [
+     4241.5,
+     0.01,
+     -4.77
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 7,
+    "height": 0.06,
+    "width": 0.92,
+    "sizes": 4,
+    "at": [
+     4239.89,
+     0.01,
+     -5.34
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 9,
+    "height": 0.05,
+    "width": 0.9,
+    "sizes": 4,
+    "at": [
+     4246.66,
+     0.01,
+     1.48
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 96,
+    "height": 0.33,
+    "width": 2.38,
+    "sizes": 3,
+    "at": [
+     4242.02,
+     0.01,
+     1.69
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 5,
+    "height": 0.04,
+    "width": 0.61,
+    "sizes": 2,
+    "at": [
+     4254.08,
+     0.01,
+     3.22
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 126,
+    "height": 0.35,
+    "width": 2.46,
+    "sizes": 6,
+    "at": [
+     4260.61,
+     0.01,
+     3.43
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 5,
+    "height": 0.04,
+    "width": 0.76,
+    "sizes": 2,
+    "at": [
+     4247.76,
+     0.01,
+     4.5
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 6,
+    "height": 0.06,
+    "width": 0.92,
+    "sizes": 4,
+    "at": [
+     4242.36,
+     0.01,
+     -3.74
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 7,
+    "height": 0.05,
+    "width": 0.85,
+    "sizes": 3,
+    "at": [
+     4257.6,
+     0.01,
+     3.42
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.04,
+    "width": 0.56,
+    "sizes": 2,
+    "at": [
+     4256.12,
+     0.01,
+     1.45
+    ],
+    "tower": false,
+    "uniform": false
+   }
+  ],
+  "order_breaks": 0,
+  "works_shelved": 0
+ },
+ "chronicle-stacks": {
+  "strewn": 1218,
+  "flat": 1217,
+  "standing": 1,
+  "edge": 0,
+  "leaning": 0,
+  "shelved": 5,
+  "upright": 5,
+  "not_upright": 0,
+  "face_out": 0,
+  "spine_in": 5,
+  "kinds": {
+   "SM_Vol_Octavo_36": 408,
+   "SM_Vol_Octavo_28": 347,
+   "SM_Vol_Octavo_45": 25,
+   "SM_Vol_Octavo_20": 248,
+   "SM_Vol_Octavo_15": 1,
+   "SM_Vol_Quarto_45": 56,
+   "SM_Book_Octavo": 6,
+   "SM_Vol_Quarto_36": 22,
+   "SM_Vol_Quarto_20": 74,
+   "SM_Vol_Quarto_28": 1,
+   "SM_Book_CaseBox": 29,
+   "SM_LetterBundle": 1
+  },
+  "bad_strewn": [
+   {
+    "id": "flett-letters-1",
+    "mesh": "SM_LetterBundle",
+    "pos": [
+     1748.5,
+     0.45,
+     10.4
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   }
+  ],
+  "piles": [
+   {
+    "n": 129,
+    "height": 0.32,
+    "width": 3.17,
+    "sizes": 6,
+    "at": [
+     1752.55,
+     0.01,
+     8.62
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.04,
+    "width": 0.58,
+    "sizes": 2,
+    "at": [
+     1753.28,
+     0.01,
+     -9.16
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 105,
+    "height": 0.31,
+    "width": 2.38,
+    "sizes": 5,
+    "at": [
+     1744.04,
+     0.01,
+     4.3
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.05,
+    "width": 0.62,
+    "sizes": 3,
+    "at": [
+     1736.85,
+     0.01,
+     8.75
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.06,
+    "width": 0.7,
+    "sizes": 3,
+    "at": [
+     1738.42,
+     0.01,
+     9.62
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 123,
+    "height": 0.33,
+    "width": 2.66,
+    "sizes": 2,
+    "at": [
+     1756.71,
+     0.01,
+     6.9
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 78,
+    "height": 0.34,
+    "width": 2.4,
+    "sizes": 5,
+    "at": [
+     1737.06,
+     0.01,
+     10.39
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 5,
+    "height": 0.05,
+    "width": 0.72,
+    "sizes": 3,
+    "at": [
+     1738.52,
+     0.01,
+     10.19
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 5,
+    "height": 0.05,
+    "width": 0.88,
+    "sizes": 3,
+    "at": [
+     1737.75,
+     0.01,
+     9.35
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 13,
+    "height": 0.06,
+    "width": 1.15,
+    "sizes": 5,
+    "at": [
+     1738.15,
+     0.01,
+     11.12
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 158,
+    "height": 0.28,
+    "width": 3.12,
+    "sizes": 5,
+    "at": [
+     1752.19,
+     0.01,
+     -10.41
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 164,
+    "height": 0.32,
+    "width": 3.02,
+    "sizes": 4,
+    "at": [
+     1749.52,
+     0.01,
+     -3.16
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 129,
+    "height": 0.25,
+    "width": 2.65,
+    "sizes": 5,
+    "at": [
+     1737.51,
+     0.01,
+     -4.86
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 5,
+    "height": 0.03,
+    "width": 0.89,
+    "sizes": 3,
+    "at": [
+     1750.91,
+     0.01,
+     7.74
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 10,
+    "height": 0.14,
+    "width": 1.12,
+    "sizes": 6,
+    "at": [
+     1752.52,
+     0.01,
+     7.11
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 7,
+    "height": 0.14,
+    "width": 0.99,
+    "sizes": 5,
+    "at": [
+     1750.83,
+     0.01,
+     8.9
+    ],
+    "tower": false,
+    "uniform": false
+   }
+  ],
+  "order_breaks": 0,
+  "works_shelved": 0
+ },
+ "cipher-cabinet": {
+  "strewn": 1227,
+  "flat": 1201,
+  "standing": 26,
+  "edge": 0,
+  "leaning": 0,
+  "shelved": 1,
+  "upright": 1,
+  "not_upright": 0,
+  "face_out": 0,
+  "spine_in": 1,
+  "kinds": {
+   "SM_Vol_Octavo_28": 411,
+   "SM_Vol_Octavo_36": 383,
+   "SM_Vol_Quarto_45": 60,
+   "SM_Vol_Quarto_36": 71,
+   "SM_Book_Octavo": 14,
+   "SM_Vol_Octavo_20": 184,
+   "SM_Vol_Octavo_45": 35,
+   "SM_Vol_Quarto_28": 23,
+   "SM_Book_CaseBox": 19,
+   "SM_Vol_Octavo_15": 1,
+   "SM_CatalogueCard": 26
+  },
+  "bad_strewn": [
+   {
+    "id": "cipher-cabinet.card-A",
+    "mesh": "SM_CatalogueCard",
+    "pos": [
+     2499.695,
+     0.02,
+     2.698
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "cipher-cabinet.card-B",
+    "mesh": "SM_CatalogueCard",
+    "pos": [
+     2498.223,
+     0.02,
+     -5.171
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "cipher-cabinet.card-C",
+    "mesh": "SM_CatalogueCard",
+    "pos": [
+     2498.884,
+     0.02,
+     2.5
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "cipher-cabinet.card-D",
+    "mesh": "SM_CatalogueCard",
+    "pos": [
+     2501.012,
+     0.02,
+     2.857
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "cipher-cabinet.card-E",
+    "mesh": "SM_CatalogueCard",
+    "pos": [
+     2502.302,
+     0.02,
+     5.238
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "cipher-cabinet.card-F",
+    "mesh": "SM_CatalogueCard",
+    "pos": [
+     2497.52,
+     0.02,
+     5.345
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "cipher-cabinet.card-G",
+    "mesh": "SM_CatalogueCard",
+    "pos": [
+     2500.609,
+     0.02,
+     4.591
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "cipher-cabinet.card-H",
+    "mesh": "SM_CatalogueCard",
+    "pos": [
+     2501.805,
+     0.02,
+     4.733
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "cipher-cabinet.card-I",
+    "mesh": "SM_CatalogueCard",
+    "pos": [
+     2496.238,
+     0.02,
+     4.607
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "cipher-cabinet.card-J",
+    "mesh": "SM_CatalogueCard",
+    "pos": [
+     2499.383,
+     0.02,
+     3.321
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "cipher-cabinet.card-K",
+    "mesh": "SM_CatalogueCard",
+    "pos": [
+     2499.659,
+     0.02,
+     -3.219
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "cipher-cabinet.card-L",
+    "mesh": "SM_CatalogueCard",
+    "pos": [
+     2493.647,
+     0.02,
+     -3.338
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "cipher-cabinet.card-M",
+    "mesh": "SM_CatalogueCard",
+    "pos": [
+     2496.175,
+     0.02,
+     0.26
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "cipher-cabinet.card-N",
+    "mesh": "SM_CatalogueCard",
+    "pos": [
+     2500.605,
+     0.02,
+     1.16
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "cipher-cabinet.card-O",
+    "mesh": "SM_CatalogueCard",
+    "pos": [
+     2501.701,
+     0.02,
+     3.046
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "cipher-cabinet.card-P",
+    "mesh": "SM_CatalogueCard",
+    "pos": [
+     2500.81,
+     0.02,
+     5.309
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "cipher-cabinet.card-Q",
+    "mesh": "SM_CatalogueCard",
+    "pos": [
+     2503.499,
+     0.02,
+     -5.342
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "cipher-cabinet.card-R",
+    "mesh": "SM_CatalogueCard",
+    "pos": [
+     2500.922,
+     0.02,
+     -3.505
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "cipher-cabinet.card-S",
+    "mesh": "SM_CatalogueCard",
+    "pos": [
+     2500.631,
+     0.02,
+     0.531
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "cipher-cabinet.card-T",
+    "mesh": "SM_CatalogueCard",
+    "pos": [
+     2500.86,
+     0.02,
+     -2.484
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "cipher-cabinet.card-U",
+    "mesh": "SM_CatalogueCard",
+    "pos": [
+     2493.765,
+     0.02,
+     1.914
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "cipher-cabinet.card-V",
+    "mesh": "SM_CatalogueCard",
+    "pos": [
+     2503.563,
+     0.02,
+     4.676
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "cipher-cabinet.card-W",
+    "mesh": "SM_CatalogueCard",
+    "pos": [
+     2495.79,
+     0.02,
+     5.497
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "cipher-cabinet.card-X",
+    "mesh": "SM_CatalogueCard",
+    "pos": [
+     2500.982,
+     0.02,
+     -3.42
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "cipher-cabinet.card-Y",
+    "mesh": "SM_CatalogueCard",
+    "pos": [
+     2494.068,
+     0.02,
+     1.476
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "cipher-cabinet.card-Z",
+    "mesh": "SM_CatalogueCard",
+    "pos": [
+     2502.116,
+     0.02,
+     0.688
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   }
+  ],
+  "piles": [
+   {
+    "n": 101,
+    "height": 0.3,
+    "width": 2.92,
+    "sizes": 7,
+    "at": [
+     2494.5,
+     0.01,
+     -3.61
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 208,
+    "height": 0.36,
+    "width": 3.94,
+    "sizes": 8,
+    "at": [
+     2501.9,
+     0.01,
+     -3.69
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 363,
+    "height": 0.31,
+    "width": 6.06,
+    "sizes": 8,
+    "at": [
+     2502.95,
+     0.01,
+     2.79
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.04,
+    "width": 0.56,
+    "sizes": 3,
+    "at": [
+     2493.95,
+     0.01,
+     -5.24
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.05,
+    "width": 0.58,
+    "sizes": 3,
+    "at": [
+     2493.78,
+     0.01,
+     -4.83
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 6,
+    "height": 0.05,
+    "width": 0.83,
+    "sizes": 3,
+    "at": [
+     2501.56,
+     0.01,
+     -0.12
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 117,
+    "height": 0.26,
+    "width": 3.59,
+    "sizes": 9,
+    "at": [
+     2498.11,
+     0.01,
+     -4.77
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 9,
+    "height": 0.14,
+    "width": 1.17,
+    "sizes": 5,
+    "at": [
+     2500.09,
+     0.01,
+     -3.29
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 102,
+    "height": 0.28,
+    "width": 2.25,
+    "sizes": 5,
+    "at": [
+     2500.92,
+     0.01,
+     4.88
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.05,
+    "width": 0.7,
+    "sizes": 3,
+    "at": [
+     2493.69,
+     0.01,
+     5.11
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.03,
+    "width": 0.45,
+    "sizes": 3,
+    "at": [
+     2502.24,
+     0.01,
+     5.19
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.06,
+    "width": 0.61,
+    "sizes": 4,
+    "at": [
+     2503.61,
+     0.01,
+     3.46
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 8,
+    "height": 0.04,
+    "width": 1.18,
+    "sizes": 4,
+    "at": [
+     2500.85,
+     0.01,
+     1.28
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 108,
+    "height": 0.26,
+    "width": 3.47,
+    "sizes": 6,
+    "at": [
+     2494.33,
+     0.01,
+     3.69
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 5,
+    "height": 0.06,
+    "width": 0.64,
+    "sizes": 3,
+    "at": [
+     2494.48,
+     0.01,
+     2.23
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 7,
+    "height": 0.06,
+    "width": 0.91,
+    "sizes": 4,
+    "at": [
+     2495.56,
+     0.01,
+     4.4
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.05,
+    "width": 0.81,
+    "sizes": 3,
+    "at": [
+     2494.16,
+     0.01,
+     0.63
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 11,
+    "height": 0.14,
+    "width": 1.06,
+    "sizes": 6,
+    "at": [
+     2500.98,
+     0.01,
+     -4.91
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.05,
+    "width": 0.57,
+    "sizes": 4,
+    "at": [
+     2493.97,
+     0.01,
+     1.46
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.04,
+    "width": 0.88,
+    "sizes": 2,
+    "at": [
+     2497.89,
+     0.01,
+     -3.57
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 6,
+    "height": 0.04,
+    "width": 0.75,
+    "sizes": 4,
+    "at": [
+     2496.98,
+     0.01,
+     -3.97
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 6,
+    "height": 0.04,
+    "width": 0.87,
+    "sizes": 4,
+    "at": [
+     2502.38,
+     0.01,
+     -2.11
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.04,
+    "width": 0.77,
+    "sizes": 2,
+    "at": [
+     2503.99,
+     0.01,
+     3.52
+    ],
+    "tower": false,
+    "uniform": false
+   }
+  ],
+  "order_breaks": 0,
+  "works_shelved": 0
+ },
+ "counting-house": {
+  "strewn": 1225,
+  "flat": 1219,
+  "standing": 6,
+  "edge": 0,
+  "leaning": 0,
+  "shelved": 0,
+  "upright": 0,
+  "not_upright": 0,
+  "face_out": 0,
+  "spine_in": 0,
+  "kinds": {
+   "SM_Vol_Octavo_28": 388,
+   "SM_Vol_Octavo_36": 366,
+   "SM_Book_Octavo": 17,
+   "SM_Vol_Octavo_45": 22,
+   "SM_Vol_Octavo_20": 250,
+   "SM_Vol_Quarto_36": 33,
+   "SM_Vol_Quarto_28": 76,
+   "SM_Book_CaseBox": 20,
+   "SM_Vol_Octavo_15": 2,
+   "SM_Vol_Quarto_45": 45,
+   "SM_OilJar": 6
+  },
+  "bad_strewn": [
+   {
+    "id": "counting-house.weight-1",
+    "mesh": "SM_OilJar",
+    "pos": [
+     3248.83,
+     0.02,
+     3.07
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "counting-house.weight-2",
+    "mesh": "SM_OilJar",
+    "pos": [
+     3257.462,
+     0.02,
+     -7.462
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "counting-house.weight-4",
+    "mesh": "SM_OilJar",
+    "pos": [
+     3246.375,
+     0.02,
+     4.632
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "counting-house.weight-8",
+    "mesh": "SM_OilJar",
+    "pos": [
+     3241.5,
+     0.02,
+     2.34
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "counting-house.weight-16",
+    "mesh": "SM_OilJar",
+    "pos": [
+     3254.469,
+     0.02,
+     8.5
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "counting-house.weight-32",
+    "mesh": "SM_OilJar",
+    "pos": [
+     3245.688,
+     0.02,
+     5.327
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   }
+  ],
+  "piles": [
+   {
+    "n": 131,
+    "height": 0.29,
+    "width": 3.25,
+    "sizes": 7,
+    "at": [
+     3249.61,
+     0.01,
+     -0.72
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 208,
+    "height": 0.38,
+    "width": 3.72,
+    "sizes": 5,
+    "at": [
+     3244.55,
+     0.01,
+     0.37
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 215,
+    "height": 0.31,
+    "width": 4.0,
+    "sizes": 9,
+    "at": [
+     3253.68,
+     0.01,
+     4.92
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 73,
+    "height": 0.34,
+    "width": 2.65,
+    "sizes": 6,
+    "at": [
+     3242.08,
+     0.01,
+     5.44
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.04,
+    "width": 0.63,
+    "sizes": 3,
+    "at": [
+     3250.81,
+     0.01,
+     -1.87
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 134,
+    "height": 0.32,
+    "width": 3.28,
+    "sizes": 6,
+    "at": [
+     3247.35,
+     0.01,
+     -7.1
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 141,
+    "height": 0.33,
+    "width": 2.78,
+    "sizes": 5,
+    "at": [
+     3256.33,
+     0.01,
+     6.94
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 128,
+    "height": 0.31,
+    "width": 2.85,
+    "sizes": 6,
+    "at": [
+     3249.55,
+     0.01,
+     6.76
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 6,
+    "height": 0.14,
+    "width": 0.8,
+    "sizes": 4,
+    "at": [
+     3248.78,
+     0.01,
+     8.01
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 6,
+    "height": 0.04,
+    "width": 0.82,
+    "sizes": 3,
+    "at": [
+     3245.53,
+     0.01,
+     -7.06
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 6,
+    "height": 0.04,
+    "width": 1.03,
+    "sizes": 2,
+    "at": [
+     3255.36,
+     0.01,
+     7.81
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 5,
+    "height": 0.04,
+    "width": 0.69,
+    "sizes": 3,
+    "at": [
+     3243.1,
+     0.01,
+     5.22
+    ],
+    "tower": false,
+    "uniform": false
+   }
+  ],
+  "order_breaks": 0,
+  "works_shelved": 0
+ },
+ "dream-gallery": {
+  "strewn": 1216,
+  "flat": 1216,
+  "standing": 0,
+  "edge": 0,
+  "leaning": 0,
+  "shelved": 0,
+  "upright": 0,
+  "not_upright": 0,
+  "face_out": 0,
+  "spine_in": 0,
+  "kinds": {
+   "SM_Vol_Octavo_20": 181,
+   "SM_Vol_Octavo_28": 397,
+   "SM_Vol_Octavo_45": 73,
+   "SM_Vol_Octavo_36": 391,
+   "SM_Book_CaseBox": 20,
+   "SM_Vol_Quarto_36": 115,
+   "SM_Book_Octavo": 14,
+   "SM_Vol_Quarto_28": 25
+  },
+  "bad_strewn": [],
+  "piles": [
+   {
+    "n": 184,
+    "height": 0.35,
+    "width": 3.73,
+    "sizes": 5,
+    "at": [
+     2738.61,
+     0.01,
+     0.84
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 112,
+    "height": 0.34,
+    "width": 2.97,
+    "sizes": 5,
+    "at": [
+     2735.41,
+     0.01,
+     -3.81
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 153,
+    "height": 0.23,
+    "width": 3.32,
+    "sizes": 5,
+    "at": [
+     2744.83,
+     0.01,
+     -1.45
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 145,
+    "height": 0.38,
+    "width": 3.19,
+    "sizes": 6,
+    "at": [
+     2734.63,
+     0.01,
+     0.79
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 148,
+    "height": 0.34,
+    "width": 2.65,
+    "sizes": 4,
+    "at": [
+     2739.5,
+     0.01,
+     -3.48
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 95,
+    "height": 0.34,
+    "width": 3.21,
+    "sizes": 5,
+    "at": [
+     2748.72,
+     0.01,
+     -3.86
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.04,
+    "width": 0.55,
+    "sizes": 3,
+    "at": [
+     2735.29,
+     0.01,
+     -2.07
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 98,
+    "height": 0.36,
+    "width": 2.7,
+    "sizes": 6,
+    "at": [
+     2756.16,
+     0.01,
+     -2.06
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 9,
+    "height": 0.06,
+    "width": 0.85,
+    "sizes": 4,
+    "at": [
+     2735.52,
+     0.01,
+     -2.73
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 6,
+    "height": 0.04,
+    "width": 0.78,
+    "sizes": 3,
+    "at": [
+     2737.23,
+     0.01,
+     -4.08
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.04,
+    "width": 0.62,
+    "sizes": 3,
+    "at": [
+     2755.76,
+     0.01,
+     -3.77
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.04,
+    "width": 0.7,
+    "sizes": 2,
+    "at": [
+     2746.79,
+     0.01,
+     -4.09
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.14,
+    "width": 0.64,
+    "sizes": 3,
+    "at": [
+     2737.88,
+     0.01,
+     -3.52
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 5,
+    "height": 0.04,
+    "width": 0.72,
+    "sizes": 2,
+    "at": [
+     2736.05,
+     0.01,
+     1.52
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 8,
+    "height": 0.05,
+    "width": 0.96,
+    "sizes": 3,
+    "at": [
+     2733.26,
+     0.01,
+     1.2
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.04,
+    "width": 0.56,
+    "sizes": 3,
+    "at": [
+     2746.06,
+     0.01,
+     -0.66
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.04,
+    "width": 0.66,
+    "sizes": 2,
+    "at": [
+     2757.48,
+     0.02,
+     -2.12
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.04,
+    "width": 0.58,
+    "sizes": 2,
+    "at": [
+     2756.24,
+     0.01,
+     -3.42
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.05,
+    "width": 0.71,
+    "sizes": 4,
+    "at": [
+     2748.54,
+     0.01,
+     -2.71
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.04,
+    "width": 0.73,
+    "sizes": 2,
+    "at": [
+     2747.66,
+     0.01,
+     -3.21
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 5,
+    "height": 0.04,
+    "width": 0.7,
+    "sizes": 3,
+    "at": [
+     2738.59,
+     0.01,
+     -2.8
+    ],
+    "tower": false,
+    "uniform": false
+   }
+  ],
+  "order_breaks": 0,
+  "works_shelved": 0
+ },
+ "flett-shelves": {
+  "strewn": 1061,
+  "flat": 1060,
+  "standing": 1,
+  "edge": 0,
+  "leaning": 0,
+  "shelved": 0,
+  "upright": 0,
+  "not_upright": 0,
+  "face_out": 0,
+  "spine_in": 0,
+  "kinds": {
+   "SM_Vol_Octavo_20": 164,
+   "SM_Vol_Octavo_28": 278,
+   "SM_Vol_Octavo_36": 421,
+   "SM_Vol_Octavo_45": 70,
+   "SM_Book_Octavo": 11,
+   "SM_Vol_Quarto_45": 53,
+   "SM_Vol_Quarto_55": 1,
+   "SM_Vol_Quarto_36": 41,
+   "SM_Vol_Octavo_15": 1,
+   "SM_Vol_Quarto_28": 20,
+   "SM_Doc_TheRecordOfTheEleventhWorld": 1
+  },
+  "bad_strewn": [
+   {
+    "id": "the-record-of-the-eleventh-world",
+    "mesh": "SM_Doc_TheRecordOfTheEleventhWorld",
+    "pos": [
+     7255.311,
+     0.02,
+     -0.411
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   }
+  ],
+  "piles": [
+   {
+    "n": 204,
+    "height": 0.31,
+    "width": 3.45,
+    "sizes": 7,
+    "at": [
+     7254.1,
+     0.01,
+     -2.15
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 561,
+    "height": 0.38,
+    "width": 8.69,
+    "sizes": 7,
+    "at": [
+     7251.95,
+     0.01,
+     3.36
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.04,
+    "width": 0.58,
+    "sizes": 3,
+    "at": [
+     7255.31,
+     0.01,
+     -0.55
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 6,
+    "height": 0.06,
+    "width": 0.68,
+    "sizes": 4,
+    "at": [
+     7256.03,
+     0.01,
+     -2.87
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 123,
+    "height": 0.32,
+    "width": 2.84,
+    "sizes": 8,
+    "at": [
+     7249.88,
+     0.01,
+     -2.27
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 9,
+    "height": 0.04,
+    "width": 1.09,
+    "sizes": 2,
+    "at": [
+     7255.85,
+     0.01,
+     1.98
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 7,
+    "height": 0.05,
+    "width": 0.69,
+    "sizes": 4,
+    "at": [
+     7253.83,
+     0.01,
+     0.59
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 5,
+    "height": 0.04,
+    "width": 0.82,
+    "sizes": 1,
+    "at": [
+     7255.32,
+     0.02,
+     1.07
+    ],
+    "tower": false,
+    "uniform": true
+   },
+   {
+    "n": 5,
+    "height": 0.04,
+    "width": 0.85,
+    "sizes": 2,
+    "at": [
+     7253.24,
+     0.01,
+     0.92
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 7,
+    "height": 0.04,
+    "width": 0.72,
+    "sizes": 3,
+    "at": [
+     7250.95,
+     0.01,
+     1.75
+    ],
+    "tower": false,
+    "uniform": false
+   }
+  ],
+  "order_breaks": 0,
+  "works_shelved": 0
+ },
+ "hearth-hall": {
+  "strewn": 1232,
+  "flat": 1217,
+  "standing": 15,
+  "edge": 0,
+  "leaning": 0,
+  "shelved": 1,
+  "upright": 1,
+  "not_upright": 0,
+  "face_out": 0,
+  "spine_in": 1,
+  "kinds": {
+   "SM_Vol_Octavo_28": 372,
+   "SM_Vol_Octavo_20": 199,
+   "SM_Vol_Octavo_45": 132,
+   "SM_Vol_Octavo_36": 499,
+   "SM_Book_Octavo": 14,
+   "SM_Vol_Octavo_15": 1,
+   "SM_GluePot": 2,
+   "SM_CandleBundle": 2,
+   "SM_LeatherOffcut": 2,
+   "SM_Book_Scroll": 1,
+   "SM_Candle": 1,
+   "SM_BindersKnife": 1,
+   "SM_Quill": 1,
+   "SM_OilLamp_Desk": 4,
+   "SM_OilJar": 1
+  },
+  "bad_strewn": [
+   {
+    "id": "hearth-hall.ash",
+    "mesh": "SM_GluePot",
+    "pos": [
+     3498.499,
+     0.02,
+     -7.873
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "hearth-hall.kindling",
+    "mesh": "SM_CandleBundle",
+    "pos": [
+     3500.571,
+     0.02,
+     1.083
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "hearth-hall.turf",
+    "mesh": "SM_LeatherOffcut",
+    "pos": [
+     3502.931,
+     0.02,
+     0.774
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "hearth-hall.log",
+    "mesh": "SM_Book_Scroll",
+    "pos": [
+     3509.13,
+     0.02,
+     -2.244
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "hearth-hall.loaf",
+    "mesh": "SM_GluePot",
+    "pos": [
+     3492.652,
+     0.02,
+     -5.796
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "hearth-hall.feast-candle",
+    "mesh": "SM_Candle",
+    "pos": [
+     3510.264,
+     0.02,
+     4.517
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "hearth-hall.sword",
+    "mesh": "SM_BindersKnife",
+    "pos": [
+     3496.197,
+     0.02,
+     2.172
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "hearth-hall.green-quill",
+    "mesh": "SM_Quill",
+    "pos": [
+     3499.849,
+     0.02,
+     -6.391
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "hearth-hall.feast-lamp-1",
+    "mesh": "SM_OilLamp_Desk",
+    "pos": [
+     3498.82,
+     0.02,
+     3.076
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "hearth-hall.feast-lamp-2",
+    "mesh": "SM_OilLamp_Desk",
+    "pos": [
+     3503.376,
+     0.02,
+     5.009
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "hearth-hall.feast-lamp-3",
+    "mesh": "SM_OilLamp_Desk",
+    "pos": [
+     3504.331,
+     0.02,
+     4.814
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "hearth-hall.feast-lamp-4",
+    "mesh": "SM_OilLamp_Desk",
+    "pos": [
+     3492.262,
+     0.02,
+     1.519
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "hearth-hall.bere-meal",
+    "mesh": "SM_LeatherOffcut",
+    "pos": [
+     3480.5,
+     1.5,
+     3.7
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "hearth-hall.buttermilk",
+    "mesh": "SM_OilJar",
+    "pos": [
+     3480.5,
+     1.5,
+     4.0
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "hearth-hall.solingen-tallow",
+    "mesh": "SM_CandleBundle",
+    "pos": [
+     3480.5,
+     1.5,
+     4.3
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   }
+  ],
+  "piles": [
+   {
+    "n": 156,
+    "height": 0.29,
+    "width": 3.44,
+    "sizes": 6,
+    "at": [
+     3494.0,
+     0.01,
+     1.41
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 150,
+    "height": 0.36,
+    "width": 3.49,
+    "sizes": 6,
+    "at": [
+     3501.72,
+     0.01,
+     1.42
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 164,
+    "height": 0.33,
+    "width": 3.91,
+    "sizes": 4,
+    "at": [
+     3500.54,
+     0.01,
+     -3.67
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.04,
+    "width": 0.62,
+    "sizes": 3,
+    "at": [
+     3496.05,
+     0.01,
+     -4.09
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 13,
+    "height": 0.06,
+    "width": 1.53,
+    "sizes": 4,
+    "at": [
+     3507.83,
+     0.01,
+     6.42
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 143,
+    "height": 0.39,
+    "width": 3.14,
+    "sizes": 4,
+    "at": [
+     3507.43,
+     0.01,
+     7.68
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 117,
+    "height": 0.37,
+    "width": 2.34,
+    "sizes": 4,
+    "at": [
+     3496.69,
+     0.01,
+     5.51
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.04,
+    "width": 0.95,
+    "sizes": 1,
+    "at": [
+     3497.92,
+     0.02,
+     5.23
+    ],
+    "tower": false,
+    "uniform": true
+   },
+   {
+    "n": 127,
+    "height": 0.3,
+    "width": 2.84,
+    "sizes": 5,
+    "at": [
+     3499.55,
+     0.01,
+     7.61
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 133,
+    "height": 0.36,
+    "width": 2.65,
+    "sizes": 4,
+    "at": [
+     3495.25,
+     0.01,
+     -5.18
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.05,
+    "width": 0.68,
+    "sizes": 2,
+    "at": [
+     3495.34,
+     0.02,
+     -3.74
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 5,
+    "height": 0.07,
+    "width": 0.67,
+    "sizes": 4,
+    "at": [
+     3502.96,
+     0.01,
+     0.88
+    ],
+    "tower": false,
+    "uniform": false
+   }
+  ],
+  "order_breaks": 0,
+  "works_shelved": 0
+ },
+ "keepers-bedroom": {
+  "strewn": 14,
+  "flat": 0,
+  "standing": 14,
+  "edge": 0,
+  "leaning": 0,
+  "shelved": 0,
+  "upright": 0,
+  "not_upright": 0,
+  "face_out": 0,
+  "spine_in": 0,
+  "kinds": {
+   "SM_Doc_AiredOnTheSecond": 1,
+   "SM_Doc_TheFurnishingsList": 1,
+   "SM_Doc_TheKeepersRoomCard": 1,
+   "SM_Pillow": 2,
+   "SM_Nightshirt_Folded": 1,
+   "SM_Cardigan_Folded": 1,
+   "SM_Slipper": 1,
+   "SM_Slipper_R": 1,
+   "SM_Jug_White": 1,
+   "SM_Basin_White": 1,
+   "SM_Candlestick": 1,
+   "SM_HearthBrush": 1,
+   "SM_SeaGlass": 1
+  },
+  "bad_strewn": [
+   {
+    "id": "aired-on-the-second",
+    "mesh": "SM_Doc_AiredOnTheSecond",
+    "pos": [
+     7754.239,
+     0.02,
+     -2.323
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "the-furnishings-list",
+    "mesh": "SM_Doc_TheFurnishingsList",
+    "pos": [
+     7755.133,
+     0.02,
+     -0.128
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "the-keepers-room-card",
+    "mesh": "SM_Doc_TheKeepersRoomCard",
+    "pos": [
+     7745.549,
+     0.02,
+     1.622
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "keepers-bedroom.pillow-1",
+    "mesh": "SM_Pillow",
+    "pos": [
+     7752.556,
+     0.02,
+     2.156
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "keepers-bedroom.pillow-2",
+    "mesh": "SM_Pillow",
+    "pos": [
+     7749.302,
+     0.02,
+     -3.148
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "keepers-bedroom.nightshirt",
+    "mesh": "SM_Nightshirt_Folded",
+    "pos": [
+     7752.09,
+     0.02,
+     -1.517
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "keepers-bedroom.cardigan",
+    "mesh": "SM_Cardigan_Folded",
+    "pos": [
+     7749.427,
+     0.02,
+     -2.366
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "keepers-bedroom.slipper-l",
+    "mesh": "SM_Slipper",
+    "pos": [
+     7744.064,
+     0.02,
+     -2.283
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "keepers-bedroom.slipper-r",
+    "mesh": "SM_Slipper_R",
+    "pos": [
+     7749.46,
+     0.02,
+     -4.322
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "keepers-bedroom.jug",
+    "mesh": "SM_Jug_White",
+    "pos": [
+     7753.481,
+     0.02,
+     -4.523
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "keepers-bedroom.basin",
+    "mesh": "SM_Basin_White",
+    "pos": [
+     7754.737,
+     0.02,
+     -0.591
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "keepers-bedroom.candlestick",
+    "mesh": "SM_Candlestick",
+    "pos": [
+     7754.253,
+     0.02,
+     0.92
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "keepers-bedroom.hearth-brush",
+    "mesh": "SM_HearthBrush",
+    "pos": [
+     7744.331,
+     0.02,
+     -4.466
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "keepers-bedroom.sea-glass",
+    "mesh": "SM_SeaGlass",
+    "pos": [
+     7745.646,
+     0.02,
+     -1.684
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   }
+  ],
+  "piles": [],
+  "order_breaks": 0,
+  "works_shelved": 0
+ },
+ "keepers-quarters": {
+  "strewn": 1149,
+  "flat": 1143,
+  "standing": 6,
+  "edge": 0,
+  "leaning": 0,
+  "shelved": 1,
+  "upright": 1,
+  "not_upright": 0,
+  "face_out": 0,
+  "spine_in": 0,
+  "kinds": {
+   "SM_Vol_Octavo_45": 60,
+   "SM_Vol_Octavo_36": 325,
+   "SM_Book_Octavo": 34,
+   "SM_Vol_Octavo_28": 264,
+   "SM_Vol_Octavo_20": 171,
+   "SM_Book_CaseBox": 289,
+   "SM_Doc_ForTheRelief": 1,
+   "SM_Doc_TheStudyChart": 1,
+   "SM_Doc_TheLetterDrafts": 1,
+   "SM_Doc_TheLastLeaf": 1,
+   "SM_Kettle": 1,
+   "SM_Chair": 1
+  },
+  "bad_strewn": [
+   {
+    "id": "for-the-relief",
+    "mesh": "SM_Doc_ForTheRelief",
+    "pos": [
+     5249.759,
+     0.02,
+     0.454
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "the-study-chart",
+    "mesh": "SM_Doc_TheStudyChart",
+    "pos": [
+     5254.992,
+     0.02,
+     -0.906
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "the-letter-drafts",
+    "mesh": "SM_Doc_TheLetterDrafts",
+    "pos": [
+     5255.55,
+     0.55,
+     2.85
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "the-last-leaf",
+    "mesh": "SM_Doc_TheLastLeaf",
+    "pos": [
+     5255.64,
+     0.8,
+     5.55
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "keepers-quarters.kettle",
+    "mesh": "SM_Kettle",
+    "pos": [
+     5252.909,
+     0.02,
+     -3.396
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "keepers-quarters.chair",
+    "mesh": "SM_Chair",
+    "pos": [
+     5257.5,
+     0.0,
+     3.3
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   }
+  ],
+  "piles": [
+   {
+    "n": 187,
+    "height": 0.37,
+    "width": 3.68,
+    "sizes": 5,
+    "at": [
+     5246.39,
+     0.01,
+     3.18
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 157,
+    "height": 0.29,
+    "width": 3.36,
+    "sizes": 6,
+    "at": [
+     5249.97,
+     0.01,
+     4.14
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 357,
+    "height": 0.39,
+    "width": 9.85,
+    "sizes": 7,
+    "at": [
+     5255.58,
+     0.01,
+     -0.92
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 12,
+    "height": 0.14,
+    "width": 1.26,
+    "sizes": 6,
+    "at": [
+     5254.61,
+     0.01,
+     3.2
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.14,
+    "width": 0.53,
+    "sizes": 3,
+    "at": [
+     5244.5,
+     0.01,
+     5.37
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 5,
+    "height": 0.14,
+    "width": 0.73,
+    "sizes": 4,
+    "at": [
+     5246.18,
+     0.01,
+     5.21
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 7,
+    "height": 0.14,
+    "width": 0.92,
+    "sizes": 3,
+    "at": [
+     5254.04,
+     0.01,
+     -3.59
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 126,
+    "height": 0.36,
+    "width": 2.71,
+    "sizes": 6,
+    "at": [
+     5252.65,
+     0.01,
+     -1.21
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 5,
+    "height": 0.13,
+    "width": 0.74,
+    "sizes": 2,
+    "at": [
+     5252.69,
+     0.02,
+     -4.72
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 5,
+    "height": 0.14,
+    "width": 0.65,
+    "sizes": 3,
+    "at": [
+     5252.69,
+     0.01,
+     -5.3
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 6,
+    "height": 0.24,
+    "width": 0.87,
+    "sizes": 3,
+    "at": [
+     5255.37,
+     0.01,
+     -5.32
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 5,
+    "height": 0.14,
+    "width": 0.66,
+    "sizes": 4,
+    "at": [
+     5252.7,
+     0.01,
+     -4.13
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 11,
+    "height": 0.14,
+    "width": 0.94,
+    "sizes": 3,
+    "at": [
+     5253.5,
+     0.01,
+     -4.25
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 20,
+    "height": 0.14,
+    "width": 1.43,
+    "sizes": 5,
+    "at": [
+     5245.96,
+     0.01,
+     1.57
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 5,
+    "height": 0.14,
+    "width": 0.65,
+    "sizes": 3,
+    "at": [
+     5246.49,
+     0.01,
+     4.75
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 11,
+    "height": 0.14,
+    "width": 1.15,
+    "sizes": 4,
+    "at": [
+     5254.3,
+     0.01,
+     1.99
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 5,
+    "height": 0.14,
+    "width": 1.09,
+    "sizes": 4,
+    "at": [
+     5244.14,
+     0.01,
+     -0.7
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.14,
+    "width": 0.6,
+    "sizes": 3,
+    "at": [
+     5244.41,
+     0.01,
+     -3.67
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 5,
+    "height": 0.14,
+    "width": 0.9,
+    "sizes": 3,
+    "at": [
+     5244.9,
+     0.01,
+     1.79
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 5,
+    "height": 0.14,
+    "width": 0.64,
+    "sizes": 3,
+    "at": [
+     5248.48,
+     0.01,
+     3.76
+    ],
+    "tower": false,
+    "uniform": false
+   }
+  ],
+  "order_breaks": 0,
+  "works_shelved": 0
+ },
+ "lead-stack": {
+  "strewn": 500,
+  "flat": 499,
+  "standing": 1,
+  "edge": 0,
+  "leaning": 0,
+  "shelved": 0,
+  "upright": 0,
+  "not_upright": 0,
+  "face_out": 0,
+  "spine_in": 0,
+  "kinds": {
+   "SM_Vol_Octavo_36": 222,
+   "SM_Vol_Octavo_28": 107,
+   "SM_Vol_Octavo_45": 24,
+   "SM_Vol_Octavo_20": 135,
+   "SM_Vol_Octavo_15": 2,
+   "SM_Book_Octavo": 9,
+   "SM_Doc_TheClerksRelease": 1
+  },
+  "bad_strewn": [
+   {
+    "id": "the-clerks-release",
+    "mesh": "SM_Doc_TheClerksRelease",
+    "pos": [
+     6244.168,
+     0.02,
+     -0.237
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   }
+  ],
+  "piles": [
+   {
+    "n": 72,
+    "height": 0.31,
+    "width": 2.19,
+    "sizes": 5,
+    "at": [
+     6242.22,
+     0.01,
+     -7.86
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 7,
+    "height": 0.04,
+    "width": 0.88,
+    "sizes": 3,
+    "at": [
+     6242.18,
+     0.01,
+     2.93
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 77,
+    "height": 0.3,
+    "width": 2.17,
+    "sizes": 4,
+    "at": [
+     6242.14,
+     0.01,
+     1.76
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 106,
+    "height": 0.29,
+    "width": 2.93,
+    "sizes": 5,
+    "at": [
+     6257.76,
+     0.01,
+     -1.88
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 58,
+    "height": 0.28,
+    "width": 1.81,
+    "sizes": 3,
+    "at": [
+     6256.94,
+     0.01,
+     1.71
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 56,
+    "height": 0.24,
+    "width": 2.66,
+    "sizes": 3,
+    "at": [
+     6258.06,
+     0.01,
+     6.49
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 5,
+    "height": 0.05,
+    "width": 0.82,
+    "sizes": 3,
+    "at": [
+     6258.18,
+     0.01,
+     -0.5
+    ],
+    "tower": false,
+    "uniform": false
+   }
+  ],
+  "order_breaks": 0,
+  "works_shelved": 0
+ },
+ "lens-room": {
+  "strewn": 1161,
+  "flat": 1160,
+  "standing": 1,
+  "edge": 0,
+  "leaning": 0,
+  "shelved": 0,
+  "upright": 0,
+  "not_upright": 0,
+  "face_out": 0,
+  "spine_in": 0,
+  "kinds": {
+   "SM_Vol_Octavo_20": 305,
+   "SM_Vol_Octavo_15": 1,
+   "SM_Book_Octavo": 18,
+   "SM_Vol_Octavo_28": 260,
+   "SM_Vol_Octavo_45": 105,
+   "SM_Vol_Octavo_36": 327,
+   "SM_Book_CaseBox": 19,
+   "SM_Vol_Quarto_36": 15,
+   "SM_Vol_Quarto_45": 51,
+   "SM_Vol_Quarto_55": 2,
+   "SM_Vol_Quarto_28": 57,
+   "SM_Spectacles": 1
+  },
+  "bad_strewn": [
+   {
+    "id": "lens-room.glass-blank",
+    "mesh": "SM_Spectacles",
+    "pos": [
+     3757.3,
+     1.5,
+     2.0
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   }
+  ],
+  "piles": [
+   {
+    "n": 196,
+    "height": 0.4,
+    "width": 3.97,
+    "sizes": 8,
+    "at": [
+     3755.37,
+     0.01,
+     4.29
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 441,
+    "height": 0.35,
+    "width": 8.23,
+    "sizes": 8,
+    "at": [
+     3752.55,
+     0.01,
+     -4.94
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 125,
+    "height": 0.32,
+    "width": 3.92,
+    "sizes": 6,
+    "at": [
+     3745.22,
+     0.01,
+     -4.32
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 152,
+    "height": 0.36,
+    "width": 4.22,
+    "sizes": 9,
+    "at": [
+     3749.55,
+     0.01,
+     4.3
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 13,
+    "height": 0.06,
+    "width": 1.39,
+    "sizes": 4,
+    "at": [
+     3755.76,
+     0.01,
+     -2.65
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 9,
+    "height": 0.05,
+    "width": 1.26,
+    "sizes": 5,
+    "at": [
+     3748.17,
+     0.01,
+     3.41
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 8,
+    "height": 0.06,
+    "width": 0.78,
+    "sizes": 5,
+    "at": [
+     3752.64,
+     0.01,
+     -4.39
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 6,
+    "height": 0.06,
+    "width": 0.73,
+    "sizes": 4,
+    "at": [
+     3754.56,
+     0.01,
+     -3.45
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 16,
+    "height": 0.06,
+    "width": 1.58,
+    "sizes": 5,
+    "at": [
+     3750.33,
+     0.01,
+     2.9
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.05,
+    "width": 0.68,
+    "sizes": 4,
+    "at": [
+     3755.95,
+     0.01,
+     2.58
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 8,
+    "height": 0.14,
+    "width": 0.93,
+    "sizes": 4,
+    "at": [
+     3749.28,
+     0.01,
+     2.68
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 5,
+    "height": 0.06,
+    "width": 0.74,
+    "sizes": 4,
+    "at": [
+     3744.97,
+     0.01,
+     3.62
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 5,
+    "height": 0.04,
+    "width": 0.81,
+    "sizes": 3,
+    "at": [
+     3756.23,
+     0.01,
+     -5.96
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 6,
+    "height": 0.04,
+    "width": 1.05,
+    "sizes": 3,
+    "at": [
+     3748.51,
+     0.01,
+     5.51
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 8,
+    "height": 0.14,
+    "width": 0.73,
+    "sizes": 5,
+    "at": [
+     3750.86,
+     0.01,
+     3.89
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.05,
+    "width": 0.81,
+    "sizes": 4,
+    "at": [
+     3750.44,
+     0.01,
+     1.85
+    ],
+    "tower": false,
+    "uniform": false
+   }
+  ],
+  "order_breaks": 0,
+  "works_shelved": 0
+ },
+ "little-theatre": {
+  "strewn": 1219,
+  "flat": 1204,
+  "standing": 15,
+  "edge": 0,
+  "leaning": 0,
+  "shelved": 0,
+  "upright": 0,
+  "not_upright": 0,
+  "face_out": 0,
+  "spine_in": 0,
+  "kinds": {
+   "SM_Vol_Octavo_36": 473,
+   "SM_Vol_Octavo_45": 81,
+   "SM_Book_Octavo": 23,
+   "SM_Vol_Octavo_28": 178,
+   "SM_Vol_Octavo_20": 276,
+   "SM_Vol_Quarto_36": 100,
+   "SM_Vol_Quarto_28": 9,
+   "SM_Vol_Octavo_15": 3,
+   "SM_Vol_Quarto_45": 60,
+   "SM_Vol_Quarto_55": 1,
+   "SM_Doc_ThePropertyList": 1,
+   "SM_DelftPlate": 1,
+   "SM_Bread_Cut": 1,
+   "SM_Bottle_Whiskey": 1,
+   "SM_Bottle_Port": 1,
+   "SM_PortraitFrame": 10
+  },
+  "bad_strewn": [
+   {
+    "id": "the-property-list",
+    "mesh": "SM_Doc_ThePropertyList",
+    "pos": [
+     4752.576,
+     0.02,
+     -6.939
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "little-theatre.delft",
+    "mesh": "SM_DelftPlate",
+    "pos": [
+     4744.561,
+     0.02,
+     -6.675
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "little-theatre.bread",
+    "mesh": "SM_Bread_Cut",
+    "pos": [
+     4745.584,
+     0.02,
+     -7.85
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "little-theatre.whiskey",
+    "mesh": "SM_Bottle_Whiskey",
+    "pos": [
+     4748.673,
+     0.02,
+     -7.611
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "little-theatre.port",
+    "mesh": "SM_Bottle_Port",
+    "pos": [
+     4754.946,
+     0.02,
+     5.302
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "little-theatre.portrait-1",
+    "mesh": "SM_PortraitFrame",
+    "pos": [
+     4741.371,
+     0.02,
+     -5.786
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "little-theatre.portrait-2",
+    "mesh": "SM_PortraitFrame",
+    "pos": [
+     4744.751,
+     0.02,
+     4.816
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "little-theatre.portrait-3",
+    "mesh": "SM_PortraitFrame",
+    "pos": [
+     4743.832,
+     0.02,
+     4.554
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "little-theatre.portrait-4",
+    "mesh": "SM_PortraitFrame",
+    "pos": [
+     4760.309,
+     0.02,
+     6.488
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "little-theatre.portrait-5",
+    "mesh": "SM_PortraitFrame",
+    "pos": [
+     4757.558,
+     0.02,
+     3.958
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "little-theatre.portrait-6",
+    "mesh": "SM_PortraitFrame",
+    "pos": [
+     4755.118,
+     0.02,
+     -8.479
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "little-theatre.portrait-8",
+    "mesh": "SM_PortraitFrame",
+    "pos": [
+     4752.375,
+     0.02,
+     -6.546
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "little-theatre.portrait-9",
+    "mesh": "SM_PortraitFrame",
+    "pos": [
+     4752.487,
+     0.02,
+     -6.16
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "little-theatre.portrait-10",
+    "mesh": "SM_PortraitFrame",
+    "pos": [
+     4749.557,
+     0.02,
+     3.536
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "little-theatre.portrait-11",
+    "mesh": "SM_PortraitFrame",
+    "pos": [
+     4740.38,
+     0.02,
+     5.655
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   }
+  ],
+  "piles": [
+   {
+    "n": 8,
+    "height": 0.06,
+    "width": 1.01,
+    "sizes": 5,
+    "at": [
+     4741.33,
+     0.01,
+     3.35
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 113,
+    "height": 0.37,
+    "width": 2.31,
+    "sizes": 6,
+    "at": [
+     4742.42,
+     0.01,
+     5.19
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 149,
+    "height": 0.33,
+    "width": 3.92,
+    "sizes": 7,
+    "at": [
+     4758.51,
+     0.01,
+     -7.73
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 143,
+    "height": 0.39,
+    "width": 3.03,
+    "sizes": 7,
+    "at": [
+     4759.71,
+     0.01,
+     4.84
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 126,
+    "height": 1.01,
+    "width": 3.21,
+    "sizes": 8,
+    "at": [
+     4748.83,
+     0.01,
+     4.55
+    ],
+    "tower": true,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 1.0,
+    "width": 0.68,
+    "sizes": 3,
+    "at": [
+     4743.62,
+     0.02,
+     4.41
+    ],
+    "tower": true,
+    "uniform": false
+   },
+   {
+    "n": 109,
+    "height": 0.34,
+    "width": 2.77,
+    "sizes": 6,
+    "at": [
+     4740.28,
+     0.01,
+     2.67
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 6,
+    "height": 0.06,
+    "width": 1.0,
+    "sizes": 4,
+    "at": [
+     4740.3,
+     0.01,
+     -4.88
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 12,
+    "height": 0.04,
+    "width": 1.26,
+    "sizes": 2,
+    "at": [
+     4740.87,
+     0.01,
+     -6.94
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.04,
+    "width": 0.66,
+    "sizes": 3,
+    "at": [
+     4742.7,
+     0.01,
+     2.48
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 87,
+    "height": 0.29,
+    "width": 2.52,
+    "sizes": 5,
+    "at": [
+     4741.6,
+     0.01,
+     -7.92
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 9,
+    "height": 1.01,
+    "width": 0.95,
+    "sizes": 5,
+    "at": [
+     4760.31,
+     0.01,
+     6.47
+    ],
+    "tower": true,
+    "uniform": false
+   },
+   {
+    "n": 15,
+    "height": 0.05,
+    "width": 2.11,
+    "sizes": 5,
+    "at": [
+     4740.76,
+     0.01,
+     4.17
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 117,
+    "height": 0.31,
+    "width": 3.16,
+    "sizes": 6,
+    "at": [
+     4741.39,
+     0.01,
+     -4.24
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 6,
+    "height": 0.05,
+    "width": 0.7,
+    "sizes": 5,
+    "at": [
+     4740.19,
+     0.01,
+     -3.65
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 7,
+    "height": 0.06,
+    "width": 0.84,
+    "sizes": 3,
+    "at": [
+     4749.9,
+     0.01,
+     5.52
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 8,
+    "height": 0.05,
+    "width": 1.23,
+    "sizes": 4,
+    "at": [
+     4747.34,
+     0.01,
+     5.14
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.04,
+    "width": 0.59,
+    "sizes": 2,
+    "at": [
+     4741.59,
+     0.02,
+     -6.62
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 5,
+    "height": 0.04,
+    "width": 0.7,
+    "sizes": 4,
+    "at": [
+     4739.79,
+     0.01,
+     4.6
+    ],
+    "tower": false,
+    "uniform": false
+   }
+  ],
+  "order_breaks": 0,
+  "works_shelved": 0
+ },
+ "lodestone-stack": {
+  "strewn": 384,
+  "flat": 384,
+  "standing": 0,
+  "edge": 0,
+  "leaning": 0,
+  "shelved": 0,
+  "upright": 0,
+  "not_upright": 0,
+  "face_out": 0,
+  "spine_in": 0,
+  "kinds": {
+   "SM_Vol_Octavo_36": 107,
+   "SM_Vol_Octavo_45": 21,
+   "SM_Vol_Octavo_20": 162,
+   "SM_Vol_Octavo_28": 94
+  },
+  "bad_strewn": [],
+  "piles": [
+   {
+    "n": 42,
+    "height": 0.36,
+    "width": 1.5,
+    "sizes": 4,
+    "at": [
+     7005.88,
+     0.01,
+     -7.29
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 83,
+    "height": 0.2,
+    "width": 3.07,
+    "sizes": 3,
+    "at": [
+     7005.81,
+     0.01,
+     5.41
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 68,
+    "height": 0.22,
+    "width": 1.61,
+    "sizes": 4,
+    "at": [
+     6995.1,
+     0.01,
+     7.38
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.04,
+    "width": 0.66,
+    "sizes": 3,
+    "at": [
+     7006.07,
+     0.01,
+     3.69
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 40,
+    "height": 0.25,
+    "width": 1.75,
+    "sizes": 2,
+    "at": [
+     6993.86,
+     0.01,
+     -3.84
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 85,
+    "height": 0.24,
+    "width": 1.91,
+    "sizes": 3,
+    "at": [
+     6994.36,
+     0.01,
+     -7.5
+    ],
+    "tower": false,
+    "uniform": false
+   }
+  ],
+  "order_breaks": 0,
+  "works_shelved": 0
+ },
+ "long-stair": {
+  "strewn": 1189,
+  "flat": 1187,
+  "standing": 2,
+  "edge": 0,
+  "leaning": 0,
+  "shelved": 6,
+  "upright": 6,
+  "not_upright": 0,
+  "face_out": 0,
+  "spine_in": 6,
+  "kinds": {
+   "SM_Spectacles": 1,
+   "SM_Vol_Octavo_20": 419,
+   "SM_Vol_Octavo_28": 203,
+   "SM_Vol_Octavo_36": 367,
+   "SM_Vol_Quarto_36": 22,
+   "SM_Vol_Quarto_45": 12,
+   "SM_Vol_Quarto_20": 12,
+   "SM_Vol_Quarto_28": 66,
+   "SM_Vol_Octavo_45": 39,
+   "SM_Book_Octavo": 30,
+   "SM_Vol_Octavo_15": 1,
+   "SM_Vol_Folio_45": 16,
+   "SM_WakefulCollar": 1
+  },
+  "bad_strewn": [
+   {
+    "id": "long-stair.spectacles",
+    "mesh": "SM_Spectacles",
+    "pos": [
+     751.044,
+     1.322,
+     0.383
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "novel-collar",
+    "mesh": "SM_WakefulCollar",
+    "pos": [
+     753.2,
+     3.05,
+     6.4
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   }
+  ],
+  "piles": [
+   {
+    "n": 4,
+    "height": 0.04,
+    "width": 0.88,
+    "sizes": 3,
+    "at": [
+     751.29,
+     0.01,
+     -6.0
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 6,
+    "height": 0.06,
+    "width": 0.88,
+    "sizes": 4,
+    "at": [
+     749.12,
+     0.01,
+     5.99
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 118,
+    "height": 0.31,
+    "width": 3.16,
+    "sizes": 6,
+    "at": [
+     754.06,
+     0.01,
+     -5.87
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 323,
+    "height": 3.08,
+    "width": 4.79,
+    "sizes": 11,
+    "at": [
+     754.5,
+     0.01,
+     4.91
+    ],
+    "tower": true,
+    "uniform": false
+   },
+   {
+    "n": 20,
+    "height": 0.04,
+    "width": 1.97,
+    "sizes": 4,
+    "at": [
+     744.35,
+     0.01,
+     2.46
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 297,
+    "height": 0.33,
+    "width": 3.99,
+    "sizes": 9,
+    "at": [
+     744.75,
+     0.01,
+     -4.86
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 171,
+    "height": 0.35,
+    "width": 4.48,
+    "sizes": 9,
+    "at": [
+     744.75,
+     0.01,
+     4.54
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.03,
+    "width": 0.7,
+    "sizes": 2,
+    "at": [
+     744.68,
+     0.01,
+     -0.32
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 12,
+    "height": 0.06,
+    "width": 1.12,
+    "sizes": 5,
+    "at": [
+     744.1,
+     0.01,
+     0.65
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.04,
+    "width": 0.81,
+    "sizes": 2,
+    "at": [
+     756.25,
+     0.01,
+     -0.66
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 6,
+    "height": 0.04,
+    "width": 0.98,
+    "sizes": 3,
+    "at": [
+     743.74,
+     0.01,
+     3.42
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.04,
+    "width": 0.54,
+    "sizes": 2,
+    "at": [
+     750.56,
+     0.01,
+     5.46
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 8,
+    "height": 0.06,
+    "width": 0.8,
+    "sizes": 4,
+    "at": [
+     745.07,
+     0.01,
+     0.57
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 8,
+    "height": 0.06,
+    "width": 0.89,
+    "sizes": 5,
+    "at": [
+     748.33,
+     0.01,
+     4.89
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.04,
+    "width": 0.62,
+    "sizes": 3,
+    "at": [
+     749.29,
+     0.01,
+     5.02
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.05,
+    "width": 0.55,
+    "sizes": 4,
+    "at": [
+     756.37,
+     0.01,
+     6.23
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.04,
+    "width": 0.73,
+    "sizes": 3,
+    "at": [
+     750.33,
+     0.01,
+     4.8
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.02,
+    "width": 0.6,
+    "sizes": 1,
+    "at": [
+     754.89,
+     0.01,
+     -2.66
+    ],
+    "tower": false,
+    "uniform": true
+   },
+   {
+    "n": 6,
+    "height": 0.06,
+    "width": 0.85,
+    "sizes": 3,
+    "at": [
+     744.03,
+     0.01,
+     -2.11
+    ],
+    "tower": false,
+    "uniform": false
+   }
+  ],
+  "order_breaks": 0,
+  "works_shelved": 0
+ },
+ "loop-stack": {
+  "strewn": 445,
+  "flat": 445,
+  "standing": 0,
+  "edge": 0,
+  "leaning": 0,
+  "shelved": 1,
+  "upright": 1,
+  "not_upright": 0,
+  "face_out": 0,
+  "spine_in": 1,
+  "kinds": {
+   "SM_Vol_Octavo_28": 142,
+   "SM_Vol_Octavo_36": 153,
+   "SM_Book_Octavo": 1,
+   "SM_Vol_Octavo_20": 143,
+   "SM_Vol_Octavo_15": 6
+  },
+  "bad_strewn": [],
+  "piles": [
+   {
+    "n": 108,
+    "height": 0.29,
+    "width": 2.25,
+    "sizes": 4,
+    "at": [
+     6500.77,
+     0.01,
+     3.59
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 78,
+    "height": 0.28,
+    "width": 1.84,
+    "sizes": 3,
+    "at": [
+     6496.65,
+     0.01,
+     -4.49
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 65,
+    "height": 0.2,
+    "width": 2.98,
+    "sizes": 4,
+    "at": [
+     6507.98,
+     0.01,
+     -3.95
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 5,
+    "height": 0.04,
+    "width": 0.82,
+    "sizes": 3,
+    "at": [
+     6507.16,
+     0.01,
+     -3.91
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 64,
+    "height": 0.27,
+    "width": 1.75,
+    "sizes": 3,
+    "at": [
+     6496.07,
+     0.01,
+     5.16
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 60,
+    "height": 0.32,
+    "width": 1.78,
+    "sizes": 1,
+    "at": [
+     6505.29,
+     0.02,
+     -6.24
+    ],
+    "tower": false,
+    "uniform": true
+   }
+  ],
+  "order_breaks": 0,
+  "works_shelved": 0
+ },
+ "map-gallery": {
+  "strewn": 1196,
+  "flat": 1194,
+  "standing": 2,
+  "edge": 0,
+  "leaning": 0,
+  "shelved": 2,
+  "upright": 2,
+  "not_upright": 0,
+  "face_out": 0,
+  "spine_in": 2,
+  "kinds": {
+   "SM_Lantern": 1,
+   "SM_CatalogueCard": 1,
+   "SM_Vol_Octavo_45": 33,
+   "SM_Vol_Octavo_36": 490,
+   "SM_Vol_Octavo_20": 111,
+   "SM_Vol_Octavo_28": 286,
+   "SM_Book_Folio": 8,
+   "SM_Vol_Folio_45": 94,
+   "SM_Vol_Folio_28": 43,
+   "SM_Vol_Quarto_28": 38,
+   "SM_Vol_Folio_36": 61,
+   "SM_Vol_Folio_55": 25,
+   "SM_Vol_Scroll_64": 5
+  },
+  "bad_strewn": [
+   {
+    "id": "map-gallery.spyglass",
+    "mesh": "SM_Lantern",
+    "pos": [
+     1019.55,
+     0.02,
+     -0.55
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "map-gallery.tulls-map",
+    "mesh": "SM_CatalogueCard",
+    "pos": [
+     1007.0,
+     0.96,
+     -7.25
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   }
+  ],
+  "piles": [
+   {
+    "n": 108,
+    "height": 0.34,
+    "width": 3.82,
+    "sizes": 8,
+    "at": [
+     995.44,
+     0.01,
+     -3.72
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 5,
+    "height": 0.05,
+    "width": 0.76,
+    "sizes": 3,
+    "at": [
+     980.75,
+     0.01,
+     -2.21
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.05,
+    "width": 0.69,
+    "sizes": 3,
+    "at": [
+     977.67,
+     0.01,
+     -3.45
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 109,
+    "height": 0.29,
+    "width": 2.66,
+    "sizes": 10,
+    "at": [
+     979.16,
+     0.01,
+     -2.34
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 6,
+    "height": 0.07,
+    "width": 0.8,
+    "sizes": 4,
+    "at": [
+     980.26,
+     0.01,
+     4.03
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 5,
+    "height": 0.06,
+    "width": 0.8,
+    "sizes": 4,
+    "at": [
+     977.85,
+     0.01,
+     -1.56
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 112,
+    "height": 0.35,
+    "width": 2.93,
+    "sizes": 8,
+    "at": [
+     981.93,
+     0.01,
+     3.59
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.05,
+    "width": 0.6,
+    "sizes": 2,
+    "at": [
+     977.5,
+     0.01,
+     -2.22
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 80,
+    "height": 0.35,
+    "width": 2.5,
+    "sizes": 5,
+    "at": [
+     999.62,
+     0.01,
+     -1.76
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 18,
+    "height": 0.05,
+    "width": 1.69,
+    "sizes": 4,
+    "at": [
+     977.41,
+     0.01,
+     0.95
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 85,
+    "height": 0.33,
+    "width": 3.43,
+    "sizes": 7,
+    "at": [
+     1000.37,
+     0.01,
+     2.62
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 5,
+    "height": 0.03,
+    "width": 0.87,
+    "sizes": 3,
+    "at": [
+     980.71,
+     0.01,
+     -1.42
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 8,
+    "height": 0.06,
+    "width": 0.95,
+    "sizes": 4,
+    "at": [
+     999.22,
+     0.01,
+     3.4
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 6,
+    "height": 0.05,
+    "width": 1.0,
+    "sizes": 3,
+    "at": [
+     1000.39,
+     0.01,
+     0.55
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 16,
+    "height": 0.06,
+    "width": 1.34,
+    "sizes": 6,
+    "at": [
+     980.41,
+     0.01,
+     3.13
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 79,
+    "height": 0.36,
+    "width": 2.12,
+    "sizes": 5,
+    "at": [
+     989.66,
+     0.01,
+     1.08
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 6,
+    "height": 0.08,
+    "width": 0.98,
+    "sizes": 6,
+    "at": [
+     997.65,
+     0.01,
+     -3.79
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 63,
+    "height": 0.26,
+    "width": 2.31,
+    "sizes": 5,
+    "at": [
+     977.14,
+     0.01,
+     2.17
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 11,
+    "height": 0.07,
+    "width": 1.21,
+    "sizes": 3,
+    "at": [
+     999.35,
+     0.02,
+     1.96
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 6,
+    "height": 0.08,
+    "width": 0.94,
+    "sizes": 2,
+    "at": [
+     1001.15,
+     0.02,
+     3.99
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.05,
+    "width": 0.62,
+    "sizes": 2,
+    "at": [
+     1000.74,
+     0.02,
+     -1.29
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.05,
+    "width": 0.59,
+    "sizes": 3,
+    "at": [
+     1000.09,
+     0.01,
+     -0.72
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 5,
+    "height": 0.05,
+    "width": 0.76,
+    "sizes": 3,
+    "at": [
+     1001.19,
+     0.01,
+     -1.16
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 7,
+    "height": 0.05,
+    "width": 1.12,
+    "sizes": 3,
+    "at": [
+     1000.92,
+     0.01,
+     -2.89
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 5,
+    "height": 0.05,
+    "width": 0.76,
+    "sizes": 4,
+    "at": [
+     995.58,
+     0.01,
+     -2.71
+    ],
+    "tower": false,
+    "uniform": false
+   }
+  ],
+  "order_breaks": 0,
+  "works_shelved": 0
+ },
+ "memory-theatre": {
+  "strewn": 1209,
+  "flat": 1201,
+  "standing": 8,
+  "edge": 0,
+  "leaning": 0,
+  "shelved": 0,
+  "upright": 0,
+  "not_upright": 0,
+  "face_out": 0,
+  "spine_in": 0,
+  "kinds": {
+   "SM_Vol_Octavo_28": 382,
+   "SM_Vol_Octavo_45": 56,
+   "SM_Vol_Octavo_36": 316,
+   "SM_Vol_Octavo_20": 307,
+   "SM_Vol_Quarto_36": 15,
+   "SM_Vol_Quarto_28": 18,
+   "SM_Book_Octavo": 24,
+   "SM_Vol_Quarto_45": 8,
+   "SM_Book_CaseBox": 75,
+   "SM_Doc_WhereIdPutYou": 1,
+   "SM_CatalogueCard": 7
+  },
+  "bad_strewn": [
+   {
+    "id": "where-id-put-you",
+    "mesh": "SM_Doc_WhereIdPutYou",
+    "pos": [
+     3004.875,
+     0.02,
+     -4.782
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "memory-theatre.image-lamp",
+    "mesh": "SM_CatalogueCard",
+    "pos": [
+     2999.2,
+     1.05,
+     0.0
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "memory-theatre.image-key",
+    "mesh": "SM_CatalogueCard",
+    "pos": [
+     2998.748,
+     1.05,
+     0.938
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "memory-theatre.image-ship",
+    "mesh": "SM_CatalogueCard",
+    "pos": [
+     2997.733,
+     1.05,
+     1.17
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "memory-theatre.image-bell",
+    "mesh": "SM_CatalogueCard",
+    "pos": [
+     2996.919,
+     1.05,
+     0.521
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "memory-theatre.image-thread",
+    "mesh": "SM_CatalogueCard",
+    "pos": [
+     2996.919,
+     1.05,
+     -0.521
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "memory-theatre.image-gate",
+    "mesh": "SM_CatalogueCard",
+    "pos": [
+     2997.733,
+     1.05,
+     -1.17
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "memory-theatre.image-hand",
+    "mesh": "SM_CatalogueCard",
+    "pos": [
+     2998.748,
+     1.05,
+     -0.938
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   }
+  ],
+  "piles": [
+   {
+    "n": 204,
+    "height": 1.06,
+    "width": 3.26,
+    "sizes": 5,
+    "at": [
+     2999.28,
+     0.01,
+     -0.77
+    ],
+    "tower": true,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.14,
+    "width": 0.83,
+    "sizes": 4,
+    "at": [
+     3002.96,
+     0.01,
+     -2.72
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 149,
+    "height": 0.34,
+    "width": 3.64,
+    "sizes": 6,
+    "at": [
+     2999.43,
+     0.01,
+     5.76
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 162,
+    "height": 0.33,
+    "width": 4.06,
+    "sizes": 5,
+    "at": [
+     3003.56,
+     0.01,
+     -5.63
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.04,
+    "width": 0.8,
+    "sizes": 1,
+    "at": [
+     3001.64,
+     0.02,
+     -6.27
+    ],
+    "tower": false,
+    "uniform": true
+   },
+   {
+    "n": 5,
+    "height": 0.03,
+    "width": 0.78,
+    "sizes": 3,
+    "at": [
+     2995.23,
+     0.01,
+     -0.93
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 1.06,
+    "width": 0.66,
+    "sizes": 4,
+    "at": [
+     2997.7,
+     0.01,
+     -1.31
+    ],
+    "tower": true,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.14,
+    "width": 0.59,
+    "sizes": 3,
+    "at": [
+     3004.95,
+     0.01,
+     -0.12
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.04,
+    "width": 0.54,
+    "sizes": 3,
+    "at": [
+     2993.85,
+     0.01,
+     -3.44
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 80,
+    "height": 0.25,
+    "width": 2.57,
+    "sizes": 7,
+    "at": [
+     2994.03,
+     0.01,
+     -1.68
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 9,
+    "height": 0.06,
+    "width": 1.12,
+    "sizes": 4,
+    "at": [
+     2995.07,
+     0.01,
+     -2.09
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 7,
+    "height": 0.06,
+    "width": 0.73,
+    "sizes": 5,
+    "at": [
+     2994.56,
+     0.01,
+     -0.17
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 81,
+    "height": 0.34,
+    "width": 2.39,
+    "sizes": 5,
+    "at": [
+     3004.24,
+     0.01,
+     -1.69
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 147,
+    "height": 0.38,
+    "width": 3.01,
+    "sizes": 5,
+    "at": [
+     3000.77,
+     0.01,
+     2.46
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 7,
+    "height": 0.14,
+    "width": 0.98,
+    "sizes": 4,
+    "at": [
+     3004.3,
+     0.01,
+     4.2
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 99,
+    "height": 0.34,
+    "width": 2.72,
+    "sizes": 7,
+    "at": [
+     3005.58,
+     0.01,
+     4.79
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 9,
+    "height": 0.14,
+    "width": 1.22,
+    "sizes": 5,
+    "at": [
+     3005.69,
+     0.01,
+     3.25
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.14,
+    "width": 0.55,
+    "sizes": 3,
+    "at": [
+     3002.16,
+     0.01,
+     -6.12
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.14,
+    "width": 0.43,
+    "sizes": 3,
+    "at": [
+     3005.33,
+     0.01,
+     -2.46
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 5,
+    "height": 0.14,
+    "width": 0.81,
+    "sizes": 3,
+    "at": [
+     3004.15,
+     0.01,
+     -0.3
+    ],
+    "tower": false,
+    "uniform": false
+   }
+  ],
+  "order_breaks": 0,
+  "works_shelved": 0
+ },
+ "music-room": {
+  "strewn": 1202,
+  "flat": 1190,
+  "standing": 12,
+  "edge": 0,
+  "leaning": 0,
+  "shelved": 0,
+  "upright": 0,
+  "not_upright": 0,
+  "face_out": 0,
+  "spine_in": 0,
+  "kinds": {
+   "SM_Vol_Octavo_20": 255,
+   "SM_Vol_Octavo_28": 345,
+   "SM_Vol_Octavo_36": 337,
+   "SM_Vol_Octavo_45": 86,
+   "SM_Vol_Quarto_55": 1,
+   "SM_Vol_Quarto_45": 30,
+   "SM_Vol_Quarto_36": 66,
+   "SM_Vol_Quarto_28": 16,
+   "SM_Vol_Quarto_20": 43,
+   "SM_Book_Octavo": 11,
+   "SM_Doc_TheTestPressing": 1,
+   "SM_Record78": 4,
+   "SM_ScoreFolio": 7
+  },
+  "bad_strewn": [
+   {
+    "id": "the-test-pressing",
+    "mesh": "SM_Doc_TheTestPressing",
+    "pos": [
+     4517.4,
+     1.1,
+     -4.0
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "music-room.record-k3417",
+    "mesh": "SM_Record78",
+    "pos": [
+     4502.833,
+     0.02,
+     1.544
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "music-room.record-k2210",
+    "mesh": "SM_Record78",
+    "pos": [
+     4506.603,
+     0.02,
+     -3.195
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "music-room.record-b114",
+    "mesh": "SM_Record78",
+    "pos": [
+     4504.092,
+     0.02,
+     0.755
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "music-room.record-h807",
+    "mesh": "SM_Record78",
+    "pos": [
+     4502.837,
+     0.02,
+     0.944
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "music-room.score-c",
+    "mesh": "SM_ScoreFolio",
+    "pos": [
+     4495.149,
+     0.02,
+     -8.261
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "music-room.score-g",
+    "mesh": "SM_ScoreFolio",
+    "pos": [
+     4500.362,
+     0.02,
+     -7.973
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "music-room.score-d",
+    "mesh": "SM_ScoreFolio",
+    "pos": [
+     4500.998,
+     0.02,
+     3.38
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "music-room.score-a",
+    "mesh": "SM_ScoreFolio",
+    "pos": [
+     4505.034,
+     0.02,
+     4.162
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "music-room.score-e",
+    "mesh": "SM_ScoreFolio",
+    "pos": [
+     4496.205,
+     0.02,
+     -7.902
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "music-room.score-b",
+    "mesh": "SM_ScoreFolio",
+    "pos": [
+     4495.774,
+     0.02,
+     2.382
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "music-room.score-fsharp",
+    "mesh": "SM_ScoreFolio",
+    "pos": [
+     4500.0,
+     0.45,
+     -1.8
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   }
+  ],
+  "piles": [
+   {
+    "n": 199,
+    "height": 0.36,
+    "width": 3.37,
+    "sizes": 7,
+    "at": [
+     4504.76,
+     0.01,
+     -6.93
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 109,
+    "height": 0.32,
+    "width": 2.82,
+    "sizes": 6,
+    "at": [
+     4504.57,
+     0.01,
+     2.14
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.04,
+    "width": 0.58,
+    "sizes": 3,
+    "at": [
+     4505.1,
+     0.01,
+     -5.18
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 90,
+    "height": 0.26,
+    "width": 2.35,
+    "sizes": 7,
+    "at": [
+     4504.38,
+     0.01,
+     7.68
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 143,
+    "height": 0.4,
+    "width": 2.96,
+    "sizes": 6,
+    "at": [
+     4507.52,
+     0.01,
+     6.18
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 8,
+    "height": 0.05,
+    "width": 0.97,
+    "sizes": 4,
+    "at": [
+     4507.23,
+     0.01,
+     4.64
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 185,
+    "height": 0.39,
+    "width": 3.43,
+    "sizes": 7,
+    "at": [
+     4501.05,
+     0.01,
+     4.05
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 144,
+    "height": 0.34,
+    "width": 2.79,
+    "sizes": 7,
+    "at": [
+     4496.77,
+     0.01,
+     3.49
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 11,
+    "height": 0.04,
+    "width": 1.25,
+    "sizes": 4,
+    "at": [
+     4496.22,
+     0.01,
+     4.89
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 7,
+    "height": 0.04,
+    "width": 0.93,
+    "sizes": 2,
+    "at": [
+     4502.86,
+     0.01,
+     7.57
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 5,
+    "height": 0.04,
+    "width": 0.69,
+    "sizes": 3,
+    "at": [
+     4505.74,
+     0.01,
+     6.88
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.04,
+    "width": 0.6,
+    "sizes": 3,
+    "at": [
+     4506.07,
+     0.01,
+     7.29
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.04,
+    "width": 0.46,
+    "sizes": 3,
+    "at": [
+     4505.7,
+     0.01,
+     7.91
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.05,
+    "width": 0.52,
+    "sizes": 4,
+    "at": [
+     4503.38,
+     0.01,
+     6.75
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.04,
+    "width": 0.65,
+    "sizes": 3,
+    "at": [
+     4497.2,
+     0.01,
+     5.0
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 82,
+    "height": 0.33,
+    "width": 2.25,
+    "sizes": 6,
+    "at": [
+     4493.5,
+     0.01,
+     -6.21
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 5,
+    "height": 0.06,
+    "width": 0.71,
+    "sizes": 3,
+    "at": [
+     4492.49,
+     0.01,
+     -6.37
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.05,
+    "width": 0.52,
+    "sizes": 3,
+    "at": [
+     4505.56,
+     0.01,
+     -5.43
+    ],
+    "tower": false,
+    "uniform": false
+   }
+  ],
+  "order_breaks": 0,
+  "works_shelved": 0
+ },
+ "orrery": {
+  "strewn": 1253,
+  "flat": 1253,
+  "standing": 0,
+  "edge": 0,
+  "leaning": 0,
+  "shelved": 0,
+  "upright": 0,
+  "not_upright": 0,
+  "face_out": 0,
+  "spine_in": 0,
+  "kinds": {
+   "SM_Vol_Octavo_36": 397,
+   "SM_Vol_Octavo_45": 65,
+   "SM_Vol_Octavo_28": 336,
+   "SM_Vol_Octavo_20": 322,
+   "SM_Book_CaseBox": 16,
+   "SM_Vol_Octavo_15": 6,
+   "SM_Book_Octavo": 14,
+   "SM_Vol_Quarto_20": 11,
+   "SM_Vol_Quarto_28": 29,
+   "SM_Vol_Quarto_45": 57
+  },
+  "bad_strewn": [],
+  "piles": [
+   {
+    "n": 133,
+    "height": 0.28,
+    "width": 3.03,
+    "sizes": 7,
+    "at": [
+     2001.8,
+     0.01,
+     -3.13
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 230,
+    "height": 0.34,
+    "width": 4.08,
+    "sizes": 6,
+    "at": [
+     2004.93,
+     0.01,
+     1.47
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 135,
+    "height": 0.31,
+    "width": 2.42,
+    "sizes": 6,
+    "at": [
+     2007.52,
+     0.01,
+     -4.31
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 126,
+    "height": 0.32,
+    "width": 3.93,
+    "sizes": 5,
+    "at": [
+     2007.83,
+     0.01,
+     1.17
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 186,
+    "height": 0.37,
+    "width": 4.53,
+    "sizes": 7,
+    "at": [
+     2001.64,
+     0.01,
+     3.67
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 16,
+    "height": 0.14,
+    "width": 1.76,
+    "sizes": 7,
+    "at": [
+     2000.12,
+     0.01,
+     4.83
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 5,
+    "height": 0.04,
+    "width": 0.71,
+    "sizes": 4,
+    "at": [
+     1993.5,
+     0.01,
+     -3.55
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 5,
+    "height": 0.14,
+    "width": 0.68,
+    "sizes": 3,
+    "at": [
+     2000.36,
+     0.01,
+     2.82
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.04,
+    "width": 0.81,
+    "sizes": 2,
+    "at": [
+     2000.93,
+     0.01,
+     5.39
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 118,
+    "height": 0.36,
+    "width": 3.02,
+    "sizes": 9,
+    "at": [
+     2005.63,
+     0.01,
+     -6.72
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 13,
+    "height": 0.06,
+    "width": 1.02,
+    "sizes": 4,
+    "at": [
+     2006.8,
+     0.01,
+     2.01
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 16,
+    "height": 0.04,
+    "width": 1.97,
+    "sizes": 4,
+    "at": [
+     1994.36,
+     0.01,
+     -5.09
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 5,
+    "height": 0.06,
+    "width": 0.65,
+    "sizes": 3,
+    "at": [
+     2007.7,
+     0.01,
+     -3.14
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 10,
+    "height": 0.18,
+    "width": 0.76,
+    "sizes": 2,
+    "at": [
+     1995.81,
+     0.01,
+     -4.02
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 71,
+    "height": 0.34,
+    "width": 1.96,
+    "sizes": 6,
+    "at": [
+     1994.84,
+     0.01,
+     -3.99
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.05,
+    "width": 0.69,
+    "sizes": 3,
+    "at": [
+     1996.3,
+     0.01,
+     -3.93
+    ],
+    "tower": false,
+    "uniform": false
+   }
+  ],
+  "order_breaks": 0,
+  "works_shelved": 0
+ },
+ "own-timeline-wing": {
+  "strewn": 1044,
+  "flat": 1044,
+  "standing": 0,
+  "edge": 0,
+  "leaning": 0,
+  "shelved": 0,
+  "upright": 0,
+  "not_upright": 0,
+  "face_out": 0,
+  "spine_in": 0,
+  "kinds": {
+   "SM_Vol_Octavo_20": 317,
+   "SM_Vol_Octavo_28": 267,
+   "SM_Vol_Octavo_36": 357,
+   "SM_Vol_Octavo_45": 68,
+   "SM_Vol_Octavo_15": 6,
+   "SM_Book_Octavo": 29
+  },
+  "bad_strewn": [],
+  "piles": [
+   {
+    "n": 113,
+    "height": 0.36,
+    "width": 2.42,
+    "sizes": 5,
+    "at": [
+     7488.82,
+     0.01,
+     3.48
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 214,
+    "height": 0.3,
+    "width": 3.35,
+    "sizes": 4,
+    "at": [
+     7490.32,
+     0.01,
+     -2.85
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.04,
+    "width": 0.59,
+    "sizes": 2,
+    "at": [
+     7488.19,
+     0.01,
+     2.49
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 99,
+    "height": 0.37,
+    "width": 2.32,
+    "sizes": 4,
+    "at": [
+     7512.58,
+     0.01,
+     0.9
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 134,
+    "height": 0.34,
+    "width": 2.89,
+    "sizes": 5,
+    "at": [
+     7501.71,
+     0.01,
+     -2.01
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 178,
+    "height": 0.32,
+    "width": 3.08,
+    "sizes": 4,
+    "at": [
+     7517.88,
+     0.01,
+     -2.53
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 103,
+    "height": 0.31,
+    "width": 2.7,
+    "sizes": 5,
+    "at": [
+     7493.49,
+     0.01,
+     7.32
+    ],
+    "tower": false,
+    "uniform": false
+   }
+  ],
+  "order_breaks": 0,
+  "works_shelved": 0
+ },
+ "reading-room": {
+  "strewn": 1046,
+  "flat": 1045,
+  "standing": 1,
+  "edge": 0,
+  "leaning": 0,
+  "shelved": 0,
+  "upright": 0,
+  "not_upright": 0,
+  "face_out": 0,
+  "spine_in": 0,
+  "kinds": {
+   "SM_Vol_Octavo_28": 337,
+   "SM_Vol_Octavo_45": 140,
+   "SM_Vol_Octavo_36": 287,
+   "SM_Vol_Octavo_20": 174,
+   "SM_Book_Octavo": 21,
+   "SM_Vol_Octavo_15": 1,
+   "SM_Vol_Folio_36": 13,
+   "SM_Vol_Folio_28": 4,
+   "SM_Vol_Quarto_36": 22,
+   "SM_Vol_Quarto_28": 12,
+   "SM_Vol_Quarto_55": 3,
+   "SM_Vol_Quarto_45": 31,
+   "SM_ReadingDesk": 1
+  },
+  "bad_strewn": [
+   {
+    "id": "reading-room.desk",
+    "mesh": "SM_ReadingDesk",
+    "pos": [
+     255.272,
+     0.02,
+     3.245
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   }
+  ],
+  "piles": [
+   {
+    "n": 50,
+    "height": 0.37,
+    "width": 1.93,
+    "sizes": 4,
+    "at": [
+     234.09,
+     0.01,
+     5.85
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.04,
+    "width": 0.51,
+    "sizes": 3,
+    "at": [
+     261.54,
+     0.01,
+     6.39
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 10,
+    "height": 0.06,
+    "width": 1.32,
+    "sizes": 4,
+    "at": [
+     235.21,
+     0.01,
+     6.34
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 170,
+    "height": 0.35,
+    "width": 3.51,
+    "sizes": 5,
+    "at": [
+     260.96,
+     0.01,
+     1.53
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 71,
+    "height": 0.34,
+    "width": 2.39,
+    "sizes": 5,
+    "at": [
+     244.43,
+     0.01,
+     0.77
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 42,
+    "height": 0.25,
+    "width": 1.86,
+    "sizes": 6,
+    "at": [
+     263.1,
+     0.01,
+     6.37
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.05,
+    "width": 0.44,
+    "sizes": 2,
+    "at": [
+     260.39,
+     0.02,
+     2.84
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 144,
+    "height": 0.32,
+    "width": 3.55,
+    "sizes": 7,
+    "at": [
+     241.75,
+     0.01,
+     5.92
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 151,
+    "height": 0.35,
+    "width": 3.19,
+    "sizes": 7,
+    "at": [
+     244.84,
+     0.01,
+     5.37
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 7,
+    "height": 0.06,
+    "width": 0.94,
+    "sizes": 4,
+    "at": [
+     262.0,
+     0.01,
+     5.79
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 8,
+    "height": 0.06,
+    "width": 0.95,
+    "sizes": 5,
+    "at": [
+     263.6,
+     0.01,
+     5.5
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 6,
+    "height": 0.04,
+    "width": 0.89,
+    "sizes": 2,
+    "at": [
+     262.53,
+     0.01,
+     5.58
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 6,
+    "height": 0.05,
+    "width": 0.81,
+    "sizes": 2,
+    "at": [
+     264.48,
+     0.02,
+     6.35
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.05,
+    "width": 0.62,
+    "sizes": 3,
+    "at": [
+     245.42,
+     0.02,
+     0.55
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 110,
+    "height": 0.23,
+    "width": 2.7,
+    "sizes": 5,
+    "at": [
+     257.58,
+     0.01,
+     2.36
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 11,
+    "height": 0.04,
+    "width": 1.29,
+    "sizes": 3,
+    "at": [
+     240.01,
+     0.01,
+     5.64
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.04,
+    "width": 0.67,
+    "sizes": 2,
+    "at": [
+     241.56,
+     0.01,
+     4.59
+    ],
+    "tower": false,
+    "uniform": false
+   }
+  ],
+  "order_breaks": 0,
+  "works_shelved": 0
+ },
+ "returns": {
+  "strewn": 7,
+  "flat": 0,
+  "standing": 7,
+  "edge": 0,
+  "leaning": 0,
+  "shelved": 1,
+  "upright": 1,
+  "not_upright": 0,
+  "face_out": 0,
+  "spine_in": 1,
+  "kinds": {
+   "SM_Doc_ACardOnTheChair": 1,
+   "SM_Doc_TheLastGreenCard": 1,
+   "SM_Doc_TheLedgerOfReturns": 1,
+   "SM_Chair": 1,
+   "SM_Teapot": 1,
+   "SM_Mug": 1,
+   "SM_Cup": 1
+  },
+  "bad_strewn": [
+   {
+    "id": "a-card-on-the-chair",
+    "mesh": "SM_Doc_ACardOnTheChair",
+    "pos": [
+     6750.702,
+     0.02,
+     -3.77
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "the-last-green-card",
+    "mesh": "SM_Doc_TheLastGreenCard",
+    "pos": [
+     6748.321,
+     0.02,
+     -4.054
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "the-ledger-of-returns",
+    "mesh": "SM_Doc_TheLedgerOfReturns",
+    "pos": [
+     6745.737,
+     0.02,
+     3.482
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "returns.chair-item",
+    "mesh": "SM_Chair",
+    "pos": [
+     6750.4,
+     0.0,
+     4.4
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "returns.teapot",
+    "mesh": "SM_Teapot",
+    "pos": [
+     6750.662,
+     0.02,
+     4.338
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "returns.mug",
+    "mesh": "SM_Mug",
+    "pos": [
+     6750.719,
+     0.02,
+     4.43
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "returns.cup",
+    "mesh": "SM_Cup",
+    "pos": [
+     6751.241,
+     0.02,
+     4.863
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   }
+  ],
+  "piles": [],
+  "order_breaks": 0,
+  "works_shelved": 0
+ },
+ "scriptorium": {
+  "strewn": 1199,
+  "flat": 1196,
+  "standing": 3,
+  "edge": 0,
+  "leaning": 0,
+  "shelved": 1,
+  "upright": 1,
+  "not_upright": 0,
+  "face_out": 0,
+  "spine_in": 1,
+  "kinds": {
+   "SM_Inkwell": 3,
+   "SM_Vol_Octavo_45": 69,
+   "SM_Vol_Octavo_36": 409,
+   "SM_Vol_Octavo_28": 281,
+   "SM_Vol_Octavo_20": 219,
+   "SM_Book_Octavo": 15,
+   "SM_Vol_Quarto_36": 73,
+   "SM_Vol_Quarto_45": 19,
+   "SM_Vol_Folio_45": 17,
+   "SM_Vol_Quarto_28": 29,
+   "SM_Vol_Quarto_20": 63,
+   "SM_Vol_Quarto_55": 2
+  },
+  "bad_strewn": [
+   {
+    "id": "scriptorium.ink-oak-copper",
+    "mesh": "SM_Inkwell",
+    "pos": [
+     1500.25,
+     0.83,
+     5.0
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "scriptorium.ink-iron-gall",
+    "mesh": "SM_Inkwell",
+    "pos": [
+     1505.117,
+     0.02,
+     -6.013
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "scriptorium.ink-lumen",
+    "mesh": "SM_Inkwell",
+    "pos": [
+     1492.25,
+     0.02,
+     -5.72
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   }
+  ],
+  "piles": [
+   {
+    "n": 189,
+    "height": 0.4,
+    "width": 4.3,
+    "sizes": 10,
+    "at": [
+     1506.82,
+     0.01,
+     -5.72
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 14,
+    "height": 0.06,
+    "width": 1.56,
+    "sizes": 7,
+    "at": [
+     1505.45,
+     0.01,
+     -4.4
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 301,
+    "height": 0.35,
+    "width": 5.73,
+    "sizes": 10,
+    "at": [
+     1494.05,
+     0.01,
+     -5.32
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 117,
+    "height": 0.31,
+    "width": 2.99,
+    "sizes": 10,
+    "at": [
+     1507.63,
+     0.01,
+     -2.8
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 13,
+    "height": 0.04,
+    "width": 1.28,
+    "sizes": 3,
+    "at": [
+     1507.05,
+     0.01,
+     4.4
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 7,
+    "height": 0.06,
+    "width": 1.01,
+    "sizes": 4,
+    "at": [
+     1507.7,
+     0.01,
+     -1.2
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 119,
+    "height": 0.3,
+    "width": 2.5,
+    "sizes": 7,
+    "at": [
+     1507.86,
+     0.01,
+     5.31
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 6,
+    "height": 0.04,
+    "width": 0.71,
+    "sizes": 3,
+    "at": [
+     1491.81,
+     0.01,
+     0.43
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 167,
+    "height": 0.31,
+    "width": 3.53,
+    "sizes": 8,
+    "at": [
+     1493.73,
+     0.01,
+     1.63
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.06,
+    "width": 0.76,
+    "sizes": 4,
+    "at": [
+     1492.26,
+     0.01,
+     5.21
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.05,
+    "width": 0.71,
+    "sizes": 3,
+    "at": [
+     1505.26,
+     0.01,
+     -1.3
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 5,
+    "height": 0.04,
+    "width": 0.79,
+    "sizes": 3,
+    "at": [
+     1505.42,
+     0.01,
+     -2.34
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 6,
+    "height": 0.04,
+    "width": 0.93,
+    "sizes": 3,
+    "at": [
+     1494.42,
+     0.01,
+     3.2
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 5,
+    "height": 0.04,
+    "width": 0.83,
+    "sizes": 3,
+    "at": [
+     1497.47,
+     0.01,
+     -6.16
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.04,
+    "width": 0.56,
+    "sizes": 2,
+    "at": [
+     1494.85,
+     0.01,
+     -3.71
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 8,
+    "height": 0.05,
+    "width": 0.86,
+    "sizes": 3,
+    "at": [
+     1508.19,
+     0.01,
+     3.69
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 5,
+    "height": 0.05,
+    "width": 0.81,
+    "sizes": 3,
+    "at": [
+     1507.44,
+     0.01,
+     3.84
+    ],
+    "tower": false,
+    "uniform": false
+   }
+  ],
+  "order_breaks": 0,
+  "works_shelved": 0
+ },
+ "still-room": {
+  "strewn": 1198,
+  "flat": 1194,
+  "standing": 4,
+  "edge": 0,
+  "leaning": 0,
+  "shelved": 0,
+  "upright": 0,
+  "not_upright": 0,
+  "face_out": 0,
+  "spine_in": 0,
+  "kinds": {
+   "SM_Vol_Octavo_36": 338,
+   "SM_Vol_Octavo_45": 79,
+   "SM_Vol_Octavo_28": 327,
+   "SM_Vol_Octavo_20": 251,
+   "SM_Vol_Octavo_15": 2,
+   "SM_Vol_Quarto_45": 18,
+   "SM_Book_Octavo": 15,
+   "SM_Book_CaseBox": 17,
+   "SM_Vol_Quarto_28": 132,
+   "SM_Vol_Quarto_36": 15,
+   "SM_CandleBundle": 4
+  },
+  "bad_strewn": [
+   {
+    "id": "still-room.herb-rue",
+    "mesh": "SM_CandleBundle",
+    "pos": [
+     2247.842,
+     0.02,
+     4.13
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "still-room.herb-tansy",
+    "mesh": "SM_CandleBundle",
+    "pos": [
+     2243.774,
+     0.02,
+     1.822
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "still-room.herb-comfrey",
+    "mesh": "SM_CandleBundle",
+    "pos": [
+     2248.319,
+     0.02,
+     4.197
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "still-room.herb-balm",
+    "mesh": "SM_CandleBundle",
+    "pos": [
+     2247.907,
+     0.02,
+     4.231
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   }
+  ],
+  "piles": [
+   {
+    "n": 7,
+    "height": 0.04,
+    "width": 1.23,
+    "sizes": 3,
+    "at": [
+     2250.76,
+     0.01,
+     -5.34
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 5,
+    "height": 0.05,
+    "width": 0.76,
+    "sizes": 3,
+    "at": [
+     2255.73,
+     0.01,
+     -3.34
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 255,
+    "height": 0.39,
+    "width": 4.62,
+    "sizes": 8,
+    "at": [
+     2245.54,
+     0.01,
+     -0.34
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 212,
+    "height": 0.34,
+    "width": 3.7,
+    "sizes": 8,
+    "at": [
+     2253.07,
+     0.01,
+     3.66
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.04,
+    "width": 0.55,
+    "sizes": 3,
+    "at": [
+     2248.63,
+     0.01,
+     0.52
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 433,
+    "height": 0.38,
+    "width": 6.42,
+    "sizes": 11,
+    "at": [
+     2246.81,
+     0.01,
+     4.22
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 27,
+    "height": 0.14,
+    "width": 1.89,
+    "sizes": 7,
+    "at": [
+     2249.12,
+     0.01,
+     1.66
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 8,
+    "height": 0.14,
+    "width": 0.82,
+    "sizes": 6,
+    "at": [
+     2255.08,
+     0.01,
+     0.54
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 7,
+    "height": 0.04,
+    "width": 0.95,
+    "sizes": 2,
+    "at": [
+     2254.99,
+     0.01,
+     1.84
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 6,
+    "height": 0.04,
+    "width": 0.89,
+    "sizes": 4,
+    "at": [
+     2246.5,
+     0.01,
+     2.5
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 20,
+    "height": 0.14,
+    "width": 1.68,
+    "sizes": 6,
+    "at": [
+     2244.18,
+     0.01,
+     3.84
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.05,
+    "width": 0.65,
+    "sizes": 3,
+    "at": [
+     2248.32,
+     0.01,
+     -5.26
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 7,
+    "height": 0.14,
+    "width": 1.34,
+    "sizes": 4,
+    "at": [
+     2254.44,
+     0.01,
+     -3.46
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 6,
+    "height": 0.04,
+    "width": 0.88,
+    "sizes": 4,
+    "at": [
+     2251.88,
+     0.01,
+     -5.29
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.05,
+    "width": 0.8,
+    "sizes": 3,
+    "at": [
+     2256.26,
+     0.01,
+     -0.57
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.14,
+    "width": 0.61,
+    "sizes": 4,
+    "at": [
+     2256.13,
+     0.01,
+     1.98
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.04,
+    "width": 0.67,
+    "sizes": 3,
+    "at": [
+     2256.33,
+     0.01,
+     3.52
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 11,
+    "height": 0.06,
+    "width": 1.02,
+    "sizes": 4,
+    "at": [
+     2254.38,
+     0.01,
+     1.97
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.05,
+    "width": 0.43,
+    "sizes": 4,
+    "at": [
+     2248.13,
+     0.01,
+     0.64
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 42,
+    "height": 0.27,
+    "width": 1.88,
+    "sizes": 4,
+    "at": [
+     2255.93,
+     0.01,
+     5.09
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.04,
+    "width": 0.65,
+    "sizes": 4,
+    "at": [
+     2250.76,
+     0.01,
+     3.82
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 7,
+    "height": 0.04,
+    "width": 0.8,
+    "sizes": 4,
+    "at": [
+     2255.88,
+     0.01,
+     1.47
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.04,
+    "width": 0.53,
+    "sizes": 2,
+    "at": [
+     2254.45,
+     0.01,
+     5.14
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.06,
+    "width": 0.62,
+    "sizes": 4,
+    "at": [
+     2256.31,
+     0.01,
+     -2.26
+    ],
+    "tower": false,
+    "uniform": false
+   }
+  ],
+  "order_breaks": 0,
+  "works_shelved": 0
+ },
+ "tablet-vault": {
+  "strewn": 1158,
+  "flat": 1151,
+  "standing": 7,
+  "edge": 0,
+  "leaning": 0,
+  "shelved": 1,
+  "upright": 1,
+  "not_upright": 0,
+  "face_out": 0,
+  "spine_in": 1,
+  "kinds": {
+   "SM_Vol_Octavo_36": 15,
+   "SM_Vol_Octavo_28": 26,
+   "SM_Book_Octavo": 3,
+   "SM_Vol_Tablet_30": 758,
+   "SM_Vol_Scroll_64": 349,
+   "SM_Doc_TheFirstKeepersCount": 1,
+   "SM_Doc_TheTrayKeepersRule": 1,
+   "SM_Doc_TheCommissionersMinorityReport": 1,
+   "SM_Cord_Straw": 1,
+   "SM_Cord_Ochre": 1,
+   "SM_Cord_Rust": 1,
+   "SM_Cord_Green": 1
+  },
+  "bad_strewn": [
+   {
+    "id": "the-first-keepers-count",
+    "mesh": "SM_Doc_TheFirstKeepersCount",
+    "pos": [
+     5752.352,
+     0.02,
+     -3.829
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "the-tray-keepers-rule",
+    "mesh": "SM_Doc_TheTrayKeepersRule",
+    "pos": [
+     5757.918,
+     0.02,
+     6.231
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "the-commissioners-minority-report",
+    "mesh": "SM_Doc_TheCommissionersMinorityReport",
+    "pos": [
+     5748.8,
+     0.0,
+     7.3
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "tablet-vault.cord-straw",
+    "mesh": "SM_Cord_Straw",
+    "pos": [
+     5747.215,
+     0.02,
+     -0.324
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "tablet-vault.cord-ochre",
+    "mesh": "SM_Cord_Ochre",
+    "pos": [
+     5747.468,
+     0.02,
+     -0.261
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "tablet-vault.cord-rust",
+    "mesh": "SM_Cord_Rust",
+    "pos": [
+     5746.466,
+     0.02,
+     -0.759
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "tablet-vault.cord-green",
+    "mesh": "SM_Cord_Green",
+    "pos": [
+     5747.511,
+     0.02,
+     -0.271
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   }
+  ],
+  "piles": [
+   {
+    "n": 73,
+    "height": 0.36,
+    "width": 2.69,
+    "sizes": 3,
+    "at": [
+     5757.8,
+     0.02,
+     -3.38
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 245,
+    "height": 0.37,
+    "width": 3.89,
+    "sizes": 5,
+    "at": [
+     5756.74,
+     0.01,
+     2.5
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 150,
+    "height": 0.36,
+    "width": 3.3,
+    "sizes": 3,
+    "at": [
+     5749.88,
+     0.02,
+     2.35
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 223,
+    "height": 0.34,
+    "width": 3.99,
+    "sizes": 2,
+    "at": [
+     5743.3,
+     0.02,
+     -4.61
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 5,
+    "height": 0.08,
+    "width": 0.74,
+    "sizes": 2,
+    "at": [
+     5758.25,
+     0.02,
+     1.63
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 137,
+    "height": 0.3,
+    "width": 3.31,
+    "sizes": 2,
+    "at": [
+     5744.06,
+     0.02,
+     5.47
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 139,
+    "height": 0.35,
+    "width": 2.68,
+    "sizes": 2,
+    "at": [
+     5751.36,
+     0.02,
+     -2.58
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 5,
+    "height": 0.08,
+    "width": 0.81,
+    "sizes": 2,
+    "at": [
+     5742.54,
+     0.02,
+     4.59
+    ],
+    "tower": false,
+    "uniform": false
+   }
+  ],
+  "order_breaks": 0,
+  "works_shelved": 0
+ },
+ "vestibule": {
+  "strewn": 1103,
+  "flat": 1098,
+  "standing": 5,
+  "edge": 0,
+  "leaning": 0,
+  "shelved": 0,
+  "upright": 0,
+  "not_upright": 0,
+  "face_out": 0,
+  "spine_in": 0,
+  "kinds": {
+   "SM_Book_Octavo": 35,
+   "SM_Vol_Octavo_28": 187,
+   "SM_Vol_Octavo_20": 216,
+   "SM_Doc_TheRegisterBegun": 1,
+   "SM_Vol_Quarto_45": 93,
+   "SM_Vol_Quarto_36": 155,
+   "SM_Book_CaseBox": 109,
+   "SM_Book_Quarto": 15,
+   "SM_Vol_Octavo_45": 32,
+   "SM_Vol_Octavo_36": 159,
+   "SM_Vol_Octavo_15": 10,
+   "SM_Vol_Quarto_28": 19,
+   "SM_Book_CaseRound": 2,
+   "SM_Vol_Quarto_55": 4,
+   "SM_Vol_Folio_45": 32,
+   "SM_Vol_Scroll_64": 30,
+   "SM_Doc_LetterOfAppointment": 1,
+   "gb_key": 1,
+   "SM_LeatherOffcut": 2
+  },
+  "bad_strewn": [
+   {
+    "id": "the-register-begun",
+    "mesh": "SM_Doc_TheRegisterBegun",
+    "pos": [
+     -7.63,
+     0.02,
+     0.8
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "letter-of-appointment",
+    "mesh": "SM_Doc_LetterOfAppointment",
+    "pos": [
+     -0.05,
+     1.035,
+     -0.25
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "vestibule.bindery-key",
+    "mesh": "gb_key",
+    "pos": [
+     0.25,
+     1.03,
+     -0.55
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "vestibule.porters-coat",
+    "mesh": "SM_LeatherOffcut",
+    "pos": [
+     9.55,
+     0.02,
+     -0.25
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "vestibule.oilskin",
+    "mesh": "SM_LeatherOffcut",
+    "pos": [
+     0.318,
+     0.02,
+     -2.446
+    ],
+    "rest": "standing",
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   }
+  ],
+  "piles": [
+   {
+    "n": 120,
+    "height": 0.3,
+    "width": 4.16,
+    "sizes": 11,
+    "at": [
+     -0.42,
+     0.01,
+     2.29
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 5,
+    "height": 0.05,
+    "width": 0.81,
+    "sizes": 5,
+    "at": [
+     2.38,
+     0.01,
+     5.16
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 113,
+    "height": 0.29,
+    "width": 2.89,
+    "sizes": 8,
+    "at": [
+     -4.4,
+     0.01,
+     6.01
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 109,
+    "height": 0.35,
+    "width": 3.44,
+    "sizes": 12,
+    "at": [
+     0.8,
+     0.01,
+     6.04
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 147,
+    "height": 0.32,
+    "width": 3.54,
+    "sizes": 12,
+    "at": [
+     -7.91,
+     0.01,
+     -0.32
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 154,
+    "height": 0.37,
+    "width": 3.71,
+    "sizes": 10,
+    "at": [
+     3.59,
+     0.01,
+     2.29
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 5,
+    "height": 0.04,
+    "width": 0.78,
+    "sizes": 3,
+    "at": [
+     -1.58,
+     0.01,
+     3.36
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 116,
+    "height": 0.4,
+    "width": 3.41,
+    "sizes": 9,
+    "at": [
+     -7.94,
+     0.01,
+     4.78
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 11,
+    "height": 0.06,
+    "width": 1.47,
+    "sizes": 3,
+    "at": [
+     -8.96,
+     0.01,
+     6.14
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 5,
+    "height": 0.14,
+    "width": 0.78,
+    "sizes": 4,
+    "at": [
+     -0.67,
+     0.01,
+     3.9
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 9,
+    "height": 0.14,
+    "width": 1.06,
+    "sizes": 6,
+    "at": [
+     -8.45,
+     0.01,
+     2.85
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.14,
+    "width": 0.7,
+    "sizes": 3,
+    "at": [
+     4.97,
+     0.01,
+     3.65
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 11,
+    "height": 0.14,
+    "width": 0.93,
+    "sizes": 5,
+    "at": [
+     2.56,
+     0.01,
+     0.71
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.06,
+    "width": 0.77,
+    "sizes": 3,
+    "at": [
+     2.53,
+     0.02,
+     5.86
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 5,
+    "height": 0.05,
+    "width": 0.61,
+    "sizes": 3,
+    "at": [
+     -6.04,
+     0.02,
+     -0.49
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.13,
+    "width": 0.71,
+    "sizes": 2,
+    "at": [
+     1.88,
+     0.02,
+     2.79
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.04,
+    "width": 0.69,
+    "sizes": 3,
+    "at": [
+     -0.3,
+     0.01,
+     5.86
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.14,
+    "width": 0.58,
+    "sizes": 4,
+    "at": [
+     2.47,
+     0.01,
+     4.49
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 17,
+    "height": 0.06,
+    "width": 1.43,
+    "sizes": 6,
+    "at": [
+     -6.05,
+     0.01,
+     6.13
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 4,
+    "height": 0.13,
+    "width": 0.67,
+    "sizes": 4,
+    "at": [
+     -7.37,
+     0.02,
+     3.06
+    ],
+    "tower": false,
+    "uniform": false
+   },
+   {
+    "n": 5,
+    "height": 0.06,
+    "width": 0.63,
+    "sizes": 3,
+    "at": [
+     -9.78,
+     0.01,
+     5.23
+    ],
+    "tower": false,
+    "uniform": false
+   }
+  ],
+  "order_breaks": 0,
+  "works_shelved": 0
+ }
+}

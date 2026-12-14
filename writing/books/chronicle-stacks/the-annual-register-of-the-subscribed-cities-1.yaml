@@ -1,0 +1,80 @@
+schema: 2
+id: the-annual-register-of-the-subscribed-cities-1
+kind: book
+status: draft
+title: "The Annual Register of the Subscribed Cities, Part I"
+spine: "SUBSCRIBED CITIES"
+author: "the Registry of Subscribed Cities, Leeds"
+date: { year: 2136, display: "Leeds, 2136" }
+
+stratum: 3
+divergence: { year: 2052, point: "New cities are founded by public subscription, and planned a century before a stone is laid." }
+class: 9
+division: 10
+mark: SUB
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [23, 16, 1.4]
+  mass_kg: 0.45
+  binding: "a slim annual in boards of pale resin with the year’s new street-plans etched faintly into the front, on a thin paper that holds the light it is read by; SUBSCRIBED CITIES in white on the spine, and the volume number (1.1 to 1.19) in arabic on a small resin plate at the head of the spine"
+  cover: "A board of pale resin the colour of weak tea, with the year’s street-plans etched so faintly into the front that they show only when the board is tilted: a crescent, a cross of two streets at a ferry, a field with nothing on it but a bench. The leaves keep a little of whatever lamp last lit them and glow softly at the edges. SUBSCRIBED CITIES in plain white capitals down the spine, and a small clear plate at its head."
+  condition: sound
+  colour: "pale amber resin"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-annual-register-of-the-subscribed-cities, index: 1, of: 3 }
+room: chronicle-stacks
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  *The Annual Register of the Subscribed Cities of the Wharfe, Nidd, Calder and Swale country, for the year 2136. Issued by the Registry, Leeds, to every subscriber of record. The Registry records; it does not regret. Corrections to the Register of 2135 are at the back, and are fewer than usual.*
+
+  **Subscriptions.** New names received this year: 2,914, of whom 1,206 were children entered by their parents, as the charter allows from the age of seven. Lapsed: 611, of which 588 by death and 23 by letter. Of the subscriptions lapsed by death, 571 were willed on. The Registry thanks the remainder for their years.
+
+  **Calder Gate.** The second bridge opened in April, forty-one years ahead of the plan, which the Registry records without comment. The residents’ petition that the planned market hall, due 2190, be brought forward was declined. The petitioners are thanked, and reminded that they subscribed to the plan, or that their grandparents did on their behalf.
+
+  ---
+
+  **Nidd Ferry.** Subscribed 2058, at eighty years. First stone due 2138. The stone has been cut at Pateley and lies on the site under a sheet, where subscribers may visit it and are asked not to sit on it. Living subscribers of the first list: twenty-three. The plan will freeze at the stone. Arguments close at midsummer, 2137.
+
+  **Wharfe Crescent.** Subscribed 2071. First stone due 2171. At the annual vote the crescent was kept, by 19,402 to 18,977, and the market kept at the river end, where it has stood since 2129. Subscribers: 39,880. The river terrace below Otley was surveyed again, and reports no opinion.
+
+  **Pool Reach.** Subscribed 2101. First stone due 2201. The sky subscription renewed for ten years at the old rate: two wet days in seven, from the Pennine allocation, none on market day. The site has no market yet. The rain keeps the day free regardless, and the sheep graze it dry.
+
+  ---
+
+  **Grassington Scar.** Subscribed 2083. First stone due 2183. A fourth plan, of terraces following the line of the limestone, was put in May and refused in June by the usual margin. The subscribers’ letter of refusal says that the terraces were very fine, and that the Scar was there first.
+
+  **Tadcaster Low, also called Tadcaster High.** The flood maps were checked against the plan in February, as every fourth year, and found to agree with the upper site. The subscribers voted to keep both names for a further four years, and both plans in the board. The lower plan is kept, the minute says, out of loyalty.
+
+  **Aire Cross.** Subscribed 2055. First stone laid 2072. Population this year 30,800, who voted at the annual conference as a body and did not agree, as is their custom. Their complaint is again that the plan is too good and gives them nothing to blame. The Registry has taken this under advisement, and has been advised that a plan so well liked should not be altered, and has so recorded.
+
+  **Hebden Stair.** Subscribed 2064. First stone due 2164. Subscribers: 9,812, most of them from the valley above Hebden Bridge. The plan allows no street flatter than one in six, and in March the subscribers wrote to ask once more that a single level street be permitted, for prams. The Registry replied that nobody has yet been born in the city, and that prams may therefore be taken as theoretical.
+
+  **Ure Bridge.** Subscribed 2077. First stone due 2177. Subscribers: 12,290. The bridge parties met at Ripon in October and agreed again to differ, the narrow party on the eastern meadows and the wide party on the western. The plan on file remains the average of the two, which pleases neither, and which the Registry regards as the mark of a sound plan for eleven bridges. The river was shown the minutes and made no reply.
+
+  **Skipton Weir.** Subscribed 2086. First stone due 2186. Subscribers: 22,380. The plan was voted through again this year without a speech against it, and the Registry’s surveyor, recording the fact, wrote in the margin that he did not trust it. The subscribers have been asked to quarrel a little, for their own good. They have promised to try.
+
+  **Burley Reach.** Subscribed 2095. First stone due 2195. The oak and the lime planted on the site in 2098, one of each, are growing at the same rate and are now as tall as a man. Both parties visited them in June and measured them with the Registry’s surveyor, and went home content with nothing decided. The allotments of forty square yards each, with a tree, stand unaltered in the plan.
+
+  **Hambleton Rise.** Subscribed 2108. First stone due 2208. Subscribers: 15,870. The two market parties each petitioned again that the other market be the end, and the Registry again proposed a third market by the church, and was again refused by both. The single street of a mile and a quarter is unchanged on the plan. The drove road was walked in May by the Registry’s surveyor, who reports that it is long.
+
+  **Boroughbridge Green.** Subscribed 2119. First stone due 2219. Subscribers: 8,020. The plan of greens, with no building higher than the trees, passed the annual vote with every vote cast and none lost, a fact the Registry records and asks the subscribers not to make anything of. The trees on the site are not yet chosen. The greens are very green.
+
+  **Disputes.** At Calder Gate the heirs of the first subscribers asked that Founders’ Row keep its name. The residents, who live in it, asked that it be called something a person could give as an address without explaining. The Registry has no jurisdiction over a street once built, and has written to say so to both, warmly.
+
+  ---
+
+  **Wetherby Square.** Lapsed 2131. The site is kept clear and the file open. One enquiry was received this year, from a retired surveyor of Boston Spa, who will pay the tithe and accept the plan as it stands, but not the fountain. The charter does not allow a plan to be accepted in part. The enquiry is on file.
+
+  **Notices.** Agnes Whitworth-Oduya, of Ilkley, subscriber to Wharfe Crescent since 2079, died in March, aged ninety-one. She attended fifty-seven annual votes and voted for the crescent at every one. Her subscription passes to her great-nephew, who has written to the Registry to ask what a crescent is. A plan has been sent.
+
+  **Corrections to the Register of 2135.** For “Swale Mouth, subscribers 6,140” read “intending subscribers”: Swale Mouth is not yet subscribed, and will not be until ten thousand names are on its list. The Registry regrets the error, which is the only regret this Register permits itself.
+variants:
+  - paragraph: 5
+    text: |
+      **Wharfe Crescent.** Subscribed 2071. First stone due 2171. At the annual vote the square was kept, by 19,402 to 18,977, and the market kept at the river end, where it has stood since 2129. Subscribers: 39,880. The river terrace below Otley was surveyed again, and reports no opinion.

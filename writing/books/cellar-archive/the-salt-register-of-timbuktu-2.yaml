@@ -1,0 +1,84 @@
+schema: 2
+id: the-salt-register-of-timbuktu-2
+kind: book
+status: draft
+review: [arabic-reader, malian-reader]
+title: "The Salt Register of the Market at Timbuktu, by the Great Caravans, Part II"
+title_original: "سجل الملح بسوق تنبكتو"
+spine: "SALT"
+author: "Hamid ibn Bukar, amin of the salt-market at Timbuktu"
+date: { year: 1706, display: "Timbuktu, 1118 (1706–07)" }
+
+stratum: 2
+divergence: { year: 1591, point: "The Moroccan army dies of thirst crossing the desert, and Songhai keeps Timbuktu." }
+class: 0
+division: 80
+mark: BUK
+form: ""
+
+language: arabic
+physical:
+  dimensions_cm: [21, 15, 1.5]
+  mass_kg: 0.2
+  binding: "a slim book of Saharan paper sewn into a wrapper of soft goatskin dyed ochre, with a flap that folds over the fore-edge, the entries in a West African maghribi hand in black and red; SALT in black on a paper label on the spine, the Arabic title on the flap, and the volume number (2.1 to 2.17) in arabic on a small plate at the head of the spine"
+  cover: "A soft, slim wrapper of goatskin dyed a warm dusty ochre, a shade deeper than its fellows, as though it had been dyed in a later year from the same pot. A long flap folds over the fore-edge and tucks under a narrow leather loop; on the flap, in black ink in a rounded maghribi hand, the Arabic title. A paper label on the spine reads SALT in black, with a small plate at its head for the volume number."
+  condition: sound
+  colour: "ochre"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-salt-register-of-timbuktu, index: 2, of: 3 }
+room: cellar-archive
+tells: [imprint-wrong]
+
+text: |
+  *The register of the salt-market of Timbuktu, kept for the Askia by Hamid ibn Bukar, amin of the market: the great caravan of the year 1118 from the mines of Taghaza, which came in on the fourth day of Jumada al-Ula, the largest these ten years, so that the city went up on its roofs to see it come.*
+
+  Of the due. By the Askia’s order this year, the due is taken no longer in slabs but in gold, at the market’s price on the day the caravan comes in. The register is therefore kept in two columns, slabs and gold, and the amin in two minds. The Askia’s officer says it is simpler. The Askia’s officer does not keep the register.
+
+  Of the gold. The due is weighed in mithqals, on the brass scale of the market that is kept under the amin’s hand, with the old weights of the Askia in a box beside it, and each weighing is written in the gold column and the slabs it answers to in the slab column, so that either may be read against the other. The Askia’s officer stands by and watches the pointer, and says it is simpler. At the end of each day the two columns agree to the grain. I have not known whether to be proud of this or afraid of it.
+
+  ---
+
+  To the merchant of Walata, the same as before and greyer, with his son beside him to carry the reckoning: a hundred and thirty slabs, sound. To Musa ibn Sulayman of Ghadames, who has not missed a caravan in twenty years, five hundred, sound, his crescent cut so deep the counters could read it in the dark.
+
+  To a merchant of Fez, the first at this market in my time, two hundred and forty slabs bought from the Tuwat men on the road, and with him eighty camel-loads of red leather and copies of the *Alfiyya* in a fine Fez hand, which the paper-sellers came out to look at. He asked what the price of salt had been in his grandfather’s time. I told him I had not been amin then.
+
+  To a woman of Djenné, Sukayna bint Idris, who trades for her own account and has done so since her father’s time, three hundred slabs, sound, paid for in gold from the south in a small cloth bag that she counted twice. The counters did not look away. She asked that the slabs be counted with their marks upward, so that her factor on the river might read them, and they were.
+
+  How the slabs are counted. The camel-men unload them in rows of ten on the sand, each slab already scored with its owner’s mark, and the counters walk the rows with a cord knotted in tens and call the knots to me. I write the figure, and the camel-man’s tally-stick is cut against it, the stick split lengthwise so that each keeps half. The slabs are counted and never weighed, the brass scale being kept for gold and not asked to stand the argument.
+
+  ---
+
+  The caravan was nine days late, having sat out a wind of sand at Araouane, the guide refusing to move it until he could see his own camel’s ears. Every camel came in. Every man came in. The salt came in, and was sat on by the camel-men in the market all the first afternoon, they being tired of walking beside it.
+
+  Of Araouane. The caravan sat nine days there out of the wind, and the well there, which is deep and bitter, was drawn by the camel-men in turns, a skin to each camel and a skin over. The man of the well asks, as always, to be paid in salt, and was paid in two small slabs, which he carried off on his shoulder, and I am told has used one for a doorstep.
+
+  The camels this year fat and sound, the rains having been good in the north, and the camel-men proud of them as of sons. The guide Khalil, greyer than the merchant of Walata, asked for his coffee first, and for a cushion. He had both. He says this is his last caravan. He said so last time.
+
+  ---
+
+  The price of the slab at the market this month: three mithqals and a half of gold. The son of the merchant of Walata says it was lower when he was young. He is twenty. The old men of the market say it was two when they were young, and the guide says one, as before. Nobody now says it was higher.
+
+  The river low this year, and the boats at Kabara waiting on it. Carried down to Kabara on donkeys, by order of the owners: nine hundred slabs, stacked on the bank in rows to wait for the water, and the boatmen sitting on them. Bubu of Kabara asks it be entered that his boats do not leak, and also that they do not float on sand. Entered.
+
+  ---
+
+  A man of Tuwat brought two broken slabs bound together with a strip of palm-leaf, and offered them at the market as one sound slab with a crack in it. Entered as two slabs, broken, bound. He took them to the cook-shop lane, where the cook bought them as two and unbound them, and gave him back the palm-leaf.
+
+  In the cook-shop lane the price of a bowl of millet with fat has not moved, though the price of salt has, the cooks saying that a bowl of millet is a bowl of millet and the salt is the customer’s business. The cook who bought the two broken slabs from the man of Tuwat salted the whole lane’s stew that night, and sent a bowl to my door with the compliments of the lane. I entered it as a gift, which it was, and ate it, which I did not enter.
+
+  A hippopotamus sat down in the channel at Kabara on the second day of Rajab and would not get up, and the boats for Djenné waited on him all the morning. The boatmen say he was a judge in another life and is used to being waited on. He rose at noon, and the boats went, and the market did not enter him.
+
+  Musa ibn Sulayman of Ghadames came to the market again on the last day with a boy of ten, who is his grandson, and showed him the counters, the marked slabs and the amin’s table, and told him that this is where salt becomes gold. The boy asked where the gold becomes salt. His grandfather said at Ghadames, on the way back, and the boy said that seemed a long way to carry it. I wrote it down because it is the shortest account of the trade that I have heard.
+
+  The counters this year are four, all of one family, the sons and nephews of the counter who served my predecessor, and they sing the knots as they count, which I allowed because it kept them from losing their place. It is the same tune every caravan and I could not set it down if asked, there being no words in it but numbers. The counters of the Walata merchant, who count by a different cord, do not sing, and are said to lose their place more often.
+
+  The copyists of the city kept the Fez merchant’s *Alfiyya* a week to copy from it, and returned it with a copy, and a second for their trouble. Not salt, and not entered; I set it here because the Askia’s officer asked what the merchant had left in the city, besides his leather, and I said a grammar. The market opens at dawn and shuts at the noon call, and the amin’s table is moved each week to follow the shadow of the wall, so that the counters sit always in the shade and the slabs always in the sun.
+
+  ---
+
+  Came back for the salt this season: gold from the south by Djenné; cloth of Kano and of the Hausa country, blue and indigo, which the women of the city prefer this year to the white; millet, rice and shea butter; kola; and paper by the quire, Venetian, a little dearer than last time, as everything is, the paper-sellers say, but salt.
+
+  Counted at this market from the caravan of the year 1118: five thousand three hundred and forty slabs, sound and broken; the due taken in gold; the rest gone up the river or into the city. The caravan went north again in Shaʿban. The guide went with it, saying it was his last. I have entered that he said so, and not that it was.

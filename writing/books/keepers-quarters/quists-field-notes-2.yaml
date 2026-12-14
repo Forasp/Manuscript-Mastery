@@ -1,0 +1,70 @@
+schema: 2
+id: quists-field-notes-2
+kind: book
+status: draft
+title: "Field Notes, Printed, Part II: The Second Year"
+spine: "FIELD NOTES"
+author: "Hannelore Quist, the Ninth Keeper"
+date: { year: null, display: "printed in the Margin, in the Ninth Keeping" }
+
+stratum: 0
+class: 0
+division: 20
+mark: QUI
+form: ""
+
+language: dutch
+physical:
+  dimensions_cm: [21, 14, 4]
+  mass_kg: 1.1
+  binding: "the last twenty of eight packets of thin grey glass leaves, the print faintly luminous, each packet bound at the spine with a strip of grey grown leather and a steel clip, kept with the first four in the shallow leather case; every leaf etched small with the house’s open hand; each packet’s numeral (II.1 to II.20) is printed on its clip, and these clips are brighter, less handled than the first four"
+  cover: "Packets of smoke-grey glass leaves, clipped at the spine in plain steel and bound with strips of soft grey grown leather, lying in the back half of a shallow leather case. Through the top leaf, rows of tiny printed characters glow a faint, cool blue, the entries headed by month rather than by day. The steel clips are bright, hardly scratched. Etched small and frosted in the lower corner of every leaf, an open hand."
+  condition: sound
+  colour: "smoke grey"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+set: { id: quists-field-notes, index: 2, of: 2 }
+room: keepers-quarters
+tells: [imprint-checks, anachronistic-material]
+
+text: |
+  *Field notes, the second year. Days are no longer numbered; there are too many of them. Months of thirty days, counted from my arrival. The house has not objected to the system, and nobody else is entitled to.*
+
+  Month 1. Lens room. Benches levelled to half a millimetre. Shutters: tight. The dark corner measured below the threshold of my meter. Recommendation: a more sensitive meter. Not available. Approved anyway, for when it is.
+
+  Month 2. Winter, by the almanac. Frost on the inner face of the outer doors. Surface temperature of the doors: unchanged. Frost: does not melt on the hand. Measured the hand: unchanged also. The frost goes in its own time regardless. Mechanism: not thermal. Recorded, with irritation.
+
+  Month 2, later. Instrument made: a draught-vane, from a feather, a thread and a Bindery offcut, hung in the doorway of the hall. It swings with the draught and tells me which way it came, which I could not otherwise have known without a taper and a steady hand. It is accurate to about ten degrees, which is enough for a draught. Recommendation: make another for the kitchen. Approved, when the feathers allow.
+
+  Month 3. The Drop at its busiest. Arrivals logged by the hour for a fortnight: a peak after midnight, steady through the morning, a trough at dusk. Hypothesis: things are lost more at night, everywhere. Not testable from here. Recommendation: sleep through it. Not approved. I like to see what comes in.
+
+  Month 3, later. The loaf. I have baked on the same morning each week since the first year, from the stores’ flour, and the loaf is the same every time, to the limit of my measures, which are good ones. The paste from the same flour behaves the same on the bench. Cause: not established. Effect: I trust the flour as I trust nothing else in the house. Recommendation: keep baking. Approved.
+
+  Month 4. Spring. At dusk, faint ruled lines in the air beyond the glass. Measured over six evenings with a steel rule against the pane and a sighting mark: spacing nine millimetres, constant. They are ruled. The fault is in the glass.
+
+  Month 4, later. Window catches: three have begun to squeak again, in spite of the oil. Oiled. The squeak in the hall, kept as an alarm, has not moved from its pitch, which is somewhere near a gull’s. Recommendation: leave the alarm. Approved by acclamation, there being only me.
+
+  Month 5. Entered the lines in the almanac, beneath an older entry that says they curve. The older entry argues well and is wrong. I struck nothing through: it is an argument, not an error, and the almanac keeps both. Bindery: a second press, built. The first press has been informed.
+
+  Month 5, later. The second press, loaded for the first time with a stack of loose quires: a week under the beam, and they came out flat as a floor. The first press, informed earlier this month, has made no complaint, and the two now stand side by side and share the work. The paste is now kept in a pot with a lid, which has settled the matter of the cuff.
+
+  Month 6. Summer. The window light yellower, measured against a white card at the same hour each day: warmer in colour by about a fifth, though nothing is warmer to the hand. Boards that warped in winter lie flat. The house smells of warm glue. Not a hazard. Noted with approval.
+
+  Month 6, later. A rind of cheese, a heel of the loaf and a pat of butter set on a plate in the kitchen, as an experiment in summer, in the light that has gone yellow everywhere else. After a fortnight: unchanged. Conclusion: summer happens to the light and to nothing in the larder. Noted with a certain resignation, and with the observation that I ate the experiment on the fifteenth day.
+
+  Month 8. The stair. Timber found; time not. Handrail: not yet. Lens room: the first full day at the benches, shutters closed, by my own lamp. Nine hours without looking up. I measured the benches for my elbows in the first year and did not trust it. I trust it now.
+
+  Month 8, later. Boots resoled with leather from the Bindery and a glue that is not mine and is better than mine. The left heel, which always wears first, has been given a heel of its own. Walked the long room end to end in the new soles: one hundred and four paces, as before, which suggests that the room and I are both consistent. Rating of the boots: unchanged, at 3.
+
+  Month 9. Autumn. A long tea-coloured stain from the north, crossing slowly. Lux at the spines on the window side of the reading room down by a sixth while it passes. The books come back to their colour after. Duration: two days and a little over, as the almanac has it. My figures agree with somebody else’s, which is rare and pleasant.
+
+  Month 9, later. Hours at the long table for the month: one hundred and forty. Hours at the benches: sixty. Hours asleep: fewer than I would defend. The three do not sum to a month, and I do not propose to make them. Recommendation: stop adding them up. Approved.
+
+  Month 10. My lamp, rebuilt again: a second reflector, silvered. Output up again. Hazard: I read later. Recommendation: stop. Not approved. Dust in the lens room: lower this year than last, because I sweep it twice a day and the rest of the house once a week. Honest figures would say so. These do.
+
+  Month 10, later. The hopper at shin height: walked into it again, the first time this month. It cannot be moved, since the Drop empties into it, and I have not proposed moving the Drop. Recommendation: a strip of white card tacked along its edge. Approved. Walked into the card.
+
+  Month 12. The year, summarised. Rooms surveyed: all at present open. Instruments made: four. Instruments wanted and not made: a sensitive meter, a true level. Both are achievable.
+
+  Month 12, later. Walked the house at dusk without a meter, to see it without figures. Lit the long room’s lamps on the way past; the hall dim and orderly; the stair dark at the top. A good house. Recorded once without measurement, as an exception. Approved. By me.

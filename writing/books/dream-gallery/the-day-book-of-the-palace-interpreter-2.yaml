@@ -1,0 +1,80 @@
+schema: 2
+id: the-day-book-of-the-palace-interpreter-2
+kind: book
+status: draft
+review: [greek-reader, turkish-reader]
+title: "The Day-Book of the Interpreter of Dreams to the Palace of Blachernae, Part II"
+title_original: "Ἐφημερὶς τοῦ ὀνειροκρίτου τοῦ Παλατίου"
+spine: "ONEIROKRITES"
+author: "Leon Myrsiniotes, interpreter of dreams to the Palace"
+date: { year: 1641, display: "Constantinople, 1641–1647 (the years 7149–7155 from the Creation)" }
+
+stratum: 2
+divergence: { year: 1453, point: "The last assault on Constantinople fails in May 1453; the siege is lifted, and the Empire of the Romans endures." }
+class: 1
+division: 50
+mark: MYR
+form: ""
+
+language: greek
+physical:
+  dimensions_cm: [31, 20, 5]
+  mass_kg: 1.4
+  binding: "a tall book in dark crimson goatskin over wooden boards, two silver clasps, the edges of the leaves gilt and gauffered in a lattice of small points; written throughout in a neat brown minuscule on thick Italian paper; ONEIROKRITES in silver down the spine, and the volume number (2.1 to 2.17) in arabic on a small plate at the head of the spine"
+  cover: "A tall, heavy book in crimson goatskin so dark it reads as wine in poor light. Two silver clasps worked as little closed eyes, one of them bent and straightened again, so that it shuts a fraction askew. The gilt edges are gauffered into a fine lattice down the fore-edge. Stamped in silver at the centre of the front, small: a sleeping face in profile under a crescent, the silver rubbed from the crescent’s points."
+  condition: worn
+  colour: "crimson"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-day-book-of-the-palace-interpreter, index: 2, of: 3 }
+room: dream-gallery
+tells: [imprint-wrong]
+
+text: |
+  *The second part of the day-book of Leon Myrsiniotes, interpreter of dreams to the Palace: the years 7149 to 7155 from the Creation, when the City was full of embassies, and an embassy is a household of forty men a long way from their own beds.*
+
+  Envoys dream more than chamberlains. They sleep in strange rooms, on the Palace’s mattresses, which are famous, and they eat the Palace’s eels, which are more famous. The Logothete sends them to me in their second week, when they have begun to sleep badly, so that the Emperor may learn what an embassy fears before it says what it wants.
+
+  The secretary of the Venetian bailo dreamt that the lagoon had dried, and he walked home to Venice across it dry-shod. The books say: a long road made short. I told him so. He told the bailo, who told the Logothete, who concluded that Venice was anxious about the price of Black Sea grain, and was right.
+
+  The envoy of the King of the Hungarians, a count whose name the clerks wrote four ways, dreamt that he crossed a bridge which was longer each time he looked back. The books say: a business that grows in the doing. I told him so, in other words. He stayed five months longer than he was sent for, and was very civil about it, and the Logothete sent word that I had cost the Palace a great many eels.
+
+  A Frankish bishop’s chaplain, in the same winter, dreamt that he sat down to a long table and ate and ate, and I read it, as the books do, for gain. He was ashamed, since he was keeping a fast, and asked whether the dream was a sin. The books do not say that a dream is a sin, or that it is not; they say that it is a table. I told him the table was a treaty, and that it would be long, and he went away much relieved at not having eaten anything.
+
+  ---
+
+  The envoy of the Sultan at Edirne came in the spring of 7151 with a train of sixty and an interpreter of his own, an old man of the Divan who reads dreams for the Sultan as I read them for the Emperor. We were brought together in the garden of the Blachernae as a courtesy, and regarded each other as two physicians do across one patient.
+
+  His books are not my books, but they have read the same old Greeks, and so do half my work for me. We agreed at once on snakes, on rivers and on teeth. We disagreed on the moon, which with him is a great man and with me is a woman, and on onions, which neither of us could defend.
+
+  He told me, over sherbet, that his Sultan dreams mostly of horses and of the gardens at Edirne, and is the easiest master in the world to read for. I said that our Emperor tells me nothing at all. He said that this was a great compliment to me, and I have not yet worked out how.
+
+  The old man of the Divan came back in 7152, with a smaller train and a larger cough, and we met again in the garden. He brought me a small book in Arabic characters, with a note that it was the best he owned and would I not judge it by its binding. I cannot read it. I gave him in exchange a Greek herbal from my own shelf, which I could read and could not spare, and we both pretended to have the better of the exchange.
+
+  The winter of 7152 was the one when the ice came down the Bosphorus in plates, and the embassies slept in their furs and dreamt of fires. I wrote *fire* in the book on nineteen nights out of twenty-one. The Logothete read the page, laughed for the first time in my hearing, and sent wood to every embassy at the Palace’s charge. I count it the best reading of my life, and it was a reading of the weather.
+
+  ---
+
+  The ambassador of the Grand Prince of Muscovy would have his own dreams read by no Greek but a priest, and sent his cook instead, to have the cook’s read, and listened behind a curtain. The cook dreamt of a goose standing on a frozen river. I read it for the curtain: a hard season, and an ally who comes slowly.
+
+  The Empress’s ladies have learned from the embassies, and now bring me their husbands’ dreams at second hand, which are easier to soften, since nobody is in the room to contradict me. A lady told me her husband had dreamt he was given a fish too large to carry. I said: an honour, and a bad back. Both came.
+
+  A lady brought me her husband’s dream of losing his teeth, one after another, into a basin. In the books this is the death of a kinsman. I said: a tooth is a kinsman, and a kinsman will leave the house, by a marriage or a post. A nephew took a post at Varna in the spring, and the household said that I knew. I did not. I had chosen the kinder of the two readings, and the books allow it.
+
+  In the autumn of 7153 the Emperor sent for me, which had not happened to my uncle in forty years. He did not want to tell his dream, and told it fast, standing, to the window: that he walked the land walls on the Day of the Walls, and at every tower the oldest person present was a child.
+
+  ---
+
+  The books have nothing on walls walked by an Emperor. They say a child is a beginning, or a worry, or both. I told him: a long peace, so long that nobody is left who remembers the siege. He looked at me for some time and said, *That is not a softening, Myrsiniotes. That is a reading,* and gave me a ring.
+
+  I record that I do not know whether I softened it. A peace so long that the old are gone is a good dream for an Empire and a sad one for a man growing old, and he was both. The ring is too large for any finger of mine. It lives in a box with my uncle’s cough-lozenges, which I have not thrown away.
+
+  The Logothete asks me every week what the embassy fears, and I give him a sentence. I do not give him the dream. A dream belongs to the dreamer until a reading has been paid for, and the sentence is mine. My uncle kept this rule through three Logothetes and I keep it through the second, who has never asked me to break it, though he looks at me as a man looks at a locked chest.
+
+  The Palace pays me in the old way: a measure of wheat and one of oil each month, a purse at Easter, and the Logothete’s cast clothes, which are too long. The embassies pay me nothing, since they do not know they are being read. The Venetian sends a cheese at the feast of the Nativity, which I take to be an apology, and eat.
+
+  I dream seldom. My uncle held that an interpreter who dreams is a poor interpreter, as a baker who eats his own bread is a poor baker. I find I dream, when I do, of the garden at Blachernae in the early morning, with nobody in it and nothing said. I have not interpreted it. I should not like to hear what the books say.
+
+  The embassies went home in 7155, all but the Genoese, who have never been an embassy and never go home. The mattresses were aired, and the eels went back to the chamberlains. I softened fewer dreams in these years than in the first. Envoys bear a hard reading better than courtiers do: they will be gone before it comes.

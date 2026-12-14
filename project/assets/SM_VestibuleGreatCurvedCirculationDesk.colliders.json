@@ -1,0 +1,71 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_VestibuleGreatCurvedCirculationDesk_0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.85302,
+        0.18221,
+        0.708784
+      ],
+      "pos": [
+        0.004531,
+        0.183171,
+        0.001076
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_VestibuleGreatCurvedCirculationDesk_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.858947,
+        0.182198,
+        0.708504
+      ],
+      "pos": [
+        0.002252,
+        0.547603,
+        0.000419
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_VestibuleGreatCurvedCirculationDesk_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.786316,
+        0.181942,
+        0.36547
+      ],
+      "pos": [
+        -0.045159,
+        0.912279,
+        0.044751
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

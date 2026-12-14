@@ -1,0 +1,85 @@
+{
+ "name": "SM_Bookcase_TabletVault_3_Oversize",
+ "width": 1.735,
+ "height": 2.393,
+ "depth": 0.693,
+ "tris": 2472,
+ "opening": [
+  -0.448,
+  0.448
+ ],
+ "covers_oversize": true,
+ "rail_height": 2.05,
+ "rows": [
+  {
+   "row": 0,
+   "kind": "shelf",
+   "form": "f",
+   "clear": 0.4625,
+   "depth": 0.4418,
+   "width": 0.8966,
+   "slot_pitch": 0.072,
+   "slots": 12,
+   "x0": -0.4483,
+   "z": 0.255,
+   "y": -0.4738
+  },
+  {
+   "row": 1,
+   "kind": "shelf",
+   "form": "f",
+   "clear": 0.4625,
+   "depth": 0.4418,
+   "width": 0.8966,
+   "slot_pitch": 0.072,
+   "slots": 12,
+   "x0": -0.4483,
+   "z": 0.7425,
+   "y": -0.4738
+  },
+  {
+   "row": 2,
+   "kind": "shelf",
+   "form": "t",
+   "clear": 0.245,
+   "depth": 0.4418,
+   "width": 0.8966,
+   "slot_pitch": 0.036,
+   "slots": 24,
+   "x0": -0.4483,
+   "z": 1.23,
+   "y": -0.4738
+  },
+  {
+   "row": 3,
+   "kind": "shelf",
+   "form": "t",
+   "clear": 0.245,
+   "depth": 0.4418,
+   "width": 0.8966,
+   "slot_pitch": 0.036,
+   "slots": 24,
+   "x0": -0.4483,
+   "z": 1.5,
+   "y": -0.4738
+  },
+  {
+   "row": 4,
+   "kind": "shelf",
+   "form": "t",
+   "clear": 0.245,
+   "depth": 0.4418,
+   "width": 0.8966,
+   "slot_pitch": 0.036,
+   "slots": 24,
+   "x0": -0.4483,
+   "z": 1.77,
+   "y": -0.4738
+  }
+ ],
+ "slots_total": 96,
+ "slots_per_m": 55.3,
+ "back_finished": true,
+ "carcass_depth": 0.454,
+ "collider_depth": 0.661
+}

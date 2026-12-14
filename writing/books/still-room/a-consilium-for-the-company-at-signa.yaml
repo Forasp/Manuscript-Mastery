@@ -1,0 +1,76 @@
+schema: 2
+id: a-consilium-for-the-company-at-signa
+kind: book
+status: draft
+title: "A Consilium for Travellers Kept by Flood Water at the Ferry of Signa"
+title_original: "Consilium pro viatoribus aqua detentis ad portum Signae"
+spine: "SIGNA · CASCINA"
+author: "Maestro Gherardo da Cascina, physician of Pisa"
+date: { year: 1404, display: "Pisa, 1404" }
+
+stratum: 0
+class: 6
+division: 10
+mark: CAS
+form: ""
+
+language: latin
+rewrite_of: tales-of-the-ferry-at-signa
+physical:
+  dimensions_cm: [21, 14, 1]
+  mass_kg: 0.15
+  binding: "eighteen slim manuscript books on paper in russet-red goatskin over thin wooden boards, a single brass clasp on a strap, written in a tidy university bookhand in black ink with red paragraph marks; a physician’s flask stamped in blind on each front; SIGNA · CASCINA inked on the spine with an edition star, and the part numeral in roman on a small plate at the head of the spine"
+  cover: "A small, upright book in russet-red goatskin, smooth and glossy where it has been held and scuffed pale at the corners. Stamped in blind in the middle of the front board, a round-bellied urine flask of the physicians, its outline crisp. A single brass clasp, polished bright by a thumb. On the spine, inked in black, SIGNA · CASCINA, and a small five-pointed star beside it."
+  condition: sound
+  colour: "russet red"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: still-room
+tells: [imprint-checks]
+
+text: |
+  *Here begins the consilium of Master Gherardo da Cascina, doctor of arts and medicine, of Pisa, for the nine persons kept four days at the ferry-house of Signa by the Arno in flood, in November of the year 1403; written at Pisa in 1404, at the request of none of them.*
+
+  The air of a flood is cold and moist, and enters at the feet. Against it the authorities prescribe a dry room, a clear fire, warm food in small measure and sleep at the proper hours. We had a fire, which I kept bright, and beans, which Monna Tessa kept hot. The sleep I could not command.
+
+  Of the air within doors. The hearth at the end of the house smokes in every wind but the north, and the wind kept to the south for the four days. I had the shutter of the loft set open the breadth of a hand at the hour of vespers, that the smoke might find the roof and not the chest. The miller’s wife said that a physician who opens windows in a flood is a fool. The smoke thinned by the second night, and I do not press the point.
+
+  For Monna Tessa, widow, keeper of the house: a phlegmatic complexion, overworked. I prescribed that she sit. She did not sit for four days. Her beans, seethed with sage and a rind of cheese, were the best physic in the house, and I have written down how she made them, for my own kitchen.
+
+  Of food and drink. The authorities allow in cold and moist weather a little wine, and I allowed each of the nine one cup at supper, cut with a third part of water. The muleteer took two, being the one man in the house whom wine could not harm; I have said so in my own book and would say it before the Arte. Monna Tessa sells her wine at a soldo the flask and told me beforehand what it was cut with. We agreed on the measure, and on very little else.
+
+  ---
+
+  For the wool-merchant of the Arte della Lana: a melancholic, who slept on his bale and would not say what was in it. I prescribed merry company. He took none. I do not know what was in the bale. A physician does not prescribe for bales, and I have not asked since.
+
+  For the miller’s wife of Lastra, a woman of hot and dry complexion and a sharp tongue, I prescribe cool things: barley water, lettuce if there were lettuce, and silence after supper, which she will not take. She said that I could not cure a wet foot. I cured it on the third day. She did not mention it.
+
+  Of motion and rest. Cold and moist humours are driven off by moderate motion, which a house with nine persons in one room does not easily allow. I ordered each to walk from the hearth to the door and back, forty times before supper, and kept the count aloud. The wool-merchant would not leave his bale, and walked in his mind, which I allow to be a motion of a kind. By the third evening the muleteer was walking it for the whole company, for a wager.
+
+  For the girl going to her wedding at Empoli, who wept the whole first day. Not a humour; a passion of the soul, which is fear. I prescribed sleep, which she got, and an hour by the fire with no one telling her anything, which she also got, from me. Of what came of it, at the end.
+
+  Of the boy of the house, who keeps the goats: he is twelve years old, with a running nose and a very large appetite. I prescribed that he sleep in the loft over the stable with the goats beside him, for their warmth, and that his mistress give him a second bowl of beans. Monna Tessa said that he had slept there every winter of his life. I record that a regimen the patient already keeps is the most easily followed, and the cheapest.
+
+  ---
+
+  For her uncle: choleric, who quarrelled with the muleteer over the bench nearest the fire. I prescribed the bench furthest from it, to cool him. He took it, out of pride, and was cold, and was better tempered by the second night. Pride is a good servant in a regimen.
+
+  For the muleteer, sanguine, who ate the most beans and slept wherever he sat down: the only one of the nine in perfect health. I prescribed him nothing. He took it gladly, and asked if he might have it again. For my own servant, nothing either: he has served me long enough to keep a regimen without being told, and to break it without being seen.
+
+  For Niccolosa, wife of the dyer Bardella, whose hands were blue to the wrist: she sat up by the fire writing on her knee long after the others slept. I prescribe less ink and more sleep. She says she is making a book of what was told in the evenings. I expect to appear in it unkindly.
+
+  Of the stockings. I had a cord drawn across the hearth at the height of a tall man’s head, and on it hung each evening the stockings of the nine, in the order of their names. A dry foot is half the regimen against a flood, and the miller’s wife was the first to say that she had known it for thirty years. Twice in the morning the stockings were found changed along the cord. I do not inquire into this; it is possible that the muleteer enjoys a jest.
+
+  ---
+
+  Of the tales told after supper, which the company say kept them well: I hold otherwise. A tale told at night heats the passions, puts off sleep and sets the miller’s wife against the physician. What kept the company well was the fire, the beans, the dry stockings, and a regimen kept by one of them at least.
+
+  Of my flask. On the second evening the muleteer, to make sport, brought me his water in a goat’s horn and asked me to read it. I held it to the fire, there being no window, and told him that he was a sanguine man who had eaten too many beans and slept in his boots. He said that this was so, and asked what he owed. I said nothing, which is the rule with a patient who has been told what he knew already.
+
+  Of the river. It is said that it began to go down on the second night while the company laughed. I marked the doorpost with charcoal at supper and again at dawn, and it had risen a hand. It fell on the third night. The ferryman came back on the fourth morning, wet to the waist, with the priest’s mule.
+
+  Of my fee. I asked none of the nine, being kept like the rest of them and not in my practice. Monna Tessa gave me the last of the beans on the fourth morning in a cloth, and I ate them on the road to Pisa and had no complaint to make. The wool-merchant left a soldo under his bowl and was gone before I was dressed, with his bale. I enter it as the only fee of the consilium, and as rather more than the consilium is worth.
+
+  The girl did not go on to Empoli. When the ferry crossed, she asked her uncle to take her home to Florence, and he did, being by then too cold to argue. Of all my cures at Signa I count it the best, though it is in none of the authorities. If they must tell tales again, let them tell them before supper.

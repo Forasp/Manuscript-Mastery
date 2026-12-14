@@ -1,0 +1,85 @@
+schema: 2
+id: the-escalade-book-of-the-rue-du-perron
+kind: book
+status: draft
+title: "The Escalade Book of the Rue du Perron"
+title_original: "Livre de l’Escalade de la rue du Perron"
+spine: "ESCALADE"
+author: "the householders of the rue du Perron"
+date: { year: 1816, display: "Geneva, the rue du Perron, December 1816 (a late copy)" }
+
+stratum: 4
+class: 3
+division: 60
+mark: ESC
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [24, 18, 1.8]
+  mass_kg: 0.3
+  binding: "a street’s festival book of twenty-three quires in red paper boards, written in many hands, the subscribers’ names and gifts in columns and the night’s doings below; each volume a quire, numbered at its head"
+  cover: "Red paper boards, rubbed pink at the corners and spotted with candle-grease, ESCALADE written large across the front in a confident hand. Inside the front board, on the first leaf, a child’s drawing in brown ink of a ladder against a wall, with a small round face at the top of it. A rime of frost-white bloom lies thick along the edges and does not melt, even near a fire."
+  condition: worn
+  colour: "red"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: recursive
+    trigger: carry
+    ends: counter:fasten
+    note: "Put it down and it is back where you lifted it, at the top of the street. Fasten it, and it stays put."
+yield: { read: 3, shelve: 1 }
+room: loop-stack
+found_in: little-theatre
+tells: [recursive]
+
+text: |
+  *The Escalade Book of the rue du Perron, written by the householders of the street, December 1816.* The same red boards from the same shop, bought new this month, as they are every December. The ladder on the first leaf is the Frossard boy’s. He draws it better now than he did, though his hand is no bigger.
+
+  The subscription, as every year: the baker, a loaf for each house; the joiner, the lantern-poles; Madame Vernier, the soup. The children have asked for the old masks and not new ones. They say the old masks know the way down the street. Nobody has argued with them.
+
+  Further subscribed: the apothecary at the foot of the street, candles for the lanterns; the widow Vuffray, two leeks, which in a year like this is generous, and is written down as generous; Monsieur Duperrex, the story, as every year. Bread is dear. The baker says he will not be stopped by a summer.
+
+  The week before. Madame Vernier went round the street with the subscription book and took what was offered, in kind where there was nothing else to be had. The joiner brought the stool on which Monsieur Duperrex tells the story, and set it on the stair for the Frossard boy to try, who said it was the right height. It has been the right height at every Escalade.
+
+  The costumes: the fathers’ old coats, a soldier’s hat of the Frossards’, pot lids for breastplates, which Madame Vernier counts back in afterwards. The youngest Vernier is a ladder, in a frame of laths the joiner made. He has been a ladder at a great many Escalades now, and is very good at it.
+
+  The masks, from the joiner’s chest in the loft over his shop, one for each child, and each child has its own. Madame Vernier mended the cracked ones in the afternoon with paper and patience, and found two that had lost their strings, and tied them. No child asked for a new one. The youngest Vernier put his on over his hat, which does not fit, and wore it so until supper.
+
+  The afternoon. The soup had been on Madame Vernier’s stove since dinner-time, and the whole street smelled of leeks, so that people came one at a time to her door to say how well it smelled. She told each of them that was kindly said, and that she had been told so before. They went on coming. The Frossard boy came four times, and was given a heel of bread at the third.
+
+  The lanterns. At dusk the joiner set up the poles from the top of the street to the bottom, and the apothecary lit the first lantern from a taper, and each after it was lit from the one above, house by house down the street. It took as long as it always takes, which is the right time.
+
+  The apothecary’s candles, one for each lantern and a few over, which the Frossard boy carried in his pocket in case of wind. The wind did not take any. The poles stood at an even height along the street, set in holes bored in a board, so that from the top of the street the lanterns went down like a stair of small lights.
+
+  The procession. The drums came up from the Fusterie. The children went first, in the old masks, because they know the way, and the street came down after them in its coats, past every door, to the Fusterie and along to the Molard, with the lanterns carried on their poles.
+
+  At the corner of the Fusterie the drums of the coppersmiths’ street fell in beside ours, and the two drummers, who do not speak to one another at other times, kept perfect time for the length of three houses and then went back to not speaking. A man at a window threw down an apple for the ladder, and the youngest Vernier, being a ladder, could not catch it, and a mask did. The apple was shared out among three children at the next door, with great fairness.
+
+  The widow Vuffray, at her window, held a lantern out over the street as we went by, and was cheered, and drew it in. Her window is the third from the top, and has no lantern pole of its own. She said afterwards that she had not meant to be seen, and had stood there from dusk in order to be.
+
+  The Molard full of masks and lanterns and drums from every street, and the bise off the lake. The Frossard boy was frightened by a man dressed as a soldier of the Duke, as he is every year. He told us afterwards he is frightened on purpose now, because the man takes such trouble.
+
+  The chestnut-seller at the corner of the harbour had a ring of children about his brazier, and gave each a hot nut, and would be paid for none. The lake lay low and black beyond the quay, with a skin of ice in the corners of the harbour. A single barque lay at the wall with her sail stowed, and the children climbed on the bollards to look at her.
+
+  Back up the street, slowly, everybody out of breath at the same place, which is the steep part. The lanterns put out one by one behind us. Madame Vernier’s pot was on the stair of the Vernier house, halfway up, and the whole street sat down on the steps with its bowls.
+
+  The pot lids. The boys with the breastplates beat on them in time with the drums all the way up, and by the Vernier door the lids were dented, which Madame Vernier counted among the things returned and wrote down as returned. She has written it down so for as long as the street can remember. The dents, she says, are the street’s, and she knows them one by one.
+
+  The soup: leeks, a few potatoes, the widow’s two leeks among them, and bread with bran in it. Thin, as soup is in a dear year; good, as it is in the rue du Perron. The children ate theirs with the masks pushed up on their heads.
+
+  The story. Monsieur Duperrex, the oldest man in the street, stood on the stair to tell it: the winter night long ago, the Duke’s men in the dark with their ladders against the walls, the alarm given, the city out in its nightshirts, and the woman upstairs with her soup on the fire.
+
+  He stopped, as he does now, at the part before the pot, where he used to pause to make us wait, and lost the thread of it. The Frossard boy went on for him: the woman, the ladder men below, the pot. Nobody is hurt in the street’s telling. The street has never wanted anybody hurt in it.
+
+  The children tell it better than he does. They have heard it so many times now that they know where the street laughs and where it goes quiet, and they leave the gap before the pot exactly long enough. Monsieur Duperrex listens with his mouth a little open, as he says he did at their age.
+
+  Then the long song in the old tongue of the city, which has more verses than anybody needs. The children sang every one of them. Monsieur Duperrex sang the ones he has and hummed the rest, and was not the only one humming.
+
+  By the last verse the youngest Vernier was asleep on the step in his frame of laths, his chin on the top rung. The joiner carried him up, ladder and all. Nobody remarked that he was carried as a man carries a ladder, carefully, by the middle.
+
+  The accounts. Received: loaves, leeks, candles, poles, a story. Spent: all of it. Left over: the pot, which Madame Vernier took back upstairs, and the masks, which the children took to bed. Soup was carried up to the widow Vuffray, who keeps to her room every December; we took it before she had to ask.
+
+  Resolved by the street, on the stair: the same masks next December, and the same soup, and Monsieur Duperrex to begin the story, and the children to finish it. The Frossard boy asks that it be written that the masks know the way. Written.

@@ -1,0 +1,218 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_Bookcase_StillRoom_3_Oversize_Back",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.38059,
+        0.92,
+        0.016
+      ],
+      "pos": [
+        0.052635,
+        1.105,
+        -0.016
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_StillRoom_3_Oversize_Plinth",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.38059,
+        0.0925,
+        0.338891
+      ],
+      "pos": [
+        0.052635,
+        0.0925,
+        -0.338891
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_StillRoom_3_Oversize_Shelf0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.38059,
+        0.0125,
+        0.255592
+      ],
+      "pos": [
+        0.052635,
+        0.1975,
+        -0.275592
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_StillRoom_3_Oversize_Shelf1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.38059,
+        0.0125,
+        0.255592
+      ],
+      "pos": [
+        0.052635,
+        0.7125,
+        -0.275592
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_StillRoom_3_Oversize_Shelf2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.38059,
+        0.0125,
+        0.255592
+      ],
+      "pos": [
+        0.052635,
+        1.2275,
+        -0.275592
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_StillRoom_3_Oversize_Shelf3",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.38059,
+        0.0125,
+        0.255592
+      ],
+      "pos": [
+        0.052635,
+        1.4975,
+        -0.275592
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_StillRoom_3_Oversize_Shelf4",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.38059,
+        0.0125,
+        0.255592
+      ],
+      "pos": [
+        0.052635,
+        1.7675,
+        -0.275592
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_StillRoom_3_Oversize_SideL",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.188271,
+        1.2,
+        0.384089
+      ],
+      "pos": [
+        0.621495,
+        1.2,
+        -0.384089
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_StillRoom_3_Oversize_SideR",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.240905,
+        1.2,
+        0.365863
+      ],
+      "pos": [
+        -0.56886,
+        1.2,
+        -0.365863
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_StillRoom_3_Oversize_Top",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.38059,
+        0.1875,
+        0.343643
+      ],
+      "pos": [
+        0.052635,
+        2.2125,
+        -0.343643
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

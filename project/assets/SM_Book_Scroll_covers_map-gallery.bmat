@@ -1,0 +1,61 @@
+{
+ "bmat": 1,
+ "base_color": [
+  1,
+  1,
+  1
+ ],
+ "base_maps": [
+  "cover_selvar-coast-1.webp",
+  "cover_selvar-coast-1_unid.webp",
+  "cover_selvar-coast-2.webp",
+  "cover_selvar-coast-2_unid.webp",
+  "cover_selvar-coast-3.webp",
+  "cover_selvar-coast-3_unid.webp",
+  "cover_selvar-coast-4.webp",
+  "cover_selvar-coast-4_unid.webp",
+  "cover_selvar-coast-5.webp",
+  "cover_selvar-coast-5_unid.webp"
+ ],
+ "normal_maps": [
+  "cover_selvar-coast-1_normal.avif",
+  "cover_selvar-coast-1_unid_normal.avif",
+  "cover_selvar-coast-2_normal.avif",
+  "cover_selvar-coast-2_unid_normal.avif",
+  "cover_selvar-coast-3_normal.avif",
+  "cover_selvar-coast-3_unid_normal.avif",
+  "cover_selvar-coast-4_normal.avif",
+  "cover_selvar-coast-4_unid_normal.avif",
+  "cover_selvar-coast-5_normal.avif",
+  "cover_selvar-coast-5_unid_normal.avif"
+ ],
+ "normal_scale": 1.0,
+ "orm_maps": [
+  "cover_selvar-coast-1_orm.avif",
+  "cover_selvar-coast-1_unid_orm.avif",
+  "cover_selvar-coast-2_orm.avif",
+  "cover_selvar-coast-2_unid_orm.avif",
+  "cover_selvar-coast-3_orm.avif",
+  "cover_selvar-coast-3_unid_orm.avif",
+  "cover_selvar-coast-4_orm.avif",
+  "cover_selvar-coast-4_unid_orm.avif",
+  "cover_selvar-coast-5_orm.avif",
+  "cover_selvar-coast-5_unid_orm.avif"
+ ],
+ "roughness": 1.0,
+ "metallic": 1.0,
+ "occlusion_strength": 1.0,
+ "emissive": [
+  0,
+  0,
+  0
+ ],
+ "emissive_strength": 1.0,
+ "uv_scale": [
+  1,
+  1
+ ],
+ "wrap": "clamp",
+ "source": "art/tools/cover_arrays.py",
+ "room": "map-gallery"
+}

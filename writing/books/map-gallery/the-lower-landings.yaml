@@ -1,0 +1,75 @@
+schema: 2
+id: the-lower-landings
+kind: book
+status: draft
+title: "The Lower Landings: a Gazetteer of the Terraces the Families Left"
+spine: "THE LOWER LANDINGS"
+author: "the Climbing Families"
+date: { year: null, display: "on the stair, in the year the ninth landing was cut" }
+
+stratum: 1
+class: 9
+division: 90
+mark: LAN
+form: ""
+
+language: stair-speech
+physical:
+  dimensions_cm: [21, 11, 2]
+  mass_kg: 0.3
+  binding: "twenty narrow upright books in boards covered with weathered stone-grey hide, each spine cut into small steps like a stair, written in a script that climbs the page on a slant; a gilt landing-mark on each front that seems to climb a little under a candle and settle back by day; the landing numeral in roman on a small plate at the head of the spine"
+  cover: "A tall, narrow book in soft grey hide the colour of worn stone, its spine cut into a row of small steps so that it looks like a flight of stairs stood on end. On the front, a single gilt landing-mark, a short flat line with a step rising from each end, that seems to climb a little in candlelight. The lower corners are scuffed pale, and a little grit is caught in the stitching, as if it has been carried down a long way and back."
+  condition: worn
+  colour: "stone grey"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: map-gallery
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  *Set down on the Tenth Landing, in the year the Ninth was cut, so that the young may know the way down and what is on it. Nobody lives below us now. Everybody visits.*
+
+  A landing left is never lived on again, only visited. This is the oldest rule after the kettle. When the families go up from a landing, the last grandmother cuts its name in the riser above it, and after that nobody sleeps there, though anyone may sit. A landing is a place you rest on the way. Once you have gone on from it, it is a place you rested.
+
+  The cutting. The grandmother who goes last takes the knife from the kettle-hook, and on the riser above the landing she cuts its name, as deep as her thumb, and one stroke for every family that went up. She is not to cut it small, for the young must be able to read it by feel, in the dark, going down. When it is done she sits on the landing she has left for as long as it takes to say the whole name three times, and then she goes up. Nobody speaks to her until she has reached the next landing.
+
+  The first visits. When a child can be trusted with a broom, which is when she has stopped asking whether she may, her grandmother takes her down as far as the Third, to see Long-Table, and back up the same day. The next year she goes as far as the Fourth. By the time she is grown she has been to the Eighth and has been rained on. The First, they say, you do not go to until you are old, and then you go to sit.
+
+  **The First Landing, called Wet-Foot.** The lowest anybody remembers, though the stair goes on below it into the water, which is where water goes. The First Climber’s people lived here, before they were families. What grows: moss, and a green that comes off on your hands. What was carried up: nothing; they had nothing. What was left: the stone they sat on to dry their feet.
+
+  Of the water. The stair goes on below the First Landing into the water, and the water has the say there. After a wet spring it comes up a hand’s breadth, and after a dry summer it goes down two. The young are shown the wet mark on the wall and told that it is not a measure, for a measure is a thing you take, and nobody takes the water’s. Do not go down to look at it alone.
+
+  ---
+
+  **The Second Landing, called Pear-Tree.** Left in the time of the grandmothers’ grandmothers. The pear tree still bears, in the light from the long window: small hard pears that nobody picks. The doorsteps are worn on the uphill side. Visit at midsummer, sweep one step, and come back up before dark. Never sleep on a landing that has been left.
+
+  **The Third Landing, called Long-Table.** The table runs the width of the landing and would not go up, so the families carried the meals up instead, and left the table laid with one cup at every place, upside down, as you leave a cup in a house you mean to come back to. At the turn of the year, turn one cup right way up, then back again.
+
+  **The Fourth Landing, called Hethra’s.** Old Hethra lived here, and counted out loud from here to her daughter’s, and the flight above has been long ever since. Nobody climbs it in a hurry. What was carried up: Hethra, in her chair, by grandsons who did not count. What was left: her door, painted blue. Nobody has painted it since. It is still blue.
+
+  Of the flights between. Between one landing and the next the stair is only stair, and has no name, because a flight is where you are going and not where you have been. Say what you like on it. Sing, if you must. But above Hethra’s, count nothing aloud, for the old people say the flight has been long ever since her counting, and a second count would only make it longer.
+
+  ---
+
+  **The Fifth Landing, called the Loom.** The weaving families lived here. A loom too big to carry stands against the back wall with a cloth half-made on it, grey and red. Nobody may finish it and nobody may take it down. What was carried up: the shuttles, every one. A loom without its shuttles is only a frame, and a frame can be left without grief.
+
+  Of the sweepings. The sweepings of a step are carried to the window and given to the outside, where there is one, and to the next landing up where there is not, so that nothing goes down the stair that did not first come up it. At the Third they are put under the table. At the Fifth they are kept in a bowl, and the bowl is emptied in spring by whoever happens to be passing.
+
+  **The Sixth Landing, called Kettle-Ring.** The great kettle stood here, the one the families shared before there were kettles enough to go round, and it burned a ring into the stone that nothing has lifted. The kettle went up. The ring stayed. Children are brought to stand in it once, to learn what a kettle can do to a stone if it sits long enough. They mostly take this to be about kettles.
+
+  **The Seventh Landing, called Two-Doors.** Two families on one landing: one made the tea, one said how. They argued for three generations and went up on the same morning, so that neither should be left with the other’s door. Knock on both doors when you visit, or on neither. To knock on one is to take a side, and the argument is still going on, higher up.
+
+  ---
+
+  **The Eighth Landing, called Low-Window.** The last landing whose window has weather in it. Rain comes in at the sill, and the bucket the families kept under it is still there, full. Above the Eighth the windows have no outside, and nobody minds; you sit by them anyway. But the young are brought here to feel rain, and they always want to stay, and are always brought up before dark.
+
+  **How to visit.** Go down by the wall; going down, the step that bites bites harder. Take a broom. Sweep one step on each landing you pass, never the whole landing: a landing swept clean looks lived in, and a landing that looks lived in may forget it was left. Carry nothing up but what you carried down, and the pears, if anybody can face them.
+
+  What not to take down. No lamp with a flame in it: a lit lamp is a household, and a landing that sees a household may think it is wanted. No bell. No new cloth, since a landing is quick to notice what is new. Take your own bread, and eat it on the stair and not the landing, and carry the crumbs up in your pocket, for crumbs left behind are the beginning of living there.
+
+  What is said on leaving. Stand on the top step of the landing, face the way you have come, and say its name once, not loudly. Then say, as the grandmothers say it, *Rest well; we are above you.* It is not a ceremony and nobody is watching. It is how a person leaves a room where somebody is sleeping.
+
+  The Tenth Landing, where we are. Here the kettle is hot, the lamp is lit and the doors are open. Our window has no outside in it, as the windows above the Eighth have not, but we keep a lamp behind it, so that it is not dark. Somebody sits up all night in the chair by the riser, so that the young who go down for the first time may look back and see a lit window above them, and know the way up.
+
+  **The Ninth Landing, not yet named.** We left it at the spring, when the families grew too many for its doors. The grandmothers cut the riser this morning, and the young asked what to cut, and were told to wait. A landing is named by what is left on it, and we do not know yet what we left. We shall find out when we visit. Here is the Tenth. Sit down.

@@ -1,0 +1,63 @@
+schema: 2
+id: the-vanishing-cabinet
+kind: book
+status: draft
+title: "The Vanishing Cabinet, and Other Secrets"
+title_original: "Le Cabinet de disparition, et autres secrets"
+spine: "SECRETS · É. D."
+author: "Professor Émile Duval"
+date: { year: 1894, display: "Lyon, 1894" }
+
+stratum: 0
+class: 7
+division: 80
+mark: DUV
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [18, 11.5, 2]
+  mass_kg: 0.24
+  binding: "a pocket notebook in black morocco with gilt edges and a small brass lock, the lock long since forced with something thin; written in violet ink in a flamboyant hand, with diagrams of boxes and mirrors in pencil, some of them inked over and then scribbled out"
+  cover: "A small black morocco notebook with gilt edges, its tiny brass lock hanging open on a bent hasp. On the front, tooled in gold and much rubbed, a magician’s top hat with a star above it. Across the top of the front board, in red ink and capitals: SECRET. Under it, smaller: PRIVÉ. Under that, smaller still: SÉRIEUSEMENT."
+  condition: sound
+  colour: "black"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: flees
+    trigger: open
+    params: { speed: fast }
+    ends: shelve
+    note: "Open it and it is gone from your hand, and somewhere else on the floor, as if taking a bow. Shelved, it stays put."
+yield: { read: 1, shelve: 1 }
+room: little-theatre
+tells: [imprint-checks]
+
+text: |
+  *Private. The secrets of Professor Émile Duval, Illusionist, of the Célestins and the halls of the Rhône. Marthe: you promised.*
+
+  **The Vanishing Cabinet.** The audience sees a tall cabinet on legs, open at the front, empty. Mademoiselle Roux steps in. The door is shut, the cabinet turned about, the door opened: no Mademoiselle Roux. Applause.
+
+  What they do not see I will not write even here, except that a cabinet is always larger inside than is honest, and Mademoiselle Roux folds smaller than a letter.
+
+  **Rules.** Never let the same face see a trick again. Never explain. If a child sees how it was done, give the child a sweet and the secret and make it promise. Children keep secrets better than critics.
+
+  **The Patter.** The words are half the trick, and the half nobody remembers. I say: ‘Mesdames, messieurs, this is an ordinary cabinet, bought in Lyon from a joiner who has since gone to the bad.’ The joiner has not gone to the bad. He is my brother-in-law, and he comes to the first night and sits in the front row to be insulted.
+
+  **Mademoiselle Roux.** She is paid by the week and by the engagement, and has it in her contract that she shall be home by midnight, that she shall have a cup of hot chocolate at the interval, and that she shall never be asked what she thinks of while the door is shut. I have kept to all three for six years. She has been offered a place in Paris and refused it, on the ground that no one in Paris would do her the courtesy of not asking.
+
+  **The Halls of the Rhône.** A week at Vienne, a week at Valence, three nights at Villefranche, where the hall has a stage the size of a tablecloth. At Tournon the cabinet was carried up the stair by the fireman and the priest, who took one end each and discussed the weather the whole way. I have played to a hundred and forty people and to eleven. The eleven were the better audience, and one of them wrote to me afterward, which the hundred and forty never do.
+
+  **The Journey.** The cabinet travels by rail in a crate marked GLASS, which is not true, and in the luggage van, which is not honest. I go in the third class, with the crate in view through the window, like a nurse. Twice it has been put on the wrong train, once to Marseille and once to Dijon, and each time it was found within the day by a porter who, asked what was in it, said, with perfect truth, ‘a great deal of nothing.’
+
+  **Applause.** A trick is judged by its silence. When Mademoiselle Roux has gone, the house is silent for the space of a breath, and then the applause comes up like water from a cellar. If the silence is short the trick was seen through. If it is long, I have been a good man. At the Célestins in March it lasted so long that the leader of the orchestra missed his entrance, and has not forgiven me.
+
+  **The Critics.** A critic in Lyon wrote that he had seen the Vanishing Cabinet three times, and that it was the same each time. This is the highest praise. A trick that changes is a trick that has been found out and mended, and he who sees the same thing three times has seen it done properly three times. It breaks my first rule, and I have not forgiven him. Marthe, you know where the notice hangs: in the kitchen, over the stove.
+
+  **The Assistant.** Valentin, who carries the cabinet and sets the stage, is eleven, and the only person in my service who has never asked me how it is done. I asked him once why not. He said that if he knew he should have to pretend to be astonished, like the others, and that he preferred, in the wings, to be astonished honestly. I have raised his wage.
+
+  **The Secrets of Other Men.** In the way of the trade I have learned a few that are not mine: a Parisian’s with a handkerchief, an Italian’s with a bell, an Englishman’s, which is the cleverest, with a plain deal table. I have not set them down, since I promised each of them, and I keep my word where I can. Marthe, you will say that I have broken a promise to you in writing this. I have not. I have only made a list of those I have kept.
+
+  **The Vanishing Book.** I have not yet found how to make a book vanish from the reader’s hand. When I do, this will be the first.

@@ -1,0 +1,1156 @@
+{
+  "room_rules": [
+    {
+      "id": "orrery",
+      "name": "The Orrery",
+      "roles": [
+        "study"
+      ],
+      "unlock": {
+        "flag": "orrery-open"
+      },
+      "unlock_text": "The Orrery is open: a dome, one round skylight, and a great brass orrery that has been shoved aside."
+    },
+    {
+      "id": "still-room",
+      "name": "The Still Room",
+      "roles": [
+        "workshop"
+      ],
+      "unlock": {
+        "all": [
+          {
+            "flag": "arms-set"
+          },
+          {
+            "knows": "kindle"
+          }
+        ]
+      },
+      "unlock_text": "The flue door gives. The Still Room smells of cold herbs."
+    },
+    {
+      "id": "cipher-cabinet",
+      "name": "The Cipher Cabinet",
+      "roles": [
+        "study"
+      ],
+      "unlock": {
+        "all": [
+          {
+            "flag": "cipher-card"
+          },
+          {
+            "flag": "renown-4"
+          }
+        ]
+      },
+      "unlock_text": "The panel swings in on a room built like the inside of a cabinet."
+    },
+    {
+      "id": "dream-gallery",
+      "name": "The Dream Gallery",
+      "roles": [
+        "catalogue",
+        "story"
+      ],
+      "unlock": {
+        "flag": "dream-open"
+      },
+      "unlock_text": "The Dream Gallery is open. Something whispers there, and never quite says it."
+    },
+    {
+      "id": "memory-theatre",
+      "name": "The Memory Theatre",
+      "roles": [
+        "study"
+      ],
+      "unlock": {
+        "flag": "panel-painted"
+      },
+      "unlock_text": "Under the painted panel, a small door to a small round theatre."
+    }
+  ],
+  "items": [
+    {
+      "id": "still-room.herb-rue",
+      "kind": "herb",
+      "name": "A Bundle of Rue",
+      "weight": 0.05,
+      "text": "Rue, tied with a copyist's thread. Yusuf kept it by the window."
+    },
+    {
+      "id": "still-room.herb-tansy",
+      "kind": "herb",
+      "name": "A Bundle of Tansy",
+      "weight": 0.05,
+      "text": "Tansy, labelled in print: SOLVENT, BITTER. Quist's."
+    },
+    {
+      "id": "still-room.herb-comfrey",
+      "kind": "herb",
+      "name": "A Bundle of Comfrey",
+      "weight": 0.05,
+      "text": "Comfrey, for knitting bone and binding. Quist's notes say Wen kept it, in the drawers with the brush labels."
+    },
+    {
+      "id": "still-room.herb-balm",
+      "kind": "herb",
+      "name": "A Bundle of Lemon Balm",
+      "weight": 0.05,
+      "text": "Lemon balm. Nobody's book lists it. It smells of the tea someone liked."
+    },
+    {
+      "id": "memory-theatre.image-lamp",
+      "kind": "image",
+      "name": "An Image: a Lamp",
+      "weight": 0.1,
+      "text": "A lamp too bright to look at, painted on a board."
+    },
+    {
+      "id": "memory-theatre.image-key",
+      "kind": "image",
+      "name": "An Image: a Key",
+      "weight": 0.1,
+      "text": "A key with too many wards."
+    },
+    {
+      "id": "memory-theatre.image-ship",
+      "kind": "image",
+      "name": "An Image: a Ship",
+      "weight": 0.1,
+      "text": "A ship with its sails on fire and its crew asleep."
+    },
+    {
+      "id": "memory-theatre.image-bell",
+      "kind": "image",
+      "name": "An Image: a Bell",
+      "weight": 0.1,
+      "text": "A bell ringing under water."
+    },
+    {
+      "id": "memory-theatre.image-thread",
+      "kind": "image",
+      "name": "An Image: a Thread",
+      "weight": 0.1,
+      "text": "A thread pulled out of a coat that keeps getting longer."
+    },
+    {
+      "id": "memory-theatre.image-gate",
+      "kind": "image",
+      "name": "An Image: a Gate",
+      "weight": 0.1,
+      "text": "A gate standing open in a field with no fence."
+    },
+    {
+      "id": "memory-theatre.image-hand",
+      "kind": "image",
+      "name": "An Image: a Hand",
+      "weight": 0.1,
+      "text": "A hand, writing, in green."
+    },
+    {
+      "id": "cipher-cabinet.card-G",
+      "kind": "letter-card",
+      "name": "Letter-card G",
+      "weight": 0.01
+    },
+    {
+      "id": "cipher-cabinet.card-O",
+      "kind": "letter-card",
+      "name": "Letter-card O",
+      "weight": 0.01
+    },
+    {
+      "id": "cipher-cabinet.card-U",
+      "kind": "letter-card",
+      "name": "Letter-card U",
+      "weight": 0.01
+    },
+    {
+      "id": "cipher-cabinet.card-E",
+      "kind": "letter-card",
+      "name": "Letter-card E",
+      "weight": 0.01
+    },
+    {
+      "id": "cipher-cabinet.card-A",
+      "kind": "letter-card",
+      "name": "Letter-card A",
+      "weight": 0.01
+    },
+    {
+      "id": "cipher-cabinet.card-L",
+      "kind": "letter-card",
+      "name": "Letter-card L",
+      "weight": 0.01
+    },
+    {
+      "id": "cipher-cabinet.card-R",
+      "kind": "letter-card",
+      "name": "Letter-card R",
+      "weight": 0.01
+    },
+    {
+      "id": "cipher-cabinet.card-N",
+      "kind": "letter-card",
+      "name": "Letter-card N",
+      "weight": 0.01
+    },
+    {
+      "id": "cipher-cabinet.card-M",
+      "kind": "letter-card",
+      "name": "Letter-card M",
+      "weight": 0.01
+    },
+    {
+      "id": "cipher-cabinet.card-I",
+      "kind": "letter-card",
+      "name": "Letter-card I",
+      "weight": 0.01
+    },
+    {
+      "id": "cipher-cabinet.card-D",
+      "kind": "letter-card",
+      "name": "Letter-card D",
+      "weight": 0.01
+    },
+    {
+      "id": "cipher-cabinet.card-T",
+      "kind": "letter-card",
+      "name": "Letter-card T",
+      "weight": 0.01
+    },
+    {
+      "id": "cipher-cabinet.card-H",
+      "kind": "letter-card",
+      "name": "Letter-card H",
+      "weight": 0.01
+    },
+    {
+      "id": "cipher-cabinet.card-B",
+      "kind": "letter-card",
+      "name": "Letter-card B",
+      "weight": 0.01
+    },
+    {
+      "id": "cipher-cabinet.card-K",
+      "kind": "letter-card",
+      "name": "Letter-card K",
+      "weight": 0.01
+    },
+    {
+      "id": "cipher-cabinet.card-W",
+      "kind": "letter-card",
+      "name": "Letter-card W",
+      "weight": 0.01
+    },
+    {
+      "id": "cipher-cabinet.card-S",
+      "kind": "letter-card",
+      "name": "Letter-card S",
+      "weight": 0.01
+    },
+    {
+      "id": "cipher-cabinet.card-F",
+      "kind": "letter-card",
+      "name": "Letter-card F",
+      "weight": 0.01
+    },
+    {
+      "id": "cipher-cabinet.card-C",
+      "kind": "letter-card",
+      "name": "Letter-card C",
+      "weight": 0.01
+    },
+    {
+      "id": "cipher-cabinet.card-P",
+      "kind": "letter-card",
+      "name": "Letter-card P",
+      "weight": 0.01
+    },
+    {
+      "id": "cipher-cabinet.card-V",
+      "kind": "letter-card",
+      "name": "Letter-card V",
+      "weight": 0.01
+    },
+    {
+      "id": "cipher-cabinet.card-Y",
+      "kind": "letter-card",
+      "name": "Letter-card Y",
+      "weight": 0.01
+    },
+    {
+      "id": "cipher-cabinet.card-X",
+      "kind": "letter-card",
+      "name": "Letter-card X",
+      "weight": 0.01
+    },
+    {
+      "id": "cipher-cabinet.card-Q",
+      "kind": "letter-card",
+      "name": "Letter-card Q",
+      "weight": 0.01
+    },
+    {
+      "id": "cipher-cabinet.card-Z",
+      "kind": "letter-card",
+      "name": "Letter-card Z",
+      "weight": 0.01
+    },
+    {
+      "id": "cipher-cabinet.card-J",
+      "kind": "letter-card",
+      "name": "Letter-card J",
+      "weight": 0.01
+    }
+  ],
+  "uses": [
+    {
+      "id": "open:mapgallery-orrery",
+      "needs": {
+        "all": [
+          {
+            "ledger": "renown",
+            "at_least": 3
+          },
+          {
+            "room": "map-gallery",
+            "restored_at_least": 50
+          }
+        ]
+      },
+      "refuse": "The globe-end door does not know you yet (renown 3).",
+      "cost": {
+        "pamor": 4
+      },
+      "text": "The door at the globe's end opens under a dome.",
+      "effects": [
+        {
+          "flag": "orrery-open"
+        }
+      ]
+    },
+    {
+      "id": "open:scriptorium-cipher",
+      "needs": {
+        "all": [
+          {
+            "flag": "cipher-card"
+          },
+          {
+            "ledger": "renown",
+            "at_least": 4
+          },
+          {
+            "room": "scriptorium",
+            "restored_at_least": 50
+          }
+        ]
+      },
+      "refuse": "A panel with no handle. Something in this room would name it, and it wants a keeper of renown 4.",
+      "text": "The cipher card names the panel. It swings in.",
+      "effects": [
+        {
+          "flag": "renown-4"
+        }
+      ]
+    },
+    {
+      "id": "open:longstair-dream",
+      "needs": {
+        "all": [
+          {
+            "ledger": "renown",
+            "at_least": 4
+          },
+          {
+            "library": 20
+          }
+        ]
+      },
+      "refuse": "The landing door is asleep (renown 4).",
+      "cost": {
+        "pamor": 3
+      },
+      "text": "The door on the fourth landing opens on curtains and a whisper.",
+      "effects": [
+        {
+          "flag": "dream-open"
+        }
+      ]
+    },
+    {
+      "id": "orrery.push",
+      "limit": 1,
+      "text": "You put your shoulder to it. The great orrery rolls on its castors out from under the case and onto the worn brass circle, where it settles as if it had been waiting.",
+      "effects": [
+        {
+          "deactivate": "The Orrery (shoved aside)"
+        },
+        {
+          "activate": "The Orrery"
+        },
+        {
+          "flag": "orrery-on-circle"
+        }
+      ]
+    },
+    {
+      "id": "still-room.racks",
+      "limit": 1,
+      "text": "You take down two pressed flowers from the drying racks.",
+      "effects": [
+        {
+          "grant": {
+            "pressed_flower": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "still-room.salt",
+      "limit": 1,
+      "text": "A measure of salt from the crock.",
+      "effects": [
+        {
+          "grant": {
+            "salt": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "still-room.seed-press",
+      "limit": 3,
+      "needs": {
+        "read": "of-seeds-and-their-oils"
+      },
+      "refuse": "A press for seeds. Darby's book would say how much it wants.",
+      "text": "Two seeds pressed: a measure of lamp oil.",
+      "effects": [
+        {
+          "grant": {
+            "lamp_oil": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "still-room.mend-alembic",
+      "limit": 1,
+      "needs": {
+        "knows": "mend"
+      },
+      "refuse": "The copper is cracked through. It would want mending.",
+      "text": "You lay the Mend along the crack. The copper closes like a healed lip.",
+      "effects": [
+        {
+          "deactivate": "Alembic Crack"
+        },
+        {
+          "flag": "alembic-mended"
+        }
+      ]
+    }
+  ],
+  "recipes": [
+    {
+      "id": "still-room.lens-spirit",
+      "station": "still",
+      "needs": {
+        "all": [
+          {
+            "knows": "recipe-lens-spirit"
+          },
+          {
+            "flag": "alembic-mended"
+          },
+          {
+            "light": "Alembic Fire 2",
+            "is": "on"
+          },
+          {
+            "not": {
+              "flag": "lens-spirit"
+            }
+          }
+        ]
+      },
+      "refuse": "The still wants Holt's recipe, a whole alembic, and a fire under it.",
+      "cost": {
+        "pressed_flower": 2,
+        "salt": 1
+      },
+      "text": "Two pressed flowers and a measure of salt, heated slowly: a spirit that makes glass honest.",
+      "effects": [
+        {
+          "flag": "lens-spirit"
+        }
+      ]
+    }
+  ],
+  "doors": [
+    {
+      "id": "still-room.loft-ladder",
+      "kind": "portal",
+      "a": {
+        "room": "still-room",
+        "at": "loft-ladder-foot"
+      },
+      "b": {
+        "room": "still-room",
+        "at": "loft-ladder-top"
+      }
+    },
+    {
+      "id": "memory-theatre.ladder-1",
+      "kind": "portal",
+      "a": {
+        "room": "memory-theatre",
+        "at": "tier-0"
+      },
+      "b": {
+        "room": "memory-theatre",
+        "at": "tier-1"
+      }
+    },
+    {
+      "id": "memory-theatre.ladder-2",
+      "kind": "portal",
+      "a": {
+        "room": "memory-theatre",
+        "at": "tier-1"
+      },
+      "b": {
+        "room": "memory-theatre",
+        "at": "tier-2"
+      }
+    },
+    {
+      "id": "memory-theatre.ladder-3",
+      "kind": "portal",
+      "a": {
+        "room": "memory-theatre",
+        "at": "tier-2"
+      },
+      "b": {
+        "room": "memory-theatre",
+        "at": "tier-3"
+      }
+    },
+    {
+      "id": "memory-theatre.ladder-4",
+      "kind": "portal",
+      "a": {
+        "room": "memory-theatre",
+        "at": "tier-3"
+      },
+      "b": {
+        "room": "memory-theatre",
+        "at": "tier-4"
+      }
+    },
+    {
+      "id": "memory-theatre.ladder-5",
+      "kind": "portal",
+      "a": {
+        "room": "memory-theatre",
+        "at": "tier-4"
+      },
+      "b": {
+        "room": "memory-theatre",
+        "at": "tier-5"
+      }
+    },
+    {
+      "id": "memory-theatre.ladder-6",
+      "kind": "portal",
+      "a": {
+        "room": "memory-theatre",
+        "at": "tier-5"
+      },
+      "b": {
+        "room": "memory-theatre",
+        "at": "tier-6"
+      }
+    },
+    {
+      "id": "memory-theatre.ladder-7",
+      "kind": "portal",
+      "a": {
+        "room": "memory-theatre",
+        "at": "tier-6"
+      },
+      "b": {
+        "room": "memory-theatre",
+        "at": "tier-7"
+      }
+    }
+  ],
+  "puzzles": [
+    {
+      "id": "orrery.under-the-sky",
+      "hints": [
+        "orrery:under-skylight"
+      ],
+      "tier": "hinted",
+      "room": "orrery",
+      "prompt_object": "The Orrery (shoved aside)",
+      "prompt": "A great brass orrery, shoved under a bookcase, its arms askew. A green note on the worn circle under the skylight: It likes the sky over it.",
+      "solved_text": "Under its own sky, the orrery seems to breathe.",
+      "when": {
+        "flag": "orrery-on-circle"
+      },
+      "effects": [
+        {
+          "activate": "Orrery Skylight (clear)"
+        },
+        {
+          "grant": {
+            "teja": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "orrery.set-the-arms",
+      "hints": [
+        "orrery:arms-1937"
+      ],
+      "tier": "explicit",
+      "room": "orrery",
+      "prompt_object": "The Orrery",
+      "prompt": "Five arms, each with a dial of twelve houses. Beside it, the ephemeris desk.",
+      "solved_text": "The night of 2 November 1937. The base drawer slides out: a brass key, and two pamor.",
+      "when": {
+        "wheels": "orrery.arms"
+      },
+      "effects": [
+        {
+          "flag": "arms-set"
+        },
+        {
+          "grant": {
+            "pamor": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "orrery.turning",
+      "tier": "silent",
+      "room": "orrery",
+      "when": {
+        "all": [
+          {
+            "flag": "orrery-on-circle"
+          },
+          {
+            "shelved": "nautical-almanac-1937"
+          },
+          {
+            "shelved": "the-fenland-almanack-1789"
+          },
+          {
+            "shelved": "seawall-tide-almanac"
+          },
+          {
+            "phase": "dusk"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "flag": "wound-key"
+        },
+        {
+          "activate": "Wound Key (clock door)"
+        },
+        {
+          "grant": {
+            "teja": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "still-room.lens-spirit",
+      "hints": [
+        "recipe:lens-spirit"
+      ],
+      "tier": "explicit",
+      "room": "still-room",
+      "prompt_object": "Alembic 2",
+      "prompt": "Three copper alembics on the range. The middle one is cracked.",
+      "solved_text": "Lens-spirit, clear as a held breath.",
+      "when": {
+        "flag": "lens-spirit"
+      },
+      "effects": [
+        {
+          "grant": {
+            "teja": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "still-room.keepers-drawers",
+      "hints": [
+        "still-room:keepers-drawers"
+      ],
+      "tier": "hinted",
+      "room": "still-room",
+      "prompt_object": "Drawer: Green",
+      "prompt": "Drawers labelled in four hands. A pencil note on a drawer-front: You and three others. I sorted them by hand, the way you'd want.",
+      "solved_text": "Every herb in its keeper's drawer. At the back of the green one: a gusset for a satchel, and a twist of seeds.",
+      "when": {
+        "all": [
+          {
+            "slot": "Drawer: Yusuf",
+            "is": "correct"
+          },
+          {
+            "slot": "Drawer: Quist",
+            "is": "correct"
+          },
+          {
+            "slot": "Drawer: Wen",
+            "is": "correct"
+          },
+          {
+            "slot": "Drawer: Green",
+            "is": "correct"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "grant": {
+            "pressed_flower": 2
+          }
+        },
+        {
+          "flag": "keepers-drawers"
+        }
+      ]
+    },
+    {
+      "id": "still-room.three-alembics",
+      "tier": "silent",
+      "room": "still-room",
+      "when": {
+        "all": [
+          {
+            "light": "Alembic Fire 1",
+            "is": "on"
+          },
+          {
+            "light": "Alembic Fire 2",
+            "is": "on"
+          },
+          {
+            "light": "Alembic Fire 3",
+            "is": "on"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "activate": "Lemon-Juice Writing"
+        },
+        {
+          "flag": "lemon-writing"
+        },
+        {
+          "grant": {
+            "teja": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "cipher-cabinet.jaladri-lock",
+      "hints": [
+        "cipher-cabinet:jaladri-values"
+      ],
+      "tier": "explicit",
+      "room": "cipher-cabinet",
+      "prompt_object": "Jaladri's Lock",
+      "prompt": "Four word-tiles on a dial. The plate reads: the year the Sixth came.",
+      "solved_text": "Netra, samudra, turangga, bumi. The inner cabinet opens.",
+      "when": {
+        "wheels": "cipher-cabinet.jaladri"
+      },
+      "effects": [
+        {
+          "deactivate": "Jaladri's Door"
+        },
+        {
+          "flag": "jaladri-lock"
+        },
+        {
+          "grant": {
+            "teja": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "cipher-cabinet.seventh-note",
+      "hints": [
+        "cipher-cabinet:seventh-plaintext"
+      ],
+      "tier": "hinted",
+      "room": "cipher-cabinet",
+      "prompt_object": "The Chair Nobody Sits In",
+      "prompt": "An enciphered sheet on the desk, and a chair drawn up to it that nobody sits in.",
+      "solved_text": "I tried to stop it. It wipes every margin but one colour. Then the sheet is blank.",
+      "when": {
+        "all": [
+          {
+            "read": "the-seventh-sheet"
+          },
+          {
+            "wheels": "cipher-cabinet.wheel"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "deactivate": "The Chair Nobody Sits In"
+        },
+        {
+          "activate": "The Chair (pushed in)"
+        },
+        {
+          "flag": "seventh-note"
+        }
+      ]
+    },
+    {
+      "id": "cipher-cabinet.twenty-six",
+      "tier": "silent",
+      "room": "cipher-cabinet",
+      "when": {
+        "all": [
+          {
+            "slot": "Drawer 1",
+            "is": "correct"
+          },
+          {
+            "slot": "Drawer 2",
+            "is": "correct"
+          },
+          {
+            "slot": "Drawer 3",
+            "is": "correct"
+          },
+          {
+            "slot": "Drawer 4",
+            "is": "correct"
+          },
+          {
+            "slot": "Drawer 5",
+            "is": "correct"
+          },
+          {
+            "slot": "Drawer 6",
+            "is": "correct"
+          },
+          {
+            "slot": "Drawer 7",
+            "is": "correct"
+          },
+          {
+            "slot": "Drawer 8",
+            "is": "correct"
+          },
+          {
+            "slot": "Drawer 9",
+            "is": "correct"
+          },
+          {
+            "slot": "Drawer 10",
+            "is": "correct"
+          },
+          {
+            "slot": "Drawer 11",
+            "is": "correct"
+          },
+          {
+            "slot": "Drawer 12",
+            "is": "correct"
+          },
+          {
+            "slot": "Drawer 13",
+            "is": "correct"
+          },
+          {
+            "slot": "Drawer 14",
+            "is": "correct"
+          },
+          {
+            "slot": "Drawer 15",
+            "is": "correct"
+          },
+          {
+            "slot": "Drawer 16",
+            "is": "correct"
+          },
+          {
+            "slot": "Drawer 17",
+            "is": "correct"
+          },
+          {
+            "slot": "Drawer 18",
+            "is": "correct"
+          },
+          {
+            "slot": "Drawer 19",
+            "is": "correct"
+          },
+          {
+            "slot": "Drawer 20",
+            "is": "correct"
+          },
+          {
+            "slot": "Drawer 21",
+            "is": "correct"
+          },
+          {
+            "slot": "Drawer 22",
+            "is": "correct"
+          },
+          {
+            "slot": "Drawer 23",
+            "is": "correct"
+          },
+          {
+            "slot": "Drawer 24",
+            "is": "correct"
+          },
+          {
+            "slot": "Drawer 25",
+            "is": "correct"
+          },
+          {
+            "slot": "Drawer 26",
+            "is": "correct"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "flag": "twenty-six"
+        },
+        {
+          "grant": {
+            "teja": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "dream-gallery.sleeping-lock",
+      "hints": [
+        "dream-gallery:sleeping-lock"
+      ],
+      "tier": "explicit",
+      "room": "dream-gallery",
+      "prompt_object": "The Glass Case",
+      "prompt": "A locked glass case with one book in it.",
+      "solved_text": "In the morning the glass case stands open, as if to the sleeper.",
+      "when": {
+        "all": [
+          {
+            "read": "the-locked-dream"
+          },
+          {
+            "flag": "slept-in-bed"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "activate": "The Book of the Still Hour, I"
+        },
+        {
+          "flag": "case-open"
+        },
+        {
+          "grant": {
+            "teja": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "dream-gallery.blank-panel",
+      "hints": [
+        "dream-gallery:blank-panel"
+      ],
+      "tier": "hinted",
+      "room": "dream-gallery",
+      "prompt_object": "Daybed (alcove 1)",
+      "prompt": "Twelve painted panels down the ceiling, one of them blank. A green note on the daybed: The ceiling's missing one.",
+      "solved_text": "The twelfth panel paints itself: a hand writing in green at a desk under a window. Beneath it, a door unlocks.",
+      "when": {
+        "shelved": "dreams-logged"
+      },
+      "effects": [
+        {
+          "activate": "Painted Panel (twelfth)"
+        },
+        {
+          "flag": "panel-painted"
+        },
+        {
+          "grant": {
+            "teja": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "dream-gallery.the-woken",
+      "tier": "silent",
+      "room": "dream-gallery",
+      "when": {
+        "all": [
+          {
+            "shelved": "the-book-of-the-still-hour"
+          },
+          {
+            "shelved": "the-locked-dream"
+          },
+          {
+            "shelved": "dreams-of-flying-collected"
+          },
+          {
+            "shelved": "shared-sleep-protocols"
+          },
+          {
+            "shelved": "the-hour-of-the-wolf"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "flag": "woken"
+        },
+        {
+          "grant": {
+            "teja": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "memory-theatre.lost-speech",
+      "hints": [
+        "memory-theatre:loci-order"
+      ],
+      "tier": "explicit",
+      "room": "memory-theatre",
+      "prompt_object": "The Stage",
+      "prompt": "Seven tiers of loci, each door painted with a picture. Sarto's speech lists its images in the order of the tiers.",
+      "solved_text": "The tiny stage lights. The lost speech is written across its front, as if recited.",
+      "when": {
+        "all": [
+          {
+            "slot": "Locus 1",
+            "is": "correct"
+          },
+          {
+            "slot": "Locus 2",
+            "is": "correct"
+          },
+          {
+            "slot": "Locus 3",
+            "is": "correct"
+          },
+          {
+            "slot": "Locus 4",
+            "is": "correct"
+          },
+          {
+            "slot": "Locus 5",
+            "is": "correct"
+          },
+          {
+            "slot": "Locus 6",
+            "is": "correct"
+          },
+          {
+            "slot": "Locus 7",
+            "is": "correct"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "flag": "speech-recited"
+        },
+        {
+          "activate": "The Speech (on the stage)"
+        },
+        {
+          "grant": {
+            "teja": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "memory-theatre.pencil-card",
+      "hints": [
+        "memory-theatre:pencil-card"
+      ],
+      "tier": "hinted",
+      "room": "memory-theatre",
+      "prompt_object": "The Window Locus",
+      "prompt": "Flett's card names a place: by the window, in the seventh place, where the light comes in.",
+      "solved_text": "The card stays where it was put.",
+      "when": {
+        "slot": "The Window Locus",
+        "is": "correct"
+      },
+      "effects": [
+        {
+          "flag": "card-placed"
+        },
+        {
+          "grant": {
+            "teja": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "memory-theatre.theatre-complete",
+      "tier": "silent",
+      "room": "memory-theatre",
+      "when": {
+        "all": [
+          {
+            "flag": "speech-recited"
+          },
+          {
+            "flag": "card-placed"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "learn": "seek"
+        },
+        {
+          "flag": "theatre-complete"
+        }
+      ]
+    }
+  ]
+}

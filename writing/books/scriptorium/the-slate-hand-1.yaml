@@ -1,0 +1,70 @@
+schema: 2
+id: the-slate-hand-1
+kind: book
+status: draft
+title: "The Slate Hand: a Course in Writing by Chalk, for the Schools of the Tycho Ring, Part I"
+spine: "SLATE HAND"
+author: "the Schools Office of the Tycho Ring"
+date: { year: 2159, display: "Tycho Ring, 2159" }
+
+stratum: 3
+divergence: { year: 2102, point: "The orbital cities ban paper as a fire risk, and all writing is kept as held light." }
+class: 4
+division: 40
+mark: SLA
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [24, 18, 1.4]
+  mass_kg: 0.7
+  binding: "a flat school book in boards of grey slate-board, a pressed mineral sheet that takes a chalk mark and wipes clean, the leaves thin slate-board sheets hinged on a spine of grey fireproof cloth; a stick of white chalk held in a loop of cloth on the spine; SLATE HAND in white on the spine, and the volume number (1.1 to 1.17) in white on a plate at the head"
+  cover: "A flat grey board the colour of rain on a pavement, matt and faintly cold, with a fine powdery bloom where a sleeve has rubbed it. Someone has wiped it many times: the surface is smoother at the centre than at the corners. A stub of white chalk sits snug in a loop of grey cloth at the spine, worn to a slant. Across the front, in neat white capitals that look painted rather than chalked, SLATE HAND, and beneath it, smaller, YEAR ONE."
+  condition: worn
+  colour: "slate grey"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-slate-hand, index: 1, of: 3 }
+room: scriptorium
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  *The Slate Hand. A course in writing by chalk, for the schools of the Tycho Ring. Year One. Issued by the Schools Office, 2159, with the approval of the Fire Office.* Every child on the Ring reads held light from the age of three, and any room will read aloud to a child who asks. This course teaches something else: how to write with a hand, a stick of chalk and a board.
+
+  The board is slate-board, a pressed mineral sheet the colour of rain, which takes a chalk mark and gives it up again to a damp cloth. Chalk is neither paper nor a fire risk, and the Fire Office has passed it for every deck. Each child is issued one board, one stick and one cloth, and answers for all three.
+
+  Lesson one. Hold the chalk as you would hold a small bird you meant to let go. Draw the line from the top. Now close your eyes and draw it again. That is the line you will need. The light in this room has never gone out. Your teachers would like you to be ready when it does.
+
+  Lessons two to nine are the four strokes: the stroke down, the stroke across, the hoop and the hook. Every letter is made of these, as every deck of the Ring is made of four kinds of panel. A child who can make all four with eyes shut has the alphabet already, though nobody has told the child yet.
+
+  Posture. The child sits with the board across the knees, tilted a little toward the chest, as a lap-desk would be held, and not flat on a table. A flat board hides half of itself, and a tilted one is read as it is made. Feet are flat on the deck and the back as straight as the stroke down. The Schools Office has asked every classroom for a rack to stand the boards in, and most classrooms have a pegboard and a good intention.
+
+  The left hand. A child who writes with the left hand is shown the strokes from the right-hand side of the board, and is not to be made to change. In the dark the left hand finds the board as quickly as the right does. The teacher need only see that the child does not drag the heel of the hand through the chalk just laid down, which every left-handed child does until the second week.
+
+  Chalk squeaks. Children find this out before teachers can mention it, and make it squeak on purpose. Allow one lesson for that, the tenth. After it, a stroke that squeaks is a stroke held too upright, and the child should be shown how to lay the chalk back a little, like a reed in a draught.
+
+  Chalk is issued in a stick the length of a finger, and the child is expected to finish it by the half-term. A stub too short to hold is handed in and ground down into the next stick, so that nothing is wasted, which the Fire Office likes. A child who brings back a whole stick is asked, kindly, whether they have been drawing.
+
+  The Air Office reports that Year One raises the dust count of a deck by a measurable amount, and has asked us to reduce it. We have asked the Air Office to measure again in Year Two, when the children are tidier. Cloths are to be damp, not wet. A wet cloth leaves a board streaked and slow to dry, and a child sits waiting for it.
+
+  At the close of each day the boards are wiped by the children in turn, the cloths rinsed in the one basin the Air Office has approved, and hung on the rack to dry. A damp cloth left folded in a pocket will smell by morning. The smell of Year One is known across the Ring as the smell of a cloth, and the children are known by their sleeves.
+
+  From the second term, every lesson ends with eyes shut. The child draws the four strokes, then the line, then a row of hoops, and opens their eyes to see what the hand did without them. Most children are surprised. A few are pleased. Both are right, and neither should be told so.
+
+  A child who cannot yet draw the line with the eyes open is not told so. The first term is spent with the eyes open and the teacher saying the stroke’s name, and the term after with the eyes shut. If a child struggles, the teacher lays a hand over the child’s and draws the line once, slowly, and takes the hand away. It is the only touch the course allows. It is allowed because a hand is also all there is in the dark.
+
+  In the fourth month the children learn to chalk the figures one to ten, each in strokes, in an order of the Office’s choosing. The figures are for the date drill. Sums are not taught in Year One, since any room will do a sum, and no child has ever been asked to prove on a board that two and two are four. A child who wishes to is allowed to.
+
+  The drill. Once a year the classroom light is put out for one minute, with an officer of the Light Office present. In the dark each child writes the date on the board, by feel. Some cry the first time and some laugh. Teachers should do neither, and should write the date too, on the big board, loudly, so that the children hear the chalk.
+
+  Once each term the parents visit, and are shown a board written by their child with the eyes shut. Many of them have not held chalk since their own school, and ask to try. Teachers let them. A parent’s hoop is generally lopsided, and the child will say so, kindly, which is the greater part of the use of the evening.
+
+  A child in Year One is told that the room reads aloud, and is very good at it, and does not live in the board. A child may speak to the board as to a friend, but must not expect an answer. Ask the child what the board does when the room is quiet, and the child will say that it stays. That is the right answer, and the teacher need add nothing.
+
+  By the end of Year One a child should make the four strokes with eyes shut and write the figures of the date. That is enough; the letters come next year. A child will sometimes ask why any of this is needed. Tell them it is in case. On a ring of steel far from anywhere, *in case* is the reason for most things, and the children know it better than we do.
+variants:
+  - paragraph: 3
+    text: |
+      Lesson one. Hold the chalk as you would hold a small bird you meant to let go. Draw the line from the top. Now close your eyes and draw it again. That is the line you will need. The light in this room has never gone out. Your teachers would like you to be ready if it does.

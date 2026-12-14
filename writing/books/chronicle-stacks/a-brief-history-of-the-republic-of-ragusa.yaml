@@ -1,0 +1,78 @@
+schema: 2
+id: a-brief-history-of-the-republic-of-ragusa
+kind: book
+status: draft
+title: "A Brief History of the Republic of Ragusa, Written for the Young Nobles of the Great Council"
+title_original: "Breve historia della Republica di Ragusa, scritta per i giovani nobili del Maggior Consiglio"
+spine: "RAGUSA"
+author: "Nikola Radoš, chancellor of the Republic"
+date: { year: 1620, display: "Ragusa, 1620" }
+
+stratum: 0
+class: 9
+division: 20
+mark: RAD
+form: ""
+
+language: italian
+physical:
+  dimensions_cm: [16, 10.5, 1.8]
+  mass_kg: 0.24
+  binding: "a small octavo in red morocco, the boards tooled with a gilt ribbon across the front lettered LIBERTAS, gilt edges dulled by handling; RAGUSA in gilt on the spine, and the book numeral in roman on a small plate at the head of the spine"
+  cover: "Red goatskin gone the colour of dark cherries, rubbed pale along the edges where it was carried in a pocket. Across the middle of the front board a gilt ribbon unfurls in two curls, lettered LIBERTAS in small capitals, the gilt worn away from the first and last letters so that it reads, at a glance, IBERTA. A tiny gilt rosette at each corner. The gilt edges of the leaves have gone the colour of brass."
+  condition: worn
+  colour: "cherry red"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: chronicle-stacks
+tells: [imprint-checks]
+
+text: |
+  *Book I. Of the rock.* To the young gentlemen who take their seats in the Great Council this winter, from Nikola Radoš, chancellor, who has sat thirty years below the bench and written down what was decided above it. You will hear a great many speeches. This is not one. It is the history you are presumed to know, and do not.
+
+  The city was founded on a rock in the sea by people of Epidaurum, fleeing the Slavs, who settled under the hill across a narrow channel. For some centuries the two looked at each other over the water. Then they filled the channel in, and married, and the filled channel is the Placa, where you walk in the evening. The street you walk on was once a quarrel.
+
+  From this you learn the first rule of the Republic: it is cheaper to fill a channel than to defend it. Everything else is commentary. The walls came later, and they are very fine, and you will be shown them often by men who never paid for them. I have the accounts. Ask me.
+
+  ---
+
+  *Book II. Of the Venetians.* In 1205 the Venetians came home from Constantinople with half the world in their ships, and took us as well, in passing. For a century and a half they sent us a count, who governed in their name and left in theirs. We were not ill used. We were used. There is a difference, and the Venetians understood it better than we did.
+
+  We got free of them in 1358, not by war but by a treaty made at Zara between Venice and the King of Hungary, in which Venice gave up the coast. The King, who did not quite know where we were, was content to take five hundred ducats a year to go on not knowing. It was the best bargain the Republic ever struck, and we did not strike it.
+
+  Since then the head of the Republic is not a count but a Rector, and the Rector is one of us. That is the whole of the change, and it is everything. Old men will tell you the Venetians are coming back. They have been coming back for two hundred and sixty years, and the Council has been answering them politely for as long.
+
+  ---
+
+  *Book III. Of the tribute.* You will hear in the Council that the tribute to the Sultan is a shame to the Republic. Answer that it is twelve thousand five hundred ducats a year, and that a war costs that in a fortnight. The Republic has never been strong. It has been something better: expensive to conquer and cheap to leave alone.
+
+  The tribute goes up to Constantinople in the care of two of you, who stay there until the next two come. You will wait in anterooms. You will be offered coffee, and you will drink it. You will be asked why so small a city keeps so many ships, and you will say, ‘To bring you the tribute, lord,’ which is true, and pleases.
+
+  Meanwhile our merchants carry salt and hides and wax across the Sultan’s lands with his firman in their satchels, and pay his customs at Gabela on the Narenta and at every other landing, at a fraction of what the Venetians pay. Set that against the twelve thousand five hundred. You will find that the Sultan is paying us, and is too great a lord to notice.
+
+  ---
+
+  *Book IV. Of the Rector, and the ships.* The Rector serves one month. He is fifty at the least, he lives in the palace for his month and may not leave it but on the Republic’s business, and every night the keys of the city gates are brought to him. At the month’s end he goes home, and may not be chosen again for two years, so that nobody grows used to it.
+
+  Over the door of the hall where you will sit it is written, *Obliti privatorum publica curate*: forget your private affairs, and see to the public ones. You will forget nothing of the kind, and nor did your fathers. But you will read it every time you go in, and that is what it is there for.
+
+  Our ships are in every harbour from Alexandria to Southampton, under the flag that says LIBERTAS, which foreigners take for a boast. It is a price. The English call a great merchant ship an argosy, after us, and the King of Spain borrowed ours for his Armada, and the sea kept them. Go down to Gruž and count the hulls. That is the Republic. The rest is this hall, and you.
+
+  ---
+
+  *Book V. Of the Council, and how you will be tired.* The Great Council is every gentleman of the city who has come to eighteen, and it sits whenever the Minor Council finds a reason, which is oftener than you will like. In your first year you will say nothing, which is the law and not a courtesy. Do not take it for a loss. A man who has listened for a year knows by the second whom to answer, and how long to take over it.
+
+  The Senate, which you may not enter before forty, is called the Pregadi, the Asked, from the old habit of being asked for an opinion and giving it. It has forty-five seats and most of the Republic’s business. It meets in the same palace, through the same door, as everyone else, so that nothing is ever decided in a room you cannot afterward be proved to have walked past. I have found this arrangement does more than any oath.
+
+  The Council votes with balls, white and black, dropped into a covered urn, so that no man’s face is seen to vote. We took the urn from the Venetians, who took it from nobody, and left them the rest. Offices are filled by ballot from among those proposed, and a man proposed against his will may not be heard to say so after the count. Nobody in this city is ever wanted for an office. He is merely chosen, and cannot get out of it.
+
+  A gentleman who refuses the Rectorship pays a fine. A gentleman absent from the Council pays a smaller one. A gentleman present and asleep pays nothing, which the old men consider the best arrangement of the three, since it keeps him in the room. I have watched thirty winters of the Great Council from below the bench, and I have seen a man doze through a decree on the salt, and wake, and vote for it, correctly.
+
+  ---
+
+  *Book VI. Of the small laws, which are the Republic.* The great laws you will hear in the Council. The small ones are painted on the wall by the Gate of Pile, and you should read them on your way in to your first sitting. No ship may throw her ballast into the harbour at Gruž. No dyer may empty his vats into the drain of the Placa. No man may keep a pig inside the walls, and no gentleman may keep one anywhere the Rector can smell it.
+
+  In 1416 the Council forbade the buying and selling of men in this city, under a fine, and the fine has never been paid, because nobody has sold a man here since. Do not take it for tenderness, though some of the Councillors were tender. A city whose ships lie in every harbour cannot be known as a market for slaves in any of them, and I have seen a Ragusan captain refused a berth at Ancona on a rumour of it. A law that is also good business is the only kind that keeps.
+
+  In 1377 the Council ruled that any ship from a plague port must lie thirty days off the islets before a man of her came ashore, and in time forty, which is why the Italians say *quarantena*. Merchants have hated it since the day it was passed. Their widows are the only persons in the Republic who have thanked it, and they are many. When you are old, and a captain tells you the law has cost him a season’s freight, ask him which plague he was spared.

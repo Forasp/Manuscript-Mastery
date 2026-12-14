@@ -1,0 +1,79 @@
+schema: 2
+id: hans-the-german-and-marfa-of-the-ice
+kind: book
+status: draft
+review: [russian-reader]
+title: "Hans the German and Marfa of the Ice: the Tales of Kontor-Hans as the Fishwives of the Torg Tell Them"
+spine: "KONTOR HANS"
+author: "Grigory Lukin, under-clerk of the governor’s office at Novgorod"
+date: { year: 1651, display: "Novgorod, 7159 (1651)" }
+
+stratum: 2
+divergence: { year: 1494, point: "The Hanseatic Kontor at Novgorod is never closed, and German merchants still winter at the Peterhof." }
+class: 3
+division: 50
+mark: LUK
+form: ""
+
+language: russian
+rewrite_of: tales-of-kontor-hans
+physical:
+  dimensions_cm: [17, 11, 1.5]
+  mass_kg: 0.2
+  binding: "slim boards covered with white birch bark, the bark lifting a little at the corners, sewn with plain linen thread, the clerk’s paper inside cut down from the governor’s office’s spoiled sheets; KONTOR HANS in black on the spine with an edition star, and the part number (1 to 19) in arabic on a small plate at the head of the spine"
+  cover: "A slim book whose boards are covered in white birch bark, papery and faintly striped with dark lenticels, curling up at the corners where it has dried. No tooling and no title on the front: only a small dark smear of fish-scale near the fore-edge, still faintly silver. KONTOR HANS lettered in black ink down the spine, with a small inked star beside it, and a little plate at the head of the spine for the part number."
+  condition: worn
+  colour: "white"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: hearth-hall
+tells: [imprint-wrong]
+
+text: |
+  In the year 7159, in the hard cold after Epiphany, I, Grigory Lukin, under-clerk of the governor’s office, was sent over the Volkhov bridge to the fish-market on the Trade Side, to settle whether the widow Praskovya’s stall had moved a hand’s breadth in the night into Akulina’s. The governor wished it settled by dinner. It was settled by dark.
+
+  I took out my measuring-cord. Praskovya would not let me use it until I had heard how things are measured on the Torg, which began, she said, with the German boy. ‘You are a clerk, so you think the Germans are clever. Sit on that barrel.’ Akulina sat on the next one, to see that I was told right.
+
+  The Germans, I said, have a book of this boy, printed at Lübeck, in which he is the cleverest man at the Peterhof. ‘The Germans print what they like,’ said Praskovya. ‘We were here.’ The boy Hans, she said, was put to sorting squirrel-skins, which is the work the Germans give to those they do not trust with sables.
+
+  Praskovya broke off here to sell a pike to a priest’s wife, and the sale took longer than the tale. A pike on the Torg is bought by the eye, the gill and the argument, in that order, and the priest’s wife was thorough in all three. When it was done Praskovya wiped her hands and said that this was how the German boy should have been taught, if the Germans knew how to buy a fish. They buy by the barrel, she said, and a barrel is a liar with a lid.
+
+  ---
+
+  ‘So Ivashko the furrier saw to it that the boy carried his sable,’ said Akulina, ‘to see how many Germans one sable would buy.’ The boy sold it three times in a day, and Ivashko stood at the church door counting purses. ‘Three,’ he said, ‘which is two more than the sable is worth,’ and bought the boy a pie for the arithmetic.
+
+  Akulina added what the tale leaves out, which is that the sable was a poor one, a winter-killed skin with the fur coming away at the tail, and that this was why Ivashko trusted it to a German boy. ‘If he lost it, he lost a bad sable. If he sold it, he had found a fool.’ I asked whether the boy was a fool. ‘He was fourteen,’ said Akulina. ‘Fourteen is both.’
+
+  Then came the great frost, and the court’s key, as long as your forearm, on the boy’s belt at the water-hole. ‘The German boy knelt at the hole,’ said Praskovya, ‘and the key went in, and Marfa saw it go, and said nothing for a whole day, which was the cleverest thing she ever did. A key at the bottom of the Volkhov is the river’s. A key in your basket is a week of German.’
+
+  So for a week the boy taught Marfa, at the ice, the German for weights and measures and short weight, each word as a Lübecker says it, and then as a Lübecker says it when he has been caught, which is the more useful. ‘She had the whole Hanse by the end of the week,’ said Akulina, ‘and he had chilblains.’
+
+  Marfa kept her German in the herring-barrels. Each word she learned she said once to the barrel, aloud, and once to the next customer, who did not understand it and paid anyway, out of respect. By the fourth day the Germans who came out of the court for salt fish had stopped speaking among themselves in front of her, and by the seventh they had stopped speaking at all. Praskovya says that is the greatest triumph a language can have: to be listened to in silence.
+
+  ---
+
+  I said that the German book has Marfa draw the key up on a herring line. ‘She drew up a key,’ said Praskovya. ‘Does the German book say which?’ For Marfa had hooked the court’s key the first morning, and on the second night a locksmith in Slavkov Street made another like it. The new one went up on the line.
+
+  ‘And it opened their church as well as the old,’ said Akulina. ‘A lock is not particular.’ The German book, I said, has their Alderman tell the new boys that nobody lends to an apprentice but the river. ‘Nobody but Marfa,’ said Praskovya, ‘and she lent him nothing. She bought.’
+
+  The locksmith in Slavkov Street was one Terenty, who did the work for forty herring and a promise of silence, and kept the one and not the other. By the next market the whole Torg knew that the court’s key had a brother. Terenty has been asked since whether the copy was as good as the first. He says a copy is never as good as the first, but that this one had the advantage of being in the right hands.
+
+  All winter the boy traded oaths over the court wall with the furriers’ lads, who gave him a fair rate and kept the best back. When the ice went out he went home with the summer ships. The German book has him come back an Alderman. ‘Perhaps a Hans came back,’ said Akulina. ‘All Germans are Hans. That one did not.’
+
+  An oath, I learned on the ice of the Torg, is not a promise but a price: so much for the saying of it, and so much more if you mean it. The furriers’ lads paid the boy in oaths for his German ones, and the boy paid them back in their own coin, which is why for one winter the best Russian curses at the Peterhof were spoken with a Lübeck accent. Akulina says some are spoken so yet. I have not heard them.
+
+  ---
+
+  Marfa sold herring to the court for twenty years at the fair weight, and had the weight told her in German, which she preferred. In her old age she told the tale of the key once too often at the court gate, and within the week St Peter’s had a new lock from Lübeck. ‘So,’ said Praskovya, ‘she cost them a lock.’
+
+  At the court gate she had her own stool, which the Germans’ doorkeeper moved aside for her every morning without being asked, as one clears a way for weather. Her scales were brass, bought at Pskov, and were tried against the court’s weights each spring by the Alderman’s clerk, who always found them true and always looked sorry. ‘She had their weights stamped on her scale-pans,’ said Praskovya, ‘in their own iron. It is not theft if they do it themselves.’
+
+  The old key went to Marfa’s granddaughter Ulita, who had her German at the ice from Marfa, and married a Lübeck skipper off the summer ships. She sells herring now on the Trave, under the Germans’ own walls, with the key of their church at Novgorod over her door. The skippers’ wives cannot think why. She does not tell them.
+
+  Akulina says that Ulita writes. A Lübeck skipper carries the letter each summer to the Torg, and a boy reads it aloud at the stall to anyone who has a copper, and it has told the Torg that the Trave is shallower than the Volkhov, the herring smaller, the weights heavier, and the Germans very nice and exactly like Germans. Praskovya says it is the best news she has ever paid for. I took down none of it, being a clerk, and was told to stop looking so disappointed.
+
+  Then Praskovya and Akulina fell to quarrelling over the stall itself, and whether a hand’s breadth could move of its own accord in a night. Akulina said the frost had heaved the boards. Praskovya said the frost knew its place, and Akulina’s feet did not. I stood between them with the cord and was told by both that it was my duty, as a servant of the governor, to find the other wrong.
+
+  Then I measured the stall and found it a hand’s breadth over, and Praskovya gave it back, she said, as Marfa gave back the key. I have entered the matter as settled, and Akulina has made her mark. I am not certain which hand’s breadth she was given. But she had the tale for it, and called that a fair weight.

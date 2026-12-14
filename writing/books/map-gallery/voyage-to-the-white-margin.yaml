@@ -1,0 +1,73 @@
+schema: 2
+id: voyage-to-the-white-margin
+kind: book
+status: draft
+title: "A Voyage to the White Margin"
+spine: "THE WHITE MARGIN"
+author: "Anonymous, a sailor of the Paper Sea"
+date: { year: null, display: "the outer reach of the world-sea, in the year of the long calm" }
+
+stratum: 1
+class: 9
+division: 70
+mark: WHI
+form: ""
+
+language: drowned-tongue
+physical:
+  dimensions_cm: [17, 11, 2.2]
+  mass_kg: 0.28
+  binding: "limp covers of tarred sailcloth sewn through the fold with sail-twine, closed by a twine loop round a bone toggle; the last gathering is of a paper so white it seems to give off light"
+  cover: "A small, flexible book in black tarred sailcloth, cracked into a fine web along the spine and closed by a loop of twine round a carved bone toggle. On the front, a ship is stitched in pale sail-twine, sailing toward a single straight horizontal line. The page edges are grey-brown and salt-stained, except at the back, where the last leaves are a bright, blank white with a thin gilt edge that seems to slide when the book is tilted."
+  condition: worn
+  colour: "tarred black"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: map-gallery
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  We left the bell-coast in the year of the long calm, nine of us in the *Patient*, to find where the world-sea ends. The old men said it does not end but fades, like a word said too often, and we wanted to see the fading.
+
+  For forty days it was the sea any sailor knows. Then the water began to pale. It did not shallow: the lead found no bottom. It lost its colour, green to grey, grey to the colour of milk, and the waves grew small and lay down. The cook dipped a bucket and brought up water so thin she could see the grain of it, and when she washed her hands they came out lettered with everything she had cooked that week.
+
+  That was where the Paper Sea began. It is made of the stuff a page is made of before anyone writes on it. It takes a mark and keeps it. Our wake stayed behind us, ruled straight by the keel, a long line of what we had done, and where the boy dropped his knife over the side there is a blot to this day.
+
+  We learned its rules in a week. The page takes what you press on it and gives it back unchanged: a footstep, a rope’s end dragged, a hand laid flat. The boy ran round the deck one morning from joy, and the whole circuit shows on the water yet, a ring of small prints, and the helmsman steered by it for a day, in the calm, to have something to steer by.
+
+  We kept the ship’s log in the old way, on slate, and found we did not need it. The sea kept it. Wherever we had changed course there was a corner in the wake, and wherever we had lain to there was a blot where the keel had rested, and the mate, who had never trusted his own hand, read our whole passage back from the stern and found it kinder than his entries.
+
+  The cook tried to bake on the Paper Sea, and her loaves came out blank. The bread rose, and was brown, and tasted of bread, but when we cut it the crumb had no pattern, none of the small holes and the grain by which a loaf is told from a stone. We ate it sitting still and in silence. It was the best bread any of us has had, and none of us could say what was in it.
+
+  We were nine, and each of us answered the white in his own way. Orrin the carpenter wrote his name on the water with one finger every morning, and read it back to himself each evening to be sure of it. The mate sang, and listened to the song lie down behind us. I counted the days on the deck-planks with a nail, and the paper kept the count and gave it back, scratched into the wake. Nobody was ill. We were all, a little, afraid of being forgotten.
+
+  ---
+
+  Out there the wind blows and there is nothing for it to blow. The stars keep on, which surprised us, and the sun goes over white and leaves no shadow. We fished and caught nothing. We sang and the songs lay on the water behind us like a ribbon. Nobody slept well. You do not, on a page that is not yours.
+
+  On the eleventh day of the white we saw the house.
+
+  It stood at the very edge, where even the paper stopped. It was not on land, for there is no land there. It stood the way a note stands in a margin: beside everything, and on nothing. It was larger than the harbour-town we came from, with more windows than we could count, and it was very old, and it was dark.
+
+  We watched it through a night. The helmsman said it was abandoned. The cook said no: you could see it was troubled, the way you can see it in a sleeper. Its rooms were not locked, she said, only closed, as a hand closes; a house shuts its doors on itself when it frets, and opens them again when it is soothed. I believed her. I had seen my mother’s house do the same the winter my father was lost.
+
+  And one window was lit. High up, on the side toward us: a small light, steady, trimmed, not a fire but a lamp, and kept. Someone was keeping it.
+
+  In the night the house made the sounds a house makes that is settling: a long breath through its many windows, a door closing somewhere high up and far off, and then quiet. The helmsman, who had said it was abandoned, went below and did not say it again. The boy asked whether we might call. The mate said that you do not call at a house where you have not been asked, and the boy said that was what he meant.
+
+  ---
+
+  We did not go nearer. The *Patient* would not answer her helm, and the paper under her went stiff as a board. So we turned, and our wake led us home, written all the way, and we followed it as you follow a line of print with your finger.
+
+  The paper let us go slowly. The wake that had been so tidy going out had to be followed back, and it did not always lie where we remembered. At the place where the boy’s knife fell the blot had spread, and we steered round it with some ceremony.
+
+  On the fourth day the milk went to grey and the grey to green, and the first wave with a crest on it came up under the *Patient* and shook her. The cook wept. The lead found bottom at last at forty fathoms, and the leadsman cried the depth in a voice we hardly knew. I have never heard a lead so welcome.
+
+  In harbour the weed on the *Patient*’s keel was found to be written over, in a close small hand, in a script none of the shipwrights could read: an account, I suppose, of everything she had dragged through the white. They scraped it off in a week. I wish now that I had asked them to leave a line.
+
+  The others are dead now, and the bell-coast is under the water. I have set this down because nobody believed it, and because a thing written can go where its writer cannot. If this book outlives me, it will go where lost things go. Perhaps that window is still lit, and someone at it will read this, and know that once, from very far off, nine sailors saw the lamp and did not need it, and were glad of it anyway.
+marginalia:
+  - hand: flett
+    after_paragraph: 12
+    text: "First winter, I read this and went and put a lamp in a window. Habit, from the light. I don’t suppose anyone was out there."

@@ -1,0 +1,40 @@
+schema: 2
+id: harvest-home-at-ellerby
+kind: book
+status: draft
+title: "An Account of the Harvest Home at Ellerby"
+spine: "HARVEST HOME AT ELLERBY"
+author: "A Curate’s Wife"
+date: { year: 1840, display: "Ellerby, Yorkshire, 1840" }
+
+stratum: 0
+class: 3
+division: 60
+mark: HAR
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [16.5, 10.5, 0.9]
+  mass_kg: 0.12
+  binding: "a lady’s pocket memorandum book in green morocco with a brass clasp, gilt edges rubbed to bare paper; the account written in a small, slanting ink hand across twenty leaves, with a pressed ear of wheat between two of them"
+  cover: "A small green morocco pocket-book, the leather rubbed pale along the edges and gone almost gold at the corners. A tarnished brass clasp, still working. No title on the cover. Tucked in at the top, between the leaves, the bristling tip of a dried ear of wheat, its whiskers sticking out like a bookmark."
+  condition: worn
+  colour: "bottle green"
+
+length: fragment
+yield: { read: 1, shelve: 1 }
+teaches: [hearth-hall:festival-table]
+teaches_at: { "hearth-hall:festival-table": 3 }
+puzzles: [hearth-hall.festival-table]
+room: hearth-hall
+tells: [imprint-checks]
+
+text: |
+  *The Harvest Home at Ellerby, as I saw it my first September in the parish.*
+
+  The last sheaf was cut on the Thursday, by the youngest of the reapers, a girl of nine, who was lifted up with it for the whole field to cheer. They call it the mell, and the supper after, the mell supper.
+
+  It was laid in Mr Harland’s barn, on boards and trestles, and the order of it is old and fixed. The loaf goes at the head of the table: the great loaf, baked from the first of the new corn, before the master’s chair. He cuts it, and no one else. The mell sheaf stands behind him, dressed in ribbons.
+
+  Then they sang: a long song with a chorus about the last load home. I could not catch the words, and was told, kindly, that I was not meant to.

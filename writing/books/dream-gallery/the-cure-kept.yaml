@@ -1,0 +1,78 @@
+schema: 2
+id: the-cure-kept
+kind: book
+status: draft
+title: "The Cure Kept: Three Weeks at Carlsbad, Set Down by a Melancholy Magistrate of Breslau"
+title_original: "Die gehaltene Kur"
+spine: "CARLSBAD"
+author: "Gottlob Reimann, magistrate of Breslau"
+date: { year: 1766, display: "Breslau, 1766" }
+
+stratum: 0
+class: 1
+division: 80
+mark: REI
+form: ""
+
+language: german
+physical:
+  dimensions_cm: [17, 10.5, 1.8]
+  mass_kg: 0.22
+  binding: "four small octavos in red-brown speckled calf, the boards a little warped by spa steam, sewn on three bands; CARLSBAD in gilt on the spine with an edition star, and the part numeral in roman on a small plate at the head of the spine"
+  cover: "A small octavo in red-brown calf sprinkled with darker speckles, the boards bowed very slightly outward, as if the book had spent a summer in a steamy room and never quite forgiven it. Three raised bands across the spine, and between the first two, in gilt a little rubbed: CARLSBAD, with a small gilt star beside it. The front board is plain but for a pale ring where a wet cup once stood on it."
+  condition: worn
+  colour: "red-brown"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+rewrite_of: a-course-of-the-waters-at-carlsbad
+room: dream-gallery
+tells: [imprint-checks]
+
+text: |
+  *Day one.* Arrived down the bad road into the narrow valley, and took a lodging that looks into the lodging opposite, where a gentleman in a nightcap looks back. Bought Dr Hockauf’s little book at the bookseller’s by the bridge. My physician in Breslau says my spirits are low from the bile. My wife says from the bench. I have come to find out which.
+
+  *Day two.* First cup at the Sprudel at six, standing. Dr Hockauf has given me the Sprudel and five cups, rising by one a day to twelve. My cup is tin-glaze with a lid, and I have had a small pair of scales painted on it, which the spring-girl looked at a long time before she filled it on her pole. The musicians played. I did not dance. Nobody asked me.
+
+  *Day three.* Six cups. The Sprudel stinks, and I am told this is the sign of its virtue. The spring-girl who fills mine, a long-armed creature of perhaps sixteen, calls the visitors by their complaints and not their names; I am the Melancholy, and the gentleman in the nightcap is the Stone. I did not mind it. It is the first time in a year that anyone has addressed me without a title.
+
+  *Day four.* Walked toward the Hirschensprung as far as the second bench and back. Passed the benches by the Mühlbrunn, where the visitors who are not being cured sit and talk and laugh. The book forbids them. I went by on the far side of the path, as a man goes past a tavern in his own parish.
+
+  *Day five.* Frau Pachmann, who keeps the lodging, brought my hot water at half past five and asked whether I had slept. I said not much. She said that was very good, in the first week, and a sign the water was working, which is how everything is a sign here. The Hirschensprung is named for a stag that leapt a gorge to escape the hounds, and a man at the bridge sells the story for a groschen. He need not have troubled; the gorge is enough.
+
+  ---
+
+  *Day six.* Boiled beef. The confectioners on the Wiese set out their windows at the hour one walks past, exactly as the book warns. I stood a quarter of an hour before a sugar swan, and did not buy it. This was the most interesting thing to happen to me since Breslau, and I am ashamed to set it down.
+
+  *Day eight.* Eleven cups, as written, and then the Wiese, and then the second bench, where I sat with my hands on my knees and watched the visitors go by in their cure-coats, a procession of the bilious, the stoned, the gouty and the sad. None of us looked at one another. It is the rule of every spa, I think, that the sick may pretend the others are well. I wrote to my wife that I am doing everything required and that the doctor is pleased.
+
+  *Day nine.* Twelve cups. Walked to the second bench and back, slowly, as instructed, and did not arrive anywhere, as instructed. Ate boiled beef. Did not dance. Did not sleep in the afternoon. I am the most obedient patient in Bohemia, and the saddest. Dr Hockauf is delighted with me.
+
+  *Day ten.* Twelve cups again, and no more to be added; the doctor says that the ceiling is reached and the cure now consists in keeping to it. I find I miss the rising, which at least was a direction. A letter from my wife, who writes that the court-house is quiet, and that the clerk has been put upon a fine by the Bürgermeister for a quarrel I do not wish to hear of. She says Breslau is much as I left it. I read this three times and could not say why it tired me.
+
+  *Day twelve.* The second week is duller than the first. The book says visitors complain of dullness in the first week. I asked the doctor what they complain of in the second. He said that in the second week a patient who keeps the hours does not complain. I have stopped complaining. The weight is where it was, on the chest, every morning, like a docket nobody will take off my desk.
+
+  *Day thirteen.* The cure has a language of its own, spoken at the springs between six and eight. It consists of how many cups, and which spring, and how the night was, and what one has been permitted to eat. I have learned it as I learned the Silesian forms, and speak it well, and say nothing in it. A stout gentleman spoke to me in it today, and I answered in it, and we both went away satisfied that we had met.
+
+  ---
+
+  *Day fourteen.* I do not know when it began. A year ago, perhaps, when the cases stopped being comic to me, though they were the same cases. My clerk makes his jokes and I see that they are jokes, and do not laugh. That is the whole of the complaint. I have not told the doctor so plainly. It is not in his book.
+
+  *Day fifteen.* Wrote a long letter to my wife, and tore it up, and wrote a short one, which said that the weather is mild and the beef is boiled. A small boy with a hoop rolled it into my shins on the Wiese and begged my pardon in four languages, which is the Carlsbad accomplishment. I gave him a kreuzer, and he ran off as if he had been paid to hurt me. It was the nearest I have come to an adventure.
+
+  *Day sixteen.* Rain from the Erzgebirge, the walk impossible. The only roof between the Sprudel and the second bench is the one over the gossip benches at the Mühlbrunn, so I sat under it, for the rain. A widow from Leipzig, a captain of hussars on half-pay and a Viennese pastry-cook’s wife were debating whether Dr Hockauf ever drinks his own water.
+
+  *Day seventeen.* No rain. Sat there again, on purpose. The captain told of a magistrate in Pressburg who fined a goose for obstruction and then had to feed it, the goose being in the court’s custody until the fine was paid. I laughed. It came out of me like a cork, and the whole bench turned. The widow said, there, that is the bile going.
+
+  *Day eighteen.* Back under the roof of the Mühlbrunn, in sun this time, and no excuse. The widow had brought a bag of cherries from Eger and passed it round without asking whose they were, and I took one, which is the first thing I have taken from a stranger since my mother’s funeral. The captain said the stone goes in the pocket. I said it goes in the court records. We are, I think, to be friends in the way people are at spas, which is entirely, and for three weeks.
+
+  ---
+
+  *Day nineteen.* I keep the cure entire, every cup, every walk, the beef, the early bed. I have only added the bench. I sleep at night now, which I had not done since the spring before last. Dr Hockauf saw me sitting at the Mühlbrunn this morning and frowned, and wrote something down. I do not think it was in my favour.
+
+  *Day twenty.* The doctor asked, with the air of a man asking a prisoner about the food, whether I had kept from the benches, as his book advises. I said that I had kept to the benches. He wrote that down too. He says that in the third week the water takes its effect on the whole constitution, and that a patient who attributes his improvement to a cherry should keep it to himself. I have kept it to myself until now.
+
+  *Day twenty-one.* My last cup. The doctor is very pleased: the third week, as he said it would be, and the water. I did not correct him. He offered me the salts in their paper packets for Breslau. I declined. The water does not travel, he says, and he is right. The gossips say he sits on the bench himself in September. I do not believe it. It would be too much like justice.
+
+  *Breslau, after.* To any patient who reads this: drink what you are told, walk where you are told, eat the beef. Then go and sit among people who talk, and let them. I have had a bench put outside the court-house door. The clerks sit there at noon. Twice this month I have heard them laughing, once at me, and I did not mind.

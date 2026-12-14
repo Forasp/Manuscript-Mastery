@@ -1,0 +1,66 @@
+schema: 2
+id: notes-on-hydraulic-lifts
+kind: book
+status: draft
+title: "Notes on Hydraulic Lifts, for the Engineers of Hotels and Warehouses"
+spine: "LIFTS"
+author: "Thomas Bulmer, lift engineer, of Southwark"
+date: { year: 1889, display: "London, 1889" }
+
+stratum: 0
+class: 6
+division: 65
+mark: BUL
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [15, 9.5, 1.2]
+  mass_kg: 0.12
+  binding: "a pocket book in limp ox-blood cloth with rounded corners; thin squared paper with diagrams in black of a ram, a cylinder and a car; LIFTS in gilt on the spine, and the part numeral in roman on a small plate at the head of the spine"
+  cover: "Limp ox-blood cloth, soft as a glove, with rounded corners worn pale and a faint dark ring on the front where something wet once stood on it. The cloth is creased across the middle from being carried bent in a back pocket. No title on the front. LIFTS in small gilt capitals on the spine, and a small plate at its head."
+  condition: worn
+  colour: "ox-blood"
+
+length: excerpt
+effects: []
+yield: { read: 2, shelve: 1 }
+room: automaton-workshop
+tells: [imprint-checks]
+
+text: |
+  *Notes on Hydraulic Lifts, by Thomas Bulmer of Southwark, who has fitted and mended them in the hotels of the Strand and the river warehouses since the high-pressure mains were laid.* These notes are for the young men I train. They are not a manual. Manuals are written by firms, and firms are optimists.
+
+  The car goes up because water pushes a ram under it, and comes down because the water is let out. That is the whole lift. Everything else is to stop it doing either when nobody asked. Teach the boy that, and that the rope is not a handrail, and you may leave him in charge.
+
+  *Of the ram.* It is a long column of iron, turned true, standing in a cylinder that goes down into a well bored as deep as the lift rises. The water comes from the company’s mains at seven hundred pounds to the inch, which is enough to lift a car full of commercial gentlemen and their samples without any of them noticing.
+
+  *Of the well.* The well that holds the cylinder is lined with iron pipe, and at the bottom of it is a plate you will never see again once the lift is in. Men who build lifts on made ground in Southwark have found the bore filling with river water and clay faster than the borers could drive the pipe. Look to the foundation of the building before you look to the car, and ask the clerk of works what was there before. If he says a tannery, take your time.
+
+  ---
+
+  *Of the rope and the valve.* The rope runs from top to bottom of the shaft, through the car. The boy pulls it down to go up and up to go down, which every new boy gets wrong on his first morning and never again. The rope works the valve in the basement. A snatched rope makes a jolt, and a jolt makes a complaint.
+
+  *Of the gates.* Every floor has a gate, and every gate has a catch that will not let the car move while it is open. The boys defeat the catch with a bit of folded cardboard in their second week, and you must look for the cardboard every Monday. A gate left open on a floor with no car at it is a hole in the building with somebody’s foot beside it. I have never forgiven a boy for it, and have never needed to, since I dismiss him.
+
+  *Of the glands.* Where the ram goes into the cylinder it passes through a gland packed with hemp and tallow, and the gland weeps. A little weeping is a healthy gland. A puddle is a gland that wants you. Repack it on a Sunday morning when the warehouse is shut and the hotel is at church, and bring a sack to kneel on.
+
+  *Of the cushion.* At the top and the bottom of the rise the car is made to arrive gently, by a short piston that enters a narrow pocket and must push the water out round its sides. A lift without its cushion arrives like a dropped trunk. Test it by riding up with a full glass of water on the floor of the car, and if the glass spills, tell the firm, and tell it again, for the firm will not believe you the first time.
+
+  *Of the safety catch and the boy.* The catch grips the guides if the car ever runs too fast, and you will test it every quarter whatever the manager says. The boy must never put his head out of the gate, never carry more than the plate says, and never let a guest work the rope to show his lady how it is done.
+
+  *Of the boy’s wages.* A lift-boy of fourteen has seven shillings a week and his dinner, and is blamed for every complaint in the hotel. He is also the only person in the building who can tell, from the feel of the car, that something has changed. Ask him every morning how she went. If he says ‘fine’, ask again; if he says ‘she went queer on the second’, put down your tea and go down.
+
+  *Of the warehouse lift.* The river warehouses want no gate-boy and no carpet, and the hoist that serves them is a platform on a ram, worked by a chain from whatever floor you are standing on. It lifts a ton of tea or a ton of hides, and the difference is the smell. The men who work it never ride in it, because it has no sides, and they are quite right. I have been asked three times to fit sides, and each time I did, and each time the men took them off.
+
+  ---
+
+  *Of the lady who would not get in.* At a new hotel by the river, a lady looked into the car and said she would not trust her life to a cupboard full of water. I said that was very reasonable, and walked up the five floors beside her, explaining the ram. At the top she thanked me, and said she understood it perfectly now, and would walk down.
+
+  *Of the surveyor.* The insurance company sends a young man in a bowler hat every year, and he looks at the catch and writes in a book. He is not a fool, and the boy should be told so. Show him the glands, the guides and the rope, and say nothing about the ram; if he asks, answer, and if he does not, be quiet. A surveyor who is shown too much grows suspicious, and one who is shown too little writes ‘satisfactory’ and goes to his luncheon.
+
+  *Of the commercial gentleman and his samples.* A traveller in cutlery got into a hotel car with three sample-cases and said he was a very light man, which I was prepared to believe of the man and not of the cases. The plate said six hundredweight, and I put his luggage in a second trip. He called me an obstructive fellow in the hall, and tipped the boy a shilling the next morning, which I took as the apology. That is as much thanks as the trade provides.
+
+  *Of the night the mains went down.* A main burst under the Strand one winter night, and the pressure fell. At the hotel where I was, three cars were up in the shafts. Water runs out of a ram by its own weight, so I let each car down in turn by the valve, slowly, to the hall. Nobody was left between floors, and nobody was hurt.
+
+  The guests walked up to bed by the stairs, which some of them had not done in years, and were very cross, and slept soundly. In the morning the pressure came back and the lifts went up as if nothing had happened, which to a lift nothing had. Remember that. The lift does not mind. The guests mind. You are there for the guests.

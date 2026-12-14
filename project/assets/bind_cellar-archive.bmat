@@ -1,0 +1,31 @@
+{
+ "bmat": 1,
+ "base_color": [
+  1,
+  1,
+  1
+ ],
+ "base_maps": [
+  "bind_cellar-archive_00.jpg",
+  "bind_cellar-archive_01.jpg",
+  "bind_cellar-archive_02.jpg",
+  "bind_cellar-archive_03.jpg",
+  "bind_cellar-archive_04.jpg",
+  "bind_cellar-archive_05.jpg",
+  "bind_cellar-archive_06.jpg"
+ ],
+ "atlas": [
+  4,
+  2
+ ],
+ "atlas_pad": 4,
+ "regions": [
+  "bind_bands",
+  "bind_numerals"
+ ],
+ "wrap": "clamp",
+ "metallic": 0.0,
+ "roughness": 0.729,
+ "sheen": 0.526,
+ "sheen_tint": 0.543
+}

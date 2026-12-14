@@ -1,0 +1,197 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_Bookcase_MapGallery_1_Oversize_Back",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.529038,
+        0.7375,
+        0.016
+      ],
+      "pos": [
+        0.0,
+        1.5775,
+        -0.016
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_MapGallery_1_Oversize_Plinth",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.529038,
+        0.42,
+        0.52771
+      ],
+      "pos": [
+        0.0,
+        0.42,
+        -0.52771
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_MapGallery_1_Oversize_Shelf0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.529038,
+        0.0125,
+        0.475154
+      ],
+      "pos": [
+        0.0,
+        0.8525,
+        -0.495154
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_MapGallery_1_Oversize_Shelf1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.529038,
+        0.0125,
+        0.475154
+      ],
+      "pos": [
+        0.0,
+        1.32,
+        -0.495154
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_MapGallery_1_Oversize_Shelf2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.529038,
+        0.0125,
+        0.475154
+      ],
+      "pos": [
+        0.0,
+        1.7875,
+        -0.495154
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_MapGallery_1_Oversize_Shelf3",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.529038,
+        0.0125,
+        0.475154
+      ],
+      "pos": [
+        0.0,
+        2.0575,
+        -0.495154
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_MapGallery_1_Oversize_SideL",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.081257,
+        1.2,
+        0.508832
+      ],
+      "pos": [
+        0.610295,
+        1.2,
+        -0.508832
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_MapGallery_1_Oversize_SideR",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.081257,
+        1.2,
+        0.508704
+      ],
+      "pos": [
+        -0.610295,
+        1.2,
+        -0.508704
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_MapGallery_1_Oversize_Top",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.529038,
+        0.0425,
+        0.494624
+      ],
+      "pos": [
+        0.0,
+        2.3575,
+        -0.494624
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

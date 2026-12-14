@@ -1,0 +1,78 @@
+schema: 2
+id: the-diaries-of-the-astronomers-of-babylon-2
+kind: book
+status: draft
+review: [assyrian-reader]
+title: "The Diaries of the Astronomers of Babylon, Part II: Year 121"
+spine: "BABYLON"
+author: "the astronomers of the Esagil, Babylon"
+date: { year: -190, display: "Babylon, year 121 of the Seleucid era (191/190 BCE)" }
+
+stratum: 0
+class: 9
+division: 45
+mark: BAB
+form: t
+
+language: akkadian
+physical:
+  dimensions_cm: [8, 13, 2.5]
+  mass_kg: 0.25
+  binding: "none: four oblong tablets of fine brown clay, one to each quarter of the year, written very small in Late Babylonian on both faces and turned along the bottom edge, the months divided by ruled lines; kept in a palm-fibre basket with a clay tag reading BABYLON; this year’s clay a shade darker than the last, with a scribe’s thumb-print dried into one corner; the volume numeral (II.1 to II.20) pressed small in the colophon at the foot of each tablet"
+  cover: "An oblong tablet of brown clay, a little darker than its fellows, the face ruled into bands of tiny close wedge-marks that run over the bottom edge and down the back. In one upper corner the clay keeps a clear thumb-print, pressed in while it was soft and left there. A clay tag from its palm-fibre basket reads BABYLON; a small numeral sits apart at the foot."
+  condition: sound
+  colour: "brown"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-diaries-of-the-astronomers-of-babylon, index: 2, of: 4 }
+room: tablet-vault
+tells: [imprint-checks]
+
+text: |
+  *Year 121, on the roof of the Esagil.* **Nisannu.** Night of the 2nd, the moon stood four cubits above the bright star of the Bull’s jaw. Rain on the 9th. A shekel of silver bought barley, one kur; dates, one kur and two seahs; mustard, three seahs; cress, four; sesame, one seah and three qa. The officer of the king mustered men of Babylon, and horsemen went out by the Euphrates road to the west.
+
+  **Nisannu, the last days.** The governor made the offering for the life of the king, as at every month’s end, and the street before the Esagil was full of porters and carts from the early morning. Clouds on the 24th and the 25th; I did not watch. A boy of the temple school dropped his tablet in the Euphrates canal, and was beaten, and wrote it again from memory, better.
+
+  **Ayyaru.** The barley harvest was good on the temple fields and thin on the high ones. Night of the 15th, the moon full, it stood two cubits behind the Scorpion’s breast. Jupiter in the Lion. The river reached its height on the 20th, a cubit lower than last year’s, and the old men of the temple were pleased to be right.
+
+  **Simanu.** Night of the 9th, the moon was a cubit above the bright star of the Furrow. Mist. That month I heard: in Nisannu the king’s troops fought the Romans at the narrow pass by the hot springs, in the land of the Ionians, and the king’s troops were routed, and the king went back across the sea to Ephesus with few.
+
+  **Simanu, the last days.** Heat came early. The sesame was sown along the King’s Canal, and the people of the canal-side hamlets came into the city to buy seed and went away with advice. The men who left in Nisannu with the officer of the king have sent no word. A shekel of silver bought barley, one kur less four seahs; dates, one kur and two seahs; cress, four seahs.
+
+  ---
+
+  **Du’uzu.** Heat. The south wind on the 3rd and the 4th; dust; nothing seen. The news of the pass was spoken of at the gate of the Esagil all month, by people who had not been there, in detail. Offerings were made for the life of the king. Barley rose to four seahs short of a kur for the shekel. The river went down a cubit.
+
+  **Abu.** Night of the 3rd, first part of the night, the moon stood two cubits behind Venus, both very bright, so that the brickmakers coming home from the pits stopped in the street to look. The date harvest began, and was large. Dates fell to one kur and four seahs for the shekel. Sesame unchanged.
+
+  **Abu, the second part.** The date harvest was so large that the gardeners of the temple hired boys from the city to climb, and paid them in dates. A boy fell from a palm at the third hour and was not hurt, and was proud of it, and fell from another. The assembly of the Esagil met on the matter of the king’s silver, and put it off to the next month, which is what an assembly is for.
+
+  **Ululu.** Mercury appeared in the west on the 6th, in front of the Furrow. Clouds on the 12th and the 13th; I did not watch. Sesame was cut along the King’s Canal. The river went down four fingers. That month I heard: the king is at Ephesus, and has sent to every land for troops, ours with the rest.
+
+  **Ululu, the last days.** The sesame was cut along the King’s Canal and carted to the temple presses. The river went down another cubit, and the ferry at the Ishtar quay ran slowly, and was shut at dusk. Dates, one kur and four seahs for the shekel; cress, three seahs; mustard, two seahs and four qa. Men of the city who have gone to the muster-field at the south gate were seen drilling, badly, in the dust.
+
+  ---
+
+  **Tashritu.** Night of the 15th, last part of the night, the moon stood a cubit in front of the Bristle. The first rain on the 20th, and thunder in the north. Barley, four seahs short of a kur; dates, one kur and three seahs; mustard, two seahs and three qa; cress, four seahs; sesame, one seah and two qa. The canal of the potters was cleared of silt by the men of the temple.
+
+  **Arahsamnu.** Night of the 5th, Saturn stood far in front of the horn of the Goat-fish. Rain on the 8th and the 9th. Ploughing on the temple fields. That month I heard: the king’s ships fought the ships of the Romans at sea, off the land of the Ionians, and were beaten, and went into harbour.
+
+  **Arahsamnu, the last days.** The ploughing went on in the cold. The oxen of the temple fields were counted, and two were sent to the king’s officer for the army’s wagons, and the temple asked for them back at the end of the war. The officer wrote that he would see to it. The men of the city said that the war would be over in a month, as they had said in Ululu.
+
+  **Kislimu.** Cold. Rain on the 2nd. Night of the 15th, the moon full, two cubits in front of the rear star of the Twins’ head; I watched it from the roof under a blanket, and the boy brought coals. The general of Babylonia sent archers west, and barley was taken for them at the king’s price, so that barley rose in the market.
+
+  **Kislimu, the last days.** The first ice of the year on the water-jar in the court of the Esagil, in the morning, thin as a fingernail, and the boy broke it and drank it for a joke. The wind was from the north, and smoke from the potters’ kilns lay along the canal and did not rise. Barley, three seahs short of a kur; dates, one kur and one seah; sesame, one seah and two qa. The people of the lanes burned their reed mats.
+
+  ---
+
+  **Tebetu.** Frost. Night of the 21st, the moon passed a cubit and a half below Jupiter. The river rose half a cubit. A wolf was seen at Borsippa, the people of Borsippa say, and nobody at Babylon believes them. That month I heard: the Rhodians, an island people off the land of the Ionians, have joined the Romans with their ships.
+
+  **Tebetu, the last days.** A caravan from the west by the Euphrates road reached the city, with wool, and brought no news and a great many questions. The merchants were asked for the road, for the weather in Syria, and for the king, and answered that they had been looking at their mules. The wives of the horsemen came to the Esagil with a small offering of barley, and gave it, and went away.
+
+  **Shabatu.** Barley in the ear. Rain on the 3rd, the 4th and the 15th. Night of the 18th, Mars stood four cubits in front of the Bristle. A shekel bought barley, three seahs short of a kur; dates, one kur and two seahs; mustard, two seahs; cress, three; sesame, one seah. The river rose a cubit.
+
+  **Addaru.** Night of the 12th, the moon stood four cubits behind the bright star of the Lion’s breast; clear. The river high at the quay. The horsemen who went west in Nisannu have not come back, and their wives came to the gate to ask for news, and there was none. That month I heard: the king has gathered a great army at Sardis.
+
+  **Addaru, the last days.** The barley stood high in the temple fields, and the first flowers of the almond were out along the canal, and the river was high at the quay. Clouds on the 20th and the 21st; I did not watch. I have copied the year’s tablet fair for the archive of the house, and found two slips of my own in it, which I have left, since the record should show that a man made it.

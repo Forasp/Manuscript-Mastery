@@ -1,0 +1,71 @@
+schema: 2
+id: the-grinders-prescriptions
+kind: book
+status: draft
+title: "Prescriptions for the Grinding of Lenses"
+title_original: "Voorschriften tot het slijpen van glazen"
+spine: "VOORSCHRIFTEN · DOESBURG"
+author: "Willem Doesburg, lens-grinder"
+date: { year: 1679, display: "Delft, 1679" }
+
+stratum: 0
+class: 6
+division: 50
+mark: DOE
+form: ""
+
+language: dutch
+physical:
+  dimensions_cm: [20, 15.5, 2]
+  mass_kg: 0.4
+  binding: "a manuscript book in a limp vellum wrapper with a fore-edge flap, closed by a leather thong; laid paper written in a plain brown hand, with pen diagrams of curves drawn with compasses, the prick of the compass point still showing at the centre of each"
+  cover: "Limp vellum gone grey-cream, with a flap folded over the fore-edge and tied with a dark leather thong. On the front, drawn in brown ink with compasses, three nested arcs of different depths, each marked with a small number, and beneath them an eye drawn in profile looking up at them. Fine grey grit has dried into the creases of the vellum, and the lower edge is stained pale grey with old grinding-slurry."
+  condition: worn
+  colour: "grey-cream"
+
+length: excerpt
+effects:
+  - kind: boon
+    id: grants
+    trigger: read_complete
+    params: { ability: recipe-stratum-lens }
+    note: "Doesburg’s fourth prescription: a blank, the lap, and the spirit for glass. A lens that sees where a thing is from."
+yield: { read: 3, shelve: 1 }
+teaches: [recipe:stratum-lens]
+teaches_at: { "recipe:stratum-lens": 8 }
+puzzles: [lens-room.grind]
+room: lens-room
+tells: [imprint-checks]
+
+text: |
+  # Prescriptions for the Grinding of Lenses
+
+  *Set down by Willem Doesburg, glass-grinder, on the Oude Delft by the Old Church, for Pieter, my apprentice, who grinds well and too fast, and who will read this when I am not by to shout at him. Delft, the year 1679.*
+
+  A lens is a prescription, Pieter, like a physician’s: so much curve for so much fault, and the glass to be taken as directed. A physician may hide a bad prescription in Latin. We cannot. Whatever is wrong with a glass, the customer sees it at once, and blames us, and is right to.
+
+  ---
+
+  **The First Prescription: for old eyes.** A blank of good white glass, round on both faces. Rough it on the iron dish with wet sand, then with emery, the dish turned under the hand and never the hand under the dish. Polish it on pitch. The curve for a man of fifty is the shallow one, the first arc on my cover; for a man of seventy, the second. A woman of seventy will tell you which she wants, and she will be right.
+
+  **The Second: for a burning-glass.** Deeper, and larger. Grind it in the yard, not in the shop. I have lost a curtain to one already, and a cat its whiskers.
+
+  **The Third: for the prospect-glass.** Two glasses in a tube, as every grinder in the Republic has made since the Middelburg men first showed one. I need not teach you this. The draper on the Hippolytusbuurt grinds little beads of glass to look at fleas through, and will not tell anyone how. I have no wish to look at fleas.
+
+  ---
+
+  **The Fourth Prescription, which is my own.** There is a trade in this town, and you know it, of passing one country’s goods for another’s. Our own blue dishes go out of Delft as China ware, at China prices. Haarlem linen is sold in Leiden as Holland’s finest, and in Haarlem the other way about. A merchant asked me once for a glass that could not be fooled. It took me four winters. Here it is.
+
+  Take one blank, the clearest you have, without a seed or a streak in it. Set it on the lap. Grind it to the curve that shows a thing’s true country, which is the third arc on my cover. It looks wrong. It is not. Do not hurry the last of the grinding. Then, before it leaves the lap and not after, wash it in the spirit for glass. The English apothecaries distil it from pressed flowers and salt; it has no smell at all, and I buy it by the pint from a London man who will not say what else it is for. A glass not perfectly clean shows a man what he hopes. Cleaned with the spirit, it shows him what is so.
+
+  One blank. The lap. The spirit to clean it. Nothing else, and no hurry.
+
+  Look through it at one of our dishes and the dish is Delft, however blue. Look at a China dish and it is China. Look at a letter and you will know the town it was written in, whatever the heading says.
+
+  ---
+
+  I have not sold one, Pieter. A merchant who wants such a glass does not need it, and a merchant who needs it does not want it. Keep it in the drawer and show it to nobody but those who ask the right way.
+marginalia:
+  - hand: green
+    after_paragraph: 9
+    text: "Blanks from the top drawer of the lens store. The bottom drawer’s are seeded with bubbles, and no curve mends that."

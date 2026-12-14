@@ -1,0 +1,48 @@
+schema: 2
+id: flett-letters-5
+kind: book
+status: draft
+review: [orcadian-reader]
+title: "Letters to the Keeper Who Writes in Green, V"
+spine: "0 · 9.47 · FLE · v.5"
+author: "Morgan Flett, the Eleventh Keeper"
+date: { year: null, display: "the Margin, house-year 49 of the Eleventh Keeping" }
+
+stratum: 0
+class: 9
+division: 47
+mark: FLE
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [23, 15, 0.3]
+  mass_kg: 0.02
+  binding: "none: two offcuts of Bindery endpaper, marbled red and slate on one side and written on the plain side, folded once; kept in a wrapper of faded blue sugar paper; the house’s open-hand watermark in the lower margin"
+  cover: "A wrapper of faded blue sugar paper with a pencilled label in a small upright hand: 0 · 9.47 · FLE · v.5. Inside, two sheets marbled on the back in combed red and slate swirls, plain cream on the front and written in soft pencil. A thin dried line of paste along one edge, where the sheet once lay on a pasting board."
+  condition: sound
+  colour: "faded blue, marbled red"
+
+length: fragment
+drop_cap: false
+yield: { read: 2, shelve: 1 }
+clues: [C-18]
+puzzles: [chronicle-stacks.the-cage, chronicle-stacks.letters-in-order]
+set: { id: flett-letters, index: 5, of: 6 }
+room: chronicle-stacks
+whole: true
+tells: [imprint-checks]
+
+text: |
+  House-year 49. Wind none. Bindery, the press wound down for the night.
+
+  Dear green,
+
+  *Some things want their damage. Some don’t. You’ll know which, when it’s yours to say.*
+
+  I have mended some hundreds of books in Wen’s way and left perhaps a dozen as they were, and I have never once been sure. Except now. There is one thing I would not mend if the press could do it, and it is that I don’t know your name, or your world, or when you were here. I have grown used to the shape of not knowing. It is the shape of most of the good years I’ve had.
+
+  Five years ago I counted the registers against the keepers they speak of, and there are more of us than there are books. I think about that at night. I think about where you fall in it.
+
+  Yours,
+  M.F.

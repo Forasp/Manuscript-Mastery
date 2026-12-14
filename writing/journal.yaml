@@ -1,0 +1,484 @@
+schema: 1
+rooms:
+  vestibule:
+    details:
+      - "The entrance hall. The outer doors are barred, and beyond them is only the pale expanse."
+      - "Books in drifts, catalogue cards everywhere, the Register case open and empty. The Book Drop’s slot is in the west wall."
+      - "The Reading Room doors, north, are locked by something in the shelving. A brass plate on them."
+    entries:
+      - fact: order:call-number
+        read: "A spine label reads stratum, class and division, the author’s three letters, then the size."
+      - fact: order:classes
+        read: "Ten classes. Find the subject, and the class follows. Class 0 is the house’s own records."
+      - fact: order:shelving-rules
+        read: "Room by class, bay by stratum, slot by division and author’s letters. Folios, scrolls and tablets to the big shelves."
+      - fact: order:volume-order
+        read: "Volumes of a set stand in number order, side by side. A gap in the run is a missing volume."
+      - fact: order:house-works-stratum-0
+        read: "The open hand in the lower margin marks a house book: Stratum 0, however strange it looks."
+      - fact: order:tell-attested
+        read: "Dates and places that check out: Attested, Stratum 0."
+      - fact: order:tell-legendary
+        read: "Gilt that swims in candlelight, letters from no real tongue: Legendary, Stratum I."
+      - fact: order:tell-divergent
+        read: "A date, city or ruler that’s nearly right: Divergent, Stratum II. They sort by divergence year, earliest first."
+      - fact: order:tell-severed
+        read: "Burns, won’t lift, or keeps coming back: Severed. Leave it for its Closed Stack. It never counts for or against a room."
+      - fact: curse:restless-rests-when-shelved
+        read: "A restless book settles once it’s home. Shelve it true and its trouble stops."
+      - fact: vestibule:primer-opens-reading-room
+        read: "The letter: the little primer in its place, the hall a quarter put right, and the Reading Room opens."
+      - fact: vestibule:registers-in-order
+        read: "Eleven registers survive. They stand in number order in the case."
+      - fact: vestibule:seventh-is-blank
+        read: "Six registers stand before the Eighth, not seven. A blank book belongs in the gap."
+      - fact: place:register-of-keepers-seventh
+        read: "The blank book in the Drop’s hopper is the Seventh’s register."
+      - fact: vestibule:ledger-wakes-drop
+        read: "The Drop’s ledger belongs on its shelf. The Drop sulks without it."
+      - fact: returns:register-lock
+        read: "Every register in the case first; then mine, laid flat in the slot of the Returns door."
+      - fact: curse:possesses-let-go
+        read: "A Lodestone book lets go if I mean it: hold the drop a moment, whatever it’s doing."
+
+  reading-room:
+    details:
+      - "A long room of two storeys, a gallery on three sides. The library ladder’s upper rungs are gone."
+      - "The great lectern’s case is locked on three word-wheels. Six lamps, all cold. The Fifth Keeper’s portrait over the fireplace."
+      - "Two books sit up on the gallery’s top shelf. Past the far door, a pitch-dark passage."
+    entries:
+      - fact: order:tell-projected
+        read: "Materials not yet invented, text that won’t hold still between readings: Projected, Stratum III."
+      - fact: curse:darkens-shelve
+        read: "The Night Sonnets dim the room while they’re held open. Shelving them ends it."
+      - fact: reading-room:lamp-ends-reader-stays
+        read: "“For the reader who knows how the lamp ends.” The Qasida’s last words: the reader stays."
+      - fact: reading-room:kindle-lights-lamps
+        read: "Kindle lights a wick by looking at it properly. Six lamps in this room."
+      - fact: reading-room:beckon-calls-to-hand
+        read: "The falconer’s word calls a thing to the hand. Good for what’s out of reach."
+      - fact: reading-room:desk-faces-window
+        read: "A reading desk should face the window, the Fifth Keeper said."
+      - fact: reading-room:passage-to-bindery
+        read: "The passage past the far door wants its own lamps lit. The Bindery is at its end."
+      - fact: spell:kindle
+        read: "Light, set against flame: the Fifth Keeper’s lamp-working."
+      - fact: spell:beckon
+        read: "Draw, set against book: the falconer’s calling word."
+
+  bindery:
+    details:
+      - "Wen’s bindery: a low, beamed workroom smelling of paste and old leather. The standing press is the station."
+      - "Her board by the press, in a brush hand. Her satchel hangs torn on a peg by the door."
+      - "Signatures pulled off the drying lines, thread drawers out and tangled, the press wound shut on nothing."
+    entries:
+      - fact: curse:flees-strap
+        read: "A book that runs can be strapped shut. The Bindery makes straps."
+      - fact: spell:mend
+        read: "Join, set against thread: Wen’s mending without the press."
+      - fact: recipe:mended-book
+        read: "Torn book, a length of thread, a measure of paste on the platen. Wind it down."
+      - fact: recipe:book-strap
+        read: "A strap at the press: a leather offcut and a length of thread."
+      - fact: bindery:torn-books-mend-here
+        read: "Torn books go to the press. Mend first; read and shelve after."
+      - fact: bindery:satchel-mends
+        read: "Wen’s satchel by the door mends at the press: thread, paste and a leather patch. It holds more than it ought."
+      - fact: bindery:service-hatch
+        read: "The service manual: a hatch behind the main press."
+      - fact: bindery:five-threads-run
+        read: "The Five Threads: five volumes, on the Fourth Keeper’s own shelf, in order."
+
+  long-stair:
+    details:
+      - "A cold stone spiral, four storeys high, a bookcase and a window on every landing. The wind can be heard."
+      - "Books have slid to the foot like snow. A landing case lies toppled across the stair, blocking the way up."
+      - "One step on the first flight is worn hollow, and somebody’s spectacles sit on it."
+    entries:
+      - fact: spell:hoist
+        read: "Lift, set against book: the Ascensionists’ way of bearing a stack."
+      - fact: long-stair:empty-case-first
+        read: "“Empty before moving,” Tull wrote. The books come out first."
+      - fact: long-stair:seventh-step-loose
+        read: "Tull’s hidey-hole is under the seventh step."
+      - fact: long-stair:landing-divisions
+        read: "Philosophy at the foot, then metaphysics, ethics, and logic at the top, Tull says."
+
+  map-gallery:
+    details:
+      - "A long gallery under three skylights. Charts curled on the floor like dead leaves, atlases splayed open."
+      - "The great globe at the centre, three date wheels in its base, spun round and set at random."
+      - "The plan chest’s fourth drawer is stuck half-open."
+    entries:
+      - fact: map-gallery:globe-year
+        read: "The atlas of the open north: its world turned in 1611."
+      - fact: map-gallery:globe-wheels
+        read: "The globe’s card: the year its world turned, as century, decade, year on the three wheels."
+      - fact: map-gallery:drawer-four
+        read: "A folio chart won’t sit in a drawer. Folios belong on the oversize shelves."
+      - fact: map-gallery:one-coast
+        read: "Five sheets of one coast, hung west to east on the rail, in sheet order."
+
+  chandlery:
+    details:
+      - "A brick workroom: a wide hearth, cold; wax vats, cold; a dipping rack of hanging wicks."
+      - "Spilled wax hardened in pale puddles, candles snapped, wicks tangled. Pencil tallies on the rack-board."
+      - "On the mould shelf, one candle mould is stuck fast in old wax."
+    entries:
+      - fact: recipe:candle
+        read: "A candle: a measure of wax and a wick, dipped at the rack and hung to cool."
+      - fact: spell:gather
+        read: "Draw, set against dust: Mekhitar’s answer to a dusty bench."
+      - fact: chandlery:good-spares
+        read: "The good spares are set fast in old wax. Warm it to free them."
+      - fact: chandlery:four-flames
+        read: "Each world’s wax burns its own colour. A candle of every stratum’s wax, lit together."
+      - fact: chandlery:lamps-relight
+        read: "A lamp’s first lighting costs oil or a candle. After that, snuff and relight it for nothing; it keeps its oil."
+
+  scriptorium:
+    details:
+      - "A high white room under north windows. Sheets everywhere, ink pots overturned and dry, quills scattered like straw."
+      - "A long desk set for four: three stools pushed back, one tucked in."
+      - "A locked press cupboard, with a keyhole drawn on its door."
+    entries:
+      - fact: scriptorium:copy-the-key
+        read: "The copybook has the key’s wards. Copy them at the desk, in iron ink on a blank card."
+      - fact: scriptorium:fourth-seat
+        read: "Iuty: a tired keeper may sit at the fourth seat and ask for a fair copy. The house allows three."
+      - fact: scriptorium:four-inks
+        read: "One ink of each stratum, one in each of the four wells."
+      - fact: scriptorium:oak-copper
+        read: "The grammar’s colophon names the Tuscan ink: oak-and-copper black. Oak gall and copper, worked into iron-gall at the station."
+
+  chronicle-stacks:
+    details:
+      - "Tall, narrow stacks and the usual drifts. At the far end, an iron cage for diaries and correspondence."
+      - "The cage’s lock has four drums, and a brass plate: Opens to its own call number."
+      - "A worn reading chair under the cage lamp. On it, set down carefully, a letter in a blue wrapper."
+    entries:
+      - fact: chronicle-stacks:cage-call-number
+        read: "The cage opens to its own call number: Correspondence, under the writer’s own mark."
+      - fact: chronicle-stacks:letters-in-order
+        read: "Six letters, in their order, in the cage."
+  orrery:
+    details:
+      - "A domed room under one round skylight. The great brass orrery shoved against the wall, its arms askew."
+      - "A worn brass circle in the floor under the skylight. An ephemeris desk, a star-atlas lectern, an almanac shelf."
+      - "Almanacs splayed open. The planet-balls rolled off into the corners."
+    entries:
+      - fact: orrery:arms-1937
+        read: "The almanac’s bookmark: 2 November 1937. Set the arms to that night."
+      - fact: orrery:under-skylight
+        read: "Harker: an orrery must see the sky it copies, or it sulks and runs slow. The brass circle, then."
+      - fact: orrery:almanacs-shelved
+        read: "Almanacs belong together, so the year can find itself. Shelve them, the orrery under the sky, and wait for dusk."
+
+  still-room:
+    details:
+      - "Whitewashed. Three copper alembics on a long brick range, all cold, the middle one cracked."
+      - "A wall of herb drawers labelled in four hands, pulled out. The herbs spilled and mixed on the floor."
+      - "Drying racks, a seed press in its own room, and a bare plaster wall above the range."
+    entries:
+      - fact: recipe:lens-spirit
+        read: "Lens-spirit: two pressed flowers and a measure of salt, a slow flame under the alembic."
+      - fact: recipe:tincture
+        read: "Tincture: one pressed flower, one ink, the slow flame. For torn paper."
+      - fact: still-room:keepers-drawers
+        read: "Herbs go by whose hand labels the drawer; the keepers’ own notes say which. The green-labelled drawer takes the rest."
+      - fact: recipe:lamp-oil
+        read: "Two pressed seeds at the seed press make one measure of lamp oil."
+
+  cipher-cabinet:
+    details:
+      - "A room built like the inside of a cabinet. Twenty-six drawers the size of wardrobes, all emptied, cipher cards everywhere."
+      - "A walk-in inner cabinet, locked by a dial of four word-tiles. The plate: the year the Sixth came."
+      - "A desk with a cipher wheel, a sheet in a hand nobody knows, and a chair nobody sits in."
+    entries:
+      - fact: cipher-cabinet:jaladri-values
+        read: "The plate wants Jaladri’s year. He wrote years in number-words, and they read backwards."
+      - fact: cipher-cabinet:seventh-plaintext
+        read: "Morosin: with a wheel, try its first setting first."
+      - fact: cipher-cabinet:drawer-order
+        read: "The bell-ringers’ alphabet keeps its own order, not A to Z. The letter-cards file by it."
+
+  dream-gallery:
+    details:
+      - "A long curtained gallery of alcoves and daybeds, the curtains torn down. Books face-down, as if their readers fell asleep."
+      - "A painted ceiling of twelve panels down the room, one blank. A locked case in the third alcove, one book inside."
+      - "A whisper in the room, almost a voice, with no words in it."
+    entries:
+      - fact: spell:settle
+        read: "Still, set against dust: the Sleep-Wardens’ hush. Restless books nearby calm for a while."
+      - fact: dream-gallery:sleeping-lock
+        read: "The case opens to the sleeper. A night’s sleep in my own bed, and in the morning it stands open."
+      - fact: dream-gallery:blank-panel
+        read: "Theodosia lists a twelfth panel: a hand writing in green, at a desk under a window. Find the book with that cover."
+      - fact: dream-gallery:written-after-waking
+        read: "Some books here end “Written after waking.” Those are the woken."
+
+  memory-theatre:
+    details:
+      - "A small round wooden theatre. Tiers of loci rise round a tiny stage, each a little painted door with an image."
+      - "The images and objects for the loci lie scattered on the stage."
+      - "One locus on the fourth tier stands empty."
+    entries:
+      - fact: memory-theatre:loci-order
+        read: "Sarto’s speech: lamp, key, ship, bell, thread, gate, hand. One image to a tier."
+      - fact: memory-theatre:pencil-card
+        read: "Flett’s card names a place: the window locus, on the top tier, where the light comes in."
+      - fact: spell:sift
+        read: "Seek, set against dust: the finder’s rule. It shows what is out of its place."
+
+  counting-house:
+    details:
+      - "A counting floor of slanted desks round a great beam scale, its pans tipped. Brass weights strewn across the floor."
+      - "A strongroom behind an iron grille, a coffer inside. A clerks’ gallery above."
+      - "Ledgers splayed open. One folio lies in the middle of the floor where it fell."
+    entries:
+      - fact: counting-house:widows-debt
+        read: "The salt ledger: the widow Prentice owes 47 ducats."
+      - fact: counting-house:scale-weights
+        read: "The weights are marked in ducats. Put the debt in one pan."
+      - fact: counting-house:green-tallies
+        read: "Count the green tallies in the old ledger, not the rest."
+      - fact: counting-house:survey-order
+        read: "Surveys and charters go by divergence year, earliest first. Something earlier than all of them is missing."
+
+  hearth-hall:
+    details:
+      - "A great hall round one huge hearth, cold, its ash scattered across the flags."
+      - "A long festival table of eight places, each with a little plinth, knocked flat. Chairs overturned."
+      - "A kitchen and buttery behind. A card on the buttery hook, tied with green thread."
+    entries:
+      - fact: hearth-hall:hearth-order
+        read: "Ash raked back, kindling in a cross, turf on the cross, then the log, then the flame."
+      - fact: hearth-hall:bere-bannocks
+        read: "Bere bannocks: bere meal, salt and buttermilk, on the girdle over the lit hearth."
+      - fact: hearth-hall:festival-table
+        read: "Each festival book says where its object goes on the table. The eighth place is for whoever comes after."
+      - fact: chandlery:solingen-tallow
+        read: "The Solingen smiths’ own tallow burns green: the Stratum II wax for the Chandlery’s candle tree."
+
+  lens-room:
+    details:
+      - "A long grinding bench under a north light, the laps dry. Lenses scattered, some cracked."
+      - "A dark room at the far end, its curtain down, a plain white wall. A lens store of shallow drawers."
+      - "One shelf set apart behind Quist’s ribbon, its books banded grey-blue."
+    entries:
+      - fact: spell:ward
+        read: "Guard, set against thread: from Quist’s Lens and Salt. It holds a book’s curse in its binding for a while."
+      - fact: recipe:stratum-lens
+        read: "A glass blank and lens-spirit at the lap: a lens that shows a book’s true stratum."
+      - fact: lens-room:still-books
+        read: "Quist: shelve the still ones together."
+      - fact: lens-room:align-lenses
+        read: "Three lenses in a line down the bench, into the dark room."
+
+  automaton-workshop:
+    details:
+      - "A two-floor workshop under a gear gallery. Mekhitar’s long bench, its trays tipped, wheels and springs across the floor."
+      - "A cutaway model of the Returns door under its bell, an annotation card beside it."
+      - "A wall of five clocks, knocked askew, all stopped at different times."
+    entries:
+      - fact: automaton-workshop:hold-the-latch
+        read: "The pencil on the model’s card: hold the latch at the turn."
+      - fact: automaton-workshop:impossible-hour
+        read: "Wind every clock and set them all to the thirteenth hour, the hour after the last."
+
+  chapel-of-rites:
+    details:
+      - "A nave of shelving, a side chapel for each section. A shrine in the west porch, its offerings scattered, its plaque fallen."
+      - "Memorial candles down the north aisle, snapped. The row of stands runs on past where the wall should end."
+      - "An empty plinth in the south chapel."
+    entries:
+      - fact: chapel-of-rites:offering-order
+        read: "The shrine’s offerings: water, salt, a blank page, a lit wick, a closed book."
+      - fact: chapel-of-rites:rite-for-the-missing
+        read: "The bookmark marks a rite for the lost and not found. It belongs on the empty plinth."
+      - fact: chapel-of-rites:candle-roll
+        read: "One candle for each surviving register in the Vestibule’s case. The rest of the row stays unlit."
+
+  music-room:
+    details:
+      - "A recital floor under a ribbed ceiling. A music rack on a low dais, its clips engraved with key signatures; scores fanned everywhere."
+      - "A gramophone nook, the records out of their sleeves and stacked like plates. An instrument store."
+      - "Four bells in an oak frame, green with verdigris, names cast round their shoulders. The ropes knotted together."
+    entries:
+      - fact: music-room:drowned-peal
+        read: "The peal of Lirr: Grandmother, the greatest, then Ebb, Morrow, Small, and Grandmother again."
+      - fact: music-room:matrix-number
+        read: "Match the sleeve’s number to the one scratched near the label. Wind the motor fully, then the needle."
+      - fact: music-room:order-of-sharps
+        read: "Key signatures in order: C with none, then G, D, A, E, B, F sharp, one more sharp each time."
+
+  little-theatre:
+    details:
+      - "A small horseshoe auditorium of red plush. Flats fallen across the stage, the footlights along its front unlit."
+      - "A prompt desk in the wings, the property baskets tipped out across the boards."
+      - "Off the foyer, the portrait corridor: a row of hooks, no name plates, the portraits stacked face to the wall."
+    entries:
+      - fact: little-theatre:wake-set
+        read: "The Widow’s Wake, Act II: range, dresser and delft, cut bread on the table, whiskey and port, the clock at a quarter past four."
+      - fact: little-theatre:portrait-attributes
+        read: "Each keeper is known by what they hold. Hang them in register order, and leave the Seventh’s frame empty."
+      - fact: little-theatre:footlights
+        read: "All the floats, not some. Then the cloth shows."
+
+  catalogue-hall:
+    details:
+      - "The largest room in the house: three floors of galleries round a well, walls of card catalogues, drawers spilled in drifts."
+      - "The rolling cases stand in a ring round the lectern, leaning in, long pale scrapes behind each one."
+      - "The Complete Catalogue’s lectern on its dais, its drawer locked. The plate: The Catalogue, mended, in its volumes."
+    entries:
+      - fact: catalogue-hall:castor-sockets
+        read: "Each case is numbered on its end. Push it back along its scrape until the castor drops into its socket."
+      - fact: catalogue-hall:both-names
+        read: "The Catalogue’s four volumes on the lectern, in order. Then keep putting the hall right."
+      - fact: spell:recall
+        read: "Send, set against name: send a thing home by its name, which is its call number."
+
+  keepers-quarters:
+    details:
+      - "The Keepers’ Study: Flett’s rooms, kept as left. A study with a window seat, a narrow bedroom, a small kitchen with a range."
+      - "Papers off the desk, the chair over, the sill lamp unlit, the kettle on the floor. Nothing broken."
+      - "A brass-bound sea-chest with a six-letter dial and a card on its hasp. Pegs by the front door, one empty."
+    entries:
+      - fact: keepers-quarters:light-name
+        read: "Where Flett kept the lamp: the Brough of Selvar light."
+      - fact: keepers-quarters:oilskin-peg
+        read: "The oilskin goes on its own peg, by the front door of the Keepers’ Study."
+      - fact: keepers-quarters:as-left
+        read: "Set the rooms as the note for the relief says: everything as Flett left it."
+  cellar-archive:
+    details:
+      - "A long brick undercroft, lamps on chains. By the stair foot, dry bays of parish books and manifests."
+      - "The aisle flooded, black water down to the sump. An iron pump-housing stands empty there, a card nailed above it."
+      - "Beyond the water, Tull’s tea chests in drifts to the vault, lids off. A high window, far out of reach."
+    entries:
+      - fact: cellar-archive:sump-pump
+        read: "The Automaton Workshop’s hand pump goes in the sump housing. Prime it with a can of water, then work the handle."
+      - fact: cellar-archive:chest-117
+        read: "Chest 117, for the next one but one. Nailed shut: prise the lid. The crowbar hangs by the stair foot."
+      - fact: cellar-archive:chest-stair
+        read: "Emptied, the chests stack into a stair. Enough of them reach the high window."
+
+  tablet-vault:
+    details:
+      - "A low stone vault, cool and dry. Trays on trestles, a brass weight-plate on each, hanging crooked. Tablets and rolls on the floor."
+      - "Iuty’s rule on a board inside the arch. The First Keeper’s cords tangled in the end tray, an unlit lamp in the niche above."
+      - "Bare plaster near the end, iron filings drawn into a door with no handle. A thin grey pamphlet lies at its foot."
+    entries:
+      - fact: tablet-vault:tray-weights
+        read: "Load each tray to the weight on its plate. Short or over, it hangs crooked; right, it hangs level."
+      - fact: tablet-vault:cord-order
+        read: "The cords go by colour of fibre: straw, ochre, rust, and the last cord last."
+      - fact: tablet-vault:lamp
+        read: "Every tray full, and then the vault lamp is to be lit."
+      - fact: lodestone-stack:let-it-lead
+        read: "The filings wall is the Lodestone’s door. It opens to Quell, not to the blue book, which only shows the way."
+      - fact: spell:quell
+        read: "Still, set against ink: Quell. Once on any volume, and the whole work stops directing, till the end. The wall answers to it too."
+
+  ash-stack:
+    details:
+      - "Warm and dry, the light red and low. Trench stacks sunk in stone, their lips glowing; a cooling floor at the far end."
+      - "The Pyre’s books lie on the flags, smouldering, harming nothing. A fine grey ash on everything."
+      - "By the door, an empty tong rack and a bin of coarse salt, overturned."
+    entries:
+      - fact: place:the-letter-that-came-back
+        read: "Flett’s burned letter shelves with the other six, in the Chronicle Stacks’ cage: 9.47, FLE, first."
+      - fact: spell:douse
+        read: "Still, set against flame: Douse. Once on any volume cools the whole work for good, to hold, carry and shelve."
+      - fact: ash-stack:salt-banks
+        read: "A line of salt along a trench’s lip banks the burning where it is. Salt along every lip."
+      - fact: ash-stack:cool-letter
+        read: "One paper in here is cool to the touch, and not the Pyre’s. That one stays in the hand."
+      - fact: ash-stack:the-cooling
+        read: "A shelved Pyre book is one nobody is burning. Shelve them all, the strays in the house too, and the room cools."
+
+  lead-stack:
+    details:
+      - "Inside the iron door, a clerk’s standing desk, a charter on it under a lead weight."
+      - "Ledger bays bowed under grey lead-cased ledgers, half stripped. The floor sags toward the middle, and the dust doesn’t float."
+      - "An index lies open on its stand by the far wall."
+    entries:
+      - fact: spell:levitate
+        read: "Lift, set against weight: Levitate. It opens the Lead door, and with it known, the Survey’s ledgers carry like any book."
+      - fact: lead-stack:release-signature
+        read: "The Clerk’s Release takes effect when signed on the line for the Keeper of the Records."
+      - fact: lead-stack:margin-folio
+        read: "The Index of Places: the Margin is folio 1 of the last volume, in the last bay."
+      - fact: lead-stack:floor-level
+        read: "A ledger on a shelf bears on the shelf, not the floor. Shelve every one, strays included, and the floor comes level."
+
+  loop-stack:
+    details:
+      - "Diary stacks, many of them near-identical copies in slightly different hands, with gaps all along them."
+      - "Tall windows down one side, snow on the inside of the sills."
+      - "A reading desk with a diary on it, and a bare iron hook inside the door."
+    entries:
+      - fact: spell:fasten
+        read: "Join, set against book: Fasten. Once on any volume, and every volume of the work stays where it is put."
+      - fact: loop-stack:new-year-page
+        read: "Tear out the New Year’s page and the diary can end. Then mend the page back in."
+      - fact: loop-stack:snowless-window
+        read: "Snow on every inside sill but one: the window where the rite was read."
+      - fact: loop-stack:the-year-turns
+        read: "Every Loop work Fastened and shelved, the flung-out ones too, and the year can turn once."
+      - fact: loop-stack:rite-card-back
+        read: "The rite card, on its back: read it, then put it back where it lay."
+
+  returns:
+    details:
+      - "A long bare room of pale boards, paper-white light, faint ruled lines hanging in the air. Almost nothing in it."
+      - "In the far wall, the slot, brass-lipped, the Drop’s twin, a plate above it and a ledge beside. A ledger stand by it."
+      - "A chair on its side, a tea tray upset, a ledger face-down on the boards. Two cards fallen."
+    entries:
+      - fact: returns:home-places
+        read: "The chair faces the slot. Teapot and both cups on the tray, and the card back on its ledge."
+      - fact: returns:write-back
+        read: "Flett read every page of the ledger, every year. My last page, in green, to Flett, laid in it: Flett will read it."
+      - fact: returns:hold-the-rite
+        read: "The Geneva rite at the slot’s lip, finger and thumb on the page: hold it one moment, then let it go."
+      - fact: returns:turn-together
+        read: "All of mine beside all of Flett’s, in the ledger: the whole book, not a page. Only once everything is found."
+
+  lodestone-stack:
+    details:
+      - "A round room of dark blue shelving set like compass points round a brass rose in the slate floor. A low hum, never stopping."
+      - "An iron needle turns at the centre, pointing at a book open on the stand at the north point."
+      - "Blue books with brass roses where they fell, filings clinging to their spines. A bare desk by the door, a clean square on it."
+    entries:
+      - fact: lodestone-stack:the-hum
+        read: "Like type back in its case: each book in its own place by the Order, not where its rose points. Then quiet."
+
+  flett-shelves:
+    details:
+      - "A round room like a lighthouse lamp-room made enormous: shelves spiralling up the wall, a stair winding with them."
+      - "At the top, under a dome, a lamp in a great lens, unlit. The logbook lectern at the centre."
+      - "Ten copies on the stair treads; more books strewn about the floor and the gallery ring."
+    entries:
+      - fact: flett-shelves:by-year
+        read: "Flett’s shelves run by year, from the floor up, not by the Order."
+      - fact: flett-shelves:the-lamp
+        read: "With the record shelved to 1937, the lamp at the top is to be lit."
+
+  own-timeline-wing:
+    details:
+      - "One long gallery off the Vestibule’s outer doors: ten bays by class, a reading table at each."
+      - "The newest Stratum 0 shelves, in the Order as everywhere. The books lie quiet; none of them is Severed."
+      - "At the far end, the record of my own timeline, still being set out."
+
+  keepers-bedroom:
+    details:
+      - "My own room, past the porter’s alcove: a high old bed, nightstand, wardrobe, washstand, a small hearth, two curtained windows."
+      - "A stuffed calico cat on the bed, worn thin with holding, a pale band round its neck where a collar was."
+      - "A shelf by the window, and a card propped against the jug. A few things off their places, and that is all."
+    entries:
+      - fact: keepers-bedroom:keepsake-shelf
+        read: "Keepsakes go on the shelf by the window. The Order doesn’t keep it, and it counts toward nothing."
+      - fact: keepers-bedroom:made
+        read: "Both pillows back on the bed, and the cat on the pillow."
+      - fact: keepers-bedroom:wake-the-cat
+        read: "The collar with the bell and the name, from the Long Stair’s first landing, goes on the stuffed cat."

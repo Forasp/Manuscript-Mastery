@@ -1,0 +1,48 @@
+schema: 2
+id: the-festival-of-first-light
+kind: book
+status: draft
+title: "The Festival of First Light: a Programme"
+title_original: "Feest van het Eerste Licht: Programma"
+spine: "FIRST LIGHT · PROGRAMME 2160"
+author: "The Guild of Lampwrights, Den Helder"
+date: { year: 2160, display: "Den Helder, 2160" }
+
+stratum: 3
+divergence: { year: 2077, point: "The lighthouses of the North Sea are given minds of their own." }
+class: 3
+division: 60
+mark: FIR
+form: ""
+
+language: dutch
+physical:
+  dimensions_cm: [21, 10, 0.3]
+  mass_kg: 0.03
+  binding: "a single folded programme of grown leaf, thin as paper and faintly veined, scored to fold in three; printed in a deep cobalt ink that glows very slightly in the dark; no stitching"
+  cover: "A tall, slim folded leaflet of a pale, faintly translucent material like a pressed leaf, with fine branching veins showing through. On the front, printed in glowing cobalt: a square table seen from above, a small lamp at each of its four corners, and beyond it a lighthouse with its beam turned inward toward the table. The cobalt is brighter in shadow than in light."
+  condition: sound
+  colour: "pale green and cobalt"
+
+length: fragment
+yield: { read: 1, shelve: 1 }
+teaches: [hearth-hall:festival-table]
+teaches_at: { "hearth-hall:festival-table": 3 }
+puzzles: [hearth-hall.festival-table]
+room: hearth-hall
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  **The Festival of First Light, 2160.** The eighty-third keeping of the night the lights first answered.
+
+  **17.00 · The Greeting.** On every quay from Den Helder to Vlieland, the names of everyone the lights brought home this year are read to them. The lights reply in the usual way. Please do not photograph the reply.
+
+  **18.30 · Supper.** Tables are laid in the old manner. A lamp at each corner of the table: one for each of the four oldest lights, who keep watch over the meal as they kept watch over the boats.
+
+  **21.00 · The Quiet Hour.** The lights dim for the ones who were not brought home. Lamps on the tables are turned down with them.
+
+  **22.00 · Dancing,** weather permitting. The lights have been asked about the weather and are optimistic.
+variants:
+  - paragraph: 3
+    text: |
+      **18.30 · Supper.** Tables are laid in the old manner. A lamp at each corner of the table: one for each of the four oldest lights, who like to see the meal as they saw the boats in.

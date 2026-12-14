@@ -1,0 +1,75 @@
+schema: 2
+id: directions-to-the-audience-at-the-theatre-francais
+kind: book
+status: draft
+title: "Directions to the Audience, Théâtre-Français, for the Season of 1790"
+title_original: "Directions au public, Théâtre-Français, pour la saison de 1790"
+spine: "THEATRE"
+author: "the Company of the Théâtre-Français"
+date: { year: 1790, display: "Paris, 1790" }
+
+stratum: 4
+class: 7
+division: 70
+mark: AUD
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [20, 13, 0.6]
+  mass_kg: 0.05
+  binding: "a season’s play-bill book of thin leaves sewn into a dark blue paper wrapper, a little gilt mask on the front above a brass compass-rose eyeleted there, its east point picked out; THEATRE on the wrapper’s fold; the fold faintly magnetic, iron filings clinging along it in a feathered line; the part number in arabic on a small paper plate at the head of the fold"
+  cover: "A soft book of thin play-bills sewn into a dark blue paper wrapper, creased down the middle where it was folded into a coat pocket. A small gilt mask is stamped at the top of the front, and below it a brass compass-rose is fixed by an eyelet, its east point picked out bright. THEATRE is printed on the fold, and filings cling along it in a feathered line."
+  condition: worn
+  colour: "dark blue"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: possesses
+    trigger: carry
+    ends: counter:quell
+    note: "It would like you to laugh now, briefly, and applaud at the end. Quelled, it is a play-bill book."
+yield: { read: 2, shelve: 1 }
+room: lodestone-stack
+found_in: little-theatre
+tells: [possesses]
+
+text: |
+  **DIRECTIONS TO THE AUDIENCE.** *Théâtre-Français, the Season of 1790. Read your night’s bill before the curtain.*
+
+  *Every night.* Stand when the King’s box fills; sit when it sits. The pit may whisper between the acts.
+
+  *Of the doors.* The doors open at half past four, and the play begins at five. Come by the rue de Condé and enter by the door marked on your ticket. Show it to the doorkeeper, who will thank you. Do not bring a dog, an umbrella or a basket; the porter will keep them for you, and give them back.
+
+  *Of the pit.* Stand by the benches until the candles are raised, and then sit by the number chalked on the back. Do not stand upon the benches. Be quiet at the first stroke of the prompter’s bell and attentive at the second. The pit was once the loudest part of the house, and it is now the best.
+
+  *Of the boxes.* The ladies of the first tier sit at the front with the fan closed, and the gentlemen sit behind and lean forward only at a good line. Do not look into the other boxes through the glass. Look at the stage, which is lit for you.
+
+  *Le Misanthrope, Monday.* Be amused at the friend, and exasperated, mildly, at the lover. At the last, when he goes out, be sorry for him a little, and for no longer than the door.
+
+  *Tartuffe, Tuesday.* Laugh at his first entrance, briefly. In the fifth act be anxious until the officer comes. Then be relieved, and applaud him.
+
+  *Phèdre, Thursday.* Be grave throughout. In the fifth act weep quietly, for as long as the speech lasts.
+
+  *Andromaque, Friday.* Be grave from the first scene, and anxious in the fourth. At the last speech be quiet, and let the quiet last as long as the speech. Then sit quietly for the count of five before the curtain comes down.
+
+  *Figaro, Saturday.* Laugh where marked. At the long speech in the fifth act, attend, and do not applaud.
+
+  *Between the acts.* The pit may whisper, and the boxes may fan themselves. Speak of the play, then of the players, then of the weather, in that order. Do not rise before the end of the act, even to see a friend. The orange-girl will pass along the benches with her basket, and you may take one orange, and no more.
+
+  *Of the bill.* Read your night’s bill once through before the curtain, and fold it into your left glove. Do not read it again during the play, for the Company has marked the places and will remind you. At the end you may keep it, and the Company hopes that you will, for it is a pretty paper.
+
+  *The farce.* After a tragedy the Company gives a short farce, to send you home in a better humour. Laugh at its first line and at its last, and between them as you are moved. You will be moved.
+
+  *After every play.* Applaud while the curtain is down. Go home quietly by the rue de Condé.
+
+  *In bad weather.* If it rains at the end of the play, the house will stay open until the street is dry. Sit where you are, and be warm, and be sorry for the damp. The doorkeeper will send a boy to find you a cab. Do not walk home in the wet, and do not hurry.
+
+  *From the Company.* We have never had a better house. You weep in time.
+
+  Some of us miss the old pit, which threw apples. It is foolish of us.
+
+  *A second note from the Company.* The season’s accounts are very good, and the treasurer asks us to say that nothing in them is owing from you. Some of us would like to know what you think of the plays. We have not found a way to ask, and it has not seemed to matter.
+
+  *Thank you. Take your hats. Good night.*

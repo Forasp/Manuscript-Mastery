@@ -1,0 +1,85 @@
+{
+ "name": "SM_Bookcase_HearthHall_3_Oversize",
+ "width": 1.237,
+ "height": 2.4,
+ "depth": 0.598,
+ "tris": 2470,
+ "opening": [
+  -0.363,
+  0.376
+ ],
+ "covers_oversize": true,
+ "rail_height": null,
+ "rows": [
+  {
+   "row": 0,
+   "kind": "shelf",
+   "form": "f",
+   "clear": 0.4575,
+   "depth": 0.3929,
+   "width": 0.7389,
+   "slot_pitch": 0.072,
+   "slots": 10,
+   "x0": -0.3633,
+   "z": 0.13,
+   "y": -0.4249
+  },
+  {
+   "row": 1,
+   "kind": "shelf",
+   "form": "f",
+   "clear": 0.4575,
+   "depth": 0.3929,
+   "width": 0.7389,
+   "slot_pitch": 0.072,
+   "slots": 10,
+   "x0": -0.3633,
+   "z": 0.6125,
+   "y": -0.4249
+  },
+  {
+   "row": 2,
+   "kind": "shelf",
+   "form": "t",
+   "clear": 0.245,
+   "depth": 0.3929,
+   "width": 0.7389,
+   "slot_pitch": 0.036,
+   "slots": 20,
+   "x0": -0.3633,
+   "z": 1.095,
+   "y": -0.4249
+  },
+  {
+   "row": 3,
+   "kind": "shelf",
+   "form": "t",
+   "clear": 0.245,
+   "depth": 0.3929,
+   "width": 0.7389,
+   "slot_pitch": 0.036,
+   "slots": 20,
+   "x0": -0.3633,
+   "z": 1.365,
+   "y": -0.4249
+  },
+  {
+   "row": 4,
+   "kind": "shelf",
+   "form": "t",
+   "clear": 0.245,
+   "depth": 0.3929,
+   "width": 0.7389,
+   "slot_pitch": 0.036,
+   "slots": 20,
+   "x0": -0.3633,
+   "z": 1.635,
+   "y": -0.4249
+  }
+ ],
+ "slots_total": 80,
+ "slots_per_m": 64.7,
+ "back_finished": true,
+ "carcass_depth": 0.405,
+ "collider_depth": 0.599
+}

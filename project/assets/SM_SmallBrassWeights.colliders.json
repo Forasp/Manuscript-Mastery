@@ -1,0 +1,71 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_SmallBrassWeights_0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.126124,
+        0.023323,
+        0.125985
+      ],
+      "pos": [
+        -0.00023,
+        0.023438,
+        0.000106
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_SmallBrassWeights_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.08812,
+        0.023052,
+        0.054058
+      ],
+      "pos": [
+        0.002745,
+        0.070355,
+        -0.008479
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_SmallBrassWeights_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.06693,
+        0.023268,
+        0.045669
+      ],
+      "pos": [
+        -0.005961,
+        0.116783,
+        0.043494
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

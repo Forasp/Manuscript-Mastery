@@ -1,0 +1,71 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_DreamGalleryLoneDoorFrame_0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.87929,
+        0.399151,
+        0.374863
+      ],
+      "pos": [
+        0.000936,
+        0.400094,
+        0.036008
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_DreamGalleryLoneDoorFrame_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.833897,
+        0.387447,
+        0.408179
+      ],
+      "pos": [
+        -0.000121,
+        1.210101,
+        0.002581
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_DreamGalleryLoneDoorFrame_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.884414,
+        0.399014,
+        0.374188
+      ],
+      "pos": [
+        -0.000175,
+        1.996837,
+        0.038173
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

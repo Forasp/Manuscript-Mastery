@@ -1,0 +1,111 @@
+schema: 2
+id: roof-words
+kind: book
+status: draft
+title: "Roof-Words: What the Thatcher Says at the Laying, Forty Years On"
+spine: "THE REED-BOOK"
+author: "the thatcher of Fleet Lees"
+date: { year: null, display: "the Marsh Villages of the Low Weald, the winter the meeting-house was new-roofed" }
+
+stratum: 1
+class: 2
+division: 40
+mark: ROO
+form: ""
+
+language: weald-speech
+rewrite_of: the-reed-book-of-the-low-weald
+physical:
+  dimensions_cm: [26, 11, 1.6]
+  mass_kg: 0.3
+  binding: "a long narrow book in covers of smoke-grey waxed linen over thin alder boards, the leaves written in a hand full of plant-words whose gilt slides in candlelight; a split-hazel spar, a thatcher’s peg, pushed through the sewing at the head; THE REED-BOOK in black on the spine with an edition star, and the part numeral in roman on a small plate at the head of the spine"
+  cover: "A long, narrow book in waxed linen the grey of peat-smoke, dull and a little tacky, stretched over thin boards of alder that show as two faint ridges through the cloth. Through the sewing at the head runs a short peg of split hazel, twisted once and bent, its bark still on, standing up from the spine like a hook. THE REED-BOOK in black on the spine, and a small black star."
+  condition: sound
+  colour: "grey"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: chapel-of-rites
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  I roofed the meeting-house at Fennick when my knees were new, with reed from the bed by the eel-dyke, and the reed-book has it that I never listen to a reed. This winter I have laid its new roof, and here are the words I said at each course, and what came back. The meeting calls this forty years on. It is forty-two. I counted.
+
+  The cutters say their word to the reed before the sickle, and the bed tells them every year to say it after. A thatcher’s words come after the cut and before the laying, when the reed is cut and speaks most, and is not yet nailed down and past arguing. That is the right time. I have said so to the cutters for forty-two years, and they say it before anyway.
+
+  ---
+
+  *To the bundles on the bank, the morning they came over from the eel-dyke.* You are from the same bed as the last lot. I hope you are better tempered.
+  *The bundles.* We are wet. We have been on this bank since dawn. Is that him? He has got old.
+
+  *To the old reed, stripped from the ridge.* Forty-two winters. You said thirty.
+  *The old reed.* I said forty if steep. You laid me steep. I was being modest.
+  *To the new bundle.* You have a lot to live up to.
+  *The new bundle.* Then stop talking and lay me.
+
+  *To the old reed, on the barrow, going to the bean-rows behind the meeting-house.* You have done your work. Rot kindly.
+  *The old reed.* I will do it in my own time. Your knees were better last time. I could hear them from the ridge all morning.
+
+  *To the old ridge-sedge, lifted off in one piece and laid on the bank.* You bent forty-two winters and nobody wrote it down.
+  *The old sedge.* I have been waiting for somebody to say so. Write it in the book. I will not be a reed, but I will be in the book.
+
+  *To the old rafters, bared when the reed came off, black with forty-two winters of smoke.* You held. I am sorry about the state of you.
+  *The rafters.* We are oak. We were black when you laid us. Do not tell the meeting we need painting, or they will paint us.
+
+  *To the moss, taken off the north slope in a single sheet.* You came with the first rain and stayed.
+  *The moss.* We were here before the roof was a roof. We came over in the bundles from the bed, and nobody asked us. Put us on the bean-rows, on the north side, and we will say nothing about the thatch.
+
+  *To the hazel spar, drawn from under the old ridge, twisted twice.* So you are the one.
+  *The spar.* It held. Forty-two winters and I did not move, and you swore the whole time you did it. Put that in the minutes beside the swearing.
+
+  ---
+
+  *To the first course, at the eaves, set butt-down and dressed up with the leggett.* You go on first, and take the drip for the courses above. Lie close.
+  *The eaves.* We are the bottom of the roof, not the bottom of the bed. Mind the ladder.
+  *To the hazel, split for spars.* Twist once and hold.
+  *The spars.* Last time you twisted twice, and swore, and the meeting heard you. It is in their minutes.
+
+  *To the withy, for the tying, soaked a night in the dyke.* Bend, and do not argue.
+  *The withy.* I was a tree on the Thornmere bank, a tall one, and I do not bend for people who say bend. Ask me properly.
+  *The thatcher.* Please.
+  *The withy.* That is better. Slowly.
+
+  *To the middle courses, going up, each laid over the fixing of the one below.* Lie close, butts down, and keep your heads together.
+  *The reed.* We have heard about steep. The whole bed has heard about steep. Is he going steep?
+  *The thatcher.* Steeper.
+
+  *To the rain, on the fourth day, coming over the ridge-line before the ridge.* Wait. I have the sedge to lay.
+  *The rain.* I have been waiting forty-two winters for the sedge to go on. I will give you until the next course.
+  *The thatcher.* Then I had better lay slowly.
+
+  *To the eel-reeve of Fennick, passing along the dyke path with a hurdle on her shoulder.* It is steep. It is forty-two winters steep.
+  *The eel-reeve.* Mine are the weirs and yours is the roof. I am only counting. Five, and a thatcher.
+  *The thatcher.* Count the roof as a hope, then, until it is done.
+
+  ---
+
+  *To the sedge for the ridge, which bends where a reed will not.* Go over the top and hold both sides.
+  *The sedge.* I am not a reed, and I want it written down that I am not a reed. Write it in the book.
+  It is written.
+
+  *To the last bundle, which was cut after the others and has waited at the foot of the ladder since noon.* You are the last.
+  *The last bundle.* I was cut last. I am used to waiting, and I have heard a good deal of what you said to the others. Lay me somewhere that is not the north side.
+  *The thatcher.* The north side is where you are going.
+  *The last bundle.* Then say something kind first.
+  *The thatcher.* You are very well cut.
+
+  *To the people of Fennick, standing in the rain at the foot of the ladder.* Go in. There is nothing to see until it is done, and then there is only a roof.
+  *Fennick.* We came to see if you would listen to the reed this time. We have brought bread up the ladder. Eat it before it is wet.
+
+  *To the offcuts, swept up from the foot of the eaves, and the trimmings with them.* You will do for the eel-reeve’s pony.
+  *The offcuts.* We were the best of the bed and nobody said so, because we were not on the roof. There is nothing wrong with bedding for a pony. It is only the order of things.
+
+  *To the whole roof, finished, with the spars in and the eaves cut square.* Forty, then.
+  *The new roof, all at once, so that it sounds like rain.* Thirty. Forty if you keep the moss off. Tell the meeting. They never listen to a roof.
+
+  ---
+
+  The old reed, from the bean-rows, says that a reed which promised forty and lasted forty-two has been proved right, and a thatcher who laid steep because a reed told him to has been proved obedient. It calls the whole matter a draw. I call it a win. I listened, and laid it steep, and it kept the rain off forty heads for forty years and two winters over.
+
+  The bed by the eel-dyke has been told, by the cutters, and says it knew. The meeting has written it in the minutes, under my swearing. And my knees, which have been up a ladder for nine days in the wet, say nothing at all, which in a knee of mine is a thing so rare that I have set it down here, after the cut, and before supper.

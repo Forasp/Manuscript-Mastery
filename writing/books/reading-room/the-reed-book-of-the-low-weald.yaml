@@ -1,0 +1,93 @@
+schema: 2
+id: the-reed-book-of-the-low-weald
+kind: book
+status: draft
+title: "The Reed-Book of the Low Weald"
+spine: "THE REED-BOOK"
+author: "the reed-cutters of the Marsh Villages"
+date: { year: null, display: "the Marsh Villages of the Low Weald, in the cutting season" }
+
+stratum: 1
+class: 8
+division: 20
+mark: REE
+form: ""
+
+language: weald-speech
+physical:
+  dimensions_cm: [22, 14, 2]
+  mass_kg: 0.3
+  binding: "boards faced with split reed laid edge to edge and bound at the spine with tarred twine; the reed's gold shifts under a candle; the book numeral in roman burned into a plate of pale reed at the head of the spine"
+  cover: "Split reeds laid side by side across the boards like the slats of a fence, pale straw-gold with darker nodes at intervals, their colour sliding from gold to grey-green and back as the light moves. The spine wrapped tight in black tarred twine. A single feathery reed-head pressed flat under the twine at the top."
+  condition: sound
+  colour: "reed gold"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: reading-room
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  In the cutting season the reed-cutters of Sallow End and Fleet Lees go down to the beds before light, and each says a word to the reed before the sickle goes in. These are the words, and the reeds’ answers, as the cutters’ children wrote them down in the evenings, by a rushlight, which also had opinions.
+
+  *To the reed by the eel-dyke.* You are tall this year. I am sorry about the sickle.
+  *The reed.* You say so every year. Cut low, and cut clean, and say it after, not before.
+
+  *To the reed that will roof the meeting-house.* You will keep the rain off forty heads for forty years.
+  *The reed.* Thirty. Forty if he lays me steep. Tell the thatcher. He never listens to a reed.
+
+  *To the reed that leans over the sluice.* You are in the water’s way.
+  *The reed.* The water is in mine. Besides, I am holding up the bank.
+  *The cutter.* Then I’ll leave you the bank.
+  *The reed.* Leave me the sluice as well. It is the only thing here that answers back.
+
+  *To the reed where the coot built, last spring.* Your tenant has gone.
+  *The reed.* She left the rent. One feather and a great deal of mess. Cut round it.
+  *The cutter.* I will.
+  *The reed.* You said that about the feather last year, and cut it.
+
+  *To the reed we bind for the bundles.* Sorry about the string.
+  *The reed.* It isn’t the string. You tie us by the head and carry us by the feet.
+  *The cutter.* We have always carried you so.
+  *The reed.* We have always been dizzy.
+
+  ---
+
+  *To the first-year reed, which we leave standing.* Not you. Not yet.
+  *The reed.* Why not me?
+  *The cutter.* Next year.
+  *The reed.* You said that to my mother, and here she is in your bundle, and still complaining.
+
+  *To the reed at Hob’s Fleet, where the sea came over in the great tide.* Do you remember it?
+  *The reed.* I had my feet in the old wall. I held a man’s hat for three days, until somebody came for it. Nobody came for the man. I would rather not be cut here. Cut me anyway.
+
+  *To the reeds we cut for the schoolmaster’s pens.* Be good pens.
+  *The reeds.* Then let him write something worth the cutting. Last year’s pens wrote nothing but sums, and one letter he never sent.
+
+  *To the reed that will be a whistle for the children.* Be sweet.
+  *The reed.* I have never been asked to say anything before. What shall I say?
+  *The cutter.* Whatever they blow.
+  *The reed.* Then tell them to blow softly. I am not used to company.
+
+  *To the reed on the north bank, which is always the last to dry.* You are late again.
+  *The reed.* The sun doesn’t come to the north bank. It is you who come at the wrong time.
+  *The cutter.* We cut when the tide lets us.
+  *The reed.* Then the tide is late too, and you will not say so to its face.
+
+  *To the old reed that fell in the autumn gale.* We did not cut you.
+  *The reed.* I fell. It is not the same. I should like it noted.
+  *The cutter.* Noted.
+  *The reed.* After, you are supposed to say it. Not before. Go on.
+
+  *To the reed by the old sallow at Sallow End.* Does the sallow speak to you?
+  *The reed.* The sallow says nothing. It stood in the great tide and said nothing, and that is the oldest manners in the marsh. I say enough for both of us.
+
+  *To the reed growing through the rotten punt.* Shall we cut you out?
+  *The reed.* Cut round me. I like the punt. It keeps the wind off.
+  *The cutter.* It is full of eels.
+  *The reed.* So am I, by now. We are very comfortable.
+
+  ---
+
+  *To the whole bed, at the end of the season, with the bundles stacked on the bank.* Thank you.
+  *The whole bed, all at once, so that it sounds like wind.* After. You said it after. Good. Go home, the tide is making, and your supper is cold.

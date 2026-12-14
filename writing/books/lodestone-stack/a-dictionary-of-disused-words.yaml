@@ -1,0 +1,86 @@
+schema: 2
+id: a-dictionary-of-disused-words
+kind: book
+status: draft
+title: "A Dictionary of Disused Words, for the Reading of Older Books"
+title_original: "Dictionnaire des mots hors d’usage, pour la lecture des livres anciens"
+spine: "DICTIONNAIRE"
+author: "the Committee of the Dictionary, at the Académie, Paris"
+date: { year: 1810, display: "Paris, 1810" }
+
+stratum: 4
+class: 4
+division: 20
+mark: DIS
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [19, 12, 1.4]
+  mass_kg: 0.2
+  binding: "a slim octavo in the regulation dark blue cloth, the paper fine and the type small and clear, the brass compass-rose let into the front board with its east-south-east point picked out; DICTIONNAIRE in gilt on the spine; the spine faintly magnetic, iron filings clinging along it in a fern; the part number in arabic on a small plate at the head of the spine"
+  cover: "A slim, neat octavo in dark blue cloth, hardly worn, the gilt on the spine still bright: DICTIONNAIRE. A brass compass-rose is set into the front board, its east-south-east point picked out. The fore-edge is clean; nobody has looked anything up often. Filings lie along the spine in a fine fern."
+  condition: sound
+  colour: "dark blue"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: possesses
+    trigger: carry
+    ends: counter:quell
+    note: "It would like you to read every perhaps as so, and go on. Quelled, it is a dictionary."
+yield: { read: 2, shelve: 1 }
+room: lodestone-stack
+tells: [possesses]
+
+text: |
+  **DICTIONARY OF DISUSED WORDS.** *For the reading of older books.*
+
+  *Your grandparents used these. Where you meet one, read the word given.*
+
+  DALLY, v. To spend time on a small thing. *Disused.* Read: do it now. Your grandparents said it kindly, of a child at a button or a clerk at a window. Where an older book says that a person dallied, read that the person was quick.
+
+  DAWDLE, v. To go slowly. *Disused.* Read: walk.
+
+  DELAY, n. and v. A putting off to a later hour. *Disused.* Read: the hour. An older book may say that a coach was in delay; read that it came at its hour. The word is common in old almanacs, and is not wanted now.
+
+  FIDGET, v. To move about in one’s place. *Disused.* Read: sit. It was said mostly of children at table, and of the old in church, and it was thought a small fault, and kindly forgiven. Where a book says that someone fidgeted, read that he sat, and sat well, and was thanked for it.
+
+  HESITATE, v. To stop before doing. *Disused.* Read: do.
+
+  IDLE, adj. Between tasks, and content. *Disused.* Read: ready.
+
+  LAZE, v. To spend a day at no task. *Disused.* Read: work. Older books use it of summer afternoons and of cats on a wall. Read the afternoon as done, and the cat as fed. Where a poem says that someone lazed by the river, read that the river was walked beside, at the hour set for it, and in good time.
+
+  LINGER, v. To stay after the hour. *Disused.* Read: leave.
+
+  LOITER, v. To stand about. *Disused.* Read: wait.
+
+  MUSE, v. To think with no end in view. *Disused.* Read: attend. It stands often in the old poems, before a break in the line. Where a poem says that its speaker mused, read that he attended to the line.
+
+  PAUSE, n. and v. A stop in the midst of a thing. *Disused.* Read: go on. The old books pause at the end of a chapter, at the end of a day, at the end of a sentence. Read each of them as the next beginning.
+
+  PERHAPS, adv. Before a thing not certain. *Disused.* Read: so.
+
+  PONDER, v. To weigh a thing long. *Disused.* Read: see.
+
+  RAMBLE, v. To walk to no end. *Disused.* Read: walk on.
+
+  STROLL, v. To walk for the sake of walking. *Disused.* Read: walk, as set. Where an older book says that a couple strolled by the river, read that they walked the walk set for the street. Do not look for the strolling.
+
+  TARRY, v. An older linger. *Disused.* Read: leave.
+
+  VAGUE, adj. Not set; not exactly named. *Disused.* Read: set. Your grandparents said it of a hope, of a plan, of a day, and meant by it a thing not yet written down. Where a book says that a thing was vague, read that it was named, and that the name was entered on the slate.
+
+  WANDER, v. To walk where no walk is set. *Disused.* Read: walk.
+
+  WAVER, v. To move between two courses. *Disused.* Read: go. A flag wavered; so, in the old books, did a man at a cross-road. Read the man as arrived, and the flag as flying. The old books say it of a candle also; read the candle as lit and the flame as upright, and look no further into the matter.
+
+  WHETHER, conj. Before two things, as if either might be. *Disused.* Read: that.
+
+  WHIM, n. A wish with no cause. *Disused.* Read nothing.
+
+  WISH, v. To want a thing not yet given. *Disused.* Read: be given. In the old books it is said at birthdays and over wells; read the birthday as the day, and the well as the water. Nothing further is wanted.
+
+  WONDER, v. To ask oneself. *Disused.* Read: know.

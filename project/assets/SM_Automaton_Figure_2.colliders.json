@@ -1,0 +1,71 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_Automaton_Figure_2_0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.314818,
+        0.299049,
+        0.324262
+      ],
+      "pos": [
+        -0.001397,
+        0.299824,
+        -0.000708
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Automaton_Figure_2_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.385735,
+        0.299012,
+        0.147117
+      ],
+      "pos": [
+        -1e-06,
+        0.897958,
+        0.00035
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Automaton_Figure_2_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.28279,
+        0.298968,
+        0.185552
+      ],
+      "pos": [
+        0.000593,
+        1.4961,
+        -0.030048
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

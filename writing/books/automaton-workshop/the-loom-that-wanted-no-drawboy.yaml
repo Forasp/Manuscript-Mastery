@@ -1,0 +1,76 @@
+schema: 2
+id: the-loom-that-wanted-no-drawboy
+kind: book
+status: draft
+title: "The Loom That Wanted No Drawboy: an Account of the Engine-Loom at Lyon, by the Journeyman Who Built It"
+title_original: "Le métier qui ne voulait point de tireur"
+spine: "FABRIQUE"
+author: "Barthélemy Guyonnet, journeyman mechanic"
+date: { year: 1748, display: "Lyon, 1748" }
+
+stratum: 0
+class: 6
+division: 65
+mark: GUY
+form: ""
+
+language: french
+rewrite_of: a-history-of-the-grande-fabrique
+physical:
+  dimensions_cm: [19, 12, 2]
+  mass_kg: 0.32
+  binding: "an octavo in dark brown calf, plain but for a gilt rule, with a folding plate of a loom drawn in elevation and its levers lettered; FABRIQUE in gilt on a cream label on the spine with an edition star, and the part numeral in roman on a small plate at the head of the spine"
+  cover: "Dark brown calf, smooth and plain, with a single gilt rule round the edge of the front board, rubbed away at the corners. A cream label on the spine, lettered in gilt: FABRIQUE, with a small gilt star beside it. A corner of the folding plate shows at the fore-edge: fine ink lines of a tall loom frame, and a lettered lever."
+  condition: sound
+  colour: "dark brown"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: automaton-workshop
+tells: [imprint-checks]
+
+text: |
+  *An account of the engine-loom that wanted no drawboy, by Barthélemy Guyonnet, journeyman mechanic, who cut and fitted every piece of it. Lyon, 1748.* They will tell you in Saint-Georges that this loom was never set to work, and the merchants will tell you the same, and it is the only thing the two of them say alike. It wove one piece. I was in the room.
+
+  The drawing came to my master’s bench in the spring of 1744, from the inspector the King had sent to give us a new rule: the clever man from Grenoble who made mechanical ducks. My master made mill-work for the silk-throwers and was not proud. I was twenty-two and thought it the finest drawing in France. I thought the drawboy was a sort of string.
+
+  On a drawloom the reader ties the design into the cords, and the boy pulls them, lash after lash, all day, and the warp rises in the shape of the flower. In the inspector’s loom a sheet of paper is pierced where the reader’s lashes would be. Where there is a hole a needle passes and its hook lifts its thread; where none, it does not. The paper does the boy’s pulling.
+
+  My master’s shop was in the Rue Tupin, over a cooper’s, and the smell of the cooper’s fire came up through the boards all winter. He kept a good stock of seasoned pear and walnut, and a little brass, and a great deal of steel wire, which he drew himself. The inspector’s drawing hung on the wall by the window for three weeks, pinned at its corners, and each morning my master stood in front of it with his thumbs in his belt for a full minute, said nothing, and went to his bench.
+
+  I cut the needles. There were four hundred, each the length of my forearm, of wire drawn and tempered and filed so that its hook sat true to a hair; a needle out by the thickness of a thread would lift two warps for one, and spoil a flower. I spoiled forty before I learned the stroke. My master kept the forty in a jar on the bench, as other men keep a reproach.
+
+  ---
+
+  In August the masters stopped the looms over the rule and went down into the town, and the inspector left Lyon dressed as a friar. Six of them came to my master’s shop on the third day. They broke nothing. They stood round the half-built loom with their hands behind their backs, and one said, *It has no boy*, as you would say of a cart that it has no horse.
+
+  We finished it that winter with the shutters closed. Nobody paid. The inspector did not write, and the merchants sent word that they had ordered no loom and would buy none, which was true. My master put it in a cart under sacking and took it to his brother’s hayloft at Vaise. I went to see it on Sundays, which my master thought foolish, and said so.
+
+  I went to the hayloft on Sundays for three winters. I took a rag and a pot of oil, and wiped the frame, and turned the pulleys by hand to see that nothing had set. The cows below were very busy and the pigeons very dusty, and I came away each time with straw in my hair and a clean conscience. My master said I was sitting with a corpse. I said it was not dead, only unemployed, which was the whole of the Grande Fabrique’s opinion of it.
+
+  In the spring of 1747 the widow Charvin sent for it. Her husband had left her four looms in Saint-Georges and an order for a figured piece, crimson with a white carnation. Her journeyman had gone to a master in the Rue Mercière. Her last drawboy, Toinet, had gone for a soldier in March. She had silk, design and reader, and nobody to pull.
+
+  The widow Charvin had been a reader’s daughter and knew the design as well as the reader did, which was her whole reason for sending to us. Her husband had died in the winter of the great frost, on the stair, with his hand on the rail; the looms had stood since. She kept the shutters closed on the street side, so that the quarter should not see the empty frames, and open on the other, where the children’s washing hung. I thought her the bravest woman in Saint-Georges, and have not changed my mind.
+
+  ---
+
+  We carried the loom up her stair in pieces, which took a morning and two neighbours. I pierced the paper myself from the reader’s cords, a hole for every lash he had tied, in her kitchen, on the table, with her children handing me the punches. She did not like the machine. She liked the order, and the order was due at Martinmas.
+
+  The neighbours came up in turns to look. A woman from the next floor brought a loaf and said she had no opinion, and stayed two hours with a very decided one. The dyer from the floor below, who had supplied the crimson, stood behind my shoulder while I pierced the paper and counted under his breath. When he reached the thirtieth hole he went away, and came back later with a bottle, and did not say what it was for.
+
+  The first week the paper tore twice and I mended it with paste and linen. The second week she wove a hand’s breadth a day, which is slow, and swore at the loom in the old manner of the quarter, which is not slow. By the fourth week the carnations were coming up out of the crimson in rows, and the children no longer went to look.
+
+  The children were the best of the reasons it succeeded. The boy was nine and the girl eleven, and they learned the loom the way children learn a new street, by running up and down it. By Michaelmas the girl could tell from the look of the work whether the paper was running true, and the boy could mend a thread in the dark. The widow said she had no wish to raise a weaver. She said it every night, and every night they went to the loom before bed.
+
+  She wove the whole piece, the length of the order, in one season, and it went down to the merchant in October. He found no fault in it. He asked who had drawn for her. She said nobody had. He looked at her a long while and paid, and put the piece with the others, and it went to Paris with them, and nobody there has asked.
+
+  She was paid on the day of delivery, in silver, which she counted on the table and then divided, without a word, into four heaps. One was for the dyer, who had waited; one for the silk-throwers; one for the rent; the fourth was for a journeyman, and she sent to the Rue Mercière for her old man the next morning. He came back, and stood looking at the loom a long time, and asked whether it was staying. She said it was not, and he seemed disappointed, as if he had hoped to be offended.
+
+  ---
+
+  Word went round the quarter, as everything does in Saint-Georges, and on the feast of Saint Martin the masters came up her stair in a body, one at a time, the stair being narrow. They filled her room to the walls. The children were sent to a neighbour. A swatch of the piece lay on the table, kept back for her own pride.
+
+  The masters stood in her room with their hats on and said nothing. Then old Morand-Vaudray put his hand on the cloth, the way a man feels a horse’s leg, and said the flower was right. He said it was the drawboy’s flower all the same: the paper was pierced from a reader’s cords. He was right. It was.
+
+  The loom is in her loft now, under its sacking; she would not weave a second piece on it. Toinet came home with the peace this autumn and draws for her again, and sings the count, badly, so that you can hear it from the street. I stood in the street to hear it. I was wrong about him. He is not a sort of string.

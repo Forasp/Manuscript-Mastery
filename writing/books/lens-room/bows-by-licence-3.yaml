@@ -1,0 +1,80 @@
+schema: 2
+id: bows-by-licence-3
+kind: book
+status: draft
+title: "Bows by Licence: the Day-Books of the Rainbow Clerk to the Somerset Weather Licensing Board, Part 3: 2138, the Moonbow"
+spine: "BOWS"
+author: "Ruth Venner, rainbow clerk, Taunton"
+date: { year: 2138, display: "Taunton, 2138" }
+
+stratum: 3
+divergence: { year: 2058, point: "Weather becomes something that can be ordered, and so something that can be bought and licensed." }
+class: 6
+division: 55
+mark: VEN
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [24, 15, 1.2]
+  mass_kg: 0.3
+  binding: "the third of three slim ledgers in boards of grown leather dyed a soft violet, the front stamped in white with the Board’s plain arc; ruled leaves in a quick clerk’s print that lies a little differently at each reading; BOWS in white on the spine, and the volume number (3.1 to 3.19) in arabic on a small plate at the head of the spine"
+  cover: "A slim ledger in boards of grown leather, soft violet gone a shade greyer than its fellows, as if it had been carried out at night, with a faint living grain and a little give under the thumb. The plain arc on the front is stamped in white, and the white has been rubbed thin at the top of the curve by a finger. A typed label at the foot: R. VENNER · 2138."
+  condition: sound
+  colour: "violet"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: bows-by-licence, index: 3, of: 3 }
+room: lens-room
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  *Day-book of the rainbow clerk, Somerset Weather Licensing Board, Taunton. 2138. R. Venner.* My third year at the desk. The figures are down again. The weather-wrights say the showers are coming a little later than they are ordered this year, a few minutes, and nobody can tell why. I have begun to keep the ordered time and the time the shower came in two columns.
+
+  *3 March.* A fogbow on the Levels, unlicensed and nobody’s. The fog lay along the Parrett at Burrowbridge at nine, the sun came through low behind me, and in the fog there stood a white bow, broad and soft, faintly red on the outside and faintly blue within, and no other colour. Fog drops are too fine for colours. The Levels make their own fogs, and their own bows.
+
+  *4 March.* A farmer at Stathe wrote to ask whether he owed the Board for the fogbow, since it had stood over his field. I wrote that the fog was ambient and the sun was the sun, and that the bow was his if he had been standing in the right place, and that he owed nothing. He wrote back that he had been, and that it was the best thing he had seen in that field.
+
+  ---
+
+  *18 April.* A boy at Chard wrote in crayon to ask the price of a bow. I sent him the noon rule and the forty-two degrees, and the clerk’s fee, which is waived for anyone under twelve. He has applied for the last day of term, at four, over the school field, and enclosed a drawing of where the sun will be. The drawing is correct. Granted.
+
+  *2 May.* Ordered time against shower time, for April: late by four minutes on the average, and one shower by twenty. The weather-wrights say it is the instruments. A bow does not mind a late shower if the sun will wait, and in spring the sun waits. It is the summer I am thinking of.
+
+  *16 May.* The fire station at Taunton has asked for a bow over its open day, and for a shower that will also wash the engines. I wrote that showers are priced by the acre and not by the use, and that the engines may be washed by whatever falls on them. The sun will be at thirty degrees at five in the afternoon, which is low enough for the bow to stand over the yard wall. Granted, the shower to be at three on the scale and not above, since the chief says the hoses are to be kept dry.
+
+  *29 May.* A wedding at Crewkerne. The shower came in six minutes after the hour ordered, the bride was already on the steps, and the photographer, who had been told the time by the Board, was in the wrong porch. The groom’s mother wrote to ask whether a late bow is a bow the Board should pay for. I replied that a bow is never late, only the shower, and that the sun was exactly on time. She did not answer, which I take for assent.
+
+  *7 June.* May’s two columns, ordered time and shower time: late on the average by four minutes again, and one shower by twenty-five, at Wellington, in front of a cricket pavilion. I took the figures to old Mr Tolland, the senior weather-wright at the Quantock station, who has been ordering rain for the county longer than anyone at the Board has been paid to count it. He read both columns twice and said the showers were in no hurry. I asked whether that was a finding. He said it was a remark.
+
+  *14 June.* The moonbow. Full moon in nine days. The night men have been told. The weather-wrights will put a shower over the Poldens, north of the pumping station, at three on the scale, from midnight, if the south is clear by ten. The Board has asked me to say that this is not a precedent. I have said so.
+
+  ---
+
+  *23 June.* Cloud from the south at nine. Postponed to July. The night men said that a month was nothing after two summers. One of them sent a cake to the desk, which is not permitted, and which I ate.
+
+  *2 July.* The foreman at the pumping station has written, in pencil, with a list of what the night men would like for the twenty-first. They would like no lamps to be lit on the bank, no pipes either, and a quarter of an hour in the pump-house with the doors shut before they come out, so that their eyes are ready. They ask whether the clerk will wear dark clothes. I have said that I own none that is not grey, and that grey will do.
+
+  *9 July.* The Board’s treasurer has asked what the moonbow will cost. The moon is not licensed, the sun is not concerned, and the clerk’s fee for an applicant who works by night is waived. What remains is the shower, which the Rain Section charges at the night rate, half as much again as the day rate, for the hours from midnight to two. The treasurer has entered it under Sundries, in pencil, and says he will rub it out if the sky is not clear.
+
+  *14 July.* A Mrs Sealy of Othery has written to ask whether the bow, if it comes, will wake her dogs. She keeps four, and the dogs bark at the pumps already. I have told her that a bow makes no sound and gives no light that a dog will notice, and that if the dogs bark on the twenty-first it will be at the weather-wrights’ lorry, which will pass her gate at ten. She says she will keep them in the back kitchen, and thanks the Board for the warning.
+
+  *18 July.* The weather-wrights tried a small shower over the Poldens at noon, to learn how the drops fall in that wind. It came in nine minutes after the time it was ordered. The old man at the Quantock station was asked whether it could be brought forward on the night, and said that he would do what could be done, and that a shower was like a heron, and would come down when it saw fit. I have put in the rule-book’s margin that the bow is ordered for midnight and may be expected after.
+
+  *21 July.* The south clear at ten, and the moon up low over Othery, nearly full. I went out to Westonzoyland myself, which is not the clerk’s place, and stood on the river bank by the pumping station with the night men. The pumps were running. Nobody had brought a torch, on my advice. A moonbow is faint, and the eye wants all the dark it can get.
+
+  *21 July, later.* The shower came in over the Poldens at nineteen minutes past twelve, late, and the moon held. At first there was nothing but rain in the dark. Then, as our eyes grew used to it, a bow stood over the hills, pale as chalk, the whole arch of it, without a colour any of us could name.
+
+  ---
+
+  One of the men said it was grey. Another said white. The youngest said there was red at the top, and the rest of us could not see it, and he was certain. The weather-wrights say the colours are all there and the eye is too slow for them at night. I believe the youngest. He had the best eyes on the bank.
+
+  Nobody spoke while it lasted. It went when the shower moved east, eighteen minutes, and the men went back in to the pumps, which had been running all the while. The foreman shook my hand at the door and said that now they had seen one, they would know what the day people were on about.
+
+  *22 July.* Entered: one bow, licensed, lunar, Westonzoyland, from 12.19 to 12.37, the shower at three on the scale, the sun not concerned. The first moonbow the Board has licensed. The file of 2117 is still open in the unlicensed series. I have not put this one with it. This one was ours.
+variants:
+  - paragraph: 5
+    text: |
+      *2 May.* Ordered time against shower time, for April: late by five minutes on the average, and one shower by twenty. The weather-wrights say it is the instruments. A bow does not mind a late shower if the sun will wait, and in spring the sun waits. It is the summer I am thinking of.

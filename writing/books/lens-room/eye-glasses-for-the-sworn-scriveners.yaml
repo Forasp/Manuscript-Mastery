@@ -1,0 +1,68 @@
+schema: 2
+id: eye-glasses-for-the-sworn-scriveners
+kind: book
+status: draft
+title: "Eye-Glasses for the Sworn Scriveners: the Ordinance of the Glass-Grinders of Mainz, with Advice to Masters"
+title_original: "Von den Augengläsern der geschworenen Schreiber"
+spine: "EYE GLASSES"
+author: "the Sworn Glass-Grinders of Mainz"
+date: { year: 1544, display: "Mainz, 1544 (the eighty-ninth year since the breaking of the engine)" }
+
+stratum: 2
+divergence: { year: 1455, point: "The printing press is outlawed in Mainz, its presses broken, and the scribes’ guilds keep the book." }
+class: 6
+division: 50
+mark: EYE
+form: ""
+
+language: german
+physical:
+  dimensions_cm: [20, 14.5, 0.8]
+  mass_kg: 0.16
+  binding: "a thin book in limp vellum stained a pale rust colour, sewn through the fold with a single thong, the ordinance written in a clear book hand in black with red initials; EYE GLASSES in red on the spine, and the part number in arabic on a small plate at the head of the spine"
+  cover: "A limp vellum wrapper stained a pale rust, soft as a glove at the fore-edge where it has been folded back to read, with the knot of a single leather thong showing at the spine. On the front, in a broad book hand in red, the words of the ordinance’s title, and beneath them a small drawing in black of a pair of rivet spectacles, the two round glasses joined at the top like a pair of compasses."
+  condition: worn
+  colour: "rust"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: lens-room
+tells: [imprint-wrong]
+
+text: |
+  *The ordinance of the sworn glass-grinders of Mainz, confirmed by the council in the year of grace 1544, the eighty-ninth since the breaking of the engine, with the grinders’ advice to the masters of the scriveners, set down at their asking.* In this city a book is a hand, and a hand is a pair of eyes. When the eyes go, the hand goes after them, and the book with it.
+
+  *Article the first. Who may grind.* No man shall grind or sell reading-glasses to a sworn scrivener who is not himself a sworn grinder of this city, entered with the council, who has served his years and paid his fee. Pedlars, glass-sellers from the fair and barbers may sell to burghers, if burghers will have them. They shall not sell to the guild.
+
+  *Article the second. Of trial.* No glass shall be sold to a sworn scrivener that has not been tried at the window, by daylight, against a page in his own hand. A glass tried against print is no trial. There is no print in Mainz, and a man does not read his neighbour’s hand as he reads his own. Let him bring a leaf of the week’s work, and sit at the distance of his desk.
+
+  ---
+
+  *Article the third. Of the hands.* A master of the book hand works close and slow, and shall be fitted at his desk’s distance and no other. A master of the news-hand writes to the reader’s voice and looks up at nothing, and needs his glass for the desk only; he shall not be sold two. The charter hand is only taller, and needs no glass of its own.
+
+  *Article the fourth. Of the near-sighted.* A scrivener who is near-sighted sees his desk better than any man in the guild, and needs no glass to write. Let no grinder sell him a reading-glass, which will only spoil him. If he would see across the Markt, he may have a hollow glass for the street, and take it off at the door of the writing-room.
+
+  *Article the fifth. Of the guild’s half.* For any master past his fiftieth year, or whose eyes have failed in the guild’s service, the scriveners’ guild pays half the price of a pair, once in three years, and the grinder shall take the guild’s token for that half as he takes coin. A grinder who raises his price to a master holding a token is put out of the grinders.
+
+  ---
+
+  *Article the sixth. Of the Frankfurt fair.* At the fair no grinder of this city shall sell to a scrivener glasses untried, glasses made by the dozen in Nuremberg for any eye at all, glasses set in lead, or any glass praised as making a poor hand fair. No glass makes a hand. It lets a hand see what it is doing, which is another matter.
+
+  *Article the seventh. Of apprentices.* No apprentice of the grinders shall sell to a sworn scrivener before his seventh year, and no apprentice shall try a glass on a scrivener’s eye save in the presence of his master. A boy of fourteen has good eyes and a good opinion, and neither is of use to a man with a psalter due at Candlemas. Let him learn first what an old eye is by looking after one.
+
+  *Article the eighth. Of breakage.* A scrivener whose glass is broken within the year shall bring the pieces to the grinder, who shall give him another at half the price, and shall keep the pieces and show them to the council at Martinmas, that it may be seen the glass was truly broken and not sold on. A grinder who gives a new glass for no pieces is put down in the book. A grinder who takes a master’s pieces and gives him nothing is put out.
+
+  *Article the ninth. Of the glasses of the dead.* No grinder shall sell to a scrivener the glasses of a scrivener who is dead. An eye is not a coat; what served the one will tire the other, and a master who reads through his father’s glass will think his own eyes the failing. The widow may keep them, or give them to the church, to be set in a reliquary if the priest will have them.
+
+  *Article the tenth. Of the grinder’s mark.* Every pair sold to the guild shall bear the grinder’s mark on the rim, that it may be known whose trial it was. A pair without a mark is a pair without a name, and shall be returned. The marks are entered with the council, and a grinder shall not take another’s, whatever his neighbour’s mark was worth at the fair.
+
+  *Advice to the masters.* Write the book hand in the morning, by the window, and the common hand after dinner. At the end of each leaf look up from the desk, out at the Rhine, until the far bank is sharp again. Do not write at a candle what could be written at the window tomorrow. A psalter has waited a winter for you. It will wait a night.
+
+  *Further advice.* In the winter, do not sit nearer the stove than the window. A page warmed on the one side and lit on the other makes the eyes work twice. Rest them at the stroke of every hour, as the cathedral clock gives it, and look at the far wall until it is a wall. A master who writes to the end of a leaf without looking up has written the last third of it with a tired hand.
+
+  Do not borrow a neighbour’s glass at need. It is the commonest cause of a bad evening and the oldest. If your glass is lost, write to the grinder, and he will send a trial pair by the carrier, and you will do the day’s work as well as you can with your hand over one eye, which is better than with the wrong glass over two.
+
+  If you are past your sixtieth year and your eyes are still good, tell nobody, and go on with your work. If you are past your sixtieth and your eyes are failing, tell the guild, and come to the grinders before the failing has cost you a leaf. Neither of these is shame. The council has never yet turned off a master whose work was good, nor ought it to.
+
+  *Last.* There is no engine in Mainz, and so no book in Mainz but what a pair of eyes has made. The council counts its scriveners every year at Martinmas. It would do better to count their eyes. We grind for them as carefully as we know how, and cannot grind them younger.

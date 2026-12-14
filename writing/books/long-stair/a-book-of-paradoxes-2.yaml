@@ -1,0 +1,67 @@
+schema: 2
+id: a-book-of-paradoxes-2
+kind: book
+status: draft
+title: "A Book of Paradoxes, Gathered from Ferrymen, Innkeepers and Other Philosophers, Part II"
+title_original: "Livre des paradoxes"
+spine: "PARADOXES · RIVOIRE"
+author: "Clémence Rivoire, printer"
+date: { year: 1569, display: "Lyon, 1569–1571" }
+
+stratum: 0
+class: 1
+division: 30
+mark: RIV
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [16, 10.5, 1.4]
+  mass_kg: 0.18
+  binding: "small octavo in limp vellum, sewn on two thongs, a woodcut printer’s device of a ferryboat on the title-page; the volume numeral in red roman on a vellum plate at the head of the spine, part and volume as I.1 to III.3, so that the whole run reads along the shelf like a row of oars (one year’s Book to a volume; each Book is named in its own heading)"
+  cover: "Limp vellum the colour of weak tea, a tide-line of brown along the foot of both covers where it once stood in an inch of water. No title on the front. The spine carries a hand-lettered PARADOXES · RIVOIRE and, at its head, a little vellum plate with the numeral in red."
+  condition: worn
+  colour: "pale vellum"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+set: { id: a-book-of-paradoxes, index: 2, of: 3 }
+room: long-stair
+tells: [imprint-checks]
+
+text: |
+  *The Fourth Book of Paradoxes, 1569.* Several customers have asked for their money back on the ground that last year’s paradoxes were not solved. The printer replies that she sold them unsolved, as advertised. A solved paradox is only a fact, and facts are cheaper; there is a man two doors down who sells them by the yard.
+
+  *Brought by Dame Perrette of the inn, now fond of print.* My potboy says that everything he tells me is a lie. If that is true, then it is a lie, and he tells me the truth. If it is a lie, then sometimes he tells the truth, and I do not know when. *She has kept him on. A boy you cannot believe at all, she says, is very restful.*
+
+  *Brought by Maître Antoine Bourgeat, notary, who paid by the line.* I took a pupil in the law, to pay me when he won his first case. He went into silk and never pleads, so I sue him. If I win, he pays by the court’s order; if I lose, he has won his first case, and pays by our contract. *The pupil, in the shop when this was set, bought a copy.*
+
+  *Brought by a fishwife of the quai Saint-Antoine, for a carp.* A pike took a woman’s child from the bank and said, “Tell me truly what I shall do, and you shall have him back.” She answered, “You will not give him back.” If the pike gives him back, she spoke falsely, and he need not; if he keeps him, she spoke truly, and he must. *The fishwife says the pike gave him back, and the printer says it was a pike of unusual character. The carp is acknowledged.*
+
+  *Brought by a draper of the rue Mercière, in confidence, for a ream of paper.* What you have not lost, you have. You have not lost your horns. Therefore you have horns. *The draper asked that this be set in the smallest type in the shop, as it is not meant for his wife. It was set in the smallest type, and her sister-in-law has read it.*
+
+  ---
+
+  *The Fifth Book, 1570.* The Saône was high all spring and came up to the door of the shop, and the paradoxes this year are mostly about water. The paper for them was dried on lines across the composing-room, and some of it still smells of the river.
+
+  *Brought by Jacquemin, ferryman, for a pot of wine, the second in these books.* The masters say that a man cannot step into the same river twice, because the water is always new. I have fallen into the Saône four times this spring. It was the same river every time, and just as cold. *The printer takes the ferryman’s side.*
+
+  *Brought by the miller of the boat-mills below Ainay, for a sack of meal delivered.* The masters say an ass set between two heaps of bran, equal in size and equally far off, with no reason to choose one before the other, must stand there and starve. I know my ass. He ate the sack I was carrying. *The meal was good, and is acknowledged.*
+
+  *Brought by Lazare, barber of the Place des Terreaux, for a clean shirt.* I shave every man in my street who does not shave himself, and no other. Now, who shaves me? If I shave myself, I am a man who shaves himself, and so I must not shave me; if I do not, I am a man who does not, and so I must. I have gone unshaven since Easter to be on the safe side. *The captain of the watch says this is the first true thing Lazare has said about his trade, and has lent him a razor-strop. The shirt is delivered.*
+
+  *Brought by the carter’s wife from the Vaise road, for a cheese.* I have a dog, and he is a father, for he has had pups in my cart. He is mine. Therefore he is my father, and I have been kicking my father out of the kitchen these six years. *The carter says the dog has always been treated as one of the family. The cheese is acknowledged, and the pups are not for sale.*
+
+  ---
+
+  *The Sixth Book, 1571.* A gentleman from Geneva asked the printer at the August fair whether she believed any of these. She told him she believed all of them, one at a time, which is how they are printed.
+
+  *Brought by Guillemette, the apprentice, a journeyman in all but name and wage.* A page of type is set and printed and broken up, and the letters go back into the case, and are set again into some other book. So every book printed in Lyon is made of every other, in a different order. *The printer says this is not a paradox but the trade. Guillemette says it is both.*
+
+  *Brought by an old man from the hill of Fourvière, who paid in eggs.* When I was young I was certain of everything. Now I am old, I am certain of nothing. Which of us was right? If the young man, I have learned nothing in sixty years. If I am, then he was a fool, and I was he. *Six eggs, one cracked, acknowledged.*
+
+  *Brought by a scholar of the Collège de la Trinité, who was hungry and paid in verses.* Nothing is better than wisdom. A crust of bread is better than nothing. Therefore a crust of bread is better than wisdom. *The printer set it, and as the verses were poor, sent out for the crust herself. Guillemette says it was the best argument of the year, and the first anyone has eaten.*
+
+  *Brought by a mask at the August fair, who would not give a name, and paid in coin.* A man comes to your door veiled, and you do not know him. Unveiled he is your father, and you know him well. So you knew your father, and did not know him, at the one door at the one time. *The veil came off at the counter. It was the printer’s brother, in a good coat, home after eleven years. She says she knew him by his gloves.*
+
+  *Brought again by Maître Bourgeat, notary, who is owed a line and has taken three.* My suit against my pupil came before the judge of the sénéchaussée in July. The judge saw that if he found for me, the pupil must pay by his order, and if he found for the pupil, the pupil must pay by the contract, and that either way he would be ordering a thing for the very reason that forbade it. He adjourned the case until the pupil should have won something, and the pupil has gone back to silk and wins nothing but the price of silk. *The notary has paid. The pupil, who bought a second copy, was allowed to read it standing.*

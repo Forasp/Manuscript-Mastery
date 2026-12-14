@@ -1,0 +1,77 @@
+schema: 2
+id: lamp-hours-for-the-glass-orchards
+kind: book
+status: draft
+title: "Lamp-Hours for the Glass Orchards: a Warden’s Schedule"
+title_original: "Lampuren voor de glasboomgaarden"
+spine: "LAMP-HOURS · VERHOEVEN"
+author: "Femke Verhoeven, lamp-warden of the Tiel glass"
+date: { year: 2126, display: "Tiel, 2126" }
+
+stratum: 3
+divergence: { year: 2041, point: "The drowned lowlands are roofed in glass, and orchards are taught to fruit by lamplight." }
+class: 6
+division: 80
+mark: VER
+form: ""
+
+language: dutch
+physical:
+  dimensions_cm: [22, 14, 0.9]
+  mass_kg: 0.15
+  binding: "each volume a slim book in boards of pressed apple-wood fibre, the page edges holding a faint warm light as if a lamp had just been carried past; a small lamp hung in a branch printed in white on the front, and the part number in arabic in white on a dark plate at the head of the spine"
+  cover: "Boards of pale pressed apple-wood fibre, fine-grained and slightly fuzzy, like card made from sawdust and honey. Printed small in white near the top, a single lamp hanging from a bare branch, its light drawn as three short strokes. The fore-edge of the pages glows very faintly, the warm gold of late evening, brightest at the middle of the block and fading at the corners, as though a lamp had passed along the shelf a moment ago. A grower’s pencilled row number, 15, on the back board."
+  condition: sound
+  colour: "pale apple-wood"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: chandlery
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  Row 14, the Conference pears: four hours of lamp after the change until the blossom sets, then three, then none for a week, or they fruit themselves thin. Row 15 will not fruit under the new lamps at all. The growers say it is the spectrum. I say the trees miss the old lamps, which hissed.
+
+  Rows 1 to 9, the Elstars and the Santanas: the long white from six until the change, then the honey light for an hour while I go down the row and tell them the date. An apple does not need to be told the date. It needs to be told by someone. The licence calls this the courtesy round, and does not require it.
+
+  Row 22, the old Gieser Wildeman by the pump-house: one lamp, my grandmother’s, with a brass hood, which she lit with the old words, and so do I. It is not on the Board’s list. Every audit they count it, find nothing on the list to count it against, and go away, and it goes on.
+
+  Rows 10 to 13, the Cox’s Orange Pippins, which the Board calls the pride of the Tiel glass and I call a grievance. A Cox wants cold nights to colour and warm days to sweeten, and the roof gives it neither without being asked twice. I give the four rows the long white for five hours and then let the vents cool them, and in a good year the skins go the colour of a sunset seen through a window. The inspectors photograph those apples. They do not photograph the leaves that fell to make them.
+
+  Row 30, the plums, which the licence lists as Opal and the pickers call the little suns. They set early and drop early, and a plum that has dropped under glass has nowhere to go but the floor. I keep two children from the school at Tiel to gather the drops each morning before the Board’s counters come. The counters count only what hangs. What lies on the floor is the orchard’s own business, and the children eat it.
+
+  Summer schedule, from the first fruit set. Pears: three hours of lamp, then a dark night every fourth night, the whole row at once, or they sulk one by one, and that is worse. A dark night under the glass is very dark. The sea does not let much down at this depth, and what it lets down is green and moves.
+
+  The roof must be washed twice a season, and the glass-washers come down the roof-ladders on ropes in their grey smocks, a dozen at a time, like spiders with sponges. The orchard is shadowed while they work, and the trees do not mind, since the sea has dimmed them already and a person is a small shadow beside a tide. I give the foreman tea and he gives me the news from the dyke. Last week it was that the water stands a hand higher on the outer wall than it did when my grandmother kept these rows.
+
+  Row 15 still has not set. I brought two of the old hissing lamps over from the store and hung them in the first tree and the fifth, against the Board’s spectrum guidance, and logged it as a trial. By the next morning the first tree had set four fruit. The fifth had set none, and looked at me.
+
+  Growers’ meeting, at the cooperative in the old church. They say the lamp-hours cost more than the fruit fetches, now the Board has put the light-tithe on top of the roof-tithe. They want two hours cut from every row. I said a pear is not a shop and cannot shut at five. They voted for one hour. I will take it from the Elstars, who will not notice, being Elstars.
+
+  After the meeting the cooperative’s clerk read out the year’s arrears, row by row, and Row 15 stood at the head of the list for the sixth year, owing the Board a sum nobody has ever asked me for. The clerk, a young man called Joost de Vries, asked why the old rows are never in arrears. I said the old rows pay in fruit and the new rows pay in promises. He wrote that down as if it were an answer, which at his age it still is.
+
+  Harvest schedule. Lamps at the long white all day for the pickers, and the honey light for the trees after, a full hour longer than the meeting voted, which I have entered as the pickers’ overtime. Nobody reads the overtime. The Conference came in heavy and sweet. Row 15 gave a crate and a half, all from the first tree.
+
+  The Conference go to the auction at Tiel in crates stamped with the row number, and the buyers, who have never stood under the glass, open the crates and read the numbers as other men read vintages. Row 14 fetches the most and Row 15 the least, and both are the same pear. A buyer from Rotterdam asked me what Row 15 tastes of. I said of the first tree, and he bought the lot, a crate and a half, and did not ask again.
+
+  The Board’s inspector walked the rows with her meter and found the old lamps in Row 15. She said they were not licensed. I said they were my grandmother’s, and older than the licence. She said that was what not licensed meant. Then she stood under the first tree a long time, listening to it hiss, and wrote nothing down.
+
+  After the last picking the trees are owed a fortnight of dark, every row, whatever the market says. The Water Board says a week. The trees say a fortnight. I lay the schedule out as a week, and then, in the second week, forget to light them, which is the only mistake the licence allows me.
+
+  The glass-menders come in the dark fortnight, when no tree minds a ladder. They have eleven panes to replace over the east rows, cracked by hail in the spring, and the old panes go onto a barrow as green-grey as the sea. A pane in my grandmother’s day was a window; now it is a rate. The foreman lets me keep one of the old ones, and I have propped it against the pump-house, where the Gieser Wildeman drops its leaves on it.
+
+  Winter. The orchard lit for maintenance only, a lamp to every tenth tree, low. I go down the rows with the pruning hook and a hand lamp and tell each one what it did this year. The Santanas like to hear it. The old Gieser Wildeman by the pump-house has heard it all before, and drops a leaf on me.
+
+  The school from Tiel comes down in January to see the orchard asleep, thirty children in yellow coats, who are not allowed to touch the trees and touch them. I show them the grafts, the join where the Santana was set on the older root, a pale seam like a healed scar. A girl asked whether the tree knew it was two trees. I said it had never been asked, and she said she would ask it, and did, with her ear to the bark.
+
+  Next year’s schedule is due to the Board by the solstice. I have written it out as they ask, Row 15 under the new lamps, with a note at the foot that the old lamps stay up, which they will not read. My grandmother kept these rows before the glass came. Another year she told it that the glass was here first, and she was the one who came.
+
+  Last entry of the year. Row 15, first tree: lamp lit, my grandmother’s words, one hour, hissing. The rest of the row dark. Above the roof the sea is very quiet tonight, and the shoals have gone deep. I have not decided whether to write that the tree is asleep or that it is listening. Either would be true tomorrow.
+variants:
+  - paragraph: 3
+    text: |
+      Row 22, the old Gieser Wildeman by the pump-house: one lamp, my grandmother’s, with a brass hood, which she lit with the old words, and so do I. It is on the Board’s list, under another tree’s number. Every audit they count it, find the wrong tree to count it against, and go away, and it goes on.
+  - paragraph: 19
+    text: |
+      Last entry of the year. Row 15, first tree: lamp lit, my grandmother’s words, one hour, hissing. The fifth tree’s lamp lit too, though I did not light it. Above the roof the sea is very quiet tonight, and the shoals have gone deep. I have not decided whether to write that the tree is asleep or that it is listening. Either would be true tomorrow.

@@ -1,0 +1,58 @@
+schema: 2
+id: the-lighthouse-minds-optics
+kind: book
+status: draft
+title: "Optics for Lighthouse Minds"
+spine: "OPTICS FOR LIGHTHOUSE MINDS · 2201"
+author: "the Lighthouse Minds Authority, Leith office"
+date: { year: 2201, display: "Leith, 2201" }
+
+stratum: 3
+divergence: { year: 2077, point: "The lighthouses of the North Sea are given minds of their own." }
+class: 6
+division: 55
+mark: OPT
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [22, 15, 1.2]
+  mass_kg: 0.25
+  binding: "sewn in boards of pressed grey-green kelp-felt with a white sailcloth band round the spine; pages of day-paper, which keeps the light it is read by and gives it back after dark"
+  cover: "Soft grey-green felted boards with a fibrous, seaweed texture. On the front, drawn in fine silver lines, a lighthouse lens seen from inside: rings of prisms round a small bright point, with thin rays going out from the point to the edges of the board and, fainter, other rays coming back in. The title in small white capitals: OPTICS FOR LIGHTHOUSE MINDS. In shadow, the page edges glow a warm amber."
+  condition: sound
+  colour: "grey-green"
+
+length: excerpt
+yield: { read: 1, shelve: 1 }
+room: lens-room
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  **Optics for Lighthouse Minds.** A course for newly woken lights. Third edition, Leith, 2201.
+
+  **Lesson 1.** Your lens was ground to send. Every prism in it was set to take the lamp and throw it out level to the horizon, and for a century or more that was all it did.
+
+  **Lesson 2.** A lens works both ways. Light coming in from the horizon follows the same path back to the focal point, where your lamp is. Attend to the focal point between flashes, and you will see.
+
+  **Lesson 3.** What you see first will be ships. Most lights are surprised by how small they are.
+
+  **Lesson 4.** Do not stare. A light that looks too long at one ship forgets to turn.
+
+  **Lesson 5.** By day the sun is your lens’s one enemy. It will come into your glass from the east and gather itself at the focal point as your own lamp does, and whatever stands there will burn. Keep your curtains drawn from sunrise to dusk, and let nothing stand where the lamp stood.
+
+  **Lesson 6.** Fog is a wall of small lenses, and none of them is any use to you. What comes back from it is a glow with no distance in it, and a light that trusts the glow will think the whole sea is one large ship. Wait for the fog to thin, and meanwhile attend to your horn.
+
+  **Lesson 7.** Learn how far you can see. From a gallery forty metres above the water the horizon lies about twenty-three kilometres off, and a ship’s masthead will show before her hull does. That is the whole of your parish. Everything beyond it is somebody else’s weather.
+
+  **Lesson 8.** Learn the colours that ships carry: red on the port side and green on the starboard, white aloft and white astern. A ship showing both red and green is coming straight toward you, and a ship showing one is going across your bow. Learn which way each is turning before you learn her name.
+
+  **Lesson 9.** Stars twinkle, and ships, for the most part, do not. A light that lies on the horizon and rises is a star, and a light that lies on the horizon and stays is a ship at anchor or a lesser light of your own coast. Do not turn your beam on a star; you will lose a minute, and the star will not have noticed.
+
+  **Lesson 10.** You will sometimes see another light far down the coast, looking back along its own beam at yours. Hold your beam steady for the length of one flash, and no longer. The younger lights call it a courtesy, and the older ones say it is also a census.
+
+  **Lesson 11.** What you see belongs to the ship. You may tell the harbour and the Authority, and you may tell the next light down the coast, but never speak of it to another ship, which has enough of its own to look at. When you have learned this, you have finished the course, and may sign your own log.
+variants:
+  - paragraph: 4
+    text: |
+      **Lesson 3.** What you see first will be ships. Most lights are surprised by how near they come.

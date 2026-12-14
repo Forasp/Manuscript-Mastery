@@ -1,0 +1,260 @@
+schema: 2
+id: the-canterbury-tales
+kind: book
+status: draft
+title: "The Canterbury Tales"
+spine: "THE CANTERBURY TALES"
+author: "Geoffrey Chaucer"
+date: { year: 1400, display: "England, c. 1387–1400; this text Oxford, 1900", approx: true }
+
+stratum: 0
+class: 8
+division: 10
+mark: CHA
+form: ""
+
+language: middle-english
+physical:
+  dimensions_cm: [22, 15, 3]
+  mass_kg: 0.55
+  binding: "a house fair copy: plain dove-grey cloth over boards, the open-hand watermark in every leaf"
+  cover: "A plain dove-grey board, unlettered but for the title stamped in small plain capitals: THE CANTERBURY TALES. No ornament; the cloth is new and the corners are sharp."
+  condition: pristine
+  colour: "dove grey"
+
+length: excerpt
+yield: { read: 2, shelve: 1 }
+room: own-timeline-wing
+tells: [imprint-checks]
+source:
+  edition: "The Complete Works of Geoffrey Chaucer, edited from numerous manuscripts by the Rev. Walter W. Skeat, vol. IV: The Canterbury Tales: Text, second edition (Oxford: Clarendon Press, 1900), the General Prologue, lines 1–42, 118–150 (the Prioress), 165–206 (the Monk), 270–284 (the Merchant), 285–308 and 309–360 (the Sergeant of the Law and the Franklin); Project Gutenberg #22120"
+  url: "https://www.gutenberg.org/ebooks/22120"
+  licence: public-domain
+
+text: |
+  Whan that Aprille with his shoures sote
+  The droghte of Marche hath perced to the rote,
+  And bathed every veyne in swich licour,
+  Of which vertu engendred is the flour;
+  Whan Zephirus eek with his swete breeth
+  Inspired hath in every holt and heeth
+  The tendre croppes, and the yonge sonne
+  Hath in the Ram his halfe cours y-ronne,
+  And smale fowles maken melodye,
+  That slepen al the night with open yë,
+  (So priketh hem nature in hir corages):
+  Than longen folk to goon on pilgrimages
+  (And palmers for to seken straunge strondes)
+  To ferne halwes, couthe in sondry londes;
+  And specially, from every shires ende
+  Of Engelond, to Caunterbury they wende,
+  The holy blisful martir for to seke,
+  That hem hath holpen, whan that they were seke.
+
+  Bifel that, in that seson on a day,
+  In Southwerk at the Tabard as I lay
+  Redy to wenden on my pilgrimage
+  To Caunterbury with ful devout corage,
+  At night was come in-to that hostelrye
+  Wel nyne and twenty in a companye,
+  Of sondry folk, by aventure y-falle
+  In felawshipe, and pilgrims were they alle,
+  That toward Caunterbury wolden ryde;
+  The chambres and the stables weren wyde,
+  And wel we weren esed atte beste.
+  And shortly, whan the sonne was to reste,
+  So hadde I spoken with hem everichon,
+  That I was of hir felawshipe anon,
+  And made forward erly for to ryse,
+  To take our wey, ther as I yow devyse.
+
+  But natheles, whyl I have tyme and space,
+  Er that I ferther in this tale pace,
+  Me thinketh it acordaunt to resoun,
+  To telle yow al the condicioun
+  Of ech of hem, so as it semed me,
+  And whiche they weren, and of what degree;
+  And eek in what array that they were inne:
+  And at a knight than wol I first biginne.
+
+  […]
+
+  Ther was also a Nonne, a PRIORESSE,
+  That of hir smyling was ful simple and coy;
+  Hir gretteste ooth was but by sëynt Loy;
+  And she was cleped madame Eglentyne.
+  Ful wel she song the service divyne,
+  Entuned in hir nose ful semely;
+  And Frensh she spak ful faire and fetisly,
+  After the scole of Stratford atte Bowe,
+  For Frensh of Paris was to hir unknowe.
+
+  At mete wel y-taught was she with-alle;
+  She leet no morsel from hir lippes falle,
+  Ne wette hir fingres in hir sauce depe.
+  Wel coude she carie a morsel, and wel kepe,
+  That no drope ne fille up-on hir brest.
+  In curteisye was set ful muche hir lest.
+  Hir over lippe wyped she so clene,
+  That in hir coppe was no ferthing sene
+  Of grece, whan she dronken hadde hir draughte.
+  Ful semely after hir mete she raughte,
+  And sikerly she was of greet disport,
+  And ful plesaunt, and amiable of port,
+  And peyned hir to countrefete chere
+  Of court, and been estatlich of manere,
+  And to ben holden digne of reverence.
+
+  But, for to speken of hir conscience,
+  She was so charitable and so pitous,
+  She wolde wepe, if that she sawe a mous
+  Caught in a trappe, if it were deed or bledde.
+  Of smale houndes had she, that she fedde
+  With rosted flesh, or milk and wastel-breed.
+  But sore weep she if oon of hem were deed,
+  Or if men smoot it with a yerde smerte:
+  And al was conscience and tendre herte.
+
+  […] A MONK ther was, a fair for the maistrye,
+  An out-rydere, that lovede venerye;
+  A manly man, to been an abbot able.
+  Ful many a deyntee hors hadde he in stable:
+  And, whan he rood, men mighte his brydel here
+  Ginglen in a whistling wind as clere,
+  And eek as loude as dooth the chapel-belle,
+  Ther as this lord was keper of the celle.
+  The reule of seint Maure or of seint Beneit,
+  By-cause that it was old and som-del streit,
+  This ilke monk leet olde thinges pace,
+  And held after the newe world the space.
+
+  He yaf nat of that text a pulled hen,
+  That seith, that hunters been nat holy men;
+  Ne that a monk, whan he is cloisterlees,
+  Is lykned til a fish that is waterlees;
+  This is to seyn, a monk out of his cloistre.
+  But thilke text held he nat worth an oistre;
+  And I seyde, his opinioun was good.
+  What sholde he studie, and make him-selven wood,
+  Upon a book in cloistre alwey to poure,
+  Or swinken with his handes, and laboure,
+  As Austin bit? How shal the world be served?
+  Lat Austin have his swink to him reserved.
+
+  Therfore he was a pricasour aright;
+  Grehoundes he hadde, as swifte as fowel in flight;
+  Of priking and of hunting for the hare
+  Was al his lust, for no cost wolde he spare.
+  I seigh his sleves purfiled at the hond
+  With grys, and that the fyneste of a lond;
+  And, for to festne his hood under his chin,
+  He hadde of gold y-wroght a curious pin:
+  A love-knotte in the gretter ende ther was.
+  His heed was balled, that shoon as any glas,
+  And eek his face, as he had been anoint.
+  He was a lord ful fat and in good point;
+  His eyen stepe, and rollinge in his heed,
+  That stemed as a forneys of a leed;
+  His botes souple, his hors in greet estat.
+  Now certeinly he was a fair prelat;
+  He was nat pale as a for-pyned goost.
+  A fat swan loved he best of any roost.
+  His palfrey was as broun as is a berye.
+
+  […] A MARCHANT was ther with a forked berd,
+  In mottelee, and hye on horse he sat,
+  Up-on his heed a Flaundrish bever hat;
+  His botes clasped faire and fetisly.
+  His resons he spak ful solempnely,
+  Souninge alway thencrees of his winning.
+  He wolde the see were kept for any thing
+  Bitwixe Middelburgh and Orewelle.
+  Wel coude he in eschaunge sheeldes selle.
+  This worthy man ful wel his wit bisette;
+  Ther wiste no wight that he was in dette,
+  So estatly was he of his governaunce,
+  With his bargaynes, and with his chevisaunce.
+  For sothe he was a worthy man with-alle,
+  But sooth to seyn, I noot how men him calle.
+
+  […]
+
+  A CLERK ther was of Oxenford also,
+  That un-to logik hadde longe y-go.
+  As lene was his hors as is a rake,
+  And he nas nat right fat, I undertake;
+  But loked holwe, and ther-to soberly.
+  Ful thredbar was his overest courtepy;
+  For he had geten him yet no benefyce,
+  Ne was so worldly for to have offyce.
+  For him was lever have at his beddes heed
+  Twenty bokes, clad in blak or reed,
+  Of Aristotle and his philosophye,
+  Than robes riche, or fithele, or gay sautrye.
+  But al be that he was a philosophre,
+  Yet hadde he but litel gold in cofre;
+  But al that he mighte of his freendes hente,
+  On bokes and on lerninge he it spente,
+  And bisily gan for the soules preye
+  Of hem that yaf him wher-with to scoleye.
+  Of studie took he most cure and most hede.
+  Noght o word spak he more than was nede,
+  And that was seyd in forme and reverence,
+  And short and quik, and ful of hy sentence.
+  Souninge in moral vertu was his speche,
+  And gladly wolde he lerne, and gladly teche.
+
+  […] A SERGEANT OF THE LAWE, war and wys,
+  That often hadde been at the parvys,
+  Ther was also, ful riche of excellence.
+  Discreet he was, and of greet reverence:
+  He semed swich, his wordes weren so wyse.
+  Iustyce he was ful often in assyse,
+  By patente, and by pleyn commissioun;
+  For his science, and for his heigh renoun
+  Of fees and robes hadde he many oon.
+  So greet a purchasour was no-wher noon.
+  Al was fee simple to him in effect,
+  His purchasing mighte nat been infect.
+  No-wher so bisy a man as he ther nas,
+  And yet he semed bisier than he was.
+  In termes hadde he caas and domes alle,
+  That from the tyme of king William were falle.
+  Therto he coude endyte, and make a thing,
+  Ther coude no wight pinche at his wryting;
+  And every statut coude he pleyn by rote.
+  He rood but hoomly in a medlee cote
+  Girt with a ceint of silk, with barres smale;
+  Of his array telle I no lenger tale.
+
+  A FRANKELEYN was in his companye;
+  Whyt was his berd, as is the dayesye.
+  Of his complexioun he was sangwyn.
+  Wel loved he by the morwe a sop in wyn.
+  To liven in delyt was ever his wone,
+  For he was Epicurus owne sone,
+  That heeld opinioun, that pleyn delyt
+  Was verraily felicitee parfyt.
+  An housholdere, and that a greet, was he;
+  Seint Iulian he was in his contree.
+  His breed, his ale, was alwey after oon;
+  A bettre envyned man was no-wher noon.
+  With-oute bake mete was never his hous,
+  Of fish and flesh, and that so plentevous,
+  It snewed in his hous of mete and drinke,
+  Of alle deyntees that men coude thinke.
+
+  After the sondry sesons of the yeer,
+  So chaunged he his mete and his soper.
+  Ful many a fat partrich hadde he in mewe,
+  And many a breem and many a luce in stewe.
+  Wo was his cook, but-if his sauce were
+  Poynaunt and sharp, and redy al his gere.
+  His table dormant in his halle alway
+  Stood redy covered al the longe day.
+  At sessiouns ther was he lord and sire;
+  Ful ofte tyme he was knight of the shire.
+  An anlas and a gipser al of silk
+  Heng at his girdel, whyt as morne milk.
+  A shirreve hadde he been, and a countour;
+  Was no-wher such a worthy vavasour.

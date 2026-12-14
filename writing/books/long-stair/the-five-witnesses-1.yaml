@@ -1,0 +1,75 @@
+schema: 2
+id: the-five-witnesses-1
+kind: book
+status: draft
+title: "The Five Witnesses: Whether the Senses Report What Is, Part I"
+title_original: "De vijf getuigen, eerste deel"
+spine: "VERWEY · GETUIGEN"
+author: "Cornelis Verwey, apothecary"
+date: { year: 1686, display: "Utrecht, 1686" }
+
+stratum: 0
+class: 1
+division: 10
+mark: VER
+form: ""
+
+language: dutch
+physical:
+  dimensions_cm: [17, 10.5, 1.5]
+  mass_kg: 0.22
+  binding: "octavo in speckled brown calf, a small gilt eye tooled in the centre of the front board; VERWEY · GETUIGEN on a red morocco label on the spine, and the volume numeral (I.1 to I.19) in gilt roman on a small plate at the head, uniform with the rest of the work"
+  cover: "Brown calf sprinkled with darker specks like a thrush’s egg, the corners bumped round. In the middle of the front board a tiny gilt eye, almond-shaped, with a dot for the pupil, its gilt still bright. A red label on the spine carries the author and the work in gilt capitals, and a small plate at the head the volume numeral."
+  condition: sound
+  colour: "speckled brown"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+set: { id: the-five-witnesses, index: 1, of: 5 }
+room: long-stair
+tells: [imprint-checks]
+
+text: |
+  *The First Witness: Sight.* I am an apothecary on the Oudegracht, at the sign of the Three Pestles, and for nine winters I have stood at the back of the lectures in the chapter-house by the Dom, behind the students, with my hat in my hand. The professors ask whether the senses report what is. They never call the senses to answer. I shall.
+
+  I have sat on the bench of the guild these six years and heard carters, bargemen and maidservants examined for the magistrates. A witness is not believed because she is respectable but because she agrees with the others, and because, when she has been wrong before, she was wrong in ways we can name. I shall examine the senses so, one a year, as my shop allows.
+
+  Call the first witness. Sight, of this city, very old, of good family. Has seen the sun go round the earth every day of her life, and swears to it. Has seen a stick bend in a basin of water, and swears to that too. I ask the court to note that she has never once been fined for either, and is called first in every case.
+
+  ---
+
+  Examined on the stick. Witness, did you see the stick bend? I did. Is it bent? It is not; I have taken it out. Then you swore falsely? I swore to what I saw. The court will observe that this is the whole difficulty in one answer, and that Sight gives it every time, without blushing, and is quite right.
+
+  Examined on the tower. Witness, from the foot of the Dom the tower is square. From the far end of the Maliebaan, at dusk, you have sworn it round. Which is it? Square, says Sight, near; round, far off. And which is the tower? She does not know. She has never stood at any distance from it but some distance.
+
+  Examined on the sun. Witness, the professors say the earth turns and the sun stands. You have seen the sun move. Do you withdraw? She does not. She says she reports motion, and leaves it to the court to say whose. I find this honest. She is a good witness of how things seem and a poor one of why, and she has never claimed the second.
+
+  Examined on the comet. Witness, six winters since you saw a star with a tail over the Dom, and swore to it before the whole city. Was it a star? She says it was. It was not, say the professors; it was a vapour, or a fire, or a warning, and they have not agreed which. The court notes that for once she was not alone, that the corroboration is complete, and that the explanation is nowhere.
+
+  Examined on the looking-glass. Witness, in the glass on my wall you see a second apothecary, who lifts his left hand when I lift my right. Is he there? She says he is there to look at. The court asks whether he can be spoken to. She says he cannot, and is vexed at the question, which she thinks a trick.
+
+  Examined on the coat. Witness, a man came into my shop in a coat you swore was green at noon and brown by the candle. Which is the coat? She says it is the coat. Which colour? She says that is a different question, and asks that the man be brought back at noon. I record this answer in her favour, and the colour of the coat in no one’s.
+
+  ---
+
+  What she cannot reach. The inside of a loaf. The back of the moon. The air, which she looks through all day and swears is nothing. A man’s intentions, though she will swear to a face as readily as to a stick. In my shop she cannot tell sugar of lead from honest sugar, and I keep them on separate shelves, which is to say I do not trust her with my life.
+
+  Her corroborators. Touch will often support her: the stick is straight to the hand. Hearing seldom, being busy elsewhere. Taste never, as she does not get the chance. Where Touch and Sight agree, I have found the thing to be so, mostly. Where they quarrel, as over the stick, I have found that Touch is right, and that nobody minds Sight being wrong.
+
+  The spectacles. When an old man’s Sight grows dim he goes to the spectacle-maker on the Neude, and comes out swearing he sees as in his youth. Does he? She says he sees more than he did, and cannot tell whether the glasses are honest. This is the only occasion on which I have heard her ask for a corroborator, and the court was moved to oblige her with a second pair.
+
+  A note from the Three Pestles. A girl came in last spring for something to make her see her sweetheart in a dream. I sold her nothing and told her to look at him by day. She said she had, and that was the trouble: he looked better in the dark. I record it as evidence that Sight is a partisan witness, and knows it.
+
+  A second note. A glazier’s widow came in for eyebright, to see the better, and I sold it her with a warning that it would do nothing. She came back in a week and said she saw very well. I record that the improvement was in the one who consulted the witness, and not in the witness.
+
+  ---
+
+  Her character. Sight is the vainest of the five and the most generous. She reports colours nobody asked for. She is up before the others and goes to bed after. She fills every corner she cannot see with something likely, as a painter fills the corner of a canal with a dog, and then swears to the dog.
+
+  Her age. Sight is the first of the five to fail, and the last to admit it. A man of fifty can no longer read the small print of an almanac, and swears the printers have grown lazy. A woman of sixty holds her thread at arm’s length and says the needles are smaller. The professors, who are all over fifty, are the only persons who still insist upon her testimony without glasses.
+
+  Cross-examined by the other witnesses, she lost her temper only once, with Touch, who said the stick was straight. Sight said that Touch has never seen anything in her life and is in no position. The court reminded them both that they are of one household, and live in the same head, and must eat at the same table.
+
+  Examined last, on the dark. Witness, in a room without a candle, what do you report? She says nothing, and is proud of it. I ask whether nothing is a report. She says the court will find it the most accurate she has ever given, and I have set it in the book as such.
+
+  Verdict on the first witness. Sight is honest about what she sees and careless about what is. She is to be believed on colours, on faces at a short distance and in daylight, and on nothing in a basin. She is to be called first, as is the custom, and never alone. Costs to be borne by the professors, who rely on her most.

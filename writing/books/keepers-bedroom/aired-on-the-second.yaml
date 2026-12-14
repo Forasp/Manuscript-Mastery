@@ -1,0 +1,44 @@
+schema: 2
+id: aired-on-the-second
+kind: document
+status: draft
+review: [orcadian-reader]
+title: "Aired on the Second"
+spine: ""
+author: "Morgan Flett, the Eleventh Keeper"
+date: { year: null, display: "the Margin, house-year 21 of the Eleventh Keeping" }
+home_slot: keepers-bedroom.washstand
+carryable_in_pocket: true
+
+language: english
+physical:
+  dimensions_cm: [12.5, 9, 0.05]
+  mass_kg: 0.006
+  binding: "none: a plain postcard-weight card, cut down from the back of a house catalogue card, written on one side in soft pencil and propped against the water jug on the washstand; the house’s open-hand watermark in one corner"
+  cover: "A small buff card leaning against a white water jug, curled a little at the corners from the damp of the basin. Small upright pencil writing, close-set, in short lines like a log. The top line is the date. Near the foot, two initials: M.F."
+  condition: sound
+  colour: "buff"
+
+length: fragment
+drop_cap: false
+yield: { read: 2, shelve: 0 }
+clues: [C-08]
+teaches: [keepers-bedroom:made, keepers-bedroom:wake-the-cat]
+teaches_at: { "keepers-bedroom:made": 4, "keepers-bedroom:wake-the-cat": 4 }
+puzzles: [keepers-bedroom.made, keepers-bedroom.wake-novel]
+room: keepers-bedroom
+
+text: |
+  House-year 21, the second. Window up at nine. Wind none. Aired the room, beat the rug, made the bed. Window down at four.
+
+  Made up the night I came, this room, as if someone had just stepped out of it. Slept here twenty years. I keep to the narrow bed over the study now, where the work is, and air this one on the second of every month, by the calendar I keep for home: the day I came.
+
+  For whoever has the room:
+
+  Bed — both pillows back on it, and the cat back on the pillow.
+  Pegs — nightshirt, cardigan. Slippers under the bed.
+  A collar turned up on the stair landing my first year, with a bell and a name on it. Tried it on the cat. Nothing. Not mine to wake, then. It’s back on the landing.
+
+  The light at Selvar had a cat. It stopped with the light when I left.
+
+  M.F.

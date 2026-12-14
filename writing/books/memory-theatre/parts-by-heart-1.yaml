@@ -1,0 +1,76 @@
+schema: 2
+id: parts-by-heart-1
+kind: book
+status: draft
+title: "Parts by Heart: the Commonplace-Book of a Player at the Red Bull, under the Commonwealth, Part I: Of Learning a Part from Its Cues"
+spine: "PARTS"
+author: "Tobias Rendle, player"
+date: { year: 1651, display: "London, 1651" }
+
+stratum: 2
+divergence: { year: 1642, point: "Parliament never closes the playhouses, and the London stages play on through the Commonwealth." }
+class: 1
+division: 40
+mark: REN
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [19, 14, 1.4]
+  mass_kg: 0.25
+  binding: "the first of three quarto-sized commonplace-books cut down to octavo, in limp vellum gone the colour of weak ale, tied with faded red tape; a player’s list of his parts written up the inside of the front cover in brown ink; PARTS in ink on the spine, and the volume number (1.1 to 1.18) in arabic on a small plate at the head of the spine"
+  cover: "A soft, slightly warped book in limp vellum the pale brownish yellow of weak ale, darker along the fore-edge where a thumb has worked at it. The leaves were cut down from a larger size, and the ruling of the old margins shows at the edges. A length of red tape, faded nearly to pink, ties it shut in a bow. PARTS is written down the spine in brown ink, in a quick, practised hand."
+  condition: worn
+  colour: "buff"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: parts-by-heart, index: 1, of: 3 }
+room: memory-theatre
+tells: [imprint-wrong]
+
+text: |
+  *The commonplace-book of Tobias Rendle, hired man of the company at the Red Bull in St John Street, Clerkenwell; begun at Michaelmas 1651, in which I set down what I learn of my trade, since nobody else will.*
+
+  Monday a new part, the Usurer’s Brother: forty lines and cues. I have no notion what the play is about, and shall not until Thursday, when I am in it. The cue is everything. Miss your cue and you have not forgotten your line. You have forgotten the man who speaks before you.
+
+  The part comes as a roll, sheets pasted end to end, my speeches written out fair by the book-keeper’s boy. Before each speech stand the last two or three words of the man before me, run out to the right on a long ruled line: that is the cue. It is all I am given of the play. The rest I take on trust.
+
+  The book-keeper’s boy writes my parts, and writes them fast. In the Usurer’s Brother he gave me for my first cue the words *and brothers*, and on Monday evening I learned it so, and said it to myself up and down the Goswell Road until Tuesday, when Tebbutt looked over my shoulder and said that no man in the play says *brothers*. It is *brother*, and a sparrow could have told the difference. I now take my roll to the window, where the ending of a word shows.
+
+  Wednesday there is a half-rehearsal, which means that the sharers stand in a ring in the tiring-house with their rolls in their hands and say what they remember, and the hired men stand at the back and listen for their cues without being given any. No man tells you where you will come in. The Usurer thumps the table at the end of his great speech. When the thumping stops, you go on. This is the only direction a hired man gets, and it is plenty.
+
+  ---
+
+  I learn walking. Up St John Street and down the Goswell Road, the roll in my fist, saying the cue in a small voice and my line in a big one, so that the two are tied together in me like a horse to a post. The carters take me for a madman and give me the wall. A part learned sitting is a part that sits.
+
+  Tuesday the words, Wednesday the cues to the words, and Thursday I must learn to wait, which is the hardest. A hired man who knows his line too well speaks it on the first word that sounds like his cue, and steps on a sharer’s best speech, and is fined sixpence. I was, in August. It was a very good speech.
+
+  My cues in this part are mostly *gold*, which the Usurer says often, and *brother*, which everybody says. A cue that is a common word is a trap. I have marked on my roll which *gold* is mine: the one that comes after *and the candles*. Before it there are four golds that belong to other men, and I must let them go by.
+
+  The fines are written on a board by the stair, in the book-keeper’s fair hand: sixpence for stepping on a speech, a shilling for missing an entry, two shillings for a man who comes on drunk, and fourpence for a hired man who corrects a sharer’s line, even when it is wrong. I have paid the first. I have not yet paid the last. I am told it is the dearest, since the sharer who is corrected will always remember who did it.
+
+  ---
+
+  Thursday, the first afternoon. I learned what the play was about in the third act, from the yard, who knew before me, having paid. It is about a usurer whose brother is a better man and poorer, and I am the brother, and am robbed in the second act and righted in the fifth, and go off with a purse, very happy, to no applause.
+
+  The Red Bull yard does not sit still for a hired man. They throw nutshells at the slow, and at the quick they throw nothing, which is praise. In the fourth act a prentice by the stage called out my cue before the Usurer could, having learned the old man’s ways in two acts. I spoke my line to the prentice. It went very well.
+
+  Friday, in it a second time, and at the *gold* after *candles* my line went from me as a sparrow goes out of a hedge. It did not go far. It never does. I stood, and the book-keeper behind the arras gave me three words, low and flat, and the line came back and sat down. The yard saw nothing. My knees saw everything.
+
+  After the play the sharers have a pot in the tiring-house, and the hired men have a pot at the door, which is nearer the street and cheaper. I take mine with the boy who plays the women, a lad of fifteen with a cutler for a father and a voice that is breaking. He learns the lady’s cues in a lady’s voice and the men’s in his own, and must unlearn the one while playing the other. His voice broke on the stage on Friday, and the yard cheered it as a clever effect.
+
+  The prentices in the yard are my hardest masters. They know every play in London, being at all of them by turns, and some can say half a part without the book. A tanner’s boy with a cough called my cue before the Usurer could, on Friday, not to spoil me but because he had sixpence on my stumbling. I did not stumble, and he lost it, and gave me a nut. I have it still.
+
+  ---
+
+  A part is not kept in the head like coin in a purse. It is kept in the breath, and the hand, and above all in the man who speaks before. Give me a new man before me, with another voice, and my line will not come to his cue as it came to the old one’s. I have tried it, and stood there like a post.
+
+  Old Tebbutt, who has been a hired man since before the year the Members talked of shutting the playhouses and thought better of it, says: learn the cue in the other man’s voice. Go and hear him say it. Buy him a pot at the door and make him say *gold* three times. He will think you a fool, and you will never miss him.
+
+  Tebbutt has a second rule, which is to hold something. A hired man with a cup in his hand, or a letter, or a stick, knows where his hands are, and a man who knows where his hands are knows his line, for the two are kept in the same part of him. I have tried it. In the Brother I held a purse the whole of the fifth act, and the line came every night as straight as the purse hung.
+
+  Saturday the play was taken off, the sharers judging that the yard has had enough of usury. Monday I am a Constable in *The Cutpurse of Cheapside*, thirty lines. The Brother I have still. He will not go out of me for a month, and then he will go quiet, until somebody says *and the candles, gold* in my hearing, and I answer him before I can stop.
+
+  Christmas week, the Constable again, the *Cutpurse* being brought back for the holidays. Thirty lines and a lantern, and the cues are all *hold* and *stand*, which every man in the yard can say, so that the yard is on the watch for a slip. Tebbutt asked to hear me. He gave me my first cue in the book-keeper’s flat voice, as near as he could, and I answered, and neither of us said a word more about it.

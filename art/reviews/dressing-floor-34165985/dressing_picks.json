@@ -1,0 +1,1470 @@
+{
+ "vestibule": {
+  "family": "A",
+  "skip": null,
+  "picks": [
+   {
+    "name": "Turkey rug before the desk",
+    "kind": "reuse",
+    "mesh": "SM_Rug_Turkey",
+    "size": [
+     3,
+     4,
+     0.02
+    ],
+    "where": "disc 0.48,4.62",
+    "why": "warms the black-and-white floor in front of the circulation desk; desk itself untouched"
+   },
+   {
+    "name": "Floor candelabra pair",
+    "kind": "NEW",
+    "mesh": "SM_FloorCandelabra",
+    "size": [
+     0.6,
+     0.6,
+     1.9
+    ],
+    "where": "discs -1.02,-4.38 and 4.48,-3.38",
+    "why": "flanks the barred outer doors (set off the door line)"
+   },
+   {
+    "name": "Porter's bench",
+    "kind": "reuse",
+    "mesh": "SM_WindowSeat",
+    "size": [
+     1.8,
+     0.5,
+     0.5
+    ],
+    "where": "disc -6.52,-2.88",
+    "why": "waiting bench by the porter's alcove, clear of the bedroom door"
+   },
+   {
+    "name": "Panel tapestry",
+    "kind": "NEW",
+    "mesh": "SM_Tapestry_4m",
+    "size": [
+     4,
+     0.1,
+     3.5
+    ],
+    "where": "wall: east panelling",
+    "why": "breaks the tall panelled walls; hall reads as a grand entrance"
+   }
+  ],
+  "bare_pct": 69
+ },
+ "reading-room": {
+  "family": "B",
+  "skip": null,
+  "picks": [
+   {
+    "name": "Central runner",
+    "kind": "NEW",
+    "mesh": "SM_Rug_Runner_8m",
+    "size": [
+     1.6,
+     8,
+     0.02
+    ],
+    "where": "discs 247.23,-3.62 to 252.98,-3.62",
+    "why": "runs the length of the long room past the great lectern"
+   },
+   {
+    "name": "Library tables",
+    "kind": "reuse",
+    "mesh": "SM_LibraryTable_4m",
+    "size": [
+     4,
+     1.2,
+     0.8
+    ],
+    "where": "discs 245.48,3.88 and 254.48,3.88",
+    "why": "collegiate reading tables; reading desk keeps its slot"
+   },
+   {
+    "name": "Reading chairs",
+    "kind": "reuse",
+    "mesh": "SM_ReadingChair",
+    "size": [
+     0.7,
+     0.7,
+     1
+    ],
+    "where": "around the tables",
+    "why": "seats for the tables"
+   },
+   {
+    "name": "Globe on stand",
+    "kind": "reuse",
+    "mesh": "SM_GlobeStand",
+    "size": [
+     0.8,
+     0.8,
+     1.2
+    ],
+    "where": "disc 260.48,-4.12",
+    "why": "classic reading-room silhouette (NOT the Map Gallery globe)"
+   }
+  ],
+  "bare_pct": 78
+ },
+ "scriptorium": {
+  "family": "B",
+  "skip": null,
+  "picks": [
+   {
+    "name": "Copying lecterns",
+    "kind": "reuse",
+    "mesh": "SM_Lectern",
+    "size": [
+     0.6,
+     0.5,
+     1.3
+    ],
+    "where": "disc 1496.47,-3.88 (row of 3)",
+    "why": "lore names copying lecterns"
+   },
+   {
+    "name": "Runner, retint undyed linen",
+    "kind": "NEW",
+    "mesh": "SM_Rug_Runner_8m",
+    "size": [
+     1.6,
+     8,
+     0.02
+    ],
+    "where": "disc 1504.72,-1.38",
+    "why": "pale floor cloth for a white room"
+   },
+   {
+    "name": "Drying rack for sheets (retint)",
+    "kind": "NEW",
+    "mesh": "SM_ToolRack_Wall",
+    "size": [
+     2,
+     0.2,
+     1.6
+    ],
+    "where": "wall: south",
+    "why": "sheets hung to dry; the rack, not clutter, fills wall"
+   },
+   {
+    "name": "Paper chest",
+    "kind": "reuse",
+    "mesh": "SM_BlanketChest",
+    "size": [
+     1.2,
+     0.6,
+     0.6
+    ],
+    "where": "disc 1492.47,0.62",
+    "why": "stock of blank sheets; clear of press-door cupboard"
+   }
+  ],
+  "bare_pct": 68
+ },
+ "chronicle-stacks": {
+  "family": "A",
+  "skip": null,
+  "picks": [
+   {
+    "name": "Aisle runner",
+    "kind": "NEW",
+    "mesh": "SM_Rug_Runner_8m",
+    "size": [
+     1.6,
+     8,
+     0.02
+    ],
+    "where": "discs 1749.12,2.38 and 1752.88,6.38",
+    "why": "marks the main aisle toward the cage"
+   },
+   {
+    "name": "Reading tables",
+    "kind": "reuse",
+    "mesh": "SM_LibraryTable_4m",
+    "size": [
+     4,
+     1.2,
+     0.8
+    ],
+    "where": "disc 1739.38,1.62",
+    "why": "grand Act II stacks need a reading floor"
+   },
+   {
+    "name": "Atlas stands",
+    "kind": "reuse",
+    "mesh": "SM_AtlasStand",
+    "size": [
+     0.8,
+     0.6,
+     1.1
+    ],
+    "where": "disc 1749.88,-5.38",
+    "why": "annals laid open for consultation"
+   },
+   {
+    "name": "Floor candelabra",
+    "kind": "NEW",
+    "mesh": "SM_FloorCandelabra",
+    "size": [
+     0.6,
+     0.6,
+     1.9
+    ],
+    "where": "disc 1744.12,-8.88",
+    "why": "tall light in the stair hall; keeps cage nook lamp as the focal light"
+   }
+  ],
+  "bare_pct": 79
+ },
+ "long-stair": {
+  "family": "A",
+  "skip": null,
+  "picks": [
+   {
+    "name": "Landing tapestries",
+    "kind": "NEW",
+    "mesh": "SM_Tapestry_4m",
+    "size": [
+     4,
+     0.1,
+     3.5
+    ],
+    "where": "wall: stairwell drum per landing",
+    "why": "fills the tall spiral void"
+   },
+   {
+    "name": "Hanging lantern chain / banners",
+    "kind": "NEW",
+    "mesh": "SM_Banner_Hanging",
+    "size": [
+     1.2,
+     0.1,
+     4
+    ],
+    "where": "stairwell void (hung)",
+    "why": "silhouette for a four-storey shaft"
+   },
+   {
+    "name": "Window seats on landings",
+    "kind": "reuse",
+    "mesh": "SM_WindowSeat",
+    "size": [
+     1.2,
+     0.5,
+     0.5
+    ],
+    "where": "discs 752.38,4.62 and 754.88,-1.62",
+    "why": "each landing a \"small reading room\""
+   },
+   {
+    "name": "Rush rug at the stair foot",
+    "kind": "reuse",
+    "mesh": "SM_Rug_Rush",
+    "size": [
+     2.5,
+     3,
+     0.02
+    ],
+    "where": "disc 745.62,-3.38",
+    "why": "where books drifted; keep clear of seventh step, toppled case and collar landing"
+   }
+  ],
+  "bare_pct": 72
+ },
+ "own-timeline-wing": {
+  "family": "A",
+  "skip": null,
+  "picks": [
+   {
+    "name": "Long runner",
+    "kind": "NEW",
+    "mesh": "SM_Rug_Runner_8m",
+    "size": [
+     1.6,
+     8,
+     0.02
+    ],
+    "where": "discs 7504.62,-0.38 to 7513.62,-1.88",
+    "why": "epilogue wing is 1440 m2 \u2014 a runner gives a processional line"
+   },
+   {
+    "name": "Floor candelabra row",
+    "kind": "NEW",
+    "mesh": "SM_FloorCandelabra",
+    "size": [
+     0.6,
+     0.6,
+     1.9
+    ],
+    "where": "discs 7477.12,1.88 / 7487.88,-2.38 / 7495.12,0.62",
+    "why": "rhythm down the length"
+   },
+   {
+    "name": "Columns",
+    "kind": "retint",
+    "mesh": "SM_Column_6m",
+    "size": [
+     0.8,
+     0.8,
+     6
+    ],
+    "where": "between discs, along the long axis",
+    "why": "divides the vast floor into bays"
+   },
+   {
+    "name": "Display cases",
+    "kind": "reuse",
+    "mesh": "SM_DisplayCase",
+    "size": [
+     1.4,
+     0.7,
+     1.2
+    ],
+    "where": "disc 7513.62,-1.88 edges",
+    "why": "your own record shown like an exhibit"
+   },
+   {
+    "name": "Tapestries",
+    "kind": "NEW",
+    "mesh": "SM_Tapestry_4m",
+    "size": [
+     4,
+     0.1,
+     3.5
+    ],
+    "where": "wall: long walls",
+    "why": "fills wall height"
+   }
+  ],
+  "bare_pct": 84
+ },
+ "catalogue-hall": {
+  "family": "A",
+  "skip": null,
+  "picks": [
+   {
+    "name": "Columns ringing the well",
+    "kind": "retint",
+    "mesh": "SM_Column_6m",
+    "size": [
+     0.8,
+     0.8,
+     6
+    ],
+    "where": "discs 4997.12,5.38 / 4988.88,2.38 / 4986.12,-3.88 rim",
+    "why": "breaks the 1200 m2 floor; keep the lectern dais and rolling-case floor sockets/rails clear"
+   },
+   {
+    "name": "Radial runners",
+    "kind": "NEW",
+    "mesh": "SM_Rug_Runner_8m",
+    "size": [
+     1.6,
+     8,
+     0.02
+    ],
+    "where": "discs 4985.12,10.88 and 5010.88,-1.12",
+    "why": "lead from doors to the dais without crossing rails"
+   },
+   {
+    "name": "Library tables",
+    "kind": "reuse",
+    "mesh": "SM_LibraryTable_4m",
+    "size": [
+     4,
+     1.2,
+     0.8
+    ],
+    "where": "disc 4985.12,10.88 (outside rail ring)",
+    "why": "catalogue users' tables"
+   },
+   {
+    "name": "Floor candelabra",
+    "kind": "NEW",
+    "mesh": "SM_FloorCandelabra",
+    "size": [
+     0.6,
+     0.6,
+     1.9
+    ],
+    "where": "around dais at 6 m",
+    "why": "lamp-lit last night (lore: every lamp lit)"
+   },
+   {
+    "name": "Hanging lamps/banners in the well",
+    "kind": "NEW",
+    "mesh": "SM_Banner_Hanging",
+    "size": [
+     1.2,
+     0.1,
+     4
+    ],
+    "where": "well (hung)",
+    "why": "three-floor height"
+   }
+  ],
+  "bare_pct": 85
+ },
+ "chapel-of-rites": {
+  "family": "C",
+  "skip": null,
+  "picks": [
+   {
+    "name": "Pews",
+    "kind": "NEW",
+    "mesh": "SM_Pew",
+    "size": [
+     3,
+     0.6,
+     1
+    ],
+    "where": "discs 4248.88,-0.28 and 4242.62,-0.28",
+    "why": "a nave needs seating; north-aisle candle-stand row and west-porch shrine untouched"
+   },
+   {
+    "name": "Nave runner (retint deep red)",
+    "kind": "NEW",
+    "mesh": "SM_Rug_Runner_8m",
+    "size": [
+     1.6,
+     8,
+     0.02
+    ],
+    "where": "disc 4248.88,-0.28 spine",
+    "why": "processional line down the nave"
+   },
+   {
+    "name": "Floor candelabra in side chapels",
+    "kind": "NEW",
+    "mesh": "SM_FloorCandelabra",
+    "size": [
+     0.6,
+     0.6,
+     1.9
+    ],
+    "where": "discs 4256.12,-1.03 and 4261.62,-1.28",
+    "why": "but NOT on the north aisle (memorial-stand row must read alone)"
+   },
+   {
+    "name": "Hanging banners",
+    "kind": "NEW",
+    "mesh": "SM_Banner_Hanging",
+    "size": [
+     1.2,
+     0.1,
+     4
+    ],
+    "where": "nave (hung)",
+    "why": "chapel height"
+   }
+  ],
+  "bare_pct": 66
+ },
+ "bindery": {
+  "family": "D",
+  "skip": null,
+  "picks": [
+   {
+    "name": "Collating trestle",
+    "kind": "NEW",
+    "mesh": "SM_Trestle_Table",
+    "size": [
+     2.2,
+     0.9,
+     0.85
+    ],
+    "where": "disc 495.62,1.12",
+    "why": "sorting signatures; press, sewing frame, niche untouched"
+   },
+   {
+    "name": "Tool rack (bone folders, ploughs)",
+    "kind": "NEW",
+    "mesh": "SM_ToolRack_Wall",
+    "size": [
+     2,
+     0.2,
+     1.6
+    ],
+    "where": "wall: north",
+    "why": "workshop wall silhouette"
+   },
+   {
+    "name": "Hide rug / leather offcut pile",
+    "kind": "retint",
+    "mesh": "SM_Rug_Rush",
+    "size": [
+     2,
+     2.5,
+     0.02
+    ],
+    "where": "disc 506.62,0.12",
+    "why": "leather skins stacked on floor"
+   },
+   {
+    "name": "Paper chests",
+    "kind": "reuse",
+    "mesh": "SM_TeaChest_140",
+    "size": [
+     0.6,
+     0.6,
+     0.6
+    ],
+    "where": "disc 495.88,-4.62",
+    "why": "board and paper stock; NOT near back door to Chandlery"
+   }
+  ],
+  "bare_pct": 68
+ },
+ "chandlery": {
+  "family": "D",
+  "skip": null,
+  "picks": [
+   {
+    "name": "Extra wax vat",
+    "kind": "reuse",
+    "mesh": "SM_WaxVat",
+    "size": [
+     1.2,
+     1.2,
+     1
+    ],
+    "where": "disc 1247.47,-3.88",
+    "why": "vats; candle tree stays in dipping hall"
+   },
+   {
+    "name": "Cooling trestle",
+    "kind": "NEW",
+    "mesh": "SM_Trestle_Table",
+    "size": [
+     2.2,
+     0.9,
+     0.85
+    ],
+    "where": "disc 1256.97,-0.38",
+    "why": "candles laid out to set"
+   },
+   {
+    "name": "Mould/tool rack",
+    "kind": "NEW",
+    "mesh": "SM_ToolRack_Wall",
+    "size": [
+     2,
+     0.2,
+     1.6
+    ],
+    "where": "wall: dye room",
+    "why": "fills wall"
+   },
+   {
+    "name": "Tallow barrels",
+    "kind": "reuse",
+    "mesh": "SM_TeaChest_112",
+    "size": [
+     0.6,
+     0.6,
+     0.8
+    ],
+    "where": "disc 1255.72,3.12",
+    "why": "stock; keep flue door clear"
+   }
+  ],
+  "bare_pct": 64
+ },
+ "automaton-workshop": {
+  "family": "D",
+  "skip": null,
+  "picks": [
+   {
+    "name": "Assembly trestles",
+    "kind": "NEW",
+    "mesh": "SM_Trestle_Table",
+    "size": [
+     2.2,
+     0.9,
+     0.85
+    ],
+    "where": "discs 4000.88,4.38 and 3994.62,1.12",
+    "why": "assembly bays; centre disc 4005.88,0.38 is near the cutaway model, left clear"
+   },
+   {
+    "name": "Tool rack",
+    "kind": "NEW",
+    "mesh": "SM_ToolRack_Wall",
+    "size": [
+     2,
+     0.2,
+     1.6
+    ],
+    "where": "wall: under gear gallery",
+    "why": "workshop silhouette"
+   },
+   {
+    "name": "Half-built automaton on a stand",
+    "kind": "NEW",
+    "mesh": "SM_Automaton_Figure",
+    "size": [
+     0.7,
+     0.7,
+     1.8
+    ],
+    "where": "disc 4001.38,-6.12",
+    "why": "what Mekhitar built; a figure silhouette"
+   },
+   {
+    "name": "Hand pump stays where placed; crates",
+    "kind": "reuse",
+    "mesh": "SM_TeaChest_203",
+    "size": [
+     0.6,
+     0.6,
+     0.6
+    ],
+    "where": "disc 3995.12,-6.38",
+    "why": "parts crates"
+   }
+  ],
+  "bare_pct": 71
+ },
+ "still-room": {
+  "family": "D",
+  "skip": null,
+  "picks": [
+   {
+    "name": "Herb trestle",
+    "kind": "NEW",
+    "mesh": "SM_Trestle_Table",
+    "size": [
+     2.2,
+     0.9,
+     0.85
+    ],
+    "where": "disc 2248.12,3.62",
+    "why": "sorting spilt herbs; range and lemon-juice wall left clear"
+   },
+   {
+    "name": "Hanging herb racks",
+    "kind": "NEW",
+    "mesh": "SM_HerbRack_Hanging",
+    "size": [
+     2,
+     0.4,
+     1.2
+    ],
+    "where": "ceiling over disc 2247.62,-0.62",
+    "why": "lore: drying racks of herbs"
+   },
+   {
+    "name": "Seed sacks/barrels",
+    "kind": "reuse",
+    "mesh": "SM_SaltBin",
+    "size": [
+     0.6,
+     0.6,
+     0.8
+    ],
+    "where": "disc 2253.88,-2.38",
+    "why": "seed-press room stock"
+   },
+   {
+    "name": "Rush matting",
+    "kind": "reuse",
+    "mesh": "SM_Rug_Rush",
+    "size": [
+     2,
+     3,
+     0.02
+    ],
+    "where": "disc 2252.62,4.38",
+    "why": "working floor"
+   }
+  ],
+  "bare_pct": 58
+ },
+ "cellar-archive": {
+  "family": "E",
+  "skip": null,
+  "picks": [
+   {
+    "name": "Brick piers",
+    "kind": "retint",
+    "mesh": "SM_Column_6m",
+    "size": [
+     1,
+     1,
+     4
+    ],
+    "where": "discs 5501.48,4.12 and 5490.48,11.38",
+    "why": "vaulted undercroft rhythm; NOT in flooded aisle or chest-stair path to window"
+   },
+   {
+    "name": "Hanging chain lamps",
+    "kind": "reuse",
+    "mesh": "SM_HangingLamp",
+    "size": [
+     0.5,
+     0.5,
+     1
+    ],
+    "where": "hung over dry bays",
+    "why": "lore: lamps on chains"
+   },
+   {
+    "name": "Shelving barrels/crates",
+    "kind": "reuse",
+    "mesh": "SM_TeaChest_140",
+    "size": [
+     0.6,
+     0.6,
+     0.6
+    ],
+    "where": "disc 5493.73,-11.38",
+    "why": "undercroft storage, kept apart from Tull's numbered chests"
+   },
+   {
+    "name": "Manifest trestle",
+    "kind": "NEW",
+    "mesh": "SM_Trestle_Table",
+    "size": [
+     2.2,
+     0.9,
+     0.85
+    ],
+    "where": "disc 5500.23,-1.38 if dry, else 5497.98,11.38",
+    "why": "parish-book sorting by stair foot"
+   }
+  ],
+  "bare_pct": 81
+ },
+ "counting-house": {
+  "family": "E",
+  "skip": null,
+  "picks": [
+   {
+    "name": "Clerks' slanted desks",
+    "kind": "reuse",
+    "mesh": "SM_ScribeDesk",
+    "size": [
+     1.4,
+     0.7,
+     1.1
+    ],
+    "where": "discs 3256.48,1.88 and 3242.73,4.38",
+    "why": "lore: counting floor of slanted desks; centre disc 3248.98,0.88 is the immovable Survey folio \u2014 left clear"
+   },
+   {
+    "name": "Stools",
+    "kind": "reuse",
+    "mesh": "SM_Stool",
+    "size": [
+     0.4,
+     0.4,
+     0.7
+    ],
+    "where": "at desks",
+    "why": "clerks"
+   },
+   {
+    "name": "Ledger stands",
+    "kind": "reuse",
+    "mesh": "SM_LedgerStand",
+    "size": [
+     0.6,
+     0.5,
+     1.2
+    ],
+    "where": "disc 3236.73,-1.12",
+    "why": "splayed ledgers"
+   },
+   {
+    "name": "Runner (retint green baize)",
+    "kind": "NEW",
+    "mesh": "SM_Rug_Runner_8m",
+    "size": [
+     1.6,
+     8,
+     0.02
+    ],
+    "where": "disc 3245.98,-2.88",
+    "why": "clerks' path to the strongroom"
+   }
+  ],
+  "bare_pct": 66
+ },
+ "tablet-vault": {
+  "family": "E",
+  "skip": null,
+  "picks": [
+   {
+    "name": "More tray trestles",
+    "kind": "reuse",
+    "mesh": "SM_LibraryTable_4m",
+    "size": [
+     4,
+     1,
+     0.8
+    ],
+    "where": "discs 5750.62,-4.62 and 5750.38,4.88",
+    "why": "lore: rows of trays on trestles; end tray and filings wall clear"
+   },
+   {
+    "name": "Roll jars/cases",
+    "kind": "reuse",
+    "mesh": "SM_DocumentBox",
+    "size": [
+     0.5,
+     0.5,
+     0.6
+    ],
+    "where": "disc 5742.38,-4.38",
+    "why": "rolls out of cases"
+   },
+   {
+    "name": "Stone piers",
+    "kind": "retint",
+    "mesh": "SM_Column_6m",
+    "size": [
+     0.8,
+     0.8,
+     3
+    ],
+    "where": "disc 5756.38,2.12",
+    "why": "low vault structure"
+   }
+  ],
+  "bare_pct": 69
+ },
+ "lead-stack": {
+  "family": "E",
+  "skip": null,
+  "picks": [
+   {
+    "name": "Iron stack columns (sagging floor)",
+    "kind": "retint",
+    "mesh": "SM_Column_6m",
+    "size": [
+     0.6,
+     0.6,
+     6
+    ],
+    "where": "discs 6246.38,-0.12 / 6255.88,-0.12",
+    "why": "grey lead tint; leave centre 6251.12 (floor sags there), desk and index stand clear"
+   },
+   {
+    "name": "Dust sheets over a trolley",
+    "kind": "retint",
+    "mesh": "SM_RollingCase",
+    "size": [
+     1.2,
+     0.6,
+     1.4
+    ],
+    "where": "disc 6249.88,-7.12",
+    "why": "grey, unused, heavy feel"
+   }
+  ],
+  "bare_pct": 81
+ },
+ "ash-stack": {
+  "family": "E",
+  "skip": null,
+  "picks": [
+   {
+    "name": "Cooling-floor ash trench",
+    "kind": "reuse",
+    "mesh": "SM_AshTrench_4m",
+    "size": [
+     4,
+     1,
+     0.3
+    ],
+    "where": "discs 5996.88,6.38 and 6002.88,6.38",
+    "why": "more trench length; keep the clean patch by the door clear"
+   },
+   {
+    "name": "Iron columns",
+    "kind": "retint",
+    "mesh": "SM_Column_6m",
+    "size": [
+     0.6,
+     0.6,
+     6
+    ],
+    "where": "discs 5992.62,-1.12 and 6007.38,-1.12",
+    "why": "soot-black iron; oppression via verticals not clutter"
+   }
+  ],
+  "bare_pct": 80
+ },
+ "loop-stack": {
+  "family": "E",
+  "skip": null,
+  "picks": [
+   {
+    "name": "Duplicate reading desks",
+    "kind": "reuse",
+    "mesh": "SM_ReadingDesk",
+    "size": [
+     1.4,
+     0.8,
+     0.8
+    ],
+    "where": "discs 6505.12,5.88 and 6498.38,6.12",
+    "why": "the room repeats itself: two near-identical desks echo the real one"
+   },
+   {
+    "name": "Repeated rush rugs",
+    "kind": "reuse",
+    "mesh": "SM_Rug_Rush",
+    "size": [
+     2,
+     3,
+     0.02
+    ],
+    "where": "disc 6506.62,-0.62",
+    "why": "repetition motif"
+   }
+  ],
+  "bare_pct": 83
+ },
+ "lodestone-stack": {
+  "family": "E",
+  "skip": "Floor is a compass-rose with a steel line, reading stand and desk square that must read clean; strays are laid out to avoid them. Large dressing would muddle the needle puzzle.",
+  "picks": [],
+  "bare_pct": 82
+ },
+ "orrery": {
+  "family": "F",
+  "skip": null,
+  "picks": [
+   {
+    "name": "Armillary sphere",
+    "kind": "NEW",
+    "mesh": "SM_Armillary",
+    "size": [
+     1.2,
+     1.2,
+     1.8
+    ],
+    "where": "disc 1993.62,5.12",
+    "why": "instrument sibling to the orrery; brass circle (orrery home) and the west wall left clear"
+   },
+   {
+    "name": "Brass telescope on tripod",
+    "kind": "NEW",
+    "mesh": "SM_Telescope_Floor",
+    "size": [
+     0.8,
+     2,
+     1.8
+    ],
+    "where": "disc 1992.62,-6.38",
+    "why": "pointing at the skylight"
+   },
+   {
+    "name": "Star chart on wall",
+    "kind": "reuse",
+    "mesh": "SM_Chart_3",
+    "size": [
+     1.5,
+     0.05,
+     1
+    ],
+    "where": "wall: observing gallery",
+    "why": "fills curved wall"
+   },
+   {
+    "name": "Turkey rug",
+    "kind": "reuse",
+    "mesh": "SM_Rug_Turkey",
+    "size": [
+     3,
+     4,
+     0.02
+    ],
+    "where": "disc 1998.12,4.62 (off the circle)",
+    "why": "warmth on stone"
+   }
+  ],
+  "bare_pct": 60
+ },
+ "lens-room": {
+  "family": "F",
+  "skip": null,
+  "picks": [
+   {
+    "name": "Second grinding trestle",
+    "kind": "NEW",
+    "mesh": "SM_Trestle_Table",
+    "size": [
+     2.2,
+     0.9,
+     0.85
+    ],
+    "where": "disc 3747.48,5.38",
+    "why": "grinding work; lens line along bench to dark-room wall kept clear"
+   },
+   {
+    "name": "Lens stands",
+    "kind": "reuse",
+    "mesh": "SM_LensStand",
+    "size": [
+     0.4,
+     0.4,
+     1.4
+    ],
+    "where": "disc 3744.73,-4.88",
+    "why": "tall stands (not on the projection line)"
+   },
+   {
+    "name": "Telescope",
+    "kind": "NEW",
+    "mesh": "SM_Telescope_Floor",
+    "size": [
+     0.8,
+     2,
+     1.8
+    ],
+    "where": "disc 3752.98,3.62",
+    "why": "shared with Orrery"
+   },
+   {
+    "name": "Dark room curtain",
+    "kind": "reuse",
+    "mesh": "SM_Curtain_4m",
+    "size": [
+     4,
+     0.1,
+     3
+    ],
+    "where": "wall: dark room end",
+    "why": "its curtain is lore"
+   }
+  ],
+  "bare_pct": 59
+ },
+ "map-gallery": {
+  "family": "F",
+  "skip": null,
+  "picks": [
+   {
+    "name": "Map chests",
+    "kind": "reuse",
+    "mesh": "SM_MapChest",
+    "size": [
+     1.6,
+     1,
+     0.9
+    ],
+    "where": "discs 988.12,-2.88 and 994.12,-3.38",
+    "why": "plan-chest room; drawer-4 chest itself untouched"
+   },
+   {
+    "name": "Atlas stands",
+    "kind": "reuse",
+    "mesh": "SM_AtlasStand",
+    "size": [
+     0.8,
+     0.6,
+     1.1
+    ],
+    "where": "disc 989.88,3.38",
+    "why": "splayed atlases"
+   },
+   {
+    "name": "Armillary sphere",
+    "kind": "NEW",
+    "mesh": "SM_Armillary",
+    "size": [
+     1.2,
+     1.2,
+     1.8
+    ],
+    "where": "disc 978.12,-0.38",
+    "why": "second instrument; globe stays alone at rotunda centre (982.12,-1.38 disc is beside the globe: avoided)"
+   },
+   {
+    "name": "Rug",
+    "kind": "reuse",
+    "mesh": "SM_Rug_Indigo",
+    "size": [
+     3,
+     4,
+     0.02
+    ],
+    "where": "disc 978.12,-0.38 under armillary",
+    "why": "floor warmth"
+   }
+  ],
+  "bare_pct": 71
+ },
+ "cipher-cabinet": {
+  "family": "F",
+  "skip": null,
+  "picks": [
+   {
+    "name": "Wardrobe-sized drawer units",
+    "kind": "retint",
+    "mesh": "SM_Wardrobe",
+    "size": [
+     1.5,
+     0.7,
+     2.4
+    ],
+    "where": "disc 2501.62,3.38",
+    "why": "scaled-up cabinet idea: drawers the size of wardrobes"
+   },
+   {
+    "name": "Folding screen",
+    "kind": "reuse",
+    "mesh": "SM_Screen_Lattice_2m",
+    "size": [
+     2,
+     0.1,
+     2
+    ],
+    "where": "disc 2494.62,4.12",
+    "why": "fretwork inside a cabinet; desk alcove/chair untouched"
+   },
+   {
+    "name": "Turkey rug",
+    "kind": "reuse",
+    "mesh": "SM_Rug_Turkey",
+    "size": [
+     3,
+     4,
+     0.02
+    ],
+    "where": "disc 2501.38,-4.12",
+    "why": "a rich cabinet lining"
+   }
+  ],
+  "bare_pct": 60
+ },
+ "memory-theatre": {
+  "family": "G",
+  "skip": null,
+  "picks": [
+   {
+    "name": "Tier benches",
+    "kind": "reuse",
+    "mesh": "SM_Stair_Tier_1_5m",
+    "size": [
+     5,
+     1,
+     0.5
+    ],
+    "where": "disc 2994.88,2.12",
+    "why": "more seating terraces; centre 3002.62,0.38 is the stage \u2014 left clear"
+   },
+   {
+    "name": "Stage candelabra",
+    "kind": "NEW",
+    "mesh": "SM_FloorCandelabra",
+    "size": [
+     0.6,
+     0.6,
+     1.9
+    ],
+    "where": "discs 3005.12,-5.12 and 3005.62,5.12",
+    "why": "frame the stage"
+   },
+   {
+    "name": "Hanging painted cloth",
+    "kind": "NEW",
+    "mesh": "SM_Banner_Hanging",
+    "size": [
+     1.2,
+     0.1,
+     4
+    ],
+    "where": "over stage (hung)",
+    "why": "theatre vertical"
+   }
+  ],
+  "bare_pct": 58
+ },
+ "little-theatre": {
+  "family": "G",
+  "skip": null,
+  "picks": [
+   {
+    "name": "Bench seating rows",
+    "kind": "NEW",
+    "mesh": "SM_Bench_Long",
+    "size": [
+     2.4,
+     0.5,
+     0.5
+    ],
+    "where": "discs 4758.73,3.12 and 4741.23,3.12",
+    "why": "auditorium seats; footlights/prompt desk/portrait wall untouched"
+   },
+   {
+    "name": "Fallen flats",
+    "kind": "reuse",
+    "mesh": "SM_Backdrop_8m",
+    "size": [
+     4,
+     0.2,
+     3
+    ],
+    "where": "disc 4765.98,-2.12",
+    "why": "lore: flats fallen; backdrop remains flown"
+   },
+   {
+    "name": "Foyer candelabra",
+    "kind": "NEW",
+    "mesh": "SM_FloorCandelabra",
+    "size": [
+     0.6,
+     0.6,
+     1.9
+    ],
+    "where": "disc 4742.73,-7.38",
+    "why": "foyer light"
+   },
+   {
+    "name": "Rug",
+    "kind": "reuse",
+    "mesh": "SM_Rug_Turkey",
+    "size": [
+     3,
+     4,
+     0.02
+    ],
+    "where": "disc 4759.23,-3.88",
+    "why": "red plush foyer"
+   }
+  ],
+  "bare_pct": 60
+ },
+ "music-room": {
+  "family": "G",
+  "skip": null,
+  "picks": [
+   {
+    "name": "Harpsichord",
+    "kind": "NEW",
+    "mesh": "SM_Harpsichord",
+    "size": [
+     1,
+     2.2,
+     1
+    ],
+    "where": "disc 4493.12,-4.38",
+    "why": "recital instrument; music rack dais and bell frame clear"
+   },
+   {
+    "name": "Audience benches",
+    "kind": "NEW",
+    "mesh": "SM_Bench_Long",
+    "size": [
+     2.4,
+     0.5,
+     0.5
+    ],
+    "where": "discs 4496.88,-6.88 and 4501.38,-6.88",
+    "why": "recital floor needs listeners"
+   },
+   {
+    "name": "Music stands",
+    "kind": "reuse",
+    "mesh": "SM_Lectern",
+    "size": [
+     0.5,
+     0.5,
+     1.2
+    ],
+    "where": "disc 4506.88,-4.12",
+    "why": "ensemble stands"
+   },
+   {
+    "name": "Tapestry",
+    "kind": "NEW",
+    "mesh": "SM_Tapestry_4m",
+    "size": [
+     4,
+     0.1,
+     3.5
+    ],
+    "where": "wall: south",
+    "why": "acoustic hanging"
+   }
+  ],
+  "bare_pct": 71
+ },
+ "dream-gallery": {
+  "family": "G",
+  "skip": null,
+  "picks": [
+   {
+    "name": "Daybeds (overturned)",
+    "kind": "NEW",
+    "mesh": "SM_Daybed",
+    "size": [
+     2,
+     0.9,
+     0.8
+    ],
+    "where": "discs 2733.88,0.13 / 2757.12,-0.12 / 2763.12,-1.62",
+    "why": "lore: daybeds; alcove 3 glass case untouched"
+   },
+   {
+    "name": "Torn curtains on floor",
+    "kind": "reuse",
+    "mesh": "SM_WindowCurtains_Heap",
+    "size": [
+     2,
+     1,
+     0.4
+    ],
+    "where": "disc 2742.88,0.38",
+    "why": "lore: curtains torn down"
+   },
+   {
+    "name": "Long runner",
+    "kind": "NEW",
+    "mesh": "SM_Rug_Runner_8m",
+    "size": [
+     1.6,
+     8,
+     0.02
+    ],
+    "where": "disc 2767.12,-0.12",
+    "why": "gallery length; east stair door clear"
+   }
+  ],
+  "bare_pct": 73
+ },
+ "hearth-hall": {
+  "family": "H",
+  "skip": null,
+  "picks": [
+   {
+    "name": "Benches along table",
+    "kind": "reuse",
+    "mesh": "SM_WindowSeat",
+    "size": [
+     2,
+     0.5,
+     0.5
+    ],
+    "where": "discs 3500.73,4.12 and 3494.23,4.12",
+    "why": "festival table itself kept as is"
+   },
+   {
+    "name": "Kitchen trestle",
+    "kind": "NEW",
+    "mesh": "SM_Trestle_Table",
+    "size": [
+     2.2,
+     0.9,
+     0.85
+    ],
+    "where": "disc 3483.98,3.62",
+    "why": "buttery/kitchen work"
+   },
+   {
+    "name": "Rugs before hearth",
+    "kind": "reuse",
+    "mesh": "SM_Rug_Rag",
+    "size": [
+     3,
+     4,
+     0.02
+    ],
+    "where": "disc 3483.23,-3.38",
+    "why": "hearth warmth"
+   },
+   {
+    "name": "Tapestry",
+    "kind": "NEW",
+    "mesh": "SM_Tapestry_4m",
+    "size": [
+     4,
+     0.1,
+     3.5
+    ],
+    "where": "wall: long walls",
+    "why": "hall grandeur"
+   },
+   {
+    "name": "Dresser of plates",
+    "kind": "retint",
+    "mesh": "SM_Wardrobe",
+    "size": [
+     1.6,
+     0.5,
+     2
+    ],
+    "where": "disc 3498.98,-6.12",
+    "why": "Delft plates displayed"
+   }
+  ],
+  "bare_pct": 79
+ },
+ "keepers-quarters": {
+  "family": "H",
+  "skip": null,
+  "picks": [
+   {
+    "name": "Armchair by window seat",
+    "kind": "reuse",
+    "mesh": "SM_ArmChair",
+    "size": [
+     0.9,
+     0.9,
+     1
+    ],
+    "where": "disc 5253.62,-1.12",
+    "why": "lived-in study; sea-chest place left clear"
+   },
+   {
+    "name": "Rag rug",
+    "kind": "reuse",
+    "mesh": "SM_Rug_Rag",
+    "size": [
+     2,
+     3,
+     0.02
+    ],
+    "where": "disc 5253.62,-1.12",
+    "why": "Orkney home"
+   },
+   {
+    "name": "Kitchen dresser",
+    "kind": "retint",
+    "mesh": "SM_Wardrobe",
+    "size": [
+     1.4,
+     0.5,
+     2
+    ],
+    "where": "disc 5247.12,4.38",
+    "why": "small kitchen; relief note table untouched"
+   }
+  ],
+  "bare_pct": 62
+ },
+ "flett-shelves": {
+  "family": "H",
+  "skip": "Only 31% bare; the spiral stair, lectern and strewn books already fill it, and the floor is needed for the book strewing.",
+  "picks": [],
+  "bare_pct": 31
+ },
+ "returns": {
+  "family": "E",
+  "skip": "By design \"about 200 m2 of almost nothing\": the emptiness is the point.",
+  "picks": [],
+  "bare_pct": 88
+ },
+ "keepers-bedroom": {
+  "family": "H",
+  "skip": "Intimate home room with ten fixed home places; game core's stand-in until block-out; a rug at most (SM_Rug_Rag) if the director wants.",
+  "picks": [],
+  "bare_pct": 83
+ }
+}

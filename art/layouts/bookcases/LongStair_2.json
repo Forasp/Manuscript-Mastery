@@ -1,0 +1,100 @@
+{
+ "name": "SM_Bookcase_LongStair_2",
+ "width": 1.206,
+ "height": 2.4,
+ "depth": 0.472,
+ "tris": 2554,
+ "opening": [
+  -0.371,
+  0.359
+ ],
+ "covers_oversize": false,
+ "rail_height": null,
+ "rows": [
+  {
+   "row": 0,
+   "kind": "shelf",
+   "form": "q",
+   "clear": 0.32,
+   "depth": 0.2533,
+   "width": 0.7295,
+   "slot_pitch": 0.056,
+   "slots": 13,
+   "x0": -0.3708,
+   "z": 0.18,
+   "y": -0.2853
+  },
+  {
+   "row": 1,
+   "kind": "shelf",
+   "form": "q",
+   "clear": 0.32,
+   "depth": 0.2533,
+   "width": 0.7295,
+   "slot_pitch": 0.056,
+   "slots": 13,
+   "x0": -0.3708,
+   "z": 0.525,
+   "y": -0.2853
+  },
+  {
+   "row": 2,
+   "kind": "shelf",
+   "form": "o",
+   "clear": 0.2767,
+   "depth": 0.2533,
+   "width": 0.7295,
+   "slot_pitch": 0.046,
+   "slots": 15,
+   "x0": -0.3708,
+   "z": 0.87,
+   "y": -0.2853
+  },
+  {
+   "row": 3,
+   "kind": "shelf",
+   "form": "o",
+   "clear": 0.2767,
+   "depth": 0.2533,
+   "width": 0.7295,
+   "slot_pitch": 0.046,
+   "slots": 15,
+   "x0": -0.3708,
+   "z": 1.1717,
+   "y": -0.2853
+  },
+  {
+   "row": 4,
+   "kind": "shelf",
+   "form": "o",
+   "clear": 0.2767,
+   "depth": 0.2533,
+   "width": 0.7295,
+   "slot_pitch": 0.046,
+   "slots": 15,
+   "x0": -0.3708,
+   "z": 1.4733,
+   "y": -0.2853
+  },
+  {
+   "row": 5,
+   "kind": "cubby",
+   "form": null,
+   "clear": 0.12,
+   "depth": 0.2533,
+   "width": 0.7295,
+   "slot_pitch": 0.1042,
+   "slots": 7,
+   "x0": -0.3708,
+   "z": 1.795,
+   "y": -0.2853,
+   "cubbies": 7,
+   "cubby_width": 0.1042
+  }
+ ],
+ "slots_total": 71,
+ "slots_per_m": 58.9,
+ "back_finished": true,
+ "carcass_depth": 0.265,
+ "collider_depth": 0.475
+}

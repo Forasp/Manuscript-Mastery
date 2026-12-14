@@ -1,0 +1,50 @@
+schema: 2
+id: the-widow-prentices-accounts
+kind: book
+status: draft
+title: "Household Accounts of Martha Prentice, Widow"
+spine: ""
+author: "Martha Prentice"
+date: { year: 1609, display: "Ragusa and Bristol, 1609–14" }
+
+stratum: 0
+class: 3
+division: 35
+mark: PRE
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [19, 14, 1.5]
+  mass_kg: 0.2
+  binding: "a small paper book in a limp vellum wrapper, closed with a length of blue thread wound round a button of bone; written in a careful, cramped secretary hand, in sums of ducats on the early leaves and pounds, shillings and pence on the later ones"
+  cover: "A small limp vellum book, soft and creased, held shut by a length of faded blue thread wound several times round a little bone button. On the front, in brown ink, in a careful hand: M. P. her booke. A sprig of rosemary, pressed flat and brown, sticks out from between the leaves near the back."
+  condition: worn
+  colour: "vellum and faded blue"
+
+length: fragment
+yield: { read: 2, shelve: 1 }
+teaches: [counting-house:widows-debt]
+teaches_at: { "counting-house:widows-debt": 3 }
+puzzles: [counting-house.balance]
+room: counting-house
+tells: [imprint-checks]
+
+text: |
+  *Ragusa, 1609.* Laid out for a house by the Pile Gate, the half-year, 9 ducats. For a cat, to keep the mice from the kerseys, nothing: she came of her own accord.
+
+  *1610, October.* Paid the physician for my husband, 3 ducats. For his burying, 5 ducats, of Signor Gundulić’s money, he lending it.
+
+  *1611.* Owing to Signor Marin Gundulić, for salt and hides my husband had of him, for the burying, and for my passage home: 47 ducats, and honestly.
+
+  *Bristol, 1612.* Rent of the house in Corn Street, the quarter, £2 10s. Spent on the house: most of it.
+
+  *1614.* Put by in the blue jar toward Signor Gundulić, £3 4s. Not yet enough. Owing still, 47 ducats. I have not forgot it, and my sons shall not.
+marginalia:
+  - hand: green
+    after_paragraph: 3
+    text: "Her sum and the merchant’s agree to the ducat. That’s the one for the scale."
+  - hand: flett
+    after_paragraph: 3
+    text: "You audit like someone expecting kindness. So do I, since you."
+    clues: [C-12]

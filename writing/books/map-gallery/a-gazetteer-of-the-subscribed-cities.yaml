@@ -1,0 +1,80 @@
+schema: 2
+id: a-gazetteer-of-the-subscribed-cities
+kind: book
+status: draft
+title: "A Gazetteer of the Subscribed Cities, with Those Not Yet Founded"
+spine: "SUBSCRIBED CITIES"
+author: "the Registry of Subscribed Cities"
+date: { year: 2140, display: "Leeds, 2140" }
+
+stratum: 3
+divergence: { year: 2052, point: "New cities are founded by public subscription, and planned a century before a stone is laid." }
+class: 9
+division: 90
+mark: SUB
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [24, 17, 1.6]
+  mass_kg: 0.6
+  binding: "twenty books in boards of pale translucent resin, each with a city plan etched inside it at three depths so that the streets seem to float above one another; the leaves of a thin paper that holds a faint light along its edges; the part number in arabic on a small clear plate at the head of the spine"
+  cover: "A board of pale resin, clear as weak tea, with a city plan etched inside it at three depths: a crescent of streets near the surface, a square a little below, and deepest of all a river that runs under both. Tilt it and the plans slide over each other, as if still being argued over. The edges of the leaves glow faintly in a dim room. A small clear plate at the head of the spine holds the part number."
+  condition: sound
+  colour: "pale amber resin"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: map-gallery
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  *A Gazetteer of the Subscribed Cities of the North, with Those Not Yet Founded. Issued by the Registry, Leeds, 2140, for subscribers, intending subscribers and the merely curious. Entries are correct at the time of printing. Readers are asked to remember that a city still being planned is entitled to change its mind.*
+
+  A city is subscribed for when ten thousand people put their names and a year’s tithe to a site and a plan. From that day it has a name, a file, and a hundred years in which to be argued about. Nobody alive at the subscription will live in it. This is held to be the point: a city should be planned by people who will not have to live with their mistakes.
+
+  **Calder Gate.** Subscribed 2053. First stone laid 2073. One of the three cities subscribed in the first years, before the century became the custom, and built in a hurry. It is a perfectly good city. Its residents are asked about it at every conference of the Registry, and say so, a little defensively.
+
+  **Aire Cross.** Subscribed 2055. First stone laid 2072. The second of the hurried cities, and the one the Registry brings out when it wishes to show a subscriber a subscribed city that was built and lived in. Population at the last count 31,000, who vote at every conference of the Registry as a body and do not agree. Their chief complaint is that the plan is too good, and gives them nothing to blame.
+
+  ---
+
+  **Nidd Ferry.** Subscribed 2058, at eighty years. First stone laid 2138. Two streets stand, and a market hall without a roof. Subscribers: 18,400, of whom nine lived to see the stone, and were carried to it and allowed to touch it. The plan froze at the stone, as the charter requires. The subscribers’ grandchildren are arguing about the roof.
+
+  **Hebden Stair.** Subscribed 2064. First stone due 2164. Site: the steep south side of the Calder valley above Hebden Bridge. Plan: a city of stairs, no street flatter than one in six, the market on a landing halfway up. Subscribers: 9,870, most of them from the valley, who say the plan was drawn by people who have never carried a pram. The Registry replies that nobody has yet been born in it.
+
+  **Wharfe Crescent.** Subscribed 2071. First stone due 2171. Site: the river terrace below Otley. Plan: a crescent of nine streets facing south, the market at the river end. Subscribers: 41,206. The crescent has been a square twice and is now a crescent again. The market has moved four times. The river has not been consulted.
+
+  **Ure Bridge.** Subscribed 2077. First stone due 2177. Site: the water-meadows below Ripon. Plan: a city of eleven bridges and no roads, all traffic going over the water. Subscribers: 12,330. One party wishes the bridges narrowed, a larger party wishes them widened, and the plan on file is the average, which pleases neither. The river has been shown the plan and has made no comment.
+
+  **Grassington Scar.** Subscribed 2083. First stone due 2183. Site: the limestone shelf above the river. Plan: none agreed. Subscribers: 6,002, the smallest list on the register and the most particular. Six plans have been put and refused. The Registry’s surveyor reports that the subscribers seem to like the site as it is.
+
+  **Skipton Weir.** Subscribed 2086. First stone due 2186. Site: the canal basin and the meadows beside it. Plan: a market city in the old manner, round a weir and a wide square. Subscribers: 22,415. The plan is the least disputed on the register, and is regarded with suspicion for that reason. The Registry’s surveyor has asked the subscribers to quarrel a little, for their own good.
+
+  ---
+
+  **Tadcaster Low, also called Tadcaster High.** Subscribed 2090. First stone due 2190. The whole plan moved uphill in 2112, when the flood maps were redrawn, and the subscribers voted to keep both names in case the maps are redrawn again. The plan is etched in this board at both heights. Readers will see that the market has not yet decided which to follow.
+
+  **Burley Reach.** Subscribed 2095. First stone due 2195. Site: the south bank of the Wharfe at Burley. Plan: a city of gardens, each household allotted forty square yards and a tree. The trees were chosen in 2097 and have been argued over since, the oak party and the lime party being of equal number. The Registry has planted one of each on the site, to be fair to both, and they are growing at the same rate.
+
+  **Pool Reach.** Subscribed 2101. First stone due 2201. Plan: a city under a subscribed sky, its weather drawn from the Pennine allocation, two wet days in seven and none on market day. The sky was subscribed early, and its rain has fallen on the empty site since 2104, as a courtesy. The sheep have come to expect it.
+
+  **Hambleton Rise.** Subscribed 2108. First stone due 2208. Site: the hilltop above Thirsk, on the old drove road. Plan: a city built along a single street a mile and a quarter long, with a market at each end and the church in the middle. Subscribers: 15,900. Each market party has asked that the other be the end. The Registry proposed a third market by the church and was refused by both.
+
+  **Boroughbridge Green.** Subscribed 2119. First stone due 2219. Site: the flat ground between the Ure and the old road. Plan: a city of greens, every street opening on one, and no building higher than the trees. Subscribers: 8,044. It is the Registry’s most recent plan to be agreed without a vote being lost, a fact the Registry records, and asks the subscribers not to make anything of.
+
+  **Wetherby Square.** Lapsed 2131, when the last subscriber’s line ended without heirs. The site is kept clear and the file kept open. By charter a lapsed city may be taken up by anyone who will pay one year’s tithe and accept the plan as it stands. Three people have enquired. None has yet been able to accept the fountain.
+
+  ---
+
+  **A note on change.** The Registry is often asked why its entries differ between printings, and between one reader’s copy and the next. A city with no stones is made only of agreement, and agreement moves. Each plan is etched in these boards at three depths: as subscribed, as last voted, and as the surveyor expects. Tilt the board. The third is usually right.
+
+  **A note on tithes.** The year’s tithe is fixed at the price of a pair of good boots, and does not rise. It is paid to the Registry, which spends it on the posts, the benches and the surveyor, and on the sky over Pool Reach, which rains at a cost. A subscriber who cannot pay in a given year may pay in the next, or send a neighbour’s boots. The Registry has never yet struck a name off the list for want of boots.
+
+  **Swale Mouth.** Subscribed this year. First stone due 2240. Plan: to be decided. Subscribers: 10,003, the last three being a school party who came to see the site and would not leave without their names on something. They have asked for a tower. The tower is on file, with their names on it.
+
+  Intending subscribers may visit any site on the register, built or not. At every unbuilt site the Registry keeps a post with the plan on it, and a bench. Sit on the bench. Look at the field. Imagine the market at the river end, or the square, if you are of that party. This is all a subscribed city asks of anyone for its first hundred years.
+variants:
+  - paragraph: 7
+    text: |
+      **Wharfe Crescent.** Subscribed 2071. First stone due 2171. Site: the river terrace below Otley. Plan: a square of nine streets facing south, the market at the river end. Subscribers: 41,206. The square has been a crescent twice and is now a square again. The market has moved four times. The river has not been consulted.

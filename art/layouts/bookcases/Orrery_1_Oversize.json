@@ -1,0 +1,98 @@
+{
+ "name": "SM_Bookcase_Orrery_1_Oversize",
+ "width": 1.166,
+ "height": 2.377,
+ "depth": 1.158,
+ "tris": 2484,
+ "opening": [
+  -0.354,
+  0.354
+ ],
+ "covers_oversize": true,
+ "rail_height": 2.045,
+ "rows": [
+  {
+   "row": 0,
+   "kind": "shelf",
+   "form": "f",
+   "clear": 0.445,
+   "depth": 0.5926,
+   "width": 0.7071,
+   "slot_pitch": 0.072,
+   "slots": 9,
+   "x0": -0.3535,
+   "z": 0.0,
+   "y": -0.6246
+  },
+  {
+   "row": 1,
+   "kind": "shelf",
+   "form": "f",
+   "clear": 0.445,
+   "depth": 0.5926,
+   "width": 0.7071,
+   "slot_pitch": 0.072,
+   "slots": 9,
+   "x0": -0.3535,
+   "z": 0.47,
+   "y": -0.6246
+  },
+  {
+   "row": 2,
+   "kind": "shelf",
+   "form": "t",
+   "clear": 0.245,
+   "depth": 0.5926,
+   "width": 0.7071,
+   "slot_pitch": 0.036,
+   "slots": 19,
+   "x0": -0.3535,
+   "z": 0.94,
+   "y": -0.6246
+  },
+  {
+   "row": 3,
+   "kind": "shelf",
+   "form": "t",
+   "clear": 0.245,
+   "depth": 0.5926,
+   "width": 0.7071,
+   "slot_pitch": 0.036,
+   "slots": 19,
+   "x0": -0.3535,
+   "z": 1.21,
+   "y": -0.6246
+  },
+  {
+   "row": 4,
+   "kind": "shelf",
+   "form": "t",
+   "clear": 0.245,
+   "depth": 0.5926,
+   "width": 0.7071,
+   "slot_pitch": 0.036,
+   "slots": 19,
+   "x0": -0.3535,
+   "z": 1.48,
+   "y": -0.6246
+  },
+  {
+   "row": 5,
+   "kind": "shelf",
+   "form": "t",
+   "clear": 0.245,
+   "depth": 0.5926,
+   "width": 0.7071,
+   "slot_pitch": 0.036,
+   "slots": 19,
+   "x0": -0.3535,
+   "z": 1.75,
+   "y": -0.6246
+  }
+ ],
+ "slots_total": 94,
+ "slots_per_m": 80.6,
+ "back_finished": true,
+ "carcass_depth": 0.605,
+ "collider_depth": 0.63
+}

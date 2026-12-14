@@ -1,0 +1,81 @@
+schema: 2
+id: the-render-of-eels-at-soham
+kind: book
+status: draft
+title: "The Render of Eels at Soham, Entered by the Eel"
+title_original: "De anguillis de Saham"
+spine: "ANGUILLAE"
+author: "The Exchequer of the Unending Survey"
+date: { year: 1213, display: "Soham, Cambridgeshire, in the Survey’s 128th year" }
+
+stratum: 4
+class: 3
+division: 40
+mark: EEL
+form: ""
+
+language: latin
+physical:
+  dimensions_cm: [32, 22, 6]
+  mass_kg: 6.5
+  binding: "the first of four lead-cased ledgers, oak boards sheathed in sheet lead hammered over the edges; the lead mottled with a dull blue-grey bloom from fen damp, heaviest on the volumes that rode lowest in the clerks’ boat; a smear of dried weed caught under the fold of one edge of the first; stamped ANGUILLAE in small square capitals, with the volume numeral (1 to 19) punched small beneath"
+  cover: "A grey lead-cased ledger lying flat, its lead clouded all over with a soft blue-grey bloom like breath on a cold window, patchy and darker toward the foot. Under the folded lead at one edge a wisp of dried brown weed is trapped. Stamped in square capitals: ANGUILLAE, and below, punched small, the numeral 1. The dust lies level over the bloom."
+  condition: sound
+  colour: "lead grey, blue-grey"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: immovable
+    trigger: carry
+    ends: counter:levitate
+    note: "A season of eels, each one by itself. The eels went to the kitchen. The eels’ entries stayed."
+yield: { read: 3, shelve: 1 }
+room: lead-stack
+found_in: lens-room
+tells: [immovable]
+
+text: |
+  **THE RENDER OF EELS AT SOHAM.** The fishery of the mere of Soham, in the county of Cambridge: the render owed by its fishermen to the cellarer of the abbey, in the season after Michaelmas, in the Survey’s hundred and twenty-eighth year. Entered eel by eel, by two clerks.
+
+  The first commissioners counted these eels by the stick, twenty-five eels to a stick and so many sticks to a fishery, and were content. The Survey is not content. Each eel is entered by itself, as a beast of the land is, the mere being land with water on it.
+
+  Render of the fishery of Soham, the week after Michaelmas. Of Wulfwin the fisherman: one stick of eels, that is to say twenty-five, entered each by itself. The first: a long one, dark along the back, taken at the willow trap before light, and not pleased.
+
+  The second: shorter, pale in the belly, quiet in the basket. The third: silver down the flank, as the eels are that go down to the sea at this season, and twisting. And so through the stick. Wulfwin, asked his opinion of the weather for the entry, said rain by evening. It did not rain.
+
+  Of Leofric the fisherman: two sticks, from the traps by the reed-bed at the north end of the mere, in a basket of new wicker that creaked whenever the eels moved, so that each creak is entered with the eel that made it. Leofric asked that the creaking be put down to the basket and not to him.
+
+  Of Gode, widow, who works her husband’s traps: half a stick owed, and a whole stick brought. She asked that the extra be entered against what she owes at Martinmas. The clerks entered the asking, and the extra eels each by itself, and the cellarer’s answer, which was yes, and her nod.
+
+  Of Edwy and Alfwold, brothers, who share a run of traps and agree on nothing: a stick and a half, every eel of it claimed by both. The clerks entered each eel twice, once under each brother, until the cellarer came down to the staithe and divided them by the colour of the trap-withies.
+
+  Of the clerks: they rowed out to the traps at first light, in the abbey’s boat, with their ledgers wrapped in oiled cloth against the wet, and entered the mist, the coots, a heron standing in the shallows, and each trap as it came up dripping, and the eels in it.
+
+  The boat sat a little lower every morning. On the first day it showed a hand of dry plank above the water. By the feast of St Luke it showed two fingers. By All Hallows the clerks sat with their feet in a fen that came over the gunwale, and entered it, and asked the cellarer for a bigger boat.
+
+  Of the eels at the staithe: each basket was carried to the cellarer’s tanks and the eels let into them alive, each entered going in, and the water closing over it, and the tank. What became of them afterwards is entered elsewhere, by the clerk of the abbey’s kitchen, and is not this render’s.
+
+  Of one eel of Leofric’s: between the basket and the tank it went over the side of the staithe and into the mere. Entered going, and entered gone. On the next morning the clerks entered it again in the open water, as a beast of the mere, believing they knew it by a nick in its tail.
+
+  Of Aldith the withy-woman, who mends the traps of the fishery and cuts the withies for them on the bank of the lode: she came down to the staithe on the second morning with a bundle of new rods under her arm, and sat on an upturned basket, and mended three traps while the clerks looked on. Each twist of each withy is entered. She asked to be entered mending and not idle, and was.
+
+  Of Wulfwin, asked once more his opinion of the weather, on the feast of St Luke: he said it would be fog. It was fog, and it lay on the mere until noon so thick that the clerks entered it as a wall, and entered the boat going into it, and the boat coming out of it, which was not at the same place. Wulfwin said nothing. He is entered saying it.
+
+  Of the abbey’s tanks, which are three stone cisterns beside the cellarer’s house, fed by a channel from the mere. Each eel let into them is entered again every morning, as a beast in its byre, and found there, and entered found. By All Hallows the tanks were full, and the clerks entered that they were full, and the cellarer entered that he had said so on St Luke’s day and been told it was too soon.
+
+  Of a heron: it stood in the shallows by the reed-bed on the third morning, a grey bird, still, with one eye on the basket. It is entered watching. It took nothing from the baskets, the cellarer’s boy being at hand with a stick, and the clerks entered the bird and the stick and the boy, who was loud about it, being frightened of the heron.
+
+  Of Sigeric the reed-cutter, who cuts along the mere in the week after Michaelmas, and whose reed was entered by the stem, so that a morning’s cutting made two bundles in the ledger. He cut as the clerks entered, a stem at a time, and neither hurried the other. The reed that is not yet cut is entered standing, the mere being land with water on it, and the water entered round it.
+
+  Of the silver eels that went down at night: on a dark night in the second week, with no moon, the eels of the mere ran down the lode toward the sea, and the clerks sat up in the boat by the weir to enter them passing. They entered all they saw by what light the water gave, and the dark where the rest were, and the eels’ going out of the fishery, which is not a loss but an entry. The mere is the realm. The sea is not, and the eels went to it unentered, and the clerks entered that they had gone.
+
+  Of the tenth eel: every tenth eel of the render is owed to the priest of Soham for his tithe, and the priest, a small man in a long coat, came down to the staithe to see it counted. The clerks entered each tenth eel with the nine before it, so that the priest’s was known by its nine. He thanked them, and was entered thanking them, and went away with the tenth eel, which was alive, in a pail.
+
+  Of Cuthred, Wulfwin’s boy, who carries the baskets from the boat to the tanks and asked on the fourth day if he might hold an eel. He was let hold one. It lay along his arm like a cold rope and looked at him, and he looked at it, and neither said anything, and the clerks entered the holding, and the boy’s face, and the eel’s, and the eel going into the tank, with a ripple.
+
+  Of the clerks’ dinner at the staithe: bread, and a hard cheese from the abbey’s dairy, and a pot of the thin ale the fishermen drink. The cheese is entered, and the rind, and the crumbs that fell into the boat; the coots on the water took the crusts and are entered taking them. The clerks ate with their feet in the fen. They were not complaining. They entered that they were not complaining, to be fair to the abbey.
+
+  Of Gode the widow, on the last Saturday before Martinmas: she brought, to the staithe, her stick of eels again, and with it a wedge of her own cheese for the clerks, which she said was for the entering of her husband. He had been dead three winters, and she wished him entered in the render for once. The clerks entered him, and his traps, which she still worked, and the cheese, and the widow’s thanks, which was the longest entry of the day.
+
+  The render was complete at Martinmas. The ledgers of it went to the ledger-house in the abbey’s boat, so low by then that the boatman walked alongside in the shallows and pushed. Wulfwin, asked his opinion of the weather for the last entry, said it would freeze that night. It froze.

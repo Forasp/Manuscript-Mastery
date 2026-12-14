@@ -1,0 +1,49 @@
+schema: 2
+id: the-register-of-what-crossed
+kind: book
+status: draft
+title: "A Register of What Crossed"
+spine: "WHAT CROSSED"
+author: "The house"
+date: { year: null, display: "the Margin, kept by the house, as far back as it goes" }
+
+stratum: 0
+class: 0
+division: 80
+mark: REG
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [32, 11, 3]
+  mass_kg: 0.7
+  binding: "a tall, narrow register in plain undyed vellum over boards, sewn on four thongs and never tooled; every leaf printed in the house’s own card-type, the small upright print of the Vestibule’s catalogue cards, one line to a ruled space, and every line the same length; the open-hand watermark in the lower margin of every leaf"
+  cover: "A long, narrow book like a tally-stick, bound in plain pale vellum gone the colour of bone. No title on the front board: only the open hand, blind-stamped small near the foot. The fore-edge is striped faintly where thousands of identical lines of print show through the thin leaves, like the rungs of a very long ladder. Near the back, the stripes stop."
+  condition: sound
+  colour: "bone"
+
+length: fragment
+drop_cap: false
+yield: { read: 2, shelve: 1 }
+clues: [C-28]
+room: cellar-archive
+tells: [imprint-checks]
+
+text: |
+  *A Register of What Crossed. One line for each Turning, as far back as this register goes.*
+
+  Turning. Books: all. Registers: some. Margins: wiped. Green: kept.
+  Turning. Books: all. Registers: some. Margins: wiped. Green: kept.
+  Turning. Books: all. Registers: some. Margins: wiped. Green: kept.
+  Turning. Books: all. Registers: some. Margins: wiped. Green: kept.
+  Turning. Books: all. Registers: some. Margins: wiped. Green: kept.
+
+  ---
+
+  Turning. Books: all. Registers: some. Margins: wiped. Green: kept.
+  Turning. Books: all. Registers: some. Margins: wiped. Green: kept.
+  Turning. Books: all. Registers: some. Margins: wiped. Green: kept.
+
+  What is written in green is read in the next keeping.
+
+  Turning, late. Margins: kept (irregular). Keeper XI: scattered.

@@ -1,0 +1,92 @@
+schema: 2
+id: index-to-a-burned-encyclopaedia
+kind: book
+status: draft
+title: "Index to the Universal Dictionary of Arts and Sciences, Volume the Eighth"
+spine: "INDEX · VOL. VIII · PHOENIX–RYE"
+author: "Anonymous"
+date: { year: 1789, display: "Bristol, 1789" }
+
+stratum: 0
+class: 0
+division: 40
+mark: IND
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [22, 14, 0.8]
+  mass_kg: 0.15
+  binding: "a thin quarter-sheep pamphlet in marbled paper boards, the index printed in two columns of small type; a sheaf of loose printed slips tipped in at the front on a single strip of paste, most of the paste long since failed, so the slips lie loose between the leaves"
+  cover: "A thin book in faded marbled boards of brown and blue, with a cracked sheepskin spine lettered INDEX · VOL. VIII. From the front edge a dozen narrow printed paper slips stick out at all angles like a hand of cards held badly, each with a line or two of tiny type. The edges of the boards are faintly browned, as if the book had stood near something warm."
+  condition: worn
+  colour: "brown and blue marbled"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: scatters
+    trigger: open
+    params: { radius_m: 1.5 }
+    ends: shelve
+    note: "Open it and its loose slips fly out in a fan, and knock the nearest books off their shelf."
+yield: { read: 1, shelve: 1 }
+room: catalogue-hall
+tells: [imprint-checks]
+
+text: |
+  INDEX to the EIGHTH VOLUME of the UNIVERSAL DICTIONARY OF ARTS AND SCIENCES. PHOENIX to RYE. *Bristol: Printed for the Proprietors, in Wine-Street. 1789.*
+
+  *ADVERTISEMENT.* The Volume to which this is the Index was consumed, with the whole of its Impression, in the Fire at the Printing-House on the Night of the 9th of March last. The Index, being then at the Binder’s, was preserved, and is delivered to Subscribers as a Token of the Proprietors’ good Faith.
+
+  Phoenix, the fabulous Bird, its Nest of Spices, 1.
+  Pin-making, its eighteen Operations, 14.
+  Pumps, the Chain, 207; the Forcing, 211.
+  Quills, how cut, 266; how hardened in hot Sand, 267.
+  Rope-walks, 388.
+  Rye, the Ergot of, 402; *see also* Fire, St Anthony’s.
+
+  INDEX of PLACES described or named in the Volume.
+  Plymouth Dock, its Yard and Rope-house, 95.
+  Pontefract, the Liquorice grown at, and the Cakes made of it, 131.
+  Portland, the Stone of, how quarried and how shipped, 142.
+  Preston, its Guild, held every twentieth Year, 179.
+  Quebec, its Situation, and the Siege of 1759, 262.
+
+  INDEX of PLACES, *continued.*
+  Reading, its Abbey, and what remains of it, 318.
+  Ripon, the Rowels made at, for Spurs, 354.
+  Rochdale, its Flannel, and the Fulling of it, 379.
+  Rotherham, the Iron-works there, 392.
+  Rye, in Sussex, the Port, and its Harbour choked with Shingle, 403.
+
+  INDEX of the PLATES, which are to be placed as directed.
+  Plate XLI. The Pin-maker’s Bench, with the eighteen Operations lettered, facing 14.
+  Plate XLII. The Chain Pump, in Section, facing 207.
+  Plate XLIII. The Forcing Pump, with its Valves, facing 211.
+  Plate XLIV. The Quill, cut and slit, in four Views, facing 266.
+  Plate XLV. A Rope-walk, in Plan and Elevation, facing 388.
+
+  INDEX of TRADES, and the Tools proper to each.
+  Pewterers, their Moulds and Burnishing, 38.
+  Plumbers, their Tools and their Wages, 118.
+  Printers, the Art of Printing in England, 226.
+  Rag-gatherers, and the Paper-mills they supply, 372.
+  Rope-makers, the Spinning of the Yarn, 389.
+
+  ERRATA, which the Reader is desired to correct with a Pen.
+  Page 14, Line 3, for the Pin-maker’s read the Pin-makers’.
+  Page 207, Line 4, for the Sailor’s Pump read the Chain Pump.
+  Page 267, Line 11, for burnt Sand read hot Sand.
+  Page 388, Line 2, for Ropery read Rope-walk.
+  Page 402, Line 17, for Ergot of Corn read Ergot of Rye.
+
+  *Directions to the Binder.* The Plates are to be placed where the Index of Plates directs, and not together at the End. The Slips of Correction, having been printed after the Sheets were wrought off, are to be pasted each to its own Page, at the Place lettered upon it. The Binder has tipped them in at the Front upon a single Strip of Paste, which he says will hold.
+
+  TABLE of the Weights and Measures named in the Volume.
+  Pumps, reckoned by the Foot of Lift, 207.
+  Quills, by the Hundred, which for Quills is a hundred and twenty, 266.
+  Ropes and Cables, by the Fathom of six Feet; a Cable’s Length, a hundred and twenty Fathoms, 389.
+  Rye, by the Quarter, of eight Bushels, 402.
+
+  *Volume the Ninth,* from SACK to the end of the Alphabet, is in the Press at another House in this City, and will be delivered at Michaelmas. Subscribers who held the Eighth are desired to keep this Index by them, which is all that the Proprietors can at present supply of it. The Manuscript was consumed with the Impression, and the Proprietors cannot say when it will be written again. In the mean Time Reference may be made to the Articles in the other Volumes, where such are found.

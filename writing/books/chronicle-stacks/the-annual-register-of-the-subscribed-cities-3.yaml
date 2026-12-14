@@ -1,0 +1,80 @@
+schema: 2
+id: the-annual-register-of-the-subscribed-cities-3
+kind: book
+status: draft
+title: "The Annual Register of the Subscribed Cities, Part III"
+spine: "SUBSCRIBED CITIES"
+author: "the Registry of Subscribed Cities, Leeds"
+date: { year: 2138, display: "Leeds, 2138" }
+
+stratum: 3
+divergence: { year: 2052, point: "New cities are founded by public subscription, and planned a century before a stone is laid." }
+class: 9
+division: 10
+mark: SUB
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [23, 16, 1.5]
+  mass_kg: 0.5
+  binding: "a slim annual in boards of pale resin with the year’s new street-plans etched faintly into the front, on a thin paper that holds the light it is read by; SUBSCRIBED CITIES in white on the spine, and the volume number (3.1 to 3.19) in arabic on a small resin plate at the head of the spine"
+  cover: "A board of pale resin the colour of weak tea. Etched into the front, more deeply than on any earlier Register, two short streets meeting at a ferry, and at their corner one small solid square, cut clean: a stone. Elsewhere on the board the plans are faint and shift when tilted; the stone does not. The leaves glow softly at the edges. SUBSCRIBED CITIES in plain white capitals down the spine, and a small clear plate at its head."
+  condition: sound
+  colour: "pale amber resin"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-annual-register-of-the-subscribed-cities, index: 3, of: 3 }
+room: chronicle-stacks
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  *The Annual Register of the Subscribed Cities of the Wharfe, Nidd, Calder and Swale country, for the year 2138. Issued by the Registry, Leeds, to every subscriber of record. In this year a stone was laid. The Registry records it in the ordinary order of business, at the head of the list, where the charter puts it.*
+
+  **Nidd Ferry.** Subscribed 2058. First stone laid 14 May 2138, at eighty years to the day. Subscribers: 18,400, of whom nine of the first list lived to see the stone, and were carried to it, and allowed to touch it. The plan froze at the stone, as the charter requires. Nothing on the file may now be changed except by building it.
+
+  **Nidd Ferry, continued.** Of the nine: seven were carried in chairs, one was carried to the gate and walked the last yards with a stick, refusing the chair, and one, who had asked to be carried if she must, was carried, and touched the stone, and said that it was smaller than she had been led to expect. The masons have entered this in their own book.
+
+  ---
+
+  **Nidd Ferry, the stone.** At the request of the family of Harold Brannigan-Iqbal (Notices, 2137), the masons cut his name small on the underside of the stone before it was set, where no one will read it. The Registry has no procedure for this. It has made one, and has entered it in the charter’s appendix, under *Courtesies*.
+
+  **Nidd Ferry, the roof.** Several subscribers have written to say that they would like one. A committee of seven was formed in October to agree a design, as the vote of 2137 required, and has met four times and agreed on the pitch. It has not agreed on the material, the colour, or whether the roof is to be seen from the river. The Registry has supplied the committee with tea, and with a picture of a roof, which was returned.
+
+  **Nidd Ferry, visitors.** The site was opened on Sundays from June, and 3,118 subscribers walked up to look at the stone in the first month, most of them in good boots. They are asked not to sit on it, and most do not, but a great many lay a hand flat on it and stand a while. The masons have set a plain bench beside it, so that those who wish to sit may sit elsewhere. The bench is a little too low, which the masons say is deliberate.
+
+  **Wharfe Crescent.** Subscribed 2071. First stone due 2171. At the annual vote the square became a crescent again, by 20,331 to 20,118. Subscribers: 40,912. The market stays at the river end, where it has now been for nine years, which the Registry believes is a record for anything at Wharfe Crescent.
+
+  **Swale Mouth.** Not yet subscribed. The intending list stands at 9,961. The bench by the post at the river mouth has been replaced, the first having been sat on to pieces. Thirty-nine names are wanted. The Registry has been asked by several schools whether a class may come and see a city that has not yet been subscribed. It may.
+
+  **Subscriptions.** New names received: 3,214, of which 2,559 were intending names for Swale Mouth. Lapsed: 573, of which 551 by death and 22 by letter, one letter reading in full: *not for me*. The Registry has entered it and does not know what to make of it. Children entered by their parents: 1,171, a little under last year.
+
+  ---
+
+  **Grassington Scar.** A sixth plan, of one street and a bench, was put in June and refused in July, by nine votes. The surveyor reports that the subscribers liked the bench. The Registry is putting a bench on the site in the meantime, under the ordinary rule, and has not told the subscribers that this is the sixth plan by another name.
+
+  **Pool Reach.** The sky subscription is paid to 2146. Two wet days in seven; none on market day. A party of subscribers walked the site in October, in rain they had paid for, and reported that it was good rain and fell evenly, and that the sheep had moved over to make room for them.
+
+  **Calder Gate.** The petition for the market hall was put a third time and declined a third time, and the petitioners have this year been invited to the Registry’s annual meeting to explain why they want it. They came, and explained that they had wanted it for so long that they could no longer remember. They were thanked.
+
+  **Tadcaster Low, also called Tadcaster High.** The signs for Tadcaster High stand, and the old town’s bench stands beneath the one at the bridge, and this year a second bench has been put beneath the second sign. The subscribers were asked whether the signs might say *Tadcaster, later* instead, and voted against it by 4,011 to 3,790. The Registry notes that the margin was narrower than for the signs themselves. Both plans remain in the board.
+
+  **Calder Gate, the second bridge.** The second bridge, opened in 2136 forty-one years ahead of the plan, has now gone two years without a name, and the residents call it the Second Bridge, with capitals. The Registry has entered the name provisionally, not wishing to be told in 2177 that a bridge it has named is displaced by a plan. The first bridge has not remarked on the matter.
+
+  ---
+
+  **Wetherby Square.** Lapsed 2131. A second enquiry, from two sisters of Harrogate, who will pay the tithe and accept the plan as it stands, square and all, but would like the fountain moved to the other end. The charter does not allow a plan to be accepted in part. They have been sent the charter, and a picture of the fountain where it is.
+
+  **Disputes.** The heirs of the first list at Wharfe Crescent and the party of the crescent are not the same body, though both have written under that name. The Registry has asked that in future the heirs sign as *Heirs* and the party as *Party*, and has been told by each that it is the other that needs the label. Both letters were warm. Both are on file.
+
+  **Notices.** Margery Akinwale-Dent, of Ripon, subscriber to Nidd Ferry since 2058, one of the nine, died in September, aged ninety-four, having touched her city once. Her subscription passes to her grandson, who has written to say that he will be at every vote, and that he wants a roof.
+
+  **Corrections to the Register of 2137.** For “a circle drawn in pencil” at Swale Mouth read “a circle drawn in pencil and redrawn in ink”, the pencil having been rubbed away by sheep in the first week. For “six weeks before the card came”, in the notice of Harold Brannigan-Iqbal, read “seven weeks”, the card having been posted on a Friday, and the Registry’s postal clerk being of the opinion that a Friday is not a day. The Registry regrets both, and the second more.
+
+  **A note from the Registrar.** The Registry is sometimes asked whether it is sad to keep a register of cities nobody alive will live in. It is not. A plan is a promise made to strangers, and a stone is a promise kept. This year one was kept. The rest are on file, and the benches are out.
+variants:
+  - paragraph: 7
+    text: |
+      **Wharfe Crescent.** Subscribed 2071. First stone due 2171. At the annual vote the square was kept, by 20,331 to 20,118. Subscribers: 40,912. The market stays at the river end, where it has now been for nine years, which the Registry believes is a record for anything at Wharfe Crescent.

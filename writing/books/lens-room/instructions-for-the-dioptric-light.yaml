@@ -1,0 +1,49 @@
+schema: 2
+id: instructions-for-the-dioptric-light
+kind: book
+status: draft
+review: [orcadian-reader]
+title: "Instructions for the Dioptric Light"
+spine: "DIOPTRIC LIGHT · 1880"
+author: "The Commissioners of Northern Lighthouses"
+date: { year: 1880, display: "Edinburgh, 1880" }
+
+stratum: 0
+class: 6
+division: 50
+mark: NLB
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [21.5, 14, 0.3]
+  mass_kg: 0.05
+  binding: "a printed circular of four leaves, folded and stitched with a single thread into a buff paper wrapper; the paper soft with handling, a pinhole at each corner where it was once fixed to a door; Flett’s soft pencil in the margins"
+  cover: "A thin buff paper wrapper printed in black: NORTHERN LIGHTHOUSES — CIRCULAR No. 38 — INSTRUCTIONS FOR THE DIOPTRIC LIGHT — EDINBURGH, MARCH 1880. Beneath, a small steel engraving of a lighthouse lens like a tall glass beehive, ringed with prisms above and below a central drum. A pinhole at each corner, the paper round them torn a little. Stamped in purple ink, crooked, in the lower margin: STATION COPY · BROUGH OF SELVAR."
+  condition: worn
+  colour: "buff"
+
+length: fragment
+yield: { read: 2, shelve: 1 }
+clues: [C-17]
+room: lens-room
+tells: [imprint-checks]
+
+text: |
+  *Northern Lighthouses, 84 George Street, Edinburgh. Circular No. 38, March 1880. To be fixed inside the lightroom door.*
+
+  1. The apparatus is of glass lenses and prisms so ground and set that the whole light of the lamp is bent into a level beam toward the horizon. It is the most costly article at the station, and the most easily spoiled.
+
+  2. The flame shall stand at the focal point, which is marked upon the burner. A flame below the mark throws the light upward, to the sky. A flame above it throws the light down, upon the sea near the rock. Neither is of use to shipping.
+
+  3. The glass shall be cleaned each morning with soft linen and spirits of wine, never with grit. A scratched prism cannot be mended.
+
+  4. The keeper shall not stand within the apparatus while the lamp is burning, except to trim it.
+marginalia:
+  - hand: flett
+    after_paragraph: 3
+    clues: [C-17]
+    text: "4 Jan 1934. Lit 15.31. Wind SE 5, rain. Flame a hair under the mark; raised it. Prisms wiped. One coaster northbound, well off. Wondered who was aboard."
+  - hand: flett
+    after_paragraph: 5
+    text: "House-year 56. The lens bent the light toward ships I would never see. I have been doing the same thing with a pencil."

@@ -1,0 +1,81 @@
+schema: 2
+id: the-ministrys-primer-3
+kind: book
+status: draft
+title: "The Ministry’s Primer, in Three Books, Part III: The Good Reader"
+title_original: "L’Abécédaire du Ministère, en trois livres. Troisième livre : le bon lecteur"
+spine: "ABECEDAIRE"
+author: "The Ministry of Public Instruction, Paris"
+date: { year: 1802, display: "Paris, 1802" }
+
+stratum: 4
+class: 8
+division: 90
+mark: PRI
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [17, 11, 0.7]
+  mass_kg: 0.08
+  binding: "the third of three small schoolbooks in stiff dark blue boards with a cloth back, scuffed from a satchel; the regulation brass compass-rose let into the front board with its north-east point picked out, the Findings’ point; ABECEDAIRE on a paper label on the spine; the spine faintly magnetic, iron filings clinging along the cloth back in a fern; the volume number (3.1 to 3.19) in arabic on a small plate at the head of the spine"
+  cover: "The thickest of the three small schoolbooks, in dark blue boards, its cloth back frayed at the head where a finger has pulled it from the satchel. The brass compass-rose on the front board has its north-east point picked out bright. ABECEDAIRE on the spine label. Filings have gathered thickly along the cloth back in a fern."
+  condition: worn
+  colour: "dark blue"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: possesses
+    trigger: carry
+    ends: counter:quell
+    note: "It would like you to stand up straight, hold it in both hands and read the next line. Quelled, it is a child’s primer."
+yield: { read: 2, shelve: 1 }
+set: { id: the-ministrys-primer, index: 3, of: 3 }
+room: lodestone-stack
+tells: [possesses]
+
+text: |
+  **THE THIRD BOOK.** *The Good Reader. To be read standing.*
+
+  *Of the hands.* Wash before reading.
+
+  Hold the book in both hands, like a bowl of milk.
+
+  *Of the place.* Read at the table. Never in the road.
+
+  *Of the table.* Sit with your back straight and both feet flat upon the floor. Set the book square to the edge of the table, as a plate is set. Do not lean upon it, for the book is not a cushion, and you are not tired. The table is clean; keep it so.
+
+  *Of the light.* Read by the window in the day, and by one candle at night. Sit so that the light falls over your left shoulder and not into your eyes. If the light fails, wait for it, or call your mother. Do not read in the dark, which is a poor schoolroom.
+
+  *Of the hour.* Hear the morning sheet when it is read, not after.
+
+  *Of the eyes.* Look at the line you are reading, and at no other. Do not look out of the window at the road, nor at the cat upon the sill, nor at the baker’s boy. The road will be there when you have finished, and so will the cat. This is a small thing, and it is the whole of reading.
+
+  *Of the voice.* Read clearly. Add no word; leave none out.
+
+  *Of the finger.* Keep your finger beneath the line, and move it as your eyes move, one word and the next. Do not point at the page as though it were a bird. Do not put your finger in your mouth between words, for ink is not good to eat. At the foot of the line, lift it, and set it at the start of the next. Good.
+
+  *Of the pace.* Do not run ahead. The foot of the page will come.
+
+  *Of the page.* Turn it by the corner. Good.
+
+  *Of the margin.* Leave the margin as you found it. It is white so that the eye may rest, and it is not for drawing in. If you have something to say, say it to your mother, and she will tell you that it is good. A clean book is a thanked book.
+
+  *Of the winter.* In the cold months read with your feet upon the stool and your hands out of your sleeves. Take off the mittens to turn the page, and put them on again at once. Breathe upon your fingers if they are stiff, and not upon the paper. A warm reader is a good reader, and the stove is the Ministry’s friend.
+
+  *Of thanks.* When a page has told you, and you have done it, thank it.
+
+  *Of the cough.* If you must cough, turn your head from the page, and cough once, into your sleeve. Then turn back, and find your place, and go on. A cough is not a reason to stop, and it is not a reason to be sorry. Say nothing of it; the page does not mind.
+
+  *Of happiness.* A good reader is happy. You are a good reader.
+
+  *Of the Sunday.* On Sunday read the first lesson of this book again, from its beginning, and see how much is easier. It will be easier. The Ministry has found it so in every school and in every kitchen, and in the end the lesson reads itself.
+
+  *Of the sums.* When the sums come, bring to them the same hands, the same back and the same eyes. Write the figures small and in a column, and the answer under a line. If a figure will not come, wait a moment, and it will. It always does, and the sum is very glad of you.
+
+  *Of the evening.* After supper read one lesson more, and no more. Wash your face. Say good night to the house, and to the stairs, and to your mother. Sleep at ten if you are eight, and at nine if you are younger. Good.
+
+  *Of the next book.* You need no other primer. The morning sheet will tell you everything else.
+
+  *Stand up straight. Put the book in your satchel. The Ministry thanks you.*

@@ -1,0 +1,58 @@
+schema: 2
+id: care-of-manuscripts-at-ani
+kind: book
+status: draft
+review: [armenian-reader]
+title: "Instructions for the Care of Manuscripts in the City Library of Ani"
+spine: "CARE OF MANUSCRIPTS · ANI"
+author: "Vardan Tokhmakhian, keeper of manuscripts"
+date: { year: 1902, display: "Ani, 1902" }
+
+stratum: 2
+divergence: { year: 1064, point: "Ani is not taken; the city of a thousand and one churches stands." }
+class: 6
+division: 74
+mark: TOK
+form: ""
+
+language: armenian
+physical:
+  dimensions_cm: [19, 13, 2]
+  mass_kg: 0.45
+  binding: "each volume an octavo in dark red goatskin over thin wooden boards, blind-tooled with interlace, with brass corner-pieces, kept in a faded cloth chemise; the volume number on a small brass plate at the head of the spine"
+  cover: "Dark red goatskin, rubbed brown at the edges, over boards that give a faint wooden knock when tapped. A panel of blind-tooled interlace fills the front, the knots running unbroken round all four sides. Four small brass corner-pieces, worn bright. The whole sits loosely in a soft chemise of faded madder cloth, darned at one corner."
+  condition: sound
+  colour: "dark red"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: bindery
+tells: [imprint-wrong]
+
+text: |
+  **Part the First: the Rooms.** The manuscripts of the City Library are kept in the three dry rooms under the west hall, which were cut into the rock above the gorge in the year 640 of our era, and have never flooded, and never will if the drains are kept. The keeper of manuscripts walks the drains on the first day of every month with a lamp and the drain-book, and signs it.
+
+  The rooms are kept cool and dry, never cold. Parchment that freezes and thaws forgets its shape. In the hard months, when the wind comes down off the mountain and the Akhurian ices at its edges, the braziers in the corridor are lit at dusk and put out at dawn, and the doors stand open a hand’s width so that the warmth comes in sideways and the smoke does not.
+
+  The first room holds the chronicles and the registers of the city; the second the medicine, the astronomy and the grammars; the third, which is the largest and the driest, the books for which no one has yet found a heading. The clerks call it the Room of the Others, and the keeper has given up correcting them. A book that arrives without a heading is given a number and a shelf, and it is a poor keeper who cannot find the heading later.
+
+  Every manuscript is opened once a winter, at every gathering, so that the parchment remembers how to bend. This is the work of the two youngest clerks. They will complain that some books have been opened every winter for eight hundred years and are in no danger. Tell them that is why.
+
+  The winter opening is entered in the winter-book, one line to a volume: the shelf-mark, the date, the clerk’s initial and the state of the leaves. Some lines, in the hands of keepers long dead, say only “as before.” The present keeper has come to prefer these, and writes them, when it is true, with a private satisfaction. A line that says “as before” forty winters running is the best sentence in the library.
+
+  Clerks wash their hands in the basin by the door of the first room before they go in, and dry them on the linen, never on their coats. The water is cold. The linen is changed on Mondays by the sexton’s wife, who has charge of nothing else in the library and is therefore its best-informed person.
+
+  **Part the Second: Mending, and the Rule.** A gathering that has worked loose is resewn in its own holes, with linen thread lightly waxed, and never in new holes where the old will serve. Write in the mending-book what was done, by whom, and in what year. Some books have a mending-book longer than themselves, and that is as it should be.
+
+  The mending-book of the oldest chronicle runs to four volumes of its own, and is itself now in need of mending. It has been agreed by the keepers, after some years of correspondence, that the mending of the mending-book shall be entered in a second mending-book, to be begun when the first is full. The clerks have placed small wagers on who will live to see it.
+
+  The electric lamp which the Council has put into the reading hall this year is not to be carried into the dry rooms, nor any lamp with a flame, nor any visitor’s bag. Visitors from Tiflis, Tabriz and Constantinople read in the hall under the eye of a clerk, are given what they ask for, and give it back.
+
+  The reading hall has twelve tables and eleven chairs that match. The twelfth chair was given by a visitor from Constantinople, in thanks, and is broader than the rest, and stands at the end by the window. A reader of unusual habits is put there, and it is understood by all the readers, who are seldom wrong, that this is a compliment.
+
+  Copies are made at the long table under the north window, in the order of asking, and each is entered in the copy-book with its buyer, its price and its date. The price is fixed by the Council and has not changed since the year the lamp was put in. A buyer who wishes a copy sooner than the order allows is shown the copy-book, and the line of names above his own, and is as a rule content.
+
+  At the end of each day the keeper walks the three rooms once more and counts the lamps, which is to say he counts that there are none. He signs the drain-book on the first of the month and the door-book every evening. The clerks say he signs more than he reads. The keeper does not deny it.
+
+  No book of Ani leaves Ani. The rule is older than the library, made, the chronicles say, in the year the siege was raised, when the city learned what it is to come near to losing everything at once. Copies may go; the clerks make them for anyone who pays. The book itself stays above the gorge, and is opened in winter, and is in no danger. See that it stays so.

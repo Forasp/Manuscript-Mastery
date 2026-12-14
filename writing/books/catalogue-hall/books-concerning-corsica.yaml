@@ -1,0 +1,69 @@
+schema: 2
+id: books-concerning-corsica
+kind: book
+status: draft
+title: "Books Concerning Corsica, in Every Tongue That Has Troubled to Write of It, with Notes"
+title_original: "Livres concernant la Corse, en toutes les langues qui ont pris la peine d’en écrire, avec des notes"
+spine: "CORSICA"
+author: "Ange-Toussaint Mufraggi, schoolmaster at Bastia"
+date: { year: 1895, display: "Bastia, 1895" }
+
+stratum: 0
+class: 0
+division: 30
+mark: MUF
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [18, 11.5, 0.8]
+  mass_kg: 0.12
+  binding: "a small octavo in printed orange paper wrappers gone pale at the spine, issued by a Bastia jobbing printer on a cheap pulp paper already browning, the leaves uncut at the foot; CORSICA in black on the spine, and the part numeral in roman on a small plate at the head of the spine"
+  cover: "Orange paper wrappers, the colour faded almost to straw along the spine and deeper at the edges that were covered. Printed in black inside a single ruled frame: LIVRES CONCERNANT LA CORSE, the schoolmaster's name, and BASTIA, 1895, with a tiny printer's ornament of a chestnut leaf. The leaves are still joined at the foot, unopened past the middle."
+  condition: sound
+  colour: "orange"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: catalogue-hall
+tells: [imprint-checks]
+
+text: |
+  *Books Concerning Corsica, in Every Tongue That Has Troubled to Write of It, with Notes, by A.-T. Mufraggi, schoolmaster at Bastia.* I have read every book about this island that the steamers have brought me from Marseille and Livorno in thirty years, and set them down in the order I read them. I leave out the newspapers, and the Italian pamphlets of the last century, which nobody in Corsica has seen either.
+
+  *No. 3. The old chronicle of the island, in Italian.* It begins with the Moors and ends with the Genoese, which is to say with the same complaint in two tongues. The chronicler hated the Genoese, and so do I, but he hated them before they had done anything, which is less scholarly.
+
+  *No. 8. The Statutes of the island, in Italian.* The laws Genoa made for us, civil and criminal, in a language we did not speak at home and were not allowed to dispute in. They are very thorough on the price of wine and the penalty for moving a boundary stone. I read them twice, the second time to find my family, who appear in the roll of a village that is now four houses and a goat.
+
+  *No. 13. Of the towers on the coast, in Italian.* A short account of the round Genoese watch-towers that stand on every headland, built against the corsairs of Barbary, and now used chiefly by shepherds and goats. The author counts them and does not agree with himself twice. I have climbed three, and each is colder inside than out, which is the Genoese idea of a prospect.
+
+  *No. 19. An Account of Corsica, London, 1768.* By a young Scotsman who came for a few weeks, dined with the General at Corte, and went home to make the island the fashion in London for a season. He is right about the General and wrong about the bread. The book appeared in the year Genoa sold us to France, so that the ladies of London took up our cause just as we lost it.
+
+  *No. 24. Memoirs of the Campaign in Corsica, Paris, 1770.* By an officer of the King’s army, who marched in when the island changed hands, and is polite to the conquered and exact about the weather, which was wet. He describes the last battle on the Golo, and the General’s departure for England, in the manner of a man closing a ledger. I read it standing up.
+
+  *No. 31. The Songs of the Island, Venice, 1841.* A scholar from the Dalmatian coast put our songs into one book beside those of three other peoples, and it was the first time anyone had asked a Corsican what he sang. The best are the *voceri*, the laments that women make up over the dead, and cannot make up again. The book gives the words and not the tune, which is like giving the nest and not the bird.
+
+  *No. 40. History of France for the Elementary Schools, Paris, 1888.* The book my pupils are given, and it teaches them that their ancestors were the Gauls. Our ancestors were at Corte, and in boats, and very often in disagreement with the Gauls. The children learn the lesson, say it at the board, and go home to be Corsicans at supper.
+
+  ---
+
+  *No. 52. A Summer among the Bandits, London, 1868.* The author saw nine bandits in a fortnight. I have lived here fifty years and seen one, my wife’s cousin, who was hiding from his creditors and came down for the feast of the chestnuts.
+
+  *No. 58. Report on the Fevers of the Eastern Plain, Bastia, 1859.* By a surgeon of the garrison, who found that the marshes between the mountains and the water kill more than the bandits ever did. He is right, and the men of the mountains have always known it: they go down to the plain to harvest and up again before the summer, as sensible people leave a house where there is sickness. The report was ignored for twenty years, and then reprinted.
+
+  *No. 64. Corsica Picturesque, with Thirty Views, London, 1880.* By an English lady with a sketchbook, who found a vendetta in every doorway and a widow in every shawl. The vendetta is to the English what the opera is to us: a thing they come a long way to see once and speak of ever after. We have quarrels here, as they have at Manchester. Ours are better dressed.
+
+  *No. 68. A Guide to Ajaccio for English Visitors, Ajaccio, 1881.* It conducts the tourist to the house where the Emperor was born and describes the room with great confidence and no evidence. The tourist pays a franc, is shown a chair, and is told that a child sat in it. At Ajaccio they are proud of him; at Bastia we are less sure.
+
+  *No. 71. Colomba, Paris, 1840.* A novella that everyone in Paris has read and nobody in Bastia can forgive. It is short, well made, and true in every particular but the important one, which is that its Corsicans do nothing but avenge. My pupils read it under their desks, as I did, and come out of it, as I did, wanting very much to visit Corsica.
+
+  ---
+
+  *Nos. 80 to 93. The botanists, mostly German.* They come in April with presses and go up into the maquis, which is our scrub of myrtle, cistus, arbutus and broom, and come down in June with everything in it flattened between papers. The Emperor is said to have known the island with his eyes shut, by the smell of the maquis. In the botanists’ books it smells of nothing.
+
+  *No. 98. A Little Book on Bees, Corte, 1863.* By a priest who had sixty hives on the mountain and wrote the book in the winters. He says our honey tastes of the maquis in spring and of the chestnut in autumn, and that the bitter autumn honey is the one the buyers in Marseille ask for. I agree with all of it except the price he sets, which was low.
+
+  *Nos. 104 and after. The books on chestnuts.* A treatise on the chestnut by a priest of the Castagniccia, Bastia, 1852; a report to the Prefect on chestnut flour; a little book on grafting the trees and drying the nuts in the loft over a slow fire, and on *pulenda*, the chestnut porridge. These are the only books on Corsica I trust entirely. Nobody has yet written a romance about a chestnut.
+
+  Here the list stops, at the books I have. There are others in the libraries of Paris, which I shall not see, and in the trunks of the English, which I hope not to. If you would know Corsica, read the chestnut books, and then come up to the feast in October and eat. *Pace è salute*, as we say here: peace and health. The rest is in the other books, mostly wrong.

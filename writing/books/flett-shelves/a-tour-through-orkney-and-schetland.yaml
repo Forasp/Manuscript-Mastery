@@ -1,0 +1,56 @@
+schema: 2
+id: a-tour-through-orkney-and-schetland
+kind: book
+status: draft
+review: [orcadian-reader]
+title: "A Tour through the Islands of Orkney and Schetland"
+spine: "1922 · A TOUR THROUGH ORKNEY · LOW"
+author: "George Low"
+date: { year: 1774, display: "written in Orkney, 1774; first printed Kirkwall, 1879" }
+shelf_year: 1922
+
+stratum: 0
+class: 9
+division: 70
+mark: LOW
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [23, 15, 3]
+  mass_kg: 0.65
+  binding: "a house fair copy: plain sea-grey cloth over boards, the open-hand watermark in every leaf; set page for page as the Kirkwall printing of 1879 was, with the author’s own drawings and his two sketches of the Wells of Swona copied in fine line; one pencil note in a margin, added in the house"
+  cover: "A plain board in sea-grey cloth, new, with square sharp corners. Stamped in small plain capitals: A TOUR THROUGH THE ISLANDS OF ORKNEY AND SCHETLAND. Below, smaller: GEORGE LOW, 1774. At the foot of the spine, larger than the rest, the year it came to M. Flett: 1922. The title page inside keeps the true imprint: Kirkwall, William Peace & Son, 1879."
+  condition: pristine
+  colour: "sea grey"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: flett-shelves
+tells: [imprint-checks]
+source:
+  edition: "George Low, A Tour through the Islands of Orkney and Schetland, containing hints relative to their ancient, modern and natural history, collected in 1774, with an introduction by Joseph Anderson (Kirkwall: William Peace & Son, 1879), first edition, pp. 14–15, 29 and 37–38; read from the Internet Archive scan (Wellcome Library copy) and its OCR, every page of the excerpt checked against the page images."
+  url: "https://archive.org/details/b2486612x"
+  licence: public-domain
+  translator: "none; introduction by Joseph Anderson (d. 1916), proofs revised by David Laing (d. 1878)"
+
+text: |
+  *A Tour through the Islands of Orkney and Schetland, collected in 1774. By George Low. Kirkwall: William Peace & Son, 1879.*
+
+  […] For example, the tide of flood setting from the N.W. meets with no resistance from anything except a few headlands in Orkney and on the Caithness shore, till it comes to Cantick head in Waes, there it meets a tide coming thro’ Hoy sound which is broke into many streams by the islands of Cava, Fara, Flotta, Switha and Swona, and kept in by the large island of S. Ronaldsha. The course of all these lesser streams are quite across the great stream of Pightland Firth, but their rapidity is greater, therefore every one will occasion an alteration in the great tide, and this meeting of two contrary tides when the water is much disturbed by it we call a roust, which is often dangerous for boats, especially when the violence of the wind contributes to put the waves of that spot in a still greater rage. Again the tide of Pightland Firth continues in some measure undisturbed till it comes to Stroma, upon the north point of which it breaks with prodigious violence, and goes off with vast rapidity forming an amazing current called the Swelchie, as on the south end the tide by breaking the same way and with the same force, but with ebb, form the Merry Men of May, currents which it is impossible to stem with sails or oars, but vessels will be hurried away by them like feathers before the wind. […]
+
+  All these evils and others about Pightland Firth may be easily guarded against by choosing a proper tide, which is sometime before slack water (as it is called by the ferry-men) *i.e.*, about an hour before the high or low water, at any of which times wind and weather favouring, the firth may be passed with great safety, as I then did, and landed at Stroma.
+
+  ---
+
+  […] At the north and south end of Swona the tide sets off with vast rapidity, as the strength of the Pightland Firth stream is broken by it, being the first considerable stop it meets with both with flood and ebb. This rapidity of the tide and the depth of the water, together with the particular position of the island, which exactly crosses the stream, contribute to form the whirlpools called the Wells of Swona, so long famous for the alledged danger in passing over or near them. […]
+
+  So much for the nature of the Wells. The diameter of the whirls very much depends upon accident, for when the wind blows hard they are scarce observable farther than by an irregular whirl of the tide, in a dead calm they are clearest, but in this respect I was something unlucky, the whole time I was on the island the wind was high, so that I could not observe the whirls so exactly formed as the boatmen told me they are wont; but the foregoing are the thoughts that were suggested to me upon viewing the situation of the island, the run of the different tides, and the rapidity of their motions, which, whether they are just or not, must be submitted. Farther observations may be made which may clear up what is deficient in these.
+
+  Notwithstanding the many lugubrous stories we hear told of these Wells, I have heard of no accident happening in them these many years, and indeed I am afraid their power of swallowing up ships, boats, &c., has been a good deal magnified […].
+
+  The love of future fame finds a place in the breast of a Swona fisherman as well as an Ægyptian prince, and in both seems to manifest itself the same way; I observed on the north end of Swona a pretty high pillar built it seems by a Swona-man, who designed it for a memorial of himself, and the inhabitants do it all manner of justice.
+marginalia:
+  - hand: flett
+    after_paragraph: 5
+    text: "That is how to close a log. Say what the wind was, and leave the rest to the next one out."

@@ -1,0 +1,70 @@
+schema: 2
+id: quists-field-notes-1
+kind: book
+status: draft
+title: "Field Notes, Printed, Part I: Days 12 to 90"
+spine: "FIELD NOTES"
+author: "Hannelore Quist, the Ninth Keeper"
+date: { year: null, display: "printed in the Margin, in the Ninth Keeping" }
+
+stratum: 0
+class: 0
+division: 20
+mark: QUI
+form: ""
+
+language: dutch
+physical:
+  dimensions_cm: [21, 14, 4]
+  mass_kg: 1.1
+  binding: "the first twenty of eight packets of thin grey glass leaves, the print faintly luminous, each packet bound at the spine with a strip of grey grown leather and a steel clip, the eight kept together in a shallow case of the same leather; every leaf etched small with the house’s open hand; a brass plate on the case reads FIELD NOTES, and each packet’s numeral (I.1 to I.20) is printed on its clip"
+  cover: "A shallow case of soft grey grown leather, smooth and seamless, as if it had never been an animal, holding packets of smoke-grey glass leaves clipped at the spine in plain steel. Through the top leaf, rows of tiny printed characters glow a faint, cool blue, set out in short numbered entries. A small brass plate on the case reads FIELD NOTES. Etched small and frosted in the lower corner of every leaf, an open hand."
+  condition: sound
+  colour: "smoke grey"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+set: { id: quists-field-notes, index: 1, of: 2 }
+room: keepers-quarters
+tells: [imprint-checks, anachronistic-material]
+
+text: |
+  *Field notes. H. Quist. Printed, numbered by the day of my keeping, and continued from the register, which belongs to the house and has small leaves.*
+
+  Day 12. Survey, continued. Bindery: press improvised from a beam. Sound. Paste: stale. Hazard: none, unless one counts the paste. Recommendation: fresh paste. Approved. By me. Day 13. Walked into the hopper again. Recommendation: stop. Approved, with reservations.
+
+  Day 15. Fresh paste: wheat flour and water from the stores, cooked on the Bindery brazier, which I lit with a taper from the Chandlery. Result: good. Smell: primary school. Day 16. The paste has set on the bench, on the brush and on my left cuff. Rating: effective. Cuff: written off.
+
+  Day 18. Long reading room. Ladder: upper rungs glued where they should be pegged. Pegged: four rungs, with oak pegs cut from an offcut of the Bindery’s beam. Tested by climbing. Tested by climbing faster. Sound. Day 20. A lamp fitted over the hopper. Walked into the hopper. It is better lit now.
+
+  Day 21. Kitchen. Hearth draws well; flue sound, tested with a twist of paper held to the opening, which went up. Larder: shelves true, stock ample, and unchanged by what I take from it, a point I log and do not examine. Day 22. Kitchen table measured for height against my elbow: low by a hand. Recommendation: a cushion, or a taller engineer. Cushion approved.
+
+  Day 23. Reading room lamps measured at the rim of the table, lamp by lamp, in lux. Lamp four: nine. Underperforms. Cause: the wick is cut square, and its burner wants it rounded. Rounded it: fourteen. Day 25. Entered the figures in the lamp-book, which also wants to know what was read by the lamps. Told it.
+
+  Day 26. The long reading room, paced end to end: one hundred and four paces, and a second walk agrees. About eighty metres, by a pace calibrated against the steel rule. Day 28. The reading room’s windows counted, their catches listed: all present. Squeaks: five. Recommendation: oil. Approved.
+
+  Day 29. Scriptorium. The last well on the row: contents unidentified, stable. Label printed: DO NOT. Day 31. Label inspected. The contents have not objected. Day 34. Chandlery. Rancid tallow beside a lit brazier. Moved the tallow to the cold shelf. The brazier keeps its place on seniority.
+
+  Day 36. Draughts. A taper held to each doorway of the open rooms in turn: the flame leaned at four and stood upright at the rest. The four are marked on my plan with a small arrow. Day 38. Re-tested: the same four, leaning the same way. Arrows kept, and a note added that the draughts are faint and do not deserve a plan of their own.
+
+  Day 40. The stair. Treads worn hollow at the middle. Handrail stops two landings short. Recommendation: continue the handrail. Approved. Timber: none to spare until the lens room has its benches. Handrail: not yet.
+
+  Day 44. Lens room. Site: the empty room past the workshops, north light. Swept. Dust settles on a clean glass slide here at a rate I can measure in a week, and in the hall of arrivals at a rate I can measure in a day. Recommendation: keep the lens room well away from the hall. Already approved. Pleased with myself.
+
+  Day 46. Lens room, floor. Three boards high at the north wall, planed to the level of the rest. A marble rolled from the north wall comes to rest at the door, which gives a fall of about one part in three hundred. Recommendation: record the slope, and set the benches’ feet to it when they are built. Approved. Day 49. Slope recorded on the plan, with the marble’s route traced. The marble is kept on the windowsill, as an instrument.
+
+  Day 52. Benches: two, built from spare shelving out of the stores. Shutters for the north windows: one pair hung, one pair warped. Day 60. Second pair planed true and hung. A corner made darker with a curtain of black wool. Dark corner: dark. Measured, to be sure.
+
+  Day 61. Bindery. The press from the beam holds a stack of loose quires flat after a week, which I take as a pass. Offcuts sorted into the bin by thickness: the thinnest kept for pegs, the thickest set aside in case it comes to a handrail. Day 62. A squared offcut found that fits the gap in the kitchen door where its latch used to be. Fitted. The kitchen now has a door that closes, and a latch that is mine.
+
+  Day 63. Window catches oiled throughout the open rooms. Squeaks remaining: one, in the hall, kept as an alarm. Day 66. Noon assigned, from a week of readings at the circulation desk, and entered in the almanac, which invites corrections. The almanac had no noon to correct. It has one now.
+
+  Day 69. My own lamp, rebuilt: the burner opened out, a reflector beaten from a tin lid, a chimney from a lamp glass found in the Chandlery. Output at the desk: well above what the parts should give. Cause: not established. Effect: I work later. Recommendation: stop. Not approved.
+
+  Day 70. Washing day, the first. A line strung between two hooks in the Bindery. The cuff written off on Day 16: soaked, scrubbed, the paste gone, and the cuff not much improved. Dried overnight in the warmth of the brazier. Recommendation: a second cuff. Not available. The first is written back on.
+
+  Day 80. Noon re-taken at the circulation desk from a week of readings, and compared with Day 66’s. Difference: none worth entering. The almanac has not been corrected, because there is nothing in it to correct, which is the highest compliment I have to give a reference work.
+
+  Day 84. Pegs. The four oak pegs in the ladder, inspected after a month of use: sound. Rungs: sound. Climbed to the top and read one spine upside down, which was the only way to read it from there. Recommendation: label the spines of the top shelf by hand. Approved.
+
+  Day 90. A site this size would have a crew of forty in Rotterdam, and a canteen. Here: one engineer, the stores, and a house that answers to being treated as a site better than most sites do. Productivity per head: excellent. Morale: to be printed separately, if at all.

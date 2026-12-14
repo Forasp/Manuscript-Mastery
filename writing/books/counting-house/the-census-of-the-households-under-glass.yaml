@@ -1,0 +1,90 @@
+schema: 2
+id: the-census-of-the-households-under-glass
+kind: book
+status: draft
+title: "The Water Board’s Census of the Households under Glass in the Betuwe, with the Enumerators’ Remarks"
+title_original: "Telling van de huishoudens onder glas in de Betuwe"
+spine: "ONDER GLAS"
+author: "the Census Office of the Water Board, Tiel"
+date: { year: 2124, display: "Tiel, 2124" }
+
+stratum: 3
+divergence: { year: 2041, point: "The drowned lowlands are roofed in glass, and orchards are taught to fruit by lamplight." }
+class: 3
+division: 40
+mark: WAT
+form: ""
+
+language: dutch
+physical:
+  dimensions_cm: [22, 14, 0.8]
+  mass_kg: 0.2
+  binding: "each volume a slim book with leaves of glass-thin grown paper, almost clear, the print seeming to float a little above the page, in pale gold covers of pressed pear-wood; ONDER GLAS in gold on the spine, and the part number in arabic on a small plate at the head of the spine"
+  cover: "A slim book in covers of pressed pear-wood veneer, pale gold and faintly figured with the grain, smooth as a pear’s skin and smelling a little of one. The leaves inside are so thin and clear that the cover’s grain shows through them, and the printed lines seem to hang a hair’s breadth above the paper. The Water Board’s mark, a dyke under a line of waves, is pressed small in one corner. ONDER GLAS in gold down the spine."
+  condition: sound
+  colour: "pale gold"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: counting-house
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  *The census of the households under glass in the Betuwe, taken in the spring of 2124 by the Census Office at Tiel, the first count of households since the glass went over; with the enumerators’ remarks, which the Board prints against its own advice.*
+
+  Each household was asked five things: which roof it lives under; how many people live in it; whether it keeps trees, and on which lamp schedule; whether anyone in it has seen rain fall; and whether it would like to say anything to the Board. The fifth question was the enumerators’ idea.
+
+  Household 2,018, Rijnstraat, under the third roof. Two adults, one child; a pear orchard of forty trees on the lamp schedule. Asked whether anyone in the house had seen rain fall, the child said yes, on a screen. The father said that was not seeing. The enumerator entered: one, disputed.
+
+  Household 4,061, Havenstraat, under the first roof. One adult, a man of ninety-one, and a pear orchard of nine trees on the lamp schedule. Asked whether anyone in the house had seen rain fall, he said yes, in the autumn before the sixth roof was closed, when he was ten, from the top of the dyke. The enumerator entered: one, and asked what it had been like. He said wet, and then, after a time, that it had been wet in a way the Board’s water was not.
+
+  ---
+
+  Households counted under the six roofs, from Tiel to the foot of the Culemborg dyke: 9,630. Persons in them: 27,940. Households keeping trees on a lamp schedule: three in four. Trees: over half a million, most of them pears, the Elstars the most willing to be counted.
+
+  Some households live across the line between two roofs, with the kitchen under one and the bedrooms under the other. The Office has entered each of them once, under the roof where the stove is, the enumerators having held that a household is where its stove is. The rule is not in the instructions. The Office has made it so.
+
+  Persons who have seen rain fall: 1,904, nearly all of them over seventy, and every one wished to describe it. The enumerators entered yes, and listened politely. The Office allowed a quarter of an hour a household for rain. Under the second roof this was not enough.
+
+  Enumerator’s remark, the east rows at Tiel: the grower gave the number of her trees, and the temper of each, before she would give the number of her household. The household was entered after the trees, that being plainly the order of the house.
+
+  Under the fourth roof the enumerators were offered lamps, not coffee: a small brass-hooded lamp lit on the doorstep for each of them, to see them in, as the house said, and out. They took it for hospitality. It was only later that a grower explained it was a custom of the roof to light a guest across the threshold, and that to refuse it would have been to say they were not coming back.
+
+  ---
+
+  The households on the Culemborg dyke, who live outside the glass, declined to be counted as under it. The Board’s form has no other line. The enumerator, who had climbed the dyke steps in the rain, entered them under a heading of his own, on the dyke, in the weather, and the Office lets it stand.
+
+  They gave him coffee, and his forms back dry, and an answer to the fifth question: that from the top of the dyke they can see the Betuwe lit under the water, row after row, and would the Board kindly let it know that they wave. The Board lets it know here.
+
+  Lamps not on the Board’s list were not asked about, and were shown anyway: old brass-hooded lamps, filled with oil and lit by hand with the old words, in rows the schedule says are dark. The census is not the licence office. The enumerators did not count them.
+
+  The enumerators were told to say which roof they stood under at every entry, since the glass looks the same from every door. Under the first roof the water above it is clearest and the sea most visible. Under the sixth it is green with the weed that grows on the outer side, and the households there say they live under the sea’s own garden, and do not mean it as a complaint.
+
+  ---
+
+  Nor is the census the tithe office, and the enumerators said so at every door. About a third of the doors did not believe it. No household was asked about the roof-tithe. One enumerator remarks only that under the third roof she was offered pears at nearly every door, and under the sixth at hardly any.
+
+  Enumerator’s remark, the pump-house at Buren: a household of four who would give their persons and the number of their trees but not the schedule the trees were on, this being the business, they said, of the lamp-keeper, who was out. The enumerator sat on the step to wait. The lamp-keeper came at the change of the lamps, and gave the schedule, and was asked in turn for his household, and had none, and was entered under the pump-house, as a person, with his own line.
+
+  Children were counted as persons and, where they wished, answered the fourth question for themselves. Most had seen rain on a screen. One said rain was what the sea does when it is somewhere else. One asked the enumerator whether she had seen it, was told yes, at Culemborg, and asked what it smelled of.
+
+  Children asked their age gave it, mostly, in trees: older than the third pear on the left, younger than the one by the door. A girl at Echteld could not be moved from this, and the enumerator had to take her age from her mother, who gave it in years and was not thanked for it. The Office has entered the mother’s, and notes here the girl’s, and lets the difference stand.
+
+  Oldest respondent: a woman of a hundred and two at Buren, under the second roof, who remembered the last spring before the glass, when the orchards flooded and the pears stood in the water to their knees and fruited anyway. She asked that it be entered that the pears were braver than the Board. Entered: yes, rain.
+
+  The second oldest, a man of ninety-six at Tiel, under the first roof, remembered the sound of the pumps coming on, which he said was the whole Betuwe breathing in through its teeth. He asked the enumerator to be quiet so that he could listen, and for the length of a minute and a half nobody in the house said a word. The pumps went on. The enumerator entered the minute under remarks, and the Office has let it stand.
+
+  ---
+
+  Of the fifth question: most households had nothing to say to the Board, and said it at length. They asked for more light, less tithe, the old lamps licensed and the roof over Echteld washed. Three hundred asked what the census was for. The Office answers here: to know how many we are, and under what.
+
+  Among the answers to the fifth question, some are requests and some are thanks, and one, from under the fifth roof, is a recipe, which the Board has not printed. A household of three at Ochten asked that it be known they would like a window that opens, and offered, if it could be arranged, to pay a pear a week for it, delivered to the Board at the change of the lamps. The Board has not replied. The Board has been sent, in the meantime, a pear.
+
+  The census is taken and closed. It will not be taken again in this form: the Board has asked for a shorter question about rain. The Office thanks the households of the Betuwe and the dyke for their answers, their coffee and their pears, and the enumerators for their remarks, which it did not ask for.
+
+  Last remark, from the enumerator for the Culemborg end. Coming down the dyke steps into the glass after her last household, she reached the bottom at the hour the lamps change, and the whole Betuwe went from white to honey under the sea, row after row and roof after roof. She did not write it down. There was no question it answered.
+variants:
+  - paragraph: 3
+    text: |
+      Household 2,018, Rijnstraat, under the third roof. Two adults, one child; a pear orchard of forty trees on the lamp schedule. Asked whether anyone in the house had seen rain fall, the child said yes, on a screen. The father said that was not seeing. The enumerator entered: none, disputed.

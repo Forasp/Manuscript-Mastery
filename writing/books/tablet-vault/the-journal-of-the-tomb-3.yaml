@@ -1,0 +1,77 @@
+schema: 2
+id: the-journal-of-the-tomb-3
+kind: book
+status: draft
+review: [egyptian-reader]
+title: "The Journal of the Tomb at the Place of Truth, Years 28 to 30, Part III: Year 30, the Rations Again"
+spine: "TOMB"
+author: "the scribes of the Tomb, at the Place of Truth"
+date: { year: -1156, display: "the Place of Truth, Thebes, year 30 of the king (c. 1156 BCE)", approx: true }
+
+stratum: 0
+class: 9
+division: 45
+mark: TOM
+form: s
+
+language: egyptian
+physical:
+  dimensions_cm: [32, 6, 6]
+  mass_kg: 0.15
+  binding: "none: a roll of pale cream papyrus, twenty sheets pasted edge to edge, written in a quick hieratic in black with the dates in red; the outside docketed along its length in black, and for art the docket word TOMB with the roll's numeral III; the volume numeral (III.1 to III.20) written small at the foot of each sheet. The same papyrus and hand as rolls I and II, the cleanest of the three"
+  cover: "A tight roll of pale cream papyrus the length of a forearm, cleaner than its fellows, the fibres straight and pale along its length and only one end frayed. One line of quick black hieratic runs along the outside, the docket, with a small numeral at its end. Where the roll has sprung open, the inside shows close black writing, steady and even, with a red day-word at the head of each entry."
+  condition: sound
+  colour: "cream"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+set: { id: the-journal-of-the-tomb, index: 3, of: 3 }
+room: tablet-vault
+tells: [imprint-checks]
+
+text: |
+  *Year 30 of the king, life, prosperity, health, first month of the inundation, day 1. The journal of the Tomb, kept by the scribe of the Tomb.* The gang went up to the work. The ration of the last month of last year came on its day, and the gang looked at it for some while before they carried it home, in case it was meant for someone else.
+
+  Day 4. Absent: the stonecutter of the right side, brewing beer. The draughtsman of the left side, his daughter unwell. The water-carrier of the left side, looking for his donkey, which went up into the hills by itself in the night. The donkey came back by itself on day 5, and the water-carrier on day 6, a good deal later than the donkey.
+
+  Day 13. Wicks issued: right side twenty-eight, left side twenty-eight, with the fat, the first lit from the coal at the mouth of the corridor, as always. The sculptors are cutting in the second hall. The chief workman of the left side says the stone there is softer than it ought to be, and has gone down to look at it himself.
+
+  Day 20. The chief workman of the left side went down to look at the soft stone of the second hall a second time and came up satisfied, which he did not explain. The sculptors have been told to cut it shallow, in thin lines, and leave the deep cutting for the white stone beyond. The stonecutter of the right side said he would believe it when he saw it. He has now seen it, and is asked to believe it.
+
+  Day 26. Fat issued for the wicks: a jar to each side, and a small jar for the scribe’s lamp, which he did not ask for and has not refused. Absent: the water-carrier of the left side, looking for his donkey, which has gone into the hills again. The water-carrier of the right side lent his own, saying that a man whose donkey comes back should help one whose donkey does not.
+
+  ---
+
+  Second month of the inundation, day 12. The ration came late, by eight days. The gang did not sit down. They sent the scribe across the river at once with the chief workmen, and he came back that same night with half of it in a boat, and the gang carried it up from the bank in the dark, and nobody slept.
+
+  Day 20. Copper chisels taken down to the coppersmith of the Tomb to be sharpened: right side sixteen, left side sixteen. He sent back thirty-two, sharp, and a thirty-third that he said was ours. It was not ours. It was taken back to him, and he was surprised, and the chief workmen were pleased with themselves for the rest of the day.
+
+  Third month of the inundation, day 3. A letter came from the office of the vizier: the ration is to be given from the granary of the king’s temple on this bank, so that it need not wait on the boats. The chief workmen read it to the gang, and the gang asked the scribe to read it again, slowly, which he did.
+
+  Third month of the inundation, day 9. The gang sat at the mouth of the corridor at midday and ate their bread there, as the chief workmen had allowed. The wind blew sand into the beer. The scribe has written that the beer was drunk with the sand and that nobody complained, which is not quite so.
+
+  Day 17. The coppersmith of the Tomb came up the path himself with the sharpened chisels in a basket, because the boy who usually carries them has a bad foot. He counted them out at the mouth of the corridor, thirty-two, in front of the chief workmen, and asked whether he should count them again. The chief workmen said that once was a good deal. He went down again, a little hurt.
+
+  ---
+
+  Day 28. The ration of the coming month came from the temple on this bank, on the right day, in the right sacks, by the right road. The women measured it at their doors and found nothing to say. They said it anyway.
+
+  First month of winter, day 15. Absent: the sculptor of the right side, with his god. The stonecutter of the left side, his eye bad. The draughtsman of the right side, painting a wall in a house of the city, for grain, which the scribe has written down and the chief workmen have not yet read.
+
+  Second month of winter, day 16. At noon the gang came down and ate their bread behind the temple of the old king, by the wall where they sat last year, because the shade is good there. Then they went back up to the work. Nobody came to ask them why. The scribe has written it as a meal.
+
+  Third month of winter, day 8. The women of the village came to the temple granary on the bank to see the ration measured out, and found it already measured. They measured it again at the granary in their own measures, and found it correct to a handful. The scribe of the granary was relieved. The women were somewhat disappointed, and said so on the path home.
+
+  Day 19. Absent: the sculptor of the left side, with his god; the stonecutter of the right side, with a bad tooth, for whom the physician of the gang prepared a poultice and made a speech. The tooth came out that afternoon, in the corridor, in the presence of the whole right side, and was entered by the scribe as a tooth.
+
+  ---
+
+  First month of summer, day 4. The draughtsmen finished ruling the second hall in red. The chief draughtsman went over it in black, and found less to correct than last year, and said so, and then found something.
+
+  Second month of summer, day 11. The sculptors began on the right-hand wall of the second hall, cutting the figures that the draughtsmen had ruled in red and drawn in black. The chief sculptor of the left side measured each outline against the grid with the cubit-rod and found them true. The chief draughtsman said that was his doing. The chief sculptor said the rod was.
+
+  Third month of summer, day 4. Wicks issued for the month: right side thirty, left side thirty, and a few over, which were put back for the next month. The chief workmen asked whether a few over could be called a saving. The scribe said it could be called fat. It was called fat.
+
+  Fourth month of summer, day 22. The wicks of the year reckoned against the fat issued for them: they agree, which they did not in either of the last two years. The scribe has written the sum and not the reason. The reason is that there was fat.
+
+  Day 30. The ration of the coming month came today, on the last day of this one, which has not happened in two years. The gang stood at the bank and looked at it, and then carried it home. The scribe has rolled up the year and written on the outside what it is.

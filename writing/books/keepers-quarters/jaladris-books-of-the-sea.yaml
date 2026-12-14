@@ -1,0 +1,82 @@
+schema: 2
+id: jaladris-books-of-the-sea
+kind: book
+status: draft
+review: [javanese-reader]
+title: "Notes on the Books of the Sea"
+spine: "SEA BOOKS"
+author: "Ki Jaladri, the Sixth Keeper"
+date: { year: null, display: "the Margin, the Sixth Keeping" }
+
+stratum: 0
+class: 0
+division: 20
+mark: JAL
+form: c
+
+language: javanese
+physical:
+  dimensions_cm: [12, 52, 14]
+  mass_kg: 1.4
+  binding: "twenty bundles of narrow palm leaves between boards of dark wood carved with a band of small waves, strung through the leaves' holes and tied between the boards, laid side by side in a lidded box; the fine rounded hand incised with a point and the cuts rubbed dark, a small flower after each book's name; a paper label on the box reads SEA BOOKS; each bundle's numeral (I to XX) incised on its upper board; a tiny open hand, the house watermark, incised at the foot of every leaf. The four bundles are alike, their boards carved by one hand"
+  cover: "A long, shallow lidded box of dark brown wood, oiled smooth. Inside lie four narrow bundles of pale palm leaf, their incised lines darkened with soot, each between two dark boards whose outer faces are carved along their length with a band of small rounded waves. A small flower, a few cut strokes, closes the line on the topmost leaf. A paper label on the end of the box reads SEA BOOKS."
+  condition: sound
+  colour: "dark brown wood"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: keepers-quarters
+tells: [imprint-checks]
+
+text: |
+  My name is a poets’ word for the sea, though I grew up in Surakarta, a long way inland, beside a brown river that goes down to the sea without me. Perhaps because of the name, the books of the sea find me. I set down what each says of the sea that the sea would not say of itself.
+
+  A fishermen’s book, from a cold coast. It lists the fish by the month they come and by the weather they hate. It says nothing of the sea at all, as if the sea were only the room the fish are kept in. I think the fishermen are right, and the poets have been rude about it for a long time.
+
+  A ship’s cook’s book of complaints, kept on a long voyage in a merchant ship with very hard biscuit. Every page is about water: that there is too much of it outside and too little in the casks, and that the captain wastes it on washing. In this book the sea is a great waste of water nobody can drink. I had not thought of it so. He is right.
+
+  ---
+
+  A book of harbours in a tongue I have never heard spoken, which the house gives me in plain Javanese, a little too smooth. It names each harbour by what a ship smells first coming in: tar, then fish, then flowers, then somebody’s cooking. Between the harbours it says nothing. The sea, in this book, is the long time between one smell and the next.
+
+  A pearl-diver’s reckoning, from a warm, shallow sea: dives in a day, breaths in a dive, shells opened, pearls found, and beside each pearl the merchant who bought it and what he paid, which was too little. The sea in it is counted in breaths, as a road is counted in steps. The pearls are an afterthought. The prices are not.
+
+  A traveller’s account of the islands east of Bali, by a man who sailed past them and did not land. He gives each island its mountain, and one island the mountain of the next, and is very sure of it. The sea in his book is the road between mountains. I forgave him. From a ship, I am told, mountains change places.
+
+  ---
+
+  A salt-makers’ book, from a flat coast where the sea is let into shallow pans and the sun is asked to take it away again. At home our salt came up the river from the north coast in baskets, and I never asked who made it. In this book the sea comes in on the first leaf, and by the last there is only salt, raked into heaps.
+
+  A shipwright’s book, from a people who build without nails and peg their planks with wood. It speaks of the sea only as a thing that finds every mistake. On every page: here the sea will come in, if you are careless. It is the most respectful book about the sea I have read. It is frightened, and exact.
+
+  A dictionary from an island people, with forty words for kinds of wave and none for the sea itself. I read it slowly to find what they called the whole of it. There was no word. Perhaps a people who live in the middle of it need a name for it no more than I need one for the air.
+
+  ---
+
+  A whaler’s log from a cold sea, kept in barrels. So many taken, so many lost, so many days the weather forbade, and always the barrels, as a farmer counts sacks. The whale appears only as a heaviness the crew had to be paid to lift. In this book the sea is a field with a very awkward harvest, and a poor yield of patience.
+
+  A book of fish-market prices from a port city, a year of them, week by week. The sea in it is a supplier, sometimes generous, sometimes sulking, and the prices rise and fall as the supplier’s mood does. A note on one page says: the sea was not in a mood to sell. I read it aloud to nobody, and it sounded like a joke made by a very tired man.
+
+  A woman’s book of shells, gathered on one beach over many years, each with the day and the hour of its finding and a line on where it lay. The sea in it is a careless shopkeeper, who leaves the best things on the step. She never says what she thinks of the sea. She lists the tide beside each shell, as a buyer notes the market day.
+
+  ---
+
+  A harbour-builder’s book on the breaking of waves against a wall of stone: how high, how thick, how steep a face the sea will tolerate before it takes a bite out of it. The sea in this book is a force to be reckoned with, and the reckoning is on every page. The author is not afraid of it. He is something more careful than afraid.
+
+  A diary of a woman who kept a lodging house by the shore through the empty months, when nobody came. She writes of the shutters, the damp, the cat of the neighbour, the price of coal. The sea is outside the window the whole time and is mentioned twice. I found that very reassuring, as one does a good neighbour who is not often seen.
+
+  A fishing village’s tax roll: each boat, each net, each share owed to the lord of the coast, and a long column of arrears. Beside several boats a note: lost with all hands, tax remitted. The sea in this book has the power to cancel a debt. The clerk seems to have thought of it as a kind of colleague.
+
+  ---
+
+  A book of the gatherers of sea-vegetable, from a rocky coast: women who wade out at the low water with baskets, and the weights they bring back, and the days the tide took the baskets. The sea in it is a kitchen garden, planted by nobody, harvested by the brave. I should have liked to taste what they brought up. The book has no opinion on the taste.
+
+  A diver’s contract for the gathering of sponges, with its penalties set out in a clause for every mishap and a column of wages under each. The merchant is called the master, and the divers the hands. The sea is not named in the contract at all. It is only the place where the work is done, and the quarrel is held somewhere else.
+
+  ---
+
+  A merchant’s ledger, careful, in which a cargo of pepper goes down between two ports. The merchant writes the loss in red, and under it, in the same hand, the price of pepper on that day, which had risen. The sea in his book is a partner who takes a share without asking and never sends an account. He does not complain of it. He enters it.
+
+  A small book of remedies for the sickness of the sea, by a ship’s surgeon who suffers it on every page. The sea in it is an enemy of the stomach and of nothing else. He recommends ginger, the far line of the water, and lying down, in that order, and confesses that he has tried all three at once.
+
+  I have shelved them where their subjects send them, which is all over the house: the cook with the kitchens, the salt with the makers, the dictionary with the tongues. They do not stand together, and that is right. The sea is not one subject. It lies between a great many. I find I am not sorry to have been named for it.

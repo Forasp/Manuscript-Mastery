@@ -1,0 +1,69 @@
+schema: 2
+id: the-smithy-book-of-gardar
+kind: book
+status: draft
+title: "The Smithy-Book of Garðar: Bog-Iron in the Eastern Settlement"
+spine: "SMIÐJUBÓK · ÞORKELL"
+author: "Thorkel Grímsson, smith"
+date: { year: 1688, display: "Garðar, Greenland, 1688" }
+
+stratum: 2
+divergence: { year: 1408, point: "The Norse of Greenland are not abandoned, and the Eastern Settlement still ships walrus ivory to Bergen." }
+class: 6
+division: 85
+mark: THO
+form: ""
+
+language: old-norse
+physical:
+  dimensions_cm: [17, 12, 2]
+  mass_kg: 0.4
+  binding: "a small book in sealskin over driftwood boards, sewn with sinew, the leaves a coarse grey paper spotted with rust where the smith turned them with iron on his fingers; a walrus-ivory peg through a thong loop at the fore-edge as a clasp; the smith’s name cut in runes on an ivory tab at the spine; the part number in arabic on a bone plate at the head"
+  cover: "Brown-grey sealskin, the hair worn off in a palm-shaped patch at the centre of the front board, over boards of pale driftwood whose grain shows through at the bare corners, silvered and split. A thong loop at the fore-edge closes over a stubby yellowed walrus-ivory peg. Rust-coloured fingerprints on the edges of the leaves. On a small ivory tab at the spine, cut in runes and rubbed dark with soot, the name ÞORKELL."
+  condition: worn
+  colour: "dappled brown-grey"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: chandlery
+tells: [imprint-wrong]
+
+text: |
+  *The smithy-book of Thorkel Grímsson, smith at Garðar, at the bishop’s farm, begun in the spring of the year 1688.* In the smithy: one anvil, which was my father’s; two hammers; the tongs; a bellows of sealskin, patched; seven bars of Bergen iron left from last year’s ship; and the clay furnace in the yard, which wants new clay.
+
+  May. Dug bog-ore at the low marsh below the home-field, three days, with my sister’s two boys. It comes up like rotten bread, red-brown, and smells of bad eggs. Roasted it on a bed of driftwood to drive the water out. The boys asked what iron is. I said it is the marsh, very tired.
+
+  *May, later.* My sister’s boys, Einar and Snorri, who are ten and twelve, have learned to tell the good ore from the bad by the sound of the spade. Good ore rings a little, they say, and bad ore sighs. I had never noticed it, and have gone out twice since to listen, and the boys are right. I paid them a nail each for the knowledge, and they have gone to boast of it to the steward’s son.
+
+  June. Smelted in the clay furnace with the last of the birch charcoal, two men at the bellows a day and a night. Got a bloom the size of a child’s head, full of slag, and hammered it four days for eleven nails and a hinge. The Bergen ship brings bar iron in June. It is not come.
+
+  July. No ship. Mended the steward’s scythe, which he broke on a stone, and the ring on the bishop’s door, which nobody broke: it wore through from knocking. Every man at Garðar knows the price of iron by what he goes without. I count nails as other men count sheep.
+
+  Late July. The bishop’s church bell has cracked down the lip, from the cold of last winter, and rings now like a pan. I can make a nail and a hinge but not a bell, and told him so. He said that God hears a cracked bell as well as a whole one, and that he should like it still to carry across the fjord. We have wrapped the lip in sealskin. It carries, but it sounds like a prayer said under a blanket.
+
+  The birch scrub up the fjord is cut to stumps the height of a man’s knee, and those stumps are my grandfather’s cutting. Charcoal must come from driftwood now. It comes round the ice from the east on its own, and nobody knows from what forest. It burns hot and quick and spits. So do I, my sister says.
+
+  August. A man rode over from Brattahlíð to ask for a hinge for his byre. I gave him a hinge of whalebone and the loan of a wooden pin, and he has gone home content. Bone and wood will do for nearly everything except a nail, a blade and a bell. The ship brings bar iron in June. It is August. I count nails.
+
+  Later in August. Twelve harpoon points for the men going north to the walrus-grounds, of good iron, socketed to take a shaft of bone. I struck a small cross on every one, so that a man who loses his point in a beast may know it again if it comes ashore. The men said that they never come ashore. I said then the cross is for the walrus. They took the points and did not smile, since they go a long way north and are afraid of nothing but ice.
+
+  September. The ship came in on the day of the autumn gathering, so that half the settlement was up on the fells after the sheep and half was on the shore. Forty bars of iron, at the Company’s price, which is one walrus tusk for two bars. I hammered all night for joy. My sister says she heard it on the fells.
+
+  The tusks went down to the ship and the iron came up, and between them, on the shore, the steward and the shipmaster argued about weights for two days, their beams disagreeing by a third. I forged them a new beam of Bergen iron, true to a hair, and now they argue about the hair.
+
+  Late September. The shipmaster brought word of a wedding and a burial in Bergen, and, sewn into a scrap of sailcloth, a letter for me from my cousin the smith there, who writes that iron is dear in Bergen too. I do not find this a comfort. He asks whether I know of a place for his son. I have written that Garðar has iron for no one, and a smith with two nephews already, and that I will see.
+
+  October. Made nails for the bishop’s new roof, four hundred, each counted twice. Made a knife for each of my sister’s boys, small, with a bone handle. They are to keep them sharp and dry and say nothing to their mother, who knows. Mended the furnace with clay from the river bank. It will do another year.
+
+  All Saints. The boys have lost both their knives already, in the snow below the home-field, and I have made two more from the last of the scrap, and told them that the third will be a spoon. They found the first one by the sheep-fold at dusk, by the sound of the dog. I will make no third knife. The boys have sworn to this on the whetstone, which they say is binding.
+
+  November. The day is four hours long now. I work by the forge-glow and one lamp, and the dark comes in at the door the moment the bellows rest. Iron cools fast in this country. A blade must be drawn and quenched in one breath, or the cold takes the temper before the water does.
+
+  The old men say that in their grandfathers’ grandfathers’ time the ships stopped coming for two summers together, and there was talk of leaving, and nobody left. They tell it the way men tell of a hard winter that is over. My grandfather’s plough-share was made of bog-iron in some such year, and it is still in the steward’s field.
+
+  Late November. A whole tree came ashore below the church in the night, a larch, stripped of its bark by the sea, as long as the steward’s house, with the grey of far water still on it. The bishop’s oxen hauled it up the beach, and a dozen of us stood about it saying nothing. It is more charcoal than I have burned in four years. Nobody knows what forest it stood in, and nobody at Garðar calls it a gift, since we are not given such things without a reason, and we do not like to ask.
+
+  Saint Thomas’s Eve. The steward sends a leg of mutton to the smithy, as every year, for the nails of the bishop’s roof, and for one night I eat at the bishop’s table, at the foot, with the shepherds. We were given the news of the settlement: a birth at Brattahlíð, a boat lost in the fjord, a wager over whether the ship will come in June. The shepherds say June. I say I have seen June, and will believe it when I can hammer it.
+
+  Midwinter. Seven bars of Bergen iron left, as last year, and all of them promised. The furnace in the yard is under snow. In spring I will dig the marsh again with the boys and teach them the smell of it. Iron is dear here. It ought to be. We have always had to ask the sea for it.

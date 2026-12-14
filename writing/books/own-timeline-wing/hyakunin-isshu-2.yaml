@@ -1,0 +1,177 @@
+schema: 2
+id: hyakunin-isshu-2
+kind: book
+status: draft
+review: [japanese-reader]
+title: "Hyakunin-Isshu: Single Songs of a Hundred Poets, Part II"
+title_original: "百人一首"
+spine: "HYAKUNIN-ISSHU · II"
+author: "Fujiwara no Teika (compiler)"
+date: { year: 1235, approx: true, display: "compiled in Kyoto, c. 1235, from poems of the 7th to 13th centuries; Clay MacCauley’s version Tokyo, 1899" }
+
+stratum: 0
+class: 8
+division: 20
+mark: TEI
+form: ""
+
+language: japanese
+physical:
+  dimensions_cm: [19, 12.5, 0.9]
+  mass_kg: 0.18
+  binding: "a house fair copy: plain dove-grey cloth over boards, the open-hand watermark in every leaf"
+  cover: "A plain dove-grey board, unlettered but for the title stamped in small plain capitals: HYAKUNIN-ISSHU, and beneath it the part numeral II. A slim book, one of five alike; no ornament."
+  condition: pristine
+  colour: "dove grey"
+
+length: excerpt
+yield: { read: 2, shelve: 1 }
+set: { id: hyakunin-isshu, index: 2, of: 5 }
+room: own-timeline-wing
+tells: [imprint-checks]
+source:
+  edition: "Hyakunin-Isshu (Single Songs of a Hundred Poets): Literal Translations into English, with Renderings according to the Original Metre, by Clay MacCauley, A.M., Transactions of the Asiatic Society of Japan, vol. XXVII, part IV, Tokyo: The Asiatic Society of Japan, 1899 (the bound volume’s title page is dated 1900); the part’s own title page, the preface signed by MacCauley and the bound-in errata slip were checked; the metrical translations of poems XVIII, XIX, XX, XXI, XXII, XXIII, XXIV, XXV, XXVI, XXVII, XXVIII, XXIX, XXX, XXXI, XXXII, XXXIII, XXXIV, and the printed Explanatory Notes to XXI and XXIV (pp. 31, 34–35), with their numbers, poets’ names and titles as printed (pp. 26–48); read from the Internet Archive scan of the Archaeological Survey of India copy, every excerpted poem transcribed from the page images"
+  url: "https://archive.org/details/in.gov.ignca.26034"
+  licence: public-domain
+  translator: "Clay MacCauley (d. 1925)"
+
+text: |
+  XVIII. Fujiwara no Toshiyuki Ason.
+  *Secret Love.*
+  Lo the gathered waves
+  On the shores of Sumi’s bay!
+  E’en in gathered night,
+  When in dreams I go to thee,
+  I must shun the eyes of men.
+
+  XIX. Ise.
+  *A Lover’s Reproach.*
+  Even for a space,
+  Short as joint of tiny reed
+  From Naniwa’s marsh,
+  We must never meet again
+  In this life? This, do you ask?
+
+  XX. Motoyoshi Shinno.
+  *Resolve in Despair.*
+  Now, in dire distress,
+  It is all the same to me!
+  So, then, let us meet
+  Even though it costs my life
+  In the Bay of Naniwa.
+
+  XXI. Sosei Hoshi.
+  *Faithful Waiting.*
+  Just because she said,
+  “In a moment I will come,”
+  I’ve awaited her
+  E’en until the moon of dawn,
+  In the long month, hath appeared.
+
+  Explanatory Note (XXI). The writer of this song, the Buddhist priest (Hōshi) Sosei, lived towards the end of the ninth century and was, as a layman, named Yoshimine no Hironobu. He is said to have been Bishop Henjō’s son. Bishop Henjō was married before he took priestly orders. The poet tells in his tanka of an all-night vigil he had made, awaiting the coming of the loved one, who had promised an immediate return.
+
+  XXII. Bunya no Yasuhide.
+  *The Mountain Wind.*
+  Since ’tis by its breath
+  Autumn’s leaves of grass and trees
+  Broken are and waste,
+  Men may to the mountain-wind
+  Fitly give the name, “The Wild.”
+
+  XXIII. Oe no Chisato.
+  *The Sadness of Autumn.*
+  Gaze I at the moon,
+  Myriad things arise in thought,
+  And my thoughts are sad;—
+  Yet, ’tis not for me alone,
+  That the autumn time has come.
+
+  XXIV. Kan Ke.
+  *On Tamuke Yama.*
+  At the present time,
+  Since no offering I could bring,
+  Lo, Mount Tamuke!
+  Here are brocades of red leaves,
+  At the pleasure of the god.
+
+  Explanatory Note (XXIV). Kan Ke—“the House of Kan,”—was a name of Sugawara of Michizane, a man of distinction and of many accomplishments in art, literature and statecraft. He lived during the latter part of the ninth and in the first part of the tenth centuries. He died in 903 A.D. at the age of fifty-nine, while serving as a minor officer in the administration of Kyūshū, to which post he had been degraded as the result of an intrigue against him, when he held one of the highest Imperial offices, that of “Minister of the Right” (Udaijin). After his death he was deified as Tenjin Sama and worshipped as “the God of Learning and Calligraphy.” The chief temple dedicated to Tenjin Sama is located at Dazaifu, in north-western Kyūshū, the place of Michizane’s exile, and the ancient seat of the government of the island. This poem was composed, so it is said, at a time when Michizane attended the Mikado on an excursion to Tamuke yama. It was not proper that a subject should make an offering of his own on such an occasion. Therefore, let the god, should he be so pleased, accept from him, instead of the absent nusa, the brocades of scarlet leaves then lying upon the mountain.
+
+  XXV. Sanjo Udaijin.
+  *For Secret Tryst.*
+  If thy name be true,
+  Trailing vine of “Meeting Hill,”
+  Is there not some way
+  Whereby, without ken of men,
+  I can draw thee to my side?
+
+  XXVI. Teishin Ko.
+  *The Maples of Mount Ogura.*
+  If the maple leaves
+  On the ridge of Ogura
+  Have the gift of mind,
+  They will longingly await
+  One more august pilgrimage.
+
+  XXVII. Chunagon Kanesuke.
+  *A Lover’s Question.*
+  Over Mika’s plain,
+  Gushing forth and flowing free,
+  Is Izumi’s stream.
+  I know not if e’er we met;
+  Why, then, do I long for her?
+
+  XXVIII. Minamoto no Muneyuki Ason.
+  *A Mountain Village in Winter.*
+  Winter loneliness
+  In a mountain hamlet grows
+  Only deeper, when
+  Guests are gone, and leaves and grass
+  Withered are;—so runs my thought.
+
+  XXIX. Oshikochi no Mitsune.
+  *The Frost’s Magic.*
+  If it were my wish
+  White chrysanthemum to cull;—
+  Puzzled by the frost
+  Of the early autumn time,
+  I perchance might pluck the flower.
+
+  XXX. Mibu no Tadamine.
+  *Love’s Cruelty.*
+  Like the morning moon,
+  Cold, unpitying was my love.
+  Since that parting hour,
+  Nothing I dislike so much
+  As the breaking light of day.
+
+  XXXI. Sakanoue no Korenori.
+  *Snow Fall at Yoshino.*
+  At the break of day,
+  Just as though the morning moon
+  Lightened the dim scene,
+  Yoshino’s fair hamlet lay
+  In a haze of falling snow.
+
+  XXXII. Harumichi no Tsuraki.
+  *A Fancy in Autumn.*
+  In a mountain stream,
+  Builded by the busy wind,
+  Is a wattled-barrier drawn.
+  Yet it is but maple leaves
+  Powerless to flow away.
+
+  XXXIII. Ki no Tomonori.
+  *The Fleeting Life of Flowers.*
+  In the cheerful light
+  Of the ever-shining Sun,
+  In the days of spring;—
+  Why, with ceaseless, restless haste
+  Falls the cherry’s new-blown bloom?
+
+  XXXIV. Fujiwara no Okikaze.
+  *Solitude in Old Age.*
+  Whom then are there now,
+  In my age so far advanced,
+  I can hold as friends?
+  Even Takasago’s pines
+  Are no friends of former days.

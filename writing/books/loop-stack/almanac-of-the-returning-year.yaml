@@ -1,0 +1,67 @@
+schema: 2
+id: almanac-of-the-returning-year
+kind: book
+status: draft
+title: "An Almanac for 1816"
+title_original: "Almanach pour l’an 1816"
+spine: "ALMANACH 1816"
+author: "The Society of Almanac-Makers"
+date: { year: 1816, display: "Geneva, 1816 (the thirtieth edition)" }
+
+stratum: 4
+class: 5
+division: 35
+mark: ALM
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [17, 10.5, 0.8]
+  mass_kg: 0.08
+  binding: "a stitched almanac of forty-eight pages in a wrapper of soft grey-blue paper, the edges rimed white"
+  cover: "A thin stitched almanac in a wrapper of soft grey-blue paper, printed in black: ALMANACH POUR L’AN 1816, with a small woodcut of a sun with a face, half hidden behind a cloud. Below the title, three edition numbers in a column, the first two struck through in type. A fine white bloom of frost runs along the edges and does not melt, even held near a fire. Snow-damp has cockled the lower corner."
+  condition: worn
+  colour: "grey-blue"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: recursive
+    trigger: carry
+    ends: counter:fasten
+    note: "Put it down and it is back where you found it, like the first of January. Fasten it, and it stays put."
+yield: { read: 2, shelve: 1 }
+room: loop-stack
+found_in: orrery
+tells: [recursive]
+
+text: |
+  **An Almanac for the Year 1816**, calculated for the meridian of Geneva by the Society of Almanac-Makers. ~~Twenty-eighth edition.~~ ~~Twenty-ninth edition.~~ Thirtieth edition.
+
+  **The Society to its Readers.** It is our custom to correct each edition by the last. This one has been corrected twenty-nine times, and its tables are now exact: every frost, every fall of snow, the price of bread on every market-day at the Molard. For the first time in the Society’s history, we are never wrong.
+
+  We regret that the summer will again be cold.
+
+  **January.** Hard frost, and snow on the Plainpalais, with the Salève white to its foot. The Society has computed nine mornings on which the Rhône will smoke below the bridges, and has been so good as to name them. Market-days at the Molard as always, the Tuesday and the Friday; the price of bread on each is in the table overleaf, with the price of wood, which is higher than a Christian should be asked.
+
+  **February.** A thaw in the second week, and a freeze upon it in the third, so that the old town will be glass from the Madeleine to the Perron. The Society advises ash upon the doorsteps and iron upon the heel. The cattle-fair at the Plainpalais falls on the Thursday of the fourth week; it is a poor fair in a cold year, and its prices are set low in the tables accordingly.
+
+  **March.** Mud, from the first to the last. The Society has been asked by many readers to say when the roads will dry, and is obliged to answer that they will not, before May. The vine-dressers will prune on the first fine day and are advised to stop on the second, since there will be no third. Sparrows are expected to be hungry, and will be.
+
+  **April.** Showers, with sleet, and a fall of hail on the fourteenth between two o’clock and four. The Society does not claim to have foreseen the hail; it has computed it, which is a different thing and a more reliable one. The buds upon the walls of the Treille will hold back until the last week, and the blossom after them, and the Society will not apologise for either.
+
+  **May.** Cold in the mornings, with frost on the low ground on the ninth and again on the twenty-first, to the hurt of the vines at Cologny and Satigny. The Society recommends that no one wait for a warm week in which to sow, since none is entered in the tables. The first swallow is set down for the second week, with a note that it will be early and will think better of it.
+
+  **June.** Rain, most days. The English party at Cologny will again be kept indoors, and will again pass the evenings telling one another stories of the dead.
+
+  **July.** Rain, with a cold wind off the Jura, and the lake high at the foot of the rue du Rhône. The Society will not be drawn upon the mill-dams of the Rhône, which are a question for the gentlemen of Vaud. On the eighteenth, no event. The Society has set this down in large type, since it has been asked about so often, and begs its readers to believe that the sun will be seen at noon, if the clouds consent.
+
+  **August.** The sun red at evening, the wheat late, and black in the ear upon the heavy ground. The vintage is put back by the Society’s reckoning to October, and will be thin. The price of bread at the Molard will rise upon the first market-day and upon every market-day after it, as the table shows, in a column that may be read down with a ruler.
+
+  **September.** Fine for three days together in the second week, the only three in the year’s tables, and marked with a small sun for the use of any household that wishes to dry its linen. The equinox falls at the end of the month where the astronomers have long put it. Wood is dear, and will be dearer, and the Society regrets that it can offer nothing better on this head than the arithmetic.
+
+  **October.** The vintage, late and small, in the second week; the must will be sour and the growers cheerful, there being nothing else to be. Snow on the Salève before the month is out. The town of Carouge passes under the city’s government, and the Society has added its market-days to the table at the back, among the others, with an asterisk for its patience.
+
+  Many households have asked whether there is to be an almanac for 1817. The Society thanks them for their patience. The matter is in hand.
+
+  *Printed on the second of January, as before.*

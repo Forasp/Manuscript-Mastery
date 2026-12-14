@@ -1,0 +1,77 @@
+schema: 2
+id: problems-hung-at-the-shrines-of-edo
+kind: book
+status: draft
+review: [japanese-reader]
+title: "Problems Hung at the Shrines of Edo, Copied and Solved"
+spine: "SANGAKU"
+author: "Kuwabara Isuke, teacher of reckoning in Fukagawa"
+date: { year: 1828, display: "Edo, 1828" }
+
+stratum: 0
+class: 5
+division: 20
+mark: KUW
+form: ""
+
+language: japanese
+physical:
+  dimensions_cm: [23, 15.5, 0.7]
+  mass_kg: 0.07
+  binding: "each volume a slim Japanese-sewn book in indigo paper covers, stab-bound through four holes in white thread, with a white title slip pasted at the upper left; the figures printed from woodblocks in black, the circles touched in red by hand; the book numeral in roman on a small paper plate at the head of the spine"
+  cover: "A thin book in deep indigo paper, soft and slightly mottled like dyed cotton, the four white stitches of the stab-binding standing out along the left edge. At the upper left of the front a narrow white slip, printed in black: KUWABARA · SANGAKU. The corners are rounded with handling, and a faint red smudge shows through from the first leaf, where a circle was coloured by a brush that held too much."
+  condition: sound
+  colour: "indigo"
+
+length: excerpt
+effects: []
+yield: { read: 4, shelve: 1 }
+room: orrery
+tells: [imprint-checks]
+
+text: |
+  *Copied and solved by Kuwabara Isuke, who teaches reckoning by the Eitai bridge in Fukagawa.* A tablet is a thank-offering for a problem solved. I copied each standing, and bowed before and after. I give the problem, who hung it, and my solution, or none; every circle by its half-breadth, as my pupils find it easier.
+
+  In Shinagawa, hung by a fan-maker’s daughter, aged fourteen, last spring: in a folding fan, three circles lie in a row between the ribs, each touching both ribs and the next. Given the largest and the middle, find the least. I worked at it nine evenings. Hers is right, and shorter than mine: square the middle, divide by the largest.
+
+  In Asakusa, hung by a farmer from beyond the river: two circles of nine sun and four stand on a line, touching it and each other; a small one in the gap beneath touches all three. One sun, four bu, four rin. Its root is the product of their roots over their sum.
+
+  In Yotsuya, hung by a samurai of no great rank: a box one shaku every way holds a ball touching every face, and in each corner a small ball touches it and three walls. Find the small ball. Five sun times two less the root of three. He painted the eight small balls eight colours, which the problem did not need.
+
+  In Kanda, hung by a dyer’s apprentice: an ellipse touches all four sides of a square, its long axis on the diagonal. The axes are seven sun and one. Find the side. Add their squares, halve, take the root: five sun exactly. I did not believe it, and drew it full size on my floor. It is five.
+
+  In Ushigome, hung by the pupils of a writing-school, seven names along the foot: a field in a right triangle, its short sides five ken and twelve. Find the largest round pond. Add the short sides, take away the long, which is thirteen, and halve: two ken. They had painted a duck on it.
+
+  In Meguro, hung by a tatami-maker: a square of one shaku, a quarter-circle swung from one corner. In the far corner a circle touches two sides and the arc. Find it. Three less twice the root of two, in shaku: a little over one sun seven bu. His mats, he adds, are better than his figures.
+
+  In Shiba, hung by a rice-dealer and his two brothers: three equal circles in a circle of one shaku, each touching the others and the great one. Four sun, six bu, four rin, near enough. The brothers argued, the priest says, over the top one.
+
+  In Hongō, hung by a carpenter of arched bridges: find the circle from the bow, the chord eight shaku and the rise two. Five shaku. His rule takes a line and mine a page: square half the chord, add the square of the rise, divide by twice the rise. I teach his line now.
+
+  In Ueno, hung by a cooper from Honjō: four equal circles lie in a great circle of one shaku, each touching the great one and its two neighbours. Find one. Four sun, one bu, four rin, near enough: the great one over one and the root of two. The cooper adds that four hoops would not make a barrel, having nothing to hold them but each other, and that this is true of most of us.
+
+  In Yushima, hung by a student of the Chinese classics who says he has no head for figures: a bamboo ten shaku high is broken by the wind, and its tip touches the ground three shaku from the foot, the broken part still hanging. Where is the break? Four shaku, five sun, five bu: square the three, take it from the square of the ten, and divide by twice the ten. He says the wind did the hard part.
+
+  In Ryōgoku, hung by a ferryman: two bamboos stand on the bank, six shaku and three, and a cord runs from the top of each to the foot of the other. How high do the cords cross? Two shaku, whatever the water between them: the product over the sum. I tried it with the river twice as wide, and again at half, and the crossing did not move. He says the cord told him so years ago.
+
+  ---
+
+  In Koishikawa, hung by a widow who keeps a school for girls: in a half-circle of eight sun, a circle stands on the diameter touching the arc at its top, and on each side a smaller one touches the diameter, arc and middle circle. Two sun each, a quarter of the whole. I had expected something uglier.
+
+  In Ōji, by somebody whose name the weather has taken: five circles within an ellipse, each touching it and its neighbours. Given the axes, find the circles. The answer has not faded. I could not reach it by any road I know, and have copied it unproved.
+
+  In Ichigaya, hung by a man laughing at us: a ball is bored through its centre, leaving a ring six sun high. The ball is not given. Find the ring. It is the same for any ball: the cube of the height, times the circle-number, over six. I spent four days looking for the missing ball.
+
+  In Akasaka, hung by a sword-polisher’s wife: a right triangle with short sides of three sun and six, and a square in the right angle, its far corner on the long side. Two sun: the product of the sides over their sum. I suspect she had help with the brush, and none with the figure.
+
+  In Nezu, hung by a boy apprenticed to a temple carpenter: a triangle of equal sides, with a circle within it and one about it. He wrote that the outer is three times the inner. It is twice. I copied it as it hangs, since it is not mine to correct.
+
+  In Nihombashi, hung by a draper’s clerk: a field of three sides, eight ken, fifteen and seventeen. Find the largest round pond it will hold. Three ken: the area, sixty, over the half-sum of the sides, twenty. I found the area by the old way, as half a rectangle, for the field has a right angle, and it came out whole, which pleased me more than the pond.
+
+  In Tomioka, hung by the son of a timber merchant, a boy of twelve: a half-circle whose half-breadth is one shaku, and in it a square standing on the diameter with its upper corners on the arc. Find the side. Eight sun, nine bu, four rin, near enough: twice the half-breadth over the root of five. I pass his stall every week now, and he has never asked me whether it is right.
+
+  In Honjō, hung by two sisters who keep a stall of dumplings: a line of ten sun, a half-circle raised on it, and inside, two smaller half-circles of half-breadth three sun and two, touching, which leave a crescent. A circle in the crescent touches all three. Find it. Thirty nineteenths of a sun, or a sun and six bu, near enough. The nineteen is nine and four and six, and the thirty is three, two and five multiplied. I would not have found it, and the sisters sold me dumplings all the same.
+
+  In Mukōjima, hung by a party who had come for the cherry blossom and stayed for the figure: a square of one shaku, a circle in it touching all four sides, and in a corner a small circle touching two sides and the great one. Find the small. A little over eight bu and a half: half the side, times three less twice the root of two. The note says the wine was good, and that this is why it is a problem and not a proof.
+
+  Spring again in Fukagawa. I have copied forty-two tablets this year and solved thirty-nine, and hung none. Next spring, if I can find a problem the fan-maker’s daughter cannot do in fewer evenings than I.

@@ -1,0 +1,69 @@
+schema: 2
+id: a-geography-for-the-schools
+kind: book
+status: draft
+title: "The Provinces of the Throne: a Geography for the Schools of the Ash"
+spine: "GEOGRAPHY"
+author: "The Schools of the Ash"
+date: { year: 1112, approx: true, display: "the Schools of the Ash, about the 1,160th year of the Fire" }
+
+stratum: 4
+class: 9
+division: 50
+mark: GEO
+form: ""
+
+language: pyre-script
+physical:
+  dimensions_cm: [21, 16, 0.6]
+  mass_kg: 0.13
+  binding: "a schoolbook of twelve leaves stab-stitched into grey pasteboard, a woodcut on the front of a river running up the page with small houses along it and a crown-and-brazier in the middle, GEOGRAPHY printed beneath; every edge browned and curling, the lower corner burned away and glowing"
+  cover: "A thin grey schoolbook with a woodcut on the front: a river running straight up the page like a road, small square houses set along both banks, and in the middle, where the river passes, a crown with a brazier under it, drawn larger than everything else. GEOGRAPHY is printed beneath in big black letters. The edges are browned and curling, and the lower corner is burned away and glows."
+  condition: worn
+  colour: "grey"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: hot
+    trigger: carry
+    ends: counter:douse
+    note: "Too hot to hold, though it is only a schoolbook: the hand lets go at once, and it lies where it falls. Douse it, and it can be carried."
+yield: { read: 3, shelve: 1 }
+room: ash-stack
+tells: [hot]
+
+text: |
+  *Of the Throne and the provinces.* The Throne is in the middle, and the provinces lie all round it, like the petals round a flower. The river runs through the middle, from the south to the north. Everything we need comes up the river or down it. Say the names of the river towns after your teacher: Upper Reed, Reed Ferry, Fig Landing, Two Canals, Palm Well.
+
+  *Of the river.* The river rises far to the south, where nobody needs to go, and runs north past the Throne’s city, through the river provinces, and on to the sea. Barley and linen go down it in boats. When the river is high, the fields drink; when it is low, we wait for it, and it comes.
+
+  *Of the river provinces.* The river provinces are the Throne’s fields. Canals cut across them and carry the river to the barley, and every village gives days on the canals. Each district has a brazier-house on a rise, where its Censor reads. The brazier-house at Two Canals is very old: it was built in the three hundred and twentieth year of the Fire.
+
+  *Of the river towns.* Upper Reed cuts reeds and makes mats of them. Reed Ferry has the ferry, which carries the road across the river. Fig Landing sends figs down the river in baskets. Two Canals stands where two canals meet. Palm Well has a well, and palms, and geese, and is the smallest. Count them on your fingers: five.
+
+  *Of the hill provinces.* Beyond the fields the land goes up into hills, and the hill provinces lie there, with goats. The hill people make cheese, and weave goats’ hair into tents, and say little, because the hills are quiet. It is cold at night in the hills. Their brazier-houses are small and far apart.
+
+  *Of the western shore.* Past the last fields to the west is the western shore, which is rocks. Beyond the rocks is the sea, which you will not need to visit. A few people live among the rocks, and come to market once a year, and go back. Everything we need is on this side of them.
+
+  *Of the old cities.* Long ago, in the first years of the Fire, there were great cities with great libraries in them, and their libraries were given to the Fire one after another. Say their names after your teacher: Alexandria, where the ships burned in the Great Harbour; Pergamon; Rhodes; Antioch; Athens; Rome. It is enough to know their names.
+
+  *Of the city.* The Throne’s city lies on the river, a long way up from the sea. In the upper city are the Hall of Braziers, where the edicts are given, the Academy of the Flame, and the Throne’s own library. In the lower town are the markets and the river stairs. On the Day of the Ships the whole city is warm.
+
+  *Of the canals.* Every canal has the name of the village that digs it, and every village digs its own clean in the weeks before the river comes. The great canals run straight, and the small ones follow the edges of the fields and bend. A child may follow any canal from one village to the next and never be lost, because the water is going the same way as the child. Ask your teacher which way that is.
+
+  *Of the roads.* There is a road on each bank of the river. The dust of the east road is red and the dust of the west road is grey, and the two roads meet only at Reed Ferry, where the ferry carries the carts across. Mules go on the roads and boats on the river, and nobody is in a hurry. Say it after your teacher: east road red, west road grey.
+
+  *Of the months.* The months are named for what the river and the fields are doing: the month of the high river, the month of sowing, the month of the barley, the month of the first figs. A farmer need never ask what month it is; he looks out of his door. You will know them all by the end of the school year, and the figs before any of the others, because figs are sweet.
+
+  *Of the markets.* Each river town has its market day, and no two are the same, so a potter may sell at Fig Landing one day and at Two Canals the next. The market is held in the open place by the landing, under awnings of reed matting from Upper Reed. Palm Well, being the smallest, holds its market in the road. Children are not to run among the baskets, and the geese are not to be teased.
+
+  *Of the brazier days.* In each district the Censor reads at the brazier-house on set days, and the people come up the rise to see the book given. The youngest children may stand at the back and watch, and must be quiet, and may not ask what was in the book until it is done. Afterwards the Censor may say a little of what she took, if she is asked nicely. Then they all go home to supper.
+
+  *Of the animals.* The river provinces have geese, and mules, and the yellow dogs that sleep across doorways. The hill provinces have goats, and the western shore has gulls, which are fat. The geese are the loudest animals in the province, and the Throne’s roll counts them at the harvest, by the beak. Do not run at a goose.
+
+  *Of the weather.* The north wind brings the cool and the south wind brings the dust. When the frogs call loudly in the evening the farmers say rain, and they are nearly always right. The farmers know the signs by heart, and sit under the sycamore at Reed Ferry to say them over, so that the young ones will know them too.
+
+  *Of the river stairs.* The lower town goes down to the river by stairs, and every stair has its name: the Baker’s Stair, the Ferrymen’s Stair, the Washers’ Stair. In the month of the high river the lowest steps are under water, and nobody goes down them. A child who falls in at the Washers’ Stair is fished out at once by the washerwomen, who are quicker than you would think, and given a talking-to.
+
+  *Questions for the class.* Which way does the river run? Name the river towns, and count them. What do the hill provinces have? What is the western shore? Why will you not need to visit the sea? Which of the old cities gave its library to the Fire first? Your teacher has the answers.

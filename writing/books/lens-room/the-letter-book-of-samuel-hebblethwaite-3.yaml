@@ -1,0 +1,76 @@
+schema: 2
+id: the-letter-book-of-samuel-hebblethwaite-3
+kind: book
+status: draft
+title: "The Letter-Book of Samuel Hebblethwaite, Optician, of Stonegate, York, in the Matter of the Observatory at Hartlington, Part III"
+spine: "OBSERVATIONS"
+author: "Samuel Hebblethwaite, optician and mathematical instrument maker, of Stonegate, York"
+date: { year: 1859, display: "York, 1855–1859" }
+
+stratum: 0
+class: 6
+division: 50
+mark: HEB
+form: q
+
+language: english
+physical:
+  dimensions_cm: [33, 21, 3.5]
+  mass_kg: 1.3
+  binding: "tall quarto letter-book in half black roan, the sides of brown marbled paper, the leaves of a thinner copying-tissue than the first two books, the brown copying-ink fainter and a little blurred, the last leaf a packing note and the rest of the book unused; OBSERVATIONS in gilt on the spine with an edition star, and the volume numeral (III.1 to III.19) in roman on a small plate at the head of the spine"
+  cover: "Boards of brown marbled paper, hardly rubbed, the black roan corners and spine still sharp. A paper label on the front in the round tradesman’s hand: Letters, Hartlington, 1855 to 1859, the last year written in a fresher ink than the rest. A carrier’s tag of brown card, the string cut, is tucked inside the front board and shows at the head."
+  condition: sound
+  colour: "black and brown"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-letter-book-of-samuel-hebblethwaite, index: 3, of: 3 }
+room: lens-room
+tells: [imprint-checks]
+rewrite_of: the-observing-books-of-hartlington
+
+text: |
+  *Letter-book, the third: Hartlington, from February 1855. The binder has put in a thinner tissue, and the copies come through faint. The letters themselves went out plain enough.*
+
+  *To Mr W. Thwaite, Hartlington, 12th February 1855.* Sir, the eyepiece for the nebula goes by tomorrow’s carrier, and with it, at no charge, a tin of the best grease for the dome crank, which I will wager has not been touched since the frost. A crank that squeals is a crank about to stop, and it will stop on the one clear night in March.
+
+  *The same, 15th March 1855.* Sir, four stars and a faint fifth that you will swear to: better than a gentleman in Ripon with twice your glass, who sees four and blames me for the fifth. I note that Mrs Thwaite will allow it on a better night. That is the right answer, and I shall wait for hers before I put it in the window.
+
+  *The same, 20th September 1855.* Sir, Sebastopol is taken, and I am glad of it, and I congratulate the horse on its restraint. The great nebula in Andromeda is a thumbprint on a window, as you say, and you are the first customer who has put it so well. It is no older than the other things you have looked at, as far as I know, only dimmer, and you have found it at the low power in a minute, which is the way to find it. Do not go to the high power for it. There is nothing there to magnify.
+
+  *The same, 18th April 1856.* Sir, the peace is signed, and I have sold no telescope to anybody going to the Crimea this week, nor expect to. The lieutenant who bought the little brass one in January writes to say that he has used it on the Ganges and not the Danube, and that the Ganges is the dirtier river. I enclose the account for the new cell to your middle eyepiece, which was owing since the autumn and which I had not the face to send before the war was over.
+
+  ---
+
+  *The same, 8th September 1856.* Sir, I am sorry to hear of the hand. A crank that cuts the man who turns it is a badly made crank, and I did not make it. I send a turned handle of boxwood to slip over the iron, and more grease. I hear Mrs Thwaite has the crank now and finds it stiff. It is stiff. The grease is for her.
+
+  *The same, 29th December 1856.* Sir, your count of the Pleiades, sixty-two by one and fifty-seven by the other, is as good as I have had from any customer, and better than I could do myself. There are a great many more than either of you has counted, as the paper says, but they lie at the edge, in the faint part, and a hard frost and a fogged eyepiece were not made for them. Count again in the spring, from the yard, with the glass an hour in the air before you begin.
+
+  *The same, 22nd June 1857.* Sir, the comet that was to strike us on the thirteenth was a newspaper’s comet, and struck only the newspapers and this shop. I sold more small telescopes in the first fortnight of June than all last winter, each to look for a thing that was not there, and I told each buyer so. They bought anyway. I hope the Burnsall children enjoyed their holiday.
+
+  *The same, 20th August 1857.* Sir, the shooting stars out of Perseus, forty-four and thirty-eight, and agreed about the quarter: that is worth entering in a book. You say they are not stars at all, and I will not say what they are, not being a philosopher, but the almanack calls them small things burning in our own air, a long way short of any star. They make no difference to the glass. Sit under a rug and count them, as you do, and let the glass be.
+
+  *To Mrs E. Thwaite, Hartlington, 26th October 1857.* Madam, I have your letter of the 22nd, and the order with it. The middle-power eyepiece goes by Tuesday’s carrier. For the dusky ring of Saturn the middle power is better than the high, except on a night of perfect steadiness, which the dale gives perhaps twice a year. The account will be made out to you.
+
+  *To Mrs E. Thwaite, 30th November 1857.* Madam, I am sorry to hear Mr Thwaite is not well, and will say no more about it than that I am sorry. I send, with the carrier, a reading-glass in a horn frame, for the arm of his chair, so that he may read the book you write in without calling for a candle. It is not an expensive glass, and there is no account. You say you went out in your shawl and looked at the Pleiades with the naked eye. That is a perfectly good way to look at them, and a better one than most.
+
+  ---
+
+  *To Mrs E. Thwaite, 14th December 1857.* Madam, the account is paid, and I thank you for the promptness. Do not carry the eyepieces from a warm kitchen straight out to a cold dome; they will mist, and stay misted half the night. Leave them an hour in their box in the passage first. It is a small thing, and the whole art of the winter.
+
+  *To Mrs E. Thwaite, 30th June 1858.* Madam, the comet found at Florence on the second: you write that you searched the place in the twilight and found nothing you could swear to. A glass can only gather what is there, and in a June sky that never properly darkens there is not yet enough of that comet to gather. It is not your eye and it is not the glass. Wait for August.
+
+  *To Mrs E. Thwaite, 25th August 1858.* Madam, I am glad you have it with the naked eye. York has it too, over the roofs of Petergate, and I have had customers in all week asking what power will show them a thing they can see without one. The lowest, I tell them, and the open yard. I send you a comet eyepiece on loan, to keep till the spring.
+
+  *To Mrs E. Thwaite, 24th September 1858.* Madam, your drawing of the tail, with the small hard star at the heart of the haze, came by Tuesday’s post, and I have put it in the window with a card to say it was done at Hartlington. Mr Thwaite says it is too neat. A comet is a neat thing in a clear sky, and you have drawn what was there. Half York has looked at it in the window, and one gentleman asked whether it was for sale, and I said that the comet was not, but I could find him the eyepiece.
+
+  ---
+
+  *To Mrs E. Thwaite, 22nd November 1858.* Madam, your account of Arcturus bright through the tail is the best I have had of this comet, and I have read the *Times*. Now it is gone down for all of us, into the south-west and the mist. I have a larger object-glass in the shop, which I mention only because it is in the shop, and the spring is coming.
+
+  *To Mrs E. Thwaite, 7th March 1859.* Madam, the comet eyepiece came back by the carrier this morning, cleaned and in its own box, as I had not expected, and I thank you. It has gone straight back into the window, where it was asked for twice before noon by people who wanted the comet. I told them it was in the south-west mist since November and would not be back in their lifetime. They bought it anyway. I mention it so that you may see what the comet did for the trade in York, and not for any complaint.
+
+  *To Mr W. Thwaite, Hartlington, 18th April 1859.* Sir, to confirm what we settled on Thursday last, when you came to Stonegate yourself, on your own feet and in good spirits, and stood an hour at my counter, and chose the four-inch glass over the cheaper, and would not be talked out of it. You said the dale has more sky in it than it used to. I should not dream of arguing.
+
+  *Packing note, 19th April 1859, for the Skipton carrier.* One object-glass, four inches clear, in its brass cell, wrapped in chamois and the *Yorkshire Gazette*, in a deal box packed with bran, marked THIS SIDE UP on all four sides; one new tube to suit, in two lengths; one tin of grease, for the crank. To Mr W. Thwaite, Hartlington, by Burnsall. Account to follow.

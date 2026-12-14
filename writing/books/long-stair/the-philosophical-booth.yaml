@@ -1,0 +1,73 @@
+schema: 2
+id: the-philosophical-booth
+kind: book
+status: draft
+title: "An Account of the Philosophical Booth at Bartholomew Fair, with the Questions Asked There"
+spine: "QUAYLE’S BOOTH"
+author: "Jeremiah Quayle, showman"
+date: { year: 1703, display: "London, 1703" }
+
+stratum: 0
+class: 1
+division: 0
+mark: QUA
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [19, 12, 0.6]
+  mass_kg: 0.09
+  binding: "four thin octavos stitched in coarse brown sugar-paper wrappers, a woodcut of a striped booth with a flag on every title-page; QUAYLE’S BOOTH inked down each spine, and the volume numeral in roman on a pasted paper plate at the head; the corners chewed, as if by a performing dog"
+  cover: "Rough, flecked brown sugar-paper, soft as felt and darkened at the edges by hands, stitched through the fold with coarse thread. Nothing on the front but a ring left by a pot of ale. The lower corners are chewed into neat half-moons. Down the spine, in a showman’s heavy ink capitals, QUAYLE’S BOOTH, and at the head a small paper plate with the volume numeral, pasted on slightly crooked."
+  condition: worn
+  colour: "sugar-paper brown"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: long-stair
+tells: [imprint-checks]
+
+text: |
+  *The first day.* I took the pitch between a rope-dancers’ scaffold and the gingerbread women at the Hosier Lane end, and painted the board myself: A PHILOSOPHER WITHIN · ONE PENNY A QUESTION. The Philosopher I had from a cellar in Holborn, an usher put out of a school at Oxford for reasons he did not give, at four shillings the fair and his ale. He asked only for a chair with a back.
+
+  Takings the first day, four shillings and a button. Questions asked: whether the world will end on a Tuesday; whether a man who dreams he is a pig may eat pork; whether my wife is right. The Philosopher answered all three. He said the third was the hardest, being the only one with a living witness, and charged twopence for it.
+
+  A sailor out of Wapping asked whether a man may say he has been somewhere he has only dreamed of, if the dream was vivid. The Philosopher asked where. Batavia, said the sailor. Whether there were spices in the dream? There were. Then it was a voyage, said the Philosopher, at a quarter the fare, and the sailor might say so to anyone who had not been. He paid twopence and went off up Cloth Fair, telling it.
+
+  A pieman’s boy asked why the board said WITHIN when the Philosopher was plainly visible from the street. The Philosopher said the board spoke of the philosopher within the man, who was not visible, and was rarely at home. The boy, who had come for a pie to be eaten while he listened, was given one, and the Philosopher charged me for it.
+
+  The world on a Tuesday he answered thus: that it must end on some day, and Tuesday has done nothing to deserve it, and the gentleman had best make his peace on Monday night and, if it should prove a Wednesday, enjoy the surprise. The gentleman went off well satisfied, and came back at dusk to ask was it Wednesday yet.
+
+  ---
+
+  *The second day.* Rain, and the whole crowd under the rope-dancers’ awning, which they had not paid for. Takings, two shillings and ninepence. A woman of Cow Lane asked whether her late husband’s debts died with him. The Philosopher asked what he died of. She said, of the debts. Then, said the Philosopher, they are guilty of his murder, and may not inherit.
+
+  A boy of perhaps ten put down a penny he had certainly stolen and asked whether it is wrong to steal. The Philosopher looked at the penny a long while and gave it back, saying he would not answer a question bought with its own answer. The boy went off and came back with a penny of his own, and asked something else, which I did not hear.
+
+  A clergyman in a rusty gown, who would not give his name, asked whether it was lawful to doubt. The Philosopher said that it was lawful at a penny a doubt, and the gentleman might pay by instalments. The clergyman paid fourpence and went off with three doubts, which I thought was the better bargain.
+
+  A ballad-singer asked whether a song belongs to him that made it or to him that sings it in the street. The Philosopher said that it belongs to the last man who cannot get it out of his head. We had the proof by evening, the whole fair whistling it, and the man who made it unable to say which part was his.
+
+  Two gentlemen of the Temple came in to try him with Latin, and asked whether a thing can be and not be at once. The Philosopher said yes: a Smithfield pie, which is beef on the board and something else entirely by the second bite. They gave him sixpence between them and a card with their chambers on it, which he used to light his pipe.
+
+  ---
+
+  *The third day.* Fine and hot. Takings, ten shillings, the most of the fair, for word had gone round the cloisters and the cattle-pens both. I put up a second board: QUESTIONS ANSWER’D WITHOUT DELAY. The Philosopher said it was the only true thing yet painted at Smithfield, and ought to be the motto of the College of Physicians.
+
+  A rope-dancer, Mademoiselle Babette of Lambeth, came in between her turns, in her spangles and a shawl, and asked whether a person who has not fallen in twelve years is brave or only lucky. The Philosopher said neither: practised. She said that was dull, and went out and did the high rope with her eyes shut, and he would not watch.
+
+  My wife came on the third day with her own penny and asked whether she had been right about me. The Philosopher asked in what. In all of it, she said. He said that was too large a question for a penny and she should bring it in pieces. She brought it in four pieces before dusk, and I have not had the heart to ask which he found hardest.
+
+  A gentleman of the Exchange asked how a man might know he was rich. The Philosopher said, when he has no wish to count it. The gentleman said that he had never met such a man. Nor I, said the Philosopher, and that is why the question is so hard. The gentleman gave him a shilling, and counted the change.
+
+  In the evening I asked him one myself, for nothing: why a man who could do this was sitting in my booth. He said that at Oxford he was paid to answer boys who did not want to know, and here he was paid a penny a time by people who did, and that it was the better rate. Then he asked for his ale.
+
+  ---
+
+  *The fourth day,* and the last of my pitch. Takings, seven shillings and fourpence, less a penny refunded, as follows. A carter from Uxbridge, come up with hay, put down his penny and asked why he should go on, his wife being dead in the spring, and the horse old, and the road the same road.
+
+  The Philosopher did not answer straight off, which I had not seen him do. He asked the horse’s name, and what the wife had called it, which was different, and how the road lies past Hillingdon in the early morning. The carter told him, a long while. The crowd at the board grew restive, and I sold it gingerbread.
+
+  At the end the carter stood up and said he found he had no question after all, and could he have his penny back, as he had not used it. The Philosopher gave it him, and a ha’penny over for the gingerbread. I have entered the penny as refunded and the ha’penny as lost. I do not think it was. We struck the booth at dark.
+
+  The four days came, by my reckoning, to twenty-four shillings and a button. I paid the Philosopher his four shillings and his ale, and the button, which he asked for and I had not known he wanted. He said it was the only part of the fair he could not have got by arguing. He went off toward Holborn with his chair under his arm, since it had a back, and did not look round.

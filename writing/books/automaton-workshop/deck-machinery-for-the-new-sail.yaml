@@ -1,0 +1,72 @@
+schema: 2
+id: deck-machinery-for-the-new-sail
+kind: book
+status: draft
+title: "Deck Machinery for the New Sail: Winches, Capstans and Sheets for the Freighters"
+title_original: "Les machines de pont"
+spine: "DECK GEAR"
+author: "Yann Nedelec, engineer of the Recouvrance yard"
+date: { year: 2161, display: "Brest, 2161" }
+
+stratum: 3
+divergence: { year: 2048, point: "Ocean freight goes back to sail, and the sail-lofts learn to call a wind." }
+class: 6
+division: 65
+mark: NED
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [17, 11, 1.8]
+  mass_kg: 0.3
+  binding: "a stout pocket manual in a cover of grown sailcloth-leather the colour of tar, stitched round the edge with waxed white thread, the leaves of a grown paper that sheds spray; DECK GEAR in white on the spine, and the part numeral in arabic on a small plate at the head of the spine"
+  cover: "A thick little manual in a cover of grown sailcloth-leather, black-brown like tar, with the faint woven grain of canvas under a skin-like surface that gives slightly at the thumb. A line of waxed white stitches runs all round the edge, a finger's width in. The front is bare but for a grease-mark in one corner. Water dropped on it beads and runs off without darkening it."
+  condition: worn
+  colour: "black"
+
+length: excerpt
+effects: []
+yield: { read: 2, shelve: 1 }
+room: automaton-workshop
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  *For the mates of the freighters fitted out at Recouvrance: the deck gear, plainly. Y. Nedelec, engineer of the yard, 2161.* A four-master of grown cedar carries more line than a village has washing, and every metre of it ends at a drum or a pin. This is about the drums. The pins you know.
+
+  The winches at each mast run on motors from the ship’s cells, and the screws she trails under her quarters charge the cells while she sails. On a fast passage you will have more power than you can use. In a calm you will have little, and a calm is when the mate most wants to trim. Every winch has a hand crank, for the calm and for the doubtful.
+
+  The anchor capstan on the foredeck is the oldest thing on deck and the least changed: a barrel, a gypsy for the chain, a brake, and holes for the old bars when the cells are low. Ten hands on the bars will weigh her anchor. They will tell you about it for the rest of the passage.
+
+  The two boats hang from davits abaft the third mast, each on a fall of grown-fibre line led to a small winch with a worm drive. The worm will not run back when the motor stops, which is why a boat can hang over the water an hour and nobody mind it. Lower her under the motor, never by letting the worm run. The boat crews say they can tell a good mate by the way the boat touches the water, and I say a good mate is the one nobody looks at.
+
+  A wet line grips a drum better than a dry one, and a salted line grips worse than either. After a week of spray the drums are rimed white, and the sheets will want one turn more than the book says. In the trades, wash the drums with fresh water at the end of each watch, with the deck hose and a soft brush. Dry the lines when the sun serves, and not on the drums.
+
+  ---
+
+  Lead every sheet fair to its drum, so that it comes on square and never from above. Three turns before the load comes on, and more as it grows. Never a riding turn, where the line climbs over itself and locks. A winch forgives most things. It does not forgive that, and the only cure is a knife.
+
+  The big sheet drums have band brakes. Ease a loaded sheet with the brake, never by taking the turns off. The linings are a grown fibre that smells of burnt bread when it is worked hard. If you smell burnt bread on deck and the galley is closed, you have been working it hard.
+
+  Two greases. The grease that stands cold is for the northern runs; in the Gulf of Guinea it goes to soup and runs out of the bearings. The grease that stands heat is for the southern runs; off Newfoundland it goes to stone. The drums are marked for one or the other. Change them at the Azores, whichever way you are bound.
+
+  The hand cranks live in a rack beside each winch, not in a locker, and each is chained to its rack so that it cannot wander to the next winch. Ship a crank only when the motor is dead and its switch is off. A crank left on a winch that starts is a flail, and the yard has had to mend more than one forearm on that account. After use, the crank goes back in the rack and the chain is counted.
+
+  Every mate keeps a deck-gear book: the date, the winch, the hours it ran, and any noise it made. A bearing that squeals will tell you a week before it seizes, and nobody remembers a week. At Recouvrance the yard reads the books before it reads the winches, and fits what the books say, not what the mate remembers. A mate whose book is blank for a month is asked what he has been doing with his month.
+
+  ---
+
+  Some crews would rather haul by hand. They are mostly from the fishing boats, and they say a winch has no feel. Let them have the light lines and the flying sails. They are right about the feel. They are wrong about the main sheet in a blow, and a good mate lets them find that out with a winch beside them.
+
+  A called wind comes on all at once, from the jar, and not as a natural one does, by degrees. Ease the sheets before the caller opens it, not after. A winch will hold more than a sail will. Do not ask it to prove so. I have seen a mast prove it instead.
+
+  Every freighter carries a deck boy of fifteen from the yard’s school. Give him the grease-gun and the brush, and the names of the winches in the order they sit from forward. In his second month let him ease a loaded sheet with the brake under your hand. By his fourth he will do it more smoothly than you, and will tell you so, and you will let him, because it will be true.
+
+  When the ship comes home to Recouvrance the yard strips her winches, a drum to a day, and lays the bearings out on a bench with the mate’s notes pinned beside each. The mate is asked to stand at the bench while his gear is looked at. He will not enjoy it. He will find out, as every mate does, that the drum he swore was sound has been quietly wearing a groove for a year.
+
+  Carry two spare bands, a set of linings, and a spare motor for the winch you can least do without, lashed in the dry locker abaft the galley and not in the hold. A spare motor weighs less than a bad week. Name the winch you can least do without before you sail, and write it on the locker door, so that the next mate need not guess.
+
+  Never put a hand inside the turns of a working drum. Never leave a sheet made fast on a drum while the caller is on the mast. Never ask a winch to do a mast’s work, or a mast a sail’s. The yard will fit you a new winch in a week. A mast takes a year to grow, and a mate longer.
+variants:
+  - paragraph: 12
+    text: |
+      A called wind comes on all at once, from the jar, and not as a natural one does, by degrees. Ease the sheets before the caller opens it, not after. A winch will hold more than a sail will. Do not ask it to prove so. I have seen a mast try.

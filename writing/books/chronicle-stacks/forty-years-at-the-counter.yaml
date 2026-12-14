@@ -1,0 +1,79 @@
+schema: 2
+id: forty-years-at-the-counter
+kind: book
+status: draft
+title: "Forty Years at the Counter: Memoirs of a Clerk of the Norwich Hour Bank"
+spine: "ACHTERBERG-LOWE"
+author: "Rosalind Achterberg-Lowe"
+date: { year: 2163, display: "Norwich, 2163" }
+
+stratum: 3
+divergence: { year: 2047, point: "Hours become money: time can be banked, paid and inherited, and every wage is paid in it." }
+class: 9
+division: 40
+mark: ACH
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [20, 13, 1.8]
+  mass_kg: 0.35
+  binding: "nineteen books in warm brown boards of grown cork-leather, each with a glass strip down the spine where a slow trickle of light runs like an hourglass; ACHTERBERG-LOWE in white, and the part number in arabic on a small plate at the head of the spine"
+  cover: "Soft boards of warm brown cork-leather, grained like bark, slightly springy under the thumb and worn smooth at the lower corner where a reader’s hand rests. Down the spine runs a narrow strip of clear glass in which a single grain of pale gold light falls slowly from head to tail and begins again. On the front, small and plain in white: FORTY YEARS AT THE COUNTER. A little plate at the head of the spine for the part number."
+  condition: sound
+  colour: "cork brown"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: chronicle-stacks
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  I was nineteen when I first stood at the counter of the Norwich Hour Bank, in the old hall on London Street, and I was paid my first week in hours: thirty-seven and a half, less the Household Office’s tithe, which came to thirty-four. I banked all of them. I thought that was what one did. My mother said I would learn.
+
+  The counter is oak, and has a groove worn along it where forty years of hands have slid the deposit cards across. A deposit is nothing to look at. The customer lays a palm on the plate, and a thread of light runs down into the glass under the counter and settles, and the card is stamped. Some people watch it go. Most look away.
+
+  Mr Pargeter came in every Friday for twelve years to deposit one hour, which he said was the hour after lunch, when he only slept. When he died his daughter came to close the account and found six hundred and twenty-four hours. She sat at my counter a long time. Then she asked to take one out, that afternoon.
+
+  Mornings at the counter began with the regulars. At a quarter to nine there were always the same nine at the door of the hall on London Street, and they came in as they had stood, in order, with their cards in their hands. The first was an old dyer from Magdalen Street who banked a quarter-hour every day, for the pleasure, he said, of being the first to be stamped. I gave him good morning and the stamp, and in forty years neither of us said more.
+
+  In my first year I stamped a card twice, and the glass took both. The customer, a woman from Tombland who had come in to bank an hour, found she had banked two, and was so pleased that I could not bring myself to tell her. I told the manager instead, who took me through to the back room and showed me the rule: an hour put in by mistake is the Office’s, and is neither the clerk’s nor the customer’s. The woman came back the next week and asked, quite gently, whether it had been a mistake. I said it had, and she banked another.
+
+  ---
+
+  There were many like him, old men mostly, who came in to bank an afternoon they had no use for. A widower from Thorpe banked every Sunday afternoon for six years, because, he said, it was the one his wife had always planned for them, and he could not bring himself to spend it on anything less. He spent it in the end on a grandson.
+
+  The children’s savings books were the best of the work. Children are paid in pocket-minutes, and bring them in by the handful. One girl from Earlham saved for three years toward a whole afternoon at Cromer. When she had it she drew it out all at once, in her best coat, and showed me the card, and went. I never knew if it rained.
+
+  Once a term the schools came in for the saving-day, forty children at a time in two lines, with a teacher at each end holding the register. The smallest were lifted to the plate by the bigger ones. A boy from Heigham, who could not yet read, put his palm down with such solemnity that the thread of light ran down brighter than I had ever seen it, and the whole hall laughed. He stood very straight and banked three minutes and a half. I have never had a better customer.
+
+  The bank has rules about saving, and I learned them by the mistakes of others. An hour saved is safe. An hour saved too long is a reproach. We could not give back an hour a customer had chosen not to live, and a good clerk learns to say, gently, across the counter, that perhaps this week they might take a little out.
+
+  Every spring an inspector from the Household Office came up from London by the early train and spent three days in the back room with the registers. He was a thin, civil man in a grey coat who asked to be given no tea and always took it. On the third day he stood at the counter and watched a morning go by, and wrote nothing, and I knew by what he did not write that we had passed. In forty years he sent me one note, which said that the oak was very fine.
+
+  ---
+
+  The cold winter of ’41 brought the run. Somebody said the glass under the counters would crack in the frost, and by nine on the Monday there was a queue down London Street and round into the Walk. People wanted their hours in their hands. Nobody, I noticed, knew what they meant to do with them once they had them.
+
+  We paid out all day. The manager kept the doors open until ten, and sent out for soup. And the strange thing was that most of them, once their hours were drawn, did not go home. They sat in the hall, on the benches and the floor, holding the cards, in the warm, as if they had come to spend the time there and had found it was enough.
+
+  The manager’s soup, that Monday, was pea and ham, and he paid for it himself, in hours, which the Office afterwards disallowed. He wrote to say he would repay it. He was told that the Office could not take back what it had not lent. In the end the matter was settled by a letter in the Office’s best hand, which said that the Norwich Hour Bank had acted with great generosity on the day in question, and that the Office hoped it would not become a custom.
+
+  By Thursday they were bringing them back. The glass had not cracked. A man from Lakenham, who had drawn out every hour he owned on the Monday, re-deposited all but three of them on the Thursday, and when I asked about the three he said he had spent them in our hall, sitting on the floor, and they were the best three hours he had had in years.
+
+  ---
+
+  When a customer dies, their unspent hours pass to whoever they named. In forty years I have seen them left to children, to rivals, to the city, to the cathedral roof fund, to a dog, and a great many to the garden. The Household Office lets you name a garden. It does not say what the garden does with them, and I have never asked.
+
+  A brother and sister from Aylsham came in together once to settle their uncle’s hours, and quarrelled at my counter for the better part of an afternoon over how a man’s Tuesdays should be shared. They were not poor. The uncle had left no will but a list, in pencil, on the back of a seed packet, naming the garden, the cat’s vet and a woman from Wymondham whom nobody had heard of. They divided what was left between them, and went home by the same bus, side by side, not speaking.
+
+  In the last ten years more of them came in to give their hours away while they could still choose to whom. Mrs Okonedo-Fair, at ninety-four, gave an afternoon apiece to every child on her street, in envelopes, and asked me to write the names. She kept back one hour, and when I asked what for she said it was for the queue, in case anyone in it looked tired.
+
+  A young man came in the week I closed, the last to stand at my counter, and asked to give three hours to a stranger. He said he did not mind which. I told him the Office keeps a list of the hospitals that take such gifts, and that none has ever refused one, and he asked whether he might see the card go. I turned the glass so that he could. He watched it go down, and said he had thought it would be louder.
+
+  I closed my own counter in March. The bank gave me a clock, which I thought was a joke until I saw that they meant it kindly. My account stands at a little under four thousand hours, which is a great deal for a clerk. I have named nobody yet. I am in no hurry, and the garden can wait.
+variants:
+  - paragraph: 3
+    text: |
+      Mr Pargeter came in every Friday for twelve years to deposit one hour; which hour, he never said, only that it was one he could spare. When he died his daughter came to close the account and found six hundred and twenty-four hours. She sat at my counter a long time. Then she asked to take one out, that afternoon.

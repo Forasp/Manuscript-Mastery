@@ -1,0 +1,70 @@
+schema: 2
+id: the-letter-book-of-a-paper-merchant-of-angouleme-2
+kind: book
+status: draft
+title: "The Letter-Book of a Paper Merchant of Angoulême, Part II"
+title_original: "Copie de lettres d’un marchand papetier d’Angoulême"
+spine: "LETTER-BOOK · II"
+author: "Jean-Baptiste Delavaud, paper merchant"
+date: { year: 1789, display: "Angoulême, 1789" }
+
+stratum: 0
+class: 6
+division: 71
+mark: DEL
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [31, 12, 2.2]
+  mass_kg: 0.45
+  binding: "tall letter-book in rough reversed calf over pasteboard, the copied letters on the merchant’s own thin Angoumois paper with its watermark of a bunch of grapes; the year on a paper label on the upper cover; the book numeral in roman and the volume’s figure after it (II.1 to II.19) on a parchment plate at the head of the spine"
+  cover: "Rough reversed calf, fawn, with a tide-line across the lower third where the book once stood in water and dried stiff, and a tricolour cockade-pin still stuck through the upper board near the label: 1789. Thin grape-watermarked leaves. A parchment plate at the head of the spine with the book numeral and the volume’s figure after it."
+  condition: worn
+  colour: "fawn reversed calf"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-letter-book-of-a-paper-merchant-of-angouleme, index: 2, of: 4 }
+room: bindery
+tells: [imprint-checks]
+
+text: |
+  To Messrs van Heel and Sons, January. The thaw came with a south wind, and the river came up after it into the vat-house at Chantoiseau and went out again with eleven reams in sheets. They will be at sea by now. If they come ashore in Holland they are yours, and you may sell them as Dutch.
+
+  To Maître Pinaud. Mend the press, burn the felts that rotted, and do not let the men drink the money for the new ones. I send it by my clerk and not by you, which you will understand and forgive, being a reasonable man when you are sober.
+
+  To the Widow Mesnard, February. Madam, linen only, as before. The frost has kept your carters off the road and my vats are hungry, so send what you have, wet or dry, so long as it is linen. I will pay the carter a sou the more for every sack, and I will pay you at Easter. I give you my word, which is not what it was, but is still more than your last customer gave you.
+
+  To the secretary of the assembly of the Third Estate at Angoulême, March. Herewith twenty quires of Petit Raisin for drafting the grievances of the town. The grievances of the paper merchants are enclosed, at no charge, on the topmost sheet. They concern the duty. Read them first, before the paper runs out.
+
+  To my brother. Our deputies are chosen and go to Versailles in new coats. One of them has owed me for paper since 1785, and I asked him, as a patriot, to settle before he left the province. He said it was a matter for the Estates. I believe it is now on their list.
+
+  To my brother, the end of April. A crowd in the Faubourg Saint-Antoine has sacked a paper-hanger’s works for a remark about what a workman can live on, and burned his stock in the street. I read it with a more particular interest than the gazettes intended. Marthe has asked what our own men live on. I said twenty sous, and that the difference is the reason the vats are still standing.
+
+  To Messrs van Heel and Sons. Bread is very dear, and on market day the women stopped a grain cart at the gate. Nobody was hurt; the carter was much embarrassed. I tell you so that you understand why I cannot wait longer for your bill of exchange, and so that you do not read it first in a gazette.
+
+  To Messrs van Heel and Sons, June. You ask whether it is true that the deputies of the Third Estate have sworn in a tennis-court not to go home until they have given France a constitution. It is true, and ours were among them, in their new coats. I tell you so that you need not believe the gazette. I add, for the gazette’s sake, that they swore it on paper, and that I sold it to them in March.
+
+  To my brother, the 20th of July. The news of Paris came last night with the post. The Bastille is taken, the town has put on cockades, and the chief clerk of the paper duty has gone to visit his mother in the country and taken his registers with him. Nobody is sorry. Marthe made me a cockade. I wear it.
+
+  To Maître Pinaud, the 29th of July. I hear the bells were rung at La Couronne yesterday for brigands, and that your men went out with the vat-house paddles to meet them, and found the Widow Texier’s cows. Thank them for me. Then send them back to the vats, and the cows home.
+
+  To my brother, August. The Assembly has done away with tithes and dues and the rest of it in a single night, and every man in the Angoumois has his own opinion of which night. Pinaud asks if he still owes the Abbey for his water. I have told him to pay, and to keep the receipt very carefully.
+
+  To Maître Pinaud, September. I have seen the Declaration of the Rights of Man, printed in the town and pasted on every church door. It is on the worst paper I have handled in my life, grey, thin, and with a hair in the corner, and none of it ours. Next time it must be ours. Send me forty reams of the strongest in the vat-house: if the rights of man are to hang on a door in the rain, they ought not to run.
+
+  To the steward of the Abbey, the 29th of September. Sir, my mill-master’s rent for the water of the Eaux-Claires, due at Michaelmas, is enclosed. I should be obliged for a receipt in the usual form, and a second in whatever form is to follow. I do not like to be charged twice for water, but I like it better than being charged by the wrong person.
+
+  To the Widow Mesnard. Rags are up again, and I understand the reason: since the Bastille every household in Cognac has begun to cut up its old master’s sheets. I will pay the new price for linen and not a sou for any sheet with a crest on it, for those come with a lawyer. Send me shirts. A nation, I am told, is made of shirts.
+
+  To Messrs van Heel and Sons. I have given my silver shoe-buckles to the Nation, as is now the fashion here, and fasten my shoes with string. I mention it so that you will not think the Angoumois in disorder. We are in perfect order. We are all walking about in string.
+
+  To my brother, October. The King is at Paris, fetched there by the women, they say, with the bakers following. Our customers buy nothing this month but paper for pamphlets, and pay for it in more pamphlets. I have a cupboard full. Marthe lights the stove with the ones we disagree with, and we are warm.
+
+  To Maître Pinaud, November. The lands of the Church are the Nation’s from this month, and so, I suppose, is your water. Pay the Nation, then, and keep the receipt. Nobody can tell me yet where the Nation lives, or which of its clerks is to sign.
+
+  To Maître Pinaud, Christmas Eve. The bill of exchange from Amsterdam has come at last, and I enclose in coin the wages of every man at Chantoiseau since the flood. Pay them at the vat, with their hats off. Then let them go home, and tell them from me that the paper trade has survived the Nation’s first year, which is more than I would say for the Nation’s paper.
+
+  To my brother, the last day of the year. They are to make money out of paper, to be paid for by the Church’s lands, and call it the assignat. I asked who is to make the paper, and was told it was a matter for the Assembly. Everything is a matter for the Assembly. I am selling it the paper to decide on.

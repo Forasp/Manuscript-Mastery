@@ -1,0 +1,105 @@
+schema: 2
+id: evenings-in-a-clockmakers-shop-2
+kind: book
+status: draft
+title: "Evenings in a Clockmaker’s Shop, on the Nature of Time, Part II"
+title_original: "Soirées chez un horloger, sur la nature du temps, seconde partie"
+spine: "SOIRÉES CHEZ UN HORLOGER · MOUCHON"
+author: "Jean-Pierre Mouchon"
+date: { year: 1741, display: "Geneva, 1741" }
+
+stratum: 0
+class: 1
+division: 10
+mark: MOU
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [17, 10, 1.4]
+  mass_kg: 0.2
+  binding: "small octavo in mottled calf with blue-stained edges, a gilt watch-key tooled on the spine; the volume numeral in gilt roman on a red plate at the head, book and volume as I.1 to III.2, uniform with the rest of the work (one evening to a volume; each evening's own number is in its heading)"
+  cover: "A small octavo in brown calf mottled like a thrush’s breast, a little darker than its fellows, as if it had sat nearer the stove. The page edges are stained a faded blue. Down the spine, a tiny gilt watch-key, and at the head a red leather plate with the volume numeral in gilt roman. A ribbon of blue silk, frayed to a few threads, hangs from the foot."
+  condition: worn
+  colour: "mottled brown"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+set: { id: evenings-in-a-clockmakers-shop, index: 2, of: 3 }
+room: long-stair
+tells: [imprint-checks]
+
+text: |
+  ## The Fourth Evening: whether time can be put by, like flour
+
+  **THE SISTER.** You wind that clock on Sunday and it runs till the next. So you have put eight days into it, the way I put flour in the crock.
+  **THE LODGER.** He has put force into a spring. The days come by themselves.
+  **THE SISTER.** Then what is he paid for, winding?
+  **THE MASTER.** For coming up the stairs. Nobody pays for the days.
+
+  **THE LODGER.** Still, it is a pretty thought: a crock of days on the landing.
+  **THE SISTER.** It is not a pretty thought. It is how a widow manages. You put by what you can while the house is full, and you take it out a spoonful at a time when the house is quiet.
+  **THE MASTER.** Marthe.
+  **THE SISTER.** I am only talking about clocks.
+
+  **THE LODGER.** Take another case. A maker in the Jura sets a pendulum clock going and goes to sea for a year. Has he put a year by?
+  **THE MASTER.** He has put a year of the clock by. The year of the man is elsewhere.
+  **THE LODGER.** Then there are two years.
+  **THE SISTER.** There are always two years. Mine is the one in which the bread goes stale.
+  **THE MASTER.** Marthe has refuted you again, monsieur, and charges no fee.
+
+  **THE MASTER.** I will tell you what can be put by. A man puts by habit. I have wound the long clock on the stair every Sunday for twenty-six years, and my arm winds it without me.
+  **THE LODGER.** Then your arm has a store of Sundays.
+  **THE MASTER.** My arm has a store of one Sunday, very large, in which nothing differs.
+  **THE SISTER.** That is not time kept. That is time worn smooth, like the third stair.
+  **THE LODGER.** I shall write that down.
+  **THE SISTER.** You write everything down, monsieur, and none of it is wound.
+
+  ## The Fifth Evening: whether what is past is anywhere
+
+  **THE LODGER.** The past is nowhere. It was, and is not.
+  **THE SISTER.** Then what is this?
+  **THE LODGER.** A watch.
+  **THE SISTER.** It was my husband’s. I wind it every morning, though he was a careless man and hardly wound it once.
+  **THE LODGER.** Then it keeps your time, madame, not his.
+  **THE SISTER.** Then wind it for me tomorrow, and tell me whose time it keeps then.
+
+  **THE MASTER.** Let me try the stove. This morning’s fire is out and the ash is cold. Is this morning’s fire anywhere?
+  **THE LODGER.** In the ash.
+  **THE MASTER.** The ash is not a fire.
+  **THE LODGER.** It is the whole of what the fire has left.
+  **THE SISTER.** That is all that is left of most things, monsieur. Sweep it into the pan before the customers come.
+
+  **THE SISTER.** My mother kept her wedding ribbon in the drawer under the tapes, and said it kept the day. When she died I took it out, and it was a ribbon.
+  **THE LODGER.** A ribbon that keeps a day is a ribbon that has been looked at on its anniversaries.
+  **THE MASTER.** Then the day is in the looking.
+  **THE SISTER.** The day was in the drawer, brother, where I could not find it. Do not make a philosopher’s joke of my mother’s drawer.
+
+  *The lodger wound it in the morning and set it on the counter, and found nothing to say that evening; nor, the author confesses, on the stair afterwards, where answers are usually found. The master put the shutters up early.*
+
+  ## The Sixth Evening: whether the future can be owed
+
+  **THE MASTER.** A syndic’s clerk ordered a repeating watch for the Escalade. I have made it, and he has not paid. Does a man owe me for an hour that has not yet struck?
+  **THE LODGER.** He owes you for the watch.
+  **THE MASTER.** The watch is brass. What I sold him is the hour in the dark, rung in his pocket at a press of the pin. Which hour is that?
+
+  **THE LODGER.** Every hour he will ever wonder about.
+  **THE MASTER.** Then he owes me the future, and he is not going to pay for it, and I should like that written down.
+  **THE SISTER.** Write it down, monsieur. He keeps a book of debts the way other men keep a diary.
+  **THE MASTER.** It is a diary. It is the only part of the future I am sure of.
+
+  **THE LODGER.** Suppose he pays tomorrow. Then the hour was owed, and is paid, and the debt is past. Where is it then?
+  **THE MASTER.** In my book, in red, with the date of payment.
+  **THE LODGER.** So the past debt is in a book and the future debt is in a diary.
+  **THE MASTER.** And the present debt, which is the only one that is any trouble, is in the clerk’s pocket.
+
+  **THE SISTER.** The clerk came this morning. He asked whether the watch might be kept for him until the Escalade, since a watch bought early is a watch that must be wound.
+  **THE MASTER.** What did you tell him?
+  **THE SISTER.** That we should keep it with pleasure, and wind it for him, and charge him for the winding. He went away quickly. I think he is a man who pays only for hours he can see.
+  **THE LODGER.** Which is every man, madame.
+  **THE SISTER.** It is every man who has been asked for the money.
+
+  **THE MASTER.** Let us end it fairly. A thing owed is a thing that will be, if the debtor lives and keeps his word.
+  **THE LODGER.** Two conditions.
+  **THE MASTER.** The same two that make a clock go, monsieur: that the spring be sound, and that someone come up the stairs.
+  **THE SISTER.** Then pay the man for the stairs, and let the hour look after itself.

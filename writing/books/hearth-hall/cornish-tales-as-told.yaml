@@ -1,0 +1,84 @@
+schema: 2
+id: cornish-tales-as-told
+kind: book
+status: draft
+review: [cornish-reader]
+title: "Tales as Told in West Penwith"
+spine: "TALES AS TOLD · W. PENWITH"
+author: "Eliza Tregear"
+date: { year: 1891, display: "West Penwith, Cornwall, 1891" }
+
+stratum: 0
+class: 3
+division: 50
+mark: TRE
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [17, 10.5, 1.5]
+  mass_kg: 0.2
+  binding: "a field notebook in limp brown roan with an elastic band gone slack; squared paper; written fast in pencil and inked over neatly later the same day, with the teller’s name, place and date boxed at the head of each tale"
+  cover: "A small, soft brown leather notebook, its corners curled, held shut by a perished black elastic band that has left a pale groove across the front. Pressed between the elastic and the cover, a dry sprig of heather, its tiny purple bells gone brown. Inked on a paper label in a clear, quick hand: W. Penwith. Tales. 1891. E.T. Fine grains of sand in the spine’s hollow."
+  condition: worn
+  colour: "brown"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: hearth-hall
+tells: [imprint-checks]
+
+text: |
+  *Tales collected in the parishes of St Just, Pendeen and Newlyn, in the spring of 1891, set down as near the tellers’ own words as my pencil would keep up. I have not mended their grammar. They did not ask me to.*
+
+  ---
+
+  **The Knockers.** *Told by Richard Bosence, tinner, about seventy, at his door in Pendeen, 4th May.*
+
+  “There was a man worked down Levant, years back, who always left the end of his pasty for them. Only the crust, mind, where his fingers had been. And they’d knock for him, soft, where the lode ran good, and he did well. Then he married, and his wife said it was wicked waste, feeding nothing. So he left off. And they went on knocking, just the same, only now they knocked where there wasn’t anything. He followed them a twelvemonth before he knew. Then he went back to leaving the crust. They never did trust him after, not proper. But they knocked true.”
+
+  He would not say whether he left his own crust. He said that was between him and the bal.
+
+  ---
+
+  **The Bucca.** *Told by Grace Pentreath, net-mender, Newlyn, 11th May.*
+
+  “When my father was a boy they’d leave a fish on the sand for Bucca, the last night of the pilchards. One good fish, laid head to the sea. You didn’t watch it go. Father said one year they forgot, and the boats came home light all that autumn, and nobody said a word about why. The year after, they laid two.”
+
+  I asked her who Bucca was. She looked at me a long while and said, “Bucca is who you leave the fish for, my dear.” I have not been able to improve on it.
+
+  ---
+
+  **Piskey-led.** *Told by John Matthews, carter, at the Count House, Botallack, 19th May.*
+
+  “Coming home over the downs one night, sober as I am now, and I couldn’t find the road. Walked round and round the same field gate till near midnight. Then I minded what my granny said, and took off my coat and turned it inside out, and there was the road under my feet, plain as plain. You may laugh. I put my coat on proper in the morning and the gate was where it always was.”
+
+  I did not laugh. I was out on those downs myself on the Thursday, and I turned my coat before I needed to.
+
+  ---
+
+  **The Bells of Lyonesse.** *Told by Thomas Nankervis, fisherman, Sennen Cove, 25th May.* “There was a country out past the Longships, all fields and church towers, and the sea took it in a night. The bells went down with the towers and they ring yet, of a still evening before weather. My grandfather heard them off the Brisons, and went home and drew his boat up the slip, and the gale came at dawn. Them that fish on say it is only a buoy. I say a buoy does not ring in tune.”
+
+  He took me down to the slip, and we stood a quarter of an hour in a flat calm while he listened. I heard gulls, and a cart on the hill, and nothing under them. He said that was the trouble with people who write: they listen for the bell, when it is the quiet between the swells he means. I have put the hour down in this book, with the weather, in case another should care to try it after me.
+
+  ---
+
+  **The Stone at Madron.** *Told by Mary Jane Care, widow, Madron, 28th May.* “There’s a stone up on the moor with a hole in it, round as the hub of a cartwheel, and the weakly children were passed through it, going against the sun, on the first three mornings of May. My mother took my brother. He grew to be a big man and was drowned at sixty, which was never the stone’s doing. You might ask yourself why folk went on bringing them, if it never helped. It helped them that believed. And it helped to have the walk.”
+
+  She would not say whether she had carried a child there herself, and I did not ask twice. On the Saturday I went up with a man from the farm and found the stone standing in the bracken, the grass worn bare about it and a scrap of ribbon snagged on the gorse. I did not go through it. The man from the farm did, quickly, with his hat on, and said it was to save me the asking.
+
+  ---
+
+  **The Giant of Carn Galver.** *Told by Jacob Pascoe, quarryman, Zennor, 29th May.* “Old giant on Carn Galver had a quarrel with the giant on Trencrom, over a wife or a cow, they never could agree which. They threw boulders at each other across the whole of the bay, and that is why the boulders lie as they do, and why no mason will build with them. The Carn Galver one won, having the better arm. He sat down in the rocks after, and the rocks have kept the shape of him.”
+
+  I asked Pascoe whether he believed it. He said he had cut stone for forty years, and the shape was there for anyone with eyes, and what he believed was another matter. He showed me the giant’s chair, a tumble of granite with a flat seat and a back, and I sat in it, which he thought a liberty and a compliment together.
+
+  ---
+
+  **The Fair Maid’s Bench-End.** *Told by Ann Hosking, farmer’s wife, Zennor, 31st May.* “In our church there’s an old bench-end with a woman carved on it, with a comb in one hand and a glass in the other and a fish’s tail, and she’s sat there four hundred years, so they say. The tale is she came up the stream on a Sunday, in a gown, to hear the singing, and a young man of the parish with the best voice in it went down the stream with her. They say you can hear him in the cove when the tide is making. I never have, and I’ve been listening since I was six.”
+
+  I looked at the carving after the service. It is black with age, a woman with a long tail, and on her face a smile that I thought knowing and Mrs Hosking said was only the grain of the wood. She told me the vicar’s wife has asked three times for it to be moved to the front, and three times the churchwardens have found the front too narrow. It is where it was.
+marginalia:
+  - hand: green
+    after_paragraph: 1
+    text: "File it under the one who wrote it down, not the ones who told it."

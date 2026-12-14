@@ -1,0 +1,70 @@
+schema: 2
+id: orders-to-the-searchers
+kind: book
+status: draft
+title: "Orders to the Searchers of the River Provinces"
+spine: "ORDERS"
+author: "Given at the Censors’ storehouse"
+date: { year: 1018, display: "the Censors’ storehouse, in the 1,066th year of the Fire" }
+
+stratum: 4
+class: 3
+division: 20
+mark: ORD
+form: ""
+
+language: pyre-script
+physical:
+  dimensions_cm: [15, 15, 1]
+  mass_kg: 0.12
+  binding: "a small square book of grey paper sewn through the fold into a grey canvas cover, a hole punched through one corner, ORDERS stencilled on the front in black, the copy carried in a searcher’s satchel; the canvas scorched brown and black, the corner hole charred wide, a thin smoke from the fold; nothing it lies on is marked"
+  cover: "A small square book in a cover of plain grey canvas, the kind that is issued, with ORDERS stencilled across the front in blunt black letters and a round hole punched through one corner for a cord. The canvas is soft and stained from a satchel, scorched brown and then black towards the edges, and the corner hole is charred wide and glows red at its rim. A thin smoke lifts from the fold."
+  condition: worn
+  colour: "grey"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: hot
+    trigger: carry
+    ends: counter:douse
+    note: "Made to be carried in a satchel, and too hot now for any hand: it is let go at once, and lies where it falls. Douse it, and it can be carried."
+yield: { read: 3, shelve: 1 }
+room: ash-stack
+found_in: cipher-cabinet
+tells: [hot]
+
+text: |
+  *Given at the Censors’ storehouse in the one thousand and sixty-sixth year of the Fire, to every searcher of the river provinces, to be read aloud before the carts go out, and carried.*
+
+  **On the road.** 1. Go in pairs, and go by day. A searcher who comes by night is a thief, and will be treated as one. 2. Speak first to the headman of the village. Tell him which houses you will call at, and in what order, so that nobody is taken by surprise.
+
+  **Of the cart.** 1. Load nothing but lists and wrappers on the way out, so that the cart goes light and comes back as full as it may. 2. Keep a cloth over what is found, against rain and against curiosity. 3. The carter is to be paid at the storehouse, in full and on the day, and is not to be asked what he has seen on the road; he has not been sworn, and he is somebody’s uncle.
+
+  **At the door.** 1. Knock, and wait to be asked in. A house that does not ask you in is not entered; its name is given to the district Censor, who will call there himself. 2. Take nothing from a hand. Ask that it be set down, and wait. It will be set down.
+
+  **In the house.** 1. Look in the jars, the grain-bins and the bedding; in the lining of coats and the hems of cloaks; under any hearthstone that lifts; in the roof-thatch, from inside, with the lamp held well away; and in the backs of chests, where a board may have been added. Put everything back as you found it.
+
+  2. Ask the children what their grandmothers read to them, and listen to the answer. Ask kindly. Sit down to ask it, so that you are no taller than they are. Give them a fig. A child who has been read to will tell you so, and will tell you from what.
+
+  3. Where a house burns more lamp-oil than its work needs, ask why. A weaver needs light to weave by, and so does a mother with a sick child; a goatherd does not, nor a house where everyone is asleep by dark. Write the answer down, and do not argue with it.
+
+  **Of dogs and gates.** 1. A dog that barks is not to be spoken to, and not to be quieted. Wait at the gate, and the household will see to it. 2. A gate that is closed is knocked at, and not opened. 3. A gate that is open is knocked at all the same, by the post, and the name of the household called aloud; nobody likes to be found on the doorstep of their own house without notice.
+
+  **Of a house that is shut.** 1. Where a house is shut and the household is away, enter nothing, and ask at the next door where they have gone and when they are looked for. 2. Leave word with the neighbour that the searchers called, on what day, and that they will call again. 3. Do not call again the same week. A house that is away is a house that has not yet been asked.
+
+  **Of the sick.** 1. Where there is sickness in a house, say a kind word at the door, go no further, and come again after three days. 2. If the sickness is a child’s, bring a fig. 3. The Throne’s business keeps; it has kept a long time. Write down the day you came, and the day you were asked to return, and keep the second.
+
+  **Of what is found.** 1. Tear no page. A torn book cannot be read to its end, and the Censor who gives it will have nothing of it. 2. Give every household a receipt for what it has set down, with the number of leaves, so that it may know the Throne has had them, and from whom.
+
+  3. Bring back every scrap with writing on it: a tally, a list, a bill of sale, the name of a boat on its board, a word on a pot. Bring back nothing else. A searcher who comes home with a household’s spoons, or its honey, or its cheese, will go out next season without a cart.
+
+  **Of receipts.** 1. Write the number of leaves twice on every receipt, once in figures and once in words, so that no household may be told its book was thinner than it was. 2. Read the receipt aloud at the door, slowly, and give the household the original. 3. Where nobody in the house can read it, read it a second time, and say that you will do so as often as they like.
+
+  **Of a book you cannot read.** 1. A book in a script or tongue the searcher cannot read is not therefore set aside. Carry it as it is, in its wrapper, and write its colour and size on the list. 2. The Censor’s clerk at the storehouse will find a reader. 3. Tear nothing and rub nothing, and do not guess at what is inside. A guess written on a list becomes, in time, a fact.
+
+  **Of the searcher’s conduct.** 1. At the headman’s table, take what is offered, and no more than what is offered; at any other, take bread and water, and thank the house. 2. Whatever you feel at a door, say it to your companion on the road, not to the household. 3. Be as you would be at a neighbour’s, and a little more careful.
+
+  **Where a house has nothing.** 1. Where there is nothing with writing on it, write that on the list, with the day, and write the name of the house. 2. Do not search that house a second time in the same season, unless the district Censor asks. 3. A house that has nothing is thanked at the door and not looked at twice. Many such houses are poor, and some are only tidy.
+
+  **On the way home.** Come in by the river gate before the high water, and give in the cart at the storehouse with its list. Some carts come back lighter than others, and some lighter than the year before. This is no fault of the searchers, and none of them will be asked about it.

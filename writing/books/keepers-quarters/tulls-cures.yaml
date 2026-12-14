@@ -1,0 +1,67 @@
+schema: 2
+id: tulls-cures
+kind: book
+status: draft
+title: "Cures for a Keeper Living Alone, Tried upon Myself"
+spine: "CURES"
+author: "Erasmus Tull, the Tenth Keeper"
+date: { year: null, display: "the Margin, the Tenth Keeping" }
+
+stratum: 0
+class: 0
+division: 20
+mark: TUL
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [14, 9, 1.5]
+  mass_kg: 0.1
+  binding: "a small notebook in seventeen gatherings bound in brown leather worn pale at the edges, with a tuck-in flap; written in Tull’s brown looping ink, each cure underlined and its result in capitals; the house’s open-hand watermark in the lower margin of every leaf; a paper label on the flap reads CURES, and each gathering’s numeral is written at its head"
+  cover: "A small brown leather notebook, its corners rubbed to suede and its tuck-in flap stretched slack. A paper label on the flap lettered CURES in looping brown capitals, with a small brown spot beside it that might be tea and might be iodine. It smells faintly of camphor and mustard."
+  condition: worn
+  colour: "brown"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: keepers-quarters
+tells: [imprint-checks]
+
+text: |
+  *Cures for a Keeper Living Alone, Tried upon Myself, there being nobody else to try them on. E. Tull. Each cure underlined; each result honestly given, even where it does me no credit.*
+
+  FOR A SCALD FROM THE KETTLE. Cold water at once, and a great deal of it, and the hand held in it while one recites the kings of England backwards. I reached Æthelred before the smart went off. Result: CURED, and much improved in history.
+
+  FOR A PAPER CUT, which in this house is the commonest wound there is. Wash it, a dab of honey, a clean rag tied round, and the book that did it put back on its shelf with its spine to the wall, so that it may think about what it has done. Result: CURED. The book has been very civil since.
+
+  ---
+
+  FOR A COLD CAUGHT IN THE UNDERCROFT, where I went down for an hour to look for an atlas and stayed most of a day. A mustard bath for the feet, hot; a basin of steam with a towel over the head; both coats on at once; and a great deal of tea with honey in it. Result: CURED in four days. The atlas was upstairs all along.
+
+  FOR SORE FEET FROM TOO MANY GALLERIES. The galleries here are a good deal longer than the rooms they run round; I have stopped measuring them. Warm water and a handful of salt, and the feet up on a stack of folios. Result: CURED, until the next morning, when they were sore again in a new place.
+
+  FOR A CRICK IN THE NECK FROM READING ON MY BACK. A hot flannel, the head turned slowly left and right like a man looking for a cab. Then read sitting up for a week, which was very nearly worse than the crick. Result: CURED; then RELAPSED, gladly.
+
+  ---
+
+  FOR A COUGH FROM THE DUST OF A CHEST, which I opened too eagerly and put my face into. A spoon of honey in hot water, sipped, and the chest left alone for a day to settle its feelings. Result: CURED. The chest is as dusty as ever, which is its own affair.
+
+  FOR LOW SPIRITS ON A TUESDAY, or on whichever day I have decided is a Tuesday. Strong Assam; a walk the length of the Reading Room and back, twice; a book with a cheerful ending, read from the end first, to be sure of it; and talk aloud to the house about Holt. Result: MUCH BETTER. Tuesdays generally improve by Wednesday.
+
+  FOR SLEEPLESSNESS. Warm milk, when the stores run to it. Counting sheep, which I lost count of. The kings of England forwards, which I knew too well. At last a treatise on the turnpike trusts of a county I never heard of, which has put me off in four pages every time since. Result: CURED, and the only use that book has ever been to anyone. I keep it by me.
+
+  FOR COLD HANDS IN THE GALLERIES, where the draughts are a matter of opinion. Mittens with the finger-ends cut off, so that the page may be turned; a hot brick wrapped in flannel, held in the lap; and the hands breathed on, which does nothing, but is companionable. Result: WARM, from the elbows down.
+
+  FOR A HEADACHE FROM SMALL PRINT. Put the book down; look for a long while at the far end of the longest gallery one can find; lay a cold cloth across the brow and eat a plain biscuit. Result: CURED by tea-time. The print, I regret to say, has not been forgiven and was waiting for me at the same size.
+
+  FOR HICCUPS. A drink of water taken from the wrong side of the cup, the breath held, and a sudden fright. A fright is hard to arrange when one lives alone, so I read half a ghost story in the dark. Result: CURED at the third attempt; and the ghost story, it turned out, was the one that is not in the least frightening.
+
+  FOR A STIFF BACK FROM CARRYING FOLIOS. Never carry more than three at once, and carry them in front, like a man with a tray; and after, lie flat on the floor a quarter of an hour looking at the ceiling. Result: PARTLY CURED. The ceiling, however, is very fine, and I had not looked at it before.
+
+  FOR A SORE THROAT FROM READING ALOUD TO THE HOUSE. Warm water, a spoon of honey and a pinch of salt, gargled; then silence for an afternoon. Result: CURED, though the silence was the harder part, and the house, I fancy, was a little hurt not to be told the end of the chapter.
+
+  FOR A STITCH IN THE SIDE, from running after a book that had left its shelf. Stop at once; press the hand to the place; breathe slowly and talk of other things. Result: CURED, and the book had not gone far. I found it two bays on, sitting among the atlases with the air of a book that was only looking.
+
+  FOR A HEAVY HEAD AFTER TOO MUCH TEA, which can be had, whatever my friends say. Water, and plenty of it; air through an open doorway; a slow walk to the far end of the Reading Room and back; and no tea until the head is its own again. Result: CURED, and the morning without tea endured with great dignity until a quarter past ten.
+
+  FOR HOMESICKNESS FOR HOLT. A walk through the market in the mind, stall by stall, in the proper order; a slice of hot buttered toast; and a talk aloud to the house about the church tower. Result: IMPROVED. Not cured. It is not the kind of thing that wants curing, but the kind that wants keeping warm.

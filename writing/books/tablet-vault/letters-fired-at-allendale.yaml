@@ -1,0 +1,74 @@
+schema: 2
+id: letters-fired-at-allendale
+kind: book
+status: draft
+title: "Letters Fired at Allendale"
+spine: "ALLENDALE"
+author: "Nell Hetherington, of Allendale, and her brother Joe, at Alston"
+date: { year: 2209, display: "Allendale and Alston, 2208–2209" }
+
+stratum: 3
+divergence: { year: 2036, point: "Recorded music is lost in the long data-rot, and all music becomes live again." }
+class: 9
+division: 47
+mark: ALL
+form: t
+
+language: english
+physical:
+  dimensions_cm: [16, 11, 1.2]
+  mass_kg: 0.35
+  binding: "none: four letter-tiles of ever-clay the colour of oatmeal, each the size of a hand, the letter scratched into the wet clay with a nail and fired at the village kiln, ringing faintly when tapped and warm to hold; the second and fourth, fired at Alston, a shade greyer and scratched in a squarer hand; a kiln-stamp on the first reads ALLENDALE for art, and each tile’s number (1 to 20) is scratched beside the stamp"
+  cover: "A flat tile of unglazed oatmeal-coloured clay the size of a hand, slightly bowed from the kiln, its corners rounded by thumbs. Lines of writing are scratched across it with a nail, quick and close, the strokes ploughed up at their ends where the clay was wet. Tapped, it rings like a glass; held, it is warm, as if just out of the kiln. In one corner a small round kiln-stamp and a number scratched beside it. Looked at sidelong, the last line does not seem to sit quite where it did."
+  condition: sound
+  colour: "buff"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: tablet-vault
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  Allendale, after the hirings. Joe. I had the first part of Gran’s tune at the kiln queue and lost it by the counter. If you have the next bit, write it in words, not notes, the kiln won’t take notes. It goes up like the road out of Catton and comes down like Mrs Lowes.
+
+  Mrs Lowes, if you’ve forgotten, comes down her stair one step at a time with a remark on each. That is the second half exactly. The hirings dance was in the hall again, three fiddles and Dougie on the box, and they played till the floor bounced and the committee came up to look at the joists.
+
+  I tried Gran’s tune on the empty floor after, and got as far as the top and stopped, the way she used to stop to laugh. Mam says she never played it the same twice anyway, so whichever way we get it back it will be right. Mam is no help. Write by the next kiln day. Nell.
+
+  Alston, the week after the New Year. Nell. Your letter came round by Haltwhistle with the new-year parcels and was a fortnight on the way, so I knew how the hirings went before you told me. The kiln here is lit Tuesdays and Fridays, and the queue is all men, all firing the same complaint about the road. I put mine at the back, and it was fired between two of them, and I expect it will be read as one. Joe.
+
+  Allendale, Candlemas. Joe. Mam says the new year’s parcel was not the same weight as the old one and she is going to write to Haltwhistle about it. She will not. The fell is white to the top of Catton and the school is shut for the week, so the children are in the lane with tin trays on the slope, eleven of them, which is three more than live here. Dougie lent them the tea-tray from the hall and wants it back. Nell.
+
+  Alston, the long snow. Nell. The fell road shut on the Tuesday and hasn’t opened, so this comes round by Haltwhistle with the post sledge. The weather office has apologised, which is something. I have the next bit. It came to me on the pipes in the byre, which is the only warm place, and the cow did not object.
+
+  In words, then. After the road out of Catton it goes along the top for a bit, as if it’s looking at the view, then it changes its mind twice, like Gran choosing a cake, and then it’s Mrs Lowes all the way down. That is all I have. I am sure of the cake. I am less sure of the view.
+
+  Everyone here fires everything now. The chapel fires its notices and the school fires its sums, and Mrs Pattinson fired her shopping list by mistake, so it will outlast the shop. The kiln is lit with sticks and then coal, and the queue at Alston is worse than yours, being longer and all men. Snow to the windows. Joe.
+
+  Allendale, the first thaw. Joe. The road is open as far as the quarry gate and no further, and the post sledge came as far as the Plough and stopped to be looked at. I have been over Gran’s tune on the stair at home, one step at a time with a remark for each, which is how it came to me in the first place and may be how it goes back. The remarks are Mam’s and not very kind. The step that is Mrs Lowes is the best of them. Nell.
+
+  Alston, thaw. Nell. The lambs are early, which the farmer says is the weather and the weather office says is the farmer. I fired a plain notice for the minister as a favour, and he asked whether it could be fired softer. It cannot. He was pleased with it anyway, and has hung it by the vestry door, where the damp will do what the fire did not. Joe.
+
+  Allendale, the May hirings. Joe. The road’s open and the lambs are out, and I played the view and the cake and Mrs Lowes all in a row at the dance, and an old man from Sinderhope stood up in the middle and said that was Bella Hetherington’s tune and where had I got it. From her, I said, by way of my brother and a cow.
+
+  He says there is a middle we have both forgotten, that she only played when the hall was nearly empty. He won’t say how it goes, because he can’t, only that it is lower than the rest and kinder. So that is what we are looking for. I think it is the part where she stopped to laugh.
+
+  The kiln was lit before the milk this morning, kindling first and then the coal, and I was at the front of the queue for once. Come over for the midsummer dance and bring the pipes, and we will find the middle on the floor after, the two of us, when the hall has gone home. Nell.
+
+  Alston, the week after the hirings. Nell. I will have the Sinderhope man’s name from the minister, who knows every man over seventy within a day’s walk, and whom each of them has told something he did not mean. If the man says the middle is for an empty hall, then we want an empty hall, and the Alston hall is empty most nights of the week. I tried it there on the Wednesday with the lamps out. The echo agrees with me about the cake. Joe.
+
+  Allendale, Whit week. Joe. The old man is a Mr Peart, of Sinderhope, who will be ninety next spring, and he is much offended that you think he ought to be able to sing it. He says he could once, and now has it only in his feet, which tap it under the table in the hall and take no instruction. I sat by him through two dances and watched the feet. They did something at the third bar I could not follow, which I take as encouraging. Nell.
+
+  Alston, the Friday. Nell. A woman at the kiln here scratched a notice for the chapel in a hurry, left out the word “not”, and fired it so. The chapel is putting it up anyway. I mention it because you are always afraid of getting the tune wrong, and here is a whole chapel with a word wrong for a week and the roof still on. Joe.
+
+  Allendale, the Saturday. Joe. I have had a better thought about the middle, which is that we need not find it, only leave a place for it, the way Mam leaves the end chair at the table. Mam says there is no end chair at our table. That is the thought exactly. Bring the pipes, and bring a clean shirt, as the committee is looking in on the dance again, and Dougie says it will be worse for having a piper. Nell.
+
+  Alston, midsummer week. Nell. I tried for the middle every night in the byre, lower and kinder, and got something lower and kinder, but it was not hers, it was mine. The cow liked it. I am firing this on the Thursday so it reaches you before you set off looking for me along the Catton road.
+
+  Mam says, by the post, that you have it already and don’t know it, because you play like Gran when you’re tired. So play it tired. I will walk over by the top road on the Saturday, past Coalcleugh, with the pipes, and if it rains I will still come, and arrive wet, and you will laugh.
+
+  Keep the tune in your hands till I get there. Don’t fire it. Gran never wrote it down, and never played it the same twice. I will walk over for the midsummer dance. Joe.
+variants:
+  - paragraph: 20
+    text: |
+      Keep the tune in your hands till I get there. Don’t fire it. Gran never wrote it down, and never played it the same twice. I will walk over for the dance, whenever it is. Joe.

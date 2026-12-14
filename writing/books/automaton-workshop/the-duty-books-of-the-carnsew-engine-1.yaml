@@ -1,0 +1,75 @@
+schema: 2
+id: the-duty-books-of-the-carnsew-engine-1
+kind: book
+status: draft
+title: "The Duty-Books of the Great Engine at Carnsew Consols, Kept by Her Engine Captain, Part I: 1814–1816, the New Engine"
+spine: "DUTY BOOKS"
+author: "Captain Josiah Odgers, engine captain at Carnsew Consols, near Camborne"
+date: { year: 1816, display: "near Camborne, 1814–1816" }
+
+stratum: 0
+class: 6
+division: 65
+mark: ODG
+form: q
+
+language: english
+physical:
+  dimensions_cm: [33, 21, 3.5]
+  mass_kg: 1.4
+  binding: "the first of four quarto ledgers in grey-blue cloth with a black roan spine, the corners worn through to the board and the edges dark with coal-dust, the leaves ruled in red and blue for weekly figures; DUTY BOOKS in gilt on the spine, and the volume numeral (I.1 to I.19) in roman on a small plate at the head of the spine"
+  cover: "A heavy quarto ledger in grey-blue cloth gone soft and shiny where hands have held it, with a black roan spine cracked across in two places. All four corners are worn through to the brown board. The edges of the leaves are dark grey with coal-dust, and there is a black thumbprint on the front cloth, low on the right, where it was always picked up. A small paper label, inked: ENGINE · 1814."
+  condition: worn
+  colour: "slate blue"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-duty-books-of-the-carnsew-engine, index: 1, of: 4 }
+room: automaton-workshop
+tells: [imprint-checks]
+
+text: |
+  *Duty-book of the great engine at Carnsew Consols, in the parish of Camborne, begun by me, Josiah Odgers, engine captain, the week she was set to work, May 1814.* She is a sixty-inch cylinder, single-acting, with a bob of cast iron, set in a house of killas and granite three floors high. The bob comes out through the wall over the engine shaft like an arm out of a window.
+
+  *Week ending 21st May.* Set to work on Thursday at ten in the forenoon, the adventurers in the yard in their good coats and the bal maidens on the burrow. She took her first stroke slow, and the rods went down the shaft with a long noise like a waggon over a wooden bridge. The adventurers went to their dinner. We went to the boiler.
+
+  *Week ending 4th June.* Coal: Welsh, from Neath, landed at Portreath, so many shillings the wey at the quay and nearly as many again to get it here. The carters say the hill costs more than the sea. Mr Rowe the purser says the carters are the hill. Richard Pascoe at the boiler says it is the best coal he ever fired, and that he has said so of every coal.
+
+  ---
+
+  *Month of June, by the reporter’s rule.* The rule is the water she lifts, in pounds, one foot high, for every bushel of coal she burns. Each month it goes into his printed sheet beside every engine in the district. Ours for June: a little above twenty millions. The captain of the next mine says new engines are lucky in their first month. I said we should see.
+
+  *Week ending 16th July.* Took on Tom Hocking, fourteen, of Troon, as boy to the boiler. He oils the gudgeons of the bob, which means climbing to the top floor twice a core, and he asks questions all the way up and all the way down. Answered seven. The eighth was why she is called she. Told him to ask the bal maidens.
+
+  *Week ending 6th August.* The hundred and ten fathom level drained to the sump, and the tutworkers went down to it on Monday for the first time in three years. They light their candles at the shaft top from the one in the captain’s hat, and below from one another. The level was dry enough to stand in by Wednesday.
+
+  *Week ending 20th August.* The boiler wants watching more than the engine does. Pascoe fires her by the colour of the smoke and the lift of the safety-weight, and he says an engine is a kettle that has been taught manners. The plates are good, riveted at Hayle, and the feed-water is the mine’s own, which is hard and furs the plates in a season. I have told him to look in at the manhole every month, and he says he looks every week.
+
+  ---
+
+  *Week ending 24th September.* The bal maidens at the dressing-floors sent word by Tom that she is called she because she eats a great deal, talks all day and is worth it. I have written it as he gave it. They break the ore with hammers on the open floors in all weathers, and know her stroke better than I do, for they work to it.
+
+  *Week ending 8th October.* The cataract is set at last to my liking. It is a small pump on the side of the engine with a valve in it that lets the water through slowly, and the slower it lets it through, the longer she waits between her strokes. Too quick and she goes at it like a dog at a rat. Too slow and the men below ask whether we are dead. We have it between, and it kept so through the winter.
+
+  *Month of December.* A hard frost for a week, and the pump-rods white with rime on the top floor, so that Tom had to go up with a cloth before he oiled. The duty is down a little, for the cold takes the heat out of the steam-pipes before it reaches the cylinder. I have wrapped them in old sacking and straw-rope, which Mr Rowe thought looked poor and has since admitted looks well on the ledger.
+
+  *Week ending 22nd April, 1815.* A new set of pump-rods in the shaft, of Baltic fir in long lengths, spliced and strapped with iron. They came by sea to Hayle and by waggon the rest, and the carter said they were the longest load he ever drove and the shortest road. It took four days to lower them, with the engine stopped, and the pitmen at the sump took turns at the ropes. All came right. I note it, for it will not be needed again in my time.
+
+  *Week ending 1st July, 1815.* Word came up from Falmouth on Thursday of the great battle in Flanders, and that the war is done. The adventurers sent a barrel to the account house. Coal is to be cheaper now the sea is free, Mr Rowe says. Duty for June above twenty-four millions. Pascoe has nailed the printed sheet up in the boiler-house.
+
+  *Week ending 14th October.* The pilchards are in at St Ives and the bal maidens have gone to the cellars for three weeks, where the pay is better and the smell worse. The dressing-floors are thin, and the tin and copper stand in heaps unbroken. I have no complaint of it. A mine is a small country, and a small country has seasons that nobody wrote in the account.
+
+  *Week ending 18th November.* The bottom clack failed on Tuesday and she went light and quick, which is the sound an engine-man fears and the bal maidens do not notice. Stopped her. The pitmen went down to change the clack, a long wet job, done carefully and with no hurt to anybody. Started her again at dusk on Wednesday. I give the pitmen a line here because the reporter does not.
+
+  ---
+
+  *Week ending 9th March, 1816.* Coal burnt, so many bushels; strokes, so many; water drawn from the hundred and ten fathom level, good. Duty by the reporter’s rule, a little better than February. Tom Hocking, up from the boiler to the engine floor since Christmas, says she goes better when he talks to her. She goes better when he cleans her valves, which he does while he talks.
+
+  *Week ending 27th April.* The adventurers came to see the engine, a waggon-load of them, and walked her round from the boiler to the bob. They asked many questions of which I answered most. Mr Rowe had said before that the engine was a good bargain, and when they asked him what a bargain was, he said it was an engine that had not yet failed. I thought it a handsome answer, and the adventurers did not.
+
+  *Summer of 1816.* No summer to speak of. Rain from May into September, the hay black in the fields and the corn unripe at Michaelmas. The water came in heavy at every level and she went quicker all season to keep pace with it. Duty about the same, for the reporter’s rule does not ask how much water there is, only what each bushel lifts.
+
+  *Week ending 14th September.* She worked on the Sunday, as on every day, for the water does not keep the Sabbath, and neither does the boy who feeds her. The preacher at Troon said as much in his sermon, that the engine and the sea both go on, and that men might do worse than to be as steady. Pascoe says he took it personally. I took it as a compliment to the engine.
+
+  *Week ending 28th December.* For the year: duty a little over twenty-three millions by the average; nobody hurt at the engine. On Tuesday Tom took the handles for the first time, with me beside him, and brought her in at the first try. He did not talk to her once. He said afterwards he was too busy listening.

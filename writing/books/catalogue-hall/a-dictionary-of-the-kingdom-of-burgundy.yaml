@@ -1,0 +1,78 @@
+schema: 2
+id: a-dictionary-of-the-kingdom-of-burgundy
+kind: book
+status: draft
+title: "A Dictionary of the Kingdom of Burgundy, Town by Town, for the Use of Frenchmen Obliged to Go There"
+title_original: "Dictionnaire du royaume de Bourgogne, ville par ville, à l’usage des Français obligés d’y aller"
+spine: "BOURGOGNE"
+author: "Nicolas Vaillandet, avocat in the Parlement of Paris"
+date: { year: 1624, display: "Paris, 1624" }
+
+stratum: 2
+divergence: { year: 1477, point: "Charles the Bold wins at Nancy and lives; the lands of Burgundy are made a kingdom between France and the Empire." }
+class: 0
+division: 50
+mark: VAI
+form: ""
+
+language: french
+rewrite_of: a-description-of-the-kingdom-of-burgundy
+physical:
+  dimensions_cm: [16, 9.5, 2]
+  mass_kg: 0.24
+  binding: "a narrow octavo in deep blue calf, the boards tooled in gilt at the corners with small fleurs-de-lis, the edges sprinkled red; BOURGOGNE in gilt on a red label on the spine with an edition star, and the part number in arabic on a small plate at the head of the spine"
+  cover: "A slim, narrow book in deep blue calf, smooth and a little scuffed, with a small gilt fleur-de-lis tooled in each corner of the board and nothing in the middle at all, as if the owner wished it known whose side he was on and no more. The page edges are sprinkled with fine red dots. A red leather label on the spine, lettered in gilt, with a small gilt star beside the word."
+  condition: sound
+  colour: "deep blue"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: catalogue-hall
+tells: [imprint-wrong]
+
+text: |
+  *A Dictionary of the Kingdom of Burgundy, by an avocat in the Parlement. Paris, 1624.* I have been sent into the Kingdom on suits more often than a Christian should be, and I set down here, in the order of the letters, what I would have given a year’s fees to know the first time. The Burgundians have their own book.
+
+  **ANTWERP.** The loudest town in the Kingdom, where a Frenchman pays a third more for everything. The Burgundians say the Antwerp maps of the Kingdom are larger. They are. The Kingdom is drawn larger on them too, by about the width of Picardy. **BEAUNE.** The wine is as good as they say, and the hospital as handsome. I have been ill in it. The roof is very fine, and so is the bill.
+
+  **BRUGES.** The harbour has silted up, and the town takes the silt as a thing done to it by Antwerp. Go for the cloth hall and the canals, in that order, and not in the year of a lawsuit, for the town is then full of lawyers on the other side. **BRUSSELS.** A town the court passes through between Dijon and Ghent, and does not stop in a day longer than it must. They sell lace there at the price of a Frenchman.
+
+  **COIN.** The Burgundian money is good, which is the worst thing about it, for they know it. Their small silver passes nowhere outside the Kingdom. Change at Dijon, not at the frontier; the frontier changes you. **DIJON.** The summer court: the palace, the tombs of the dukes at the Charterhouse, and the mustard, shown in that order. I asked to see the mustard first, and was known at once for a Frenchman.
+
+  **DUELS.** Forbidden in the Kingdom by an edict nailed to the church doors every Lent, and read there each year by the same young men who will break it. A Frenchman who is challenged should ask for the edict and read it aloud. It has saved me twice, and the second time my opponent was moved to tears, though not by the edict. **EMPIRE, THE.** The neighbour to the east, and the Kingdom’s other opinion. Many marriages, much trade, and one frontier which is not drawn the same way in any two chanceries.
+
+  ---
+
+  **FLEECE, THE GOLDEN.** The King’s order, whose collar is made of fire-steels and flints. In Paris we say it is because a Burgundian would sooner strike a light than buy one. The knights feast on Saint Andrew’s day, and young men are let stand at the wall to watch. I stood there at twenty-four, and was insufferable about it for a year, as the herald promises.
+
+  **FLEMISH.** The common tongue north of Lille, and the language of the court’s kitchens at Ghent. A Frenchman needs three words of it, bread, wine and how much, and may travel the length of the Kingdom on them. **FRONTIER, THE.** On the French side a post, a flag and a man with a pipe. On the Burgundian side an inn. The inn is the better guarded.
+
+  **GHENT.** The court’s winter seat, in the Prinsenhof, which is large, cold and full of lawyers, the herald says. I was one of them. The Ghenters have twice told the King their rights with pikes. They told me mine in Flemish, which was worse. Printed here in 1621: the herald Jehan de Mouchy’s little book for young gentlemen. It is the best thing the Kingdom has printed, being the shortest.
+
+  **HERALD, THE.** Jehan de Mouchy, whose book I have quoted throughout and quarrelled with throughout. He is kind to the Kingdom and kinder to young men, and he never once says what a suit costs. **INNS.** The Burgundian inns are clean, which a Frenchman takes for a trick, and it is not a trick. The beds are short because the Burgundians are, and the bills are long because the Burgundians are not.
+
+  **LANGUAGES.** French at court, Flemish in the north, Latin in the courts of law, German in the east, and money everywhere. A lawyer who has Latin and money will be understood in all of them. **LAW.** Burgundian law is written in a book, and is found in the book. In Paris it is written in a book, and is found in the judge. I have never decided which I prefer, and have been charged for both.
+
+  **LILLE.** Where the King’s Chamber of Accounts hears the receivers of the Somme towns, and where a Frenchman with a suit about the Somme is heard as well, in time. Bring your papers in a leather bag, every one folded the same way. The masters there are honest, and slow, and like a man who folds.
+
+  **LIVRE.** There are two in the Kingdom, one for counting and one for paying, and they are never the same size. The first is paid to you and the second by you. **LODGING, A LAWYER’S.** Take it near the court and away from the tavern. Both are loud, and only one of them pays your fees.
+
+  ---
+
+  **LORRAINE.** Burgundian these hundred and forty years and more, and the Lorrainers speak of their own dukes on feast days. The herald says, let them. I say, listen to them. They are the only men in the Kingdom who will tell a Frenchman the truth about Nancy. **MUSTARD.** See Dijon. It is the one Burgundian thing that is exactly as strong as it says.
+
+  **NAMUR.** A toll at the bridge over the Meuse, another at Dinant, and a third, not posted, for the man who takes the other two. I paid all three. **NANCY.** The field is shown by every landlord in the town, each of whom will tell you his grandfather was there. I asked mine which side. He said, the winning side, monsieur, and charged me for the question.
+
+  The herald says the old Duke beat the Swiss and the Lorrainers in the snow. He did, such of the Swiss as were left. The Duke of Lorraine had not paid them, and most of them marched home the night before, as every Frenchman knows and no Burgundian has ever printed. I have walked the field by the bridge. It is not large. It did not need to be.
+
+  ---
+
+  Of the snow, they will tell you it fell for Burgundy. It fell on both armies alike; I have asked the Lorrainers. **POSTS, THE KING’S.** Every four leagues, with fresh horses at a price posted on the stable door. The posted price at Nancy is twenty sous. The price is thirty. At Luxembourg, where they have heard I am coming, it is forty.
+
+  **PROCTORS.** The Kingdom has a great many of them, in black, and they are not to be hurried. A proctor will tell you your case is excellent for as long as you keep him in dinners. **RIVERS.** The Scheldt, the Meuse and the Saône carry the Kingdom’s goods and tax them on the way down. The ferrymen swear they know of no toll, and that is how they are paid.
+
+  **SAÔNE, THE.** The Kingdom runs from the Saône to the sea, says the herald. It begins at the first inn on the far bank, where they ask a Frenchman his business in a voice they save for it. **SOMME, THE TOWNS ON THE.** Amiens, Abbeville, Saint-Quentin, Péronne and the rest: Burgundian since the old Duke’s day, the herald says, and say nothing about the Somme.
+
+  **SWISS.** Hired by whoever pays, and gone when he stops. There are always some in Dijon, in the King’s pay and in his streets, and no one in the Kingdom wishes them well or wishes them away. They will tell you they are the best soldiers in Europe. I have no way to dispute it, and have never tried.
+
+  I have said nothing about the Somme for twenty years, in four courts, on behalf of three clients, and been paid for it. I end this dictionary here, at S, because what lies past the Somme is France, and a Frenchman needs no dictionary for it. The towns on the Somme are Burgundian, for the present.

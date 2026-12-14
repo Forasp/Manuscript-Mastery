@@ -1,0 +1,730 @@
+[
+ {
+  "label": "sfx_craft_make",
+  "model_id": "eleven_text_to_sound_v3",
+  "takes": 2,
+  "batch": "B",
+  "model_parameters": {
+   "duration_seconds": 2.5,
+   "prompt_influence": 0.5,
+   "loop": false
+  },
+  "prompt": "A small wooden bench press screwed down on a finished piece of bookbinding: a wooden screw turned twice, a soft firm press thump, a brush of paper and thread, then a faint warm glassy shimmer as it is made, close-mic, quiet room",
+  "node_id": "CkRH77ju1YYntrrAs9Dm"
+ },
+ {
+  "label": "sfx_spell_douse",
+  "model_id": "eleven_text_to_sound_v3",
+  "takes": 2,
+  "batch": "B",
+  "model_parameters": {
+   "duration_seconds": 1.5,
+   "prompt_influence": 0.5,
+   "loop": false
+  },
+  "prompt": "Magic spell quenching heat: a soft descending hush like cool water poured over embers, a gentle hiss that settles into stillness, with a faint glassy shimmer, soft and airy, no voice, no music",
+  "node_id": "wwDysuRvzfLuIWMgqo9X"
+ },
+ {
+  "label": "sfx_spell_fasten",
+  "model_id": "eleven_text_to_sound_v3",
+  "takes": 2,
+  "batch": "B",
+  "model_parameters": {
+   "duration_seconds": 1.5,
+   "prompt_influence": 0.5,
+   "loop": false
+  },
+  "prompt": "Magic spell binding something in place: a quick soft cinching of thread drawn tight and a small firm settle, like a knot pulled snug, with a faint glassy shimmer, soft and airy, no voice, no music",
+  "node_id": "HyJ1LNcUtlo5TPJePfqC"
+ },
+ {
+  "label": "sfx_spell_ward",
+  "model_id": "eleven_text_to_sound_v3",
+  "takes": 2,
+  "batch": "B",
+  "model_parameters": {
+   "duration_seconds": 1.5,
+   "prompt_influence": 0.5,
+   "loop": false
+  },
+  "prompt": "Magic protective spell: a low soft bloom of warm air rising into a still, steady glassy ring that holds, like a bell's hum held under a hand, with a faint glassy shimmer, soft and airy, no voice, no music",
+  "node_id": "RZK1WUsgF9r4gD67MHtg"
+ },
+ {
+  "label": "sfx_spell_recall",
+  "model_id": "eleven_text_to_sound_v3",
+  "takes": 2,
+  "batch": "B",
+  "model_parameters": {
+   "duration_seconds": 1.5,
+   "prompt_influence": 0.5,
+   "loop": false
+  },
+  "prompt": "Magic spell calling a book back to where it belongs: a soft reversed whoosh drawing away into the distance, ending in a faint far click, with a faint glassy shimmer, soft and airy, no voice, no music",
+  "node_id": "f9rjj51rSu5Ak4hT69MB"
+ },
+ {
+  "label": "sfx_spell_gleam",
+  "model_id": "eleven_text_to_sound_v3",
+  "takes": 2,
+  "batch": "B",
+  "model_parameters": {
+   "duration_seconds": 1.5,
+   "prompt_influence": 0.5,
+   "loop": false
+  },
+  "prompt": "Magic spell making a small light glint: a bright tiny sparkle that rises and twinkles once, delicate and clear, with a faint glassy shimmer, soft and airy, no voice, no music",
+  "node_id": "TLfz9AXDogvgFeA42Ofk"
+ },
+ {
+  "label": "sfx_spell_unveil",
+  "model_id": "eleven_text_to_sound_v3",
+  "takes": 2,
+  "batch": "B",
+  "model_parameters": {
+   "duration_seconds": 1.5,
+   "prompt_influence": 0.5,
+   "loop": false
+  },
+  "prompt": "Magic spell revealing something hidden: a soft drawing-back like a thin veil of silk pulled aside, opening into a clear quiet shimmer, with a faint glassy shimmer, soft and airy, no voice, no music",
+  "node_id": "dn62NAUeyuf2RUc1gN89"
+ },
+ {
+  "label": "sfx_spell_sift",
+  "model_id": "eleven_text_to_sound_v3",
+  "takes": 2,
+  "batch": "B",
+  "model_parameters": {
+   "duration_seconds": 1.5,
+   "prompt_influence": 0.5,
+   "loop": false
+  },
+  "prompt": "Magic spell searching through pages: a soft quick riffle of many paper leaves fanned through the air, sorting, settling, with a faint glassy shimmer, soft and airy, no voice, no music",
+  "node_id": "nitx4Yplb41uNVLK5hIF"
+ },
+ {
+  "label": "sfx_spell_gather",
+  "model_id": "eleven_text_to_sound_v3",
+  "takes": 2,
+  "batch": "B",
+  "model_parameters": {
+   "duration_seconds": 1.5,
+   "prompt_influence": 0.5,
+   "loop": false
+  },
+  "prompt": "Magic spell drawing several books together: a soft swirling inward rush of air converging into one gentle settle, with a faint glassy shimmer, soft and airy, no voice, no music",
+  "node_id": "92fpI8N0gTp8mtlYGbCy"
+ },
+ {
+  "label": "sfx_spell_hoist",
+  "model_id": "eleven_text_to_sound_v3",
+  "takes": 2,
+  "batch": "B",
+  "model_parameters": {
+   "duration_seconds": 1.5,
+   "prompt_influence": 0.5,
+   "loop": false
+  },
+  "prompt": "Magic spell lifting something very heavy: a deep low rising swell of effort that lifts and holds, slow and strong, with a faint glassy shimmer, soft and airy, no voice, no music",
+  "node_id": "hU4HdDWrDgJNADe81g8U"
+ },
+ {
+  "label": "sfx_spell_levitate_cast",
+  "model_id": "eleven_text_to_sound_v3",
+  "takes": 2,
+  "batch": "B",
+  "model_parameters": {
+   "duration_seconds": 1.5,
+   "prompt_influence": 0.5,
+   "loop": false
+  },
+  "prompt": "Magic levitation spell cast: a soft low glassy hum swelling gently upward, lifting, with a light airy shimmer at the top, with a faint glassy shimmer, soft and airy, no voice, no music",
+  "node_id": "aJe3amAUWP3acOyRSSwB"
+ },
+ {
+  "label": "sfx_curse_flee_loop",
+  "model_id": "eleven_text_to_sound_v3",
+  "takes": 2,
+  "batch": "B",
+  "model_parameters": {
+   "duration_seconds": 4,
+   "prompt_influence": 0.5,
+   "loop": true
+  },
+  "prompt": "An old cursed leather book twitching and skittering restlessly in the hand, trying to get away: small rapid scrabbling of leather and fluttering paper edges, continuous, close, no voice",
+  "node_id": "pE8n4wIFskLR4CIezJi5"
+ },
+ {
+  "label": "sfx_curse_attract_loop",
+  "model_id": "eleven_text_to_sound_v3",
+  "takes": 2,
+  "batch": "B",
+  "model_parameters": {
+   "duration_seconds": 4,
+   "prompt_influence": 0.5,
+   "loop": true
+  },
+  "prompt": "A low steady magnetic pull from an old cursed book held in the hand: a soft deep warble drawing inward, faint leather straining forward, continuous, close, no voice",
+  "node_id": "NQ88yl0NEin3So6A2lPW"
+ },
+ {
+  "label": "sfx_curse_repel_loop",
+  "model_id": "eleven_text_to_sound_v3",
+  "takes": 2,
+  "batch": "B",
+  "model_parameters": {
+   "duration_seconds": 4,
+   "prompt_influence": 0.5,
+   "loop": true
+  },
+  "prompt": "A soft steady pushing pressure from an old cursed book held in the hand: a low airy throb pulsing outward against resistance, faint leather creaking, continuous, close, no voice",
+  "node_id": "scS4vJSQ65sZaB6BOmTK"
+ },
+ {
+  "label": "sfx_curse_heavy_loop",
+  "model_id": "eleven_text_to_sound_v3",
+  "takes": 2,
+  "batch": "B",
+  "model_parameters": {
+   "duration_seconds": 4,
+   "prompt_influence": 0.5,
+   "loop": true
+  },
+  "prompt": "A heavy old leather-bound book held in the hand groaning under its own sudden weight: deep slow creaks of strained binding and a low dull strain, continuous, close, no voice",
+  "node_id": "WPhvTq4zBj67hf07ojYo"
+ },
+ {
+  "label": "sfx_curse_whisper",
+  "model_id": "eleven_text_to_sound_v3",
+  "takes": 2,
+  "batch": "B",
+  "model_parameters": {
+   "duration_seconds": 4,
+   "prompt_influence": 0.5,
+   "loop": false
+  },
+  "prompt": "A soft breathy hush rising from an old book's pages: an airy whispering texture like breath drawn through paper, no words, no voice, no speech, close, quiet room",
+  "node_id": "kJ6bXbilTIoIBuNFX6Nc"
+ },
+ {
+  "label": "sfx_ui_menu_open",
+  "model_id": "eleven_text_to_sound_v3",
+  "takes": 2,
+  "batch": "B",
+  "model_parameters": {
+   "duration_seconds": 1,
+   "prompt_influence": 0.5,
+   "loop": false
+  },
+  "prompt": "A small brass medallion case opening: a soft precise brass click and a tiny bright ring of metal, close, clean",
+  "node_id": "H1qxbz8kzisAJhVsY8dR"
+ },
+ {
+  "label": "sfx_ui_menu_close",
+  "model_id": "eleven_text_to_sound_v3",
+  "takes": 2,
+  "batch": "B",
+  "model_parameters": {
+   "duration_seconds": 1,
+   "prompt_influence": 0.5,
+   "loop": false
+  },
+  "prompt": "A small brass medallion case snapping shut: a soft firm brass click, close, clean",
+  "node_id": "8xOzHBM4I4HCJkKnOXEG"
+ },
+ {
+  "label": "sfx_ui_pause",
+  "model_id": "eleven_text_to_sound_v3",
+  "takes": 2,
+  "batch": "B",
+  "model_parameters": {
+   "duration_seconds": 1,
+   "prompt_influence": 0.5,
+   "loop": false
+  },
+  "prompt": "A soft muted brass clock tick held still, then a gentle hush, like time stopping, close, clean",
+  "node_id": "WyQJ9lN2uMLyjxSaZbTY"
+ },
+ {
+  "label": "sfx_renown_gain",
+  "model_id": "eleven_text_to_sound_v3",
+  "takes": 2,
+  "batch": "B",
+  "model_parameters": {
+   "duration_seconds": 3,
+   "prompt_influence": 0.5,
+   "loop": false
+  },
+  "prompt": "A warm low bronze bell bloom with a soft swelling shimmer, gentle and proud, a single resonance slowly fading, no melody, no music",
+  "node_id": "uuAzESCVx8alOSTaeACO"
+ },
+ {
+  "label": "sfx_teja_refine",
+  "model_id": "eleven_text_to_sound_v3",
+  "takes": 2,
+  "batch": "B",
+  "model_parameters": {
+   "duration_seconds": 2,
+   "prompt_influence": 0.5,
+   "loop": false
+  },
+  "prompt": "A small bronze singing bowl rubbed into a pure tone that tightens and brightens as it is refined, a soft metallic shimmer, then fading, no music",
+  "node_id": "026MQWyhutZdjgdbKNSm"
+ },
+ {
+  "label": "sfx_spell_upgrade",
+  "model_id": "eleven_text_to_sound_v3",
+  "takes": 2,
+  "batch": "B",
+  "model_parameters": {
+   "duration_seconds": 2,
+   "prompt_influence": 0.5,
+   "loop": false
+  },
+  "prompt": "A spell growing stronger: a soft rising glassy shimmer that settles into one warm bright chime, with a faint glassy shimmer, soft and airy, no voice, no music",
+  "node_id": "cqjr8Z9eXZ5Ihs6GMeTO"
+ },
+ {
+  "label": "sfx_door_locked",
+  "model_id": "eleven_text_to_sound_v3",
+  "takes": 2,
+  "batch": "B",
+  "model_parameters": {
+   "duration_seconds": 1.2,
+   "prompt_influence": 0.5,
+   "loop": false
+  },
+  "prompt": "An old iron door handle tried and refusing: a heavy latch rattling and clunking against a locked bolt, the handle springing back, close, in a quiet stone room",
+  "node_id": "zlMflIodnFQem7qxWUpx"
+ },
+ {
+  "label": "sfx_cloth_quilt",
+  "model_id": "eleven_text_to_sound_v3",
+  "takes": 2,
+  "batch": "B",
+  "model_parameters": {
+   "duration_seconds": 1.2,
+   "prompt_influence": 0.5,
+   "loop": false
+  },
+  "prompt": "A heavy wool patchwork quilt lifted and smoothed flat over a bed: a soft thick rustle of cloth, close-mic, quiet room",
+  "node_id": "zpkKdMZnivWoxsZOp4di"
+ },
+ {
+  "label": "sfx_cloth_curtain",
+  "model_id": "eleven_text_to_sound_v3",
+  "takes": 2,
+  "batch": "B",
+  "model_parameters": {
+   "duration_seconds": 1.2,
+   "prompt_influence": 0.5,
+   "loop": false
+  },
+  "prompt": "Heavy velvet curtains drawn along a brass rail: brass rings sliding and the soft swish of thick velvet, close-mic, quiet room",
+  "node_id": "1ePvnN4j1Tmv0J0Fttqy"
+ },
+ {
+  "label": "sfx_shelve_slide",
+  "model_id": "eleven_text_to_sound_v3",
+  "takes": 3,
+  "batch": "S",
+  "model_parameters": {
+   "duration_seconds": 1.5,
+   "prompt_influence": 0.5,
+   "loop": false
+  },
+  "prompt": "A leather-bound book slid along a wooden library shelf into its gap: a smooth soft slide of leather over wood, then settling gently against its neighbours with a soft muted touch, close, quiet library",
+  "node_id": "8gbupg04sEloxnJ7FcqY"
+ },
+ {
+  "label": "amb_counting_house_ruined_winter",
+  "model_id": "eleven_text_to_sound_v3",
+  "takes": 1,
+  "batch": "T",
+  "model_parameters": {
+   "duration_seconds": 30,
+   "prompt_influence": 0.4,
+   "loop": true
+  },
+  "prompt": "Room tone of a vast two-storey counting house of slanted wooden clerks' desks round a great brass beam scale, left in disorder, heard from the middle: wide, airy and spacious with a long soft wooden reverb, a draught riffling splayed ledger pages far off, the tipped scale beam creaking slowly as it sways, winter outside: bitter wind gusting at the high windows, frost ticking on cold glass, a hard cold stillness.",
+  "node_id": "9sYEMgZcLwmXCNa3Svl0"
+ },
+ {
+  "label": "amb_counting_house_restored_winter",
+  "model_id": "eleven_text_to_sound_v3",
+  "takes": 1,
+  "batch": "T",
+  "model_parameters": {
+   "duration_seconds": 30,
+   "prompt_influence": 0.4,
+   "loop": true
+  },
+  "prompt": "Room tone of a vast two-storey counting house of slanted wooden clerks' desks round a great brass beam scale, kept and tended, heard from the middle: wide, airy and spacious with a long soft wooden reverb, calm and still, the great scale hanging level and silent, a clock ticking softly far off, winter outside: a muffled wind far off beyond thick walls, frost on the windows, a small iron stove ticking and crackling warmly far off.",
+  "node_id": "v3YS2d2hwy9faUrdlY8M"
+ },
+ {
+  "label": "amb_counting_house_ruined_spring",
+  "model_id": "eleven_text_to_sound_v3",
+  "takes": 1,
+  "batch": "T",
+  "model_parameters": {
+   "duration_seconds": 30,
+   "prompt_influence": 0.4,
+   "loop": true
+  },
+  "prompt": "Room tone of a vast two-storey counting house of slanted wooden clerks' desks round a great brass beam scale, left in disorder, heard from the middle: wide, airy and spacious with a long soft wooden reverb, a draught riffling splayed ledger pages far off, the tipped scale beam creaking slowly as it sways, spring outside: soft rain pattering on the high windows, thaw water dripping somewhere far off.",
+  "node_id": "KEr0DiHFtGSRF2WxInb7"
+ },
+ {
+  "label": "amb_counting_house_restored_spring",
+  "model_id": "eleven_text_to_sound_v3",
+  "takes": 1,
+  "batch": "T",
+  "model_parameters": {
+   "duration_seconds": 30,
+   "prompt_influence": 0.4,
+   "loop": true
+  },
+  "prompt": "Room tone of a vast two-storey counting house of slanted wooden clerks' desks round a great brass beam scale, kept and tended, heard from the middle: wide, airy and spacious with a long soft wooden reverb, calm and still, the great scale hanging level and silent, a clock ticking softly far off, spring outside: a gentle rain on the tall windows, a slow drip far off, fresh calm air.",
+  "node_id": "nxBr9r1s6rnVqSGfPOlz"
+ },
+ {
+  "label": "amb_counting_house_ruined_summer",
+  "model_id": "eleven_text_to_sound_v3",
+  "takes": 1,
+  "batch": "T",
+  "model_parameters": {
+   "duration_seconds": 30,
+   "prompt_influence": 0.4,
+   "loop": true
+  },
+  "prompt": "Room tone of a vast two-storey counting house of slanted wooden clerks' desks round a great brass beam scale, left in disorder, heard from the middle: wide, airy and spacious with a long soft wooden reverb, a draught riffling splayed ledger pages far off, the tipped scale beam creaking slowly as it sways, summer: warm drowsy stillness, a fly buzzing at a window far off, old timbers ticking in the heat.",
+  "node_id": "MSud96wu7qKR8r4L8xuQ"
+ },
+ {
+  "label": "amb_counting_house_restored_summer",
+  "model_id": "eleven_text_to_sound_v3",
+  "takes": 1,
+  "batch": "T",
+  "model_parameters": {
+   "duration_seconds": 30,
+   "prompt_influence": 0.4,
+   "loop": true
+  },
+  "prompt": "Room tone of a vast two-storey counting house of slanted wooden clerks' desks round a great brass beam scale, kept and tended, heard from the middle: wide, airy and spacious with a long soft wooden reverb, calm and still, the great scale hanging level and silent, a clock ticking softly far off, summer: warm drowsy stillness, the windows open to soft warm air, a fly far off, no fire.",
+  "node_id": "DOz3w7Rs24d0NUflZVmk"
+ },
+ {
+  "label": "amb_hearth_hall_ruined_winter",
+  "model_id": "eleven_text_to_sound_v3",
+  "takes": 1,
+  "batch": "T",
+  "model_parameters": {
+   "duration_seconds": 30,
+   "prompt_influence": 0.4,
+   "loop": true
+  },
+  "prompt": "Room tone of a vast stone great hall round one huge cold hearth, a long bare table down the middle, left in disorder, heard from the middle: wide, airy and spacious with a long soft stone reverb, ash stirring in the empty hearth, a chair creaking somewhere distant, winter outside: bitter wind gusting at the high windows, frost ticking on cold glass, a hard cold stillness.",
+  "node_id": "AjNlXF1Y50jUbbQ8Pdcp"
+ },
+ {
+  "label": "amb_hearth_hall_restored_winter",
+  "model_id": "eleven_text_to_sound_v3",
+  "takes": 1,
+  "batch": "T",
+  "model_parameters": {
+   "duration_seconds": 30,
+   "prompt_influence": 0.4,
+   "loop": true
+  },
+  "prompt": "Room tone of a vast stone great hall round one huge hearth, a long festival table down the middle, kept and tended, heard from the middle: wide, airy and spacious with a long soft stone reverb, winter outside: a muffled wind far off beyond thick walls, frost on the windows, a big log fire roaring warmly in the hearth across the hall.",
+  "node_id": "PTQ9sFKDIRse090kDDIi"
+ },
+ {
+  "label": "amb_hearth_hall_ruined_spring",
+  "model_id": "eleven_text_to_sound_v3",
+  "takes": 1,
+  "batch": "T",
+  "model_parameters": {
+   "duration_seconds": 30,
+   "prompt_influence": 0.4,
+   "loop": true
+  },
+  "prompt": "Room tone of a vast stone great hall round one huge cold hearth, a long bare table down the middle, left in disorder, heard from the middle: wide, airy and spacious with a long soft stone reverb, ash stirring in the empty hearth, a chair creaking somewhere distant, spring outside: soft rain pattering on the high windows, thaw water dripping somewhere far off.",
+  "node_id": "rf3DWnVcHViei898DNCT"
+ },
+ {
+  "label": "amb_hearth_hall_restored_spring",
+  "model_id": "eleven_text_to_sound_v3",
+  "takes": 1,
+  "batch": "T",
+  "model_parameters": {
+   "duration_seconds": 30,
+   "prompt_influence": 0.4,
+   "loop": true
+  },
+  "prompt": "Room tone of a vast stone great hall round one huge hearth, a long festival table down the middle, kept and tended, heard from the middle: wide, airy and spacious with a long soft stone reverb, spring outside: a gentle rain on the tall windows, a slow drip far off, fresh calm air.",
+  "node_id": "Mj8F4LFVN1fpLQop5bPg"
+ },
+ {
+  "label": "amb_hearth_hall_ruined_summer",
+  "model_id": "eleven_text_to_sound_v3",
+  "takes": 1,
+  "batch": "T",
+  "model_parameters": {
+   "duration_seconds": 30,
+   "prompt_influence": 0.4,
+   "loop": true
+  },
+  "prompt": "Room tone of a vast stone great hall round one huge cold hearth, a long bare table down the middle, left in disorder, heard from the middle: wide, airy and spacious with a long soft stone reverb, ash stirring in the empty hearth, a chair creaking somewhere distant, summer: warm drowsy stillness, a fly buzzing at a window far off, old timbers ticking in the heat.",
+  "node_id": "fXCvAUnwxLCT698zH0zV"
+ },
+ {
+  "label": "amb_hearth_hall_restored_summer",
+  "model_id": "eleven_text_to_sound_v3",
+  "takes": 1,
+  "batch": "T",
+  "model_parameters": {
+   "duration_seconds": 30,
+   "prompt_influence": 0.4,
+   "loop": true
+  },
+  "prompt": "Room tone of a vast stone great hall round one huge hearth, a long festival table down the middle, kept and tended, heard from the middle: wide, airy and spacious with a long soft stone reverb, summer: warm drowsy stillness, the windows open to soft warm air, a fly far off, the hearth banked low, embers glowing and ticking softly.",
+  "node_id": "eMnildfdj96hY6sz30AB"
+ },
+ {
+  "label": "amb_lens_room_ruined_winter",
+  "model_id": "eleven_text_to_sound_v3",
+  "takes": 1,
+  "batch": "T",
+  "model_parameters": {
+   "duration_seconds": 30,
+   "prompt_influence": 0.4,
+   "loop": true
+  },
+  "prompt": "Room tone of a large high lens-grinder's workshop with a long wooden grinding bench under a tall north window, left in disorder, heard from the middle: spacious and airy with a soft wooden reverb, a cracked glass lens tinkling once far off as the bench settles, winter outside: bitter wind gusting at the high windows, frost ticking on cold glass, a hard cold stillness.",
+  "node_id": "yUcJWmZoHdi9nZM9R4Pq"
+ },
+ {
+  "label": "amb_lens_room_restored_winter",
+  "model_id": "eleven_text_to_sound_v3",
+  "takes": 1,
+  "batch": "T",
+  "model_parameters": {
+   "duration_seconds": 30,
+   "prompt_influence": 0.4,
+   "loop": true
+  },
+  "prompt": "Room tone of a large high lens-grinder's workshop with a long wooden grinding bench under a tall north window, kept and tended, heard from the middle: spacious and airy with a soft wooden reverb, calm and very still, the soft slow circular hiss of a polishing lap far off, winter outside: a muffled wind far off beyond thick walls, frost on the windows, a small brazier crackling quietly by the bench.",
+  "node_id": "ulfJH8WkMkfR2NyL4eQN"
+ },
+ {
+  "label": "amb_lens_room_ruined_spring",
+  "model_id": "eleven_text_to_sound_v3",
+  "takes": 1,
+  "batch": "T",
+  "model_parameters": {
+   "duration_seconds": 30,
+   "prompt_influence": 0.4,
+   "loop": true
+  },
+  "prompt": "Room tone of a large high lens-grinder's workshop with a long wooden grinding bench under a tall north window, left in disorder, heard from the middle: spacious and airy with a soft wooden reverb, a cracked glass lens tinkling once far off as the bench settles, spring outside: soft rain pattering on the high windows, thaw water dripping somewhere far off.",
+  "node_id": "5T6q6GFLDgOsatJ5s7j5"
+ },
+ {
+  "label": "amb_lens_room_restored_spring",
+  "model_id": "eleven_text_to_sound_v3",
+  "takes": 1,
+  "batch": "T",
+  "model_parameters": {
+   "duration_seconds": 30,
+   "prompt_influence": 0.4,
+   "loop": true
+  },
+  "prompt": "Room tone of a large high lens-grinder's workshop with a long wooden grinding bench under a tall north window, kept and tended, heard from the middle: spacious and airy with a soft wooden reverb, calm and very still, the soft slow circular hiss of a polishing lap far off, spring outside: a gentle rain on the tall windows, a slow drip far off, fresh calm air.",
+  "node_id": "LjOdeYjMMN05L8pZQWG3"
+ },
+ {
+  "label": "amb_lens_room_ruined_summer",
+  "model_id": "eleven_text_to_sound_v3",
+  "takes": 1,
+  "batch": "T",
+  "model_parameters": {
+   "duration_seconds": 30,
+   "prompt_influence": 0.4,
+   "loop": true
+  },
+  "prompt": "Room tone of a large high lens-grinder's workshop with a long wooden grinding bench under a tall north window, left in disorder, heard from the middle: spacious and airy with a soft wooden reverb, a cracked glass lens tinkling once far off as the bench settles, summer: warm drowsy stillness, a fly buzzing at a window far off, old timbers ticking in the heat.",
+  "node_id": "EJuppvksyzpYgvyMC5MI"
+ },
+ {
+  "label": "amb_lens_room_restored_summer",
+  "model_id": "eleven_text_to_sound_v3",
+  "takes": 1,
+  "batch": "T",
+  "model_parameters": {
+   "duration_seconds": 30,
+   "prompt_influence": 0.4,
+   "loop": true
+  },
+  "prompt": "Room tone of a large high lens-grinder's workshop with a long wooden grinding bench under a tall north window, kept and tended, heard from the middle: spacious and airy with a soft wooden reverb, calm and very still, the soft slow circular hiss of a polishing lap far off, summer: warm drowsy stillness, the windows open to soft warm air, a fly far off, no fire.",
+  "node_id": "C8hRqMCiKoMXN0922fly"
+ },
+ {
+  "label": "amb_automaton_workshop_ruined_winter",
+  "model_id": "eleven_text_to_sound_v3",
+  "takes": 1,
+  "batch": "T",
+  "model_parameters": {
+   "duration_seconds": 30,
+   "prompt_influence": 0.4,
+   "loop": true
+  },
+  "prompt": "Room tone of a vast two-storey clockmaker's workshop with a gear gallery overhead and a wall of stopped clocks, left in disorder, heard from the middle: wide, airy and spacious with a soft wooden reverb, almost silent, a loose spring buzzing faintly far off as the floor settles, winter outside: bitter wind gusting at the high windows, frost ticking on cold glass, a hard cold stillness.",
+  "node_id": "zHcUoMd3gkFejR9d2lOC"
+ },
+ {
+  "label": "amb_automaton_workshop_restored_winter",
+  "model_id": "eleven_text_to_sound_v3",
+  "takes": 1,
+  "batch": "T",
+  "model_parameters": {
+   "duration_seconds": 30,
+   "prompt_influence": 0.4,
+   "loop": true
+  },
+  "prompt": "Room tone of a vast two-storey clockmaker's workshop with a gear gallery overhead and a wall of twelve clocks, kept and tended, heard from the middle: wide, airy and spacious with a soft wooden reverb, the twelve clocks ticking softly together across the room, each at its own pace, winter outside: a muffled wind far off beyond thick walls, frost on the windows, a small iron stove ticking and crackling warmly far off.",
+  "node_id": "IoPOD80i8sbWFroWoYjj"
+ },
+ {
+  "label": "amb_automaton_workshop_ruined_spring",
+  "model_id": "eleven_text_to_sound_v3",
+  "takes": 1,
+  "batch": "T",
+  "model_parameters": {
+   "duration_seconds": 30,
+   "prompt_influence": 0.4,
+   "loop": true
+  },
+  "prompt": "Room tone of a vast two-storey clockmaker's workshop with a gear gallery overhead and a wall of stopped clocks, left in disorder, heard from the middle: wide, airy and spacious with a soft wooden reverb, almost silent, a loose spring buzzing faintly far off as the floor settles, spring outside: soft rain pattering on the high windows, thaw water dripping somewhere far off.",
+  "node_id": "3ulhQZdx10SOTpw4Wtub"
+ },
+ {
+  "label": "amb_automaton_workshop_restored_spring",
+  "model_id": "eleven_text_to_sound_v3",
+  "takes": 1,
+  "batch": "T",
+  "model_parameters": {
+   "duration_seconds": 30,
+   "prompt_influence": 0.4,
+   "loop": true
+  },
+  "prompt": "Room tone of a vast two-storey clockmaker's workshop with a gear gallery overhead and a wall of twelve clocks, kept and tended, heard from the middle: wide, airy and spacious with a soft wooden reverb, the twelve clocks ticking softly together across the room, each at its own pace, spring outside: a gentle rain on the tall windows, a slow drip far off, fresh calm air.",
+  "node_id": "MoLITKn1N2xo9IOFeThD"
+ },
+ {
+  "label": "amb_automaton_workshop_ruined_summer",
+  "model_id": "eleven_text_to_sound_v3",
+  "takes": 1,
+  "batch": "T",
+  "model_parameters": {
+   "duration_seconds": 30,
+   "prompt_influence": 0.4,
+   "loop": true
+  },
+  "prompt": "Room tone of a vast two-storey clockmaker's workshop with a gear gallery overhead and a wall of stopped clocks, left in disorder, heard from the middle: wide, airy and spacious with a soft wooden reverb, almost silent, a loose spring buzzing faintly far off as the floor settles, summer: warm drowsy stillness, a fly buzzing at a window far off, old timbers ticking in the heat.",
+  "node_id": "9WUE5q20rJjeDEB60cLJ"
+ },
+ {
+  "label": "amb_automaton_workshop_restored_summer",
+  "model_id": "eleven_text_to_sound_v3",
+  "takes": 1,
+  "batch": "T",
+  "model_parameters": {
+   "duration_seconds": 30,
+   "prompt_influence": 0.4,
+   "loop": true
+  },
+  "prompt": "Room tone of a vast two-storey clockmaker's workshop with a gear gallery overhead and a wall of twelve clocks, kept and tended, heard from the middle: wide, airy and spacious with a soft wooden reverb, the twelve clocks ticking softly together across the room, each at its own pace, summer: warm drowsy stillness, the windows open to soft warm air, a fly far off, no fire.",
+  "node_id": "Zaxb8hSL4JZaoZjzW3mh"
+ },
+ {
+  "label": "amb_chapel_of_rites_ruined_winter",
+  "model_id": "eleven_text_to_sound_v3",
+  "takes": 1,
+  "batch": "T",
+  "model_parameters": {
+   "duration_seconds": 30,
+   "prompt_influence": 0.4,
+   "loop": true
+  },
+  "prompt": "Room tone of a vast high stone nave lined with tall bookshelves and side alcoves, left in disorder, heard from the middle: wide, airy and spacious with a long stone reverb, a snapped candle rolling on stone far off, winter outside: bitter wind gusting at the high windows, frost ticking on cold glass, a hard cold stillness, no voices, no bells, no music.",
+  "node_id": "sMKSFe0Asl9O8P98LGXt"
+ },
+ {
+  "label": "amb_chapel_of_rites_restored_winter",
+  "model_id": "eleven_text_to_sound_v3",
+  "takes": 1,
+  "batch": "T",
+  "model_parameters": {
+   "duration_seconds": 30,
+   "prompt_influence": 0.4,
+   "loop": true
+  },
+  "prompt": "Room tone of a vast high stone nave lined with tall bookshelves and side alcoves, kept and tended, heard from the middle: wide, airy and spacious with a long stone reverb, deep calm quiet, many small candle flames fluttering softly, winter outside: a muffled wind far off beyond thick walls, frost on the windows, no voices, no bells, no music.",
+  "node_id": "3Hu99DdM0RvkibV0ADqd"
+ },
+ {
+  "label": "amb_chapel_of_rites_ruined_spring",
+  "model_id": "eleven_text_to_sound_v3",
+  "takes": 1,
+  "batch": "T",
+  "model_parameters": {
+   "duration_seconds": 30,
+   "prompt_influence": 0.4,
+   "loop": true
+  },
+  "prompt": "Room tone of a vast high stone nave lined with tall bookshelves and side alcoves, left in disorder, heard from the middle: wide, airy and spacious with a long stone reverb, a snapped candle rolling on stone far off, spring outside: soft rain pattering on the high windows, thaw water dripping somewhere far off, no voices, no bells, no music.",
+  "node_id": "5RBrHVnO7P8hB7XmrPtd"
+ },
+ {
+  "label": "amb_chapel_of_rites_restored_spring",
+  "model_id": "eleven_text_to_sound_v3",
+  "takes": 1,
+  "batch": "T",
+  "model_parameters": {
+   "duration_seconds": 30,
+   "prompt_influence": 0.4,
+   "loop": true
+  },
+  "prompt": "Room tone of a vast high stone nave lined with tall bookshelves and side alcoves, kept and tended, heard from the middle: wide, airy and spacious with a long stone reverb, deep calm quiet, many small candle flames fluttering softly, spring outside: a gentle rain on the tall windows, a slow drip far off, fresh calm air, no voices, no bells, no music.",
+  "node_id": "CTV7xE3BbMiBXytklzCw"
+ },
+ {
+  "label": "amb_chapel_of_rites_ruined_summer",
+  "model_id": "eleven_text_to_sound_v3",
+  "takes": 1,
+  "batch": "T",
+  "model_parameters": {
+   "duration_seconds": 30,
+   "prompt_influence": 0.4,
+   "loop": true
+  },
+  "prompt": "Room tone of a vast high stone nave lined with tall bookshelves and side alcoves, left in disorder, heard from the middle: wide, airy and spacious with a long stone reverb, a snapped candle rolling on stone far off, summer: warm drowsy stillness, a fly buzzing at a window far off, old timbers ticking in the heat, no voices, no bells, no music.",
+  "node_id": "8UlKvoQSqKZLaZ0MpsL8"
+ },
+ {
+  "label": "amb_chapel_of_rites_restored_summer",
+  "model_id": "eleven_text_to_sound_v3",
+  "takes": 1,
+  "batch": "T",
+  "model_parameters": {
+   "duration_seconds": 30,
+   "prompt_influence": 0.4,
+   "loop": true
+  },
+  "prompt": "Room tone of a vast high stone nave lined with tall bookshelves and side alcoves, kept and tended, heard from the middle: wide, airy and spacious with a long stone reverb, deep calm quiet, many small candle flames fluttering softly, summer: warm drowsy stillness, the windows open to soft warm air, a fly far off, no voices, no bells, no music.",
+  "node_id": "PJAGzLM1gTiEo6mhYLw2"
+ }
+]

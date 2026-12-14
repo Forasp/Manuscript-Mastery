@@ -1,0 +1,76 @@
+schema: 2
+id: the-engine-house-book-1
+kind: book
+status: draft
+title: "The Engine-House Book: Instructions to the Tenders of the Engine, with the Superintendent’s Remarks, Part I"
+spine: "ENGINE HOUSE"
+author: "Mr Gideon Tewsley, Superintendent of the Engine-House, Chancery Lane"
+date: { year: 1852, display: "London, 1852" }
+
+stratum: 2
+divergence: { year: 1834, point: "The great calculating engine is finished in 1834, and within a generation disputes are put to it for settlement." }
+class: 6
+division: 65
+mark: TEW
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [20, 13, 1.2]
+  mass_kg: 0.25
+  binding: "a slim octavo in boards covered with smoke-grey cloth, a brass eyelet punched through the head of both boards for hanging on a nail in the engine-house, the leaves of a thick paper gone soft with handling and spotted with oil; ENGINE HOUSE in black on the spine, and the volume numeral (1.1 to 1.19) in arabic on a small plate at the head of the spine"
+  cover: "A thin book in smoke-grey cloth, rubbed pale at the corners and dark along the fore-edge where oily thumbs have opened it. A brass eyelet is set through the top of the front board, its rim worn bright, with a faint grey shadow beneath it where the book has hung against a whitewashed wall. Printed small in black on the front: INSTRUCTIONS TO THE TENDERS. 1852."
+  condition: worn
+  colour: "smoke grey"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-engine-house-book, index: 1, of: 3 }
+room: automaton-workshop
+tells: [imprint-wrong]
+
+text: |
+  *Instructions to the Tenders of the Engine, issued by the Superintendent of the Engine-House, Chancery Lane, the Engine being in its eighteenth year of service. To hang on the nail by the frame-room door, and to be read by every tender on his first morning, and again whenever he is found doing otherwise. 1852.*
+
+  For seventeen years the rules of this house were carried in the heads of the men who built the Engine, and in mine. Heads grow old and retire to Kent. I have therefore written the rules down. Each has my remarks under it. The remarks are not rules. They are the reasons, which a tender who is to be trusted ought to know.
+
+  Rule the first. The Engine is some thousands of parts of brass and steel, set in columns on a frame of iron. A tender touches it to clean it, to oil it, and on the Superintendent’s word, and at no other time. He does not lean on it, point at it, or show it to anybody. *Visitors are shown the Engine from the gallery, by the attendants, who have a book of their own.*
+
+  Of the establishment. The house keeps four tenders, a stove-man, a boy for the errands and a clerk of the petitions, besides myself. The tenders go on at eight in the morning in two parties, and the second party is relieved at six at night. No tender is kept past his hour, since a tired man is the likeliest to lean.
+
+  ---
+
+  Rule the second. The brass is cleaned with a dry chamois, and the teeth of the figure-wheels with a soft brush of badger hair, and with nothing else: no emery, no rottenstone, and nothing sold in a tin as polish. *Polish takes off metal. A part that loses a hair of brass every Saturday for eighteen years is a part we have had to make again. We have made several. I should like to make no more.*
+
+  Of the chamois. The cloths are kept in the press in the stove-room, counted out in the morning and counted in at night. A tender who is one short is not scolded, but asked where he last had it. It has twice been found inside the frame, which is a great deal worse than being lost.
+
+  Rule the third. The Engine is oiled only with the house’s own oil, from the locked cupboard in the stove-room, and only after the pan has stood an hour on the stove there, so that the oil is as warm as a hand. *Cold oil is thick. It sits on a pivot like a hat on a post, and does nothing.*
+
+  Rule the fourth. One drop to a pivot, laid on with the oiling-pin, and the pin wiped after. *A tender who gives two drops is generous. The second drop gathers the dust of London, and the dust of London, mixed with oil, makes a paste that would grind down a cannon. I have scraped it out of the second column with a quill, and it took a week.*
+
+  Of the oiling-pin. The pin is of boxwood, filed to a point by the tender who is to use it, and is his own as long as he serves in the house. A tender who borrows another’s pin is thought a poor sort, and I think so too. A pin takes the shape of the hand that has used it, and the pivot learns the pin.
+
+  ---
+
+  Rule the fifth. The heat of the frame-room is kept at sixty degrees, summer and winter, by the stoves at either end and the thermometer by the door, and the doors are kept shut. *Brass grows in the warm and shrinks in the cold, and a column warm on one side does not sit square. The petitioners in the waiting-room are kept warm for their comfort, the Engine for its accuracy, and the tenders by good luck.*
+
+  Of the thermometer. It is read at six, at noon and at six, and the figure is written in the house-book in ink. A figure written in pencil is a figure that may be rubbed out. I do not say that any tender would; I say that pencil is for sums.
+
+  Rule the sixth. Only the Superintendent sets the figure-wheels, opens the frame, or couples and uncouples the drive. *This is not because I do not trust you. It is because when anything goes amiss I wish to know at once whom to blame, and I prefer it to be me.*
+
+  Of the gallery. It runs along the north wall behind a screen of plate glass, and a visitor in it sees the Engine and nothing of the tenders but their backs. Tenders do not turn round, wave, nod or speak to the glass. A tender once nodded to a bishop, and the story of it went round the Inns of Court for a month.
+
+  Rule the seventh. No tender comes into the frame-room from the yard without changing his boots for the felt shoes on the rack. *The yard is grit. The drive-engine in the yard and its stokers are Mr Askew’s, and are another book.*
+
+  Of the felt shoes. They are kept on the rack by size, and there are nine pairs for seven men. The clerk of the petitions, who never enters the frame-room, has a pair of his own, and I have not been able to learn why. I have decided to let them be.
+
+  ---
+
+  Rule the eighth. No food is taken in the frame-room. Tea is at four, in the tenders’ room, where there is a table for it. *A crumb in a column is a small thing. So is a stone in a boot, and I have seen a strong man sit down in Holborn to get one out.*
+
+  Rule the ninth. No tender shall breathe on the brass to polish it. The breath is wet, and the Engine is brass in thousands of small parts, each of which minds damp. Polish with the chamois dry. *Mr Mottram, who has breathed on brass for thirty years, will find this hard, and is to be helped.*
+
+  Of Saturday. On Saturday the Engine is cleaned from the top of the first column to the foot of the last, and each tender takes a column and keeps it for the year, so that he knows it as a gardener knows his beds. I change them over every Lady Day. The work does not want it. A tender who has had one column too long begins to think it his.
+
+  These rules will be revised, I hope not soon. Read them standing; they are short. If a rule is found to be wrong, tell me, and not the Engine, which has no use for being told. Then hang the book back on its nail. It is the only thing in the Engine-House that anybody may hang on anything.

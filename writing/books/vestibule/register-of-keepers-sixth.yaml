@@ -1,0 +1,43 @@
+schema: 2
+id: register-of-keepers-sixth
+kind: book
+status: checked
+review: [javanese-reader]
+title: "Register of Keepers, Volume the Sixth"
+spine: "REGISTER · VI"
+author: "The Sixth Keeper (Ki Jaladri)"
+date: { year: null, display: "kept in the Margin; the Sixth Keeping" }
+
+stratum: 0
+class: 0
+division: 3
+mark: REG
+form: c
+
+language: javanese
+physical:
+  dimensions_cm: [9, 48, 10]
+  mass_kg: 0.8
+  binding: "a bundle of incised palm leaves strung on a red cord between two carved wooden end-boards, laid in a teak case with a sliding lid; a tiny open hand, the house watermark, is incised at the end of every leaf"
+  cover: "A long, narrow teak box with a sliding lid, oiled to a deep honey brown. At one end of the lid a small five-petalled flower is carved. Inside lies a stack of narrow pale palm leaves, their edges darkened by the soot rubbed into the incised script, strung on a faded red cord between two carved boards. A later paper label on the end of the box: REGISTER · VI."
+  condition: sound
+  colour: "honey-brown teak"
+
+length: fragment
+yield: { read: 1, shelve: 1 }
+puzzles: [vestibule.register-gap]
+set: { id: keepers-registers, index: 6, of: 11 }
+room: vestibule
+whole: true
+tells: [imprint-checks]
+
+text: |
+  Entered this first day of my Keeping, in the hand of the Keeper, that the house may know who tends it.
+
+  Ki Jaladri, a minor poet of the court at Surakarta, who wrote verses for weddings and was not asked for more.
+
+  The house has a light no one has named. When a book is read and set in its place, the room grows warmer by one candle. My predecessors, more than the case holds registers for, called it nothing.
+
+  My learning offered me a great word, the word for what descends upon the chosen. I put it down again. A keeper spends this light every day, on doors and wicks and small mendings. A keeper may not spend what was given to prophets.
+
+  I chose a humbler word, one a lamp-maker could say without shame: {lore}. It means the glow of a thing understood. That is enough.

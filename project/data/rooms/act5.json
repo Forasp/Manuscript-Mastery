@@ -1,0 +1,433 @@
+{
+  "room_rules": [
+    {
+      "id": "returns",
+      "name": "The Returns",
+      "roles": [
+        "story"
+      ],
+      "unlock": {
+        "flag": "returns-open"
+      },
+      "unlock_text": "A long, bare room of pale boards, and almost nothing in it."
+    },
+    {
+      "id": "lodestone-stack",
+      "name": "The Lodestone Stack",
+      "roles": [
+        "forbidden"
+      ],
+      "unlock": {
+        "flag": "filings-door"
+      },
+      "unlock_text": "Iron plates, a hum like a held breath, and a needle turning slowly on a compass floor."
+    },
+    {
+      "id": "flett-shelves",
+      "name": "Flett's Shelves",
+      "roles": [
+        "story"
+      ],
+      "unlock": {
+        "all": [
+          {
+            "flag": "clue:C-26"
+          },
+          {
+            "library": 80
+          }
+        ]
+      },
+      "unlock_text": "A round room like a lamp-room made enormous, the shelves climbing the wall by year."
+    },
+    {
+      "id": "own-timeline-wing",
+      "name": "Your Timeline's Wing",
+      "roles": [
+        "catalogue"
+      ],
+      "unlock": {
+        "flag": "ending-reached"
+      },
+      "unlock_text": "The outer doors give onto a long gallery: your own timeline's shelves, the last of the turn."
+    }
+  ],
+  "items": [
+    {
+      "id": "returns.chair-item",
+      "kind": "chair",
+      "name": "The Chair",
+      "weight": 6,
+      "bulky": true,
+      "text": "A single plain chair, on its side. It was set facing the slot."
+    },
+    {
+      "id": "returns.teapot",
+      "kind": "tea",
+      "name": "A Brown Teapot",
+      "weight": 0.6,
+      "text": "A brown teapot, cold. It goes on the tray."
+    },
+    {
+      "id": "returns.mug",
+      "kind": "tea",
+      "name": "An Enamel Mug",
+      "weight": 0.3,
+      "text": "An enamel mug, chipped at the rim."
+    },
+    {
+      "id": "returns.cup",
+      "kind": "tea",
+      "name": "A Clean Cup",
+      "weight": 0.2,
+      "text": "A clean cup. Nobody has drunk from it."
+    }
+  ],
+  "uses": [
+    {
+      "id": "open:vestibule-returns",
+      "needs": {
+        "all": [
+          {
+            "flag": "returns-open"
+          },
+          {
+            "library": 75
+          }
+        ]
+      },
+      "refuse": "The door in the drop wall has been sealed since the night. In its face, a slot the size of a register."
+    },
+    {
+      "id": "returns.slot-flap",
+      "refuse": "The flap won't give."
+    },
+    {
+      "id": "open:tablets-lodestone",
+      "needs": {
+        "all": [
+          {
+            "knows": "quell"
+          },
+          {
+            "library": 60
+          }
+        ]
+      },
+      "refuse": "Iron filings on bare plaster, drawn in the outline of a door. It is a wall: it opens to one who can Quell what is behind it.",
+      "text": "You say the stilling word to the wall, and the filings run aside along the outline.",
+      "effects": [
+        {
+          "flag": "filings-door"
+        }
+      ]
+    },
+    {
+      "id": "returns.lay-last-page",
+      "needs": {
+        "all": [
+          {
+            "slot": "returns.ledger-stand",
+            "is": "correct"
+          },
+          {
+            "read": "the-ledger-of-returns"
+          }
+        ]
+      },
+      "refuse": "The ledger is not on its stand, or you have not read it.",
+      "text": "You write the Commonplace Book's last page out in green, to Flett, and lay it in the ledger at the open page.",
+      "effects": [
+        {
+          "flag": "laid-last-page"
+        },
+        {
+          "end_run": "write-back"
+        }
+      ]
+    },
+    {
+      "id": "returns.lay-whole-book",
+      "needs": {
+        "all": [
+          {
+            "slot": "returns.ledger-stand",
+            "is": "correct"
+          },
+          {
+            "puzzle": "returns.offer-turn-together"
+          }
+        ]
+      },
+      "refuse": "Not now.",
+      "text": "You lay the whole Commonplace Book in the ledger, beside Flett's entry.",
+      "effects": [
+        {
+          "flag": "laid-whole-book"
+        },
+        {
+          "end_run": "turn-together"
+        }
+      ]
+    }
+  ],
+  "puzzles": [
+    {
+      "id": "returns.register-lock",
+      "hints": [
+        "returns:register-lock"
+      ],
+      "tier": "explicit",
+      "room": "returns",
+      "prompt_object": "Drop-Wall Door",
+      "prompt": "A door in the drop wall, sealed since the night. In its face, a slot the size of a register.",
+      "solved_text": "The latch gives, and the counterweight swings the door in. In its edge the drum shows, brass, let forward one tooth. The door keeps the register.",
+      "when": {
+        "all": [
+          {
+            "slot": "returns.door-slot",
+            "is": "correct"
+          },
+          {
+            "run": "vestibule.registers",
+            "is": "complete"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "flag": "returns-open"
+        },
+        {
+          "grant": {
+            "pamor": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "returns.write-back",
+      "hints": [
+        "returns:write-back"
+      ],
+      "tier": "explicit",
+      "room": "returns",
+      "prompt_object": "The Ledger Stand",
+      "prompt": "A ledger of returns on its stand by the slot. Flett read every page of it, every year.",
+      "solved_text": "Write back. The page lies in the ledger, in green; Flett will read it next turn. The outer doors stand open.",
+      "when": {
+        "flag": "laid-last-page"
+      },
+      "effects": [
+        {
+          "flag": "wrote-back"
+        }
+      ]
+    },
+    {
+      "id": "returns.hold-the-wheel",
+      "hints": [
+        "returns:hold-the-rite"
+      ],
+      "tier": "hinted",
+      "room": "returns",
+      "prompt_object": "Chair Facing the Slot",
+      "prompt": "Flett's card on the chair: a moment held once, for one moment, at the slot, finger and thumb on the page.",
+      "solved_text": "For one moment both turns stand at the same page. Footsteps that are not yours; tea poured into the clean cup. Then you let go.",
+      "when": {
+        "slot": "The Slot's Lip",
+        "is": "correct"
+      },
+      "effects": [
+        {
+          "activate": "Oh. There you are. (pencil)"
+        },
+        {
+          "activate": "The Clean Cup, Poured"
+        },
+        {
+          "flag": "wheel-held"
+        },
+        {
+          "end_run": "hold-the-wheel"
+        }
+      ],
+      "again": [
+        {
+          "end_run": "hold-the-wheel"
+        }
+      ]
+    },
+    {
+      "id": "returns.offer-turn-together",
+      "tier": "silent",
+      "room": "returns",
+      "when": {
+        "all": [
+          {
+            "musings": "all"
+          },
+          {
+            "rooms_restored": "all"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "activate": "The Ledger: Your Whole Book"
+        }
+      ]
+    },
+    {
+      "id": "returns.turn-together",
+      "tier": "silent",
+      "room": "returns",
+      "when": {
+        "flag": "laid-whole-book"
+      },
+      "effects": [
+        {
+          "flag": "turned-together"
+        }
+      ]
+    },
+    {
+      "id": "returns.last-beat",
+      "tier": "silent",
+      "room": "returns",
+      "when": {
+        "all": [
+          {
+            "flag": "wheel-turned"
+          },
+          {
+            "ending": "write-back"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "activate": "It came. (pencil, beside your page)"
+        }
+      ]
+    },
+    {
+      "id": "returns.together-beat",
+      "tier": "silent",
+      "room": "returns",
+      "when": {
+        "all": [
+          {
+            "flag": "wheel-turned"
+          },
+          {
+            "ending": "turn-together"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "activate": "turn-together.beat"
+        }
+      ]
+    },
+    {
+      "id": "lodestone-stack.filings-door",
+      "hints": [
+        "lodestone-stack:let-it-lead",
+        "spell:quell"
+      ],
+      "tier": "hinted",
+      "room": "lodestone-stack",
+      "prompt_object": "The Filings Wall",
+      "prompt": "Iron filings on the Tablet Vault's bare wall, drawn into the outline of a door.",
+      "solved_text": "The filings run aside along the outline, and the door swings in on the Stack itself.",
+      "when": {
+        "flag": "filings-door"
+      },
+      "effects": [
+        {
+          "grant": {
+            "pamor": 2
+          }
+        },
+        {
+          "activate": "Filings Door"
+        },
+        {
+          "deactivate": "Filings Wall Face"
+        }
+      ]
+    },
+    {
+      "id": "lodestone-stack.the-hum",
+      "tier": "silent",
+      "room": "lodestone-stack",
+      "when": {
+        "room": "lodestone-stack",
+        "restored_at_least": 100
+      },
+      "effects": [
+        {
+          "flag": "hum-stilled"
+        },
+        {
+          "grant": {
+            "pamor": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "flett-shelves.by-year",
+      "hints": [
+        "flett-shelves:by-year"
+      ],
+      "tier": "explicit",
+      "room": "flett-shelves",
+      "prompt_object": "The Logbook Lectern",
+      "prompt": "The record at the lectern: the shelves run by year from the floor up. Ten copies lie on the treads.",
+      "solved_text": "Every year at its mark, 1901 at the floor to 1937 at the top, and the treads below each light a little.",
+      "when": {
+        "room": "flett-shelves",
+        "restored_at_least": 100
+      },
+      "effects": [
+        {
+          "flag": "flett-spiral"
+        },
+        {
+          "grant": {
+            "pamor": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "flett-shelves.the-lamp",
+      "tier": "silent",
+      "room": "flett-shelves",
+      "when": {
+        "all": [
+          {
+            "flag": "flett-spiral"
+          },
+          {
+            "light": "The Lamp-Room Lamp",
+            "is": "on"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "flag": "flett-lamp"
+        },
+        {
+          "grant": {
+            "teja": 3
+          }
+        }
+      ]
+    }
+  ]
+}

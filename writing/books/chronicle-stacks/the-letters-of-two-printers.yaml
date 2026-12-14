@@ -1,0 +1,75 @@
+schema: 2
+id: the-letters-of-two-printers
+kind: book
+status: draft
+title: "The Letters of Two Printers, at Venice and at Basel, 1531–1536"
+title_original: "Epistolae duorum typographorum, Venetiis et Basileae"
+spine: "MORO · WYSS"
+author: "Giovanni Battista Moro and Hieronymus Wyss"
+date: { year: 1536, display: "Venice and Basel, 1531–1536" }
+
+stratum: 0
+class: 9
+division: 40
+mark: PRI
+form: ""
+
+language: latin
+physical:
+  dimensions_cm: [17, 11.5, 2]
+  mass_kg: 0.35
+  binding: "each volume an octavo in blind-stamped calf over thin wooden boards, two brass clasps, the letters copied fair in two hands, an Italian humanist hand for the Venetian and a German one for the Basel man; MORO · WYSS inked on the spine, and the part numeral in roman on a small plate at the head of the spine"
+  cover: "Brown calf over wooden boards, the edges of the wood showing pale where the leather has worn through at the corners. The boards are stamped in blind with a frame of small repeating tools, a pomegranate alternating with a little printer’s ball, the dabber used to ink the type. Two brass clasps, the lower one replaced in iron. On the spine in ink, MORO · WYSS, and a plate at the head with a roman numeral. A thumbprint in black ink on the fore-edge."
+  condition: sound
+  colour: "brown calf"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: chronicle-stacks
+tells: [imprint-checks]
+
+text: |
+  *Moro to Wyss, greeting. Venice, March 1531.* You have printed my Livy, my very Livy, with my errors, which is how I know it is mine. I would not mind the theft. I mind that you corrected the errors in the first decade and not in the third, so that the world now thinks the third decade mine and the first yours.
+
+  I have the copy that came over the mountains in the Frankfurt bales, and on the forty-first leaf I find my own compositor’s *Carthago* with two aitches, which he sets so on feast days, when he has been to his brother’s. You did not even trouble to sober him. Farewell, and correct the third decade.
+
+  *Wyss to Moro, greeting. Basel, at the autumn fair, 1531.* I have not stolen your Livy. I have improved it, which in Basel is a different trade. And here is news to make you ill: a learned man of our university has found five books of Livy in an old abbey near Worms, never printed, and they are at press in this city now. Steal them. I shall know.
+
+  ---
+
+  *Moro to Wyss. Venice, January 1532.* I have your five books by way of a Lyon pirate who stole them from you, at third hand, with his errors and yours. They are very fine. The Romans were as dull in the forty-first book as in the first, which is a comfort. I shall set them in the small italic, and correct his errors, and leave yours.
+
+  *Wyss to Moro. Basel, Lent 1532.* You ask how the new order goes with us. In the workshop, thus: we print no breviaries, which were a third of our bread; the woodcutters who cut saints now cut maps; and the council reads every sheet before it is sold. It reads very slowly. My Greek compositor says it is the first proof-reader he has respected.
+
+  *Moro to Wyss. Venice, August 1533.* Your paper is grey. Ours comes from the mills at Toscolano on the lake, white as a new altar-cloth, and I send you a ream with this, so that when you steal my next book you may do it the honour of white paper. Do not thank me. Pay the carrier, whom I have not paid.
+
+  ---
+
+  *Wyss to Moro. Basel, the autumn fair, 1533.* We met at Frankfurt, if you recall, at the sign of the Ox, and you told me over the second jug that a Basel man cannot set Greek. I enclose our Greek. Note the accents. Also, the grey is not the paper. It is our ink, honest lampblack and linseed, which does not pretend to be night.
+
+  *Moro to Wyss. Venice, November 1534.* The sickness is in Castello again, and the Health Office has shut our street for forty days. My compositors are at home. My press stands. My wife has had the rooms washed with vinegar and the type too, case by case, so that my whole italic smells of salad. Write to me. You are the only man who still does.
+
+  *Wyss to Moro. Basel, January 1535.* I have your letter, smoked at the border and sour with vinegar, and I read it twice to see whether you were dying. You were not; you were complaining of my semicolons. A dying man does not count semicolons. I enclose a pound of Basel gingerbread, which will not survive the journey, and my good wishes, which may.
+
+  ---
+
+  *Moro to Wyss. Venice, the summer of 1535.* We are open again, and the Senate has given me a privilege of ten years for my Livy, the whole of what survives, thirty-five books of a hundred and forty-two, and five of them yours. A privilege in Venice reaches as far as the lagoon. Beyond it, as you know, it is a piece of paper with my name on.
+
+  *Wyss to Moro. Basel, the autumn fair, 1535.* You will have heard that the old scholar who left our town at the new order has come back to it, to live among the printers, because nowhere else, he says, are the errors so interesting. He is frail. He reads our proofs at a window, and has found in my Livy an error that is yours. I let him keep it.
+
+  *Moro to Wyss. Venice, 1536.* The old man is dead, I hear, and in your town, among your errors; I am sorry for it, and for you. I have finished the third decade at last, against three manuscripts, and send you the first copy off the press before it is dry, in good time for the spring fair. Correct nothing. Farewell, and write.
+
+  *Wyss to Moro. Basel, Lent 1537.* I have your third decade, and read it with a pencil, and in forty leaves I find twelve errors, which I send you on a separate sheet so that you may enjoy them in your own time. None is a large one. They are the sort a man makes when he has been three manuscripts deep for a year and is afraid of the fourth. I have not corrected them in my own edition, from respect, and because it would spoil the sheet.
+
+  *Moro to Wyss. Venice, the autumn of 1537.* Your twelve errors are ten. Two are yours, and I mark them in red, so that your pencil may see what it has done. I have taken on a new journeyman from Brescia, who sets a clean line and has no opinions, and I cannot bear him. Write and tell me you are having the same trouble, for it would be a comfort.
+
+  *Wyss to Moro. Basel, the autumn fair, 1538.* I have no trouble with my men. My Greek compositor is dead, the old fellow, of a winter fever, and I stood at the grave with his stick of type in my pocket, and could not think of one Greek word that would do. The accents, he used to say, are the only part of a language that a printer can be sure of. He is buried at Saint Leonhard, facing east, which he would have thought a mistake.
+
+  *Moro to Wyss. Venice, the Lent of 1539.* I send you a small italic of my own cutting, the capitals only, with the punch-cutter’s compliments and mine. The punch-cutter is the lame man at the Rialto end, who will not be named in print or out of it. Use the capitals for a title, never for a page. A whole page in them looks like an inscription, and a book, as you and I know, is not a tomb.
+
+  *Wyss to Moro. Basel, 1540.* Your capitals have arrived, and the carrier with them, and between them they have cost me more than my own press would have done. I set the title of my next Livy in them, and showed it to the old men at the tavern, who said it looked Venetian. I took this as a compliment, since I had to, and have been unable to refuse a jug since.
+
+  *Moro to Wyss. Venice, the summer of 1541.* My son is sixteen and has no ear for Latin and a great hand for a composing-stick. I send him to you with this letter, to learn the other half of the trade in a town where the proofs are read slowly, and the ink is honest. Feed him. Teach him the semicolon, and when you have done, tell me what you have left out.
+
+  *Wyss to Moro. Basel, the autumn fair, 1541.* Your boy is here, and has set his first page. It has four errors, three of them mine, since I told him how the word was spelt, and one his own, which is the best of the four, and I have kept it. He sleeps over the press, and eats like two. I will send him home in the spring with a pound of gingerbread, which he will not make the journey with, and a Livy, which he will.

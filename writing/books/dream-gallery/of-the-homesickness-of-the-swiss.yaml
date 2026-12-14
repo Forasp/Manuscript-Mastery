@@ -1,0 +1,85 @@
+schema: 2
+id: of-the-homesickness-of-the-swiss
+kind: book
+status: draft
+title: "Of the Homesickness of the Swiss Regiments, Called by the Physicians Nostalgia: a Report to the Colonel"
+title_original: "Mémoire sur le mal du pays des régiments suisses"
+spine: "MAL DU PAYS"
+author: "Johann Ulrich Zehnder, surgeon-major of a Swiss regiment in the service of France"
+date: { year: 1733, display: "Besançon, 1733" }
+
+stratum: 0
+class: 1
+division: 80
+mark: ZEH
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [17, 10.5, 0.8]
+  mass_kg: 0.1
+  binding: "twenty-one small books in scarlet morocco faded to brick at the spine, the regiment’s white cross tooled on each front; MAL DU PAYS in gilt on the spine, and the part numeral in roman on a small plate at the head of the spine"
+  cover: "Scarlet morocco with a fine pebbled grain, bright on the boards and faded to a dull brick red along the spine where the light has had it. In the centre of the front a plain upright cross, broad-armed, tooled and filled with white, a little cracked across one arm. A single gilt fillet runs round the edge. The corners are rubbed through to the board, as if it had travelled in a portmanteau."
+  condition: sound
+  colour: "scarlet"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: dream-gallery
+tells: [imprint-checks]
+
+text: |
+  *To the Colonel of the regiment, from his surgeon-major: a memoir on the homesickness of the Swiss, which fills our hospital at Besançon every autumn. Besançon, the first of December 1733.*
+
+  Sir, you asked why a hospital with no wounded in it should want more beds. I answer that it is October. This autumn I have had nine-and-thirty men in the wards without a wound or a fever among them, and every one of them is ill.
+
+  A physician of Basel gave the disease its name, in a thesis of 1688, from the Greek for a return home and for pain. The French call it the *mal du pays*. Our men call it *Heimweh*, which needs no Greek, and they say it as a man names a cough he has had before.
+
+  ---
+
+  The signs come in order. First a far look, and answers given late, as if from across a valley. Then the appetite goes, and sleep with it, or sleep comes full of home. The man sighs, wastes, and grows pale under the brown of the march. He talks, when he talks, of pastures, of his mother’s kitchen, and of his cows by name.
+
+  It comes in autumn, when at home the herds are brought down from the high pastures, and the men know the day of it without an almanac. On the ninth of October a Bernese corporal looked up from his soup and said *they are coming down today*. By evening I had four more in the wards.
+
+  Private Anton Liechti, of the Emmental, nineteen, admitted in October: no wound, no fever, would not eat, spoke only of his father’s pasture and the cows coming down at evening. I gave him bark and wine. He grew worse. The colonel signed his leave. He was eating before the ink was dry.
+
+  ---
+
+  Corporal Hans Gfeller, of Langnau, twelve years with the colours and never once in my book, came in on the day the herds came down and lay with his face to the wall. Drummer Josef Gisler, of Uri, sixteen, came in with him, because the corporal had taught him the drum and he would not leave him.
+
+  Fusilier Ruedi Hostettler, of Saanen, twenty-two, grenadier company, admitted the twelfth of October: no wound, no fever, a good colour and a good appetite for two days, and then nothing. He asked each morning for the weather at Saanen, as if I might have it from the post. I told him I had none. He said he knew, and asked again the next day, as a man tries a door he knows is locked.
+
+  A man of Vaud, Sergeant Joseph Bonvin, forty, who has served nineteen years and been twice mentioned in orders, was found by the sentry sitting on the ramparts at dusk facing south-east with his coat off in the wind. He said he was looking at the Jura. It is not the Alps. He said that if a man looks long enough at anything high it will do. I brought him in, and gave him broth and a blanket, and he looked at the ceiling.
+
+  The wards number six of ten beds each. Of the nine-and-thirty, twenty-two are from the Bernese companies, nine from Uri and Unterwalden, five from Fribourg and Vaud, and three from the Grisons, who are the quietest, and I think the most ill. I have put them together by their valleys where I could, and the Bernese beside the Bernese talk of the same grass, and are the better for it.
+
+  I have noticed that the disease is not the same in every canton. The men of Uri sulk, the men of Bern waste, the Vaudois write letters and the men of the Grisons say nothing at all. A Romansh boy of seventeen lay for four days and spoke to nobody; on the fifth a man of the Grisons in the next bed asked him something in his own tongue, and he wept and was hungry.
+
+  I must speak of the air. It is the call of the cowherds, the *Kühreihen*, by which they bring the herd down: not much of a tune, a call that climbs, and waits as if for an answer from the other side, and climbs again. In September a fifer played it in the lines at dusk. By morning I had six men more.
+
+  The order your predecessor gave, that it be neither played, nor whistled, nor sung in the lines, stands still. I ask that it be read again to the fifers, kindly. One whistles it in his sleep, and the men in his tent have asked to be moved.
+
+  ---
+
+  The cures I tried. Bark and wine, as for a fever: nothing. Bleeding, once, and not again; it took from them what they had least of. Purges, the same. Brandy made them sing, and singing made them worse. Dancing with the town girls was the sergeant’s cure, and it cured the sergeant.
+
+  A sutler brought a cheese from Gruyères. The men in the ward smelled it and wept, then ate it and slept. I enter that as half a cure. Letters from home, read aloud, are a whole cure for one day, and the next day the man is worse, and asks to hear the letter again.
+
+  The physician of Basel holds that the imagination fixes on a single place and draws the spirits after it. Others say that men bred in the thin air of the mountains are pressed down by the heavy air of the plains. I do not know. I observe only that the disease pays no heed to the barometer, and every heed to the post.
+
+  ---
+
+  Of the post. It comes on Thursdays. By Wednesday evening the ward is quiet and the men who are able are at the door; by Thursday noon, when the sack has been sorted, they are on their beds again with their letters held flat on their chests. A man who has no letter does not say so. I have taken to leaving a note of my own in his hand, with the date and two lines, so that there is one.
+
+  Of what they keep. In every man’s sack there is a thing from home: a piece of cheese-rind gone hard as horn, a little wooden bell on a thong, a dried gentian, a knife with a chamois handle. I do not take them. I have seen what a man does when his thing is taken, and I entered it in the ward book as a relapse. The little bell is rung once at dusk by whoever owns it, and the ward lets him.
+
+  The chaplain, who is a good man and a Zuger, sits with them in the afternoons and talks of the harvest at Zug, which is no help and no harm, and which I have learned to allow. He says that the men do not want comfort. They want somebody who knows what a hay-barn smells like in October, and he does, and that is what he gives them.
+
+  A word on the officers. Their men are in the wards, and the captains come to see them, standing at the door with their hats in their hands and not knowing where to look. I have told them that a captain who sits on the bed does more than one who stands at the door. Two have done it. The fusiliers will tell you which two, and that they will follow them anywhere, and prefer to follow them home.
+
+  The cure that works is a promise of leave, kept. It must be dated. A man told *in the spring* is better for a week and then worse than before. A man told *the fifteenth of March* is better at once, and counts, and by Christmas he is mending his boots for the road.
+
+  Of the men I sent home last autumn, all but two came back to the colours in April, browner and fatter and ashamed of nothing. Of the two, one married. He has sent the regiment a cheese, and I have put it in the ward.
+
+  I ask, then, for leave in rotation, a few from each company, granted before the herds come down. I will return the beds by Candlemas. The men are not cowards, Sir, and they are not mad. They are only in the wrong valley, and they know the day the cows come down in the right one.

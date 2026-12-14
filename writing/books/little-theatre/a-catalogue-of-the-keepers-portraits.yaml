@@ -1,0 +1,74 @@
+schema: 2
+id: a-catalogue-of-the-keepers-portraits
+kind: book
+status: draft
+review: [egyptian-reader, chinese-reader, arabic-reader, javanese-reader, armenian-reader, orcadian-reader]
+title: "The Keepers’ Portraits: a Catalogue"
+spine: "THE KEEPERS’ PORTRAITS"
+author: "Erasmus Tull, the Tenth Keeper; continued by the house"
+date: { year: null, display: "kept in the Margin; begun in the Tenth Keeping, the last entry later" }
+
+stratum: 0
+class: 7
+division: 60
+mark: POR
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [20, 12.5, 1.4]
+  mass_kg: 0.28
+  binding: "a stationer’s notebook in half dark-green cloth with marbled paper sides, ruled feint; the entries in brown ink with many crossings-out, a stepladder’s worth of dust in the gutter; the last entry not written but printed, in the small even type of the house’s catalogue cards, on a leaf Tull left blank; the house’s open-hand watermark in the lower margin of every leaf"
+  cover: "A slim notebook in dark green cloth with sides of marbled paper in green, red and gold, rubbed pale at the corners. A white paper label on the front, written in brown ink with a great looping flourish under it: The Keepers’ Portraits!! — the two exclamation marks in a different ink, as if added later. A twist of picture-wire is wound round the top of the spine, used for a bookmark."
+  condition: worn
+  colour: "dark green"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+clues: [C-26]
+teaches: [little-theatre:portrait-attributes]
+teaches_at: { "little-theatre:portrait-attributes": 2 }
+puzzles: [little-theatre.portraits]
+room: little-theatre
+tells: [imprint-checks]
+
+text: |
+  *The Keepers’ Portraits, in the corridor off the theatre foyer: a Catalogue. Begun by E. Tull, Tenth Keeper, with a lamp, a stepladder and a very poor memory for faces, so that I have gone by what each of them is holding.*
+
+  Found them this morning, a row of them, and not a name plate among them! Who paints them I cannot discover. The house, I suppose. It paints us as it shelves us: by what we leave lying about. I have taken the order from the registers, as is only proper, the First at the foyer end.
+
+  **I. The First Keeper.** A hank of knotted cord, held up in both hands as if for counting. The face is hardly there at all. I think the painter was asked not to, and very right too.
+
+  **II. Iuty of Djedu.** A tall jar with its label, the subject written on the outside, as he taught us all to do. He holds it the way one holds a thing one has dedicated, which I gather he had.
+
+  **III. Theodosia of Tyre.** A roll, unrolled to arm’s length, with one finger on a line as if she means to dispute it with the painter. The painter is losing!
+
+  **IV. Wen Shuyi.** A paste brush, and paste on the cuff. She looks as though she has just been asked a foolish question about glue and is deciding whether to be kind.
+
+  **V. Yusuf al-Warraq.** A lamp, lit. There is another of him over the Reading Room fire with the very same lamp. The house is fond of him, and so am I.
+
+  **VI. Ki Jaladri.** A bundle of palm leaves between two boards, tied with a cord, and a small flower at the collar, like the one he draws beside his notes.
+
+  **VII. The Seventh Keeper.** An empty frame. Not a scrap! No canvas in the stack, no tack-holes in the frame, no name. I have looked behind it and under the skirting and asked the house, which said nothing in its usual manner. Leave it empty. It is plainly meant to be.
+
+  **VIII. Mekhitar of Ani.** A clock-key on a ribbon, held between finger and thumb, as if he were about to wind something and had stopped to listen to it first.
+
+  **IX. Hannelore Quist.** A sheet of glass, held up to the window, so that the painter has had to paint the light coming through it, and has very nearly managed. She looks impatient with the whole proceeding. I like her enormously.
+
+  **X. Erasmus Tull.** A teacup. I do not remember sitting for it. It is unjust, and it is accurate, and I turned it to the wall for a week and then turned it back.
+
+  There is one more hook at the end, bare. For whoever comes after me, I suppose. My apologies to whoever it is, and a great deal of sorting.
+
+  ---
+
+  *The last entry is not in brown ink. It is printed, in the small, even type of the house’s own catalogue cards.*
+
+  **XI.** The Eleventh Keeper. M. Flett, of Stromness, Orkney; lately of the Brough of Selvar light.
+  Canvas: written over, edge to edge, in pencil, small and upright. No likeness.
+  Holds: nothing that can be made out.
+  Sitter: not found.
+  *See the margins.*
+marginalia:
+  - hand: flett
+    after_paragraph: 13
+    text: "House-year 30. Mine came up on this hook in the spring. Holding a pencil, of course. The house has a low opinion of my range."

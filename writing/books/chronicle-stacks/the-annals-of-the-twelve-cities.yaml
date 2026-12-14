@@ -1,0 +1,75 @@
+schema: 2
+id: the-annals-of-the-twelve-cities
+kind: book
+status: draft
+title: "The Annals of the Twelve Cities, as Read at the Shrine of Voltumna"
+spine: "RASNA"
+author: "the scribes of the League of the Twelve Cities"
+date: { year: 1688, display: "Velzna, in the year the Latins call 1688" }
+
+stratum: 2
+divergence: { year: -90, point: "The Etruscan cities refuse Rome’s offer of citizenship and keep their league and their tongue, so Etruscan is still spoken in Tuscany." }
+class: 9
+division: 10
+mark: TWE
+form: ""
+
+language: etruscan
+physical:
+  dimensions_cm: [24, 16, 2.6]
+  mass_kg: 0.7
+  binding: "each volume in boards of black-stained oak with four copper bosses, sewn to open from the right as the script runs, twelve small copper studs set in a line along the fore-edge of the front board; RASNA in Etruscan letters on the spine, and the book number in arabic on a small copper plate at the head of the spine"
+  cover: "Heavy oak boards stained nearly black, the grain still showing as a faint ripple under the stain, with a round copper boss at each corner gone brown with a bloom of green in the hollows. Along the fore-edge of the front board, a row of twelve small copper studs, evenly spaced, one of them newer and brighter than the rest. On the spine five angular letters running right to left, and a copper plate at the head with an arabic numeral. The book opens the wrong way for a Latin hand."
+  condition: sound
+  colour: "black oak and copper"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: chronicle-stacks
+tells: [imprint-wrong]
+
+text: |
+  These are the annals of the League of the Twelve Cities, as they are read aloud each spring at the shrine of Voltumna below Velzna when the council has risen, and then written, from the right hand to the left, by the scribes of the city that held the chair. What is read is the record. What is not read did not happen to the League.
+
+  In the year Tarchna held the chair, Arnth Velcha being Zilath of the League. The council sat nine days. The roads from the north were mended at the cost of Aritim and Curtun, who disputed the cost and paid it. The games were held. A Velzna man won the foot-race and was carried round the shrine by Tarchnans, who had wagered on him.
+
+  Entered for the same year, as the haruspices gave it: the liver of the first sheep whole, and the gall-bladder leaning to the left, which is the Latins’ side. The lightning that split the oak below the shrine came out of the fifth house of the sky, a friendly house. The council took both as favourable, and rose to eat.
+
+  ---
+
+  In the year Clevsin held the chair. The Latins renewed the treaty of the Tiber for thirty years, the salt-pans and the ferries as before. Their envoys asked that the treaty be written in Latin also; the council allowed it, on the left-hand page, where it reads backwards to the Twelve. The Latins have not noticed. It is entered so that the scribes will.
+
+  In the year Perusna held the chair. Sickness in the southern cities the summer before, so the council sat seven days, and the games were held without the boxing. Caisra sent no delegates and a letter of regret, as the law allows a city once in a saeculum. Caisra has now used its once.
+
+  In the year Vatluna held the chair. The quarrel over the sea-salt between Vatluna and Pupluna came to the council for the fourth year. The council heard it standing and gave it back to the two cities to settle sitting. Pupluna’s iron was weighed into the League’s treasury, as every year, from the shore furnaces that were burning before the Latins had a name.
+
+  In the year Curtun held the chair, Vel Tites being Zilath of the League. The council sat eight days. A man of Aritim was brought before it for moving a boundary-stone between two vineyards, and said that the stone had moved itself in the night; the council asked how many nights, and he said one. The stone was set back at his charge and he was fined a jar of wine, which he paid with a look.
+
+  In the year Aritim held the chair. The council sat seven days, the quarrel of the northern roads being settled in three. The games were held and the boxing was restored, and a Pupluna man was carried from the ring by his own supporters, who said afterwards that he had won. The scribes of Aritim entered the result as the judges gave it, and the supporters as they gave it, in two columns.
+
+  In the year Pupluna held the chair, Arnth Satna being Zilath. The shore furnaces were counted into the League’s book for the tenth year in a row, and the weight of iron went up by a fortieth. The council asked whether the furnaces had been enlarged or the scales kept honest. Pupluna answered that it had done both, and that the League might choose which to believe. The League chose the iron.
+
+  In the year Caisra held the chair. Caisra, having used its once, sent every delegate it had and a very long letter of apology for the earlier absence, which the scribes entered in full. The council sat ten days, the longest in the book. The games were held beside the sea, so that the foot-race ran along the sand, and a Caisra man who had been last the year before was first, and was not thought to have been unfairly helped by the tide.
+
+  ---
+
+  In the year Velathri held the chair, Larth Ceicna being Zilath of the League, the year the Latins call 1688. The haruspices had declared the saeculum ended in the autumn, when the oldest woman of Curtun died, who was born in the spring of the last envoys. So the council knew what was coming, and the Latins came.
+
+  The envoys were three, as always: an old man, a young man and a lawyer. The old man spoke of the shared river. The young man spoke of the roads. The lawyer read the offer, which is the last saeculum’s with the salt-pans added; the scribes found the old one in the book and entered only the salt.
+
+  The envoys were lodged, as the custom is, in the guest-house below the shrine, where the roof is low and the beds are short. The old man complained of the beds. The young man said nothing and did not sleep. The lawyer, who had come before, had brought his own pillow, and was seen at dawn on the shrine steps counting the stairs, which are fourteen, as he had been told.
+
+  The council heard the envoys standing, which is courteous, and answered sitting, which is final. The answer was no. The Zilath gave it in our tongue and the interpreter in theirs, and it was shorter in theirs. The envoys were feasted at the League’s charge and given each a bronze mirror, as the custom is.
+
+  The feast of the closing was held in the long hall of Velathri at the League’s charge, and the accounts of it are entered: nine lambs, forty loaves, the white cheeses of Curtun, honeyed wine from the south, and thirty cups of the dark wine of the shore. The envoys ate little. The Velathri cooks said that the Latins eat like men reading a document, and the scribes entered that this was not an insult but an observation.
+
+  ---
+
+  The games were held. A Tarchnan won the chariots, with a pair of greys from the Maremma, and the Velathri men, whose year it was, said the course was short on the turn. It was measured. It was short on the turn by a foot. The prize was not taken back, but the turn was mended before the next spring.
+
+  Entered as the haruspices gave it: the books allotted the Rasna ten saecula, and this is the twenty-fourth. The haruspices read this as a sign that the books were too cautious. The fulgurators read it as a sign that the haruspices count badly. The council has entered both, and the question is put down for next spring.
+
+  The scribes begin each year’s entry at the margin of the right-hand page with a mark of red ochre, so that a reader who opens the book from the wrong side may know it at once. The Latin envoys, who were shown the book on their first day, opened it from the left and found the red mark at the far end of the page. They were too courteous to say so, and the scribes were too courteous to mention it, and the mark is still there.
+
+  These annals were read on the last day from the shrine steps by the scribe of Velathri, and the council rose. His voice failed on the list of the treaty’s ferries, and the Zilath read the rest. It is entered, because it was read. Next spring the chair goes to Velzna, whose shrine this is, and who will be insufferable.

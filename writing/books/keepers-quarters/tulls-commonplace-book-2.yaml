@@ -1,0 +1,74 @@
+schema: 2
+id: tulls-commonplace-book-2
+kind: book
+status: draft
+title: "A Commonplace Book, Kept in the House by E. Tull, Part II: Of Tea, and Other Comforts"
+spine: "COMMONPLACE"
+author: "Erasmus Tull, the Tenth Keeper"
+date: { year: null, display: "the Margin, years 2–38 of the Tenth Keeping" }
+
+stratum: 0
+class: 0
+division: 20
+mark: TUL
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [18, 11.5, 1.4]
+  mass_kg: 0.15
+  binding: "seventeen notebooks in brown, blue and red combed marbled paper, each with a calf spine and a paper label, tied in a bundle with brown tape; written in brown ink with a great many loops and exclamation marks, with slips and cuttings pinned in; the house’s open-hand watermark in the lower margin of every leaf; a paper label on the bundle reads COMMONPLACE, and each notebook’s numeral (2.1 to 2.4) is written on its label in a looping hand; this bundle’s notebooks are bluer in the marbling than the first, and two of them are stained along the foot where a pot was set down on them"
+  cover: "A small notebook in combed marbled paper, blue with brown and red combed through it, the calf spine cracked and mended with a strip of brown paper. The paper label is lettered in brown looping ink. Two overlapping tea rings sit on the front board, and the lower edge of every leaf is faintly browned, as if the notebook once stood in a saucer."
+  condition: worn
+  colour: "blue marbled"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+set: { id: tulls-commonplace-book, index: 2, of: 3 }
+room: keepers-quarters
+tells: [imprint-checks]
+
+text: |
+  *Part the Second: Of Tea, and Other Comforts. E.T.*
+
+  Copied from a grocer’s price-list, Norwich, much foxed: “Tea for the house; tea for the parlour; tea for the invalid.” Three teas for three conditions of man. I have been in all three conditions before breakfast, and found the one pot answered for each.
+
+  Of the management of a kettle. Mine is a brass spirit kettle that came with me in the hamper, wrapped in a nightshirt. The lamp under it had its spirit once, the first evening, and has wanted nothing since but a spill. Fresh water every time; never boil it twice; take it off at the full roll and not a moment after.
+
+  Year 5. Let it boil dry, being deep in a book on the drainage of the Fens, and the brass went the colour of a fox. Rubbed it bright again with ash and vinegar. The book on the Fens I have not forgiven.
+
+  ---
+
+  Copied from a book of household advice, Leeds or near it, bound in what I swear is curtain: “Comfort is a small room with the door shut.” Every room in this house is large, and half the doors go somewhere other than they should; so comfort must be carried about, and I carry mine in a pot.
+
+  Of slippers. A pair of carpet slippers, bought at Holt market from a woman who said they would see me out. They have seen me a great deal further out than she meant, and are holding up very well, considering.
+
+  Copied from a ship’s book of orders, the ship unknown: “A dry man is a cheerful man.” Then this house ought to be full of cheerful men, for it has never once rained in it. It has only me in it. I am cheerful enough for several.
+
+  Year 21. Of conversation. The house is a capital listener. It never interrupts, and never once has it said that it heard that one before. I tell it about Holt, and about tea, and about the Order, and it lets me finish every time, which is more than Cambridge ever did.
+
+  ---
+
+  Copied from a treatise on tea, in a hand I could not read, which the house rendered with great patience: “Draw water from the middle of the river.” There is no river here. I draw it from the middle of the jug, and the tea does very well by it.
+
+  Year 33. Resolved to give up sugar. Year 33, the same afternoon: resolved otherwise. A resolution is a fine thing to have made, and need not be kept to be enjoyed.
+
+  Of the cosy. There is no knitting wool in the stores, and I cannot knit, so I made a tea-cosy from my second-best waistcoat, buttoned round the pot. The pot is now better dressed than its keeper, and keeps a good deal warmer.
+
+  Of the cup gone cold while I read, which is most cups: drink it all the same. The book was worth it, and the tea, poor fellow, did his best.
+
+  Year 7. Of the teapot. Brown, round and chipped at the spout, it came in the hamper with the kettle and has outlived two lids. A pot dislikes being scalded in a hurry, and dislikes being left standing with the leaves in. I speak to it as I would to a shy relation. It pours very well by way of reply.
+
+  Copied from a cottage-keeper’s almanac, Suffolk, much thumbed: “Honey is the poor man’s sugar and the rich man’s physic.” I have the honey and the poverty of sugar both, and count myself doubly fortunate. Honey in tea is a thing the doctors never quite approved, which is how I know it is good.
+
+  Of the hour for tea. There is nobody here to give it me, so I take it when the chapter ends or the pot runs out, whichever comes sooner. By this rule I take it a great deal. It is the only rule I have ever kept, and I have kept it without effort!
+
+  Year 14. A biscuit-tin, painted with a view of Cromer pier, in which I keep the biscuits the stores send up, and in which they do not stay long. Weighed the tin this morning to see how matters stood, and was afraid of the answer. I shall not weigh it again. Ignorance, in a biscuit-tin, is a very real comfort.
+
+  Copied from the back of a tea-merchant’s handbill, no town, no date: “Warm the pot first, and the leaves will meet you halfway.” This is true of the pot, certainly. It is true also of a cold library, and of a man who has not spoken aloud since breakfast. Capital advice!
+
+  Year 19. Of a chair. The best chair in the Margin is a high-backed wooden one with a rush seat gone through in two places, and I would not exchange it for any chair in the house. I sit on a folded rug over the holes and the chair makes no complaint. It has seen me through a great many chapters, and several pots.
+
+  Of the third cup. The first is for thirst, the second is for the book, and the third is for no reason whatever, which is the best of the three. A man ought to do one thing a day for no reason. I take mine standing, looking at nothing, and do not allow myself to be interrupted.
+
+  Year 36. Of the second pot. I make one sometimes, from habit, the first having stewed while I read, and drink it too, out of respect for the first, which is how I learned what a pot that has stood does to a man’s opinion of himself. A man alone must be his own good company at tea. I have been, on the whole, very good company!

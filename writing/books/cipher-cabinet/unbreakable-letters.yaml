@@ -1,0 +1,62 @@
+schema: 2
+id: unbreakable-letters
+kind: book
+status: draft
+title: "Quiet Letters: a Primer of Unreadable Mail"
+spine: "QUIET LETTERS"
+author: "Tamsin Quayle, for the Letter Office"
+date: { year: 2101, display: "Kingston upon Hull, 2101" }
+
+stratum: 3
+divergence: { year: 2039, point: "Paper is taught to know its reader: a sealed letter shows itself only to the person it was written to." }
+class: 4
+division: 50
+mark: QUA
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [18, 12, 0.6]
+  mass_kg: 0.09
+  binding: "a saddle-stitched primer of twelve leaves of keeping-paper, a soft grey sheet with a faint woven sheen, in a cover of the same paper doubled; stitched with grown linen thread the colour of oatmeal"
+  cover: "A thin, soft booklet in pale dove-grey paper with a pearly sheen, like the inside of a shell. On the front, a simple embossed envelope with no address, and under it in small rounded letters: QUIET LETTERS — A PRIMER OF UNREADABLE MAIL. Looked at from an angle, the embossed envelope seems to be sealed; looked at straight on, open. A Letter Office stamp, a little circle of blue waves, in the lower corner."
+  condition: sound
+  colour: "dove grey"
+
+length: excerpt
+yield: { read: 2, shelve: 1 }
+room: cipher-cabinet
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  # Quiet Letters
+
+  **1. What a quiet letter is.** A quiet letter is written on keeping-paper, which has been taught the hand of one reader. To anyone else it shows the weather, or nothing at all. It is not lying. It is being discreet.
+
+  **2. Addressing.** Hold the sheet and think of your reader by name. Think of no one else while you do it. This is harder than it sounds. The Letter Office cannot answer for letters addressed while distracted.
+
+  **3. If it reaches the wrong door.** It will wait. Keeping-paper is patient, and will go on showing the weather to a stranger without resentment.
+
+  **4. If your reader has died.** The letter will go quiet for good. This is not a fault. Please do not return it to the Letter Office.
+
+  **5.** Nothing in this primer can be read by anyone it was not meant for, except this line.
+
+  **Notes.** The Office adds a few notes to the five rules, which are not rules and which a writer may disregard. **Choosing your paper.** Any sheet will do, provided it has been taught. Untaught paper will show whatever it is given to anyone who asks, and is sold at the counter at a lower price for exactly that reason. If you are unsure which sheet you hold, ask at the counter. Please do not ask the sheet.
+
+  **Mistakes.**A blot is forgiven. A crossing-out is shown to your reader as a small pause in the line, as if you had drawn breath before going on. Most readers find this touching, and a few find it improper, and the Letter Office has no view on either.
+
+  **Writing to yourself.**A letter addressed to yourself is quiet to everyone, you included, until you have forgotten that you wrote it. It then becomes the most readable letter in the house. The Office does not recommend this as a method of remembering, but does not forbid it.
+
+  **Reading aloud.**A quiet letter may be read aloud, but the room will hear only the weather, and the reader will be heard to pause wherever the paper pauses. Do not be alarmed. Listeners generally conclude that the reader is shy, which is a kind mistake and a common one.
+
+  **Folding.**Fold along the lines that the paper offers. A sheet folded against its own habit will arrive creased and faintly reproachful, though still readable by its reader. The Letter Office does not accept complaints from sheets.
+
+  **Postage.**Quiet letters travel at the ordinary rate, since the Office cannot tell what they are and has agreed that it would rather not. Place the stamp where the paper has left room for it. It will have left room, and it will not have been asked.
+
+  **Two readers.**A sheet learns the hand of one reader only. If your letter is for two people, write two letters, and either tell neither that the other exists or tell both at once. The Letter Office has no view on which of these is the kinder.
+
+  **Enquiries.**If a letter for you will not speak, please first check that you are the person it was written for. The Office has found this the commonest cause. Please do not write to ask what a letter said. The Office does not know, and takes a quiet pride in the fact.
+variants:
+  - paragraph: 4
+    text: |
+      **3. If it reaches the wrong door.** It will come home. Keeping-paper knows the way back to the hand that wrote it, and arrives a little creased, as if embarrassed to have been seen.

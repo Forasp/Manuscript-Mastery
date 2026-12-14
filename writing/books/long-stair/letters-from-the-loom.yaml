@@ -1,0 +1,75 @@
+schema: 2
+id: letters-from-the-loom
+kind: book
+status: draft
+title: "Letters from the Loom, to a Professor Who Did Not Print Them All"
+spine: "LETTERS · LYLE"
+author: "Robert Lyle, weaver"
+date: { year: 1799, display: "Paisley, 1799" }
+
+stratum: 0
+class: 1
+division: 20
+mark: LYL
+form: ""
+
+language: english
+rewrite_of: letters-to-a-young-weaver
+physical:
+  dimensions_cm: [16, 10, 1.2]
+  mass_kg: 0.15
+  binding: "nineteen small books in limp homespun linen dyed with lichen to a warm crotal brown, the leaves a cheap laid paper written out fair in a careful brown-ink hand; sewn through the fold with linen thread by the author, the stitches showing on the spine; LETTERS · LYLE stitched down each spine in white thread, and the volume numeral in roman worked in white at the head"
+  cover: "Soft, limp covers of coarse handwoven linen, dyed with lichen to a warm crotal brown, the russet of bracken in October, gone paler along the folds and the fore-edge, the weave plain and slightly uneven, as if from a home loom. No lettering on the front. Down the spine, in neat white running stitches, LETTERS · LYLE, and at the head a roman numeral worked in white thread. The sewing is linen, tight and even, a weaver’s stitching rather than a binder’s."
+  condition: worn
+  colour: "crotal brown"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: long-stair
+tells: [imprint-checks]
+
+text: |
+  *Paisley, Martinmas, 1797.* — Sir, my sister had your book of a packman, and I have read it at the window. You have printed me fairly as to spelling and unfairly as to sense. I will put back what your printer took out, a letter at a time, as I can stand the postage. You may print these too. I do not suppose you will.
+
+  You begin with my asking whether philosophy will help a man weave. I never asked it. I asked whether it would help a man who weaves, which is another question, as the hand is another thing from the shuttle. A shuttle wants nothing. The hand has eleven hours a day to think in, and wanted to know what with.
+
+  You printed my answer about Orr’s: the eleven of us, the newspaper read aloud, one paragraph each, till the candle’s done. You cut its last line, which was that the eleven voted to write to you, and chose me because I spelt best. The question was theirs. I was only the hand it was woven by.
+
+  Orr’s is the shop of a man who sells tea and tobacco and lets his back room to the weavers at a penny a head on Saturday nights. The newspaper comes from Glasgow on the Friday coach, two days old, and a man who has paid for it keeps it till Saturday and then it comes to Orr’s for all. Peter Hay reads best, though he falls over any word with more than three syllables, and we let him fall, since he has his paragraph like the rest. On Sunday the minister tells us what it meant.
+
+  You say in your preface that the weaver has the leisure of his hands. I have the leisure of my hands as a dog has the leisure of its tail. They are never still. I count the picks as I throw the shuttle, ninety to the inch in the gauze, and at the end of the web I find I have been counting for eleven hours and thinking of nothing else. It is the best-kept philosophy in Paisley, and I cannot tell it to anyone, because it is only a number.
+
+  ---
+
+  *Paisley, the 9th of January.* — Sir, you printed my second letter and left out the half that mattered, which was the arithmetic. I set it down again. A web of forty ells at the price the manufacturer gives, less the weft I buy of him, less the candles, leaves me ninepence a day for eleven hours of it. You call that the warp of the world. I call it ninepence.
+
+  You answered then that you conceded the loom. You did not concede the ninepence. You went on to the slack thread under my hand, that I know before I see it, and said such knowledge was as good as any in your Hall. It is. I know the ninepence the same way, before I count it.
+
+  Your second letter came in a good hand on good paper and cost me fourpence to the carrier, which I had not got. I borrowed it of my sister and paid her back in kail. I do not complain of it. But you wrote, in the fourth line, that postage is a small obstacle to a mind in earnest, and I should like you to have the small obstacle exactly.
+
+  Old Gilchrist, who sits by Orr’s door, can tell whose loom is working by the sound of the shuttle through the wall. He has been wrong twice in forty years, and both times it was my loom, which he says is the only one in Paisley that changes its mind. I tell you this so that you will know the thing you praise as knowledge is, at bottom, an ear. It has no Hall in it, and it has been mistaken about me.
+
+  One thing your printer could not cut, because it was never in his case. The reed-hook drawn on the board of the first volume, in the copy at Orr’s, is mine. I traced it round my own, so that whoever has the book after us will know the size of the tool that paid for it.
+
+  *Paisley, the 20th of March.* — Sir, you asked what a web of gauze fetched in the year I took to the loom, and I had not the figure by me. I have it now. My father had it by heart, and it has gone down every year since, while the weft that the manufacturer sells us has gone up. I leave the subtraction to a man with a College. I do it myself every morning at six, before the shuttle.
+
+  My sister wishes you to know that the packman who sold her your book is dead, and that she has lent it so often that it is now in three houses. The first volume, which has the preface, is at Orr’s, the second at the baker’s, and the third is under a loom-leg in Seedhill, holding it level. She says that if you want it back you must collect it in pieces.
+
+  You wrote that I might come to the College in the winter and hear you lecture, as you do for any earnest working man. I cannot. The seven miles are nothing. But a man who is eleven hours away from his loom has lost his place at it, and there are forty waiting. I will read the lecture instead, if you print it, and read it aloud at Orr’s, and the eleven will tell you at Martinmas what they thought.
+
+  ---
+
+  *Paisley, the 2nd of May.* — Sir, you printed that my master stopped my candles because I said the French king lost his head for the price of bread. You did not print what came next: that he heard it from someone at Orr’s. There are eleven of us. I have not found out which. We read the paper now with the door open.
+
+  You told me to write nothing I would not have read out in the Sheriff’s court, your letters being opened at the Post Office. Your letter came to me with its seal lifted and set back crooked. So did the next. Then let the Sheriff’s court hear it plain: I am a weaver, on half-work since the war, and I can do arithmetic.
+
+  Your printer, I hear, was fined, and the fifth letter taken out of his case by order. His note says the fifth letter, on the just price, is wanting. He does not say whose it was. It was mine. I set it down again here, and the Sheriff may have this copy too, if he will send me back the linen.
+
+  ---
+
+  *The fifth letter, as I sent it.* — Sir, you have not answered my question, so I ask it harder. A just price: is it what the manufacturer will give, which is a fact, or what I can live on, which is a want, or what the web is worth, which nobody in Paisley has been told? You profess moral philosophy. This is the only question in morals I have.
+
+  You did not answer. That is the whole of the sixth letter, Sir, and I have been two years writing it. I do not think you were afraid. I think you were at a loss, and a man at a loss in a College has more places to stand than a man at a loss at a loom.
+
+  So I answered it myself, at Orr’s, at the window, by daylight, since the candles are still stopped. A just price is one both men could say aloud in the other’s hearing: the manufacturer to me at my loom, and I to him in his counting-room, and neither looking at the floor. The eleven voted on it. It carried, ten to one. I know now which.

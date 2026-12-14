@@ -1,0 +1,80 @@
+schema: 2
+id: the-vat-book-of-a-blue-dyer-at-elbeuf
+kind: book
+status: draft
+title: "The Vat-Book of a Blue-Dyer at Elbeuf"
+title_original: "Livre de cuves d’un teinturier en bleu, à Elbeuf"
+spine: "ELBEUF"
+author: "Augustin Lecerf, master dyer"
+date: { year: 1802, display: "Elbeuf, 1795–1802" }
+
+stratum: 4
+class: 6
+division: 90
+mark: LEC
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [21, 15, 2]
+  mass_kg: 0.3
+  binding: "a working notebook in dark blue cloth over boards, stained darker still at the fore-edge and the corners by blue hands, the leaves cockled with damp; a brass compass-rose let into the front board, its east-north-east point picked out; ELBEUF in ink on a paper label on the spine; only the Board's printed regulation pasted inside the front board is magnetic, and the filings cling to the inside of the board and the head of the spine; the part number in arabic on a small plate at the head of the spine"
+  cover: "A thick, cockled notebook in dark blue cloth gone almost black at the corners and along the fore-edge, where wet blue fingers have held it. The brass compass-rose let into the front board is dull but for its east-north-east point, which is bright. A paper label on the spine says ELBEUF in a big plain hand. Open the board and a printed sheet is pasted inside it; iron filings cling there, and in a little fern at the head of the spine."
+  condition: worn
+  colour: "dark blue"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: possesses
+    trigger: carry
+    ends: counter:quell
+    note: "His own pages ask nothing. The Board's page inside the cover would like you to match its blue. Quelled, it is a dyer's book."
+yield: { read: 2, shelve: 1 }
+room: lodestone-stack
+tells: [possesses]
+
+text: |
+  > *Pasted inside the board:* Dye to the pattern. Do not vary. Ask nothing of the blue.
+
+  *2 March 1795.* New woad vat: bran, madder, lime. Kept warm, like a cow in winter.
+
+  *4 May.* Vat three sulky. Fed it bran and sat up with it.
+
+  *5 May.* The cloth comes up yellow and blues in the air. Always a wonder.
+
+  *June 1795.* Took on a journeyman, Olivier, nineteen, from Louviers, who has hands like spades and a very quiet way of walking. He has never seen a vat before, and stood at the rim a full minute with his cap off. I said it would not bite, and he said he knew, and went on standing. By the end of the week he was feeding it before I was up.
+
+  *1796.* Matched the Board’s pattern. A good blue.
+
+  *Autumn 1796.* The Board’s printed pattern came in a roll from Paris, with a note that it was the blue. I hung a length of my own against it in the yard, in the wind, and the two were the same. I put the roll in the drawer and the cloth in the cart. The man from Rouen who buys the whole of the vat said the blue was the best in the valley.
+
+  *The winter of 1797.* The Seine rose past the second step of the yard, and we hung the cloth in the loft and sat up by the stove for four nights. Olivier carried the small vat’s lid up the ladder, and was ashamed of it, as if it were the vat itself. The water went down on the fifth day, and left a line of silt along the wall. I have not washed the line off.
+
+  *1798.* On dyeing days the Seine runs blue below the works.
+
+  *Summer 1798.* The washerwomen below the weir complain that the water is blue on dyeing days, and I have told them it is only the Board’s blue, which is a good blue. One of them, an old woman named Sidonie, held up her wrists to me, blue to the elbow, and laughed. I gave her a length of the second cloth for a shawl. She says her husband no longer knows her at dusk, and is the better pleased.
+
+  *1799.* Vat two willing all year, like a good horse.
+
+  *Midsummer 1799.* The cooper came from the Rue des Fossés to re-hoop the great vat, and took three days over it. He tapped each stave with his knuckle, and listened, as a doctor listens. I paid him in cloth, which he prefers, and a bottle of the cider. He said that a good vat is like a good marriage, and was not asked to say more.
+
+  *1800.* The journeyman married. The bride wore grey.
+
+  I gave Olivier a length of the pattern blue for a coat, and the bride a length of white for an apron. He wore the coat on the Sunday, and the whole street looked at it, and he walked a little straighter. Her mother said it was a very good blue. It is.
+
+  *1801.* Held a wet skein against the evening. The pattern’s blue exactly. Looked a long while.
+
+  *Autumn 1801.* A buyer from Rouen asked for any blue but the pattern’s, a little lighter, for a gentleman’s coat. I said I had only the one, and showed him the vats. He did not ask twice, which is not his way, and took the cloth as it came. He paid the same, and went away looking as if he had forgotten what he came for.
+
+  *1802.* Vat three sulky still, like its master.
+
+  *February 1802.* Frost on the yard, and the pump frozen. Olivier and I carried the water from the river in pails, and kept the stove going in the dye-house all night. The cloth went through the cold without a mark, and the blue came out as ever. Olivier’s wife brought us soup at two in the morning, and stood in the door to watch us eat it.
+
+  *1 May.* Up at six. Fed the vats.
+
+  Olivier came at seven, and we hung the first lengths in the yard. The wind was from the west, and the cloth dried quickly. The little girl from the lane, who is five, was set on the wall to watch, and counted the lengths on her fingers up to eleven. She said blue, and nothing else, which was right.
+
+  *2 May.* The cloth came up yellow, and blued, and was right.
+
+  *3 May.* Walked out in the evening along the river to the far bank, to see the works from there. The wall is long and low, with the smoke going up straight, and the Seine below it a little blue. A heron stood in the shallows and did not mind it. I went home to supper.

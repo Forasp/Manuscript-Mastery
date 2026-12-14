@@ -1,0 +1,43 @@
+{
+ "bmat": 1,
+ "base_color": [
+  1,
+  1,
+  1
+ ],
+ "base_maps": [
+  "cover_register-of-keepers-first.webp",
+  "cover_register-of-keepers-first_unid.webp",
+  "cover_register-of-keepers-sixth.webp",
+  "cover_register-of-keepers-sixth_unid.webp"
+ ],
+ "normal_maps": [
+  "cover_register-of-keepers-first_normal.avif",
+  "cover_register-of-keepers-first_unid_normal.avif",
+  "cover_register-of-keepers-sixth_normal.avif",
+  "cover_register-of-keepers-sixth_unid_normal.avif"
+ ],
+ "normal_scale": 1.0,
+ "orm_maps": [
+  "cover_register-of-keepers-first_orm.avif",
+  "cover_register-of-keepers-first_unid_orm.avif",
+  "cover_register-of-keepers-sixth_orm.avif",
+  "cover_register-of-keepers-sixth_unid_orm.avif"
+ ],
+ "roughness": 1.0,
+ "metallic": 1.0,
+ "occlusion_strength": 1.0,
+ "emissive": [
+  0,
+  0,
+  0
+ ],
+ "emissive_strength": 1.0,
+ "uv_scale": [
+  1,
+  1
+ ],
+ "wrap": "clamp",
+ "source": "art/tools/cover_arrays.py",
+ "room": "vestibule"
+}

@@ -1,0 +1,84 @@
+schema: 2
+id: the-dictionary-of-lord-novgorod-the-great-2
+kind: book
+status: draft
+review: [russian-reader]
+title: "The Dictionary of Lord Novgorod the Great: Its Ends, Streets, Officers, Trades and Customs, in the Order of the Letters, Part II"
+title_original: "Словарь Господина Великого Новгорода"
+spine: "NOVGOROD"
+author: "Fyodor Lukich Smolyaninov, clerk to the veche, of the Trade Side"
+date: { year: 1782, display: "Novgorod, the year 7290 from the Creation (1782)" }
+
+stratum: 2
+divergence: { year: 1478, point: "Moscow fails to take Novgorod, and Lord Novgorod the Great remains a free republic." }
+class: 0
+division: 50
+mark: SMO
+form: q
+
+language: russian
+physical:
+  dimensions_cm: [28, 22, 3.5]
+  mass_kg: 1.3
+  binding: "a quarto in birch-brown calf over boards, the front blind-stamped with a small veche bell, the title on the front in Cyrillic capitals in gilt; NOVGOROD in gilt on the spine, and the volume number (2.1 to 2.20) in arabic on a small plate at the head of the spine"
+  cover: "Smooth calf the warm grey-brown of birch bark’s outer skin, over stout boards. In the centre of the front a small bell is pressed into the leather without gilt, hanging in a little frame of two posts and a beam. Above it, in gilt Cyrillic capitals in three lines, СЛОВАРЬ ГОСПОДИНА ВЕЛИКОГО НОВГОРОДА, and below it, smaller, the numeral II. The corners are lightly rubbed; the book has been used at a desk, not carried."
+  condition: sound
+  colour: "birch brown"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+set: { id: the-dictionary-of-lord-novgorod-the-great, index: 2, of: 3 }
+room: catalogue-hall
+tells: [imprint-wrong]
+
+text: |
+  *The Dictionary of Lord Novgorod the Great. Volume the second, from Kremlin to Posadnik. Compiled by Fyodor Lukich Smolyaninov, clerk to the veche, of the Trade Side, in the spring of the year 7290 from the Creation.* The words a visitor will need first in this volume are Merchants’ Hundred, Pilots and Posadnik. A citizen needs none of them, and will tell the clerk he has them wrong.
+
+  **KREMLIN.** What Moscow calls its citadel, and what visitors from Moscow call ours. In this city the word is used only by those giving directions to Muscovites. See Detinets.
+  **KVASS.** Sold from barrels at both ends of the Great Bridge in summer, a denga the dipper. The best is on the Trade Side. The Sophia Side says otherwise, and sells more.
+
+  **LADOGA.** The old town down the Volkhov, at the lake’s edge, the city’s own since before the city kept count of what it owned. Boats bound for the Neva and the sea lie up there for a pilot. See Pilots of the Rapids.
+  **LANDS OF THE CITY.** See the preface to the first volume, which leaves them out, and is right to.
+
+  **LAVKA.** A stall in the rows of the Torg, each row selling one thing: the cloth row, the fish row, the candle row, the row where nothing is sold but opinions on the other rows. A lavka is rented from the elders of the Trade Side by the year and paid at the first snow. A man who sells in the wrong row is moved on, and takes it badly. **LAW.** The city’s law is kept in the veche’s chest and read out each spring to those who ask, and taken as read by those who do not.
+
+  **LETTERS.** Written on birch bark with a bone stylus, and carried by the carriers of each End. A letter to Pskov takes four days by the road and six by the lake in the autumn. The clerk has been asked whether a letter may be carried by a stranger, and says it may, and that the stranger may be asked what is in it. **MARKET.** See Torg.
+
+  ---
+
+  **MERCHANTS’ HUNDRED.** The guild of the wax merchants, which meets at its church of St John on the Opoki, on the Trade Side. A merchant enters it by paying fifty grivnas of silver and a length of Flemish cloth, and from then on his wax is weighed at the Hundred’s weigh-house and nobody else’s, and the Germans take its stamp on a cake of wax without breaking the cake to look.
+
+  **MILLS.** On the Volkhov, in the Slavna End, built on the bank and shared by those on it, so that every miller is in someone else’s debt and says so. In the spring, when the ice goes, the wheels are taken out and put in again, and the whole city comes to watch, and give advice. **MONEY.** The city counts in grivnas of silver, in kunas and nogatas, and in denga. The German Court counts in marks. The clerks pass a good part of every day in changing the one into the other, and are paid in neither.
+
+  **MOSCOW.** A city on the Moskva, to the south and east, with a Tsar. It besieged this city once, in the year 6986, and went home. Its merchants are welcome at the Torg and pay the visitors’ toll, which is the same as the Swedes’ and a little more than the Germans’. See Siege, the Year of the.
+
+  **MSTA.** The river from the east that brings the city its timber, floated down in rafts each spring as soon as the ice goes off, and its gusli-makers their maple.
+  **NEREV END.** On the Sophia Side, north of the Detinets: the oldest streets and the deepest bark. A Nerev cellar brings up more reading than a Slavna schoolroom.
+
+  **NEVA.** The short river by which boats pass from Lake Ladoga to the sea, shallow, quick and not long. Pilots of the rapids do not go there; its dangers are other men’s, and the toll-takers at its mouth. The city’s boats go down to it in the early summer and come up in the autumn, with a good deal more to say. **NEWS.** Carried to the Torg by the carriers of the roads, and published by the bell, and by the clerk reading from the steps of Yaroslav’s Court. The German Court has a third way, the letter-bag, and gets the same news a day later and in better handwriting.
+
+  ---
+
+  **NOVGOROD, LORD, THE GREAT.** The city’s own style, as on its seals and at the head of every treaty: Lord, because the city has no lord but itself; Great, because it is. Visitors take it for a man. A Lübeck skipper once asked at the German Court’s gate to be presented to him, and was taken across to the veche, and was.
+
+  **OBZHA.** The unit by which land is taxed in the city’s lands: as much as a man and a horse can work in a year, which is different in every district, and differs again between men. A clerk sent to measure an obzha will be told the horse was ill that year. He writes it down, and sets the obzha as the neighbour’s was set, and the neighbour’s is told the same. It is the one measure in the city that every citizen can recite and no citizen can measure.
+
+  **OFFICERS OF THE CITY.** The posadnik and the thousand-man, chosen at the bell; the elders of each End, chosen by their End; and four clerks of the veche, who write down what the veche decided, which is not always what it shouted. The clerks are not chosen. They are found, in the Ends, by having good hands and no opinions they will admit to.
+
+  **OPOKI.** The quarter on the Trade Side where the wax merchants have their church and weigh-house, and where the candle-sellers have their street. It smells of honey and tallow on a warm day and of nothing at all in a frost, when the stalls are shut. A stranger who asks for the Opoki in the Slavna End will be told it is down the road, which is true of everything. The wax weighed there goes to the German Court by sledge in the winter, and the Hundred counts every cake.
+
+  **PAVEMENTS.** The streets are paved with split pine logs laid crossways on runners. When a pavement wears through, a new one is laid on the old, and the city rises by a pavement every lifetime. In the Nerev End the clerks once dug down through twenty-eight of them to the first, which was very well laid, and is dry still.
+  **PELTS.** See Fur.
+
+  **PETITIONS.** Brought to the veche on the day it sits, and read out from the steps by a clerk, the petitioner standing below with his cap in his hand. A petition that begins in praise of the veche is read slowly, and one that begins with a grievance is read quickly, and neither is decided before the dinner-hour. The clerks say a petition should be as short as a bark letter. The veche says it should be shorter.
+
+  ---
+
+  **PILOTS OF THE RAPIDS.** Between the city and Ladoga the Volkhov runs over rapids, and no laden boat goes down them without a pilot of the rapids, of whom there are some forty families, licensed by the veche. A pilot who loses a boat pays for it. None has paid in living memory, and they say so, often.
+  **PIPES.** Under the streets of the Detinets run drains of hollowed logs, older than the walls.
+
+  **PLANKS.** Sawn in the Msta country and floated down in the spring with the logs, and laid on the Great Bridge, where they are renewed every few years in the order of their wearing. A plank taken from the bridge is the property of the city and may be seen at the Torg for a week, with the name of the man who fell through it, if any. **PORTERS.** The carriers of the Torg, who work in pairs and are paid by the load, and who drop nothing. A porter who drops a load pays for the load, which is why the city’s porters have the best hands in the Ends.
+
+  **POSADNIK.** The first officer of the city, chosen every spring at the veche bell by the shout of the citizens. He presides at the veche, heads its council, and sees that what it decides is done. He is paid nothing, which is why the office goes to rich men, and the veche shouts at him, which is why rich men hesitate.
+
+  Those who stand for posadnik stand in Yaroslav’s Court with their supporters behind them, and the loudest side has it. If the shout is close, the clerks count heads, and are thanked by neither side. A posadnik who has served is called old posadnik for the rest of his life, and sits on the bench at every veche after, where he is shouted at by name.

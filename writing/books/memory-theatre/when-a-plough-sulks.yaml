@@ -1,0 +1,70 @@
+schema: 2
+id: when-a-plough-sulks
+kind: book
+status: draft
+title: "When a Plough Sulks: the Tempers of Small Minds, for the Children Who Teach Them Manners"
+spine: "SULKS"
+author: "the Breckland Board of Instruction"
+date: { year: 2158, display: "Swaffham, 2158" }
+
+stratum: 3
+divergence: { year: 2073, point: "Ploughs and mills are given small minds, and farm children are set to teach them manners." }
+class: 1
+division: 45
+mark: SUL
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [21, 15, 0.6]
+  mass_kg: 0.1
+  binding: "one of three slim handbooks in covers of grown felt the blue of a tractor’s paint, the corners rounded for small hands, a cartoon plough with a frown printed on the front that seems to smile when the handbook is closed; SULKS in white on the spine, and the part number in arabic on a small plate at the head of the spine"
+  cover: "A small handbook in a cover of soft grown felt, a bright hard blue like the paint on a farm machine, the corners rounded and a little fluffy from handling. On the front, a cartoon plough printed in white, with two round eyes and a heavy frown. Shut the handbook and look again, and the frown seems to have lifted at the corners. SULKS in white on the spine."
+  condition: sound
+  colour: "blue"
+
+length: excerpt
+effects: []
+yield: { read: 2, shelve: 1 }
+room: memory-theatre
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  *For the children of the Breckland farm-schools who teach the small minds their manners. Read it in the shed, where the machine can hear you, and read it kindly. A plough that hears itself described as a problem will become one.*
+
+  A plough that sulks will pull left all morning to show you. It is not broken. It wants to be cleaned before it is put away, and you did not, because it was raining and you were cold. Clean it now. Tell it you are sorry. It will pull straight by dinner, and it will not mention it again.
+
+  A mill frets in a high wind the way you fret before a test. It is not afraid of the wind; it likes the wind. It is afraid of doing badly in it. Stand by the door and tell it what it is doing well. Be particular. “Good” is not enough for a mill. “That was a clean sack” is.
+
+  A pump sulks in frost, and everyone supposes it is the cold. It is partly the cold. It is also that the pump has been asked for more than it likes all through the autumn, and has put by a little hardness against the winter, as you put by a coat. Go to it early, before the water is wanted. Speak to it with your hand on the handle. It will give you a little, and then more, and by the time the cattle come it will have forgotten that it was cross.
+
+  The threshing drum boasts. This is not a fault, and the Board asks you to hear it kindly, since a thing that does a great deal in one day has earned a little talk. It will tell the whole yard that it cleared the long field in a morning. Say that it did. Ask how. A drum that has been asked how will tell you, at length, and be quiet for the rest of the afternoon.
+
+  ---
+
+  When the Board sends a new seed-drill, the old harrow will drag its tines across the yard, come in late, and leave a strip unharrowed by the hedge, where the drill will see it. This is jealousy. It is not wicked. It is what a small mind does with a big feeling that it has no word for yet.
+
+  Do not tell the harrow that the drill is not better. It is better, at drilling. Tell the harrow what the drill cannot do, which is harrow. Let the harrow go out first in the morning, and let the drill watch. By the end of the week they will be working the same field without a word, which is the most you can ask of anybody.
+
+  There are three things the Board would have you do for any temper, in any machine. Notice it. Thank it. Let it rest. Most sulks are a machine that has not been noticed. You would sulk too, if you worked all day in a field and nobody said so.
+
+  Do not, in anything you say to a machine, raise your voice. A raised voice is a large thing, and a small mind has not yet the room to put it. It will take the loudness for the meaning. You may be as firm as you like, so long as you are quiet, and you may say the same thing three times in the same low voice and be believed at the third. This is true of children also, as you know.
+
+  A machine that was ill-used before it came to you will flinch. The Board has such machines in its yards: a seed-drill from a failed holding, a harrow that spent a winter in a ditch. They will pull away from the hand that reaches for the harness. Do not insist. Stand by with the harness on your arm and talk of something else, the flint, the weather, the price of wool, until it comes to you of its own accord, which it will, being curious.
+
+  ---
+
+  Thank a machine for the work it did, not the work you wanted. A plough that went crooked through the flint by the beck still went straight for most of the field. Thank it for that part, out loud, at the headland. It will try the flint again tomorrow, and do better, because it wants to.
+
+  Let it rest. A tired machine is a cross machine, like you at the end of harvest. Leave it in the shed with the door open, so that it can see the field. Do not ask it anything. Do not give it a new job to cheer it up. It will be itself by morning.
+
+  A shy machine says nothing at all, and the shy ones are the ones most often passed over. A gate-latch will hold fast when you try it and slip when you do not, and a lamp-brace will work for the shepherd and fail for the child. They are not stubborn. They are waiting to be asked in a voice they know. Ask them every day in the same words, and one day they will answer in the same way, and you may thank them for it.
+
+  Never compare. Do not say to the mill that the drill is quicker, or to the drill that the plough is stronger, or to either that a machine at Swaffham does it better. They will not think that the machine at Swaffham is better. They will think that you have stopped liking them. A comparison is a very large thing to say to a mind that is only a few months old.
+
+  *For teachers.* Children ask whether the machines really have tempers, or only act as if they did. The Board does not know. We have asked the machines, and they do not know either. Treat them as if they do. It costs nothing, and it is very good practice for people.
+
+  *A last word, for the teacher.* When a child tells you that a machine has been cross with her, and she is upset, ask her what she did before it started. She will say nothing at first. Ask again. By the third asking she will tell you, and the thing she tells you is nearly always something small, a gate left open, and she will cry a little, and the machine, it may be, will go a little quieter in its work. Let them. It is not a bad thing for either to learn.
+variants:
+  - paragraph: 2
+    text: "A plough that sulks will pull left all morning to show you. It is not broken. It wants to be cleaned before it is put away, and you did not, because it was raining and you were cold. Clean it now. Tell it you are sorry. It will pull straight by dinner, and it will mention it, once, at the headland."

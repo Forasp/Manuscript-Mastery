@@ -1,0 +1,76 @@
+schema: 2
+id: the-diary-of-wietske-de-gruijter
+kind: book
+status: draft
+title: "My Diary, by Wietske de Gruijter, Aged Ten, of the Tiel Glass"
+title_original: "Mijn dagboek, van Wietske de Gruijter, tien jaar, van het Tielse glas"
+spine: "WIETSKE"
+author: "Wietske de Gruijter"
+date: { year: 2131, display: "Tiel, 2131" }
+
+stratum: 3
+divergence: { year: 2041, point: "The drowned lowlands are roofed in glass, and orchards are taught to fruit by lamplight." }
+class: 9
+division: 45
+mark: GRU
+form: ""
+
+language: dutch
+physical:
+  dimensions_cm: [21, 15, 0.6]
+  mass_kg: 0.09
+  binding: "each part a school exercise book in limp boards of pressed pear-leaf, glossy green, a lamp sticker on each front that glows faintly honey-coloured in the dark; WIETSKE in felt pen, and the part number in arabic on a small plate at the head of the spine"
+  cover: "A floppy exercise book whose covers are pressed from pear leaves, glossy and bright green, the veins still showing like the lines on a hand. In the middle of the front, a round sticker of a hooded orchard lamp that gives off a faint honey-coloured glow when the light is low. Across the top, in fat purple felt pen: WIETSKE. KEEP OUT. A corner has been chewed. A small plate at the head of the spine carries the part number."
+  condition: worn
+  colour: "pear-leaf green"
+
+length: excerpt
+effects: []
+yield: { read: 2, shelve: 1 }
+room: chronicle-stacks
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  Today the lamps changed at four and Oma said the old words to the big lamp in row nine, which is not allowed, and the Conference pears went pink on the side facing it. Papa says it is the new licence. Oma says it is manners. I am writing down both, so I can see later who was right.
+
+  The Water Board inspector came about the roof-tithe. She has a meter that clicks when you point it at a lamp and boots that do not get muddy, which I watched the whole time to see how. She said our roof is in arrears. Papa said the roof is in the sea, and paid. Afterwards he sat in the packing shed for an hour and did not pack anything.
+
+  The long white is for working and the honey light is for the trees, after the change. I do the courtesy round on row three after school, which means walking down the row in the honey light and telling the Elstars what day it is. Papa says they do not need it. Oma says nobody needs it, that is why you do it.
+
+  ---
+
+  I asked Oma to teach me the old words. She said they are not secret, they are only old, and you do not learn them, you hear them a lot. So I went down row nine with her every day this week and heard them. I am not writing them down. Oma says you do not write them down, so I am writing down that I did not.
+
+  On Saturday I climbed the maintenance ladder in the north wall, all the way, which is forty-one rungs and not allowed, to where the glass is. It is thicker than my arm is long, and green, and very cold, and it hums. I put my hand flat on it. Through it there was the sea, which I knew, but I had never seen it this close.
+
+  Then a fish came. It was flat and grey and as big as the kitchen table, and it lay down on the glass right over my hand, and looked at me with both eyes on the same side of its face. I looked back. Neither of us went away for a long time. Then it did, and the light came back green, and I climbed down.
+
+  ---
+
+  Papa was very angry, mostly because he was frightened, Oma says, which is the worst kind of angry. I have to do row three and row four for a month. Oma was not angry. She said when she was my age there was no glass over Tiel at all, only sky, and that she would have given a lot to see a fish look at her.
+
+  The inspector came back with her meter and pointed it at row nine for a long time. She said the reading was wrong for the licence, and asked Papa what he had done. Papa said nothing. Oma said good evening to the lamp, and the meter clicked. The inspector wrote something down and then crossed it out.
+
+  The Conference pears came in heavy, and the ones from row nine are pink on one side, all of them, on the side that faced the big lamp. Papa says the licence. Oma says manners. I have read back through this whole book to see who was right, and I think it was Oma, and I am going to keep writing until I am sure.
+
+  ---
+
+  I did row three and row four with the courtesy round every day this week, which is a month of it in a week if you count the walking. The Elstars on row four are ahead of the Elstars on row three, and nobody knows why, so I told both of them. Row four was shy. Oma says that is how Elstars are.
+
+  At noon on Wednesday the shadow of a shoal went over the whole roof, one long dark patch sliding across the green and across the pears, as slow as a cloud but with fins at the edges. The lamps in row nine went on at their usual hour and nobody noticed, because we were all looking up. Papa stood in the packing-shed door with a crate in his arms for the whole of it. When it was gone he said ‘herring,’ and went on with the crate.
+
+  Mevrouw Aalbers set us an essay at school: *What is the roof for?* I wrote that it is for keeping the sea off and the light on, and that Oma says it is also for being looked through, and that I did not know which of us was right. I did not put in the ladder or the fish. She gave me a seven and wrote *see me* under it, and I have not gone.
+
+  ---
+
+  We packed the Conference pears on Friday, Papa and Oma and I, in the shed, with wool between each layer. The row nine pears went in their own crates, pink side up, which Papa says is an affectation and Oma says is courtesy to the pear. The buyer from Rotterdam looked at them for a long time and asked if the colour was a licence fault. Papa said it was a manners fault, and the buyer wrote that down, I saw him.
+
+  The inspector came a third time, without the meter. She said she had only come about the roof-tithe, which was plainly not so, since the tithe is paid in March. Oma gave her tea. She sat in the kitchen looking at the window, which looks out at row nine, and said nothing for a long time, and her boots had mud on them this time, which I noticed. When she went she left the meter on the table by mistake, and came back for it, and pointed it at nothing.
+
+  A storm on Sunday. The sea over the roof went the colour of strong tea and the whole glass hummed lower than I have ever heard it, so that the cups moved on the shelf. The lamps changed at four as they do, and Oma said the old words to the big lamp in row nine, which is still not allowed, and stood with her hand on its post until the hum went up again. I held her other hand. Papa watched from the shed door and did not say anything about the licence.
+
+  Oma got out her box of photographs from before the glass. In one a field is flat and brown to the edge of the picture, and over it there is only a pale sky and one heron, standing. She says that is where row nine is now, and that the heron has not been replaced. I asked if she missed the sky. She said she has this one now, which is green and has fish in it, and that a person should not be greedy about skies. I am going to keep writing, because I am still not sure.
+variants:
+  - paragraph: 9
+    text: |
+      The Conference pears came in heavy, and the ones from row nine are pink on one side, all of them, on the side that faced the big lamp. Papa says the licence. Oma says manners. I have read back through this whole book to see who was right, and I think it was Papa, though I do not remember writing half of it the way it reads now.

@@ -1,0 +1,78 @@
+schema: 2
+id: the-record-of-the-thirty-first-sailing
+kind: book
+status: draft
+review: [chinese-reader]
+title: "The Record of the Thirty-First Western Sailing, as Presented to the Ministry"
+spine: "TREASURE SHIPS · WESTERN SAILING"
+author: "Cao Wenyuan, secretary of the Ministry of War"
+date: { year: 1533, display: "Nanjing, the twelfth year of Jiajing (1533)" }
+
+stratum: 2
+divergence: { year: 1433, point: "The treasure fleets are never recalled, and the Ming keep sailing west." }
+class: 9
+division: 70
+mark: CAO
+form: ""
+
+language: classical-chinese
+physical:
+  dimensions_cm: [28, 17, 0.9]
+  mass_kg: 0.14
+  binding: "sixteen thread-bound fascicles in yellow-brown silk-covered boards, stab-sewn in brown silk; the Ministry’s seal in red on each title slip, TREASURE SHIPS · WESTERN SAILING with a small edition star; the fascicle number in arabic on a paper plate at the head of the spine edge"
+  cover: "Stiff boards covered in a dull yellow-brown silk, the colour of weak tea, faintly figured with cloud-scrolls that show only when the light slants. A long white title slip at the upper left, in neat columns of small characters, with a square red seal stamped half on the slip and half on the silk. A tiny five-pointed star is printed below the title. The edges are clean, square and barely handled."
+  condition: sound
+  colour: "yellow-brown"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: map-gallery
+tells: [imprint-wrong]
+rewrite_of: verses-of-the-treasure-ships
+
+text: |
+  *Juan 1. Of the ships and the men.* Respectfully compiled by Cao Wenyuan, secretary in the Bureau of Operations of the Ministry of War, from the logs, muster-rolls and declarations of the thirty-first western sailing, which left the Longjiang yard in the tenth year of Jiajing and returned in the twelfth, and presented to the Ministry in good order.
+
+  Ships sent out, sixty-two: treasure ships of nine masts, nine; horse ships, fourteen; grain ships, twenty; warships and water ships, nineteen. Men sent out, by the rolls, twenty-six thousand four hundred and eleven, of whom the officers, pilots, interpreters, physicians, carpenters, caulkers and cooks are entered by name in the second register, and the rest by number.
+
+  The second register gives the officers and the rest by their callings. Pilots, forty-four, of whom the senior are of Fujian and Quanzhou, where the sea is learned in boyhood. Interpreters, thirty-one: nineteen for the languages of the Western Ocean, nine for the tongues of the east coast of Africa, and three for the speech of the Folangji, who were engaged at Malacca and found competent. Physicians, twelve, with their dispensers; astronomers, five, who keep the star-plates.
+
+  The cooks are entered at one to every forty men, which is the rule, and the Ministry notes that in every sailing the cooks of the grain ships have been the best fed in the fleet. This is thought to be a matter of the grain. Live animals carried for the officers’ tables, by count at departure: pigs, hens and ducks, three thousand and ninety. By count at return: none.
+
+  The yard at Longjiang reports that the timbers of the nine-masted ships were of the yard’s own planting, and that the rudders were hung by the same families as before, father and son. The Ministry notes this as evidence of good order. It is not the Ministry’s concern what the caulkers write on the walls of the wine-shops by the slipways.
+
+  ---
+
+  *Juan 2. Of the ports.* The fleet called in the proper order at Champa, at Java, at Malacca, where the fleet’s storehouse stands, at Ceylon, and at Calicut, where the stone tablet of the first sailing was found standing, and was washed. From Calicut it crossed to Hormuz and to Aden, and from Aden went south by the coast to Mogadishu and Malindi.
+
+  From Malindi the fleet went on to Sofala, which is the furthest post of the Ministry’s couriers, and beyond Sofala rounded the cape the Folangji call Good Hope and the pilots call the Cape of the Open Purse. The Ministry has adopted neither name, and enters it as the Southern Cape, which is accurate, and does not encourage sentiment.
+
+  The stone tablet at Calicut, as above, was found standing, and was washed. The magistrate of the port asked that it be cut again, the rain having softened the characters, and the fleet’s stone-cutter was sent ashore for a day. He cut each character as it was and no deeper. The magistrate gave him a basket of pepper, which the Ministry has entered under gifts of no consequence.
+
+  At Malacca the fleet’s storehouse was found in good repair, with its stock of rice, dried fish and rope, and the watch of sixty men who keep it, of whom two descend from men of the first sailing, by the register. Eleven ships were refitted there in nineteen days, the caulkers working in watches. The keeper of the storehouse rendered his account in verse, which the Ministry has returned to him with a request for prose.
+
+  At Hormuz the fleet took on horses for the Ministry’s stables, eighty-seven in number, of which seventy-three reached the quays at Longjiang alive. The remainder are entered under losses, with their ages and colours. The horse ships are fitted with slings, and a groom is allowed to every two animals. The Ministry notes that the horses were more seasick than the men, and recovered more quickly.
+
+  From the Southern Cape the fleet sailed north along the western coast, trading little, to the Folangji port of Lisbon, where it lay forty days. From Lisbon a squadron of six ships went further north, into seas where, by the log of the sixth ship, the sun does not set at midsummer. The squadron returned. Its log is incomplete. It has been entered as received.
+
+  ---
+
+  *Juan 3. Of the losses, and the gifts.* Ships sent out, sixty-two. Ships returned, fifty-one. Of the eleven, four were lost to weather off Sofala; seven sailed on beyond the post and are not accounted for. Their letters are not the Ministry’s concern. Gifts received at Malindi: one beast, spotted, very tall, of uncertain temper. It did not survive the voyage. The Ministry regrets it.
+
+  Envoys received and brought to the capital: from Calicut, two; from Hormuz, one, with horses; from Aden, one; from Malindi, one, who wished to see the beast again, and was told, and wept. From Lisbon, one, a gentleman of the Folangji court, who asked the purpose of the sailings. The interpreter gave him the ancient answer. He wrote it down.
+
+  Men lost, by the rolls: of sickness, one thousand two hundred and six; of weather, nine hundred and forty; of fighting, thirty-one; of desertion at foreign ports, two hundred and eighteen, the greater part at Lisbon, which the Ministry notes. Of the seven ships beyond the post, two thousand nine hundred men, entered as absent, there being no column for the purpose.
+
+  Stores consumed, by the muster of the grain ships: rice, two hundred and thirty thousand dan; dried and salted fish, nine hundred thousand jin; water, by the cask, which cannot be reckoned, there being springs at every port and none on the passage to Sofala. The physicians’ chests were opened at Malindi and again at the Southern Cape. Their remedy for the sickness of the long passage, pickled ginger and green tea, is recommended to the Ministry for every sailing hereafter.
+
+  ---
+
+  *Juan 4. Of the edict, and the charts.* In the twelfth year, in the fifth month, the fleet having come in, an edict was received from the Throne that the western sailings are at an end, their purpose being accomplished and their cost remarked. The Ministry received it with respect. The yard at Longjiang is to build river-boats. The rudder families are to be informed.
+
+  The yard at Longjiang was informed on the same day. The master of the yard asked, through the Bureau, whether river-boats might be built from the nine-masted ships’ timbers, which are seasoned and sound. The Bureau replied that timbers are to be reckoned as stores, and that the yard may build river-boats of its own planting. The master has been seen to walk the slipway every evening since, looking at the nine-masted hulls where they lie in the mud.
+
+  In obedience the following were surrendered to the Bureau of Operations by the commanders and pilots of the fleet, and are here inventoried: charts of the western ocean, in rolls, one hundred and twelve; star-plates for crossing, by the height of stars measured in fingers, forty; logs of the thirty-one sailings, nine hundred and four fascicles; letters, undelivered, four sacks.
+
+  All of these the Ministry has received, counted, sealed and placed in the inner archive of the Bureau, to be kept, by order, where nobody will need them. The secretary who compiled this record is satisfied that nothing has been lost. He has entered the four sacks of letters last, as being of least consequence, and has not opened them, and has kept the key.
+
+  Of the commanders. Their names, titles and seals are entered in the third register, with the date on which each laid down his seal. Not all have done so in the same month. The senior pilot of the grain ships laid down his in the sixth, and has since asked that it be returned to him as a keepsake of the voyage. The request is under consideration. The Ministry does not wish to refuse a man in the first month of his rest.

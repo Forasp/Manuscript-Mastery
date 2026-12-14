@@ -1,0 +1,79 @@
+schema: 2
+id: words-for-the-whale-roads
+kind: book
+status: draft
+title: "Words for the Whale-Roads: What the Crews of the Biscay Ferries Say at the Crossings"
+spine: "WHALE ROADS"
+author: "Garazi Iturralde, master of the ferry between Bayonne and Gijón"
+date: { year: 2148, display: "Bayonne, 2148" }
+
+stratum: 3
+divergence: { year: 2096, point: "The Biscay Accord is signed between the coastal states and the whales, who are found to have been asking for one." }
+class: 2
+division: 50
+mark: ITU
+form: ""
+
+language: basque
+physical:
+  dimensions_cm: [16, 10, 1]
+  mass_kg: 0.12
+  binding: "a pocket book in a cover of grown sea-leather the dark blue of deep water, the leaves of a paper that sheds spray, the long low line of a whale’s back pressed into the cover; WHALE ROADS in white on the spine, and the part numeral in arabic on a small plate at the head of the spine"
+  cover: "A small, thick-cornered book in a smooth grown leather of so dark a blue that it looks black until it is tipped to the light, and cool and slightly slick, like a wet rock. Pressed into the front, low down and running the whole width, one long shallow curve, the back of a whale just breaking water, with a small notch where the fin is. Drops of water run straight off the leaves and leave no mark."
+  condition: worn
+  colour: "dark blue"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: chapel-of-rites
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  I have taken the Itsaso across the Bay from Bayonne to Gijón and back for nineteen years, under the Accord. My crews say a few words at each stage of the crossing. They are not prayers, and the Office at Bayonne calls them courtesies. I have written them down because the new hands keep asking for them, and because each crew says them a little differently, as the whales do.
+
+  *At the bar of the Adour, going out.* Engines up. Lights as the season asks. Everyone on deck who wants to be, and nobody on deck with an instrument. That last is the Office’s rule in the fin whales’ road, and ours on the whole crossing, since a whale-road moves and a ferry cannot always tell where it has got to.
+
+  *Before the canyon.* We are the Itsaso, two engines, running loud, going west. We are slow on purpose. *If they answer.* Thank you for the road. *If they do not.* Thank you for the road. The words are the same. The new hands think the second is for nobody. It is for the road, and the road is theirs.
+
+  ---
+
+  The hull is announced over the Cap Breton canyon because the Accord asks that engines be heard coming, and we are glad to be heard. The fin whales use the road from the canyon to the shelf edge, and they do not like to be made to hurry. Nor do I. On a quiet night you can feel the canyon under the keel, though there is nothing to feel.
+
+  *If one is heard on the hydrophone.* Whoever is on watch says *egun on*, good day, even at night, and enters the hour. Nothing more. We do not answer in their manner, since we cannot, and the Office asks us not to try. The bridge goes quiet for as long as the sound lasts. I have known it last an hour.
+
+  *Over the Santander canyon, from midnight to noon.* The sounder off. No horn short of collision. The beaked whales are down there doing whatever they do, which they have never told the Office and are not going to tell us. The word here is no word. The crew lowers its voice without being asked, which is the only part of this book I never had to teach.
+
+  ---
+
+  *On a moonless night, anywhere in a road.* Deck lights down. My bosun says *barkatu*, sorry, as she dims them, to the whales or the lights, she has never said which. On those nights the wake kindles cold blue behind us, and you see why they want the dark.
+
+  *At the far side, under the Gijón breakwater.* Engines down. *Gracias*, from the Spanish hands, *eskerrik asko* from the Basque, *merci* from the cook, who is from Pau and makes a point of it. Thank you for the road. Then the lines go ashore and we are a ferry again, late as usual.
+
+  *Off the Landes, from December to March.* We keep to the outer line, well off the calving ground between Mimizan and Capbreton, where nothing with an engine is let in. The engine room is told, and the engineer says *bai*, yes, which is Basque and sufficient. On a clear morning somebody on the dunes may be counting, and we are asked to give them nothing to count but whales.
+
+  *Meeting a family of the pilot whales, on the Landes shelf.* There may be forty of them, travelling together, and they do not like to be divided. The bridge says *the whole*, aloud, once, so that the helm has heard it. We pass round the whole of the family or lie off and wait for the whole, as the Accord asks, however late it makes us.
+
+  *In the sperm whales’ road, from dusk.* We give way from dusk until dawn, and slow to whatever the watch thinks is slow, and then slower. The whales are far below and do not mind what passes over them by day, but by night the road is in use. My bosun says *gau on*, good night, to the water, and the watch laughs, and nobody has ever asked her to stop.
+
+  ---
+
+  *When a passenger wants us to stop and look.* They always do. The Accord asks that nobody stop in a road to look at the whales: look while moving. Our purser says it with great charm in three languages, and most passengers find that a whale seen from a moving ferry is quite as large as one seen from a stopped one.
+
+  *When somebody brings out a guitar.* The Office’s rule bars music on deck in the fin whales’ road, and a road moves, so on the Itsaso there is none on deck from the bar of the Adour to the lights of Gijón. We have lost two good accordionists to this. They play in the bar below, which the Office has so far not taken up, and the whales have not complained.
+
+  *When the buoy-boat is seen rowing.* Twice a year, in April and in October, a boat goes out to the listening buoys with its crew at the oars and the spare parts in their laps. We pass wide, and slow, with the flag dipped, and the whole deck calls *good rowing*. It is the only courtesy in this book that is offered to people.
+
+  ---
+
+  *In fog over the Santander canyon, between midnight and noon.* No sounder and no horn short of collision, and a lookout in the bows who is told to speak, not shout. We go dead slow, and the mate reads the depth off the chart in her head, as her mother did. The word is *eyes*. A fog is not a collision, and the Office has not yet been asked to agree that it is.
+
+  *What I tell the passengers the whales are saying.* Nothing the Office has put in writing. The fishermen of Capbreton, who knew them before the Accord, said that a beaked whale that came up twice beside a boat and went down again meant *not here*, and that a sperm whale lying across a lane at dusk meant *not now*. I tell this to those who ask, and add that the fishermen lost a night’s catch by it and did not report it. That is the whole of what I know of the whales’ language, and I think the Office would say much the same.
+
+  *On the return, over the Adour bar.* The log is written up in the plainest French on the bridge, since the buoys read the logs now, and a log that says only the time is not thought a good one. Whoever writes it enters every road we crossed and whatever was heard, and signs. Then the engines come down and the passengers go ashore, and the new hands are shown the last words, which are *the road was clear*, or *the road was not, and we waited*.
+
+  The new hands ask why we say the words when nothing answers. I tell them the Accord is not a conversation. It is a treaty, and a treaty is kept on the days when nobody is checking. The whales tell the buoys who broke it. Nobody tells the buoys who kept it. We say the words, and the road is theirs.
+variants:
+  - paragraph: 18
+    text: |
+      The new hands ask why we say the words when nothing answers. I tell them the Accord is not a conversation. It is a treaty, and a treaty is kept on the days when nobody is checking. The whales tell the buoys who broke it. Nobody tells the buoys who kept it. We say the words, and the road was theirs first.

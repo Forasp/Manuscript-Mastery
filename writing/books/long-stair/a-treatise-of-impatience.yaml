@@ -1,0 +1,75 @@
+schema: 2
+id: a-treatise-of-impatience
+kind: book
+status: draft
+title: "A Treatise of Impatience, Written at Dinner, in Answer to Thomas Aske"
+spine: "A TREATISE OF IMPATIENCE · DORSETT"
+author: "Ralph Dorsett, merchant in paper"
+date: { year: 1625, display: "London, 1625" }
+
+stratum: 0
+class: 1
+division: 20
+mark: DOR
+form: q
+
+language: english
+rewrite_of: a-treatise-of-patience
+physical:
+  dimensions_cm: [20, 15, 1.4]
+  mass_kg: 0.4
+  binding: "four small quartos in claret morocco gilt, far finer than the book they answer: a gilt roll-border on both boards, gilt edges, marbled endpapers, a small gilt knife and fork crossed at the foot of each spine; A TREATISE OF IMPATIENCE · DORSETT in gilt, and the course numeral in roman on a gilt plate at the head of the spine"
+  cover: "Rich claret-red goatskin with a fine grain, glossy and hardly handled, framed on the front by a narrow gilt border of little leaves. The edges of the leaves are gilt and catch the light. No title on the front, only, in the centre, a small gilt oval with a covered dish in it. At the foot of the spine, a gilt knife and fork laid crosswise as if at the end of a meal. It looks like a book that cost more than it should have."
+  condition: sound
+  colour: "claret"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: long-stair
+tells: [imprint-checks]
+
+text: |
+  *The First Course: the Soup.* Master Aske writes that I am at my dinner and not thinking of him. I am at my dinner. I am thinking of him. I think of him at the soup, which is thin since the Lent of ’twenty-two; at the capon, which I can no longer afford; and most of all at the cheese, which is Normandy, like my paper, and like my paper, unpaid for.
+
+  He writes that to hate the creditor is to send him a letter every hour that he never reads. I have read them all. I bought them of his brother’s stall in Paul’s Churchyard, bound in sheep, at sixpence, and I have them by my plate.
+
+  He bids his readers pity the creditor a little, since it passes an afternoon. I do not want pity. I want eleven reams of Normandy paper, or their price, which was four pounds eight shillings at Rouen and five pounds at my door. Pity I can have of the parson, and do, on Sundays.
+
+  I will set down the soup’s accounts, since Master Aske sets down his. A bowl at my table costs, with the bread, a penny farthing, and there are eleven bowls in a week, one of which goes to the maid, who ought to be paid in money. At Rouen I had an agent, Pierre Lemaire, who shipped the eleven reams to Gosse on my account and has sent me a letter of regrets by every boat since. I have had the regrets, and not the price, and they come to me dearer than the carriage.
+
+  My wife says I should not speak of Aske at table. I say it is the only place a man may speak of what he cannot afford to say in the shop. The boy who waits on us has been taught to put the salt between us, as a magistrate puts his staff between two quarrelling carters, and to take away my bowl before I have decided how I feel about it.
+
+  ---
+
+  *The Second Course: the Fish.* It is Friday, a fish day by statute, and I am eating a herring and considering Humphrey Gosse. Master Aske says Gosse is in Antwerp. Gosse is in Southwark, keeping a ballad-stall by the Bear Garden under the name of Goss, without the e, and Aske knows it, for he has bought ballads of him.
+
+  He writes that the paper is now a sermon. It is. Gosse sold it to a printer of sermons on the Bankside the week it came off the Rouen boat, under my price, and took the money over the bridge. I have heard the sermon. It was on the text *Owe no man any thing*, and the paper was very good.
+
+  Of Lancelot Fenn, the vintner in the next bed, whom he made his friend because it was cheaper: Fenn’s creditor is my wife’s cousin, for a tun of Gascon wine that turned on the way up from Bordeaux. I have had the cousin to dinner, at the fish. We talked of Fenn. I will come to it.
+
+  A herring is a poor man’s argument, being all bone and one point. Aske says in his second book that the patient man pities the man in the next bed; I note that the man in the next seat at the Mitre last Tuesday was a salter owing me for forty reams of royal, and he did not look at all pitiable until I spoke to him. I eat the herring head first, so that I may see what it thinks of me.
+
+  The attorney’s bill came on the Friday with the fish: fourteen shillings and fourpence for the Ludgate business, itemised. There was the writ, the warrant, a clerk to carry both, and a clerk to explain why the first was late. I paid it. I pay everything that comes with a fish, for a man does not care to be unjust on a Friday.
+
+  ---
+
+  *The Third Course: the Capon, of which there is none.* Here is what Master Aske leaves out, being patient with himself. He was not Gosse’s surety. He was his partner. I have the bond beside the empty dish: Humphrey Gosse and Thomas Aske, stationers, at the sign of the Pelican in Paul’s Churchyard, jointly and severally. A surety does not keep half the shop.
+
+  I own I put him in Ludgate. I did it in Lent, which was unkind, and on my attorney’s advice, which was dear. I never thought him a rogue. I thought him a man who liked the paper too well to ask where Gosse meant to sell it. That is folly, and in the City folly is a debt.
+
+  He writes that his brother compounded with me at eleven shillings in the pound. His brother offered seven. I said twenty. We sat at the Mitre till the candles went, and at the end I said eleven, because the brother wept, and because I wished to eat one dinner without Thomas Aske in it. That was no bargain of the brother’s. It was my mercy, and I have it under seal.
+
+  I own the bond, and the book of the Stationers’ hall in which it was entered, and I have shown both to my wife’s cousin, who read them with his lips moving. He asked whether Aske could read. I said he could read well enough to sign. The cousin said that was the commonest case of all, and finished his wine, which was Fenn’s, and sound.
+
+  In fairness to Aske, here is what he did well. He kept the Pelican’s shop swept and open on the saints’ days, which is more than Gosse did, who opened on the saints’ days only to sell what he had not paid for. He gave good measure of quires, and never once cut a margin to save a farthing. I dealt with him for seven years and was never short. That was the pity of it, and I set it down against myself.
+
+  ---
+
+  *The Fourth Course: the Cheese.* An angelot of Normandy, ripe, and owing to the cheesemonger since Candlemas. At the cheese a man at dinner is most honest, so I will be. Master Aske writes that Fenn stays in Ludgate. Fenn dined here on Thursday, and brought the wine.
+
+  Aske wrote that in the spring. At Midsummer my wife’s cousin took six shillings in the pound on my word, and Fenn walked down Ludgate Hill a quarter before Aske, calling up at the grate as he passed. I did it for Fenn’s claret and so that Aske might learn for one quarter what it is to wait for what is owed you, and watch another man have it first.
+
+  The wafers came with the cheese, and the hippocras, which my wife makes from a receipt of her mother’s, and sweetens above what the grocer would dare. I drank two cups and was gentler than I meant. It is a danger of the table, which Aske should have put in his book: a man who is fed will forgive, and a man who has forgiven will go on to the next debt in good heart. I corked the second cup against my own mercy, and in the morning it had kept.
+
+  That is my treatise. I have thought of Thomas Aske at every course, as he says I do not, and I wish him well, in his shop, selling good paper to men who pay. I send him this in claret morocco, gilt, the finest in the Row. I have not paid the binder. He is a patient man. I begin to see the use of it.

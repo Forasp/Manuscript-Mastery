@@ -1,0 +1,58 @@
+schema: 2
+id: the-history-of-the-orkney-islands
+kind: book
+status: draft
+review: [orcadian-reader]
+title: "The History of the Orkney Islands"
+spine: "1926 · HISTORY OF THE ORKNEY ISLANDS · BARRY"
+author: "George Barry, D.D., Minister of Shapinshay"
+date: { year: 1805, display: "Edinburgh, 1805" }
+shelf_year: 1926
+
+stratum: 0
+class: 9
+division: 20
+mark: BAR
+form: q
+
+language: english
+physical:
+  dimensions_cm: [28, 22, 4.5]
+  mass_kg: 1.5
+  binding: "a house fair copy: plain sea-grey cloth over heavy boards, the open-hand watermark in every leaf; set page for page as the Edinburgh quarto of 1805 was, with the folding map of the whole islands and the plates copied in fine line; one pencil note in a margin, added in the house"
+  cover: "A tall, heavy board in sea-grey cloth, new, with square sharp corners, the largest book on these shelves. Stamped in small plain capitals: THE HISTORY OF THE ORKNEY ISLANDS. Below, smaller: GEORGE BARRY. At the foot of the spine, larger than the rest, the year it came to M. Flett: 1926. The title page inside keeps the true imprint: Edinburgh, 1805."
+  condition: pristine
+  colour: "sea grey"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: flett-shelves
+tells: [imprint-checks]
+source:
+  edition: "George Barry, The History of the Orkney Islands: in which is comprehended an account of their present as well as their ancient state; together with the advantages they possess for several branches of industry, and the means by which they may be improved (Edinburgh: printed for the author by D. Willison, and sold by Archibald Constable and Company, Edinburgh, and Longman Hurst Rees & Orme, London, 1805), first edition, quarto, Book I, ch. II, pp. 44–45; the text read from the Internet Archive scan of the Bayerische Staatsbibliothek copy and checked against its page images; the title page checked in the Internet Archive scan of the Harvard copy (historyorkneyis00barrgoog). Not the 1808 second edition, which carries additions by James Headrick (d. 1841)."
+  url: "https://archive.org/details/10225797bsb"
+  licence: public-domain
+  translator: "none; no editor"
+
+text: |
+  *The History of the Orkney Islands. By the Rev. George Barry, D.D., Minister of Shapinshay. Edinburgh: printed for the Author by D. Willison, 1805.*
+
+  X. Swanay, which is no more than a mile long, and half as much in breadth, lies to the south-west of the former, at the distance of four miles, in the very heart of the Pentland Frith.
+
+  The inhabitants, to the number of twenty-one persons, notwithstanding, live in the most perfect security, and subsist by means of a little grain which their industry raises, catching fish, when the weather permits, and particularly by their skill in piloting ships, several thousands of which pass by them annually.
+
+  Did we credit the tales of former times, wells and swelchies, gulphs and whirlpools, are constantly surrounding this island, like so many gaping monsters, more hideously formidable than even Scylla or Charybdis, watching with an insidious avidity to devour those ships that unfortunately come within the sphere of their attraction. But since not only this, but the other friths and seas that environ the islands, have been surveyed on rational principles, these phantoms, the fruit of ignorance, have in a great measure disappeared. So little danger is there from the currents in this rapid frith (the velocity of which is sometimes nine miles in the hour) carrying ships forcibly on the islands, that even in a calm, when it might be supposed greatest, a current constantly rushes off from the shore to preserve them, as may easily be understood from an acquaintance with the laws which fluids observe in their motions.
+
+  To this, as well as some other causes, it is no doubt owing, that even small boats cross it often in perfect safety. That this is really the case, we need have no hesitation in believing, from this circumstance, that though a Post-office has been established here now for more than half a century, which has required a boat to ply four times in the week between Caithness and Orkney, yet there is not an instance of a Post-boat having been lost during the whole of that period.
+
+  ---
+
+  Neither do ships that are acquainted incur greater danger; for, besides what has been already stated respecting the currents that in general guard them from the rocks and islands, these islands create eddies, in which ships may either tack, or anchor, till the tides turn in their favour; and thus, instead of rendering more perilous, they contribute much to the safety of navigation. Many ships that were formerly intimidated by the tales of ignorance, now shape their course through this frith; and as few disasters befal them as in almost any other in the kingdom. Even in the dead of night, they can sometimes venture to navigate this formidable channel, especially since the noble commercial spirit of the age has erected in its mouth, for that purpose, a lighthouse, that had long been a desideratum to the trade in the North, no less than to the little that is carried on in this country.
+
+  XI. Pentland Skerry is one of two of the same name that lye in the mouth of the frith, almost equally distant from Caithness and Orkney, to the latter of which places they belong, and have only, till of late, been occupied by birds, seals and otters, and a few black cattle for pasture in summer. In a conspicuous spot of this, which is by far the largest, the lighthouse is built with the necessary accommodations for a man to take charge of it: it is inhabited only by this man and his family.
+
+  If it be considered that three thousand three hundred ships are calculated to have passed this frith annually, previously to the erection of this lighthouse, and certainly many more since that period, there will be no difficulty in conceiving what vast advantage must result from it to the different branches of trade in this quarter of the world.
+marginalia:
+  - hand: flett
+    after_paragraph: 7
+    text: "Mr Rendall left this in the station cupboard, with the cat. I kept both."

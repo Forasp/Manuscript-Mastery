@@ -1,0 +1,69 @@
+schema: 2
+id: the-spermaceti-works-day-book-1
+kind: book
+status: draft
+title: "The Day-Book of a Spermaceti Candle Works, Nantucket, Part I"
+spine: "COLEWORTH · DAY-BOOK"
+author: "Abishai Coleworth, candle-maker"
+date: { year: 1772, display: "Nantucket, 1772" }
+
+stratum: 0
+class: 6
+division: 80
+mark: COL
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [33, 20, 2.2]
+  mass_kg: 0.7
+  binding: "a tall day-book in rough calf over boards, the leaves greasy-translucent at the corners where waxy fingers turned them, a small whale’s tail branded on the front board; COLEWORTH · DAY-BOOK in ink on the spine, and the volume numeral (I.1 to I.19) in roman on a paper plate at the head"
+  cover: "Rough brown calf, the flesh side out, scuffed pale at the corners and darkened in a broad thumb-shaped patch at the fore-edge where a hand has held it open night after night. Branded small and deep in the centre of the front board, a whale’s tail, the burn gone soft and brown. The corners of the leaves show through the edge like frosted glass, waxy and translucent. In ink on the upper board, in a square, careful hand: 1772."
+  condition: worn
+  colour: "rough brown calf"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-spermaceti-works-day-book, index: 1, of: 4 }
+room: chandlery
+tells: [imprint-checks]
+
+text: |
+  January the 9th. Hard frost, the best weather in the trade. Pressed the head-matter from the Hopewell’s casks in the cold house: the oil runs off brown and the white stays in the bags like snow in a hedge. Moulded four hundredweight of last winter’s white by night. A spermaceti candle burns clearer than wax and costs the buyer twice.
+
+  January the 20th. Frost holding. Nine bags under the great screw since dawn, Jethro and I turning it a quarter at a time, for head-matter gives up its oil only to patience. This first oil is the winter-strained, which will not cloud in the coldest night, and the street-lamp contractors of three colonies pay for it without arguing.
+
+  January the 28th. Jethro cut his hand on the bag-cloth and bled on the white, and I have set the stained cake aside for the house, since there is no honest buyer for a candle with a freckle. His hand is bound. He will not stay home. He says the screw will not turn itself, and he is right, which is the whole trouble with having an apprentice worth keeping.
+
+  February the 2nd. A thaw, and pressing stopped, since warm head-matter only sulks in the bag. Cut and stacked the cakes. Bought of the Cape boat six cord of oak at a price I will not write down. There is not a tree on this island tall enough to hang a man, my wife says, nor to boil his candles.
+
+  February the 25th. Boiled the cakes in the great iron kettle with lye of potash, skimmed, and let stand three days. What rises is dirt and what sinks is dirt, and what lies between is money. Then pressed again, warm this time, for the spring oil, which is good, but clouds in a hard frost like a man’s breath.
+
+  March the 2nd. The mate of the Hopewell came up the lane to ask when his owners’ casks would be paid for, and I took him into the counting-room, which is a cupboard, and told him on the first of the month, as I told him last month. He said he would write it on his hat. He has been a mate twenty years and has the manners of a man twice a captain.
+
+  March the 14th. The white comes out of the warm press thin and crisp, like ice on a cart-rut, and breaks with a sound. Melted it and strained it through flannel. My boy Eli says it smells of nothing. That is what they pay for: a candle in a Boston parlour that does not tell the room it was a whale.
+
+  March the 29th. Eli has been writing his figures on the white cakes with a nail, to see how they take the mark. They take it very well. I have spoken to him sharply, not for the cakes, which can be melted, but for a hand better than mine. His mother says I was right to speak and wrong to speak sharply, and I have said so to him too, which he has taken for a licence.
+
+  April the 6th. Moulding begun in earnest. Forty frames of pewter moulds, twelve to a frame, the cotton wicks threaded with a wire and drawn tight at the tip. Pour, let stand, draw. Eli has the knack of the drawing already. Jethro, after four years, has not, and breaks one in ten, and eats nothing at noon from shame.
+
+  April the 22nd. The cooper delivered sixty new casks, tight, and charged for seventy, and I said so, and he said the other ten were for next year and he was merely being early. Paid him for sixty. He took it with the look of a man who has been robbed of something he never had. We are on good terms.
+
+  May the 19th. The letter from the other works came by the Providence packet, setting the price of head-matter for the year, which none of us is to go over, and the price of candles, which none of us is to go under. I signed it. Every chandler in the colonies is honest, and all in the same direction.
+
+  May the 28th. A visitor from Philadelphia, a Friend, grave and curious, who wished to see the white made and was shown the whole of it, down to the last flannel. He asked what it cost and I told him, and he asked what I charged and I told him that also, and he wrote both in a little book without remark. I do not know what he proposes to do with the difference.
+
+  June the 30th. Too warm to work the white. The candle house shut up and the moulds greased against rust. Packed in boxes of twenty-five pounds: for Boston, sixty; for London, by the Ruth, forty; for Barbados, twenty, since the sugar islands want a candle that will stand up straight in their heat, and tallow bows like a courtier.
+
+  August the 12th. The Dove in from the southern grounds, fourteen months out. Bought her head-matter, thirty-one casks, after an hour’s argument on the wharf about whether it was head or body. I put my arm in to the elbow. It was head. Rolled up the lane to the cold house by six men and a horse who disliked it.
+
+  September the 15th. A wedding on the island, the miller’s daughter to a mate of the Dove, five weeks home. The candle house was lent for the dinner. Forty at table, and a spermaceti candle at every plate, which was extravagant, and I would do it again; the whole island saw them and has been in this morning to ask the price.
+
+  October the 3rd. Eli asked again to ship in the Dove when she sails. Told him no, again. A candle-maker’s son may smell of the whale but need not go and fetch it. His mother said nothing, which is her way of agreeing with whichever of us is wrong.
+
+  November the 26th. First frost hard enough. The cold house opened, the bags washed and hung, the screw greased. The head-matter in the casks has gone thick as cold porridge, which is what we wait for all year. Sherburne goes to bed early in the winter, and the candle house is lit all night.
+
+  December the 9th. A gale three days, the island cut off from the Cape, and no oak coming. Burned the old moulding frames in the kitchen, which I have been meaning to replace. The white is safe in the cold house, which is stone, and the wind shook the door all night like a cousin wanting money. Sherburne has not seen such a December since ’sixty-five.
+
+  December the 31st. Reckoned the year. Pressed, two hundred and six casks. Candles sold, twelve hundred boxes and some. Owed to me by London, more than I like. Kept back one box for the house, as my father did, and lit the first of it to write this by. It burns very straight. It does not know where it is going.

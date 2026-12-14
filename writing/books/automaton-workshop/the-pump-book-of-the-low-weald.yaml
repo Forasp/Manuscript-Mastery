@@ -1,0 +1,66 @@
+schema: 2
+id: the-pump-book-of-the-low-weald
+kind: book
+status: draft
+title: "The Pump-Book of the Low Weald, with What the Reeds Say of the Wind-Pumps"
+spine: "PUMP BOOK"
+author: "the Dyke-Reeve’s pump-wright, at Fleet Lees"
+date: { year: null, display: "the Marsh Villages of the Low Weald, the year the second pump was raised" }
+
+stratum: 1
+class: 6
+division: 65
+mark: PUM
+form: ""
+
+language: weald-speech
+physical:
+  dimensions_cm: [17, 12, 1.2]
+  mass_kg: 0.15
+  binding: "a small book in boards covered with brown sedge-cloth, the spine laced with split reed; written in a hand full of plant-words whose gilt slides in candlelight, a pressed reed-plume between two of the leaves; PUMP BOOK in brown on the spine, and the part numeral in roman on a small plate at the head of the spine"
+  cover: "Boards covered in a coarse brown cloth woven from sedge, rough to the thumb, with darker threads running through it like the stems in a reed-bed. The spine is laced up and down with split reed, pale against the brown. The soft tip of a pressed reed-plume shows at the head of the leaves. PUMP BOOK in brown on the spine, and a small plate at its head."
+  condition: sound
+  colour: "brown"
+
+length: excerpt
+effects: []
+yield: { read: 2, shelve: 1 }
+room: automaton-workshop
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  *Set down by the Dyke-Reeve’s pump-wright at Fleet Lees, in the year the second pump was raised.* Before the pumps, the eel-dykes ran over every wet autumn, and the eels went where they liked. Now little wind-pumps stand on the banks and lift the dyke-water up into the outfall ditch, a little at a time, and the eels stay where the eel-men want them, mostly.
+
+  Before you raise a pump, ask the reed-bed whether the wind here holds. Reeds speak only of what happens in the wind, so it is the one question they answer straight. Then ask the alder, who will say the pump is taller than last year’s. Every pump is. Believe the reeds.
+
+  *Of the sails.* Four, woven of reed on frames of split willow, light enough for a child to carry two. The reed is the trimmings of last year’s bundles, which have been cut once already and do not mind being used again. If fresh reed is wanted, ask the bed first, and cut it after the season, and thank it after that.
+
+  *Of the frame.* Four posts of pollard willow, set in the bank to the depth of a man’s arm and braced with a ring of split hazel. The willows are asked first, from the dyke-side, and they say as willows always say that they would rather be left to grow. We take the posts from the ones that have been cut before, which do not mind, and plant a sapling for each in the same bank.
+
+  ---
+
+  *Of the screw.* A straight length of alder, the one wood that does not rot in the wet, with a thin alder board wound round it the way a snail’s house winds, set in a trough of staves. It is laid slantwise from the eel-dyke up to the outfall ditch. The sails drive it by a peg-gear, and the water climbs the thread a hand at a time and spills out at the top.
+
+  *Of the trough.* The staves of the trough are of the same alder as the screw, and are bound with withy hoops, not iron, which would rust and stain the water and give the eels a taste. The staves swell when wet and close their own joints. A new trough leaks for a week, and the alder says it is only getting used to being useful.
+
+  *Of asking the alder.* The alder by the eel-dyke is asked before a bough is cut for a screw. It gives the bough on the one condition that the boy comes back and tells it how the pump does. The boy does. He tells it the pump lifts the dyke a hand a day. The alder believes about half of that, and says the pump is very tall.
+
+  *Of the eel-men.* They come down with their baskets the evening a pump is first set to work, and stand along the dyke with their hats off, saying nothing. If the water drops a hand and the eels stay, they put their hats on again and go home. If the eels leave, they say so, and we move the pump by the next morning, and nobody argues.
+
+  *Of the lily.* Before a pump is set beside a pool, the white water-lily is asked, from a punt at first light, in a low voice. It asks what the pump is for, as it always asks what a thing is for. For the dyke, we say, and not the pool. Then it gives leave, and we thank it after the pump is raised, and not before.
+
+  *Of the heron.* A heron stands by every outfall on the day a pump begins, and I take it for a good sign, though the reed-bed says the heron is only after the frogs the water has driven up. The heron has never been asked and never said. It stands on one leg, looks at the screw for an hour as if it were a fish, and leaves.
+
+  ---
+
+  *Of the pump that worked too well.* The first pump, on the long bank below Fleet Lees, lifted the eel-dyke so well in a dry month that it drew down the pool beside it through the seep in the bank. The lily’s leaves lay flat on the mud like plates put down after supper. The lily said only that it had been told the pump was for the dyke.
+
+  We moved the pump the same morning, along the bank to the next ditch, where there is no pool. The rain filled the lily’s pool within the month, and we thanked the lily from the punt. It said a pump that does what it was asked is a good pump, and a pump that does more than it was asked is keeping accounts, and it will not speak of accounts.
+
+  *Of the Dyke-Reeve.* The Dyke-Reeve came to see the pump moved, with his staff and his clerk, and stood on the bank until the pump was down, and came again a month later to see the lily’s pool full. He asked what a pump of this sort cost, and I said bread, willow, and a morning’s politeness. He wrote it down and then crossed it out, and I think he put in the bread.
+
+  *Of the winter.* Before the first hard frost the sails are unshipped and laid in the loft under thatch, and the screw is lifted out of its trough and stood on end against the wall, so that no ice may split it. The boy goes round to the alder and tells it the pump is asleep. The alder says that it has never known a pump to sleep, and that it will believe it in the spring.
+
+  *Of the seep.* Every bank has one, a place where the dyke-water finds its way through the clay and shows as a dark patch in the grass. Before a pump is raised, the seep is looked for with a stick, by walking the bank in a dry week. A pump set over a seep lifts the same water twice, and the reeds laugh at it for a month. We find the seep and stand the pump a few paces off.
+
+  The second pump was raised this year at Sallow End, by the sluice, where the reed-bed says the wind holds off the sea. Fennick sent bread down while we raised it, as Fennick does. The water is not asked, because it never stays to answer. The pump lifts it a little way and sets it in the next ditch, which the reeds say is as much as a pump can politely do.

@@ -1,0 +1,77 @@
+schema: 2
+id: a-reply-on-the-shadow-of-the-standing-star
+kind: book
+status: draft
+review: [arabic-reader]
+title: "A Reply to the Treatise on the Standing Star, Showing That Its Shadow Keeps No Hour Worth Keeping"
+spine: "STANDING STAR"
+author: "Abu l-Qasim ibn Faraj, maker of water-clocks in the Street of the Coppersmiths"
+date: { year: 1186, display: "Córdoba, 1186" }
+
+stratum: 2
+divergence: { year: 1006, point: "The new star of that year never fades: a second, moon-bright light stands low in the southern sky for ever after." }
+class: 5
+division: 30
+mark: FAR
+form: ""
+
+language: arabic
+rewrite_of: the-standing-star
+physical:
+  dimensions_cm: [21, 15, 1.5]
+  mass_kg: 0.35
+  binding: "an octavo, one of four alike, in buff undyed sheepskin over pasteboard with a fore-edge flap, blind-ruled with a plain double border; a small eight-pointed star stamped in blind, not gilt, on the front; thick buff paper in a plain Maghribi hand, the figures of hours in red; the spine bare, as the original’s is, with a later owner’s paper label reading STANDING STAR beside an edition star, and the part number in arabic on a small plate at the head of the spine"
+  cover: "Undyed sheepskin the colour of a dry riverbank, soft and slightly greasy to the touch, ruled round in blind with a plain double line and no strapwork. In the upper middle of the front board a small eight-pointed star is pressed into the leather without any gold, so that it shows only when the light falls across it. The fore-edge flap is creased and darkened by handling. Pasted across the bare spine, a slip of later paper in a careful foreign hand: STANDING STAR, with a little star drawn after it."
+  condition: sound
+  colour: "buff"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: orrery
+tells: [imprint-wrong]
+
+text: |
+  # A Reply to the Treatise on the Standing Star
+  ## showing that its shadow keeps no hour worth keeping, by Abu l-Qasim ibn Faraj, maker of water-clocks, Córdoba, in the year 582
+
+  Six years ago the daughter of Yahya wrote a good treatise on the Standing Star. She writes that a household with a star-dial need keep no water-clock. I have sold four water-clocks this month to households with star-dials. In the month of rains I sold nine. The star is a fine star. My quarrel is with the roof.
+
+  ---
+
+  **Of the star’s hours.** The Standing Star keeps its place among the fixed stars, as she proves. Then it goes round with the fixed stars, and the fixed stars come round each night a degree sooner than the sun, which is the fifteenth part of an hour. In thirty nights that is two hours. A dial ruled true on the first of a month is two hours fast by its end.
+
+  **Of her table.** She knows it, and gives a table to correct the lines by the month, and tells the hour by it, she says, to the twelfth part. I believe her. She is patient. The servant sent up to read the roof is not, and mid-month he must take half the table’s figure, which is a sum. A household buys a dial so as not to do sums.
+
+  **Of the cost.** A star-dial costs a pail of whitewash and a cord, she says, and so it does in the first year. In the second year there is the whitewash again, for the rains, and a boy to carry it, and the table copied out fair, because the first copy is spoiled by the damp. My water-clock costs twelve dinars, and I have never repainted it. I mention this only for those who like to count.
+
+  **Of the hours it is above the hills.** At its highest it stands a hand and a half above the hills beyond the river, as she says. A star so low is not up long. I have watched it from my roof beside my best clock: from rising over the hills to setting behind them, six hours and a little. For the rest of the night the dial has no shadow, and the house has no hour.
+
+  **Of the hours of prayer.** The star does not serve at noon, nor at the afternoon prayer, nor at any hour when a man is called to anything but his bed. The muezzin of my quarter has kept one of my clocks in his tower these nine years, and he has not once been late because of a cloud. Put that against a roof of whitewash.
+
+  ---
+
+  **Of the seasons.** In spring it is highest at midnight, and serves, I grant, from the evening meal to the small hours. In high summer it is highest at nightfall and gone soon after midnight. From the first rains of autumn until midwinter it stands over the city by day, and after that it rises only in the last hours before dawn, when a household is asleep.
+
+  **Of the month of fasting.** This last year the month of fasting fell in the weeks when the star stands over the city by day. At the evening meal there was no star, and at the meal before dawn there was none either, and the households that had sold their water-clocks sat on their roofs and asked the muezzin. He asked my clock. I did not charge him.
+
+  **Of the two shadows.** When the moon is up, she says, the roofs have two sets of shadows, one strong and one shy. The shy one is the star’s. The strong one is the moon’s, and falls across her lines as boldly as if they were ruled for it. My neighbour’s cook read the moon on the star’s dial for half a month and served the supper at hours fit for nobody.
+
+  **Of the water-clock.** A bowl of beaten copper with a hole in it the width of a hair, floated in a basin, sinks in a set time, and the servant floats it again and drops a pebble in a jar. It runs in the dark, indoors, under any sky. It needs no table. It needs a servant who can count pebbles, and I have never met one who could not.
+
+  **Of the day.** She will say that the star is for the night and the water-clock for the day, and that each has its work. But a household that has a clock for the day has the same clock for the night, and a second instrument for one half of the twelve hours is a luxury, like a second turban. I have never known a man need two.
+
+  ---
+
+  **Of what I grant.** The star is above the moon; I do not dispute it. My cousin, who makes astrolabes in this street, cuts its pointer on the rete, the longest of them. The old women call it the second lamp, lit for those who work late. I work late. I work by a lamp of oil, which I fill myself.
+
+  **Of the pointer.** My cousin says that the pointer for the star is cut long only because the star lies so far south on the plate, and that nobody has ever taken an hour from it, which is the only thing to be said against it. He cut thirty this year, and sold twenty-nine, and the thirtieth is on his own astrolabe, which he does not use. I mention it to show that a thing may be in every shop and in no hand.
+
+  **Of the winter of rains.** This last winter it rained from the first cold month to the last, and the whitewash ran off the roofs into the street, and every star-dial’s lines with it. In the spring the households whitewashed their roofs again, white and plain, and did not rule the lines again. Then they came down to the Street of the Coppersmiths.
+
+  **Of the buyers.** The first to come back were the households with servants, who have no wish to be told the hour by their own roofs. The last were the poets, who said that the star-dial was the nobler thing and that they would be sorry to see it go. They bought clocks all the same, and one of them wrote me a verse, which I have hung in the shop, where it is very good for trade. It does not rhyme with the price.
+
+  **Of the daughter of Yahya.** Her dial is still on her father’s roof. She rules its lines afresh each spring with a cord and a pail of whitewash, and in the rains, I am told, she sat up there at midnight with a lamp, correcting her table by my clock, which her servant came down to borrow. It came back at dawn, having kept the hour all night.
+
+  **Of my apprentice.** My apprentice, a boy of fifteen, climbed to her roof by a mistake last spring and spent a night there. He says the star is a fine thing to lie under, and that its shadow is as faint as she writes, and he came down with a stiff neck and an opinion. I have told him he may keep the opinion on his own time.
+
+  **The end of it.** I have since made her father’s house a clock, unasked and unpaid, and she has set it on the roof beside the dial, to check one against the other. On clear nights, she writes, they agree. On cloudy nights she has only my clock, which never fails, and she says a thing that never fails is a poor teacher of patience. She may keep the star. I shall keep the hours.

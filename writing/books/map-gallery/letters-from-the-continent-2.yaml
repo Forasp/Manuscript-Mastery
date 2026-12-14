@@ -1,0 +1,76 @@
+schema: 2
+id: letters-from-the-continent-2
+kind: book
+status: draft
+title: "Letters from the Continent, to My Sister at Norwich, Part II"
+spine: "LOVIBOND · LETTERS"
+author: "Miss Anna Lovibond"
+date: { year: 1786, display: "Norwich, 1786" }
+
+stratum: 0
+class: 9
+division: 70
+mark: LOV
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [19, 12, 2.6]
+  mass_kg: 0.34
+  binding: "octavo letter-book in marbled boards with a green vellum spine, the letters pasted in on guards with their seals still attached, so that the book will not quite shut; LOVIBOND · LETTERS on a paper label, and the volume numeral (II.1 to II.20) in roman on a small plate at the head of the spine"
+  cover: "Boards papered in a brown-and-ochre marble like a pebbled stream, uniform with the other three, the bottle-green vellum spine a little brighter, as if this one had lived at the back of the shelf. A pressed sprig of some small blue alpine flower has been tucked under the front board and left there, flattened to a stain. A small paper label, LOVIBOND · LETTERS, and a plate at the head of the spine with the volume numeral."
+  condition: worn
+  colour: "marbled brown and green"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+set: { id: letters-from-the-continent, index: 2, of: 4 }
+room: map-gallery
+tells: [imprint-checks]
+
+text: |
+  *Geneva, the 18th of May, 1786.* — Kitty, we came back up the Rhône to Lyon and so over the hills, and here we are at the cousin’s, in a tall house in the upper town, with a view of the lake from one window and of a watchmaker from the other. The lake is the colour of a bluebottle. The watchmaker works all day and never once looks up.
+
+  The cousin is a Mrs Achard, who married a Genevan banker and has become very grave, as everyone does here. Dancing is permitted but not encouraged. The aunt finds it restful and buys nothing. She says the hats of Geneva are as sober as the sermons, and has been to hear several sermons, to make sure.
+
+  You ask, first, whether I have seen Mont Blanc. Every evening: it turns pink, and then grey, and then it is gone, like a blush. Second, whether anyone climbs it. Not yet, Kitty, though they talk of nothing else, and there are men at Chamouni who have been up very far and come down with their faces burnt black.
+
+  The gates of Geneva are shut at sunset, and nobody had told the aunt. We came back from a walk on the lake shore to find the great gate fast, and the sentry unwilling to hear arguments. We were let in at a little wicket by a man with a lantern, for a fee, and the aunt said it was the first time in her life she had been shut out of a town, and that she did not recommend it.
+
+  The watchmaker at the other window has at last looked up. He looked at the aunt, who happened to be at the glass, and bowed, from the waist, with a tool still in his hand; and the aunt bowed back. They have done it every morning since. It is the nearest thing to a friendship she has made in Geneva, and neither has said a word, which she says is as it should be.
+
+  ---
+
+  *Chamouni, the 14th of July.* — We came up the valley of the Arve in a char-à-banc, which is a cart with a bench set sideways, so that one sees one side of the valley going and the other coming back, and the aunt said it was very economical. The inn is of wood and smells of cheese and wet guides. The mountain is directly overhead, and very much larger.
+
+  Yesterday we went up to the Montanvert on mules, to see the great glacier they call the Sea of Ice. It is not like the sea. It is like a field ploughed by giants and left out in the frost. There is a little stone hut at the top, built by an English gentleman, where travellers write their names on the walls. The aunt wrote hers twice.
+
+  Coming down from the Montanvert the mule took against a stream and the aunt took against the mule. We stood a quarter of an hour in the middle of a brook, the aunt reasoning, the mule not, and the guide showing a patience which I suppose he has learned from his children. In the end he carried her over on his back, to great applause from a party of Germans and a reproachful look from the mule, who had meant to go on his own account.
+
+  Our guide is a Chamouni man with a red waistcoat and eleven children. He says a man of the valley slept out on the mountain last month, in the snow, and came down alive, and that the doctors of Geneva were amazed. He says it will be done this summer. The aunt has given him a guinea toward it, which I think will go to the children.
+
+  In the evening the inn fills with the guides, who sit along the benches at the wall and say very little and drink a great deal of milk. They are all of one size, with the same long coat, the same great nailed boots and the same look of having seen something they would rather not describe. The youngest sells crystals out of a sack, clear as water, cut from the rock by himself on a ledge no wider than the aunt. I bought one for you, Kitty, and the aunt bought five, in case the first should be stolen.
+
+  ---
+
+  *Chamouni, the 10th of August.* — Kitty, it is done. Two men of this valley reached the top of Mont Blanc on the eighth, and were seen from the village through a glass, two black specks on the white, and the whole valley came out into the meadow and cheered them, though the specks could not hear. The aunt cheered louder than anyone, and then sat down quite suddenly.
+
+  They came down the next day with their eyes swollen shut and their faces blistered, and one of them, the guide says, with his hands frozen stiff as a pair of gloves left out. Everyone wished to shake those hands. I did not. I wished to ask what it had looked like from the top, and found I could not think how to put it.
+
+  That evening the whole valley held a feast in the meadow below the inn, with a bonfire and a sheep roasted whole. The two men sat at the head of the table with their faces wrapped in cloths, and were fed with spoons by their wives. They were not allowed to say anything and did not try. The aunt gave a toast in French that was received with great respect and, I think, no understanding at all.
+
+  So I asked our guide instead, who had not been. He said, ‘Like this, mademoiselle, but further.’ I have been thinking about it ever since. The aunt says the air has gone to my head. She has decided that we shall go over into Italy before the snows, by the Mont Cenis, and I have not argued, which surprised us both.
+
+  ---
+
+  *Turin, the 2nd of October.* — We crossed the Mont Cenis on mules to the top, past a lake and a hospice where the brothers gave us soup, and came down the far side in chairs carried by porters, who ran. The aunt was carried by four, and I by two, and I do not know which of us was more insulted. The porters sang all the way down.
+
+  You ask whether the Italians are as wicked as the French. Mr Pell is very anxious about our wickedness. Tell him the people of Novalesa were chiefly kind and chiefly hungry, and that the officers at the gate of Turin took our books away for an afternoon and returned them in better order than they were given, with a list.
+
+  We have a lodging in the long street that goes down to the Po, above a chocolate-maker’s, and the whole house smells of cocoa from five in the morning. The aunt has taken to chocolate, which in Turin is served thick enough to stand a spoon in, with cream on top and a little roll beside it. She calls it a restorative. It is the first restorative she has been seen to finish.
+
+  On Sunday we watched the King’s guard exercise before the palace: a hundred men in blue coats, stiff as a row of bottles, who turned together at a word and did not appear to breathe. The aunt, who has never been moved by a regiment, was moved by this one, and asked whether they might be hired for the Norwich assizes. I said I thought not. She said it was a pity, and looked at them a good while longer.
+
+  We are to winter in Florence, by Genoa and the coast road, which the aunt says will be gentle and the muleteer says will not. He has taken our trunks to be weighed, and given his opinion of the hat-boxes, which is that they will cost us the mule. He says there is no pass, no ferry and no volcano between here and Florence that he has heard of, only the sea on one hand and the aunt’s hat-boxes on the other.
+
+  Turin is all straight streets and arcades, so that one may walk the whole town in the rain and never be wet, and never once be surprised. I like it less than Chamouni. At the end of every street I look up for the mountain, and find a church. Kitty, I think I have left something up there. I do not mind. It is in good keeping.

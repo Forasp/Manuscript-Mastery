@@ -1,0 +1,85 @@
+{
+ "name": "SM_Bookcase_LittleTheatre_3",
+ "width": 1.624,
+ "height": 2.401,
+ "depth": 0.84,
+ "tris": 2471,
+ "opening": [
+  -0.444,
+  0.452
+ ],
+ "covers_oversize": false,
+ "rail_height": null,
+ "rows": [
+  {
+   "row": 0,
+   "kind": "shelf",
+   "form": "q",
+   "clear": 0.32,
+   "depth": 0.6725,
+   "width": 0.8968,
+   "slot_pitch": 0.056,
+   "slots": 16,
+   "x0": -0.4443,
+   "z": 0.295,
+   "y": -0.7045
+  },
+  {
+   "row": 1,
+   "kind": "shelf",
+   "form": "q",
+   "clear": 0.32,
+   "depth": 0.6725,
+   "width": 0.8968,
+   "slot_pitch": 0.056,
+   "slots": 16,
+   "x0": -0.4443,
+   "z": 0.64,
+   "y": -0.7045
+  },
+  {
+   "row": 2,
+   "kind": "shelf",
+   "form": "o",
+   "clear": 0.2867,
+   "depth": 0.6725,
+   "width": 0.8968,
+   "slot_pitch": 0.046,
+   "slots": 19,
+   "x0": -0.4443,
+   "z": 0.985,
+   "y": -0.7045
+  },
+  {
+   "row": 3,
+   "kind": "shelf",
+   "form": "o",
+   "clear": 0.2867,
+   "depth": 0.6725,
+   "width": 0.8968,
+   "slot_pitch": 0.046,
+   "slots": 19,
+   "x0": -0.4443,
+   "z": 1.2967,
+   "y": -0.7045
+  },
+  {
+   "row": 4,
+   "kind": "shelf",
+   "form": "o",
+   "clear": 0.2867,
+   "depth": 0.6725,
+   "width": 0.8968,
+   "slot_pitch": 0.046,
+   "slots": 19,
+   "x0": -0.4443,
+   "z": 1.6083,
+   "y": -0.7045
+  }
+ ],
+ "slots_total": 89,
+ "slots_per_m": 54.8,
+ "back_finished": true,
+ "carcass_depth": 0.684,
+ "collider_depth": 0.781
+}

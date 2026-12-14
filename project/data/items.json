@@ -1,0 +1,25 @@
+{
+  "items": [
+    {
+      "id": "gb.key.hours",
+      "kind": "key",
+      "name": "The Key of Hours",
+      "weight": 0.5
+    },
+    {
+      "id": "gb.candlestick",
+      "kind": "candlestick",
+      "name": "Brass Candlestick",
+      "weight": 1.5
+    },
+    {
+      "id": "gb.note.keeper",
+      "kind": "note",
+      "name": "A Keeper's Note",
+      "teaches": [
+        "gb.hall:talos-last"
+      ],
+      "text": "Talos walks again. Catch the wretch and give him back his place among the Legends, last of the three."
+    }
+  ]
+}

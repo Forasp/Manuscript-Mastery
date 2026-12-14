@@ -1,0 +1,72 @@
+schema: 2
+id: the-lighters-book-of-oils
+kind: book
+status: draft
+title: "The Lighters’ Book of Oils, for the Streets of the Low City"
+spine: "THE LIGHTERS’ OILS"
+author: "the Guild of Lamplighters of the Low City"
+date: { year: null, display: "the Low City, in the Guild’s own reckoning" }
+
+stratum: 1
+class: 6
+division: 80
+mark: LIG
+form: ""
+
+language: lamplighters-cant
+physical:
+  dimensions_cm: [17, 11, 1.4]
+  mass_kg: 0.2
+  binding: "a small book in oil-dark leather with a brass lamp-hook through the head-band, the leaves spotted translucent with oil; down the spine a column of short upright gilt strokes, each with its tiny flame mark, that flicker a little in candlelight from brass to amber, and the book numeral in roman on a brass plate at the head"
+  cover: "Dark leather so soaked with oil that it shines like a wet street at night, soft and heavy in the hand, with a small brass hook through the head-band worn bright from hanging on a lighter’s belt. Tooled in gilt on the front board, five lamps on five posts in a row, each a different height, each with its little flame; under a moving candle the flames brighten and dim one after another. Held to the light, the leaves show round translucent spots like windows."
+  condition: worn
+  colour: "oil-dark brown"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: chandlery
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  *The Book of Oils of the Guild of Lamplighters of the Low City, set down for the lighters and their apprentices, that every street may have its own oil and no other.*
+
+  Know first that a lamp of the Low City is filled once, at its hanging, and never after. Lit at dusk and put out at dawn, lit again and put out again, it keeps what it was given for as long as its post stands. After the first lighting the oil is not burned. It is the lamp’s temper. So choose it well, for the lamp will keep it.
+
+  For Long Fathom Street, fog-oil and no other. Pressed from the grey seed of the marsh, it burns low and wide, and the fog makes room for it. The Widow Harrow hangs no lamp there but with fog-oil, and has hung none other in forty years, and in forty years not one of them has gone out.
+
+  For the Ninety Steps, slow oil, a lamp to every third step, thirty lamps. Slow oil is pressed from the black nut of the hill orchards and burns without hurry, so that a man going down does not run to keep up with it. Small Jem Coil counts the steps each night by the lamps, and the count comes out, and he is glad.
+
+  ---
+
+  For Mint Street, coin-oil, which is the colour of a new penny and is pressed in the Mint’s own yard from what the Guild does not ask. It burns steady and does not flatter. Mint Street has no use for a flattering light: things are weighed there. Ottery Fane lights both sides, and the steps down to the water, and the water gives it back.
+
+  For Candle Lane, plain oil, the common oil of the river presses, which any lighter may hang. Candle Lane wants no better. The chandler at its top end keeps the lane in candles as well, and a lane lit two ways at once has been lit enough. Bel Tansy, its lighter, says plain oil is the honest one. She is asked this often.
+
+  For the Night Market, the bright thin oil of the southern presses, which burns white and quick and shows the stalls their own wares. The Night Market needs no lamps. It has a light of its own, from a source the Guild has never learned, and lamps hung there only add to it. Aud Ferrule hangs them anyway. A street given into a lighter’s keeping is lit.
+
+  Of the glass. Lamp glass in the Low City is blown at the glassworks on Cullet Wharf, in three sizes: the pint, the quart, and the Long Fathom, which is the only one a street gave its name to. A glass is not to be washed in the river, for the river keeps something of everything it is given. It is washed in rain from a butt, and a lighter who is short of rain waits.
+
+  Of the presses. Fog-oil comes from the marsh mills downriver, three days by barge, where the seed is threshed in the fog itself and will not press in clear weather. Slow oil comes from the hill orchards in casks that may not be rolled. Coin-oil we do not ask. Plain oil comes from everywhere, and bright oil from the south, by sea.
+
+  Of the posts. A lamp post of the Low City is of iron in the lower streets and of oak in the upper, the oak being older and not minding the wet. Each post carries a brass number set at the height of a man’s eye, and a lighter reads his round by numbers and not by names, so that a street renamed by the Council is not lost to the Guild. The Council has renamed streets twice in the memory of the Guild, and the Guild has not noticed.
+
+  Of apprentices. An apprentice is taken at twelve and walks a round beside his master for three years before he is given one of his own, and in that time he is not permitted to touch a lamp, only to count them. At fifteen he is shown the shelf at the Guild-hall and told what is on it. He is told not to touch it. He is told this by every lighter on the round, one at a time, over a winter.
+
+  ---
+
+  Of the hanging. A new lamp is hung at the dusk after it is filled, so that the oil may learn the glass, and the whole street comes out to watch the first lighting, for it is the only one that costs. A lamp first lit by daylight spends that lighting where no one needs it, and the Guild counts its oil wasted. Every lighting after is free.
+
+  Of when the casks run low. No lamp of the Low City goes out for want of oil, since none wants any after the first. But a cart breaks a lamp, or a post falls in the wet, and a new lamp must be filled, and then the casks are counted. When the casks run low, the Night Market gets no new lamps. It will not notice.
+
+  Of the hours. A lighter begins at the first bell after the sun is down, and his round is to be finished before the second. The Guild’s clock at the Hall keeps a running count of the posts left to do. A lighter who falls behind may call on the lighter of the next round, who is bound to come, and be repaid by the same service. No lighter has ever refused, and the Guild sets this down as proof that the Low City is not wholly a hard place.
+
+  Of pay. A lighter is paid by the post at the Hall on each quarter-day, and receives besides a loaf from the Widow Harrow’s sister, who bakes for the Guild in the Hall’s ovens. The loaf is the size of a man’s two hands and not a crumb less. A lighter who is found to have measured it is allowed to keep the measure.
+
+  What each lighter does when the casks are empty. Ottery Fane goes to the Mint yard and does not ask. Bel Tansy sets a chandler’s candle in the broken lamp till the casks come, which the Guild forbids and has never fined. Small Jem Coil counts the dark step with the others, and the count still comes out. The Widow Harrow goes to the marsh herself.
+
+  Of strangers. A lighter who comes into the Low City from elsewhere and is found with a lamp on his shoulder is to be taken to the Hall, given a bowl of broth, and asked his business. If he has none, he is shown the way out. If he has, he is asked for whom he means to light, and no more is said. Three such have stayed, and are on the register. The fourth is still at the broth.
+
+  Of the Guild’s seal. The seal is a lamp with no flame, pressed in black wax, which the Guild explains to apprentices as the lamp before it is lit, and to the Council as the lamp when the Council has not paid. It is stamped on every cask, every receipt, and every notice the Guild has ever put out, of which not one has been a notice of death.
+
+  Of oils not in this book. There are more, and older, and the Guild does not press them: an oil that will burn only in rain, and one that will not light for strangers. A lighter who comes upon one is to bring a little in a stoppered horn to the Guild-hall, write the street beside it, and leave it on the shelf with the others.

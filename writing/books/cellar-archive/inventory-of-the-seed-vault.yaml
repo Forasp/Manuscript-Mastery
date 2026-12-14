@@ -1,0 +1,64 @@
+schema: 2
+id: inventory-of-the-seed-vault
+kind: book
+status: draft
+title: "Inventory of the Northern Seed Vault"
+spine: "NORTHERN SEED VAULT · INVENTORY · 2149"
+author: "the stewards of the Northern Seed Vault"
+date: { year: 2149, display: "the Northern Seed Vault, 2149" }
+
+stratum: 3
+divergence: { year: 2068, point: "The seed vaults open their doors and give everything back." }
+class: 0
+division: 80
+mark: SEE
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [21, 15, 0.8]
+  mass_kg: 0.2
+  binding: "a slim register bound in boards of frost-glass, a grown glass that keeps the temperature of the room it was made in, so the covers stay a few degrees below freezing in any hand; the leaves are pressed from the vault’s own spent seed-envelopes, foil on one side, and the print lies on the paper side in a grey that frosts over faintly and clears as it is read"
+  cover: "A thin book with covers of pale, faintly milky glass, rimed with a fine frost that melts under a thumb and comes back. Etched into the glass, a plain doorway, its two doors standing wide open, and a single seed drawn on the threshold. The title is etched small along the foot. The spine band would glow a soft blue."
+  condition: sound
+  colour: "frost white"
+
+length: excerpt
+yield: { read: 2, shelve: 1 }
+room: cellar-archive
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  # Inventory of the Northern Seed Vault
+
+  *Taken at the last shutting of the doors, in the eighty-first year of the Giving.*
+
+  **Hall One.** Barley, wheat, oats, rye: every accession given out. Racks empty. Frost on the racks, as usual.
+
+  **Hall Two.** Rice, sorghum, millet, maize: given out, each to the valley that sent it, where the valley could still be found. Where it could not, to whoever asked first.
+
+  **Hall Three.** Beans, lentils, squashes, the old melons: given out. The last envelope went home in a child’s coat pocket, to a village that had banked one handful of red beans a hundred and twenty years before and wanted them back for a wedding.
+
+  **Hall Four.** Never used.
+
+  **The sorting gallery.** Long tables of frost-glass, kept at the cold of the halls, where each accession was counted out by two stewards, one reading the ledger line aloud and one tallying, before the envelope was sealed for dispatch. The tables are bare and wiped. The tally slips, a great many, are in the drawer under the end table, bundled by valley, the oldest at the bottom.
+
+  **The ledger room.** Every accession book from the first deposit to the last, in the order taken, and beside each line that says *received* a line in a later hand that says *given*. Two lines have no answer, for a box whose valley went under the sea; these are marked so in the stewards’ blue ink, and the box went to the nearest valley that asked. The room is dry and may be read by anyone.
+
+  **The room of the duplicates.** Boxes lodged here for safe keeping by vaults in the south and the east, against the day theirs should fail. Each was opened, checked against its list, and sent on to the valleys its own vault had served. The lists are in the ledger room, ticked to the foot, and the shelves are clean to the back wall.
+
+  **The dispatch bay.** In the first years the envelopes left by lorry and by rail, in the middle years by the post and the river boats, and in the last few by people on foot with a cloth bag and a letter from their village. The bay is the one place in the vault that is warm, and the draught from it comes down the tunnel as far as Hall One. Nothing waits in it.
+
+  **The tunnel.** A hundred and twenty paces of rock from the doors to Hall One, rimed in winter and a little damp at the thaw. Down it stand forty trolleys, all emptied, brought up to the doors in a row at the dispatchers’ request. The lights along the roof still work, and nobody has found a reason to switch them off.
+
+  **The doors.** Outer door and inner door, shut on the last day and not locked. The hinges were oiled in the last week, so that either could be opened by a child, and nobody has asked to open them. The last steward’s coat hangs on the hook by the inner door, where it has hung all winter.
+
+  **The stewards’ room.** A stove, a kettle, six chairs and a visitors’ book. The last entry is a schoolchild’s, who writes that she saw the empty halls and thought them clean. On the wall by the kettle is a card the stewards agreed years ago, to be read to anyone who comes asking to bring a seed in: *Not here. Plant it.* It has not yet been read to anyone.
+
+  **The cold plant.** Three compressors, of which two run and the third is kept spare, as it was built to be. The plant was made to hold its cold for a century with no one at the controls, and in all its years it has given nothing out and taken nothing in, which the stewards agree makes it the only thing in the vault that never had to be emptied. The fault log has been blank for ten years.
+
+  The cold is to be left running. It costs little, and it seems wrong to warm a room that held so much for so long.
+variants:
+  - paragraph: 15
+    text: |
+      The cold is to be left running. It costs almost nothing, and none of us can bring ourselves to warm a room that held so much for so long.

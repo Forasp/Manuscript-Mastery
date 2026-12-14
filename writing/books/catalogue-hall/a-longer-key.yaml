@@ -1,0 +1,81 @@
+schema: 2
+id: a-longer-key
+kind: book
+status: draft
+review: [orcadian-reader]
+title: "A Longer Key to the Keeper’s Order: an Index of Names"
+spine: "A LONGER KEY · 0.40"
+author: "The Eleventh Keeper"
+date: { year: null, display: "the Margin, house-year 20" }
+
+stratum: 0
+class: 0
+division: 40
+mark: KEY
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [20, 13, 2]
+  mass_kg: 0.32
+  binding: "slate-grey cloth over boards, uniform with the Short Key but a good deal thicker; the call number written in pencil on a paper spine label and again inside the front board; the leaves ruled for an index, with a narrow column for numbers on the left; soft pencil throughout; the house’s open-hand watermark in the lower margin of every leaf"
+  cover: "A plain octavo in slate-grey cloth, the same grey as the slim primer in the Vestibule but fatter, as if the primer had been given a second helping. A paper label on the front, lettered in small upright pencil: A LONGER KEY — an Index of Names. The fore-edge is cut with a row of thumb-tabs, one for each class, each tab lettered with a single pencilled numeral from 0 to 9; the tab for 0 is worn soft and grey."
+  condition: worn
+  colour: "slate grey"
+
+length: excerpt
+effects:
+  - kind: boon
+    id: grants
+    trigger: read_complete
+    params: { parts: [name] }
+    note: "A thing’s name in the house is its call number: its home."
+yield: { read: 4, shelve: 1 }
+teaches: [spell:recall]
+teaches_at: { "spell:recall": 9 }
+room: catalogue-hall
+tells: [imprint-checks]
+
+text: |
+  # A Longer Key to the Keeper’s Order
+  ## an Index of Names
+
+  *For whoever has the Short Key by heart and wants the rest. M. F.*
+
+  The Short Key tells you how to read a spine. This one tells you what you have read. A call number is not a label stuck on a book for the keeper’s convenience. In this house it is the book’s name.
+
+  Out in the worlds a book has a title, and a title is a poor sort of name. There may be six books called *Sermons* in a single bay, and a seventh in the next stratum, and every one of them answering to it. A call number answers for one book only. It says what the book is and where it lives, and here those are the same thing. A thing’s name in the house is its home. Say it whole, stratum to mark, and there is only one shelf in all the rooms that it can mean.
+
+  So this is an index of names: every division, with its number and the room that keeps it. Learn it, and you will know where a thing belongs before you have lifted it. I give Class 0 first, since it is the house’s own. The rest follow in order.
+
+  ---
+
+  ## Class 0: Catalogues & Keys
+
+  0.00 The house: general records. *The Vestibule.*
+  0.01 Primers and keys to the Order. *The Vestibule.*
+  0.02 Treatises on keeping. *The Vestibule.*
+  0.03 Registers of Keepers. *The Vestibule.*
+  0.05 Ledgers of the Book Drop. *The Vestibule.*
+  0.07 Accession and shelf lists. *The Vestibule.*
+  0.09 House miscellany: lost and found. *The Vestibule.*
+  0.10 Catalogues of other libraries. *The Vestibule.*
+  0.12 Catalogues of lost libraries. *The Vestibule.*
+  0.15 Sale, auction and booksellers’ catalogues. *The Vestibule.*
+  0.20 Keepers’ personal papers. *My rooms, through the small door.*
+  0.25 My own working papers. *The same.*
+  0.30 Bibliographies. *This hall.*
+  0.40 Indexes and concordances. *This hall: this book.*
+  0.50 Encyclopaedias and compendia. *This hall.*
+  0.60 Catalogues of collections and cabinets. *This hall.*
+  0.70 Keys, locks and passwords. *This hall.*
+  0.80 Inventories of other institutions. *The Undercroft.*
+  0.90 The Complete Catalogue. *This hall, by the lectern.*
+
+  ---
+
+  ## The use of a name
+
+  You will have the falconers’ word by now, and know how to draw one book to your hand by holding it whole in your mind. There is a working the other way about. Set *send* against a thing’s *name*, and it goes home by itself, with nobody carrying it. You must know the name whole, stratum to mark, and you must know the book to be what it is. A guessed name sends a book to a guess, and then you have two things to find.
+
+  Don’t set *draw* against *name*. It is the next thought everybody has: say a thing’s name and have it come. It doesn’t answer. And it oughtn’t. A name in this house is a place, and you can’t call a place to you. You go to it.

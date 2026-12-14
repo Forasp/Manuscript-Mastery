@@ -1,0 +1,78 @@
+schema: 2
+id: the-river-by-heart
+kind: book
+status: draft
+title: "The River by Heart: Notes for a Young Pilot of the Thames, from Gravesend to London Bridge"
+spine: "THAMES"
+author: "Josiah Blewett, licensed pilot of the Trinity House"
+date: { year: 1793, display: "London, 1793" }
+
+stratum: 0
+class: 1
+division: 40
+mark: BLE
+form: q
+
+language: english
+physical:
+  dimensions_cm: [31, 16, 1.2]
+  mass_kg: 0.38
+  binding: "one of five long narrow quartos in grey sailcloth over boards, the cloth tarred along the spine against the wet, a brass ring at the head for hanging in a cabin; THAMES in black on the spine, and the part numeral in roman on a small plate below the ring"
+  cover: "A tall, narrow book covered in coarse grey sailcloth, the weave plain under the fingers, stretched tight over thin boards. The spine is tarred black and gone stiff and glossy, cracked across in fine lines where the book has been opened. A small brass ring is riveted through the head of the spine, rubbed bright on the inside. On the front, stencilled in black and a little smudged: THAMES. A faint tide-line of salt runs across the lower corner."
+  condition: worn
+  colour: "grey"
+
+length: excerpt
+effects: []
+yield: { read: 4, shelve: 1 }
+room: memory-theatre
+tells: [imprint-checks]
+
+text: |
+  *Notes for my son Daniel, who had his licence of the Trinity House this Michaelmas, printed at his mother’s wish for other young pilots. From Gravesend to London Bridge, on the flood.*
+
+  A chart will tell you where the sands were when the surveyor came. It will not tell you where they are this morning. A pilot carries the river in his head because it will not stay on paper, and because in a fog he has nothing else to carry it in.
+
+  **Of taking her over.** You will take her over at Gravesend from the sea pilot, who will tell you she steers well. Believe him about nothing. Learn how she answers her helm in the first half-mile, while there is room to be wrong. A ship is a horse you have never ridden, every time.
+
+  **Of springs and neaps.** At the springs the flood makes harder and the ebb runs stronger, and a ship will be carried past her mark before you have seen it. At the neaps you will be short of water, and not of stream. Learn the moon’s age by heart as you learn the reaches, for it will serve you better than any chart. A ship that grounds at the top of a spring will float again in a fortnight, and her master will speak of it to the Trinity House for a year.
+
+  **Fiddler’s Reach.** The old men say it is named for a drowned fiddler, the young ones for the way the water plays with a ship. On the flood the stream sets hard across from Stone Ness. Keep her head up, or the eddy will lay her across the reach like a log.
+
+  **Long Reach.** On the flood, keep Erith church over the white house till the mill opens. If you cannot see the church, you must know where it is, which is not the same as guessing. A pilot who guesses grounds once and is pardoned. Twice, and the master asks the Trinity House for somebody’s son.
+
+  **Northfleet and Greenhithe.** Here the chalk comes down to the water on the Kent side, white in the sun and the colour of a gull in the rain, and a pilot new to the river will mistake the cliffs for a mark. They are not. A cliff is the same all along and tells you nothing but that you are near it. Look instead for the small things set before it: the single elm, the lime-kiln’s smoke, the church tower on the rise.
+
+  ---
+
+  **Of marks.** A mark is two things that stand one behind the other when you are where you ought to be: a spire over a tree, a mill’s sail against a chimney, the end of the powder magazines at Purfleet on the gable of a barn. Learn them by day, from the deck, until you see the river through them.
+
+  Marks die. Trees are felled; a miller paints his house. The white house in Long Reach was yellow once, and I put a collier on the mud the spring it was painted. When a mark changes, tell the other pilots at the Three Daws the same night. A pilot’s head is not his own property.
+
+  **Of shoals.** The sands move with the winters. A wet winter puts a new spit off Barking Creek by March; a dry one lets the Kent shore silt. Sound when you doubt, and when you do not. The lead costs only a boy’s arm, and boys have two.
+
+  **Of the lead and line.** Keep your boy at the lead from Gravesend to the Pool in any weather you do not like. Teach him to call the depth as if he were crying a bargain, loud and flat, so that the master hears it and you need not say it twice. A boy who mumbles the depth will one day mumble you onto a bank.
+
+  **Of the ebb in each bend.** Water runs hardest on the outside of a bend, and a laden ship is set to the outside whatever her helm says. In Erith Rands the ebb begins along the Essex shore a quarter of an hour before it begins in the channel. Use that quarter-hour. It is the only gift the river gives.
+
+  **Gallions and Woolwich.** Here the river grows crowded: colliers four abreast, lighters going every way, and a Navy hoy that believes the river was dug for it. Keep your temper and your offing. A lighterman gives way to a voice he has heard before, so let him hear yours often.
+
+  **Blackwall and the Hole.** Below Blackwall the river runs in a long sweep on the Essex side and a short crooked one on the Kent. In an easterly wind the sweep fills with ships that can go neither up nor down, riding to two anchors with the water running hard under them. Do not try to be clever here. Anchor outside them, and wait the wind out, and let the Navy hoy sort out her own cable.
+
+  ---
+
+  **Of fog.** One morning you will weigh at Gravesend in clear air and by Greenhithe not see your own jib-boom. This is what these notes are for. Anchor if you can. If you cannot, go on by the river in your head, by the lead, and by what the water says against the bow.
+
+  In a fog you steer by what you know. So many minutes on this heading, at this height of the flood, brings you to the Rands. Off Purfleet the bottom changes from mud to gravel, and the tallow on the lead comes up with it. A dog barks at a marsh farm. Count, sound and listen. Say nothing to the master; he will be saying enough.
+
+  I have brought ships up through fog nine times in forty years, and grounded once, on the Barking Shelf, softly, on a making flood, which lifted her off within the hour. The master shook my hand at London Bridge and complained of me to the Trinity House that afternoon. Both were just.
+
+  **Of frost.** In the hard winters the river makes ice in the creeks and sets it adrift on the ebb in slabs the size of a church door. Do not go up in it. A slab on the ebb will take a rudder, and a master who has paid forty guineas for a rudder will not forget your name. I have lain at Gravesend nine days in a frost and was paid for none of them.
+
+  **Of the Pool.** Above Limehouse the river is a street. You will berth her where the harbour-master says, never where you would. Hand her over, take your fee and your receipt, and come down to Gravesend in the tilt-boat on the ebb, asleep.
+
+  **Of the boat’s crew.** A pilot’s boat has a waterman and a boy, and they are the better part of your trade. Treat them well. A waterman who has been spoken to roughly will bring the boat under a collier’s quarter when you wanted her on the lee side, and he will do it without a word, and you will go home on the tide with a wet back.
+
+  **Of what you will get wrong.** You will get something wrong in your first year, as I did, and it will be a small thing and expensive. I took a Dutch hoy for a collier at Erith, in the dusk, and gave way to her when I should have stood on, and she scraped a good half-hour of paint off my ship. The master was content to be scraped. Say so to the next young man at the Three Daws, and you will be forgiven.
+
+  Last, Daniel. You will hear pilots say they know the river. None of us does. We know it as it was the last time we came up, and watch it to learn how it has changed. That is the trade. Carry it carefully, and look at it every time as if it might have moved, because it has.

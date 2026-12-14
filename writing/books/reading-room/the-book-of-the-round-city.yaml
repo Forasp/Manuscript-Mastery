@@ -1,0 +1,84 @@
+schema: 2
+id: the-book-of-the-round-city
+kind: book
+status: draft
+review: [persian-reader, arabic-reader]
+title: "The Book of the Round City"
+title_original: "Shahr-nāma-ye Madina-ye Mudawwara"
+spine: "ROUND CITY"
+author: "Bahram-e Kashigar"
+date: { year: 1402, display: "Baghdad, 1402" }
+
+stratum: 2
+divergence: { year: 1258, point: "Baghdad is not sacked in 1258; the city and its libraries stand on the Tigris." }
+class: 8
+division: 10
+mark: KAS
+form: f
+
+language: persian
+physical:
+  dimensions_cm: [40, 27, 4]
+  mass_kg: 2.8
+  binding: "folio manuscript in red goatskin over pasteboard, a gilt-stamped central medallion and pendants on each board, doublures of painted paper; the volume number in arabic figures on a gilt plate at the head of the spine, with the Persian numeral tooled small beneath; written in a clear nasta’liq on polished cream paper, with ruled gold margins"
+  cover: "Deep red goatskin with a broad gilt almond-shaped medallion at the centre, worked with interlaced vines, and a smaller gilt pendant above and below it. Gilt corner-pieces. The leather is rubbed pink at the edges where the folio has been opened on a stand. Inside the board, a painted paper of blue and gold sprays of flowers."
+  condition: sound
+  colour: "red goatskin"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: reading-room
+tells: [imprint-wrong]
+
+text: |
+  Hear of the Round City as it was in the beginning, when the Caliph Mansur drew it on the earth with a line of ashes, and the builders raised it on his line: wall within wall, and four gates facing the four roads, Kufa and Basra, Khorasan and Syria, and the green dome at the centre that a rider could see from a day off.
+
+  Hear of the street of the paper-sellers, where a man might buy a ream before breakfast and a book by noon; of the mills on the Tigris that beat rags into pages; of the House of Wisdom, where the old books of every people were turned into Arabic and argued over until the lamps went out.
+
+  ---
+
+  In that year the dust of the horsemen stood over the eastern plain like a second sky. They came from Khorasan, from beyond the river, as many as the blades of grass, and their horses drank the canals dry as they came, so that the farmers wept to see their fields and could do nothing.
+
+  When the dust of the horsemen stood over the eastern plain, the old master of the House of Wisdom set down his pen and climbed the wall. ‘I have read a great many books in this city,’ he said, ‘and not one of them recommends running.’ The young men laughed, and made room for him at the parapet.
+
+  His name was Ishaq the Grey, and he had measured the heavens for sixty years. He looked at the horsemen as he had looked at the stars, with his astrolabe, and he said to the engineers: set the great stone-throwers so, and so; I have reckoned where they will land. And where he said, they landed.
+
+  On the third day a rider came to the Khorasan Gate with a white cloth bound to his lance, and asked in a bad Arabic for the keys of the city and the books in it. The master of the House of Wisdom heard him from the wall. ‘The keys are with the gatekeeper,’ he said, ‘who is at his dinner. The books are with me, and I am not at dinner, but I should be sorry to give them to a man who calls them by the word for firewood.’ The rider turned his horse and went back through the dust.
+
+  The keepers of the granaries went down into their pits with lamps and tallied what was in them, grain by grain, as is the way of that trade, and came up and said that the city could eat for ninety days if it ate like a monk. The bakers of the Karkh quarter lit their ovens at midnight and did not put them out. By the second week there was not a street in the city that did not smell of bread, and the besiegers on the plain smelled it too, and were said by the deserters to have been unhappy.
+
+  ---
+
+  The captain of the Khorasan Gate was Shirzad son of Nawruz, whose mare was called Dawn-Frost, white from her forelock to her heels. Seven times he rode out of the gate with forty riders, and seven times he rode back, and the mare came in each time with her chest dark with sweat and her eyes still eager, like a girl sent home early from a wedding.
+
+  Among the forty riders was a young man named Yaqub, the farrier’s son, who had never struck a blow in earnest and was given the place at the rear, where it was thought he could do least harm. On the fifth sortie his horse was killed under him, and he walked back to the gate with a Khorasani spear through his sleeve and three captured saddle-cloths on his arm, which he said he had picked up in case they were needed. They were hung over the gate, and are said to be there yet.
+
+  On the twentieth day the wells in the Karkh quarter went bitter, and the physicians of the hospital by the river were sent for. They found it was the dead horses of the besiegers, upstream, and said so in a letter that began with an apology for its subject. Ishaq the Grey read it on the wall, and sent a hundred men with sacks of lime in two boats by night, and the water ran clean again within the week.
+
+  At night the women of the paper-market came up on the walls with lamps, and with bread, and with the ink-boys of every copyist in the city carrying water. They said: the scribes will want their walls back when this is done, and we will want our scribes. They stayed until the morning prayer and went down to open their shops.
+
+  The copyists, who had begun the siege by saying that a book was a book and would defend itself, finished its second week by carrying the whole of the House of Wisdom down into the cellars of the paper-market, in wicker baskets and on their own backs, with the old master’s own astronomical tables in a pillow-slip at the head of the line. The shelves were left standing, empty, as a decoy, and the horsemen’s stone-throwers fired on them for three days, and the walls of the library took no hurt. The copyists said it was the first time in their lives that anyone had paid so much attention to a shelf.
+
+  At night there was singing from the plain, a long slow song in a tongue nobody in the city had, with a drum under it like a heartbeat. The women of the paper-market, who had come up on the walls for the lamps, listened a while and then answered it with the song that the beaters at the mills sing at the rag-vats, which has no tune to speak of and forty verses. Neither side understood the other. On the thirtieth night the drum was heard to stop and begin again to the beat of the mill-song, and the women laughed until the lamps shook.
+
+  On the thirtieth day Ishaq the Grey sent to the registry of the dykes and asked for the old maps of the canals of the Sawad, the ones drawn in the days of the Caliph and not looked at since. They came to him on a hand-cart, rolled in oiled cloth, in a hundred and twelve scrolls, and he spent ten nights with them under a lamp, with a boy to hold the light and a reed-pen to mark the levels, and said nothing to anyone of what he was reckoning. The boy said afterward that he whistled once.
+
+  On the fortieth day the master went to the keepers of the dykes. ‘The river is ours,’ he said. ‘It has never belonged to anyone who did not live beside it.’ That night they opened the sluices above the city, and the Tigris came out across the eastern plain, quietly, as a cat comes into a room.
+
+  ---
+
+  In the morning the horsemen stood in water to their horses’ knees. Their tents floated. Their stone-throwers sank to the axles in the mud. Their great host, that had drunk the canals, now had more water than it could drink, and its captains looked at the walls and the walls looked back.
+
+  On the forty-fourth day they went away eastward, as dust goes when the wind turns. Shirzad rode out to see them go, and came back, and unsaddled Dawn-Frost himself, and would let no groom do it. The old master came down from the wall and went to his room, and found his pen dried in the inkwell.
+
+  He cut a new one. That is all the songs say of Ishaq the Grey: that when the city was saved, he cut a new pen, and went back to his reckoning of the stars, which was nine pages from its end.
+
+  When the host was gone, the farmers came out to the plain with oxen and sacks, and stood a long while looking at the standing water, which was knee-deep and green and full of the white shapes of abandoned tents. Then they put their ploughs into the first dry furrow they could find and began to plough, singing a harvest song, a month too early and a season out of tune. The keepers of the dykes closed the sluices one by one, and the plain drank what it could, and gave the rest back to the river.
+
+  ---
+
+  So the walls held, and the Tigris ran the colour of the Tigris, and carried boats, and carried rafts of timber from the north, and carried nothing else. The copyists went on copying. The House of Wisdom kept its lamps. The street of the paper-sellers is there yet, and I have bought my paper in it.
+
+  I am Bahram of Kashgar, who came to this city in my youth with a reed-pen and a recommendation, and stayed. I have set down this book in the hundred and forty-fourth year of the Peace of the Walls, when there is no man living who saw the horsemen, and the dykes are kept by the grandsons of the men who opened them.
+
+  The book of the defence is the short book, and the young men read it. The book of the long peace after is longer, and duller, and has no horses in it. I have written it with more pleasure. It begins in the next book, with the price of paper.

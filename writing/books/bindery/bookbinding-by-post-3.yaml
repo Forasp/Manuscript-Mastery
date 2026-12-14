@@ -1,0 +1,73 @@
+schema: 2
+id: bookbinding-by-post-3
+kind: book
+status: draft
+title: "Bookbinding by Post: A Course in Four Lessons, with the Student’s Returns, Part 3"
+spine: "BOOKBINDING BY POST · 3"
+author: "the Guild of Hand Binders, Edinburgh"
+date: { year: 2128, display: "Edinburgh and Tampere, 2128" }
+
+stratum: 3
+divergence: { year: 2079, point: "Grown leather makes covers that form themselves, the last binding schools close, and hand binding survives only as a small guild's postal course." }
+class: 6
+division: 70
+mark: POS
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [21, 14.8, 0.7]
+  mass_kg: 0.1
+  binding: "lesson-book in plain grey card wrappers printed with the Guild’s thimble mark, stitched through the fold with a three-hole pamphlet stitch; the student’s return letters sewn in at the back on a cheaper, yellower paper, one of them a single small slip; a curl of pared goatskin caught in the fold; the book number and the volume’s figure after it (3.1 to 3.19) in black on a small paper plate at the head of the spine"
+  cover: "Plain mid-grey card printed in black with the thimble in its ring and LESSON THREE, a little warped as if it dried under something heavy, with a brown thumbprint of paste on the lower corner. A paper-thin curl of red-brown goatskin sticks out of the fold at the head like a bookmark nobody put there. A small paper plate at the head of the spine with 3 and the volume’s figure."
+  condition: sound
+  colour: "card grey"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: bookbinding-by-post, index: 3, of: 4 }
+room: bindery
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  **LESSON THREE. Covering.** You have been sent a goatskin, tanned in Fez, by a tannery that has been told for two hundred years that it is finished. It is not grown. It was a goat. It will not close over anything by itself, and it will remember every mark you make on it, so make fewer.
+
+  Cut the leather a thumb’s width larger than the boards all round, with the spine between. Pare the edges thin on the stone, pushing the knife away from you, never toward the hand that holds the skin. Pare the turn-ins most, the spine a little, the sides not at all. Hold it to the window. The edges should let the light through, like a leaf.
+
+  Make the paste that morning: wheat starch and water, stirred over a low flame until it turns clear and thick, then cooled and sieved. Paste the flesh side, fold the leather on itself, and leave it a few minutes to relax. Leather that has not relaxed shrinks as it dries and pulls the boards toward each other, and they stay that way.
+
+  Lay the book on the leather, draw it up over the spine and down on the other board. Work it into the joints with the bone, so that the shoulders show through. Turn in head and tail over the spine, and shape the headcaps with the folder while the leather is wet. Then mitre each corner, turn it in, and pinch it neat.
+
+  Press the covered book between boards, with tins at the joints, and leave it a week. Then paste down the endpapers. Return to the Guild: the covered book. Write what you like.
+
+  *Student’s return.* Covered. I pared through twice, at the head, and patched it with the parings, as the booklet says you may. The knife is sharper than anything I owned on the trams, and I owned a ticket punch that had taken the skin off three inspectors. I did not tell Senni how sharp. She knows anyway. She watches my hands.
+
+  The leather smells of something I could not name. Senni says it smells of a shoe. I said it smells of a goat, which is the same thing a long way back. She chose the endpapers, a mustard, against my advice. She was right. It is the colour the trams were before they made them all grey.
+
+  Your comments on the second lesson were five lines. I have kept them anyway, under the kettle, where I keep the letters I mean to answer twice. If you are unwell, the Guild need not hurry on my account. I can wait. A tram is mostly waiting, in the cold, with the doors open.
+
+  The book is in the press, under the dictionary and the iron. Senni comes in every day after school and asks if it is done. It is not done. She says the grown ones are done in a night. I said yes. She said, but nobody waits for them. I am writing that down so that I remember who said it.
+
+  *Tutor’s comments.* Good. Turn-ins thick at the head. Paste thinner. — I.M.
+
+  *Student’s return, a slip sent back with the comments.* Thank you for good. I have put it under the kettle with the others. I am not asking anything this time. I am only telling you that the book is out of the press and stands up on its own.
+
+  *On the back of the slip, in pencil.* The headcaps would not stand. I made them stand by holding them with my thumb for the whole of the evening news. They are standing now. I do not know if that counts.
+
+  *Pinned inside the back board.* The book has been to school. Senni took it for show-and-tell, and her teacher passed it round the class, and a boy asked why the leather is not shiny. Senni said, because it is not grown, it is only a goat. The teacher wrote on my note, in red, A goat! I do not think she meant it unkindly.
+
+  *Student’s return, the following week.* The smell has gone out of the kitchen and into the spine, where I suppose it will stay. Senni says the grown books feel as if they are waiting for something, and that this one feels as if it has finished. I did not know a book could do either. I have written that down too, under the kettle.
+
+  *Tutor’s comments, a second sheet.* Headcaps standing is what counts. A thumb is allowed: the founders of the Guild used worse. Do not set the book on the stove to hurry it, however long the evening news. — I.M.
+
+  *Student’s return, on the back of the Guild’s receipt.* When the depot retired the last of the old trams they gave each driver one thing to keep. Mine was the brass handle of the brake, a thing the size of a loaf, worn smooth by nine winters of other men. It is now the weight on my pasted boards. It is exactly right, and I think it is happier.
+
+  *A slip in a child’s hand, pinned to the return.* Dear Guild. My mother says I am not to write on her letters. This is not her letter, it is mine. Do goats know that they are going to be a book? Please say no. My mother says you will say no. Senni Lehtinen, aged nine. *Below, in the tutor’s hand:* No. — I.M.
+
+  *Tutor’s note, pinned over the slip.* The fourth lesson will follow when the covered book has dried, and not before. A book dried in a hurry will tell you so for years. There is no marking in this one beyond what is above, and no more advice, except that nobody here has ever been sorry to wait.
+
+  *Student’s return, last page.* The couple from downstairs came up in their coats a third time. This time the husband held the covered book for a long while, and said it was heavier than he expected. I said that was the boards. He said no, it was something else, and put it down gently, as if it might wake. I have not decided what he meant.
+variants:
+  - paragraph: 10
+    text: "*Tutor’s comments.* Good. Turn-ins thick at the tail. Paste thinner. — I.M."

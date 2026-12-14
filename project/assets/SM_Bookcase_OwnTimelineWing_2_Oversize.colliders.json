@@ -1,0 +1,218 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_Bookcase_OwnTimelineWing_2_Oversize_Back",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.400905,
+        0.8425,
+        0.016
+      ],
+      "pos": [
+        -0.007939,
+        1.0575,
+        -0.016
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_OwnTimelineWing_2_Oversize_Plinth",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.400905,
+        0.1075,
+        0.343189
+      ],
+      "pos": [
+        -0.007939,
+        0.1075,
+        -0.343189
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_OwnTimelineWing_2_Oversize_Shelf0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.400905,
+        0.0125,
+        0.26139
+      ],
+      "pos": [
+        -0.007939,
+        0.2275,
+        -0.28139
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_OwnTimelineWing_2_Oversize_Shelf1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.400905,
+        0.0125,
+        0.26139
+      ],
+      "pos": [
+        -0.007939,
+        0.6925,
+        -0.28139
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_OwnTimelineWing_2_Oversize_Shelf2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.400905,
+        0.0125,
+        0.26139
+      ],
+      "pos": [
+        -0.007939,
+        1.1575,
+        -0.28139
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_OwnTimelineWing_2_Oversize_Shelf3",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.400905,
+        0.0125,
+        0.26139
+      ],
+      "pos": [
+        -0.007939,
+        1.409167,
+        -0.28139
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_OwnTimelineWing_2_Oversize_Shelf4",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.400905,
+        0.0125,
+        0.26139
+      ],
+      "pos": [
+        -0.007939,
+        1.660833,
+        -0.28139
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_OwnTimelineWing_2_Oversize_SideL",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.200453,
+        1.2,
+        0.385767
+      ],
+      "pos": [
+        0.593419,
+        1.2,
+        -0.385767
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_OwnTimelineWing_2_Oversize_SideR",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.192514,
+        1.2,
+        0.365893
+      ],
+      "pos": [
+        -0.601358,
+        1.2,
+        -0.365893
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_OwnTimelineWing_2_Oversize_Top",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.400905,
+        0.25,
+        0.339654
+      ],
+      "pos": [
+        -0.007939,
+        2.15,
+        -0.339654
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

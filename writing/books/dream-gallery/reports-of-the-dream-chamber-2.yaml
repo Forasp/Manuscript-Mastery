@@ -1,0 +1,83 @@
+schema: 2
+id: reports-of-the-dream-chamber-2
+kind: book
+status: draft
+title: "Reports of Cases Heard in the Dream Chamber of the District Court at The Hague, Part II: Of Dreams Touching Property and Bequest"
+title_original: "Uitspraken van de Droomkamer der Rechtbank ’s-Gravenhage"
+spine: "DROOMKAMER"
+author: "the Reporters of the Dream Chamber"
+date: { year: 2168, display: "The Hague, 2168" }
+
+stratum: 3
+divergence: { year: 2049, point: "Dreams are admitted as evidence before the courts at The Hague, and the counting of other worlds becomes a licensed science." }
+class: 1
+division: 50
+mark: DRE
+form: q
+
+language: dutch
+physical:
+  dimensions_cm: [28, 21, 2.2]
+  mass_kg: 0.9
+  binding: "the second of three quartos in grown leather the deep orange of a brick that has been rained on, the boards faintly warm to the hand, the court’s lion blind-stamped on each front; DROOMKAMER in black on the spine, and the volume number (2.1 to 2.20) in arabic on a small plate at the head of the spine"
+  cover: "A heavy quarto in smooth grown leather the deep, wet orange of brick after rain, a shade darker along the spine where hands have held it open on a lectern. Faintly warm under the palm. Blind-stamped in the centre of the front board, the lion of the court, rampant, with a sword. DROOMKAMER in plain black capitals across the spine."
+  condition: sound
+  colour: "burnt orange"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: reports-of-the-dream-chamber, index: 2, of: 3 }
+room: dream-gallery
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  *Second Part: Of Dreams Touching Property and Bequest. The Hague, 2168.* The Chamber hears more dreams about things than about deeds: about land, roofs, trees, rings and the wishes of testators. A dream of a deed is nearly always refused. A dream about a thing is often heard, because what it proves, a belief, is very often what the law of property wants to know.
+
+  *Van der Kooi v. the Municipality (2166).* The claimant dreamt, the night after the flood, that the dyke-reeve had left the sluice open. The Chamber accepted the dream as proof that she believed it, which was not disputed, and refused it as proof of the sluice, which was. Costs to neither party. The sluice was mended.
+
+  The Reporters add what the short report leaves out. Her belief mattered, because she had reported the sluice open the same morning, and the Municipality said she had done so to make a claim. The dream showed that she believed it when she said it. She was not paid for the flood. She was paid for being called a liar.
+
+  ---
+
+  *In re the estate of Wilhelmina Ottens (2165).* The testator, an old woman of the Bomenbuurt, swore a dream before a recorder in which she gave her glasshouse to her neighbour, Mr Sahin, who had watered it for her. Her nephew asked the Chamber to hold that a dream cannot be a will. The Chamber agreed at once. A will is made awake.
+
+  But the dream showed that she believed she wished it, and the will, made awake three weeks later, gave the glasshouse to Mr Sahin in nearly the same words. The nephew argued that the dream had put the wish into her head. The Chamber held that a dream puts nothing into a head that was not in it, and the bequest stands.
+
+  *Wiersma v. Op den Kamp (2167).* The claimant had picked the pears of a tree on the boundary for twelve years, believing it hers. The spring she began, she swore a dream of planting it, with her late father, in the corner of her garden. The defendant, whose garden the trunk stands in, proved the tree was planted before either of them was born.
+
+  ---
+
+  The Chamber held that the dream could not prove who planted the tree, and did not try. It proved that she believed the tree hers when she began to pick it, which is good faith; and ten years’ possession in good faith gives title. The tree is hers. By consent, the defendant has the pears this year. The Chamber made no finding about the father, who was not before it.
+
+  *In re a ring lost at Kijkduin (2166).* The owner dreamt where her ring lay in the dunes, went out at seven, and found a man already digging there with a sieve. He found the ring. She claimed it, he claimed the finder’s reward, and both claimed the dream had helped. The Chamber held that a dream of where a thing lies is not a finding. She has the ring; he has the reward.
+
+  *Rule on improving.* In a dispute over a garage in Loosduinen, the claimant’s dream, as sworn, held a blue door. At the hearing it held a blue door with his name painted on it. Refused, as improved. Memory improves a dream as a sale-room improves a chair, and the Chamber hears only the chair as it came in.
+
+  *Rule on the hour.* A dream is best sworn before the recorder within the hour of waking, and a certificate taken after the hour is marked late. A late dream is not refused while it is still the dreamer’s morning, but it is weighed lightly, as bread is weighed after a day; after the morning it is refused, as the Third Part will show. The recorders keep a clock for the purpose that nobody may adjust, and a bench in the corridor where a claimant may sit and try to remember in good order.
+
+  *Kamphuis v. Kamphuis (2167).* Two sisters of Naaldwijk disputed an orchard. The elder swore a dream in which their father, at the gate, had put the deed of it into her hand. The Chamber, which nearly always refuses a dream of a deed, heard it as belief only, and found that she believed it, and that the father had said nothing of the kind to anyone awake. The orchard was divided as the will directs, equally, and the elder asked that the Chamber record her fondness for the gate.
+
+  *Dijkman v. Mol (2166).* The claimant dreamt that the boundary stone between his field at Monster and his neighbour’s had moved a metre toward him in the night, and swore it. The Chamber accepted that he believed it, and sent the surveyor out that day. The stone was found a hand’s breadth from its place on the plan, which the frost explains, and was set back by consent. The dream asked for the surveyor and for nothing more, which the Reporters think the right use of one.
+
+  ---
+
+  *The Housing Board v. Tjoa (2168).* The tenant dreamt her roof was leaking over the bed, swore it, and sent the certificate to the Board, which said a dream was not notice of a defect. The Chamber held that a certified dream sent to a landlord is notice of the tenant’s belief, and that a landlord told of a tenant’s belief that the roof leaks must go and look. It was leaking.
+
+  In one of these cases counsel asked the Chamber to consult the Institute of Plural Studies on whether the dreamt state of affairs obtained somewhere, if not at The Hague. The Chamber declined. It sits at The Hague and hears what happened here, and where else it may have happened is not before it, and never will be.
+
+  *Rule on the dead.* A dream in which a dead person speaks of property is heard, as every dream is, as the dreamer’s belief, and never as the dead person’s word. The Chamber has said it so often that the usher says it for the claimant at the door. The Chamber adds that it thinks none the less of such dreams, which are the commonest it hears and the gentlest, and are very often right about what the dead person would have wished, and about nothing else.
+
+  *In re the estate of Lies Brouwer (2168).* The testator, of Rijswijk, left ‘whatever I have dreamt of owning’ to her granddaughter. The Chamber held the clause void for uncertainty, a dream of owning not being a thing owned. The granddaughter was asked what her grandmother had dreamt of owning, and the Chamber stopped her before she answered, a dream being its dreamer’s alone. The estate, when it was reckoned, held a bicycle and a good deal of furniture, and the bicycle went to the granddaughter under the will’s other clause.
+
+  *Bos v. De Haan (2167).* The buyer of a terraced house in the Schilderswijk dreamt, before signing, that the walls were damp, signed anyway, and sued the seller on finding them so. The Chamber held that a buyer’s own dream is the buyer’s own warning, and is no concealment by the seller. The buyer bears his own costs, and is advised by the Reporters to attend to his dreams before the signing and not after. The walls were dried at his expense.
+
+  *In re a wedding chest of Delft (2167).* Two granddaughters of a widow each swore a dream in which the old woman had given her the chest, and the Chamber believed both of them and was not troubled. A dream of a gift is not a gift, and neither had been given it awake. But in a drawer of the chest was a note, made awake by the widow, naming the younger. The note decided it, and the dream is what the elder will have instead, which she accepted with a good grace, having helped to carry the chest.
+
+  *The Reporters on costs.* In the ordinary course costs follow the event. In the Dream Chamber the event is very often the dream, which cannot be made to pay, and so costs lie where they fall, unless a party has sworn a dream knowing it to be improved, in which case that party pays for the other’s morning. The rule has been used twice. Both times the claimant paid without argument, and one of them thanked the usher. The Reporters print here a selection of the cases of these years, and have left out a good many that were lost or came to nothing, which is why the note that follows counts so few.
+
+  *The Reporters’ note on this Part.* A dream has won a pear tree, a glasshouse and a roof, and lost a garage. It has never yet won a thing that the dreamer did not already believe was theirs, which is, the Reporters think, as it should be, and as most people’s dreams are.
+
+variants:
+  - paragraph: 5
+    text: "But the dream showed that she believed she wished it, and the will, made awake three weeks later, gave the glasshouse to Mr Sahin in nearly the same words. The nephew argued that the dream had put the wish into her head. The Chamber held that a dream puts nothing into a head that was not in it, and the bequest stands, in part."

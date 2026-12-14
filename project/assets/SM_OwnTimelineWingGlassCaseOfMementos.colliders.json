@@ -1,0 +1,71 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_OwnTimelineWingGlassCaseOfMementos_0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.284621,
+        0.24935,
+        0.257393
+      ],
+      "pos": [
+        -0.000146,
+        0.249917,
+        -0.000219
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_OwnTimelineWingGlassCaseOfMementos_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.254178,
+        0.247967,
+        0.228024
+      ],
+      "pos": [
+        -0.00184,
+        0.749999,
+        -0.000239
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_OwnTimelineWingGlassCaseOfMementos_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.278328,
+        0.248836,
+        0.25455
+      ],
+      "pos": [
+        -0.002232,
+        1.247831,
+        -0.000485
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

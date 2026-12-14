@@ -1,0 +1,90 @@
+schema: 2
+id: shelf-list-2
+kind: book
+status: draft
+title: "The Shelf-List of the House, Part II"
+spine: "SHELF-LIST · II · 2–3"
+author: "begun by the Third Keeper; continued by the keepers after"
+date: { year: null, display: "the Margin, begun in the Third Keeping" }
+
+stratum: 0
+class: 0
+division: 7
+mark: SHE
+form: q
+
+language: greek
+physical:
+  dimensions_cm: [32, 21, 3.5]
+  mass_kg: 1.3
+  binding: "a tall quarto in ash-grey linen over boards, rebound when it filled; the volume numeral in white paint on the spine, and the first and last class it covers lettered beneath; laid paper with the house’s open-hand watermark in every leaf"
+  cover: "A tall quarto in soft ash-grey linen, a shade darker than the first of its run, with a butter stain on the lower board in the shape of a thumb. On the spine, a white-painted figure 2, and beneath it the classes it covers, 2 and 3. A slip of paper marks a leaf near the end, written on in three different inks."
+  condition: worn
+  colour: "ash grey"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+set: { id: shelf-list, index: 2, of: 4 }
+room: vestibule
+tells: [imprint-checks]
+
+text: |
+  Of the gods and their rites. The hall of the tellers, the first case. I give these shelves as they stand, with no opinion, which for me is a considerable effort.
+
+  The first shelf: hymns to the gods of cities I have never heard of, in tongues I cannot read. Kept by city. A god whose city is lost goes with the last city that remembered him.
+
+  The second shelf: books of how to pray, how to offer, how to bury. Read only so far as to class them. A cataloguer is a guest in others’ temples, and keeps her hands at her sides.
+
+  The third shelf: oracles, collected, nine, and one book of oracles that contradicts itself on every page. *Later, in brown ink:* asked it a question. It declined to say what about.
+
+  The fourth shelf: temples, their plans and their measures, one drawn so exactly that a mason could build from it. I hope that somewhere a mason has.
+
+  The fifth shelf: rites for the dead of many peoples, bound in black, and one bound in white, from a people who mourn in white. It is where it belongs. I ask that nobody moves it.
+
+  The sixth shelf: tales of the making of the world, eleven, each beginning on a different first day: with water, with an egg, with a word, with a quarrel between two brothers, with a sneeze. Shelved by how much each leaves out. *Later, in pencil:* the sneeze one is the best.
+
+  The seventh shelf: the names of the gods, as lists. One god has nine hundred names, each a title, and the book is as long as a road. One has none, and the book is a blank page headed *the Unnamed*, which I have shelved under U, a cataloguer needing something to go on.
+
+  The eighth shelf: the calendars of vanished cities, with their fasting days, their feasting days, and in one city on a salt marsh a day set aside for forgetting. Shelved by month. *Later, brush:* wondered what they forgot. *Later, in pencil:* the calendar does not say, which I think is the point.
+
+  The ninth shelf: charms and amulets: against fever, against wasps, against a neighbour. The book against neighbours is the thickest. I have tried none, though I note that the fever charm is stained with something that is probably soup. *Later, in brown ink:* tried the wasp one. A wasp went past. Inconclusive.
+
+  The tenth shelf: gods of the hearth and the threshold, in small greasy books kept in kitchens, with a prayer for the bread, a prayer for the door, and a prayer for the one who forgets the door. I ask that nobody move a household god without first asking the household. It is the only rule I have made that I would not argue about.
+
+  ---
+
+  Of peoples and their customs. The counting rooms, the first case: laws, forty-one, of which nine forbid what three others require. Shelved so that the argument may be followed.
+
+  The second shelf: ledgers. A temple granary, a good year; a salt boat on the river, every sack and every loss. *Later, in pencil:* to the Counting House, 3.35, when it opened.
+
+  The third shelf: censuses. Every one is wrong, each differently, and laid side by side they are very nearly right. Kept together for that reason.
+
+  The fourth shelf: tales as told by people who do not write them down, written down by people who did not tell them. Shelved apart from the poets, who object to the company.
+
+  The fifth shelf: cookery, sixty books, and every keeper who passed has left a mark, mostly butter. *Later, brush:* a sesame cake, tried; good. *Later, brown ink:* capital! *Later, pencil:* too much sesame.
+
+  The sixth shelf: manners. How to bow, how to eat, how to address a magistrate, how to refuse a second cup without offence. The last is the most read.
+
+  The seventh shelf: guilds and trades. The rules of dyers, of masons, and of the porters of one quay at Tyre, which I have shelved first, for no reason I will defend.
+
+  The eighth shelf: treaties, a hundred and forty, every one of them eternal. The oldest lasted eleven years. Shelved by the length of peace obtained, so that the shortest stand together, in some embarrassment.
+
+  The ninth shelf: tribute lists. What each city owed to whom, in barley, in tin, in purple, and in one case in hostages, who are listed by name and age, and in the later lists by their children. I read these slowly, and I do not comment.
+
+  The tenth shelf: boundaries. Where a river is the line, which bank; where a stone is the line, which stone. A treaty between two villages sets the border at *the place where the old man stood*. The old man is not named, and has presumably gone home. Shelved among the stones.
+
+  The eleventh shelf: contracts of marriage, with the goods of each party set out in a column and the quarrels of each set out after it. A great many carry the same clause about the second wife’s rooms. *Later, in brown ink:* the clause about the cat is a delight. *Later, in pencil:* what clause about the cat.
+
+  The twelfth shelf: the customs of guests: how long a guest may stay, what he may eat, what he may not ask, and how he is to be sent on his way. In one people a guest must be given a gift, and in the next he must refuse it. It is the first time in my life that I have been glad not to travel.
+
+  The thirteenth shelf: songs of work: hauling, grinding, rowing, spinning, set down with the number of beats and, where the collector could manage it, the tune. The rowing songs quicken toward the end of the book. *Later, in pencil:* the hauling song has a verse about a goat, which the others do not explain.
+
+  The fourteenth shelf: proverbs, collected by one people from another, in forty tongues. Shelved by what they warn against. The largest part warns against trusting a neighbour, and the second largest against not trusting him.
+
+  The fifteenth shelf: games and wagers: boards of squares, of rings, of rivers; dice of bone and of clay, and one made from a knuckle. There is a book of rules for a game that, on a close reading, has no way to win. It is the most borrowed book on the shelf.
+
+  The sixteenth shelf: seals and marks of ownership: the brands of the cattle of a plain, a hundred and twelve, each a drawing; the stamps of potters; the marks of masons. I have put them together because each, in its way, is someone saying *mine*. Several have a line struck through them, and I have not asked why.
+
+  The seventeenth shelf: books I could not give a people. Shelved last, in a box, with a list of what I tried. *Later, in pencil:* the list is longer. *Later, brush:* longer still. Nobody has yet found a people for the box, and I have begun to feel that it may not want one.
+
+  *At the foot, in crowded capitals:* Before me the shelves filled as things came, like a tide-line. I shelve by subject. Someone after me will shelve by a thing I have not thought of, and I should like to argue with them.

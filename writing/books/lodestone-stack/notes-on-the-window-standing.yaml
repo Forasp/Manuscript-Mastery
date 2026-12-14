@@ -1,0 +1,81 @@
+schema: 2
+id: notes-on-the-window-standing
+kind: book
+status: draft
+title: "Notes on the Window-Standing, a Quiet Complaint of the Present Age"
+title_original: "Notes sur la station aux fenêtres, plainte discrète du siècle présent"
+spine: "FENETRES"
+author: "Dr Gaspard Roumieu, physician, of Paris"
+date: { year: 1809, display: "Paris, 1809" }
+
+stratum: 4
+class: 1
+division: 80
+mark: ROU
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [19, 12, 0.9]
+  mass_kg: 0.15
+  binding: "a slim physician's octavo in the regulation dark blue cloth, sober, the title in small gilt on the front board above the brass compass-rose, its south-west-by-south point picked out; FENETRES on the spine; the spine faintly magnetic, so that iron filings cling along it in a fern; the part number in arabic on a small plate at the head of the spine"
+  cover: "A slim, sober octavo in dark blue cloth, clean and square, the kind a careful man keeps on the corner of his desk. The title is lettered small in gilt across the upper front board, and below it a brass compass-rose is let in, its south-west-by-south point picked out bright. FENETRES on the spine. A fine fern of grey filings along the spine."
+  condition: sound
+  colour: "dark blue"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: possesses
+    trigger: carry
+    ends: counter:quell
+    note: "It would like you to draw the curtain and turn your chair from the glass. Quelled, it is a physician’s notes."
+yield: { read: 2, shelve: 1 }
+room: lodestone-stack
+found_in: dream-gallery
+tells: [possesses]
+
+text: |
+  **Notes on the Window-Standing.** *Paris, 1809.*
+
+  A name for want of a better. It comes at dusk, gently.
+
+  I have kept the hour in my register, as I keep the pulse. It is between the lighting of the lamps and the first supper, never earlier and rarely later. The patient is found standing, and is not troubled; the hands rest on the sill. Spoken to, each turns at once, and is civil, and does what is asked.
+
+  *Case the first.* A laundress, thirty, at her window four evenings. Not unhappy.
+
+  *Prescribed:* Draw the curtain at dusk. Sit with your back to the glass.
+
+  *Case the second.* A baker's wife in the rue du Four, thirty-six, at the window of the room above the shop. Her husband found her there three evenings in a week, the loaves forgotten for a quarter of an hour. She was not unhappy and not ill, and her pulse was good. *Prescribed:* Draw the curtain at dusk. Take the supper up. She did so at once, and the next dusk she was at the glass again.
+
+  *Case the third.* A farrier's boy of twelve, at the loft window above the stable. His father thought him idle. I found him cheerful and quick, and unable to say what he looked at, except that he looked at it. *Prescribed:* Go down to the horses at dusk. Feed them.
+
+  *Case the fourth.* A clerk of the Board, fifty, at his office window.
+
+  *Case the fifth.* A retired sergeant of the town guard, sixty-one, at the window of his sister's house in the faubourg Saint-Antoine. He stands very straight, and says that he is on no duty. His sister has asked him to come away at dusk, and he comes, with thanks, and goes back after soup. *Prescribed:* Sit with your back to the glass. Take your soup at the table. Sleep at ten.
+
+  *Case the sixth.* A seamstress, nineteen, who works at a table in the window for the light and is therefore at the glass all day. I distinguish this from the complaint, for by day she is not troubled at all. It is in the evening, when she has put away the needle, that she goes on standing. *Prescribed:* Put away the work. Draw the curtain. Sleep at ten.
+
+  *Case the seventh.* A notary's widow, sixty-eight, in the Marais, at the first-floor window after the post has gone by. She knows every house opposite, and the names of the families, and has nothing to say of them at dusk. She told me she was waiting for no one, which I believe. *Prescribed:* Draw the curtain at dusk. Take your knitting to the fire.
+
+  *Case the eighth.* A schoolmistress in the rue Saint-Jacques, fifty-two, at the stair window of the school after the pupils are in their beds. She is a careful woman, and the first to have written to me of her own case. She asks me to say that her work is not behind. *Prescribed:* Go up to your own room. Close the shutter.
+
+  *Case the ninth.* A cooper, forty, at his kitchen window at dusk. Asked why: he had no word for it.
+
+  *Prescribed:* Draw the curtain. Turn your chair from the glass. Go back to work.
+
+  *Case the tenth.* A girl of nine, at the nursery window.
+
+  *Prescribed:* Say your lessons facing the room.
+
+  *Case the eleventh.* A boy of fourteen, a pupil of the Ministry's school in the rue de Vaugirard, found at the dormitory window after the lamps were lowered. He answered every question at once and correctly, and could not answer why he had come to the glass. *Prescribed:* Lie down at the usher's word. Face the room.
+
+  *Case the twelfth.* A colleague of mine at the hospital, who asks to be named only so, forty-four, at his study window after the last round. He knows the whole literature and reasons about it well. He says that he sees nothing at the glass but his own lamp in it. *Prescribed:* Turn your chair from the glass. Go on with your notes. He thanked me, and did so.
+
+  The Board's printed directions for the complaint came to me from the Ministry in the spring, a single card, which I have had copied for every patient. It is a courteous card, short, and without a word of reproach. I have had no report that it has failed on any evening. I have had no report, either, that anyone has been done with it.
+
+  In every case the printed directions answer, and answer again each evening.
+
+  Yet I am not satisfied, and cannot say with what.
+
+  I draw my own curtain at dusk. I know the street by heart.

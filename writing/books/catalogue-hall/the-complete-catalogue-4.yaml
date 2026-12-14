@@ -1,0 +1,76 @@
+schema: 2
+id: the-complete-catalogue-4
+kind: book
+status: draft
+review: [orcadian-reader]
+title: "The Complete Catalogue of the House, Volume IV"
+spine: "COMPLETE CATALOGUE · IV"
+author: "Morgan Flett, the Eleventh Keeper"
+date: { year: null, display: "the Margin, house-years 57–58" }
+
+stratum: 0
+class: 0
+division: 90
+mark: CAT
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [25, 17, 4]
+  mass_kg: 0.9
+  binding: "a tall ledger in half black roan over grey buckram boards, uniform with the other one volumes but thinner, because most of its leaves were never written on; ruled in faint blue with red column rules; soft pencil; torn worst of the four: both boards off, the spine leather gone, the text block split into three loose lumps, and many of the written leaves torn across; the house’s open-hand watermark in the lower margin of every leaf"
+  cover: "No cover left at all: a split block of ruled ledger leaves, held together by the remains of their sewing, the threads standing out of the spine like the ribs of a wrecked boat. The top leaf is torn diagonally and creased flat again. A strip of the old grey buckram, no longer than a finger, still clings to the back with the pencil label on it: CATALOGUE · IV. Most of the leaves, where they show at the fore-edge, are clean and white: ruled in blue and red, and never written on."
+  condition: torn
+  colour: "white leaves, a strip of grey"
+
+length: fragment
+yield: { read: 2, shelve: 1 }
+teaches: [order:volume-order]
+puzzles: [catalogue-hall.reassemble]
+set: { id: complete-catalogue, index: 4, of: 4 }
+room: catalogue-hall
+whole: true
+tells: [imprint-checks]
+
+text: |
+  # The Complete Catalogue of the House
+  ## Volume IV
+
+  *Nos. 12,934 onward. After Volume III, and the last of the four.*
+
+  ---
+
+  **House-year 57.**
+
+  **12,934 to 13,333.** The shelves behind the study door, Stromness and the light, 1901 to 1937, by year. On their shelves, checked, but one.
+
+  **House-year 58.**
+
+  **13,334.** I · 6.20 · LOW. *A Herbal of the Marsh Villages of the Low Weald.* Worn. The Drop, at night. Apologised to it. On its shelf, checked.
+
+  No arrivals since. Volumes I to IV checked at every watch. Lamps lit. Wind none.
+
+  Every book in the house has an entry, and every one but one is on its shelf.
+
+  **13,335.**
+damaged_text: |
+  # The Complete Catalogue {illegible}
+  ## Volume IV
+
+  *Nos. 12,934 {illegible}*
+
+  ---
+
+  {illegible} {illegible}
+
+  **12,93{illegible}** {illegible} 1901 to {illegible}
+
+  {illegible} {illegible}
+
+  **13,33{illegible}** {illegible} {illegible} On its shelf, checked.
+
+  {illegible} {illegible} {illegible}
+
+  {illegible} has an entry, and {illegible}
+
+  {illegible}

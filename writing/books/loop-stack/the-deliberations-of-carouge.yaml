@@ -1,0 +1,84 @@
+schema: 2
+id: the-deliberations-of-carouge
+kind: book
+status: draft
+title: "Register of the Deliberations of the Municipal Council of Carouge, 1816"
+title_original: "Registre des délibérations du Conseil municipal de Carouge"
+spine: "CAROUGE"
+author: "The Municipal Council of Carouge"
+date: { year: 1816, display: "Carouge, 1816 (a middle copy)" }
+
+stratum: 4
+class: 3
+division: 20
+mark: DEL
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [31, 20, 2.5]
+  mass_kg: 0.6
+  binding: "a council’s register of twenty-four gatherings of ruled foolscap in plum-coloured paper boards with a calf spine; the sessions headed in a secretary’s large hand and the votes recorded in a smaller one; each volume a gathering, numbered at its head"
+  cover: "Plum-coloured paper boards, rubbed brown at the corners, with a calf spine lettered CAROUGE. On the front board a printed label with the arms of Savoy, and pasted over half of it, a little askew, a second label with the arms of Geneva, so that the cross of Savoy still shows at one side. A rime of frost-white bloom along the edges, a little thicker than a new book’s, that does not melt even near a fire."
+  condition: worn
+  colour: "plum"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: recursive
+    trigger: carry
+    ends: counter:fasten
+    note: "Put it down and it is back where you lifted it, Savoyard again. Fasten it, and it stays put."
+yield: { read: 3, shelve: 1 }
+room: loop-stack
+tells: [recursive]
+
+text: |
+  *Register of the Council of Carouge, opened on the second of January 1816.* The Syndic in the chair; all present. The secretary opens a new register, the one he kept last year of this same year being gone with the rest of our writing. He has it by memory, and asks leave to keep this one shorter. Granted.
+
+  *Session of 16 January.* On the motion of Monsieur Bochaton, the council resolved to buy corn for the town’s poor now, before the price goes where it goes. Bought: forty sacks, at the January price. Monsieur Bochaton asked that the minutes show the council had been early, for a change.
+
+  *Session of 6 February.* The quarrel of the cheesemen and the cloth-sellers over the third pillar of the market was heard, in the following order: the cheesemen, the cloth-sellers, and the cheesemen again, who had thought of more. Resolved: that the pillar belongs to the town, as it did last year, and that the secretary is to write this down for those who have forgotten. The secretary asks whether he may write it larger.
+
+  *Session of 5 March.* Monsieur Mugnier reports that a gentleman from Geneva has been seen walking the length of the rue Saint-Joseph with a measuring-chain and a hat. Nobody has told the council what he measured. Monsieur Mégard moved that the council write to ask him. The Syndic said the council would be told on the second of April, and might spare itself the ink. Carried, with some sighing.
+
+  *Session of 2 April.* The Syndic read the letter from Turin: the town is to be Genevan from the autumn. Monsieur Mégard asked whether the market will still be on a Thursday. The Syndic said it would. Monsieur Mégard said that last year it was. Several members laughed. The laughter is minuted, at Monsieur Mégard’s request.
+
+  *The same session.* The Syndic read the treaty’s article keeping the town’s churches and schools as they are. Monsieur Bochaton moved that the council record its regret at being disposed of by letter. Recorded. Monsieur Mugnier moved that the council record that it has recorded this before. Not carried; the secretary notes it here instead.
+
+  *Session of 14 May.* Monsieur Mégard asked what the town is to call itself after the autumn. The Syndic: Carouge. Monsieur Mégard: and until then? The Syndic: Carouge. The council, being agreed on its name, passed to the drains of the rue Saint-Victor.
+
+  *Session of 21 May.* The drain in the rue Saint-Victor, mended on the fourteenth, was blocked again on the nineteenth, in the same place and by the same cabbage-leaves. Resolved: that the council knows the drain better than the drain knows the council, and will put a grating over it. The cost of the grating was voted; the cabbage-leaves were not.
+
+  *Session of 18 June.* Rain since the first of the month, and the Arve high and brown under the bridge. Resolved: that the piers be watched at night by the same two men as last year, since they know which pier gives. Their candles voted.
+
+  *Session of 2 July.* The first hay has been cut on the town’s meadow by the Arve and lies in the swath, wet. The haymakers ask leave to turn it daily until it is dry. Granted, though no member of the council expects it to dry. Monsieur Bochaton remarked that it did not dry last year either, and the secretary did not minute the remark, it being agreed on all sides.
+
+  *Session of 9 July.* Reported by Monsieur Mugnier: both governments’ surveyors are out along the Saint-Julien road and towards Veyrier, and the boundary stones are being cut at Veyrier by a mason of that village, who told Monsieur Mugnier he could cut them with his eyes shut. The council does not doubt it, and minutes the stones, which are not its business, as a courtesy to a neighbour.
+
+  *Session of 6 August.* Madame Duperret, widow, of the rue Saint-Joseph, asked that her name be put on the list for the poor before she should have to ask. The council put it. Monsieur Bochaton said he had known the lady forty years and never seen her ask for anything, and moved that if the town can keep one thing this year, it keep that. Carried.
+
+  *Session of 20 August.* Bread dearer again at the market. The distribution to the poor continued from the town hall, out of the January corn. Monsieur Bochaton remarked that the forty sacks had done some good this year. The Syndic said they had, and would again.
+
+  *Session of 3 September.* The master of the boys’ school asked for a dozen slates and a box of chalk, the old ones having been broken in a quarrel. Granted. He asked also that the roof be mended before November, and the council said that it would be, as in the other years. The master thanked the council, and said he would rather not know how the council knew.
+
+  *Session of 17 September.* The order of the handing-over. Moved: that the council receive the commissioners at the town hall in black coats, and that the Syndic speak briefly. Monsieur Mégard proposed that the speech be shorter than last year’s. The Syndic undertook to leave out the passage about the river. Carried, nobody asking for a vote.
+
+  *Session of 24 September.* Beds for the commissioners and their clerks: twelve, at the Lion and at the house of Monsieur Mugnier, whose wife has offered the good sheets. The Syndic asked that the sheets be aired twice, the commissioners being of Geneva. Monsieur Mégard asked whether Geneva sleeps differently from Carouge. The Syndic said Geneva sleeps late, and that the council should therefore be early.
+
+  *Session of the day of the handing-over, in October.* Present, the whole council in black, and half the town in the rain. The King’s commissioner read his paper and Geneva’s commissioners read theirs. The arms of Savoy came down from the town hall and the arms of Geneva went up, by the same ladder and the same man.
+
+  *The same day.* The Syndic spoke briefly, and well. He said that the town had been handed over before, and meant to be handed over properly: its streets swept, its accounts in order, its market on a Thursday. Monsieur Mégard said “hear, hear”, and is minuted saying it, at his own request.
+
+  *Session of 29 October.* The first session of the council as a commune of the Canton of Geneva. The label with the arms of Geneva was pasted on this register, over the old one. Monsieur Bochaton asked that it cover only half, so that the King should not feel left out. Agreed.
+
+  *Session of 12 November.* Ordered: ten cartloads of firewood for the town hall stove, the council having sat in the cold at the end of every year in the register’s memory. Monsieur Mégard asked that the wood be dry. The Syndic said it would be as dry as the carter could make it, and that the council would sit warm until the first, which was all that was asked of it.
+
+  *Session of 19 November.* The roof of the boys’ school, which lets in the rain every November, was mended this autumn at the town’s cost. Resolved: that the council knows the roof will be as it was on the first morning, and that it was a pleasure to mend it all the same.
+
+  *Session of 3 December.* The accounts of the commune were examined by two members, who found them in order, as they have been found every year. The sum of the January corn is entered. The council thanked the secretary for his fair copy, which is not a copy, he said, there being no first. Monsieur Bochaton asked what the secretary meant, and the secretary asked leave to be taken as having meant nothing.
+
+  *Session of 17 December.* The Syndic reminded the council that on the first of January we are Savoyard again, and in the autumn Genevan again, as the treaty says. Moved: that the town be handed over well. No debate. Carried, as every year, with less ceremony and no fewer votes.
+
+  *The same session.* Monsieur Mégard asked whether the market will still be on a Thursday. The Syndic said it would. Nobody laughed. Monsieur Mégard asked that this be minuted too, it being the first year the council has not laughed; he wishes to know whether it lasts. The council adjourned.

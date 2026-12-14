@@ -1,0 +1,51 @@
+schema: 2
+id: notebook-of-a-lost-architect
+kind: book
+status: draft
+title: "Notebook of Cecily Fawcett, Architect"
+spine: "HOLBORN · 14"
+author: "Cecily Fawcett, Architect"
+date: { year: 1928, display: "London, 1928" }
+
+stratum: 0
+class: 6
+division: 60
+mark: FAW
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [23, 15, 1.4]
+  mass_kg: 0.25
+  binding: "a draughtsman’s notebook with a buff cloth spine and grey pasteboard sides, squared paper, plans drawn in hard pencil and inked over in places; a perished rubber band round the middle"
+  cover: "A grey pasteboard notebook with a buff cloth spine, its corners blunted and lifting. On the front, a white paper label in neat ruled capitals: HOLBORN. 14. Below it, a small, very exact pencil sketch of a narrow street frontage, three windows wide, with a long dotted line running from its door straight off the edge of the board. A perished rubber band, gone hard and brown, still clings round the middle."
+  condition: worn
+  colour: "grey and buff"
+
+length: excerpt
+yield: { read: 2, shelve: 1 }
+room: automaton-workshop
+tells: [imprint-checks]
+
+text: |
+  *Notebook 14. Holborn library.*
+
+  12 Feb. 1928. Sixty-one feet by forty, party walls both sides, and a lamp-post outside that the Borough will not move. The brief: a lending library, a reference room, a newspaper room, and a children’s room with low shelves.
+
+  It does not fit. It never fits. I have drawn it seven ways, and every way the reading room comes out longer than the building it is in.
+
+  So I have stopped drawing the outside. On this sheet the rooms are planned by what they are for, not by where they stand. The children’s room opens off the lending desk, because that is where children are. The reading room opens onto a long gallery that would run out past the lamp-post and over the Kingsway, if a building could be bigger inside than any outside. The committee will say it cannot. It is still the right plan.
+
+  *14 Feb.* Measured the lamp-post for the third time. It stands eleven feet from the party wall, which is exactly where the Borough’s engineer says the lending desk must not be, because of the gas main under the pavement. The desk therefore goes at the back, and the public must walk the whole length of the building to be served, past every book they have not come for. I think this is no bad thing in a library.
+
+  *20 Feb.* The reading room faces north for its light, as all reading rooms do, and north in Holborn means a wall of other people’s offices. I have given it a long clerestory in place of windows and a ceiling of pale plaster, sloped to throw the light down onto the tables. The readers will not see the sky, only be better lit by it. The Committee asks whether they will feel shut in; I have said they will feel like readers.
+
+  *29 Feb.* The children’s room, the smallest and the one I have most enjoyed. Shelves at two foot nine, tables at twenty-two inches, a window seat deep enough for a child to lie along, and a floor of cork, because children drop things and dislike being told off for it. Mrs Pryke of the Committee wishes the room to have a fireguard. It will have two.
+
+  *8 Mar.* Another commission arrived in the post, a wash-house for Poplar with thirty-two coppers, drying closets heated from the boiler flue, and a yard for the prams. I drew it in four days at my own table in Bedford Row, in the evenings, because the library will not leave me alone in the day. The Poplar Council says it will consider it at Michaelmas. It said that last Michaelmas of a bandstand.
+
+  *21 Mar.* The Holborn Committee met and liked the children’s room, tolerated the newspaper room, and could not say what it thought of the reading room, which it had seen on paper only. The Chairman asked whether the plan could not be ‘folded’ to fit the site. I said that a plan is not a handkerchief. He said that was what he had feared.
+
+  *3 Apr.* Drew, for my own pleasure, a covered market for a town that does not exist: an iron-and-glass hall of a hundred and twenty feet in span with no columns, like a railway shed turned to the sale of cabbages. A pupil from my evening class asks whether I will ever draw something that gets built. I have told her that I will draw what is right, and let the builders catch up.
+
+  *17 Apr.* The Borough has deferred the library to next year’s estimates, in view of the cost of the Kingsway sewer. They have thanked me and returned the drawings, which I have rolled and put on the rack at Bedford Row. The fee is paid; the library is not built; and I find I mind the second more than the first, which is a bad sign in an architect and a good one in a person.

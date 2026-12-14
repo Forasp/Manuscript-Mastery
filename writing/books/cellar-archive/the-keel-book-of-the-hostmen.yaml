@@ -1,0 +1,70 @@
+schema: 2
+id: the-keel-book-of-the-hostmen
+kind: book
+status: draft
+title: "The Keel-Book of the Company of Hostmen of Newcastle upon Tyne"
+spine: "HOSTMEN"
+author: "the clerk of the Company of Hostmen of Newcastle upon Tyne"
+date: { year: 1731, display: "Newcastle upon Tyne, 1731" }
+
+stratum: 0
+class: 0
+division: 80
+mark: KEE
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [20, 13, 4.5]
+  mass_kg: 0.6
+  binding: "a thick octavo in black calf so coal-dusted that the grain shows grey, the leaves ruled for keel, fitter, staith, chaldrons and the collier she loaded, a smear of coal along every leaf’s edge; HOSTMEN in gilt on the spine, and the part numeral in roman on a small plate at the head of the spine"
+  cover: "A thick, squat book in black calf, the grain filled with fine coal dust so that the whole cover looks grey until it is rubbed, and black where a thumb has rubbed it. A blind-tooled border, almost lost under the dust. HOSTMEN in gilt capitals on the spine, the gilt dulled. The fore-edge of the closed book is a solid dark band, every leaf’s edge smeared by a coaly finger."
+  condition: worn
+  colour: "black"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: cellar-archive
+tells: [imprint-checks]
+
+text: |
+  *The Keel-Book of the Company of Hostmen of this Town, for the year 1731: the keels by number and fitter, the coal carried down from the staiths, the ships loaded and the tides; entered on the Sandhill by the Company’s clerk.* Every keel on the river has the King’s nails driven in her side where the officers gauged her, so that eight chaldrons in her are eight chaldrons, and not what a fitter hopes.
+
+  Keel No. 36, Mr Thornlaw’s, from Stella staith: eight chaldrons down to the *Prosperous* of Lynn at Shields, the tide serving. The keelmen ask it be written that they were wet to the knee and sang the whole way. It is written. Keel No. 14, the same fitter’s: eight chaldrons to the same ship, the tide serving less, the keelmen not singing.
+
+  January. Frost, and the river thick with ice above the town; no keel down from the upper staiths for nine days, and the colliers lying at Shields, their masters walking the quay and asking whether the Company had heard of coal. On the tenth day the river opened, and the keels came down forty on one ebb, and the clerk did not dine.
+
+  February. Keel No. 41, Mr Cresswell’s, of Blaydon staith, new built at Sandgate in the back end of the year, gauged at the Sandhill on the first day of the month, the King’s nails driven into her side below the gunwale in the presence of two of the Company’s men and her skipper, who watched each nail go in as a man watches a bargain. Eight chaldrons, and not a peck over. Her skipper asks it be written that she sits level, and she does.
+
+  Keel No. 23, Mr Fawdon’s, from Derwenthaugh: eight chaldrons to the *Charity* of Scarborough. Keel No. 61, the same: eight to the *Friends’ Increase* of Ipswich. Mr Fawdon reckons his coal in tens, as the coal-owners do, and the shipmasters in chaldrons, as the river does, and every bargain between them begins with a quarter of an hour of arithmetic and ends in the Old Custom House with a pint.
+
+  March. Keel No. 52, Mr Thornlaw’s, shot the Bridge on the ebb with her mast lowered and her skipper standing on the coal, there being a hand’s breadth over her head at the arch and none at all at the pier. She passed. Her skipper says he has passed the Bridge four thousand times and not once without thinking of his mother. I have written that the keel passed.
+
+  A keel goes down on the ebb and comes back on the flood, under her square sail if the wind allows and by the long pole they call the puoy if it does not. When the tide does not serve she lies at the staith, and the keelmen sit on the coal and wait. I have entered the waiting as a tide lost. They call it a rest.
+
+  A keel carries three men and a boy: the skipper, who has the steering-oar and the reckoning; two keelmen, who have the oars and the puoy and the shifting of the coal; and the boy, called the pee-dee, who has the bailing, the kettle and the abuse of all three. The skipper’s share is the larger and the boy’s the least, and the Hospital’s contribution is paid on the keel and not on the man. On a long ebb the boy sleeps on the coal with his cap over his eyes, and the skipper steers round him as if he were a rock.
+
+  Received from the fitters, the keelmen’s contribution for their Hospital, a small sum on every tide from every keel, as it has been paid these thirty years. The Hospital by the Sallyport was built by the keelmen out of their own tides, without a penny of the Company’s, as they will tell anyone who stands still. They are right.
+
+  Keel No. 86, Mr Thornlaw’s, aground at the Narrows on the ebb with eight chaldrons, and got off on the flood with the loss of the skipper’s temper and nothing else; the *Friends’ Increase* loaded a day late. The skipper asks it be written that the Narrows moved. I have written that the keel was aground.
+
+  April. At Stella the coal comes down from the pit on the waggon-way, a chaldron to each waggon, and is tipped at the staith into the spout and let down into the keel as she lies beneath it, with a noise the keelmen say is the only music a staith has. Eight waggons make a keel, and a keel is loaded in the time it takes her skipper to eat his bread. Mr Thornlaw’s agent stands at the spout with a tally and the skipper with another, and the two are compared afterwards in the staith-house, and have never yet been more than a bushel apart.
+
+  June. Keel No. 73, Mr Cresswell’s, lay three tides at Shields for a Dutch hoy that was to take her coal and was not to be seen, the master being ashore in the Low Street waiting on his owner’s letter. The keelmen sat on the coal and played at pitch-and-toss on the thwart, and the skipper won, and the boy lost, and was lent his stake. The hoy came on the fourth tide and paid for the delay, which the keelmen call an honest man’s fine.
+
+  A fair Sunday in July, and I walked down to the Sandgate after morning service to see the keelmen at their ease, which they take on that one day. They sit on the steps of their houses in clean shirts, and the smell of the river is somewhere else. One of them had a pair of small-pipes, a short bellows-blown set that he played from his elbow, the mouth being left free for conversation, and the Sandgate danced to it in the road, the children first, and the dogs. I have entered none of it as a tide.
+
+  Half the keelmen on the river are Scots from the Border, and in August many go home for their harvest, and the river is slower for it. The fitters complain. The keelmen who stay load the more keels and say the Scots will be back with the barley in them, and they are, in September, and the fitters complain of that.
+
+  The London buyers write again that a Newcastle chaldron, measured out at the ship’s side in London, comes to less than they were promised. A Newcastle chaldron is not a London chaldron, and never was: eight of ours in a keel make near twice as many of theirs. The Company has written so, and has added, with respect, that the London meters heap a bushel with a cold eye.
+
+  The keelmen came to the Sandhill on the day of the fitters’ reckoning in their blue bonnets and their best coats, as is their custom, to be paid by the tide. Beer after, at the fitters’ charge. A keelman told the clerk his book was the only thing on the river that never got wet. He meant it kindly, and I have taken it so.
+
+  October. The collier fleet out over the bar at Shields on one fair wind, near two hundred sail by the count from the Spanish Battery, and the river quiet for two days after, as a street is after a fair. Keel No. 104, Mr Fawdon’s, was the last to load. Her keelmen came home with nothing to carry and rowed as if they had.
+
+  November. Fog on the river three days, and the keels lying at the staiths with a man at each end of the reach beating on a pan, so that none should run another down. The colliers waited at Shields for the lifting, their masters sending up to ask whether the Company could not do something about the weather. The Company answered that it had been consulted upon the matter, and had declined. Keel No. 109, Mr Fawdon’s, came down on the fourth morning with eight chaldrons and a boy asleep on them, who has the credit of it.
+
+  The Hospital by the Sallyport, in December. The old and the widowed of the river keep their Christmas in its rooms, with a fire the keelmen laid in the autumn and bread the fitters sent without being asked, which the keelmen say is the one thing the fitters have ever done without being asked. A keelman’s widow of eighty, of the Sandgate, is said to have steered a keel herself in a flood in her husband’s time. She was not asked if it was true. She was asked to sing, and did, and I was not there.
+
+  Keel No. 36, Stella staith, eight chaldrons to the *Prosperous* of Lynn, her last lading of the year. The keelmen sang again, down the whole reach. I asked them what it was, for the book. They said the clerk might come down to Stella on a morning tide and find out, and I find that I mean to.

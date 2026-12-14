@@ -1,0 +1,77 @@
+schema: 2
+id: gulistan-1
+kind: book
+status: draft
+review: [persian-reader]
+title: "The Gulistan, or Rose Garden, I: The Cause of Writing the Gulistan"
+title_original: "گلستان"
+spine: "GULISTAN · I"
+author: "Saadi of Shiraz"
+date: { year: 1258, display: "Persian, Shiraz, 1258; Francis Gladwin’s version, this edition Boston, 1865" }
+
+stratum: 0
+class: 8
+division: 70
+mark: SAD
+form: ""
+
+language: persian
+physical:
+  dimensions_cm: [18, 12, 1.0]
+  mass_kg: 0.2
+  binding: "a house fair copy: plain dove-grey cloth over boards, the open-hand watermark in every leaf"
+  cover: "A plain dove-grey board, unlettered but for the title stamped in small plain capitals: THE GULISTAN · I. A slim, square-cornered book, the first of three."
+  condition: pristine
+  colour: "dove grey"
+
+length: excerpt
+yield: { read: 2, shelve: 1 }
+room: own-timeline-wing
+set: { id: gulistan, index: 1, of: 3 }
+tells: [imprint-checks]
+source:
+  edition: "The Gulistan or Rose Garden, by Musle-Huddeen Sheik Saadi, of Shiraz, translated from the original by Francis Gladwin, with an essay on Saadi’s life and genius by James Ross, and a preface by R. W. Emerson (Boston: Ticknor and Fields, 1865); Saadi’s Preface, the section “The Cause of writing the Gulistan”, pp. 100–104, and the rest of the Preface to the plan of the eight chapters, pp. 105–110; read from the Internet Archive scan (Boston Public Library copy) and its OCR, every excerpted page checked against the page images"
+  url: "https://archive.org/details/gulistanorrosega00sadi"
+  licence: public-domain
+  translator: "Francis Gladwin (d. 1812 or 1813); essay by James Ross (d. 1831) and preface by R. W. Emerson (d. 1882), neither used"
+
+text: |
+  One night I was reflecting on the time which had elapsed, and lamenting that so much of my life was spent; I pierced the stony mansion of my heart with adamantine tears, and repeated the following lines as applicable to my condition:—
+
+  In every moment of thy life a breath is expended, so that what remaineth is but of small account. Alas! thou hast spent fifty years in sleep, excepting these five days that thou hast been awakened to reflection. Shame on that man who departed without finishing his work; who, when the drum was beaten for marching, had not made up his burden.
+
+  Sweet sleep on the day of marching withholds the traveller from his way. Every one who came erected a new fabric; he departed and evacuated the tenement for another to enter; and this, in like manner, formed new schemes: but no one ever finished the building. […] Listen attentively to the admonition of Saadi: the road is such as I have described it; be of good cheer, and proceed on your journey.
+
+  After deliberating on the subject, it appeared to me advisable that I should make choice of retirement, and, withdrawing myself from society, erase from the tablet of my memory all vain words, and refrain from conversation. […]
+
+  At length one of my friends, the intimate and familiar partner of my travels, and companion of my cell, entered the door, and accosted me after his usual manner; but in return for all his pleasantry and mirth, and inclination to familiar intercourse, I gave no answer, nor raised up my head from the knees of adoration.
+
+  He looked displeased, and said, “Whilst you have the power of utterance, speak, O my brother, with favor and kindness, for to-morrow, when the messenger of fate arriveth, you will through necessity be silent.” […]
+
+  He replied, “I swear by the great God, and by our long uninterrupted friendship, that I will neither breathe nor stir a step until he hath answered with his accustomed freedom; […] To what shall be likened the tongue in a man’s mouth? It is the key of the treasury of wisdom: when the door is shut, who can discover whether he deals in jewels or in small ware? […] Two things indicate an obscure understanding,—to be silent when we ought to converse, and to speak when we should be silent.”
+
+  To be brief, I was not able to restrain my tongue from speaking to him: I thought it inhuman to turn my face from him, because he was an agreeable and sincere friend. […] Thus through necessity I spoke; and went abroad in good humor. It was the season of spring; the air was temperate, and the rose in full bloom.
+
+  It happened once, that I was benighted in a garden, in company with one of my friends. The spot was delightful, the trees intertwined; you would have said that the earth was bedecked with glass spangles, and that the knot of the Pleiades was suspended from the branch of the vine. […] Under the shade of its trees the zephyr had spread the variegated carpet.
+
+  In the morning, when the desire to return home overcame our inclination for remaining, I saw in his lap a collection of roses, odoriferous herbs, and hyacinths, which he had intended to carry to town. I said, “You are not ignorant that the flower of the garden soon fadeth, and that the enjoyment of the rose-bush is but of a short continuance; and the sages have declared, that the heart ought not to be set upon anything that is transitory.” He asked, “What course is then to be pursued?”
+
+  I replied, “I am able to form a book of roses, which will delight the beholders, and gratify those who are present; whose leaves the tyrannic arm of the autumnal blasts can never affect, nor injure the blossoms of its spring. What benefit will you derive from a basket of flowers? Carry a leaf from my garden: a rose may continue in bloom for five or six days; but this rose-garden will flourish forever.”
+
+  As soon as I had uttered these words, he flung the flowers from his lap, and, laying hold on the skirt of my garment, exclaimed, “When the beneficent promise, they faithfully discharge their engagements.” In the course of a few days, two chapters (one on the comforts of society, and the other containing rules for conversation) were written out in my note-book, in a style that may be useful to orators, and improve the skill of letter-writers. In short, whilst the rose was yet in bloom, the book entitled the Rose Garden was finished […].
+
+  If ornamented with the sovereign’s approbation, it is a gallery of China paintings, and the designs of Urzung. I trust that he will not look dissatisfied, since the rose-garden is not a fit place for displeasure; and more especially as its fortunate Preface is inscribed to Sad Aboobukr Ben Zungy. […] Whosoever enjoyeth the shadow of his kindness his sin is pardoned, and his enemy becometh his friend. Every other individual servant and domestic hath some duty appointed him, in the performance of which should he be somewhat negligent or slothful, he would most certainly incur displeasure and reprehension; but for the class of Durwaishes, whose duty it is to be grateful for the kindness of their superiors, to celebrate their virtues, and to implore blessings for them; such service is better performed when absent than when present, because in the latter case their behavior may border on speciousness, whilst the other is void of ceremony and more acceptable.
+
+  The sky’s incurvated back became straight through delight when Dame Nature brought forth a son like thee. It is a pure instance of divine mystery when the Creator of the universe out of his benevolence distinguishes a servant for the instruction of mankind. He hath obtained immortality, whose fame liveth, because after his departure the renown of his virtue insures existence to his name. It is matter of indifference whether the learned praise thee or not, for the face of a beloved mistress require th not the art of the tire-woman.
+
+  My deficiency and backwardness in the strenuous discharge of personal service at the palace of sovereignty resembles the story told of Buzerchemeher; how that, when a number of the sages of Hind were discoursing of his virtues, they could discover in him only this fault, that he hesitated in his speech, so that his hearers were kept a long time in suspense before he delivered his thoughts. Buzerchemeher overheard their conversation, and observed, “It is better to deliberate before I speak, than to repent of what I have said.” Old men of experience, who know the value of words, reflect and then speak. Expend not your breath in talking idly; speak to the purpose, and mind not if your delivery should be slow.
+
+  First think, and then speak, but stop before they say, It is enough. Man excelleth the brute creation by the faculty of speech, but you are beneath the brute if you make an improper use of that gift. How then could I venture to make my appearance in the assembly of grandees of sovereignty, the confluence of men of piety, and the centre of profound scholars, where, if in the course of conversation I should feel animated, I might be presumptuous?
+
+  Small is the capital stock which I could produce before the Vizier: glass beads amongst jewellers are not worth a barley-corn; a lamp in the face of the sun emitteth not a ray of light; and a lofty turret at the foot of Mount Alwund appears diminutive. Whosoever stretcheth out his neck, claiming consequence, is beset by enemies from all quarters. Saadi lies prostrate, freed from worldly desires: no man attempteth to combat with one who is down on the ground.
+
+  Consideration should precede speech: they first lay the foundation, and then build the wall. I understand making artificial flowers, but am not a professed gardener! […] Be assured of your manhood, and then marry. Although the cock is dauntless in battle, yet to what purpose shall he strike against a hawk with brazen talons? The cat is a tiger in seizing the mouse; but is herself a mouse when engaged with the tiger.
+
+  But, relying on the liberal disposition of the great, who shut their eyes on the defects of the humble, and strive not to expose the faults of inferiors, I have in a summary form comprised in this book morals and choice tales, embellished with verses and relations of meritorious deeds of kings: in collecting materials for which, I have spent a considerable part of my life. These were my reasons for writing the Gulistan. May God favor me with his aid!
+
+  These verses and recitals will last for years, when every particle of dust of which I am compounded will be dispersed. The intention in drawing this picture is, that it may remain after me; seeing that existence is fleeting, unless a devout person should one day, out of compassion, bestow his blessing on the works of the Durwaishes. Having maturely deliberated on the general arrangement of the book, the order of the chapters, and abridging the style of the language, it seemed advisable that this verdant garden, planted like paradise, should also resemble it by having eight gates; and I abridged the work, that it might not be thought tedious.

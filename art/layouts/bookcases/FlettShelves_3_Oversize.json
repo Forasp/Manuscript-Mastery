@@ -1,0 +1,72 @@
+{
+ "name": "SM_Bookcase_FlettShelves_3_Oversize",
+ "width": 1.076,
+ "height": 2.43,
+ "depth": 0.958,
+ "tris": 2460,
+ "opening": [
+  -0.34,
+  0.345
+ ],
+ "covers_oversize": true,
+ "rail_height": null,
+ "rows": [
+  {
+   "row": 0,
+   "kind": "shelf",
+   "form": "f",
+   "clear": 0.4975,
+   "depth": 0.8334,
+   "width": 0.6846,
+   "slot_pitch": 0.072,
+   "slots": 9,
+   "x0": -0.3396,
+   "z": 0.0,
+   "y": -0.8654
+  },
+  {
+   "row": 1,
+   "kind": "shelf",
+   "form": "f",
+   "clear": 0.4975,
+   "depth": 0.8334,
+   "width": 0.6846,
+   "slot_pitch": 0.072,
+   "slots": 9,
+   "x0": -0.3396,
+   "z": 0.5225,
+   "y": -0.8654
+  },
+  {
+   "row": 2,
+   "kind": "shelf",
+   "form": "t",
+   "clear": 0.245,
+   "depth": 0.8334,
+   "width": 0.6846,
+   "slot_pitch": 0.036,
+   "slots": 19,
+   "x0": -0.3396,
+   "z": 1.045,
+   "y": -0.8654
+  },
+  {
+   "row": 3,
+   "kind": "shelf",
+   "form": "t",
+   "clear": 0.245,
+   "depth": 0.8334,
+   "width": 0.6846,
+   "slot_pitch": 0.036,
+   "slots": 19,
+   "x0": -0.3396,
+   "z": 1.315,
+   "y": -0.8654
+  }
+ ],
+ "slots_total": 56,
+ "slots_per_m": 52.0,
+ "back_finished": true,
+ "carcass_depth": 0.845,
+ "collider_depth": 0.958
+}

@@ -1,0 +1,77 @@
+schema: 2
+id: the-lamp-accounts-of-the-museion-1
+kind: book
+status: draft
+title: "The Lamp-Accounts of the Museion: the Oil Ledgers of the Great Library, Part I"
+title_original: "Λόγοι τοῦ λυχνικοῦ ἐλαίου τοῦ Μουσείου"
+spine: "LAMP-ACCOUNTS · MUSEION"
+author: "the oil-clerks of the Museion"
+date: { year: 210, display: "Alexandria, 210" }
+
+stratum: 2
+divergence: { year: -48, point: "The Great Library of Alexandria never burns." }
+class: 6
+division: 80
+mark: MUS
+form: ""
+
+language: greek
+physical:
+  dimensions_cm: [25, 17, 2.5]
+  mass_kg: 0.55
+  binding: "a parchment codex, the new fashion, in wooden boards covered with oil-dark goatskin and tied shut with two red leather thongs; a small bronze oil-lamp riveted to the centre of the front board as a boss; the volume number (1.1 to 1.17) in arabic on a parchment tag at the head of the spine"
+  cover: "Dark goatskin over boards, gone almost black and faintly glossy, as if it had been handled for years by fingers that had just trimmed a wick. At the centre of the front board a little bronze lamp, palm-sized, single-nozzled, riveted flat like a boss, its spout pointing to the fore-edge. Two red thongs wrap the codex and tie at the side. A parchment tag at the head of the spine carries the volume number in brown ink."
+  condition: worn
+  colour: "oil-dark brown"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-lamp-accounts-of-the-museion, index: 1, of: 3 }
+room: chandlery
+tells: [imprint-wrong]
+
+text: |
+  *Accounts of the oil-clerks of the Museion, for the first year of Ammonios as Librarian, being the 541st year of the City. Kept, as the rule of the 284th year requires, by three clerks, Philon, Sostratos and Menon, none of whom may carry a lamp, so that the hand that counts the flames is never the hand that holds them.*
+
+  Received from the stores at the Canopic gate, in the month Thoth: castor oil, forty jars, for the copying rooms; olive oil, twelve, for the reading halls, since the scholars complain of the castor smoke. Issued: lamps, three hundred and six. Returned: two hundred and ninety-nine. Fined Dionysios of the grammarians, for a lamp among the rolls, ten drachmas.
+
+  Of the seven not returned: four broken on the stair of the copying rooms, the sherds brought in and counted; one dropped into the cistern under the Hall of Rolls, to be found when it is next drained; one taken to the roof by a fellow of the astronomers, who admits it was foolish; and one, the night-porter thinks, gone home in a copyist’s sleeve.
+
+  The first day of Thoth, the New Year, the Library shut by order from dawn to the ninth hour, the readers sent home and the scholars to the feast at the Serapeum. Lamps issued: none. The clerks went round the niches of the copying rooms and counted those that had stood empty overnight, thirty-one, and set down the names of the copyists whose niches they were. This is not a fine. It is a list, and the Librarian reads lists.
+
+  ---
+
+  The rule, for new clerks, as it is painted over the door of the oil-room: *No flame in the colonnades, by day or by night.* Lamps in the reading halls on their stands, in the copying rooms in their niches, and nowhere else. A reader who wants a roll by lamplight carries the roll to the lamp, and never the lamp to the roll.
+
+  Wicks: flax from the linen-weavers of the Bruchion, twisted in the oil-room by Philon, who has done it for twenty-two years and says a bought wick smokes. Received: flax, eight bundles. Paid: fourteen drachmas. Philon asks that it be written that castor wants a fatter wick than olive. It is written.
+
+  Phaophi. Received from the potters of Rhakotis, by contract: lamps, plain, one nozzle, no picture, four hundred. The contract forbids pictures since the year a copying room was issued lamps showing Leda, and nothing was copied for a month. Thirty-one sent back, cracked in the firing. The potters dispute twenty of them.
+
+  The lamp-stands of the reading halls, forty-four of bronze, were scoured with sand and vinegar by the Library’s cleaners, and the clerks counted them back at dusk, forty-four, and one of them with a verse scratched under the foot in a hand that is not a cleaner’s. We have not entered the verse. We have entered that the stand was returned.
+
+  ---
+
+  Fined: Dionysios of the grammarians, a second time, for a lamp found under his couch in the eleventh colonnade, ten drachmas. He says he was not reading but thinking, and needed to see what he thought. The Librarian asks us to record the argument, so that it may not be tried twice.
+
+  Hathyr. The mice have found the olive. Three jars in the oil-room drawn down a finger’s depth and the seals gnawed through. Philon proposes a cat. The Board refuses a cat in the Library, a roll of Callimachus having once been put by one to a use we will not enter in the accounts. Bought: lids of lead, twelve.
+
+  Visit of the Board’s auditor, Zenodoros, who came on a day of the clerks’ choosing and left on one of his own. He asked to see the rule over the oil-room door, read it twice, and asked who was paid to hold the brush that painted it. We said, no one; it is paint. He wrote that the Library’s best rule costs the Library nothing but paint. It is the only note in his report that we have been shown.
+
+  Issued for the night of the Reading of the Pinakes: lamps, two hundred, to the Hall of the Muses, olive only, by the Librarian’s order, so that the city should not sit in castor smoke while the year’s new rolls are read out to it by title. Returned: two hundred. The clerks note it, since it has never happened before.
+
+  ---
+
+  Khoiak. Complaint of the copyists, that castor smoke turns their eyes red, and that a red-eyed copyist takes a nu for a mu. Answered: that olive costs three times what castor does, and that the Library copies more than it reads. Allowed them, olive in the last hour of the evening, when eyes are worst.
+
+  Received from the estate of a fellow of the physicians, by his will: a lamp of bronze with seven nozzles, made at Antioch, to be lit in the Library “where it will be useful”. Not issued. It is too fine for a copying room and has too many flames for any rule we keep. It stands on the oil-room shelf, unlit.
+
+  Tybi. The cold month, and the readers come early and stay late, for the Library is warmer than the lodgings of the city. Counted at the gate by the doorkeepers: nine hundred readers on the busiest day, and eleven who gave the porter a false name for the pleasure of it. The Library is full, and smells of wet wool.
+
+  Mekhir. A deputation of six scholars came from Pergamon to see the copying rooms and to ask how the Library keeps so many rolls so long without fire. They were shown the rule over the oil-room door, which they copied onto a tablet, and the stair of the copying rooms, where they were warned to mind the sherds. One of them asked where the Library keeps its lamps by day. In the oil-room, we said, counted.
+
+  Pachons. The heat has come, and the copyists work in the cool of the morning and the evening, with the shutters closed at noon. A roll of the astronomers’ tables was stained by damp from the cistern in the Hall of Rolls and sent to be recopied, and the copyist wrote at the foot that the stain was not oil. We have entered that, since it was asked. Allowed: the shutters open an hour earlier, the eyes being worst at dusk.
+
+  Mesore. The clerks count the stores against the books, as the year closes: the lead lids, twelve bought and twelve on the jars; the plain lamps from the potters, four hundred received and three hundred and sixty-nine passed; the jars of castor remaining at the Canopic gate, sixty-one. Menon says the numbers agree to a jar. Philon says nothing agrees to a jar. They are both right.
+
+  Sum of the year: oil received, castor four hundred and eighty jars, olive one hundred and forty-four. Lamps issued, by the night, one hundred and ten thousand and some. Fines, thirty drachmas, all of them Dionysios, the third for a lamp we never found but could smell. No flame among the rolls.

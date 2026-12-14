@@ -1,0 +1,75 @@
+schema: 2
+id: the-letter-book-of-a-bergen-factor-1
+kind: book
+status: draft
+title: "The Letter-Book of a Factor at the German Bridge in Bergen, Part I"
+spine: "BUCKHOLT · BRIEFE"
+author: "Clawes Buckholt, factor of the Lübeck house of Swarte"
+date: { year: 1521, display: "Bergen, 1521" }
+
+stratum: 0
+class: 9
+division: 40
+mark: BUC
+form: ""
+
+language: low-german
+physical:
+  dimensions_cm: [31, 11, 1.6]
+  mass_kg: 0.3
+  binding: "a tall narrow letter-book in limp brown sealskin, the copies written in fast one after another, the merchant’s mark of the house of Swarte at each heading; BUCKHOLT · BRIEFE inked on the spine, and the volume numeral (I.1 to I.19) in roman on a small plate at the head of the spine"
+  cover: "A tall, narrow book like a ledger cut in half lengthways, in limp sealskin the brown of wet kelp, the short grey hairs worn off in a band where a hand has held it. On the front, inked large and quick, a merchant’s mark: an upright staff with two crossbars and a hook at the foot, the sign of the house of Swarte. Salt has dried in pale tidelines along the lower edge. A small plate at the head of the spine carries the volume numeral."
+  condition: worn
+  colour: "kelp brown"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-letter-book-of-a-bergen-factor, index: 1, of: 3 }
+room: chronicle-stacks
+tells: [imprint-checks]
+
+text: |
+  *To the honoured Gerd Swarte, at Lübeck. Bergen, Whitsun week, 1521.* Honoured master, the fish is in and it is poor, the northern boats say because of the winter and I say because they sold the best at Leith. I have given credit to nine boats on next year’s catch, as you bade, and to a tenth, the Hansen boat, because his children were on the quay.
+
+  *To my mother, by the same ship.* Dear mother, you ask how I live. I live in the Bredsgård, in a room of boards with three others and a dog, and we keep the rules of the Bridge: no wives, no fire in the wooden rooms, no Norwegians at table. We eat in the Schütting, where the one fire is, and sleep cold, and only the dog complains.
+
+  *To my brother Tönnies, by the same ship.* Brother, the news from Stockholm came up the coast with the first boats, and nobody here says it aloud. The Norwegians sell us their fish and keep their opinions on their own side of the street. You ask whether the King will come to Bergen. Kings come to Bergen for money, and the Bridge is where the money is.
+
+  ---
+
+  *To my mother, after Whitsun.* The boys have had their games, which you will not want to hear of. They hoist them in the smoke till they weep, duck them three times off the quay, and beat them in the Schütting before the whole Bridge, and they come out Bergen-farers. I came as a journeyman, and was only ducked. The water here is very cold.
+
+  *To my master, Trinity week.* The stockfish is graded on the Bridge by the Aldermen’s two sworn inspectors, who split every tenth bundle on the quay and smell the core, and nothing is shipped under the house’s mark until they have said so. This week they put down nineteen bundles of the northern fish as cull, to be sold to the Danes at half. I asked them what they had smelled. They said: ‘Rain.’ It had rained on the racks, and no master at Lübeck will believe me until he has smelled the rain himself.
+
+  *To my master, St John’s day.* The rye you sent by Skipper Kröger is musty, and the northern men smell it before they see it. Two would not take it at any price. I have mixed it with the Danzig rye and given it out as Danzig, God forgive me. I enter it here so that you know it, and nobody else need.
+
+  *To my brother Tönnies, St Peter’s.* You ask whether the dog has a name. It has three, one for each of us who feeds it, and answers to whichever the weather favours. It sleeps on my feet, which is against the rules of the Bridge and in the interest of the Bridge’s feet. I have taught it to stay out of the Schütting when the Aldermen sit, and it has taught me to do the same.
+
+  *To my master, St Bartholomew’s.* The northern boats are gone home, low in the water with flour, malt and hemp for nets, and every one of them owing. That is how the Bridge holds the north: a winter’s bread lent against a summer’s fish. Hansen stood a long while on the quay looking at his malt before he loaded it. I did not ask what he was reckoning.
+
+  *To my mother, Holy Cross.* You ask what we eat. Rye bread, dried fish beaten soft with a mallet, butter from the north kept in a keg until it is the colour of an old candle, and beer, which is the Bridge’s one luxury and its only defence against the cold. On Fridays there is salt herring, and on Sundays a piece of beef the size of a hand. Do not weep over it. I am stronger than when I left, and the dog has grown fat on my share of the herring.
+
+  ---
+
+  *To my master, Michaelmas.* By Skipper Kröger and the Rostock hulk: stockfish, round, three hundred and twelve shippounds; split, ninety; train-oil, ten barrels, one leaking. The round is good. The split is from the Hansen boat and is the best on the Bridge this year, and he was paid the worst price for it, by the Bridge’s rule and not by mine.
+
+  *To my brother, October.* There is a watch on the Bridge every night, two men with staves walking the galleries and smelling for smoke. Last week they found a boy in the loft of the Finnegård with a candle in a pot, reading. He was fined a barrel of beer and beaten, and the book was burned in the Schütting fire, which was the only fire it was allowed near.
+
+  *To my master, St Luke’s.* The Bridge held its Court of the Kontor on the Monday after Michaelmas, when the Aldermen are sworn for the year, and I stood at the back among the journeymen and heard the rules read: the fire, the watch, the wives, the Norwegians. A boy beside me counted. The word *forbidden* is read twenty-three times and *permitted* twice, and one of the twice was the beer.
+
+  *To Skipper Kröger, at Lübeck, All Saints.* Skipper, the master writes that the round fish lost twelve shippounds between this quay and the Trave, and I have the tally here and shall send it. The Bridge’s weigher says that fish dry as they sail and lose a twentieth, and I know that you do not steal fish. I ask only that you say so in your own hand to the master, so that I need not say it for you.
+
+  *To my mother, Martinmas, to go with the first ship of spring.* The ships are gone and the dark has come down. At noon there is an hour of grey. The Schütting is lit all day now and we sit in it like hens. You write of Grete Brömse’s daughter. Mother, there are no wives on the Bridge, and she would not want to sit with these hens.
+
+  *To my mother, St Catherine’s.* There is a custom on the Bridge for the first night of the real dark, when the last light goes at two in the afternoon. Every man brings what he has to the Schütting, a flask or a pipe or a tune, and the whole Bridge sits round the one fire and contributes. I brought the song of the Lübeck apprentices, which has seventeen verses and a refrain about a baker. They asked for it twice, and then asked me never to sing it again.
+
+  ---
+
+  *To my master, Advent, to go with the same.* The King’s bailiff at the castle wants a new toll on the fish. The Aldermen told him our privileges are older than he is, which is true, and older than the King, which was unwise. Word comes overland that Lübeck and the King are quarrelling over the Swedish trade. Here we say nothing, and count.
+
+  *To my brother, Advent, to go with the same.* You write that you have signed on the *Mary of Lübeck* for the spring, and that mother does not know. She will know when this letter comes, so tell her first. A ship is a Bridge that moves, with the same rules and less beer. Keep your knife on your belt and your money in your shoe, and write.
+
+  *To my master, Christmas, to go with the same.* The year’s account, enclosed, to the last shilling: we stand in credit on the north for four hundred marks, which is to say we own next summer’s fish before it is caught. Hansen sent word by the last Sunnmøre boat that his boat will come. I drank his health with the Sunnmøre men. That is in the account too.
+
+  *To my master, St Stephen’s day.* The great snow came on the eve of the feast and lay a man’s height against the wall of the Bredsgård, and the watch has been doubled, since the lanterns are not to be trusted in drifts. The dog has been let into the Schütting by general consent, on the ground that nobody could say which of us it would otherwise follow out into the snow. The ink froze in the horn at noon, and I thawed it in my mouth, which is a bad habit, but it is Lübeck ink, and tastes of home.

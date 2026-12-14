@@ -1,0 +1,64 @@
+schema: 2
+id: the-candle-roll
+kind: book
+status: draft
+review: [egyptian-reader, chinese-reader, arabic-reader, javanese-reader, armenian-reader]
+title: "The Candle Roll"
+spine: "THE CANDLE ROLL"
+author: "The Keepers of the Margin"
+date: { year: null, display: "kept in the Margin, in many keepings" }
+
+stratum: 0
+class: 2
+division: 70
+mark: CAN
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [21, 9, 1]
+  mass_kg: 0.12
+  binding: "a tall, narrow book like a muster roll, limp vellum over a few gatherings of heavy paper, sewn through the fold with linen thread; one line ruled to a candle, each line written in a different hand and ink; here and there the paper scraped thin between lines; the house’s open-hand watermark in the lower margin of every leaf"
+  cover: "A long, narrow book in limp vellum the colour of old candle-wax, spotted all over with real drips of wax in white, cream and yellow, some with a hair of black wick caught in them. The title is lettered down the front in faded red, in a hand nobody has put a name to. A loop of plain linen thread at the top, for hanging it on a hook beside the candle-stands."
+  condition: worn
+  colour: "wax cream"
+
+length: fragment
+drop_cap: false
+yield: { read: 2, shelve: 1 }
+clues: [C-05]
+teaches: [chapel-of-rites:candle-roll]
+puzzles: [chapel-of-rites.candles]
+room: chapel-of-rites
+tells: [imprint-checks]
+
+text: |
+  *The candles of the north aisle: one to each register in the case, lit in any order. Each keeper enters their own, for those after to light.*
+
+  I. *A knot of brown cord, sewn through.* One light.
+
+  II. *Hieratic.* Iuty, scribe. Water poured before it.
+
+  III. *Greek capitals.* Theodosia. Third, where it belongs.
+
+  IV. *Brush.* Wen Shuyi. Short wick; it lasts.
+
+  V. *A quick hand.* Yusuf. Where someone can read by it.
+
+  VI. *Rounded, with a small flower.* Jaladri, a long way from home.
+
+  VII. *Ruled, and left empty.*
+
+  VIII. *Small, upright.* Mekhitar. On the hour, if the clocks go.
+
+  IX. *Printed.* H. Quist. Standard wick.
+
+  X. *Brown ink, flourishes.* E. Tull. A good fat one, please!
+
+  XI. *Soft pencil.* M. Flett. Trimmed square, and a spare wick in the drawer.
+
+  *Between some lines the paper is scraped thin, as if lines had been taken out.*
+marginalia:
+  - hand: green
+    after_paragraph: 13
+    text: "The rest aren’t lit yet. Leave them."

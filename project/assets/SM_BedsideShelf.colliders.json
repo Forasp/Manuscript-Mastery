@@ -1,0 +1,29 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_BedsideShelf",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.312,
+        0.12,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        1.17,
+        0.08
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

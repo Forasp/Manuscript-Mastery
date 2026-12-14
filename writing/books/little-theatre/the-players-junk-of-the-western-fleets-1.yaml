@@ -1,0 +1,79 @@
+schema: 2
+id: the-players-junk-of-the-western-fleets-1
+kind: book
+status: draft
+review: [chinese-reader]
+title: "The Players’ Ship of the Western Fleets: the Record of a Company of Players Who Sailed with the Thirty-Third Sailing, Part 1: Down the River, and Malacca"
+spine: "PLAYERS SHIP"
+author: "Huang Dexiu, master of the Spring Orchard company of players"
+date: { year: 1540, display: "Nanjing, the nineteenth year of Jiajing (1540)" }
+
+stratum: 2
+divergence: { year: 1433, point: "The treasure fleets are never recalled, and the Ming keep sailing west." }
+class: 7
+division: 70
+mark: HUA
+form: ""
+
+language: classical-chinese
+physical:
+  dimensions_cm: [25, 15, 0.9]
+  mass_kg: 0.13
+  binding: "a thread-bound book in covers of cinnabar-red paper faded to orange at the spine, stab-sewn with white silk; a narrow title slip with a small woodblock of a ship carrying a painted stage on her deck; small ink drawings of the stage struck and lashed down in the margins of the first leaves; PLAYERS SHIP on the slip, and the volume number (1.1 to 1.16) in arabic on a small plate at the head of the spine"
+  cover: "A soft cover of red paper, the strong red of a seal-paste, faded to a dusty orange down the stitched side where the sun of a long voyage found it. White silk stitches run down the right-hand edge. At the upper left a narrow paper slip carries a column of characters and, beneath them, a tiny woodblock print: a broad-sailed ship with a little roofed stage built on her deck between the masts, two posts and a curtain, and a figure in a long robe mid-stride upon it. A pale tide-line of salt crosses the lower corner."
+  condition: worn
+  colour: "red"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-players-junk-of-the-western-fleets, index: 1, of: 3 }
+room: little-theatre
+tells: [imprint-wrong]
+
+text: |
+  *The record of the Spring Orchard company of players, who sailed with the thirty-third western sailing to play for the envoys, the sailors and the courts of the western ports. Respectfully set down by Huang Dexiu, master of the company, for the Ministry of Rites, which paid for the voyage and has now asked for this record twice. Nanjing, the nineteenth year of Jiajing.*
+
+  The order came in the fourteenth year. The Ministry wished the western courts to see that the Throne sends out players as well as silk and soldiers, and the sailors to have something on the long nights besides dice. It wanted a company that could play without a theatre, in any weather, before people who knew no word of ours. The Ministry found us, because the companies it asked first had read the order to the end.
+
+  We were twenty-six: players of the young men and the old men, of the young ladies and the old ladies, of the painted faces and the clowns; drummers, a clapper-player, two pipers and two fiddlers; four acrobats, the Bao brothers and their cousins; Old Ren, who makes the properties and mends everything; and the boy Ah-Fu, who plays the young ladies better than any of us.
+
+  Old Ren had never been to sea, and said so at once, as a man says he is lame. He had sailed the river and the Grand Canal, and the canal, he said, was a road that had been told to stay level. On the grain ship he studied the planking for a week with his hand flat on it, and then said that the deck was a good stage and the sea a bad audience. The company has used the phrase ever since.
+
+  The drummers and the pipers had never played in the open, where there is no wall to give a sound back. A drum on a deck goes out over the water and does not return, and the pipers lost half their breath finding it. The clapper-player, who had always been the least of the band, turned out to be the one the sailors could hear from the far end of the ship. The Ministry gave him a new pair of clappers of jujube wood at Nanjing, and he wept.
+
+  ---
+
+  We were given a grain ship of the middle size, emptied of grain. Old Ren and the yard carpenters built the stage on her deck between the masts: fir planks on trestles, two posts and a painted roof-board, and at the back a curtain with its two doors, for coming on and going off. The yard called her the players’ ship. The sailors called her something the Ministry need not record.
+
+  The stage comes down in the time it takes to boil a pot of rice. Old Ren drilled us until we could strike it in the dark: roof-board, curtain, posts, planks, every piece lashed flat to the deck under oiled cloth. In a storm a stage is a sail that nobody asked for. Ours never went over the side, though the roof-board tried.
+
+  The costume chests went in the hold, lashed to the ribs and wedged with rice-straw: robes in eight, headdresses and beards in two, boots and painted wooden weapons in two more, and the paints for the faces in a small one of camphor wood. Old Ren slept on the headdresses, which are the most precious, and the rats understood, and went elsewhere.
+
+  The Ministry provided rice, salt fish, pickled vegetables and oil for the company by the month, as for the sailors, and a clerk named Wei to count them. He counted the players twice a week and the rice every day, and found the players the harder to keep count of. At the last counting before we sailed he found Ding eating the rice. That was the first of Ding’s many entries in his book.
+
+  We rehearsed on the quay at Longjiang for a month, on a stage chalked on the stones, with the whole yard looking on from the timber piles. We played a battle, a parting and a lawsuit, because the Ministry likes a battle and the yard likes a lawsuit. The shipwrights said the parting was too long, and the Ministry’s man said it was too short, and both were right on different nights. The shipwrights’ children learned the songs, and sang them for a year.
+
+  ---
+
+  We went down the river with the fleet in the fifth month, and in the open sea the whole company was sick for eight days. Ding the clown, who had boasted that his stomach was built at Longjiang and caulked, was sick first and longest. On the ninth day we played a short comedy for the crew, and the ship rolled so that the young lady walked uphill to meet her suitor and downhill to leave him. The crew said it was the best thing they had ever seen.
+
+  At sea we played every fifth night, weather allowing, for our ship and any boat that could come alongside. A sailor watches a play as he watches the weather: all at once, then not at all, then all at once again when something falls. They liked battles, wept at partings and shouted advice to the generals. In the street scenes they gave Ah-Fu dried dates, which was not in the play.
+
+  The fleet keeps its order by drum and flag in the day and by the beating of a gong at night, ship answering ship across the dark. Our clapper-player took the night gong for a rival and answered it, until the officer of the watch came to ask whether the players were signalling. We were not. We have been asked not to answer the gong again, which the clapper-player takes as a rebuke and the drummers as a verdict.
+
+  A storm in the eighth week lifted the painted roof-board off its posts, as I had said it would, and we lost it for three hours and found it again in the lee of the hold, wedged under a coil of rope. Old Ren held the near post through the whole of it with his two arms and his chin, and will not allow that this was brave. He says the post was in his way. The sailors repainted the roof-board afterwards with a wave of their own design, which is in no play.
+
+  At Malacca the fleet lay a month by its storehouse, and the harbour-master sent to ask whether the players would play. We played the general’s victory on our own deck, moored at the quay, and the whole harbour came out in boats to watch: Malay boats, Gujarati boats, the storehouse boats, and a boat full of children who had paid nobody.
+
+  ---
+
+  Nobody understood a word. They understood the general’s walk, and the drum, and the fall at the end. Gesture crosses water. Words, I find, get wet. On the second night I cut the speeches by half, the drummers made up the difference, and the boats stayed to the end.
+
+  The harbour-master sent his own musicians and dancers to our deck in return, with drums and a dance in which the women’s hands moved slowly and every finger had its meaning. Our drummers sat up all night after, trying to find the drum part, and could not. They had thought themselves the best drummers on the western ocean. They now think themselves the best on our ship.
+
+  The keeper of the storehouse brought his wife and children to the quay on the third night, and a girl of about seven sat in the front of the boat and copied every gesture of Ah-Fu, the walk, the sleeve, the small turn of the head. She had it perfectly by the end of the play. Ah-Fu taught her nothing, there being no language between them, but has been very serious since and has been seen practising with a fan.
+
+  We bought in the market at Malacca, with what the Ministry allowed: two hand-gongs of a Malay make, beaten thin and bright, a bundle of red cloth for the young ladies’ sleeves, three coils of rope and a basket of limes. Ding bought a gourd flute that he cannot play. He was asked where it would be kept, and said, with the headdresses. Old Ren said no. It is kept with the limes.
+
+  We left Malacca with fresh water, a crate of limes, a new roof-board painted on the quay, and the robes aired on the rigging, so that the players’ ship went out of the harbour dressed like a wedding. The company was not sick again, except Ding, from habit.

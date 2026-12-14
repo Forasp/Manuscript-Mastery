@@ -1,0 +1,79 @@
+schema: 2
+id: a-description-of-the-eastern-settlement
+kind: book
+status: draft
+title: "A Description of the Eastern Settlement of Greenland, Made for the Company"
+title_original: "Beskrivelse over Østerbygden i Grønland, giort for Compagniet"
+spine: "ØSTERBYGDEN · KLOUMANN"
+author: "Peder Kloumann, inspector for the Greenland Company"
+date: { year: 1703, display: "Bergen, 1703" }
+
+stratum: 2
+divergence: { year: 1408, point: "The Norse of Greenland are not abandoned, and the Eastern Settlement still ships walrus ivory to Bergen." }
+class: 9
+division: 50
+mark: KLO
+form: ""
+
+language: danish
+physical:
+  dimensions_cm: [18, 11, 1]
+  mass_kg: 0.14
+  binding: "each part a thin book in stiff calf stained a dark tobacco brown, over pasteboard, stitched through the spine with waxed thread; the Company’s anchor stamped in blind on the front; ØSTERBYGDEN on a paper label with an edition star, and the part number in arabic figures on a small brass plate at the head of the spine"
+  cover: "Stiff, smooth calf stained dark tobacco brown and faintly pebbled, hard at the corners like an old boot. An anchor is stamped in blind in the centre of the front board, the impression worn shallow. A small paper label near the head of the spine reads ØSTERBYGDEN in brown ink, with a little inked star beside it, and a brass plate above it carries the part number. Waxed thread shows at the spine in neat even stitches."
+  condition: sound
+  colour: "tobacco brown"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+rewrite_of: letters-from-the-eastern-settlement
+room: map-gallery
+tells: [imprint-wrong]
+
+text: |
+  To the Directors of the Greenland Company at Bergen. I was sent up in the spring ship of 1702 to examine the storehouse at Garðar, and came in at Midsummer. The clerk Anders Bratt was waiting on the shore for his letters, which came up from the ship in a sealskin bag, and he read them that night on the roof. I note it because that was the evening I had set for the count.
+
+  The Eastern Settlement lies along the fjords of the south-west coast, each fjord a long arm of cold water with green at the head of it. I counted some hundred and ninety farms, most of them small, with cattle, sheep and many goats, and churches at Garðar, Hvalsey and Brattahlíð. The ice at the mouths of the fjords decides everything, and will discuss nothing.
+
+  I walked to nine of the farms on foot, with a boy to carry the measuring-chain, and I give the Directors the average of them. Each had a byre of turf, a hay-field walled against the sheep, and a smoke-house under the eaves where the meat hangs till spring. Each farmer asked me first whether the Company meant to raise the price of meal. I said I had no instructions on that head, which is true, and they did not believe me, which is natural.
+
+  Of beasts, I counted from the roll and the folds together: cattle, near nine hundred; sheep and goats, four thousand and some; horses, thirty-one, which are kept for show and for the steward’s daughter. The cattle are small and shaggy and give a great deal of milk when they are in good humour. In a bad winter they are fed on dried fish and seaweed, and the farmers sit up with them. It is the beasts, and not the ivory, that keep the Settlement alive, and I do not see that the Company can claim a share in them.
+
+  The church at Hvalsey is the best building in the country, of squared stone, with a gable that has stood against every wind since it was raised. The priest is an old man with a bad hip, who keeps the key on a thong round his neck. He shows the church to inspectors for the fee of one dried cod, which I paid from my own purse and enter here, that the Directors may not suppose me corrupted. The cod was sound.
+
+  ---
+
+  The hall at Garðar is of turf on stone, eighty feet, with the storehouse at its back and the dogs everywhere. The steward keeps a good table. I note this because it is the Company’s table. I counted the tusks three times: four hundred and twelve. The list says five hundred. The walrus, I am told, is not answerable.
+
+  Stores in the Garðar house on the day of my arrival, as counted by me and not by the clerk: meal, forty-one barrels, of which nine are wet; salt, six barrels; tallow, eleven firkins; line and net-twine, a quantity; iron nails, none. The clerk’s list gives meal at sixty barrels and nails at two hundredweight. I do not say he has lied. I say the meal has been eaten and the nails have been, in a sense, used, and that the list was drawn up before either happened.
+
+  The ledgers are kept in the hall, where the dogs sleep on them for warmth, so that every page is greasy at the foot and some are bitten. In the margin of the clerk’s tally a walrus is drawn in ink, very well, with all its whiskers, by one of the northern hunters. I have not cut it out. The Directors may judge whether it is evidence.
+
+  The ivory is got in summer at the northern hunting grounds, many days’ rowing up the coast, where the Settlement’s men go after walrus and the horned whale. They come back late and thin, with the tusks wrapped in hides. It is hard work, and honestly done, and it does not produce five hundred tusks a year. It produces four hundred and twelve.
+
+  The Settlement’s boats go north in June, and I went down to see one off at the head of the fjord below Garðar, on a morning of fog. There were seven men to the boat, and a woman among them, who steered, and their bundles were no larger than a clerk’s dinner. They carried no tally and no list. They told the steward the day they expected to be back, and the steward wrote it on the wall with chalk, which is the only entry in this country I ever saw kept to.
+
+  ---
+
+  The northern hunters come down the fjords in their skin boats in autumn, before the ice closes. The clerk wrote home that they came to trade for iron, and so they did: it was the steward who wanted the iron. They bring it from very far north, a metal that needs no fire to work. They are courteous and exact traders, and better at it than the Company.
+
+  The steward is a large, careful man who plays chess with his daughter every evening and loses. His daughter beat me also, five games in five, and did not trouble to let me win the fifth, as I am told she let the clerk. I set this down in her favour and in mine.
+
+  I wintered, as the Directors know, in a room off the hall, with a stove the steward lent me and a window of sealskin scraped thin. The fjord froze in November and the dogs came in to sit with me, in numbers. I spent the dark months copying the ledgers fair, which the dogs allowed me to do only by being fed. By February I had nine years of accounts in a clean hand, and the opinion that it would have taken a better clerk than the Company’s to make them add.
+
+  In March the steward told me, at his own table, that he had sent eighty-eight tusks north with the hunters the autumn before, for iron. Every boat in the fjord, he said, was nailed with it, and without nails there would be no boats, and without boats no tusks. I believe him. It makes no difference to the list.
+
+  ---
+
+  The clerk Bratt counts well and keeps his book clean, dogs excepted. He has fallen into the fjord twice, which the steward thinks a good sign. When I told him I was to recommend his return, he said, “There is a place by the lamp here.” That is true. The lamp is the Company’s, and the oil, and the place.
+
+  I recommend that the factory at Garðar be closed, the storehouse sealed, and the trade carried on by the spring ship alone, buying at the shore what the Settlement brings down. The steward may keep his farm and his chess. The Company will no longer keep his table. He took this calmly, and gave me dinner.
+
+  The charge of the factory in the last year was, by the Bergen books, one hundred and sixty rixdollars for the steward’s allowance, forty for the clerk, and the oil. Against it stands four hundred and twelve tusks, at the price they fetched, less the freight. The Directors may do the sum as well as I, and I think they will find that the table was dearer than the ivory. The sum is short.
+
+  I recommend further that the clerk Anders Bratt be brought home in the ship and placed at the Bergen desk beside his brother, where the Company will have two clerks who count very well, and old Sivertsen between them to cough at a quarter past ten. This has been done. The brothers do not complain of it.
+
+  The ship left Garðar with the first thin ice still lying at the mouths of the fjords, and the captain unwilling to wait for it to clear. I stood on the shore with the steward and his daughter, who gave me a pair of sealskin mittens, very well sewn, and said I should want them in Bergen, where the chess is rougher. The clerk was in the boat, looking not at the fjord but at the lamp-house, which he could see for a long way down the water. I have the mittens still, and have not charged them to the Company.
+
+  I am told that on Sundays the two of them walk down to the Greenland wharf to look at the place where the ship will be, and stand there with other men who have come to look at nothing. The Company has no objection to this, as it costs nothing. I have been down there myself, once. There was hot ale.

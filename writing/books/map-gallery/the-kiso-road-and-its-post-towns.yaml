@@ -1,0 +1,71 @@
+schema: 2
+id: the-kiso-road-and-its-post-towns
+kind: book
+status: draft
+review: [japanese-reader]
+title: "The Kiso Road and Its Eleven Post-Towns, Described for Officials"
+title_original: "木曾路十一宿覚書"
+spine: "KISO ROAD"
+author: "Imai Sadanori, clerk of the Owari forest office"
+date: { year: 1704, display: "Nagoya, 1704" }
+
+stratum: 0
+class: 9
+division: 50
+mark: IMA
+form: ""
+
+language: japanese
+physical:
+  dimensions_cm: [24, 17, 0.6]
+  mass_kg: 0.07
+  binding: "each book stab-bound with four stitches of hemp thread in covers of coarse hemp cloth dyed a dull indigo-grey, over stiff paper; a title slip at the upper left lettered KISO ROAD in ink beside an edition star and stamped with the vermilion seal of the Owari office; the book numeral in roman on a paper plate at the head of the spine edge"
+  cover: "A stiff, plain cover of indigo-grey hemp cloth over paper, unpatterned, slightly rough, its weave rubbed paler at the edges from handling. Four stitches of undyed hemp down the right-hand side. A narrow paper title slip at the upper left, lettered in black ink with a small inked star, and over its foot a square vermilion seal, a little smudged. The whole has the look of an office file that was meant to be read, not admired."
+  condition: sound
+  colour: "indigo grey"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+rewrite_of: hokku-from-the-kiso-road
+room: map-gallery
+tells: [imprint-checks]
+
+text: |
+  For officials travelling the Kiso road on the business of the domain. The road runs from Magome to Niekawa through eleven post-towns, in a valley where the sun arrives late and the forest is the lord of Owari’s. Distances, horses and porters are given as the post-towns report them. Officials will find the reports optimistic.
+
+  Magome. From Ochiai, one ri and a little. Horses kept, twenty-five; porters, twenty-five. Rain is frequent on the slope, and the inns keep straw coats to lend to travellers. They are seldom returned, and the inns are advised to lend only the old ones. Officials may borrow a coat and must return it.
+
+  Tsumago. Distance from Magome, two ri. Horses kept, twenty-five; porters, twenty-five. The hinoki, the sawara, the asunaro and the kōyamaki are reserved, and the felling of any one is a capital matter. Whether the nezuko should be added is under discussion. Travellers pick up the cones and put them back, which the office does not require, and notes with approval.
+
+  Horses. The load of a packhorse is fixed by regulation and by the horse, and the horse’s view is the one the stable-hands enforce. A post-town that reports a horse as sound has reported it as it stood on the morning of the report. Officials are advised to look at the horse’s knees before the stage, and at the stable-hand’s face after.
+
+  Timber going down. In the spring the cut logs of the domain are floated singly down the Kiso to the collecting booms, each marked with the iron brand of the Owari office. For those weeks the river belongs to the forest office. Officials travelling beside the water must give way to the loggers on the rocks, and keep clear of the logs, which do not.
+
+  ---
+
+  Midono, Nojiri, Suhara and Agematsu, in that order, along the river. At Agematsu the river has worn the granite into flat beds, which the people call the Sleeping Place, and tell a tale of a fisherman who woke there three hundred years late. Travellers lie on the rocks. This delays the stage, and porters are not to be paid for the time.
+
+  Bridges on the road are of timber, built by the villages and kept by the villages. Officials crossing in the spring flood are advised to wait on the near bank. A bridge that stands for a magistrate does not always stand for his porters, and the villages have been known to hold that a bridge which stood on the day of inspection has done all that is required of it.
+
+  Lodging. The principal house of each post-town is kept for persons of rank. Officials of the clerk’s grade lodge at the secondary house or the inns, and pay the posted rate for rice and bedding, which the inn will say is the rate for last year. The bedding is dry. Officials who wish to complain of the bedding are asked to complain of it dry.
+
+  Fukushima. The barrier. Every traveller shows a pass, and the officers look closely at guns coming up the valley and at women going down it. A pass must carry the seal of its issuer and agree with its bearer in name, province and business. Officers are reminded that poems are not in the regulations.
+
+  Miyanokoshi, then Yabuhara, where combs of minebari wood are made, small and fine-toothed, and sold to every traveller whether or not he has hair. Above Yabuhara is the Torii pass, often in cloud. Officials should cross before noon, keep to the paved way, and listen for horses coming down, since nothing can be seen.
+
+  Food. Rice is scarce in the valley, and the people eat millet, buckwheat and barley, with pickled turnip leaves, which are sour and the speciality of the road. Officials will be served rice, which means that the household will not have any. Officials who wish to be thought modest may ask for buckwheat. It is better than the rice, and the household knows it.
+
+  Snow. From the eleventh month the passes take snow, and the posts at Yabuhara and Narai may close a day at a time. Officials travelling in the cold season are advised to carry two pairs of straw sandals for each day, and to hire a porter with a lantern, since the road is the same height as the snow and has no opinion about which way it goes.
+
+  ---
+
+  Narai, at the foot of the pass, where lacquer is made and sold. Niekawa beyond it, the last post-town of the Kiso, and the end of this account. The forests continue past it. So does the road, and so, for those who must, does the domain’s business.
+
+  Appended: from the barrier register at Fukushima for the ninth month of last year, entries touching the conduct of the barrier. Merchant of Mino with rice-paper, pass in order, passed. Two pilgrims, pass in order, passed. A woman of Shinano going down, pass in order after inquiry, passed, with her mother’s permission and some delay.
+
+  A horse-dealer of Shinano, with eleven horses, pass in order, passed after the horses were counted twice, the first count being twelve. A physician of Ina with a medicine chest, pass in order. The chest was opened and found to contain medicine and a flask of other matter. The flask was passed after the physician had tasted it, at some length, to show it harmless.
+
+  A woodcutter of Kiso with a tally-stick for the forest office, pass not required within the district, passed. A mountain priest going down, pass in order, passed, though he was required to leave his staff, since staffs are not in the regulations and a priest without one was held to be less alarming. He asked for the staff to be returned, and was told it would be kept at the barrier until the ninth month of next year.
+
+  A man with a straw hat and a writing box, from Nakatsugawa, bound for Narai with a letter. Pass irregular: the seal did not agree. No poem was asked for. Returned to Agematsu to obtain a proper pass. He did not come back through. The letter he carried was for a lacquerer of Narai, who had died in the spring.

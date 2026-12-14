@@ -1,0 +1,80 @@
+schema: 2
+id: benches-for-the-live-years
+kind: book
+status: draft
+title: "Benches for the Live Years: Notes from the Instrument-Makers’ Co-operative at Jedburgh"
+spine: "BENCHES"
+author: "the Border Makers’ Co-operative, Jedburgh"
+date: { year: 2144, display: "Jedburgh, 2144" }
+
+stratum: 3
+divergence: { year: 2036, point: "Recorded music is lost in the long data-rot, and all music becomes live again." }
+class: 7
+division: 30
+mark: BEN
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [21, 14.8, 0.6]
+  mass_kg: 0.1
+  binding: "a workshop booklet in covers of grown pulp the warm pale brown of planed spruce, faintly ridged like a fiddle’s grain and guaranteed against rot, the pages stained here and there with varnish; BENCHES in black on the spine, and the part number in arabic on a small plate at the head of the spine"
+  cover: "A thin booklet in a cover of grown pulp the warm pale brown of freshly planed spruce, ridged very finely and evenly lengthwise, like the grain of a fiddle’s top, so that a fingernail drawn across it ticks. A spatter of amber varnish dried in drops across one corner, and a thumbprint of it on the back. Printed small on the back: Guaranteed against rot. BENCHES in black on the spine."
+  condition: worn
+  colour: "fawn"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: music-room
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  *Notes from the bench, by the Border Makers’ Co-operative, in the old waulk mill by the Jed Water, Jethart, 2144: what we have learned, set down for our new members and for anyone at the Trust who asks what we do with its money.*
+
+  Do not make a child a bad fiddle because she is a child. A bad fiddle teaches her that she is bad at the fiddle. Make her a good small one. It costs us twice the time and the Trust half what it would cost a parent, and nobody at this bench has ever regretted either.
+
+  Since the rot, every bairn in the Borders plays something, because there is no other way to hear anything, and every bairn who plays needs something to play on. That is the whole of our business. We began in this mill with three benches, a stove and the Hollow Hall Trust’s first grant. There are twenty-two benches now, and the same stove.
+
+  ---
+
+  Nobody fells spruce for us. Ours is grown in the long tanks at Galashiels, a board at a time, and comes to the mill already quartered, the grain as straight as ruled lines and never a knot in it. The older hands distrusted it for years. It carves like cold cheese, cleaner than any tree, and it smells of nothing at all until the varnish goes on.
+
+  Then it smells of a wood after rain, and nobody here can tell you why. We carve the plates, and tap them, and listen, and carve again. How much, and where, you will learn at the bench and not from a booklet. A grown top and a felled one, made by the same hands, sound alike to everyone but the hands.
+
+  The list is on the wall by the door, and it is long. A child goes on it when she asks, not when her parents do, and we write her age and her reach and nothing else. Do not move anyone up. A farmer at Denholm once offered us a ewe for his boy. We gave him back the ewe, and the boy his fiddle in March, when it came to him.
+
+  The hair for our bows is combed from the horses of the Jedburgh ride-out each June, tail by tail, and the owners are given a pound of oatmeal for every tail. A bow is the part of a fiddle a child breaks first, so we make them by the dozen and charge the Trust for none of them. Do not let a new member rosin a bow before he has learned to hold it. We have had three bows rosined into lumps by men who meant well.
+
+  Strings are gut, spun and dried in the lofts at Hawick from the sheep of the Teviot, and nothing else will do for a fiddle that is to be played hard. A set lasts a bairn about a season and a Guild player about a month. We keep a drawer of spares at the door of the mill, free to anyone with a fiddle in the case. It is the part of our business that nobody has ever thanked us for, and the part the Trust asks about first.
+
+  ---
+
+  A child goes through three fiddles growing, sometimes four. Make the last as carefully as the first, and the first as carefully as one for a grown player. Whistles are quicker and cheaper, and nearly every bairn in Teviotdale has one of ours in a pocket: usually the wrong pocket, usually the one that goes in the wash.
+
+  Mending is two days in every five. Fiddles come in with their necks off from the ice at Hawick, small-pipes with bags a dog has had, drumheads gone through by a heel. Mend everything you can. A mended fiddle has been played hard, which is the best thing that can happen to a fiddle, and the second best is that someone mends it.
+
+  The small-pipes are the hardest thing we make, and we make four in a year. The bag is sheepskin, seasoned in the old way, and the reeds are cut from cane that grows under glass at Kelso, where the winter used to kill it. A piper learns to mend his own reed within the first month or gives up the pipes, and in this valley hardly any give up. The oldest hand at the end bench has turned the chanters for nineteen years and will not be thanked for them.
+
+  Varnish is the one work we do in the yard, under the lean-to, because of the smell and because of the fire. It goes on thin, a coat to a day, and a fiddle wants a fortnight of coats before it is let into the house. Do not hurry a coat. A fiddle varnished in a hurry stays tacky till Martinmas and sticks to the chin of the child, who will not forgive us, nor should she.
+
+  The Players’ Guild at Hexham sends its instruments over the Carter Bar to us when its players have worn them out. They come with the fingerboards worn hollow where the first finger lives, the pegs slipping, the varnish gone pale under the chin. Put them right and send them back. Do not improve them. A Guild player wants everything where it was.
+
+  A child who is left-handed is given a fiddle made for the left hand, strung the other way about, and it costs us no more than the other kind. Do not turn her round to the right because the Guild has no left-handed seats. Three of ours now play in the Guild, and the Guild has found them seats. We made the benches higher to suit them, and no one else has complained.
+
+  When the Jed came over the mill-lade in the November of ’31, the water stood a hand deep on the benches for two days. We lost the spruce for forty fiddles and a drum-shell or two, and saved every tool. The farmers of Jedburgh came down in carts and carried out the boards on their arms, and would take nothing for it. We have raised the benches a foot since, and kept the old water-mark on the wall by the door.
+
+  ---
+
+  And the drums. In the spring of ’29 the schools at Hawick asked the Trust for a dozen side drums, and the order reached us as a hundred and twenty. We had cut and bent the shells before anyone thought to ask what Hawick wanted with a hundred and twenty drums. By then it was cheaper to finish them than to stop.
+
+  So that summer every school in the Borders had drums, and some had two each, and the ride-outs had more drummers than horses. Galashiels complained of the noise in a letter to the Trust. Hawick wrote back that Galashiels was jealous. Both were right. We made no drums at all for three years after, and nobody asked for any.
+
+  On the first Saturday of the month the mill is open from nine until noon, and anyone may bring in an instrument to be looked at, or come in with none. Children try what they like on the bench fiddles we keep for the purpose, which no child takes home, and are watched without being told they are watched. A good half of the names on our wall-sheet come in on a Saturday, from a child who has put a bow down and asked for another. The stove is kept lit for it.
+
+  The Trust pays us by the quarter, on the day after Candlemas, Whitsunday, Lammas and Martinmas, and not before. We write in the book what each instrument cost in wood, in hands and in hours, and the Trust’s clerk reads it with a cup of tea at the long bench. He has found one error in nine years, and it was in our favour, and he was so distressed about it that we let him pay it back.
+
+  What we have learned, then, in ninety years at these benches, is small. Make it good. Make it to fit. Mend it when it is brought in, and it will be. And when a child stands at the door with her hands out, give it to her yourself, and then go back to your bench before she plays, so that she can be bad at it in private.
+variants:
+  - paragraph: 20
+    text: "What we have learned, then, in ninety years at these benches, is small. Make it good. Make it to fit. Mend it when it is brought in, and it will be. And when a child stands at the door with her hands out, give it to her yourself, and then go back to your bench before she plays, so that she can be bad at it in private, the first time."

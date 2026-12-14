@@ -1,0 +1,63 @@
+schema: 2
+id: against-the-engine
+kind: book
+status: checked
+title: "Against the Engine: A Petition of the Scriveners of Mainz"
+title_original: "Contra machinam: supplicatio scriptorum Moguntinorum"
+spine: "CONTRA MACHINAM"
+author: "The Sworn Scriveners of Mainz"
+date: { year: 1502, display: "Mainz, 1502" }
+
+stratum: 2
+divergence: { year: 1455, point: "The printing press is outlawed in Mainz, its presses broken, and the scribes’ guilds keep the book." }
+class: 6
+division: 73
+mark: SCR
+form: ""
+
+language: latin
+physical:
+  dimensions_cm: [22, 16, 0.6]
+  mass_kg: 0.1
+  binding: "a single gathering of parchment, sewn into a limp parchment wrapper with one red silk cord; a guild seal hangs from a parchment tag"
+  cover: "A limp parchment wrapper, cream gone honey-brown at the edges and soft as cloth. Across it, in a heavy, beautiful black gothic hand with red-flourished capitals, the words CONTRA MACHINAM. From the lower edge hangs a parchment tag with a lump of red-brown wax, stamped with a quill laid across a broken screw. The wrapper is held shut by a red silk cord tied in a bow."
+  condition: sound
+  colour: "honey parchment"
+
+length: excerpt
+effects: []
+yield: { read: 1, shelve: 1 }
+room: bindery
+tells: [imprint-wrong]
+
+text: |
+  To the most reverend Lord Archbishop and Elector of Mainz, the sworn scriveners of his city send greeting.
+
+  It is near fifty years since, in November of the year of grace 1455, the engine of a certain goldsmith was broken here, its screw sawn through and its cast letters melted for a bell. Since that day no book has been made in Mainz except by a hand that answers for every letter, and the city has been spared the flood of error an engine pours out.
+
+  The bell cast from those letters hangs in the tower of Saint Quintin and strikes the quarters. Those of us who were boys that winter will tell you it rings a little thin, and the founders say there is lead in the metal, which we do not doubt. We do not ask that it be recast. We ask only that the Elector remember what it is made of, and that no more letters be cast.
+
+  A scrivener of Mainz serves seven years under a sworn master before he keeps a bench of his own. He then takes his oath on the Gospels before the chapter, that he will copy what is set before him, add nothing, omit nothing, and sign nothing he has not seen to the last stroke. Every sheet bears the mark of the hand that wrote it. When a page is wrong, the city knows whom to ask.
+
+  We do not say our hands are without fault. A scrivener who errs strikes the word through, writes the right one above it, and puts his initial in the margin and a pfennig in the guild’s poor-box. The box was emptied last Easter to bury a widow of the trade and has been filling since. An error that has a name to it is a small matter, and a hundred errors copied alike would have none.
+
+  Of the materials, which are the livelihood of nine households to every master. The parchmenters of the Flachsmarkt flay and scrape for us, the oak-galls are bought at the autumn fair, and the quill-cutters cut four hundred pens a week and complain of every one. It would be a pity to see all this scattered for the sake of an engine that no one under fifty in this city has seen.
+
+  We ask that the ordinance against the casting of letters be renewed, and the fees for a psalter confirmed, as is just.
+
+  The ordinance as it stands forbids the casting of letters, the cutting of punches and the keeping of any press for the stamping of them within the walls, on pain of a fine of a hundred gulden and the loss of the offender’s bench. The watch visits the goldsmiths’ cellars at Michaelmas. In forty-seven years it has found two presses, both used for cheese, and returned them to their owners with an apology.
+
+  Our rates are those of the Elector’s father’s time: for a letter or a bill of sale, three pfennigs the sheet; for a deed, by the line; for a missal with the canon in gold, a schilling the leaf. The tariff is pinned inside the door of the guildhall, where the dean may be seen to read it. We are sometimes called slow. We answer that nothing written to be kept was ever written in haste.
+
+  Our dean this year is Master Hans Rülmann of the Rossmarkt, who is eighty-one and has copied the four Gospels eleven times without a blot. He asks us to say that his eyes are failing, that his two apprentices have not the patience of his youth, and that the quire he began at Candlemas will not be finished before Lent. We say it, and add that no engine ever begged pardon for a late quire.
+
+  We confess there are fewer books than in our fathers’ time, and we cannot always say where they have gone.
+
+  Written fair at Mainz, in the year of the Lord 1502, the forty-seventh since the breaking of the engine.
+marginalia:
+  - hand: green
+    after_paragraph: 2
+    text: "Shelve well away from the incunabula. It gloats."
+  - hand: flett
+    after_paragraph: 2
+    text: "It does. I moved it to the far bay before I believed you."

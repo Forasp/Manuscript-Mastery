@@ -1,0 +1,61 @@
+schema: 2
+id: the-language-of-hounds
+kind: book
+status: draft
+title: "The Language of Hounds, as Kept by a Huntsman"
+spine: "HOUNDS · T. RIDLEY"
+author: "Tom Ridley, huntsman"
+date: { year: 1866, display: "Leicestershire, 1866" }
+
+stratum: 0
+class: 4
+division: 80
+mark: RID
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [16, 10, 1.4]
+  mass_kg: 0.16
+  binding: "a pocket notebook in limp brown roan with a wrap-round flap and a brass stud, the leaves ruled faint blue; written in pencil and ink by turns, as it came to hand"
+  cover: "A small, curved pocket notebook in brown roan, softened and bent to the shape of a coat pocket, with a flap that wraps round and fastens on a worn brass stud. The leather is scuffed pale at the corners and spotted with old rain. A few short pale hairs, hound’s hairs, are caught in the stitching of the spine. Scratched into the flap with a pocket-knife: T.R."
+  condition: worn
+  colour: "brown"
+
+length: excerpt
+yield: { read: 2, shelve: 1 }
+room: cipher-cabinet
+tells: [imprint-checks]
+
+text: |
+  *Kept by Thos. Ridley, huntsman to the Wreake Vale, that the next man may know them by ear before he knows them by sight.*
+
+  **Ranter.** Deep, like a man clearing his throat in church. Never speaks till she is sure. When Ranter speaks, believe her.
+
+  **Gaylass.** High and quick. Speaks to everything: a rabbit, a blackbird, her own shadow. She will learn, or she won’t.
+
+  **Bellman and Bluecap**, litter brothers. They chime, one a note under the other, and a field off you would swear it was one hound with two throats.
+
+  **Rally.** Silent all morning, then one bark at the covert side: *here, and I am not saying it again.*
+
+  **Chorister.** Her voice is a soft one, slightly sorry for itself, and it carries a mile on a still morning. She will not run a line she does not like, and she is nearly always right not to. Put her on the second horn, and she will tell you when the first has gone wrong.
+
+  **Trueman.** A heavy hound, slow, who speaks twice only in a day. The first time is when he finds, and the second is when he has had enough. Between the two, the whole pack sets its watches by him.
+
+  **Dulcet.** Mouths a little on the sweet side, which is the fault of her breeding and not her heart. She is young, and will go off the line at the first crossing and come back looking for someone to blame. She has found, so far, that it is the whipper-in.
+
+  **Warrior.** A big, handsome dog hound, and the vainest in the kennel. He gives tongue the moment he sees the field watching, and not before. Draw him on a wet morning when nobody has come out, and he is as mute as a stone.
+
+  **Harmony.** Third in the line of the old bitch Harmony, who was before my time. This one has her grandmother’s trick of throwing her head back on a find, so that the note goes up and the pack knows where to look. She has not the voice, but she has the trick.
+
+  **Rosamund.** Hunts as though she were being paid to, and has never in four seasons run riot. She is a quiet bitch in kennel and scarcely speaks in the field, except once, in a hard frost, at Burrough Hill, when she gave tongue so clearly that the whole field stopped.
+
+  **The pups of this spring**, five of them, from Gaylass by Bellman. They have no names yet, and are called after the coloured bits of cloth I tied to their collars. The red one has already learned my horn. I would give a good deal to hear him at three seasons old.
+
+  **The horn.** A huntsman’s horn speaks three things, and the pack knows them all: *gone away*, *hold hard*, and *home*. The last is the shortest, and the hounds are always at the kennel gate before the second note.
+
+  **Old Comus.** Gone quiet these two seasons. Comes out for the company and lies by the kennel fire after. His was the best voice in the county, and the pack still looks round when a gate creaks like it.
+marginalia:
+  - hand: owner
+    after_paragraph: 14
+    text: "Comus died at Martinmas, ’66. I leave him in."

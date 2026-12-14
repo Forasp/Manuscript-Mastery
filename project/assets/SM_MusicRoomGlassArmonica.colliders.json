@@ -1,0 +1,71 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_MusicRoomGlassArmonica_0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.614125,
+        0.166377,
+        0.286972
+      ],
+      "pos": [
+        0.085862,
+        0.167934,
+        -0.000181
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_MusicRoomGlassArmonica_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.646297,
+        0.166321,
+        0.297788
+      ],
+      "pos": [
+        0.090365,
+        0.500746,
+        3e-06
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_MusicRoomGlassArmonica_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.732147,
+        0.166307,
+        0.184892
+      ],
+      "pos": [
+        -0.002388,
+        0.833514,
+        0.0005
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

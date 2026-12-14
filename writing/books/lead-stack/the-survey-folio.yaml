@@ -1,0 +1,50 @@
+schema: 2
+id: the-survey-folio
+kind: book
+status: draft
+title: "The Survey: Folio 9,000,001"
+title_original: "Descriptio: folium 9,000,001"
+spine: "DESCRIPTIO · F. 9,000,001"
+author: "The Exchequer of the Unending Survey"
+date: { year: null, display: "the Exchequer of the Unending Survey; the year is recorded elsewhere" }
+
+stratum: 4
+class: 3
+division: 40
+mark: SUR
+form: ""
+
+language: latin
+physical:
+  dimensions_cm: [33, 22, 3]
+  mass_kg: 4.5
+  binding: "a ledger case of oak boards sheathed in sheet lead, the lead folded over the edges and hammered down, holding a single parchment leaf on two iron rings; the case was made for a thousand leaves and holds one"
+  cover: "A ledger whose boards are wrapped in dull grey lead, dented, folded crisply over the edges and hammered flat, with the dust on it lying perfectly level and undisturbed, as if nothing in the room had ever moved it. Stamped deep into the lead, in plain square capitals: DESCRIPTIO, and under it a long number, F. 9,000,001. It lies flat in the middle of the floor and has pressed a shallow dish into the boards beneath it."
+  condition: sound
+  colour: "lead grey"
+
+length: fragment
+effects:
+  - kind: curse
+    id: immovable
+    trigger: carry
+    ends: counter:levitate
+    note: "It holds too much to lift, or to budge. Read it where it lies, and the reading is recorded."
+yield: { read: 2, shelve: 1 }
+room: lead-stack
+whole: true
+found_in: counting-house
+tells: [immovable]
+
+text: |
+  **FOLIO 9,000,001.** In the Hall of the Exchequer, in the hundred of the Desks.
+
+  At the fourth desk under the north lamp sits Godric the clerk. He holds one desk, one stool, one pen. There is ink for a day. He is recording Ansfrid, the clerk at the fifth desk.
+
+  At the fifth desk sits Ansfrid the clerk. He holds one desk, one stool, one pen. There is ink for a day. He is recording Godric.
+
+  What Godric writes, Ansfrid writes also. What Ansfrid writes, Godric writes also. Between them it weighs as much as both of them, and the floor under the fourth and fifth desks has gone down a hand’s breadth since the last folio.
+
+  In King Edward’s time it was worth nothing. Now it is worth the same, and heavier.
+
+  *Here Godric notes that he has been noted. He continues.*

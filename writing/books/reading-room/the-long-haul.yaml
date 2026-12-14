@@ -1,0 +1,89 @@
+schema: 2
+id: the-long-haul
+kind: book
+status: draft
+title: "The Long Haul"
+title_original: "Le Long Cours"
+spine: "THE LONG HAUL · LE BIHAN-SOW"
+author: "Gwenaëlle Le Bihan-Sow"
+date: { year: 2163, display: "Brest, 2163" }
+
+stratum: 3
+divergence: { year: 2048, point: "Ocean freight goes back to sail, and the sail-lofts learn to call a wind." }
+class: 8
+division: 10
+mark: BIH
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [21, 13, 2]
+  mass_kg: 0.3
+  binding: "grown sailcloth over thin boards, salt-white and faintly stiff, the cloth taking a ripple when the book is breathed on; the volume number in arabic figures (1–5) stitched in red thread on a small plate at the head of the spine"
+  cover: "Off-white sailcloth over thin boards, its weave just visible, with a fine bloom of salt along the edges. A single seam runs diagonally across the front in red thread, like a reinforced sail panel. Breathe near it and the cloth ripples across, as if a light air had caught it, and then lies still. A small cloth plate at the head of the spine, the number stitched in red."
+  condition: sound
+  colour: "salt white"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: reading-room
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  *Canto the First: the loading.* Sing the loading, since nobody sings the voyage, which is a long blue nothing with a policy on it. Sing the caller climbing to the loft at dawn with a flask of coffee and the wind of last Tuesday in a jar, to see if it had kept.
+
+  Sing the *Gwenan*, four masts and ninety metres of grown cedar, owned in sixty-fourths by the widows of Saint-Pierre and a retired dentist. She lay at the Port de Commerce taking in cargo, the slate by crane and the sardines by hand, because the sardines are worth more.
+
+  Then the berth fees, by the hour and the tide, and the calm levy, which the port charges for keeping the wind out of the basin; and the Consortium’s man on the quay, who takes the Consortium’s share before a tin goes aboard, and wishes everyone a good passage, within limits.
+
+  The tins came down from the cannery at Douarnenez on the morning of the last tide, nine thousand of them, each stamped with the date of the catch and the initials of the woman who had packed it. The packers stood at the quay-end in their aprons to see them go aboard. The dockers counted twice, since a tin that reaches Fort-de-France with a dent is a tin that reaches it with a lawyer.
+
+  ---
+
+  And the underwriters of the rue de Siam, who insure by the knot: so much for every knot of called wind, more if a junior called it, and nothing for the natural wind, which is free, and which no underwriter will touch.
+
+  The sixty-fourths were a matter of some delicacy. The widows held fifty-one of them, bought with their husbands’ pensions and a great deal of patience, and met each spring in the back room of a café to vote. The dentist held the other thirteen and was outvoted so regularly that he had begun to bring his own sandwiches. He took a close interest in the colour of the sails, and was told that they were the colour of sails.
+
+  *Canto the Second: the loft.* The sail-loft at Recouvrance hangs above the Penfeld, long and white, its floor chalked with a century of patterns. Along the gable wall stand the jars, a thousand of them, sealed with wax and labelled by date and quarter: every day’s wind for three years.
+
+  To call one, the caller opens the gable at the hour and says the day’s name and bearing, and the wind comes in and lays itself along the chalk. The sailmakers fold it into the cloth seam by seam, as a clerk folds a letter, to open at sea.
+
+  The sailmakers work by the day’s own light, with waxed thread, a palm and a needle each, and a gauge of cord laid along every seam to keep the wind from slipping out. Old Yann Cadiou, who keeps the loft’s lower floor, has let no stitch be put in after the evening bell in forty years, because, he says, a wind sewn in the dark comes out in the dark. His apprentices think this a superstition. They sew by day all the same.
+
+  At the far end of the gable wall stand six jars labelled *Calm*, and they are not empty, because a calm has a weight of its own and can be told from air by anyone who has held one. The Consortium has twice offered to buy them. The loft has twice declined, on the ground that a calm, once sold, is never quite returned. They are the only jars in the building that are dusted every week.
+
+  ---
+
+  *Canto the Third: the caller.* Odile Lemaire came to the loft at fifteen, to Madame Roux, who had called winds for sixty years and could tell a Tuesday from a Wednesday by the smell. The first year Odile swept. The second she labelled jars, and was wrong about one in four, and was told so in front of everyone.
+
+  The third year Madame Roux gave her a jar with her own birth-date on it. The loft keeps every day, she said; see if yours will come to you. Odile opened the gable and said the date, and the wind came in backwards and blew the chalk off the floor.
+
+  Everyone’s first comes in backwards, said Madame Roux. That is how a wind finds out who you are. Now chalk it again. It took Odile four days. The next year she called eleven winds, and none of them came in backwards.
+
+  Madame Roux’s rules were three, and she gave them to every apprentice on the first day and expected them back by the end of the year. Never call a wind you would not walk in. Never call two in one breath, because they will quarrel. And never call a wind for a person who is watching you do it, since the wind will want to show off.
+
+  ---
+
+  Madame Roux retired the winter before the *Gwenan* sailed, to a flat in Lambézellec with no gable, and left Odile the loft key and one jar, unopened: the wind of the day she herself first climbed the stair, sixty years ago. Odile keeps it on the shelf. She does not know what it would do.
+
+  *Canto the Fourth: casting off.* The tugs took the *Gwenan* out past Recouvrance, and Odile stood at the rail to see the loft go by above the Penfeld: the long white roof, the gable shut as she had left it, and behind it, on its shelf, the one jar she had not opened. Then the Goulet: eleven crew, one cook, one caller, and the slate creaking in its straw.
+
+  The master was Hélène Marchand, who had been to Fort-de-France nineteen times and said she had never seen the same sea twice, which Odile took for poetry until she heard her say it of the rigging. The mate, a quiet man from Roscoff, kept the log in pencil and ink by turns, so that nothing in it could be said to have been written in a hurry. The cook, Aminata Ba, had cooked in the galleys of four ships and carried her own knives wrapped in a tea-towel, and counted them each morning. She was the only one aboard who did not once look back at the loft.
+
+  The pilot went down the ladder at the mouth of the Goulet. The Consortium’s drone followed as far as Ouessant to check the hatch seals, then turned home like a gull that has eaten. Through the tide-race they went on the natural wind, as the old masters did, uninsured.
+
+  That first evening the crew ate in the waist, standing, as sailors do on the first night, when nobody has yet decided where to sit. The cook served a fish stew from the last of the Brest market, and the mate asked each hand in turn to say what was in it, as a courtesy to the sea. The answers ranged from honest to hopeful. When the bowls were empty he wrote *natural wind, uninsured* in the log, and the watch went to its stations without being told.
+
+  ---
+
+  *Canto the Fifth: the last of the shelf.* Three days out, the sounder began to count. The sea floor, a hundred and fifty metres down since Brest, slanted away and fell to four thousand in a morning, and the water went from green to a blue that was nearly black.
+
+  When the sounder passes a hundred and fifty metres, the ships of Brest pour a cup of coffee over the side, for the shallow water they will not see again. Nobody can say who began it. The cook, who had heard it was a custom of the port, poured hers with an exact and neutral face, and the master drank the second cup herself, on the grounds that the sea could not tell the difference. Odile watched the brown stain slide out along the swell until it could not be told from the sea.
+
+  That is the edge of the continent, where the long haul begins and the policy runs by the knot. The master sent for the caller. Odile climbed to the mainmast platform with the jar inside her jacket, out of the wind, the way you carry a bird.
+
+  She broke the wax. It was last Tuesday’s wind, and it had kept: it smelled of the loft and the coffee and rain on the Penfeld, and of the chalk. She let it into the topsail. The *Gwenan* leaned, and took it, and went west into the blue on a day that had already happened once, which nobody sings.
+variants:
+  - paragraph: 1
+    text: |
+      *Canto the First: the loading.* Sing the loading, since nobody sings the voyage, which is a long blue nothing with a policy on it. Sing the caller climbing to the loft at dawn with a flask of coffee and the wind of last Wednesday in a jar, to see if it had kept.

@@ -1,0 +1,174 @@
+schema: 2
+id: metamorphoses
+kind: book
+status: draft
+title: "Metamorphoses"
+title_original: "Metamorphoses"
+spine: "OVIDS METAMORPHOSIS"
+author: "Ovid"
+date: { year: 8, approx: true, display: "Rome, c. 8 CE; this translation London, 1567" }
+
+stratum: 0
+class: 8
+division: 10
+mark: OVI
+form: ""
+
+language: latin
+physical:
+  dimensions_cm: [22, 15, 4]
+  mass_kg: 0.65
+  binding: "a house fair copy: plain dove-grey cloth over boards, the open-hand watermark in every leaf"
+  cover: "A plain dove-grey board, unlettered but for the title stamped in small plain capitals: METAMORPHOSIS. A thick book; no ornament."
+  condition: pristine
+  colour: "dove grey"
+
+length: excerpt
+yield: { read: 2, shelve: 1 }
+room: own-timeline-wing
+tells: [imprint-checks]
+source:
+  edition: "The .xv. Bookes of P. Ouidius Naso, entytuled Metamorphosis, translated oute of Latin into English meeter, by Arthur Golding Gentleman (London: Willyam Seres, 1567), the first complete edition, Book XV (Pythagoras's speech: the opening lines on the soul and on change, the year as the ages of man, the elements, the sea and land exchanging places, and the closing lines); text from the EEBO-TCP transcription A08649 (CC0) of the Huntington Library copy, checked line by line against page images of the 1567 scan on Wikimedia Commons. Not the English Wikisource text, which regularises u/v and adds punctuation, and not W. H. D. Rouse's 1904 edition (Rouse d. 1950)."
+  url: "https://github.com/textcreationpartnership/A08649"
+  licence: public-domain
+  translator: "Arthur Golding (d. 1606)"
+
+text: |
+  And forasmuch as God this instant howre
+  Dooth moue my toong too speake, I will obey his heauenly powre.
+  My God Apollos temple I will set you open, and
+  Disclose the woondrous heauens themselues, and make you vnderstand
+  The Oracles and secrets of the Godly maiestye.
+  Greate things, and such as wit of man could neuer yit espye,
+  And such as haue beene hidden long, I purpose too descrye.
+
+  I mynd too leaue the earth, and vp among the starres too slye.
+  I mynd too leaue this grosser place, and in the clowdes too flye,
+  And on stowt Atlas shoulders strong too rest my self on hye,
+  And looking downe from heauen on men that wander heere and there
+  In dreadfull feare of death as though they voyd of reason were,
+  Too giue them exhortation thus: and playnely too vnwynd
+  The whole discourse of destinie as nature hath assignd.
+
+  O men amaazd with dread of death, why feare yee Limbo Styx,
+  And other names of vanitie, which are but Poets tricks?
+  And perrills of another world all false surmysed geere?
+  For whither fyre or length of tyme consume the bodyes heere,
+  Yee well may thinke that further harmes they cannot suffer more.
+  For soules are free from death. Howbeet, they liuing euermore
+  Theyr former dwellings are receyud and liue ageine in new.
+
+  […]
+
+  And euen as supple wax with ease receyueth fygures straunge,
+  And keepes not ay one shape, ne bydes assured ay from chaunge,
+  And yit continueth alwayes wax in substaunce: So I say
+  The soule is ay the selfsame thing it was and yit astray
+  It fleeteth intoo sundry shapes. Therfore least Godlynesse
+  Bee vanquisht by outragious lust of belly beastlynesse,
+  Forbeare (I speake by prophesie) your kinsfolkes ghostes too chace
+  By slaughter: neyther nourish blood with blood in any cace.
+
+  And sith on open sea the wynds doo blow my sayles apace,
+  In all the world there is not that that standeth at a stay.
+  Things eb and flow: and euery shape is made too passe away.
+  The tyme itself continually is fleeting like a brooke.
+  For neyther brooke nor lyghtsomme tyme can tarrye still. But looke
+  As euery waue dryues other foorth, and that that commes behynd
+  Bothe thrusteth and is thrust itself: Euen so the tymes by kynd
+  Doo fly and follow bothe at once, and euermore renew.
+  For that that was before is left, and streyght there dooth ensew
+  Anoother that was neuer erst. Eche twincling of an eye
+  Dooth chaunge. Wee see that after day commes nyght and darks the sky,
+  And after nyght the lyghtsum Sunne succeedeth orderly.
+  Like colour is not in the heauen when all things weery lye
+  At midnyght sound a sleepe, as when the daystarre cleere and bryght
+  Commes foorth vppon his milkwhyght steede. Ageine in other plyght
+  The morning Pallants daughter fayre the messenger of lyght
+  Deliuereth intoo Phebus handes the world of cleerer hew.
+
+  […]
+
+  What? seest thou not how that the yeere as representing playne
+  The age of man, departes itself in quarters fowre? first bayne
+  And tender in the spring it is, euen like a sucking babe.
+
+  […]
+
+  And cheeres the husbandman with hope. Then all things florish gay.
+  The earth with flowres of sundry hew then seemeth for too play,
+  And vertue small or none too herbes there dooth as yit belong.
+  The yeere from spring tyde passing foorth too sommer, wexeth strong,
+  Becommeth lyke a lusty youth. For in our lyfe through out
+  There is no tyme more plentifull, more lusty whote and stout.
+
+  Then followeth Haruest when the heate of youth growes sumwhat cold,
+  Rype, meeld, disposed meane betwixt a yoongman and an old,
+  And sumwhat sprent with grayish heare. Then vgly winter last
+  Like age steales on with trembling steppes, all bald, or ouercast
+  With shirle thinne heare as whyght as snowe. Our bodies also ay
+  Doo alter still from tyme too tyme, and neuer stand at stay.
+  Wee shall not bee the same wee were too day or yisterday.
+
+  […]
+
+  The chyld newborne lyes voyd of strength. Within a season tho
+  He wexing fowerfooted lernes like sauage beastes too go.
+  Then sumwhat foltring, and as yit not firme of foote, he standes
+  By getting sumwhat for too helpe his sinewes in his handes.
+  From that tyme growing strong and swift, he passeth foorth the space
+  Of youth: and also wearing out his middle age a pace,
+  Through drooping ages steepye path he ronneth out his race
+
+  […]
+
+  Thou tyme the eater vp of things, and age of spyghtfull teene.
+  Destroy all things. And when that long continuance hath them bit,
+  You leysurely by lingring death consume them euery whit.
+
+  […]
+
+  But as for in one shape, bee sure that nothing long can last.
+  Euen so the ages of the world from gold too Iron past.
+  Euen so haue places oftentymes exchaunged theyr estate.
+  For I haue seene it sea which was substanciall ground alate,
+  Ageine where sea was, I haue seene the same become dry lond,
+  And shelles and scales of Seafish farre haue lyen from any strond.
+  And in the toppes of mountaynes hygh old Anchors haue beene found.
+
+  Deepe valleyes haue by watershotte beene made of leuell ground,
+  And hilles by force of gulling oft haue intoo sea beene worne.
+  Hard grauell ground is sumtyme seene where marris was beforne,
+  And that that erst did suffer drowght, becommeth standing lakes.
+  Heere nature sendeth new springs out, and there the old in takes.
+  Full many riuers in the world through earthquakes heretoofore
+  Haue eyther chaundgd theyr former course, or dryde and ronne no more.
+
+  […]
+
+  Antissa, and Phenycian Tyre, and Pharos in tyme past
+  Were compast all about with waues: but none of all theis three
+  Is now an Ile. Ageine the towne of Levvcas once was free
+  From sea, and in the auncient tyme was ioyned too the land.
+  But now enuirond round about with water it dooth stand.
+  Men say that Sicill also hath beene ioynd too Italy
+  Untill the sea consumde the bounds beetweene, and did supply
+  The roome with water. If yee go too seeke for Helicee
+  And Burye which were Cities of Achaia, you shall see
+  Them hidden vnder water, and the shipmen yit doo showe
+  The walles and steeples of the townes drownd vnder as they rowe.
+
+  ---
+
+  Now haue I brought a woork too end which neither Ioues feerce wrath,
+  Nor swoord, nor fyre, nor freating age with all the force it hath
+  Are able too abolish quyght. Let comme that fatall howre
+  Which (sauing of this brittle flesh) hath ouer mee no powre,
+  And at his pleasure make an end of myne vncerteyne tyme.
+  Yit shall the better part of mee assured bee too clyme
+  Aloft aboue the starry skye. And all the world shall neuer
+  Be able for too quench my name. For looke how farre so euer
+  The Romane Empyre by the ryght of conquest shall extend,
+  So farre shall all folke reade this woork. And tyme without all end
+  (If Poets as by prophesie about the truth may ame)
+  My lyfe shall euerlastingly bee lengthened still by fame.

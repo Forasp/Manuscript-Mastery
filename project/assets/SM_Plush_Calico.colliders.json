@@ -1,0 +1,29 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_Plush_Calico",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.13,
+        0.21,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        0.21,
+        0.01
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

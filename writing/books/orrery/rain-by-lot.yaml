@@ -1,0 +1,81 @@
+schema: 2
+id: rain-by-lot
+kind: book
+status: draft
+title: "Rain by Lot: the Small Holders’ Union on Weather Licensing"
+spine: "LICENSING"
+author: "the Small Holders’ Weather Union, Somerset Levels Branch"
+date: { year: 2134, display: "Taunton, 2134" }
+
+stratum: 3
+divergence: { year: 2058, point: "Weather becomes something that can be ordered, and so something that can be bought and licensed." }
+class: 5
+division: 70
+mark: LOT
+form: ""
+
+language: english
+rewrite_of: weather-licensing-handbook
+physical:
+  dimensions_cm: [21, 14.8, 0.3]
+  mass_kg: 0.06
+  binding: "a thin pamphlet, one of four alike, in rough terracotta card pressed from pulped old weather licences, the fibres of their print still visible in the board, stapled twice at the spine; LICENSING in plain type with an edition star, and the part number in arabic on a small plate at the head of the spine"
+  cover: "A thin pamphlet in coarse card the colour of a flowerpot, its surface flecked all over with tiny grey fragments of old print, here half a word, there a licence number, a scrap of a parish name, all pressed flat into the fibre. Printed on it in plain black type: LICENSING, and a small five-pointed star beside it. When the card is held to the light the flecks seem to sit at slightly different depths each time. Two staples, already spotting with rust."
+  condition: sound
+  colour: "terracotta"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: orrery
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  # Rain by Lot
+  ## The Small Holders’ Weather Union, Somerset Levels Branch, on the Office’s handbook, clause by clause
+  *For members. Read it with the Office’s 2132 edition open beside you, as we did. Taunton, 2134.*
+
+  **Clause 1. Who needs a licence.** The Office says: any holding under forty hectares that orders weather above its ambient share. Note what it does not say. A holding over forty hectares needs no licence from the Smallholdings Desk. It needs an account, and someone at the Office who picks up. There are four such holdings on the Levels, and none of them has ever been rained on by mistake.
+
+  **Ambient share.** Ambient weather, says the handbook, is free and belongs to nobody. On the moor, ambient weather is mostly fog, which the Levels make for themselves and resent being helped with, and rain off the Channel, which belongs to nobody until it lands. Then it belongs to the rhyne, and the Drainage Board charges you for it going out again.
+
+  ---
+
+  **Clause 2. What may be ordered.** Rain by the millimetre-hectare, sun by the clear hour, frost by the night in season. A small holder on West Sedgemoor orders rain at three on the Board’s scale, at night, because that is cheapest, and goes to bed, and in the morning finds the hectares were counted off the Office’s map, which shows her withy beds as dry land.
+
+  **Wind is not sold to small holders.** It is sold. We asked to whom. It is sold to the turbine trusts on the Quantocks and the sailing club at Durleigh, and in the spring of 2131 to a film company for a fortnight, which is why the withies at Athelney all lean one way and the herons have gone to Wiltshire.
+
+  **Clause 3. Neighbours.** Weather ordered for one holding will cross its boundary, and a neighbour may complain but is not entitled to a refund. On the moor everybody is a neighbour, and every rain crosses six boundaries before it reaches the ground. We have complained, each of us, of all the others. The Office has the letters. None of us has had a refund. The Office has had all of the fees.
+
+  ---
+
+  **Clause 4. Drought years.** The handbook says that in a declared drought rain orders are filled by lot, and that the Office regrets this. We have the lot. In the drought of 2133, four hundred holdings paid; the bag held two hundred and ninety names. The Office’s regret is noted. So is the bag.
+
+  **The bag.** It was a cloth bag, grey, with the Office’s mark on it, drawn in the Market House at Taunton on the first of August by a clerk from the Desk, with our secretary watching. She asked to count the names first. She was told it was not the practice. Afterwards she was allowed to hold the bag, and it was light.
+
+  **Who was at the Market House.** Some sixty of us, our secretary Hester Pople, the clerk’s boy, two constables who had not been told what for, and a man selling hot pies at the door who claimed to be neutral. He stood neutral through the draw and sold out of pies by the end. We have since voted him a life membership of the Union, on the grounds that nobody else in Taunton that day was as pleased as we were.
+
+  **What we did.** Clause 3 says ordered weather will cross its boundary. Nothing in the handbook says that holders may not order the same rain. So every member whose name came out of the bag ordered on the one night, at the one hour, at four on the scale, and each named the next holding along as the boundary it would cross. The undrawn were the boundaries.
+
+  **The one night.** Orders went in by the Desk’s post-box on the third of August, each on the Office’s own form, each filled in the same hand by the same member and then copied by the rest, since the form allows only one hand to a holding. The Desk accepts forms before it reads them, which is the one habit of the Office that was ever any use to us. By the fourth, a form had been filed for every name that came out of the bag, and nobody had yet looked at one of them twice.
+
+  ---
+
+  **The rain.** It began at ten at night over Burrowbridge and went on until the second morning. It was the longest rain on the Levels since the licences began, and it fell on every field alike, drawn and undrawn, ordered and ambient, and the rhynes filled in the order they were dug. Nobody complained. There was nobody left to be a neighbour. We were all under the one rain.
+
+  **What the Board’s gauge said.** The Drainage Board keeps a gauge at Burrowbridge, and it showed ninety millimetres in the first night and a hundred and thirty by the end. At Athelney, where the withies lean, it showed more. At Langport the river came up the steps of the Hanging Chapel for the first time in a generation and went down again, civilly. The Board’s engineer, a careful man, wrote that the figures were within the Board’s expectations and asked who had ordered them. He was told: all of us.
+
+  **What happened at the Desk.** The Office wrote that the rain had been ordered over a single area of some thousands of hectares, and that one over forty hectares is not a small holding and cannot be served by the Smallholdings Desk. We agreed. In the spring the Desk was closed, there being on the Levels no small holders left: one large holding, with four hundred owners and a great deal of rain.
+
+  **The invoice.** In the spring the Office billed the Union for the rain, as a single holding, at the large-holding rate, and sent it to the Union’s secretary under the heading of a late account. It came to a great deal. We paid it in the end, out of the subscriptions, and had the receipt framed. It hangs in the Market House with the bag beside it, and a clerk from the Office who came to inspect the premises was reported to have taken a long time over it.
+
+  **The Board’s bill, since the Board does not like to be left out.** The Drainage Board wrote that it had let the rain out again, which was its work, and that it had done so at its usual charge. It was true. A third of the Levels were under water for a night and the rhynes drew it off by morning, as they were dug to do, and they did it for a fee. We do not complain of the Board. The Board has never pretended to be anything but a Board.
+
+  **The herons.** They did not come back to Athelney in the spring, being gone to Wiltshire for the wind, but a pair of them were seen at Burrowbridge in the autumn, standing in the field the rain had flooded, on one leg each, looking at nothing. A member who had once complained of the herons went and stood beside them for an hour. He did not say why, and we have not asked.
+
+  **For the other branches.** Read clause 3 before anything else, because it is the one the Office wrote in a hurry. Count the names in the bag, in public, before the clerk draws, and be told it is not the practice, and write the reply down. Order together, on the same night, at the same hour, and name your neighbour as the boundary. And on the day the Desk closes, take the afternoon off and put on a coat.
+
+  **Clause 5. Exemptions.** No licence is needed for sun at a wedding or rain at a funeral, and the Office has never asked who orders them. We have kept that clause; it is the only one we did not need to answer. On the day the Desk closed, the Union ordered rain over the Office in Taunton for an afternoon, and nobody there asked whose funeral it was.
+variants:
+  - paragraph: 7
+    text: |
+      **Clause 4. Drought years.** The handbook says that in a declared drought rain orders are filled by lot, and that the Office regrets this. We have the lot. In the drought of 2133, four hundred holdings paid; the bag held three hundred names. The Office’s regret is noted. So is the bag.

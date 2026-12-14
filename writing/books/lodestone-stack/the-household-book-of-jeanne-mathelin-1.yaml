@@ -1,0 +1,81 @@
+schema: 2
+id: the-household-book-of-jeanne-mathelin-1
+kind: book
+status: draft
+title: "The Household Book of Jeanne Mathelin, at the Croix-Rousse, Part I: 1790"
+title_original: "Livre de ménage de Jeanne Mathelin, à la Croix-Rousse, partie I : 1790"
+spine: "MATHELIN"
+author: "Jeanne Mathelin"
+date: { year: 1790, display: "Lyon, 1790" }
+
+stratum: 4
+class: 3
+division: 70
+mark: MAT
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [21, 16, 1.4]
+  mass_kg: 0.3
+  binding: "the first of three household books, a year to each, ten years apart, in the regulation dark blue cloth over boards, still stiff and new-looking; a brass compass-rose let into the front board with its south-east point picked out; MATHELIN in ink on a paper label on the spine; the spine faintly magnetic, the filings clinging where the Board's weekly sheets are copied in; the volume number (1.1 to 1.18) in arabic on a small plate at the head of the spine"
+  cover: "A plain household book in dark blue cloth, the corners still sharp and the boards hardly marked. A brass compass-rose is set into the front board, its south-east point picked out and bright. A paper label on the spine, written in ink in a careful round hand: MATHELIN, 1790. Iron filings lie along the spine in a thin fern."
+  condition: sound
+  colour: "dark blue"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: possesses
+    trigger: carry
+    ends: counter:quell
+    note: "It would like you to wash the floor on Saturday and write down what it cost. Quelled, it is a household book."
+yield: { read: 2, shelve: 1 }
+set: { id: the-household-book-of-jeanne-mathelin, index: 1, of: 3 }
+room: lodestone-stack
+tells: [possesses]
+
+text: |
+  **Household book.** *Jeanne Mathelin, Croix-Rousse, 1790.*
+
+  *Week of the 8th March.* Bread for the week, forty sous. Candles, six sous.
+
+  The Board's sheet, copied in: *Wash the floor on Saturday. Thank you.* Washed.
+
+  Mathieu has a cough. The sheet says nothing of coughs, so I gave him honey.
+
+  The loom: blue ribbon for the Board, forty ells. Mathelin says the blue is good.
+
+  Tuesday’s market in the Place des Terreaux: eggs, a dozen, six sous; a cabbage, two sous; salt, three. The woman at the egg-stall was reading the Board’s sheet aloud to her neighbour, and I stood and heard the end of it, as one does. It said to keep the eggs in a cool place and thank the hen. I thanked the hen at home, and Annette laughed.
+
+  The sheet, copied in: *Mend what is torn on Wednesday. The Board thanks the house.* Annette’s pinafore, a tear at the pocket, mended with the grey thread. Mathieu’s stocking, the heel, twice, since he walks on it like a goat. It took the whole of the evening, and Mathelin read the almanack aloud by the lamp.
+
+  Mathelin brought home the pattern for the next blue, a ribbon with a small repeating leaf. The foreman says forty ells by the end of the month and not a thread short. He sat with it a long time, turning it to the lamp. I took the children up to bed and left him to it.
+
+  *Week of the 15th.* Bread, forty sous. Thread, four sous. Oil for the loom-lamp.
+
+  The sheet: *Rise at six. Open the shutters at six. Good.* Done.
+
+  Annette walked to the corner and back alone. She is three.
+
+  Washing day, Monday, in the court below, the whole house at the one pump. The sheet said to begin at seven; we began at seven, and the pump was ours in turn, as it always is. The woman from the floor below had sheets whiter than mine, and I told her so, which pleased her.
+
+  Oil for the loom-lamp is dear this month, seven sous the pint. Mathelin says the lamp is the cheapest part of the ribbon, and that without it there is no ribbon. I trimmed the wick short to save it, and he noticed, and did not say so. We sat the evening in half-light and talked of the harvest.
+
+  The sheet: *Take the air on Sunday. Walk on the hill, and be home by dark.* We walked up past the convent wall, Mathelin with Annette on his shoulders and I with Mathieu by the hand. The city lay below in its smoke, and the two rivers shone. We were home by dark, and nobody was tired.
+
+  *Week of the 22nd.* Bread, forty sous. A bobbin, two sous.
+
+  The sheet: *Speak gently to the children at supper.* We did. We always do.
+
+  Annette had her first lesson in letters from the neighbour’s daughter, a girl of twelve, who showed her an A and a B on a slate with a piece of chalk. Annette copied them with her tongue between her teeth. The girl wanted a sou for it, and I gave her two. Mathieu watched from the door, and wished to be asked.
+
+  Candles, six sous, as before, and a new tin for the salt, since the damp had got into the old one. The tin came from a pedlar in the court, who said he had been to Grenoble and back and that the roads were quiet. He was given soup in the doorway and went on his way. I have kept the tin on the high shelf, out of the children’s reach and out of the damp.
+
+  Mathelin’s brother came for Sunday dinner from the Saint-Just side, and brought a hare. We ate it with the last of the onions, and the children were allowed to stay up, and fell asleep at the table. The sheet that morning had said *Dine together on Sunday, and be pleased*, and we were. His brother stayed until dark, and then went home by the lamps.
+
+  The loom is quiet on Sundays, and I sit near it, since it is the warmest corner. It has a smell of oil and silk, and a little of Mathelin. I mended by it, and listened to the street, and thought of nothing that needed writing down.
+
+  The week's money: three livres, four sous. Nothing over.
+
+  Mathieu's cough is gone. I write it down, because nothing else says so.

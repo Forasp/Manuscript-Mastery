@@ -1,0 +1,71 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_SM_Wall_Door_D2_4m_0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.4,
+        1.5,
+        0.15
+      ],
+      "pos": [
+        1.6,
+        1.5,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_SM_Wall_Door_D2_4m_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        1.2,
+        0.1,
+        0.15
+      ],
+      "pos": [
+        0.0,
+        2.9,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_SM_Wall_Door_D2_4m_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.4,
+        1.5,
+        0.15
+      ],
+      "pos": [
+        -1.6,
+        1.5,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

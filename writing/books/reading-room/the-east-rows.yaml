@@ -1,0 +1,83 @@
+schema: 2
+id: the-east-rows
+kind: book
+status: draft
+title: "The East Rows"
+title_original: "De Oostelijke Rijen"
+spine: "THE GLASS ORCHARD · THE EAST ROWS"
+author: "Sanne de Kock-Ibrahim"
+date: { year: 2138, display: "Tiel, 2138" }
+
+stratum: 3
+divergence: { year: 2041, point: "The drowned lowlands are roofed in glass, and orchards are taught to fruit by lamplight." }
+class: 8
+division: 40
+mark: KOC
+form: ""
+
+language: dutch
+rewrite_of: the-glass-orchard
+physical:
+  dimensions_cm: [20, 13, 2.5]
+  mass_kg: 0.3
+  binding: "nineteen slim books in grey water-board card, the Board’s own ledger stock, with rust-orange cloth spines; pages of day-paper whose edges hold a little warm light; the volume number in small white arabic figures (1–4) on a plate at the head of the spine"
+  cover: "Stiff grey card of the kind the Water Board keeps its ledgers in, faintly ruled on the inside of the board, with a spine of rust-orange cloth gone soft at the head. No title on the front: only a single small printed pear, upside down, in white. The page edges glow very faintly, the warm colour of a lamp turned low, and stay warm a moment after the book is shut."
+  condition: sound
+  colour: "grey and rust orange"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: reading-room
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  My mother talked to the trees. I talk to the Water Board, which is harder, because the trees at least pretend to listen. When the letter came about the glass I read it out to the Gieser Wildeman anyway, in the row with the hood of its lamp open, the old way, where nobody would see me. It was the first time I had wanted a tree to argue.
+
+  I took the east rows at nineteen, the spring after my lamp-papers, and I have had them eighteen years. My mother kept the west rows until her knees gave out, and now she keeps the bench by the packing-shed door, where she can see the whole orchard and tell me what I am doing wrong with it.
+
+  The letter said that the new dyke at Tiel had held through its third winter, that the pumps were ahead of the sea, and that the Board proposed to lift the roof off the Betuwe, pane by pane, beginning in the east. It was signed by eleven people and regretted nothing. The east, it added, meant us.
+
+  ---
+
+  The water went down the glass all that spring, a hand’s breadth a week. You could see the line of it from the rows, a bright seam with weed on the far side and air on ours. The shoals left. The shadows that had crossed the orchard like weather all my life stopped crossing it, and the trees did not know what to make of the stillness.
+
+  Neither did I. I had never once thought about what was above the sea. My mother’s grandmother had known fields and sky here; my mother had known glass, and said so to the trees as if it were a kindness. I had known the Board, the roof-tithe, the light-schedules, and a great deal of green dark that I did not know I would miss.
+
+  The licence had stopped requiring the old words long before I was born. I used them anyway, in the evenings, with the hoods open and my back to the packing-shed, so that my mother should not see me and be pleased. A woman of thirty-seven does not want to be caught being her mother’s daughter by her mother.
+
+  ---
+
+  The crews came in May. They lifted the first pane over the Gieser Wildeman at six in the morning, with a crane and a great deal of shouting, and the sky came in. It was white. I had expected blue, from the old pictures, but it was white, a high thin white, as if somebody had not finished it yet.
+
+  The crew were nine men and a woman from Gorinchem, in orange coats, and they handled the trees with a respect I had not expected and did not entirely welcome. The woman, who ran the crane, asked me before each lift which way the branches leaned, and thanked me for the answer in the voice of someone who has been told by her employers to ask. By the second week they were taking their coffee in the packing-shed, and my mother had told every one of them what they were doing wrong.
+
+  The licence-inspector came out from Tiel to see the first pane off and stayed to count the lamps. There were four hundred and twelve in the east rows, and he wrote the number down as if it might otherwise change. *You will want to keep them lit,* he said, *for the Board’s records,* and I said the trees would see to that, and he wrote that down too.
+
+  Half the trees sulked. The Elstars along the north wall dropped their blossom in a week and stood there in the open like people caught without their coats. The other half flowered as if they had been waiting for it. The old pear put out more blossom than I had ever seen on it, and turned every flower away from the sun, towards its lamp.
+
+  I walked the rows every evening that month with a rag and a stool, wiping the lamps of the sulkers, for a tree that has been told it is not wanted will take comfort in a clean lamp. The Elstars would not be talked to at all. I stood among them in the long light and said whatever came into my head, the price of oil, the Board’s letters, the weather, and by the end of the week two of them had put out a few leaves, grudgingly, like a debt paid in small coin.
+
+  My mother came down the row on her two sticks and stood under the open sky with her face turned up, and for a long time said nothing. Then she said, ‘It’s not the same as the lamps,’ which was what she had told the trees for forty years, the other way round. I did not point this out. I am not my mother.
+
+  She stayed there until the crane woman came and asked, very politely, whether she wished to be moved. *Moved!* said my mother. *I was here before the glass.* This was not true, since she was born under it, but the crane woman, who is of Gorinchem and has a grandmother of her own, said she quite understood, and moved the crane instead.
+
+  That evening my mother ate her soup and said nothing more about it, and went to bed at eight with the shutter open. I went out at midnight to see whether she had stopped breathing, as one does, and found her sitting up in the dark, watching the stars come and go in the gap where the glass had been. *They are not in rows,* she said. I said no. She said it was a mess, and lay down, and slept until nine.
+
+  ---
+
+  The oldest apple at the end of the row had stood dark since the year I passed my lamp-papers. My mother says its lamp went out by itself, one evening, before she could reach it. I was there. She reached it, and stood with her hand on the hood, and did not open it. I have never said so. It is the only thing in the orchard we have never argued over.
+
+  The Board’s surveyors came in June with their tablets and counted it as non-bearing stock, and it went down in an afternoon, for the ledgers. My mother watched from the bench and did not get up. I swept the sawdust out of the row myself, because nobody else would know which way the old tree liked to be swept.
+
+  In July the pears came early, all along the east wall, hard as pebbles and very sweet, and I did not know what to make of it. The Board’s agent said it was a sign of vigour. My mother said it was a sign of fright, and the old pear said nothing, being busy turning its fruit toward its lamp. We picked them anyway and sold the lot in Tiel in an afternoon, which has never happened with pears.
+
+  The roof-tithe fell by a third that summer, there being a third less roof, and the Board sent a letter to say so, regretting nothing as usual. I read it in the packing-shed and laughed, and my mother asked what at, and I told her. *They taxed the glass,* she said, *and now they will tax the want of it.* She was wrong, but it was a good line, and I have kept it.
+
+  On Sundays half of Tiel came up to see the orchard opened, in their good clothes, walking down the rows with their faces lifted and their hands behind them, as people walk through a house that is not theirs. The children asked where the sea had gone. I told them it was where it had always been, on the other side of the dyke, and they looked at me as if I had said the moon was in the cupboard.
+
+  The next spring the stump put up one shoot, and the shoot put out three flowers, and in August one small hard apple, sour as a ledger. Nobody was watching. I knelt in the row, with no lamp and no hood to open, and said the old words to it anyway, under a sky that was, by then, very nearly blue.
+variants:
+  - paragraph: 7
+    text: |
+      The crews came in May. They lifted the first pane over the Gieser Wildeman at six in the morning, with a crane and a great deal of shouting, and the sky came in. It was green. I had expected blue, from the old pictures, but it was a pale washed green, the colour of the sea we had lived under, as if it had kept something of it.

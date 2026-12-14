@@ -1,0 +1,71 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_StillRoomBigStoneMortar_0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.50232,
+        0.149373,
+        0.499592
+      ],
+      "pos": [
+        0.001096,
+        0.150498,
+        -0.001355
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_StillRoomBigStoneMortar_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.401693,
+        0.14825,
+        0.400966
+      ],
+      "pos": [
+        -0.000942,
+        0.450366,
+        0.000308
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_StillRoomBigStoneMortar_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.344163,
+        0.148489,
+        0.345213
+      ],
+      "pos": [
+        -0.001902,
+        0.748872,
+        -0.002699
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

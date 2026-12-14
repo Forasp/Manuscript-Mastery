@@ -1,0 +1,71 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_OrreryCelestialGlobe_0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.346528,
+        0.231131,
+        0.293831
+      ],
+      "pos": [
+        0.0011,
+        0.231622,
+        -0.03312
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_OrreryCelestialGlobe_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.410624,
+        0.230422,
+        0.408925
+      ],
+      "pos": [
+        -0.000315,
+        0.694594,
+        -0.000226
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_OrreryCelestialGlobe_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.334476,
+        0.228701,
+        0.349418
+      ],
+      "pos": [
+        -0.001512,
+        1.158576,
+        0.000471
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

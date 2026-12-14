@@ -1,0 +1,79 @@
+schema: 2
+id: the-agony-column-read-1
+kind: book
+status: draft
+title: "The Agony Column, Read for Forty Years: the Ciphered Notices in The Times, and What Became of Their Writers, Part I"
+spine: "AGONY COLUMN"
+author: "Josiah Sallis, schoolmaster (retired), of Kentish Town"
+date: { year: 1866, display: "London, 1853–1866" }
+
+stratum: 0
+class: 4
+division: 50
+mark: SAL
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [20, 13, 3.4]
+  mass_kg: 0.52
+  binding: "the first of three stout octavos in maroon half-roan over marbled boards, the leaves fattened by cuttings of the newspaper’s personal column pasted in beside the notes, the paste gone brown; AGONY COLUMN in gilt on the spine, and the volume numeral (I.1 to I.19) in roman on a small plate at the head of the spine"
+  cover: "A stout, slightly swollen octavo in maroon half-roan, the leather rubbed pink at the corners and along the joints, over boards marbled in brown, cream and dull red. The fore-edge does not lie flat: dozens of narrow newspaper cuttings, browned and curling, stand a hair proud of the leaves like the ends of bookmarks. AGONY COLUMN in worn gilt on the spine, and a small plate at its head."
+  condition: worn
+  colour: "maroon"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-agony-column-read, index: 1, of: 3 }
+room: cipher-cabinet
+tells: [imprint-checks]
+
+text: |
+  *Begun at Kentish Town in the spring of 1853, by a junior master at the Grove Lane school, in the back of an exercise book, and continued here when the exercise book was full.* Every morning I read the second column of The Times over my breakfast. It is where the notices are put by people who cannot write to each other at home.
+
+  Most of them are plain. A dog lost on Hampstead Heath, answering to Pilot. A nephew asked to come home, all forgiven. But a few are in cipher, and those are nearly always lovers. I have followed the lovers since that spring, cutting each notice out when the paper was done with and pasting it here beside what I made of it.
+
+  I do not copy their ciphers into these pages, nor say how they were made. A man may read his neighbour’s post over his shoulder, but he need not read it aloud on the omnibus. What each notice said I give in my own words, as short as I can make it, with the pet-names they chose, which are theirs to blush for.
+
+  ---
+
+  ‘Snowdrop’ to ‘the Lieutenant’, March 1854: she will be at the Pantheon on Thursday, and her aunt will not. The cipher was a child’s; I had it before my egg was cold. I did not go to the Pantheon. A reader has his limits. In June the marriages column gave me the Lieutenant’s name, and the aunt’s, as a witness.
+
+  He sailed for the Crimea that autumn, and I read the casualty lists through the winter with my thumb over his name, in case. He was not in them. In 1856 the births gave me a daughter. I have kept Snowdrop’s cutting at the front of this book ever since, for luck, and it has been lucky.
+
+  Martha, whom I married in the spring of ’fifty-five, thinks the whole thing a low habit, and says so over the marmalade. She reads the births, marriages and deaths, which she says is a different thing, being news. It is not a different thing. It is the same paper, a page further on, with the ciphers taken out.
+
+  ---
+
+  ‘Fidelis’ to ‘C.’, all the winter of ’fifty-six: her father will not hear of it; he will wait; she must not cry at the window, for the house opposite can see. In February, ‘C.’ to ‘Fidelis’: her father has heard of it now, and at length. Then nothing until April, when ‘Fidelis’ wrote that he had called at the house, and been given tea. I was so pleased I was late for prayers.
+
+  ‘Linnet’ to ‘Hawk’, the summer of ’fifty-seven: she will meet him at Euston with one bag, and they will be married at Gretna by Saturday. They had not read the Act of the year before, which asks three weeks’ living in Scotland of anyone who would be married there. By August Hawk was asking, from Dumfries, in the same cipher, for money for lodgings.
+
+  The money came, I suppose, from Linnet’s mother, for in October the marriages column gave them to me at a church in Islington, with the mother’s name among the witnesses and a good deal of satisfaction, I thought, in the way it was set out. Gretna is a long way to go to be married in Islington.
+
+  ‘Tern’ to ‘Pilgrim’, August of ’fifty-eight, in the week the first message came under the Atlantic: she would be at the Crystal Palace on the Saturday, near the fountains, in grey. Half the second column that week was about the cable, and I thought Tern had chosen her week well, for nobody in London was looking at the lovers. A month later the cable failed. I did not hear what became of Pilgrim, but I noticed that Tern’s notices stopped on the same Tuesday.
+
+  ‘Pilgrim’ was back in October, in a new cipher, a poorer one, by a different hand. It said that he was sorry, that he had been a fool, and that the Palace fountains were to play again on Saturday. It took me ten minutes. I was glad it took no more, for the sake of the grey dress. They were married at Sydenham in the spring, and the marriages column gave the church, which I thought very good of them.
+
+  ‘A Friend’ to nobody, April of ’fifty-nine: a notice in cipher addressed to no one, which asked only that the reader be kind. I have the cutting. I could not make it out, and the next day the same words appeared again, a little longer, as if the Friend had thought of something. The third day there was a plain notice in the same column from a Mrs Allsop of Clerkenwell, saying that her son was safe at sea, and thanking the Friend. I have not understood this and have given up trying.
+
+  ---
+
+  The great clock at Westminster began to strike that summer, and the second column, I remember, was full of clergymen who wished to know whether it would sound on the Sabbath. A little lower down a cipher: ‘Ruff’ to ‘Reeve’, at the foot of Old Palace Yard, at the stroke of noon, so that the whole of London, as she put it, should be keeping time for them. I do not think that she had counted on the bell’s cracking, which it did that October.
+
+  ---
+
+  Of the ciphers themselves. Most were a child’s, many a schoolboy’s, and a few in those first years cost me a week. I enjoyed the week more than the lovers can have enjoyed the waiting. I have come to think that lovers do not much want to be unreadable. They want to be read by one person, and wondered at by all the rest.
+
+  Until ’sixty-two I read the headmaster’s copy at seven, before he came down, and folded it back as he had left it. Then I took The Times myself, at a cost that Martha reckoned in boots. I believe the headmaster knew. He was a reader of the second column himself. We spoke of it once, at his retirement, and only to agree about Snowdrop.
+
+  In January of ’sixty-three, the week the new underground railway opened to Farringdon, a Mr ‘Hawthorn’ told ‘Miss Arden’ that he would be travelling on the first train from Paddington and would hold a copy of The Times folded to the second column. I took the train myself on the Saturday and could not see him. The carriage was so full that every man had a Times and none could be read. I came away believing that they had met, which I count as a fair inference.
+
+  ‘Arden’ answered the next day in a very short cipher, which I could read through a brick wall. It said only that she had never been under the ground before, and had not liked it. In March the marriages column gave Mr Hawthorn to a Miss Arden of Bayswater, and in April, in the same column, an announcement that they intended to live in Surbiton, at the top of a hill, in the open air.
+
+  ‘Plover’ to ‘Kestrel’, the winter of ’sixty-four. Hers is the first cipher I ever had to give up and come back to; I carried it about in my pocket-book a week, and found the trick of it on a Tuesday on the stairs of the Kentish Town omnibus, between the third step and the fourth. She told him her mother was ill and could he come. I felt for a moment that I had no right to know it.
+
+  I put it right in my own mind by sending, to the office of The Times, the price of a notice, which I did not use. I had written in plain English to ask after her mother. I could not decide whether to post it, and I did not, and the shilling is in the back of this book. That was the nearest I have ever come to speaking to one of them, and I believe I was right to stay behind the glass.
+
+  ‘Aquila’ to ‘Dove’, the spring of ’sixty-five, when the station at Charing Cross was new and its clock the talk of the Strand: under the clock at four. ‘Dove’ to ‘Aquila’: at five past, as she would always be five minutes late, and he must accept it. The marriages column had them by Michaelmas. I have often wondered whether he did.

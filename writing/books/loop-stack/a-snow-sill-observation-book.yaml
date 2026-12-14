@@ -1,0 +1,50 @@
+schema: 2
+id: a-snow-sill-observation-book
+kind: book
+status: draft
+title: "Observations of Snow on the Sills"
+title_original: "Observations de la neige sur les appuis"
+spine: "NEIGE"
+author: "A weather-watcher of Geneva"
+date: { year: 1816, display: "Geneva, January 1816 (written again from memory)" }
+
+stratum: 4
+class: 5
+division: 70
+mark: SNO
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [16, 10, 1]
+  mass_kg: 0.1
+  binding: "a narrow observer’s notebook in limp grey-green boards, the leaves ruled by hand into columns for day, wind, sky and sills; a pencil loop of black tape on the spine, empty"
+  cover: "A narrow notebook in limp grey-green boards, scuffed pale at the corners, with one word written on the front in a neat, cramped hand: Neige. Along the lower edge of the cover runs a wavering tidemark, as if snow had melted on it and dried again and again. Frost-white bloom along the edges. A loop of black tape on the spine meant for a pencil holds nothing."
+  condition: worn
+  colour: "grey-green"
+
+length: fragment
+effects:
+  - kind: curse
+    id: recursive
+    trigger: carry
+    ends: counter:fasten
+    note: "Put it down and it is back where you lifted it, like the snow on the sills. Fasten it, and it stays put."
+yield: { read: 2, shelve: 1 }
+teaches: [loop-stack:snowless-window]
+teaches_at: { "loop-stack:snowless-window": 3 }
+puzzles: [loop-stack.snowless-sill]
+room: loop-stack
+found_in: still-room
+tells: [recursive]
+
+text: |
+  *Kept across the Bourg-de-Four from the house of the Society of Almanac-Makers. Written again this January from memory, the one register the New Year does not take.*
+
+  Every year of the return, the same. By the first of January, snow on every sill in the square, and on every sill of the Society’s house, attics to cellar gratings.
+
+  All but one. The middle window of the Society’s long room, where the rite was read, is clear. Not a flake: not in January, not in the June snow, not in any year I have watched it.
+
+  In the later years the snow has come indoors. It lies along the inside sills of every house in the square, under shut glass, and the stove does not melt it. Every inside sill but that one.
+
+  I call it the moment’s window. Whatever was held there keeps the snow off it still.

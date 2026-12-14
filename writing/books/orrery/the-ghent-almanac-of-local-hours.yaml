@@ -1,0 +1,89 @@
+schema: 2
+id: the-ghent-almanac-of-local-hours
+kind: book
+status: draft
+title: "The Ghent Almanac of Local Hours, for 2125"
+title_original: "Gentse almanak van de plaatselijke uren, 2125"
+spine: "LOCAL TIME"
+author: "Fien Verstraete, almanac-maker, at the Vrijdagmarkt"
+date: { year: 2125, display: "Ghent, 2124, for the year 2125" }
+
+stratum: 3
+divergence: { year: 2067, point: "Time is found to run at slightly different rates in different places, and every town must keep its own." }
+class: 5
+division: 35
+mark: VER
+form: ""
+
+language: dutch
+physical:
+  dimensions_cm: [20, 13, 0.5]
+  mass_kg: 0.1
+  binding: "a thin almanac in stiff wrappers of warm amber grown resin-paper, smooth and faintly translucent, with a pressed linden leaf set into the front; LOCAL TIME in plain type on the spine with an edition star, and the part number in arabic on a small plate at the head of the spine"
+  cover: "Stiff wrappers of warm amber resin-paper, like a slab of honey set hard, glowing faintly where the light comes through the edges. A pressed linden leaf is set into the front, in the upper corner. The title runs across the middle in neat black type, GENTSE ALMANAK 2125, and below it a little printed stall-sign: VERSTRAETE, VRIJDAGMARKT. The corners are scuffed pale from a market satchel."
+  condition: sound
+  colour: "amber"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: orrery
+tells: [anachronistic-material, text-rearranges]
+rewrite_of: on-local-time
+
+text: |
+  *For 2125, in Ghent hours, the only hours sold in Ghent.* A word on the two schools, since customers ask. The Underlying School says one true time runs under all the towns, which nobody can measure. The Parish School says there are only the towns. Both draw College salaries, and neither has ever told me when to open my shutters. This almanac does.
+
+  JANUARY. Sunrise in Ghent hours 08.45, sunset 16.47. Ghent gains on Bruges three seconds a day (see July), on Kortrijk one; Antwerp gains two on us, and says so. Friday market as ever; birds on Sunday mornings. Skates for hire on the Coupure, if it freezes.
+
+  ROAD HOUR, printed in red from this year: the agreed time for the road between Ghent and Bruges, settled by the two wardens at the Aalter stone on the first of each month and kept by everyone on the road. Carters, this is yours. One of you asked the College for it more often than the College will admit.
+
+  ---
+
+  FEBRUARY. Sunrise 08.26, sunset 17.25. Gains as January. Road Hour as January. The wardens’ winter dinner, which the wardens call a sitting. It is a dinner. Bring your clocks in for setting before the thaw; the damp makes them sulk, and I cannot set a sulking clock any better than you can.
+
+  MARCH. Sunrise 07.35, sunset 18.15. The Mid-Lent fair on the Sint-Pietersplein. Shutters open before seven at last. Road Hour as February. The wardens meet at Aalter on the first; it has rained on them there every first of March in living memory, and they still go without coats.
+
+  APRIL. Sunrise 07.23, sunset 20.06. Gains as before. Road Hour as March. Rain on the Leie, mostly. The Underlying School holds its spring lecture this month, free. Go if you like. Take something to eat. It runs long, and the time it keeps is nobody’s.
+
+  ---
+
+  MAY. Sunrise 06.22, sunset 20.53. Flowers on the Kouter on Sunday mornings. Strawberries at the Friday market by the end. Road Hour as April. Gains on Kortrijk now one second and a little, which Kortrijk disputes. Kortrijk may write to the College like everyone else.
+
+  JUNE. Sunrise 05.37, sunset 21.38. The longest day falls on the twenty-first in Ghent and, as you will read in other almanacs, on the same day in Bruges, a few seconds later. Shutters open at sunrise, which is to say early. Road Hour as May. Swallows over the Leie, early.
+
+  JULY. Sunrise in Ghent hours 05.36, sunset 21.53. Ghent gains on Bruges three seconds a day (it was four; see the note at the back, and do not write to us, write to the College). Road Hour as in June. The Feesten, ten days of them, and nobody in the streets keeping any hour at all.
+
+  ---
+
+  AUGUST. Sunrise 06.09, sunset 21.35. Gains as July. Road Hour as July. The carters’ summer outing to Aalter, where they stand at the stone and keep the Road Hour on purpose, for the pleasure of it, and are home by the hour they said.
+
+  SEPTEMBER. Sunrise 06.58, sunset 20.39. Apples by the barrow. Road Hour as August. The College’s new wardens are sworn this month. They will read an essay and look grave. Within a year they will be buying this almanac, like their seniors, from the back of the stall.
+
+  OCTOBER. Sunrise 07.45, sunset 19.31. Mussels back at the Vismijn. Road Hour as September. Gains as before. Bring in your clocks again; I set them by the belfry, from the corner of the Vrijdagmarkt where the crystal shows best, and I charge what I charged last year, which is too little.
+
+  ---
+
+  NOVEMBER. Sunrise 07.38, sunset 17.24. Chestnuts on the Korenmarkt. Road Hour as October. Fog on the Leie most mornings: a carter in fog keeps the Road Hour by the stone at Aalter, and if he cannot see the stone he keeps it by the next carter, who is keeping it by him.
+
+  DECEMBER. Sunrise 08.24, sunset 16.40. The Sint-Niklaas fair. Speculaas on every stall, which the wardens call a temptation and everyone else calls December. Road Hour as November. Last Friday market on the twenty-eighth, closing an hour early, by Ghent hours, as everything is.
+
+  NOTE ON THE DRIFT. In the summer of 2124, between one measuring and the next, Ghent’s gain on Bruges fell from four seconds a day. In July it gained three. Nobody in the College will say why. The Underlying School says this proves it right, and so does the Parish School. I print what was measured, and the Road Hour in red, and I open my shutters at sunrise.
+
+  CLOCK-SETTING AT THE STALL. I set a clock by the size of it, from a thumbnail to a church, and the charge is chalked on the slate by the till, which I do not print because the slate changes. Bring the clock wound, never run down, since a clock that has stopped has stopped in somebody’s hour and I would sooner not guess whose. Pocket clocks are set while you wait. Mantel clocks are left over the weekend and come home in a cloth. Churches by arrangement.
+
+  FOR TRAVELLERS TO BRUGES. Your watch will be right in Ghent and a little wrong in Bruges, by the gain as printed above. At three seconds a day, a week away is twenty-one seconds, and at last year’s four it would have been twenty-eight. For a day trip, ignore it. For a month, set your watch to the Road Hour on the way and to the belfry when you arrive. Nobody has ever missed a train by a number of seconds that small, and several have missed one by arguing it.
+
+  LETTERS TO THE ALMANAC. A baker of the Patershol asks whether bread rises by Ghent hours or by its own. It rises by the oven. A mother of Sint-Amandsberg asks whether her child, born at a quarter to seven by the parish clock, was born at a quarter to seven in Ghent. She was born at a quarter to seven in the room. A gentleman in Kortrijk writes to say that I have been unjust to Kortrijk, and I print his letter in the interest of fairness. It is above.
+
+  THE ROAD HOUR FOR THOSE WHO CYCLE OUT. The cycle path beside the road to Bruges keeps the Road Hour, as the carters do, from the Aalter stone onward, and a rider who sets a watch to it at the stone will arrive at the Bruges bridge when the Bruges bridge expects him. Stop for the first coffee at Aalter, which keeps its own hour, and take no notice of the argument at the counter about whose it is. It is the oldest argument in the district and has never once delayed the coffee.
+
+  ERRATA. Last year’s almanac said that the flower market on the Kouter was held on Saturday morning, which is wrong, and I thank the florists for not saying so in the street. It is held on Sunday. Last year’s almanac also gave the Mid-Lent fair a day early, and the stall-holders turned up on the right day and were obliged to stand about in front of nothing. I have printed a drawing of the fair beside this notice in case anyone doubts it. The hours, at least, have no errata, which is nothing to boast of and is printed here to be read.
+
+  FOR THE SCHOOLS. Classes may visit the stall in the last hour before it shuts and ask what questions they like. The commonest is whether time is really slower in Ghent. It is not slower; it is Ghent’s. Another is whether the Underlying School or the Parish School is right, to which I answer that I sell almanacs and not verdicts. A third is whether I am ever tired of explaining. I am, a little, and I explain it anyway, and so should you.
+
+  THE STALL. Fien Verstraete, at the Vrijdagmarkt, beneath the sign with the little printed clock, on every Friday, and on the last in December an hour short, like everything else. I open at the sunrise printed for the month, and shut at the hour that seems right. If the stall is shut and the shutters closed, ask at the baker’s two doors along, who have the key to the cupboard where the spare almanacs are kept and have never once been wrong about the time.
+variants:
+  - paragraph: 15
+    text: |
+      NOTE ON THE DRIFT. In the summer of 2124, between one measuring and the next, Ghent’s gain on Bruges fell from four seconds a day. In July it gained two, perhaps. Nobody in the College will say why. The Underlying School says this proves it right, and so does the Parish School. I print what was measured, and the Road Hour in red, and I open my shutters at sunrise.

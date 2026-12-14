@@ -1,0 +1,78 @@
+schema: 2
+id: the-vine-book-of-a-grower-at-epesses
+kind: book
+status: draft
+title: "The Vine Book of Abram-Daniel Pidoux, at Epesses in Lavaux"
+title_original: "Livre de vigne d’Abram-Daniel Pidoux"
+spine: "VIGNE"
+author: "Abram-Daniel Pidoux, vine-grower"
+date: { year: 1816, display: "Epesses, in Lavaux, 1816 (a middle copy)" }
+
+stratum: 4
+class: 3
+division: 80
+mark: PID
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [22, 16, 2.2]
+  mass_kg: 0.4
+  binding: "a vine-grower’s book of twenty-one quires in red-brown calf, stained darker at the edges with must; on the inside of the front board, a sketch in ink of his terraces, each wall marked by its parcel; each volume a quire, its number written at its head"
+  cover: "A thick little book in red-brown calf, the leather blotched darker at the edges where wet hands and must have soaked into it, VIGNE lettered on the spine in faded gilt. The boards have warped from lying in a damp press-house. A rime of frost-white bloom along the edges, which does not melt, even where the must-stains are."
+  condition: worn
+  colour: "red-brown"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: recursive
+    trigger: carry
+    ends: counter:fasten
+    note: "Put it down and it is back where you lifted it, on the press-house shelf. Fasten it, and it stays put."
+yield: { read: 3, shelve: 1 }
+room: loop-stack
+tells: [recursive]
+
+text: |
+  January. Snow on the terraces down to the lake, and the lake like pewter. In the press-house I mended the baskets and the hods, and looked at the sketch of my walls inside the board of this book. I could draw it blind. I have drawn it again every January since the first, since the New Year takes the drawing with the rest.
+
+  January, later. The earth that the rains carried down the terraces in the spring I carry up again in the winter, in baskets, on my back, to the foot of the vines it came from. There are thousands of basketfuls on my parcels. My wife does not count them, and says she is sure that I do.
+
+  February. I pruned in frost, a month before my neighbours, and short, two eyes to a spur, so that each vine puts out less and has some hope of ripening what it puts out. Taillens leaned on his wall and told me I was killing my vines. I told him I was sparing them his. He did not ask what I meant.
+
+  February, the props. I set new props where the old had rotted, a few to a row, driving them in with the maul until the wall rang. Taillens, passing, said that my rows looked like a school of obedient children. They will look it till the end of May.
+
+  March. I went before the council and told them, as plainly as a man can, that the year will be cold and wet from end to end and the vintage late and poor, and that they should buy no new casks. They thanked me. The syndic asked where I had it from. From the vines, I said, which was nearly true.
+
+  March, at Vevey. I went to the market for a new pruning-knife, and the cutler asked, as everyone asks a vine-grower, whether the vintage would be good. I told him to lay in flour. He sold me the knife all the same, and a whetstone he said I should need for the long winter.
+
+  April. The rains brought down a wall below the road, as they do this April every year; but I had shored mine in March, and mine stood, and the wall of my neighbour Taillens came down instead, which I had not thought to shore, since it is not mine. We built it up again together, his stones and my temper.
+
+  April, the cooper. He came about my casks, and I told him not to bring the new ones: I shall need fewer casks this year, not more. He thought I had lost heart. I said I had lost nothing, but had counted, and he went off shaking his head, and took his measure with him.
+
+  May. Frost on the buds in the third week. I had the prunings piled ready along my walls, and on the night I knew it would come I carried a pot of coals up from the press-house fire and lit the piles one from another, so that the smoke lay over my parcels until morning. It spared the upper rows. The lower were lost, as they always are.
+
+  May, the morning after the frost. I walked the upper rows with my wife and counted what had come through. She said nothing. I said the upper rows were spared, and she said the lower were lost. I said as always. She took my arm, which she does not do on the terraces, where it is steep.
+
+  June. Rain on the flowering. The flowers dropped without setting, and the bunches are thin as a comb that has lost its teeth. There is nothing a man can do for a vine in such a rain but stand in it, so I stood in it, until my wife came out with a cup of something hot and told me to come in.
+
+  June, later. The swallows flew low all month, skimming the wet slopes, which my father used to say meant more rain. He was right every year. I stood at the wall and watched them go under the lintel of the press-house, as if for a better look.
+
+  July. The grey rot in the close bunches. I stripped the leaves early about the clusters, to let the air at them, though there was no air worth the name, only more rain off the lake. The lake stands higher than anyone at Epesses remembers, and climbs the steps at Cully.
+
+  July, at noon. The wives of the dressers bring bread and cheese to the terraces, and this July they brought it wrapped in cloths against the wet, and we ate it under the wall like sheltering sheep. Taillens’s wife had a flask of last year’s wine, which had turned, and we drank it, and it was not bad.
+
+  August. Cold. The berries small and hard as shot, and sour when bitten; the upper parcels, pruned short, a shade softer than the rest. I walk the terraces in the evenings with a hand on the walls, which are cold to the touch in August, and I know which vines will give and which will give nothing, row by row.
+
+  September. The council walked the terraces with the officers of the vintage, and bit the grapes, and made faces. They will meet again in October. They always meet again in October. Taillens asked me over his new wall how my vines came to look a fortnight further on than his. I said I talked to them.
+
+  September, the casks. I rinsed out my casks and found them sound. I rinsed the one for the honest wine twice, though the grapes are not yet in. Taillens saw me and said I was tempting Providence. I said I rinse it every September, and that if Providence is tempted it is by his wall.
+
+  October. The vintage is cried for November. I could have told the council in March. I did tell them, the third year. They thanked me, and fixed it for November all the same, since that is when the grapes are, if they are anywhere. This year I told them in March again. It is a thing to do in March.
+
+  November. We picked in snow, the women’s fingers red in the baskets and the hods steaming on the men’s backs. The grapes came in unripe and hard, as they do. From the upper parcels I have one cask that will be wine, thin but honest, the only one at Epesses. The rest went into the press sour, and will come out sourer.
+
+  November, the pickers. A vine-dresser from the Arve came to us for the vintage, on a letter written for him by a public writer at Geneva in a hand so fair that I have kept it. He picked beside my wife through the snow and said at the end of the week that it was the best of his year. He ate with us, and slept in the press-house, and was gone in the morning.
+
+  December. The sour wine sent down to the distiller at Cully for its marc, and the spirit is the best thing the year has made. I drank a glass of my one honest cask with Taillens, who said it was not bad, which from him is a medal. In January the vines will stand unpruned again, every one, waiting for me, and the cask will be empty and smell of last year.

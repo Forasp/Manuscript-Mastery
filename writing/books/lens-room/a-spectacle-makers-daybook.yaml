@@ -1,0 +1,58 @@
+schema: 2
+id: a-spectacle-makers-daybook
+kind: book
+status: draft
+title: "Daybook of Jonas Whitley, Spectacle-Maker"
+spine: "DAYBOOK · WHITLEY · 1752"
+author: "Jonas Whitley"
+date: { year: 1752, display: "Norwich, 1752" }
+
+stratum: 0
+class: 6
+division: 50
+mark: WHI
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [31, 12, 2]
+  mass_kg: 0.45
+  binding: "a tall, narrow day-book in rough brown calf over boards, the leaves ruled in red for accounts, with a bent brass catch; written in iron-gall ink gone brown, in a quick tradesman’s hand"
+  cover: "Tall and narrow, like a shop ledger, in rough brown calf scuffed pale at the corners. A pair of round spectacles is tooled in blind on the front board, and above them, in ink, in a later hand: DAYBOOK. A brass catch, bent so it no longer quite meets. Tucked behind the catch, a folded paper with a row of numbered circles drawn on it, a customer’s test card."
+  condition: worn
+  colour: "brown"
+
+length: excerpt
+yield: { read: 1, shelve: 1 }
+room: lens-room
+tells: [imprint-checks]
+
+text: |
+  *Day-book of J. Whitley, Spectacle-Maker, London Lane, Norwich. 1752.*
+
+  Aug. 14. Mr Colby, worsted weaver, for a pair to see his loom by. Shewed him the No. 2s. Says the threads swim. They do, after thirty years.
+
+  Aug. 20. Mrs Pask, of Magdalen Street, an old woman with a bundle of letters from her son, at sea for the Company. Would not try the glasses on my card but only on his hand. No. 3s. Read the first line standing at the counter, then sat on my stool and read the rest. Served two customers round her.
+
+  Sept. 2. Tomorrow, by Act of Parliament, is the 14th. Mr Colby asks will his eyes be the older for it. Told him no, but his account falls due the sooner.
+
+  Sept. 14. Temple spectacles, after Mr Scarlett’s fashion, for Mrs Pask, at cost. She cannot hold a letter and her glasses both.
+
+  Sept. 19. A boy from the Angel brought a pair in horn, one glass gone, to be matched. The other was a No. 4, so scratched that I wonder the man has seen through it for forty years. Matched it from the drawer at 8d. for the glass and nothing for the rim, which is sound. He said the new glass was too clear and would I take the edge off it. I would not.
+
+  Sept. 28. Mr Saunders, a traveller in the wool, up from Wymondham, wants one pair for the account-books and the same pair for the road. Told him no glass will do both, and that he must choose which end of the day he would sooner see. He chose the books, as a man paid by the book will. Shewed him how to lift them off when the road comes up.
+
+  Oct. 6. Wet. Three in the shop and one sale. Spent the afternoon at the card drawer, and count forty-one pair unsold since Lady Day, a dozen of them No. 1s, which nobody over thirty will buy and nobody under it wants. Mended the catch on the daybook, and bent it again by evening.
+
+  Oct. 23. Mrs Pask, with a second letter from her son, now at Madras. The temple spectacles press behind her ears. Eased the sides a hair and had her read me a line aloud to be sure, which she did, and went on to the next without being asked. He writes that he is home the autumn after next, if the ship is not lost. Sixpence on account of the cost.
+
+  Nov. 7. Mr Colby’s boy, about ten, sent with the pennies for his father’s account, and the old pair in his pocket, sat upon and bent flat. Set them true, no charge. The boy asked to look through a No. 2 and I let him, at the Cathedral spire from the door. He said it made the spire swim. Told him they were his father’s, not his, and that his own eyes were sound, and he was to keep them so.
+
+  Nov. 21. A gentleman of the Close, wanting spectacles for the pulpit that shall not look like spectacles. There are none. Sold him plain steel at 2s., lighter than the horn, and he went away content, and will find he has them on his nose before the second lesson and none the worse. Mr Saunders was back the same hour to say the books are plain and the road is a blur. Told him that was the bargain.
+
+  Dec. 9. Hard frost. Every glass fogs the moment a customer comes in from the street, so that I must stand them by the stove while it clears before I can try them. Mr Colby, his loom stopped for the cold, came and sat by the stove most of the forenoon and bought nothing. Said it was the only warm place in Norwich that did not want paying. I let him stay.
+marginalia:
+  - hand: green
+    after_paragraph: 5
+    appears_when: "room_restored:lens-room:50 & room_restored:vestibule:100"
+    text: "Fine work by the north light before noon. Sorting after. The light here goes off in the afternoon and doesn’t say so."

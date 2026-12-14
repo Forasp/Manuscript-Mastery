@@ -1,0 +1,86 @@
+schema: 2
+id: the-statutes-of-the-ledger-carters
+kind: book
+status: draft
+title: "The Statutes of the Fellowship of Ledger-Carters of the Great North Road"
+spine: "CARTERS"
+author: "The Fellowship of Ledger-Carters, at Stamford"
+date: { year: 1581, display: "Stamford, Lincolnshire, in the Survey’s 496th year" }
+
+stratum: 4
+class: 3
+division: 80
+mark: CAR
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [26, 18, 4]
+  mass_kg: 4.5
+  binding: "seventeen lead-cased books alike: oak boards under sheet lead hammered over the edges, the statutes written in a clerk’s round secretary hand with each item’s first word in red; across one corner of every case a whip-mark worn into the lead where it rode against a wain’s tail-board; stamped CARTERS, with the volume numeral (1 to 17) punched small beneath; on the fifth the lead is worn through at the corner and the oak shows"
+  cover: "A squat grey book cased in dented lead, lying flat. A pale diagonal groove runs across one corner, rubbed smooth and shining where a carter’s whip and a tail-board worked at it for years. Stamped in plain capitals: CARTERS, and a small numeral beneath. Old mud is dried into the fold at the foot, and the dust on top lies level."
+  condition: worn
+  colour: "lead grey, oak brown"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: immovable
+    trigger: carry
+    ends: counter:levitate
+    note: "A fellowship’s rules for the road, carried on every wain, and adding to every load."
+yield: { read: 4, shelve: 1 }
+room: lead-stack
+found_in: hearth-hall
+tells: [immovable]
+
+text: |
+  **THE STATUTES OF THE FELLOWSHIP OF LEDGER-CARTERS OF THE GREAT NORTH ROAD,** made and agreed at our hall in Stamford on the morrow of St Luke, in the Survey’s four hundred and ninety-sixth year, to be kept by every brother between York and London.
+
+  First, that every brother of this Fellowship shall water his oxen before himself, at every inn between York and London; and the innholder shall enter the watering, and the brother shall pay for the entering as he pays for the water. Where there is water for one only, it is the ox’s.
+
+  Item, that brothers lie at the inns the Fellowship has agreed with, which keep stalls, troughs and ramps as the old Ordinance for the Ledger-Ways requires: at Tadcaster, Ferrybridge, Doncaster, Newark, Grantham, Stamford, Alconbury, Huntingdon, Royston and Ware, and the others between; and that the innholder be paid before the oxen are yoked.
+
+  Item, of tolls: that no brother argue the pontage with the clerk of any bridge, the toll being the Barons’ and the clerk only its servant. A brother who thinks himself overcharged shall bring it to the hall at the feast, and not to the bridge.
+
+  Item, of the marked bridges: that no brother go upon a bridge whose post is marked for fewer volumes than his wain holds. He shall roll the overplus down his ramps at the bridge-foot, take the wain over, come back for the rest, and wait on the clerk of the bridge while the dividing is entered.
+
+  Item, of the hollow-ways: the ways being worn lower year on year, plank laid on plank, the wardens shall sound the road each spring; and wherever the bank stands higher than an ox’s back above the oak, they shall ask the Barons for planks, and the brothers shall lay them.
+
+  Item, that in a hollow-way a man’s height deep, as the road now is below Alconbury and in the long hollow south of Grantham, no brother shall pass another’s wain, but all go on in file; and where two meet, the one going south shall have the way.
+
+  Item, that when a brother’s wain is down to the axles, every brother coming after shall halt and lend his oxen, his planks and his shoulder, and not go by until she is drawn out; and the time so lent shall be entered as the Fellowship’s, and charged to neither.
+
+  Item, of the feast: the brothers shall dine together at the hall in Stamford on the morrow of St Luke, on mutton, pease and ale, and no beef at that board, out of courtesy to the oxen, who stand that night in the hall yard with the best hay in Stamford.
+
+  Item, of swearing: a brother who swears at an ox shall pay a penny to the box. A brother who swears at a clerk shall pay twopence, for the clerk enters it and the ox does not, and the Fellowship must carry whatever is entered.
+
+  Item, of the box: every brother shall pay into the box at the feast, and out of it the Fellowship shall mend wains, buy planks when the Barons are slow to send them, and keep the widows of brothers in fuel and bread for their lives, with a place at the feast if they will come.
+
+  Item, of the riding clerk: every brother shall be civil to the clerk the Exchequer sends to ride with his wain, give him the dry side of the cover and the bench nearest the inn fire, and not ask him what he is writing, for it is the brother.
+
+  Item, that no brother carry upon a ledger-wain any goods of his own, nor any passenger, nor a dog, a dog being entered with the load; save his own dinner, which is entered too, and which he shall eat early.
+
+  Item, of the badge: every brother shall wear on his hat the Fellowship’s badge, a wain cast small in lead, and not lend it. A brother who mislays it shall pay for another, and the first shall be entered wherever it is found.
+
+  Item, of the yoking: that every brother yoke his oxen at first light, in pairs, the elder on the near side, and give each pair its own name when it is bought, the names to be entered by the riding clerk in the first week. No brother shall change a pair’s name after, for an ox that is called by two names answers to neither, and the clerk must enter both. The riding clerk shall be given the roll of names to keep.
+
+  Item, of the whip: that every brother shall carry a whip, for it is the sign of his trade, but shall use it only beside the ox and never upon its flank, the ox being a Fellow of the road and not a servant of it. The whip shall be entered each year by the riding clerk with its length and its lash, and the brother shall be asked how often it was used. It is a small thing, and the Fellowship has always held that small things are the road’s.
+
+  Item, of the sick ox: that an ox which goes lame upon the road shall be rested at the nearest inn at the charge of the box, with the best hay and a warm stall, until it is sound, and the brother shall wait with it; and the time of the waiting shall be entered as the Fellowship’s, as the lending of oxen is, and charged to neither. No brother shall be asked to go on while his ox is lying down. The box shall pay for it.
+
+  Item, of apprentices: that a boy bound to a brother shall be bound for seven years, and shall learn the road, the names of the inns and of the oxen, and the way of the riding clerk’s book; and shall not drive alone until the wardens have walked a stage beside him and said that he may. His master shall give him bread, a bed and a hat, and the Fellowship shall give him his badge on the last day. The seven years shall be entered, year by year, and the boy shall read his own entries at the end.
+
+  Item, of the great frost: that when the ways are iron-hard and the oxen slip, every brother shall rough their cues with the smith, and go at a walk, and halt at every inn on the road, and not be ashamed to be a week upon a stage that is usually a day’s. The Barons’ clerks will enter a frost without complaint, and a brother who goes faster in one shall pay the box for it. The box shall be the poorer for it in January and the richer in spring.
+
+  Item, of lodging: that no brother shall lie in a bed while his ox lies outside in the rain, and that he shall see his oxen stalled, fed and watered before he sits down to supper, and shall look in upon them once in the night. An innholder who has no stall to spare shall say so in the yard, and the brother shall go on to the next inn, and the innholder be entered as having said it. It is a small courtesy, and the oxen know it.
+
+  Item, of travellers’ questions: that a brother who is asked the way upon the road by a stranger shall tell it truly, and shall tell the stranger also whether the way be a ledger-way, and that carts give way to ledger-wains upon it; and that a brother who is asked what he carries shall say: the Survey, and no more, which is an honest answer and sufficient. The stranger shall be thanked, and the thanks entered. It costs nothing.
+
+  Item, of the hall: that the hall at Stamford have a fire kept in it from Michaelmas to Lady Day, tended by a brother of the Fellowship set to it for the year, and that any brother passing through in winter may warm his hands at it and dry his cloak, and be given a cup of ale, and put his name in the book of the hall, where the riding clerk enters it also. The fire is the Fellowship’s own, and no clerk shall be sent to enter the ash. The fire shall not be let out on any night of the winter.
+
+  Item, of the road-song: that the brothers of the Fellowship shall sing upon the road, at the hours of the day when they are not speaking to their oxen, the carters’ song of three verses, which has been sung since before the Fellowship, and which is not to be changed. It is a plain song, of mud and water and the best inn, and the riding clerk enters the verses, and is allowed to hum it. The song shall not be sung in the hall at the feast, which has songs of its own.
+
+  Item, of the wardens’ names: that the wardens of the Fellowship be chosen at the feast by a show of hands, each for a year, and be entered at the hall, and that no brother serve two years together, that the office may pass about among those who can bear it. A warden shall be known by his hat, which has a small red band, and by his patience, which has no mark. The wardens’ names shall be hung in the hall upon a board, in lead.
+
+  Item, last: that every brother have his own copy of these statutes and keep it upon his wain, entered, wherever he goes; and it shall add to his load like any volume of the Survey. The Fellowship knows it. The brothers of this road have always carried what was put on them.

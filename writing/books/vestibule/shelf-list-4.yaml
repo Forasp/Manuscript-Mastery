@@ -1,0 +1,90 @@
+schema: 2
+id: shelf-list-4
+kind: book
+status: draft
+title: "The Shelf-List of the House, Part IV"
+spine: "SHELF-LIST · IV · 6–9"
+author: "begun by the Third Keeper; continued by the keepers after"
+date: { year: null, display: "the Margin, begun in the Third Keeping" }
+
+stratum: 0
+class: 0
+division: 7
+mark: SHE
+form: q
+
+language: greek
+physical:
+  dimensions_cm: [32, 21, 3.5]
+  mass_kg: 1.3
+  binding: "a tall quarto in slate-grey linen over boards, rebound when it filled; the volume numeral in white paint on the spine, and the first and last class it covers lettered beneath; laid paper with the house’s open-hand watermark in every leaf"
+  cover: "A tall quarto in dark slate-grey linen, the last and darkest of its run, rubbed shiny along the spine from being taken down more often than the others. On the spine, a white-painted figure 4, and beneath it the classes it covers, 6 to 9. A pencil line runs down the fore-edge where someone squared the leaves against a rule."
+  condition: worn
+  colour: "slate grey"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+set: { id: shelf-list, index: 4, of: 4 }
+room: vestibule
+tells: [imprint-checks]
+
+text: |
+  Of the arts of making. The workshops, the first case: physic and herbs, sixty books, one of which will kill you if you follow it, marked so in red. *Later, brush:* marked again, larger.
+
+  The second shelf: building, machines, clocks and water-organs. The Museion has two water-organs. Shelved where I can see them from the desk. *Later, an even hand, brass dust in the ink:* clock books borrowed, with thanks.
+
+  The third shelf: binding, paper and ink. Eight books, three on paste. They wait here for the room past the poets, which has a table in it and nothing else. *Later, brush:* moved there. Eleven now, five on paste. *Later, brush, the same hand:* there cannot be too many books on paste.
+
+  The fourth shelf: lamps and candles and the making of light. Two books, both short. Room left. *Later, in a quick, elegant hand:* room filled, and a lamp hung over it.
+
+  The fifth shelf: rules and gauges. Nine standards of the cubit, none of which agrees with another, laid side by side like mourners who have not been introduced. *Later, an even hand, brass dust in the ink:* checked all nine against a rule I made; the third is nearest. Kept the rest for the argument.
+
+  The sixth shelf: metals and the working of them. A treatise on bronze that spends forty leaves on the colour of the flame and none on the price. Shelved beside the glass-makers, who share its opinion of fire and are warmer company.
+
+  The seventh shelf: ships and the building of ships, with a plan of a hull so large that by the author’s own figures it could not float, and a note in his hand that it did. I have not tried it. *Later, brush:* tried a model in the washing-basin. It does not float. The author was loyal to his hull.
+
+  Of wonders. The far hall, the first case: music, written in a dozen notations, of which I can read two. Shelved by instrument. The water-organ’s book is much longer than the flute’s, which seems unjust.
+
+  The second shelf: painting and the theatre, and two masks, not books, catalogued nonetheless because they came in with the plays and would not be parted from them.
+
+  The third shelf: the carving of stone and the casting of images. Eleven treatises on the proportions of the human figure, which give eleven figures, and not one of them like any person I have met. The twelfth is a manual of faults, and I find it the truest.
+
+  The fourth shelf: dance, and the writing down of dance, in dots and curved lines that I cannot follow. Beside it a boy’s exercise-book of the same steps, with the dots joined into a face. *Later, in pencil:* shelved together. Neither is the worse for the other.
+
+  The fifth shelf: the goldsmiths’ pattern-books: rings, clasps and chains, drawn in ink with the stones marked in colour. One author gives three hundred designs for a single ring, and I have made none. *Later, brush:* made design 212, in thread. It is very pleasant to look at while the finger complains.
+
+  ---
+
+  Of letters. The long reading room, the west side: poets, playwrights, tellers of tales. Too many to list; see the second list, not yet made. *Later, in pencil:* made. Reading Room, 8.00 to 8.99.
+
+  The first shelf of the poets: the epic poets, in order of length, which is also, roughly, the order of how long each takes to come to the point.
+
+  The second shelf: the lyric poets, each of whom would prefer a shelf alone, given one between them. Two of them, I swear it, had moved apart along it overnight.
+
+  The third shelf of the poets: the writers of epigrams, who are brief, and are therefore kept together in a single box, where they have been unkind to one another in four hundred short lines. I do not read in that box after dark. It is the one place in the house where I feel I am overheard.
+
+  The fourth shelf: tellers of tales in prose: the voyage of a man who is turned into a fish, a story of a lamp, a long account of a king’s three sons. Shelved by the number of sons, which proved the only fixed point. *Later, in pencil:* reshelved by length. The sons were returned to their fathers.
+
+  The fifth shelf: orators. Speeches to the assembly, to the court, to the dead, and one to a harbour, which I have not had the heart to class as a speech or a joke. They stand together, as they would on the platform, each waiting for the others to finish. None has.
+
+  The sixth shelf: letters, in bundles, of people who wrote to one another for years. I do not read them. I note the bundles, the number of leaves and the string. One bundle is tied with a ribbon, and I have left the ribbon, and eight leaves of that bundle are a single apology.
+
+  Of chronicle and chart. The map hall, the first case: histories, three of them of Alexandria, each with the Library burning in a different war. None of them is mine. I do not look at that shelf.
+
+  The second shelf: maps. Too large; to the drawers. Too many for the drawers; to the floor. *Later, brown ink:* into the chests! *Later, in pencil:* out of the chests. Map Gallery, 9.60, flat, as maps prefer.
+
+  The third shelf: voyages. One is a voyage to the edge of the world by a man who says he went, and is very precise about the provisions. I am inclined to believe him on the biscuits.
+
+  The fourth shelf: the lives of kings, as written by the kings’ own scribes, in which every king is wise and every defeat a wise withdrawal. Shelved by the length of the reign, which is the only fact on which the scribes agree. A short reign is usually the most truthful.
+
+  The fifth shelf: genealogies, in rolls. One descends, name by name, from a god to a tanner, and is much admired by the tanner’s descendants. *Later, in pencil:* the rolls were rolled from the wrong end. Rewound. They descend the right way now, and the god is at the top.
+
+  The sixth shelf: annals of floods, droughts and the years the harvest failed, kept by priests in two columns, the year and the loss. They are the saddest books in the case and the most exact. I take them down only when I wish to be accurate.
+
+  The seventh shelf: guides for travellers: the road, the inn, the price of the inn, and the dangers of the road, which are the same dangers year on year. One recommends an inn at the foot of a mountain as better than it looks. *Later, brush:* it was not.
+
+  The eighth shelf: blank books, bound and never written in, forty of them, from cataloguers and keepers who meant to begin. I have shelved them with the chronicles, since a chronicle is a blank book with an intention. *Later, in pencil:* used, one by one, for the house’s own lists. Thirty-six left.
+
+  *On the last leaf, in soft pencil:* House-year 11. The list checked against the shelves, case by case, and reclassed to the Order. The Third’s classes stood. Most of what was wrong was the Tenth’s, and most of that was tea.
+
+  Left the first hand’s entries as they were and wrote beside them. A list records where things stood, and its keepers are owed that. Correct as of this morning.

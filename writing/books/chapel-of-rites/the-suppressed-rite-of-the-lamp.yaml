@@ -1,0 +1,57 @@
+schema: 2
+id: the-suppressed-rite-of-the-lamp
+kind: book
+status: draft
+title: "The Rite of the Unlit Street"
+title_original: "Le Rite de la rue sans lumière"
+spine: "LE RITE DE LA RUE SANS LUMIÈRE · LAMY"
+author: "Étienne Lamy, formerly lantern-bearer"
+date: { year: 1710, display: "Paris, 1710" }
+
+stratum: 2
+divergence: { year: 1667, point: "Paris never lights its streets; the night is left to itself." }
+class: 2
+division: 80
+mark: LAM
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [15, 9.5, 0.6]
+  mass_kg: 0.07
+  binding: "a pamphlet of eleven gatherings stab-stitched with black thread into a wrapper of plain blue sugar-paper; badly printed, without a printer’s name, on cheap paper that has browned at the edges"
+  cover: "A thin, cheap pamphlet in a faded blue sugar-paper wrapper, stitched through the side with coarse black thread. The title is printed on a pasted paper slip, the letters uneven. Below it, a crude woodcut: a lantern with its door hanging open and no flame in it, set on the cobbles at a street corner. One corner of the wrapper is torn away."
+  condition: worn
+  colour: "faded blue"
+
+length: excerpt
+yield: { read: 2, shelve: 1 }
+room: chapel-of-rites
+tells: [imprint-wrong]
+
+text: |
+  Before the lamp-laws there were forty of us. We carried a lantern for hire under the privilege of 1662, walked any gentleman home for a few sous, and knew every gutter in Paris by its smell.
+
+  The ordinance of ’67 put out the night, and our lanterns with it. A light in the street is a fine now, and a light carried for money is two.
+
+  We were forty by the patent and were never forty at once. Ten had the Pont Neuf and the quais as far as the Louvre, ten the Palais and the Cité, ten the Halles and the rue Saint-Denis, and ten went where the others were short, and quarrelled with all three. A gentleman who wanted home from a supper stood at the foot of his steps and called for a bearer, and one of us came and walked before him with the lantern for as many streets as he lived from the place.
+
+  The fare was three sous to the end of the street and a sou for each turning after it. A gentleman’s servant paid it and grumbled, and a gentleman himself did not pay it at all but forgot it, which we reckoned and bore. What we sold was not the light, whatever the law says now. What we sold was the knowing: which gutter is open, which door-step is loose, which street has a cellar-flap that is never put down. A light shows a man the street, but it does not tell him where the street goes.
+
+  Our boys learned the city as we had. A boy was taken at ten, put to walk behind a bearer with his eyes shut, and made to say at each corner the name of the street he thought he was in. He was wrong for a year. After that he was never wrong again, and was given a lantern of his own to carry, and a corner.
+
+  When the ordinance came we were not asked. It was read at the crossings on the morning of the day, by a sergeant, and we heard it from a baker. By evening there was nothing for the lanterns to do, and by the week’s end there was nothing for the forty of us to do either. Some went into the service of private houses, some into the porters’ trade, and some sold the iron of their poles.
+
+  So we keep the rite instead. On the night of the ordinance we meet on the Pont Neuf without a light among us and walk the city end to end, and at each corner the eldest calls the name of the street, so that anyone lost in the dark may know where they stand.
+
+  The Lieutenant of Police has forbidden that too. Assembly by night, he says. Now we walk alone, a street apart, and call more quietly.
+
+  The walk is not a prayer, and I say so for the Lieutenant’s clerks. It has no words but the names of the streets, which every Parisian knows and every Parisian in the dark forgets. We say them to the corner we are at, to the post, to the wall. A lost person, hearing a name, has a street, and a person who has a street has Paris.
+
+  We are fewer each year, and we do not hide it. The first winter of the ban took the old man Lanoue, who had walked twice as far as any of us; the second took three more; the fourth, a man who walked to the Pont Neuf in the rain with a cough and was not seen at his corner again. We have taken no young men, because the Lieutenant would call them apprentices of a rite, and an apprentice is an assembly of two. Those of us who remain have settled the corners among ourselves, and I will not say how.
+
+  I am asked why we keep it. The answer is in the street, and not in us. A city that has put out its night has not put out its dark, and a person caught in that dark by a late errand, a sick relation or a child’s fever has nowhere to go but towards a sound. We are the sound. If the Lieutenant had hired us we should have been the watch, and I should be writing this for his clerks and not against them.
+
+  Hear the objection: that we walk in the dark and so cannot be seen to do any good. It is true. The good done in the dark is done to people who are afraid, and they do not give their names. I can report one only because she came to find me, a carter’s widow of the rue des Lombards, who had lost her street and been walked to her door by one of us on a night when I was nowhere near. She found my corner-man a week later in the street, and stood in front of him without a word, and went away.
+
+  I print this without the printer’s name, since the Lieutenant would fine him for it. If you are lost in the dark in Paris, stand still. Do not call. Listen for a street named low, and walk towards it. If you hear nothing, wait: we are slow, but we have not stopped.

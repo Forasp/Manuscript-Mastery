@@ -1,0 +1,79 @@
+schema: 2
+id: the-book-of-dishes-of-the-karkh-4
+kind: book
+status: draft
+review: [arabic-reader]
+title: "The Book of Dishes of the Karkh Kitchens, in the Two Hundred and Second Year of the Peace of the Walls, Part IV"
+spine: "DISHES"
+author: "Rabi‘a bint Hamid, cook to a household of the Karkh"
+date: { year: 1460, display: "Baghdad, 864 (1460), the two hundred and second year of the Peace of the Walls" }
+
+stratum: 2
+divergence: { year: 1258, point: "Baghdad is not sacked in 1258; the city and its libraries stand on the Tigris." }
+class: 3
+division: 70
+mark: RAB
+form: ""
+
+language: arabic
+physical:
+  dimensions_cm: [21, 14, 2.5]
+  mass_kg: 0.45
+  binding: "soft tan leather with a fore-edge flap that folds over the front, a round walled city stamped in blind on the front, the Baghdad paper burnished smooth, the last leaves spotted faintly red where a pickle dripped; DISHES in gilt on the spine, and the volume number (4.1 to 4.19) in arabic on a small plate at the head of the spine"
+  cover: "A soft book in tan leather, the twin of its fellows, its flap tucked in over the front. Stamped in blind in the middle of the board, a round city: a ring of wall with four gates and a dome in the middle. Near the foot of the board, three small purple-red spots where a pickled turnip was held over it. DISHES in worn gilt down the spine, and a small plate at its head for the volume number."
+  condition: worn
+  colour: "tan"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-book-of-dishes-of-the-karkh, index: 4, of: 4 }
+room: hearth-hall
+tells: [imprint-wrong]
+
+text: |
+  *The fourth part: of pickles, of relishes, and of the dishes sent out.* A table without pickles is a sermon without a joke: correct, and long. These are what stand in little bowls round the great dish and make it worth sitting down to. Most of them are made in the cool months and eaten all the year.
+
+  Turnips. Peel them and cut them in quarters, scald them, and lay them in a jar with vinegar, a little mustard seed pounded, and salt, and put in one beetroot cut in pieces. In ten days the turnips have gone purple-red all through, and are crisp, and my master eats them with everything, including, once, a sweet.
+
+  Eggplant. Boil the small eggplants until they give, slit them, and stuff each with mint, garlic and a little caraway, then lay them in a jar and cover them with vinegar. Weight them with a flat stone so they do not float up and spoil. The old book does the same, and so did my mother, and so does every house in the Karkh, and all of us say ours is better.
+
+  Cucumbers. Take the small ones, no longer than a finger, and pierce each with a needle so that the vinegar can enter, and lay them in a jar with dill, a clove of garlic and salt, and cover them with vinegar. They are ready when they have lost their bright colour and gone a dull olive, which is the colour of a pickle that is ready, and of an old cook’s patience. My mistress’s guests say they could eat them for supper, and one guest has.
+
+  Onions and garlic. Small onions are peeled and left whole, and garlic by the head, and both go in vinegar with a little salt and a few peppercorns. They are kept apart from the other jars, since they will flavour the lot, and a turnip that has tasted of garlic is not forgiven by my master. Garlic a month in vinegar goes mild and sweet, and the girls of the kitchen eat it by the clove and say it is not garlic.
+
+  ---
+
+  Lemons salted in a jar with their own juice. Olives from Syria, cracked with a stone and laid in brine. Capers in vinegar. The salted lemons are ready when the rind is soft enough to eat, which is a month, and the girls of the kitchen steal them before then, which is how I know a month.
+
+  Murri. The black sauce of rotted barley, which is made in the summer on the roof, in the sun, for forty days, and is the most valuable thing in the kitchen and smells like the least. We buy ours from the murri-maker by the river, as nearly every house does, because nobody who has made murri once is willing to make it twice.
+
+  The mixed jar. Cauliflower in sprigs, carrots cut thick, a few young beans, a handful of capers, and over them hot vinegar with salt and a spoonful of honey. The girls call it the market, because everything in it was bought there, and it is the one jar in the house that is never finished and never begun, for it is always being topped up. My master says that is a fair description of a household.
+
+  Kamakh. A relish of milk soured with salt and herbs and left to grow strong, eaten with bread at the beginning of a meal. The inspector’s men smell the kamakh-sellers’ jars, because a cheap kamakh is made with old milk and a strong one with good, and only the nose can tell. The inspector’s men have the best noses in Baghdad, and the saddest.
+
+  Vinegar. We buy vinegar of dates from the man who comes down the lane with two jars on a donkey, and vinegar of grapes, which is dearer and finer, from the shop by the bridge of boats. The vinegar for pickling must be strong enough to make the eyes water when the jar is opened, and not so strong that the cook weeps; the vinegar-man says the difference is a month. I have never met a cheap vinegar that was good, nor a good one that was cheap, and my master says this is true of most things.
+
+  ---
+
+  Of the dishes sent out. A house that cooks sends. When a child is born in the lane, the house next door sends harisa. When a man comes back from the pilgrimage, the whole lane sends him sweets, and he sends back stories. When there is a wedding, the bride’s house sends a dish of zirbaj to every door it hopes will speak well of it.
+
+  To the poor. What is left of a feast goes out by the kitchen door to the porters of our lane and to the old women by the mosque of the quarter, on the same plates the guests ate from, and nothing scraped or mixed. The old women know a feast by the plates, and say which houses send the zirbaj and which send only bread.
+
+  When a new tenant takes the empty house in the lane, the neighbours send the first meal the same day, in covered dishes, because a house that has just moved in has its pots in a cart and its cook in a temper. The new tenants send back, within the week, a dish of their own city, and the lane learns that Basra cooks its rice a little differently. The lane is not sure it approves, and eats it all.
+
+  When someone in the lane is sick we send a bowl of thin broth with a little rice in it and half a lemon on the side. This is the one plate that comes back empty, by a custom as old as the other, since a sick house has nothing to spare, and nobody thinks the broth was nothing. The bowl comes back washed, with a blessing said at the door, and the lemon is not returned.
+
+  In the fasting month every house in the Karkh sends dishes at sunset to its neighbours, and the lane at that hour is full of children carrying plates with cloths over them, all going opposite ways. Nobody ever returns a plate empty. To return a plate empty is to say the dish was nothing. So the plate comes back with something else on it.
+
+  The cloths on the plates are not for the dust, which the lane is used to, but for modesty, so that nobody need know what the plate holds until it is inside the door. A cloth with its corner embroidered is a house that wishes to be known; a plain cloth is a house that wishes to be thanked. We use the plain, and are known anyway by the zirbaj.
+
+  ---
+
+  This is how my mistress and Umm Yusuf of the next door have come to war. Umm Yusuf sent faludhaj; we returned the plate with lauzinaj. She returned ours with qata’if and almonds. We sent zalabiya. Her cook sent a whole roast hen. The children of the lane follow the plates, and lay wagers on them, and the lane has never eaten so well.
+
+  My mistress says the war must end before the fasting month is out, or the house will be ruined in sugar. I have proposed that we return Umm Yusuf’s next plate with a single pickled turnip, cut beautifully. My mistress says that would be war of another kind. I say it would be peace, and a turnip.
+
+  In the event we sent the turnip. It was the best of the jar, a quarter cut thin as a leaf and fanned on the plate with its red going pale at the edge, and I put the cloth over it myself. Umm Yusuf’s cook returned the plate within the hour with a single pickled eggplant on it, stuffed, and tied with a thread, and my mistress said that Umm Yusuf had understood perfectly and the war had been won by nobody. The lane was disappointed, and the wagers were paid in dates.
+
+  Here the book of dishes of the Karkh kitchens is ended, in four parts, written by Rabi‘a bint Hamid, cook, at her mistress’s asking, in the Karkh, in the street behind the paper-sellers’, in the month of the fast, 864, the two hundred and second year of the Peace of the Walls. Praise be to God, who made the vinegar and the sugar both.

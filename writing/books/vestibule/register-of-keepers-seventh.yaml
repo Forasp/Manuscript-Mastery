@@ -1,0 +1,39 @@
+schema: 2
+id: register-of-keepers-seventh
+kind: book
+status: checked
+title: "Register of Keepers, Volume the Seventh"
+spine: ""
+author: "The Seventh Keeper"
+date: { year: null, display: "undated" }
+
+stratum: 0
+class: 0
+division: 3
+mark: REG
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [23, 15, 3]
+  mass_kg: 0.6
+  binding: "plain undressed calf over thin boards, sewn on four cords, with no tooling, title or label of any kind; the open-hand watermark of the house shows faintly in the endpapers and every leaf"
+  cover: "A plain, unmarked codex in pale grey-brown undressed calf, without a title, a label, a tooled line or a scratch. The corners are still sharp and the leather is unworn, as if it has hardly been handled. Held to the light, the endpaper shows a faint watermark of an open hand. Nothing else."
+  condition: sound
+  colour: "pale grey-brown"
+
+length: fragment
+drop_cap: false
+yield: { read: 1, shelve: 1 }
+clues: [C-05, C-23]
+puzzles: [vestibule.register-gap]
+set: { id: keepers-registers, index: 7, of: 11 }
+room: vestibule
+whole: true
+found_in: vestibule
+tells: [imprint-checks]
+
+text: |
+  *Ruled leaves, perhaps two hundred of them, and every one empty. No formula. No name. No year.*
+
+  *On the first leaf, near the top, someone has begun a capital letter and stopped. The nib was pressed so hard it went through the paper: the stroke shows on the leaf beneath, and on the one beneath that, fainter.*

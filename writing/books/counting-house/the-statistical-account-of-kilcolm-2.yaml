@@ -1,0 +1,77 @@
+schema: 2
+id: the-statistical-account-of-kilcolm-2
+kind: book
+status: draft
+title: "The Statistical Account of the Parish of Kilcolm, in the Stewartry of Kirkcudbright, Drawn Up by the Minister from the Answers of the Parishioners, Part II"
+spine: "KILCOLM"
+author: "the Reverend Gavin Smail, minister of Kilcolm"
+date: { year: 1794, display: "Kirkcudbright, 1794" }
+
+stratum: 0
+class: 3
+division: 40
+mark: SMA
+form: q
+
+language: english
+physical:
+  dimensions_cm: [27, 21, 2]
+  mass_kg: 0.55
+  binding: "each volume a quarto in blue-grey paper boards with a brown calf spine, the edges uncut, the leaves a little foxed; a paper label printed in black on the spine reading KILCOLM, and the volume numeral (I.1 to IV.4) in roman on a small plate at the head of the spine"
+  cover: "Soft blue-grey paper boards, faded paler along the top edge where the light has reached them, the corners bumped and showing the brown board beneath. A brown calf spine, rubbed at the joints. The uncut fore-edge is rough and uneven, and the paper has small rusty freckles of foxing. A little printed paper label on the spine, black on cream: KILCOLM, and above it a small plate with a roman numeral."
+  condition: worn
+  colour: "slate blue"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-statistical-account-of-kilcolm, index: 2, of: 4 }
+room: counting-house
+tells: [imprint-checks]
+
+text: |
+  *Part the Second: Population, and Who Has Gone Away.* The query asks the number of souls. I went round the doors myself in March and April, with an elder to carry the inkhorn and say who was who, and took every household once, at its own fire-end, and made a sum of them at the manse. I send the sum, not the households, which are their own business.
+
+  The parish contains, by that count, seven hundred and sixty-three souls: three hundred and sixty-two males and four hundred and one females, in one hundred and sixty families. The females are the more numerous because the young men go away first and come back last, if they come back, which the women of the parish have remarked on to me more than once.
+
+  Of these, two hundred and thirty live in the kirk-town, ninety-six at the Port, and the rest, four hundred and thirty-seven, on the farms and in the cot-houses about them. The kirk-town has a smithy, a shoemaker, two tailors who do not speak to each other, a linen weaver, and three houses that sell ale, which is too many, and was once more.
+
+  Trades are few, and every one of them is a second trade. The smith keeps bees, the miller keeps the Sabbath rather more strictly than the minister, and the wright makes carts and coffins out of the same wood and says it saves time. The mason is a dyker when the walls are down, and the walls are always down somewhere. No one is idle who wishes to be employed, and the parish has a name for anyone who is.
+
+  The Port is a place of its own. Ninety-six persons live in it, in twenty-odd houses, and a good half of them are of three surnames, so that to be told a man is a Maxwell of the Port is to be told nearly nothing. They are called by their boats. A man is the Peggy, or the Two Brothers, and his wife is the Peggy’s wife, and I had been three years in the parish before I learned that the Peggy is a woman’s name and that the man who is called it is John.
+
+  ---
+
+  The count was not well received at first. Several households asked whether it was for soldiers, or for a tax, and one whether it was for the Pretender, who has been dead some years. I said it was for a gentleman in Edinburgh who wished to know how Scotland did. They thought that reasonable, and gave me their numbers, and asked me in.
+
+  The old people say the parish was fuller in their youth, and the dykes say so too. Since the laird’s father threw the small farms together and enclosed the parks, a good many cot-houses on the low ground have come down. Their stones are in the dykes, and their people are in Glasgow, or across the water, or in the kirkyard.
+
+  Who has gone away. The young men go to Glasgow and Paisley, to the cotton works and the weaving, and some to the sea from Kirkcudbright. The young women go into service in Dumfries and Edinburgh, and come home at the term with ribbons, and the parish is very severe on the ribbons, and buys the same kind the next year.
+
+  Of the soldiers. There are four men of the parish in the army and one in the navy, and two who were pressed and have not been heard of. The mothers of the first four write by the schoolmaster, and the schoolmaster writes by the post, so that a letter from Gibraltar arrives at Kilcolm in the third month after it was set down, and its news is the news of the third month before.
+
+  Marriages. The young people marry later than they did, because they have less to marry on, and the penny weddings are fewer, and the minister has the same number of banns to call and the same number of sermons on the subject. A good many go to the Lowlands for the first year of a marriage and come back for the second, bringing a cradle and an opinion of the Lowlands.
+
+  ---
+
+  To Ulster the passage is short, and has always been made both ways. Families go over to take farms in the County Down, and nearly as many come back when the farms disappoint them. Irish shearers come over for the harvest, and some marry here and stay. There is hardly a household in the parish without a cousin on the other side.
+
+  The Irish who come for the harvest sleep in the barns and are fed in the kitchens and paid by the day, and go home in the first week of October with the wage in a stocking. They are very cleanly. They are the only persons in the Stewartry who wash before dinner, and my housekeeper says the parish should learn from them, and the parish says it has not the time.
+
+  To America. Two summers since, a brig out of Kirkcudbright took nine families from this and the neighbouring parishes for Nova Scotia, with their beds and their kists and a minister of their own. Three of the nine were from Kilcolm. I went down to the shore with them and was of very little use, and the brig went out on the evening tide.
+
+  They have written. The land is good, the trees are past belief, and the cold is such that the ink froze in the bottle as the letter was written, and had to be thawed at the fire to finish it. They have sent for a cousin, and the cousin is going. I do not think the ink was meant as a recommendation, but it has been taken as one.
+
+  To the Carolinas nobody from this parish has gone, though a shoemaker of the kirk-town has a brother at Charleston who writes of heat and cotton, and the whole parish has heard the letters read. The general opinion is that it is a very good country for those who are used to it. The shoemaker reads the letters aloud in the smithy on Saturdays, and leaves off at the line about the fever.
+
+  ---
+
+  Why they go. Not for want of liking the place. A farm that kept four families is let now to one man at three times the rent, and he is a good farmer and employs two of them, and the other two must go somewhere. I do not blame the laird, who has his own creditors, nor the people, who must eat. I blame the arithmetic, which is correct.
+
+  Those who come into the parish are few and are mostly strangers to the place: a gardener for the laird’s house, from Dalkeith, with opinions on yew trees; a doctor’s widow at the Port, who keeps hens and a harpsichord and is called the Lady by everyone, with some irony; and a pair of weavers from Ayrshire, who came on the promise of work and found the work was already doing the same. They are welcomed at the kirk and not in the parish for a generation. I believe this is the usual arrangement.
+
+  Of those who remain, nearly all were born in this parish or the next. There are three English persons, two of them wives, and a Manxman who came over for a week to mend a boat at the Port two-and-twenty years ago, and still says, every spring, that he will go home after the herring.
+
+  Of the old. The parish has more persons past seventy than the query would suppose, and fewer past ninety than they would like. There is one woman at the head of the moss who says she is a hundred, and cannot be contradicted, there being nobody left who was there. She keeps a cow, a dog, a spinning-wheel and a good deal of company, and says the secret is to outlive the doctor.
+
+  The count is made and sent, and I have not altered it. It was true on the evening I finished it. It was not true the next morning, when the wife of a fisher at the Port was brought to bed of a son, and the parish, which had been seven hundred and sixty-three for one night, became something else, and the better for it.

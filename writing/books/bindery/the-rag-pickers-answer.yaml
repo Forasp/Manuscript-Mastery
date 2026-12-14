@@ -1,0 +1,60 @@
+schema: 2
+id: the-rag-pickers-answer
+kind: book
+status: draft
+title: "The Rag-Picker’s Answer"
+title_original: "La risposta del cenciaiolo"
+spine: "DIMANDE"
+author: "Battista Cerroni, once apprentice at the Ponte mill"
+date: { year: 1631, display: "Fabriano, 1631" }
+
+stratum: 0
+class: 6
+division: 71
+mark: CER
+form: ""
+
+language: italian
+physical:
+  dimensions_cm: [21, 15, 1.6]
+  mass_kg: 0.2
+  binding: "each volume a thin book written by hand on the mill’s last paper, sewn into its own wrapper cut from the same old grey papermaker’s felt, closed with one green linen tie; DIMANDE inked on the spine with a small star, and the volume numeral in roman on a felt plate at its head; the mill’s bell watermark shows in every leaf against the light"
+  cover: "Each volume has its own soft, thick wrapper of grey woollen felt, pressed flat and shiny in places from years under the coucher’s sheets, with a faint grid of mould-wire lines still printed into it. One green linen tie, new and bright against the grey. On the spine, in brown ink, DIMANDE, and beside it a small five-pointed star; a small felt plate at the head carries the volume numeral. Held to a window, the pale pages show a little bell in each."
+  condition: sound
+  colour: "felt grey"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: bindery
+tells: [imprint-checks]
+rewrite_of: the-papermakers-questions
+
+text: |
+  I learned the questions at the Ponte mill in the year 1594, when I was eleven and small enough to go down among the rags where the men would not fit. The masters wrote them out for us in a little book of the mill’s own paper, very fair. I set them down here with their answers, and with the one they left out.
+
+  *Which rags make paper?* White linen. They taught it as if linen fell from heaven in bales. It comes in a cart, from Ancona and Jesi and the hospital at Macerata, and it comes because somebody has stopped wearing it. In the cellar it rots till it is warm to the hand. So it was, and so was I, all one winter.
+
+  *Why the hammers?* To beat the rot to pulp, and the river does the work. The river does it, and the apprentice stands by with a pole. The stampers are oak shod with iron, three to a trough, and they fall all night like a slow heart. I slept above them three winters, and I still wake when a house near me is quiet.
+
+  *How is a sheet made?* The vatman dips and shakes the mould once along and once across, so the fibres lie both ways, and the coucher turns the sheet out onto the felt. I was never a vatman. I was the boy who carried the felts, wet and heavy as drowned sheep, from the coucher to the press. The coucher, a deaf man from Pioraco, taught me the rule: do not breathe on it. For years I took it for the rule of the craft, and later I saw that it was the rule for the sheet, and not for the shirt.
+
+  *What is the watermark?* A bell of wire sewn to the mould. Where the wire stands the pulp lies thin, and the sheet shows our bell against the light. Ser Anselmo said the whole lesson of the mark was in that: every sheet shows its thinnest place, and a clever man will always know where to look. I thought he meant the paper.
+
+  *Why size with gelatine?* Unsized, the ink runs like a rumour. The size was boiled in a copper at the back of the loft, from the parings of hides and the feet of the beasts that the butchers of the piazza sold by the sack, and the whole mill smelled of Sunday on the days it was made. It is a curious trade that makes its paper from the clothes of one kind of dead and its size from another, and calls the first linen and the second glue.
+
+  The last question in the book was mine: *whose shirts were these?* The master, Ser Anselmo, said: dip again. He said it to everything after that. He said it at his own daughter’s wedding. So at fourteen I asked to go out with the rag-cart, and he let me, I think to be rid of me.
+
+  The cart went out on Tuesdays and Fridays with a mule called Prior, who was older than I was and better informed. The man who drove it, Zeno, could tell a sailor’s shirt from a monk’s with his eyes shut, by the tar and the tallow, and threw them on different heaps. He called me the mill’s nose. I did not like it, and I answer to it still.
+
+  They were the shirts of the drowned at Ancona, which the fishermen’s widows sold by the pound. A bride’s mother’s, worn thin under her good dress. The hospital’s, by the cartload, every spring. Once a cardinal’s cook’s, with the sauce still in it. Every sheet the mill made was somebody’s last shirt. The masters knew, and called it linen.
+
+  I do not say they were wicked. Paper must come from somewhere, and a dead woman’s shift does more good as a letter than in the ground. But they might have answered a boy. I have answered every boy since, and they make paper as well for knowing. Better: they do not breathe on it.
+
+  The first boy I answered came in the spring of 1611, a carter’s son of twelve, and asked at once, as I had, whose shirts. I told him. He was silent a long time, and then asked whether he might still dip. I said that he might, and that he would dip better for knowing. He has gone to Foligno with the young masters, where I am told he is a vatman and talks too much.
+
+  Then the plague came down into Bologna and Florence, and the Health Office set its guards on the roads. In the autumn of 1630 they stopped our carts at the bridge and burned every bale, because rags carry the sickness, they said, and perhaps they do. The cellar went cold. The river ran on past the hammers with nothing to beat.
+
+  I stood at the bridge that day. The guards of the Health Office were young and very civil, and the bales burned slowly, as damp linen does, and the smoke lay along the river like a long grey shirt. One of them asked me whose rags they were. I said everybody’s, and he wrote it down.
+
+  The masters waited a year for rags and then went away, the young ones to Foligno, Ser Anselmo to his grave. I keep the key. I made these two little books from the last post of sheets in the drying loft, which nobody wanted. Whose paper is this? It is mine. I have written so.

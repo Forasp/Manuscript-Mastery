@@ -1,0 +1,59 @@
+schema: 2
+id: the-roll-of-the-unfallen-ugarit
+kind: book
+status: draft
+title: "Annals of the House of Ugarit"
+spine: ""
+author: "The scribes of the palace of Ugarit"
+date: { year: -1133, approx: true, display: "Ugarit, the fifty-second year of the restored line (c. 1133 BCE)" }
+
+stratum: 2
+divergence: { year: -1185, point: "Ugarit is not destroyed in the Bronze Age collapse." }
+class: 9
+division: 10
+mark: UGA
+form: s
+
+language: ugaritic
+physical:
+  dimensions_cm: [27, 7, 7]
+  mass_kg: 0.35
+  binding: "a roll of fine goatskin, sewn from five lengths and wound on a cedar rod with turned ends; written in black ink in the city’s own thirty-letter alphabet, the wedge-shaped letters drawn with a pen instead of pressed into clay; kept in a lidded cylinder of cedar with a clay sealing on a cord"
+  cover: "A cylinder case of reddish cedar, its lid tied down with a cord through a lump of clay pressed with a seal: a figure in a tall hat with a staff, before a small tree. The cedar smells faintly sweet. Inside, a tight roll of pale goatskin on a rod, and on the outer turn, in black ink, small wedge-shaped letters, drawn rather than pressed, as if someone had copied a clay script with a pen."
+  condition: sound
+  colour: "cedar red, pale goatskin"
+
+length: excerpt
+drop_cap: false
+yield: { read: 2, shelve: 1 }
+room: tablet-vault
+tells: [imprint-wrong]
+
+text: |
+  Year fifty-two of the line restored, counting from the year the ships came home.
+
+  In the month of First Wine the king went down to the harbour and counted the ships. Forty, and the old one with the eye on its prow.
+
+  Envoys from Carchemish, with horses. From Alashiya, copper, and the usual complaint about oil.
+
+  The scribes asked again for leave to keep the annals on clay, as the fathers did. The king said: clay is for letters. Annals go on skin, where they can be rolled and carried out of a burning city under one arm. No one has seen this city burn in fifty-two years. The king said: that is why.
+
+  In the palace archive the old tablets were counted, and found whole.
+
+  In the month of the Barley Cutting the king went up to the fields above the town, and cut the first sheaf with a bronze sickle in the sight of the farmers. The sheaf was laid on the threshing floor beneath the house of Baal. The harvest was good in the low fields and thin on the slope, and the farmers of the slope said so before they were asked.
+
+  In the month of the Figs the thirty-two ships sailed, with timber for Alashiya and oil for the north. The harbour-master read their names at the quay, one by one, and each master answered. The old ship with the eye on her prow was not sent. The shipwrights looked at her seams and said that she would sail next year, as they said the year before.
+
+  The pupils of the scribes’ room said the thirty signs in order in the great court before the steward of the palace, from the first to the last, and then backwards, which is the harder way. A boy of the potters’ street lost his place at the middle and found it again at the end. The steward gave him a cake, and said that the middle is where everyone loses it.
+
+  At the house of Baal on the hill the offerings of the month were written in the book of offerings: a bull, a ram, oil, and wine in the jars of the temple. The priests read from the long poems in the room of the temples, on their stools, and did not take the tablets out of the room. They have not been lent in fifty-two years and do not intend to begin.
+
+  A ship came in from Misri, from the land of Egypt, with grain, and the master asked whether it was true that no one had burned the city. He was told it was true. He said that he did not wish to be the first, and was given a house by the quay for the night, and wine, and was gone with the morning tide. He did not say what he had heard, and no one asked.
+
+  One night in the turn of the weather a storm took the roof off the fish-market and a wall off the oil-house, and the beacon on the headland was lit all night, though no ship was out. The watchmen said that it was lit in case. The king said that in the restored line it is always lit in case, and that he would pay for the oil-house wall himself.
+
+  The scribes asked whether the annals might at least be ruled in lines with a stretched thread, as the clay is, so that the writing sits straight on the skin. The king said that this was a good question. He said that a straight line on skin is no worse than a straight line on clay, and that the thread might be had from the quay.
+
+  The harbour-master’s basket for the year was begun, with the count of the ships at its head, and the names of the forty beneath: the thirty-two that sailed, and the old one, and the rest. The names are written in the thirty signs. The king looked at the basket and said that it was good to have a year’s ships in a basket, and better to have them in the harbour.
+
+  The beacon on the headland was lit every night, as the restored line has ordered since the first. No raiders came.

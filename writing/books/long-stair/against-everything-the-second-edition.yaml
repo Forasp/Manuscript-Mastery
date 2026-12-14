@@ -1,0 +1,54 @@
+schema: 2
+id: against-everything-the-second-edition
+kind: book
+status: draft
+title: "Against Everything, the Second Edition, with a Recantation"
+title_original: "Contra omnia, editio altera, cum palinodia"
+spine: "CONTRA OMNIA · EDITIO ALTERA · VOIGT"
+author: "Anselm Voigt"
+date: { year: 1786, display: "Göttingen, 1786" }
+
+stratum: 2
+divergence: { year: 1755, point: "The Lisbon earthquake is predicted and the city emptied before it falls, and optimism wins the century’s argument." }
+class: 1
+division: 30
+mark: VOI
+form: ""
+
+language: latin
+physical:
+  dimensions_cm: [19, 12, 1.2]
+  mass_kg: 0.2
+  binding: "half-bound in russet sheep over buff paste-boards, a proper binding where the first edition was only stitched in wrappers, the edges cut; a printed paper label on the front board; the plate at the head of the spine reads 1"
+  cover: "Stiff buff paste-boards with a russet sheepskin spine and corners, the leather a little rubbed, the leaves cut clean at the edges: a book got up to last, as the first edition never was. A small printed paper label in the centre of the front board, in roman capitals: CONTRA OMNIA · EDITIO ALTERA. Across the label someone has written SIC in brown ink, large and slanting, in the same hand that once wrote NON. The book sits a little askew on any shelf."
+  condition: sound
+  colour: "russet brown"
+
+length: excerpt
+yield: { read: 1, shelve: 1 }
+rewrite_of: against-everything
+room: long-stair
+tells: [imprint-wrong]
+
+text: |
+  § 1. In the first edition I denied that this is the best of all possible worlds. For twelve years every chair in Germany affirmed it against me, Lisbon having been saved, as everyone knows.
+
+  § 2. Then Calabria shook, in the February of 1783, and Messina with it, and nobody had foreseen it or sent ships. At Scilla the people went down to the beach for safety, and the sea came up it for them. Since then the young men in the coffee-houses deny it with me, though the chairs hold; and I cannot bear the company.
+
+  § 3. I therefore affirm it. It is said that I have changed my mind. I deny it. My mind is where it was. The world moved.
+
+  § 4. Let the reader who agreed with the first edition disagree with this one. Then one of us, at least, will be consistent.
+
+  § 5. It is objected that to affirm is the easier course, and that I have taken it for the sake of my knees. I answer that it is the more crowded. In 1771 I walked alone to the coffee-house on the Weender Strasse and sat at a table nobody wished to share, and I liked it. Now the table is full, and the young men give me the end seat out of respect for my years, which is the worst thing that has been done to me.
+
+  § 6. The reader will want a proof of my change, and I have none. A proof would be a reason, and I had only a beach. Nothing in the first edition had a sea in it that came up the sand in the night after people, because I had argued from principles, and the world answered from a coast. I do not call that a refutation. I call it a rudeness, and I answer rudeness with good manners, and affirm.
+
+  § 7. Of the chairs. The chairs have not moved. The professor of metaphysics, who has affirmed since the year of my first edition, has sent me a note of congratulation to say that he always knew I should come round. I have replied that I never went anywhere. Let it be recorded that the chairs held through Lisbon saved and through Calabria unforeseen, and will hold, I think, through the next, which they will also not foresee.
+
+  § 8. I am asked to withdraw the first edition. I decline. A denial that is withdrawn is only a delay, and a book that was my opinion in 1771 is a fact about 1771 whatever I think now. Let it stand on the shelf beside this one, and let the shelf argue. It has more patience than I have, and a better view of both of us.
+
+  § 9. A student thanked me in March for the first edition, and said that since February he had denied the best of worlds as I did. I told him he had come to the wrong shop, for I had stopped. He asked who did the denying now. I said that nobody did, that it was a vacancy, and that he might apply.
+
+  § 10. For nearly thirty years the optimists could point to a single harbour, saved. They can now point to a second place, which was not. Messina’s long crescent of fronts on the water, which every merchant in Europe had seen painted, fell in one forenoon, and Scilla’s people drowned on the sand. Neither of us has the arithmetic to say that one saved city outweighs one drowned beach. I notice only that each side now owns the other’s example, and nobody in Göttingen has offered to swap.
+
+  § 11. The bookseller asks whether the title should now be changed. I have forbidden it. The title is the one fixed point of my career, and a man needs one. Besides, the book is still against everything but the world, which has been decided otherwise, and I have not the strength to argue with a verdict that large.

@@ -1,0 +1,69 @@
+schema: 2
+id: the-under-voice-taken-down-aloud
+kind: book
+status: draft
+title: "The Under-Voice, Taken Down Aloud by a Pedlar of the Lowland Roads"
+spine: "THE WHISPERING GRAMMAR · VARLEY"
+author: "Hobb Varley, pedlar"
+date: { year: null, display: "the lowland roads, the summer he went up the snow-valley" }
+
+stratum: 1
+class: 4
+division: 10
+mark: VAR
+form: ""
+
+language: under-voice
+physical:
+  dimensions_cm: [17, 14, 3]
+  mass_kg: 0.5
+  binding: "each volume a squat book in rough brown packcloth stitched over boards with tarred twine, the stitches big and even, as a pack is mended; a pedlar’s tally of coins scratched into the front board through the cloth; THE WHISPERING GRAMMAR · VARLEY with a star on a paper label, the gilt of its letters shifting as candlelight moves; the part numeral in roman on a plate at the head of the spine"
+  cover: "Coarse brown packcloth, the weave you could catch a fingernail in, pulled over boards and stitched round the edges with black tarred twine that still smells faintly of a road. Scratched through the cloth into the board below is a pedlar’s tally: rows of little strokes, crossed in fives, and a few round marks for the bigger coins. A paper label is pasted crooked in the middle; its gilt letters and its star slide and settle when the light moves, as if they had been said loudly and were still ringing."
+  condition: worn
+  colour: "packcloth brown"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: scriptorium
+tells: [gilt-shifts, unreal-script]
+rewrite_of: the-whispering-grammar
+
+text: |
+  *The Under-Voice, Taken Down Aloud, for any man of the trade who goes up the snow-valley after me and wants to be paid.* I went up with needles, thread, horn buttons and two gross of ribbon, the summer the pass was clear, and came down with the ribbon sold and the valley’s tongue in my pack besides.
+
+  The breath, the half-breath and the lips with nothing in them: I had all three in a fortnight; a pedlar learns the tongue his money is in. Then the reeve showed me the old rolls: a penny the word, aloud. The snow was for the children. I said it loudly in the square. Nothing fell but the fine.
+
+  The breath is for common things, and it is where a pedlar lives: *needle*, *how much*, *too much*. The half-breath is for what is owed and promised, and I used it for every bargain, since a price said in the breath is only gossip. The lips alone are for the dead and the names of mountains. Nobody bought anything in that register.
+
+  I lodged with the reeve, and was fed at his table in a silence so complete that I could hear the mutton. I made conversation, as a pedlar will, on the weather and the price of wool, in my own voice, and the reeve’s three children looked at me with their spoons halfway to their mouths. I have been looked at so by cattle. It was not an unfriendly look, but I should not care to be paid by it.
+
+  A price, I learned, must be said in the half-breath twice, once to the buyer and once to his wife, or it is no price at all and anyone may say what it was. I had thought myself a hard bargainer in the lowland markets. Up there the whole business is conducted at the length of a held breath and a nod, and I came away poorer than I had ever been, and with a better opinion of the people I had been poor among.
+
+  ---
+
+  Their grammar says there is no commanding mood, because a command whispered turns into a request. True, and a fine thing in a grammar. In a market it means that nobody up there has ever been told to pay. You ask, at a whisper, and they consider it, at a whisper, and the afternoon goes by.
+
+  To call a man you touch his sleeve. I learned that the first morning, and by noon had lost a button off my coat to the number of people who wanted ribbon. Tense is told by distance: close for now, across the room for done. So a debt shouted across the square, if a man could shout, would be paid already.
+
+  I sold ribbon there, in the end, by touch. A woman would lay her finger on the length she wanted, and I would lay mine on the price, written in chalk on the board of my pack, and she would nod once. Blue sold well, and red was not asked for. I never learned why, and did not like to ask, being unable to ask in any way that did not cost me a penny.
+
+  They keep dogs, and herd by whistle, which is not speech and not taxed, and the reeve says that the dogs have the whole of the old law by heart and have never once been fined. I saw one dog take a hundred sheep across the beck on three notes. It was the loudest thing in the valley, and nobody lifted their head.
+
+  I was at a burying, on the Wednesday, and stood at the back with my hat in my hand. The whole valley was there, a hundred mouths moving and nothing at all to be heard, the lips alone, as the grammar has it, for the dead. I do not know what was said. I have been to a great many burials in my trade, and have never been so sure that I was in the presence of grief.
+
+  The reeve keeps the rolls in a chest under the meeting-house, and showed them to me for a paper of pins. They are old, written by some lord’s clerk who wrote large. Every hearth is down for its rent, and under the rent a second column: a penny for every word said aloud in the lord’s hearing. The lord, it seems, heard well.
+
+  I asked the reeve whether a sneeze was a word, having a cold on me, and being anxious. He said that a sneeze was not a word, being involuntary, and that no one had ever been fined for one. Then he took out the roll for the year of the great frost, and showed me an entry against a man named only as the miller, who had been fined threepence for a sneeze that the clerk judged to be a remark.
+
+  ---
+
+  The lord is long gone, and his house is a sheepfold. But a valley that has paid by the word for four lifetimes will not give its words away now for nothing. The snow, said the reeve, is what they tell the children. Children cannot be fined. They can be frightened, and the frightening is cheaper.
+
+  The children have a game on the green after school. One of them shouts, and all the rest fall down flat on their faces, and lie there until the shouter is declared buried. Then they get up, and choose another. I asked the old woman at the well whether the game was older than the snow, or the snow older than the game, and she looked at the mountain for a long while and said nothing, loudly.
+
+  So on the last market day I stood on the trough in the square and said, aloud, in my own voice, *Ribbon, a penny the yard.* The whole valley looked up at the snow on the shoulder of the mountain. Nothing came down. I said it again, louder. An old woman at the well looked at the mountain a long while, and then at me, as if it had been kind.
+
+  The elders fined me that evening in the meeting-house, a penny a word, which came to tenpence and the reeve’s pins back. They told me the fine in a whisper, close to the ear, so that it was still happening. I paid it from across the room, so that it was done, and went down the pass in the morning with my pack light and my voice in it.
+
+  For any man of the trade who goes up after me, my advice is as follows. Carry needles, thread and pins, which are sold by touch and weigh little. Do not carry bells. Do not call your goods in the lowland way, but lay them on a cloth and stand by, and say nothing, and let them look; they buy from silence as lowlanders buy from noise. And have sixpence by you for the first morning, because you will say something.

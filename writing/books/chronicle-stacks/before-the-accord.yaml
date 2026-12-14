@@ -1,0 +1,78 @@
+schema: 2
+id: before-the-accord
+kind: book
+status: draft
+title: "Before the Accord: a History of the Hard Years in Biscay"
+title_original: "Avant l’Accord : histoire des années dures dans le golfe de Gascogne"
+spine: "ACCORD · DARRIGRAND"
+author: "Claire Darrigrand, historian to the Office of the Accord"
+date: { year: 2150, display: "Bayonne, 2150" }
+
+stratum: 3
+divergence: { year: 2096, point: "The Biscay Accord is signed between the coastal states and the whales, who are found to have been asking for one." }
+class: 9
+division: 30
+mark: DAR
+form: ""
+
+language: french
+physical:
+  dimensions_cm: [24, 16, 1.3]
+  mass_kg: 0.28
+  binding: "a book in boards of grey grown film that stays cool under the hand, a thin pale line across the front that drifts slowly from week to week like a whale-road on a chart; ACCORD · DARRIGRAND in white on the spine, and the chapter number in arabic on a small plate at the head of the spine"
+  cover: "Smooth boards the grey of the Bay under cloud, cool as a stone from the shore however long they are held. A single thin pale line crosses the front in a long curve, from the lower left corner toward the top edge, and it is not quite where it was last week. Plain white lettering, small and well spaced: AVANT L’ACCORD. The Office’s seal, a ring of five short lines, blind-pressed at the foot."
+  condition: sound
+  colour: "Bay grey"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+room: chronicle-stacks
+tells: [anachronistic-material, text-rearranges]
+
+text: |
+  *Chapter 1. The crowded years.* The Office of the Accord has always begun its history in 2096, at the signing in Bayonne, as if the Bay had been empty until then and the whales had arrived with the delegates. This history begins forty years earlier, in the years the fishermen call the hard ones, when the Bay was so full of ships that the whales could not hear themselves.
+
+  By the 2060s the shelf lanes into Bilbao, Santander and Bordeaux carried a ship every twelve minutes, and the fishing fleets worked between them. A fin whale struck by a ship is not seen to be struck. It is found later on a beach in the Landes, and the ship comes into Bilbao with nothing in its log but the time.
+
+  The quiet-hull laws of 2071 were meant kindly. Ships were made silent to spare the whales the noise, and within four years the strikes had doubled, because a whale that cannot hear a ship cannot get out of its way. The law was right about noise and wrong about whales. A generation later, Clause 4 asked for engines to be heard coming.
+
+  ---
+
+  *Chapter 2. The canyons.* The three canyons of the Bay, Cap Ferret, Cap Breton and Santander, were closed to fishing and reopened four times in ten years, each time by a ministry that had not consulted the last. Spain closed the Santander canyon in 2081, and the beaked whales, who had not been consulted either, moved north to Cap Breton, which was open.
+
+  It is usual to say that nobody understood the whales before 2096. That is not quite so. The fishermen of Capbreton had understood them for years, and said so, in the cafés, where the ministry did not go. What changed in 2096 was not the whales. It was who was listening.
+
+  What the fishermen understood was simple. A beaked whale that surfaced twice beside a trawler and went down again meant *not here*. A sperm whale lying at the surface in a lane at dusk meant *not now*. The old men called it being told. They moved, and lost a night’s catch, and did not report it, since there was no form for being told.
+
+  In 2084 a ministry sent a man to Capbreton with a questionnaire of forty items for the skippers of the hake boats. The items concerned catch, engine power, crew, hours at sea and the price of diesel. At the end was a box headed *Other observations*, and the skipper of the *Marie-Josée* wrote in it, in capitals, THE WHALES ARE CROSS. The man from the ministry laughed, and filed it, and it lay in a drawer in Bordeaux for twelve years.
+
+  The beaches of the Landes kept the other ledger. In the winter of 2086 the commune of Mimizan counted nine fin whales ashore, and paid a man with a tractor to bury them under the dune, where the pines begin. He kept a notebook of their lengths and the dates and, when the wounds allowed, the ship, in a clear round hand, and nobody asked him for it until Mathilde Sallaberry came, five years later, with a flask of coffee and a question.
+
+  ---
+
+  *Chapter 3. The asking.* The listening buoys off Biarritz and Gijón were laid in 2088 to count the whales, not to hear them. In 2091 Mathilde Sallaberry, an acoustician at the Biarritz station, noticed that the same long phrase came up out of the Cap Breton canyon whenever a ship crossed it after dark: never quite the same twice, and never different enough to be anything else.
+
+  She called it a request in her report, and the ministry struck the word out. The lawyers of Bordeaux took three years to decide whether a request requires someone to make it. Meanwhile Sallaberry persuaded one shipping line to slow its ships over the canyon for a month of 2094. The phrase stopped, and a new one began.
+
+  The three years of the lawyers were spent on a single point. A request, they said, is made by a person to a person, and if the whales were not persons there had been no request, only a noise, and a noise has no addressee. It was Maître Étienne Lapeyre of Bordeaux who observed, in 2094, that a request need not be understood to be made, only repeated, and that a party that cannot sign can nonetheless refuse, which the whales had been doing for years by going elsewhere. The ministry would not print his name, but it printed his opinion. Meanwhile the new phrase went on coming up out of the canyon, whatever the lawyers held it to be.
+
+  That was the second request. By the signing there were seventeen, each asked in the whales’ own manner, long and repeated and a little different every time, and each put by the Biarritz station into the plainest French it could manage. Where the station failed, the whales asked again, in other words, in case the words had been the trouble.
+
+  The third request, in the winter of 2094, was made off Santander, at night, and the station put it into French as *quiet, please, in the dark half of the day*. The harbourmaster of Santander, who sounded his horn in fog for the safety of the fishing boats, said it was a matter for the fishermen. The fishermen said it sounded to them like a man asking a bar to turn the radio down, and they turned theirs down for a month. It was the first request that anyone on the water answered without being told to. In the Accord it became the quiet zone from midnight to noon, the Spanish having asked what the dark half of a day might be in a bay with a lighthouse.
+
+  ---
+
+  *Chapter 4. Bayonne.* The talks opened in the spring of 2095: the coastal states in a hall in Bayonne, and the whales in the canyon off Capbreton, with a cable between. Each side’s words took a week to cross, there and back. Neither could walk out, since one side could not walk, and the other had nowhere to go that was not the Bay.
+
+  The cable was laid in two lengths, from the Bayonne hall to the Biarritz station and from the station out to the canyon, and the delegates took turns to sit in the listening room with the headphones on. The Spanish found it moving. The French found it irregular, and asked for each sitting to be minuted, so that it could be said afterward who had heard what. The wives of the Capbreton skippers brought soup to the station every evening of the talks, and nobody asked on whose authority.
+
+  The minutes are absurd and careful. The French delegation spent a month on Clause 11, about music, and asked what kind. The Spanish asked what was meant by dusk. Everyone asked what the whales would give in return, and the whales replied, at length and twice, that they would go on telling the buoys who had broken the treaty. It has been enough.
+
+  The quarrel over counting went on for five days. The masters of the ships objected that a ship’s log was the ship’s property, and the Office objected that a log which had never once recorded a whale was no evidence of anything. In the end the buoys were allowed to read the logs, and the logs to answer the buoys, and the masters called it the one humiliation of the Accord. The whales took no part in the dispute, which is perhaps why it has held.
+
+  The preamble took the last night. The Spanish wished it to begin *in the spirit of friendship* and the French *for the mutual advantage of the parties*, and Mathilde Sallaberry, who was not a delegate, wrote in the margin that one of the parties had no word for either. The text as signed says only *the parties, who do not all speak*. It has been read aloud at every anniversary since, by a different reader each year, in a voice that tries not to sound pleased.
+
+  Historians call the hard years a war, because things died on both sides of them. But only one side was fighting. The other was asking, for forty years, in the same words a little differently. The fishermen of Capbreton were not invited to the signing. They watched it in the cafés, and ordered another round, and went out at dusk with their engines loud, as a courtesy.
+variants:
+  - paragraph: 5
+    text: "It is usual to say that nobody understood the whales before 2096. That is not quite so. The fishermen of Capbreton had understood them for years, and said so, in the cafés, where the ministry did not go. What changed in 2096 was not the whales. It was who was asked."

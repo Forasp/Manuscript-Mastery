@@ -1,0 +1,76 @@
+schema: 2
+id: the-music-room-book-of-the-blackfriars-1
+kind: book
+status: draft
+title: "The Consort-Book of the Private House in Blackfriars, under the Commonwealth, Part 1: Of the Act-Music"
+spine: "BLACKFRIARS"
+author: "Nathaniel Hurley, master of the music at the Blackfriars"
+date: { year: 1650, display: "London, 1650" }
+
+stratum: 2
+divergence: { year: 1642, point: "Parliament never closes the playhouses, and the London stages play on through the Commonwealth." }
+class: 7
+division: 20
+mark: HUR
+form: q
+
+language: english
+physical:
+  dimensions_cm: [21, 16, 1.4]
+  mass_kg: 0.32
+  binding: "the first of three small quartos in limp reversed calf, the lower edges spotted with candle-grease where they lay on a music-desk by the stage candles, the leaves ruled for each play’s music between its acts; BLACKFRIARS in black on a paper label on the spine, and the volume numeral (1.1 to 1.19) in arabic on a small plate at the head of the spine"
+  cover: "A small quarto in limp calf worn suede side out, gone the colour of a dusty road and as soft as an old glove, with no boards to stiffen it, so that it droops a little when held by one corner. Along the lower edge, drops of candle-grease, some still white and raised, some rubbed into dark round stains. A paper label on the spine, lettered in black: BLACKFRIARS. On the front, in a small ink hand near the top: 1650."
+  condition: worn
+  colour: "buff"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+set: { id: the-music-room-book-of-the-blackfriars, index: 1, of: 3 }
+room: music-room
+tells: [imprint-wrong]
+
+text: |
+  *The consort-book of the Private House in Blackfriars, begun at Michaelmas 1650 by Nathaniel Hurley, master of the music there, in which I set down what the music of this house does, and for what wage, since the sharers ask after the second and never the first.*
+
+  We sit in the gallery over the stage, behind a curtain of red say, above the tiring-house doors. This season we are six: two violins, a bass viol, a lute, and two men who play cornett and sackbut for the loud music and recorders for the soft. The gentlemen on their stools below us see the curtain. The rest of the house hears us.
+
+  The doors open at one. Before the music the boy lights the candles from a taper, branch by branch, and the branches are drawn up on their lines over the stage, for the windows here are small and a Blackfriars afternoon in winter is dark by four. Then we play, and go on playing until the benches are full and the sharers nod.
+
+  The music before the play is not listened to, and is not meant to be. The gentlemen are finding their friends and their stools and their quarrels. We play under the talk, as the river runs under the bridge, and when the talk has gone quiet without noticing, that is our doing, and the prologue may come on.
+
+  ---
+
+  Between the acts the candles are trimmed, and the house will not sit in the dark and quiet while it is done. So we play. An act-tune must be long enough for the candles and short enough for the gallants, who come to the play to be seen and do not like to be seen sitting idle.
+
+  I do not measure an act-tune by the glass but by the boy. The branches come down on their lines, he snuffs and trims, they go up again, and I watch him over the rail. When he lets go of the last line I bring the tune to its close, wherever it has got to, and the next act begins in the light.
+
+  The act-tune carries the house from one act into the next, and must be chosen for both. After a murder, nothing merry, or the gentlemen laugh at the corpse. After a wooing, nothing heavy. After the fourth act of a tragedy, something that sounds as if it has guessed the end already and is too well-mannered to say.
+
+  In summer the company goes over the water to the Globe, and the music with it. There we play under the sky, to a yard that stands, and the drum and the trumpet are wanted, and the viols stay in their bags. The Blackfriars is a room. Here a bass viol may be heard across it, and a lute, and a man who coughs.
+
+  ---
+
+  Since the spring the Council of State has sent two officers in plain coats to sit in the sixpenny seats and hear whether the play says anything against the Commonwealth. They come for the words. In the third week the elder of them stopped me at the door and asked what the tune after the second act was called. I said it had no name. He said it ought to have.
+
+  My bass viol sang and played twenty years in a cathedral, until the ordinance of 1644 took the organs out of the churches and the choirs went with them, and the singing-men were put into the street. The playhouses took a good many of them in. He plays with his eyes shut, as he did in his stall, and has never once looked at a play.
+
+  The sharers pay the music by the week, the same whether the play runs a month or is hissed off on the Tuesday. Strings, rosin and reeds are ours. The candles are the sharers’, and the smoke of them is everybody’s, and gets into the viols, so that a bass that has played three winters here smells like a chandler’s back shop.
+
+  The new man on the second violin, who came to us at Christmas from a band in the City, has the art of playing very quietly. It is a rarer thing than playing well. A man who can be heard in a gallery over a stage with a curtain before it is a man who knows how loud he is, and I have never had to tell him twice.
+
+  On Fridays we rehearse in the afternoon, before the house is opened, with the stage empty and the gallery curtain drawn back. The sun comes in through the small windows and lies on the boards in the shape of the windows. We play nothing that we will play on Saturday. A consort that rehearses its performance gets tired of it, and the sharers have never understood this, and have never been told.
+
+  The season’s accounts, by the quarter. For the six of us, two pounds a week between the company’s gallery and its dressing-room, and a bonus of a guinea at Candlemas if no gentleman has been struck by a falling branch. We have been paid the bonus twice in three years. The branches are very well hung, and the gentlemen very well warned, and I suspect the sharers pay to keep it so.
+
+  A lady in the boxes, who sat every Thursday behind the same fan, sent down a note to the gallery last month asking whether the music could be a little less sad between the third and fourth acts. I wrote back that it could, if the play were a little less so. She sent a shilling in a twist of paper and said she would bear it. It was a very good shilling.
+
+  The Puritan gentleman who sits in the sixpenny seats and does not look at the stage, but only at the gallery, has not once been seen to smile. I have taken to playing him a short merry thing at the close of the second act, only to see whether he will. He has not. But he stays to the end, and last week he was seen to tap his hat.
+
+  After the first week in Lent the plays are shorter, and the sharers take a smaller house, and the music is cut to four. We play on, and the house is quieter, and a lute can be heard through the whole of a scene in a way it cannot in the full season. I have wished more than once that the sharers would take a smaller house in every month.
+
+  I put down at the foot of this book what is owing to the gallery. Three pounds eight to the strings-maker in Cheapside, a shilling to the boy for the taper, and nothing to anyone else, which is a satisfaction. The next book will be begun when the sharers can spare the paper, and by whoever is master of the music then. I have no objection to its being kept by a better man, though I do not look to see one.
+
+  After the epilogue we play the house out. The gentlemen find their cloaks and their friends and their quarrels again, the boy pinches out the candles a branch at a time, and we play on, fewer of us as each branch goes dark, until there is only the lute. Then we put the viols in their bags by feel, and go down the gallery stair, which we know in the dark.
+
+  The boys of the house, who play the women and the kings’ daughters and are paid by the year, come to the gallery stair on Tuesday mornings and are heard by me. I find out which of them have a voice by the time it breaks and which have only the habit of a voice. I have been wrong about two. One of them is now the best of the queens in London and does not know she was ever less.

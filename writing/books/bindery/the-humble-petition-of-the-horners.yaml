@@ -1,0 +1,82 @@
+schema: 2
+id: the-humble-petition-of-the-horners
+kind: book
+status: draft
+title: "The Humble Petition of the Horners concerning Hornbooks, with the Answer of the Battledore-Makers"
+spine: "PETITION OF THE HORNERS"
+author: "the Company of Horners of London"
+date: { year: 1752, display: "London, 1752" }
+
+stratum: 0
+class: 6
+division: 78
+mark: HOR
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [21, 13, 2.5]
+  mass_kg: 0.3
+  binding: "each volume a thin pamphlet of a few leaves, the printer’s one pamphlet cut into its twelve parts by a later owner, each part stab-stitched into a wrapper of Dutch flowered paper and slipped into its own little case of oak cut in the shape of a hornbook paddle, handle and all; the horn that once faced the case is long gone and only its brass rim and nails are left; the volume numeral in roman on a paper plate at the head of the spine"
+  cover: "A small flat case of dark oak in the shape of a hornbook: a rounded oblong with a short handle, the handle worn pale by thumbs. Round the face runs a narrow rim of tarnished brass held by seven nails, framing an empty, slightly sunken panel where the horn leaf used to be. Inside the panel sits the pamphlet itself, in a wrapper of Dutch flowered paper, gilt flowers and leaves on a rubbed red and green ground. A paper plate at the head of the spine carries the volume numeral in roman."
+  condition: worn
+  colour: "dark oak and flowered red"
+
+length: excerpt
+effects: []
+yield: { read: 3, shelve: 1 }
+room: bindery
+tells: [imprint-checks]
+
+text: |
+  To the Honourable the Commons of Great Britain in Parliament assembled, the humble Petition of the Master, Wardens and Commonalty of the Art or Mystery of Horners of the City of London, sheweth: that your petitioners have, time out of mind, put the letters of this kingdom into its children’s hands, under horn.
+
+  That a hornbook, being the alphabet laid under a leaf of clear horn and nailed to oak with brass, will outlast the child, and the child’s children; whereas the battledore, being pasteboard folded thrice, is chewed through by Michaelmas. That your petitioners have seen battledores eaten. That they do not say by whom. That a child cannot eat horn, though your petitioners have seen it tried.
+
+  That horn wipes clean. That jam, soot and the tears of the idle come off it with a wet thumb, and the cross-row beneath is as fair as the day it was nailed; whereas pasteboard keeps all it is given, so that by Lady Day the letters are read through a crust of breakfast.
+
+  That the hornbook is a thing for the hand. That the child holds it by its handle, as he will one day hold a plough or a bell-rope, and reads at arm’s length, which is the proper length for letters. That a battledore is held to the nose, so that a child brought up on one reads as a mole walks.
+
+  ---
+
+  That a hornbook is dear only to him who buys it once. That it costs twopence, or with a handle of good oak threepence; that it serves a family, the youngest of nine learning off the leaf the eldest learned from; which your petitioners compute at a third of a penny a child.
+
+  That a hornbook is made thus: the leaf printed with the cross, the alphabet great and small, the vowels, the syllables and the Lord’s Prayer; laid upon oak; covered with horn scraped thin as a fingernail and clear as a pond in March; and bound about with brass and seven nails. That a battledore is made thus: folded.
+
+  That a hornbook has a hole in its handle for a string, and the string goes about the child’s girdle. That so the letters go with him to the field and to church, and are not dropped in the first ditch. That a battledore is dropped in the first ditch, and wanted by Tuesday.
+
+  That your petitioners utterly disown the gilt hornbooks of gingerbread sold at Bartholomew Fair, which are eaten, and which have done the trade more harm than all the battledores in England; for they teach a child that letters are a thing to be got through, and finished.
+
+  That there are in the City eleven master horners, with thirty-four journeymen and apprentices under them, and above two hundred in their families who must buy bread. That bread is not made of battledores, whatever the Answerers may hereafter say. That a trade which is to be abolished should at the least be consulted.
+
+  ---
+
+  That the horn of this kingdom, coming from the beasts of Smithfield, is soaked, boiled, split and pressed between hot irons, and goes thence to the lantern-makers for their panes; to the comb-makers; and to the makers of spoons, buttons, shoeing-horns, and the little cups the poor drink from and do not break.
+
+  That the leaf of a hornbook is cut from what the lantern-maker leaves, being too small for a pane and too fine for a comb; so that if the children give over their hornbooks, the lantern must bear the whole cost of the horn, and the watch go about this winter darker by a farthing a lamp.
+
+  That the Company has furnished the charity school of St Sepulchre’s with hornbooks these twenty years at its own charge, and has not been thanked, nor yet asked to stop. That the beadle’s wife reports one hornbook there in daily use since the reign of Queen Anne. That she reckons it has taught a hundred and eleven children, which is a career no battledore ever had.
+
+  Your petitioners therefore humbly pray that a duty be laid upon battledores; or that the charity schools be enjoined to keep to horn; or at the least that no battledore be suffered to call itself a hornbook, having no horn about it. And your petitioners shall ever pray, &c.
+
+  ---
+
+  *The Printer to the Reader.* The press being warm, and the Printer paid by the Horners for the foregoing and by the Battledore-Sellers of St Paul’s Churchyard for what follows, he has printed both in one pamphlet to save paper, and asks pardon of each party for the company of the other.
+
+  The Answer of the Battledore-Sellers sheweth: that a battledore is three leaves of stout pasteboard, varnished, that fold into a pocket; that it costs a penny; and that it carries a picture to every letter, an ape for A, a bull for B, a cat for C, which the hornbook has no room for, being so taken up with nails.
+
+  That horn is yellow. That a child who reads through it reads as through a glass of small beer, and squints, and is called a dunce for it. That the Petitioners’ own lantern-makers will own as much, once paid.
+
+  That the battledore is made by honest tradesmen, of whom there are in St Paul’s Churchyard and about it above sixty masters, with families in proportion. That their pasteboard is the same the booksellers cover their books with, and is no meaner. That the Petitioners count their own trade’s mouths and not ours, which is a fault in arithmetic and perhaps in charity.
+
+  ---
+
+  That a hornbook, having a handle, is a bat; that the windows of every dame-school in the kingdom have been broke by it at shuttlecock; and that the same handle is laid by the dame upon the scholar, whereas a battledore never hurt any body, and laid upon a scholar only bends.
+
+  That a battledore teaches by picture, and a child who has learned an ape for A will find A in the dark. That a hornbook teaches by the cross-row, and a child who has learned it can say the letters in order, and cannot say what they are for. That the Answerers prefer an ape.
+
+  That the Petitioners say a battledore is chewed through by Michaelmas. That this is so. That a child who has chewed through his letters has at least had them in his mouth; and the Answerers are content he should have a new one every year, at a penny, and shall ever sell, &c.
+
+  That the Answerers pray the Honourable House to consider that the Petitioners have asked for a duty, and have not offered a price. That a battledore is a penny, and is sold for a penny, and its price is its whole argument. That the Answerers remain, with respect to the Horners, and with a clean pamphlet to be laid beside theirs, their obedient servants, &c.
+
+  That the Answerers bear the Horners no ill will, and have read their Petition by the light of a lantern-horn, the nights drawing in and the year short of eleven days this September. They find it lets through enough light to read by, and not a great deal more.

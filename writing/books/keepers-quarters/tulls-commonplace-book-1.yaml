@@ -1,0 +1,74 @@
+schema: 2
+id: tulls-commonplace-book-1
+kind: book
+status: draft
+title: "A Commonplace Book, Kept in the House by E. Tull, Part I: Of Books, and Their Habits"
+spine: "COMMONPLACE"
+author: "Erasmus Tull, the Tenth Keeper"
+date: { year: null, display: "the Margin, years 2–38 of the Tenth Keeping" }
+
+stratum: 0
+class: 0
+division: 20
+mark: TUL
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [18, 11.5, 1.4]
+  mass_kg: 0.15
+  binding: "eighteen notebooks in brown, blue and red combed marbled paper, each with a calf spine and a paper label, tied in a bundle with brown tape; written in brown ink with a great many loops and exclamation marks, with slips and cuttings pinned in; the house’s open-hand watermark in the lower margin of every leaf; a paper label on the bundle reads COMMONPLACE, and each notebook’s numeral (1.1 to 1.4) is written on its label in a looping hand"
+  cover: "A small notebook in combed marbled paper, brown with blue and red drawn through it in fine wavy stripes, the calf spine rubbed bald at the head. A paper label on the front lettered in brown looping ink, the numeral underlined with a flourish. Paper slips held by rusty pins stick out of the top at odd angles, and a faint brown tea ring sits on the back board."
+  condition: worn
+  colour: "brown marbled"
+
+length: excerpt
+yield: { read: 3, shelve: 1 }
+set: { id: tulls-commonplace-book, index: 1, of: 3 }
+room: keepers-quarters
+tells: [imprint-checks]
+
+text: |
+  *A Commonplace Book, kept in the house by E. Tull, Tenth Keeper, in no order whatever, which is the order things occur to a man. Part the First: Of Books, and Their Habits.*
+
+  Copied from a book of sermons, Yarmouth, wet: “The idle man sits on his own doorstep and complains of the road.” Then I am no idle man, for I have not seen my doorstep these twenty years, and the road has had no complaint from me! Also: books do not like to be read in the bath. I have this from the books.
+
+  Year 4. Of their habits. A book put back in the wrong bay is stiff with me for a week after, and will not open at the place I want. A book praised aloud falls open at its best page. I tried this on a treatise on hedging and it opened at the plates, which were the best of it. Capital!
+
+  Copied from a gazetteer of a county I cannot find in any atlas, bound in sheep: “A town is known by its inn, and an inn by its kitchen.” Then I know a dozen towns I have never seen, and every one of them by its dumplings.
+
+  ---
+
+  Of books that wander. There is a small grammar of some marsh-tongue, in limp brown calf, that will not stay where it is put. I leave it on the Reading Room table at night; by morning it is up on the gallery among the books of birds, and I do not remember carrying it there. I have stopped fetching it down. It plainly prefers the birds, and who am I to argue?
+
+  Of books best read upside down. A herbal whose engraver cut every plate the wrong way up, and whose printer was too kind to tell him. The right way up it is all roots in the air and flowers in the ground. Turned over, it is a capital herbal, and the text is merely upside down, which one gets used to.
+
+  Copied from a book of sayings of the fen country, though not, I think, a fen in England: “Mud is patient.” So is a library. So, I am told, am I, which is the first time anyone has said so. The book said it of mud, but I took it to myself all the same.
+
+  Year 9. Of their smells. I know a good many books by the nose before I know them by the title. One came down smelling of oranges, one of a wet dog, and one of a schoolroom stove, which took me back forty years in a breath. I shelve them where they smell at home.
+
+  ---
+
+  Copied from the preface to a dictionary of birdcalls (I think; the house is not certain either): “Every word was once a noise somebody meant.” I have been making a great many noises in this house that I meant. It is pleasant to know they may all be words in time.
+
+  Year 30. A novel in three volumes, of which the Drop has given me the first and the third. I have read them both and written the second myself, in my head, and think it the best of the three. The author would very likely disagree. The author is not here.
+
+  Year 26. Observed: a dull book shelved beside a good one does not improve, but the good one goes dull at the corners. Moved the good one. Kept the dull one by me to prop the door, and it has never been so useful in its life.
+
+  Copied from the title-page of a treatise on bookworms, much eaten: “The worm reads everything, and understands—” and there the worm had been at it, and I shall never know what the worm understands. Glorious!
+
+  Year 12. Of sequels. A second volume read without its first is like a conversation overheard through a wall: one has the tone and none of the facts. I have read four such, and enjoyed the tone very much. Books, like clergymen, are best taken in order!
+
+  Copied from a book of proverbs of the salt-fisheries, the sea not named: “A full net is slow to land.” Then my Order is slow to land, and for the same reason, and I shall go on hauling. A full house is its own account of the matter. Capital!
+
+  Year 17. Of books that cough. A treatise on the draining of salt-marsh, in four sad brown boards, gives a small dry cough whenever its pages are turned, which I put down first to dust and then, on reflection, to its opinions. It coughs worst at the chapter on sluices. I read the rest to it aloud, in a low voice, and it was quiet by the index.
+
+  Of books that like company. Three almanacs, a book of riddles and a small dictionary of sea-terms keep to one end of a shelf in the Reading Room and will not be parted. The dictionary does the talking, I fancy, and the almanacs agree with it. I have left a clear hand’s breadth between them and the nearest sermon. They are a happy party!
+
+  Year 24. Copied from the flyleaf of a book of manners for young ladies, much used, from a school I think I should not have liked: “Be silent when you have nothing to add, and when you have something, wait.” I have tried both halves. The first is easy. The second I get as far as the second breath, and then it is out.
+
+  Of the lending of books to myself. I took a gazetteer to my chair, left it there, and went to the shelf for it a quarter of an hour later, where naturally it was not. I found it under me. It had made no remark, which I thought civil.
+
+  Year 35. Copied from the cover of a pocket almanac for a year that cannot have been ours: “Fine on the Sunday, finer on the Monday, and the rest to be guessed.” It is a better almanac than most, for it admits it. I have kept it open at that page ever since, for a cheerful man should have one cheerful weather-prophet by him.
+
+  Year 38. Of the books I have read twice and the books I have meant to. The first list is short, and the second is the house. I have decided that meaning to is a kind of reading, and have counted it, and my score for the year is very handsome. Glorious!

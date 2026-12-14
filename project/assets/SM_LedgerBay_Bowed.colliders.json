@@ -1,0 +1,197 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_LedgerBay_Bowed_Back",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        1.0,
+        1.1,
+        0.01
+      ],
+      "pos": [
+        0.0,
+        1.1,
+        -0.01
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_LedgerBay_Bowed_Shelf1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.96,
+        0.015,
+        0.23
+      ],
+      "pos": [
+        0.0,
+        0.065,
+        -0.25
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_LedgerBay_Bowed_Shelf2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.96,
+        0.015,
+        0.23
+      ],
+      "pos": [
+        0.0,
+        0.465,
+        -0.25
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_LedgerBay_Bowed_Shelf3",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.96,
+        0.015,
+        0.23
+      ],
+      "pos": [
+        0.0,
+        0.865,
+        -0.25
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_LedgerBay_Bowed_Shelf4",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.96,
+        0.015,
+        0.23
+      ],
+      "pos": [
+        0.0,
+        1.265,
+        -0.25
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_LedgerBay_Bowed_Shelf5",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.96,
+        0.015,
+        0.23
+      ],
+      "pos": [
+        0.0,
+        1.665,
+        -0.25
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_LedgerBay_Bowed_SideL",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.02,
+        1.1,
+        0.25
+      ],
+      "pos": [
+        0.98,
+        1.1,
+        -0.25
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_LedgerBay_Bowed_SideR",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.02,
+        1.1,
+        0.25
+      ],
+      "pos": [
+        -0.98,
+        1.1,
+        -0.25
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_LedgerBay_Bowed_Top",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        1.02,
+        0.03,
+        0.265
+      ],
+      "pos": [
+        0.0,
+        2.23,
+        -0.255
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

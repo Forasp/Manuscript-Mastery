@@ -1,0 +1,70 @@
+schema: 2
+id: of-the-light-supper-heresy
+kind: book
+status: draft
+title: "Of the Light-Supper Heresy, and How It Was Put Out of the Kitchens"
+spine: "LIGHT SUPPER"
+author: "the Adepts of the Kitchen of the Seven Fires"
+date: { year: null, display: "the Kitchen of the Seven Fires, in the year after the Heavy Bread" }
+
+stratum: 1
+class: 2
+division: 80
+mark: SUP
+form: ""
+
+language: adept-script
+physical:
+  dimensions_cm: [20, 17, 4.5]
+  mass_kg: 1.3
+  binding: "a squat book in boards of oak bound with iron at the corners; the leaves thick and greasy at the edges, the back leaves greasiest of all; written in a crowded receipt-script whose gilt sinks and rises in candlelight like a pudding in a cloth; LIGHT SUPPER in black on the spine, and the part numeral in roman on a small plate at the head of the spine"
+  cover: "Two bare oak boards, darkened and polished by kitchen hands, with a square of black iron riveted over each corner. Cut into the front board with a knife-point, a small loaf with a line drawn through it. The fore-edge of the leaves is stained a deep brown with fat, darkest toward the back of the book. The gilt of the script, seen through the gap at the edge, slowly sinks and rises."
+  condition: worn
+  colour: "oak"
+
+length: excerpt
+effects: []
+yield: { read: 2, shelve: 1 }
+room: chapel-of-rites
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  *Set down by the Adepts of the Kitchen of the Seven Fires, for the apprentices, to be read at the cold table and not at the fires.* An apprentice learns first that the proof of a dish is its weight: a loaf truly transmuted comes out of the oven heavier than the dough that went in. This is the account of the cook who taught otherwise, and of what the Kitchen did about her.
+
+  The Kitchen weighs every dish. The great iron balance stands in the Weighing Hall, between the First Fire and the cold table, and no plate goes to the Masters’ board until it has gone down on the pan against its own raw dough. A dish that comes out lighter is sent back to the fire, and a cook who sends up two such in a season is given the pans to scour. In nineteen years Sabeth’s dishes were never sent back, which is why nobody thought to look when her pan first went up the other way.
+
+  Sabeth of the Fourth Fire had served at the ovens nineteen years and never spoiled a loaf. She held, and taught, that a supper could be truly cooked and still be light: that the Work, done perfectly, need not add weight, and might take some away. The Masters had heard this before, from apprentices, and put it down to tiredness.
+
+  The Masters watched her for nine days, as they watch any cook who has said something unexpected. They found nothing to record, and recorded it. The watching-master’s note says only that she cooked as she had always cooked, spoke to nobody, and ate her own dinner standing. He adds that on the ninth day she asked him whether he was hungry.
+
+  She took the dough to the Seven Fires and let it rise, and it rose upward, which no Adept’s bread has done since the First Matter. It was very good. That was the difficulty. A dish that is good and light proves nothing, the Masters said, and she said it proved supper. They have not forgiven her the joke.
+
+  The words *light supper* are older than the heresy. In every kitchen they mean the small meal at the end of the day, and no Adept had ever heard a doctrine in them. Sabeth took the name for hers at the disputation, and had it written in the record, and the Masters have not found how to take it back. A heresy with a name that anybody may say at table is the hardest sort to put out.
+
+  ---
+
+  Apprentices followed her, as apprentices will follow anyone who lets them eat early. Within a season there were cooks at the Second and the Fifth Fires who could lift what they had cooked: a pie in one hand, a pot of broth on one finger. By the old teaching, an apprentice who can lift what he has cooked has not yet cooked anything. They lifted it, and ate it, and asked to be examined.
+
+  The apprentices’ petition was signed by forty-one names, some with flour thumbs, and asked only to be examined on what they had cooked. It was read at the cold table and set aside. The Master of the Fifth Fire, whose apprentices had signed it in a body, said that he would sooner have them heard than hungry, and the Masters asked what he meant by it. He said he had meant nothing, and went back to his fire.
+
+  The disputation was held at the cold table, as is proper, with the Masters on the heavy side and the Light-Cooks on the other. The Masters argued that weight is the sign of the Work, as smoke is the sign of fire. Sabeth answered that smoke is the sign of a badly laid fire. The record notes that the Master of the First Fire laughed, and then wished he had not.
+
+  Then the weighing. Her dish was a pie of ripe quince, set on the great iron balance against its own dough, raw. The dough went down. The pie went up, as far as the beam would let it, and the pan knocked against the stop, smelling of pepper. Nobody touched it. As it cooled the beam came slowly level, and the pie was eaten.
+
+  ---
+
+  The Masters ruled that she had cooked well and taught wrongly. A light supper is a contradiction, they said, not because it cannot be made, but because the Kitchen cannot prove it has been. A cook who may not prove her dish may not teach it. She was put out of the kitchens with her knives, her apron and a sack of the good flour, and nobody raised a hand to her.
+
+  She was put out on a Thursday, at the cold table, with her name read once and her knife-roll laid on the board for her to take up. Her place at the long table of the Fourth Fire was given to the next apprentice, and her peg by the oven door to a ladle. The Masters note with some care that the knives were the Kitchen’s gift when she was made cook, and that she was let keep them. It is not the custom, and the record says that it was not.
+
+  The cooks who had followed her were not put out. They were set to scour pans for a season, at the sinks behind the cold table, and then returned each to a fire. One of them is now Master of the Fifth Fire and has never spoken of it. His pies are exactly as heavy as the old teaching asks, and he eats a light supper on feast nights, at the gate, like the rest.
+
+  The vote was by lifted spoon. Four Masters held their spoons down. Two held them up, and the Master of the Seventh Fire, who has opinions on nothing that is not alight, held neither, and was written down as undecided. The Master of the Third Fire, who held his spoon down, was seen a month later at the cook-shop door with his hat in his hand.
+
+  She opened a cook-shop by the gate, under a sign of a loaf with wings, and it does well. On feast nights, when the Kitchen has cooked the Heavy Bread and the Pudding of Lead and carried them in, two to a dish and a third at the door, the Masters walk down to the gate afterwards, and eat a light supper, and say nothing, and pay.
+
+  On the first day of the shop she sold a pie to a carter, who asked whether it was one of the heavy ones, and she said it was one of the good ones. The carter ate it on the wall and left the crust, and the sparrows came for it. It is the only account we have of the cook-shop’s first custom, and it comes from the carter, who is not an Adept and has no reason to flatter us.
+
+  The Kitchen’s rule for apprentices is short. They may walk down to the gate, and may buy what the shop sells, and may eat it there. They may not carry a dish back through the Kitchen door, and they may not ask what is in it. The scullions say the rule is kept by the simple means of the Masters walking down to the gate themselves.
+
+  As for the receipt, there is none, in the book of receipts or anywhere: Sabeth never wrote hers down, and the Kitchen has never asked her for it. Her heresy is set here instead, among the errors, in the back leaves, where an apprentice may read of it and not cook it. The apprentices read it. The back leaves of this book are the greasiest in the Kitchen.

@@ -1,0 +1,75 @@
+schema: 2
+id: lexicon-of-the-unspoken
+kind: book
+status: draft
+title: "A Lexicon of the Unspoken"
+spine: "A LEXICON OF THE UNSPOKEN"
+author: "the Keeper of the Unsaid Words, of the Silent Court"
+date: { year: null, display: "the Silent Court, in the reign of the king whose name is written" }
+
+stratum: 1
+class: 4
+division: 90
+mark: UNS
+form: ""
+
+language: unspoken-tongue
+physical:
+  dimensions_cm: [22, 15, 3]
+  mass_kg: 0.6
+  binding: "full grey doeskin over boards, soft as felt, sewn on silk; every headword in gilt that dulls when looked at directly and brightens at the edge of sight; the leaves of thick, soft paper that make no sound when turned"
+  cover: "A grey book bound in a soft, napped doeskin that drinks the light, like a moleskin glove. In the centre of the front board, a gilt mouth closed by a single gilt finger laid across it, the gold seeming to fade when looked at and come back when the eye moves away. No title on the front. The corners are worn to a paler grey, and the edges of the pages are uncut and deckled, soft and silent."
+  condition: sound
+  colour: "dove grey"
+
+length: excerpt
+effects:
+  - kind: curse
+    id: whispers
+    trigger: open
+    params: { radius_m: 2 }
+    ends: shelve
+    note: "Open, it hushes the books around it until their words go soft. A court that never speaks wants company."
+yield: { read: 2, shelve: 1 }
+room: cipher-cabinet
+tells: [gilt-shifts, unreal-script]
+
+text: |
+  *The words of the Silent Court, which are written and never said. Set down for new courtiers by the Keeper of the Unsaid Words.*
+
+  **ommë**: the name of the king. It is written on everything he owns, and he has never heard it.
+
+  **teshal**: what a guest thinks of the soup.
+
+  **vai**: the first word a child would say, if it were allowed. Embroidered on cradles.
+
+  **ûrin**: the word for the dead, used only in letters to them.
+
+  **anuth**: the name of someone you are waiting for. Never said, in case it hurries them, or in case it doesn’t.
+
+  **sh**: not a word. The sound the court makes instead, all day long, which travellers take for wind in the colonnades.
+
+  **dathu**: the pause before a reply. The court measures it by the length of a held breath, and a courtier who answers inside it is thought to have had the answer ready, which is the worst thing a courtier can be thought. My own pauses have lengthened every year of my service. I hope in the end to be known only for what I did not answer.
+
+  **ilhet**: the hour after the king has gone to bed, when the court may for a little while write whatever it likes. It is written on slates and wiped. Nothing written in the ilhet has ever survived, which is the rule, and the cloth that wipes the slates is afterwards burned. It burns without a sound, as everything does here.
+
+  **peneth**: a letter written and not sent. The court holds more of them than of sent letters; they are kept in a long room under the colonnade, tied in blue thread, and sorted by the date on which they were not sent. A new courtier is shown the room on his first day and told nothing about it. Most understand.
+
+  **orë**: what the guard on the east stair thinks, all night, while the court sleeps. I asked him once in writing, and was answered in writing. The answer was a single clean sheet, folded in four. I have entered it here as the definition, and I think it the best in the book.
+
+  **thaim**: applause. It is made with the hands but without the clap: the palms are laid together and held, for as long as one means it. A traveller who claps is led out, gently, and given water, and no one holds it against him. A very great performer may be thaimed for an hour, and the hall, at the end of it, is warm.
+
+  **vessa**: a child’s name, written once on the underside of the cradle-lid beside the embroidered vai, and never written again. The child learns it at seven, by being shown the lid. After that he is called by the name of his office, or by nothing. Many keep the lid.
+
+  **ennu**: the rain on the roof of the audience hall, which is the only sound the court allows to be loud. The roof over the king’s chair was made of thin lead for this reason, and the courtiers stand in a storm with their faces turned up, like a field. The king, they say, has never been so nearly spoken to.
+
+  **hanuël**: a debt of silence between two courtiers, owed when one has kept the other’s secret. It is never repaid, since repayment would need a word. It is carried to the grave, and entered in no ledger, and the two who owe it and are owed it are generally to be seen at the end of the colonnade, not speaking, in great comfort.
+
+  *It is forbidden to read this book aloud. No one has ever been punished for it. No one has ever read it aloud.*
+marginalia:
+  - hand: flett
+    after_paragraph: 6
+    text: "There is a word for it, then. I have one of these, and no letters to write it in."
+  - hand: green
+    after_paragraph: 16
+    text: "Shut, it’s harmless. Open, it hushes the shelf. Read it, shelve it, and the others get their voices back."

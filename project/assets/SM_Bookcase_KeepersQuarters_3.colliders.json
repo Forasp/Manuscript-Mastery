@@ -1,0 +1,218 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_Bookcase_KeepersQuarters_3_Back",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.492438,
+        0.84,
+        0.016
+      ],
+      "pos": [
+        0.033575,
+        1.05,
+        -0.016
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_KeepersQuarters_3_Plinth",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.492438,
+        0.105,
+        0.357015
+      ],
+      "pos": [
+        0.033575,
+        0.105,
+        -0.357015
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_KeepersQuarters_3_Shelf0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.492438,
+        0.0125,
+        0.29125
+      ],
+      "pos": [
+        0.033575,
+        0.2225,
+        -0.31125
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_KeepersQuarters_3_Shelf1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.492438,
+        0.0125,
+        0.29125
+      ],
+      "pos": [
+        0.033575,
+        0.5675,
+        -0.31125
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_KeepersQuarters_3_Shelf2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.492438,
+        0.0125,
+        0.29125
+      ],
+      "pos": [
+        0.033575,
+        0.9125,
+        -0.31125
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_KeepersQuarters_3_Shelf3",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.492438,
+        0.0125,
+        0.29125
+      ],
+      "pos": [
+        0.033575,
+        1.2425,
+        -0.31125
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_KeepersQuarters_3_Shelf4",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.492438,
+        0.0125,
+        0.29125
+      ],
+      "pos": [
+        0.033575,
+        1.5725,
+        -0.31125
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_KeepersQuarters_3_SideL",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.110052,
+        1.2,
+        0.386426
+      ],
+      "pos": [
+        0.636066,
+        1.2,
+        -0.386426
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_KeepersQuarters_3_SideR",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.143628,
+        1.2,
+        0.386755
+      ],
+      "pos": [
+        -0.60249,
+        1.2,
+        -0.386755
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_Bookcase_KeepersQuarters_3_Top",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.492438,
+        0.255,
+        0.393201
+      ],
+      "pos": [
+        0.033575,
+        2.145,
+        -0.393201
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

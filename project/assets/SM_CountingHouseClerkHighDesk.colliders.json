@@ -1,0 +1,71 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_CountingHouseClerkHighDesk_0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.431497,
+        0.249393,
+        0.476316
+      ],
+      "pos": [
+        -0.002185,
+        0.251587,
+        -0.001195
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_CountingHouseClerkHighDesk_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.452144,
+        0.247888,
+        0.464128
+      ],
+      "pos": [
+        -0.003391,
+        0.751877,
+        8.6e-05
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_CountingHouseClerkHighDesk_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.456389,
+        0.249053,
+        0.345941
+      ],
+      "pos": [
+        -0.002019,
+        1.249499,
+        0.124905
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}
